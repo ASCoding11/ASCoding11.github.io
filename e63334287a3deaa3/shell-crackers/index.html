@@ -363,6 +363,7 @@ body.touch #ksH{max-width:210px}
 }
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="shell-crackers" defer></script>
+<script src="/e63334287a3deaa3/replay.js" data-game="shell-crackers" defer></script> <!-- kill streak highlights (../replay.js) -->
 <script src="/e63334287a3deaa3/cosmetics.js" defer></script> <!-- switched off (see README): kit.js is only fetched when something needs it -->
 <script src="/e63334287a3deaa3/gamechat.js" data-key="Enter" defer></script>
 <script src="/adrefresh.js" defer></script>
@@ -2279,8 +2280,16 @@ function creditKill(k,v,head,wkey){
     else if(st){banner(st[0],TX(st[1]),2.4);sfx('streak')}
     else if(multiN===2)banner(TX('DOUBLE CRACK'),'',1.6);else if(multiN===3)banner(TX('TRIPLE CRACK'),'',1.8);else if(multiN>=4)banner(TX('OMELETTE!'),TX('{n} in a row, fast',{n:multiN}),2);
     else banner('',TX(head?'Headshot · You cracked {n}':'You cracked {n}',{n:v.name}),1.4);
+    // kill streak highlights (../replay.js): 5, 8 or 12 in a row, or 3+ cracks in quick succession, set aside the last
+    // ~15 s as a clip offered at the end of the match (a streak that goes on joins one longer clip)
+    if(window.BackRoomReplay&&BackRoomReplay.recording&&(mode==='practice'||mode==='online')){
+      const big=!rw&&k.streak>=5&&STREAKS[k.streak];
+      if(big)hlSave(big[0]+' · '+TX(big[1]),k.streak);else if(multiN>=3)hlSave(multiN===3?TX('TRIPLE CRACK'):TX('OMELETTE!'),multiN+1);
+    }
   }
 }
+let hlNote=-99;
+function hlSave(label,score){if(BackRoomReplay.highlight(label,score)&&clock-hlNote>8){hlNote=clock;infoFeed('🎬 '+TX('Highlight saved'))}}
 
 // =====================================================================
 //  Movement
@@ -3204,6 +3213,7 @@ function startTraining(){
   showHud();requestLock();banner(TX('TRAINING RANGE'),TX(touchUI?'No clock, no rating · every gun on the buttons':'No clock, no rating · every gun on keys 1–5'),2.6);
 }
 function showHud(){
+  if(window.BackRoomReplay){if(mode==='practice'||mode==='online')BackRoomReplay.start(view);else BackRoomReplay.stop()}   // highlights: record practice and online matches (../replay.js)
   const tr=mode==='training';$('top').hidden=tr;$('trainHud').hidden=!tr;if(tr)setT('tKeys',trainKeysText());$('tsLast').textContent='';$('hud').classList.toggle('training',tr);
   $('menu').hidden=true;$('pause').hidden=true;$('end').hidden=true;$('hud').hidden=false;$('dead').hidden=true;hudDirty=true;
   $('hud').classList.toggle('ctf',mapCtf);if(!mapCtf){setT('myL',TX('Your cracks'));setHid('fm0',true);setHid('fm1',true)}
@@ -3213,6 +3223,7 @@ function showHud(){
 function leaveCheck(){if(state==='playing'&&mode==='online')applyRating(standings(),true)}
 function toMenu(){
   leaveCheck();
+  if(window.BackRoomReplay)BackRoomReplay.stop();   // (offers any highlights saved this match)
   Net.leave();if(document.pointerLockElement)document.exitPointerLock();
   $('hud').hidden=true;$('pause').hidden=true;$('end').hidden=true;$('menu').hidden=false;
   setupAttract();showAd('adMenu');renderRank();
@@ -3239,6 +3250,7 @@ function endMatch(){
     if(mapCtf)$('endTitle').textContent=fryTeam===player.team?TX('Your team wins!'):TX('{t} team wins',{t:TX(TEAM[fryTeam].n)});
     $('endSub').textContent=fw===player.id?TX('You called The Big Fry on {map}.',{map:mp}):TX('{w} called The Big Fry on {map}.',{w:fwName||list[0].name,map:mp})}
   fillTable($('endTable'),list);
+  if(window.BackRoomReplay)BackRoomReplay.end({highlightsOnly:true});   // offer this match's kill streak highlights, if any
   showEndRank(applyRating(list,false));
   $('hud').hidden=true;$('pause').hidden=true;$('end').hidden=false;
   $('again').disabled=false;$('again').textContent=TX(online?'Next match now':'Play again');

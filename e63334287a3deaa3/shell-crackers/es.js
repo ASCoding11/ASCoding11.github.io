@@ -188,6 +188,7 @@
     'Now: {m}.': 'Ahora: {m}.',
     'Graphics set to Fast to keep the game smooth': 'Gráficos en Rápido para que el juego vaya fluido',
     'home': 'base', 'taken': 'robada', 'dropped': 'caída',
-    'You': 'Tú', 'Someone': 'Alguien'
+    'You': 'Tú', 'Someone': 'Alguien',
+    'Highlight saved': 'Jugada guardada'
   });
 })();

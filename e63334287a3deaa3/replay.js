@@ -5,9 +5,17 @@
  *
  * A game loads it with  <script src="/e63334287a3deaa3/replay.js" data-game="<folder>" defer></script>  and calls
  *   BackRoomReplay.start(canvas)   when a match or race begins (calling it again while recording does nothing),
- *   BackRoomReplay.end()           when it ends (results screen): stops recording and offers the clip,
- *   BackRoomReplay.stop()          when the player leaves without an ending (back to the menu): stops, offers nothing.
- * Used by Slipstream, Boostball and Driftfall (search them for BackRoomReplay).
+ *   BackRoomReplay.end(opts)       when it ends (results screen): stops recording and offers the clip
+ *                                  ({highlightsOnly:true}: only highlights, below; none, no clip),
+ *   BackRoomReplay.stop()          when the player leaves without an ending (back to the menu): stops, offers nothing
+ *                                  (except highlights already saved this match, below).
+ *   BackRoomReplay.highlight(label, score)   optional, mid-match, after a big moment (Shell Crackers: a kill streak):
+ *                                  keeps recording and, 2.5 s later (so the aftermath is in it), sets aside the last
+ *                                  ~15 s as a highlight. Another highlight that overlaps it (the streak goes on) joins it
+ *                                  into one longer clip (at most 30 s). The best 3 (by score) are kept; at end() or
+ *                                  stop() they're offered instead of the usual end clip, best first, with a chip for
+ *                                  each. Nothing is made mid-match (no extra work while playing): only bookmarked.
+ * Used by Slipstream, Boostball, Driftfall and Shell Crackers (search them for BackRoomReplay).
  *
  * HOW: canvas.captureStream(30) into a MediaRecorder, restarted every SEG ms so each piece is a complete, playable file;
  * only the last KEEP pieces are kept (memory stays small). At end() the newest pieces adding up to at least CLIP ms
@@ -23,8 +31,8 @@
   'use strict';
   if (window.BackRoomReplay) return;
   var sc = document.currentScript, GAME = (sc && sc.getAttribute('data-game')) || '';
-  var SEG = 6000, KEEP = 4, CLIP = 15000, CARD = 2500, FPS = 30, OUT_W = 1280;
-  var NAMES = { slipstream: ['Slipstream', 'slipstream'], boostball: ['Boostball', 'boostball'], 'drop-zone': ['Driftfall', 'driftfall'] };
+  var SEG = 6000, KEEP = 4, CLIP = 15000, CARD = 2500, FPS = 30, OUT_W = 1280, HL_MAX = 3, HL_AFTER = 2500, HL_LONG = 30000;
+  var NAMES = { slipstream: ['Slipstream', 'slipstream'], boostball: ['Boostball', 'boostball'], 'drop-zone': ['Driftfall', 'driftfall'], 'shell-crackers': ['Shell Crackers', 'shell-crackers'] };
   var info = NAMES[GAME] || [GAME, GAME], URL_TXT = 'ascoding11.com/' + info[1];
 
   function es() {
@@ -61,14 +69,73 @@
       canvas = canvas || document.querySelector('canvas'); if (!canvas) return false;
       if (recording && canvas === cv) return true;
       if (recording) halt();
-      cv = canvas; segs = []; paused = false;
+      cv = canvas; segs = []; paused = false; hls = []; clearTimeout(hlT); hlT = 0; hlWait = null;
       if (!stream || stream._cv !== cv) { stream = cv.captureStream(FPS); stream._cv = cv; }
       rec = piece(); if (!rec) return false;
       recording = true; timer = setInterval(roll, SEG); monitor();
       return true;
     } catch (e) { return false; }
   }
-  function stop() { if (!recording) return; recording = false; halt(); segs = []; }
+  function stop() {
+    var mine = takeHls();
+    if (!recording && !mine.length) return;
+    var was = recording; recording = false;
+    (was ? halt() : Promise.resolve()).then(function () { if (mine.pend) grab(mine.pend, mine); segs = []; offer(mine); });
+  }
+
+  // ---------------- Highlights (bookmarked mid-match, made at the end) ----------------
+  var hls = [], hlT = 0, hlWait = null;   // hlWait: a highlight waiting out its 2.5 s of aftermath
+  function total(list) { return list.reduce(function (a, b) { return a + b.dur; }, 0); }
+  function grab(h, into) {
+    var list = [], sum = 0;
+    for (var i = segs.length - 1; i >= 0 && sum < CLIP; i--) { list.unshift(segs[i]); sum += segs[i].dur; }
+    if (sum < 4000) return;
+    var last = into[into.length - 1];
+    if (last && last.list.some(function (s) { return list.indexOf(s) >= 0; })) {   // the same run of play: one longer clip
+      list.forEach(function (s) { if (last.list.indexOf(s) < 0) last.list.push(s); });
+      while (last.list.length > 1 && total(last.list) > HL_LONG) last.list.shift();
+      if (h.score >= last.score) { last.label = h.label; last.score = h.score; }
+    } else {
+      into.push({ list: list, label: h.label, score: h.score });
+      if (into.length > HL_MAX) { var lo = 0; into.forEach(function (x, j) { if (x.score < into[lo].score) lo = j; }); into.splice(lo, 1); }
+    }
+  }
+  function highlight(label, score) {
+    if (!recording) return false;
+    var h = { label: String(label || ''), score: +score || 0 };
+    if (hlWait) { if (h.score >= hlWait.score) hlWait = h; return true; }   // one already waiting: this one joins it
+    hlWait = h;
+    hlT = setTimeout(function () {
+      hlT = 0; var w = hlWait; hlWait = null;
+      if (!recording || !w) return;
+      // cut the piece being recorded now, so the highlight ends here, then carry on recording
+      var cut = Promise.resolve();
+      if (rec && !paused) { var old = rec; rec = piece(); cut = new Promise(function (res) { old._done = res; try { old.stop(); } catch (e) { res(); } setTimeout(res, 1500); }); }
+      clearInterval(timer); if (!paused) timer = setInterval(roll, SEG);
+      cut.then(function () { if (recording) grab(w, hls); });
+    }, HL_AFTER);
+    return true;
+  }
+  // this match's highlights, handed over and cleared (pend: one still waiting, grabbed once recording stops)
+  function takeHls() { var m = hls; hls = []; m.pend = hlWait; hlWait = null; clearTimeout(hlT); hlT = 0; return m; }
+  function offer(list) {
+    if (!list.length) return null;
+    var best = 0; list.forEach(function (x, i) { if (x.score >= list[best].score) best = i; });
+    var ui = panel(T('Saving your highlight…', 'Guardando tu jugada…')), mine = box, made = [], busy = false, chips = [];
+    function show(i) {
+      if (busy || box !== mine) return;
+      chips.forEach(function (c, j) { c.style.background = j === i ? '#7dffa8' : 'rgba(255,255,255,.08)'; c.style.color = j === i ? '#06210f' : '#fff'; });
+      var o = { head: T('Your highlight is ready', 'Tu jugada está lista'), sub: list[i].label, file: 'highlight' + (list.length > 1 ? '-' + (i + 1) : ''), title: info[0] + ' highlight' };
+      if (made[i]) return ui.ready(made[i], o);
+      busy = true; ui.busy(T('Saving your highlight…', 'Guardando tu jugada…'), list[i].label);
+      make(list[i].list, ui.progress).then(function (b) { busy = false; made[i] = b; if (box === mine) ui.ready(b, o); }, function () { busy = false; ui.fail(); });
+    }
+    if (list.length > 1) list.forEach(function (x, i) {
+      var c = btn((i + 1) + ' · ' + x.label); c.style.padding = '6px 10px'; c.style.fontSize = '12px'; c.onclick = function () { show(i); }; chips.push(c); ui.chips.appendChild(c);
+    });
+    show(best);
+    return list;
+  }
 
   // ---------------- Frame-rate guard ----------------
   var monOn = false, frames = 0, winT = 0;
@@ -151,8 +218,10 @@
       return new Promise(function (res) { r.onstop = function () { res(new Blob(chunks, { type: OUT_TYPE.split(';')[0] })); }; r.stop(); });
     });
   }
-  function end() {
-    var was = recording; recording = false;
+  // opts.highlightsOnly: offer only highlights; with none, no clip (Shell Crackers: a clip only after a kill streak)
+  function end(opts) {
+    var was = recording, mine = takeHls(); recording = false;
+    if (mine.length || mine.pend || (opts && opts.highlightsOnly)) return halt().then(function () { if (mine.pend) grab(mine.pend, mine); segs = []; return offer(mine); }).catch(function () { return null; });
     if (!was && !segs.length) return Promise.resolve(null);
     return halt().then(function () {
       var list = [], sum = 0;
@@ -173,7 +242,7 @@
       (primary ? 'background:#7dffa8;color:#06210f;border:0' : 'background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)');
     return b;
   }
-  function panel() {
+  function panel(head) {
     close();
     box = document.createElement('div'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', T('Replay clip', 'Clip de repetición'));
     var wide = matchMedia('(min-width:760px)').matches;
@@ -181,7 +250,7 @@
       'width:min(340px,calc(100vw - 24px));padding:12px 14px;border-radius:16px;background:rgba(10,14,28,.95);border:1px solid rgba(125,255,168,.4);' +
       'box-shadow:0 10px 40px rgba(0,0,0,.5);color:#fff;font:500 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .25s';
     var top = document.createElement('div'); top.style.cssText = 'display:flex;align-items:center;gap:8px;margin-bottom:8px';
-    var h = document.createElement('b'); h.textContent = '🎬 ' + T('Making your replay…', 'Preparando tu repetición…'); h.style.flex = '1';
+    var h = document.createElement('b'); h.textContent = '🎬 ' + (head || T('Making your replay…', 'Preparando tu repetición…')); h.style.flex = '1';
     var x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', T('Close', 'Cerrar')); x.setAttribute('data-no-ad-refresh', '');
     x.style.cssText = 'background:none;border:0;color:rgba(255,255,255,.6);font-size:16px;cursor:pointer;padding:2px 4px'; x.onclick = close;
     top.append(h, x);
@@ -191,17 +260,27 @@
     var offL = document.createElement('button'); offL.type = 'button'; offL.textContent = T('Turn off replays', 'Desactivar repeticiones'); offL.setAttribute('data-no-ad-refresh', '');
     offL.style.cssText = 'margin-top:8px;background:none;border:0;padding:0;color:rgba(255,255,255,.55);font:500 12px system-ui,sans-serif;text-decoration:underline;cursor:pointer';
     offL.onclick = function () { api.setOn(false); offL.textContent = T('Replays are off. Turn them on again from a game\'s results.', 'Repeticiones desactivadas.'); };
-    box.append(top, bar, body, offL); (document.body || document.documentElement).appendChild(box);
+    var sub = document.createElement('div'); sub.style.cssText = 'margin:-4px 0 8px;color:#7dffa8;font-weight:800;font-size:13px'; sub.hidden = true;
+    var chips = document.createElement('div'); chips.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px'; chips.hidden = true;
+    box.append(top, sub, chips, bar, body, offL); (document.body || document.documentElement).appendChild(box);
+    function setSub(t) { sub.textContent = t || ''; sub.hidden = !t; }
     return {
+      chips: { appendChild: function (c) { chips.hidden = false; chips.appendChild(c); } },
       progress: function (p) { fill.style.width = Math.round(p * 100) + '%'; },
+      // making another clip in the same panel (highlights): back to the progress bar
+      busy: function (text, s) {
+        if (cleanup) { var c = cleanup; cleanup = null; c(); }
+        body.textContent = ''; h.textContent = '🎬 ' + text; setSub(s); fill.style.width = '0'; if (!bar.parentNode) box.insertBefore(bar, body);
+      },
       fail: function () { h.textContent = T('Couldn\'t make the replay this time.', 'No se pudo hacer la repetición esta vez.'); bar.remove(); hideT = setTimeout(close, 6000); },
-      ready: function (blob) {
+      ready: function (blob, o) {
         if (!box) return;
-        var ext = /mp4/.test(blob.type) ? 'mp4' : 'webm', name = 'ascoding-' + info[1] + '-replay.' + ext, url = URL.createObjectURL(blob), file = null;
+        o = o || {}; if (cleanup) { var c0 = cleanup; cleanup = null; c0(); } body.textContent = '';
+        var ext = /mp4/.test(blob.type) ? 'mp4' : 'webm', name = 'ascoding-' + info[1] + '-' + (o.file || 'replay') + '.' + ext, url = URL.createObjectURL(blob), file = null;
         try { file = new File([blob], name, { type: blob.type }); } catch (e) {}
-        h.textContent = '🎬 ' + T('Your replay is ready', 'Tu repetición está lista'); bar.remove();
+        h.textContent = '🎬 ' + (o.head || T('Your replay is ready', 'Tu repetición está lista')); setSub(o.sub); bar.remove();
         var v = document.createElement('video'); v.src = url; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
-        v.style.cssText = 'width:100%;border-radius:10px;display:block;background:#000;margin-bottom:10px;max-height:180px;object-fit:contain'; v.play().catch(function () {});
+        v.style.cssText = 'width:100%;border-radius:10px;display:block;background:#000;margin-bottom:10px;max-height:' + (innerHeight < 500 ? 110 : 180) + 'px;object-fit:contain'; v.play().catch(function () {});
         // When the panel closes: stop the preview and release the clip (~10 MB) after a moment, so a save in progress finishes.
         cleanup = function () { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} file = null; setTimeout(function () { URL.revokeObjectURL(url); }, 10000); };
         var row = document.createElement('div'); row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
@@ -209,7 +288,7 @@
         var text = T('Watch this, then play it yourself: ', 'Mira esto y luego juégalo tú: ') + 'https://' + URL_TXT;
         function dl() { var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); save.textContent = T('Saved ✓', 'Guardado ✓'); }
         share.onclick = function () {
-          var data = { title: info[0] + ' replay', text: text };
+          var data = { title: o.title || info[0] + ' replay', text: text };
           try { if (file && navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file]; } catch (e) {}
           if (navigator.share && data.files) navigator.share(data).catch(function (e) { if (!e || e.name !== 'AbortError') dl(); });
           else dl();
@@ -219,13 +298,13 @@
         cp.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { cp.textContent = T('Copied ✓', 'Copiado ✓'); }, function () {}); stay(); };
         row.append(share, save, cp); body.append(v, row);
         function stay() { clearTimeout(hideT); hideT = setTimeout(close, 60000); }
-        hideT = setTimeout(close, 30000); box.addEventListener('pointerenter', stay);
+        clearTimeout(hideT); hideT = setTimeout(close, 30000); box.onpointerenter = stay;
       }
     };
   }
 
   var api = {
-    game: GAME, start: start, end: end, stop: stop,
+    game: GAME, start: start, end: end, stop: stop, highlight: highlight,
     get recording() { return recording; }, get supported() { return able; }, get slowOff() { return slowOff; },
     setOn: function (v) { try { localStorage.setItem('replay:on', v ? '1' : '0'); } catch (e) {} if (!v) stop(); }
   };

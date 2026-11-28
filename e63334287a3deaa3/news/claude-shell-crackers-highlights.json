@@ -1,0 +1,17 @@
+{
+  "kind": "feature",
+  "title": "Shell Crackers highlights",
+  "tags": ["Shell Crackers"],
+  "items": [
+    "Go on a great kill streak (5, 8 or 12 in a row, or a triple crack) and the game saves it as a highlight video.",
+    "After the match, watch your best highlights, then save the video or share it with friends.",
+    "Your highlights are made on your own device and never uploaded."
+  ],
+  "es": {
+    "Shell Crackers highlights": "Jugadas destacadas en Shell Crackers",
+    "Shell Crackers": "Shell Crackers",
+    "Go on a great kill streak (5, 8 or 12 in a row, or a triple crack) and the game saves it as a highlight video.": "Haz una gran racha (5, 8 o 12 seguidos, o un triple cascado) y el juego la guarda como video destacado.",
+    "After the match, watch your best highlights, then save the video or share it with friends.": "Al terminar la partida, mira tus mejores jugadas y guarda el video o compártelo con tus amigos.",
+    "Your highlights are made on your own device and never uploaded.": "Tus jugadas se crean en tu propio dispositivo y nunca se suben."
+  }
+}
