@@ -204,7 +204,8 @@ html.tv-on body .wrap > #online > .onl{box-shadow:4px 4px 0 rgba(4,14,40,.45);bo
       ['boostball','Boostball','Rocket-car soccer with a giant ball.',1],
       ['rampline','Rampline','Stunt time trials, online boards and a track builder.',1],
       ['flipline','Chromeline','Neon stunt bike, one button: hold to ride, hold in the air to flip.',1],
-      ['rumble-karts','Rumble Karts','Three-minute kart brawls with weapons.',1]
+      ['rumble-karts','Rumble Karts','Three-minute kart brawls with weapons.',1],
+      ['quizstream','Quizstream','Slipstream with your class\'s own questions. Right answers boost you.',1]
     ],'cars'],
     ['Shoot, build and outlast',[
       ['shell-crackers','Shell Crackers','First-person egg shooter. Crack the most shells before the clock runs out.',1],
@@ -372,7 +373,7 @@ html.tv-on body .wrap > #online > .onl{box-shadow:4px 4px 0 rgba(4,14,40,.45);bo
   $('back').onclick=function(){history.back()};
 
   // An invite link (#<room>) opens its game straight away. Room codes start with the game's prefix; any other code is a Rumble Karts room.
-  var PREFIX={tv:'trivium',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',hp:'hush-pools',vq:'sky-duel',qg:'putterby'};
+  var PREFIX={tv:'trivium',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream'};
   // Party invites (#pt-<code>) don't open a game: they join the party in the Party panel below. Aisle invites (#xj-) open the Aisle window (aisles.js).
   // A typed game address (ascoding11.com/slipstream) opened on a phone arrives here from the home page as #play=<folder>.
   var typedGame=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);

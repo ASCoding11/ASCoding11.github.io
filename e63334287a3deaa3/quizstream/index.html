@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quizstream</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#05070b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&display=swap">
+<style>
+/* Quizstream: the class quiz version of Slipstream (see README). This page is the pit wall: make a question set, share
+   its code, join one, and watch the class board. The race itself is Slipstream, framed full-screen in #play with
+   ?quiz=1; quiz.js (this folder) is the quiz layer Slipstream loads. Colours and type follow Slipstream. */
+:root{
+  --ink:#f3f5f9;--ink-2:rgba(243,245,249,.68);--ink-3:rgba(243,245,249,.42);
+  --red:#ff2a36;--green:#2fd36b;--purple:#b06bff;--yellow:#ffd21f;--cyan:#3fd2ff;
+  --bg:#05070b;--panel:#0f131c;--panel-2:#161b27;--line:rgba(243,245,249,.14);
+  --f:'Titillium Web',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-tap-highlight-color:transparent}
+body{background:
+  linear-gradient(115deg,transparent 0 62%,rgba(255,42,54,.16) 62% 64%,transparent 64% 67%,rgba(255,210,31,.12) 67% 68%,transparent 68%) fixed,
+  radial-gradient(1200px 600px at 80% -10%,rgba(63,210,255,.12),transparent 60%) fixed,var(--bg)}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:28px clamp(14px,4vw,32px) 60px;padding-left:max(clamp(14px,4vw,32px),env(safe-area-inset-left));padding-right:max(clamp(14px,4vw,32px),env(safe-area-inset-right))}
+.logo{font-size:clamp(40px,9vw,64px);font-weight:900;font-style:italic;letter-spacing:-.02em;line-height:.9;margin:0}
+.logo span{color:var(--red)}
+.kick{color:var(--ink-2);font-size:17px;margin:10px 0 22px;max-width:56ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 16px}
+.card h2{margin:0 0 4px;font-size:22px;font-weight:900;letter-spacing:.01em}
+.card>p.sub{margin:0 0 14px;color:var(--ink-2)}
+label.f{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:12px 0 5px}
+input.t,textarea.t,select.t{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:0}
+input.t:focus,textarea.t:focus,select.t:focus{border-color:var(--cyan)}
+textarea.t{resize:vertical;min-height:46px;line-height:1.3}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button.cta,button.ghost{border:0;border-radius:10px;padding:11px 16px;font-weight:900;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+button.cta{background:var(--red);color:#fff;box-shadow:0 6px 20px rgba(255,42,54,.3)}
+button.cta:hover{filter:brightness(1.1)}
+button.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line)}
+button.ghost:hover{background:rgba(255,255,255,.14)}
+button.small{padding:6px 10px;font-size:13px}
+button:disabled{opacity:.5;cursor:default}
+.msg{margin:10px 0 0;color:var(--ink-2);font-size:14px;min-height:18px}
+.msg.err{color:#ffb3b8}
+.view[hidden]{display:none}
+.back{background:none;border:0;color:var(--ink-2);font-weight:700;cursor:pointer;padding:0;margin:0 0 14px}
+.back:hover{color:var(--ink)}
+/* the code a class types in */
+.codebox{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;background:var(--panel-2);border:1px dashed rgba(255,210,31,.5);border-radius:14px;padding:14px 16px;margin-top:6px}
+.codebox .code{font-size:40px;font-weight:900;letter-spacing:.14em;color:var(--yellow);line-height:1;font-variant-numeric:tabular-nums}
+.codebox p{margin:0;color:var(--ink-2);font-size:14px;flex:1;min-width:220px;overflow-wrap:anywhere}
+.codebox p b{color:var(--ink)}
+/* the editor */
+.q{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px;background:var(--panel-2)}
+.q .hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.q .hd b{font-weight:900;color:var(--ink-3);letter-spacing:.08em;font-size:12px}
+.q .hd button{margin-left:auto}
+.q .ans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.q .ans input.right{border-color:rgba(47,211,107,.7);background:rgba(47,211,107,.1)}
+.q.bad{border-color:var(--red)}
+details.paste{margin-top:8px}
+details.paste summary{cursor:pointer;font-weight:700;color:var(--ink-2)}
+details.paste pre{margin:8px 0;padding:10px;border-radius:10px;background:rgba(255,255,255,.05);font:13px/1.4 ui-monospace,monospace;white-space:pre-wrap;color:var(--ink-2)}
+.sets{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.sets li{display:flex;gap:10px;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.sets li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.sets li small{color:var(--ink-3);font-weight:600}
+/* the class board */
+.boardWrap{overflow-x:auto;margin-top:10px}
+table.board{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.board th{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.board td{padding:8px;text-align:right;border-bottom:1px solid rgba(243,245,249,.07);white-space:nowrap}
+table.board th:nth-child(2),table.board td:nth-child(2){text-align:left;width:99%}
+table.board td:first-child,table.board th:first-child{text-align:center;color:var(--ink-3);font-weight:900}
+table.board tr.me td{background:rgba(255,210,31,.1)} table.board tr.me td:nth-child(2){color:var(--yellow);font-weight:700}
+table.board td.ok{color:#8df0b4;font-weight:900}
+.empty{color:var(--ink-3);padding:14px 0 4px}
+.how{margin:0;padding-left:20px;color:var(--ink-2);line-height:1.5}
+/* the race */
+#play{position:fixed;inset:0;z-index:50;background:#05070b}
+#play[hidden]{display:none}
+#play iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:560px){.split,.q .ans{grid-template-columns:1fr}.codebox .code{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="logo">QUIZ<span>STREAM</span></h1>
+  <p class="kick">A Slipstream race where right answers are horsepower. Every question you get right makes your boost stronger.</p>
+
+  <!-- 1. the start: join a set, or make one -->
+  <div class="view" id="vHome">
+    <section class="card">
+      <h2>Join your class</h2>
+      <p class="sub">Type your name and the code your teacher gave you.</p>
+      <div class="split">
+        <div><label class="f" for="name">Your name</label><input class="t" id="name" maxlength="14" placeholder="First name" autocomplete="off" spellcheck="false"></div>
+        <div><label class="f" for="code">Class code</label><input class="t" id="code" maxlength="8" placeholder="e.g. KT7M2P" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.12em;font-weight:900"></div>
+      </div>
+      <div class="row"><button class="cta" id="join" type="button">Join</button></div>
+      <p class="msg" id="homeMsg"></p>
+    </section>
+    <section class="card">
+      <h2>Make a question set</h2>
+      <p class="sub">For teachers, or whoever is running the game: write the questions, then share one code with the class.</p>
+      <div class="row" style="margin-top:0"><button class="ghost" id="newSet" type="button">+ New question set</button></div>
+      <ul class="sets" id="sets"></ul>
+    </section>
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="how">
+        <li>You race in Slipstream, on your own against bots or in a room with classmates.</li>
+        <li>Every few seconds a question pops up. A bot drives your car while you read, so take a breath.</li>
+        <li>A right answer raises your boost level (up to 5) and refills your ERS. A wrong one drops it a level and shows you the answer.</li>
+        <li>Questions you miss come back later in the race.</li>
+      </ol>
+    </section>
+  </div>
+
+  <!-- 2. the editor -->
+  <div class="view" id="vEdit" hidden>
+    <button class="back" id="editBack" type="button">← Back</button>
+    <section class="card">
+      <h2>Question set</h2>
+      <div class="split">
+        <div><label class="f" for="setTitle">Title</label><input class="t" id="setTitle" maxlength="60" placeholder="e.g. Chapter 4 vocabulary"></div>
+        <div><label class="f" for="setSecs">Time to answer</label><select class="t" id="setSecs"><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20" selected>20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option></select></div>
+      </div>
+      <label class="f">Questions</label>
+      <p class="sub" style="margin:0 0 10px;color:var(--ink-2)">The green box is the right answer. Add one to three wrong answers; they are shuffled in the race.</p>
+      <div id="qs"></div>
+      <div class="row" style="margin-top:4px"><button class="ghost" id="addQ" type="button">+ Add a question</button></div>
+      <details class="paste">
+        <summary>Paste a list of questions</summary>
+        <pre>Which word is a noun?
+river
+quickly
+bright
+
+What is a synonym for "happy"?
+joyful
+weary</pre>
+        <p class="sub" style="margin:0 0 8px;color:var(--ink-2)">One question per block, with a blank line between blocks: the question, then the right answer, then the wrong answers, each on its own line.</p>
+        <textarea class="t" id="pasteBox" rows="6" placeholder="Paste here"></textarea>
+        <div class="row" style="margin-top:8px"><button class="ghost small" id="pasteAdd" type="button">Add these questions</button></div>
+      </details>
+      <div class="row"><button class="cta" id="share" type="button">Save and get a class code</button><button class="ghost" id="delSet" type="button">Delete this set</button></div>
+      <p class="msg" id="editMsg"></p>
+    </section>
+  </div>
+
+  <!-- 3. a set: race buttons and the class board -->
+  <div class="view" id="vSet" hidden>
+    <button class="back" id="setBack" type="button">← Back</button>
+    <section class="card">
+      <h2 id="lobTitle">Question set</h2>
+      <p class="sub" id="lobSub"></p>
+      <div id="shareBox" hidden>
+        <div class="codebox"><div class="code" id="shareCode"></div><p id="shareHow"></p></div>
+        <div class="row"><button class="ghost small" id="copyLink" type="button">Copy the class link</button><button class="ghost small" id="editSet" type="button">Edit the questions</button></div>
+      </div>
+      <div id="linkBox" hidden>
+        <p class="msg err" id="linkWhy" style="margin-top:0"></p>
+        <div class="row"><button class="ghost small" id="copyPacked" type="button">Copy a link with the questions inside</button><button class="ghost small" id="editSet2" type="button">Edit the questions</button></div>
+      </div>
+      <label class="f" for="name2">Your name</label>
+      <input class="t" id="name2" maxlength="14" placeholder="First name" autocomplete="off" spellcheck="false" style="max-width:260px">
+      <div class="row">
+        <button class="cta" id="solo" type="button">Race on your own</button>
+        <button class="ghost" id="together" type="button">Race the class</button>
+        <select class="t" id="roomSel" aria-label="Room" style="width:auto"><option value="a">Room A</option><option value="b">Room B</option><option value="c">Room C</option><option value="d">Room D</option></select>
+      </div>
+      <p class="msg" id="setMsg">A room holds 22 cars, and bots fill the empty seats. Bigger classes can split between rooms.</p>
+    </section>
+    <section class="card" id="boardCard">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <h2 style="margin:0;flex:1">Class board</h2>
+        <select class="t" id="boardWhen" aria-label="Show" style="width:auto"><option value="day">Today</option><option value="all">Everyone so far</option></select>
+      </div>
+      <div class="boardWrap"><table class="board"><thead><tr><th>#</th><th>Name</th><th>Right</th><th>Wrong</th><th>Score</th><th>Top boost</th><th>Races</th><th>Best finish</th></tr></thead><tbody id="boardRows"></tbody></table></div>
+      <p class="empty" id="boardEmpty">Nobody has answered a question yet. Names appear here as soon as they do.</p>
+    </section>
+  </div>
+</div>
+
+<div id="play" hidden><iframe id="game" title="Quizstream race" allow="fullscreen; autoplay; gamepad; clipboard-write" allowfullscreen></iframe></div>
+
+<script>
+(function(){
+'use strict';
+// =====================================================================
+//  Firebase (same project and Realtime Database rules as Rumble Karts and Slipstream; see README: Quizstream).
+//  A set lives in its maker's own node, rooms/qz-<code>/players/<uid>, and each player's score in their own node
+//  in the same room, so the existing rules cover it. Nothing here changes the rules or the config.
+// =====================================================================
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM",
+  authDomain:"rumblekarts.firebaseapp.com",
+  databaseURL:"https://rumblekarts-default-rtdb.firebaseio.com",
+  projectId:"rumblekarts",
+  storageBucket:"rumblekarts.firebasestorage.app",
+  messagingSenderId:"910009166464",
+  appId:"1:910009166464:web:cb0f8872c8f06749fc9465"
+};
+const FIREBASE_SDK='https://www.gstatic.com/firebasejs/10.12.2/';
+const NET='Couldn’t reach the game database. If you’re on a school network it may be blocking it; try another network.';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const ls={
+  get(k,d){try{const v=localStorage.getItem('quizstream:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('quizstream:'+k,JSON.stringify(v))}catch(e){}},
+  del(k){try{localStorage.removeItem('quizstream:'+k)}catch(e){}}
+};
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error(NET));document.head.appendChild(s)})}
+function timeout(p,ms){let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(new Error(NET)),ms)})]).finally(()=>clearTimeout(t))}
+
+let db=null,uid='',offset=0,booting=null;
+const now=()=>Date.now()+offset;
+function boot(){
+  if(booting)return booting;
+  booting=(async()=>{
+    if(!window.firebase||!firebase.auth){await loadScript(FIREBASE_SDK+'firebase-app-compat.js');await loadScript(FIREBASE_SDK+'firebase-auth-compat.js')}
+    if(!firebase.database)await loadScript(FIREBASE_SDK+'firebase-database-compat.js');
+    const app=firebase.apps.length?firebase.app():firebase.initializeApp(FIREBASE_CONFIG),auth=app.auth();
+    // signing in can take 10-20 s on a slow phone on school Wi-Fi: give it 25 s, like the games
+    await timeout(new Promise(r=>{const s=auth.onAuthStateChanged(()=>{s();r()})}),25000);
+    if(!auth.currentUser)await timeout(auth.signInAnonymously(),25000);
+    uid=auth.currentUser.uid;
+    db=app.database(FIREBASE_CONFIG.databaseURL);
+    await new Promise(res=>{setTimeout(res,3000);db.ref('.info/serverTimeOffset').once('value',s=>{offset=s.val()||0;res()})});
+  })();
+  booting.catch(()=>{booting=null});
+  return booting;
+}
+
+// =====================================================================
+//  Sets
+//  In this page a set is {title, secs, q:[{q, a:[right, wrong, …]}]}. Sent or stored it is packed small:
+//  {t, s, q:[[question, right, wrong, …], …]} as JSON.
+// =====================================================================
+const MAX_Q=60,Q_LEN=300,A_LEN=120,CHUNK=4500;
+const ALPHA='abcdefghjkmnpqrstuvwxyz23456789';   // no i, l, o, 0 or 1: nothing to misread on a whiteboard
+function strHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+// A class code is four random characters and two that come from its maker's account, so only the maker's node is read
+// as the set: somebody else who joins the room can't swap the questions.
+function check(u){const h=strHash('qz:'+u);return ALPHA[h%31]+ALPHA[Math.floor(h/31)%31]}
+function randCode(){let s='';for(let i=0;i<4;i++)s+=ALPHA[Math.floor(Math.random()*31)];return s}
+function cleanCode(s){return String(s||'').toLowerCase().replace(/^qz-/,'').replace(/[^a-z0-9]/g,'').slice(0,6)}
+function tidy(s,n){return String(s==null?'':s).replace(/[\u0000-\u001f]+/g,' ').replace(/\s+/g,' ').trim().slice(0,n)}
+// Anything read from a link or the database goes through here before it is used.
+function cleanSet(o){
+  if(!o||typeof o!=='object')return null;
+  const out={title:tidy(o.title!=null?o.title:o.t,60),secs:Math.max(8,Math.min(60,+(o.secs!=null?o.secs:o.s)||20)),q:[]};
+  for(const r of Array.isArray(o.q)?o.q:[]){
+    let q,a;
+    if(Array.isArray(r)){q=r[0];a=r.slice(1)}else if(r&&typeof r==='object'){q=r.q;a=Array.isArray(r.a)?r.a:[]}else continue;
+    q=tidy(q,Q_LEN);a=a.map(x=>tidy(x,A_LEN)).filter(Boolean).slice(0,4);
+    if(q&&a.length>=2&&out.q.length<MAX_Q)out.q.push({q,a});
+  }
+  return out.q.length?out:null;
+}
+function pack(set){return JSON.stringify({t:set.title,s:set.secs,q:set.q.map(r=>[r.q].concat(r.a))})}
+function unb64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');return new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))}
+function b64big(s){const u=new TextEncoder().encode(s);let o='';for(let i=0;i<u.length;i+=6000)o+=String.fromCharCode.apply(null,u.subarray(i,i+6000));return btoa(o).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+const COLORS=['#ff2a36','#3fd2ff','#2fd36b','#ffd21f','#b06bff','#ff7a1a'];
+const myColor=()=>COLORS[strHash(uid||'x')%COLORS.length];
+function baseNode(){return {n:myName()||'Driver',c:myColor(),x:0,z:0,h:0,ts:Math.round(now())}}
+
+// ---------- names ----------
+function myName(){return tidy(ls.get('name',''),14)}
+function readName(el){
+  let n=tidy(el.value,14).replace(/[<>]/g,'');
+  if(n&&window.NameFilter)n=NameFilter.clean(n);
+  ls.set('name',n);$('name').value=n;$('name2').value=n;
+  return n;
+}
+
+// ---------- my own sets (this browser) ----------
+// [{id, title, secs, q, code, uid}]: code and uid once it has been shared, so saving again keeps the same class code.
+let mine=ls.get('sets',[]);if(!Array.isArray(mine))mine=[];
+function saveMine(){ls.set('sets',mine)}
+function drawSets(){
+  $('sets').innerHTML=mine.map((s,i)=>'<li><span>'+esc(s.title||'Untitled set')+' <small>· '+s.q.length+' question'+(s.q.length===1?'':'s')+(s.code?' · code '+esc(s.code.toUpperCase()):'')+'</small></span>'+
+    (s.code?'<button class="ghost small" data-open="'+i+'" type="button">Class board</button>':'')+'<button class="ghost small" data-edit="'+i+'" type="button">Edit</button></li>').join('');
+}
+$('sets').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.edit!=null)openEditor(mine[+b.dataset.edit]);
+  else if(b.dataset.open!=null){const s=mine[+b.dataset.open];openSet(cleanSet(s),s.code,true)}
+});
+
+// =====================================================================
+//  Views
+// =====================================================================
+function view(id){for(const v of ['vHome','vEdit','vSet'])$(v).hidden=v!==id;window.scrollTo(0,0)}
+function say(id,t,err){const m=$(id);m.textContent=t||'';m.classList.toggle('err',!!err)}
+
+// ---------- editor ----------
+let editing=null;
+function qRow(r){
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML='<div class="hd"><b></b><button class="ghost small" type="button" data-del>Remove</button></div>'+
+    '<textarea class="t" rows="2" maxlength="'+Q_LEN+'" placeholder="Question" aria-label="Question"></textarea>'+
+    '<div class="ans"><input class="t right" maxlength="'+A_LEN+'" placeholder="Right answer" aria-label="Right answer">'+
+    [1,2,3].map(i=>'<input class="t" maxlength="'+A_LEN+'" placeholder="Wrong answer'+(i>1?' (optional)':'')+'" aria-label="Wrong answer '+i+'">').join('')+'</div>';
+  d.querySelector('textarea').value=r?r.q:'';
+  d.querySelectorAll('input').forEach((el,i)=>{el.value=r&&r.a[i]||''});
+  return d;
+}
+function renumber(){[...$('qs').children].forEach((d,i)=>{d.querySelector('.hd b').textContent='QUESTION '+(i+1)})}
+function addRow(r){if($('qs').children.length>=MAX_Q){say('editMsg','A set holds up to '+MAX_Q+' questions.',true);return null}const d=qRow(r);$('qs').appendChild(d);renumber();return d}
+function openEditor(s){
+  editing=s||{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:'',secs:20,q:[]};
+  $('setTitle').value=editing.title||'';$('setSecs').value=String(editing.secs||20);if(!$('setSecs').value)$('setSecs').value='20';
+  $('qs').innerHTML='';(editing.q.length?editing.q:[null,null,null]).forEach(addRow);
+  $('pasteBox').value='';$('share').textContent=editing.code?'Save changes':'Save and get a class code';
+  $('delSet').hidden=!mine.includes(editing);
+  say('editMsg','');view('vEdit');
+}
+// what is on screen, as a set; half-filled questions are outlined and reported
+function readEditor(){
+  const q=[];let bad=0;
+  for(const d of $('qs').children){
+    const text=tidy(d.querySelector('textarea').value,Q_LEN),a=[...d.querySelectorAll('input')].map(el=>tidy(el.value,A_LEN));
+    const right=a[0],wrong=a.slice(1).filter(Boolean),blank=!text&&!right&&!wrong.length;
+    const ok=text&&right&&wrong.length>=1&&!wrong.includes(right);
+    d.classList.toggle('bad',!blank&&!ok);
+    if(blank)continue;
+    if(ok)q.push({q:text,a:[right].concat(wrong)});else bad++;
+  }
+  return {title:tidy($('setTitle').value,60),secs:+$('setSecs').value||20,q,bad};
+}
+function keepDraft(){
+  const r=readEditor();editing.title=r.title;editing.secs=r.secs;editing.q=r.q;
+  if(r.q.length||r.title){if(!mine.includes(editing))mine.unshift(editing);saveMine()}
+  return r;
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){b.closest('.q').remove();renumber()}});
+$('addQ').onclick=()=>{const d=addRow(null);if(d)d.querySelector('textarea').focus()};
+$('pasteAdd').onclick=()=>{
+  const blocks=$('pasteBox').value.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.split('\n').map(l=>tidy(l,Q_LEN)).filter(Boolean)).filter(b=>b.length);
+  let n=0,skip=0;
+  // empty rows at the end make room first
+  [...$('qs').children].forEach(d=>{if(!d.querySelector('textarea').value.trim()&&![...d.querySelectorAll('input')].some(i=>i.value.trim()))d.remove()});
+  for(const b of blocks){if(b.length<3){skip++;continue}if(!addRow({q:b[0],a:b.slice(1,5)}))break;n++}
+  renumber();
+  if(n)$('pasteBox').value='';
+  say('editMsg',n?'Added '+n+' question'+(n===1?'':'s')+'.'+(skip?' Skipped '+skip+' with fewer than two answers.':''):'Nothing to add yet: each question needs a right answer and at least one wrong answer under it.',!n);
+};
+$('editBack').onclick=()=>{keepDraft();drawSets();view('vHome')};
+$('delSet').onclick=()=>{
+  if(!confirm('Delete this question set from this browser? Its class code stops being yours to edit.'))return;
+  mine=mine.filter(s=>s!==editing);saveMine();drawSets();view('vHome');
+};
+$('newSet').onclick=()=>openEditor(null);
+$('share').onclick=async()=>{
+  const r=keepDraft();
+  if(r.bad)return say('editMsg','The outlined questions need a question, a right answer and at least one different wrong answer.',true);
+  if(!r.q.length)return say('editMsg','Add at least one question first.',true);
+  if(!r.title){editing.title='Question set';$('setTitle').value=editing.title;saveMine()}
+  const set=cleanSet(editing);
+  $('share').disabled=true;say('editMsg','Saving…');
+  let why='';
+  try{
+    await boot();
+    // a set shared from this account before keeps its code; otherwise find a free one
+    let code=editing.code&&editing.uid===uid?editing.code:'';
+    for(let i=0;i<6&&!code;i++){
+      const c=randCode()+check(uid),s=await timeout(db.ref('rooms/qz-'+c+'/players').once('value'),10000);
+      if(!s.exists())code=c;
+    }
+    if(!code)throw new Error('Couldn’t find a free class code. Try again.');
+    const body=pack(set),parts=[];
+    for(let i=0;i<body.length;i+=CHUNK)parts.push(body.slice(i,i+CHUNK));
+    // long sets are split: the first piece in the class room, the rest in rooms/qz-<code>-<n>
+    for(let i=parts.length-1;i>=0;i--){
+      const node=Object.assign(baseNode(),{r:'t',k:parts.length,q:parts[i]});
+      await timeout(db.ref('rooms/qz-'+code+(i?'-'+i:'')+'/players/'+uid).set(node),12000);
+    }
+    editing.code=code;editing.uid=uid;saveMine();
+  }catch(err){
+    why=err&&err.message===NET?NET:'The class code couldn’t be saved ('+(err&&(err.code||err.message)||'error')+').';
+  }
+  $('share').disabled=false;say('editMsg','');drawSets();
+  openSet(set,why?'':editing.code,true,why);
+};
+
+// ---------- a set's page ----------
+let set=null,code='',owner=false,boardRef=null,boardVal=null,packed='';
+function openSet(s,c,own,why){
+  if(!s)return;
+  set=s;code=c||'';owner=!!own;packed=location.origin+location.pathname+'#set='+b64big(pack(s));
+  $('lobTitle').textContent=s.title||'Question set';
+  $('lobSub').textContent=s.q.length+' question'+(s.q.length===1?'':'s')+' · '+s.secs+' seconds each';
+  $('shareBox').hidden=!(owner&&code);$('linkBox').hidden=!(owner&&!code);
+  if(owner&&code){
+    $('shareCode').textContent=code.toUpperCase();
+    $('shareHow').innerHTML='Tell the class to open <b>'+esc(location.host)+'/quizstream</b> and type this code, or send them the class link.';
+  }
+  if(owner&&!code)$('linkWhy').textContent=(why||'This set has no class code.')+' You can still send the class a link that carries the questions; there is no class board that way.';
+  $('boardCard').hidden=!code;
+  $('name2').value=myName();
+  say('setMsg','A room holds 22 cars, and bots fill the empty seats. Bigger classes can split between rooms.');
+  watchBoard();view('vSet');
+}
+// The class link opens this page itself, so a class needs nothing but the link (an invite through the home page,
+// /#qz-<code>, also works, but waits behind the Back Room's door like every other invite).
+function classLink(){return location.origin+location.pathname+'#qz-'+code}
+async function copy(text,id,done){
+  try{await navigator.clipboard.writeText(text);say(id,done)}
+  catch(e){prompt('Copy this link:',text)}
+}
+$('copyLink').onclick=()=>copy(classLink(),'setMsg','Class link copied.');
+$('copyPacked').onclick=()=>copy(packed,'setMsg','Link copied. Anyone who opens it gets these questions.');
+$('editSet').onclick=$('editSet2').onclick=()=>{const s=mine.find(m=>m.code&&m.code===code)||editing;if(s)openEditor(s)};
+$('setBack').onclick=()=>{stopBoard();drawSets();view('vHome');try{history.replaceState(null,'',location.pathname)}catch(e){}};
+
+// ---------- joining with a code ----------
+async function fetchSet(c){
+  await boot();
+  const s=await timeout(db.ref('rooms/qz-'+c+'/players').once('value'),12000),v=s.val()||{};
+  const tu=Object.keys(v).sort().find(u=>v[u]&&v[u].r==='t'&&typeof v[u].q==='string'&&check(u)===c.slice(4));
+  if(!tu)throw new Error('No class is using the code '+c.toUpperCase()+'. Check it with your teacher.');
+  let body=v[tu].q;const k=Math.min(40,v[tu].k|0);
+  for(let i=1;i<k;i++){
+    const p=await timeout(db.ref('rooms/qz-'+c+'-'+i+'/players/'+tu+'/q').once('value'),12000);
+    body+=p.val()||'';
+  }
+  let o=null;try{o=cleanSet(JSON.parse(body))}catch(e){}
+  if(!o)throw new Error('That set couldn’t be read. Ask your teacher to save it again.');
+  return {set:o,own:tu===uid};
+}
+async function join(c){
+  c=cleanCode(c);$('code').value=c.toUpperCase();
+  if(c.length!==6)return say('homeMsg','Type the 6-character class code.',true);
+  $('join').disabled=true;say('homeMsg','Finding your class…');
+  try{const r=await fetchSet(c);say('homeMsg','');openSet(r.set,c,r.own)}
+  catch(err){say('homeMsg',err.message||String(err),true)}
+  $('join').disabled=false;
+}
+$('join').onclick=()=>{readName($('name'));join($('code').value)};
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')$('join').click()});
+$('name').addEventListener('change',()=>readName($('name')));
+$('name2').addEventListener('change',()=>readName($('name2')));
+
+// ---------- the class board ----------
+// Every player's own node in rooms/qz-<code>/players: ok right answers, no wrong ones, rc races finished,
+// bp best finishing place, lv highest boost level reached, ts last change. Read live while this page is open.
+function stopBoard(){if(boardRef){boardRef.off();boardRef=null}boardVal=null}
+function watchBoard(){
+  stopBoard();drawBoard();
+  if(!code)return;
+  const c=code;
+  boot().then(()=>{
+    if(code!==c||boardRef)return;
+    boardRef=db.ref('rooms/qz-'+c+'/players');
+    boardRef.on('value',s=>{boardVal=s.val()||{};drawBoard()},()=>{});
+  }).catch(()=>{});
+}
+function drawBoard(){
+  const v=boardVal||{},day=$('boardWhen').value==='day',t=now();
+  const rows=Object.keys(v).map(u=>Object.assign({u},v[u])).filter(r=>r&&((r.ok|0)+(r.no|0))>0&&(!day||t-(+r.ts||0)<16*3600e3));
+  rows.sort((a,b)=>(b.ok|0)-(a.ok|0)||(a.no|0)-(b.no|0)||String(a.n).localeCompare(String(b.n)));
+  $('boardRows').innerHTML=rows.map((r,i)=>{
+    const ok=r.ok|0,no=r.no|0,n=window.NameFilter?NameFilter.clean(tidy(r.n,14)):tidy(r.n,14);
+    return '<tr class="'+(r.u===uid?'me':'')+'"><td>'+(i+1)+'</td><td>'+esc(n||'Driver')+(r.u===uid?' (you)':'')+'</td><td class="ok">'+ok+'</td><td>'+no+'</td><td>'+Math.round(100*ok/(ok+no))+'%</td><td>'+
+      Math.max(0,Math.min(5,r.lv|0))+'</td><td>'+(r.rc|0)+'</td><td>'+((r.bp|0)>0?'P'+(r.bp|0):'–')+'</td></tr>';
+  }).join('');
+  $('boardEmpty').hidden=rows.length>0;
+}
+$('boardWhen').onchange=drawBoard;
+
+// =====================================================================
+//  The race: Slipstream, full-screen, with ?quiz=1. It reads window.QuizstreamHost (see quiz.js).
+// =====================================================================
+// My numbers for a set add up across races and visits: `base` is what was saved before this race began, and quiz.js
+// reports this race session's totals, which are added on top.
+let base=null,lastPush=0,pushT=0;
+function scoreKey(){return 'me:'+(code||'link-'+strHash(pack(set)).toString(36))}
+function progress(o){
+  const m={ok:base.ok+(o.ok|0),no:base.no+(o.no|0),rc:base.rc+(o.rc|0),lv:Math.max(base.lv,o.lv|0),bp:base.bp&&o.bp?Math.min(base.bp,o.bp):(base.bp||o.bp||0)};
+  ls.set(scoreKey(),m);
+  if(!code||!db)return;
+  // at most one write every 2 s; the last one always goes out
+  clearTimeout(pushT);
+  const go=()=>{lastPush=Date.now();db.ref('rooms/qz-'+code+'/players/'+uid).update(Object.assign(baseNode(),m)).catch(()=>{})};
+  const waitMs=2000-(Date.now()-lastPush);
+  if(waitMs<=0)go();else pushT=setTimeout(go,waitMs);
+}
+function startRace(together){
+  const n=readName($('name2'));
+  if(!n){$('name2').focus();return say('setMsg','Type your name first, so the class board knows who you are.',true)}
+  const b=ls.get(scoreKey(),null)||{};base={ok:b.ok|0,no:b.no|0,rc:b.rc|0,lv:b.lv|0,bp:b.bp|0};
+  const room=together?'qz'+(code||strHash(pack(set)).toString(36))+$('roomSel').value:'';
+  window.QuizstreamHost={set,name:n,room,progress,exit:endRace};
+  $('game').src='../slipstream/?quiz=1'+(room?'#ss-'+room:'');
+  $('play').hidden=false;document.documentElement.style.overflow='hidden';
+  $('game').focus();
+}
+function endRace(){
+  $('play').hidden=true;document.documentElement.style.overflow='';
+  $('game').src='about:blank';
+  drawBoard();
+}
+$('solo').onclick=()=>startRace(false);
+$('together').onclick=()=>startRace(true);
+
+// =====================================================================
+//  Start: a class link (#qz-<code>), a link with the questions inside (#set=…), or the plain page
+// =====================================================================
+$('name').value=$('name2').value=myName();
+$('roomSel').value=ls.get('room','a');$('roomSel').onchange=()=>ls.set('room',$('roomSel').value);
+drawSets();
+const hash=location.hash;
+const mSet=/^#set=([A-Za-z0-9_-]+)$/.exec(hash),mCode=/^#qz-([a-z0-9]{6})$/i.exec(hash);
+if(mSet){
+  let o=null;try{o=cleanSet(JSON.parse(unb64(mSet[1])))}catch(e){}
+  if(o)openSet(o,'',false);else say('homeMsg','That link’s questions couldn’t be read. Ask for it again.',true);
+}else if(mCode){
+  $('code').value=mCode[1].toUpperCase();
+  if(myName())join(mCode[1]);else{say('homeMsg','Type your name, then press Join.');$('name').focus()}
+}
+})();
+</script>
+<script src="/analytics/tracker.js" data-site="quizstream" defer></script>
+</body>
+</html>

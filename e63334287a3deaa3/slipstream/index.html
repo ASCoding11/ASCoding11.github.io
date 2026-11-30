@@ -422,6 +422,12 @@ const $=id=>document.getElementById(id);
 // in the room wears something (see the boot code at the end). Until then COS is null, every `if(COS)` in this file is
 // skipped, and the game is exactly as it was.
 let COS=null;
+// Quizstream (../quizstream/, see README): the class quiz version of this game. That page opens this one with ?quiz=1
+// and ../quizstream/quiz.js is loaded at the end of this script; every hook here is `if(QUIZ)` or `QUIZ_ON`. A right
+// answer raises the player's own boost level (c.qb, 0 to 5: a stronger, faster boost, see physics), a bot drives the
+// car while a question is on screen, and because of that nothing from a quiz race counts for the leaderboards, ranked
+// ratings or sponsor challenges. Without ?quiz=1 nothing is loaded and the game is unchanged.
+const QUIZ_ON=/[?&]quiz=/.test(location.search);let QUIZ=null;
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -551,6 +557,7 @@ const VMAX=92;         // ~331 km/h
 const ACC=15, BRAKE=44;
 const G0=17, DF=.0052; // lateral grip: G0 + DF*v^2 (downforce)
 const ERS_USE=.2, ERS_IDLE=.02, ERS_REGEN=.24;
+const QUIZ_V=.026, QUIZ_ACC=.3; // Quizstream only: each quiz boost level (c.qb) adds 2.6% top speed and 30% push to a boost
 const BOOST_ACC=13, BOOST_KICK=10, BOOST_V=1.14; // boost: extra push, a surge in the first half second, +14% top speed
 const GRID_GAP=8, GRID_FRONT=12;
 const SURF={grip:[1,.94,.58,.42],vmax:[1,1,.56,.33],drag:[0,.4,3.2,9.5]};
@@ -767,9 +774,9 @@ function physics(c,inp,dt,live){
   if(c.boost)c.ers=Math.max(0,c.ers-ERS_USE*dt);
   else c.ers=Math.min(1,c.ers+(inp.brk>.1&&c.v>10?ERS_REGEN*inp.brk:ERS_IDLE)*dt);
   if(!live){c.v=0;return}
-  const vmax=VMAX*SURF.vmax[s]*(1+.075*c.slip)*(c.boost?BOOST_V:1)*(c.drsOpen?DRS_V:1)*(c.vcap||1);
+  const vmax=VMAX*SURF.vmax[s]*(1+.075*c.slip)*(c.boost?BOOST_V+(c.qb||0)*QUIZ_V:1)*(c.drsOpen?DRS_V:1)*(c.vcap||1);
   let a=0;
-  if(c.v>=-.3)a+=(c.boost?1:inp.thr)*(ACC+(c.boost?BOOST_ACC+(c.boostT<.5?BOOST_KICK:0):0))*Math.max(0,1-(c.v/vmax)*(c.v/vmax));
+  if(c.v>=-.3)a+=(c.boost?1:inp.thr)*(ACC+(c.boost?BOOST_ACC*(1+(c.qb||0)*QUIZ_ACC)+(c.boostT<.5?BOOST_KICK:0):0))*Math.max(0,1-(c.v/vmax)*(c.v/vmax));
   else if(inp.thr)a+=16;
   if(c.v>vmax)a-=(c.v-vmax)*1.3;
   if(inp.brk>0){if(c.v>.3)a-=inp.brk*BRAKE*(s>=2?.55:1);else if(!inp.thr)a-=7*inp.brk}
@@ -1078,8 +1085,8 @@ function stepRace(dt){
   const cars=R.cars;
   for(const c of cars){
     if(c.ctrl==='remote'){predictRemote(c,dt);if(t>=0)drsUpdate(c,t);continue}
-    let inp=c.ctrl==='me'&&!c.fin&&!testAuto?humanInput(c,dt):botInput(c,dt,t);
-    if(c.ctrl==='me'&&c.fin)c.vcap=.7;
+    let inp=c.ctrl==='me'&&!c.fin&&!testAuto&&!(QUIZ&&QUIZ.auto)?humanInput(c,dt):botInput(c,dt,t);
+    if(c.ctrl==='me'&&c.fin){c.vcap=.7;c.qb=0}
     slipstream(c);
     c.steer=lerp(c.steer,inp.steer,.35);c.thr=inp.thr;c.brk=inp.brk;
     physics(c,inp,dt,live);
@@ -2212,6 +2219,7 @@ const DRIVE=new Set(['up','down','left','right','boost','drs']);
 const driveActions=code=>KB.actionsFor(code).filter(n=>DRIVE.has(n));
 addEventListener('keydown',e=>{
   if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter'&&e.target.id==='room'){e.preventDefault();joinPrivate()}return}
+  if(QUIZ&&QUIZ.key(e))return;
   const k=e.key,c=e.code,ns=driveActions(c);
   if(k==='Escape'){if(state==='race'){if($('pause').hidden)openPause();else closePause()}return}
   if(KB.is('mute',c)){setMuted(!muted);return}
@@ -2455,24 +2463,24 @@ function drawTags(){
 // stats.js and leaderboard.js, not a change here (README: stats.js). The game itself saves no times: Best in the HUD and
 // the "personal best" in the lap toast are for the race being driven.
 // A lap with no shortcut also counts for the separate clean-lap board ('clap:<track>'), next to the fastest lap.
-function cleanLap(lt){if(window.BackRoomStats&&!race.attract)BackRoomStats.min('clap:'+TRACKS[race.track].id,lt)}
+function cleanLap(lt){if(window.BackRoomStats&&!QUIZ_ON&&!race.attract)BackRoomStats.min('clap:'+TRACKS[race.track].id,lt)}
 function onMyLap(c,lt,pb,clean){
   // every lap counts for the leaderboard, cut or not, as it does for Best in the game; penalties are for the race time.
   // clean: true or false, or null while an excursion at the line is still to be judged (judgeEx then records it).
-  if(window.BackRoomStats&&!race.attract)BackRoomStats.min('lap:'+TRACKS[race.track].id,lt);
+  if(window.BackRoomStats&&!QUIZ_ON&&!race.attract)BackRoomStats.min('lap:'+TRACKS[race.track].id,lt);
   if(clean)cleanLap(lt);
-  if(COS)COS.lap(c,lt,pb,clean);
+  if(COS&&!QUIZ_ON)COS.lap(c,lt,pb,clean);
   toast('Lap '+c.k+' · '+fmtTime(lt)+(pb&&c.k>1?' · personal best':'')+(clean?' · clean':clean===false?' · cut':''));
   if(c.k===race.laps-1&&!race.anyFin)banner('FINAL LAP',1800);
 }
 function onFinish(c){
   if(c.ctrl!=='me')return;
   // the course record is the race time with any track-cut penalties added (raceTime), as in the results
-  if(window.BackRoomStats&&!race.attract&&c.k>=race.laps)BackRoomStats.min('rec:'+TRACKS[race.track].id+':'+race.laps,raceTime(c));
+  if(window.BackRoomStats&&!QUIZ_ON&&!race.attract&&c.k>=race.laps)BackRoomStats.min('rec:'+TRACKS[race.track].id+':'+race.laps,raceTime(c));
   // and, when every lap of the race was clean, the separate clean course record ('crec:<track>:<laps>')
-  if(window.BackRoomStats&&!race.attract&&c.k>=race.laps&&!c.unclean&&!c.dirty)BackRoomStats.min('crec:'+TRACKS[race.track].id+':'+race.laps,raceTime(c));
+  if(window.BackRoomStats&&!QUIZ_ON&&!race.attract&&c.k>=race.laps&&!c.unclean&&!c.dirty)BackRoomStats.min('crec:'+TRACKS[race.track].id+':'+race.laps,raceTime(c));
   const p=order().indexOf(c)+1;
-  if(COS)COS.finish(c,p);
+  if(COS&&!QUIZ_ON)COS.finish(c,p);
   banner((p===1?'YOU WIN!':'P'+p)+'<small>CHEQUERED FLAG</small>',3500);
   beep(660,.2,.2);setTimeout(()=>beep(990,.4,.2),180);
   $('touch').hidden=true;
@@ -2713,7 +2721,7 @@ function showResults(){
   const o=order(),me=race.me,win=o[0];
   const myPos=me?o.indexOf(me)+1:0;
   // ranked rating (../elo.js): online races only, by finishing order (bots count for less)
-  if(mode==='online'&&me&&window.BackRoomElo){try{BackRoomElo.report({id:Net.room+':'+race.id,won:myPos===1,opp:o.filter(c=>c!==me).map(c=>({u:c.owner,bot:c.bot||!c.owner?1:0,s:o.indexOf(c)>myPos-1?1:0}))})}catch(e){}}
+  if(mode==='online'&&me&&window.BackRoomElo&&!QUIZ_ON){try{BackRoomElo.report({id:Net.room+':'+race.id,won:myPos===1,opp:o.filter(c=>c!==me).map(c=>({u:c.owner,bot:c.bot||!c.owner?1:0,s:o.indexOf(c)>myPos-1?1:0}))})}catch(e){}}
   $('resTitle').textContent=me?(myPos===1?'You won!':'You finished P'+myPos):'Race results';
   $('resSub').textContent=TRACKS[race.track].n+' · '+race.laps+(race.laps>1?' laps':' lap')+(me?' · started P'+me.gridPos:'');
   let h='';
@@ -2728,6 +2736,7 @@ function showResults(){
   const online=mode==='online';
   $('again').hidden=online;$('toLobby').hidden=online;
   $('toMenu').textContent=online?'Leave room':'Menu';
+  if(QUIZ)QUIZ.results(myPos,me?raceTime(me):0);
   $('resNext').textContent='';
   hideScreens();$('results').hidden=false;showHud(false);
   if(COS)COS.results(me,myPos);
@@ -2777,6 +2786,7 @@ function frame(now){
     if(race){updateCamera(dt);syncCarMeshes(dt)}
     if(!(COS&&COS.frame(dt)))renderer.render(scene,camera);   // COS.frame draws the Garage's turning car instead while the Garage is open
     updateHud(dt);drawTags();
+    if(QUIZ)QUIZ.frame(dt);
     if(state==='race')drawMini();
     engineSound(race?camTarget():null,dt);
   }catch(err){console.error(err)}
@@ -2824,6 +2834,14 @@ function cosLoad(){
 }
 function cosSync(){if(garageOn())cosLoad();if(COS)COS.access()}
 addEventListener('DOMContentLoaded',()=>{cosSync();if(CAPTAINS)CAPTAINS.onChange(cosSync)});
+// Quizstream: the quiz layer (questions, boost levels, the class board's numbers) lives in ../quizstream/quiz.js.
+if(QUIZ_ON){
+  $('quick').hidden=true;   // no public lobbies with a quiz boost
+  loadScript('../quizstream/quiz.js').then(()=>{
+    QUIZ=window.SlipstreamQuiz({$,toast,banner,beep,esc,hint,raceT,practiceLobby,joinPrivate,toMenu,resetCar,TRACKS,
+      get race(){return race},get state(){return state},get mode(){return mode},get paused(){return paused},get touch(){return touchUI}});
+  }).catch(e=>console.error(e));
+}
 requestAnimationFrame(frame);
 })();
 </script>
