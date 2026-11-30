@@ -94,6 +94,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-11-30', version: '2.20', title: 'New game: Halfsky', kind: 'game',
+     games: ['Halfsky:halfsky'], img: 'm/thumbs/halfsky.jpg', tags: ['Halfsky', 'Runner', 'Solo'], items: [
+      'Halfsky is a new auto-runner where you steer two runners at once: a sun along the floor of the day and a moon upside down along the roof of the night.',
+      'Each runner has its own jump button (W and S, the arrow keys, or the top and bottom half of a phone screen), and if either one crashes you both start again.',
+      'Six levels from easy to hard, a Practice mode with checkpoints, and an Endless run that keeps getting faster.',
+      'Levels cleared and your longest Endless run go on the Leaderboards.']},
     {date: '2026-11-27', version: '2.19.1', title: 'Leaf Sweep: the bin works again', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'Walk up to a compost bin with leaves in your sack and a clear prompt shows again: press E or tap the button to empty it. You can stand a little farther away than before.',

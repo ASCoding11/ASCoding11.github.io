@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New game: Halfsky": "Juego nuevo: Halfsky",
+    "Halfsky": "Halfsky",
+    "Runner": "Corredor",
+    "Solo": "Solo",
+    "Halfsky is a new auto-runner where you steer two runners at once: a sun along the floor of the day and a moon upside down along the roof of the night.": "Halfsky es un corredor automático nuevo en el que manejas dos corredores a la vez: un sol por el suelo del día y una luna cabeza abajo por el techo de la noche.",
+    "Each runner has its own jump button (W and S, the arrow keys, or the top and bottom half of a phone screen), and if either one crashes you both start again.": "Cada corredor tiene su propio botón de salto (W y S, las flechas, o la mitad de arriba y de abajo de la pantalla del celular), y si uno de los dos choca, empiezan otra vez los dos.",
+    "Six levels from easy to hard, a Practice mode with checkpoints, and an Endless run that keeps getting faster.": "Seis niveles de fácil a difícil, un modo Práctica con puntos de control y un modo Sin fin que se pone cada vez más rápido.",
+    "Levels cleared and your longest Endless run go on the Leaderboards.": "Los niveles superados y tu carrera Sin fin más larga aparecen en las Tablas de posiciones.",
     "Back Room": "Back Room",
     "Leaf Sweep: the bin works again": "Leaf Sweep: la compostera vuelve a funcionar",
     "Leaf Sweep": "Leaf Sweep",
