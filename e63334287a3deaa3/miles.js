@@ -256,6 +256,7 @@
     'rampline': { c: '#23719A', e: '<circle cx="8" cy="6.5" r="2.7" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M3.4 11.8h9.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>' },
     'flipline': { c: '#C2452F', e: '<circle cx="5.2" cy="9.6" r="2.1" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="10.8" cy="9.6" r="2.1" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M5.2 9.6L8 5.6l2.8 4" fill="none" stroke="#FFD0C4" stroke-width="1.3" stroke-linejoin="round"/>' },
     'tidewick': { c: '#177280', e: '<path d="M3.5 10.1c1.2-1.2 2.4-1.2 3.6 0s2.4 1.2 3.6 0c.6-.6 1.3-.8 1.8-.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M8 3.1c1.3 1.4 1.5 2.6 0 3.6-1.5-1-1.3-2.2 0-3.6z" fill="#FFC94A"/>' },
+    'halfsky': { c: '#3B3F8F', e: '<path d="M2.8 8h10.4" stroke="#fff" stroke-width="1.1"/><path d="M5.6 8.6a2.2 2.2 0 0 0 4.4 0z" fill="#FFC145"/><path d="M10.4 7.4a2.2 2.2 0 0 0-4.4 0z" fill="#DCE3FF"/>' },
     'beatvault': { c: '#7E2499', e: '<path d="M6.9 10.9V5.1l4.4-1.3v5.8" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><circle cx="5.7" cy="11" r="1.4" fill="#fff"/><circle cx="10.1" cy="9.7" r="1.4" fill="#fff"/>' },
     'odd-one-out': { c: '#8E6017', e: '<rect x="3.8" y="4.3" width="3.2" height="3.2" fill="#fff"/><rect x="9" y="4.3" width="3.2" height="3.2" fill="#fff"/><circle cx="8" cy="10.4" r="2" fill="#FFD54A"/>' },
     'tumble-trials': { c: '#C93C86', e: '<path d="M4 11.2h8l.6-6.1-2.6 2L8 3.9 6 7.1 3.4 5.1z" fill="#FFE066"/>' },

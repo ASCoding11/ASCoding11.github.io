@@ -312,6 +312,9 @@
     { d: 'beatvault', n: 'Pulsebox', st: [{ k: 'levels', l: 'Levels cleared (of 6)', chip: 'Levels', f: 'n', u: 'level', hi: 6 },
       { k: 'keys', l: 'Gold discs (of 18)', chip: 'Discs', f: 'n', u: 'disc', hi: 18 },
       { k: 'clears', l: 'Clears (all time)', chip: 'Clears', f: 'n', u: 'clear', rate: 1 / 60 }] },
+    { d: 'halfsky', n: 'Halfsky', st: [{ k: 'levels', l: 'Levels cleared (of 6)', chip: 'Levels', f: 'n', u: 'level', hi: 6 },
+      { k: 'endless', l: 'Longest Endless run', chip: 'Endless', f: 'm', hi: 100000 },
+      { k: 'clears', l: 'Clears (all time)', chip: 'Clears', f: 'n', u: 'clear', rate: 1 / 60 }] },
     { d: 'odd-one-out', n: 'Odd One Out', st: [{ k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
       { k: 'rfound', l: 'Most props found in a round', f: 'n', u: 'prop', hi: 15, le: 'found' },
       { k: 'survive', l: 'Longest survival as a prop', f: 'dur', hi: 900 },
@@ -965,12 +968,12 @@
   var TOP_MODES = { stackfall: ['classic', 'sand'] };
   // The daily puzzles rank by their best daily streak (winning every day in a row), not by wins (days played) or fewest
   // guesses (ties at the minimum); the rest pick the board that says "best", not a count that only grows with play.
-  var TOP_PICK = { blockstorm: 'mkills', beatvault: 'keys', 'stat-duel': 'streak' };
+  var TOP_PICK = { blockstorm: 'mkills', beatvault: 'keys', halfsky: 'endless', 'stat-duel': 'streak' };
   ['daily', 'hunch', 'fourcast', 'quartets', 'crosslet', 'sleight', 'nearword', 'warmer', 'hotspot', 'outline', 'unfurl', 'overland', 'ninefold', 'poopdle',
     'deadline-day', 'journeyman', 'scout-report', 'crossbar', 'teamsheet', 'back-four', 'top-bins'].forEach(function (d) { TOP_PICK[d] = 'streak'; });
   var ELO_START = 1000;
   var TOP_MIN = { blockstorm: 5, coil: 300, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
-    rampline: 5, flipline: 200, tidewick: 1000, beatvault: 3, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
+    rampline: 5, flipline: 200, tidewick: 1000, beatvault: 3, halfsky: 300, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
     'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3 };
   // Lowest first: the fastest tower must be under 10 minutes (where its miles start); a Putterby card at most 36 strokes,
   // par (27) plus one a hole.

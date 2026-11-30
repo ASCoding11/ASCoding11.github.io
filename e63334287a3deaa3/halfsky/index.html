@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/e63334287a3deaa3/lang.js"></script>
+<script src="/e63334287a3deaa3/halfsky/es.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halfsky</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#151a40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Halfsky: one canvas draws both lanes (day below the seam, night above it, upside down) and every effect.
+   The bar along the top, the menus and the results are HTML over it. */
+:root{
+  --night:#151a40;
+  --ink:#f4f1ff;
+  --ink-2:rgba(244,241,255,.72);
+  --ink-3:rgba(244,241,255,.45);
+  --line:rgba(244,241,255,.16);
+  --sun:#ffc145;
+  --sun-2:#ff8a4c;
+  --moon:#b9c6ff;
+  --moon-2:#7f8fe8;
+  --hot:#ff3d7f;
+  --panel:rgba(22,24,58,.96);
+  --f-d:'Fredoka',ui-rounded,system-ui,sans-serif;
+  --f-u:'Nunito',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var(--ink);overscroll-behavior:none}
+body{font-family:var(--f-u);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;overflow:hidden}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+
+/* Top bar */
+#bar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;gap:10px;
+  padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));pointer-events:none}
+#bar>*{pointer-events:auto}
+#back{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 13px 0 10px;border-radius:12px;border:1px solid var(--line);background:rgba(10,12,34,.55);color:var(--ink);text-decoration:none;font:700 15px var(--f-u)}
+#back:hover{background:rgba(255,255,255,.12)}
+.ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(10,12,34,.55);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.ib:hover{background:rgba(255,255,255,.12)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ib .off{display:none}
+body.muted .ib .on{display:none}
+body.muted .ib .off{display:block}
+#prog{flex:1;min-width:60px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none}
+#progTop{display:flex;gap:12px;font:700 14px var(--f-d);color:var(--ink-2);letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap}
+#progTop b{color:var(--ink);font-weight:700}
+#progBar{width:min(420px,100%);height:7px;border-radius:99px;background:rgba(10,12,34,.6);border:1px solid var(--line);overflow:hidden}
+#progFill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sun),#fff 50%,var(--moon))}
+body.inmenu #prog,body.inmenu #pauseBtn{visibility:hidden}
+
+/* Overlays */
+.ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,9,28,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.panel{width:min(440px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;
+  background:linear-gradient(180deg,rgba(40,36,80,.97),rgba(22,24,58,.97));box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1);text-align:center}
+.panel h2{margin:0 0 10px;font:700 28px/1.1 var(--f-d);color:var(--sun)}
+.panel p{margin:0 0 10px;color:var(--ink-2);font-size:15px;line-height:1.45}
+.panel ul{margin:0 0 12px;padding:0 0 0 18px;text-align:left;color:var(--ink-2);font-size:14.5px;line-height:1.45}
+.panel li{margin:0 0 6px}
+.panel li b{color:var(--ink)}
+.btns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cta,.ghost{display:block;width:100%;border-radius:14px;padding:11px 14px;font:700 17px var(--f-d);text-decoration:none;text-align:center;letter-spacing:.01em}
+.cta{border:0;background:linear-gradient(180deg,#ffd76a,#ffa23a);color:#3a1800;box-shadow:0 4px 0 #c46a12}
+.cta:active{transform:translateY(2px);box-shadow:0 2px 0 #c46a12}
+.ghost{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
+.ghost:hover{background:rgba(255,255,255,.12)}
+body.touch .kbonly{display:none!important}
+.touchonly{display:none!important}
+body.touch .touchonly{display:revert!important}
+
+/* Menu */
+#menu .panel{width:min(760px,100%);padding:20px 20px 16px}
+.logo{margin:2px 0 2px;font:700 46px/1 var(--f-d);letter-spacing:.01em}
+.logo .a{color:var(--sun);text-shadow:0 0 18px rgba(255,170,60,.45)}
+.logo .b{color:var(--moon);text-shadow:0 0 18px rgba(150,170,255,.45)}
+.tag{margin:6px 0 14px;color:var(--ink-2);font-size:15px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 10px}
+.lv{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px 11px;border-radius:15px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));min-height:86px}
+.lv:hover{background:rgba(255,255,255,.12)}
+.lv .n{font:700 12px var(--f-d);color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+.lv .t{font:700 18px/1.1 var(--f-d);color:var(--ink)}
+.lv .d{font:700 12px var(--f-u);padding:1px 8px;border-radius:99px;border:1px solid currentColor}
+.lv .bar{align-self:stretch;height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:auto}
+.lv .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--moon))}
+.lv .pc{position:absolute;right:11px;top:9px;font:700 13px var(--f-d);color:var(--ink-2)}
+.lv.done .pc{color:#7ff0b8}
+.d1{color:#7ff0b8}.d2{color:#9fe0ff}.d3{color:#ffd76a}.d4{color:#ff9d6b}.d5{color:#ff6f9a}
+.endless{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border-radius:15px;border:1px solid rgba(185,198,255,.35);
+  background:linear-gradient(90deg,rgba(255,193,69,.14),rgba(185,198,255,.14));text-align:left}
+.endless:hover{filter:brightness(1.15)}
+.endless .t{font:700 18px var(--f-d)}
+.endless .s{font-size:13px;color:var(--ink-2)}
+.endless .bst{font:700 15px var(--f-d);color:var(--ink);white-space:nowrap}
+.opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:12px 0 0}
+.sw{display:inline-flex;align-items:center;gap:8px;font:700 15px var(--f-u);color:var(--ink);cursor:pointer;padding:6px 4px}
+.sw input{appearance:none;-webkit-appearance:none;width:40px;height:23px;border-radius:99px;background:rgba(255,255,255,.16);position:relative;margin:0;cursor:pointer;transition:background .15s}
+.sw input::after{content:'';position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:#5fd6a0}
+.sw input:checked::after{transform:translateX(17px)}
+.sw small{color:var(--ink-3);font-weight:700}
+.small{display:inline-flex;width:auto;padding:7px 14px;font-size:15px}
+.hint{margin:10px 0 0;font-size:13px;color:var(--ink-3)}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:4px 0 10px;text-align:left;font-size:14.5px;color:var(--ink-2)}
+.keys dt{font-weight:800;color:var(--ink);text-align:right}
+.keys dd{margin:0}
+.sunc{color:var(--sun)}.moonc{color:var(--moon)}
+
+/* Results */
+.big{font:700 52px/1 var(--f-d);margin:4px 0 6px;background:linear-gradient(90deg,var(--sun),#fff,var(--moon));-webkit-background-clip:text;background-clip:text;color:transparent}
+.newbest{display:inline-block;margin:0 0 8px;padding:3px 12px;border-radius:99px;background:rgba(127,240,184,.16);color:#7ff0b8;font:700 14px var(--f-d)}
+
+/* Toast (endless bests, practice notes) */
+#toast{position:absolute;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 56px);transform:translateX(-50%);z-index:3;padding:6px 14px;border-radius:99px;
+  background:rgba(10,12,34,.72);border:1px solid var(--line);font:700 15px var(--f-d);white-space:nowrap;pointer-events:none;transition:opacity .3s}
+
+@media (max-width:520px){
+  #progTop{font-size:12px;gap:8px}
+  #back{padding:0 10px 0 8px}
+}
+@media (max-width:640px){
+  .levels{grid-template-columns:repeat(2,1fr)}
+  .logo{font-size:38px}
+}
+@media (max-height:520px){
+  #menu .panel{padding:12px 14px 10px}
+  .logo{font-size:32px}
+  .tag{margin:2px 0 8px;font-size:13.5px}
+  .levels{grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
+  .lv{min-height:68px;padding:7px 10px 8px}
+  .lv .t{font-size:16px}
+  .endless{padding:8px 12px}
+  .panel h2{font-size:24px;margin-bottom:6px}
+  .cta,.ghost{padding:8px 12px;font-size:16px}
+  .big{font-size:40px}
+}
+@media (max-width:640px) and (max-height:520px){.levels{grid-template-columns:repeat(3,1fr)}}
+
+/* Controls panel (../keybinds.js) */
+:root{--kb-bg:var(--panel);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--sun);--kb-accent-ink:#3a1800;--kb-warn:#ff8fa3;
+  --kb-border:1px solid var(--line);--kb-radius:20px;--kb-key-radius:10px;--kb-key-border:1px solid var(--line);--kb-key-bg:rgba(255,255,255,.08);
+  --kb-font:var(--f-u);--kb-font-display:var(--f-d);--kb-font-key:var(--f-u);--kb-key-weight:800;--kb-title-size:28px;--kb-title-track:0;--kb-title:var(--sun);
+  --kb-backdrop:rgba(8,9,28,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:460px}
+</style>
+<script src="/e63334287a3deaa3/stats.js" data-game="halfsky" defer></script>
+</head>
+<body class="inmenu">
+<div id="app">
+  <canvas id="cv" aria-label="Halfsky: the day lane below and the night lane above"></canvas>
+
+  <div id="bar">
+    <a id="back" href="/e63334287a3deaa3/" aria-label="Back to the Back Room">‹ Back</a>
+    <div id="prog" data-noi18n>
+      <div id="progTop"><span id="pLabel"></span><span id="pAtt"></span></div>
+      <div id="progBar"><div id="progFill"></div></div>
+    </div>
+    <button class="ib" id="muteBtn" type="button" aria-label="Sound on or off" title="Sound (M)">
+      <svg class="on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+    <button class="ib" id="pauseBtn" type="button" aria-label="Pause" title="Pause (Esc)"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+  <div id="toast" style="opacity:0" data-noi18n></div>
+
+  <div class="ov" id="menu">
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="logoT">
+      <div class="logo" id="logoT" aria-label="Halfsky"><span class="a">Half</span><span class="b">sky</span></div>
+      <p class="tag">Two runners, two buttons. The sun runs the day below, the moon runs the night above.</p>
+      <div class="levels" id="levels"></div>
+      <button class="endless" id="endlessBtn" type="button">
+        <span><span class="t">Endless</span><br><span class="s">It keeps going, faster and busier.</span></span>
+        <span class="bst" id="endBest" data-noi18n></span>
+      </button>
+      <div class="opts">
+        <label class="sw"><input type="checkbox" id="pracSw"> Practice <small>checkpoints</small></label>
+        <button class="ghost small" id="helpBtn" type="button">How to play</button>
+        <button class="ghost small kbonly" id="keysBtn" type="button">Change keys</button>
+        <div data-lang-toggle></div>
+      </div>
+      <p class="hint touchonly">Tap the top half for the moon, the bottom half for the sun. Best with the phone sideways.</p>
+    </div>
+  </div>
+
+  <div class="ov" id="helpOv" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="helpT">
+      <h2 id="helpT">How to play</h2>
+      <ul>
+        <li>Both runners roll forward on their own at the same speed. <b class="sunc">The sun</b> runs along the floor of the day; <b class="moonc">the moon</b> runs upside down along the roof of the night.</li>
+        <li><b>Each has its own button.</b> Press to jump; hold to keep jumping every time it lands.</li>
+        <li>Pink crystals, the sides of blocks and falling into a gap end the run, for both of you. Land on top of blocks.</li>
+        <li>Teal pads throw you high on their own. Under hanging crystals, <b>don't jump</b>.</li>
+        <li>Reach the gate at the end. Practice mode starts you again from the last checkpoint.</li>
+      </ul>
+      <dl class="keys kbonly">
+        <dt class="moonc"><span data-kb="moon" data-kb-sep=" / "></span></dt><dd>Moon jumps (top)</dd>
+        <dt class="sunc"><span data-kb="sun" data-kb-sep=" / "></span></dt><dd>Sun jumps (bottom)</dd>
+        <dt>Click</dt><dd>Top or bottom half of the screen</dd>
+        <dt>Esc · <span data-kb="restart" data-kb-short></span> · <span data-kb="mute" data-kb-short></span></dt><dd>Pause · restart · sound</dd>
+      </dl>
+      <ul class="touchonly"><li><b>Tap the top half</b> of the screen for the moon and <b>the bottom half</b> for the sun. Use two thumbs.</li></ul>
+      <div class="btns"><button class="cta" id="helpGo" type="button">Got it</button></div>
+    </div>
+  </div>
+
+  <div class="ov" id="pauseOv" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pauseT">
+      <h2 id="pauseT">Paused</h2>
+      <div class="btns">
+        <button class="cta" id="resumeBtn" type="button">Resume</button>
+        <div class="row2"><button class="ghost" id="pRestart" type="button">Restart</button><button class="ghost" id="pMenu" type="button">Levels</button></div>
+        <div class="row2"><button class="ghost" id="pHelp" type="button">How to play</button><button class="ghost" id="pMute" type="button">Sound: on</button></div>
+        <button class="ghost kbonly" id="pKeys" type="button">Change keys</button>
+        <a class="ghost" href="/e63334287a3deaa3/">Back to the Back Room</a><div data-lang-toggle></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov" id="doneOv" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="doneT">
+      <h2 id="doneT">Level complete!</h2>
+      <div class="big" id="doneName" data-noi18n></div>
+      <div id="doneBest" class="newbest" hidden>First clear!</div>
+      <p id="doneAtt" data-noi18n></p>
+      <div class="btns">
+        <button class="cta" id="nextBtn" type="button">Next level</button>
+        <div class="row2"><button class="ghost" id="againBtn" type="button">Play again</button><button class="ghost" id="dMenu" type="button">Levels</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../keybinds.js"></script>
+<script>
+// ==CORE==
+// Halfsky rules: no DOM, no clocks, no Math.random, so Node can load this slice and the solver can check every level.
+var HS = (function () {
+  'use strict';
+  var HZ = 240, DT = 1 / HZ;
+  var LH = 6;            // lane height in units (floor to the seam)
+  var R = 0.8;           // runner box (units); the ball is drawn to fit it
+  var G = 56, JV = 16;   // gravity and jump speed: a hop 2.29 high, 0.571 s in the air
+  var PV = 22;           // pad launch: 4.3 high, 0.79 s
+  var BUF = 0.1 * HZ, COY = 0.07 * HZ;
+  var SNAP = 0.22;       // a block corner clipped by less than this is stepped onto
+  var SH = { x0: 0.26, x1: 0.74, h: 0.58 };   // a shard's hurt box inside its 1-unit cell
+
+  // Seeded random (mulberry32)
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Patterns, in lane units from the pattern's start; y is up from that lane's floor.
+  //   b: block {x, w, h, y}  (y < 0 means a pillar standing in a gap, solid all the way down)
+  //   s: shard {x, y}        g: gap in the floor {x, w}
+  //   p: pad {x, y}          r: hanging crystals {x, w, y} (from the seam down to y)
+  var P = {
+    // tier 1
+    shard:   { t: 1, len: 1, o: [['s', 0, 0]] },
+    shard2:  { t: 1, len: 2, o: [['s', 0, 0], ['s', 1, 0]] },
+    step:    { t: 1, len: 4, o: [['b', 0, 4, 1]] },
+    gap2:    { t: 1, len: 2, o: [['g', 0, 2]] },
+    // tier 2
+    shard3:  { t: 2, len: 3, o: [['s', 0, 0], ['s', 1, 0], ['s', 2, 0]] },
+    stair:   { t: 2, len: 6, o: [['b', 0, 2, 1], ['b', 2, 4, 2]] },
+    gap3:    { t: 2, len: 3, o: [['g', 0, 3]] },
+    ledge:   { t: 2, len: 5, o: [['b', 0, 5, 1], ['s', 2, 1]] },
+    twice:   { t: 2, len: 8, o: [['s', 0, 0], ['s', 7, 0]] },
+    pad:     { t: 2, len: 6, o: [['p', 0, 0], ['b', 2.5, 2, 3]] },
+    roof:    { t: 2, len: 5, o: [['r', 0, 5, 1.25]] },
+    // tier 3
+    gapShard:{ t: 3, len: 9, o: [['g', 0, 2.5], ['s', 8, 0]] },
+    pillars: { t: 3, len: 11, o: [['g', 0, 11], ['b', 3.5, 1.5, 1, -9], ['b', 7.5, 1.5, 1, -9]] },
+    tower:   { t: 3, len: 9, o: [['b', 0, 3, 1], ['b', 3, 3, 2], ['s', 4.5, 2], ['b', 6, 3, 1]] },
+    shardRoof:{ t: 3, len: 11, o: [['s', 0, 0], ['r', 5, 6, 1.25]] },
+    padGap:  { t: 3, len: 9, o: [['p', 0, 0], ['g', 1.5, 6]] },
+    // tier 4
+    gap4:    { t: 4, len: 4, o: [['g', 0, 4]] },
+    float:   { t: 4, len: 13, o: [['g', 0, 13], ['b', 3.5, 2.5, 1, -9], ['b', 8.5, 2.5, 2, -9]] },
+    roofStep:{ t: 4, len: 10, o: [['b', 0, 10, 1], ['r', 2, 6, 2.25], ['s', 9, 1]] },
+    triple:  { t: 4, len: 14, o: [['s', 0, 0], ['s', 6.5, 0], ['s', 13, 0]] }
+  };
+  var NAMES = Object.keys(P);
+
+  // Levels: a seed, a speed (units a second), sections, the hardest tier, and how often both lanes are busy at once.
+  var LEVELS = [
+    { id: 'first-light', name: 'First Light',  seed: 11, v: 8,    n: 30, tier: 1, both: 0,    bpm: 112 },
+    { id: 'low-tide',    name: 'Low Tide',     seed: 23, v: 8.5,  n: 32, tier: 2, both: 0.15, bpm: 120 },
+    { id: 'crosswind',   name: 'Crosswind',    seed: 37, v: 9,    n: 34, tier: 2, both: 0.4,  bpm: 126 },
+    { id: 'glasshouse',  name: 'Glasshouse',   seed: 41, v: 9.5,  n: 38, tier: 3, both: 0.45, bpm: 132 },
+    { id: 'meridian',    name: 'Meridian',     seed: 59, v: 10,   n: 42, tier: 3, both: 0.6,  bpm: 140 },
+    { id: 'eclipse',     name: 'Eclipse',      seed: 73, v: 10.5, n: 46, tier: 4, both: 0.75, bpm: 148 }
+  ];
+
+  var LEAD = 10;   // flat run-in at the start
+
+  function pick(r, tier, prev) {
+    var ok = NAMES.filter(function (k) { return P[k].t <= tier && k !== prev; });
+    // favour the level's top tier a little
+    var w = ok.map(function (k) { return P[k].t === tier ? 1.6 : 1; });
+    var sum = w.reduce(function (a, b) { return a + b; }, 0), q = r() * sum;
+    for (var i = 0; i < ok.length; i++) { q -= w[i]; if (q <= 0) return ok[i]; }
+    return ok[ok.length - 1];
+  }
+
+  function place(lane, name, x0) {
+    P[name].o.forEach(function (o) {
+      var k = o[0];
+      if (k === 'b') { var by = o[4] || 0; lane.b.push({ x: x0 + o[1], w: o[2], h: by < 0 ? o[3] - by : o[3], y: by }); }   // a pillar's top is still at h
+      else if (k === 's') lane.s.push({ x: x0 + o[1], y: o[2] });
+      else if (k === 'g') lane.g.push({ x: x0 + o[1], w: o[2] });
+      else if (k === 'p') lane.p.push({ x: x0 + o[1], y: o[2] });
+      else if (k === 'r') lane.r.push({ x: x0 + o[1], w: o[2], y: o[3] });
+    });
+  }
+
+  function emptyLane() { return { b: [], s: [], g: [], p: [], r: [] }; }
+
+  // One section: both lanes start flat at x0 (a checkpoint), patterns follow. Returns the section's end.
+  function section(L, r, x0, tier, both, prevs) {
+    var busy = r() < both ? 3 : (r() < 0.5 ? 1 : 2);     // 1 = sun only, 2 = moon only, 3 = both
+    var end = x0 + 5, used = [null, null];
+    [0, 1].forEach(function (li) {
+      if (!(busy & (li + 1))) return;
+      var name = pick(r, tier, prevs[li]);
+      var off = 5 + (busy === 3 && li === 1 ? Math.floor(r() * 4) : 0);
+      place(L.lanes[li], name, x0 + off);
+      used[li] = name;
+      end = Math.max(end, x0 + off + P[name].len);
+    });
+    prevs[0] = used[0] || prevs[0]; prevs[1] = used[1] || prevs[1];
+    return end + 2 + Math.floor(r() * 3);
+  }
+
+  function build(def) {
+    var r = rng(def.seed * 7919 + 13);
+    var L = { lanes: [emptyLane(), emptyLane()], cps: [], len: 0, v: def.v, def: def };
+    var x = LEAD, prevs = [null, null];
+    for (var i = 0; i < def.n; i++) {
+      L.cps.push(x);
+      x = section(L, r, x, def.tier, def.both, prevs);
+    }
+    L.len = x + 4;
+    return L;
+  }
+
+  // Endless: sections keep coming, harder and faster the further you go.
+  function endless(seed) {
+    var L = { lanes: [emptyLane(), emptyLane()], cps: [], len: Infinity, v: 8, endless: true, made: LEAD, r: rng(seed), prevs: [null, null] };
+    extend(L, 120);
+    return L;
+  }
+  function endlessAt(x) {   // difficulty at distance x
+    return { tier: x < 150 ? 1 : x < 400 ? 2 : x < 800 ? 3 : 4, both: Math.min(0.8, x / 1200), v: Math.min(11.5, 8 + x / 260) };
+  }
+  function extend(L, upTo) {
+    while (L.made < upTo) {
+      var d = endlessAt(L.made);
+      L.cps.push(L.made);
+      L.made = section(L, L.r, L.made, d.tier, d.both, L.prevs);
+    }
+  }
+
+  // ---- runner physics -------------------------------------------------------------------------
+  function runner() { return { y: 0, vy: 0, gr: true, air: 0, buf: -1, held: false, dead: 0 }; }
+  function newRun(L, x) {
+    return { x: x || 0, t: 0, v: L.endless ? endlessAt(x || 0).v : L.v, r: [runner(), runner()], over: 0, won: false, ev: [] };
+  }
+
+  function floorAt(lane, x0, x1) {   // is there floor under [x0, x1]? (a bit of forgiveness at the lips)
+    for (var i = 0; i < lane.g.length; i++) {
+      var g = lane.g[i];
+      if (x0 >= g.x - 0.12 && x1 <= g.x + g.w + 0.12) return false;
+    }
+    return true;
+  }
+
+  function stepRunner(S, L, li) {
+    var p = S.r[li], lane = L.lanes[li], x0 = S.x, x1 = S.x + R;
+    if (p.dead) return;
+    var py = p.y;
+    if (p.buf >= 0) p.buf++;
+    if (p.buf > BUF) p.buf = -1;
+    // jump: a fresh press (buffered) or holding the button
+    if ((p.buf >= 0 || p.held) && (p.gr || p.air <= COY) && p.vy <= 0) {
+      p.vy = JV; p.gr = false; p.air = COY + 1; p.buf = -1; S.ev.push(['jump', li]);
+    }
+    p.vy -= G * DT;
+    if (p.vy < -40) p.vy = -40;
+    p.y += p.vy * DT;
+    var wasGr = p.gr; p.gr = false;
+    // seam above
+    if (p.y + R > LH) { p.y = LH - R; if (p.vy > 0) p.vy = 0; }
+    // blocks
+    for (var i = 0; i < lane.b.length; i++) {
+      var b = lane.b[i];
+      if (x1 <= b.x || x0 >= b.x + b.w) continue;
+      var top = b.y + b.h, bot = b.y < 0 ? -99 : b.y;
+      if (p.y >= top || p.y + R <= bot) continue;
+      if (p.vy <= 0 && (py >= top - 0.02 || top - p.y <= SNAP)) { p.y = top; p.vy = 0; p.gr = true; continue; }
+      p.dead = 1; S.ev.push(['die', li, 'b']); return;
+    }
+    // floor
+    if (p.y <= 0 && py >= -0.02 && floorAt(lane, x0, x1)) { p.y = 0; p.vy = 0; p.gr = true; }
+    if (p.y < -1.6) { p.dead = 1; S.ev.push(['die', li, 'fall']); return; }
+    // pads
+    for (i = 0; i < lane.p.length; i++) {
+      var q = lane.p[i];
+      if (x1 > q.x + 0.1 && x0 < q.x + 0.9 && p.y <= q.y + 0.3 && p.y + R > q.y && p.vy <= 0.01) {
+        p.vy = PV; p.gr = false; p.air = COY + 1; p.buf = -1; S.ev.push(['pad', li, q.x]);
+      }
+    }
+    // shards
+    for (i = 0; i < lane.s.length; i++) {
+      var s = lane.s[i];
+      if (x1 > s.x + SH.x0 && x0 < s.x + SH.x1 && p.y < s.y + SH.h && p.y + R > s.y) { p.dead = 1; S.ev.push(['die', li, 's']); return; }
+    }
+    // hanging crystals
+    for (i = 0; i < lane.r.length; i++) {
+      var c = lane.r[i];
+      if (x1 > c.x + 0.1 && x0 < c.x + c.w - 0.1 && p.y + R > c.y + 0.12) { p.dead = 1; S.ev.push(['die', li, 'r']); return; }
+    }
+    if (p.gr) { if (!wasGr) S.ev.push(['land', li]); p.air = 0; } else p.air++;
+  }
+
+  // One fixed step. input: [{press, held}, {press, held}] (press = a new press this step)
+  function step(S, L, input) {
+    S.ev.length = 0;
+    if (S.over) return S;
+    for (var li = 0; li < 2; li++) {
+      var p = S.r[li], k = input && input[li];
+      if (k) { if (k.press) p.buf = 0; p.held = !!k.held; }
+    }
+    if (L.endless) { S.v = endlessAt(S.x).v; if (L.made < S.x + 80) extend(L, S.x + 160); }
+    S.x += S.v * DT; S.t++;
+    stepRunner(S, L, 0); stepRunner(S, L, 1);
+    if (S.r[0].dead || S.r[1].dead) S.over = 1;
+    else if (S.x + R >= L.len) { S.over = 1; S.won = true; S.ev.push(['win']); }
+    return S;
+  }
+
+  return { HZ: HZ, DT: DT, LH: LH, R: R, G: G, JV: JV, PV: PV, SH: SH, P: P, LEVELS: LEVELS, LEAD: LEAD,
+    rng: rng, build: build, endless: endless, endlessAt: endlessAt, newRun: newRun, step: step, floorAt: floorAt };
+})();
+// ==/CORE==
+</script>
+<script>
+(function () {
+'use strict';
+var L10 = window.BackRoomLang;
+function TX(s, v) { return L10 ? L10.t(s, v) : String(s).replace(/\{(\w+)\}/g, function (m, n) { return v && v[n] != null ? v[n] : m; }); }
+function NUM(n) { return L10 && L10.num ? L10.num(n) : String(n); }
+var $ = function (id) { return document.getElementById(id); };
+var cv = $('cv'), cx = cv.getContext('2d');
+var TEST = !!navigator.webdriver;
+
+// ---------------------------------------------------------------- saved data
+var SAVE_KEY = 'halfsky:save', MUTE_KEY = 'halfsky:mute';
+var save = { v: 1, best: [0, 0, 0, 0, 0, 0], clr: [0, 0, 0, 0, 0, 0], att: [0, 0, 0, 0, 0, 0], end: 0 };
+try { var raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (raw && raw.v === 1) { for (var k in save) if (raw[k] != null) save[k] = raw[k]; } } catch (e) {}
+function store() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+var muted = false; try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch (e) {}
+document.body.classList.toggle('muted', muted);
+
+// ---------------------------------------------------------------- keys
+var KB = Keybinds.create({
+  game: 'halfsky',
+  actions: [
+    { id: 'moon', label: 'Moon jumps (top)', keys: ['KeyW', 'ArrowUp', 'KeyI'] },
+    { id: 'sun', label: 'Sun jumps (bottom)', keys: ['KeyS', 'ArrowDown', 'KeyK'] },
+    { id: 'pause', label: 'Pause', keys: ['KeyP'] },
+    { id: 'restart', label: 'Restart', keys: ['KeyR'] },
+    { id: 'mute', label: 'Sound on / off', keys: ['KeyM'] }
+  ],
+  classes: { button: 'ghost', primary: 'cta' }
+});
+
+// ---------------------------------------------------------------- themes (one per level; endless cycles through them)
+// d: day sky near the seam, then near the floor; g: day ground, e: its lit edge, b: day blocks
+// n: night sky near the seam, then near the roof; m: night ground, f: its lit edge, k: night blocks; h: far hills
+var THEMES = [
+  { d: ['#ffe6b0', '#ffb489'], g: '#5b3152', e: '#ffcf6e', b: '#6e3d5f', h: ['#f59a7d', '#d97a73'], n: ['#3e3f93', '#12143a'], m: '#1d2155', f: '#b9c6ff', k: '#343a86', hn: ['#2b2d72', '#20235c'] },
+  { d: ['#fff1c2', '#ffc27a'], g: '#4d3a2c', e: '#ffd56a', b: '#5d4634', h: ['#f2b071', '#d98e5f'], n: ['#2e4b8f', '#0f1a3a'], m: '#16264f', f: '#a8e4ff', k: '#2b4683', hn: ['#22407a', '#1a3366'] },
+  { d: ['#ffe0c4', '#ff9f8e'], g: '#4a2a44', e: '#ffb48a', b: '#5d3456', h: ['#ee8f8a', '#cc6f7a'], n: ['#4b3a8f', '#170f3a'], m: '#24194f', f: '#d4c2ff', k: '#3e2f85', hn: ['#3a2c78', '#2d2263'] },
+  { d: ['#e9f5d2', '#ffcf8a'], g: '#2f3f3a', e: '#f3e38a', b: '#3d5249', h: ['#c9c98a', '#a7ad7b'], n: ['#2a5a7f', '#0c1f33'], m: '#13304a', f: '#9ff0e6', k: '#25547c', hn: ['#1f4a6a', '#18405c'] },
+  { d: ['#ffd9a0', '#ff8a5c'], g: '#4b2330', e: '#ffb35c', b: '#61303f', h: ['#ec7a5c', '#c95d55'], n: ['#3a2f7a', '#100c2e'], m: '#1f1847', f: '#c8b8ff', k: '#3a2e7c', hn: ['#30276b', '#261f5a'] },
+  { d: ['#ffd0b0', '#e9708a'], g: '#3a1c3a', e: '#ff9fb8', b: '#4d2550', h: ['#d6697f', '#b0516f'], n: ['#2b2466', '#08061e'], m: '#16123d', f: '#e2d6ff', k: '#322775', hn: ['#241e5c', '#1c174d'] }
+];
+
+// ---------------------------------------------------------------- sound
+var AC = null, master = null, musicBus = null, sfxBus = null;
+function audio() {
+  if (AC) { if (AC.state === 'suspended') AC.resume(); return AC; }
+  var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+  AC = new C();
+  master = AC.createGain(); master.gain.value = muted ? 0 : 0.7; master.connect(AC.destination);
+  musicBus = AC.createGain(); musicBus.gain.value = 0.42; musicBus.connect(master);
+  sfxBus = AC.createGain(); sfxBus.gain.value = 0.8; sfxBus.connect(master);
+  return AC;
+}
+function setMute(m) {
+  muted = m; document.body.classList.toggle('muted', m);
+  try { localStorage.setItem(MUTE_KEY, m ? '1' : '0'); } catch (e) {}
+  if (master) master.gain.setTargetAtTime(m ? 0 : 0.7, AC.currentTime, 0.02);
+  $('pMute').textContent = TX(m ? 'Sound: off' : 'Sound: on');
+}
+function tone(f, t, dur, type, vol, bus, f2) {
+  var o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(bus || sfxBus); o.start(t); o.stop(t + dur + 0.02);
+}
+var noiseBuf = null;
+function noise(t, dur, vol, hp, bus) {
+  if (!noiseBuf) { noiseBuf = AC.createBuffer(1, AC.sampleRate * 0.5, AC.sampleRate); var d = noiseBuf.getChannelData(0), s = 7; for (var i = 0; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = s / 1073741823.5 - 1; } }
+  var n = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  n.buffer = noiseBuf; f.type = 'highpass'; f.frequency.value = hp;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(f); f.connect(g); g.connect(bus || sfxBus); n.start(t); n.stop(t + dur + 0.02);
+}
+function sfx(kind, li) {
+  if (!AC || muted) return;
+  var t = AC.currentTime;
+  if (kind === 'jump') tone(li ? 660 : 330, t, 0.11, 'square', 0.06, null, li ? 990 : 495);
+  else if (kind === 'pad') { tone(li ? 520 : 260, t, 0.25, 'triangle', 0.16, null, li ? 1560 : 780); }
+  else if (kind === 'land') tone(li ? 220 : 110, t, 0.05, 'sine', 0.08);
+  else if (kind === 'die') { noise(t, 0.35, 0.35, 600); tone(300, t, 0.4, 'sawtooth', 0.12, null, 60); }
+  else if (kind === 'win') { [0, 4, 7, 12, 16].forEach(function (s, i) { tone(392 * Math.pow(2, s / 12), t + i * 0.07, 0.5, 'triangle', 0.14); }); }
+  else if (kind === 'cp') tone(880, t, 0.15, 'sine', 0.08, null, 1320);
+}
+// Music: a four-chord loop per level, made here (bass, an arpeggio, soft kick and hat). Starts again at the top each attempt.
+var PROGS = [[0, 5, 3, 4], [0, 3, 5, 4], [5, 3, 0, 4], [0, 4, 5, 3], [5, 4, 3, 4], [0, 5, 2, 4]];
+var SCALE = [0, 2, 4, 5, 7, 9, 11];
+var mus = { on: false, bpm: 120, prog: PROGS[0], root: 50, next: 0, i: 0, timer: 0 };
+function musicStart(bpm, which) {
+  if (!audio()) return;
+  musicStop();
+  mus.on = true; mus.bpm = bpm; mus.prog = PROGS[which % PROGS.length]; mus.root = [50, 48, 52, 47, 50, 45][which % 6];
+  mus.i = 0; mus.next = AC.currentTime + 0.06;
+  mus.timer = setInterval(musicTick, 25); musicTick();
+}
+function musicStop() { mus.on = false; clearInterval(mus.timer); }
+function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+function musicTick() {
+  if (!mus.on || !AC) return;
+  var s16 = 60 / mus.bpm / 4;
+  while (mus.next < AC.currentTime + 0.14) {
+    var i = mus.i, t = mus.next, bar = Math.floor(i / 16) % 4, deg = mus.prog[bar], s = i % 16;
+    var chord = [deg, deg + 2, deg + 4].map(function (d) { return mus.root + 12 * Math.floor(d / 7) + SCALE[d % 7]; });
+    if (!muted) {
+      if (s % 4 === 0) { tone(110, t, 0.16, 'sine', 0.5, musicBus, 42); }
+      if (s % 4 === 2) noise(t, 0.04, 0.08, 7000, musicBus);
+      if (s % 2 === 0) tone(mtof(chord[0] - 12), t, s16 * 1.8, 'triangle', 0.22, musicBus);
+      var arp = [0, 1, 2, 1, 0, 2, 1, 2][(s >> 1) % 8];
+      if (s % 2 === 1 || bar >= 2) tone(mtof(chord[arp] + 12), t, s16 * 1.5, 'square', 0.035, musicBus);
+      if (s === 0) chord.forEach(function (m) { tone(mtof(m), t, s16 * 15, 'sine', 0.05, musicBus); });
+    }
+    mus.next += s16; mus.i++;
+  }
+}
+
+// ---------------------------------------------------------------- game state
+var G = {
+  mode: 'menu',      // menu | play | paused | done
+  lvl: 0,            // level index, or -1 for endless
+  prac: false,
+  L: null, S: null,
+  att: 1,
+  t0: 0,             // performance.now() of step 0 of this attempt
+  steps: 0,
+  q: [],             // queued presses: {t, li, down}
+  held: [false, false],
+  deadAt: 0, winAt: 0,
+  cp: 0, cpShow: 0,
+  bestX: 0,
+  pauseAt: 0
+};
+var FX = { parts: [], trail: [[], []], squash: [0, 0], shake: 0, flash: 0, land: [0, 0], padGlow: {} };
+
+function themeFor() { return THEMES[G.lvl >= 0 ? G.lvl : Math.floor((G.S ? G.S.x : 0) / 500) % THEMES.length]; }
+
+function startLevel(i, prac) {
+  G.lvl = i; G.prac = !!prac;
+  G.L = i >= 0 ? HS.build(HS.LEVELS[i]) : HS.endless((Date.now() & 0xffff) + 1);
+  G.att = 0; G.cp = 0; G.bestX = 0;
+  if (i < 0) G.endSeed = G.L;
+  hideAll(); document.body.classList.remove('inmenu');
+  newAttempt(0);
+}
+function newAttempt(x) {
+  if (G.lvl < 0 && x === 0) G.L = HS.endless((Date.now() & 0xffff) + 1);
+  G.S = HS.newRun(G.L, x);
+  G.att++;
+  if (G.lvl >= 0 && !G.prac) { save.att[G.lvl] = (save.att[G.lvl] || 0) + 1; store(); }
+  G.mode = 'play'; G.q.length = 0; G.held = [false, false];
+  G.t0 = performance.now(); G.steps = 0; G.deadAt = 0; G.winAt = 0;
+  FX.trail = [[], []]; FX.squash = [0, 0];
+  if (!G.prac || x === 0) { var d = G.lvl >= 0 ? HS.LEVELS[G.lvl] : { bpm: 128 }; musicStart(d.bpm, G.lvl >= 0 ? G.lvl : 2); }
+  hud(true);
+}
+function restart() { if (G.mode === 'menu') return; hideAll(); G.cp = 0; G.att = 0; newAttempt(0); }
+
+// ---------------------------------------------------------------- input
+function press(li, t) {
+  if (G.mode !== 'play') return;
+  audio();
+  G.q.push({ t: t, li: li, down: true });
+}
+function release(li, t) { if (G.mode === 'play') G.q.push({ t: t, li: li, down: false }); }
+var keyHeld = {};
+addEventListener('keydown', function (e) {
+  if (KB.busy()) return;
+  var c = e.code;
+  if (c === 'Escape' || KB.is('pause', c)) {
+    e.preventDefault();
+    if (G.mode === 'play') pause();
+    else if (G.mode === 'paused') resume();
+    else if (!$('helpOv').hidden) closeHelp();
+    return;
+  }
+  if (KB.is('mute', c)) { setMute(!muted); return; }
+  if (KB.is('restart', c) && (G.mode === 'play' || G.mode === 'paused' || G.mode === 'done')) { restart(); return; }
+  var m = KB.is('moon', c), s = KB.is('sun', c);
+  if (m || s || c === 'Space') e.preventDefault();
+  if (e.repeat) return;
+  if ((G.mode === 'done') && (c === 'Enter' || c === 'Space')) { $('nextBtn').hidden ? restart() : $('nextBtn').click(); return; }
+  keyHeld[c] = true;
+  if (m) press(1, e.timeStamp || performance.now());
+  if (s) press(0, e.timeStamp || performance.now());
+});
+addEventListener('keyup', function (e) {
+  var c = e.code; delete keyHeld[c];
+  if (KB.is('moon', c) && !KB.held('moon', keyHeld) && !ptrHeld(1)) release(1, e.timeStamp || performance.now());
+  if (KB.is('sun', c) && !KB.held('sun', keyHeld) && !ptrHeld(0)) release(0, e.timeStamp || performance.now());
+});
+var ptrs = {};
+function ptrHeld(li) { for (var k in ptrs) if (ptrs[k] === li) return true; return false; }
+function laneAt(y) { return y < LAY.seam ? 1 : 0; }
+cv.addEventListener('pointerdown', function (e) {
+  if (e.pointerType === 'touch') document.body.classList.add('touch');
+  if (G.mode !== 'play') return;
+  e.preventDefault();
+  var li = laneAt(e.clientY); ptrs[e.pointerId] = li;
+  try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+  press(li, e.timeStamp || performance.now());
+});
+function ptrUp(e) {
+  if (!(e.pointerId in ptrs)) return;
+  var li = ptrs[e.pointerId]; delete ptrs[e.pointerId];
+  if (!ptrHeld(li) && !KB.held(li ? 'moon' : 'sun', keyHeld)) release(li, e.timeStamp || performance.now());
+}
+cv.addEventListener('pointerup', ptrUp); cv.addEventListener('pointercancel', ptrUp);
+cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+if (window.matchMedia && matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
+addEventListener('blur', function () { keyHeld = {}; ptrs = {}; if (G.mode === 'play') pause(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden && G.mode === 'play') pause(); });
+
+// ---------------------------------------------------------------- simulation loop
+var STEP_MS = 1000 / HS.HZ;
+function simulate(now) {
+  if (G.mode !== 'play' || G.S.over) return;
+  var target = Math.floor((now - G.t0) / STEP_MS);
+  if (target - G.steps > HS.HZ / 2) { G.t0 = now - G.steps * STEP_MS; target = G.steps; }   // a long stall: don't jump ahead
+  while (G.steps < target && !G.S.over) {
+    var tStep = G.t0 + (G.steps + 1) * STEP_MS, inp = [{ held: G.held[0] }, { held: G.held[1] }];
+    while (G.q.length && G.q[0].t <= tStep) {
+      var ev = G.q.shift();
+      if (ev.down) { inp[ev.li].press = true; G.held[ev.li] = true; inp[ev.li].held = true; }
+      else { G.held[ev.li] = false; if (!inp[ev.li].press) inp[ev.li].held = false; }
+    }
+    HS.step(G.S, G.L, inp);
+    G.steps++;
+    var evs = G.S.ev;
+    for (var i = 0; i < evs.length; i++) onEvent(evs[i], now);
+  }
+  // events stamped earlier than this attempt (a press during the restart pause) are dropped
+  while (G.q.length && G.q[0].t < G.t0 - 200) G.q.shift();
+}
+function onEvent(ev, now) {
+  var k = ev[0], li = ev[1];
+  if (k === 'jump') { sfx('jump', li); FX.squash[li] = -1; }
+  else if (k === 'land') { FX.squash[li] = 1; FX.land[li] = 1; dust(li, 5); }
+  else if (k === 'pad') { sfx('pad', li); FX.padGlow[li + ':' + ev[2]] = 1; dust(li, 8); }
+  else if (k === 'die') die(li, now);
+  else if (k === 'win') win(now);
+}
+function die(li, now) {
+  G.deadAt = now; sfx('die', li); FX.shake = 1; FX.flash = 1;
+  burst(li);
+  if (!G.prac) musicStop();
+  var x = G.S.x;
+  if (G.lvl >= 0 && !G.prac) {
+    var pct = Math.min(99, Math.floor(x / G.L.len * 100));
+    if (pct > save.best[G.lvl]) { save.best[G.lvl] = pct; store(); toast(TX('New best: {p}%', { p: pct })); }
+  }
+  if (G.lvl < 0) {
+    var m = Math.floor(x);
+    if (m > save.end) { var old = save.end; save.end = m; store(); if (old > 0) toast(TX('New best: {m} m', { m: NUM(m) })); }
+    if (!TEST && window.BackRoomStats) try { BackRoomStats.max('endless', m); } catch (e) {}
+  }
+}
+function win(now) {
+  G.winAt = now; sfx('win'); musicStop();
+  for (var i = 0; i < 60; i++) confetti();
+  if (G.prac) return;
+  var first = !save.clr[G.lvl];
+  save.best[G.lvl] = 100; save.clr[G.lvl] = 1; store();
+  G.firstClear = first;
+  if (!TEST && window.BackRoomStats) try { BackRoomStats.max('levels', save.clr.reduce(function (a, b) { return a + (b ? 1 : 0); }, 0)); BackRoomStats.add('clears', 1); } catch (e) {}
+}
+function afterOver(now) {
+  if (G.mode !== 'play' || !G.S.over) return;
+  if (G.S.won) {
+    if (now - G.winAt > 1300) showDone();
+    return;
+  }
+  if (now - G.deadAt > 620) {
+    var x = 0;
+    if (G.prac) { for (var i = 0; i < G.L.cps.length; i++) if (G.L.cps[i] <= G.S.x - 1) x = G.L.cps[i]; }
+    newAttempt(x);
+  }
+}
+
+// ---------------------------------------------------------------- effects
+function laneUp(li) { return li === 0 ? -1 : 1; }   // which way "up" is on screen for a lane
+function dust(li, n) {
+  for (var i = 0; i < n; i++) FX.parts.push({ li: li, x: G.S.x + 0.4 + (Math.random() - 0.5) * 0.6, y: G.S.r[li].y + 0.05, vx: -1.5 - Math.random() * 2.5, vy: Math.random() * 2.2, g: -6, life: 0.35 + Math.random() * 0.2, t: 0, k: 'dust' });
+}
+function burst(li) {
+  var p = G.S.r[li];
+  for (var i = 0; i < 34; i++) {
+    var a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 9;
+    FX.parts.push({ li: li, x: G.S.x + 0.4, y: p.y + 0.4, vx: Math.cos(a) * s + 2, vy: Math.sin(a) * s, g: -18, life: 0.5 + Math.random() * 0.5, t: 0, k: 'bit', c: li ? '#dfe5ff' : '#ffd25a' });
+  }
+}
+function confetti() {
+  var li = Math.random() < 0.5 ? 0 : 1, a = Math.random() * Math.PI - Math.PI / 2;
+  FX.parts.push({ li: li, x: G.S.x + 0.4, y: 2 + Math.random() * 2, vx: Math.cos(a) * 6 + 3, vy: Math.sin(a) * 8 + 6, g: -14, life: 1.2 + Math.random(), t: 0, k: 'bit', c: ['#ffd25a', '#ff8a4c', '#b9c6ff', '#ffffff', '#7ff0b8'][i5()] });
+}
+function i5() { return Math.floor(Math.random() * 5); }
+var toastT = 0;
+function toast(s) { var el = $('toast'); el.textContent = s; el.style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(function () { el.style.opacity = 0; }, 1600); }
+
+// ---------------------------------------------------------------- layout
+var LAY = { w: 0, h: 0, dpr: 1, u: 40, seam: 0, floor: 0, roof: 0, viewW: 20, runX: 0.26 };
+function layout() {
+  var dpr = Math.min(2, window.devicePixelRatio || 1), w = innerWidth, h = innerHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  LAY.w = w; LAY.h = h; LAY.dpr = dpr;
+  var top = 54;                                   // room for the bar
+  var avail = h - top - 10;
+  var u = Math.min(avail / (2 * HS.LH + 1.2), w / (w < h ? 12 : 13));
+  LAY.u = u;
+  LAY.seam = top + (avail) / 2 + 2;
+  LAY.floor = LAY.seam + HS.LH * u;
+  LAY.roof = LAY.seam - HS.LH * u;
+  LAY.viewW = w / u;
+  LAY.runX = w < h ? 0.2 : 0.26;
+  bgCache = {};
+}
+addEventListener('resize', layout);
+
+// lane-local y to screen y
+function Y(li, y) { return li === 0 ? LAY.floor - y * LAY.u : LAY.roof + y * LAY.u; }
+function X(wx, cam) { return (wx - cam) * LAY.u; }
+
+// ---------------------------------------------------------------- drawing
+var bgCache = {};
+function grad(key, y0, y1, c0, c1) {
+  if (bgCache[key]) return bgCache[key];
+  var g = cx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, c0); g.addColorStop(1, c1);
+  return (bgCache[key] = g);
+}
+function hash(n) { n = Math.sin(n * 127.1 + 311.7) * 43758.5453; return n - Math.floor(n); }
+
+function drawSky(T, cam, time) {
+  var u = LAY.u, w = LAY.w;
+  // day: seam to floor (and on below the floor behind the ground)
+  cx.fillStyle = grad('d' + T.d, LAY.seam, LAY.floor, T.d[0], T.d[1]);
+  cx.fillRect(0, LAY.seam, w, LAY.h - LAY.seam);
+  // night: seam up to the roof (and above it)
+  cx.fillStyle = grad('n' + T.n, LAY.seam, LAY.roof, T.n[0], T.n[1]);
+  cx.fillRect(0, 0, w, LAY.seam);
+  // the sun low on the seam, the moon high (upside down) on it
+  var sx = w * 0.78, r = u * 1.6;
+  var sg = cx.createRadialGradient(sx, LAY.seam, r * 0.2, sx, LAY.seam, r * 3);
+  sg.addColorStop(0, 'rgba(255,240,200,.95)'); sg.addColorStop(0.3, 'rgba(255,210,140,.45)'); sg.addColorStop(1, 'rgba(255,200,140,0)');
+  cx.fillStyle = sg; cx.fillRect(sx - r * 3, LAY.seam, r * 6, r * 3);
+  cx.fillStyle = '#fff4d6'; cx.beginPath(); cx.arc(sx, LAY.seam, r, 0, Math.PI); cx.fill();
+  var mx = w * 0.62, mr = u * 1.05;
+  var mg = cx.createRadialGradient(mx, LAY.seam, mr * 0.3, mx, LAY.seam, mr * 3);
+  mg.addColorStop(0, 'rgba(220,228,255,.5)'); mg.addColorStop(1, 'rgba(200,210,255,0)');
+  cx.fillStyle = mg; cx.fillRect(mx - mr * 3, LAY.seam - mr * 3, mr * 6, mr * 3);
+  cx.fillStyle = '#e6eaff'; cx.beginPath(); cx.arc(mx, LAY.seam, mr, Math.PI, 0); cx.fill();
+  cx.fillStyle = T.n[0]; cx.beginPath(); cx.arc(mx - mr * 0.38, LAY.seam - mr * 0.05, mr * 0.9, Math.PI, 0); cx.fill();
+  // stars (night), drifting slowly
+  var off = cam * 0.04;
+  for (var i = 0; i < 70; i++) {
+    var x0 = (hash(i) * 40 - off) % 40; if (x0 < 0) x0 += 40;
+    var px = x0 / 40 * (w + 20) - 10, py = LAY.roof - 30 + hash(i + 99) * (LAY.seam - LAY.roof + 20);
+    if (py > LAY.seam - 4) continue;
+    var tw = 0.45 + 0.55 * Math.abs(Math.sin(time * (0.6 + hash(i + 7)) + i));
+    cx.globalAlpha = tw * 0.8; cx.fillStyle = '#fff';
+    var s = hash(i + 3) < 0.15 ? 2 : 1.2;
+    cx.fillRect(px, py, s, s);
+  }
+  cx.globalAlpha = 1;
+  // clouds (day)
+  for (i = 0; i < 6; i++) {
+    var cw = (4 + hash(i + 40) * 4) * u, period = 60;
+    var cxp = ((hash(i + 50) * period - cam * 0.12) % period + period) % period;
+    var px2 = cxp / period * (w + cw * 2) - cw, py2 = LAY.seam + (0.6 + hash(i + 60) * 2.2) * u;
+    cx.globalAlpha = 0.35; cx.fillStyle = '#fff';
+    cx.beginPath(); cx.ellipse(px2, py2, cw * 0.5, u * 0.32, 0, 0, Math.PI * 2); cx.ellipse(px2 + cw * 0.18, py2 - u * 0.22, cw * 0.26, u * 0.3, 0, 0, Math.PI * 2); cx.fill();
+  }
+  cx.globalAlpha = 1;
+  // hills: day ones stand on the floor, night ones hang from the roof
+  hills(0, T.h[0], cam * 0.18, 2.4, 0.5, 11);
+  hills(0, T.h[1], cam * 0.38, 1.5, 0.75, 23);
+  hills(1, T.hn[0], cam * 0.18, 2.4, 0.5, 31);
+  hills(1, T.hn[1], cam * 0.38, 1.5, 0.75, 47);
+  // the seam: a soft band of light where day meets night
+  var sb = cx.createLinearGradient(0, LAY.seam - u * 0.5, 0, LAY.seam + u * 0.5);
+  sb.addColorStop(0, 'rgba(255,255,255,0)'); sb.addColorStop(0.5, 'rgba(255,248,230,.55)'); sb.addColorStop(1, 'rgba(255,255,255,0)');
+  cx.fillStyle = sb; cx.fillRect(0, LAY.seam - u * 0.5, w, u);
+  cx.fillStyle = 'rgba(255,255,255,.75)'; cx.fillRect(0, LAY.seam - 0.5, w, 1);
+}
+function hills(li, col, off, amp, alpha, seed) {
+  var u = LAY.u, w = LAY.w, base = Y(li, 0), dir = laneUp(li);
+  cx.fillStyle = col; cx.globalAlpha = alpha;
+  cx.beginPath(); cx.moveTo(0, base);
+  for (var px = 0; px <= w + 8; px += 8) {
+    var wx = px / u + off;
+    var hgt = (Math.sin(wx * 0.21 + seed) * 0.5 + Math.sin(wx * 0.077 + seed * 2) * 0.8 + 1.4) * amp * 0.55;
+    cx.lineTo(px, base + dir * hgt * u);
+  }
+  cx.lineTo(w + 8, base); cx.closePath(); cx.fill(); cx.globalAlpha = 1;
+}
+
+function drawGround(T, li, lane, cam) {
+  var u = LAY.u, w = LAY.w, base = Y(li, 0), farEdge = li === 0 ? LAY.h : 0;
+  var x0 = cam - 1, x1 = cam + LAY.viewW + 1;
+  // solid stretches between gaps
+  var gaps = lane.g.filter(function (g) { return g.x + g.w > x0 && g.x < x1; }).sort(function (a, b) { return a.x - b.x; });
+  var segs = [], cur = x0;
+  gaps.forEach(function (g) { if (g.x > cur) segs.push([cur, g.x]); cur = Math.max(cur, g.x + g.w); });
+  if (cur < x1) segs.push([cur, x1]);
+  var gc = li === 0 ? T.g : T.m, ec = li === 0 ? T.e : T.f;
+  segs.forEach(function (s) {
+    var a = X(s[0], cam), b = X(s[1], cam);
+    cx.fillStyle = gc;
+    cx.fillRect(a, Math.min(base, farEdge), b - a, Math.abs(farEdge - base));
+    // tiles: faint seams every unit
+    cx.fillStyle = 'rgba(255,255,255,.05)';
+    for (var tx = Math.ceil(s[0]); tx < s[1]; tx++) { var px = X(tx, cam); cx.fillRect(px, Math.min(base, base - laneUp(li) * u * 1.2) , 1, u * 1.2); }
+    // lit edge
+    cx.fillStyle = ec; cx.fillRect(a, li === 0 ? base : base - 3, b - a, 3);
+    cx.fillStyle = 'rgba(255,255,255,.18)'; cx.fillRect(a, li === 0 ? base + 3 : base - 6, b - a, 3);
+  });
+  // gap mouths: a dark drop
+  gaps.forEach(function (g) {
+    var a = X(g.x, cam), b = X(g.x + g.w, cam);
+    var gg = cx.createLinearGradient(0, base, 0, farEdge);
+    gg.addColorStop(0, li === 0 ? 'rgba(40,10,30,.35)' : 'rgba(5,5,20,.35)'); gg.addColorStop(1, 'rgba(0,0,0,.8)');
+    cx.fillStyle = gg; cx.fillRect(a, Math.min(base, farEdge), b - a, Math.abs(farEdge - base));
+  });
+}
+
+function drawBlock(T, li, b, cam) {
+  var u = LAY.u, a = X(b.x, cam), wpx = b.w * u;
+  var yTop = Y(li, b.y + b.h), yBot = b.y < 0 ? (li === 0 ? LAY.h + 4 : -4) : Y(li, b.y);
+  var y0 = Math.min(yTop, yBot), hpx = Math.abs(yBot - yTop);
+  var bc = li === 0 ? T.b : T.k, ec = li === 0 ? T.e : T.f;
+  cx.fillStyle = bc; roundRect(a, y0, wpx, hpx, Math.min(6, u * 0.12)); cx.fill();
+  cx.globalAlpha = li === 0 ? 0.35 : 0.55; cx.strokeStyle = ec; cx.lineWidth = 1.5; cx.stroke(); cx.globalAlpha = 1;
+  // inner bevel
+  cx.strokeStyle = 'rgba(255,255,255,.12)'; cx.lineWidth = 1.5;
+  roundRect(a + 2, y0 + 2, wpx - 4, hpx - 4, Math.min(5, u * 0.1)); cx.stroke();
+  // brick lines
+  cx.fillStyle = 'rgba(0,0,0,.16)';
+  for (var r = 1; r < Math.abs(b.h) && b.y >= 0; r++) cx.fillRect(a + 3, Y(li, b.y + r) - 0.5, wpx - 6, 1);
+  // lit top (the side you stand on)
+  cx.fillStyle = ec; cx.fillRect(a, li === 0 ? yTop : yTop - 3, wpx, 3);
+}
+function roundRect(x, y, w, h, r) {
+  cx.beginPath(); cx.moveTo(x + r, y); cx.lineTo(x + w - r, y); cx.quadraticCurveTo(x + w, y, x + w, y + r); cx.lineTo(x + w, y + h - r);
+  cx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); cx.lineTo(x + r, y + h); cx.quadraticCurveTo(x, y + h, x, y + h - r); cx.lineTo(x, y + r); cx.quadraticCurveTo(x, y, x + r, y); cx.closePath();
+}
+// a crystal: a narrow kite from (bx, by) pointing along (dx, dy) for length len
+function crystal(bx, by, ang, len, wid, c0, c1) {
+  var ca = Math.cos(ang), sa = Math.sin(ang), nx = -sa, ny = ca;
+  var tipx = bx + ca * len, tipy = by + sa * len, mx = bx + ca * len * 0.32, my = by + sa * len * 0.32;
+  cx.fillStyle = c0;
+  cx.beginPath(); cx.moveTo(bx, by); cx.lineTo(mx + nx * wid, my + ny * wid); cx.lineTo(tipx, tipy); cx.lineTo(mx - nx * wid, my - ny * wid); cx.closePath(); cx.fill();
+  cx.fillStyle = c1;
+  cx.beginPath(); cx.moveTo(bx, by); cx.lineTo(mx + nx * wid, my + ny * wid); cx.lineTo(tipx, tipy); cx.closePath(); cx.fill();
+}
+function drawShard(li, s, cam, time) {
+  var u = LAY.u, bx = X(s.x + 0.5, cam), by = Y(li, s.y), up = laneUp(li) < 0 ? -Math.PI / 2 : Math.PI / 2;
+  var pulse = 0.85 + 0.15 * Math.sin(time * 6 + s.x);
+  var gl = cx.createRadialGradient(bx, by + laneUp(li) * u * 0.35, 0, bx, by + laneUp(li) * u * 0.35, u * 0.75);
+  gl.addColorStop(0, 'rgba(255,61,127,' + (0.38 * pulse) + ')'); gl.addColorStop(1, 'rgba(255,61,127,0)');
+  cx.fillStyle = gl; cx.fillRect(bx - u, by - u * 1.2, u * 2, u * 2.4);
+  crystal(bx - u * 0.22, by, up - 0.45 * Math.sign(up), u * 0.5, u * 0.11, '#c41d5e', '#ff6f9f');
+  crystal(bx + u * 0.24, by, up + 0.38 * Math.sign(up), u * 0.56, u * 0.12, '#c41d5e', '#ff6f9f');
+  crystal(bx, by, up, u * 0.9, u * 0.16, '#e0286c', '#ffb3cf');
+}
+function drawRoof(T, li, r, cam, time) {
+  var u = LAY.u, a = X(r.x, cam), wpx = r.w * u, yIn = Y(li, r.y + 0.35), ySeam = LAY.seam;
+  var y0 = Math.min(yIn, ySeam), h = Math.abs(ySeam - yIn);
+  cx.fillStyle = li === 0 ? T.b : T.k; roundRect(a, y0, wpx, h, 4); cx.fill();
+  cx.fillStyle = 'rgba(255,255,255,.1)'; cx.fillRect(a, li === 0 ? y0 + h - 3 : y0, wpx, 3);
+  // a fringe of crystals pointing at the floor
+  var down = li === 0 ? Math.PI / 2 : -Math.PI / 2;
+  for (var x = r.x + 0.25; x < r.x + r.w - 0.1; x += 0.5) {
+    var k = hash(x * 3.1);
+    crystal(X(x, cam), Y(li, r.y + 0.38), down + (k - 0.5) * 0.3, u * (0.3 + k * 0.12), u * 0.1, '#c41d5e', '#ff8fb4');
+  }
+}
+function drawPad(li, p, cam, time) {
+  var u = LAY.u, a = X(p.x + 0.5, cam), base = Y(li, p.y), dir = laneUp(li);
+  var g = FX.padGlow[li + ':' + p.x] || 0;
+  var pulse = 0.5 + 0.5 * Math.sin(time * 5 + p.x);
+  cx.fillStyle = 'rgba(80,240,220,' + (0.25 + 0.35 * g + 0.1 * pulse) + ')';
+  cx.beginPath(); cx.ellipse(a, base + dir * u * 0.1, u * 0.7, u * 0.45, 0, 0, Math.PI * 2); cx.fill();
+  cx.fillStyle = '#2fd3c0';
+  cx.beginPath(); cx.ellipse(a, base, u * 0.46, u * 0.26, 0, dir < 0 ? Math.PI : 0, dir < 0 ? Math.PI * 2 : Math.PI); cx.fill();
+  cx.strokeStyle = '#e6fffb'; cx.lineWidth = Math.max(1.5, u * 0.06); cx.lineCap = 'round';
+  for (var i = 0; i < 2; i++) {
+    var yy = base + dir * u * (0.45 + i * 0.28 + pulse * 0.08);
+    cx.globalAlpha = 0.9 - i * 0.35;
+    cx.beginPath(); cx.moveTo(a - u * 0.18, yy - dir * u * 0.1); cx.lineTo(a, yy + dir * u * 0.06); cx.lineTo(a + u * 0.18, yy - dir * u * 0.1); cx.stroke();
+  }
+  cx.globalAlpha = 1;
+}
+function drawGate(cam, time) {
+  var a = X(G.L.len, cam), u = LAY.u;
+  if (a < -u * 3 || a > LAY.w + u * 3) return;
+  var g = cx.createLinearGradient(a - u * 1.2, 0, a + u * 0.6, 0);
+  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.7, 'rgba(255,250,235,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  cx.fillStyle = g; cx.fillRect(a - u * 1.2, LAY.roof, u * 1.8, LAY.floor - LAY.roof);
+  cx.fillStyle = '#fff'; cx.fillRect(a - 2, LAY.roof, 4, LAY.floor - LAY.roof);
+  for (var i = 0; i < 8; i++) {
+    var yy = LAY.roof + ((time * 0.6 + i / 8) % 1) * (LAY.floor - LAY.roof);
+    cx.fillStyle = 'rgba(255,255,255,.8)'; cx.beginPath(); cx.arc(a, yy, u * 0.08, 0, Math.PI * 2); cx.fill();
+  }
+}
+function drawCheckpoints(cam) {
+  if (!G.prac) return;
+  var u = LAY.u;
+  G.L.cps.forEach(function (c) {
+    var a = X(c + 0.4, cam); if (a < -20 || a > LAY.w + 20) return;
+    var on = c <= G.S.x - 1;
+    cx.strokeStyle = on ? 'rgba(127,240,184,.85)' : 'rgba(255,255,255,.35)'; cx.lineWidth = 2; cx.setLineDash([4, 5]);
+    cx.beginPath(); cx.moveTo(a, LAY.floor); cx.lineTo(a, LAY.roof); cx.stroke(); cx.setLineDash([]);
+    cx.fillStyle = cx.strokeStyle; cx.beginPath(); cx.arc(a, LAY.seam, u * 0.14, 0, Math.PI * 2); cx.fill();
+  });
+}
+
+function drawRunner(li, cam, time) {
+  var S = G.S, p = S.r[li], u = LAY.u;
+  if (p.dead) return;
+  var cxp = X(S.x + HS.R / 2, cam), cyp = Y(li, p.y + HS.R / 2), r = HS.R / 2 * u;
+  // trail
+  var tr = FX.trail[li];
+  for (var i = 0; i < tr.length; i++) {
+    var q = tr[i], a = (i + 1) / (tr.length + 1);
+    cx.globalAlpha = a * 0.28; cx.fillStyle = li ? '#c8d2ff' : '#ffc86a';
+    cx.beginPath(); cx.arc(X(q.x + HS.R / 2, cam), Y(li, q.y + HS.R / 2), r * (0.5 + a * 0.45), 0, Math.PI * 2); cx.fill();
+  }
+  cx.globalAlpha = 1;
+  // glow
+  var gl = cx.createRadialGradient(cxp, cyp, r * 0.5, cxp, cyp, r * 2.6);
+  gl.addColorStop(0, li ? 'rgba(200,212,255,.45)' : 'rgba(255,200,90,.5)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+  cx.fillStyle = gl; cx.fillRect(cxp - r * 3, cyp - r * 3, r * 6, r * 6);
+  // squash and stretch along the lane's up axis
+  var sq = FX.squash[li], sy = 1 - sq * 0.16, sx = 1 + sq * 0.12;
+  cx.save(); cx.translate(cxp, cyp + (li === 0 ? 1 : -1) * r * (1 - sy)); cx.scale(sx, sy);
+  var rot = S.x / (HS.R / 2) * (li ? -1 : 1);
+  var body = cx.createRadialGradient(-r * 0.35, (li ? 1 : -1) * r * 0.35, r * 0.1, 0, 0, r);
+  if (li) { body.addColorStop(0, '#ffffff'); body.addColorStop(0.6, '#dfe5ff'); body.addColorStop(1, '#93a1e0'); }
+  else { body.addColorStop(0, '#fff6c8'); body.addColorStop(0.55, '#ffc43d'); body.addColorStop(1, '#f07a2a'); }
+  cx.fillStyle = body; cx.beginPath(); cx.arc(0, 0, r, 0, Math.PI * 2); cx.fill();
+  cx.rotate(rot);
+  if (li) {   // moon: craters
+    cx.fillStyle = 'rgba(110,125,190,.45)';
+    cx.beginPath(); cx.arc(r * 0.35, -r * 0.2, r * 0.22, 0, Math.PI * 2); cx.fill();
+    cx.beginPath(); cx.arc(-r * 0.3, r * 0.38, r * 0.15, 0, Math.PI * 2); cx.fill();
+    cx.beginPath(); cx.arc(-r * 0.15, -r * 0.45, r * 0.09, 0, Math.PI * 2); cx.fill();
+  } else {    // sun: a spiral flare
+    cx.strokeStyle = 'rgba(255,255,255,.75)'; cx.lineWidth = Math.max(1.5, r * 0.16); cx.lineCap = 'round';
+    cx.beginPath(); cx.arc(0, 0, r * 0.55, 0.2, 2.2); cx.stroke();
+    cx.strokeStyle = 'rgba(200,80,20,.45)';
+    cx.beginPath(); cx.arc(0, 0, r * 0.55, 3.3, 5.3); cx.stroke();
+  }
+  cx.restore();
+  cx.strokeStyle = li ? 'rgba(255,255,255,.9)' : 'rgba(255,250,220,.95)'; cx.lineWidth = 1.5;
+  cx.beginPath(); cx.arc(cxp, cyp, r * 0.98, 0, Math.PI * 2); cx.stroke();
+}
+
+function drawParts(cam, dt) {
+  var u = LAY.u;
+  for (var i = FX.parts.length - 1; i >= 0; i--) {
+    var p = FX.parts[i];
+    p.t += dt; if (p.t >= p.life) { FX.parts.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += p.g * dt;
+    if (p.k === 'dust' && p.y < 0) { FX.parts.splice(i, 1); continue; }
+    if (p.y < -2.5) { FX.parts.splice(i, 1); continue; }
+    var a = 1 - p.t / p.life, sx = X(p.x, cam), sy = Y(p.li, p.y);
+    if (p.k === 'dust') { cx.globalAlpha = a * 0.5; cx.fillStyle = p.li ? '#dfe5ff' : '#fff1d0'; cx.beginPath(); cx.arc(sx, sy, u * 0.09 * (1.5 - a * 0.5), 0, Math.PI * 2); cx.fill(); }
+    else { cx.globalAlpha = a; cx.fillStyle = p.c; cx.save(); cx.translate(sx, sy); cx.rotate(p.t * 9 + i); cx.fillRect(-u * 0.08, -u * 0.08, u * 0.16, u * 0.16); cx.restore(); }
+  }
+  cx.globalAlpha = 1;
+}
+function drawTouchHints(time) {
+  if (!document.body.classList.contains('touch') || G.mode !== 'play') return;
+  var u = LAY.u, s = Math.max(16, u * 0.5), x = Math.min(s * 1.6, LAY.w * LAY.runX * 0.45);   // behind the runners, out of the way of what's coming
+  var early = G.att <= 2 && G.S.x < 14 ? 1 : 0.35;
+  cx.globalAlpha = early * 0.8;
+  [[1, (LAY.roof + LAY.seam) / 2, '#b9c6ff'], [0, (LAY.seam + LAY.floor) / 2, '#ffc145']].forEach(function (h) {
+    var held = G.held[h[0]];
+    cx.strokeStyle = h[2]; cx.lineWidth = 2.5; cx.fillStyle = held ? h[2] : 'rgba(0,0,0,.18)';
+    cx.beginPath(); cx.arc(x, h[1], s, 0, Math.PI * 2); cx.fill(); cx.stroke();
+    cx.strokeStyle = held ? '#1a1a3a' : h[2]; cx.lineWidth = 3; cx.lineCap = 'round';
+    var d = h[0] ? 1 : -1;   // jump direction on screen (moon jumps down, sun up)
+    cx.beginPath(); cx.moveTo(x - s * 0.4, h[1] - d * s * 0.15); cx.lineTo(x, h[1] + d * s * 0.3); cx.lineTo(x + s * 0.4, h[1] - d * s * 0.15); cx.stroke();
+  });
+  cx.globalAlpha = 1;
+}
+function drawHint(time) {
+  if (G.mode !== 'play' || G.lvl !== 0 || G.att > 2 || G.S.x > 24 || G.prac) return;
+  var touch = document.body.classList.contains('touch');
+  var a = Math.min(1, (24 - G.S.x) / 6);
+  cx.globalAlpha = a; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  cx.font = '700 ' + Math.round(Math.max(14, LAY.u * 0.42)) + 'px Fredoka, system-ui, sans-serif';
+  var m = touch ? TX('Tap up here: the moon jumps') : TX('{k}: the moon jumps', { k: KB.short ? KB.short('moon') : 'W' });
+  var s = touch ? TX('Tap down here: the sun jumps') : TX('{k}: the sun jumps', { k: KB.short ? KB.short('sun') : 'S' });
+  cx.fillStyle = '#e6eaff'; cx.fillText(m, LAY.w / 2, LAY.roof + (LAY.seam - LAY.roof) * 0.62);
+  cx.fillStyle = '#5a2a20'; cx.fillText(s, LAY.w / 2, LAY.seam + (LAY.floor - LAY.seam) * 0.38);
+  cx.globalAlpha = 1;
+}
+
+var lastFrame = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  var dt = Math.min(0.05, (now - (lastFrame || now)) / 1000); lastFrame = now;
+  var time = now / 1000;
+  if (G.mode === 'play') { simulate(now); afterOver(now); }
+  cx.setTransform(LAY.dpr, 0, 0, LAY.dpr, 0, 0);
+  if (!G.S) { G.lvl = 0; G.L = HS.build(HS.LEVELS[0]); G.S = HS.newRun(G.L, 0); G.menuX = 0; }
+  // in the menu the level scrolls by behind the panel, nobody on it
+  var S = G.S;
+  var camX;
+  if (G.mode === 'menu') { G.menuX = (G.menuX || 0) + dt * 4; camX = G.menuX; }
+  else camX = S.x - LAY.viewW * LAY.runX;
+  var T = themeFor();
+  cx.save();
+  if (FX.shake > 0) { var k = FX.shake * LAY.u * 0.18; cx.translate((Math.random() - 0.5) * k, (Math.random() - 0.5) * k); FX.shake = Math.max(0, FX.shake - dt * 3.5); }
+  drawSky(T, camX, time);
+  var x0 = camX - 3, x1 = camX + LAY.viewW + 3;
+  for (var li = 0; li < 2; li++) {
+    var lane = G.L.lanes[li];
+    drawGround(T, li, lane, camX);
+    lane.b.forEach(function (b) { if (b.x + b.w > x0 && b.x < x1) drawBlock(T, li, b, camX); });
+    lane.r.forEach(function (r) { if (r.x + r.w > x0 && r.x < x1) drawRoof(T, li, r, camX, time); });
+    lane.p.forEach(function (p) { if (p.x + 1 > x0 && p.x < x1) drawPad(li, p, camX, time); });
+    lane.s.forEach(function (s) { if (s.x + 1 > x0 && s.x < x1) drawShard(li, s, camX, time); });
+  }
+  if (G.L.len < Infinity) drawGate(camX, time);
+  if (G.mode !== 'menu') {
+    drawCheckpoints(camX);
+    for (li = 0; li < 2; li++) {
+      var tr = FX.trail[li]; tr.push({ x: S.x, y: S.r[li].y }); if (tr.length > 7) tr.shift();
+      FX.squash[li] *= Math.pow(0.0005, dt);
+      drawRunner(li, camX, time);
+    }
+  }
+  drawParts(camX, dt);
+  for (var key in FX.padGlow) { FX.padGlow[key] -= dt * 2.5; if (FX.padGlow[key] <= 0) delete FX.padGlow[key]; }
+  cx.restore();
+  if (FX.flash > 0) { cx.fillStyle = 'rgba(255,255,255,' + (FX.flash * 0.35) + ')'; cx.fillRect(0, 0, LAY.w, LAY.h); FX.flash = Math.max(0, FX.flash - dt * 4); }
+  drawTouchHints(time);
+  drawHint(time);
+  if (G.mode === 'play' || G.mode === 'paused') hud(false);
+}
+
+// ---------------------------------------------------------------- HUD and menus
+var lastHud = '';
+function hud(force) {
+  var S = G.S, label, pct;
+  if (G.lvl >= 0) {
+    pct = Math.min(100, Math.floor(S.x / G.L.len * 100));
+    label = HS.LEVELS[G.lvl].name + ' · ' + pct + '%';
+  } else {
+    pct = save.end ? Math.min(100, S.x / Math.max(save.end, 1) * 100) : 0;
+    label = NUM(Math.floor(S.x)) + ' m · ' + TX('best {m} m', { m: NUM(save.end) });
+  }
+  var att = (G.prac ? TX('Practice') + ' · ' : '') + TX('Attempt {n}', { n: NUM(G.att) });
+  var key = label + '|' + att + '|' + Math.round(pct * 4);
+  if (!force && key === lastHud) return;
+  lastHud = key;
+  $('pLabel').textContent = label; $('pAtt').textContent = att;
+  $('progFill').style.width = (G.lvl >= 0 ? S.x / G.L.len * 100 : pct) + '%';
+}
+var DIFF = [['Easy', 'd1'], ['Easy', 'd1'], ['Normal', 'd2'], ['Normal', 'd3'], ['Hard', 'd4'], ['Harder', 'd5']];
+function buildMenu() {
+  var box = $('levels'); box.innerHTML = '';
+  HS.LEVELS.forEach(function (d, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'lv' + (save.clr[i] ? ' done' : '');
+    var best = save.best[i] || 0;
+    b.innerHTML = '<span class="n"></span><span class="t" data-noi18n></span><span class="d ' + DIFF[i][1] + '"></span><span class="pc" data-noi18n></span><span class="bar"><i style="width:' + best + '%"></i></span>';
+    b.querySelector('.n').textContent = TX('Level {n}', { n: i + 1 });
+    b.querySelector('.t').textContent = d.name;
+    b.querySelector('.d').textContent = TX(DIFF[i][0]);
+    b.querySelector('.pc').textContent = save.clr[i] ? '✓ 100%' : best ? best + '%' : '';
+    b.setAttribute('aria-label', TX('Level {n}', { n: i + 1 }) + ': ' + d.name + ', ' + TX(DIFF[i][0]) + (best ? ', ' + TX('best {p}%', { p: best }) : ''));
+    b.addEventListener('click', function () { audio(); startLevel(i, $('pracSw').checked); });
+    box.appendChild(b);
+  });
+  $('endBest').textContent = save.end ? TX('Best {m} m', { m: NUM(save.end) }) : '';
+}
+function hideAll() { ['menu', 'helpOv', 'pauseOv', 'doneOv'].forEach(function (id) { $(id).hidden = true; }); }
+function showMenu() {
+  musicStop(); hideAll(); buildMenu();
+  G.mode = 'menu'; document.body.classList.add('inmenu');
+  $('menu').hidden = false;
+  $('progFill').style.width = '0';
+}
+var helpFrom = null;
+function openHelp(from) { helpFrom = from; $(from).hidden = true; $('helpOv').hidden = false; $('helpGo').focus(); }
+function closeHelp() { $('helpOv').hidden = true; if (helpFrom) $(helpFrom).hidden = false; }
+function pause() {
+  if (G.mode !== 'play' || G.S.over) return;
+  G.mode = 'paused'; G.pauseAt = performance.now(); musicStop();
+  $('pauseOv').hidden = false; $('pMute').textContent = TX(muted ? 'Sound: off' : 'Sound: on'); $('resumeBtn').focus();
+}
+function resume() {
+  if (G.mode !== 'paused') return;
+  hideAll();
+  // pick up from the start of the current checkpoint stretch in practice, or where you were otherwise, after a beat
+  G.t0 += performance.now() - G.pauseAt;
+  G.mode = 'play'; G.q.length = 0; G.held = [false, false];
+  var d = G.lvl >= 0 ? HS.LEVELS[G.lvl] : { bpm: 128 }; musicStart(d.bpm, G.lvl >= 0 ? G.lvl : 2);
+}
+function showDone() {
+  G.mode = 'done';
+  var d = HS.LEVELS[G.lvl];
+  $('doneT').textContent = TX(G.prac ? 'Practice run complete' : 'Level complete!');
+  $('doneName').textContent = d.name;
+  $('doneBest').hidden = !(G.firstClear && !G.prac); G.firstClear = false;
+  $('doneAtt').textContent = G.prac ? TX('Now try it without checkpoints.') : G.att === 1 ? TX('Cleared on the first attempt!') : TX('Cleared in {n} attempts.', { n: NUM(G.att) });
+  var nx = G.lvl + 1 < HS.LEVELS.length;
+  $('nextBtn').hidden = !nx;
+  $('doneOv').hidden = false;
+  (nx ? $('nextBtn') : $('againBtn')).focus();
+}
+
+$('pauseBtn').addEventListener('click', function () { pause(); });
+$('muteBtn').addEventListener('click', function () { audio(); setMute(!muted); });
+$('resumeBtn').addEventListener('click', resume);
+$('pRestart').addEventListener('click', restart);
+$('pMenu').addEventListener('click', showMenu);
+$('pHelp').addEventListener('click', function () { openHelp('pauseOv'); });
+$('pMute').addEventListener('click', function () { audio(); setMute(!muted); });
+$('pKeys').addEventListener('click', function () { KB.open(); });
+$('helpBtn').addEventListener('click', function () { openHelp('menu'); });
+$('helpGo').addEventListener('click', closeHelp);
+$('keysBtn').addEventListener('click', function () { KB.open(); });
+$('endlessBtn').addEventListener('click', function () { audio(); startLevel(-1, false); });
+$('nextBtn').addEventListener('click', function () { startLevel(G.lvl + 1, G.prac); });
+$('againBtn').addEventListener('click', function () { startLevel(G.lvl, G.prac); });
+$('dMenu').addEventListener('click', showMenu);
+document.addEventListener('backroom:lang', function () { buildMenu(); hud(true); setMute(muted); });
+
+// a test hook for automated screenshots (only under webdriver)
+if (TEST) window.__hs = { G: G, HS: HS, start: startLevel, menu: showMenu, layout: layout, FX: FX,
+  jumpTo: function (x) { G.S = HS.newRun(G.L, x); G.t0 = performance.now(); G.steps = 0; },
+  freeze: function () { G.mode = 'paused'; G.pauseAt = performance.now(); } };
+
+layout();
+buildMenu();
+setMute(muted);
+requestAnimationFrame(frame);
+})();
+</script>
+<script src="/analytics/tracker.js" data-site="halfsky" defer></script>
+</body>
+</html>
