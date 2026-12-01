@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New game: Quizstream": "Juego nuevo: Quizstream",
+    "Quizstream": "Quizstream",
+    "Slipstream": "Slipstream",
+    "Class quiz": "Quiz de clase",
+    "Quizstream is Slipstream with your own questions: every right answer makes your boost stronger.": "Quizstream es Slipstream con tus propias preguntas: cada respuesta correcta hace más fuerte tu turbo.",
+    "Type in the questions, share one class code, and everyone races with the same set.": "Escribe las preguntas, comparte un código de clase y todos corren con el mismo juego de preguntas.",
+    "A bot drives your car while a question is on screen, so you have time to read.": "Un bot maneja tu auto mientras hay una pregunta en pantalla, así tienes tiempo para leer.",
+    "A live class board shows who has answered what.": "Una tabla de la clase en vivo muestra quién ha contestado qué.",
+    "Open it by typing ascoding11.com/quizstream.": "Ábrelo escribiendo ascoding11.com/quizstream.",
     "New game: Halfsky": "Juego nuevo: Halfsky",
     "Halfsky": "Halfsky",
     "Runner": "Corredor",

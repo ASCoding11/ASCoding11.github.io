@@ -94,6 +94,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-01', version: '2.21', title: 'New game: Quizstream', kind: 'game',
+     games: ['Quizstream'], img: 'm/thumbs/quizstream.jpg', tags: ['Quizstream', 'Slipstream', 'Class quiz'], items: [
+      'Quizstream is Slipstream with your own questions: every right answer makes your boost stronger.',
+      'Type in the questions, share one class code, and everyone races with the same set.',
+      'A bot drives your car while a question is on screen, so you have time to read.',
+      'A live class board shows who has answered what.',
+      'Open it by typing ascoding11.com/quizstream.']},
     {date: '2026-11-30', version: '2.20', title: 'New game: Halfsky', kind: 'game',
      games: ['Halfsky:halfsky'], img: 'm/thumbs/halfsky.jpg', tags: ['Halfsky', 'Runner', 'Solo'], items: [
       'Halfsky is a new auto-runner where you steer two runners at once: a sun along the floor of the day and a moon upside down along the roof of the night.',
