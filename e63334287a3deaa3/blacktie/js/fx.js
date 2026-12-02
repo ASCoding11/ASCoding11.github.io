@@ -233,11 +233,12 @@
   F.explosion = function (pos, radius) {
     var k = radius / 6;
     // fireball
-    var b = F.balls[0]; for (var i = 0; i < F.balls.length; i++) if (F.balls[i].t > 0.6) { b = F.balls[i]; break; }
+    var b = F.balls[0]; for (var i = 0; i < F.balls.length; i++) if (F.balls[i].t > 0.16) { b = F.balls[i]; break; }
     b.t = 0; b.r = radius * 0.55; b.m.position.copy(pos); b.m.visible = true;
-    for (i = 0; i < 26 * R.q.particles * k; i++) emit(F.add, { x: pos.x, y: pos.y + 0.3, z: pos.z, vx: rnd(-6, 6) * k, vy: rnd(1, 8) * k, vz: rnd(-6, 6) * k, max: rnd(0.25, 0.6), size0: rnd(0.8, 1.6) * k, size1: rnd(2, 3) * k, r: 6, g: 2.8, b: 0.8, a0: 0.9, a1: 0, drag: 4 });
+    for (i = 0; i < 34 * R.q.particles * k; i++) emit(F.add, { x: pos.x, y: pos.y + 0.3, z: pos.z, vx: rnd(-6, 6) * k, vy: rnd(1, 8) * k, vz: rnd(-6, 6) * k, max: rnd(0.25, 0.6), size0: rnd(0.8, 1.6) * k, size1: rnd(2, 3) * k, r: 6, g: 2.8, b: 0.8, a0: 0.9, a1: 0, drag: 4, tile: 2, spin: rnd(-2, 2) });
+    emit(F.add, { x: pos.x, y: pos.y + 0.4, z: pos.z, vx: 0, vy: 0, vz: 0, max: 0.09, size0: radius * 1.1, size1: radius * 1.7, r: 9, g: 6, b: 2.6, a0: 1, a1: 0, tile: 1 });
     for (i = 0; i < 40 * R.q.particles * k; i++) F.sparks(pos.x, pos.y + 0.5, pos.z, rnd(-1, 1), rnd(0.2, 1.4), rnd(-1, 1), 1);
-    for (i = 0; i < 22 * R.q.particles * k; i++) emit(F.alpha, { x: pos.x + rnd(-1, 1), y: pos.y + rnd(0, 1.5), z: pos.z + rnd(-1, 1), vx: rnd(-2.5, 2.5) * k, vy: rnd(1, 4) * k, vz: rnd(-2.5, 2.5) * k, max: rnd(2.5, 5), size0: rnd(1, 2) * k, size1: rnd(4, 7) * k, r: 0.16, g: 0.15, b: 0.14, a0: 0.75, a1: 0, drag: 1.2, grav: -0.25, fadeIn: 0.15 });
+    for (i = 0; i < 22 * R.q.particles * k; i++) emit(F.alpha, { x: pos.x + rnd(-1, 1), y: pos.y + rnd(0, 1.5), z: pos.z + rnd(-1, 1), vx: rnd(-2.5, 2.5) * k, vy: rnd(1, 4) * k, vz: rnd(-2.5, 2.5) * k, max: rnd(2.5, 5), size0: rnd(1, 2) * k, size1: rnd(4, 7) * k, r: 0.16, g: 0.15, b: 0.14, a0: 0.75, a1: 0, drag: 1.2, grav: -0.25, fadeIn: 0.15, tile: 2, spin: rnd(-0.6, 0.6) });
     F.chunks(pos.x, pos.y + 0.3, pos.z, 0, 1, 0, '#5e5850', 14 * k);
     F.light(pos, 40 * k, 0.35, '#ffb066');
     F.decal(pos.x, RP.W.ground(pos.x, pos.z, pos.y + 1).y + 0.02, pos.z, 0, 1, 0, radius * 0.8);
@@ -274,8 +275,8 @@
     F.shellMesh.count = n; F.shellMesh.instanceMatrix.needsUpdate = true;
     // fireballs
     for (i = 0; i < F.balls.length; i++) {
-      var b = F.balls[i]; if (b.t > 0.6) { b.m.visible = false; continue; }
-      b.t += dt; var u = b.t / 0.6;
+      var b = F.balls[i]; if (b.t > 0.16) { b.m.visible = false; continue; }   // only the first instant of the blast: left longer it reads as a glass dome
+      b.t += dt; var u = b.t / 0.16;
       b.m.scale.setScalar(b.r * (0.4 + Math.sqrt(u) * 0.9)); b.m.material.opacity = Math.max(0, 1 - u * 1.4);
     }
     // smoke clouds: keep emitting big slow puffs
@@ -285,7 +286,7 @@
       while (c.acc > 0.08 && c.t < c.dur - 3) {
         c.acc -= 0.08;
         var a = Math.random() * 6.28, rr = Math.random() * c.r * Math.min(1, c.t / 2) * 0.8;
-        emit(F.alpha, { x: c.p.x + Math.cos(a) * rr, y: c.p.y + rnd(0.2, 1.5), z: c.p.z + Math.sin(a) * rr, vx: rnd(-0.3, 0.3), vy: rnd(0.1, 0.4), vz: rnd(-0.3, 0.3), max: rnd(3, 5), size0: 1.5, size1: rnd(3.5, 5), r: 0.82, g: 0.83, b: 0.84, a0: 0.55, a1: 0, fadeIn: 0.6, drag: 0.6 });
+        emit(F.alpha, { x: c.p.x + Math.cos(a) * rr, y: c.p.y + rnd(0.2, 1.5), z: c.p.z + Math.sin(a) * rr, vx: rnd(-0.3, 0.3), vy: rnd(0.1, 0.4), vz: rnd(-0.3, 0.3), max: rnd(3, 5), size0: 1.5, size1: rnd(3.5, 5), r: 0.82, g: 0.83, b: 0.84, a0: 0.55, a1: 0, fadeIn: 0.6, drag: 0.6, tile: 2, spin: rnd(-0.3, 0.3) });
       }
     }
     // contact shadows under people (near the camera) and vehicles
