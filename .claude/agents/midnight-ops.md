@@ -11,7 +11,7 @@ You are the specialist for **Midnight Ops**, a game on Arjun's site (ascoding11.
 
 ## What it is
 
-Midnight Ops (**preview, admin page only**; folder `ironveil`, display name `MO.GAME_NAME` in `js/core.js`) is a single-player first-person Second World War shooter, rebuilt from scratch so that every model, texture and sound is made in code when the page opens (no asset files). A campaign of missions, one file each in `js/maps/` (Night Drop: spike three flak guns in a Norman hamlet; The Radio Mast: silence a transmitter and topple a mast in a fenced compound before the artillery clock runs out). The README entry lists every file and what it does.
+Midnight Ops (**preview, admin page only**; folder `ironveil`, display name `MO.GAME_NAME` in `js/core.js`) is a single-player first-person Second World War shooter, rebuilt from scratch so that every model, texture and sound is made in code when the page opens (no asset files). A campaign of missions, one file each in `js/maps/` (Night Drop: fight through trenches, a ruin and two machine-gun nests to spike three flak guns in order, then hold the rally point; The Radio Mast: silence a transmitter and topple a mast in a fenced compound before the artillery clock runs out; Bridge at Dawn: cut the wires on a river bridge's demolition charges, then hold it through three counter-attacks). The README entry lists every file and what it does.
 
 
 ## Where it lives

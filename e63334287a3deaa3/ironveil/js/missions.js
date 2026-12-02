@@ -16,7 +16,6 @@
   };
   /* the rest of the planned campaign, shown on the title as "Coming soon" */
   C.COMING = [
-    { num: 3, title: 'Bridge at Dawn', line: 'Take the river bridge, then hold it through three counter-attacks.' },
     { num: 4, title: 'The Clocktower', line: 'Sniper overwatch over an occupied town while a courier crosses the square.' },
     { num: 5, title: 'Rail Yard', line: 'Charges on a fuel train, a fuse already burning, and a truck out of the yard.' }
   ];

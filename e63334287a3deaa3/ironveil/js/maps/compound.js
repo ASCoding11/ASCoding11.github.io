@@ -22,16 +22,17 @@
     const grass = MO.sat(1 - Math.max(cob, dirt));
     let low = 0.5 + (n - 0.5) * 0.22 + (n2 - 0.5) * 0.06;
     for (const p of PUDDLES) { const d = Math.hypot(x - p[0], z - p[1]) / p[2]; if (d < 1) { const f = 1 - d * d; low -= 0.3 * f * f * (0.7 + 0.6 * n2); } }
-    if (x < -24) low -= 0.28 * Math.exp(-Math.pow((z - DITCH + 0.3 * Math.sin(x * 0.3)) / 0.9, 2));       // the drainage ditch: a strip of water
+    const dw = x < -24 ? Math.exp(-Math.pow((z - DITCH + 0.3 * Math.sin(x * 0.3)) / 0.9, 2)) : 0; low -= 0.28 * dw;       // the drainage ditch: a strip of running water
     const dr = Math.abs(x - roadX(z)); if (z > FZ1 && dr < 2.6) low -= 0.07 * Math.exp(-Math.pow((dr - 1.15) / 0.3, 2)) * (0.4 + n);
-    return [low, 1 - cob, grass];
+    return [low, 1 - cob, grass, MO.smooth(0.3, 0.75, dw)];
   }
 
   MO.missions.register({
     id: 'radiomast', num: 2, seed: 4410, title: 'The Radio Mast', place: 'Normandy, 6 June 1944', stamp: 'Normandy, France. 6 June 1944, 04:10',
     line: 'A signals compound with three ways in. Silence the transmitter before it calls in the guns, then bring down the mast.',
     views: [[-34, 1.8, 34, -6, 5, -12], [16, 1.7, 2, 8, 14, -20], [-6, 1.65, -16, -18, 1.4, -27]],
-    paint: paint, exitLabel: 'Treeline', exitTitle: 'Get to the treeline', par: [360, 540],
+    paint: paint, flow: [-0.5, 0], exitLabel: 'Treeline', exitTitle: 'Get to the treeline', par: [360, 540],
+    mapNotes: [[0, 27, 'Gate'], [-45, -8, 'Ditch'], [44, -21.5, 'Broken fence'], [-16, -34, 'Bunker'], [-24, 3, 'Searchlight'], [-46, 62, 'Woods']],
     build: (b, L, rnd) => {
       // --- the fence, with the gate gap, the ditch gap and the collapsed stretch
       PR.wireFence(b, FX0, FZ1, -3.2, FZ1, { out: 1 }); PR.wireFence(b, 3.2, FZ1, FX1, FZ1, { out: 1 });

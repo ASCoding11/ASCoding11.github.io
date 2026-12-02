@@ -60,7 +60,7 @@
     const S = MO.R.scene;
     add = F.add = new Pool(900, true); smoke = F.smoke = new Pool(320, false);
     // --- rain: every drop's position is a function of a seed and the time, wrapped in a box around the camera
-    const n = Math.floor(9000 * MO.R.Q.rain), g = quad(), seed = new Float32Array(n * 4); for (let i = 0; i < n * 4; i++) seed[i] = Math.random();
+    const n = Math.max(1, Math.floor(9000 * MO.R.Q.rain * MO.mood.rain)), g = quad(), seed = new Float32Array(n * 4); for (let i = 0; i < n * 4; i++) seed[i] = Math.random();
     g.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seed, 4)); g.instanceCount = n;
     const dry = []; for (let i = 0; i < 3; i++) dry.push(new THREE.Vector4(1e6, 1e6, 1e6, 1e6));
     rain = F.rain = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uTime: MO.shared.uTime, uDry: { value: dry }, uDryY: { value: 6 }, uK: { value: 1 } },
@@ -147,7 +147,8 @@
     shells.instanceMatrix.needsUpdate = true;
     // rain splashes around the player: little crowns where drops land
     splashT += dt; const pp = MO.player.pos;
-    while (splashT > 0.012) { splashT -= 0.012; const a = R01() * 6.28, d = 1 + R01() * 11, sx = pp.x + Math.cos(a) * d, sz = pp.z + Math.sin(a) * d, g = MO.ground.at(sx, sz);
+    const every = 0.012 / MO.mood.rain;
+    while (splashT > every) { splashT -= every; const a = R01() * 6.28, d = 1 + R01() * 11, sx = pp.x + Math.cos(a) * d, sz = pp.z + Math.sin(a) * d, g = MO.ground.at(sx, sz);
       if (g.kind === 'grass') continue; add.add({ x: sx, y: 0.012, z: sz, life: 0.22, size: 0.03, grow: 0.5, r: 0.12, g: 0.15, b: 0.2, kind: 2 });
       if (g.kind === 'puddle' || R01() < 0.3) add.add({ x: sx, y: 0.02, z: sz, vy: 1.1, life: 0.12, size: 0.02, r: 0.22, g: 0.27, b: 0.36, kind: 1, grav: 9 }); }
     // fires

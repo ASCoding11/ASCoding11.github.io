@@ -13,8 +13,8 @@
     try {
       $('logo').textContent = MO.GAME_NAME; document.title = MO.GAME_NAME;
       const canvas = $('view');
-      await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(); bootStep(0.15, 'Raising the storm'); });
       const def = MO.missions.pick(); MO.save.last = def.id; MO.store(); titleText(def);
+      await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(def.mood); bootStep(0.15, 'Raising the storm'); });
       await later(() => { MO.level.build(def); bootStep(0.7, 'Building the map'); });
       await later(() => { MO.fx.init(); MO.fx.setDry(MO.props.dry); MO.weapon.init(); MO.actions.init(); MO.hud.init(); MO.input.init(canvas); bootStep(0.95, 'Checking the weapon'); });
       await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); ui(); booted = true; bootStep(1); window.__ready = true;
@@ -26,7 +26,9 @@
   function deploy(fromCp) {
     MO.audio.init(); MO.audio.setVolume(MO.settings.vol); MO.audio.play('ui_click');
     $('fade').classList.add('on');
-    setTimeout(() => { show(''); M.begin(!!fromCp); if (M.state === 'done' || M.state === 'dead' || M.state === 'title' || !fromCp) M.intro(); else M.state = 'play'; if (fromCp) M.state = 'play';
+    setTimeout(() => { show(''); M.begin(!!fromCp);
+      // back in from a checkpoint: straight into play (the opening title card and radio lines are for a fresh start)
+      if (fromCp && M.hasCp()) { M.state = 'play'; document.getElementById('intro').classList.remove('on'); } else M.intro();
       MO.hud.show(true); MO.input.active = true; MO.input.lock(); MO.audio.pause(false); MO.audio.setRain(1); MO.audio.setMusic(true); $('fade').classList.remove('on'); }, 650);
   }
   function pause(on) { if (on) { if (M.state !== 'play' && M.state !== 'intro') return; M.prev = M.state; M.state = 'pause'; MO.input.active = false; MO.input.unlock(); MO.audio.pause(true); $('p-obj').textContent = MO.T(MO.missions.current.title) + ': ' + MO.T(MO.missions.current.objective(M).title); show('pause'); }

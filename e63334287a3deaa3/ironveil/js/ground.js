@@ -3,26 +3,29 @@
    much is grass. The shader blends cobble, mud and grass by that mask and by the textures' own heights (mud sits in
    the gaps first), then derives every wet state from one water depth: damp, soaked, standing water. Standing water
    is a mirror: the scene is drawn a second time from below the ground (a planar reflection) and blurred by
-   roughness. Rain rings spread on the puddles. The same mask answers "what am I standing on" for footsteps. */
+   roughness. Rain rings spread on the puddles. The same mask answers "what am I standing on" for footsteps.
+   A fourth value in the mask marks running water (a river, a ditch): always deep, its surface tilted by noise that
+   slides with the current (the mission's `flow`, metres a second), murky under the reflection. */
 (function () {
   'use strict';
   const MO = window.MO, G = MO.ground = {};
   const N = 512, SIZE = 200;
   G.size = SIZE;
-  G.build = (paint) => {
+  G.build = (paint, flow) => {
     const R = MO.R, data = G.data = new Uint8Array(N * N * 4);
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
       const x = (i + 0.5) / N * SIZE - SIZE / 2, z = (j + 0.5) / N * SIZE - SIZE / 2, p = paint(x, z), o = (j * N + i) * 4;
-      data[o] = MO.clamp(p[0], 0, 1) * 255; data[o + 1] = MO.clamp(p[1], 0, 1) * 255; data[o + 2] = MO.clamp(p[2], 0, 1) * 255; data[o + 3] = 255;
+      data[o] = MO.clamp(p[0], 0, 1) * 255; data[o + 1] = MO.clamp(p[1], 0, 1) * 255; data[o + 2] = MO.clamp(p[2], 0, 1) * 255; data[o + 3] = MO.clamp(p[3] || 0, 0, 1) * 255;      // optional fourth value: running water (a river, a ditch)
     }
     const mask = new THREE.DataTexture(data, N, N, THREE.RGBAFormat); mask.magFilter = THREE.LinearFilter; mask.minFilter = THREE.LinearFilter; mask.needsUpdate = true;
     const cob = MO.bake('cobble'), mud = MO.bake('mud'), grs = MO.bake('grass');
     const planar = R.Q.planar > 0;
     const U = G.u = { tMask: { value: mask }, tMudA: { value: mud.map }, tMudO: { value: mud.orm }, tMudN: { value: mud.normal }, tGrassA: { value: grs.map },
-      tRefl: { value: null }, uReflM: { value: new THREE.Matrix4() }, uGSize: { value: SIZE }, uTime: MO.shared.uTime, uPlanar: { value: planar ? 1 : 0 } };
+      tRefl: { value: null }, uReflM: { value: new THREE.Matrix4() }, uGSize: { value: SIZE }, uTime: MO.shared.uTime, uPlanar: { value: planar ? 1 : 0 },
+      uFlow: { value: new THREE.Vector2(flow ? flow[0] : 0, flow ? flow[1] : 0.6) } };      // the current, metres a second (x, z)
     const m = new THREE.MeshStandardMaterial({ map: cob.map, normalMap: cob.normal, roughnessMap: cob.orm, roughness: 1, metalness: 0 });
     MO.patchStd(m, { wet: 0, key: 'ground', uniforms: U,
-      fpars: `uniform sampler2D tMask, tMudA, tMudO, tMudN, tGrassA, tRefl; uniform mat4 uReflM; uniform float uGSize, uTime, uPlanar; vec3 gNts; float gPud;
+      fpars: `uniform sampler2D tMask, tMudA, tMudO, tMudN, tGrassA, tRefl; uniform mat4 uReflM; uniform float uGSize, uTime, uPlanar; uniform vec2 uFlow; vec3 gNts; float gPud;
         float gh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
         vec2 ripple(vec2 p, float t){ vec2 acc = vec2(0.0);
           for (int l = 0; l < 3; l++) { float sc = l == 0 ? 2.1 : (l == 1 ? 3.7 : 6.3); vec2 q = p * sc + float(l) * 13.1, c = floor(q), f = fract(q) - 0.5;
@@ -30,7 +33,7 @@
             float ring = sin((r - ph * 0.42) * 44.0) * smoothstep(0.07, 0.0, abs(r - ph * 0.42)) * (1.0 - ph) * (1.0 - ph); acc += d / (r + 1e-4) * ring; }
           return acc; }`,
       fnormal: `{ vec2 g = vWP.xz; vec4 mk = texture2D(tMask, g / uGSize + 0.5);
-        float edge = smoothstep(uGSize * 0.5, uGSize * 0.46, max(abs(g.x), abs(g.y))); mk = mix(vec4(0.5, 0.0, 1.0, 1.0), mk, edge);
+        float edge = smoothstep(uGSize * 0.5, uGSize * 0.46, max(abs(g.x), abs(g.y))); mk = mix(vec4(0.5, 0.0, 1.0, 0.0), mk, edge); float riv = smoothstep(0.3, 0.7, mk.a);
         vec4 cA = texture2D(map, g / 3.0), cM = texture2D(tMudA, g / 4.0), cG = texture2D(tGrassA, g / 4.0), oA = texture2D(roughnessMap, g / 3.0), oM = texture2D(tMudO, g / 4.0);
         vec3 nA = texture2D(normalMap, g / 3.0).xyz * 2.0 - 1.0, nM = texture2D(tMudN, g / 4.0).xyz * 2.0 - 1.0;
         float hb = smoothstep(-0.2, 0.2, (mk.g * 2.0 - 1.0) + (oM.a - oA.a) * 0.7 + 0.25 * (vn3(vec3(g * 0.9, 1.0)) - 0.5));
@@ -38,13 +41,18 @@
         float gr = smoothstep(0.35, 0.65, mk.b + 0.3 * (cG.g - 0.25));
         alb = mix(alb, cG.rgb * cG.rgb, gr); rgh = mix(rgh, 0.85, gr); nts = normalize(mix(nts, vec3(0.0, 0.0, 1.0), gr * 0.6));
         alb *= 0.78 + 0.44 * (vn3(vec3(g * 0.21, 3.0)) * 0.6 + vn3(vec3(g * 0.9, 7.0)) * 0.4);
-        float depth = (0.5 - mk.r) * 0.6 + (0.45 - hgt) * 0.085 + (vn3(vec3(g * 0.55, 5.0)) - 0.55) * 0.07 - gr * 0.05;
+        float depth = (0.5 - mk.r) * 0.6 + (0.45 - hgt) * 0.085 + (vn3(vec3(g * 0.55, 5.0)) - 0.55) * 0.07 - gr * 0.05 + riv * 0.4;
         float pud = smoothstep(0.0, 0.03, depth) * uWet, soak = smoothstep(-0.07, 0.0, depth) * uWet, damp = uWet * (0.55 + 0.45 * smoothstep(-0.3, -0.05, depth));
         alb *= mix(1.0, 0.62, damp) * mix(1.0, 0.72, soak) * mix(1.0, 0.45, pud);
         rgh = mix(rgh, 0.5 + 0.3 * (rgh - 0.5) + 0.12 * hb, damp * (1.0 - 0.8 * gr)); rgh = mix(rgh, 0.2, soak); rgh = mix(rgh, 0.045, pud);
         nts = normalize(mix(nts, vec3(0.0, 0.0, 1.0), soak * 0.6)); nts = normalize(mix(nts, vec3(0.0, 0.0, 1.0), pud));
         float dist = length(vViewPosition);
         vec2 rp = ripple(g, uTime) * pud * smoothstep(34.0, 8.0, dist); nts = normalize(nts + vec3(rp * 0.35, 0.0)); rgh += pud * smoothstep(8.0, 34.0, dist) * 0.05;
+        if (riv > 0.002) {      // running water: two layers of noise slide with the current and tilt the surface; murky under the reflection
+          vec2 q = g * 0.5 - uFlow * uTime * 0.5, q2 = g * 1.6 - uFlow * uTime * 1.3 + 7.3; const float e = 0.35;
+          float h0 = vn3(vec3(q, 2.0)), k0 = vn3(vec3(q2, 4.0));
+          vec2 sl = vec2(h0 - vn3(vec3(q + vec2(e, 0.0), 2.0)), h0 - vn3(vec3(q + vec2(0.0, e), 2.0))) * 1.1 + vec2(k0 - vn3(vec3(q2 + vec2(e, 0.0), 4.0)), k0 - vn3(vec3(q2 + vec2(0.0, e), 4.0))) * 0.5;
+          nts = normalize(nts + vec3(sl * riv, 0.0)); alb = mix(alb, vec3(0.011, 0.015, 0.012), riv * 0.85); rgh = mix(rgh, 0.075, riv); }
         diffuseColor.rgb = alb; roughnessFactor = clamp(rgh, 0.04, 1.0); metalnessFactor = 0.0;
         normal = normalize((viewMatrix * vec4(nts.x, nts.z, nts.y, 0.0)).xyz); gNts = nts; gPud = max(pud, soak * 0.5); }`,
       fend: `if (uPlanar > 0.5) { vec4 rq = uReflM * vec4(vWP, 1.0); vec2 ruv = rq.xy / rq.w + gNts.xy * 0.035;
@@ -75,12 +83,12 @@
       });
     }
   };
-  /* what is under a point: {mud, grass, low} from the mask (0..1 each) */
-  const out = { mud: 0, grass: 1, low: 0.5, kind: 'grass' };
+  /* what is under a point: {mud, grass, low, water} from the mask (0..1 each) */
+  const out = { mud: 0, grass: 1, low: 0.5, water: 0, kind: 'grass' };
   G.at = (x, z) => {
     const i = Math.floor((x / SIZE + 0.5) * N), j = Math.floor((z / SIZE + 0.5) * N);
-    if (i < 0 || j < 0 || i >= N || j >= N || !G.data) { out.mud = 0; out.grass = 1; out.low = 0.5; out.kind = 'grass'; return out; }
-    const o = (j * N + i) * 4; out.low = G.data[o] / 255; out.mud = G.data[o + 1] / 255; out.grass = G.data[o + 2] / 255;
+    if (i < 0 || j < 0 || i >= N || j >= N || !G.data) { out.mud = 0; out.grass = 1; out.low = 0.5; out.water = 0; out.kind = 'grass'; return out; }
+    const o = (j * N + i) * 4; out.low = G.data[o] / 255; out.mud = G.data[o + 1] / 255; out.grass = G.data[o + 2] / 255; out.water = G.data[o + 3] / 255;
     out.kind = out.low < 0.44 ? 'puddle' : out.grass > 0.5 ? 'grass' : out.mud > 0.5 ? 'mud' : 'stone';
     return out;
   };

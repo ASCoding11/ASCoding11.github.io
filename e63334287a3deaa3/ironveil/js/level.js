@@ -8,7 +8,7 @@
   L.build = (def) => {
     const R = MO.R, S = R.scene, b = new MO.Builder(), P = MO.phys;
     P.reset(); PR.lights.length = 0; PR.dry.length = 0; PR.fires.length = 0; PR.seed(def.seed || 6644);
-    MO.ground.build(def.paint);
+    MO.ground.build(def.paint, def.flow);
     L.def = def; L.posts = []; L.gates = []; L.targets = [];
     def.build(b, L, MO.rng((def.seed || 6644) + 33));
     PR.backdrop(b, def.backdrop || 118);
@@ -21,24 +21,31 @@
     for (const t of L.targets) { const k = PR.target[t.kind](t); t.group = k.group; t.k = k; k.group.position.set(t.x, t.y0 || 0, t.z); k.group.rotation.y = t.ry || 0; S.add(k.group);
       t.box = { minX: t.x - k.r, maxX: t.x + k.r, minY: 0, maxY: k.h, minZ: t.z - k.r, maxZ: t.z + k.r, tag: 'metal' }; if (k.r > 0) P.add([t.box]); t.my = t.my || k.my || 2.3; }
     if (def.after) def.after(L, S);
-    P.buildNav();
+    P.buildNav(); P.via = def.via || null;
     // practical lights: a small fixed pool of point lights that moves to the lamps nearest the player, so the cost
     // per pixel stays the same however many lamps the map has (fewer on low quality)
     L.lights = []; L.lightN = R.Q.name === 'low' ? 4 : R.Q.name === 'medium' ? 6 : 8; L.lightT = -9;
     for (let i = 0; i < L.lightN; i++) { const l = new THREE.PointLight(0xffffff, 0, 10, 2); l.layers.enableAll(); l.userData = { src: null, ph: Math.random() * 9 }; S.add(l); L.lights.push(l); }
-    grass(S);
+    grass(S, def.reeds);
   };
 
-  /* grass: thin blades in tufts wherever the mask says grass, as one mesh. They lean in gusts (vertex shader). */
-  function grass(S) {
-    const rnd = MO.rng(99), n = MO.R.Q.name === 'low' ? 14000 : 34000, P = new Float32Array(n * 27), N = new Float32Array(n * 27), U = new Float32Array(n * 18), C = new Float32Array(n * 27); let k = 0;
-    for (let t = 0; t < n * 3 && k < n; t++) {
-      const x = (rnd() - 0.5) * 124, z = (rnd() - 0.5) * 156, g = MO.ground.at(x, z); if (g.grass < 0.7 || g.low < 0.44 || !MO.phys.walkable(x, z)) continue;
-      const tall = 0.14 + rnd() * 0.22 + (rnd() < 0.06 ? 0.35 : 0), c = 0.7 + rnd() * 0.9;
-      for (let bl = 0; bl < 3; bl++) { const a = rnd() * 6.283, w = 0.012 + rnd() * 0.014, h = tall * (0.6 + rnd() * 0.5), ox = (rnd() - 0.5) * 0.25, oz = (rnd() - 0.5) * 0.25, lx = Math.cos(a) * h * 0.4, lz = Math.sin(a) * h * 0.4, o = (k * 3 + bl) * 9;
+  /* grass: thin blades in tufts wherever the mask says grass, as one mesh. They lean in gusts (vertex shader).
+     A mission with water can give reeds(x, z) (0 to 1): tall straw-coloured tufts in the same mesh, along the banks. */
+  function grass(S, reeds) {
+    const rnd = MO.rng(99), low = MO.R.Q.name === 'low', ng = low ? 14000 : 34000, nr = reeds ? (low ? 1500 : 2600) : 0, n = ng + nr;
+    const P = new Float32Array(n * 27), N = new Float32Array(n * 27), U = new Float32Array(n * 18), C = new Float32Array(n * 27); let k = 0;
+    const tuft = (x, z, tall, w0, lean, spread, cr, cg, cb) => {
+      for (let bl = 0; bl < 3; bl++) { const a = rnd() * 6.283, w = w0 * (0.5 + rnd() * 0.6), h = tall * (0.6 + rnd() * 0.5), ox = (rnd() - 0.5) * spread, oz = (rnd() - 0.5) * spread, lx = Math.cos(a) * h * lean, lz = Math.sin(a) * h * lean, o = (k * 3 + bl) * 9;
         P[o] = x + ox - Math.sin(a) * w; P[o + 1] = 0; P[o + 2] = z + oz + Math.cos(a) * w; P[o + 3] = x + ox + Math.sin(a) * w; P[o + 4] = 0; P[o + 5] = z + oz - Math.cos(a) * w; P[o + 6] = x + ox + lx; P[o + 7] = h; P[o + 8] = z + oz + lz;
-        for (let v = 0; v < 3; v++) { N[o + v * 3 + 1] = 1; C[o + v * 3] = 0.55 * c; C[o + v * 3 + 1] = 0.8 * c; C[o + v * 3 + 2] = 0.3 * c; U[(k * 3 + bl) * 6 + v * 2 + 1] = v === 2 ? 1 : 0; } }
-      k++;
+        for (let v = 0; v < 3; v++) { N[o + v * 3 + 1] = 1; C[o + v * 3] = cr; C[o + v * 3 + 1] = cg; C[o + v * 3 + 2] = cb; U[(k * 3 + bl) * 6 + v * 2 + 1] = v === 2 ? 1 : 0; } }
+      k++; };
+    for (let t = 0; t < ng * 3 && k < ng; t++) {
+      const x = (rnd() - 0.5) * 124, z = (rnd() - 0.5) * 156, g = MO.ground.at(x, z); if (g.grass < 0.7 || g.low < 0.44 || !MO.phys.walkable(x, z)) continue;
+      const tall = 0.14 + rnd() * 0.22 + (rnd() < 0.06 ? 0.35 : 0), c = 0.7 + rnd() * 0.9; tuft(x, z, tall, 0.024, 0.4, 0.25, 0.55 * c, 0.8 * c, 0.3 * c);
+    }
+    for (let t = 0; t < nr * 40 && k < n && reeds; t++) {
+      const x = (rnd() - 0.5) * 124, z = (rnd() - 0.5) * 156; if (rnd() > reeds(x, z)) continue;
+      const c = 0.8 + rnd() * 0.8; tuft(x, z, 0.75 + rnd() * 0.75, 0.05, 0.14, 0.3, 1.5 * c, 1.35 * c, 0.6 * c);
     }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P.subarray(0, k * 27), 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N.subarray(0, k * 27), 3));
     geo.setAttribute('uv', new THREE.BufferAttribute(U.subarray(0, k * 18), 2)); geo.setAttribute('color', new THREE.BufferAttribute(C.subarray(0, k * 27), 3));
