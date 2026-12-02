@@ -90,7 +90,7 @@
         var dmg = def.dmg * (1 - fall * (1 - (def.minFrac || 0.5))) * eh.mult * (opts.dmgMul || 1);
         eh.ent.takeDamage(dmg, { from: shooter, dir: d, point: end, region: eh.region, weapon: def, bullet: true, force: (def.pellets ? 1.4 : def.dmg > 80 ? 4 : 1.8) });
         RP.FX.impact({ x: end.x, y: end.y, z: end.z, nx: -d.x, ny: -d.y, nz: -d.z, mat: eh.ent.hitMat || 'flesh' }, d.x, d.y, d.z);
-        last = { point: end, ent: eh.ent };
+        last = { point: end, ent: eh.ent, region: eh.region };
       } else if (wh) {
         end = new T.Vector3(wh.x, wh.y, wh.z);
         RP.FX.impact(wh, d.x, d.y, d.z, { heavy: def.dmg > 50 });

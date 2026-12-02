@@ -535,12 +535,13 @@
         'varying vec3 vWP; varying vec4 vVC; varying vec3 vVN;',
         'float lHash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }',
         'float lNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(lHash(i), lHash(i+vec2(1.,0.)), f.x), mix(lHash(i+vec2(0.,1.)), lHash(i+vec2(1.,1.)), f.x), f.y); }',
-        'vec3 lWN = vec3(0.0, 1.0, 0.0);'
+        'vec3 lWN = vec3(0.0, 1.0, 0.0); float lVm = 0.0;'
       ].join('\n') + '\n' + sh.fragmentShader
         .replace('#include <map_fragment>', [
           'vec2 luv = (vWP.xz - uLB.xy) / uLB.zw;',
           'float inB = step(0.0, luv.x) * step(luv.x, 1.0) * step(0.0, luv.y) * step(luv.y, 1.0) * (1.0 - step(0.99, vVC.a));',   // alpha 1: a mesh that brings its own normals and tint (tunnel lids)
-          'vec4 lc = texture2D(tLandC, luv); vec3 lnn = texture2D(tLandN, luv).xyz * 2.0 - 1.0;',
+          'vec4 lc = texture2D(tLandC, luv); vec4 lnt = texture2D(tLandN, luv); vec3 lnn = lnt.xyz * 2.0 - 1.0;',
+          'float built = (1.0 - lnt.a) * inB;',   // built-up ground (towns, terraces): its steep faces are dry-stone walls, not crags
           'lWN = normalize(mix(normalize(vVN), lnn, inB));',
           'vec3 lTint = mix(vVC.rgb * vVC.rgb, lc.rgb, inB) * 2.0; float lVeg = mix(vVC.a > 0.99 ? 0.6 : vVC.a, lc.a, inB);',
           'float slp = 1.0 - lWN.y;',
@@ -548,14 +549,16 @@
           'vec3 tx = texture2D(map, vWP.zy * 0.11).rgb, ty = texture2D(map, vWP.xz * 0.09).rgb, tz = texture2D(map, vWP.xy * 0.11).rgb;',
           'vec3 tri = tx * bw.x + ty * bw.y + tz * bw.z;',
           'float big = lNoise(vWP.xz * 0.011) * 0.6 + lNoise(vWP.xz * 0.037 + 7.0) * 0.4;',
-          'float steep = smoothstep(0.26, 0.48, slp + (tri.g - 0.3) * 0.3);',
+          // bare rock only where it is really steep (past about 55 degrees), in ragged patches: the macchia climbs every
+          // slope it can hold on to, and the crags show through it
+          'float steep = smoothstep(0.38, 0.58, slp + (tri.g - 0.3) * 0.34 + (big - 0.5) * 0.22 * (1.0 - built) + built * 0.1);',
           // limestone: beds a couple of metres thick, each its own tone, a dark seam between them, ochre and grey stains
           'float sy = vWP.y * 0.4 + (tri.r - 0.3) * 2.2 + big * 3.0 + sin(vWP.x * 0.021 + vWP.z * 0.017) * 1.2;',
           'float seam = 1.0 - smoothstep(0.0, 0.16, abs(fract(sy) - 0.5));',
           'float bed = lHash(vec2(floor(sy + 0.5), 3.7));',
           // fine grain, triplanar like the rest (a top-down lookup smeared into streaks down the cliffs)
           'float fineD = texture2D(map, vWP.zy * 0.61).g * bw.x + texture2D(map, vWP.xz * 0.61).g * bw.y + texture2D(map, vWP.xy * 0.61).g * bw.z;',
-          'vec3 rock = vec3(0.19, 0.172, 0.142) * (0.25 + 2.4 * tri) * (0.88 + 0.24 * bed) * (0.62 + 1.2 * fineD);',
+          'vec3 rock = vec3(0.225, 0.212, 0.19) * (0.25 + 2.4 * tri) * (0.86 + 0.28 * bed) * (0.58 + 1.3 * fineD);',   // pale grey limestone
           'rock *= 1.0 - 0.3 * seam * smoothstep(0.42, 0.7, slp);',
           // close up: a third, finer octave (60 cm) so a cliff you stand against has grit and pits, not a blur
           'float camD = length(vWP - cameraPosition), nearK = 1.0 - smoothstep(6.0, 30.0, camD);',
@@ -563,12 +566,39 @@
           LOW ? '' : 'rock *= 1.0 + clamp((det - 0.58) * 2.6, -0.35, 0.35) * nearK;',
           'float streak = lNoise(vec2(dot(vWP.xz, vec2(0.8, 0.6)) * 0.33, vWP.y * 0.035 + 3.0));',
           'rock = mix(rock, rock * vec3(0.48, 0.45, 0.42), smoothstep(0.5, 0.8, streak) * 0.7);',
-          'rock = mix(rock, rock * vec3(1.25, 0.96, 0.66), smoothstep(0.55, 0.9, lNoise(vWP.xz * 0.043 + vWP.y * 0.09)) * 0.6);',
+          'rock = mix(rock, rock * vec3(1.22, 0.95, 0.68), smoothstep(0.55, 0.9, lNoise(vWP.xz * 0.043 + vWP.y * 0.09)) * 0.5);',
           // the ground between the crags: bare earth and scree where little grows, macchia and dry grass elsewhere
+          // dry-stone walling: courses a foot high of rough blocks, each course shifted, each block its own tone, dark
+          // joints; drawn along x and along z and blended by which way the face looks
+          'if (built > 0.02 && steep > 0.02) {',
+          '  vec3 wallc = vec3(0.0); float wsum = 0.0;',
+          '  for (int wi = 0; wi < 2; wi++) {',
+          '    float wk = wi == 0 ? bw.x : bw.z; if (wk < 0.02) continue;',
+          '    float mu = wi == 0 ? vWP.z : vWP.x, crs = floor(vWP.y / 0.36);',
+          '    float bu = mu / 0.68 + lHash(vec2(crs, 7.0 + float(wi))) * 0.9;',
+          '    vec2 wf = vec2(fract(bu), fract(vWP.y / 0.36));',
+          '    float joint = min(min(wf.x, 1.0 - wf.x) * 0.68, min(wf.y, 1.0 - wf.y) * 0.36);',
+          '    float wtone = lHash(vec2(floor(bu), crs) + 3.1), warm = lHash(vec2(crs, floor(bu)) + 9.7);',
+          '    vec3 blk = vec3(0.275, 0.245, 0.19) * (0.62 + 0.62 * wtone) * mix(vec3(1.0), vec3(1.1, 0.98, 0.84), warm) * (0.6 + 1.3 * fineD);',
+          '    wallc += blk * (1.0 - 0.6 * (1.0 - smoothstep(0.012, 0.045, joint))) * wk; wsum += wk;',
+          '  }',
+          '  if (wsum > 0.0) rock = mix(rock, wallc / wsum, built * smoothstep(0.02, 0.2, wsum));',
+          '}',
           'vec3 sc = texture2D(tScrub, vWP.xz * 0.19).rgb; float pat = lNoise(vWP.xz * 0.13 + 2.0);',
-          'vec3 earth = vec3(0.2, 0.172, 0.128) * (0.45 + 1.7 * tri.g) * (0.85 + 0.3 * pat) * (0.62 + 1.2 * fineD);',
-          'vec3 vegc = mix(vec3(0.058, 0.082, 0.036), vec3(0.155, 0.15, 0.068), smoothstep(0.3, 0.85, big * 0.75 + pat * 0.35 + (sc.g - 0.2) * 0.8)) * (0.5 + 2.6 * sc.g);',
-          'float vm = smoothstep(0.1, 0.45, pat * 0.55 + lVeg * 0.95 - 0.3);',
+          'vec3 earth = vec3(0.21, 0.185, 0.145) * (0.45 + 1.7 * tri.g) * (0.85 + 0.3 * pat) * (0.62 + 1.2 * fineD);',
+          // macchia: bushes a few metres across (two sizes of blotch, dark between them), deep green with olive and
+          // sun-dried patches, so a hillside reads as scrub and not as a lawn
+          LOW ? 'float clump = lNoise(vWP.xz * 0.38 + 3.0);' : 'float clump = lNoise(vWP.xz * 0.38 + 3.0) * 0.6 + lNoise(vWP.xz * 1.05 + 9.0) * 0.4;',
+          'float tone = smoothstep(0.3, 0.85, big * 0.75 + pat * 0.35 + (sc.g - 0.2) * 0.8);',
+          'vec3 vegc = mix(vec3(0.032, 0.056, 0.022), vec3(0.082, 0.1, 0.042), tone);',
+          'vegc = mix(vegc, vec3(0.15, 0.135, 0.07), smoothstep(0.55, 0.85, lNoise(vWP.xz * 0.021 + 31.0)) * 0.7);',
+          'vegc *= (0.42 + 1.25 * smoothstep(0.2, 0.8, clump)) * (0.55 + 2.4 * sc.g);',
+          // underfoot: stems, dry blades and bare specks, so the ground you walk on is rough meadow, not a green sheet
+          LOW ? '' : 'float nearV = 1.0 - smoothstep(8.0, 42.0, camD);',
+          LOW ? '' : 'vec3 gdt = texture2D(tScrub, vWP.xz * 1.7).rgb; float gsp = lNoise(vWP.xz * 5.3 + 17.0) * 0.6 + lNoise(vWP.xz * 13.0) * 0.4;',
+          LOW ? '' : 'vegc = mix(vegc, vegc * (0.35 + 3.4 * gdt.g) * mix(vec3(1.0), vec3(1.5, 1.28, 0.75), smoothstep(0.62, 0.74, gsp)) * mix(0.5, 1.0, smoothstep(0.26, 0.38, gsp)), nearV);',
+          'float vm = smoothstep(0.1, 0.45, pat * 0.55 + lVeg * 0.95 - 0.3 + (clump - 0.5) * 0.25);',
+          'lVm = vm * (1.0 - steep);',
           'vec3 ground = mix(earth, vegc, vm);',
           'diffuseColor.rgb *= mix(ground, rock, steep) * lTint;'
         ].join('\n'))
@@ -579,27 +609,29 @@
           ' vec3 bwn = pow(abs(lWN), vec3(4.0)); bwn /= (bwn.x+bwn.y+bwn.z);',
           ' vec3 nfA = texture2D(normalMap, vWP.zy*0.61).xyz*2.0-1.0; vec3 nfB = texture2D(normalMap, vWP.xz*0.61).xyz*2.0-1.0; vec3 nfC = texture2D(normalMap, vWP.xy*0.61).xyz*2.0-1.0;',
           ' float nk = 1.0 - smoothstep(8.0, 40.0, length(vWP - cameraPosition));',
-          ' lwn = normalize(lWN + (vec3(0.0, nmA.y, nmA.x)*bwn.x + vec3(nmB.x, 0.0, nmB.y)*bwn.y + vec3(nmC.x, nmC.y, 0.0)*bwn.z) * 0.55',
+          ' lwn = normalize(lWN + (vec3(0.0, nmA.y, nmA.x)*bwn.x + vec3(nmB.x, 0.0, nmB.y)*bwn.y + vec3(nmC.x, nmC.y, 0.0)*bwn.z) * (0.55 + 0.9 * lVm)',   // scrub is lumpier than rock
           '   + (vec3(0.0, nfA.y, nfA.x)*bwn.x + vec3(nfB.x, 0.0, nfB.y)*bwn.y + vec3(nfC.x, nfC.y, 0.0)*bwn.z) * 0.6 * nk);',
           '#endif',
           'normal = normalize((viewMatrix * vec4(lwn, 0.0)).xyz);'
         ].join('\n'));
     };
-    land.customProgramCacheKey = function () { return 'land3' + (LOW ? 'l' : ''); };
+    land.customProgramCacheKey = function () { return 'land6' + (LOW ? 'l' : ''); };
     RP.mat.land = land;
   };
 
-  // land textures from the heightfield: normals (rgb) and tint (rgb, x0.5) + vegetation amount (alpha)
+  // land textures from the heightfield: normals (rgb) + natural or built-up ground (alpha), and tint (rgb, x0.5) +
+  // vegetation amount (alpha). land.colour(x, z, h, slope, out, outer) fills out = [r, g, b, veg, built]
   X.land = function (land) {
     var hf = land.hf, nx = hf.nx, nz = hf.nz, W = RP.W;
-    var nd = new Uint8Array(nx * nz * 4), cd = new Uint8Array(nx * nz * 4), n = new T.Vector3(), out = [1, 1, 1, 1], h = hf.h, c = hf.cell;
+    var nd = new Uint8Array(nx * nz * 4), cd = new Uint8Array(nx * nz * 4), n = new T.Vector3(), out = [1, 1, 1, 1, 0], h = hf.h, c = hf.cell;
     for (var j = 0; j < nz; j++) for (var i = 0; i < nx; i++) {
       var o = (j * nx + i) * 4, x = hf.x0 + i * c, z = hf.z0 + j * c;
       var h0 = h[j * nx + i], xa = h[j * nx + Math.min(nx - 1, i + 1)] - h0, xb = h0 - h[j * nx + Math.max(0, i - 1)], za = h[Math.min(nz - 1, j + 1) * nx + i] - h0, zb = h0 - h[Math.max(0, j - 1) * nx + i];
       var hx = Math.abs(xa) > Math.abs(xb) ? xa : xb, hz = Math.abs(za) > Math.abs(zb) ? za : zb;   // the steeper one-cell step: narrow cliffs and terrace walls stay steep
       n.set(-hx, c, -hz).normalize();
       nd[o] = (n.x * 0.5 + 0.5) * 255; nd[o + 1] = (n.y * 0.5 + 0.5) * 255; nd[o + 2] = (n.z * 0.5 + 0.5) * 255; nd[o + 3] = 255;
-      land.colour(x, z, h0, 1 - n.y, out, false);
+      out[4] = 0; land.colour(x, z, h0, 1 - n.y, out, false);
+      nd[o + 3] = 255 - Math.round(255 * M.clamp(out[4] || 0, 0, 1));   // alpha: 1 natural ground, 0 built-up (walled) ground
       cd[o] = M.clamp(out[0] * 127.5, 0, 255); cd[o + 1] = M.clamp(out[1] * 127.5, 0, 255); cd[o + 2] = M.clamp(out[2] * 127.5, 0, 255); cd[o + 3] = M.clamp(out[3] * 250, 0, 250);
     }
     function dt(d) { var t = new T.DataTexture(d, nx, nz, T.RGBAFormat, T.UnsignedByteType); t.magFilter = t.minFilter = T.LinearFilter; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.needsUpdate = true; return t; }

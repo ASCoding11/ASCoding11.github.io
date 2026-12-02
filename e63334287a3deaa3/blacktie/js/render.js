@@ -47,6 +47,7 @@
     }
     R.scene.add(sun); R.scene.add(sun.target);
     R.hemi = new T.HemisphereLight(0xbfd8ff, 0x8a7a62, 0.55);
+    R.rimU = { value: new T.Color(0.2, 0.24, 0.3) };   // the sheen on cloth and hair (chars.js), set with the sky
     R.scene.add(R.hemi);
     R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);
     patchFog();
@@ -197,6 +198,7 @@
     R.sun.color.copy(RP.col(a.sunCol)); R.sun.intensity = a.sunI;
     R.hemi.color.copy(RP.col(a.hemiSky)); R.hemi.groundColor.copy(RP.col(a.hemiGround)); R.hemi.intensity = a.hemiI;
     R.fog.color.copy(RP.col(a.fog)); R.fog.density = a.fogD;
+    R.rimU.value.copy(R.hemi.color).multiplyScalar(a.hemiI * 0.34);
     // the haze's colours: the sky's own (see patchFog)
     var f = R.fogU.value, z = u.uZenith.value, hz = u.uHorizon.value, sc = u.uSunCol.value;
     f[0] = z.r; f[1] = z.g; f[2] = z.b; f[3] = hz.r; f[4] = hz.g; f[5] = hz.b;

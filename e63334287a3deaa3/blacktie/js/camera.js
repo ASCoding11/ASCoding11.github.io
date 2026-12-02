@@ -11,8 +11,10 @@
   var C = RP.Cam = { yaw: 0, pitch: -0.12, dist: TU.camDist, fov: TU.camFov, side: 1, shoulder: TU.camShoulder, h: TU.camHeight, fp: false, scoped: false, lock: null, kickP: 0, kickY: 0, shakeK: 0 };
   var pivot = new T.Vector3(), want = new T.Vector3(), cur = new T.Vector3(), first = true;
 
-  C.reset = function (p) { C.yaw = p.yaw; C.pitch = -0.1; first = true; C.lock = null; };
-  C.kick = function (dp, dy) { C.kickP += dp; C.kickY += dy; };
+  C.reset = function (p) { C.yaw = p.yaw; C.pitch = -0.1; first = true; C.lock = null; C.recP = C.recY = 0; C.kickP = C.kickY = 0; };
+  // recoil: the view climbs with each shot; 65 % of the climb is given back a moment after the last shot (so a burst
+  // settles back near where it started), 35 % stays for the player to pull down
+  C.kick = function (dp, dy) { C.kickP += dp; C.kickY += dy; C.recP = (C.recP || 0) + dp * 0.65; C.recY = (C.recY || 0) + dy * 0.65; C.recHold = 0.09; };
   C.shake = function (k) { if (RP.settings.camShake) C.shakeK = Math.min(1.5, C.shakeK + k); };
 
   C.aimRay = function () {
@@ -97,10 +99,14 @@
     var fr = C.friction || 1; C.friction = 1;
     var aimSlow = p.aiming ? (C.scoped ? 0.35 : 0.65) : 1;
     if (!p.wheelOpen) { C.yaw -= I.look.x * aimSlow * fr; C.pitch -= I.look.y * aimSlow * fr; }
+    // pulling down against the climb uses up what would have been given back
+    if (C.recP > 0 && I.look.y > 0) C.recP = Math.max(0, C.recP - I.look.y * aimSlow * fr);
     assist(p, dt);
     // recoil kicks the view up; it recovers
     C.pitch += C.kickP * Math.min(1, dt * 30); C.yaw += C.kickY * Math.min(1, dt * 30);
     C.kickP *= Math.exp(-dt * 30); C.kickY *= Math.exp(-dt * 30);
+    if (C.recHold > 0) C.recHold -= dt;
+    else if (C.recP || C.recY) { var rk = 1 - Math.exp(-dt * 6.5), rp = (C.recP || 0) * rk, ry = (C.recY || 0) * rk; C.pitch -= rp; C.yaw -= ry; C.recP -= rp; C.recY -= ry; if (Math.abs(C.recP) < 1e-5) C.recP = 0; if (Math.abs(C.recY) < 1e-5) C.recY = 0; }
     C.pitch = M.clamp(C.pitch, -1.35, 1.2);
     // mode targets
     var aim = p.aimW, sprint = p.sprinting ? 1 : 0, cover = p.cover && !p.cover.entering ? 1 : 0;

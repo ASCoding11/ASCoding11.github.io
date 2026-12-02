@@ -202,7 +202,20 @@
       };
       m.customProgramCacheKey = function () { return 'rp-skin'; };
     } else if (/Eye/.test(m.name)) { m.roughness = 0.08; }
-    else m.roughness = 1;
+    else {
+      // cloth and hair: a soft sheen where the surface turns away from the eye, in the sky's colour, so a black
+      // suit keeps its shape (lapels, sleeves, the line of the back) instead of being one dark cut-out
+      m.roughness = 1;
+      m.onBeforeCompile = function (sh) {
+        sh.uniforms.uRim = RP.R.rimU;
+        sh.fragmentShader = 'uniform vec3 uRim;\n' + sh.fragmentShader.replace('#include <lights_fragment_end>', [
+          '#include <lights_fragment_end>',
+          '{ float rimK = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);',
+          '  float skyK = 0.45 + 0.55 * clamp(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);',
+          '  reflectedLight.indirectSpecular += uRim * rimK * skyK; }'].join('\n'));
+      };
+      m.customProgramCacheKey = function () { return 'rp-sheen'; };
+    }
   }
 
   // ------------------------------------------------------------------ helpers

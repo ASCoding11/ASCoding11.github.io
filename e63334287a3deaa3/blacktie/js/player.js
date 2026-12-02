@@ -611,7 +611,7 @@
       RP.Combat.noise(p.pos, 60, 'shot', p);
     } else {
       var res = RP.Combat.fire(p, mz.clone(), dir, d, { spread: spread, suppressed: d.suppressed });
-      if (res && res.ent) { p.hits++; RP.emit('hitmark', res.ent.alive ? 'hit' : 'kill'); }
+      if (res && res.ent) { p.hits++; RP.emit('hitmark', !res.ent.alive ? 'kill' : res.region === 'head' ? 'head' : 'hit'); }
     }
     // feedback
     var big = d.dmg > 50 || d.pellets || d.cat === 'heavy';
@@ -627,6 +627,7 @@
     var side = (bn < 3 ? (Math.random() - 0.5) * 0.6 : Math.sin(bn * 0.57 + p.burstPh)) * d.recoil[1];
     p.recoilP += kick * D2R; p.recoilY += side * D2R;
     RP.Cam.kick(kick * D2R, side * 0.5 * D2R);
+    RP.Cam.shake(d.auto ? 0.07 + d.recoil[0] * 0.03 : 0.16 + d.recoil[0] * 0.045);   // a jolt with every shot, bigger for the hard hitters
     p.bloom = Math.min(6, p.bloom + d.recoil[0] * 0.5);
     p.actor.playUpper(p.aiming && /pistol/.test(d.cat) ? 'firePistol' : d.oneHand ? 'firePistol' : (p.stealth ? 'fireCrouch' : 'fire'), { fade: 0.03, speed: 1.4 });
     if (d.pump) { setTimeout(function () { RP.Audio.mech('pump', p.pos); }, 250); p.fireCd = Math.max(p.fireCd, d.pump); }

@@ -29,6 +29,12 @@
     K.occ = new Uint16Array(K.occN * (Math.ceil((bounds.z1 - bounds.z0) / OC) + 1)); K.occId = 3;
     B.makeGeos();
   };
+  // three.js gives every new geometry, mesh and material an id made with Math.random, and while a map is being built
+  // Math.random is the map's own seeded stream (so the town is the same on every visit). Making a new shape inside a
+  // builder would therefore shift every house, rock and tree placed after it. K.quiet(fn) runs fn with the browser's
+  // own Math.random; builders that make shapes and need no variety of their own are wrapped in it (see the end of
+  // this file), and K.tree gives each tree a private stream.
+  K.quiet = function (fn) { var shared = Math.random; Math.random = RP._random || shared; try { return fn(); } finally { Math.random = shared; } };
   var _colCache = {};
   function C(hex) { return _colCache[hex] || (_colCache[hex] = col(hex)); }   // shared: never mutate the result
   function Cv(hex, k) { return col(hex).multiplyScalar(k); }
@@ -278,25 +284,65 @@
   // ------------------------------------------------------------------ plants
   function leaf(x, y, z, sx, sy, sz, hex, rot) { B.leaf(x, y, z, sx, sy, sz, Cv(hex, 0.85 + Math.random() * 0.3), rot); }
   K.leaf = leaf;
+  // How many numbers each of these kinds used to draw from the map's one shared random stream. They now take their
+  // variety from a private stream (seeded by the first of those draws) and use up the rest, so reshaping a tree
+  // never moves the houses, rocks and plants that are placed after it.
+  var TREE_DRAWS = { pine: 61, cypress: 10, palm: 9, scrub: 6 };
   K.tree = function (kind, x, z, y) {
+    var nd = TREE_DRAWS[kind];
+    if (!nd) return tree(kind, x, z, y);
+    var shared = Math.random, seed = Math.floor(shared() * 4294967296);
+    for (var q = 1; q < nd; q++) shared();
+    Math.random = M.rng(seed);
+    try { tree(kind, x, z, y); } finally { Math.random = shared; }
+  };
+  function tree(kind, x, z, y) {
     y = y == null ? W.terrainH(x, z) : y;
     var r = Math.random, i;
-    if (kind === 'pine') {   // umbrella pine: tall bare trunk, flat wide crown
-      var h = 8.5 + r() * 5, lx = (r() - 0.5) * 0.22, lz = (r() - 0.5) * 0.22;
+    if (kind === 'pine') {   // umbrella pine: tall bare trunk, boughs forking under a wide domed crown of several lobes
+      var h = 8.5 + r() * 5, lx = (r() - 0.5) * 0.22, lz = (r() - 0.5) * 0.22, cr = 3.1 + r() * 1.3;
       B.geo('bark', B.geos.cyl6, x, y - 0.3, z, 0, 0.5, h, 0.5, C('#6f5d4f'), { pitch: lx, roll: lz, cls: 'shell', uvs: 1 });
-      var tx = x - Math.sin(lz) * h * 0.95, tz = z + Math.sin(lx) * h * 0.95;
-      B.geo('foliage', B.geos.blob, tx, y + h + 0.4, tz, r() * 3, 6.5 + r() * 2, 1.7, 6.5 + r() * 2, C('#33491f'), { cls: 'shell' });
-      for (i = 0; i < 8; i++) { var a = i / 8 * 6.28, rr = i ? 2.6 + r() * 1.5 : 0; leaf(tx + Math.cos(a) * rr, y + h + 0.5 + r() * 0.7, tz + Math.sin(a) * rr, 5 + r() * 2, 1.7 + r(), 5 + r() * 2, '#415e2c'); }
+      var tx = x - Math.sin(lz) * h * 0.95, tz = z + Math.sin(lx) * h * 0.95, cy = y + h + 0.2;
+      // the dome is drawn at any distance; the lobes round it and the boughs only near the camera
+      B.geo('foliage', B.geos.blob8, tx, cy + cr * 0.12, tz, r() * 3, cr * 2.15, cr * 0.72, cr * 2.15, C('#2b401c'), { cls: 'shell', aoY: cy - cr * 0.3, ao: 0.6 });
+      for (i = 0; i < 4; i++) {
+        var a = i / 4 * 6.28 + r() * 0.7, rr = cr * (0.55 + r() * 0.2), lw = cr * (1.0 + r() * 0.35), ly = cy - 0.15 + r() * 0.5;
+        B.geo('foliage', B.geos.blob6, tx + Math.cos(a) * rr, ly, tz + Math.sin(a) * rr, r() * 3, lw, cr * (0.42 + r() * 0.14), lw, Cv('#2e441e', 0.9 + r() * 0.2), { cls: 'detail', aoY: ly - cr * 0.22, ao: 0.6 });
+        if (i % 2 === 0) B.geo('bark', B.geos.cyl5, tx, cy - 1.7, tz, a, 0.2, rr * 1.05 + 0.6, 0.2, C('#665547'), { pitch: 0.95, cls: 'detail', uvs: 1 });   // a bough out to the lobe
+      }
+      for (i = 0; i < 9; i++) { a = i / 7 * 6.28; rr = i < 7 ? (i ? cr * (0.75 + r() * 0.35) : 0) : cr * 0.4; leaf(tx + Math.cos(a) * rr, cy + (i < 7 ? 0.2 : cr * 0.3) + r() * 0.6, tz + Math.sin(a) * rr, 4.2 + r() * 2, 1.5 + r(), 4.2 + r() * 2, i % 3 ? '#415e2c' : '#4f6e33'); }
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + h * 0.8, hx: 0.3, hz: 0.3, mat: 'wood', see: true });
-    } else if (kind === 'cypress') {
-      var hc = 8 + r() * 6;
-      B.geo('foliage', B.geos.cone5, x, y + 0.5, z, r() * 3, 2.0, hc, 2.0, C('#2c4a26'), { cls: 'shell' });
-      for (i = 0; i < 4; i++) { var t = i / 4; leaf(x, y + 1.2 + t * hc * 0.8, z, 2.3 * (1 - t * 0.7), hc / 3.6, 2.3 * (1 - t * 0.7), '#2c4a2a'); }
+    } else if (kind === 'cypress') {   // a dark spindle, a little off true, on a short stem
+      var hc = 8 + r() * 6, cw = 1.7 + r() * 0.7;
+      B.geo('bark', B.geos.cyl6, x, y - 0.3, z, 0, 0.3, 1.3, 0.3, C('#5d4c3d'), { cls: 'shell', uvs: 1 });
+      B.geo('foliage', B.geos.cone, x, y + 0.6, z, r() * 3, cw, hc, cw, C('#27431f'), { cls: 'shell', aoY: y + 0.6, ao: 0.4, pitch: (r() - 0.5) * 0.06, roll: (r() - 0.5) * 0.06 });
+      B.geo('foliage', B.geos.cone, x, y + 0.5, z, r() * 3, cw * 1.12, hc * 0.42, cw * 1.12, C('#223a1b'), { cls: 'shell', aoY: y + 0.5, ao: 0.4 });   // fuller at the foot
+      for (i = 0; i < 5; i++) { var t = i / 5; leaf(x, y + 1.3 + t * hc * 0.78, z, cw * 1.25 * (1 - t * 0.72), hc / 4, cw * 1.25 * (1 - t * 0.72), '#2c4a2a'); }
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + hc, hx: 0.6, hz: 0.6, mat: 'wood', see: true });
-    } else if (kind === 'palm') {
-      var hp = 6 + r() * 3;
-      B.geo('bark', B.geos.cyl6, x, y - 0.2, z, 0, 0.36, hp, 0.36, C('#8a7a68'), { pitch: (r() - 0.5) * 0.16, cls: 'shell', uvs: 1 });
-      for (i = 0; i < 7; i++) leaf(x, y + hp, z, 5, 1.2, 1.6, '#4d7a35', i / 7 * 6.28);
+    } else if (kind === 'palm') {   // a ringed trunk swelling at the foot, and two tiers of arching fronds (folded along the midrib)
+      var hp = 6 + r() * 3, pl = (r() - 0.5) * 0.16, pr = (r() - 0.5) * 0.1;
+      B.geo('bark', B.geos.cyl8, x, y - 0.2, z, 0, 0.42, hp, 0.42, C('#8a7a68'), { pitch: pl, roll: pr, cls: 'shell', uvs: 0.5 });
+      B.geo('bark', B.geos.cone, x, y - 0.2, z, 0, 0.78, 2.2, 0.78, C('#7d6e5d'), { pitch: pl, roll: pr, cls: 'shell', uvs: 0.5 });
+      var px = x - Math.sin(pr) * hp, pz = z + Math.sin(pl) * hp, py = y - 0.2 + hp * Math.cos(pl) * Math.cos(pr);
+      B.geo('bark', B.geos.blob, px, py - 0.15, pz, 0, 0.8, 0.9, 0.8, C('#6f6a4a'), { cls: 'shell', uvs: 0.5 });   // the crown shaft
+      var fb = B.bucket('fabric', x, z, 'shell'), gA = Cv('#3f6a2c', 0.9), gB = Cv('#5d8a3c', 1.0), gR = Cv('#6f8f45', 1.0), nf = 13;
+      for (i = 0; i < nf; i++) {
+        var upper = i < 7, fa = i / (upper ? 7 : 6) * 6.28 + (upper ? 0 : 0.45) + r() * 0.3, fL = (upper ? 3.3 : 3.7) + r() * 0.8, up0 = upper ? 2.3 + r() * 0.6 : 0.7 + r() * 0.5, dr = upper ? 2.7 : 3.3;
+        var ca = Math.cos(fa), sa = Math.sin(fa), N = 5, prevR = null, prevL = null, prevRt = null;
+        for (var q = 0; q <= N; q++) {
+          var ft = q / N, od = 0.25 + fL * ft, oy = py + 0.1 + up0 * ft - dr * ft * ft;
+          var wv = 0.62 * (ft < 0.3 ? 0.3 + ft / 0.3 * 0.7 : (1 - ft) / 0.7), fold = wv * 0.42;
+          var rib = V3(px + ca * od, oy, pz + sa * od);
+          var eL = V3(rib.x - sa * wv, oy - fold, rib.z + ca * wv), eR = V3(rib.x + sa * wv, oy - fold, rib.z - ca * wv);
+          if (prevR) {
+            var cf = ft < 0.5 ? gA : gB;
+            B.quad(fb, prevL, prevR, rib, eL, [0, 0, 1, 0, 1, 1, 0, 1], cf, gR, gR, cf);
+            B.quad(fb, prevR, prevRt, eR, rib, [0, 0, 1, 0, 1, 1, 0, 1], gR, cf, cf, gR);
+          }
+          prevR = rib; prevL = eL; prevRt = eR;
+        }
+      }
+      leaf(px, py + 0.5, pz, 2.2, 1.4, 2.2, '#4d7a35');
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + hp, hx: 0.25, hz: 0.25, mat: 'wood', see: true });
     } else if (kind === 'lemon') {
       B.geo('bark', B.geos.cyl6, x, y - 0.2, z, 0, 0.2, 1.5, 0.2, C('#6d5a45'), { cls: 'detail', uvs: 1 });
@@ -308,10 +354,12 @@
       for (i = 0; i < 3; i++) leaf(x + (r() - 0.5) * 2, y + 2.6 + r(), z + (r() - 0.5) * 2, 2.6, 1.8, 2.6, '#7d8a5a');
     } else if (kind === 'agave') {
       for (i = 0; i < 2; i++) leaf(x, y + 0.45, z, 1.5, 1.0, 1.5, '#6f8f7a');
-    } else {   // scrub (maquis) on the cliffs
-      leaf(x, y + 0.4, z, 1.5 + r() * 1.5, 0.8 + r() * 0.8, 1.5 + r() * 1.5, r() < 0.3 ? '#6d7a45' : '#4b6233');
+    } else {   // scrub (maquis) on the cliffs: one bush, often with a second leaning on it, now and then broom in flower
+      var sw = 1.5 + r() * 1.5, sh = 0.8 + r() * 0.8, sc2 = r();
+      leaf(x, y + sh * 0.45, z, sw, sh, sw, sc2 < 0.3 ? '#6d7a45' : sc2 < 0.36 ? '#b9a53c' : '#4b6233');
+      if (r() < 0.6) { var sa2 = r() * 6.28, sd = sw * 0.45; leaf(x + Math.cos(sa2) * sd, y + sh * 0.3, z + Math.sin(sa2) * sd, sw * 0.75, sh * 0.7, sw * 0.75, r() < 0.5 ? '#3f5a2c' : '#5a6e3a'); }
     }
-  };
+   }
   // bougainvillea or ivy on a wall face: F is a face frame from faceFrame()
   K.climbers = function (F, len, y0, top, hex) {
     var n = 5 + Math.floor(Math.random() * 6), u0 = (Math.random() - 0.5) * len * 0.5;
@@ -588,13 +636,19 @@
       B.box('stone', px, y, pz, 0.62, h - 0.9, 0.62, yaw, { col: C('#e4dccd'), collide: 'stone', cover: true, kind: 'pillar', cls: 'shell', uvs: 1.5 });
       B.box('stone', px, y + h - 0.95, pz, 0.78, 0.14, 0.78, yaw, { col: C('#efe9dc'), ao: 0, cls: 'detail', uvs: 1.5 });
     }
-    // the arch wall above the piers: a band with half-disc openings (dark discs read as the arch soffits)
-    var cx = (x0 + x1) / 2 + ox * (out - 0.3), cz = (z0 + z1) / 2 + oz * (out - 0.3);
-    B.box('aged', cx, y + h - 0.9, cz, L + 0.62, 1.5, 0.5, yaw, { col: wc, ao: 0.1, uvs: 3, cls: 'shell' });
+    // the arch wall above the piers: each bay a real opening (a panel cut to the arch on both faces, the curved
+    // underside between them), so you look through into the shade of the arcade
+    var yo = Math.atan2(ox, oz), rise = Math.min(1.25, bw * 0.31), wd = Cv(opts.col || '#efe6d3', 0.8);
     for (i = 0; i < n; i++) {
-      var ax = x0 + dx * L * (i + 0.5) / n + ox * (out - 0.04), az = z0 + dz * L * (i + 0.5) / n + oz * (out - 0.04);
-      B.geo('dark', B.geos.halfDisc, ax, y + h - 0.9, az, yaw - Math.PI / 2 + Math.PI / 2, bw - 0.7, (bw - 0.7) * 0.72, 1, C('#ffffff'), { cls: 'flat' });
+      var mx0 = x0 + dx * L * (i + 0.5) / n + ox * (out - 0.3), mz0 = z0 + dz * L * (i + 0.5) / n + oz * (out - 0.3);
+      B.geo('aged', K.archGeo(bw, 1.5, rise), mx0 + ox * 0.25, y + h - 0.9, mz0 + oz * 0.25, yo, 1, 1, 1, wc, { cls: 'shell', uvs: 3 });
+      B.geo('aged', K.archGeo(bw, 1.5, rise), mx0 - ox * 0.25, y + h - 0.9, mz0 - oz * 0.25, yo + Math.PI, 1, 1, 1, wd, { cls: 'shell', uvs: 3 });
+      B.geo('aged', K.archSoffit(bw, rise, 0.5), mx0, y + h - 0.9, mz0, yo, 1, 1, 1, wd, { cls: 'shell', uvs: 3 });
     }
+    // the two end faces of the band
+    [[x0 - dx * 0.31, z0 - dz * 0.31], [x1 + dx * 0.31, z1 + dz * 0.31]].forEach(function (e2) {
+      B.box('aged', e2[0] + ox * (out - 0.3), y + h - 0.9, e2[1] + oz * (out - 0.3), 0.02, 1.5, 0.5, yaw, { col: wc, ao: 0.1, uvs: 3, cls: 'shell', noTop: true });
+    });
     // roof slab (a terrace) and its ceiling
     var mx = (x0 + x1) / 2 + ox * out / 2, mz = (z0 + z1) / 2 + oz * out / 2;
     B.box('aged', mx, y + h + 0.6, mz, L + 0.6, 0.28, out + 0.3, yaw, { col: wc, uvs: 3, cls: 'shell', bottom: true, ao: 0.2, topMat: 'paving' });
@@ -692,14 +746,25 @@
   };
 
   // ------------------------------------------------------------------ street furniture and props
+  // a cast-iron street lamp: a fluted foot, a slim tapering post with a collar, and a six-sided lantern that widens
+  // upward under a pointed cap (it glows at dusk)
+  var LG = null;
+  function lampGeos() {
+    if (LG) return LG;
+    LG = { foot: new T.CylinderGeometry(0.085, 0.17, 0.62, 8).translate(0, 0.31, 0), post: new T.CylinderGeometry(0.04, 0.06, 2.95, 6).translate(0, 1.475, 0),
+      glass: new T.CylinderGeometry(0.175, 0.105, 0.36, 6).translate(0, 0.18, 0), cap: new T.ConeGeometry(0.23, 0.2, 6).translate(0, 0.1, 0),
+      ring: new T.CylinderGeometry(0.1, 0.1, 0.07, 8).translate(0, 0.035, 0), knob: new T.ConeGeometry(0.035, 0.16, 5).translate(0, 0.03, 0) };
+    return LG;
+  }
   K.lamp = function (x, z, y, opts) {
     y = y == null ? W.terrainH(x, z) : y;
-    var dk = C('#1f1c1a');
-    B.geo('metal', B.geos.cyl8, x, y, z, 0, 0.2, 0.5, 0.2, dk, { cls: 'detail' });
-    B.geo('metal', B.geos.cyl6, x, y + 0.5, z, 0, 0.1, 3.1, 0.1, dk, { cls: 'shell' });
-    B.box('metal', x, y + 3.55, z, 0.34, 0.06, 0.34, 0, { col: dk, ao: 0, cls: 'detail' });
-    B.geo('metal', B.geos.cone5, x, y + 3.95, z, 0, 0.4, 0.22, 0.4, dk, { cls: 'detail' });
-    B.box('lamp', x, y + 3.62, z, 0.22, 0.34, 0.22, 0, { cls: 'flat', ao: 0 });
+    var dk = C('#1f1c1a'), G = lampGeos();
+    B.geo('metal', G.foot, x, y, z, 0, 1, 1, 1, dk, { cls: 'detail' });
+    B.geo('metal', G.post, x, y + 0.6, z, 0, 1, 1, 1, dk, { cls: 'shell' });
+    B.geo('metal', G.ring, x, y + 3.5, z, 0, 1.25, 1, 1.25, dk, { cls: 'detail' });
+    B.geo('lamp', G.glass, x, y + 3.57, z, 0.26, 1, 1, 1, C('#ffffff'), { cls: 'flat' });
+    B.geo('metal', G.cap, x, y + 3.93, z, 0.26, 1, 1, 1, dk, { cls: 'detail' });
+    B.geo('metal', G.knob, x, y + 4.15, z, 0, 1, 1, 1, dk, { cls: 'detail' });
     K.LAMPS.push(V3(x, y + 3.8, z));
     W.addBox({ x: x, z: z, y0: y, y1: y + 3.8, hx: 0.09, hz: 0.09, mat: 'metal', see: true });
   };
@@ -723,77 +788,139 @@
     B.geo('metal', B.geos.cyl8, x, y + 0.85, z, 0, 0.56, 0.06, 0.56, C('#2b2a28'), { cls: 'detail' });
     W.addBox({ x: x, z: z, y0: y, y1: y + 0.9, hx: 0.26, hz: 0.26, mat: 'metal', cover: false, kind: 'bin', see: true });
   };
+  // a park bench: three seat slats and two back slats (leaning back) on cast-iron ends with arm rests
+  var _slat = null;
   K.bench = function (x, z, y, yaw) {
     y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
-    var c = Math.cos(yaw || 0), s = Math.sin(yaw || 0);
-    B.box('wood', x, y + 0.4, z, 1.7, 0.07, 0.45, yaw, { col: C('#8a6a48'), cls: 'detail', ao: 0, bottom: true });
-    B.box('wood', x - s * 0.24, y + 0.55, z - c * 0.24, 1.7, 0.4, 0.05, yaw, { col: C('#8a6a48'), cls: 'detail', ao: 0 });
-    [-0.75, 0.75].forEach(function (o) { B.box('metal', x + o * c, y, z - o * s, 0.06, 0.42, 0.42, yaw, { col: C('#2a2725'), cls: 'detail', ao: 0 }); });
-    W.addBox({ x: x, z: z, y0: y, y1: y + 0.5, hx: 0.85, hz: 0.25, yaw: yaw || 0, mat: 'wood', kind: 'bench', see: true });
+    yaw = yaw || 0;
+    var c = Math.cos(yaw), s = Math.sin(yaw), wd = C('#8a6a48'), ir = C('#2a2725'), i;
+    _slat = _slat || new T.BoxGeometry(1, 1, 1);
+    function P(lx, lz) { return { x: x + lx * c + lz * s, z: z - lx * s + lz * c }; }
+    for (i = 0; i < 3; i++) { var q = P(0, -0.13 + i * 0.145); B.geo('wood', _slat, q.x, y + 0.44, q.z, yaw, 1.7, 0.035, 0.12, wd, { cls: 'detail', uvs: 0.6 }); }
+    for (i = 0; i < 2; i++) { q = P(0, -0.25 - i * 0.045); B.geo('wood', _slat, q.x, y + 0.62 + i * 0.17, q.z, yaw, 1.7, 0.13, 0.03, wd, { cls: 'detail', pitch: -0.22, uvs: 0.6 }); }
+    [-0.8, 0.8].forEach(function (o) {
+      var f = P(o, 0.19), k = P(o, -0.22), m = P(o, -0.02);
+      B.box('metal', f.x, y, f.z, 0.05, 0.62, 0.05, yaw, { col: ir, cls: 'detail', ao: 0 });
+      B.box('metal', k.x, y, k.z, 0.05, 0.9, 0.05, yaw, { col: ir, cls: 'detail', ao: 0 });
+      B.box('metal', m.x, y + 0.6, m.z, 0.055, 0.035, 0.47, yaw, { col: ir, cls: 'detail', ao: 0 });
+      B.box('metal', m.x, y + 0.39, m.z, 0.04, 0.04, 0.42, yaw, { col: ir, cls: 'detail', ao: 0 });
+    });
+    W.addBox({ x: x, z: z, y0: y, y1: y + 0.5, hx: 0.85, hz: 0.25, yaw: yaw, mat: 'wood', kind: 'bench', see: true });
   };
+  // a round bistro table on a pedestal with its chairs: each chair has four legs, a seat and a two-rail back
+  var TG = null;
   K.cafeTable = function (x, z, y, opts) {
     opts = opts || {};
     y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
-    B.geo('metal', B.geos.cyl6, x, y, z, 0, 0.07, 0.72, 0.07, C('#2a2725'), { cls: 'detail' });
-    B.geo('paint', B.geos.cyl8, x, y + 0.72, z, 0, 0.8, 0.04, 0.8, C(opts.cloth || '#f6f1e6'), { cls: 'detail' });
+    TG = TG || { top: new T.CylinderGeometry(0.4, 0.39, 0.04, 12).translate(0, 0, 0),
+      stem: new T.CylinderGeometry(0.028, 0.034, 0.7, 6).translate(0, 0.35, 0), foot: new T.CylinderGeometry(0.06, 0.23, 0.05, 8).translate(0, 0.025, 0) };
+    var ir = C('#2a2725'), cloth = C(opts.cloth || '#f6f1e6'), cc = C(opts.chair || '#3a3532');
+    B.geo('metal', TG.foot, x, y, z, 0, 1, 1, 1, ir, { cls: 'detail' });
+    B.geo('metal', TG.stem, x, y + 0.03, z, 0, 1, 1, 1, ir, { cls: 'detail' });
+    B.geo('paint', TG.top, x, y + 0.75, z, 0, 1, 1, 1, cloth, { cls: 'detail' });
     var n = opts.chairs == null ? 2 : opts.chairs, a0 = M.hash2(x, z) * 6.28;
     for (var i = 0; i < n; i++) {
-      var a = a0 + i * 6.283 / n, cx = x + Math.cos(a) * 0.72, cz = z + Math.sin(a) * 0.72, cy = Math.atan2(x - cx, z - cz);
-      B.box('paint', cx, y + 0.42, cz, 0.42, 0.04, 0.42, cy, { col: C(opts.chair || '#3a3532'), cls: 'detail', ao: 0, bottom: true });
-      B.box('paint', cx - Math.sin(cy) * 0.2, y + 0.46, cz - Math.cos(cy) * 0.2, 0.42, 0.42, 0.035, cy, { col: C(opts.chair || '#3a3532'), cls: 'detail', ao: 0 });
-      B.box('metal', cx, y, cz, 0.34, 0.42, 0.34, cy, { col: C('#2a2725'), cls: 'detail', ao: 0, noTop: true });
+      var a = a0 + i * 6.283 / n, cx = x + Math.cos(a) * 0.74, cz = z + Math.sin(a) * 0.74, cy = Math.atan2(x - cx, z - cz) + (M.hash2(cx, cz) - 0.5) * 0.5;
+      var ch = Math.cos(cy), sh = Math.sin(cy);
+      [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]].forEach(function (l) {   // legs; the back pair run up into the back's uprights
+        var back = l[1] < 0;
+        B.box('metal', cx + l[0] * ch + l[1] * sh, y, cz - l[0] * sh + l[1] * ch, 0.028, back ? 0.86 : 0.44, 0.028, cy, { col: ir, cls: 'detail', ao: 0, noTop: !back });
+      });
+      B.box('paint', cx, y + 0.43, cz, 0.4, 0.035, 0.4, cy, { col: cc, cls: 'detail', ao: 0, bottom: true });
+      B.box('paint', cx - sh * 0.17, y + 0.76, cz - ch * 0.17, 0.38, 0.09, 0.022, cy, { col: cc, cls: 'detail', ao: 0 });
+      B.box('paint', cx - sh * 0.17, y + 0.6, cz - ch * 0.17, 0.36, 0.05, 0.02, cy, { col: cc, cls: 'detail', ao: 0 });
     }
   };
-  // a sun umbrella: pole and a striped cone; variant 0..3 picks the cloth (see the awning layer)
+  // a market umbrella: eight striped panels with a hanging valance, a pole, a knob on top
+  var UG = null;
   K.umbrella = function (x, z, y, variant, opts) {
     opts = opts || {};
     y = y == null ? W.terrainH(x, z) : y;
-    var r = opts.r || 2.5;
-    B.geo('metal', B.geos.cyl6, x, y, z, 0, 0.06, 2.35, 0.06, C('#e3e1dc'), { cls: 'detail' });
-    B.geo('awning', B.geos.cone8, x, y + 1.95, z, M.hash2(x, z), r, 0.55, r, C('#ffffff'), { cls: 'shell', uScale: 0.248, uOff: (variant % 4) * 0.25 + 0.001 });
+    var r = opts.r || 2.5, rot = M.hash2(x, z), uo = { cls: 'shell', uScale: 0.248, uOff: (variant % 4) * 0.25 + 0.001 };
+    UG = UG || { val: new T.CylinderGeometry(0.5, 0.5, 1, 8, 1, true).translate(0, -0.5, 0), knob: new T.ConeGeometry(0.05, 0.14, 5) };
+    B.geo('metal', B.geos.cyl6, x, y, z, 0, 0.06, 2.5, 0.06, C('#e3e1dc'), { cls: 'detail' });
+    B.geo('metal', B.geos.cyl6, x, y, z, 0, 0.5, 0.06, 0.5, C('#8f8d88'), { cls: 'detail' });
+    B.geo('awning', B.geos.cone8, x, y + 1.95, z, rot, r, 0.55, r, C('#ffffff'), uo);
+    B.geo('awning', UG.val, x, y + 1.95, z, rot, r, 0.16, r, Cv('#ffffff', 0.9), uo);
+    B.geo('metal', UG.knob, x, y + 2.56, z, 0, 1, 1, 1, C('#e3e1dc'), { cls: 'detail' });
   };
   K.lounger = function (x, z, y, yaw, hex) {
     y = y == null ? W.terrainH(x, z) : y;
     B.box('fabric', x, y + 0.26, z, 0.66, 0.07, 1.85, yaw, { col: C(hex || '#f4f0e8'), ao: 0, cls: 'detail' });
     B.box('paint', x, y, z, 0.6, 0.26, 1.6, yaw, { col: C('#d9d4c8'), ao: 0.3, cls: 'detail', noTop: true });
   };
-  // an invented small three-wheel delivery van and a compact car, parked as cover (driving comes in phase 2)
+  // ---- parked vehicles (static cover; the ones you drive are in vehicles.js)
+  // a model made of ordinary meshes (a THREE.Group, nose toward +z) baked into the chunk's static geometry: each
+  // part keeps its own colour; glass and bright metal go to those materials, everything else is paint
+  function bake(root, x, y, z, yaw, o) {
+    o = o || {};
+    var VM = RP.Vehicles.mats();
+    root.position.set(x, y, z); root.rotation.set(0, yaw, 0); root.updateMatrixWorld(true);
+    root.traverse(function (m) {
+      if (!m.isMesh) return;
+      var g = m.geometry, mt = m.material, lamp = mt === VM.head || mt === VM.tail;
+      if (g.type === 'TorusGeometry' || (o.closed && mt === VM.seat)) return;   // trim rings, and seats nobody can see
+      if (!g.boundingSphere) g.computeBoundingSphere();
+      if (!lamp && g.boundingSphere.radius < (o.minR || 0.14)) return;          // handles, spokes, mirror arms
+      var name = mt === VM.glass ? 'glass' : mt.metalness > 0.5 ? 'metal' : 'paint';
+      B.geo(name, g, x, y, z, 0, 1, 1, 1, name === 'glass' ? C('#ffffff') : mt.color, { cls: 'detail', matrix: m.matrixWorld });
+    });
+  }
+  function part(root, geo, mat, x, y, z, rx, ry, rz) { var m = new T.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); m.rotation.set(rx || 0, ry || 0, rz || 0); root.add(m); return m; }
+  function flatMat(hex, metal) { return { color: C(hex), metalness: metal || 0 }; }
+  function tyre(root, R, w, x, z) {
+    part(root, new T.CylinderGeometry(R, R, w, 10), flatMat('#151515'), x, R, z, 0, 0, Math.PI / 2);
+    part(root, new T.CylinderGeometry(R * 0.58, R * 0.58, w * 1.06, 8), flatMat('#b9bdc2', 0.9), x, R, z, 0, 0, Math.PI / 2);
+  }
+  // an invented small three-wheel delivery van (a cab on one front wheel, an open load bed with crates of lemons)
+  // and a compact car (the Lucciola's own model), parked as cover
   K.car = function (x, z, yaw, hex, kind, y) {
     y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
-    var cc = C(hex), c = Math.cos(yaw), s = Math.sin(yaw), dk = C('#ffffff'), D = { cls: 'detail' };
-    function wheel(lx, lz, rad) { B.geo('dark', B.geos.cyl8, x + lx * c + lz * s - c * 0.11 * Math.sign(lx || 1), y + rad, z - lx * s + lz * c + s * 0.11 * Math.sign(lx || 1), yaw, rad * 2, 0.22, rad * 2, dk, { roll: Math.PI / 2, cls: 'detail' }); }
+    var c = Math.cos(yaw), s = Math.sin(yaw), PF = RP.Vehicles.prof, g = new T.Group();
     if (kind === 'van') {
-      B.box('paint', x, y + 0.35, z, 1.4, 1.5, 1.4, yaw, { col: cc, ao: 0.2, cls: 'detail' });
-      B.box('glass', x + s * 0.71, y + 1.05, z + c * 0.71, 1.2, 0.6, 0.02, yaw, { cls: 'detail' });
-      B.box('wood', x - s * 1.4, y + 0.55, z - c * 1.4, 1.4, 0.7, 1.8, yaw, { col: C('#8a6a48'), cls: 'detail' });
-      B.box('dark', x - s * 1.4, y + 0.1, z - c * 1.4, 1.2, 0.45, 1.5, yaw, { cls: 'detail' });
-      wheel(0.01, 0.55, 0.3); wheel(0.7, -1.9, 0.3); wheel(-0.7, -1.9, 0.3);
+      var body = flatMat(hex), dark = flatMat('#1b1b1d'), wood = flatMat('#8a6a48'), GL = RP.Vehicles.mats().glass;
+      // cab: a rounded box with a raked screen, set on the frame
+      part(g, PF([[-0.3, 0.34], [0.86, 0.34], [0.95, 0.5, 0.95, 0.74], [0.93, 1.0], [0.72, 1.62, 0.6, 1.68], [-0.22, 1.7], [-0.3, 1.62]], 1.36, 0.09, true), body);
+      part(g, PF([[0.905, 1.04], [0.93, 1.04], [0.75, 1.56], [0.725, 1.56]], 1.12, 0.012, true), GL);            // windscreen
+      part(g, new T.BoxGeometry(1.375, 0.4, 0.62), GL, 0, 1.3, 0.3);                                          // door windows
+      part(g, new T.BoxGeometry(1.0, 0.36, 0.02), GL, 0, 1.32, -0.305);                                       // back window
+      part(g, new T.BoxGeometry(1.4, 0.05, 0.9), dark, 0, 0.98, 0.3);                                         // waist rubbing strip
+      part(g, new T.SphereGeometry(0.1, 8, 5).scale(1, 1, 0.5), RP.Vehicles.mats().head, 0, 0.78, 0.94);     // one headlamp
+      part(g, new T.BoxGeometry(1.2, 0.1, 0.1), dark, 0, 0.36, 0.9);                                          // bumper
+      part(g, new T.CylinderGeometry(0.3, 0.3, 0.2, 7, 1, false, 0, Math.PI), body, 0, 0.27, 0.6, 0, 0, Math.PI / 2);   // front mudguard
+      // frame and load bed: a wooden floor, steel drop sides, crates of lemons and tomatoes
+      part(g, new T.BoxGeometry(1.0, 0.16, 2.9), dark, 0, 0.36, -0.7);
+      part(g, new T.BoxGeometry(1.4, 0.07, 1.8), wood, 0, 0.56, -1.22);
+      [[-0.68, 0, 0.05, 1.8], [0.68, 0, 0.05, 1.8]].forEach(function (b) { part(g, new T.BoxGeometry(b[2], 0.38, b[3]), body, b[0], 0.78, -1.22); });
+      part(g, new T.BoxGeometry(1.4, 0.38, 0.05), body, 0, 0.78, -2.1);
+      [[-0.32, -0.9, '#e9c93a'], [0.32, -0.95, '#c9402e'], [-0.3, -1.6, '#e9c93a'], [0.33, -1.62, '#b99a6e']].forEach(function (k) {
+        part(g, new T.BoxGeometry(0.56, 0.3, 0.6), flatMat('#a98a60'), k[0], 0.74, k[1]); part(g, new T.BoxGeometry(0.5, 0.06, 0.54), flatMat(k[2]), k[0], 0.9, k[1]);
+      });
+      tyre(g, 0.25, 0.16, 0, 0.6); tyre(g, 0.25, 0.18, 0.6, -1.5); tyre(g, 0.25, 0.18, -0.6, -1.5);
+      bake(g, x, y, z, yaw, { minR: 0.05 });
       W.addBox({ x: x - s * 0.6, z: z - c * 0.6, y0: y, y1: y + 1.85, hx: 0.72, hz: 1.55, yaw: yaw, mat: 'car', cover: true, kind: 'car' });
       return;
     }
-    B.box('paint', x, y + 0.3, z, 1.66, 0.62, 3.8, yaw, { col: cc, ao: 0.2, cls: 'detail' });
-    B.box('paint', x - s * 0.25, y + 0.92, z - c * 0.25, 1.46, 0.5, 2.0, yaw, { col: cc, ao: 0, cls: 'detail' });
-    B.box('glass', x - s * 0.25, y + 0.95, z - c * 0.25, 1.49, 0.4, 2.04, yaw, { cls: 'detail', noTop: true });
-    B.box('glass', x - s * 0.25, y + 0.95, z - c * 0.25, 1.3, 0.4, 2.04, yaw, { cls: 'detail', noTop: true });
-    wheel(0.78, 1.2, 0.31); wheel(-0.78, 1.2, 0.31); wheel(0.78, -1.25, 0.31); wheel(-0.78, -1.25, 0.31);
-    B.box('lamp', x + s * 1.91, y + 0.62, z + c * 1.91, 1.3, 0.1, 0.02, yaw, { cls: 'flat' });
-    B.box('paint', x - s * 1.91, y + 0.62, z - c * 1.91, 1.3, 0.1, 0.02, yaw, { col: C('#a02a22'), cls: 'flat', ao: 0 });
-    B.box('dark', x, y + 0.12, z, 1.7, 0.2, 3.9, yaw, { cls: 'detail', noTop: true });
+    bake(RP.Vehicles.model('city', hex), x, y, z, yaw, { closed: true });
     W.addBox({ x: x, z: z, y0: y, y1: y + 1.42, hx: 0.84, hz: 1.92, yaw: yaw, mat: 'car', cover: true, kind: 'car' });
   };
-  // an invented step-through scooter on its stand (low cover)
+  // an invented step-through scooter on its stand (low cover): rounded tail, saddle, flat floor, a leg shield
+  // rising to the bars and lamp, a mudguard over the front wheel
   K.scooter = function (x, z, yaw, hex, y) {
     y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
-    var c = Math.cos(yaw), s = Math.sin(yaw), cc = C(hex || '#c7d9d2'), dk = C('#ffffff');
-    function P(lz) { return { x: x + lz * s, z: z + lz * c }; }
-    var p = P(0.62); B.geo('dark', B.geos.cyl8, p.x - c * 0.05, y + 0.22, p.z + s * 0.05, yaw, 0.44, 0.1, 0.44, dk, { roll: Math.PI / 2, cls: 'detail' });
-    p = P(-0.62); B.geo('dark', B.geos.cyl8, p.x - c * 0.05, y + 0.22, p.z + s * 0.05, yaw, 0.44, 0.1, 0.44, dk, { roll: Math.PI / 2, cls: 'detail' });
-    p = P(-0.45); B.box('paint', p.x, y + 0.28, p.z, 0.4, 0.42, 0.9, yaw, { col: cc, cls: 'detail', ao: 0.2 });
-    B.box('dark', p.x, y + 0.7, p.z, 0.32, 0.1, 0.7, yaw, { cls: 'detail' });
-    p = P(0.05); B.box('paint', p.x, y + 0.2, p.z, 0.36, 0.08, 0.5, yaw, { col: cc, cls: 'detail', ao: 0 });
-    p = P(0.5); B.box('paint', p.x, y + 0.25, p.z, 0.42, 0.75, 0.12, yaw, { col: cc, cls: 'detail', ao: 0.1 });
-    B.box('metal', p.x, y + 1.0, p.z, 0.62, 0.05, 0.05, yaw, { col: C('#3a3836'), cls: 'detail', ao: 0 });
-    B.box('lamp', p.x + s * 0.07, y + 0.82, p.z + c * 0.07, 0.14, 0.12, 0.03, yaw, { cls: 'flat' });
+    var PF = RP.Vehicles.prof, g = new T.Group(), body = flatMat(hex || '#c7d9d2'), dark = flatMat('#1b1b1d'), chrome = flatMat('#c9ccd0', 0.9);
+    part(g, PF([[-0.86, 0.44], [-0.86, 0.6, -0.74, 0.7], [-0.16, 0.7], [-0.06, 0.6, -0.08, 0.34], [-0.2, 0.3], [-0.78, 0.32]], 0.4, 0.09, true), body);        // tail
+    part(g, PF([[-0.74, 0.7], [-0.72, 0.8, -0.6, 0.81], [-0.2, 0.8], [-0.12, 0.78, -0.12, 0.7]], 0.3, 0.05, true), flatMat('#3a2c22'));                         // saddle
+    part(g, new T.BoxGeometry(0.36, 0.06, 0.6), body, 0, 0.27, 0.16);                                                                                    // floor
+    part(g, PF([[0.38, 0.26], [0.47, 0.26], [0.64, 0.9], [0.6, 0.95, 0.54, 0.92], [0.4, 0.34]], 0.44, 0.045, true), body);                                      // leg shield
+    part(g, new T.CylinderGeometry(0.25, 0.25, 0.15, 7, 1, false, 0, Math.PI), body, 0, 0.24, 0.72, 0, 0, Math.PI / 2);                                  // front mudguard
+    part(g, new T.CylinderGeometry(0.028, 0.028, 0.34, 6), dark, 0, 1.0, 0.585, 0.25, 0, 0);                                                              // steering column
+    part(g, new T.CylinderGeometry(0.02, 0.02, 0.62, 6), chrome, 0, 1.13, 0.55, 0, 0, Math.PI / 2);                                                       // bars
+    [-0.31, 0.31].forEach(function (hx) { part(g, new T.CylinderGeometry(0.03, 0.03, 0.12, 6), dark, hx, 1.13, 0.55, 0, 0, Math.PI / 2); });              // grips
+    part(g, new T.SphereGeometry(0.085, 8, 5).scale(1, 1, 0.6), RP.Vehicles.mats().head, 0, 0.98, 0.66);                                                 // lamp
+    part(g, new T.BoxGeometry(0.05, 0.3, 0.05), chrome, 0.1, 0.16, -0.1, 0, 0, -0.5);                                                                     // stand
+    tyre(g, 0.21, 0.1, 0, 0.72); tyre(g, 0.21, 0.1, 0, -0.6);
+    bake(g, x, y, z, yaw, { minR: 0.04 });
     W.addBox({ x: x, z: z, y0: y, y1: y + 1.05, hx: 0.3, hz: 0.9, yaw: yaw, mat: 'metal', cover: true, kind: 'scooter' });
   };
   var boatG = {};
@@ -893,6 +1020,21 @@
     return (archCache[k] = g);
   };
   // the ring of voussoirs round an arch of span w and the given rise, t thick
+  // the curved underside of an arch of that span and rise, `depth` thick (centred on z = 0), facing down and in
+  K.archSoffit = function (w, rise, depth, pointed) {
+    var k = 's' + w.toFixed(2) + '|' + rise + '|' + depth + '|' + !!pointed; if (archCache[k]) return archCache[k];
+    var n = 12, a = archPts(w - 0.02, rise, pointed, n), pos = [], uv = [], idx = [], hd = depth / 2, run = 0;
+    for (var i = 0; i <= n; i++) {
+      if (i) run += Math.hypot(a[i][0] - a[i - 1][0], a[i][1] - a[i - 1][1]);
+      pos.push(a[i][0], a[i][1], hd, a[i][0], a[i][1], -hd); uv.push(run, 0, run, depth);
+    }
+    for (i = 0; i < n; i++) { var q = i * 2; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); }
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    // make sure it faces the opening (down at the crown)
+    var N = g.attributes.normal, mid = Math.floor(n / 2) * 2;
+    if (N.getY(mid) > 0) { for (i = 0; i < idx.length; i += 3) { var t = idx[i + 1]; idx[i + 1] = idx[i + 2]; idx[i + 2] = t; } g.setIndex(idx); g.computeVertexNormals(); }
+    return (archCache[k] = g);
+  };
   K.archRing = function (w, rise, t, pointed) {
     var k = 'r' + w.toFixed(2) + '|' + rise + '|' + t + '|' + !!pointed; if (archCache[k]) return archCache[k];
     var n = 12, a = archPts(w, rise, pointed, n), b = archPts(w + t * 2, rise + t, pointed, n), pos = [], uv = [], idx = [];
@@ -1033,4 +1175,9 @@
     });
     return { canvas: c, x0: Bd.x0, z0: Bd.z0, w: wm, h: hm };
   };
+  // builders that make their own shapes and draw nothing from the map's random stream (see K.quiet)
+  ['lamp', 'bench', 'cafeTable', 'umbrella', 'car', 'scooter', 'arcade'].forEach(function (n) {
+    var f = K[n];
+    K[n] = function () { var a = arguments, self = this; return K.quiet(function () { return f.apply(self, a); }); };
+  });
 })();

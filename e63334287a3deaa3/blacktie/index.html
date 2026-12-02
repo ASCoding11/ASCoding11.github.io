@@ -91,18 +91,23 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 .fade{opacity:var(--fade);transition:opacity .2s}
 #cross{position:absolute;left:50%;top:50%;width:0;height:0;--gap:8px;opacity:0;transition:opacity .12s}
 #cross.on{opacity:1}
-#cross i{position:absolute;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.8)}
-#cross i:nth-child(1){width:2px;height:8px;left:-1px;top:calc(-1*var(--gap) - 8px)} #cross i:nth-child(2){width:2px;height:8px;left:-1px;top:var(--gap)}
-#cross i:nth-child(3){width:8px;height:2px;top:-1px;left:calc(-1*var(--gap) - 8px)} #cross i:nth-child(4){width:8px;height:2px;top:-1px;left:var(--gap)}
+#cross i{position:absolute;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 4px rgba(0,0,0,.45)}
+#cross i:nth-child(1){width:2px;height:9px;left:-1px;top:calc(-1*var(--gap) - 9px)} #cross i:nth-child(2){width:2px;height:9px;left:-1px;top:var(--gap)}
+#cross i:nth-child(3){width:9px;height:2px;top:-1px;left:calc(-1*var(--gap) - 9px)} #cross i:nth-child(4){width:9px;height:2px;top:-1px;left:var(--gap)}
 #cross i:nth-child(5){width:3px;height:3px;left:-1.5px;top:-1.5px;border-radius:50%}
 #cross.dot i:nth-child(-n+4){display:none}
 #cross.enemy i{background:var(--danger)}
 #cross.blocked i{background:#9a9a9a;opacity:.7} #cross.blocked i:nth-child(5){display:none}
 #cross.blocked::before{content:'\00d7';position:absolute;left:-5px;top:-10px;font:700 17px/1 sans-serif;color:var(--danger);text-shadow:0 0 2px rgba(0,0,0,.9)}
 #cross.lock i:nth-child(5){width:7px;height:7px;left:-3.5px;top:-3.5px;background:transparent;border:2px solid var(--danger);box-shadow:none}
-#hitmark{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;opacity:0}
-#hitmark.on{opacity:1} #hitmark::before,#hitmark::after{content:'';position:absolute;left:10px;top:-2px;width:2px;height:26px;background:#fff;transform:rotate(45deg)} #hitmark::after{transform:rotate(-45deg)}
-#hitmark.kill::before,#hitmark.kill::after{background:var(--danger)}
+#hitmark{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;opacity:0;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.85))}
+#hitmark.on{animation:hm .24s ease-out forwards} #hitmark.kill.on{animation:hm .34s ease-out forwards}
+@keyframes hm{0%{opacity:1;transform:scale(1.75)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+/* four short strokes round an open middle (so the target stays visible), each with a dark edge */
+#hitmark::before,#hitmark::after{content:'';position:absolute;left:10px;top:-3px;width:2px;height:28px;transform:rotate(45deg);
+  background:linear-gradient(#fff 0 32%,transparent 32% 68%,#fff 68%)} #hitmark::after{transform:rotate(-45deg)}
+#hitmark.head::before,#hitmark.head::after{background:linear-gradient(var(--gold) 0 32%,transparent 32% 68%,var(--gold) 68%)}
+#hitmark.kill::before,#hitmark.kill::after{background:linear-gradient(var(--danger) 0 32%,transparent 32% 68%,var(--danger) 68%)}
 .scoped #scope{display:block}
 #scope{display:none;position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0 min(36vh,36vw),rgba(0,0,0,.96) calc(min(36vh,36vw) + 2px))}
 #scope::before,#scope::after{content:'';position:absolute;left:50%;top:50%;background:rgba(0,0,0,.85)}

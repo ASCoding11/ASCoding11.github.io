@@ -236,15 +236,15 @@
   // tint (1 = plain rock/scrub) and vegetation amount for the terrain textures and the far ring
   var _ln = new T.Vector3();
   function landColour(x, z, h, slope, out, outer) {
-    var r = 1, g = 1, b = 1, veg = 0.85;
+    var r = 1, g = 1, b = 1, veg = 0.85, built = 0;   // built: steep faces here are dry-stone walls (towns, terraces)
     if (outer) { out[0] = 0.98; out[1] = 1; out[2] = 1.02; out[3] = h < 1 ? 0 : 0.9; return; }
     var occ = K.occAt(x, z), te = x > 540 && x < 850 ? terr(x) : 0;
-    if (occ) { r = 0.98; g = 0.94; b = 0.88; veg = 0.12; }
-    else if (te > 0.3 && h > 9) { r = 0.9; g = 0.98; b = 0.8; veg = 0.95; }
+    if (occ) { r = 0.98; g = 0.94; b = 0.88; veg = 0.12; built = 1; }
+    else if (te > 0.3 && h > 9) { r = 0.9; g = 0.98; b = 0.8; veg = 0.95; built = 1; }
     else {
       // inside the towns the ground between houses is trodden earth and garden, not macchia
       var axA = Math.abs(x - valleyX(z)), axP = Math.abs(x - 1420);
-      if ((x < 200 && axA < 105) || (axP < 150 && z < 0)) { veg = axA < 60 || axP < 110 ? 0.36 : 0.55; r = 1.02; g = 0.98; b = 0.9; }
+      if ((x < 200 && axA < 105) || (axP < 150 && z < 0)) { veg = axA < 60 || axP < 110 ? 0.2 : 0.5; r = 1.06; g = 1.02; b = 0.96; built = 1; }
     }
     // beaches: grey-gold sand, darker where the sea wets it (the three town beaches are sand right up to their walls)
     var beach = (Math.abs(x) < 62 && z > 21) || (Math.abs(x - 880) < 17 && z > -45) || (Math.abs(x - 1420) < 78 && z > 3.2), top = beach ? 3.4 : 2.2;
@@ -254,7 +254,7 @@
     }
     if (h < 0.3) { var wet = M.smooth((0.3 - h) / 0.5); r *= 1 - 0.3 * wet; g *= 1 - 0.27 * wet; b *= 1 - 0.22 * wet; veg = 0; }
     if (h < -1) { var dp = M.smooth((-1 - h) / 6); r *= 1 - 0.45 * dp; g *= 1 - 0.3 * dp; b *= 1 - 0.2 * dp; }
-    out[0] = r; out[1] = g; out[2] = b; out[3] = veg;
+    out[0] = r; out[1] = g; out[2] = b; out[3] = veg; out[4] = h > 0.6 ? built : 0;
   }
 
   // ---- Piazza Duomo: the fountain, cafés, shops round the square, the Porta della Marina
@@ -360,7 +360,8 @@
     var n = 46, run = (sx1 - sx0) / n;
     for (i = 0; i < n; i++) {
       var yy = yP + (yT - yP) * (i + 1) / n, xx = sx0 + run * (i + 0.5);
-      B.box('stone', xx, yP - 0.5, (z0 + z1) / 2, run + 0.01, yy - yP + 0.5, z1 - z0, 0, { col: C(i % 2 ? '#e2dbcd' : '#d8d0c1'), ao: 0.05, uvs: 1.5, cls: 'shell' });
+      // pale worn treads over darker risers, so the flight reads as steps from across the square
+      B.box('stone', xx, yP - 0.5, (z0 + z1) / 2, run + 0.01, yy - yP + 0.5, z1 - z0, 0, { col: C('#b3aa9a'), topCol: C(i % 2 ? '#efe9dd' : '#e6dfd1'), topMat: 'paving', topUvs: 3, ao: 0.3, uvs: 1.5, cls: 'shell' });
     }
     // side walls of the stair (cover going up), capped
     [z0 - 0.4, z1 + 0.4].forEach(function (z) {
@@ -488,7 +489,7 @@
     K.bench(-10, 20.6, 2.6, Math.PI); K.bench(10, 20.6, 2.6, Math.PI); K.bin(-6, 20.8, 2.6); K.bin(14.5, 20.8, 2.6);
     // palms along the waterfront road; lamps
     for (i = 0; i < 6; i++) K.tree('palm', -32 + i * 11, 21.3, 2.6);
-    for (i = 0; i < 5; i++) K.lamp(-30 + i * 14, 9.2, 2.6);
+    [-30, -17, -5.9, 6.9, 22].forEach(function (lx) { K.lamp(lx, 9.2, 2.6); });   // two of them flank the gate's steps
     // waterfront buildings (hotels, cafés) east and west of the square, an arcade along the nearest ones
     var hues = ['#f0e4c8', '#e9b899', '#efd9a0', '#f2eee6'];
     for (i = 0; i < 3; i++) {
@@ -560,8 +561,10 @@
     for (i = 0; i < 6; i++) { B.geo('glass', B.geos.cyl6, -152 + (M.hash2(i, 1) - 0.5) * 0.5, y + 1.23, 37.6 + i * 0.9, 0, 0.09, 0.3, 0.09, C('#9fd0b0'), { cls: 'detail' }); }
     for (i = 0; i < 6; i++) {
       var tx = -182 + (i % 3) * 9, tz = 46 + Math.floor(i / 3) * 8;
-      B.geo('fabric', B.geos.cyl, tx, y, tz, 0, 1.8, 0.78, 1.8, C('#f7f3ea'), { cls: 'shell' });
-      B.box('lamp', tx, y + 0.8, tz, 0.08, 0.14, 0.08, 0, { cls: 'flat' });
+      // a round table under a linen cloth that falls to the floor, a candle glass in the middle
+      B.geo('paint', K.clothGeo || (K.clothGeo = K.quiet(function () { return new T.CylinderGeometry(0.86, 0.98, 0.78, 18, 1).translate(0, 0.39, 0); })), tx, y, tz, 0, 1, 1, 1, C('#cfc6b4'), { cls: 'shell', aoY: y, ao: 0.3 });
+      B.geo('glass', B.geos.cyl8, tx, y + 0.78, tz, 0, 0.12, 0.13, 0.12, C('#ffffff'), { cls: 'detail' });
+      B.box('lamp', tx, y + 0.8, tz, 0.06, 0.1, 0.06, 0, { cls: 'flat' });
       W.addBox({ x: tx, z: tz, y0: y, y1: y + 0.78, hx: 0.85, hz: 0.85, mat: 'cloth', cover: true, kind: 'table' });
     }
     // pergola with vines over the east part of the terrace
@@ -576,7 +579,13 @@
     for (i = 0; i < 4; i++) for (k = 0; k < 14; k++) {
       var sx2 = -186 + k * 2.8, sz2 = 40 + i * 6.5, sag = Math.sin(k / 13 * Math.PI) * 0.6;
       B.box('lamp', sx2, y + 3.6 - sag, sz2, 0.1, 0.1, 0.1, 0, { cls: 'flat' });
+      if (k < 13) {   // the wire the bulbs hang from
+        var sagB = Math.sin((k + 1) / 13 * Math.PI) * 0.6, wy0 = y + 3.66 - sag, wy1 = y + 3.66 - sagB;
+        B.quad(B.bucket('fabric', sx2, sz2, 'flat'), V3(sx2, wy0, sz2), V3(sx2 + 2.8, wy1, sz2), V3(sx2 + 2.8, wy1 + 0.025, sz2), V3(sx2, wy0 + 0.025, sz2), [0, 0, 1, 0, 1, 1, 0, 1], C('#1d1b1a'));
+      }
     }
+    // posts at the ends of each string
+    for (i = 0; i < 4; i++) [-186, -149.6].forEach(function (ex) { B.box('metal', ex, y, 40 + i * 6.5, 0.07, 3.7, 0.07, 0, { col: C('#2a2725'), ao: 0, cls: 'detail' }); });
     [-186, -150].forEach(function (x) { K.lamp(x, 38.5, y); K.lamp(x, 62, y); });
     // the reflecting pool east of the house: a pale tiled basin 0.6 m deep inside a stone rim, under a glassy surface
     B.box('tiles', -146, y - 0.75, 26, 10.6, 0.12, 12.6, 0, { col: C('#d7eef0'), ao: 0, cls: 'flat', uvs: 0.6 });

@@ -14,7 +14,8 @@
     H.el = { hud: $('hud'), cross: $('cross'), hit: $('hitmark'), hp: $('hpFill'), ar: $('arFill'), alert: $('alert'), wname: $('wName'), ammo: $('wAmmo'), thr: $('wThrow'),
       obj: $('objective'), prompt: $('prompt'), sub: $('subs'), toast: $('toast'), dmg: $('dmgDir'), wheel: $('wheel'), mm: $('minimap'), stam: $('stamina'), stealth: $('stealthTag'), aware: $('aware') };
     H.mmCtx = H.el.mm.getContext('2d');
-    RP.on('hitmark', function (k) { H.el.hit.className = 'on ' + k; clearTimeout(H._hm); H._hm = setTimeout(function () { H.el.hit.className = ''; }, k === 'kill' ? 260 : 140); RP.Audio.ui(k === 'kill' ? 'kill' : 'hit'); H.lastAction = RP.G.time; });
+    // the hit marker pops (scales in, then fades): white for a hit, gold for a head shot, red for the last one
+    RP.on('hitmark', function (k) { var hm = H.el.hit; hm.className = ''; void hm.offsetWidth; hm.className = 'on ' + k; clearTimeout(H._hm); H._hm = setTimeout(function () { hm.className = ''; }, k === 'kill' ? 340 : 240); RP.Audio.ui(k === 'kill' ? 'kill' : 'hit'); H.lastAction = RP.G.time; });
     RP.on('sub', function (text, dur) { H.subs.push({ text: text, t: dur || 2.5 }); if (H.subs.length > 3) H.subs.shift(); renderSubs(); });
     RP.on('toast', function (text) { H.el.toast.textContent = text; H.el.toast.classList.add('on'); H.toastT = 2.2; });
     RP.on('hurt', function (p, info) {
@@ -124,7 +125,8 @@
     // crosshair: shown when aiming or firing; gap from the current spread
     var showX = (p.aiming || p.hipT > 0.6 || (p.cover && p.cover.blind)) && !d.melee && !RP.Cam.scoped && p.alive;
     var spread = d.spread ? M.lerp(d.spread[0], d.spread[1], p.aimW) + p.bloom + Math.min(1.5, p.speed * 0.35) * (1 - p.aimW * 0.6) : 1;
-    var gap = Math.max(3, spread / RP.Cam.fov * window.innerHeight * 0.9);
+    // the gap is the real cone of fire: where a shot at the edge of the spread would land on screen
+    var gap = Math.max(3, Math.tan(spread * Math.PI / 180) / Math.tan(RP.R.camera.fov * Math.PI / 360) * window.innerHeight * 0.5 + 3);
     e.cross.style.setProperty('--gap', gap.toFixed(1) + 'px');
     e.cross.className = (showX ? 'on' : '') + (d.melee || !showX ? ' dot' : '') + (H.overEnemy ? ' enemy' : '') + (RP.Cam.lock ? ' lock' : '') + (H.blocked && showX ? ' blocked' : '');
     document.body.classList.toggle('scoped', !!RP.Cam.scoped);

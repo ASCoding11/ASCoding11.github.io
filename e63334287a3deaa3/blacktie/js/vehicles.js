@@ -40,11 +40,11 @@
   }
   function paint(hex) { return new T.MeshPhysicalMaterial({ color: RP.col(hex), roughness: 0.55, metalness: 0.1, clearcoat: 0.5, clearcoatRoughness: 0.2, envMapIntensity: 0.6 }); }
   // side profile [z, y] extruded across the width (rounded edges), centred on x = 0
-  function prof(pts, width, bevel) {
+  function prof(pts, width, bevel, lo) {   // lo: fewer segments (for small static props)
     var sh = new T.Shape(); sh.moveTo(pts[0][0], pts[0][1]);
     for (var i = 1; i < pts.length; i++) { var p = pts[i]; if (p.length === 4) sh.quadraticCurveTo(p[0], p[1], p[2], p[3]); else sh.lineTo(p[0], p[1]); }
     var b = bevel == null ? 0.06 : bevel;
-    var g = new T.ExtrudeGeometry(sh, { depth: Math.max(0.01, width - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 10 });
+    var g = new T.ExtrudeGeometry(sh, { depth: Math.max(0.01, width - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: lo ? 1 : 3, curveSegments: lo ? 3 : 10 });
     g.rotateY(-Math.PI / 2); g.translate((width - 2 * b) / 2, 0, 0); return g;
   }
   function mesh(geo, mat, x, y, z) { var m = new T.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); m.castShadow = true; return m; }
@@ -315,6 +315,9 @@
   V.mergeChildren = mergeChildren;
 
   // ------------------------------------------------------------------ spawn
+  // the model alone (a THREE.Group, nose toward +z), for the map kit's parked cars; prof and mats for its other props
+  V.model = function (type, hex) { var ty = V.TYPES[type]; return ty.water ? buildBoat(ty, hex || ty.cols[0]) : buildCar(ty, hex || ty.cols[0]); };
+  V.prof = prof; V.mats = mats;
   V.spawn = function (type, x, z, yaw, hex) {
     var ty = V.TYPES[type]; if (!ty) return null;
     hex = hex || ty.cols[Math.floor(Math.random() * ty.cols.length)];

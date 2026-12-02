@@ -167,18 +167,22 @@
   };
 
   // geometry from a THREE.BufferGeometry, transformed, into a bucket (columns, domes, boat hulls...). opts: uvs, uScale,
-  // vScale, uOff, vOff, pitch, roll, cls, aoY + ao, inside (draw the inner faces: the underside of a vault)
+  // vScale, uOff, vOff, pitch, roll, cls, aoY + ao, inside (draw the inner faces: the underside of a vault), matrix (a
+  // THREE.Matrix4 used in place of x, y, z, yaw and the scales)
   var _m4 = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _v = new T.Vector3(), _s = new T.Vector3(), _nm = new T.Matrix3(), _gv = new T.Vector3(), _gn = new T.Vector3();
   B.geo = function (mat, g, x, y, z, yaw, sx, sy, sz, col, opts) {
     opts = opts || {};
-    _e.set(opts.pitch || 0, yaw || 0, opts.roll || 0, 'YXZ'); _q.setFromEuler(_e);
-    _m4.compose(_v.set(x, y, z), _q, _s.set(sx, sy == null ? sx : sy, sz == null ? sx : sz));
+    if (opts.matrix) _m4.copy(opts.matrix);   // a ready-made world matrix (a baked model's part); x, z still pick the chunk
+    else {
+      _e.set(opts.pitch || 0, yaw || 0, opts.roll || 0, 'YXZ'); _q.setFromEuler(_e);
+      _m4.compose(_v.set(x, y, z), _q, _s.set(sx, sy == null ? sx : sy, sz == null ? sx : sz));
+    }
     _nm.getNormalMatrix(_m4);
     var h = bucket(mat, x, z, opts.cls || opts.flags), bk = h.b, t = h.tint;
     var P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, C = g.attributes.color, I = g.index;
     col = col || WHITE;
     var tr = col.r * (t ? t.r : 1), tg = col.g * (t ? t.g : 1), tb = col.b * (t ? t.b : 1);
-    var uvs = opts.uvs || 1, v = _gv, n = _gn, nI = I ? I.count : P.count, flip = (sx * (sy == null ? sx : sy) * (sz == null ? sx : sz)) < 0;
+    var uvs = opts.uvs || 1, v = _gv, n = _gn, nI = I ? I.count : P.count, flip = opts.matrix ? _m4.determinant() < 0 : (sx * (sy == null ? sx : sy) * (sz == null ? sx : sz)) < 0;
     bk.need(P.count * (h.dbl ? 2 : 1), nI * (h.dbl ? 2 : 1));
     var base = bk.n, uS = (opts.uScale || 1) / uvs, vS = (opts.vScale || 1) / uvs, uO = opts.uOff || 0, vO = opts.vOff || 0;
     for (var pass = 0; pass < (h.dbl ? 2 : 1); pass++) {
@@ -535,6 +539,12 @@
     G.cone5 = new T.ConeGeometry(0.5, 1, 5, 1); G.cone5.translate(0, 0.5, 0);
     G.sphere = new T.SphereGeometry(0.5, 12, 8);
     G.blob = new T.SphereGeometry(0.5, 6, 4);
+    // (made without touching the map's random stream: see RP.Kit.quiet)
+    RP.Kit.quiet(function () {
+      G.blob8 = new T.SphereGeometry(0.5, 8, 5);
+      G.blob6 = new T.SphereGeometry(0.5, 6, 3);
+      G.cyl5 = new T.CylinderGeometry(0.5, 0.5, 1, 5, 1); G.cyl5.translate(0, 0.5, 0);
+    });
     G.hemi = new T.SphereGeometry(0.5, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
     G.hemi8 = new T.SphereGeometry(0.5, 8, 3, 0, Math.PI * 2, 0, Math.PI / 2);
     // barrel vault (half cylinder along local z, arching up from y = 0), 1 x 0.5 x 1, open at both ends (close them
