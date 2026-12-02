@@ -176,7 +176,7 @@
       grade: { sat: 1.14, warm: 0.04, cool: 0.04, lift: 0.008, contrast: 1.08 } },
     golden: { sun: [-0.62, 0.2, 0.56], sunCol: '#ffc98e', sunI: 2.5, zenith: '#4a78bf', horizon: '#f3d2ad', ground: '#6b6058',
       hemiSky: '#d6dbe8', hemiGround: '#c29a72', hemiI: 0.95, fog: '#e9cfb2', fogD: 0.0006, fogH: 180, haze: 1.5, exposure: 1.02,
-      cloud: { cov: 0.5, soft: 0.26, scale: 0.7, k: 0.92, lit: [1.5, 1.12, 0.74], dark: [0.42, 0.4, 0.5] },
+      cloud: { cov: 0.55, soft: 0.24, scale: 0.75, k: 0.9, lit: [1.5, 1.14, 0.78], dark: [0.5, 0.46, 0.55] },
       grade: { sat: 1.12, warm: 0.08, cool: 0.05, lift: 0.015, contrast: 1.06 } },
     // dusk: the sun is just above the sea in the west, most of the town is in the hills' shadow, so the sky does the
     // lighting: a strong lavender-to-peach fill from above, warm bounce from below, lamps and windows carry the rest

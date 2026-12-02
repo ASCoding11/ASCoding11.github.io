@@ -53,6 +53,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 /* ---------- screens */
 .screen{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));
   background:linear-gradient(90deg,rgba(10,15,28,.82),rgba(10,15,28,.35) 60%,rgba(10,15,28,.1))}
+/* the title lets the town show: dark only behind the words on the left */
+#title{background:linear-gradient(90deg,rgba(10,15,28,.74),rgba(10,15,28,.3) 34%,rgba(10,15,28,0) 62%)}
 .card{background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:26px 28px;max-width:560px;width:100%;max-height:100%;overflow:auto}
 .title{position:absolute;left:max(28px,env(safe-area-inset-left));bottom:12%;max-width:560px}
 .title h1{font:700 clamp(46px,8vw,88px)/.92 var(--f-title);margin:0;letter-spacing:.01em;text-shadow:0 2px 30px rgba(0,0,0,.5)}
@@ -304,7 +306,10 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
     <kbd>Tab (hold)</kbd><span>Weapon wheel: point at a category, scroll to cycle, release to equip. Slows time.</span>
     <kbd>X</kbd><span>Previous weapon</span>
     <kbd>G</kbd><span>Throw the chosen throwable (sticky charge: G again to set it off)</span>
-    <kbd>E</kbd><span>Use / pick up</span>
+    <kbd>E</kbd><span>Use / pick up · swap the gun on the ground for the one in that slot</span>
+    <kbd>F</kbd><span>Get in or out of a car or boat (E works too). Driving: W/S go and brake, A/D steer, Space handbrake; pistols and SMGs fire from the wheel</span>
+    <kbd>T</kbd><span>Melee (a strike with the gun, a punch, or the melee weapon in hand)</span>
+    <kbd>B</kbd><span>Drop the weapon in hand</span>
     <kbd>V</kbd><span>First-person camera on/off</span>
     <kbd>Esc</kbd><span>Pause</span>
     <kbd>Gamepad</kbd><span>Sticks move and look · LT aim · RT fire · A jump · B melee · X reload · Y use · RB cover · LB wheel · L3 stealth · R3 camera</span>

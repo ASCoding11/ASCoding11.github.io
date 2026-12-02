@@ -844,10 +844,19 @@
     B.geo('awning', UG.val, x, y + 1.95, z, rot, r, 0.16, r, Cv('#ffffff', 0.9), uo);
     B.geo('metal', UG.knob, x, y + 2.56, z, 0, 1, 1, 1, C('#e3e1dc'), { cls: 'detail' });
   };
+  // a sun lounger: a low frame on four legs, a mattress, and a head end propped up
+  var LNG = null;
   K.lounger = function (x, z, y, yaw, hex) {
     y = y == null ? W.terrainH(x, z) : y;
-    B.box('fabric', x, y + 0.26, z, 0.66, 0.07, 1.85, yaw, { col: C(hex || '#f4f0e8'), ao: 0, cls: 'detail' });
-    B.box('paint', x, y, z, 0.6, 0.26, 1.6, yaw, { col: C('#d9d4c8'), ao: 0.3, cls: 'detail', noTop: true });
+    yaw = yaw || 0;
+    var c = Math.cos(yaw), s = Math.sin(yaw), fr = C('#d9d4c8'), mt = C(hex || '#f4f0e8');
+    LNG = LNG || K.quiet(function () { return new T.BoxGeometry(1, 1, 1); });
+    function P(lx, lz) { return { x: x + lx * c + lz * s, z: z - lx * s + lz * c }; }
+    var q = P(0, 0.28); B.box('paint', q.x, y + 0.22, q.z, 0.62, 0.05, 1.3, yaw, { col: fr, ao: 0, cls: 'detail', bottom: true });   // frame under the legs and seat (the foot end is toward +z, the sea)
+    B.box('fabric', q.x, y + 0.27, q.z, 0.58, 0.06, 1.26, yaw, { col: mt, ao: 0, cls: 'detail' });
+    q = P(0, -0.62); B.geo('paint', LNG, q.x, y + 0.4, q.z, yaw, 0.62, 0.05, 0.62, fr, { cls: 'detail', pitch: 0.55 });                  // the raised back
+    B.geo('fabric', LNG, q.x + s * 0.02, y + 0.44, q.z + c * 0.02, yaw, 0.58, 0.06, 0.6, mt, { cls: 'detail', pitch: 0.55 });
+    [[-0.27, 0.85], [0.27, 0.85], [-0.27, -0.25], [0.27, -0.25]].forEach(function (l) { q = P(l[0], l[1]); B.box('paint', q.x, y, q.z, 0.04, 0.22, 0.04, yaw, { col: fr, ao: 0.2, cls: 'detail', noTop: true }); });
   };
   // ---- parked vehicles (static cover; the ones you drive are in vehicles.js)
   // a model made of ordinary meshes (a THREE.Group, nose toward +z) baked into the chunk's static geometry: each
