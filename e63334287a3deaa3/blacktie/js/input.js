@@ -103,6 +103,11 @@
   I.setTouchToggle = function (act, v) { touch.btn[act] = v; var b = document.querySelector('#touch [data-act="' + act + '"]'); if (b) b.classList.toggle('on', !!v); };
 
   // ------------------------------------------------------------------ per frame
+  var _sx = 0, _sy = 0;
+  function stick(x, y) {   // -> its length after the dead zone (0..1), with the direction in _sx, _sy scaled to it
+    var m = Math.hypot(x, y); if (m < 0.15) { _sx = _sy = 0; return 0; }
+    var k = Math.min(1, (m - 0.15) / 0.85); _sx = x / m * k; _sy = y / m * k; return k;
+  }
   var PADB = { 0: 'jump', 1: 'melee', 2: 'reload', 3: 'interact', 4: 'wheel', 5: 'cover', 6: 'aim', 7: 'fire', 8: 'pause', 9: 'pause', 10: 'stealth', 11: 'camera', 13: 'throw', 12: 'prev', 14: 'drop' };
   I.update = function (dt) {
     prev = now;
@@ -127,11 +132,12 @@
     var pads = navigator.getGamepads ? navigator.getGamepads() : [], gp = null;
     for (var i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) { gp = pads[i]; break; }
     if (gp) {
-      var dz = function (v) { return Math.abs(v) < 0.15 ? 0 : (v - Math.sign(v) * 0.15) / 0.85; };
-      var gx = dz(gp.axes[0] || 0), gy = -dz(gp.axes[1] || 0);
+      // a round dead zone on each stick as a whole (one per axis leaves a cross-shaped dead area, so diagonals snap
+      // to the axes), rescaled past its edge and capped at 1; the look stick's speed rises with the square of its push
+      var gx = stick(gp.axes[0] || 0, gp.axes[1] || 0), gy = -_sy; gx = _sx;
       if (gx || gy) { mx = gx; my = gy; I.lastDevice = 'pad'; }
-      var rx = dz(gp.axes[2] || 0), ry = dz(gp.axes[3] || 0);
-      if (rx || ry) { lx += rx * Math.abs(rx) * 3.2 * dt * RP.settings.sens; ly += ry * Math.abs(ry) * 2.4 * dt * RP.settings.sens * (RP.settings.invertY ? -1 : 1); I.lastDevice = 'pad'; }
+      var rm = stick(gp.axes[2] || 0, gp.axes[3] || 0), rx = _sx, ry = _sy;
+      if (rm) { lx += rx * rm * 3.2 * dt * RP.settings.sens; ly += ry * rm * 2.4 * dt * RP.settings.sens * (RP.settings.invertY ? -1 : 1); I.lastDevice = 'pad'; }
       for (var b in PADB) { var btn = gp.buttons[b]; if (btn && (btn.pressed || btn.value > 0.4)) { now[PADB[b]] = true; I.lastDevice = 'pad'; } }
       if (gp.buttons[10] && gp.buttons[10].pressed) now.sprint = true;
     }
