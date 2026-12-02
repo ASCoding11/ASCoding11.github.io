@@ -94,7 +94,6 @@
 
   C.update = function (dt, p) {
     var I = RP.In, d = RP.Player.def(p);
-    if (I.pressed('camera')) { C.fp = !C.fp; RP.settings.firstPerson = C.fp; }
     // look
     var fr = C.friction || 1; C.friction = 1;
     var aimSlow = p.aiming ? (C.scoped ? 0.35 : 0.65) : 1;

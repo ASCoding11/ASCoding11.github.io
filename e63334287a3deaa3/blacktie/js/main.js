@@ -205,8 +205,11 @@
     RP.In._edges();
     var p = G.player;
     if (G.running && p) {
-      if (RP.In.pressed('pause')) pause(!G.paused);
+      if (RP.In.take('pause')) pause(!G.paused);
       if (!G.paused) {
+        // V: first person on and off (taken here, once per press: by the time the camera updates, the presses of
+        // this frame have been handed to the simulation and cleared)
+        if (RP.In.take('camera')) { RP.Cam.fp = !RP.Cam.fp; RP.settings.firstPerson = RP.Cam.fp; }
         RP.HUD.stepWheel(p);
         var sdt = dt * G.scale;
         if (G.hitstop > 0) { G.hitstop -= dt; sdt *= 0.05; }

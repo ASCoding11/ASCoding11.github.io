@@ -135,6 +135,12 @@
     var bm = new T.MeshBasicMaterial({ color: new T.Color(8, 4, 1.2), transparent: true, blending: T.AdditiveBlending, depthWrite: false });
     for (i = 0; i < 4; i++) { var b = new T.Mesh(new T.SphereGeometry(1, 16, 10), bm.clone()); b.visible = false; R.scene.add(b); F.balls.push({ m: b, t: 9 }); }
     F.smokes = [];
+    // contact shadows: a soft dark patch under everyone's feet and under every car. Without sun shadows (Low) it is
+    // what stops people floating; with them it is the darkening where a body meets the ground, and it still shows
+    // when someone stands in a building's shade
+    var bg = new T.PlaneGeometry(1, 1); bg.rotateX(-Math.PI / 2);
+    F.blobMat = new T.MeshBasicMaterial({ map: RP.tex.blob, color: 0x000000, transparent: true, opacity: R.q.shadow ? 0.3 : 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+    F.blobs = new T.InstancedMesh(bg, F.blobMat, 72); F.blobs.count = 0; F.blobs.frustumCulled = false; F.blobs.renderOrder = 1; R.scene.add(F.blobs);
   };
 
   // ------------------------------------------------------------------ building blocks
@@ -206,6 +212,7 @@
   // forward, grey smoke that drifts off, and a 50 ms light on whatever is near
   F.muzzle = function (pos, dir, big) {
     var s = (big ? 0.6 : 0.36) * rnd(0.85, 1.2), q = R.q.particles;
+    if (pos.distanceToSquared(R.camera.position) < 1.44) s *= 0.42;   // seen from behind the sights (first person), a flash that size would fill the view
     emit(F.add, { x: pos.x + dir.x * 0.06, y: pos.y + dir.y * 0.06, z: pos.z + dir.z * 0.06, vx: dir.x * 2, vy: dir.y * 2, vz: dir.z * 2, max: 0.045, size0: s, size1: s * 1.3, r: 7.5, g: 4.6, b: 1.8, a0: 1, a1: 0.2, tile: 1 });
     emit(F.add, { x: pos.x + dir.x * 0.2, y: pos.y + dir.y * 0.2, z: pos.z + dir.z * 0.2, vx: dir.x * 5, vy: dir.y * 5, vz: dir.z * 5, max: 0.04, size0: s * 0.42, size1: s * 0.3, r: 7, g: 3.6, b: 1.1, a0: 0.95, a1: 0, stretch: 3.2, align: true });
     for (var i = 0; i < (big ? 4 : 2) * q; i++) emit(F.add, { x: pos.x, y: pos.y, z: pos.z, vx: dir.x * rnd(8, 16) + rnd(-2.5, 2.5), vy: dir.y * rnd(8, 16) + rnd(-2, 2.5), vz: dir.z * rnd(8, 16) + rnd(-2.5, 2.5), max: rnd(0.06, 0.16), size0: 0.022, size1: 0.006, r: 7, g: 4, b: 1.3, a0: 1, a1: 0.2, drag: 3, stretch: 5, align: true });
@@ -243,7 +250,7 @@
   F.inSmoke = function (p) { for (var i = 0; i < F.smokes.length; i++) { var s = F.smokes[i], k = Math.min(1, s.t / 1.5) * (s.t > s.dur - 3 ? (s.dur - s.t) / 3 : 1); if (k > 0.3 && p.distanceTo(s.p) < s.r * k) return true; } return false; };
 
   // ------------------------------------------------------------------ per frame
-  var _e = new T.Matrix4(), _q = new T.Quaternion();
+  var _e = new T.Matrix4(), _q = new T.Quaternion(), _bq = new T.Quaternion(), _bp = new T.Vector3(), _bsv = new T.Vector3(), _up = new T.Vector3(0, 1, 0);
   F.update = function (dt) {
     stepPool(F.add, dt); stepPool(F.alpha, dt);
     for (var i = 0; i < F.tracers.length; i++) {
@@ -280,6 +287,26 @@
         var a = Math.random() * 6.28, rr = Math.random() * c.r * Math.min(1, c.t / 2) * 0.8;
         emit(F.alpha, { x: c.p.x + Math.cos(a) * rr, y: c.p.y + rnd(0.2, 1.5), z: c.p.z + Math.sin(a) * rr, vx: rnd(-0.3, 0.3), vy: rnd(0.1, 0.4), vz: rnd(-0.3, 0.3), max: rnd(3, 5), size0: 1.5, size1: rnd(3.5, 5), r: 0.82, g: 0.83, b: 0.84, a0: 0.55, a1: 0, fadeIn: 0.6, drag: 0.6 });
       }
+    }
+    // contact shadows under people (near the camera) and vehicles
+    if (F.blobs) {
+      var nb = 0, cp = R.camera.position, E = RP.G.ents || [], VL = (RP.Vehicles && RP.Vehicles.list) || [], lim = R.q.shadow ? 45 : 70;
+      for (i = 0; i < E.length && nb < 60; i++) {
+        var en = E[i]; if (!en.actor || !en.actor.root.visible || en.ghost || en.vehicle) continue;
+        var ex = en.pos.x - cp.x, ez = en.pos.z - cp.z; if (ex * ex + ez * ez > lim * lim) continue;
+        var by = en.pos.y, bsz = 0.95;
+        if (en.state === 'air' || en.state === 'vault' || en.state === 'climb') { by = RP.W.ground(en.pos.x, en.pos.z, en.pos.y + 0.3).y; bsz = Math.max(0.5, 0.95 - (en.pos.y - by) * 0.25); }
+        else if (en.state === 'swim') continue;
+        _bq.set(0, 0, 0, 1); _bp.set(en.pos.x, by + 0.03, en.pos.z); _bsv.set(bsz, 1, bsz);
+        _e.compose(_bp, _bq, _bsv); F.blobs.setMatrixAt(nb++, _e);
+      }
+      if (!R.q.shadow) for (i = 0; i < VL.length && nb < 72; i++) {
+        var vh = VL[i]; if (!vh.g || !vh.g.visible || (vh.ty && vh.ty.water)) continue;
+        var vx = vh.pos.x - cp.x, vz = vh.pos.z - cp.z; if (vx * vx + vz * vz > 8100) continue;
+        _bq.setFromAxisAngle(_up, vh.yaw || 0); _bp.set(vh.pos.x, vh.pos.y + 0.04, vh.pos.z); _bsv.set((vh.ty ? vh.ty.wid : 1.7) * 1.5, 1, (vh.ty ? vh.ty.len : 4) * 1.35);
+        _e.compose(_bp, _bq, _bsv); F.blobs.setMatrixAt(nb++, _e);
+      }
+      F.blobs.count = nb; F.blobs.instanceMatrix.needsUpdate = true;
     }
     // lamp lights at dusk: the nearest lamps to the camera
     if (F.lampLights.length && RP.map && RP.map.lamps && RP.G.night) {

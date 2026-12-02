@@ -309,12 +309,34 @@
     }
     P.comp = fsMat([
       'uniform sampler2D tScene; uniform sampler2D tBloom; uniform sampler2D tAO; uniform float uAO; uniform vec2 uTexel;',
-      'uniform vec2 uPx; uniform float uSharp; uniform float uGrain; uniform float uExposure; uniform float uSat; uniform float uWarm; uniform float uCool; uniform float uLift; uniform float uContrast; uniform float uBloom; uniform float uTime; uniform float uVig; uniform vec3 uFlash;',
+      'uniform vec2 uPx; uniform float uAA; uniform float uSharp; uniform float uGrain; uniform float uExposure; uniform float uSat; uniform float uWarm; uniform float uCool; uniform float uLift; uniform float uContrast; uniform float uBloom; uniform float uTime; uniform float uVig; uniform vec3 uFlash;',
       'varying vec2 vUv;',
       'vec3 aces(vec3 x){ x *= 0.6; return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }',
       'vec3 toSRGB(vec3 c){ return mix(c*12.92, 1.055*pow(c, vec3(1.0/2.4)) - 0.055, step(0.0031308, c)); }',
+      // edge smoothing (FXAA): the scene is drawn into a target, where the canvas's own antialiasing does not reach, so
+      // on Medium every roof line, railing and lamp post was stair-stepped; on High it also smooths what multisampling
+      // cannot (cut-out leaves and railings, glints). HDR samples are blended through a reversible curve so one very
+      // bright texel does not swamp its neighbours.
+      'vec3 aaT(vec3 c){ return c / (1.0 + max(c.r, max(c.g, c.b))); }',
+      'vec3 aaI(vec3 c){ return c / max(1.0 - max(c.r, max(c.g, c.b)), 1e-4); }',
+      'float aaL(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }',
+      'vec3 sceneAA(vec2 uv){',
+      '  vec3 raw = texture2D(tScene, uv).rgb; if (uAA < 0.5) return raw;',
+      '  vec3 m = aaT(raw), nw = aaT(texture2D(tScene, uv + vec2(-1., -1.) * uPx).rgb), ne = aaT(texture2D(tScene, uv + vec2(1., -1.) * uPx).rgb);',
+      '  vec3 sw = aaT(texture2D(tScene, uv + vec2(-1., 1.) * uPx).rgb), se = aaT(texture2D(tScene, uv + vec2(1., 1.) * uPx).rgb);',
+      '  float lM = aaL(m), lNW = aaL(nw), lNE = aaL(ne), lSW = aaL(sw), lSE = aaL(se);',
+      '  float lMin = min(lM, min(min(lNW, lNE), min(lSW, lSE))), lMax = max(lM, max(max(lNW, lNE), max(lSW, lSE)));',
+      '  if (lMax - lMin < max(0.02, lMax * 0.11)) return raw;',
+      '  vec2 dir = vec2(-((lNW + lNE) - (lSW + lSE)), (lNW + lSW) - (lNE + lSE));',
+      '  float red = max((lNW + lNE + lSW + lSE) * 0.03125, 0.0078);',
+      '  dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + red), -8.0, 8.0) * uPx;',
+      '  vec3 a = 0.5 * (aaT(texture2D(tScene, uv + dir * (1.0 / 3.0 - 0.5)).rgb) + aaT(texture2D(tScene, uv + dir * (2.0 / 3.0 - 0.5)).rgb));',
+      '  vec3 b = a * 0.5 + 0.25 * (aaT(texture2D(tScene, uv - dir * 0.5).rgb) + aaT(texture2D(tScene, uv + dir * 0.5).rgb));',
+      '  float lB = aaL(b);',
+      '  return aaI((lB < lMin || lB > lMax) ? a : b);',
+      '}',
       'void main(){',
-      '  vec3 c = texture2D(tScene, vUv).rgb;',
+      '  vec3 c = sceneAA(vUv);',
       // unsharp mask on flat-ish areas only (edges already have contrast), before anything else touches the colour
       '  { vec3 bl = (texture2D(tScene, vUv + vec2(uPx.x, 0.)).rgb + texture2D(tScene, vUv - vec2(uPx.x, 0.)).rgb + texture2D(tScene, vUv + vec2(0., uPx.y)).rgb + texture2D(tScene, vUv - vec2(0., uPx.y)).rgb) * 0.25;',
       '    vec3 dd = c - bl; float ct = length(dd); c += dd * uSharp * (1.0 - smoothstep(0.05, 0.3, ct)); c = max(c, 0.0); }',
@@ -336,7 +358,7 @@
     ].join('\n'), {
       tScene: { value: null }, tBloom: { value: null }, tAO: { value: null }, uAO: { value: 0 }, uTexel: { value: new T.Vector2() },
       uExposure: { value: 1 }, uSat: { value: 1 }, uWarm: { value: 0 }, uCool: { value: 0 }, uLift: { value: 0 }, uContrast: { value: 1 },
-      uBloom: { value: 0.3 }, uPx: { value: new T.Vector2(1 / 1280, 1 / 720) }, uSharp: { value: 0.28 }, uGrain: { value: 0.022 }, uTime: { value: 0 }, uVig: { value: 0.35 }, uFlash: { value: new T.Vector3() }
+      uBloom: { value: 0.3 }, uPx: { value: new T.Vector2(1 / 1280, 1 / 720) }, uAA: { value: 1 }, uSharp: { value: 0.28 }, uGrain: { value: 0.022 }, uTime: { value: 0 }, uVig: { value: 0.35 }, uFlash: { value: new T.Vector3() }
     });
     P.size = function () {
       var r = R.renderer, v = r.getDrawingBufferSize(new T.Vector2()), w = Math.max(4, v.x), h = Math.max(4, v.y);
@@ -354,12 +376,16 @@
   }
 
   R.flash = new T.Vector3();   // additive screen flash (explosions), decays in draw
+  var _bs = new T.Vector2();
   R.draw = function (dt) {
     var r = R.renderer, P = R.post;
     r.info.reset();
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     if (R.cloudU) R.cloudU.uCloudT.value += dt;
+    // ../autores.js lowers the canvas's resolution when frames drop: the post stack's targets have to follow it, or
+    // the scene (the expensive part) would still be drawn at full size
+    if (P) { var bs = r.getDrawingBufferSize(_bs); if (Math.max(4, bs.x) !== P.w || Math.max(4, bs.y) !== P.h) P.size(); }
     if (!P) {
       r.setRenderTarget(null);
       r.render(R.scene, R.camera);

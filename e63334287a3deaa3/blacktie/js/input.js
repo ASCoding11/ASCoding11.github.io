@@ -24,6 +24,8 @@
   I.pressed = function (a) { return !!edgeP[a]; };
   I.released = function (a) { return !!edgeR[a]; };
   I.clearEdges = function () { edgeP = {}; edgeR = {}; };
+  // for things handled once a frame rather than in the simulation (pause, the camera switch): true once per press
+  I.take = function (a) { if (edgeP[a]) { edgeP[a] = false; return true; } return false; };
   I.consume = function (a) { prev[a] = now[a]; };
 
   I.init = function (canvas) {
