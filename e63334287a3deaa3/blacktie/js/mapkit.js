@@ -444,6 +444,7 @@
     if (opts.base == null && gMax - y0 > (floors - 1.2) * FH) floors = Math.min(6, Math.ceil((gMax - y0) / FH + 1.3));
     var top = y0 + floors * FH;
     var wc = Cv(opts.wall || K.WALLS[0], 0.95 + r() * 0.07), wd = wc.clone().multiplyScalar(0.74), sc = C(opts.shutter || K.SHUTTERS[0]);
+    var wm = wc.clone().multiplyScalar(0.87);   // walls lighten from the street up to the eaves (grime below, sky above): it gives stacked houses depth
     var white = C('#ffffff'), stoneC = C('#ddd4c4'), trim = C('#f1ece1');
     K.houses++;
     // ---- collision, far box, foundation
@@ -458,12 +459,12 @@
       bays[f] = Math.max(1, Math.round(lens[f] / 3.3));
       var n = bays[f], len = lens[f], F = faces[f], mat = blank[f] ? 'aged' : 'facade';
       var uv = blank[f] ? [0, y0 / 3, len / 3, y0 / 3, len / 3, top / 3, 0, top / 3] : [0, 0, n, 0, n, floors, 0, floors];
-      fq(mat, F, -len / 2, len / 2, y0, top, wc, 0, uv, 'far');
+      fq(mat, F, -len / 2, len / 2, y0, top, wd, 0, uv, 'far', wc);
       // shell: a darker foot (rising damp, splashes), then the wall
       var v1 = 1.3 / FH, uvA = blank[f] ? [0, y0 / 3, len / 3, y0 / 3, len / 3, (y0 + 1.3) / 3, 0, (y0 + 1.3) / 3] : [0, 0, n, 0, n, v1, 0, v1];
       var uvB = blank[f] ? [0, (y0 + 1.3) / 3, len / 3, (y0 + 1.3) / 3, len / 3, top / 3, 0, top / 3] : [0, v1, n, v1, n, floors, 0, floors];
-      fq(mat, F, -len / 2, len / 2, y0, y0 + 1.3, wd, 0, uvA, 'shell', wc);
-      fq(mat, F, -len / 2, len / 2, y0 + 1.3, top, wc, 0, uvB, 'shell');
+      fq(mat, F, -len / 2, len / 2, y0, y0 + 1.3, wd, 0, uvA, 'shell', wm);
+      fq(mat, F, -len / 2, len / 2, y0 + 1.3, top, wm, 0, uvB, 'shell', wc);
     }
     var hf = B.bucket('aged', x, z, 'far');
     B.quad(hf, fp(faces[0], -w / 2, top, 0), fp(faces[0], w / 2, top, 0), fp(faces[1], -w / 2, top, 0), fp(faces[1], w / 2, top, 0), [0, 0, 1, 0, 1, 1, 0, 1], roofC);
