@@ -87,7 +87,7 @@
     if (def.update) def.update(M, dt, st);
     if (def.ambient) def.ambient(M, dt, st);
     // --- the way out
-    if (exitOn && P.alive && Math.hypot(L.exit.x - P.pos.x, L.exit.z - P.pos.z) < 2.8) M.complete();
+    if (exitOn && !def.exitHold && P.alive && Math.hypot(L.exit.x - P.pos.x, L.exit.z - P.pos.z) < 2.8) M.complete();      // exitHold: the mission's script ends it (a place to hold)
     // --- mood: music follows the fight; a heartbeat when badly hurt
     A.setIntensity(MO.enemies.inCombat > 0 ? MO.clamp(0.45 + MO.enemies.inCombat * 0.14, 0, 1) : MO.enemies.alerted ? 0.3 : 0.12);
     if (P.alive && P.hp < 40) { heartT -= dt; if (heartT <= 0) { heartT = 0.75; A.play('heartbeat', { vol: 0.8 }); } }

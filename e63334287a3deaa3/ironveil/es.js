@@ -81,6 +81,17 @@
     'Armour on the east road. You held it. Stand down.': 'Blindados en el camino del este. Lo defendiste. Descansa.',
     'You go back in from your last checkpoint.': 'Vuelves a entrar desde tu último punto de control.', 'You go back in from the field.': 'Vuelves a entrar desde el campo.',
     'The bridge stands, and the column is rolling over it.': 'El puente sigue en pie y la columna ya lo cruza.',
+    // ---- mission 1, Night Drop: the trenches, the nests, the rally point
+    'You came down three miles off the drop zone. The flak battery in this hamlet is tearing up the second wave. Fight through its trenches, spike its three guns, then hold the rally point.': 'Caíste a cinco kilómetros de la zona de salto. La batería antiaérea de esta aldea está destrozando a la segunda oleada. Ábrete paso por sus trincheras, inutiliza sus tres cañones y defiende el punto de reunión.',
+    'Spike the gun in the farmyard': 'Inutiliza el cañón del corral', 'Spike the gun in the orchard': 'Inutiliza el cañón del huerto', 'Spike the gun by the church': 'Inutiliza el cañón junto a la iglesia',
+    'Hold the rally point': 'Defiende el punto de reunión', 'Hold: {t}': 'Aguanta: {t}', 'Stay near the cross': 'No te alejes de la cruz', 'Trench': 'Trinchera', 'Ruin': 'Ruina',
+    'Three guns, all dug in. The farmyard first, then the orchard, then the one by the church.': 'Tres cañones, todos atrincherados. Primero el corral, luego el huerto y después el de la iglesia.',
+    'A machine gun covers the lane. Take the trench across the field: it runs into the farm.': 'Una ametralladora cubre el sendero. Ve por la trinchera que cruza el campo: llega hasta la granja.',
+    'Machine gun! Get off the lane. Use the trench.': '¡Ametralladora! Sal del sendero. Usa la trinchera.',
+    'One gun down, and now they know. The orchard next: a trench runs in through the gap in its wall.': 'Un cañón menos, y ya lo saben. Ahora el huerto: una trinchera entra por el hueco de su muro.',
+    'Two down. Another machine gun covers the lane north. Go round by the west, through the ruined cottage.': 'Van dos. Otra ametralladora cubre el sendero al norte. Rodea por el oeste, por la casa en ruinas.',
+    'Hold the cross. The rest of the stick is coming up the lane.': 'Defiende la cruz. El resto del grupo sube por el sendero.',
+    'Friendlies on the lane. The guns are quiet. Good work.': 'Amigos en el sendero. Los cañones callan. Buen trabajo.',
     // ---- HUD and radio
     'Objective': 'Objetivo', 'Spike the three flak guns': 'Inutiliza los tres cañones antiaéreos', 'Reach the rally point': 'Llega al punto de reunión', 'Guns': 'Cañones', 'Rally': 'Reunión',
     'Hold to plant the charge': 'Mantén para poner la carga', 'Charge set. Get clear!': '¡Carga puesta. Aléjate!', 'Reinforcements': 'Refuerzos', 'Reloading': 'Recargando', 'Health': 'Salud', 'Seen': 'Te ven', 'Under fire': 'Bajo fuego', '+20 rounds': '+20 balas',

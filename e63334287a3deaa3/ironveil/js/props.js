@@ -21,6 +21,7 @@
     MO.addMat('glass', MO.patchStd(new THREE.MeshStandardMaterial({ color: new THREE.Color(0.012, 0.016, 0.02), roughness: 0.08, metalness: 0 }), { wet: 0, macro: 0, key: 'glass' }), {});
     MO.addMat('void', new THREE.MeshBasicMaterial({ color: 0x000000 }), { noCast: true });
     const far = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.006, 0.009, 0.012), vertexColors: true }); MO.addMat('far', far, { noCast: true });
+    MO.addMat('sky_dark', new THREE.MeshBasicMaterial({ color: new THREE.Color(0.0035, 0.0045, 0.006), fog: false }), { noCast: true });      // aircraft: a shape darker than any cloud
   });
 
   // ---- walls and hedgerows
@@ -465,6 +466,75 @@
     beam.frustumCulled = false; beam.renderOrder = 19; beam.position.z = 0.3; head.add(beam);
     MO.phys.add([{ minX: x - 1.3, maxX: x + 1.3, minY: 0, maxY: H, minZ: z - 1.3, maxZ: z + 1.3, tag: 'wood', thin: true }]);
     return { group: group, head: head, light: light, beam: beam, H: H };
+  };
+
+  // ---- trenches, a ruin, machine-gun nests, the sky over the drop (mission 1)
+  /* one wall of a trench. The ground is flat, so a trench is built up, not dug: a plank revetment facing the trench,
+     posts and walers, an earth bank behind it with a grassed outer slope, a row of sandbags on the crest. Head high:
+     you can't see or shoot over it. x1,z1 to x2,z2 runs along x or along z; (ox, oz) points away from the trench. */
+  PR.trenchWall = (b, x1, z1, x2, z2, ox, oz, h) => {
+    h = h || 1.8; const len = hyp(x2 - x1, z2 - z1), a = Math.atan2(x2 - x1, z2 - z1), mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
+    b.add(new THREE.BoxGeometry(0.07, h, len), 'planks_dark', xf(mx - ox * 0.04, h / 2, mz - oz * 0.04, 0, a, 0), 0.62);
+    const np = Math.max(2, Math.round(len / 1.5) + 1);
+    for (let i = 0; i < np; i++) { const u = i / (np - 1); b.box('planks_dark', 0.13, h + 0.12, 0.13, x1 + (x2 - x1) * u - ox * 0.1, (h + 0.12) / 2, z1 + (z2 - z1) * u - oz * 0.1, { ch: 0.015, col: 0.45 + rnd() * 0.25, rz: jit(0.05), rx: jit(0.05) }); }
+    for (let k = 0; k < 3; k++) b.box('planks', 0.05, 0.15, len, mx - ox * 0.085, 0.32 + k * 0.6, mz - oz * 0.085, { ry: a, ch: 0, col: 0.4 + rnd() * 0.2 });
+    b.add(MO.chamferBox(0.95, h - 0.05, len + 0.5, 0.3), 'mud', xf(mx + ox * 0.5, (h - 0.05) / 2, mz + oz * 0.5, 0, a, 0), 0.8);
+    b.add(MO.chamferBox(1.5, h * 0.5, len + 0.9, 0.35), 'grass', xf(mx + ox * 1.1, h * 0.25 - 0.05, mz + oz * 1.1, 0, a, 0), 0.6);
+    const n = Math.max(1, Math.round(len / 0.6));
+    for (let i = 0; i < n; i++) { if (rnd() < 0.12) continue; const u = (i + 0.5) / n; b.add(MO.chamferBox(0.36 + jit(0.04), 0.2, len / n * 1.02, 0.09), 'burlap', xf(x1 + (x2 - x1) * u + ox * 0.14 + jit(0.04), h + 0.05, z1 + (z2 - z1) * u + oz * 0.14 + jit(0.04), jit(0.07), a + jit(0.09), jit(0.07)), 0.7 + rnd() * 0.5); }
+    b.colSeg(x1 + ox * 0.45, z1 + oz * 0.45, x2 + ox * 0.45, z2 + oz * 0.45, 1.0, 0, h + 0.2, 'dirt'); b.colSeg(x1 + ox * 1.35, z1 + oz * 1.35, x2 + ox * 1.35, z2 + oz * 1.35, 0.9, 0, h * 0.45, 'dirt');
+  };
+  PR.duckboards = (b, x1, z1, x2, z2) => {
+    const len = hyp(x2 - x1, z2 - z1), a = Math.atan2(x2 - x1, z2 - z1), n = Math.round(len / 0.42);
+    for (const s of [-0.32, 0.32]) b.box('planks_dark', 0.07, 0.05, len, (x1 + x2) / 2 + Math.cos(a) * s, 0.03, (z1 + z2) / 2 - Math.sin(a) * s, { ry: a, ch: 0, col: 0.5 });
+    for (let i = 0; i < n; i++) { if (rnd() < 0.1) continue; const u = (i + 0.5) / n; b.box('planks', 0.95, 0.03, 0.3, x1 + (x2 - x1) * u, 0.07, z1 + (z2 - z1) * u, { ry: a + jit(0.06), ch: 0, col: 0.4 + rnd() * 0.3 }); }
+  };
+  /* a shelled cottage with no roof: ragged stone walls with openings, rubble, charred beams. Axis-aligned, x0..x1 and
+     z0..z1. gaps: {n|s|e|w: [[from, to], ...]} in world x (n, s) or world z (e, w); a side given as false has no wall
+     of its own (it backs onto another wall). */
+  PR.ruin = (b, x0, z0, x1, z1, gaps) => {
+    const T = 0.5, side = (ax, c, a0, a1, key) => { if (gaps[key] === false) return; const gs = (gaps[key] || []).slice().sort((p, q) => p[0] - q[0]); let at = a0;
+      const run = (u0, u1) => { let u = u0; while (u < u1 - 0.05) { const l = Math.min(u1 - u, 1.1 + rnd() * 1.1), hh = 1.6 + rnd() * 2.2 + (rnd() < 0.3 ? 0.9 : 0), m = u + l / 2, cl = 0.78 + rnd() * 0.25;
+        if (ax === 'x') { b.box('stone', l + 0.02, hh, T, m, hh / 2, c, { ch: 0.05, col: cl }); b.col(m, hh / 2, c, l, hh, T, 'stone'); }
+        else { b.box('stone', T, hh, l + 0.02, c, hh / 2, m, { ch: 0.05, col: cl }); b.col(c, hh / 2, m, T, hh, l, 'stone'); }
+        u += l; } };
+      for (const g of gs) { run(at, g[0]); at = g[1]; } run(at, a1); };
+    side('x', z0, x0, x1, 'n'); side('x', z1, x0, x1, 's'); side('z', x0, z0, z1, 'w'); side('z', x1, z0, z1, 'e');
+    b.box('planks_dark', x1 - x0 - 0.6, 0.06, z1 - z0 - 0.6, (x0 + x1) / 2, 0.03, (z0 + z1) / 2, { ch: 0, col: 0.45 });
+    for (let i = 0; i < 18; i++) { const x = x0 + 0.5 + rnd() * (x1 - x0 - 1), z = z0 + 0.5 + rnd() * (z1 - z0 - 1), edge = Math.min(x - x0, x1 - x, z - z0, z1 - z) < 1.2;
+      b.blob('stone', edge ? 0.28 + rnd() * 0.32 : 0.12 + rnd() * 0.14, x, 0.06, z, { i: i, sy: 0.6, col: 0.6 + rnd() * 0.4 }); }
+    for (let i = 0; i < 5; i++) b.box('planks_dark', 0.16, 0.16, 2.2 + rnd() * 2.2, x0 + 1.2 + rnd() * (x1 - x0 - 2.4), 0.25 + rnd() * 0.8, z0 + 1.2 + rnd() * (z1 - z0 - 2.4), { ry: rnd() * 3, rx: (rnd() - 0.5) * 0.8, ch: 0.02, col: 0.28 + rnd() * 0.2 });
+  };
+  /* a machine-gun nest: a horseshoe of sandbags open to the rear, facing `face` (0 = south, +z; PI / 2 = east) */
+  PR.mgNest = (b, x, z, face) => {
+    const fx = Math.sin(face), fz = Math.cos(face), rx = Math.cos(face), rz = -Math.sin(face), P = (f, r) => [x + fx * f + rx * r, z + fz * f + rz * r];
+    const a = P(1.05, -2.0), c = P(1.05, 2.0), d = P(-0.9, -2.2), e = P(-0.9, 2.2);
+    PR.sandbags(b, a[0], a[1], c[0], c[1], 4); PR.sandbags(b, a[0], a[1], d[0], d[1], 4); PR.sandbags(b, c[0], c[1], e[0], e[1], 4);
+    const m = P(0.2, 1.25); PR.crate(b, m[0], 0, m[1], face + 0.3, 0.6, 'paint_olive');
+  };
+  /* the nest's gun on its bipod, pointing +z, the pivot under the bipod: a group the mission turns to follow the gunner */
+  PR.mgGun = () => {
+    const g = new THREE.Group(), b = new MO.Builder(), S = 'steel_dark';
+    b.cyl(S, 0.016, 0.016, 0.64, 0, 0.3, 0.46, { rx: PI / 2, seg: 8 }); b.cyl(S, 0.027, 0.027, 0.5, 0, 0.3, 0.3, { rx: PI / 2, seg: 8, open: true, col: 1.4 });
+    b.box(S, 0.05, 0.075, 0.44, 0, 0.3, -0.13, { ch: 0.012 }); b.box('walnut', 0.045, 0.1, 0.26, 0, 0.27, -0.46, { ch: 0.015, rx: -0.12 }); b.box(S, 0.03, 0.09, 0.03, 0, 0.22, -0.2, { ch: 0.005, rx: 0.3 });
+    for (const s of [-1, 1]) b.cyl(S, 0.008, 0.008, 0.36, s * 0.1, 0.15, 0.5, { rz: s * 0.55, seg: 5 });
+    b.cyl(S, 0.075, 0.075, 0.05, -0.07, 0.25, -0.05, { rz: PI / 2, seg: 10 });
+    b.build(g, { dynamic: true, ao: false }); return g;
+  };
+  /* a searchlight far outside the map: a long thin cone of light on the cloud. Returns the mesh (turn its rotation). */
+  PR.skyBeam = (S, x, z) => {
+    const L = 420, cone = new THREE.CylinderGeometry(1.2, 14, L, 10, 1, true); cone.translate(0, L / 2, 0);
+    const m = new THREE.Mesh(cone, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      vertexShader: 'varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY = position.y / 420.0; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'precision highp float; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float e = pow(abs(dot(normalize(vN), normalize(vV))), 2.0); gl_FragColor = vec4(vec3(0.5, 0.56, 0.72) * e * (1.0 - vY * 0.9) * 0.06, 1.0); }' }));
+    m.position.set(x, 0, z); m.frustumCulled = false; m.renderOrder = 2; S.add(m); return m;
+  };
+  /* a transport aircraft seen from below, nose toward +z: a dark shape against the cloud */
+  PR.plane = (S) => {
+    const g = new THREE.Group(), b = new MO.Builder(), K = 'sky_dark';
+    b.cyl(K, 1.1, 0.45, 19, 0, 0, 0, { rx: PI / 2, seg: 8 }); b.box(K, 29, 0.35, 3.6, 0, 0.2, 1.5, { ch: 0 }); b.box(K, 9.5, 0.25, 2.2, 0, 0.3, -8.4, { ch: 0 }); b.box(K, 0.3, 3.2, 2.4, 0, 1.6, -8.6, { ch: 0 });
+    for (const s of [-1, 1]) b.cyl(K, 0.75, 0.6, 3.2, s * 4.4, 0, 2.6, { rx: PI / 2, seg: 8 });
+    b.build(g, { dynamic: true, ao: false, cast: false, receive: false }); g.visible = false; S.add(g); return g;
   };
 
   // ---- mission 3: the river bridge
