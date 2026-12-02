@@ -58,6 +58,7 @@
     'Down she comes! Get to the treeline, north-west. Go!': '¡Ahí cae! Ve a la arboleda, al noroeste. ¡Vamos!',
     'The mast is down, but that radio can still talk on a short aerial. Finish it.': 'El mástil cayó, pero esa radio aún puede hablar con una antena corta. Acaba con ella.',
     'Lights out. That will make them jumpy, and half blind.': 'Sin luces. Eso los pondrá nerviosos y medio ciegos.',
+    'We heard that from the treeline. Coming in!': 'Lo oímos desde la arboleda. ¡Vamos para allá!', 'They are shelling their own compound to get you. Do not stop.': 'Bombardean su propio recinto para darte. No te detengas.',
     'They are on the set. Calling the guns. You have two and a half minutes.': 'Están en la radio. Llaman a los cañones. Tienes dos minutos y medio.',
     'Guns called: {t}': 'Cañones pedidos: {t}', 'Incoming!': '¡Obuses!', 'Spotted by the searchlight!': '¡Te vio el reflector!', 'The guns found you.': 'Los cañones te encontraron.',
     'You go back in from your last charge.': 'Vuelves a entrar desde tu última carga.', 'You go back in from the woods.': 'Vuelves a entrar desde el bosque.',

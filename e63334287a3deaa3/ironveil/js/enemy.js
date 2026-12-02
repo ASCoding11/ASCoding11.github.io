@@ -48,7 +48,7 @@
     if (rigs[kind]) return rigs[kind];
     makeMats();
     // kind 'f' is one of ours (see squad.js): the same rig in a paratrooper's tan jump suit, a round helmet, brown boots, a musette bag
-    const F = kind === 'f', b = new MO.Builder(), U = F ? 'wool_khaki' : 'wool_grey', SK = 'mo_skin_night', LD = 'leather_dark', BT = F ? 'leather' : LD, ST = 'steel_dark', on = (n) => { b.bone = BI[n]; };
+    const F = kind === 'f', b = new MO.Builder(), U = F ? 'wool_khaki' : 'wool_grey', SK = 'mo_skin_night', LD = 'leather_dark', BT = LD, BC = F ? [2.3, 1.5, 0.9] : 1.15, ST = 'steel_dark', on = (n) => { b.bone = BI[n]; };
     const TR = [0.66, 0.68, 0.71], DK = 0.72, UP = new THREE.Vector3(0, 1, 0);      // trousers a shade darker and greyer than the tunic
     const lat = (mat, pts, n, x, y, z, sx, sz, col, rx) => b.add(MO.lathe(pts, n), mat, MO.xf(x, y, z, rx || 0, 0, 0, sx, 1, sz), col);
     const seg = (mat, a, c, r1, r2, n, col) => {      // a tapered tube from a (radius r1) to c (radius r2)
@@ -81,7 +81,7 @@
     }
     b.box(U, 0.19, 0.17, 0.075, -0.13, 0.93, -0.11, { ch: 0.025, ry: 0.75, col: [1.05, 0.97, 0.72] });              // bread bag
     on('chest');                                                                                                 // canister on the back
-    if (F) b.box('canvas', 0.24, 0.2, 0.09, 0, 1.2, -0.185, { ch: 0.03, col: 1.15 });
+    if (F) b.box(U, 0.24, 0.2, 0.09, 0, 1.2, -0.185, { ch: 0.03, col: [0.72, 0.74, 0.6] });                        // musette bag
     else { b.cyl('paint_grey', 0.056, 0.056, 0.27, 0.07, 1.14, -0.175, { seg: 10, rz: -0.25, col: 0.85 });
       for (const k of [-1, 0, 1]) b.cyl('paint_grey', 0.06, 0.06, 0.016, 0.07 + k * 0.03, 1.14 + k * 0.11, -0.175, { seg: 10, rz: -0.25, col: 0.7, open: true }); }
     // --- chest, shoulders, collar, pockets, Y-straps
@@ -96,13 +96,14 @@
       for (let i = 0; i < P.length - 1; i++) strap(P[i], P[i + 1], 0.034);
     }
     strap([0, 1.31, -0.128], [0, 1.07, -0.124], 0.036);
-    b.cyl('canvas_dark', 0.052, 0.052, 0.34, 0, 1.415, -0.168, { rz: PI / 2, seg: 8, col: 1.25 });                  // rolled shelter quarter across the shoulders
+    // (the kit below stays on materials the figure already has: each material is one more draw call per soldier, two with shadows)
+    b.cyl(U, 0.052, 0.052, 0.34, 0, 1.415, -0.168, { rz: PI / 2, seg: 8, col: [0.62, 0.66, 0.5] });                 // rolled shelter quarter across the shoulders
     for (const s of [-1, 1]) box(LD, 0.014, 0.112, 0.112, s * 0.1, 1.415, -0.168, { col: 1.2 });
-    if (!F) { b.box('paint_dark', 0.115, 0.125, 0.06, -0.035, 1.265, -0.172, { ch: 0.02, col: 1.3 });                // mess tin
+    if (!F) { box('paint_grey', 0.115, 0.125, 0.06, -0.035, 1.265, -0.172, { col: 0.4 });                            // mess tin
       for (const s of [-1, 1]) box(U, 0.034, 0.03, 0.012, s * 0.042, 1.548, 0.068, { rz: s * 0.5, col: 0.45 }); }    // collar patches
     on('spine');
-    if (kind !== 's') { b.box('steel_dark', 0.02, 0.2, 0.15, 0.2, 0.915, -0.045, { ch: 0.008, rz: -0.06 }); b.cyl('planks_dark', 0.014, 0.014, 0.2, 0.2, 1.06, -0.045, { seg: 6 });      // entrenching tool
-      b.box('steel_dark', 0.02, 0.3, 0.032, 0.208, 0.875, 0.035, { ch: 0.006, rz: -0.06, rx: 0.1 }); }                // bayonet scabbard
+    if (kind !== 's') { box('steel_dark', 0.02, 0.2, 0.15, 0.2, 0.915, -0.045, { rz: -0.06 }); b.cyl('walnut', 0.014, 0.014, 0.2, 0.2, 1.06, -0.045, { seg: 6, col: 0.6 });      // entrenching tool
+      box('steel_dark', 0.02, 0.3, 0.032, 0.208, 0.875, 0.035, { rz: -0.06, rx: 0.1 }); }                             // bayonet scabbard
     on('chest');
     // --- head: neck, skull, jaw, brow, nose, ears, dark eye sockets
     on('head');
@@ -119,7 +120,7 @@
     sph(SK, 0.07, 0, 1.64, -0.066, 1.05, 0.55, 0.55, 0.22, 8, 5);                                                   // cropped hair at the nape
     if (F) {                 // a round steel pot with a net, its chinstrap hanging loose
       lat('paint_olive', [[0.119, -0.036], [0.124, -0.012], [0.123, 0.03], [0.113, 0.068], [0.09, 0.1], [0.055, 0.122], [0, 0.13]], 16, 0, 1.672, -0.01, 0.97, 1.08, 0.95);
-      lat('canvas_dark', [[0.126, -0.03], [0.1255, 0.03], [0.115, 0.07], [0.091, 0.103], [0.055, 0.125], [0, 0.133]], 10, 0, 1.672, -0.01, 0.97, 1.08, 0.75);
+      lat('paint_olive', [[0.126, -0.03], [0.1255, 0.03], [0.115, 0.07], [0.091, 0.103], [0.055, 0.125], [0, 0.133]], 10, 0, 1.672, -0.01, 0.97, 1.08, 0.55);
       for (const s of [-1, 1]) strap([s * 0.112, 1.64, 0.01], [s * 0.1, 1.575, 0.03], 0.013, 0.006);
     } else if (kind === 's') {      // soft field cap with a visor, short hair under it
       b.add(new THREE.SphereGeometry(0.1, 10, 6, PI + 0.35, PI - 0.7, 0, 1.75), LD, MO.xf(0, 1.676, -0.008, 0, 0, 0, 0.95, 1.08, 1.07), 0.9);
@@ -141,14 +142,14 @@
       on(n + 'Fo'); sph(U, 0.048, E[0], E[1], E[2], 1, 1, 1, 0.97, 8, 5); seg(U, E, [W[0], W[1] + 0.03, W[2]], 0.047, 0.04, 8); b.cyl(U, 0.045, 0.043, 0.04, W[0], W[1] + 0.045, W[2], { seg: 8, open: true, col: 0.82 });
       on(n + 'Ha'); const hb = (w, h, d, x, y, z, o) => box(SK, w, h, d, W[0] + x, W[1] + y, W[2] + z, o);
       b.cyl(SK, 0.036, 0.038, 0.035, W[0], W[1] + 0.012, W[2], { seg: 6, open: true });
-      hb(0.032, 0.086, 0.08, 0, -0.045, 0, { ch: 0.012 }); hb(0.06, 0.03, 0.078, -s * 0.022, -0.1, 0, { ch: 0.011, col: 0.9 }); hb(0.024, 0.056, 0.074, -s * 0.046, -0.078, 0, { ch: 0.01, col: 0.85 });
+      hb(0.032, 0.086, 0.08, 0, -0.045, 0, { ch: 0.012 }); hb(0.06, 0.03, 0.078, -s * 0.022, -0.1, 0, { ch: 0.011, col: 0.9 }); hb(0.024, 0.056, 0.074, -s * 0.046, -0.078, 0, { col: 0.85 });
       hb(0.02, 0.052, 0.022, -s * 0.02, -0.048, 0.043, { rz: s * 0.45 }); }
     // --- legs: trousers, knee ball, tall marching boots, feet
     for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', H = J[n + 'Th'], K = J[n + 'Sh'], A = J[n + 'Ft'], x = H[0];
       on(n + 'Th'); lat(U, [[0.062, K[1]], [0.076, 0.7], [0.088, 0.86], [0.085, H[1] + 0.03]], 8, x, 0, 0, 1, 1, TR);
       on(n + 'Sh'); sph(U, 0.062, x, K[1], 0.005, 1, 1, 1, TR, 8, 5); seg(U, [x, 0.41, 0], [x, K[1], 0.0], 0.06, 0.062, 8, TR);
-      lat(BT, [[0.048, 0.07], [0.054, 0.16], [0.06, 0.32], [0.066, 0.43], [0.069, 0.45], [0.062, 0.452]], 10, x, 0, 0, 1, 1.05, 1.15);
-      on(n + 'Ft'); b.box(BT, 0.092, 0.075, 0.25, x, 0.045, 0.05, { ch: 0.025, col: 1.15 }); box(BT, 0.096, 0.022, 0.26, x, 0.011, 0.05, { col: 0.6 }); }
+      lat(BT, [[0.048, 0.07], [0.054, 0.16], [0.06, 0.32], [0.066, 0.43], [0.069, 0.45], [0.062, 0.452]], 10, x, 0, 0, 1, 1.05, BC);
+      on(n + 'Ft'); b.box(BT, 0.092, 0.075, 0.25, x, 0.045, 0.05, { ch: 0.025, col: BC }); box(BT, 0.096, 0.022, 0.26, x, 0.011, 0.05, { col: 0.6 }); }
     // --- weapon, built around its grip (the gun bone's origin)
     on('gun'); const g = J.gun, gb = (mat, w, h, d, x, y, z, o) => box(mat, w, h, d, g[0] + x, g[1] + y, g[2] + z, o);
     const gc = (mat, r1, r2, h, x, y, z, n, col) => b.cyl(mat, r1, r2, h, g[0] + x, g[1] + y, g[2] + z, { rx: PI / 2, seg: n || 8, col: col });
