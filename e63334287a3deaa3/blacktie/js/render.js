@@ -54,6 +54,24 @@
     buildSky();
     R.pmrem = new T.PMREMGenerator(r);
     if (R.q.post) buildPost();
+    else {
+      // Low has no post stack, so it used the renderer's plain ACES curve and came out paler and flatter than the
+      // other presets. The same curve and grade as the composite pass (averaged over the times of day) now run as
+      // the renderer's custom tone mapping, inside each material: a few sums a pixel, no extra pass.
+      var tm = [
+        'vec3 CustomToneMapping( vec3 color ) {',
+        '\tvec3 x = color * toneMappingExposure * 0.9;',   // a little under the composite's 0.99: with no shadows on Low everything is in full sun
+        '\tvec3 c = clamp( ( x * ( 2.51 * x + 0.03 ) ) / ( x * ( 2.43 * x + 0.59 ) + 0.14 ), 0.0, 1.0 );',
+        '\tfloat l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
+        '\tc = mix( vec3( l ), c, 1.13 );',
+        '\tc += vec3( 0.06, 0.027, -0.018 ) * smoothstep( 0.35, 1.0, l );',
+        '\tc += vec3( -0.02, 0.0025, 0.05 ) * ( 1.0 - smoothstep( 0.0, 0.4, l ) ) * 0.5;',
+        '\tc = clamp( ( c - 0.5 ) * 1.06 + 0.5, 0.0, 1.0 ); c = mix( c, c * c * ( 3.0 - 2.0 * c ), 0.18 );',
+        '\treturn c + 0.015 * ( 1.0 - c );',
+        '}'].join('\n');
+      var tp = T.ShaderChunk.tonemapping_pars_fragment, ti = tp.indexOf('vec3 CustomToneMapping'), te = ti >= 0 ? tp.indexOf('}', ti) : -1;
+      if (te > 0) { T.ShaderChunk.tonemapping_pars_fragment = tp.slice(0, ti) + tm + tp.slice(te + 1); r.toneMapping = T.CustomToneMapping; }
+    }
     R.resize();
     window.addEventListener('resize', R.resize);
   };
