@@ -135,8 +135,8 @@
       if (st.phase === 1) {
         // --- the ammunition at the east sandbags: walk up to it
         st.supT = Math.max(0, (st.supT || 0) - dt);
-        if (st.supT <= 0 && P.alive && Math.hypot(P.pos.x - SUP.x - 0.4, P.pos.z - SUP.z) < 2.3 && (W.reserve < 150 || W.nades < 2)) {
-          if (W.reserve < 150) W.addAmmo(150 - W.reserve); W.nades = Math.max(W.nades, 2); st.supT = 20; MO.hud.msg(MO.T('Ammunition restocked')); A.play('mag_in', { vol: 0.7, pitch: 0.85 }); }
+        if (st.supT <= 0 && P.alive && Math.hypot(P.pos.x - SUP.x - 0.4, P.pos.z - SUP.z) < 2.3 && W.restock()) {
+          st.supT = 20; MO.hud.msg(MO.T('Ammunition restocked')); A.play('mag_in', { vol: 0.7, pitch: 0.85 }); }
         // --- the counter-attacks
         if (!st.waveOn) { st.lull -= dt; if (st.lull <= 0) wave(M, st, (st.beaten || 0) + 1); }
         else {

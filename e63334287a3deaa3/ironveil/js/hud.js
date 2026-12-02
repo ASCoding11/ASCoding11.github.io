@@ -88,7 +88,7 @@
     const P = MO.player, W = MO.weapon, cam = MO.R.camera;
     // ammunition
     set('am', el['h-am'], String(W.ammo)); set('ar', el['h-ar'], '/ ' + W.reserve); el['h-am'].classList.toggle('low', W.ammo <= 6);
-    if (last.pp !== W.ammo) { last.pp = W.ammo; for (let i = 0; i < 30; i++) pips[i].className = i < W.ammo ? '' : 'off'; }
+    const pk = W.ammo + '/' + W.mag; if (last.pp !== pk) { last.pp = pk; for (let i = 0; i < 30; i++) pips[i].className = i >= W.mag ? 'none' : i < W.ammo ? '' : 'off'; el['h-pips'].classList.toggle('big', W.mag <= 10); }
     set('wn', el['h-wn'], W.reloading ? MO.T('Reloading') : W.name);
     // health: only while hurt
     const hp = Math.round(P.hp); if (last.hp !== hp) { last.hp = hp; el['h-hp'].classList.toggle('on', hp < 100); el['h-hp'].classList.toggle('low', hp < 40); el['h-hpb'].style.width = hp + '%'; set('hl', el['h-hpl'], MO.T('Health')); }

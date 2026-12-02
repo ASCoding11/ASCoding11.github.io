@@ -104,7 +104,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .h-ammo b{font-family:var(--f-stencil);font-weight:800;font-size:clamp(40px,6vw,62px);line-height:.9;letter-spacing:.02em}
 .h-ammo b.low{color:var(--danger)}
 .h-ammo em{font-style:normal;font-family:var(--f-type);font-size:15px;color:var(--dim);margin-left:6px}
-.h-ammo .pips{display:flex;justify-content:flex-end;gap:2px;margin-top:5px}.h-ammo .pips i{width:3px;height:9px;background:var(--ink)}.h-ammo .pips i.off{background:var(--faint)}
+.h-ammo .pips{display:flex;justify-content:flex-end;gap:2px;margin-top:5px}.h-ammo .pips i{width:3px;height:9px;background:var(--ink)}.h-ammo .pips i.off{background:var(--faint)}.h-ammo .pips i.none{display:none}.h-ammo .pips.big i{width:6px;height:12px}
 .h-ammo small{display:block;font-family:var(--f-type);font-size:10px;letter-spacing:.2em;color:var(--dim);margin-top:5px}
 .h-mark{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--f-type);font-size:10px;letter-spacing:.1em;color:var(--brass);will-change:transform}
 .h-mark.ping{color:#9fd3ff}.h-mark.ping i{border-color:#9fd3ff;border-radius:50%;transform:none}
@@ -141,6 +141,7 @@ body.touch #touch.on{display:block}
 #t-use.show{display:block}
 #t-nade{right:calc(var(--gr) + 178px);bottom:calc(var(--gb) + 100px)}
 #t-pause{right:var(--gr);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:16px}
+#t-swap{right:var(--gr);top:calc(var(--gt) + 50px);width:104px;height:48px;border-radius:6px;border-color:transparent;background:none;font-size:0}
 #t-map{right:calc(var(--gr) + 50px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.04em}
 body.touch .h-ammo{bottom:auto;top:calc(var(--gt) + 50px)}body.touch .h-ammo b{font-size:34px}body.touch .h-ammo .pips{display:none}
 body.touch .h-hp{bottom:auto;top:calc(var(--gt) + 64px)}body.touch #radio{bottom:auto;top:calc(var(--gt) + 110px)}
@@ -243,6 +244,7 @@ body.touch .t-keys{display:none}
     <button class="tb" id="t-crouch" data-no-ad-refresh>Duck</button>
     <button class="tb" id="t-use" data-no-ad-refresh>Hold</button>
     <button class="tb" id="t-nade" data-no-ad-refresh>Nade</button>
+    <button class="tb" id="t-swap" data-no-ad-refresh aria-label="Switch weapon">Swap</button>
     <button class="tb" id="t-map" data-no-ad-refresh>Map</button>
     <button class="tb" id="t-pause" data-no-ad-refresh aria-label="Pause">II</button>
   </div>
@@ -306,7 +308,7 @@ body.touch .t-keys{display:none}
   <div class="screen card-wrap" id="controls"><div class="card">
     <h2>Controls</h2>
     <div class="ctl" id="ctl-list"></div>
-    <p>On a phone or tablet: drag the left side of the screen to move, drag the right side to look, and use the buttons on the right. Push the move stick far forward to sprint.</p>
+    <p>On a phone or tablet: drag the left side of the screen to move, drag the right side to look, and use the buttons on the right. Push the move stick far forward to sprint. Tap the ammunition count to switch weapons.</p>
     <div class="t-btns"><button class="btn go" id="b-cclose">Done</button></div>
   </div></div>
 
