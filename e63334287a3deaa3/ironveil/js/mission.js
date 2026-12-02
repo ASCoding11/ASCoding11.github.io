@@ -29,7 +29,7 @@
   M.objective = setObjective;
   /* (re)start: from the top, or from the last checkpoint */
   M.begin = (fromCp) => {
-    const L = MO.level, P = MO.player, def = D(); MO.enemies.clear(); fuses.length = 0; prog = 0; active = null; exitOn = false; M.done = 0; M.opt = 0; failLine = '';
+    const L = MO.level, P = MO.player, def = D(); MO.enemies.clear(); MO.squad.clear(); fuses.length = 0; prog = 0; active = null; exitOn = false; M.done = 0; M.opt = 0; failLine = '';
     if (!fromCp) cp = null;
     for (const t of L.targets) { const was = !!(cp && cp.ids.indexOf(t.id) >= 0); t.planted = was;
       if (was) { if (t.optional) M.opt++; else M.done++; if (!t.destroyed) { t.k.blow(true); t.destroyed = true; } } else if (t.destroyed) { t.k.mend(); t.destroyed = false; } }

@@ -3,7 +3,9 @@
    East bank (yours): the field you come in from, hedgerows, a checkpoint at the bridge's east end and the mill with
    its wheel. West bank (theirs): sandbag nests, an inn, a walled orchard, a barn, and the road their counter-attacks
    come down.
-   Part one: cut the wires on the two demolition charges on the parapets (targets marked `instant`: no blast).
+   Part one: cut the wires on the two demolition charges on the parapets (targets marked `instant`: no blast). A
+   machine gun in the north-west nest covers the length of the bridge: there is no way round it, so it is a job
+   for the rifle, or a grenade.
    Part two: hold the bridge through three counter-attacks from the west bank, each a checkpoint; ammunition is
    stacked at the east sandbags; the last attack brings mortars. When the third is beaten the armour arrives and the
    mission ends where you stand. Coordinates: x east, z south, metres. */
@@ -13,7 +15,7 @@
   const WHO = 'Cpl. Dunning', RW = 8.5, BX0 = -15.5, BX1 = 6, SUP = { x: 12.3, z: -4.9 }, WAVES = [[4, 1], [5, 2], [6, 3]];
   const riverX = (z) => -4.75 + 3.2 * Math.sin(z * 0.034);
   const roadZ = (x) => (x > 16 ? 7 * MO.smoother((x - 16) / 44) : x < -26 ? -9 * MO.smoother((-26 - x) / 34) : 0);
-  const WEST = [{ x: -58, z: -9 }, { x: -56, z: -45 }, { x: -56, z: 47 }];
+  const WEST = [{ x: -58, z: -9 }, { x: -56, z: -45 }, { x: -56, z: 47 }], NEST = { x: -21.4, z: -1.7, face: Math.PI / 2 };
   const PUDDLES = [[22, 1.5, 2.2], [34, 3.5, 2.6], [47, 6, 2.0], [14, -8, 2.2], [24, -13, 1.8], [19, 12, 2.0], [30, 24, 2.4], [26, 34, 2.2], [44, 50, 2.6], [52, 68, 1.8], [36, 62, 2.2],
     [-30, -1, 2.4], [-41, -4.5, 2.0], [-52, -8, 2.4], [-30, 4, 1.8], [-36, 20, 2.2], [-44, -28, 2.4], [-30, 40, 2.0], [-48, 56, 2.6], [30, -36, 2.4], [48, -52, 2.0], [-34, -52, 2.2]];
   const inRect = (x, z, x0, z0, x1, z1, f) => Math.min(MO.smooth(x0 - f, x0, x), MO.smooth(x1 + f, x1, x), MO.smooth(z0 - f, z0, z), MO.smooth(z1 + f, z1, z));
@@ -85,8 +87,7 @@
       PR.haystack(b, 46.5, 58, 3); PR.haystack(b, 38, 44, 2); PR.crate(b, 50.4, 0, 66.8, 0.5, 1.0, 'paint_olive'); PR.cart(b, 56, 40, 2.4);
       for (const t of [[58, 52], [40, 71], [22, 56], [13, 44], [33, 24], [52, 22], [14, 23], [20, -30], [40, -30], [55, -22], [30, -56], [50, -64], [14, -62]]) PR.tree(b, t[0], t[1], 0.9 + rnd() * 0.5);
       // --- west end: two nests facing the bridge, a machine gun on the north one
-      PR.sandbags(b, -23, -3.3, -19.6, -3.4, 4); PR.sandbags(b, -23, -3.3, -23.2, -5.6, 3); PR.sandbags(b, -23.2, 3.4, -19.8, 3.3, 4); PR.sandbags(b, -23.2, 3.4, -23.4, 5.6, 3);
-      b.box('steel_dark', 1.1, 0.1, 0.1, -20.3, 0.86, -3.4, { ch: 0.01 }); b.box('paint_grey', 0.4, 0.14, 0.12, -20.9, 0.86, -3.4, { ch: 0.02 }); b.box('steel_dark', 0.04, 0.3, 0.04, -20.5, 0.72, -3.4, { ch: 0, rz: 0.3 });
+      PR.mgNest(b, NEST.x, NEST.z, NEST.face); PR.sandbags(b, -23.2, 3.4, -19.8, 3.3, 4); PR.sandbags(b, -23.2, 3.4, -23.4, 5.6, 3);       // the north one is manned: it covers the whole bridge
       PR.lamp(b, -24.6, -4.3, 2.4, 3.4); PR.signpost(b, -24.4, 4.4, 0.5); PR.hedgehog(b, -27, 1.9); PR.wireCoil(b, -25.5, 5.4, -31, 6.2);
       // --- west bank: the inn, a walled orchard, a barn, their truck, hedgerows with gaps for the field paths
       PR.house(b, -31, -9.6, 0, 10, 6.5, { mat: 'plaster', lit: [1, 6], shutter: 'paint_red' });
@@ -110,19 +111,21 @@
         { k: 'r', x: 12.6, z: -2.0, face: 1.5 }, { k: 's', x: 12.6, z: 1.9, face: 1.8 }, { k: 'r', x: 17.4, z: 3.6, face: 1.1 },
         { k: 'r', x: 2, z: 0.5, path: [[2, 0.5], [-12, -0.5]] }, { k: 'r', x: 10.4, z: -10.6, face: 2.7 },
         { k: 'r', x: 31, z: 2.4, path: [[31, 2.4], [50, 6.4], [31, 2.4], [19, 0.4]] },
-        { k: 'r', x: -21.2, z: -2.0, face: 1.57 }, { k: 's', x: -21.4, z: 2.0, face: 1.45 }, { k: 'r', x: -29.6, z: -4.4, face: 2.3 },
+        { k: 'r', x: NEST.x, z: NEST.z, face: NEST.face, mg: true }, { k: 's', x: -21.4, z: 2.0, face: 1.45 }, { k: 'r', x: -29.6, z: -4.4, face: 2.3 },
         { k: 'r', x: -38, z: -2.2, path: [[-38, -2.2], [-56, -8.2], [-38, -2.2], [-27, 0]] }, { k: 'r', x: -35, z: 14, face: 0.5 }
       ];
       L.gates = WEST;
     },
-    after: (L, S) => { L.wheel = PR.waterWheel(1.95, 0.9); L.wheel.position.set(2.2, 1.3, -15.5); S.add(L.wheel); },
+    after: (L, S) => { L.wheel = PR.waterWheel(1.95, 0.9); L.wheel.position.set(2.2, 1.3, -15.5); S.add(L.wheel);
+      L.mgw = { g: PR.mgGun(), s: null }; L.mgw.g.position.set(NEST.x + 0.85, 0.77, NEST.z); L.mgw.g.rotation.y = NEST.face; S.add(L.mgw.g); },
     marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 1; } }],
     objective: (M) => { const st = M.state_();
       if (!st.phase) return { title: 'Cut the wires on both charges', count: 'Charges', done: M.done, total: 2 };
       return st.phase === 1 ? { title: 'Hold the bridge', count: 'Attacks beaten', done: st.beaten || 0, total: 3 } : { title: 'The bridge is held' }; },
-    intro: (M) => { M.say(WHO, 'That bridge is the only one for ten miles that will carry a tank, and they have it wired to blow.', 5.5); M.say(WHO, 'Two charges on the parapets, one over each pier. Cut the wires on both before they think to use them.', 6); M.say(WHO, 'The river bank will take you most of the way in without being seen.', 4.5); },
+    intro: (M) => { M.say(WHO, 'That bridge is the only one for ten miles that will carry a tank, and they have it wired to blow. Hale and Marsh are with you.', 6); M.say(WHO, 'Two charges on the parapets, one over each pier. Cut the wires on both before they think to use them.', 6); M.say(WHO, 'The river bank will take you most of the way in without being seen.', 4.5); },
     onBegin: (M, st) => {
-      shells.length = 0; mistT = 0;
+      shells.length = 0; mistT = 0; MO.level.mgw.s = MO.enemies.list.find((s) => s.mg) || null;
+      ['Hale', 'Marsh'].forEach((n, i) => MO.squad.add(n, MO.player.pos.x + 1.6 + i * 1.4, MO.player.pos.z + 1.6));      // the two who joined you at the hamlet
       if (st.phase === 1) { MO.enemies.clear(); st.waveOn = false; st.lull = 5; }      // back in during the hold: the attack you fell in starts again
     },
     onBlow: (M, t, st) => {
@@ -157,7 +160,8 @@
         if (s.t <= 0) { shells.splice(i, 1); MO.fx.explosion(s.x, 0.3, s.z, 0.9); A.play('explosion', { x: s.x, y: 1, z: s.z, vol: 1 }); const d = Math.hypot(s.x - P.pos.x, s.z - P.pos.z); if (d < 6.5) P.damage(50 * (1 - d / 6.5), s.x, s.z); } }
     },
     ambient: (M, dt) => {      // the wheel turns in the race; mist drifts on the river
-      const L = MO.level, P = MO.player; L.wheel.rotation.x += dt * 0.55;
+      const L = MO.level, P = MO.player, g = L.mgw.s; L.wheel.rotation.x += dt * 0.55;
+      if (g && g.alive && g.mg) { L.mgw.g.rotation.y = g.h; if (!M.state_().mgSaid && g.state === 'combat') { M.state_().mgSaid = true; M.say(WHO, 'Machine gun at the far end of the bridge! Stay low. Your rifle will reach him.', 4.5); } }
       mistT -= dt; if (mistT <= 0) { mistT = 0.3; const z = P.pos.z + (Math.random() - 0.5) * 80, x = riverX(z) + (Math.random() - 0.5) * 15;
         MO.fx.smoke.add({ x: x, y: 0.5 + Math.random() * 0.5, z: z, vx: 0.05, vy: 0.03, vz: 0.5, life: 7 + Math.random() * 4, size: 2.4 + Math.random() * 1.6, grow: 0.3, r: 0.2, g: 0.215, b: 0.24, a: 0.085, drag: 0.05, spin: (Math.random() - 0.5) * 0.15, fade: 1 }); }
     },

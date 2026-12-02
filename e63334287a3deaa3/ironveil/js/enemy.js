@@ -47,7 +47,8 @@
   function rig(kind) {
     if (rigs[kind]) return rigs[kind];
     makeMats();
-    const b = new MO.Builder(), U = 'wool_grey', SK = 'mo_skin_night', LD = 'leather_dark', ST = 'steel_dark', on = (n) => { b.bone = BI[n]; };
+    // kind 'f' is one of ours (see squad.js): the same rig in a paratrooper's tan jump suit, a round helmet, brown boots, a musette bag
+    const F = kind === 'f', b = new MO.Builder(), U = F ? 'wool_khaki' : 'wool_grey', SK = 'mo_skin_night', LD = 'leather_dark', BT = F ? 'leather' : LD, ST = 'steel_dark', on = (n) => { b.bone = BI[n]; };
     const TR = [0.66, 0.68, 0.71], DK = 0.72, UP = new THREE.Vector3(0, 1, 0);      // trousers a shade darker and greyer than the tunic
     const lat = (mat, pts, n, x, y, z, sx, sz, col, rx) => b.add(MO.lathe(pts, n), mat, MO.xf(x, y, z, rx || 0, 0, 0, sx, 1, sz), col);
     const seg = (mat, a, c, r1, r2, n, col) => {      // a tapered tube from a (radius r1) to c (radius r2)
@@ -80,8 +81,9 @@
     }
     b.box(U, 0.19, 0.17, 0.075, -0.13, 0.93, -0.11, { ch: 0.025, ry: 0.75, col: [1.05, 0.97, 0.72] });              // bread bag
     on('chest');                                                                                                 // canister on the back
-    b.cyl('paint_grey', 0.056, 0.056, 0.27, 0.07, 1.14, -0.175, { seg: 10, rz: -0.25, col: 0.85 });
-    for (const k of [-1, 0, 1]) b.cyl('paint_grey', 0.06, 0.06, 0.016, 0.07 + k * 0.03, 1.14 + k * 0.11, -0.175, { seg: 10, rz: -0.25, col: 0.7, open: true });
+    if (F) b.box('canvas', 0.24, 0.2, 0.09, 0, 1.2, -0.185, { ch: 0.03, col: 1.15 });
+    else { b.cyl('paint_grey', 0.056, 0.056, 0.27, 0.07, 1.14, -0.175, { seg: 10, rz: -0.25, col: 0.85 });
+      for (const k of [-1, 0, 1]) b.cyl('paint_grey', 0.06, 0.06, 0.016, 0.07 + k * 0.03, 1.14 + k * 0.11, -0.175, { seg: 10, rz: -0.25, col: 0.7, open: true }); }
     // --- chest, shoulders, collar, pockets, Y-straps
     lat(U, [[0.188, 1.19], [0.2, 1.3], [0.203, 1.38], [0.19, 1.45], [0.155, 1.5], [0.095, 1.535], [0.06, 1.545]], 14, 0, 0, 0, 1, 0.62);
     sph(U, 1, 0, 1.452, -0.008, 0.218, 0.066, 0.092, 1, 12, 6);                                                    // the yoke: muscle and padding from the neck out to each shoulder
@@ -96,8 +98,8 @@
     strap([0, 1.31, -0.128], [0, 1.07, -0.124], 0.036);
     b.cyl('canvas_dark', 0.052, 0.052, 0.34, 0, 1.415, -0.168, { rz: PI / 2, seg: 8, col: 1.25 });                  // rolled shelter quarter across the shoulders
     for (const s of [-1, 1]) box(LD, 0.014, 0.112, 0.112, s * 0.1, 1.415, -0.168, { col: 1.2 });
-    b.box('paint_dark', 0.115, 0.125, 0.06, -0.035, 1.265, -0.172, { ch: 0.02, col: 1.3 });                          // mess tin
-    for (const s of [-1, 1]) box(U, 0.034, 0.03, 0.012, s * 0.042, 1.548, 0.068, { rz: s * 0.5, col: 0.45 });        // collar patches
+    if (!F) { b.box('paint_dark', 0.115, 0.125, 0.06, -0.035, 1.265, -0.172, { ch: 0.02, col: 1.3 });                // mess tin
+      for (const s of [-1, 1]) box(U, 0.034, 0.03, 0.012, s * 0.042, 1.548, 0.068, { rz: s * 0.5, col: 0.45 }); }    // collar patches
     on('spine');
     if (kind !== 's') { b.box('steel_dark', 0.02, 0.2, 0.15, 0.2, 0.915, -0.045, { ch: 0.008, rz: -0.06 }); b.cyl('planks_dark', 0.014, 0.014, 0.2, 0.2, 1.06, -0.045, { seg: 6 });      // entrenching tool
       b.box('steel_dark', 0.02, 0.3, 0.032, 0.208, 0.875, 0.035, { ch: 0.006, rz: -0.06, rx: 0.1 }); }                // bayonet scabbard
@@ -115,7 +117,11 @@
     sph(SK, 0.03, 0, 1.586, 0.064, 0.95, 0.62, 0.8, 0.92, 8, 5);                                                    // chin
     for (const s of [-1, 1]) sph(SK, 0.03, s * 0.047, 1.636, 0.056, 0.75, 1.05, 0.7, 0.93, 6, 5);                    // cheeks
     sph(SK, 0.07, 0, 1.64, -0.066, 1.05, 0.55, 0.55, 0.22, 8, 5);                                                   // cropped hair at the nape
-    if (kind === 's') {      // soft field cap with a visor, short hair under it
+    if (F) {                 // a round steel pot with a net, its chinstrap hanging loose
+      lat('paint_olive', [[0.119, -0.036], [0.124, -0.012], [0.123, 0.03], [0.113, 0.068], [0.09, 0.1], [0.055, 0.122], [0, 0.13]], 16, 0, 1.672, -0.01, 0.97, 1.08, 0.95);
+      lat('canvas_dark', [[0.126, -0.03], [0.1255, 0.03], [0.115, 0.07], [0.091, 0.103], [0.055, 0.125], [0, 0.133]], 10, 0, 1.672, -0.01, 0.97, 1.08, 0.75);
+      for (const s of [-1, 1]) strap([s * 0.112, 1.64, 0.01], [s * 0.1, 1.575, 0.03], 0.013, 0.006);
+    } else if (kind === 's') {      // soft field cap with a visor, short hair under it
       b.add(new THREE.SphereGeometry(0.1, 10, 6, PI + 0.35, PI - 0.7, 0, 1.75), LD, MO.xf(0, 1.676, -0.008, 0, 0, 0, 0.95, 1.08, 1.07), 0.9);
       lat(U, [[0.108, 1.7], [0.111, 1.74], [0.113, 1.775], [0.106, 1.79], [0, 1.793]], 14, 0, 0, -0.008, 0.95, 1.08, 0.9);
       ell(U, 0.112, 0.112, 0.042, 0, 1.718, -0.008, 1.08, 0.8, 14);
@@ -141,8 +147,8 @@
     for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', H = J[n + 'Th'], K = J[n + 'Sh'], A = J[n + 'Ft'], x = H[0];
       on(n + 'Th'); lat(U, [[0.062, K[1]], [0.076, 0.7], [0.088, 0.86], [0.085, H[1] + 0.03]], 8, x, 0, 0, 1, 1, TR);
       on(n + 'Sh'); sph(U, 0.062, x, K[1], 0.005, 1, 1, 1, TR, 8, 5); seg(U, [x, 0.41, 0], [x, K[1], 0.0], 0.06, 0.062, 8, TR);
-      lat(LD, [[0.048, 0.07], [0.054, 0.16], [0.06, 0.32], [0.066, 0.43], [0.069, 0.45], [0.062, 0.452]], 10, x, 0, 0, 1, 1.05, 1.15);
-      on(n + 'Ft'); b.box(LD, 0.092, 0.075, 0.25, x, 0.045, 0.05, { ch: 0.025, col: 1.15 }); box(LD, 0.096, 0.022, 0.26, x, 0.011, 0.05, { col: 0.6 }); }
+      lat(BT, [[0.048, 0.07], [0.054, 0.16], [0.06, 0.32], [0.066, 0.43], [0.069, 0.45], [0.062, 0.452]], 10, x, 0, 0, 1, 1.05, 1.15);
+      on(n + 'Ft'); b.box(BT, 0.092, 0.075, 0.25, x, 0.045, 0.05, { ch: 0.025, col: 1.15 }); box(BT, 0.096, 0.022, 0.26, x, 0.011, 0.05, { col: 0.6 }); }
     // --- weapon, built around its grip (the gun bone's origin)
     on('gun'); const g = J.gun, gb = (mat, w, h, d, x, y, z, o) => box(mat, w, h, d, g[0] + x, g[1] + y, g[2] + z, o);
     const gc = (mat, r1, r2, h, x, y, z, n, col) => b.cyl(mat, r1, r2, h, g[0] + x, g[1] + y, g[2] + z, { rx: PI / 2, seg: n || 8, col: col });
@@ -348,7 +354,7 @@
       const b = this.b, g = this.group; g.position.set(this.x, this.y, this.z);
       if (!this.alive) { this.fall(dt); return; }
       this._d0 = null; g.rotation.set(0, this.h, 0); dt = MO.clamp(dt || 0.016, 1e-4, 0.1);
-      const K = GS[this.kind], L = MO.lerp, sat = MO.sat, TAU = PI * 2;
+      const K = GS[this.kind] || GS.r, L = MO.lerp, sat = MO.sat, TAU = PI * 2;
       // --- gait: own stride phase (advanced from this.ph, so stride length suits the speed), direction from real motion
       if (this._gx === undefined) { this._gx = this.x; this._gz = this.z; this._gph = this.ph; this._gp = Math.random() * TAU; this._vx = 0; this._vz = 1; }
       const mx = this.x - this._gx, mz = this.z - this._gz, dph = this.ph - this._gph; this._gx = this.x; this._gz = this.z; this._gph = this.ph;
@@ -435,6 +441,16 @@
   }
 
   EN.spawn = (kind, x, z, o) => { const s = new Soldier(kind, x, z, o); EN.list.push(s); return s; };
+  /* figures on the same rig that are not the enemy (the squad): made here, kept out of the list, moved and posed by
+     whoever owns them. drive: walk toward tx,tz at sp metres a second (0 stands), turn to face, raise the weapon, kneel. */
+  EN.actor = (kind, x, z) => new Soldier(kind, x, z, {});
+  EN.drive = (s, dt, tx, tz, sp, face, aim, crouch, pitch) => {
+    s.state = sp > 2 ? 'combat' : 'idle'; s.speed = MO.damp(s.speed, sp, 8, dt);
+    if (s.speed > 0.05) { const wd = Math.hypot(tx - s.x, tz - s.z) || 1; MO.phys.move(tmp, s.x + (tx - s.x) / wd * s.speed * dt, 0, s.z + (tz - s.z) / wd * s.speed * dt, 0.3, 1.7); s.x = tmp.x; s.z = tmp.z;
+      s.ph += s.speed * dt * (sp > 2 ? 2.3 : 3.0); s.y = MO.damp(s.y, MO.phys.floor(s.x, 0, s.z, 0.2), 14, dt); }
+    s.h += MO.angDiff(s.h, face) * Math.min(1, dt * (aim ? 9 : 5)); s.aim = MO.damp(s.aim, aim ? 1 : 0, 7, dt); s.crouch = MO.damp(s.crouch, crouch ? 1 : 0, 7, dt); s.duck = 0;
+    s.pitch = MO.damp(s.pitch, pitch || 0, 8, dt); s.flinch = Math.max(0, s.flinch - dt * 4); s.pose(dt, sp, 0);
+  };
   EN.clear = () => { EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
   EN.alive = () => { let n = 0; for (const s of EN.list) if (s.alive) n++; return n; };
   /* a shout: soldiers within r of x,z learn where the player was */
