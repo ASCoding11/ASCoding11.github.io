@@ -88,7 +88,7 @@
         '  vec3 body = mix(uShallow, uDeep, sh) * (0.35 + 0.65 * max(uSunDir.y, 0.15)) * (uZenith*0.8 + uHorizon*0.5);',
         '  body += uShallow * 0.25 * pow(max(dot(-V, uSunDir), 0.0), 3.0) * (1.0 - sh);',   // light through the shallows
         '  vec3 col = mix(body, refl, fres);',
-        '  vec3 H = normalize(uSunDir + V); float spec = pow(max(dot(N, H), 0.0), 380.0) * 18.0 + pow(max(dot(N, H), 0.0), 40.0) * 0.18;',
+        '  vec3 H = normalize(uSunDir + V); float spec = pow(max(dot(N, H), 0.0), 300.0) * 7.0 + pow(max(dot(N, H), 0.0), 40.0) * 0.2;',
         '  col += uSunCol * spec * smoothstep(-0.02, 0.1, uSunDir.y);',
         '  float foamN = vn(vW.xz*1.7 + uTime*0.4) * vn(vW.xz*0.6 - uTime*0.2);',
         '  float foam = smoothstep(0.9, 0.0, depth) * smoothstep(0.15, 0.5, foamN + 0.35*sin(uTime*1.3 + depth*9.0));',
