@@ -32,17 +32,20 @@
     } catch (e) { MO.errors.push(String(e && e.stack || e)); $('boot-sub').textContent = 'Could not start: ' + (e && e.message || e); console.error(e); }
   }
 
+  let deployT = 0;      // a deploy is fading in: a second click (a double-click on Deploy or Retry) must not start the mission twice
   function deploy(fromCp) {
+    if (deployT) return;
     MO.audio.init(); MO.audio.setVolume(MO.settings.vol); MO.audio.play('ui_click');
     $('fade').classList.add('on');
-    setTimeout(() => { show(''); M.begin(!!fromCp); MO.R.warm();      // (behind the fade: anything this mission adds is compiled before the first frame of play)
+    deployT = setTimeout(() => { deployT = 0; show(''); M.begin(!!fromCp); MO.R.warm();      // (behind the fade: anything this mission adds is compiled before the first frame of play)
       // back in from a checkpoint: straight into play (the opening title card and radio lines are for a fresh start)
       if (fromCp && M.hasCp()) { M.state = 'play'; document.getElementById('intro').classList.remove('on'); } else M.intro();
       MO.hud.show(true); MO.input.active = true; MO.input.lock(); MO.audio.pause(false); MO.audio.setRain(1); MO.audio.setMusic(true); $('fade').classList.remove('on'); }, 650);
   }
   function pause(on) { if (on) { if (M.state !== 'play' && M.state !== 'intro') return; M.prev = M.state; M.state = 'pause'; MO.input.active = false; MO.input.unlock(); MO.audio.pause(true); $('p-obj').textContent = MO.T(MO.missions.current.title) + ': ' + MO.T(MO.missions.current.objective(M).title); show('pause'); }
     else { M.state = M.prev || 'play'; show(''); MO.input.active = true; MO.input.lock(); MO.audio.pause(false); last = performance.now(); } }
-  function toTitle() { M.state = 'title'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); MO.R.hideWeapon = true; MO.enemies.clear(); MO.squad.clear(); MO.audio.pause(false); MO.audio.setMusic(false); MO.audio.setRain(0.5); MO.audio.setIntensity(0); show('title'); }
+  function toTitle() { if (deployT) { clearTimeout(deployT); deployT = 0; $('fade').classList.remove('on'); }      // (Retry, then Quit before the fade is over: quitting wins)
+    M.state = 'title'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); MO.R.hideWeapon = true; MO.enemies.clear(); MO.squad.clear(); MO.audio.pause(false); MO.audio.setMusic(false); MO.audio.setRain(0.5); MO.audio.setIntensity(0); show('title'); }
   MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; MO.input.unlock(); show(s); });
 
   function titleText(def) {

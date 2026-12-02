@@ -42,11 +42,18 @@
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     let wheelAt = 0; addEventListener('wheel', (e) => { if (I.active && I.locked && Math.abs(e.deltaY) > 20 && performance.now() - wheelAt > 350) { wheelAt = performance.now(); I.swapP = true; } }, { passive: true });
     addEventListener('mousemove', (e) => { if (I.locked && I.active) { I.lx += e.movementX || 0; I.ly += e.movementY || 0; } });
-    document.addEventListener('pointerlockchange', () => { const was = I.locked; I.locked = document.pointerLockElement === canvas; if (was && !I.locked && I.active) I.pauseP = true; });
+    // The mouse was let go. If the player did it (Esc), that is a pause. If the game did it (the death screen, a menu), it is
+    // not: the browser reports it a moment later, and on a slow machine that moment can be after you are back in play
+    // (Retry), which used to pause the game by itself. Back in play and still wanting the mouse: ask for it again.
+    document.addEventListener('pointerlockchange', () => { const was = I.locked; I.locked = document.pointerLockElement === canvas;
+      if (I.locked) selfExit = false;
+      else if (selfExit) { selfExit = false; if (I.active) I.lock(); }
+      else if (was && I.active) I.pauseP = true; });
     if (MO.touch) touch();
   };
   I.lock = () => { if (MO.touch) return; try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
-  I.unlock = () => { try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) {} };
+  let selfExit = false;      // the game itself asked the browser to let the mouse go; the change it reports next is not the player's Esc
+  I.unlock = () => { try { if (document.pointerLockElement) { selfExit = true; document.exitPointerLock(); } } catch (e) {} };
   /* called once per frame before the game reads the state */
   I.poll = (dt) => {
     if (!MO.touch || !stick.on) { I.mx = (K('KeyD') ? 1 : 0) - (K('KeyA') ? 1 : 0); I.my = (K('KeyW') ? 1 : 0) - (K('KeyS') ? 1 : 0); }

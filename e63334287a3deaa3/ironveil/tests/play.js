@@ -6,6 +6,7 @@
      node e63334287a3deaa3/ironveil/tests/play.js nightdrop       one mission
      node e63334287a3deaa3/ironveil/tests/play.js --skill human   the weaker player (slow to react, wobbly aim, sees less far)
      node e63334287a3deaa3/ironveil/tests/play.js --numbers       only the shooting numbers
+     node e63334287a3deaa3/ironveil/tests/play.js --menus         only the menus and retries
      BASE=http://localhost:8000 node ...                          a server somewhere else
 
    What it does, per mission, in headless Chromium (Playwright, already installed in the cloud workspace):
@@ -14,9 +15,14 @@
    2. walk: a scripted player follows ROUTES below by the game's own path grid, fights what it can see, plants the
       charges and holds where the mission ends, coming back in from checkpoints when it dies. The mission must end
       'done'. It uses no cover, so its deaths say little about a person's; they do show a checkpoint that kills you
-      on arrival (a loop) or a place nobody can get past (stuck).
+      on arrival (a loop) or a place nobody can get past (stuck). When it stalls it prints what it saw: the game's state,
+      its health and ammunition, the soldier it was looking at, whether there was a path, the nearest soldiers.
    Once: the shooting numbers. The time-to-kill table from MO.TUNE; full-auto round counts at 20, 30, 60 and 144
    frames a second (must match the gun's rate within one round); aim sensitivity against the field-of-view ratio.
+   Once, when no mission is named: the menus and retries. The game letting the mouse go must not pause it when the
+   browser reports that late, and the player letting it go (Esc) must; a double-click on Deploy or on Retry starts the
+   mission once; Retry and then Quit ends at the title; and four retries leave the same number of textures and
+   geometries on the graphics card as two.
 
    ROUTES are waypoints through each map: [x, z] walk there; ['use', id] go to that target and hold E; ['wait', x, z, s]
    go there and wait (a fuse); ['hold', x, z] go there and stay (a mission that ends by itself); ['exit'] walk to the
@@ -32,7 +38,7 @@ const ROUTES = {
 };
 const SKILLS = { ace: { see: 60, seeHot: 60, react: 0.35, turn: 4.2, wob: 0.011, tol: 0.035, retreat: 0 }, human: { see: 30, seeHot: 60, react: 0.6, turn: 2.6, wob: 0.03, tol: 0.05, retreat: 35 } };
 const argv = process.argv.slice(2), opt = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : d; };
-const BASE = process.env.BASE || 'http://localhost:8765', skill = opt('skill', 'ace'), only = argv.find((a) => ROUTES[a]), numbersOnly = argv.includes('--numbers');
+const BASE = process.env.BASE || 'http://localhost:8765', skill = opt('skill', 'ace'), only = argv.find((a) => ROUTES[a]), numbersOnly = argv.includes('--numbers'), menusOnly = argv.includes('--menus');
 let failed = 0; const fail = (m) => { failed++; console.log('  FAIL ' + m); }, pass = (m) => console.log('  ok   ' + m);
 
 /* runs in the page: takes over the input each frame and plays */
@@ -71,6 +77,16 @@ function installBot([route, SK]) {
     if (Math.hypot(w[0] - P.pos.x, w[1] - P.pos.z) < 1.1) { B.i++; B.path = null; return; }
     goTo(w[0], w[1], dt); };
 }
+const inPlay = () => window.MO && (MO.mission.state === 'play' || MO.mission.state === 'intro');
+/* runs in the page when the walk stalls: what the scripted player was doing and what was around it, so a stall can be told
+   apart (a soldier it can see but not hit, no path, a mission that will not end, a game that is not in play) */
+function stall() {
+  const B = window.__bot, P = MO.player, M = MO.mission, t = B.tgt, w = B.route[B.i], f1 = (v) => +(+v).toFixed(1), st = M.state_ ? M.state_() : {};
+  const near = MO.enemies.list.filter((e) => e.alive).map((e) => ({ kind: e.kind + (e.mg ? ' mg' : ''), state: e.state, x: f1(e.x), z: f1(e.z), far: f1(Math.hypot(e.x - P.pos.x, e.z - P.pos.z)), duck: f1(e.duck || 0) })).sort((a, b) => a.far - b.far).slice(0, 4);
+  const to = w && typeof w[0] === 'number' ? [w[0], w[1]] : w && (w[0] === 'wait' || w[0] === 'hold') ? [w[1], w[2]] : null, path = to ? MO.phys.path(P.pos.x, P.pos.z, to[0], to[1]) : null;
+  return { game: M.state, alive: P.alive, health: P.hp | 0, ammo: MO.weapon.ammo + '/' + MO.weapon.reserve, input: MO.input.active, step: w, pathPoints: path ? path.length : null,
+    sees: t ? { kind: t.kind + (t.mg ? ' mg' : ''), state: t.state, x: f1(t.x), z: f1(t.z), duck: f1(t.duck || 0), seenFor: f1(B.seenT) } : null, hurtT: f1(B.hurtT || 0), done: M.done, exitOpen: M.exitOpen(), mission: st, soldiersAlive: MO.enemies.alive(), nearest: near };
+}
 /* runs in the page: the shooting numbers */
 function numbers() {
   const out = { ttk: [], rate: [], ads: [] }, T = MO.TUNE, P = MO.player, I = MO.input, W = MO.weapon, S = MO.settings; P.god = true; MO.enemies.clear();
@@ -89,32 +105,59 @@ function numbers() {
     await ctx.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); } catch (e) {} });
     const page = await ctx.newPage(), errs = []; page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); page.on('pageerror', (e) => errs.push(e.message));
     await page.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock=1&m=' + mission, { waitUntil: 'load' }); await page.waitForFunction('window.__ready === true', null, { timeout: 180000 });
-    await page.evaluate(() => window.__mo.deploy(false)); await page.waitForTimeout(900); await page.evaluate(() => window.__mo.step(150));
+    await page.evaluate(() => window.__mo.deploy(false)); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => window.__mo.step(150));
     return { page, ctx, errs }; };
+  const guard = async (fn) => { try { await fn(); } catch (e) { fail('the check stopped: ' + String((e && e.message) || e).split('\n')[0]); } };      // (a browser that dies or a wait that runs out is a failure, not the end of the run)
 
-  { console.log('shooting numbers'); const { page, ctx, errs } = await open('nightdrop'); const n = await page.evaluate(numbers);
+  if (!menusOnly) await guard(async () => { console.log('shooting numbers'); const { page, ctx, errs } = await open('nightdrop'); const n = await page.evaluate(numbers);
     for (const r of n.ttk) { const line = r.gun + ' on ' + r.target + ' (' + r.hp + '): ' + r.shots + ' rounds, ' + r.s + ' s'; if (r.auto && (r.s < 0.2 || r.s > 0.5)) fail(line + ', outside 0.2 to 0.5 s'); else pass(line); }
     for (const r of n.rate) (Math.abs(r.rounds - r.want) <= 1 ? pass : fail)('full auto at ' + r.fps + ' frames a second: ' + r.rounds + ' rounds in 10 s (the gun fires ' + r.want.toFixed(1) + ')');
     for (const r of n.ads) (Math.abs(r.ratio - r.want) < 0.01 ? pass : fail)('aim turn ratio at field of view ' + r.fov + ': ' + r.ratio + ' (wanted ' + r.want + ')');
-    if (errs.length) fail('console errors: ' + errs.slice(0, 3).join(' | ')); await ctx.close(); }
+    if (errs.length) fail('console errors: ' + errs.slice(0, 3).join(' | ')); await ctx.close(); });
 
-  for (const mission of numbersOnly ? [] : (only ? [only] : Object.keys(ROUTES))) {
+  if (menusOnly || (!only && !numbersOnly)) await guard(async () => { console.log('menus and retries'); const { page, ctx, errs } = await open('nightdrop');
+    const ev = (f, a) => page.evaluate(f, a), wait = (ms) => page.waitForTimeout(ms), click = (id) => ev((id) => document.getElementById(id).click(), id), back = () => page.waitForFunction(inPlay, null, { timeout: 120000 });
+    const toPlay = () => ev(() => { for (let i = 0; i < 40 && MO.mission.state === 'intro'; i++) __mo.step(30); __mo.step(30); });      // past the opening lines
+    const die = async () => { await ev(() => { const P = MO.player; MO.mission.checkpoint({ x: P.pos.x, z: P.pos.z, yaw: P.yaw }); __mo.step(20); window.__begins = 0; P.damage(999, 0, 0); });
+      await page.waitForFunction(() => MO.mission.state === 'dead', null, { timeout: 30000 }); await wait(1700); };      // (the death screen comes up 1.5 s after you fall)
+    await ev(() => { window.__begins = 0; const b = MO.mission.begin; MO.mission.begin = function () { window.__begins++; return b.apply(this, arguments); }; }); await toPlay();
+    // the mouse: the game's own release, reported after play is back on (what a slow machine does after Retry), and the player's
+    if (!(await ev(() => !!document.pointerLockElement))) console.log('  skip the mouse checks: this browser did not hand over the mouse');
+    else { await ev(() => { const I = MO.input; I.active = false; I.unlock(); I.active = true; }); await wait(600); await ev(() => __mo.step(5));
+      ((await ev(inPlay)) ? pass : fail)('the game letting the mouse go, reported late, does not pause it'); await ev(() => { if (MO.mission.state === 'pause') __mo.pause(false); }); await wait(500);
+      if (!(await ev(() => !!document.pointerLockElement))) console.log('  skip the Esc check: the mouse was not handed back');
+      else { await ev(() => document.exitPointerLock()); await wait(600); await ev(() => __mo.step(5)); ((await ev(() => MO.mission.state)) === 'pause' ? pass : fail)('the mouse let go without the game asking (what Esc does) pauses it'); await ev(() => __mo.pause(false)); await wait(300); } }
+    // double-clicks, and Quit while a Retry is still fading in
+    await click('b-quit'); await wait(300); await ev(() => { window.__begins = 0; }); await click('b-deploy'); await wait(250); await click('b-deploy'); await back(); await wait(1100);
+    { const n = await ev(() => window.__begins); (n === 1 ? pass : fail)('a double-click on Deploy starts the mission ' + (n === 1 ? 'once' : n + ' times')); }
+    await toPlay(); await die(); await click('b-retry'); await wait(250); await click('b-retry'); await back(); await wait(1100);
+    { const n = await ev(() => [window.__begins, MO.mission.retries]); (n[0] === 1 && n[1] === 1 ? pass : fail)('a double-click on Retry brings the mission back ' + (n[0] === 1 ? 'once' : n[0] + ' times') + ' and counts ' + n[1] + ' retry'); }
+    await toPlay(); await die(); await click('b-retry'); await wait(150); await click('b-dquit'); await wait(1500);
+    { const n = await ev(() => [window.__begins, MO.mission.state]); (n[0] === 0 && n[1] === 'title' ? pass : fail)('Retry, then Quit before the fade is over: ' + (n[0] === 0 && n[1] === 'title' ? 'at the title' : 'the mission began ' + n[0] + ' time(s) and the game is in "' + n[1] + '"')); }
+    // retries must not leave anything behind on the graphics card (each soldier's skeleton owns a texture)
+    await ev(() => __mo.deploy(false)); await back(); await toPlay(); const mem = [];
+    for (let k = 0; k < 4; k++) { await die(); await ev(() => __mo.deploy(true)); await back(); mem.push(await ev(() => { __mo.step(60); const m = MO.R.renderer.info.memory; return m.textures + ' textures and ' + m.geometries + ' geometries'; })); }
+    (mem[3] === mem[1] ? pass : fail)('retries leave nothing behind on the graphics card: ' + (mem[3] === mem[1] ? mem[3] + ' after the second and after the fourth' : mem.join(', then ')));
+    const moErrs = await ev(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
+
+  for (const mission of numbersOnly || menusOnly ? [] : (only ? [only] : Object.keys(ROUTES))) await guard(async () => {
     console.log(mission + ' (' + skill + ')'); const { page, ctx, errs } = await open(mission);
     const bad = await page.evaluate(() => window.__mo.reach()); (bad.length ? fail : pass)('reach: ' + (bad.length ? bad.join(', ') : 'everything can be walked to'));
     await page.evaluate(installBot, [ROUTES[mission], SKILLS[skill]]);
-    let last = '', stuck = 0, r = null, deaths = 0, end = 'ran out of time';
+    let last = '', stuck = 0, r = null, deaths = 0, end = 'ran out of time', why = null;
     for (let k = 0; k < 900; k++) {
       r = await page.evaluate(() => { __mo.step(150); const B = window.__bot, P = MO.player, M = MO.mission; return { st: M.state, i: B.i, x: +P.pos.x.toFixed(1), z: +P.pos.z.toFixed(1), t: M.time | 0, kills: MO.enemies.kills, hold: B.route[B.i] && B.route[B.i][0] === 'hold' }; });
-      if (r.st === 'dead') { deaths++; if (deaths > 40) { end = 'died 40 times'; break; } await page.waitForTimeout(1700); await page.evaluate(() => __mo.deploy(true)); await page.waitForTimeout(900);
+      if (r.st === 'dead') { deaths++; if (deaths > 40) { end = 'died 40 times'; break; } await page.waitForTimeout(1700); await page.evaluate(() => __mo.deploy(true)); await page.waitForFunction(inPlay, null, { timeout: 120000 });      // (wait for the game, not for a fixed time: a loaded machine is slow to come back in)
         await page.evaluate(() => { const B = window.__bot, P = MO.player; B.path = null; B.spot = null; B.waitT = 0; let best = B.i, bd = 1e9;      // carry on from the step nearest where it came back in
           B.route.forEach((w, j) => { if (j > B.i || typeof w[0] !== 'number') return; const d = Math.hypot(w[0] - P.pos.x, w[1] - P.pos.z); if (d < bd) { bd = d; best = j; } }); B.i = best; }); continue; }
       if (r.st === 'done') { end = 'done'; break; }
+      if (r.st === 'pause') { end = 'the game paused itself at step ' + r.i + ' (' + r.x + ', ' + r.z + ')'; why = await page.evaluate(stall); break; }
       const key = r.i + '|' + r.x + '|' + r.z + '|' + r.kills; stuck = key === last ? stuck + 1 : 0; last = key;
-      if (stuck > (r.hold ? 60 : 24)) { end = 'stuck at step ' + r.i + ' (' + r.x + ', ' + r.z + ')'; break; }
+      if (stuck > (r.hold ? 60 : 24)) { end = 'stuck at step ' + r.i + ' (' + r.x + ', ' + r.z + ')'; why = await page.evaluate(stall); break; }
     }
-    (end === 'done' ? pass : fail)('walk: ' + end + ' after ' + (r ? r.t : 0) + ' s of play, ' + deaths + ' deaths');
+    (end === 'done' ? pass : fail)('walk: ' + end + ' after ' + (r ? r.t : 0) + ' s of play, ' + deaths + ' deaths'); if (why) console.log('       what it saw: ' + JSON.stringify(why));
     const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | '));
     await ctx.close();
-  }
-  await browser.close(); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0);
+  });
+  await browser.close().catch(() => {}); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0);
 })();
