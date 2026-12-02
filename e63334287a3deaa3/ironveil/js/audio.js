@@ -461,6 +461,12 @@
     const a = k.noise(0.22); D.fade(a, k.n(0.01), k.n(0.18)); k.lp(a, 900); k.add(d, D.norm(a), 0.2, 0.004);
     return d;
   });
+  S('tank', { prio: 1, vol: 0.8, peak: 0.85 }, function (k) {          // an engine under load and the clatter of track links
+    const d = k.buf(2.6);
+    k.add(d, k.nz(2.6, 'lp', 110, 0.9, 3), 1, 0); k.add(d, k.nz(2.6, 'bp', 240, 2, 3), 0.35, 0);
+    for (let i = 0; i < 16; i++) k.add(d, k.metal(0.08, k.j(520, 0.15), [1, 1.7, 2.9], 0.018), 0.22, 0.05 + i * 0.158);
+    return d;
+  });
   S('ping', { vars: 2, prio: 2, vol: 0.5, jit: 0.03, peak: 0.8 }, function (k) {       // the rifle's empty clip springing out, then landing
     const d = k.buf(0.75), f = k.j(2650, 0.03);
     k.add(d, k.metal(0.6, f, [1, 1.52, 2.31, 3.07, 4.4], 0.11, 0.25), 1, 0); k.add(d, k.nz(0.012, 'hp', 4500, 0.7, 0.002), 0.5, 0);

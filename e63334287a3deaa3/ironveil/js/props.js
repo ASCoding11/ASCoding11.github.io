@@ -575,6 +575,20 @@
     b.cyl('steel_dark', 0.09, 0.09, wd + 1.3, 0.3, 0, 0, { rz: PI / 2, seg: 8 }); b.cyl(W, 0.2, 0.2, wd + 0.2, 0, 0, 0, { rz: PI / 2, seg: 8, col: 0.7 });
     b.build(g, { dynamic: true, ao: false }); return g;
   };
+  /* a medium tank of ours, plain olive with no markings, its nose toward +x: a group to drive along a road */
+  PR.tank = () => {
+    const g = new THREE.Group(), b = new MO.Builder(), O = 'paint_olive', S = 'steel_dark';
+    b.add(MO.extrude([[-2.9, 0.62], [2.3, 0.62], [2.95, 1.12], [2.35, 1.78], [-2.6, 1.78], [-2.9, 1.3]], 2.5), O);                                  // hull: sloped nose, flat deck
+    for (const s of [-1, 1]) { b.box('rubber', 5.9, 0.78, 0.52, 0, 0.42, s * 1.3, { ch: 0.3, col: 1.6 });                                              // tracks, road wheels, the guard over them
+      for (let i = 0; i < 6; i++) b.cyl(S, 0.27, 0.27, 0.56, -2.2 + i * 0.88, 0.36, s * 1.3, { rx: PI / 2, seg: 10, col: 1.3 });
+      b.cyl(S, 0.33, 0.33, 0.56, 2.72, 0.62, s * 1.3, { rx: PI / 2, seg: 10, col: 1.3 }); b.cyl(S, 0.3, 0.3, 0.56, -2.75, 0.56, s * 1.3, { rx: PI / 2, seg: 10, col: 1.3 });
+      b.box(O, 5.7, 0.06, 0.6, -0.05, 0.86, s * 1.32, { ch: 0.02, col: 0.9 }); b.box(O, 0.9, 0.34, 0.4, -1.7, 1.96, s * 0.95, { ch: 0.04, col: 0.85 }); }
+    b.cyl(O, 0.98, 1.14, 0.8, 0.35, 2.18, 0, { seg: 14 }); b.box(O, 0.5, 0.62, 1.0, 1.42, 2.16, 0, { ch: 0.1, col: 0.9 });                             // turret and mantlet
+    b.cyl(S, 0.06, 0.075, 2.7, 2.9, 2.18, 0, { rz: PI / 2, seg: 8, col: 1.4 }); b.cyl(O, 0.3, 0.32, 0.22, -0.05, 2.68, 0.35, { seg: 10, col: 0.9 });  // gun, cupola
+    b.box(S, 0.06, 0.06, 0.9, 0.3, 2.86, 0.35, { ch: 0.01, ry: 0.3 }); b.box(O, 0.7, 0.3, 2.2, -2.5, 1.5, 0, { ch: 0.05, col: 0.8 });                   // the hatch's gun, stowage on the tail
+    for (let i = 0; i < 4; i++) b.box(S, 0.05, 0.3, 0.36, 2.72 - i * 0.02, 1.2, -0.75 + i * 0.5, { rz: -0.72, ch: 0.01, col: 1.5 });                   // spare track links on the nose
+    b.build(g, { dynamic: true }); return g;
+  };
   /* a demolition charge strapped to the inside of a parapet (the parapet's face is local z = 0, the charge faces +z):
      blocks of explosive in a canvas wrap, a detonator, and two wires running off along the stone. "Blowing" it here
      means the wires have been cut: they drop away and the detonator hangs loose. */

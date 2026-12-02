@@ -117,6 +117,7 @@
       L.gates = WEST;
     },
     after: (L, S) => { L.wheel = PR.waterWheel(1.95, 0.9); L.wheel.position.set(2.2, 1.3, -15.5); S.add(L.wheel);
+      L.tank = PR.tank(); L.tank.visible = false; S.add(L.tank);
       L.mgw = { g: PR.mgGun(), s: null }; L.mgw.g.position.set(NEST.x + 0.85, 0.77, NEST.z); L.mgw.g.rotation.y = NEST.face; S.add(L.mgw.g); },
     marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 1; } }],
     objective: (M) => { const st = M.state_();
@@ -124,7 +125,7 @@
       return st.phase === 1 ? { title: 'Hold the bridge', count: 'Attacks beaten', done: st.beaten || 0, total: 3 } : { title: 'The bridge is held' }; },
     intro: (M) => { M.say(WHO, 'That bridge is the only one for ten miles that will carry a tank, and they have it wired to blow. Hale and Marsh are with you.', 6); M.say(WHO, 'Two charges on the parapets, one over each pier. Cut the wires on both before they think to use them.', 6); M.say(WHO, 'The river bank will take you most of the way in without being seen.', 4.5); },
     onBegin: (M, st) => {
-      shells.length = 0; mistT = 0; MO.level.mgw.s = MO.enemies.list.find((s) => s.mg) || null;
+      shells.length = 0; mistT = 0; MO.level.tank.visible = false; MO.level.mgw.s = MO.enemies.list.find((s) => s.mg) || null;
       ['Hale', 'Marsh'].forEach((n, i) => MO.squad.add(n, MO.player.pos.x + 1.6 + i * 1.4, MO.player.pos.z + 1.6));      // the two who joined you at the hamlet
       if (st.phase === 1) { MO.enemies.clear(); st.waveOn = false; st.lull = 5; }      // back in during the hold: the attack you fell in starts again
     },
@@ -151,10 +152,15 @@
           if (left === 0 || (left <= 1 && st.waveT > 75) || st.waveT > 170) {
             st.waveOn = false; st.beaten = n; M.objective(); A.play('objective', { vol: 0.7 });
             if (n < 3) { st.lull = 17; MO.hud.msg(MO.T('Counter-attack beaten')); M.say(WHO, n === 1 ? 'They are falling back. Restock and get set.' : 'Held. One more like that and the armour is with you.', 4.5); }
-            else { st.phase = 2; st.endT = 6; shells.length = 0; M.say(WHO, 'Armour on the east road. You held it. Stand down.', 5); }
+            else { st.phase = 2; st.endT = 9; st.tankX = 60; shells.length = 0; M.say(WHO, 'Armour on the east road. You held it. Stand down.', 5); }
           }
         }
-      } else if (st.phase === 2) { st.endT -= dt; if (st.endT <= 0 && P.alive) M.complete(); }
+      } else if (st.phase === 2) {        // the relief: a tank comes up the east road and stops short of the bridge
+        const T = MO.level.tank, was = st.tankX; st.tankX = Math.max(27, st.tankX - 4.6 * dt); T.visible = true; T.position.set(st.tankX, 0, roadZ(st.tankX)); T.rotation.y = Math.PI + Math.atan2(roadZ(st.tankX + 1) - roadZ(st.tankX - 1), 2);
+        if (st.tankX > 27) { st.tkT = (st.tkT || 0) - dt; if (st.tkT <= 0) { st.tkT = 2.4; A.play('tank', { x: st.tankX, y: 1.5, z: T.position.z, vol: 1 }); }
+          if (Math.random() < dt * 20) MO.fx.smoke.add({ x: st.tankX + 3, y: 0.3, z: T.position.z + (Math.random() < 0.5 ? -1.3 : 1.3), vx: 1.5, vy: 1 + Math.random(), vz: (Math.random() - 0.5), life: 1.2, size: 0.5, grow: 1.2, r: 0.09, g: 0.08, b: 0.07, a: 0.5, drag: 1.5, fade: 1 });
+          MO.fx.shake = Math.max(MO.fx.shake, 0.12 * MO.sat(1 - Math.hypot(st.tankX - P.pos.x, T.position.z - P.pos.z) / 40)); }
+        void was; st.endT -= dt; if (st.endT <= 0 && P.alive) M.complete(); }
       // --- mortar bombs: a thump in the west, then the bomb lands where you were standing
       for (let i = shells.length - 1; i >= 0; i--) { const s = shells[i]; s.t -= dt;
         if (s.t <= 0) { shells.splice(i, 1); MO.fx.explosion(s.x, 0.3, s.z, 0.9); A.play('explosion', { x: s.x, y: 1, z: s.z, vol: 1 }); const d = Math.hypot(s.x - P.pos.x, s.z - P.pos.z); if (d < 6.5) P.damage(50 * (1 - d / 6.5), s.x, s.z); } }

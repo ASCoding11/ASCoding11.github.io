@@ -193,6 +193,7 @@
         if (!st.holding) { if (d < 5 && P.alive) { st.holding = true; st.holdT = HOLD; M.checkpoint({ x: ex.x - 0.6, z: ex.z + 3.2, yaw: 3.14 }); MO.enemies.wave(3, 1); MO.enemies.shout(x, z, 300, x, z);
           M.say(WHO, 'Hold the cross. The rest of the stick is coming up the lane.', 4.5); M.objective(); } }
         else if (st.holdT > 0) {
+          if (!st.relief && st.holdT < 15) { st.relief = true; ['Reyes', 'Cole', 'Finn'].forEach((n, i) => MO.squad.add(n, laneX(-42) + i - 1, -42 - i * 1.6, true)); }      // the rest of the stick, up the lane
           if (d < 24) st.holdT -= dt; else if (!(st.warnT > MO.time)) { st.warnT = MO.time + 6; MO.hud.msg(MO.T('Stay near the cross')); }
           const s = Math.max(0, Math.ceil(st.holdT)); MO.hud.clock(MO.T('Hold: {t}', { t: '0:' + (s < 10 ? '0' : '') + s }));
           if (st.holdT <= 0) { MO.hud.clock(''); st.endT = 3.5; M.say(WHO, 'Friendlies on the lane. The guns are quiet. Good work.', 4); } }
