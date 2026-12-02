@@ -178,7 +178,7 @@
       if (M.done >= 3) { M.openExit(); M.say(WHO, 'That is all three. Rally at the wayside cross, north end of the lane. Move!', 5.5); }
       else if (M.done === 1) { bring([['r', 11.5, 16.5, -1.57], ['r', 19.5, 11.5, -1.57]]); M.say(WHO, 'One gun down, and now they know. The orchard next: a trench runs in through the gap in its wall.', 5.5); }
       else { bring([['r', -17.5, -27, 2.4], ['r', -21.5, -29.2, 0.3]]); M.say(WHO, 'Two down. Another machine gun covers the lane north. Go round by the west, through the ruined cottage.', 6); }
-      if (M.done < 3) { const m = MATES[M.done - 1]; st.squad = M.done; MO.squad.add(m[0], m[1], m[2]);       // the blast brings one of ours in: he is with you from here on
+      if (M.done < 3) { const m = MATES[M.done - 1]; st.squad = M.done; MO.squad.add(m[0], m[1], m[2], true);       // the blast brings one of ours in: he is with you from here on
         M.say('Pvt. ' + m[0], M.done === 1 ? 'Hale, second platoon! Saw the gun go up. I am with you.' : 'Marsh! Came down in the orchard wall. Lead on.', 4); }
     },
     update: (M, dt, st) => {
