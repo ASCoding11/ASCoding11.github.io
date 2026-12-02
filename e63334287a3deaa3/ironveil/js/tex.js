@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   const MO = window.MO;
-  MO.shared = { uWet: { value: 1 }, uTime: { value: 0 } };
+  MO.shared = { uWet: { value: 1 }, uTime: { value: 0 }, uFig: { value: new THREE.Vector3(0.09, 0.12, 0.19) } };      // uFig: the light that picks figures out (set by the mood: see sky.js)
 
   const LIB = `
 precision highp float;
@@ -177,7 +177,7 @@ void main(){
 
   // ---- the lines added to MeshStandardMaterial
   const FPARS = `
-varying vec3 vWP; uniform float uWet; uniform float uWetK; uniform float uMacro;
+varying vec3 vWP; varying float vFig; uniform vec3 uFig; uniform float uWet; uniform float uWetK; uniform float uMacro;
 float h3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
@@ -185,11 +185,11 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
 `;
   MO.patchStd = (m, o) => {
     o = o || {};
-    m.userData.u = { uWet: MO.shared.uWet, uWetK: { value: o.wet === undefined ? 1 : o.wet }, uMacro: { value: o.macro === undefined ? 0.5 : o.macro } };
+    m.userData.u = { uWet: MO.shared.uWet, uFig: MO.shared.uFig, uWetK: { value: o.wet === undefined ? 1 : o.wet }, uMacro: { value: o.macro === undefined ? 0.5 : o.macro } };
     m.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, m.userData.u, o.uniforms || {});
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;' + (o.vpars || '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.vbegin || ''))
-        .replace('#include <project_vertex>', '#include <project_vertex>\n vec4 wp4 = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wp4 = instanceMatrix * wp4;\n#endif\n vWP = (modelMatrix * wp4).xyz;' + (o.vmain || ''));
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying float vFig;' + (o.vpars || '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.vbegin || ''))
+        .replace('#include <project_vertex>', '#include <project_vertex>\n vec4 wp4 = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wp4 = instanceMatrix * wp4;\n#endif\n vWP = (modelMatrix * wp4).xyz;\n vFig = 0.0;\n#ifdef USE_SKINNING\n vFig = 1.0;\n#endif\n' + (o.vmain || ''));
       let f = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FPARS + (o.fpars || ''));
       f = f.replace('#include <map_fragment>', `
 #ifdef USE_MAP
@@ -204,7 +204,12 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     float wet = uWet * uWetK * mix(0.4 * smoothstep(0.3, 0.75, streak) + 0.18, 1.0, up);
     diffuseColor.rgb *= mix(1.0, 0.55, wet); roughnessFactor = mix(roughnessFactor, max(0.07, roughnessFactor * 0.32), wet); }
 ` + (o.fnormal || ''));
-      if (o.fend) f = f.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + o.fend);
+      // Figures (the only skinned meshes) get a thin rim of the mood's light on the edges turned away from you, more on what
+      // faces the sky: at night a soldier is otherwise a black shape against a black hedge, and he is what you must see first.
+      f = f.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+  if (vFig > 0.5) { float rimF = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 2.1); vec3 wNf = inverseTransformDirection(normal, viewMatrix);
+    reflectedLight.directDiffuse += uFig * (1.6 * rimF * (0.45 + 0.55 * saturate(wNf.y * 0.6 + 0.5)) + 0.07); }      // (and a trace of it all over, so he is never quite as black as what is behind him)
+` + (o.fend || ''));
       sh.fragmentShader = f;
     };
     m.customProgramCacheKey = () => 'mo-' + (o.key || 'std');

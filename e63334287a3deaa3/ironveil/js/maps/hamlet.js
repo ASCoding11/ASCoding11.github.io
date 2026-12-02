@@ -13,6 +13,10 @@
    - the guns are spiked in order A, B, C (each one is `locked` until the one before is done); more soldiers come out
      as you reach each position (the triggers in update), on top of the reinforcements each blast brings;
    - the mission ends by holding the wayside cross for 45 seconds (`exitHold`), not by touching it.
+   The beats, as intended intensity from 0 to 1 (keep a rest before each spike, and one before the last fight):
+   field 0.1 (quiet: learn to move) > field trench 0.4 > court 0.15 (checkpoint) > farmhouse 0.6 > gun A and its
+   reinforcements 0.8 > lane and orchard trench 0.6 > gun B 0.8 > crossroads 0.5 > ruin 0.6 > gun C 0.85 > the lane
+   north 0.5 > the cross 0.2 (ammunition, a breath) > the hold 1.0.
    Overhead: every gun still standing fires tracer into the cloud, shells burst up there, two searchlights sweep,
    and transports cross in ones and twos. Trench centre lines sit on half metres so the path grid has a free cell
    down the middle. */
