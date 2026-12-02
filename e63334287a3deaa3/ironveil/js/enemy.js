@@ -251,7 +251,7 @@
     alert(x, z, hard) { if (!this.alive) return; this.seen.x = x; this.seen.z = z; this.seen.t = MO.time; if (hard || this.state === 'combat') { if (this.state !== 'combat') { this.state = 'combat'; this.first = true; this.fireT = 0.7 + Math.random() * 0.9; this.path = null; } } else if (this.state !== 'combat') { this.state = 'alert'; this.goTo(x, z); this.searchT = 9; } }
     hit(dmg, head, dx, dz, silent) {
       if (!this.alive) return false; this.hp -= dmg; this.flinch = 1; const P = MO.player;
-      if (this.hp <= 0) { this.alive = false; this.state = 'dead'; this.deadT = 0; this.fallDir = Math.random() < 0.5 ? 1 : -1; this.fallYaw = Math.atan2(dx, dz); if (this.tok) { this.tok = false; EN.tokens--; }
+      if (this.hp <= 0) { this.alive = false; this.state = 'dead'; this.deadT = 0; this.fallDir = Math.random() < 0.5 ? 1 : -1; this.fallYaw = Math.atan2(dx, dz); this.fallFwd = this.speed > 2.2 || Math.random() < 0.25; if (this.tok) { this.tok = false; EN.tokens--; }
         EN.kills++; MO.audio && MO.audio.play('enemy_down', { x: this.x, y: 1, z: this.z, vol: 0.9 }); MO.emit('kill', this, head);
         if (Math.random() < 0.55) EN.drop(this.x, this.z); if (!silent) EN.shout(this.x, this.z, 22, P.pos.x, P.pos.z); return true; }
       this.alert(P.pos.x, P.pos.z, true); EN.shout(this.x, this.z, 26, P.pos.x, P.pos.z); return false;
@@ -414,21 +414,29 @@
       }
     }
     /* death: the pose at the moment of death eases into lying on the back (rolled a little to one side), the weapon
-       dropped beside the body; then still */
+       dropped beside the body; then still. A soldier hit on the run, and one in four of the rest, pitches forward
+       onto his face instead, one arm thrown out ahead of him. */
     fall(dt) {
       const b = this.b, g = this.group, t = MO.sat(this.deadT / 0.85), s = this.fallDir;
       if (!this._d0) {
         const d0 = this._d0 = { h: this.h, q: {}, p: {} }; NAMES.forEach((n) => { d0.q[n] = b[n].quaternion.clone(); d0.p[n] = b[n].position.clone(); });
-        const rel = MO.clamp(MO.angDiff(this.h, this.fallYaw + PI), -0.9, 0.9); d0.yaw = this.h + rel;
+        const fwd = this.fallFwd, rel = MO.clamp(MO.angDiff(this.h, this.fallYaw + PI), -0.9, 0.9); d0.yaw = fwd ? this.h : this.h + rel;
         const T = d0.t = {}, E = (n, x, y, z, o) => { T[n] = qE(new THREE.Quaternion(), x, y, z, o); };
-        E('hips', -1.5, 0, s * 0.22); E('spine', 0.12, 0, s * 0.08); E('chest', 0.06, s * 0.12, 0); E('head', 0.15, s * 0.75, 0.1 * s);
-        E('lUp', 0.3, 0, 1.15 + 0.2 * s, 'XYZ'); E('lFo', -0.35, 0, 0, 'XYZ'); E('lHa', 0, 0.4, 0); E('rUp', 0.25, 0, -0.95 + 0.25 * s, 'XYZ'); E('rFo', -0.8, 0.2, 0, 'XYZ'); E('rHa', 0, -0.5, 0);
-        E('lTh', -0.35 - 0.2 * s, 0, 0.12); E('lSh', 0.55 + 0.3 * s, 0, 0); E('lFt', 0.1, 0.45, 0); E('rTh', -0.12, 0, -0.1); E('rSh', 0.2, 0, 0); E('rFt', 0.1, -0.45, 0);
-        d0.hp = new THREE.Vector3(0.06 * s, 0.16, -0.52);
+        if (fwd) {      // face down, head turned to one side, the left arm out ahead, the right folded under, legs straight out behind
+          E('hips', 1.44, 0, s * 0.14); E('spine', -0.04, 0, s * 0.06); E('chest', -0.06, s * 0.1, 0); E('head', -0.1, s * 1.0, 0);
+          E('lUp', -2.5, 0, 0.45, 'XYZ'); E('lFo', -0.7, 0, 0, 'XYZ'); E('lHa', 0, 0.3, 0); E('rUp', -0.5, 0, -0.75, 'XYZ'); E('rFo', -1.3, 0, 0, 'XYZ'); E('rHa', 0, -0.3, 0);
+          E('lTh', 0.03, 0, 0.12); E('lSh', 0.06, 0, 0); E('lFt', 0.9, 0.3, 0); E('rTh', -0.02, 0, -0.16 - 0.06 * s); E('rSh', 0.1, 0, 0); E('rFt', 0.9, -0.3, 0);
+          d0.hp = new THREE.Vector3(0.05 * s, 0.15, 0.5);
+        } else {
+          E('hips', -1.5, 0, s * 0.22); E('spine', 0.12, 0, s * 0.08); E('chest', 0.06, s * 0.12, 0); E('head', 0.15, s * 0.75, 0.1 * s);
+          E('lUp', 0.3, 0, 1.15 + 0.2 * s, 'XYZ'); E('lFo', -0.35, 0, 0, 'XYZ'); E('lHa', 0, 0.4, 0); E('rUp', 0.25, 0, -0.95 + 0.25 * s, 'XYZ'); E('rFo', -0.8, 0.2, 0, 'XYZ'); E('rHa', 0, -0.5, 0);
+          E('lTh', -0.35 - 0.2 * s, 0, 0.12); E('lSh', 0.55 + 0.3 * s, 0, 0); E('lFt', 0.1, 0.45, 0); E('rTh', -0.12, 0, -0.1); E('rSh', 0.2, 0, 0); E('rFt', 0.1, -0.45, 0);
+          d0.hp = new THREE.Vector3(0.06 * s, 0.16, -0.52);
+        }
         // where the weapon ends up: on the ground on the right side, as seen from the chest's final frame
         const Mh = new THREE.Matrix4().compose(d0.hp, T.hips, ONE), Ms = new THREE.Matrix4().compose(b.spine.position, T.spine, ONE), Mc = new THREE.Matrix4().compose(b.chest.position, T.chest, ONE);
         Mh.multiply(Ms).multiply(Mc).invert();
-        const G = new THREE.Matrix4().compose(new THREE.Vector3(-0.5, 0.045, -0.3), qE(new THREE.Quaternion(), 0, 0.5, PI / 2), ONE);
+        const G = new THREE.Matrix4().compose(new THREE.Vector3(-0.5, 0.045, fwd ? 0.9 : -0.3), qE(new THREE.Quaternion(), 0, fwd ? 0.3 : 0.5, PI / 2), ONE);
         T.gun = new THREE.Quaternion(); d0.gp = new THREE.Vector3(); Mh.multiply(G).decompose(d0.gp, T.gun, new THREE.Vector3());
       }
       const d0 = this._d0, e = t * t * (3 - 2 * t), er = Math.pow(t, 1.6), bounce = this.deadT > 0.85 ? Math.sin(MO.sat((this.deadT - 0.85) / 0.22) * PI) * 0.06 : 0;

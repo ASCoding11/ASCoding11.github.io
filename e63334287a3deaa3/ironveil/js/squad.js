@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   const MO = window.MO, SQ = MO.squad = { list: [] };
-  const SLOT = [[-1.9, 2.8], [2.1, 3.6], [0.2, 5]], hit = {}, tmp = { x: 0, z: 0 };      // where each stands: metres to your right, metres behind you
+  const SLOT = [[-1.9, 2.8], [2.1, 3.6], [0.2, 5], [-3.8, 4.8], [4, 5.4]], hit = {}, tmp = { x: 0, z: 0 };      // where each stands: metres to your right, metres behind you
   SQ.clear = () => { SQ.list.forEach((f) => f.remove()); SQ.list.length = 0; };
   /* run: he starts a long way off and runs to you (for up to 40 s) instead of turning up at your side */
   SQ.add = (name, x, z, run) => { const f = MO.enemies.actor('f', x, z); f.name = name; f.slot = SQ.list.length % SLOT.length; f.shootT = 1 + Math.random(); f.scanT = 0; f.target = null; f.way = null; f.wi = 0; f.repathT = 0; f.runIn = run ? 40 : 0; SQ.list.push(f); return f; };
