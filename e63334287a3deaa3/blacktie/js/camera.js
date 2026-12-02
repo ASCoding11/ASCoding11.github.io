@@ -158,6 +158,9 @@
       var hit = W.ray(from.x, from.y, from.z, to.x, to.y, to.z, L + 0.25, { noWater: true, skip: function (b) { return b.see || b.y1 - b.y0 < 0.6; } });
       if (hit) want.copy(from).addScaledVector(to, Math.max(0.3, hit.t - 0.25));
       var gy = W.terrainH(want.x, want.z) + 0.25; if (want.y < gy) want.y = gy;
+      // over water the view stays above the surface (looking up while swimming used to dip it under, where there is no
+      // water to see, only the dry sea bed)
+      if (gy < 0.25 && want.y < 0.5) want.y = 0.5;
       cam.position.copy(want);
       cam.fov = C.fov;
     }
