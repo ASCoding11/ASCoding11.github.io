@@ -112,7 +112,7 @@
       if (dd % 45 === 0) { cctx.font = (dd % 90 === 0 ? '700 13px ' : '500 10px ') + '"Barlow Condensed", sans-serif'; cctx.fillText(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][dd / 45], x, 21); } }
     cctx.globalAlpha = 1; cctx.fillStyle = '#d9ad4e'; cctx.fillRect(w / 2 - 0.75, 0, 1.5, 10);
     // objective markers: on the compass and as diamonds in the world
-    const vw = MO.R.vw, vh = MO.R.vh;
+    const K = MO.uiK || 1, vw = MO.R.vw / K, vh = MO.R.vh / K;      // (the HUD is scaled as a whole: its own pixels are K screen pixels)
     const cm = [];
     for (const k of marks) { const m = k.m; if (m.hide) continue; const dx = m.x - P.pos.x, dz = m.z - P.pos.z, brg = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360; let rel = brg - heading; if (rel > 180) rel -= 360; if (rel < -180) rel += 360;
       cm.push({ x: w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, t: m.label + ' ' + Math.round(Math.hypot(dx, dz)) + 'm' }); }

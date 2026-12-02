@@ -54,6 +54,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 /* ---- HUD ---- */
 #hud{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;text-shadow:var(--shadow)}
+body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
 #hud.on{opacity:1}
 .h-obj{position:absolute;left:var(--gl);top:var(--gt);max-width:min(340px,46vw);border-left:2px solid var(--brass);padding:2px 0 3px 10px}
 .h-obj small{display:block;font-family:var(--f-type);font-size:10px;letter-spacing:.2em;color:var(--dim)}
@@ -175,6 +176,8 @@ body.touch .t-keys{display:none}
 .card h2{font-family:var(--f-stencil);font-weight:800;font-size:clamp(30px,6vw,46px);letter-spacing:.06em;margin:0 0 6px;line-height:1;text-transform:uppercase}
 .card p{font-family:var(--f-type);font-size:14px;line-height:1.5;color:var(--dim);margin:0 0 14px}
 .card .t-btns{margin-top:16px}
+/* Settings has a dozen rows: on a screen wide enough they go in two columns, so the card fits a 768-pixel-high laptop without scrolling */
+@media (min-width:700px){#settings .card{width:min(880px,100%);display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-content:start}#settings .card>h2,#settings .card>p,#settings .card>.t-btns{grid-column:1/-1}}
 .stats{display:grid;grid-template-columns:1fr auto;gap:7px 18px;font-family:var(--f-type);font-size:14px;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:14px}
 .stats dt{color:var(--dim);letter-spacing:.1em;text-transform:uppercase;font-size:12px}.stats dd{margin:0;text-align:right}
 .grade{font-family:var(--f-stencil);font-weight:800;font-size:44px;color:var(--brass);letter-spacing:.08em;line-height:1;text-transform:uppercase}
@@ -298,10 +301,13 @@ body.touch .t-keys{display:none}
     <label class="row"><span>Look speed</span><input type="range" id="s-sens" min="0.3" max="2.5" step="0.05"></label>
     <label class="row"><span>Field of view</span><input type="range" id="s-fov" min="60" max="95" step="1"></label>
     <label class="row"><span>Volume</span><input type="range" id="s-vol" min="0" max="1" step="0.05"></label>
+    <label class="row"><span>Music</span><input type="range" id="s-mus" min="0" max="1" step="0.05"></label>
     <label class="row"><span>Invert look up and down</span><input type="checkbox" id="s-inv"></label>
     <label class="row"><span>Blood effects</span><input type="checkbox" id="s-blood"></label>
     <label class="row"><span>Keys</span><select id="s-keys"><option value="mac">Mac: Shift aims, Control sprints</option><option value="classic">Classic: Shift sprints, right click aims</option></select></label>
     <label class="row"><span>Automatic reload</span><input type="checkbox" id="s-auto"></label>
+    <label class="row"><span>Camera shake</span><select id="s-shake"><option value="full">Full</option><option value="half">Half</option><option value="off">Off</option></select></label>
+    <label class="row"><span>Softer flashes</span><input type="checkbox" id="s-flash"></label>
     <div class="row"><span>Language</span><span data-lang-toggle></span></div>
     <p style="margin-top:12px">A change to Graphics takes effect when the page is opened again.</p>
     <div class="t-btns"><button class="btn go" id="b-sclose">Done</button></div>

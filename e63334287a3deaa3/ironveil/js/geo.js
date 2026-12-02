@@ -14,6 +14,7 @@
   // and edges catch a highlight without extra geometry
   MO.chamferBox = (w, h, d, c) => {
     c = Math.min(c === undefined ? 0.02 : c, w / 2, h / 2, d / 2);
+    if (MO.lightBoxes) return lightBox(w, h, d, c);
     const g = new THREE.BoxGeometry(w, h, d, 3, 3, 3), p = g.attributes.position, hx = w / 2 - c, hy = h / 2 - c, hz = d / 2 - c;
     // project every vertex onto a rounded box of radius c around the inner core
     for (let i = 0; i < p.count; i++) {
@@ -28,6 +29,20 @@
     return g;
   };
 
+  /* the same box with a single flat bevel: 44 triangles in place of 108. The level builder uses it on Low quality
+     (MO.lightBoxes is set while a mission's world is built), where a sandbag wall is hundreds of these; the shape and the
+     shared, blended normals are the same, only the roundness of the edge is less. The weapon and the figures keep the round one. */
+  function lightBox(w, h, d, c) {
+    const hx = w / 2 - c, hy = h / 2 - c, hz = d / 2 - c, P = [], I = [], id = (sx, sy, sz, f) => ((sx > 0 ? 4 : 0) + (sy > 0 ? 2 : 0) + (sz > 0 ? 1 : 0)) * 3 + f;
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) P.push(sx * w / 2, sy * hy, sz * hz, sx * hx, sy * h / 2, sz * hz, sx * hx, sy * hy, sz * d / 2);      // each corner: its point on the x, y and z face
+    const tri = (a, b, e) => { const ax = P[a * 3], ay = P[a * 3 + 1], az = P[a * 3 + 2], ux = P[b * 3] - ax, uy = P[b * 3 + 1] - ay, uz = P[b * 3 + 2] - az, vx = P[e * 3] - ax, vy = P[e * 3 + 1] - ay, vz = P[e * 3 + 2] - az;
+      const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, gx = ax + (ux + vx) / 3, gy = ay + (uy + vy) / 3, gz = az + (uz + vz) / 3;
+      if (nx * gx + ny * gy + nz * gz >= 0) I.push(a, b, e); else I.push(a, e, b); }, quad = (a, b, e, f) => { tri(a, b, e); tri(a, e, f); };      // (wound to face outward: the box is convex about its centre)
+    for (const s of [-1, 1]) { quad(id(s, -1, -1, 0), id(s, 1, -1, 0), id(s, 1, 1, 0), id(s, -1, 1, 0)); quad(id(-1, s, -1, 1), id(1, s, -1, 1), id(1, s, 1, 1), id(-1, s, 1, 1)); quad(id(-1, -1, s, 2), id(1, -1, s, 2), id(1, 1, s, 2), id(-1, 1, s, 2)); }      // faces
+    for (const a of [-1, 1]) for (const e of [-1, 1]) { quad(id(-1, a, e, 1), id(1, a, e, 1), id(1, a, e, 2), id(-1, a, e, 2)); quad(id(a, -1, e, 0), id(a, 1, e, 0), id(a, 1, e, 2), id(a, -1, e, 2)); quad(id(a, e, -1, 0), id(a, e, 1, 0), id(a, e, 1, 1), id(a, e, -1, 1)); }      // bevels
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) tri(id(sx, sy, sz, 0), id(sx, sy, sz, 1), id(sx, sy, sz, 2));      // corners
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+  }
   // lathe with a list of [radius, y] points
   MO.lathe = (pts, seg) => new THREE.LatheGeometry(pts.map((q) => new THREE.Vector2(q[0], q[1])), seg || 16);
   // extrude a 2D outline (array of [x,y]) along z by depth, optional holes (arrays of [x,y])

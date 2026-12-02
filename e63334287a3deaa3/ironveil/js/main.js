@@ -5,7 +5,13 @@
   let last = 0, back = 'title', frames = 0, booted = false;
   MO.time = 0;
   const screens = ['title', 'note', 'pause', 'dead', 'done', 'settings', 'controls', 'missions'];
-  function show(name) { screens.forEach((s) => $(s).classList.toggle('on', s === name)); MO.screen = name; }
+  const MAIN = { title: 'b-deploy', note: 'b-accept', pause: 'b-resume', dead: 'b-retry', done: 'b-next', settings: 'b-sclose', controls: 'b-cclose', missions: 'b-mclose' };
+  /* Every menu works from the keyboard: when one opens its main button takes the focus (Enter presses it, Tab moves on),
+     and when play starts nothing keeps the focus, so Space and Enter go to the game and not to a button left behind. */
+  function show(name) { screens.forEach((s) => $(s).classList.toggle('on', s === name)); MO.screen = name;
+    let b = $(MAIN[name]); if (b && b.hidden) b = $('b-again');
+    if (b && !MO.touch) setTimeout(() => { if (MO.screen === name) b.focus({ preventScroll: true }); }, 60);
+    else if (!name && document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur(); }
   const bootStep = (p, t) => { $('boot-bar').style.width = (p * 100) + '%'; if (t) $('boot-sub').textContent = MO.T(t); };
   const later = (fn) => new Promise((res) => setTimeout(() => { fn(); res(); }, 30));
 
@@ -17,7 +23,10 @@
       await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(def.mood); bootStep(0.15, 'Raising the storm'); });
       await later(() => { MO.level.build(def); bootStep(0.7, 'Building the map'); });
       await later(() => { MO.fx.init(); MO.fx.setDry(MO.props.dry); MO.weapon.init(); MO.actions.init(); MO.hud.init(); MO.input.init(canvas); bootStep(0.95, 'Checking the weapon'); });
-      await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); ui(); booted = true; bootStep(1); window.__ready = true;
+      await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); ui();
+        // one of each figure stands in front of the camera while the shaders are built, then goes (the programs stay)
+        const v = MO.missions.current.views[0], tmp = ['r', 's', 'f'].map((k, i) => MO.enemies.actor(k, v[3] + i * 0.8, v[5])); MO.R.camera.position.set(v[0], v[1], v[2]); MO.R.camera.lookAt(v[3], v[4], v[5]); MO.R.camera.updateMatrixWorld();
+        MO.R.warm(); tmp.forEach((s) => s.remove()); booted = true; bootStep(1); window.__ready = true;
         let ok = false; try { ok = localStorage.getItem('ironveil:terms') === '1'; } catch (e) {}
         M.state = 'title'; show(ok ? 'title' : 'note'); $('boot').classList.add('done'); requestAnimationFrame(frame); });
     } catch (e) { MO.errors.push(String(e && e.stack || e)); $('boot-sub').textContent = 'Could not start: ' + (e && e.message || e); console.error(e); }
@@ -26,7 +35,7 @@
   function deploy(fromCp) {
     MO.audio.init(); MO.audio.setVolume(MO.settings.vol); MO.audio.play('ui_click');
     $('fade').classList.add('on');
-    setTimeout(() => { show(''); M.begin(!!fromCp);
+    setTimeout(() => { show(''); M.begin(!!fromCp); MO.R.warm();      // (behind the fade: anything this mission adds is compiled before the first frame of play)
       // back in from a checkpoint: straight into play (the opening title card and radio lines are for a fresh start)
       if (fromCp && M.hasCp()) { M.state = 'play'; document.getElementById('intro').classList.remove('on'); } else M.intro();
       MO.hud.show(true); MO.input.active = true; MO.input.lock(); MO.audio.pause(false); MO.audio.setRain(1); MO.audio.setMusic(true); $('fade').classList.remove('on'); }, 650);
@@ -88,9 +97,12 @@
     $('s-q').addEventListener('change', (e) => { S.quality = e.target.value; MO.store(); });
     $('s-sens').addEventListener('input', (e) => { S.sens = +e.target.value; }); $('s-fov').addEventListener('input', (e) => { S.fov = +e.target.value; });
     $('s-vol').addEventListener('input', (e) => { S.vol = +e.target.value; if (MO.audio.ready) MO.audio.setVolume(S.vol); });
+    $('s-mus').value = typeof S.music === 'number' ? S.music : 0.8; $('s-mus').addEventListener('input', (e) => { S.music = +e.target.value; });
     $('s-inv').addEventListener('change', (e) => { S.invertY = e.target.checked; });
     $('s-keys').value = S.keys; $('s-auto').checked = S.autoReload !== false; keyLists();
     $('s-diff').value = S.diff || 'regular'; $('s-diff').addEventListener('change', (e) => { S.diff = e.target.value; MO.applyDiff(); MO.store(); });
+    $('s-shake').value = S.shake || 'full'; $('s-shake').addEventListener('change', (e) => { S.shake = e.target.value; MO.applyFeel(); MO.store(); });
+    $('s-flash').checked = !!S.flash; $('s-flash').addEventListener('change', (e) => { S.flash = e.target.checked; MO.applyFeel(); MO.store(); });
     $('s-keys').addEventListener('change', (e) => { S.keys = e.target.value; MO.store(); keyLists(); MO.input.reset(); });
     $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); $('s-blood').addEventListener('change', (e) => { S.blood = e.target.checked; });
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
@@ -98,12 +110,12 @@
     if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply(document.body);
   }
 
-  let tvi = 0, tvt = 0;
+  let tvi = 0, tvt = 0, pauseDrawn = 0;
   function frame(now, manual) {
     if (manual !== true) requestAnimationFrame(frame);
     let dt; if (manual === true) dt = 0.033; else { dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0.016)); last = now; } frames++;
     const P = MO.player, R = MO.R, I = MO.input, st = M.state;
-    if (st === 'pause') { R.render(MO.time, 0); return; }
+    if (st === 'pause') { if (now - pauseDrawn > 250) { pauseDrawn = now; R.render(MO.time, 0); } return; }      // paused: the picture behind the menu is still, so draw it four times a second (for a resize), not sixty
     MO.time += dt;
     if (st === 'play' || st === 'intro' || st === 'dead' || st === 'done') {
       I.poll(dt); if (st === 'intro') { I.fire = false; }
@@ -119,7 +131,8 @@
     }
     if (st !== 'title') R.mFinal.uniforms.uFade.value = 1;
     MO.fx.update(dt, MO.time); MO.level.update(MO.time); MO.sky.update(MO.time, dt);
-    if (MO.fx.shake > 0) { const s = MO.fx.shake * 0.02; R.camera.rotation.x += (Math.random() - 0.5) * s; R.camera.rotation.y += (Math.random() - 0.5) * s; R.camera.rotation.z += (Math.random() - 0.5) * s; }
+    if (MO.fx.shake > 0 && MO.shakeK > 0) { const t = Math.min(1, MO.fx.shake), k = t * t * MO.shakeK, a = MO.time * 18;      // trauma squared, as sums of sines at unrelated rates: a wobble, not a buzz
+      R.camera.rotation.x += 0.008 * k * (Math.sin(a * 1.7) + 0.5 * Math.sin(a * 4.1 + 1.3)); R.camera.rotation.y += 0.008 * k * (Math.sin(a * 2.3 + 0.7) + 0.5 * Math.sin(a * 3.7)); R.camera.rotation.z += 0.009 * k * Math.sin(a * 1.1 + 2.1); }
     if (MO.audio.ready) { const c = R.camera, e = c.matrixWorld.elements; c.updateMatrixWorld(); MO.audio.setListener(c.position.x, c.position.y, c.position.z, -e[8], -e[9], -e[10], e[4], e[5], e[6]);
       let dry = false; for (const b of MO.props.dry) if (P.pos.x > b.minX && P.pos.x < b.maxX && P.pos.z > b.minZ && P.pos.z < b.maxZ) dry = true; if (st !== 'title' && dry !== MO._dry) { MO._dry = dry; MO.audio.setRain(dry ? 0.45 : 1); } }
     if (manual !== true) R.render(MO.time, dt);

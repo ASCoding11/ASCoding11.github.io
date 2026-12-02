@@ -7,6 +7,7 @@
     speed: 0, aimK: 0, sprintK: 0, proneK: 0, slideT: 0, kickP: 0, kickY: 0, shots: 0, hits: 0, noise: 0, god: false };
   const RAD = 0.34, WALK = 3.8, RUN = 6.4, CROUCH = 1.9, AIM = 2.4, PRONE = 0.85, SLIDE = 8.6, tmp = { x: 0, z: 0 };
   let slx = 0, slz = 0;
+  const TP = (MO.TUNE = MO.TUNE || {}).player = { hp: 100, regenWait: 4, regen: 25 };      // health; seconds without a hit before it comes back; how much a second
   let bob = 0, stepD = 0, land = 0, lastHurt = -99, roll = 0, hurtK = 0, kp = 0, ky = 0, lag = 0;
   P.reset = (s) => { P.pos.set(s.x, 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.kickP = P.kickY = kp = ky = 0; P.shots = P.hits = 0; lastHurt = -99; hurtK = 0; land = 0; lag = 0; MO.input.crouch = false; MO.input.prone = false; };
   P.damage = (n, fx, fz) => {
@@ -18,7 +19,10 @@
   P.update = (dt) => {
     const I = MO.input, S = MO.settings, cam = MO.R.camera;
     if (P.alive) {
-      const sens = 0.0021 * S.sens * (1 - 0.45 * P.aimK) * (MO.touch ? 1.0 : 1);
+      // aiming narrows the view, so the same hand movement must turn you less: by the ratio of the two views (so a target
+      // crosses the sights at the same rate), times 0.8 to steady it. This follows the Field of view setting.
+      const adsFov = S.fov - (S.fov - 50) * 0.72, adsK = 0.8 * Math.tan(adsFov * Math.PI / 360) / Math.tan(S.fov * Math.PI / 360);
+      const sens = 0.0021 * S.sens * (1 - (1 - adsK) * P.aimK);
       P.yaw -= I.lx * sens; P.pitch = MO.clamp(P.pitch - I.ly * sens * (S.invertY ? -1 : 1), -1.45, 1.45);
       // want to stand up? only if there is room
       // slide: C while sprinting drops you low and carries you forward, then leaves you crouched
@@ -58,7 +62,7 @@
       if (stepD > stride) { stepD = 0; const g = MO.ground.at(P.pos.x, P.pos.z), kind = P.pos.y > 0.1 ? 'wood' : g.kind;
         const loud = P.proneK > 0.5 ? 0.1 : P.crouchK > 0.5 ? 0.25 : P.sprintK > 0.5 ? 1 : 0.55; MO.audio && MO.audio.play('step_' + kind, { vol: 0.35 + loud * 0.5 }); P.noise = Math.max(P.noise, loud); MO.emit('step', kind, loud); } }
     P.noise = Math.max(0, P.noise - dt * 1.5);
-    if (P.alive && MO.time - lastHurt > 4 && P.hp < 100) P.hp = Math.min(100, P.hp + 25 * dt);
+    if (P.alive && MO.time - lastHurt > TP.regenWait && P.hp < TP.hp) P.hp = Math.min(TP.hp, P.hp + TP.regen * dt);
     hurtK = Math.max(0, hurtK - dt * 0.9); land = Math.max(0, land - dt * 4.5);
     // camera
     kp = MO.damp(kp, P.kickP, 30, dt); ky = MO.damp(ky, P.kickY, 30, dt); P.kickP = MO.damp(P.kickP, 0, 9, dt); P.kickY = MO.damp(P.kickY, 0, 9, dt);

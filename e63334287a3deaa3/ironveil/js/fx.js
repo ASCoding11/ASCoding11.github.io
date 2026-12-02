@@ -94,7 +94,7 @@
   };
   F.setDry = (boxes) => { const u = rain.material.uniforms.uDry.value; for (let i = 0; i < 3; i++) { const b = boxes[i]; if (b) u[i].set(b.minX, b.minZ, b.maxX, b.maxZ); else u[i].set(1e6, 1e6, 1e6, 1e6); } };
   /* a short flash of light: x, y, z, [r,g,b], intensity, reach, seconds */
-  F.light = (x, y, z, c, i, d, dur) => { let best = lights[0]; for (const l of lights) if (l.userData.t <= 0) { best = l; break; } else if (l.userData.t < best.userData.t) best = l;
+  F.light = (x, y, z, c, i, d, dur) => { i *= MO.flashK || 1; let best = lights[0];      // (Settings, Softer flashes: every flash of light is dimmed) for (const l of lights) if (l.userData.t <= 0) { best = l; break; } else if (l.userData.t < best.userData.t) best = l;
     best.position.set(x, y, z); best.color.setRGB(c[0], c[1], c[2]); best.distance = d; best.userData.t = best.userData.d = dur; best.userData.i = i; best.intensity = i; };
   const M4 = new THREE.Matrix4(), T = new THREE.Vector3(), B = new THREE.Vector3(), Nn = new THREE.Vector3(), SC = new THREE.Vector3(1, 1, 1), E = new THREE.Euler(), dq = new THREE.Quaternion();
   F.decal = (x, y, z, nx, ny, nz, size, chip) => {
@@ -125,6 +125,10 @@
     if (tag !== 'cloth') F.decal(x, y, z, nx, ny, nz, 0.055 + R01() * 0.03, tag === 'metal' ? 0.3 : 1);
   };
   F.muzzleSmoke = (x, y, z, dx, dy, dz) => { smoke.add({ x: x, y: y, z: z, vx: dx * 2.5 + rr(0.4), vy: dy * 2.5 + 0.4, vz: dz * 2.5 + rr(0.4), life: 0.6 + R01() * 0.5, size: 0.08, grow: 0.7, r: 0.3, g: 0.3, b: 0.32, a: 0.16, drag: 3, grav: -0.3 }); };
+  /* camera shake: F.shake is a 0..1 "trauma" that decays; the frame loop (main.js) turns its square into a smooth wobble, so a
+     light knock barely moves the view and a heavy one punches. A blast sets it by distance; a hit on you adds to it. */
+  F.jolt = (v) => { F.shake = Math.min(1, F.shake + v); };
+  MO.on('hurt', (n) => F.jolt(0.1 + n / 90));
   F.explosion = (x, y, z, s) => {
     s = s || 1; F.light(x, y + 1.2, z, [1, 0.6, 0.25], 60 * s, 42 * s, 0.7); F.shake = Math.max(F.shake, 1.2 * s * MO.sat(1.4 - Math.hypot(x - MO.player.pos.x, z - MO.player.pos.z) / 40));
     for (let i = 0; i < 26; i++) add.add({ x: x + rr(1), y: y + 0.4 + R01() * 1.2, z: z + rr(1), vx: rr(9) * s, vy: (2 + R01() * 8) * s, vz: rr(9) * s, life: 0.35 + R01() * 0.5, size: (0.9 + R01() * 1.4) * s, grow: 3.5, r: 7, g: 3.2, b: 0.8, a: 1, drag: 3.5 });
@@ -136,7 +140,7 @@
   let fireT = 0, splashT = 0;
   F.update = (dt, time) => {
     add.update(dt); smoke.update(dt);
-    F.shake = Math.max(0, F.shake - dt * 1.6);
+    F.shake = Math.max(0, Math.min(1, F.shake) - dt * 1.1);
     for (const l of lights) { const u = l.userData; if (u.t > 0) { u.t -= dt; l.intensity = u.t > 0 ? u.i * (u.t / u.d) * (u.t / u.d) : 0; } }
     // brass
     const u = shells.userData;

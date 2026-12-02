@@ -10,8 +10,10 @@
     P.reset(); PR.lights.length = 0; PR.dry.length = 0; PR.fires.length = 0; PR.seed(def.seed || 6644);
     MO.ground.build(def.paint, def.flow);
     L.def = def; L.posts = []; L.gates = []; L.targets = [];
+    MO.lightBoxes = R.Q.name === 'low';      // (see lightBox in geo.js)
     def.build(b, L, MO.rng((def.seed || 6644) + 33));
     PR.backdrop(b, def.backdrop || 118);
+    MO.lightBoxes = false;
     L.meshes = b.build(S, { chunk: 40 });
     P.add(b.colliders);
     // the world's edge: you cannot leave the map
@@ -47,12 +49,17 @@
       const x = (rnd() - 0.5) * 124, z = (rnd() - 0.5) * 156; if (rnd() > reeds(x, z)) continue;
       const c = 0.8 + rnd() * 0.8; tuft(x, z, 0.75 + rnd() * 0.75, 0.05, 0.14, 0.3, 1.5 * c, 1.35 * c, 0.6 * c);
     }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P.subarray(0, k * 27), 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N.subarray(0, k * 27), 3));
-    geo.setAttribute('uv', new THREE.BufferAttribute(U.subarray(0, k * 18), 2)); geo.setAttribute('color', new THREE.BufferAttribute(C.subarray(0, k * 27), 3));
+    // one mesh for each 52 m square of the map, so what is behind the camera is not drawn (a tuft is 27 numbers of position)
+    const CELL = 52, cells = {}; for (let t = 0; t < k; t++) { const key = Math.floor(P[t * 27] / CELL) + ',' + Math.floor(P[t * 27 + 2] / CELL); (cells[key] = cells[key] || []).push(t); }
     const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(0.05, 0.065, 0.03), roughness: 0.55, metalness: 0, vertexColors: true, side: THREE.DoubleSide });
     MO.patchStd(m, { wet: 0, macro: 0.8, key: 'blade', uniforms: { uTime: MO.shared.uTime }, vpars: 'uniform float uTime;',
       vbegin: 'float gw = sin(uTime * 1.3 + position.x * 0.21 + position.z * 0.17) * 0.6 + sin(uTime * 3.1 + position.x * 1.3) * 0.4; transformed.x += uv.y * (0.05 + 0.09 * gw); transformed.z += uv.y * 0.05 * gw;' });
-    const mesh = new THREE.Mesh(geo, m); mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; S.add(mesh); L.grass = mesh;
+    L.grass = new THREE.Group(); L.grass.matrixAutoUpdate = false; S.add(L.grass);
+    for (const key in cells) { const ts = cells[key], n = ts.length, p = new Float32Array(n * 27), nn = new Float32Array(n * 27), u = new Float32Array(n * 18), c = new Float32Array(n * 27);
+      ts.forEach((t, i) => { p.set(P.subarray(t * 27, t * 27 + 27), i * 27); nn.set(N.subarray(t * 27, t * 27 + 27), i * 27); u.set(U.subarray(t * 18, t * 18 + 18), i * 18); c.set(C.subarray(t * 27, t * 27 + 27), i * 27); });
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(p, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nn, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(u, 2)); geo.setAttribute('color', new THREE.BufferAttribute(c, 3));
+      geo.computeBoundingSphere(); geo.boundingSphere.radius += 1.5;      // (blades lean in the wind)
+      const mesh = new THREE.Mesh(geo, m); mesh.receiveShadow = true; mesh.matrixAutoUpdate = false; L.grass.add(mesh); }
   }
   let lastT = 0;
   L.update = (time) => {
