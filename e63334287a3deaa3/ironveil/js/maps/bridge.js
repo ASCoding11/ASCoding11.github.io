@@ -136,6 +136,9 @@
     },
     update: (M, dt, st) => {
       const P = MO.player, W = MO.weapon, A = MO.audio, EN = MO.enemies;
+      // --- the roadblock at the east end is cleared: a checkpoint, behind the sentry box where the far gun cannot see you
+      if (!st.cpE && !M.done && !st.phase && P.pos.x > 8 && P.pos.x < 22 && Math.abs(P.pos.z) < 14 && !EN.list.some((s) => s.alive && s.x > 6 && Math.hypot(s.x - P.pos.x, s.z - P.pos.z) < 26)) {
+        st.cpE = true; M.checkpoint({ x: 18.9, z: 5.7, yaw: 1.57 }); M.say(WHO, 'The roadblock is clear. Now the bridge: mind the gun at the far end.', 4.5); }
       if (st.phase === 1) {
         // --- the ammunition at the east sandbags: walk up to it
         st.supT = Math.max(0, (st.supT || 0) - dt);

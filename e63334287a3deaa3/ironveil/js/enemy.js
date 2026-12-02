@@ -378,7 +378,7 @@
       // --- shoot
       if (this.state === 'combat' && this.los && this.aim > 0.8 && P.alive) { this.fireT -= dt;
         if (this.fireT <= 0) { if (!this.tok && (EN.tokens < 3 || this.mg)) { this.tok = true; EN.tokens++; this.burst = this.mg ? 9 + ((Math.random() * 6) | 0) : this.kind === 's' ? 4 : 1; }
-          if (this.tok) { this.shoot(d); this.burst--; if (this.burst > 0) this.fireT = this.mg ? 0.085 : 0.115; else { this.tok = false; EN.tokens--; this.fireT = this.mg ? 1.2 + Math.random() * 1.3 : this.kind === 's' ? 1.1 + Math.random() * 1.2 : 1.9 + Math.random() * 1.3; } }
+          if (this.tok) { this.shoot(d); this.burst--; if (this.burst > 0) this.fireT = this.mg ? 0.085 : 0.115; else { this.tok = false; EN.tokens--; this.fireT = this.mg ? 1.2 + Math.random() * 1.3 : this.kind === 's' ? 1.1 + Math.random() * 1.2 : 1.7 + Math.random() * 1.2; } }
           else this.fireT = 0.25; } }
       else if (this.tok) { this.tok = false; EN.tokens--; }
       this.flinch = Math.max(0, this.flinch - dt * 4);
@@ -389,11 +389,11 @@
     }
     shoot(d) {
       const P = MO.player, A = MO.audio, my = this.y + 1.42 - this.crouch * 0.45, mx = this.x + Math.sin(this.h) * 0.7, mz = this.z + Math.cos(this.h) * 0.7;
-      let p = MO.clamp(0.78 - d * 0.013, 0.14, 0.72) * (P.speed > 4.5 ? 0.55 : 1) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.8 : 1) * (this.first ? 0.35 : 1) * (this.mg ? 0.4 : this.kind === 's' ? 0.55 : 1) * (MO.diffK || 1); this.first = false;
+      let p = MO.clamp(0.78 - d * 0.013, 0.14, 0.72) * (P.speed > 4.5 ? 0.55 : 1) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.8 : 1) * (this.first ? 0.45 : 1) * (this.mg ? 0.4 : this.kind === 's' ? 0.55 : 1) * (MO.diffK || 1); this.first = false;
       const ty = P.pos.y + P.eye - 0.35; let hx = P.pos.x, hy = ty, hz = P.pos.z; const good = Math.random() < p;
       if (!good) { const a = Math.random() * 6.28, r = 0.6 + Math.random() * 1.6; hx += Math.cos(a) * r; hy += (Math.random() - 0.4) * 1.3; hz += Math.sin(a) * r; }
       let dx = hx - mx, dy = hy - my, dz = hz - mz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
-      if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, false); P.damage(this.mg ? 8 : this.kind === 's' ? 7 : 17, this.x, this.z); }
+      if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, false); P.damage(this.mg ? 9 : this.kind === 's' ? 8 : 22, this.x, this.z); }
       else { const far = MO.phys.ray(mx, my, mz, dx, dy, dz, 120, hit, true) ? hit.t : 120; MO.fx.tracer(mx, my, mz, mx + dx * far, my + dy * far, mz + dz * far, false);
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); }
         if (far > l - 1) A && A.play('whiz', { x: hx, y: hy, z: hz, vol: 0.8 }); }
