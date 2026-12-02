@@ -71,7 +71,7 @@
     btn('t-aim', () => { aimToggle = !aimToggle; I.aim = aimToggle; document.getElementById('t-aim').classList.toggle('held', aimToggle); });
     btn('t-reload', () => { I.reloadP = true; }); btn('t-jump', () => { I.jumpP = true; });
     btn('t-crouch', () => { I.crouch = !I.crouch; document.getElementById('t-crouch').classList.toggle('held', I.crouch); });
-    btn('t-use', () => { I.use = true; }, () => { I.use = false; }); btn('t-nade', () => { I.nadeP = true; }); btn('t-pause', () => { I.pauseP = true; });
+    btn('t-use', () => { I.use = true; }, () => { I.use = false; }); btn('t-nade', () => { I.nadeP = true; }); btn('t-map', () => { I.mapP = true; }); btn('t-pause', () => { I.pauseP = true; });
     ui.addEventListener('pointerdown', (e) => {
       if (!I.active || e.target !== ui) return; e.preventDefault();
       if (e.clientX < innerWidth * 0.42 && stick.id < 0) { stick.id = e.pointerId; stick.on = true; stick.ox = e.clientX; stick.oy = e.clientY; base.style.left = e.clientX + 'px'; base.style.top = e.clientY + 'px'; base.classList.add('on'); nub.style.transform = 'translate(-50%,-50%)'; }

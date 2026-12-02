@@ -467,5 +467,58 @@
     return { group: group, head: head, light: light, beam: beam, H: H };
   };
 
+  // ---- mission 3: the river bridge
+  /* a low stone bridge along x, from x0 to x1 at z, over a river in flood: the water laps the crowns of its arches.
+     The deck is 0.36 m up (DECK), reached by a ramp at each end, so soldiers and the path grid cross it like ground
+     (anything under 0.42 m is walked over). Parapets either side, pointed piers, the dark slivers of the arches at
+     the waterline. Unseen walls just outside the parapets stop anyone climbing off into the river. Returns the piers' x. */
+  PR.DECK = 0.36;
+  PR.bridge = (b, x0, x1, z, w) => {
+    w = w || 5.4; const D = PR.DECK, len = x1 - x0, cx = (x0 + x1) / 2, hw = w / 2, pz = hw - 0.25, R = 3.3, top = D + 0.95;
+    b.box('cobble', len, D, w - 1, cx, D / 2, z, { ch: 0 }); b.col(cx, D / 2, z, len, D, w - 1, 'stone');
+    for (const s of [-1, 1]) {      // ramps: a sloped slab to look at, three low steps to stand on
+      const ex = s > 0 ? x1 : x0; b.box('cobble', Math.hypot(R, D), 0.24, w - 1, ex + s * R / 2, D / 2 - 0.12, z, { rz: -s * Math.atan2(D, R), ch: 0 });
+      for (let k = 0; k < 3; k++) b.col(ex + s * (k + 0.5) * R / 3, D * (3 - k) / 8, z, R / 3, D * (3 - k) / 4, w - 1, 'stone');
+      for (const q of [-1, 1]) { b.box('stone', 0.85, top + 0.45, 0.85, ex + s * 0.7, (top + 0.45) / 2, z + q * pz, { ch: 0.05, col: 0.9 }); b.box('stone', 1.0, 0.16, 1.0, ex + s * 0.7, top + 0.5, z + q * pz, { ch: 0.04, col: 1.15 }); b.col(ex + s * 0.7, (top + 0.5) / 2, z + q * pz, 0.9, top + 0.55, 0.9, 'stone'); } }
+    const n = Math.max(2, Math.round(len / 5.4)), piers = [];
+    for (const q of [-1, 1]) {
+      b.box('stone', len + 0.6, top, 0.5, cx, top / 2, z + q * pz, { ch: 0.04 }); b.col(cx, top / 2, z + q * pz, len + 0.6, top, 0.5, 'stone');
+      const cn = Math.round(len / 0.62);        // coping stones along the top
+      for (let i = 0; i < cn; i++) { if (rnd() < 0.05) continue; b.add(LOW ? new THREE.BoxGeometry(len / cn * 0.94, 0.14 + rnd() * 0.05, 0.6) : MO.chamferBox(len / cn * 0.94, 0.14 + rnd() * 0.05, 0.6, 0.04), 'stone', xf(x0 + (i + 0.5) * len / cn, top + 0.06, z + q * pz, jit(0.05), jit(0.05), jit(0.05)), 0.85 + rnd() * 0.35); }
+      b.box('stone', len + 0.3, 0.12, 0.62, cx, D - 0.02, z + q * (pz + 0.03), { ch: 0.03, col: 0.75 });      // string course at deck level
+      for (let i = 1; i < n; i++) { const px = x0 + i * len / n;       // piers with pointed cutwaters, and between them the tops of the arches
+        b.add(MO.extrude([[-0.95, 0], [0.95, 0], [0, 1.5]], top - 0.25), 'stone', xf(px, (top - 0.25) / 2, z + q * (pz + 0.25), q * PI / 2, 0, 0), 0.85);
+        b.add(MO.extrude([[-1.05, 0], [1.05, 0], [0, 1.6]], 0.14), 'stone', xf(px, top - 0.2, z + q * (pz + 0.25), q * PI / 2, 0, 0), 1.15); if (q < 0) piers.push(px); }
+      for (let i = 0; i < n; i++) { const ax = x0 + (i + 0.5) * len / n, aw = len / n / 2 - 1.15;
+        b.add(new THREE.CircleGeometry(1, 14, 0, PI), 'void', xf(ax, 0, z + q * (pz + 0.262), 0, q < 0 ? PI : 0, 0, aw, 0.3, 1));
+        for (let k = 0; k < 7; k++) { const a = (k + 0.5) / 7 * PI; b.box('stone', 0.34, 0.2, 0.08, ax + Math.cos(a) * (aw + 0.12), Math.sin(a) * 0.4, z + q * (pz + 0.27), { rz: a + PI / 2, ch: 0.02, col: 1.1 + rnd() * 0.25 }); } }
+      const g = { minX: x0 - 0.3, maxX: x1 + 0.3, minY: 0, maxY: 3.6, minZ: z + q * (hw + 0.2) - 0.15, maxZ: z + q * (hw + 0.2) + 0.15, tag: 'stone', thin: true, hide: true }; b.colliders.push(g);
+    }
+    return piers;
+  };
+  /* a mill's water wheel, its axle along x: returns a group to turn about x */
+  PR.waterWheel = (r, wd) => {
+    const g = new THREE.Group(), b = new MO.Builder(), W = 'planks_dark';
+    for (const s of [-1, 1]) { b.add(new THREE.TorusGeometry(r, 0.07, 5, 20), W, xf(s * wd / 2, 0, 0, 0, PI / 2, 0), 0.7); b.add(new THREE.TorusGeometry(r * 0.55, 0.05, 4, 14), W, xf(s * wd / 2, 0, 0, 0, PI / 2, 0), 0.7);
+      for (let k = 0; k < 4; k++) b.box(W, 0.07, r * 2, 0.1, s * wd / 2, 0, 0, { rx: k * PI / 4, ch: 0, col: 0.8 }); }
+    for (let k = 0; k < 14; k++) { const a = k / 14 * PI * 2; b.box('planks', wd + 0.1, 0.46, 0.05, 0, Math.cos(a) * (r - 0.2), Math.sin(a) * (r - 0.2), { rx: a, ch: 0, col: 0.6 + rnd() * 0.3 }); }
+    b.cyl('steel_dark', 0.09, 0.09, wd + 1.3, 0.3, 0, 0, { rz: PI / 2, seg: 8 }); b.cyl(W, 0.2, 0.2, wd + 0.2, 0, 0, 0, { rz: PI / 2, seg: 8, col: 0.7 });
+    b.build(g, { dynamic: true, ao: false }); return g;
+  };
+  /* a demolition charge strapped to the inside of a parapet (the parapet's face is local z = 0, the charge faces +z):
+     blocks of explosive in a canvas wrap, a detonator, and two wires running off along the stone. "Blowing" it here
+     means the wires have been cut: they drop away and the detonator hangs loose. */
+  PR.target.charge = () => {
+    const group = new THREE.Group(), wires = new THREE.Group(), cut = new THREE.Group(), b = new MO.Builder(), wb = new MO.Builder(), cb = new MO.Builder(); group.add(wires); group.add(cut);
+    b.box('burlap', 0.56, 0.36, 0.2, 0, 0.5, 0.11, { ch: 0.04, col: 0.8 }); for (let i = 0; i < 4; i++) b.box('paint_tan', 0.115, 0.3, 0.09, -0.195 + i * 0.13, 0.5, 0.2, { ch: 0.012, col: 1.3 + (i % 2) * 0.3 });
+    for (const y of [0.4, 0.6]) b.box('leather_dark', 0.6, 0.035, 0.27, 0, y, 0.13, { ch: 0.006 });
+    b.box('steel_dark', 0.06, 0.5, 0.03, -0.31, 0.62, 0.02, { ch: 0.004 }); b.box('steel_dark', 0.06, 0.5, 0.03, 0.31, 0.62, 0.02, { ch: 0.004 });      // hooks over the coping
+    wb.cyl('brass', 0.011, 0.011, 0.11, 0.06, 0.7, 0.2, { seg: 6 });
+    for (const [o, mat] of [[0, 'paint_red'], [0.03, 'paint_dark']]) wb.add(MO.tube([[0.06 + o, 0.75, 0.2], [0.2 + o, 0.9, 0.12 + o], [0.8, 0.99 + o, 0.07], [2.2, 0.97 + o, 0.06], [3.6, 0.99 + o, 0.07]], 0.016, 5), mat, null, mat === 'paint_red' ? 2.2 : 1);
+    cb.cyl('brass', 0.011, 0.011, 0.11, 0.09, 0.56, 0.24, { seg: 6, rz: 0.9 }); for (const [o, mat] of [[0, 'paint_red'], [0.03, 'paint_dark']]) cb.add(MO.tube([[0.13 + o, 0.58, 0.24], [0.2 + o, 0.5, 0.26], [0.22 + o, 0.36, 0.25]], 0.011, 4), mat);
+    b.build(group, { dynamic: true, ao: false }); wb.build(wires, { dynamic: true, ao: false, cast: false }); cb.build(cut, { dynamic: true, ao: false, cast: false }); cut.visible = false;
+    return { group: group, r: 0, h: 0, my: PR.DECK + 1.45, blow: () => { wires.visible = false; cut.visible = true; }, mend: () => { wires.visible = true; cut.visible = false; } };
+  };
+
   void jit;
 })();

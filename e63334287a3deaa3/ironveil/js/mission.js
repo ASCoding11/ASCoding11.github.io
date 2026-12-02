@@ -1,7 +1,9 @@
 /* Midnight Ops: the mission runner. The mission file (MO.missions.current) gives the map, the targets and the script
    hooks; this runs the parts every mission shares: planting charges (stand at a target, look at it, hold E for
    2.4 s; the fuse burns 6 s), the blast, checkpoints after each blast, the way out, music intensity, the heartbeat,
-   death, failing, and the graded debrief. */
+   death, failing, and the graded debrief. A target marked `instant` has no fuse or blast: it is done the moment the
+   hold completes (cutting wires). A mission's script can also make a checkpoint itself (M.checkpoint) and end the
+   mission itself (M.complete). */
 (function () {
   'use strict';
   const MO = window.MO, M = MO.mission = { state: 'boot', time: 0, retries: 0, done: 0, opt: 0 }, T = MO.T;
@@ -21,7 +23,8 @@
     const o = D().objective(M), tg = MO.level.targets;
     MO.hud.objective(T('Objective'), T(exitOn ? (D().exitTitle || o.title) : o.title), o.done || 0, o.total || 0, o.count ? T(o.count) : '');
     MO.hud.setMarks(tg.map((t) => ({ x: t.x, z: t.z, y: t.my, label: T(t.label), opt: t.optional, get hide() { return t.planted || (t.hidden && t.hidden(M)); } }))
-      .concat([{ x: MO.level.exit.x, z: MO.level.exit.z, y: 1.8, label: T(D().exitLabel || 'Exit'), exit: true, get hide() { return !exitOn; } }]));
+      .concat([{ x: MO.level.exit.x, z: MO.level.exit.z, y: 1.8, label: T(D().exitLabel || 'Exit'), exit: true, get hide() { return !exitOn; } }])
+      .concat(D().marks ? D().marks(M) : []));       // a mission's own markers (a supply point)
   }
   M.objective = setObjective;
   /* (re)start: from the top, or from the last checkpoint */
@@ -43,16 +46,23 @@
     const s = document.getElementById('intro'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); MO.audio.play('mission_start', { vol: 0.8 }); MO.audio.setRain(1); MO.audio.setMusic(true);
     if (def.intro) def.intro(M); };
 
+  /* a checkpoint: what is done so far, where to come back in, and the mission's own state */
+  M.checkpoint = (pos) => { cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; };
+  /* a target is dealt with: count it, make a checkpoint, tell the mission */
+  function finish(t) {
+    const def = D(); t.k.blow(false); t.destroyed = true;
+    if (t.optional) M.opt++; else M.done++;
+    M.checkpoint(t.cp || { x: t.x + (t.x > 0 ? -9 : 9), z: t.z + 1, yaw: 0 });
+    if (def.onBlow) def.onBlow(M, t, st);
+    if (cp) cp.st = Object.assign({}, st);
+    setObjective();
+  }
   function blow(t) {
-    const P = MO.player, A = MO.audio, def = D();
-    MO.fx.explosion(t.x, 0.6, t.z, t.big || 1.2); A.play('explosion', { x: t.x, y: 1, z: t.z, vol: 1 }); t.k.blow(false); t.destroyed = true;
+    const P = MO.player, A = MO.audio;
+    MO.fx.explosion(t.x, 0.6, t.z, t.big || 1.2); A.play('explosion', { x: t.x, y: 1, z: t.z, vol: 1 });
     const d = Math.hypot(t.x - P.pos.x, t.z - P.pos.z); if (d < 7.5) P.damage(130 * (1 - d / 7.5), t.x, t.z);
     for (const s of MO.enemies.list) if (s.alive && Math.hypot(s.x - t.x, s.z - t.z) < 5) s.hit(200, false, s.x - t.x, s.z - t.z);
-    if (t.optional) M.opt++; else M.done++;
-    cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: t.cp || { x: t.x + (t.x > 0 ? -9 : 9), z: t.z + 1, yaw: 0 }, st: null };
-    if (def.onBlow) def.onBlow(M, t, st);
-    cp.st = Object.assign({}, st);
-    setObjective();
+    finish(t);
   }
   M.update = (dt) => {
     const P = MO.player, L = MO.level, I = MO.input, A = MO.audio, def = D();
@@ -66,7 +76,9 @@
     if (active && P.alive) {
       if (I.use) { prog += dt / HOLD; tickT -= dt; if (tickT <= 0) { tickT = 0.16; A.play('plant_tick', { vol: 0.6 }); } } else prog = Math.max(0, prog - dt * 1.6);
       MO.hud.prompt(T(active.verb || 'Hold to plant the charge'), MO.sat(prog));
-      if (prog >= 1) { active.planted = true; fuses.push({ t: active, f: active.fuse || FUSE }); A.play('plant_done', { vol: 0.9 }); A.play('fuse', { x: active.x, y: 1, z: active.z }); MO.hud.msg(T('Charge set. Get clear!')); prog = 0; active = null; setObjective(); }
+      if (prog >= 1) { const t = active; t.planted = true; prog = 0; active = null; A.play('plant_done', { vol: 0.9 });
+        if (t.instant) { if (t.doneMsg) MO.hud.msg(T(t.doneMsg)); finish(t); }
+        else { fuses.push({ t: t, f: t.fuse || FUSE }); A.play('fuse', { x: t.x, y: 1, z: t.z }); MO.hud.msg(T('Charge set. Get clear!')); setObjective(); } }
     } else MO.hud.prompt('', 0);
     // --- fuses
     let ft = 0;

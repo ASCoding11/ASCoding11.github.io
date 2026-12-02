@@ -30,6 +30,7 @@
     line: 'You came down three miles off the drop zone. The flak battery in this hamlet is tearing up the second wave. Spike its three guns, then reach the rally point.',
     views: [[-3.5, 1.7, 20.5, -20, 1.6, 17], [2.5, 1.6, 4, -1, 1.5, -14], [1.5, 1.65, -27, -12, 2.2, -44]],
     paint: paint,
+    mapNotes: [[-20.5, 24, 'Farm'], [28, 29, 'Orchard'], [27, -52, 'Church'], [-21, -8.5, 'Crossroads'], [-34, 70, 'Drop zone']],
     build: (b, L, rnd) => {
 
       // --- the south lane: hedgerow banks either side, a gate into the glider field

@@ -110,11 +110,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .h-mark.ping{color:#9fd3ff}.h-mark.ping i{border-color:#9fd3ff;border-radius:50%;transform:none}
 #h-status{position:absolute;right:var(--gr);top:50%;transform:translateY(-50%);width:min(280px,70vw);background:var(--solid);border:1px solid var(--line);border-left:3px solid var(--brass);padding:14px 18px;opacity:0;transition:opacity .12s}#h-status.on{opacity:1}
 #h-status h3{font-family:var(--f-stencil);font-weight:800;font-size:20px;letter-spacing:.06em;margin:0 0 8px;text-transform:uppercase}#h-status dl{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin:0;font-family:var(--f-type);font-size:13px}#h-status dt{color:var(--dim)}#h-status dd{margin:0;text-align:right}
-#h-map{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;background:rgba(222,212,186,.95);padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.6)}#h-map.on{display:block}#h-map canvas{display:block;width:min(70vh,82vw);height:min(70vh,82vw)}#h-map p{margin:6px 0 0;font-family:var(--f-type);font-size:12px;color:#3a3326;text-align:center;text-shadow:none}
+#h-map{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;background:rgba(222,212,186,.95);padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.6)}#h-map.on{display:block}#h-map canvas{display:block;width:min(70vh,82vw);height:min(70vh,82vw)}#h-map p{margin:7px 0 0;font-family:var(--f-type);font-size:12px;color:#3a3326;text-shadow:none;display:flex;flex-wrap:wrap;justify-content:center;gap:3px 16px}
+#h-map p span{display:inline-flex;align-items:center;gap:6px}#h-map p i{display:inline-block;width:11px;height:11px;flex:none}
+.mk-t{background:linear-gradient(45deg,transparent 40%,#b3261e 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,#b3261e 40% 60%,transparent 60%)}
+.mk-e{border:2px solid #1f4f8a;border-radius:50%}.mk-y{background:#b98a2c;clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)}.mk-p{background:#2e78c7;border-radius:50%}.mk-c{opacity:.7}
 .h-ammo #h-nd{color:var(--ink)}
 .h-mark i{width:11px;height:11px;border:1.5px solid var(--brass);transform:rotate(45deg);margin:3px}.h-mark.exit i{background:var(--brass)}.h-mark.opt{color:var(--dim)}.h-mark.opt i{border-style:dashed;border-color:var(--dim)}.h-mark b{font-family:var(--f-stencil);font-size:13px}
 #radio{position:absolute;left:50%;bottom:calc(var(--gb) + 74px);transform:translateX(-50%);width:min(640px,76vw);text-align:center;opacity:0;transition:opacity .3s;text-shadow:var(--shadow);pointer-events:none}
-#radio.on{opacity:1}#radio b{font-family:var(--f-ui);font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--brass);text-transform:uppercase;margin-right:8px}
+#radio.on{opacity:1}#radio.under{opacity:0}#radio b{font-family:var(--f-ui);font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--brass);text-transform:uppercase;margin-right:8px}
 #radio span{font-family:var(--f-type);font-size:clamp(14px,1.7vw,17px);line-height:1.35}
 
 /* ---- touch controls (touch screens only) ---- */
@@ -133,6 +136,7 @@ body.touch #touch.on{display:block}
 #t-use.show{display:block}
 #t-nade{right:calc(var(--gr) + 178px);bottom:calc(var(--gb) + 100px)}
 #t-pause{right:var(--gr);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:16px}
+#t-map{right:calc(var(--gr) + 50px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.04em}
 body.touch .h-ammo{bottom:auto;top:calc(var(--gt) + 50px)}body.touch .h-ammo b{font-size:34px}body.touch .h-ammo .pips{display:none}
 body.touch .h-hp{bottom:auto;top:calc(var(--gt) + 64px)}body.touch #radio{bottom:auto;top:calc(var(--gt) + 110px)}
 body.touch .h-prompt kbd{display:none}
@@ -233,6 +237,7 @@ body.touch .t-keys{display:none}
     <button class="tb" id="t-crouch" data-no-ad-refresh>Duck</button>
     <button class="tb" id="t-use" data-no-ad-refresh>Hold</button>
     <button class="tb" id="t-nade" data-no-ad-refresh>Nade</button>
+    <button class="tb" id="t-map" data-no-ad-refresh>Map</button>
     <button class="tb" id="t-pause" data-no-ad-refresh aria-label="Pause">II</button>
   </div>
 
@@ -308,7 +313,7 @@ body.touch .t-keys{display:none}
 <script>
 if (window.IV_LOCKED) { document.getElementById('app').remove(); document.getElementById('locked').style.display = 'flex'; }
 else {
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/level.js', 'js/fx.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/gunmodel.js', 'js/weapon.js', 'js/enemy.js', 'js/hud.js', 'js/mission.js', 'js/main.js'];
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/level.js', 'js/fx.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/gunmodel.js', 'js/weapon.js', 'js/enemy.js', 'js/hud.js', 'js/mission.js', 'js/main.js'];
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
 }
 </script>
