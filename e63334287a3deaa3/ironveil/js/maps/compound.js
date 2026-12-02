@@ -42,6 +42,7 @@
     line: 'A signals compound with three ways in. Silence the transmitter before it calls in the guns, then bring down the mast.',
     views: [[-34, 1.8, 34, -6, 5, -12], [16, 1.7, 2, 8, 14, -20], [-6, 1.65, -16, -18, 1.4, -27]],
     paint: paint, flow: [-0.5, 0], exitLabel: 'Treeline', exitTitle: 'Get to the treeline', par: [360, 540],
+    via: [[0.5, 14.5], [-30, -12], [32, -21.2]],        // the three ways through the fence: a long path that fails is tried again through the nearest
     mapNotes: [[0, 27, 'Gate'], [-45, -8, 'Ditch'], [44, -21.5, 'Broken fence'], [-16, -34, 'Bunker'], [-24, 3, 'Searchlight'], [-46, 62, 'Woods'], [-1.5, -18, 'Trench']],
     build: (b, L, rnd) => {
       // --- the fence, with the gate gap, the ditch gap and the collapsed stretch
@@ -103,8 +104,8 @@
       for (let z = 74; z >= 20; z -= 18) { const px = roadX(z) + 3.8; PR.pole(b, px, z, 0.1); if (prev) for (const s of [-0.75, 0.75]) PR.wire(b, prev[0] + s, 7.66, prev[1], px + s, 7.66, z, 0.9); prev = [px, z]; }
 
       L.targets = [
-        { id: 'R', label: 'Radio', kind: 'radio', x: -20.15, z: -27, my: 2.2, light: bk.light, reach: 2.8, cp: { x: -12.5, z: -24, yaw: 1.6 } },
-        { id: 'M', label: 'Mast', kind: 'mast', x: 8, z: -20, fallDir: 0.6, reach: 2.9, cp: { x: -5, z: -22, yaw: -1.6 } },
+        { id: 'R', label: 'Radio', kind: 'radio', x: -20.15, z: -27, my: 2.2, light: bk.light, reach: 2.8, cp: { x: -13.2, z: -27, yaw: -1.57 } },      // inside the bunker, facing its door
+        { id: 'M', label: 'Mast', kind: 'mast', x: 8, z: -20, fallDir: 0.6, reach: 2.9, cp: { x: -6.5, z: -21, yaw: 3.14 } },      // on the trench floor, facing the way out
         { id: 'G', label: 'Power', kind: 'generator', x: 24.5, z: -28.2, optional: true, cp: { x: 18, z: -20, yaw: 2.5 } }
       ];
       L.spawn = { x: -46, z: 70, yaw: -0.5 };
@@ -119,7 +120,7 @@
         { k: 'r', x: 21, z: -24.5, face: -0.6 },
         { k: 'r', x: -8, z: 36, path: [[-8, 36], [-18, 26], [-2, 25]] }, { k: 's', x: 26, z: 24, path: [[26, 24], [46, 0], [46, -30]] }
       ];
-      L.gates = [{ x: roadX(74), z: 74 }, { x: 64, z: -10 }, { x: 40, z: -72 }, { x: -64, z: 12 }, { x: -10, z: -72 }];
+      L.gates = [{ x: roadX(74), z: 74 }, { x: 58, z: -10 }, { x: 40, z: -72 }, { x: -58, z: 12 }, { x: -10, z: -72 }];
     },
     after: (L, S) => {
       L.mg = NESTS.map((n) => { const g = PR.mgGun(); g.position.set(n.x + Math.sin(n.face) * 0.85, 0.77, n.z + Math.cos(n.face) * 0.85); g.rotation.y = n.face; S.add(g); return { g: g, s: null, x: n.x, z: n.z }; });

@@ -358,7 +358,7 @@
   };
   /* the signals bunker: thick concrete, walk-in, the door on local +X; returns the inside centre in world space */
   PR.bunker = (b, x, z, ry) => {
-    const W = 10, D = 7, H = 3.0, t = 0.5, dw = 1.5; b.at(x, 0, z, ry);
+    const W = 10, D = 7, H = 3.0, t = 0.5, dw = 2.0; b.at(x, 0, z, ry);        // the doorway is 2 m so the path grid has a free cell in it: soldiers and the squad go in and out
     const slab = (sw, shh, sd, sx, sy, sz) => { b.box('concrete', sw, shh, sd, sx, sy, sz, { ch: 0.06 }); b.col(sx, sy, sz, sw, shh, sd, 'stone'); };
     slab(W, H, t, 0, H / 2, -D / 2 + t / 2); slab(W, H, t, 0, H / 2, D / 2 - t / 2); slab(t, H, D, -W / 2 + t / 2, H / 2, 0);
     const side = (D - dw) / 2; slab(t, H, side, W / 2 - t / 2, H / 2, -D / 2 + side / 2); slab(t, H, side, W / 2 - t / 2, H / 2, D / 2 - side / 2); slab(t, H - 2.2, dw, W / 2 - t / 2, 2.2 + (H - 2.2) / 2, 0);

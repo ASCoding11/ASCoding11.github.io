@@ -29,6 +29,7 @@ Midnight Ops (**preview, admin page only**; folder `ironveil`, display name `MO.
 - Everything stays generated in code: no model, image or sound files. New art goes through `MO.Builder` (`js/geo.js`) and a material preset or texture family in `js/tex.js`; new sounds are recipes in `js/audio.js`.
 - The techniques follow those documented for the game Saltline, but none of its code may be copied in: it has no licence.
 - Test long sequences with `window.__mo.step(n)` (runs n frames without drawing); the headless browser draws under one frame a second.
+- After changing a map, run `window.__mo.reach()` in that mission: it must return an empty list (every target, its checkpoint, every gate and the way out can be walked to by the path grid). Don't rely on tests that teleport to the targets: walk the mission at least once, with a scripted player that follows `MO.phys.path` from waypoint to waypoint, so a walled-off objective or a checkpoint inside something added later shows up.
 
 - Keep every storage path, room prefix, localStorage key, stats/leaderboard id and saved-data format working exactly as it is, so players' saved progress, settings, ratings and invite links carry over. Old names mentioned above (folder, keys, ids) are kept on purpose: never "tidy" them.
 - Don't change Firebase security rules or the Firebase config, and don't create a new Firebase project. If a change needs storage the rules don't allow, stop and say so instead.
