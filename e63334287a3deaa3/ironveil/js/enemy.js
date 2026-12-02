@@ -94,6 +94,14 @@
       for (let i = 0; i < P.length - 1; i++) strap(P[i], P[i + 1], 0.034);
     }
     strap([0, 1.31, -0.128], [0, 1.07, -0.124], 0.036);
+    b.cyl('canvas_dark', 0.052, 0.052, 0.34, 0, 1.415, -0.168, { rz: PI / 2, seg: 8, col: 1.25 });                  // rolled shelter quarter across the shoulders
+    for (const s of [-1, 1]) box(LD, 0.014, 0.112, 0.112, s * 0.1, 1.415, -0.168, { col: 1.2 });
+    b.box('paint_dark', 0.115, 0.125, 0.06, -0.035, 1.265, -0.172, { ch: 0.02, col: 1.3 });                          // mess tin
+    for (const s of [-1, 1]) box(U, 0.034, 0.03, 0.012, s * 0.042, 1.548, 0.068, { rz: s * 0.5, col: 0.45 });        // collar patches
+    on('spine');
+    if (kind !== 's') { b.box('steel_dark', 0.02, 0.2, 0.15, 0.2, 0.915, -0.045, { ch: 0.008, rz: -0.06 }); b.cyl('planks_dark', 0.014, 0.014, 0.2, 0.2, 1.06, -0.045, { seg: 6 });      // entrenching tool
+      b.box('steel_dark', 0.02, 0.3, 0.032, 0.208, 0.875, 0.035, { ch: 0.006, rz: -0.06, rx: 0.1 }); }                // bayonet scabbard
+    on('chest');
     // --- head: neck, skull, jaw, brow, nose, ears, dark eye sockets
     on('head');
     b.cyl(SK, 0.049, 0.056, 0.13, 0, 1.565, 0.004, { seg: 8, open: true, col: 0.85 });
@@ -104,6 +112,9 @@
     for (const s of [-1, 1]) { sph(SK, 0.015, s * 0.033, 1.672, 0.086, 1.3, 0.6, 0.5, 0.36, 6, 4); sph(SK, 0.03, s * 0.094, 1.66, -0.01, 0.4, 1, 0.7, 0.8, 6, 4); }      // eye sockets in shadow, not black beads; ears
     box(SK, 0.094, 0.012, 0.018, 0, 1.686, 0.09, { col: 0.7 });                                                    // brow
     box(SK, 0.036, 0.006, 0.01, 0, 1.607, 0.093, { col: 0.35 });
+    sph(SK, 0.03, 0, 1.586, 0.064, 0.95, 0.62, 0.8, 0.92, 8, 5);                                                    // chin
+    for (const s of [-1, 1]) sph(SK, 0.03, s * 0.047, 1.636, 0.056, 0.75, 1.05, 0.7, 0.93, 6, 5);                    // cheeks
+    sph(SK, 0.07, 0, 1.64, -0.066, 1.05, 0.55, 0.55, 0.22, 8, 5);                                                   // cropped hair at the nape
     if (kind === 's') {      // soft field cap with a visor, short hair under it
       b.add(new THREE.SphereGeometry(0.1, 10, 6, PI + 0.35, PI - 0.7, 0, 1.75), LD, MO.xf(0, 1.676, -0.008, 0, 0, 0, 0.95, 1.08, 1.07), 0.9);
       lat(U, [[0.108, 1.7], [0.111, 1.74], [0.113, 1.775], [0.106, 1.79], [0, 1.793]], 14, 0, 0, -0.008, 0.95, 1.08, 0.9);
@@ -116,6 +127,7 @@
         gq.computeVertexNormals(); b.add(gq, 'paint_grey', MO.xf(0, 1.668, -0.012, 0.05, 0, 0, 0.97, 1, 1.09), col); };
       helm([[0.153, -0.09], [0.141, -0.077], [0.126, -0.046], [0.12, -0.005], [0.126, 0.012], [0.124, 0.032], [0.117, 0.066], [0.098, 0.099], [0.066, 0.122], [0.03, 0.132], [0, 0.134]], 0.62);
       helm([[0, 0.12], [0.06, 0.11], [0.1, 0.08], [0.112, 0.03], [0.111, -0.008], [0.12, -0.05], [0.136, -0.076], [0.149, -0.087]], 0.18);
+      for (const s of [-1, 1]) { strap([s * 0.106, 1.672, 0.004], [s * 0.076, 1.606, 0.04], 0.013, 0.006); strap([s * 0.076, 1.606, 0.04], [s * 0.012, 1.572, 0.07], 0.013, 0.006); }      // chinstrap
     }
     // --- arms: shoulder ball, sleeve, elbow ball, forearm, cuff, fist with a thumb
     for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', S = J[n + 'Up'], E = J[n + 'Fo'], W = J[n + 'Ha'];
@@ -215,6 +227,7 @@
       this.y = MO.phys.floor(x, 0, z, 0.2);        // feet height: the ground, or a low raised floor such as a bridge deck
       const body = makeBody(kind); this.group = body.group; this.b = body.b; this.group.position.set(x, this.y, z); this.group.rotation.y = this.h; MO.R.scene.add(this.group);
       if (this.mg) this.b.gun.scale.setScalar(0.001);        // his hands are on the nest's gun, not a rifle of his own
+      const tall = 0.965 + Math.random() * 0.07, wide = tall * (0.97 + Math.random() * 0.075); this.group.scale.set(wide, tall, wide);      // no two quite the same height and girth
     }
     /* low cover near him: hidden from the player kneeling, a clear view standing; the nearest of a dozen tries, or null */
     findCover(px, pz, ey) {
