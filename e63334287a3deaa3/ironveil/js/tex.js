@@ -164,14 +164,17 @@ void main(){
     if (!quad) { qscene = new THREE.Scene(); qcam = new THREE.Camera(); quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; qscene.add(quad); }
     const mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fragFor(F.src), depthTest: false, depthWrite: false,
       uniforms: { uMode: { value: 0 }, uPx: { value: 1 / size }, uBump: { value: F.bump * size / 512 * 3.0 / Math.max(0.5, F.tile) * 0.5 }, tH: { value: null } } });
-    const mk = (type) => { const t = new THREE.WebGLRenderTarget(size, size, { type: type, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping });
-      t.texture.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); t.texture.repeat.set(1 / F.tile, 1 / F.tile); return t; };
-    const A = mk(THREE.UnsignedByteType), O = mk(THREE.HalfFloatType), Nn = mk(THREE.UnsignedByteType);
+    const mk = (type, k) => { const t = new THREE.WebGLRenderTarget(size, size, { type: type, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping });
+      t.texture.anisotropy = Math.min(MO.R.Q.aniso[k], R.capabilities.getMaxAnisotropy()); t.texture.repeat.set(1 / F.tile, 1 / F.tile); return t; };      // (how sharp it stays seen at a slant: the colour most, see the presets)
+    const A = mk(THREE.UnsignedByteType, 0), O = mk(THREE.UnsignedByteType, 1), Nn = mk(THREE.UnsignedByteType, 1);
+    // the relief is worked out from the height, which needs more than 8 bits: draw it once into a float target that is
+    // thrown away after. What the game reads every frame (occlusion, roughness, metal, height) is fine at 8 bits and half the memory.
+    const H = new THREE.WebGLRenderTarget(size, size, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping });
     quad.material = mat; const prev = R.getRenderTarget();
     mat.uniforms.uMode.value = 0; R.setRenderTarget(A); R.render(qscene, qcam);
-    mat.uniforms.uMode.value = 1; R.setRenderTarget(O); R.render(qscene, qcam);
-    mat.uniforms.uMode.value = 2; mat.uniforms.tH.value = O.texture; R.setRenderTarget(Nn); R.render(qscene, qcam);
-    R.setRenderTarget(prev); mat.dispose();
+    mat.uniforms.uMode.value = 1; R.setRenderTarget(H); R.render(qscene, qcam); R.setRenderTarget(O); R.render(qscene, qcam);
+    mat.uniforms.uMode.value = 2; mat.uniforms.tH.value = H.texture; R.setRenderTarget(Nn); R.render(qscene, qcam);
+    R.setRenderTarget(prev); mat.dispose(); H.dispose();
     return (baked[name] = { map: A.texture, orm: O.texture, normal: Nn.texture });
   }
 
@@ -183,6 +186,13 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
              mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
 `;
+  /* Two savings that leave the picture exactly as it was. (1) A material's roughness, metalness and occlusion are one
+     texture (see MO.mat), and three reads it once for each: read it once. (2) A lamp, a muzzle flash or a blast lights
+     only what is inside its reach, but three works out its shine for every pixel on screen: skip that for every pixel it
+     does not reach, and for a lamp of the pool that is off. Each falls back to three's own lines if they ever change. */
+  const AO0 = THREE.ShaderChunk.aomap_fragment, AO1 = AO0.replace('texture2D( aoMap, vAoMapUv ).r', 'texelRoughness.r');
+  const LB0 = THREE.ShaderChunk.lights_fragment_begin, LB1 = LB0.replace(/(getPointLightInfo\([^;]*\);[\s\S]*?)(RE_Direct\([^;]*\);)/, '$1if ( directLight.visible ) { $2 }');
+  const oneRead = (m) => !!m.roughnessMap && m.aoMap === m.roughnessMap && m.metalnessMap === m.roughnessMap && AO1 !== AO0;
   MO.patchStd = (m, o) => {
     o = o || {};
     m.userData.u = { uWet: MO.shared.uWet, uFig: MO.shared.uFig, uWetK: { value: o.wet === undefined ? 1 : o.wet }, uMacro: { value: o.macro === undefined ? 0.5 : o.macro } };
@@ -191,6 +201,10 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying float vFig;' + (o.vpars || '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.vbegin || ''))
         .replace('#include <project_vertex>', '#include <project_vertex>\n vec4 wp4 = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wp4 = instanceMatrix * wp4;\n#endif\n vWP = (modelMatrix * wp4).xyz;\n vFig = 0.0;\n#ifdef USE_SKINNING\n vFig = 1.0;\n#endif\n' + (o.vmain || ''));
       let f = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FPARS + (o.fpars || ''));
+      // own: the material works out its colour, roughness and normal itself from its own reads of the maps (the ground), so
+      // three's reads of the same three maps, and the frame it builds for a normal map, would only be thrown away: leave them out
+      if (o.own) f = f.replace('#include <map_fragment>', '').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;')
+        .replace('#include <normal_fragment_begin>', 'float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;\n vec3 normal = normalize( vNormal );\n vec3 nonPerturbedNormal = normal;').replace('#include <normal_fragment_maps>', o.fnormal || '');
       f = f.replace('#include <map_fragment>', `
 #ifdef USE_MAP
   vec4 tx = texture2D(map, vMapUv); vec3 alb = tx.rgb * tx.rgb;
@@ -210,9 +224,11 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   if (vFig > 0.5) { float rimF = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 2.1); vec3 wNf = inverseTransformDirection(normal, viewMatrix);
     reflectedLight.directDiffuse += uFig * (1.6 * rimF * (0.45 + 0.55 * saturate(wNf.y * 0.6 + 0.5)) + 0.07); }      // (and a trace of it all over, so he is never quite as black as what is behind him)
 ` + (o.fend || ''));
+      if (oneRead(m)) f = f.replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness * texelRoughness.b;').replace('#include <aomap_fragment>', AO1);
+      if (LB1 !== LB0) f = f.replace('#include <lights_fragment_begin>', LB1);
       sh.fragmentShader = f;
     };
-    m.customProgramCacheKey = () => 'mo-' + (o.key || 'std');
+    m.customProgramCacheKey = () => 'mo-' + (o.key || 'std') + (oneRead(m) ? '1' : '');
     return m;
   };
 

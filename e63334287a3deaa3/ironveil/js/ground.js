@@ -24,7 +24,7 @@
       tRefl: { value: null }, uReflM: { value: new THREE.Matrix4() }, uGSize: { value: SIZE }, uTime: MO.shared.uTime, uPlanar: { value: planar ? 1 : 0 },
       uFlow: { value: new THREE.Vector2(flow ? flow[0] : 0, flow ? flow[1] : 0.6) } };      // the current, metres a second (x, z)
     const m = new THREE.MeshStandardMaterial({ map: cob.map, normalMap: cob.normal, roughnessMap: cob.orm, roughness: 1, metalness: 0 });
-    MO.patchStd(m, { wet: 0, key: 'ground', uniforms: U,
+    MO.patchStd(m, { wet: 0, key: 'ground', own: true, uniforms: U,
       fpars: `uniform sampler2D tMask, tMudA, tMudO, tMudN, tGrassA, tRefl; uniform mat4 uReflM; uniform float uGSize, uTime, uPlanar; uniform vec2 uFlow; vec3 gNts; float gPud;
         float gh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
         vec2 ripple(vec2 p, float t){ vec2 acc = vec2(0.0);
@@ -47,7 +47,8 @@
         rgh = mix(rgh, 0.5 + 0.3 * (rgh - 0.5) + 0.12 * hb, damp * (1.0 - 0.8 * gr)); rgh = mix(rgh, 0.2, soak); rgh = mix(rgh, 0.045, pud);
         nts = normalize(mix(nts, vec3(0.0, 0.0, 1.0), soak * 0.6)); nts = normalize(mix(nts, vec3(0.0, 0.0, 1.0), pud));
         float dist = length(vViewPosition);
-        vec2 rp = ripple(g, uTime) * pud * smoothstep(34.0, 8.0, dist); nts = normalize(nts + vec3(rp * 0.35, 0.0)); rgh += pud * smoothstep(8.0, 34.0, dist) * 0.05;
+        if (pud > 0.0 && dist < 34.0) { vec2 rp = ripple(g, uTime) * pud * smoothstep(34.0, 8.0, dist); nts = normalize(nts + vec3(rp * 0.35, 0.0)); }      // (rain rings only where there is a puddle near enough to see them: the sum is skipped everywhere else)
+        rgh += pud * smoothstep(8.0, 34.0, dist) * 0.05;
         if (riv > 0.002) {      // running water: two layers of noise slide with the current and tilt the surface; murky under the reflection
           vec2 q = g * 0.5 - uFlow * uTime * 0.5, q2 = g * 1.6 - uFlow * uTime * 1.3 + 7.3; const float e = 0.35;
           float h0 = vn3(vec3(q, 2.0)), k0 = vn3(vec3(q2, 4.0));
