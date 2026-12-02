@@ -16,7 +16,8 @@
     'Move': 'Moverse', 'Look': 'Mirar', 'Fire': 'Disparar', 'Aim': 'Apuntar', 'Reload': 'Recargar', 'Plant charge': 'Poner carga', 'Sprint': 'Correr', 'Crouch': 'Agacharse', 'Jump': 'Saltar', 'Pause': 'Pausa',
     'Mouse': 'Ratón', 'Left': 'Izq.', 'Right': 'Der.', 'Left click': 'Clic izquierdo', 'Right click': 'Clic derecho',
     'Look (arrow keys also work)': 'Mirar (las flechas también sirven)', 'Aim down the sights': 'Apuntar con la mira', 'Hold to plant a charge on a gun': 'Mantén para poner una carga en un cañón', 'Crouch (harder to see and to hit)': 'Agacharse (más difícil que te vean y te den)',
-    'On a phone or tablet: drag the left side of the screen to move, drag the right side to look, and use the buttons on the right. Push the move stick far forward to sprint.': 'En teléfono o tableta: arrastra el lado izquierdo de la pantalla para moverte, el derecho para mirar, y usa los botones de la derecha. Empuja la palanca bien hacia delante para correr.',
+    'On a phone or tablet: drag the left side of the screen to move, drag the right side to look, and use the buttons on the right. Push the move stick far forward to sprint. Tap the ammunition count to switch weapons.': 'En teléfono o tableta: arrastra el lado izquierdo de la pantalla para moverte, el derecho para mirar, y usa los botones de la derecha. Empuja la palanca bien hacia delante para correr. Toca el contador de munición para cambiar de arma.',
+    'Switch weapon (the mouse wheel too)': 'Cambiar de arma (también con la rueda del ratón)', 'Switch': 'Cambiar', 'Ammunition, +1 grenade': 'Munición, +1 granada',
     'Done': 'Listo', 'Load': 'Carga', 'Duck': 'Agachar', 'Hold': 'Mantén',
     // ---- pause, death, debrief
     'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart mission': 'Reiniciar misión', 'Quit': 'Salir', 'Guns destroyed: {n} of 3': 'Cañones destruidos: {n} de 3',
