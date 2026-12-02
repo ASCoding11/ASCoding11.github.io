@@ -523,7 +523,7 @@
       b.hips.position.copy(d0.p.hips).lerp(d0.hp, er); b.hips.position.y += bounce * 0.4;
       b.gun.position.copy(d0.p.gun).lerp(d0.gp, e); b.gun.quaternion.copy(d0.q.gun).slerp(d0.t.gun, e);
     }
-    remove() { MO.R.scene.remove(this.group); }
+    remove() { MO.R.scene.remove(this.group); this.sh.skeleton.dispose(); }      // (the skeleton owns a small texture of its bone matrices on the graphics card: without this, every retry left one behind per soldier)
   }
 
   EN.spawn = (kind, x, z, o) => { const s = new Soldier(kind, x, z, o); EN.list.push(s); return s; };
