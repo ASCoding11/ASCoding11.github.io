@@ -627,7 +627,8 @@
     RP.map.spots.ledger = { x: -178, y: y + 0.85, z: 20.2 };
     // the terrace: paving, balustrade on the cliff edge, the bar, tables, string lights, pergola with vines
     B.box('paving', -168, y - 0.15, 50, 40, 0.15, 28, 0, { col: C('#e4dccd'), uvs: 2.4, collide: 'stone', kind: 'floor', cls: 'shell' });
-    K.balustrade(-188, 64, -148, 64, y); K.balustrade(-188, 36, -188, 64, y); K.balustrade(-148, 44, -148, 64, y);
+    // (the balustrade on the cliff edge opens at the head of the steps down to the landing: it used to run straight across them)
+    K.balustrade(-188, 64, -179.4, 64, y); K.balustrade(-176.6, 64, -148, 64, y); K.balustrade(-188, 36, -188, 64, y); K.balustrade(-148, 44, -148, 64, y);
     B.box('wood', -152, y, 40, 1.0, 1.15, 6, 0, { col: C('#efe9dc'), collide: 'wood', cover: true, kind: 'bar', cls: 'shell' });
     B.box('stone', -152, y + 1.15, 40, 1.2, 0.08, 6.2, 0, { col: C('#2b2a28'), cls: 'detail', ao: 0 });
     for (i = 0; i < 6; i++) { B.geo('glass', B.geos.cyl6, -152 + (M.hash2(i, 1) - 0.5) * 0.5, y + 1.23, 37.6 + i * 0.9, 0, 0.09, 0.3, 0.09, C('#9fd0b0'), { cls: 'detail' }); }

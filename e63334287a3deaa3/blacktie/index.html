@@ -149,6 +149,8 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 #dmgDir{position:absolute;left:50%;top:50%}
 #dmgDir .arc{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;border-top:5px solid rgba(224,74,60,.85);animation:arcf .9s forwards}
 @keyframes arcf{to{opacity:0}}
+/* a red edge to the view: a pulse when you are hit, and it stays (deeper as health falls) under 40 health */
+#hurt{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(150,16,16,.42) 82%,rgba(120,8,8,.7) 100%)}
 #aware{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:34px;height:20px;opacity:0;--k:0}
 #aware::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #fff;background:linear-gradient(to top,var(--warn) calc(var(--k)*100%),transparent 0)}
 #fps{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:50;font:12px monospace;background:rgba(0,0,0,.5);padding:2px 6px}
@@ -210,6 +212,7 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
 <body>
 <canvas id="view"></canvas>
 <div id="hud" hidden>
+  <div id="hurt"></div>
   <div id="scope"></div>
   <div id="cross"><i></i><i></i><i></i><i></i><i></i></div>
   <div id="hitmark"></div>

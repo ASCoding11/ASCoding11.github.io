@@ -19,7 +19,7 @@
     RP.on('sub', function (text, dur) { H.subs.push({ text: text, t: dur || 2.5 }); if (H.subs.length > 3) H.subs.shift(); renderSubs(); });
     RP.on('toast', function (text) { H.el.toast.textContent = text; H.el.toast.classList.add('on'); H.toastT = 2.2; });
     RP.on('hurt', function (p, info) {
-      H.lastAction = RP.G.time;
+      H.lastAction = RP.G.time; H.hurtK = Math.min(0.75, (H.hurtK || 0) + 0.4);
       if (info && info.from && info.from.pos) { var a = Math.atan2(info.from.pos.x - p.pos.x, info.from.pos.z - p.pos.z) - RP.Cam.yaw; H.dmgArc(a); }
     });
     RP.on('shot', function () { H.lastAction = RP.G.time; });
@@ -122,6 +122,10 @@
     var active = RP.G.time - H.lastAction < 6 || p.aiming || RP.Alert.level > 0 || p.hp < 60 || H.wheelOn;
     H.fade = M.approach(H.fade, active ? 1 : 0.18, active ? 4 : 0.6, dt);
     e.hud.style.setProperty('--fade', H.fade.toFixed(2));
+    // the red edge: what is left of the last hit's pulse, or the standing warning under 40 health, whichever is more
+    H.hurtK = Math.max(0, (H.hurtK || 0) - dt * 1.6);
+    var low = p.alive ? M.clamp((40 - p.hp) / 40, 0, 1) * (0.62 + 0.14 * Math.sin(RP.G.time * 4.2)) : 0.8;
+    (H.el.hurtEl || (H.el.hurtEl = document.getElementById('hurt'))).style.opacity = Math.max(H.hurtK, low).toFixed(2);
     // crosshair: shown when aiming or firing; gap from the current spread
     var showX = (p.aiming || p.hipT > 0.6 || (p.cover && p.cover.blind)) && !d.melee && !RP.Cam.scoped && p.alive;
     var spread = d.spread ? RP.Player.spreadOf(p, d) : 1;
