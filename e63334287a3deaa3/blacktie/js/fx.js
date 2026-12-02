@@ -116,7 +116,7 @@
     F.decalGeo = dg;
     // tracers
     F.tracers = [];
-    var tg = new T.BoxGeometry(0.024, 0.024, 1); tg.translate(0, 0, 0.5);
+    var tg = new T.BoxGeometry(0.016, 0.016, 1); tg.translate(0, 0, 0.5);
     F.tracerMat = new T.MeshBasicMaterial({ color: new T.Color(5, 3.6, 1.6), transparent: true, opacity: 0.9, blending: T.AdditiveBlending, depthWrite: false });
     for (var i = 0; i < 24; i++) { var m = new T.Mesh(tg, F.tracerMat); m.visible = false; m.frustumCulled = false; R.scene.add(m); F.tracers.push({ m: m, t: 1 }); }
     // shells

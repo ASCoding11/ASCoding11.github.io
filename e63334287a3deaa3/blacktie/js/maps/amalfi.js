@@ -529,7 +529,7 @@
     hw(-172, hz0, -172, 23.8); hw(-182, 26, -175.4, 26); hw(-173.4, 26, -172, 26);
     B.box('aged', -174.4, y + 2.4, 26, 2, fh - 2.4, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' });
     // ceiling and the solid upper floor, cornice, roof terrace parapet
-    B.box('facade', (hx0 + hx1) / 2, y + fh, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 3.6, hz1 - hz0 + 0.4, 0, { col: wc, collide: 'plaster', kind: 'house', cls: 'shell', fitUV: [7, 1.125], bottom: true, topMat: 'paving' });
+    B.box('facade', (hx0 + hx1) / 2, y + fh, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 3.6, hz1 - hz0 + 0.4, 0, { col: wc, collide: 'plaster', kind: 'house', cls: 'shell', fitUV: [7, 1.125], topMat: 'paving' });
     B.box('aged', (hx0 + hx1) / 2, y - 0.6, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 7.8, hz1 - hz0 + 0.4, 0, { col: wc, uvs: 3, cls: 'far', topCol: C('#d9d2c4') });
     B.box('stucco', (hx0 + hx1) / 2, y + fh * 2, (hz0 + hz1) / 2, hx1 - hx0 + 0.9, 0.3, hz1 - hz0 + 0.9, 0, { col: C('#f4efe4'), ao: 0, cls: 'shell', uvs: 3 });
     B.box('stucco', (hx0 + hx1) / 2, y + fh - 0.1, (hz0 + hz1) / 2, hx1 - hx0 + 0.7, 0.2, hz1 - hz0 + 0.7, 0, { col: C('#f4efe4'), ao: 0, cls: 'detail', uvs: 3, noTop: true });
@@ -546,11 +546,83 @@
     });
     doors.forEach(function (d) { B.box('lamp', d, y + 2.7, hz1 + 0.21, 1.7, 0.6, 0.02, 0, { cls: 'flat' }); B.box('stone', d, y + 3.34, hz1 + 0.24, 2.3, 0.14, 0.1, 0, { col: C('#f4efe4'), cls: 'detail', ao: 0 }); });
     W.addZone({ x0: hx0, z0: hz0, x1: hx1, z1: hz1, y0: y - 1, y1: y + fh, indoor: true, name: 'villa' });
-    // interior dressing: study desk (the objective), shelves, the hall's sofas and a cabinet (cover)
-    B.box('wood', -178, y, 20.2, 2.2, 0.8, 1.1, 0, { col: C('#5a3a26'), collide: 'wood', cover: true, kind: 'desk', cls: 'detail' });
-    B.box('wood', -181.5, y, 22, 0.5, 2.4, 6, 0, { col: C('#4e3524'), collide: 'wood', kind: 'shelf', cls: 'detail' });
-    B.box('fabric', -168, y, 30, 3, 0.8, 1, 0, { col: C('#ece3cf'), collide: 'cloth', cover: true, kind: 'sofa', cls: 'detail' });
-    B.box('wood', -162, y, 21, 1.6, 1.1, 0.8, 0, { col: C('#2a1c14'), collide: 'wood', cover: true, kind: 'cabinet', cls: 'detail' });
+    // ---- inside the house. The collision boxes are the same four pieces of furniture as before (desk, shelves,
+    // sofa, cabinet: all cover); what is drawn is now a room.
+    // a white plaster ceiling under dark beams; lamps hanging in the hall and the study
+    var hcx = (hx0 + hx1) / 2, hcz = (hz0 + hz1) / 2, beam = C('#4e3828'), brass = C('#b08a3e');
+    B.box('stucco', hcx, y + fh - 0.05, hcz, hx1 - hx0 - 0.3, 0.05, hz1 - hz0 - 0.3, 0, { col: C('#f3ede1'), ao: 0, uvs: 3, cls: 'shell', bottom: true, noTop: true, noSides: true });
+    for (var bz = hz0 + 1.2; bz < hz1 - 0.6; bz += 1.75) B.box('wood', hcx, y + fh - 0.24, bz, hx1 - hx0 - 0.4, 0.19, 0.17, 0, { col: beam, ao: 0, cls: 'detail', bottom: true, noTop: true, uvs: 0.8 });
+    [[-166, 28.5], [-177, 22]].forEach(function (L) {
+      B.box('metal', L[0], y + fh - 0.75, L[1], 0.025, 0.52, 0.025, 0, { col: brass, ao: 0, cls: 'detail' });
+      B.box('metal', L[0], y + fh - 0.83, L[1], 0.5, 0.05, 0.5, 0, { col: brass, ao: 0, cls: 'detail', bottom: true });
+      B.box('lamp', L[0], y + fh - 1.0, L[1], 0.3, 0.17, 0.3, 0, { cls: 'flat', ao: 0, bottom: true });
+      K.LAMPS.push(V3(L[0], y + fh - 1.0, L[1]));
+    });
+    // a skirting board round the outer walls, rugs in the hall and the study, pictures
+    var sk = C('#5c4332');
+    [[hcx, hz0 + t / 2 + 0.03, hx1 - hx0 - t, 0.05], [hcx, hz1 - t / 2 - 0.03, hx1 - hx0 - t, 0.05], [hx0 + t / 2 + 0.03, hcz, 0.05, hz1 - hz0 - t]].forEach(function (q) {
+      B.box('wood', q[0], y, q[1], q[2], 0.13, q[3], 0, { col: sk, ao: 0, cls: 'detail', uvs: 0.8 });
+    });
+    [[-167.5, 29.6, 6.4, 4.4, '#6e2a2c', '#c9a468'], [-177.4, 21.4, 4.6, 3.2, '#2d4a55', '#c9b58a']].forEach(function (r) {
+      // (the floor's surface is 5 cm above y) a border, the field, an inner border, the centre
+      B.box('paint', r[0], y + 0.046, r[1], r[2], 0.012, r[3], 0, { col: C(r[5]), ao: 0, cls: 'detail', noSides: true });
+      B.box('paint', r[0], y + 0.05, r[1], r[2] - 0.5, 0.012, r[3] - 0.5, 0, { col: C(r[4]), ao: 0, cls: 'detail', noSides: true });
+      B.box('paint', r[0], y + 0.054, r[1], r[2] - 1.5, 0.012, r[3] - 1.5, 0, { col: C(r[5]), ao: 0, cls: 'detail', noSides: true });
+      B.box('paint', r[0], y + 0.058, r[1], r[2] - 1.8, 0.012, r[3] - 1.8, 0, { col: C(r[4]), ao: 0, cls: 'detail', noSides: true });
+    });
+    [[-177, 0.9, 0.7, '#6f8fa6'], [-174.2, 0.6, 0.8, '#b8794a'], [-169, 1.3, 0.8, '#7d8f5e'], [-160.6, 0.7, 0.9, '#a9a08c']].forEach(function (pc) {   // on the north wall
+      B.box('wood', pc[0], y + 1.45, hz0 + t / 2 + 0.03, pc[1] + 0.12, pc[2] + 0.12, 0.04, 0, { col: C('#3a2a1e'), ao: 0, cls: 'detail', bottom: true });
+      B.box('paint', pc[0], y + 1.51, hz0 + t / 2 + 0.05, pc[1], pc[2], 0.02, 0, { col: C(pc[3]), ao: 0.25, cls: 'detail' });
+      B.box('paint', pc[0], y + 1.51, hz0 + t / 2 + 0.055, pc[1], pc[2] * 0.42, 0.02, 0, { col: Cv(pc[3], 0.6), ao: 0, cls: 'detail' });   // the darker half of the painting (land under sky)
+    });
+    // the study desk (the objective): a top on two pedestals of drawers, a green-shaded brass lamp, a chair behind it
+    var dk = C('#5a3a26'), dk2 = C('#4a2f1f');
+    W.addBox({ x: -178, z: 20.2, y0: y, y1: y + 0.8, hx: 1.1, hz: 0.55, yaw: 0, mat: 'wood', cover: true, kind: 'desk' });
+    B.box('wood', -178, y + 0.74, 20.2, 2.2, 0.06, 1.1, 0, { col: dk, ao: 0, cls: 'detail', bottom: true, uvs: 0.8 });
+    [-0.78, 0.78].forEach(function (o) {
+      B.box('wood', -178 + o, y + 0.06, 20.2, 0.56, 0.68, 0.98, 0, { col: dk2, ao: 0.2, cls: 'detail', uvs: 0.8 });
+      for (var d = 0; d < 3; d++) { B.box('wood', -178 + o, y + 0.12 + d * 0.21, 20.2 + 0.495, 0.48, 0.17, 0.02, 0, { col: dk, ao: 0, cls: 'detail', uvs: 0.8 }); B.box('metal', -178 + o, y + 0.19 + d * 0.21, 20.2 + 0.51, 0.1, 0.02, 0.02, 0, { col: brass, ao: 0, cls: 'detail' }); }
+    });
+    B.box('wood', -178, y + 0.3, 19.72, 1.0, 0.44, 0.03, 0, { col: dk2, ao: 0, cls: 'detail', uvs: 0.8 });   // modesty panel
+    B.box('paint', -178, y + 0.801, 20.25, 0.9, 0.006, 0.55, 0, { col: C('#27402f'), ao: 0, cls: 'detail', noSides: true });   // blotter
+    B.box('metal', -178.75, y + 0.8, 20.0, 0.14, 0.02, 0.1, 0, { col: brass, ao: 0, cls: 'detail' });
+    B.box('metal', -178.75, y + 0.82, 20.0, 0.022, 0.26, 0.022, 0, { col: brass, ao: 0, cls: 'detail' });
+    B.box('paint', -178.75, y + 1.06, 20.06, 0.3, 0.09, 0.15, 0, { col: C('#2f6b4a'), ao: 0, cls: 'detail' });
+    B.box('lamp', -178.75, y + 1.045, 20.06, 0.24, 0.015, 0.1, 0, { cls: 'flat', ao: 0, bottom: true });
+    K.LAMPS.push(V3(-178.7, y + 1.0, 20.2));
+    B.box('paint', -178, y + 0.42, 19.3, 0.5, 0.06, 0.48, 0, { col: C('#2f4a3a'), ao: 0, cls: 'detail', bottom: true });   // chair: seat, back, legs
+    B.box('paint', -178, y + 0.48, 19.08, 0.5, 0.55, 0.05, 0, { col: C('#2f4a3a'), ao: 0, cls: 'detail' });
+    [[-0.21, -0.2], [0.21, -0.2], [-0.21, 0.2], [0.21, 0.2]].forEach(function (l) { B.box('wood', -178 + l[0], y, 19.3 + l[1], 0.045, 0.42, 0.045, 0, { col: dk2, ao: 0, cls: 'detail', noTop: true }); });
+    // bookshelves along the west wall: a case with six shelves of books
+    W.addBox({ x: -181.5, z: 22, y0: y, y1: y + 2.4, hx: 0.25, hz: 3, yaw: 0, mat: 'wood', cover: false, kind: 'shelf' });
+    var sh = C('#4e3524'), BK = ['#6e1f24', '#27402f', '#1f3350', '#8a6a3a', '#3a2c26', '#b9a27a', '#55323a', '#2b4a4f', '#7a4a2a'];
+    B.box('wood', -181.73, y, 22, 0.04, 2.4, 6, 0, { col: Cv('#4e3524', 0.7), ao: 0, cls: 'detail', uvs: 0.8 });
+    [19.02, 20.5, 22, 23.5, 24.98].forEach(function (zz) { B.box('wood', -181.5, y, zz, 0.46, 2.4, 0.045, 0, { col: sh, ao: 0.1, cls: 'detail', uvs: 0.8 }); });
+    for (i = 0; i < 7; i++) {
+      var sy = y + (i < 6 ? 0.08 + i * 0.385 : 2.36);
+      B.box('wood', -181.5, sy, 22, 0.46, 0.035, 6, 0, { col: sh, ao: 0, cls: 'detail', bottom: true, uvs: 0.8 });
+      if (i === 6) break;
+      for (var zb = 19.08; zb < 24.9;) {   // runs of books of one binding, a few gaps and a few lying flat
+        var hk = M.hash2(zb * 7.3, i * 3.1), wdt = 0.16 + M.hash2(zb * 3.7, i * 9.2) * 0.38, hh = 0.2 + hk * 0.13;
+        if (zb + wdt > 24.92) wdt = 24.92 - zb;
+        var gapHere = Math.abs(zb - 20.5) < 0.05 || Math.abs(zb - 22) < 0.05 || Math.abs(zb - 23.5) < 0.05;
+        if (hk > 0.12 && !gapHere && wdt > 0.06) B.box('paint', -181.47 + (hk - 0.5) * 0.04, sy + 0.035, zb + wdt / 2, 0.3 - hk * 0.06, hk > 0.9 ? 0.07 : hh, wdt - 0.012, 0, { col: C(BK[Math.floor(M.hash2(zb * 1.9, i * 5.3) * BK.length)]), ao: 0.15, cls: 'detail' });
+        zb += wdt;
+      }
+    }
+    // the hall's sofa (seat cushions, a back, two arms) and a low cabinet
+    W.addBox({ x: -168, z: 30, y0: y, y1: y + 0.8, hx: 1.5, hz: 0.5, yaw: 0, mat: 'cloth', cover: true, kind: 'sofa' });
+    var sf = C('#a89c84'), sf2 = C('#b9ad95');
+    B.box('paint', -168, y + 0.08, 30, 3, 0.3, 1, 0, { col: sf, ao: 0.2, cls: 'detail' });
+    B.box('paint', -168, y + 0.38, 29.62, 3, 0.42, 0.24, 0, { col: sf, ao: 0, cls: 'detail' });
+    [-1.39, 1.39].forEach(function (o) { B.box('paint', -168 + o, y + 0.38, 30.1, 0.22, 0.26, 0.8, 0, { col: sf, ao: 0, cls: 'detail' }); });
+    [-0.86, 0, 0.86].forEach(function (o) { B.box('paint', -168 + o, y + 0.38, 30.12, 0.82, 0.13, 0.72, 0, { col: sf2, ao: 0, cls: 'detail' }); B.box('paint', -168 + o, y + 0.5, 29.8, 0.8, 0.3, 0.14, 0, { col: sf2, ao: 0, cls: 'detail' }); });
+    [[-1.4, -0.42], [1.4, -0.42], [-1.4, 0.42], [1.4, 0.42]].forEach(function (l) { B.box('wood', -168 + l[0], y, 30 + l[1], 0.07, 0.08, 0.07, 0, { col: dk2, ao: 0, cls: 'detail', noTop: true }); });
+    W.addBox({ x: -162, z: 21, y0: y, y1: y + 1.1, hx: 0.8, hz: 0.4, yaw: 0, mat: 'wood', cover: true, kind: 'cabinet' });
+    B.box('wood', -162, y + 0.1, 21, 1.56, 0.96, 0.76, 0, { col: C('#33231a'), ao: 0.15, cls: 'detail', uvs: 0.8 });
+    B.box('wood', -162, y + 1.06, 21, 1.64, 0.04, 0.82, 0, { col: C('#4a3324'), ao: 0, cls: 'detail', bottom: true, uvs: 0.8 });
+    [[-0.7, -0.32], [0.7, -0.32], [-0.7, 0.32], [0.7, 0.32]].forEach(function (l) { B.box('wood', -162 + l[0], y, 21 + l[1], 0.06, 0.1, 0.06, 0, { col: dk2, ao: 0, cls: 'detail', noTop: true }); });
+    [-0.39, 0.39].forEach(function (o) { B.box('wood', -162 + o, y + 0.16, 21.385, 0.72, 0.84, 0.012, 0, { col: C('#3d2a1f'), ao: 0, cls: 'detail', uvs: 0.8 }); B.box('metal', -162 + o * 0.12, y + 0.56, 21.4, 0.02, 0.08, 0.02, 0, { col: brass, ao: 0, cls: 'detail' }); });
     B.box('paint', -177.6, y + 0.8, 20.2, 0.5, 0.06, 0.36, 0.2, { col: C('#6e1f24'), cls: 'detail', ao: 0 });   // the ledger
     RP.map.spots.ledger = { x: -178, y: y + 0.85, z: 20.2 };
     // the terrace: paving, balustrade on the cliff edge, the bar, tables, string lights, pergola with vines
