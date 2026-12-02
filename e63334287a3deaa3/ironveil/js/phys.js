@@ -94,6 +94,14 @@
     for (let r = 1; r < 8; r++) for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { if (Math.max(Math.abs(di), Math.abs(dj)) !== r) continue; const a = i + di, b = j + dj; if (a >= 0 && b >= 0 && a < NN && b < NN && !P.nav[b * NN + a]) return b * NN + a; } return -1; }
   function gridClear(x0, z0, x1, z1) { const d = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(d / 0.5); for (let k = 1; k < n; k++) { const t = k / n; if (P.nav[nc(z0 + (z1 - z0) * t) * NN + nc(x0 + (x1 - x0) * t)]) return false; } return true; }
   const gs = new Float32Array(NN * NN), came = new Int32Array(NN * NN), state = new Uint8Array(NN * NN);
+  /* the open list: a binary heap kept in two fixed arrays (cost, cell), so a search makes no garbage. A soldier asks for a
+     path about once a second, and an array per entry used to add up to megabytes a second in a big fight. */
+  const HCAP = NN * NN * 2, hF = new Float32Array(HCAP), hN = new Int32Array(HCAP); let hLen = 0;
+  function push(n, f) { if (hLen >= HCAP) return; let c = hLen++; hF[c] = f; hN[c] = n;
+    while (c > 0) { const p = (c - 1) >> 1; if (hF[p] <= f) break; hF[c] = hF[p]; hN[c] = hN[p]; c = p; } hF[c] = f; hN[c] = n; }
+  function pop() { const top = hN[0]; hLen--; if (hLen > 0) { const f = hF[hLen], n = hN[hLen]; let c = 0;
+      for (;;) { const l = c * 2 + 1, r = l + 1; if (l >= hLen) break; const m = r < hLen && hF[r] < hF[l] ? r : l; if (hF[m] >= f) break; hF[c] = hF[m]; hN[c] = hN[m]; c = m; } hF[c] = f; hN[c] = n; }
+    return top; }
   /* path from a to b as [{x, z}, ...] (without the start), or null. The search gives up after 9000 cells; when a
      map has a long way round (a river with one bridge) the level names the crossing in P.via ([[x, z], ...]) and a
      failed search is tried again in two halves through the nearest of those points. */
@@ -106,11 +114,9 @@
   function search(ax, az, bx, bz) {
     const nav = P.nav; if (!nav) return null;
     const s = nearestFree(nc(ax), nc(az)), g = nearestFree(nc(bx), nc(bz)); if (s < 0 || g < 0) return null;
-    state.fill(0); const heap = [], gi = g % NN, gj = (g / NN) | 0;
-    const push = (n, f) => { heap.push([f, n]); let c = heap.length - 1; while (c > 0) { const p = (c - 1) >> 1; if (heap[p][0] <= heap[c][0]) break; const t = heap[p]; heap[p] = heap[c]; heap[c] = t; c = p; } };
-    const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let c = 0; for (;;) { const l = c * 2 + 1, r = l + 1; let m = c; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === c) break; const t = heap[m]; heap[m] = heap[c]; heap[c] = t; c = m; } } return top[1]; };
+    state.fill(0); hLen = 0; const gi = g % NN, gj = (g / NN) | 0;
     gs[s] = 0; came[s] = -1; state[s] = 1; push(s, 0); let found = false, steps = 0;
-    while (heap.length && steps++ < 9000) {
+    while (hLen && steps++ < 9000) {
       const n = pop(); if (state[n] === 2) continue; state[n] = 2; if (n === g) { found = true; break; }
       const i = n % NN, j = (n / NN) | 0;
       for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { if (!di && !dj) continue; const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= NN || b >= NN) continue; const m = b * NN + a;

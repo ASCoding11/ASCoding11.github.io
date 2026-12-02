@@ -8,7 +8,10 @@
    for the rifle, or a grenade.
    Part two: hold the bridge through three counter-attacks from the west bank, each a checkpoint; ammunition is
    stacked at the east sandbags; the last attack brings mortars. When the third is beaten the armour arrives and the
-   mission ends where you stand. Coordinates: x east, z south, metres. */
+   mission ends where you stand.
+   The beats, as intended intensity from 0 to 1: field 0.1 (quiet) > roadblock 0.6 > checkpoint 0.15 > the bridge under
+   the far gun 0.7 > wires cut, a lull and ammunition 0.2 > first attack 0.7 > lull 0.2 > second 0.8 > lull 0.2 > third,
+   with mortars 1.0 > the tank 0.1. Coordinates: x east, z south, metres. */
 (function () {
   'use strict';
   const MO = window.MO, PR = MO.props;

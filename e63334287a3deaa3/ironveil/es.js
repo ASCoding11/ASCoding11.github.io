@@ -27,7 +27,7 @@
     'Ragged': 'A duras penas', 'Loud': 'Ruidoso', 'Steady': 'Firme', 'Clean': 'Limpio', 'Sharp': 'Afilado', 'Textbook': 'De manual',
     // ---- settings
     'Graphics': 'Gráficos', 'Auto': 'Automático', 'Low': 'Bajos', 'Medium': 'Medios', 'High': 'Altos', 'Look speed': 'Velocidad de la mira', 'Field of view': 'Campo de visión', 'Volume': 'Volumen',
-    'Invert look up and down': 'Invertir mirar arriba y abajo', 'Blood effects': 'Efectos de sangre', 'Language': 'Idioma', 'A change to Graphics takes effect when the page is opened again.': 'El cambio de Gráficos se aplica al volver a abrir la página.',
+    'Invert look up and down': 'Invertir mirar arriba y abajo', 'Blood effects': 'Efectos de sangre', 'Music': 'Música', 'Camera shake': 'Temblor de cámara', 'Full': 'Completo', 'Half': 'A medias', 'Off': 'Sin temblor', 'Softer flashes': 'Destellos más suaves', 'Language': 'Idioma', 'A change to Graphics takes effect when the page is opened again.': 'El cambio de Gráficos se aplica al volver a abrir la página.',
     'Difficulty': 'Dificultad', 'Recruit: they miss more, hits hurt less': 'Recluta: fallan más, los impactos duelen menos', 'Regular': 'Normal', 'Veteran: they shoot straighter, hits hurt more': 'Veterano: apuntan mejor, los impactos duelen más',
     // ---- keys and new actions
     'Mouse / trackpad': 'Ratón / panel táctil', 'Left Shift (hold)': 'Mayús izq. (mantén)', 'Left Shift': 'Mayús izq.', 'Left Control (hold)': 'Control izq. (mantén)', 'Left Control': 'Control izq.',
@@ -95,7 +95,7 @@
     'Machine gun! Get off the lane. Use the trench.': '¡Ametralladora! Sal del sendero. Usa la trinchera.',
     'One gun down, and now they know. The orchard next: a trench runs in through the gap in its wall.': 'Un cañón menos, y ya lo saben. Ahora el huerto: una trinchera entra por el hueco de su muro.',
     'Two down. Another machine gun covers the lane north. Go round by the west, through the ruined cottage.': 'Van dos. Otra ametralladora cubre el sendero al norte. Rodea por el oeste, por la casa en ruinas.',
-    'Hold the cross. The rest of the stick is coming up the lane.': 'Defiende la cruz. El resto del grupo sube por el sendero.',
+    'Hold the cross. There is ammunition stacked by it. The rest of the stick is coming up the lane.': 'Defiende la cruz. Hay munición apilada junto a ella. El resto del grupo sube por el sendero.',
     'Friendlies on the lane. The guns are quiet. Good work.': 'Amigos en el sendero. Los cañones callan. Buen trabajo.',
     'They hit one. That is what those guns are doing. Keep going.': 'Le dieron a uno. Eso es lo que hacen esos cañones. Sigue adelante.',
     // ---- HUD and radio

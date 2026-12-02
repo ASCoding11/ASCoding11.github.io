@@ -988,7 +988,7 @@
   // =====================================================================================================
   const MAX_VOICES = 40, RAIN_LEVEL = 0.55, BATTLE_LEVEL = 0.5, MUSIC_LEVEL = 0.45, STEMS = ['_m0', '_m1', '_m2', '_m3'], STEM_LEVEL = [0.22, 0.5, 0.6, 0.7];
   let ctx = null, sfxBus, rainGain, musicGain, master, stemGains = [], stemSrc = null, rainSrc = null;
-  let paused = false, lastVol = -1, rainLevel = 0, intensity = 0, musicOn = false, dying = null;
+  let lastMus = -1, paused = false, lastVol = -1, rainLevel = 0, intensity = 0, musicOn = false, dying = null;
   const voices = [], queue = [], LP = [0, 0, 0];
   let cur = null, curTask = null, pumping = false, genMs = 0, bytes = 0;
   const now = () => (W.performance && performance.now ? performance.now() : Date.now());
@@ -1017,7 +1017,7 @@
     shaper.curve = curve;
     master = ctx.createGain();
     lastVol = clamp(MO.settings && typeof MO.settings.vol === 'number' ? MO.settings.vol : 0.8, 0, 1);
-    master.gain.value = lastVol;
+    master.gain.value = lastVol * lastVol;        // the slider is squared, so loudness changes evenly along its whole travel instead of all at the bottom
     comp.connect(pre); pre.connect(shaper); shaper.connect(master); master.connect(ctx.destination);
     sfxBus = ctx.createGain(); sfxBus.connect(comp);
     rainGain = ctx.createGain(); rainGain.gain.value = 0; rainGain.connect(comp);
@@ -1074,13 +1074,16 @@
   function setVolume(v) {
     lastVol = clamp(+v || 0, 0, 1);
     if (MO.settings) MO.settings.vol = lastVol;
-    if (ctx) master.gain.setTargetAtTime(lastVol, ctx.currentTime, 0.03);
+    if (ctx) master.gain.setTargetAtTime(lastVol * lastVol, ctx.currentTime, 0.03);
   }
+  /* the Music slider: its own level under the master (squared like the master; 0.8, where it starts, is the level the score was mixed at) */
+  const musK = () => { const m = MO.settings && typeof MO.settings.music === 'number' ? clamp(MO.settings.music, 0, 1) : 0.8; return m * m / 0.64; };
 
   function setListener(px, py, pz, fx, fy, fz, ux, uy, uz) {
     LP[0] = px; LP[1] = py; LP[2] = pz;
     if (!ctx) return;
     if (MO.settings && typeof MO.settings.vol === 'number' && MO.settings.vol !== lastVol) setVolume(MO.settings.vol);   // the options slider
+    if (MO.settings && MO.settings.music !== lastMus) { lastMus = MO.settings.music; if (musicOn && stemSrc) musicGain.gain.setTargetAtTime(MUSIC_LEVEL * musK(), ctx.currentTime, 0.1); }
     const l = ctx.listener;
     if (l.positionX) {
       l.positionX.value = px; l.positionY.value = py; l.positionZ.value = pz;
@@ -1183,7 +1186,7 @@
     const t = ctx.currentTime + 0.06;
     stemSrc = STEMS.map((s, i) => loopSrc(s, stemGains[i], t));
     musicGain.gain.cancelScheduledValues(ctx.currentTime);
-    musicGain.gain.setTargetAtTime(MUSIC_LEVEL, t, 0.5);
+    musicGain.gain.setTargetAtTime(MUSIC_LEVEL * musK(), t, 0.5);
   }
   function setMusic(on) {
     on = !!on;

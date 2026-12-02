@@ -15,12 +15,16 @@
   const GUNS = [
     { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20,
       pose: { p: [0.105, -0.082, -0.37], r: [0.05, 0.07, -0.10] } },
-    { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 70, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.2, pitch: 0.76, rEmpty: 2.45, rFull: 2.45, pouch: 8, clip: true,
+    { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.2, pitch: 0.76, rEmpty: 2.45, rFull: 2.45, pouch: 8, clip: true,
       pose: { p: [0.108, -0.09, -0.3], r: [0.05, 0.07, -0.10] } }
   ];
   const RANGE = 300, ST = GUNS.map(() => ({ ammo: 0, reserve: 0, M: null, lBase: null, magBase: null }));
   let cur = 0, G = GUNS[0], S = ST[0], M, root, swT = 0, swTo = 0, wasFire = false, sinceShot = 9;
-  let meleeT = 0, meleeCool = 0;
+  let meleeT = 0, meleeCool = 0, shotI = 0;
+  /* sideways recoil follows the same path every burst, so it can be learned: straight up for a round, off to one side,
+     back across, and round again (a new burst starts 0.35 s after the last round). Only a little of it is chance. */
+  const PAT = [0, 0.15, 0.45, 0.7, 0.6, 0.25, -0.2, -0.6, -0.8, -0.55, -0.1, 0.4, 0.75, 0.6];
+  (MO.TUNE = MO.TUNE || {}).guns = GUNS;
   let flash, flashMat, cool = 0, rT = 0, rDur = 0, rEmpty = false, rStage = 0, flashT = 0, boltZ = 0, trig = 0, heat = 0, dryT = 0;
   const sp = { kz: MO.spring(260, 22), kp: MO.spring(200, 18), ky: MO.spring(160, 16), kr: MO.spring(140, 14), sx: MO.spring(90, 14), sy: MO.spring(90, 14), dy: MO.spring(120, 14) };
   const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), hit = {};
@@ -78,6 +82,7 @@
 
   function fire() {
     const P = MO.player, cam = MO.R.camera, A = MO.audio;
+    if (sinceShot > 0.35) shotI = 0; const pat = shotI < PAT.length ? PAT[shotI] : PAT[4 + (shotI - 4) % (PAT.length - 4)]; shotI++;      // where in the burst this round is
     S.ammo--; P.shots++; cool += 60 / G.rpm; heat = Math.min(1, heat + G.heat); sinceShot = 0;
     // where the round goes: a cone that opens when moving and with sustained fire, and closes when aiming and crouched
     const spread = (MO.lerp(G.hip, G.ads, P.aimK) + MO.sat(P.speed / 6) * 0.02 * (1 - 0.6 * P.aimK) + heat * MO.lerp(G.heatHip, G.heatAds, P.aimK)) * (P.crouchK > 0.5 ? 0.75 : 1) * (P.grounded ? 1 : 2.2);
@@ -107,7 +112,7 @@
     if (G.clip && S.ammo === 0) { A && A.play('ping', { vol: 0.9 }); MO.fx.shell(v3.x, v3.y, v3.z, rx * 0.6 + P.vel.x, 2.6, rz * 0.6 + P.vel.z); }      // the empty clip goes with the last case
     const k = MO.lerp(1, 0.62, P.aimK) * (P.crouchK > 0.5 ? 0.85 : 1) * G.kick;
     sp.kz.v += 1.5 * k; sp.kp.v += 1.1 * k; sp.ky.v += (Math.random() - 0.5) * 1.3 * k; sp.kr.v += (Math.random() - 0.5) * 1.6 * k;
-    P.kickP += 0.0085 * k * (1 + heat * 0.6); P.kickY += (Math.random() - 0.5) * 0.007 * k; P.pitch += 0.0026 * k; P.yaw += (Math.random() - 0.42) * 0.0022 * k;
+    P.kickP += 0.0085 * k * (1 + heat * 0.6); P.kickY += (pat * 0.0036 + (Math.random() - 0.5) * 0.0022) * k; P.pitch += 0.0026 * k; P.yaw += (pat * 0.0013 + (Math.random() - 0.5) * 0.0006) * k;
     boltZ = 0.045; P.noise = 1; MO.emit('shot', P.pos.x, P.pos.z);
   }
 
@@ -119,14 +124,14 @@
     for (const s of MO.enemies.list) { if (!s.alive) continue; const dx = s.x - P.pos.x, dz = s.z - P.pos.z, d = Math.hypot(dx, dz); if (d < bd && d > 0.01 && (dx * fx + dz * fz) / d > 0.5) { bd = d; best = s; } }
     if (!best) return;
     const tx = (P.pos.x - best.x) / bd, tz = (P.pos.z - best.z) / bd, behind = Math.sin(best.h) * tx + Math.cos(best.h) * tz < 0.15, unaware = best.state !== 'combat';
-    const killed = best.hit(behind || unaware ? 999 : 70, false, fx, fz, true);
+    const killed = best.hit(behind || unaware ? 999 : 90, false, fx, fz, true);
     A && A.play('hit_flesh', { x: best.x, y: 1.2, z: best.z, vol: 1 }); MO.fx.impact(best.x - fx * 0.3, 1.25, best.z - fz * 0.3, -fx, 0.2, -fz, 'flesh'); MO.emit('hit', false, killed);
     if (killed && (behind || unaware)) MO.emit('msg', MO.T('Silent takedown'));
   }
   W.throwKick = () => { sp.dy.v -= 1.4; sp.kp.v -= 1.6; sp.kr.v += 1.2; };
   W.update = (dt) => {
     const P = MO.player, I = MO.input, A = MO.audio;
-    cool = Math.max(-0.02, cool - dt); heat = Math.max(0, heat - dt * 1.6); dryT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
+    cool -= dt; heat = Math.max(0, heat - dt * 1.6); dryT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
     if (P.alive && !MO.R.hideWeapon) {
       if (I.slotP) W.swap(I.slotP - 1); else if (I.swapP) W.swap(1 - cur);
       if (I.reloadP) W.startReload();
@@ -137,7 +142,10 @@
       const can = !W.reloading && P.sprintK < 0.35 && meleeT <= 0 && swT <= 0;
       // the Thompson fires while the trigger is held; the rifle once a press (held on a touch screen, it repeats slowly)
       const pull = G.auto ? I.fire : (I.fire && (!wasFire || (MO.touch && sinceShot > 0.34)));
-      if (pull && can) { if (S.ammo > 0) { let n = 0; while (cool <= 0 && S.ammo > 0 && n++ < (G.auto ? 3 : 1)) fire(); } else if (dryT <= 0) { dryT = 0.35; A && A.play('dry', { vol: 0.7 }); if (S.reserve > 0) W.startReload(); } }
+      // The gun fires on a clock: each round is due one interval after the last, and what is left of a frame carries over
+      // while the trigger is held, so the rate is the same at 30 frames a second as at 144. Nothing is banked while idle.
+      if (pull && can && S.ammo > 0) { let n = 0; while (cool <= 0 && S.ammo > 0 && n++ < (G.auto ? 4 : 1)) fire(); if (cool < -0.05) cool = 0; }
+      else { if (cool < 0) cool = 0; if (pull && can && dryT <= 0) { dryT = 0.35; A && A.play('dry', { vol: 0.7 }); if (S.reserve > 0) W.startReload(); } }
       trig = MO.damp(trig, I.fire && can ? 1 : 0, 30, dt);
     }
     wasFire = I.fire;
@@ -192,7 +200,7 @@
       root.position.x -= 0.07 * k; root.position.y += 0.035 * k; root.position.z += 0.06 * k; root.rotation.y += (0.85 + 0.25 * sw) * k; root.rotation.z -= (0.45 + 0.35 * sw) * k; root.rotation.x += 0.12 * k; }
     if (swK > 0) { root.position.y -= 0.26 * swK; root.position.x += 0.04 * swK; root.rotation.x -= 0.55 * swK; root.rotation.z += 0.3 * swK; }
     root.visible = !MO.R.hideWeapon;
-    flashT -= dt; flash.visible = flashT > 0; flashMat.uniforms.uA.value = MO.sat(flashT / 0.05);
+    flashT -= dt; flash.visible = flashT > 0; flashMat.uniforms.uA.value = MO.sat(flashT / 0.05) * (MO.flashK || 1);
     const u = MO.R.mFinal.uniforms; u.uFlash.value = MO.damp(u.uFlash.value, 0, 40, dt);
     W.spread = (MO.lerp(G.hip, G.ads, aim) + MO.sat(P.speed / 6) * 0.02 + heat * 0.02);
   };

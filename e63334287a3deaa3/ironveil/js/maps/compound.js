@@ -8,6 +8,9 @@
    second, by the north fence, covers the yard and the mast; a head-high trench runs north from behind the huts to
    the bunker's door and comes out on that gun's blind side. Once the alarm is raised Hale and Marsh come in to
    join you. With both targets down the enemy shells his own compound, so the run to the treeline is under fire.
+   The beats, as intended intensity from 0 to 1: woods 0.1 (quiet) > getting in unseen 0.4 > the alarm and the clock 0.7 >
+   the bunker 0.7 > its reinforcements 0.8 > the mast 0.8 > the run out under shellfire 0.9. Once the alarm is up it only
+   climbs: this one is the sprint of the three, so it has no rest before the end by design.
    Coordinates: x east, z south, metres. */
 (function () {
   'use strict';
