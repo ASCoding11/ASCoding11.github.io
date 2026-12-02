@@ -315,6 +315,7 @@
         if (i % 2 === 0) B.geo('bark', B.geos.cyl5, tx, cy - 1.7, tz, a, 0.2, rr * 1.05 + 0.6, 0.2, C('#665547'), { pitch: 0.95, cls: 'detail', uvs: 1 });   // a bough out to the lobe
       }
       for (i = 0; i < 9; i++) { a = i / 7 * 6.28; rr = i < 7 ? (i ? cr * (0.75 + r() * 0.35) : 0) : cr * 0.4; leaf(tx + Math.cos(a) * rr, cy + (i < 7 ? 0.2 : cr * 0.3) + r() * 0.6, tz + Math.sin(a) * rr, 4.2 + r() * 2, 1.5 + r(), 4.2 + r() * 2, i % 3 ? '#415e2c' : '#4f6e33'); }
+      B.shade(tx, y, tz, cr * 1.25);
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + h * 0.8, hx: 0.3, hz: 0.3, mat: 'wood', see: true });
     } else if (kind === 'cypress') {   // a dark spindle, a little off true, on a short stem
       var hc = 8 + r() * 6, cw = 1.7 + r() * 0.7;
@@ -322,6 +323,7 @@
       B.geo('foliage', B.geos.cone, x, y + 0.6, z, r() * 3, cw, hc, cw, C('#27431f'), { cls: 'shell', aoY: y + 0.6, ao: 0.4, pitch: (r() - 0.5) * 0.06, roll: (r() - 0.5) * 0.06 });
       B.geo('foliage', B.geos.cone, x, y + 0.5, z, r() * 3, cw * 1.12, hc * 0.42, cw * 1.12, C('#223a1b'), { cls: 'shell', aoY: y + 0.5, ao: 0.4 });   // fuller at the foot
       for (i = 0; i < 5; i++) { var t = i / 5; leaf(x, y + 1.3 + t * hc * 0.78, z, cw * 1.25 * (1 - t * 0.72), hc / 4, cw * 1.25 * (1 - t * 0.72), '#2c4a2a'); }
+      B.shade(x, y, z, cw * 0.9);
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + hc, hx: 0.6, hz: 0.6, mat: 'wood', see: true });
     } else if (kind === 'palm') {   // a ringed trunk swelling at the foot, and two tiers of arching fronds (folded along the midrib)
       var hp = 6 + r() * 3, pl = (r() - 0.5) * 0.16, pr = (r() - 0.5) * 0.1;
@@ -347,15 +349,18 @@
         }
       }
       leaf(px, py + 0.5, pz, 2.2, 1.4, 2.2, '#4d7a35');
+      B.shade(px, y, pz, 2.4);
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + hp, hx: 0.25, hz: 0.25, mat: 'wood', see: true });
     } else if (kind === 'lemon') {
       B.geo('bark', B.geos.cyl6, x, y - 0.2, z, 0, 0.2, 1.5, 0.2, C('#6d5a45'), { cls: 'detail', uvs: 1 });
       leaf(x + 0.3, y + 1.7, z - 0.2, 2.2, 1.9, 2.2, '#3d6328');
       leaf(x, y + 2.0, z, 2.7, 2.2, 2.7, '#47712e');
       for (i = 0; i < 3; i++) leaf(x + (r() - 0.5) * 1.7, y + 1.5 + r() * 1.1, z + (r() - 0.5) * 1.7, 0.36, 0.36, 0.36, '#f2d23a');
+      B.shade(x, y - 0.4, z, 1.5);
     } else if (kind === 'olive') {
       B.geo('bark', B.geos.cyl6, x, y - 0.2, z, 0, 0.36, 2.3, 0.36, C('#7d7162'), { pitch: (r() - 0.5) * 0.4, roll: (r() - 0.5) * 0.4, cls: 'detail', uvs: 1 });
       for (i = 0; i < 3; i++) leaf(x + (r() - 0.5) * 2, y + 2.6 + r(), z + (r() - 0.5) * 2, 2.6, 1.8, 2.6, '#7d8a5a');
+      B.shade(x, y, z, 2.0);
     } else if (kind === 'agave') {
       for (i = 0; i < 2; i++) leaf(x, y + 0.45, z, 1.5, 1.0, 1.5, '#6f8f7a');
     } else {   // scrub (maquis) on the cliffs: one bush, often with a second leaning on it, now and then broom in flower
@@ -771,6 +776,7 @@
     B.geo('metal', G.cap, x, y + 3.93, z, 0.26, 1, 1, 1, dk, { cls: 'detail' });
     B.geo('metal', G.knob, x, y + 4.15, z, 0, 1, 1, 1, dk, { cls: 'detail' });
     K.LAMPS.push(V3(x, y + 3.8, z));
+    B.shade(x, y, z, 0.42);
     W.addBox({ x: x, z: z, y0: y, y1: y + 3.8, hx: 0.09, hz: 0.09, mat: 'metal', see: true });
   };
   K.crate = function (x, z, yaw, h, hex, y) {
@@ -810,6 +816,7 @@
       B.box('metal', m.x, y + 0.6, m.z, 0.055, 0.035, 0.47, yaw, { col: ir, cls: 'detail', ao: 0 });
       B.box('metal', m.x, y + 0.39, m.z, 0.04, 0.04, 0.42, yaw, { col: ir, cls: 'detail', ao: 0 });
     });
+    B.shade(x, y, z, 1.05, 0.5, yaw);
     W.addBox({ x: x, z: z, y0: y, y1: y + 0.5, hx: 0.85, hz: 0.25, yaw: yaw, mat: 'wood', kind: 'bench', see: true });
   };
   // a round bistro table on a pedestal with its chairs: each chair has four legs, a seat and a two-rail back
@@ -824,6 +831,7 @@
     B.geo('metal', TG.stem, x, y + 0.03, z, 0, 1, 1, 1, ir, { cls: 'detail' });
     B.geo('paint', TG.top, x, y + 0.75, z, 0, 1, 1, 1, cloth, { cls: 'detail' });
     var n = opts.chairs == null ? 2 : opts.chairs, a0 = M.hash2(x, z) * 6.28;
+    B.shade(x, y, z, 1.25);
     for (var i = 0; i < n; i++) {
       var a = a0 + i * 6.283 / n, cx = x + Math.cos(a) * 0.74, cz = z + Math.sin(a) * 0.74, cy = Math.atan2(x - cx, z - cz) + (M.hash2(cx, cz) - 0.5) * 0.5;
       var ch = Math.cos(cy), sh = Math.sin(cy);
@@ -848,6 +856,7 @@
     B.geo('awning', B.geos.cone8, x, y + 1.95, z, rot, r, 0.55, r, C('#ffffff'), uo);
     B.geo('awning', UG.val, x, y + 1.95, z, rot, r, 0.16, r, Cv('#ffffff', 0.9), uo);
     B.geo('metal', UG.knob, x, y + 2.56, z, 0, 1, 1, 1, C('#e3e1dc'), { cls: 'detail' });
+    B.shade(x, y, z, r * 0.62);
   };
   // a sun lounger: a low frame on four legs, a mattress, and a head end propped up
   var LNG = null;
@@ -861,6 +870,7 @@
     B.box('fabric', q.x, y + 0.27, q.z, 0.58, 0.06, 1.26, yaw, { col: mt, ao: 0, cls: 'detail' });
     q = P(0, -0.62); B.geo('paint', LNG, q.x, y + 0.4, q.z, yaw, 0.62, 0.05, 0.62, fr, { cls: 'detail', pitch: 0.55 });                  // the raised back
     B.geo('fabric', LNG, q.x + s * 0.02, y + 0.44, q.z + c * 0.02, yaw, 0.58, 0.06, 0.6, mt, { cls: 'detail', pitch: 0.55 });
+    B.shade(x, y, z, 0.55, 1.2, yaw);
     [[-0.27, 0.85], [0.27, 0.85], [-0.27, -0.25], [0.27, -0.25]].forEach(function (l) { q = P(l[0], l[1]); B.box('paint', q.x, y, q.z, 0.04, 0.22, 0.04, yaw, { col: fr, ao: 0.2, cls: 'detail', noTop: true }); });
   };
   // ---- parked vehicles (static cover; the ones you drive are in vehicles.js)
@@ -912,10 +922,12 @@
       });
       tyre(g, 0.25, 0.16, 0, 0.6); tyre(g, 0.25, 0.18, 0.6, -1.5); tyre(g, 0.25, 0.18, -0.6, -1.5);
       bake(g, x, y, z, yaw, { minR: 0.05 });
+      B.shade(x - s * 0.6, y, z - c * 0.6, 1.1, 2.0, yaw);
       W.addBox({ x: x - s * 0.6, z: z - c * 0.6, y0: y, y1: y + 1.85, hx: 0.72, hz: 1.55, yaw: yaw, mat: 'car', cover: true, kind: 'car' });
       return;
     }
     bake(RP.Vehicles.model('city', hex), x, y, z, yaw, { closed: true });
+    B.shade(x, y, z, 1.25, 2.3, yaw);
     W.addBox({ x: x, z: z, y0: y, y1: y + 1.42, hx: 0.84, hz: 1.92, yaw: yaw, mat: 'car', cover: true, kind: 'car' });
   };
   // an invented step-through scooter on its stand (low cover): rounded tail, saddle, flat floor, a leg shield
@@ -935,6 +947,7 @@
     part(g, new T.BoxGeometry(0.05, 0.3, 0.05), chrome, 0.1, 0.16, -0.1, 0, 0, -0.5);                                                                     // stand
     tyre(g, 0.21, 0.1, 0, 0.72); tyre(g, 0.21, 0.1, 0, -0.6);
     bake(g, x, y, z, yaw, { minR: 0.04 });
+    B.shade(x, y, z, 0.5, 1.15, yaw);
     W.addBox({ x: x, z: z, y0: y, y1: y + 1.05, hx: 0.3, hz: 0.9, yaw: yaw, mat: 'metal', cover: true, kind: 'scooter' });
   };
   var boatG = {};

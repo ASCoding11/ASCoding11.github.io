@@ -64,13 +64,13 @@
   var WHITE = new T.Color(1, 1, 1);
   B.reset = function () {
     B.buckets = {}; B.handles = {}; B.chunks = {}; B.chunkList = []; B.meshes = []; B.instanced = []; B.tris = 0; B.cls = 'shell';
-    B.leaves = {}; B.land = null; B.farTown = null; B.farLand = null; B.midLand = null;
+    B.leaves = {}; B.shades = {}; B.land = null; B.farTown = null; B.farLand = null; B.midLand = null;
   };
   function chunkOf(cx, cz) {
     var k = cx + '|' + cz, c = B.chunks[k];
     if (!c) {
       c = B.chunks[k] = { cx: cx, cz: cz, x0: cx * CH, z0: cz * CH, x1: (cx + 1) * CH, z1: (cz + 1) * CH, d: 1e9,
-        shell: null, detail: null, flat: null, leaf: null, tn: null, far: false, mid: false, farTown: null, farLand: null, midLand: null };
+        shell: null, detail: null, flat: null, leaf: null, shade: null, tn: null, far: false, mid: false, farTown: null, farLand: null, midLand: null };
       B.chunkList.push(c);
     }
     return c;
@@ -245,6 +245,19 @@
     for (var i = 0; i < 16; i++) l.m.push(_lm.elements[i]);
     l.c.push(color.r, color.g, color.b);
   };
+  // ------------------------------------------------------------------ ground shade (one InstancedMesh per chunk)
+  // A soft dark patch on the ground under a tree, a parasol, a table, a parked car: what makes things stand on the
+  // ground where the sun's shadow map does not reach (everywhere on Low, beyond about 34 m on the other presets).
+  // rx, rz: half sizes in metres; on open ground the patch lies along the slope, on anything built it lies flat.
+  var _sm = new T.Matrix4(), _sq = new T.Quaternion(), _sq2 = new T.Quaternion(), _sp = new T.Vector3(), _ss = new T.Vector3(), _sn = new T.Vector3(), _sup = new T.Vector3(0, 1, 0);
+  B.shade = function (x, y, z, rx, rz, yaw) {
+    var k = Math.floor(x / CH) + '|' + Math.floor(z / CH), l = B.shades[k];
+    if (!l) l = B.shades[k] = { m: [], cx: Math.floor(x / CH), cz: Math.floor(z / CH) };
+    _sq.setFromAxisAngle(_sup, yaw || 0);
+    if (Math.abs(y - W.terrainH(x, z)) < 0.3) { W.terrainN(x, z, _sn); _sq2.setFromUnitVectors(_sup, _sn); _sq.premultiply(_sq2); }
+    _sm.compose(_sp.set(x, y + 0.035, z), _sq, _ss.set(rx * 2, 1, (rz == null ? rx : rz) * 2));
+    for (var i = 0; i < 16; i++) l.m.push(_sm.elements[i]);
+  };
   // other instanced props (kept for maps that want their own): B.inst(geometry, material, matrices[])
   B.inst = function (geo, mat, mats, opts) {
     if (!mats.length) return null;
@@ -320,6 +333,21 @@
       B.tris += keep.length * 8;
     });
     B.leaves = {};
+    // ground shade
+    var sg = null, smat = null;
+    Object.keys(B.shades).forEach(function (k) {
+      var l = B.shades[k], n = l.m.length / 16; if (!n) return;
+      if (!sg) {
+        sg = new T.PlaneGeometry(1, 1); sg.rotateX(-Math.PI / 2);
+        smat = new T.MeshBasicMaterial({ map: RP.tex.blob, color: 0x000000, transparent: true, opacity: low ? 0.46 : 0.32, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+      }
+      var im = new T.InstancedMesh(sg, smat, n);
+      for (var i = 0; i < n; i++) { _lm.fromArray(l.m, i * 16); im.setMatrixAt(i, _lm); }
+      im.castShadow = false; im.receiveShadow = false; im.matrixAutoUpdate = false; im.renderOrder = 1;
+      im.computeBoundingSphere(); im.visible = false;
+      R.scene.add(im); B.instanced.push(im); chunkOf(l.cx, l.cz).shade = im;
+    });
+    B.shades = {};
     // the far coast is seen well past the preset's draw distance (as bare terrain and plain boxes), so the camera's
     // far plane moves out; the chunks' own ranges keep the cost where it was
     R.camera.far = 9000; R.camera.updateProjectionMatrix();
@@ -470,7 +498,7 @@
       c.vFol = c.vFol ? d < rg.fol + H : d < rg.fol;
       c.vTn = c.vTn ? d < rg.tnear + H : d < rg.tnear;
       var inR = !c.vFar;
-      setVis(c.shell, inR); setVis(c.detail, c.vNear); setVis(c.flat, c.vNear); setVis(c.leaf, c.vFol);
+      setVis(c.shell, inR); setVis(c.detail, c.vNear); setVis(c.flat, c.vNear); setVis(c.leaf, c.vFol); setVis(c.shade, c.vFol);
       if (c.detail) c.detail.castShadow = d < 70;   // small things only throw shadows worth drawing close by
       if (c.extra) for (var q = 0; q < c.extra.length; q++) setVis(c.extra[q], inR);
       if (B.land && c.farLand) {
