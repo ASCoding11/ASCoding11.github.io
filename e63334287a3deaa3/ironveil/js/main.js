@@ -62,7 +62,7 @@
       mac ? ['Left Control (hold)', 'Sprint', 'Sprint'] : ['Shift (hold)', 'Sprint', 'Sprint'],
       ['Space', 'Jump', 'Jump'], ['C', 'Crouch (toggle); while sprinting: slide', 'Crouch'], ['Z', 'Prone (toggle)', ''], ['R', 'Reload (automatic when empty)', 'Reload'],
       ['E', 'Hold to plant a charge', 'Plant charge'], ['F', 'Melee: silent, kills from behind', 'Melee'], ['G', 'Throw a grenade', 'Grenade'], ['T', 'Inspect weapon', ''], ['M', 'Map', 'Map'],
-      ['V', 'Ping a spot', ''], ['Tab / Caps Lock', 'Status', ''], ['Esc', 'Pause', '']];
+      ['1 / 2 / Q', 'Switch weapon (the mouse wheel too)', 'Switch'], ['V', 'Ping a spot', ''], ['Tab / Caps Lock', 'Status', ''], ['Esc', 'Pause', '']];
   }
   function keyLists() {
     const ctl = $('ctl-list'), tk = $('t-keys'); ctl.textContent = ''; tk.textContent = '';
