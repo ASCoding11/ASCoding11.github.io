@@ -21,7 +21,8 @@
     'Done': 'Listo', 'Load': 'Carga', 'Duck': 'Agachar', 'Hold': 'Mantén',
     // ---- pause, death, debrief
     'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart mission': 'Reiniciar misión', 'Quit': 'Salir', 'Guns destroyed: {n} of 3': 'Cañones destruidos: {n} de 3',
-    'Killed in action': 'Caído en combate', 'Try again': 'Reintentar', 'You go back in from the last gun you destroyed.': 'Vuelves a entrar desde el último cañón que destruiste.', 'You go back in from the drop zone.': 'Vuelves a entrar desde la zona de salto.',
+    'Killed in action': 'Caído en combate', 'Try again': 'Reintentar', 'You go back in from your last checkpoint.': 'Vuelves a entrar desde tu último punto de control.',
+    'That farmhouse is held. Clear it room by room: the gun is in the yard beyond.': 'Esa granja está ocupada. Despéjala habitación por habitación: el cañón está en el patio de detrás.', 'You go back in from the drop zone.': 'Vuelves a entrar desde la zona de salto.',
     'Mission complete': 'Misión cumplida', 'The battery is silent. The second wave is coming in clean.': 'La batería calló. La segunda oleada entra sin problemas.', 'Play again': 'Jugar otra vez', 'Title': 'Inicio',
     'Time': 'Tiempo', 'Accuracy': 'Puntería', 'Enemies down': 'Enemigos abatidos', 'Retries': 'Reintentos',
     'Ragged': 'A duras penas', 'Loud': 'Ruidoso', 'Steady': 'Firme', 'Clean': 'Limpio', 'Sharp': 'Afilado', 'Textbook': 'De manual',

@@ -4,7 +4,9 @@
    rally point at the wayside cross.
    It plays as a fight through dug-in positions, in order, not a walk across open ground:
    - the lane is covered by a machine-gun nest, so the way to the farm is a trench across the glider field and through
-     a breach in the farm wall; from inside the farm the nest can be taken from the side;
+     a breach in the farm wall into a small walled court (a checkpoint); the only way on from there is through the
+     farmhouse, which is held: in by its west door, two lamp-lit rooms, out by the door on the yard, where the gun
+     is. Its windows look onto the gun pit, and its east window onto the side of the nest;
    - gun B sits at the end of a trench that fills the only gap in the orchard wall;
    - the lane north of the crossroads is covered by a second nest; the way round is a ruined cottage whose back
      wall is the breached wall of gun C's yard;
@@ -51,7 +53,7 @@
   MO.missions.register({
     id: 'nightdrop', num: 1, seed: 6644, title: 'Night Drop', place: 'Normandy, 6 June 1944', stamp: 'Normandy, France. 6 June 1944, 01:42',
     line: 'You came down three miles off the drop zone. The flak battery in this hamlet is tearing up the second wave. Fight through its trenches, spike its three guns, then hold the rally point.',
-    views: [[-3.5, 1.7, 20.5, -20, 1.6, 17], [2.5, 1.6, 4, -1, 1.5, -14], [1.5, 1.65, -27, -12, 2.2, -44]],
+    views: [[-21.6, 1.6, 31.6, -18.4, 1.35, 17], [2.5, 1.6, 4, -1, 1.5, -14], [1.5, 1.65, -27, -12, 2.2, -44]],      // from inside the farmhouse, out of its window at the gun; the lane; the church yard
     paint: paint, exitHold: true,
     mapNotes: [[-20.5, 24, 'Farm'], [28, 29, 'Orchard'], [27, -52, 'Church'], [18, -9.5, 'Crossroads'], [-40, 70, 'Drop zone'], [-14.5, 45, 'Trench'], [19, 7.6, 'Trench'], [-19.5, -27, 'Ruin']],
     build: (b, L, rnd) => {
@@ -79,7 +81,16 @@
       for (let i = 0; i < 7; i++) b.blob('stone', 0.2 + rnd() * 0.3, -33.4 + rnd() * 3.8, 0.05, 34.2 + rnd() * 1.6, { i: i, sy: 0.6, col: 0.6 + rnd() * 0.4 });      // what the breach left
       PR.wall(b, Y.x0, Y.z0, -23, Y.z0, 1.5); PR.wall(b, -17.5, Y.z0, Y.x1, Y.z0, 1.5);
       for (const gz of [23.5, 17.5]) { b.box('stone', 0.7, 2.1, 0.7, Y.x1, 1.05, gz, { ch: 0.05 }); b.box('stone', 0.86, 0.16, 0.86, Y.x1, 2.15, gz, { ch: 0.04, col: 1.2 }); b.col(Y.x1, 1.1, gz, 0.7, 2.2, 0.7); }
-      PR.house(b, -22, 30.5, Math.PI, 13, 7, { mat: 'stone', lit: [0, 6], shutter: 'paint_blue', chimneys: 2 });
+      // the farmhouse is held, and is the way on: in by the door off the walled court the trench comes up in, through two
+      // rooms, out by the door on the yard. (Turned half round: its own +x end is the west end, its front faces the yard.)
+      PR.farmhouse(b, -22, 30.5, Math.PI, 13, 7, { shutter: 'paint_blue', chimneys: 2, lit: [1], part: [0.275, 0.5, 2], lamps: [[3.4, 0.6], [-3.2, -0.4]],
+        open: [['r', -0.5, 2, true], ['f', -4, 2, true], ['f', -1.25, 1.1], ['f', 2, 1.1], ['f', 4.5, 1.1], ['l', 0, 1.1]] });
+      PR.wall(b, Y.x0, 27.2, -28.5, 27.2, 1.7);                                                                    // the court's north wall: no way round the house
+      PR.table(b, -25.4, 32.95, 0); PR.crates(b, -27.3, 28.5, 1.5, 2); PR.barrel(b, -23.1, 33.0);                  // the west room: a signals table, stores
+      b.box('stone', 1.3, 1.5, 0.8, -16.7, 0.75, 33.1, { ch: 0.04, col: 0.8 }); b.box('void', 0.8, 0.6, 0.1, -16.7, 0.5, 32.68, { ch: 0 }); b.col(-16.7, 0.75, 33.1, 1.3, 1.5, 0.8, 'stone');      // the east room: the hearth, a bed, a chair
+      PR.fires.push({ x: -16.7, y: 0.3, z: 32.8, s: 0.3 }); PR.lights.push({ x: -16.7, y: 0.7, z: 32.3, c: [1, 0.45, 0.14], i: 1.6, d: 7, flicker: true });
+      b.box('planks_dark', 2.0, 0.42, 0.95, -20.4, 0.21, 33.0, { ch: 0.02, col: 0.7 }); b.box('burlap', 1.9, 0.14, 0.86, -20.4, 0.48, 33.0, { ch: 0.05, col: 0.9 }); b.box('wool_grey', 1.1, 0.07, 0.9, -20.0, 0.57, 33.0, { ch: 0.03, col: 0.8 }); b.col(-20.4, 0.29, 33.0, 2.0, 0.58, 0.95, 'wood');
+      b.box('planks_dark', 0.42, 0.45, 0.42, -16.6, 0.225, 28.4, { ch: 0.02, col: 0.6 }); b.box('planks_dark', 0.42, 0.5, 0.06, -16.6, 0.7, 28.2, { ch: 0.01, col: 0.6 }); b.col(-16.6, 0.48, 28.35, 0.42, 0.95, 0.5, 'wood');
       PR.barn(b, -30, 15, Math.PI / 2, 13, 8.5);
       PR.well(b, -11.5, 28); PR.cart(b, -10.5, 9.5, 0.5); PR.crates(b, -24.5, 8, 0.1, 4); PR.barrel(b, -8, 12.5); PR.barrel(b, -8.6, 13.2); PR.jerry(b, -9.2, 12.4, 0.4);
       PR.sandbagRing(b, -18, 17, 3.5, Math.PI / 2, 4);
@@ -151,7 +162,7 @@
       L.posts = [
         { k: 'r', x: NESTS[0].x, z: NESTS[0].z - 0.1, face: NESTS[0].face, mg: true }, { k: 'r', x: 0.5, z: 21, path: [[0.5, 21], [-1, 6], [0.8, 21]] },
         { k: 'r', x: -28.5, z: 40.5, face: 1.57 }, { k: 'r', x: -31.5, z: 37.4, face: 0 },
-        { k: 'r', x: -9, z: 20.5, face: 1.5 }, { k: 'r', x: -15.5, z: 20, face: 2.2 }, { k: 's', x: -21, z: 14, face: 0.8 },
+        { k: 'r', x: -9, z: 20.5, face: 1.5 }, { k: 'r', x: -24.5, z: 29.5, face: -1.57 }, { k: 'r', x: -17.5, z: 30.5, face: 3.14 }, { k: 's', x: -21, z: 14, face: 0.8 },      // the gate; one in each room of the farmhouse; the gun
         { k: 's', x: 4.8, z: -5.2, face: 0.2 }, { k: 'r', x: -4.6, z: -10.8, face: 0.1 },
         { k: 'r', x: 27.5, z: 18, face: -1.2 }, { k: 'r', x: 33, z: 12.5, face: -2.4 }, { k: 'r', x: 16, z: 28, path: [[16, 28], [42, 30], [44, 4], [28, 5]] },
         { k: 'r', x: NESTS[1].x, z: NESTS[1].z - 0.1, face: NESTS[1].face, mg: true },
@@ -188,7 +199,9 @@
       const P = MO.player, L = MO.level, x = P.pos.x, z = P.pos.z, n0 = L.mg[0].s;
       if (!st.mgSaid && n0 && n0.alive && n0.mg && n0.state === 'combat') { st.mgSaid = true; M.say(WHO, 'Machine gun! Get off the lane. Use the trench.', 3.5); }
       // --- more of them come out as you reach each position
-      if (!st.t1 && M.done === 0 && x < -27.5 && z < 36 && z > 21) { st.t1 = true; bring([['r', -30, 12.5, 0.6, 1], ['r', -29.5, 18, 0.6, 1]]); }               // the farm alley: two from the barn
+      // the walled court where the trench comes up: a checkpoint, and two more come from the barn, in through the house's yard door
+      if (!st.t1 && M.done === 0 && x < -28.6 && z < 34.4 && z > 27.6) { M.checkpoint({ x: -31.5, z: 33.9, yaw: 0 }); st.t1 = true; bring([['r', -30, 12.5, 0.6, 1], ['r', -29.5, 18, 0.6, 1]]);
+        M.say(WHO, 'That farmhouse is held. Clear it room by room: the gun is in the yard beyond.', 4.5); }
       if (!st.t2 && M.done === 1 && x > 8 && x < 26 && z > 9.5 && z < 18.5) { st.t2 = true; bring([['s', 38, 20.5], ['r', 36.5, 23]], true); }                  // the orchard trench: two from the tent
       if (!st.t3 && M.done === 2 && x > -24.5 && x < -14.5 && z > -31.5 && z < -23.4) { st.t3 = true; bring([['r', -3, -42.5], ['s', -2, -44.2]], true); }      // the ruin: two in through the yard gate
       // --- the rally point: reach the cross, then hold it
@@ -237,7 +250,7 @@
       for (let i = wrecks.length - 1; i >= 0; i--) { const w = wrecks[i]; w.t -= dt; if (w.t <= 0) { wrecks.splice(i, 1); continue; }       // what burns where it came down
         if (Math.random() < dt * 14) F.add.add({ x: w.x + (Math.random() - 0.5) * 16, y: 2 + Math.random() * 4, z: w.z + (Math.random() - 0.5) * 16, vy: 5 + Math.random() * 5, life: 0.8 + Math.random() * 0.7, size: (8 + Math.random() * 6) * Math.min(1, w.t / 8), grow: -4, r: 3.8, g: 1.5, b: 0.3, a: 0.9, fade: 1 }); }
     },
-    cpLine: 'You go back in from the last gun you destroyed.', startLine: 'You go back in from the drop zone.',
+    cpLine: 'You go back in from your last checkpoint.', startLine: 'You go back in from the drop zone.',
     doneLine: 'The battery is silent. The second wave is coming in clean.', par: [600, 840]
   });
 })();

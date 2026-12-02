@@ -107,6 +107,49 @@
     b.col(0, (h + rh * 0.6) / 2, 0, w, h + rh * 0.6, d, 'stone');
     b.at();
   };
+  /* a farmhouse you fight through. The ground floor is rooms (stone walls, a plank floor, a beamed ceiling); the upper floor
+     and the roof are a shell. o.open lists the openings as [side, centre, width, door]: side 'f' is the front (+Z), 'b' the
+     back, 'l' the -X end, 'r' the +X end; centre is measured along that wall in the house's own frame. A doorway the path
+     grid must get through is 2 m wide with its centre on a whole metre in the world. A window has a sill you can kneel
+     behind and shoot over. o.part is an inner wall across the house: [x, doorway centre z, doorway width]. o.lamps: where
+     a lamp hangs, [x, z] each. Use quarter turns for ry so the colliders stay exact. */
+  PR.farmhouse = (b, x, z, ry, w, d, o) => {
+    o = o || {}; const h = o.h || 5.6, rh = d * 0.42, T = 0.45, H1 = 2.7, SILL = 1.05, TOP = 2.15, mat = o.mat || 'stone', sh = o.shutter || 'paint_blue', lit = o.lit || [];
+    b.at(x, 0, z, ry);
+    // one wall along x (at z = c) or along z (at x = c) from a0 to a1, with its holes; out: which way is outside (0: an inner wall)
+    const run = (ax, c, a0, a1, holes, out, th, top) => { th = th || T; top = top || h;
+      const part = (u0, u1, y0, y1, col) => { if (u1 - u0 < 0.02 || y1 - y0 < 0.02) return; const m = (u0 + u1) / 2, l = u1 - u0, cy = (y0 + y1) / 2, hh = y1 - y0;
+        if (ax === 'x') { b.box(mat, l, hh, th, m, cy, c, { ch: 0.02, col: col }); b.col(m, cy, c, l, hh, th, 'stone'); } else { b.box(mat, th, hh, l, c, cy, m, { ch: 0.02, col: col }); b.col(c, cy, m, th, hh, l, 'stone'); } };
+      const trim = (mt, a, y, e, l, hh, t2, col) => { if (ax === 'x') b.box(mt, l, hh, t2, a, y, c + out * e, { ch: 0.02, col: col }); else b.box(mt, t2, hh, l, c + out * e, y, a, { ch: 0.02, col: col }); };
+      let at = a0;
+      for (const g of holes.slice().sort((p, q) => p[0] - q[0])) { const g0 = g[0] - g[1] / 2, g1 = g[0] + g[1] / 2; part(at, g0, 0, top); if (!g[2]) part(g0, g1, 0, SILL); part(g0, g1, TOP, top, 0.92); at = g1;
+        if (!out) continue;
+        trim('stone', g[0], TOP + 0.13, th / 2 + 0.03, g[1] + 0.5, 0.26, 0.16, 1.25);                                                  // lintel
+        for (const q of [-1, 1]) trim('stone', g[0] + q * (g[1] / 2 + 0.1), (g[2] ? 0 : SILL) / 2 + TOP / 2, th / 2 + 0.02, 0.2, TOP - (g[2] ? 0 : SILL), 0.12, 1.2);      // jambs
+        if (g[2]) trim('stone', g[0], 0.07, th / 2 + 0.2, g[1] + 0.3, 0.14, 0.5, 1);                                                    // doorstep
+        else { trim('stone', g[0], SILL + 0.04, th / 2 + 0.06, g[1] + 0.26, 0.1, 0.26, 1.2); for (const q of [-1, 1]) trim(sh, g[0] + q * (g[1] / 2 + 0.36), (SILL + TOP) / 2, th / 2 + 0.04, 0.5, TOP - SILL, 0.05, q > 0 ? 1.05 : 0.9); } }      // sill, shutters open flat
+      part(at, a1, 0, top); };
+    const side = (k) => (o.open || []).filter((q) => q[0] === k).map((q) => q.slice(1));
+    run('x', d / 2 - T / 2, -w / 2, w / 2, side('f'), 1); run('x', -d / 2 + T / 2, -w / 2, w / 2, side('b'), -1);
+    run('z', -w / 2 + T / 2, -d / 2 + T, d / 2 - T, side('l'), -1); run('z', w / 2 - T / 2, -d / 2 + T, d / 2 - T, side('r'), 1);
+    if (o.part) run('z', o.part[0], -d / 2 + T, d / 2 - T, [[o.part[1], o.part[2], true]], 0, 0.3, H1);
+    b.box('planks_dark', w - 2 * T, 0.06, d - 2 * T, 0, 0.03, 0, { ch: 0, col: 0.55 });                                                 // floor
+    b.box('planks', w - 2 * T + 0.1, 0.1, d - 2 * T + 0.1, 0, H1 + 0.05, 0, { ch: 0, col: 0.4 });                                       // ceiling, its beams
+    for (let i = 0; i < 6; i++) b.box('planks_dark', 0.18, 0.2, d - 2 * T, -w / 2 + (i + 0.5) * w / 6, H1 - 0.1, 0, { ch: 0.02, col: 0.5 });
+    b.col(0, (H1 + 0.1 + h + rh * 0.6) / 2, 0, w, h + rh * 0.6 - H1 - 0.1, d, 'stone');                                                 // everything above the ceiling is solid
+    b.add(MO.extrude([[-d / 2, 0], [d / 2, 0], [0, rh]], w - 0.02), mat, xf(0, h - 0.01, 0, 0, PI / 2, 0)); roof(b, w, d, h, rh, 'slate', 0.4);
+    let k = 0; const cols = Math.max(2, Math.floor(w / 2.7));                                                                           // the upper windows, as on the other houses
+    for (let c = 0; c < cols; c++) { const wx = (c + 0.5) / cols * w - w / 2; windowAt(b, wx, 4.25, d / 2, 0, lit.indexOf(k) >= 0, sh); k++; windowAt(b, wx, 4.25, -d / 2, PI, lit.indexOf(k) >= 0, sh); k++; }
+    windowAt(b, w / 2, 4.25, 0, PI / 2, false, sh); windowAt(b, -w / 2, 4.25, 0, -PI / 2, false, sh);
+    for (let c = 0; c < (o.chimneys || 1); c++) { const cx = (c ? -1 : 1) * (w / 2 - 0.7);
+      b.box('stone', 0.75, rh + 1.3, 0.75, cx, h + (rh + 1.3) / 2, 0, { ch: 0.04, col: 0.85 }); b.box('stone', 0.9, 0.14, 0.9, cx, h + rh + 1.3, 0, { ch: 0.03 });
+      b.cyl('paint_red', 0.11, 0.14, 0.4, cx - 0.16, h + rh + 1.55, 0, { seg: 8 }); b.cyl('paint_red', 0.11, 0.14, 0.4, cx + 0.16, h + rh + 1.55, 0, { seg: 8 }); }
+    for (const q of o.lamps || []) { b.cyl('steel_dark', 0.006, 0.006, H1 - 2.25, q[0], (H1 + 2.25) / 2, q[1], { seg: 4 }); b.cyl('paint_dark', 0.16, 0.04, 0.1, q[0], 2.25, q[1], { seg: 10 }); b.sph('glow_warm', 0.05, q[0], 2.17, q[1], { seg: 6, seg2: 4 });
+      const p = new THREE.Vector3(q[0], 2.0, q[1]).applyMatrix4(b.base); PR.lights.push({ x: p.x, y: p.y, z: p.z, c: [1, 0.55, 0.2], i: 1.9, d: 9 }); }
+    const c0 = new THREE.Vector3(-w / 2, 0, -d / 2).applyMatrix4(b.base), c1 = new THREE.Vector3(w / 2, 0, d / 2).applyMatrix4(b.base);
+    PR.dry.push({ minX: Math.min(c0.x, c1.x), maxX: Math.max(c0.x, c1.x), minZ: Math.min(c0.z, c1.z), maxZ: Math.max(c0.z, c1.z), maxY: h + rh });
+    b.at();
+  };
   /* an open-fronted barn you can walk into: stone base, plank walls, a wide doorway on +Z */
   PR.barn = (b, x, z, ry, w, d) => {
     w = w || 13; d = d || 9; const h = 4.6, rh = d * 0.38, t = 0.32, dw = 4.2, dh = 3.6;
