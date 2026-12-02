@@ -53,6 +53,7 @@
     m.setup(mm);
     // cars and a launch to take (map data: RP.map.vehicles = [[type, x, z, yaw], ...]; a mission can add its own)
     ((RP.map && RP.map.vehicles) || [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, -Math.PI / 2], ['boat', 30, 52, Math.PI / 2]]).concat(m.vehicles || []).forEach(function (v) { RP.Vehicles.spawn(v[0], v[1], v[2], v[3], v[4]); });
+    if (m.traffic) RP.Vehicles.prewarm();
     RP.Traffic.start(m);   // bystanders' cars on the coast road (missions with traffic: true)
     // skip to a checkpoint: run the earlier steps' enter() so the world matches, put the player where they were
     if (fromStep) {
@@ -285,7 +286,10 @@
         RP.Audio.ambient(M.clamp(1 - (p.pos.y - 2) / 30, 0, 1) * M.clamp(1 - Math.abs(p.pos.z - 40) / 80, 0, 1), !G.night, RP.Alert.level > 0 ? 1 : 0);
       }
       R.followSun(p.pos);
-    } else if (!G.running) { menuCamera(dt); RP.FX.update(dt); }
+    } else if (!G.running) {
+      menuCamera(dt); RP.FX.update(dt);
+      RP.W.navWarm(8);   // the path grid's edge checks (about a second of work in all) are done here, behind the title, not during play
+    }
     if (!G.running || G.paused) RP.In.clearEdges();
     RP.windU.value += dt;
     RP.Sea.update(G.time + (G.running ? 0 : performance.now() / 1000), R.camera);

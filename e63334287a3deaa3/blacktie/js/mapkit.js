@@ -41,6 +41,10 @@
   K.C = C;
 
   // ------------------------------------------------------------------ the shape of the land
+  function segD(px, pz, ax, az, bx, bz) {   // the distance alone (no object made: this one is asked every frame)
+    var dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz, t = L2 ? M.clamp(((px - ax) * dx + (pz - az) * dz) / L2, 0, 1) : 0;
+    var qx = px - ax - dx * t, qz = pz - az - dz * t; return Math.sqrt(qx * qx + qz * qz);
+  }
   function segDist(px, pz, ax, az, bx, bz) {
     var dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz, t = L2 ? M.clamp(((px - ax) * dx + (pz - az) * dz) / L2, 0, 1) : 0;
     var qx = ax + dx * t, qz = az + dz * t; return { d: Math.hypot(px - qx, pz - qz), t: t };
@@ -91,7 +95,7 @@
         var r = R[i], S = r.segs, lim = r.w / 2 + extra;
         for (var k = 0; k < S.length; k++) {
           var sg = S[k]; if (x < sg.x0 || x > sg.x1 || z < sg.z0 || z > sg.z1) continue;
-          if (segDist(x, z, sg.a[0], sg.a[1], sg.b[0], sg.b[1]).d < lim) return r;
+          if (segD(x, z, sg.a[0], sg.a[1], sg.b[0], sg.b[1]) < lim) return r;
         }
       }
       return null;

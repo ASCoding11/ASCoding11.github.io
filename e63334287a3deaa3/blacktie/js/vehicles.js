@@ -318,15 +318,36 @@
   // the model alone (a THREE.Group, nose toward +z), for the map kit's parked cars; prof and mats for its other props
   V.model = function (type, hex) { var ty = V.TYPES[type]; return ty.water ? buildBoat(ty, hex || ty.cols[0]) : buildCar(ty, hex || ty.cols[0]); };
   V.prof = prof; V.mats = mats;
+  // Each kind and colour of vehicle is built once and kept; every car on the road is a copy that shares its shapes
+  // and materials. Building one took 7-12 ms on a fast machine (a hitch every time traffic or a chaser appeared) and
+  // left its buffers behind when it went.
+  var PROTO = {};
+  function modelCopy(type, ty, hex) {
+    var key = type + '|' + hex, pr = PROTO[key];
+    if (!pr) {
+      var g = ty.water ? buildBoat(ty, hex) : buildCar(ty, hex);
+      // the fixed parts become one mesh per material; each wheel becomes two (rubber and metal); the steering wheel stays
+      mergeChildren(g, g.userData.wheel ? [g.userData.wheel] : []);
+      g.userData.wheels.forEach(function (w) { mergeChildren(w.spin); });
+      // the far car: the whole thing as one mesh (wheels and all), shown past FAR_D and hidden past the draw range
+      g.userData.far = RP.farMesh(g); g.add(g.userData.far);
+      pr = PROTO[key] = { g: g, wheel: g.children.indexOf(g.userData.wheel), far: g.children.indexOf(g.userData.far),
+        wheels: g.userData.wheels.map(function (w) { return { i: g.children.indexOf(w.piv), front: w.front }; }) };
+    }
+    // (clone() copies userData through JSON, which cannot carry the parts: they are found again by position)
+    var src = pr.g, ud = src.userData; src.userData = {};
+    var c = src.clone(true); src.userData = ud;
+    c.userData.wheel = pr.wheel >= 0 ? c.children[pr.wheel] : null;
+    c.userData.wheels = pr.wheels.map(function (w) { var piv = c.children[w.i]; return { piv: piv, spin: piv.children[0], front: w.front }; });
+    c.userData.far = c.children[pr.far];
+    return c;
+  }
+  // build every road vehicle's model ahead of time (at a mission's start, behind the fade), so none is built mid-drive
+  V.prewarm = function () { for (var k in V.TYPES) { var ty = V.TYPES[k]; if (!ty.water) ty.cols.forEach(function (hex) { if (!PROTO[k + '|' + hex]) modelCopy(k, ty, hex); }); } };
   V.spawn = function (type, x, z, yaw, hex) {
     var ty = V.TYPES[type]; if (!ty) return null;
     hex = hex || ty.cols[Math.floor(Math.random() * ty.cols.length)];
-    var g = ty.water ? buildBoat(ty, hex) : buildCar(ty, hex);
-    // the fixed parts become one mesh per material; each wheel becomes two (rubber and metal); the steering wheel stays
-    mergeChildren(g, g.userData.wheel ? [g.userData.wheel] : []);
-    g.userData.wheels.forEach(function (w) { mergeChildren(w.spin); });
-    // the far car: the whole thing as one mesh (wheels and all), shown past FAR_D and hidden past the draw range
-    g.userData.far = RP.farMesh(g); g.add(g.userData.far);
+    var g = modelCopy(type, ty, hex);
     var y = ty.water ? W.water : W.ground(x, z, (W.terrainH ? W.terrainH(x, z) : 0) + 1.2).y;   // on the street, not on a roof above it
     var v = { type: type, ty: ty, g: g, pos: new T.Vector3(x, y, z), yaw: yaw || 0, v: 0, slip: 0, steer: 0, vy: 0, pitch: 0, roll: 0, air: false, driver: null, hp: 100, spinA: 0, bobT: Math.random() * 6 };
     g.position.copy(v.pos); g.rotation.set(0, v.yaw, 0, 'YXZ');

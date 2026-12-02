@@ -77,13 +77,19 @@
   }
   W.topAt = topAt;
   var _seen = [], _stamp = 1;
+  // The boxes near a point, written into `out`; W.nearN is how many. A list marked `_raw` (the scratch lists of the
+  // hot queries below) is never shortened: setting an array's length to 0 makes the engine drop its storage, and the
+  // next push allocates it again, which was thousands of allocations a frame. Read those with W.nearN, not .length.
+  W.nearN = 0;
   W.near = function (x, z, r, out) {
-    out = out || []; out.length = 0; _stamp++;
+    out = out || []; var n = 0; _stamp++;
     var gx0 = Math.floor((x - r) / CELL), gx1 = Math.floor((x + r) / CELL), gz0 = Math.floor((z - r) / CELL), gz1 = Math.floor((z + r) / CELL);
     for (var gx = gx0; gx <= gx1; gx++) for (var gz = gz0; gz <= gz1; gz++) {
       var l = cellList(gx, gz); if (!l) continue;
-      for (var i = 0; i < l.length; i++) { var b = l[i]; if (b._st === _stamp || b.off) continue; b._st = _stamp; out.push(b); }
+      for (var i = 0; i < l.length; i++) { var b = l[i]; if (b._st === _stamp || b.off) continue; b._st = _stamp; out[n++] = b; }
     }
+    if (!out._raw && out.length !== n) out.length = n;
+    W.nearN = n;
     return out;
   };
 
@@ -103,19 +109,32 @@
   };
 
   // highest walkable surface under (x,z) that is not above yRef + step. Returns {y, box, mat}
-  var _nb = [], _l = { x: 0, z: 0 };
+  // The result is one of a ring of 64 reused objects unless the caller passes its own `out` (this is asked thousands
+  // of times a second: a new object each time was most of the game's garbage). So read it before asking 64 more
+  // questions, and never keep it. Its `mat` is worked out only if somebody reads it (on open ground that is a search
+  // of the map's roads).
+  function GroundHit() { this.y = 0; this.box = null; this.water = false; this._x = 0; this._z = 0; this._m = null; }
+  Object.defineProperty(GroundHit.prototype, 'mat', {
+    get: function () { return this._m || (this._m = this.box ? this.box.mat : (W.surfaceMat ? W.surfaceMat(this._x, this._z) : 'dirt')); },
+    set: function (v) { this._m = v; }
+  });
+  var _gRing = [], _gI = 0;
+  for (var _gk = 0; _gk < 64; _gk++) _gRing.push(new GroundHit());
+  var _nb = [], _l = { x: 0, z: 0 }, _w = { x: 0, z: 0 }; _nb._raw = true;
   W.ground = function (x, z, yRef, step, out) {
-    out = out || {}; step = step == null ? TUN.stepUp : step;
+    if (!out) { out = _gRing[_gI]; _gI = (_gI + 1) & 63; }
+    step = step == null ? TUN.stepUp : step;
     var th = W.terrainH(x, z), best = th, bb = null;
-    var l = W.near(x, z, 0.1, _nb);
-    for (var i = 0; i < l.length; i++) {
+    var l = W.near(x, z, 0.1, _nb), ln = W.nearN;
+    for (var i = 0; i < ln; i++) {
       var b = l[i]; toLocal(b, x, z, _l);
       if (Math.abs(_l.x) > b.hx || Math.abs(_l.z) > b.hz) continue;
       var top = topAt(b, _l.z);
       if (top <= yRef + step && top > best) { best = top; bb = b; }
     }
-    out.y = best; out.box = bb; out.mat = bb ? bb.mat : (W.surfaceMat ? W.surfaceMat(x, z) : 'dirt');
-    out.water = best < W.water;
+    out.y = best; out.box = bb; out.water = best < W.water;
+    if (out instanceof GroundHit) { out._x = x; out._z = z; out._m = null; }
+    else out.mat = bb ? bb.mat : (W.surfaceMat ? W.surfaceMat(x, z) : 'dirt');
     return out;
   };
 
@@ -124,7 +143,7 @@
   // top is within stepUp of the feet are not walls (they're stepped onto by the ground query). Returns the number of
   // contacts and fills W.lastHit with the most-blocking box and the wall normal.
   W.lastHit = { box: null, nx: 0, nz: 0, top: 0 };
-  var _mb = [];
+  var _mb = []; _mb._raw = true;
   W.move = function (p, dx, dz, r, height, step) {
     step = step == null ? TUN.stepUp : step;
     var steps = Math.max(1, Math.ceil(Math.sqrt(dx * dx + dz * dz) / (r * 0.8)));
@@ -132,8 +151,8 @@
     for (var s = 0; s < steps; s++) {
       p.x += dx / steps; p.z += dz / steps;
       for (var it = 0; it < 3; it++) {
-        var l = W.near(p.x, p.z, r + 0.2, _mb), pushed = false;
-        for (var i = 0; i < l.length; i++) {
+        var l = W.near(p.x, p.z, r + 0.2, _mb), ln = W.nearN, pushed = false;
+        for (var i = 0; i < ln; i++) {
           var b = l[i];
           if (b.y0 >= p.y + height || b.nocol) continue;
           toLocal(b, p.x, p.z, _l);
@@ -149,7 +168,7 @@
             var px = b.hx - Math.abs(_l.x), pz = b.hz - Math.abs(_l.z);
             if (px < pz) { nx = Math.sign(_l.x) || 1; nz = 0; pen = px + r; } else { nx = 0; nz = Math.sign(_l.z) || 1; pen = pz + r; }
           }
-          var w = toWorldDir(b, nx, nz, { x: 0, z: 0 });
+          var w = toWorldDir(b, nx, nz, _w);
           p.x += w.x * pen; p.z += w.z * pen; pushed = true; hits++;
           W.lastHit.box = b; W.lastHit.nx = w.x; W.lastHit.nz = w.z; W.lastHit.top = top;
         }
@@ -176,8 +195,8 @@
 
   // is a body of radius r overlapping any wall at feet y (used for vault/climb landing checks)
   W.blocked = function (x, y, z, r, height) {
-    var l = W.near(x, z, r + 0.2, _mb);
-    for (var i = 0; i < l.length; i++) {
+    var l = W.near(x, z, r + 0.2, _mb), ln = W.nearN;
+    for (var i = 0; i < ln; i++) {
       var b = l[i]; if (b.y0 >= y + height || b.nocol) continue;
       toLocal(b, x, z, _l);
       var cx = M.clamp(_l.x, -b.hx, b.hx), cz = M.clamp(_l.z, -b.hz, b.hz);
@@ -291,15 +310,15 @@
     for (var j = 0; j < nz; j++) for (var i = 0; i < nx; i++) {
       var x = B.x0 + (i + 0.5) * cell, z = B.z0 + (j + 0.5) * cell;
       var th = W.terrainH(x, z), g = th, wall = false;
-      var l = W.near(x, z, 0.4, _nb);
-      if (!l.length) {   // nothing built here: open ground or open sea
+      var l = W.near(x, z, 0.4, _nb), ln = W.nearN;
+      if (!ln) {   // nothing built here: open ground or open sea
         h[j * nx + i] = g; ok[j * nx + i] = g < W.water + 0.05 ? 0 : 1; continue;
       }
       boxy[j * nx + i] = 1;
       // stand on the highest surface reachable from the terrain (or from a box top we step onto); a bridge or pier
       // deck (b.deck) is stood on however far below it the ground is
       for (var pass = 0; pass < 2; pass++) {
-        for (var k = 0; k < l.length; k++) {
+        for (var k = 0; k < ln; k++) {
           var b = l[k]; if (b.nocol) continue;
           toLocal(b, x, z, _l);
           if (Math.abs(_l.x) > b.hx + 0.3 || Math.abs(_l.z) > b.hz + 0.3) continue;
@@ -308,7 +327,7 @@
           if (inside && top > g && (top <= g + 0.45 || b.deck)) g = top;
         }
       }
-      for (k = 0; k < l.length; k++) {
+      for (k = 0; k < ln; k++) {
         b = l[k]; if (b.nocol) continue;
         toLocal(b, x, z, _l);
         if (Math.abs(_l.x) > b.hx + 0.3 || Math.abs(_l.z) > b.hz + 0.3) continue;   // 0.3 m clearance round walls

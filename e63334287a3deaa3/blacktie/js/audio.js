@@ -13,7 +13,7 @@
     if (A.ok) { if (ctx.state === 'suspended') ctx.resume(); return; }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     A.ctx = ctx;
-    master = ctx.createGain(); master.gain.value = RP.settings.volume;
+    master = ctx.createGain(); master.gain.value = RP.settings.volume * RP.settings.volume;   // squared: the slider then sounds even along its length (a straight gain is nearly all in the bottom third)
     var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.2;
     master.connect(comp); comp.connect(ctx.destination);
     sfx = ctx.createGain(); sfx.connect(master);
@@ -24,7 +24,7 @@
     A.ok = true;
     ambience();
   };
-  A.setVolume = function (v) { if (master) master.gain.value = v; };
+  A.setVolume = function (v) { if (master) master.gain.value = v * v; };
   function impulse(len, decay, predelay) {
     var n = Math.floor(ctx.sampleRate * len), b = ctx.createBuffer(2, n, ctx.sampleRate);
     for (var c = 0; c < 2; c++) {
