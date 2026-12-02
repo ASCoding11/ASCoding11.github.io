@@ -96,7 +96,10 @@
     var I = RP.In, d = RP.Player.def(p);
     // look
     var fr = C.friction || 1; C.friction = 1;
-    var aimSlow = p.aiming ? (C.scoped ? 0.35 : 0.65) : 1;
+    // the look slows with the zoom, by the ratio of the views' tangents, so the crosshair crosses a target at the same
+    // rate on screen whether at the hip, down the sights or through a scope
+    var baseFov = TU.camFov + (RP.settings.fov || 0), cf = RP.R.camera.fov;
+    var aimSlow = Math.min(1, Math.tan(cf * Math.PI / 360) / Math.tan(baseFov * Math.PI / 360));
     if (!p.wheelOpen) { C.yaw -= I.look.x * aimSlow * fr; C.pitch -= I.look.y * aimSlow * fr; }
     // pulling down against the climb uses up what would have been given back
     if (C.recP > 0 && I.look.y > 0) C.recP = Math.max(0, C.recP - I.look.y * aimSlow * fr);
@@ -131,7 +134,7 @@
     var cam = RP.R.camera;
     var fwd = new T.Vector3(Math.sin(C.yaw) * Math.cos(C.pitch), Math.sin(C.pitch), Math.cos(C.yaw) * Math.cos(C.pitch));
     var right = new T.Vector3(-Math.cos(C.yaw), 0, Math.sin(C.yaw));
-    var tgtPos = p.state === 'ragdoll' || p.state === 'dead' ? p.actor.pelvis(new T.Vector3()) : p.pos;
+    var tgtPos = p.state === 'ragdoll' || p.state === 'dead' ? p.actor.pelvis(new T.Vector3()) : (p.rpos || p.pos);   // where the player is drawn this frame
     pivot.set(tgtPos.x, (p.state === 'ragdoll' || p.state === 'dead' ? tgtPos.y - 0.6 : tgtPos.y) + C.h, tgtPos.z);
     if (first) { cur.copy(pivot); first = false; }
     // the pivot follows smoothly vertically (stairs), tightly horizontally

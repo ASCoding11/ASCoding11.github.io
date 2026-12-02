@@ -124,7 +124,7 @@
     e.hud.style.setProperty('--fade', H.fade.toFixed(2));
     // crosshair: shown when aiming or firing; gap from the current spread
     var showX = (p.aiming || p.hipT > 0.6 || (p.cover && p.cover.blind)) && !d.melee && !RP.Cam.scoped && p.alive;
-    var spread = d.spread ? M.lerp(d.spread[0], d.spread[1], p.aimW) + p.bloom + Math.min(1.5, p.speed * 0.35) * (1 - p.aimW * 0.6) : 1;
+    var spread = d.spread ? RP.Player.spreadOf(p, d) : 1;
     // the gap is the real cone of fire: where a shot at the edge of the spread would land on screen
     var gap = Math.max(3, Math.tan(spread * Math.PI / 180) / Math.tan(RP.R.camera.fov * Math.PI / 360) * window.innerHeight * 0.5 + 3);
     e.cross.style.setProperty('--gap', gap.toFixed(1) + 'px');

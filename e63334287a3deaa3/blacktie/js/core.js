@@ -71,6 +71,7 @@
     var s = JSON.parse(localStorage.getItem(SKEY) || 'null');
     if (s && typeof s === 'object') for (var k in s) if (k in RP.settings) RP.settings[k] = s[k];
   } catch (e) {}
+  if (!s && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) RP.settings.camShake = false;   // until they choose otherwise in Settings
   RP.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
   if (!RP.settings.targeting) RP.settings.targeting = RP.touch ? 'assistPartial' : 'free';
   RP.saveSettings = function () { try { localStorage.setItem(SKEY, JSON.stringify(RP.settings)); } catch (e) {} };

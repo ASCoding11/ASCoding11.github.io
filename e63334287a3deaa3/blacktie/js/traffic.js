@@ -235,6 +235,13 @@
     a.setAim(0, 0); a.update(dt);
     if (a.lodLevel === 0) { _fake.vehicle = v; _fake.actor = a; RP.Vehicles.pose(_fake); }
   }
+  // each frame: the driver moves with the car as it is drawn between simulation steps (main.js blend)
+  TR.reseat = function (v) {
+    var t = v.traffic, a = t && t.a; if (!a || v.lod === 2) return;
+    var c = Math.cos(v.ryaw), s = Math.sin(v.ryaw), se = v.ty.seat;
+    a.root.position.set(v.rpos.x + se[0] * c + se[2] * s, v.rpos.y + se[1] - 0.63 * (a.height / 1.8) * 1.04, v.rpos.z - se[0] * s + se[2] * c);
+    a.root.rotation.y = v.ryaw;
+  };
   // a bullet in the bodywork: the driver panics
   TR.hit = function (v, from) { if (v.traffic) { v.traffic.panic = 1; v.traffic.from = from; } };
 })();

@@ -655,10 +655,11 @@
     var rq = a.root.quaternion;
     b.upperarm_l.getWorldPosition(_pl).add(_a.set(0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_l, b.lowerarm_l, b.hand_l, _hl, _pl, 1);
     // feet to the pedals, knees up (the sitting clip is a chair; a car seat is lower with the legs out in front)
-    var c = Math.cos(v.yaw), sn = Math.sin(v.yaw), se = v.ty.seat, fy = v.pos.y + (v.ty.water ? 0.36 : 0.26);
+    var vp = v.rpos || v.pos, vy = v.ryaw != null ? v.ryaw : v.yaw;
+    var c = Math.cos(vy), sn = Math.sin(vy), se = v.ty.seat, fy = vp.y + (v.ty.water ? 0.36 : 0.26);
     ['l', 'r'].forEach(function (sd, i) {
       var lx = se[0] + (i ? -0.11 : 0.13), lz = se[2] + 0.78;
-      _hl.set(v.pos.x + lx * c + lz * sn, fy, v.pos.z - lx * sn + lz * c);
+      _hl.set(vp.x + lx * c + lz * sn, fy, vp.z - lx * sn + lz * c);
       b['thigh_' + sd].getWorldPosition(_pl).add(_a.set(0, 1, 0.6).applyQuaternion(rq));
       RP.Chars.ikPole(b['thigh_' + sd], b['calf_' + sd], b['foot_' + sd], _hl, _pl, 1);
     });

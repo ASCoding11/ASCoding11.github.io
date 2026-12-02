@@ -407,7 +407,8 @@
     var rate = 60 / d.rpm;
     // bursts: auto weapons fire 3-6 rounds then pause
     if (d.auto && g.burst >= 3 + Math.floor(Math.random() * 4)) { g.burst = 0; g.fireCd = 0.5 + Math.random() * 0.9; }
-    else g.fireCd = Math.max(rate, d.auto ? rate : 0.45 + Math.random() * 0.5);
+    else if (d.auto) g.fireCd = (g.fireCd < -rate ? 0 : g.fireCd) + rate;   // on the clock, like the player's guns
+    else g.fireCd = Math.max(rate, 0.45 + Math.random() * 0.5);
     var mz = g.model ? g.model.userData.muzzle.getWorldPosition(_m) : g.actor.chest(_m);
     // hit chance: accuracy x distance x player speed x cover x warm-up
     var range = d.range ? d.range[1] : 40;
@@ -478,7 +479,7 @@
   AI.frame = function (dt) {
     RP.G.guards.forEach(function (g) {
       var a = g.actor;
-      a.root.position.copy(g.pos); a.root.rotation.y = g.yaw;
+      a.root.position.copy(g.rpos || g.pos); a.root.rotation.y = g.ryaw != null ? g.ryaw : g.yaw;
       if (!g.alive || g.down) { if (a.rag || g.ko) a.update(dt); return; }
       var rel = M.wrap(g.moveYaw - g.yaw);
       var up = g.actor._up || 'holdRifle'; if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : 'holdPistol';
@@ -491,7 +492,7 @@
       a.update(dt);
     });
     RP.G.civilians.forEach(function (c) {
-      var a = c.actor; a.root.position.copy(c.pos); a.root.rotation.y = c.yaw;
+      var a = c.actor; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
       a.drive({ speed: c.speed, dir: 0, strafe: 0, stealth: c.state === 'cower' ? 1 : 0, sprint: c.speed > 4 ? 1 : 0 });
       a.setUpper(c.state === 'cower' ? null : null);
       a.update(dt);

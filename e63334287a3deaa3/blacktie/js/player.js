@@ -122,7 +122,7 @@
     var I = RP.In;
     if (!p.alive) { stepDead(p, dt); return; }
     p.st += dt;
-    p.fireCd = Math.max(0, p.fireCd - dt); p.dodgeCd = Math.max(0, p.dodgeCd - dt); p.rollCd = Math.max(0, p.rollCd - dt);
+    p.fireCd = Math.max(-0.5, p.fireCd - dt); p.dodgeCd = Math.max(0, p.dodgeCd - dt); p.rollCd = Math.max(0, p.rollCd - dt);
     p.counterT = Math.max(0, p.counterT - dt); p.comboT = Math.max(0, p.comboT - dt); p.guardT = Math.max(0, p.guardT - dt);
     p.suppressT = Math.max(0, (p.suppressT || 0) - dt * 0.8);
     var d = def(p), busy = p.state !== 'move' && p.state !== 'cover' && p.state !== 'air';
@@ -589,9 +589,19 @@
       shoot(p, d, inv);
     }
   }
+  // the cone of fire in degrees: hip or aimed, wider while moving and as shots follow each other (bloom). The first
+  // aimed shot from a steady stance goes where the sights are; the crosshair (hud.js) draws this same number.
+  P.spreadOf = function (p, d) {
+    var s = M.lerp(d.spread[0], d.spread[1], p.aimW) + p.bloom + Math.min(1.5, p.speed * 0.35) * (1 - p.aimW * 0.6);
+    if (p.aimW > 0.9 && p.speed < 0.6 && p.bloom < 0.05 && !d.pellets) s *= 0.35;
+    if (p.stealth) s *= 0.8;
+    return s;
+  };
   var _o = new T.Vector3(), _dir = new T.Vector3();
   function shoot(p, d, inv) {
-    inv.mag--; p.fireCd = 60 / d.rpm; p.shots++;
+    // shots are scheduled on a clock: the part of the interval already used up carries over, so a gun fires at its
+    // own rate (rounding each interval up to whole 60 Hz steps made the 820 rpm SMG fire at 720)
+    var iv = 60 / d.rpm; inv.mag--; p.fireCd = (p.fireCd < -iv ? 0 : p.fireCd) + iv; p.shots++;
     if (!p.aiming) p.hipT = 1.2;   // hip fire turns the body to the crosshair for a moment
     // the sight line: from the camera through the crosshair, to whatever it meets
     var aim = RP.Cam.aimRay();
@@ -601,8 +611,7 @@
     var dir = _dir.subVectors(aimPoint, mz).normalize();
     // spread: hip/aimed, moving, stealth, bloom, blind fire
     var c = p.cover, blind = c && c.blind && !p.aiming;
-    var spread = M.lerp(d.spread[0], d.spread[1], p.aimW) + p.bloom + Math.min(1.5, p.speed * 0.35) * (1 - p.aimW * 0.6);
-    if (p.stealth) spread *= 0.8;
+    var spread = P.spreadOf(p, d);
     if (blind) { spread = d.spread[0] * 2.2 + 3; if (c.low) dir.y += 0.04; }
     if (p.state === 'air') spread += 3;
     if (d.proj) {
@@ -815,7 +824,7 @@
   P.frame = function (p, dt) {
     var a = p.actor, d = def(p);
     a.setBack(backGun(p));
-    a.root.position.copy(p.pos); a.root.rotation.y = p.yaw;
+    a.root.position.copy(p.rpos || p.pos); a.root.rotation.y = p.ryaw != null ? p.ryaw : p.yaw;   // drawn between simulation steps (main.js blend)
     if (p.state === 'dead' || p.state === 'ragdoll') { a.update(dt); return; }
     if (p.state === 'swim') {
       // breaststroke when moving (body tipped forward, arms and legs sweeping), treading water when still

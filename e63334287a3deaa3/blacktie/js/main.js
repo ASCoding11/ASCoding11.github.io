@@ -214,9 +214,10 @@
         var sdt = dt * G.scale;
         if (G.hitstop > 0) { G.hitstop -= dt; sdt *= 0.05; }
         acc += sdt; var n = 0;
-        while (acc >= STEP && n < 6) { simStep(STEP); acc -= STEP; n++; }
+        while (acc >= STEP && n < 6) { keepPrev(); simStep(STEP); acc -= STEP; n++; }
         if (n >= 6) acc = 0;
         if (n > 0) RP.In.clearEdges();
+        blend(acc / STEP);
         RP.Cam.update(dt, p);
         RP.Player.frame(p, sdt);
         RP.AI.frame(sdt);
@@ -234,6 +235,35 @@
     if (!RP._noDraw) R.draw(dt);
     perf(dt);
   }
+  // The simulation moves in fixed 60 Hz steps but frames come when the screen asks for them, so drawing the newest
+  // step's positions makes motion stutter (badly on 120 and 144 Hz screens, where most frames would show no movement
+  // at all). Instead each frame draws everybody part-way between the last two steps: keepPrev remembers where they
+  // were before a step, blend sets e.rpos / e.ryaw (people) and places the vehicles for this frame. Gameplay reads
+  // pos; only what is drawn (models, the camera's pivot, contact shadows) reads rpos.
+  function keepPrev() {
+    var E = G.ents, V = RP.Vehicles.list, i, e;
+    for (i = 0; i < E.length; i++) { e = E[i]; if (!e.pos) continue; if (!e.ppos) { e.ppos = e.pos.clone(); e.rpos = e.pos.clone(); } else e.ppos.copy(e.pos); e.pyaw = e.yaw || 0; }
+    for (i = 0; i < V.length; i++) { e = V[i]; if (!e.ppos) { e.ppos = e.pos.clone(); e.rpos = e.pos.clone(); } else e.ppos.copy(e.pos); e.pyaw = e.yaw || 0; e.ppitch = e.pitch || 0; e.proll = e.roll || 0; }
+  }
+  function blend(a) {
+    var E = G.ents, V = RP.Vehicles.list, i, e;
+    for (i = 0; i < E.length; i++) {
+      e = E[i]; if (!e.pos) continue;
+      if (!e.ppos) { e.ppos = e.pos.clone(); e.rpos = e.pos.clone(); e.pyaw = e.yaw || 0; }
+      // more than 2 m in one step is a jump cut (a checkpoint, a seat, getting up from a fall): nothing slides there
+      if (e.ppos.distanceToSquared(e.pos) > 4) { e.rpos.copy(e.pos); e.ryaw = e.yaw || 0; }
+      else { e.rpos.lerpVectors(e.ppos, e.pos, a); e.ryaw = e.pyaw + M.wrap((e.yaw || 0) - e.pyaw) * a; }
+    }
+    for (i = 0; i < V.length; i++) {
+      e = V[i]; if (!e.g) continue;
+      if (!e.ppos) { e.ppos = e.pos.clone(); e.rpos = e.pos.clone(); e.pyaw = e.yaw || 0; e.ppitch = e.pitch || 0; e.proll = e.roll || 0; }
+      if (e.ppos.distanceToSquared(e.pos) > 9) { e.rpos.copy(e.pos); e.ryaw = e.yaw || 0; e.rpitch = e.pitch || 0; e.rroll = e.roll || 0; }
+      else { e.rpos.lerpVectors(e.ppos, e.pos, a); e.ryaw = e.pyaw + M.wrap((e.yaw || 0) - e.pyaw) * a; e.rpitch = e.ppitch + ((e.pitch || 0) - e.ppitch) * a; e.rroll = e.proll + ((e.roll || 0) - e.proll) * a; }
+      e.g.position.copy(e.rpos); e.g.rotation.set(e.rpitch, e.ryaw, e.rroll, 'YXZ');
+      if (e.driver || e.traffic) { e.g.updateMatrixWorld(true); if (e.traffic && RP.Traffic.reseat) RP.Traffic.reseat(e); }   // hands reach for the wheel where it is drawn
+    }
+  }
+  RP.blend = blend;
   function simStep(dt) {
     G.time += dt;
     RP.Player.step(G.player, dt);
