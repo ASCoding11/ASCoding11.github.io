@@ -100,7 +100,7 @@
     'They hit one. That is what those guns are doing. Keep going.': 'Le dieron a uno. Eso es lo que hacen esos cañones. Sigue adelante.',
     // ---- HUD and radio
     'Objective': 'Objetivo', 'Spike the three flak guns': 'Inutiliza los tres cañones antiaéreos', 'Reach the rally point': 'Llega al punto de reunión', 'Guns': 'Cañones', 'Rally': 'Reunión',
-    'Hold to plant the charge': 'Mantén para poner la carga', 'Charge set. Get clear!': '¡Carga puesta. Aléjate!', 'Reinforcements': 'Refuerzos', 'Reloading': 'Recargando', 'Health': 'Salud', 'Seen': 'Te ven', 'Under fire': 'Bajo fuego', '+20 rounds': '+20 balas',
+    'Hold to plant the charge': 'Mantén para poner la carga', 'Charge set. Get clear!': '¡Carga puesta. Aléjate!', 'Reinforcements': 'Refuerzos', 'Checkpoint': 'Punto de control', 'Reloading': 'Recargando', 'Health': 'Salud', 'Seen': 'Te ven', 'Under fire': 'Bajo fuego', '+20 rounds': '+20 balas',
     'Normandy, France. 6 June 1944, 01:42': 'Normandía, Francia. 6 de junio de 1944, 01:42',
     'You are down and in one piece. Good. The battery in that hamlet is cutting the second wave to bits.': 'Aterrizaste entero. Bien. La batería de esa aldea está haciendo pedazos a la segunda oleada.',
     'Three guns: the farmyard, the orchard, and one by the church. Put a charge on each. Go quiet if you can.': 'Tres cañones: el corral, el huerto y uno junto a la iglesia. Pon una carga en cada uno. Ve en silencio si puedes.',

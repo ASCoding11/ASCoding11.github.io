@@ -133,7 +133,10 @@
       b.box('stone', 1.5, 0.5, 1.5, ex.x + 3.6, 0.25, ex.z - 1, { ch: 0.05 }); b.box('stone', 1.0, 0.4, 1.0, ex.x + 3.6, 0.7, ex.z - 1, { ch: 0.05 }); b.box('stone', 0.26, 2.8, 0.26, ex.x + 3.6, 2.3, ex.z - 1, { ch: 0.04, col: 1.1 }); b.box('stone', 1.3, 0.26, 0.26, ex.x + 3.6, 3.0, ex.z - 1, { ch: 0.04, col: 1.1 });
       b.col(ex.x + 3.6, 1.5, ex.z - 1, 1.5, 3, 1.5); b.sph('glow_blue', 0.06, ex.x + 3.6, 1.05, ex.z - 0.4, { seg: 6, seg2: 4 });
       PR.lights.push({ x: ex.x + 3.0, y: 1.2, z: ex.z - 0.2, c: [0.25, 0.5, 1], i: 2.2, d: 10 });
-      PR.sandbags(b, ex.x - 3.4, ex.z + 4.6, ex.x + 1.2, ex.z + 4.8, 3); PR.sandbags(b, ex.x - 4.2, ex.z - 3.6, ex.x - 4.0, ex.z + 1.2, 3); PR.crates(b, ex.x + 2.6, ex.z + 3.2, 0.4, 3);      // something to hold the cross from
+      // something to hold the cross from: a wall across the west half of the lane, a second across the east half behind it,
+      // so the way in is a dog-leg wide enough for the path grid (the squad and whoever attacks come through it too)
+      PR.sandbags(b, ex.x - 2.65, ex.z + 4.7, ex.x + 0.55, ex.z + 4.7, 3); PR.sandbags(b, ex.x + 0.6, ex.z + 1.9, ex.x + 2.8, ex.z + 1.9, 3);
+      PR.crate(b, ex.x + 3.7, 0, ex.z + 3.6, 0.06, 1, 'paint_olive'); PR.crate(b, ex.x + 3.65, 0, ex.z + 2.8, -0.05, 1); PR.crate(b, ex.x + 3.68, 0.6, ex.z + 3.2, 0.3, 0.85, 'paint_olive');
 
       // --- telegraph poles along the lane, wires sagging between them
       let prev = null;
@@ -190,7 +193,7 @@
       if (!st.t3 && M.done === 2 && x > -24.5 && x < -14.5 && z > -31.5 && z < -23.4) { st.t3 = true; bring([['r', -3, -42.5], ['s', -2, -44.2]], true); }      // the ruin: two in through the yard gate
       // --- the rally point: reach the cross, then hold it
       if (M.exitOpen()) { const ex = L.exit, d = Math.hypot(x - ex.x, z - ex.z);
-        if (!st.holding) { if (d < 5 && P.alive) { st.holding = true; st.holdT = HOLD; M.checkpoint({ x: ex.x - 0.6, z: ex.z + 3.2, yaw: 3.14 }); MO.enemies.wave(3, 1); MO.enemies.shout(x, z, 300, x, z);
+        if (!st.holding) { if (d < 6.5 && P.alive) { st.holding = true; st.holdT = HOLD; M.checkpoint({ x: ex.x - 0.6, z: ex.z + 3.2, yaw: 3.14 }); MO.enemies.wave(3, 1); MO.enemies.shout(x, z, 300, x, z);
           M.say(WHO, 'Hold the cross. The rest of the stick is coming up the lane.', 4.5); M.objective(); } }
         else if (st.holdT > 0) {
           if (!st.relief && st.holdT < 15) { st.relief = true; ['Reyes', 'Cole', 'Finn'].forEach((n, i) => MO.squad.add(n, laneX(-42) + i - 1, -42 - i * 1.6, true)); }      // the rest of the stick, up the lane

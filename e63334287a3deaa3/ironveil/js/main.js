@@ -125,7 +125,17 @@
     if (manual !== true) R.render(MO.time, dt);
     window.__frames = frames;
   }
-  /* hooks for automated tests */
-  window.__mo = { MO: MO, step: (n) => { for (let i = 0; i < n; i++) frame(performance.now(), true); }, deploy: deploy, pause: pause, tp: (x, z, yaw) => { MO.player.pos.set(x, 0, z); if (yaw !== undefined) MO.player.yaw = yaw; }, state: () => M.state };
+  /* hooks for automated tests. reach(): can whoever walks by the path grid (the squad, the enemy) get from the start to
+     each target, from there to its checkpoint and the way out, and from every gate to each target? It returns what
+     cannot be reached, so an empty list is a pass. Run it after changing a map: a gap the player squeezes through
+     can still be closed to everyone else, and a checkpoint can end up inside something added later. */
+  window.__mo = { MO: MO, step: (n) => { for (let i = 0; i < n; i++) frame(performance.now(), true); }, deploy: deploy, pause: pause, tp: (x, z, yaw) => { MO.player.pos.set(x, 0, z); if (yaw !== undefined) MO.player.yaw = yaw; }, state: () => M.state,
+    reach: () => { const L = MO.level, Ph = MO.phys, s = L.spawn, bad = [], ok = (ax, az, x, z) => { const p = Ph.path(ax, az, x, z), e = p && p[p.length - 1]; return !!e && Math.hypot(e.x - x, e.z - z) < 1.5; };
+      L.targets.forEach((t) => { const r = (t.reach || 2.6) - 0.3; let q = null;        // somewhere to stand at the target, with a clear view of it, that you can walk to from the start
+        for (let k = 0; k < 16 && !q; k++) { const a = k / 16 * 6.283, x = t.x + Math.cos(a) * r, z = t.z + Math.sin(a) * r; if (Ph.walkable(x, z) && M.clear(t, x, (t.y0 || 0) + 1.66, z) && ok(s.x, s.z, x, z)) q = [x, z]; }
+        if (!q) { bad.push('target ' + t.id); return; }
+        if (t.cp && (!Ph.walkable(t.cp.x, t.cp.z) || Ph.blocked(t.cp.x, 0, t.cp.z, 0.34, 1.78) || !ok(q[0], q[1], t.cp.x, t.cp.z))) bad.push('checkpoint ' + t.id);
+        if (!ok(q[0], q[1], L.exit.x, L.exit.z)) bad.push('exit from ' + t.id); L.gates.forEach((g, j) => { if (!ok(g.x, g.z, q[0], q[1])) bad.push('gate ' + j + ' to ' + t.id); }); });
+      return bad; } };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot); else boot();
 })();
