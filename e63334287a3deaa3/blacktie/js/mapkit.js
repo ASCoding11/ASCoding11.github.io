@@ -454,6 +454,15 @@
     var top = y0 + floors * FH;
     var wc = Cv(opts.wall || K.WALLS[0], 0.95 + r() * 0.07), wd = wc.clone().multiplyScalar(0.74), sc = C(opts.shutter || K.SHUTTERS[0]);
     var wm = wc.clone().multiplyScalar(0.87);   // walls lighten from the street up to the eaves (grime below, sky above): it gives stacked houses depth
+    // A house dug into a steep slope shows five or six storeys on its downhill side and reads as a tower block. Its
+    // top two storeys are painted as a second house standing behind the first (another colour from the palette, the
+    // lower one's cornice between them), the way the real town stacks. Drawing only: the collision box is the same.
+    var sf = opts.base == null && floors >= 5 ? floors - 2 : 0, ys = y0 + sf * FH, wc2 = wc, wm2 = wm;
+    if (sf) {
+      var pal = opts.palette || K.WALLS, pi = Math.floor(M.hash2(x * 0.37 + 5.1, z * 0.91) * pal.length) % pal.length;
+      wc2 = Cv(pal[pi], 0.97); if (Math.abs(wc2.r - wc.r) + Math.abs(wc2.g - wc.g) + Math.abs(wc2.b - wc.b) < 0.08) wc2 = Cv(pal[(pi + 3) % pal.length], 0.97);
+      wm2 = wc2.clone().multiplyScalar(0.87);
+    }
     var white = C('#ffffff'), stoneC = C('#ddd4c4'), trim = C('#f1ece1');
     K.houses++;
     // ---- collision, far box, foundation
@@ -468,12 +477,20 @@
       bays[f] = Math.max(1, Math.round(lens[f] / 3.3));
       var n = bays[f], len = lens[f], F = faces[f], mat = blank[f] ? 'aged' : 'facade';
       var uv = blank[f] ? [0, y0 / 3, len / 3, y0 / 3, len / 3, top / 3, 0, top / 3] : [0, 0, n, 0, n, floors, 0, floors];
-      fq(mat, F, -len / 2, len / 2, y0, top, wd, 0, uv, 'far', wc);
+      if (sf) {
+        var uvL = blank[f] ? [0, y0 / 3, len / 3, y0 / 3, len / 3, ys / 3, 0, ys / 3] : [0, 0, n, 0, n, sf, 0, sf];
+        var uvU = blank[f] ? [0, ys / 3, len / 3, ys / 3, len / 3, top / 3, 0, top / 3] : [0, sf, n, sf, n, floors, 0, floors];
+        fq(mat, F, -len / 2, len / 2, y0, ys, wd, 0, uvL, 'far', wc);
+        fq(mat, F, -len / 2, len / 2, ys, top, wm2, 0, uvU, 'far', wc2);
+      } else fq(mat, F, -len / 2, len / 2, y0, top, wd, 0, uv, 'far', wc);
       // shell: a darker foot (rising damp, splashes), then the wall
       var v1 = 1.3 / FH, uvA = blank[f] ? [0, y0 / 3, len / 3, y0 / 3, len / 3, (y0 + 1.3) / 3, 0, (y0 + 1.3) / 3] : [0, 0, n, 0, n, v1, 0, v1];
       var uvB = blank[f] ? [0, (y0 + 1.3) / 3, len / 3, (y0 + 1.3) / 3, len / 3, top / 3, 0, top / 3] : [0, v1, n, v1, n, floors, 0, floors];
       fq(mat, F, -len / 2, len / 2, y0, y0 + 1.3, wd, 0, uvA, 'shell', wm);
-      fq(mat, F, -len / 2, len / 2, y0 + 1.3, top, wm, 0, uvB, 'shell', wc);
+      if (sf) {
+        fq(mat, F, -len / 2, len / 2, y0 + 1.3, ys, wm, 0, blank[f] ? [0, (y0 + 1.3) / 3, len / 3, (y0 + 1.3) / 3, len / 3, ys / 3, 0, ys / 3] : [0, v1, n, v1, n, sf, 0, sf], 'shell', wc);
+        fq(mat, F, -len / 2, len / 2, ys, top, wm2, 0, uvU, 'shell', wc2);
+      } else fq(mat, F, -len / 2, len / 2, y0 + 1.3, top, wm, 0, uvB, 'shell', wc);
     }
     var hf = B.bucket('aged', x, z, 'far');
     B.quad(hf, fp(faces[0], -w / 2, top, 0), fp(faces[0], w / 2, top, 0), fp(faces[1], -w / 2, top, 0), fp(faces[1], w / 2, top, 0), [0, 0, 1, 0, 1, 1, 0, 1], roofC);
@@ -481,6 +498,7 @@
     // stone or painted base course on the street side, a cornice, a string course under the first-floor windows
     if (!opts.noPlinth) B.box(opts.plinthMat || 'stone', x, y0, z, w + 0.07, 0.85, d + 0.07, yaw, { col: C(opts.plinth || '#c9bfb0'), ao: 0.25, noTop: false, uvs: 1.6, cls: 'shell' });
     B.box('stucco', x, top - 0.26, z, w + 0.36, 0.26, d + 0.36, yaw, { col: trim, ao: 0.12, uvs: 3, cls: 'shell', bottom: true });
+    if (sf) B.box('stucco', x, ys - 0.2, z, w + 0.3, 0.22, d + 0.3, yaw, { col: trim, ao: 0.12, uvs: 3, cls: 'shell', bottom: true });   // the lower house's cornice
     if (floors > 2 && M.hash2(x * 0.7, z * 1.3) < 0.6) B.box('stucco', x, y0 + FH - 0.08, z, w + 0.12, 0.14, d + 0.12, yaw, { col: trim, ao: 0, uvs: 3, cls: 'detail', noTop: false });
 
     // ---- windows, doors, balconies: drawn near the camera only, exactly over the painted bays
