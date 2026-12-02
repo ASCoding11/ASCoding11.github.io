@@ -122,9 +122,10 @@
     objective: (M) => { const st = M.state_();
       if (!st.phase) return { title: 'Cut the wires on both charges', count: 'Charges', done: M.done, total: 2 };
       return st.phase === 1 ? { title: 'Hold the bridge', count: 'Attacks beaten', done: st.beaten || 0, total: 3 } : { title: 'The bridge is held' }; },
-    intro: (M) => { M.say(WHO, 'That bridge is the only one for ten miles that will carry a tank, and they have it wired to blow.', 5.5); M.say(WHO, 'Two charges on the parapets, one over each pier. Cut the wires on both before they think to use them.', 6); M.say(WHO, 'The river bank will take you most of the way in without being seen.', 4.5); },
+    intro: (M) => { M.say(WHO, 'That bridge is the only one for ten miles that will carry a tank, and they have it wired to blow. Hale and Marsh are with you.', 6); M.say(WHO, 'Two charges on the parapets, one over each pier. Cut the wires on both before they think to use them.', 6); M.say(WHO, 'The river bank will take you most of the way in without being seen.', 4.5); },
     onBegin: (M, st) => {
       shells.length = 0; mistT = 0; MO.level.mgw.s = MO.enemies.list.find((s) => s.mg) || null;
+      ['Hale', 'Marsh'].forEach((n, i) => MO.squad.add(n, MO.player.pos.x + 1.6 + i * 1.4, MO.player.pos.z + 1.6));      // the two who joined you at the hamlet
       if (st.phase === 1) { MO.enemies.clear(); st.waveOn = false; st.lull = 5; }      // back in during the hold: the attack you fell in starts again
     },
     onBlow: (M, t, st) => {

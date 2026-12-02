@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const MO = window.MO, H = MO.hud = {}, $ = (id) => document.getElementById(id);
-  let el = {}, cctx, cw = 0, ch = 0, last = {}, marks = [], dmgI = 0, msgT = 0, radioQ = [], radioT = 0, pips = [];
+  let el = {}, cctx, cw = 0, ch = 0, last = {}, marks = [], dmgI = 0, msgT = 0, radioQ = [], radioT = 0, pips = [], tags = [];
   const v = new THREE.Vector3();
   const set = (k, e, val) => { if (last[k] !== val) { last[k] = val; e.textContent = val; } };
   H.init = () => {
@@ -25,7 +25,7 @@
   };
   /* radio subtitles, queued: who, text, seconds */
   H.say = (who, text, dur) => { radioQ.push({ who: who, text: text, dur: dur || Math.max(3, text.length * 0.06) }); };
-  H.setMarks = (list) => { el.marks.textContent = ''; marks = list.map((m) => { const d = document.createElement('div'); d.className = 'h-mark' + (m.exit ? ' exit' : '') + (m.opt ? ' opt' : ''); d.innerHTML = '<b></b><i></i><span></span>'; d.firstChild.textContent = m.label; el.marks.appendChild(d); return { m: m, d: d, s: d.lastChild }; }); };
+  H.setMarks = (list) => { el.marks.textContent = ''; tags = []; marks = list.map((m) => { const d = document.createElement('div'); d.className = 'h-mark' + (m.exit ? ' exit' : '') + (m.opt ? ' opt' : ''); d.innerHTML = '<b></b><i></i><span></span>'; d.firstChild.textContent = m.label; el.marks.appendChild(d); return { m: m, d: d, s: d.lastChild }; }); };
   H.prompt = (text, k) => { const p = el['h-prompt']; if (!text) { if (last.pr) { last.pr = ''; p.classList.remove('on'); el['t-use'].classList.remove('show'); } return; }
     if (last.pr !== text) { last.pr = text; el['h-pt'].textContent = text; p.classList.add('on'); el['t-use'].classList.add('show'); } el['h-pb'].style.width = (k * 100).toFixed(0) + '%'; };
   H.clock = (t) => { const c = document.getElementById('h-clock'); if (last.ck === t) return; last.ck = t; c.textContent = t; c.classList.toggle('on', !!t); };
@@ -125,6 +125,11 @@
       if (behind || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || dist < 3) { k.d.style.display = 'none'; continue; }
       k.d.style.display = ''; k.d.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * vw - 20).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * vh - 34).toFixed(1) + 'px)'; k.d.style.opacity = MO.clamp(dist / 14, 0.25, 0.9) * (1 - 0.7 * P.aimK);
       const ds = Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; } }
+    // the squad: a name over each of ours when he is near and in view, so you know who not to worry about
+    const sq = MO.squad.list; if (tags.length !== sq.length) { tags.forEach((d) => d.remove()); tags = sq.map((f) => { const d = document.createElement('div'); d.className = 'h-tag'; d.textContent = f.name; el.marks.appendChild(d); return d; }); }
+    for (let i = 0; i < sq.length; i++) { const f = sq[i], d = tags[i], dist = Math.hypot(f.x - P.pos.x, f.z - P.pos.z); v.set(f.x, f.y + 2.02 - f.crouch * 0.45, f.z).project(cam);
+      if (v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || dist > 30) { d.style.display = 'none'; continue; }
+      d.style.display = ''; d.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * vw).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * vh - 12).toFixed(1) + 'px)'; d.style.opacity = MO.clamp(1.2 - dist / 28, 0.3, 0.85) * (1 - 0.6 * P.aimK); }
     // a live enemy grenade close by: which way, how far
     let ng = null, nd = 12; for (const n of MO.actions.nades || []) if (n.on && n.foe) { const q = Math.hypot(n.p.x - P.pos.x, n.p.z - P.pos.z); if (q < nd) { nd = q; ng = n; } }
     const hn = el['h-nade'] || (el['h-nade'] = document.getElementById('h-nade'));

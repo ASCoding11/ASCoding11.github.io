@@ -38,7 +38,7 @@
     return [low, 1 - cob, grass];
   }
 
-  const WHO = 'Cpl. Dunning', WAVES = [[3, 1], [3, 2], [4, 3]], HOLD = 45;
+  const WHO = 'Cpl. Dunning', WAVES = [[3, 1], [3, 2], [4, 3]], HOLD = 45, MATES = [['Hale', -3.5, 20.5], ['Marsh', 2.5, 16.5]];      // who joins you, and where he comes in from
   const NESTS = [{ x: 1.4, z: 25.4, face: 0 }, { x: -2.0, z: -34.4, face: 0 }];      // machine-gun nests: the south lane, the lane north of the crossroads
   /* what is in the air, kept out of the saved state: shells on their way up, aircraft */
   let bursts = [], planes = [], wrecks = [], hitT = 16, hitSaid = false;
@@ -171,12 +171,15 @@
       const L = MO.level; bursts.length = 0; wrecks.length = 0; hitT = 16; MO.hud.clock('');
       for (const n of L.mg) n.s = MO.enemies.list.find((s) => s.mg && Math.hypot(s.x - n.x, s.z - n.z) < 1.5) || null;
       if (st.holding) { st.holdT = HOLD; MO.enemies.wave(3, 1); }       // back in at the cross: the hold starts again
+      for (let i = 0; i < (st.squad || 0); i++) MO.squad.add(MATES[i][0], MO.player.pos.x + 1.5 + i, MO.player.pos.z + 1.5);      // whoever had joined you is still with you
     },
-    onBlow: (M, t) => {
+    onBlow: (M, t, st) => {
       const w = WAVES[M.done - 1] || WAVES[2]; MO.enemies.wave(w[0], w[1]); M.alarm(t);
       if (M.done >= 3) { M.openExit(); M.say(WHO, 'That is all three. Rally at the wayside cross, north end of the lane. Move!', 5.5); }
       else if (M.done === 1) { bring([['r', 11.5, 16.5, -1.57], ['r', 19.5, 11.5, -1.57]]); M.say(WHO, 'One gun down, and now they know. The orchard next: a trench runs in through the gap in its wall.', 5.5); }
       else { bring([['r', -17.5, -27, 2.4], ['r', -21.5, -29.2, 0.3]]); M.say(WHO, 'Two down. Another machine gun covers the lane north. Go round by the west, through the ruined cottage.', 6); }
+      if (M.done < 3) { const m = MATES[M.done - 1]; st.squad = M.done; MO.squad.add(m[0], m[1], m[2]);       // the blast brings one of ours in: he is with you from here on
+        M.say('Pvt. ' + m[0], M.done === 1 ? 'Hale, second platoon! Saw the gun go up. I am with you.' : 'Marsh! Came down in the orchard wall. Lead on.', 4); }
     },
     update: (M, dt, st) => {
       const P = MO.player, L = MO.level, x = P.pos.x, z = P.pos.z, n0 = L.mg[0].s;
