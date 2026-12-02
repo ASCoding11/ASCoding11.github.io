@@ -41,6 +41,7 @@
   }
 
   const WHO = 'Cpl. Dunning', WAVES = [[3, 1], [3, 2], [4, 3]], HOLD = 45, MATES = [['Hale', -3.5, 20.5], ['Marsh', 2.5, 16.5]];      // who joins you, and where he comes in from
+  const SUP = { x: laneX(-70) + 0.2 - 2.6, z: -70.6 };        // ammunition stacked by the wayside cross: a resupply once the hold begins
   const BARN = [['r', -30, 12.5, 0.6, 1], ['r', -29.5, 18, 0.6, 1]];        // the two who come from the barn when you reach the court
   const NESTS = [{ x: 1.4, z: 25.4, face: 0 }, { x: -2.0, z: -34.4, face: 0 }];      // machine-gun nests: the south lane, the lane north of the crossroads
   /* what is in the air, kept out of the saved state: shells on their way up, aircraft */
@@ -145,6 +146,7 @@
       b.box('stone', 1.5, 0.5, 1.5, ex.x + 3.6, 0.25, ex.z - 1, { ch: 0.05 }); b.box('stone', 1.0, 0.4, 1.0, ex.x + 3.6, 0.7, ex.z - 1, { ch: 0.05 }); b.box('stone', 0.26, 2.8, 0.26, ex.x + 3.6, 2.3, ex.z - 1, { ch: 0.04, col: 1.1 }); b.box('stone', 1.3, 0.26, 0.26, ex.x + 3.6, 3.0, ex.z - 1, { ch: 0.04, col: 1.1 });
       b.col(ex.x + 3.6, 1.5, ex.z - 1, 1.5, 3, 1.5); b.sph('glow_blue', 0.06, ex.x + 3.6, 1.05, ex.z - 0.4, { seg: 6, seg2: 4 });
       PR.lights.push({ x: ex.x + 3.0, y: 1.2, z: ex.z - 0.2, c: [0.25, 0.5, 1], i: 2.2, d: 10 });
+      PR.crate(b, SUP.x, 0, SUP.z, 0.1, 1.0, 'paint_olive'); PR.crate(b, SUP.x + 0.95, 0, SUP.z - 0.1, -0.2, 0.9, 'paint_olive'); PR.crate(b, SUP.x + 0.4, 0.62, SUP.z - 0.05, 0.4, 0.8, 'paint_olive');      // the stick's supply bundle
       // something to hold the cross from: a wall across the west half of the lane, a second across the east half behind it,
       // so the way in is a dog-leg wide enough for the path grid (the squad and whoever attacks come through it too)
       PR.sandbags(b, ex.x - 2.65, ex.z + 4.7, ex.x + 0.55, ex.z + 4.7, 3); PR.sandbags(b, ex.x + 0.6, ex.z + 1.9, ex.x + 2.8, ex.z + 1.9, 3);
@@ -179,6 +181,7 @@
       planes = [0, 1, 2].map((i) => ({ g: PR.plane(S), t: 3 + i * 7, on: false, hit: false, vy: 0, x: 0, z: 0, y: 0, dx: 0, dz: 1 }));
     },
     exitLabel: 'Rally',
+    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return !M.state_().holding; } }],
     objective: (M) => (M.done < 3 ? { title: ['Spike the gun in the farmyard', 'Spike the gun in the orchard', 'Spike the gun by the church'][M.done], count: 'Guns', done: M.done, total: 3 }
       : { title: M.state_().holding ? 'Hold the rally point' : 'Reach the rally point' }),
     intro: (M) => { M.say(WHO, 'You are down and in one piece. Good. The battery in that hamlet is cutting the second wave to bits.', 5.5); M.say(WHO, 'Three guns, all dug in. The farmyard first, then the orchard, then the one by the church.', 5.5); M.say(WHO, 'A machine gun covers the lane. Take the trench across the field: it runs into the farm.', 5.5); },
@@ -209,8 +212,11 @@
       // --- the rally point: reach the cross, then hold it
       if (M.exitOpen()) { const ex = L.exit, d = Math.hypot(x - ex.x, z - ex.z);
         if (!st.holding) { if (d < 6.5 && P.alive) { st.holding = true; st.holdT = HOLD; M.checkpoint({ x: ex.x - 0.6, z: ex.z + 3.2, yaw: 3.14 }); MO.enemies.wave(3, 1); MO.enemies.shout(x, z, 300, x, z);
-          M.say(WHO, 'Hold the cross. The rest of the stick is coming up the lane.', 4.5); M.objective(); } }
+          M.say(WHO, 'Hold the cross. There is ammunition stacked by it. The rest of the stick is coming up the lane.', 5); M.objective(); } }
         else if (st.holdT > 0) {
+          // the supply bundle by the cross: walk up to it (the breath before the last fight)
+          st.supT = Math.max(0, (st.supT || 0) - dt);
+          if (st.supT <= 0 && P.alive && Math.hypot(x - SUP.x - 0.4, z - SUP.z) < 2.3 && MO.weapon.restock()) { st.supT = 20; MO.hud.msg(MO.T('Ammunition restocked')); MO.audio.play('mag_in', { vol: 0.7, pitch: 0.85 }); }
           if (!st.relief && st.holdT < 15) { st.relief = true; ['Reyes', 'Cole', 'Finn'].forEach((n, i) => MO.squad.add(n, laneX(-42) + i - 1, -42 - i * 1.6, true)); }      // the rest of the stick, up the lane
           if (d < 24) st.holdT -= dt; else if (!(st.warnT > MO.time)) { st.warnT = MO.time + 6; MO.hud.msg(MO.T('Stay near the cross')); }
           const s = Math.max(0, Math.ceil(st.holdT)); MO.hud.clock(MO.T('Hold: {t}', { t: '0:' + (s < 10 ? '0' : '') + s }));

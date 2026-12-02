@@ -36,7 +36,9 @@
 
   // ---- settings and save. localStorage 'ironveil:save' = {v: 2, settings, missions: {id: {done, grade, best}}}
   const KEY = 'ironveil:save';
-  const DEF = { quality: 'auto', sens: 1, invertY: false, vol: 0.8, fov: 74, blood: true, keys: /Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'classic', autoReload: true, diff: 'regular' };
+  const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const DEF = { quality: 'auto', sens: 1, invertY: false, vol: 0.8, fov: 74, blood: true, keys: /Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'classic', autoReload: true, diff: 'regular',
+    shake: calm ? 'off' : 'full', flash: calm, music: 0.8 };      // (someone whose system asks for reduced motion starts with no camera shake and softer flashes)
   const S = MO.save = { v: 2, settings: Object.assign({}, DEF), missions: {} };
   try {
     const j = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -50,6 +52,9 @@
   /* difficulty (Settings): how well the enemy shoots (diffK, which also sets how often grenades come) and how much a hit hurts you (hurtK) */
   MO.applyDiff = () => { const d = { recruit: [0.65, 0.7], regular: [1, 1], veteran: [1.3, 1.2] }[S.settings.diff] || [1, 1]; MO.diffK = d[0]; MO.hurtK = d[1]; };
   MO.applyDiff();
+  /* comfort (Settings): how much the camera shakes (shakeK) and how bright the flashes of gunfire and blasts are (flashK) */
+  MO.applyFeel = () => { const k = { full: 1, half: 0.5, off: 0 }[S.settings.shake]; MO.shakeK = k === undefined ? 1 : k; MO.flashK = S.settings.flash ? 0.35 : 1; };
+  MO.applyFeel();
   MO.store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   MO.touch = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && !P.has('notouch');
   MO.errors = [];

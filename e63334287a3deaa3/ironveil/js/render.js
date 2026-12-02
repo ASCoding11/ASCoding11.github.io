@@ -7,9 +7,10 @@
   'use strict';
   const MO = window.MO, R = MO.R = {};
   const QUALITY = {
-    low:    { name: 'low',    scale: 0.75, msaa: 0, shadow: 1024, tex: 512,  planar: 0,   ao: false, rain: 0.5, bloom: 4 },
-    medium: { name: 'medium', scale: 0.9,  msaa: 2, shadow: 2048, tex: 512,  planar: 0.5, ao: true,  rain: 0.8, bloom: 5 },
-    high:   { name: 'high',   scale: 1,    msaa: 4, shadow: 2048, tex: 1024, planar: 0.6, ao: true,  rain: 1,   bloom: 5 }
+    low:    { name: 'low',    scale: 0.75, msaa: 0, shadow: 1024, tex: 512,  planar: 0,   ao: false, rain: 0.5, bloom: 4, shadowEvery: 3, figShadow: 24 },
+    medium: { name: 'medium', scale: 0.9,  msaa: 2, shadow: 2048, tex: 512,  planar: 0.5, ao: true,  rain: 0.8, bloom: 5, shadowEvery: 2, figShadow: 36 },
+    high:   { name: 'high',   scale: 1,    msaa: 4, shadow: 2048, tex: 1024, planar: 0.6, ao: true,  rain: 1,   bloom: 5, shadowEvery: 2, figShadow: 50 }
+    // shadowEvery: the shadow map (the whole map plus every figure that casts) is redrawn every so many frames; figShadow: how far from you a figure still casts one (metres)
   };
   function pickQuality(gl) {
     const want = MO.params.get('q') || MO.settings.quality;
@@ -96,7 +97,16 @@
     R.renderer.setSize(w, h, false);
     R.camera.aspect = R.wcam.aspect = w / h; R.camera.updateProjectionMatrix(); R.wcam.updateProjectionMatrix();
     R.vw = w; R.vh = h;
+    // one scale for the whole HUD: it was drawn for a 1366 x 768 laptop, and grows with bigger screens so its text keeps
+    // the same share of the picture (about 18 px at 1080p). Phones keep their own layout.
+    MO.uiK = MO.touch ? 1 : MO.clamp(Math.min(w / 1366, h / 768), 1, 2); document.documentElement.style.setProperty('--ui', MO.uiK.toFixed(3));
   };
+  /* Build every shader the scene can need before play starts, so the first shot, blast, soldier or squadmate does not
+     stall a frame while its program is compiled. Everything hidden is shown for one real frame through the real path
+     (which also uploads what is in view), and the rest is compiled without being drawn. Call it behind a covered screen. */
+  R.warm = () => { const r = R.renderer, hid = [], hw = R.hideWeapon; R.scene.traverse((o) => { if (o.visible === false) { hid.push(o); o.visible = true; } }); R.hideWeapon = false;
+    try { R.render(MO.time, 0); if (r.compile && R.hdr) { r.setRenderTarget(R.hdr); r.compile(R.scene, R.camera); r.compile(R.scene, R.wcam); } } catch (e) { MO.errors.push('warm: ' + (e && e.message || e)); }
+    R.hideWeapon = hw; for (const o of hid) o.visible = false; r.setRenderTarget(null); };
   function blit(mat, target) { R.fs.quad.material = mat; R.renderer.setRenderTarget(target); R.renderer.render(R.fs.scene, R.fs.cam); }
 
   const size = new THREE.Vector2(); let frame = 0;
@@ -107,7 +117,7 @@
     frame++;
     MO.shared.uTime.value = time;
     for (let i = 0; i < R.hooks.length; i++) R.hooks[i](r, time, dt);      // reflection pass and the like
-    r.shadowMap.needsUpdate = (frame & 1) === 0 || frame < 4;
+    r.shadowMap.needsUpdate = frame % R.Q.shadowEvery === 0 || frame < 4;
     r.setRenderTarget(R.hdr); r.clear(true, true, false);
     r.render(R.scene, R.camera);
     if (!R.hideWeapon) { r.clearDepth(); r.render(R.scene, R.wcam); }
