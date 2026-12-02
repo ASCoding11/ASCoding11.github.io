@@ -8,10 +8,14 @@
    A post marked `mg` is a machine-gunner: he stays low on his gun behind the sandbags, covers an arc either side of
    the way he faces (and sees further along it), and fires long bursts that count for little each. He cannot turn
    the gun outside the arc: come at him from the side or behind and he only reacts when you are close, by leaving
-   the gun and fighting as a rifleman. */
+   the gun and fighting as a rifleman.
+   In a fight a soldier looks for low cover: a spot close by where he is hidden from you ducked right down and can
+   see you standing (behind sandbags, a low wall, crates). He goes there, ducks out of sight (the `duck` pose: lower
+   than kneeling, bent over his weapon), and comes up to shoot, over and over, until you close in or move round him. And when you drop out of his sight while he still knows where you
+   are, he may throw a grenade there: one in the air at a time for the whole force, most carry one. */
 (function () {
   'use strict';
-  const MO = window.MO, EN = MO.enemies = { list: [], tokens: 0, queue: [], alerted: false, kills: 0 };
+  const MO = window.MO, EN = MO.enemies = { list: [], tokens: 0, queue: [], alerted: false, kills: 0, nadeAt: 0 };
   const PI = Math.PI, xf = MO.xf;
   /* the skeleton in its rest pose (metres, facing +z, the soldier's left is +x): arms hang straight down and the legs
      are straight, so every limb's rest direction is -y, which is what the two-bone solver in pose() assumes */
@@ -204,12 +208,22 @@
     constructor(kind, x, z, o) {
       o = o || {}; this.kind = kind; this.x = x; this.z = z; this.h = o.face || 0; this.hp = kind === 's' ? 140 : 45; this.alive = true;
       this.mg = !!o.mg; this.hold = this.mg; this.arc = o.arc || 1.15; if (this.mg) this.hp = 60;
+      this.cover = null; this.duck = 0; this.wantDuck = false; this.noLosT = 0; this.nade = !this.mg && Math.random() < 0.65 ? 1 : 0;
       this.state = o.state || (o.path ? 'patrol' : 'idle'); this.post = { x: x, z: z, face: o.face || 0 }; this.route = o.path || null; this.ri = 0; this.wait = o.lag || 0;
       this.aware = 0; this.seen = { x: 0, z: 0, t: -99 }; this.path = null; this.pi = 0; this.repath = 0; this.speed = 0; this.ph = Math.random() * 6; this.aim = 0; this.crouch = 0; this.wantCrouch = false;
       this.fireT = 1 + Math.random() * 1.5; this.burst = 0; this.tok = false; this.think = Math.random() * 0.2; this.strafeT = 2 + Math.random() * 3; this.flinch = 0; this.deadT = 0; this.fallDir = 1; this.los = false; this.first = true; this.shoutT = 0; this.searchT = 0; this.pitch = 0; this.noPathT = 0;
       this.y = MO.phys.floor(x, 0, z, 0.2);        // feet height: the ground, or a low raised floor such as a bridge deck
       const body = makeBody(kind); this.group = body.group; this.b = body.b; this.group.position.set(x, this.y, z); this.group.rotation.y = this.h; MO.R.scene.add(this.group);
       if (this.mg) this.b.gun.scale.setScalar(0.001);        // his hands are on the nest's gun, not a rifle of his own
+    }
+    /* low cover near him: hidden from the player kneeling, a clear view standing; the nearest of a dozen tries, or null */
+    findCover(px, pz, ey) {
+      let best = null, bc = 1e9;
+      for (let k = 0; k < 12; k++) { const a = Math.random() * 6.283, r = 1.5 + Math.random() * 6.5, x = this.x + Math.sin(a) * r, z = this.z + Math.cos(a) * r;
+        if (!MO.phys.walkable(x, z)) continue; const dd = Math.hypot(x - px, z - pz); if (dd < 7 || dd > 34) continue;
+        if (MO.phys.los(x, this.y + 0.62, z, px, ey, pz) || !MO.phys.los(x, this.y + 1.5, z, px, ey, pz)) continue;
+        const c = r + Math.abs(dd - 16) * 0.3; if (c < bc) { bc = c; best = { x: x, z: z }; } }
+      return best;
     }
     goTo(x, z) {
       if (MO.time < this.noPathT) return;        // nowhere to go a moment ago: don't search again every frame
@@ -231,15 +245,16 @@
         const fx = Math.sin(this.h), fz = Math.cos(this.h), dot = d > 0.01 ? (dx * fx + dz * fz) / d : 1;
         const range = (this.state === 'combat' ? 70 : this.mg ? 50 : 34) * (P.proneK > 0.5 ? 0.38 : P.crouchK > 0.5 ? 0.62 : 1) * (1 + 0.5 * P.noise);
         const inArc = !this.hold || d < 2.5 || Math.abs(MO.angDiff(this.post.face, Math.atan2(dx, dz))) < this.arc;
-        this.los = P.alive && inArc && d < range && (dot > (this.state === 'combat' ? -0.3 : 0.25) || d < 2.5) && MO.phys.los(this.x, this.y + 1.55 - this.crouch * 0.5, this.z, px, P.pos.y + P.eye - 0.15, pz);
+        this.los = P.alive && inArc && d < range && (dot > (this.state === 'combat' ? -0.3 : 0.25) || d < 2.5) && MO.phys.los(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4, this.z, px, P.pos.y + P.eye - 0.15, pz);
         if (this.los && MO.mission.state === 'intro' && this.state !== 'combat') this.los = false;     // nobody notices you during the opening title
         if (this.los) { this.seen.x = px; this.seen.z = pz; this.seen.t = MO.time;
           if (this.state !== 'combat') { this.aware += (0.14 + 0.06) * (2.6 / Math.max(0.35, d / 9)) * (P.proneK > 0.5 ? 0.3 : P.crouchK > 0.5 ? 0.55 : 1) * (1 + P.noise); if (this.aware >= 1) { this.alert(px, pz, true); EN.shout(this.x, this.z, 30, px, pz); MO.emit('spotted', this); } } }
         else if (this.state !== 'combat') this.aware = Math.max(0, this.aware - 0.05);
         if (this.state !== 'combat' && P.noise > 0.8 && d < 9 && P.alive) this.alert(px, pz, false);
       }
+      this.noLosT = this.los ? 0 : this.noLosT + dt;
       // --- decide where to go
-      let tx = this.x, tz = this.z, run = false, face = this.h, wantAim = false; this.wantCrouch = false;
+      let tx = this.x, tz = this.z, run = false, face = this.h, wantAim = false; this.wantCrouch = false; this.wantDuck = false;
       if (this.hold) {
         this.path = null; this.wantCrouch = true; face = this.post.face;
         if (this.state === 'combat') {
@@ -251,11 +266,28 @@
       else if (this.state === 'patrol') { if (this.wait > 0) this.wait -= dt; else { const w = this.route[this.ri]; if (Math.hypot(w[0] - this.x, w[1] - this.z) < 0.8) { this.ri = (this.ri + 1) % this.route.length; this.wait = 1.5 + Math.random() * 2; this.path = null; } else if (!this.path) this.goTo(w[0], w[1]); } }
       else if (this.state === 'alert') { this.searchT -= dt; if (this.searchT <= 0) { this.state = this.route ? 'patrol' : 'idle'; this.path = null; if (!this.route) this.goTo(this.post.x, this.post.z); this.aware = 0; } else if (!this.path && Math.hypot(this.seen.x - this.x, this.seen.z - this.z) > 2) this.goTo(this.seen.x, this.seen.z); }
       else if (this.state === 'combat') { run = true;
-        const near = this.kind === 's' ? 7 : 13, far = this.kind === 's' ? 15 : 30;
-        if (this.los) { wantAim = true; face = Math.atan2(dx, dz); this.strafeT -= dt;
+        const near = this.kind === 's' ? 7 : 13, far = this.kind === 's' ? 15 : 30, cv = this.cover;
+        // --- you dropped out of sight a moment ago and he knows where: a grenade to flush you out
+        if (this.nade > 0 && MO.time > EN.nadeAt && this.noLosT > 2.2 && MO.time - this.seen.t < 6 && !(cv && cv.up) && MO.mission.state === 'play' && P.alive) {
+          const tx = this.seen.x, tz = this.seen.z, td = Math.hypot(tx - this.x, tz - this.z);
+          if (td > 9 && td < 26 && Math.hypot(px - tx, pz - tz) < 4.5) { const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = (0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
+            let clear = true, ax = this.x, ay = y0, az = this.z;        // nothing in the way of the throw (a house, a high wall): follow the arc in eight steps
+            for (let k = 1; k <= 7 && clear; k++) { const t = T * k / 8, bx = this.x + vx * t, by = y0 + vy * t - 4.9 * t * t, bz = this.z + vz * t, l = Math.hypot(bx - ax, by - ay, bz - az);
+              if (MO.phys.ray(ax, ay, az, (bx - ax) / l, (by - ay) / l, (bz - az) / l, l, hit, true)) clear = false; ax = bx; ay = by; az = bz; }
+            if (!clear) this.noLosT = 0.8;        // try again in a moment, from wherever he is by then
+            else if (MO.actions.launch(this.x, y0, this.z, vx, vy, vz, 3.4, true)) { this.nade--; EN.nadeAt = MO.time + 13 + Math.random() * 9; this.flinch = 0.6; MO.audio && MO.audio.play('cloth', { x: this.x, y: 1.5, z: this.z, vol: 1 }); } } }
+        if (cv && (MO.time > cv.until || d < 5.5 || Math.hypot(cv.px - px, cv.pz - pz) > 6)) this.cover = null;       // time is up, you are close, or you have moved round him
+        if (this.cover) { const c = this.cover; face = Math.atan2(dx, dz);
+          if (Math.hypot(c.x - this.x, c.z - this.z) > 0.7) { if (!this.path) this.goTo(c.x, c.z); wantAim = this.los; }
+          else { this.path = null; c.t -= dt; if (c.t <= 0) { c.up = !c.up; c.t = c.up ? 1.8 + Math.random() * 2.2 : 1.2 + Math.random() * 2; }
+            this.wantCrouch = this.wantDuck = !c.up; wantAim = c.up; } }
+        else if (this.los) { wantAim = true; face = Math.atan2(dx, dz); this.strafeT -= dt;
           if (d > far) { this.repath -= dt; if (!this.path || this.repath <= 0) this.goTo(px, pz); }
           else if (d < near * 0.5 && this.kind !== 's') { if (!this.path) { const a = Math.atan2(-dx, -dz) + (Math.random() - 0.5); this.goTo(this.x + Math.sin(a) * 6, this.z + Math.cos(a) * 6); } }
-          else if (this.strafeT <= 0) { this.strafeT = 2.5 + Math.random() * 3.5; const s = Math.random() < 0.5 ? 1 : -1, a = Math.atan2(dx, dz) + s * PI / 2, r = 2 + Math.random() * 4; const gx = this.x + Math.sin(a) * r, gz = this.z + Math.cos(a) * r; if (MO.phys.walkable(gx, gz)) this.goTo(gx, gz); this.crouchPick = Math.random() < 0.45; }
+          else if (this.strafeT <= 0) { this.strafeT = 2.5 + Math.random() * 3.5;
+            const c = Math.random() < (this.kind === 's' ? 0.35 : 0.7) ? this.findCover(px, pz, P.pos.y + P.eye - 0.15) : null;
+            if (c) { this.cover = { x: c.x, z: c.z, px: px, pz: pz, until: MO.time + 9 + Math.random() * 8, t: 0.3, up: false }; this.goTo(c.x, c.z); }
+            else { const s = Math.random() < 0.5 ? 1 : -1, a = Math.atan2(dx, dz) + s * PI / 2, r = 2 + Math.random() * 4; const gx = this.x + Math.sin(a) * r, gz = this.z + Math.cos(a) * r; if (MO.phys.walkable(gx, gz)) this.goTo(gx, gz); this.crouchPick = Math.random() < 0.45; } }
           else if (d <= far && this.path && this.pi >= this.path.length) this.path = null;
           this.wantCrouch = !!this.crouchPick && !this.path && d > 6; }
         else { this.repath -= dt; const ld = Math.hypot(this.seen.x - this.x, this.seen.z - this.z);
@@ -272,7 +304,7 @@
         MO.phys.move(tmp, nx, 0, nz, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += this.speed * dt * (run ? 2.3 : 3.0);
         this.y = MO.damp(this.y, MO.phys.floor(this.x, 0, this.z, 0.2), 14, dt); }
       this.h += MO.angDiff(this.h, face) * Math.min(1, dt * (wantAim ? 9 : 5));
-      this.aim = MO.damp(this.aim, wantAim ? 1 : 0, 7, dt); this.crouch = MO.damp(this.crouch, this.wantCrouch ? 1 : 0, 7, dt);
+      this.aim = MO.damp(this.aim, wantAim ? 1 : 0, 7, dt); this.crouch = MO.damp(this.crouch, this.wantCrouch ? 1 : 0, 7, dt); this.duck = MO.damp(this.duck, this.wantDuck ? 1 : 0, 8, dt);
       this.pitch = MO.damp(this.pitch, wantAim ? Math.atan2((P.pos.y + P.eye - 0.3) - (this.y + 1.4 - this.crouch * 0.45), Math.max(1, d)) : 0, 8, dt);
       // --- shoot
       if (this.state === 'combat' && this.los && this.aim > 0.8 && P.alive) { this.fireT -= dt;
@@ -307,7 +339,7 @@
       // --- gait: own stride phase (advanced from this.ph, so stride length suits the speed), direction from real motion
       if (this._gx === undefined) { this._gx = this.x; this._gz = this.z; this._gph = this.ph; this._gp = Math.random() * TAU; this._vx = 0; this._vz = 1; }
       const mx = this.x - this._gx, mz = this.z - this._gz, dph = this.ph - this._gph; this._gx = this.x; this._gz = this.z; this._gph = this.ph;
-      const spd = this.speed, m = sat(spd / 0.6), runK = sat((spd - 1.8) / 1.8), c = this.crouch, aim = this.aim, f = this.flinch, st = (1 - c);
+      const spd = this.speed, m = sat(spd / 0.6), runK = sat((spd - 1.8) / 1.8), c = this.crouch, dk = this.duck, aim = this.aim, f = this.flinch, st = (1 - c);
       const ch = Math.cos(this.h), sh = Math.sin(this.h), lx = mx * ch - mz * sh, lz = mx * sh + mz * ch, ll = Math.hypot(lx, lz);
       if (ll > 1e-4) { const k = 1 - Math.exp(-dt * 10); this._vx += (lx / ll - this._vx) * k; this._vz += (lz / ll - this._vz) * k; }
       let dx = this._vx, dz = this._vz; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
@@ -317,18 +349,18 @@
       // --- pelvis and torso
       const hpP = 0.04 + 0.13 * runK + 0.06 * c - 0.08 * f, hpY = -0.3 * aim * st - 0.18 * aim * c - 0.12 * twist, hpR = -0.05 * idle + 0.03 * sway;
       qE(b.hips.quaternion, hpP, hpY, hpR);
-      b.hips.position.set(-0.028 * idle + 0.02 * sway, L(0.97 - 0.03 * m - 0.03 * runK + (0.02 - 0.03 * runK) * m * bob - 0.012 * aim, 0.53, c), -0.04 * c);
-      const spP = 0.03 + 0.06 * runK + 0.07 * c + 0.04 * aim - 0.1 * f, spY = -0.1 * aim + 0.08 * twist, spR = 0.04 * idle - 0.02 * sway;
-      const chP = 0.015 * Math.sin(MO.time * 1.7 + this.ph) * (1 - aim) + 0.05 * aim - 0.18 * f + 0.03 * runK, chY = -0.14 * aim + 0.04 * twist, chR = 0.02 * idle;
+      b.hips.position.set(-0.028 * idle + 0.02 * sway, L(0.97 - 0.03 * m - 0.03 * runK + (0.02 - 0.03 * runK) * m * bob - 0.012 * aim, 0.53, c) - 0.17 * dk, -0.04 * c - 0.05 * dk);
+      const spP = 0.03 + 0.06 * runK + 0.07 * c + 0.04 * aim - 0.1 * f + 0.5 * dk, spY = -0.1 * aim + 0.08 * twist, spR = 0.04 * idle - 0.02 * sway;
+      const chP = 0.015 * Math.sin(MO.time * 1.7 + this.ph) * (1 - aim) + 0.05 * aim - 0.18 * f + 0.03 * runK + 0.4 * dk, chY = -0.14 * aim + 0.04 * twist, chR = 0.02 * idle;
       qE(b.spine.quaternion, spP, spY, spR); qE(b.chest.quaternion, chP, chY, chR);
       const look = Math.sin(MO.time * 0.6 + this.ph) * 0.35 * idle;
-      qE(b.head.quaternion, -(hpP + spP + chP) + 0.06 + 0.27 * aim - 0.08 * runK + 0.05 * f, -(hpY + spY + chY) + look - 0.04 * aim, -(hpR + spR + chR) + 0.2 * aim);
+      qE(b.head.quaternion, -(hpP + spP + chP) + 0.06 + 0.27 * aim - 0.08 * runK + 0.05 * f + 0.5 * dk, -(hpY + spY + chY) + look - 0.04 * aim, -(hpR + spR + chR) + 0.2 * aim);
       b.hips.updateMatrix(); b.spine.updateMatrix(); b.chest.updateMatrix();
       const Mh = b.hips.matrix, Mc = _m[0].multiplyMatrices(Mh, b.spine.matrix).multiply(b.chest.matrix), iMc = _m[1].copy(Mc).invert(), iMh = _m[2].copy(Mh).invert();
       const qcI = _q[0].setFromRotationMatrix(Mc).invert(), qhI = _q[1].copy(b.hips.quaternion).invert();
       // --- the weapon: low ready (walking) blending to port arms (running), then to the shoulder when aiming
       const lw = K.low, rn = K.run, lr = K.lowR, rr = K.runR, gp = _v[0], gq = _q[2];
-      gp.set(L(lw[0], rn[0], runK) + 0.012 * sway, L(lw[1], rn[1], runK) + 0.015 * m * bob - 0.44 * c + 0.006 * Math.sin(MO.time * 1.7 + this.ph), L(lw[2], rn[2], runK));
+      gp.set(L(lw[0], rn[0], runK) + 0.012 * sway, L(lw[1], rn[1], runK) + 0.015 * m * bob - 0.44 * c - 0.12 * dk + 0.006 * Math.sin(MO.time * 1.7 + this.ph), L(lw[2], rn[2], runK));
       qE(gq, L(lr[1], rr[1], runK) - 0.25 * f, L(lr[0], rr[0], runK) + 0.06 * twist, L(lr[2], rr[2], runK));
       if (aim > 0.001) {
         const B = _v[1].fromArray(K.pocket).applyMatrix4(Mc), aq = qE(_q[3], -this.pitch - 0.2 * f, 0, 0), ap = _v[2].fromArray(K.butt).applyQuaternion(aq);
@@ -390,7 +422,7 @@
   }
 
   EN.spawn = (kind, x, z, o) => { const s = new Soldier(kind, x, z, o); EN.list.push(s); return s; };
-  EN.clear = () => { EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
+  EN.clear = () => { EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
   EN.alive = () => { let n = 0; for (const s of EN.list) if (s.alive) n++; return n; };
   /* a shout: soldiers within r of x,z learn where the player was */
   EN.shout = (x, z, r, px, pz) => { for (const s of EN.list) if (s.alive && s.state !== 'combat' && Math.hypot(s.x - x, s.z - z) < r) { s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = 1 + Math.random(); s.path = null; } EN.alerted = true; };

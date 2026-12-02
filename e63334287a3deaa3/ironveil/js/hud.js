@@ -125,6 +125,12 @@
       if (behind || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || dist < 3) { k.d.style.display = 'none'; continue; }
       k.d.style.display = ''; k.d.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * vw - 20).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * vh - 34).toFixed(1) + 'px)'; k.d.style.opacity = MO.clamp(dist / 14, 0.25, 0.9) * (1 - 0.7 * P.aimK);
       const ds = Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; } }
+    // a live enemy grenade close by: which way, how far
+    let ng = null, nd = 12; for (const n of MO.actions.nades || []) if (n.on && n.foe) { const q = Math.hypot(n.p.x - P.pos.x, n.p.z - P.pos.z); if (q < nd) { nd = q; ng = n; } }
+    const hn = el['h-nade'] || (el['h-nade'] = document.getElementById('h-nade'));
+    if (last.wn !== !!ng) { last.wn = !!ng; hn.classList.toggle('on', !!ng); }
+    if (ng) { const rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(ng.p.x - P.pos.x, ng.p.z - P.pos.z)); hn.firstChild.style.transform = 'rotate(' + (-rel * 180 / Math.PI).toFixed(0) + 'deg)';
+      const t = MO.T('Grenade') + ' ' + Math.max(1, Math.round(nd)) + 'm'; if (last.wt !== t) { last.wt = t; hn.lastChild.textContent = t; } }
     // grenades, the ping, the map and the status panel
     set('nd', el['h-nd'] || (el['h-nd'] = document.getElementById('h-nd')), MO.T('Grenades') + ' ' + '\u25CF'.repeat(Math.max(0, W.nades)) + (W.nades ? '' : ' 0'));
     if (H.pingAt) { const p = H.pingAt; v.set(p.x, p.y, p.z).project(cam); pingEl = pingEl || document.getElementById('h-ping');

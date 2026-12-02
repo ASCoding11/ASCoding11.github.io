@@ -41,7 +41,7 @@
   const WHO = 'Cpl. Dunning', WAVES = [[3, 1], [3, 2], [4, 3]], HOLD = 45;
   const NESTS = [{ x: 1.4, z: 25.4, face: 0 }, { x: -2.0, z: -34.4, face: 0 }];      // machine-gun nests: the south lane, the lane north of the crossroads
   /* what is in the air, kept out of the saved state: shells on their way up, aircraft */
-  let bursts = [], planes = [];
+  let bursts = [], planes = [], wrecks = [], hitT = 16, hitSaid = false;
   /* soldiers who come out as you reach a position; never more than 16 standing at once. Each entry is
      [kind, x, z, facing, hears you]; combat: they already know where you are */
   const bring = (list, combat) => { const P = MO.player, EN = MO.enemies;
@@ -161,14 +161,14 @@
     after: (L, S) => {
       L.mg = NESTS.map((n) => { const g = PR.mgGun(); g.position.set(n.x + Math.sin(n.face) * 0.85, 0.77, n.z + Math.cos(n.face) * 0.85); g.rotation.y = n.face; S.add(g); return { g: g, s: null, x: n.x, z: n.z }; });
       L.beams = [PR.skyBeam(S, -150, -170), PR.skyBeam(S, 190, -60)];
-      planes = [0, 1, 2].map((i) => ({ g: PR.plane(S), t: 3 + i * 7, on: false, x: 0, z: 0, y: 0, dx: 0, dz: 1 }));
+      planes = [0, 1, 2].map((i) => ({ g: PR.plane(S), t: 3 + i * 7, on: false, hit: false, vy: 0, x: 0, z: 0, y: 0, dx: 0, dz: 1 }));
     },
     exitLabel: 'Rally',
     objective: (M) => (M.done < 3 ? { title: ['Spike the gun in the farmyard', 'Spike the gun in the orchard', 'Spike the gun by the church'][M.done], count: 'Guns', done: M.done, total: 3 }
       : { title: M.state_().holding ? 'Hold the rally point' : 'Reach the rally point' }),
     intro: (M) => { M.say(WHO, 'You are down and in one piece. Good. The battery in that hamlet is cutting the second wave to bits.', 5.5); M.say(WHO, 'Three guns, all dug in. The farmyard first, then the orchard, then the one by the church.', 5.5); M.say(WHO, 'A machine gun covers the lane. Take the trench across the field: it runs into the farm.', 5.5); },
     onBegin: (M, st) => {
-      const L = MO.level; bursts.length = 0; MO.hud.clock('');
+      const L = MO.level; bursts.length = 0; wrecks.length = 0; hitT = 16; MO.hud.clock('');
       for (const n of L.mg) n.s = MO.enemies.list.find((s) => s.mg && Math.hypot(s.x - n.x, s.z - n.z) < 1.5) || null;
       if (st.holding) { st.holdT = HOLD; MO.enemies.wave(3, 1); }       // back in at the cross: the hold starts again
     },
@@ -212,10 +212,23 @@
       // --- searchlights on the cloud, transports crossing
       L.beams[0].rotation.set(0.55 + 0.3 * Math.sin(t * 0.07 + 1), 0, -(0.5 + 0.3 * Math.sin(t * 0.11)));
       L.beams[1].rotation.set(0.25 + 0.3 * Math.sin(t * 0.09), 0, 0.55 + 0.3 * Math.sin(t * 0.06 + 2));
+      hitT -= dt;
       for (const p of planes) {
-        if (!p.on) { p.t -= dt; if (p.t <= 0) { const a = -0.9 + Math.random() * 0.8, off = (Math.random() - 0.5) * 240; p.dx = Math.sin(a); p.dz = -Math.cos(a); p.x = -p.dx * 430 + p.dz * off; p.z = -p.dz * 430 - p.dx * off; p.y = 150 + Math.random() * 70; p.on = true; p.g.visible = true; p.g.rotation.y = Math.atan2(p.dx, p.dz); } continue; }
-        p.x += p.dx * 78 * dt; p.z += p.dz * 78 * dt; p.g.position.set(p.x, p.y, p.z);
+        if (!p.on) { p.t -= dt; if (p.t <= 0) { const a = -0.9 + Math.random() * 0.8, off = (Math.random() - 0.5) * 240; p.dx = Math.sin(a); p.dz = -Math.cos(a); p.x = -p.dx * 430 + p.dz * off; p.z = -p.dz * 430 - p.dx * off; p.y = 150 + Math.random() * 70; p.vy = 0; p.hit = false; p.on = true; p.g.visible = true; p.g.rotation.set(0, Math.atan2(p.dx, p.dz), 0); } continue; }
+        const sp = p.hit ? 62 : 78; p.x += p.dx * sp * dt; p.z += p.dz * sp * dt; p.g.position.set(p.x, p.y, p.z);
+        // now and then the flak finds one: it burns, rolls, falls away and goes in beyond the hedges
+        if (!p.hit && hitT <= 0 && Math.hypot(p.x, p.z) < 170 && L.targets.some((g) => !g.planted)) { p.hit = true; hitT = 55 + Math.random() * 50;
+          F.add.add({ x: p.x, y: p.y, z: p.z, life: 0.35, size: 16, grow: 70, r: 6, g: 4, b: 1.6 }); MO.audio.play('explosion_far', { x: p.x, y: p.y, z: p.z, vol: 0.7, delay: 0.5 });
+          if (!hitSaid) { hitSaid = true; M.say(WHO, 'They hit one. That is what those guns are doing. Keep going.', 4.5); } }
+        if (p.hit) { p.vy -= 13 * dt; p.y += p.vy * dt; p.g.rotation.z += 0.3 * dt; p.g.rotation.x = Math.min(0.55, p.g.rotation.x + 0.13 * dt);
+          F.add.add({ x: p.x + (Math.random() - 0.5) * 5, y: p.y + (Math.random() - 0.5) * 2, z: p.z + (Math.random() - 0.5) * 5, vx: -p.dx * 12, vy: 3, vz: -p.dz * 12, life: 0.5 + Math.random() * 0.6, size: 6 + Math.random() * 5, grow: -4, r: 4.6, g: 1.9, b: 0.4, a: 1, fade: 1 });
+          if (Math.random() < 0.4) F.smoke.add({ x: p.x, y: p.y, z: p.z, vx: -p.dx * 6, vy: 1, vz: -p.dz * 6, life: 5 + Math.random() * 3, size: 6, grow: 2.6, r: 0.02, g: 0.02, b: 0.022, a: 0.55, fade: 1 });
+          if (p.y < 5) { p.on = false; p.g.visible = false; p.t = 22 + Math.random() * 20; wrecks.push({ x: p.x, z: p.z, t: 26 });
+            F.add.add({ x: p.x, y: 8, z: p.z, life: 0.8, size: 40, grow: 150, r: 6, g: 3.2, b: 1 }); MO.audio.play('explosion_far', { x: p.x, y: 2, z: p.z, vol: 1, delay: Math.min(2.5, Math.hypot(p.x - MO.player.pos.x, p.z - MO.player.pos.z) / 340) }); F.shake = Math.max(F.shake, 0.3); }
+          continue; }
         if (Math.hypot(p.x, p.z) > 470) { p.on = false; p.g.visible = false; p.t = 9 + Math.random() * 16; } }
+      for (let i = wrecks.length - 1; i >= 0; i--) { const w = wrecks[i]; w.t -= dt; if (w.t <= 0) { wrecks.splice(i, 1); continue; }       // what burns where it came down
+        if (Math.random() < dt * 14) F.add.add({ x: w.x + (Math.random() - 0.5) * 16, y: 2 + Math.random() * 4, z: w.z + (Math.random() - 0.5) * 16, vy: 5 + Math.random() * 5, life: 0.8 + Math.random() * 0.7, size: (8 + Math.random() * 6) * Math.min(1, w.t / 8), grow: -4, r: 3.8, g: 1.5, b: 0.3, a: 0.9, fade: 1 }); }
     },
     cpLine: 'You go back in from the last gun you destroyed.', startLine: 'You go back in from the drop zone.',
     doneLine: 'The battery is silent. The second wave is coming in clean.', par: [600, 840]

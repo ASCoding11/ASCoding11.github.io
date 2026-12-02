@@ -92,6 +92,7 @@
     'Two down. Another machine gun covers the lane north. Go round by the west, through the ruined cottage.': 'Van dos. Otra ametralladora cubre el sendero al norte. Rodea por el oeste, por la casa en ruinas.',
     'Hold the cross. The rest of the stick is coming up the lane.': 'Defiende la cruz. El resto del grupo sube por el sendero.',
     'Friendlies on the lane. The guns are quiet. Good work.': 'Amigos en el sendero. Los cañones callan. Buen trabajo.',
+    'They hit one. That is what those guns are doing. Keep going.': 'Le dieron a uno. Eso es lo que hacen esos cañones. Sigue adelante.',
     // ---- HUD and radio
     'Objective': 'Objetivo', 'Spike the three flak guns': 'Inutiliza los tres cañones antiaéreos', 'Reach the rally point': 'Llega al punto de reunión', 'Guns': 'Cañones', 'Rally': 'Reunión',
     'Hold to plant the charge': 'Mantén para poner la carga', 'Charge set. Get clear!': '¡Carga puesta. Aléjate!', 'Reinforcements': 'Refuerzos', 'Reloading': 'Recargando', 'Health': 'Salud', 'Seen': 'Te ven', 'Under fire': 'Bajo fuego', '+20 rounds': '+20 balas',
