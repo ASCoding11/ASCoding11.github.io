@@ -68,6 +68,7 @@
     'Cut the wires on both charges': 'Corta los cables de las dos cargas', 'Hold the bridge': 'Defiende el puente', 'The bridge is held': 'El puente resiste', 'Attacks beaten': 'Ataques rechazados',
     'Hold to cut the wires': 'Mantén para cortar los cables', 'Wires cut': 'Cables cortados', 'Counter-attack {n} of 3': 'Contraataque {n} de 3', 'Counter-attack beaten': 'Contraataque rechazado',
     'Ammunition restocked': 'Munición repuesta', 'Mortars! Keep moving': '¡Morteros! No te quedes quieto',
+    'Machine gun at the far end of the bridge! Stay low. Your rifle will reach him.': '¡Ametralladora al otro extremo del puente! Agáchate. Tu fusil lo alcanza.',
     'Mill': 'Molino', 'Checkpoint': 'Control', 'Inn': 'Posada', 'Barn': 'Granero', 'River': 'Río', 'Start': 'Inicio',
     'That bridge is the only one for ten miles that will carry a tank, and they have it wired to blow.': 'Ese puente es el único en quince kilómetros que aguanta un tanque, y lo tienen minado para volarlo.',
     'Two charges on the parapets, one over each pier. Cut the wires on both before they think to use them.': 'Dos cargas en los pretiles, una sobre cada pilar. Corta los cables de las dos antes de que se les ocurra usarlas.',

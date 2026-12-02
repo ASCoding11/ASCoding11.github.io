@@ -52,7 +52,7 @@
       b.box('paint_grey', 0.3, 1.0, 0.3, -3.0, 0.5, FZ1 + 0.6, { ch: 0.03 });
       for (let i = 0; i < 6; i++) b.box(i % 2 ? 'paint_red' : 'concrete', 0.12, 0.12, 1.05, -3.0 + Math.sin(1.25) * (0.5 + i), 1.0 + Math.cos(1.25) * (0.5 + i), FZ1 + 0.6, { rz: -1.25, ch: 0.02, ry: Math.PI / 2, col: i % 2 ? 1 : 1.8 });
       b.at(5.8, 0, 17, -0.2); b.box('planks', 1.2, 2.3, 1.2, 0, 1.15, 0, { ch: 0.02 }); b.box('paint_dark', 1.5, 0.1, 1.5, 0, 2.38, 0, { ch: 0.02 }); b.box('void', 0.8, 1.7, 0.04, 0, 1.1, 0.61, { ch: 0 }); b.col(0, 1.2, 0, 1.2, 2.4, 1.2, 'wood'); b.at();
-      PR.sandbagRing(b, -7, 18, 1.9, 0, 4); b.box('steel_dark', 0.1, 0.1, 1.1, -7, 0.85, 19.3, { ch: 0.01 }); b.box('paint_grey', 0.12, 0.14, 0.4, -7, 0.85, 18.7, { ch: 0.02 });
+      PR.mgNest(b, -7, 18.6, 0);        // manned: it covers the road up to the gate (see the mg post, and L.mgw in after)
       PR.wireCoil(b, -18, 18.5, -9.5, 18.5); PR.wireCoil(b, 9.5, 18.5, 22, 18.5); PR.hedgehog(b, -4.8, 21); PR.hedgehog(b, 4.6, 22);
       // --- inside: huts, the bunker, the mast's base, the generator shed, a truck, stores
       PR.hut(b, -17, -4, 0, 9, 5, [0, 2]); PR.hut(b, -4, -4, 0, 9, 5, [1]);
@@ -96,7 +96,7 @@
       ];
       L.spawn = { x: -46, z: 70, yaw: -0.5 };
       L.posts = [
-        { k: 'r', x: -1.8, z: 16.6, face: 0.1 }, { k: 'r', x: 2.2, z: 17.4, face: -0.2 }, { k: 's', x: -7, z: 17.6, face: 0 },
+        { k: 'r', x: -1.8, z: 16.6, face: 0.1 }, { k: 'r', x: 2.2, z: 17.4, face: -0.2 }, { k: 'r', x: -7, z: 18.5, face: 0, mg: true },
         { k: 'r', x: -36, z: 22, path: [[-36, 22], [-36, -46], [38, -46], [38, 22], [8, 22]] },
         { k: 'r', x: -8, z: 7, path: [[-8, 7], [22, 7], [22, -32], [-6, -34], [-6, -12]] },
         { k: 'r', x: -12.5, z: -0.6, face: 2.6 }, { k: 'r', x: -23, z: -9, face: -1.3 },
@@ -108,6 +108,7 @@
       L.gates = [{ x: roadX(74), z: 74 }, { x: 64, z: -10 }, { x: 40, z: -72 }, { x: -64, z: 12 }, { x: -10, z: -72 }];
     },
     after: (L, S) => {
+      L.mgw = { g: PR.mgGun(), s: null }; L.mgw.g.position.set(-7, 0.77, 19.45); S.add(L.mgw.g);
       L.search = PR.searchTower(S, TOWER.x, TOWER.z);
       const g = new MO.Builder(); for (const q of L.floods) g.sph('glow_warm', 0.13, q.gx, q.gy, q.gz, { seg: 8, seg2: 6 });
       L.floodGlow = new THREE.Group(); g.build(L.floodGlow, { ao: false, cast: false }); S.add(L.floodGlow);
@@ -120,7 +121,7 @@
     },
     intro: (M) => { M.say(WHO, 'That mast is how they call the guns down on the beaches. Kill the transmitter in the bunker, then drop the mast.', 6); M.say(WHO, 'Three ways in: the main gate, the drainage ditch on the west side, or the broken fence behind the generator.', 6); M.say(WHO, 'If they see you, that radio starts calling for artillery. Keep out of the searchlight.', 5); },
     onBegin: (M, st) => {
-      const L = MO.level; setPower(!st.dark); st.expo = 0; st.track = false;
+      const L = MO.level; setPower(!st.dark); st.expo = 0; st.track = false; L.mgw.s = MO.enemies.list.find((s) => s.mg) || null;
       if (st.clockOn) st.clock = Math.max(st.clock || 0, 45);        // back from a checkpoint with the clock running: a fair minimum
       st.bar = 0; MO.hud.clock('');
       void L;
@@ -137,6 +138,7 @@
     },
     update: (M, dt, st) => {
       const L = MO.level, P = MO.player, sl = L.search, A = MO.audio;
+      if (L.mgw.s && L.mgw.s.alive && L.mgw.s.mg) L.mgw.g.rotation.y = L.mgw.s.h;       // the gate's machine gun follows its gunner
       // --- the searchlight: sweeps the yard and the south approach; holds on you once the fight is on
       if (!st.dark) {
         const lx = TOWER.x, ly = sl.H + 1.05, lz = TOWER.z, dx = P.pos.x - lx, dy = P.pos.y + 1.2 - ly, dz = P.pos.z - lz, d = Math.hypot(dx, dy, dz);
