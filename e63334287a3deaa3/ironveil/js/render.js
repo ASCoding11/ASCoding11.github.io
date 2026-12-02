@@ -7,9 +7,10 @@
   'use strict';
   const MO = window.MO, R = MO.R = {};
   const QUALITY = {
-    low:    { name: 'low',    scale: 0.75, msaa: 0, shadow: 1024, tex: 512,  planar: 0,   ao: false, rain: 0.5, bloom: 4, shadowEvery: 3, figShadow: 24 },
-    medium: { name: 'medium', scale: 0.9,  msaa: 2, shadow: 2048, tex: 512,  planar: 0.5, ao: true,  rain: 0.8, bloom: 5, shadowEvery: 2, figShadow: 36 },
-    high:   { name: 'high',   scale: 1,    msaa: 4, shadow: 2048, tex: 1024, planar: 0.6, ao: true,  rain: 1,   bloom: 5, shadowEvery: 2, figShadow: 50 }
+    low:    { name: 'low',    scale: 0.75, msaa: 0, shadow: 1024, tex: 512,  planar: 0,   ao: false, rain: 0.5, bloom: 4, shadowEvery: 3, figShadow: 24, aniso: [4, 2] },
+    medium: { name: 'medium', scale: 0.9,  msaa: 2, shadow: 2048, tex: 512,  planar: 0.5, ao: true,  rain: 0.8, bloom: 5, shadowEvery: 2, figShadow: 36, aniso: [8, 8] },
+    high:   { name: 'high',   scale: 1,    msaa: 4, shadow: 2048, tex: 1024, planar: 0.6, ao: true,  rain: 1,   bloom: 5, shadowEvery: 2, figShadow: 50, aniso: [8, 8] }
+    // aniso: how sharp a texture stays when seen at a slant, for the colour and for the rest (relief, roughness); the ground is most of the picture and all of it is at a slant, so this is real work for a slow card
     // shadowEvery: the shadow map (the whole map plus every figure that casts) is redrawn every so many frames; figShadow: how far from you a figure still casts one (metres)
   };
   function pickQuality(gl) {
@@ -90,6 +91,7 @@
     for (let i = 0; i < R.Q.bloom; i++) { R.bl.push(new THREE.WebGLRenderTarget(bw, bh, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter })); bw = Math.max(2, bw >> 1); bh = Math.max(2, bh >> 1); }
     R.w = w; R.h = h;
   }
+  const canZoom = !!(window.CSS && CSS.supports && CSS.supports('zoom', '1.2'));      // (a browser without CSS zoom keeps the HUD at its own size)
   R.resize = () => {
     const el = R.renderer.domElement.parentElement, w = el.clientWidth || innerWidth, h = el.clientHeight || innerHeight;
     if (w === R.vw && h === R.vh && R.dpr === devicePixelRatio) return; R.dpr = devicePixelRatio;
@@ -99,7 +101,7 @@
     R.vw = w; R.vh = h;
     // one scale for the whole HUD: it was drawn for a 1366 x 768 laptop, and grows with bigger screens so its text keeps
     // the same share of the picture (about 18 px at 1080p). Phones keep their own layout.
-    MO.uiK = MO.touch ? 1 : MO.clamp(Math.min(w / 1366, h / 768), 1, 2); document.documentElement.style.setProperty('--ui', MO.uiK.toFixed(3));
+    MO.uiK = MO.touch || !canZoom ? 1 : MO.clamp(Math.min(w / 1366, h / 768), 1, 2); document.documentElement.style.setProperty('--ui', MO.uiK.toFixed(3));
   };
   /* Build every shader the scene can need before play starts, so the first shot, blast, soldier or squadmate does not
      stall a frame while its program is compiled. Everything hidden is shown for one real frame through the real path
