@@ -295,7 +295,7 @@
             for (let k = 1; k <= 7 && clear; k++) { const t = T * k / 8, bx = this.x + vx * t, by = y0 + vy * t - 4.9 * t * t, bz = this.z + vz * t, l = Math.hypot(bx - ax, by - ay, bz - az);
               if (MO.phys.ray(ax, ay, az, (bx - ax) / l, (by - ay) / l, (bz - az) / l, l, hit, true)) clear = false; ax = bx; ay = by; az = bz; }
             if (!clear) this.noLosT = 0.8;        // try again in a moment, from wherever he is by then
-            else if (MO.actions.launch(this.x, y0, this.z, vx, vy, vz, 3.4, true)) { this.nade--; EN.nadeAt = MO.time + 13 + Math.random() * 9; this.flinch = 0.6; MO.audio && MO.audio.play('cloth', { x: this.x, y: 1.5, z: this.z, vol: 1 }); } } }
+            else if (MO.actions.launch(this.x, y0, this.z, vx, vy, vz, 3.4, true)) { this.nade--; EN.nadeAt = MO.time + (13 + Math.random() * 9) / (MO.diffK || 1); this.flinch = 0.6; MO.audio && MO.audio.play('cloth', { x: this.x, y: 1.5, z: this.z, vol: 1 }); } } }
         if (cv && (MO.time > cv.until || d < 5.5 || Math.hypot(cv.px - px, cv.pz - pz) > 6)) this.cover = null;       // time is up, you are close, or you have moved round him
         if (this.cover) { const c = this.cover; face = Math.atan2(dx, dz);
           if (Math.hypot(c.x - this.x, c.z - this.z) > 0.7) { if (!this.path) this.goTo(c.x, c.z); wantAim = this.los; }
