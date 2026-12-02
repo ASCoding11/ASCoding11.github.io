@@ -90,6 +90,7 @@
     $('s-vol').addEventListener('input', (e) => { S.vol = +e.target.value; if (MO.audio.ready) MO.audio.setVolume(S.vol); });
     $('s-inv').addEventListener('change', (e) => { S.invertY = e.target.checked; });
     $('s-keys').value = S.keys; $('s-auto').checked = S.autoReload !== false; keyLists();
+    $('s-diff').value = S.diff || 'regular'; $('s-diff').addEventListener('change', (e) => { S.diff = e.target.value; MO.applyDiff(); MO.store(); });
     $('s-keys').addEventListener('change', (e) => { S.keys = e.target.value; MO.store(); keyLists(); MO.input.reset(); });
     $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); $('s-blood').addEventListener('change', (e) => { S.blood = e.target.checked; });
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));

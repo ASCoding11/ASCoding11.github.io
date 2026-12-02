@@ -28,6 +28,7 @@
     // ---- settings
     'Graphics': 'Gráficos', 'Auto': 'Automático', 'Low': 'Bajos', 'Medium': 'Medios', 'High': 'Altos', 'Look speed': 'Velocidad de la mira', 'Field of view': 'Campo de visión', 'Volume': 'Volumen',
     'Invert look up and down': 'Invertir mirar arriba y abajo', 'Blood effects': 'Efectos de sangre', 'Language': 'Idioma', 'A change to Graphics takes effect when the page is opened again.': 'El cambio de Gráficos se aplica al volver a abrir la página.',
+    'Difficulty': 'Dificultad', 'Recruit: they miss more, hits hurt less': 'Recluta: fallan más, los impactos duelen menos', 'Regular': 'Normal', 'Veteran: they shoot straighter, hits hurt more': 'Veterano: apuntan mejor, los impactos duelen más',
     // ---- keys and new actions
     'Mouse / trackpad': 'Ratón / panel táctil', 'Left Shift (hold)': 'Mayús izq. (mantén)', 'Left Shift': 'Mayús izq.', 'Left Control (hold)': 'Control izq. (mantén)', 'Left Control': 'Control izq.',
     'Right click (hold)': 'Clic derecho (mantén)', 'Shift (hold)': 'Mayús (mantén)', 'Shift': 'Mayús', 'Tab / Caps Lock': 'Tab / Bloq Mayús', 'Space': 'Espacio', 'Esc': 'Esc',
