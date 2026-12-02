@@ -42,7 +42,10 @@ body{font-family:var(--f-ui);-webkit-font-smoothing:antialiased;user-select:none
 [hidden]{display:none!important}
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* moving through a menu with a gamepad: the focused control always shows its ring */
+.padnav button:focus,.padnav select:focus,.padnav input:focus,.padnav a.btn:focus{outline:2px solid var(--gold);outline-offset:3px}
+.mcard:focus-visible,.padnav .mcard:focus{border-color:var(--gold)}
 /* ---------- loading */
 #loading{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#2a3a5a,#0d1220 70%)}
 #loading .in{width:min(420px,86vw);text-align:center}
@@ -89,7 +92,7 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 #resRows{margin-bottom:18px}
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 /* ---------- HUD */
-#hud{position:fixed;inset:0;pointer-events:none;z-index:10;font-family:var(--f-ui);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10;font-family:var(--f-ui);text-shadow:0 1px 3px rgba(0,0,0,.6);zoom:var(--ui,1)}
 .fade{opacity:var(--fade);transition:opacity .2s}
 #cross{position:absolute;left:50%;top:50%;width:0;height:0;--gap:8px;opacity:0;transition:opacity .12s}
 #cross.on{opacity:1}
@@ -150,7 +153,7 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 #aware::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #fff;background:linear-gradient(to top,var(--warn) calc(var(--k)*100%),transparent 0)}
 #fps{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:50;font:12px monospace;background:rgba(0,0,0,.5);padding:2px 6px}
 /* ---------- weapon wheel */
-#wheel{position:fixed;left:50%;top:50%;width:min(560px,92vw,92vh);height:min(560px,92vw,92vh);transform:translate(-50%,-50%);z-index:20;display:none;pointer-events:auto}
+#wheel{zoom:var(--ui,1);position:fixed;left:50%;top:50%;width:min(560px,92vw,92vh);height:min(560px,92vw,92vh);transform:translate(-50%,-50%);z-index:20;display:none;pointer-events:auto}
 #wheel.on{display:block}
 #wheel::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(10,15,28,.75) 30%,rgba(10,15,28,.55) 70%,transparent 71%)}
 .wslot{position:absolute;left:50%;top:50%;width:26%;height:16%;margin:-8% 0 0 -13%;transform:rotate(var(--a)) translate(150%) rotate(calc(-1*var(--a)));
@@ -278,6 +281,7 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
   <h2>Settings</h2>
   <form id="setForm" class="set" onsubmit="return false">
     <label for="sQ">Graphics</label><select id="sQ" name="quality"><option value="low">Low (Chromebooks, phones)</option><option value="medium">Medium</option><option value="high">High</option></select>
+    <div class="note" id="qNote" hidden>The new graphics setting is applied when you press Done: the page reloads.</div>
     <label for="sT">Targeting</label><select id="sT" name="targeting"><option value="assistFull">Assisted Aim: Full</option><option value="assistPartial">Assisted Aim: Partial</option><option value="freeAssist">Free Aim: Assisted</option><option value="free">Free Aim</option></select>
     <div class="note">Full locks on and follows; Partial snaps on when you aim, then lets go; Free Aim Assisted slows the crosshair over a target; Free Aim has no help. Flick the camera while locked to switch targets.</div>
     <label for="sD">Difficulty</label><select id="sD" name="difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
@@ -312,7 +316,7 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
     <kbd>B</kbd><span>Drop the weapon in hand</span>
     <kbd>V</kbd><span>First-person camera on/off</span>
     <kbd>Esc</kbd><span>Pause</span>
-    <kbd>Gamepad</kbd><span>Sticks move and look · LT aim · RT fire · A jump · B melee · X reload · Y use · RB cover · LB wheel · L3 stealth · R3 camera</span>
+    <kbd>Gamepad</kbd><span>Sticks move and look · LT aim · RT fire · A jump · B melee · X reload · Y use · RB cover · LB wheel · L3 stealth · R3 camera · Start pause. In menus: d-pad or left stick to move, A to choose, B to go back</span>
     <kbd>Touch</kbd><span>Left thumb: move (push past the ring to sprint) · drag on the right: look · buttons on the right</span>
   </div>
   <div class="row" style="margin-top:16px"><button class="btn primary" id="ctlBack">Back</button></div>

@@ -126,7 +126,7 @@
     var showX = (p.aiming || p.hipT > 0.6 || (p.cover && p.cover.blind)) && !d.melee && !RP.Cam.scoped && p.alive;
     var spread = d.spread ? RP.Player.spreadOf(p, d) : 1;
     // the gap is the real cone of fire: where a shot at the edge of the spread would land on screen
-    var gap = Math.max(3, Math.tan(spread * Math.PI / 180) / Math.tan(RP.R.camera.fov * Math.PI / 360) * window.innerHeight * 0.5 + 3);
+    var gap = Math.max(3, (Math.tan(spread * Math.PI / 180) / Math.tan(RP.R.camera.fov * Math.PI / 360) * window.innerHeight * 0.5 + 3) / (RP.uiScale || 1));   // CSS px inside the scaled HUD
     e.cross.style.setProperty('--gap', gap.toFixed(1) + 'px');
     e.cross.className = (showX ? 'on' : '') + (d.melee || !showX ? ' dot' : '') + (H.overEnemy ? ' enemy' : '') + (RP.Cam.lock ? ' lock' : '') + (H.blocked && showX ? ' blocked' : '');
     document.body.classList.toggle('scoped', !!RP.Cam.scoped);

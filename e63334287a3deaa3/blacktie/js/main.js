@@ -128,7 +128,63 @@
     document.body.classList.toggle('inmenu', !!id);
     $('hud').hidden = !!id && id !== 'pause';
     if (RP.touch) $('touch').hidden = !!id;
+    // every screen opens with a control focused (keyboard and gamepad start from it); the game itself has none
+    if (id) focusFirst(id); else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
+  // ---- menus without a mouse: arrows, the d-pad or the left stick move between a screen's controls (focus stays
+  // inside the screen that is showing), Enter or A presses, Esc or B goes back, left and right change a setting
+  function curScreen() { return document.querySelector('.screen:not([hidden])'); }
+  function focusables(scr) { return Array.prototype.filter.call(scr.querySelectorAll('button, a.btn, select, input'), function (el) { return !el.hidden && el.offsetParent !== null; }); }
+  function focusFirst(id) {
+    var scr = $(id); if (!scr) return;
+    var el = scr.querySelector('.btn.primary:not([hidden]), .mcard') || focusables(scr)[0];   // the main button, or the first mission
+    if (el) try { el.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function moveFocus(d) {
+    var scr = curScreen(); if (!scr) return;
+    var L = focusables(scr), i = L.indexOf(document.activeElement);
+    i = i < 0 ? (d > 0 ? 0 : L.length - 1) : (i + d + L.length) % L.length;
+    if (L[i]) { L[i].focus(); if (L[i].scrollIntoView) L[i].scrollIntoView({ block: 'nearest' }); }
+  }
+  function adjust(d) {   // left / right on a setting; false if the focused control is not one
+    var el = document.activeElement; if (!el) return false;
+    if (el.tagName === 'SELECT') { var n = M.clamp(el.selectedIndex + d, 0, el.options.length - 1); if (n !== el.selectedIndex) { el.selectedIndex = n; el.dispatchEvent(new Event('change', { bubbles: true })); } return true; }
+    if (el.type === 'range') { if (d > 0) el.stepUp(); else el.stepDown(); el.dispatchEvent(new Event('change', { bubbles: true })); return true; }
+    return false;
+  }
+  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('.back, #setBack, #ctlBack, #pResume, #resMenu, #noteOk'); if (b) b.click(); }
+  var mp = { dir: '', t: 0, a: false, b: false };
+  function menuPad(dt) {
+    if (!curScreen() || !navigator.getGamepads) return;
+    var pads = navigator.getGamepads(), gp = null;
+    for (var i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) { gp = pads[i]; break; }
+    if (!gp) return;
+    var B = function (n) { return !!(gp.buttons[n] && gp.buttons[n].pressed); }, ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
+    var dir = B(12) || ay < -0.6 ? 'u' : B(13) || ay > 0.6 ? 'd' : B(14) || ax < -0.6 ? 'l' : B(15) || ax > 0.6 ? 'r' : '';
+    var go = false;
+    if (dir !== mp.dir) { mp.dir = dir; mp.t = 0.38; go = !!dir; }       // a press, then repeats while held
+    else if (dir) { mp.t -= dt; if (mp.t <= 0) { mp.t = 0.13; go = true; } }
+    if (go) {
+      document.body.classList.add('padnav');
+      if (dir === 'u') moveFocus(-1); else if (dir === 'd') moveFocus(1);
+      else if (!adjust(dir === 'r' ? 1 : -1)) moveFocus(dir === 'r' ? 1 : -1);
+    }
+    var a = B(0), b = B(1);
+    if (a && !mp.a && document.activeElement && document.activeElement !== document.body) { document.body.classList.add('padnav'); document.activeElement.click(); }
+    if (b && !mp.b) goBack();
+    mp.a = a; mp.b = b;
+  }
+  window.addEventListener('keydown', function (e) {
+    if (!curScreen()) return;
+    var el = document.activeElement, plain = !el || el === document.body || el.tagName === 'BUTTON' || el.tagName === 'A';
+    if (e.code === 'ArrowDown' || (plain && e.code === 'ArrowRight')) { moveFocus(1); e.preventDefault(); }
+    else if (e.code === 'ArrowUp' || (plain && e.code === 'ArrowLeft')) { moveFocus(-1); e.preventDefault(); }
+    else if (e.code === 'Escape' && !G.running) goBack();
+  });
+  window.addEventListener('mousemove', function () { document.body.classList.remove('padnav'); });
+  // one size rule for the HUD and the weapon wheel: drawn for a 900 px tall window, larger on taller ones
+  function uiScale() { RP.uiScale = RP.touch ? 1 : M.clamp(window.innerHeight / 900, 1, 1.6); document.documentElement.style.setProperty('--ui', RP.uiScale.toFixed(3)); }
+  uiScale(); window.addEventListener('resize', uiScale);
   RP.showScreen = showScreen;
   function lockPointer() { if (!RP.touch && $('view').requestPointerLock) try { $('view').requestPointerLock(); } catch (e) {} }
   function unlockPointer() { if (document.pointerLockElement) document.exitPointerLock(); }
@@ -164,17 +220,17 @@
     $('resMenu').onclick = function () { G.running = false; clearWorld(); menuScene(); showScreen('title'); };
     $('noteOk').onclick = function () { try { localStorage.setItem('blacktie:note', '1'); } catch (e) {} showScreen('title'); };
     if (RP.touch) $('tPause').addEventListener('click', function () { pause(true); });
-    $('setBack').onclick = function () { RP.saveSettings(); showScreen(setFrom); };
+    $('setBack').onclick = function () { RP.saveSettings(); if (qWant && qWant !== R.qname) { R.setQuality(qWant); return; } showScreen(setFrom); };
   }
-  var setFrom = 'title';
+  var setFrom = 'title', qWant = null;
   function openSettings(from) {
-    setFrom = from; showScreen('settings');
+    setFrom = from; qWant = null; showScreen('settings');
     var S = RP.settings, f = $('setForm');
     f.quality.value = R.qname; f.targeting.value = S.targeting; f.difficulty.value = S.difficulty;
     f.sens.value = S.sens; f.volume.value = S.volume; f.invertY.checked = S.invertY; f.blood.checked = S.blood; f.camShake.checked = S.camShake; f.fov.value = S.fov || 0;
     f.onchange = function (e) {
       var t = e.target;
-      if (t.name === 'quality') { if (confirm('Changing graphics quality reloads the page. Continue?')) R.setQuality(t.value); else t.value = R.qname; return; }
+      if (t.name === 'quality') { qWant = t.value; $('qNote').hidden = qWant === R.qname; return; }   // applied by Done (the page reloads)
       if (t.type === 'checkbox') S[t.name] = t.checked; else if (t.type === 'range') S[t.name] = parseFloat(t.value); else S[t.name] = t.value;
       if (t.name === 'volume') RP.Audio.setVolume(S.volume);
       RP.saveSettings();
@@ -203,6 +259,7 @@
   function tick(dt) {
     RP.In.update(dt);
     RP.In._edges();
+    menuPad(dt);
     var p = G.player;
     if (G.running && p) {
       if (RP.In.take('pause')) pause(!G.paused);
