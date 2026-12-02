@@ -108,6 +108,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .h-ammo small{display:block;font-family:var(--f-type);font-size:10px;letter-spacing:.2em;color:var(--dim);margin-top:5px}
 .h-mark{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--f-type);font-size:10px;letter-spacing:.1em;color:var(--brass);will-change:transform}
 .h-mark.ping{color:#9fd3ff}.h-mark.ping i{border-color:#9fd3ff;border-radius:50%;transform:none}
+#h-nade{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;transition:opacity .1s}#h-nade.on{opacity:1}
+#h-nade i{position:absolute;left:-10px;top:-132px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:16px solid var(--danger);transform-origin:10px 132px;filter:drop-shadow(0 0 3px rgba(0,0,0,.8));animation:nadep .5s ease-in-out infinite alternate}
+#h-nade b{position:absolute;left:-90px;width:180px;top:76px;text-align:center;font-family:var(--f-stencil);font-weight:800;font-size:20px;letter-spacing:.14em;color:var(--danger);text-transform:uppercase}
+@keyframes nadep{from{border-bottom-color:var(--danger)}to{border-bottom-color:#ffd9a0}}
 #h-status{position:absolute;right:var(--gr);top:50%;transform:translateY(-50%);width:min(280px,70vw);background:var(--solid);border:1px solid var(--line);border-left:3px solid var(--brass);padding:14px 18px;opacity:0;transition:opacity .12s}#h-status.on{opacity:1}
 #h-status h3{font-family:var(--f-stencil);font-weight:800;font-size:20px;letter-spacing:.06em;margin:0 0 8px;text-transform:uppercase}#h-status dl{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin:0;font-family:var(--f-type);font-size:13px}#h-status dt{color:var(--dim)}#h-status dd{margin:0;text-align:right}
 #h-map{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;background:rgba(222,212,186,.95);padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.6)}#h-map.on{display:block}#h-map canvas{display:block;width:min(70vh,82vw);height:min(70vh,82vw)}body.touch #h-map{top:42%}
@@ -224,6 +228,7 @@ body.touch .t-keys{display:none}
     <div class="h-ammo"><b id="h-am">30</b><em id="h-ar">/ 150</em><div class="pips" id="h-pips"></div><small id="h-wn"></small><small id="h-nd"></small></div>
     <div id="marks"></div>
     <div class="h-mark ping" id="h-ping" style="display:none"><b>V</b><i></i><span></span></div>
+    <div id="h-nade"><i></i><b></b></div>
     <div id="h-status"><h3 id="hs-t"></h3><dl id="hs-l"></dl></div>
     <div id="h-map"><canvas id="h-mapc"></canvas><p id="h-mapk"></p></div>
   </div>
