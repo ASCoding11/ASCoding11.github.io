@@ -1,13 +1,26 @@
 /* Midnight Ops, mission 1: Night Drop. A Norman hamlet written as code with plain coordinates (x east, z south,
    metres). A cobbled lane runs north from the drop zone between hedgerow banks, past a walled farm (flak gun A),
    through a crossroads with a checkpoint, an orchard to the east (gun B), and on to a shelled church (gun C) and the
-   rally point at the wayside cross. */
+   rally point at the wayside cross.
+   It plays as a fight through dug-in positions, in order, not a walk across open ground:
+   - the lane is covered by a machine-gun nest, so the way to the farm is a trench across the glider field and through
+     a breach in the farm wall; from inside the farm the nest can be taken from the side;
+   - gun B sits at the end of a trench that fills the only gap in the orchard wall;
+   - the lane north of the crossroads is covered by a second nest; the way round is a ruined cottage whose back
+     wall is the breached wall of gun C's yard;
+   - the guns are spiked in order A, B, C (each one is `locked` until the one before is done); more soldiers come out
+     as you reach each position (the triggers in update), on top of the reinforcements each blast brings;
+   - the mission ends by holding the wayside cross for 45 seconds (`exitHold`), not by touching it.
+   Overhead: every gun still standing fires tracer into the cloud, shells burst up there, two searchlights sweep,
+   and transports cross in ones and twos. Trench centre lines sit on half metres so the path grid has a free cell
+   down the middle. */
 (function () {
   'use strict';
   const MO = window.MO, PR = MO.props;
   const laneX = (z) => 2.6 * Math.sin(z * 0.031);
   const PUDDLES = [[1.2, 58, 2.2], [-1.4, 47, 1.6], [0.8, 33, 2.6], [-0.6, 21, 1.8], [2.4, 9, 1.7], [-1.5, -3, 2.8], [1.8, -10, 2.2], [-6, -8.5, 2.0], [9, -7.6, 2.4], [-0.6, -24, 2.0], [1.2, -38, 2.6], [-1.0, -52, 1.8], [0.9, -63, 2.4],
-    [-14, 20, 2.6], [-22, 12, 2.0], [-25, 22, 1.7], [-11, 11, 1.5], [-18, 28, 1.6], [24, 12, 2.2], [33, 18, 1.8], [18, -40, 2.0], [-12, -40, 2.2], [-20, -47, 1.6], [-30, 50, 3.0], [-44, 58, 2.2]];
+    [-14, 20, 2.6], [-22, 12, 2.0], [-25, 22, 1.7], [-11, 11, 1.5], [-18, 28, 1.6], [24, 12, 2.2], [33, 18, 1.8], [18, -40, 2.0], [-12, -40, 2.2], [-20, -47, 1.6], [-30, 50, 3.0], [-44, 58, 2.2],
+    [-22.5, 45, 1.1], [-27, 40.5, 1.0], [10.5, 16.5, 1.0], [19, 11.5, 1.1], [-19, -27.5, 1.6]];
   const inRect = (x, z, x0, z0, x1, z1, f) => Math.min(MO.smooth(x0 - f, x0, x), MO.smooth(x1 + f, x1, x), MO.smooth(z0 - f, z0, z), MO.smooth(z1 + f, z1, z));
   function paint(x, z) {
     const dl = Math.abs(x - laneX(z)), n = MO.fbm(x * 0.13 + 40, z * 0.13 + 7, 4), n2 = MO.fbm(x * 0.5, z * 0.5, 3);
@@ -16,6 +29,8 @@
     cob *= z < 46 || dl < 2.2 ? 1 : MO.smooth(64, 46, z) + 0.0;       // the lane turns to a mud track toward the drop zone
     let dirt = Math.max(1 - MO.smooth(4.2, 6.2, dl + (n - 0.5) * 3), 1 - MO.smooth(3.2, 5.0, Math.abs(z + 8) + (n - 0.5) * 3));
     dirt = Math.max(dirt, inRect(x, z, 18, 4, 44, 26, 3) * MO.smooth(0.3, 0.55, n), inRect(x, z, 6, -58, 32, -28, 2) * 0.8, inRect(x, z, -26, -52, -6, -32, 2), inRect(x, z, -38, 40, -22, 60, 4) * MO.smooth(0.4, 0.6, n));
+    // trampled mud: the trench floors, the garden behind the crossroads houses
+    dirt = Math.max(dirt, inRect(x, z, -32.5, 35, -30.5, 41, 0.4), inRect(x, z, -32.5, 39.5, -21.5, 41.5, 0.4), inRect(x, z, -23.5, 40, -21.5, 51, 0.4), inRect(x, z, 7, 15.5, 15.5, 17.5, 0.4), inRect(x, z, 13.5, 10.5, 15.5, 17.5, 0.4), inRect(x, z, 13.5, 10.5, 25, 12.5, 0.4), inRect(x, z, -26, -31, -9, -22.5, 1.2));
     const grass = MO.sat(1 - Math.max(cob, dirt));
     let low = 0.5 + (n - 0.5) * 0.22 + (n2 - 0.5) * 0.06;
     for (let i = 0; i < PUDDLES.length; i++) { const p = PUDDLES[i], d = Math.hypot(x - p[0], z - p[1]) / p[2]; if (d < 1) { const f = 1 - d * d; low -= 0.3 * f * f * (0.7 + 0.6 * n2); } }
@@ -23,13 +38,22 @@
     return [low, 1 - cob, grass];
   }
 
+  const WHO = 'Cpl. Dunning', WAVES = [[3, 1], [3, 2], [4, 3]], HOLD = 45;
+  const NESTS = [{ x: 1.4, z: 25.4, face: 0 }, { x: -2.0, z: -34.4, face: 0 }];      // machine-gun nests: the south lane, the lane north of the crossroads
+  /* what is in the air, kept out of the saved state: shells on their way up, aircraft */
+  let bursts = [], planes = [];
+  /* soldiers who come out as you reach a position; never more than 16 standing at once. Each entry is
+     [kind, x, z, facing, hears you]; combat: they already know where you are */
+  const bring = (list, combat) => { const P = MO.player, EN = MO.enemies;
+    for (const q of list) { if (EN.alive() >= 16) return; const s = EN.spawn(q[0], q[1], q[2], combat ? { state: 'combat' } : { face: q[3] || 0 });
+      if (combat) { s.seen.x = P.pos.x; s.seen.z = P.pos.z; s.seen.t = MO.time; } else if (q[4]) s.alert(P.pos.x, P.pos.z, false); } };
 
-  const WHO = 'Cpl. Dunning', WAVES = [[3, 1], [3, 2], [4, 3]];
   MO.missions.register({
     id: 'nightdrop', num: 1, seed: 6644, title: 'Night Drop', place: 'Normandy, 6 June 1944', stamp: 'Normandy, France. 6 June 1944, 01:42',
-    line: 'You came down three miles off the drop zone. The flak battery in this hamlet is tearing up the second wave. Spike its three guns, then reach the rally point.',
+    line: 'You came down three miles off the drop zone. The flak battery in this hamlet is tearing up the second wave. Fight through its trenches, spike its three guns, then hold the rally point.',
     views: [[-3.5, 1.7, 20.5, -20, 1.6, 17], [2.5, 1.6, 4, -1, 1.5, -14], [1.5, 1.65, -27, -12, 2.2, -44]],
-    paint: paint,
+    paint: paint, exitHold: true,
+    mapNotes: [[-20.5, 24, 'Farm'], [28, 29, 'Orchard'], [27, -52, 'Church'], [18, -9.5, 'Crossroads'], [-40, 70, 'Drop zone'], [-14.5, 45, 'Trench'], [19, 7.6, 'Trench'], [-19.5, -27, 'Ruin']],
     build: (b, L, rnd) => {
 
       // --- the south lane: hedgerow banks either side, a gate into the glider field
@@ -42,16 +66,27 @@
       for (const t of [[-50, 44], [-20, 70], [-55, 66], [20, 60], [40, 48], [30, 70], [52, 60], [12, 46]]) PR.tree(b, t[0], t[1], 0.9 + rnd() * 0.5);
       PR.crates(b, 3.2, 60, 0.3, 2); PR.crate(b, -2.6, 0, 49, 0.9, 1, 'paint_olive');
 
-      // --- the farm, west of the lane
+      // --- the trench across the glider field: from its mouth north, a dog-leg, then through the breach in the farm wall
+      PR.trenchWall(b, -32.45, 35.3, -32.45, 41.45, -1, 0); PR.trenchWall(b, -30.55, 35.3, -30.55, 39.55, 1, 0);
+      PR.trenchWall(b, -32.45, 41.45, -23.45, 41.45, 0, 1); PR.trenchWall(b, -30.55, 39.55, -21.55, 39.55, 0, -1);
+      PR.trenchWall(b, -23.45, 41.45, -23.45, 49, -1, 0); PR.trenchWall(b, -21.55, 39.55, -21.55, 49, 1, 0);       // this leg stands clear of the glider's wing
+      PR.duckboards(b, -31.5, 35.3, -31.5, 40.5); PR.duckboards(b, -31.5, 40.5, -22.5, 40.5); PR.duckboards(b, -22.5, 40.5, -22.5, 49.6);
+      PR.sandbags(b, -24.4, 49.8, -25.6, 50.9, 3); PR.sandbags(b, -20.6, 49.8, -19.4, 50.9, 3); PR.crate(b, -18.6, 0, 50.6, 0.3, 0.8, 'paint_olive');
+
+      // --- the farm, west of the lane (its south wall breached where the trench comes in)
       const Y = { x0: -35, x1: -6, z0: 5, z1: 35 };
-      PR.wall(b, Y.x0, Y.z0, Y.x0, Y.z1, 1.7); PR.wall(b, Y.x0, Y.z1, Y.x1, Y.z1, 1.7); PR.wall(b, Y.x1, Y.z1, Y.x1, 23.5, 1.5); PR.wall(b, Y.x1, 17.5, Y.x1, Y.z0, 1.5);
+      PR.wall(b, Y.x0, Y.z0, Y.x0, Y.z1, 1.7); PR.wall(b, Y.x0, Y.z1, -33.1, Y.z1, 1.7); PR.wall(b, -29.9, Y.z1, Y.x1, Y.z1, 1.7); PR.wall(b, Y.x1, Y.z1, Y.x1, 23.5, 1.5); PR.wall(b, Y.x1, 17.5, Y.x1, Y.z0, 1.5);
+      for (let i = 0; i < 7; i++) b.blob('stone', 0.2 + rnd() * 0.3, -33.4 + rnd() * 3.8, 0.05, 34.2 + rnd() * 1.6, { i: i, sy: 0.6, col: 0.6 + rnd() * 0.4 });      // what the breach left
       PR.wall(b, Y.x0, Y.z0, -23, Y.z0, 1.5); PR.wall(b, -17.5, Y.z0, Y.x1, Y.z0, 1.5);
       for (const gz of [23.5, 17.5]) { b.box('stone', 0.7, 2.1, 0.7, Y.x1, 1.05, gz, { ch: 0.05 }); b.box('stone', 0.86, 0.16, 0.86, Y.x1, 2.15, gz, { ch: 0.04, col: 1.2 }); b.col(Y.x1, 1.1, gz, 0.7, 2.2, 0.7); }
       PR.house(b, -22, 30.5, Math.PI, 13, 7, { mat: 'stone', lit: [0, 6], shutter: 'paint_blue', chimneys: 2 });
       PR.barn(b, -30, 15, Math.PI / 2, 13, 8.5);
       PR.well(b, -11.5, 28); PR.cart(b, -10.5, 9.5, 0.5); PR.crates(b, -24.5, 8, 0.1, 4); PR.barrel(b, -8, 12.5); PR.barrel(b, -8.6, 13.2); PR.jerry(b, -9.2, 12.4, 0.4);
       PR.sandbagRing(b, -18, 17, 3.5, Math.PI / 2, 4);
-      PR.tree(b, -31, 31.5, 1.2); PR.truck(b, 3.6 + laneX(27), 27, Math.PI + 0.05);
+      PR.crates(b, -33.6, 30.2, 0.2, 3); PR.barrel(b, -29.6, 26.2); PR.sandbags(b, -27.6, 22.6, -24.4, 22.8, 3); PR.sandbags(b, -13.2, 24.2, -13.4, 21.4, 3);
+      PR.tree(b, -33.3, 24.4, 1.1); PR.truck(b, 3.6 + laneX(27), 27, Math.PI + 0.05);
+      // --- the nest that covers the south lane
+      PR.mgNest(b, NESTS[0].x, NESTS[0].z, NESTS[0].face); PR.wireCoil(b, -2.6, 28.6, -5.2, 29.4); PR.hedgehog(b, -3.4, 30.6);
 
       // --- the crossroads
       PR.sandbags(b, 2.9, -3.2, 6.8, -3.4, 4); PR.sandbags(b, 6.8, -3.4, 7.0, -5.6, 4); PR.sandbags(b, -3.2, -12.2, -6.6, -12.4, 4); PR.sandbags(b, -6.6, -12.4, -6.8, -10.6, 3);
@@ -61,12 +96,21 @@
       PR.house(b, -17, -18.5, 0, 11, 7, { mat: 'stone', lit: [], shutter: 'paint_dark', chimneys: 2 });
       PR.wall(b, 7.5, -14.2, 7.5, -28, 1.4); PR.wall(b, -8.5, -14.6, -8.5, -30, 1.4);
       PR.hedge(b, 62, -4.4, 62, 37); PR.hedge(b, -62, -4.4, -62, 37); PR.hedge(b, 62, -11.6, 62, -78); PR.hedge(b, -62, -11.6, -62, -78);
-      PR.hedge(b, -36.5, 2.4, -62, 2.6, 2.8, 1.8); PR.hedge(b, 50, -11.8, 22, -12.2, 2.8, 1.8); PR.hedge(b, -24.5, -12.4, -60, -12.0, 2.8, 1.8);
+      PR.hedge(b, -36.5, 2.4, -62, 2.6, 2.8, 1.8); PR.hedge(b, 50, -11.8, 22, -12.2, 2.8, 1.8); PR.hedge(b, -26.5, -12.4, -60, -12.0, 2.8, 1.8);
       PR.crates(b, 9.5, -4.6, 1.2, 3); PR.barrel(b, -8.2, -6.2); PR.barrel(b, -9.0, -5.6, 'paint_red');
+      // --- the ruined cottage behind the west house: the way round the second nest. Its back is the wall of gun C's yard.
+      PR.ruin(b, -24, -31, -15, -23.6, { n: false, s: [[-21.5, -19.5]], w: [[-28.5, -26.5]] });
+      PR.table(b, -17.2, -25.6, 0.5); PR.crates(b, -22.8, -25.2, 0.4, 2); PR.barrel(b, -12.6, -24.4); PR.crates(b, -10.4, -28.6, 0.2, 3);
+      PR.fires.push({ x: -22.7, y: 0.15, z: -29.7, s: 0.45 }); PR.lights.push({ x: -22.5, y: 0.9, z: -29.3, c: [1, 0.5, 0.18], i: 2.6, d: 9, flicker: true });
 
-      // --- the orchard, east of the lane
+      // --- the orchard, east of the lane; a trench fills the gap in its wall and runs to gun B
       PR.wall(b, 6.8, 36.5, 6.8, 19, 1.3); PR.wall(b, 6.8, 13.5, 6.8, -2.6, 1.3); PR.wall(b, 6.8, 36.5, 46, 36.5, 1.3); PR.wall(b, 6.8, -2.6, 50, -2.4, 1.3); PR.wall(b, 50, -2.4, 50, 36.5, 1.3);
-      for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) { const tx = 12 + i * 6.6 + (rnd() - 0.5) * 1.6, tz = 1.5 + j * 7.2 + (rnd() - 0.5) * 1.6; if (Math.hypot(tx - 30, tz - 15) < 7.5 || Math.hypot(tx - 39, tz - 21) < 4) continue; PR.tree(b, tx, tz, 0.72 + rnd() * 0.25); }
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) { const tx = 12 + i * 6.6 + (rnd() - 0.5) * 1.6, tz = 1.5 + j * 7.2 + (rnd() - 0.5) * 1.6; if (Math.hypot(tx - 30, tz - 15) < 7.5 || Math.hypot(tx - 39, tz - 21) < 4) continue;
+        if (tx < 26 && tz > 7.2 && tz < 20.8) continue; PR.tree(b, tx, tz, 0.72 + rnd() * 0.25); }
+      PR.trenchWall(b, 7.6, 15.55, 13.55, 15.55, 0, -1); PR.trenchWall(b, 7.6, 17.45, 15.45, 17.45, 0, 1);
+      PR.trenchWall(b, 15.45, 17.45, 15.45, 12.45, 1, 0); PR.trenchWall(b, 13.55, 15.55, 13.55, 10.55, -1, 0);
+      PR.trenchWall(b, 13.55, 10.55, 23.5, 10.55, 0, -1); PR.trenchWall(b, 15.45, 12.45, 23.5, 12.45, 0, 1);
+      PR.duckboards(b, 7.2, 16.5, 14.5, 16.5); PR.duckboards(b, 14.5, 16.5, 14.5, 11.5); PR.duckboards(b, 14.5, 11.5, 24, 11.5);
       PR.sandbagRing(b, 30, 15, 3.5, -Math.PI / 2, 4);
       PR.tent(b, 39.5, 22, 0.4); PR.table(b, 36.5, 9.5, 1.1); PR.crates(b, 24.5, 22.5, 0.5, 5); PR.barrel(b, 35, 21); PR.jerry(b, 34.2, 21.4, 1.2); PR.jerry(b, 34.4, 20.7, 0.2);
 
@@ -75,9 +119,13 @@
       PR.wall(b, 6.2, -30, 6.2, -41, 1.2); PR.wall(b, 6.2, -46, 6.2, -60, 1.2); PR.wall(b, 6.2, -60, 44, -60, 1.2); PR.wall(b, 7.5, -28.4, 44, -28.4, 1.2);
       for (let i = 0; i < 12; i++) PR.grave(b, 8.6 + (i % 3) * 2.5 + (rnd() - 0.5) * 0.5, -33 - Math.floor(i / 3) * 6.4 + (rnd() - 0.5), Math.PI / 2);
       PR.tree(b, 12, -56, 1.3, true); PR.tree(b, 15.5, -32, 1.0);
-      PR.wall(b, -26, -31, -26, -53, 1.3); PR.wall(b, -26, -53, -6.4, -53, 1.3); PR.wall(b, -6.4, -53, -6.4, -45.5, 1.3); PR.wall(b, -6.4, -40, -6.4, -31, 1.3); PR.wall(b, -26, -31, -8.5, -31, 1.3);
+      PR.wall(b, -26, -31, -26, -53, 1.3); PR.wall(b, -26, -53, -6.4, -53, 1.3); PR.wall(b, -6.4, -53, -6.4, -45.5, 1.3); PR.wall(b, -6.4, -40, -6.4, -31, 1.3);
+      PR.wall(b, -26, -31, -19.4, -31, 1.3); PR.wall(b, -16.6, -31, -8.5, -31, 1.3);       // the yard's south wall, breached inside the ruin
+      for (let i = 0; i < 6; i++) b.blob('stone', 0.2 + rnd() * 0.3, -19.6 + rnd() * 3.2, 0.05, -31.6 + rnd() * 1.4, { i: i, sy: 0.6, col: 0.6 + rnd() * 0.4 });
       PR.sandbagRing(b, -16, -42.5, 3.5, Math.PI / 2, 4);
       PR.truck(b, -20, -35, Math.PI / 2 + 0.1); PR.crates(b, -22.5, -48.5, 0.2, 4); PR.lamp(b, -8.0, -47.6, -1.6, 3.4); PR.barrel(b, -9, -34); PR.barrel(b, -9.8, -33.4);
+      // --- the nest that covers the lane from the crossroads north
+      PR.mgNest(b, NESTS[1].x, NESTS[1].z, NESTS[1].face);
       seg(PR.hedge, 1, -62, -78, 5.4); seg(PR.hedge, -1, -55, -78, 5.4);
       PR.hedge(b, 8, -78, 62, -78); PR.hedge(b, -8, -78, -62, -78);
       // the rally point: a wayside cross and a hooded blue lamp
@@ -85,40 +133,91 @@
       b.box('stone', 1.5, 0.5, 1.5, ex.x + 3.6, 0.25, ex.z - 1, { ch: 0.05 }); b.box('stone', 1.0, 0.4, 1.0, ex.x + 3.6, 0.7, ex.z - 1, { ch: 0.05 }); b.box('stone', 0.26, 2.8, 0.26, ex.x + 3.6, 2.3, ex.z - 1, { ch: 0.04, col: 1.1 }); b.box('stone', 1.3, 0.26, 0.26, ex.x + 3.6, 3.0, ex.z - 1, { ch: 0.04, col: 1.1 });
       b.col(ex.x + 3.6, 1.5, ex.z - 1, 1.5, 3, 1.5); b.sph('glow_blue', 0.06, ex.x + 3.6, 1.05, ex.z - 0.4, { seg: 6, seg2: 4 });
       PR.lights.push({ x: ex.x + 3.0, y: 1.2, z: ex.z - 0.2, c: [0.25, 0.5, 1], i: 2.2, d: 10 });
+      PR.sandbags(b, ex.x - 3.4, ex.z + 4.6, ex.x + 1.2, ex.z + 4.8, 3); PR.sandbags(b, ex.x - 4.2, ex.z - 3.6, ex.x - 4.0, ex.z + 1.2, 3); PR.crates(b, ex.x + 2.6, ex.z + 3.2, 0.4, 3);      // something to hold the cross from
 
       // --- telegraph poles along the lane, wires sagging between them
       let prev = null;
       for (let z = 70; z >= -66; z -= 22.6) { const px = laneX(z) + 3.7, ry = 0.1; if (Math.abs(z + 8) < 6) { prev = null; continue; } PR.pole(b, px, z, ry);
         if (prev) for (const s of [-0.75, 0.75]) PR.wire(b, prev[0] + s, 7.66, prev[1], px + s, 7.66, z, 0.9); prev = [px, z]; }
 
-
-      L.targets = [{ id: 'A', label: 'A', kind: 'flak', x: -18, z: 17, ry: 1.0 }, { id: 'B', label: 'B', kind: 'flak', x: 30, z: 15, ry: -1.3 }, { id: 'C', label: 'C', kind: 'flak', x: -16, z: -42.5, ry: 2.4 }];
-      L.spawn = { x: -27, z: 67, yaw: -0.22 };      // the glider field, behind the hedgerow: a quiet start
-      /* soldiers on the map at the start: kind, post, and a patrol route if they walk one */
+      /* the guns, in order: each is locked, and its marker hidden, until the one before it is spiked */
+      const gun = (id, i, x, z, ry) => ({ id: id, label: id, kind: 'flak', x: x, z: z, ry: ry, locked: (M) => M.done < i, hidden: (M) => M.done < i });
+      L.targets = [gun('A', 0, -18, 17, 1.0), gun('B', 1, 30, 15, -1.3), gun('C', 2, -16, -42.5, 2.4)];
+      L.spawn = { x: -27, z: 67, yaw: -0.22 };      // the glider field, behind the hedgerow: a quiet start, the trench mouth ahead
+      /* soldiers on the map at the start: kind, post, and a patrol route if they walk one (mg: a machine-gunner) */
       L.posts = [
-        { k: 'r', x: 0.5, z: 30, path: [[0.5, 30], [-1, 6], [0.8, 30]] }, { k: 'r', x: -1.5, z: 28, path: [[-1.5, 28], [1, 4], [-1.4, 28]], lag: 1.6 },
+        { k: 'r', x: NESTS[0].x, z: NESTS[0].z - 0.1, face: NESTS[0].face, mg: true }, { k: 'r', x: 0.5, z: 21, path: [[0.5, 21], [-1, 6], [0.8, 21]] },
+        { k: 'r', x: -28.5, z: 40.5, face: 1.57 }, { k: 'r', x: -31.5, z: 37.4, face: 0 },
         { k: 'r', x: -9, z: 20.5, face: 1.5 }, { k: 'r', x: -15.5, z: 20, face: 2.2 }, { k: 's', x: -21, z: 14, face: 0.8 },
         { k: 's', x: 4.8, z: -5.2, face: 0.2 }, { k: 'r', x: -4.6, z: -10.8, face: 0.1 },
-        { k: 'r', x: 27.5, z: 18, face: -1.2 }, { k: 'r', x: 33, z: 12.5, face: -2.4 }, { k: 'r', x: 16, z: 28, path: [[16, 28], [42, 30], [44, 4], [14, 4]] },
-        { k: 'r', x: -13.5, z: -40, face: 1.6 }, { k: 's', x: -19, z: -45, face: 0.6 }, { k: 'r', x: 10, z: -45, path: [[10, -45], [10, -55], [3, -50], [3, -34], [10, -34]] }
+        { k: 'r', x: 27.5, z: 18, face: -1.2 }, { k: 'r', x: 33, z: 12.5, face: -2.4 }, { k: 'r', x: 16, z: 28, path: [[16, 28], [42, 30], [44, 4], [28, 5]] },
+        { k: 'r', x: NESTS[1].x, z: NESTS[1].z - 0.1, face: NESTS[1].face, mg: true },
+        { k: 'r', x: -13.5, z: -40, face: 1.6 }, { k: 's', x: -19, z: -45, face: 0.6 }, { k: 'r', x: 10, z: -45, path: [[10, -45], [10, -55], [3, -50], [3, -42], [10, -38]] }
       ];
       /* where reinforcements come from, tried in order of distance from the player (never the nearest) */
       L.gates = [{ x: laneX(-74), z: -74 }, { x: 58, z: -8 }, { x: -58, z: -8 }, { x: -36, z: 46 }, { x: 40, z: 33 }];
 
     },
+    after: (L, S) => {
+      L.mg = NESTS.map((n) => { const g = PR.mgGun(); g.position.set(n.x + Math.sin(n.face) * 0.85, 0.77, n.z + Math.cos(n.face) * 0.85); g.rotation.y = n.face; S.add(g); return { g: g, s: null, x: n.x, z: n.z }; });
+      L.beams = [PR.skyBeam(S, -150, -170), PR.skyBeam(S, 190, -60)];
+      planes = [0, 1, 2].map((i) => ({ g: PR.plane(S), t: 3 + i * 7, on: false, x: 0, z: 0, y: 0, dx: 0, dz: 1 }));
+    },
     exitLabel: 'Rally',
-    objective: (M) => (M.done < 3 ? { title: 'Spike the three flak guns', count: 'Guns', done: M.done, total: 3 } : { title: 'Reach the rally point' }),
-    intro: (M) => { M.say(WHO, 'You are down and in one piece. Good. The battery in that hamlet is cutting the second wave to bits.', 5.5); M.say(WHO, 'Three guns: the farmyard, the orchard, and one by the church. Put a charge on each. Go quiet if you can.', 6.5); },
+    objective: (M) => (M.done < 3 ? { title: ['Spike the gun in the farmyard', 'Spike the gun in the orchard', 'Spike the gun by the church'][M.done], count: 'Guns', done: M.done, total: 3 }
+      : { title: M.state_().holding ? 'Hold the rally point' : 'Reach the rally point' }),
+    intro: (M) => { M.say(WHO, 'You are down and in one piece. Good. The battery in that hamlet is cutting the second wave to bits.', 5.5); M.say(WHO, 'Three guns, all dug in. The farmyard first, then the orchard, then the one by the church.', 5.5); M.say(WHO, 'A machine gun covers the lane. Take the trench across the field: it runs into the farm.', 5.5); },
+    onBegin: (M, st) => {
+      const L = MO.level; bursts.length = 0; MO.hud.clock('');
+      for (const n of L.mg) n.s = MO.enemies.list.find((s) => s.mg && Math.hypot(s.x - n.x, s.z - n.z) < 1.5) || null;
+      if (st.holding) { st.holdT = HOLD; MO.enemies.wave(3, 1); }       // back in at the cross: the hold starts again
+    },
     onBlow: (M, t) => {
       const w = WAVES[M.done - 1] || WAVES[2]; MO.enemies.wave(w[0], w[1]); M.alarm(t);
       if (M.done >= 3) { M.openExit(); M.say(WHO, 'That is all three. Rally at the wayside cross, north end of the lane. Move!', 5.5); }
-      else M.say(WHO, M.done === 1 ? 'One gun down. They know you are here now. Keep moving.' : 'Two down. One more and the sky is ours.', 4.5);
+      else if (M.done === 1) { bring([['r', 11.5, 16.5, -1.57], ['r', 19.5, 11.5, -1.57]]); M.say(WHO, 'One gun down, and now they know. The orchard next: a trench runs in through the gap in its wall.', 5.5); }
+      else { bring([['r', -17.5, -27, 2.4], ['r', -21.5, -29.2, 0.3]]); M.say(WHO, 'Two down. Another machine gun covers the lane north. Go round by the west, through the ruined cottage.', 6); }
     },
-    ambient: (M, dt, st) => {      // the guns still standing thump at the sky now and then
-      st.flakT = (st.flakT === undefined ? 4 : st.flakT) - dt;
-      if (st.flakT <= 0) { st.flakT = 5 + Math.random() * 9; const g = MO.level.targets.filter((q) => !q.planted)[0]; if (g) { MO.audio.play('flak', { x: g.x, y: 3, z: g.z, vol: 0.7 }); MO.fx.light(g.x, 3.5, g.z, [1, 0.7, 0.4], 14, 30, 0.12); } }
+    update: (M, dt, st) => {
+      const P = MO.player, L = MO.level, x = P.pos.x, z = P.pos.z, n0 = L.mg[0].s;
+      if (!st.mgSaid && n0 && n0.alive && n0.mg && n0.state === 'combat') { st.mgSaid = true; M.say(WHO, 'Machine gun! Get off the lane. Use the trench.', 3.5); }
+      // --- more of them come out as you reach each position
+      if (!st.t1 && M.done === 0 && x < -27.5 && z < 36 && z > 21) { st.t1 = true; bring([['r', -30, 12.5, 0.6, 1], ['r', -29.5, 18, 0.6, 1]]); }               // the farm alley: two from the barn
+      if (!st.t2 && M.done === 1 && x > 8 && x < 26 && z > 9.5 && z < 18.5) { st.t2 = true; bring([['s', 38, 20.5], ['r', 36.5, 23]], true); }                  // the orchard trench: two from the tent
+      if (!st.t3 && M.done === 2 && x > -24.5 && x < -14.5 && z > -31.5 && z < -23.4) { st.t3 = true; bring([['r', -3, -42.5], ['s', -2, -44.2]], true); }      // the ruin: two in through the yard gate
+      // --- the rally point: reach the cross, then hold it
+      if (M.exitOpen()) { const ex = L.exit, d = Math.hypot(x - ex.x, z - ex.z);
+        if (!st.holding) { if (d < 5 && P.alive) { st.holding = true; st.holdT = HOLD; M.checkpoint({ x: ex.x - 0.6, z: ex.z + 3.2, yaw: 3.14 }); MO.enemies.wave(3, 1); MO.enemies.shout(x, z, 300, x, z);
+          M.say(WHO, 'Hold the cross. The rest of the stick is coming up the lane.', 4.5); M.objective(); } }
+        else if (st.holdT > 0) {
+          if (d < 24) st.holdT -= dt; else if (!(st.warnT > MO.time)) { st.warnT = MO.time + 6; MO.hud.msg(MO.T('Stay near the cross')); }
+          const s = Math.max(0, Math.ceil(st.holdT)); MO.hud.clock(MO.T('Hold: {t}', { t: '0:' + (s < 10 ? '0' : '') + s }));
+          if (st.holdT <= 0) { MO.hud.clock(''); st.endT = 3.5; M.say(WHO, 'Friendlies on the lane. The guns are quiet. Good work.', 4); } }
+        else { st.endT -= dt; if (st.endT <= 0 && P.alive) M.complete(); } }
+    },
+    ambient: (M, dt) => {
+      const L = MO.level, t = MO.time, F = MO.fx;
+      // --- every gun still standing fires a clip of tracer into the cloud; the shells burst up there
+      for (const g of L.targets) { if (g.planted) continue; g.ft = (g.ft === undefined ? 1.5 + Math.random() * 4 : g.ft) - dt;
+        if (g.ft <= 0) { g.ft = 4 + Math.random() * 5; g.fn = 5; g.fs = 0; MO.audio.play('flak', { x: g.x, y: 3, z: g.z, vol: 0.7 }); }
+        if (g.fn > 0) { g.fs -= dt; if (g.fs <= 0) { g.fs = 0.13; g.fn--;
+          const el = 0.62 + (Math.random() - 0.5) * 0.05, ya = (g.ry || 0) + (Math.random() - 0.5) * 0.05, dx = Math.sin(ya) * Math.cos(el), dy = Math.sin(el), dz = Math.cos(ya) * Math.cos(el), V = 150, life = 1.3 + Math.random() * 0.5, ox = g.x + dx * 2, oy = 2.5, oz = g.z + dz * 2;
+          F.add.add({ x: ox, y: oy, z: oz, vx: dx * V, vy: dy * V, vz: dz * V, life: life, size: 0.75, r: 3.4, g: 2.1, b: 0.8, kind: 1 });
+          if (g.fn % 2 === 0) F.light(g.x, 3.5, g.z, [1, 0.7, 0.4], 14, 30, 0.1);
+          bursts.push({ t: life, x: ox + dx * V * life, y: oy + dy * V * life, z: oz + dz * V * life }); } } }
+      for (let i = bursts.length - 1; i >= 0; i--) { const q = bursts[i]; q.t -= dt; if (q.t > 0) continue; bursts.splice(i, 1);
+        F.add.add({ x: q.x, y: q.y, z: q.z, life: 0.22, size: 8, grow: 45, r: 5, g: 3.6, b: 1.8 }); F.smoke.add({ x: q.x, y: q.y, z: q.z, vx: 2, vy: 0.5, life: 5, size: 7, grow: 1.6, r: 0.03, g: 0.03, b: 0.035, a: 0.45, fade: 1 }); }
+      // --- each nest's gun follows its gunner
+      for (const n of L.mg) if (n.s && n.s.alive && n.s.mg) n.g.rotation.y = n.s.h;
+      // --- searchlights on the cloud, transports crossing
+      L.beams[0].rotation.set(0.55 + 0.3 * Math.sin(t * 0.07 + 1), 0, -(0.5 + 0.3 * Math.sin(t * 0.11)));
+      L.beams[1].rotation.set(0.25 + 0.3 * Math.sin(t * 0.09), 0, 0.55 + 0.3 * Math.sin(t * 0.06 + 2));
+      for (const p of planes) {
+        if (!p.on) { p.t -= dt; if (p.t <= 0) { const a = -0.9 + Math.random() * 0.8, off = (Math.random() - 0.5) * 240; p.dx = Math.sin(a); p.dz = -Math.cos(a); p.x = -p.dx * 430 + p.dz * off; p.z = -p.dz * 430 - p.dx * off; p.y = 150 + Math.random() * 70; p.on = true; p.g.visible = true; p.g.rotation.y = Math.atan2(p.dx, p.dz); } continue; }
+        p.x += p.dx * 78 * dt; p.z += p.dz * 78 * dt; p.g.position.set(p.x, p.y, p.z);
+        if (Math.hypot(p.x, p.z) > 470) { p.on = false; p.g.visible = false; p.t = 9 + Math.random() * 16; } }
     },
     cpLine: 'You go back in from the last gun you destroyed.', startLine: 'You go back in from the drop zone.',
-    doneLine: 'The battery is silent. The second wave is coming in clean.', par: [300, 450]
+    doneLine: 'The battery is silent. The second wave is coming in clean.', par: [600, 840]
   });
 })();

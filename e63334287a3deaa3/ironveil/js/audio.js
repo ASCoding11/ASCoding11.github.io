@@ -1146,12 +1146,12 @@
   function startBed() {
     if (!rainSrc && defs.rain.bufs.length) { rainSrc = loopSrc('rain', rainGain); }
     if (!defs.battle_far.src && defs.battle_far.bufs.length) {
-      const g = ctx.createGain(); g.gain.value = BATTLE_LEVEL; g.connect(rainGain);
+      const g = ctx.createGain(); g.gain.value = BATTLE_LEVEL / (MO.mood ? MO.mood.rainVol : 1); g.connect(rainGain);      // the far battle keeps its level when the rain is turned down
       defs.battle_far.src = loopSrc('battle_far', g);
     }
   }
   function setRain(v) {
-    rainLevel = clamp(+v || 0, 0, 1);
+    rainLevel = clamp(+v || 0, 0, 1) * (MO.mood ? MO.mood.rainVol : 1);      // lighter rain in a drier mood
     if (ctx) rainGain.gain.setTargetAtTime(rainLevel * RAIN_LEVEL, ctx.currentTime, 0.35);
   }
 

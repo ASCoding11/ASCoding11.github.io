@@ -7,8 +7,8 @@
     speed: 0, aimK: 0, sprintK: 0, proneK: 0, slideT: 0, kickP: 0, kickY: 0, shots: 0, hits: 0, noise: 0, god: false };
   const RAD = 0.34, WALK = 3.8, RUN = 6.4, CROUCH = 1.9, AIM = 2.4, PRONE = 0.85, SLIDE = 8.6, tmp = { x: 0, z: 0 };
   let slx = 0, slz = 0;
-  let bob = 0, stepD = 0, land = 0, lastHurt = -99, roll = 0, hurtK = 0, kp = 0, ky = 0;
-  P.reset = (s) => { P.pos.set(s.x, 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.kickP = P.kickY = kp = ky = 0; P.shots = P.hits = 0; lastHurt = -99; hurtK = 0; land = 0; MO.input.crouch = false; MO.input.prone = false; };
+  let bob = 0, stepD = 0, land = 0, lastHurt = -99, roll = 0, hurtK = 0, kp = 0, ky = 0, lag = 0;
+  P.reset = (s) => { P.pos.set(s.x, 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.kickP = P.kickY = kp = ky = 0; P.shots = P.hits = 0; lastHurt = -99; hurtK = 0; land = 0; lag = 0; MO.input.crouch = false; MO.input.prone = false; };
   P.damage = (n, fx, fz) => {
     if (!P.alive || P.god) return; P.hp -= n; lastHurt = MO.time; hurtK = Math.min(1, hurtK + n / 30);
     MO.emit('hurt', n, fx, fz); MO.audio && MO.audio.play('hurt', { vol: 0.9 });
@@ -44,11 +44,14 @@
     MO.phys.move(tmp, P.pos.x + P.vel.x * dt, P.pos.y, P.pos.z + P.vel.z * dt, RAD, h);
     const mvx = tmp.x - P.pos.x, mvz = tmp.z - P.pos.z; P.pos.x = tmp.x; P.pos.z = tmp.z;
     P.speed = Math.hypot(mvx, mvz) / Math.max(dt, 1e-4);
+    const y0 = P.pos.y, g0 = P.grounded;
     P.pos.y += P.vel.y * dt;
     const fl = MO.phys.floor(P.pos.x, P.pos.y, P.pos.z, RAD * 0.6);
     if (P.pos.y <= fl) { if (!P.grounded && P.vel.y < -3) { land = Math.min(1, -P.vel.y / 9); MO.audio && MO.audio.play('land', { vol: 0.4 + land * 0.5 }); P.noise = Math.max(P.noise, 0.6); }
       P.pos.y = fl; P.vel.y = 0; P.grounded = true; }
     else if (P.pos.y > fl + 0.05) P.grounded = false;
+    if (g0 && P.grounded && P.pos.y > y0 + 0.02 && P.pos.y < y0 + 0.5) lag -= P.pos.y - y0;      // walked up a low step: the view catches up over a moment
+    lag = MO.damp(lag, 0, 13, dt);
     // footsteps by distance walked
     if (P.grounded && P.speed > 0.6) { stepD += P.speed * dt; bob += P.speed * dt * (P.sprintK > 0.5 ? 1.55 : 1.9);
       const stride = P.proneK > 0.5 ? 0.9 : P.sprintK > 0.5 ? 2.1 : P.crouchK > 0.5 ? 1.25 : 1.55;
@@ -63,7 +66,7 @@
     roll = MO.damp(roll, -MO.input.mx * 0.018 * MO.sat(P.speed / 2) + (P.slideT > 0 ? 0.07 : 0), 8, dt);
     const dead = P.alive ? 0 : MO.sat((MO.time - lastHurt) * 1.4);
     P.eye = MO.lerp(MO.lerp(1.66, 1.02, P.crouchK), 0.42, P.proneK) - land * 0.09 - dead * MO.lerp(1.1, 0.25, P.proneK) - (P.slideT > 0 ? 0.18 : 0);
-    cam.position.set(P.pos.x + Math.cos(P.yaw) * bx, P.pos.y + Math.max(0.22, P.eye + by), P.pos.z - Math.sin(P.yaw) * bx);
+    cam.position.set(P.pos.x + Math.cos(P.yaw) * bx, P.pos.y + Math.max(0.22, P.eye + by + lag), P.pos.z - Math.sin(P.yaw) * bx);
     cam.rotation.set(P.pitch + kp, P.yaw + ky, roll + dead * 0.9 + Math.sin(bob) * 0.004 * amp, 'YXZ');
     const fov = S.fov + 5 * P.sprintK - (S.fov - 50) * P.aimK * 0.72; if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = fov; cam.updateProjectionMatrix(); }
     const u = MO.R.mFinal.uniforms; u.uHurt.value = MO.damp(u.uHurt.value, hurtK, 10, dt); u.uLow.value = MO.damp(u.uLow.value, P.alive ? MO.sat((45 - P.hp) / 45) : 1, 6, dt); u.uAim.value = P.aimK;

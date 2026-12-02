@@ -1,10 +1,14 @@
 /* Midnight Ops: enemy soldiers. The figure is a rig declared in code: named bones, and rigid pieces of geometry
-   each bound to one bone. There are no animation clips: the controller sets bone rotations directly every frame
+   each bound to one bone (then widened bone by bone into a sturdier build: see "build" in rig()). There are no animation clips: the controller sets bone rotations directly every frame
    from the soldier's state (stride phase, aiming, crouching, flinching, falling).
    Two kinds: riflemen (45 health, a slow, aimed shot) and sergeants with a submachine gun (140 health, short
    bursts, push forward). Sight is a cone with line of sight; a gunshot is heard; a soldier who spots you shouts to
    those nearby. Only three may shoot at once, so a crowd never fires as one. Hits are tested against spheres and
-   capsules, not the mesh. */
+   capsules, not the mesh.
+   A post marked `mg` is a machine-gunner: he stays low on his gun behind the sandbags, covers an arc either side of
+   the way he faces (and sees further along it), and fires long bursts that count for little each. He cannot turn
+   the gun outside the arc: come at him from the side or behind and he only reacts when you are close, by leaving
+   the gun and fighting as a rifleman. */
 (function () {
   'use strict';
   const MO = window.MO, EN = MO.enemies = { list: [], tokens: 0, queue: [], alerted: false, kills: 0 };
@@ -12,8 +16,8 @@
   /* the skeleton in its rest pose (metres, facing +z, the soldier's left is +x): arms hang straight down and the legs
      are straight, so every limb's rest direction is -y, which is what the two-bone solver in pose() assumes */
   const J = { hips: [0, 0.97, 0], spine: [0, 1.08, 0], chest: [0, 1.26, 0], head: [0, 1.53, 0],
-    lUp: [0.165, 1.45, 0], lFo: [0.165, 1.15, 0], lHa: [0.165, 0.89, 0], rUp: [-0.165, 1.45, 0], rFo: [-0.165, 1.15, 0], rHa: [-0.165, 0.89, 0],
-    lTh: [0.095, 0.92, 0], lSh: [0.095, 0.495, 0], lFt: [0.095, 0.085, 0], rTh: [-0.095, 0.92, 0], rSh: [-0.095, 0.495, 0], rFt: [-0.095, 0.085, 0], gun: [-0.25, 1.0, 0.3] };
+    lUp: [0.2, 1.45, 0], lFo: [0.2, 1.15, 0], lHa: [0.2, 0.89, 0], rUp: [-0.2, 1.45, 0], rFo: [-0.2, 1.15, 0], rHa: [-0.2, 0.89, 0],
+    lTh: [0.105, 0.92, 0], lSh: [0.105, 0.495, 0], lFt: [0.105, 0.085, 0], rTh: [-0.105, 0.92, 0], rSh: [-0.105, 0.495, 0], rFt: [-0.105, 0.085, 0], gun: [-0.25, 1.0, 0.3] };
   const NAMES = Object.keys(J), PARENT = { hips: null, spine: 'hips', chest: 'spine', head: 'chest', lUp: 'chest', lFo: 'lUp', lHa: 'lFo', rUp: 'chest', rFo: 'rUp', rHa: 'rFo',
     lTh: 'hips', lSh: 'lTh', lFt: 'lSh', rTh: 'hips', rSh: 'rTh', rFt: 'rSh', gun: 'chest' };
   const BI = {}; NAMES.forEach((n, i) => { BI[n] = i; });
@@ -40,7 +44,7 @@
     if (rigs[kind]) return rigs[kind];
     makeMats();
     const b = new MO.Builder(), U = 'wool_grey', SK = 'mo_skin_night', LD = 'leather_dark', ST = 'steel_dark', on = (n) => { b.bone = BI[n]; };
-    const TR = [0.8, 0.82, 0.8], DK = 0.72, UP = new THREE.Vector3(0, 1, 0);
+    const TR = [0.66, 0.68, 0.71], DK = 0.72, UP = new THREE.Vector3(0, 1, 0);      // trousers a shade darker and greyer than the tunic
     const lat = (mat, pts, n, x, y, z, sx, sz, col, rx) => b.add(MO.lathe(pts, n), mat, MO.xf(x, y, z, rx || 0, 0, 0, sx, 1, sz), col);
     const seg = (mat, a, c, r1, r2, n, col) => {      // a tapered tube from a (radius r1) to c (radius r2)
       const d = new THREE.Vector3(c[0] - a[0], c[1] - a[1], c[2] - a[2]), h = d.length(); d.normalize();
@@ -57,7 +61,7 @@
 
     // --- pelvis, tunic skirt flaring below the belt
     on('hips');
-    sph(U, 0.15, 0, 0.885, 0, 1.08, 0.8, 0.8, TR, 10, 6);
+    sph(U, 0.15, 0, 0.885, 0, 1.08, 0.8, 0.8, TR, 10, 6); sph(U, 0.12, 0, 0.9, -0.05, 1.25, 0.8, 0.7, TR, 8, 5);      // pelvis and seat
     lat(U, [[0.205, 0.78], [0.196, 0.83], [0.182, 0.91], [0.17, 0.98], [0.165, 1.05]], 14, 0, 0, 0, 1, 0.7);
     for (const s of [-1, 1]) box(U, 0.105, 0.04, 0.014, s * 0.085, 0.925, 0.123, { rx: -0.12, col: 0.85 });     // lower pocket flaps
     // --- waist, belt and what hangs on it
@@ -76,6 +80,8 @@
     for (const k of [-1, 0, 1]) b.cyl('paint_grey', 0.06, 0.06, 0.016, 0.07 + k * 0.03, 1.14 + k * 0.11, -0.175, { seg: 10, rz: -0.25, col: 0.7, open: true });
     // --- chest, shoulders, collar, pockets, Y-straps
     lat(U, [[0.188, 1.19], [0.2, 1.3], [0.203, 1.38], [0.19, 1.45], [0.155, 1.5], [0.095, 1.535], [0.06, 1.545]], 14, 0, 0, 0, 1, 0.62);
+    sph(U, 1, 0, 1.452, -0.008, 0.218, 0.066, 0.092, 1, 12, 6);                                                    // the yoke: muscle and padding from the neck out to each shoulder
+    for (const s of [-1, 1]) box(U, 0.1, 0.012, 0.05, s * 0.15, 1.512, 0, { rz: -s * 0.22, col: 0.8 });           // shoulder straps
     b.cyl(U, 0.063, 0.074, 0.065, 0, 1.55, 0.004, { seg: 10, col: 0.7 });
     for (const s of [-1, 1]) { box(U, 0.085, 0.07, 0.012, s * 0.085, 1.355, 0.117, { col: 0.92 }); box(U, 0.092, 0.026, 0.016, s * 0.085, 1.39, 0.12, { col: 0.78 }); }
     for (let i = 0; i < 4; i++) box('paint_grey', 0.014, 0.014, 0.01, 0, 1.18 + i * 0.075, 0.126 - Math.max(0, i - 2) * 0.006, { col: 0.9 });
@@ -91,7 +97,8 @@
     sph(SK, 0.066, 0, 1.613, 0.03, 0.98, 0.86, 1.04, 0.95, 10, 6);
     sph(SK, 0.064, 0, 1.694, 0.072, 1, 0.3, 0.42, 0.9, 10, 5);
     box(SK, 0.022, 0.044, 0.03, 0, 1.652, 0.095, { rx: -0.32, col: 0.95 });
-    for (const s of [-1, 1]) { sph(SK, 0.019, s * 0.034, 1.673, 0.083, 1.25, 0.8, 0.6, 0.16, 6, 4); sph(SK, 0.03, s * 0.094, 1.66, -0.01, 0.4, 1, 0.7, 0.8, 6, 4); }
+    for (const s of [-1, 1]) { sph(SK, 0.015, s * 0.033, 1.672, 0.086, 1.3, 0.6, 0.5, 0.36, 6, 4); sph(SK, 0.03, s * 0.094, 1.66, -0.01, 0.4, 1, 0.7, 0.8, 6, 4); }      // eye sockets in shadow, not black beads; ears
+    box(SK, 0.094, 0.012, 0.018, 0, 1.686, 0.09, { col: 0.7 });                                                    // brow
     box(SK, 0.036, 0.006, 0.01, 0, 1.607, 0.093, { col: 0.35 });
     if (kind === 's') {      // soft field cap with a visor, short hair under it
       b.add(new THREE.SphereGeometry(0.1, 10, 6, PI + 0.35, PI - 0.7, 0, 1.75), LD, MO.xf(0, 1.676, -0.008, 0, 0, 0, 0.95, 1.08, 1.07), 0.9);
@@ -112,7 +119,7 @@
       on(n + 'Fo'); sph(U, 0.048, E[0], E[1], E[2], 1, 1, 1, 0.97, 8, 5); seg(U, E, [W[0], W[1] + 0.03, W[2]], 0.047, 0.04, 8); b.cyl(U, 0.045, 0.043, 0.04, W[0], W[1] + 0.045, W[2], { seg: 8, open: true, col: 0.82 });
       on(n + 'Ha'); const hb = (w, h, d, x, y, z, o) => box(SK, w, h, d, W[0] + x, W[1] + y, W[2] + z, o);
       b.cyl(SK, 0.036, 0.038, 0.035, W[0], W[1] + 0.012, W[2], { seg: 6, open: true });
-      hb(0.032, 0.086, 0.08, 0, -0.045, 0, { ch: 0.012 }); hb(0.06, 0.026, 0.076, -s * 0.022, -0.1, 0, { col: 0.9 }); hb(0.022, 0.054, 0.072, -s * 0.046, -0.078, 0, { col: 0.85 });
+      hb(0.032, 0.086, 0.08, 0, -0.045, 0, { ch: 0.012 }); hb(0.06, 0.03, 0.078, -s * 0.022, -0.1, 0, { ch: 0.011, col: 0.9 }); hb(0.024, 0.056, 0.074, -s * 0.046, -0.078, 0, { ch: 0.01, col: 0.85 });
       hb(0.02, 0.052, 0.022, -s * 0.02, -0.048, 0.043, { rz: s * 0.45 }); }
     // --- legs: trousers, knee ball, tall marching boots, feet
     for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', H = J[n + 'Th'], K = J[n + 'Sh'], A = J[n + 'Ft'], x = H[0];
@@ -141,6 +148,16 @@
       b.cyl(ST, 0.0045, 0.0045, 0.055, g[0] - 0.038, g[1] + 0.035, g[2] + 0.03, { rz: PI / 2 + 0.5, seg: 5 }); sph(ST, 0.011, g[0] - 0.062, g[1] + 0.02, g[2] + 0.03, 1, 1, 1, 1, 6, 4);
       gb(LD, 0.008, 0.02, 0.6, 0.024, -0.035, 0.08, { rx: 0.06, col: 1.3 });           // sling along the left side
     }
+    // --- build. Every part is widened about the line of its own bone: arms and legs about their axis, the trunk about
+    //     the spine (deeper front to back, a little narrower at the ribs so the arms stand off it), the neck thicker.
+    //     Done here, on the finished parts, so sleeves, pockets, straps and kit stay on the surface they were placed on.
+    const AX = { lUp: J.lUp[0], lFo: J.lUp[0], lHa: J.lUp[0], rUp: J.rUp[0], rFo: J.rUp[0], rHa: J.rUp[0], lTh: J.lTh[0], lSh: J.lTh[0], lFt: J.lTh[0], rTh: J.rTh[0], rSh: J.rTh[0], rFt: J.rTh[0] };
+    const KX = { hips: 1.05, spine: 1.0, chest: 0.95, lUp: 1.24, rUp: 1.24, lFo: 1.2, rFo: 1.2, lHa: 1.12, rHa: 1.12, lTh: 1.26, rTh: 1.26, lSh: 1.19, rSh: 1.19, lFt: 1.14, rFt: 1.14 };
+    const KZ = { hips: 1.17, spine: 1.18, chest: 1.2 };
+    for (const mat in b.b) for (const q of b.b[mat]) { const nm = NAMES[q.bone]; if (nm === 'gun') continue; const ax = AX[nm] || 0;
+      for (let i = 0; i < q.P.length; i += 3) { let fx = KX[nm] || 1, fz = KZ[nm] || fx; if (nm === 'head') { if (q.P[i + 1] > 1.615) continue; fx = fz = 1.17; }
+        q.P[i] = ax + (q.P[i] - ax) * fx; q.P[i + 2] *= fz;
+        const nx = q.N[i] / fx, nz = q.N[i + 2] / fz, l = Math.hypot(nx, q.N[i + 1], nz) || 1; q.N[i] = nx / l; q.N[i + 1] /= l; q.N[i + 2] = nz / l; } }
     const geos = {};
     for (const mat in b.b) { const L = b.b[mat]; let n = 0; L.forEach((q) => { n += q.P.length / 3; });
       const geo = b.merged(mat, false), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4); let o = 0;
@@ -186,12 +203,17 @@
   class Soldier {
     constructor(kind, x, z, o) {
       o = o || {}; this.kind = kind; this.x = x; this.z = z; this.h = o.face || 0; this.hp = kind === 's' ? 140 : 45; this.alive = true;
+      this.mg = !!o.mg; this.hold = this.mg; this.arc = o.arc || 1.15; if (this.mg) this.hp = 60;
       this.state = o.state || (o.path ? 'patrol' : 'idle'); this.post = { x: x, z: z, face: o.face || 0 }; this.route = o.path || null; this.ri = 0; this.wait = o.lag || 0;
       this.aware = 0; this.seen = { x: 0, z: 0, t: -99 }; this.path = null; this.pi = 0; this.repath = 0; this.speed = 0; this.ph = Math.random() * 6; this.aim = 0; this.crouch = 0; this.wantCrouch = false;
-      this.fireT = 1 + Math.random() * 1.5; this.burst = 0; this.tok = false; this.think = Math.random() * 0.2; this.strafeT = 2 + Math.random() * 3; this.flinch = 0; this.deadT = 0; this.fallDir = 1; this.los = false; this.first = true; this.shoutT = 0; this.searchT = 0; this.pitch = 0;
-      const body = makeBody(kind); this.group = body.group; this.b = body.b; this.group.position.set(x, 0, z); this.group.rotation.y = this.h; MO.R.scene.add(this.group);
+      this.fireT = 1 + Math.random() * 1.5; this.burst = 0; this.tok = false; this.think = Math.random() * 0.2; this.strafeT = 2 + Math.random() * 3; this.flinch = 0; this.deadT = 0; this.fallDir = 1; this.los = false; this.first = true; this.shoutT = 0; this.searchT = 0; this.pitch = 0; this.noPathT = 0;
+      this.y = MO.phys.floor(x, 0, z, 0.2);        // feet height: the ground, or a low raised floor such as a bridge deck
+      const body = makeBody(kind); this.group = body.group; this.b = body.b; this.group.position.set(x, this.y, z); this.group.rotation.y = this.h; MO.R.scene.add(this.group);
+      if (this.mg) this.b.gun.scale.setScalar(0.001);        // his hands are on the nest's gun, not a rifle of his own
     }
-    goTo(x, z) { this.path = MO.phys.path(this.x, this.z, x, z); this.pi = 0; this.repath = 0.8 + Math.random() * 0.5; }
+    goTo(x, z) {
+      if (MO.time < this.noPathT) return;        // nowhere to go a moment ago: don't search again every frame
+      this.path = MO.phys.path(this.x, this.z, x, z); this.pi = 0; this.repath = 0.8 + Math.random() * 0.5; if (!this.path) this.noPathT = MO.time + 1 + Math.random(); }
     alert(x, z, hard) { if (!this.alive) return; this.seen.x = x; this.seen.z = z; this.seen.t = MO.time; if (hard || this.state === 'combat') { if (this.state !== 'combat') { this.state = 'combat'; this.first = true; this.fireT = 0.7 + Math.random() * 0.9; this.path = null; } } else if (this.state !== 'combat') { this.state = 'alert'; this.goTo(x, z); this.searchT = 9; } }
     hit(dmg, head, dx, dz, silent) {
       if (!this.alive) return false; this.hp -= dmg; this.flinch = 1; const P = MO.player;
@@ -207,8 +229,9 @@
       this.think -= dt;
       if (this.think <= 0) { this.think = 0.14 + Math.random() * 0.06;
         const fx = Math.sin(this.h), fz = Math.cos(this.h), dot = d > 0.01 ? (dx * fx + dz * fz) / d : 1;
-        const range = (this.state === 'combat' ? 70 : 34) * (P.proneK > 0.5 ? 0.38 : P.crouchK > 0.5 ? 0.62 : 1) * (1 + 0.5 * P.noise);
-        this.los = P.alive && d < range && (dot > (this.state === 'combat' ? -0.3 : 0.25) || d < 2.5) && MO.phys.los(this.x, 1.55 - this.crouch * 0.5, this.z, px, P.pos.y + P.eye - 0.15, pz);
+        const range = (this.state === 'combat' ? 70 : this.mg ? 50 : 34) * (P.proneK > 0.5 ? 0.38 : P.crouchK > 0.5 ? 0.62 : 1) * (1 + 0.5 * P.noise);
+        const inArc = !this.hold || d < 2.5 || Math.abs(MO.angDiff(this.post.face, Math.atan2(dx, dz))) < this.arc;
+        this.los = P.alive && inArc && d < range && (dot > (this.state === 'combat' ? -0.3 : 0.25) || d < 2.5) && MO.phys.los(this.x, this.y + 1.55 - this.crouch * 0.5, this.z, px, P.pos.y + P.eye - 0.15, pz);
         if (this.los && MO.mission.state === 'intro' && this.state !== 'combat') this.los = false;     // nobody notices you during the opening title
         if (this.los) { this.seen.x = px; this.seen.z = pz; this.seen.t = MO.time;
           if (this.state !== 'combat') { this.aware += (0.14 + 0.06) * (2.6 / Math.max(0.35, d / 9)) * (P.proneK > 0.5 ? 0.3 : P.crouchK > 0.5 ? 0.55 : 1) * (1 + P.noise); if (this.aware >= 1) { this.alert(px, pz, true); EN.shout(this.x, this.z, 30, px, pz); MO.emit('spotted', this); } } }
@@ -217,7 +240,15 @@
       }
       // --- decide where to go
       let tx = this.x, tz = this.z, run = false, face = this.h, wantAim = false; this.wantCrouch = false;
-      if (this.state === 'patrol') { if (this.wait > 0) this.wait -= dt; else { const w = this.route[this.ri]; if (Math.hypot(w[0] - this.x, w[1] - this.z) < 0.8) { this.ri = (this.ri + 1) % this.route.length; this.wait = 1.5 + Math.random() * 2; this.path = null; } else if (!this.path) this.goTo(w[0], w[1]); } }
+      if (this.hold) {
+        this.path = null; this.wantCrouch = true; face = this.post.face;
+        if (this.state === 'combat') {
+          if (this.los) { wantAim = true; face = Math.atan2(dx, dz); }
+          else if (d < 6.5 || this.flinch > 0.5) { this.hold = this.mg = false; this.b.gun.scale.setScalar(1); }       // you are on top of him, or hitting him, from outside his arc: he leaves the gun
+          else if (MO.time - this.seen.t > 20) { this.state = 'idle'; this.aware = 0; } }
+        else if (this.state === 'alert') { this.searchT -= dt; if (this.searchT <= 0) { this.state = 'idle'; this.aware = 0; } }
+      }
+      else if (this.state === 'patrol') { if (this.wait > 0) this.wait -= dt; else { const w = this.route[this.ri]; if (Math.hypot(w[0] - this.x, w[1] - this.z) < 0.8) { this.ri = (this.ri + 1) % this.route.length; this.wait = 1.5 + Math.random() * 2; this.path = null; } else if (!this.path) this.goTo(w[0], w[1]); } }
       else if (this.state === 'alert') { this.searchT -= dt; if (this.searchT <= 0) { this.state = this.route ? 'patrol' : 'idle'; this.path = null; if (!this.route) this.goTo(this.post.x, this.post.z); this.aware = 0; } else if (!this.path && Math.hypot(this.seen.x - this.x, this.seen.z - this.z) > 2) this.goTo(this.seen.x, this.seen.z); }
       else if (this.state === 'combat') { run = true;
         const near = this.kind === 's' ? 7 : 13, far = this.kind === 's' ? 15 : 30;
@@ -238,14 +269,15 @@
       this.speed = MO.damp(this.speed, sp, 8, dt);
       if (this.speed > 0.05) { const wd = Math.hypot(tx - this.x, tz - this.z) || 1; let nx = this.x + (tx - this.x) / wd * this.speed * dt, nz = this.z + (tz - this.z) / wd * this.speed * dt;
         for (const o of EN.list) { if (o === this || !o.alive) continue; const ox = nx - o.x, oz = nz - o.z, od = Math.hypot(ox, oz); if (od < 0.7 && od > 1e-3) { nx += ox / od * (0.7 - od) * 0.5; nz += oz / od * (0.7 - od) * 0.5; } }
-        MO.phys.move(tmp, nx, 0, nz, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += this.speed * dt * (run ? 2.3 : 3.0); }
+        MO.phys.move(tmp, nx, 0, nz, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += this.speed * dt * (run ? 2.3 : 3.0);
+        this.y = MO.damp(this.y, MO.phys.floor(this.x, 0, this.z, 0.2), 14, dt); }
       this.h += MO.angDiff(this.h, face) * Math.min(1, dt * (wantAim ? 9 : 5));
       this.aim = MO.damp(this.aim, wantAim ? 1 : 0, 7, dt); this.crouch = MO.damp(this.crouch, this.wantCrouch ? 1 : 0, 7, dt);
-      this.pitch = MO.damp(this.pitch, wantAim ? Math.atan2((P.pos.y + P.eye - 0.3) - (1.4 - this.crouch * 0.45), Math.max(1, d)) : 0, 8, dt);
+      this.pitch = MO.damp(this.pitch, wantAim ? Math.atan2((P.pos.y + P.eye - 0.3) - (this.y + 1.4 - this.crouch * 0.45), Math.max(1, d)) : 0, 8, dt);
       // --- shoot
       if (this.state === 'combat' && this.los && this.aim > 0.8 && P.alive) { this.fireT -= dt;
-        if (this.fireT <= 0) { if (!this.tok && EN.tokens < 3) { this.tok = true; EN.tokens++; this.burst = this.kind === 's' ? 4 : 1; }
-          if (this.tok) { this.shoot(d); this.burst--; if (this.burst > 0) this.fireT = 0.115; else { this.tok = false; EN.tokens--; this.fireT = this.kind === 's' ? 1.1 + Math.random() * 1.2 : 1.9 + Math.random() * 1.3; } }
+        if (this.fireT <= 0) { if (!this.tok && (EN.tokens < 3 || this.mg)) { this.tok = true; EN.tokens++; this.burst = this.mg ? 9 + ((Math.random() * 6) | 0) : this.kind === 's' ? 4 : 1; }
+          if (this.tok) { this.shoot(d); this.burst--; if (this.burst > 0) this.fireT = this.mg ? 0.085 : 0.115; else { this.tok = false; EN.tokens--; this.fireT = this.mg ? 1.2 + Math.random() * 1.3 : this.kind === 's' ? 1.1 + Math.random() * 1.2 : 1.9 + Math.random() * 1.3; } }
           else this.fireT = 0.25; } }
       else if (this.tok) { this.tok = false; EN.tokens--; }
       this.flinch = Math.max(0, this.flinch - dt * 4);
@@ -255,20 +287,20 @@
       HV.set(0, 0, 0).applyMatrix4(this.b.chest.matrixWorld); this.cx = HV.x; this.cz = HV.z; this.ctop = Math.max(0.9, this.hy - 0.2);
     }
     shoot(d) {
-      const P = MO.player, A = MO.audio, my = 1.42 - this.crouch * 0.45, mx = this.x + Math.sin(this.h) * 0.7, mz = this.z + Math.cos(this.h) * 0.7;
-      let p = MO.clamp(0.78 - d * 0.013, 0.14, 0.72) * (P.speed > 4.5 ? 0.55 : 1) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.8 : 1) * (this.first ? 0.35 : 1) * (this.kind === 's' ? 0.55 : 1) * (MO.diffK || 1); this.first = false;
+      const P = MO.player, A = MO.audio, my = this.y + 1.42 - this.crouch * 0.45, mx = this.x + Math.sin(this.h) * 0.7, mz = this.z + Math.cos(this.h) * 0.7;
+      let p = MO.clamp(0.78 - d * 0.013, 0.14, 0.72) * (P.speed > 4.5 ? 0.55 : 1) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.8 : 1) * (this.first ? 0.35 : 1) * (this.mg ? 0.4 : this.kind === 's' ? 0.55 : 1) * (MO.diffK || 1); this.first = false;
       const ty = P.pos.y + P.eye - 0.35; let hx = P.pos.x, hy = ty, hz = P.pos.z; const good = Math.random() < p;
       if (!good) { const a = Math.random() * 6.28, r = 0.6 + Math.random() * 1.6; hx += Math.cos(a) * r; hy += (Math.random() - 0.4) * 1.3; hz += Math.sin(a) * r; }
       let dx = hx - mx, dy = hy - my, dz = hz - mz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
-      if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, false); P.damage(this.kind === 's' ? 7 : 17, this.x, this.z); }
+      if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, false); P.damage(this.mg ? 8 : this.kind === 's' ? 7 : 17, this.x, this.z); }
       else { const far = MO.phys.ray(mx, my, mz, dx, dy, dz, 120, hit, true) ? hit.t : 120; MO.fx.tracer(mx, my, mz, mx + dx * far, my + dy * far, mz + dz * far, false);
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); }
         if (far > l - 1) A && A.play('whiz', { x: hx, y: hy, z: hz, vol: 0.8 }); }
-      A && A.play(this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1 });
+      A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
       MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35;
     }
     pose(dt, sp, d) {
-      const b = this.b, g = this.group; g.position.set(this.x, 0, this.z);
+      const b = this.b, g = this.group; g.position.set(this.x, this.y, this.z);
       if (!this.alive) { this.fall(dt); return; }
       this._d0 = null; g.rotation.set(0, this.h, 0); dt = MO.clamp(dt || 0.016, 1e-4, 0.1);
       const K = GS[this.kind], L = MO.lerp, sat = MO.sat, TAU = PI * 2;
@@ -363,14 +395,17 @@
   /* a shout: soldiers within r of x,z learn where the player was */
   EN.shout = (x, z, r, px, pz) => { for (const s of EN.list) if (s.alive && s.state !== 'combat' && Math.hypot(s.x - x, s.z - z) < r) { s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = 1 + Math.random(); s.path = null; } EN.alerted = true; };
   MO.on('shot', (x, z) => { for (const s of EN.list) if (s.alive && s.state !== 'combat') { const d = Math.hypot(s.x - x, s.z - z); if (d < 55) s.alert(x + (Math.random() - 0.5) * 6, z + (Math.random() - 0.5) * 6, d < 22); } });
-  /* reinforcements: come in from the gates that are far from the player and out of sight */
-  EN.wave = (rifles, smgs) => { for (let i = 0; i < rifles; i++) EN.queue.push('r'); for (let i = 0; i < smgs; i++) EN.queue.push('s'); };
+  /* reinforcements: come in from the gates that are far from the player and out of sight. A wave may name its own
+     gates (a counter-attack from one side); otherwise the level's gates are used. */
+  EN.wave = (rifles, smgs, gates) => { for (let i = 0; i < rifles; i++) EN.queue.push({ k: 'r', g: gates }); for (let i = 0; i < smgs; i++) EN.queue.push({ k: 's', g: gates }); };
   let spawnT = 0;
   function feed(dt) {
     spawnT -= dt; if (!EN.queue.length || spawnT > 0 || (EN.inCombat || 0) >= 8 || EN.alive() >= 16) return; spawnT = 0.9;
-    const P = MO.player, gs = MO.level.gates.filter((g) => Math.hypot(g.x - P.pos.x, g.z - P.pos.z) > 38).sort((a, c) => Math.hypot(a.x - P.pos.x, a.z - P.pos.z) - Math.hypot(c.x - P.pos.x, c.z - P.pos.z));
+    const P = MO.player, q = EN.queue[0], all = q.g || MO.level.gates, far = (g) => Math.hypot(g.x - P.pos.x, g.z - P.pos.z);
+    let gs = all.filter((g) => far(g) > 38).sort((a, c) => far(a) - far(c));
+    if (!gs.length && q.g) gs = all.slice().sort((a, c) => far(c) - far(a)).slice(0, 1);      // a wave with its own gates always arrives: by the farthest one
     const g = gs[Math.min(gs.length - 1, (Math.random() * 2) | 0)]; if (!g) return;
-    const s = EN.spawn(EN.queue.shift(), g.x + (Math.random() - 0.5) * 3, g.z + (Math.random() - 0.5) * 3, { state: 'combat' }); s.seen.x = P.pos.x; s.seen.z = P.pos.z; s.seen.t = MO.time;
+    EN.queue.shift(); const s = EN.spawn(q.k, g.x + (Math.random() - 0.5) * 3, g.z + (Math.random() - 0.5) * 3, { state: 'combat' }); s.seen.x = P.pos.x; s.seen.z = P.pos.z; s.seen.t = MO.time;
   }
   function segRay(ox, oy, oz, dx, dy, dz, x, y0, y1, z, r, max) {       // ray against an upright capsule; returns distance or -1
     const wx = ox - x, wz = oz - z, a = dx * dx + dz * dz; let t;

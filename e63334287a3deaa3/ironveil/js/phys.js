@@ -6,7 +6,7 @@
   const MO = window.MO, P = MO.phys = {};
   const CELL = 4, HALF = 104, GN = Math.ceil(HALF * 2 / CELL);
   let boxes = [], grid = [];
-  P.reset = () => { boxes = P.boxes = []; grid = new Array(GN * GN); P.nav = null; };
+  P.reset = () => { boxes = P.boxes = []; grid = new Array(GN * GN); P.nav = null; P.via = null; };
   const ci = (v) => MO.clamp(Math.floor((v + HALF) / CELL), 0, GN - 1);
   P.add = (list) => { for (const b of list) { b.id = boxes.length; boxes.push(b);
     for (let j = ci(b.minZ); j <= ci(b.maxZ); j++) for (let i = ci(b.minX); i <= ci(b.maxX); i++) (grid[j * GN + i] = grid[j * GN + i] || []).push(b); } };
@@ -94,8 +94,16 @@
     for (let r = 1; r < 8; r++) for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { if (Math.max(Math.abs(di), Math.abs(dj)) !== r) continue; const a = i + di, b = j + dj; if (a >= 0 && b >= 0 && a < NN && b < NN && !P.nav[b * NN + a]) return b * NN + a; } return -1; }
   function gridClear(x0, z0, x1, z1) { const d = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(d / 0.5); for (let k = 1; k < n; k++) { const t = k / n; if (P.nav[nc(z0 + (z1 - z0) * t) * NN + nc(x0 + (x1 - x0) * t)]) return false; } return true; }
   const gs = new Float32Array(NN * NN), came = new Int32Array(NN * NN), state = new Uint8Array(NN * NN);
-  /* path from a to b as [{x, z}, ...] (without the start), or null */
+  /* path from a to b as [{x, z}, ...] (without the start), or null. The search gives up after 9000 cells; when a
+     map has a long way round (a river with one bridge) the level names the crossing in P.via ([[x, z], ...]) and a
+     failed search is tried again in two halves through the nearest of those points. */
   P.path = (ax, az, bx, bz) => {
+    const p = search(ax, az, bx, bz); if (p || !P.via) return p;
+    const vs = P.via.slice().sort((u, v) => (Math.hypot(u[0] - ax, u[1] - az) + Math.hypot(u[0] - bx, u[1] - bz)) - (Math.hypot(v[0] - ax, v[1] - az) + Math.hypot(v[0] - bx, v[1] - bz)));
+    for (const v of vs) { const p1 = search(ax, az, v[0], v[1]); if (!p1) continue; const p2 = search(v[0], v[1], bx, bz); if (p2) return p1.concat(p2); }
+    return null;
+  };
+  function search(ax, az, bx, bz) {
     const nav = P.nav; if (!nav) return null;
     const s = nearestFree(nc(ax), nc(az)), g = nearestFree(nc(bx), nc(bz)); if (s < 0 || g < 0) return null;
     state.fill(0); const heap = [], gi = g % NN, gj = (g / NN) | 0;
@@ -115,6 +123,6 @@
     const out = []; let cx = ax, cz = az, k = 0;       // string pulling: jump to the farthest point with a clear straight line
     while (k < raw.length) { let far = k; for (let m = Math.min(raw.length - 1, k + 14); m > k; m--) if (gridClear(cx, cz, raw[m].x, raw[m].z)) { far = m; break; } out.push(raw[far]); cx = raw[far].x; cz = raw[far].z; k = far + 1; }
     return out;
-  };
+  }
   P.reset();
 })();

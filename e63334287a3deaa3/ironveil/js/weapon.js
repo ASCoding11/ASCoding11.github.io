@@ -59,7 +59,8 @@
     // the gun's camera has a narrower field of view than the world's: bring the muzzle point to where it appears
     const ex = eh ? ox + v1.x * eh.t : ox + v1.x * d, ey = eh ? oy + v1.y * eh.t : oy + v1.y * d, ez = eh ? oz + v1.z * eh.t : oz + v1.z * d;
     MO.fx.tracer(v2.x, v2.y, v2.z, ex, ey, ez, true);
-    if (eh) { P.hits++; const dmg = eh.head ? 999 : DMG * (eh.t > 60 ? 0.75 : 1);     // a headshot always kills MO.fx.impact(ex, ey, ez, -v1.x, 0.2, -v1.z, 'flesh'); A && A.play('hit_flesh', { x: ex, y: ey, z: ez, vol: 0.8 });
+    if (eh) { P.hits++; const dmg = eh.head ? 999 : DMG * (eh.t > 60 ? 0.75 : 1);     // a headshot always kills
+      MO.fx.impact(ex, ey, ez, -v1.x, 0.2, -v1.z, 'flesh'); A && A.play('hit_flesh', { x: ex, y: ey, z: ez, vol: 0.8 });
       const killed = eh.e.hit(dmg, eh.head, v1.x, v1.z); MO.emit('hit', eh.head, killed); }
     else if (wh) { tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; if (tag === 'stone' && !hit.box) tag = 'stone';
       MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag);
