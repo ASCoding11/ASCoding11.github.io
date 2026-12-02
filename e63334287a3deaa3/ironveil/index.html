@@ -107,6 +107,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .h-ammo .pips{display:flex;justify-content:flex-end;gap:2px;margin-top:5px}.h-ammo .pips i{width:3px;height:9px;background:var(--ink)}.h-ammo .pips i.off{background:var(--faint)}.h-ammo .pips i.none{display:none}.h-ammo .pips.big i{width:6px;height:12px}
 .h-ammo small{display:block;font-family:var(--f-type);font-size:10px;letter-spacing:.2em;color:var(--dim);margin-top:5px}
 .h-mark{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--f-type);font-size:10px;letter-spacing:.1em;color:var(--brass);will-change:transform}
+.h-tag{position:absolute;left:0;top:0;width:90px;margin-left:-45px;text-align:center;font-family:var(--f-type);font-size:10px;letter-spacing:.16em;color:#a9d6ff;text-transform:uppercase;will-change:transform}
 .h-mark.ping{color:#9fd3ff}.h-mark.ping i{border-color:#9fd3ff;border-radius:50%;transform:none}
 #h-nade{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;transition:opacity .1s}#h-nade.on{opacity:1}
 #h-nade i{position:absolute;left:-10px;top:-132px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:16px solid var(--danger);transform-origin:10px 132px;filter:drop-shadow(0 0 3px rgba(0,0,0,.8));animation:nadep .5s ease-in-out infinite alternate}
@@ -119,7 +120,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #h-map p span{display:inline-flex;align-items:center;gap:6px}#h-map p i{display:inline-block;width:11px;height:11px;flex:none}
 .mk-t{background:linear-gradient(45deg,transparent 40%,#b3261e 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,#b3261e 40% 60%,transparent 60%)}
 .mk-e{border:2px solid #1f4f8a;border-radius:50%}.mk-y{background:#b98a2c;clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)}.mk-p{background:#2e78c7;border-radius:50%}.mk-c{opacity:.7}
-.h-ammo #h-nd{color:var(--ink)}
+.h-ammo #h-nd{color:var(--ink)}.h-ammo #h-wo{opacity:.6;margin-top:2px}body.touch #h-wo{display:none}
 .h-mark i{width:11px;height:11px;border:1.5px solid var(--brass);transform:rotate(45deg);margin:3px}.h-mark.exit i{background:var(--brass)}.h-mark.opt{color:var(--dim)}.h-mark.opt i{border-style:dashed;border-color:var(--dim)}.h-mark b{font-family:var(--f-stencil);font-size:13px}
 #radio{position:absolute;left:50%;bottom:calc(var(--gb) + 74px);transform:translateX(-50%);width:min(640px,76vw);text-align:center;opacity:0;transition:opacity .3s;text-shadow:var(--shadow);pointer-events:none}
 #radio.on{opacity:1}#radio.under{opacity:0}#radio b{font-family:var(--f-ui);font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--brass);text-transform:uppercase;margin-right:8px}
@@ -178,7 +179,7 @@ body.touch .t-keys{display:none}
 .stats dt{color:var(--dim);letter-spacing:.1em;text-transform:uppercase;font-size:12px}.stats dd{margin:0;text-align:right}
 .grade{font-family:var(--f-stencil);font-weight:800;font-size:44px;color:var(--brass);letter-spacing:.08em;line-height:1;text-transform:uppercase}
 .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;letter-spacing:.08em;text-transform:uppercase}
-.row input[type=range]{width:150px;accent-color:var(--brass)}.row select{background:var(--night);color:var(--ink);border:1px solid var(--line);font:inherit;padding:4px 6px}
+.row input[type=range]{width:150px;accent-color:var(--brass)}.row select{background:var(--night);color:var(--ink);border:1px solid var(--line);font:inherit;padding:4px 6px;max-width:64%;min-width:0;text-overflow:ellipsis}
 .row input[type=checkbox]{width:20px;height:20px;accent-color:var(--brass)}
 .ctl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-family:var(--f-type);font-size:13px;color:var(--dim);margin:10px 0}
 .ctl b{white-space:nowrap;color:var(--ink);font-weight:400}
@@ -226,7 +227,7 @@ body.touch .t-keys{display:none}
     <div class="h-prompt" id="h-prompt"><span><kbd>E</kbd><em id="h-pt" style="font-style:normal"></em></span><u><s id="h-pb"></s></u></div>
     <div class="h-msg" id="h-msg"></div>
     <div class="h-hp" id="h-hp"><small id="h-hpl"></small><u><s id="h-hpb"></s></u></div>
-    <div class="h-ammo"><b id="h-am">30</b><em id="h-ar">/ 150</em><div class="pips" id="h-pips"></div><small id="h-wn"></small><small id="h-nd"></small></div>
+    <div class="h-ammo"><b id="h-am">30</b><em id="h-ar">/ 150</em><div class="pips" id="h-pips"></div><small id="h-wn"></small><small id="h-wo"></small><small id="h-nd"></small></div>
     <div id="marks"></div>
     <div class="h-mark ping" id="h-ping" style="display:none"><b>V</b><i></i><span></span></div>
     <div id="h-nade"><i></i><b></b></div>
@@ -293,6 +294,7 @@ body.touch .t-keys{display:none}
   <div class="screen card-wrap" id="settings"><div class="card">
     <h2>Settings</h2>
     <label class="row"><span>Graphics</span><select id="s-q"><option value="auto">Auto</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+    <label class="row"><span>Difficulty</span><select id="s-diff"><option value="recruit">Recruit: they miss more, hits hurt less</option><option value="regular">Regular</option><option value="veteran">Veteran: they shoot straighter, hits hurt more</option></select></label>
     <label class="row"><span>Look speed</span><input type="range" id="s-sens" min="0.3" max="2.5" step="0.05"></label>
     <label class="row"><span>Field of view</span><input type="range" id="s-fov" min="60" max="95" step="1"></label>
     <label class="row"><span>Volume</span><input type="range" id="s-vol" min="0" max="1" step="0.05"></label>
@@ -321,7 +323,7 @@ body.touch .t-keys{display:none}
 <script>
 if (window.IV_LOCKED) { document.getElementById('app').remove(); document.getElementById('locked').style.display = 'flex'; }
 else {
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/level.js', 'js/fx.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/gunmodel.js', 'js/weapon.js', 'js/enemy.js', 'js/hud.js', 'js/mission.js', 'js/main.js'];
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/level.js', 'js/fx.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/gunmodel.js', 'js/weapon.js', 'js/enemy.js', 'js/squad.js', 'js/hud.js', 'js/mission.js', 'js/main.js'];
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
 }
 </script>

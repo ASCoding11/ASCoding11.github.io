@@ -33,7 +33,7 @@
   }
   function pause(on) { if (on) { if (M.state !== 'play' && M.state !== 'intro') return; M.prev = M.state; M.state = 'pause'; MO.input.active = false; MO.input.unlock(); MO.audio.pause(true); $('p-obj').textContent = MO.T(MO.missions.current.title) + ': ' + MO.T(MO.missions.current.objective(M).title); show('pause'); }
     else { M.state = M.prev || 'play'; show(''); MO.input.active = true; MO.input.lock(); MO.audio.pause(false); last = performance.now(); } }
-  function toTitle() { M.state = 'title'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); MO.R.hideWeapon = true; MO.enemies.clear(); MO.audio.pause(false); MO.audio.setMusic(false); MO.audio.setRain(0.5); MO.audio.setIntensity(0); show('title'); }
+  function toTitle() { M.state = 'title'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); MO.R.hideWeapon = true; MO.enemies.clear(); MO.squad.clear(); MO.audio.pause(false); MO.audio.setMusic(false); MO.audio.setRain(0.5); MO.audio.setIntensity(0); show('title'); }
   MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; MO.input.unlock(); show(s); });
 
   function titleText(def) {
@@ -90,6 +90,7 @@
     $('s-vol').addEventListener('input', (e) => { S.vol = +e.target.value; if (MO.audio.ready) MO.audio.setVolume(S.vol); });
     $('s-inv').addEventListener('change', (e) => { S.invertY = e.target.checked; });
     $('s-keys').value = S.keys; $('s-auto').checked = S.autoReload !== false; keyLists();
+    $('s-diff').value = S.diff || 'regular'; $('s-diff').addEventListener('change', (e) => { S.diff = e.target.value; MO.applyDiff(); MO.store(); });
     $('s-keys').addEventListener('change', (e) => { S.keys = e.target.value; MO.store(); keyLists(); MO.input.reset(); });
     $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); $('s-blood').addEventListener('change', (e) => { S.blood = e.target.checked; });
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
@@ -108,7 +109,7 @@
       I.poll(dt); if (st === 'intro') { I.fire = false; }
       if (I.pauseP && (st === 'play' || st === 'intro')) { I.endFrame(); pause(true); return; }
       if (st === 'done') { I.mx = I.my = 0; I.fire = false; }
-      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt); MO.enemies.update(dt); M.update(dt); if (st === 'play' || st === 'intro') MO.hud.update(dt);
+      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt); MO.enemies.update(dt); MO.squad.update(dt); M.update(dt); if (st === 'play' || st === 'intro') MO.hud.update(dt);
       I.endFrame();
     } else {      // title: a slow drift past three views of the hamlet
       const TV = MO.missions.current.views; tvt += dt; if (tvt > 14) { tvt = 0; tvi = (tvi + 1) % TV.length; } const v = TV[tvi % TV.length], k = tvt / 14;
@@ -124,7 +125,17 @@
     if (manual !== true) R.render(MO.time, dt);
     window.__frames = frames;
   }
-  /* hooks for automated tests */
-  window.__mo = { MO: MO, step: (n) => { for (let i = 0; i < n; i++) frame(performance.now(), true); }, deploy: deploy, pause: pause, tp: (x, z, yaw) => { MO.player.pos.set(x, 0, z); if (yaw !== undefined) MO.player.yaw = yaw; }, state: () => M.state };
+  /* hooks for automated tests. reach(): can whoever walks by the path grid (the squad, the enemy) get from the start to
+     each target, from there to its checkpoint and the way out, and from every gate to each target? It returns what
+     cannot be reached, so an empty list is a pass. Run it after changing a map: a gap the player squeezes through
+     can still be closed to everyone else, and a checkpoint can end up inside something added later. */
+  window.__mo = { MO: MO, step: (n) => { for (let i = 0; i < n; i++) frame(performance.now(), true); }, deploy: deploy, pause: pause, tp: (x, z, yaw) => { MO.player.pos.set(x, 0, z); if (yaw !== undefined) MO.player.yaw = yaw; }, state: () => M.state,
+    reach: () => { const L = MO.level, Ph = MO.phys, s = L.spawn, bad = [], ok = (ax, az, x, z) => { const p = Ph.path(ax, az, x, z), e = p && p[p.length - 1]; return !!e && Math.hypot(e.x - x, e.z - z) < 1.5; };
+      L.targets.forEach((t) => { const r = (t.reach || 2.6) - 0.3; let q = null;        // somewhere to stand at the target, with a clear view of it, that you can walk to from the start
+        for (let k = 0; k < 16 && !q; k++) { const a = k / 16 * 6.283, x = t.x + Math.cos(a) * r, z = t.z + Math.sin(a) * r; if (Ph.walkable(x, z) && M.clear(t, x, (t.y0 || 0) + 1.66, z) && ok(s.x, s.z, x, z)) q = [x, z]; }
+        if (!q) { bad.push('target ' + t.id); return; }
+        if (t.cp && (!Ph.walkable(t.cp.x, t.cp.z) || Ph.blocked(t.cp.x, 0, t.cp.z, 0.34, 1.78) || !ok(q[0], q[1], t.cp.x, t.cp.z))) bad.push('checkpoint ' + t.id);
+        if (!ok(q[0], q[1], L.exit.x, L.exit.z)) bad.push('exit from ' + t.id); L.gates.forEach((g, j) => { if (!ok(g.x, g.z, q[0], q[1])) bad.push('gate ' + j + ' to ' + t.id); }); });
+      return bad; } };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot); else boot();
 })();

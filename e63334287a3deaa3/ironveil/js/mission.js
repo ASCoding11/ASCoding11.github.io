@@ -1,16 +1,22 @@
 /* Midnight Ops: the mission runner. The mission file (MO.missions.current) gives the map, the targets and the script
    hooks; this runs the parts every mission shares: planting charges (stand at a target, look at it, hold E for
-   2.4 s; the fuse burns 6 s), the blast, checkpoints after each blast, the way out, music intensity, the heartbeat,
+   2.4 s, with nothing solid between you and it; the fuse burns 6 s), the blast, checkpoints after each blast, the way out, music intensity, the heartbeat,
    death, failing, and the graded debrief. A target marked `instant` has no fuse or blast: it is done the moment the
    hold completes (cutting wires). A mission's script can also make a checkpoint itself (M.checkpoint) and end the
-   mission itself (M.complete). */
+   mission itself (M.complete). Each new checkpoint is announced on the HUD a moment after it is made. */
 (function () {
   'use strict';
   const MO = window.MO, M = MO.mission = { state: 'boot', time: 0, retries: 0, done: 0, opt: 0 }, T = MO.T;
   const HOLD = 2.4, FUSE = 6;
-  let prog = 0, active = null, fuses = [], cp = null, exitOn = false, tickT = 0, introT = 0, heartT = 0, st = {}, failLine = '';
-  const fwd = new THREE.Vector3();
+  let prog = 0, active = null, fuses = [], cp = null, exitOn = false, tickT = 0, introT = 0, heartT = 0, st = {}, failLine = '', cpT = 0;
+  const fwd = new THREE.Vector3(), RH = {};
   const D = () => MO.missions.current;
+  /* nothing solid between an eye at x, ey, z and the target, so a charge cannot be set through a wall from outside
+     (you must also be standing level with it: not in the river under a charge on the bridge). What the target itself
+     is made of, or is fixed to, does not count. */
+  const clear = M.clear = (t, x, ey, z) => { const ty = (t.y0 || 0) + (t.k.h ? t.k.h / 2 : 0.9), dx = t.x - x, dy = ty - ey, dz = t.z - z, l = Math.hypot(dx, dy, dz);
+    if (l < 0.7 || !MO.phys.ray(x, ey, z, dx / l, dy / l, dz / l, l - 0.6, RH, true)) return true;
+    const b = RH.box; return !!b && (b === t.box || (t.x > b.minX - 0.05 && t.x < b.maxX + 0.05 && t.z > b.minZ - 0.05 && t.z < b.maxZ + 0.05 && ty > b.minY && ty < b.maxY)); };
 
   M.say = (who, text, dur) => MO.hud.say(T(who), T(text), dur);
   M.openExit = () => { exitOn = true; setObjective(); };
@@ -29,7 +35,7 @@
   M.objective = setObjective;
   /* (re)start: from the top, or from the last checkpoint */
   M.begin = (fromCp) => {
-    const L = MO.level, P = MO.player, def = D(); MO.enemies.clear(); fuses.length = 0; prog = 0; active = null; exitOn = false; M.done = 0; M.opt = 0; failLine = '';
+    const L = MO.level, P = MO.player, def = D(); MO.enemies.clear(); MO.squad.clear(); fuses.length = 0; prog = 0; active = null; exitOn = false; M.done = 0; M.opt = 0; failLine = ''; cpT = 0;
     if (!fromCp) cp = null;
     for (const t of L.targets) { const was = !!(cp && cp.ids.indexOf(t.id) >= 0); t.planted = was;
       if (was) { if (t.optional) M.opt++; else M.done++; if (!t.destroyed) { t.k.blow(true); t.destroyed = true; } } else if (t.destroyed) { t.k.mend(); t.destroyed = false; } }
@@ -47,7 +53,7 @@
     if (def.intro) def.intro(M); };
 
   /* a checkpoint: what is done so far, where to come back in, and the mission's own state */
-  M.checkpoint = (pos) => { cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; };
+  M.checkpoint = (pos) => { cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; cpT = 1.8; };      // (a moment later the HUD says so)
   /* a target is dealt with: count it, make a checkpoint, tell the mission */
   function finish(t) {
     const def = D(); t.k.blow(false); t.destroyed = true;
@@ -69,9 +75,10 @@
     if (M.state === 'intro') { introT -= dt; if (introT <= 0) { M.state = 'play'; document.getElementById('intro').classList.remove('on'); } }
     if (M.state !== 'play' && M.state !== 'intro') return;
     M.time += dt;
+    if (cpT > 0) { cpT -= dt; if (cpT <= 0 && P.alive) MO.hud.msg(T('Checkpoint')); }
     // --- planting
     let near = null, best = 2.6; P.forward(fwd);
-    for (const t of L.targets) { if (t.planted || (t.locked && t.locked(M))) continue; const dx = t.x - P.pos.x, dz = t.z - P.pos.z, d = Math.hypot(dx, dz); if (d < (t.reach || best) && (d < 1.1 || (dx * fwd.x + dz * fwd.z) / d > 0.45)) { best = d; near = t; } }
+    for (const t of L.targets) { if (t.planted || (t.locked && t.locked(M))) continue; const dx = t.x - P.pos.x, dz = t.z - P.pos.z, d = Math.hypot(dx, dz); if (d < (t.reach || best) && (d < 1.1 || (dx * fwd.x + dz * fwd.z) / d > 0.45) && Math.abs(P.pos.y - (t.y0 || 0)) < 0.3 && clear(t, P.pos.x, P.pos.y + P.eye, P.pos.z)) { best = d; near = t; } }
     if (near !== active) { active = near; prog = 0; }
     if (active && P.alive) {
       if (I.use) { prog += dt / HOLD; tickT -= dt; if (tickT <= 0) { tickT = 0.16; A.play('plant_tick', { vol: 0.6 }); } } else prog = Math.max(0, prog - dt * 1.6);
