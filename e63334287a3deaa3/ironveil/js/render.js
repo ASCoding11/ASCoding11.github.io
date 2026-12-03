@@ -34,7 +34,7 @@
     r.autoClear = false; r.setClearColor(0x000000, 1);
     R.scene = new THREE.Scene();
     R.camera = new THREE.PerspectiveCamera(MO.settings.fov, 16 / 9, 0.08, 900);
-    R.wcam = new THREE.PerspectiveCamera(52, 16 / 9, 0.01, 6); R.wcam.layers.set(1);       // the gun's own camera
+    R.wcam = new THREE.PerspectiveCamera(43, 16 / 9, 0.01, 6); R.wcam.layers.set(1);       // the gun's own camera (a narrow view, so the gun and hands fill the lower right as in modern shooters; 52 degrees until December 2026)
     R.scene.add(R.camera); R.camera.add(R.wcam);
     const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); q.frustumCulled = false;
     R.fs = { scene: new THREE.Scene(), cam: new THREE.Camera(), quad: q }; R.fs.scene.add(q);
