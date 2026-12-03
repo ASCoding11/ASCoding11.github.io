@@ -427,7 +427,7 @@ let COS=null;
 // answer evolves the player's own car one era (c.qe, 0 to 6: a 1950s racer up to today's car, drawn by quiz.js), and
 // each era has a higher top speed and more acceleration (c.qv and c.qa, see physics). A bot drives the car while a
 // question is on screen, and because of that nothing from a quiz race counts for the leaderboards, ranked ratings or
-// sponsor challenges. Quiz races are people only (no bots, like a party race), the other cars are ghosts that can be
+// sponsor challenges. Quiz mode has no boost (no ERS): the car's era is the only extra speed. Quiz races are people only (no bots, like a party race), the other cars are ghosts that can be
 // driven through (no car-to-car contact), and every quiz race is on the Quizstream Speedway, a track only quiz mode
 // has. Without ?quiz=1 nothing is loaded and the game is unchanged.
 const QUIZ_ON=/[?&]quiz=/.test(location.search);let QUIZ=null;
@@ -781,7 +781,7 @@ function sideWall(c){const T=track,i=Math.max(0,c.idx);return c.lat>0?T.WP[i]:T.
 function physics(c,inp,dt,live){
   const s=c.surf=surfaceOf(c);
   const was=c.boost;
-  c.boost=!!(live&&inp.boost&&c.ers>.01&&c.v>1);
+  c.boost=!QUIZ_ON&&!!(live&&inp.boost&&c.ers>.01&&c.v>1);   // Quizstream: no boost
   c.boostT=c.boost?(was?(c.boostT||0)+dt:0):0;
   if(c.boost&&!was&&c.ctrl==='me')boostStart();
   if(c.boost)c.ers=Math.max(0,c.ers-ERS_USE*dt);
@@ -2545,7 +2545,7 @@ function beginRaceView(){
   if(window.BackRoomReplay)BackRoomReplay.start(cv);   // replay clips: record the race (../replay.js)
   lastLit=-1;goDone=raceT()>1;towerT=0;cam.watch=-1;cam.ready=false;cam.cut=0;cam.cutT=8;
   $('lights').hidden=true;$('banner').classList.remove('show');
-  if(race.me){const p=race.me.gridPos;hint(touchUI?'Slide your thumb on the steering pad · it accelerates for you · BRAKE to slow':T('{u} throttle · {d} brake · {l} {r} steer · {b} boost · {e} DRS · {c} camera',{u:KB.label('up','/'),d:KB.label('down','/'),l:KB.short('left'),r:KB.short('right'),b:T(KB.short('boost')),e:T(KB.short('drs')),c:T(KB.short('cam'))}),6000);toast('Starting P'+p+' for '+TEAMS[race.me.team].n)}
+  if(race.me){const p=race.me.gridPos;hint(touchUI?'Slide your thumb on the steering pad · it accelerates for you · BRAKE to slow':T('{u} throttle · {d} brake · {l} {r} steer · {b} boost · {e} DRS · {c} camera',{u:KB.label('up','/'),d:KB.label('down','/'),l:KB.short('left'),r:KB.short('right'),b:T(KB.short('boost')),e:T(KB.short('drs')),c:T(KB.short('cam'))}).replace(QUIZ_ON?/ · \S+ boost/:/$^/,''),6000);toast('Starting P'+p+' for '+TEAMS[race.me.team].n)}
 }
 // ---------- practice ----------
 function practiceLobby(){
@@ -2852,6 +2852,10 @@ addEventListener('DOMContentLoaded',()=>{cosSync();if(CAPTAINS)CAPTAINS.onChange
 // Quizstream: the quiz layer (questions, boost levels, the class board's numbers) lives in ../quizstream/quiz.js.
 if(QUIZ_ON){
   $('quick').hidden=true;   // no public lobbies in quiz mode
+  // no boost: hide the ERS meter, the BOOST tag, the touch BOOST button and the boost key in the key lists
+  // (style.display, not hidden: the page's CSS gives some of these a display of their own)
+  for(const el of [$('ers').querySelector('small'),$('ersBar'),$('boostTag'),$('tbo')])el.style.display='none';
+  document.querySelectorAll('dt[data-kb="boost"]').forEach(dt=>{dt.style.display='none';if(dt.nextElementSibling)dt.nextElementSibling.style.display='none'});
   prefs.track=QUIZ_TRACK;   // not saved: Slipstream itself keeps the track you last picked
   $('trackSel').hidden=true;$('lbTrackSel').parentNode.hidden=true;$('diffSeg').parentNode.hidden=true;   // one track, no bots
   loadScript('../quizstream/quiz.js').then(()=>{

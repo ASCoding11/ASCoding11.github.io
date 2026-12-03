@@ -10,7 +10,7 @@
  *
  * The rules: a question appears every few seconds of racing. While it is up a bot drives the car, a little slower than
  * usual, so there is time to read. A right answer evolves the car one era (ERAS below: a 1950s racer up to today's car)
- * and refills the ERS; a wrong answer or running out of time takes it back one era and shows the right answer. The era
+ * (quiz mode has no boost, so the era is the only extra speed); a wrong answer or running out of time takes it back one era and shows the right answer. The era
  * is the car's `qe`; `qv` and `qa` are that era's share of today's top speed and acceleration, which Slipstream's
  * physics multiplies in. Everyone starts each race in the 1950s car. Questions answered wrong come back sooner.
  *
@@ -170,8 +170,7 @@ window.SlipstreamQuiz = function (G) {
     if (right) {
       var was = lvl;
       race.ok++; tot.ok++; setLevel(lvl + 1);
-      asking.refill = true;   // the ERS is topped up as the wheel is handed back (close)
-      msg.textContent = was >= MAX ? 'Correct! You already have today’s car, the fastest. ERS refilled.' :
+      msg.textContent = was >= MAX ? 'Correct! You already have today’s car, the fastest.' :
         'Correct! Your car evolves: ' + (lvl >= MAX ? 'today’s car, the fastest.' : 'the ' + ERAS[lvl].y + ' ' + ERAS[lvl].n + '.');
       if (lvl > was) G.banner('<b>' + (lvl >= MAX ? 'TODAY’S CAR' : ERAS[lvl].y) + '</b> · your car evolved', 2200);
       msg.className = 'ok';
@@ -188,7 +187,7 @@ window.SlipstreamQuiz = function (G) {
     }
     send();
   }
-  function close() { if (asking && asking.refill && cur && cur.me) cur.me.ers = 1; asking = null; api.auto = false; open(false); }
+  function close() { asking = null; api.auto = false; open(false); }
 
   api.key = function (e) {
     if (!asking || asking.done || card.hidden || e.repeat) return false;
