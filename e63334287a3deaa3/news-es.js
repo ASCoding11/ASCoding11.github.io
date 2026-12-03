@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Quizstream: rooms only": "Quizstream: solo en salas",
+    "Quizstream": "Quizstream",
+    "Quizstream races are always in a class room now: pick a room (A to D) and race your classmates. There is no solo race any more.": "Las carreras de Quizstream ahora siempre son en una sala de la clase: elige una sala (de la A a la D) y corre contra tus compañeros. Ya no hay carrera en solitario.",
+    "Quizstream: cars from the future": "Quizstream: coches del futuro",
+    "Quizstream": "Quizstream",
+    "After today's F1 car, right answers keep evolving your car into the future: a 2040s electric streamliner, a 2070s hover racer and, last of all, a rocket-powered flying car.": "Después del coche de F1 actual, las respuestas correctas siguen haciendo evolucionar tu coche hacia el futuro: un aerodinámico eléctrico de los años 2040, un bólido flotante de los 2070 y, por último, un coche volador a reacción.",
+    "Each future car is faster again, with a higher top speed and more acceleration than the one before.": "Cada coche del futuro es aún más rápido, con más velocidad máxima y más aceleración que el anterior.",
+    "Quizstream: no more boost": "Quizstream: se acabó el turbo",
+    "Quizstream": "Quizstream",
+    "Quiz races no longer have a boost button or ERS meter: the only way to go faster is to answer questions and evolve your car.": "Las carreras de preguntas ya no tienen botón de turbo ni medidor de ERS: la única forma de ir más rápido es responder preguntas y hacer evolucionar tu coche.",
     "Quizstream: evolve your car": "Quizstream: haz evolucionar tu coche",
     "Quizstream": "Quizstream",
     "Right answers now evolve your car instead of your boost: you start in a 1950s racer and work up through the 1960s, 70s, 80s, 90s and 2000s to today's car.": "Las respuestas correctas ahora hacen evolucionar tu coche en vez de tu turbo: empiezas con un coche de los años 50 y pasas por los 60, 70, 80, 90 y 2000 hasta el coche de hoy.",

@@ -94,6 +94,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-03', version: '2.25', title: 'Quizstream: rooms only', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'Quizstream races are always in a class room now: pick a room (A to D) and race your classmates. There is no solo race any more.']},
+    {date: '2026-12-03', version: '2.24', title: 'Quizstream: cars from the future', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'After today\'s F1 car, right answers keep evolving your car into the future: a 2040s electric streamliner, a 2070s hover racer and, last of all, a rocket-powered flying car.',
+      'Each future car is faster again, with a higher top speed and more acceleration than the one before.']},
+    {date: '2026-12-03', version: '2.23', title: 'Quizstream: no more boost', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'Quiz races no longer have a boost button or ERS meter: the only way to go faster is to answer questions and evolve your car.']},
     {date: '2026-12-03', version: '2.22', title: 'Quizstream: evolve your car', kind: 'feature',
      tags: ['Quizstream'], items: [
       'Right answers now evolve your car instead of your boost: you start in a 1950s racer and work up through the 1960s, 70s, 80s, 90s and 2000s to today\'s car.',
