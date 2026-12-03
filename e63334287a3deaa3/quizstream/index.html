@@ -513,13 +513,14 @@ function progress(o){
   const waitMs=2000-(Date.now()-lastPush);
   if(waitMs<=0)go();else pushT=setTimeout(go,waitMs);
 }
+const GAME_V=4;   // keep in step with QUIZ_V in ../slipstream/index.html
 function startRace(together){
   const n=readName($('name2'));
   if(!n){$('name2').focus();return say('setMsg','Type your name first, so the class board knows who you are.',true)}
   const b=ls.get(scoreKey(),null)||{};base={ok:b.ok|0,no:b.no|0,rc:b.rc|0,lv:b.lv|0,bp:b.bp|0};
   const room=together?'qz'+(code||strHash(pack(set)).toString(36))+$('roomSel').value:'';
   window.QuizstreamHost={set,name:n,room,progress,exit:endRace};
-  $('game').src='../slipstream/?quiz=1'+(room?'#ss-'+room:'');
+  $('game').src='../slipstream/?quiz=1&v='+GAME_V+(room?'#ss-'+room:'');   // v: bumped with each change, so browsers never race on an old cached copy
   $('play').hidden=false;document.documentElement.style.overflow='hidden';
   $('game').focus();
 }

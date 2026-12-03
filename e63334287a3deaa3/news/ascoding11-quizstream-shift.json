@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Quizstream: Shift no longer boosts",
+  "tags": ["Quizstream"],
+  "items": [
+    "Holding Shift or Space in a Quizstream race does nothing now, and the race always opens in its newest version."
+  ],
+  "es": {
+    "Quizstream: Shift no longer boosts": "Quizstream: Shift ya no da turbo",
+    "Quizstream": "Quizstream",
+    "Holding Shift or Space in a Quizstream race does nothing now, and the race always opens in its newest version.": "Mantener Shift o Espacio en una carrera de Quizstream ya no hace nada, y la carrera siempre se abre en su versión más nueva."
+  }
+}
