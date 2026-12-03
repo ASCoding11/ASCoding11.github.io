@@ -342,6 +342,7 @@
       [0.5, { root: [['lift', -0.35], ['x', 360 * D]], spine_01: [['x', 20 * D]], thigh_l: [['x', -60 * D]], thigh_r: [['x', -50 * D]], calf_l: [['x', 90 * D]], calf_r: [['x', 70 * D]] }],
       [0.62, { root: [['x', 360 * D]] }]], spinRoot: true },
     jump: { dur: 0.5, keys: [[0, {}], [0.12, { thigh_l: [['x', -40 * D]], calf_l: [['x', 60 * D]], thigh_r: [['x', 10 * D]], calf_r: [['x', 30 * D]], upperarm_l: [['x', -30 * D]], upperarm_r: [['x', 20 * D]] }], [0.5, { thigh_l: [['x', -30 * D]], calf_l: [['x', 50 * D]], thigh_r: [['x', -10 * D]], calf_r: [['x', 40 * D]] }]], hold: true },
+    jumpUp: { dur: 0.5, keys: [[0, {}], [0.14, { thigh_l: [['x', -32 * D]], calf_l: [['x', 58 * D]], thigh_r: [['x', -26 * D]], calf_r: [['x', 52 * D]], upperarm_l: [['x', -22 * D]], upperarm_r: [['x', -12 * D]] }], [0.5, { thigh_l: [['x', -18 * D]], calf_l: [['x', 34 * D]], thigh_r: [['x', -14 * D]], calf_r: [['x', 30 * D]] }]], hold: true },
     land: { dur: 0.32, keys: [[0, { root: [['lift', -0.22]], spine_01: [['x', 12 * D]], thigh_l: [['x', -35 * D]], thigh_r: [['x', -35 * D]], calf_l: [['x', 60 * D]], calf_r: [['x', 60 * D]] }], [0.32, {}]] },
     hardLand: { dur: 0.7, keys: [[0, { root: [['lift', -0.5]], spine_01: [['x', 30 * D]], spine_02: [['x', 15 * D]], thigh_l: [['x', -80 * D]], thigh_r: [['x', -80 * D]], calf_l: [['x', 120 * D]], calf_r: [['x', 120 * D]] }], [0.35, { root: [['lift', -0.4]], spine_01: [['x', 22 * D]], thigh_l: [['x', -60 * D]], thigh_r: [['x', -60 * D]], calf_l: [['x', 95 * D]], calf_r: [['x', 95 * D]] }], [0.7, {}]] },
     climb: { dur: 0.95, keys: [
@@ -520,7 +521,7 @@
     this.moves.push(m);
     return m;
   };
-  AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || m.name === name) m.fadeOut = 0.15; }); };
+  AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) m.fadeOut = 0.15; }); };
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name) return this.moves[i]; return null; };
 
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
@@ -590,6 +591,7 @@
     this._sprintW = M.approach(this._sprintW, st.sprint, 3.5, dt);
     var s = st.speed, TU = RP.TUNING;
     var wIdle = 1 - M.smooth(s / 0.55), wWalk, wJog, wSprint = 0;
+    this._wIdle = wIdle;
     if (s <= TU.walk) { wWalk = 1 - wIdle; wJog = 0; }
     else if (s <= TU.jog) { var t = (s - TU.walk) / (TU.jog - TU.walk); wWalk = 1 - t; wJog = t; }
     else { var t2 = M.clamp((s - TU.jog) / (TU.sprint - TU.jog), 0, 1); wWalk = 0; wJog = 1 - t2; wSprint = t2; }
@@ -686,7 +688,27 @@
   }
   AP._gait = function (dt, F, ax) {
     var b = this.bones, st = this.st, sp = st.speed || 0, i;
-    if (!b.thigh_l || !b.upperarm_l || !b.spine_03 || this.lodLevel > 0 || this.airborne || this.rag || sp < 0.3) return;
+    if (!b.thigh_l || !b.upperarm_l || !b.spine_03 || this.lodLevel > 0 || this.rag) return;
+    // standing: every standing clip shares one wide fighting stance (ankles 44 cm apart, one foot half a metre
+    // behind the other, knees out), which looked bow-legged from in front: the feet come in under the hips
+    var stand = (this._wIdle || 0) * (1 - F) * (1 - (this._turnW || 0)) * (1 - this._stealthW);
+    if (stand > 0.01) {
+      var R = this.root; b.pelvis.getWorldPosition(_gA); R.worldToLocal(_gA);
+      for (i = 0; i < 2; i++) {
+        var fs = b['foot_' + _gS[i]], ft = _gF[i];
+        fs.getWorldPosition(ft); fs.getWorldQuaternion(_gQ[i]); R.worldToLocal(ft);
+        ft.x += (_gA.x + (ft.x - _gA.x) * 0.6 - ft.x) * stand; ft.z += (_gA.z + (ft.z - _gA.z) * 0.62 - ft.z) * stand;
+        R.localToWorld(ft);
+      }
+      b.pelvis.position.y += 0.012 * stand / Math.max(1e-3, b.pelvis.parent.getWorldScale(_gB).y); b.pelvis.updateMatrixWorld(true);
+      for (i = 0; i < 2; i++) {
+        var sn = _gS[i], fo = b['foot_' + sn];
+        b['calf_' + sn].getWorldPosition(_gB).addScaledVector(ax.z, 0.3);
+        ikPole(b['thigh_' + sn], b['calf_' + sn], fo, _gF[i], _gB, 1);
+        fo.parent.getWorldQuaternion(_rq); fo.quaternion.copy(_rq.invert().multiply(_gQ[i])); fo.updateMatrixWorld(true);
+      }
+    }
+    if (this.airborne || sp < 0.3) return;
     var calm = (1 - F) * (1 - this._stealthW) * (this.moves.length ? 0 : 1) * M.clamp(sp / 0.8, 0, 1);
     if (calm < 0.01) return;
     var run = M.clamp((sp - 2) / 1.9, 0, 1), fwd = 1 - this._strafeW;
@@ -727,7 +749,7 @@
     // GTA-style run leans a little into the stride. Measure the lean after the clips and pull it to a target by
     // speed (walk 3, jog about 11, sprint 18 degrees), and take out sideways roll, over spine_01 and spine_02.
     if (b.Head && b.spine_02 && !this.rag) {
-      var pw = (1 - F) * M.clamp(st.speed / 1.2, 0, 1);
+      var pw = (1 - F) * M.clamp(st.speed / 1.2, 0, 1) * (1 - this._stealthW);
       if (pw > 0.01) {
         b.pelvis.getWorldPosition(_pv); b.Head.getWorldPosition(_hv); _hv.sub(_pv);
         var len = _hv.length(); _hv.divideScalar(len);
@@ -741,7 +763,7 @@
     // lean into turns (roll) and with acceleration (pitch), more when sprinting
     var leanT = M.clamp(-(st.turnRate || 0) * st.speed * 0.035, -0.32, 0.32) * (1 - this._strafeW * 0.7);
     this._lean = M.damp(this._lean, leanT, 6, dt);
-    var pitchT = M.clamp((st.accel || 0) * 0.025 + this._sprintW * 0.12, -0.18, 0.25);
+    var pitchT = M.clamp((st.accel || 0) * 0.025 + this._sprintW * 0.12, -0.18, 0.25) + this._stealthW * 0.17 * (1 - M.clamp(st.speed / 1.2, 0, 1));
     this._pitchLean = M.damp(this._pitchLean, pitchT, 5, dt);
     if (b.spine_01 && (Math.abs(this._lean) > 0.002 || Math.abs(this._pitchLean) > 0.002)) {
       rotWorld(b.spine_01, _q.setFromAxisAngle(ax.z, this._lean * 0.6));
