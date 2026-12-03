@@ -313,7 +313,7 @@
     for (var j = 0; j < nz; j++) for (var i = 0; i < nx; i++) {
       var x = B.x0 + (i + 0.5) * cell, z = B.z0 + (j + 0.5) * cell;
       var th = W.terrainH(x, z), g = th, wall = false;
-      var l = W.near(x, z, 0.4, _nb), ln = W.nearN;
+      var l = W.near(x, z, 0.4 + cell * 0.25, _nb), ln = W.nearN;
       if (!ln) {   // nothing built here: open ground or open sea
         h[j * nx + i] = g; ok[j * nx + i] = g < W.water + 0.05 ? 0 : 1; continue;
       }
@@ -333,7 +333,9 @@
       for (k = 0; k < ln; k++) {
         b = l[k]; if (b.nocol) continue;
         toLocal(b, x, z, _l);
-        if (Math.abs(_l.x) > b.hx + 0.3 || Math.abs(_l.z) > b.hz + 0.3) continue;   // 0.3 m clearance round walls
+        // 0.3 m clearance round walls; across a thin wall, half a cell, so a wall that runs along a cell boundary
+        // (both cell centres 0.5 m from it) still blocks (a balustrade on a whole-metre line used to be invisible)
+        if (Math.abs(_l.x) > b.hx + (b.hx < 0.5 ? cell * 0.5 : 0.3) || Math.abs(_l.z) > b.hz + (b.hz < 0.5 ? cell * 0.5 : 0.3)) continue;
         top = topAt(b, M.clamp(_l.z, -b.hz, b.hz));
         if (top > g + 0.45 && b.y0 < g + 1.7) { wall = true; break; }
       }
