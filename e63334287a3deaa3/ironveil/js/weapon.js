@@ -14,9 +14,9 @@
   const MO = window.MO, W = MO.weapon = { reloading: false, nades: 2, inspT: 0, spread: 0.03 };
   const GUNS = [
     { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20,
-      pose: { p: [0.105, -0.082, -0.37], r: [0.05, 0.07, -0.10] } },
+      pose: { p: [0.1, -0.065, -0.30], r: [0, 0.1, -0.05] } },      // held higher and closer, a little turned in, so the gun and hands fill the lower right (until December 2026: p [0.105, -0.082, -0.37], r [0.05, 0.07, -0.10])
     { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.2, pitch: 0.76, rEmpty: 2.45, rFull: 2.45, pouch: 8, clip: true,
-      pose: { p: [0.108, -0.09, -0.3], r: [0.05, 0.07, -0.10] } }
+      pose: { p: [0.1, -0.064, -0.25], r: [0, 0.1, -0.05] } }      // (until December 2026: p [0.108, -0.09, -0.3], r [0.05, 0.07, -0.10])
   ];
   const RANGE = 300, ST = GUNS.map(() => ({ ammo: 0, reserve: 0, M: null, lBase: null, magBase: null }));
   let cur = 0, G = GUNS[0], S = ST[0], M, root, swT = 0, swTo = 0, wasFire = false, sinceShot = 9;
@@ -52,7 +52,7 @@
     for (let i = 0; i < GUNS.length; i++) { let m; try { m = MO.gunModel ? make[i]() : fallback(); } catch (e) { MO.errors.push('gun ' + e.message); m = fallback(); }
       ST[i].M = m; m.root.visible = false; MO.R.camera.add(m.root); ST[i].lBase = m.lhand.position.clone(); ST[i].magBase = m.mag.position.clone(); }
     // a faint fill that only the gun's camera sees, so the hands and receiver keep their form in the dark
-    const fill = new THREE.PointLight(new THREE.Color(0.55, 0.66, 0.9), 0.95, 3, 1.2); fill.position.set(-0.25, 0.3, 0.15); fill.layers.set(1); MO.R.camera.add(fill);
+    const fill = new THREE.PointLight(new THREE.Color(0.78, 0.8, 0.88), 1.25, 3, 1.2); fill.position.set(-0.25, 0.3, 0.15); fill.layers.set(1); MO.R.camera.add(fill);
     // muzzle flash: crossed quads with a star drawn in the shader, a new seed every shot
     flashMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uSeed: { value: 0 }, uA: { value: 0 } },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
