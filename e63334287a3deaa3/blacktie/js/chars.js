@@ -634,7 +634,7 @@
     this.fulls = this.fulls.filter(function (f) { if (f.w <= 0 && f.target === 0) { f.action.stop(); return false; } return true; });
     var U = 0;
     for (i = 0; i < this.upper.length; i++) { var u = this.upper[i]; u.w = M.approach(u.w, u.target, u.rate, dt); U += u.w; }
-    var Uc = Math.min(1, U);
+    var Uc = Math.min(1, U); this._Uc = Uc;
     // a one-shot upper clip over a held pose: the one-shot wins in proportion to its weight
     var onceW = 0; for (i = 0; i < this.upper.length; i++) if (this.upper[i].once) onceW = Math.max(onceW, this.upper[i].w);
     for (i = 0; i < this.upper.length; i++) { u = this.upper[i]; u.action.setEffectiveWeight(u.once ? u.w * (1 - F) : u.w * (1 - onceW) * (1 - F)); }
@@ -670,20 +670,68 @@
     this._post(dt, F);
   };
 
+  // Running and walking on top of the clips. The motion-capture run plants each foot well out in front of the hips,
+  // which reads as leaning back into a lunge: the hips are carried forward over the feet (the legs re-solved so the
+  // feet stay exactly where the clip put them, so nothing slides). A held weapon pose freezes both arms, so the
+  // free arm pumps against the legs (the gun arm a little), timed from the thighs themselves so it always matches
+  // the step; and the shoulders turn against the hips, the head staying on the road.
+  var _gA = new T.Vector3(), _gB = new T.Vector3(), _gF = [new T.Vector3(), new T.Vector3()], _gQ = [new T.Quaternion(), new T.Quaternion()], _gS = ['l', 'r'];
+  function thighFwd(b, s, ax) {
+    b['thigh_' + s].getWorldPosition(_gA); b['calf_' + s].getWorldPosition(_gB); _gB.sub(_gA);
+    return Math.atan2(_gB.dot(ax.z), -_gB.dot(ax.y));
+  }
+  function swingArm(b, s, ang, flex, ax) {
+    rotWorld(b['upperarm_' + s], _q.setFromAxisAngle(ax.x, -ang));
+    if (flex > 0.01) rotWorld(b['lowerarm_' + s], _q.setFromAxisAngle(ax.x, -flex));
+  }
+  AP._gait = function (dt, F, ax) {
+    var b = this.bones, st = this.st, sp = st.speed || 0, i;
+    if (!b.thigh_l || !b.upperarm_l || !b.spine_03 || this.lodLevel > 0 || this.airborne || this.rag || sp < 0.3) return;
+    var calm = (1 - F) * (1 - this._stealthW) * (this.moves.length ? 0 : 1) * M.clamp(sp / 0.8, 0, 1);
+    if (calm < 0.01) return;
+    var run = M.clamp((sp - 2) / 1.9, 0, 1), fwd = 1 - this._strafeW;
+    // hips over the feet
+    var drive = calm * fwd * run * (0.16 + 0.05 * this._sprintW);
+    if (drive > 0.002) {
+      for (i = 0; i < 2; i++) { b['foot_' + _gS[i]].getWorldPosition(_gF[i]); b['foot_' + _gS[i]].getWorldQuaternion(_gQ[i]); }
+      var pel = b.pelvis; pel.getWorldPosition(_gA).addScaledVector(ax.z, drive); pel.parent.worldToLocal(_gA); pel.position.copy(_gA); pel.updateMatrixWorld(true);
+      for (i = 0; i < 2; i++) {
+        var sd = _gS[i], foot = b['foot_' + sd];
+        b['calf_' + sd].getWorldPosition(_gB).addScaledVector(ax.z, 0.3);
+        ikPole(b['thigh_' + sd], b['calf_' + sd], foot, _gF[i], _gB, 1);
+        foot.parent.getWorldQuaternion(_rq); foot.quaternion.copy(_rq.invert().multiply(_gQ[i])); foot.updateMatrixWorld(true);
+      }
+    }
+    // the legs' scissor: positive when the right knee is ahead
+    var d = (thighFwd(b, 'r', ax) - thighFwd(b, 'l', ax)) * 0.5 * fwd;
+    var up = this._upperName || '', held = this._Uc || 0;
+    if (held > 0.01 && /^holdPistol/.test(up)) {
+      var amp = calm * held * (0.6 - 0.15 * run);
+      swingArm(b, 'l', d * amp, calm * held * (0.25 + 0.75 * run) * (0.9 + d * 0.4), ax);
+      swingArm(b, 'r', -d * amp * 0.4, 0, ax);
+    }
+    var tw = d * calm * (0.12 + 0.12 * run);
+    if (Math.abs(tw) > 1e-3) {
+      rotWorld(b.spine_03, _q.setFromAxisAngle(ax.y, -tw));
+      if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(ax.y, tw * 0.8));
+    }
+  };
+
   // lean, code moves, flinch, aim offset, left-hand IK
   AP._post = function (dt, F) {
     var b = this.bones, st = this.st;
     var rq = this.root.quaternion, ax = {};
     for (var key in AXES) ax[key] = AXES[key].clone().applyQuaternion(rq);
+    this._gait(dt, F, ax);
     // posture: the motion-capture loops lean far forward (jog ~25, sprint 35-80 degrees from hips to head); a
-    // GTA-style run is nearly upright. Measure the lean after the clips and pull it to a target by speed
-    // (walk 3, jog 9, sprint 15 degrees), and take out sideways roll, over spine_01 and spine_02.
+    // GTA-style run leans a little into the stride. Measure the lean after the clips and pull it to a target by
+    // speed (walk 3, jog about 11, sprint 18 degrees), and take out sideways roll, over spine_01 and spine_02.
     if (b.Head && b.spine_02 && !this.rag) {
       var pw = (1 - F) * M.clamp(st.speed / 1.2, 0, 1);
       if (pw > 0.01) {
         b.pelvis.getWorldPosition(_pv); b.Head.getWorldPosition(_hv); _hv.sub(_pv);
         var len = _hv.length(); _hv.divideScalar(len);
-        var fz = _hv.dot(ax.z), tgt = (st.speed < 2 ? 3 : st.speed < 4.5 ? 3 + (st.speed - 2) / 2.5 * 6 : 9 + Math.min(1, (st.speed - 4.5) / 2) * 6) * Math.PI / 180;
+        var fz = _hv.dot(ax.z), tgt = (st.speed < 2 ? 3 : st.speed < 4.5 ? 3 + (st.speed - 2) / 2.5 * 10 : 13 + Math.min(1, (st.speed - 4.5) / 2) * 5) * Math.PI / 180;
         _wv.copy(ax.y).multiplyScalar(Math.cos(tgt)).addScaledVector(ax.z, (fz >= 0 ? 1 : -1) * Math.sin(tgt));
         _pq.setFromUnitVectors(_hv, _wv);
         _q.copy(_qI).slerp(_pq, 0.55 * pw); rotWorld(b.spine_01, _q);
