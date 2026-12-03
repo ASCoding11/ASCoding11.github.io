@@ -1,0 +1,553 @@
+/*
+ * Hemlock: bots and animals.
+ *
+ * A bot is an ordinary character driven by this file instead of a keyboard: each step it fills in the same input
+ * object a player does (HK.newInput), so it obeys every rule a player does (stamina, windups, blocks, hunger).
+ * Bots know the logbook: they never eat a food that is poisonous this match.
+ *
+ * Animals: wolves (packs, bold at night, can't climb), boars (charge anyone who comes close) and deer (run; meat).
+ * Online, the host's browser runs both and everyone else sees them from its updates.
+ */
+(function () {
+  'use strict';
+  const HK = window.HK, T = HK.TUNING, W = HK.World, C = HK.Combat, Rig = HK.Rig, Items = HK.Items, clamp = HK.clamp;
+  const AI = HK.AI = {};
+  const REACH = AI.REACH = { fist: 0.8, knife: 1.0, sword: 1.6, axe: 1.35, spear: 2.15, bow: 1.1, item: 0.8 };
+  const _a = new THREE.Vector3(), _b = new THREE.Vector3();
+  const rankOf = item => item && HK.ITEMS[item].rank ? HK.ITEMS[item].rank : 0;
+  const dist2 = (a, b) => Math.hypot(a.pos.x - b.pos.x, a.pos.z - b.pos.z);
+
+  // ------------------------------------------------------------------ bots
+  AI.initBot = function (c, skill) {
+    c.ai = { skill: skill == null ? 0.25 + Math.random() * 0.65 : skill, state: 'roam', think: Math.random() * 0.3, target: null, gx: 0, gz: 0, hasGoal: false, item: null, pickT: 0,
+      strafe: Math.random() < 0.5 ? 1 : -1, strafeT: 0, atkCd: 0.4 + Math.random(), guardAt: -1, guardUntil: -1, seenSeq: -1, backT: 0, avoidT: 0, avoidDir: 0, stuckT: 0, lastX: 0, lastZ: 0,
+      fleeT: 0, rush: Math.random() < 0.42, drawT: -1, shootCd: 0, clock: 0, probe: 0, run: false, napT: 0, aim: new THREE.Vector3(), side: 1, sideT: 0, toWall: false };
+  };
+  function bestSlot(c) {
+    let best = -1, br = 0;
+    for (let i = 0; i < 4; i++) { const s = c.belt[i]; if (!s) continue; let r = rankOf(s.type); if (s.type === 'bow' && c.arrowsN <= 0) r = 0.5; if (r > br) { br = r; best = i; } }
+    return best;
+  }
+  function meleeSlot(c) {
+    let best = -1, br = 0;
+    for (let i = 0; i < 4; i++) { const s = c.belt[i]; if (!s || s.type === 'bow') continue; const r = rankOf(s.type); if (r > br) { br = r; best = i; } }
+    return best;
+  }
+  function bestRank(c) { let r = 0; for (const s of c.belt) if (s) r = Math.max(r, rankOf(s.type)); return r; }
+  function hasType(c, type) { for (const s of c.slots()) if (s && s.type === type) return true; return false; }
+  function emptySlot(c) { for (let i = 0; i < 4; i++) if (!c.belt[i]) return i; return -1; }
+
+  function see(c, o, night) {
+    const d = dist2(c, o);
+    let maxD = (night ? 19 : 40) * (o.crouch ? 0.55 : 1) * (o.sleeping ? 0.5 : 1);
+    if (d > maxD) return false;
+    if (d > 7) {
+      const ang = Math.abs(HK.angDiff(Math.atan2(o.pos.x - c.pos.x, o.pos.z - c.pos.z), c.yaw));
+      if (ang > 1.25) return false;
+    }
+    return W.clear(c.eye, o.eye, 0);
+  }
+  function wantItem(c, it, hungry) {
+    const d = HK.ITEMS[it.type], M = HK.Match;
+    if (it.state === 1) return 0;
+    if (d.kind === 'weapon') {
+      if (hasType(c, it.type)) return 0;
+      if (it.type === 'bow') return emptySlot(c) >= 0 || bestRank(c) < 3 ? 6 : 0;
+      const gain = d.rank - bestRank(c);
+      return gain > 0 ? 6 + gain * 3 : 0;
+    }
+    if (d.kind === 'ammo') return hasType(c, 'bow') ? (c.arrowsN < 14 ? 6 : 1) : 1.5;
+    if (d.kind === 'pack') return c.hasPack ? 0 : 5;
+    if (d.kind === 'heal') return hasType(c, 'bandage') ? 1.5 : (c.hp < 70 ? 8 : 4);
+    if (d.kind === 'cure') return 0.6;
+    if (d.kind === 'food') {
+      if (d.forage && M.toxic[it.type]) return 0;
+      let have = 0;
+      for (const sl of c.slots()) if (sl && HK.ITEMS[sl.type].kind === 'food') have += sl.n;
+      return hungry ? 10 : have < 3 ? 3.5 : 0.8;
+    }
+    return 0;
+  }
+  function think(c, t) {
+    const ai = c.ai, M = HK.Match, night = HK.Sky.night > 0.5;
+    // hold the best weapon
+    if (c.act.type === 'idle') {
+      const cls = Rig.clsOf(c.item);
+      const b = bestSlot(c);
+      if (b >= 0 && b !== c.sel && !(ai.state === 'fight' && cls !== 'bow')) c.select(b);
+    }
+    // who can I see?
+    let tgt = null, td = 1e9;
+    for (const o of M.chars) {
+      if (o === c || !o.alive || !o.present) continue;
+      const d = dist2(c, o);
+      if (d < td && (o === ai.target ? d < 45 : see(c, o, night))) { td = d; tgt = o; }
+    }
+    for (const a of M.animals) {
+      if (!a.alive || a.kind === 'deer') continue;
+      const d = dist2(c, a);
+      if (a.ai && a.ai.target === c && d < 7 && d < td) { td = d; tgt = a; }
+    }
+    ai.target = tgt;
+    const myR = Math.max(rankOf(c.item), bestRank(c));
+    const zone = M.zone || M.zoneAt(Math.max(0, t));
+    const dz0 = Math.hypot(c.pos.x - zone.x, c.pos.z - zone.z), dz1 = Math.hypot(c.pos.x - zone.nx, c.pos.z - zone.nz);
+    // how close to the wall is too close: less when the ring is small, or the last few would never dare fight in it
+    const edge = Math.min(10, zone.r * 0.3), edgeN = Math.min(8, zone.nr * 0.3);
+    const mustMove = dz0 > zone.r - edge || (dz1 > zone.nr - edgeN && (zone.shrinking || zone.nextIn < 45));
+    const goIn = () => {
+      const a = Math.atan2(c.pos.z - zone.nz, c.pos.x - zone.nx), rr = zone.nr * 0.5;
+      ai.gx = zone.nx + Math.cos(a) * rr; ai.gz = zone.nz + Math.sin(a) * rr; ai.hasGoal = true; ai.state = 'zone'; ai.item = null; ai.toWall = true;
+    };
+    // the fog comes first: caught in it (or about to be), nothing else matters unless someone is right on top of me
+    if ((c.inFog || dz0 > zone.r - Math.min(5, zone.r * 0.2)) && (!tgt || td > 3)) { goIn(); return; }
+    // the arena's own dangers (arena.js): out from under a storm, off the vents, away from the fire, under a tree from
+    // the crows. Only someone right on top of me matters more.
+    const hz = HK.Arena.threat(c, t, zone);
+    ai.hzIn = !!hz;
+    if (hz && (!tgt || td > 3.2)) {
+      if (!hz.hold) { ai.gx = hz.gx; ai.gz = hz.gz; ai.gNear = hz.near; ai.hasGoal = true; ai.state = 'zone'; ai.item = null; return; }
+      if (!tgt || td > 12) { ai.state = 'zone'; ai.hasGoal = false; ai.item = null; return; }
+    }
+    // don't follow anyone out into the fog
+    if (tgt && Math.hypot(tgt.pos.x - zone.x, tgt.pos.z - zone.z) > zone.r - 2 && td > 3) { ai.target = tgt = null; td = 1e9; }
+    // a boar that has noticed me: get out of its way unless well armed (it loses interest once you are gone)
+    for (const a of M.animals) {
+      if (!a.alive || a.kind !== 'boar' || a.ai.target !== c || a.ai.state === 'roam') continue;
+      if (dist2(c, a) < 16 && (myR < 4 || c.hp < 60)) { ai.target = a; ai.state = 'flee'; ai.fleeT = 5; return; }
+    }
+    // empty-handed: a weapon lying nearby matters more than a fistfight (unless someone is right on top of me)
+    if (myR < 2 && (!tgt || td > 3.2)) {
+      const far = t < 30 ? (ai.rush ? 50 : 16) : 34;
+      let bw = null, bsc = 0;
+      for (const it of Items.list.values()) {
+        const d = HK.ITEMS[it.type];
+        if (d.kind !== 'weapon' || it.state === 1 || (it.type === 'bow' && c.arrowsN <= 0 && myR > 0)) continue;
+        const dd = Math.hypot(it.pos.x - c.pos.x, it.pos.z - c.pos.z);
+        if (dd > far || HK.Arena.unsafe(it.pos.x, it.pos.z, t, 3)) continue;
+        const sc = (d.rank + 1) / (1 + dd / 8);
+        if (sc > bsc) { bsc = sc; bw = it; }
+      }
+      if (bw) { ai.item = bw; ai.state = 'loot'; return; }
+      // nothing in reach at the start: get away from the ring before the armed ones turn round
+      if (t < 30 && !ai.fled) {
+        ai.fled = true;
+        const a = Math.atan2(c.pos.z, c.pos.x) + (Math.random() - 0.5) * 1.2, d = 120 + Math.random() * 90;
+        ai.gx = Math.cos(a) * d; ai.gz = Math.sin(a) * d; ai.hasGoal = true; ai.state = 'scatter'; ai.item = null; ai.fleeT = 0;
+        return;
+      }
+      if (ai.state === 'scatter' && t < 45 && (!tgt || td > 6)) return;
+    }
+    if (tgt) {
+      const tr = tgt.isChar ? rankOf(tgt.item) : 3;
+      const scared = (myR < 2 && tgt.isAnimal) || (myR === 0 && tr >= 2) || (c.hp < 34 && tgt.hp > c.hp + 12) || (tgt.isChar && tr - myR >= 3 && tgt.hp >= c.hp) || (c.hp < 48 && tgt.isChar && tgt.hp > 70 && !hasType(c, 'bandage') && td > 5);
+      if (scared && td < 24 && td > 2.6) { ai.state = 'flee'; ai.fleeT = 6; return; }
+      // how far away a fight is worth starting: everything in the scramble at the start and once the wall is tight,
+      // otherwise only what is close (and bare hands only fight back)
+      const late = zone.r < 130;
+      const engage = tgt.isAnimal ? 8 : myR >= 2 ? (t < 40 || late ? 28 : c.hp >= 55 ? 17 : 9) : 4.5;
+      if (td < engage || (c.item === 'bow' && c.arrowsN > 0 && td < 55 && (late || t < 40 || c.hp >= 55))) { ai.state = 'fight'; return; }
+    }
+    if (ai.state === 'flee' && ai.fleeT > 0) return;
+    // quiet moment: patch up, eat, sleep
+    if (c.act.type === 'idle' && (!tgt || td > 30)) {
+      if (c.poison && hasType(c, 'cure')) { c.consume('cure'); return; }
+      if (c.hp < 58 && hasType(c, 'bandage')) { c.consume('heal'); return; }
+      if (c.hunger < 60) { for (const s of c.slots()) if (s && HK.ITEMS[s.type].kind === 'food' && !M.toxic[s.type]) { c.consume('food', s.type); return; } }
+      if (night && c.rest < 38 && !tgt && c.grounded && t > 30 && !mustMove && (zone.nextIn > 70 || dz1 < zone.nr - 12)) { c.sleep(); ai.napT = 14 + Math.random() * 14; return; }
+    }
+    // heading inside the fog wall: keep going until well inside, not just over the line
+    if (mustMove) ai.toWall = true; else if (dz1 < zone.nr * 0.72 || zone.nr > 290) ai.toWall = false;
+    if (ai.toWall) { goIn(); return; }
+    // something worth picking up? (never outside the wall, or where the wall is about to be)
+    const hungry = c.hunger < 48, range = t < 25 ? (ai.rush ? 46 : 15) : (hungry ? 90 : 30);
+    let bi = null, bs = 0.45;
+    for (const it of Items.list.values()) {
+      const dx = it.pos.x - c.pos.x, dz = it.pos.z - c.pos.z, d = Math.hypot(dx, dz);
+      if (d > range) continue;
+      if (Math.hypot(it.pos.x - zone.nx, it.pos.z - zone.nz) > zone.nr - 10 || Math.hypot(it.pos.x - zone.x, it.pos.z - zone.z) > zone.r - 10) continue;
+      const w = wantItem(c, it, hungry);
+      if (w <= 0 || HK.Arena.unsafe(it.pos.x, it.pos.z, t, 3)) continue;
+      const s2 = w / (1 + d / 9);
+      if (s2 > bs) { bs = s2; bi = it; }
+    }
+    ai.item = bi;
+    if (bi) { ai.state = 'loot'; return; }
+    if (ai.state !== 'roam' || !ai.hasGoal || Math.hypot(ai.gx - c.pos.x, ai.gz - c.pos.z) < 4) {
+      ai.state = 'roam';
+      for (let k = 0; k < 8; k++) {
+        let gx, gz;
+        if (Math.random() < 0.5 && W.caches.length) { const cc = W.caches[Math.floor(Math.random() * W.caches.length)]; gx = cc.x; gz = cc.z; if (Math.hypot(gx - c.pos.x, gz - c.pos.z) > 170) continue; }
+        else { const a = Math.random() * 6.283, d = 35 + Math.random() * 80; gx = c.pos.x + Math.cos(a) * d; gz = c.pos.z + Math.sin(a) * d; }
+        if (Math.hypot(gx - zone.nx, gz - zone.nz) > zone.nr * 0.85 || W.h(gx, gz) < 0.4 || Math.hypot(gx, gz) > 285 || HK.Arena.unsafe(gx, gz, t, 10)) continue;
+        ai.gx = gx; ai.gz = gz; ai.hasGoal = true;
+        break;
+      }
+    }
+  }
+  function travel(c, gx, gz, dt, run) {
+    const ai = c.ai, inp = c.inp, dx = gx - c.pos.x, dz = gz - c.pos.z, d = Math.hypot(dx, dz);
+    let yaw = Math.atan2(dx, dz);
+    if (ai.sideT > 0) ai.sideT -= dt;
+    if (ai.avoidT > 0) { ai.avoidT -= dt; yaw += ai.avoidDir; }
+    else if ((ai.probe++) % 5 === 0 && d > 1.5) {
+      const fx = Math.sin(yaw), fz = Math.cos(yaw);
+      const hit = W.ray(c.pos.x, c.pos.y + 0.9, c.pos.z, fx, 0, fz, 2.4, 0.35, 0.4), solid = hit < 2.4 && W.rayKind !== 'ground';
+      const wet = W.h(c.pos.x + fx * 5, c.pos.z + fz * 5) < -0.7, steep = W.h(c.pos.x + fx * 2.2, c.pos.z + fz * 2.2) - c.pos.y > 1.7;
+      // something the arena has let loose lies ahead (and I am not already in it): go round, like round a pond
+      const tn = HK.Match.time(), hot = !ai.hzIn && !solid && !wet && !!HK.Arena.unsafe(c.pos.x + fx * 9, c.pos.z + fz * 9, tn, 3);
+      if (solid || wet || steep || hot) {
+        let side;
+        if (ai.sideT > 0) side = ai.side;                 // keep going round the same way
+        else if (solid && W.rayRef) side = -(Math.sign((W.rayRef.x - c.pos.x) * fz - (W.rayRef.z - c.pos.z) * fx) || 1);
+        else if (hot) side = HK.Arena.unsafe(c.pos.x + Math.sin(yaw + 1.2) * 10, c.pos.z + Math.cos(yaw + 1.2) * 10, tn, 3) ? -1 : 1;
+        else {
+          // water or a steep bank: take whichever side is drier (or flatter) a few metres on
+          const l = W.h(c.pos.x + Math.sin(yaw + 1.1) * 6, c.pos.z + Math.cos(yaw + 1.1) * 6), r = W.h(c.pos.x + Math.sin(yaw - 1.1) * 6, c.pos.z + Math.cos(yaw - 1.1) * 6);
+          side = wet ? (l > r ? 1 : -1) : (l < r ? 1 : -1);
+        }
+        ai.side = side; ai.sideT = 5;
+        ai.avoidDir = side * (solid ? 0.95 : 1.25); ai.avoidT = solid ? 0.45 : 1.1;
+      }
+    }
+    inp.yaw = yaw; inp.pitch = 0; inp.mz = 1;
+    if (run) { if (c.stamina > 55) ai.run = true; else if (c.stamina < 18) ai.run = false; inp.sprint = ai.run; }
+    ai.stuckT += dt;
+    if (ai.stuckT > 1) {
+      if (Math.hypot(c.pos.x - ai.lastX, c.pos.z - ai.lastZ) < 0.45) { inp.jump = true; ai.avoidDir = (Math.random() < 0.5 ? 1 : -1) * 1.5; ai.avoidT = 0.9; }
+      ai.lastX = c.pos.x; ai.lastZ = c.pos.z; ai.stuckT = 0;
+    }
+    return d;
+  }
+  function fight(c, dt) {
+    const ai = c.ai, o = ai.target, inp = c.inp;
+    if (!o || !o.alive) { ai.state = 'roam'; ai.hasGoal = false; return; }
+    const dx = o.pos.x - c.pos.x, dz = o.pos.z - c.pos.z, d = Math.hypot(dx, dz);
+    const ty = o.isAnimal ? o.J.sh.y : o.J.chest.y;
+    inp.yaw = Math.atan2(dx, dz); inp.pitch = Math.atan2(ty - c.J.chest.y, Math.max(0.6, d));
+    c.aimPoint = null;
+    let cls = Rig.clsOf(c.item);
+    // ---- archery ----
+    if (cls === 'bow') {
+      if (c.arrowsN > 0 && d > 6.5) {
+        const v = T.ARROW_V1 * 0.97, tf = d / v, vel = o.vel || _b.set(0, 0, 0);
+        const err = (1 - ai.skill) * 0.035 * d;
+        if (ai.drawT < 0) { ai.ex = (Math.random() - 0.5) * err; ai.ey = (Math.random() - 0.5) * err; }
+        ai.aim.set(o.pos.x + vel.x * tf + ai.ex, ty + 0.5 * T.ARROW_GRAVITY * tf * tf + ai.ey, o.pos.z + vel.z * tf + ai.ex);
+        c.aimPoint = ai.aim;
+        inp.yaw = Math.atan2(ai.aim.x - c.pos.x, ai.aim.z - c.pos.z); inp.pitch = Math.atan2(ai.aim.y - c.J.chest.y - 0.17, d);
+        inp.block = true;       // (aims down the arrow)
+        ai.shootCd -= dt;
+        if (ai.drawT < 0 && ai.shootCd <= 0 && c.act.type === 'idle' && c.stamina > 20) ai.drawT = 0.75 + Math.random() * 0.4;
+        if (ai.drawT >= 0) { ai.drawT -= dt; inp.attackHeld = ai.drawT > 0; if (ai.drawT <= 0) { ai.drawT = -1; ai.shootCd = 0.5 + Math.random() * 1.2; } }
+        if (d > 45) { inp.mz = 1; } else inp.mx = ai.strafe * 0.35;
+        ai.strafeT -= dt; if (ai.strafeT <= 0) { ai.strafe = -ai.strafe; ai.strafeT = 1 + Math.random() * 2; }
+        return;
+      }
+      const ms = meleeSlot(c);
+      if (c.act.type === 'idle' && ms >= 0) { c.select(ms); cls = Rig.clsOf(c.item); }
+    }
+    const reach = REACH[cls] || 0.8, oa = o.act;
+    // ---- defence: see a swing coming, and decide once per swing what to do about it ----
+    if (o.isChar && oa.type === 'attack' && oa.t < oa.w + oa.r && d < (REACH[Rig.clsOf(o.item)] || 1) + 1 && ai.seenSeq !== oa.seq &&
+      Math.abs(HK.angDiff(Math.atan2(-dx, -dz), o.yaw)) < 0.9) {
+      ai.seenSeq = oa.seq;
+      const committed = c.act.type === 'attack' && c.act.t > c.act.w * 0.85;
+      const roll = Math.random(), pBlock = 0.22 + 0.62 * ai.skill;
+      if (!committed && roll < pBlock) {
+        const hitIn = Math.max(0, oa.w + oa.r * 0.5 - oa.t);
+        const parry = Math.random() < 0.12 + 0.5 * ai.skill;
+        const lead = parry ? 0.05 + Math.random() * 0.14 : 0.3 + Math.random() * 0.3, react = 0.09 + (1 - ai.skill) * 0.2;
+        ai.guardAt = ai.clock + Math.max(react, hitIn - lead);
+        ai.guardUntil = ai.clock + hitIn + 0.22 + Math.random() * 0.25;
+      } else if (!committed && roll < pBlock + 0.22) ai.backT = 0.42;
+    }
+    if (o.isAnimal && o.biteK > 0.2 && d < 2.4 && ai.seenSeq !== 'b' + o.biteSeq) {
+      ai.seenSeq = 'b' + o.biteSeq;
+      if (Math.random() < 0.3 + 0.5 * ai.skill) { ai.guardAt = ai.clock + 0.05; ai.guardUntil = ai.clock + 0.55; }
+    }
+    if (ai.clock >= ai.guardAt && ai.clock < ai.guardUntil) inp.block = true;
+    // ---- spacing ----
+    const ideal = reach * 0.82;
+    ai.strafeT -= dt;
+    if (ai.strafeT <= 0) { if (Math.random() < 0.6) ai.strafe = -ai.strafe; ai.strafeT = 0.7 + Math.random() * 1.5; }
+    if (ai.backT > 0) { ai.backT -= dt; inp.mz = -1; inp.mx = ai.strafe * 0.4; }
+    else if (d > ideal + 0.45) { inp.mz = 1; inp.sprint = d > 8 && c.stamina > 35; }
+    else if (d < ideal * 0.5) inp.mz = -0.8;
+    else { inp.mx = ai.strafe * 0.85; inp.mz = d > ideal ? 0.5 : -0.15; }
+    if (c.stamina < 14) { inp.mz = -1; inp.sprint = false; if (d < 3.2) inp.block = true; }
+    // ---- attack ----
+    ai.atkCd -= dt;
+    const open = o.isChar && (oa.type === 'recoil' || oa.type === 'stagger' || oa.type === 'flinch' || (oa.type === 'attack' && oa.t > oa.w + oa.r));
+    if (!inp.block && d < reach + 0.3 && c.stamina > 18 && (ai.atkCd <= 0 || (open && ai.atkCd < 0.5))) {
+      if (c.act.type === 'idle' || c.act.type === 'attack') {
+        const guarded = o.isChar && oa.type === 'guard';
+        if ((guarded && Math.random() < 0.4) || (open && Math.random() < 0.3)) inp.heavy = true; else inp.attack = true;
+        ai.atkCd = (0.25 + Math.random() * 0.95) * (1.55 - ai.skill * 0.75);
+      }
+    }
+  }
+  AI.botStep = function (c, dt, t) {
+    const ai = c.ai, inp = c.inp, M = HK.Match;
+    ai.clock += dt;
+    inp.jump = inp.attack = inp.heavy = inp.use = inp.drop = inp.throwIt = inp.sleep = inp.eat = false;
+    inp.block = false; inp.sprint = false; inp.crouch = false; inp.mx = 0; inp.mz = 0; inp.attackHeld = false;
+    if (c.frozen) return;
+    if (c.sleeping) {
+      ai.napT -= dt;
+      let near = false;
+      for (const o of M.chars) if (o !== c && o.alive && dist2(c, o) < (o.crouch ? 4 : 10)) near = true;
+      const zn = M.zone;
+      const wallSoon = zn && (c.inFog || ((zn.shrinking || zn.nextIn < 50) && Math.hypot(c.pos.x - zn.nx, c.pos.z - zn.nz) > zn.nr - 10));
+      if (ai.napT <= 0 || near || c.rest >= 96 || wallSoon || HK.Arena.unsafe(c.pos.x, c.pos.z, t, 7)) c.wake();
+      return;
+    }
+    ai.think -= dt;
+    if (ai.think <= 0) { ai.think = 0.2 + Math.random() * 0.12; think(c, t); }
+    if (ai.state !== 'fight') { c.aimPoint = null; ai.drawT = -1; }
+    // out of their depth: make for the nearest bank before anything else
+    if (c.swimming) {
+      let bp = null, bd = 1e9;
+      for (const pd of W.ponds) { const d = Math.hypot(c.pos.x - pd.x, c.pos.z - pd.z); if (d < bd) { bd = d; bp = pd; } }
+      if (bp) { const l = bd || 1; travel(c, c.pos.x + (c.pos.x - bp.x) / l * 12, c.pos.z + (c.pos.z - bp.z) / l * 12, dt, false); return; }
+    }
+    if (ai.state === 'fight') fight(c, dt);
+    else if (ai.state === 'flee') {
+      ai.fleeT -= dt;
+      const o = ai.target;
+      if (!o || !o.alive || ai.fleeT <= 0 || dist2(c, o) > 45) { ai.state = 'roam'; ai.hasGoal = false; }
+      else if (dist2(c, o) < 2.4) ai.state = 'fight';
+      else {
+        let ax = c.pos.x - o.pos.x, az = c.pos.z - o.pos.z;
+        const l = Math.hypot(ax, az) || 1, zn = M.zone;
+        ax /= l; az /= l;
+        // away from them, but bending back inside the wall rather than out into the fog
+        if (zn && Math.hypot(c.pos.x + ax * 22 - zn.x, c.pos.z + az * 22 - zn.z) > zn.r - 12) { const cl = Math.hypot(zn.x - c.pos.x, zn.z - c.pos.z) || 1; ax += (zn.x - c.pos.x) / cl * 1.6; az += (zn.z - c.pos.z) / cl * 1.6; }
+        travel(c, c.pos.x + ax * 20, c.pos.z + az * 20, dt, true);
+      }
+    } else if (ai.state === 'loot') {
+      const it = ai.item;
+      if (!it || !Items.get(it.id)) { ai.item = null; ai.state = 'roam'; }
+      else {
+        const d = travel(c, it.pos.x, it.pos.z, dt, t < 30 || c.hunger < 30);
+        ai.pickT -= dt;
+        if (d < 1.5 && ai.pickT <= 0) { ai.pickT = 0.4; M.tryPickup(c, it); }
+      }
+    } else if (ai.hasGoal) {
+      if (travel(c, ai.gx, ai.gz, dt, ai.state === 'zone' || ai.state === 'scatter') < (ai.hzIn && ai.gNear || 2.5)) { ai.hasGoal = false; inp.mz = 0; if (ai.state === 'scatter') ai.state = 'roam'; }
+    }
+  };
+
+  // ------------------------------------------------------------------ animals
+  const KIND = {
+    wolf: { hp: 46, walk: 1.7, run: 7.7, dmg: 9, turn: 5 },
+    boar: { hp: 72, walk: 1.2, run: 9, dmg: 20, turn: 2.2 },
+    deer: { hp: 32, walk: 1.3, run: 8.6, dmg: 0, turn: 5 },
+    hound: { hp: 56, walk: 2.1, run: 8.2, dmg: 11, turn: 5.5 }        // the hunting pack (arena.js): a wolf that does not wait for dark
+  };
+  AI.makeAnimal = function (id, kind, x, z, owned) {
+    const a = { id, kind, isAnimal: true, owned, alive: true, hp: KIND[kind].hp, pos: new THREE.Vector3(x, W.h(x, z), z), vel: new THREE.Vector3(), yaw: Math.random() * 6.283, name: kind,
+      ai: { state: 'roam', t: Math.random() * 3, hx: x, hz: z, gx: x, gz: z, target: null, cd: 0, stun: 0, pack: 0, waitT: 0, chaseT: 0, dir: 0 }, biteSeq: 0, deadT: 0, speed: 0 };
+    Rig.initAnimal(a);
+    return a;
+  };
+  AI.spawnAnimals = function (seed) {
+    const r = HK.rng(seed + 61), M = HK.Match;
+    let n = 0;
+    const spot = (minD, maxD) => {
+      for (let k = 0; k < 40; k++) {
+        const a = r() * 6.283, d = minD + r() * (maxD - minD), x = Math.cos(a) * d, z = Math.sin(a) * d;
+        if (W.h(x, z) > 0.8 && W.h(x, z) < 30) return [x, z];
+      }
+      return [120, 120];
+    };
+    for (let p = 0; p < 4; p++) {
+      const s = spot(120, 270), cnt = 2 + (r() < 0.5 ? 1 : 0);
+      for (let i = 0; i < cnt; i++) { const a = AI.makeAnimal('w' + (n++), 'wolf', s[0] + r.range(-5, 5), s[1] + r.range(-5, 5), true); a.ai.pack = p + 1; a.ai.hx = s[0]; a.ai.hz = s[1]; M.animals.push(a); }
+    }
+    for (let i = 0; i < 5; i++) { const s = spot(90, 270); M.animals.push(AI.makeAnimal('b' + (n++), 'boar', s[0], s[1], true)); }
+    for (let i = 0; i < 9; i++) { const s = spot(70, 280); M.animals.push(AI.makeAnimal('d' + (n++), 'deer', s[0], s[1], true)); }
+  };
+  function moveAnimal(a, yaw, speed, dt) {
+    const k = KIND[a.kind];
+    // don't wade into ponds
+    const fx = Math.sin(yaw), fz = Math.cos(yaw);
+    if (speed > 0 && W.h(a.pos.x + fx * 2.5, a.pos.z + fz * 2.5) < -0.35) yaw += 1.4;
+    const dy = HK.angDiff(yaw, a.yaw), mt = k.turn * dt * (speed > 3 ? 1 : 1.6);
+    a.yaw = HK.wrap(a.yaw + clamp(dy, -mt, mt));
+    a.speed = HK.damp(a.speed, speed, 5, dt);
+    const ox = a.pos.x, oz = a.pos.z;
+    a.pos.x += Math.sin(a.yaw) * a.speed * dt; a.pos.z += Math.cos(a.yaw) * a.speed * dt;
+    W.collide(a.pos, 0.3, a.pos.y, a.pos.y + 0.7);
+    // animals don't walk through people
+    for (const c of HK.Match.chars) {
+      if (!c.alive || Math.abs(a.pos.y - c.pos.y) > 1.5) continue;
+      const ex = a.pos.x - c.pos.x, ez = a.pos.z - c.pos.z, d2 = ex * ex + ez * ez, rr = a.kind === 'boar' ? 0.75 : 0.85;
+      if (d2 < rr * rr && d2 > 1e-6) { const dd = Math.sqrt(d2); a.pos.x += ex / dd * (rr - dd); a.pos.z += ez / dd * (rr - dd); }
+    }
+    const d = Math.hypot(a.pos.x, a.pos.z);
+    if (d > 292) { a.pos.x *= 292 / d; a.pos.z *= 292 / d; }
+    a.pos.y = W.h(a.pos.x, a.pos.z);
+    a.vel.set((a.pos.x - ox) / dt, 0, (a.pos.z - oz) / dt);
+    const sp = a.speed;
+    a.moveAmt = HK.damp(a.moveAmt, clamp(sp / 1.2, 0, 1), 10, dt);
+    a.runAmt = HK.damp(a.runAmt, clamp((sp - 2.5) / 4, 0, 1), 8, dt);
+    a.gait += sp * dt * (a.kind === 'boar' ? 5.5 : 3.6);
+  }
+  AI.animateGhostAnimal = function (a, sp, dt) {
+    a.moveAmt = HK.damp(a.moveAmt, clamp(sp / 1.2, 0, 1), 10, dt);
+    a.runAmt = HK.damp(a.runAmt, clamp((sp - 2.5) / 4, 0, 1), 8, dt);
+    a.gait += sp * dt * (a.kind === 'boar' ? 5.5 : 3.6);
+    a.lieK = HK.damp(a.lieK, a.alive ? 0 : 1, 5, dt);
+  };
+  const reachable = c => c.alive && c.present && !c.climb && c.pos.y - W.h(c.pos.x, c.pos.z) < 1.3;
+  function nearestChar(a, range, needReach) {
+    const M = HK.Match;
+    let best = null, bd = range;
+    for (const c of M.chars) {
+      if (!c.alive || !c.present) continue;
+      let d = dist2(a, c);
+      if (c.crouch) d *= 1.7;
+      if (c.hp < 50) d *= 0.7;
+      if (d < bd && (!needReach || reachable(c))) { bd = d; best = c; }
+    }
+    return best;
+  }
+  function wander(a, dt, speed) {
+    const ai = a.ai;
+    ai.t -= dt;
+    if (ai.t <= 0 || Math.hypot(ai.gx - a.pos.x, ai.gz - a.pos.z) < 1.5) {
+      ai.t = 4 + Math.random() * 7;
+      const ang = Math.random() * 6.283, d = Math.random() * 28;
+      ai.gx = ai.hx + Math.cos(ang) * d; ai.gz = ai.hz + Math.sin(ang) * d;
+      ai.idle = Math.random() < 0.45 ? 2 + Math.random() * 4 : 0;
+    }
+    if (ai.idle > 0) { ai.idle -= dt; moveAnimal(a, a.yaw, 0, dt); a.headLow = HK.damp(a.headLow, a.kind === 'wolf' || a.kind === 'hound' ? 0 : 1, 3, dt); }
+    else { moveAnimal(a, Math.atan2(ai.gx - a.pos.x, ai.gz - a.pos.z), speed, dt); a.headLow = HK.damp(a.headLow, 0, 3, dt); }
+  }
+  function bite(a, tg, dmg, heavy) {
+    a.biteSeq++;
+    const cl = { aid: a.id, tid: tg.id, seq: 'b' + a.biteSeq, kind: 'bite', w: a.kind, dmg, heavy: heavy ? 1 : 0, part: 'torso', px: tg.J.chest.x, py: tg.J.chest.y - 0.2, pz: tg.J.chest.z,
+      dx: Math.sin(a.yaw), dy: 0.2, dz: Math.cos(a.yaw), ax: a.pos.x, az: a.pos.z, th: HK.now(), cost: heavy ? 30 : 12 };
+    C.claim(a, tg, cl);
+    HK.emit('sfx', a.kind === 'boar' ? 'grunt' : 'snarl', a.pos.x, a.pos.y, a.pos.z);
+  }
+  AI.biteOutcome = function (a, out) { if (out === 'parry') a.ai.stun = 1.3; else if (out === 'block') a.ai.stun = 0.5; };
+  AI.hurtAnimal = function (a, cl) {
+    if (!a.alive) return;
+    a.hp -= cl.dmg;
+    const M = HK.Match, by = M.byId(cl.aid), ai = a.ai;
+    ai.stun = Math.max(ai.stun, 0.22);
+    if (a.hp <= 0) {
+      a.alive = false; a.deadT = 0; a.hp = 0;
+      const n = a.kind === 'boar' ? 3 : a.kind === 'deer' ? 2 : 1;
+      M.dropItem({ type: 'meat', n, x: a.pos.x, y: a.pos.y + 0.5, z: a.pos.z, v: [(Math.random() - 0.5) * 2, 2, (Math.random() - 0.5) * 2] });
+      if (by && by.isLocal) HK.emit('msg', 'You killed a ' + a.kind + '.');
+      HK.emit('sfx', 'yelp', a.pos.x, a.pos.y, a.pos.z);
+      return;
+    }
+    if (a.kind === 'deer') { ai.state = 'flee'; ai.t = 7; ai.target = by; }
+    else if (a.kind === 'wolf' && a.hp < 16) { ai.state = 'flee'; ai.t = 9; ai.target = by; }
+    else if (by && by.isChar) {
+      ai.target = by; ai.state = a.kind === 'boar' ? 'alert' : 'chase'; ai.t = 0.4; ai.chaseT = 25;
+      if (a.kind !== 'boar') for (const o of M.animals) if (o !== a && o.alive && o.ai.pack === ai.pack && o.ai.state === 'roam') { o.ai.target = by; o.ai.state = 'chase'; o.ai.chaseT = 22; }
+    }
+  };
+  AI.animalStep = function (a, dt, t) {
+    const ai = a.ai, k = KIND[a.kind], M = HK.Match;
+    // a hound on the hunt behaves like a wolf for which it is always night: it sees further and does not back off
+    const hunting = ai.hunt > 0 && t < ai.hunt, night = hunting ? 1 : HK.Sky.night;
+    if (!a.alive) { a.deadT += dt; a.lieK = HK.damp(a.lieK, 1, 5, dt); a.moveAmt = 0; if (a.deadT > 45) a.hidden = true; return; }
+    a.biteK = Math.max(0, a.biteK - dt * 4); a.flashK = Math.max(0, (a.flashK || 0) - dt * 7);
+    if (ai.stun > 0) { ai.stun -= dt; moveAnimal(a, a.yaw, 0, dt); return; }
+    if (ai.cd > 0) ai.cd -= dt;
+    const tg = ai.target;
+    if (a.kind === 'deer') {
+      if (ai.state === 'flee') {
+        ai.t -= dt;
+        const from = tg && tg.alive ? tg : nearestChar(a, 30);
+        if (ai.t <= 0 || !from) { ai.state = 'roam'; ai.hx = a.pos.x; ai.hz = a.pos.z; ai.t = 0; }
+        else moveAnimal(a, Math.atan2(a.pos.x - from.pos.x, a.pos.z - from.pos.z) + ai.dir, k.run, dt);
+      } else {
+        const c = nearestChar(a, 15);
+        if (c) { ai.state = 'flee'; ai.t = 6; ai.target = c; ai.dir = (Math.random() - 0.5) * 0.8; }
+        else wander(a, dt, k.walk);
+      }
+      return;
+    }
+    if (a.kind === 'boar') {
+      if (ai.state === 'roam') {
+        const c = nearestChar(a, 11, true);
+        if (c) { ai.target = c; ai.state = 'alert'; ai.t = 1; HK.emit('sfx', 'grunt', a.pos.x, a.pos.y, a.pos.z); }
+        else wander(a, dt, k.walk);
+      } else if (ai.state === 'alert') {
+        if (!tg || !tg.alive || dist2(a, tg) > 20 || !reachable(tg)) { ai.state = 'roam'; ai.target = null; return; }
+        moveAnimal(a, Math.atan2(tg.pos.x - a.pos.x, tg.pos.z - a.pos.z), 0, dt);
+        a.headLow = HK.damp(a.headLow, 1, 6, dt);
+        ai.t -= dt;
+        if (ai.t <= 0) { ai.state = 'charge'; ai.t = 2.3; ai.dir = Math.atan2(tg.pos.x - a.pos.x, tg.pos.z - a.pos.z); ai.hitDone = false; }
+      } else if (ai.state === 'charge') {
+        ai.t -= dt;
+        // it can steer a little, not turn on the spot
+        if (tg && tg.alive) ai.dir += clamp(HK.angDiff(Math.atan2(tg.pos.x - a.pos.x, tg.pos.z - a.pos.z), ai.dir), -0.7 * dt, 0.7 * dt);
+        moveAnimal(a, ai.dir, k.run, dt);
+        if (!ai.hitDone) for (const c of M.chars) {
+          if (!reachable(c)) continue;
+          const dx = c.pos.x - a.pos.x, dz = c.pos.z - a.pos.z, d = Math.hypot(dx, dz);
+          if (d < 1.15 && Math.abs(HK.angDiff(Math.atan2(dx, dz), a.yaw)) < 1.1) { ai.hitDone = true; a.biteK = 1; bite(a, c, k.dmg, true); break; }
+        }
+        if (ai.t <= 0 || (ai.hitDone && ai.t < 1.6)) { ai.state = 'rest'; ai.t = 1.6; }
+      } else if (ai.state === 'rest') {
+        moveAnimal(a, a.yaw, 0, dt);
+        ai.t -= dt;
+        if (ai.t <= 0) ai.state = tg && tg.alive && dist2(a, tg) < 16 && reachable(tg) ? 'alert' : 'roam', ai.t = 0.7;
+      } else ai.state = 'roam';
+      return;
+    }
+    // wolf (and hound)
+    if (ai.state === 'roam') {
+      const range = hunting ? 95 : (night > 0.5 ? 34 : 10);
+      const c = nearestChar(a, range, true);
+      if (c) {
+        ai.target = c; ai.state = 'chase'; ai.chaseT = hunting ? 40 : night > 0.5 ? 30 : 11;
+        HK.emit('sfx', 'howl', a.pos.x, a.pos.y, a.pos.z);
+        for (const o of M.animals) if (o !== a && o.alive && o.kind === a.kind && o.ai.pack === ai.pack && o.ai.state === 'roam' && dist2(a, o) < 45) { o.ai.target = c; o.ai.state = 'chase'; o.ai.chaseT = ai.chaseT; }
+      } else wander(a, dt, hunting ? 3.4 : k.walk);
+    } else if (ai.state === 'chase') {
+      ai.chaseT -= dt;
+      if (!tg || !tg.alive || ai.chaseT <= 0 || dist2(a, tg) > (hunting ? 130 : 70)) { ai.state = 'roam'; ai.target = null; ai.hx = a.pos.x; ai.hz = a.pos.z; return; }
+      const dx = tg.pos.x - a.pos.x, dz = tg.pos.z - a.pos.z, d = Math.hypot(dx, dz), yaw = Math.atan2(dx, dz);
+      if (!reachable(tg)) {
+        // up a tree or out in deep water: circle underneath for a while, then lose interest
+        ai.waitT += dt;
+        const ca = yaw + 1.35;
+        moveAnimal(a, d > 5 ? yaw : ca, d > 5 ? 3 : 1.6, dt);
+        if (ai.waitT > (hunting ? 7 : 16)) { ai.state = 'roam'; ai.target = null; ai.waitT = 0; ai.hx = a.pos.x + Math.sin(a.yaw) * 30; ai.hz = a.pos.z + Math.cos(a.yaw) * 30; }
+        return;
+      }
+      ai.waitT = 0;
+      if (d < 1.55 && ai.cd <= 0 && Math.abs(HK.angDiff(yaw, a.yaw)) < 0.7) { ai.state = 'bite'; ai.t = 0.36; }
+      else if (ai.cd > 0 && d < 3.5) {
+        // just bit: circle out before coming back in
+        moveAnimal(a, yaw + (a.biteSeq % 2 ? 1.9 : -1.9), 4.2, dt);
+      } else moveAnimal(a, yaw, d > 2.2 ? k.run : d > 1.3 ? 3 : 0, dt);
+    } else if (ai.state === 'bite') {
+      ai.t -= dt;
+      a.biteK = Math.min(1, a.biteK + dt * 9);
+      if (tg && tg.alive) moveAnimal(a, Math.atan2(tg.pos.x - a.pos.x, tg.pos.z - a.pos.z), 3.2, dt);
+      if (ai.t <= 0) {
+        ai.state = 'chase'; ai.cd = 1.3 + Math.random() * 0.8;
+        if (night < 0.5 && Math.random() < 0.3) { ai.state = 'flee'; ai.t = 4; }
+        if (tg && tg.alive && reachable(tg)) {
+          const dx = tg.pos.x - a.pos.x, dz = tg.pos.z - a.pos.z;
+          if (Math.hypot(dx, dz) < 1.85 && Math.abs(HK.angDiff(Math.atan2(dx, dz), a.yaw)) < 0.9) bite(a, tg, k.dmg, false);
+        }
+      }
+    } else if (ai.state === 'flee') {
+      ai.t -= dt;
+      const from = tg && tg.alive ? tg : nearestChar(a, 40);
+      if (ai.t <= 0 || !from) { ai.state = 'roam'; ai.target = null; ai.hx = a.pos.x; ai.hz = a.pos.z; }
+      else moveAnimal(a, Math.atan2(a.pos.x - from.pos.x, a.pos.z - from.pos.z), k.run, dt);
+    }
+  };
+})();

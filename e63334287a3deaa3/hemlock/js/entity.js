@@ -1,0 +1,395 @@
+/*
+ * Hemlock: a contender (you, another player, or a bot). One class for all three:
+ *   - "owned" characters are simulated in this browser from an input object (your keys, or a bot's brain): movement,
+ *     stamina, hunger, rest, climbing, swimming, sleeping, eating, the backpack.
+ *   - the rest are "ghosts": other players' (and the host's bots') characters, shown from the updates they send.
+ * Fighting is in combat.js; this file calls into it.
+ *
+ * The input object (HK.newInput) is the only way anything drives a character:
+ *   mx, mz   strafe and forward, -1..1          yaw, pitch   where they are aiming
+ *   sprint, crouch, block, attackHeld  held     jump, attack, heavy, use, drop, throwIt, sleep, eat   pressed this step
+ */
+(function () {
+  'use strict';
+  const HK = window.HK, T = HK.TUNING, W = HK.World, Rig = HK.Rig, clamp = HK.clamp, lerp = HK.lerp, damp = HK.damp;
+  const V = () => new THREE.Vector3();
+  HK.newInput = () => ({ mx: 0, mz: 0, yaw: 0, pitch: 0, sprint: false, crouch: false, block: false, attackHeld: false, jump: false, attack: false, heavy: false, use: false, drop: false, throwIt: false, sleep: false, eat: false });
+  const _n = V(), _v = V(), _f = V(), _r = V();
+
+  function Char(id, o) {
+    o = o || {};
+    this.id = id; this.name = o.name || 'Contender'; this.color = o.color == null ? 0xb8443a : o.color;
+    this.isBot = !!o.bot; this.owned = !!o.owned; this.isLocal = !!o.local; this.isChar = true;
+    this.pos = V(); this.ppos = V(); this.vel = V(); this.yaw = 0; this.pitch = 0; this.flashK = 0;
+    this.alive = true; this.present = true; this.hp = T.HP; this.stamina = T.STAMINA; this.stamT = 0; this.hunger = 100; this.rest = 100;
+    this.poison = null; this.sickT = 0; this.zoneT = 0;
+    this.grounded = true; this.onPlat = false; this.crouch = false; this.sprinting = false; this.swimming = false; this.climb = null; this.sleeping = false; this.frozen = false;
+    this.belt = [null, null, null, null]; this.pack = null; this.sel = 0; this.arrowsN = 0; this.hasPack = false; this.item = null;
+    this.act = { type: 'idle', t: 0, seq: 0 }; this.actSeq = 0; this.combo = 0; this.comboT = 0; this.queued = 0; this.queuedT = 0; this.riposteT = 0; this.drawT = 0;
+    this.kills = 0; this.inp = HK.newInput(); this.fallV = 0; this.deadT = 0; this.lastHitBy = null; this.lastHitW = '';
+    let h = 7; for (let i = 0; i < String(id).length; i++) h = (h * 31 + String(id).charCodeAt(i)) | 0;
+    Rig.initChar(this);
+    this.look = Rig.makeLook(this.color, h);
+  }
+  HK.Char = Char;
+  const P = Char.prototype;
+
+  // ------------------------------------------------------------------ backpack
+  P.refreshItem = function () { const s = this.belt[this.sel]; this.item = s ? s.type : null; };
+  P.select = function (i) {
+    if (i === this.sel || i < 0 || i > 3) return;
+    if (this.act.type === 'attack' || this.act.type === 'throw' || this.act.type === 'eat' || this.act.type === 'use' || this.act.type === 'draw') HK.Combat.idle(this);
+    this.sel = i; this.refreshItem(); this.wp.fresh = false;
+    if (this.isLocal) HK.emit('inv');
+  };
+  P.slots = function () { return this.pack ? this.belt.concat(this.pack) : this.belt; };
+  // take n of an item; returns how many would not fit
+  P.give = function (type, n) {
+    const d = HK.ITEMS[type];
+    n = n || 1;
+    if (d.kind === 'ammo') { const take = Math.min(n, 40 - this.arrowsN); this.arrowsN += take; this.changed(); return n - take; }
+    if (d.kind === 'pack') { if (this.hasPack) return n; this.hasPack = true; this.pack = [null, null, null, null, null, null]; this.changed(); return n - 1; }
+    const max = d.stack || 1;
+    const groups = d.kind === 'weapon' ? [this.belt, this.pack] : [this.pack, this.belt];
+    if (max > 1) for (const g of [this.belt, this.pack]) if (g) for (const s of g) if (s && s.type === type && s.n < max && n > 0) { const k = Math.min(max - s.n, n); s.n += k; n -= k; }
+    for (const g of groups) {
+      if (!g) continue;
+      // a weapon goes to the slot in your hands first if that is empty
+      if (g === this.belt && d.kind === 'weapon' && !this.belt[this.sel] && n > 0) { this.belt[this.sel] = { type, n: 1 }; n--; }
+      for (let i = 0; i < g.length && n > 0; i++) if (!g[i]) { const k = Math.min(max, n); g[i] = { type, n: k }; n -= k; }
+    }
+    this.refreshItem(); this.changed();
+    return n;
+  };
+  P.changed = function () { if (this.isLocal) HK.emit('inv'); };
+  P.takeFromSlot = function (group, i, n) {
+    const s = group[i];
+    if (!s) return null;
+    n = Math.min(n || s.n, s.n);
+    s.n -= n;
+    const out = { type: s.type, n };
+    if (s.n <= 0) group[i] = null;
+    this.refreshItem(); this.changed();
+    return out;
+  };
+  // put a stack on the ground in front of you (it falls and tumbles like anything else)
+  P.dropStack = function (st, toss) {
+    if (!st) return;
+    const f = _f.set(Math.sin(this.yaw), 0, Math.cos(this.yaw)), sp = toss == null ? 2.6 : toss;
+    HK.Match.dropItem({ type: st.type, n: st.n, x: this.pos.x + f.x * 0.5, y: this.pos.y + 1.15, z: this.pos.z + f.z * 0.5,
+      v: [f.x * sp + this.vel.x + (Math.random() - 0.5) * 0.8, 1.6 + Math.random(), f.z * sp + this.vel.z + (Math.random() - 0.5) * 0.8], w: [(Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8],
+      q: [this.wp.quat.x, this.wp.quat.y, this.wp.quat.z, this.wp.quat.w] });
+  };
+  P.dropHeld = function () { const st = this.takeFromSlot(this.belt, this.sel); if (st) { this.dropStack(st); if (this.isLocal) HK.emit('sfx', 'drop'); } };
+  P.dropAll = function () {
+    for (const g of [this.belt, this.pack]) if (g) for (let i = 0; i < g.length; i++) if (g[i]) this.dropStack(this.takeFromSlot(g, i), 1 + Math.random() * 2);
+    if (this.arrowsN > 0) { this.dropStack({ type: 'arrows', n: this.arrowsN }, 1.5); this.arrowsN = 0; }
+    if (this.hasPack) { this.dropStack({ type: 'backpack', n: 1 }, 1); this.hasPack = false; this.pack = null; }
+    this.refreshItem(); this.changed();
+  };
+
+  // ------------------------------------------------------------------ one simulation step for an owned character
+  P.canAct = function () { return this.alive && !this.sleeping && !this.climb && !this.swimming && !this.frozen; };
+  P.step = function (dt) {
+    const inp = this.inp, C = HK.Combat;
+    if (!this.alive) { this.deadT += dt; this.vel.x *= 0.9; this.vel.z *= 0.9; this.fall(dt); this.animate(dt); return; }
+    this.stats(dt);
+    if (!this.alive) return;
+    if (this.sleeping) {
+      if ((inp.jump || inp.use || inp.attack || Math.abs(inp.mx) + Math.abs(inp.mz) > 0.5) && this.act.t > 1.2) this.wake();
+      this.vel.set(0, this.vel.y, 0); this.fall(dt); this.act.t += dt; this.animate(dt);
+      return;
+    }
+    // ---- intents ----
+    if (this.canAct()) {
+      const d = this.item ? HK.ITEMS[this.item] : null;
+      if (inp.sleep && this.grounded && this.act.type === 'idle') this.sleep();
+      else if (this.item === 'bow') C.bow(this, dt);
+      else {
+        if (d && d.kind !== 'weapon') { if (inp.attack) this.consume(); }
+        else if (inp.heavy) C.tryAttack(this, true); else if (inp.attack) C.tryAttack(this, false);
+        C.setGuard(this, inp.block);
+      }
+      if (inp.throwIt) C.tryThrow(this);
+      if (inp.drop && this.act.type === 'idle') this.dropHeld();
+      if (inp.eat) this.consume('food');
+    } else if (this.act.type === 'guard' || this.act.type === 'draw') C.idle(this);
+    C.tick(this, dt);
+    // ---- movement ----
+    if (this.climb) this.climbStep(dt, inp);
+    else this.walk(dt, inp);
+    this.animate(dt);
+  };
+
+  P.walk = function (dt, inp) {
+    const a = this.act;
+    // the body turns to where you aim; mid-swing it can only turn so fast, so a cut can't be spun through a crowd
+    const dy = HK.angDiff(inp.yaw, this.yaw), swinging = a.type === 'attack' && a.t < a.w + a.r;
+    const maxTurn = (swinging ? T.TURN_RATE_ATTACK : 16) * dt;
+    this.yaw = HK.wrap(this.yaw + clamp(dy, -maxTurn, maxTurn));
+    this.pitch = inp.pitch;
+    const depth = W.waterDepth(this.pos.x, this.pos.z);
+    const wasSwim = this.swimming;
+    this.swimming = depth > (wasSwim ? T.SWIM_DEPTH - 0.15 : T.SWIM_DEPTH) && this.pos.y < W.WATER_Y - 0.6;
+    this.crouch = inp.crouch && this.grounded && !this.swimming;
+    let speed = T.WALK;
+    const idleAct = a.type === 'idle';
+    this.sprinting = inp.sprint && inp.mz > 0.3 && this.stamina > 0.5 && !this.crouch && idleAct && this.grounded && !this.frozen;
+    if (this.swimming) speed = T.SWIM;
+    else if (this.crouch) speed = T.CROUCH;
+    else if (this.sprinting) speed = T.SPRINT;
+    if (!this.swimming) {
+      if (inp.mz < -0.1) speed *= T.BACK_MULT; else if (Math.abs(inp.mx) > 0.5 && inp.mz < 0.3) speed *= T.STRAFE_MULT;
+      if (a.type === 'attack') speed *= 0.5; else if (a.type === 'guard') speed *= 0.55; else if (a.type === 'stagger' || a.type === 'flinch' || a.type === 'recoil') speed *= 0.35;
+      else if (a.type === 'draw' || a.type === 'eat' || a.type === 'use' || a.type === 'throw') speed *= 0.5;
+      if (depth > 0.3) speed *= lerp(1, T.WADE_MULT, HK.smooth(0.3, 1, depth));
+    }
+    if (this.rest <= 0) speed *= 0.8;
+    if (this.sickT > 0) speed *= 0.75;
+    if (this.frozen) speed = 0;
+    const f = _f.set(Math.sin(this.yaw), 0, Math.cos(this.yaw)), r = _r.set(-Math.cos(this.yaw), 0, Math.sin(this.yaw));
+    let wx = f.x * inp.mz + r.x * inp.mx, wz = f.z * inp.mz + r.z * inp.mx;
+    const wl = Math.hypot(wx, wz);
+    if (wl > 1) { wx /= wl; wz /= wl; }
+    const acc = (this.grounded || this.swimming ? T.ACCEL : T.AIR_ACCEL) * dt;
+    let tx = wx * speed, tz = wz * speed;
+    // a blow carries the body forward with it: a thrust steps in, a lunge covers ground
+    if ((a.type === 'attack' || a.type === 'throw') && a.t > a.w && a.t <= a.w + a.r * 0.85 && this.grounded && !this.frozen) {
+      const adv = (Rig.CLIP_INFO[a.clip] || {}).adv;
+      if (adv) { const v = adv * (a.heavy ? 1.15 : 1) / (a.r * 0.85); tx += f.x * v; tz += f.z * v; }
+    }
+    const ex = tx - this.vel.x, ez = tz - this.vel.z, el = Math.hypot(ex, ez);
+    if (el <= acc || el < 1e-6) { this.vel.x = tx; this.vel.z = tz; } else { this.vel.x += ex / el * acc; this.vel.z += ez / el * acc; }
+    if (this.sprinting && wl > 0.1) { this.stamina = Math.max(0, this.stamina - T.STAM_SPRINT * dt); this.stamT = T.STAM_DELAY * 0.6; }
+    if (this.swimming) {
+      this.stamina = Math.max(0, this.stamina - T.STAM_SWIM * dt); this.stamT = T.STAM_DELAY;
+      if (this.stamina <= 0) this.hurt(5 * dt, { kind: 'drown', w: 'water' }, true);
+      const ty = W.WATER_Y - 1.33;
+      this.pos.y = damp(this.pos.y, ty, 6, dt); this.vel.y = 0; this.grounded = false;
+      this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt;
+      W.collide(this.pos, T.RADIUS, this.pos.y, this.pos.y + T.HEIGHT);
+      const g = W.h(this.pos.x, this.pos.z);
+      if (this.pos.y < g) this.pos.y = g;
+      return;
+    }
+    if (inp.jump && this.grounded && this.stamina >= 3 && !this.frozen && a.type !== 'stagger') {
+      this.vel.y = T.JUMP_V; this.grounded = false; this.stamina = Math.max(0, this.stamina - T.STAM_JUMP); this.stamT = T.STAM_DELAY;
+      if (this.isLocal) HK.emit('sfx', 'jump');
+    }
+    // steep ground: you slide back down it
+    if (this.grounded && !this.onPlat) {
+      W.normal(this.pos.x, this.pos.z, _n);
+      if (_n.y < 0.66) {
+        const up = this.vel.x * -_n.x + this.vel.z * -_n.z;      // how fast we are going uphill
+        if (up > 0) { const l = Math.hypot(_n.x, _n.z) || 1; this.vel.x += _n.x / l * up * 1.0; this.vel.z += _n.z / l * up * 1.0; }
+        this.vel.x += _n.x * 14 * dt; this.vel.z += _n.z * 14 * dt;
+      }
+    }
+    this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt;
+    W.collide(this.pos, T.RADIUS, this.pos.y, this.pos.y + T.HEIGHT);
+    this.fall(dt);
+  };
+  // gravity, landing and standing on things
+  P.fall = function (dt) {
+    this.vel.y -= T.GRAVITY * dt;
+    this.pos.y += this.vel.y * dt;
+    const g = W.support(this.pos.x, this.pos.z, this.pos.y + (this.grounded ? 0.02 : 0.3));
+    if (this.pos.y <= g) {
+      if (!this.grounded) {
+        const v = -this.vel.y;
+        if (v > T.FALL_SAFE_V && this.alive && this.owned && W.waterDepth(this.pos.x, this.pos.z) < 0.8) this.hurt((v - T.FALL_SAFE_V) * T.FALL_DMG_PER_MS, { kind: 'fall', w: 'the fall' }, true);
+        if (v > 4 && this.isLocal) HK.emit('sfx', 'land');
+        if (v > 5.5) HK.emit('fx', 'dust', this.pos.x, g + 0.06, this.pos.z);
+      }
+      this.pos.y = g; this.vel.y = 0; this.grounded = true;
+    } else if (this.grounded && this.pos.y - g < 0.45 && this.vel.y <= 0) { this.pos.y = g; this.vel.y = 0; }
+    else this.grounded = false;
+    this.onPlat = this.grounded && g > W.h(this.pos.x, this.pos.z) + 0.05;
+  };
+
+  // ------------------------------------------------------------------ trees
+  // The tree you could climb from here: you are at its trunk on the ground, or on its perch next to the trunk.
+  P.climbTarget = function () {
+    if (!this.alive || this.climb || this.swimming) return null;
+    const t = W.nearestTree(this.pos.x, this.pos.z, 0.95);
+    if (!t) return null;
+    const onPerch = Math.abs(this.pos.y - t.perchY) < 0.2;
+    if (!onPerch && this.pos.y > t.y + 1.2) return null;
+    return t;
+  };
+  P.startClimb = function (t) {
+    const onPerch = Math.abs(this.pos.y - t.perchY) < 0.2;
+    this.climb = { tree: t, ang: Math.atan2(this.pos.z - t.z, this.pos.x - t.x), h: onPerch ? t.perchY - t.y - 0.9 : Math.max(0.05, this.pos.y - t.y) };
+    this.vel.set(0, 0, 0); this.grounded = false; this.crouch = false; this.sprinting = false;
+    if (this.act.type !== 'idle') HK.Combat.idle(this);
+    if (this.isLocal) HK.emit('sfx', 'climb');
+  };
+  P.climbStep = function (dt, inp) {
+    const c = this.climb, t = c.tree, top = t.perchY - t.y;
+    let dh = 0;
+    if (inp.mz > 0.3 && this.stamina > 0) { dh = T.CLIMB_UP; this.stamina = Math.max(0, this.stamina - T.STAM_CLIMB * dt); this.stamT = T.STAM_DELAY; }
+    else if (inp.mz < -0.3) dh = -T.CLIMB_UP * 1.5;
+    else if (this.stamina <= 0) dh = -1;
+    c.h += dh * dt;
+    c.ang += -inp.mx * T.CLIMB_ORBIT * dt;
+    this.climbPh = (this.climbPh || 0) + Math.abs(dh) * dt * 5 + Math.abs(inp.mx) * dt * 3;
+    const rr = t.r + 0.36;
+    this.pos.set(t.x + Math.cos(c.ang) * rr, t.y + c.h, t.z + Math.sin(c.ang) * rr);
+    this.yaw = Math.atan2(t.x - this.pos.x, t.z - this.pos.z);
+    this.pitch = inp.pitch;
+    this.vel.set(0, 0, 0);
+    if (c.h >= top - 0.75 && dh > 0) {
+      // up onto the perch
+      const pr = Math.min(t.perchR - 0.3, t.r + 0.55);
+      this.pos.set(t.x + Math.cos(c.ang) * pr, t.perchY, t.z + Math.sin(c.ang) * pr);
+      this.climb = null; this.grounded = true; this.onPlat = true;
+      if (this.isLocal) HK.emit('msg', 'You are up in the branches. Wolves can\'t reach you here.');
+    } else if (c.h <= 0.02) { this.pos.y = t.y; this.climb = null; this.grounded = true; }
+    else if (inp.jump) {
+      this.climb = null; this.grounded = false;
+      this.vel.set(Math.cos(c.ang) * 3.2, 3, Math.sin(c.ang) * 3.2);
+    }
+  };
+
+  // ------------------------------------------------------------------ sleep, food, and the slow needs
+  P.sleep = function () {
+    if (this.rest > 92) { if (this.isLocal) HK.emit('msg', 'You are not tired enough to sleep.'); return; }
+    this.sleeping = true; this.crouch = false;
+    HK.Combat.setAct(this, 'sleep', {});
+    if (this.isLocal) HK.emit('sleep', true);
+  };
+  P.wake = function () {
+    if (!this.sleeping) return;
+    this.sleeping = false;
+    HK.Combat.idle(this);
+    if (this.isLocal) HK.emit('sleep', false);
+  };
+  // eat, bandage or take a cure. With no arguments: whatever is in your hands. With a kind ('food', 'heal', 'cure'):
+  // the first thing of that kind you carry (and of that exact type, if given).
+  P.consume = function (kind, type) {
+    if (this.act.type !== 'idle') return false;
+    let group = this.belt, i = this.sel, s = group[i];
+    const kindOf = st => HK.ITEMS[st.type].kind;
+    if (kind) {
+      s = null;
+      for (const g of [this.belt, this.pack]) { if (!g || s) continue; for (let k = 0; k < g.length; k++) if (g[k] && kindOf(g[k]) === kind && (!type || g[k].type === type)) { group = g; i = k; s = g[k]; break; } }
+      if (!s) { if (this.isLocal) HK.emit('msg', kind === 'food' ? 'You have nothing to eat.' : kind === 'heal' ? 'You have no bandages.' : 'You have no charcoal root.'); return false; }
+    } else if (!s || !/food|heal|cure/.test(kindOf(s))) return false;
+    const d = HK.ITEMS[s.type];
+    if (d.kind === 'heal' && this.hp >= T.HP) { if (this.isLocal) HK.emit('msg', 'You are not hurt.'); return false; }
+    HK.Combat.setAct(this, d.kind === 'food' ? 'eat' : 'use', { dur: d.kind === 'food' ? 1.1 : d.kind === 'heal' ? 2.2 : 1.2, group: group === this.belt ? 0 : 1, slot: i, what: s.type });
+    if (this.isLocal) HK.emit('sfx', d.kind === 'food' ? 'eat' : 'cloth');
+    return true;
+  };
+  P.finishConsume = function (a) {
+    const g = a.group ? this.pack : this.belt, s = g && g[a.slot];
+    if (!s || s.type !== a.what) return;
+    const d = HK.ITEMS[s.type];
+    this.takeFromSlot(g, a.slot, 1);
+    if (d.kind === 'food') {
+      const tox = d.forage ? (HK.Match.toxic[s.type] || 0) : 0;
+      this.hunger = Math.min(100, this.hunger + d.hunger);
+      if (d.heal) this.hp = Math.min(T.HP, this.hp + d.heal);
+      if (tox === 2) { this.poison = { t: T.POISON_DEADLY_TIME, dps: T.POISON_DEADLY_DPS, by: d.name }; if (this.isLocal) HK.emit('msg', d.name + ' — that was poisonous. Find charcoal root, fast.', 'bad'); }
+      else if (tox === 1) { this.sickT = T.POISON_SICK_TIME; this.hunger = Math.max(0, this.hunger - d.hunger - 18); if (this.isLocal) HK.emit('msg', d.name + ' has made you sick.', 'bad'); }
+      else if (this.isLocal) HK.emit('msg', 'Ate ' + d.name.toLowerCase() + '.');
+    } else if (d.kind === 'heal') { this.hp = Math.min(T.HP, this.hp + d.heal); if (this.isLocal) HK.emit('msg', 'Bandaged.'); }
+    else if (d.kind === 'cure') { const had = this.poison || this.sickT > 0; this.poison = null; this.sickT = 0; if (this.isLocal) HK.emit('msg', had ? 'The charcoal root settles your stomach. The poison is gone.' : 'Nothing to cure.', had ? 'good' : ''); }
+  };
+  P.stats = function (dt) {
+    const a = this.act;
+    // stamina comes back when you stop spending it (slower while guarding, hungry or tired)
+    if (this.stamT > 0) this.stamT -= dt;
+    else {
+      let k = T.STAM_REGEN;
+      if (a.type === 'guard') k *= 0.35;
+      if (this.hunger <= 0) k *= 0.6;
+      this.stamina = Math.min(this.maxStamina(), this.stamina + k * dt);
+    }
+    if (this.stamina > this.maxStamina()) this.stamina = this.maxStamina();
+    if (this.comboT > 0) this.comboT -= dt;
+    if (this.riposteT > 0) this.riposteT -= dt;
+    if (this.frozen || HK.Match.phase !== 'play') return;
+    this.hunger = Math.max(0, this.hunger - 100 / T.HUNGER_TIME * dt * (this.sprinting ? 1.4 : 1) * (this.isBot ? 0.7 : 1));
+    if (this.hunger <= 0) this.hurt(T.STARVE_DPS * dt, { kind: 'hunger', w: 'hunger' }, true);
+    if (this.sleeping) {
+      const k = HK.Sky.night > 0.5 ? T.REST_SLEEP_NIGHT : T.REST_SLEEP_DAY;
+      this.rest = Math.min(100, this.rest + k * dt);
+      if (this.rest >= 100 && this.isBot) this.wake();
+      if (this.rest >= 100 && this.isLocal && !this.fullMsg) { this.fullMsg = true; HK.emit('msg', 'Fully rested. Press any move key to get up.', 'good'); }
+    } else { this.rest = Math.max(0, this.rest - 100 / T.REST_TIME * dt); this.fullMsg = false; }
+    if (this.poison) {
+      this.poison.t -= dt;
+      this.hurt(this.poison.dps * dt, { kind: 'poison', w: this.poison.by || 'poison' }, true);
+      if (this.poison && this.poison.t <= 0) this.poison = null;
+    }
+    if (this.sickT > 0) this.sickT -= dt;
+  };
+  P.maxStamina = function () { return T.STAMINA * (this.rest < T.TIRED_AT ? 0.62 + 0.38 * this.rest / T.TIRED_AT : 1) * (this.sickT > 0 ? 0.7 : 1); };
+
+  // ------------------------------------------------------------------ getting hurt
+  // quiet = true for slow drains (hunger, poison, fog): no flinch, no blood
+  P.hurt = function (dmg, cl, quiet) {
+    if (!this.alive || dmg <= 0) return;
+    this.hp -= dmg;
+    if (cl && cl.aid != null) { this.lastHitBy = cl.aid; this.lastHitW = cl.w || ''; this.lastHitT = HK.now(); }
+    if (!quiet) { if (this.sleeping) this.wake(); if (this.climb) { this.climb = null; this.grounded = false; } }
+    if (this.isLocal) HK.emit('hurt', dmg, quiet, cl);
+    if (this.hp <= 0) { this.hp = 0; this.die(cl); }
+  };
+  P.die = function (cl) {
+    if (!this.alive) return;
+    this.alive = false; this.sleeping = false; this.climb = null; this.deadT = 0;
+    this.lieSide = Math.random() < 0.5 ? 1 : -1;
+    HK.Combat.setAct(this, 'dead', {});
+    const direct = cl && cl.aid != null;
+    const by = direct ? cl.aid : (this.lastHitBy != null && HK.now() - (this.lastHitT || 0) < 12000 ? this.lastHitBy : null);
+    const w = direct ? (cl.w || '') : (cl && cl.w) || '';
+    if (this.owned) { this.dropAll(); HK.Match.onDeath(this, by, w, cl ? cl.kind : ''); }
+  };
+
+  // ------------------------------------------------------------------ animation numbers shared by owned characters and ghosts
+  P.animate = function (dt) {
+    const sp = Math.hypot(this.vel.x, this.vel.z), a = this.act;
+    const moving = this.climb || this.swimming ? (sp > 0.2 ? 1 : 0) : (this.grounded ? clamp(sp / 1.5, 0, 1) : 0);
+    this.moveAmt = damp(this.moveAmt, moving, 12, dt);
+    this.runAmt = damp(this.runAmt, clamp((sp - T.WALK) / (T.SPRINT - T.WALK), 0, 1), 8, dt);
+    this.gait += sp * dt * (Math.PI / lerp(0.72, 1.18, this.runAmt)) * (this.crouch ? 1.5 : 1);
+    if (sp > 0.3) {
+      const f = _f.set(Math.sin(this.yaw), 0, Math.cos(this.yaw));
+      const fz = (this.vel.x * f.x + this.vel.z * f.z) / sp, fx = (this.vel.x * -f.z + this.vel.z * f.x) / sp;   // forward and right parts
+      this.mvz = damp(this.mvz, fz, 14, dt); this.mvx = damp(this.mvx, fx, 14, dt);
+    }
+    this.crouchK = damp(this.crouchK, this.crouch ? 1 : 0, 12, dt);
+    this.airK = damp(this.airK, this.grounded || this.climb || this.swimming ? 0 : 1, 10, dt);
+    this.lieK = damp(this.lieK, (!this.alive || this.sleeping) ? 1 : 0, this.alive ? 4 : 5.5, dt);
+    this.swimK = damp(this.swimK, this.swimming ? 1 : 0, 6, dt);
+    this.climbK = damp(this.climbK, this.climb ? 1 : 0, 10, dt);
+    this.sprintK = damp(this.sprintK, this.sprinting ? 1 : 0, 9, dt);
+    this.bowK = damp(this.bowK, (a.type === 'draw' || this.aiming) && this.item === 'bow' ? 1 : 0, 12, dt);
+    this.flinchK = Math.max(0, this.flinchK - dt * 4.2);
+    this.flashK = Math.max(0, this.flashK - dt * 9);
+    this.kickK = Math.max(0, this.kickK - dt * 5);
+    Rig.solve(this, dt);
+    // where the blade has just been, for the ribbon it leaves in the air (fx.js)
+    const tr = this.trail || (this.trail = []);
+    if (a.type === 'attack' && a.t >= a.w - 0.03 && a.t <= a.w + a.r + 0.03 && this.item !== 'bow') {
+      const s = tr.length >= 11 ? tr.shift() : { a: V(), b: V(), t: 0 };
+      s.a.copy(this.wp.b0).lerp(this.wp.b1, 0.55); s.b.copy(this.wp.b1); s.t = 0;
+      tr.push(s);
+    }
+    for (let i = 0; i < tr.length; i++) tr[i].t += dt;
+    while (tr.length && tr[0].t > 0.17) tr.shift();
+  };
+
+  // ------------------------------------------------------------------ match start
+  P.reset = function (x, y, z, yaw) {
+    this.pos.set(x, y, z); this.ppos.set(x, y, z); this.vel.set(0, 0, 0); this.yaw = yaw; this.pitch = 0;
+    this.alive = true; this.hp = T.HP; this.stamina = T.STAMINA; this.hunger = 100; this.rest = 100; this.poison = null; this.sickT = 0;
+    this.belt = [null, null, null, null]; this.pack = null; this.sel = 0; this.arrowsN = 0; this.hasPack = false; this.item = null;
+    this.climb = null; this.sleeping = false; this.swimming = false; this.crouch = false; this.grounded = true; this.kills = 0; this.deadT = 0;
+    this.lieK = 0; this.lastHitBy = null; this.hidden = false; this.wp.fresh = false;
+    this.act = { type: 'idle', t: 0, seq: ++this.actSeq, t0: HK.now() };
+    this.changed();
+  };
+})();

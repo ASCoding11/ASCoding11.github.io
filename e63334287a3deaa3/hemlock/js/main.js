@@ -1,0 +1,421 @@
+/*
+ * Hemlock: the page's main loop. Sets up three.js, reads the keyboard, mouse and touch controls into the local
+ * player's input object, steps the simulation at a fixed 60 times a second (so fights play the same at any frame
+ * rate), moves the over-the-shoulder camera, and draws.
+ *
+ * Testing: open with ?test to get window.__HK__ (step the simulation by hand, press keys, read a snapshot);
+ * ?bots=N sets how many bots a solo match has; ?seed=N fixes the loot and fog; ?t=N starts N seconds in.
+ */
+(function () {
+  'use strict';
+  const HK = window.HK, T = HK.TUNING, W = HK.World, M = HK.Match, UI = HK.UI, clamp = HK.clamp, damp = HK.damp;
+  const G = HK.Game = { paused: false, manual: false };
+  const STEP = 1 / 60;
+  let renderer, scene, camera, canvas, acc = 0, last = 0, simMs = 0, frames = 0;
+  let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0;
+  const keys = {}, edge = {};
+  let mouseL = false, mouseR = false;
+  const dir = new THREE.Vector3(), right = new THREE.Vector3(), pivot = new THREE.Vector3(), aim = new THREE.Vector3(), _v = new THREE.Vector3(), _p = new THREE.Vector3(), _ip = new THREE.Vector3();
+  let target = null;
+
+  // solo matches run on their own clock (so pausing really pauses); online everyone shares the server's time
+  HK.now = () => M.mode === 'online' ? Date.now() + HK.clockOffset : simMs;
+
+  function quality() {
+    let q = HK.settings.quality;
+    if (q === 'auto') q = HK.isTouch ? 'low' : 'medium';
+    return { low: { pr: 0.85, aa: false, shadow: 0 }, medium: { pr: 1, aa: true, shadow: 1024 }, high: { pr: 1.5, aa: true, shadow: 2048 } }[q] || { pr: 1, aa: true, shadow: 1024 };
+  }
+  G.applyQuality = function () {
+    const q = quality(), sun = HK.Sky.sun;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * q.pr > 1.5 ? 1.5 : Math.min(window.devicePixelRatio || 1, 2) * q.pr);
+    renderer.shadowMap.enabled = q.shadow > 0;
+    sun.castShadow = q.shadow > 0; W.shadows = q.shadow > 0;
+    if (q.shadow && sun.shadow.mapSize.x !== q.shadow) { sun.shadow.mapSize.set(q.shadow, q.shadow); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
+    scene.traverse(o => { if (o.material) o.material.needsUpdate = true; });
+    let ql = HK.settings.quality;
+    if (ql === 'auto') ql = HK.isTouch ? 'low' : 'medium';
+    if (ql !== G.coverQ) { G.coverQ = ql; HK.Cover.build(scene, ql); }
+    W.lodNear = ql === 'low' ? 62 : ql === 'high' ? 112 : 88;
+    HK.Body.hiDist = ql === 'low' ? 9 : ql === 'high' ? 26 : 16;
+  };
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+
+  G.init = function () {
+    canvas = document.getElementById('gl');
+    const q = quality();
+    renderer = G.renderer = new THREE.WebGLRenderer({ canvas, antialias: q.aa, powerPreference: 'high-performance' });
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.02;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    scene = G.scene = new THREE.Scene();
+    camera = G.camera = new THREE.PerspectiveCamera(62, 1, 0.12, 900);
+    HK.Sky.init(scene);
+    W.init(); W.build(scene);
+    HK.Items.build(scene); HK.Rig.build(scene); HK.FX.build(scene); HK.FX.buildExtras(scene); HK.Arena.build(scene);
+    G.applyQuality();
+    resize();
+    window.addEventListener('resize', resize);
+    input();
+    UI.init();
+    UI.show('menu');
+    HK.on('died', (text, place) => { endTimer = 2.4; G.endInfo = ['You fell', text + '. You placed ' + place + ' of ' + M.chars.length + '.', true]; });
+    HK.on('matchEnd', (w, mine) => {
+      if (mine) { endTimer = 1.6; G.endInfo = ['Last one standing', 'The forest is yours. ' + (M.me ? M.me.kills : 0) + ' felled.', false]; HK.Sfx.play('win'); }
+      else if (M.me && !M.me.alive) { G.endInfo = ['You fell', (w ? w.name + ' is the last one standing.' : 'Nobody walked out.'), true]; if (UI.screen === 'end' || !UI.screen) endTimer = Math.max(endTimer, 0.5); }
+    });
+    // Feedback in three sizes, so the whole game stays in proportion: a little shake for small things, shake and a
+    // short freeze for a solid hit, more of both for the big moments. Shake is "trauma": hits add to it, it drains away
+    // in real time, and the camera moves by its square (light hits barely move it, heavy ones punch).
+    HK.on('hurt', (dmg, quiet, cl) => {
+      if (quiet) return;
+      G.feedback(dmg > 30 ? 'large' : 'medium');
+      const me = M.me;
+      if (me && cl && cl.ax != null) UI.dmgDir(HK.wrap(Math.atan2(cl.ax - me.pos.x, cl.az - me.pos.z) - camYaw));
+    });
+    HK.on('hitmark', (out, part) => G.feedback(part === 'head' ? 'large' : 'medium'));
+    HK.on('combat', what => G.feedback(what === 'parry' || what === 'parried' ? 'large' : what === 'clash' ? 'medium' : 'small'));
+    HK.on('kill', () => G.feedback('large'));
+    if (HK.params.has('test')) hooks();
+    requestAnimationFrame(frame);
+    if (HK.params.has('solo')) G.startSolo('Tester');
+  };
+
+  const TIER = { small: [0.16, 0], medium: [0.36, 0.05], large: [0.7, 0.11] };   // [trauma added, seconds of freeze]
+  G.feedback = function (tier) {
+    const t = TIER[tier] || TIER.small;
+    trauma = Math.min(1, trauma + t[0]);
+    if (t[1]) M.hitstop(t[1]);
+  };
+
+  // ------------------------------------------------------------------ matches
+  G.startSolo = function (name) {
+    M.net = null; M.mode = 'solo'; G.paused = false;
+    const seed = HK.params.has('seed') ? +HK.params.get('seed') : (Math.random() * 1e9) | 0;
+    const n = HK.params.has('bots') ? clamp(+HK.params.get('bots'), 0, 11) : 11;
+    const r = HK.rng(seed + 1), names = M.BOT_NAMES.slice().sort(() => r() - 0.5);
+    const roster = [{ id: 'me', name: name || 'Contender', color: M.COLORS[0], owned: true, local: true }];
+    for (let i = 0; i < n; i++) roster.push({ id: 'bot' + i, name: names[i], color: M.COLORS[(i + 1) % M.COLORS.length], bot: true, owned: true, skill: 0.22 + 0.68 * r() });
+    const skip = HK.params.has('t') ? +HK.params.get('t') : 0;
+    M.start({ seed, roster, t0: HK.now() + (skip ? -skip : T.COUNTDOWN) * 1000, isHost: true, mode: 'solo' });
+    G.lastName = name;
+    enter();
+  };
+  function enter() {
+    UI.show('');
+    const me = M.me;
+    if (me) { camYaw = me.yaw; camPitch = -0.2; }
+    endTimer = 0; G.endInfo = null;
+    G.relock();
+    // the first couple of matches: the essentials, while you wait on your stone
+    const st = HK.settings;
+    if ((st.tips || 0) < 2 && !HK.params.has('test')) {
+      st.tips = (st.tips || 0) + 1; HK.saveSettings();
+      const id = M.id, tips = HK.isTouch
+        ? ['Hit swings. Block raises your guard: raise it just as a swing comes in and you parry.', 'Use picks things up and climbs trees. Log is the logbook: check it before you eat anything.', 'Map shows the fog wall. Stay inside it.']
+        : ['Left click swings. Right click raises your guard: raise it just as a swing comes in and you parry.', 'E picks things up and climbs trees. L is the logbook: check it before you eat anything.', 'M shows the fog wall. Stay inside it.'];
+      tips.forEach((t, i) => setTimeout(() => { if (M.id === id && M.phase !== 'menu') UI.msg(t); }, 600 + i * 3400));
+    }
+  }
+  G.enter = enter;
+  G.again = function () { if (M.mode === 'online' && HK.Net.room) HK.Net.backToLobby(); else G.startSolo(G.lastName); };
+  G.toMenu = function () {
+    if (HK.Net.room) HK.Net.leave();
+    M.phase = 'menu'; M.chars.length = 0; M.animals.length = 0; M.me = null; M.net = null; M.mode = 'solo'; G.paused = false;
+    HK.Body.clear(scene);
+    HK.Items.clear(); HK.FX.clear(); HK.Arena.clear(); HK.Combat.arrows.length = 0;
+    document.getElementById('sleep').classList.remove('on');
+    UI.show('menu');
+  };
+  G.joinRoom = function (name, code) {
+    const err = document.getElementById('menuErr');
+    code = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
+    if (!code) { err.textContent = 'Type a room code first (anything you like), then share it.'; return; }
+    err.textContent = 'Connecting…';
+    HK.Net.join(name, code).then(() => { err.textContent = ''; }, e => { err.textContent = e && e.message ? e.message : 'Could not connect.'; });
+  };
+  G.startOnline = function (bots) { HK.Net.hostStart(bots); };
+  G.pause = function (on) {
+    G.paused = on;
+    if (on) { document.getElementById('pauseNote').hidden = M.mode !== 'online'; UI.show('pause'); }
+    else { UI.show(''); G.relock(); }
+  };
+  G.relock = function () {
+    if (HK.isTouch || UI.screen || UI.packOpen || M.phase === 'menu') return;
+    try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => { lookFree = true; }); } catch (e) { lookFree = true; }
+  };
+
+  // ------------------------------------------------------------------ input
+  function input() {
+    window.addEventListener('keydown', e => {
+      if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+      const c = e.code;
+      if (c === 'Tab') { e.preventDefault(); if (!e.repeat) UI.togglePack(); return; }
+      if (c === 'Space' || c.startsWith('Arrow')) e.preventDefault();
+      if (e.repeat) return;
+      keys[c] = true;
+      const me = M.me;
+      if (c === 'Space') edge.jump = true;
+      else if (c === 'KeyE') edge.use = true;
+      else if (c === 'KeyQ') edge.drop = true;
+      else if (c === 'KeyG') edge.throwIt = true;
+      else if (c === 'KeyR') edge.eat = true;
+      else if (c === 'KeyZ') edge.sleep = true;
+      else if (c === 'KeyF') edge.heavy = true;
+      else if (c === 'KeyL' || c === 'ArrowUp') UI.toggleLog();
+      else if (c === 'KeyM') UI.toggleMap();
+      else if (c === 'ArrowDown') UI.toggleLog(false);
+      else if (c === 'ArrowLeft') UI.logFlip(-1);
+      else if (c === 'ArrowRight') UI.logFlip(1);
+      else if (/^Digit[1-4]$/.test(c) && me && me.alive) me.select(+c.slice(5) - 1);
+      else if (c === 'Escape') { if (UI.packOpen) UI.togglePack(false); else if (!UI.screen && M.phase !== 'menu') G.pause(true); else if (UI.screen === 'pause') G.pause(false); }
+      else if (c === 'KeyP' && HK.params.has('test')) G.pause(!G.paused);
+    });
+    window.addEventListener('keyup', e => { keys[e.code] = false; });
+    window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; mouseL = mouseR = false; });
+    canvas.addEventListener('mousedown', e => {
+      HK.Sfx.unlock();
+      if (UI.screen || M.phase === 'menu') return;
+      if (!HK.isTouch && !document.pointerLockElement && !lookFree) { G.relock(); return; }
+      const me = M.me;
+      if (e.button === 0) { mouseL = true; edge.attack = true; if (me && !me.alive) cycleSpec(); }
+      else if (e.button === 2) mouseR = true;
+    });
+    window.addEventListener('mouseup', e => { if (e.button === 0) mouseL = false; else if (e.button === 2) mouseR = false; });
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    window.addEventListener('mousemove', e => {
+      if (!(document.pointerLockElement === canvas || lookFree) || UI.screen || UI.packOpen) return;
+      const s = 0.0023 * HK.settings.sens;
+      camYaw = HK.wrap(camYaw - e.movementX * s);
+      camPitch = clamp(camPitch - e.movementY * s * (HK.settings.invertY ? -1 : 1), -1.25, 1.2);
+    });
+    canvas.addEventListener('wheel', e => {
+      const me = M.me;
+      if (me && me.alive && !UI.screen) me.select((me.sel + (e.deltaY > 0 ? 1 : 3)) % 4);
+      e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('pointerlockchange', () => {
+      if (!document.pointerLockElement && !HK.isTouch && !lookFree && !UI.screen && !UI.packOpen && M.phase !== 'menu' && M.me && !G.manual) G.pause(true);
+    });
+    document.addEventListener('pointerlockerror', () => { lookFree = true; });
+  }
+  function cycleSpec() {
+    const alive = M.chars.filter(c => c.alive && c.present);
+    if (!alive.length) return;
+    const i = alive.findIndex(c => c.id === M.spec);
+    M.spec = alive[(i + 1) % alive.length].id;
+  }
+  function readInput(me) {
+    const inp = me.inp, tc = UI.touch, ui = UI.packOpen || !!UI.screen;
+    let mx = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0), mz = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
+    if (HK.isTouch) { mx += tc.mx; mz += tc.mz; }
+    inp.mx = clamp(mx, -1, 1); inp.mz = clamp(mz, -1, 1);
+    // the body faces what the reticle is on, so a thrust or an arrow goes where you aim even though the camera sits
+    // over your shoulder (far away this is the same as the camera's direction)
+    const ax = aim.x - me.pos.x, az = aim.z - me.pos.z, ad = Math.hypot(ax, az);
+    if (ad > 1 && !me.climb) { inp.yaw = Math.atan2(ax, az); inp.pitch = clamp(Math.atan2(aim.y - (me.pos.y + 1.3 - 0.35 * me.crouchK), ad), -1.2, 1.2); }
+    else { inp.yaw = camYaw; inp.pitch = camPitch; }
+    if ((HK.isTouch || HK.settings.assist) && (tc.atk || tc.blk || mouseL || mouseR || me.act.type === 'attack') && me.item !== 'bow') {
+      let best = null, bd = 3.7;
+      const scan = l => { for (const o of l) { if (o === me || !o.alive || o.hidden || (o.isAnimal && o.kind === 'deer')) continue; const dx = o.pos.x - me.pos.x, dz = o.pos.z - me.pos.z, d = Math.hypot(dx, dz); if (d < bd && Math.abs(HK.angDiff(Math.atan2(dx, dz), camYaw)) < 1.3) { bd = d; best = o; } } };
+      scan(M.chars); scan(M.animals);
+      if (best) { const ty = best.isAnimal ? best.J.sh.y : best.J.chest.y; inp.yaw = Math.atan2(best.pos.x - me.pos.x, best.pos.z - me.pos.z); inp.pitch = clamp(Math.atan2(ty - (me.pos.y + 1.3), Math.max(0.6, bd)), -1, 1); }
+    }
+    inp.sprint = !!(keys.ShiftLeft || keys.ShiftRight) || (tc.run && tc.mz > 0.6);
+    inp.crouch = !!(keys.KeyC || keys.ControlLeft) || tc.crouch;
+    inp.block = (mouseR || tc.blk) && !ui;
+    inp.attackHeld = (mouseL || tc.atk) && !ui;
+    inp.attack = !!(edge.attack || tc.atkEdge) && !ui;
+    inp.heavy = !!edge.heavy;
+    inp.jump = !!(edge.jump || tc.jump);
+    inp.drop = !!(edge.drop || tc.drop); inp.throwIt = !!(edge.throwIt || tc.throwIt); inp.sleep = !!(edge.sleep || tc.sleep); inp.eat = !!(edge.eat || tc.eat);
+    if ((edge.use || tc.use) && me.alive) {
+      if (me.sleeping) me.wake(); else M.interact(me, target);
+    }
+    me.aimPoint = aim;
+    for (const k in edge) edge[k] = false;
+    tc.atkEdge = tc.jump = tc.use = tc.eat = tc.sleep = tc.throwIt = tc.drop = false;
+  }
+
+  // a step taken standing (a lunge, a turn, catching a shove) is heard like any other
+  HK.on('footfall', () => HK.Sfx.play('step'));
+  // ------------------------------------------------------------------ the loop
+  function sim(dt) {
+    simMs += dt * 1000;
+    const me = M.me;
+    if (me && me.owned) {
+      readInput(me);
+      // footsteps
+      if (me.grounded && me.moveAmt > 0.5 && Math.floor(me.gait / Math.PI) !== stepPh) { stepPh = Math.floor(me.gait / Math.PI); HK.Sfx.play('step'); }
+    }
+    M.step(dt);
+    HK.FX.step(dt);
+    if (M.net) M.net.tick(dt);
+  }
+  function tick(dt) {
+    let scale = 1;
+    if (M.stop > 0) { M.stop -= dt; scale = 0.06; }
+    const running = M.phase !== 'menu' && !(G.paused && M.mode !== 'online');
+    if (running && !G.manual) {
+      acc += dt * scale;
+      let n = 0;
+      // up to 8 steps a frame, so the game keeps real time down to about 8 frames a second before it slows
+      while (acc >= STEP && n < 8) { sim(STEP); acc -= STEP; n++; }
+      if (n === 8) acc = 0;
+    }
+    if (G.noDraw) return;
+    if (endTimer > 0 && running) { endTimer -= dt; if (endTimer <= 0 && G.endInfo) UI.end(G.endInfo[0], G.endInfo[1], G.endInfo[2] && M.phase === 'play'); }
+    render(dt, running && !G.manual ? acc / STEP : 1);
+  }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.1, (now - last) / 1000 || 0);
+    last = now; frames++;
+    if (frames === 2) document.getElementById('loading').hidden = true;
+    tick(dt);
+  }
+
+  // ------------------------------------------------------------------ camera
+  function subjectOf() {
+    const me = M.me;
+    if (me && me.alive) return me;
+    let s = M.spec != null ? M.byId(M.spec) : null;
+    if (!s || !s.alive) { s = M.chars.find(c => c.alive && c.present) || null; M.spec = s ? s.id : null; }
+    return s || me;
+  }
+  function updateCamera(dt, alpha) {
+    const s = subjectOf(), tc = UI.touch;
+    if (HK.isTouch) {
+      const k = 0.0052 * HK.settings.sens;
+      camYaw = HK.wrap(camYaw - tc.lx * k); camPitch = clamp(camPitch - tc.ly * k * 0.8 * (HK.settings.invertY ? -1 : 1), -1.25, 1.2);
+      tc.lx = tc.ly = 0;
+    }
+    if (M.phase === 'menu' || !s) {
+      const a = performance.now() / 1000 * 0.05;
+      camera.position.set(Math.sin(a) * 44, W.CENTER_H + 13, Math.cos(a) * 44);
+      camera.lookAt(0, W.CENTER_H + 2.5, 0);
+      camera.fov = 58; camera.updateProjectionMatrix();
+      return;
+    }
+    const me = M.me, mine = s === me;
+    const bow = mine && me.item === 'bow' && (me.aiming || me.act.type === 'draw');
+    const wantDist = s.sleeping ? 5.2 : bow ? 1.6 : s.climb ? 3.6 : !s.alive ? 4.2 : 3.3;
+    const fov = bow ? 46 : s.sprintK > 0.5 ? 67 : 62;
+    if (Math.abs(camera.fov - fov) > 0.05) { camera.fov = damp(camera.fov, fov, 8, dt); camera.updateProjectionMatrix(); }
+    const cp = Math.cos(camPitch);
+    dir.set(Math.sin(camYaw) * cp, Math.sin(camPitch), Math.cos(camYaw) * cp);
+    right.set(-Math.cos(camYaw), 0, Math.sin(camYaw));
+    const py = 1.8 - 0.42 * s.crouchK - 1.2 * s.lieK - 0.6 * s.swimK;
+    pivotY = damp(pivotY, py, 10, dt);
+    // follow the body where it is drawn: in between the last two simulation steps
+    _ip.copy(s.ppos).lerp(s.pos, s.ppos.distanceToSquared(s.pos) < 1 ? alpha : 1);
+    pivot.set(_ip.x, _ip.y + pivotY, _ip.z);
+    // over the right shoulder, pulled in when something is on that side
+    const side = s.sleeping || !s.alive ? 0 : bow ? 0.42 : 0.52;
+    if (side > 0) {
+      const ts = W.ray(pivot.x, pivot.y, pivot.z, right.x, 0, right.z, side + 0.3, 0.12, 0.1, true);
+      pivot.addScaledVector(right, Math.max(0, Math.min(side, ts - 0.3)));
+    }
+    let d = W.ray(pivot.x, pivot.y, pivot.z, -dir.x, -dir.y, -dir.z, wantDist, 0.24, 0.1, true);
+    d = Math.max(0.3, d - 0.1);
+    camDist = d < camDist ? d : damp(camDist, d, 5, dt);
+    camera.position.copy(pivot).addScaledVector(dir, -camDist);
+    // the boom passes through tree trunks, but the lens never sits inside or right against one: it slides round
+    const tr = W.nearestTree(camera.position.x, camera.position.z, 0.5);
+    if (tr && camera.position.y < tr.y + tr.h * 0.8) {
+      const ex = camera.position.x - tr.x, ez = camera.position.z - tr.z, el = Math.hypot(ex, ez) || 1, want = tr.r + 0.5;
+      camera.position.x = tr.x + ex / el * want; camera.position.z = tr.z + ez / el * want;
+    }
+    _v.copy(camera.position).add(dir);
+    camera.lookAt(_v);
+    // shake: summed sines at unrelated rates (smooth, not a per-frame buzz), scaled by trauma squared; real time, so it
+    // keeps draining during a hit freeze instead of sticking off-centre
+    if (trauma > 0) {
+      trauma = Math.max(0, trauma - 1.5 * dt);
+      const k = trauma * trauma * (HK.settings.shake == null ? 1 : HK.settings.shake);
+      shakeT += dt * 30;
+      camera.position.addScaledVector(right, 0.11 * k * Math.sin(shakeT * 1.7));
+      camera.position.y += 0.08 * k * Math.sin(shakeT * 2.3);
+      camera.rotation.z += 0.028 * k * Math.sin(shakeT * 1.1);
+    }
+    if (mine) me.hidden = camDist < 0.65;
+    // what the reticle is on: the first solid thing, or a body in the way (used by the bow, throws and name tags)
+    _p.copy(camera.position).addScaledVector(dir, camDist + 0.4);
+    let t = W.ray(_p.x, _p.y, _p.z, dir.x, dir.y, dir.z, 160, 0, 0.5), hitName = null, hitHead = null;
+    for (const c of M.chars) {
+      if (c === s || !c.alive || c.hidden) continue;
+      _v.subVectors(c.J.chest, _p);
+      const along = _v.dot(dir);
+      if (along < 0 || along > t) continue;
+      const perp = Math.sqrt(Math.max(0, _v.lengthSq() - along * along));
+      if (perp < 0.55) { t = along; if (along < 42) { hitName = c.name; hitHead = c.J.head; } }
+    }
+    aim.copy(_p).addScaledVector(dir, t);
+    if (hitName) { _v.copy(hitHead); _v.y += 0.35; _v.project(camera); UI.tag(hitName, (_v.x * 0.5 + 0.5) * window.innerWidth, (-_v.y * 0.5 + 0.5) * window.innerHeight); }
+    else UI.tag(null);
+  }
+
+  function render(dt, alpha) {
+    if (alpha == null) alpha = 1;
+    updateCamera(dt, alpha);
+    if (G.freeCam) { const f = G.freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); camera.fov = f[6] || 40; camera.updateProjectionMatrix(); if (M.me) M.me.hidden = false; }
+    const menu = M.phase === 'menu';
+    HK.Sky.update(menu ? 45 : Math.max(0, M.time()), camera.position);
+    HK.Arena.draw(camera.position, dt);
+    const now = performance.now() / 1000;
+    W.update(camera.position, HK.Sky.fogFar, now);
+    HK.Cover.update(camera.position, now);
+    HK.Items.beginDraw();
+    HK.Rig.draw(M.chars, M.animals, camera.position, alpha);
+    HK.Items.drawLoose(camera.position, 130);
+    HK.Combat.drawArrows();
+    HK.Items.endDraw(); HK.Rig.endDraw();
+    HK.FX.drawExtras(M.chars, M.animals, camera.position);
+    HK.FX.draw(menu ? null : M.zone, performance.now() / 1000);
+    renderer.render(scene, camera);
+    const me = M.me;
+    if (!menu && me) {
+      target = me.alive ? M.target(me, camera.position, dir) : null;
+      if (me.alive) UI.prompt(target ? target.text : null, 'E');
+      else UI.prompt(M.phase === 'play' ? 'Watching ' + ((M.byId(M.spec) || {}).name || '') + ' · click for the next' : null, '');
+      UI.update(dt, me, camYaw, camera.position);
+    }
+    HK.Sfx.listener(camera.position.x, camera.position.y, camera.position.z, camYaw);
+    HK.Sfx.tick(dt, HK.Sky.night, !menu);
+  }
+
+  // ------------------------------------------------------------------ test hooks (?test)
+  function hooks() {
+    window.__HK__ = {
+      HK, G,
+      manual(on) { G.manual = on; },
+      nodraw(on) { G.noDraw = on; },
+      aim(x, y, z) { aim.set(x, y, z); },
+      step(n) { for (let i = 0; i < (n || 1); i++) sim(STEP); },
+      draw() { render(STEP); },
+      key(code, down) { keys[code] = down; },
+      press(name) { edge[name] = true; },
+      mouse(l, r) { mouseL = !!l; mouseR = !!r; if (l) edge.attack = true; },
+      look(yaw, pitch) { camYaw = yaw; if (pitch != null) camPitch = pitch; },
+      trauma() { return trauma; },
+      free(a) { G.freeCam = a || null; },
+      cam() { return { yaw: camYaw, pitch: camPitch, dist: camDist, x: camera.position.x, y: camera.position.y, z: camera.position.z }; },
+      snapshot() {
+        const me = M.me;
+        return { phase: M.phase, t: M.time(), alive: M.aliveCount(), items: HK.Items.list.size, animals: M.animals.length,
+          me: me && { x: me.pos.x, y: me.pos.y, z: me.pos.z, hp: me.hp, st: me.stamina, hu: me.hunger, re: me.rest, act: me.act.type, item: me.item, alive: me.alive, belt: me.belt.map(s => s && s.type), arrows: me.arrowsN },
+          chars: M.chars.map(c => ({ id: c.id, n: c.name, hp: Math.round(c.hp), alive: c.alive, item: c.item, x: Math.round(c.pos.x), z: Math.round(c.pos.z), act: c.act.type, st: c.ai ? c.ai.state : '' })) };
+      },
+      info() { return renderer.info.render; }
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    // let the "Growing the forest" line paint before the land is built
+    setTimeout(() => { try { G.init(); } catch (e) { console.error(e); document.getElementById('loadT').textContent = /WebGL/i.test(e.message) ? 'This browser has 3D graphics switched off, so the game can\'t draw. Try another browser or device.' : 'Something went wrong starting the game: ' + e.message; } }, 30);
+  });
+})();

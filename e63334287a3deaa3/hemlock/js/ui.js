@@ -1,0 +1,463 @@
+/*
+ * Hemlock: everything on the page that isn't the 3D view: the HUD (bars, belt, compass, fog-wall line, feed),
+ * the logbook, the backpack panel, the menus, and the touch controls.
+ * The game tells this file what happened through HK.on(...) events; this file never changes the simulation except
+ * through the same calls a key press makes (select a slot, drop, eat).
+ */
+(function () {
+  'use strict';
+  const HK = window.HK, T = HK.TUNING, clamp = HK.clamp;
+  const UI = HK.UI = { screen: 'loading', packOpen: false, logOpen: false, logPage: 0 };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // ------------------------------------------------------------------ icons (drawn here, no image files)
+  const berries = (a, b, l) => `<circle cx="12" cy="19" r="5" fill="${a}"/><circle cx="20" cy="20" r="5" fill="${b}"/><circle cx="16" cy="13" r="5" fill="${a}"/><ellipse cx="23" cy="8" rx="5" ry="2.4" fill="${l}" transform="rotate(-25 23 8)"/>`;
+  const cap = (c, dots) => `<rect x="13.5" y="16" width="5" height="10" rx="2" fill="#e9e2cf" stroke="#8a7f66" stroke-width=".6"/><path d="M5 17c0-12 22-12 22 0z" fill="${c}"/>` + (dots ? '<circle cx="11" cy="12" r="1.6" fill="#fff"/><circle cx="17" cy="9.5" r="1.6" fill="#fff"/><circle cx="21.5" cy="13" r="1.6" fill="#fff"/>' : '');
+  const ICON = {
+    knife: '<path d="M7 25l3 3 5-5-3-3z" fill="#6a4a30"/><path d="M12 20l3 3L27 8c1-2 0-3-2-2z" fill="#cfd4dc"/>',
+    sword: '<path d="M5 27l2 2 4-4-2-2z" fill="#5a3d2a"/><path d="M8 20l6 6 1.5-1.5-6-6z" fill="#8d939c"/><path d="M11 21l2 2L28 6l1-3-3 1z" fill="#cfd4dc"/>',
+    axe: '<path d="M6 28l2 2L24 10l-2-2z" fill="#8a6a44"/><path d="M18 5c4-2 8 0 10 4l-6 5-5-5z" fill="#b9bec6"/>',
+    spear: '<path d="M4 29l1.5 1.5L24 10l-1.5-1.5z" fill="#8a6a44"/><path d="M22 8l3 3 5-9z" fill="#cfd4dc"/>',
+    bow: '<path d="M9 4c12 3 16 15 13 25" fill="none" stroke="#8a6a44" stroke-width="2.6" stroke-linecap="round"/><path d="M9 4L22 29" stroke="#d8cfb8" stroke-width="1"/>',
+    arrows: '<path d="M6 27L24 7M9 29L27 10M4 24L21 5" stroke="#8a6a44" stroke-width="1.6"/><path d="M24 7l3-5 1 6zM27 10l3-4v6zM21 5l2-4 2 5z" fill="#b9bec6"/>',
+    arrow: '<path d="M6 27L25 7" stroke="#8a6a44" stroke-width="1.8"/><path d="M25 7l3-5 1 7z" fill="#b9bec6"/>',
+    backpack: '<rect x="8" y="9" width="16" height="19" rx="5" fill="#8a6a44"/><rect x="11" y="17" width="10" height="7" rx="2" fill="#6b5335"/><path d="M12 9c0-6 8-6 8 0" fill="none" stroke="#5a3d2a" stroke-width="2"/>',
+    bandage: '<rect x="6" y="11" width="20" height="11" rx="5.5" fill="#e9e6dc"/><circle cx="11.5" cy="16.5" r="2.4" fill="#b03a30"/>',
+    cure: '<path d="M6 22c4-8 9-3 12-8s7-3 8-6" fill="none" stroke="#4a443c" stroke-width="5" stroke-linecap="round"/>',
+    ration: '<rect x="6" y="11" width="20" height="12" rx="2" fill="#b89b6a"/><path d="M6 17h20M16 11v12" stroke="#5a3d2a" stroke-width="1.6"/>',
+    apple: '<circle cx="16" cy="18" r="8.5" fill="#b5372c"/><path d="M16 10c0-3 2-5 4-5" stroke="#6a4a30" stroke-width="1.6" fill="none"/><ellipse cx="20" cy="15" rx="3" ry="5" fill="#9bb04a" opacity=".55"/>',
+    meat: '<ellipse cx="14" cy="17" rx="9" ry="6.5" fill="#a8463f"/><rect x="20" y="15.5" width="9" height="3" rx="1.5" fill="#e9e6dc"/>',
+    sunberry: berries('#f2b21c', '#e98a16', '#5d9a3e'), duskberry: berries('#4a3c96', '#2d2466', '#35662c'),
+    redcap: cap('#c8382b', true), browncap: cap('#8a5a34', false),
+    marshbulb: '<ellipse cx="16" cy="21" rx="7" ry="6" fill="#e8e2c6" stroke="#8a7f66" stroke-width=".6"/><path d="M16 15c-1-5 0-8 1-10M16 15c2-4 4-6 6-7" stroke="#5d9a3e" stroke-width="2" fill="none" stroke-linecap="round"/>',
+    thornfruit: '<circle cx="16" cy="17" r="7" fill="#6f8f3a"/><path d="M16 10V5M9 17H4M23 17h5M11 12L7 8M21 12l4-4M11 22l-4 4M21 22l4 4M16 24v5" stroke="#44642a" stroke-width="1.8" stroke-linecap="round"/>'
+  };
+  UI.icon = t => '<svg viewBox="0 0 32 32" aria-hidden="true">' + (ICON[t] || '') + '</svg>';
+
+  // ------------------------------------------------------------------ messages
+  const lastMsg = { text: '', at: 0 };
+  UI.msg = function (text, tone) {
+    const now = performance.now();
+    if (text === lastMsg.text && now - lastMsg.at < 1500) return;
+    lastMsg.text = text; lastMsg.at = now;
+    const box = $('msgs'), d = document.createElement('div');
+    d.textContent = text; if (tone) d.className = tone;
+    box.prepend(d);
+    while (box.children.length > 4) box.lastChild.remove();
+    setTimeout(() => { d.style.opacity = 0; }, tone === 'bad' ? 5200 : 3200);
+    setTimeout(() => d.remove(), tone === 'bad' ? 5800 : 3800);
+  };
+  UI.feed = function (text) {
+    const box = $('feed'), d = document.createElement('div');
+    d.textContent = text;
+    box.prepend(d);
+    while (box.children.length > 5) box.lastChild.remove();
+    setTimeout(() => { d.style.opacity = 0; }, 7000);
+    setTimeout(() => d.remove(), 7700);
+  };
+  let bigT = 0;
+  UI.big = function (html, secs) { $('big').innerHTML = html; bigT = secs || 0; };
+  function flash(id, cls) { const e = $(id); e.className = ''; void e.offsetWidth; e.className = 'on ' + (cls || ''); }
+  UI.ctext = function (text, cls) { $('ctext').textContent = text; flash('ctext', cls); };
+
+  // ------------------------------------------------------------------ belt, backpack, logbook
+  let beltSig = '';
+  function slotHtml(s, i, sel, key) {
+    return '<div class="slot' + (sel ? ' sel' : '') + '" data-i="' + i + '" tabindex="-1">' + (key ? '<em>' + key + '</em>' : '') + (s ? UI.icon(s.type) + (s.n > 1 ? '<b>' + s.n + '</b>' : '') : '') + '</div>';
+  }
+  UI.belt = function (me) {
+    const sig = me.belt.map(s => s ? s.type + s.n : '-').join(',') + '|' + me.sel + '|' + me.arrowsN;
+    if (sig === beltSig) return;
+    beltSig = sig;
+    let h = '';
+    for (let i = 0; i < 4; i++) h += slotHtml(me.belt[i], i, i === me.sel, i + 1);
+    if (me.arrowsN > 0 || me.belt.some(s => s && s.type === 'bow')) h += '<div id="ammo">' + me.arrowsN + ' arrows</div>';
+    $('belt').innerHTML = h;
+    if (UI.packOpen) renderPack();
+  };
+  let pick = null;                         // the slot clicked first in the backpack panel: [group 0/1, index]
+  function renderPack() {
+    const me = HK.Match.me;
+    if (!me) return;
+    let h = '';
+    for (let i = 0; i < 4; i++) h += slotHtml(me.belt[i], '0:' + i, i === me.sel, i + 1);
+    $('packBelt').innerHTML = h;
+    h = '';
+    if (me.pack) for (let i = 0; i < me.pack.length; i++) h += slotHtml(me.pack[i], '1:' + i, false, '');
+    $('packBag').innerHTML = h;
+    $('packBag').hidden = !me.pack;
+    let info = me.pack ? 'Click a thing, then another place to move it there.' : 'No backpack yet: you carry four things on your belt. A backpack holds six more.';
+    if (pick) {
+      const g = pick[0] ? me.pack : me.belt, s = g && g[pick[1]];
+      const el = document.querySelector('#pack .slot[data-i="' + pick[0] + ':' + pick[1] + '"]');
+      if (el) el.classList.add('pick');
+      if (s) { const d = HK.ITEMS[s.type]; info = d.name + (s.n > 1 ? ' ×' + s.n : '') + (d.kind === 'food' ? ' — food. Check the logbook before you eat it.' : d.kind === 'heal' ? ' — heals a good part of your health.' : d.kind === 'cure' ? ' — cures poison.' : ''); }
+    }
+    $('packInfo').textContent = info;
+    const s = pick && ((pick[0] ? me.pack : me.belt) || [])[pick[1]];
+    $('packUse').disabled = !s; $('packDrop').disabled = !s;
+    $('packUse').textContent = s ? (HK.ITEMS[s.type].kind === 'food' ? 'Eat' : HK.ITEMS[s.type].kind === 'weapon' ? 'Hold' : 'Use') : 'Use';
+  }
+  UI.togglePack = function (on) {
+    const me = HK.Match.me;
+    on = on == null ? !UI.packOpen : on;
+    if (on && (!me || !me.alive || UI.screen)) return;
+    UI.packOpen = on; pick = null;
+    $('pack').hidden = !on;
+    if (on) { renderPack(); if (document.pointerLockElement) document.exitPointerLock(); }
+    else HK.Game.relock();
+  };
+  function packClick(e) {
+    const el = e.target.closest('.slot');
+    const me = HK.Match.me;
+    if (!el || !me) return;
+    const p = el.dataset.i.split(':').map(Number);
+    if (pick && (pick[0] !== p[0] || pick[1] !== p[1])) {
+      const ga = pick[0] ? me.pack : me.belt, gb = p[0] ? me.pack : me.belt, a = ga[pick[1]], b = gb[p[1]];
+      if (a && b && a.type === b.type && (HK.ITEMS[a.type].stack || 1) > 1) { const k = Math.min(HK.ITEMS[a.type].stack - b.n, a.n); b.n += k; a.n -= k; if (a.n <= 0) ga[pick[1]] = null; }
+      else { ga[pick[1]] = b; gb[p[1]] = a; }
+      pick = null; me.refreshItem(); me.wp.fresh = false; me.changed();
+    } else pick = pick ? null : p;
+    renderPack();
+  }
+  function packUse() {
+    const me = HK.Match.me;
+    if (!pick || !me) return;
+    const g = pick[0] ? me.pack : me.belt, s = g[pick[1]];
+    if (!s) return;
+    const d = HK.ITEMS[s.type];
+    if (d.kind === 'weapon') {
+      if (pick[0]) { const held = me.belt[me.sel]; me.belt[me.sel] = s; g[pick[1]] = held; me.refreshItem(); me.wp.fresh = false; me.changed(); }
+      else me.select(pick[1]);
+    } else if (me.consume(d.kind, s.type)) { UI.togglePack(false); return; }
+    pick = null; renderPack();
+  }
+  function packDrop() {
+    const me = HK.Match.me;
+    if (!pick || !me) return;
+    me.dropStack(me.takeFromSlot(pick[0] ? me.pack : me.belt, pick[1]));
+    pick = null; renderPack();
+  }
+
+  const LOOK = { sunberry: 'yellow-orange berries, by bushes', duskberry: 'dark violet berries, by bushes', redcap: 'red cap with white spots, under trees', browncap: 'plain brown cap, under trees', marshbulb: 'white bulb with green shoots, at the water', thornfruit: 'green and spiky, among rocks' };
+  function renderLog() {
+    const M = HK.Match, p = UI.logPage;
+    let h = '';
+    if (p === 0) {
+      h = '<h3>Forage in this arena</h3>';
+      for (const t of HK.FORAGE) {
+        const tox = M.toxic[t] || 0;
+        h += '<div class="row">' + UI.icon(t) + '<div><b>' + HK.ITEMS[t].name + '</b><span class="v ' + (tox === 2 ? 'no">DEADLY. Do not eat.' : tox === 1 ? 'ill">Makes you sick.' : 'ok">Safe to eat.') + '</span><br><span style="font-size:17px;opacity:.75">' + LOOK[t] + '</span></div></div>';
+      }
+    } else if (p === 1) {
+      h = '<h3>Always safe</h3><div class="row">' + UI.icon('apple') + '<div><b>Wild apple</b>under oaks</div></div><div class="row">' + UI.icon('ration') + '<div><b>Dried ration</b>from the stone ring and caches</div></div><div class="row">' + UI.icon('meat') + '<div><b>Raw meat</b>from deer, boar and wolves</div></div>' +
+        '<h3 style="margin-top:10px">If you eat the wrong thing</h3><div class="row">' + UI.icon('cure') + '<div><b>Charcoal root</b>cures poison. Deadly food kills in about a quarter of a minute without it.</div></div><div class="row">' + UI.icon('bandage') + '<div><b>Bandage</b>mends wounds, not poison.</div></div>';
+    } else if (p === 2) {
+      h = '<h3>Beasts</h3><p><b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.</p><p><b>Boars</b> charge anyone who comes close. They cannot turn quickly, so step aside, then strike while they catch their breath.</p><p><b>Deer</b> run. Their meat is worth the arrow.</p>';
+    } else if (p === 4) {
+      h = '<h3>The arena itself</h3><p><b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.</p><p><b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.</p><p><b>Wildfire.</b> A line of flame, slower than a run. Get ahead of it or into water. Burnt ground is safe.</p><p><b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.</p><p><b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.</p>';
+    } else {
+      h = '<h3>Staying alive</h3><p>A swing must pass through someone to hurt them. Raise your guard as a blade comes in. Raise it at the last moment and you <b>parry</b>: they stagger, and your next cut is quick.</p><p>Blocking costs stamina. With none left, your guard breaks.</p><p>Two swings that meet <b>clash</b>. Nobody is hurt.</p><p>Sleep at night to rest, somewhere wolves cannot reach.</p>';
+    }
+    h += '<nav><button id="logPrev" aria-label="Previous page">&#8249;</button><span>Page ' + (p + 1) + ' of 5</span><button id="logShut">Close</button><button id="logNext" aria-label="Next page">&#8250;</button></nav>';
+    $('logbook').innerHTML = h;
+  }
+  UI.toggleLog = function (on) {
+    on = on == null ? !UI.logOpen : on;
+    if (on && UI.screen) return;
+    UI.logOpen = on;
+    if (on) renderLog();
+    $('logbook').classList.toggle('on', on);
+  };
+  UI.logFlip = function (d) { UI.logPage = (UI.logPage + d + 5) % 5; if (UI.logOpen) renderLog(); };
+
+  // ------------------------------------------------------------------ the map (north up)
+  let mapBg = null, mapT = 0;
+  UI.mapOpen = false;
+  function drawMap() {
+    const M = HK.Match, me = M.me, W = HK.World, cv = $('mapCv'), ctx = cv.getContext('2d'), S = cv.width;
+    if (!mapBg) mapBg = W.mapImage(230);
+    const px = v => (v + W.HALF) / W.SIZE * S;
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(mapBg, 0, 0, S, S);
+    // the stone ring
+    ctx.fillStyle = '#e0863a'; ctx.beginPath(); ctx.arc(px(0), px(0), 4, 0, 7); ctx.fill();
+    const z = M.zone;
+    if (z) {
+      // fog outside the wall
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, S, S); ctx.moveTo(px(z.x) + z.r / W.SIZE * S, px(z.z)); ctx.arc(px(z.x), px(z.z), z.r / W.SIZE * S, 0, Math.PI * 2, true); ctx.closePath(); ctx.fillStyle = 'rgba(214,226,230,0.5)'; ctx.fill('evenodd'); ctx.restore();
+      ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(px(z.x), px(z.z), z.r / W.SIZE * S, 0, 7); ctx.stroke();
+      if (z.nr < z.r - 1) { ctx.setLineDash([6, 5]); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(px(z.nx), px(z.nz), z.nr / W.SIZE * S, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    }
+    // what the arena has let loose: a patch in its colour (a wildfire also shows how far its front has come)
+    const AR = HK.Arena, tm = M.time();
+    ctx.font = '700 12px "Barlow Condensed", sans-serif'; ctx.textAlign = 'center';
+    for (const e of AR.events) {
+      if (!e.placed || e.done || tm < e.ta || tm > e.te) continue;
+      const d = AR.DEF[e.kind], cx = px(e.x), cy = px(e.z), rr = e.r / W.SIZE * S;
+      ctx.globalAlpha = 0.3; ctx.fillStyle = d.map; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.fill();
+      ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.strokeStyle = d.map; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.stroke();
+      if (e.kind === 'fire') {
+        const s = clamp(AR.frontAt(e, tm), -e.r, e.r), half = Math.sqrt(Math.max(0, e.r * e.r - s * s));
+        ctx.lineWidth = 3; ctx.strokeStyle = '#ffd24a'; ctx.beginPath();
+        ctx.moveTo(px(e.x + e.ux * s - e.uz * half), px(e.z + e.uz * s + e.ux * half)); ctx.lineTo(px(e.x + e.ux * s + e.uz * half), px(e.z + e.uz * s - e.ux * half)); ctx.stroke();
+      }
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeText(d.name, cx, cy + 4); ctx.fillStyle = '#fff'; ctx.fillText(d.name, cx, cy + 4);
+    }
+    // landmarks, by name
+    ctx.font = '600 12px "Barlow Condensed", sans-serif'; ctx.textAlign = 'center';
+    for (const l of (W.landmarks || [])) {
+      ctx.fillStyle = '#1b1b1b'; ctx.beginPath(); ctx.arc(px(l.x), px(l.z), 3.2, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px(l.x), px(l.z), 2, 0, 7); ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.strokeText(l.name, px(l.x), px(l.z) - 7); ctx.fillStyle = '#fff'; ctx.fillText(l.name, px(l.x), px(l.z) - 7);
+    }
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.strokeText('Stone Ring', px(0), px(0) - 8); ctx.fillStyle = '#fff'; ctx.fillText('Stone Ring', px(0), px(0) - 8);
+    const s = me && me.alive ? me : M.byId(M.spec);
+    if (s) {
+      // you: an arrow pointing the way you face (yaw 0 faces south, +z, which is down the map)
+      ctx.save(); ctx.translate(px(s.pos.x), px(s.pos.z)); ctx.rotate(-s.yaw);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, 10); ctx.lineTo(6.5, -7); ctx.lineTo(0, -3.5); ctx.lineTo(-6.5, -7); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '700 15px "Barlow Condensed", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('N', S / 2, 16);
+  }
+  UI.toggleMap = function (on) {
+    on = on == null ? !UI.mapOpen : on;
+    if (on && (UI.screen || !HK.Match.me)) return;
+    UI.mapOpen = on; $('map').hidden = !on;
+    if (on) drawMap();
+  };
+
+  // ------------------------------------------------------------------ screens
+  UI.show = function (name) {
+    UI.screen = name || '';
+    for (const id of ['menu', 'lobby', 'end', 'pause']) $(id).hidden = id !== name;
+    $('loading').hidden = name !== 'loading';
+    $('hud').hidden = !!name && name !== 'end' && name !== 'pause';
+    $('touch').hidden = !HK.isTouch || !!name;
+    if (name) { if (UI.packOpen) { UI.packOpen = false; $('pack').hidden = true; } UI.toggleLog(false); UI.toggleMap(false); }
+    if (name && document.pointerLockElement) document.exitPointerLock();
+  };
+  UI.lobby = function (players, isHost, code, note) {
+    $('code').textContent = code;
+    $('plist').innerHTML = players.map(p => '<li><i style="background:#' + ('000000' + p.color.toString(16)).slice(-6) + '"></i>' + esc(p.name) + (p.host ? '<em>host</em>' : '') + '</li>').join('');
+    $('btnStart').hidden = !isHost; $('sBots').disabled = !isHost;
+    $('lobbyNote').textContent = note || (isHost ? 'Share the code. Up to 12 can play. You start the match.' : 'Waiting for the host to start the match.');
+  };
+  UI.end = function (title, line, canWatch) {
+    $('endTitle').textContent = title; $('endLine').textContent = line;
+    $('btnWatch').hidden = !canWatch;
+    UI.show('end');
+  };
+
+  // ------------------------------------------------------------------ every frame
+  const COMPASS = [['S', 0, 1], ['SE', Math.PI / 4, 0], ['E', Math.PI / 2, 1], ['NE', Math.PI * 0.75, 0], ['N', Math.PI, 1], ['NW', -Math.PI * 0.75, 0], ['W', -Math.PI / 2, 1], ['SW', -Math.PI / 4, 0]];
+  let cmp = null, cache = {};
+  function set(id, prop, v) { const k = id + prop; if (cache[k] === v) return; cache[k] = v; const e = $(id); if (prop === 'text') e.textContent = v; else if (prop === 'w') e.style.width = v; else if (prop === 'cls') e.className = v; else if (prop === 'op') e.style.opacity = v; else if (prop === 'html') e.innerHTML = v; }
+  const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+  UI.update = function (dt, me, camYaw, view) {
+    const M = HK.Match;
+    if (bigT > 0) { bigT -= dt; if (bigT <= 0) $('big').innerHTML = ''; }
+    if (!me) return;
+    if (UI.mapOpen) { mapT -= dt; if (mapT <= 0) { mapT = 0.25; drawMap(); } }
+    if (M.phase === 'count') {
+      const left = -M.time();
+      UI.big(left > 0 ? Math.ceil(left) + '<small>You start with nothing. Pick what you will run for.</small>' : '', 0);
+    }
+    set('bHp', 'w', clamp(me.hp, 0, 100) + '%');
+    set('bSt', 'w', clamp(me.stamina, 0, 100) + '%');
+    set('bHu', 'w', clamp(me.hunger, 0, 100) + '%');
+    set('bRe', 'w', clamp(me.rest, 0, 100) + '%');
+    const bars = UI.bars || (UI.bars = document.querySelectorAll('#vitals .bar'));
+    const low = [me.hp < 30, false, me.hunger < 15, me.rest < T.TIRED_AT];
+    for (let i = 0; i < 4; i++) { const k = 'low' + i; if (cache[k] !== low[i]) { cache[k] = low[i]; bars[i].classList.toggle('low', low[i]); } }
+    UI.belt(me);
+    set('aliveN', 'text', String(M.aliveCount()));
+    set('killN', 'text', String(me.kills));
+    set('clock', 'text', M.phase === 'count' ? 'Get ready' : HK.Sky.clockText());
+    // the fog wall
+    const z = M.zone;
+    if (z && M.phase !== 'count') {
+      const out = me.alive && me.inFog;
+      const txt = out ? 'You are in the fog. Get back inside the wall.' : z.shrinking ? 'The fog is closing in' : z.nextIn > 0 ? 'Fog closes in ' + mmss(z.nextIn) : 'The fog has closed';
+      set('zoneLine', 'text', txt); set('zoneLine', 'cls', out ? 'bad' : '');
+      set('fogv', 'op', out ? 0.75 : 0);
+    } else { set('zoneLine', 'text', ''); set('fogv', 'op', 0); }
+    // what the arena has let loose nearest to you
+    const hp = me.alive ? me.pos : (view || me.pos), tn = M.time(), hz = M.phase === 'play' ? HK.Arena.nearest(hp.x, hp.z, tn) : null;
+    if (hz) {
+      const d = HK.Arena.DEF[hz.kind], dist = Math.hypot(hz.x - hp.x, hz.z - hp.z), secs = Math.ceil(hz.ts - tn);
+      const inside = hz.kind !== 'pack' && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === hz;
+      const far = Math.round(Math.max(0, dist - (hz.kind === 'pack' ? 0 : hz.r)) / 5) * 5 + ' m ' + HK.Arena.dirName(Math.atan2(hz.x - hp.x, hz.z - hp.z));
+      set('hazLine', 'text', d.name + (hz.kind === 'pack' ? (secs > 0 ? ' · ' + far + ' · ' + secs + ' s' : ' · on the hunt') : inside ? ' · you are in it' + (secs > 0 ? ' · ' + secs + ' s' : '') : ' · ' + far + (secs > 0 ? ' · ' + secs + ' s' : '')));
+      set('hazLine', 'cls', inside ? 'bad' : '');
+    } else set('hazLine', 'text', '');
+    // compass
+    if (!cmp) {
+      cmp = [];
+      const box = $('compass');
+      for (const c of COMPASS) { const s = document.createElement('span'); s.textContent = c[0]; if (c[2]) s.className = 'card'; box.appendChild(s); cmp.push({ el: s, a: c[1] }); }
+      const mk = document.createElement('span'); mk.className = 'mk'; mk.textContent = '◆ ring'; box.appendChild(mk); cmp.ring = mk;
+      const zn = document.createElement('span'); zn.className = 'mk zn'; zn.textContent = '● safe'; box.appendChild(zn); cmp.zone = zn;
+      const hm = document.createElement('span'); hm.className = 'mk hz'; hm.textContent = '▲ danger'; box.appendChild(hm); cmp.haz = hm;
+    }
+    const w = $('compass').clientWidth || 300, pxr = w / 2.6;
+    const place = (el, a, show) => { const d = HK.wrap(a - camYaw); if (show === false || Math.abs(d) > 1.35) { el.style.display = 'none'; } else { el.style.display = ''; el.style.left = (w / 2 - d * pxr) + 'px'; } };
+    for (const c of cmp) place(c.el, c.a);
+    const p = view || me.pos;
+    place(cmp.ring, Math.atan2(-p.x, -p.z), Math.hypot(p.x, p.z) > 40);
+    if (z) place(cmp.zone, Math.atan2(z.nx - p.x, z.nz - p.z), z.nr < 290 && Math.hypot(z.nx - p.x, z.nz - p.z) > z.nr * 0.6);
+    place(cmp.haz, hz ? Math.atan2(hz.x - p.x, hz.z - p.z) : 0, !!hz && Math.hypot(hz.x - p.x, hz.z - p.z) > (hz.kind === 'pack' ? 6 : hz.r * 0.5));
+    // markers that point the same way: keep the more urgent one, and let it cover the letter underneath
+    const mks = [cmp.haz, cmp.zone, cmp.ring], shown = el => el.style.display !== 'none', at = el => parseFloat(el.style.left);
+    for (let i = 1; i < 3; i++) for (let j = 0; j < i; j++) if (shown(mks[i]) && shown(mks[j]) && Math.abs(at(mks[i]) - at(mks[j])) < 70) mks[i].style.display = 'none';
+    for (const c of cmp) if (shown(c.el)) for (const m of mks) if (shown(m) && Math.abs(at(c.el) - at(m)) < 40) { c.el.style.display = 'none'; break; }
+    // status chips
+    let st = '';
+    if (me.burnT > 0) st += '<span>On fire</span>';
+    if (me.mobK >= 1) st += '<span>Mobbed</span>';
+    if (me.poison) st += '<span>Poisoned</span>';
+    if (me.sickT > 0) st += '<span>Sick</span>';
+    if (me.hunger <= 0) st += '<span>Starving</span>'; else if (me.hunger < 15) st += '<span>Hungry</span>';
+    if (me.rest <= 0) st += '<span class="calm">Exhausted</span>'; else if (me.rest < T.TIRED_AT) st += '<span class="calm">Tired</span>';
+    if (me.riposteT > 0) st += '<span class="calm">Opening!</span>';
+    set('status', 'html', st);
+    // bow draw
+    set('drawbar', 'op', me.act.type === 'draw' ? 1 : 0);
+    if (me.act.type === 'draw') $('drawbar').firstChild.style.width = (me.drawK * 100) + '%';
+    // hurt vignette: stronger the lower your health
+    const v = me.alive ? Math.max(UI.hurtK || 0, me.hp < 35 ? (35 - me.hp) / 60 : 0) : 0.22;
+    UI.hurtK = Math.max(0, (UI.hurtK || 0) - dt * 1.4);
+    $('vig').style.opacity = v.toFixed(2);
+    if (me.sleeping) set('sleepT', 'text', 'Rest ' + Math.round(me.rest) + '% · move to get up');
+  };
+  // a red arc round the reticle on the side a hit came from (angle: 0 ahead, + to the left)
+  UI.dmgDir = function (angle) {
+    const e = $('dmgdir');
+    e.style.transform = 'rotate(' + (-angle) + 'rad)';
+    e.className = ''; void e.offsetWidth; e.className = 'on';
+  };
+  UI.prompt = function (text, key) {
+    const e = $('prompt'), k = text ? (HK.isTouch || !key ? '' : '<kbd>' + key + '</kbd>') + esc(text) : '';
+    if (cache.prompt === k) return;
+    cache.prompt = k; e.hidden = !text; e.innerHTML = k;
+  };
+  UI.tag = function (name, x, y) {
+    const e = $('tag');
+    if (!name) { if (cache.tag) { cache.tag = ''; e.style.display = 'none'; } return; }
+    cache.tag = name; e.style.display = ''; e.textContent = name; e.style.left = x + 'px'; e.style.top = y + 'px';
+  };
+
+  // ------------------------------------------------------------------ touch controls
+  const TC = UI.touch = { mx: 0, mz: 0, lx: 0, ly: 0, atk: false, blk: false, run: false, crouch: false, jump: false, use: false, atkEdge: false, eat: false, sleep: false, throwIt: false, drop: false };
+  function initTouch() {
+    document.body.classList.add('touch');
+    const stick = $('stick'), nub = stick.firstElementChild;
+    let sid = null;
+    const sMove = e => {
+      const r = stick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      let dx = (e.clientX - cx) / (r.width / 2), dy = (e.clientY - cy) / (r.height / 2);
+      const l = Math.hypot(dx, dy);
+      if (l > 1) { dx /= l; dy /= l; }
+      TC.mx = Math.abs(dx) < 0.15 ? 0 : dx; TC.mz = Math.abs(dy) < 0.15 ? 0 : -dy;
+      nub.style.transform = 'translate(' + dx * 38 + 'px,' + dy * 38 + 'px)';
+    };
+    stick.addEventListener('pointerdown', e => { sid = e.pointerId; stick.setPointerCapture(sid); sMove(e); e.preventDefault(); });
+    stick.addEventListener('pointermove', e => { if (e.pointerId === sid) sMove(e); });
+    const sEnd = e => { if (e.pointerId !== sid) return; sid = null; TC.mx = TC.mz = 0; nub.style.transform = ''; };
+    stick.addEventListener('pointerup', sEnd); stick.addEventListener('pointercancel', sEnd);
+    const look = $('look');
+    let lid = null, px = 0, py = 0;
+    look.addEventListener('pointerdown', e => { if (lid !== null) return; lid = e.pointerId; px = e.clientX; py = e.clientY; look.setPointerCapture(lid); });
+    look.addEventListener('pointermove', e => { if (e.pointerId !== lid) return; TC.lx += e.clientX - px; TC.ly += e.clientY - py; px = e.clientX; py = e.clientY; });
+    const lEnd = e => { if (e.pointerId === lid) lid = null; };
+    look.addEventListener('pointerup', lEnd); look.addEventListener('pointercancel', lEnd);
+    const hold = (id, down, up) => {
+      const b = $(id);
+      b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('on'); down(); HK.Sfx.unlock(); });
+      const end = () => { b.classList.remove('on'); if (up) up(); };
+      b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+    };
+    hold('tAtk', () => { TC.atk = true; TC.atkEdge = true; }, () => { TC.atk = false; });
+    hold('tBlk', () => { TC.blk = true; }, () => { TC.blk = false; });
+    hold('tJmp', () => { TC.jump = true; });
+    hold('tUse', () => { TC.use = true; });
+    hold('tEat', () => { TC.eat = true; });
+    hold('tSleep', () => { TC.sleep = true; });
+    hold('tThrow', () => { TC.throwIt = true; });
+    hold('tPack', () => UI.togglePack());
+    hold('tLog', () => UI.toggleLog());
+    hold('tMap', () => UI.toggleMap());
+    const tog = (id, key) => { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); TC[key] = !TC[key]; b.classList.toggle('on', TC[key]); }); };
+    tog('tRun', 'run'); tog('tCr', 'crouch');
+  }
+
+  // ------------------------------------------------------------------ set-up
+  UI.init = function () {
+    const G = HK.Game, s = HK.settings;
+    $('name').value = s.name || '';
+    $('name').addEventListener('change', e => { s.name = e.target.value.trim().slice(0, 14); HK.saveSettings(); });
+    $('sSens').value = s.sens; $('sVol').value = s.volume; $('sBlood').checked = s.blood; $('sInv').checked = s.invertY; $('sQual').value = s.quality;
+    $('sSens').addEventListener('input', e => { s.sens = +e.target.value; HK.saveSettings(); });
+    $('sVol').addEventListener('input', e => { s.volume = +e.target.value; HK.Sfx.setVolume(s.volume); HK.saveSettings(); });
+    $('sBlood').addEventListener('change', e => { s.blood = e.target.checked; HK.saveSettings(); });
+    $('sShake').value = s.shake; $('sFlash').checked = s.flash; $('sAssist').checked = s.assist || HK.isTouch; $('sAssist').disabled = HK.isTouch;
+    $('sShake').addEventListener('input', e => { s.shake = +e.target.value; HK.saveSettings(); });
+    $('sFlash').addEventListener('change', e => { s.flash = e.target.checked; HK.saveSettings(); });
+    $('sAssist').addEventListener('change', e => { s.assist = e.target.checked; HK.saveSettings(); });
+    $('sInv').addEventListener('change', e => { s.invertY = e.target.checked; HK.saveSettings(); });
+    $('sQual').addEventListener('change', e => { s.quality = e.target.value; HK.saveSettings(); G.applyQuality(); });
+    const keys = HK.isTouch
+      ? [['Left stick', 'move'], ['Drag the right side', 'look and aim'], ['Hit', 'swing (hold for a heavy cut, or to draw the bow)'], ['Block', 'raise your guard (with a bow: aim)'], ['Use', 'pick up, climb a tree'], ['Belt', 'tap a slot to hold what is in it'], ['Log', 'the logbook: what is safe to eat'], ['Map', 'the arena and the fog wall'], ['Pack', 'your backpack (drop things from here)']]
+      : [['W A S D', 'move'], ['Mouse', 'look and aim'], ['Left click', 'swing. Hold it through the windup for a heavy cut. With a bow: hold to draw, let go to shoot'], ['Right click', 'raise your guard. With a bow: aim'], ['Shift / C', 'sprint / crouch'], ['Space', 'jump'], ['E', 'pick up, climb a tree'], ['1 2 3 4', 'hold what is in that belt slot (or scroll)'], ['Q / G', 'drop / throw what you hold'], ['R', 'eat'], ['L', 'logbook: what is safe to eat'], ['M', 'map'], ['Tab', 'backpack'], ['Z', 'sleep'], ['Esc', 'pause']];
+    $('keysList').innerHTML = keys.map(k => '<b>' + k[0] + '</b><span>' + k[1] + '</span>').join('');
+    const click = (id, fn) => $(id).addEventListener('click', () => { HK.Sfx.unlock(); HK.Sfx.play('ui'); fn(); });
+    const myName = () => { s.name = $('name').value.trim().slice(0, 14); HK.saveSettings(); return s.name || 'Contender'; };
+    click('btnSolo', () => G.startSolo(myName()));
+    click('btnJoin', () => { $('menuErr').textContent = ''; G.joinRoom(myName(), $('room').value); });
+    $('room').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnJoin').click(); e.stopPropagation(); });
+    $('name').addEventListener('keydown', e => e.stopPropagation());
+    click('btnStart', () => G.startOnline($('sBots').checked));
+    click('btnLeave', () => G.toMenu());
+    click('btnAgain', () => G.again());
+    click('btnMenu', () => G.toMenu());
+    click('btnWatch', () => { UI.show(''); G.relock(); });
+    click('btnResume', () => G.pause(false));
+    click('btnQuit', () => G.toMenu());
+    click('packUse', packUse); click('packDrop', packDrop); click('packClose', () => UI.togglePack(false));
+    $('packBelt').addEventListener('click', packClick); $('packBag').addEventListener('click', packClick);
+    $('logbook').addEventListener('click', e => { if (e.target.id === 'logPrev') UI.logFlip(-1); else if (e.target.id === 'logNext') UI.logFlip(1); else if (e.target.id === 'logShut') UI.toggleLog(false); });
+    $('belt').addEventListener('pointerdown', e => { const el = e.target.closest('.slot'); const me = HK.Match.me; if (el && me && me.alive) { me.select(+el.dataset.i); e.preventDefault(); } });
+    if (HK.isTouch) initTouch();
+    // what the game tells us
+    HK.on('msg', UI.msg);
+    HK.on('feed', UI.feed);
+    HK.on('inv', () => { beltSig = ''; });
+    HK.on('hurt', (dmg, quiet) => { if (!quiet) { UI.hurtK = Math.min(1, 0.35 + dmg / 40); HK.Sfx.play('hurt'); } });
+    HK.on('hitmark', (out, part) => { const e = $('hitmark'); e.className = ''; void e.offsetWidth; e.className = 'on' + (part === 'head' ? ' head' : ''); });
+    HK.on('combat', what => {
+      if (what === 'parry') UI.ctext('PARRY', 'good'); else if (what === 'block') UI.ctext('BLOCK', '');
+      else if (what === 'clash') UI.ctext('CLASH', ''); else if (what === 'blocked') UI.ctext('BLOCKED', 'bad'); else if (what === 'parried') UI.ctext('PARRIED', 'bad');
+    });
+    HK.on('nostam', () => { const b = document.querySelector('#vitals .bar.st'); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); });
+    HK.on('kill', name => UI.big('<small>You felled ' + esc(name) + '</small>', 2.5));
+    HK.on('sleep', on => { $('sleep').classList.toggle('on', on); });
+    HK.on('go', () => { UI.big('GO', 1.2); });
+    // something has been let loose (arena.js): what, and where it is from you
+    HK.on('arena', e => {
+      const M = HK.Match, me = M.me, d = HK.Arena.DEF[e.kind];
+      if (!me || M.phase !== 'play') return;
+      const s = me.alive ? me : (M.byId(M.spec) || me), dist = Math.hypot(e.x - s.pos.x, e.z - s.pos.z), pack = e.kind === 'pack';
+      const where = !pack && dist < e.r ? 'right on top of you' : Math.round(Math.max(0, dist - (pack ? 0 : e.r)) / 5) * 5 + ' m to the ' + HK.Arena.dirName(Math.atan2(e.x - s.pos.x, e.z - s.pos.z));
+      UI.big('<span class="az">' + d.name + '</span><small>' + where + '</small>', 3.6);
+      if (me.alive && dist < e.r + (pack ? 70 : 45)) UI.msg(d.tip, 'bad');
+    });
+    HK.on('matchStart', () => { beltSig = ''; cache = {}; $('hazLine').textContent = ''; UI.toggleMap(false); $('feed').innerHTML = ''; $('msgs').innerHTML = ''; $('sleep').classList.remove('on'); UI.logPage = 0; });
+    // the preview page (a hosted copy outside the site) can't reach the game database: solo only there
+    if (window.HK_PREVIEW) { $('onlineBox').hidden = true; $('draftNote').textContent = 'Playable preview of the first draft: you against 11 bots. Online rooms run from the real site, not from this preview page.'; }
+    if (HK.params.get('room')) $('room').value = HK.params.get('room');
+    else if (/^#hk-/.test(location.hash)) $('room').value = location.hash.slice(4);
+    else $('room').value = ['ASH', 'ELM', 'OAK', 'FIR', 'YEW'][Math.floor(Math.random() * 5)] + Math.floor(10 + Math.random() * 90);
+  };
+})();

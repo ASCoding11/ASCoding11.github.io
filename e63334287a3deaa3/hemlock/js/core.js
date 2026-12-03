@@ -1,0 +1,153 @@
+/*
+ * Hemlock: core. One namespace (window.HK), one tuning table, and the small maths every other file uses.
+ * Every "feel" number lives in HK.TUNING with its unit, so balance changes are one-line edits here.
+ * Nothing in this file touches the page or three.js scene; it only needs THREE for vectors.
+ */
+(function () {
+  'use strict';
+  const HK = window.HK = {
+    GAME_NAME: 'Hemlock',      // the display name, in one place (the folder and storage keys keep "hemlock")
+    VERSION: '0.1 draft',
+    ROOM_PREFIX: 'hk',         // online rooms live under rooms/hk-<code>
+    MAX_PLAYERS: 12
+  };
+
+  HK.TUNING = {
+    // ---- movement (m/s, m/s^2) ----
+    WALK: 4.3, SPRINT: 6.7, CROUCH: 1.9, BACK_MULT: 0.72, STRAFE_MULT: 0.9,
+    ACCEL: 34, AIR_ACCEL: 7, FRICTION: 12,
+    GRAVITY: 17, JUMP_V: 5.6, STEP_UP: 0.55,
+    SWIM: 2.3, WADE_MULT: 0.62, SWIM_DEPTH: 1.15,
+    CLIMB_UP: 1.55, CLIMB_ORBIT: 1.3,
+    FALL_SAFE_V: 11, FALL_DMG_PER_MS: 7,
+    RADIUS: 0.32, HEIGHT: 1.78,
+    // ---- stats ----
+    HP: 100, STAMINA: 100,
+    STAM_REGEN: 24,            // per second, after STAM_DELAY without spending
+    STAM_DELAY: 0.85,          // s
+    STAM_SPRINT: 8.5, STAM_JUMP: 9, STAM_CLIMB: 5, STAM_SWIM: 3.5,
+    HUNGER_TIME: 600,          // s from full to empty
+    STARVE_DPS: 0.8,           // health per second when hunger is empty
+    REST_TIME: 560,            // s awake from fully rested to exhausted
+    REST_SLEEP_NIGHT: 2.8,     // % rest per second asleep at night
+    REST_SLEEP_DAY: 1.3,       // % rest per second asleep by day
+    TIRED_AT: 25,              // % rest below which you are tired (less stamina)
+    POISON_DEADLY_DPS: 9, POISON_DEADLY_TIME: 14,
+    POISON_SICK_TIME: 18,
+    // ---- melee ----
+    PARRY_WINDOW: 0.24,        // s after raising a guard that a hit is parried instead of blocked
+    CLASH_WINDOW: 0.2,         // s: two swings landing this close together clash instead of trading damage
+    BLOCK_ARC: 1.25,           // rad either side of facing that a guard covers
+    FLINCH: 0.3, RECOIL: 0.34, STAGGER: 0.9, CLASH_RECOIL: 0.38,
+    HITSTOP: 0.07,             // s of near-freeze when a hit lands
+    TURN_RATE_ATTACK: 4.6,     // rad/s the body can turn mid-swing
+    // ---- bow ----
+    BOW_DRAW: 0.85, ARROW_V0: 26, ARROW_V1: 62, ARROW_GRAVITY: 11, ARROW_DMG0: 13, ARROW_DMG1: 38,
+    // ---- world clock (s) ----
+    DAY_LEN: 420, NIGHT_LEN: 180, COUNTDOWN: 8,
+    // ---- the fog wall: [start, end, radius at end] in seconds from the start of play; damage per second outside ----
+    ZONE: [[0, 120, 300], [120, 200, 200], [200, 300, 200], [300, 380, 120], [380, 600, 120], [600, 680, 55], [680, 760, 55], [760, 840, 12]],
+    ZONE_DPS: [2, 2, 4, 4, 6, 6, 9, 9, 14],
+    // ---- network ----
+    SEND_NEAR: 85, SEND_FAR: 200, SEND_IDLE: 1000   // ms between state updates: someone close / nobody close / standing still
+  };
+
+  // ---------- small maths ----------
+  const clamp = HK.clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  HK.lerp = (a, b, t) => a + (b - a) * t;
+  HK.smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  HK.wrap = a => { a = (a + Math.PI) % (2 * Math.PI); if (a < 0) a += 2 * Math.PI; return a - Math.PI; };
+  HK.angDiff = (a, b) => HK.wrap(a - b);
+  HK.easeOut = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+  HK.easeInOut = t => { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  HK.approach = (v, target, rate) => v < target ? Math.min(target, v + rate) : Math.max(target, v - rate);
+  HK.damp = (v, target, k, dt) => v + (target - v) * (1 - Math.exp(-k * dt));
+  HK.r2 = v => Math.round(v * 100) / 100;
+  HK.r3 = v => Math.round(v * 1000) / 1000;
+
+  // seeded random numbers (mulberry32): the same seed gives the same map and loot in every browser
+  HK.rng = function (seed) {
+    let a = seed >>> 0;
+    const f = function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    f.range = (lo, hi) => lo + (hi - lo) * f();
+    f.int = (lo, hi) => Math.floor(lo + (hi - lo + 1) * f());
+    f.pick = arr => arr[Math.floor(f() * arr.length)];
+    return f;
+  };
+
+  // whole-number hash noise, so every browser builds the same land
+  function hash(ix, iz, s) {
+    let h = Math.imul(ix, 374761393) ^ Math.imul(iz, 668265263) ^ Math.imul(s + 1, 1274126177);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+  HK.hash = hash;
+  HK.vnoise = function (x, z, s) {
+    const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz;
+    const u = fx * fx * fx * (fx * (fx * 6 - 15) + 10), v = fz * fz * fz * (fz * (fz * 6 - 15) + 10);
+    const a = hash(ix, iz, s), b = hash(ix + 1, iz, s), c = hash(ix, iz + 1, s), d = hash(ix + 1, iz + 1, s);
+    return (a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v) * 2 - 1;
+  };
+  HK.fbm = function (x, z, oct, s) {
+    let amp = 1, f = 1, sum = 0, norm = 0;
+    for (let i = 0; i < oct; i++) { sum += amp * HK.vnoise(x * f, z * f, s + i * 101); norm += amp; amp *= 0.5; f *= 2.03; }
+    return sum / norm;
+  };
+
+  // Closest distance between segments p1-q1 and p2-q2 (Ericson). Returns the squared distance; HK.segS / HK.segT hold
+  // where along each segment the closest points are (0..1). All arguments are THREE.Vector3.
+  const _d1 = new THREE.Vector3(), _d2 = new THREE.Vector3(), _r = new THREE.Vector3(), _c1 = new THREE.Vector3(), _c2 = new THREE.Vector3();
+  HK.segS = 0; HK.segT = 0;
+  HK.segSegDist2 = function (p1, q1, p2, q2) {
+    _d1.subVectors(q1, p1); _d2.subVectors(q2, p2); _r.subVectors(p1, p2);
+    const a = _d1.dot(_d1), e = _d2.dot(_d2), f = _d2.dot(_r);
+    let s, t;
+    if (a <= 1e-9 && e <= 1e-9) { s = t = 0; }
+    else if (a <= 1e-9) { s = 0; t = clamp(f / e, 0, 1); }
+    else {
+      const c = _d1.dot(_r);
+      if (e <= 1e-9) { t = 0; s = clamp(-c / a, 0, 1); }
+      else {
+        const b = _d1.dot(_d2), den = a * e - b * b;
+        s = den > 1e-9 ? clamp((b * f - c * e) / den, 0, 1) : 0;
+        t = (b * s + f) / e;
+        if (t < 0) { t = 0; s = clamp(-c / a, 0, 1); }
+        else if (t > 1) { t = 1; s = clamp((b - c) / a, 0, 1); }
+      }
+    }
+    HK.segS = s; HK.segT = t;
+    _c1.copy(p1).addScaledVector(_d1, s); _c2.copy(p2).addScaledVector(_d2, t);
+    return _c1.distanceToSquared(_c2);
+  };
+
+  // colours are written as sRGB hex and turned into linear here (the renderer writes sRGB back out)
+  HK.col = hex => new THREE.Color(hex).convertSRGBToLinear();
+
+  // ---------- tiny event bus (systems tell the HUD and sound what happened without knowing about them) ----------
+  const subs = {};
+  HK.on = (name, fn) => { (subs[name] = subs[name] || []).push(fn); };
+  HK.emit = function (name, a, b, c, d) { const l = subs[name]; if (l) for (let i = 0; i < l.length; i++) l[i](a, b, c, d); };
+
+  // ---------- the shared clock (ms). Online it follows the game server's time so everyone agrees on day and night ----------
+  HK.clockOffset = 0;
+  HK.now = () => Date.now() + HK.clockOffset;
+
+  // ---------- settings saved in this browser ----------
+  const SKEY = 'hemlock:settings';
+  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, blood: true, quality: 'auto', invertY: false, shake: 1, flash: true, assist: false };
+  HK.loadSettings = function () {
+    try { const s = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (s && s.v === 1) Object.assign(HK.settings, s); } catch (e) {}
+  };
+  HK.saveSettings = function () { try { localStorage.setItem(SKEY, JSON.stringify(HK.settings)); } catch (e) {} };
+  HK.loadSettings();
+
+  HK.isTouch = (('ontouchstart' in window) || navigator.maxTouchPoints > 0) && !/[?&]desktop\b/.test(location.search);
+  HK.params = new URLSearchParams(location.search);
+})();
