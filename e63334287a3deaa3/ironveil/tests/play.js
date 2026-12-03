@@ -22,6 +22,8 @@
       its health and ammunition, the soldier it was looking at, whether there was a path, the nearest soldiers.
       The walk also fails if soldiers gave up trying to walk somewhere more than three times (MO.enemies.gaveUp):
       that is what a wall the path grid does not know about looks like from inside.
+   Once: how soldiers fall (eight kills on open ground: each body at rest within 6 s, never under the ground or
+   high in the air, struck where it was aimed, and not all ending alike).
    Once: the shooting numbers. The time-to-kill table from MO.TUNE; full-auto round counts at 20, 30, 60 and 144
    frames a second (must match the gun's rate within one round); aim sensitivity against the field-of-view ratio.
    Once, when no mission is named: the menus and retries. The game letting the mouse go must not pause it when the
@@ -104,6 +106,23 @@ function navCheck() {
       links++; if (!walk(cx, cz, nx, nz) || !walk(nx, nz, cx, cz)) bad.push('(' + cx + ', ' + cz + ') to (' + nx + ', ' + nz + ')'); } }
   return { links: links, bad: bad.length, first: bad.slice(0, 3) };
 }
+/* runs in the page: how soldiers fall. Kills a soldier on open ground in eight ways and steps the game; each body
+   must come to rest within 6 s, never below the ground or still high in the air, the part struck must be the one
+   aimed at, and the falls must not all end alike. */
+function falls() {
+  MO.player.god = true; MO.enemies.clear(); MO.squad.clear(); const P = MO.player.pos; let spot = null;
+  for (let r = 4; r < 60 && !spot; r += 2) for (let a = 0; a < 6.28 && !spot; a += 0.4) { const x = P.x + Math.cos(a) * r, z = P.z + Math.sin(a) * r; if (!MO.phys.walkable(x, z)) continue; let ok = true; for (const b of MO.phys.boxes) if (!b.dead && b.maxX > x - 3.5 && b.minX < x + 3.5 && b.maxZ > z - 3.5 && b.minZ < z + 3.5) { ok = false; break; } if (ok) spot = { x, z }; }
+  if (!spot) return { err: 'no open ground' };
+  const CASES = [['head front', 'head', 0, true, 22, 'head'], ['head behind', 'head', Math.PI, true, 22, 'head'], ['chest front', 'chest', 0, false, 22, 'chest'], ['chest behind', 'chest', Math.PI, false, 22, 'chest'],
+    ['belly', 'hips', 0, false, 22, 'gut'], ['left leg', 'lTh', 0, false, 22, 'legL'], ['right arm', 'rFo', 0.3, false, 22, 'armR'], ['grenade', null, 0, false, 6, 'blast']], out = [];
+  for (const c of CASES) { MO.enemies.clear(); const s = MO.enemies.spawn('r', spot.x, spot.z, { face: 0 }); s.think = 1e9; __mo.step(4); s.group.updateMatrixWorld(true);
+    if (!c[1]) s.hit(999, false, -1.2, -0.8, false, { x: spot.x + 1.2, y: 0.2, z: spot.z + 0.8, f: c[4], kind: 'blast' });
+    else { const v = new THREE.Vector3(0, c[1] === 'head' ? 0.14 : c[1] === 'hips' ? 0.04 : c[1] === 'chest' ? 0.1 : -0.15, 0).applyMatrix4(s.b[c[1]].matrixWorld), dx = -Math.sin(c[2]), dz = -Math.cos(c[2]); s.hit(999, c[3], dx, dz, false, { x: v.x - dx * 0.2, y: v.y, z: v.z - dz * 0.2, dy: 0, f: c[4] }); }
+    let t = 0, low = 9; while (t < 7 && !(s.rag && s.rag.asleep)) { __mo.step(3); t += 0.1; if (s.rag) for (let i = 0; i < 16; i++) low = Math.min(low, s.rag.p[i * 3 + 1]); }
+    const r = s.rag, p = r ? r.p : [], ys = []; let high = 0, bad = false; for (let i = 0; i < 16; i++) { ys.push(+p[i * 3 + 1].toFixed(2)); high = Math.max(high, p[i * 3 + 1]); if (!isFinite(p[i * 3]) || !isFinite(p[i * 3 + 1])) bad = true; }
+    out.push({ name: c[0], want: c[5], part: r ? r.part : '', rest: !!(r && r.asleep), t: +r.t.toFixed(2), low: +low.toFixed(3), high: +high.toFixed(2), nan: bad, shape: ys, fy: r ? +r.fy.toFixed(2) : 0 }); }
+  MO.enemies.clear(); return { spot: spot, cases: out };
+}
 /* runs in the page: the shooting numbers */
 function numbers() {
   const out = { ttk: [], rate: [], ads: [] }, T = MO.TUNE, P = MO.player, I = MO.input, W = MO.weapon, S = MO.settings; P.god = true; MO.enemies.clear();
@@ -131,6 +150,14 @@ function numbers() {
     for (const r of n.rate) (Math.abs(r.rounds - r.want) <= 1 ? pass : fail)('full auto at ' + r.fps + ' frames a second: ' + r.rounds + ' rounds in 10 s (the gun fires ' + r.want.toFixed(1) + ')');
     for (const r of n.ads) (Math.abs(r.ratio - r.want) < 0.01 ? pass : fail)('aim turn ratio at field of view ' + r.fov + ': ' + r.ratio + ' (wanted ' + r.want + ')');
     if (errs.length) fail('console errors: ' + errs.slice(0, 3).join(' | ')); await ctx.close(); });
+
+  if (!menusOnly) await guard(async () => { console.log('how soldiers fall'); const { page, ctx, errs } = await open('nightdrop'); const f = await page.evaluate(falls);
+    if (f.err) fail('falls: ' + f.err);
+    else { for (const c of f.cases) { const line = c.name + ': struck ' + c.part + ', at rest after ' + c.t + ' s, lowest point ' + c.low + ' m, highest ' + c.high + ' m';
+        (c.part === c.want && c.rest && !c.nan && c.low > -0.01 && c.high < 1.0 ? pass : fail)(line); }
+      const key = (c) => c.shape.map((y) => Math.round(y * 5)).join(',') + (c.fy > 0 ? 'u' : 'd'), kinds = new Set(f.cases.map(key)).size;
+      (kinds >= 5 ? pass : fail)('eight falls ended in ' + kinds + ' different ways'); }
+    const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
 
   if (menusOnly || (!only && !numbersOnly)) await guard(async () => { console.log('menus and retries'); const { page, ctx, errs } = await open('nightdrop');
     const ev = (f, a) => page.evaluate(f, a), wait = (ms) => page.waitForTimeout(ms), click = (id) => ev((id) => document.getElementById(id).click(), id), back = () => page.waitForFunction(inPlay, null, { timeout: 120000 });
