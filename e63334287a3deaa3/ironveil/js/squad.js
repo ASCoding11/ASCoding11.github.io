@@ -42,7 +42,7 @@
           let hx = t.hx === undefined ? t.x : t.cx, hy = t.y + 1.15 - t.crouch * 0.3 - t.duck * 0.3, hz = t.hz === undefined ? t.z : t.cz;
           if (!good) { hx += (Math.random() - 0.5) * 2.4; hy += Math.random() * 1.2; hz += (Math.random() - 0.5) * 2.4; }
           let dx = hx - mx, dy = hy - my, dz = hz - mz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
-          if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, true); MO.fx.impact(hx, hy, hz, -dx, 0.2, -dz, 'flesh'); t.hit(40, false, dx, dz); }
+          if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, true); MO.fx.impact(hx, hy, hz, -dx, 0.2, -dz, 'flesh'); t.hit(40, false, dx, dz, false, { x: hx, y: hy, z: hz, dy: dy, f: MO.TUNE.enemy.fall.base + 40 * MO.TUNE.enemy.fall.perDmg }); }
           else { const far = MO.phys.ray(mx, my, mz, dx, dy, dz, 120, hit, true) ? hit.t : 120; MO.fx.tracer(mx, my, mz, mx + dx * far, my + dy * far, mz + dz * far, true);
             if (far < 120) MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind); }
           A && A.play('shot', { x: mx, y: my, z: mz, vol: 0.85, pitch: 0.8 }); MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); f.flinch = 0.35; } }

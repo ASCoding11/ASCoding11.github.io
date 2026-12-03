@@ -97,7 +97,7 @@
     MO.fx.tracer(v2.x, v2.y, v2.z, ex, ey, ez, true);
     if (eh) { P.hits++; const dmg = eh.head ? 999 : G.dmg * (eh.t > 60 ? G.far : 1);     // a headshot always kills
       MO.fx.impact(ex, ey, ez, -v1.x, 0.2, -v1.z, 'flesh'); A && A.play('hit_flesh', { x: ex, y: ey, z: ez, vol: 0.8 });
-      const killed = eh.e.hit(dmg, eh.head, v1.x, v1.z); MO.emit('hit', eh.head, killed); }
+      const F = MO.TUNE.enemy.fall, killed = eh.e.hit(dmg, eh.head, v1.x, v1.z, false, { x: ex, y: ey, z: ez, dy: v1.y, f: F.base + G.dmg * F.perDmg }); MO.emit('hit', eh.head, killed); }      // (where it landed and how hard: the fall goes by it)
     else if (wh) { tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind;
       MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag);
       const sn = tag === 'puddle' ? 'hit_water' : tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : (tag === 'stone' ? 'hit_stone' : 'hit_dirt');
@@ -124,7 +124,7 @@
     for (const s of MO.enemies.list) { if (!s.alive) continue; const dx = s.x - P.pos.x, dz = s.z - P.pos.z, d = Math.hypot(dx, dz); if (d < bd && d > 0.01 && (dx * fx + dz * fz) / d > 0.5) { bd = d; best = s; } }
     if (!best) return;
     const tx = (P.pos.x - best.x) / bd, tz = (P.pos.z - best.z) / bd, behind = Math.sin(best.h) * tx + Math.cos(best.h) * tz < 0.15, unaware = best.state !== 'combat';
-    const killed = best.hit(behind || unaware ? 999 : 90, false, fx, fz, true);
+    const killed = best.hit(behind || unaware ? 999 : 90, false, fx, fz, true, { x: best.x - fx * 0.25, y: best.y + 1.3 - best.crouch * 0.4, z: best.z - fz * 0.25, f: MO.TUNE.enemy.fall.melee, kind: 'melee' });
     A && A.play('hit_flesh', { x: best.x, y: 1.2, z: best.z, vol: 1 }); MO.fx.impact(best.x - fx * 0.3, 1.25, best.z - fz * 0.3, -fx, 0.2, -fz, 'flesh'); MO.emit('hit', false, killed);
     if (killed && (behind || unaware)) MO.emit('msg', MO.T('Silent takedown'));
   }
