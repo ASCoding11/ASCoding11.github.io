@@ -73,6 +73,8 @@ details.paste pre{margin:8px 0;padding:10px;border-radius:10px;background:rgba(2
 .sets li{display:flex;gap:10px;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
 .sets li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .sets li small{color:var(--ink-3);font-weight:600}
+#readySets li span{white-space:normal;overflow-wrap:anywhere}#readySets li small{display:block}
+.sets,.sets li{min-width:0;max-width:100%}
 /* the class board */
 .boardWrap{overflow-x:auto;margin-top:10px}
 table.board{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -307,7 +309,7 @@ $('sets').addEventListener('click',e=>{
 const READY=(Array.isArray(window.QuizstreamSets)?window.QuizstreamSets:[]).map(r=>({code:cleanCode(r.code),by:tidy(r.by,60),set:cleanSet(r)})).filter(r=>r.set&&r.code.length===6);
 const readySet=c=>READY.find(r=>r.code===c)||null;
 $('readyCard').hidden=!READY.length;
-$('readySets').innerHTML=READY.map((r,i)=>'<li><span>'+esc(r.set.title)+' <small>· '+r.set.q.length+' questions'+(r.by?' · '+esc(r.by):'')+' · code '+esc(r.code.toUpperCase())+'</small></span>'+
+$('readySets').innerHTML=READY.map((r,i)=>'<li><span>'+esc(r.set.title)+' <small>'+r.set.q.length+' questions'+(r.by?' · '+esc(r.by):'')+' · code '+esc(r.code.toUpperCase())+'</small></span>'+
   '<button class="'+(i?'ghost':'cta')+' small" data-ready="'+i+'" type="button">Play</button></li>').join('');
 $('readySets').addEventListener('click',e=>{const b=e.target.closest('button[data-ready]');if(!b)return;const r=READY[+b.dataset.ready];readName($('name'));openSet(r.set,r.code,false)});
 
