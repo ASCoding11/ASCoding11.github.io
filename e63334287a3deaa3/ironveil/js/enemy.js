@@ -306,7 +306,7 @@
       this.cover = null; this.duck = 0; this.wantDuck = false; this.noLosT = 0; this.nade = !this.mg && Math.random() < 0.65 ? 1 : 0;
       this.state = o.state || (o.path ? 'patrol' : 'idle'); this.post = { x: x, z: z, face: o.face || 0 }; this.route = o.path || null; this.ri = 0; this.wait = o.lag || 0;
       this.aware = 0; this.seen = { x: 0, z: 0, t: -99 }; this.path = null; this.pi = 0; this.repath = 0; this.speed = 0; this.ph = Math.random() * 6; this.aim = 0; this.crouch = 0; this.wantCrouch = false;
-      this.fireT = 1 + Math.random() * 1.5; this.burst = 0; this.tok = false; this.think = Math.random() * 0.2; this.strafeT = 2 + Math.random() * 3; this.flinch = 0; this.deadT = 0; this.fallDir = 1; this.los = false; this.first = true; this.shoutT = 0; this.searchT = 0; this.pitch = 0; this.noPathT = 0;
+      this.fireT = 1 + Math.random() * 1.5; this.burst = 0; this.tok = false; this.think = Math.random() * 0.2; this.strafeT = 2 + Math.random() * 3; this.flinch = 0; this.deadT = 0; this.fallDir = 1; this.los = false; this.first = true; this.shoutT = 0; this.searchT = 0; this.pitch = 0; this.noPathT = 0; this.stT = 0; this.stD = 0; this.stN = 0; this.stAt = -99;
       this.y = MO.phys.floor(x, 0, z, 0.2);        // feet height: the ground, or a low raised floor such as a bridge deck
       const body = makeBody(kind); this.group = body.group; this.b = body.b; this.sh = body.shadow; this.group.position.set(x, this.y, z); this.group.rotation.y = this.h; MO.R.scene.add(this.group);
       if (this.mg) this.b.gun.scale.setScalar(0.001);        // his hands are on the nest's gun, not a rifle of his own
@@ -391,7 +391,7 @@
           else if (!this.path || this.repath <= 0) this.goTo(this.seen.x + (Math.random() - 0.5) * 3, this.seen.z + (Math.random() - 0.5) * 3); } }
       else if (this.state === 'idle') { if (Math.hypot(this.post.x - this.x, this.post.z - this.z) < 0.9) { this.path = null; face = this.post.face + Math.sin(MO.time * 0.25 + this.ph) * 0.5; } else if (!this.path) this.goTo(this.post.x, this.post.z); }
       // --- walk the path
-      let sp = 0;
+      let sp = 0; const ox = this.x, oz = this.z;
       if (this.path && this.pi < this.path.length) { const w = this.path[this.pi]; tx = w.x; tz = w.z; const wd = Math.hypot(tx - this.x, tz - this.z); if (wd < 0.45) { this.pi++; } else { sp = run ? (this.kind === 's' ? 4.3 : 3.7) : 1.35; if (!wantAim) face = Math.atan2(tx - this.x, tz - this.z); else sp *= 0.75; } }
       else if (this.path) this.path = null;
       this.speed = MO.damp(this.speed, sp, 8, dt);
@@ -399,6 +399,16 @@
         for (const o of EN.list) { if (o === this || !o.alive) continue; const ox = nx - o.x, oz = nz - o.z, od = Math.hypot(ox, oz); if (od < 0.7 && od > 1e-3) { nx += ox / od * (0.7 - od) * 0.5; nz += oz / od * (0.7 - od) * 0.5; } }
         MO.phys.move(tmp, nx, 0, nz, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += this.speed * dt * (run ? 2.3 : 3.0);
         this.y = MO.damp(this.y, MO.phys.floor(this.x, 0, this.z, 0.2), 14, dt); }
+      // --- getting nowhere: he means to walk and has covered under half a metre of ground in two seconds (a mate in a doorway, a
+      // corner cut too close, something the path grid does not know about). First he thinks again from where he stands; if it happens
+      // again within ten seconds he steps aside; a third time and he stays put for a few seconds. He never just pushes at it.
+      // (Ground covered, not how far he ended up from where he began: a man who turns back on his own steps is not stuck.)
+      if (sp > 0) { this.stT += dt; this.stD += Math.hypot(this.x - ox, this.z - oz);
+        if (this.stT >= 2) { const mv = this.stD; this.stT = 0; this.stD = 0;
+          if (mv < 0.5) { if (MO.time - this.stAt > 10) this.stN = 0; this.stAt = MO.time; this.stN++; this.path = null;
+            if (this.stN === 2) { for (let k = 0; k < 6; k++) { const a = Math.random() * PI * 2, gx = this.x + Math.sin(a) * 2.5, gz = this.z + Math.cos(a) * 2.5; if (MO.phys.walkable(gx, gz) && !MO.phys.blocked(gx, 0, gz, 0.3, 1.7)) { this.goTo(gx, gz); break; } } }
+            else if (this.stN > 2) { this.noPathT = MO.time + 5 + Math.random() * 3; this.stN = 0; EN.gaveUp++; } } } }
+      else { this.stT = 0; this.stD = 0; }
       this.h += MO.angDiff(this.h, face) * Math.min(1, dt * (wantAim ? 9 : 5));
       this.aim = MO.damp(this.aim, wantAim ? 1 : 0, 7, dt); this.crouch = MO.damp(this.crouch, this.wantCrouch ? 1 : 0, 7, dt); this.duck = MO.damp(this.duck, this.wantDuck ? 1 : 0, 8, dt);
       this.pitch = MO.damp(this.pitch, wantAim ? Math.atan2((P.pos.y + P.eye - 0.3) - (this.y + 1.4 - this.crouch * 0.45), Math.max(1, d)) : 0, 8, dt);
@@ -537,6 +547,7 @@
     s.h += MO.angDiff(s.h, face) * Math.min(1, dt * (aim ? 9 : 5)); s.aim = MO.damp(s.aim, aim ? 1 : 0, 7, dt); s.crouch = MO.damp(s.crouch, crouch ? 1 : 0, 7, dt); s.duck = 0;
     s.pitch = MO.damp(s.pitch, pitch || 0, 8, dt); s.flinch = Math.max(0, s.flinch - dt * 4); s.pose(dt, sp, 0);
   };
+  EN.gaveUp = 0;      // times a soldier stopped trying to walk somewhere (the tests read it: more than a few means a map has a way the path grid believes in and the world does not allow)
   EN.clear = () => { EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
   EN.alive = () => { let n = 0; for (const s of EN.list) if (s.alive) n++; return n; };
   /* a shout: soldiers within r of x,z learn where the player was */
