@@ -13,9 +13,9 @@
 
   var Q = RP.QUALITY = {
     //          pixel ratio cap, canvas AA, shadow map, post, msaa, ssao, bloom, sea detail, draw distance, char LOD (mid, far), foliage density
-    low:    { pr: 0.85, aa: false, shadow: 0,    post: false, msaa: 0, ssao: false, sea: 0, far: 420, lod: [8, 22],  fol: 0.45, decals: 40,  particles: 0.5 },
-    medium: { pr: 1.0,  aa: true,  shadow: 1024, post: true,  msaa: 0, ssao: false, sea: 1, far: 650, lod: [10, 28], fol: 0.75, decals: 90,  particles: 0.8 },
-    high:   { pr: 1.5,  aa: true,  shadow: 2048, post: true,  msaa: 4, ssao: true,  sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1 }
+    low:    { pr: 0.85, aa: false, shadow: 0,    post: false, msaa: 0, ssao: false, sea: 0, far: 420, lod: [8, 22],  fol: 0.45, decals: 40,  particles: 0.5, aniso: 4 },
+    medium: { pr: 1.25, aa: true,  shadow: 1024, post: true,  msaa: 0, ssao: false, sea: 1, far: 650, lod: [10, 28], fol: 0.75, decals: 90,  particles: 0.8, aniso: 8 },
+    high:   { pr: 1.5,  aa: true,  shadow: 2048, post: true,  msaa: 4, ssao: true,  sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
   };
 
   var R = RP.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, stats: { calls: 0, tris: 0 } };
@@ -28,6 +28,9 @@
     R.qname = name; R.q = Q[name];
     var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: R.q.aa, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: !!RP.test });
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
+    // texture filtering at grazing angles (paving, roads and walls running away from the camera stay sharp instead of
+    // smearing into a blur): as much as the card has, up to the quality's own cap
+    R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso || 4);
     r.outputEncoding = T.sRGBEncoding;
     r.toneMapping = T.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.0;
@@ -399,6 +402,10 @@
       for (var i = 0; i < P.levels.length; i++) { lw = Math.max(2, lw >> 1); lh = Math.max(2, lh >> 1); P.levels[i].setSize(lw, lh); if (i < 3) P.ups[i].setSize(lw, lh); }
       if (P.aoRT) P.aoRT.setSize(Math.max(4, w >> 1), Math.max(4, h >> 1));
       P.w = w; P.h = h; P.comp.uniforms.uPx.value.set(1 / w, 1 / h);
+      // drawn below the screen's own resolution (a high-density screen, or ../autores.js stepping down on a slow
+      // laptop) the picture is stretched up and goes soft: sharpen more the further below it is
+      var css = (R.renderer.domElement.clientWidth || w) * (window.devicePixelRatio || 1), sc = Math.min(1, w / Math.max(1, css));
+      P.comp.uniforms.uSharp.value = 0.28 + (1 - sc) * 0.6;
     };
     P.setGrade = function (g, exp) {
       var u = P.comp.uniforms; u.uSat.value = g.sat; u.uWarm.value = g.warm; u.uCool.value = g.cool; u.uLift.value = g.lift; u.uContrast.value = g.contrast; u.uExposure.value = exp;
@@ -466,7 +473,7 @@
   function canvas(n) { var c = document.createElement('canvas'); c.width = c.height = n; return c; }
   function tex(c, srgb) {
     var t = new T.CanvasTexture(c);
-    t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4;
+    t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = R.aniso || 4;
     if (srgb) t.encoding = T.sRGBEncoding;
     t.needsUpdate = true; return t;
   }
