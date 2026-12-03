@@ -184,7 +184,9 @@
     if (g.y < W.water - SWIM_DEPTH && p.pos.y < W.water + 0.6 && (p.state === 'move' || p.state === 'cover')) { startSwim(p); return false; }
     if (p.pos.y - g.y > 0.45) { if (p.state === 'move' || p.state === 'cover') { setState(p, 'air'); p.fallStart = p.pos.y; p.vel.y = 0; p.actor.move('jump', { w: 0.6 }); } return false; }
     // smooth stepping up and down stairs
-    p.pos.y = g.y > p.pos.y ? M.approach(p.pos.y, g.y, 4.5, dt) : M.damp(p.pos.y, g.y, 30, dt);
+    // (up: fast enough to keep the feet on the steepest stairs at this speed; falling behind by more than a step made
+    // the staircase count as a wall, which threw the walker off its side)
+    p.pos.y = g.y > p.pos.y ? M.approach(p.pos.y, g.y, Math.max(4.5, p.speed * 1.7), dt) : M.damp(p.pos.y, g.y, 30, dt);
     if (Math.abs(p.pos.y - g.y) < 0.002) p.pos.y = g.y;
     if (g.water && p.pos.y < W.water - 1.0) { p.pos.y = W.water - 1.0; }
     return true;
@@ -207,6 +209,7 @@
     else if (p.sprinting) target = TU.sprint;
     else target = I.down('walk') || mag < 0.55 ? TU.walk : TU.jog;
     target *= (d.weight || 1) * mag;
+    if (p.grade > 0.7) target *= M.clamp(1.35 - p.grade * 0.5, 0.55, 1);   // a steep climb (cliff steps, a scramble up a bank) is slower
     if (p.melee && p.melee.def && !p.melee.def.push) target *= 0.35;
     if (p.reload && p.reload.heavy) target = Math.min(target, TU.walk);
     // facing
@@ -239,6 +242,8 @@
     if (moved < p.speed * 0.3 && p.speed > 1) p.speed = Math.max(moved, p.speed * 0.6);
     p.vel.set((p.pos.x - ox) / dt, 0, (p.pos.z - oz) / dt);
     groundSnap(p, dt);
+    // how steeply the ground rises just ahead (rise over run), smoothed so a kerb doesn't count
+    p.grade = M.damp(p.grade || 0, mag > 0.05 ? (W.ground(p.pos.x + p.lastDir.x * 0.3, p.pos.z + p.lastDir.z * 0.3, p.pos.y + 0.05, TU.stepUp + 0.05).y - p.pos.y) / 0.3 : 0, 8, dt);
     // Space: roll (aiming + direction), dodge (fist fight), vault / climb / jump
     if (I.pressed('jump')) {
       if (p.aiming && mag > 0.3 && p.rollCd <= 0 && !d.melee) startRoll(p, wish);

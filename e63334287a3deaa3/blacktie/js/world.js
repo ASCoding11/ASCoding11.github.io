@@ -174,9 +174,12 @@
         }
         if (!pushed) break;
       }
-      // terrain too steep to walk up: slide back
-      var gy = W.terrainH(p.x, p.z);
-      if (gy > p.y + step + 0.05) {
+      // terrain too steep to walk up: slide back. Too steep is a rise of more than a step in this one move, or ground
+      // that carries on up (over 0.95 m higher 0.6 m further on, about 58 degrees). The first test alone let any
+      // slope through taken a little at a time, so pushing against a cliff walked you straight up it.
+      var gy = W.terrainH(p.x, p.z), steep = gy > p.y + step + 0.05;
+      if (!steep && gy > p.y - 0.2) { var ml = Math.sqrt(dx * dx + dz * dz); steep = ml > 1e-6 && W.terrainH(p.x + dx / ml * 0.6, p.z + dz / ml * 0.6) > p.y + 0.95; }
+      if (steep) {
         var n = W.terrainN(p.x, p.z);
         var hl = Math.sqrt(n.x * n.x + n.z * n.z) || 1;
         p.x -= dx / steps; p.z -= dz / steps;

@@ -714,7 +714,7 @@
       for (a = 0; a < 5; a++) B.box('bark', p[0], p[2] + 2.48, p[1] - 6 + a * 3, 18, 0.06, 0.06, 0, { col: C('#6d5f50'), cls: 'detail', ao: 0 });
     });
     // steps from the villa down to its private landing (phase 2 boat dock)
-    K.stair(-178, 64.5, y, -178, 80, 3, 2.2, { base: 0, sideMat: 'rubble', cls: 'shell' });
+    K.stair(-178, 64, y, -178, 80, 3, 2.2, { base: 0, sideMat: 'rubble', cls: 'shell' });   // starts flush with the terrace's edge (half a metre out left a gap to fall into at the top)
     B.box('concrete', -178, 0, 84, 8, 3, 8, 0, { col: C('#c8bdab'), collide: 'stone', kind: 'dock', cls: 'shell', uvs: 3, deck: true });
     K.bollard(-175.2, 87, 3, 'iron'); K.bollard(-180.8, 87, 3, 'iron');
     W.addBox({ x: -183, z: 72, y0: 0, y1: y + 1, hx: 0.3, hz: 8, mat: 'stone', see: true }); W.addBox({ x: -173, z: 72, y0: 0, y1: y + 1, hx: 0.3, hz: 8, mat: 'stone', see: true });
