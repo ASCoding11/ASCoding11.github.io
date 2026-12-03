@@ -930,12 +930,14 @@
       if (_fp.y - ry > 0.25) d *= 0.4;                 // a foot swinging high through the air mostly keeps its arc
       fd[s] += (d - fd[s]) * k;
     }
-    var po = Math.min(fd.l, fd.r, 0);
+    // the hips come down at most 26 cm: on ground falling away faster than a leg can follow (a bank, a cliff edge) a
+    // deeper drop folded the legs into a kneel; that foot is left a little short of the ground instead
+    var po = Math.max(-0.26, Math.min(fd.l, fd.r, 0));
     this._pelOff = po;
     if (Math.abs(fd.l) < 0.004 && Math.abs(fd.r) < 0.004) return;
     this.model.position.y += po; this.model.updateMatrixWorld(true);
     for (i = 0; i < 2; i++) {
-      s = sides[i]; var lift = fd[s] - po; if (lift < 0.004) continue;
+      s = sides[i]; var lift = Math.min(0.42, fd[s] - po); if (lift < 0.004) continue;
       var foot = b['foot_' + s]; foot.getWorldPosition(_ft); foot.getWorldQuaternion(_wq);
       _ft.y += lift;
       b['thigh_' + s].getWorldPosition(_fk); _fk.add(_lhD.set(0, -0.3, 1).applyQuaternion(this.root.quaternion));
