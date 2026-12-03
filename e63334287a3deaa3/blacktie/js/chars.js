@@ -682,6 +682,8 @@
     b['thigh_' + s].getWorldPosition(_gA); b['calf_' + s].getWorldPosition(_gB); _gB.sub(_gA);
     return Math.atan2(_gB.dot(ax.z), -_gB.dot(ax.y));
   }
+  function softMax(x, m, k) { return (x + m + Math.sqrt((x - m) * (x - m) + k * k)) * 0.5; }
+  function softMin(x, m, k) { return (x + m - Math.sqrt((x - m) * (x - m) + k * k)) * 0.5; }
   function swingArm(b, s, ang, flex, ax) {
     rotWorld(b['upperarm_' + s], _q.setFromAxisAngle(ax.x, -ang));
     if (flex > 0.01) rotWorld(b['lowerarm_' + s], _q.setFromAxisAngle(ax.x, -flex));
@@ -709,6 +711,25 @@
       }
     }
     if (this.airborne || sp < 0.3) return;
+    // stepping sideways (strafing while aiming, sliding along cover): the side-step clips cross one leg over the
+    // other into an X and the crouched ones open into the splits; keep each foot on its own side of the hips and
+    // within a stride's width (a soft limit, so it bends the step rather than snapping it)
+    var sw = this._strafeW * M.clamp(sp / 0.5, 0, 1) * (1 - F) * (this.moves.length ? 0 : 1);
+    if (sw > 0.02) {
+      var R2 = this.root; b.pelvis.getWorldPosition(_gA); R2.worldToLocal(_gA);
+      for (i = 0; i < 2; i++) {
+        var fsd = b['foot_' + _gS[i]], fp = _gF[i], sg = i === 0 ? 1 : -1;
+        fsd.getWorldPosition(fp); fsd.getWorldQuaternion(_gQ[i]); R2.worldToLocal(fp);
+        var lx = (fp.x - _gA.x) * sg, nx = softMin(softMax(lx, 0.09, 0.05), 0.3, 0.05);
+        fp.x += (nx - lx) * sg * sw; R2.localToWorld(fp);
+      }
+      for (i = 0; i < 2; i++) {
+        var sd2 = _gS[i], ff = b['foot_' + sd2];
+        b['calf_' + sd2].getWorldPosition(_gB).addScaledVector(ax.z, 0.3);
+        ikPole(b['thigh_' + sd2], b['calf_' + sd2], ff, _gF[i], _gB, 1);
+        ff.parent.getWorldQuaternion(_rq); ff.quaternion.copy(_rq.invert().multiply(_gQ[i])); ff.updateMatrixWorld(true);
+      }
+    }
     var calm = (1 - F) * (1 - this._stealthW) * (this.moves.length ? 0 : 1) * M.clamp(sp / 0.8, 0, 1);
     if (calm < 0.01) return;
     var run = M.clamp((sp - 2) / 1.9, 0, 1), fwd = 1 - this._strafeW;
