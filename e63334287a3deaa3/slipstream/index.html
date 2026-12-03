@@ -424,7 +424,8 @@ const $=id=>document.getElementById(id);
 let COS=null;
 // Quizstream (../quizstream/, see README): the class quiz version of this game. That page opens this one with ?quiz=1
 // and ../quizstream/quiz.js is loaded at the end of this script; every hook here is `if(QUIZ)` or `QUIZ_ON`. A right
-// answer evolves the player's own car one era (c.qe, 0 to 6: a 1950s racer up to today's car, drawn by quiz.js), and
+// answer evolves the player's own car one era (c.qe, 0 to 9: a 1950s racer, today's car, then three future cars up to a
+// rocket-powered flying car, drawn by quiz.js; a flying car's mesh is lifted off the ground and the cameras follow it), and
 // each era has a higher top speed and more acceleration (c.qv and c.qa, see physics). A bot drives the car while a
 // question is on screen, and because of that nothing from a quiz race counts for the leaderboards, ranked ratings or
 // sponsor challenges. Quiz mode has no boost (no ERS): the car's era is the only extra speed. Quiz races are people only (no bots, like a party race), the other cars are ghosts that can be
@@ -1753,7 +1754,7 @@ const Net={
     if(race&&race.online&&!race.attract){
       o.rid=race.id;
       const c=race.me;
-      if(c){Object.assign(o,{x:+c.x.toFixed(2),z:+c.z.toFixed(2),h:+c.h.toFixed(3),v:+c.v.toFixed(2),P:+c.P.toFixed(1),st:+c.steer.toFixed(2),f:c.fin?+c.fin.toFixed(3):0,bl:c.best?+c.best.toFixed(3):0,b:(c.boost?1:0)+(c.brk>.3?2:0)+(c.drsOpen?4:0)+(QUIZ_ON?(c.qe&7)<<3:0),pn:c.pen||0})}
+      if(c){Object.assign(o,{x:+c.x.toFixed(2),z:+c.z.toFixed(2),h:+c.h.toFixed(3),v:+c.v.toFixed(2),P:+c.P.toFixed(1),st:+c.steer.toFixed(2),f:c.fin?+c.fin.toFixed(3):0,bl:c.best?+c.best.toFixed(3):0,b:(c.boost?1:0)+(c.brk>.3?2:0)+(c.drsOpen?4:0)+(QUIZ_ON?(c.qe&15)<<3:0),pn:c.pen||0})}
       if(this.amHost){
         const bots=race.cars.filter(c=>c.ctrl==='bot');
         o.bt=bots.map(c=>[c.seat,c.x.toFixed(1),c.z.toFixed(1),c.h.toFixed(3),c.v.toFixed(1),c.P.toFixed(1),c.fin?c.fin.toFixed(3):0,c.best?c.best.toFixed(3):0,(c.boost?1:0)+(c.brk>.3?2:0)+(c.drsOpen?4:0),c.steer.toFixed(2),c.pen||0].join(',')).join('|');
@@ -1885,7 +1886,7 @@ function applySnap(c,s){
   if(s.f&&!c.fin)c.fin=s.f;
   if(s.bl)c.best=s.bl;
   if(s.pn>(c.pen||0)&&race&&!race.attract){toast('+'+(+(s.pn-(c.pen||0)).toFixed(1))+' s · '+c.name+' cut the track','pen');c.pen=s.pn}
-  c.boost=!!(s.b&1);c.brk=s.b&2?1:0;c.drsOpen=!!(s.b&4);if(QUIZ_ON)c.qe=(s.b>>3)&7;
+  c.boost=!!(s.b&1);c.brk=s.b&2?1:0;c.drsOpen=!!(s.b&4);if(QUIZ_ON)c.qe=(s.b>>3)&15;
   // lane and heading relative to the track, so the car can be carried round corners between updates
   const T=track,i=nearest(s.x,s.z,c.snapIdx!=null?c.snapIdx:c.idx);c.snapIdx=i;
   s.l=(s.x-T.X[i])*T.NX[i]+(s.z-T.Z[i])*T.NZ[i];
@@ -2303,7 +2304,7 @@ function updateCamera(dt){
       cam.tv={j,x:T.X[j]+T.NX[j]*lat,z:T.Z[j]+T.NZ[j]*lat,y:3+Math.random()*7}}
     let ahead=(cam.tv.j-tgt.idx+N)%N;if(ahead>N/2)ahead-=N;
     if(ahead<-22)cam.tv=null;
-    if(cam.tv){camera.position.set(cam.tv.x,cam.tv.y,cam.tv.z);camera.lookAt(tgt.x,1,tgt.z);
+    if(cam.tv){camera.position.set(cam.tv.x,cam.tv.y,cam.tv.z);camera.lookAt(tgt.x,1+(tgt.mesh?tgt.mesh.g.position.y:0),tgt.z);
       const d=Math.hypot(tgt.x-cam.tv.x,tgt.z-cam.tv.z);fov=clamp(2200/Math.max(d,25),12,60)}
     cam.ready=false;
   }else if(m===0||m===1){
@@ -2311,12 +2312,14 @@ function updateCamera(dt){
     if(!cam.ready){cam.h=tgt.h;cam.ready=true}
     cam.h+=angDiff(tgt.h+(driving?clamp(tgt.steer||0,-1,1)*.07:0),cam.h)*(1-Math.exp(-dt*(m?6:9)));
     const shake=(tgt.surf>=1&&Math.abs(tgt.v)>10?(Math.random()-.5)*(tgt.surf>=2?.12:.05):0)+(Math.random()-.5)*bv*.06;
-    camera.position.set(tgt.x-Math.cos(cam.h)*dist,hh+shake,tgt.z-Math.sin(cam.h)*dist);
-    camera.lookAt(tgt.x+fx*5,1.05,tgt.z+fz*5);
+    const lift=tgt.mesh?tgt.mesh.g.position.y:0;   // Quizstream's hover and flying cars sit above the road
+    camera.position.set(tgt.x-Math.cos(cam.h)*dist,hh+shake+lift,tgt.z-Math.sin(cam.h)*dist);
+    camera.lookAt(tgt.x+fx*5,1.05+lift,tgt.z+fz*5);
   }else{
     const tc=m===2,back=tc?-.3:.32,y=tc?1.47:.98;
-    camera.position.set(tgt.x+fx*back,y,tgt.z+fz*back);
-    camera.lookAt(tgt.x+fx*30,tc?1.0:.85,tgt.z+fz*30);
+    const lift=tgt.mesh?tgt.mesh.g.position.y:0;
+    camera.position.set(tgt.x+fx*back,y+lift,tgt.z+fz*back);
+    camera.lookAt(tgt.x+fx*30,(tc?1.0:.85)+lift,tgt.z+fz*30);
     fov+=tc?0:6;
   }
   cam.fov+=(fov-cam.fov)*(m==='tv'?1:1-Math.exp(-dt*5));
