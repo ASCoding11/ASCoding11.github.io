@@ -309,7 +309,7 @@
   W.buildNav = function (cell) {
     cell = cell || 1;
     var B = W.bounds, nx = Math.ceil((B.x1 - B.x0) / cell), nz = Math.ceil((B.z1 - B.z0) / cell);
-    var h = new Float32Array(nx * nz), ok = new Uint8Array(nx * nz), boxy = new Uint8Array(nx * nz);
+    var h = new Float32Array(nx * nz), ok = new Uint8Array(nx * nz), boxy = new Uint8Array(nx * nz), ramp = new Int32Array(nx * nz);
     for (var j = 0; j < nz; j++) for (var i = 0; i < nx; i++) {
       var x = B.x0 + (i + 0.5) * cell, z = B.z0 + (j + 0.5) * cell;
       var th = W.terrainH(x, z), g = th, wall = false;
@@ -327,7 +327,7 @@
           if (Math.abs(_l.x) > b.hx + 0.3 || Math.abs(_l.z) > b.hz + 0.3) continue;
           var inside = Math.abs(_l.x) <= b.hx && Math.abs(_l.z) <= b.hz;
           var top = topAt(b, M.clamp(_l.z, -b.hz, b.hz));
-          if (inside && top > g && (top <= g + 0.45 || b.deck)) g = top;
+          if (inside && top > g && (top <= g + 0.45 || b.deck)) { g = top; ramp[j * nx + i] = b.ramp ? b.id + 1 : 0; }
         }
       }
       for (k = 0; k < ln; k++) {
@@ -342,7 +342,7 @@
       h[j * nx + i] = g;
       ok[j * nx + i] = wall || g < W.water + 0.05 ? 0 : 1;
     }
-    W.nav = { cell: cell, nx: nx, nz: nz, h: h, ok: ok, x0: B.x0, z0: B.z0, edge: new Uint8Array(nx * nz * 8), boxy: boxy };
+    W.nav = { cell: cell, nx: nx, nz: nz, h: h, ok: ok, x0: B.x0, z0: B.z0, edge: new Uint8Array(nx * nz * 8), boxy: boxy, ramp: ramp };
     W.nav.warmI = 0;
   };
   // check ledge-like edges a little at a time (from main.js, ~1.5 ms a frame) so path searches rarely meet an unchecked
@@ -357,7 +357,7 @@
         var i = c % N.nx, j = (c / N.nx) | 0;
         for (var k = 0; k < 8; k++) {
           var xi = i + WDX[k], zj = j + WDZ[k]; if (xi < 0 || zj < 0 || xi >= N.nx || zj >= N.nz) continue;
-          var nc = zj * N.nx + xi; if (N.ok[nc] && Math.abs(N.h[nc] - N.h[c]) <= NAV_RISE) edgeOk(c, nc, k);
+          var nc = zj * N.nx + xi; if (N.ok[nc] && riseOk(c, nc)) edgeOk(c, nc, k);
         }
       }
       if ((c & 63) === 0 && performance.now() - t0 > ms) return;
@@ -408,7 +408,7 @@
       for (var k = 0; k < 8; k++) {
         var x = cx + DX[k], z = cz + DZ[k]; if (x < 0 || z < 0 || x >= N.nx || z >= N.nz) continue;
         var nc = z * N.nx + x; if (!N.ok[nc] || closedS[nc] === stampA) continue;
-        if (Math.abs(N.h[nc] - ch) > NAV_RISE || !edgeOk(cur, nc, k)) continue;
+        if (!riseOk(cur, nc) || !edgeOk(cur, nc, k)) continue;
         if (k >= 4 && (!N.ok[cz * N.nx + x] || !N.ok[z * N.nx + cx])) continue;   // no corner cutting
         var ng = gScore[cur] + DC[k] + Math.max(0, N.h[nc] - ch) * 0.5;
         if (visit.get(nc) === stampA && ng >= gScore[nc]) continue;
@@ -444,6 +444,9 @@
     N.edge[a * 8 + k] = ok ? 1 : 2;
     return ok;
   }
+  // neighbouring cells connect if the rise between them is walkable, or if both are on the same flight of stairs (the
+  // villa's cliff steps fall 1.3 m per metre, steeper than any lane, and the walker goes down them all the same)
+  function riseOk(a, b) { var N = W.nav; return Math.abs(N.h[b] - N.h[a]) <= NAV_RISE || (N.ramp[a] !== 0 && N.ramp[a] === N.ramp[b]); }
   function cellPt(c) { var N = W.nav; return { x: N.x0 + ((c % N.nx) + 0.5) * N.cell, z: N.z0 + (((c / N.nx) | 0) + 0.5) * N.cell, y: N.h[c] }; }
   // can a walker go straight from cell a's centre to cell b's? The line is swept with the walker's width (every
   // cell under a 0.7-cell square at quarter-cell steps), so a shortcut never grazes a wall the cells only just clear
