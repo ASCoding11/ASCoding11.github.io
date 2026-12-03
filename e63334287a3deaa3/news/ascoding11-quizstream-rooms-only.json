@@ -1,0 +1,13 @@
+{
+  "kind": "feature",
+  "title": "Quizstream: rooms only",
+  "tags": ["Quizstream"],
+  "items": [
+    "Quizstream races are always in a class room now: pick a room (A to D) and race your classmates. There is no solo race any more."
+  ],
+  "es": {
+    "Quizstream: rooms only": "Quizstream: solo en salas",
+    "Quizstream": "Quizstream",
+    "Quizstream races are always in a class room now: pick a room (A to D) and race your classmates. There is no solo race any more.": "Las carreras de Quizstream ahora siempre son en una sala de la clase: elige una sala (de la A a la D) y corre contra tus compañeros. Ya no hay carrera en solitario."
+  }
+}

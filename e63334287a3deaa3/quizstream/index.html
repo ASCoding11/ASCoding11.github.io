@@ -124,7 +124,7 @@ table.board td.ok{color:#8df0b4;font-weight:900}
     <section class="card">
       <h2>How it works</h2>
       <ol class="how">
-        <li>You race on the Quizstream Speedway, two long straights and two turns, on your own or in a room with classmates. There are no bots, and the other cars are ghosts you can drive straight through.</li>
+        <li>You race on the Quizstream Speedway, two long straights and two turns, in a room with your classmates (pick the same room to race each other). There are no bots, and the other cars are ghosts you can drive straight through.</li>
         <li>Every few seconds a question pops up. Autopilot drives your car while you read, so take a breath.</li>
         <li>Everyone starts in a 1950s car. A right answer evolves it one era (1960s, 1970s, 1980s, 1990s, 2000s, today’s car, then the future: a 2040s electric streamliner, a 2070s hover racer and finally a rocket-powered flying car), and each one has a higher top speed and more acceleration. A wrong answer takes you back one era and shows you the answer.</li>
         <li>Questions you miss come back later in the race.</li>
@@ -181,8 +181,7 @@ weary</pre>
       <label class="f" for="name2">Your name</label>
       <input class="t" id="name2" maxlength="14" placeholder="First name" autocomplete="off" spellcheck="false" style="max-width:260px">
       <div class="row">
-        <button class="cta" id="solo" type="button">Race on your own</button>
-        <button class="ghost" id="together" type="button">Race the class</button>
+        <button class="cta" id="together" type="button">Race the class</button>
         <select class="t" id="roomSel" aria-label="Room" style="width:auto"><option value="a">Room A</option><option value="b">Room B</option><option value="c">Room C</option><option value="d">Room D</option></select>
       </div>
       <p class="msg" id="setMsg">A room holds 22 cars. Bigger classes can split between rooms.</p>
@@ -529,7 +528,6 @@ function endRace(){
   $('game').src='about:blank';
   drawBoard();
 }
-$('solo').onclick=()=>startRace(false);
 $('together').onclick=()=>startRace(true);
 
 // =====================================================================

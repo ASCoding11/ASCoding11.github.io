@@ -111,7 +111,7 @@ window.SlipstreamQuiz = function (G) {
     b.onclick = function () { try { G.toMenu(); } catch (e) {} HOST.exit(); };
     row.appendChild(b);
   }
-  exitBtn($('resume').parentNode); exitBtn($('toMenu').parentNode); exitBtn($('practice').parentNode); exitBtn($('lbLeave').parentNode);
+  exitBtn($('resume').parentNode); exitBtn($('toMenu').parentNode); exitBtn($('joinRoom').parentNode); exitBtn($('lbLeave').parentNode);
   var res = document.createElement('p'); res.id = 'qzRes'; res.setAttribute('data-noi18n', '');
   $('resSub').parentNode.appendChild(res);
 
@@ -476,8 +476,12 @@ window.SlipstreamQuiz = function (G) {
   if (HOST) {
     try {
       if (HOST.name) { $('name').value = HOST.name; $('name').dispatchEvent(new Event('change')); }
+      // Quizstream races are always in a room: no practice section in the menu (Leave or Menu leads back to rooms)
+      var pr = $('practice'), sec = [pr.parentNode, $('lapsSeg').closest('.split'), $('trackSel')];
+      var lab = $('trackSel').previousElementSibling; if (lab) { sec.push(lab); if (lab.previousElementSibling && lab.previousElementSibling.tagName === 'HR') sec.push(lab.previousElementSibling); }
+      sec.forEach(function (el) { if (el) el.style.display = 'none'; });
       if (HOST.room) { $('room').value = HOST.room; G.joinPrivate(); }
-      else G.practiceLobby();
+      else G.practiceLobby();   // an older Quizstream page that still asks for a solo race
     } catch (e) { console.error(e); }
   }
   return api;
