@@ -312,6 +312,7 @@
     var E = G.ents, V = RP.Vehicles.list, i, e;
     for (i = 0; i < E.length; i++) { e = E[i]; if (!e.pos) continue; if (!e.ppos) { e.ppos = e.pos.clone(); e.rpos = e.pos.clone(); } else e.ppos.copy(e.pos); e.pyaw = e.yaw || 0; }
     for (i = 0; i < V.length; i++) { e = V[i]; if (!e.ppos) { e.ppos = e.pos.clone(); e.rpos = e.pos.clone(); } else e.ppos.copy(e.pos); e.pyaw = e.yaw || 0; e.ppitch = e.pitch || 0; e.proll = e.roll || 0; }
+    RP.Rag.keep();
     // things in flight (grenades, rockets) and the helicopter
     var PJ = RP.Combat.projs, hh = RP.Heli.h;
     for (i = 0; i < PJ.length; i++) { e = PJ[i]; if (e.pp) e.pp.copy(e.p); else e.pp = e.p.clone(); }
@@ -334,6 +335,7 @@
       e.g.position.copy(e.rpos); e.g.rotation.set(e.rpitch, e.ryaw, e.rroll, 'YXZ');
       if (e.driver || e.traffic) { e.g.updateMatrixWorld(true); if (e.traffic && RP.Traffic.reseat) RP.Traffic.reseat(e); }   // hands reach for the wheel where it is drawn
     }
+    RP.Rag.blend(a);
     var PJ = RP.Combat.projs, hh = RP.Heli.h;
     for (i = 0; i < PJ.length; i++) { e = PJ[i]; if (e.pp && e.m && !e.stuck && e.pp.distanceToSquared(e.p) < 9) e.m.position.lerpVectors(e.pp, e.p, a); }
     if (hh && hh.g && hh.ppos && hh.ppos.distanceToSquared(hh.pos) < 9) hh.g.position.lerpVectors(hh.ppos, hh.pos, a);

@@ -564,7 +564,7 @@
 
   var _cam = new T.Vector3();
   AP.update = function (dt) {
-    if (this.rag) { this.rag.pose(this); return; }
+    if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
     var st = this.st, i, k;
     // ---- LOD by camera distance
     var cam = RP.R && RP.R.camera;

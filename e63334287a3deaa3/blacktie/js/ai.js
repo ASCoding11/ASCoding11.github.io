@@ -479,6 +479,7 @@
   AI.frame = function (dt) {
     RP.G.guards.forEach(function (g) {
       var a = g.actor;
+      if (RP.Rag.atRest(a)) return;   // a body lying still stays as it was last posed
       a.root.position.copy(g.rpos || g.pos); a.root.rotation.y = g.ryaw != null ? g.ryaw : g.yaw;
       if (!g.alive || g.down) { if (a.rag || g.ko) a.update(dt); return; }
       var rel = M.wrap(g.moveYaw - g.yaw);

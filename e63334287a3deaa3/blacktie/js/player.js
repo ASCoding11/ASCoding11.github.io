@@ -824,6 +824,7 @@
   P.frame = function (p, dt) {
     var a = p.actor, d = def(p);
     a.setBack(backGun(p));
+    if (RP.Rag.atRest(a)) return;
     a.root.position.copy(p.rpos || p.pos); a.root.rotation.y = p.ryaw != null ? p.ryaw : p.yaw;   // drawn between simulation steps (main.js blend)
     if (p.state === 'dead' || p.state === 'ragdoll') { a.update(dt); return; }
     if (p.state === 'swim') {
