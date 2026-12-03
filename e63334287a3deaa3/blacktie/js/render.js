@@ -51,6 +51,7 @@
     R.scene.add(R.hemi);
     R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);
     patchFog();
+    if (R.q.shadow) patchShadowEdge();
     buildSky();
     R.pmrem = new T.PMREMGenerator(r);
     if (R.q.post) buildPost();
@@ -122,6 +123,19 @@
     ].join('\n');
     for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) T.ShaderLib[k].uniforms.uSkyFog = R.fogU;
     T.UniformsLib.fog.uSkyFog = R.fogU;
+  }
+
+  // The sun's shadow map only covers a square round the player (34 m each way), and at its edge shadows simply
+  // stopped: walking across a square, a hard line of shadow travelled with you. Each of three's shadow lookups now
+  // fades its shadow out over the last fifth of the map instead.
+  function patchShadowEdge() {
+    var c = T.ShaderChunk.shadowmap_pars_fragment, key = 'float getShadow(', ret = 'return mix( 1.0, shadow, shadowIntensity );', out = '', i = 0, j, n = 0;
+    while ((j = c.indexOf(key, i)) >= 0) {
+      var r = c.indexOf(ret, j); if (r < 0) break;
+      out += c.slice(i, r) + '{ vec2 sfe = abs( shadowCoord.xy - 0.5 ) * 2.0; shadow = mix( shadow, 1.0, smoothstep( 0.78, 1.0, max( sfe.x, sfe.y ) ) ); } ' + ret;
+      i = r + ret.length; n++;
+    }
+    if (n) T.ShaderChunk.shadowmap_pars_fragment = out + c.slice(i);
   }
 
   // ------------------------------------------------------------------ sky (one GLSL function shared with the sea)
