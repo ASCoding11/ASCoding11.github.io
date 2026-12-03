@@ -73,6 +73,8 @@ details.paste pre{margin:8px 0;padding:10px;border-radius:10px;background:rgba(2
 .sets li{display:flex;gap:10px;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
 .sets li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .sets li small{color:var(--ink-3);font-weight:600}
+#readySets li span{white-space:normal;overflow-wrap:anywhere}#readySets li small{display:block}
+.sets,.sets li{min-width:0;max-width:100%}
 /* the class board */
 .boardWrap{overflow-x:auto;margin-top:10px}
 table.board{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -94,10 +96,15 @@ table.board td.ok{color:#8df0b4;font-weight:900}
 <body>
 <div class="wrap">
   <h1 class="logo">QUIZ<span>STREAM</span></h1>
-  <p class="kick">A Slipstream race where right answers are horsepower. Every question you get right makes your boost stronger.</p>
+  <p class="kick">A Slipstream race where right answers are horsepower. Every question you get right evolves your car, from a 1950s racer to today’s.</p>
 
   <!-- 1. the start: join a set, or make one -->
   <div class="view" id="vHome">
+    <section class="card" id="readyCard">
+      <h2>Ready to race</h2>
+      <p class="sub">Question sets that are already made. Pick one and you are in.</p>
+      <ul class="sets" id="readySets"></ul>
+    </section>
     <section class="card">
       <h2>Join your class</h2>
       <p class="sub">Type your name and the code your teacher gave you.</p>
@@ -117,9 +124,9 @@ table.board td.ok{color:#8df0b4;font-weight:900}
     <section class="card">
       <h2>How it works</h2>
       <ol class="how">
-        <li>You race in Slipstream, on your own against bots or in a room with classmates.</li>
-        <li>Every few seconds a question pops up. A bot drives your car while you read, so take a breath.</li>
-        <li>A right answer raises your boost level (up to 5) and refills your ERS. A wrong one drops it a level and shows you the answer.</li>
+        <li>You race on the Quizstream Speedway, two long straights and two turns, on your own or in a room with classmates. There are no bots, and the other cars are ghosts you can drive straight through.</li>
+        <li>Every few seconds a question pops up. Autopilot drives your car while you read, so take a breath.</li>
+        <li>Everyone starts in a 1950s car. A right answer evolves it one era (1960s, 1970s, 1980s, 1990s, 2000s, then today’s car), and each one has a higher top speed and more acceleration. A wrong answer takes you back one era and shows you the answer.</li>
         <li>Questions you miss come back later in the race.</li>
       </ol>
     </section>
@@ -178,14 +185,14 @@ weary</pre>
         <button class="ghost" id="together" type="button">Race the class</button>
         <select class="t" id="roomSel" aria-label="Room" style="width:auto"><option value="a">Room A</option><option value="b">Room B</option><option value="c">Room C</option><option value="d">Room D</option></select>
       </div>
-      <p class="msg" id="setMsg">A room holds 22 cars, and bots fill the empty seats. Bigger classes can split between rooms.</p>
+      <p class="msg" id="setMsg">A room holds 22 cars. Bigger classes can split between rooms.</p>
     </section>
     <section class="card" id="boardCard">
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <h2 style="margin:0;flex:1">Class board</h2>
         <select class="t" id="boardWhen" aria-label="Show" style="width:auto"><option value="day">Today</option><option value="all">Everyone so far</option></select>
       </div>
-      <div class="boardWrap"><table class="board"><thead><tr><th>#</th><th>Name</th><th>Right</th><th>Wrong</th><th>Score</th><th>Top boost</th><th>Races</th><th>Best finish</th></tr></thead><tbody id="boardRows"></tbody></table></div>
+      <div class="boardWrap"><table class="board"><thead><tr><th>#</th><th>Name</th><th>Right</th><th>Wrong</th><th>Score</th><th>Best car</th><th>Races</th><th>Best finish</th></tr></thead><tbody id="boardRows"></tbody></table></div>
       <p class="empty" id="boardEmpty">Nobody has answered a question yet. Names appear here as soon as they do.</p>
     </section>
   </div>
@@ -193,6 +200,7 @@ weary</pre>
 
 <div id="play" hidden><iframe id="game" title="Quizstream race" allow="fullscreen; autoplay; gamepad; clipboard-write" allowfullscreen></iframe></div>
 
+<script src="sets.js"></script>
 <script>
 (function(){
 'use strict';
@@ -297,6 +305,14 @@ $('sets').addEventListener('click',e=>{
   else if(b.dataset.open!=null){const s=mine[+b.dataset.open];openSet(cleanSet(s),s.code,true)}
 });
 
+// ---------- ready-made sets (sets.js) ----------
+const READY=(Array.isArray(window.QuizstreamSets)?window.QuizstreamSets:[]).map(r=>({code:cleanCode(r.code),by:tidy(r.by,60),set:cleanSet(r)})).filter(r=>r.set&&r.code.length===6);
+const readySet=c=>READY.find(r=>r.code===c)||null;
+$('readyCard').hidden=!READY.length;
+$('readySets').innerHTML=READY.map((r,i)=>'<li><span>'+esc(r.set.title)+' <small>'+r.set.q.length+' questions'+(r.by?' · '+esc(r.by):'')+' · code '+esc(r.code.toUpperCase())+'</small></span>'+
+  '<button class="'+(i?'ghost':'cta')+' small" data-ready="'+i+'" type="button">Play</button></li>').join('');
+$('readySets').addEventListener('click',e=>{const b=e.target.closest('button[data-ready]');if(!b)return;const r=READY[+b.dataset.ready];readName($('name'));openSet(r.set,r.code,false)});
+
 // =====================================================================
 //  Views
 // =====================================================================
@@ -400,15 +416,16 @@ function openSet(s,c,own,why){
   set=s;code=c||'';owner=!!own;packed=location.origin+location.pathname+'#set='+b64big(pack(s));
   $('lobTitle').textContent=s.title||'Question set';
   $('lobSub').textContent=s.q.length+' question'+(s.q.length===1?'':'s')+' · '+s.secs+' seconds each';
-  $('shareBox').hidden=!(owner&&code);$('linkBox').hidden=!(owner&&!code);
-  if(owner&&code){
+  const made=!!readySet(code);   // a ready-made set: anyone may hand out its code, nobody edits it here
+  $('shareBox').hidden=!((owner||made)&&code);$('linkBox').hidden=!(owner&&!code);$('editSet').hidden=!owner;
+  if((owner||made)&&code){
     $('shareCode').textContent=code.toUpperCase();
     $('shareHow').innerHTML='Tell the class to open <b>'+esc(location.host)+'/quizstream</b> and type this code, or send them the class link.';
   }
   if(owner&&!code)$('linkWhy').textContent=(why||'This set has no class code.')+' You can still send the class a link that carries the questions; there is no class board that way.';
   $('boardCard').hidden=!code;
   $('name2').value=myName();
-  say('setMsg','A room holds 22 cars, and bots fill the empty seats. Bigger classes can split between rooms.');
+  say('setMsg','A room holds 22 cars. Bigger classes can split between rooms.');
   watchBoard();view('vSet');
 }
 // The class link opens this page itself, so a class needs nothing but the link (an invite through the home page,
@@ -425,6 +442,7 @@ $('setBack').onclick=()=>{stopBoard();drawSets();view('vHome');try{history.repla
 
 // ---------- joining with a code ----------
 async function fetchSet(c){
+  const made=readySet(c);if(made)return {set:made.set,own:false};
   await boot();
   const s=await timeout(db.ref('rooms/qz-'+c+'/players').once('value'),12000),v=s.val()||{};
   const tu=Object.keys(v).sort().find(u=>v[u]&&v[u].r==='t'&&typeof v[u].q==='string'&&check(u)===c.slice(4));
@@ -453,7 +471,8 @@ $('name2').addEventListener('change',()=>readName($('name2')));
 
 // ---------- the class board ----------
 // Every player's own node in rooms/qz-<code>/players: ok right answers, no wrong ones, rc races finished,
-// bp best finishing place, lv highest boost level reached, ts last change. Read live while this page is open.
+// bp best finishing place, lv the newest car reached (0 the 1950s car to 6 today's), ts last change. Read live while this page is open.
+const CARS=['1950s','1960s','1970s','1980s','1990s','2000s','Today'];   // the same eras as quiz.js
 function stopBoard(){if(boardRef){boardRef.off();boardRef=null}boardVal=null}
 function watchBoard(){
   stopBoard();drawBoard();
@@ -472,7 +491,7 @@ function drawBoard(){
   $('boardRows').innerHTML=rows.map((r,i)=>{
     const ok=r.ok|0,no=r.no|0,n=window.NameFilter?NameFilter.clean(tidy(r.n,14)):tidy(r.n,14);
     return '<tr class="'+(r.u===uid?'me':'')+'"><td>'+(i+1)+'</td><td>'+esc(n||'Driver')+(r.u===uid?' (you)':'')+'</td><td class="ok">'+ok+'</td><td>'+no+'</td><td>'+Math.round(100*ok/(ok+no))+'%</td><td>'+
-      Math.max(0,Math.min(5,r.lv|0))+'</td><td>'+(r.rc|0)+'</td><td>'+((r.bp|0)>0?'P'+(r.bp|0):'–')+'</td></tr>';
+      CARS[Math.max(0,Math.min(6,r.lv|0))]+'</td><td>'+(r.rc|0)+'</td><td>'+((r.bp|0)>0?'P'+(r.bp|0):'–')+'</td></tr>';
   }).join('');
   $('boardEmpty').hidden=rows.length>0;
 }
