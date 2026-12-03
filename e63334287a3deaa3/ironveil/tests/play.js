@@ -12,11 +12,16 @@
    What it does, per mission, in headless Chromium (Playwright, already installed in the cloud workspace):
    1. reach: window.__mo.reach() must return an empty list (every target, checkpoint, gate and the way out can be
       walked to by the path grid).
+      paths: the path grid must agree with the collision. A soldier-sized body is walked between every pair of
+      neighbouring free cells; a pair it cannot cross is a way the grid believes in and the world does not allow
+      (mission 2's wire fence was 638 of them: soldiers outside it ran at the wire).
    2. walk: a scripted player follows ROUTES below by the game's own path grid, fights what it can see, plants the
       charges and holds where the mission ends, coming back in from checkpoints when it dies. The mission must end
       'done'. It uses no cover, so its deaths say little about a person's; they do show a checkpoint that kills you
       on arrival (a loop) or a place nobody can get past (stuck). When it stalls it prints what it saw: the game's state,
       its health and ammunition, the soldier it was looking at, whether there was a path, the nearest soldiers.
+      The walk also fails if soldiers gave up trying to walk somewhere more than three times (MO.enemies.gaveUp):
+      that is what a wall the path grid does not know about looks like from inside.
    Once: the shooting numbers. The time-to-kill table from MO.TUNE; full-auto round counts at 20, 30, 60 and 144
    frames a second (must match the gun's rate within one round); aim sensitivity against the field-of-view ratio.
    Once, when no mission is named: the menus and retries. The game letting the mouse go must not pause it when the
@@ -87,6 +92,18 @@ function stall() {
   return { game: M.state, alive: P.alive, health: P.hp | 0, ammo: MO.weapon.ammo + '/' + MO.weapon.reserve, input: MO.input.active, step: w, pathPoints: path ? path.length : null,
     sees: t ? { kind: t.kind + (t.mg ? ' mg' : ''), state: t.state, x: f1(t.x), z: f1(t.z), duck: f1(t.duck || 0), seenFor: f1(B.seenT) } : null, hurtT: f1(B.hurtT || 0), done: M.done, exitOpen: M.exitOpen(), mission: st, soldiersAlive: MO.enemies.alive(), nearest: near };
 }
+/* runs in the page: does the path grid agree with the collision? (192 cells of 1 m from -96, as in phys.js) */
+function navCheck() {
+  const PH = MO.phys, NH = 96, N = 192, tmp = { x: 0, z: 0 }, bad = []; let links = 0;
+  const walk = (x0, z0, x1, z1) => { let x = x0, z = z0;      // a step at a time from where the body really is, as a soldier walks
+    for (let k = 0; k < 40; k++) { const d = Math.hypot(x1 - x, z1 - z); if (d < 0.05) return true; const st = Math.min(0.08, d); PH.move(tmp, x + (x1 - x) / d * st, 0, z + (z1 - z) / d * st, 0.3, 1.7); x = tmp.x; z = tmp.z; }
+    return Math.hypot(x - x1, z - z1) < 0.3; };
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const cx = i + 0.5 - NH, cz = j + 0.5 - NH; if (!PH.walkable(cx, cz)) continue;
+    for (const [di, dj] of [[1, 0], [0, 1], [1, 1], [1, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= N || b >= N) continue; const nx = a + 0.5 - NH, nz = b + 0.5 - NH; if (!PH.walkable(nx, nz)) continue;
+      if (di && dj && (!PH.walkable(nx, cz) || !PH.walkable(cx, nz))) continue;      // the search does not cut corners either
+      links++; if (!walk(cx, cz, nx, nz) || !walk(nx, nz, cx, cz)) bad.push('(' + cx + ', ' + cz + ') to (' + nx + ', ' + nz + ')'); } }
+  return { links: links, bad: bad.length, first: bad.slice(0, 3) };
+}
 /* runs in the page: the shooting numbers */
 function numbers() {
   const out = { ttk: [], rate: [], ads: [] }, T = MO.TUNE, P = MO.player, I = MO.input, W = MO.weapon, S = MO.settings; P.god = true; MO.enemies.clear();
@@ -143,6 +160,7 @@ function numbers() {
   for (const mission of numbersOnly || menusOnly ? [] : (only ? [only] : Object.keys(ROUTES))) await guard(async () => {
     console.log(mission + ' (' + skill + ')'); const { page, ctx, errs } = await open(mission);
     const bad = await page.evaluate(() => window.__mo.reach()); (bad.length ? fail : pass)('reach: ' + (bad.length ? bad.join(', ') : 'everything can be walked to'));
+    const nav = await page.evaluate(navCheck); (nav.bad ? fail : pass)('paths: ' + (nav.bad ? nav.bad + ' ways the path grid believes in that a soldier cannot walk, such as ' + nav.first.join('; ') : 'the path grid agrees with the collision (' + nav.links + ' links walked)'));
     await page.evaluate(installBot, [ROUTES[mission], SKILLS[skill]]);
     let last = '', stuck = 0, r = null, deaths = 0, end = 'ran out of time', why = null;
     for (let k = 0; k < 900; k++) {
@@ -156,6 +174,7 @@ function numbers() {
       if (stuck > (r.hold ? 60 : 24)) { end = 'stuck at step ' + r.i + ' (' + r.x + ', ' + r.z + ')'; why = await page.evaluate(stall); break; }
     }
     (end === 'done' ? pass : fail)('walk: ' + end + ' after ' + (r ? r.t : 0) + ' s of play, ' + deaths + ' deaths'); if (why) console.log('       what it saw: ' + JSON.stringify(why));
+    const gave = await page.evaluate(() => MO.enemies.gaveUp || 0); if (gave > 3) fail('soldiers gave up trying to walk somewhere ' + gave + ' times: something is in their way that the path grid does not know about');
     const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | '));
     await ctx.close();
   });

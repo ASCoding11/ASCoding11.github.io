@@ -86,7 +86,13 @@
     for (const b of boxes) { if (b.maxY < 0.45 || b.minY > 1.7 || b.dead) continue; const r = 0.42;
       const i0 = Math.max(0, Math.floor((b.minX - r + NH) / NS)), i1 = Math.min(NN - 1, Math.floor((b.maxX + r + NH) / NS)), j0 = Math.max(0, Math.floor((b.minZ - r + NH) / NS)), j1 = Math.min(NN - 1, Math.floor((b.maxZ + r + NH) / NS));
       for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const cx = (i + 0.5) * NS - NH, cz = (j + 0.5) * NS - NH;
-        if (cx > b.minX - r && cx < b.maxX + r && cz > b.minZ - r && cz < b.maxZ + r) nav[j * NN + i] = 1; } }
+        if (cx > b.minX - r && cx < b.maxX + r && cz > b.minZ - r && cz < b.maxZ + r) nav[j * NN + i] = 1; }
+      /* A long wall no thicker than 0.16 m that runs along a whole-metre line sits between two rows of cell centres and
+         reaches neither, so the grid did not know it was there: mission 2's whole wire fence was like that, and soldiers
+         outside it ran at the wire to get in. Such a wall also blocks the row of cells under its own middle. */
+      const wx = b.maxX - b.minX, wz = b.maxZ - b.minZ;
+      if (wx + 2 * r < NS * 1.02 && wz >= NS) { const i = nc((b.minX + b.maxX) / 2); for (let j = j0; j <= j1; j++) { const cz = (j + 0.5) * NS - NH; if (cz > b.minZ - r && cz < b.maxZ + r) nav[j * NN + i] = 1; } }
+      if (wz + 2 * r < NS * 1.02 && wx >= NS) { const j = nc((b.minZ + b.maxZ) / 2); for (let i = i0; i <= i1; i++) { const cx = (i + 0.5) * NS - NH; if (cx > b.minX - r && cx < b.maxX + r) nav[j * NN + i] = 1; } } }
   };
   const nc = (v) => MO.clamp(Math.floor((v + NH) / NS), 0, NN - 1);
   P.walkable = (x, z) => P.nav && !P.nav[nc(z) * NN + nc(x)];
