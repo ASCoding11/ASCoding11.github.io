@@ -67,7 +67,7 @@
     const P = MO.player, A = MO.audio;
     MO.fx.explosion(t.x, 0.6, t.z, t.big || 1.2); A.play('explosion', { x: t.x, y: 1, z: t.z, vol: 1 });
     const d = Math.hypot(t.x - P.pos.x, t.z - P.pos.z); if (d < 7.5) P.damage(130 * (1 - d / 7.5), t.x, t.z);
-    for (const s of MO.enemies.list) if (s.alive && Math.hypot(s.x - t.x, s.z - t.z) < 5) s.hit(200, false, s.x - t.x, s.z - t.z);
+    for (const s of MO.enemies.list) { const ds = Math.hypot(s.x - t.x, s.z - t.z); if (s.alive && ds < 5) s.hit(200, false, s.x - t.x, s.z - t.z, false, { x: t.x, y: 0.6, z: t.z, f: 5 + 4 * (1 - ds / 5), kind: 'blast' }); }
     finish(t);
   }
   M.update = (dt) => {
