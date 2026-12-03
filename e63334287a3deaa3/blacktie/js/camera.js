@@ -21,12 +21,15 @@
     var cam = RP.R.camera, dir = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion);
     return { o: cam.position.clone(), dir: dir };
   };
+  // where on the sight line the world starts to count: level with the player, so walls between camera and player aren't hit
+  C.aimStart = function (ray, out) {
+    var p = RP.G.player, o = ray.o, d = ray.dir;
+    var skip = Math.max(0, (p.pos.x - o.x) * d.x + (p.pos.y + 1.4 - o.y) * d.y + (p.pos.z - o.z) * d.z);
+    return out.copy(o).addScaledVector(d, skip);
+  };
   // the first thing the crosshair ray meets (world or a person), skipping the player and points behind the shoulder
   C.aimPoint = function (ray, maxT) {
-    var p = RP.G.player, o = ray.o.clone(), d = ray.dir;
-    // start the ray level with the player so walls between camera and player aren't hit
-    var skip = Math.max(0, p.pos.clone().setY(p.pos.y + 1.4).sub(o).dot(d));
-    o.addScaledVector(d, skip);
+    var p = RP.G.player, d = ray.dir, o = C.aimStart(ray, new T.Vector3());
     var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT);
     var e = RP.Combat.hitEnts(o, d, h ? h.t : maxT, p);
     if (e) return e.point;

@@ -597,7 +597,7 @@
     if (p.stealth) s *= 0.8;
     return s;
   };
-  var _o = new T.Vector3(), _dir = new T.Vector3();
+  var _o = new T.Vector3(), _dir = new T.Vector3(), _st = new T.Vector3();
   function shoot(p, d, inv) {
     // shots are scheduled on a clock: the part of the interval already used up carries over, so a gun fires at its
     // own rate (rounding each interval up to whole 60 Hz steps made the 820 rpm SMG fire at 720)
@@ -607,8 +607,14 @@
     var aim = RP.Cam.aimRay();
     var aimPoint = RP.Cam.aimPoint(aim, 300);
     // muzzle (from the model if held, else the chest)
-    var mz = p.model && p.model.userData.muzzle ? p.model.userData.muzzle.getWorldPosition(_o) : p.actor.chest(_o).add(new T.Vector3(0, 0.2, 0));
-    var dir = _dir.subVectors(aimPoint, mz).normalize();
+    var mz = p.model && p.model.userData.muzzle ? p.model.userData.muzzle.getWorldPosition(_o) : p.actor.chest(_o).add(_dir.set(0, 0.2, 0));
+    // Up against a wall the gun reaches into it or out the far side, and a ray that starts inside a wall does not see
+    // that wall, so rounds used to leave from beyond it (through a whole house, if it was a house). When the crosshair
+    // is on something the muzzle has already reached, the round goes down the sight line from just short of that
+    // point and lands where the crosshair is.
+    var dir = _dir.subVectors(aimPoint, mz), reached = dir.dot(aim.dir) < 0.35;
+    if (reached) { var room = RP.Cam.aimStart(aim, _st).distanceTo(aimPoint); mz.copy(aimPoint).addScaledVector(aim.dir, -Math.min(0.3, room * 0.9)); dir.copy(aim.dir); }
+    else dir.normalize();
     // spread: hip/aimed, moving, stealth, bloom, blind fire
     var c = p.cover, blind = c && c.blind && !p.aiming;
     var spread = P.spreadOf(p, d);
@@ -616,7 +622,7 @@
     if (p.state === 'air') spread += 3;
     if (d.proj) {
       var v = dir.clone().multiplyScalar(d.vel); if (d.proj === 'grenade') v.y += 3.5;
-      RP.Combat.throwProj(d.proj, p, mz.clone().addScaledVector(dir, 0.3), v, d);
+      RP.Combat.throwProj(d.proj, p, mz.clone().addScaledVector(dir, reached ? 0 : 0.3), v, d);
       RP.Combat.noise(p.pos, 60, 'shot', p);
     } else {
       var res = RP.Combat.fire(p, mz.clone(), dir, d, { spread: spread, suppressed: d.suppressed });
