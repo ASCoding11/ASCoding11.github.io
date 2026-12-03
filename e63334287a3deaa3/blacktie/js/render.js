@@ -624,7 +624,10 @@
       // the clump's normals point out from its centre (build.js): use them as they are on both sides of each card, so
       // a crown shades like a round mass instead of a set of flat panels (one of them always facing away, black)
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize(vNormal);');
+      // leaves within about a metre of the camera dissolve (dithered), so a camera backed into a bush or a tree's
+      // crown sees past it instead of through a screen of giant leaf cards
+      sh.fragmentShader = sh.fragmentShader.replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\n { float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); if (ign > smoothstep(0.4, 1.3, length(vViewPosition))) discard; }');
     };
-    RP.mat.leaves.customProgramCacheKey = function () { return 'leaves2'; };
+    RP.mat.leaves.customProgramCacheKey = function () { return 'leaves3'; };
   };
 })();
