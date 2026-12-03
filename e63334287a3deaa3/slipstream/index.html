@@ -432,6 +432,7 @@ let COS=null;
 // driven through (no car-to-car contact), and every quiz race is on the Quizstream Speedway, a track only quiz mode
 // has. Without ?quiz=1 nothing is loaded and the game is unchanged.
 const QUIZ_ON=/[?&]quiz=/.test(location.search);let QUIZ=null;
+const QUIZ_V=4;   // bump with every Quizstream change: it is in quiz.js's address (and the Quizstream page's v= for this page), so no browser keeps an old copy
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -2212,6 +2213,7 @@ function humanInput(c,dt){
     cur+=clamp(target-cur,-6*dt,6*dt);                         // then wind on
   }
   c.inSteer=cur;
+  if(QUIZ_ON)boost=false;   // Quizstream: no boost from any key, pad button or touch button
   return {thr,brk,steer:cur,boost};
 }
 // Keys can be changed in the Controls panel (../keybinds.js); saved in this browser as keybinds:slipstream.
@@ -2861,7 +2863,7 @@ if(QUIZ_ON){
   document.querySelectorAll('dt[data-kb="boost"]').forEach(dt=>{dt.style.display='none';if(dt.nextElementSibling)dt.nextElementSibling.style.display='none'});
   prefs.track=QUIZ_TRACK;   // not saved: Slipstream itself keeps the track you last picked
   $('trackSel').hidden=true;$('lbTrackSel').parentNode.hidden=true;$('diffSeg').parentNode.hidden=true;   // one track, no bots
-  loadScript('../quizstream/quiz.js').then(()=>{
+  loadScript('../quizstream/quiz.js?v='+QUIZ_V).then(()=>{
     QUIZ=window.SlipstreamQuiz({$,toast,banner,beep,esc,hint,raceT,practiceLobby,joinPrivate,toMenu,resetCar,TRACKS,THREE,MAT,CAR_GEO,TEAMS,WHEEL_COLS,BAND,CARBON,POD,
       taperGeo,mergeParts,paintGeo,paintCol,M4,helmetMat,bodyGeo,wheelGeo,
       get race(){return race},get state(){return state},get mode(){return mode},get paused(){return paused},get touch(){return touchUI}});
