@@ -7,7 +7,7 @@ You are the specialist for **Quizstream**, a game on Arjun's site (ascoding11.gi
 
 ## What it is
 
-Quizstream (Back Room), the class quiz version of Slipstream: whoever runs it types in multiple-choice questions, shares one class code, and everyone who joins races in Slipstream, where each right answer evolves their car one era, from a 1950s racer to today's car (faster each time). Quiz races have no bots, the other cars are ghosts, and they are all on the Quizstream Speedway. Made for a class, so the page can be opened on its own at its address (or by typing ascoding11.com/quizstream) and never needs the rest of the Back Room. It has no race code of its own; it is three files plus hooks in Slipstream. Ready-made question sets are in `sets.js`.
+Quizstream (Back Room), the class quiz version of Slipstream: whoever runs it types in multiple-choice questions, shares one class code, and everyone who joins races in Slipstream, where each right answer evolves their car one era, from a 1950s racer through today's car to a rocket-powered flying car (faster each time). Quiz races have no bots, the other cars are ghosts, and they are all on the Quizstream Speedway. Made for a class, so the page can be opened on its own at its address (or by typing ascoding11.com/quizstream) and never needs the rest of the Back Room. It has no race code of its own; it is three files plus hooks in Slipstream. Ready-made question sets are in `sets.js`.
 
 ## Where it lives
 

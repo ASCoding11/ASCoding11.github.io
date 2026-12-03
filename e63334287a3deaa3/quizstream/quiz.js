@@ -9,9 +9,11 @@
  * (parent.QuizstreamHost); opened on its own, a few sample questions are used.
  *
  * The rules: a question appears every few seconds of racing. While it is up a bot drives the car, a little slower than
- * usual, so there is time to read. A right answer evolves the car one era (ERAS below: a 1950s racer up to today's car)
- * and refills the ERS; a wrong answer or running out of time takes it back one era and shows the right answer. The era
- * is the car's `qe`; `qv` and `qa` are that era's share of today's top speed and acceleration, which Slipstream's
+ * usual, so there is time to read. A right answer evolves the car one era (ERAS below: a 1950s racer, today's car, then
+ * three future cars ending with a rocket-powered flying car)
+ * (quiz mode has no boost, so the era is the only extra speed); a wrong answer or running out of time takes it back one era and shows the right answer. The era
+ * is the car's `qe`; `qv` and `qa` are that era's top speed and acceleration as a share of today's (over 1 for the
+ * future cars), which Slipstream's
  * physics multiplies in. Everyone starts each race in the 1950s car. Questions answered wrong come back sooner.
  *
  * Quiz races have no bots, and other people's cars are ghosts: Slipstream skips car-to-car contact, and this file
@@ -22,17 +24,21 @@
 window.SlipstreamQuiz = function (G) {
   'use strict';
   var $ = G.$;
-  // v: share of today's top speed, a: share of today's acceleration
+  // y: the short name (the HUD tag, the board), n: what the messages call it,
+  // v: top speed and a: acceleration, each as a share of today's car
   var ERAS = [
-    { y: '1950s', n: 'front-engine racer', v: .58, a: .50 },
-    { y: '1960s', n: 'rear-engine cigar', v: .65, a: .58 },
-    { y: '1970s', n: 'wedge with wings', v: .72, a: .67 },
-    { y: '1980s', n: 'turbo car', v: .79, a: .76 },
-    { y: '1990s', n: 'V10 car', v: .86, a: .85 },
-    { y: '2000s', n: 'winglet car', v: .93, a: .93 },
-    { y: 'Today', n: 'today’s car', v: 1, a: 1 }
+    { y: '1950s', n: 'the 1950s front-engine racer', v: .58, a: .50 },
+    { y: '1960s', n: 'the 1960s rear-engine cigar', v: .65, a: .58 },
+    { y: '1970s', n: 'the 1970s wedge with wings', v: .72, a: .67 },
+    { y: '1980s', n: 'the 1980s turbo car', v: .79, a: .76 },
+    { y: '1990s', n: 'the 1990s V10 car', v: .86, a: .85 },
+    { y: '2000s', n: 'the 2000s winglet car', v: .93, a: .93 },
+    { y: 'Today', n: 'today’s F1 car', v: 1, a: 1 },
+    { y: '2040s', n: 'the 2040s electric streamliner', v: 1.07, a: 1.12 },
+    { y: '2070s', n: 'the 2070s hover racer', v: 1.15, a: 1.25 },
+    { y: 'Rocket', n: 'the rocket-powered flying car', v: 1.24, a: 1.4 }
   ];
-  var MAX = ERAS.length - 1;
+  var MAX = ERAS.length - 1, TODAY = 6;
   var HOST = null;
   try { if (parent !== window && parent.QuizstreamHost) HOST = parent.QuizstreamHost; } catch (e) {}
   var SAMPLE = { title: 'Sample questions', secs: 20, q: [
@@ -95,7 +101,7 @@ window.SlipstreamQuiz = function (G) {
   // ---------- the menu, pause and results screens ----------
   var note = document.createElement('p'); note.id = 'qzNote'; note.setAttribute('data-noi18n', '');
   note.innerHTML = '<b>Quizstream</b> · ' + G.esc(SET.title || 'Question set') + ' · ' + SET.q.length + ' question' + (SET.q.length === 1 ? '' : 's') +
-    '<br>Answer during the race: every right answer evolves your car, from a 1950s racer to today’s, and each new car is faster. ' +
+    '<br>Answer during the race: every right answer evolves your car, from a 1950s racer through today’s car to a rocket-powered flying car, and each new car is faster. ' +
     'No bots: the other cars are ghosts you can drive through. Quiz races don’t count for the leaderboards.';
   var kick = $('menu').querySelector('.kick'); kick.parentNode.insertBefore(note, kick.nextSibling);
   function exitBtn(row) {
@@ -105,7 +111,7 @@ window.SlipstreamQuiz = function (G) {
     b.onclick = function () { try { G.toMenu(); } catch (e) {} HOST.exit(); };
     row.appendChild(b);
   }
-  exitBtn($('resume').parentNode); exitBtn($('toMenu').parentNode); exitBtn($('practice').parentNode); exitBtn($('lbLeave').parentNode);
+  exitBtn($('resume').parentNode); exitBtn($('toMenu').parentNode); exitBtn($('joinRoom').parentNode); exitBtn($('lbLeave').parentNode);
   var res = document.createElement('p'); res.id = 'qzRes'; res.setAttribute('data-noi18n', '');
   $('resSub').parentNode.appendChild(res);
 
@@ -170,10 +176,9 @@ window.SlipstreamQuiz = function (G) {
     if (right) {
       var was = lvl;
       race.ok++; tot.ok++; setLevel(lvl + 1);
-      asking.refill = true;   // the ERS is topped up as the wheel is handed back (close)
-      msg.textContent = was >= MAX ? 'Correct! You already have today’s car, the fastest. ERS refilled.' :
-        'Correct! Your car evolves: ' + (lvl >= MAX ? 'today’s car, the fastest.' : 'the ' + ERAS[lvl].y + ' ' + ERAS[lvl].n + '.');
-      if (lvl > was) G.banner('<b>' + (lvl >= MAX ? 'TODAY’S CAR' : ERAS[lvl].y) + '</b> · your car evolved', 2200);
+      msg.textContent = was >= MAX ? 'Correct! You already have ' + ERAS[MAX].n + ', the fastest.' :
+        'Correct! Your car evolves: ' + ERAS[lvl].n + (lvl >= MAX ? ', the fastest.' : '.');
+      if (lvl > was) G.banner('<b>' + (lvl >= MAX ? 'ROCKET CAR' : lvl === TODAY ? 'TODAY’S CAR' : ERAS[lvl].y) + '</b> · your car evolved', 2200);
       msg.className = 'ok';
       G.beep(880, .12, .18); setTimeout(function () { G.beep(1320, .2, .18); }, 110);
       show = 1.1;
@@ -181,14 +186,14 @@ window.SlipstreamQuiz = function (G) {
       var had = lvl;
       race.no++; tot.no++; setLevel(lvl - 1);
       queue.splice(Math.min(4, queue.length), 0, asking.qi);
-      msg.textContent = (i < 0 ? 'Out of time. ' : 'Not quite. ') + 'The answer is shown in green.' + (lvl < had ? ' Back to the ' + ERAS[lvl].y + ' car.' : '');
+      msg.textContent = (i < 0 ? 'Out of time. ' : 'Not quite. ') + 'The answer is shown in green.' + (lvl < had ? ' Back to ' + ERAS[lvl].n + '.' : '');
       msg.className = 'no';
       G.beep(180, .25, .18);
       show = 3;
     }
     send();
   }
-  function close() { if (asking && asking.refill && cur && cur.me) cur.me.ers = 1; asking = null; api.auto = false; open(false); }
+  function close() { asking = null; api.auto = false; open(false); }
 
   api.key = function (e) {
     if (!asking || asking.done || card.hidden || e.repeat) return false;
@@ -231,7 +236,7 @@ window.SlipstreamQuiz = function (G) {
   api.results = function (pos, time) {
     if (asking) close();
     var n = race.ok + race.no;
-    res.textContent = n ? 'Questions: ' + race.ok + ' of ' + n + ' right · best car: ' + (best >= MAX ? 'today’s' : ERAS[best].y) : 'No questions answered this race.';
+    res.textContent = n ? 'Questions: ' + race.ok + ' of ' + n + ' right · best car: ' + ERAS[best].n : 'No questions answered this race.';
     if (cur && !cur.counted && pos) {
       cur.counted = true; tot.rc++;
       if (!tot.bp || pos < tot.bp) tot.bp = pos;
@@ -351,8 +356,60 @@ window.SlipstreamQuiz = function (G) {
       });
       E.push({ list: L, f: [1.85, .84, .33, .34], r: [-1.72, .82, .33, .4], rim: .2, hel: [.12, .83], tail: [-2.95, .55], light: true });
     })();
+    E.push(null);   // 6, today: Slipstream's own car (NOW below)
+    var Cyl = function (r0, r1, len, x, y, z) { var g = new T3.CylinderGeometry(r1, r0, len, 14); g.rotateZ(Math.PI / 2); g.translate(x, y, z); return g; };
+    // 7, the 2040s: an electric streamliner with a closed canopy, the wheels inside pods, a shark fin and light strips
+    (function () {
+      var L = [
+        [T(3.25, [.14, .3, .22], 1.6, [.12, .55, .5]), null, 4], [T(1.6, [.12, .55, .5], -1.2, [.12, .62, .55]), null, 4],
+        [T(-1.2, [.12, .62, .55], -3.0, [.18, .5, .42]), null, 4],
+        [T(1.35, [.55, .6, .2], .1, [.55, .96, .36]), null, 2], [T(.1, [.55, .96, .36], -1.1, [.6, .8, .28]), null, 2],
+        [T(-.5, [.6, .9, .03], -2.85, [.5, 1.36, .03]), null, 0], [B(.4, .05, 1.9), M(-2.75, 1.3, 0), 1],
+        [B(5.8, .05, 1.3), M(.1, .1, 0), 2], [B(.05, .06, 1.0), M(-3.0, .44, 0), 3], [B(.05, .04, .8), M(3.26, .24, 0), 3]
+      ];
+      S.forEach(function (s) {
+        L.push([T(2.45, [.12, .5, .2, s * .88], 1.25, [.12, .64, .23, s * .88]), null, 0], [T(-1.2, [.12, .66, .24, s * .88], -2.45, [.12, .5, .2, s * .88]), null, 0],
+          [B(.5, .06, .5), M(1.85, .36, s * .6), 2], [B(.5, .06, .5), M(-1.8, .38, s * .6), 2], [B(1.4, .03, .03), M(-.2, .56, s * .54), 3]);
+      });
+      E.push({ list: L, f: [1.85, .88, .32, .26], r: [-1.8, .88, .34, .3], rim: .2, hel: [.15, .78], tail: [-3.05, .45], light: true });
+    })();
+    // 8, the 2070s: a hover racer, no wheels, floating on four glowing pods
+    (function () {
+      var L = [
+        [T(3.3, [.25, .32, .08], 1.4, [.18, .6, .55]), null, 4], [T(1.4, [.18, .6, .55], -1.6, [.18, .66, .62]), null, 4],
+        [T(-1.6, [.18, .66, .62], -3.0, [.25, .5, .35]), null, 4],
+        [T(1.6, [.58, .62, .15], .2, [.6, .98, .32]), null, 2], [T(.2, [.6, .98, .32], -1.2, [.62, .7, .25]), null, 2],
+        [B(.05, .08, 1.1), M(-3.02, .44, 0), 3]
+      ];
+      S.forEach(function (s) {
+        L.push([T(1.0, [.3, .38, .1, s * .75], -2.2, [.3, .36, .12, s * 1.25]), null, 1],
+          [T(-1.6, [.62, .75, .03, s * .35], -2.9, [.55, 1.2, .03, s * .45]), null, 0]);
+        [1.9, -1.8].forEach(function (x) {
+          L.push([B(1.0, .22, .42), M(x, .2, s * 1.05), 0], [B(.86, .05, .34), M(x, .07, s * 1.05), 3], [B(.3, .06, .5), M(x, .3, s * .75), 2]);
+        });
+      });
+      E.push({ list: L, hover: true, lift: .55, hel: [.35, .82], tail: [-3.05, .42], light: true });
+    })();
+    // 9, the rocket-powered flying car: swept wings, three rocket engines, flying above the track
+    (function () {
+      var L = [
+        [T(3.6, [.35, .45, .06], 1.8, [.15, .7, .45]), null, 4], [T(1.8, [.15, .7, .45], -1.8, [.15, .75, .5]), null, 4],
+        [T(-1.8, [.15, .75, .5], -2.8, [.2, .68, .42]), null, 4],
+        [T(2.0, [.65, .7, .15], .6, [.68, 1.08, .3]), null, 2], [T(.6, [.68, 1.08, .3], -.6, [.7, .8, .25]), null, 2],
+        [T(-1.5, [.75, .85, .03], -2.8, [.7, 1.6, .03]), null, 0], [B(1.2, .02, .14), M(2.6, .47, 0), 3],
+        [Cyl(.28, .2, .5, -3.0, .45, 0), null, 2]
+      ];
+      S.forEach(function (s) {
+        L.push([T(.6, [.38, .46, .4, s * .85], -1.8, [.38, .44, .9, s * 1.35]), null, 1], [B(.9, .55, .04), M(-1.55, .65, s * 2.22), 0],
+          [B(.4, .04, .5), M(2.4, .42, s * .55), 1],
+          [Cyl(.22, .24, 1.8, -1.95, .55, s * .6), null, 2], [Cyl(.32, .22, .4, -3.0, .55, s * .6), null, 3]);
+      });
+      E.push({ list: L, hover: true, lift: 2.3, rocket: true, hel: [.9, .86], tail: [-3.2, .45], light: true });
+    })();
     return E.map(function (e) {
-      return { body: G.mergeParts(e.list), wf: wheel(e.f[2], e.f[3], e.rim), wr: wheel(e.r[2], e.r[3], e.rim), f: e.f, r: e.r, hel: e.hel, tail: e.tail, light: e.light };
+      if (!e) return null;
+      return { body: G.mergeParts(e.list), wf: e.f && wheel(e.f[2], e.f[3], e.rim), wr: e.r && wheel(e.r[2], e.r[3], e.rim), f: e.f, r: e.r,
+        hel: e.hel, tail: e.tail, light: e.light, hover: !!e.hover, lift: e.lift || 0, rocket: !!e.rocket };
     });
   }
   function bodyOf(e, team, odd) {
@@ -364,15 +421,19 @@ window.SlipstreamQuiz = function (G) {
     return geo[k] || (geo[k] = G.paintGeo(front ? shapes[e].wf : shapes[e].wr, G.WHEEL_COLS));
   }
   // today's car is Slipstream's own: these are where makeCarMesh puts its parts
-  var NOW = { f: [1.85, .88, .36], r: [-1.72, .86, .38], hel: [.12, .83], tail: [-2.95, .55] };
+  var NOW = { f: [1.85, .88, .36], r: [-1.72, .86, .38], hel: [.12, .83], tail: [-2.95, .55], lift: 0 };
   function dress(c, m, e) {
-    var odd = c.seat & 1, now = e >= MAX, sh = now ? NOW : (shapes || (shapes = buildShapes()))[e];
+    var odd = c.seat & 1, now = e === TODAY, sh = now ? NOW : (shapes || (shapes = buildShapes()))[e];
     m.body.geometry = now ? G.bodyGeo(c.team, odd) : bodyOf(e, c.team, odd);
     for (var i = 0; i < 4; i++) {
+      m.wheels[i].visible = !sh.hover;
+      if (sh.hover) continue;
       var front = i < 2, w = front ? sh.f : sh.r;
       m.wheels[i].geometry = now ? G.wheelGeo(front ? 1 : 0, odd) : wheelOf(e, front ? 1 : 0);
       m.allPiv[i].position.set(w[0], w[2], (i % 2 ? -1 : 1) * w[1]);
     }
+    m.qzShape = sh;
+    if (!sh.lift) { m.g.position.y = 0; m.sh.position.y = .04; }
     m.hel.position.set(sh.hel[0], sh.hel[1], 0);
     m.flap.visible = now;                                   // only today's car has a DRS flap to open
     m.light.visible = now || !!sh.light; m.light.position.set(sh.tail[0], sh.tail[1], 0);
@@ -399,6 +460,14 @@ window.SlipstreamQuiz = function (G) {
     }
     if (m.qzGhost == null) { m.qzGhost = !!(R && R.me && !mine); if (m.qzGhost) ghost(m); }
     if (m.qzPop > 0) { m.qzPop = Math.max(0, m.qzPop - dt * 2.2); m.g.scale.setScalar(1 + .28 * m.qzPop * m.qzPop); }
+    // hover and flying cars: lift off smoothly, bob a little, keep the shadow on the ground; the rocket's flame is always lit
+    var sh = m.qzShape || NOW, tgt = sh.lift || 0;
+    m.qzLift = (m.qzLift || 0) + (tgt - (m.qzLift || 0)) * (1 - Math.exp(-dt * 3));
+    if (m.qzLift > .005) {
+      var bob = Math.sin(performance.now() / 380 + c.seat) * Math.min(.1, m.qzLift * .06);
+      m.g.position.y = m.qzLift + bob; m.sh.position.y = .04 - m.g.position.y;
+    } else { m.g.position.y = 0; m.sh.position.y = .04; }
+    if (sh.rocket) { m.flame.visible = true; c.bvis = Math.max(c.bvis || 0, .55 + Math.min(.45, Math.abs(c.v) / 200)); }
   };
   api.eras = ERAS;
 
@@ -407,8 +476,12 @@ window.SlipstreamQuiz = function (G) {
   if (HOST) {
     try {
       if (HOST.name) { $('name').value = HOST.name; $('name').dispatchEvent(new Event('change')); }
+      // Quizstream races are always in a room: no practice section in the menu (Leave or Menu leads back to rooms)
+      var pr = $('practice'), sec = [pr.parentNode, $('lapsSeg').closest('.split'), $('trackSel')];
+      var lab = $('trackSel').previousElementSibling; if (lab) { sec.push(lab); if (lab.previousElementSibling && lab.previousElementSibling.tagName === 'HR') sec.push(lab.previousElementSibling); }
+      sec.forEach(function (el) { if (el) el.style.display = 'none'; });
       if (HOST.room) { $('room').value = HOST.room; G.joinPrivate(); }
-      else G.practiceLobby();
+      else G.practiceLobby();   // an older Quizstream page that still asks for a solo race
     } catch (e) { console.error(e); }
   }
   return api;
