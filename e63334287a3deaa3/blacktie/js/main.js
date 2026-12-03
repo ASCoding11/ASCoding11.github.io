@@ -28,7 +28,14 @@
     Run.pickups.push({ kind: kind, g: g, p: new T.Vector3(x, y, z), taken: false });
   };
   Run.interactable = function (label, at, r, fn) { Run.interact = { label: label, p: new T.Vector3(at.x, at.y, at.z), r: r, fn: fn }; };
+  // Things that happen a moment later (a grenade leaving the hand, the reload after the last round, the end of a
+  // mission) run on the game's own clock: they wait while the game is paused or slowed, and a mission that starts
+  // over drops whatever the last one still had waiting.
+  var later = [];
+  RP.after = function (sec, fn) { later.push({ t: G.time + sec, fn: fn }); };
+  function runLater() { for (var i = 0; i < later.length; i++) if (later[i].t <= G.time) { var f = later[i].fn; later.splice(i--, 1); f(); } }
   function clearWorld() {
+    later.length = 0;
     G.ents.forEach(function (e) { if (e.actor) e.actor.dispose(); });
     G.ents = []; G.guards = []; G.civilians = []; G.player = null;
     Run.pickups.forEach(function (p) { R.scene.remove(p.g); }); Run.pickups = []; Run.interact = null; RP.Items.clear(); RP.Traffic.clear(); RP.Vehicles.clear(); RP.Heli.clear();
@@ -101,7 +108,7 @@
     if (Run.interact && p.pos.distanceTo(Run.interact.p) < Run.interact.r) { var f = Run.interact.fn; Run.interact = null; f(); }
   });
   RP.on('guardDown', function (g, info) { if (info && info.takedown) Run.stats.takedowns++; });
-  RP.on('playerDead', function () { setTimeout(function () { finish(false); }, 2600); });
+  RP.on('playerDead', function () { RP.after(2.6, function () { finish(false); }); });
   function finish(won) {
     if (G.over) return;
     G.over = true;
@@ -119,7 +126,7 @@
     $('resRetry').onclick = function () { Run.start(mm.id, won ? 0 : (Run.cp || 0)); };
     $('resNext').hidden = !won || !nextMission(d.id);
     $('resNext').onclick = function () { var n = nextMission(d.id); if (n) Run.start(n); };
-    setTimeout(function () { G.paused = true; showScreen('results'); unlockPointer(); }, won ? 900 : 0);
+    RP.after(won ? 0.9 : 0, function () { G.paused = true; showScreen('results'); unlockPointer(); });
   }
   function nextMission(id) { var o = RP.missions.order.filter(function (k) { return !RP.missions.list[k].free; }); var i = o.indexOf(id); return o[i + 1] || null; }
 
@@ -305,6 +312,10 @@
     var E = G.ents, V = RP.Vehicles.list, i, e;
     for (i = 0; i < E.length; i++) { e = E[i]; if (!e.pos) continue; if (!e.ppos) { e.ppos = e.pos.clone(); e.rpos = e.pos.clone(); } else e.ppos.copy(e.pos); e.pyaw = e.yaw || 0; }
     for (i = 0; i < V.length; i++) { e = V[i]; if (!e.ppos) { e.ppos = e.pos.clone(); e.rpos = e.pos.clone(); } else e.ppos.copy(e.pos); e.pyaw = e.yaw || 0; e.ppitch = e.pitch || 0; e.proll = e.roll || 0; }
+    // things in flight (grenades, rockets) and the helicopter
+    var PJ = RP.Combat.projs, hh = RP.Heli.h;
+    for (i = 0; i < PJ.length; i++) { e = PJ[i]; if (e.pp) e.pp.copy(e.p); else e.pp = e.p.clone(); }
+    if (hh && hh.pos) { if (hh.ppos) hh.ppos.copy(hh.pos); else hh.ppos = hh.pos.clone(); }
   }
   function blend(a) {
     var E = G.ents, V = RP.Vehicles.list, i, e;
@@ -323,10 +334,14 @@
       e.g.position.copy(e.rpos); e.g.rotation.set(e.rpitch, e.ryaw, e.rroll, 'YXZ');
       if (e.driver || e.traffic) { e.g.updateMatrixWorld(true); if (e.traffic && RP.Traffic.reseat) RP.Traffic.reseat(e); }   // hands reach for the wheel where it is drawn
     }
+    var PJ = RP.Combat.projs, hh = RP.Heli.h;
+    for (i = 0; i < PJ.length; i++) { e = PJ[i]; if (e.pp && e.m && !e.stuck && e.pp.distanceToSquared(e.p) < 9) e.m.position.lerpVectors(e.pp, e.p, a); }
+    if (hh && hh.g && hh.ppos && hh.ppos.distanceToSquared(hh.pos) < 9) hh.g.position.lerpVectors(hh.ppos, hh.pos, a);
   }
   RP.blend = blend;
   function simStep(dt) {
     G.time += dt;
+    runLater();
     RP.Player.step(G.player, dt);
     RP.AI.step(dt);
     RP.AI.stepCivs(dt);

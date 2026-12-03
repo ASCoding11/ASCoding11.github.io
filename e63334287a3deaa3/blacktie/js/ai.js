@@ -141,7 +141,7 @@
     g.actor.playFull('takedownVictim', { fade: 0.1, hold: true });
     if (g.model) g.actor.hold(null);
     RP.emit('guardDown', g, { takedown: true });
-    setTimeout(function () { if (!g.actor.rag) { RP.Rag.start(g.actor, new T.Vector3(), null, { dead: true }); } }, 2500);
+    RP.after(2.5, function () { if (!g.actor.rag) { RP.Rag.start(g.actor, new T.Vector3(), null, { dead: true }); } });
   };
 
   // ------------------------------------------------------------------ speaking (subtitle + sound)
@@ -349,7 +349,7 @@
       var dx = tgt.x - from.x, dz = tgt.z - from.z, L = Math.hypot(dx, dz), tf = L / 13;
       var v = new T.Vector3(dx / tf, (tgt.y - from.y + 0.5 * 9.8 * tf * tf) / tf, dz / tf);
       g.actor.playUpper('throw', { speed: 1.5 });
-      setTimeout(function () { if (g.alive) RP.Combat.throwProj('frag', g, from, v, WP.DEFS.frag); }, 400);
+      RP.after(0.4, function () { if (g.alive) RP.Combat.throwProj('frag', g, from, v, WP.DEFS.frag); });
     }
     // cover: choose (or re-choose when flanked / every few seconds)
     g.coverT -= dt;

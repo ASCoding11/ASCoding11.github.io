@@ -639,10 +639,10 @@
     RP.Cam.shake(d.auto ? 0.07 + d.recoil[0] * 0.03 : 0.16 + d.recoil[0] * 0.045);   // a jolt with every shot, bigger for the hard hitters
     p.bloom = Math.min(6, p.bloom + d.recoil[0] * 0.5);
     p.actor.playUpper(p.aiming && /pistol/.test(d.cat) ? 'firePistol' : d.oneHand ? 'firePistol' : (p.stealth ? 'fireCrouch' : 'fire'), { fade: 0.03, speed: 1.4 });
-    if (d.pump) { setTimeout(function () { RP.Audio.mech('pump', p.pos); }, 250); p.fireCd = Math.max(p.fireCd, d.pump); }
-    if (d.bolt) { setTimeout(function () { RP.Audio.mech('bolt', p.pos); }, 300); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
-    if (inv.mag === 0 && inv.reserve > 0 && !d.proj) setTimeout(function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); }, 200);
-    if (d.proj && inv.reserve > 0) setTimeout(function () { if (p.cur === d.id && !p.reload) startReload(p); }, 300);
+    if (d.pump) { RP.after(0.25, function () { RP.Audio.mech('pump', p.pos); }); p.fireCd = Math.max(p.fireCd, d.pump); }
+    if (d.bolt) { RP.after(0.3, function () { RP.Audio.mech('bolt', p.pos); }); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
+    if (inv.mag === 0 && inv.reserve > 0 && !d.proj) RP.after(0.2, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
+    if (d.proj && inv.reserve > 0) RP.after(0.3, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
     RP.emit('shot', p);
   }
   // reload: per type. Events are fractions of the reload time.
@@ -746,14 +746,14 @@
     p.actor.playUpper('throw', { fade: 0.08, speed: 1.6 });
     p.reload = null;
     var d = WP.DEFS[id];
-    setTimeout(function () {
+    RP.after(0.38, function () {
       if (!p.alive) return;
       var aim = RP.Cam.aimRay(), hand = p.actor.bones.hand_r.getWorldPosition(new T.Vector3());
       var dir = aim.dir.clone(); dir.y += 0.28; dir.normalize();
       var v = dir.multiplyScalar(id === 'sticky' ? 13 : 15).add(p.vel.clone().multiplyScalar(0.5));
       RP.Combat.throwProj(id, p, hand, v, d);
       RP.Audio.mech('pin', p.pos);
-    }, 380);
+    });
   }
 
   // ------------------------------------------------------------------ damage, ragdoll, death
