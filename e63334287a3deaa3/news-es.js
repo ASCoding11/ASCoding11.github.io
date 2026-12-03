@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Quizstream: evolve your car": "Quizstream: haz evolucionar tu coche",
+    "Quizstream": "Quizstream",
+    "Right answers now evolve your car instead of your boost: you start in a 1950s racer and work up through the 1960s, 70s, 80s, 90s and 2000s to today's car.": "Las respuestas correctas ahora hacen evolucionar tu coche en vez de tu turbo: empiezas con un coche de los años 50 y pasas por los 60, 70, 80, 90 y 2000 hasta el coche de hoy.",
+    "Each new car has a higher top speed and more acceleration. A wrong answer takes you back one era.": "Cada coche nuevo tiene más velocidad máxima y más aceleración. Una respuesta incorrecta te devuelve una época atrás.",
+    "No more bots: quiz races are just the class, and the other cars are ghosts you can drive straight through.": "Se acabaron los bots: en las carreras de preguntas solo corre la clase, y los otros coches son fantasmas que puedes atravesar.",
+    "Every quiz race is on the new Quizstream Speedway: two long straights and two turns.": "Todas las carreras de preguntas son en el nuevo Quizstream Speedway: dos rectas largas y dos curvas.",
+    "A ready-made question set, Historical Lens, is the first thing on the Quizstream page (class code LENS12).": "Un conjunto de preguntas ya hecho, Historical Lens, es lo primero en la página de Quizstream (código de clase LENS12).",
     "New game: Quizstream": "Juego nuevo: Quizstream",
     "Quizstream": "Quizstream",
     "Slipstream": "Slipstream",
