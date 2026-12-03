@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Quizstream: new Sherlock Holmes questions": "Quizstream: nuevas preguntas de Sherlock Holmes",
+    "Quizstream": "Quizstream",
+    "The Historical Lens set has new Sherlock Holmes questions to match the presentation: the theme, Jack the Ripper, Scotland Yard and Dr. Joseph Bell. The set is now 20 questions.": "El conjunto Historical Lens tiene nuevas preguntas de Sherlock Holmes que coinciden con la presentación: el tema, Jack el Destripador, Scotland Yard y el Dr. Joseph Bell. Ahora el conjunto tiene 20 preguntas.",
+    "Quizstream: Shift no longer boosts": "Quizstream: Shift ya no da turbo",
+    "Quizstream": "Quizstream",
+    "Holding Shift or Space in a Quizstream race does nothing now, and the race always opens in its newest version.": "Mantener Shift o Espacio en una carrera de Quizstream ya no hace nada, y la carrera siempre se abre en su versión más nueva.",
     "Quizstream: rooms only": "Quizstream: solo en salas",
     "Quizstream": "Quizstream",
     "Quizstream races are always in a class room now: pick a room (A to D) and race your classmates. There is no solo race any more.": "Las carreras de Quizstream ahora siempre son en una sala de la clase: elige una sala (de la A a la D) y corre contra tus compañeros. Ya no hay carrera en solitario.",

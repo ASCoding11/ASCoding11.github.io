@@ -94,6 +94,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-03', version: '2.26', title: 'Quizstream: new Sherlock Holmes questions', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'The Historical Lens set has new Sherlock Holmes questions to match the presentation: the theme, Jack the Ripper, Scotland Yard and Dr. Joseph Bell. The set is now 20 questions.']},
+    {date: '2026-12-03', version: '2.25.1', title: 'Quizstream: Shift no longer boosts', kind: 'fix',
+     tags: ['Quizstream'], items: [
+      'Holding Shift or Space in a Quizstream race does nothing now, and the race always opens in its newest version.']},
     {date: '2026-12-03', version: '2.25', title: 'Quizstream: rooms only', kind: 'feature',
      tags: ['Quizstream'], items: [
       'Quizstream races are always in a class room now: pick a room (A to D) and race your classmates. There is no solo race any more.']},
