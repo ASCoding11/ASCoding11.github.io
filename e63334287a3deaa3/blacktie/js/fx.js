@@ -295,6 +295,16 @@
       for (i = 0; i < E.length && nb < 60; i++) {
         var en = E[i]; if (!en.actor || !en.actor.root.visible || en.ghost || en.vehicle) continue;
         var ep = en.rpos || en.pos, ex = ep.x - cp.x, ez = ep.z - cp.z; if (ex * ex + ez * ez > lim * lim) continue;
+        var rg = en.actor.rag;
+        if (rg) {
+          // a fallen body: a long shade under where it lies, turned along it
+          var rj = rg.r, fx = (rj.ftL.x + rj.ftR.x) * 0.5, fz = (rj.ftL.z + rj.ftR.z) * 0.5, lx = rj.head.x - fx, lz = rj.head.z - fz, bl = Math.hypot(lx, lz);
+          var mx = (rj.head.x + fx) * 0.5 * 0.5 + rj.pelvis.x * 0.5, mz = (rj.head.z + fz) * 0.5 * 0.5 + rj.pelvis.z * 0.5, low = Math.min(rj.pelvis.y, rj.chest.y);
+          var gy = RP.W.ground(mx, mz, low + 0.3).y, lift = M.clamp((low - gy - 0.15) * 0.8, 0, 0.6);
+          _bq.setFromAxisAngle(_up, Math.atan2(lx, lz)); _bp.set(mx, gy + 0.03, mz); _bsv.set(0.85 - lift * 0.4, 1, Math.max(0.85, bl + 0.55) * (1 - lift * 0.4));
+          _e.compose(_bp, _bq, _bsv); F.blobs.setMatrixAt(nb++, _e);
+          continue;
+        }
         var by = ep.y, bsz = 0.95;
         if (en.state === 'air' || en.state === 'vault' || en.state === 'climb') { by = RP.W.ground(en.pos.x, en.pos.z, en.pos.y + 0.3).y; bsz = Math.max(0.5, 0.95 - (en.pos.y - by) * 0.25); }
         else if (en.state === 'swim') continue;

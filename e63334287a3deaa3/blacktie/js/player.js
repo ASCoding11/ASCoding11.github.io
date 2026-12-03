@@ -184,7 +184,9 @@
     if (g.y < W.water - SWIM_DEPTH && p.pos.y < W.water + 0.6 && (p.state === 'move' || p.state === 'cover')) { startSwim(p); return false; }
     if (p.pos.y - g.y > 0.45) { if (p.state === 'move' || p.state === 'cover') { setState(p, 'air'); p.fallStart = p.pos.y; p.vel.y = 0; p.actor.move('jump', { w: 0.6 }); } return false; }
     // smooth stepping up and down stairs
-    p.pos.y = g.y > p.pos.y ? M.approach(p.pos.y, g.y, 4.5, dt) : M.damp(p.pos.y, g.y, 30, dt);
+    // (up: fast enough to keep the feet on the steepest stairs at this speed; falling behind by more than a step made
+    // the staircase count as a wall, which threw the walker off its side)
+    p.pos.y = g.y > p.pos.y ? M.approach(p.pos.y, g.y, Math.max(4.5, p.speed * 1.7), dt) : M.damp(p.pos.y, g.y, 30, dt);
     if (Math.abs(p.pos.y - g.y) < 0.002) p.pos.y = g.y;
     if (g.water && p.pos.y < W.water - 1.0) { p.pos.y = W.water - 1.0; }
     return true;
@@ -207,6 +209,7 @@
     else if (p.sprinting) target = TU.sprint;
     else target = I.down('walk') || mag < 0.55 ? TU.walk : TU.jog;
     target *= (d.weight || 1) * mag;
+    if (p.grade > 0.7) target *= M.clamp(1.35 - p.grade * 0.5, 0.55, 1);   // a steep climb (cliff steps, a scramble up a bank) is slower
     if (p.melee && p.melee.def && !p.melee.def.push) target *= 0.35;
     if (p.reload && p.reload.heavy) target = Math.min(target, TU.walk);
     // facing
@@ -239,6 +242,8 @@
     if (moved < p.speed * 0.3 && p.speed > 1) p.speed = Math.max(moved, p.speed * 0.6);
     p.vel.set((p.pos.x - ox) / dt, 0, (p.pos.z - oz) / dt);
     groundSnap(p, dt);
+    // how steeply the ground rises just ahead (rise over run), smoothed so a kerb doesn't count
+    p.grade = M.damp(p.grade || 0, mag > 0.05 ? (W.ground(p.pos.x + p.lastDir.x * 0.3, p.pos.z + p.lastDir.z * 0.3, p.pos.y + 0.05, TU.stepUp + 0.05).y - p.pos.y) / 0.3 : 0, 8, dt);
     // Space: roll (aiming + direction), dodge (fist fight), vault / climb / jump
     if (I.pressed('jump')) {
       if (p.aiming && mag > 0.3 && p.rollCd <= 0 && !d.melee) startRoll(p, wish);
@@ -597,7 +602,7 @@
     if (p.stealth) s *= 0.8;
     return s;
   };
-  var _o = new T.Vector3(), _dir = new T.Vector3();
+  var _o = new T.Vector3(), _dir = new T.Vector3(), _st = new T.Vector3();
   function shoot(p, d, inv) {
     // shots are scheduled on a clock: the part of the interval already used up carries over, so a gun fires at its
     // own rate (rounding each interval up to whole 60 Hz steps made the 820 rpm SMG fire at 720)
@@ -607,8 +612,14 @@
     var aim = RP.Cam.aimRay();
     var aimPoint = RP.Cam.aimPoint(aim, 300);
     // muzzle (from the model if held, else the chest)
-    var mz = p.model && p.model.userData.muzzle ? p.model.userData.muzzle.getWorldPosition(_o) : p.actor.chest(_o).add(new T.Vector3(0, 0.2, 0));
-    var dir = _dir.subVectors(aimPoint, mz).normalize();
+    var mz = p.model && p.model.userData.muzzle ? p.model.userData.muzzle.getWorldPosition(_o) : p.actor.chest(_o).add(_dir.set(0, 0.2, 0));
+    // Up against a wall the gun reaches into it or out the far side, and a ray that starts inside a wall does not see
+    // that wall, so rounds used to leave from beyond it (through a whole house, if it was a house). When the crosshair
+    // is on something the muzzle has already reached, the round goes down the sight line from just short of that
+    // point and lands where the crosshair is.
+    var dir = _dir.subVectors(aimPoint, mz), reached = dir.dot(aim.dir) < 0.35;
+    if (reached) { var room = RP.Cam.aimStart(aim, _st).distanceTo(aimPoint); mz.copy(aimPoint).addScaledVector(aim.dir, -Math.min(0.3, room * 0.9)); dir.copy(aim.dir); }
+    else dir.normalize();
     // spread: hip/aimed, moving, stealth, bloom, blind fire
     var c = p.cover, blind = c && c.blind && !p.aiming;
     var spread = P.spreadOf(p, d);
@@ -616,7 +627,7 @@
     if (p.state === 'air') spread += 3;
     if (d.proj) {
       var v = dir.clone().multiplyScalar(d.vel); if (d.proj === 'grenade') v.y += 3.5;
-      RP.Combat.throwProj(d.proj, p, mz.clone().addScaledVector(dir, 0.3), v, d);
+      RP.Combat.throwProj(d.proj, p, mz.clone().addScaledVector(dir, reached ? 0 : 0.3), v, d);
       RP.Combat.noise(p.pos, 60, 'shot', p);
     } else {
       var res = RP.Combat.fire(p, mz.clone(), dir, d, { spread: spread, suppressed: d.suppressed });
@@ -639,10 +650,10 @@
     RP.Cam.shake(d.auto ? 0.07 + d.recoil[0] * 0.03 : 0.16 + d.recoil[0] * 0.045);   // a jolt with every shot, bigger for the hard hitters
     p.bloom = Math.min(6, p.bloom + d.recoil[0] * 0.5);
     p.actor.playUpper(p.aiming && /pistol/.test(d.cat) ? 'firePistol' : d.oneHand ? 'firePistol' : (p.stealth ? 'fireCrouch' : 'fire'), { fade: 0.03, speed: 1.4 });
-    if (d.pump) { setTimeout(function () { RP.Audio.mech('pump', p.pos); }, 250); p.fireCd = Math.max(p.fireCd, d.pump); }
-    if (d.bolt) { setTimeout(function () { RP.Audio.mech('bolt', p.pos); }, 300); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
-    if (inv.mag === 0 && inv.reserve > 0 && !d.proj) setTimeout(function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); }, 200);
-    if (d.proj && inv.reserve > 0) setTimeout(function () { if (p.cur === d.id && !p.reload) startReload(p); }, 300);
+    if (d.pump) { RP.after(0.25, function () { RP.Audio.mech('pump', p.pos); }); p.fireCd = Math.max(p.fireCd, d.pump); }
+    if (d.bolt) { RP.after(0.3, function () { RP.Audio.mech('bolt', p.pos); }); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
+    if (inv.mag === 0 && inv.reserve > 0 && !d.proj) RP.after(0.2, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
+    if (d.proj && inv.reserve > 0) RP.after(0.3, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
     RP.emit('shot', p);
   }
   // reload: per type. Events are fractions of the reload time.
@@ -746,14 +757,14 @@
     p.actor.playUpper('throw', { fade: 0.08, speed: 1.6 });
     p.reload = null;
     var d = WP.DEFS[id];
-    setTimeout(function () {
+    RP.after(0.38, function () {
       if (!p.alive) return;
       var aim = RP.Cam.aimRay(), hand = p.actor.bones.hand_r.getWorldPosition(new T.Vector3());
       var dir = aim.dir.clone(); dir.y += 0.28; dir.normalize();
       var v = dir.multiplyScalar(id === 'sticky' ? 13 : 15).add(p.vel.clone().multiplyScalar(0.5));
       RP.Combat.throwProj(id, p, hand, v, d);
       RP.Audio.mech('pin', p.pos);
-    }, 380);
+    });
   }
 
   // ------------------------------------------------------------------ damage, ragdoll, death
@@ -824,6 +835,7 @@
   P.frame = function (p, dt) {
     var a = p.actor, d = def(p);
     a.setBack(backGun(p));
+    if (RP.Rag.atRest(a)) return;
     a.root.position.copy(p.rpos || p.pos); a.root.rotation.y = p.ryaw != null ? p.ryaw : p.yaw;   // drawn between simulation steps (main.js blend)
     if (p.state === 'dead' || p.state === 'ragdoll') { a.update(dt); return; }
     if (p.state === 'swim') {
