@@ -22,12 +22,18 @@ window.QuizstreamSets = [
     ["What does the Reiss monarchy show?", "Governments control behavior by monopolizing the past", "Kings always tell the truth", "History doesn't affect the present", "Power comes only from armies"],
     ["What do Marley and Eldia each teach?", "Self-serving versions of the same 2,000-year history", "The exact same history", "No history at all", "Only the other side's history"],
     ["Which character shows how propaganda affects people?", "Gabi Braun", "Dr. Watson", "Joseph Bell", "Hajime Isayama"],
+    ["Which theme did we find in Sherlock Holmes?", "Reason bringing order to a chaotic city", "The cycle of hatred", "Freedom from walls", "Love conquers all"],
     ["Sherlock Holmes is a product of which time and place?", "Victorian England", "Elizabethan England", "Colonial America", "Revolutionary France"],
     ["Who wrote Sherlock Holmes?", "Sir Arthur Conan Doyle", "Charles Dickens", "Agatha Christie", "Joseph Bell"],
-    ["Which Victorian value does Holmes's way of solving cases reflect?", "Science and rationalism", "Superstition", "Luck", "Blind obedience"],
-    ["Which items show Victorian fashion in Sherlock Holmes?", "Deerstalker hat and smoke pipe", "Top hat and cane", "Crown and cape", "Baseball cap and sunglasses"],
-    ["Where did Arthur Conan Doyle grow up?", "Scotland", "England", "Ireland", "Wales"],
-    ["What did Conan Doyle study?", "Medicine", "Law", "Theology", "Engineering"],
-    ["Who was Dr. Joseph Bell?", "Conan Doyle's professor", "Sherlock Holmes's sidekick", "The founder of the historical lens", "A character in Attack on Titan"]
+    ["Which Victorian value does Holmes's way of solving cases reflect?", "Faith in science and reason", "Superstition", "Luck", "Blind obedience"],
+    ["Holmes solves crimes mainly through what?", "Careful observation and deduction", "Lucky guesses", "Confessions", "Magic"],
+    ["Which 1888 murders made Londoners feel crime was everywhere?", "The Jack the Ripper murders", "The Gunpowder Plot", "The Salem witch trials", "The Great Train Robbery"],
+    ["Holmes keeps outsmarting which police force?", "Scotland Yard", "The Royal Navy", "The FBI", "The Swiss Guard"],
+    ["What did Holmes beating the police tell Victorian readers?", "One rational mind could keep the city safe", "The police were never needed", "Crime always pays", "London was a quiet village"],
+    ["Where did Arthur Conan Doyle grow up?", "Edinburgh, Scotland", "London, England", "Dublin, Ireland", "Cardiff, Wales"],
+    ["What did Conan Doyle train to be?", "A doctor", "A lawyer", "A priest", "An engineer"],
+    ["Who was Dr. Joseph Bell?", "Conan Doyle's teacher at medical school", "Sherlock Holmes's sidekick", "The founder of the historical lens", "A character in Attack on Titan"],
+    ["What did Doyle base Holmes's method on?", "Dr. Bell reading people from small details", "Scotland Yard's rulebook", "His own detective work", "A Victorian card game"],
+    ["Why is the narrator, Dr. Watson, a doctor?", "Doyle was a doctor himself", "Doctors were the only people who could read", "Holmes needed a surgeon", "Watson studied with Gabi Braun"]
   ] }
 ];
