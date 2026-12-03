@@ -1,7 +1,8 @@
 /*
  * Camera (RP.Cam): orbits freely round the player without turning them; pulls into a closer right-shoulder view when
  * aiming, widens with a little motion when sprinting, shifts to the open side in cover, goes to a scope view with the
- * sniper rifle, and V switches to first person. It never passes through walls (a cast from the pivot pulls it in).
+ * sniper rifle, and V switches to first person. It never passes through walls (casts from the player's axis pull it
+ * in and it keeps a margin from every wall); when that leaves it on top of the player, the player isn't drawn.
  * Aim assist lives here too: Assisted Full (snap and follow), Assisted Partial (snap on aim, then free), Free Aim
  * Assisted (slows over targets), Free Aim (none). Flick the look input while locked to switch targets.
  */
@@ -10,6 +11,27 @@
   var T = THREE, M = RP.M, W = RP.W, TU = RP.TUNING;
   var C = RP.Cam = { yaw: 0, pitch: -0.12, dist: TU.camDist, fov: TU.camFov, side: 1, shoulder: TU.camShoulder, h: TU.camHeight, fp: false, scoped: false, lock: null, kickP: 0, kickY: 0, shakeK: 0 };
   var pivot = new T.Vector3(), want = new T.Vector3(), cur = new T.Vector3(), first = true;
+  // what the camera stays clear of, and by how much: not see-through things (railings, glass), low things or thin
+  // posts (lamp posts and palm trunks pass through the view instead of throwing it forward)
+  var CAM_R = 0.22, CAST = { noWater: true, skip: function (b) { return b.see || b.y1 - b.y0 < 0.6 || Math.min(b.hx, b.hz) < 0.2; } };
+  var _from = new T.Vector3(), _to = new T.Vector3(), _nb = [], _pl = { x: 0, z: 0 }, _pw = { x: 0, z: 0 };
+  // move a point out of any box it is inside or within r of, by the shortest way (a side, the top, or down from under a ceiling)
+  function pushOut(pos, r) {
+    for (var pass = 0; pass < 2; pass++) {
+      var l = W.near(pos.x, pos.z, r + 0.05, _nb), moved = false;
+      for (var i = 0; i < l.length; i++) {
+        var b = l[i]; if (CAST.skip(b)) continue;
+        W.toLocal(b, pos.x, pos.z, _pl);
+        var ex = b.hx + r - Math.abs(_pl.x), ez = b.hz + r - Math.abs(_pl.z); if (ex <= 0 || ez <= 0) continue;
+        var ey = W.topAt(b, M.clamp(_pl.z, -b.hz, b.hz)) + r - pos.y, eb = pos.y - (b.y0 - r); if (ey <= 0 || eb <= 0) continue;
+        var m = Math.min(ex, ez, ey, eb); moved = true;
+        if (m === ey) pos.y += ey;
+        else if (m === eb) pos.y -= eb;
+        else { if (m === ex) W.toWorldDir(b, (_pl.x < 0 ? -1 : 1) * ex, 0, _pw); else W.toWorldDir(b, 0, (_pl.z < 0 ? -1 : 1) * ez, _pw); pos.x += _pw.x; pos.z += _pw.z; }
+      }
+      if (!moved) break;
+    }
+  }
 
   C.reset = function (p) { C.yaw = p.yaw; C.pitch = -0.1; first = true; C.lock = null; C.recP = C.recY = 0; C.kickP = C.kickY = 0; };
   // recoil: the view climbs with each shot; 65 % of the climb is given back a moment after the last shot (so a burst
@@ -139,7 +161,7 @@
     var right = new T.Vector3(-Math.cos(C.yaw), 0, Math.sin(C.yaw));
     var tgtPos = p.state === 'ragdoll' || p.state === 'dead' ? p.actor.pelvis(new T.Vector3()) : (p.rpos || p.pos);   // where the player is drawn this frame
     pivot.set(tgtPos.x, (p.state === 'ragdoll' || p.state === 'dead' ? tgtPos.y - 0.6 : tgtPos.y) + C.h, tgtPos.z);
-    if (first) { cur.copy(pivot); first = false; }
+    if (first) { cur.copy(pivot); first = false; C.shCut = 0; C.dCut = 0; C.tooClose = false; }
     // the pivot follows smoothly vertically (stairs), tightly horizontally
     cur.x = pivot.x; cur.z = pivot.z; cur.y = M.damp(cur.y, pivot.y, 14, dt);
     if (C.fp || C.scoped) {
@@ -153,16 +175,32 @@
       // hair and eyes with it; its position (the eye) is unchanged
       if (p.actor.bones.Head) p.actor.bones.Head.scale.setScalar(0.001);
     } else {
-      p.actor.root.visible = true; if (p.actor.hat) p.actor.hat.visible = true;
+      if (p.actor.hat) p.actor.hat.visible = true;
       if (p.actor.bones.Head && p.actor.bones.Head.scale.x !== 1) p.actor.bones.Head.scale.setScalar(1);
-      want.copy(cur).addScaledVector(right, C.shoulder * C.side).addScaledVector(fwd, -C.dist);
-      // sprint: a little bob and roll
-      if (sprint && p.speed > 4) { var tb = RP.G.time * 11; want.y += Math.sin(tb) * 0.035; }
-      // keep the camera out of walls: cast from the pivot (shoulder) toward it
-      var from = cur.clone().addScaledVector(right, C.shoulder * C.side * 0.6);
-      var to = want.clone().sub(from), L = to.length(); to.divideScalar(L || 1);
-      var hit = W.ray(from.x, from.y, from.z, to.x, to.y, to.z, L + 0.25, { noWater: true, skip: function (b) { return b.see || b.y1 - b.y0 < 0.6; } });
-      if (hit) want.copy(from).addScaledVector(to, Math.max(0.3, hit.t - 0.25));
+      // Keep the camera out of walls, with room for the near plane (it reaches 13 to 16 cm out to the corners of the
+      // view, so a camera that merely isn't inside a wall still shows through it along one edge of the screen).
+      // `cur` is on the player's own axis, which is never inside a wall, so both casts start in clear air (a cast that
+      // starts inside a wall doesn't see that wall): sideways to the shoulder first (a wall on that side brings the
+      // camera in over the head), then back from there. The camera comes in at once and goes back out eased, so
+      // walking past a pillar doesn't snap the view out again.
+      var sSide = C.shoulder * C.side, sgn = sSide < 0 ? -1 : 1, sAbs = Math.abs(sSide), cut;
+      var hs = sAbs > 0.02 ? W.ray(cur.x, cur.y, cur.z, right.x * sgn, 0, right.z * sgn, sAbs + CAM_R, CAST) : null;
+      cut = hs ? sAbs - Math.max(0, hs.t - CAM_R) : 0;
+      C.shCut = cut > C.shCut ? cut : M.damp(C.shCut, cut, 6, dt);
+      _from.copy(cur).addScaledVector(right, sgn * Math.max(0, sAbs - C.shCut));
+      want.copy(_from).addScaledVector(fwd, -C.dist);
+      // sprint: a little bob
+      if (sprint && p.speed > 4) want.y += Math.sin(RP.G.time * 11) * 0.035;
+      _to.subVectors(want, _from); var L = _to.length(); _to.divideScalar(L || 1);
+      var hit = W.ray(_from.x, _from.y, _from.z, _to.x, _to.y, _to.z, L + CAM_R, CAST);
+      cut = hit ? L - Math.max(0.05, hit.t - CAM_R) : 0;
+      C.dCut = cut > C.dCut ? cut : M.damp(C.dCut, cut, 7, dt);
+      want.copy(_from).addScaledVector(_to, Math.max(0.05, L - C.dCut));
+      pushOut(want, CAM_R * 0.9);
+      // with the camera almost on top of him (backed against a wall), the player's own head would fill the view
+      var hd = want.distanceTo(cur);
+      C.tooClose = !p.vehicle && p.state !== 'dead' && p.state !== 'ragdoll' && hd < (C.tooClose ? 0.8 : 0.62);
+      p.actor.root.visible = !C.tooClose;
       var gy = W.terrainH(want.x, want.z) + 0.25; if (want.y < gy) want.y = gy;
       // over water the view stays above the surface (looking up while swimming used to dip it under, where there is no
       // water to see, only the dry sea bed)
