@@ -28,6 +28,7 @@
     for (let i = 0; i < 4; i++) { const s = c.belt[i]; if (!s) continue; let r = rankOf(s.type); if (s.type === 'bow' && c.arrowsN <= 0) r = 0.5; if (r > br) { br = r; best = i; } }
     return best;
   }
+  const THROW_G = 13;      // what pulls a thrown weapon down (GRAV in items.js)
   function meleeSlot(c) {
     let best = -1, br = 0;
     for (let i = 0; i < 4; i++) { const s = c.belt[i]; if (!s || s.type === 'bow') continue; const r = rankOf(s.type); if (r > br) { br = r; best = i; } }
@@ -246,6 +247,23 @@
       }
       const ms = meleeSlot(c);
       if (c.act.type === 'idle' && ms >= 0) { c.select(ms); cls = Rig.clsOf(c.item); }
+    }
+    // ---- throwing: a knife, axe or spear at someone out of reach, when there is another weapon to fall back on ----
+    if (c.act.type === 'throw') {
+      const sp = c.item === 'spear' ? 22 : c.item === 'knife' ? 20 : 17, tf = d / sp, vel = o.vel || _b.set(0, 0, 0), err = (1 - ai.skill) * 0.04 * d;
+      if (ai.thErr == null) ai.thErr = (Math.random() - 0.5) * err;
+      ai.aim.set(o.pos.x + vel.x * tf + ai.thErr, ty + Math.max(0, 0.5 * THROW_G * tf * tf - 1.2 * tf), o.pos.z + vel.z * tf - ai.thErr);
+      c.aimPoint = ai.aim;
+      return;
+    }
+    ai.thErr = null;
+    if (!c.item && c.act.type === 'idle') { const ms = meleeSlot(c); if (ms >= 0) { c.select(ms); cls = Rig.clsOf(c.item); } }
+    ai.throwCd = (ai.throwCd == null ? 2 : ai.throwCd) - dt;
+    if (o.isChar && (cls === 'knife' || cls === 'spear' || cls === 'axe') && d > 4.5 && d < 13 && c.act.type === 'idle' && c.stamina > 30 && ai.throwCd <= 0) {
+      ai.throwCd = 1.5 + Math.random() * 2.5;
+      let spare = false;
+      for (let i = 0; i < 4; i++) { const s = c.belt[i]; if (i !== c.sel && s && s.type !== 'bow' && HK.ITEMS[s.type] && HK.ITEMS[s.type].kind === 'weapon') spare = true; }
+      if ((spare || o.hp < 30) && Math.random() < 0.2 + 0.45 * ai.skill && W.clear(c.eye, o.eye, 0)) { inp.throwIt = true; return; }
     }
     const reach = REACH[cls] || 0.8, oa = o.act;
     // ---- defence: see a swing coming, and decide once per swing what to do about it ----

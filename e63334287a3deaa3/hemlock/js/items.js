@@ -19,7 +19,7 @@
     //                                                  damage, hurting part, [windup, swing, recover] s, stamina to swing, stamina to block it, how badly it blocks
     knife: { name: 'Knife', kind: 'weapon', cls: 'knife', dmg: 12, b: [0.05, 0.31, 0.035], tm: [0.15, 0.11, 0.2], stam: 8, hitCost: 9, guardEff: 1.5, throwDmg: 22, mass: 0.35, rank: 2 },
     sword: { name: 'Sword', kind: 'weapon', cls: 'sword', dmg: 23, b: [0.1, 0.94, 0.04], tm: [0.3, 0.15, 0.36], stam: 15, hitCost: 16, guardEff: 1, throwDmg: 18, mass: 1.2, rank: 5 },
-    axe: { name: 'Axe', kind: 'weapon', cls: 'axe', dmg: 31, b: [0.36, 0.63, 0.12], tm: [0.42, 0.17, 0.44], stam: 20, hitCost: 27, guardEff: 1.15, throwDmg: 34, mass: 1.6, g2: -0.2, rank: 5 },
+    axe: { name: 'Axe', kind: 'weapon', cls: 'axe', dmg: 31, b: [0.16, 0.63, 0.12], tm: [0.42, 0.17, 0.44], stam: 20, hitCost: 27, guardEff: 1.15, throwDmg: 34, mass: 1.6, g2: -0.2, rank: 5 },
     spear: { name: 'Spear', kind: 'weapon', cls: 'spear', dmg: 24, b: [0.95, 1.52, 0.05], tm: [0.34, 0.14, 0.4], stam: 16, hitCost: 15, guardEff: 1.05, throwDmg: 40, mass: 1.3, g2: 0.55, rank: 4 },
     bow: { name: 'Bow', kind: 'weapon', cls: 'bow', dmg: 6, b: [0.1, 0.6, 0.05], tm: [0.25, 0.14, 0.3], stam: 8, hitCost: 6, guardEff: 2.2, throwDmg: 6, mass: 0.6, rank: 3 },
     arrows: { name: 'Arrows', kind: 'ammo', n: 6, mass: 0.3 },
