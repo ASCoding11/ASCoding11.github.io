@@ -94,6 +94,29 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-03', version: '2.26', title: 'Quizstream: new Sherlock Holmes questions', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'The Historical Lens set has new Sherlock Holmes questions to match the presentation: the theme, Jack the Ripper, Scotland Yard and Dr. Joseph Bell. The set is now 20 questions.']},
+    {date: '2026-12-03', version: '2.25.1', title: 'Quizstream: Shift no longer boosts', kind: 'fix',
+     tags: ['Quizstream'], items: [
+      'Holding Shift or Space in a Quizstream race does nothing now, and the race always opens in its newest version.']},
+    {date: '2026-12-03', version: '2.25', title: 'Quizstream: rooms only', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'Quizstream races are always in a class room now: pick a room (A to D) and race your classmates. There is no solo race any more.']},
+    {date: '2026-12-03', version: '2.24', title: 'Quizstream: cars from the future', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'After today\'s F1 car, right answers keep evolving your car into the future: a 2040s electric streamliner, a 2070s hover racer and, last of all, a rocket-powered flying car.',
+      'Each future car is faster again, with a higher top speed and more acceleration than the one before.']},
+    {date: '2026-12-03', version: '2.23', title: 'Quizstream: no more boost', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'Quiz races no longer have a boost button or ERS meter: the only way to go faster is to answer questions and evolve your car.']},
+    {date: '2026-12-03', version: '2.22', title: 'Quizstream: evolve your car', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'Right answers now evolve your car instead of your boost: you start in a 1950s racer and work up through the 1960s, 70s, 80s, 90s and 2000s to today\'s car.',
+      'Each new car has a higher top speed and more acceleration. A wrong answer takes you back one era.',
+      'No more bots: quiz races are just the class, and the other cars are ghosts you can drive straight through.',
+      'Every quiz race is on the new Quizstream Speedway: two long straights and two turns.',
+      'A ready-made question set, Historical Lens, is the first thing on the Quizstream page (class code LENS12).']},
     {date: '2026-12-01', version: '2.21', title: 'New game: Quizstream', kind: 'game',
      games: ['Quizstream'], img: 'm/thumbs/quizstream.jpg', tags: ['Quizstream', 'Slipstream', 'Class quiz'], items: [
       'Quizstream is Slipstream with your own questions: every right answer makes your boost stronger.',
