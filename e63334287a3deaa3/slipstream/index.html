@@ -424,9 +424,12 @@ const $=id=>document.getElementById(id);
 let COS=null;
 // Quizstream (../quizstream/, see README): the class quiz version of this game. That page opens this one with ?quiz=1
 // and ../quizstream/quiz.js is loaded at the end of this script; every hook here is `if(QUIZ)` or `QUIZ_ON`. A right
-// answer raises the player's own boost level (c.qb, 0 to 5: a stronger, faster boost, see physics), a bot drives the
-// car while a question is on screen, and because of that nothing from a quiz race counts for the leaderboards, ranked
-// ratings or sponsor challenges. Without ?quiz=1 nothing is loaded and the game is unchanged.
+// answer evolves the player's own car one era (c.qe, 0 to 6: a 1950s racer up to today's car, drawn by quiz.js), and
+// each era has a higher top speed and more acceleration (c.qv and c.qa, see physics). A bot drives the car while a
+// question is on screen, and because of that nothing from a quiz race counts for the leaderboards, ranked ratings or
+// sponsor challenges. Quiz races are people only (no bots, like a party race), the other cars are ghosts that can be
+// driven through (no car-to-car contact), and every quiz race is on the Quizstream Speedway, a track only quiz mode
+// has. Without ?quiz=1 nothing is loaded and the game is unchanged.
 const QUIZ_ON=/[?&]quiz=/.test(location.search);let QUIZ=null;
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -539,11 +542,21 @@ const SKIES={
   dusk:{sky:['#2f2a66','#ff9d5c'],fog:'#e9a070',sun:[.8,.35,-.3],sunCol:0xffc08a,hemiI:.7,hill:'#7a4a44'},
   night:{sky:['#02040b','#18223f'],fog:'#121a30',sun:[.25,1,.3],sunCol:0xe6ecff,hemiI:.5,hill:'#121829',night:1}
 };
+// Quizstream only: two long straights joined by two wide half-circle turns, so there is time to read a question.
+if(QUIZ_ON){
+  const LS=1500,R=120,pts=[[0,0],[250,0],[750,0],[1250,0],[LS,0]];
+  for(let k=1;k<8;k++){const a=k*Math.PI/8;pts.push([Math.round(LS+R*Math.sin(a)),Math.round(R-R*Math.cos(a))])}
+  pts.push([LS,2*R],[1250,2*R],[750,2*R],[250,2*R],[0,2*R]);
+  for(let k=1;k<8;k++){const a=k*Math.PI/8;pts.push([Math.round(-R*Math.sin(a)),Math.round(R+R*Math.cos(a))])}
+  FANTASY_TRACKS.push({id:'quiz-speedway',s:'Speedway',n:'Quizstream Speedway',c:'Original',sub:'Two long straights, two turns',line:320,props:'park',hw:9,
+    sunCol:0xffffff,hemiI:.85,hill:'#4d6b5a',sky:['#3d86d6','#cfe6f6'],ground:'#4a8a3a',fog:'#cfe3f2',sun:[.6,1,.35],pts});
+}
 const TRACKS=REAL_TRACKS.map(t=>{
   const f=t.pts.split(',').map(Number),pts=[];for(let i=0;i+1<f.length;i+=2)pts.push([f[i],f[i+1]]);
   return Object.assign({},t,SKIES[t.sky],{pts,sub:t.c,tod:t.sky});
 }).concat(FANTASY_TRACKS.map(t=>Object.assign({hw:7,street:0,real:0},t)));
 const DEFAULT_TRACK=Math.max(0,TRACKS.findIndex(t=>t.id==='it-1922'));
+const QUIZ_TRACK=QUIZ_ON?TRACKS.length-1:-1;   // every quiz race, and the picture behind a quiz lobby, is on this one
 
 // =====================================================================
 //  Car handling (arcade, but cornering speed is set by grip, so you have to brake)
@@ -557,7 +570,6 @@ const VMAX=92;         // ~331 km/h
 const ACC=15, BRAKE=44;
 const G0=17, DF=.0052; // lateral grip: G0 + DF*v^2 (downforce)
 const ERS_USE=.2, ERS_IDLE=.02, ERS_REGEN=.24;
-const QUIZ_V=.026, QUIZ_ACC=.3; // Quizstream only: each quiz boost level (c.qb) adds 2.6% top speed and 30% push to a boost
 const BOOST_ACC=13, BOOST_KICK=10, BOOST_V=1.14; // boost: extra push, a surge in the first half second, +14% top speed
 const GRID_GAP=8, GRID_FRONT=12;
 const SURF={grip:[1,.94,.58,.42],vmax:[1,1,.56,.33],drag:[0,.4,3.2,9.5]};
@@ -733,6 +745,7 @@ function makeCar(seat){
 // party: a party launch's room (people only): only the people's cars race, lined up from the front of the grid.
 // race.seatCar is the car in each seat (undefined for an empty one); race.cars is every car that races.
 function newRace(o){
+  if(QUIZ_ON){o.track=QUIZ_TRACK;if(!o.attract)o.party=true}
   const T=setTrack(o.track);
   let cars=[];
   for(let s=0;s<SEATS;s++)cars.push(makeCar(s));
@@ -774,9 +787,9 @@ function physics(c,inp,dt,live){
   if(c.boost)c.ers=Math.max(0,c.ers-ERS_USE*dt);
   else c.ers=Math.min(1,c.ers+(inp.brk>.1&&c.v>10?ERS_REGEN*inp.brk:ERS_IDLE)*dt);
   if(!live){c.v=0;return}
-  const vmax=VMAX*SURF.vmax[s]*(1+.075*c.slip)*(c.boost?BOOST_V+(c.qb||0)*QUIZ_V:1)*(c.drsOpen?DRS_V:1)*(c.vcap||1);
+  const vmax=VMAX*SURF.vmax[s]*(1+.075*c.slip)*(c.boost?BOOST_V:1)*(c.drsOpen?DRS_V:1)*(c.vcap||1)*(c.qv||1);   // qv, qa: Quizstream's car era
   let a=0;
-  if(c.v>=-.3)a+=(c.boost?1:inp.thr)*(ACC+(c.boost?BOOST_ACC*(1+(c.qb||0)*QUIZ_ACC)+(c.boostT<.5?BOOST_KICK:0):0))*Math.max(0,1-(c.v/vmax)*(c.v/vmax));
+  if(c.v>=-.3)a+=(c.boost?1:inp.thr)*(ACC+(c.boost?BOOST_ACC+(c.boostT<.5?BOOST_KICK:0):0))*(c.qa||1)*Math.max(0,1-(c.v/vmax)*(c.v/vmax));
   else if(inp.thr)a+=16;
   if(c.v>vmax)a-=(c.v-vmax)*1.3;
   if(inp.brk>0){if(c.v>.3)a-=inp.brk*BRAKE*(s>=2?.55:1);else if(!inp.thr)a-=7*inp.brk}
@@ -1086,7 +1099,7 @@ function stepRace(dt){
   for(const c of cars){
     if(c.ctrl==='remote'){predictRemote(c,dt);if(t>=0)drsUpdate(c,t);continue}
     let inp=c.ctrl==='me'&&!c.fin&&!testAuto&&!(QUIZ&&QUIZ.auto)?humanInput(c,dt):botInput(c,dt,t);
-    if(c.ctrl==='me'&&c.fin){c.vcap=.7;c.qb=0}
+    if(c.ctrl==='me'&&c.fin)c.vcap=.7;
     slipstream(c);
     c.steer=lerp(c.steer,inp.steer,.35);c.thr=inp.thr;c.brk=inp.brk;
     physics(c,inp,dt,live);
@@ -1100,7 +1113,7 @@ function stepRace(dt){
       if(c.ctrl==='bot'&&c.stuck>2.5){c.nres=(c.nres||0)+1;resetCar(c)}
     }else if(live&&c.ctrl==='bot'&&Math.abs(c.v)<2&&t>4){c.stuck+=dt;if(c.stuck>2.5)resetCar(c)}
   }
-  for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){
+  if(!(QUIZ_ON&&!R.attract))for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){   // quiz races: the other cars are ghosts
     const a=cars[i],b=cars[j];
     if(a.ctrl==='remote'&&b.ctrl==='remote')continue;
     const h=a.ctrl==='remote'?contactRemote(b,a,dt):b.ctrl==='remote'?contactRemote(a,b,dt):collide(a,b);
@@ -1575,7 +1588,7 @@ function makeCarMesh(c){
   const rimW=new THREE.Mesh(CAR_GEO.swheel,MAT.carbon);wheel.add(rimW);const hub=new THREE.Mesh(CAR_GEO.shub,MAT.carbon);wheel.add(hub);
   const dot=new THREE.Mesh(CAR_GEO.sdot,MAT.lightOn);dot.position.set(0,.1,0);wheel.add(dot);
   wheel.visible=false;g.add(wheel);
-  const m={g,wheels,pivots,light,hel,flame,flap,wheel,sh};
+  const m={g,wheels,pivots,light,hel,flame,flap,wheel,sh,body,allPiv:wheels.map(w=>w.parent)};
   if(COS)COS.dress(c,m,{body,fm,fo,fi});   // cosmetics: swaps geometries and materials only, never adds a mesh
   return m;
 }
@@ -1665,6 +1678,7 @@ function syncCarMeshes(dt){
     m.flap.rotation.z+=((c.drsOpen?-.55:.3)-m.flap.rotation.z)*Math.min(1,dt*14);
     m.wheel.visible=c===race.me&&cam.mode===3&&state==='race';
     if(m.wheel.visible)m.wheel.rotation.x=clamp(c.steer,-1,1)*1.4;
+    if(QUIZ&&!race.attract)QUIZ.car(c,m,dt);
     if(m.flame.visible){const f=c.bvis*(.85+Math.random()*.35);m.flame.scale.set(f*(1+Math.min(1,c.boostT||0)*.4),.7+f*.5,.7+f*.5)}
     if(!paused)fxCar(c,dt);
   }
@@ -1739,7 +1753,7 @@ const Net={
     if(race&&race.online&&!race.attract){
       o.rid=race.id;
       const c=race.me;
-      if(c){Object.assign(o,{x:+c.x.toFixed(2),z:+c.z.toFixed(2),h:+c.h.toFixed(3),v:+c.v.toFixed(2),P:+c.P.toFixed(1),st:+c.steer.toFixed(2),f:c.fin?+c.fin.toFixed(3):0,bl:c.best?+c.best.toFixed(3):0,b:(c.boost?1:0)+(c.brk>.3?2:0)+(c.drsOpen?4:0),pn:c.pen||0})}
+      if(c){Object.assign(o,{x:+c.x.toFixed(2),z:+c.z.toFixed(2),h:+c.h.toFixed(3),v:+c.v.toFixed(2),P:+c.P.toFixed(1),st:+c.steer.toFixed(2),f:c.fin?+c.fin.toFixed(3):0,bl:c.best?+c.best.toFixed(3):0,b:(c.boost?1:0)+(c.brk>.3?2:0)+(c.drsOpen?4:0)+(QUIZ_ON?(c.qe&7)<<3:0),pn:c.pen||0})}
       if(this.amHost){
         const bots=race.cars.filter(c=>c.ctrl==='bot');
         o.bt=bots.map(c=>[c.seat,c.x.toFixed(1),c.z.toFixed(1),c.h.toFixed(3),c.v.toFixed(1),c.P.toFixed(1),c.fin?c.fin.toFixed(3):0,c.best?c.best.toFixed(3):0,(c.boost?1:0)+(c.brk>.3?2:0)+(c.drsOpen?4:0),c.steer.toFixed(2),c.pen||0].join(',')).join('|');
@@ -1767,7 +1781,7 @@ const Net={
     this.refs.me.onDisconnect().remove();
     // an empty room starts fresh; otherwise make sure there is a round to join
     const now=this.now(),pub=this.isPublic;
-    const fresh=cur=>({id:(cur&&+cur.id||0)+1,ends:now,ph:'lobby',tr:cur&&cur.tr!=null?cur.tr|0:(pub?Math.floor(Math.random()*TRACKS.length):prefs.track),laps:cur&&cur.laps?cur.laps|0:(pub?3:prefs.laps),dl:pub?now+PUBLIC_LOBBY_MS:0});
+    const fresh=cur=>({id:(cur&&+cur.id||0)+1,ends:now,ph:'lobby',tr:QUIZ_ON?QUIZ_TRACK:cur&&cur.tr!=null?cur.tr|0:(pub?Math.floor(Math.random()*TRACKS.length):prefs.track),laps:cur&&cur.laps?cur.laps|0:(pub?3:prefs.laps),dl:pub?now+PUBLIC_LOBBY_MS:0});
     await this.refs.round.transaction(cur=>{
       if(info.n===0)return fresh(cur);
       if(!cur||typeof cur.id!=='number')return fresh(cur);
@@ -1871,7 +1885,7 @@ function applySnap(c,s){
   if(s.f&&!c.fin)c.fin=s.f;
   if(s.bl)c.best=s.bl;
   if(s.pn>(c.pen||0)&&race&&!race.attract){toast('+'+(+(s.pn-(c.pen||0)).toFixed(1))+' s · '+c.name+' cut the track','pen');c.pen=s.pn}
-  c.boost=!!(s.b&1);c.brk=s.b&2?1:0;c.drsOpen=!!(s.b&4);
+  c.boost=!!(s.b&1);c.brk=s.b&2?1:0;c.drsOpen=!!(s.b&4);if(QUIZ_ON)c.qe=(s.b>>3)&7;
   // lane and heading relative to the track, so the car can be carried round corners between updates
   const T=track,i=nearest(s.x,s.z,c.snapIdx!=null?c.snapIdx:c.idx);c.snapIdx=i;
   s.l=(s.x-T.X[i])*T.NX[i]+(s.z-T.Z[i])*T.NZ[i];
@@ -1962,6 +1976,7 @@ function startRaceTx(r){
   });
 }
 function onRound(r){
+  if(QUIZ_ON&&r)r.tr=QUIZ_TRACK;
   Net.round=r;lobbyDirty=true;
   if(!r||typeof r.id!=='number')return;
   if(r.ph==='lobby'){
@@ -2597,7 +2612,7 @@ function renderLobby(){
   if(state!=='lobby')return;
   const online=mode==='online',r=Net.round;
   const canEdit=!online||(!Net.isPublic&&Net.amHost&&r&&r.ph==='lobby');
-  const tr=online?(r?r.tr|0:0):prefs.track,laps=online?(r?r.laps|0:3):prefs.laps;
+  const tr=QUIZ_ON?QUIZ_TRACK:online?(r?r.tr|0:0):prefs.track,laps=online?(r?r.laps|0:3):prefs.laps;
   if(document.activeElement!==$('lbTrackSel'))$('lbTrackSel').value=tr;segSet($('lbLaps'),laps);
   $('lbLaps').classList.toggle('ro',!canEdit);
   $('lbTrackSel').disabled=!canEdit;$('lbLaps').querySelectorAll('button').forEach(b=>b.disabled=!canEdit);
@@ -2607,11 +2622,11 @@ function renderLobby(){
     hs=Net.liveHumans();own=Net.owners();
     if(mySeat>=0&&own.get(mySeat)&&!own.get(mySeat).me){mySeat=-1;$('lbMsg').textContent='Someone else grabbed that seat first. Pick another.';Net.publish(true)}
     $('lbTitle').textContent=Net.isPublic?'Public lobby':'Room '+Net.room.replace(/^ss-/,'');
-    $('lbSub').textContent=hs.length+' driver'+(hs.length>1?'s':'')+' here · '+(partyRoom()?'No bots in party games':'bots drive the other '+(SEATS-hs.length)+' cars')+' · '+TRACKS[tr].n;
+    $('lbSub').textContent=hs.length+' driver'+(hs.length>1?'s':'')+' here · '+(QUIZ_ON?'No bots: the other cars are ghosts you can drive through':partyRoom()?'No bots in party games':'bots drive the other '+(SEATS-hs.length)+' cars')+' · '+TRACKS[tr].n;
     $('lbInvite').hidden=Net.isPublic;
   }else{
     own.set(mySeat,{me:true,n:myName||'You',rd:1});
-    $('lbTitle').textContent='Practice';$('lbSub').textContent='You and 21 bots · '+TRACKS[tr].n+' · '+(prefs.diff[0].toUpperCase()+prefs.diff.slice(1))+' bots';
+    $('lbTitle').textContent='Practice';$('lbSub').textContent=QUIZ_ON?'Just you, no bots · '+TRACKS[tr].n:'You and 21 bots · '+TRACKS[tr].n+' · '+(prefs.diff[0].toUpperCase()+prefs.diff.slice(1))+' bots';
     $('lbInvite').hidden=true;
   }
   // status line
@@ -2809,7 +2824,7 @@ if(inv&&!/^pub-/.test(inv[1])){$('room').value=inv[1];setMsg('You were invited t
 if(navigator.webdriver)window.__ss={get race(){return race},get track(){return track},get state(){return state},get mode(){return mode},
   get clock(){return localClock},set clock(v){localClock=v},set paused(v){paused=v},
   TRACKS,DIFF,PACE,AI,SEATS,HALF_W:()=>HALF_W,get garageOn(){return garageOn()},get COS(){return COS},Net,newRace,stepRace,setupAttract,startPractice,prefs,raceTime,order,
-  get world(){return world},set auto(v){testAuto=!!v},posAt,
+  get world(){return world},set auto(v){testAuto=!!v},posAt,get quiz(){return QUIZ},
   // a picture of the circuit from a camera at (px,py,pz) looking at (tx,ty,tz), for checking the scenery
   snap(px,py,pz,tx,ty,tz){const c=camera.clone();c.position.set(px,py,pz);c.up.set(0,1,0);c.lookAt(tx,ty,tz);c.far=9000;c.updateProjectionMatrix();c.updateMatrixWorld();const f=scene.fog;scene.fog=null;renderer.render(scene,c);scene.fog=f;return renderer.domElement.toDataURL('image/jpeg',.85)}};
 // Cosmetics. garageOn(): may this player see the Garage and wear things? True when the cosmetics are switched on in
@@ -2819,7 +2834,7 @@ if(navigator.webdriver)window.__ss={get race(){return race},get track(){return t
 // another driver in the room wears something (onPlayerNode), and handed what it needs.
 const CAPTAINS=window.BackRoomCaptains||null;
 const cosCat=()=>{const C=window.BackRoomCosmetics;return C&&C.on&&C.gameItems&&window.NameFilter?C:null};
-const garageOn=()=>{const C=cosCat();return !!C&&(CAPTAINS?CAPTAINS.may(C.ENABLED,'cosmetics'):C.on())};
+const garageOn=()=>{if(QUIZ_ON)return false;const C=cosCat();return !!C&&(CAPTAINS?CAPTAINS.may(C.ENABLED,'cosmetics'):C.on())};
 let cosAsked=false;
 function cosLoad(){
   const C=cosCat();if(cosAsked||!C)return;cosAsked=true;
@@ -2836,9 +2851,12 @@ function cosSync(){if(garageOn())cosLoad();if(COS)COS.access()}
 addEventListener('DOMContentLoaded',()=>{cosSync();if(CAPTAINS)CAPTAINS.onChange(cosSync)});
 // Quizstream: the quiz layer (questions, boost levels, the class board's numbers) lives in ../quizstream/quiz.js.
 if(QUIZ_ON){
-  $('quick').hidden=true;   // no public lobbies with a quiz boost
+  $('quick').hidden=true;   // no public lobbies in quiz mode
+  prefs.track=QUIZ_TRACK;   // not saved: Slipstream itself keeps the track you last picked
+  $('trackSel').hidden=true;$('lbTrackSel').parentNode.hidden=true;$('diffSeg').parentNode.hidden=true;   // one track, no bots
   loadScript('../quizstream/quiz.js').then(()=>{
-    QUIZ=window.SlipstreamQuiz({$,toast,banner,beep,esc,hint,raceT,practiceLobby,joinPrivate,toMenu,resetCar,TRACKS,
+    QUIZ=window.SlipstreamQuiz({$,toast,banner,beep,esc,hint,raceT,practiceLobby,joinPrivate,toMenu,resetCar,TRACKS,THREE,MAT,CAR_GEO,TEAMS,WHEEL_COLS,BAND,CARBON,POD,
+      taperGeo,mergeParts,paintGeo,paintCol,M4,helmetMat,bodyGeo,wheelGeo,
       get race(){return race},get state(){return state},get mode(){return mode},get paused(){return paused},get touch(){return touchUI}});
   }).catch(e=>console.error(e));
 }
