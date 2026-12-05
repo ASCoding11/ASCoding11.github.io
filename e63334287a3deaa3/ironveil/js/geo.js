@@ -142,12 +142,14 @@
     }
     /* build(parent, {cast, receive, ao, layer}) -> array of meshes, one per material */
     /* build(parent, {cast, receive, ao, layer, dynamic, chunk}) -> meshes, one per material (per material and grid
-       cell when chunk is a cell size in metres, so the camera can skip what is behind it) */
+       cell when chunk is a cell size in metres, so the camera can skip what is behind it; but a material marked whole,
+       the spruces' needles, stays one mesh: it has few triangles for the ground it covers, so drawing all of it in one
+       call costs less than a call in every cell) */
     build(parent, o) {
       o = o || {}; const out = [];
       for (const mat in this.b) {
         let groups = [this.b[mat]];
-        if (o.chunk) { const cells = {};
+        if (o.chunk && !MO.matInfo(mat).whole) { const cells = {};
           for (const q of this.b[mat]) { let x = 0, z = 0; const n = q.P.length / 3, st = Math.max(1, Math.floor(n / 6));
             let c = 0; for (let i = 0; i < n; i += st) { x += q.P[i * 3]; z += q.P[i * 3 + 2]; c++; }
             const k = Math.floor(x / c / o.chunk) + ',' + Math.floor(z / c / o.chunk); (cells[k] = cells[k] || []).push(q); }
