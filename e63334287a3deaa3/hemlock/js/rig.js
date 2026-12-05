@@ -208,7 +208,7 @@
     c.caps = [[J.head, J.head, 0.125, 'head'], [J.hips, J.neck, 0.175, 'torso'],
       [J.shR, J.elR, 0.055, 'arm'], [J.elR, J.haR, 0.05, 'arm'], [J.shL, J.elL, 0.055, 'arm'], [J.elL, J.haL, 0.05, 'arm'],
       [J.hjR, J.knR, 0.085, 'leg'], [J.knR, J.ftR, 0.07, 'leg'], [J.hjL, J.knL, 0.085, 'leg'], [J.knL, J.ftL, 0.07, 'leg']];
-    c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.swimK = 0; c.climbK = 0; c.climbPh = 0;
+    c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.wetK = 0; c.rainK = 0; c.rainChk = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.swimK = 0; c.climbK = 0; c.climbPh = 0;
     c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.drawK = 0; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
     c.kick = V();
     // feet (right, left), and how the body is carrying itself
@@ -433,6 +433,13 @@
       if (a.type !== 'idle' || c.mir || c.lieK > 0.2 || c.swimK > 0.2 || c.climbK > 0.2 || c.bowK > 0.05) c.swapT = SWAP;
       else if (t0 < SW_GRAB * SWAP && c.swapT >= SW_GRAB * SWAP) HK.emit('sfx', GEAR[c.swapOf] & 3 ? 'unsheathe' : 'cloth', J.hips.x, J.hips.y, J.hips.z);
     }
+    // ---- wet through after a swim, or slowly out in a stormfront's rain; drying over a minute and a half (body.js
+    // darkens and glosses the clothes and hair, and drawHuman lets drops fall from them). Worked out the same way in
+    // every browser, from where each contender is.
+    if (!((c.rainChk -= dt) > 0)) { c.rainChk = 0.5; c.rainK = HK.Arena && HK.Arena.rainAt && HK.Match ? HK.Arena.rainAt(c.pos.x, c.pos.z, HK.Match.time()) : 0; }
+    if (c.swimK > 0.3) c.wetK = Math.min(1, c.wetK + 2 * dt);
+    else if (c.rainK > 0.05) c.wetK = Math.min(1, c.wetK + c.rainK * dt / 18);
+    else if (c.wetK > 0) c.wetK = Math.max(0, c.wetK - dt / 90);
     // ---- the pose ----
     const clipDriven = Rig.actionPose(c, cls, tmpPose), eh = Rig.eatHand(c), wrap = Rig.wraps(a);
     c.eatLK = damp(c.eatLK || 0, eh > 0 ? 1 : 0, 10, dt); c.eatRK = damp(c.eatRK || 0, eh < 0 ? 1 : 0, 10, dt); c.wrapK = damp(c.wrapK || 0, wrap ? 1 : 0, 10, dt);
@@ -785,6 +792,20 @@
     HK.Body.pose(b, c, _off);
     b.sphere.center.copy(J.chest).add(_off);
     b.mat.emissive.setScalar(_flash * 0.75);
+    b.mat.userData.wet.value = c.wetK;
+    // drops falling from wet clothes, hands and hair (close by, and not while still in the water)
+    if (c.wetK > 0.2 && near && c.swimK < 0.2 && c.lieK < 0.5) {
+      const now = performance.now();
+      if (!(c.dripAt > now)) {
+        c.dripAt = now + (70 + Math.random() * 230) / c.wetK;
+        const r = Math.random(), a = Math.random() * 6.283;
+        if (r < 0.45) _c0.copy(J.hips).addScaledVector(f.Ub, -0.17).addScaledVector(f.pR, Math.cos(a) * 0.17).addScaledVector(f.pF, Math.sin(a) * 0.12);
+        else if (r < 0.75) _c0.copy(r < 0.6 ? J.haR : J.haL).addScaledVector(f.Ub, -0.06);
+        else _c0.copy(J.head).addScaledVector(f.hu, -0.1).addScaledVector(f.hr, Math.cos(a) * 0.08).addScaledVector(f.hf, -0.05 + Math.sin(a) * 0.03);
+        _c0.add(_off);
+        HK.FX.burst('drip', _c0.x, _c0.y, _c0.z);
+      }
+    }
     // ---- what is on their back
     if (c.hasPack) {
       _c0.copy(J.chest).addScaledVector(f.cf, -0.2).addScaledVector(f.cu, 0.02); ell(_c0, f.cr, f.cu, f.cf, 0.15, 0.2, 0.1, cLeather);
