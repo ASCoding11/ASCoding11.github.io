@@ -166,7 +166,8 @@
         '<b>Supply crates</b> of good gear drift down a few times a match. Yellow smoke marks where. Do not stand under one.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else {
       h = '<h3>' + L('Staying alive') + '</h3>' + ['A swing must pass through someone to hurt them. Raise your guard as a blade comes in. Raise it at the last moment and you <b>parry</b>: they stagger, and your next cut is quick.',
-        'Blocking costs stamina. With none left, your guard breaks.', 'Two swings that meet <b>clash</b>. Nobody is hurt.', 'Sleep at night to rest, somewhere wolves cannot reach.'].map(t => '<p>' + L(t) + '</p>').join('');
+        'Blocking costs stamina. With none left, your guard breaks.', 'Two swings that meet <b>clash</b>. Nobody is hurt.', 'Sleep at night to rest, somewhere wolves cannot reach.',
+        '<b>Hide</b> by crouching in a thick bush: anyone more than a few steps off walks right past. Moving, or a swing, gives you away.'].map(t => '<p>' + L(t) + '</p>').join('');
     }
     // the page scrolls inside the book when it is taller than the screen (a phone held sideways); the buttons stay put
     h = '<div class="pg">' + h + '</div>';
@@ -375,6 +376,7 @@
     if (me.hunger <= 0) st += chip('Starving'); else if (me.hunger < 15) st += chip('Hungry');
     if (me.rest <= 0) st += chip('Exhausted', true); else if (me.rest < T.TIRED_AT) st += chip('Tired', true);
     if (me.riposteT > 0) st += chip('Opening!', true);
+    if (me.concealed) st += chip('Hidden', true);
     set('status', 'html', st);
     // bow draw
     set('drawbar', 'op', me.act.type === 'draw' ? 1 : 0);

@@ -49,6 +49,7 @@
   function see(c, o, night) {
     const d = dist2(c, o);
     let maxD = (night ? 19 : 40) * (o.crouch ? 0.55 : 1) * (o.sleeping ? 0.5 : 1);
+    if (o.concealed) maxD = Math.min(maxD, o.moveAmt > 0.3 ? 7 : 3.2);       // crouched in a bush: only close by (closer still if keeping still)
     if (d > maxD) return false;
     if (d > 7) {
       const ang = Math.abs(HK.angDiff(Math.atan2(o.pos.x - c.pos.x, o.pos.z - c.pos.z), c.yaw));
@@ -97,12 +98,20 @@
     for (const o of M.chars) {
       if (o === c || !o.alive || !o.present) continue;
       const d = dist2(c, o);
-      if (d < td && (o === ai.target ? d < 45 : see(c, o, night))) { td = d; tgt = o; }
+      if (d < td && (o === ai.target ? d < (o.concealed ? 9 : 45) : see(c, o, night))) { td = d; tgt = o; }
     }
     for (const a of M.animals) {
       if (!a.alive || a.kind === 'deer') continue;
       const d = dist2(c, a);
       if (a.ai && a.ai.target === c && d < 7 && d < td) { td = d; tgt = a; }
+    }
+    // whoever I was after has just gone to ground in a bush: walk up toward where they went and look about, then give it
+    // up. A step too close, or them moving, and they are found.
+    const lost = ai.target;
+    if (!tgt && lost && lost.isChar && lost.alive && lost.concealed && ai.state === 'fight' && dist2(c, lost) < 30) {
+      const a = Math.atan2(c.pos.z - lost.pos.z, c.pos.x - lost.pos.x), r = Math.random() < 0.35 ? 0 : 4.5 + Math.random() * 2.5;
+      ai.gx = lost.pos.x + Math.cos(a) * r; ai.gz = lost.pos.z + Math.sin(a) * r; ai.hasGoal = true; ai.item = null;
+      ai.state = 'search'; ai.searchT = t + 5 + Math.random() * 4; ai.lookYaw = Math.atan2(lost.pos.x - c.pos.x, lost.pos.z - c.pos.z);
     }
     ai.target = tgt;
     const myR = Math.max(rankOf(c.item), bestRank(c));
@@ -160,6 +169,28 @@
     if (hz && (!tgt || td > 3.2)) {
       if (!hz.hold) { ai.gx = hz.gx; ai.gz = hz.gz; ai.gNear = hz.near; ai.hasGoal = true; ai.state = 'zone'; ai.item = null; return; }
       if (!tgt || td > 12) { ai.state = 'zone'; ai.hasGoal = false; ai.item = null; return; }
+    }
+    // crouched in a thick bush (or on the way to one): keep still and let them pass. Out again when the wall or the arena
+    // says so, when found, when hungry, or once nobody has been in sight for a while; and anyone who walks right up to
+    // the bush without knowing I'm in it gets a blade first.
+    // (Or, at night, to sleep in one.)
+    if (ai.state === 'hide') {
+      const b = ai.bush, there = b && Math.hypot(b.x - c.pos.x, b.z - c.pos.z) < b.s * 0.6, nap = ai.hideWhy === 'sleep';
+      if (tgt) ai.seenAt = t;
+      const unaware = tgt && tgt.isChar && tgt.ai ? tgt.ai.target !== c : tgt && tgt.isChar;
+      if (!b || mustMove || c.hunger < 18 || t - ai.hideAt > 45 || (!nap && !tgt && t - ai.seenAt > 9) || (!there && t - ai.hideAt > (nap ? 20 : 9)) || !!HK.Arena.unsafe(b.x, b.z, t, 3)) { ai.state = 'roam'; ai.hasGoal = false; ai.bush = null; }
+      else if (tgt && td < 3.2 && (!unaware || myR >= 2)) { ai.state = 'fight'; ai.bush = null; return; }
+      else {
+        if (there && c.act.type === 'idle' && (!tgt || td > 9)) {
+          if (tend(c)) return;
+          if (nap && !tgt) { c.sleep(); ai.napT = 14 + Math.random() * 14; ai.state = 'roam'; ai.hasGoal = false; ai.bush = null; }
+        }
+        return;
+      }
+    }
+    if (ai.state === 'search') {
+      if (tgt || t > ai.searchT || mustMove) { ai.state = 'roam'; ai.hasGoal = false; }       // found them (what follows takes over), or gave it up
+      else return;
     }
     // don't follow anyone out into the fog
     if (tgt && Math.hypot(tgt.pos.x - zone.x, tgt.pos.z - zone.z) > zone.r - 2 && td > 3) { ai.target = tgt = null; td = 1e9; }
@@ -223,7 +254,17 @@
     if (tgt) {
       const tr = tgt.isChar ? rankOf(tgt.item) : 3;
       const scared = (myR < 2 && tgt.isAnimal) || (myR === 0 && tr >= 2) || (c.hp < 34 && tgt.hp > c.hp + 12) || (tgt.isChar && tr - myR >= 3 && tgt.hp >= c.hp) || (c.hp < 48 && tgt.isChar && tgt.hp > 70 && !hasType(c, 'bandage') && td > 5);
-      if (scared && td < 24 && td > 2.6) { ai.state = 'flee'; ai.fleeT = 6; return; }
+      if (scared && td < 24 && td > 2.6) {
+        // hurt, with a thick bush close by and not toward them: into it and keep still, rather than run (only worth it
+        // with a few steps' start, and not every time)
+        if (td > 9 && c.hp < 62 && tgt.isChar && !(t < ai.hideCd)) {
+          const b = W.bushNear(c.pos.x, c.pos.z, 13, W.HIDE_S);
+          if (b && Math.hypot(b.x - tgt.pos.x, b.z - tgt.pos.z) > Math.max(10, td) && Math.hypot(b.x - zone.nx, b.z - zone.nz) < zone.nr - 8 && !HK.Arena.unsafe(b.x, b.z, t, 3)) {
+            ai.state = 'hide'; ai.hideWhy = 'flee'; ai.bush = b; ai.hideAt = ai.seenAt = t; ai.hideCd = t + 40; ai.item = null; ai.hasGoal = false; return;
+          }
+        }
+        ai.state = 'flee'; ai.fleeT = 6; return;
+      }
       // how far away a fight is worth starting: everything in the scramble at the start and once the wall is tight,
       // otherwise only what is close (and bare hands only fight back)
       const late = zone.r < 130;
@@ -238,6 +279,9 @@
         // safer up a tree, out of the wolves' reach, if there is one near
         const tr = !c.onPlat && c.stamina > 30 && M.aliveCount() > 3 && W.nearestTree(c.pos.x, c.pos.z, 22);
         if (tr && tr.perchY - tr.y > 2 && !HK.Arena.unsafe(tr.x, tr.z, t, 4)) { ai.state = 'tree'; ai.tree = tr; ai.treeAt = t; ai.treeWhy = 'sleep'; ai.item = null; ai.hasGoal = false; return; }
+        // or inside a thick bush, out of sight of anyone passing
+        const b = W.bushNear(c.pos.x, c.pos.z, 18, W.HIDE_S);
+        if (b && Math.hypot(b.x - c.pos.x, b.z - c.pos.z) > b.s * 0.6 && !HK.Arena.unsafe(b.x, b.z, t, 4)) { ai.state = 'hide'; ai.hideWhy = 'sleep'; ai.bush = b; ai.hideAt = ai.seenAt = t; ai.item = null; ai.hasGoal = false; return; }
         c.sleep(); ai.napT = 14 + Math.random() * 14; return;
       }
     }
@@ -485,6 +529,14 @@
         inp.jump = false; inp.sprint = false;
       }
     }
+    else if (ai.state === 'hide') {
+      const b = ai.bush;
+      if (!b) { ai.state = 'roam'; return; }
+      const d = Math.hypot(b.x - c.pos.x, b.z - c.pos.z);
+      if (d > 0.35) travel(c, b.x, b.z, dt, d > 6);
+      if (d < 2.6) { inp.crouch = true; inp.sprint = false; }
+      if (d <= 0.35) { inp.mz = 0; const o = ai.target; if (o) inp.yaw = Math.atan2(o.pos.x - c.pos.x, o.pos.z - c.pos.z); }
+    }
     else if (ai.state === 'flee') {
       ai.fleeT -= dt;
       const o = ai.target;
@@ -506,6 +558,8 @@
         ai.pickT -= dt;
         if (d < 1.5 && ai.pickT <= 0) { ai.pickT = 0.4; M.tryPickup(c, it); }
       }
+    } else if (ai.state === 'search' && !ai.hasGoal) {
+      inp.yaw = ai.lookYaw + Math.sin(ai.clock * 0.8) * 1.2;          // stood where they were last seen, looking about
     } else if (ai.hasGoal) {
       if (travel(c, ai.gx, ai.gz, dt, ai.state === 'zone' || ai.state === 'scatter' || ai.state === 'drop') < (ai.hzIn && ai.gNear || 2.5)) { ai.hasGoal = false; inp.mz = 0; if (ai.state === 'scatter') ai.state = 'roam'; }
     }
@@ -582,6 +636,7 @@
       if (!c.alive || !c.present) continue;
       let d = dist2(a, c);
       if (c.crouch) d *= 1.7;
+      if (c.concealed) d *= 1.35;           // a bush hides the shape, not the smell
       if (c.hp < 50) d *= 0.7;
       if (d < bd && (!needReach || reachable(c))) { bd = d; best = c; }
     }
