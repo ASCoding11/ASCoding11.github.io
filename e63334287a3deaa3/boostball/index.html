@@ -68,6 +68,7 @@ h2{font-family:var(--f-d);font-weight:400;font-style:italic;font-size:34px;margi
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .label{font-family:var(--f-d);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:18px 0 8px}
 .roomrow{display:flex;gap:10px;margin-top:12px}
+@media (max-width:420px){.roomrow .btn{padding:11px 12px;font-size:16px}}   /* room for the whole "room code" placeholder on a phone */
 .prefix{flex:1;display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.3);padding:0 12px;min-width:0}
 .prefix span{font-family:var(--f-d);color:var(--ink-2);font-size:16px}
 .prefix input,.field input{flex:1;min-width:0;font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:none;border:0;outline:0;padding:10px 2px}
@@ -135,6 +136,7 @@ details[open] summary::before{content:"– "}
 .tbl.t0 caption{color:var(--t0-2)} .tbl.t1 caption{color:var(--t1-2)}
 .tbl th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:700;text-align:right;padding:2px 8px}
 .tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th:first-child{width:32%}   /* same name column in both teams' tables, so their numbers line up */
 .tbl td{padding:5px 8px;text-align:right;font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
 /* seven columns on a narrow phone: tighter cells and smaller headings so the table still fits */
 @media (max-width:520px){.tbl{font-size:13px}.tbl th,.tbl td{padding:4px 3px}.tbl th{font-size:9.5px;letter-spacing:0}.tbl td:first-child{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
@@ -201,6 +203,11 @@ body.touch #boost b{font-size:30px}
 body.touch #boost span{bottom:16px}
 body.touch #speed,body.touch #camTag{display:none}
 body.touch #hint{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 70px)}
+/* On touch screens the boost meter sits top right: keep the hint and the feed off it and off the scorebar
+   (the feed shows its two newest lines there, kept short of the scorebar). */
+body.touch #hint{max-width:min(680px,calc(100vw - 260px))}
+body.touch #feed{max-width:calc(50vw - 140px)}
+body.touch #feed div:nth-child(n+3){display:none}
 /* Phones held upright are narrow: a smaller stick, and the buttons stacked in two columns so Drift clears it. */
 @media (max-width:500px){
   #stick{left:max(16px,env(safe-area-inset-left));width:130px;height:130px}
@@ -208,6 +215,12 @@ body.touch #hint{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 70px)
   #tBoost{right:max(20px,env(safe-area-inset-right));bottom:max(136px,env(safe-area-inset-bottom))}
   #tDrift{right:max(118px,env(safe-area-inset-right));bottom:max(32px,env(safe-area-inset-bottom))}
   #tCam{right:max(121px,env(safe-area-inset-right));bottom:max(112px,env(safe-area-inset-bottom))}
+  /* upright, the scorebar is too wide for anything beside it: the hint goes left of the boost meter, the feed and
+     the waiting note under it */
+  body.touch #hint{left:max(12px,env(safe-area-inset-left));right:124px;transform:none;max-width:none;font-size:14px;padding:6px 10px}
+  body.touch #feed{top:calc(max(70px,env(safe-area-inset-top)) + 104px);max-width:72vw}
+  body.touch #waitNote{top:calc(max(70px,env(safe-area-inset-top)) + 104px);white-space:normal;text-align:center;width:max-content;max-width:88vw}
+  body.touch #banner{top:calc(max(70px,env(safe-area-inset-top)) + 172px)}   /* (just under the feed's two lines) */
 }
 body.free #scorebar .sc{display:none}
 @media (max-width:640px){#scorebar .sc{font-size:26px;min-width:48px}#clock{font-size:22px;min-width:82px;padding-top:4px}#tnames{top:calc(max(10px,env(safe-area-inset-top)) + 36px)}}
@@ -3683,7 +3696,7 @@ function prepOnline(){
 }
 function enterOnline(){
   state='playing';showHud();$('scorebar').hidden=false;$('tnames').textContent=TN(0)+' · '+TN(1);
-  setHint('You\'re on <b style="color:'+TEAM[me.team].lite+'">'+TN(me.team)+'</b>'+(Net.isPublic?' in a public lobby':' in room '+Net.room.replace(/^bb-/,''))+' · <b>Esc</b> to invite or switch team',6);
+  setHint('You\'re on <b style="color:'+TEAM[me.team].lite+'">'+TN(me.team)+'</b>'+(Net.isPublic?' in a public lobby':' in room '+Net.room.replace(/^bb-/,''))+' · <b>'+(touchIn.active?'II':'Esc')+'</b> to invite or switch team',6);
 }
 async function joinPrivate(){
   const code=sanitizeRoom($('room').value)||randomRoom();$('room').value=code;store.set('room',code);
@@ -3736,6 +3749,9 @@ function switchTeam(){
   respawnCar(me);resumeGame();
   addFeed(T('You joined {t}',{t:TN(me.team)}),'t'+me.team);
 }
+// Practice and free play pause themselves when the tab is hidden, so nothing happens while you are away
+// (online matches keep going: other players are still in them).
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing'&&mode!=='online'&&!paused)showPause()});
 $('quick').onclick=quickMatch;$('joinRoom').onclick=joinPrivate;
 $('practice').onclick=()=>startLocal('practice');$('freeplay').onclick=()=>startLocal('free');
 $('room').addEventListener('keydown',e=>{if(e.key==='Enter')joinPrivate()});
