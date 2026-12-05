@@ -79,6 +79,10 @@ p{margin:0}
 button,.btn{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;min-height:42px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 button:hover:not(:disabled),.btn:hover{border-color:var(--ink-2)}
 button:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion: no-preference){
+  button,.btn{transition:transform .08s ease-out,background-color .12s,border-color .12s}
+  button:active:not(:disabled),.btn:active{transform:translateY(1px) scale(.98)}
+}
 button.primary,.btn.primary{background:var(--lead);border-color:var(--lead);color:var(--lead-ink);font-weight:600}
 button.quiet{background:none;border-color:transparent;color:var(--ink-2);text-decoration:underline;padding-inline:4px}
 button.danger{color:var(--no)}
@@ -341,7 +345,9 @@ input.code{text-transform:uppercase;font-family:var(--serif);font-size:24px;lett
           <span class="tier-tag" id="soloTier"></span>
         </div>
         <div id="soloPickers" class="pickers" hidden>
+          <div class="pick-lbl">Difficulty</div>
           <div class="tierpick" id="soloTiers" aria-label="Practice difficulty"></div>
+          <div class="pick-lbl">Topics</div>
           <div class="tierpick" id="soloTopics" aria-label="Practice topics"></div>
         </div>
         <article class="sheet" id="soloSheet" aria-live="polite"></article>
@@ -826,12 +832,12 @@ function showProblem(el, c, n, token){
 function preload(c){ loadContest(c).catch(() => {}); }
 
 /* ---------------- Answer pad: bubbles like the real answer sheet ---------------- */
-function makePad(el, kind, onChange){
+function makePad(el, kind, onChange, onEnter){
   el.innerHTML = "";
   let val = null, locked = false;
   const wrap = document.createElement("div"); wrap.className = "pad"; el.appendChild(wrap);
   if (kind === "a"){
-    const lab = document.createElement("div"); lab.className = "lbl"; lab.textContent = "Fill in one answer"; wrap.appendChild(lab);
+    const lab = document.createElement("div"); lab.className = "lbl"; lab.textContent = "Fill in one answer" + (matchMedia("(hover: hover) and (pointer: fine)").matches ? " (or press A–E, then Enter)" : ""); wrap.appendChild(lab);
     const row = document.createElement("div"); row.className = "pad-row"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "Answer choices"); wrap.appendChild(row);
     const btns = "ABCDE".split("").map(L => {
       const b = document.createElement("button"); b.type = "button"; b.className = "bub"; b.textContent = L;
@@ -840,7 +846,9 @@ function makePad(el, kind, onChange){
       row.appendChild(b); return b;
     });
     function set(v){ val = v; btns.forEach(b => b.setAttribute("aria-pressed", String(b.textContent === v))); }
-    const keyH = e => { if (locked || !el.isConnected || el.closest("[hidden]")) return; if (e.target.tagName === "INPUT") return; const L = e.key.toUpperCase(); if ("ABCDE".includes(L) && L.length === 1){ set(L); onChange && onChange(val); } };
+    const keyH = e => { if (locked || !el.isConnected || el.closest("[hidden]")) return; if (e.target.tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return; const L = e.key.toUpperCase(); if ("ABCDE".includes(L) && L.length === 1){ set(L); onChange && onChange(val); }
+      // Enter submits a picked answer, unless a button or link has focus (Enter already presses those)
+      else if (e.key === "Enter" && val != null && onEnter && !e.target.closest("button,a,select")){ e.preventDefault(); onEnter(); } };
     document.addEventListener("keydown", keyH);
     return {get: () => val, set, lock(on){ locked = on; btns.forEach(b => b.disabled = on); }, mark(right, chosen){ btns.forEach(b => { b.classList.toggle("right", b.textContent === right); b.classList.toggle("wrong", b.textContent === chosen && chosen !== right); }); }, destroy(){ document.removeEventListener("keydown", keyH); }};
   }
@@ -864,6 +872,7 @@ function makePad(el, kind, onChange){
   tw.innerHTML = '<label class="lbl">Or type it</label>';
   const inp = document.createElement("input"); inp.inputMode = "numeric"; inp.maxLength = 3; inp.autocomplete = "off"; inp.setAttribute("aria-label", "Type your answer");
   tw.appendChild(inp);
+  inp.addEventListener("keydown", e => { if (e.key === "Enter" && !locked && val != null && onEnter){ e.preventDefault(); onEnter(); } });
   inp.addEventListener("input", () => {
     const s = inp.value.replace(/\D/g, "").slice(0, 3); inp.value = s;
     const p = s.padStart(3, "#");
@@ -919,11 +928,17 @@ let solo = null, soloPad = null;
 const practiceSel = (() => { try { const v = JSON.parse(store.get("boxed.practiceTiers")); if (Array.isArray(v) && v.length) return v; } catch(e){} return [1, 2]; })();
 const practiceTop = (() => { try { const v = JSON.parse(store.get("boxed.practiceTopics")); if (Array.isArray(v) && v.length) return okTopics(v); } catch(e){} return TOPIC_IDS.slice(); })();
 
+/* The saved streak only resets when the next daily is finished, so for display treat it as 0 once a day was missed. */
+function shownStreak(st){
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const ys = y.getFullYear() + "-" + String(y.getMonth() + 1).padStart(2, "0") + "-" + String(y.getDate()).padStart(2, "0");
+  return st.last === todayStr() || st.last === ys ? (st.cur || 0) : 0;
+}
 function renderDailyStatus(){
-  const s = todayStr(), rec = dailyRec(s), st = streakInfo();
+  const s = todayStr(), rec = dailyRec(s), st = streakInfo(), cur = shownStreak(st);
   const done = rec && rec.results && rec.results.length >= 5;
-  $("dailyStatus").textContent = done ? "Done for today: " + rec.results.filter(r => r.ok).length + " of 5 right. Come back tomorrow." + (st.cur > 1 ? " Streak: " + st.cur + " days." : "") :
-    (rec && rec.results && rec.results.length ? "In progress: " + rec.results.length + " of 5 answered." : "Boxed #" + dayNum(s) + (st.cur ? " · streak " + st.cur : ""));
+  $("dailyStatus").textContent = done ? "Done for today: " + rec.results.filter(r => r.ok).length + " of 5 right. Come back tomorrow." + (cur > 1 ? " Streak: " + cur + " days." : "") :
+    (rec && rec.results && rec.results.length ? "In progress: " + rec.results.length + " of 5 answered." : "Boxed #" + dayNum(s) + (cur ? " · streak " + cur : ""));
   $("dailyGo").textContent = done ? "See today's results" : (rec && rec.results && rec.results.length ? "Keep going" : "Play today's five");
 }
 
@@ -956,7 +971,7 @@ function renderSolo(){
   }
   showProblem($("soloSheet"), p.c, p.n, "solo" + solo.mode + solo.i + p.c + p.n);
   if (soloPad) soloPad.destroy();
-  soloPad = makePad($("soloPad"), CBYID[p.c].type, v => { $("soloCheck").disabled = v == null; });
+  soloPad = makePad($("soloPad"), CBYID[p.c].type, v => { $("soloCheck").disabled = v == null; }, () => { if (!$("soloCheck").disabled) soloAnswer(false); });
   $("soloCheck").disabled = true; $("soloCheck").hidden = false; $("soloSkip").hidden = false; $("soloNext").hidden = true;
   $("soloFeedback").innerHTML = "";
   renderSoloSide();
@@ -1029,9 +1044,15 @@ $("dailyGo").onclick = () => { const rec = dailyRec(todayStr()); if (rec && rec.
 $("practiceGo").onclick = startPractice;
 $("soloCheck").onclick = () => soloAnswer(false);
 $("soloSkip").onclick = () => soloAnswer(true);
+function toNewProblem(){
+  $("soloNext").blur();
+  const head = document.querySelector("#solo .sheet-head");
+  if (head.getBoundingClientRect().top < 0) head.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+}
 $("soloNext").onclick = () => {
   if (solo.mode === "daily"){ if (solo.i >= 4) return showDailyResults(); solo.i++; renderSolo(); }
   else { solo.i++; nextPractice(); renderSolo(); }
+  toNewProblem();
 };
 $("soloQuit").onclick = () => { if (soloPad) soloPad.destroy(); show("landing"); };
 tierChips($("practiceTiers"), practiceSel, sel => store.set("boxed.practiceTiers", JSON.stringify(sel)));
@@ -1288,7 +1309,7 @@ function renderStage(){
   if (playerAnswering){
     if (padKey !== cur.k){
       padKey = cur.k; if (livePad) livePad.destroy();
-      livePad = makePad($("livePad"), CBYID[cur.c].type, v => { $("lockBtn").disabled = v == null || state.phase !== "question"; });
+      livePad = makePad($("livePad"), CBYID[cur.c].type, v => { $("lockBtn").disabled = v == null || state.phase !== "question"; }, () => { if (!$("lockBtn").disabled && !$("lockBtn").hidden) lockIn(); });
       const mine = myPlayer(), prev = mine && mine.ans && mine.ans[cur.k];
       if (prev && prev.v != null){ livePad.set(prev.v); say("lockMsg", "Locked in " + fmtVal(cur.c, prev.v) + ".", "ok"); } else say("lockMsg", "");
     }
