@@ -127,6 +127,7 @@
     if (HK.Net.room) HK.Net.leave();
     M.phase = 'menu'; M.chars.length = 0; M.animals.length = 0; M.me = null; M.net = null; M.mode = 'solo'; G.paused = false;
     HK.Body.clear(scene);
+    HK.Fauna.clear(scene);
     HK.Items.clear(); HK.FX.clear(); HK.Arena.clear(); HK.Combat.arrows.length = 0;
     document.getElementById('sleep').classList.remove('on');
     UI.show('menu');

@@ -203,6 +203,7 @@
   function toLobby() {
     M.phase = 'menu'; M.chars.length = 0; M.animals.length = 0; M.me = null; M.net = null; M.mode = 'solo';
     HK.Body.clear(HK.Game.scene);
+    HK.Fauna.clear(HK.Game.scene);
     Items.clear(); HK.FX.clear(); HK.Arena.clear(); C.arrows.length = 0;
     document.getElementById('sleep').classList.remove('on');
     UI.show('lobby'); refreshLobby();
