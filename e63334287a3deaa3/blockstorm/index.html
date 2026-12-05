@@ -55,6 +55,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #logo small{display:block;font-size:9px;color:var(--ink);text-shadow:2px 2px 0 #000;margin-top:6px;letter-spacing:.2em}
 .navbtn{background:var(--panel);color:var(--ink);border:3px solid var(--line);border-radius:6px;padding:9px 14px;font-weight:700;font-size:15px;text-transform:uppercase;position:relative}
 .navbtn.on{background:var(--sun);color:#221a00;border-color:#fff}
+/* mouse hover on the menu's tab-style buttons (phones never get stuck hover colours) */
+@media (hover:hover){.navbtn:not(.on):hover,.lo-tabs button:not(.on):hover,.modes button:not(.on):hover,.filters button:not(.on):hover{border-color:var(--mute);background:var(--panel2)}
+  .slot:hover{border-color:var(--sun)}.slot.filled:hover{filter:brightness(1.15)}}
 .navbtn .badge{position:absolute;top:-9px;right:-8px;background:var(--red);color:#fff;font-size:10px;padding:2px 5px;border-radius:4px;font-family:var(--f-display)}
 .screen{flex:1;min-height:0;overflow:auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
 .panel{background:#141a3aee;border:3px solid var(--line);border-radius:8px;padding:16px;box-shadow:0 6px 0 #0006}
@@ -67,7 +70,7 @@ h3{font-family:var(--f-display);font-size:11px;margin:0 0 10px;color:var(--mute)
 .hero{align-self:center;max-width:620px}
 .hero .tag{font-family:var(--f-display);font-size:10px;line-height:1.8;color:var(--pink);letter-spacing:.2em;margin-bottom:12px}
 .hero h1{font-family:var(--f-display);font-size:clamp(28px,6vw,64px);line-height:1.05;margin:0 0 16px;color:#fff;text-shadow:4px 4px 0 #2f8bff,8px 8px 0 #0009;text-wrap:balance}
-.hero p{font-size:19px;line-height:1.4;max-width:46ch;color:#dfe5ff;margin:0 0 22px}
+.hero p{font-size:19px;line-height:1.4;max-width:46ch;color:#dfe5ff;margin:0 0 22px;text-shadow:0 2px 0 #0b1024,0 0 10px #0b1024}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap}
 .side{display:flex;flex-direction:column;gap:14px}
 .facecard{display:flex;gap:14px;align-items:center}
@@ -125,6 +128,8 @@ h3{font-family:var(--f-display);font-size:11px;margin:0 0 10px;color:var(--mute)
 #minimap{position:absolute;left:14px;top:14px;width:150px;height:150px;border:3px solid #ffffffaa;border-radius:6px;background:#0b1024aa;image-rendering:pixelated}
 #timer{position:absolute;left:50%;top:12px;transform:translateX(-50%);font-family:var(--f-display);font-size:20px;background:#0b1024cc;border:3px solid #fff;padding:8px 14px;border-radius:6px;font-variant-numeric:tabular-nums}
 #timer.low{color:var(--red);border-color:var(--red)}
+#timer.final{animation:tpulse 1s ease-out infinite}
+@keyframes tpulse{from{background:#ff335577;box-shadow:0 0 0 5px #ff335566}to{background:#0b1024cc;box-shadow:0 0 0 0 #ff335500}}
 #mykills{position:absolute;left:50%;top:60px;transform:translateX(-50%);font-family:var(--f-display);font-size:10px;color:var(--sun);white-space:nowrap}
 #board{position:absolute;right:14px;top:14px;width:220px;background:#0b1024bb;border:3px solid #ffffff88;border-radius:6px;padding:6px;font-size:14px}
 #board .r{display:grid;grid-template-columns:20px 1fr 30px;gap:6px;padding:2px 4px;border-radius:3px;font-variant-numeric:tabular-nums}
@@ -168,6 +173,9 @@ h3{font-family:var(--f-display);font-size:11px;margin:0 0 10px;color:var(--mute)
 #slots .s.empty{opacity:.35}
 #centerMsg{position:absolute;left:50%;top:28%;transform:translateX(-50%);font-family:var(--f-display);font-size:18px;color:var(--sun);text-align:center;white-space:nowrap;text-shadow:3px 3px 0 #000}
 #centerMsg .sub{display:block;font-size:11px;color:#fff;margin-top:10px}
+#centerMsg{opacity:0;transition:opacity .35s}
+#centerMsg.pop{animation:cpop .28s ease-out}
+@keyframes cpop{from{scale:1.4}}
 #vig{position:absolute;inset:0;background:radial-gradient(circle,transparent 45%,#ff1a3a 120%);opacity:0;transition:opacity .25s}
 #dmgDirs{position:absolute;left:50%;top:50%}
 #dmgDirs i{position:absolute;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:22px solid #ff3355;margin-left:-14px;margin-top:-90px;transform-origin:14px 90px;transition:opacity .9s}
@@ -3286,12 +3294,17 @@ function hurtFX(attacker) {
     requestAnimationFrame(() => { i.style.opacity = 0; }); setTimeout(() => i.remove(), 950);
   }
 }
-let _streakTO;
 function killMsg(v, streak) {
   const names = { 2: 'DOUBLE KILL', 3: 'TRIPLE KILL', 5: 'RAMPAGE', 7: 'UNSTOPPABLE', 10: 'STORM GOD' };
   const el = $('#centerMsg');
   el.innerHTML = `${names[streak] || 'ELIMINATED'}<span class="sub">${esc(v.name)} · ${streak > 1 ? streak + ' streak' : '+1 kill'}</span>`;
-  el.style.opacity = 1; clearTimeout(_streakTO); _streakTO = setTimeout(() => el.style.opacity = 0, 1700);
+  centerShow(el, 1700);
+}
+// Kill and gun-unlock messages share the middle line: one timer, so a newer message is never hidden early by an older one's.
+let _centerTO;
+function centerShow(el, ms) {
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  el.style.opacity = 1; clearTimeout(_centerTO); _centerTO = setTimeout(() => el.style.opacity = 0, ms);
 }
 function addFeed(killer, victim, def, head, wname, fell) {
   const f = $('#feed');
@@ -3333,7 +3346,7 @@ function drawMinimap() {
 }
 function updateHud(dt) {
   const s = Math.max(0, Math.ceil(G.left));
-  if (s !== G.lastSec) { G.lastSec = s; $('#timer').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); $('#timer').classList.toggle('low', s <= 30); }
+  if (s !== G.lastSec) { G.lastSec = s; $('#timer').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); $('#timer').classList.toggle('low', s <= 30); $('#timer').classList.toggle('final', s > 0 && s <= 10); }
   G.boardT -= dt; if (G.boardT <= 0) { G.boardT = 0.5; hudBoard(); }
   G.mapT -= dt; if (G.mapT <= 0) { G.mapT = 0.1; drawMinimap(); }
   updateCrosshair();
@@ -3455,6 +3468,8 @@ function bindInput() {
   });
   addEventListener('keyup', e => { G.keys[e.code] = false; if (e.code === 'Tab') $('#tabboard').style.display = 'none'; });
   addEventListener('blur', () => { G.keys = {}; G.mouse.l = G.mouse.r = false; });
+  // leaving the tab or app mid solo match (touch screens have no pointer lock to lose) opens the pause menu
+  document.addEventListener('visibilitychange', () => { if (document.hidden && G.state === 'play' && !G.paused && !netActive()) setPaused(true); });
   cv.addEventListener('mousedown', e => {
     if (G.state !== 'play') return;
     if (G.paused) return;
@@ -3571,11 +3586,10 @@ function applyTier(c, tier) {
   }
 }
 function checkTier(c) { applyTier(c, tierFor(c)); }
-let _noteTO;
 function centerNote(text, sub, color) {
   const el = $('#centerMsg');
   el.innerHTML = `<span style="color:${color || 'var(--sun)'}">${esc(text)}</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}`;
-  el.style.opacity = 1; clearTimeout(_noteTO); _noteTO = setTimeout(() => el.style.opacity = 0, 2200);
+  centerShow(el, 2200);
 }
 
 /* ================= teams + capture the flag ================= */
@@ -3931,7 +3945,12 @@ function renderSettings() {
   bind('#sDiff', 'botLevel'); bind('#sMin', 'minutes'); bind('#sBots', 'bots'); bind('#sQ', 'quality', applyQuality);
   let armed = false;
   $('#sReset').onclick = () => {
-    if (!armed) { armed = true; $('#sReset').textContent = 'Click again to reset'; $('#resetNote').textContent = 'This removes every gun except the starters.'; return; }
+    if (!armed) {
+      armed = true; $('#sReset').textContent = 'Click again to reset'; $('#resetNote').textContent = 'This removes every gun except the starters.';
+      // not pressed again within a few seconds: the button goes back to normal, so a later stray click can't wipe the guns
+      const b = $('#sReset'); setTimeout(() => { if (armed && b.isConnected) { armed = false; b.textContent = 'Reset guns and loadouts'; $('#resetNote').textContent = ''; } }, 5000);
+      return;
+    }
     profile.owned = {}; for (const id of STARTER) profile.owned[id] = { level: 1 }; profile.custom = {};
     profile.loadouts = [{ name: 'Starter', guns: { primary: 'block_ar', backup: 'pocket_pop', sniper: 'long_plank', special: null } }, { name: 'Loadout 2', guns: { primary: null, backup: null, sniper: null, special: null } }, { name: 'Loadout 3', guns: { primary: null, backup: null, sniper: null, special: null } }, { name: 'Loadout 4', guns: { primary: null, backup: null, sniper: null, special: null } }];
     profile.active = 0; saveProfile(); toast('Guns and loadouts reset'); renderSettings();
