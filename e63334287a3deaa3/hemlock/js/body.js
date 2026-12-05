@@ -2,7 +2,7 @@
  * Hemlock: what a contender looks like.
  *
  * Each contender is a skinned mesh modelled here in code (no model files): a body lofted from cross-sections (torso,
- * round shoulders, arms, fists, legs, boots), a sculpted head with eyes, lashes, brows, nose, lips and ears, one of ten
+ * round shoulders, arms, hands with jointed fingers, legs, boots), a sculpted head with eyes, lashes, brows, nose, lips and ears, one of ten
  * hair styles (some with stubble, a goatee or a beard), and layered clothes: a tunic, a leather jerkin over a shirt or
  * a sleeveless vest, with a skirt hem, belt and buckle, bracers or cloth wraps, trousers tucked into cuffed boots, and
  * sometimes a scarf, a hood, a strap across the chest, a shoulder guard or a belt pouch. Build, face, skin, hair, eyes
@@ -12,23 +12,42 @@
  * own shade, which is how cheeks get their flush and folds their shadow.
  *
  * The mesh is built standing with arms straight out (mesh axes: +x the body's LEFT, +y up, +z forward) and bound to
- * fifteen bones. rig.js already works out every joint each step; Body.pose() turns those joints into bone matrices
- * (limbs follow their joints by the smallest rotation from the bind pose, so nothing twists), and the graphics card
- * bends the skin. The hit boxes are still the joints, so the look can change without changing what a blade hits.
+ * fifteen bones, plus fifteen more in each hand for the fingers. rig.js already works out every joint each step;
+ * Body.pose() turns those joints into bone matrices (limbs follow their joints by the smallest rotation from the bind
+ * pose, so nothing twists), curls the fingers to the hand pose rig.js keeps for each hand (B.HAND), and the graphics
+ * card bends the skin. The hit boxes are still the joints, so the look can change without changing what a blade hits.
  *
  * Every contender has two meshes on one skeleton: a detailed one for close up and a light one (about a quarter of the
- * triangles, no face detail) for far away and for casting the shadow.
+ * triangles, no face detail, a mitten for each hand) for far away and for casting the shadow.
  */
 (function () {
   'use strict';
   const HK = window.HK, col = HK.col, clamp = HK.clamp, lerp = HK.lerp, smooth = HK.smooth;
   const B = HK.Body = { hiDist: 16 };
   // bones
-  const HIPS = 0, CHEST = 1, HEAD = 2, UPR = 3, FOR = 4, HAR = 5, UPL = 6, FOL = 7, HAL = 8, THR = 9, SHR = 10, FTR = 11, THL = 12, SHL = 13, FTL = 14, NB = 15;
+  const HIPS = 0, CHEST = 1, HEAD = 2, UPR = 3, FOR = 4, HAR = 5, UPL = 6, FOL = 7, HAL = 8, THR = 9, SHR = 10, FTR = 11, THL = 12, SHL = 13, FTL = 14, NB0 = 15;
+  // and past those, fifteen for each hand's fingers (the near body's; the far one has a mitten): right hand, then left
+  const NHB = 15, NB = NB0 + 2 * NHB;
   // where each bone's joint is in the bind pose
   const BIND = [[0, 0.93, 0], [0, 1.24, 0], [0, 1.635, 0],
     [-0.185, 1.44, 0], [-0.47, 1.44, 0], [-0.735, 1.44, 0], [0.185, 1.44, 0], [0.47, 1.44, 0], [0.735, 1.44, 0],
     [-0.095, 0.89, 0], [-0.095, 0.445, 0], [-0.095, 0.005, 0], [0.095, 0.89, 0], [0.095, 0.445, 0], [0.095, 0.005, 0]];
+  // The near body's hands are built open, fingers straight out along the arm, and each hand has fifteen bones of its
+  // own: the thumb's three (its root in the heel of the hand, its knuckle, its last joint), then three for each finger
+  // from the index to the little finger (knuckle, middle joint, last joint). Body.pose bends them to the pose rig.js
+  // keeps for each hand. Measured in hand units on the left hand: u along the hand from the wrist joint, v up the back
+  // of the hand, w forward (the thumb's side); the right hand is its mirror image.
+  // each finger: across the hand, how far out its knuckle is, its three bones' lengths, how thick it is
+  const FING = [[0.026, 0.058, 0.039, 0.023, 0.019, 0.0088], [0.0085, 0.06, 0.043, 0.027, 0.02, 0.0092], [-0.009, 0.056, 0.04, 0.026, 0.02, 0.0087], [-0.0255, 0.05, 0.031, 0.019, 0.018, 0.0075]];
+  // the thumb: its root, its knuckle, its last joint, its tip
+  const THUMB = [[-0.008, -0.008, 0.022], [0.026, -0.014, 0.044], [0.052, -0.017, 0.056], [0.074, -0.018, 0.063]];
+  // where a hand's fifteen joints are in the bind pose (sg: -1 the right hand, 1 the left)
+  function handJoints(L, sg) {
+    const S = L.hand, P = (u, v, w) => [sg * (0.735 + u * S), 1.44 + v * S, w * S], out = [];
+    for (let k = 0; k < 3; k++) out.push(P(THUMB[k][0], THUMB[k][1], THUMB[k][2]));
+    for (const f of FING) out.push(P(f[1], 0, f[0]), P(f[1] + f[2], 0, f[0]), P(f[1] + f[2] + f[3], 0, f[0]));
+    return out;
+  }
   // colour regions
   const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17;
 
@@ -161,6 +180,44 @@
   // (its front follows the thighs more than its back, so a crouch lifts it in front without folding the back in)
   const wHem = (x, y, z) => { const k = clamp((0.99 - y) / 0.2, 0, 1) * (z == null ? 0.6 : lerp(0.55, 0.8, smooth(-0.08, 0.1, z))), l = k * clamp(0.5 + x / 0.14, 0, 1), r = k - l; return k < 0.02 ? [[HIPS, 1]] : [[HIPS, 1 - k], [THL, l], [THR, r]]; };
 
+  // a near hand, built open (see FING and THUMB): a palm from the wrist to the knuckles, the thumb from the heel of the
+  // hand, and four fingers of three joints each; each joint's skin is handed over from one bone to the next across it
+  function buildHand(b, L, sg, HA, FO) {
+    const S = L.hand, hb = NB0 + (sg < 0 ? 0 : NHB), P = (u, v, w) => [sg * (0.735 + u * S), 1.44 + v * S, w * S], hw = [[HA, 1]];
+    const over = (t, T, H, bn) => {
+      for (let i = 0; i < T.length; i++) {
+        if (t <= T[i] - H[i]) return [[bn[i], 1]];
+        if (t < T[i] + H[i]) { const k = smooth(T[i] - H[i], T[i] + H[i], t); return [[bn[i], 1 - k], [bn[i + 1], k]]; }
+      }
+      return [[bn[T.length], 1]];
+    };
+    // the palm: [u, how far below the hand's line, half thickness, half width, shade]
+    const PALM = [[-0.012, 0.002, 0.0225, 0.04, 1], [0.014, 0.003, 0.0185, 0.044, 1], [0.04, 0.0025, 0.015, 0.0435, 0.98], [0.056, 0.002, 0.0122, 0.041, 0.95], [0.063, 0.002, 0.0098, 0.036, 0.92]];
+    const palm = [[[sg * (0.735 - 0.028 * S), 1.44, 0], [0, 0.029, 0], [0, 0, 0.035], SKIN, [[FO, 1]]]];
+    for (const p of PALM) palm.push([P(p[0], -p[1], 0), [0, p[2] * S, 0], [0, 0, p[3] * S], SKIN, hw, false, p[4]]);
+    const pr = b.tube(palm, 10, 2.8);
+    b.cap(pr[pr.length - 1], 10, SKIN, hw, P(0.02, 0, 0), 0.003 * S, 0.9);
+    // the fingers: [distance from the knuckle, thickness, how far the pad hangs below the finger's line]
+    for (let f = 0; f < 4; f++) {
+      const F = FING[f], w = F[0], ku = F[1], l1 = F[2], l2 = F[3], l3 = F[4], r = F[5], b1 = hb + 3 + f * 3, j1 = l1, j2 = l1 + l2, len = j2 + l3;
+      const T = [0, j1, j2], H = [0.006, 0.0045, 0.0035], bn = [HA, b1, b1 + 1, b1 + 2];
+      const R = [[-0.013, 1.04, 0], [-0.003, 1.06, 0], [0.004, 1.04, 0], [0.45 * l1, 0.96, 0.0004], [j1 - 0.003, 0.98, 0], [j1 + 0.003, 0.97, 0], [j1 + 0.5 * l2, 0.89, 0.0004], [j2, 0.86, 0], [j2 + 0.45 * l3, 0.85, 0.0008], [len - 0.004, 0.74, 0.0006]];
+      const secs = R.map((x, i) => [P(ku + x[0], -x[2], w), [0, r * x[1] * 0.9 * S, 0], [0, 0, r * x[1] * 1.06 * S], SKIN, over(x[0], T, H, bn), false, i < 2 ? 0.94 : 1]);
+      const fr = b.tube(secs, 7, 2.3);
+      b.cap(fr[fr.length - 1], 7, SKIN, [[b1 + 2, 1]], P(ku + len - 0.012, 0, w), r * 0.55 * S, 0.96);
+    }
+    // the thumb: [where along it (0 its root, 1 its knuckle, 2 its last joint, 3 its tip), thickness]
+    const tp = THUMB.map(p => P(p[0], p[1], p[2])), tb = [HA, hb, hb + 1, hb + 2], TS = [[0.06, 0.0158], [0.4, 0.0138], [0.78, 0.0114], [0.92, 0.0106], [1.08, 0.0102], [1.5, 0.0098], [2, 0.0095], [2.5, 0.0089], [2.86, 0.0077]];
+    const at = x => { const i = Math.min(2, Math.floor(x)), k = x - i, a = tp[i], c = tp[i + 1]; return [a[0] + (c[0] - a[0]) * k, a[1] + (c[1] - a[1]) * k, a[2] + (c[2] - a[2]) * k]; };
+    const secs = TS.map(x => {
+      const i = Math.min(2, Math.floor(x[0])), a = tp[i], c = tp[i + 1], tx = c[0] - a[0], ty = c[1] - a[1], tz = c[2] - a[2], tl = Math.hypot(tx, ty, tz) || 1;
+      // across the thumb: one axis level (square to its line), the other square to both
+      const ul = Math.hypot(tx, tz) || 1, ux = -tz / ul, uz = tx / ul, vx = ty * uz / tl, vy = (tz * ux - tx * uz) / tl, vz = -ty * ux / tl, r = x[1] * S;
+      return [at(x[0]), [ux * r, 0, uz * r], [vx * r * 0.86, vy * r * 0.86, vz * r * 0.86], SKIN, over(x[0], [0.2, 1, 2], [0.2, 0.1, 0.12], tb), false, x[0] < 0.5 ? 0.96 : 1];
+    });
+    const tr = b.tube(secs, 7, 2);
+    b.cap(tr[0], 7, SKIN, hw, at(0.4), 0, 0.92); b.cap(tr[tr.length - 1], 7, SKIN, [[hb + 2, 1]], at(2.5), 0.005 * S, 0.94);
+  }
   function buildBody(b, L, q) {
     const N = q ? 20 : 12, NL = q ? 12 : 8, g = L.girth, A = L.arm, G = L.leg;
     const top = L.outfit === 1 ? VEST : TUNIC, bare = L.outfit === 2, long = !bare && L.sleeve === 1;
@@ -250,30 +307,14 @@
       P(0.5, 0.032, 0.037, br, false, 0.5); P(0.5, 0.032, 0.037, SKIN, true, 0.85); P(0.525, 0.03, 0.036, SKIN);
       const ar = b.tube(arm, NL, 2.15);
       b.cap(ar[0], NL, cp, [[UP, 1]], [sg * 0.3, 1.44, 0]);
-      // the hand: a loose fist round whatever it holds, thumb on top
-      const hw = [[HA, 1]], S = L.hand, hx = s => sg * (0.185 + 0.55 + (s - 0.55) * S), n = q ? 10 : 6;
-      const hand = [[[hx(0.522), 1.44, 0], [0, 0.029, 0], [0, 0, 0.035], SKIN, [[FO, 1]]], [[hx(0.538), 1.4385, 0.001], [0, 0.03 * S, 0], [0, 0, 0.041 * S], SKIN, hw], [[hx(0.566), 1.437, 0.002], [0, 0.033 * S, 0], [0, 0, 0.045 * S], SKIN, hw],
-        [[hx(0.6), 1.435, 0.002], [0, 0.033 * S, 0], [0, 0, 0.044 * S], SKIN, hw, false, 0.95], [[hx(0.622), 1.432, 0.002], [0, 0.027 * S, 0], [0, 0, 0.039 * S], SKIN, hw, false, 0.86]];
-      const hr = b.tube(hand, n, 3.4);
-      b.cap(hr[hr.length - 1], n, SKIN, hw, [hx(0.57), 1.44, 0], 0.005 * S, 0.84);
-      // the thumb: from the heel of the hand along its side, curling in over the first two fingers at the front
-      if (q) {
-        const TB = [[0.534, 1.429, 0.033, 0.0165], [0.563, 1.429, 0.047, 0.0145], [0.593, 1.426, 0.05, 0.0128], [0.615, 1.421, 0.039, 0.011], [0.626, 1.419, 0.022, 0.0088]];
-        const pt = k => [hx(TB[k][0]), 1.44 + (TB[k][1] - 1.44) * S, TB[k][2] * S], secs = [];
-        for (let k = 0; k < TB.length; k++) {
-          const a = pt(Math.max(0, k - 1)), c = pt(Math.min(TB.length - 1, k + 1)), tx = c[0] - a[0], ty = c[1] - a[1], tz = c[2] - a[2], tl = Math.hypot(tx, ty, tz) || 1;
-          // across the thumb: one axis level (square to its line), the other square to both
-          const ul = Math.hypot(tx, tz) || 1, ux = -tz / ul, uz = tx / ul, vx = ty * uz / tl, vy = (tz * ux - tx * uz) / tl, vz = -ty * ux / tl, r = TB[k][3] * S;
-          secs.push([pt(k), [ux * r, 0, uz * r], [vx * r * 0.86, vy * r * 0.86, vz * r * 0.86], SKIN, hw, false, k === 0 ? 0.92 : k === TB.length - 1 ? 0.9 : 0.98]);
-        }
-        const tr = b.tube(secs, 7, 2);
-        b.cap(tr[0], 7, SKIN, hw, pt(1), 0, 0.92); b.cap(tr[tr.length - 1], 7, SKIN, hw, pt(TB.length - 2), 0.004 * S, 0.9);
-      }
-      // fingers curled round the grip: a knuckle, the middle joint across the front, the tip tucked underneath
-      if (q) for (let k = 0; k < 4; k++) {
-        const z = (0.028 - k * 0.0185) * S, r = (k === 3 ? 0.86 : k === 0 ? 0.97 : 1) * S;
-        b.blob([hx(0.608), 1.4535, z], [0.0145 * r, 0.0092 * r, 0.0099 * r], 4, 6, SKIN, hw, null, 1.0);
-        b.blob([hx(0.6225), 1.437, z], [0.0108 * r, 0.0155 * r, 0.0095 * r], 4, 6, SKIN, hw, null, 0.94);
+      // the hand: far off a loose fist, a mitten round whatever it holds; close up a palm, thumb and jointed fingers
+      if (q) buildHand(b, L, sg, HA, FO);
+      else {
+        const hw = [[HA, 1]], S = L.hand, hx = s => sg * (0.185 + 0.55 + (s - 0.55) * S), n = 6;
+        const hand = [[[hx(0.522), 1.44, 0], [0, 0.029, 0], [0, 0, 0.035], SKIN, [[FO, 1]]], [[hx(0.538), 1.4385, 0.001], [0, 0.03 * S, 0], [0, 0, 0.041 * S], SKIN, hw], [[hx(0.566), 1.437, 0.002], [0, 0.033 * S, 0], [0, 0, 0.045 * S], SKIN, hw],
+          [[hx(0.6), 1.435, 0.002], [0, 0.033 * S, 0], [0, 0, 0.044 * S], SKIN, hw, false, 0.95], [[hx(0.622), 1.432, 0.002], [0, 0.027 * S, 0], [0, 0, 0.039 * S], SKIN, hw, false, 0.86]];
+        const hr = b.tube(hand, n, 3.4);
+        b.cap(hr[hr.length - 1], n, SKIN, hw, [hx(0.57), 1.44, 0], 0.005 * S, 0.84);
       }
     }
     // ---- legs, and boots with a turned-down cuff
@@ -652,8 +693,11 @@
   const IDENT = new THREE.Matrix4();
   let shadowOnly = null;
   B.make = function (scene, look) {
-    const bones = [], inv = [];
-    for (let i = 0; i < NB; i++) { const bn = new THREE.Bone(); bn.matrixAutoUpdate = false; bones.push(bn); inv.push(new THREE.Matrix4().makeTranslation(-BIND[i][0], -BIND[i][1], -BIND[i][2])); bn.matrixWorld.makeTranslation(BIND[i][0], BIND[i][1], BIND[i][2]); }
+    const bones = [], inv = [], hj = handJoints(look, -1).concat(handJoints(look, 1));
+    for (let i = 0; i < NB; i++) {
+      const p = i < NB0 ? BIND[i] : hj[i - NB0], bn = new THREE.Bone();
+      bn.matrixAutoUpdate = false; bones.push(bn); inv.push(new THREE.Matrix4().makeTranslation(-p[0], -p[1], -p[2])); bn.matrixWorld.makeTranslation(p[0], p[1], p[2]);
+    }
     const skel = new THREE.Skeleton(bones, inv), mat = material();
     // the skin moves with the bones, not the mesh, so each mesh carries a bounding ball (kept at the chest by rig.js)
     // for the renderer to skip bodies that are off screen or outside the shadow map
@@ -665,7 +709,7 @@
       scene.add(m);
       return m;
     };
-    const body = { hi: null, lo: mk(0), bones, mat, sphere, skel, mk, scene };
+    const body = { hi: null, lo: mk(0), bones, mat, sphere, skel, mk, scene, hj };
     B.list.push(body);
     return body;
   };
@@ -717,23 +761,30 @@
   // a foot: pointing the way it was planted (fwd), tipped half-way toward the shin (a trailing foot points its toe
   // down), toes turned out a little
   const FX = V(), FZ = V();
-  // a hand on the weapon turns about the forearm so the handle runs through the fist, thumb side toward the blade
+  // a hand on the weapon turns about the forearm so the handle runs through the fist, thumb side toward the blade: the
+  // hand holding it, and the other one as far as it is on it too (or, drawing a bow, hooked on the string)
   const GD = V(), GZ = V(), GT = V(), GY = V();
   function grip(bone, el, ha, sg, c) {
     const wp = c.wp;
     if (!c.item || !wp || c.lieK > 0.5) return;
-    GT.subVectors(ha, wp.pos); GT.addScaledVector(wp.dir, -GT.dot(wp.dir));
-    if (GT.lengthSq() > 0.07 * 0.07) return;
+    const w = wp.pos.distanceToSquared(ha) < 1e-6 ? 1 : c.grip[1];
+    if (w < 0.01) return;
     GD.subVectors(ha, el).normalize();
     GZ.copy(wp.dir).addScaledVector(GD, -wp.dir.dot(GD));
-    const k = smooth(0.12, 0.35, GZ.length());
+    const k = smooth(0.12, 0.35, GZ.length()) * Math.min(1, w);
     if (k <= 0) return;
     const e = bone.matrixWorld.elements;
     GZ.normalize().lerp(GT.set(e[8], e[9], e[10]), 1 - k);
     GZ.addScaledVector(GD, -GZ.dot(GD)).normalize();
+    // and bends at the wrist, toward the little finger (or a little toward the thumb) as far as a wrist goes, so that a
+    // handle running on down the forearm still lies across the palm (rig.js's seatAt does the same)
+    const dv = clamp(Math.atan2(wp.dir.dot(GD), wp.dir.dot(GZ)), -WRIST[0], WRIST[1]) * k;
+    if (dv !== 0) { const cd = Math.cos(dv), sd = Math.sin(dv); GT.copy(GD).multiplyScalar(cd).addScaledVector(GZ, -sd); GZ.multiplyScalar(cd).addScaledVector(GD, sd); GD.copy(GT); }
     X.copy(GD).multiplyScalar(sg); GY.crossVectors(GZ, X);
     bone.matrixWorld.makeBasis(X, GY, GZ).setPosition(ha.x + o.x, ha.y + o.y, ha.z + o.z);
   }
+  // how far a wrist bends toward the thumb and toward the little finger (radians)
+  const WRIST = B.WRIST = [0.35, 0.7];
   function foot(bone, kn, ft, fwd, by, sg) {
     FX.crossVectors(by, fwd).normalize(); FZ.crossVectors(FX, by);
     d.subVectors(ft, kn).normalize(); q.setFromUnitVectors(bd, d); q2.set(0, 0, 0, 1).slerp(q, 0.65 * smooth(0.45, 1.1, Math.acos(clamp(bd.dot(d), -1, 1))));
@@ -742,6 +793,64 @@
     d2.copy(X).multiplyScalar(ca).addScaledVector(Z, -sa); Z.multiplyScalar(ca).addScaledVector(X, sa); X.copy(d2);
     set(bone, X, Y, Z, ft);
   }
+  // ---- the fingers: each hand's fifteen bones from its pose, an array of twenty angles (radians): for each finger from
+  // the index to the little finger, how far its knuckle, middle and last joints are bent and how far it is spread
+  // toward the thumb; then the thumb's root rolled in under the palm (opp) and swung in toward the fingers (add), and its
+  // knuckle and last joint bent. Rotations are worked out for the left hand; the right hand's axes are mirrored.
+  const FQ = new THREE.Quaternion(), FQ2 = new THREE.Quaternion(), FA = new THREE.Quaternion(), FP = V(), FP2 = V(), FD = V(), FH = V(), FAX = V(), FS = new THREE.Vector3(1, 1, 1);
+  // the thumb bends about this (left hand): square to its line, so it curls in across the palm
+  const TAX = new THREE.Vector3(0.51, 0.61, -0.61).normalize();
+  const turn = (q, ax, ay, az, a, sg) => q.multiply(FA.setFromAxisAngle(FAX.set(ax, ay * sg, az * sg), a));
+  function fingers(body, hb, sg, pose) {
+    const bn = body.bones, H = bn[hb].matrixWorld, hj = body.hj, base = sg < 0 ? 0 : NHB, B0 = BIND[hb];
+    FH.setFromMatrixPosition(H); FQ2.setFromRotationMatrix(H);
+    const seg = (qp, from, to) => FD.set(hj[to][0] - hj[from][0], hj[to][1] - hj[from][1], hj[to][2] - hj[from][2]).applyQuaternion(qp);
+    for (let f = 0; f < 5; f++) {
+      const j0 = base + (f === 4 ? 0 : 3 + f * 3), k = f === 4 ? 16 : f * 4;
+      // the root joint: where it is on the hand, and how it turns
+      FP.set(hj[j0][0] - B0[0], hj[j0][1] - B0[1], hj[j0][2] - B0[2]).applyQuaternion(FQ2).add(FH);
+      FQ.copy(FQ2);
+      if (f === 4) { turn(FQ, 1, 0, 0, pose[16], sg); turn(FQ, 0, 1, 0, pose[17], sg); }
+      else { turn(FQ, 0, -1, 0, pose[k + 3], sg); turn(FQ, 0, 0, -1, pose[k], sg); }
+      bn[NB0 + j0].matrixWorld.compose(FP, FQ, FS);
+      // the next two joints, each bent from the one before
+      for (let j = 1; j < 3; j++) {
+        FP.add(seg(FQ, j0 + j - 1, j0 + j));
+        if (f === 4) turn(FQ, TAX.x, TAX.y, TAX.z, pose[17 + j], sg); else turn(FQ, 0, 0, -1, pose[k + j], sg);
+        bn[NB0 + j0 + j].matrixWorld.compose(FP, FQ, FS);
+      }
+    }
+  }
+  // where a held thing lies across the hand (hand units, left hand: a little short of the knuckles and under the palm,
+  // where the grip pose's fingers close round a handle), and where a bowstring lies in the hook pose's fingers
+  B.SEAT = [0.052, -0.029]; B.HOOKAT = [0.08, -0.022];
+  // that place on a contender's hand as posed (sg: -1 the right hand, 1 the left), from the hand's joint
+  B.handAt = function (body, sg, at, S, out) {
+    const e = body.bones[sg < 0 ? HAR : HAL].matrixWorld.elements, u = sg * at[0] * S, v = at[1] * S;
+    return out.set(e[0] * u + e[4] * v, e[1] * u + e[5] * v, e[2] * u + e[6] * v);
+  };
+  // hand poses (see fingers above); rig.js picks one for each hand and eases toward it
+  const fing = (a, b, c, d, th) => [...a, ...b, ...c, ...d, ...th];
+  B.HAND = {
+    // open, fingers apart: reaching, falling, letting go
+    open: fing([0.1, 0.12, 0.08, 0.15], [0.1, 0.12, 0.08, 0.04], [0.12, 0.14, 0.08, -0.07], [0.14, 0.16, 0.1, -0.19], [0.05, -0.1, 0.05, 0.05]),
+    // at rest: a little curled, more toward the little finger
+    relax: fing([0.25, 0.35, 0.2, 0.05], [0.32, 0.45, 0.25, 0], [0.4, 0.52, 0.28, -0.04], [0.48, 0.6, 0.3, -0.09], [0.4, 0.2, 0.2, 0.2]),
+    // a fist to punch with, the thumb across the front of the first two fingers
+    fist: fing([1.4, 1.7, 0.85, -0.03], [1.45, 1.75, 0.9, 0], [1.5, 1.75, 0.9, 0.03], [1.55, 1.75, 0.95, 0.07], [1.0, 0.75, 0.55, 0.35]),
+    // round a handle lying across the palm at SEAT
+    grip: fing([0.9, 1.35, 0.6, -0.04], [0.95, 1.55, 0.5, 0], [0.8, 1.45, 0.65, 0.03], [0.65, 0.95, 0.7, 0.06], [0.95, 0.55, 0.45, 0.35]),
+    // something small held in the fingers
+    hold: fing([0.7, 0.95, 0.55, 0], [0.72, 0.98, 0.55, 0], [0.76, 1.0, 0.58, 0], [0.82, 1.02, 0.6, -0.02], [0.8, 0.4, 0.35, 0.3]),
+    // three fingers hooked round a bowstring
+    hook: fing([0.35, 1.25, 0.75, 0.02], [0.35, 1.25, 0.75, 0], [0.4, 1.25, 0.75, -0.02], [0.9, 1.4, 0.8, -0.04], [0.6, 0.5, 0.5, 0.4]),
+    // round a tree trunk while climbing
+    claw: fing([0.65, 0.85, 0.45, 0.08], [0.65, 0.85, 0.45, 0.02], [0.68, 0.88, 0.45, -0.04], [0.72, 0.9, 0.48, -0.1], [0.7, 0, 0.2, 0.15]),
+    // flat, fingers together: swimming
+    flat: fing([0.05, 0.05, 0.03, -0.02], [0.05, 0.05, 0.03, 0], [0.06, 0.06, 0.04, 0.02], [0.08, 0.08, 0.05, 0.04], [0.3, 0.35, 0.1, 0.1]),
+    // slack: asleep or dead
+    limp: fing([0.18, 0.3, 0.18, 0.04], [0.24, 0.38, 0.2, 0], [0.3, 0.44, 0.22, -0.03], [0.38, 0.5, 0.25, -0.07], [0.3, 0.1, 0.15, 0.15])
+  };
   // c: the character (its joints J and frames fr come from Rig.solve); off: how far to shift the whole body (for
   // drawing in between simulation steps)
   B.pose = function (body, c, off) {
@@ -756,6 +865,7 @@
     chain(bn[UPR], bn[FOR], bn[HAR], J.shR, J.elR, J.haR, L1, f.cu, f.cf, f.cr);
     chain(bn[UPL], bn[FOL], bn[HAL], J.shL, J.elL, J.haL, L1, f.cu, f.cf, L1);
     grip(bn[HAR], J.elR, J.haR, -1, c); grip(bn[HAL], J.elL, J.haL, 1, c);
+    if (body.hi && body.hi.visible) { fingers(body, HAR, -1, c.handR || B.HAND.relax); fingers(body, HAL, 1, c.handL || B.HAND.relax); }
     bd.copy(f.Ub).negate();
     chain(bn[THR], bn[SHR], null, J.hjR, J.knR, J.ftR, L0, f.Ub, f.pF, bd);
     foot(bn[FTR], J.knR, J.ftR, f.fR, f.Ub, -1);
