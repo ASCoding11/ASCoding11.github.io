@@ -376,7 +376,7 @@ body.touch #banner span{font-size:14px}
           <svg viewBox="0 0 74 64" aria-hidden="true"><path d="M6 24l16-8 16 8v18l-16 8-16-8z" fill="#c9965c" stroke="#171a2e" stroke-width="3" stroke-linejoin="round"/><path d="M6 24l16 8 16-8M22 32v18" fill="none" stroke="#171a2e" stroke-width="3" stroke-linejoin="round"/><path d="M36 26l16-8 16 8v18l-16 8-16-8z" fill="#14b89a" stroke="#171a2e" stroke-width="3" stroke-linejoin="round"/><path d="M36 26l16 8 16-8M52 34v18" fill="none" stroke="#171a2e" stroke-width="3" stroke-linejoin="round"/><circle cx="45" cy="36" r="2.4" fill="#171a2e"/><circle cx="57" cy="36" r="2.4" fill="#171a2e"/><circle cx="52" cy="13" r="10" fill="none" stroke="#ff7a1a" stroke-width="3.5"/><path d="M52 0v7M52 19v7M39 13h7M58 13h7" stroke="#ff7a1a" stroke-width="3" stroke-linecap="round"/></svg>
           <h1 data-noi18n><span class="o">Odd</span> One <span class="t">Out</span></h1>
         </div>
-        <p class="tag">Props vs Hunters. Props turn into anything in the room (a box, a chair, a potted plant) and blend in. Hunters get a rifle and four minutes to find them.</p>
+        <p class="tag">Props vs Hunters. Props turn into anything in the room (a box, a chair, a potted plant) and blend in. Hunters get a rifle and a few minutes to find them.</p>
         <div class="label" style="margin-top:4px">Play with friends</div>
         <button id="quick" class="btn big orange" type="button">Quick match</button>
         <div class="roomrow">
@@ -402,7 +402,7 @@ body.touch #banner span{font-size:14px}
         <details open>
           <summary>How to play</summary>
           <ol class="how">
-            <li><b>Props</b> get 30 seconds to hide while the hunters wait in a locked room. Aim at any object and click to <b>become</b> it, then park yourself where it looks at home.</li>
+            <li><b>Props</b> get a short head start to hide while the hunters wait in a locked room. Aim at any object and click to <b>become</b> it, then park yourself where it looks at home.</li>
             <li><b>Lock rotation</b> to keep facing the way the real ones do while you look around. Keep still: moving gives you away.</li>
             <li><b>Size matters:</b> a small object is harder to spot, but it moves slower and has less health. A big one is quicker and tougher.</li>
             <li>Every few seconds every prop lets out a <b>ping</b>, so the hunters can hear roughly where you are. Pings come faster in the last minute.</li>
@@ -529,6 +529,8 @@ const hexToRgb=h=>{const n=parseInt(String(h).replace('#',''),16)||0;return[n>>1
 const rgbToHex=(r,g,b)=>'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1);
 function shade(hex,k){const c=hexToRgb(hex);return rgbToHex(...c.map(v=>clamp(Math.round(k>=0?v+(255-v)*k:v*(1+k)),0,255)))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+// your own name in a list: "Sam (you)", or just "You" when you haven't picked a name (not "You (you)")
+function youName(n){return n==='You'||n===LT('You')?LT('You'):LT('{n} (you)',{n})}
 
 // =====================================================================
 //  Sound: small synthesized effects (Web Audio). Sounds from somewhere in
@@ -2928,7 +2930,7 @@ function renderBoard(){
   for(const u of ids){const r=roleOf(u,rs),tr=document.createElement('tr');if(u===myId())tr.className='me';
     const col=u===myId()?myColor:(ents.get(u)||{}).color||'#ccc';
     const st=r==='out'||r==='dead'?'<span class="bad">Out</span>':r==='spec'?'Next round':r==='free'?'In lobby':'<span class="ok">'+(r==='prop'?(teamOf(G.role)==='p'||G.role==='spec'&&false?'Hiding':'Hiding'):'Hunting')+'</span>';
-    tr.innerHTML='<td><span class="nm" data-noi18n><span class="dot" style="background:'+col+'"></span>'+(u===myId()?LT('{n} (you)',{n:esc(nameOf(u))}):esc(nameOf(u)))+'</span></td><td class="'+(teamOf(r)==='h'?'rh':'rp')+'">'+(teamOf(r)==='h'?'Hunter':r==='spec'?'–':'Prop')+'</td><td>'+st+'</td><td>'+(+(rs.k||{})[u]||0)+'</td><td>'+(+(rs.sc||{})[u]||0)+'</td>';tb.appendChild(tr)}
+    tr.innerHTML='<td><span class="nm" data-noi18n><span class="dot" style="background:'+col+'"></span>'+(u===myId()?youName(esc(nameOf(u))):esc(nameOf(u)))+'</span></td><td class="'+(teamOf(r)==='h'?'rh':'rp')+'">'+(teamOf(r)==='h'?'Hunter':r==='spec'?'–':'Prop')+'</td><td>'+st+'</td><td>'+(+(rs.k||{})[u]||0)+'</td><td>'+(+(rs.sc||{})[u]||0)+'</td>';tb.appendChild(tr)}
 }
 // ---------- lobby panel ----------
 function segSet(box,v){for(const b2 of box.children)b2.setAttribute('aria-pressed',String(String(b2.dataset.v)===String(v)))}
@@ -2940,7 +2942,7 @@ function renderLobby(){
   const ul=$('plist');ul.textContent='';
   const ids=[Net.uid,...[...Net.others.keys()].filter(k=>Net.live(k))];
   for(const id of ids){const li=document.createElement('li'),dot=document.createElement('span'),nm=document.createElement('span'),t=document.createElement('span');
-    const e=ents.get(id);dot.className='dot';dot.style.background=id===Net.uid?myColor:(e?e.color:'#ccc');nm.className='nm';nm.setAttribute('data-noi18n','');nm.textContent=id===Net.uid?LT('{n} (you)',{n:myName||LT('You')}):nameOf(id);t.className='t';
+    const e=ents.get(id);dot.className='dot';dot.style.background=id===Net.uid?myColor:(e?e.color:'#ccc');nm.className='nm';nm.setAttribute('data-noi18n','');nm.textContent=id===Net.uid?youName(myName||'You'):nameOf(id);t.className='t';
     t.textContent=[id===G.hostUid?'host':'',(rs.sc&&rs.sc[id])?rs.sc[id]+' pts':''].filter(Boolean).join(' · ');li.append(dot,nm,t);
     if(rs.lr){const r=document.createElement('span'),on=isReady(id,rs);r.className='rd'+(on?' on':'');r.textContent=on?'✓':'';r.title=LT(on?'Ready':'Not ready');r.setAttribute('role','img');r.setAttribute('aria-label',r.title);li.append(r)}
     ul.appendChild(li)}
@@ -2965,15 +2967,16 @@ function showResults(rs){
   if(over){tb.innerHTML='<tr><th>#</th><th>Player</th><th></th><th>Total</th><th></th></tr>';
     const all=[...new Set(ids.concat(Object.keys(rs.sc||{})))].sort((a,b)=>((rs.sc[b]||0)-(rs.sc[a]||0)));
     all.forEach((u,i)=>{const tr=document.createElement('tr');if(u===mine)tr.className='me';const e=ents.get(u),col=u===mine?myColor:e?e.color:'#ccc';
-      tr.innerHTML='<td>'+(i+1)+'</td><td><span class="nm" data-noi18n><span class="dot" style="background:'+col+'"></span>'+(u===mine?LT('{n} (you)',{n:esc(nameOf(u))}):esc(nameOf(u)))+'</span></td><td></td><td>'+(+rs.sc[u]||0)+'</td><td></td>';tb.appendChild(tr)})}
+      tr.innerHTML='<td>'+(i+1)+'</td><td><span class="nm" data-noi18n><span class="dot" style="background:'+col+'"></span>'+(u===mine?youName(esc(nameOf(u))):esc(nameOf(u)))+'</span></td><td></td><td>'+(+rs.sc[u]||0)+'</td><td></td>';tb.appendChild(tr)})}
   else{tb.innerHTML='<tr><th>Player</th><th>Team</th><th>Result</th><th>Round</th><th>Total</th></tr>';
     ids.sort((a,b)=>((res.pts[b]||0)-(res.pts[a]||0)));
     for(const u of ids){const tr=document.createElement('tr');if(u===mine)tr.className='me';const e=ents.get(u),col=u===mine?myColor:e?e.color:'#ccc',nm=(res.names&&res.names[u])||nameOf(u),isH=rs.hu.indexOf(u)>=0,el=rs.el&&rs.el[u];
       let result;if(isH){const n=+(rs.k||{})[u]||0;result=(n?'Found '+n:'Found none')+(el?' · <span class="bad">out of health</span>':'')}
       else if(el)result='<span class="bad" data-noi18n>'+LT('Found by {n} at {t}',{n:esc(nameOf(el[0])),t:fmtT(el[1])})+'</span>';else{const ft=ptOf((res.forms||{})[u]);result='<span class="ok">Survived as '+esc(ft?LT(ft.name).toLowerCase():LT('a prop'))+'</span>'}
-      tr.innerHTML='<td><span class="nm" data-noi18n><span class="dot" style="background:'+col+'"></span>'+(u===mine?LT('{n} (you)',{n:esc(nm)}):esc(nm))+'</span></td><td class="'+(isH?'rh':'rp')+'">'+(isH?'Hunter':'Prop')+'</td><td>'+result+'</td><td>+'+(+(res.pts||{})[u]||0)+'</td><td>'+(+(rs.sc||{})[u]||0)+'</td>';tb.appendChild(tr)}}
+      tr.innerHTML='<td><span class="nm" data-noi18n><span class="dot" style="background:'+col+'"></span>'+(u===mine?youName(esc(nm)):esc(nm))+'</span></td><td class="'+(isH?'rh':'rp')+'">'+(isH?'Hunter':'Prop')+'</td><td>'+result+'</td><td>+'+(+(res.pts||{})[u]||0)+'</td><td>'+(+(rs.sc||{})[u]||0)+'</td>';tb.appendChild(tr)}}
   $('again').hidden=G.mode==='online';$('toMenu').textContent=G.mode==='online'?'Leave room':'Menu';
-  hudCache.endMsg=null;$('endMsg').textContent='';$('end').hidden=false;
+  hudCache.endMsg=null;$('endMsg').textContent='';$('end').hidden=false;clearTimeout(bannerT);$('banner').style.opacity='0';
+  if(!touchUI&&!$('again').hidden)try{$('again').focus({preventScroll:true})}catch(e){}  // Enter or Space plays again
   const myTeam=rs.hu.indexOf(mine)>=0?'hunters':rs.pr.indexOf(mine)>=0?'props':'';
   if(!over&&myTeam&&myTeam===res.win&&window.BackRoomStats)BackRoomStats.add('wins',1);
   // ranked rating (../elo.js): online rounds only; opp is everyone on the other side
@@ -3286,6 +3289,9 @@ tButton('tReady',practiceReady);
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});
 if(touchUI)setTouchUI(true);
 addEventListener('pagehide',()=>{if(Net.refs)Net.leave()});
+// practice runs on the page's own clock, which keeps ticking in a background tab while the bots stand still: switching
+// away pauses it (computers already pause when the mouse is released; this covers phones)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='practice')showPause()});
 // A tab in the background gets no animation frames, so the main loop stops. Keep this player in the room with a slow
 // timer instead (browsers still run it about once a second) and, if it's the host, keep the round moving and the hits
 // counted; otherwise after LIVE_MS everyone else would count it as gone and the round would stall until a new host took over.
