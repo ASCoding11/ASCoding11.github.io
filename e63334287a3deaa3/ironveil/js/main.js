@@ -102,6 +102,7 @@
     $('s-vol').addEventListener('input', (e) => { S.vol = +e.target.value; if (MO.audio.ready) MO.audio.setVolume(S.vol); });
     $('s-mus').value = typeof S.music === 'number' ? S.music : 0.8; $('s-mus').addEventListener('input', (e) => { S.music = +e.target.value; });
     $('s-inv').addEventListener('change', (e) => { S.invertY = e.target.checked; });
+    $('s-bright').value = typeof S.bright === 'number' ? S.bright : 1; $('s-bright').addEventListener('input', (e) => { S.bright = +e.target.value; });      // render.js reads it every frame
     $('s-keys').value = S.keys; $('s-auto').checked = S.autoReload !== false; keyLists();
     $('s-diff').value = S.diff || 'regular'; $('s-diff').addEventListener('change', (e) => { S.diff = e.target.value; MO.applyDiff(); MO.store(); });
     $('s-shake').value = S.shake || 'full'; $('s-shake').addEventListener('change', (e) => { S.shake = e.target.value; MO.applyFeel(); MO.store(); });
