@@ -46,13 +46,30 @@
     const L = MO.level, P = MO.player, A = MO.audio; st.blown = true; MO.hud.clock('');
     const ids = all ? TANKS.map((_, i) => i) : SET.filter((_, i) => L.targets[i].planted);
     ids.forEach((i, k) => shells.push({ x: tankX(i), z: FT, t: 0.05 + k * 0.22, boom: true }));
-    scorch(true, ids); A.play('explosion_far', { vol: 1, delay: 0.3 });
+    scorch(true, ids); A.play('explosion_far', { vol: 1, delay: 0.3 }); MO.fx.shake = Math.max(MO.fx.shake, 0.5);      // you feel it wherever you are
     MO.enemies.shout(P.pos.x, P.pos.z, 400, P.pos.x, P.pos.z);
   }
+  /* the burnt-out train: each wagon that went up burns on top and in the fuel that ran out beside it, with its own
+     firelight (on: false puts it all back, for a checkpoint from before the blast) */
   function scorch(on, ids) {
     const L = MO.level; for (const f of L.fuelFires) { const i = PR.fires.indexOf(f); if (i >= 0) PR.fires.splice(i, 1); } L.fuelFires.length = 0;
-    if (!on) { PR.undarken(L.fuel); return; }
-    PR.darken(L.fuel, 0.18); for (const i of ids || TANKS.map((_, j) => j)) { const f = { x: tankX(i), y: 2.2, z: FT, s: 2.0 }; PR.fires.push(f); L.fuelFires.push(f); }
+    for (const q of L.fuelLights) { q.off = true; const i = PR.lights.indexOf(q); if (i >= 0) PR.lights.splice(i, 1); } L.fuelLights.length = 0;
+    L.fuel.traverse((o) => { if (o.isMesh && (o.userData.m0 || o.material.isMeshStandardMaterial)) { if (!o.userData.m0) o.userData.m0 = o.material; o.material = on ? MO.mat('charred') : o.userData.m0; } });      // burnt paint is dull
+    if (!on) { PR.undarken(L.fuel); L.relight(); return; }
+    PR.darken(L.fuel, 0.45);
+    for (const i of ids) { const x = tankX(i);
+      for (const f of [{ x: x, y: 3.2, z: FT, s: 2.4 }, { x: x + (i % 2 ? 1.8 : -1.8), y: 0.15, z: FT + 1.7, s: 1.1 }]) { PR.fires.push(f); L.fuelFires.push(f); }
+      const q = { x: x, y: 2.2, z: FT + 3.2, c: [1, 0.45, 0.12], i: 3.5, d: 22, flicker: true }; PR.lights.push(q); L.fuelLights.push(q); }      // (low in the lane: it lights the ground and the wagons more than the tank tops)
+    L.relight();
+  }
+  /* one tank wagon going up: the blast, then a fireball that climbs and rolls, and burning fuel thrown out */
+  function fireball(x, z) {
+    const F = MO.fx, r = (v) => (Math.random() - 0.5) * 2 * v;
+    F.explosion(x, 2.2, z, 2.4); F.explosion(x + r(2.5), 3.4, z + r(0.6), 1.4);
+    for (let i = 0; i < 26; i++) F.add.add({ x: x + r(2.2), y: 2.8 + Math.random() * 1.5, z: z + r(1.2), vx: r(2.5), vy: 5 + Math.random() * 7, vz: r(2.5), life: 1.1 + Math.random() * 1.1,
+      size: 2.2 + Math.random() * 2.4, grow: 1.6, r: 6, g: 2.3, b: 0.55, a: 1, drag: 1.4, fade: 1 });
+    for (let i = 0; i < 14; i++) F.smoke.add({ x: x + r(2), y: 5 + Math.random() * 3, z: z + r(1), vx: 0.6 + r(1), vy: 3 + Math.random() * 3, vz: r(1), life: 8 + Math.random() * 5,
+      size: 2.6 + Math.random() * 1.6, grow: 1.1, r: 0.035, g: 0.032, b: 0.03, a: 0.75, drag: 0.35, spin: r(0.3), fade: 1 });
   }
   function setFloods(on) { const L = MO.level; for (const q of L.floods) q.off = !on; L.floodGlow.visible = on; L.relight(); }
 
@@ -97,7 +114,7 @@
       PR.signalBox(b, -46, 20.6, Math.PI, { lit: true });
       PR.lamp(b, -38.5, 21.8, Math.PI, 5.0); PR.crates(b, -20, 21.5, 0.1, 4); PR.sleeperStack(b, 2, 21, 0.2, 5); PR.barrel(b, 14, 22.5); PR.barrel(b, 14.6, 22.0, 'paint_red'); PR.jerry(b, 15.2, 22.8, 0.6);
       PR.brazier(b, -12, 7);
-      PR.lamp(b, 4, 7.2, 0, 5.2); PR.lamp(b, 40, 1.2, 0, 5.2); PR.lamp(b, -36, -10.8, Math.PI, 5.2); PR.lamp(b, 22, -17.2, 0, 5.2); PR.lamp(b, 50, -11, Math.PI, 5.2);
+      PR.lamp(b, 4, 7.2, 0, 5.2); PR.lamp(b, 40, 1.2, 0, 5.2); PR.lamp(b, -36, -10.8, Math.PI, 5.2); PR.lamp(b, 22, -17.2, 0, 5.2); PR.lamp(b, 50.5, -11.5, Math.PI, 5.2);
       // --- the north side: water tower, engine shed, coal, the foreman's hut, a parked truck
       PR.waterTower(b, -18, -43.5, Math.PI);
       PR.shed(b, SHED[0], SHED[1], SHED[2], SHED[3], 6.6, [['e', -39, 4.6, 5.2], ['n', -44, 2, 2.4], ['s', -48, 2, 2.4]], [[-30, -39], [-41, -39], [-52, -39]]);
@@ -106,11 +123,11 @@
       PR.loco(b, -42, -39, {});      // a cold engine in for repairs: the shed's two aisles run either side of it
       PR.coalHeap(b, 2, -40, 2.6); PR.coalHeap(b, 9, -41, 2.2); PR.coalHeap(b, 15.5, -40.5, 2.4);
       PR.hut(b, 30, -41, 0, 7, 4.5, [0]); PR.truck(b, 38, -46.5, Math.PI / 2 + 0.1); PR.sleeperStack(b, 22, -33, 0.3, 6); PR.crates(b, 44, -36, 0.4, 5);
-      PR.lamp(b, -21, -33.2, 0, 4.0); PR.lamp(b, 8, -35, Math.PI, 5.2);
+      PR.lamp(b, -21, -33.2, 0, 4.0); PR.lamp(b, 8.5, -35.5, Math.PI, 5.2);
       // --- floodlights round the yard: dark until the alarm
       L.floods = [PR.flood(b, -20, 21.2, Math.PI, 6.5), PR.flood(b, 40, 21.2, Math.PI + 0.3, 6.5), PR.flood(b, -38, -29.2, 0.2, 6.5), PR.flood(b, 24, -29.2, -0.2, 6.5)];
       // --- the way out: the truck behind the engine shed, and the driver's blue lamp
-      PR.truck(b, TRUCK.x, TRUCK.z, -Math.PI / 2, 'paint_olive');
+      PR.truck(b, TRUCK.x, TRUCK.z, -Math.PI / 2, 'paint_olive', { open: true });
       b.box('stone', 0.6, 0.5, 0.6, TRUCK.x + 4.4, 0.25, TRUCK.z + 1.6, { ch: 0.06 }); b.sph('glow_blue', 0.05, TRUCK.x + 4.4, 0.6, TRUCK.z + 1.6, { seg: 6, seg2: 4 });
       PR.lights.push({ x: TRUCK.x + 4.4, y: 0.9, z: TRUCK.z + 1.4, c: [0.25, 0.5, 1], i: 2.0, d: 9 });
       // --- the town south of the road: a row of houses with an alley and the gate street, gardens behind with low walls
@@ -147,7 +164,7 @@
     after: (L, S) => {
       // the fuel train's tank wagons, drawn apart from the map so the blast can scorch them
       const fb = new MO.Builder(); TANKS.forEach((x, i) => PR.tanker(fb, x, FT, { noCol: true, hut: i === 0, mat: i % 3 === 2 ? 'tank_grey' : 'loco_black' }));
-      L.fuel = new THREE.Group(); fb.build(L.fuel, { dynamic: false }); S.add(L.fuel); L.fuelFires = [];
+      L.fuel = new THREE.Group(); fb.build(L.fuel, { dynamic: false }); S.add(L.fuel); L.fuelFires = []; L.fuelLights = [];
       L.mg = [MG1, MG2].map((n) => { const g = PR.mgGun(); g.position.set(n.x + Math.sin(n.face) * 0.85, 0.77, n.z + Math.cos(n.face) * 0.85); g.rotation.y = n.face; S.add(g); return { g: g, s: null, x: n.x, z: n.z }; });
       const g = new MO.Builder(); for (const q of L.floods) g.sph('glow_warm', 0.13, q.gx, q.gy, q.gz, { seg: 8, seg2: 6 });
       L.floodGlow = new THREE.Group(); g.build(L.floodGlow, { ao: false, cast: false }); S.add(L.floodGlow);
@@ -160,7 +177,7 @@
       const L = MO.level, P = MO.player; shells.length = 0; if (godByMe) { P.god = false; godByMe = false; }
       for (const n of L.mg) n.s = MO.enemies.list.find((s) => s.mg && Math.hypot(s.x - n.x, s.z - n.z) < 1.5) || null;
       ['Hale', 'Marsh'].forEach((n, i) => MO.squad.add(n, P.pos.x + 1.6 + i * 1.4, P.pos.z + 1.6));
-      scorch(false); st.blown = false; st.go = 0;
+      scorch(false); st.blown = false; st.go = 0; st.failT = 0;
       if (st.clockOn) st.clock = Math.max(st.clock || 0, 90);      // back from a checkpoint with the fuse burning: a fair minimum
       setFloods(!!st.alarm); MO.hud.clock('');
     },
@@ -188,12 +205,12 @@
       if (st.failT > 0) { st.failT -= dt; if (st.failT <= 0) M.fail('The fuse burned down before all three charges were set.'); }
       // --- the truck: once all three are set, reach it and it goes; the train goes up behind you
       if (M.exitOpen() && P.alive && !st.go && Math.hypot(L.exit.x - P.pos.x, L.exit.z - P.pos.z) < 2.8) {
-        st.go = st.blown ? 1.0 : 4.2; if (!P.god) { P.god = true; godByMe = true; } MO.hud.clock(''); M.say(DRV, 'In! Get in, go!', 2.5);
+        st.go = st.blown ? 1.5 : 6.0; if (!P.god) { P.god = true; godByMe = true; } MO.hud.clock(''); M.say(DRV, 'In! Get in, go!', 2.5);
         if (!st.blown) st.clock = Math.min(st.clock, 1.3); }
-      if (st.go > 0) { st.go -= dt; if (st.go <= 0) M.complete(); }
+      if (st.go > 0) { st.go -= dt; if (st.go <= 0) { if (godByMe) { P.god = false; godByMe = false; } M.complete(); } }
       // --- the blast's bombs, one after another along the train
       for (let i = shells.length - 1; i >= 0; i--) { const q = shells[i]; q.t -= dt; if (q.t > 0) continue; shells.splice(i, 1);
-        MO.fx.explosion(q.x, 1.8, q.z, 2.0); MO.fx.explosion(q.x + 2.5, 2.6, q.z, 1.2); A.play('explosion', { x: q.x, y: 2, z: q.z, vol: 1 });
+        fireball(q.x, q.z); A.play('explosion', { x: q.x, y: 2, z: q.z, vol: 1 });
         const d = Math.hypot(q.x - P.pos.x, q.z - P.pos.z); if (d < 15) P.damage(230 * (1 - d / 15), q.x, q.z);
         for (const s of EN.list) { const ds = Math.hypot(s.x - q.x, s.z - q.z); if (s.alive && ds < 11) s.hit(300, false, s.x - q.x, s.z - q.z, false, { x: q.x, y: 1, z: q.z, f: 6 + 5 * (1 - ds / 11), kind: 'blast' }); } }
     },
@@ -206,7 +223,7 @@
         if (Math.random() < 0.3) { const c = s.cyl[Math.random() < 0.5 ? 0 : 1];
           MO.fx.smoke.add({ x: c.x, y: c.y, z: c.z, vx: (Math.random() - 0.5) * 0.6, vy: 0.4 + Math.random() * 0.4, vz: (c.z - FT) * 0.8, life: 2 + Math.random() * 1.5, size: 0.35, grow: 0.8, r: 0.16, g: 0.17, b: 0.18, a: 0.32, drag: 0.8, spin: (Math.random() - 0.5) * 0.6, fade: 1 }); } }
       if (st.hissT <= 0) { st.hissT = 5 + Math.random() * 5; if (!st.blown) MO.audio.play('fuse', { x: s.cyl[0].x, y: 1, z: s.cyl[0].z, vol: 0.45, pitch: 0.55 }); }
-      const g = L.mg[0].s; if (g && g.alive && g.mg && !st.mgSaid && g.state === 'combat') { st.mgSaid = true; M.say(WHO, 'Machine gun at the engine end, right down that lane! Use the stacks and the gaps.', 4.5); }
+      const g = L.mg[0].s; if (g && g.alive && g.mg && !st.mgSaid && g.state === 'combat') { st.mgSaid = true; M.say(WHO, 'Machine gun at the engine end, right down that lane! Use the sleeper piles and the gaps.', 4.5); }
     },
     cpLine: 'You go back in from your last charge.', startLine: 'You go back in from the gardens.',
     doneLine: 'The fuel train burned until morning. Whatever tanks were waiting for it are going nowhere.'

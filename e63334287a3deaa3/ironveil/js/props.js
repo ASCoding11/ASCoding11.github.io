@@ -467,7 +467,7 @@
     b.col(0, 0.8, 0, 2.0, 1.6, 3.2, 'wood'); b.at();
   };
   /* a three-ton army truck, nose toward local +Z */
-  PR.truck = (b, x, z, ry, mat) => {
+  PR.truck = (b, x, z, ry, mat, o) => {      // o.open: the canvas rolled up at the back, dark inside (a truck you climb into)
     mat = mat || 'paint_field'; b.at(x, 0, z, ry);
     for (const s of [-1, 1]) { b.box('steel_dark', 0.1, 0.16, 5.6, s * 0.42, 0.72, -0.2, { ch: 0.02 }); wheel(b, xf(s * 0.92, 0.46, 2.0), 0.46, 0.24); wheel(b, xf(s * 0.82, 0.46, -1.9), 0.46, 0.22); wheel(b, xf(s * 1.07, 0.46, -1.9), 0.46, 0.22);
       b.add(MO.extrude([[-0.62, 0], [-0.5, 0.36], [-0.2, 0.52], [0.25, 0.52], [0.55, 0.34], [0.66, 0], [0.56, 0], [0.45, 0.26], [0.2, 0.42], [-0.18, 0.42], [-0.42, 0.28], [-0.52, 0]], 0.34), mat, xf(s * 0.93, 0.62, 2.0, 0, PI / 2 * -1, 0));
@@ -481,6 +481,7 @@
     b.box('planks', 2.2, 0.1, 3.6, 0, 1.2, -2.0, { ch: 0.015, col: 0.75 }); b.box('planks', 2.2, 0.55, 0.07, 0, 1.5, -3.78, { ch: 0.012, col: 0.8 }); b.box('planks', 2.2, 0.55, 0.07, 0, 1.5, -0.22, { ch: 0.012, col: 0.8 });
     const arch = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * PI; arch.push([Math.cos(a) * 1.12, Math.sin(a) * 0.85 + 0.5]); } arch.push([-1.12, 0], [1.12, 0]);
     b.add(MO.extrude(arch.slice(0, 11).concat([[-1.12, 0], [1.12, 0]]), 3.5), 'canvas', xf(0, 1.75, -2.0), 0.9);
+    if (o && o.open) b.add(MO.extrude(arch.slice(0, 11).map((p) => [p[0] * 0.9, (p[1] - 0.5) * 0.9 + 0.5]).concat([[-1.0, 0.06], [1.0, 0.06]]), 0.02), 'void', xf(0, 1.75, -3.77));
     b.col(0, 1.3, 1.6, 2.1, 2.6, 3.2, 'metal'); b.col(0, 1.55, -2.0, 2.3, 3.1, 3.7, 'wood');
     b.at();
   };
@@ -881,7 +882,7 @@
       b.cyl('steel_dark', 0.065, 0.065, 1.66, ax, AY, 0, { rx: PI / 2, seg: 6 });
       for (const s of [-1, 1]) {
         b.cyl('steel_dark', WR, WR, 0.13, ax, AY, s * 0.75, { rx: PI / 2, seg: sg, col: 1.2 });
-        b.cyl('steel', WR + 0.03, WR + 0.03, 0.03, ax, AY, s * 0.67, { rx: PI / 2, seg: sg, col: 0.6 });      // the flange, inside
+        if (!LOW) b.cyl('steel', WR + 0.03, WR + 0.03, 0.03, ax, AY, s * 0.67, { rx: PI / 2, seg: sg, col: 0.6 });      // the flange, inside (hidden behind the wheel on Low)
         b.box('steel_dark', 0.34, 0.36, 0.2, ax, AY + 0.05, s * 0.97, { ch: 0.03, col: 1.3 });                 // axle box
         b.box('steel_dark', 1.6, 0.1, 0.11, ax, AY + 0.33, s * 0.97, { ch: 0.02, col: 1.1 });                  // leaf spring
         for (const k of [-1, 1]) b.box('steel_dark', 0.06, 0.3, 0.06, ax + k * 0.78, AY + 0.24, s * 0.97, { ch: 0 }); } }
@@ -902,7 +903,7 @@
     b.box('planks_dark', L, 0.09, W + 0.04, 0, y0 - 0.03, 0, { ch: 0.01, col: 0.6 });
     b.box(mat, L - 0.12, H, W, 0, y0 + H / 2, 0, { ch: 0.025, col: c });
     for (let i = 0; i <= 6; i++) { const px = -L / 2 + 0.12 + i * (L - 0.24) / 6; if (Math.abs(px) < 1.2) continue;
-      for (const s of [-1, 1]) b.box('steel_dark', 0.08, H - 0.04, 0.05, px, y0 + H / 2, s * (W / 2 + 0.02), { ch: 0.01 }); }
+      for (const s of [-1, 1]) b.box('steel_dark', 0.08, H - 0.04, 0.05, px, y0 + H / 2, s * (W / 2 + 0.02), { ch: 0 }); }
     for (const s of [-1, 1]) { const d = s > 0 ? op : 0;
       if (d > 0.05) b.box('void', 1.95 * d, H - 0.22, 0.02, -0.97 + 0.97 * d, y0 + H / 2 - 0.05, s * (W / 2 + 0.01), { ch: 0 });      // the dark inside, where the door has slid away
       b.box(mat, 2.0, H - 0.1, 0.07, 1.9 * d, y0 + H / 2 - 0.03, s * (W / 2 + 0.065), { ch: 0.02, col: c * 0.88 });
