@@ -123,6 +123,8 @@
     'TRAINING RANGE': 'CAMPO DE TIRO', 'No clock, no rating · every gun on the buttons': 'Sin reloj ni ranking · todas las armas en los botones',
     'No clock, no rating · every gun on keys 1–5': 'Sin reloj ni ranking · todas las armas en las teclas 1–5',
     'Most cracks in {map} with {k}.': 'Más cascados en {map}, con {k}.', '{w} won {map} with {k}.': '{w} ganó en {map} con {k}.',
+    'Most cracks in {map}, with {c}.': 'Más cascados en {map}, con {c}.', '{w} won {map} with {c}.': '{w} ganó en {map} con {c}.',
+    '{k} crack': '{k} cascado', '{k} cracks': '{k} cascados',
     'You finished the ladder on {map} with the {g}.': 'Terminaste la escalera en {map} con la {g}.',
     '{w} finished the ladder on {map} with the {g}.': '{w} terminó la escalera en {map} con la {g}.',
     'Time! You were furthest up the ladder: gun {n} of {m}.': '¡Tiempo! Llegaste más alto en la escalera: arma {n} de {m}.',
