@@ -37,10 +37,10 @@ function read(file) {
   for (const k of Object.keys(e)) if (!FIELDS.includes(k) && k !== 'version') errors.push(`unknown field "${k}" (allowed: ${FIELDS.join(', ')})`);
   if (!KINDS.includes(e.kind)) errors.push(`"kind" must be one of ${KINDS.join(', ')}`);
   if (!isStr(e.title)) errors.push('"title" is missing');
-  if (e.cover !== undefined && !(isStr(e.cover) && e.cover.trim().length <= 32)) errors.push('"cover" must be a short headline for the cover, 32 characters at most (like "Hard as chrome")');
+  if (e.cover !== undefined && !(isStr(e.cover) && e.cover.trim().length <= 32)) errors.push('"cover" must be a short headline for the cover, 32 characters at most (like "New levels added!")');
   // A teaser always gets a cover, and so does a feature about a game (most carry the game's name in "tags" or "games")
-  if (e.cover === undefined && e.kind === 'soon') warnings.push('no "cover" yet: give the teaser a short, punchy headline for its cover in What\'s new (2-4 words, like "Something stirs"), or the cover shows the title');
-  if (e.cover === undefined && e.kind === 'feature' && (e.games || e.tags || /^[^:]+:/.test(e.title || ''))) warnings.push('no "cover" yet: if this is about a game, give it a short, punchy headline for its cover in What\'s new (2-4 words, like "Hard as chrome" or "It hears you", not a sentence), or the cover shows the title');
+  if (e.cover === undefined && e.kind === 'soon') warnings.push('no "cover" yet: give the teaser a short headline for its cover in What\'s new (2-4 simple words, like "Watch this space"), or the cover shows the title');
+  if (e.cover === undefined && e.kind === 'feature' && (e.games || e.tags || /^[^:]+:/.test(e.title || ''))) warnings.push('no "cover" yet: if this is about a game, give it a headline for its cover in What\'s new: 2-4 simple words that say what\'s new at a glance, like "New levels added!" or "Harder than ever", not a sentence (without one the cover shows the title)');
   if (!strList(e.items)) errors.push('"items" must be a list of one or more sentences');
   if ('version' in e) errors.push('leave "version" out: it is filled in when the pull request is merged');
   if (e.games !== undefined && !strList(e.games)) errors.push('"games" must be a list of game names');

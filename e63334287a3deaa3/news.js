@@ -12,7 +12,7 @@
  * page) or a teaser ('soon'). A cover is mostly picture: the game's own preview.jpg (the screenshot on its card),
  * zoomed in and printed like a poster (a wash of the cover's colour, a light leak, halftone dots, grain), with the
  * masthead and issue line on top, a "New game!" sticker on a launch, and at the foot the kicker (All new, Update ·
- * <game>, Coming soon), the headline sized to fill the width (a new game's name, or the entry's punchy `cover`
+ * <game>, Coming soon), the headline sized to fill the width (a new game's name, or the entry's short `cover`
  * line) and one line from the entry's first point. One cover per game: a launch leads its game's cover for NEW_DAYS
  * days ("All new"), then the game's newest update does, and its other entries join that story under "Also new in
  * <game>" (the newest MORE). An update about several games gets a cover of its own. The first cover is the lead,
@@ -59,12 +59,12 @@
  *            An entry added afterwards for something that already went out (like the four puzzle
  *            games of Oct 23) can leave version out; it then shows as just "New game".
  *   title    a few words that say plainly what changed: the line In brief, the card's title in the list, and the
- *            subhead under a cover line in the story. With no `cover`, the cover's headline too (a leading "Game
- *            name:" then moves up into the kicker).
- *   cover    a short, punchy headline for the cover: 2–4 words that sell the news the way a magazine cover would,
- *            smooth and eye-catching rather than a sentence ('Instant replay', 'Hard as chrome', 'It hears you', not
- *            'Driftfall characters get real builds'). Give one to every 'feature' about a game and every teaser. Leave
- *            the game's name out: it goes in the kicker above. A new game's cover shows the game's name instead.
+ *            subhead under a cover line in the story (left out when the two share a word). With no `cover`, the
+ *            cover's headline too (a leading "Game name:" then moves up into the kicker).
+ *   cover    the headline on the cover: 2–4 simple words that say what's new at a glance, smooth and upbeat, never a
+ *            sentence and never a pun to puzzle out ('New levels added!', 'Redesigned characters', 'Harder than
+ *            ever', not 'Driftfall characters get real builds'). Give one to every 'feature' about a game and every
+ *            teaser. Leave the game's name out: it's in the kicker above. A new game's cover shows its name instead.
  *   games    optional: the names of the brand-new games in this entry, as on their cards. The launch's cover says
  *            "All new" and its story gets a Play button for each (each opens the Back Room folder named like the
  *            game in lowercase with dashes, so 'Melon Merge' opens melon-merge/; write 'Name:folder' when the
@@ -112,7 +112,7 @@
 (function () {
   var NEWS = [
     {date: '2026-12-03', version: '2.26', title: 'Quizstream: new Sherlock Holmes questions', kind: 'feature',
-     cover: 'Enter Sherlock', tags: ['Quizstream'], items: [
+     cover: 'New Sherlock questions', tags: ['Quizstream'], items: [
       'The Historical Lens set has new Sherlock Holmes questions to match the presentation: the theme, Jack the Ripper, Scotland Yard and Dr. Joseph Bell. The set is now 20 questions.']},
     {date: '2026-12-03', version: '2.25.1', title: 'Quizstream: Shift no longer boosts', kind: 'fix',
      tags: ['Quizstream'], items: [
@@ -180,7 +180,7 @@
       'Reach a new tier, or break into a game\'s top 100, top 10, top 3 or #1, and a Share achievement button pops up with a picture of your rank.',
       'Share it straight to your friends, save the picture, or copy a link that takes them to the game.']},
     {date: '2026-11-27', version: '2.15', title: 'Flood Crew: tougher jobs, fewer hints', kind: 'feature',
-     cover: 'Sink or swim', tags: ['Flood Crew'], items: [
+     cover: 'Tougher jobs', tags: ['Flood Crew'], items: [
       'The first job says much less: just a few short lines, and you find the rest yourself.',
       'Tanners Field has no pegs or step-by-step lines any more, but it can always be finished now: if water sits in your trench, dig the high part deeper.',
       'Pell Street is harder: deeper water and more rubbish that washes back onto the drains.',
@@ -207,7 +207,7 @@
       'A short note now shows you where the Retro TV switch is, the first time you visit this holiday season.',
       'You can turn the Retro TV look on or off right from the note.']},
     {date: '2026-11-26', version: '2.12', title: 'Chromeline gets tough', kind: 'feature',
-     cover: 'Hard as chrome', tags: ['Chromeline'], items: [
+     cover: 'Harder than ever', tags: ['Chromeline'], items: [
       'Endless and the Daily run are much harder: the first jumps come within seconds, and the first big launch needs a short hold in the air or you come up short.',
       'The track gets hard far sooner, with the tough pieces turning up straight after the opening.',
       'Landings are stricter: tilt more than about 53° off the slope and you crash, and a clean landing must be within 9°.',
@@ -218,7 +218,7 @@
      tags: ['Boostball'], items: [
       'Boostball\'s card shows a real match now: the ball, the cars, both goals and the stadium.']},
     {date: '2026-11-26', version: '2.07', title: 'Leaf Sweep: one handful at a time', kind: 'feature',
-     cover: 'Hands on', tags: ['Leaf Sweep'], items: [
+     cover: 'New way to sweep', tags: ['Leaf Sweep'], items: [
       'Leaf Sweep now starts with a short note on what to do, and you pick up leaves one handful at a time: each click or tap grabs what is in a small circle.',
       'Bigger handfuls widens that circle, and Steady hands later lets you hold to keep grabbing.',
       'The rake pulls at first; Rake push lets it push leaves away too. If you already had the rake, you keep pushing.']},
@@ -271,13 +271,13 @@
       'Things you unlock by playing, like Chromeline\'s secret vehicles, Spire\'s level hats and Asteroid Run\'s free runners, still unlock the same way.',
       'In Blackwade, equipment you carry is still used up on a run and can\'t be restocked until the shop opens again.']},
     {date: '2026-11-26', version: '1.65', title: 'Blackwade: it hunts every hall', kind: 'feature',
-     cover: 'It hears you', img: 'm/thumbs/hush-pools.jpg', tags: ['Blackwade'], items: [
+     cover: 'Smarter monster', img: 'm/thumbs/hush-pools.jpg', tags: ['Blackwade'], items: [
       'The monster follows you into every hall and comes up out of the water ahead of you soon after you arrive, so you know it\'s there.',
       'The water gives you away: going in is heard across the whole hall, and every step you wade calls it closer.',
       'It gets a little sharper each hall further in: it hears farther, reacts faster and moves quicker. Easy stays gentle; Hard does not.',
       'Standing still and quiet on a tile is still safe, and pebbles, bottles, toys and flares pull it away.']},
     {date: '2026-11-26', version: '1.64', title: 'Driftfall: a new look for every character', kind: 'feature',
-     cover: 'Built different', tags: ['Driftfall'], items: [
+     cover: 'Redesigned characters', tags: ['Driftfall'], items: [
       'Characters look more like people and less like blocks: a smaller head on a neck, arms that taper to the wrist, a narrower waist and boots with a toe and a sole.',
       'Not everyone is the same shape any more: lean, average and broad builds, some with wider shoulders. Your outfit picks yours, and the Noob gets one from your colour.',
       'The Noob has a rounder head with ears and a nose, and keeps its colours, backpack and straps.',
@@ -1677,8 +1677,8 @@
       if (s.kind === 'game') return s.gs.length > 1 ? 'New games' : 'All new';
       return s.kind === 'soon' ? 'Coming soon' : 'Update';
     }
-    // The headline, in the page's language: a new game's name; else the entry's cover line (`cover`, "Hard as
-    // chrome"); else its title less a leading "Game name:". The game's name goes next to the kicker, unless the
+    // The headline, in the page's language: a new game's name; else the entry's cover line (`cover`, "New levels
+    // added!"); else its title less a leading "Game name:". The game's name goes next to the kicker, unless the
     // headline says it.
     function headOf(s) {
       if (s.spot || (s.kind === 'game' && s.gs.length === 1)) return { h: s.gs[0].n, g: '' };
@@ -1693,6 +1693,11 @@
     function bare(e) {
       var t = T(e.title), c = e.title.indexOf(':');
       return c > 0 && gameCard(e.title.slice(0, c)) && t.indexOf(':') > 0 ? t.slice(t.indexOf(':') + 1).trim() : t;
+    }
+    // A line's words, to tell whether two lines say the same thing: lower case, longer than three letters, less a
+    // plural s ("Tougher jobs" and "Tougher jobs, fewer hints" share "tougher" and "job").
+    function wordsOf(t) {
+      return String(t).toLowerCase().split(/[^a-z0-9\u00c0-\u024f]+/).filter(function (w) { return w.length > 3; }).map(function (w) { return w.replace(/s$/, ''); });
     }
     // One line under the headline: the start of the entry's first point, up to its first colon or full stop.
     function deckOf(s) {
@@ -2012,11 +2017,15 @@
       k.textContent = (s.brief ? T(KIND[s.kind]) : T(kickOf(s))) + (hd.g ? ' \u00b7 ' + hd.g : '');
       hl.textContent = hd.h; hl.id = 'nws-st-h'; hl.setAttribute('role', 'heading'); hl.setAttribute('aria-level', '2');
       body.append(k, hl);
-      // under a cover line, the plain title says what it's about ("Hard as chrome" / "Chromeline gets tough")
+      // under a cover line, the plain title says what changed ("Smarter monster" / "It hunts every hall"), unless it
+      // only says the headline again ("Tougher jobs" / "Tougher jobs, fewer hints": they share a word)
       if (coverOf(e) && !(s.spot || (s.kind === 'game' && s.gs.length === 1))) {
-        var dk = s.gs.length === 1 ? bare(e) : T(e.title), sub = el('p', 'nws-st-dk');
-        sub.setAttribute('data-noi18n', ''); sub.textContent = dk.charAt(0).toUpperCase() + dk.slice(1);
-        body.appendChild(sub);
+        var dk = s.gs.length === 1 ? bare(e) : T(e.title), hw = wordsOf(hd.h);
+        if (!wordsOf(dk).some(function (w) { return hw.indexOf(w) >= 0; })) {
+          var sub = el('p', 'nws-st-dk');
+          sub.setAttribute('data-noi18n', ''); sub.textContent = dk.charAt(0).toUpperCase() + dk.slice(1);
+          body.appendChild(sub);
+        }
       }
       body.appendChild(dateline(e));
       var tx = el('div', 'nws-st-tx');

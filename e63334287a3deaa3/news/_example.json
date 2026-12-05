@@ -1,7 +1,7 @@
 {
   "kind": "feature",
   "title": "Game name: what changed, in a few plain words",
-  "cover": "Two to four punchy words",
+  "cover": "What's new, in 2-4 simple words",
   "tags": ["Game name"],
   "items": [
     "One short sentence per change, in plain words.",
@@ -9,7 +9,7 @@
   ],
   "es": {
     "Game name: what changed, in a few plain words": "Game name: qué cambió, en pocas palabras",
-    "Two to four punchy words": "De dos a cuatro palabras con gancho",
+    "What's new, in 2-4 simple words": "Qué hay de nuevo, en 2-4 palabras sencillas",
     "Game name": "Game name",
     "One short sentence per change, in plain words.": "Una frase corta por cambio, en palabras sencillas.",
     "Another change players will notice.": "Otro cambio que notarán los jugadores."
