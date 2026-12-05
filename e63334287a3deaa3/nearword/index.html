@@ -22,6 +22,25 @@
 .g.mid .bar{background:linear-gradient(90deg,rgba(255,209,102,.6),rgba(255,209,102,.3))}
 .g.near .bar{background:linear-gradient(90deg,rgba(94,240,143,.6),rgba(79,227,193,.35))}
 .ex .g{min-height:34px}
+/* Polish: a new guess's bar grows in from the left, and the winning row glows once when you find the word. */
+.g.new .bar{transform-origin:left center;animation:nw-grow .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nw-grow{from{transform:scaleX(0)}}
+#game:has(.end h2.win) .list .g.win{animation:nw-win 1.4s ease-out 1}
+@keyframes nw-win{0%{box-shadow:0 0 0 0 rgba(94,240,143,.7)}60%{box-shadow:0 0 0 8px rgba(94,240,143,0)}100%{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.g.new .bar,#game:has(.end h2.win) .list .g.win{animation:none}}
+/* Hover feedback on computers for the mode switch and the Guess button. */
+@media (hover:hover){.seg button:not(.on):hover{color:var(--ink);background:rgba(255,255,255,.08)}.cta:hover{filter:brightness(1.07)}}
+/* Statistics: room for the longer labels ("81–150", "Gave up") so they don't wrap onto two lines. */
+.dist span{width:60px}
+/* The Leaderboard button (added by stats.js at the end of #game): under the list on computers, compact on phones, and
+   on sideways phones in the left column under the list, so it no longer pushes the keyboard's bottom row out of view. */
+#game>div:has(>#brlb-open){margin:6px 0 0!important}
+body:not(.touch) #game>div:has(>#brlb-open){order:3}
+@media (min-aspect-ratio:6/5) and (max-height:520px){
+  #game{grid-template-rows:auto minmax(0,1fr) auto}
+  .ctl{grid-row:2 / 4}
+  #game>div:has(>#brlb-open){grid-column:1!important;grid-row:3;margin:2px 0 0!important}
+}
 </style>
 </head>
 <body>
@@ -76,6 +95,9 @@ const game = S.game({
   closest(i, P) { return [h('span', { class: 'r', text: '#' + (i + 1) }), h('span', { class: 'w', text: P.words.list[P.top(i)] })]; }
 });
 if (window.BackRoomLang) BackRoomLang.englishOnly(document.querySelector('#game .head'));
+// The shared end card appends null in Unlimited mode (no "Next word in" line), which shows up as the text "null"; drop it.
+const endEl = document.querySelector('#game .end');
+if (endEl) new MutationObserver(() => endEl.childNodes.forEach(n => { if (n.nodeType === 3 && n.nodeValue === 'null') n.remove(); })).observe(endEl, { childList: true });
 if (navigator.webdriver) window.__nw = game;
 })();
 </script>
