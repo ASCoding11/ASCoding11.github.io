@@ -94,6 +94,20 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       float run = smoothstep(0.55, 0.9, fbm(uv, vec2(30.0, 3.0), 4)) * 0.5;
       s.tint = 1.0 - chip; s.alb = mix(vec3(0.62) * (0.82 + 0.3 * f) * (1.0 - 0.3 * halo - 0.35 * run), mix(vec3(0.16, 0.07, 0.03), vec3(0.07, 0.065, 0.06), f) , chip);
       s.m = chip * 0.55; s.r = mix(0.52 + 0.2 * f, 0.85, chip); s.h = 0.5 - chip * 0.25 + f * 0.04; s.ao = 1.0 - 0.2 * chip;` },
+    /* painted boards (the rail yard's goods wagons): the paint takes the material's tint; worn edges show the dark wood */
+    boards: { tile: 2, bump: 1.4, src: `
+      float pl = floor(uv.x * 12.0), fx = fract(uv.x * 12.0), id = hash(vec2(pl, 5.0));
+      float g = fbm(vec2(uv.x, uv.y + id), vec2(96.0, 3.0), 4), n = fbm(uv, vec2(5.0, 9.0), 4);
+      float gap = smoothstep(0.0, 0.06, min(fx, 1.0 - fx));
+      float wear = smoothstep(0.66, 0.74, fbm(vec2(uv.x, uv.y + id * 3.0), vec2(60.0, 8.0), 4) + 0.2 * (1.0 - gap)), grime = smoothstep(0.35, 0.85, n) * 0.4;
+      vec3 wood = mix(vec3(0.075, 0.05, 0.032), vec3(0.17, 0.125, 0.08), g);
+      s.tint = 1.0 - wear; s.alb = mix(vec3(0.62) * (0.86 + 0.14 * id) * (0.92 + 0.12 * g) * (1.0 - grime), wood, wear) * (0.4 + 0.6 * gap);
+      s.h = gap * (0.62 + 0.15 * g) - wear * 0.06; s.r = mix(0.72 + 0.12 * n, 0.88, wear); s.ao = 0.5 + 0.5 * gap;` },
+    /* sooty black paint (a steam engine): grime and streaks, no chips */
+    soot: { tile: 2, bump: 0.5, src: `
+      float n = fbm(uv, vec2(5.0, 8.0), 5), f = fbm(uv + 0.37, vec2(64.0), 3), st = smoothstep(0.4, 0.95, fbm(uv, vec2(36.0, 2.0), 4));
+      s.tint = 1.0; s.alb = vec3(0.62) * (0.78 + 0.3 * n) * (1.0 - 0.3 * st) * (0.93 + 0.14 * f);
+      s.r = 0.42 + 0.3 * n + 0.18 * st; s.h = 0.5 + 0.04 * f - 0.02 * st;` },
     steel: { tile: 0.5, bump: 0.5, src: `
       float n = fbm(uv, vec2(64.0), 4), sc = smoothstep(0.86, 0.93, pn(uv * vec2(6.0, 300.0), vec2(6.0, 300.0))) * step(0.5, fbm(uv, vec2(7.0), 2) );
       s.tint = 1.0; s.alb = vec3(0.55) * (0.8 + 0.4 * n) + sc * 0.35; s.m = 1.0; s.r = 0.4 + 0.22 * n - sc * 0.15; s.h = 0.5 + n * 0.1 - sc * 0.1;` },
@@ -272,12 +286,13 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
      reflected so much sky that at night it read as a pale grey pipe along the foot of the hedge */
   const PRE = {
     cobble: { f: 'cobble', wet: 1 }, mud: { f: 'mud', wet: 1 }, grass: { f: 'grass', wet: 0.12, r: 1.3, env: 0.4 },
-    stone: { f: 'stone', wet: 0.8 }, plaster: { f: 'plaster', wet: 0.7 }, concrete: { f: 'concrete', wet: 0.9 },
+    stone: { f: 'stone', wet: 0.8 }, plaster: { f: 'plaster', wet: 0.7 }, concrete: { f: 'concrete', wet: 0.9 }, concrete_in: { f: 'concrete', wet: 0.15 },
     planks: { f: 'planks', wet: 0.8 }, planks_dark: { f: 'planks', wet: 0.8, c: 0x8a8378 }, slate: { f: 'slate', wet: 1 },
     /* paint_field is the enemy's trucks and flak guns, a dark field grey. They were paint_grey until December 2026, which the
        blue moon turned a pale toy blue; paint_grey is still the soldiers' kit, the mast, lockers, bollards and searchlight */
     paint_olive: { f: 'paint', c: 0x4a5230, wet: 1 }, paint_grey: { f: 'paint', c: 0x5a6068, wet: 1 }, paint_dark: { f: 'paint', c: 0x2a2d2c, wet: 1 },
     paint_field: { f: 'paint', c: 0x4a4d42, wet: 1 },
+    wagon_red: { f: 'boards', c: 0x7a3d2c, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, coal: { f: 'stone', c: 0x303032, wet: 0.7 },      // the rail yard's goods wagons, engine and coal
     paint_red: { f: 'paint', c: 0x6a2a20, wet: 1 }, paint_tan: { f: 'paint', c: 0x8a7a55, wet: 1 }, paint_blue: { f: 'paint', c: 0x3c4a58, wet: 1 },
     steel: { f: 'steel', c: 0x55585c, wet: 0.6 }, steel_dark: { f: 'steel', c: 0x1c1d1f, wet: 0.5 }, steel_blue: { f: 'steel', c: 0x14171c, wet: 0.5, r: 0.8 },
     brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 },
