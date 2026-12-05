@@ -38,7 +38,8 @@ h2{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:.03e
 .shot{display:block;background:var(--tape);position:relative;min-height:240px}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 .shot picture{display:contents} .shot source{display:none}   /* a <picture> of WebP copies (see README) lays out like the bare <img> */
-.shot .ticker{position:absolute;left:0;right:0;bottom:0;background:var(--tape);color:var(--tape-ink);font-family:var(--mono);font-size:13px;white-space:nowrap;overflow:hidden;padding:8px 0}
+.shot-link{display:block;height:100%}   /* a .shot <div> holding its link and the ticker (Projects) */
+.shot .ticker{position:absolute;left:0;right:0;bottom:0;pointer-events:none;background:var(--tape);color:var(--tape-ink);font-family:var(--mono);font-size:13px;white-space:nowrap;overflow:hidden;padding:8px 0}
 .ticker span{display:inline-block;animation:run 30s linear infinite}
 .ticker b{font-family:var(--display);font-size:15px;letter-spacing:.04em;margin:0 6px 0 22px}
 .ticker .u{color:#6FE0A6} .ticker .d{color:#FF9A8E}
