@@ -117,13 +117,20 @@
     }
   }
 
+  // On a narrow screen the view keeps the vertical angle a wide one has, which left a phone held upright only about 31
+  // degrees across: there the vertical angle widens, by up to a third, toward what a 4:3 screen shows across
+  function narrowFov(f, asp) {
+    if (!(asp < 4 / 3)) return f;
+    return Math.min(f * 1.33, 2 * Math.atan(Math.tan(f * Math.PI / 360) * (4 / 3) / asp) * 180 / Math.PI);
+  }
+  C.narrowFov = narrowFov;
   C.update = function (dt, p) {
     var I = RP.In, d = RP.Player.def(p);
     // look
     var fr = C.friction || 1; C.friction = 1;
     // the look slows with the zoom, by the ratio of the views' tangents, so the crosshair crosses a target at the same
     // rate on screen whether at the hip, down the sights or through a scope
-    var baseFov = TU.camFov + (RP.settings.fov || 0), cf = RP.R.camera.fov;
+    var baseFov = narrowFov(TU.camFov + (RP.settings.fov || 0), RP.R.camera.aspect), cf = RP.R.camera.fov;
     var aimSlow = Math.min(1, Math.tan(cf * Math.PI / 360) / Math.tan(baseFov * Math.PI / 360));
     if (!p.wheelOpen) { C.yaw -= I.look.x * aimSlow * fr; C.pitch -= I.look.y * aimSlow * fr; }
     // pulling down against the climb uses up what would have been given back
@@ -155,6 +162,9 @@
     // shoulder side: in cover, the side the player faces; otherwise right
     var side = cover ? (p.cover.side > 0 ? -1 : 1) : 1;
     C.side = M.damp(C.side, side, 6, dt);
+    // a narrow screen (a phone held upright) brings the shoulder in, so the player isn't at the edge of the view; less
+    // when aiming, so the body stays clear of the crosshair
+    var na = RP.R.camera.aspect / 1.3; if (na < 1) sh *= M.clamp(na, M.lerp(0.35, 0.6, aim), 1);
     C.dist = M.damp(C.dist, dist, 9, dt); C.fov = M.damp(C.fov, fov, 10, dt); C.shoulder = M.damp(C.shoulder, sh, 9, dt); C.h = M.damp(C.h, h, 8, dt);
     var cam = RP.R.camera;
     var fwd = new T.Vector3(Math.sin(C.yaw) * Math.cos(C.pitch), Math.sin(C.pitch), Math.cos(C.yaw) * Math.cos(C.pitch));
@@ -206,7 +216,7 @@
       // water to see, only the dry sea bed)
       if (gy < 0.25 && want.y < 0.5) want.y = 0.5;
       cam.position.copy(want);
-      cam.fov = C.fov;
+      cam.fov = narrowFov(C.fov, cam.aspect);
     }
     // look direction
     var look = cam.position.clone().add(fwd);
