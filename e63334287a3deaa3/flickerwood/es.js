@@ -10,7 +10,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'CATCH THEM WHILE THEY ARE PALE': 'SI SE APAGAN PUEDES ATRAPARLOS', 'TAP TO START': 'TOCA PARA EMPEZAR', 'PRESS SPACE TO START': 'PULSA ESPACIO PARA EMPEZAR',
   'PAUSED': 'PAUSA', 'TAP TO GO ON': 'TOCA PARA SEGUIR', 'PRESS SPACE TO GO ON': 'PULSA ESPACIO PARA SEGUIR', 'GLADE {n}  {m}': 'CLARO {n}  {m}', 'READY!': 'A JUGAR',
   'GLADE CLEAR': 'CLARO LISTO', 'BONUS +{n}': 'PREMIO +{n}', 'NOT A SCRATCH +300': 'INTACTO +300', 'GAME OVER': 'FIN DEL JUEGO', 'NEW BEST {s}!': 'NUEVO RECORD {s}',
-  'SCORE {s}': 'PUNTOS {s}', 'TAP TO PLAY AGAIN': 'TOCA PARA JUGAR DE NUEVO', 'PRESS SPACE TO PLAY AGAIN': 'PULSA ESPACIO PARA JUGAR DE NUEVO',
+  'SCORE {s}': 'PUNTOS {s}', 'GLADE {n}   SCORE {s}': 'CLARO {n}   PUNTOS {s}', 'TAP TO PLAY AGAIN': 'TOCA PARA JUGAR DE NUEVO', 'PRESS SPACE TO PLAY AGAIN': 'PULSA ESPACIO PARA JUGAR DE NUEVO',
   'GLADE {n}   BEST {b}': 'CLARO {n}   RECORD {b}', 'GLADE {n}': 'CLARO {n}', 'CHAIN X{m}': 'CADENA X{m}', 'BEST': 'RECORD', 'DASH': 'TURBO',
   // page
   'Back to the Back Room': 'Volver al Back Room', 'How to play': 'Cómo jugar', 'Change the keys': 'Cambiar las teclas', 'KEYS': 'TECLAS', 'Sound': 'Sonido', 'Pause': 'Pausa',
