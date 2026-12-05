@@ -785,6 +785,27 @@
   }
   // how far a wrist bends toward the thumb and toward the little finger (radians)
   const WRIST = B.WRIST = [0.35, 0.7];
+  // a hand bringing up food that isn't held like a weapon (rig.js's eatHand) turns about its forearm until its palm
+  // faces the mouth, k of the way (eased in and out by rig.js), so whatever lies on the palm comes to the lips; a
+  // bandage, to the other arm above the elbow, where it is being wound on
+  const MO = new THREE.Vector3(), MT = new THREE.Vector3(), PQ = new THREE.Quaternion();
+  function eatAt(c, J, f, sg) {
+    if (HK.Rig.wraps(c.act)) return MT.copy(sg < 0 ? J.shL : J.shR).lerp(sg < 0 ? J.elL : J.elR, 0.6);
+    return MT.copy(J.head).addScaledVector(f.hu, -0.06).addScaledVector(f.hf, 0.095);
+  }
+  function palmTo(bone, el, ha, T, k) {
+    MO.subVectors(T, ha);
+    GD.subVectors(ha, el).normalize();
+    MO.addScaledVector(GD, -MO.dot(GD));
+    if (MO.lengthSq() < 1e-6) return;
+    MO.normalize();
+    const e = bone.matrixWorld.elements;
+    GY.set(-e[4], -e[5], -e[6]);
+    const a = Math.atan2(GT.crossVectors(GY, MO).dot(GD), GY.dot(MO)) * k;
+    PQ.setFromAxisAngle(GD, a);
+    X.set(e[0], e[1], e[2]); GY.set(e[4], e[5], e[6]).applyQuaternion(PQ); GZ.set(e[8], e[9], e[10]).applyQuaternion(PQ);
+    bone.matrixWorld.makeBasis(X, GY, GZ).setPosition(ha.x + o.x, ha.y + o.y, ha.z + o.z);
+  }
   function foot(bone, kn, ft, fwd, by, sg) {
     FX.crossVectors(by, fwd).normalize(); FZ.crossVectors(FX, by);
     d.subVectors(ft, kn).normalize(); q.setFromUnitVectors(bd, d); q2.set(0, 0, 0, 1).slerp(q, 0.65 * smooth(0.45, 1.1, Math.acos(clamp(bd.dot(d), -1, 1))));
@@ -822,8 +843,12 @@
     }
   }
   // where a held thing lies across the hand (hand units, left hand: a little short of the knuckles and under the palm,
-  // where the grip pose's fingers close round a handle), and where a bowstring lies in the hook pose's fingers
-  B.SEAT = [0.052, -0.029]; B.HOOKAT = [0.08, -0.022];
+  // where the grip pose's fingers close round a handle), where a bowstring lies in the hook pose's fingers, and where
+  // food rests on the palm while it is eaten
+  B.SEAT = [0.052, -0.029]; B.HOOKAT = [0.08, -0.022]; B.HOLDAT = [0.04, -0.018];
+  // a hand's bone as posed (sg: -1 the right, 1 the left): its x axis runs along the hand (to the fingers on the left
+  // hand, back to the wrist on the right), y out of the back of the hand, z to the thumb's side
+  B.handBone = (body, sg) => body.bones[sg < 0 ? HAR : HAL].matrixWorld;
   // that place on a contender's hand as posed (sg: -1 the right hand, 1 the left), from the hand's joint
   B.handAt = function (body, sg, at, S, out) {
     const e = body.bones[sg < 0 ? HAR : HAL].matrixWorld.elements, u = sg * at[0] * S, v = at[1] * S;
@@ -865,6 +890,8 @@
     chain(bn[UPR], bn[FOR], bn[HAR], J.shR, J.elR, J.haR, L1, f.cu, f.cf, f.cr);
     chain(bn[UPL], bn[FOL], bn[HAL], J.shL, J.elL, J.haL, L1, f.cu, f.cf, L1);
     grip(bn[HAR], J.elR, J.haR, -1, c); grip(bn[HAL], J.elL, J.haL, 1, c);
+    if (c.eatRK > 0.01) palmTo(bn[HAR], J.elR, J.haR, eatAt(c, J, f, -1), c.eatRK);
+    if (c.eatLK > 0.01) palmTo(bn[HAL], J.elL, J.haL, eatAt(c, J, f, 1), c.eatLK);
     if (body.hi && body.hi.visible) { fingers(body, HAR, -1, c.handR || B.HAND.relax); fingers(body, HAL, 1, c.handL || B.HAND.relax); }
     bd.copy(f.Ub).negate();
     chain(bn[THR], bn[SHR], null, J.hjR, J.knR, J.ftR, L0, f.Ub, f.pF, bd);
