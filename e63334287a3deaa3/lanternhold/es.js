@@ -13,7 +13,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Damage {a}': 'Daño {a}', '· Range {a} tiles': '· Alcance {a} casillas', 'Range {a} tiles': 'Alcance {a} casillas', '→ {a} tiles': '→ {a} casillas',
   '· Rate {a}': '· Ritmo {a}', '· Slow {a}': '· Frena {a}', '· Jumps {a}': '· Saltos {a}', '· Blast {a} tiles': '· Explosión {a} casillas',
   'Runs the game': 'Lleva la partida', 'host': 'anfitrión', 'Give 50 gold': 'Dar 50 de oro', 'Sent 50 gold': 'Enviaste 50 de oro', 'You': 'Tú', '{n} (you)': '{n} (tú)',
-  'The Gloomwarden': 'El Gloomwarden', 'Wave {n} · Boss': 'Oleada {n} · Jefe',
+  'The Gloomwarden': 'El Gloomwarden', 'Wave {n} · Boss': 'Oleada {n} · Jefe', 'Wave {n} cleared': 'Oleada {n} superada', '+{g} gold': '+{g} de oro',
   // towers and Gloom
   'Bolt Spire': 'Torre de rayos', 'Quick single shots. Hits flyers.': 'Disparos rápidos de a uno. Le da a los voladores.', 'Fires two bolts at once': 'Dispara dos rayos a la vez',
   'Thumper': 'Mortero', 'Lobbed blasts hurt whole groups. Ground only.': 'Explosiones en parábola que dañan grupos enteros. Solo por tierra.', 'Bigger blast': 'Explosión más grande',
@@ -31,6 +31,8 @@ if (window.BackRoomLang) BackRoomLang.add({
   "You can't build on the road or scenery": 'No puedes construir en el camino ni en el decorado', 'Not enough gold for a {t}': 'No te alcanza para: {t}',
   "You're running the game now": 'Ahora llevas tú la partida', 'Tap a grass tile, then tap it again to build': 'Toca una casilla de pasto y tócala otra vez para construir',
   'Click a grass tile to build · Esc or right-click to cancel': 'Haz clic en el pasto para construir · Esc o clic derecho para cancelar',
+  'Click a grass tile to build · hold Shift to build more · Esc or right-click to cancel': 'Haz clic en el pasto para construir · mantén Shift para construir más · Esc o clic derecho para cancelar',
+  'You need {g} more gold': 'Te faltan {g} de oro',
   'Pick a tower below, then tap the grass': 'Elige una torre abajo y toca el pasto', 'Pick a tower below (1-6), then click the grass': 'Elige una torre abajo (1-6) y haz clic en el pasto',
   // menu
   'Keep the lantern lit. Build towers together and hold back the Gloom.': 'Mantén el farol encendido. Construyan torres juntos y frenen al Gloom.',
@@ -59,6 +61,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'You pick the map. Waiting for friends (you can also start on your own).': 'Tú eliges el mapa. Esperando amigos (también puedes empezar solo).',
   'Waiting for {n} to start. Map: {m}, {d}.': 'Esperando a que {n} empiece. Mapa: {m}, {d}.', 'the host': 'el anfitrión',
   'Paused': 'Pausa', 'Menu': 'Menú', 'Resume': 'Seguir', 'Back to the game': 'Volver al juego', 'Restart': 'Reiniciar', 'Quit to menu': 'Salir al menú',
+  'Press again to restart': 'Pulsa otra vez para reiniciar', 'Press again to quit': 'Pulsa otra vez para salir',
   'The game keeps going while this is open. Room {r}.': 'El juego sigue mientras esto está abierto. Sala {r}.',
   'The lantern held!': '¡El farol resistió!', 'You held off all {n} waves on {m} ({d}).': 'Resististe las {n} oleadas en {m} ({d}).', 'On {m} ({d}).': 'En {m} ({d}).',
   'Waves held': 'Oleadas', 'Gloom': 'Gloom', 'Your best': 'Tu récord', 'Keep going (endless)': 'Seguir (sin fin)', 'Play again': 'Jugar otra vez',

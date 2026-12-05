@@ -80,7 +80,7 @@ button.pill:hover{background:#fff}
 #dock{position:absolute;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(255,248,236,.96);border-radius:20px;padding:7px;box-shadow:0 4px 0 rgba(29,24,56,.16),0 10px 30px rgba(12,6,34,.32);max-width:calc(100vw - 16px)}
 #buildRow{display:flex;gap:6px}
 .tb{position:relative;width:86px;height:84px;border-radius:14px;background:#fff;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 2px 0 rgba(29,24,56,.12)}
-.tb:hover{border-color:#ffd68a}
+@media (hover:hover){.tb:hover{border-color:#ffd68a}}
 .tb svg{width:38px;height:38px}
 .tb .n{font-weight:900;font-size:12px;line-height:1.1}
 .tb .c{font-family:var(--f-d);font-size:15px;color:#a35c00;display:flex;align-items:center;gap:3px}
@@ -102,8 +102,10 @@ button.pill:hover{background:#fff}
 .sb b{font-family:var(--f-d);font-weight:400;font-size:15px;color:#a35c00}
 .sb.up{background:var(--mint);color:#053a24;box-shadow:0 3px 0 #1d9c63}
 .sb.up b{color:#053a24}
-.sb.up:disabled{background:#dfe8e2;color:#7d8c84;box-shadow:none}
-.sb.up:disabled b{color:#9a7b56}
+.sb.up:disabled,.sb.up.poor{background:#dfe8e2;color:#7d8c84;box-shadow:none}
+.sb.up:disabled b,.sb.up.poor b{color:#9a7b56}
+.sb:not(:disabled):hover{filter:brightness(1.04)}
+.sb:not(:disabled):active,.tb:active{transform:translateY(2px);box-shadow:none}
 .sb.sell b{color:#a8331f}
 .sb.x{min-width:44px;width:44px;font-size:22px;background:var(--paper-2)}
 #toast{position:absolute;left:50%;bottom:calc(var(--dk,96px) + 18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(29,24,56,.88);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
@@ -132,7 +134,8 @@ input[type=text]{height:44px;border-radius:12px;border:2px solid var(--line);bac
 input[type=text]:focus{border-color:var(--violet);outline:none}
 #name{flex:1;min-width:140px}
 .sw{display:flex;gap:5px;flex-wrap:wrap}
-.sw button{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+.sw button{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6),0 0 0 1px var(--line)}
+.sw button:hover{transform:scale(1.1)}
 .sw button.on{box-shadow:0 0 0 3px var(--ink),inset 0 0 0 3px #fff}
 .maps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .mapc{border-radius:14px;background:#fff;border:2px solid var(--line);padding:5px 5px 7px;text-align:left}
@@ -620,7 +623,7 @@ function simStep(S,dt){
     S.cw=S.w;income(S,25+5*S.w);
     if(S.attract){S.ph='build';S.bl=2.5;if(S.w>=9){S.w=0;S.cw=0}}
     else if(S.w===CAMPAIGN&&!S.endless){S.ph='won';sfx('win')}
-    else{S.ph='build';S.bl=D.bt;sfx('clear')}
+    else{S.ph='build';S.bl=D.bt;sfx('clear');clearBanner(S)}
   }
 }
 // An action from a player (uid). Returns '' when it worked, or what went wrong.
@@ -1382,7 +1385,7 @@ function onPhase(was,S){
   const ph0=S.phSeen;S.phSeen=S.ph;const w0=S.wSeen;S.wSeen=S.w;
   if(G.host)return;// the host's own sim plays these
   if(S.ph==='wave'&&w0!==S.w&&w0!=null){const sm=waveSummary(S.w,S.m);if(sm.boss){banner('The Gloomwarden','Wave '+S.w+' · Boss',true);sfx('boss')}else{banner('Wave '+S.w,'',false);sfx('wave')}}
-  if(ph0==='wave'&&S.ph==='build')sfx('clear');
+  if(ph0==='wave'&&S.ph==='build'){sfx('clear');clearBanner(S)}
   if(S.ph==='won'&&ph0&&ph0!=='won')sfx('win');
   if(S.ph==='lost'&&ph0&&ph0!=='lost')sfx('lose');
 }
@@ -1521,6 +1524,8 @@ function buildDock(){
 function myMoney(){const S=G.S;return S&&S.money?Math.floor(S.money.get(myUid())||0):0}
 let toastT=0;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
 let bannerT=0;function banner(a,b,boss){const el=$('banner');el.querySelector('b').textContent=a;const s=el.querySelector('span');s.textContent=b;s.hidden=!b;el.classList.toggle('boss',!!boss);el.classList.add('on');clearTimeout(bannerT);bannerT=setTimeout(()=>el.classList.remove('on'),1900)}
+// a short 'wave cleared' banner with each player's share of the wave bonus (income() splits 25 + 5 a wave evenly)
+function clearBanner(S){banner('Wave '+S.w+' cleared','+'+Math.floor((25+5*S.w)/((S.pl&&S.pl.length)||1))+' gold',false)}
 let hudKey='';
 function updateHud(){
   const S=G.S;if(!S||$('hud').hidden)return;
@@ -1587,12 +1592,12 @@ function renderSel(){
   if(L.sl)add('Slow',L.sl,N&&N.sl,v=>Math.round(v*100)+'%');if(L.ch)add('Jumps',L.ch,N&&N.ch,v=>String(v));if(L.sp)add('Blast',L.sp,N&&N.sp,v=>(v/T).toFixed(1)+' tiles');
   let x=N&&N.x?' · <em>'+esc(N.x)+'</em>':'';
   $('selStats').innerHTML=st.join(' · ')+x;
-  const up=$('bUp');if(N){up.disabled=money<N.c;$('bUpC').innerHTML=COIN+N.c;up.firstChild.textContent='Upgrade'}else{up.disabled=true;$('bUpC').textContent='Max';up.firstChild.textContent='Top level'}
+  const up=$('bUp');if(N){up.disabled=false;up.classList.toggle('poor',money<N.c);$('bUpC').innerHTML=COIN+N.c;up.firstChild.textContent='Upgrade'}else{up.disabled=true;up.classList.remove('poor');$('bUpC').textContent='Max';up.firstChild.textContent='Top level'}
   $('bModeT').textContent=t.k==='frost'?'All':MODES[t.mode];$('bMode').disabled=t.k==='frost';
   const canSell=G.mode!=='online'||t.own===myUid()||(S.pl&&S.pl.indexOf(t.own)<0);
   $('bSell').disabled=!canSell;$('bSellC').innerHTML=canSell?COIN+Math.floor(t.spent*SELL):'Not yours';
 }
-$('bUp').onclick=()=>{const t=G.S&&G.S.towers.get(G.sel);if(!t)return;const N=TW[t.k].lv[t.lv];if(!N)return;if(myMoney()<N.c){toast('Not enough gold');sfx('err');return}sendAct({k:'u',id:t.id});selKey=''};
+$('bUp').onclick=()=>{const t=G.S&&G.S.towers.get(G.sel);if(!t)return;const N=TW[t.k].lv[t.lv];if(!N)return;if(myMoney()<N.c){toast(LT('You need {g} more gold',{g:N.c-myMoney()}));sfx('err');return}sendAct({k:'u',id:t.id});selKey=''};
 $('bSell').onclick=()=>{const t=G.S&&G.S.towers.get(G.sel);if(!t)return;sendAct({k:'s',id:t.id});G.sel=null};
 $('bMode').onclick=()=>{const t=G.S&&G.S.towers.get(G.sel);if(!t)return;sendAct({k:'m',id:t.id});if(G.mode==='online'&&!G.host){t.mode=(t.mode+1)%4}selKey='';sfx('click')};
 $('bSelX').onclick=()=>{G.sel=null;sfx('click')};
@@ -1601,7 +1606,7 @@ $('bSpeed').onclick=()=>{initAudio();sendAct({k:'f'});sfx('click')};
 $('bMenu').onclick=()=>showPause();
 function startPlacing(k){
   G.placing=k;G.sel=null;G.ghostAt=null;setGhost(k);gridMesh.visible=!!k;
-  const h=$('hint');if(k){h.hidden=false;h.textContent=touchUI?'Tap a grass tile, then tap it again to build':'Click a grass tile to build · Esc or right-click to cancel'}else h.hidden=true;
+  const h=$('hint');if(k){h.hidden=false;h.textContent=touchUI?'Tap a grass tile, then tap it again to build':'Click a grass tile to build · hold Shift to build more · Esc or right-click to cancel'}else h.hidden=true;
   hudKey='';sfx('click');
 }
 function tapCell(p,isTouch){
@@ -1758,13 +1763,23 @@ function showPause(){
   const solo=G.mode==='solo';if(solo)G.paused=true;
   $('pauseH').textContent=solo?'Paused':'Menu';
   $('pauseNote').textContent=solo?'':'The game keeps going while this is open. Room '+(Net.room||'').replace(/^lh-/,'')+'.';
-  $('pInvite').hidden=solo;$('pRestart').hidden=!(solo||G.host);$('pResume').textContent=solo?'Resume':'Back to the game';
+  disarm();$('pInvite').hidden=solo;$('pRestart').hidden=!(solo||G.host);$('pResume').textContent=solo?'Resume':'Back to the game';
   showOnly('pause');renderMenu();
 }
-function resume(){G.paused=false;showOnly(null)}
+function resume(){G.paused=false;disarm();showOnly(null)}
+// Restart and Quit ask for a second press while a game is under way, so a stray tap doesn't throw a run away
+const ARM_TXT={pRestart:['Restart','Press again to restart'],pQuit:['Quit to menu','Press again to quit']};let armed='',armT=0;
+function disarm(){clearTimeout(armT);if(armed)$(armed).textContent=ARM_TXT[armed][0];armed=''}
+function confirmed(id){
+  const S=G.S,live=S&&!S.attract&&S.w>=1&&(S.ph==='build'||S.ph==='wave')&&(id==='pRestart'||G.mode==='solo');
+  if(!live||armed===id){disarm();return true}
+  disarm();armed=id;$(id).textContent=ARM_TXT[id][1];armT=setTimeout(disarm,4000);sfx('click');return false;
+}
 $('pResume').onclick=resume;
-$('pRestart').onclick=()=>{if(G.mode==='solo'){startSolo()}else if(G.host&&G.S){hostNewGame(G.S.m,G.S.df);showOnly(null)}};
-$('pQuit').onclick=()=>toMenu();
+$('pRestart').onclick=()=>{if(!confirmed('pRestart'))return;if(G.mode==='solo'){startSolo()}else if(G.host&&G.S){hostNewGame(G.S.m,G.S.df);showOnly(null)}};
+$('pQuit').onclick=()=>{if(confirmed('pQuit'))toMenu()};
+// a solo game pauses itself when the tab is hidden, so coming back never drops you into the middle of a wave
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='solo'&&!$('hud').hidden&&$('pause').hidden&&$('end').hidden&&G.S&&(G.S.ph==='build'||G.S.ph==='wave'))showPause()});
 $('pInvite').onclick=()=>copyInvite($('pauseNote'));
 function toMenu(){
   if(Net.refs)Net.leave();G.host=false;G.he=0;G.hostUid=null;G.lastRS=null;G.rsSeen='';G.paused=false;G.myActs=[];
