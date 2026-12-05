@@ -126,7 +126,7 @@
     r.shadowMap.needsUpdate = frame % R.Q.shadowEvery === 0 || frame < 4;
     r.setRenderTarget(R.hdr); r.clear(true, true, false);
     r.render(R.scene, R.camera);
-    if (!R.hideWeapon) { r.clearDepth(); r.render(R.scene, R.wcam); }
+    if (!R.hideWeapon) { r.clearDepth(); MO.fx.forGun(true); r.render(R.scene, R.wcam); MO.fx.forGun(false); }      // (your own muzzle flash: fx.js F.forGun)
     // bloom: bright parts, down the chain, back up
     const B = R.bl;
     R.mPre.uniforms.tA.value = R.hdr.texture; R.mPre.uniforms.uPx.value.set(1 / w, 1 / h); blit(R.mPre, B[0]);

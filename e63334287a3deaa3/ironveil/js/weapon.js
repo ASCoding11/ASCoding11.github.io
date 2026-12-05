@@ -11,7 +11,7 @@
    the muzzle, eject, sight and magWell points). */
 (function () {
   'use strict';
-  const MO = window.MO, W = MO.weapon = { reloading: false, nades: 2, inspT: 0, spread: 0.03 };
+  const MO = window.MO, W = MO.weapon = { reloading: false, nades: 2, inspT: 0, spread: 0.03, flashOnGun: 0.3 };      // flashOnGun: fx.js F.forGun
   const GUNS = [
     { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20,
       pose: { p: [0.1, -0.065, -0.30], r: [0, 0.1, -0.05] } },      // held higher and closer, a little turned in, so the gun and hands fill the lower right (until December 2026: p [0.105, -0.082, -0.37], r [0.05, 0.07, -0.10])
@@ -105,7 +105,7 @@
     // feel: sound, flash, light, brass, recoil
     A && A.play('shot', { vol: 1, pitch: G.pitch });
     flashT = 0.05; flashMat.uniforms.uSeed.value = Math.random(); flash.rotation.z = Math.random() * 6.28; flash.scale.setScalar((0.75 + Math.random() * 0.6) * (G.clip ? 1.25 : 1));
-    MO.fx.light(v2.x, v2.y, v2.z, [1, 0.62, 0.28], 9, 16, 0.07); MO.R.mFinal.uniforms.uFlash.value = 0.012;
+    MO.fx.light(v2.x, v2.y, v2.z, [1, 0.62, 0.28], 9, 16, 0.07, W.flashOnGun); MO.R.mFinal.uniforms.uFlash.value = 0.012;      // (the gun and hands get only W.flashOnGun of it)
     MO.fx.muzzleSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z);
     v3.copy(M.eject).applyMatrix4(root.matrixWorld); const rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
     MO.fx.shell(v3.x, v3.y, v3.z, rx * (1.6 + Math.random()) + P.vel.x, 1.4 + Math.random() * 0.8, rz * (1.6 + Math.random()) + P.vel.z);
