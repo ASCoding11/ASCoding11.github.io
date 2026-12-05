@@ -263,7 +263,7 @@
     var f = fwdOf(p.yaw);
     p.vel.set(p.vel.x, TU.jumpV, p.vel.z);
     if (p.speed < 0.5) p.vel.set(0, TU.jumpV, 0);
-    p.actor.move('jump');
+    p.actor.move(p.speed < 1.2 ? 'jumpUp' : 'jump');
     RP.Audio.step(p.gmat, p.pos, 1.5);
   }
   // vault over or climb onto what is in front, if it is in reach and there's room: true if it started
@@ -360,17 +360,17 @@
     p.pos.y += p.vel.y * dt;
     p.fallStart = Math.max(p.fallStart, p.pos.y);
     // jumped into a low wall while pushing toward it: go over it (a mantle), as on the ground
-    if (p.st > 0.06 && wish.lengthSq() > 0.09 && p.pos.y - p.fallStart > -0.6 && tryTraverse(p, fwdOf(p.yaw), 0.9, TU.vaultMax + 0.25)) { p.actor.endMove('jump'); return; }
+    if (p.st > 0.06 && wish.lengthSq() > 0.09 && p.pos.y - p.fallStart > -0.6 && tryTraverse(p, fwdOf(p.yaw), 0.9, TU.vaultMax + 0.25)) { p.actor.endMove(/^jump/); return; }
     // grab a ledge in front while falling or near the top of a jump
     if (I.down('jump') && p.vel.y < 2 && p.st > 0.12) {
       var ob = probeAhead(p, fwdOf(p.yaw), 0.6);
-      if (ob && ob.top > 0.4 && ob.top < 1.9) { var n = new T.Vector3(-ob.nx, 0, -ob.nz), to = p.pos.clone().addScaledVector(n, ob.dist + 0.45); if (!W.blocked(to.x, p.pos.y + ob.top, to.z, 0.28, 1.6)) { p.actor.endMove('jump'); startTraverse(p, 'climb', n, to, p.pos.y + ob.top, 0.8); return; } }
+      if (ob && ob.top > 0.4 && ob.top < 1.9) { var n = new T.Vector3(-ob.nx, 0, -ob.nz), to = p.pos.clone().addScaledVector(n, ob.dist + 0.45); if (!W.blocked(to.x, p.pos.y + ob.top, to.z, 0.28, 1.6)) { p.actor.endMove(/^jump/); startTraverse(p, 'climb', n, to, p.pos.y + ob.top, 0.8); return; } }
     }
     var g = W.ground(p.pos.x, p.pos.z, p.pos.y + 0.3, 0.3, _g);
     if (g.y < W.water - SWIM_DEPTH && p.pos.y <= W.water - SWIM_Y && p.vel.y <= 0) { RP.FX.splash(p.pos.x, W.water, p.pos.z, 1.5); RP.Audio.impact('water', p.pos, 1.5); startSwim(p); return; }
     if (p.pos.y <= g.y && p.vel.y <= 0) {
       p.pos.y = g.y; var h = p.fallStart - g.y;
-      p.actor.endMove('jump');
+      p.actor.endMove(/^jump/);
       p.speed = Math.hypot(p.vel.x, p.vel.z) * 0.7; p.vel.set(0, 0, 0);
       if (g.water) { RP.FX.splash(p.pos.x, W.water, p.pos.z, 1.5); RP.Audio.impact('water', p.pos, 1.5); }
       if (g.y < W.water - SWIM_DEPTH) { startSwim(p); return; }   // into deep water: no landing, no fall damage

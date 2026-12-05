@@ -10,11 +10,11 @@
   const MOODS = K.MOODS = {
     // missions 1 and 2: a storm at night, a low moon in a break in the cloud
     night: { sun: [0.42, 0.30, -0.86], light: [0.62, 0.74, 1.0], lightI: 1.15, hemiSky: [0.10, 0.14, 0.24], hemiGnd: [0.03, 0.028, 0.025], hemiI: 0.8, fog: [0.028, 0.040, 0.062], fogD: 0.0105, env: 1.5,
-      zen: [0.008, 0.013, 0.027], hor: [0.034, 0.048, 0.072], cloudA: [0.010, 0.014, 0.024], cloudB: [0.085, 0.11, 0.165], rim: [0.55, 0.66, 0.9], halo: [0.7, 0.82, 1.0], disc: 1, fire: 1, band: [0, 0, 0], fig: [0.09, 0.12, 0.19],
+      zen: [0.008, 0.013, 0.027], hor: [0.034, 0.048, 0.072], cloudA: [0.010, 0.014, 0.024], cloudB: [0.085, 0.11, 0.165], rim: [0.55, 0.66, 0.9], halo: [0.7, 0.82, 1.0], disc: 1, fire: 1, band: [0, 0, 0], fig: [0.15, 0.16, 0.19], exp: 1.5,
       below: [0.004, 0.005, 0.007], cover: 0, storm: true, rain: 1, rainVol: 1 },
     // mission 3: first light under broken cloud, the sun just up in the east, the rain easing to drizzle, mist on the river
     dawn: { sun: [0.93, 0.21, -0.3], light: [1.0, 0.76, 0.56], lightI: 1.3, hemiSky: [0.24, 0.29, 0.38], hemiGnd: [0.075, 0.066, 0.056], hemiI: 0.95, fog: [0.105, 0.118, 0.142], fogD: 0.0125, env: 1.25,
-      zen: [0.05, 0.078, 0.13], hor: [0.17, 0.18, 0.21], cloudA: [0.032, 0.038, 0.055], cloudB: [0.34, 0.27, 0.27], rim: [1.3, 0.75, 0.42], halo: [1.0, 0.7, 0.42], disc: 0.7, fire: 0.35, band: [0.9, 0.5, 0.24], fig: [0.10, 0.078, 0.058],
+      zen: [0.05, 0.078, 0.13], hor: [0.17, 0.18, 0.21], cloudA: [0.032, 0.038, 0.055], cloudB: [0.34, 0.27, 0.27], rim: [1.3, 0.75, 0.42], halo: [1.0, 0.7, 0.42], disc: 0.7, fire: 0.35, band: [0.9, 0.5, 0.24], fig: [0.15, 0.12, 0.09], exp: 1.3,
       below: [0.02, 0.022, 0.026], cover: 0.05, storm: false, rain: 0.35, rainVol: 0.6 }
   };
   K.moonDir = new THREE.Vector3(); K.fogColor = new THREE.Color();
@@ -46,6 +46,7 @@
   K.init = (mood) => {
     const S = MO.R.scene, Q = K.mood = MO.mood = MOODS[mood] || MOODS.night, v3 = (a) => ({ value: new THREE.Vector3(a[0], a[1], a[2]) });
     MO.shared.uFig.value.set(Q.fig[0], Q.fig[1], Q.fig[2]);      // the rim of light on figures (tex.js)
+    MO.R.exposure = Q.exp || 1;      // how bright the frame is made before the tone curve (night was a little too dark to read until December 2026)
     K.moonDir.fromArray(Q.sun).normalize(); K.fogColor.fromArray(Q.fog);
     const mat = K.mat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
       vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',

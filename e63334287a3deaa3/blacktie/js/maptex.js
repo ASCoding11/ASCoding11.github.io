@@ -469,7 +469,7 @@
     function arr(d, n, srgb) {
       var t = new T.DataArrayTexture(d, n, n, L);
       t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping;
-      t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = low ? 2 : 4;
+      t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = R.aniso || 4;
       if (srgb) t.encoding = T.sRGBEncoding;
       t.needsUpdate = true; return t;
     }

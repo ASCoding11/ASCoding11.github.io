@@ -92,7 +92,7 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 #resRows{margin-bottom:18px}
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 /* ---------- HUD */
-#hud{position:fixed;inset:0;pointer-events:none;z-index:10;font-family:var(--f-ui);text-shadow:0 1px 3px rgba(0,0,0,.6);zoom:var(--ui,1)}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10;font-family:var(--f-ui);text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.4);zoom:var(--ui,1)}
 .fade{opacity:var(--fade);transition:opacity .2s}
 #cross{position:absolute;left:50%;top:50%;width:0;height:0;--gap:8px;opacity:0;transition:opacity .12s}
 #cross.on{opacity:1}
@@ -131,19 +131,19 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 #wName{font:600 14px var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
 #wAmmo{font:600 30px/1 var(--f-cond)} #wAmmo b{font-size:38px} #wAmmo em{font:600 13px var(--f-cond);color:var(--gold);font-style:normal;letter-spacing:.1em;text-transform:uppercase}
 #wThrow{font:500 12px var(--f-ui);color:var(--ink-dim);margin-top:2px}
-#alert{position:absolute;right:max(20px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;align-items:center;gap:6px;opacity:.5}
+#alert{position:absolute;right:max(20px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;align-items:center;gap:6px;opacity:.72}
 #alert.hot{opacity:1}
 #alert span{font:600 11px var(--f-cond);letter-spacing:.2em;margin-right:4px}
-#alert i{width:14px;height:14px;transform:rotate(45deg);border:2px solid rgba(255,255,255,.55);border-radius:2px}
+#alert i{width:14px;height:14px;transform:rotate(45deg);border:2px solid rgba(255,255,255,.7);border-radius:2px;background:rgba(10,15,28,.35);box-shadow:0 0 3px rgba(0,0,0,.5)}
 #alert i.on{background:var(--danger);border-color:#ffb3a8;box-shadow:0 0 10px rgba(224,74,60,.8);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.55}}
 #objective{position:absolute;left:max(20px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));max-width:min(440px,60vw);opacity:0;transition:opacity .4s}
 #objective.on{opacity:1}
-#objective b{display:block;font:700 22px/1.15 var(--f-title)} #objective span{display:block;font-size:13px;color:var(--ink-dim);margin-top:2px}
+#objective b{display:block;font:700 22px/1.15 var(--f-title)} #objective span{display:block;font-size:13px;color:rgba(246,241,231,.86);margin-top:2px}
 #prompt{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);font:600 15px var(--f-ui);background:rgba(10,15,28,.55);padding:6px 14px;border-radius:999px;opacity:0;transition:opacity .2s;white-space:nowrap}
 #prompt.on{opacity:1}
 #subs{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);text-align:center;font-size:15px;width:min(720px,90vw)}
-#subs div{margin-top:4px}
+#subs div{display:table;margin:4px auto 0;padding:3px 12px;border-radius:6px;background:rgba(10,15,28,.6)}
 #toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);font:600 16px var(--f-cond);letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .25s}
 #toast.on{opacity:1}
 #dmgDir{position:absolute;left:50%;top:50%}
@@ -151,8 +151,12 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 @keyframes arcf{to{opacity:0}}
 /* a red edge to the view: a pulse when you are hit, and it stays (deeper as health falls) under 40 health */
 #hurt{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(150,16,16,.42) 82%,rgba(120,8,8,.7) 100%)}
-#aware{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:34px;height:20px;opacity:0;--k:0}
-#aware::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #fff;background:linear-gradient(to top,var(--warn) calc(var(--k)*100%),transparent 0)}
+/* a guard noticing you: an eye on a ring round the middle of the screen, on the side the guard is on, filling as
+   they grow sure; the pointer outside it turns red just before they raise the alarm */
+#aware{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;--a:0deg;transform:rotate(var(--a))}
+#aware svg{position:absolute;left:-22px;top:-14px;overflow:visible;transform:translateY(-122px) rotate(calc(-1*var(--a)));filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}
+#aware b{position:absolute;left:-8px;top:-158px;border:8px solid transparent;border-top:0;border-bottom:10px solid var(--warn);filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}
+#aware.hot b{border-bottom-color:var(--danger)} #aware.hot path{stroke:#ffb3a8}
 #fps{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:50;font:12px monospace;background:rgba(0,0,0,.5);padding:2px 6px}
 /* ---------- weapon wheel */
 #wheel{zoom:var(--ui,1);position:fixed;left:50%;top:50%;width:min(560px,92vw,92vh);height:min(560px,92vw,92vh);transform:translate(-50%,-50%);z-index:20;display:none;pointer-events:auto}
@@ -217,7 +221,7 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
   <div id="cross"><i></i><i></i><i></i><i></i><i></i></div>
   <div id="hitmark"></div>
   <div id="dmgDir"></div>
-  <div id="aware"></div>
+  <div id="aware"><b></b><svg viewBox="0 0 44 28" width="44" height="28"><defs><linearGradient id="awG" x1="0" y1="1" x2="0" y2="0"><stop id="awS1" offset="0" stop-color="#e8c547"/><stop id="awS2" offset="0" stop-color="rgba(16,22,36,.6)"/></linearGradient></defs><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z" fill="url(#awG)" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="14" r="4.4" fill="#fff"/></svg></div>
   <div id="objective"></div>
   <div id="alert"><span>ALERT</span><i></i><i></i><i></i><i></i><i></i></div>
   <div id="bl"><canvas id="minimap" width="220" height="220"></canvas>

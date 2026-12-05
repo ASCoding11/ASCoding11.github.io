@@ -12,11 +12,15 @@
 
   H.init = function () {
     H.el = { hud: $('hud'), cross: $('cross'), hit: $('hitmark'), hp: $('hpFill'), ar: $('arFill'), alert: $('alert'), wname: $('wName'), ammo: $('wAmmo'), thr: $('wThrow'),
-      obj: $('objective'), prompt: $('prompt'), sub: $('subs'), toast: $('toast'), dmg: $('dmgDir'), wheel: $('wheel'), mm: $('minimap'), stam: $('stamina'), stealth: $('stealthTag'), aware: $('aware') };
+      obj: $('objective'), prompt: $('prompt'), sub: $('subs'), toast: $('toast'), dmg: $('dmgDir'), wheel: $('wheel'), mm: $('minimap'), stam: $('stamina'), stealth: $('stealthTag'), aware: $('aware'), awS1: $('awS1'), awS2: $('awS2') };
     H.mmCtx = H.el.mm.getContext('2d');
     // the hit marker pops (scales in, then fades): white for a hit, gold for a head shot, red for the last one
     RP.on('hitmark', function (k) { var hm = H.el.hit; hm.className = ''; void hm.offsetWidth; hm.className = 'on ' + k; clearTimeout(H._hm); H._hm = setTimeout(function () { hm.className = ''; }, k === 'kill' ? 340 : 240); RP.Audio.ui(k === 'kill' ? 'kill' : 'hit'); H.lastAction = RP.G.time; });
-    RP.on('sub', function (text, dur) { H.subs.push({ text: text, t: dur || 2.5 }); if (H.subs.length > 3) H.subs.shift(); renderSubs(); });
+    RP.on('sub', function (text, dur) {
+      // two guards saying the same line at once show it once
+      for (var i = 0; i < H.subs.length; i++) if (H.subs[i].text === text) { H.subs[i].t = Math.max(H.subs[i].t, dur || 2.5); return; }
+      H.subs.push({ text: text, t: dur || 2.5 }); if (H.subs.length > 3) H.subs.shift(); renderSubs();
+    });
     RP.on('toast', function (text) { H.el.toast.textContent = text; H.el.toast.classList.add('on'); H.toastT = 2.2; });
     RP.on('hurt', function (p, info) {
       H.lastAction = RP.G.time; H.hurtK = Math.min(0.75, (H.hurtK || 0) + 0.4);
@@ -152,9 +156,15 @@
     else if (p.state === 'cover') pr = keyName('cover') + ' Leave cover' + (p.cover && p.cover.low ? ' · ' + keyName('jump') + ' Vault' : '');
     e.prompt.textContent = pr; e.prompt.classList.toggle('on', !!pr);
     // nearest suspicious guard: an awareness pointer
-    var aw = 0; RP.G.guards.forEach(function (g) { if (g.alive && g.state !== 'combat') aw = Math.max(aw, g.aware); });
-    e.aware.style.opacity = aw > 0.05 && RP.Alert.level === 0 ? Math.min(1, aw * 1.4) : 0;
-    e.aware.style.setProperty('--k', Math.min(1, aw).toFixed(2));
+    var aw = 0, ag = null; RP.G.guards.forEach(function (g) { if (g.alive && g.state !== 'combat' && g.aware > aw) { aw = g.aware; ag = g; } });
+    var awOn = aw > 0.05 && RP.Alert.level === 0 && ag;
+    e.aware.style.opacity = awOn ? Math.min(1, 0.35 + aw * 1.2) : 0;
+    if (awOn) {
+      var k = Math.min(1, aw).toFixed(3), aa = Math.atan2(ag.pos.x - p.pos.x, ag.pos.z - p.pos.z) - RP.Cam.yaw;
+      e.aware.style.setProperty('--a', (-aa * 180 / Math.PI).toFixed(1) + 'deg');
+      e.awS1.setAttribute('offset', k); e.awS2.setAttribute('offset', k);
+      e.aware.classList.toggle('hot', aw > 0.75);
+    }
     // subtitles
     var ch = false;
     for (var i = H.subs.length - 1; i >= 0; i--) { H.subs[i].t -= dt; if (H.subs[i].t <= 0) { H.subs.splice(i, 1); ch = true; } }

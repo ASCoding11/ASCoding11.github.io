@@ -220,9 +220,12 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
 ` + (o.fnormal || ''));
       // Figures (the only skinned meshes) get a thin rim of the mood's light on the edges turned away from you, more on what
       // faces the sky: at night a soldier is otherwise a black shape against a black hedge, and he is what you must see first.
+      // The rim is the colour of what he wears lit by that light (not the light's own colour added on top, which made soldiers
+      // glow pale blue like ghosts until December 2026), and only on the edge.
       f = f.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
-  if (vFig > 0.5) { float rimF = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 2.1); vec3 wNf = inverseTransformDirection(normal, viewMatrix);
-    reflectedLight.directDiffuse += uFig * (1.6 * rimF * (0.45 + 0.55 * saturate(wNf.y * 0.6 + 0.5)) + 0.07); }      // (and a trace of it all over, so he is never quite as black as what is behind him)
+  if (vFig > 0.5) { float rimF = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 3.0); vec3 wNf = inverseTransformDirection(normal, viewMatrix);
+    vec3 cloth = mix(vec3(dot(diffuseColor.rgb, vec3(0.333))), diffuseColor.rgb, 0.8) * 3.2;
+    reflectedLight.directDiffuse += uFig * cloth * (1.5 * rimF * (0.4 + 0.6 * saturate(wNf.y * 0.6 + 0.5)) + 0.12); }      // (and a little all over, so he is never quite as black as what is behind him)
 ` + (o.fend || ''));
       if (oneRead(m)) f = f.replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness * texelRoughness.b;').replace('#include <aomap_fragment>', AO1);
       if (LB1 !== LB0) f = f.replace('#include <lights_fragment_begin>', LB1);
