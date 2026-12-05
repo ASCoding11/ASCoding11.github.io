@@ -653,6 +653,9 @@
     const sh = new Float32Array(n * 2);
     for (let i = 0; i < n; i++) { const v = SHINE[b.reg[i]]; sh[i * 2] = v[0]; sh[i * 2 + 1] = v[1]; }
     g.setAttribute('shine', new THREE.BufferAttribute(sh, 2));
+    const wt = new Float32Array(n);
+    for (let i = 0; i < n; i++) wt[i] = WETR[b.reg[i]];
+    g.setAttribute('wet', new THREE.BufferAttribute(wt, 1));
     g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(b.bi), 4));
     g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(b.bw), 4));
     g.setIndex(b.idx);
@@ -670,22 +673,29 @@
   // nearly flat, so a highlight would grey the whole iris at once instead of making a small glint.
   const SHINE = [[0.06, 16], [0, 1], [0, 1], [0, 1], [0.18, 24], [0.2, 28], [0.05, 20], [0, 1], [0, 1], [0, 1],
     [0.1, 30], [0.9, 40], [0, 1], [0, 1], [0.15, 22], [0, 1], [0.1, 16], [0, 1]];
+  // how much each region shows a soaking (same order): cloth darkens most and takes a sheen, hair nearly as much, leather
+  // and skin a little; eyes and metal not at all. How wet the whole contender is (c.wetK) comes in as the uniform uWet.
+  const WETR = [0.3, 1, 1, 1, 0.55, 0.45, 0.85, 0, 0, 0, 0.2, 0, 0.6, 1, 0.75, 1, 0.6, 0.4];
   // cloth and skin: matt shading, softened so the dark side isn't a hard line, plus a little sky light on the edges and a
-  // highlight from the sun as strong as the region's shine (the animals share it; their shine comes from fauna.js, and
+  // highlight from the sun as strong as the region's shine (when wet: darker, a broader highlight, and the sky caught in
+  // the film of water on the edges) (the animals share it; their shine comes from fauna.js, and
   // the highlight is kept clear of pow(0, 0), which some graphics cards make a black speck)
   let wrapChunk = null;
   function material() {
     const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+    m.userData.wet = { value: 0 };          // how wet this contender is (rig.js sets it from c.wetK; the animals stay dry)
     m.onBeforeCompile = sh => {
       sh.uniforms.uRim = B.rim;
       if (wrapChunk == null && THREE.ShaderChunk && THREE.ShaderChunk.lights_lambert_pars_fragment) {
         wrapChunk = THREE.ShaderChunk.lights_lambert_pars_fragment.replace(/float dotNL\s*=\s*saturate\(\s*dot\(\s*geometryNormal\s*,\s*directLight\.direction\s*\)\s*\)\s*;/, 'float dotNL = saturate( dot( geometryNormal, directLight.direction ) * 0.66 + 0.34 );')
-          .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * vShine.x * pow( max( dot( geometryNormal, hv ), 1e-4 ), max( vShine.y, 1.0 ) ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
+          .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); float wk = uWet * vWet; reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * ( vShine.x + 0.3 * wk ) * pow( max( dot( geometryNormal, hv ), 1e-4 ), max( mix( vShine.y, 22.0, wk ), 1.0 ) ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
       }
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nvarying vec2 vShine;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine;');
-      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nvarying vec2 vShine;');
+      sh.uniforms.uWet = m.userData.wet;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute float wet;\nvarying vec2 vShine;\nvarying float vWet;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wet;');
+      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nvarying vec2 vShine;\nvarying float vWet;')
+        .replace('#include <color_fragment>', '#include <color_fragment>\n{ diffuseColor.rgb *= 1.0 - 0.42 * uWet * vWet; }');
       if (wrapChunk) f = f.replace('#include <lights_lambert_pars_fragment>', wrapChunk);
-      sh.fragmentShader = f.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n{ float rk = 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ); totalEmissiveRadiance += diffuseColor.rgb * uRim * ( rk * rk * rk ) * ( 0.6 + 0.4 * normal.y ); }');
+      sh.fragmentShader = f.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n{ float rk = 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ), r3 = rk * rk * rk; totalEmissiveRadiance += ( diffuseColor.rgb + 0.55 * rk * uWet * vWet ) * uRim * r3 * ( 0.6 + 0.4 * normal.y ); }');
     };
     m.customProgramCacheKey = () => 'hk-body';
     return m;

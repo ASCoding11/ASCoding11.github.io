@@ -253,6 +253,18 @@
     }
     return null;
   };
+  // How hard it is raining at a spot, 0 to 1: under a stormfront's cloud, as it builds and passes (people out in it get
+  // wet: rig.js)
+  A.rainAt = function (x, z, t) {
+    let k = 0;
+    for (let i = 0; i < events.length; i++) {
+      const e = events[i];
+      if (e.kind !== 'storm' || !e.placed || e.done || t < e.ta) continue;
+      const d = Math.hypot(x - e.x, z - e.z);
+      if (d < e.r + 4) k = Math.max(k, smooth(e.ta, e.ts - 2, t) * (1 - smooth(e.te, e.te + 8, t)) * smooth(e.r + 4, e.r - 6, d));
+    }
+    return k;
+  };
   // The nearest thing going on, for the HUD line and the compass (null when the arena is quiet).
   A.nearest = function (x, z, t) {
     let best = null, bd = 1e9;
