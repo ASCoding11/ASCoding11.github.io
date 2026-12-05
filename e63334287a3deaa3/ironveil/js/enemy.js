@@ -8,6 +8,11 @@
    bursts, push forward). Sight is a cone with line of sight; a gunshot is heard; a soldier who spots you shouts to
    those nearby. Only three may shoot at once, so a crowd never fires as one. Hits are tested against spheres and
    capsules, not the mesh.
+   Fair fire: every round he fires is checked at that moment against what is between his gun and you. It goes to your
+   chest, or your head when only that shows over cover; with both behind cover it goes into the cover. Nothing else
+   of you counts (not a shoulder past a corner), so he never hits you while your own view of him is blocked. One
+   glimpse holds him on you for a moment in a fight (`losHold`), so you half round a corner do not make him lower and
+   raise his gun every few frames; lose him for longer and he takes a moment to bring his aim back (`reacquire`).
    A post marked `mg` is a machine-gunner: he stays low on his gun behind the sandbags, covers an arc either side of
    the way he faces (and sees further along it), and fires long bursts that count for little each. He cannot turn
    the gun outside the arc: come at him from the side or behind and he only reacts when you are close, by leaving
@@ -35,6 +40,8 @@
     accK: { r: 1, s: 0.55, mg: 0.4 },                       // how each weapon scales that chance
     first: 0.45,                                            // his first shot at you is this much less likely to hit: a deliberate early miss
     stagger: 0.35,                                          // seconds a hit that does not kill puts off his next shot
+    losHold: 0.35,                                          // seconds one glimpse of you keeps him on you in a fight (no gun raised and lowered at a corner)
+    reacquire: 0.15,                                        // seconds, after losing you for longer, before his first shot once his aim is back on you
     tokens: 3,                                              // how many may be shooting at once (machine-gunners are not counted)
     fall: { push: 12, base: 6, perDmg: 0.19, melee: 15, blast: [2.5, 5.5] }      // how hard the killing hit shoves the body (js/ragdoll.js): a hit that says nothing more; a bullet: base + its damage * perDmg; a rifle butt; a blast: at its edge, plus up to this much more at its middle (metres a second)
   };
@@ -299,7 +306,15 @@
     return IK.qb;
   }
 
-  const hit = {}, tmp = { x: 0, z: 0 }, HV = new THREE.Vector3(), HIT0 = {};
+  const hit = {}, tmp = { x: 0, z: 0 }, HV = new THREE.Vector3(), HIT0 = {}, AIMPT = { x: 0, y: 0, z: 0 };
+  /* where on the player a soldier looks and shoots, as heights below your eye (less when you lie flat): he sees your
+     face; a round goes to your chest, else your head. Only these, so you are never hit where your own view is blocked. */
+  const SIGHT = [0.15], ROUND = [0.35, 0.1];
+  /* the first of those points with a clear line (hedges block it) from x, y, z; its place goes in out; false when none */
+  const firstClear = (x, y, z, list, out) => {
+    const P = MO.player, px = P.pos.x, pz = P.pos.z, e = P.pos.y + P.eye, k = MO.lerp(1, 0.35, P.proneK);
+    for (let i = 0; i < list.length; i++) { const ty = e - list[i] * k; if (MO.phys.los(x, y, z, px, ty, pz)) { if (out) { out.x = px; out.y = ty; out.z = pz; } return true; } }
+    return false; };
   class Soldier {
     constructor(kind, x, z, o) {
       o = o || {}; this.kind = kind; this.x = x; this.z = z; this.h = o.face || 0; this.hp = T.hp[kind] || T.hp.r; this.alive = true;
@@ -307,7 +322,7 @@
       this.cover = null; this.duck = 0; this.wantDuck = false; this.noLosT = 0; this.nade = !this.mg && Math.random() < 0.65 ? 1 : 0;
       this.state = o.state || (o.path ? 'patrol' : 'idle'); this.post = { x: x, z: z, face: o.face || 0 }; this.route = o.path || null; this.ri = 0; this.wait = o.lag || 0;
       this.aware = 0; this.seen = { x: 0, z: 0, t: -99 }; this.path = null; this.pi = 0; this.repath = 0; this.speed = 0; this.ph = Math.random() * 6; this.aim = 0; this.crouch = 0; this.wantCrouch = false;
-      this.fireT = 1 + Math.random() * 1.5; this.burst = 0; this.tok = false; this.think = Math.random() * 0.2; this.strafeT = 2 + Math.random() * 3; this.flinch = 0; this.deadT = 0; this.vx = 0; this.vz = 0; this.kill = null; this.rag = null; this.los = false; this.first = true; this.shoutT = 0; this.searchT = 0; this.pitch = 0; this.noPathT = 0; this.stT = 0; this.stD = 0; this.stN = 0; this.stAt = -99;
+      this.fireT = 1 + Math.random() * 1.5; this.burst = 0; this.tok = false; this.think = Math.random() * 0.2; this.strafeT = 2 + Math.random() * 3; this.flinch = 0; this.deadT = 0; this.vx = 0; this.vz = 0; this.kill = null; this.rag = null; this.los = false; this.sawT = -99; this.first = true; this.shoutT = 0; this.searchT = 0; this.pitch = 0; this.noPathT = 0; this.stT = 0; this.stD = 0; this.stN = 0; this.stAt = -99;
       this.y = MO.phys.floor(x, 0, z, 0.2);        // feet height: the ground, or a low raised floor such as a bridge deck
       const body = makeBody(kind); this.group = body.group; this.b = body.b; this.sh = body.shadow; this.group.position.set(x, this.y, z); this.group.rotation.y = this.h; MO.R.scene.add(this.group);
       if (this.mg) this.b.gun.scale.setScalar(0.001);        // his hands are on the nest's gun, not a rifle of his own
@@ -344,9 +359,12 @@
         const fx = Math.sin(this.h), fz = Math.cos(this.h), dot = d > 0.01 ? (dx * fx + dz * fz) / d : 1;
         const range = (this.state === 'combat' ? 70 : this.mg ? 50 : 34) * (P.proneK > 0.5 ? 0.38 : P.crouchK > 0.5 ? 0.62 : 1) * (1 + 0.5 * P.noise);
         const inArc = !this.hold || d < 2.5 || Math.abs(MO.angDiff(this.post.face, Math.atan2(dx, dz))) < this.arc;
-        this.los = P.alive && inArc && d < range && (dot > (this.state === 'combat' ? -0.3 : 0.25) || d < 2.5) && MO.phys.los(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4, this.z, px, P.pos.y + P.eye - 0.15, pz);
-        if (this.los && MO.mission.state === 'intro' && this.state !== 'combat') this.los = false;     // nobody notices you during the opening title
-        if (this.los) { this.seen.x = px; this.seen.z = pz; this.seen.t = MO.time;
+        const fight = this.state === 'combat';
+        let see = P.alive && inArc && d < range && (dot > (fight ? -0.3 : 0.25) || d < 2.5) && firstClear(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4, this.z, SIGHT, null);
+        if (see && MO.mission.state === 'intro' && !fight) see = false;     // nobody notices you during the opening title
+        if (see) this.sawT = MO.time;
+        this.los = see || fight && MO.time - this.sawT < T.losHold;      // one glimpse holds him on you for a moment (see the top of this file)
+        if (see) { this.seen.x = px; this.seen.z = pz; this.seen.t = MO.time;
           if (this.state !== 'combat') { this.aware += (0.14 + 0.06) * (2.6 / Math.max(0.35, d / 9)) * (P.proneK > 0.5 ? 0.3 : P.crouchK > 0.5 ? 0.55 : 1) * (1 + P.noise); if (this.aware >= 1) { this.alert(px, pz, true); EN.shout(this.x, this.z, 30, px, pz); MO.emit('spotted', this); } } }
         else if (this.state !== 'combat') this.aware = Math.max(0, this.aware - 0.05);
         if (this.state !== 'combat' && P.noise > 0.8 && d < 9 && P.alive) this.alert(px, pz, false);
@@ -421,7 +439,7 @@
         if (this.fireT <= 0) { if (!this.tok && (EN.tokens < T.tokens || this.mg)) { this.tok = true; EN.tokens++; this.burst = this.mg ? T.burst.mg[0] + ((Math.random() * T.burst.mg[1]) | 0) : this.kind === 's' ? T.burst.s : 1; }
           if (this.tok) { this.shoot(d); this.burst--; if (this.burst > 0) this.fireT = T.cyclic[this.mg ? 'mg' : 's']; else { const g = T.again[wk(this)]; this.tok = false; EN.tokens--; this.fireT = g[0] + Math.random() * g[1]; } }
           else this.fireT = 0.25; } }
-      else if (this.tok) { this.tok = false; EN.tokens--; }
+      else if (this.tok) { this.tok = false; EN.tokens--; this.fireT = Math.max(this.fireT, T.reacquire); }      // lost you mid-burst: no fresh burst the instant you show again
       this.flinch = Math.max(0, this.flinch - dt * 4);
       this.pose(dt, sp, d);
       // where the head and chest really are this frame, for hit tests (the head moves forward when aiming and kneeling)
@@ -431,11 +449,14 @@
     shoot(d) {
       const P = MO.player, A = MO.audio, my = this.y + 1.42 - this.crouch * 0.45, mx = this.x + Math.sin(this.h) * 0.7, mz = this.z + Math.cos(this.h) * 0.7;
       let p = MO.clamp(T.acc.near - d * T.acc.perM, T.acc.min, T.acc.max) * (P.speed > 4.5 ? 0.55 : 1) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.8 : 1) * (this.first ? T.first : 1) * T.accK[wk(this)] * (MO.diffK || 1); this.first = false;
-      const ty = P.pos.y + P.eye - 0.35; let hx = P.pos.x, hy = ty, hz = P.pos.z; const good = Math.random() < p;
-      if (!good) { const a = Math.random() * 6.28, r = 0.6 + Math.random() * 1.6; hx += Math.cos(a) * r; hy += (Math.random() - 0.4) * 1.3; hz += Math.sin(a) * r; }
-      let dx = hx - mx, dy = hy - my, dz = hz - mz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
+      // checked now, not when he last looked: the first part of you with a clear line from his gun, or (all of you behind cover) the round goes into it
+      const open = firstClear(this.x, my, this.z, ROUND, AIMPT); if (!open) { AIMPT.x = P.pos.x; AIMPT.y = P.pos.y + P.eye - 0.35 * MO.lerp(1, 0.35, P.proneK); AIMPT.z = P.pos.z; }
+      let hx = AIMPT.x, hy = AIMPT.y, hz = AIMPT.z; const good = open && Math.random() < p;
+      if (open && !good) { const a = Math.random() * 6.28, r = 0.6 + Math.random() * 1.6; hx += Math.cos(a) * r; hy += (Math.random() - 0.4) * 1.3; hz += Math.sin(a) * r; }
+      const ox = open ? mx : this.x, oz = open ? mz : this.z;      // into cover: traced from his body, so it stops on the cover even with the muzzle past a corner
+      let dx = hx - ox, dy = hy - my, dz = hz - oz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
       if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, false); P.damage(T.dmg[wk(this)], this.x, this.z); }
-      else { const far = MO.phys.ray(mx, my, mz, dx, dy, dz, 120, hit, true) ? hit.t : 120; MO.fx.tracer(mx, my, mz, mx + dx * far, my + dy * far, mz + dz * far, false);
+      else { const far = MO.phys.ray(ox, my, oz, dx, dy, dz, 120, hit, true) ? hit.t : 120; if (open || far > 0.9) MO.fx.tracer(mx, my, mz, ox + dx * far, my + dy * far, oz + dz * far, false);
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); }
         if (far > l - 1) A && A.play('whiz', { x: hx, y: hy, z: hz, vol: 0.8 }); }
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
