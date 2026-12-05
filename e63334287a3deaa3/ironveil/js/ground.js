@@ -25,7 +25,7 @@
       uFlow: { value: new THREE.Vector2(flow ? flow[0] : 0, flow ? flow[1] : 0.6) } };      // the current, metres a second (x, z)
     const m = new THREE.MeshStandardMaterial({ map: cob.map, normalMap: cob.normal, roughnessMap: cob.orm, roughness: 1, metalness: 0 });
     MO.patchStd(m, { wet: 0, key: 'ground', own: true, uniforms: U,
-      fpars: `uniform sampler2D tMask, tMudA, tMudO, tMudN, tGrassA, tRefl; uniform mat4 uReflM; uniform float uGSize, uTime, uPlanar; uniform vec2 uFlow; vec3 gNts; float gPud;
+      fpars: `uniform sampler2D tMask, tMudA, tMudO, tMudN, tGrassA, tRefl; uniform mat4 uReflM; uniform float uGSize, uTime, uPlanar; uniform vec2 uFlow; vec3 gNts; float gPud, gSpec;
         float gh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
         vec2 ripple(vec2 p, float t){ vec2 acc = vec2(0.0);
           for (int l = 0; l < 3; l++) { float sc = l == 0 ? 2.1 : (l == 1 ? 3.7 : 6.3); vec2 q = p * sc + float(l) * 13.1, c = floor(q), f = fract(q) - 0.5;
@@ -44,8 +44,8 @@
         float depth = (0.5 - mk.r) * 0.6 + (0.45 - hgt) * 0.085 + (vn3(vec3(g * 0.55, 5.0)) - 0.55) * 0.07 - gr * 0.05 + riv * 0.4;
         float pud = smoothstep(0.0, 0.03, depth) * uWet, soak = smoothstep(-0.07, 0.0, depth) * uWet, damp = uWet * (0.55 + 0.45 * smoothstep(-0.3, -0.05, depth));
         alb *= mix(1.0, 0.62, damp) * mix(1.0, 0.72, soak) * mix(1.0, 0.45, pud);
-        rgh = mix(rgh, 0.5 + 0.3 * (rgh - 0.5) + 0.12 * hb, damp * (1.0 - 0.8 * gr)); rgh = mix(rgh, 0.2, soak); rgh = mix(rgh, 0.045, pud);
-        nts = normalize(mix(nts, vec3(0.0, 0.0, 1.0), soak * 0.6)); nts = normalize(mix(nts, vec3(0.0, 0.0, 1.0), pud));
+        rgh = mix(rgh, 0.5 + 0.3 * (rgh - 0.5) + 0.12 * hb, damp * (1.0 - 0.8 * gr)); rgh = mix(rgh, mix(0.2, 0.42, gr), soak); rgh = mix(rgh, 0.045, pud);
+        nts = normalize(mix(nts, vec3(0.0, 0.0, 1.0), soak * 0.6 * (1.0 - 0.6 * gr))); nts = normalize(mix(nts, vec3(0.0, 0.0, 1.0), pud));
         float dist = length(vViewPosition);
         if (pud > 0.0 && dist < 34.0) { vec2 rp = ripple(g, uTime) * pud * smoothstep(34.0, 8.0, dist); nts = normalize(nts + vec3(rp * 0.35, 0.0)); }      // (rain rings only where there is a puddle near enough to see them: the sum is skipped everywhere else)
         rgh += pud * smoothstep(8.0, 34.0, dist) * 0.05;
@@ -55,12 +55,18 @@
           vec2 sl = vec2(h0 - vn3(vec3(q + vec2(e, 0.0), 2.0)), h0 - vn3(vec3(q + vec2(0.0, e), 2.0))) * 1.1 + vec2(k0 - vn3(vec3(q2 + vec2(e, 0.0), 4.0)), k0 - vn3(vec3(q2 + vec2(0.0, e), 4.0))) * 0.5;
           nts = normalize(nts + vec3(sl * riv, 0.0)); alb = mix(alb, vec3(0.011, 0.015, 0.012), riv * 0.85); rgh = mix(rgh, 0.075, riv); }
         diffuseColor.rgb = alb; roughnessFactor = clamp(rgh, 0.04, 1.0); metalnessFactor = 0.0;
-        normal = normalize((viewMatrix * vec4(nts.x, nts.z, nts.y, 0.0)).xyz); gNts = nts; gPud = max(pud, soak * 0.5); }`,
+        normal = normalize((viewMatrix * vec4(nts.x, nts.z, nts.y, 0.0)).xyz); gNts = nts; gPud = max(pud, soak * 0.5); gSpec = mix(1.0, 0.35, gr * (1.0 - pud) * (1.0 - riv)); }`,
       fend: `if (uPlanar > 0.5) { vec4 rq = uReflM * vec4(vWP, 1.0); vec2 ruv = rq.xy / rq.w + gNts.xy * 0.035;
         vec3 rc = min(textureLod(tRefl, ruv, roughnessFactor * 7.0).rgb, vec3(3.0));
         float fres = 0.025 + 0.975 * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 5.0);
         float mirror = smoothstep(0.36, 0.06, roughnessFactor);
         reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, rc * fres, mirror); }` });
+    // grass keeps gSpec of the moon's highlight (its blades shade the rest; a flat shiny plane facing a low moon showed a big
+    // white patch that read as snow or ice until December 2026). Only what the directional light adds to the shine is
+    // scaled, so lamps, fires and flashes still glint on wet grass; if three's light loop ever changes, it is left as it is.
+    { const ob = m.onBeforeCompile, a = '#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )', e = '#if ( NUM_RECT_AREA_LIGHTS > 0 ) && defined( RE_Direct_RectArea )';
+      m.onBeforeCompile = (sh, r) => { ob(sh, r); const f = sh.fragmentShader;
+        if (f.indexOf(a) > 0 && f.indexOf(e) > f.indexOf(a)) sh.fragmentShader = f.replace(a, 'vec3 gS0 = reflectedLight.directSpecular;\n' + a).replace(e, 'reflectedLight.directSpecular = gS0 + (reflectedLight.directSpecular - gS0) * gSpec;\n' + e); }; }
     const geo = new THREE.PlaneGeometry(700, 700, 1, 1); geo.rotateX(-Math.PI / 2);
     const mesh = G.mesh = new THREE.Mesh(geo, m); mesh.receiveShadow = true; mesh.matrixAutoUpdate = false; R.scene.add(mesh);
     if (planar) {
