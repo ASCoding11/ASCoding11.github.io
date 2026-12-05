@@ -65,7 +65,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .ib:active{transform:translateY(1px)}
 .ib.on{background:var(--ink);color:#fff}
 #power{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(320px,70vw);height:16px;border-radius:999px;background:rgba(255,251,242,.9);box-shadow:0 4px 14px rgba(20,40,30,.2);overflow:hidden}
-#power i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#36b36a,#ffc93c 60%,#ff6b57)}
+#power i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#36b36a,#ffc93c 60%,#ff6b57);transition:opacity .12s}
+#power.idle i{opacity:.35} /* too short to putt: letting go here cancels */
 #hint{position:absolute;left:50%;bottom:calc(56px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(520px,calc(100% - 24px));text-align:center;font-weight:800;font-size:14px;padding:8px 14px;border-radius:12px;background:rgba(28,42,34,.78);color:#fff}
 #banner{position:absolute;left:0;right:0;top:28%;text-align:center;pointer-events:none;opacity:0;transform:scale(.85);transition:opacity .25s,transform .25s}
 #banner.show{opacity:1;transform:none}
@@ -99,6 +100,13 @@ input.t{width:100%;height:44px;border:2px solid var(--line);border-radius:12px;p
 .btn.ghost{background:var(--paper-2)}
 .btn:disabled{opacity:.5;cursor:default}
 .btn:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+/* hover feedback for mouse users only (touch screens would keep it stuck on after a tap) */
+@media (hover:hover) and (pointer:fine){
+  .btn,.ib,.sw button{transition:filter .12s,transform .12s}
+  .btn:hover:not(:disabled),.ib:hover{filter:brightness(1.06)}
+  .btn:not(.cta):not(.alt):hover:not(:disabled),.ib:not(.on):hover{filter:brightness(.96)}
+  .sw button:hover{transform:scale(1.12)}
+}
 #netMsg{min-height:20px;margin:10px 0 0;font-weight:800;font-size:13px;color:var(--ink-2)}
 #netMsg.err{color:#c2331f}
 details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
@@ -107,7 +115,7 @@ details.how ul{margin:8px 0 0;padding-left:18px;font-weight:700;font-size:14px;c
 details.how li{margin:3px 0}
 .chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:800;font-size:14px;color:var(--ink-2)}
 .chk input{width:18px;height:18px}
-.daily{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;font-weight:800;font-size:13px;color:var(--ink-2)}
+.daily{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:-2px;font-weight:800;font-size:13px;color:var(--ink-2)}
 #lobbyList{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
 #lobbyList li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--paper-2);font-weight:800}
 #lobbyList i{width:12px;height:12px;border-radius:50%}
@@ -194,13 +202,13 @@ body.touch #hint{font-size:13px}
           <button class="btn alt" id="dailyBtn" type="button">Daily hole</button>
           <button class="btn ghost" id="quick" type="button">Quick match</button>
         </div>
+        <div class="daily" id="dailyLine"></div>
         <label class="f" for="room">Room code (friends type the same one)</label>
         <div class="row">
           <input class="t" id="room" maxlength="17" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="e.g. tee-412">
           <button class="btn ghost" id="joinRoom" type="button">Play in room</button>
         </div>
       </div>
-      <div class="daily" id="dailyLine"></div>
       <p id="netMsg" role="status"></p>
       <label class="chk"><input type="checkbox" id="sound"> Sound</label>
       <details class="how" id="howMenu">
@@ -280,6 +288,7 @@ function dayKey(d){d=d||new Date();return d.getFullYear()*10000+(d.getMonth()+1)
 function prevDay(k){const d=new Date(Math.floor(k/10000),Math.floor(k/100)%100-1,k%100);d.setDate(d.getDate()-1);return dayKey(d)}
 
 const COLORS=['#ff6b57','#3b82f6','#ffc93c','#a855f7','#22c55e','#ec4899','#14b8a6','#f97316'];
+const COLOR_NAMES=['Coral','Blue','Yellow','Purple','Green','Pink','Teal','Orange'];
 const touchUI=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
 if(touchUI)document.body.classList.add('touch');
 
@@ -736,7 +745,9 @@ const dots=[];for(let i=0;i<7;i++){const d=new THREE.Mesh(new THREE.CircleGeomet
 let soundOn=store.get('sound',true)!==false,AC=null;
 function tone(f,dur,type,vol,slide){if(!soundOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);g.gain.setValueAtTime(vol||0.15,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur)}catch(e){}}
 const SFX={putt:p=>tone(300+p*200,0.08,'triangle',0.2,120),wall:v=>tone(180,0.05,'square',Math.min(0.08,0.02*v)),bump:()=>tone(520,0.12,'sine',0.16,900),
-  cup:()=>{tone(660,0.12,'sine',0.18);setTimeout(()=>tone(880,0.2,'sine',0.16),110)},splash:()=>tone(240,0.35,'sawtooth',0.07,60),out:()=>tone(200,0.25,'triangle',0.12,90)};
+  cup:()=>{tone(660,0.12,'sine',0.18);setTimeout(()=>tone(880,0.2,'sine',0.16),110)},splash:()=>tone(240,0.35,'sawtooth',0.07,60),out:()=>tone(200,0.25,'triangle',0.12,90),
+  lip:()=>tone(1250,0.05,'triangle',0.1,700),
+  cheer:()=>[784,988,1175,1568].forEach((f,i)=>setTimeout(()=>tone(f,0.16,'sine',0.13),260+i*90))};   // a little fanfare for under par
 
 // =====================================================================
 //  Game state
@@ -787,7 +798,7 @@ function penalty(kind){
 }
 function finishHole(sunk){
   const st=sunk?G.strokes:PICKUP;G.state='done';G.doneT=performance.now();ball.rest=true;
-  if(sunk){SFX.cup();stat('add','holes',1);if(st===1)stat('add','aces',1)}
+  if(sunk){SFX.cup();if(st<hole.par)SFX.cheer();stat('add','holes',1);if(st===1)stat('add','aces',1)}
   banner(scoreName(st,hole.par),sunk?st+' shot'+(st>1?'s':'')+' · par '+hole.par:'Picked up after '+MAX_SHOTS+' shots',2200);
   if(G.mode==='daily'){dailyDone(st);return}
   G.card[G.holeIdx]=st;
@@ -906,7 +917,7 @@ canvas.addEventListener('pointerdown',e=>{
   if(ptrs.size===2){if(drag&&drag.aim)cancelAim();const a=[...ptrs.values()];drag={pinch:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),dist:cam.dist};return}
   if(ptrs.size>2)return;
   const bs=ballScreen(),near=Math.hypot(e.clientX-bs.x,e.clientY-bs.y)<(touchUI?120:90);
-  if(canAim()&&near){drag={aim:true,sx:e.clientX,sy:e.clientY,p:0,dx:0,dz:0};$('power').hidden=false;aimG.visible=true}
+  if(canAim()&&near){drag={aim:true,sx:e.clientX,sy:e.clientY,p:0,dx:0,dz:0};$('powerFill').style.width='0%';$('power').classList.add('idle');$('power').hidden=false;aimG.visible=true}
   else drag={cam:true,x:e.clientX,y:e.clientY};
 });
 canvas.addEventListener('pointermove',e=>{
@@ -922,7 +933,7 @@ function updateAim(cx,cy){
   let dx,dz;if(a&&b){dx=a.x-b.x;dz=a.z-b.z}else{dx=Math.sin(cam.yaw);dz=Math.cos(cam.yaw)}
   if(Math.hypot(dx,dz)<1e-4){dx=Math.sin(cam.yaw);dz=Math.cos(cam.yaw)}
   drag.p=p;drag.dx=dx;drag.dz=dz;
-  $('powerFill').style.width=(p*100).toFixed(1)+'%';
+  $('powerFill').style.width=(p*100).toFixed(1)+'%';$('power').classList.toggle('idle',p<0.04);
 }
 function endPtr(e){
   ptrs.delete(e.pointerId);
@@ -945,7 +956,10 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.code]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 function toggleView(){cam.over=!cam.over;$('bView').classList.toggle('on',cam.over);if(cam.over&&drag&&drag.aim)cancelAim()}
-function toggleMenuConfirm(){if(G.mode==='online'){if(confirm('Leave this room?'))toMenu()}else toMenu()}
+function toggleMenuConfirm(){
+  if(G.mode==='online'){if(confirm('Leave this room?'))toMenu()}
+  else if(G.mode==='solo'&&G.state!=='over'&&(G.holeIdx>0||G.strokes>0)){if(confirm('Quit this round? Your scorecard so far will be lost.'))toMenu()}   // don't lose a round to a stray Esc
+  else toMenu()}
 $('bView').onclick=toggleView;$('bCard').onclick=()=>{if(G.cardOpen){if(G.state!=='over')hideCard()}else showCard(false,{user:1})};$('bMenu').onclick=toggleMenuConfirm;
 
 function updateCamera(dt){
@@ -1195,7 +1209,7 @@ function update(dt){
 function stepBall(ct){
   ball.event='';ball.hit=0;ball.bump=0;ball.rattle=0;
   simStep(hole,ball,DT,ct);
-  if(ball.hit>1.2)SFX.wall(ball.hit);if(ball.bump)SFX.bump();
+  if(ball.hit>1.2)SFX.wall(ball.hit);if(ball.bump)SFX.bump();if(ball.rattle)SFX.lip();
   if(G.state==='roll'){
     G.rollT+=DT;
     if(ball.event==='cup'){finishHole(true);return}
@@ -1233,7 +1247,7 @@ addEventListener('resize',resize);
 setInterval(()=>{if(!document.hidden||!Net.refs)return;try{hostTick();if(performance.now()-Net.hbT>2000)Net.upd({})}catch(err){console.error(err)}},1000);
 
 // ---- menu ----
-function renderSwatches(){$('swatches').innerHTML=COLORS.map(c=>'<button type="button" style="background:'+c+'" data-c="'+c+'" class="'+(c===myColor?'on':'')+'" aria-label="Colour"></button>').join('')}
+function renderSwatches(){$('swatches').innerHTML=COLORS.map((c,i)=>'<button type="button" style="background:'+c+'" data-c="'+c+'" class="'+(c===myColor?'on':'')+'" aria-pressed="'+(c===myColor)+'" aria-label="'+COLOR_NAMES[i]+' ball" title="'+COLOR_NAMES[i]+'"></button>').join('')}
 $('swatches').addEventListener('click',e=>{const c=e.target.getAttribute&&e.target.getAttribute('data-c');if(!c)return;myColor=c;store.set('color',c);ballMesh.material.color.set(c);renderSwatches()});
 $('name').addEventListener('change',()=>{myName=cleanName($('name').value);saveName(myName)});
 $('solo').onclick=()=>{myName=cleanName($('name').value)||myName;saveName(myName);startSolo()};
@@ -1243,7 +1257,10 @@ $('joinRoom').onclick=()=>{const code=sanitizeRoom($('room').value)||randomRoom(
 $('room').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinRoom').click()});
 $('startRound').onclick=()=>startRound();
 $('leaveLobby').onclick=toMenu;
-$('copyInvite').onclick=()=>{const t=$('inviteLink').textContent;try{navigator.clipboard.writeText(t).then(()=>{$('copyInvite').textContent='Copied';setTimeout(()=>$('copyInvite').textContent='Copy',1500)})}catch(e){}};
+$('copyInvite').onclick=()=>{const t=$('inviteLink').textContent,say=m=>{$('copyInvite').textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>$('copyInvite').textContent='Copy',1800)};
+  // if the clipboard is blocked, select the link so it can be copied by hand
+  const fallback=()=>{try{const r=document.createRange();r.selectNodeContents($('inviteLink'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}catch(e){}say('Selected')};
+  try{navigator.clipboard.writeText(t).then(()=>say('Copied'),fallback)}catch(e){fallback()}};
 $('sound').checked=soundOn;$('sound').onchange=()=>{soundOn=$('sound').checked;store.set('sound',soundOn)};
 
 // ---- boot ----
