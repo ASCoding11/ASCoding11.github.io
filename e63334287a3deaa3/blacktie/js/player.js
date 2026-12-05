@@ -468,7 +468,7 @@
       var u = Math.min(1, p.st / c.dur);
       p.pos.x = M.lerp(c.enterFrom.x, c.target.x, M.smooth(u)); p.pos.z = M.lerp(c.enterFrom.z, c.target.z, M.smooth(u));
       p.speed = c.enterFrom.distanceTo(c.target) / c.dur * (1 - u);
-      p.yaw = M.approachAngle(p.yaw, Math.atan2(-c.n.x, -c.n.z), 14, dt);
+      p.yaw = M.approachAngle(p.yaw, coverFace(c), 14, dt);
       groundSnap(p, dt);
       if (u >= 1) { c.entering = false; if (u >= 1 && c.dur > 0.3) { p.actor.move('land', { w: 0.4 }); RP.Audio.impact('cloth', p.pos, 0.6); } }
       return;
@@ -500,10 +500,10 @@
         if (c.edgeT > 0.35) cornerSwing(p, c, tan);
       }
     } else if (!wall) c.edge = c.side;
-    p.speed = sp > 0 && wall ? sp : 0; p.moveDir = c.side > 0 ? Math.PI / 2 : -Math.PI / 2;
-    // facing: along the wall toward the side we look; when aiming, toward the aim
-    var faceWall = Math.atan2(-c.n.x, -c.n.z);
-    p.yaw = M.approachAngle(p.yaw, p.aiming ? camYaw() : faceWall + c.side * 0.5, 10, dt);
+    p.speed = sp > 0 && wall ? sp : 0;
+    // facing: back to the wall, turned toward the side we look; when aiming, toward the aim; blind fire faces over it
+    p.yaw = M.approachAngle(p.yaw, p.aiming || c.blind ? camYaw() : coverFace(c), 10, dt);
+    p.moveDir = M.wrap(Math.atan2(tan.x * c.side, tan.z * c.side) - p.yaw);   // the slide along the wall, seen from the body
     // pop out to aim: over low cover (stand), round the edge of high cover (lean out sideways)
     var peekT = aimingOut ? 1 : 0;
     c.peek = M.approach(c.peek, peekT, 6, dt);
@@ -552,6 +552,9 @@
     c.edgeT = 0;
     return false;
   }
+  // in cover the back is to the wall (c.n points out of it), the body turned 35 degrees toward c.side, the way it last
+  // moved or will peek (+tan is the character's right when facing out)
+  function coverFace(c) { return Math.atan2(c.n.x, c.n.z) - c.side * 0.6; }
   function exitCover(p, quiet) { p.cover = null; setState(p, 'move'); if (!quiet) RP.Audio.step(p.gmat, p.pos, 0.8); }
 
   // ---- stealth takedown
@@ -862,6 +865,10 @@
     a.setBack(backGun(p));
     if (RP.Rag.atRest(a)) return;
     a.root.position.copy(p.rpos || p.pos); a.root.rotation.y = p.ryaw != null ? p.ryaw : p.yaw;   // drawn between simulation steps (main.js blend)
+    // in cover the body is drawn a little nearer the wall than the collision circle allows, so the back rests on it
+    var cb = p.cover && p.state === 'cover' && !p.cover.entering && !p.aiming && !p.cover.blind ? (1 - p.cover.peek) : 0;
+    p._covOff = M.damp(p._covOff || 0, cb * (p.cover && p.cover.low ? 0.1 : 0.15), 8, dt);
+    if (p._covOff > 0.002 && p.cover) a.root.position.addScaledVector(p.cover.n, -p._covOff);
     if (p.state === 'dead' || p.state === 'ragdoll') { a.update(dt); return; }
     if (p.state === 'swim') {
       // breaststroke when moving (body tipped forward, arms and legs sweeping), treading water when still
