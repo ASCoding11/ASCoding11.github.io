@@ -120,9 +120,9 @@ textarea.mk-in{min-height:120px;resize:vertical}
   </section>
 
   <div class="how stack-how" aria-label="How the marketplace works">
-    <div class="step"><span class="n">01</span><h4>Post or browse</h4><p>Sign in with Google, add a photo and a price. Listings show the item and a rough area, never your name.</p></div>
-    <div class="step"><span class="n">02</span><h4>Haggle</h4><p>Each buyer gets a private thread with the seller: offer, counter, accept. The best open offer shows on the listing.</p></div>
-    <div class="step"><span class="n">03</span><h4>Pay, then meet</h4><p>The buyer pays the agreed price by card through Stripe. Only then do you both get each other's name and contact details.</p></div>
+    <div class="step"><span class="n">01</span><h2>Post or browse</h2><p>Sign in with Google, add a photo and a price. Listings show the item and a rough area, never your name.</p></div>
+    <div class="step"><span class="n">02</span><h2>Haggle</h2><p>Each buyer gets a private thread with the seller: offer, counter, accept. The best open offer shows on the listing.</p></div>
+    <div class="step"><span class="n">03</span><h2>Pay, then meet</h2><p>The buyer pays the agreed price by card through Stripe. Only then do you both get each other's name and contact details.</p></div>
   </div>
 
   <details class="rules">
@@ -200,7 +200,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     if (!list) view.innerHTML = '<p class="note">Loading…</p>';
     else drawBrowse();
     call('listings').then(function (d) { list = d.listings; if (route.now === 'browse') drawBrowse(); }, function (e) {
-      if (!list) view.innerHTML = '<div class="empty"><h3>Not open right now</h3><p>' + esc(e.message) + '</p></div>';
+      if (!list) view.innerHTML = '<div class="empty"><h2>Not open right now</h2><p>' + esc(e.message) + '</p></div>';
     });
   }
   function drawBrowse() {
@@ -219,7 +219,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     view.innerHTML = '<div class="mk-filters"><input id="fq" type="search" placeholder="Search items or places" aria-label="Search" value="' + esc(filters.q) + '">' +
       '<select id="fcat" aria-label="Category"><option value="">All categories</option>' + Object.keys(CATS).map(function (k) { return '<option value="' + k + '"' + (filters.cat === k ? ' selected' : '') + '>' + esc(CATS[k]) + '</option>'; }).join('') + '</select>' +
       '<select id="fsort" aria-label="Sort"><option value="new">Newest first</option><option value="low"' + (filters.sort === 'low' ? ' selected' : '') + '>Price: low to high</option><option value="high"' + (filters.sort === 'high' ? ' selected' : '') + '>Price: high to low</option></select></div>' +
-      (cards ? '<div class="mk-grid">' + cards + '</div>' : '<div class="empty"><h3>' + (list.length ? 'Nothing matches' : 'Nothing for sale yet') + '</h3><p>' +
+      (cards ? '<div class="mk-grid">' + cards + '</div>' : '<div class="empty"><h2>' + (list.length ? 'Nothing matches' : 'Nothing for sale yet') + '</h2><p>' +
         (list.length ? 'Try a different search or category.' : 'Be the first: post something you no longer need.') + '</p><a class="btn primary" href="#sell">Sell something</a></div>');
     if (had) { var f = document.getElementById('fq'); f.focus(); try { f.setSelectionRange(pos, pos); } catch (e) {} }
   }
@@ -229,7 +229,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     if (!quiet || !item || item.listing.id !== id) { item = null; view.innerHTML = '<p class="note">Loading…</p>'; }
     return call('listing?id=' + id).then(function (d) { item = d; if (route.now === 'item' && route.id === id) drawItem(); }, function (e) {
       if (quiet && item) return;
-      view.innerHTML = '<a class="back" href="#">← All listings</a><div class="empty"><h3>Can’t show this one</h3><p>' + esc(e.message) + '</p></div>';
+      view.innerHTML = '<a class="back" href="#">← All listings</a><div class="empty"><h2>Can’t show this one</h2><p>' + esc(e.message) + '</p></div>';
     });
   }
   function histList(o) {
@@ -319,7 +319,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
   function showDeals() {
     if (!me) { view.innerHTML = signInBox('Sign in to see the things you’re buying and selling.'); return; }
     if (mineData) drawDeals(); else view.innerHTML = '<p class="note">Loading…</p>';
-    loadMine().then(function () { if (route.now === 'deals' && mineData) drawDeals(); }, function (e) { if (!mineData) view.innerHTML = '<div class="empty"><h3>Not open right now</h3><p>' + esc(e.message) + '</p></div>'; });
+    loadMine().then(function () { if (route.now === 'deals' && mineData) drawDeals(); }, function (e) { if (!mineData) view.innerHTML = '<div class="empty"><h2>Not open right now</h2><p>' + esc(e.message) + '</p></div>'; });
   }
   function drawDeals() {
     var d = mineData, h = payoutBox(d.selling.length ? d.seller : null);
@@ -351,7 +351,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
       if (route.now !== 'sell' || route.id !== id) return;
       if (!d.listing.mine || d.listing.status !== 'active') { location.hash = '#item/' + id; return; }
       drawSell(d.listing);
-    }, function (e) { view.innerHTML = '<div class="empty"><h3>Can’t edit this one</h3><p>' + esc(e.message) + '</p></div>'; });
+    }, function (e) { view.innerHTML = '<div class="empty"><h2>Can’t edit this one</h2><p>' + esc(e.message) + '</p></div>'; });
   }
   function drawSell(l) {
     var v = l || { title: '', desc: '', price: 0, cat: 'electronics', cond: 'good', area: '', contact: '' };
