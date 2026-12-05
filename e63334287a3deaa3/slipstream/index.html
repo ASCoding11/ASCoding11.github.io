@@ -144,11 +144,13 @@ body.touch #lights{top:22%}
   #tsteer{width:180px}
   #tbo{right:18px;bottom:132px}
   #tdrs{right:110px;bottom:136px}
+  body.touch #lights{top:286px;transform:translateX(-50%) scale(.8);transform-origin:50% 0}   /* below the map and the buttons beside it */
 }
 /* Phones held sideways are short: the sound, pause and camera buttons go in a row under the lap box, with the map below them. */
 @media (max-height:500px){
   body.touch #mute{top:84px;right:10px} body.touch #pauseBtn{top:84px;right:56px} body.touch #camBtn{top:84px;right:102px}
   body.touch #mini{top:130px;right:10px;width:90px;height:90px}
+  body.touch #lights{top:100px;transform:translateX(-50%) scale(.72);transform-origin:50% 0}   /* under the dash, not over it */
   body.touch #lapbox #times{display:none}   /* as on an upright phone: with the three times showing, the lap box ran down behind the buttons and the map */
 }
 
@@ -174,6 +176,8 @@ button.ghost:hover{background:rgba(255,255,255,.14)}
 button:disabled{opacity:.5;cursor:default}
 .seg{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:3px}
 .seg button{flex:1;border:0;background:none;border-radius:7px;padding:7px 6px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink-2)}
+.seg button:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.seg.ro button:hover{color:var(--ink-2);background:none}
 .seg button[aria-checked="true"]{background:rgba(255,255,255,.16);color:var(--ink)}
 .seg.ro button{cursor:default}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
@@ -183,7 +187,7 @@ button:disabled{opacity:.5;cursor:default}
 .check input{accent-color:var(--red);width:16px;height:16px}
 hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0 4px}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:12px 0 0;font-size:14px}
-.keys dt{font-weight:700;font-size:12px;letter-spacing:.06em;background:rgba(255,255,255,.08);border-radius:6px;padding:1px 7px;justify-self:start}
+.keys dt{font-weight:700;font-size:12px;letter-spacing:.06em;background:rgba(255,255,255,.08);border-radius:6px;padding:1px 7px;justify-self:start;align-self:start}   /* a key stays a small pill when its line wraps */
 .keys dd{margin:0;color:var(--ink-2)}
 .foot{margin-top:14px;font-size:12px;color:var(--ink-3)}
 .foot a{color:var(--ink-3)}
@@ -200,6 +204,8 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0 4px}
 .kb-panel .kb-group{color:var(--ink-3);letter-spacing:.16em}
 /* Rebinding keys is for keyboards: the touch layout leaves those buttons out. */
 body.touch #keysMenu,body.touch #keysPause{display:none}
+/* Touch screens get a line about the on-screen controls in place of the keyboard list. */
+.tonly{display:none} body.touch .tonly{display:block} body.touch .keys{display:none}
 
 /* lobby */
 .lbhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
@@ -331,6 +337,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
         <dt>🎮</dt><dd>Gamepad: left stick steer, RT/LT throttle/brake, A boost, X or RB DRS, Y camera</dd>
         <dt data-kb="cam">C</dt><dd>Change camera</dd><dt data-kb="reset">R</dt><dd>Back onto the track</dd><dt>Esc</dt><dd>Pause, invite link</dd>
       </dl>
+      <p class="foot tonly">On a touch screen the car accelerates by itself. Slide the round pad to steer and hold BRAKE to slow down (keep holding it when stopped to reverse).</p>
       <div class="row"><button class="ghost" id="keysMenu" type="button">Change keys</button><div data-lang-toggle></div></div>
       <p class="foot" style="margin-top:10px">Track limits: keep at least one wheel inside the white lines. Running wide costs you nothing but time, so just get back on the track. Cutting a corner to gain time adds 2.5 s to your race time.</p>
       <dl class="keys" hidden>
@@ -365,6 +372,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
       <div class="row"><button class="cta" id="resume" type="button">Resume</button><button class="ghost" id="copyInvite" type="button" hidden>Copy invite link</button><button class="ghost" id="keysPause" type="button">Controls</button><button class="ghost" id="leave" type="button">Leave</button></div>
       <p class="msg" id="inviteMsg"></p>
       <div class="row"><div data-lang-toggle></div></div>
+      <p class="foot tonly">On a touch screen the car accelerates by itself. Slide the round pad to steer and hold BRAKE to slow down (keep holding it when stopped to reverse).</p>
       <dl class="keys">
         <dt data-kb="up">W / ↑</dt><dd>Throttle</dd><dt data-kb="down">S / ↓</dt><dd>Brake / reverse</dd><dt data-kb="left right">A D / ← →</dt><dd>Steer</dd>
         <dt data-kb="boost" data-kb-short>Space</dt><dd>Boost</dd><dt data-kb="drs">E</dt><dd>DRS</dd><dt data-kb="cam">C</dt><dd>Camera</dd><dt data-kb="reset">R</dt><dd>Back onto the track</dd><dt data-kb="mute">M</dt><dd>Mute</dd>
@@ -2728,6 +2736,8 @@ function openPause(){
   $('resume').focus();
 }
 function closePause(){$('pause').hidden=true;paused=false}
+// Switching tab or app during practice opens the pause screen, so the race waits for you (online races can't stop).
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='practice'&&state==='race'&&$('pause').hidden)openPause()});
 $('resume').onclick=closePause;
 $('leave').onclick=()=>{if(mode==='practice'){closePause();practiceLobby()}else toMenu()};
 $('copyInvite').onclick=()=>copyInvite($('inviteMsg'));

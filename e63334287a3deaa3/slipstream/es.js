@@ -98,6 +98,7 @@
     // pause
     'PAUSED': 'PAUSA', 'Brake / reverse': 'Frenar / marcha atrás', 'Steer': 'Girar', 'Camera': 'Cámara',
     "The race keeps going while you're here.": 'La carrera sigue mientras estás aquí.', 'The race is frozen. Take your time.': 'La carrera está en pausa. Tómate tu tiempo.',
+    'On a touch screen the car accelerates by itself. Slide the round pad to steer and hold BRAKE to slow down (keep holding it when stopped to reverse).': 'En pantalla táctil el auto acelera solo. Desliza el control redondo para girar y mantén FRENO para frenar (si sigues manteniéndolo estando quieto, vas marcha atrás).',
     'Leave room': 'Salir de la sala', 'Quit race': 'Abandonar carrera',
     // results
     'Results': 'Resultados', 'Pos': 'Pos', 'Driver': 'Piloto', 'Team': 'Equipo', 'Pen': 'Sanc.', 'Best lap': 'Mejor vuelta',
