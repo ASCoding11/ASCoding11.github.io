@@ -72,6 +72,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--aqua);outline-offse
 .multi .board{background:rgba(255,255,255,.025);border:1px solid rgba(241,247,255,.06)}
 .multi .board.won{border-color:rgba(47,174,102,.45);background:rgba(47,174,102,.06)}
 .multi .board.lost{border-color:rgba(255,92,122,.35)}
+/* a solved board's unused rows fade back, and the board glows once when it is solved */
+.board.won .tile:empty{opacity:.35;transition:opacity .4s}
+.board.glow{animation:glow .9s ease-out}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(47,174,102,.55)}100%{box-shadow:0 0 0 calc(var(--tile)*.35) rgba(47,174,102,0)}}
 .tile{display:flex;align-items:center;justify-content:center;border:2px solid rgba(241,247,255,.13);border-radius:calc(var(--tile)*.12);font:700 calc(var(--tile)*.56)/1 var(--f-d);font-size:min(calc(var(--tile)*.6),calc(var(--tw,var(--tile))*.5));text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.02)}
 .tile.typed{border-color:rgba(241,247,255,.42);animation:pop .12s}
 .tile.cur{border-color:rgba(241,247,255,.24)}
@@ -87,13 +91,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--aqua);outline-offse
 @keyframes flip{0%,49%{background:rgba(255,255,255,.02);border-color:rgba(241,247,255,.42);color:var(--ink)}0%{transform:rotateX(0)}49%,51%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
 @keyframes bounce{40%{transform:translateY(-30%)}70%{transform:translateY(4%)}}
 @keyframes shake{20%{transform:translateX(-6px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
-.board .ans{position:absolute;left:50%;bottom:calc(var(--tile)*-.15);transform:translate(-50%,50%);background:var(--red);color:#2a0710;font:800 calc(var(--tile)*.32)/1 var(--f-u);letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap;z-index:2}
+.board .ans{position:absolute;left:50%;bottom:calc(var(--tile)*-.15);transform:translate(-50%,50%);background:var(--red);color:#2a0710;font:800 calc(var(--tile)*.32)/1 var(--f-u);font-size:max(10px,calc(var(--tile)*.32));letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap;z-index:2}
 
 /* keyboard */
 #kb{flex:none;width:100%;max-width:560px;display:flex;flex-direction:column;gap:7px;padding-top:8px}
 .kr{display:flex;gap:6px;justify-content:center}
 .k{flex:1 1 0;min-width:0;height:56px;border:0;border-radius:9px;background:var(--key);color:var(--key-ink);font:700 18px var(--f-u);text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:0;transition:background .2s,transform .06s}
 .k:active{transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){.k:hover{filter:brightness(1.18)}.seg button:not(.on):hover{color:var(--ink-2)}}
 .k.wide{flex:1.55 1 0;font-size:12.5px;letter-spacing:.06em}
 .k.wide svg{width:22px;height:22px}
 .k.sp{flex:.5 1 0;visibility:hidden}
@@ -183,6 +188,16 @@ textarea.copy{width:100%;height:120px;margin-top:8px;background:rgba(255,255,255
   #toast{top:calc(56px + env(safe-area-inset-top,0px))}
   .card{padding:16px 18px}
   .card h2{font-size:22px}
+  /* the stats card goes two columns wide, so the countdown and Share fit without scrolling */
+  #stats .card{width:min(720px,100%);display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-content:start}
+  #stats .card>*{grid-column:1}
+  #stats .label{grid-column:2;grid-row:1;align-self:end;margin-bottom:6px}
+  #stats #dist{grid-column:2;grid-row:2/span 4;margin-bottom:0;gap:4px}
+  #stats .dr i{height:20px;line-height:20px}
+  #stats .stats4{margin-bottom:10px}
+  #stats .stats4 b{font-size:22px}
+  #stats .endrow{padding-top:10px}
+  #stats .msg,#stats textarea.copy{grid-column:1/-1}
   /* Fourcast needs the width for four boards, so its keyboard stays underneath, in short rows */
   .multi #main{flex-direction:column;align-items:center;gap:0}
   .multi #kb{width:100%;max-width:640px;padding-top:6px;gap:5px}
@@ -228,7 +243,7 @@ textarea.copy{width:100%;height:120px;margin-top:8px;background:rgba(255,255,255
     <button class="x" type="button" data-close aria-label="Close">×</button>
     <div class="kicker"><b>?</b> How to play</div>
     <h2 id="helpH">Four words, nine tries</h2>
-    <p data-i18n-html data-noi18n>Four hidden five-letter words, nine guesses. Every word you guess goes on <b class="w">all four boards</b> at once, so one guess can help with every word.</p><div class="ex" aria-hidden="true"><div class="tile hit">C</div><div class="tile">R</div><div class="tile near">A</div><div class="tile">N</div><div class="tile">E</div></div><p>Green: right letter, right spot. Yellow: in that word, but elsewhere. Dark: not in that word.</p><ul><li>A board stops once you solve it; keep going until all four are done.</li><li>Each key is split into four corners, one per board, in reading order: board 1 top left, 2 top right, 3 bottom left, 4 bottom right.</li><li>Solve all four within nine guesses to win. Repeated letters work as in Hunch: greens first, then yellows for as many as the word has.</li><li>On a computer, just type: Enter checks a word, Backspace deletes.</li></ul>
+    <p data-i18n-html data-noi18n>Four hidden five-letter words, nine guesses. Every word you guess goes on <b class="w">all four boards</b> at once, so one guess can help with every word.</p><div class="ex" aria-hidden="true"><div class="tile hit">C</div><div class="tile">R</div><div class="tile near">A</div><div class="tile">N</div><div class="tile">E</div></div><p>Green: right letter, right spot. Yellow: in that word, but elsewhere. Dark: not in that word.</p><ul><li>A board stops once you solve it; keep going until all four are done.</li><li>Each key is split into four corners, one per board, in reading order: board 1 top left, 2 top right, 3 bottom left, 4 bottom right.</li><li>Solve all four within nine guesses to win. A repeated letter lights up only as many times as that word has it, greens first.</li><li>On a computer, just type: Enter checks a word, Backspace deletes.</li></ul>
     <div class="btns" style="margin-top:14px"><button class="cta" type="button" data-close>Let's play</button></div>
     <p class="foot">A new puzzle every day at midnight, your time. Unlimited mode is for practice and doesn't change your stats.</p>
   </div>
@@ -524,6 +539,7 @@ function press(k){
   }
 }
 function shakeRow(){
+  if(reduced)return;
   const r=G.guesses.length;
   for(let b=0;b<BOARDS;b++){if(solvedAt(b)>=0)continue;const cells=tileEls[b][r];cells.forEach(t=>{t.style.animation='none';void t.offsetWidth;t.style.animation='shake .4s'})}
   setTimeout(()=>{for(let b=0;b<BOARDS;b++)(tileEls[b][r]||[]).forEach(t=>t.style.animation='')},420);
@@ -550,7 +566,7 @@ function submit(){
   setTimeout(()=>{
     G.busy=false;render();
     const solvedNow=live.filter(b=>G.ans[b]===w);
-    solvedNow.forEach(b=>{if(!reduced)tileEls[b][r].forEach((t,i)=>{t.style.animationDelay=(i*80)+'ms';t.classList.add('win');setTimeout(()=>{t.classList.remove('win');t.style.animationDelay=''},900)})});
+    solvedNow.forEach(b=>{if(!reduced){const bd=document.querySelectorAll('.board')[b];bd.classList.remove('glow');void bd.offsetWidth;bd.classList.add('glow');setTimeout(()=>bd.classList.remove('glow'),950)}if(!reduced)tileEls[b][r].forEach((t,i)=>{t.style.animationDelay=(i*80)+'ms';t.classList.add('win');setTimeout(()=>{t.classList.remove('win');t.style.animationDelay=''},900)})});
     if(G.done)onEnd();
     else if(solvedNow.length&&BOARDS>1)toast(['Nice!','Got one!','Splendid!','On a roll!'][Math.min(3,BOARDS-live.length+solvedNow.length-1)],1000);
   },(LEN-1)*STEP+DUR+20);
@@ -577,7 +593,7 @@ $('kb').addEventListener('click',e=>{const k=e.target.closest('.k[data-k]');if(!
 // =====================================================================
 //  Modals: how to play, stats (with share and countdown), settings
 // =====================================================================
-function openModal(id){closeModals();$(id).hidden=false;const b=$(id).querySelector('.cta,.x');if(b&&matchMedia('(pointer: fine)').matches)b.focus()}
+function openModal(id){closeModals();$(id).hidden=false;const b=$(id).querySelector('.cta:not([hidden])')||$(id).querySelector('.x');if(b&&matchMedia('(pointer: fine)').matches)b.focus()}
 function closeModals(){document.querySelectorAll('.modal').forEach(m=>{if(!m.hidden){m.hidden=true;if(m.id==='help')ls.set(SLUG+':seen',1)}})}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModals()}));
 $('helpBtn').onclick=()=>openModal('help');
