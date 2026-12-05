@@ -1,0 +1,606 @@
+/*
+ * Hemlock: what a contender looks like.
+ *
+ * Each contender is a skinned mesh modelled here in code (no model files): a body lofted from cross-sections (torso,
+ * round shoulders, arms, fists, legs, boots), a sculpted head with eyes, lashes, brows, nose, lips and ears, one of ten
+ * hair styles (some with stubble, a goatee or a beard), and layered clothes: a tunic, a leather jerkin over a shirt or
+ * a sleeveless vest, with a skirt hem, belt and buckle, bracers or cloth wraps, trousers tucked into cuffed boots, and
+ * sometimes a scarf, a hood, a strap across the chest, a shoulder guard or a belt pouch. Build, face, skin, hair, eyes
+ * and clothes differ per contender; their own colour is on the cloth so they can be told apart in a fight.
+ *
+ * Colour is painted per corner (no textures): each corner belongs to a region (skin, tunic, hair ...) and carries its
+ * own shade, which is how cheeks get their flush and folds their shadow.
+ *
+ * The mesh is built standing with arms straight out (mesh axes: +x the body's LEFT, +y up, +z forward) and bound to
+ * fifteen bones. rig.js already works out every joint each step; Body.pose() turns those joints into bone matrices
+ * (limbs follow their joints by the smallest rotation from the bind pose, so nothing twists), and the graphics card
+ * bends the skin. The hit boxes are still the joints, so the look can change without changing what a blade hits.
+ *
+ * Every contender has two meshes on one skeleton: a detailed one for close up and a light one (about a quarter of the
+ * triangles, no face detail) for far away and for casting the shadow.
+ */
+(function () {
+  'use strict';
+  const HK = window.HK, col = HK.col, clamp = HK.clamp, lerp = HK.lerp, smooth = HK.smooth;
+  const B = HK.Body = { hiDist: 16 };
+  // bones
+  const HIPS = 0, CHEST = 1, HEAD = 2, UPR = 3, FOR = 4, HAR = 5, UPL = 6, FOL = 7, HAL = 8, THR = 9, SHR = 10, FTR = 11, THL = 12, SHL = 13, FTL = 14, NB = 15;
+  // where each bone's joint is in the bind pose
+  const BIND = [[0, 0.93, 0], [0, 1.24, 0], [0, 1.635, 0],
+    [-0.185, 1.44, 0], [-0.47, 1.44, 0], [-0.735, 1.44, 0], [0.185, 1.44, 0], [0.47, 1.44, 0], [0.735, 1.44, 0],
+    [-0.095, 0.89, 0], [-0.095, 0.445, 0], [-0.095, 0.005, 0], [0.095, 0.89, 0], [0.095, 0.445, 0], [0.095, 0.005, 0]];
+  // colour regions
+  const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17;
+
+  // ------------------------------------------------------------------ a small mesh builder with bone weights
+  function Builder() { this.pos = []; this.idx = []; this.reg = []; this.bi = []; this.bw = []; this.tint = []; this.warm = []; this.ct = 1; this.cw = 0; }
+  const BP = Builder.prototype;
+  // w: bone weights [[bone, weight], ...] or a function of the corner's position; tint: how light (1 = the region's colour)
+  BP.vert = function (x, y, z, reg, w, tint, warm) {
+    const i = this.pos.length / 3;
+    if (typeof w === 'function') w = w(x, y, z);
+    this.pos.push(x, y, z); this.reg.push(reg); this.tint.push(tint == null ? 1 : tint); this.warm.push(warm || 0);
+    for (let k = 0; k < 4; k++) { this.bi.push(w[k] ? w[k][0] : 0); this.bw.push(w[k] ? w[k][1] : 0); }
+    return i;
+  };
+  // cos and sin of t, squared off by e (2 = an ellipse, more = boxier): a torso is not a pipe
+  const sq = (v, e) => e === 2 ? v : Math.sign(v) * Math.pow(Math.abs(v), 2 / e);
+  // a ring of n corners round centre c, with half-axes a and b (vectors)
+  BP.ring = function (c, a, b, n, reg, w, e, tint) {
+    const start = this.pos.length / 3;
+    for (let k = 0; k < n; k++) {
+      const t = k / n * Math.PI * 2, ca = sq(Math.cos(t), e || 2), sa = sq(Math.sin(t), e || 2);
+      this.vert(c[0] + a[0] * ca + b[0] * sa, c[1] + a[1] * ca + b[1] * sa, c[2] + a[2] * ca + b[2] * sa, reg, w, tint);
+    }
+    return start;
+  };
+  BP.centre = function (r, n) { let x = 0, y = 0, z = 0; for (let k = 0; k < n; k++) { x += this.pos[(r + k) * 3]; y += this.pos[(r + k) * 3 + 1]; z += this.pos[(r + k) * 3 + 2]; } return [x / n, y / n, z / n]; };
+  // join two rings with a band of triangles, facing outward whichever way the rings were made
+  BP.bridge = function (r0, r1, n) {
+    const P = this.pos, c0 = this.centre(r0, n), c1 = this.centre(r1, n);
+    const a = r0 * 3, b = (r0 + 1) * 3, c = r1 * 3;
+    const ux = P[c] - P[a], uy = P[c + 1] - P[a + 1], uz = P[c + 2] - P[a + 2], vx = P[b] - P[a], vy = P[b + 1] - P[a + 1], vz = P[b + 2] - P[a + 2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const ox = P[a] - (c0[0] + c1[0]) / 2, oy = P[a + 1] - (c0[1] + c1[1]) / 2, oz = P[a + 2] - (c0[2] + c1[2]) / 2;
+    const flip = nx * ox + ny * oy + nz * oz < 0;
+    for (let k = 0; k < n; k++) {
+      const i0 = r0 + k, i1 = r0 + (k + 1) % n, j0 = r1 + k, j1 = r1 + (k + 1) % n;
+      if (flip) this.idx.push(i0, i1, j0, i1, j1, j0); else this.idx.push(i0, j0, i1, i1, j0, j1);
+    }
+  };
+  // close the end of a tube; "from" is a point inside the tube, so the cap faces away from it
+  BP.cap = function (r, n, reg, w, from, bulge, tint) {
+    const P = this.pos, c = this.centre(r, n);
+    const dx = c[0] - from[0], dy = c[1] - from[1], dz = c[2] - from[2], dl = Math.hypot(dx, dy, dz) || 1, bu = bulge || 0;
+    const ci = this.vert(c[0] + dx / dl * bu, c[1] + dy / dl * bu, c[2] + dz / dl * bu, reg, w, tint);
+    const a = r * 3, b = (r + 1) * 3;
+    const ux = P[a] - c[0], uy = P[a + 1] - c[1], uz = P[a + 2] - c[2], vx = P[b] - c[0], vy = P[b + 1] - c[1], vz = P[b + 2] - c[2];
+    const flip = (uy * vz - uz * vy) * dx + (uz * vx - ux * vz) * dy + (ux * vy - uy * vx) * dz < 0;
+    for (let k = 0; k < n; k++) { const i0 = r + k, i1 = r + (k + 1) % n; if (flip) this.idx.push(ci, i1, i0); else this.idx.push(ci, i0, i1); }
+  };
+  // a tube through a list of sections [centre, half-axis a, half-axis b, region, weights, cut, tint]; a section marked
+  // "cut" starts a new strip, which is how one colour ends and the next begins with a clean edge
+  BP.tube = function (secs, n, e) {
+    let prev = -1;
+    const rings = [];
+    for (const s of secs) { const r = this.ring(s[0], s[1], s[2], n, s[3], s[4], e, s[6]); if (prev >= 0 && !s[5]) this.bridge(prev, r, n); prev = r; rings.push(r); }
+    return rings;
+  };
+  // a ball made of rows and columns; shape(p, dx, dy, dz) may move the corner p (in place), set this.ct (shade) and
+  // this.cw (flush), and return its region
+  BP.blob = function (c, r, nLat, nLon, reg, w, shape, tint) {
+    const start = this.pos.length / 3, p = [0, 0, 0];
+    for (let i = 0; i <= nLat; i++) {
+      const th = i / nLat * Math.PI, dy = Math.cos(th), sr = Math.sin(th);
+      for (let j = 0; j < nLon; j++) {
+        const ph = j / nLon * Math.PI * 2, dx = Math.sin(ph) * sr, dz = Math.cos(ph) * sr;
+        p[0] = dx * r[0]; p[1] = dy * r[1]; p[2] = dz * r[2];
+        let rg = reg;
+        this.ct = tint == null ? 1 : tint; this.cw = 0;
+        if (shape) { const o = shape(p, dx, dy, dz); if (o != null) rg = o; }
+        this.vert(c[0] + p[0], c[1] + p[1], c[2] + p[2], rg, w, this.ct, this.cw);
+      }
+    }
+    for (let i = 0; i < nLat; i++) for (let j = 0; j < nLon; j++) {
+      const a = start + i * nLon + j, b = start + i * nLon + (j + 1) % nLon, c2 = a + nLon, d = b + nLon;
+      this.idx.push(a, c2, b, b, c2, d);
+    }
+  };
+  // a flat strip between two rows of points: brows, lips, lashes, laces
+  BP.ribbon = function (top, bot, reg, w, tint) {
+    const s = this.pos.length / 3, n = top.length;
+    for (let k = 0; k < n; k++) { this.vert(top[k][0], top[k][1], top[k][2], reg, w, tint); this.vert(bot[k][0], bot[k][1], bot[k][2], reg, w, tint); }
+    for (let k = 0; k < n - 1; k++) { const a = s + k * 2; this.idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); }
+  };
+  // a fan from a middle point out to a closed outline: eyes
+  BP.fan = function (mid, pts, reg, w, tintMid, tintEdge) {
+    const s = this.pos.length / 3, n = pts.length;
+    this.vert(mid[0], mid[1], mid[2], reg, w, tintMid);
+    for (const p of pts) this.vert(p[0], p[1], p[2], reg, w, tintEdge == null ? tintMid : tintEdge);
+    for (let k = 0; k < n; k++) this.idx.push(s, s + 1 + k, s + 1 + (k + 1) % n);
+  };
+  // add another builder's mesh, scaled about its own origin and moved
+  BP.add = function (o, s, tx, ty, tz) {
+    const base = this.pos.length / 3;
+    for (let i = 0; i < o.pos.length; i += 3) this.pos.push(o.pos[i] * s + tx, o.pos[i + 1] * s + ty, o.pos[i + 2] * s + tz);
+    for (const r of o.reg) this.reg.push(r);
+    for (const v of o.tint) this.tint.push(v);
+    for (const v of o.warm) this.warm.push(v);
+    for (const v of o.bi) this.bi.push(v);
+    for (const v of o.bw) this.bw.push(v);
+    for (const i of o.idx) this.idx.push(i + base);
+  };
+
+  // ------------------------------------------------------------------ the body
+  // torso cross-sections: [height, half width, half depth, forward offset]
+  const TORSO = [[0.8, 0.105, 0.098, 0], [0.86, 0.15, 0.112, 0], [0.93, 0.16, 0.118, -0.004], [1.0, 0.15, 0.11, 0], [1.08, 0.136, 0.1, 0.002], [1.18, 0.146, 0.106, 0.006],
+    [1.28, 0.16, 0.118, 0.01], [1.37, 0.17, 0.122, 0.01], [1.438, 0.181, 0.112, 0.004], [1.47, 0.166, 0.096, 0], [1.492, 0.112, 0.078, 0], [1.505, 0.066, 0.064, 0]];
+  const TE = 2.5;       // how square the torso is
+  function torsoAt(y, g) {
+    for (let i = 0; i < TORSO.length - 1; i++) {
+      const a = TORSO[i], b = TORSO[i + 1];
+      if (y <= b[0] || i === TORSO.length - 2) { const k = clamp((y - a[0]) / (b[0] - a[0]), 0, 1); return [lerp(a[1], b[1], k) * g, lerp(a[2], b[2], k) * g, lerp(a[3], b[3], k)]; }
+    }
+    return [0.1, 0.1, 0];
+  }
+  // how far forward the chest is at (x, y)
+  function torsoZ(x, y, g) { const t = torsoAt(y, g), u = Math.min(0.999, Math.abs(x) / t[0]); return t[2] + t[1] * Math.pow(1 - Math.pow(u, TE), 1 / TE); }
+  const wTorso = y => y <= 0.98 ? [[HIPS, 1]] : y >= 1.22 ? [[CHEST, 1]] : [[HIPS, 1 - (y - 0.98) / 0.24], [CHEST, (y - 0.98) / 0.24]];
+  // the skirt of the tunic swings with the thighs
+  const wHem = (x, y) => { const k = clamp((0.99 - y) / 0.2, 0, 1) * 0.6, l = k * clamp(0.5 + x / 0.14, 0, 1), r = k - l; return k < 0.02 ? [[HIPS, 1]] : [[HIPS, 1 - k], [THL, l], [THR, r]]; };
+
+  function buildBody(b, L, q) {
+    const N = q ? 20 : 12, NL = q ? 12 : 8, g = L.girth, A = L.arm, G = L.leg;
+    const top = L.outfit === 1 ? VEST : TUNIC, bare = L.outfit === 2, long = !bare && L.sleeve === 1;
+    // ---- torso
+    const secs = [];
+    for (const t of TORSO) secs.push([[0, t[0], t[3]], [t[1] * g, 0, 0], [0, 0, t[2] * g], t[0] < 0.99 ? PANTS : top, wTorso(t[0])]);
+    const tr = b.tube(secs, N, TE);
+    b.cap(tr[0], N, PANTS, [[HIPS, 1]], [0, 0.9, 0], 0.02);
+    // ---- neck and collar
+    const NK = L.neck;
+    b.tube([[[0, 1.45, 0], [0.058 * NK, 0, 0], [0, 0, 0.06 * NK], SKIN, [[CHEST, 1]], false, 0.86], [[0, 1.5, 0.003], [0.053 * NK, 0, 0], [0, 0, 0.056 * NK], SKIN, [[CHEST, 0.7], [HEAD, 0.3]], false, 0.86],
+      [[0, 1.56, 0.006], [0.05 * NK, 0, 0], [0, 0, 0.054 * NK], SKIN, [[CHEST, 0.25], [HEAD, 0.75]], false, 0.82], [[0, 1.63, 0.008], [0.05 * NK, 0, 0], [0, 0, 0.054 * NK], SKIN, [[HEAD, 1]], false, 0.8]], q ? 12 : 8, 2);
+    const cl = L.outfit === 1 ? TUNIC : TRIM;
+    b.tube([[[0, 1.478, 0.001], [0.086, 0, 0], [0, 0, 0.08], cl, [[CHEST, 1]]], [[0, 1.512, 0.002], [0.066 * NK + 0.004, 0, 0], [0, 0, 0.068 * NK + 0.004], cl, [[CHEST, 1]]],
+      [[0, 1.512, 0.002], [0.057 * NK, 0, 0], [0, 0, 0.06 * NK], cl, [[CHEST, 1]], false, 0.6]], N, 2);
+    // ---- a laced slit below the collar
+    if (L.vneck && q) {
+      const P = (x, y, o) => [x, y, torsoZ(x, y, g) + o], W = [[CHEST, 1]], yb = 1.318, yt = 1.44, hw = 0.02;
+      const s0 = b.vert(...P(-hw, yt, 0.003), TRIM, W, 0.55), s1 = b.vert(...P(hw, yt, 0.003), TRIM, W, 0.55), s2 = b.vert(...P(0, yb, 0.003), TRIM, W, 0.75);
+      b.idx.push(s0, s2, s1);
+      for (let k = 0; k < 3; k++) { const y = yb + 0.034 + k * 0.03, w2 = hw * (y - yb) / (yt - yb) + 0.007, t = k % 2 ? 0.004 : -0.004; b.ribbon([P(-w2, y + 0.0035 + t, 0.006), P(w2, y + 0.0035 - t, 0.006)], [P(-w2, y - 0.0035 + t, 0.006), P(w2, y - 0.0035 - t, 0.006)], SHIRT, W, 0.95); }
+    }
+    // ---- the tunic's skirt, flaring over the hips, with a darker border
+    const hem = [];
+    const H = (y, o, reg, cut, tint) => { const t = torsoAt(Math.max(y, 0.93), g); hem.push([[0, y, 0], [t[0] + o, 0, 0], [0, 0, t[1] + o], reg, wHem, cut, tint]); };
+    H(1.0, 0.004, TUNIC, false, 0.8); H(0.95, 0.012, TUNIC, false, 0.9); H(0.9, 0.021, TUNIC); H(0.842, 0.03, TUNIC);
+    H(0.84, 0.031, TRIM, true, 1.25); H(0.802, 0.037, TRIM, false, 1.25); H(0.798, 0.033, TRIM, false, 0.8); H(0.82, 0.014, TRIM, false, 0.5);
+    b.tube(hem, N, 2.4);
+    // ---- belt and buckle, pouch
+    const bt = y => torsoAt(y, g);
+    b.tube([[[0, 0.98, 0], [bt(0.98)[0] + 0.006, 0, 0], [0, 0, bt(0.98)[1] + 0.007], BELT, wTorso(0.98), false, 0.7], [[0, 0.986, 0], [bt(0.99)[0] + 0.014, 0, 0], [0, 0, bt(0.99)[1] + 0.015], BELT, wTorso(0.99)],
+      [[0, 1.032, 0], [bt(1.03)[0] + 0.014, 0, 0], [0, 0, bt(1.03)[1] + 0.015], BELT, wTorso(1.03)], [[0, 1.038, 0], [bt(1.04)[0] + 0.005, 0, 0], [0, 0, bt(1.04)[1] + 0.006], BELT, wTorso(1.04), false, 0.7]], N, TE);
+    if (q) {
+      const zb = bt(1.0)[1] + 0.017;
+      b.tube([[[0, 1.009, zb], [0.025, 0, 0], [0, 0.027, 0], METAL, wTorso(1.0), false, 0.75], [[0, 1.009, zb + 0.005], [0.025, 0, 0], [0, 0.027, 0], METAL, wTorso(1.0)], [[0, 1.009, zb + 0.005], [0.016, 0, 0], [0, 0.018, 0], METAL, wTorso(1.0), false, 1.2],
+        [[0, 1.009, zb + 0.002], [0.014, 0, 0], [0, 0.016, 0], BELT, wTorso(1.0), false, 0.6]], 8, 3.2);
+    }
+    if (L.pouch) {
+      const px = 0.118 * g, pz = bt(0.96)[1] * 0.74 + 0.03, n = q ? 8 : 6;
+      const S = (y, rx, rz, cut, tint) => [[px, y, pz], [rx, 0, rz * 0.5], [-rz * 0.35, 0, rz], BELT, wHem, cut, tint];
+      const pr = b.tube([S(0.992, 0.03, 0.017, false, 1.12), S(0.955, 0.034, 0.02, false, 1.12), S(0.953, 0.036, 0.022, true, 0.8), S(0.915, 0.036, 0.024, false, 0.86), S(0.9, 0.03, 0.02, false, 0.7)], n, 3.4);
+      b.cap(pr[pr.length - 1], n, BELT, wHem, [px, 0.95, pz], 0.004, 0.7); b.cap(pr[0], n, BELT, wHem, [px, 0.95, pz], 0.003, 1.12);
+    }
+    // ---- a strap from the right shoulder to the left hip
+    if (L.strap) {
+      const n = q ? 28 : 14, half = 0.021, first = b.pos.length / 3;
+      const at = (ph, off) => { const x0 = Math.sin(ph), y = clamp(1.238 - 0.222 * x0 + off, 0.99, 1.462), t = torsoAt(y, g); return [sq(x0, TE) * (t[0] + 0.008), y, t[2] + sq(Math.cos(ph), TE) * (t[1] + 0.008)]; };
+      for (let k = 0; k < n; k++) { const ph = k / n * Math.PI * 2, p0 = at(ph, half), p1 = at(ph, -half); b.vert(p0[0], p0[1], p0[2], BELT, wTorso(p0[1]), 0.92); b.vert(p1[0], p1[1], p1[2], BELT, wTorso(p1[1]), 0.8); }
+      for (let k = 0; k < n; k++) { const a = first + k * 2, c = first + ((k + 1) % n) * 2; b.idx.push(a, a + 1, c, c, a + 1, c + 1); }
+    }
+    // ---- a scarf round the neck with one end hanging, or a hood lying on the back
+    if (L.scarf) {
+      const n = q ? 14 : 8, m = q ? 7 : 5, first = b.pos.length / 3, W = [[CHEST, 1]];
+      for (let k = 0; k < n; k++) {
+        const ph = k / n * Math.PI * 2, cx = Math.sin(ph) * 0.086, cz = Math.cos(ph) * 0.08 + 0.004, dip = Math.cos(ph) * 0.022;
+        for (let j = 0; j < m; j++) { const a = j / m * Math.PI * 2, rr = 0.031 + 0.007 * Math.sin(ph * 3 + L.seed); b.vert(cx + Math.sin(ph) * Math.cos(a) * rr, 1.488 - dip + Math.sin(a) * rr * 1.2, cz + Math.cos(ph) * Math.cos(a) * rr, SCARF, W, 0.82 + 0.22 * Math.sin(a)); }
+      }
+      for (let k = 0; k < n; k++) for (let j = 0; j < m; j++) { const a = first + k * m + j, c = first + k * m + (j + 1) % m, a2 = first + ((k + 1) % n) * m + j, c2 = first + ((k + 1) % n) * m + (j + 1) % m; b.idx.push(a, a2, c, c, a2, c2); }
+      const z0 = torsoZ(0.05, 1.42, g), z1 = torsoZ(0.06, 1.3, g);
+      const tl = b.tube([[[0.045, 1.46, z0 + 0.012], [0.026, 0, 0], [0, 0, 0.012], SCARF, W], [[0.052, 1.38, z0 + 0.014], [0.029, 0, 0], [0, 0, 0.01], SCARF, W, false, 0.9], [[0.06, 1.3, z1 + 0.012], [0.031, 0, 0], [0, 0, 0.008], SCARF, W, false, 1.05], [[0.062, 1.285, z1 + 0.012], [0.03, 0, 0], [0, 0, 0.006], SCARF, W, false, 0.8]], q ? 8 : 6, 2.6);
+      b.cap(tl[tl.length - 1], q ? 8 : 6, SCARF, W, [0.06, 1.35, z1], 0, 0.8);
+    } else if (L.hood) {
+      b.blob([0, 1.452, -0.098], [0.128, 0.058, 0.072], q ? 7 : 5, q ? 12 : 8, top, [[CHEST, 1]], (p, dx, dy, dz) => { if (dz > 0.2) p[2] *= 0.5; if (dy > 0 && Math.abs(dx) < 0.5) p[1] *= 0.72; b.ct = 0.78 + 0.24 * dy; });
+    }
+    // ---- a leather guard over the left shoulder
+    if (L.guard) b.blob([0.2, 1.47, 0], [0.082, 0.05, 0.086], q ? 8 : 5, q ? 14 : 8, BELT, [[CHEST, 1]], (p, dx, dy) => { if (dy < 0) p[1] *= 0.2; b.ct = dy < 0.12 ? 0.62 : 0.98 + 0.2 * dy; });
+    // ---- arms (built straight out to each side): a round shoulder, sleeve, forearm with a bracer or wraps, fist
+    for (let sg = -1; sg <= 1; sg += 2) {
+      const UP = sg < 0 ? UPR : UPL, FO = sg < 0 ? FOR : FOL, HA = sg < 0 ? HAR : HAL;
+      const w = s => s <= 0.235 ? [[UP, 1]] : s < 0.335 ? [[UP, 1 - (s - 0.235) / 0.1], [FO, (s - 0.235) / 0.1]] : [[FO, 1]];
+      const arm = [];
+      const P = (s, ry, rz, reg, cut, tint) => arm.push([[sg * (0.185 + s), 1.44, 0], [0, ry * A, 0], [0, 0, rz * A], reg, w(s), cut, tint]);
+      const cp = bare ? SKIN : TUNIC;
+      P(-0.04, 0.02, 0.022, cp); P(-0.032, 0.039, 0.042, cp); P(-0.017, 0.054, 0.057, cp); P(0, 0.06, 0.063, cp); P(0.03, 0.062, 0.064, cp); P(0.07, 0.061, 0.063, cp);
+      if (bare) {
+        P(0.105, 0.059, 0.061, SKIN); P(0.105, 0.059, 0.061, TRIM, true, 0.7); P(0.107, 0.064, 0.066, TRIM); P(0.13, 0.062, 0.064, TRIM); P(0.132, 0.057, 0.059, TRIM, false, 0.7); P(0.132, 0.057, 0.059, SKIN, true, 0.85);
+        P(0.17, 0.054, 0.056, SKIN);
+      } else if (!long) {
+        P(0.12, 0.06, 0.062, TUNIC); P(0.156, 0.059, 0.061, TUNIC); P(0.158, 0.062, 0.064, TRIM, true); P(0.18, 0.061, 0.063, TRIM); P(0.181, 0.052, 0.054, TRIM, false, 0.45); P(0.181, 0.052, 0.054, SKIN, true, 0.8);
+      } else { P(0.12, 0.06, 0.062, TUNIC); P(0.17, 0.056, 0.058, TUNIC, false, 0.94); }
+      const lo = long ? TUNIC : SKIN, pd = long ? 0.004 : 0;
+      P(0.225, 0.048 + pd, 0.05 + pd, lo); P(0.285, 0.045 + pd, 0.047 + pd, lo, false, long ? 0.9 : 1); P(0.325, 0.049 + pd, 0.05 + pd, lo); P(0.358, 0.048 + pd, 0.049 + pd, lo);
+      const br = L.wraps ? SHIRT : BELT, wt = L.wraps ? 0.62 : 0.9, w0 = L.wraps ? 0.8 : 1, bp = L.wraps ? 0.003 : 0.006;
+      P(0.358, 0.048 + pd, 0.049 + pd, br, true, 0.6); P(0.36, 0.048 + bp, 0.049 + bp, br, false, w0); P(0.395, 0.045 + bp, 0.046 + bp, br, false, wt); P(0.43, 0.041 + bp, 0.043 + bp, br, false, w0); P(0.465, 0.036 + bp, 0.039 + bp, br, false, wt); P(0.498, 0.032 + bp, 0.036 + bp, br, false, w0);
+      P(0.5, 0.032, 0.037, br, false, 0.5); P(0.5, 0.032, 0.037, SKIN, true, 0.85); P(0.525, 0.03, 0.036, SKIN);
+      const ar = b.tube(arm, NL, 2.15);
+      b.cap(ar[0], NL, cp, [[UP, 1]], [sg * 0.3, 1.44, 0]);
+      // the hand: a loose fist round whatever it holds, thumb on top
+      const hw = [[HA, 1]], S = L.hand, hx = s => sg * (0.185 + 0.55 + (s - 0.55) * S), n = q ? 10 : 6;
+      const hand = [[[hx(0.522), 1.44, 0], [0, 0.029, 0], [0, 0, 0.035], SKIN, [[FO, 1]]], [[hx(0.538), 1.4385, 0.001], [0, 0.03 * S, 0], [0, 0, 0.041 * S], SKIN, hw], [[hx(0.566), 1.437, 0.002], [0, 0.033 * S, 0], [0, 0, 0.045 * S], SKIN, hw],
+        [[hx(0.6), 1.435, 0.002], [0, 0.033 * S, 0], [0, 0, 0.044 * S], SKIN, hw, false, 0.95], [[hx(0.622), 1.432, 0.002], [0, 0.027 * S, 0], [0, 0, 0.039 * S], SKIN, hw, false, 0.86]];
+      const hr = b.tube(hand, n, 3.4);
+      b.cap(hr[hr.length - 1], n, SKIN, hw, [hx(0.57), 1.44, 0], 0.005 * S, 0.84);
+      if (q) b.blob([hx(0.578), 1.443, 0.044 * S], [0.026 * S, 0.014 * S, 0.016 * S], 5, 7, SKIN, hw, null, 0.96);
+      // fingers curled round the grip: a knuckle, the middle joint across the front, the tip tucked underneath
+      if (q) for (let k = 0; k < 4; k++) {
+        const z = (0.028 - k * 0.0185) * S, r = (k === 3 ? 0.86 : k === 0 ? 0.97 : 1) * S;
+        b.blob([hx(0.608), 1.4535, z], [0.0145 * r, 0.0092 * r, 0.0099 * r], 4, 6, SKIN, hw, null, 1.0);
+        b.blob([hx(0.6225), 1.437, z], [0.0108 * r, 0.0155 * r, 0.0095 * r], 4, 6, SKIN, hw, null, 0.94);
+      }
+    }
+    // ---- legs, and boots with a turned-down cuff
+    for (let sg = -1; sg <= 1; sg += 2) {
+      const TH = sg < 0 ? THR : THL, SH = sg < 0 ? SHR : SHL, FT = sg < 0 ? FTR : FTL;
+      const w = t => t <= -0.02 ? [[HIPS, 1]] : t < 0.08 ? [[HIPS, 1 - (t + 0.02) / 0.1], [TH, (t + 0.02) / 0.1]] : t <= 0.39 ? [[TH, 1]] : t < 0.5 ? [[TH, 1 - (t - 0.39) / 0.11], [SH, (t - 0.39) / 0.11]] : t < 0.84 ? [[SH, 1]] : [[SH, 1 - (t - 0.84) / 0.09], [FT, (t - 0.84) / 0.09]];
+      const leg = [];
+      const P = (t, rx, rz, reg, zo, cut, tint) => leg.push([[sg * 0.095, 0.89 - t, zo || 0], [rx * G, 0, 0], [0, 0, rz * G], reg, w(Math.min(t, 0.93)), cut, tint]);
+      P(-0.07, 0.07, 0.085, PANTS); P(0, 0.094, 0.1, PANTS); P(0.1, 0.092, 0.098, PANTS, 0.004); P(0.25, 0.08, 0.085, PANTS, 0.004); P(0.38, 0.064, 0.068, PANTS, 0.003); P(0.445, 0.061, 0.065, PANTS, 0.007, false, 1.1);
+      P(0.5, 0.058, 0.064, PANTS, -0.003); P(0.545, 0.059, 0.066, PANTS, -0.008);
+      P(0.545, 0.059, 0.066, CUFF, -0.008, true, 0.6); P(0.547, 0.071, 0.078, CUFF, -0.008); P(0.59, 0.07, 0.078, CUFF, -0.01); P(0.592, 0.064, 0.072, CUFF, -0.01, false, 0.6);
+      P(0.592, 0.064, 0.072, BOOTS, -0.01, true, 0.8); P(0.63, 0.062, 0.07, BOOTS, -0.011); P(0.72, 0.053, 0.059, BOOTS, -0.008); P(0.82, 0.046, 0.052, BOOTS, -0.002, false, 0.92); P(0.89, 0.047, 0.055, BOOTS, 0, false, 0.9);
+      const lr = b.tube(leg, NL, 2.2);
+      b.cap(lr[0], NL, PANTS, [[HIPS, 1]], [sg * 0.095, 0.7, 0]);
+      const fw = [[FT, 1]], x = sg * 0.095, n = q ? 10 : 6;
+      const fs = (z, hw2, tp, bot) => [[x, (tp + bot) / 2, z], [hw2, 0, 0], [0, (tp - bot) / 2, 0], BOOTS, fw];
+      const foot = [fs(-0.082, 0.032, -0.006, -0.052), fs(-0.06, 0.05, 0.03, -0.067), fs(-0.01, 0.056, 0.046, -0.067), fs(0.045, 0.059, 0.018, -0.067), fs(0.105, 0.061, -0.004, -0.067), fs(0.152, 0.056, -0.014, -0.066), fs(0.182, 0.04, -0.03, -0.062)];
+      const fr = b.tube(foot, n, 2.7);
+      b.cap(fr[0], n, BOOTS, fw, [x, -0.02, 0], 0.01); b.cap(fr[fr.length - 1], n, BOOTS, fw, [x, -0.03, 0.05], 0.012);
+    }
+    // ---- painted shade: lighter chest, darker under the arms, inside the legs and at the soles
+    for (let i = 0; i < b.reg.length; i++) {
+      const x = b.pos[i * 3], y = b.pos[i * 3 + 1], z = b.pos[i * 3 + 2], r = b.reg[i], ax = Math.abs(x);
+      let t = 1;
+      if ((r === TUNIC || r === VEST) && ax < 0.19 && y > 0.99) t = (0.9 + 0.13 * smooth(1.08, 1.4, y)) * (1 - 0.18 * smooth(0.11, 0.165, ax) * smooth(1.43, 1.3, y)) * (z < 0 ? 0.95 : 1);
+      else if (r === PANTS) t = (1 - 0.22 * smooth(0.075, 0.03, ax) * smooth(0.45, 0.85, y)) * (0.88 + 0.12 * smooth(0.15, 0.6, y));
+      else if (r === BOOTS && y < 0.06) t = y < -0.04 ? 0.5 : 0.86 + 0.14 * smooth(-0.04, 0.03, y);
+      b.tint[i] *= t;
+    }
+  }
+
+  // ------------------------------------------------------------------ the head (built round its own centre, then scaled and placed)
+  const HR = [0.094, 0.122, 0.106], EX = 0.0365, EY = 0.014;
+  const gs = (a, b, s) => Math.exp(-(a * a + b * b) / (s * s));
+  const jawK = (y, F) => y < 0 ? 1 - F.jaw * Math.pow(Math.min(1, -y / 0.122), 1.5) : 1;
+  function shapeHead(p, F) {
+    let x = p[0], y = p[1], z = p[2];
+    if (y < 0) { const k = Math.min(1, -y / 0.122); x *= jawK(y, F); if (z < 0) z *= 1 - 0.36 * k; else z *= 1 - 0.1 * k * k; }
+    else if (z < 0) z *= 1 + 0.05 * (1 - y / 0.122);                                          // a little more skull behind
+    if (z > 0) {
+      const ax = Math.abs(x);
+      z *= 0.94;
+      z -= 0.0085 * gs(ax - EX * F.gap, y - EY, 0.021);                                       // eye sockets
+      z += 0.005 * Math.exp(-(x * x) / 0.0034 - ((y - 0.046) * (y - 0.046)) / 0.00018);       // brow
+      z += F.cheek * gs(ax - 0.05, y + 0.022, 0.023);                                         // cheekbones
+      z += F.chin * Math.exp(-(x * x) / 0.0009 - ((y + 0.1) * (y + 0.1)) / 0.0008);           // chin
+      z += 0.003 * Math.exp(-(x * x) / 0.001 - ((y + 0.055) * (y + 0.055)) / 0.0005);         // the mouth sits forward a little
+    }
+    p[0] = x; p[1] = y; p[2] = z;
+  }
+  // how far forward the face is at (x, y): for seating the eyes, nose and mouth on it
+  const _fp = [0, 0, 0];
+  function faceZ(x, y, F) {
+    const x0 = x / jawK(y, F), s = 1 - (x0 / HR[0]) * (x0 / HR[0]) - (y / HR[1]) * (y / HR[1]);
+    _fp[0] = x0; _fp[1] = y; _fp[2] = HR[2] * Math.sqrt(Math.max(0.02, s));
+    shapeHead(_fp, F);
+    return _fp[2];
+  }
+  // hair: how low it comes at the front, sides and back; how thick it is on top and at the sides; how tousled
+  const HAIRS = [
+    { front: 0.07, side: 0.03, back: -0.066, top: 0.025, sideT: 0.012, lump: 0.8, burn: 0.03, tufts: [[-0.034, 0.1, 0.068, 0.03, 0.017, 0.03], [0.012, 0.106, 0.074, 0.032, 0.019, 0.032], [0.052, 0.096, 0.06, 0.028, 0.016, 0.03], [0.01, 0.118, -0.02, 0.04, 0.02, 0.04]] },   // short and tousled
+    { front: 0.07, side: -0.078, back: -0.118, top: 0.021, sideT: 0.02, lump: 0.3, drape: 1 },                                           // long
+    { front: 0.076, side: 0.04, back: -0.04, top: 0.012, sideT: 0.004, lump: 0.2, knot: 1 },                                             // top knot, sides shaved
+    { front: 0.075, side: 0.03, back: -0.052, top: 0.0055, sideT: 0.004, lump: 0.1, burn: 0.02, buzz: 1 },                               // cropped close
+    { front: 0.06, side: -0.012, back: -0.08, top: 0.05, sideT: 0.046, lump: 1 },                                                        // curls
+    { front: 0.04, side: -0.082, back: -0.092, top: 0.023, sideT: 0.024, lump: 0.25 },                                                   // bob with a fringe
+    { front: 0.069, side: 0.02, back: -0.06, top: 0.015, sideT: 0.01, lump: 0.35, burn: 0.02, tail: 1 },                                 // tied back
+    { front: 0.078, side: 0.046, back: -0.03, top: 0.006, sideT: 0.004, lump: 0.15, crest: 0.05 },                                       // a crest down the middle
+    { front: 0.072, side: 0.002, back: -0.092, top: 0.03, sideT: 0.017, lump: 0.45, backV: 0.014, burn: 0.03, tufts: [[0.0, 0.112, 0.05, 0.05, 0.02, 0.04]] },   // swept back
+    null                                                                                                                                 // none
+  ];
+  function buildHead(L, q) {
+    const h = new Builder(), W = [[HEAD, 1]], F = L.face, sd = L.seed;
+    // ---- the head itself, with painted shade: darker eye sockets and under the jaw, flushed cheeks
+    h.blob([0, 0, 0], HR, q ? 20 : 10, q ? 30 : 14, SKIN, W, p => {
+      shapeHead(p, F);
+      const ax = Math.abs(p[0]);
+      let t = 1 - 0.2 * smooth(-0.086, -0.118, p[1]);
+      if (p[2] > 0) { t -= 0.1 * gs(ax - EX * F.gap, p[1] - EY - 0.004, 0.021); h.cw = 0.7 * gs(ax - 0.052, p[1] + 0.03, 0.024); }
+      h.ct = t;
+    });
+    if (q) {
+      for (let sg = -1; sg <= 1; sg += 2) h.blob([sg * 0.0905, -0.005, -0.012], [0.0065, 0.021, 0.013], 6, 8, SKIN, W, (p, dx, dy, dz) => { h.cw = 0.25; h.ct = dz > 0.3 ? 0.86 : 1; });
+      // nose: narrow at the bridge, wider at the nostrils
+      const nz = faceZ(0, -0.03, F);
+      h.blob([0, -0.03, nz - 0.004], [0.0138 * F.nose, 0.021, 0.0185 * F.nose], 8, 10, SKIN, W, (p, dx, dy) => { if (dy > 0) { const k = 1 - 0.62 * dy; p[0] *= k * 0.8; p[2] *= k; } else { p[0] *= 1 + 0.16 * -dy; if (dy < -0.55) p[1] = -0.55 * 0.021 - (-dy - 0.55) * 0.006; } h.cw = 0.14; h.ct = dy < -0.55 ? 0.8 : 1; });
+      // eyes: an almond of white, the iris touching both lids, a dark pupil with a point of light, lashes above
+      for (let sg = -1; sg <= 1; sg += 2) {
+        const ex = sg * EX * F.gap, ey = EY, w = 0.0198 * F.eye, hh = 0.0109 * F.eye, n = 16, out = [];
+        for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), px = ex + w * ca, py = ey + hh * sa * (sa > 0 ? 0.84 : 0.82) + sg * ca * w * F.tilt; out.push([px, py, faceZ(px, py, F) + 0.0012]); }
+        // the eye's surface: a tilted plane through the corners and lids, bulging in the middle
+        const sx = (out[0][2] - out[8][2]) / (2 * w), sy = (out[4][2] - out[12][2]) / (out[4][1] - out[12][1]), z0 = (out[0][2] + out[8][2] + out[4][2] + out[12][2]) / 4;
+        const surf = (x, y, o) => { const u = (x - ex) / w, v = (y - ey) / hh; return z0 + sx * (x - ex) + sy * (y - ey) + 0.003 * Math.max(0, 1 - u * u - v * v) + o; };
+        h.fan([ex, ey, surf(ex, ey, 0)], out, EYEW, W, 1, 0.84);
+        const ri = 0.0093 * F.eye, iy = ey + 0.0004, ring = (cx, cy, r, o) => { const pts = []; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); pts.push([x, y, surf(x, y, o)]); } return pts; };
+        h.fan([ex, iy, surf(ex, iy, 0.0012)], ring(ex, iy, ri, 0.001), IRIS, W, 1.35, 0.55);
+        h.fan([ex, iy, surf(ex, iy, 0.0018)], ring(ex, iy, ri * 0.45, 0.0017), DARK, W, 1);
+        h.fan([ex - 0.0034, iy + 0.003, surf(ex - 0.0034, iy + 0.003, 0.0026)], ring(ex - 0.0034, iy + 0.003, 0.0023, 0.0025), EYEW, W, 1.5);
+        // the upper lid's edge, thickest in the middle, with a flick at the outer corner
+        const lt = [], lb = [];
+        for (let k = 0; k <= 8; k++) {
+          const a = Math.PI * (1 - k / 8), ca = Math.cos(a), sa = Math.sin(a), px = ex + w * 1.03 * ca, py = ey + hh * 0.84 * sa + sg * ca * w * F.tilt, pz = faceZ(px, py, F) + 0.0042, outer = sg * ca > 0.8, th = (0.0005 + 0.0017 * Math.pow(sa, 0.7) + (outer ? 0.0008 : 0)) * F.lash;
+          lb.push([px, py - 0.0005, pz]); lt.push([px + (outer ? sg * 0.0012 : 0), py + th, pz - 0.0006]);
+        }
+        h.ribbon(lt, lb, SKIN, W, 0.26);
+        // the lid above it catches a little shade
+        const dt = [], db = [];
+        for (let k = 0; k <= 6; k++) { const a = Math.PI * (1 - k / 6), ca = Math.cos(a), sa = Math.sin(a), px = ex + w * 0.98 * ca, py = ey + hh * 0.84 * sa + 0.0034 + 0.0042 * sa + sg * ca * w * F.tilt; dt.push([px, py + 0.0016, faceZ(px, py + 0.0016, F) + 0.0012]); db.push([px, py, faceZ(px, py, F) + 0.0014]); }
+        h.ribbon(dt, db, SKIN, W, 0.74);
+        // brow: thicker toward the nose, tilted by the contender's temper
+        const bt2 = [], bb = [];
+        for (let k = 0; k <= 6; k++) {
+          const u = k / 6, bx = ex + sg * (-0.019 + u * 0.043), by = ey + 0.0255 * F.eye + Math.sin(u * Math.PI * 0.85) * 0.0042 + (u - 0.45) * F.brow, bz = faceZ(bx, by, F) + 0.003, th = lerp(0.0036, 0.0012, u * u) * F.browT;
+          bt2.push([bx, by + th, bz]); bb.push([bx, by - th, bz + 0.0006]);
+        }
+        h.ribbon(bt2, bb, BROW, W);
+      }
+      // mouth: the line between the lips, a thin upper lip and a fuller lower one
+      const my = -0.059, wm = 0.0218 * F.mouth, n = 8, r0 = [], r1 = [], r2 = [], r3 = [];
+      for (let k = 0; k <= n; k++) {
+        const u = k / n * 2 - 1, e = 1 - u * u, mx = u * wm, y0 = my + F.smile * 0.0046 * (u * u - 0.55), z = faceZ(mx, y0, F) + 0.0016, th = 0.0005 + 0.0011 * e;
+        r0.push([mx, y0 + th + 0.0034 * Math.pow(e, 0.7) * F.lip * (1 - 0.22 * Math.exp(-u * u * 30)), z]); r1.push([mx, y0 + th, z + 0.0012]);
+        r2.push([mx, y0 - th, z + 0.0012]); r3.push([mx, y0 - th - 0.0052 * Math.pow(e, 0.8) * F.lip, z + 0.0004]);
+      }
+      h.ribbon(r0, r1, LIPS, W, 0.86); h.ribbon(r1, r2, LIPS, W, 0.34); h.ribbon(r2, r3, LIPS, W, 1.06);
+    } else {
+      // far away: two dark marks for eyes are all that shows
+      for (let sg = -1; sg <= 1; sg += 2) { const ex = sg * EX * F.gap, z = faceZ(ex, EY, F) + 0.004; h.fan([ex, EY, z + 0.002], [[ex - 0.017, EY, z], [ex, EY - 0.009, z], [ex + 0.017, EY, z], [ex, EY + 0.011, z]], BROW, W, 0.9); }
+    }
+    // ---- hair: the head's own surface pushed out where hair grows, sunk out of sight where it doesn't
+    const S = HAIRS[L.hairStyle % HAIRS.length];
+    if (S) {
+      h.blob([0, 0, 0], HR, q ? 24 : 10, q ? 40 : 14, HAIR, W, (p, dx, dy, dz) => {
+        shapeHead(p, F);
+        const azs = Math.atan2(dx, dz), az = Math.abs(azs), y = p[1];
+        let line = lerp(S.front, S.side, smooth(0.5, 1.25, az));
+        line = lerp(line, S.back, smooth(1.9, 2.6, az));
+        if (S.burn) line -= S.burn * Math.exp(-((az - 1.2) * (az - 1.2)) / 0.014);
+        line += 0.006 * Math.sin(azs * 7 + sd) * (S.lump + 0.2);
+        const grow = clamp((y - line + 0.012) / 0.03, 0, 1);
+        let t = -0.006;
+        if (grow > 0) {
+          const n1 = HK.vnoise(dx * 4.2 + sd, dz * 4.2 + dy * 3.1, 11), n2 = HK.vnoise(dx * 9.5 + sd * 2, dz * 9.5 + dy * 8, 5);
+          let th = lerp(S.sideT, S.top, smooth(-0.01, 0.085, y));
+          if (S.backV) th += S.backV * smooth(1.5, 2.6, az) * smooth(-0.1, 0.02, y);
+          if (S.crest) th += S.crest * Math.exp(-(p[0] * p[0]) / 0.0007) * smooth(-0.07, 0.0, y) * (0.75 + 0.25 * Math.sin(Math.atan2(dz, dy) * 9));
+          const strand = Math.sin(azs * 5 + n1 * 2.5 + sd) * (S.lump > 0.9 ? 0.3 : 1);
+          th = Math.max(0.003, th * (1 + S.lump * (n1 * 0.55 + n2 * 0.25) + 0.14 * strand));
+          t = -0.006 + (th + 0.006) * grow;
+          h.ct = 0.88 + 0.16 * n1 + 0.08 * n2 + 0.11 * strand - 0.1 * (1 - grow) + 0.24 * Math.exp(-((y - 0.08) * (y - 0.08)) / 0.0005);
+        }
+        p[0] += dx * t; p[1] += dy * t * 1.08; p[2] += dz * t;
+      });
+      if (q && S.tufts) for (const t of S.tufts) h.blob([t[0], t[1], t[2]], [t[3], t[4], t[5]], 5, 8, HAIR, W, (p, dx, dy) => { h.ct = 0.9 + 0.2 * dy; });
+      if (S.knot) { h.blob([0, 0.112, -0.064], [0.041, 0.039, 0.041], q ? 7 : 4, q ? 9 : 6, HAIR, W, (p, dx, dy) => { h.ct = 0.9 + 0.2 * dy; }); if (q) h.tube([[[0, 0.088, -0.052], [0.027, 0, 0.004], [0, 0.006, 0.026], SCARF, W], [[0, 0.096, -0.056], [0.027, 0, 0.004], [0, 0.006, 0.026], SCARF, W]], 8, 2); }
+      if (S.tail) {
+        h.tube([[[0, 0.052, -0.108], [0.027, 0, 0], [0, 0.027, 0], HAIR, W], [[0, 0.03, -0.146], [0.032, 0, 0], [0, 0.03, 0.012], HAIR, W, false, 1.1], [[0, -0.06, -0.17], [0.027, 0, 0], [0, 0.008, 0.026], HAIR, W], [[0, -0.15, -0.166], [0.016, 0, 0], [0, 0.004, 0.016], HAIR, W, false, 0.9], [[0, -0.19, -0.158], [0.004, 0, 0], [0, 0.001, 0.004], HAIR, W, false, 0.8]], q ? 8 : 5, 2);
+        if (q) h.tube([[[0, 0.047, -0.116], [0.031, 0, 0], [0, 0.03, 0.006], SCARF, W], [[0, 0.04, -0.128], [0.031, 0, 0], [0, 0.03, 0.006], SCARF, W]], 8, 2);
+      }
+      if (S.drape) {
+        // long hair down the back and over the shoulders (it follows the chest a little so it doesn't cut through them)
+        const W1 = [[HEAD, 0.65], [CHEST, 0.35]], W2 = [[HEAD, 0.35], [CHEST, 0.65]];
+        h.tube([[[0, -0.03, -0.07], [0.092, 0, 0], [0, 0, 0.05], HAIR, W], [[0, -0.12, -0.075], [0.1, 0, 0], [0, 0, 0.042], HAIR, W1, false, 0.95], [[0, -0.2, -0.078], [0.098, 0, 0], [0, 0, 0.032], HAIR, W2, false, 1.05], [[0, -0.27, -0.078], [0.075, 0, 0], [0, 0, 0.02], HAIR, W2, false, 0.9], [[0, -0.3, -0.076], [0.03, 0, 0], [0, 0, 0.008], HAIR, W2, false, 0.8]], q ? 10 : 6, 2.4);
+      }
+    }
+    // ---- beard: 1 stubble, 2 full, 3 goatee
+    if (L.beard) {
+      const stub = L.beard === 1, goat = L.beard === 3, th0 = stub ? 0.0028 : 0.0105;
+      h.blob([0, 0, 0], HR, q ? 20 : 10, q ? 30 : 14, stub ? STUB : HAIR, W, (p, dx, dy, dz) => {
+        shapeHead(p, F);
+        const ax = Math.abs(p[0]), y = p[1];
+        const line = -0.052 + 0.03 * smooth(0.028, 0.086, ax);                                        // from the mouth's corner up toward the ear
+        let on = clamp((line + 0.01 - y) / 0.024, 0, 1) * clamp((p[2] + 0.052) / 0.04, 0, 1);
+        if (goat) on *= clamp((0.05 - ax) / 0.022, 0, 1);
+        on *= 1 - smooth(0.03, 0.017, ax) * smooth(-0.078, -0.07, y) * smooth(-0.04, -0.048, y);       // the lips stay clear
+        const n1 = HK.vnoise(dx * 6 + sd, dy * 6 + dz * 3, 3);
+        const t = -0.006 + (th0 * (1 + (stub ? 0 : 0.45 * n1)) + 0.006) * on;
+        p[0] += dx * t; p[1] += dy * t * (y < -0.09 && !stub ? 1.25 : 1); p[2] += dz * t;
+        h.ct = 0.8 + 0.14 * n1 + 0.1 * on;
+      });
+      if (q && !stub) for (let sg = -1; sg <= 1; sg += 2) h.blob([sg * 0.0125, -0.0495, faceZ(0.0125, -0.0495, F) + 0.0015], [0.0155, 0.0058, 0.0065], 4, 7, HAIR, W);
+    }
+    return h;
+  }
+
+  // ------------------------------------------------------------------ one contender's meshes
+  B.list = [];
+  B.rim = { value: new THREE.Color(0.16, 0.2, 0.26) };       // light off the sky catching the edges; rig.js keeps it up to date
+  function colours(L) {
+    const k = c => [c.r, c.g, c.b], mix = (c, d, t) => c.clone().lerp(d, t), dark = col(0x14110f), S = HAIRS[L.hairStyle % HAIRS.length];
+    return [k(L.skin), k(L.tunic), k(mix(L.tunic, dark, 0.5)), k(L.pants), k(L.boots), k(L.belt), k(S && S.buzz ? mix(L.hair, L.skin, 0.3) : L.hair), k(col(0xf4f1ea)), k(L.iris), k(col(0x0d0b0a)),
+      k(mix(L.skin, col(0x9a3f3c), 0.42)), k(col(0xc2a45e)), k(mix(L.hair, dark, 0.4)), k(L.shirt), k(L.vest), k(L.scarfC), k(mix(L.boots, col(0xa08462), 0.3)), k(mix(L.skin, L.hair, 0.4))];
+  }
+  function geometry(L, q) {
+    const b = new Builder();
+    buildBody(b, L, q);
+    b.add(buildHead(L, q), L.head, 0, 1.635 + (L.head - 1) * 0.118, 0.004);
+    const n = b.pos.length / 3, pal = colours(L), colr = new Float32Array(n * 3), fl = col(0xb8453c);
+    for (let i = 0; i < n; i++) {
+      const c = pal[b.reg[i]], t = b.tint[i], w = b.warm[i] * 0.26;
+      colr[i * 3] = Math.min(1, (c[0] + (fl.r - c[0]) * w) * t); colr[i * 3 + 1] = Math.min(1, (c[1] + (fl.g - c[1]) * w) * t); colr[i * 3 + 2] = Math.min(1, (c[2] + (fl.b - c[2]) * w) * t);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(b.pos), 3));
+    g.setAttribute('color', new THREE.BufferAttribute(colr, 3));
+    g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(b.bi), 4));
+    g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(b.bw), 4));
+    g.setIndex(b.idx);
+    g.computeVertexNormals();
+    return g;
+  }
+  // cloth and skin: plain matt shading, softened so the dark side isn't a hard line, plus a little sky light on the edges
+  let wrapChunk = null;
+  function material() {
+    const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+    m.onBeforeCompile = sh => {
+      sh.uniforms.uRim = B.rim;
+      if (wrapChunk == null && THREE.ShaderChunk && THREE.ShaderChunk.lights_lambert_pars_fragment) {
+        wrapChunk = THREE.ShaderChunk.lights_lambert_pars_fragment.replace(/float dotNL\s*=\s*saturate\(\s*dot\(\s*geometryNormal\s*,\s*directLight\.direction\s*\)\s*\)\s*;/, 'float dotNL = saturate( dot( geometryNormal, directLight.direction ) * 0.66 + 0.34 );');
+      }
+      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;');
+      if (wrapChunk) f = f.replace('#include <lights_lambert_pars_fragment>', wrapChunk);
+      sh.fragmentShader = f.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n{ float rk = 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ); totalEmissiveRadiance += diffuseColor.rgb * uRim * ( rk * rk * rk ) * ( 0.6 + 0.4 * normal.y ); }');
+    };
+    m.customProgramCacheKey = () => 'hk-body';
+    return m;
+  }
+  const IDENT = new THREE.Matrix4();
+  let shadowOnly = null;
+  B.make = function (scene, look) {
+    const bones = [], inv = [];
+    for (let i = 0; i < NB; i++) { const bn = new THREE.Bone(); bn.matrixAutoUpdate = false; bones.push(bn); inv.push(new THREE.Matrix4().makeTranslation(-BIND[i][0], -BIND[i][1], -BIND[i][2])); bn.matrixWorld.makeTranslation(BIND[i][0], BIND[i][1], BIND[i][2]); }
+    const skel = new THREE.Skeleton(bones, inv), mat = material();
+    // the skin moves with the bones, not the mesh, so each mesh carries a bounding ball (kept at the chest by rig.js)
+    // for the renderer to skip bodies that are off screen or outside the shadow map
+    const sphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 1.7);
+    const mk = q => {
+      const m = new THREE.SkinnedMesh(geometry(look, q), mat);
+      m.bind(skel, IDENT);
+      m.boundingSphere = sphere; m.frustumCulled = true; m.castShadow = false; m.receiveShadow = false; m.matrixAutoUpdate = false; m.visible = false;
+      scene.add(m);
+      return m;
+    };
+    const body = { hi: null, lo: mk(0), bones, mat, sphere, skel, mk, scene };
+    B.list.push(body);
+    return body;
+  };
+  // near: draw the detailed mesh (the light one then only casts the shadow); shadow: whether this body casts one
+  B.show = function (body, near, shadow) {
+    const lo = body.lo;
+    if (near) {
+      if (!body.hi) body.hi = body.mk(1);
+      body.hi.visible = true;
+      if (!shadowOnly) shadowOnly = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+      lo.visible = shadow; lo.material = shadowOnly; lo.castShadow = true;
+    } else {
+      if (body.hi) body.hi.visible = false;
+      lo.visible = true; lo.material = body.mat; lo.castShadow = shadow;
+    }
+  };
+  B.hideAll = function () { for (const b of B.list) { b.lo.visible = false; if (b.hi) b.hi.visible = false; } };
+  B.clear = function (scene) {
+    for (const b of B.list) {
+      for (const m of [b.lo, b.hi]) if (m) { (scene || b.scene).remove(m); m.geometry.dispose(); }
+      b.mat.dispose(); b.skel.dispose();
+    }
+    B.list.length = 0;
+  };
+  B.tris = body => [body.hi ? body.hi.geometry.index.count / 3 : 0, body.lo.geometry.index.count / 3];
+
+  // ------------------------------------------------------------------ joints -> bones
+  const V = () => new THREE.Vector3();
+  const L0 = V(), L1 = V(), L2 = V(), X = V(), Y = V(), Z = V(), d = V(), d2 = V(), bd = V(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), o = V();
+  function set(bone, x, y, z, p) { bone.matrixWorld.makeBasis(x, y, z).setPosition(p.x + o.x, p.y + o.y, p.z + o.z); }
+  // a two-bone limb: each bone keeps its parent's facing, turned by the smallest rotation that points it at its joint
+  function chain(b0, b1, b2, A, M, C, bx, by, bz, dir) {
+    d.subVectors(M, A).normalize(); q.setFromUnitVectors(dir, d);
+    X.copy(bx).applyQuaternion(q); Y.copy(by).applyQuaternion(q); Z.copy(bz).applyQuaternion(q);
+    set(b0, X, Y, Z, A);
+    d2.subVectors(C, M).normalize(); q.setFromUnitVectors(d, d2);
+    X.applyQuaternion(q); Y.applyQuaternion(q); Z.applyQuaternion(q);
+    set(b1, X, Y, Z, M);
+    if (b2) set(b2, X, Y, Z, C);
+  }
+  // a foot: pointing the way it was planted (fwd), tipped half-way toward the shin (a trailing foot points its toe
+  // down), toes turned out a little
+  const FX = V(), FZ = V();
+  // a hand on the weapon turns about the forearm so the handle runs through the fist, thumb side toward the blade
+  const GD = V(), GZ = V(), GT = V(), GY = V();
+  function grip(bone, el, ha, sg, c) {
+    const wp = c.wp;
+    if (!c.item || !wp || c.lieK > 0.5) return;
+    GT.subVectors(ha, wp.pos); GT.addScaledVector(wp.dir, -GT.dot(wp.dir));
+    if (GT.lengthSq() > 0.07 * 0.07) return;
+    GD.subVectors(ha, el).normalize();
+    GZ.copy(wp.dir).addScaledVector(GD, -wp.dir.dot(GD));
+    const k = smooth(0.12, 0.35, GZ.length());
+    if (k <= 0) return;
+    const e = bone.matrixWorld.elements;
+    GZ.normalize().lerp(GT.set(e[8], e[9], e[10]), 1 - k);
+    GZ.addScaledVector(GD, -GZ.dot(GD)).normalize();
+    X.copy(GD).multiplyScalar(sg); GY.crossVectors(GZ, X);
+    bone.matrixWorld.makeBasis(X, GY, GZ).setPosition(ha.x + o.x, ha.y + o.y, ha.z + o.z);
+  }
+  function foot(bone, kn, ft, fwd, by, sg) {
+    FX.crossVectors(by, fwd).normalize(); FZ.crossVectors(FX, by);
+    d.subVectors(ft, kn).normalize(); q.setFromUnitVectors(bd, d); q2.set(0, 0, 0, 1).slerp(q, 0.65 * smooth(0.45, 1.1, Math.acos(clamp(bd.dot(d), -1, 1))));
+    X.copy(FX).applyQuaternion(q2); Y.copy(by).applyQuaternion(q2); Z.copy(FZ).applyQuaternion(q2);
+    const a = sg * 0.11, ca = Math.cos(a), sa = Math.sin(a);
+    d2.copy(X).multiplyScalar(ca).addScaledVector(Z, -sa); Z.multiplyScalar(ca).addScaledVector(X, sa); X.copy(d2);
+    set(bone, X, Y, Z, ft);
+  }
+  // c: the character (its joints J and frames fr come from Rig.solve); off: how far to shift the whole body (for
+  // drawing in between simulation steps)
+  B.pose = function (body, c, off) {
+    const J = c.J, f = c.fr, bn = body.bones;
+    o.copy(off);
+    L0.copy(f.pR).negate(); L1.copy(f.cr).negate(); L2.copy(f.hr).negate();      // (the pelvis turns on its own: f.pR, f.pF)
+    set(bn[HIPS], L0, f.Ub, f.pF, J.hips);
+    set(bn[CHEST], L1, f.cu, f.cf, J.chest);
+    set(bn[HEAD], L2, f.hu, f.hf, J.head);
+    chain(bn[UPR], bn[FOR], bn[HAR], J.shR, J.elR, J.haR, L1, f.cu, f.cf, f.cr);
+    chain(bn[UPL], bn[FOL], bn[HAL], J.shL, J.elL, J.haL, L1, f.cu, f.cf, L1);
+    grip(bn[HAR], J.elR, J.haR, -1, c); grip(bn[HAL], J.elL, J.haL, 1, c);
+    bd.copy(f.Ub).negate();
+    chain(bn[THR], bn[SHR], null, J.hjR, J.knR, J.ftR, L0, f.Ub, f.pF, bd);
+    foot(bn[FTR], J.knR, J.ftR, f.fR, f.Ub, -1);
+    chain(bn[THL], bn[SHL], null, J.hjL, J.knL, J.ftL, L0, f.Ub, f.pF, bd);
+    foot(bn[FTL], J.knL, J.ftL, f.fL, f.Ub, 1);
+  };
+
+  // ------------------------------------------------------------------ who looks like what
+  const SKINS = [0xf1cdaa, 0xe2ae86, 0xcb9064, 0xad774f, 0x8a5a3c, 0x6e4731, 0xecc09a, 0xd9a273], HAIRC = [0x2c2018, 0x3f2c1c, 0x6b4526, 0x9b6a35, 0xc79a52, 0x211c19, 0x7a2f1c, 0xb9b3a8, 0x4a3628, 0x2e2925],
+    EYES = [0x5a3d24, 0x6b4a28, 0x3f73a0, 0x4f8a5c, 0x6f7885, 0x3a2a1c, 0x86692e], PANTSC = [0x3d3b37, 0x4d4334, 0x313c47, 0x594b3a, 0x34382d, 0x2b2a2c], BOOTSC = [0x2c221b, 0x3e2e21, 0x231f1d, 0x4b3625],
+    BELTS = [0x4c3524, 0x35271c, 0x5d422a], SHIRTS = [0xd9cdb1, 0xbab19d, 0x908b7d, 0xcfc4a4, 0xa39a86], VESTS = [0x5b4733, 0x4a3929, 0x6b5339, 0x3f3b37, 0x52463a], SCARVES = [0x8d3b32, 0xb08a3c, 0x55606b, 0x3c6a62, 0x7a5a84, 0xc9bfa6];
+  // the contender's own colour, taken down a notch so cloth looks like cloth and not paint
+  function cloth(hex) {
+    let r = (hex >> 16 & 255), g = (hex >> 8 & 255), b = (hex & 255);
+    const l = 0.3 * r + 0.59 * g + 0.11 * b, k = 0.26;
+    r = (r + (l - r) * k) * 0.86; g = (g + (l - g) * k) * 0.86; b = (b + (l - b) * k) * 0.86;
+    return col((Math.round(r) << 16) | (Math.round(g) << 8) | Math.round(b));
+  }
+  B.look = function (colorHex, seed) {
+    const r = HK.rng((seed | 0) * 7 + 13);
+    const hairStyle = r() < 0.06 ? 9 : r.int(0, 8), bt = r();
+    const beard = hairStyle === 1 || hairStyle === 5 ? 0 : hairStyle === 9 ? (bt < 0.6 ? 2 : 1) : bt < 0.16 ? 1 : bt < 0.3 ? 2 : bt < 0.38 ? 3 : 0;
+    const outfit = r.pick([0, 0, 0, 1, 1, 2]), scarf = r() < 0.28;
+    return { tunic: cloth(colorHex), skin: col(r.pick(SKINS)), hair: col(r.pick(HAIRC)), iris: col(r.pick(EYES)), pants: col(r.pick(PANTSC)), boots: col(r.pick(BOOTSC)), belt: col(r.pick(BELTS)),
+      shirt: col(r.pick(SHIRTS)), vest: col(r.pick(VESTS)), scarfC: col(r.pick(SCARVES)),
+      hairStyle, beard, outfit, sleeve: r() < 0.5 ? 1 : 0, vneck: outfit !== 1 && r() < 0.6, wraps: r() < 0.35, strap: r() < 0.45, scarf, hood: !scarf && hairStyle !== 1 && r() < 0.3, guard: r() < 0.3, pouch: r() < 0.55,
+      girth: r.range(0.95, 1.07), arm: r.range(0.94, 1.1), leg: r.range(0.96, 1.08), neck: r.range(0.96, 1.08), hand: r.range(1.0, 1.08), head: r.range(1.11, 1.17),
+      face: { jaw: r.range(0.22, 0.38), chin: r.range(0.006, 0.012), cheek: r.range(0.002, 0.006), eye: r.range(1.0, 1.16), gap: r.range(0.96, 1.05), tilt: r.range(-0.02, 0.14), nose: r.range(0.88, 1.16),
+        mouth: r.range(0.9, 1.1), lip: r.range(0.8, 1.25), smile: r.range(-0.5, 0.9), brow: r.range(-0.001, 0.009), browT: r.range(0.85, 1.25), lash: r.range(0.6, 1.5) },
+      seed: r() * 10 };
+  };
+})();
