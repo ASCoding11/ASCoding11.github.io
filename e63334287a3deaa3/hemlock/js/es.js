@@ -159,6 +159,8 @@
     'Nothing to cure.': 'No hay nada que curar.',
     'Fully rested. Press any move key to get up.': 'Descansaste por completo. Pulsa cualquier tecla de movimiento para levantarte.',
     'Fully rested. Move to get up.': 'Descansaste por completo. Muévete para levantarte.',
+    'Still standing': 'Siguen en pie', 'Tap a name to follow them': 'Toca un nombre para seguir a esa persona',
+    'Click to switch, or press their number': 'Haz clic para cambiar, o pulsa su número',
     'Asleep': 'Durmiendo', 'Resting…': 'Descansando…', 'Hemlock game view': 'Vista del juego Hemlock',
     'Picked up {what}.': 'Recogiste: {what}.', 'You already carry a backpack.': 'Ya llevas una mochila.',
     'No room for the {item}. Drop something first (Q).': 'No hay lugar para: {item}. Suelta algo primero (Q).',

@@ -199,6 +199,24 @@ summary{cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:upper
 #loading small{display:block;font:600 14px var(--f-hud);letter-spacing:.16em;color:var(--ink-dim);margin-top:10px;text-transform:uppercase}
 
 /* ---------- touch ---------- */
+/* watching, once you are out: who is still standing (built by ui.js); your own bars, belt and controls step aside */
+#watch{position:fixed;z-index:6;transition:opacity .3s;left:max(16px,env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));width:220px;padding:7px 8px 6px;
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(3px);font:500 16px var(--f-hud);color:var(--ink)}
+#watch .h{display:flex;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-dim);margin:0 4px 4px}
+#watch ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#watch li{position:relative;display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:6px;padding:2px 5px 4px;border-radius:4px;cursor:pointer}
+#watch li em{font-style:normal;font-size:12px;color:var(--ink-dim)}
+#watch li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#watch li small{font-size:14px;font-weight:700}
+#watch li i{position:absolute;left:5px;right:5px;bottom:1px;height:2px;background:rgba(241,236,221,.13)}
+#watch li i u{display:block;height:100%;background:var(--hp)}
+#watch li.on{background:rgba(143,174,90,.26);box-shadow:inset 0 0 0 1px rgba(143,174,90,.65)}
+#watch p{margin:5px 4px 0;font-size:13px;color:var(--ink-dim)}
+body.watching #vitals,body.watching #belt,body.watching #status,body.touch.watching #msgs,body.watching #stick,body.watching #touch .tb,body.watching #tMore{display:none}
+body.touch #watch{width:min(230px,60vw);font-size:15px;max-height:calc(100% - 28px);overflow:auto}
+body.touch.banner #watch{opacity:.2}      /* an arena banner in the middle reads through it */
+body.touch #watch li{padding:4px 6px 6px}
+@media (orientation:landscape){ body.touch #watch{width:196px} body.touch #watch li{padding:2px 6px 4px} }      /* clear of a banner in the middle */
 #touch{position:fixed;inset:0;z-index:5;pointer-events:none}
 #stick{position:absolute;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(241,236,221,.08);border:1px solid var(--line);pointer-events:auto}
 #stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(241,236,221,.3)}
@@ -252,6 +270,10 @@ body.touch #feed{display:none}
   #tRun{left:max(18px,env(safe-area-inset-left,0px));bottom:calc(164px + env(safe-area-inset-bottom,0px))}
   #tCr{left:calc(max(18px,env(safe-area-inset-left,0px)) + 60px);bottom:calc(164px + env(safe-area-inset-bottom,0px))}
   #tMore{top:calc(176px + env(safe-area-inset-top,0px))}
+  /* upright and watching: the list sits on the right under the clock (the one you follow is drawn left of centre, low
+     down), and with the controls gone the prompt drops to the bottom */
+  body.touch #watch{top:calc(178px + env(safe-area-inset-top,0px));left:auto;right:max(12px,env(safe-area-inset-right,0px));width:min(200px,52vw);max-height:calc(100% - 200px)}
+  body.touch.watching #prompt{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
   #big{font-size:44px;top:32%}
 }
 @media (max-height:520px){ #big{top:34%;font-size:44px} h1{font-size:44px} .tagline{margin:4px 0 10px} }
@@ -282,6 +304,8 @@ body.touch #feed{display:none}
   <div id="belt" data-noi18n></div>
   <div id="big" data-noi18n></div>
 </div>
+
+<div id="watch" data-noi18n hidden></div>
 
 <div id="logbook" aria-label="Logbook" data-noi18n></div>
 
