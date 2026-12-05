@@ -7,6 +7,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'YOU CLEARED': 'COMPLETASTE', 'THE HARBOR': 'EL PUERTO', 'THE LAMPS ARE LIT AND THE': 'LOS FAROLES ESTÁN ENCENDIDOS Y', 'TOLLKEEPER IS TAKING A BATH.': 'EL COBRADOR SE ESTÁ BAÑANDO.',
   'TAP FOR THE TITLE': 'TOCA PARA IR AL INICIO', 'PRESS ENTER': 'PULSA ENTER', 'A RAINY NIGHT ON THE QUAY': 'NOCHE DE LLUVIA EN EL MUELLE',
   'TAP JUMP TO START': 'TOCA SALTAR PARA EMPEZAR', 'PAUSED': 'PAUSA',
+  'NEW BEST!': '¡NUEVO RÉCORD!', 'TAP TO CARRY ON': 'TOCA PARA SEGUIR', 'ENTER TO CARRY ON': 'ENTER PARA SEGUIR', 'Resume': 'Seguir',
   // page
   'Tidewick game screen': 'Pantalla del juego Tidewick', 'move ·': 'moverse ·', 'jump (hold for higher) ·': 'saltar (mantén para más alto) ·', 'run / spark ·': 'correr / chispa ·',
   'crouch, chimney ·': 'agacharse, chimenea ·', 'pause ·': 'pausa ·', 'sound ·': 'sonido ·', 'full screen': 'pantalla completa', 'Controls': 'Controles', 'Full screen': 'Pantalla completa',

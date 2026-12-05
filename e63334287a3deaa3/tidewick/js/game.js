@@ -52,7 +52,7 @@ export class Game {
 
   newGame() {
     this.score = 0; this.lives = C.START_LIVES; this.buttons = 0; this.stage = 0;
-    this.power = SMALL;
+    this.power = SMALL; this.newBest = false;
     this.toIntro();
   }
 
@@ -251,7 +251,8 @@ export class Game {
   }
 
   saveHi() {
-    if (this.score > this.hi) { this.hi = this.score; this.store.set('hi', String(this.hi)); }
+    this.newBest = this.score > this.hi;   // the game over and ending cards say so
+    if (this.newBest) { this.hi = this.score; this.store.set('hi', String(this.hi)); }
     this.onScore(this.score);
   }
 

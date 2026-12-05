@@ -96,6 +96,8 @@ export function drawGameOver(ctx, g, S, w = SCREEN_W, h = SCREEN_H) {
   centred(ctx, T('GAME OVER'), 100, P.coral, 2, w);
   centred(ctx, T('SCORE {s}', { s: pad(g.score, 6) }), 132, P.white, 1, w);
   centred(ctx, T('BEST  {s}', { s: pad(g.hi, 6) }), 144, P.lamp, 1, w);
+  if (g.newBest && Math.floor(g.frame / 20) % 2 === 0) centred(ctx, T('NEW BEST!'), 160, P.lamp, 1, w);
+  if (g.modeT > 60 && Math.floor(g.frame / 30) % 2) centred(ctx, T(g.touch ? 'TAP FOR THE TITLE' : 'PRESS ENTER'), 200, P.white, 1, w);
 }
 
 export function drawEnding(ctx, g, S, w = SCREEN_W, h = SCREEN_H) {
@@ -111,6 +113,7 @@ export function drawEnding(ctx, g, S, w = SCREEN_W, h = SCREEN_H) {
   centred(ctx, T('TOLLKEEPER IS TAKING A BATH.'), 156, P.foam, 1, w);
   centred(ctx, T('SCORE {s}', { s: pad(g.score, 6) }), 178, P.white, 1, w);
   centred(ctx, T('BEST  {s}', { s: pad(g.hi, 6) }), 190, P.lamp, 1, w);
+  if (g.newBest && Math.floor(g.frame / 20) % 2 === 0) centred(ctx, T('NEW BEST!'), 202, P.lamp, 1, w);
   if (g.modeT >= 120 && Math.floor(g.frame / 30) % 2) centred(ctx, T(g.touch ? 'TAP FOR THE TITLE' : 'PRESS ENTER'), 214, P.white, 1, w);
 }
 
@@ -126,7 +129,11 @@ export function drawTitle(ctx, g, S, w = SCREEN_W) {
   if (Math.floor(g.frame / 32) % 2 === 0) shadowCentred(ctx, T(g.touch ? 'TAP JUMP TO START' : 'PRESS ENTER'), 128, P.white, 1, w);
 }
 
-export function drawPaused(ctx, w = SCREEN_W) {
-  ctx.fillStyle = PALETTE[P.ink]; ctx.fillRect(Math.floor(w / 2) - 36, 100, 72, 22);
-  shadowCentred(ctx, T('PAUSED'), 108, P.lamp, 1, w);
+export function drawPaused(ctx, touch, w = SCREEN_W) {
+  // the box grows to fit the hint line (the Spanish is longer)
+  const hint = T(touch ? 'TAP TO CARRY ON' : 'ENTER TO CARRY ON');
+  const bw = Math.max(72, textW(hint) + 16);
+  ctx.fillStyle = PALETTE[P.ink]; ctx.fillRect(Math.floor((w - bw) / 2), 96, bw, 34);
+  shadowCentred(ctx, T('PAUSED'), 104, P.lamp, 1, w);
+  centred(ctx, hint, 117, P.grey, 1, w);
 }

@@ -100,6 +100,8 @@ function toggleFullscreen() {
 }
 document.addEventListener('fullscreenchange', fit);
 addEventListener('resize', fit);
+// the key strip can wrap onto a second line (a language switch, the web font arriving): make room for it
+if (window.ResizeObserver) new ResizeObserver(() => { if (!touchUI) fit(); }).observe($('bar'));
 fit();
 setTouch(touchUI);
 
@@ -132,11 +134,21 @@ for (const el of document.querySelectorAll('#touch [data-act], #pad')) {
 }
 $('tPause').addEventListener('click', () => { audio.unlock(); input.queued.start = true; });
 $('tMute').addEventListener('click', () => { audio.unlock(); input.queued.mute = true; });
-// tapping the picture starts the game from the title, game over or ending cards
+// tapping the picture starts the game from the title, game over or ending cards, and (touch screens) carries on from the pause
 canvas.addEventListener('pointerdown', () => {
   audio.unlock();
-  if (game.mode === 'title' || game.mode === 'gameover' || game.mode === 'ending') input.queued.start = true;
+  if (game.mode === 'title' || game.mode === 'gameover' || game.mode === 'ending' || (game.paused && touchUI)) input.queued.start = true;
 });
+// the round pause button turns into a play triangle while paused
+const PAUSE_ICON = $('tPause').innerHTML;
+const PLAY_ICON = '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';
+let shownPaused = false;
+function showPaused() {
+  shownPaused = game.paused;
+  const b = $('tPause');
+  b.innerHTML = shownPaused ? PLAY_ICON : PAUSE_ICON;
+  b.setAttribute('aria-label', shownPaused ? 'Resume' : 'Pause');
+}
 $('keysBtn').addEventListener('click', () => { if (input.kb) input.kb.open(); });
 if (document.fullscreenEnabled) $('fsBtn').addEventListener('click', e => { toggleFullscreen(); e.currentTarget.blur(); }); else $('fsBtn').hidden = true;
 // asked for from the key press itself: browsers only allow full screen straight from something the player did
@@ -177,11 +189,12 @@ function render() {
     drawWorld(ctx, game, S);
     drawHUD(ctx, game, S);
     if (game.mode === 'title') drawTitle(ctx, game, S);
-    if (game.paused) drawPaused(ctx);
+    if (game.paused) drawPaused(ctx, touchUI);
     if (debug) drawDebug(ctx, game, fps);
   }
   present();
   document.body.classList.toggle('playing', game.mode !== 'title');
+  if (game.paused !== shownPaused) showPaused();
 }
 function frame(ts) {
   if (last === null) last = ts;
