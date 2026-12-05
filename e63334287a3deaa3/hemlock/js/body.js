@@ -292,7 +292,7 @@
   const jawK = (y, F) => y < 0 ? 1 - F.jaw * Math.pow(Math.min(1, -y / 0.122), 1.5) : 1;
   function shapeHead(p, F) {
     let x = p[0], y = p[1], z = p[2];
-    if (y < 0) { const k = Math.min(1, -y / 0.122); x *= jawK(y, F); if (z < 0) z *= 1 - 0.36 * k; else z *= 1 - 0.1 * k * k; }
+    if (y < 0) { const k = Math.min(1, -y / 0.122); x *= jawK(y, F); if (z < 0) z *= (1 - 0.36 * k) * (1 + 0.05 * smooth(0.22, 0, k)); else z *= 1 - 0.1 * k * k; }   // (no step at ear height behind)
     else if (z < 0) z *= 1 + 0.05 * (1 - y / 0.122);                                          // a little more skull behind
     if (z > 0) {
       const ax = Math.abs(x);
@@ -313,17 +313,18 @@
     shapeHead(_fp, F);
     return _fp[2];
   }
-  // hair: how low it comes at the front, sides and back; how thick it is on top and at the sides; how tousled
+  // hair: how low it comes at the front, sides and back; how thick it is on top and at the sides; how tousled; whether
+  // it hangs straight down from the widest part of the head (hang) and goes on down the back (drape)
   const HAIRS = [
-    { front: 0.07, side: 0.03, back: -0.066, top: 0.025, sideT: 0.012, lump: 0.8, burn: 0.03, tufts: [[-0.034, 0.1, 0.068, 0.03, 0.017, 0.03], [0.012, 0.106, 0.074, 0.032, 0.019, 0.032], [0.052, 0.096, 0.06, 0.028, 0.016, 0.03], [0.01, 0.118, -0.02, 0.04, 0.02, 0.04]] },   // short and tousled
-    { front: 0.07, side: -0.078, back: -0.118, top: 0.021, sideT: 0.02, lump: 0.3, drape: 1 },                                           // long
-    { front: 0.076, side: 0.04, back: -0.04, top: 0.012, sideT: 0.004, lump: 0.2, knot: 1 },                                             // top knot, sides shaved
-    { front: 0.075, side: 0.03, back: -0.052, top: 0.0055, sideT: 0.004, lump: 0.1, burn: 0.02, buzz: 1 },                               // cropped close
-    { front: 0.06, side: -0.012, back: -0.08, top: 0.05, sideT: 0.046, lump: 1 },                                                        // curls
-    { front: 0.04, side: -0.082, back: -0.092, top: 0.023, sideT: 0.024, lump: 0.25 },                                                   // bob with a fringe
-    { front: 0.069, side: 0.02, back: -0.06, top: 0.015, sideT: 0.01, lump: 0.35, burn: 0.02, tail: 1 },                                 // tied back
-    { front: 0.078, side: 0.046, back: -0.03, top: 0.006, sideT: 0.004, lump: 0.15, crest: 0.05 },                                       // a crest down the middle
-    { front: 0.072, side: 0.002, back: -0.092, top: 0.03, sideT: 0.017, lump: 0.45, backV: 0.014, burn: 0.03, tufts: [[0.0, 0.112, 0.05, 0.05, 0.02, 0.04]] },   // swept back
+    { front: 0.07, side: 0.03, back: -0.066, top: 0.031, sideT: 0.012, lump: 0.8, burn: 0.03, dip: 0.012, fringe: 0.6, lockH: 0.65, twist: 0.6 },   // short and tousled
+    { front: 0.07, side: -0.078, back: -0.118, top: 0.021, sideT: 0.02, lump: 0.3, dip: 0.006, lockH: 0.3, twist: 0.15, hang: 1, drape: 1 },                                  // long
+    { front: 0.076, side: 0.04, back: -0.04, top: 0.012, sideT: 0.004, lump: 0.2, dip: 0.002, lockH: 0.15, knot: 1 },                                             // top knot, sides shaved
+    { front: 0.075, side: 0.03, back: -0.052, top: 0.0055, sideT: 0.004, lump: 0.1, burn: 0.02, dip: 0.002, lockH: 0.08, buzz: 1 },                               // cropped close
+    { front: 0.06, side: -0.012, back: -0.08, top: 0.04, sideT: 0.036, lump: 0.5, dip: 0.006, lockH: 0.4, curl: 1 },                                                        // curls
+    { front: 0.04, side: -0.082, back: -0.092, top: 0.023, sideT: 0.024, lump: 0.25, dip: 0.01, fringe: 1.2, lockH: 0.3, twist: 0.1, hang: 0.9 },                                        // bob with a fringe
+    { front: 0.069, side: 0.02, back: -0.06, top: 0.015, sideT: 0.01, lump: 0.35, burn: 0.02, dip: 0.003, lockH: 0.3, twist: 0.05, tail: 1 },                                 // tied back
+    { front: 0.078, side: 0.046, back: -0.03, top: 0.006, sideT: 0.004, lump: 0.15, dip: 0.002, lockH: 0.2, crest: 0.05 },                                       // a crest down the middle
+    { front: 0.072, side: 0.002, back: -0.092, top: 0.03, sideT: 0.017, lump: 0.45, backV: 0.014, burn: 0.03, dip: 0.005, lockH: 0.45, twist: 0, locks: 15, tufts: [[0.0, 0.112, 0.05, 0.05, 0.02, 0.04]] },   // swept back
     null                                                                                                                                 // none
   ];
   function buildHead(L, q) {
@@ -398,40 +399,107 @@
       // far away: two dark marks for eyes are all that shows
       for (let sg = -1; sg <= 1; sg += 2) { const ex = sg * EX * F.gap, z = faceZ(ex, EY, F) + 0.004; h.fan([ex, EY, z + 0.002], [[ex - 0.017, EY, z], [ex, EY - 0.009, z], [ex + 0.017, EY, z], [ex, EY + 0.011, z]], BROW, W, 0.9); }
     }
-    // ---- hair: the head's own surface pushed out where hair grows, sunk out of sight where it doesn't
+    // ---- hair: a cap over the head whose last row runs exactly along the hairline, so its edge is a clean curve rather
+    // than the zigzag two crossing surfaces make. Thick on top, thinning to a whisker at the edge, then tucked under.
+    // Locks run from the crown to the edge, a little twisted: raised along their middles, darker in the partings, and
+    // their tips come down past the line between them. Curls are knots of little bumps instead. Hair that hangs falls
+    // straight down from the widest part of the head rather than following it in underneath; long hair goes on down the
+    // back in the same piece (rows down the outside to the locks' tips, then back up the inside), lying on the back.
     const S = HAIRS[L.hairStyle % HAIRS.length];
     if (S) {
-      h.blob([0, 0, 0], HR, q ? 24 : 10, q ? 40 : 14, HAIR, W, (p, dx, dy, dz) => {
-        shapeHead(p, F);
-        const azs = Math.atan2(dx, dz), az = Math.abs(azs), y = p[1];
-        let line = lerp(S.front, S.side, smooth(0.5, 1.25, az));
-        line = lerp(line, S.back, smooth(1.9, 2.6, az));
-        if (S.burn) line -= S.burn * Math.exp(-((az - 1.2) * (az - 1.2)) / 0.014);
-        line += 0.006 * Math.sin(azs * 7 + sd) * (S.lump + 0.2);
-        const grow = clamp((y - line + 0.012) / 0.03, 0, 1);
-        let t = -0.006;
-        if (grow > 0) {
-          const n1 = HK.vnoise(dx * 4.2 + sd, dz * 4.2 + dy * 3.1, 11), n2 = HK.vnoise(dx * 9.5 + sd * 2, dz * 9.5 + dy * 8, 5);
-          let th = lerp(S.sideT, S.top, smooth(-0.01, 0.085, y));
-          if (S.backV) th += S.backV * smooth(1.5, 2.6, az) * smooth(-0.1, 0.02, y);
-          if (S.crest) th += S.crest * Math.exp(-(p[0] * p[0]) / 0.0007) * smooth(-0.07, 0.0, y) * (0.75 + 0.25 * Math.sin(Math.atan2(dz, dy) * 9));
-          const strand = Math.sin(azs * 5 + n1 * 2.5 + sd) * (S.lump > 0.9 ? 0.3 : 1);
-          th = Math.max(0.003, th * (1 + S.lump * (n1 * 0.55 + n2 * 0.25) + 0.14 * strand));
-          t = -0.006 + (th + 0.006) * grow;
-          h.ct = 0.88 + 0.16 * n1 + 0.08 * n2 + 0.11 * strand - 0.1 * (1 - grow) + 0.24 * Math.exp(-((y - 0.08) * (y - 0.08)) / 0.0005);
+      const nA = q ? 72 : 18, nR = q ? 16 : 6, NL = S.locks || 17, lockH = S.lockH == null ? 0.4 : S.lockH, dip = S.dip == null ? 0.007 : S.dip;
+      const M = S.drape ? (q ? 6 : 3) : 0, LM = 0.19, rows = nR + 2 * M + 2, hang = S.hang || 0;
+      const line = azs => {
+        const az = Math.abs(azs);
+        let y = lerp(S.front, S.side, smooth(0.5, 1.25, az));
+        y = lerp(y, S.back, smooth(1.9, 2.6, az));
+        if (S.burn) y -= S.burn * Math.exp(-((az - 1.2) * (az - 1.2)) / 0.014);
+        return y + 0.004 * Math.sin(azs * 7 + sd) * (S.lump + 0.2);
+      };
+      // how far back the body is at (x, y) in the head's own frame (neck, collar, a scarf, shoulders and back), so hair
+      // down the back lies on it rather than through it
+      const hs = L.head, hy0 = 1.635 + (hs - 1) * 0.118, NK = L.neck, G = L.girth;
+      const backZ = (x, y) => {
+        const xb = Math.abs(x) * hs, yb = hy0 + y * hs;
+        let zb = 1;
+        if (yb > 1.44 && xb < 0.05 * NK) zb = -0.054 * NK * Math.sqrt(1 - (xb / (0.05 * NK)) ** 2);
+        if (yb > 1.46 && yb < 1.53 && xb < 0.09) zb = Math.min(zb, -0.084 * Math.sqrt(1 - (xb / 0.09) ** 2));
+        if (L.scarf && yb > 1.455 && yb < 1.534 + 0.022 * (1 - xb / 0.126) && xb < 0.126) zb = Math.min(zb, -0.118 * Math.sqrt(1 - (xb / 0.126) ** 2));
+        if (yb < 1.505) { const t = torsoAt(yb, G); if (xb < t[0]) zb = Math.min(zb, t[2] - t[1] * Math.pow(1 - Math.pow(xb / t[0], TE), 1 / TE)); }
+        return (zb - 0.004) / hs;
+      };
+      // (wide: how far out each column has come so far, for hair that hangs; hl: each column's hairline corner and shade)
+      const start = h.pos.length / 3, p = [0, 0, 0], curls = [], wide = new Float32Array(nA * 2), hl = new Float32Array(nA * 4);
+      for (let r = 0; r < rows; r++) {
+        const u = Math.min(1, r / nR), tuck = r === rows - 1;
+        for (let j = 0; j < nA; j++) {
+          const a0 = j / nA * Math.PI * 2 - Math.PI, sa = Math.sin(a0), ca = Math.cos(a0);
+          // which lock this is on, and how far across it (1 down its middle, 0 at a parting); lock widths wander
+          const ph = a0 + (S.twist == null ? 0.3 : S.twist) * (1 - u) + 0.18 * Math.sin(a0 * 3 + sd), across = (0.5 + 0.5 * Math.cos(ph * NL)) * smooth(0, 0.3, u);
+          const len = M ? LM * smooth(1.3, 2.75, Math.abs(a0)) : 0;          // how far this column goes on down the back
+          if (r > nR && !tuck) {
+            // ---- down the back: rows 1..M down the outside, M+1..2M back up the inside (where it shows beside the neck)
+            const k = r - nR, v = k <= M ? k / M : (2 * M - k) / M, vs = smooth(0, 1, v), f = len / LM, ridge = across - 0.5;
+            let x = hl[j * 4], y = hl[j * 4 + 1] - len * v, z = hl[j * 4 + 2];
+            if (k === M) y -= (0.01 + 0.018 * HK.hash(Math.round(ph * NL / 6.2832), 5, sd | 0)) * Math.pow(across, 0.8) * f;    // the locks' ends, some longer
+            x = x * (1 - 0.12 * vs * f) + sa * 0.008 * ridge * f;
+            z = Math.min(z * (1 - 0.08 * vs * f) + ca * 0.008 * ridge * f, backZ(x, y) - 0.014);
+            if (k > M) { const tk = (0.024 - 0.018 * v) * smooth(0, 0.04, len); x -= sa * tk; z -= ca * tk; }
+            const n1 = HK.vnoise(sa * 2.6 + sd, ca * 2.6 + y * 22, 11), wh = 1 - 0.75 * vs * f;
+            h.vert(x, y, z, HAIR, wh > 0.999 ? W : [[HEAD, wh], [CHEST, 1 - wh]], k > M ? 0.52 + 0.08 * n1 : hl[j * 4 + 3] + (0.1 * n1 - 0.07) * vs);
+            continue;
+          }
+          // the hairline here (a lock's tip comes down past the parting beside it), and the corner's place on the scalp
+          const fr = 1 + (S.fringe || 0) * Math.exp(-(a0 * a0) / 0.5);
+          const yl = clamp(line(a0) - dip * fr * across * across, -HR[1] * 0.97, HR[1] * 0.97);
+          const th = Math.acos(yl / HR[1]) * Math.sin(u * Math.PI / 2), dx = Math.sin(th) * Math.sin(a0), dy = Math.cos(th), dz = Math.sin(th) * Math.cos(a0);
+          p[0] = dx * HR[0]; p[1] = dy * HR[1]; p[2] = dz * HR[2];
+          shapeHead(p, F);
+          const y = p[1], n1 = HK.vnoise(dx * 4.2 + sd, dz * 4.2 + dy * 3.1, 11), n2 = HK.vnoise(dx * 9.5 + sd * 2, dz * 9.5 + dy * 8, 5);
+          let thk = lerp(S.sideT, S.top, smooth(-0.01, 0.085, y));
+          if (S.backV) thk += S.backV * smooth(1.5, 2.6, Math.abs(a0)) * smooth(-0.1, 0.02, y);
+          if (S.crest) thk += S.crest * Math.exp(-(p[0] * p[0]) / 0.0007) * smooth(-0.07, 0.0, y) * (0.75 + 0.25 * Math.sin(Math.atan2(dz, dy) * 9));
+          thk = Math.max(0.003, thk * (1 + S.lump * (n1 * 0.55 + n2 * 0.25)));
+          let ridge = across - 0.5;
+          if (S.curl) {
+            // curls: knots of bumps all over instead of locks
+            const c1 = HK.vnoise(dx * 5.5 + sd, dz * 5.5 + dy * 4.7, 3), c2 = HK.vnoise(dx * 9 + sd * 3, dy * 8.3 + dz * 4.1, 7);
+            ridge = 0.55 * c1 + 0.25 * c2;
+          }
+          thk *= 1 + lockH * ridge;
+          if (S.curl && !q) thk += 0.008;                         // (far off: the curls' bulk, without the curls)
+          // (where it goes on down the back, the hairline is no edge, so it keeps its thickness there)
+          const edge = Math.max(smooth(1, 0.72, u), smooth(0, 0.04, len)), t = tuck ? -0.004 : 0.0012 + (Math.max(0.0012, thk) - 0.0012) * edge;
+          p[0] += dx * t; p[1] += dy * t * 1.08; p[2] += dz * t;
+          // hair that hangs comes no further in, below the widest part of the head, than it was there (from the temples round)
+          const hk = tuck ? 0 : hang * smooth(0.9, 1.5, Math.abs(a0));
+          if (hk > 0) {
+            const ax = Math.abs(p[0]);
+            if (ax >= wide[j * 2]) wide[j * 2] = ax; else p[0] = Math.sign(p[0]) * lerp(ax, wide[j * 2], hk);
+            if (p[2] < 0) { const az = -p[2]; if (az >= wide[j * 2 + 1]) wide[j * 2 + 1] = az; else p[2] = -lerp(az, wide[j * 2 + 1], hk); }
+          }
+          // curls: a ball on the cap here and there, fewer to a row near the crown, staggered row to row
+          if (S.curl && q && r >= 2 && r <= nR - 2 && r % 2 === 0) {
+            const n = Math.max(5, Math.round(19 * Math.sin(th))), k = Math.floor(j * n / nA + (r % 4 ? 0.5 : 0)), kj = Math.ceil((k - (r % 4 ? 0.5 : 0)) * nA / n);
+            if (j === kj % nA) curls.push([p[0] - dx * 0.007, p[1] - dy * 0.007, p[2] - dz * 0.007, HK.hash(r, j, sd | 0)]);
+          }
+          const tint = (S.curl && q ? 0.7 : 0.86) + 0.14 * n1 + 0.08 * n2 + (S.curl ? 0.3 : 0.24) * ridge * Math.min(1, lockH / 0.3) - 0.1 * (1 - edge) + 0.22 * Math.exp(-((y - 0.08) * (y - 0.08)) / 0.0005);
+          if (r === nR) { hl[j * 4] = p[0]; hl[j * 4 + 1] = p[1]; hl[j * 4 + 2] = p[2]; hl[j * 4 + 3] = tint; }
+          h.vert(p[0], p[1], p[2], HAIR, W, tint);
         }
-        p[0] += dx * t; p[1] += dy * t * 1.08; p[2] += dz * t;
-      });
+      }
+      // (where a column doesn't go on down the back, its rows there are all one point and make no triangles)
+      const P = h.pos, same = (a, b) => Math.abs(P[a * 3] - P[b * 3]) + Math.abs(P[a * 3 + 1] - P[b * 3 + 1]) + Math.abs(P[a * 3 + 2] - P[b * 3 + 2]) < 1e-7;
+      for (let r = 0; r < rows - 1; r++) for (let j = 0; j < nA; j++) {
+        const a = start + r * nA + j, b = start + r * nA + (j + 1) % nA, c2 = a + nA, d = b + nA;
+        if (!same(a, c2) || !same(b, d)) h.idx.push(a, c2, b, b, c2, d);
+      }
+      for (const c of curls) { const rr = 0.0148 + 0.006 * c[3]; h.blob([c[0], c[1], c[2]], [rr, rr, rr], 4, 7, HAIR, W, (p2, dx2, dy2) => { h.ct = 0.84 + 0.2 * c[3] + 0.1 * dy2; }); }
       if (q && S.tufts) for (const t of S.tufts) h.blob([t[0], t[1], t[2]], [t[3], t[4], t[5]], 5, 8, HAIR, W, (p, dx, dy) => { h.ct = 0.9 + 0.2 * dy; });
       if (S.knot) { h.blob([0, 0.112, -0.064], [0.041, 0.039, 0.041], q ? 7 : 4, q ? 9 : 6, HAIR, W, (p, dx, dy) => { h.ct = 0.9 + 0.2 * dy; }); if (q) h.tube([[[0, 0.088, -0.052], [0.027, 0, 0.004], [0, 0.006, 0.026], SCARF, W], [[0, 0.096, -0.056], [0.027, 0, 0.004], [0, 0.006, 0.026], SCARF, W]], 8, 2); }
       if (S.tail) {
         h.tube([[[0, 0.052, -0.108], [0.027, 0, 0], [0, 0.027, 0], HAIR, W], [[0, 0.03, -0.146], [0.032, 0, 0], [0, 0.03, 0.012], HAIR, W, false, 1.1], [[0, -0.06, -0.17], [0.027, 0, 0], [0, 0.008, 0.026], HAIR, W], [[0, -0.15, -0.166], [0.016, 0, 0], [0, 0.004, 0.016], HAIR, W, false, 0.9], [[0, -0.19, -0.158], [0.004, 0, 0], [0, 0.001, 0.004], HAIR, W, false, 0.8]], q ? 8 : 5, 2);
         if (q) h.tube([[[0, 0.047, -0.116], [0.031, 0, 0], [0, 0.03, 0.006], SCARF, W], [[0, 0.04, -0.128], [0.031, 0, 0], [0, 0.03, 0.006], SCARF, W]], 8, 2);
-      }
-      if (S.drape) {
-        // long hair down the back and over the shoulders (it follows the chest a little so it doesn't cut through them)
-        const W1 = [[HEAD, 0.65], [CHEST, 0.35]], W2 = [[HEAD, 0.35], [CHEST, 0.65]];
-        h.tube([[[0, -0.03, -0.07], [0.092, 0, 0], [0, 0, 0.05], HAIR, W], [[0, -0.12, -0.075], [0.1, 0, 0], [0, 0, 0.042], HAIR, W1, false, 0.95], [[0, -0.2, -0.078], [0.098, 0, 0], [0, 0, 0.032], HAIR, W2, false, 1.05], [[0, -0.27, -0.078], [0.075, 0, 0], [0, 0, 0.02], HAIR, W2, false, 0.9], [[0, -0.3, -0.076], [0.03, 0, 0], [0, 0, 0.008], HAIR, W2, false, 0.8]], q ? 10 : 6, 2.4);
       }
     }
     // ---- beard: 1 stubble, 2 full, 3 goatee
