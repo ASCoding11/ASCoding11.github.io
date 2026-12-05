@@ -141,6 +141,26 @@
       p.setXYZ(k, sn * f, t, co * f); leafy(g, k, V.set(sn * 2, t * 12, co * 2), sn, 0.2 + 2.5 * Math.max(0, t - 0.8), co, 0.9, 0.55 + 0.6 * MO.clamp((e - 0.45) / 0.8, 0, 1)); }
     return (columns[i] = g);
   }
+  /* the foot of a trunk, where it spreads into four or five roots and runs into the ground (until December 2026 every
+     trunk stood on a plinth: a short, wider cylinder). r is the trunk's radius where they meet, h the foot's height,
+     and rx, rz lean it with the trunk. Which of four cached shapes a tree gets comes from where it stands, so it draws
+     nothing from any stream; each shape is 1 across at the top and starts 0.14 m under the ground. */
+  const feet = [];
+  function foot(b, x, z, r, h, rx, rz) {
+    const i = (Math.round(x * 7) ^ Math.round(z * 13)) & 3;
+    if (!feet[i]) {
+      const S = LOW ? 9 : 14, g = new THREE.CylinderGeometry(1, 1, 1, S, LOW ? 3 : 5, true), p = g.attributes.position, V = new THREE.Vector3(), q = MO.rng(131 + i);
+      const nr = 4 + (i & 1), ang = [], amp = [], C = new Float32Array(p.count * 3);
+      for (let k = 0; k < nr; k++) { ang.push((k + (q() - 0.5) * 0.5) * 6.2832 / nr); amp.push(0.7 + q() * 0.6); }
+      for (let k = 0; k < p.count; k++) { V.fromBufferAttribute(p, k);
+        const u = V.y + 0.5, th = Math.atan2(V.x, V.z); let L = 0;
+        for (let m = 0; m < nr; m++) { let a = th - ang[m]; a -= 6.2832 * Math.round(a / 6.2832); L = Math.max(L, amp[m] * Math.exp(-a * a / 0.11)); }
+        const R = 1 + Math.pow(1 - u, 2.2) * (0.22 + 1.15 * L), c = 0.72 + 0.28 * Math.pow(u, 0.7);      // darker where it meets the soil
+        p.setXYZ(k, Math.sin(th) * R, u, Math.cos(th) * R); C[k * 3] = C[k * 3 + 1] = C[k * 3 + 2] = c; }
+      g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.computeVertexNormals(); feet[i] = g;
+    }
+    b.add(feet[i], 'bark', xf(x, -0.14, z, rx, 0, rz, r, h, r));
+  }
   /* a branch along points: MO.tube's shape, with fewer segments on Low */
   const limb = (pts, r, seg) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(q[0], q[1], q[2]))), LOW ? Math.max(3, pts.length * 2 - 1) : Math.max(4, pts.length * 4), r, LOW ? 4 : seg, false);
   /* one mass of leaves with leaf cards over the half that faces out from the crown's middle (ox, oy, oz) */
@@ -156,7 +176,7 @@
   function broadleaf(b, q, x, z, s, h, lx, lz, th, bare, apple) {
     const fork = apple ? (2.9 + q() * 0.4) * s : th, tx = x + lx * fork, tz = z + lz * fork, cards = LOW ? 10 : 16;
     b.cyl('bark', (apple ? 0.11 : 0.13) * s, (apple ? 0.2 : 0.27) * s, fork + 0.25 * s, x + lx * fork * 0.5, (fork + 0.25 * s) / 2, z + lz * fork * 0.5, { seg: LOW ? 6 : 8, rz: -lx, rx: lz });
-    b.cyl('bark', (apple ? 0.22 : 0.3) * s, (apple ? 0.3 : 0.42) * s, 0.35, x, 0.12, z, { seg: LOW ? 6 : 8 });
+    { const bot = (apple ? 0.2 : 0.27) * s, top = (apple ? 0.11 : 0.13) * s, fh = (apple ? 0.55 : 0.75) * s; foot(b, x, z, bot - (bot - top) * (fh - 0.14) / (fork + 0.25 * s), fh, lz, -lx); }
     const L = 3 + Math.floor(q() * 3), a0 = q() * 6.283, reach = (apple ? 2.0 : 2.1) * s, lift = apple ? 0.6 : 1.0, ends = [];
     for (let i = 0; i < L; i++) {
       const a = a0 + i * 6.283 / L + (q() - 0.5) * 0.8, d = reach * (0.7 + q() * 0.55), up = d * lift * (0.68 + q() * 0.3), y0 = fork - (q() * (apple ? 0.3 : 0.6)) * s;
@@ -183,7 +203,7 @@
     const H = h * (2.0 + q() * 0.5), y0 = (2.5 + q() * 0.4) * s, C = H - y0, R = (1.15 + q() * 0.3) * s, cards = LOW ? 18 : 34;
     const w = (t) => R * (Math.sin(Math.PI * Math.pow(t, 0.75)) + 0.04);       // the crown's half width t of the way up it
     b.cyl('bark', 0.06 * s, 0.24 * s, H * 0.75, x + lx * H * 0.06, H * 0.375, z + lz * H * 0.06, { seg: LOW ? 5 : 7, rz: -lx * 0.15, rx: lz * 0.15 });
-    b.cyl('bark', 0.28 * s, 0.36 * s, 0.3, x, 0.1, z, { seg: LOW ? 5 : 7 });
+    foot(b, x, z, 0.24 * s - 0.18 * s * (0.6 * s - 0.14) / (H * 0.75), 0.6 * s, lz * 0.15, -lx * 0.15);
     b.add(column(Math.floor(q() * 4)), 'leaves', xf(x, y0, z, 0, q() * 6.28, 0, R, C, R), 0.3);
     for (let i = 0, n = LOW ? 3 : 5; i < n; i++) { const t = 0.15 + 0.65 * (i + q() * 0.7) / n, a = q() * 6.28, r = w(t) * (0.55 + q() * 0.2);
       b.add(lump(Math.floor(q() * 6)), 'leaves', xf(x + Math.cos(a) * w(t) * 0.6, y0 + C * t, z + Math.sin(a) * w(t) * 0.6, 0, q() * 6.28, 0, r, r * (1.6 + q() * 0.6), r), 0.3 * (0.85 + 0.35 * t)); }
@@ -193,7 +213,7 @@
   function pine(b, q, x, z, s, h) {
     const H = h * (1.6 + q() * 0.45), R0 = (1.7 + q() * 0.5) * s, T = LOW ? 8 : 11, y0 = (3.2 + q() * 0.5) * s, step = (H - y0) / (T + 0.8), tint = [0.19, 0.23, 0.2];
     b.cyl('bark', 0.05 * s, 0.24 * s, H * 0.95, x, H * 0.475, z, { seg: LOW ? 5 : 7 });
-    b.cyl('bark', 0.28 * s, 0.36 * s, 0.3, x, 0.1, z, { seg: LOW ? 5 : 7 });
+    foot(b, x, z, 0.24 * s - 0.19 * s * (0.6 * s - 0.14) / (H * 0.95), 0.6 * s, 0, 0);
     for (let i = 0; i < T; i++) { const t = i / T, y = y0 + step * i, r = (R0 * Math.pow(1 - t, 0.9) + 0.35 * s) * (0.88 + q() * 0.24), hh = step * 2.3, sh = 0.65 + 0.5 * t;
       b.add(whorl(i + Math.floor(q() * 4)), 'leaves', xf(x + (q() - 0.5) * 0.15 * s, y + hh * 0.5, z + (q() - 0.5) * 0.15 * s, (q() - 0.5) * 0.1, q() * 6.28, (q() - 0.5) * 0.1, r, hh, r), tint.map((c) => c * sh)); }
     b.add(whorl(3), 'leaves', xf(x, y0 + step * T + 0.9 * s, z, 0, q() * 6.28, 0, 0.35 * s, 1.8 * s, 0.35 * s), tint.map((c) => c * 1.15));
