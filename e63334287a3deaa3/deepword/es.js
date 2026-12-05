@@ -44,7 +44,7 @@
     '{c} practice': 'Práctica de {c}', 'Practice dive': 'Buceo de práctica', 'Past dive · {d}': 'Buceo anterior · {d}', 'Word': 'Palabra', 'Category': 'Categoría',
     // the dive
     '{n} pts': '{n} pts', 'pts': 'pts', 'Type your answer…': 'Escribe tu respuesta…', 'Your answer': 'Tu respuesta', 'Dive': 'Bucear', 'Loading the answers…': 'Cargando las respuestas…',
-    '{n} answers count': 'Valen {n} respuestas', 'Not on the list yet…': 'Todavía no está en la lista…', '"{a}" isn\'t on the list.': '"{a}" no está en la lista.', 'Try another.': 'Prueba con otra.',
+    '{n} answers count': 'Valen {n} respuestas', 'Type an answer first.': 'Primero escribe una respuesta.', 'Not on the list yet…': 'Todavía no está en la lista…', '"{a}" isn\'t on the list.': '"{a}" no está en la lista.', 'Try another.': 'Prueba con otra.',
     'Did you mean': '¿Quisiste decir', 'or': 'o', 'Out of air': 'Sin aire', 'No points this time.': 'Esta vez no sumaste puntos.',
     ' (read as {a}, from "{b}")': ' (leído como {a}, de "{b}")', '(read as {a}, from "{b}")': '(leído como {a}, de "{b}")', '+{p} pts · {m} deeper': '+{p} pts · {m} más hondo',
     '{n} answers counted': '{n} respuestas válidas', 'yours is #{r} best known': 'la tuya es la #{r} más conocida', '{k} other diver said this today': 'Otro buzo dijo esto hoy',

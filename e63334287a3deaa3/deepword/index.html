@@ -61,6 +61,8 @@ button.pill{cursor:pointer}
 button.pill:hover{color:var(--ink)}
 #depthPill{margin-left:auto;font-variant-numeric:tabular-nums}
 #depthPill b{color:var(--zone);transition:color .6s}
+#depthPill.pulse{animation:dpulse 1.2s ease-out 2}
+@keyframes dpulse{30%{box-shadow:0 0 0 4px color-mix(in srgb,var(--zone) 45%,transparent);border-color:var(--zone);color:var(--ink)}}
 .ico{width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;font:700 17px var(--f-d)}
 #mute.off{color:var(--ink-3);text-decoration:line-through}
 
@@ -250,7 +252,7 @@ details.how b{color:var(--ink)}
 .brev span.n.me b{color:var(--aqua)}
 /* roomier seats when the window has the height for two rows of them */
 @media (min-width:601px) and (min-height:700px){.fish{width:82px}.fsvg{width:72px;height:72px}.fish svg{width:64px;height:52px}.fish .fn,.fish .fa{max-width:82px;font-size:12px}}
-@media (prefers-reduced-motion:reduce){.fsvg,.fish svg,.fish .ptail,.fish .pfin,.air i.low,.screen:not([hidden])>.card,.screen:not([hidden])>.pwrap,.rlist li,.brev span{animation:none}}
+@media (prefers-reduced-motion:reduce){#depthPill.pulse,.fsvg,.fish svg,.fish .ptail,.fish .pfin,.air i.low,.screen:not([hidden])>.card,.screen:not([hidden])>.pwrap,.rlist li,.brev span{animation:none}}
 #bLeave{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4}
 .center{text-align:center}
 
@@ -1358,11 +1360,17 @@ function show(name){
   const inGame=name!=='menu';
   $('back').hidden=inGame;$('quit').hidden=!inGame||name==='pause'||name==='help';
   $('gauge').hidden=!(name==='dive'||name==='pause');
+  if($('help').hidden){$('helpBtn').hidden=false;G.helpHold=false} // a screen change that closes the help brings the ? button back
 }
 let toastT=0;
 function toast(msg,ms){const el=$('toast');el.textContent=msg;el.style.opacity=1;toastT=(ms||1800)/1000}
 let zoneT=0;
-function zoneBanner(z){$('zoneName').textContent=TR('{z} zone',{z:TR(z.n)});$('zoneDepth').textContent=z.d?TR('{m} m and below',{m:z.d.toLocaleString(LOC())}):TR('The surface');$('zone').style.opacity=1;zoneT=2.4;Snd.zone()}
+function zoneBanner(z){$('zoneName').textContent=TR('{z} zone',{z:TR(z.n)});$('zoneDepth').textContent=z.d?TR('{m} m and below',{m:z.d.toLocaleString(LOC())}):TR('The surface');
+  // sit in the open water under the prompt card; with no room there (a phone on its side) the depth pill pulses instead
+  const zb=$('zone'),card=$('pcard').getBoundingClientRect(),room=innerHeight-card.bottom,hz=zb.offsetHeight||90;
+  if(room>=hz+16){zb.style.bottom=Math.max(8,(room-hz)/2)+'px';zb.style.opacity=1;zoneT=2.4}
+  else{const dp=$('depthPill');dp.classList.remove('pulse');void dp.offsetWidth;dp.classList.add('pulse')}
+  Snd.zone()}
 const ZCOL=['#7df5dc','#4fe3c1','#5aa9ff','#b48bff','#ffd166'];let zoneCss='';
 function updateDepthPill(){const d=Sea.d,z=d<=0?{n:'Surface'}:zoneOf(d);setText('dpM',fmtM(Math.max(0,d)));setText('dpZ',z.n);
   if(z.n!==zoneCss){zoneCss=z.n;$('app').style.setProperty('--zone',ZCOL[Math.max(0,ZONES.indexOf(z))])} // cards, pills and the banner pick up the zone's colour
@@ -1449,6 +1457,7 @@ function submitDive(timeout,picked){
   if(D.state!=='typing'||D.resolving)return;
   const p=curPrompt(),inp=$('ans'),raw=inp.value,e=timeout?null:(picked||check(p,raw));
   if(!timeout&&!e){
+    if(!raw.trim()){const h=$('ansHint');h.className='hint';h.textContent=TR('Type an answer first.');focusInput(inp);return}
     if(raw.trim()){$('pcard').classList.remove('shake');void $('pcard').offsetWidth;$('pcard').classList.add('shake');offerSuggestions(p,raw);inp.className='ans bad';Snd.bad()}
     return;
   }
@@ -1639,7 +1648,7 @@ const Daily={ref:null,ok:false,day:'',total:0,
 function pauseDive(){if(G.scene!=='dive'||G.mode!=='practice'||G.paused)return;G.paused=true;D.left=Math.max(0,D.deadline-performance.now());clearTimeout(D.autoT);show('pause')}
 function resumeDive(){if(!G.paused)return;G.paused=false;D.deadline=performance.now()+D.left;show('dive');if(D.state==='typing')focusInput($('ans'))}
 $('resume').addEventListener('click',resumeDive);
-$('restart').addEventListener('click',()=>{G.paused=false;startDive(false)});
+$('restart').addEventListener('click',()=>{G.paused=false;startDive(false,{cat:D.cat})}); // a new set in the same practice topic
 $('pQuit').addEventListener('click',()=>{G.paused=false;toMenu()});
 
 function toMenu(){
@@ -2112,7 +2121,8 @@ function frame(now){
   }
   drawFx(dt);
 }
-document.addEventListener('visibilitychange',()=>{G.hidden=document.hidden;if(!G.hidden)last=performance.now()});
+document.addEventListener('visibilitychange',()=>{G.hidden=document.hidden;if(!G.hidden)last=performance.now();
+  else if(G.scene==='dive'&&G.mode==='practice'&&D.state==='typing'&&$('help').hidden)pauseDive()}); // Practice holds your air while you're in another tab; the Daily's clock runs on
 
 // ---- keys ----
 addEventListener('keydown',e=>{
@@ -2124,8 +2134,12 @@ addEventListener('keydown',e=>{
   if(e.key==='Enter'&&G.scene==='dive'&&D.state==='reveal')nextPrompt();
 });
 $('mute').addEventListener('click',()=>{ac();setMuted(!muted)});
-function openHelp(){G.helpUnder=G.scene;$('help').hidden=false;$('helpBtn').hidden=true}
-function closeHelp(){$('help').hidden=true;$('helpBtn').hidden=false;if(G.scene==='dive'&&D.state==='typing')focusInput($('ans'))}
+// in Practice the air waits while the help is open (the Daily's clock keeps running, as before)
+function openHelp(){G.helpUnder=G.scene;$('help').hidden=false;$('helpBtn').hidden=true;$('helpClose').focus({preventScroll:true});
+  if(G.scene==='dive'&&G.mode==='practice'&&D.state==='typing'&&!G.paused){G.paused=G.helpHold=true;D.left=Math.max(0,D.deadline-performance.now())}}
+function closeHelp(){$('help').hidden=true;$('helpBtn').hidden=false;
+  if(G.helpHold){G.helpHold=false;if(G.scene==='dive'&&G.paused){G.paused=false;D.deadline=performance.now()+D.left}}
+  if(G.scene==='dive'&&D.state==='typing')focusInput($('ans'))}
 $('helpBtn').addEventListener('click',openHelp);$('helpClose').addEventListener('click',closeHelp);
 $('name').addEventListener('change',saveName);
 // touch screens: mark the body so layouts can adapt; no extra controls are needed for a typing game
