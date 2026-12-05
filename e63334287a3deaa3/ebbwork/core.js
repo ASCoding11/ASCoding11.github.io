@@ -158,7 +158,7 @@ var EWSim=(function(){
 // Still no DOM or three.js: index.html draws what is here and calls these functions when the player acts.
 var EW=(function(){
   var CS=0.5,AREA=CS*CS,FILM=EWSim.FILM;
-  var T={GRASS:0,PAVE:1,SOIL:2,TILE:3,ROAD:4,GRAVEL:5,CONC:6};
+  var T={GRASS:0,PAVE:1,SOIL:2,TILE:3,ROAD:4,GRAVEL:5,CONC:6,SAND:7,SNOW:8,COBBLE:9,ICE:10};   // 7-10 were added for the stories (models.js has their colours)
   function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
   function hash2(x,z,s){var h=Math.imul(x*374761393+z*668265263^s*1274126177,1103515245);h^=h>>>13;h=Math.imul(h,1274126177);return((h^h>>>16)>>>0)/4294967296}
   function vnoise(x,z,s){var x0=Math.floor(x),z0=Math.floor(z),fx=x-x0,fz=z-z0;fx=fx*fx*(3-2*fx);fz=fz*fz*(3-2*fz);
@@ -176,11 +176,15 @@ var EW=(function(){
     w.hold=new Float32Array(n).fill(-1e9); // >-1e8: a river cell held at this surface level
     w.g0=null;w.boxes=[];w.drains=[];w.leaks=[];w.valves=[];w.debris=[];w.pumps=[];w.barriers=[];w.sockets=[];w.gens=[];
     w.signs=[];w.stations=[];w.spots=[];w.decos=[];w.pipes=[];w.sinkList=[];w.holdList=[];w.dirty=[];w.spoil=0;w.t=0;w.tick=0;w.removed=0;w.added=0;w.holdIn=0;w._hin=0;
+    // for the stories: fixtures (things worked by holding Do), rivers whose level can change (a tide), roofed cells (no
+    // rain under them), barriers too tall to walk over, rain (metres of water a second), debris spawned or removed while playing
+    w.fixtures=[];w.rivers=[];w.roof=new Uint8Array(n);w.wallBar=new Uint8Array(n);w.rain=0;w._openN=-1;w.newDebris=[];w.goneDebris=[];
     w.spawn={x:def.w/2,z:def.h/2,yaw:0};w.rand=mulberry(def.seed||7);
     w.hoseLen=opt.hoseLen||9;w.cableLen=opt.cableLen||8;w.pumpRate=opt.pumpRate||0.16;
     def.build(w);
     w.g0=new Float32Array(S.g);
     for(var i=0;i<n;i++){if(w.sink[i]){w.sinkList.push(i);w.mask[i]=0}if(w.hold[i]>-1e8){w.holdList.push(i);w.mask[i]=0}if(S.solid[i])w.mask[i]=0}
+    if(def.init)def.init(w);   // a story job sets up its own state here (after the map is built, before the water starts)
     S.wakeAll();
     w.left=0;w.wet=0;w.peak=0;w.stats();w.start=w.peak=w.left;
   }
@@ -211,15 +215,23 @@ var EW=(function(){
   P.boxAbs=function(x0,z0,x1,z1,y0,y1,col,kind){var b={x0:x0,z0:z0,x1:x1,z1:z1,y0:y0,y1:y1,col:col,kind:kind||'deco'};this.boxes.push(b);return b};
   P.catchment=function(dr){var w=this,S=w.S,out=[],x0=dr.i%w.W,z0=(dr.i-x0)/w.W,r=Math.max(2,Math.round(1.0/S.cs)),a,b,i;
     for(b=-r;b<=r;b++)for(a=-r;a<=r;a++){if(!a&&!b)continue;if(a*a+b*b>r*r+1)continue;var x=x0+a,z=z0+b;if(x<0||z<0||x>=w.W||z>=w.H)continue;i=z*w.W+x;if(!S.solid[i])out.push(i)}return out};
-  P.drain=function(x,z,o){o=o||{};var d={x:x,z:z,i:this.cell(x,z),rate:o.rate||0.12,cap:o.cap||10,clear:1,flow:0,n:0,kind:o.kind||'grate',pipe:o.pipe||null};this.drains.push(d);return d};
+  P.drain=function(x,z,o){o=o||{};var d={x:x,z:z,i:this.cell(x,z),rate:o.rate||0.12,cap:o.cap||10,clear:1,flow:0,n:0,kind:o.kind||'grate',pipe:o.pipe||null,
+      mul:o.mul==null?1:o.mul,   // a story can throttle a drain (ice over it: 0) without touching its rate
+      back:0,id:o.id||null};      // back > 0: the sewer is pushing water up out of it (m3/s) instead of taking any
+    this.drains.push(d);return d};
   P.sinkArea=function(x0,z0,x1,z1){var w=this;w.each(x0,z0,x1,z1,function(i){w.sink[i]=1})};
   P.noJob=function(x0,z0,x1,z1){var w=this;w.each(x0,z0,x1,z1,function(i){w.mask[i]=0})};
-  P.river=function(x0,z0,x1,z1,level){var w=this;w.each(x0,z0,x1,z1,function(i){w.hold[i]=level})};
+  P.river=function(x0,z0,x1,z1,level){var w=this,r={level:level,cells:[]};w.each(x0,z0,x1,z1,function(i){w.hold[i]=level;r.cells.push(i)});w.rivers.push(r);return r};
+  // move a river's level (a tide): its cells are held at the new surface from the next step
+  P.setRiver=function(r,level){var h=this.hold,c=r.cells;r.level=level;for(var k=0;k<c.length;k++)h[c[k]]=level};
+  // cells under a roof get no rain
+  P.roofArea=function(x0,z0,x1,z1){var w=this;w.each(x0,z0,x1,z1,function(i){w.roof[i]=1})};
   // a leak: water comes out at (x,z). valve: id of the valve that feeds it (shut it to stop it). wrench:true = can be
   // tightened by hand with the wrench. (nx,nz) is which way the pipe faces, y its height above the ground.
-  P.leak=function(x,z,o){o=o||{};var l={x:x,z:z,i:this.cell(x,z),rate:o.rate||0.02,valve:o.valve||null,wrench:!!o.wrench,fixed:false,on:true,y:o.y==null?0.7:o.y,nx:o.nx||0,nz:o.nz||0,px:o.px==null?x:o.px,pz:o.pz==null?z:o.pz,label:o.label||''};this.leaks.push(l);return l};
+  P.leak=function(x,z,o){o=o||{};var l={x:x,z:z,i:this.cell(x,z),rate:o.rate||0.02,valve:o.valve||null,wrench:!!o.wrench,fixed:false,on:true,y:o.y==null?0.7:o.y,nx:o.nx||0,nz:o.nz||0,px:o.px==null?x:o.px,pz:o.pz==null?z:o.pz,label:o.label||'',
+      at:o.at||0,id:o.id||null};this.leaks.push(l);return l};   // at: seconds into the job before it starts (a pipe that bursts as it thaws); game.js plays the burst
   P.valve=function(x,z,id,o){o=o||{};var v={x:x,z:z,id:id,closed:false,y:o.y==null?0.9:o.y,nx:o.nx||0,nz:o.nz||0,turn:0};this.valves.push(v);return v};
-  P.socket=function(x,z,o){o=o||{};var s={x:x,z:z,y:o.y==null?1.0:o.y,nx:o.nx||0,nz:o.nz||0};this.sockets.push(s);return s};
+  P.socket=function(x,z,o){o=o||{};var s={x:x,z:z,y:o.y==null?1.0:o.y,nx:o.nx||0,nz:o.nz||0,live:o.live!==false,id:o.id||null};this.sockets.push(s);return s};   // live:false = dead until a story switches it on
   P.station=function(x,z,kind,o){o=o||{};this.stations.push({x:x,z:z,kind:kind,y:o.y==null?1.2:o.y,nx:o.nx||0,nz:o.nz||0})};
   // something the player notices when they get near (r metres): shown once and kept in the journal
   P.spot=function(x,z,r,text){this.spots.push({x:x,z:z,r:r,text:text,seen:false})};
@@ -232,18 +244,43 @@ var EW=(function(){
       w.debris.push({x:px,z:pz,y:0,vx:0,vz:0,k:kd,a:w.rand()*6.283,s:(w.rand()-0.5)*2,kick:0,fl:0,sz:0.8+w.rand()*0.5})}};
   P.flood=function(x0,z0,x1,z1,level){var w=this;w.each(x0,z0,x1,z1,function(i){if(w.S.solid[i])return;var d=level-w.S.g[i]-w.S.bar[i];if(d>w.S.d[i])w.S.d[i]=d})};
   P.spawnAt=function(x,z,yaw){this.spawn={x:x,z:z,yaw:yaw||0}};
+  // A fixture: something fixed on the site that the player works by holding Do (E) in front of it: a sluice gate, a
+  // flood-board slot, a manhole, a breaker. The story gives label(w,f) (English, translated by game.js), act(w,f,api)
+  // when the hold completes, can(w,f) (false = not offered right now), hold (seconds; 0 = a tap), tool (an id the
+  // player must be holding), and draws it in its own look. state and data are the story's own.
+  P.fixture=function(x,z,o){o=o||{};var f={x:x,z:z,i:this.cell(x,z),kind:o.kind||'lever',id:o.id||null,y:o.y==null?1.0:o.y,nx:o.nx||0,nz:o.nz||0,reach:o.reach||2.6,hold:o.hold==null?0.9:o.hold,
+      label:o.label||null,act:o.act||null,can:o.can||null,tool:o.tool||null,sfxHold:o.sfxHold||'valve',sfxDone:o.sfxDone||'shut',state:o.state||0,data:o.data||{}};this.fixtures.push(f);return f};
+  P.fixtureById=function(id){for(var k=0;k<this.fixtures.length;k++)if(this.fixtures[k].id===id)return this.fixtures[k];return null};
+  P.drainById=function(id){for(var k=0;k<this.drains.length;k++)if(this.drains[k].id===id)return this.drains[k];return null};
+  P.leakById=function(id){for(var k=0;k<this.leaks.length;k++)if(this.leaks[k].id===id)return this.leaks[k];return null};
+  // A fixed barrier of height h on these cells (flood boards, a sluice gate, an ice dam, a snow wall): not the player's
+  // sandbags, so the sandbag tool leaves it alone. block: too tall to walk over. Water standing where it rises is moved
+  // to the lowest neighbour, as when sandbags go down.
+  P.setBar=function(cells,h,block){var w=this,S=w.S;for(var k=0;k<cells.length;k++){var i=cells[k],old=S.bar[i];if(S.solid[i])continue;S.bar[i]=h;w.wallBar[i]=block&&h>0.45?1:0;
+      if(h>old&&S.d[i]>0){var nb=[i-1,i+1,i-w.W,i+w.W],best=-1,bh=1e9;for(var m=0;m<4;m++){var j=nb[m];if(j<0||j>=S.n||S.solid[j]||S.bar[j]>=h)continue;var hh=S.g[j]+S.bar[j]+S.d[j];if(hh<bh){bh=hh;best=j}}
+        if(best>=0){S.d[best]+=S.d[i];S.d[i]=0;S.wake(best)}}S.wake(i)}};
+  // debris that arrives while playing (washed in through a screen, broken off an ice dam), and debris taken away by the
+  // story (an ice chunk that has melted). game.js gives new pieces a slot in their kind's mesh and hides removed ones.
+  P.spawnDebris=function(x,z,k,o){o=o||{};var w=this,p={x:x,z:z,y:0,vx:o.vx||0,vz:o.vz||0,k:k||0,a:w.rand()*6.283,s:(w.rand()-0.5)*2,kick:0,fl:0,sz:o.sz||0.8+w.rand()*0.5};
+    for(var q in o)if(!(q in p))p[q]=o[q];w.debris.push(p);w.newDebris.push(p);return p};
+  P.removeDebris=function(p){var k=this.debris.indexOf(p);if(k<0)return;this.debris.splice(k,1);this.goneDebris.push(p)};
 
   // ---- every step ----
   var vv=[0,0];
   P.step=function(dt){
     var w=this,S=w.S,d=S.d,k,i,v;
     w.t+=dt;w.tick++;
+    if(w.def.tick)w.def.tick(w,dt);   // a story job's own rules (the tide, the thaw, the rain schedule), before anything else moves
     for(k=0;k<w.valves.length;k++){v=w.valves[k];var tg=v.closed?1:0;if(v.turn!==tg){v.turn+=(tg>v.turn?1:-1)*dt*1.4;if(Math.abs(v.turn-tg)<0.03)v.turn=tg}}
-    for(k=0;k<w.leaks.length;k++){var l=w.leaks[k];l.on=!l.fixed&&!(l.valve&&w.valveShut(l.valve));if(l.on)w.added+=S.add(l.i,l.rate*dt)}
+    for(k=0;k<w.leaks.length;k++){var l=w.leaks[k];l.on=!l.fixed&&!(l.valve&&w.valveShut(l.valve))&&w.t>=l.at;if(l.on)w.added+=S.add(l.i,l.rate*dt)}
+    if(w.rain>0){var ra=w.rain*dt,ro=w.roof,so=S.solid,nn=S.n;if(w._openN<0){w._openN=0;for(i=0;i<nn;i++)if(!so[i]&&!ro[i])w._openN++}
+      for(i=0;i<nn;i++)if(!so[i]&&!ro[i])d[i]+=ra;w.added+=ra*w._openN*AREA;S.wakeAll()}
     for(k=0;k<w.holdList.length;k++){i=w.holdList[k];var want=w.hold[i]-S.g[i]-S.bar[i];if(want<0)want=0;var df=want-d[i];if(df>1e-5||df<-1e-5){if(df>0)w._hin+=df*AREA;d[i]=want;S.wake(i)}}
     for(k=0;k<w.pumps.length;k++)w.pumpStep(w.pumps[k],dt);
     if(w.tick%6===0)w.clog();
-    for(k=0;k<w.drains.length;k++){var dr=w.drains[k],dd=d[dr.i],eff=0.03+0.97*Math.pow(dr.clear,1.25),q=dr.rate*World.DRAINX*eff*dt*(dd<0.05?dd/0.05:1),got=S.take(dr.i,q);
+    for(k=0;k<w.drains.length;k++){var dr=w.drains[k];
+      if(dr.back>0){w.added+=S.add(dr.i,dr.back*dt);dr.flow+=(-dr.back-dr.flow)*0.2;continue}   // a surcharged sewer: the grate fountains instead of draining
+      var dd=d[dr.i],eff=0.03+0.97*Math.pow(dr.clear,1.25),q=dr.rate*World.DRAINX*eff*dt*(dd<0.05?dd/0.05:1)*dr.mul,got=S.take(dr.i,q);
       // a grate collects from the ground round it (about a metre across), not just its own cell, so a cleared drain
       // pulls the level down within seconds instead of waiting for the water to crawl into one cell
       if(got<q*0.999){var cat=dr.cat||(dr.cat=w.catchment(dr)),tot=0,m;for(m=0;m<cat.length;m++){i=cat[m];if(S.g[i]+S.bar[i]+d[i]>S.g[dr.i]+0.004)tot+=d[i]}
@@ -259,12 +296,13 @@ var EW=(function(){
   P.stats=function(){var w=this,d=w.S.d,m=w.mask,n=w.S.n,s=0,c=0,i,e;for(i=0;i<n;i++)if(m[i]){e=d[i]-World.SKIN;if(e>0){s+=e;c++}} // a skin of water under 8 mm is wet ground, not flood: it is not counted
     w.left=s*AREA;w.wet=c;if(w.left>w.peak)w.peak=w.left};
   // is any water still coming in?
-  P.incoming=function(){for(var k=0;k<this.leaks.length;k++)if(this.leaks[k].on)return true;return this.holdIn>0.004};
+  P.incoming=function(){var w=this,k;for(k=0;k<w.leaks.length;k++)if(w.leaks[k].on)return true;if(w.rain>0)return true;for(k=0;k<w.drains.length;k++)if(w.drains[k].back>0)return true;
+    if(w.def.incoming&&w.def.incoming(w))return true;return w.holdIn>0.004};
   P.fraction=function(){return this.peak>0?this.left/this.peak:0};
-  P.isDone=function(){return this.fraction()<=World.DONE&&!this.incoming()};
+  P.isDone=function(){return this.fraction()<=World.DONE&&!this.incoming()&&(!this.def.done||!!this.def.done(this))};   // def.done: a story's own extra condition
   // how blocked each drain is: debris lying on or floating over the grate
   P.clog=function(){var w=this,k,j,p;for(k=0;k<w.drains.length;k++){var dr=w.drains[k],n=0;
-      for(j=0;j<w.debris.length;j++){p=w.debris[j];var dx=p.x-dr.x,dz=p.z-dr.z;if(dx*dx+dz*dz<0.72)n+=p.k===2?1.5:1}
+      for(j=0;j<w.debris.length;j++){p=w.debris[j];var dx=p.x-dr.x,dz=p.z-dr.z;if(dx*dx+dz*dz<0.72)n+=World.CLOGW[p.k]||1}
       dr.n=n;dr.clear=Math.max(0,1-n/dr.cap)}};
   P.debrisStep=function(dt){
     var w=this,S=w.S,d=S.d,W=w.W,j,k;
@@ -328,14 +366,14 @@ var EW=(function(){
   P.placePump=function(x,z){var i=this.cell(x,z);if(i<0||this.S.solid[i])return null;var p={x:this.cx(i),z:this.cz(i),i:i,on:true,src:null,hose:null,flow:0,run:false,why:''};this.pumps.push(p);this.autoPower(p);return p};
   P.removePump=function(p){var k=this.pumps.indexOf(p);if(k>=0)this.pumps.splice(k,1)};
   P.powerList=function(){return this.sockets.concat(this.gens)};
-  P.autoPower=function(p){var w=this,best=null,bd=w.cableLen;w.powerList().forEach(function(s){var q=Math.hypot(s.x-p.x,s.z-p.z);if(q<=bd){bd=q;best=s}});p.src=best;return best};
+  P.autoPower=function(p){var w=this,best=null,bd=w.cableLen,dead=null,dd=w.cableLen;w.powerList().forEach(function(s){var q=Math.hypot(s.x-p.x,s.z-p.z);if(s.live===false){if(q<=dd){dd=q;dead=s}}else if(q<=bd){bd=q;best=s}});p.src=best||dead;return p.src};   // a live source if any is in reach, else a dead socket (so the pump can say so)
   P.setHose=function(p,x,z){var i=this.cell(x,z);if(i<0||this.S.solid[i])return false;if(Math.hypot(x-p.x,z-p.z)>this.hoseLen)return false;p.hose={x:x,z:z,i:i};return true};
   P.placeGen=function(x,z){var i=this.cell(x,z);if(i<0||this.S.solid[i])return null;var g={x:this.cx(i),z:this.cz(i),i:i,gen:true,dead:false};this.gens.push(g);for(var k=0;k<this.pumps.length;k++)if(!this.pumps[k].src)this.autoPower(this.pumps[k]);return g};
   P.removeGen=function(g){var k=this.gens.indexOf(g);if(k>=0)this.gens.splice(k,1);for(k=0;k<this.pumps.length;k++)if(this.pumps[k].src===g)this.pumps[k].src=null};
   P.pumpStep=function(p,dt){var w=this,S=w.S;p.run=false;
-    if(!p.src&&w.tick%15===0)w.autoPower(p);
+    if((!p.src||p.src.live===false)&&w.tick%15===0)w.autoPower(p);
     if(p.src&&p.src.gen){p.src.dead=S.d[p.src.i]>0.14}
-    if(!p.on)p.why='off';else if(!p.src)p.why='power';else if(p.src.gen&&p.src.dead)p.why='wetgen';else if(!p.hose)p.why='hose';else{
+    if(!p.on)p.why='off';else if(!p.src)p.why='power';else if(p.src.live===false)p.why='dead';else if(p.src.gen&&p.src.dead)p.why='wetgen';else if(!p.hose)p.why='hose';else{
       var q=w.pumpRate*World.PUMPX*dt,got=S.take(p.i,q),nb=[p.i-1,p.i+1,p.i-w.W,p.i+w.W];
       for(var m=0;m<4&&got<q*0.999;m++){var i=nb[m];if(i>=0&&i<S.n&&!S.solid[i]&&S.g[i]+S.bar[i]+S.d[i]>S.g[p.i]+0.004)got+=S.take(i,Math.min(q-got,S.d[i]*AREA*0.5))}
       if(got>0){if(w.sink[p.hose.i]||w.hold[p.hose.i]>-1e8){w.removed+=got;p.away=true}else{S.add(p.hose.i,got);p.away=false}}
@@ -343,6 +381,8 @@ var EW=(function(){
     p.flow*=0.8};
   World.DONE=0.03;World.DRAINX=2.1;World.PUMPX=1.8; // DRAINX, PUMPX: every drain and pump runs this many times its listed rate (raised 26 Nov 2026: draining felt slow)
   World.SKIN=0.008;World.DIGMAX=0.64;World.BARH=0.36;World.T=T;World.CS=CS;World.vnoise=vnoise;
+  World.CLOGW=[1,1,1.5];   // how much one piece of each debris kind blocks a grate (a story adds its own kinds after these)
+  World.mulberry=mulberry;World.hash2=hash2;
   return {World:World,T:T,CS:CS};
 })();
 // The jobs. Sizes are in metres; x runs east, z runs south. Each build() lays out one place.
@@ -496,6 +536,20 @@ var EWMaps=(function(){
       b.flood(0.5,5,9,11.5,0.075);
       b.spawnAt(7,7,0);
     }};
+  // Stories. The six jobs above are the first one. Each other story adds its own jobs from stories/<id>.js with
+  // EWMaps.addStory(meta,jobs); they go on the end of this list, so the first six keep their places. Jobs in a story
+  // open one after another; the first job of every other story opens once Marlow Row has a star (see unlocked() in game.js).
+  for(var i=0;i<MAPS.length;i++)MAPS[i].story='storm';
+  MAPS.stories=[{id:'storm',name:'After the Storm',place:'Around town',col:'#d98a2b',
+    blurb:'A week of rain, a town full of standing water, and a new firm with one van. Start with a back yard.'}];
+  MAPS.addStory=function(meta,jobs){
+    for(var k=0;k<MAPS.stories.length;k++)if(MAPS.stories[k].id===meta.id)return;   // loaded twice: keep the first
+    MAPS.stories.push(meta);
+    jobs.forEach(function(m){m.story=meta.id;MAPS.push(m)})};
+  MAPS.story=function(id){for(var k=0;k<MAPS.stories.length;k++)if(MAPS.stories[k].id===id)return MAPS.stories[k];return MAPS.stories[0]};
+  MAPS.storyOf=function(m){return MAPS.story(m&&m.story||'storm')};
+  MAPS.jobsOf=function(id){return MAPS.filter(function(m){return (m.story||'storm')===id})};
+  MAPS.bump=bump;MAPS.dist=dist;
   return MAPS;
 })();
 if(typeof module!=='undefined')module.exports={EWSim:EWSim,EW:EW,EWMaps:EWMaps};
