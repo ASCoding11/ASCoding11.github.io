@@ -78,7 +78,7 @@
     makeMats();
     // kind 'f' is one of ours (see squad.js): the same rig in a paratrooper's tan jump suit, a round helmet, brown boots, a musette bag
     const F = kind === 'f', b = new MO.Builder(), U = F ? 'wool_khaki' : 'wool_grey', SK = 'mo_skin_night', LD = 'leather_dark', BT = LD, BC = F ? [2.3, 1.5, 0.9] : 1.15, ST = 'steel_dark', on = (n) => { b.bone = BI[n]; };
-    const TR = [0.66, 0.68, 0.71], DK = 0.72, UP = new THREE.Vector3(0, 1, 0);      // trousers a shade darker and greyer than the tunic
+    const TR = [0.68, 0.68, 0.66], DK = 0.72, UP = new THREE.Vector3(0, 1, 0);      // trousers a shade darker and greyer than the tunic
     const lat = (mat, pts, n, x, y, z, sx, sz, col, rx) => b.add(MO.lathe(pts, n), mat, MO.xf(x, y, z, rx || 0, 0, 0, sx, 1, sz), col);
     const seg = (mat, a, c, r1, r2, n, col) => {      // a tapered tube from a (radius r1) to c (radius r2)
       const d = new THREE.Vector3(c[0] - a[0], c[1] - a[1], c[2] - a[2]), h = d.length(); d.normalize();
@@ -137,8 +137,8 @@
     b.box(U, 0.19, 0.17, 0.075, -0.13, 0.93, -0.11, { ch: 0.025, ry: 0.75, col: [1.05, 0.97, 0.72] });              // bread bag
     on('chest');                                                                                                 // canister on the back
     if (F) b.box(U, 0.24, 0.2, 0.09, 0, 1.2, -0.185, { ch: 0.03, col: [0.72, 0.74, 0.6] });                        // musette bag
-    else { b.cyl('paint_grey', 0.056, 0.056, 0.27, 0.07, 1.14, -0.175, { seg: 10, rz: -0.25, col: 0.85 });
-      for (const k of [-1, 0, 1]) b.cyl('paint_grey', 0.06, 0.06, 0.016, 0.07 + k * 0.03, 1.14 + k * 0.11, -0.175, { seg: 10, rz: -0.25, col: 0.7, open: true }); }
+    else { b.cyl('paint_grey', 0.056, 0.056, 0.27, 0.07, 1.14, -0.175, { seg: 10, rz: -0.25, col: [0.62, 0.62, 0.5] });
+      for (const k of [-1, 0, 1]) b.cyl('paint_grey', 0.06, 0.06, 0.016, 0.07 + k * 0.03, 1.14 + k * 0.11, -0.175, { seg: 10, rz: -0.25, col: [0.5, 0.5, 0.4], open: true }); }
     // --- chest, shoulders, collar, pockets, Y-straps
     lat(U, [[0.188, 1.19], [0.2, 1.3], [0.203, 1.38], [0.19, 1.45], [0.155, 1.5], [0.095, 1.535], [0.06, 1.545]], 14, 0, 0, 0, 1, 0.62);
     sph(U, 1, 0, 1.452, -0.008, 0.218, 0.066, 0.092, 1, 12, 6);                                                    // the yoke: muscle and padding from the neck out to each shoulder
@@ -187,7 +187,7 @@
         for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z) || 1, c = z / r, t = MO.sat((0.012 - y) / 0.1);
           const fr = Math.pow(MO.sat((c - 0.2) / 0.8), 1.2), bk = MO.sat((-c - 0.3) / 0.7); p.setY(i, y + (0.125 * fr - 0.012 * bk) * t); }
         gq.computeVertexNormals(); b.add(gq, 'paint_grey', MO.xf(0, 1.668, -0.012, 0.05, 0, 0, 0.97, 1, 1.09), col); };
-      helm([[0.153, -0.09], [0.141, -0.077], [0.126, -0.046], [0.12, -0.005], [0.126, 0.012], [0.124, 0.032], [0.117, 0.066], [0.098, 0.099], [0.066, 0.122], [0.03, 0.132], [0, 0.134]], 0.62);
+      helm([[0.153, -0.09], [0.141, -0.077], [0.126, -0.046], [0.12, -0.005], [0.126, 0.012], [0.124, 0.032], [0.117, 0.066], [0.098, 0.099], [0.066, 0.122], [0.03, 0.132], [0, 0.134]], [0.6, 0.6, 0.5]);
       helm([[0, 0.12], [0.06, 0.11], [0.1, 0.08], [0.112, 0.03], [0.111, -0.008], [0.12, -0.05], [0.136, -0.076], [0.149, -0.087]], 0.18);
       for (const s of [-1, 1]) { strap([s * 0.106, 1.672, 0.004], [s * 0.076, 1.606, 0.04], 0.013, 0.006); strap([s * 0.076, 1.606, 0.04], [s * 0.012, 1.572, 0.07], 0.013, 0.006); }      // chinstrap
     }
