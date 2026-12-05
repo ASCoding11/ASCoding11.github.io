@@ -33,6 +33,7 @@
 .dot.on i{background:var(--aqua);color:var(--aqua-ink)}
 .dot.done i{background:var(--sun);color:#3a2a00}
 .dot:disabled{opacity:.5;cursor:default}
+@media (hover:hover){.dot:not(:disabled):not(.on):hover{background:rgba(255,255,255,.1);color:var(--ink)}#keys button:hover{filter:brightness(1.25)}#calc h2 button:hover{color:var(--ink)}}
 .dot.sum{padding:5px 12px}
 
 /* the question */
@@ -140,6 +141,7 @@
 #keys button.eq{background:var(--aqua);color:var(--aqua-ink)}
 #useBtn{width:100%;text-align:center}
 #calc.shut #calcBody{display:none}
+@media (pointer:coarse){#calc h2 button{padding:10px 10px;margin:-8px -6px -8px 0}}
 
 .arch{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .arch button{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:12px;padding:9px 12px;font:700 14px var(--f-u);color:var(--ink);cursor:pointer;text-align:left}
@@ -162,6 +164,7 @@
 @media (max-width:560px){#top h1 span{display:none}}
 @media (max-width:420px){
   .pair{grid-template-columns:1fr}
+  .line span em{white-space:normal}
   .gbox input{font-size:22px}
   .env{padding:40px 14px 14px}
   .env li{font-size:15px;padding-left:32px}
@@ -387,7 +390,9 @@ function lock(i, v) {
   render(true);
 }
 
+let meterWide = null;
 function meter(g, a) {
+  meterWide = innerWidth > 520;
   const lg = Math.log10(g / a), span = 3, pos = Math.max(-span, Math.min(span, lg)), pct = v => (50 + v / span * 50) + '%';
   const m = h('div', { class: 'meter', role: 'img', 'aria-label': TR(lg > 0 ? 'Your guess was {m} too high' : lg < 0 ? 'Your guess was {m} too low' : 'Your guess was {m}', { m: C.fmtMult(C.score(g, a)) }) });
   m.appendChild(h('div', { class: 'track' }));
@@ -449,7 +454,8 @@ function viewSummary() {
     ]),
     st.mode === 'daily' ? h('p', { class: 'tip' }, [TR('Three new questions in') + ' ', cd, TR('. Tap a line above to see its working again.')]) : h('p', { class: 'tip', text: 'Past days don\'t change your statistics or your streak.' })
   ]);
-  if (st.mode === 'daily') { cd.textContent = K.countdown(); clearInterval(viewSummary.t); viewSummary.t = setInterval(() => { if (!cd.isConnected) { clearInterval(viewSummary.t); return; } cd.textContent = K.countdown(); }, 1000); }
+  if (!K.touch && !S.isOpen()) setTimeout(() => { const b = $('shareBtn'); if (b && b.isConnected) try { b.focus({ preventScroll: true }); } catch (e) {} }, 30);
+  if (st.mode === 'daily') { cd.textContent = K.countdown(); clearInterval(viewSummary.t); viewSummary.t = setInterval(() => { if (!cd.isConnected) { clearInterval(viewSummary.t); return; } if (st.mode === 'daily' && st.day !== K.today()) { if (!S.isOpen()) { clearInterval(viewSummary.t); start('daily'); } return; } cd.textContent = K.countdown(); }, 1000); }
   return card;
 }
 function sayAverage(avg) {
@@ -568,7 +574,7 @@ drawTape();
 
 // a new day while the page is open: move on to it once today's three are done or untouched
 document.addEventListener('visibilitychange', () => { if (!document.hidden && st && st.mode === 'daily' && st.day !== K.today()) start('daily'); });
-window.addEventListener('resize', () => { if (st && st.i >= 0 && okGuess(st.g[st.i])) { const m = qcol.querySelector('.meter'); if (m) m.replaceWith(meter(st.g[st.i], q(st.i).a)); } });
+window.addEventListener('resize', () => { if (st && st.i >= 0 && okGuess(st.g[st.i]) && (innerWidth > 520) !== meterWide) { const m = qcol.querySelector('.meter'); if (m) m.replaceWith(meter(st.g[st.i], q(st.i).a)); } });
 
 if (!L.length) qcol.appendChild(h('div', { class: 'card' }, [h('p', { class: 'tip', text: 'The questions didn\'t load. Check your connection and reload the page.' })]));
 else start('daily');
