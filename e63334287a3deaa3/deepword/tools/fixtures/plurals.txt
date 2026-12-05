@@ -1,0 +1,48 @@
+# Deepword: pairs of DIFFERENT answers in one list that are one stray plural apart, and are meant to be.
+# check-scores.js (check 8) fails on any such pair that is not here, because the game forgives a stray plural: if
+# "shark" and "sharks" were two answers, typing the plural of a common answer could score as a rare one.
+# tools/build.js never makes such a pair from the data; these all come from the hand-written lists in prompts.js,
+# where the two really are different answers (a Twister and the film Twisters, Luca and Lucas) or sit in lists
+# built by hand around a theme. Keep this list short: fix prompts.js instead where the two are the same thing.
+#
+# list | spelling | the same with s or es | what the two answers are (a note, not read)
+pizza | chilli | chillies | chili flakes / green chili
+desserts | cookie | cookies | 
+desserts | brownie | brownies | 
+desserts | alfajor | alfajores | 
+icecream | smore | smores | s'mores
+candy | chocolate | chocolates | box of chocolates
+fastfood | max | maxs | 
+fastfood | mcd | mcds | mcdonalds
+mexican | tamal | tamales | tamale
+toys | spinning top | spinning tops | 
+inventions | glass | glasses | 
+boynames | luca | lucas | 
+saint_places | st george | st georges | St George / St George's
+saint_places | saint george | saint georges | St George / St George's
+saint_places | stgeorge | stgeorges | St George / St George's
+saint_places | st john | st johns | St John / St John's
+saint_places | saint john | saint johns | St John / St John's
+saint_places | stjohn | stjohns | St John / St John's
+beans | red bean | red beans | adzuki beans / kidney beans
+beans | locust bean | locust beans | carob / 
+~524 | peach | peaches | fruit cup
+~525 | bao bun | bao buns | dumplings / 
+~525 | tamale | tamales | empanada / 
+~526 | gyro | gyros | kebab / 
+~526 | meringue | meringues | trifle / macarons
+~528 | chili | chilies | hot pepper
+~531 | lychee | lychees | jackfruit / fruit salad
+~532 | chili | chilies | ready meal / butter
+~533 | chili | chilies | pasta / garlic
+movies | twister | twisters | 
+wizardwords | potion | potions | 
+refcalls | corner | corners | back to your corners
+collegeteams | cardinal | cardinals | stanford / louisville
+collegeteams | buffalo | buffaloes | colorado
+wizardpack | gem | gems | gemstone
+wizardpack | jewel | jewels | gemstone
+schoolbag | paint | paints | paintbrush / 
+ontoast | pepper | peppers | 
+orangefood | yam | yams | sweet potato / 
+orangefood | cheese puff | cheese puffs | cheetos

@@ -1,0 +1,55 @@
+prompt: 503 | Name an animal that starts with Q, U, X, Y or Z
+# List "allanimals", filter ^[quxyz]. A line must pass the filter as it is written ("urchin", not "sea urchin";
+# "yorkshire terrier"; "x ray fish"). This prompt's own lines come before the list's.
+
+[said]
+# Zebra is nearly everyone's answer; after it come the alphabet-book animals (yak, quail, x-ray fish) and the
+# ones children know from videos (quokka). Thirty lines, so the first thirty places are all chosen here.
+zebra
+yak
+quail
+--- 3
+quokka
+queen bee
+urchin
+yorkshire terrier
+zebrafish
+x ray fish
+yellowjacket
+--- 10
+quetzal
+zebu
+yellowfin tuna
+zebra shark
+zebra finch
+umbrellabird
+unicornfish
+quoll
+quagga
+yeti crab
+xerus
+zorse
+zebra mussel
+queen snake
+yellow perch
+xoloitzcuintli
+zonkey
+yabby
+yellow eyed penguin
+queen angelfish
+--- 30
+urial
+zander
+yellowhammer
+quaker parrot
+
+[gem]
+# Deep in this prompt: none of them is on a said list.
+zorilla
+yapok
+quelea
+zokor
+uromastyx
+xenops
+quahog
+uakari

@@ -1,0 +1,122 @@
+list: states
+# Curated answers for the list "states" (bank file l-states.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   5 | Name a US state
+#   404 | Name a US state that ends in A   (filter a$)
+#   405 | Name a US state with an O in its name   (filter o)
+#   406 | Name a US state with an I in its name   (filter i)
+# A closed set: all fifty are on the said list, so nothing here is an Abyss answer and there are no gems. The
+# deepest a state can be is Deep water (70), places 31 to 50.
+# Then: node tools/curate.js check states
+
+[said]
+# The big three, then the states a child has heard of from holidays, films and sport.
+california
+texas
+new york
+--- 3
+florida
+hawaii
+alaska
+washington
+ohio
+colorado
+arizona
+--- 10
+georgia
+michigan
+nevada
+oregon
+illinois
+new jersey
+pennsylvania
+virginia
+utah
+massachusetts
+north carolina
+mississippi
+# A closed set has no lures, so the "clever" small states go where they really fall: players hunting for a rare
+# state reach for Rhode Island, Wyoming, Delaware, Maine and Vermont, and they are said more than the middle of the map.
+rhode island
+montana
+tennessee
+wyoming
+delaware
+maine
+louisiana
+vermont
+--- 30
+# The twenty that are truly forgotten: the middle of the country and the second half of a pair.
+kansas
+kentucky
+minnesota
+idaho
+alabama
+oklahoma
+wisconsin
+new mexico
+indiana
+maryland
+south carolina
+iowa
+missouri
+connecticut
+north dakota
+south dakota
+arkansas
+nebraska
+west virginia
+new hampshire
+
+[add]
+# The two-letter postal codes, as one more spelling each (the probes typed CA, TX, FL, NC, NY, RI).
+# MA and WA are left out on purpose: a filter is tried on every spelling, so "WA" would pass "ends in A" for
+# Washington and "MA" for Massachusetts. Every other code agrees with its state on all three filtered prompts.
+alabama|al
+alaska|ak
+arizona|az
+arkansas|ar
+california|ca
+colorado|co
+connecticut|ct
+delaware|de
+florida|fl
+georgia|ga
+hawaii|hi
+idaho|id
+illinois|il
+indiana|in
+iowa|ia
+kansas|ks
+kentucky|ky
+louisiana|la
+maine|me
+maryland|md
+michigan|mi
+minnesota|mn
+mississippi|ms
+missouri|mo
+montana|mt
+nebraska|ne
+nevada|nv
+new hampshire|nh
+new jersey|nj
+new mexico|nm
+north carolina|nc
+north dakota|nd
+ohio|oh
+oklahoma|ok
+oregon|or
+pennsylvania|pa|penn
+rhode island|ri
+south carolina|sc
+south dakota|sd
+tennessee|tn
+texas|tx
+utah|ut
+vermont|vt
+virginia|va
+west virginia|wv
+wisconsin|wi
+wyoming|wy
+massachusetts|mass

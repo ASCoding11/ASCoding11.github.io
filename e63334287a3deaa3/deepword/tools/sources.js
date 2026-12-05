@@ -132,6 +132,9 @@ const jobs = [
   { id: 'safety' }, // after everything above: descriptions and adult/hate/crime flags for every item (see fetch.js)
   // ---------------------------------------------------------------- word data (not Wikidata)
   { id: 'gwordlist', url: 'https://raw.githubusercontent.com/hackerb9/gwordlist/master/frequency-alpha-alldicts.txt', file: 'gw.txt' },
+  // ENABLE (Enhanced North American Benchmark Lexicon, public domain): 172,820 plain words, one a line. build.js
+  // adds the ones the word list does not have (after the school-safe filter) to the tail of the '@words' files.
+  { id: 'enable', url: 'https://raw.githubusercontent.com/dolph/dictionary/master/enable1.txt', file: 'enable1.txt' },
   // places: GeoNames (CC BY 4.0), towns and cities of 5,000 people or more, with their other names
   { id: 'geonames', url: 'https://download.geonames.org/export/dump/cities5000.zip', file: 'cities5000.zip' },
   { id: 'geonames_admin1', url: 'https://download.geonames.org/export/dump/admin1CodesASCII.txt', file: 'admin1.txt' },

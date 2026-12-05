@@ -1,16 +1,18 @@
 /*
- * School-safe check for Deepword's answers. Run it in this folder after editing prompts.js or rebuilding bank/:
- *     node check-safe.js
- * It reads prompts.js and every bank/*.js the way the game does and fails (exit 1) if any answer or spelling, in
- * any list (prompts.js's own lists, answers written inline in a prompt, the word list, the big files), contains a
- * slur, a sexual term or a drug, or a word that starts like one (the HARD and LOOK lists in blocklist.js, kept as
- * hashes so this folder doesn't spell them out). ALLOW below lists the few innocent names those rules catch.
- * Problems are printed with the offending word masked, plus the list and answer number, so they can be found.
+ * School-safe check for Deepword's answers. Run it in this folder after editing prompts.js, tools/curated/ or
+ * rebuilding bank/:
+ *     node check-safe.js            (add --bank <dir> to check another copy of the bank)
+ * It reads prompts.js and every bank file the way the game does (through game.js: the head files' DW_EXT.add, the
+ * curated DW_EXT.rank lines with their hand-made adds `a` and shown names `n`, and the tail files' DW_EXT.more)
+ * and fails (exit 1) if any answer or spelling, in any list (prompts.js's own lists, answers written inline in a
+ * prompt, the word list, the big files), contains a slur, a sexual term or a drug, or a word that starts like one
+ * (the HARD and LOOK lists in blocklist.js, kept as hashes so this folder doesn't spell them out). ALLOW below
+ * lists the few innocent names those rules catch. Problems are printed with the offending word masked, plus the
+ * list and answer number, so they can be found. curate.js uses the same rule (`flagged`) for its [add] lines.
  */
 'use strict';
-const fs = require('fs'), path = require('path'), vm = require('vm');
+const path = require('path');
 const { on, look, HARD } = require('./blocklist.js');
-const DIR = path.join(__dirname, '..');
 // innocent names the rules catch (birds, places, foods): exact normalised spellings
 const ALLOW = new Set([
   // animals
@@ -25,29 +27,34 @@ const ALLOW = new Set([
   'hoe', 'hoes', 'tinder', 'weed', 'butt', 'buttocks', 'butt kicks', 'rectum', 'bra', 'joint pain', 'wire stripper', 'trivia crack',
   'crack the whip', 'honky tonk', 'bing bong', 'isis', 'holocaust'
 ]);
-function norm(s) {
-  s = String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  s = s.replace(/&/g, ' and ').replace(/[’'`.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  if (s.length > 4 && s.slice(0, 4) === 'the ') s = s.slice(4);
-  return s;
+// true when a normalised name breaks the rule (and isn't one of the innocent names above)
+const flagged = n => !!n && !ALLOW.has(n) && (on(HARD, n) || look(n));
+module.exports = { ALLOW, flagged };
+if (require.main === module) {
+  const arg = process.argv.indexOf('--bank');
+  const g = require('./game.js').load(arg > 0 ? { bank: path.resolve(process.argv[arg + 1]) } : {});
+  const BANK = g.BANK, norm = g.norm;
+  const bad = [];
+  const mask = s => s.replace(/[a-z]{3,}/g, w => w[0] + '*'.repeat(w.length - 2) + w[w.length - 1]);
+  function scan(where, str, sep) {
+    String(str || '').split(sep).forEach((tok, i) => {
+      const names = tok.replace(/:[1-5]$/, '').split('|');
+      for (const nm of names) { const n = norm(nm); if (flagged(n)) bad.push(where + ' #' + (i + 1) + ': ' + (process.env.DW_UNMASK ? n : mask(n))); }
+    });
+  }
+  for (const k in BANK.lists) if (!/^~\d+$/.test(k)) scan('prompts.js lists.' + k, BANK.lists[k], ';');
+  BANK.prompts.forEach((r, i) => { if (BANK.lists['~' + i] === r[2]) scan('prompts.js prompt ' + i, r[2], ';'); scan('prompts.js question ' + i, r[1].replace(/^Name /, ''), '\n'); });
+  for (const t in BANK.words) scan('prompts.js words[' + t + ']', BANK.words[t], /\s+/);
+  // the bank: every head file's answers, every tail file's, and the curated part of each list
+  let files = 0;
+  for (const k in g.EXT) { files++; scan('bank ' + k, g.EXT[k].a, ';'); }
+  for (const k in g.MORE) for (const j in g.MORE[k]) { files++; scan('bank ' + k + ' tail ' + j, g.MORE[k][j], ';'); }
+  for (const k in g.RANK) {
+    const r = g.RANK[k] || {};
+    for (const f of ['a', 's', 'l', 'g', 'x', 'd']) if (typeof r[f] === 'string') scan('bank ' + k + ' curated ' + f, r[f], ';');
+    if (r.n && typeof r.n === 'object') scan('bank ' + k + ' curated shown names', Object.keys(r.n).map(x => x + '|' + r.n[x]).join(';'), ';');
+    if (r.p && typeof r.p === 'object') for (const i in r.p) for (const f of ['s', 'l', 'g', 'x']) if (r.p[i] && typeof r.p[i][f] === 'string') scan('bank ' + k + ' curated prompt ' + i + ' ' + f, r.p[i][f], ';');
+  }
+  if (bad.length) { console.log(bad.length + ' answers fail the school-safe check:\n' + bad.join('\n')); process.exit(1); }
+  console.log('OK: no answer or spelling in prompts.js or bank/ matches the school-safe lists (' + files + ' bank files checked, ' + Object.keys(g.RANK).length + ' with a curated part).');
 }
-const ctx = { window: {} }; vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(DIR, 'prompts.js'), 'utf8'), ctx);
-const BANK = ctx.window.DW_BANK, EXT = {};
-ctx.DW_EXT = { add: (n, a) => { EXT[n] = a; } }; ctx.window.DW_EXT = ctx.DW_EXT;
-const bank = path.join(DIR, 'bank');
-if (fs.existsSync(bank)) for (const f of fs.readdirSync(bank)) if (f.endsWith('.js') && f !== 'index.js') vm.runInContext(fs.readFileSync(path.join(bank, f), 'utf8'), ctx);
-const bad = [];
-const mask = s => s.replace(/[a-z]{3,}/g, w => w[0] + '*'.repeat(w.length - 2) + w[w.length - 1]);
-function scan(where, str, sep) {
-  String(str || '').split(sep).forEach((tok, i) => {
-    const names = tok.replace(/:[1-5]$/, '').split('|');
-    for (const nm of names) { const n = norm(nm); if (!n || ALLOW.has(n)) continue; if (on(HARD, n) || look(n)) bad.push(where + ' #' + (i + 1) + ': ' + (process.env.DW_UNMASK ? n : mask(n))); }
-  });
-}
-for (const k in BANK.lists) scan('prompts.js lists.' + k, BANK.lists[k], ';');
-BANK.prompts.forEach((r, i) => { if (/[:;]/.test(r[2]) && !BANK.lists[r[2]]) scan('prompts.js prompt ' + i, r[2], ';'); scan('prompts.js question ' + i, r[1].replace(/^Name /, ''), '\n'); });
-for (const t in BANK.words) scan('prompts.js words[' + t + ']', BANK.words[t], /\s+/);
-for (const k in EXT) scan('bank ' + k, EXT[k], ';');
-if (bad.length) { console.log(bad.length + ' answers fail the school-safe check:\n' + bad.join('\n')); process.exit(1); }
-console.log('OK: no answer or spelling in prompts.js or bank/ matches the school-safe lists (' + Object.keys(EXT).length + ' bank files checked).');

@@ -117,7 +117,7 @@ async function taxa() {
     await crawl();
     // what the groups point at: which of those are taxa, and their chains
     const gids = new Set(groups.map(r => r.item));
-    const targets = [...new Set(groups.flatMap(r => [r.pars, r.ts, r.subs].join('|').split('|')))].filter(q => isQ(q) && !(q in parent) && !gids.has(q));
+    const targets = [...new Set(groups.flatMap(r => [r.pars, r.ts, r.subs].join('|').replace(/http:\/\/www\.wikidata\.org\/entity\//g, '').split('|')))].filter(q => isQ(q) && !(q in parent) && !gids.has(q));
     await batches(targets, v => `SELECT ?item ?par WHERE { VALUES ?item { ${v} } ?item wdt:P171 ?par }`, rs => { for (const r of rs) if (!(r.item in parent)) parent[r.item] = r.par; }, 'group targets');
     await crawl();
     return { rows, fossils, titled, groups, details, aliases, parent };
@@ -168,21 +168,37 @@ async function taxa() {
       if (!names[q] || !(q in parent)) { delete names[q]; delete sl[q]; } // no common name, or nothing to place it by
     }
     for (const r of raw.fossils) { if (!(r.item in sl)) sl[r.item] = +r.sl; label[r.item] = r.label; if (!rank[r.item]) rank[r.item] = 'Q34740'; }
-    // the groups: named by their title, label and aliases; placed by the taxon they are (P171), the first taxon
-    // known by their name (P13176), else what they are a kind of (P279) when that is a taxon or another group
+    // the groups ("whale", "monkey", "wasp": names that are not one taxon). Named by their title and label when the
+    // group is well known (5+ Wikipedias) or the name ends like a common name, and by aliases that end like one.
+    // Placed under the taxon they are (P171), else under the lowest taxon that holds every taxon known by the name
+    // (P13176: "whale" under Cetacea, not under the first whale listed), else under what they are a kind of (P279).
     const G = new Map(); for (const r of raw.groups) if (!cn[r.item] && !names[r.item]) G.set(r.item, r);
     const plain = s => /^[A-Za-zÀ-ɏ' -]{3,40}$/.test(s);
     const sciLike = s => /^[A-Z][a-z]+ [a-z]+$/.test(s) && !VOCAB.has(headOf(s));
+    // not kinds of animal or plant: where it lives or what it does ("marine mammal", "venomous snake", "pathogenic fungus")
+    const DESCRIBES = /^(list of|aquatic|marine|freshwater|fresh-water|saltwater|sea water|dangerous|cave|deep[- ]sea|oily|predatory|migratory|venomous|poisonous|grassland|gliding|feathered|non-avian|archaic|anatomically|early|european early|castrated|erroneous|pathogenic|parasitic|mycorrhizal|saprotrophic|biotrophic|bryophylous|mycophylic|pyrophilous|hyphal|hypogeous|entomopathogenic|nematophagous|carnivorous|dimorphic|bioluminscent|bioluminescent|soil|molluscan|coral reef|iron-oxidizing|gram-|coliform|last universal|domesticated|wild|feral|four|ornamental)\b|\b(concept|subgroup|group|relatives|human|humans|caveman|cro-magnon)\b| (animal|animals|creature|creatures|mammal|mammals|fungus|fungi|bacteria|plant|plants)$/i;
+    const groupName = (n, links) => plain(n) && !sciLike(n) && !DESCRIBES.test(n) && (links >= 5 || VOCAB.has(headOf(n)));
+    const chainOf = q => { const out = [q]; let p = parent[q], n = 0; while (p && n++ < 80) { out.push(p); p = parent[p]; } return out; };
+    const lowestOver = (ts, q) => { // targets with no known parent, or that hang off the group itself, do not vote
+      const chains = ts.map(chainOf).filter(c => c.length > 1 && !c.includes(q)); if (!chains.length) return null;
+      let c = chains[0]; for (const o of chains.slice(1)) { const s = new Set(o), k = c.filter(x => s.has(x)); if (k.length) c = k; }
+      return c[0];
+    };
     const placed = new Set();
     for (const [q, r] of G) {
-      const c = [r.pars, r.ts, r.subs].map(s => String(s || '').split('|').filter(isQ));
-      const p = c[0][0] || c[1].find(x => x in parent) || c[2].find(x => x !== q && (x in parent || G.has(x)));
-      if (!p) continue;
+      const c = [r.pars, r.ts, r.subs].map(s => String(s || '').replace(/http:\/\/www\.wikidata\.org\/entity\//g, '').split('|').filter(isQ));
+      const known = c[1].filter(x => x !== q && x in parent && !G.has(x));
+      const p = c[0].find(x => x !== q) || (known.length ? lowestOver(known, q) : null) || (+r.sl >= 3 ? c[2].find(x => x !== q && (x in parent || G.has(x))) : null);
+      if (!p || p === q) continue;
       const t = r.en ? tidy(titleOf(r.en)) : '', l = tidy(r.label);
-      if (t && plain(t) && !sciLike(t)) add(q, t);
-      if (plain(l) && !sciLike(l)) add(q, l);
-      for (const a of String(r.alts || '').split('|').map(tidy)) if (a && /^[A-Za-z' -]{3,40}$/.test(a) && VOCAB.has(headOf(a))) add(q, a);
-      if (!names[q]) continue;
+      if (t && groupName(t, +r.sl)) add(q, t);
+      if (groupName(l, +r.sl)) add(q, l);
+      if (!names[q]) continue; // no usable name of its own: its aliases are not enough ("Kauz" with the alias "owl")
+      // "bear" under the bear family, "turtle" under Testudines: the taxon already has the name, and as a second
+      // entry below it the group would count as a kind of bear
+      const key = n => sing(String(n).toLowerCase().replace(/[^a-z]/g, ''));
+      if ((names[p] || []).some(n => names[q].some(m => key(m) === key(n)))) { delete names[q]; continue; }
+      for (const a of String(r.alts || '').split('|').map(tidy)) if (a && /^[A-Za-z' -]{3,40}$/.test(a) && !DESCRIBES.test(a) && VOCAB.has(headOf(a))) add(q, a);
       parent[q] = p; placed.add(q); sl[q] = +r.sl; label[q] = r.label; if (t) en[q] = t; grp[q] = 1;
     }
     for (const q of placed) { // a group that only hangs off groups which were not placed goes too
