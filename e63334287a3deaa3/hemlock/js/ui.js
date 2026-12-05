@@ -58,7 +58,7 @@
     setTimeout(() => d.remove(), 7700);
   };
   let bigT = 0;
-  UI.big = function (html, secs) { $('big').innerHTML = html; bigT = secs || 0; };
+  UI.big = function (html, secs) { $('big').innerHTML = html; bigT = secs || 0; document.body.classList.toggle('banner', !!html); };
   function flash(id, cls) { const e = $(id); e.className = ''; void e.offsetWidth; e.className = 'on ' + (cls || ''); }
   UI.ctext = function (text, cls) { $('ctext').textContent = text; flash('ctext', cls); };
 
@@ -263,10 +263,34 @@
   let cmp = null, cache = {};
   function set(id, prop, v) { const k = id + prop; if (cache[k] === v) return; cache[k] = v; const e = $(id); if (prop === 'text') e.textContent = v; else if (prop === 'w') e.style.width = v; else if (prop === 'cls') e.className = v; else if (prop === 'op') e.style.opacity = v; else if (prop === 'html') e.innerHTML = v; }
   const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+  // ------------------------------------------------------------------ watching, once you are out: who is still standing
+  let watchT = 0, watchSig = '', watchQuick = '';
+  const standing = M => M.chars.filter(c => c.alive && c.present).sort((a, b) => b.kills - a.kills || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  UI.standing = standing;
+  UI.watchPick = function (i) { const M = HK.Match, l = standing(M); if (l[i]) { M.spec = l[i].id; watchT = 0; } };
+  function updateWatch(dt, me, M) {
+    const on = !me.alive && M.phase === 'play' && !UI.screen;
+    if (cache.watching !== on) { cache.watching = on; document.body.classList.toggle('watching', on); $('watch').hidden = !on; watchSig = ''; watchT = 0; }
+    if (!on) return;
+    const quick = M.spec + '|' + M.aliveCount();                    // someone fell, or you switched: at once
+    if (quick !== watchQuick) { watchQuick = quick; watchT = 0; }
+    if ((watchT -= dt) > 0) return;
+    watchT = 0.25;
+    const l = standing(M), sig = l.map(c => c.id + ':' + c.kills + ':' + Math.round(c.hp / 4)).join(',') + '|' + M.spec + '|' + L('Still standing');
+    if (sig === watchSig) return;
+    watchSig = sig;
+    let h = '<div class="h"><span>' + esc(L('Still standing')) + '</span><span>' + esc(L('kills')) + '</span></div><ol>';
+    l.forEach((c, i) => {
+      h += '<li data-i="' + i + '"' + (c.id === M.spec ? ' class="on"' : '') + '><em>' + (!HK.isTouch && i < 9 ? i + 1 : '') + '</em><span>' + esc(c.name) + '</span><small>' + c.kills +
+        '</small><i><u style="width:' + clamp(Math.round(c.hp), 0, 100) + '%"></u></i></li>';
+    });
+    $('watch').innerHTML = h + '</ol><p>' + esc(L(HK.isTouch ? 'Tap a name to follow them' : 'Click to switch, or press their number')) + '</p>';
+  }
   UI.update = function (dt, me, camYaw, view) {
     const M = HK.Match;
-    if (bigT > 0) { bigT -= dt; if (bigT <= 0) $('big').innerHTML = ''; }
+    if (bigT > 0) { bigT -= dt; if (bigT <= 0) { $('big').innerHTML = ''; document.body.classList.remove('banner'); } }
     if (!me) return;
+    updateWatch(dt, me, M);
     if (UI.mapOpen) { mapT -= dt; if (mapT <= 0) { mapT = 0.25; drawMap(); } }
     if (M.phase === 'count') {
       const left = -M.time();
@@ -379,9 +403,15 @@
     stick.addEventListener('pointerup', sEnd); stick.addEventListener('pointercancel', sEnd);
     const look = $('look');
     let lid = null, px = 0, py = 0;
-    look.addEventListener('pointerdown', e => { if (lid !== null) return; lid = e.pointerId; px = e.clientX; py = e.clientY; look.setPointerCapture(lid); });
+    let lt = 0, lx0 = 0, ly0 = 0;
+    look.addEventListener('pointerdown', e => { if (lid !== null) return; lid = e.pointerId; px = lx0 = e.clientX; py = ly0 = e.clientY; lt = performance.now(); look.setPointerCapture(lid); });
     look.addEventListener('pointermove', e => { if (e.pointerId !== lid) return; TC.lx += e.clientX - px; TC.ly += e.clientY - py; px = e.clientX; py = e.clientY; });
-    const lEnd = e => { if (e.pointerId === lid) lid = null; };
+    const lEnd = e => {
+      if (e.pointerId !== lid) return;
+      lid = null;
+      const M = HK.Match;
+      if (e.type === 'pointerup' && performance.now() - lt < 300 && Math.hypot(e.clientX - lx0, e.clientY - ly0) < 12 && M.me && !M.me.alive && M.phase === 'play') HK.Game.cycleSpec();
+    };
     look.addEventListener('pointerup', lEnd); look.addEventListener('pointercancel', lEnd);
     const hold = (id, down, up) => {
       const b = $(id);
@@ -441,6 +471,7 @@
     $('belt').addEventListener('pointerdown', e => { const el = e.target.closest('.slot'); const me = HK.Match.me; if (el && me && me.alive) { me.select(+el.dataset.i); e.preventDefault(); } });
     if (HK.isTouch) initTouch();
     // what the game tells us
+    $('watch').addEventListener('pointerdown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); HK.Sfx.play('ui'); UI.watchPick(+li.dataset.i); } });
     HK.on('msg', UI.msg);
     HK.on('feed', UI.feed);
     HK.on('inv', () => { beltSig = ''; });

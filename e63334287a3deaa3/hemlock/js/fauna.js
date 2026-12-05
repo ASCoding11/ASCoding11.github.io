@@ -666,13 +666,23 @@
     const D = dims(a.kind), A = D.A, P = D.P, J = a.J, S = a.fa, W = HK.World, q = S.q;
     a.animT += dt;
     const mv = a.moveAmt, run = a.runAmt, lie = a.lieK, bite = a.biteK;
-    // the distance covered drives the feet, the same for animals moved here and those moved over the network
-    let dist = 0;
+    // the distance covered drives the feet, the same for animals moved here and those moved over the network. Turning
+    // counts too (the feet are about R from the middle, so a turn moves them R × the angle), so an animal that turns on
+    // the spot steps round instead of sliding its feet.
+    let dist = 0, arc = 0;
+    const R = A.len * 0.5 + 0.08;
     if (S.lx != null) { dist = Math.hypot(a.pos.x - S.lx, a.pos.z - S.lz); if (dist > 1.5) dist = 0; }
-    S.lx = a.pos.x; S.lz = a.pos.z;
-    const cyc = lerp(P.walkC, P.runC, run) * lerp(0.45, 1, smooth(0.15, 0.9, mv));
-    S.ph = (S.ph + dist / cyc) % 1;
-    S.cyc = cyc;
+    if (S.lyaw != null) { const dy = HK.angDiff(a.yaw, S.lyaw); if (Math.abs(dy) < 1) { arc = Math.abs(dy) * R; if (dy) S.tsg = Math.sign(dy); } }
+    S.lx = a.pos.x; S.lz = a.pos.z; S.lyaw = a.yaw;
+    const turnK = smooth(0.05, 0.4, dt > 0 ? arc / dt : 0);           // turning on the spot steps like walking slowly
+    const mvE = Math.max(mv, turnK);
+    const cyc = lerp(P.walkC, P.runC, run) * lerp(0.45, 1, smooth(0.15, 0.9, mvE));
+    S.ph = (S.ph + (dist + arc) / cyc) % 1;
+    S.cyc = cyc; S.R = R;
+    if (dt > 0) {
+      S.turnK = HK.damp(S.turnK || 0, turnK, 8, dt);
+      S.share = HK.damp(S.share || 0, dist + arc > 1e-5 ? arc / (dist + arc) : 0, 8, dt);   // how much of the stepping is turning
+    }
     const ph = S.ph;
     // walking it bobs; galloping it rocks (front up as the hind feet push off, then the back) and the back flexes
     const gal = smooth(0.45, 1, run) * mv * (1 - lie);
@@ -735,15 +745,20 @@
     // footfalls: a walk (one foot at a time), a trot (diagonal pairs), then a gallop (hind pair, then front pair)
     const k1 = smooth(0.05, 0.4, run), k2 = smooth(0.5, 0.9, run), G = P.gallop;
     for (let i = 0; i < 4; i++) _off[i] = lerp(lerp(OFF_W[i], OFF_T[i], k1), G[i], k2);
-    const duty = lerp(0.62, 0.36, run), stride = duty * (S.cyc || P.walkC) * smooth(0, 0.3, mv) * (1 - lie), lunge = 0.07 * bite;
+    const mvE = Math.max(mv, S.turnK || 0), sh = S.share || 0;
+    const duty = lerp(0.62, 0.36, run), stride = duty * (S.cyc || P.walkC) * smooth(0, 0.3, mvE) * (1 - lie), lunge = 0.07 * bite;
+    // the part of each step that is turning: how far the body turns while a foot is down (the foot stays put meanwhile)
+    const turnA = stride * sh / (S.R || 0.5) * (S.tsg || 1), fwd = stride * (1 - sh);
     for (let i = 0; i < 4; i++) {
       const g = D.legs[i], Lg = J.legs[i], front = g.front;
       Lg.top.copy(g.top).sub(front ? D.sh : D.hip).applyQuaternion(front ? qC : qP).add(front ? J.sh : J.hip);
       let u = ph + _off[i]; u -= Math.floor(u);
-      let along, lift = 0, fold = 0;
-      if (u < duty) along = stride * (0.5 - u / duty);
-      else { const k = (u - duty) / (1 - duty); along = stride * (smooth(0, 1, k) - 0.5); fold = Math.sin(Math.PI * k); lift = fold * P.lift * lerp(0.7, 1.5, run) * smooth(0, 0.3, mv); }
-      const fz = g.ft.z + along + lunge, hx = a.pos.x + L0.x * g.ft.x + F0.x * fz, hz = a.pos.z + L0.z * g.ft.x + F0.z * fz;
+      let along, ang, lift = 0, fold = 0;
+      if (u < duty) { along = fwd * (0.5 - u / duty); ang = turnA * (0.5 - u / duty); }
+      else { const k = (u - duty) / (1 - duty), e = smooth(0, 1, k) - 0.5; along = fwd * e; ang = turnA * e; fold = Math.sin(Math.PI * k); lift = fold * P.lift * lerp(0.7, 1.5, run) * smooth(0, 0.3, mvE); }
+      // the foot's own heading: the body's, less the turn since it was put down
+      const fy = a.yaw + ang, fs = Math.sin(fy), fc = Math.cos(fy);
+      const fz = g.ft.z + along + lunge, hx = a.pos.x + fc * g.ft.x + fs * fz, hz = a.pos.z - fs * g.ft.x + fc * fz;
       Lg.ft.set(hx, W.h(hx, hz) + 0.004 + lift, hz);
       let th = front ? lerp(TH_F, lerp(1.15, 1.6, run), fold) : lerp(TH_H, lerp(0.75, 1.0, run), fold);
       if (lie > 0) {

@@ -174,6 +174,7 @@
       else if (c === 'ArrowLeft') UI.logFlip(-1);
       else if (c === 'ArrowRight') UI.logFlip(1);
       else if (/^Digit[1-4]$/.test(c) && me && me.alive) me.select(+c.slice(5) - 1);
+      else if (/^Digit[1-9]$/.test(c) && me && !me.alive && M.phase === 'play') UI.watchPick(+c.slice(5) - 1);
       else if (c === 'Escape') { if (UI.packOpen) UI.togglePack(false); else if (!UI.screen && M.phase !== 'menu') G.pause(true); else if (UI.screen === 'pause') G.pause(false); }
       else if (c === 'KeyP' && HK.params.has('test')) G.pause(!G.paused);
     });
@@ -205,8 +206,9 @@
     });
     document.addEventListener('pointerlockerror', () => { lookFree = true; });
   }
+  G.cycleSpec = cycleSpec;
   function cycleSpec() {
-    const alive = M.chars.filter(c => c.alive && c.present);
+    const alive = UI.standing(M);                                   // in the order of the list shown while watching
     if (!alive.length) return;
     const i = alive.findIndex(c => c.id === M.spec);
     M.spec = alive[(i + 1) % alive.length].id;
