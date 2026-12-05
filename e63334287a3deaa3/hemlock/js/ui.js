@@ -163,6 +163,7 @@
         '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.', '<b>Wildfire.</b> A line of flame, slower than a run. Get ahead of it or into water. Burnt ground is safe.',
         '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.', '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.',
         '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.',
+        '<b>Stampede.</b> Wild oxen charge through in three groups, each down a lane lit on the ground. Step out of the lane, climb, or tuck in right behind a big rock.',
         '<b>Supply crates</b> of good gear drift down a few times a match. Yellow smoke marks where. Do not stand under one.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else {
       h = '<h3>' + L('Staying alive') + '</h3>' + ['A swing must pass through someone to hurt them. Raise your guard as a blade comes in. Raise it at the last moment and you <b>parry</b>: they stagger, and your next cut is quick.',
@@ -216,6 +217,17 @@
       }
       ctx.globalAlpha = 0.3; ctx.fillStyle = d.map; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.fill();
       ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.strokeStyle = d.map; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.stroke();
+      if (e.kind === 'herd' && e.waves) {
+        for (const w of e.waves) {
+          if (tm > w.t1) continue;
+          const half = Math.sqrt(Math.max(0, e.r * e.r - w.off * w.off)), ox = e.x - e.uz * w.off, oz = e.z + e.ux * w.off;
+          const x0 = px(ox - e.ux * half), y0 = px(oz - e.uz * half), x1 = px(ox + e.ux * half), y1 = px(oz + e.uz * half), ah = 7, an = Math.atan2(y1 - y0, x1 - x0);
+          ctx.globalAlpha = tm < w.t0 - 4 ? 0.45 : 0.9; ctx.lineWidth = Math.max(3, w.hw * 2 / W.SIZE * S); ctx.strokeStyle = d.map;
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+          ctx.fillStyle = d.map; ctx.beginPath(); ctx.moveTo(x1 + Math.cos(an) * ah, y1 + Math.sin(an) * ah); ctx.lineTo(x1 + Math.cos(an + 2.5) * ah, y1 + Math.sin(an + 2.5) * ah); ctx.lineTo(x1 + Math.cos(an - 2.5) * ah, y1 + Math.sin(an - 2.5) * ah); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      }
       if (e.kind === 'fire') {
         const s = clamp(AR.frontAt(e, tm), -e.r, e.r), half = Math.sqrt(Math.max(0, e.r * e.r - s * s));
         ctx.lineWidth = 3; ctx.strokeStyle = '#ffd24a'; ctx.beginPath();
@@ -355,8 +367,11 @@
       const d = HK.Arena.DEF[hz.kind], dist = Math.hypot(hz.x - hp.x, hz.z - hp.z), secs = Math.ceil(hz.ts - tn);
       const inside = hz.kind !== 'pack' && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === hz;
       const far = L('{m} m {dir}', { m: Math.round(Math.max(0, dist - (hz.kind === 'pack' ? 0 : hz.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(hz.x - hp.x, hz.z - hp.z))) });
-      set('hazLine', 'text', L(d.name) + (hz.kind === 'pack' ? (secs > 0 ? ' · ' + far + ' · ' + secs + ' s' : ' · ' + L('on the hunt')) : inside ? ' · ' + L('you are in it') + (secs > 0 ? ' · ' + secs + ' s' : '') : ' · ' + far + (secs > 0 ? ' · ' + secs + ' s' : '')));
-      set('hazLine', 'cls', inside ? 'bad' : '');
+      // a stampede: in the lane of a group still to come (and how long until it gets here), or out of the way
+      const eta = hz.kind === 'herd' ? HK.Arena.herdAt(hz, hp.x, hp.z, tn) : null;
+      if (hz.kind === 'herd' && (eta != null || dist < hz.r)) set('hazLine', 'text', L(d.name) + ' · ' + (eta != null ? L('in its path') + (eta > 0.5 ? ' · ' + Math.ceil(eta) + ' s' : '') : L('out of its path') + (secs > 0 ? ' · ' + secs + ' s' : '')));
+      else set('hazLine', 'text', L(d.name) + (hz.kind === 'pack' ? (secs > 0 ? ' · ' + far + ' · ' + secs + ' s' : ' · ' + L('on the hunt')) : inside ? ' · ' + L('you are in it') + (secs > 0 ? ' · ' + secs + ' s' : '') : ' · ' + far + (secs > 0 ? ' · ' + secs + ' s' : '')));
+      set('hazLine', 'cls', inside || eta != null ? 'bad' : '');
     } else if ((gf = M.phase === 'play' ? HK.Arena.gift(hp.x, hp.z, tn) : null)) {
       const secs = Math.ceil(gf.ts - tn), under = secs > 0 && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === gf;
       const far = L('{m} m {dir}', { m: Math.round(Math.hypot(gf.x - hp.x, gf.z - hp.z) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(gf.x - hp.x, gf.z - hp.z))) });

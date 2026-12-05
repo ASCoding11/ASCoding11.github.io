@@ -101,6 +101,32 @@
       eye: [0.052, 0.02, 0.036, 0.0142], ring: true,
       ear: [0.036, 0.05, -0.046], earDir: [0.8, 0.62, -0.18], earLen: 0.13, earW: 0.034, earT: 0.008, earProf: [0.5, 1, 0.95, 0.62, 0.06]
     },
+    // the stampede's wild oxen (arena.js): heavy, deep-chested, high at the withers, with long horns that sweep out
+    // and forward. Cows are red-brown; bulls ("stag") are near black with a pale stripe down the back, a pale curly
+    // forelock and bigger horns. Both have a pale ring round the muzzle.
+    ox: {
+      pal: [0x5e3b24, 0xd3bd98, 0x17110e, 0x2b2321, 0x7a5844, 0x1c120c, 0x070505, 0x4d2b2b, 0xe6dcc6, 0xdccfb2, 0x000000, 0x8a5a36],
+      palS: [0x3a2a21, 0xc4ad86, 0x0f0c0a, 0x2b2321, 0x6a4c3a, 0x1c120c, 0x070505, 0x4d2b2b, 0xe6dcc6, 0xdccfb2, 0x000000, 0xa88458],
+      nb: [0.15, 0.1], foot: 0.3, walkC: 1.9, runC: 3.9, lift: 0.13, rock: 0.07, flex: 0.06, noise: 0.06, pinch: 0.1,
+      gallop: [0.5, 0.6, 0, 0.1], runEl: -0.2, runHp: -0.12, nod: 0.05, grazeEl: -1.0, grazeHp: -1.1, biteEl: 0, biteHp: 0, jawBite: 0.2, pant: 0.12,
+      torso: [[-1.48, -0.25, 0.22, 0.22, 0.3], [-1.38, -0.16, 0.6, 0.42, 0.8], [-1.16, -0.08, 0.84, 0.48, 1.15], [-0.82, -0.05, 0.9, 0.5, 1.38], [-0.42, -0.03, 0.96, 0.5, 1.6],
+        [0.02, -0.02, 1.0, 0.52, 1.74], [0.42, 0.0, 0.98, 0.6, 1.86], [0.78, 0.02, 0.94, 0.74, 1.9], [1.04, 0.0, 0.88, 0.76, 1.84], [1.26, -0.1, 0.78, 0.66, 1.6],
+        [1.42, -0.26, 0.56, 0.44, 1.1], [1.52, -0.38, 0.2, 0.18, 0.4]],
+      neck: [[-0.25, 0.2, 0.2, 0.3], [0.0, 0.19, 0.19, 0.28], [0.3, 0.17, 0.16, 0.24], [0.6, 0.15, 0.14, 0.18], [0.85, 0.13, 0.12, 0.14], [1.0, 0.115, 0.11, 0.115], [1.08, 0.09, 0.09, 0.09]],
+      legF: [[0, 0.1375, 0.15, 0.15], [0.45, 0.1063, 0.1125, 0.1187], [0.85, 0.075, 0.075, 0.0875], [1.05, 0.0719, 0.0747, 0.0834], [1.5, 0.0604, 0.0646, 0.0575], [1.95, 0.0517, 0.0546, 0.0517],
+        [2.4, 0.0431, 0.046, 0.0431], [2.78, 0.046, 0.0489, 0.046], [2.92, 0.0431, 0.046, 0.0403]],
+      legH: [[0, 0.1586, 0.1708, 0.1708], [0.4, 0.1342, 0.1586, 0.183], [0.85, 0.0854, 0.0915, 0.1037], [1.05, 0.0772, 0.0814, 0.0926], [1.45, 0.0645, 0.0618, 0.0869], [1.92, 0.0491, 0.0505, 0.0674],
+        [2.05, 0.0463, 0.0491, 0.0561], [2.45, 0.0421, 0.0448, 0.0421], [2.8, 0.0448, 0.0477, 0.0448], [2.92, 0.0421, 0.0448, 0.0393]],
+      hoof: [0.036, 0.038, 0.05, 0.018], dew: true,
+      tail: [0.05, 0.12, -1.4, -1.52, 0.55],
+      tailR: [[0, 0.04, 0.035, 0.035], [0.12, 0.028, 0.026, 0.026], [0.5, 0.018, 0.018, 0.018], [0.78, 0.015, 0.015, 0.015], [0.84, 0.03, 0.03, 0.03], [0.95, 0.036, 0.036, 0.036], [1.0, 0.004, 0.004, 0.004]],
+      skull: [0.02, 0.0, 0.13, 0.115, 0.15], cheek: [0.065, -0.04, 0.06, 0.065, 0.08, 0.12],
+      muz: [[0.0, -0.01, 0.115, 0.11, 0.115], [0.08, -0.02, 0.1, 0.092, 0.104], [0.16, -0.03, 0.09, 0.078, 0.092], [0.24, -0.038, 0.085, 0.07, 0.083], [0.3, -0.042, 0.083, 0.064, 0.076], [0.345, -0.044, 0.074, 0.058, 0.064]],
+      nose: [-0.03, 0.35, 0.078, 0.052, 0.034],
+      jaw: [-0.095, 0.0], jawS: [[0.0, 0.0, 0.086, 0.022, 0.05], [0.1, 0.004, 0.075, 0.02, 0.045], [0.2, 0.008, 0.066, 0.018, 0.036], [0.28, 0.01, 0.057, 0.016, 0.028]],
+      eye: [0.12, 0.035, 0.055, 0.022], horns: true,
+      ear: [0.125, 0.05, -0.065], earDir: [1, -0.08, -0.15], earLen: 0.15, earW: 0.05, earT: 0.012, earProf: [0.55, 1, 0.9, 0.55, 0.06]
+    },
     boar: {
       pal: [0x4c3d32, 0x8b7459, 0x1f1814, 0x8a6a5e, 0x3a2e28, 0x2a1a10, 0x0a0806, 0x4a2626, 0xe8dec6, 0x000000, 0x000000, 0x1e1713],
       nb: [0.06, 0.06], foot: 0.22, walkC: 0.95, runC: 2.0, lift: 0.06, rock: 0.035, flex: 0.06, noise: 0.13, pinch: 0.08,
@@ -175,7 +201,7 @@
     const D = { A, P, sh: v(0, h, L2), hip: v(0, 0.97 * h, -L2) };
     D.base = v(0, h - P.nb[0], L2 + P.nb[1]);
     D.head = v(0, h + A.neckU, L2 + A.neckF);
-    D.snout = v(0, h + A.neckU - 0.04, L2 + A.neckF + A.snout);
+    D.snout = v(0, h + A.neckU - (A.drop || 0.04), L2 + A.neckF + A.snout);
     D.neckLen = D.head.distanceTo(D.base);
     D.el0 = Math.atan2(D.head.y - D.base.y, D.head.z - D.base.z);
     D.hp0 = Math.atan2(D.snout.y - D.head.y, D.snout.z - D.head.z);
@@ -211,7 +237,7 @@
     D.dN = D.head.clone().sub(D.base).normalize(); D.dH = D.snout.clone().sub(D.head).normalize();
     D.dT1 = D.t1.clone().sub(D.t0).normalize(); D.dT2 = D.t2.clone().sub(D.t1).normalize();
     for (const g of D.legs) { g.dU = g.kn.clone().sub(g.top).normalize(); g.dL = g.low.clone().sub(g.kn).normalize(); g.dF = g.ft.clone().sub(g.low).normalize(); }
-    D.rad = Math.max(L2 + A.neckF + A.snout + 0.15, h + 0.15) + (kind === 'deer' ? 0.35 : 0.1);
+    D.rad = Math.max(L2 + A.neckF + A.snout + 0.15, h + 0.15) + (kind === 'deer' ? 0.35 : kind === 'ox' ? 0.4 : 0.1);
     return DIMS[kind] = D;
   }
 
@@ -281,7 +307,7 @@
   function build(kind, stag, q) {
     const D = dims(kind), A = D.A, P = D.P, B = new HK.Body.Builder(), br = A.br, L2 = A.len / 2;
     const nT = q ? 18 : 10, nN = q ? 14 : 8, nL = q ? 10 : 6, nTl = q ? 10 : 6;
-    const wolfish = kind === 'wolf' || kind === 'hound', hound = kind === 'hound', deer = kind === 'deer', boar = kind === 'boar';
+    const wolfish = kind === 'wolf' || kind === 'hound', hound = kind === 'hound', deer = kind === 'deer', boar = kind === 'boar', ox = kind === 'ox';
     const N = (p, k) => 1 + P.noise * k * hn(p[0], p[1], p[2]);
     const shZ = D.sh.z, hipZ = D.hip.z;
 
@@ -310,6 +336,10 @@
         warm = Math.max(warm, smooth(hipZ - 0.06, hipZ - 0.16, z) * smooth(0.35, -0.2, ny) * smooth(0.1, 0.03, Math.abs(p[0]) - 0.02)); // white rump
         tint *= 1 - 0.18 * smooth(0.4, 0.95, ny);
         warm = Math.max(warm, 0.25 * smooth(0.0, -0.4, ny));
+      } else if (ox) {
+        // a bull's pale stripe down the spine; darker underneath and toward the front
+        if (stag) warm = 0.75 * smooth(0.13, 0.05, Math.abs(p[0])) * smooth(0.55, 0.85, ny) * smooth(hipZ - 0.2, hipZ + 0.1, z);
+        tint *= 1 - 0.14 * smooth(-0.3, -0.9, ny) - 0.12 * smooth(0.1, shZ + 0.1, z) * (stag ? 0.3 : 1);
       } else {
         // grizzled: dark at the spine and legs, lighter tips on the flanks
         warm = 0.35 * smooth(0.6, -0.2, ny) * (0.5 + 0.5 * hn(p[0] * 3, p[1] * 3, p[2] * 3));
@@ -327,6 +357,7 @@
       if (kind === 'wolf') { warm = 0.9 * smooth(-0.1, -0.7, st); tint *= 1 - 0.2 * smooth(0.4, 0.95, st); }
       else if (hound) { tint *= 1 + 0.06 * st; }
       else if (deer) { warm = smooth(0.55, 0.85, s.f) * smooth(-0.35, -0.8, st) + 0.3 * smooth(-0.3, -0.9, st); tint *= 1 - 0.15 * smooth(0.3, 0.95, st); }
+      else if (ox) { tint *= 0.88 - 0.1 * smooth(0.2, 0.9, st); if (stag) warm = 0.7 * smooth(0.9, 0.98, st) * smooth(0.6, 0.0, s.f); }
       else { warm = 0.3 * (0.5 + 0.5 * hn(p[0] * 3, p[1] * 3, p[2] * 3)) * smooth(0.6, -0.3, st); tint *= 1 - 0.3 * smooth(0.4, 0.95, st); }
       return [COAT, tint, clamp(warm, 0, 1)];
     }, 3);
@@ -362,6 +393,7 @@
         if (kind === 'wolf') { warm = Math.max(0.55 * smooth(1.1, 1.9, t), 0.7 * inner * smooth(0.2, 0.8, t)); tint *= 1 - 0.12 * smooth(0.6, 0.0, t); if (g.front && t > 1.2 && t < 1.9 && n[2] > 0.5) tint *= 0.8; }
         else if (hound) warm = 0.95 * smooth(1.55, 1.95, t) * (t < 2.62 ? 1 : 0.85);
         else if (deer) { warm = Math.max(0.85 * inner * smooth(0.2, 0.7, t) * smooth(2.1, 1.6, t), 0.25 * smooth(2.5, 2.8, t)); tint *= 1 - 0.18 * smooth(1.6, 2.4, t); }
+        else if (ox) tint *= 1 - 0.22 * smooth(1.0, 2.0, t) - 0.08 * inner;
         else { reg = t > 1.7 ? DARK : COAT; tint *= t > 1.7 ? 1.25 : 1 - 0.2 * smooth(0.6, 1.5, t); }
         return [reg, tint, clamp(warm, 0, 1)];
       }, 3);
@@ -401,6 +433,7 @@
         if (kind === 'wolf') { if (s.f > 0.8) reg = DARK; else { tint *= 1 - 0.25 * smooth(0.2, 0.9, st); warm = 0.6 * smooth(0.0, -0.8, st) * smooth(0.75, 0.3, s.f); } }
         else if (hound) warm = 0.9 * smooth(-0.3, -0.8, st) * smooth(0.3, 0.05, s.f);
         else if (deer) { warm = smooth(0.25, -0.45, st); if (st > 0.3) tint *= 0.8; }
+        else if (ox) { if (s.f > 0.8) reg = DARK; }
         else if (s.f > 0.74) reg = DARK;
         return [reg, tint, clamp(warm, 0, 1)];
       }, 3);
@@ -418,6 +451,7 @@
         const bx = Math.abs(dx) - 0.42, by = dy - 0.42, bz = dz - 0.62;
         warm = Math.max(0.95 * smooth(0.06, 0.0, bx * bx + by * by + bz * bz), 0.9 * smooth(-0.2, -0.65, dy) * smooth(0.0, 0.6, dz));
       } else if (deer) { warm = 0.9 * smooth(-0.35, -0.8, dy); tint *= 1 - 0.12 * smooth(0.2, 0.9, dy); }
+      else if (ox) tint *= 0.92;
       else { warm = 0.3 * (0.5 + 0.5 * hn(p[0] * 4, p[1] * 4, p[2] * 4)); tint *= 1 - 0.2 * smooth(0.4, 0.95, dy); }
       return [reg, tint, clamp(warm, 0, 1)];
     }, (l, dx, dy, dz) => wolfish ? [l[0] * (1 + 0.12 * Math.max(0, -dy)), l[1] * (dy > 0 ? 0.92 - 0.12 * Math.max(0, dz) : 1), l[2]]
@@ -428,6 +462,7 @@
         let warm = 0, tint = N(p, 1);
         if (kind === 'wolf') warm = 0.55 + 0.35 * smooth(0, -0.6, dy);
         else if (hound) warm = 0.9 * smooth(0.1, -0.5, dy);
+        else if (ox) tint *= 0.92;
         else { warm = 0.3 * (0.5 + 0.5 * hn(p[0] * 4, p[1] * 4, p[2] * 4)); tint *= 0.97; }
         return [COAT, tint, clamp(warm, 0, 1)];
       });
@@ -443,6 +478,7 @@
       else if (kind === 'wolf') { warm = 0.85 * smooth(0.55, 0.1, st) + 0.3 * f; tint *= 1 - 0.15 * smooth(0.6, 0.95, st); }
       else if (hound) warm = 0.95 * smooth(0.6, 0.15, st) * smooth(0.15, 0.4, f);
       else if (deer) { const band = smooth(0.62, 0.72, f) * smooth(0.95, 0.85, f); warm = Math.max(band, 0.8 * smooth(0.0, -0.4, st) * smooth(0.5, 0.8, f)); tint *= 1 - 0.3 * smooth(0.5, 0.95, st) * smooth(0.2, 0.6, f); }
+      else if (ox) { warm = 0.85 * smooth(0.66, 0.8, f); tint *= 0.92; }
       else { warm = 0.4 * (0.5 + 0.5 * hn(p[0] * 5, p[1] * 5, p[2] * 5)); tint *= 1 - 0.2 * f; }
       return [reg, tint, clamp(warm, 0, 1)];
     }, 1);
@@ -469,6 +505,7 @@
       if (kind === 'wolf') warm = 0.85;
       else if (hound) warm = 0.95;
       else if (deer) warm = 0.9 * smooth(0.06, 0.12, s.mz) + 0.4;
+      else if (ox) warm = 0.75 * smooth(0.12, 0.22, s.mz);
       else { warm = 0.3; tint *= 0.9; }
       return [COAT, tint, clamp(warm, 0, 1)];
     }, 3);
@@ -515,12 +552,13 @@
         if (kind === 'wolf') { if (!inside) { tint = 0.75 - 0.25 * s.f; } }
         else if (hound) { if (!inside) tint = 1; }
         else if (deer) { if (inside) tint = 1.05; else if (s.f > 0.85) reg = DARK; }
+        else if (ox) { if (inside) tint = 0.9; else tint = 0.85; }
         else { tint = 0.85; if (s.f > 0.85) reg = DARK; }
         return [reg, tint, warm];
       }, 2);
     }
     // a stag's antlers: a beam back, up and round to the front, with tines
-    if (stag) for (let sg = -1; sg <= 1; sg += 2) {
+    if (stag && deer) for (let sg = -1; sg <= 1; sg += 2) {
       const r0 = hd(sg * 0.028, 0.05, -0.028), P0 = (x, y, z) => add(r0, add(add(madd([0, 0, 0], X3, sg * x), madd([0, 0, 0], HU, y)), madd([0, 0, 0], HF, z)));
       const pf = (p, n, s) => [HORN, 0.72 + 0.3 * s.f, 0];
       const n = q ? 6 : 4;
@@ -529,6 +567,21 @@
       prong(B, [P0(0.03, 0.05, -0.02), P0(0.04, 0.09, 0.04), P0(0.045, 0.11, 0.08)], [0.007, 0.005, 0.0015], n, WH, pf, HU);
       prong(B, [P0(0.09, 0.17, -0.04), P0(0.08, 0.26, -0.03), P0(0.075, 0.31, 0.0)], [0.008, 0.005, 0.0015], n, WH, pf, HF);
       prong(B, [P0(0.13, 0.25, 0.0), P0(0.13, 0.33, 0.03), P0(0.125, 0.37, 0.05)], [0.007, 0.0045, 0.0012], n, WH, pf, HF);
+    }
+    // an ox's horns: out to the side from the top of the head, then sweeping forward and up; pale, with dark tips. A
+    // bull's are longer and it has a pale curly forelock between them.
+    if (P.horns) {
+      const hs = stag ? 1 : 0.74, n = q ? 8 : 5;
+      for (let sg = -1; sg <= 1; sg += 2) {
+        const r0 = hd(sg * 0.09, 0.098, -0.055), P0 = (x, y, z) => add(r0, add(add(madd([0, 0, 0], X3, sg * x * hs), madd([0, 0, 0], HU, y * hs)), madd([0, 0, 0], HF, z * hs)));
+        eblob(B, P0(0, -0.004, 0), HAX, [0.05, 0.036, 0.05], 3, 8, WH, (p, n2, dx, dy) => [COAT, 0.85, 0]);
+        prong(B, [P0(0, 0, 0), P0(0.11, 0.0125, -0.008), P0(0.21, 0.069, 0.014), P0(0.27, 0.172, 0.042), P0(0.27, 0.289, 0.072), P0(0.23, 0.386, 0.091)],
+          [0.046, 0.039, 0.031, 0.023, 0.014, 0.004].map(r => r * (0.85 + 0.15 * hs)), n, WH, (p, n2, s) => [HORN, 1 - 0.7 * smooth(0.5, 0.95, s.f), 0], HF);
+      }
+      if (stag && q) for (let k = 0; k < 7; k++) {
+        const a = k / 7 * TAU, rr = 0.03 + 0.012 * (k % 2);
+        eblob(B, hd(Math.cos(a) * rr, 0.09 + Math.sin(a) * rr * 0.5, 0.02 + Math.sin(a) * rr * 0.6), HAX, [0.024, 0.016, 0.024], 3, 6, WH, () => [MANE, 0.9 + 0.2 * hn(k, 2, 3), 0]);
+      }
     }
     // a boar's bristle crest, from the crown along the neck and over the shoulders
     if (P.crest) {
@@ -556,7 +609,7 @@
         B.idx.push(s, s + 1, s + 2, s + 2, s + 1, s + 3);
       }
     }
-    return geometry(B, P.pal);
+    return geometry(B, stag && P.palS ? P.palS : P.pal);
   }
   function interpTorso(rows, u) {
     if (u <= rows[0][0]) return rows[0];
@@ -662,7 +715,7 @@
     const seed = ((hsh >>> 0) % 997) / 997;
     const q = [];
     for (let i = 0; i < NB; i++) q.push(new THREE.Quaternion());
-    a.fa = { ph: seed, lx: null, lz: null, seed, stag: a.kind === 'deer' && (hsh >>> 3) % 2 === 0, side: (hsh >>> 5) % 2 ? 1 : -1, q, qB: new THREE.Quaternion(), look: 0, ear: 0 };
+    a.fa = { ph: seed, lx: null, lz: null, seed, stag: (a.kind === 'deer' || a.kind === 'ox') && (hsh >>> 3) % 2 === 0, side: (hsh >>> 5) % 2 ? 1 : -1, q, qB: new THREE.Quaternion(), look: 0, ear: 0 };
     const J = a.J;
     a.fa.pts = [J.hip, J.sh, J.base, J.head, J.jaw, J.t0, J.t1, J.ears[0], J.ears[1]];
     for (const L of J.legs) a.fa.pts.push(L.top, L.kn, L.low);
@@ -699,7 +752,8 @@
     const sy = Math.sin(a.yaw), cy = Math.cos(a.yaw), L2 = A.len / 2;
     F0.set(sy, 0, cy); L0.set(cy, 0, -sy);
     const fx = a.pos.x + sy * L2, fz = a.pos.z + cy * L2, bx = a.pos.x - sy * L2, bz = a.pos.z - cy * L2;
-    const gf = Math.max(W.h(fx, fz), a.pos.y - 0.6), gb = Math.max(W.h(bx, bz), a.pos.y - 0.6);
+    // (swimY: the stampede's oxen swim deep water, as if on a floor that far down)
+    const fl = a.swimY != null ? a.swimY : -1e9, gf = Math.max(W.h(fx, fz), a.pos.y - 0.6, fl), gb = Math.max(W.h(bx, bz), a.pos.y - 0.6, fl);
     const lieH = A.br * 0.8 + 0.03, tl = lie * 1.45 * S.side, side = Math.sin(tl) * 0.1;
     J.sh.set(fx, gf + lerp(D.sh.y, lieH, lie) + bob + rockF, fz).addScaledVector(F0, lunge).addScaledVector(L0, -side);
     J.hip.set(bx, gb + lerp(D.hip.y, lieH, lie) + bob * 0.6 + rockH, bz).addScaledVector(F0, lunge).addScaledVector(L0, -side);
@@ -765,7 +819,7 @@
       // the foot's own heading: the body's, less the turn since it was put down
       const fy = a.yaw + ang, fs = Math.sin(fy), fc = Math.cos(fy);
       const fz = g.ft.z + along + lunge, hx = a.pos.x + fc * g.ft.x + fs * fz, hz = a.pos.z - fs * g.ft.x + fc * fz;
-      Lg.ft.set(hx, W.h(hx, hz) + 0.004 + lift, hz);
+      Lg.ft.set(hx, Math.max(W.h(hx, hz), a.swimY != null ? a.swimY : -1e9) + 0.004 + lift, hz);
       let th = front ? lerp(TH_F, lerp(1.15, 1.6, run), fold) : lerp(TH_H, lerp(0.75, 1.0, run), fold);
       if (lie > 0) {
         // limp: the leg lies out from the body (on its side now), sagging to the ground

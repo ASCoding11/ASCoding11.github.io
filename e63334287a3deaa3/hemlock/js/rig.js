@@ -590,7 +590,10 @@
     boar: { len: 0.72, h: 0.52, br: 0.27, headR: 0.2, snout: 0.2, neckF: 0.3, neckU: -0.02, leg: 0.36, tail: 0.15, c: col(0x4a3a2e), c2: col(0x5e4b3a), dark: col(0x211a15) },
     deer: { len: 0.82, h: 0.88, br: 0.19, headR: 0.1, snout: 0.15, neckF: 0.26, neckU: 0.45, leg: 0.8, tail: 0.14, c: col(0x9a7448), c2: col(0xc9b08a), dark: col(0x2a2018) },
     // the hunting pack's hounds: a wolf's build, a hand taller, black with a rust-coloured underside
-    hound: { len: 0.76, h: 0.7, br: 0.19, headR: 0.125, snout: 0.2, neckF: 0.27, neckU: 0.15, leg: 0.58, tail: 0.46, c: col(0x1c1a1b), c2: col(0x6b3a22), dark: col(0x0c0b0b) }
+    hound: { len: 0.76, h: 0.7, br: 0.19, headR: 0.125, snout: 0.2, neckF: 0.27, neckU: 0.15, leg: 0.58, tail: 0.46, c: col(0x1c1a1b), c2: col(0x6b3a22), dark: col(0x0c0b0b) },
+    // the stampede's wild oxen (arena.js): never a hunted animal, only ever part of the herd. "drop": how far below the
+    // head joint the muzzle is (the face points down)
+    ox: { len: 1.1, h: 1.36, br: 0.36, headR: 0.2, snout: 0.3, drop: 0.2, neckF: 0.4, neckU: -0.06, leg: 0.95, tail: 0.75, c: col(0x2a1f18), c2: col(0x6b4a30), dark: col(0x120e0c) }
   };
   // the animals' skeletons, bodies and walk are in fauna.js
   Rig.initAnimal = a => HK.Fauna.init(a);
@@ -727,6 +730,14 @@
       Fa.draw(a, _scene, d2 < fd, HK.World.shadows && d2 < 55 * 55, _off, a.flashK > 0 ? Math.min(HK.settings.flash ? 0.28 : 0.08, a.flashK * 0.4) : 0);
     }
     _off.set(0, 0, 0);
+    // a stampede's herd (arena.js): not animals of the simulation, but posed and drawn the same way
+    // (dozens at once: the fine mesh only as close as people get theirs, and shadows from the nearest ten)
+    const herd = HK.Arena && HK.Arena.herdDraw;
+    if (herd && herd.n) {
+      const hd = (HK.Body.hiDist + 2) * (HK.Body.hiDist + 2), sh = HK.World.shadows;
+      let ns = 0;
+      for (let i = 0; i < herd.n; i++) { const a = herd.list[i], s = sh && a.d2 < 32 * 32 && ns < 10; if (s) ns++; Fa.draw(a, _scene, a.d2 < hd, s, _off, 0); }
+    }
     return true;
   };
   Rig.endDraw = function () {
