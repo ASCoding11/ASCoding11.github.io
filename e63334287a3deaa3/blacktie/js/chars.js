@@ -345,11 +345,23 @@
     jumpUp: { dur: 0.5, keys: [[0, {}], [0.14, { thigh_l: [['x', -32 * D]], calf_l: [['x', 58 * D]], thigh_r: [['x', -26 * D]], calf_r: [['x', 52 * D]], upperarm_l: [['x', -22 * D]], upperarm_r: [['x', -12 * D]] }], [0.5, { thigh_l: [['x', -18 * D]], calf_l: [['x', 34 * D]], thigh_r: [['x', -14 * D]], calf_r: [['x', 30 * D]] }]], hold: true },
     land: { dur: 0.32, keys: [[0, { root: [['lift', -0.22]], spine_01: [['x', 12 * D]], thigh_l: [['x', -35 * D]], thigh_r: [['x', -35 * D]], calf_l: [['x', 60 * D]], calf_r: [['x', 60 * D]] }], [0.32, {}]] },
     hardLand: { dur: 0.7, keys: [[0, { root: [['lift', -0.5]], spine_01: [['x', 30 * D]], spine_02: [['x', 15 * D]], thigh_l: [['x', -80 * D]], thigh_r: [['x', -80 * D]], calf_l: [['x', 120 * D]], calf_r: [['x', 120 * D]] }], [0.35, { root: [['lift', -0.4]], spine_01: [['x', 22 * D]], thigh_l: [['x', -60 * D]], thigh_r: [['x', -60 * D]], calf_l: [['x', 95 * D]], calf_r: [['x', 95 * D]] }], [0.7, {}]] },
+    // climbing a ledge: player.js moves the feet along the path (spring, hang, pull, knee over, stand) and grips the
+    // edge with both hands by IK; these are the legs and back on top of that
     climb: { dur: 0.95, keys: [
-      [0, { upperarm_l: [['x', -160 * D]], upperarm_r: [['x', -160 * D]], root: [['lift', -1.2]] }],
-      [0.35, { upperarm_l: [['x', -120 * D]], upperarm_r: [['x', -120 * D]], lowerarm_l: [['x', -60 * D]], lowerarm_r: [['x', -60 * D]], thigh_l: [['x', -90 * D]], calf_l: [['x', 100 * D]], spine_01: [['x', 25 * D]], root: [['lift', -0.6]] }],
-      [0.7, { upperarm_l: [['x', -30 * D]], upperarm_r: [['x', -30 * D]], thigh_l: [['x', -70 * D]], calf_l: [['x', 90 * D]], spine_01: [['x', 30 * D]], root: [['lift', -0.2]] }],
+      [0, {}],
+      [0.12, { root: [['lift', -0.12]], spine_01: [['x', 12 * D]], thigh_l: [['x', -40 * D]], thigh_r: [['x', -40 * D]], calf_l: [['x', 70 * D]], calf_r: [['x', 70 * D]], upperarm_l: [['x', -120 * D]], upperarm_r: [['x', -120 * D]] }],
+      [0.24, { spine_01: [['x', 8 * D]], thigh_l: [['x', -50 * D]], thigh_r: [['x', -35 * D]], calf_l: [['x', 85 * D]], calf_r: [['x', 70 * D]], upperarm_l: [['x', -160 * D]], upperarm_r: [['x', -160 * D]] }],
+      [0.45, { spine_01: [['x', 25 * D]], spine_02: [['x', 10 * D]], thigh_l: [['x', -95 * D]], calf_l: [['x', 110 * D]], thigh_r: [['x', -30 * D]], calf_r: [['x', 60 * D]], upperarm_l: [['x', -60 * D]], upperarm_r: [['x', -60 * D]] }],
+      [0.68, { spine_01: [['x', 32 * D]], spine_02: [['x', 12 * D]], thigh_l: [['x', -85 * D]], calf_l: [['x', 100 * D]], thigh_r: [['x', -5 * D]], calf_r: [['x', 35 * D]] }],
       [0.95, {}]] },
+    // over the top of a vault the back bends forward so the hands can go down onto it (gripLedge in player.js)
+    vaultLean: { dur: 1, keys: [[0, {}], [0.24, { spine_01: [['x', 24 * D]], spine_02: [['x', 14 * D]], neck_01: [['x', -16 * D]] }], [0.5, { spine_01: [['x', 16 * D]], spine_02: [['x', 8 * D]], neck_01: [['x', -10 * D]] }], [0.75, {}], [1, {}]] },
+    // a mantle onto a low top (up to the vault height): hands on it, the left foot up, push up and step on
+    mantle: { dur: 0.6, keys: [
+      [0, {}],
+      [0.16, { root: [['lift', -0.08]], spine_01: [['x', 28 * D]], spine_02: [['x', 10 * D]], thigh_l: [['x', -80 * D]], calf_l: [['x', 95 * D]], thigh_r: [['x', -8 * D]], calf_r: [['x', 25 * D]] }],
+      [0.36, { spine_01: [['x', 18 * D]], thigh_l: [['x', -55 * D]], calf_l: [['x', 70 * D]], thigh_r: [['x', 12 * D]], calf_r: [['x', 45 * D]] }],
+      [0.6, {}]] },
     getUp: { dur: 1.1, keys: [
       [0, { root: [['lift', -0.85], ['x', 70 * D]], spine_01: [['x', 30 * D]], thigh_l: [['x', -100 * D]], thigh_r: [['x', -60 * D]], calf_l: [['x', 120 * D]], calf_r: [['x', 100 * D]] }],
       [0.5, { root: [['lift', -0.5], ['x', 25 * D]], spine_01: [['x', 25 * D]], thigh_l: [['x', -80 * D]], calf_l: [['x', 100 * D]], thigh_r: [['x', -20 * D]], calf_r: [['x', 50 * D]] }],
@@ -942,7 +954,7 @@
   AP._feet = function (dt, F) {
     var b = this.bones;
     if (!RP.W || !b.foot_l || this.noFootIK || this.lodLevel > 0 || F > 0.4 || this.airborne) { this._pelOff = 0; this._fd = null; return; }
-    for (var i = 0; i < this.moves.length; i++) if (this.moves[i].def.spinRoot || this.moves[i].name === 'climb') return;
+    for (var i = 0; i < this.moves.length; i++) if (this.moves[i].def.spinRoot || this.moves[i].name === 'climb' || this.moves[i].name === 'mantle') return;
     var fd = this._fd || (this._fd = { l: 0, r: 0 }), ry = this.root.position.y, sides = ['l', 'r'], k = this._snap ? 1 : Math.min(1, dt * 16);
     for (i = 0; i < 2; i++) {
       var s = sides[i]; b['foot_' + s].getWorldPosition(_fp);
