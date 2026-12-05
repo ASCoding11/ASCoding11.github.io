@@ -108,12 +108,13 @@
       W.z(YARD.x0, Sz + .25, HOUSE.z0, null, W.LOW); W.z(YARD.x1, Sz + .25, HOUSE.z0, null, W.LOW);
       W.z(x1, Nz, Sz, [-15 * S]); W.z(x2, Nz, Sz, [-15 * S, 10 * S]); W.x(0, x1, x2, [0]); W.x(0, x2, Ex);
     },
-    // solid things that are this garden's own (walls, gates, hedges, trees, benches and bins are marked by world.js)
+    // solid things that are this garden's own (walls, gates, hedges, trees, benches and bins are marked by world.js);
+    // here everything stops the leaves and the player alike
     solids: function (G) {
-      GLASS.forEach(function (h) { G.rect(G.solid, h[0], h[1], h[2], h[3], 1); });
-      G.disc(G.solid, FOUNTAIN.x, FOUNTAIN.z, FOUNTAIN.r, 1); G.disc(G.solid, POND.x, POND.z, POND.r, 1);
-      G.rect(G.solid, SHED[0], SHED[1], SHED[2], SHED[3], 1);   // potting shed
-      POTS.forEach(function (q) { G.disc(G.solid, q[0], q[1], 0.3, 1); });
+      GLASS.forEach(function (h) { G.both(h[0], h[1], h[2], h[3]); });
+      G.bothDisc(FOUNTAIN.x, FOUNTAIN.z, FOUNTAIN.r); G.bothDisc(POND.x, POND.z, POND.r);
+      G.both(SHED[0], SHED[1], SHED[2], SHED[3]);   // potting shed
+      POTS.forEach(function (q) { G.bothDisc(q[0], q[1], 0.3); });
     },
     // a low warm sun from the south-west, cool fill from the sky, a painted sky with cloud and a sun glow
     look: {

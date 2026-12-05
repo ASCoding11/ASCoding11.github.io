@@ -110,7 +110,7 @@
     dirty = true;
     if (how === 'bag') { state.bagUnits[ar] += w; state.bagFill += leaves.fill[ar]; Au.pick(); bagDirty = true; }
     else if (how === 'net') { var nt = state.nets[idx]; nt.n++; nt.u[ar] += w; Au.pick(); }
-    else if (how === 'chute') { pay(w, 1); Au.chute(); var c = WR.CHUTES[idx]; if (Math.random() < .3) fx.spawn(c.x + (Math.random() - .5), .1, c.z + (Math.random() - .5), 0, 1.2, 0, .5, A[ar].pal[0], .16); }
+    else if (how === 'chute') { pay(w, 1); Au.chute(); var c = WR.CHUTES[idx]; if (Math.random() < .3 && c) fx.spawn(c.x + (Math.random() - .5), .1, c.z + (Math.random() - .5), 0, 1.2, 0, .5, A[ar].pal[0], .16); }
     else { pay(w, 1); if (PLAN.gone) PLAN.gone(ar, how, idx, ctx); }   // a story's own way out of the garden (leaves.X.collect)
   }
   function applyQuality() {
@@ -264,12 +264,16 @@
   /* ---------- tools ---------- */
   var tool = state.tool || 0, toolT = 0, rakeT = 0, rakeHead = { x: 0, z: 0, has: false }, handAcc = 0, handAnim = 0, blowAnim = 0, scraping = false, blowing = false, fullT = 0, bagDirty = true;
   var bagPos = new THREE.Vector3(), fwd = new THREE.Vector3(), tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
-  function owns(t) { return t === 0 || (t === 1 && state.up.rake) || (t === 2 && state.up.blower) || (t >= 3 && t < NT && !!XT[t - 3].owns(state)); }
+  // a story's tool is owned when its owns(state) says so; without one, once its upgrade is bought; without either, always
+  function owns(t) { var x = XT[t - 3]; return t === 0 || (t === 1 && state.up.rake) || (t === 2 && state.up.blower) || (t >= 3 && t < NT && (x.owns ? !!x.owns(state) : x.upgrade ? !!state.up[x.upgrade] : true)); }
   function setTool(t) { if (!owns(t)) { if (t < NT) toast(T(t === 1 ? 'Buy the rake in the shed first' : t === 2 ? 'Buy the blower in the shed first' : XT[t - 3].locked || 'You do not have that yet')); Au.no(); return; } if (tool !== t) { tool = state.tool = t; toolT = 0; Au.click(); hudStatic(); } }
   function nextTool(d) { for (var i = 1; i <= NT; i++) { var t = (tool + d * i + NT * 3) % NT; if (owns(t)) { setTool(t); return; } } }
   // the story's tools: their models (in front of the camera, or out in the garden), shown while they are in hand
   XT.forEach(function (t) { t.view = t.model ? t.model(WR.vmKit, vm, scene) : null; if (t.view) { if (!t.view.parent) vm.scene.add(t.view); t.view.visible = false; } });
   if (tool >= NT || (tool >= 3 && !owns(tool))) tool = state.tool = 0;
+  // their tool-bar slots (4 and 5): the plan's name and, if it has one, its icon (the inside of a 24 by 24 svg)
+  function slotLabels() { XT.forEach(function (t, k) { var b = document.querySelector('.slot[data-tool="' + (3 + k) + '"]'); if (!b) return; b.querySelector('span').textContent = T(t.name); if (t.icon) b.querySelector('svg').innerHTML = t.icon; }); }
+  slotLabels();
   function useTools(dt) {
     var using = (mouseUse || touchUse) && playing(); toolT += dt; scraping = false; blowing = false;
     camera.getWorldDirection(fwd);
@@ -479,18 +483,22 @@
   function shedOpen() { return state.earned > 0; }
   function shedKey() { return KB.short('journal'); }
   function hudStatic() {
-    var tools = !!(state.up.rake || state.up.blower);
+    var tools = !!(state.up.rake || state.up.blower), xt = tool >= 3 ? XT[tool - 3] : null;
+    for (var k = 3; k < NT; k++) if (owns(k)) tools = true;
     $('hTools').hidden = !tools;
-    Array.prototype.forEach.call(document.querySelectorAll('.slot'), function (b) { var t = +b.dataset.tool; b.classList.toggle('on', t === tool); b.hidden = !owns(t); });
+    Array.prototype.forEach.call(document.querySelectorAll('.slot'), function (b) { var t = +b.dataset.tool; b.classList.toggle('on', t === tool); b.hidden = t >= NT || !owns(t); });
     $('tSprint').hidden = !state.rewards.sprint; $('tKneel').hidden = !state.rewards.crouch;
-    $('tUse').textContent = T(['Grab', 'Rake', 'Blow'][tool]);
-    $('tMode').hidden = !(tool === 1 && state.up.rakePush); $('tMode').textContent = T(state.rakeMode === 'push' ? 'Pull' : 'Push');
-    var pushOwned = tool === 1 && state.up.rakePush; $('rakeMode').hidden = !pushOwned || touchUI; if (pushOwned) $('rakeMode').innerHTML = '<kbd>' + KB.short('rakeMode') + '</kbd>' + T(state.rakeMode === 'push' ? 'Rake pushes' : 'Rake pulls');
+    $('tUse').textContent = xt ? T(xt.verb || xt.name) : T(['Grab', 'Rake', 'Blow'][tool]);
+    // the mode button and line: the rake's push and pull, or a story tool's second action (`altName`, `altText`)
+    var xAlt = xt && xt.altName ? (typeof xt.altName === 'function' ? xt.altName(state) : xt.altName) : '';
+    $('tMode').hidden = !(tool === 1 && state.up.rakePush) && !xAlt; $('tMode').textContent = xAlt ? T(xAlt) : T(state.rakeMode === 'push' ? 'Pull' : 'Push');
+    var pushOwned = tool === 1 && state.up.rakePush, xLine = xt && xt.altText ? (typeof xt.altText === 'function' ? xt.altText(state) : xt.altText) : '';
+    $('rakeMode').hidden = !(pushOwned || xLine) || touchUI; if (pushOwned) $('rakeMode').innerHTML = '<kbd>' + KB.short('rakeMode') + '</kbd>' + T(state.rakeMode === 'push' ? 'Rake pushes' : 'Rake pulls'); else if (xLine) $('rakeMode').innerHTML = '<kbd>' + KB.short('rakeMode') + '</kbd>' + T(xLine);
     $('hShed').hidden = $('tJournal').hidden = !shedOpen(); $('hShedKey').textContent = shedKey();
-    $('tFind').hidden = !isOpen(0);
+    $('tFind').hidden = !isOpen(REVEAL);
     $('hArea').hidden = !shedOpen() && !capOpen; $('arName').hidden = false;
     $('pJournal').hidden = !shedOpen();
-    $('howKeys').textContent = T('{m} to walk, mouse to look, click once for each handful, hold the left button to rake or blow, {j} to jump. {a} to switch tools, {e} at a bin or gate, {t} for the shed and map, {f} for the leaf finder.', { m: KB.label(['fwd', 'left', 'back', 'right'], ' ', '', 1), j: KB.short('jump'), a: '1 2 3', e: KB.short('use'), t: shedKey(), f: KB.short('find') });
+    $('howKeys').textContent = T('{m} to walk, mouse to look, click once for each handful, hold the left button to rake or blow, {j} to jump. {a} to switch tools, {e} at a bin or gate, {t} for the shed and map, {f} for the leaf finder.', { m: KB.label(['fwd', 'left', 'back', 'right'], ' ', '', 1), j: KB.short('jump'), a: NT > 3 ? (NT > 4 ? '1 2 3 4 5' : '1 2 3 4') : '1 2 3', e: KB.short('use'), t: shedKey(), f: KB.short('find') });
   }
   KB.onChange(hudStatic);
   // the one line at the bottom: what to do right now, or nothing
@@ -499,9 +507,10 @@
     if (sayT > 0) return sayTxt;
     if (state.bagFill >= cap - 0.5) return T('Your sack is full: empty it in the bin');
     if (!state.seen.grab) return touchUI ? T('Tap Grab to pick up the leaves in the circle') : T('Click to pick up the leaves in the circle');
+    if (PLAN.hint) { var ph = PLAN.hint(ctx); if (ph) return ph; }
     if (!shedOpen()) return null;
-    if (!state.seen.shop && state.acorns >= UP[1].costs[0]) return touchUI ? T('Tap the shed button to spend your acorns') : T('Press {k} to spend your acorns in the shed', { k: shedKey() });
-    if (!state.up.rake && state.acorns >= UP.filter(function (u) { return u.id === 'rake'; })[0].costs[0]) return touchUI ? T('You can afford the rake: tap the shed button') : T('You can afford the rake: press {k}', { k: shedKey() });
+    if (!state.seen.shop && state.acorns >= upById('hands').costs[0]) return touchUI ? T('Tap the shed button to spend your acorns') : T('Press {k} to spend your acorns in the shed', { k: shedKey() });
+    if (!state.up.rake && UP.indexOf(upById('rake')) >= 0 && state.acorns >= upById('rake').costs[0]) return touchUI ? T('You can afford the rake: tap the shed button') : T('You can afford the rake: press {k}', { k: shedKey() });
     return null;
   }
   function hud(dt) {
@@ -521,22 +530,28 @@
     var hp = $('hPrompt'), ta = $('tAct'), hint = $('hint'), cap2 = SACK[state.up.sack];
     // the opening card first; then what you can do right here (a bin or a gate: on touch its own button); else the hint
     var intro = $('intro'), showIntro = inGame && !state.seen.intro && !$('toasts').children.length;   // never on screen with a notification
-    intro.hidden = !showIntro; if (showIntro) { $('introDo').textContent = touchUI ? T('Start here: tap Grab to pick up the leaves at your feet.') : T('Start here: click to pick up the leaves at your feet.'); }
+    intro.hidden = !showIntro; if (showIntro) { $('introDo').textContent = PLAN.introDo ? T(typeof PLAN.introDo === 'function' ? PLAN.introDo(touchUI) : PLAN.introDo)
+      // a story that starts with a tool other than the hands in hand (the rake, by default) says so
+      : STORY !== 'main' && tool !== 0 ? (touchUI ? T('Start here: hold {v} to work the leaves at your feet.', { v: $('tUse').textContent }) : T('Start here: hold the left mouse button to work the leaves at your feet.'))
+      : touchUI ? T('Start here: tap Grab to pick up the leaves at your feet.') : T('Start here: click to pick up the leaves at your feet.'); }
     if (showIntro) { hp.hidden = true; ta.hidden = true; hint.hidden = true; }
-    else if (prompt && (state.seen.intro || !inGame)) { hp.hidden = false; hp.classList.toggle('act', !!prompt.ok); hp.innerHTML = (prompt.ok ? '<kbd>' + KB.short('use') + '</kbd>' : '') + prompt.text; ta.hidden = !prompt.ok; if (prompt.ok) ta.textContent = prompt.text; hint.hidden = true; }
+    else if (prompt && (state.seen.intro || !inGame)) { hp.hidden = false; hp.classList.toggle('act', !!prompt.ok); hp.classList.toggle('hold', !!prompt.hold); ta.classList.toggle('hold', !!prompt.hold); hp.innerHTML = (prompt.ok ? '<kbd>' + KB.short('use') + '</kbd>' : '') + prompt.text; ta.hidden = !prompt.ok; if (prompt.ok) ta.textContent = prompt.text; hint.hidden = true; }
     else { hp.hidden = true; ta.hidden = true; var tx = hintText(); hint.hidden = !tx; if (tx && hint.textContent !== tx) { hint.textContent = tx; pulse('hint'); } }
     var needBin = state.bagFill >= cap2 * (state.seen.bin ? 0.985 : 0.6), mk = vm.marker;
     if (needBin) { var best = null, bd = 1e9; WR.BINS.forEach(function (b) { var d = Math.hypot(b.x - p.x, b.z - p.z) + (b.area === curArea ? 0 : 60); if (d < bd) { bd = d; best = b; } }); mk.visible = bd > BIN_R; mk.position.x = best.x; mk.position.z = best.z; } else mk.visible = false;
-    if (!state.seen.chute && state.unlocked[0] && (state.up.rake || state.up.blower)) WR.CHUTES.forEach(function (ch) { if (!state.seen.chute && Math.hypot(ch.x - p.x, ch.z - p.z) < 5) { state.seen.chute = 1; say(T('Leaves that reach a yellow grate are paid at once'), 9); } });
+    if (!state.seen.chute && state.unlocked[REVEAL] && (state.up.rake || state.up.blower)) PULLS.forEach(function (ch) { if (!state.seen.chute && Math.hypot(ch.x - p.x, ch.z - p.z) < 5) { state.seen.chute = 1; say(T('Leaves that reach a yellow grate are paid at once'), 9); } });
+    // the story's own line on the HUD (plan.widget(ctx): a short bit of HTML, or nothing)
+    if (PLAN.widget) { var wh = inGame ? PLAN.widget(ctx) : null, hs = $('hStory'); hs.hidden = !wh; document.body.classList.toggle('storyhud', !!wh); if (wh && wh !== widgetHtml) hs.innerHTML = wh; widgetHtml = wh; }
     checkDone();
   }
+  var widgetHtml = null;
 
   /* ---------- menus ---------- */
-  function showOv() { ['title', 'pause', 'journal', 'settings', 'how'].forEach(function (id) { $(id).hidden = ov[ov.length - 1] !== id; }); $('hud').hidden = !inGame || ov.length > 0; }
+  function showOv() { ['title', 'pause', 'journal', 'settings', 'how', 'stories'].forEach(function (id) { $(id).hidden = ov[ov.length - 1] !== id; }); $('hud').hidden = !inGame || ov.length > 0; }
   function open(id) {
     if (playing()) { save(); keys.clear(); mouseUse = touchUse = false; if (document.pointerLockElement) { wasLocked = false; document.exitPointerLock(); } }
     ov.push(id); showOv(); Au.click();
-    if (id === 'journal') renderJournal(); if (id === 'settings') fillSettings();
+    if (id === 'journal') renderJournal(); if (id === 'settings') fillSettings(); if (id === 'stories') renderStories();
     Au.frame && Au.ready && Au.frame(0.016, 0, false, false, 0);
   }
   function closeTop() {
@@ -553,7 +568,48 @@
   $('pJournal').addEventListener('click', function () { open('journal'); });
   $('pTitle').addEventListener('click', function () { save(); inGame = false; ov = ['title']; showOv(); titleText(); });
   $('jClose').addEventListener('click', closeTop); $('sClose').addEventListener('click', closeTop); $('hClose').addEventListener('click', closeTop);
-  function titleText() { $('playBtn').textContent = T(state.earned > 0 ? 'Carry on' : 'Play'); }
+  function titleText() { $('playBtn').textContent = T(state.earned > 0 ? 'Carry on' : 'Play'); storyTitle(); }
+  /* ---------- stories ----------
+     Once the Front Yard of the Walled Gardens is clear (or another story has been played), and when more than one story
+     is on the page, the title shows the story being played and a Stories button. Picking one remembers it
+     (localStorage 'windrow:story') and opens the page again with ?story=<id>, behind a quick cover. */
+  // the Walled Gardens first, then the others in the order their files load
+  function storyIds() { return Object.keys(WR.PLANS).filter(function (id) { var P = WR.PLANS[id]; return P && P.areas && P.areas.length; }).sort(function (x, y) { return (y === 'main') - (x === 'main'); }); }
+  function readSave(id) { try { return JSON.parse(localStorage.getItem(WR.saveKey(id)) || 'null'); } catch (e) { return null; } }
+  function storiesOpen() {
+    var ids = storyIds(); if (ids.length < 2) return false;
+    var m = id2save('main'), mf = WR.PLANS.main && WR.PLANS.main.first != null ? WR.PLANS.main.first : 0;
+    if (m && m.done && m.done[mf]) return true;
+    return ids.some(function (id) { return id !== 'main' && !!readSave(id); });
+  }
+  function id2save(id) { return id === STORY ? state : readSave(id); }
+  function storyTitle() { var on = storiesOpen(); $('storyName').hidden = $('storiesBtn').hidden = !on; if (on) $('storyName').textContent = T(PLAN.name); }
+  // how far a story has got: New, a share of its leaves cleared, or all clear
+  function storyProgress(id) {
+    var s = id2save(id), P = WR.PLANS[id]; if (!s || !s.earned && !(s.done || []).some(Boolean) && !(s.gone || []).some(Boolean)) return T('New');
+    var tot = 0, got = 0; P.areas.forEach(function (a, i) { tot += a.units; got += a.units * ((s.done && s.done[i]) ? 1 : Math.min(1, (s.gone && s.gone[i]) || 0)); });
+    return got >= tot - 1e-6 ? '✓ ' + T('All clear') : T('{n}% cleared', { n: Math.max(got > 0 ? 1 : 0, Math.floor(got / tot * 100)) });
+  }
+  function renderStories() {
+    var h = '';
+    storyIds().forEach(function (id) {
+      var P = WR.PLANS[id], col = (P.card && P.card.color) || '#3f6b52', cur = id === STORY;
+      h += '<button class="story' + (cur ? ' cur' : '') + '" type="button" data-story="' + id + '" style="--sc:' + col + '"' + (cur ? ' aria-current="true"' : '') + '><b>' + T(P.name || id) + '</b><span>' + T(P.premise || '') + '</span><small>' + (cur ? T('Playing now') + ' · ' : '') + storyProgress(id) + '</small></button>';
+    });
+    var box = $('stList'); box.innerHTML = h;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-story]'), function (b) { b.addEventListener('click', function () { pickStory(b.dataset.story); }); });
+    var cur = box.querySelector('.cur'); if (cur) try { cur.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function pickStory(id) {
+    if (id === STORY) { closeTop(); return; }
+    try { localStorage.setItem(WR.STORY_KEY, id); } catch (e) {}
+    if (dirty) save();
+    var cv = $('cover'), P = WR.PLANS[id]; cv.style.background = (P.card && P.card.color) || '#2c3a2a'; cv.hidden = false; void cv.offsetWidth; cv.classList.add('on'); Au.click();
+    var q = new URLSearchParams(location.search); q.set('story', id);   // anything else in the address (?gardens=1) stays
+    setTimeout(function () { location.replace(location.pathname + '?' + q.toString() + location.hash); }, 220);
+  }
+  $('storiesBtn').addEventListener('click', function () { open('stories'); });
+  $('stClose').addEventListener('click', closeTop);
   // settings
   function fillSettings() { $('sSens').value = state.set.sens; $('sVol').value = state.set.vol; $('sQ').value = state.set.q; $('sInv').checked = !!state.set.inv; }
   $('sSens').addEventListener('input', function () { state.set.sens = +this.value; dirty = true; });
@@ -571,12 +627,15 @@
   // journal: the map, the gardens and the shed
   var tab = 'shed';
   // the shed shows what is useful now: three things at first, more as tools and gardens arrive
-  function shedShows(u) { if (u.id === 'sack' || u.id === 'hands' || u.id === 'rake') return true; if (u.id === 'blower') return isOpen(0); if (u.needs) return !!state.up[u.needs]; return !!state.up.rake; }
+  function shedShows(u) {
+    if (u.show) return !!u.show(state, isOpen);   // a story's own upgrade decides
+    if (PLAN.shedShows) { var r = PLAN.shedShows(u, state, isOpen); if (r != null) return !!r; }
+    if (u.id === 'sack' || u.id === 'hands' || u.id === 'rake') return true; if (u.id === 'blower') return isOpen(REVEAL); if (u.needs) return !!state.up[u.needs]; return !!state.up.rake; }
   Array.prototype.forEach.call(document.querySelectorAll('.tabs .btn'), function (b) { b.addEventListener('click', function () { tab = b.dataset.tab; renderJournal(); Au.click(); }); });
   function pips(lv, max) { var s = '<span class="pips">'; for (var i = 0; i < max; i++) s += '<i' + (i < lv ? ' class="on"' : '') + '></i>'; return s + '</span>'; }
   function renderJournal() {
     if (ov[ov.length - 1] !== 'journal') return;
-    var maps = isOpen(0); if (!maps) tab = 'shed';
+    var maps = isOpen(REVEAL); if (!maps) tab = 'shed';
     Array.prototype.forEach.call(document.querySelectorAll('.tabs .btn'), function (b) { b.classList.toggle('on', b.dataset.tab === tab); b.hidden = !maps; });
     $('jBody').classList.toggle('solo', !maps); $('jNote').hidden = !maps; $('jTitle').hidden = maps;
     $('jPurse').textContent = Math.floor(state.acorns) + ' ' + T('acorns');
@@ -592,8 +651,8 @@
       });
     } else {
       // cheapest next purchase first, things already at their best last
-      UP.filter(shedShows).sort(function (x, y) { var cx = state.up[x.id] >= x.costs.length ? 1e9 : x.costs[state.up[x.id]], cy = state.up[y.id] >= y.costs.length ? 1e9 : y.costs[state.up[y.id]]; return cx - cy; }).forEach(function (u) {
-        var lv = state.up[u.id], max = u.costs.length, lockd = u.needs && !state.up[u.needs];
+      UP.filter(shedShows).sort(function (x, y) { var cx = (state.up[x.id] || 0) >= x.costs.length ? 1e9 : x.costs[state.up[x.id] || 0], cy = (state.up[y.id] || 0) >= y.costs.length ? 1e9 : y.costs[state.up[y.id] || 0]; return cx - cy; }).forEach(function (u) {
+        var lv = state.up[u.id] || 0, max = u.costs.length, lockd = u.needs && !state.up[u.needs];
         h += '<div class="item"><div class="tx"><b>' + T(u.name) + (max > 1 ? pips(lv, max) : '') + '</b><small>' + T(u.text) + '</small></div>';
         h += lv >= max ? '<small class="done">✓ ' + T(max > 1 ? 'Best' : 'Owned') + '</small>' : '<button class="btn sm buy" data-buy="' + u.id + '"' + (lockd || state.acorns < u.costs[lv] ? ' disabled' : '') + '>' + u.costs[lv] + '</button>';
         h += '</div>';
@@ -605,17 +664,16 @@
     if (maps) drawMap();
   }
   function drawMap() {
-    var c = $('map'), g = c.getContext('2d'), S = 12.5; function X(x) { return (x + 32) * S; } function Z(z) { return (z + 24) * S; }
+    var c = $('map'), g = c.getContext('2d'), M = mapFit(c), S = M.s; function X(x) { return (x - M.x) * S; } function Z(z) { return (z - M.z) * S; }
     g.fillStyle = '#8c6a4a'; g.fillRect(0, 0, c.width, c.height);
-    var gc = ['#86a85c', '#c9c2b0', '#c79a62', '#d6c8a4'];
+    var gc = PLAN.grounds.map(function (gr) { return gr.map || '#86a85c'; });
     A.forEach(function (a, i) { g.fillStyle = gc[a.ground]; g.fillRect(X(a.x0) + 3, Z(a.z0) + 3, (a.x1 - a.x0) * S - 6, (a.z1 - a.z0) * S - 6); });
-    var Hs = WR.HOUSE; g.fillStyle = '#a4543a'; g.fillRect(X(Hs.x0), Z(Hs.z0), (Hs.x1 - Hs.x0) * S, (Hs.z1 - Hs.z0) * S); g.fillStyle = '#c9c2b0'; WR.PATHS.forEach(function (h) { g.fillRect(X(h[0]), Z(h[2]), (h[1] - h[0]) * S, (h[3] - h[2]) * S); });
-    g.fillStyle = '#5f93a0'; [WR.POND, WR.FOUNTAIN].forEach(function (o) { g.beginPath(); g.arc(X(o.x), Z(o.z), o.r * S, 0, 7); g.fill(); });
-    g.fillStyle = 'rgba(207,233,238,.9)'; WR.GLASS.forEach(function (h) { g.fillRect(X(h[0]), Z(h[2]), (h[1] - h[0]) * S, (h[3] - h[2]) * S); });
+    if (PLAN.mapDraw) PLAN.mapDraw(g, X, Z, S, ctx);   // the story's own things on the map (a house, water, paths)
     g.fillStyle = '#3c6a36'; WR.HEDGES.forEach(function (h) { g.fillRect(X(h[0]), Z(h[2]), (h[1] - h[0]) * S, (h[3] - h[2]) * S); });
     g.fillStyle = 'rgba(190,110,40,.55)'; WR.TREES.forEach(function (t) { g.beginPath(); g.arc(X(t[0]), Z(t[1]), 13 * t[2], 0, 7); g.fill(); });
     g.fillStyle = 'rgba(107,61,28,.8)'; leaves.eachAlive(function (x, z, ar) { if (isOpen(ar)) g.fillRect(X(x) - 1, Z(z) - 1, 2.2, 2.2); }, leaves.N > 30000 ? 3 : 2);
-    WR.CHUTES.forEach(function (ch) { g.fillStyle = '#e0b53a'; g.fillRect(X(ch.x) - 8, Z(ch.z) - 8, 16, 16); g.fillStyle = '#17130f'; g.fillRect(X(ch.x) - 5, Z(ch.z) - 5, 10, 10); });
+    WR.CHUTES.forEach(function (ch) { if (ch.kind === 'net') { g.fillStyle = '#6f4a2a'; g.fillRect(X(ch.x) - 8, Z(ch.z) - 8, 16, 16); g.fillStyle = '#e8dfc6'; g.fillRect(X(ch.x) - 5, Z(ch.z) - 5, 10, 10); return; }
+      g.fillStyle = '#e0b53a'; g.fillRect(X(ch.x) - 8, Z(ch.z) - 8, 16, 16); g.fillStyle = '#17130f'; g.fillRect(X(ch.x) - 5, Z(ch.z) - 5, 10, 10); });
     WR.BINS.forEach(function (b) { g.fillStyle = '#6f4a2a'; g.fillRect(X(b.x) - 7, Z(b.z) - 7, 14, 14); g.fillStyle = '#e2572f'; g.beginPath(); g.moveTo(X(b.x), Z(b.z) - 20); g.lineTo(X(b.x) + 13, Z(b.z) - 14); g.lineTo(X(b.x), Z(b.z) - 8); g.fill(); g.fillRect(X(b.x) - 1, Z(b.z) - 20, 2, 16); });
     g.textAlign = 'center'; g.font = '800 17px Nunito, sans-serif';
     A.forEach(function (a, i) {
@@ -626,44 +684,59 @@
     });
     g.save(); g.translate(X(p.x), Z(p.z)); g.rotate(-p.yaw); g.fillStyle = '#fff'; g.strokeStyle = '#1d3b6a'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -13); g.lineTo(9, 10); g.lineTo(0, 5); g.lineTo(-9, 10); g.closePath(); g.fill(); g.stroke(); g.restore();
   }
-  document.addEventListener('backroom:lang', function () { world.refreshSigns(openView()); hudStatic(); titleText(); renderJournal(); hudT = 0; });
+  // where the map starts (x, z) and how many pixels a metre: the plan's own, or every area fitted into the canvas
+  function mapFit(c) {
+    if (PLAN.map) return PLAN.map;
+    var x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; A.forEach(function (a) { x0 = Math.min(x0, a.x0); x1 = Math.max(x1, a.x1); z0 = Math.min(z0, a.z0); z1 = Math.max(z1, a.z1); });
+    var s = Math.min(c.width / (x1 - x0 + 2), c.height / (z1 - z0 + 2));
+    return { x: (x0 + x1) / 2 - c.width / s / 2, z: (z0 + z1) / 2 - c.height / s / 2, s: s };
+  }
+  document.addEventListener('backroom:lang', function () { world.refreshSigns(openView()); hudStatic(); titleText(); renderJournal(); introLine(); slotLabels(); widgetHtml = null; if (ov[ov.length - 1] === 'stories') renderStories(); hudT = 0; });
 
   /* ---------- the frame ---------- */
-  var last = performance.now(), frameN = 0, slowT = 0, avgMs = 16, magT = 0;
+  var last = performance.now(), frameN = 0, slowT = 0, avgMs = 16, magT = 0, PULLS = WR.CHUTES.filter(function (ch) { return ch.kind === 'chute'; });
   var autoDrive = false;
   function update(dt) {
     if (autoDrive) { p.yaw += dt * 0.9; keys.add('KeyW'); mouseUse = true; }
     movePlayer(dt); useTools(dt);
-    if (state.rewards.magnet) { magT += dt; var n = WR.CHUTES.length, ch = WR.CHUTES[frameN % n]; if (Math.abs(ch.x - p.x) < 30 && Math.abs(ch.z - p.z) < 30) leaves.pull(ch.x, ch.z, 2.6, 5, dt * n); }
+    if (state.rewards.magnet && PULLS.length) { magT += dt; var n = PULLS.length, ch = PULLS[frameN % n]; if (Math.abs(ch.x - p.x) < 30 && Math.abs(ch.z - p.z) < 30) leaves.pull(ch.x, ch.z, 2.6, 5, dt * n); }
+    if (PLAN.tick) PLAN.tick(dt, ctx);
+    holdPrompt(dt);
     leaves.step(dt, bagPos); fx.step(dt); updateFinder(dt); hud(dt);
     world.gates.forEach(function (G) { if (G.open !== G.target) { G.open += Math.sign(G.target - G.open) * dt * 0.9; if (Math.abs(G.open - G.target) < 0.02) G.open = G.target; world.sun.shadow.needsUpdate = true; } G.leaves.forEach(function (lf) { lf.piv.rotation.y = lf.side * G.open * 1.75; }); });
     Au.frame(dt, leaves.moved, scraping, blowing, state.up.power);
     state.secs += dt; saveT += dt; if (dirty && saveT > 8) save();
     // a few leaves drifting off the trees, only for show
-    if (frameN % 50 === 0 && state.set.q !== 'low') { var t = WR.TREES[(Math.random() * WR.TREES.length) | 0]; if (Math.abs(t[0] - p.x) < 20 && Math.abs(t[1] - p.z) < 25) fx.spawn(t[0] + (Math.random() - .5) * 3, 3.5 + Math.random() * 1.5, t[1] + (Math.random() - .5) * 3, (Math.random() - .5) * .6, 0, (Math.random() - .5) * .6, 3.2, '#d98a2b', .22, 0.03); }
+    if (frameN % 50 === 0 && state.set.q !== 'low' && WR.TREES.length) { var t = WR.TREES[(Math.random() * WR.TREES.length) | 0]; if (Math.abs(t[0] - p.x) < 20 && Math.abs(t[1] - p.z) < 25) fx.spawn(t[0] + (Math.random() - .5) * 3, 3.5 + Math.random() * 1.5, t[1] + (Math.random() - .5) * 3, (Math.random() - .5) * .6, 0, (Math.random() - .5) * .6, 3.2, '#d98a2b', .22, 0.03); }
   }
   function draw() {
     renderer.clear(); renderer.render(scene, camera);
-    if (playing() && tool !== 1) { renderer.clearDepth(); renderer.render(vm.scene, vm.cam); }
+    if (playing() && tool !== 1 && !(tool >= 3 && XT[tool - 3].overlay === false)) { renderer.clearDepth(); renderer.render(vm.scene, vm.cam); }
   }
   function frame(now) {
     requestAnimationFrame(frame);
     var ms = now - last, dt = Math.min(0.05, ms / 1000); last = now; frameN++;
     if (document.hidden || dt <= 0) return;
     if (playing()) {
-      update(dt); draw();
+      update(dt); if (PLAN.animate) PLAN.animate(dt, ctx); draw();
       avgMs += (ms - avgMs) * 0.03;
       // still slow after the resolution has already dropped, and the player never chose: use fewer leaves
       if (avgMs > 36 && (!window.AutoRes || AutoRes.scale <= 0.5) && !state.set.picked && state.set.q !== 'low') { slowT += dt; if (slowT > 8) { slowT = 0; avgMs = 16; state.set.q = state.set.q === 'high' ? 'medium' : 'low'; applyQuality(); toast(T('Fewer leaves drawn to keep things smooth. You can change this in Settings')); save(); } } else slowT = 0;
     } else if (!inGame) {
-      if (frameN % 2 === 0) { var a = now * 0.00004; camera.position.set(Math.sin(a) * 2.6, 4.6, 13.4 + Math.cos(a) * 1.2); camera.lookAt(0, 1.1, 21); vm.ring.visible = vm.air.visible = vm.marker.visible = false; vm.poseRake(tmp, tmp2, camera.position, 1, 0, false); draw(); }
+      if (frameN % 2 === 0) { var tc = PLAN.titleCam;
+        if (typeof tc === 'function') tc(now, camera); else { var a = now * tc.speed; camera.position.set(tc.x + Math.sin(a) * tc.sx, tc.y, tc.z + Math.cos(a) * tc.sz); camera.lookAt(tc.at[0], tc.at[1], tc.at[2]); }
+        if (PLAN.animate) PLAN.animate(dt * 2, ctx);
+        vm.ring.visible = vm.air.visible = vm.marker.visible = false; vm.poseRake(tmp, tmp2, camera.position, 1, 0, false); draw(); }
     } else if (needRender) { draw(); }
     needRender = false;
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) { if (dirty || playing()) save(); Au.suspend(true); if (playing()) pause(); } else Au.suspend(false); });
   addEventListener('pagehide', function () { if (inGame) save(); });
   Au.vol = state.set.vol; world.bins.forEach(function (B) { B.heap.scale.y = 0.3 + (state.binFill || 0) * 0.9; });
+  function introLine() { $('introLine').textContent = T(PLAN.intro || 'The old gardens are buried in leaves. Clear every last one.'); }
+  introLine();
   hudStatic(); titleText(); showOv(); world.refreshSigns(openView()); captainCheck();
+  if (PLAN.onLoad) PLAN.onLoad(ctx);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { world.refreshSigns(openView()); });
   requestAnimationFrame(frame);
 
@@ -675,5 +748,6 @@
     step: function (n, dt) { for (var i = 0; i < n; i++) update(dt || 1 / 60); },
     captain: function () { capOpen = false; captainCheck(); return capOpen; }, grab: function () { grabQ = true; }, isOpen: isOpen,
     tool: setTool, give: function (n) { state.acorns += n; acDirty = true; }, buy: buy, unlock: unlock, interact: interact, open: open, close: closeTop, save: save, touch: setTouch,
-    say: say, info: function () { return { hint: $('hint').hidden ? null : $('hint').textContent, awake: leaves.awakeCount(), n: leaves.N, alive: leaves.alive.slice(), acorns: state.acorns, bag: state.bagFill, playing: playing(), prompt: prompt && prompt.text }; } };
+    say: say, story: function () { return STORY; }, ctx: ctx, prompt: function () { return prompt; }, useHold: function (on) { actHeld = !!on; }, alt: function () { altQ = true; },
+    stories: function () { return storiesOpen(); }, pickStory: pickStory, emptyNet: emptyNet, info: function () { return { hint: $('hint').hidden ? null : $('hint').textContent, awake: leaves.awakeCount(), n: leaves.N, alive: leaves.alive.slice(), acorns: state.acorns, bag: state.bagFill, playing: playing(), prompt: prompt && prompt.text }; } };
 })();

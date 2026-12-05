@@ -103,12 +103,18 @@
   // what a plan's walls(W) and solids(G) are given
   var W = { x: wallX, z: wallZ, TALL: TALL, LOW: LOW, add: function (x0, x1, z0, z1, h) { WALLS.push([x0, x1, z0, z1, h || TALL]); } };
   var G = { rect: rect, disc: disc, solid: solid, pblock: pblock, gtype: gtype, flow: flow, curX: curX, curZ: curZ, areaOf: areaOf, cellOf: WR.cellOf, CELL: CELL, X0: X0, Z0: Z0, GW: GW, GH: GH,
-    // shorthands: blocks both, blocks only the player (water), blocks only the leaves, opens for the player (a bridge)
+    // shorthands, as a rectangle (x0, x1, z0, z1) or a disc (x, z, r): solid for both; for the player only (water the
+    // leaves float on); for the leaves only (a low net, a grating); open for the player again (a bridge over water)
     both: function (x0, x1, z0, z1) { rect(solid, x0, x1, z0, z1, 1); rect(pblock, x0, x1, z0, z1, 1); },
+    bothDisc: function (x, z, r) { disc(solid, x, z, r, 1); disc(pblock, x, z, r, 1); },
     player: function (x0, x1, z0, z1) { rect(pblock, x0, x1, z0, z1, 1); },
+    playerDisc: function (x, z, r) { disc(pblock, x, z, r, 1); },
     leaf: function (x0, x1, z0, z1) { rect(solid, x0, x1, z0, z1, 1); },
+    leafDisc: function (x, z, r) { disc(solid, x, z, r, 1); },
     walk: function (x0, x1, z0, z1) { rect(pblock, x0, x1, z0, z1, 0); },
-    current: function (x0, x1, z0, z1, vx, vz) { rect(flow, x0, x1, z0, z1, 1); rect(curX, x0, x1, z0, z1, vx); rect(curZ, x0, x1, z0, z1, vz); } };
+    // moving water: leaves on these cells drift at (vx, vz) metres a second
+    current: function (x0, x1, z0, z1, vx, vz) { rect(flow, x0, x1, z0, z1, 1); rect(curX, x0, x1, z0, z1, vx); rect(curZ, x0, x1, z0, z1, vz); },
+    ground: function (x0, x1, z0, z1, g) { rect(gtype, x0, x1, z0, z1, g); } };
 
   WR.buildGrid = function (unlocked) {
     solid.fill(1); inlet.fill(-1); areaOf.fill(-1); flow.fill(0); curX.fill(0); curZ.fill(0); gateCell.fill(0); rcL.fill(0); rcP.fill(0); rset.fill(0);

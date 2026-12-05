@@ -103,5 +103,13 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Left thumb walks, drag anywhere else to look. Tap Grab once for each handful; hold Rake or Blow to work them. Tap a tool at the bottom to switch.': 'El pulgar izquierdo camina, arrastra en cualquier otro lado para mirar. Toca Agarrar una vez por cada puñado; mantén Rastrillo o Soplar para usarlos. Toca una herramienta abajo para cambiar.',
   '{m} to walk, mouse to look, click once for each handful, hold the left button to rake or blow, {j} to jump. {a} to switch tools, {e} at a bin or gate, {t} for the shed and map, {f} for the leaf finder.': '{m} para caminar, mouse para mirar, un clic por cada puñado, mantén el botón izquierdo para rastrillar o soplar y {j} para saltar. {a} para cambiar de herramienta, {e} en una compostera o un portón, {t} para el cobertizo y el mapa y {f} para el buscador de hojas.',
   'Steady hands is gone: every handful is one click or tap now.': 'Ya no hay manos firmes: cada puñado es un clic o un toque.',
-  'You get its {n} acorns back.': 'Te devolvemos sus {n} bellotas.'
+  'You get its {n} acorns back.': 'Te devolvemos sus {n} bellotas.',
+  // stories (each story's own words are in its js/story-<id>.js, added with BackRoomLang.add there)
+  'Stories': 'Historias', 'Each story is its own place with its own save. Your settings come with you.': 'Cada historia es un lugar propio con su propia partida guardada. Tus ajustes van contigo.',
+  'New': 'Nueva', 'All clear': 'Todo limpio', '{n}% cleared': '{n} % limpio', 'Playing now': 'Jugando ahora',
+  'The Walled Gardens': 'Los jardines amurallados', 'Five old walled gardens behind a garden house, buried in autumn.': 'Cinco viejos jardines amurallados detrás de una casa de jardín, enterrados bajo el otoño.',
+  'Clear every leaf in {a} and this gate opens': 'Limpia todas las hojas de {a} y este portón se abre',
+  'Empty the net': 'Vaciar la red', 'The net is full: empty it': 'La red está llena: vacíala', 'You do not have that yet': 'Todavía no lo tienes',
+  'Start here: hold {v} to work the leaves at your feet.': 'Empieza aquí: mantén {v} para mover las hojas a tus pies.',
+  'Start here: hold the left mouse button to work the leaves at your feet.': 'Empieza aquí: mantén el botón izquierdo del mouse para mover las hojas a tus pies.'
 });

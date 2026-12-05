@@ -66,7 +66,9 @@
     var self = this, A = WR.AREAS, solid = WR.solid, gtype = WR.gtype, inlet = WR.inlet, FR = WR.GROUND_FRICTION, c0;
     var flow = WR.flow, curX = WR.curX, curZ = WR.curZ, CH = WR.CHUTES;
     // open ground of each area in square metres, and so how many leaves it gets at this quality (`mul` a square metre).
-    // Blocks placed during play do not change it (so saved leaves still fit), nor do gate gaps unless the plan says so.
+    // Blocks placed during play do not change it (so saved leaves still fit), nor do gate gaps unless the plan says so
+    // (the Walled Gardens does, as it always has; elsewhere no leaf is ever scattered in a gateway, so an area lies the
+    // same whether its gates are open or shut).
     var open = A.map(function () { return 0; }), gateCell = WR.gateCell, gates = !!PLAN.countGateCells, rs = WR.runtimeSolid, sOk = PLAN.scatterOk;
     for (c0 = 0; c0 < GW * GH; c0++) if ((!solid[c0] || rs(c0)) && WR.areaOf[c0] >= 0 && inlet[c0] < 0 && (gates || !gateCell[c0]) && (!sOk || sOk(c0))) open[WR.areaOf[c0]] += CELL * CELL;
     var counts = open.map(function (m2, i) { return Math.max(40, Math.round(m2 * mul * (A[i].dense || 1))); }), N = counts.reduce(function (s, v) { return s + v; }, 0);
@@ -110,7 +112,7 @@
         do {
           if (tries < 40 && q() < .5) { var sp = spots[(q() * spots.length) | 0], g = Math.sqrt(-2 * Math.log(1 - q() * .999)) * sp[2] * .6, th = q() * 6.283; x = sp[0] + Math.cos(th) * g; z = sp[1] + Math.sin(th) * g; }
           else { x = a.x0 + .3 + q() * (a.x1 - a.x0 - .6); z = a.z0 + .3 + q() * (a.z1 - a.z0 - .6); }
-          c = cellOf(x, z); tries++; ok = c >= 0 && !solid[c] && inlet[c] < 0 && WR.areaOf[c] === ai && (tmpCnt[c] < lim || tries > 40) && (!sOk || sOk(c));
+          c = cellOf(x, z); tries++; ok = c >= 0 && !solid[c] && inlet[c] < 0 && WR.areaOf[c] === ai && (gates || !gateCell[c]) && (tmpCnt[c] < lim || tries > 40) && (!sOk || sOk(c));
         } while (!ok && tries < 400);
         yaw[id] = q() * 6.283; px[id] = x; pz[id] = z;
         if (keep && ok) { want[id] = 1; tmpCnt[c]++; }
@@ -282,12 +284,12 @@
           if (c2 !== c) {
             var full = cnt[c2] >= HARD || ((ground || py[i] < BASE + cnt[c2] * LH) && cnt[c2] >= CAP && cnt[c2] >= cnt[c]);
             if (full) { var t = vx[i]; vx[i] = vz[i] * (i & 1 ? .5 : -.5); vz[i] = t * (i & 1 ? -.5 : .5); nx = px[i]; nz = pz[i]; }
-            else { unlink(i); link(i, c2); c = c2; }
+            else { unlink(i); link(i, c2); if (fl && ((c2 % GW) - (c % GW)) * curX[c] + (((c2 / GW) | 0) - ((c / GW) | 0)) * curZ[c] > 0) wakeWater(c); c = c2; }
           }
           if (fl) { var ddx = nx - px[i], ddz = nz - pz[i]; stuck = ddx * ddx + ddz * ddz < 4e-8; }   // held against a bank by the current
           px[i] = nx; pz[i] = nz; ry = rest(i); if (py[i] < ry) py[i] = ry;
           moved += Math.sqrt(sp2);
-          if (inlet[c] >= 0 && py[i] < 0.22 && catches(inlet[c])) { st[i] = SINK; tmr[i] = 0; aux[i] = inlet[c]; unlink(i); self.touched[area[i]] = true; continue; }
+          if (inlet[c] >= 0 && py[i] < 0.22 && catches(inlet[c])) { st[i] = SINK; tmr[i] = 0; aux[i] = inlet[c]; unlink(i); if (flowOn && flow[c] === 1) wakeWater(c); self.touched[area[i]] = true; continue; }
         }
         if (ground && (sp2 < 0.004 || stuck)) {
           idle[i] += dt;
@@ -313,6 +315,15 @@
         at.needsUpdate = true;
       }
     };
+
+    // a leaf has just moved on downstream out of cell c: the ones queued behind it (upstream, asleep because they were
+    // held up) wake and move up. Only moves with the current do this, so a pile jostling sideways still settles.
+    function wakeWater(c) {
+      var i0 = c % GW, j0 = (c / GW) | 0, ux = curX[c], uz = curZ[c], i2, j2, ni, nj, d, l;
+      for (j2 = -1; j2 <= 1; j2++) for (i2 = -1; i2 <= 1; i2++) {
+        if (i2 * ux + j2 * uz >= 0) continue; ni = i0 + i2; nj = j0 + j2; if (ni < 0 || nj < 0 || ni >= GW || nj >= GH) continue;
+        d = ni + nj * GW; if (flow[d] !== 1) continue; for (l = head[d]; l >= 0; l = next[l]) wake(l); }
+    }
 
     /* Nets: a collector of kind 'net' takes leaves until it holds `cap` of them (state.nets[k].n, kept by game.js), then
        its cells turn solid for the leaves, which pile up against it, until it is emptied (emptyNet). Chutes take all. */
