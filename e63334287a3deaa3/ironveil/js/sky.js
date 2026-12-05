@@ -60,6 +60,10 @@
     S.environment = K.env; S.environmentIntensity = Q.env;
     mat.uniforms.uEnv.value = 0;
     K.dome = new THREE.Mesh(geo, mat); K.dome.renderOrder = -10; K.dome.frustumCulled = false; S.add(K.dome);
+    // the puddles' reflection camera (ground.js) sees no farther than 260 m and the dome is 400 m out, so until December 2026
+    // puddles and the river reflected black where the sky should be (pitch-black holes at dawn). For that pass the dome is
+    // half the size and centred on the reflection camera; its colour depends only on direction, so the sky looks the same.
+    MO.on('reflect', (on) => { const v = MO.ground.vcam; K.dome.scale.setScalar(on ? 0.5 : 1); K.dome.position.copy(on && v ? v.position : MO.R.camera.position); });
     S.fog = new THREE.FogExp2(K.fogColor, Q.fogD);
     const L = K.light = new THREE.DirectionalLight(new THREE.Color().fromArray(Q.light), Q.lightI);
     L.castShadow = true; L.shadow.mapSize.set(MO.R.Q.shadow, MO.R.Q.shadow); L.shadow.bias = -0.0006; L.shadow.normalBias = 0.05;
