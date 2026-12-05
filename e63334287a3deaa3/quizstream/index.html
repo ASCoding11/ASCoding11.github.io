@@ -47,6 +47,7 @@ button.cta:hover{filter:brightness(1.1)}
 button.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line)}
 button.ghost:hover{background:rgba(255,255,255,.14)}
 button.small{padding:6px 10px;font-size:13px}
+button.cta:active:not(:disabled),button.ghost:active:not(:disabled){transform:translateY(1px);filter:brightness(.92)}
 button:disabled{opacity:.5;cursor:default}
 .msg{margin:10px 0 0;color:var(--ink-2);font-size:14px;min-height:18px}
 .msg.err{color:#ffb3b8}
@@ -90,7 +91,8 @@ table.board td.ok{color:#8df0b4;font-weight:900}
 #play{position:fixed;inset:0;z-index:50;background:#05070b}
 #play[hidden]{display:none}
 #play iframe{display:block;width:100%;height:100%;border:0}
-@media (max-width:560px){.split,.q .ans{grid-template-columns:1fr}.codebox .code{font-size:32px}}
+#code::placeholder{text-transform:none;letter-spacing:normal;font-weight:400}
+@media (max-width:560px){.split,.q .ans{grid-template-columns:1fr}.codebox .code{font-size:32px}table.board{font-size:14px}table.board th,table.board td{padding:6px 5px}}
 </style>
 </head>
 <body>
@@ -341,24 +343,31 @@ function openEditor(s){
   say('editMsg','');view('vEdit');
 }
 // what is on screen, as a set; half-filled questions are outlined and reported
-function readEditor(){
+function readEditor(quiet){
   const q=[];let bad=0;
   for(const d of $('qs').children){
     const text=tidy(d.querySelector('textarea').value,Q_LEN),a=[...d.querySelectorAll('input')].map(el=>tidy(el.value,A_LEN));
-    const right=a[0],wrong=a.slice(1).filter(Boolean),blank=!text&&!right&&!wrong.length;
-    const ok=text&&right&&wrong.length>=1&&!wrong.includes(right);
-    d.classList.toggle('bad',!blank&&!ok);
+    const right=a[0],blank=!text&&!right&&!a.slice(1).some(Boolean),low=x=>x.toLowerCase();
+    // repeated wrong answers are kept once, so the race never shows the same button twice
+    const wrong=a.slice(1).filter((x,i,l)=>x&&l.findIndex(y=>low(y)===low(x))===i);
+    const ok=text&&right&&wrong.length>=1&&!wrong.some(x=>low(x)===low(right));
+    if(!quiet)d.classList.toggle('bad',!blank&&!ok);
     if(blank)continue;
     if(ok)q.push({q:text,a:[right].concat(wrong)});else bad++;
   }
   return {title:tidy($('setTitle').value,60),secs:+$('setSecs').value||20,q,bad};
 }
-function keepDraft(){
-  const r=readEditor();editing.title=r.title;editing.secs=r.secs;editing.q=r.q;
+function keepDraft(quiet){
+  const r=readEditor(quiet);editing.title=r.title;editing.secs=r.secs;editing.q=r.q;
   if(r.q.length||r.title){if(!mine.includes(editing))mine.unshift(editing);saveMine()}
   return r;
 }
-$('qs').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){b.closest('.q').remove();renumber()}});
+$('qs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  const d=b.closest('.q'),filled=[d.querySelector('textarea'),...d.querySelectorAll('input')].some(el=>el.value.trim());
+  if(filled&&!confirm('Remove this question?'))return;
+  d.remove();renumber();
+});
 $('addQ').onclick=()=>{const d=addRow(null);if(d)d.querySelector('textarea').focus()};
 $('pasteAdd').onclick=()=>{
   const blocks=$('pasteBox').value.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.split('\n').map(l=>tidy(l,Q_LEN)).filter(Boolean)).filter(b=>b.length);
@@ -376,6 +385,10 @@ $('delSet').onclick=()=>{
   mine=mine.filter(s=>s!==editing);saveMine();drawSets();view('vHome');
 };
 $('newSet').onclick=()=>openEditor(null);
+// closing or leaving the tab while writing keeps the draft in this browser, as pressing Back does
+function saveIfEditing(){if(editing&&!$('vEdit').hidden)keepDraft(true)}
+addEventListener('pagehide',saveIfEditing);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveIfEditing()});
 $('share').onclick=async()=>{
   const r=keepDraft();
   if(r.bad)return say('editMsg','The outlined questions need a question, a right answer and at least one different wrong answer.',true);
@@ -466,6 +479,8 @@ async function join(c){
 $('join').onclick=()=>{readName($('name'));join($('code').value)};
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter')$('join').click()});
 $('name').addEventListener('change',()=>readName($('name')));
+$('name').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(cleanCode($('code').value).length===6)$('join').click();else $('code').focus()});
+$('name2').addEventListener('keydown',e=>{if(e.key==='Enter')$('together').click()});
 $('name2').addEventListener('change',()=>readName($('name2')));
 
 // ---------- the class board ----------
@@ -528,6 +543,7 @@ function endRace(){
   $('play').hidden=true;document.documentElement.style.overflow='';
   $('game').src='about:blank';
   drawBoard();
+  try{$('together').focus({preventScroll:true})}catch(e){}
 }
 $('together').onclick=()=>startRace(true);
 
