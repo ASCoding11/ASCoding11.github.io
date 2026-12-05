@@ -1,0 +1,88 @@
+/*
+ * Hemlock: geometry helpers. Everything in the game is modelled in code from simple shapes, coloured per corner
+ * (no texture files), then merged so each kind of thing is one draw call.
+ */
+(function () {
+  'use strict';
+  const HK = window.HK;
+  const G = HK.Geo = {};
+  const _c = new THREE.Color(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
+
+  // Give a geometry a colour per corner. c is a linear THREE.Color, or a function (x, y, z, nx, ny, nz, out) that fills out.
+  G.paint = function (g, c) {
+    if (g.index) g = g.toNonIndexed();
+    const pos = g.attributes.position, nor = g.attributes.normal, n = pos.count, arr = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      if (typeof c === 'function') c(pos.getX(i), pos.getY(i), pos.getZ(i), nor ? nor.getX(i) : 0, nor ? nor.getY(i) : 1, nor ? nor.getZ(i) : 0, _c);
+      else _c.copy(c);
+      arr[i * 3] = _c.r; arr[i * 3 + 1] = _c.g; arr[i * 3 + 2] = _c.b;
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
+    if (g.attributes.uv) g.deleteAttribute('uv');
+    return g;
+  };
+
+  // Move, turn and scale a geometry in place (angles in radians).
+  G.place = function (g, x, y, z, rx, ry, rz, sx, sy, sz) {
+    _e.set(rx || 0, ry || 0, rz || 0); _q.setFromEuler(_e);
+    _p.set(x || 0, y || 0, z || 0); _s.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy, sz == null ? (sx == null ? 1 : sx) : sz);
+    _m.compose(_p, _q, _s);
+    g.applyMatrix4(_m);
+    return g;
+  };
+
+  // Join painted geometries (position, normal, colour) into one.
+  G.merge = function (list) {
+    let total = 0;
+    for (const g of list) total += g.attributes.position.count;
+    const pos = new Float32Array(total * 3), nor = new Float32Array(total * 3), col = new Float32Array(total * 3);
+    let o = 0;
+    for (const g of list) {
+      const n = g.attributes.position.count * 3;
+      pos.set(g.attributes.position.array.subarray(0, n), o);
+      nor.set(g.attributes.normal.array.subarray(0, n), o);
+      col.set(g.attributes.color.array.subarray(0, n), o);
+      o += n;
+    }
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    out.computeBoundingSphere();
+    return out;
+  };
+
+  // Push each corner of a round shape in or out by noise, so rocks and leaves are lumpy rather than perfect balls.
+  G.lump = function (g, amount, freq, seed) {
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const k = 1 + amount * (HK.vnoise(x * freq + seed, z * freq - seed + y * freq * 0.7, 91 + (seed | 0)));
+      pos.setXYZ(i, x * k, y * k, z * k);
+    }
+    pos.needsUpdate = true;
+    return g;
+  };
+
+  G.cyl = (rt, rb, h, seg, open) => new THREE.CylinderGeometry(rt, rb, h, seg || 8, 1, !!open);
+  // a ball: shaded smoothly even at the lowest detail (three.js gives detail 0 flat faces, which reads as a gem, not a leaf mass)
+  G.ball = function (r, detail) {
+    const g = new THREE.IcosahedronGeometry(r, detail == null ? 1 : detail), pos = g.attributes.position, nor = g.attributes.normal;
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), l = Math.hypot(x, y, z) || 1; nor.setXYZ(i, x / l, y / l, z / l); }
+    return g;
+  };
+  G.box = (x, y, z) => new THREE.BoxGeometry(x, y, z);
+  G.cone = (r, h, seg) => new THREE.ConeGeometry(r, h, seg || 8, 1, true);
+
+  // An instance matrix for a limb from point a to point b with radius r (the unit limb is a 1 m cylinder along +Y).
+  const _up = new THREE.Vector3(0, 1, 0), _d = new THREE.Vector3(), _mid = new THREE.Vector3();
+  G.limbMatrix = function (a, b, r, out, r2) {
+    _d.subVectors(b, a);
+    const len = _d.length();
+    if (len < 1e-5) _d.set(0, 1, 0); else _d.multiplyScalar(1 / len);
+    _q.setFromUnitVectors(_up, _d);
+    _mid.addVectors(a, b).multiplyScalar(0.5);
+    _s.set(r, Math.max(len, 1e-4), r2 == null ? r : r2);
+    return out.compose(_mid, _q, _s);
+  };
+})();

@@ -278,33 +278,58 @@
       var gOver = W.ground(over.x, over.z, topY + 0.1, 0.1);
       var onTop = p.pos.clone().addScaledVector(n, ob.dist + 0.45);
       if (ob.top <= TU.vaultMax && gOver.y < topY - 0.3 && !W.blocked(over.x, gOver.y, over.z, 0.3, 1.6)) {
-        startTraverse(p, 'vault', n, over, gOver.y, 1.0, topY); return true;
+        startTraverse(p, 'vault', n, over, gOver.y, 1.0, topY, ob.dist); return true;
       }
-      if (!W.blocked(onTop.x, topY, onTop.z, 0.28, 1.6)) { startTraverse(p, ob.top <= TU.vaultMax ? 'climbLow' : 'climb', n, onTop, topY, ob.top <= TU.vaultMax ? 0.6 : 0.95); return true; }
+      if (!W.blocked(onTop.x, topY, onTop.z, 0.28, 1.6)) { startTraverse(p, ob.top <= TU.vaultMax ? 'climbLow' : 'climb', n, onTop, topY, ob.top <= TU.vaultMax ? 0.6 : 0.95, null, ob.dist); return true; }
     }
     return false;
   }
-  function startTraverse(p, kind, n, to, toY, dur, overY) {
+  // kind: 'vault' (over and down the far side), 'climbLow' (a mantle onto a low top), 'climb' (a ledge up to 2.35 m);
+  // face is how far ahead the obstacle's side is, so the hands can grip its top edge (gripLedge)
+  function startTraverse(p, kind, n, to, toY, dur, overY, face) {
     setState(p, kind === 'vault' ? 'vault' : 'climb');
-    // a vault's feet clear the obstacle's top (overY) at the middle of the move
-    p.trav = { kind: kind, from: p.pos.clone(), to: new T.Vector3(to.x, toY, to.z), dur: dur, top: Math.max(p.pos.y, toY, overY == null ? -1e9 : overY - 0.55) };
+    var f = face == null ? 0.5 : face, edgeY = kind === 'vault' ? overY : toY, H = toY - p.pos.y;
+    if (kind === 'climb') dur = M.clamp(0.8 + H * 0.12, 0.9, 1.1);   // a higher ledge takes a little longer to get up
+    // a vault's root peaks just under a metre below the top: the clip tucks the feet up about that far, so they clear it
+    p.trav = { kind: kind, from: p.pos.clone(), to: new T.Vector3(to.x, toY, to.z), dur: dur, top: Math.max(p.pos.y, toY, overY == null ? -1e9 : overY - 0.9),
+      n: new T.Vector3(n.x, 0, n.z).normalize(), face: f, grip: new T.Vector3(p.pos.x + n.x * f, edgeY, p.pos.z + n.z * f) };
     p.yaw = Math.atan2(n.x, n.z);
-    if (kind === 'vault') p.actor.playFull('vault', { fade: 0.08, speed: 1.1 / dur });
-    else p.actor.move(kind === 'climb' ? 'climb' : 'land', { speed: kind === 'climb' ? 1 : 1.6 });
+    if (kind === 'vault') { p.actor.playFull('vault', { fade: 0.08, speed: 1.1 / dur }); p.actor.move('vaultLean', { speed: 1 / dur }); }
+    else p.actor.move(kind === 'climb' ? 'climb' : 'mantle', { speed: (kind === 'climb' ? 0.95 : 0.6) / dur });
     p.reload = null;
     RP.Audio.step('stone', p.pos, 1.4); RP.Audio.mech('holster', p.pos);
   }
+  function seg(u, a, b) { return M.smooth(M.clamp((u - a) / (b - a), 0, 1)); }
   function stepTraverse(p, dt) {
     var t = p.trav, u = Math.min(1, p.st / t.dur);
-    var hx = M.smooth(M.clamp((u - (t.kind === 'climb' ? 0.45 : 0.1)) / (t.kind === 'climb' ? 0.55 : 0.8), 0, 1));
-    var hy = t.kind === 'climb' ? M.smooth(Math.min(1, u / 0.7)) : M.smooth(Math.min(1, u / 0.35));
-    p.pos.x = t.from.x + (t.to.x - t.from.x) * hx; p.pos.z = t.from.z + (t.to.z - t.from.z) * hx;
     if (t.kind === 'vault') {
+      // across: the clip's feet are tucked highest at about 0.42, so the body is just past the near side then
+      // (steady up to there, keeping the run-up's speed, then easing out down the far side)
+      var all2 = Math.hypot(t.to.x - t.from.x, t.to.z - t.from.z), d1 = Math.min(all2 * 0.7, t.face + 0.3), hy = M.smooth(Math.min(1, u / 0.35));
+      var dv = u < 0.42 ? d1 * u / 0.42 : d1 + (all2 - d1) * (1 - Math.pow(1 - Math.min(1, (u - 0.42) / 0.48), 2)), hx = all2 > 1e-3 ? dv / all2 : 1;
+      p.pos.x = t.from.x + (t.to.x - t.from.x) * hx; p.pos.z = t.from.z + (t.to.z - t.from.z) * hx;
       // up and over the top, then down to the far ground
       var arc = Math.sin(Math.min(1, u) * Math.PI) * 0.12;
       var topY = t.top;   // (the vault clip lifts the legs over; the root rides the obstacle's top less the hip clearance)
       p.pos.y = (u < 0.5 ? M.lerp(t.from.y, topY, hy) : M.lerp(topY, t.to.y, M.smooth((u - 0.5) / 0.5))) + arc;
-    } else p.pos.y = M.lerp(t.from.y, t.to.y, hy);
+    } else {
+      // the feet's path (the body is posed on top of it by the climb / mantle move): distance along the move and height
+      var H = t.to.y - t.from.y, f = t.face, all = t.from.distanceTo(_v.set(t.to.x, t.from.y, t.to.z)), d, y;
+      if (t.kind === 'climb') {
+        // spring up to hang from the edge, pull up to the chest, a knee over the edge, stand up onto the top
+        var yA = Math.max(0, H - 2.0), yB = Math.max(yA, H - 1.3), yC = Math.max(yB, H - 0.85);
+        y = yA * seg(u, 0, 0.2) + (yB - yA) * seg(u, 0.2, 0.45) + (yC - yB) * seg(u, 0.45, 0.7) + (H - yC) * seg(u, 0.7, 1);
+        var dA = Math.max(0, f - 0.32), dC = Math.max(dA, f - 0.05);
+        d = dA * seg(u, 0, 0.2) + (dC - dA) * seg(u, 0.45, 0.7) + (all - dC) * seg(u, 0.7, 0.95);
+      } else {
+        // a mantle: hands on the top, a foot up on it, push up and step on
+        y = H * (0.5 * seg(u, 0, 0.3) + 0.5 * seg(u, 0.28, 0.75));
+        var dM = Math.max(0, f - 0.25);
+        d = dM * seg(u, 0, 0.22) + (all - dM) * seg(u, 0.25, 0.85);
+      }
+      var k = all > 1e-3 ? d / all : 1;
+      p.pos.x = t.from.x + (t.to.x - t.from.x) * k; p.pos.z = t.from.z + (t.to.z - t.from.z) * k; p.pos.y = t.from.y + y;
+    }
     p.speed = 0;
     if (u >= 1) {
       p.pos.copy(t.to); setState(p, 'move'); p.speed = t.kind === 'vault' ? 2.5 : 0;
@@ -364,7 +389,7 @@
     // grab a ledge in front while falling or near the top of a jump
     if (I.down('jump') && p.vel.y < 2 && p.st > 0.12) {
       var ob = probeAhead(p, fwdOf(p.yaw), 0.6);
-      if (ob && ob.top > 0.4 && ob.top < 1.9) { var n = new T.Vector3(-ob.nx, 0, -ob.nz), to = p.pos.clone().addScaledVector(n, ob.dist + 0.45); if (!W.blocked(to.x, p.pos.y + ob.top, to.z, 0.28, 1.6)) { p.actor.endMove(/^jump/); startTraverse(p, 'climb', n, to, p.pos.y + ob.top, 0.8); return; } }
+      if (ob && ob.top > 0.4 && ob.top < 1.9) { var n = new T.Vector3(-ob.nx, 0, -ob.nz), to = p.pos.clone().addScaledVector(n, ob.dist + 0.45); if (!W.blocked(to.x, p.pos.y + ob.top, to.z, 0.28, 1.6)) { p.actor.endMove(/^jump/); startTraverse(p, 'climb', n, to, p.pos.y + ob.top, 0.8, null, ob.dist); return; } }
     }
     var g = W.ground(p.pos.x, p.pos.z, p.pos.y + 0.3, 0.3, _g);
     if (g.y < W.water - SWIM_DEPTH && p.pos.y <= W.water - SWIM_Y && p.vel.y <= 0) { RP.FX.splash(p.pos.x, W.water, p.pos.z, 1.5); RP.Audio.impact('water', p.pos, 1.5); startSwim(p); return; }
@@ -402,7 +427,7 @@
     groundSnap(p, dt);
     if (p.state === 'roll') p.yaw = M.approachAngle(p.yaw, Math.atan2(p.rollDir.x, p.rollDir.z), 12, dt);
     p.speed = sp * k * 0.6;
-    if (u >= 1) { setState(p, 'move'); p.speed = p.state === 'roll' ? 1.5 : 0; }
+    if (u >= 1) { var rolled = p.state === 'roll'; setState(p, 'move'); p.speed = rolled ? 1.5 : 0; }
   }
 
   // ---- cover
@@ -893,8 +918,25 @@
     if (aimingPose || fighting) a.setAim(RP.Cam.pitch + (p.recoilP || 0) * 0.5, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -0.9, 0.9) * (aimingPose ? 1 : 0.3));
     else a.setAim(RP.Cam.pitch * 0.35, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1, 1) * 0.35);   // head follows the camera a little
     a.update(dt);
+    if (p.trav && (p.state === 'climb' || p.state === 'vault')) gripLedge(p, a);
     if (RP.Cam.fp && !RP.Cam.scoped && !aimingPose && !fighting && !p.melee && !p.reload) fpArms(p, a);
   };
+  // climbing, mantling and vaulting: the hands grip the obstacle's top edge (arm IK onto two points either side of
+  // the middle of the edge, elbows out and back), taking hold as the body reaches it and letting go as it rises past
+  var _gT = new T.Vector3(), _gP = new T.Vector3();
+  function gripLedge(p, a) {
+    var t = p.trav, b = a.bones; if (!t.grip || !b.hand_l || !RP.Chars.ikPole) return;
+    var u = Math.min(1, p.st / t.dur), w = t.kind === 'climb' ? seg(u, 0.04, 0.2) * (1 - seg(u, 0.74, 0.9))
+      : t.kind === 'climbLow' ? seg(u, 0, 0.16) * (1 - seg(u, 0.5, 0.72)) : seg(u, 0.1, 0.24) * (1 - seg(u, 0.42, 0.56));
+    if (w < 0.01) return;
+    var fx = t.n.x, fz = t.n.z, sp = t.kind === 'vault' ? 0.17 : 0.22, inset = t.kind === 'vault' ? 0.12 : 0.04;
+    for (var i = 0; i < 2; i++) {
+      var sd = i ? 'r' : 'l', s = i ? -1 : 1;   // the character's left is (fz, -fx)
+      _gT.set(t.grip.x + fz * sp * s + fx * inset, t.grip.y + 0.05, t.grip.z - fx * sp * s + fz * inset);
+      b['upperarm_' + sd].getWorldPosition(_gP); _gP.x += fz * s * 0.45 - fx * 0.35; _gP.z += -fx * s * 0.45 - fz * 0.35; _gP.y -= 0.2;
+      RP.Chars.ikPole(b['upperarm_' + sd], b['lowerarm_' + sd], b['hand_' + sd], _gT, _gP, w);
+    }
+  }
   // first person: the run and sprint clips pump the hands up to face height, right in front of the eye; keep them
   // below the chest (arm IK onto the same point, lowered) so the view stays clear. Aiming, fighting and reloads are left alone.
   var _fh = new T.Vector3(), _fc = new T.Vector3(), _fp = new T.Vector3(), _ff = new T.Vector3();
