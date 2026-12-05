@@ -325,30 +325,38 @@
       for (i = 0; i < 5; i++) { var t = i / 5; leaf(x, y + 1.3 + t * hc * 0.78, z, cw * 1.25 * (1 - t * 0.72), hc / 4, cw * 1.25 * (1 - t * 0.72), '#2c4a2a'); }
       B.shade(x, y, z, cw * 0.9);
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + hc, hx: 0.6, hz: 0.6, mat: 'wood', see: true });
-    } else if (kind === 'palm') {   // a ringed trunk swelling at the foot, and two tiers of arching fronds (folded along the midrib)
+    } else if (kind === 'palm') {   // a Canary palm: a trunk of diamond leaf scars swelling at the foot, a crown of arching fronds
       var hp = 6 + r() * 3, pl = (r() - 0.5) * 0.16, pr = (r() - 0.5) * 0.1;
-      B.geo('bark', B.geos.cyl8, x, y - 0.2, z, 0, 0.42, hp, 0.42, C('#8a7a68'), { pitch: pl, roll: pr, cls: 'shell', uvs: 0.5 });
-      B.geo('bark', B.geos.cone, x, y - 0.2, z, 0, 0.78, 2.2, 0.78, C('#7d6e5d'), { pitch: pl, roll: pr, cls: 'shell', uvs: 0.5 });
+      B.geo('palm', B.geos.cyl8, x, y - 0.2, z, 0, 0.42, hp, 0.42, C('#b0a28f'), { pitch: pl, roll: pr, cls: 'shell', uScale: 3, vScale: hp / 0.9, uOff: r() });
+      B.geo('palm', B.geos.cone, x, y - 0.2, z, 0, 0.78, 2.2, 0.78, C('#a69887'), { pitch: pl, roll: pr, cls: 'shell', uScale: 5, vScale: 2.6 });
       var px = x - Math.sin(pr) * hp, pz = z + Math.sin(pl) * hp, py = y - 0.2 + hp * Math.cos(pl) * Math.cos(pr);
-      B.geo('bark', B.geos.blob, px, py - 0.15, pz, 0, 0.8, 0.9, 0.8, C('#6f6a4a'), { cls: 'shell', uvs: 0.5 });   // the crown shaft
-      var fb = B.bucket('fabric', x, z, 'shell'), gA = Cv('#3f6a2c', 0.9), gB = Cv('#5d8a3c', 1.0), gR = Cv('#6f8f45', 1.0), nf = 13;
-      for (i = 0; i < nf; i++) {
-        var upper = i < 7, fa = i / (upper ? 7 : 6) * 6.28 + (upper ? 0 : 0.45) + r() * 0.3, fL = (upper ? 3.3 : 3.7) + r() * 0.8, up0 = upper ? 2.3 + r() * 0.6 : 0.7 + r() * 0.5, dr = upper ? 2.7 : 3.3;
-        var ca = Math.cos(fa), sa = Math.sin(fa), N = 5, prevR = null, prevL = null, prevRt = null;
-        for (var q = 0; q <= N; q++) {
-          var ft = q / N, od = 0.25 + fL * ft, oy = py + 0.1 + up0 * ft - dr * ft * ft;
-          var wv = 0.62 * (ft < 0.3 ? 0.3 + ft / 0.3 * 0.7 : (1 - ft) / 0.7), fold = wv * 0.42;
-          var rib = V3(px + ca * od, oy, pz + sa * od);
+      B.geo('palm', B.geos.blob, px, py - 0.15, pz, r() * 6.28, 0.86, 0.95, 0.86, C('#9c8f6a'), { cls: 'shell', uScale: 4, vScale: 2 });   // the pruned leaf bases
+      // Each frond is a midrib curve with leaflets either side (the 'frond' cut-out texture, v along the rib in 0.8 m
+      // tiles), the two halves folded down from the rib, more so toward the tip, and a little sideways curl. Lower
+      // fronds are older: longer, more drooping and more olive. A few young fronds stand up out of the centre.
+      var fb = B.bucket('frond', x, z, 'shell');
+      var frond = function (fa, fL, up0, dr, W0, cE, cR, curl, NS) {
+        var ca = Math.cos(fa), sa = Math.sin(fa), prevR = null, prevL = null, prevRt = null, v0 = 0, v = 0;
+        for (var q = 0; q <= NS; q++) {
+          var ft = q / NS, od = 0.25 + fL * ft, oy = py + 0.1 + up0 * ft - dr * ft * ft, side = curl * ft * ft;
+          var wv = Math.max(0.02, W0 * Math.pow(Math.sin(Math.PI * (0.07 + 0.93 * ft)), 0.7)), fold = wv * (0.3 + 0.4 * ft);
+          var rib = V3(px + ca * od - sa * side, oy, pz + sa * od + ca * side);
+          if (prevR) v += prevR.distanceTo(rib) / 0.8;
           var eL = V3(rib.x - sa * wv, oy - fold, rib.z + ca * wv), eR = V3(rib.x + sa * wv, oy - fold, rib.z - ca * wv);
           if (prevR) {
-            var cf = ft < 0.5 ? gA : gB;
-            B.quad(fb, prevL, prevR, rib, eL, [0, 0, 1, 0, 1, 1, 0, 1], cf, gR, gR, cf);
-            B.quad(fb, prevR, prevRt, eR, rib, [0, 0, 1, 0, 1, 1, 0, 1], gR, cf, cf, gR);
+            B.quad(fb, prevL, prevR, rib, eL, [0, v0, 0.5, v0, 0.5, v, 0, v], cE, cR, cR, cE);
+            B.quad(fb, prevR, prevRt, eR, rib, [0.5, v0, 1, v0, 1, v, 0.5, v], cR, cE, cE, cR);
           }
-          prevR = rib; prevL = eL; prevRt = eR;
+          prevR = rib; prevL = eL; prevRt = eR; v0 = v;
         }
+      };
+      var nf = 16;
+      for (i = 0; i < nf; i++) {
+        var upper = i < 8, fa = (i % 8) / 8 * 6.28 + (upper ? 0 : 0.39) + (r() - 0.5) * 0.3, tn = 0.9 + r() * 0.2;
+        frond(fa, (upper ? 3.3 : 3.9) + r() * 0.8, upper ? 2.2 + r() * 0.7 : 0.6 + r() * 0.5, upper ? 2.7 : 3.5, 0.62 + r() * 0.1,
+          Cv(upper ? '#44662b' : '#54652e', tn), Cv(upper ? '#5c7634' : '#6a7136', tn), (r() - 0.5) * 0.9, 7);
       }
-      leaf(px, py + 0.5, pz, 2.2, 1.4, 2.2, '#4d7a35');
+      for (i = 0; i < 3; i++) frond(i * 2.09 + r(), 1.5 + r() * 0.5, 2.0 + r() * 0.4, 0.9, 0.3, Cv('#527636', 1), Cv('#6a8040', 1), 0, 4);
       B.shade(px, y, pz, 2.4);
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + hp, hx: 0.25, hz: 0.25, mat: 'wood', see: true });
     } else if (kind === 'lemon') {

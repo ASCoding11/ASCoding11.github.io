@@ -20,7 +20,7 @@
   var X = RP.MapTex = {};
   X.glowU = { value: 1 };   // how brightly lamps glow: set from the time of day (RP.Sea.atmos)
   var LAYERS = ['white', 'stucco', 'aged', 'facade', 'ashlar', 'rubble', 'basalt', 'slabs', 'asphalt', 'coppi', 'majolica', 'wood',
-    'door', 'window', 'louvre', 'rail', 'signs', 'awning', 'rock', 'concrete', 'duomo', 'tiles', 'shop', 'facade2'];
+    'door', 'window', 'louvre', 'rail', 'signs', 'awning', 'rock', 'concrete', 'duomo', 'tiles', 'shop', 'facade2', 'frond', 'palm'];
   X.LAYERS = LAYERS;
   // invented shop names for the sign layer (2 columns x 8 rows); RP.MapTex.SIGNS[i] -> uv rectangle via X.signUV(i)
   X.SIGNS = ['CAFFÈ CAMPANILE', 'PASTICCERIA TRE LIMONI', 'TRATTORIA SCOGLIO ROSSO', 'CERAMICHE ONDA BLU', 'GELATERIA NUVOLA', 'ALIMENTARI DONNA ILDE',
@@ -30,7 +30,9 @@
 
   // ------------------------------------------------------------------ material table
   var MT = RP.MT = {}, DEF = RP.MTDEF = {}, nId = 0;
-  // flags: 1 cut-out (alpha test), 2 gloss from alpha (glass in window textures), +4 macro colour variation
+  // flags: 1 cut-out (alpha test), 2 gloss from alpha (glass in window textures), 3 cut-out that keeps its coverage
+  // in the distance (palm leaflets: the further away, the more of each texel counts as leaf, so a frond thins into its
+  // own shape instead of dissolving)
   function def(name, layer, rough, metal, o) {
     o = o || {};
     DEF[name] = { id: nId, layer: LAYERS.indexOf(layer), rough: rough, metal: metal || 0, emis: o.emis || 0, flags: o.flags || 0, ns: o.ns == null ? 1 : o.ns,
@@ -71,6 +73,8 @@
   def('water', 'white', 0.04, 0.6, { ns: 0, tint: '#2f8f96', cls: 'flat' });
   def('bark', 'stucco', 0.95, 0, { ns: 1.5 });
   def('foliage', 'white', 1, 0, { ns: 0 });
+  def('frond', 'frond', 0.72, 0, { flags: 3, ns: 0, dbl: true });
+  def('palm', 'palm', 0.95, 0, { ns: 1.4 });
 
   // ------------------------------------------------------------------ painting helpers
   function canvas(n) { var c = document.createElement('canvas'); c.width = c.height = n; return c; }
@@ -328,6 +332,62 @@
       if (i % 2 === 0) { m.lineWidth = n * 0.016; m.beginPath(); m.ellipse(bx, n * 0.47, n * 0.045, n * 0.12, 0, 0, 6.283); m.stroke(); }
     }
   };
+  // a palm frond, cut out: u runs across it (0 and 1 the leaflet tips, 0.5 the midrib), v along it toward the tip
+  // (1 tile = 0.8 m). Leaflets leave the midrib alternately from each side and sweep toward the tip, darker where they
+  // join it, each with a paler vein; now and then one is broken short, so the edge is ragged. They cross the top and
+  // bottom of the canvas, so each is drawn three times a canvas apart (the tile wraps along v, not across)
+  PAINT.frond = function (c, mask) {
+    var n = c.width, x = c.getContext('2d'), m = mask.getContext('2d'), rnd = M.rng(41), per = 19;
+    x.fillStyle = '#b9c4a4'; x.fillRect(0, 0, n, n);
+    m.fillStyle = '#000'; m.fillRect(0, 0, n, n);
+    for (var side = -1; side <= 1; side += 2) for (var k = 0; k < per; k++) {
+      var y0 = (k + (side > 0 ? 0.5 : 0) + (rnd() - 0.5) * 0.3) / per * n, reach = n * (0.455 + rnd() * 0.035) * (rnd() < 0.12 ? 0.6 + rnd() * 0.25 : 1);
+      var rise = n * (0.66 + rnd() * 0.14), w = n * (0.026 + rnd() * 0.008), bend = n * (0.03 + rnd() * 0.03), tone = 0.86 + rnd() * 0.14;
+      for (var dy = -n; dy <= n; dy += n) {
+        var bx = n / 2 + side * n * 0.012, by = y0 + dy, tx = n / 2 + side * reach, ty = by - rise;
+        // the blade: widest a fifth of the way out, curving a little back toward the base as it droops
+        var mx = bx + (tx - bx) * 0.22, my = by + (ty - by) * 0.22, cx = bx + (tx - bx) * 0.6, cy = by + (ty - by) * 0.6 + bend;
+        var ux = -(ty - by), uy = tx - bx, ul = Math.hypot(ux, uy); ux /= ul; uy /= ul;
+        var blade = function (ctx) {
+          ctx.beginPath(); ctx.moveTo(bx - ux * w * 0.35, by - uy * w * 0.35);
+          ctx.quadraticCurveTo(mx - ux * w * 0.62, my - uy * w * 0.62, cx - ux * w * 0.38, cy - uy * w * 0.38);
+          ctx.quadraticCurveTo(cx + (tx - cx) * 0.5 - ux * w * 0.16, cy + (ty - cy) * 0.5 - uy * w * 0.16, tx, ty);
+          ctx.quadraticCurveTo(cx + (tx - cx) * 0.5 + ux * w * 0.16, cy + (ty - cy) * 0.5 + uy * w * 0.16, cx + ux * w * 0.38, cy + uy * w * 0.38);
+          ctx.quadraticCurveTo(mx + ux * w * 0.62, my + uy * w * 0.62, bx + ux * w * 0.35, by + uy * w * 0.35);
+          ctx.closePath(); ctx.fill();
+        };
+        m.fillStyle = '#fff'; blade(m);
+        var g = x.createLinearGradient(bx, by, tx, ty);
+        g.addColorStop(0, grey(150 * tone)); g.addColorStop(0.25, grey(212 * tone)); g.addColorStop(1, grey(236 * tone));
+        x.fillStyle = g; blade(x);
+        x.strokeStyle = grey(250 * tone, 0.55); x.lineWidth = Math.max(1, n / 400);
+        x.beginPath(); x.moveTo(bx, by); x.quadraticCurveTo(cx, cy, tx, ty); x.stroke();
+      }
+    }
+    // the midrib, pale and yellowish, a dark line down each side of it
+    x.fillStyle = rgb(240, 232, 196); x.fillRect(n * 0.485, 0, n * 0.03, n);
+    x.fillStyle = 'rgba(70,64,40,0.5)'; x.fillRect(n * 0.482, 0, n * 0.006, n); x.fillRect(n * 0.512, 0, n * 0.006, n);
+    m.fillStyle = '#fff'; m.fillRect(n * 0.48, 0, n * 0.04, n);
+  };
+  // a Canary palm's trunk: interlocking rows of diamond leaf scars (each a raised pad with a ledge across its upper
+  // half) in dark fibre; 1 tile = 4 diamonds around and 5 rows up
+  PAINT.palm = function (c) {
+    var n = c.width, x = c.getContext('2d'), rnd = M.rng(53), cols = 4, rows = 5, dw = n / cols, dh = n / rows;
+    var h = fbm(n, 61, [4, 11, 29], [0.5, 0.3, 0.2]);
+    paint(c, function (i, j) { var v = 96 + (h[j * n + i] - 0.5) * 60 + (M.hash2(i * 2.1, j * 0.7) - 0.5) * 26; return [v + 6, v, v - 8]; });
+    for (var r = 0; r < rows; r++) for (var q = 0; q < cols; q++) {
+      var cx = (q + (r % 2) * 0.5) * dw, cy = (r + 0.5) * dh, hw = dw * (0.44 + rnd() * 0.04), hh = dh * (0.6 + rnd() * 0.05), tone = 196 + rnd() * 34;
+      tile(x, n, function () {
+        var g = x.createLinearGradient(cx, cy - hh, cx, cy + hh);
+        g.addColorStop(0, grey(tone * 0.82)); g.addColorStop(0.45, grey(tone)); g.addColorStop(1, grey(tone * 0.7));
+        x.fillStyle = g; x.beginPath(); x.moveTo(cx, cy - hh); x.lineTo(cx + hw, cy); x.lineTo(cx, cy + hh); x.lineTo(cx - hw, cy); x.closePath(); x.fill();
+        x.strokeStyle = grey(60, 0.7); x.lineWidth = n / 160; x.stroke();
+        x.strokeStyle = grey(70, 0.55); x.lineWidth = n / 220;
+        x.beginPath(); x.moveTo(cx - hw * 0.6, cy - hh * 0.15); x.quadraticCurveTo(cx, cy - hh * 0.32, cx + hw * 0.6, cy - hh * 0.15); x.stroke();
+        x.fillStyle = grey(tone * 1.08, 0.5); x.beginPath(); x.ellipse(cx, cy - hh * 0.45, hw * 0.3, hh * 0.12, 0, 0, 6.283); x.fill();
+      });
+    }
+  };
   PAINT.signs = function (c) {
     var n = c.width, x = c.getContext('2d'), cw = n / 2, ch = n / 8;
     var BG = ['#efe6cf', '#23402f', '#6e1f24', '#1f3350', '#d9b45a', '#f3efe6', '#2b2a28', '#8a3b22'], FG = ['#3a2c1c', '#f0e6c8', '#f3e4c0', '#f2ead8', '#3a2412', '#1f3a5c', '#e9c66a', '#f6ead2'];
@@ -446,7 +506,7 @@
       PAINT[name](c, mask);
       if (RP.test) X.canvases[name] = c;
       var px = c.getContext('2d').getImageData(0, 0, N, N).data, usesMask = PAINT[name].length > 1, mk = usesMask ? mask.getContext('2d').getImageData(0, 0, N, N).data : null;
-      var cut = name === 'rail', off = l * N * N * 4;
+      var cut = name === 'rail' || name === 'frond', off = l * N * N * 4;
       for (var j = 0; j < N; j++) {
         var src = (N - 1 - j) * N * 4, dst = off + j * N * 4;   // flip rows: v = 0 is the bottom of the canvas
         for (var i = 0; i < N * 4; i += 4) {
@@ -478,6 +538,9 @@
     for (var q = 0; q < 40; q++) { props.push(new T.Vector4(0, 1, 0, 0)); props2.push(new T.Vector4(0, 0, 0, 0)); }
     for (k in DEF) { d = DEF[k]; props[d.id].set(d.layer, d.rough, d.metal, d.emis); props2[d.id].set(d.flags, d.ns, d.macro, 0); }
 
+    // how much more of a texel counts as leaf for a type-3 cut-out: a quarter more per mip level the texture is being
+    // read at (worked out from how fast the uv changes across the pixel), so a palm frond keeps its body far away
+    var COV = 'float tCov(vec2 uv){ vec2 dx = dFdx(uv) * ' + N.toFixed(1) + ', dy = dFdy(uv) * ' + N.toFixed(1) + '; return max(0.0, 0.5 * log2(max(dot(dx, dx), dot(dy, dy)))) * 0.25; }';
     var town = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     if (tArrN) town.defines = Object.assign({}, town.defines, { TOWN_NORMALS: '' });
     town.onBeforeCompile = function (sh) {
@@ -490,12 +553,15 @@
         'varying vec3 vCol; varying float vMt; varying vec2 vUvm; varying vec3 vWP;',
         'float tHash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }',
         'float tNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(tHash(i), tHash(i+vec2(1.,0.)), f.x), mix(tHash(i+vec2(0.,1.)), tHash(i+vec2(1.,1.)), f.x), f.y); }',
-        'float tRough = 1.0; float tMetal = 0.0; float tEmis = 0.0; vec4 tP = vec4(0.0); vec4 tP2 = vec4(0.0);'
+        'float tRough = 1.0; float tMetal = 0.0; float tEmis = 0.0; vec4 tP = vec4(0.0); vec4 tP2 = vec4(0.0);',
+        COV
       ].join('\n') + '\n' + sh.fragmentShader
         .replace('#include <map_fragment>', [
           'int tMi = int(vMt); tP = uProps[tMi]; tP2 = uProps2[tMi];',
           'vec4 tTx = texture(tArr, vec3(vUvm, tP.x));',
+          'float tCv = tCov(vUvm);',   // (before any discard or branch: derivatives need every pixel of the quad to run them)
           'if (tP2.x == 1.0 && tTx.a < 0.5) discard;',
+          'if (tP2.x == 3.0 && tTx.a * (1.0 + tCv) < 0.5) discard;',
           'float tGl = tP2.x == 2.0 ? 1.0 - tTx.a : 0.0;',
           'tRough = mix(tP.y, 0.06, tGl); tMetal = mix(tP.z, 0.9, tGl); tEmis = tP.w;',
           // macro variation: slow drifts of tone across walls and paving so the tiling never reads
@@ -522,6 +588,22 @@
     };
     town.customProgramCacheKey = function () { return 'town' + (tArrN ? 'N' : ''); };
     RP.mat.town = town;
+    // the town's shadows: a depth material that cuts out what the town shader cuts out (palm leaflets throw lacy
+    // shadows, not solid strips). In the shadow pass the mip level follows the shadow map's texels, so where the map is
+    // too coarse to hold single leaflets the cut-out fills in, rather than flickering
+    var depth = X.depth = new T.MeshDepthMaterial();
+    depth.onBeforeCompile = function (sh) {
+      sh.uniforms.tArr = { value: tArr }; sh.uniforms.uProps = { value: props }; sh.uniforms.uProps2 = { value: props2 };
+      sh.vertexShader = 'attribute vec4 aCol; varying float vMt; varying vec2 vUvm;\n' + sh.vertexShader
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n vMt = aCol.a * 255.0 + 0.5; vUvm = uv;');
+      sh.fragmentShader = 'uniform highp sampler2DArray tArr; uniform vec4 uProps[40]; uniform vec4 uProps2[40]; varying float vMt; varying vec2 vUvm;\n' + COV + '\n' + sh.fragmentShader
+        .replace('#include <alphatest_fragment>', [
+          'int tMi = int(vMt); vec4 tP = uProps[tMi], tP2 = uProps2[tMi]; float tC = tCov(vUvm);',
+          'if (tP2.x == 1.0 || tP2.x == 3.0) { float ta = texture(tArr, vec3(vUvm, tP.x)).a * (tP2.x == 3.0 ? 1.0 + tC : 1.0); if (ta < 0.5) discard; }',
+          '#include <alphatest_fragment>'
+        ].join('\n'));
+    };
+    depth.customProgramCacheKey = function () { return 'townDepth'; };
 
     // ---- the terrain
     var land = new T.MeshStandardMaterial({ roughness: 0.95, map: RP.tex.rock, normalMap: low ? null : RP.tex.rockN }), LOW = !!low;
