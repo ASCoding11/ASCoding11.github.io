@@ -75,6 +75,8 @@
     thunk(d) { tone(d, 'sine', 210, 90, 0.09, 0.8); noise(d, 'bandpass', 1800, 900, 2, 0.05, 0.5); },
     loose(d) { tone(d, 'triangle', 250, 105, 0.16, 0.5); noise(d, 'bandpass', 900, 2600, 1, 0.22, 0.35); },
     draw(d) { tone(d, 'sawtooth', 70, 96, 0.5, 0.08); },
+    // a blade drawn from its scabbard or sheath: a rising scrape and a faint ring
+    unsheathe(d) { noise(d, 'bandpass', 2400, 5600, 1.6, 0.26, 0.2); tone(d, 'triangle', R(3000, 3400), R(2800, 3100), 0.34, 0.045, 0.06); },
     throw(d) { noise(d, 'bandpass', 400, 1500, 1, 0.3, 0.5); },
     eat(d) { for (let i = 0; i < 3; i++) noise(d, 'bandpass', R(900, 1500), R(600, 900), 2, 0.09, 0.4, i * 0.3 + 0.1); },
     cloth(d) { noise(d, 'bandpass', 1200, 700, 0.8, 0.5, 0.2); },
@@ -138,7 +140,7 @@
   };
   const recent = [];
   const RANGE = { howl: 220, bell: 1e9, horn: 1e9, snarl: 40, hit: 40, block: 55, parry: 60, clash: 60, swing: 25, loose: 40, thunk: 35,
-    alarm: 1e9, bellow: 160, trample: 60, thunder: 430, charge: 50, hiss: 55, geyser: 90, fire: 80, caw: 100, flutter: 30, douse: 30, creak: 70, crack: 150, crash: 190, chime: 1e9, thud: 130, pop: 60, rustle: 24, step: 26, splash: 30 };
+    alarm: 1e9, bellow: 160, trample: 60, thunder: 430, charge: 50, hiss: 55, geyser: 90, fire: 80, caw: 100, flutter: 30, douse: 30, creak: 70, crack: 150, crash: 190, chime: 1e9, thud: 130, pop: 60, rustle: 24, step: 26, splash: 30, unsheathe: 24 };
   S.play = function (name, x, y, z, vol) {
     if (!ctx || ctx.state !== 'running' || !SOUNDS[name]) return;
     // out of earshot (a quieter sound carries less far): not played, and not counted below either, so a crowd running

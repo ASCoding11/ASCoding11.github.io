@@ -208,7 +208,7 @@
     c.caps = [[J.head, J.head, 0.125, 'head'], [J.hips, J.neck, 0.175, 'torso'],
       [J.shR, J.elR, 0.055, 'arm'], [J.elR, J.haR, 0.05, 'arm'], [J.shL, J.elL, 0.055, 'arm'], [J.elL, J.haL, 0.05, 'arm'],
       [J.hjR, J.knR, 0.085, 'leg'], [J.knR, J.ftR, 0.07, 'leg'], [J.hjL, J.knL, 0.085, 'leg'], [J.knL, J.ftL, 0.07, 'leg']];
-    c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.swimK = 0; c.climbK = 0; c.climbPh = 0;
+    c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.swimK = 0; c.climbK = 0; c.climbPh = 0;
     c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.drawK = 0; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
     c.kick = V();
     // feet (right, left), and how the body is carrying itself
@@ -372,6 +372,7 @@
       const eh = Rig.eatHand(c);
       if (eh > 0) tL = H.hold; else if ((a.type === 'eat' || a.type === 'use') && !inR) tR = H.hold;
       if (a.type === 'pickup' && !inR) tR = a.t < 0.25 ? H.open : H.hold;
+      if (c.swapT < SWAP * SW_GRAB) tR = H.open;           // reaching for a carried weapon
     }
     const kR = 1 - Math.exp(-(tR === H.relax || tR === H.limp ? 7 : 18) * dt), kL = 1 - Math.exp(-(tL === H.relax || tL === H.limp ? 7 : 18) * dt);
     for (let i = 0; i < 20; i++) { c.handR[i] += (tR[i] - c.handR[i]) * kR; c.handL[i] += (tL[i] - c.handL[i]) * kL; }
@@ -419,6 +420,19 @@
     const wantMir = a.type === 'attack' && CLIPS[a.clip] && CLIPS[a.clip].mir ? 1 : 0;
     if (wantMir !== c.mir) { c.mir = wantMir; mirrorPose(up); if (a.from) mirrorPose(a.from); if (a.to) mirrorPose(a.to); }
     const m = c.mir ? -1 : 1;
+    // ---- a weapon taken from where it was carried (SWAP): spotted by the thing in hand changing to one that was in
+    // the carried set last step ----
+    if (c.item !== c.swapItem) {
+      const bit = GEAR[c.item];
+      c.swapT = bit && (c.swapMask & bit) && c.alive ? 0 : SWAP; c.swapOf = c.item; c.swapItem = c.item;
+    }
+    c.swapMask = Rig.carryMask(c);
+    if (c.swapT < SWAP) {
+      const t0 = c.swapT;
+      c.swapT += dt;
+      if (a.type !== 'idle' || c.mir || c.lieK > 0.2 || c.swimK > 0.2 || c.climbK > 0.2 || c.bowK > 0.05) c.swapT = SWAP;
+      else if (t0 < SW_GRAB * SWAP && c.swapT >= SW_GRAB * SWAP) HK.emit('sfx', GEAR[c.swapOf] & 3 ? 'unsheathe' : 'cloth', J.hips.x, J.hips.y, J.hips.z);
+    }
     // ---- the pose ----
     const clipDriven = Rig.actionPose(c, cls, tmpPose), eh = Rig.eatHand(c), wrap = Rig.wraps(a);
     c.eatLK = damp(c.eatLK || 0, eh > 0 ? 1 : 0, 10, dt); c.eatRK = damp(c.eatRK || 0, eh < 0 ? 1 : 0, 10, dt); c.wrapK = damp(c.wrapK || 0, wrap ? 1 : 0, 10, dt);
@@ -619,6 +633,14 @@
       if (limp > 0) { t2.copy(shP).addScaledVector(crP, ar).addScaledVector(cu, au).addScaledVector(cf, af); hand.lerp(t2, limp); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2); hand.copy(shP).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, 0.12 + 0.1 * Math.cos(c.animT * 4.2)).addScaledVector(cf, 0.12); }
       if (c.climbK > 0.3) hand.copy(J.chest).addScaledVector(cu, 0.36 + 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, 0.14);
+      // taking a weapon from where it was carried (SWAP): to it, along its case, then round to the pose
+      _GF.pR = fr.pR; _GF.pF = fr.pF;
+      const sw = c.swapT < SWAP && gearAt(c, GEAR[c.swapOf], _GF, _go, _gy, _gz) ? c.swapT / SWAP : -1, gb = GEAR[c.swapOf], hold = SW_HOLD[gb] || 0;
+      if (sw >= 0) {
+        t1.copy(_go).addScaledVector(_gy, hold);
+        if (sw < SW_GRAB) hand.lerp(t1, smooth(0, SW_GRAB, sw));
+        else hand.lerp(t1.addScaledVector(_gy, -(SW_PULLD[gb] || 0) * smooth(SW_GRAB, SW_PULL, sw)), 1 - smooth(SW_PULL, 1, sw));
+      }
       ik(shP, hand, D.UA, D.FA, pole, elP, haP);
       // what is in the hand (something being carried stays in the right hand whichever fist is thrown)
       if (m < 0 && cls === 'item') { wp.pos.copy(J.haR); fistHit = true; }
@@ -633,6 +655,18 @@
       if (wp.z.lengthSq() < 1e-4) wp.z.copy(cf);
       wp.z.addScaledVector(wp.dir, -wp.z.dot(wp.dir)).normalize();
       if (cls === 'bow') { wp.z.copy(cf); wp.z.addScaledVector(wp.dir, -wp.z.dot(wp.dir)).normalize(); wp.str.copy(wp.pos).addScaledVector(wp.z, -0.15); }
+      if (sw >= SW_GRAB) {
+        // in hand: still lying along its case until it is drawn clear, then turning to the pose; a spear or a bow taken
+        // by its shaft or limb slides through the hand to its grip
+        const k = smooth(SW_PULL, 1, sw);
+        t1.copy(_gy).lerp(wp.dir, k);
+        if (t1.lengthSq() > 0.04) wp.dir.copy(t1).normalize();
+        t2.copy(_gz).lerp(wp.z, k);
+        t2.addScaledVector(wp.dir, -t2.dot(wp.dir));
+        if (t2.lengthSq() > 0.01) wp.z.copy(t2).normalize(); else wp.z.addScaledVector(wp.dir, -wp.z.dot(wp.dir)).normalize();
+        if (hold) wp.pos.addScaledVector(wp.dir, -hold * (1 - smooth(SW_GRAB, SW_PULL + 0.15, sw)));
+        if (cls === 'bow') wp.str.copy(wp.pos).addScaledVector(wp.z, -0.15);
+      }
     }
     t1.crossVectors(wp.dir, wp.z);
     _m.makeBasis(t1, wp.dir, wp.z);
@@ -777,7 +811,9 @@
       _lo = false;
     }
     // ---- what they are holding
-    if (c.item && c.lieK < 0.9) {
+    // (while the hand is still reaching for it, it is drawn where it was carried instead: see SWAP)
+    const reaching = c.swapT < SWAP * SW_GRAB;
+    if (c.item && c.lieK < 0.9 && !reaching) {
       const wp = c.wp, I = HK.Items, J = c.J, S = c.look ? c.look.hand : 1;
       // across the palm of the hand that holds it, where the fingers close round it (body.js's SEAT)
       const R2 = wp.pos.distanceToSquared(J.haR) < 1e-6, L2 = !R2 && wp.pos.distanceToSquared(J.haL) < 1e-6;
@@ -813,66 +849,84 @@
       HK.Items.drawAt(a.what, _mm);
     }
     // ---- the weapons they carry besides (Rig.carryMask), close enough to make out
-    const cm = c.alive && c.lieK < 0.3 && _d2 < 60 * 60 ? Rig.carryMask(c) : 0;
-    if (cm) carried(c, cm);
+    // (and a sword's or knife's empty scabbard or sheath stays on the belt while it is in hand)
+    const gearOK = c.alive && c.lieK < 0.3 && _d2 < 60 * 60;
+    const cm = gearOK ? Rig.carryMask(c) | (reaching ? GEAR[c.swapOf] || 0 : 0) : 0, hb = gearOK && c.item && !reaching ? (GEAR[c.item] || 0) & 3 : 0;
+    if (cm || hb) carried(c, cm, hb);
     _flash = 0;
   }
   // Weapons in the belt or the pack, other than the one in hand, as bits (GEAR). Someone else's character online has
   // no belt here: theirs comes with their state (net.js), as c.carry.
   const GEAR = Rig.GEAR = { sword: 1, knife: 2, axe: 4, spear: 8, bow: 16 };
+  // Taking a weapon from where it was carried (only the look: the switch itself is instant, and anything the contender
+  // does cancels it): for the first SW_GRAB of SWAP seconds the open hand reaches for it, then draws it straight out of
+  // its case (SW_PULLD metres, until SW_PULL) and brings it round to where the pose holds it. A spear is taken by its
+  // shaft and a bow by its lower limb at the right hip (SW_HOLD, along its length from its grip), and slides through
+  // the hand to its grip as it comes round. Other browsers do the same when someone's weapon in hand changes to one
+  // their carried set (c.carry) had a moment before.
+  const SWAP = 0.55, SW_GRAB = 0.28, SW_PULL = 0.62, SW_HOLD = { 8: -0.45, 16: -0.42 }, SW_PULLD = { 1: 0.6, 2: 0.2 };
+  const _go = V(), _gy = V(), _gz = V(), _GF = { pR: null, pF: null, Ub, cu, cr, cf };
   Rig.carryMask = function (c) {
     if (!c.owned && c.net) return c.carry | 0;
     let m = 0;
-    const scan = (g, belt) => { if (g) for (let i = 0; i < g.length; i++) { const s = g[i]; if (s && GEAR[s.type] && !(belt && i === c.sel && s.type === c.item)) m |= GEAR[s.type]; } };
-    scan(c.belt, true);
-    if (c.hasPack) scan(c.pack, false);
+    const g = c.belt, p = c.hasPack && c.pack;
+    if (g) for (let i = 0; i < g.length; i++) { const s = g[i]; if (s && GEAR[s.type] && !(i === c.sel && s.type === c.item)) m |= GEAR[s.type]; }
+    if (p) for (let i = 0; i < p.length; i++) { const s = p[i]; if (s && GEAR[s.type]) m |= GEAR[s.type]; }
     return m;
   };
-  // one carried thing, drawn in its own frame: o where its grip is, y the way its length runs, z (made square to y)
-  // the way its edge or its bow's belly faces
-  const _cy = V(), _cz = V(), _cx = V(), _co = V(), _hu = V(), _hf = V(), _hr = V(), _hb = V();
-  function carry(type, o, y, z) {
-    _cz.copy(z).addScaledVector(y, -z.dot(y)).normalize(); _cx.crossVectors(y, _cz);
-    _mm.makeBasis(_cx, y, _cz).setPosition(o);
-    HK.Items.drawAt(type, _mm);
+  // Where a carried weapon (one GEAR bit) sits on the body: o where its grip is, y the way its length runs, z (square to
+  // y) the way its edge or its bow's belly faces. f is the body's frame: c.fr when drawing, this step's own while
+  // Rig.solve works out the arms (so a weapon being drawn is taken from where it is now). A sword in its scabbard hangs
+  // back from the left hip and out from the leg; a knife stands in its sheath at the front of the right hip; an axe goes
+  // through the belt behind the right hip, head up, haft down behind the leg; a bow and a spear are slung crossing on
+  // the back with both tops over the left shoulder (over the pack, if there is one), the spear outside the quiver.
+  const _cy = V(), _cz = V(), _cx = V(), _co = V(), _hu = V(), _hf = V(), _hr = V();
+  function gearAt(c, bit, f, o, y, z) {
+    const J = c.J, pR = f.pR, pF = f.pF, Ub = f.Ub, back = 0.14 + (c.hasPack ? 0.11 : 0);
+    if (bit === 1 || bit === 4) {
+      // the sword and the axe hang from the belt by straps, so they keep to the world's up and only turn with the hips:
+      // the scabbard angled well back (clear of a running stride, and further back when crouched), the axe more
+      // upright with its blade to the back
+      _hu.set(0, 1, 0); _hr.set(pR.x, 0, pR.z).normalize(); _hf.set(pF.x, 0, pF.z);
+      const hl = _hf.length(), k = Math.min(1, c.crouchK + 0.6 * c.hunkK);
+      if (hl < 0.2) return false;
+      _hf.multiplyScalar(1 / hl);
+      if (bit === 1) {
+        y.copy(_hu).multiplyScalar(-0.67 + 0.3 * k).addScaledVector(_hf, -0.74 - 0.35 * k).addScaledVector(_hr, -0.2).normalize();
+        o.copy(J.hips).addScaledVector(pR, -0.19).addScaledVector(pF, 0.03).addScaledVector(Ub, 0.04).addScaledVector(y, -0.08);
+        z.copy(_hf);
+      } else {
+        y.copy(_hu).multiplyScalar(0.85 - 0.25 * k).addScaledVector(_hf, 0.45 + 0.35 * k).addScaledVector(_hr, -0.15).normalize();
+        o.copy(J.hips).addScaledVector(pR, 0.18).addScaledVector(pF, -0.12).addScaledVector(Ub, 0.04).addScaledVector(y, -0.4);
+        z.copy(_hf).negate();
+      }
+    } else if (bit === 2) {
+      y.copy(Ub).multiplyScalar(-0.95).addScaledVector(pF, -0.12).addScaledVector(pR, 0.12).normalize();
+      o.copy(J.hips).addScaledVector(pR, 0.15).addScaledVector(pF, 0.1).addScaledVector(Ub, 0.02).addScaledVector(y, -0.06);
+      z.copy(pF);
+    } else if (bit === 16) {
+      y.copy(f.cu).multiplyScalar(0.85).addScaledVector(f.cr, -0.53).normalize();
+      o.copy(J.chest).addScaledVector(f.cf, -back).addScaledVector(f.cu, 0.02);
+      z.copy(f.cf);
+    } else {
+      // the spear's tip goes over the left shoulder too, like the bow's top end: the camera looks over the right one
+      y.copy(f.cu).multiplyScalar(0.96).addScaledVector(f.cr, -0.28).normalize();
+      o.copy(J.chest).addScaledVector(f.cf, -back - 0.06).addScaledVector(f.cu, -0.1).addScaledVector(f.cr, 0.05);
+      z.copy(f.cf);
+    }
+    z.addScaledVector(y, -z.dot(y)).normalize();
+    return true;
   }
-  // A sword in its scabbard hangs back from the left hip and out from the leg; a knife stands in its sheath at the
-  // front of the right hip; an axe goes through the belt behind the right hip, head up, haft down behind the leg; a
-  // bow and a spear are slung crossing on the back with both tops over the left shoulder (over the pack, if there is
-  // one), the spear outside the quiver.
-  function carried(c, cm) {
-    const J = c.J, f = c.fr, pR = f.pR, pF = f.pF, Ub = f.Ub, back = 0.14 + (c.hasPack ? 0.11 : 0);
-    // the sword and the axe hang from the belt by straps, so they keep to the world's up and only turn with the hips: the
-    // scabbard angled well back (clear of a running stride, and further back when crouched), the axe more upright behind
-    // the right hip with its blade to the back, and the knife strapped tight at the front of it
-    _hu.set(0, 1, 0); _hr.set(pR.x, 0, pR.z).normalize(); _hf.set(pF.x, 0, pF.z); const hl = _hf.length();
-    if (hl < 0.2) cm &= ~5; else _hf.multiplyScalar(1 / hl);
-    const k = Math.min(1, c.crouchK + 0.6 * c.hunkK);
-    if (cm & 1) {
-      _cy.copy(_hu).multiplyScalar(-0.67 + 0.3 * k).addScaledVector(_hf, -0.74 - 0.35 * k).addScaledVector(_hr, -0.2).normalize();
-      _co.copy(J.hips).addScaledVector(pR, -0.19).addScaledVector(pF, 0.03).addScaledVector(Ub, 0.04).addScaledVector(_cy, -0.08).add(_off);
-      carry('hilt', _co, _cy, _hf); carry('scabbard', _co, _cy, _hf);
-    }
-    if (cm & 2) {
-      _cy.copy(Ub).multiplyScalar(-0.95).addScaledVector(pF, -0.12).addScaledVector(pR, 0.12).normalize();
-      _co.copy(J.hips).addScaledVector(pR, 0.15).addScaledVector(pF, 0.1).addScaledVector(Ub, 0.02).addScaledVector(_cy, -0.06).add(_off);
-      carry('khilt', _co, _cy, pF); carry('sheath', _co, _cy, pF);
-    }
-    if (cm & 4) {
-      _cy.copy(_hu).multiplyScalar(0.85 - 0.25 * k).addScaledVector(_hf, 0.45 + 0.35 * k).addScaledVector(_hr, -0.15).normalize();
-      _co.copy(J.hips).addScaledVector(pR, 0.18).addScaledVector(pF, -0.12).addScaledVector(Ub, 0.04).addScaledVector(_cy, -0.4).add(_off);
-      carry('axe', _co, _cy, _hb.copy(_hf).negate());
-    }
-    if (cm & 16) {
-      _cy.copy(f.cu).multiplyScalar(0.85).addScaledVector(f.cr, -0.53).normalize();
-      _co.copy(J.chest).addScaledVector(f.cf, -back).addScaledVector(f.cu, 0.02).add(_off);
-      carry('bow', _co, _cy, f.cf); carry('bowstring', _co, _cy, f.cf);
-    }
-    if (cm & 8) {
-      // tip up over the left shoulder, like the bow's top end: the camera looks over the right one
-      _cy.copy(f.cu).multiplyScalar(0.96).addScaledVector(f.cr, -0.28).normalize();
-      _co.copy(J.chest).addScaledVector(f.cf, -back - 0.06).addScaledVector(f.cu, -0.1).addScaledVector(f.cr, 0.05).add(_off);
-      carry('spear', _co, _cy, f.cf);
+  const GEAR_ORDER = [1, 2, 4, 16, 8], GEAR_SHAPES = { 1: ['hilt', 'scabbard'], 2: ['khilt', 'sheath'], 4: ['axe'], 8: ['spear'], 16: ['bow', 'bowstring'] };
+  // cm: what is carried (each drawn whole); empty: the sword or knife in hand, whose scabbard or sheath is drawn alone
+  function carried(c, cm, empty) {
+    for (let i = 0; i < GEAR_ORDER.length; i++) {
+      const bit = GEAR_ORDER[i];
+      if (!((cm | empty) & bit) || !gearAt(c, bit, c.fr, _co, _cy, _cz)) continue;
+      _co.add(_off); _cx.crossVectors(_cy, _cz);
+      _mm.makeBasis(_cx, _cy, _cz).setPosition(_co);
+      const sh = GEAR_SHAPES[bit];
+      for (let j = cm & bit ? 0 : 1; j < sh.length; j++) HK.Items.drawAt(sh[j], _mm);
     }
   }
   // how much of the food is left as it is eaten (anything else stays whole)
