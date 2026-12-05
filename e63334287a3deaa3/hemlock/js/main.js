@@ -313,7 +313,7 @@
     const cp = Math.cos(camPitch);
     dir.set(Math.sin(camYaw) * cp, Math.sin(camPitch), Math.cos(camYaw) * cp);
     right.set(-Math.cos(camYaw), 0, Math.sin(camYaw));
-    const py = 1.8 - 0.42 * s.crouchK - 1.2 * s.lieK - 0.6 * s.swimK;
+    const py = 1.8 - 0.42 * s.crouchK - 1.2 * s.lieK - 0.6 * s.swimK + 0.32 * (s.hunkK || 0);      // (hidden in a bush: looking out over the leaves)
     pivotY = damp(pivotY, py, 10, dt);
     // follow the body where it is drawn: in between the last two simulation steps
     _ip.copy(s.ppos).lerp(s.pos, s.ppos.distanceToSquared(s.pos) < 1 ? alpha : 1);
@@ -356,7 +356,7 @@
       const along = _v.dot(dir);
       if (along < 0 || along > t) continue;
       const perp = Math.sqrt(Math.max(0, _v.lengthSq() - along * along));
-      if (perp < 0.55) { t = along; if (along < 42) { hitName = c.name; hitHead = c.J.head; } }
+      if (perp < 0.55) { t = along; if (along < (c.concealed ? 3.2 : 42)) { hitName = c.name; hitHead = c.J.head; } }     // no name over someone hidden in a bush
     }
     aim.copy(_p).addScaledVector(dir, t);
     if (hitName) { _v.copy(hitHead); _v.y += 0.35; _v.project(camera); UI.tag(hitName, (_v.x * 0.5 + 0.5) * window.innerWidth, (-_v.y * 0.5 + 0.5) * window.innerHeight); }
@@ -371,6 +371,7 @@
     HK.Sky.update(menu ? 45 : Math.max(0, M.time()), camera.position);
     HK.Arena.draw(camera.position, dt);
     const now = performance.now() / 1000;
+    W.stepBushes(dt, now);
     W.update(camera.position, HK.Sky.fogFar, now);
     HK.Cover.update(camera.position, now);
     HK.Items.beginDraw();

@@ -46,7 +46,7 @@
     // ---- world clock (s) ----
     DAY_LEN: 420, NIGHT_LEN: 180, COUNTDOWN: 8,
     // ---- the fog wall: [start, end, radius at end] in seconds from the start of play; damage per second outside ----
-    ZONE: [[0, 120, 300], [120, 200, 200], [200, 300, 200], [300, 380, 120], [380, 600, 120], [600, 680, 55], [680, 760, 55], [760, 840, 12]],
+    ZONE: [[0, 120, 300], [120, 200, 200], [200, 300, 200], [300, 380, 120], [380, 600, 120], [600, 680, 55], [680, 760, 55], [760, 840, 12], [900, 1020, 0]],      // (the last: nobody can wait it out)
     ZONE_DPS: [2, 2, 4, 4, 6, 6, 9, 9, 14],
     // ---- network ----
     SEND_NEAR: 85, SEND_FAR: 200, SEND_IDLE: 1000   // ms between state updates: someone close / nobody close / standing still

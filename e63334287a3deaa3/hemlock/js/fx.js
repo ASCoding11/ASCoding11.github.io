@@ -115,7 +115,7 @@
     if (zone) {
       wall.visible = zone.r < 299;
       wall.position.set(zone.x, -10, zone.z);
-      wall.scale.set(zone.r, 110, zone.r);
+      wall.scale.set(Math.max(0.3, zone.r), 110, Math.max(0.3, zone.r));
       wall.material.uniforms.t.value = time;
       wall.material.uniforms.night.value = HK.Sky.night;
     } else wall.visible = false;

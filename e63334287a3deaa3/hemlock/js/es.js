@@ -121,6 +121,8 @@
     'Blocking costs stamina. With none left, your guard breaks.': 'Bloquear gasta aguante. Si no te queda, tu guardia se rompe.',
     'Two swings that meet <b>clash</b>. Nobody is hurt.': 'Dos golpes que se encuentran <b>chocan</b>. Nadie sale herido.',
     'Sleep at night to rest, somewhere wolves cannot reach.': 'Duerme de noche para descansar, donde los lobos no lleguen.',
+    '<b>Hide</b> by crouching in a thick bush: anyone more than a few steps off walks right past. Moving, or a swing, gives you away.':
+      '<b>Escóndete</b> agachándote en un arbusto espeso: quien esté a más de unos pasos pasará de largo. Si te mueves o atacas, te delatas.',
     'Page {p} of {n}': 'Página {p} de {n}', 'Previous page': 'Página anterior', 'Next page': 'Página siguiente',
 
     // ---------------- the map ----------------
@@ -185,6 +187,8 @@
     'A stormfront is gathering': 'Se acerca un frente de tormenta', 'The ground is splitting open': 'El suelo se está abriendo', 'A wildfire has been lit': 'Se desató un incendio',
     'Crows are massing': 'Se juntan los cuervos', 'A hunting pack has been let loose': 'Soltaron una jauría de caza',
     'Gale': 'Vendaval', 'A gale is rising': 'Se levanta un vendaval',
+    'Hidden': 'Fuera de vista',
+    'Hidden in the bush. Keep still and they will walk right past; moving gives you away up close, and so does a blow.': 'Estás en el arbusto, fuera de vista. Sin moverte, pasarán de largo; si te mueves, te verán de cerca, y un golpe también te delata.',
     'Supply crate': 'Caja de suministros', 'A supply crate is coming down': 'Está bajando una caja de suministros',
     'Good gear is falling from the sky. Others will be heading for it too.': 'Cae equipo bueno del cielo. Los demás también van a ir por él.',
     'The crate comes down right on top of you!': '¡La caja te cae justo encima!',

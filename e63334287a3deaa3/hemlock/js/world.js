@@ -23,7 +23,7 @@
   const ponds = W.ponds = [], trees = W.trees = [], rocks = W.rocks = [], bushes = W.bushes = [], caches = W.caches = [], marks = W.marks = [];
   const colliders = W.colliders = [], platforms = W.platforms = [];
   const GC = 8, GN = SIZE / GC;
-  const grid = new Array(GN * GN), pgrid = new Array(GN * GN);
+  const grid = new Array(GN * GN), pgrid = new Array(GN * GN), bgrid = new Array(GN * GN);
   const TREE = W.TREE = {
     oak: { r: 0.44, h: 13.5, perch: 5.3, perchR: 1.4 },
     pine: { r: 0.36, h: 17, perch: 6.4, perchR: 1.15 },
@@ -169,6 +169,49 @@
     return maxD;
   };
   // The closest tree trunk within maxD of a point (measured to the bark), for climbing.
+  // Bushes (no collision: you walk into them). The one whose leaves cover (x, z), at least minS in size (a bush of
+  // size 1 is about a metre high and two across), or null; and the nearest such bush within maxD.
+  const BUSH_IN = 0.8;
+  W.HIDE_S = 1.15;              // a bush this big or bigger (about 1.2 m high) hides someone crouched in the middle of it
+  W.HIDE_IN = 0.55;             // how near the middle, as a share of its size
+  W.bushAt = function (x, z, minS) {
+    const cell = bgrid[cellIdx(x, z)];
+    if (!cell) return null;
+    for (let i = 0; i < cell.length; i++) {
+      const b = cell[i], dx = x - b.x, dz = z - b.z, rr = b.s * BUSH_IN;
+      if (b.s >= (minS || 0) && dx * dx + dz * dz < rr * rr) return b;
+    }
+    return null;
+  };
+  W.bushNear = function (x, z, maxD, minS) {
+    let best = null, bd = maxD * maxD;
+    const x0 = clamp(((x - maxD - 2 + HALF) / GC) | 0, 0, GN - 1), x1 = clamp(((x + maxD + 2 + HALF) / GC) | 0, 0, GN - 1);
+    const z0 = clamp(((z - maxD - 2 + HALF) / GC) | 0, 0, GN - 1), z1 = clamp(((z + maxD + 2 + HALF) / GC) | 0, 0, GN - 1);
+    for (let cz = z0; cz <= z1; cz++) for (let cx = x0; cx <= x1; cx++) {
+      const cell = bgrid[cx + cz * GN];
+      if (!cell) continue;
+      for (let i = 0; i < cell.length; i++) {
+        const b = cell[i], d = (x - b.x) * (x - b.x) + (z - b.z) * (z - b.z);
+        if (b.s >= (minS || 0) && d < bd) { bd = d; best = b; }
+      }
+    }
+    return best;
+  };
+  // Someone pushing through a bush shakes it: its instance is turned a little back and forth, then put back as it was.
+  const shaking = new Map(), _se = new THREE.Euler(), _sq = new THREE.Quaternion(), _sv = new THREE.Vector3(), _ss = new THREE.Vector3(), _sm = new THREE.Matrix4();
+  function bushMatrix(b, ax, az) {
+    _se.set(ax, b.yaw, az); _sq.setFromEuler(_se); _sv.set(b.x, b.y + 0.34 * b.s, b.z); _ss.set(b.s, b.s, b.s);
+    return _sm.compose(_sv, _sq, _ss);
+  }
+  W.shakeBush = function (b, k) { if (b && b.ref) shaking.set(b, Math.min(1, (shaking.get(b) || 0) + k)); };
+  W.stepBushes = function (dt, t) {
+    for (const [b, k] of shaking) {
+      const nk = k - dt * 1.5, im = b.ref[0];
+      if (nk <= 0) { im.setMatrixAt(b.ref[1], bushMatrix(b, 0, 0)); shaking.delete(b); }
+      else { im.setMatrixAt(b.ref[1], bushMatrix(b, 0.12 * nk * Math.sin(t * 17 + b.x), 0.1 * nk * Math.sin(t * 13.3 + b.z))); shaking.set(b, nk); }
+      im.instanceMatrix.needsUpdate = true;
+    }
+  };
   W.nearestTree = function (x, z, maxD) {
     let best = null, bd = maxD;
     const x0 = clamp(((x - maxD - 1 + HALF) / GC) | 0, 0, GN - 1), x1 = clamp(((x + maxD + 1 + HALF) / GC) | 0, 0, GN - 1);
@@ -308,7 +351,8 @@
       if (h < 0.5 || W.normal(x, z, n).y < 0.8) continue;
       const f = W.forest(x, z);
       if (keep > 0.2 + (1 - Math.abs(f - 0.45) * 2) * 0.6) continue;
-      bushes.push({ x, z, y: h, s, yaw });
+      const b = { x, z, y: h, s, yaw };
+      bushes.push(b); addToGrid(bgrid, b, s);
     }
     // loot caches: a fallen log with things lying around it
     r = HK.rng(SEED + 9);
