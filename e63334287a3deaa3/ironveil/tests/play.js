@@ -23,7 +23,11 @@
       The walk also fails if soldiers gave up trying to walk somewhere more than three times (MO.enemies.gaveUp):
       that is what a wall the path grid does not know about looks like from inside.
    Once: how soldiers fall (eight kills on open ground: each body at rest within 6 s, never under the ground or
-   high in the air, struck where it was aimed, and not all ending alike).
+   high in the air, struck where it was aimed; and shot in the head or chest from the front he ends on his back, from
+   behind on his face, in at least three of those four (a body now and then rolls over as it lands). It also prints
+   how many different ways the eight ended (which way the head lies from the hips, face up or down). Until December
+   2026 it failed unless the heights of the body's points gave five different keys, which happened by chance about
+   three runs in five.)
    Once: the shooting numbers. The time-to-kill table from MO.TUNE; full-auto round counts at 20, 30, 60 and 144
    frames a second (must match the gun's rate within one round); aim sensitivity against the field-of-view ratio.
    Once, when no mission is named: the menus and retries. The game letting the mouse go must not pause it when the
@@ -108,7 +112,8 @@ function navCheck() {
 }
 /* runs in the page: how soldiers fall. Kills a soldier on open ground in eight ways and steps the game; each body
    must come to rest within 6 s, never below the ground or still high in the air, the part struck must be the one
-   aimed at, and the falls must not all end alike. */
+   aimed at, and the falls must not all end alike. head: where his head ended from the middle of his hips (x, z; he
+   faced +z). */
 function falls() {
   MO.player.god = true; MO.enemies.clear(); MO.squad.clear(); const P = MO.player.pos; let spot = null;
   for (let r = 4; r < 60 && !spot; r += 2) for (let a = 0; a < 6.28 && !spot; a += 0.4) { const x = P.x + Math.cos(a) * r, z = P.z + Math.sin(a) * r; if (!MO.phys.walkable(x, z)) continue; let ok = true; for (const b of MO.phys.boxes) if (!b.dead && b.maxX > x - 3.5 && b.minX < x + 3.5 && b.maxZ > z - 3.5 && b.minZ < z + 3.5) { ok = false; break; } if (ok) spot = { x, z }; }
@@ -120,7 +125,8 @@ function falls() {
     else { const v = new THREE.Vector3(0, c[1] === 'head' ? 0.14 : c[1] === 'hips' ? 0.04 : c[1] === 'chest' ? 0.1 : -0.15, 0).applyMatrix4(s.b[c[1]].matrixWorld), dx = -Math.sin(c[2]), dz = -Math.cos(c[2]); s.hit(999, c[3], dx, dz, false, { x: v.x - dx * 0.2, y: v.y, z: v.z - dz * 0.2, dy: 0, f: c[4] }); }
     let t = 0, low = 9; while (t < 7 && !(s.rag && s.rag.asleep)) { __mo.step(3); t += 0.1; if (s.rag) for (let i = 0; i < 16; i++) low = Math.min(low, s.rag.p[i * 3 + 1]); }
     const r = s.rag, p = r ? r.p : [], ys = []; let high = 0, bad = false; for (let i = 0; i < 16; i++) { ys.push(+p[i * 3 + 1].toFixed(2)); high = Math.max(high, p[i * 3 + 1]); if (!isFinite(p[i * 3]) || !isFinite(p[i * 3 + 1])) bad = true; }
-    out.push({ name: c[0], want: c[5], part: r ? r.part : '', rest: !!(r && r.asleep), t: +r.t.toFixed(2), low: +low.toFixed(3), high: +high.toFixed(2), nan: bad, shape: ys, fy: r ? +r.fy.toFixed(2) : 0 }); }
+    out.push({ name: c[0], want: c[5], part: r ? r.part : '', rest: !!(r && r.asleep), t: +r.t.toFixed(2), low: +low.toFixed(3), high: +high.toFixed(2), nan: bad, shape: ys, fy: r ? +r.fy.toFixed(2) : 0,
+      head: r ? [+(p[15] - (p[0] + p[3]) / 2).toFixed(2), +(p[17] - (p[2] + p[5]) / 2).toFixed(2)] : [0, 0] }); }
   MO.enemies.clear(); return { spot: spot, cases: out };
 }
 /* runs in the page: the shooting numbers */
@@ -155,8 +161,11 @@ function numbers() {
     if (f.err) fail('falls: ' + f.err);
     else { for (const c of f.cases) { const line = c.name + ': struck ' + c.part + ', at rest after ' + c.t + ' s, lowest point ' + c.low + ' m, highest ' + c.high + ' m';
         (c.part === c.want && c.rest && !c.nan && c.low > -0.01 && c.high < 1.0 ? pass : fail)(line); }
-      const key = (c) => c.shape.map((y) => Math.round(y * 5)).join(',') + (c.fy > 0 ? 'u' : 'd'), kinds = new Set(f.cases.map(key)).size;
-      (kinds >= 5 ? pass : fail)('eight falls ended in ' + kinds + ' different ways'); }
+      const by = (nm) => f.cases.find((c) => c.name === nm), up = (nm) => by(nm).fy > 0;
+      const way = (c) => { const a = Math.atan2(c.head[0], c.head[1]) * 180 / Math.PI; return (Math.abs(a) < 45 ? 'head forward' : Math.abs(a) > 135 ? 'head back' : a > 0 ? 'head left' : 'head right') + (c.fy > 0 ? ', face up' : ', face down'); };
+      const fb = [['head front', true], ['chest front', true], ['head behind', false], ['chest behind', false]], right = fb.filter(([n, u]) => up(n) === u).length;      // (a body now and then rolls over as it lands: three of four will do)
+      (right >= 3 ? pass : fail)('shot from the front he ends on his back, from behind on his face: ' + right + ' of 4 (' + fb.map(([n]) => n + ' ' + (up(n) ? 'up' : 'down')).join(', ') + ')');
+      const ways = new Set(f.cases.map(way)); console.log('       the eight ended in ' + ways.size + ' different ways: ' + Array.from(ways).join('; ')); }
     const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
 
   if (menusOnly || (!only && !numbersOnly)) await guard(async () => { console.log('menus and retries'); const { page, ctx, errs } = await open('nightdrop');
