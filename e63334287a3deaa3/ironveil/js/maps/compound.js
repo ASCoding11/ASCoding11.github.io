@@ -85,9 +85,11 @@
       PR.cart(b, 24, 6, 2.2); PR.barrel(b, -24.5, -2); PR.barrel(b, -25.2, -2.5);
       // --- floodlights (the generator feeds them)
       L.floods = [PR.flood(b, 5.2, 11.6, 0.4), PR.flood(b, 19, -9, -2.2), PR.flood(b, -9.5, -15, -0.9), PR.flood(b, 2, -37.4, 2.9), PR.flood(b, -27.4, -36, 0.7)];
-      // --- the woods: trees on a jittered grid outside the fence, away from the road and the ditch
-      let trees = 0; const cap = MO.R.Q.name === 'low' ? 60 : 95;
-      for (let z = -72; z <= 72 && trees < cap; z += 9) for (let x = -64; x <= 64 && trees < cap; x += 9) {
+      // --- the woods: trees on a jittered grid outside the fence, away from the road and the ditch. The same trees on
+      //     every quality, since they are cover (until December 2026 a cap, 60 on Low and 95 above, stopped the rows short
+      //     from the north, so the woods you start in were bare, and on Low bare to the fence)
+      let trees = 0;
+      for (let z = -72; z <= 72; z += 9) for (let x = -64; x <= 64; x += 9) {
         const tx = x + (rnd() - 0.5) * 7, tz = z + (rnd() - 0.5) * 7;
         if (tx > FX0 - 6 && tx < FX1 + 6 && tz > FZ0 - 6 && tz < FZ1 + 7) continue;
         if (Math.abs(tx - roadX(tz)) < 6 && tz > FZ1) continue; if (Math.abs(tz - DITCH) < 3.5 && tx < FX0) continue;
