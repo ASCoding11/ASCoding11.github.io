@@ -119,10 +119,10 @@
 .wb .wb-text h3{margin:2px 0 6px;font-size:18px;color:#fff}
 .wb .wb-text p{margin:0 0 8px;color:var(--bt)}
 .wb .wb-text ol{margin:0 0 8px;padding-left:20px}
-.wb .wb-text li{margin:0 0 4px}
+.wb .wb-text li{margin:0 0 4px;color:var(--bt)}
 .wb .wb-text .chk{border-left:2px solid var(--bg);padding:2px 0 2px 10px;color:var(--bt);margin:8px 0 0}
 .wb-text .warn{border-left-color:var(--bw)}
-.wb-text a,.wb-sheet a,.wb-work a{color:var(--bc)}
+.wb-text a,.wb-sheet a,.wb-work a,.wb-foot a{color:var(--bc)}
 /* floor plan */
 .wb-plan{display:block;width:100%;height:auto;background:
   linear-gradient(var(--b0),var(--b0))}
@@ -1437,6 +1437,16 @@
   window.addEventListener('gamepadconnected',go);
   window.addEventListener('gamepaddisconnected',go);
   go();
+})();
+
+// The wide tables and the board drawing scroll sideways when the screen is narrow. While one does, it can take
+// keyboard focus (tabindex), so it can be scrolled with the arrow keys; when it fits, it stays out of the Tab order.
+(function(){
+  var boxes=document.querySelectorAll('.dd-scroll,.dd-wide');
+  function check(b){if(b.scrollWidth>b.clientWidth+1)b.tabIndex=0;else b.removeAttribute('tabindex')}
+  function all(){for(var i=0;i<boxes.length;i++)check(boxes[i])}
+  if(window.ResizeObserver){var ro=new ResizeObserver(function(es){for(var i=0;i<es.length;i++)check(es[i].target)});for(var i=0;i<boxes.length;i++)ro.observe(boxes[i])}
+  else{all();addEventListener('resize',all);addEventListener('load',all)}
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="daedalus" defer></script>
