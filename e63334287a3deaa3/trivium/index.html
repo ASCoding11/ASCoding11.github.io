@@ -81,6 +81,7 @@ a{color:var(--gold)}
 .iconbtn{background:transparent;border:1px solid var(--line);border-radius:999px;width:36px;height:36px;display:grid;place-items:center;color:var(--ink-2)}
 .iconbtn:hover{color:var(--ink);border-color:var(--line-2)}
 .iconbtn svg{width:18px;height:18px}
+body[data-screen=solo] #notice,body[data-screen=results] #notice{display:none!important}
 .notice{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--no-bg);border:1px solid #6b2a3c;font-size:14px}
 .muted{color:var(--ink-2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);font-weight:600;text-decoration:none;font-size:15px;transition:transform .08s,background .15s}
@@ -129,6 +130,7 @@ input[type=text]:focus{border-color:var(--gold)}
 @media (pointer:coarse){.keys{display:none}}
 .seg{display:inline-flex;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{border:0;background:transparent;border-radius:8px;padding:6px 11px;font-size:14px;color:var(--ink-2)}
+@media (hover:hover){.seg button:not(.on):hover{color:var(--ink);background:rgba(255,255,255,.05)}.cchip:hover{border-color:var(--line-2);color:var(--ink-2)}.cchip.on:hover{color:var(--ink);border-color:var(--c)}}
 .seg button.on{background:var(--panel-3);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
 .cchips{display:flex;flex-wrap:wrap;gap:6px}
 .cchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 10px;font-size:13px;color:var(--ink-3)}
@@ -160,6 +162,7 @@ footer a{color:var(--ink-2)}
 /* play screens */
 .hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0 10px}
 .hud .grow{flex:1}
+.hud-r{display:flex;align-items:center;gap:12px;margin-left:auto}
 .hud .score{font:600 22px var(--mono);color:var(--gold)}
 .hud .prog{font:500 14px var(--mono);color:var(--ink-2)}
 .lives{display:flex;gap:4px}
@@ -221,6 +224,9 @@ footer a{color:var(--ink-2)}
 .recap summary .m{flex:none;font-weight:700}
 .recap .m.r{color:var(--ok)}.recap .m.w{color:var(--no)}
 .recap summary .t{flex:1}
+.recap summary::after{content:"›";flex:none;align-self:center;font-size:18px;line-height:1;color:var(--ink-3);transform:rotate(90deg);transition:transform .15s}
+.recap details[open] summary::after{transform:rotate(-90deg)}
+.recap summary:hover .t{color:var(--ink)}
 .recap summary .p{font:500 13px var(--mono);color:var(--ink-3);white-space:nowrap}
 .recap .body{margin:8px 0 2px 24px;font-size:14px;color:var(--ink-2)}
 .recap .body p{margin:4px 0}
@@ -414,9 +420,9 @@ html.rails .rail.r{right:max(8px,calc(50% - 590px - 176px))}
       <span class="chip" id="soloMode"></span>
       <span class="prog" id="soloProg"></span>
       <span class="grow"></span>
-      <span class="lives" id="soloLives" hidden></span>
+      <span class="hud-r"><span class="lives" id="soloLives" hidden></span>
       <span class="timer" id="soloTimer"></span>
-      <span class="score" id="soloScore">0</span>
+      <span class="score" id="soloScore">0</span></span>
     </div>
     <div class="timebar" id="soloBarWrap"><i id="soloBar"></i></div>
     <section class="qcard">
@@ -619,6 +625,7 @@ function answersHTML(opts, clickable){
 }
 function show(id){
   ["landing", "solo", "results", "game"].forEach(s => $(s).hidden = s !== id);
+  document.body.dataset.screen = id; // the live-contest notice stays out of the way of solo games
   window.scrollTo(0, 0);
   if (id === "landing"){ renderLanding(); showAd("adMenu"); }
   if (id === "results") showAd("adResults");
@@ -712,6 +719,7 @@ function startSolo(mode){
   $("soloBarWrap").hidden = mode !== "blitz" && !solo.secs;
   SFX.start();
   if (mode === "blitz") solo.endsAt = Date.now() + 60000;
+  lastTickSec = -1;
   nextSolo();
 }
 function survivalDiffs(){ const lvl = Math.floor(solo.right / 5); return [[1], [1, 2], [2], [2, 3], [3]][Math.min(lvl, 4)]; }
@@ -733,6 +741,7 @@ function nextSolo(){
   const q = QBY[item.id];
   solo.cur = {q, order: item.order, opts: item.order.map(i => q.a[i]), right: item.order.indexOf(0)};
   solo.answered = false; solo.qStart = Date.now();
+  if (m !== "blitz") lastTickSec = -1; // so the countdown tick plays on every question, not just the first
   catChip($("soloCat"), q.cat);
   $("soloDiff").innerHTML = diffHTML(q.d);
   $("soloQ").textContent = q.q;
@@ -812,6 +821,8 @@ function answerSolo(v){
   $("soloNext").textContent = last ? "See results ›" : "Next ›";
   $("soloAfter").hidden = false;
   $("soloNext").focus({preventScroll: true});
+  // on a short screen the verdict and fact land below the fold: scroll just enough to show them
+  requestAnimationFrame(() => { if (!$("soloAfter").hidden) $("soloAfter").scrollIntoView({block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
 }
 $("soloNext").onclick = () => { if (solo && solo.answered) nextSolo(); };
 $("soloQuit").onclick = () => { clearInterval(soloTimer); if (solo && solo.mode !== "daily" && solo.results.length) finishSolo(); else { solo = null; show("landing"); } };
