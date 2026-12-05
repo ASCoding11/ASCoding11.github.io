@@ -21,10 +21,12 @@
 #wrap{width:100%;max-width:980px;height:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:8px 12px 10px;min-height:0}
 #modeSlot{flex:none}
 .mode .info{display:flex;align-items:center;gap:8px;min-width:0}
+#catSel:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
 #catSel{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 8px;font:700 13px var(--f-u);max-width:44vw}
 #pips{display:inline-flex;gap:5px;align-items:center}
 #pips i{width:22px;height:8px;border-radius:4px;background:rgba(241,247,255,.14);display:block}
 #pips i.now{background:var(--ink);box-shadow:0 0 0 2px rgba(241,247,255,.2)}
+#pips i{transition:background-color .25s}
 #pips i.s4{background:var(--green)}#pips i.s3{background:#b6e86a}#pips i.s2{background:var(--sun)}#pips i.s1{background:var(--coral)}#pips i.s0{background:var(--red)}
 
 /* the two labels */
@@ -51,6 +53,8 @@
 #zoomBar button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:rgba(4,17,31,.78);color:var(--ink);font:700 18px/1 var(--f-d);cursor:pointer;padding:0;touch-action:manipulation}
 #zoomBar button#zFit{width:auto;padding:0 10px;font-size:13px}
 #zoomBar button:hover{background:rgba(20,45,85,.9)}
+#zoomBar button:active{background:rgba(255,209,102,.3)}
+#stage.rev #tgtG{cursor:inherit}
 #scaleNote{position:absolute;left:10px;top:9px;font:800 11.5px var(--f-u);color:var(--ink-3);letter-spacing:.04em;pointer-events:none;display:flex;align-items:center;gap:6px}
 #scaleNote i{display:block;height:7px;border:2px solid var(--ink-3);border-top:0;box-sizing:border-box}
 
@@ -66,6 +70,8 @@
 /* after locking in */
 #result{flex:none;background:var(--panel-3);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center}
 #result .pts{grid-row:1 / span 2;font:700 44px/1 var(--f-d);font-variant-numeric:tabular-nums;min-width:74px;text-align:center}
+#result .pts.pop{animation:ysPop .42s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ysPop{0%{transform:scale(.55);opacity:0}100%{transform:none;opacity:1}}
 #result .pts small{display:block;font:800 11px var(--f-u);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
 #result .cmp{font:700 15px/1.3 var(--f-u);color:var(--ink-2);font-variant-numeric:tabular-nums}
 #result .cmp b{color:var(--ink)}#result .cmp .g{color:var(--tgt)}#result .cmp .a{color:var(--truth)}
@@ -86,7 +92,7 @@
 .row5 .nm{font:700 15px/1.15 var(--f-d);overflow-wrap:anywhere}
 .row5 .nm small{display:block;font:600 11.5px var(--f-u);color:var(--ink-3)}
 .row5 .gv{color:var(--ink-2);font-variant-numeric:tabular-nums}
-.row5 .gv b{color:var(--ink)}
+.row5 .gv b{color:var(--ink);white-space:nowrap}
 .row5 .bar{height:9px;border-radius:5px;background:rgba(241,247,255,.1);overflow:hidden}
 .row5 .bar i{display:block;height:100%;border-radius:5px;background:currentColor}
 .row5 .sc{text-align:right;font:700 18px var(--f-d);font-variant-numeric:tabular-nums}
@@ -96,6 +102,7 @@
 #galCap{margin:0;font:600 12.5px/1.35 var(--f-u);color:var(--ink-3)}
 #galChips{display:flex;gap:6px;flex-wrap:wrap}
 #galChips button{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 11px;font:700 12.5px var(--f-u);color:var(--ink-2);cursor:pointer}
+#galChips button:hover{background:rgba(255,255,255,.13);color:var(--ink)}
 #galChips button.on{background:var(--tgt);color:#2a1d00;border-color:var(--tgt)}
 #summary .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #summary .next{font:700 13px var(--f-u);color:var(--ink-3);font-variant-numeric:tabular-nums}
@@ -140,7 +147,7 @@
   #summary .tot{font-size:40px}
   #galBox{height:150px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -307,7 +314,7 @@ function beginRound(forced) {
   st.g = clampG(startSize(st.ref, st.tgt, r));
   view.zoom = 1; view.panX = view.panY = 0;
   $('summary').hidden = true; $('labels').hidden = false; $('stageBox').hidden = false;
-  $('result').hidden = true; $('controls').hidden = false; $('hint').hidden = false; $('wrap').classList.remove('rev');
+  $('result').hidden = true; $('controls').hidden = false; $('hint').hidden = false; $('wrap').classList.remove('rev'); svg.classList.remove('rev');
   fillShapes(); fillLabels(); syncSlider(); drawPips(); resize(true);
   $('lockBtn').disabled = false;
 }
@@ -374,11 +381,11 @@ function showResult() {
   box.innerHTML = '';
   const last = st.mode === 'daily' && st.i === ROUNDS - 1;
   box.append(
-    h('div', { class: 'pts c' + b, html: rd.s + '<small>' + GW(WORD[b]) + '</small>' }),
+    h('div', { class: 'pts pop c' + b, html: rd.s + '<small>' + GW(WORD[b]) + '</small>' }),
     h('div', { class: 'cmp', html: TR('You made it <b class="g">{g}</b>. Really <b class="a">{a}</b> {d}: {o}.', { g: both(rd.g), a: realText(t), d: dimWord(t), o: offText(t, rd.g) }) }),
     h('button', { type: 'button', class: 'cta', id: 'nextBtn', text: last ? 'See your results' : 'Next round', onclick: next }),
     h('div', { class: 'fact' }, [OB(t, 'fact') + (OB(t, 'note') ? ' (' + cap(OB(t, 'note')) + '.) ' : ' '), h('a', { href: t.src[1], target: '_blank', rel: 'noopener noreferrer', text: TR('Source: {s}', { s: t.src[0] }), 'data-noi18n': '' })]));
-  $('controls').hidden = true; $('hint').hidden = true; box.hidden = false; $('wrap').classList.add('rev');
+  $('controls').hidden = true; $('hint').hidden = true; box.hidden = false; $('wrap').classList.add('rev'); svg.classList.add('rev');
   resize(false);
   setTimeout(() => { const n = $('nextBtn'); if (n && !S.isOpen()) n.focus({ preventScroll: true }); }, 60);
 }
@@ -583,11 +590,17 @@ function hold(dir) { // a tap is 1%; holding repeats, faster after a moment
   b.addEventListener('contextmenu', e => e.preventDefault());
 });
 $('lockBtn').addEventListener('click', lock);
+// switching tab or app mid-press can swallow the pointerup: stop any hold or drag so the shape does not keep changing
+function letGo() { stopHold(); pts.clear(); pinch = null; if (drag) endDrag(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) letGo(); });
+addEventListener('blur', letGo);
 document.addEventListener('keydown', e => {
   if (S.isOpen() || e.ctrlKey || e.metaKey || e.altKey || !st) return;
   const tag = document.activeElement && document.activeElement.tagName;
   if (tag === 'SELECT') return;
   const k = e.key;
+  // a held-down Enter must not lock in, skip the reveal and lock the next round before the player has seen it
+  if (k === 'Enter' && e.repeat) { e.preventDefault(); return; }
   if (st.phase === 'play') {
     const amt = e.shiftKey ? 0.2 : 1;
     if (k === 'ArrowUp' || k === 'ArrowRight') { e.preventDefault(); step(amt); }
