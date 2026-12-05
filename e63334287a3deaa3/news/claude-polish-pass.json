@@ -1,0 +1,37 @@
+{
+  "kind": "feature",
+  "title": "Polish pass on every game",
+  "tags": ["All games", "Phones", "Polish"],
+  "items": [
+    "We played through every game and smoothed out dozens of rough edges, big and small.",
+    "Switching tabs or apps now pauses solo games in most action games, so the clock and the bots wait for you. Sound goes quiet in a hidden tab too.",
+    "Pausing really pauses now in Blackwade, Sky Duel and Shell Crackers practice: the match clock and the monster no longer keep going behind the pause menu.",
+    "Phones got a lot of fixes: the Ninefold and Poopdle boards no longer slide off screen sideways, keyboards and results cards fit in Nearword, Hunch and Fourcast, and HUD pieces stop covering each other in Boostball, Turbo Trail, Slipstream, Rumble Karts and more.",
+    "Beating your best now gets a cheer: a NEW BEST callout and chime in 2048, Gridpop, Stackfall, Melon Merge, Coil, Tidewick, Flickerwood and Chromeline, with best times shown in Pulsebox and Flood Crew.",
+    "One stray click or key can no longer throw away your game: Leave, Quit and Restart ask first in Puffer Party, Putterby, Lanternhold and Tumble Trials, and Enter or Space can't press buttons hidden behind a menu in Halfsky, Showdown, Lokop and Patchwork Tower.",
+    "Fixed: Enter on Halfsky's level-complete screen skipped a level, holding Enter in Yardstick skipped a round, and Ctrl+C in Boxed picked an answer.",
+    "Hype Cycle Exchange now opens even when school Wi-Fi blocks the game server, so the Daily Challenge still works.",
+    "New sounds and touches: kill chimes in Backrooms, a countdown and Fight! banner in Sky Duel, lip-out and birdie sounds in Putterby, a Wave cleared banner in Lanternhold, and a checkpoint chime in Halfsky practice.",
+    "Hunch and Fourcast keep the letters you type while a row is still flipping, and Hunch won't let you waste a try on a word you already guessed.",
+    "Buttons across the games now light up when you point at them with a mouse and press in when you tap, Esc closes more menus, and Enter picks the main button in more dialogs.",
+    "Smaller fixes everywhere: a stray \"null\" in Nearword and Warmer, an unreadable ES button in Updraft, wording that promised a shop that isn't open yet in Spire and Asteroid Run, and many touch-screen hints that used to talk about keys."
+  ],
+  "es": {
+    "Polish pass on every game": "Repaso a todos los juegos",
+    "All games": "Todos los juegos",
+    "Phones": "Teléfonos",
+    "Polish": "Pulido",
+    "We played through every game and smoothed out dozens of rough edges, big and small.": "Jugamos a todos los juegos y pulimos decenas de detalles, grandes y pequeños.",
+    "Switching tabs or apps now pauses solo games in most action games, so the clock and the bots wait for you. Sound goes quiet in a hidden tab too.": "Cambiar de pestaña o de app ahora pausa las partidas en solitario en la mayoría de los juegos de acción, así el reloj y los bots te esperan. El sonido también se calla en una pestaña oculta.",
+    "Pausing really pauses now in Blackwade, Sky Duel and Shell Crackers practice: the match clock and the monster no longer keep going behind the pause menu.": "Pausar ahora pausa de verdad en Blackwade, Sky Duel y la práctica de Shell Crackers: el reloj y el monstruo ya no siguen detrás del menú de pausa.",
+    "Phones got a lot of fixes: the Ninefold and Poopdle boards no longer slide off screen sideways, keyboards and results cards fit in Nearword, Hunch and Fourcast, and HUD pieces stop covering each other in Boostball, Turbo Trail, Slipstream, Rumble Karts and more.": "Muchos arreglos en el teléfono: los tableros de Ninefold y Poopdle ya no se salen de la pantalla de costado, los teclados y las tarjetas de resultados caben en Nearword, Hunch y Fourcast, y las piezas del HUD ya no se tapan entre sí en Boostball, Turbo Trail, Slipstream, Rumble Karts y más.",
+    "Beating your best now gets a cheer: a NEW BEST callout and chime in 2048, Gridpop, Stackfall, Melon Merge, Coil, Tidewick, Flickerwood and Chromeline, with best times shown in Pulsebox and Flood Crew.": "Superar tu récord ahora tiene premio: un aviso de NUEVO RÉCORD con sonido en 2048, Gridpop, Stackfall, Melon Merge, Coil, Tidewick, Flickerwood y Chromeline, y mejores tiempos en Pulsebox y Flood Crew.",
+    "One stray click or key can no longer throw away your game: Leave, Quit and Restart ask first in Puffer Party, Putterby, Lanternhold and Tumble Trials, and Enter or Space can't press buttons hidden behind a menu in Halfsky, Showdown, Lokop and Patchwork Tower.": "Un clic o una tecla sin querer ya no te hace perder la partida: Salir y Reiniciar preguntan antes en Puffer Party, Putterby, Lanternhold y Tumble Trials, y Enter o Espacio ya no pulsan botones escondidos detrás de un menú en Halfsky, Showdown, Lokop y Patchwork Tower.",
+    "Fixed: Enter on Halfsky's level-complete screen skipped a level, holding Enter in Yardstick skipped a round, and Ctrl+C in Boxed picked an answer.": "Arreglado: Enter en la pantalla de nivel completado de Halfsky se saltaba un nivel, mantener Enter en Yardstick se saltaba una ronda, y Ctrl+C en Boxed marcaba una respuesta.",
+    "Hype Cycle Exchange now opens even when school Wi-Fi blocks the game server, so the Daily Challenge still works.": "Hype Cycle Exchange ahora se abre aunque el wifi de la escuela bloquee el servidor del juego, así el Desafío Diario sigue funcionando.",
+    "New sounds and touches: kill chimes in Backrooms, a countdown and Fight! banner in Sky Duel, lip-out and birdie sounds in Putterby, a Wave cleared banner in Lanternhold, and a checkpoint chime in Halfsky practice.": "Nuevos sonidos y detalles: tonos al eliminar en Backrooms, una cuenta regresiva y un cartel de ¡A pelear! en Sky Duel, sonidos al rozar el hoyo y al hacer birdie en Putterby, un cartel de Oleada superada en Lanternhold y una campanita en los puntos de control de la práctica de Halfsky.",
+    "Hunch and Fourcast keep the letters you type while a row is still flipping, and Hunch won't let you waste a try on a word you already guessed.": "Hunch y Fourcast guardan las letras que escribes mientras una fila se voltea, y Hunch no te deja gastar un intento en una palabra que ya probaste.",
+    "Buttons across the games now light up when you point at them with a mouse and press in when you tap, Esc closes more menus, and Enter picks the main button in more dialogs.": "Los botones de los juegos ahora se iluminan al pasar el ratón y se hunden al tocarlos, Esc cierra más menús, y Enter elige el botón principal en más ventanas.",
+    "Smaller fixes everywhere: a stray \"null\" in Nearword and Warmer, an unreadable ES button in Updraft, wording that promised a shop that isn't open yet in Spire and Asteroid Run, and many touch-screen hints that used to talk about keys.": "Arreglos más pequeños en todas partes: un \"null\" suelto en Nearword y Warmer, un botón ES ilegible en Updraft, textos que prometían una tienda que aún no abre en Spire y Asteroid Run, y muchos consejos de pantalla táctil que hablaban de teclas."
+  }
+}
