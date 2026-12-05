@@ -94,7 +94,7 @@
         if (tx > FX0 - 6 && tx < FX1 + 6 && tz > FZ0 - 6 && tz < FZ1 + 7) continue;
         if (Math.abs(tx - roadX(tz)) < 6 && tz > FZ1) continue; if (Math.abs(tz - DITCH) < 3.5 && tx < FX0) continue;
         if (Math.hypot(tx + 52, tz + 66) < 6 || Math.hypot(tx + 46, tz - 70) < 5) continue;
-        if (rnd() < 0.28) { b.blob('hedge', 1.1 + rnd() * 0.9, tx, 0.6, tz, { i: trees, sy: 0.75, col: 0.45 + rnd() * 0.5 }); b.col(tx, 0.8, tz, 1.6, 1.6, 1.6, 'leaf', true); continue; }
+        if (rnd() < 0.28) { PR.bush(b, 1.1 + rnd() * 0.9, tx, tz, 0.45 + rnd() * 0.5); b.col(tx, 0.8, tz, 1.6, 1.6, 1.6, 'leaf', true); continue; }
         PR.tree(b, tx, tz, 0.95 + rnd() * 0.55, false, 'woods'); trees++;
         if (rnd() < 0.25) { const a = rnd() * 6; b.cyl('bark', 0.18, 0.22, 3 + rnd() * 2, tx + Math.cos(a) * 3, 0.2, tz + Math.sin(a) * 3, { rz: Math.PI / 2, ry: a, seg: 8, col: 0.7 }); }
       }

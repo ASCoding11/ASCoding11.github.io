@@ -34,16 +34,50 @@
       if (!gone) b.add(LOW ? new THREE.BoxGeometry(t + 0.08 + jit(0.06), 0.13 + rnd() * 0.07, len / n * 0.93) : MO.chamferBox(t + 0.08 + jit(0.06), 0.13 + rnd() * 0.07, len / n * 0.93, 0.04), mat, xf(x1 + (x2 - x1) * u, h + 0.06, z1 + (z2 - z1) * u, jit(0.06), a + jit(0.05), jit(0.09)), 0.8 + rnd() * 0.4); }
     b.colSeg(x1, z1, x2, z2, t, 0, h + 0.13, 'stone');
   };
+  /* a long lumpy mass along local z (len long, w its half width, hh its half height): a tube pushed in and out by
+     noise along it and round it, its top rising and falling, its ends rounded off. rough is how lumpy (1 for leaves,
+     less for an earth bank; foliage shades it like leaves, half leaves out its underside); its numbers come from q.
+     Returns the geometry and at(al, cx, up, out), the point on its surface (times out) al along it and round it at
+     (cx, up) (a unit circle across it), for putting leaf cards on it. */
+  function mound(len, w, hh, q, rough, seg, rad, foliage, half) {
+    const o = q() * 90, o2 = q() * 90, o3 = q() * 90, E = 1.1;
+    const end = (al) => { const d = MO.clamp((len / 2 - Math.abs(al)) / E, 0, 1); return Math.sqrt(d * (2 - d)); };      // a quarter circle
+    const f = (al, cx, up) => 1 + rough * (0.75 * (MO.fbm(al * 0.42 + o + cx * 0.7, up * 0.7 + o2, 3) - 0.44) + 0.5 * (MO.fbm(al * 1.9 + o2 + cx * 1.3, up * 1.3 + o, 2) - 0.375));
+    const top = (al) => rough * hh * 0.45 * (MO.fbm(al * 0.2 + o3, 3.3, 3) - 0.44);      // the line of the top, rising and falling along it
+    const at = (al, cx, up, out) => { const k = f(al, cx, up) * end(al) * (out || 1); return [cx * w * k, up * hh * k + top(al) * Math.max(0, up) * end(al)]; };
+    const g = half ? new THREE.CylinderGeometry(1, 1, len, rad, seg, true, PI / 2 - 0.6, PI + 1.2) : new THREE.CylinderGeometry(1, 1, len, rad, seg, true), p = g.attributes.position, V = new THREE.Vector3();
+    for (let k = 0; k < p.count; k++) { V.fromBufferAttribute(p, k);
+      const cx = V.x, up = -V.z, al = MO.clamp(V.y, -len / 2, len / 2), r = at(al, cx, up), e = f(al, cx, up), tip = 1 - end(al);
+      p.setXYZ(k, r[0], r[1], al);
+      if (foliage) leafy(g, k, V.set(r[0] * 2, r[1] * 2, al), cx / w, up / hh, Math.sign(al) * tip * 2.5, 0.9, (0.5 + 0.7 * MO.clamp((e - 0.8) / 0.45, 0, 1)) * (0.7 + 0.3 * Math.max(0, up)));
+      else leafy(g, k, V.set(r[0] * 3, r[1] * 3, al * 1.5), cx / w, up / hh, Math.sign(al) * tip * 2.5, 0.3, (0.45 + 0.55 * MO.clamp((up + 0.35) / 0.9, 0, 1)) * (0.75 + 0.9 * (e - 1)) * (0.6 + 0.8 * MO.fbm(al * 0.7 + o3, cx * 1.5 + up, 2))); }
+    return { g: g, at: at };
+  }
   PR.hedge = (b, x1, z1, x2, z2, h, t) => {
     h = h || 3.2; t = t || 2.2;
-    const len = hyp(x2 - x1, z2 - z1), a = Math.atan2(x2 - x1, z2 - z1), mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
-    b.add(MO.chamferBox(t * 1.05, 1.2, len + 0.6, 0.5), 'grass', xf(mx, 0.45, mz, 0, a, 0), 0.55);
+    const len = hyp(x2 - x1, z2 - z1), a = Math.atan2(x2 - x1, z2 - z1), mx = (x1 + x2) / 2, mz = (z1 + z2) / 2, ax = (x2 - x1) / len, az = (z2 - z1) / len;
     const dxn = Math.cos(a), dzn = -Math.sin(a);       // across the hedge
-    b.add(MO.chamferBox(t * 0.5, h - 1.35, len + 0.3, 0.25), 'hedge', xf(mx, 0.95 + (h - 1.35) / 2, mz, 0, a, 0), 0.1);
-    const n = Math.ceil(len * 26);      // the same draws from the shared stream on every quality: Low builds every other card, larger
-    for (let i = 0; i < n; i++) { const u = rnd(), th = -0.5 + rnd() * 4.14, lat = Math.cos(th) * t * 0.42, up = Math.max(-0.2, Math.sin(th)), y = 1.05 + up * (h - 1.5) + (h - 1.5) * 0.25 * (1 - Math.abs(Math.cos(th))) + jit(0.4) + (rnd() < 0.06 ? 0.7 : 0);
-      const sz = (0.8 + rnd() * 0.6) * (LOW ? 1.3 : 1), cx = x1 + (x2 - x1) * u + dxn * lat + jit(0.3), cz = z1 + (z2 - z1) * u + dzn * lat + jit(0.3), c = 0.45 + rnd() * 0.9;
-      if (!LOW || i % 2 === 0) b.card('leafcard', sz, cx, Math.max(0.7, y), cz, dxn * Math.cos(th), 0.3 + up, dzn * Math.cos(th), c); }
+    // the shapes take their numbers from a stream of their own (seeded from where the hedge is): the shared stream is
+    // drawn exactly as before, so nothing built after a hedge moves
+    const q = MO.rng((Math.imul(Math.round(mx * 10), 73856093) ^ Math.imul(Math.round(mz * 10), 19349663) ^ Math.round(len * 100)) >>> 0);
+    const cy = 0.95 + (h - 1.35) / 2, hh = (h - 1.35) / 2 + 0.15;      // (both shapes first, so they are the same on every quality)
+    const bank = mound(len + 0.6, t * 0.56, 0.78, q, 0.6, Math.ceil(len / (LOW ? 2.4 : 0.9)), LOW ? 4 : 8, false, true);
+    const body = mound(len + 0.3, t * 0.33, hh, q, 1, Math.ceil(len / (LOW ? 1.2 : 0.6)), LOW ? 6 : 9, true);
+    b.add(bank.g, 'grass', xf(mx, 0.3, mz, 0, a, 0), 0.42);
+    for (let i = 0, nb = Math.ceil(len * (LOW ? 2.5 : 6)); i < nb; i++) {      // brambles and weeds over the bank's upper side
+      const side = i & 1 ? 1 : -1, al = (q() - 0.5) * len, th = 0.25 + q() * 0.85, cx = side * Math.cos(th), up = Math.sin(th), r = bank.at(al, cx, up, 1.03);
+      const sz = (0.55 + q() * 0.45) * (LOW ? 1.4 : 1), y = 0.3 + r[1];
+      b.card('leafcard', sz, mx + ax * al + dxn * r[0], y, mz + az * al + dzn * r[0], dxn * cx, 0.3 + up * 0.7, dzn * cx, 0.22 + q() * 0.4); }
+    b.add(body.g, 'hedge', xf(mx, cy, mz, 0, a, 0), 0.17);
+    const n = Math.ceil(len * 26);      // the same draws from the shared stream as before, on every quality: Low builds every other card, larger
+    for (let i = 0; i < n; i++) { const u = rnd(), th = -0.5 + rnd() * 4.14, jy = jit(0.4), sprig = rnd() < 0.06;
+      const sz = (0.9 + rnd() * 0.6) * (LOW ? 1.3 : 1), ja = jit(0.3), jl = jit(0.3), c = 0.3 + rnd() * 0.55;
+      if (LOW && i % 2) continue;
+      // round the body from low on one side to low on the other (the lowest cards hang over the top of the bank)
+      const tw = -0.9 + (th + 0.5) * (PI + 1.8) / 4.14, cx = Math.cos(tw), up = Math.max(-0.8, Math.sin(tw)), al = (u - 0.5) * len + ja, r = body.at(al, cx, up, 1.02);
+      const lat = r[0] + jl * 0.4, y = cy + r[1] + jy * 0.25 + (sprig ? 0.45 : 0);
+      if (y < 0.9) continue;
+      b.card('leafcard', sz, mx + ax * al + dxn * lat, y, mz + az * al + dzn * lat, dxn * cx, 0.15 + up * 0.85, dzn * cx, c * (0.95 - 0.2 * Math.max(0, up))); }
     b.colSeg(x1, z1, x2, z2, t * 0.75, 0, 1.15, 'dirt');
     b.colSeg(x1, z1, x2, z2, t * 0.7, 1.15, h - 0.2, 'leaf', true);
   };
@@ -110,12 +144,12 @@
   /* a branch along points: MO.tube's shape, with fewer segments on Low */
   const limb = (pts, r, seg) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(q[0], q[1], q[2]))), LOW ? Math.max(3, pts.length * 2 - 1) : Math.max(4, pts.length * 4), r, LOW ? 4 : seg, false);
   /* one mass of leaves with leaf cards over the half that faces out from the crown's middle (ox, oy, oz) */
-  function clump(b, q, s, cx, cy, cz, r, sy, ox, oy, oz, shade, cards) {
-    b.add(lump(Math.floor(q() * 6)), 'leaves', xf(cx, cy, cz, (q() - 0.5) * 0.4, q() * 6.28, 0, r, r * sy, r), 0.3 * shade);
+  function clump(b, q, s, cx, cy, cz, r, sy, ox, oy, oz, shade, cards, floor, mat, core, cm) {
+    const rc = r * (core || 1); b.add(lump(Math.floor(q() * 6)), mat || 'leaves', xf(cx, cy, cz, (q() - 0.5) * 0.4, q() * 6.28, 0, rc, rc * sy, rc), 0.3 * shade);
     for (let k = 0; k < cards; k++) {
       let dx = q() * 2 - 1, dy = q() * 2 - 1, dz = q() * 2 - 1; const l = Math.hypot(dx, dy, dz) || 1, e = r * (0.9 + q() * 0.25); dx /= l; dy /= l; dz /= l;
       if (dx * ox + dy * oy + dz * oz < 0) { dx = -dx; dy = -dy; dz = -dz; }
-      const sz = (1.3 + q() * 0.8) * s, y = cy + dy * e * sy, c = (0.45 + q() * 0.8) * shade; if (y - 0.45 * sz < 2.5 * s) continue;     // none below head height
+      const sz = (1.3 + q() * 0.8) * s, y = cy + dy * e * sy, c = (0.45 + q() * 0.8) * shade * (cm || 1); if (y - 0.45 * sz < (floor === undefined ? 2.5 * s : floor)) continue;     // none below head height (a tree's)
       b.card('leafcard', sz, cx + dx * e, y, cz + dz * e, dx, dy + 0.2, dz, c);
     }
   }
@@ -164,6 +198,21 @@
       b.add(whorl(i + Math.floor(q() * 4)), 'leaves', xf(x + (q() - 0.5) * 0.15 * s, y + hh * 0.5, z + (q() - 0.5) * 0.15 * s, (q() - 0.5) * 0.1, q() * 6.28, (q() - 0.5) * 0.1, r, hh, r), tint.map((c) => c * sh)); }
     b.add(whorl(3), 'leaves', xf(x, y0 + step * T + 0.9 * s, z, 0, q() * 6.28, 0, 0.35 * s, 1.8 * s, 0.35 * s), tint.map((c) => c * 1.15));
   }
+  /* a bush (r its radius): a leafy mass on top and a ring of four or five round it, with leaf cards over them. Its
+     numbers come from where it stands, so it draws nothing from the shared stream (the map gives it its collider), and
+     each mass has a stream of its own, so Low's bush is High's with three of the ring, each a little bigger with a few more cards.
+     Its masses are coloured by col, as the old one-ball bush was, and its cards a little less brightly than a tree's
+     share of that (cm 0.6), so the side facing the moon doesn't glare; the cards of the ring go right round their
+     masses and down to the ground, so a bush's outline is leafy all the way down. */
+  PR.bush = (b, r, x, z, col) => {
+    const q = MO.rng((Math.imul(Math.round(x * 10), 73856093) ^ Math.imul(Math.round(z * 10), 19349663) ^ 0x5bd1e995) >>> 0), sh = col / 0.3;
+    const own = () => MO.rng(Math.floor(q() * 4294967296) >>> 0), n = 4 + Math.floor(q() * 2), a0 = q() * 6.28;
+    clump(b, own(), 0.5, x, 0.5 + r * 0.25, z, r * 0.62, 0.85, 0, 1, 0, sh, 14, 0.2, 'hedge', 0.8, 0.6);      // the top
+    for (let i = 0; i < n; i++) {
+      const a = a0 + i * 6.283 / n + (q() - 0.5) * 0.6, d = r * (0.45 + q() * 0.15), rr = r * (0.44 + q() * 0.14), ca = Math.cos(a), sa = Math.sin(a), y = 0.3 + q() * 0.15, c = sh * (0.8 + q() * 0.35), qi = own();
+      if (LOW && i !== 0 && i !== Math.round(n / 3) && i !== Math.round(2 * n / 3)) continue;
+      clump(b, qi, 0.5, x + ca * d, y, z + sa * d, rr * (LOW ? 1.15 : 1), 0.9, ca, 0.15, sa, c, LOW ? 12 : 9, -0.15, 'hedge', 0.8, 0.6); }
+  };
   PR.tree = (b, x, z, s, bare, kind) => {
     s = s || 1; const h = (5.2 + rnd() * 2.4) * s, lx = jit(0.12), lz = jit(0.12), th = h * 0.55;
     const seed = rnd(); for (let i = 1; i < 12; i++) rnd();                                                  // the old tree's limbs
