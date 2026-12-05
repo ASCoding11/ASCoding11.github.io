@@ -167,6 +167,8 @@ header.hero{position:relative;isolation:isolate;padding:88px 0 96px;border-botto
 .eng a.big,.eng a.wide{grid-column:span 3}
 .eng .ph{position:relative;display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#0B0F16;border:1px solid var(--line)}
 .eng img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.eng picture,#work .cat-art picture{display:contents}   /* card pictures: smaller WebP copies (see README); the <picture> adds no box */
+.eng source,#work .cat-art source{display:none}          /* nor its <source> (it would become a grid cell) */
 .eng a.big img{transform:scale(1.25);transform-origin:62% 50%}
 .eng a:hover img{transform:scale(1.04)}
 .eng a.big:hover img{transform:scale(1.29)}
@@ -257,11 +259,11 @@ header.hero{position:relative;isolation:isolate;padding:88px 0 96px;border-botto
         </div>
       </div>
       <div class="eng">
-        <a class="big" href="https://ascoding11.github.io/Joukowsky-Dynamics/"><span class="ph"><img src="joukowsky-dynamics/preview.jpg" alt="" loading="lazy" style="object-position:62% 45%"></span><span class="cap"><span class="tag">Flying car</span><b>Joukowsky Dynamics</b><span>Wheels that swing up into ducted rotors</span></span></a>
-        <a class="wide" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/"><span class="ph"><img src="tideline/preview.jpg" alt="" loading="lazy" style="object-position:52% 50%"></span><span class="cap"><span class="tag">Satellite</span><b>Tideline</b><span>Radar for ports and shipping lanes</span></span></a>
-        <a href="harvest-steps/"><span class="ph"><img src="harvest-steps/preview.jpg" alt="" loading="lazy" style="object-position:58% 50%"></span><span class="cap"><span class="tag">Energy</span><b>Harvest Steps</b><span>Footstep-powered floor mat</span></span></a>
-        <a href="daedalus/"><span class="ph"><img src="daedalus/preview.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="cap"><span class="tag">Hardware</span><b>Project Daedalus</b><span>One-stick Bluetooth controller</span></span></a>
-        <a href="https://ascoding11.github.io/applied-robotics/"><span class="ph"><img src="applied-robotics/preview.jpg" alt="" loading="lazy" style="object-position:50% 62%"></span><span class="cap"><span class="tag">Robotics</span><b>Applied Robotics</b><span>Circuit sheets for a two-wheel rover</span></span></a>
+        <a class="big" href="https://ascoding11.github.io/Joukowsky-Dynamics/"><span class="ph"><picture><source type="image/webp" srcset="joukowsky-dynamics/preview-480.webp 480w, joukowsky-dynamics/preview-960.webp 960w, joukowsky-dynamics/preview-1440.webp 1440w, joukowsky-dynamics/preview-1920.webp 1920w" sizes="(max-width: 900px) calc(125vw - 40px), (max-width: 1211px) calc(62.5vw - 33px), 725px"><img src="joukowsky-dynamics/preview.jpg" alt="" width="1920" height="1200" loading="lazy" decoding="async" style="object-position:62% 45%"></picture></span><span class="cap"><span class="tag">Flying car</span><b>Joukowsky Dynamics</b><span>Wheels that swing up into ducted rotors</span></span></a>
+        <a class="wide" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/"><span class="ph"><picture><source type="image/webp" srcset="tideline/preview-480.webp 480w, tideline/preview-960.webp 960w, tideline/preview-1440.webp 1440w, tideline/preview-1920.webp 1920w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 1211px) calc(50vw - 26px), 580px"><img src="tideline/preview.jpg" alt="" width="1920" height="1200" loading="lazy" decoding="async" style="object-position:52% 50%"></picture></span><span class="cap"><span class="tag">Satellite</span><b>Tideline</b><span>Radar for ports and shipping lanes</span></span></a>
+        <a href="harvest-steps/"><span class="ph"><picture><source type="image/webp" srcset="harvest-steps/preview-480.webp 480w, harvest-steps/preview-960.webp 960w, harvest-steps/preview-1440.webp 1440w, harvest-steps/preview-1920.webp 1920w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 900px) calc(50vw - 24px), (max-width: 1211px) calc(33vw - 24px), 380px"><img src="harvest-steps/preview.jpg" alt="" width="1920" height="1200" loading="lazy" decoding="async" style="object-position:58% 50%"></picture></span><span class="cap"><span class="tag">Energy</span><b>Harvest Steps</b><span>Footstep-powered floor mat</span></span></a>
+        <a href="daedalus/"><span class="ph"><picture><source type="image/webp" srcset="daedalus/preview-480.webp 480w, daedalus/preview-960.webp 960w, daedalus/preview-1440.webp 1440w, daedalus/preview-1920.webp 1920w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 900px) calc(50vw - 24px), (max-width: 1211px) calc(33vw - 24px), 380px"><img src="daedalus/preview.jpg" alt="" width="1920" height="1200" loading="lazy" decoding="async" style="object-position:50% 50%"></picture></span><span class="cap"><span class="tag">Hardware</span><b>Project Daedalus</b><span>One-stick Bluetooth controller</span></span></a>
+        <a href="https://ascoding11.github.io/applied-robotics/"><span class="ph"><picture><source type="image/webp" srcset="applied-robotics/preview-480.webp 480w, applied-robotics/preview-960.webp 960w, applied-robotics/preview-1440.webp 1440w, applied-robotics/preview-1920.webp 1920w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 900px) calc(50vw - 24px), (max-width: 1211px) calc(33vw - 24px), 380px"><img src="applied-robotics/preview.jpg" alt="" width="1920" height="1200" loading="lazy" decoding="async" style="object-position:50% 62%"></picture></span><span class="cap"><span class="tag">Robotics</span><b>Applied Robotics</b><span>Circuit sheets for a two-wheel rover</span></span></a>
       </div>
     </div>
 
@@ -273,8 +275,8 @@ header.hero{position:relative;isolation:isolate;padding:88px 0 96px;border-botto
       <div class="cats">
         <article class="cat">
           <a class="cat-art" href="projects/" aria-label="See all web development projects" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-            <img src="hype-cycle-exchange/preview.png" alt="" loading="lazy" style="object-position:left top">
-            <img src="boxed/preview.jpg" alt="" loading="lazy" style="object-position:left top">
+            <picture><source type="image/webp" srcset="hype-cycle-exchange/preview-480.webp 480w, hype-cycle-exchange/preview-960.webp 960w, hype-cycle-exchange/preview-1440.webp 1440w, hype-cycle-exchange/preview-1920.webp 1920w" sizes="(max-width: 720px) calc(80vw - 61px), (max-width: 1211px) calc(40vw - 56px), 429px"><img src="hype-cycle-exchange/preview.png" alt="" width="1920" height="1200" loading="lazy" decoding="async" style="object-position:left top"></picture>
+            <picture><source type="image/webp" srcset="boxed/preview-480.webp 480w, boxed/preview-960.webp 960w, boxed/preview-1440.webp 1440w, boxed/preview-1920.webp 1920w" sizes="(max-width: 720px) calc(80vw - 61px), (max-width: 1211px) calc(40vw - 56px), 429px"><img src="boxed/preview.jpg" alt="" width="1920" height="1200" loading="lazy" decoding="async" style="object-position:left top"></picture>
           </a>
           <div class="body">
             <span class="count">2 projects · web applications</span>
@@ -289,8 +291,8 @@ header.hero{position:relative;isolation:isolate;padding:88px 0 96px;border-botto
         </article>
         <article class="cat">
           <a class="cat-art" href="productivity/" aria-label="See productivity tools" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-            <img src="docket/preview.jpg" alt="" loading="lazy" style="object-position:center top">
-            <img src="prompted/preview.jpg" alt="" loading="lazy" style="object-position:left top">
+            <picture><source type="image/webp" srcset="docket/preview-480.webp 480w, docket/preview-960.webp 960w, docket/preview-1440.webp 1440w, docket/preview-1920.webp 1920w" sizes="(max-width: 720px) calc(80vw - 61px), (max-width: 1211px) calc(40vw - 56px), 429px"><img src="docket/preview.jpg" alt="" width="1920" height="1200" loading="lazy" decoding="async" style="object-position:center top"></picture>
+            <picture><source type="image/webp" srcset="prompted/preview-480.webp 480w, prompted/preview-960.webp 960w, prompted/preview-1440.webp 1440w, prompted/preview-1920.webp 1920w" sizes="(max-width: 720px) calc(80vw - 61px), (max-width: 1211px) calc(40vw - 56px), 429px"><img src="prompted/preview.jpg" alt="" width="1920" height="1200" loading="lazy" decoding="async" style="object-position:left top"></picture>
           </a>
           <div class="body">
             <span class="count">2 tools · productivity</span>
@@ -456,7 +458,7 @@ header.hero{position:relative;isolation:isolate;padding:88px 0 96px;border-botto
       document.head.appendChild(st);cats.classList.add('with-games');
       card.className='cat';
       card.innerHTML='<a class="cat-art" href="'+BR+'" aria-label="Open the games">'+
-        ['rumble-karts','shell-crackers','slipstream'].map(function(g){return '<img src="'+BR+'m/thumbs/'+g+'.jpg" alt="" loading="lazy" style="object-position:center">'}).join('')+'</a>'+
+        ['rumble-karts','shell-crackers','slipstream'].map(function(g){return '<img src="'+BR+'m/thumbs/'+g+'.jpg" alt="" width="560" height="350" loading="lazy" decoding="async" style="object-position:center">'}).join('')+'</a>'+
         '<div class="body"><span class="count">20 games · most are multiplayer</span><h3>Games</h3>'+
         '<p>Original browser games for a computer or a phone. Make a party with friends, see who else is online, chat, send invites, and climb the leaderboards.</p>'+
         '<ul class="cat-list">'+
