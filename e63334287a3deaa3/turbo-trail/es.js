@@ -30,6 +30,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'room code': 'código de sala', 'Play in room': 'Jugar en la sala', 'Advertisement': 'Publicidad',
   'of 75 stars': 'de 75 estrellas', 'gold medals': 'medallas de oro', 'best full run': 'mejor carrera completa', 'sum of bests': 'suma de récords',
   'Garage': 'Garaje', 'Speed': 'Velocidad', 'Sensitivity': 'Sensibilidad', 'Camera sensitivity': 'Sensibilidad de la cámara',
+  'Sound volume': 'Volumen del sonido', 'Music volume': 'Volumen de la música',
   'Invert Y': 'Invertir Y', 'Off': 'No', 'On': 'Sí', 'Camera': 'Cámara', 'Follows you': 'Te sigue', 'Free': 'Libre',
   'Best ghost': 'Fantasma del récord', 'Graphics': 'Gráficos', 'Fast': 'Rápidos', 'Pretty': 'Lindos', 'Language': 'Idioma',
   ': reach the portal at the end of each level. Your time starts when you start moving, and a fall or anything glowing red sends you straight back to the start of the level.':

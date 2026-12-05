@@ -127,6 +127,13 @@ h1 span{color:var(--hot);display:block}
 .trails button[aria-pressed="true"]{background:var(--volt)}
 .trails button:disabled{opacity:.55}
 .trails button small{font-size:10px;color:var(--ink-2);white-space:nowrap}
+/* hover feedback on the small option buttons (mouse only, so taps on phones don't leave them lit) */
+@media (hover:hover){
+  .seg button:hover:not(:disabled):not([aria-pressed="true"]){background:var(--paper-2)}
+  .trails button:hover:not(:disabled):not([aria-pressed="true"]){background:var(--paper-2);transform:translateY(-1px);box-shadow:0 3px 0 var(--ink)}
+  .swatches button:hover{transform:translateY(-1px);box-shadow:0 3px 0 var(--ink)}
+}
+.trails button:active:not(:disabled),.swatches button:active{transform:translateY(1px);box-shadow:0 1px 0 var(--ink)}
 
 /* ---------- level select ---------- */
 .wide{max-width:780px;margin:0 auto}
@@ -272,8 +279,9 @@ body.touch #banner span{font-size:13px}
   body.touch #split{top:calc(112px + env(safe-area-inset-top,0px))}
   body.touch #banner{top:calc(150px + env(safe-area-inset-top,0px))}
   body.touch #targets{top:calc(8px + env(safe-area-inset-top,0px))}
-  body.touch #feed{top:calc(150px + env(safe-area-inset-top,0px))}
-  body.touch #race{top:calc(150px + env(safe-area-inset-top,0px))}
+  /* below the banner (medal and title, about 60px tall), so an unlock message never sits on top of it */
+  body.touch #feed{top:calc(218px + env(safe-area-inset-top,0px))}
+  body.touch #race{top:calc(218px + env(safe-area-inset-top,0px))}
 }
 @media (orientation:portrait) and (max-width:359px){
   body.touch #top{left:calc(50% - 16px)}
@@ -370,8 +378,8 @@ body.touch #banner span{font-size:13px}
         <div class="setting"><span>Invert Y</span><div class="seg" id="invY"><button type="button" data-v="0">Off</button><button type="button" data-v="1">On</button></div></div>
         <div class="setting"><span>Camera</span><div class="seg" id="followSeg"><button type="button" data-v="1">Follows you</button><button type="button" data-v="0">Free</button></div></div>
         <div class="setting"><span>Best ghost</span><div class="seg" id="ghostSeg"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div>
-        <div class="setting"><span>Sound</span><input id="vol" type="range" min="0" max="1" step=".05"><output id="volOut">70</output></div>
-        <div class="setting"><span>Music</span><input id="mus" type="range" min="0" max="1" step=".05"><output id="musOut">40</output></div>
+        <div class="setting"><span>Sound</span><input id="vol" type="range" min="0" max="1" step=".05" aria-label="Sound volume"><output id="volOut">70</output></div>
+        <div class="setting"><span>Music</span><input id="mus" type="range" min="0" max="1" step=".05" aria-label="Music volume"><output id="musOut">40</output></div>
         <div class="row" style="margin-top:12px"><span style="font-weight:800;font-size:14px;min-width:92px">Graphics</span><div class="seg" id="gfxSeg"><button type="button" data-q="low">Fast</button><button type="button" data-q="high">Pretty</button></div></div>
         <div class="row" style="margin-top:12px"><button class="btn sm alt" id="keysMenu" type="button">Controls</button><div data-lang-toggle></div></div>
         <details>
@@ -414,10 +422,10 @@ body.touch #banner span{font-size:13px}
         <div class="row"><span style="min-width:62px">Course</span><div class="seg" id="setCourse" style="flex-wrap:wrap"><button type="button" data-v="r">Random world</button><button type="button" data-v="mix">Mix of 5</button><button type="button" data-v="all">All 25</button></div></div>
         <div class="row"><button class="btn sm hot" id="newRace" type="button">New race now</button></div>
       </div>
-      <div class="setting"><span>Sensitivity</span><input id="sens2" type="range" min=".3" max="2.5" step=".05" aria-label="Camera sensitivity"></div>
+      <div class="setting"><span>Sensitivity</span><input id="sens2" type="range" min=".3" max="2.5" step=".05" aria-label="Camera sensitivity"><output id="sensOut2">1.00</output></div>
       <div class="setting"><span>Camera</span><div class="seg" id="followSeg2"><button type="button" data-v="1">Follows you</button><button type="button" data-v="0">Free</button></div></div>
-      <div class="setting"><span>Sound</span><input id="vol2" type="range" min="0" max="1" step=".05"></div>
-      <div class="setting"><span>Music</span><input id="mus2" type="range" min="0" max="1" step=".05"></div>
+      <div class="setting"><span>Sound</span><input id="vol2" type="range" min="0" max="1" step=".05" aria-label="Sound volume"><output id="volOut2">70</output></div>
+      <div class="setting"><span>Music</span><input id="mus2" type="range" min="0" max="1" step=".05" aria-label="Music volume"><output id="musOut2">40</output></div>
       <div class="row" style="margin-top:12px"><button class="btn sm alt" id="keysPause" type="button">Controls</button><div data-lang-toggle></div></div>
     </div>
   </section>
@@ -2497,11 +2505,12 @@ document.addEventListener('mousemove',e=>{
 canvas.addEventListener('mousedown',e=>{initAudio();if(!playing()||touchUI||G.pauseOpen||G.overlay)return;if(!locked()){requestLock();G.drag=[e.clientX,e.clientY]}});
 addEventListener('mouseup',()=>{G.drag=null});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('wheel',e=>{if(!playing()||G.pauseOpen)return;zoomBy(e.deltaY>0?1:-1)},{passive:true});
+addEventListener('wheel',e=>{if(!playing()||G.pauseOpen||G.overlay)return;zoomBy(e.deltaY>0?1:-1)},{passive:true});
 addEventListener('keydown',e=>{
   const tag=e.target&&e.target.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'){if(e.key==='Escape')e.target.blur();return}
   if(KB.busy())return;
   initAudio();
+  if(e.code==='Escape'&&G.overlay==='levelsMenu'){$('lvlBack').click();return}
   if(!playing())return;
   const c=e.code;
   if(c==='Escape'){if(G.pauseOpen){if(performance.now()-pauseShownAt>350)resume()}else if(G.overlay!=='results'||G.mode==='online')showPause();return}
@@ -2656,9 +2665,9 @@ $('restartRunBtn').onclick=()=>{resume();restartRun()};
 $('leave').onclick=toMenu;
 $('name').value=myName;$('name').addEventListener('input',()=>{myName=cleanName($('name').value);store.raw('name',myName);if(Net.refs)Net.upd({n:myName||'Runner'})});
 $('room').value=store.get('room','');
-const setSens=v=>{v=+v;if(!isFinite(v))return;sens=clamp(v,.3,2.5);store.set('sens',sens);$('sensOut').textContent=sens.toFixed(2);$('sens').value=sens;$('sens2').value=sens};
-const setVol=v=>{volume=+v;store.set('vol',volume);$('volOut').textContent=Math.round(volume*100);$('vol').value=volume;$('vol2').value=volume;if(sfxBus)sfxBus.gain.value=volume};
-const setMus=v=>{musVol=+v;store.set('mus',musVol);$('musOut').textContent=Math.round(musVol*100);$('mus').value=musVol;$('mus2').value=musVol;if(musBus)musBus.gain.value=musVol*.5};
+const setSens=v=>{v=+v;if(!isFinite(v))return;sens=clamp(v,.3,2.5);store.set('sens',sens);$('sensOut').textContent=$('sensOut2').textContent=sens.toFixed(2);$('sens').value=sens;$('sens2').value=sens};
+const setVol=v=>{volume=+v;store.set('vol',volume);$('volOut').textContent=$('volOut2').textContent=Math.round(volume*100);$('vol').value=volume;$('vol2').value=volume;if(sfxBus)sfxBus.gain.value=volume};
+const setMus=v=>{musVol=+v;store.set('mus',musVol);$('musOut').textContent=$('musOut2').textContent=Math.round(musVol*100);$('mus').value=musVol;$('mus2').value=musVol;if(musBus)musBus.gain.value=musVol*.5};
 const setInvY=on=>{invY=!!on;store.set('invY',invY);for(const b of $('invY').children)b.setAttribute('aria-pressed',String(+b.dataset.v===+invY))};
 const setFollow=on=>{follow=!!on;store.set('follow',follow);for(const id of ['followSeg','followSeg2'])for(const b of $(id).children)b.setAttribute('aria-pressed',String(+b.dataset.v===+follow))};
 const setGhost=on=>{ghostOn=!!on;store.set('ghost',ghostOn);for(const b of $('ghostSeg').children)b.setAttribute('aria-pressed',String(+b.dataset.v===+ghostOn))};
@@ -2679,6 +2688,9 @@ function applyQuality(){
 }
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});
 document.addEventListener('visibilitychange',()=>{if(!actx)return;try{(document.hidden?actx.suspend():actx.resume()).catch(()=>{})}catch(e){}});
+// Leaving the tab (or switching apps on a phone) mid-level opens the pause card, so you come back to Resume instead of
+// mid-jump. Computers with the mouse captured already pause when the capture ends; races online keep going as before.
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing()&&G.mode!=='online'&&!G.pauseOpen&&!G.overlay&&!KB.busy())showPause()});
 addEventListener('pagehide',()=>{if(Net.refs)Net.leave();saveProg()});
 function showAd(id){
   if(!AD_SLOT)return;
