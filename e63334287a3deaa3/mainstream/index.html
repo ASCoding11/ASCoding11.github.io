@@ -30,7 +30,7 @@
 #river .dry{stroke:rgba(241,247,255,.28);stroke-width:1.5;stroke-dasharray:3 5;fill:none;vector-effect:non-scaling-stroke}
 #river .w.in{animation:fill .5s ease-out}
 @keyframes fill{from{opacity:0}to{opacity:1}}
-#reach{display:flex;gap:3px;margin-top:-4px;font:800 10px/1 var(--f-u);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+#reach{display:flex;gap:3px;margin-top:0;font:800 10px/1 var(--f-u);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 #reach span{text-align:center;white-space:nowrap;overflow:hidden}
 #reach span.on{color:var(--sun)}
 #reach b{color:var(--ink-2);font-weight:800}
@@ -59,6 +59,8 @@
 .clock.low i{background:var(--coral)}
 .clock .secs{font:700 22px/1 var(--f-d);font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
 .clock.low .secs{color:var(--coral)}
+.clock .secs.beat{animation:beat .35s ease-out}
+@keyframes beat{40%{transform:scale(1.22)}}
 #f{display:flex;gap:8px}
 #ans{flex:1;min-width:0;height:52px;border-radius:14px;border:2px solid var(--line);background:rgba(4,17,31,.7);color:var(--ink);font:800 20px var(--f-u);padding:0 14px;outline:none;-webkit-appearance:none;appearance:none}
 #ans:focus{border-color:var(--aqua)}
@@ -77,6 +79,10 @@
 .verdict b{display:block;font:700 18px/1.2 var(--f-d)}
 .verdict span{display:block;font:700 13px/1.35 var(--f-u);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis}
 .verdict em{font:700 24px/1 var(--f-d);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict.in{animation:pop .32s cubic-bezier(.3,1.5,.6,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+.mode .info b.bump{display:inline-block;animation:bump .4s ease-out}
+@keyframes bump{35%{transform:scale(1.25);color:var(--aqua)}}
 .verdict.v1{background:linear-gradient(90deg,rgba(79,227,193,.26),rgba(88,183,255,.16))}
 .verdict.v1 b,.verdict.v1 em{color:var(--aqua)}
 .verdict.v2 b,.verdict.v2 em{color:var(--water)}
@@ -110,7 +116,7 @@ html[lang="es"] .board li.me .an::after{content:' · tú'} /* Spanish (lang.js s
 .end h2.band.low{color:var(--sun)}
 .sum{display:grid;gap:4px;margin:2px 0 0;padding:0}
 .sum details{border-radius:10px;background:rgba(255,255,255,.045)}
-.sum summary{list-style:none;display:grid;grid-template-columns:20px minmax(0,1fr) auto 52px;align-items:center;gap:8px;padding:7px 10px 7px 8px;cursor:pointer;min-height:44px}
+.sum summary{list-style:none;display:grid;grid-template-columns:20px minmax(0,1fr) auto 52px 12px;align-items:center;gap:8px;padding:7px 10px 7px 8px;cursor:pointer;min-height:44px}
 .sum summary::-webkit-details-marker{display:none}
 .sum .n{font:700 13px/1 var(--f-d);color:var(--ink-3);text-align:center}
 .sum .qa{min-width:0}
@@ -122,6 +128,10 @@ html[lang="es"] .board li.me .an::after{content:' · tú'} /* Spanish (lang.js s
 .chip.c2{background:rgba(88,183,255,.28);color:#d7ecff}
 .sum summary>b{font:700 15px/1 var(--f-d);text-align:right;font-variant-numeric:tabular-nums}
 .sum details[open] summary{border-bottom:1px solid var(--line)}
+.sum summary::after{content:'';width:7px;height:7px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.sum details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.sum summary:focus-visible{outline:2px solid var(--aqua);outline-offset:-2px;border-radius:10px}
+@media (hover:hover){.sum summary:hover{background:rgba(255,255,255,.05);border-radius:10px}.sum summary:hover::after{border-color:var(--ink-2)}}
 .sum details .board{padding:8px}
 .sum details .note{padding:0 10px 8px}
 
@@ -165,9 +175,10 @@ html[lang="es"] .board li.me .an::after{content:' · tú'} /* Spanish (lang.js s
   .asking .card{position:relative}
 }
 @media (max-width:640px){#wrap{padding-top:10px}}
-@media (max-width:380px){.q{font-size:22px}.nx{margin:0 -12px;padding:8px 12px 12px}.card{padding:12px}.end .big b{font-size:38px}.sum summary{grid-template-columns:18px minmax(0,1fr) auto 46px;gap:6px}}
+@media (max-width:380px){.q{font-size:22px}.nx{margin:0 -12px;padding:8px 12px 12px}.card{padding:12px}.end .big b{font-size:38px}.sum summary{grid-template-columns:18px minmax(0,1fr) auto 46px 10px;gap:6px}}
 @media (prefers-reduced-motion:reduce){
-  #river .w.in,.board.in li,#ans.no{animation:none}
+  #river .w.in,.board.in li,#ans.no,.verdict.in,.clock .secs.beat,.mode .info b.bump{animation:none}
+  .sum summary::after{transition:none}
 }
 </style>
 </head>
@@ -392,7 +403,9 @@ const S = K.shell({
   shareText: () => st && st.done ? shareText() : null,
   onModal: open => { document.body.classList.toggle('paused', !!open); T.last = 0; if (!open && st && st.phase === 'ask') focusAns(); }
 });
-const mb = K.modeBar($('modeSlot'), m => start(m));
+// Tapping the mode that is already on in the middle of a run does nothing (it used to throw a practice run away,
+// or send a daily prompt back to the start card); once a run is over it still starts afresh.
+const mb = K.modeBar($('modeSlot'), m => { if (st && st.mode === m && (st.phase === 'ask' || st.phase === 'reveal') && (m === 'free' || st.day === K.today())) return; start(m); });
 const stage = $('stage'), river = $('river'), reach = $('reach'), wrap = $('wrap');
 const total = () => st.res.reduce((a, x) => a + x.p, 0);
 
@@ -442,7 +455,8 @@ function paintClock() {
   const left = Math.max(0, T.left), secs = Math.ceil(left / 1000);
   c.querySelector('i').style.transform = 'scaleX(' + (left / (SECS * 1000)).toFixed(4) + ')';
   if (secs !== T.shown) {
-    T.shown = secs; c.querySelector('.secs').textContent = secs; c.classList.toggle('low', secs <= 10);
+    T.shown = secs; const se = c.querySelector('.secs'); se.textContent = secs; c.classList.toggle('low', secs <= 10);
+    if (secs >= 1 && secs <= 5 && !paused()) { se.classList.remove('beat'); void se.offsetWidth; se.classList.add('beat'); }
     c.setAttribute('aria-label', TR('{n} seconds left', { n: secs }));
     saveDay();
   }
@@ -553,7 +567,7 @@ function render(fresh) {
   wrap.classList.toggle('asking', st.phase === 'ask');
   const n = st.picks.length;
   if (n < RUN) { stage.appendChild(h('div', { class: 'card intro' }, [h('h2', { text: 'The prompts didn\'t load' }), h('p', { text: 'Check your connection and reload the page.' })])); mb.info.textContent = ''; return; }
-  mb.info.innerHTML = st.phase === 'intro' && !st.res.length ? '' : '<b>' + fmt(total()) + '</b> ' + TR('pts');
+  mb.info.innerHTML = st.phase === 'intro' && !st.res.length ? '' : '<b' + (fresh != null && st.phase === 'reveal' && st.res[st.k].p > 0 && !reduced() ? ' class="bump"' : '') + '>' + fmt(total()) + '</b> ' + TR('pts');
 
   if (st.phase === 'intro') {
     const daily = st.mode === 'daily', going = st.res.length > 0 || st.left != null;
@@ -597,7 +611,7 @@ function render(fresh) {
     stage.appendChild(h('div', { class: 'card' }, [
       h('div', { class: 'meta' }, [h('span', { text: TR('Prompt {a} of {b}', { a: k + 1, b: RUN }) }), h('span', { html: TR('Counts <b>×{m}</b>', { m: MULT[k] }) })]),
       h('h2', { class: 'q sm', text: p.q, 'data-noi18n': '' }),
-      h('div', { class: 'verdict ' + vc, role: 'status' }, [
+      h('div', { class: 'verdict ' + vc + (fresh != null && !reduced() ? ' in' : ''), role: 'status' }, [
         h('div', null, [h('b', { text: placeText(r.r) }), h('span', { 'data-noi18n': '', text: r.r >= 0 ? TR('You said {a}', { a: r.a }) : TR(r.r === -1 ? 'No answer given' : 'The clock ran out') })]),
         h('em', { text: '+' + fmt(r.p) })]),
       boardEl(p, k, r, fresh != null),
