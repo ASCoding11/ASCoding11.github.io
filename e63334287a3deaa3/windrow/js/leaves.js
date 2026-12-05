@@ -8,12 +8,23 @@
    - a leaf is two triangles: a flat card with one of four leaf shapes cut out of it by a small texture drawn here.
    They are drawn as instanced meshes, one per area and leaf shape, so a whole area is four draw calls. Each mesh keeps
    its leaves in the order of the 4 m tile they started in, and only the tiles where something moved are sent to the
-   graphics card each frame. */
+   graphics card each frame.
+   Stories can do more with the leaves through `leaves.X` (the extension object: the arrays, the cells, and helpers
+   to wake, move, hold and release leaves), WR.leafHooks (a force on every awake leaf, and functions run every step),
+   moving water (WR.flow: leaves drift with its current and never sleep while it carries them), nets (collectors that
+   keep the leaves until someone empties them) and leaves that are HELD (up a tree, in a beak: they count as not cleared
+   but are not on the ground and are not drawn until released). The story notes describe all of it. */
 (function () {
   'use strict';
-  var WR = window.WR, CELL = WR.CELL, GW = WR.GW, GH = WR.GH, X0 = WR.X0, Z0 = WR.Z0;
+  var WR = window.WR, CELL = WR.CELL, GW = WR.GW, GH = WR.GH, X0 = WR.X0, Z0 = WR.Z0, PLAN = WR.PLAN;
   var CAP = 26, HARD = 40, LH = 0.014, BASE = 0.024, MAXSTEP = 0.22;
-  var DEAD = 0, SLEEP = 1, AWAKE = 2, TOBAG = 3, SINK = 4;
+  var DEAD = 0, SLEEP = 1, AWAKE = 2, TOBAG = 3, SINK = 4, HELD = 5;
+  var SAVE_GONE = 65535, SAVE_HELD = 65534;   // saved instead of a position: gone for good; held (the next number is who holds it)
+  // what a story adds to every step: force(i, dt, X) runs for each awake leaf on the ground or in the air (change X.vx,
+  // X.vy, X.vz); each function in step runs once a step as step(dt, X). Register them from a plan hook (onLoad).
+  var HOOKS = WR.leafHooks = { force: null, step: [] };
+  // nets that are full are blocked for the leaves (WR.block); the handles live here, shared by every Leaves
+  var netH = [];
   var TILE = 4, TW = Math.ceil(GW * CELL / TILE), TH = Math.ceil(GH * CELL / TILE), TILES = TW * TH;
   // half outlines (x across, z along), mirrored to make each shape
   var SHAPES = [
@@ -50,11 +61,14 @@
   }
   function leafMaterial() { return new THREE.MeshLambertMaterial({ map: leafAtlas(), alphaTest: 0.45, side: THREE.DoubleSide }); }
 
-  function Leaves(scene, state, mul) {
+  // carry: what the Leaves this one replaces held (heldTally()), so a change of quality keeps it held
+  function Leaves(scene, state, mul, carry) {
     var self = this, A = WR.AREAS, solid = WR.solid, gtype = WR.gtype, inlet = WR.inlet, FR = WR.GROUND_FRICTION, c0;
-    // open ground of each area in square metres, and so how many leaves it gets at this quality (`mul` a square metre)
-    var open = A.map(function () { return 0; });
-    for (c0 = 0; c0 < GW * GH; c0++) if (!solid[c0] && WR.areaOf[c0] >= 0 && inlet[c0] < 0) open[WR.areaOf[c0]] += CELL * CELL;
+    var flow = WR.flow, curX = WR.curX, curZ = WR.curZ, CH = WR.CHUTES;
+    // open ground of each area in square metres, and so how many leaves it gets at this quality (`mul` a square metre).
+    // Blocks placed during play do not change it (so saved leaves still fit), nor do gate gaps unless the plan says so.
+    var open = A.map(function () { return 0; }), gateCell = WR.gateCell, gates = !!PLAN.countGateCells, rs = WR.runtimeSolid, sOk = PLAN.scatterOk;
+    for (c0 = 0; c0 < GW * GH; c0++) if ((!solid[c0] || rs(c0)) && WR.areaOf[c0] >= 0 && inlet[c0] < 0 && (gates || !gateCell[c0]) && (!sOk || sOk(c0))) open[WR.areaOf[c0]] += CELL * CELL;
     var counts = open.map(function (m2, i) { return Math.max(40, Math.round(m2 * mul * (A[i].dense || 1))); }), N = counts.reduce(function (s, v) { return s + v; }, 0);
     this.N = N; this.counts = counts; this.mul = mul; this.scene = scene; this.open = open;
     this.w = A.map(function (a, i) { return a.units / counts[i]; });        // acorn worth of one leaf, before upgrades
@@ -64,7 +78,7 @@
     var vx = new Float32Array(N), vy = new Float32Array(N), vz = new Float32Array(N);
     var yaw = new Float32Array(N), pit = new Float32Array(N), rol = new Float32Array(N), spin = new Float32Array(N), rp = new Float32Array(N), rr = new Float32Array(N);
     var scl = new Float32Array(N), off = new Float32Array(N), idle = new Float32Array(N), tmr = new Float32Array(N);
-    var st = this.st = new Uint8Array(N), area = this.area = new Uint8Array(N), rank = new Uint8Array(N), aux = new Int16Array(N), shape = new Uint8Array(N);
+    var st = this.st = new Uint8Array(N), area = this.area = new Uint8Array(N), rank = new Uint8Array(N), aux = new Int16Array(N), shape = new Uint8Array(N), holder = new Uint16Array(N);
     var lcell = new Int32Array(N).fill(-1), next = new Int32Array(N), prev = new Int32Array(N), aidx = new Int32Array(N).fill(-1);
     var meshOf = new Uint8Array(N), slot = new Uint16Array(N), tileOf = new Uint16Array(N);
     var head = new Int32Array(GW * GH).fill(-1), cnt = this.cnt = new Uint8Array(GW * GH);
@@ -73,6 +87,11 @@
     var meshes = this.meshes = [], meshDirty = [], tileDirty = [], tileStart = [], mat = leafMaterial(), geos = [0, 1, 2, 3].map(leafGeo);
     this.touched = A.map(function () { return false; });
     function cellOf(x, z) { var ci = Math.floor((x - X0) / CELL), cj = Math.floor((z - Z0) / CELL); return (ci < 0 || cj < 0 || ci >= GW || cj >= GH) ? -1 : ci + cj * GW; }
+    var firstOf = this.firstOf = [], heldN = {};
+    (function () { var f = 0; counts.forEach(function (n, i) { firstOf[i] = f; f += n; }); })();
+    // units waiting to be paid for an area: in the sack, and in any net
+    function pend(ai) { var u = state.bagUnits[ai] || 0, nets = state.nets; if (nets) for (var k = 0; k < nets.length; k++) if (nets[k] && nets[k].u) u += nets[k].u[ai] || 0; return u; }
+    this.pend = pend;
 
     /* 1. where every leaf starts: from the save, or scattered (drifts under trees and along the edges, a thinner
           layer everywhere else). `want[i]` = 1 if leaf i is on the ground. */
@@ -91,21 +110,23 @@
         do {
           if (tries < 40 && q() < .5) { var sp = spots[(q() * spots.length) | 0], g = Math.sqrt(-2 * Math.log(1 - q() * .999)) * sp[2] * .6, th = q() * 6.283; x = sp[0] + Math.cos(th) * g; z = sp[1] + Math.sin(th) * g; }
           else { x = a.x0 + .3 + q() * (a.x1 - a.x0 - .6); z = a.z0 + .3 + q() * (a.z1 - a.z0 - .6); }
-          c = cellOf(x, z); tries++; ok = c >= 0 && !solid[c] && inlet[c] < 0 && WR.areaOf[c] === ai && (tmpCnt[c] < lim || tries > 40);
+          c = cellOf(x, z); tries++; ok = c >= 0 && !solid[c] && inlet[c] < 0 && WR.areaOf[c] === ai && (tmpCnt[c] < lim || tries > 40) && (!sOk || sOk(c));
         } while (!ok && tries < 400);
         yaw[id] = q() * 6.283; px[id] = x; pz[id] = z;
         if (keep && ok) { want[id] = 1; tmpCnt[c]++; }
       }
     }
+    var pristine = [];
     (function () {
       var saved = state.leaves && state.leafMul === mul ? state.leaves : null, first = 0;
       A.forEach(function (a, ai) {
-        var sv = saved && saved[ai], done = (state.bagUnits[ai] || 0) / a.units + (state.gone[ai] || 0), loaded = false;
+        var sv = saved && saved[ai], done = pend(ai) / a.units + (state.gone[ai] || 0), loaded = false;
         if (sv) {
           try {
             var u = new Uint16Array(unb64(sv).buffer); if (u.length !== counts[ai] * 2) throw 0;
             for (var k = 0; k < counts[ai]; k++) { var id = first + k; yaw[id] = (id * 2.399) % 6.283; px[id] = (a.x0 + a.x1) / 2; pz[id] = (a.z0 + a.z1) / 2;
-              if (u[k * 2] === 65535) continue;
+              if (u[k * 2] === SAVE_GONE) continue;
+              if (u[k * 2] === SAVE_HELD) { want[id] = 2; holder[id] = u[k * 2 + 1]; continue; }
               var x = X0 + u[k * 2] / 100, z = Z0 + u[k * 2 + 1] / 100, c = cellOf(x, z);
               // saved to the nearest centimetre, which can round a leaf lying against a wall into the wall: step it back out
               for (var nq = 0; nq < 8 && (c < 0 || solid[c]); nq++) { var nx2 = x + [.03, -.03, 0, 0, .03, -.03, .03, -.03][nq], nz2 = z + [0, 0, .03, -.03, .03, -.03, -.03, .03][nq], c9 = cellOf(nx2, nz2); if (c9 >= 0 && !solid[c9]) { x = nx2; z = nz2; c = c9; } }
@@ -114,16 +135,17 @@
             loaded = true; self.touched[ai] = true;
           } catch (e) { loaded = false; }
         }
-        if (!loaded) { scatter(ai, first, Math.max(0, 1 - done)); self.touched[ai] = done > 0; }
+        // an area saved as '' is untouched (all its leaves) or, once it is cleared, empty: what is gone says which
+        if (!loaded) { scatter(ai, first, saved && sv === '' && done >= 0.999 ? 0 : Math.max(0, 1 - done)); self.touched[ai] = done > 0; if (!self.touched[ai]) pristine.push(ai); }
         first += counts[ai];
       });
     })();
     this.serialize = function () {
       var out = [], first = 0;
       A.forEach(function (a, ai) {
-        if (!self.touched[ai]) { out.push(''); first += counts[ai]; return; }
+        if (!self.touched[ai] || self.alive[ai] === 0) { out.push(''); first += counts[ai]; return; }
         var u = new Uint16Array(counts[ai] * 2);
-        for (var k = 0; k < counts[ai]; k++) { var id = first + k; if (st[id] !== SLEEP && st[id] !== AWAKE) { u[k * 2] = u[k * 2 + 1] = 65535; } else { u[k * 2] = Math.round((px[id] - X0) * 100); u[k * 2 + 1] = Math.round((pz[id] - Z0) * 100); } }
+        for (var k = 0; k < counts[ai]; k++) { var id = first + k; if (st[id] === HELD) { u[k * 2] = SAVE_HELD; u[k * 2 + 1] = holder[id]; } else if (st[id] !== SLEEP && st[id] !== AWAKE) { u[k * 2] = u[k * 2 + 1] = SAVE_GONE; } else { u[k * 2] = Math.round((px[id] - X0) * 100); u[k * 2 + 1] = Math.round((pz[id] - Z0) * 100); } }
         out.push(b64(new Uint8Array(u.buffer))); first += counts[ai];
       });
       return out;
@@ -199,23 +221,26 @@
     }
     function wake(i) { if (st[i] !== SLEEP) return; st[i] = AWAKE; idle[i] = 0; aidx[i] = awakeN; awake[awakeN++] = i; }
     function unawake(i) { var k = aidx[i]; if (k < 0) return; var last = awake[--awakeN]; awake[k] = last; aidx[last] = k; aidx[i] = -1; }
-    function kill(i) { if (st[i] === DEAD) return; unawake(i); if (lcell[i] >= 0) unlink(i); st[i] = DEAD; self.alive[area[i]]--; write(i, 0); }
+    function kill(i) { if (st[i] === DEAD) return; if (st[i] === HELD) heldN[holder[i]]--; unawake(i); if (lcell[i] >= 0) unlink(i); st[i] = DEAD; self.alive[area[i]]--; write(i, 0); }
     function rest(i) { return BASE + rank[i] * LH + off[i]; }
     this.wake = wake;
 
     /* 3. put the leaves that are on the ground into their cells */
     for (var li = 0; li < N; li++) {
-      if (want[li]) { link(li, cellOf(px[li], pz[li])); py[li] = rest(li); pit[li] = rp[li]; rol[li] = rr[li]; st[li] = SLEEP; self.alive[area[li]]++; write(li); }
+      if (want[li] === 1) { link(li, cellOf(px[li], pz[li])); py[li] = rest(li); pit[li] = rp[li]; rol[li] = rr[li]; st[li] = SLEEP; self.alive[area[li]]++; write(li); }
+      else if (want[li] === 2) { st[li] = HELD; heldN[holder[li]] = (heldN[holder[li]] || 0) + 1; self.alive[area[li]]++; write(li, 0); }
       else { st[li] = DEAD; }
     }
     litterUpdate(0, true); meshDirty.fill(false); tileDirty.forEach(function (t) { t.fill(0); });
     // share of an area's leaves that are out of the garden for good (not on the ground, not in the sack)
-    this.share = function (ai) { return Math.max(0, Math.min(1, 1 - (this.alive[ai] * this.w[ai] + (state.bagUnits[ai] || 0)) / A[ai].units)); };
+    this.share = function (ai) { return Math.max(0, Math.min(1, 1 - (this.alive[ai] * this.w[ai] + pend(ai)) / A[ai].units)); };
 
     /* ---------- one step ---------- */
     var time = 0; this.onGone = null; this.moved = 0;
+    var fullNow = [];
     this.step = function (dt, bag) {
-      time += dt; var moved = 0;
+      time += dt; var moved = 0, F = HOOKS.force, flowOn = WR.flowOn, SH = HOOKS.step, fl, stuck;
+      for (var sh = 0; sh < SH.length; sh++) SH[sh](dt, X);
       for (var n = awakeN - 1; n >= 0; n--) {
         var i = awake[n], s = st[i];
         if (s === TOBAG) {
@@ -225,20 +250,24 @@
           continue;
         }
         if (s === SINK) {
-          tmr[i] += dt; py[i] -= dt * 1.1; yaw[i] += dt * 8; var ch = WR.CHUTES[aux[i]]; px[i] += (ch.x - px[i]) * dt * 5; pz[i] += (ch.z - pz[i]) * dt * 5;
-          if (tmr[i] > 0.32) { var ar2 = area[i]; kill(i); if (self.onGone) self.onGone(ar2, self.w[ar2], 'chute', aux[i]); } else write(i, 1 - tmr[i] * 2.6);
+          tmr[i] += dt; py[i] -= dt * 1.1; yaw[i] += dt * 8; var ch = CH[aux[i]]; px[i] += (ch.x - px[i]) * dt * 5; pz[i] += (ch.z - pz[i]) * dt * 5;
+          if (tmr[i] > 0.32) { var ar2 = area[i]; kill(i); if (ch.kind === 'net') self.netArrived(aux[i]); if (self.onGone) self.onGone(ar2, self.w[ar2], ch.kind === 'net' ? 'net' : 'chute', aux[i]); } else write(i, 1 - tmr[i] * 2.6);
           continue;
         }
         var c = lcell[i], ry = rest(i), ground = py[i] <= ry + 0.004, f;
+        fl = flowOn && flow[c] === 1; stuck = false;
         if (ground) {
           py[i] = ry; if (vy[i] < 0) vy[i] = 0;
           f = 1 / (1 + FR[gtype[c]] * dt); vx[i] *= f; vz[i] *= f; spin[i] *= f;
           var kk = Math.min(1, dt * 9); pit[i] += (rp[i] - pit[i]) * kk; rol[i] += (rr[i] - rol[i]) * kk;
+          // moving water carries what floats on it along with its current
+          if (fl) { var kc = Math.min(1, dt * 3); vx[i] += (curX[c] - vx[i]) * kc; vz[i] += (curZ[c] - vz[i]) * kc; }
         } else {
           vy[i] -= 4.6 * dt; f = 1 / (1 + 1.5 * dt); vx[i] *= f; vz[i] *= f; vy[i] *= 1 / (1 + 2.4 * dt);
           var ph = time * 5.3 + i; vx[i] += Math.sin(ph) * 0.7 * dt; vz[i] += Math.cos(ph * 1.3) * 0.7 * dt;
           pit[i] += (spin[i] * .9 + 1.5) * dt; rol[i] += spin[i] * .6 * dt;
         }
+        if (F !== null) F(i, dt, X);
         yaw[i] += spin[i] * dt;
         var sp2 = vx[i] * vx[i] + vz[i] * vz[i];
         if (sp2 > 1e-5 || !ground) {
@@ -255,11 +284,12 @@
             if (full) { var t = vx[i]; vx[i] = vz[i] * (i & 1 ? .5 : -.5); vz[i] = t * (i & 1 ? -.5 : .5); nx = px[i]; nz = pz[i]; }
             else { unlink(i); link(i, c2); c = c2; }
           }
+          if (fl) { var ddx = nx - px[i], ddz = nz - pz[i]; stuck = ddx * ddx + ddz * ddz < 4e-8; }   // held against a bank by the current
           px[i] = nx; pz[i] = nz; ry = rest(i); if (py[i] < ry) py[i] = ry;
           moved += Math.sqrt(sp2);
-          if (inlet[c] >= 0 && py[i] < 0.22) { st[i] = SINK; tmr[i] = 0; aux[i] = inlet[c]; unlink(i); self.touched[area[i]] = true; continue; }
+          if (inlet[c] >= 0 && py[i] < 0.22 && catches(inlet[c])) { st[i] = SINK; tmr[i] = 0; aux[i] = inlet[c]; unlink(i); self.touched[area[i]] = true; continue; }
         }
-        if (ground && sp2 < 0.004) {
+        if (ground && (sp2 < 0.004 || stuck)) {
           idle[i] += dt;
           if (idle[i] > 0.3) {
             // too high on the heap? slide off onto the lowest neighbour
@@ -272,6 +302,7 @@
         write(i);
       }
       this.moved = moved; litterUpdate(dt);
+      if (fullNow.length) { for (var fk = 0; fk < fullNow.length; fk++) if (!netH[fullNow[fk]]) netH[fullNow[fk]] = WR.block(netCells(fullNow[fk]), { player: false, seal: false, leaves: self }); fullNow.length = 0; }
       for (var m = 0; m < meshes.length; m++) {
         if (!meshDirty[m]) continue; meshDirty[m] = false;
         var at = meshes[m].instanceMatrix, td = tileDirty[m], ts = tileStart[m], from = -1;
@@ -282,6 +313,22 @@
         at.needsUpdate = true;
       }
     };
+
+    /* Nets: a collector of kind 'net' takes leaves until it holds `cap` of them (state.nets[k].n, kept by game.js), then
+       its cells turn solid for the leaves, which pile up against it, until it is emptied (emptyNet). Chutes take all. */
+    var inFlight = [];
+    function catches(k) {
+      var d = CH[k]; if (d.kind !== 'net' || !d.cap) return true;
+      var nt = state.nets && state.nets[k], n = (nt ? nt.n : 0) + (inFlight[k] || 0);   // the leaves on their way in count too
+      if (n >= d.cap) { if (fullNow.indexOf(k) < 0) fullNow.push(k); return false; }
+      inFlight[k] = (inFlight[k] || 0) + 1; if (n + 1 >= d.cap && fullNow.indexOf(k) < 0) fullNow.push(k);
+      return true;
+    }
+    function netCells(k) { var d = CH[k], h = d.half || WR.CHUTE_HALF; return WR.rectCells(d.x - h, d.x + h, d.z - h, d.z + h); }
+    this.netArrived = function (k) { if (inFlight[k] > 0) inFlight[k]--; };
+    this.emptyNet = function (k) { if (netH[k]) { WR.unblock(netH[k]); netH[k] = null; } };
+    // after loading: nets that are already full are blocked at the end of the first step
+    CH.forEach(function (d, k) { if (d.kind === 'net' && d.cap && state.nets && state.nets[k] && state.nets[k].n >= d.cap && !netH[k]) fullNow.push(k); });
 
     /* ---------- what tools do to leaves ---------- */
     function eachIn(x0, z0, x1, z1, fn) {
@@ -375,9 +422,102 @@
     this.eachAlive = function (fn, stride) { for (var k = 0; k < N; k += stride || 1) if (st[k] === SLEEP || st[k] === AWAKE) fn(px[k], pz[k], area[k]); };
     this.countIn = function (x, z, rad) { var n = 0; eachIn(x - rad, z - rad, x + rad, z + rad, function (l) { if (st[l] <= AWAKE && (px[l] - x) * (px[l] - x) + (pz[l] - z) * (pz[l] - z) < rad * rad) n++; }); return n; };
     // test scripts only: take every leaf of an area off the ground except `keep` of them
-    this._testClear = function (ai, keep) { var first = 0, k, left = 0; for (k = 0; k < ai; k++) first += counts[k]; for (k = first; k < first + counts[ai]; k++) if (st[k] === SLEEP || st[k] === AWAKE) { if (left < keep) left++; else kill(k); } self.touched[ai] = true; };
+    this._testClear = function (ai, keep) { var first = 0, k, left = 0; for (k = 0; k < ai; k++) first += counts[k]; for (k = first; k < first + counts[ai]; k++) if (st[k] === SLEEP || st[k] === AWAKE || st[k] === HELD) { if (left < keep) left++; else kill(k); } self.touched[ai] = true; };
     this._cellOfLeaf = function (k) { return st[k] === SLEEP || st[k] === AWAKE ? lcell[k] : -1; };
     this.dispose = function () { scene.remove(litter); litGeo.dispose(); litTex.dispose(); litMap.dispose(); litter.material.dispose(); meshes.forEach(function (m) { scene.remove(m); m.dispose && m.dispose(); }); geos.forEach(function (g) { g.dispose(); }); mat.dispose(); };
+
+    /* ---------- the extension object (leaves.X): what a story's code can use ----------
+       Leaf i is one index into the arrays. Its state st[i] is DEAD (gone for good), SLEEP (resting, costs nothing),
+       AWAKE (moving), TOBAG (flying into the sack), SINK (going down a chute or into a net) or HELD (off the ground,
+       not drawn, still counted: see hold and release). A resting leaf lies in one grid cell (lcell[i]); the leaves of a
+       cell are a list (head[c], next[i]), cnt[c] of them, and rank[i] is how high in that cell's stack leaf i lies. */
+    // the free cell nearest to cell c (within R cells), or -1; a cell already HARD-full is passed over
+    function freeNear(c, R) {
+      if (c < 0) return -1;
+      var i0 = c % GW, j0 = (c / GW) | 0, best = -1, bd = 1e9, r, i2, j2, d;
+      for (r = 0; r <= R; r++) {
+        for (j2 = -r; j2 <= r; j2++) for (i2 = -r; i2 <= r; i2++) {
+          if (Math.abs(i2) !== r && Math.abs(j2) !== r) continue;
+          var ni = i0 + i2, nj = j0 + j2; if (ni < 0 || nj < 0 || ni >= GW || nj >= GH) continue;
+          d = ni + nj * GW; if (solid[d] || cnt[d] >= HARD) continue;
+          var dd = i2 * i2 + j2 * j2; if (dd < bd) { bd = dd; best = d; }
+        }
+        if (best >= 0) return best;
+      }
+      return -1;
+    }
+    function clampCell(x, z) { return cellOf(Math.max(X0 + .01, Math.min(X0 + GW * CELL - .01, x)), Math.max(Z0 + .01, Math.min(Z0 + GH * CELL - .01, z))); }
+    // a leaf can end up outside the area its mesh was sized for: grow that mesh's bounds so it is never culled wrongly
+    var vtmp = new THREE.Vector3();
+    function widen(i) { var bs = meshes[meshOf[i]].boundingSphere; vtmp.set(px[i], py[i], pz[i]); if (bs.distanceToPoint(vtmp) > -1) { bs.radius += 1; bs.expandByPoint(vtmp); } }
+    // put a resting leaf somewhere else at once (false if (x, z) is blocked)
+    function move(i, x, z) {
+      var s = st[i]; if (s !== SLEEP && s !== AWAKE) return false; var c = cellOf(x, z); if (c < 0 || solid[c]) return false;
+      unlink(i); px[i] = x; pz[i] = z; link(i, c); if (s === SLEEP || py[i] < rest(i)) py[i] = rest(i); write(i); widen(i); self.touched[area[i]] = true; return true;
+    }
+    // take a leaf off the ground and keep it, held by `h` (a number 0..65533 the story chooses: a tree, a bird)
+    function hold(i, h) {
+      var s = st[i]; if (s !== SLEEP && s !== AWAKE) return false;
+      unawake(i); if (lcell[i] >= 0) unlink(i); st[i] = HELD; holder[i] = h; heldN[h] = (heldN[h] || 0) + 1;
+      vx[i] = vy[i] = vz[i] = spin[i] = 0; write(i, 0); self.touched[area[i]] = true; return true;
+    }
+    // let a held leaf go at (x, y, z) with a speed: it falls and tumbles like any other (a blocked spot: the nearest free one)
+    function release(i, x, y, z, ax, ay, az) {
+      if (st[i] !== HELD) return false;
+      var c = cellOf(x, z); if (c < 0 || solid[c]) { c = freeNear(c >= 0 ? c : clampCell(x, z), 40); if (c < 0) return false; x = WR.cellX(c); z = WR.cellZ(c); }
+      heldN[holder[i]]--; px[i] = x; pz[i] = z; link(i, c); py[i] = Math.max(y, rest(i));
+      vx[i] = ax || 0; vy[i] = ay || 0; vz[i] = az || 0; spin[i] = ((i % 7) - 3) * 1.5; pit[i] = rp[i]; rol[i] = rr[i];
+      st[i] = SLEEP; wake(i); write(i); widen(i); self.touched[area[i]] = true; return true;
+    }
+    // send a leaf into the sack (as a grab does; the story makes sure there is room)
+    function toBag(i) {
+      var s = st[i]; if (s !== SLEEP && s !== AWAKE) return false;
+      if (s === SLEEP) { st[i] = AWAKE; aidx[i] = awakeN; awake[awakeN++] = i; }
+      unlink(i); st[i] = TOBAG; tmr[i] = 0; self.touched[area[i]] = true; return true;
+    }
+    // a leaf gone for good, paid for as `how` ('chute' pays at once; game.js treats any other word the same way)
+    function collect(i, how, idx) { if (st[i] === DEAD) return false; var ar = area[i]; self.touched[ar] = true; kill(i); if (self.onGone) self.onGone(ar, self.w[ar], how || 'chute', idx == null ? -1 : idx); return true; }
+    // cells that have just turned solid: their leaves move to the nearest free cell and wake
+    this.evict = function (cells) {
+      for (var k = 0; k < cells.length; k++) { var c = cells[k]; if (c < 0 || !solid[c] || !cnt[c]) continue;
+        for (var l = head[c]; l >= 0;) { var nl = next[l], d = freeNear(c, 40);
+          if (d >= 0) { unlink(l); px[l] = WR.cellX(d) + (((l * 37) % 17) / 17 - .5) * CELL * .7; pz[l] = WR.cellZ(d) + (((l * 53) % 19) / 19 - .5) * CELL * .7; link(l, d); py[l] = rest(l); wake(l); write(l); widen(l); }
+          l = nl; } }
+    };
+    // wake the leaves within r cells of these cells (after a block is taken away, so they can move into the space)
+    this.wakeNear = function (cells, r) {
+      r = r == null ? 1 : r;
+      for (var k = 0; k < cells.length; k++) { var c = cells[k], i0 = c % GW, j0 = (c / GW) | 0;
+        for (var j2 = -r; j2 <= r; j2++) for (var i2 = -r; i2 <= r; i2++) { var ni = i0 + i2, nj = j0 + j2; if (ni < 0 || nj < 0 || ni >= GW || nj >= GH) continue; for (var l = head[ni + nj * GW]; l >= 0; l = next[l]) wake(l); } }
+    };
+    function wakeRect(x0, z0, x1, z1) { eachIn(x0, z0, x1, z1, wake); }
+    function heldIn(h) { var out = []; for (var k = 0; k < N; k++) if (st[k] === HELD && holder[k] === h) out.push(k); return out; }
+    // how many leaves each holder has, by area (a new Leaves made for another quality takes this as `carry`)
+    this.heldTally = function () { var by = {}; for (var k = 0; k < N; k++) if (st[k] === HELD) { var h = holder[k]; (by[h] = by[h] || A.map(function () { return 0; }))[area[k]]++; } return { counts: counts.slice(), by: by }; };
+    var X = this.X = {
+      N: N, counts: counts, firstOf: firstOf, w: this.w, fill: this.fill, alive: this.alive, touched: this.touched,
+      px: px, py: py, pz: pz, vx: vx, vy: vy, vz: vz, yaw: yaw, pit: pit, rol: rol, spin: spin, scl: scl, st: st, area: area, holder: holder,
+      lcell: lcell, head: head, next: next, cnt: cnt, rank: rank,
+      DEAD: DEAD, SLEEP: SLEEP, AWAKE: AWAKE, TOBAG: TOBAG, SINK: SINK, HELD: HELD, CAP: CAP, HARD: HARD, LH: LH, BASE: BASE,
+      CELL: CELL, GW: GW, GH: GH, X0: X0, Z0: Z0,
+      cellOf: cellOf, eachIn: eachIn, freeDist: freeDist, freeNear: freeNear, wake: wake, draw: write, rest: rest, move: move, hold: hold, release: release,
+      toBag: toBag, collect: collect, evict: this.evict, wakeNear: this.wakeNear, wakeRect: wakeRect, heldIn: heldIn,
+      heldCount: function (h) { return heldN[h] || 0; }, widen: widen, awakeCount: this.awakeCount, isAwake: function (i) { return aidx[i] >= 0; }, time: function () { return time; }
+    };
+
+    /* ---------- after loading ---------- */
+    // leaves that lie on moving water are carried off at once
+    if (WR.flowOn) for (var fi = 0; fi < N; fi++) if (st[fi] === SLEEP && flow[lcell[fi]] === 1) wake(fi);
+    var heldBefore = 0, hk; for (hk in heldN) heldBefore += heldN[hk];
+    if (carry) {
+      // the same share of each area's leaves stays with each holder
+      for (hk in carry.by) for (var ca = 0; ca < A.length; ca++) {
+        var keepN = Math.round((carry.by[hk][ca] || 0) * counts[ca] / (carry.counts[ca] || counts[ca]));
+        for (var ck = firstOf[ca] + counts[ca] - 1; ck >= firstOf[ca] && keepN > 0; ck--) if (st[ck] === SLEEP && hold(ck, +hk)) keepN--;
+      }
+    } else if (PLAN.leafStart) pristine.forEach(function (ai) { PLAN.leafStart(ai, X); self.touched[ai] = false; });
+    var heldAfter = 0; for (hk in heldN) heldAfter += heldN[hk];
+    if (heldAfter !== heldBefore) litterUpdate(0, true);
   }
   WR.Leaves = Leaves;
 
