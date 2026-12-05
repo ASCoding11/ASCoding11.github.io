@@ -84,6 +84,7 @@ h2{font-family:var(--f-d);font-weight:900;font-size:22px;margin:0;letter-spacing
 .balls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .balls button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border:1px solid var(--line);border-radius:4px 10px 4px 10px;background:rgba(255,255,255,.03)}
 .balls button[aria-pressed="true"]{border-color:var(--cy);background:rgba(43,228,255,.1);box-shadow:0 0 12px rgba(43,228,255,.25)}
+@media (hover:hover){.balls button:hover:not([aria-pressed="true"]){border-color:rgba(43,228,255,.5);background:rgba(43,228,255,.05)}.seg button:hover:not([aria-pressed="true"]){color:var(--tx);background:rgba(255,255,255,.07)}}
 .balls canvas{width:40px;height:40px;border-radius:50%}
 .balls b{font-size:13px;font-weight:700;line-height:1.1;text-align:center}
 .balls button.lock canvas{filter:grayscale(.85) brightness(.45)}
@@ -120,11 +121,13 @@ h2{font-family:var(--f-d);font-weight:900;font-size:22px;margin:0;letter-spacing
 #hint{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:14px;font-weight:700;font-size:15px;color:var(--tx);white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.8);transition:opacity .6s}
 #hint kbd{font:inherit;font-weight:700;background:rgba(10,7,30,.65);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
 #hint.gone{opacity:0}
+#hud.idle #hint,#hud.idle #tP{visibility:hidden}
 body.touch #hint .kb,body:not(.touch) #hint .tc{display:none}
 #halves{position:absolute;inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0;display:flex;justify-content:space-between;padding:0 max(14px,env(safe-area-inset-left));pointer-events:none}
 #halves i{width:58px;height:58px;border-radius:50%;background:rgba(10,7,30,.4);border:2px solid rgba(43,228,255,.45);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:22px;color:rgba(230,250,255,.85);transition:background .1s}
 #halves i.on{background:rgba(43,228,255,.4)}
 body:not(.halves) #halves{display:none}
+body.halves #hint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 68px)} /* above the two hold buttons, so a longer hint (Spanish) never runs into them */
 body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
 #flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 65%,rgba(255,210,150,.9),rgba(255,63,176,.5) 60%,rgba(40,10,60,0));opacity:0;pointer-events:none}
 
@@ -149,6 +152,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
 .haz svg{width:38px;height:38px}
 @media (max-height:430px){.card{padding:12px 16px}.bignum{font-size:36px;margin-top:6px}.facts{margin-top:8px}.stack{margin-top:8px;flex-direction:row}.stack .btn{flex:1}#over .card{width:min(520px,100%)}}
 @media (max-height:430px){#how .card{width:min(700px,100%)}#how ol{font-size:14.5px;line-height:1.25;margin-top:6px}#how ol li{margin-bottom:2px}.haz{margin:6px 0 0}.haz figure{width:52px}.haz svg{width:26px;height:26px}#how .stack{margin-top:8px}}
+@media (max-height:500px) and (min-width:640px){#settings .card{width:min(760px,100%)}.setcols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}.setcols>div:last-child>.label:first-child{margin-top:12px}#settings .setting{margin-top:8px}#settings .stack{margin-top:10px}}
 @media (max-width:420px){.card{padding:15px 14px}}
 @media (prefers-reduced-motion:reduce){#multi.pop b,#pops div{animation-duration:.01s}#banner,#hint{transition:none}}
 </style>
@@ -215,17 +219,20 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
   <section id="settings" class="overlay center" hidden>
     <div class="card">
       <h2>Settings</h2>
+      <div class="setcols"><div>
       <div class="row" style="margin-top:12px"><span style="font-weight:700;font-size:16px;min-width:96px">Graphics</span><div class="seg" id="qSeg"><button type="button" data-q="auto">Auto</button><button type="button" data-q="low">Low</button><button type="button" data-q="med">Medium</button><button type="button" data-q="high">High</button></div></div>
       <div class="setting"><span>Steering</span><input id="sens" type="range" min="0.5" max="1.8" step="0.05" aria-label="Steering sensitivity"></div>
       <div class="row tconly" style="margin-top:10px"><span style="font-weight:700;font-size:16px;min-width:96px">Touch</span><div class="seg" id="tSeg"><button type="button" data-v="drag">Drag</button><button type="button" data-v="halves">Hold sides</button></div></div>
       <label class="setting tconly"><span>Tilt to steer</span><input id="tilt" type="checkbox"></label>
       <label class="setting kbonly"><span>Mouse steering</span><input id="mouse" type="checkbox"></label>
       <label class="setting"><span>Reduce effects</span><input id="fx" type="checkbox"></label>
+      </div><div>
       <div class="label">Sound</div>
       <div class="setting"><span>Volume</span><input id="vMaster" type="range" min="0" max="1" step="0.05" aria-label="Volume"></div>
       <div class="setting"><span>Music</span><input id="vMusic" type="range" min="0" max="1" step="0.05" aria-label="Music volume"></div>
       <div class="setting"><span>Effects</span><input id="vSfx" type="range" min="0" max="1" step="0.05" aria-label="Effects volume"></div>
       <label class="setting"><span>Mute (M)</span><input id="mute" type="checkbox"></label>
+      </div></div>
       <div class="row" style="margin-top:14px"><button class="btn sm kbonly" id="keysBtn" type="button">Controls</button><div data-lang-toggle></div></div>
       <div class="stack"><button class="btn gold" id="setDone" type="button">Done</button></div>
     </div>
@@ -1998,7 +2005,7 @@ function startRun(daily, seed) {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   AU.init(); AU.play('go'); AU.startMusic();
   G.mode = 'run'; G.demo = false; G.bot = null; G.paused = false; newRun(daily, seed);
-  showOverlay(null); $('hud').hidden = false; $('hint').classList.remove('gone'); G.hintT = 0; updateHud(true);
+  showOverlay(null); $('hud').hidden = false; $('hud').classList.remove('idle'); $('hint').classList.remove('gone'); G.hintT = 0; updateHud(true);
   save.runs++; saveNow();
   if (!save.how) { save.how = 1; saveNow(); }
 }
@@ -2007,7 +2014,7 @@ function toMenu() { G.mode = 'menu'; AU.stopMusic(); $('hud').hidden = true; sta
 function startDemo() { G.demo = true; newRun(false, (Math.random() * 1e9) >>> 0); G.bot = new RA.Bot(G.tr, { depth: 10, beam: 14 }); }
 // end of a run: score, bests, unlocks, the board
 function endRun() {
-  if (G.over) return; G.over = true; G.deadT = 0; if (!G.demo) updateHud();
+  if (G.over) return; G.over = true; G.deadT = 0; if (!G.demo) { updateHud(); $('hud').classList.add('idle'); }
   const d = Math.max(0, Math.floor(G.st.s - G.startS)), sc = Math.floor(G.score); G.runD = d; G.runScore = sc;
   if (G.demo) return;
   AU.play(G.st.cause === 'fall' ? 'fall' : 'crash');
@@ -2028,7 +2035,8 @@ function showOver() {
   $('oDist').innerHTML = NUM(G.runD) + '<small> m</small>'; $('oScore').textContent = NUM(G.runScore); $('oGems').textContent = NUM(G.gemsRun);
   $('oBest').textContent = fmtM(G.daily ? dailyBest().bestD : save.od.bestD); $('oNew').hidden = !G.newBest;
   const u = $('oUnlock'); u.hidden = !G.opened.length; if (G.opened.length) { u.textContent = TX('New ball: {n}', { n: G.opened.map(b => b.name).join(', ') }); AU.play('unlock'); }
-  $('oKey').textContent = touchUI ? TX('Tap Again to go straight back in') : TX('Space, Enter or R: again · Esc: title');
+  const rk = KB.keys('restart'), rDef = rk.join() === KB.defaults('restart').join(); // a rebound Again key shows its own name
+  $('oKey').textContent = touchUI ? TX('Tap Again to go straight back in') : rDef ? TX('Space, Enter or R: again · Esc: title') : TX('{k}: again · Esc: title', { k: rk.length ? KB.label('restart', ', ') : '–' });
   showOverlay('over'); $('again').focus({ preventScroll: true });
 }
 
@@ -2246,8 +2254,8 @@ function drawBallIcon(cv, b) {
   g.strokeStyle = b.glow; g.lineWidth = 3; g.shadowColor = b.glow; g.shadowBlur = 8; g.beginPath(); g.ellipse(W / 2, W / 2, W / 2 - 2, W * 0.12, 0, 0, 7); g.stroke(); g.shadowBlur = 0;
   const gr = g.createRadialGradient(W * 0.34, W * 0.3, 2, W / 2, W / 2, W / 2); gr.addColorStop(0, 'rgba(255,255,255,.7)'); gr.addColorStop(0.22, 'rgba(255,255,255,.06)'); gr.addColorStop(1, 'rgba(0,0,0,.5)'); g.fillStyle = gr; g.fillRect(0, 0, W, W); g.restore();
 }
-function showPause() { if (G.mode !== 'run' || G.over) return; G.paused = true; AU.stopMusic(); $('pauseSub').textContent = fmtM(Math.max(0, G.st.s - G.startS)) + ' · ' + TX(G.daily ? 'Daily drop' : 'Drop'); showOverlay('pause'); $('resume').focus({ preventScroll: true }); }
-function resume() { if (G.mode !== 'run') return; G.paused = false; last = performance.now(); AU.init(); AU.startMusic(); showOverlay(null); }
+function showPause() { if (G.mode !== 'run' || G.over) return; G.paused = true; $('hud').classList.add('idle'); AU.stopMusic(); $('pauseSub').textContent = fmtM(Math.max(0, G.st.s - G.startS)) + ' · ' + TX(G.daily ? 'Daily drop' : 'Drop'); showOverlay('pause'); $('resume').focus({ preventScroll: true }); }
+function resume() { if (G.mode !== 'run') return; G.paused = false; last = performance.now(); AU.init(); AU.startMusic(); showOverlay(null); $('hud').classList.remove('idle'); }
 function openSettings(from) { settingsFrom = from; renderSettings(); showOverlay('settings'); }
 function closeSettings() { showOverlay(settingsFrom || 'menu'); settingsFrom = null; }
 function renderSettings() {

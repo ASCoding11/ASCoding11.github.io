@@ -33,7 +33,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Fell off the skyway': 'Se cayó de la autopista', 'Hit a pylon': 'Chocó con un pilón', 'Flattened by a slider': 'La aplastó un deslizador',
   'Knocked off by a hammer': 'La tiró un martillo', 'Caught by a crusher': 'La atrapó un aplastador', 'Swept by a rotor': 'La barrió un rotor', 'Hit a moving wall': 'Chocó con un muro móvil',
   'New ball: {n}': 'Bola nueva: {n}',
-  'Tap Again to go straight back in': 'Toca Otra vez para volver enseguida', 'Space, Enter or R: again · Esc: title': 'Espacio, Enter o R: otra vez · Esc: inicio',
+  'Tap Again to go straight back in': 'Toca Otra vez para volver enseguida', 'Space, Enter or R: again · Esc: title': 'Espacio, Enter o R: otra vez · Esc: inicio', '{k}: again · Esc: title': '{k}: otra vez · Esc: inicio',
   // controls panel
   'Roll': 'Rodar', 'Steer left': 'Girar a la izquierda', 'Steer right': 'Girar a la derecha', 'Start a new run straight away': 'Empezar otra carrera enseguida', 'Mute': 'Silencio'
 });
