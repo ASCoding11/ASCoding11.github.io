@@ -287,6 +287,7 @@
     const d = HK.ITEMS[s.type];
     this.takeFromSlot(g, a.slot, 1);
     if (d.kind === 'food') {
+      if (this.isLocal) HK.emit('ate');
       const tox = d.forage ? (HK.Match.toxic[s.type] || 0) : 0;
       this.hunger = Math.min(100, this.hunger + d.hunger);
       if (d.heal) this.hp = Math.min(T.HP, this.hp + d.heal);
@@ -357,6 +358,15 @@
     this.moveAmt = damp(this.moveAmt, moving, 12, dt);
     this.runAmt = damp(this.runAmt, clamp((sp - T.WALK) / (T.SPRINT - T.WALK), 0, 1), 8, dt);
     this.gait += sp * dt * (Math.PI / lerp(0.72, 1.18, this.runAmt)) * (this.crouch ? 1.5 : 1);
+    // everyone else's footsteps, heard where they fall: a sprint carries, a walk less, a crouch hardly at all, and a foot
+    // in the shallows splashes (yours are main.js's, straight to the ears)
+    if (!this.isLocal && this.alive && this.grounded && !this.climb && !this.swimming && this.moveAmt > 0.5) {
+      const ph = Math.floor(this.gait / Math.PI);
+      if (ph !== this.stepPh) {
+        this.stepPh = ph;
+        HK.emit('sfx', W.waterDepth(this.pos.x, this.pos.z) > 0.06 ? 'splash' : 'step', this.pos.x, this.pos.y, this.pos.z, this.crouch ? 0.22 : 0.45 + 0.55 * this.runAmt);
+      }
+    }
     if (sp > 0.3) {
       const f = _f.set(Math.sin(this.yaw), 0, Math.cos(this.yaw));
       const fz = (this.vel.x * f.x + this.vel.z * f.z) / sp, fx = (this.vel.x * -f.z + this.vel.z * f.x) / sp;   // forward and right parts

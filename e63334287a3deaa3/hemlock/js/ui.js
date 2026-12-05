@@ -251,7 +251,7 @@
     UI.screen = name || '';
     for (const id of ['menu', 'lobby', 'end', 'pause']) $(id).hidden = id !== name;
     $('loading').hidden = name !== 'loading';
-    $('hud').hidden = !!name && name !== 'end' && name !== 'pause';
+    $('hud').hidden = !!name && name !== 'pause';      // (the end screen says it all itself)
     $('touch').hidden = !HK.isTouch || !!name;
     if (name) { if (UI.packOpen) { UI.packOpen = false; $('pack').hidden = true; } UI.toggleLog(false); UI.toggleMap(false); }
     if (name && document.pointerLockElement) document.exitPointerLock();
@@ -260,14 +260,34 @@
     UI.lobbyArgs = [players, isHost, code, note];
     $('code').textContent = code;
     $('plist').innerHTML = players.map(p => '<li><i style="background:#' + ('000000' + p.color.toString(16)).slice(-6) + '"></i>' + esc(p.you ? L('{name} (you)', { name: p.name }) : p.name) + (p.host ? '<em>' + L('host') + '</em>' : '') + '</li>').join('');
-    $('btnStart').hidden = !isHost; $('sBots').disabled = !isHost;
+    $('btnStart').hidden = !isHost; $('sBots').disabled = $('sDiff2').disabled = !isHost;
     $('lobbyNote').textContent = L(note || (isHost ? 'Share the code. Up to 12 can play. You start the match.' : 'Waiting for the host to start the match.'));
   };
   UI.end = function (title, line, canWatch) {
     $('endTitle').textContent = title; $('endLine').textContent = line;
     $('btnWatch').hidden = !canWatch;
+    $('endSum').innerHTML = summary();
     UI.show('end');
   };
+  // The end screen's account of the match: your own numbers, then everyone in the order they finished (the last one
+  // standing first), each with how they went out, when, and how many they felled. Built from M.log (match.js), which
+  // every browser fills from the same deaths, so online it reads the same for everyone.
+  function summary() {
+    const M = HK.Match, me = M.me, s = M.mine;
+    if (!me || !s) return '';
+    const over = M.phase === 'end', mine = M.log.find(e => e.id === me.id);
+    const t = mine ? mine.t : over ? M.endAt : Math.max(0, M.time());
+    const dist = s.dist < 1000 ? Math.round(s.dist) + ' m' : (s.dist / 1000).toFixed(1) + ' km';
+    const cell = (v, k) => '<div><b>' + esc(v) + '</b><span>' + esc(L(k)) + '</span></div>';
+    let h = '<div class="me">' + cell(mmss(t), 'Time') + cell(me.kills, 'Felled') + cell(s.hits, 'Hits') + cell(s.blocks, 'Blocks') + cell(s.parries, 'Parries') + cell(dist, 'Distance') + cell(s.ate, 'Meals') + '</div>';
+    const row = (place, c, text, when, cls) => '<li' + (cls ? ' class="' + cls + '"' : '') + '><em>' + place + '</em><i style="background:#' + ('000000' + (c.color >>> 0).toString(16)).slice(-6) + '"></i><span>' + esc(text) + '</span><time>' + when + '</time><small>' + (c.kills || 0) + '</small></li>';
+    const rows = [], w = over && M.winner ? M.byId(M.winner) : null;
+    if (w) rows.push(row(1, w, L('{name} walked out', { name: w.name }), mmss(M.endAt), 'win' + (w === me ? ' you' : '')));
+    if (!over) for (const c of standing(M)) rows.push(row('–', c, L('{name} is still standing', { name: c.name }), '', c === me ? 'you' : ''));
+    for (const e of M.log.slice().sort((a, b) => a.place - b.place)) rows.push(row(e.place, M.byId(e.id) || e, e.say(), mmss(e.t), e.id === me.id ? 'you' : ''));
+    for (const c of M.chars) if (!c.present && c !== w && !M.log.some(e => e.id === c.id)) rows.push(row('–', c, L('{name} left the match', { name: c.name }), '', ''));
+    return h + '<div class="h"><span>' + esc(L('How it went')) + '</span><span>' + esc(L('kills')) + '</span></div><ol>' + rows.join('') + '</ol>';
+  }
 
   // ------------------------------------------------------------------ every frame
   const COMPASS = [['S', 0, 1], ['SE', Math.PI / 4, 0], ['E', Math.PI / 2, 1], ['NE', Math.PI * 0.75, 0], ['N', Math.PI, 1], ['NW', -Math.PI * 0.75, 0], ['W', -Math.PI / 2, 1], ['SW', -Math.PI / 4, 0]];
@@ -469,6 +489,11 @@
     $('sAssist').addEventListener('change', e => { s.assist = e.target.checked; HK.saveSettings(); });
     $('sInv').addEventListener('change', e => { s.invertY = e.target.checked; HK.saveSettings(); });
     $('sQual').addEventListener('change', e => { s.quality = e.target.value; HK.saveSettings(); G.applyQuality(); });
+    // how good the bots are: one setting, chosen on the menu (solo) or in the lobby (the host's bots)
+    for (const id of ['sDiff', 'sDiff2']) {
+      $(id).value = HK.BOT_SKILL[s.bots] ? s.bots : 'normal';
+      $(id).addEventListener('change', e => { s.bots = e.target.value; $('sDiff').value = $('sDiff2').value = s.bots; HK.saveSettings(); });
+    }
     const keys = HK.isTouch
       ? [['Left stick', 'move'], ['Drag the right side', 'look and aim'], ['Hit', 'swing (hold for a heavy cut, or to draw the bow)'], ['Block', 'raise your guard (with a bow: aim)'], ['Use', 'pick up, climb a tree'], ['Belt', 'tap a slot to hold what is in it'], ['Log', 'the logbook: what is safe to eat'], ['Map', 'the arena and the fog wall'], ['Pack', 'your backpack (drop things from here)']]
       : [['W A S D', 'move'], ['Mouse', 'look and aim'], ['Left click', 'swing. Hold it through the windup for a heavy cut. With a bow: hold to draw, let go to shoot'], ['Right click', 'raise your guard. With a bow: aim'], ['Shift / C', 'sprint / crouch'], ['Space', 'jump'], ['E', 'pick up, climb a tree'], ['1 2 3 4', 'hold what is in that belt slot (or scroll)'], ['Q / G', 'drop / throw what you hold'], ['R', 'eat'], ['L', 'logbook: what is safe to eat'], ['M', 'map'], ['Tab', 'backpack'], ['Z', 'sleep'], ['Esc', 'pause']];
