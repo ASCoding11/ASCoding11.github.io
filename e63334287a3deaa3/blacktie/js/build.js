@@ -189,6 +189,12 @@
       for (var i = 0; i < P.count; i++) {
         v.fromBufferAttribute(P, i).applyMatrix4(_m4);
         if (N) n.fromBufferAttribute(N, i).applyMatrix3(_nm).normalize(); else n.set(0, 1, 0);
+        // lumps: each vertex pushed in or out along its normal by a hash of where it is (so copies of a vertex on a
+        // seam move together); a tree's crown stops being a smooth ellipsoid
+        if (opts.lump) v.addScaledVector(n, (M.hash2(v.x * 0.61 + v.y * 0.29, v.z * 0.61 - v.y * 0.17) - 0.5) * opts.lump);
+        // a crown's normals point out from a spot well below its middle, so it is lit as one rounded mass and its
+        // underside (facing the ground, so lit by almost nothing) no longer shows as a black disc against the sky
+        if (opts.normFrom) n.subVectors(v, opts.normFrom).normalize();
         if (pass || opts.inside) n.multiplyScalar(pass && opts.inside ? 1 : -1);
         var k = 1;
         if (opts.aoY != null) k = 1 - opts.ao * M.clamp(1 - (v.y - opts.aoY) / 1.2, 0, 1);

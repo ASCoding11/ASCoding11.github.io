@@ -20,7 +20,7 @@
   var X = RP.MapTex = {};
   X.glowU = { value: 1 };   // how brightly lamps glow: set from the time of day (RP.Sea.atmos)
   var LAYERS = ['white', 'stucco', 'aged', 'facade', 'ashlar', 'rubble', 'basalt', 'slabs', 'asphalt', 'coppi', 'majolica', 'wood',
-    'door', 'window', 'louvre', 'rail', 'signs', 'awning', 'rock', 'concrete', 'duomo', 'tiles', 'shop', 'facade2', 'frond', 'palm'];
+    'door', 'window', 'louvre', 'rail', 'signs', 'awning', 'rock', 'concrete', 'duomo', 'tiles', 'shop', 'facade2', 'frond', 'palm', 'canopy'];
   X.LAYERS = LAYERS;
   // invented shop names for the sign layer (2 columns x 8 rows); RP.MapTex.SIGNS[i] -> uv rectangle via X.signUV(i)
   X.SIGNS = ['CAFFÈ CAMPANILE', 'PASTICCERIA TRE LIMONI', 'TRATTORIA SCOGLIO ROSSO', 'CERAMICHE ONDA BLU', 'GELATERIA NUVOLA', 'ALIMENTARI DONNA ILDE',
@@ -32,11 +32,12 @@
   var MT = RP.MT = {}, DEF = RP.MTDEF = {}, nId = 0;
   // flags: 1 cut-out (alpha test), 2 gloss from alpha (glass in window textures), 3 cut-out that keeps its coverage
   // in the distance (palm leaflets: the further away, the more of each texel counts as leaf, so a frond thins into its
-  // own shape instead of dissolving)
+  // own shape instead of dissolving). trans: how much sunlight shows through (leaves), strongest when looking towards
+  // the sun, so a crown seen from below glows green instead of showing a dark disc
   function def(name, layer, rough, metal, o) {
     o = o || {};
     DEF[name] = { id: nId, layer: LAYERS.indexOf(layer), rough: rough, metal: metal || 0, emis: o.emis || 0, flags: o.flags || 0, ns: o.ns == null ? 1 : o.ns,
-      macro: o.macro || 0, tint: o.tint ? (o.tint.isColor ? o.tint : RP.col(o.tint)) : null, cls: o.cls || null, dbl: !!o.dbl };
+      macro: o.macro || 0, tint: o.tint ? (o.tint.isColor ? o.tint : RP.col(o.tint)) : null, cls: o.cls || null, dbl: !!o.dbl, trans: o.trans || 0 };
     MT[name] = nId++;
   }
   def('stucco', 'stucco', 0.92, 0, { macro: 1, ns: 0.7 });
@@ -72,8 +73,8 @@
   def('shop', 'shop', 0.4, 0, { flags: 2, ns: 0.3, cls: 'flat' });
   def('water', 'white', 0.04, 0.6, { ns: 0, tint: '#2f8f96', cls: 'flat' });
   def('bark', 'stucco', 0.95, 0, { ns: 1.5 });
-  def('foliage', 'white', 1, 0, { ns: 0 });
-  def('frond', 'frond', 0.72, 0, { flags: 3, ns: 0, dbl: true });
+  def('foliage', 'canopy', 1, 0, { ns: 1.1, macro: 0.6, trans: 0.8, tint: new T.Color(2.4, 2.4, 2.4) });   // (the tint makes up for the texture's dark hollows)
+  def('frond', 'frond', 0.72, 0, { flags: 3, ns: 0, dbl: true, trans: 0.55 });
   def('palm', 'palm', 0.95, 0, { ns: 1.4 });
 
   // ------------------------------------------------------------------ painting helpers
@@ -388,6 +389,28 @@
       });
     }
   };
+  // foliage seen as a mass (pine crowns, cypresses, hedges): tufts of needles over dark hollows, each tuft lit from
+  // above and darker underneath, with short strokes fanning out from its middle; tiles both ways
+  PAINT.canopy = function (c) {
+    var n = c.width, x = c.getContext('2d'), rnd = M.rng(77), tufts = [];
+    for (var k = 0; k < 95; k++) {
+      var t = { x: rnd() * n, y: rnd() * n, r: n * (0.07 + rnd() * 0.08), tone: 150 + rnd() * 95, nd: [] };
+      for (var q = 0; q < 16; q++) t.nd.push([rnd() * 6.283, 0.45 + rnd() * 0.55]);
+      tufts.push(t);
+    }
+    x.fillStyle = grey(62); x.fillRect(0, 0, n, n);
+    x.lineWidth = Math.max(1, n / 400);
+    tufts.forEach(function (t) {
+      tile(x, n, function () {
+        var g = x.createRadialGradient(t.x, t.y - t.r * 0.4, t.r * 0.08, t.x, t.y, t.r);
+        g.addColorStop(0, grey(t.tone)); g.addColorStop(0.65, grey(t.tone * 0.6)); g.addColorStop(1, grey(t.tone * 0.3, 0));
+        x.fillStyle = g; x.beginPath(); x.arc(t.x, t.y, t.r, 0, 6.283); x.fill();
+        x.strokeStyle = grey(Math.min(255, t.tone * 1.12), 0.45); x.beginPath();
+        t.nd.forEach(function (d) { x.moveTo(t.x + Math.cos(d[0]) * t.r * 0.15, t.y + Math.sin(d[0]) * t.r * 0.15); x.lineTo(t.x + Math.cos(d[0]) * t.r * d[1], t.y + Math.sin(d[0]) * t.r * d[1]); });
+        x.stroke();
+      });
+    });
+  };
   PAINT.signs = function (c) {
     var n = c.width, x = c.getContext('2d'), cw = n / 2, ch = n / 8;
     var BG = ['#efe6cf', '#23402f', '#6e1f24', '#1f3350', '#d9b45a', '#f3efe6', '#2b2a28', '#8a3b22'], FG = ['#3a2c1c', '#f0e6c8', '#f3e4c0', '#f2ead8', '#3a2412', '#1f3a5c', '#e9c66a', '#f6ead2'];
@@ -536,7 +559,7 @@
     var tArr = X.tArr = arr(data, N, true), tArrN = ndata ? arr(ndata, NN, false) : null;
     var props = [], props2 = [];
     for (var q = 0; q < 40; q++) { props.push(new T.Vector4(0, 1, 0, 0)); props2.push(new T.Vector4(0, 0, 0, 0)); }
-    for (k in DEF) { d = DEF[k]; props[d.id].set(d.layer, d.rough, d.metal, d.emis); props2[d.id].set(d.flags, d.ns, d.macro, 0); }
+    for (k in DEF) { d = DEF[k]; props[d.id].set(d.layer, d.rough, d.metal, d.emis); props2[d.id].set(d.flags, d.ns, d.macro, d.trans); }
 
     // how much more of a texel counts as leaf for a type-3 cut-out: a quarter more per mip level the texture is being
     // read at (worked out from how fast the uv changes across the pixel), so a palm frond keeps its body far away
@@ -584,7 +607,16 @@
           '}',
           '#endif'
         ].join('\n'))
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * tEmis * uGlow;');
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * tEmis * uGlow;')
+        .replace('#include <aomap_fragment>', [
+          '#if NUM_DIR_LIGHTS > 0',
+          'if (tP2.w > 0.0) {',   // sunlight through leaves (no shadow test: the crown's own shadow is what it shines through)
+          '  vec3 tL = directionalLights[0].direction; float tBk = max(0.0, dot(normalize(vViewPosition), -tL));',
+          '  reflectedLight.indirectDiffuse += diffuseColor.rgb * directionalLights[0].color * RECIPROCAL_PI * tP2.w * (0.25 + 0.75 * tBk * tBk * tBk) * (1.0 - 0.6 * max(0.0, dot(normal, tL)));',
+          '}',
+          '#endif',
+          '#include <aomap_fragment>'
+        ].join('\n'));
     };
     town.customProgramCacheKey = function () { return 'town' + (tArrN ? 'N' : ''); };
     RP.mat.town = town;
