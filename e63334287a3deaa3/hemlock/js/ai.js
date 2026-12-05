@@ -26,6 +26,21 @@
   const onTree = (o, tt) => !!o && o.alive && ((o.climb && o.climb.tree === tt) || perchOf(o) === tt);
 
   // ------------------------------------------------------------------ bots
+  // Not every bot knows how to live through every danger (the less able, the likelier it doesn't): one that doesn't
+  // carries on with what it was doing until that danger hurts it, or is plainly about to (a herd a couple of seconds
+  // off), and runs like the rest from then on. Decided once per bot and danger. They all know to keep out from under a
+  // crate.
+  const OUCH = { storm: 'bolt', vents: 'vent', fire: 'fire', flock: 'flock', pack: 'bite', gale: 'tree', herd: 'herd' };
+  function heeds(c, ai, e, t) {
+    if (!OUCH[e.kind]) return true;
+    const k = ai.knows || (ai.knows = {});
+    if (k[e.i] == null) k[e.i] = Math.random() < 0.55 + 0.45 * ai.skill ? 1 : 0;
+    if (k[e.i]) return true;
+    let seen = c.ouchK === OUCH[e.kind] && t - c.ouchT < 4;
+    if (!seen && e.kind === 'herd') { const eta = HK.Arena.herdAt(e, c.pos.x, c.pos.z, t); seen = eta != null && eta < 2.2; }
+    if (seen) k[e.i] = 1;
+    return seen;
+  }
   AI.initBot = function (c, skill) {
     c.ai = { skill: skill == null ? 0.25 + Math.random() * 0.65 : skill, state: 'roam', think: Math.random() * 0.3, target: null, gx: 0, gz: 0, hasGoal: false, item: null, pickT: 0,
       strafe: Math.random() < 0.5 ? 1 : -1, strafeT: 0, atkCd: 0.4 + Math.random(), guardAt: -1, guardUntil: -1, seenSeq: -1, backT: 0, avoidT: 0, avoidDir: 0, stuckT: 0, lastX: 0, lastZ: 0,
@@ -174,7 +189,8 @@
     if ((c.inFog || dz0 > zone.r - Math.min(5, zone.r * 0.2)) && (!tgt || td > 3)) { goIn(); return; }
     // the arena's own dangers (arena.js): out from under a storm, off the vents, away from the fire, under a tree from
     // the crows. Only someone right on top of me matters more.
-    const hz = HK.Arena.threat(c, t, zone);
+    let hz = HK.Arena.threat(c, t, zone);
+    if (hz && !heeds(c, ai, hz.e, t)) hz = null;
     ai.hzIn = !!hz;
     if (hz && (!tgt || td > 3.2)) {
       if (!hz.hold) { ai.gx = hz.gx; ai.gz = hz.gz; ai.gNear = hz.near; ai.hasGoal = true; ai.state = 'zone'; ai.item = null; return; }

@@ -14,8 +14,8 @@
     'How to play': 'Cómo se juega', 'Settings': 'Ajustes', 'Language': 'Idioma',
     'Everyone starts on a stone around the ring with nothing in their hands. Weapons and supplies lie in the middle and all over the forest. Last one standing wins. A blade only hurts what it actually passes through, so aim your cuts, raise your guard when a swing is coming (raise it at the last moment and you parry), and watch your stamina.':
       'Todos empiezan sobre una piedra alrededor del círculo, con las manos vacías. Las armas y las provisiones están en el centro y por todo el bosque. Gana quien quede en pie. Una hoja solo hiere lo que de verdad atraviesa: apunta tus cortes, sube la guardia cuando venga un golpe (súbela en el último momento y lo desvías) y cuida tu aguante.',
-    'The arena does not leave you alone. Storms, scalding vents, wildfire, crows, a hunting pack, a gale and a stampede are let loose as the match goes on. Each is announced and shown on the map, and each can kill: the logbook says how to live through them.':
-      'La arena no te deja en paz. A medida que avanza la partida se desatan tormentas, fumarolas hirvientes, incendios, cuervos, una jauría de caza, un vendaval y una estampida. Cada uno se anuncia y aparece en el mapa, y cualquiera puede matarte: el diario explica cómo sobrevivir.',
+    'The arena does not leave you alone. Storms, scalding vents, wildfire, crows, a hunting pack, a gale and a stampede are let loose as the match goes on, and if you stay put too long they come looking for you. Each is announced and shown on the map, and each can kill: the logbook says how to live through them.':
+      'La arena no te deja en paz. A medida que avanza la partida se desatan tormentas, fumarolas hirvientes, incendios, cuervos, una jauría de caza, un vendaval y una estampida, y si te quedas demasiado tiempo en un sitio, vienen a buscarte. Cada uno se anuncia y aparece en el mapa, y cualquiera puede matarte: el diario explica cómo sobrevivir.',
     'Look speed': 'Velocidad de la vista', 'Sound': 'Sonido', 'Screen shake': 'Temblor de pantalla', 'Flash when hit': 'Destello al recibir un golpe',
     'Turn to face the nearest foe when you swing': 'Girar hacia el rival más cercano al golpear', 'Blood': 'Sangre',
     'Invert look up and down': 'Invertir la vista arriba y abajo', 'Graphics': 'Gráficos',
@@ -116,6 +116,8 @@
       '<b>Los jabalíes</b> embisten a quien se acerque. No giran rápido: hazte a un lado y golpea mientras recuperan el aliento.',
     '<b>Deer</b> run. Their meat is worth the arrow.': '<b>Los ciervos</b> huyen. Su carne vale la flecha.',
     'The arena itself': 'La arena misma',
+    '<b>The arena is watching.</b> Its dangers go where people are, more often to anyone who stays in one place too long (hiding or not) and to fights.':
+      '<b>La arena te observa.</b> Sus peligros van a donde está la gente, y más a menudo a quien se queda demasiado tiempo en un sitio (escondido o no) y a las peleas.',
     '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.':
       '<b>Frente de tormenta.</b> Los rayos recorren el suelo y eligen a quien se quede quieto: un anillo de luz marca el lugar un momento antes de que caigan. Buscan los árboles y corren por el agua. Sigue moviéndote a campo abierto, o agáchate.',
     '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.':

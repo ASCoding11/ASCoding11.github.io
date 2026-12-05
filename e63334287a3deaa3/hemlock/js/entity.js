@@ -334,6 +334,7 @@
     if (!this.alive || dmg <= 0) return;
     this.hp -= dmg;
     if (cl && cl.aid != null) { this.lastHitBy = cl.aid; this.lastHitW = cl.w || ''; this.lastHitT = HK.now(); }
+    if (cl && cl.kind) { this.ouchK = cl.kind; this.ouchT = HK.Match.time(); }                     // (what last hurt me: a bot learns from it)
     if (!quiet) { if (this.sleeping) this.wake(); if (this.climb) { this.climb = null; this.grounded = false; } }
     if (this.isLocal) HK.emit('hurt', dmg, quiet, cl);
     if (this.hp <= 0) { this.hp = 0; this.die(cl); }

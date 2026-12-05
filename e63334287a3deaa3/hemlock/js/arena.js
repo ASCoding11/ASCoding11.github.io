@@ -97,15 +97,27 @@
     if (!az || typeof az !== 'object') return;
     for (const k in az) { const e = events[+k], v = az[k]; if (e && !e.placed && v && v.length >= 3) place(e, +v[0], +v[1], +v[2]); }
   };
-  // host: where to put it. Near somebody (a person three times as likely as a bot), and inside where the fog will be.
+  // host: where to put it. Near somebody, and inside where the fog will be. Who, the way someone running the show would
+  // pick: a person three times as likely as a bot, and more likely still anyone who has stayed put for a while (in a
+  // bush, up a tree, or just sitting tight: up to three times as likely after two minutes) or who has others close by
+  // (a fight, or one about to start), so the arena flushes out hiders and makes fights messier.
+  const STAY_R = 18, _w = [];
+  function lure(c, t) {
+    const M = HK.Match, stay = c.stayT != null ? t - c.stayT : 0;
+    let n = 0;
+    for (const o of M.chars) if (o !== c && o.alive && o.present && Math.hypot(o.pos.x - c.pos.x, o.pos.z - c.pos.z) < 24) n++;
+    return (c.isBot ? 1 : 3) * (1 + Math.min(2, Math.max(0, stay - 30) / 45)) * (1 + 0.7 * Math.min(2, n));
+  }
+  A.lure = lure;
   function choose(e) {
     if (e.kind === 'drop') return chooseDrop(e);
-    const M = HK.Match, d = DEF[e.kind], zn = M.zoneAt(e.te), zs = M.zoneAt(e.ts);
+    const M = HK.Match, d = DEF[e.kind], zn = M.zoneAt(e.te), zs = M.zoneAt(e.ts), t = M.time();
     const R = e.kind === 'pack' ? d.r : Math.round(clamp(zn.r * 0.36, 22, d.r));
     let tot = 0, tg = null;
-    for (const c of M.chars) if (c.alive && c.present) tot += c.isBot ? 1 : 3;
+    _w.length = 0;
+    for (const c of M.chars) if (c.alive && c.present) { const v = lure(c, t); _w.push(c, v); tot += v; }
     let k = Math.random() * tot;
-    for (const c of M.chars) if (c.alive && c.present) { k -= c.isBot ? 1 : 3; if (k <= 0) { tg = c; break; } }
+    for (let i = 0; i < _w.length; i += 2) { k -= _w[i + 1]; if (k <= 0) { tg = _w[i]; break; } }
     const tx = tg ? tg.pos.x : zn.x, tz = tg ? tg.pos.z : zn.z;
     let x = tx, z = tz;
     if (e.kind === 'pack') {
@@ -183,6 +195,11 @@
       }
       KIND[e.kind].step(e, dt, t, M);
       if (t > e.te + TAIL) e.done = true;
+    }
+    // where each contender has been staying lately, for choose() (only the host picks where dangers go)
+    if (M.isHost) for (const c of M.chars) {
+      if (!c.alive || !c.present) continue;
+      if (c.stayT == null || Math.hypot(c.pos.x - c.stayX, c.pos.z - c.stayZ) > STAY_R) { c.stayX = c.pos.x; c.stayZ = c.pos.z; c.stayT = t; }
     }
     // clothes that have caught carry on burning for a moment outside the fire; water puts them out
     for (const c of M.chars) {
@@ -266,6 +283,7 @@
   A.threat = function (c, t, zone) {
     const e = A.unsafe(c.pos.x, c.pos.z, t, 7);
     if (!e) return null;
+    _th.e = e;
     const dx = c.pos.x - e.x, dz = c.pos.z - e.z, d = Math.hypot(dx, dz) || 1;
     _th.hold = false; _th.near = 2.5;
     if (e.kind === 'drop') {
