@@ -146,6 +146,27 @@ body.touch .touchonly{display:revert!important}
   .big{font-size:40px}
 }
 @media (max-width:640px) and (max-height:520px){.levels{grid-template-columns:repeat(3,1fr)}}
+/* phones held sideways: fit the whole menu (and the Leaderboard button under it) without scrolling */
+@media (max-height:440px){
+  #menu{padding:6px}
+  #menu .panel{padding:8px 12px 6px}
+  .logo{font-size:28px}
+  .tag{display:none}
+  .levels{gap:6px;margin-bottom:6px}
+  .lv{min-height:0;gap:2px;padding:5px 10px 6px}
+  .lv .n{display:none}
+  .lv .bar{margin-top:3px}
+  .endless{padding:5px 12px}
+  .endless .s{font-size:12px}
+  .opts{margin-top:4px;gap:4px 12px}
+  .sw{padding:2px}
+  .small{padding:5px 12px}
+}
+
+/* press feedback */
+.cta:hover{filter:brightness(1.06)}
+.ghost:active,.lv:active,.endless:active{transform:translateY(1px)}
+.ib:active,#back:active{transform:scale(.94)}
 
 /* Controls panel (../keybinds.js) */
 :root{--kb-bg:var(--panel);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--sun);--kb-accent-ink:#3a1800;--kb-warn:#ff8fa3;
@@ -610,7 +631,7 @@ function newAttempt(x) {
   G.S = HS.newRun(G.L, x);
   G.att++;
   if (G.lvl >= 0 && !G.prac) { save.att[G.lvl] = (save.att[G.lvl] || 0) + 1; store(); }
-  G.mode = 'play'; G.q.length = 0; G.held = [false, false];
+  G.mode = 'play'; G.q.length = 0; G.held = [false, false]; G.pauseWanted = false;
   G.t0 = performance.now(); G.steps = 0; G.deadAt = 0; G.winAt = 0;
   FX.trail = [[], []]; FX.squash = [0, 0];
   if (!G.prac || x === 0) { var d = G.lvl >= 0 ? HS.LEVELS[G.lvl] : { bpm: 128 }; musicStart(d.bpm, G.lvl >= 0 ? G.lvl : 2); }
@@ -631,17 +652,24 @@ addEventListener('keydown', function (e) {
   var c = e.code;
   if (c === 'Escape' || KB.is('pause', c)) {
     e.preventDefault();
-    if (G.mode === 'play') pause();
+    if (!$('helpOv').hidden) closeHelp();
+    else if (G.mode === 'play') { if (G.S.over && !G.S.won) G.pauseWanted = true; else pause(); }
     else if (G.mode === 'paused') resume();
-    else if (!$('helpOv').hidden) closeHelp();
     return;
   }
   if (KB.is('mute', c)) { setMute(!muted); return; }
   if (KB.is('restart', c) && (G.mode === 'play' || G.mode === 'paused' || G.mode === 'done')) { restart(); return; }
   var m = KB.is('moon', c), s = KB.is('sun', c);
-  if (m || s || c === 'Space') e.preventDefault();
+  // in menus Space and Enter press the focused button as usual; only block them (and the arrows) while playing
+  if (G.mode === 'play' && (m || s || c === 'Space')) e.preventDefault();
   if (e.repeat) return;
-  if ((G.mode === 'done') && (c === 'Enter' || c === 'Space')) { $('nextBtn').hidden ? restart() : $('nextBtn').click(); return; }
+  if ((G.mode === 'done') && (c === 'Enter' || c === 'Space')) {
+    e.preventDefault();   // one action only: the focused button, or Next level (Play again on the last level)
+    var f = document.activeElement;
+    if (f && f.tagName === 'BUTTON' && $('doneOv').contains(f)) f.click();
+    else ($('nextBtn').hidden ? $('againBtn') : $('nextBtn')).click();
+    return;
+  }
   keyHeld[c] = true;
   if (m) press(1, e.timeStamp || performance.now());
   if (s) press(0, e.timeStamp || performance.now());
@@ -670,8 +698,10 @@ function ptrUp(e) {
 cv.addEventListener('pointerup', ptrUp); cv.addEventListener('pointercancel', ptrUp);
 cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 if (window.matchMedia && matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
-addEventListener('blur', function () { keyHeld = {}; ptrs = {}; if (G.mode === 'play') pause(); });
-document.addEventListener('visibilitychange', function () { if (document.hidden && G.mode === 'play') pause(); });
+// leaving the page pauses; during the short crash beat the pause waits for the respawn
+function awayPause() { if (G.mode !== 'play') return; if (G.S.over && !G.S.won) G.pauseWanted = true; else pause(); }
+addEventListener('blur', function () { keyHeld = {}; ptrs = {}; awayPause(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) awayPause(); });
 
 // ---------------------------------------------------------------- simulation loop
 var STEP_MS = 1000 / HS.HZ;
@@ -735,7 +765,9 @@ function afterOver(now) {
   if (now - G.deadAt > 620) {
     var x = 0;
     if (G.prac) { for (var i = 0; i < G.L.cps.length; i++) if (G.L.cps[i] <= G.S.x - 1) x = G.L.cps[i]; }
+    var want = G.pauseWanted;
     newAttempt(x);
+    if (want) pause();
   }
 }
 
@@ -963,15 +995,25 @@ function drawGate(cam, time) {
     cx.fillStyle = 'rgba(255,255,255,.8)'; cx.beginPath(); cx.arc(a, yy, u * 0.08, 0, Math.PI * 2); cx.fill();
   }
 }
+// practice: a chime and a pulse on the marker the first time each checkpoint is passed (G.cp = furthest one so far)
+function cpCheck() {
+  if (!G.prac || G.S.over) return;
+  var n = 0; while (n < G.L.cps.length && G.L.cps[n] <= G.S.x - 1) n++;
+  if (n > G.cp) { G.cp = n; G.cpFlash = 1; sfx('cp'); }
+}
 function drawCheckpoints(cam) {
   if (!G.prac) return;
-  var u = LAY.u;
+  var u = LAY.u, fl = G.cpFlash || 0, lastOn = G.L.cps[G.cp - 1];
   G.L.cps.forEach(function (c) {
     var a = X(c + 0.4, cam); if (a < -20 || a > LAY.w + 20) return;
     var on = c <= G.S.x - 1;
     cx.strokeStyle = on ? 'rgba(127,240,184,.85)' : 'rgba(255,255,255,.35)'; cx.lineWidth = 2; cx.setLineDash([4, 5]);
     cx.beginPath(); cx.moveTo(a, LAY.floor); cx.lineTo(a, LAY.roof); cx.stroke(); cx.setLineDash([]);
     cx.fillStyle = cx.strokeStyle; cx.beginPath(); cx.arc(a, LAY.seam, u * 0.14, 0, Math.PI * 2); cx.fill();
+    if (fl > 0 && c === lastOn) {   // a ring that grows and fades from the checkpoint just reached
+      cx.globalAlpha = fl; cx.strokeStyle = '#7ff0b8'; cx.lineWidth = 2.5;
+      cx.beginPath(); cx.arc(a, LAY.seam, u * (0.2 + (1 - fl) * 0.9), 0, Math.PI * 2); cx.stroke(); cx.globalAlpha = 1;
+    }
   });
 }
 
@@ -1063,7 +1105,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   var dt = Math.min(0.05, (now - (lastFrame || now)) / 1000); lastFrame = now;
   var time = now / 1000;
-  if (G.mode === 'play') { simulate(now); afterOver(now); }
+  if (G.mode === 'play') { simulate(now); cpCheck(); afterOver(now); }
   cx.setTransform(LAY.dpr, 0, 0, LAY.dpr, 0, 0);
   if (!G.S) { G.lvl = 0; G.L = HS.build(HS.LEVELS[0]); G.S = HS.newRun(G.L, 0); G.menuX = 0; }
   // in the menu the level scrolls by behind the panel, nobody on it
@@ -1094,6 +1136,7 @@ function frame(now) {
     }
   }
   drawParts(camX, dt);
+  if (G.cpFlash > 0) G.cpFlash = Math.max(0, G.cpFlash - dt * 1.6);
   for (var key in FX.padGlow) { FX.padGlow[key] -= dt * 2.5; if (FX.padGlow[key] <= 0) delete FX.padGlow[key]; }
   cx.restore();
   if (FX.flash > 0) { cx.fillStyle = 'rgba(255,255,255,' + (FX.flash * 0.35) + ')'; cx.fillRect(0, 0, LAY.w, LAY.h); FX.flash = Math.max(0, FX.flash - dt * 4); }
@@ -1146,7 +1189,7 @@ function showMenu() {
 }
 var helpFrom = null;
 function openHelp(from) { helpFrom = from; $(from).hidden = true; $('helpOv').hidden = false; $('helpGo').focus(); }
-function closeHelp() { $('helpOv').hidden = true; if (helpFrom) $(helpFrom).hidden = false; }
+function closeHelp() { $('helpOv').hidden = true; if (helpFrom) { $(helpFrom).hidden = false; var b = $(helpFrom === 'menu' ? 'helpBtn' : 'pHelp'); if (b) b.focus(); } }
 function pause() {
   if (G.mode !== 'play' || G.S.over) return;
   G.mode = 'paused'; G.pauseAt = performance.now(); musicStop();
@@ -1173,7 +1216,7 @@ function showDone() {
   (nx ? $('nextBtn') : $('againBtn')).focus();
 }
 
-$('pauseBtn').addEventListener('click', function () { pause(); });
+$('pauseBtn').addEventListener('click', function () { awayPause(); });
 $('muteBtn').addEventListener('click', function () { audio(); setMute(!muted); });
 $('resumeBtn').addEventListener('click', resume);
 $('pRestart').addEventListener('click', restart);
