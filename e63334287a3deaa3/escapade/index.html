@@ -220,6 +220,7 @@ h1 span{color:var(--exit)}
 
 /* ---------- pause / results / keypad ---------- */
 #pause .card,#results .card{width:min(440px,100%)}
+#inviteMsg:empty,#resMsg:empty{display:none}
 #pause h2,#results h2,#keypad h2{font-family:var(--f-d);font-weight:400;font-size:36px;margin:0;line-height:1}
 .sub{font-weight:800;color:var(--ink-2);margin:6px 0 0;font-size:14px}
 .stack{display:grid;gap:10px;margin-top:14px}
@@ -257,7 +258,7 @@ body.touch.playing #touch{display:block}
 #tStick{position:absolute;left:calc(24px + env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(27,24,64,.28);border:3px solid rgba(255,250,242,.8);pointer-events:auto;touch-action:none}
 #tStick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);background:rgba(255,250,242,.9);color:var(--ink);font:400 15px var(--f-d);letter-spacing:.03em;box-shadow:0 4px 0 var(--ink);padding:0;-webkit-user-select:none;user-select:none}
-.tb.on{background:var(--sun);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.tb.on{background:var(--sun);transform:translateY(2px);box-shadow:0 2px 0 var(--ink);filter:brightness(.9)}
 #tJump{right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(32px + env(safe-area-inset-bottom,0px));width:96px;height:96px;font-size:21px;background:rgba(255,207,61,.95)}
 #tUse{right:calc(132px + env(safe-area-inset-right,0px));bottom:calc(40px + env(safe-area-inset-bottom,0px));width:72px;height:72px;font-size:17px;background:rgba(255,250,242,.55);color:rgba(27,24,64,.55);border-color:rgba(27,24,64,.45);box-shadow:0 4px 0 rgba(27,24,64,.4)}
 #tUse.ready{background:var(--exit);color:#fff;border-color:var(--ink);box-shadow:0 4px 0 var(--ink);animation:usePulse .8s ease-in-out infinite alternate}
@@ -417,10 +418,10 @@ body.touch #banner span{font-size:15px}
       </div>
       <p class="msg" id="inviteMsg"></p>
       <ol class="res" id="roomList" hidden></ol>
-      <div class="setting"><span>Sensitivity</span><input id="sens2" type="range" min=".3" max="2.5" step=".05" aria-label="Camera sensitivity"></div>
+      <div class="setting"><span>Sensitivity</span><input id="sens2" type="range" min=".3" max="2.5" step=".05" aria-label="Camera sensitivity"><output id="sensOut2">1.00</output></div>
       <div class="setting"><span>Invert Y</span><div class="seg" id="invY2"><button type="button" data-v="0">Off</button><button type="button" data-v="1">On</button></div></div>
-      <div class="setting"><span>Sound</span><input id="vol2" type="range" min="0" max="1" step=".05" aria-label="Sound volume"></div>
-      <div class="setting"><span>Music</span><input id="mus2" type="range" min="0" max="1" step=".05" aria-label="Music volume"></div>
+      <div class="setting"><span>Sound</span><input id="vol2" type="range" min="0" max="1" step=".05" aria-label="Sound volume"><output id="volOut2">70</output></div>
+      <div class="setting"><span>Music</span><input id="mus2" type="range" min="0" max="1" step=".05" aria-label="Music volume"><output id="musOut2">40</output></div>
       <div class="row" style="margin-top:12px"><button class="btn sm alt" id="keysPause" type="button">Controls</button><div data-lang-toggle></div></div>
     </div>
   </section>
@@ -4169,7 +4170,8 @@ addEventListener('keydown',e=>{
   if(KB.is('view',c))toggleView();
 });
 addEventListener('keyup',e=>{keys[e.code]=false});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false;tMove.on=false;tMove.x=tMove.y=0});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false;tMove.on=false;tMove.x=tMove.y=0;
+  $('tStick').firstElementChild.style.transform='';for(const b of document.querySelectorAll('.tb.on'))b.classList.remove('on')}); // the stick's knob and pressed buttons go back too
 $('keysMenu').addEventListener('click',()=>KB.open());
 $('keysPause').addEventListener('click',()=>KB.open());
 // Touch controls: a move stick, Jump and Use buttons, drag anywhere else to turn the camera, pinch to zoom.
@@ -4265,6 +4267,7 @@ function showResults(d,tm,nb,pb,earn,newStars){
     nx<0?'More levels are coming soon to this world.':'';
   if(G.lv===NLV-1)w6Ending(online); // W6 hook
   showOverlay('results');showAd('adEnd');
+  if(!touchUI){const f=!$('resNext').hidden?$('resNext'):!online?$('resAgain'):$('resStay');try{f.focus({preventScroll:true})}catch(e){}} // Enter takes it
 }
 $('resNext').onclick=()=>{const nx=nextLevel(G.lv);if(nx>=0)startLevel(nx)};
 $('resAgain').onclick=()=>startLevel(G.lv);
@@ -4326,9 +4329,9 @@ $('pickBtn').onclick=()=>{if(G.isLead)renderWorlds(true)};
 $('leave').onclick=toMenu;
 $('name').value=myName;$('name').addEventListener('input',()=>{myName=cleanName($('name').value);store.set('name',myName);if(Net.refs)Net.upd({n:myName||'Escaper'})});
 $('room').value=store.get('room','');
-const setSens=v=>{v=+v;if(!isFinite(v))return;sens=clamp(v,.3,2.5);store.set('sens',sens);$('sensOut').textContent=sens.toFixed(2);$('sens').value=sens;$('sens2').value=sens};
-const setVol=v=>{volume=+v;if(!isFinite(volume))volume=.7;store.set('vol',volume);$('volOut').textContent=Math.round(volume*100);$('vol').value=volume;$('vol2').value=volume;if(sfxBus)sfxBus.gain.value=volume};
-const setMus=v=>{musVol=+v;if(!isFinite(musVol))musVol=.4;store.set('mus',musVol);$('musOut').textContent=Math.round(musVol*100);$('mus').value=musVol;$('mus2').value=musVol;if(musBus)musBus.gain.value=musVol*.55};
+const setSens=v=>{v=+v;if(!isFinite(v))return;sens=clamp(v,.3,2.5);store.set('sens',sens);$('sensOut').textContent=$('sensOut2').textContent=sens.toFixed(2);$('sens').value=sens;$('sens2').value=sens};
+const setVol=v=>{volume=+v;if(!isFinite(volume))volume=.7;store.set('vol',volume);$('volOut').textContent=$('volOut2').textContent=Math.round(volume*100);$('vol').value=volume;$('vol2').value=volume;if(sfxBus)sfxBus.gain.value=volume};
+const setMus=v=>{musVol=+v;if(!isFinite(musVol))musVol=.4;store.set('mus',musVol);$('musOut').textContent=$('musOut2').textContent=Math.round(musVol*100);$('mus').value=musVol;$('mus2').value=musVol;if(musBus)musBus.gain.value=musVol*.55};
 const setInvY=on=>{invY=!!on;store.set('invY',invY);for(const id of ['invY','invY2'])for(const b of $(id).children)b.setAttribute('aria-pressed',String(+b.dataset.v===+invY))};
 for(const id of ['invY','invY2'])$(id).onclick=ev=>{const b=ev.target.closest('button');if(!b)return;setInvY(b.dataset.v==='1');sfx('ui')};
 setSens(sens);setVol(volume);setMus(musVol);setInvY(invY);
@@ -4344,6 +4347,8 @@ function applyQuality(){
   resize();
 }
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});
+// leaving the tab or app mid-level opens the pause menu (with the mouse captured, losing it already does)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing()&&!G.pauseOpen&&!G.overlay&&!G.finished&&!G.auto&&!G.kp&&!KB.busy())showPause()});
 document.addEventListener('visibilitychange',()=>{if(!actx)return;try{(document.hidden?actx.suspend():actx.resume()).catch(()=>{})}catch(e){}});
 addEventListener('pagehide',()=>{if(Net.refs)Net.leave()});
 function showAd(id){
