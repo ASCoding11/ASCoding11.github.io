@@ -34,12 +34,13 @@ button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--holo);outline-offset:2px}
 
 .top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:14px 28px;border-bottom:1px solid var(--line)}
+.brand h1{margin:0;font:inherit}   /* the page's one main heading: the project name, styled as before */
 .brand b{display:block;font-family:var(--sans);font-weight:600;letter-spacing:.14em;font-size:17px}
 .brand span{display:block;font-family:var(--mono);color:var(--holo);font-size:11px;letter-spacing:.32em}
 .brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--ink-2);margin-top:2px}
 .crumb{justify-self:center;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink-2);text-align:center}
-.crumb a{color:var(--holo);text-decoration:none;margin-right:14px}
-.crumb a:hover{text-decoration:underline}
+.crumb a{color:var(--holo);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;margin-right:14px}   /* underlined: its colour alone is too close to the grey text around it */
+.crumb a:hover{text-decoration-thickness:2px}
 .crumb b{color:var(--ink);font-weight:500}
 .rev{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--holo);white-space:nowrap}
 .rev span{color:var(--ink-2);margin-left:18px}
@@ -219,7 +220,7 @@ pre{background:#030d11;border:1px solid var(--line);border-radius:8px;padding:14
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>HARVEST STEPS</b><span>FOOTSTEP POWER</span><small>CONCEPT ENGINEERING</small></div>
+  <div class="brand"><h1><b>HARVEST STEPS</b></h1><span>FOOTSTEP POWER</span><small>CONCEPT ENGINEERING</small></div>
   <div class="crumb"><a href="../engineering/">← Engineering projects</a><b>HARVEST MAT</b> / KINETIC FLOOR TILE FOR THE UNION SQUARE GREENMARKET</div>
   <div class="rev">● CONCEPT STUDY <span>REV 01</span></div>
 </header>
