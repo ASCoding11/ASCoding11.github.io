@@ -3,7 +3,7 @@
    1. D: a small DSP library of pure functions on Float32Arrays (noise, RBJ biquads, envelopes, modal knocks, chirps, reverb).
    2. Recipes: each sound sums a few layers (a gunshot = crack + thump + body + bolt + outdoor tail). Seeds are fixed
       (hash of the name + variant), so the buffers are the same every session.
-   3. Runtime: Web Audio graph (voices -> buses -> compressor -> soft clip -> master), a voice pool with priorities,
+   3. Runtime: Web Audio graph (voices -> buses -> trim -> compressor -> make-up -> soft clip -> master), a voice pool with priorities,
       3D panning with a distance lowpass, the rain bed and four music stems driven by combat intensity.
    The recipes need no browser: MO.audio._render(name, variant, sampleRate) works in Node for testing. */
 (function () {
@@ -986,7 +986,15 @@
   // =====================================================================================================
   // 3. Runtime
   // =====================================================================================================
-  const MAX_VOICES = 40, RAIN_LEVEL = 0.55, BATTLE_LEVEL = 0.5, MUSIC_LEVEL = 0.45, STEMS = ['_m0', '_m1', '_m2', '_m3'], STEM_LEVEL = [0.22, 0.5, 0.6, 0.7];
+  const MAX_VOICES = 40, RAIN_LEVEL = 0.44, BATTLE_LEVEL = 0.5, MUSIC_LEVEL = 0.36, STEMS = ['_m0', '_m1', '_m2', '_m3'], STEM_LEVEL = [0.22, 0.5, 0.6, 0.7];
+  /* The mix (December 2026, measured with `tests/play.js --sound`): everything goes into the compressor 8 dB down
+     (MIX_IN) and comes out 3.5 dB up (MIX_OUT), into a tanh soft clip whose ceiling is 1 dB under full scale (CEIL).
+     Until then the guns reached the compressor at up to 8 dB over full scale, so it and the soft clip were pulling the
+     whole mix up and down all through a fight: rain and footsteps as loud as gunfire (a loudness range of 4 LU) and
+     the rain pumping with every shot. Now the compressor only catches the loudest moments, gunfire peaks are about
+     where they were, and the quiet moments are about 6 dB quieter (the rain and the music 2 dB further down: RAIN_LEVEL
+     0.55 and MUSIC_LEVEL 0.45 until then). */
+  const MIX_IN = 0.4, MIX_OUT = 1.5, CEIL = 0.89;
   let ctx = null, sfxBus, rainGain, musicGain, master, stemGains = [], stemSrc = null, rainSrc = null;
   let lastMus = -1, paused = false, lastVol = -1, rainLevel = 0, intensity = 0, musicOn = false, dying = null;
   const voices = [], queue = [], LP = [0, 0, 0];
@@ -999,6 +1007,7 @@
     // for tests and tools
     _dsp: D, _recipes: defs, _order: order, _render: render, _renderGen: renderGen,
     _drain: () => { while (step()) { /* build everything now */ } },
+    _buses: () => ctx ? { sfx: sfxBus, bed: rainGain, music: musicGain } : null,      // where each layer meets the others (the sound check meters them)
     _stats: () => ({ built: order.reduce((s, n) => s + defs[n].bufs.length, 0), total: order.reduce((s, n) => s + defs[n].vars, 0), pending: queue.length + (cur ? 1 : 0), ms: genMs, bytes: bytes, voices: voices.length })
   };
 
@@ -1008,20 +1017,22 @@
     if (!AC) return;
     try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { try { ctx = new AC(); } catch (e2) { ctx = null; return; } }
     if (ctx.state === 'suspended') ctx.resume();
-    // buses -> gentle compressor -> tanh soft clip -> master volume
+    // buses -> trim -> gentle compressor (it adds about 3 dB of its own to anything under its threshold) -> make-up -> tanh soft clip -> master volume
+    const trim = ctx.createGain(); trim.gain.value = MIX_IN;
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = 0.004; comp.release.value = 0.18;
-    const pre = ctx.createGain(); pre.gain.value = 1 / 3;
+    trim.connect(comp);
+    const pre = ctx.createGain(); pre.gain.value = MIX_OUT / 3;
     const shaper = ctx.createWaveShaper(), curve = new Float32Array(2049);
-    for (let i = 0; i < 2049; i++) curve[i] = Math.tanh((i / 1024 - 1) * 3);    // unity gain when quiet, never past 1
+    for (let i = 0; i < 2049; i++) curve[i] = CEIL * Math.tanh((i / 1024 - 1) * 3 / CEIL);    // unity gain when quiet, never past CEIL
     shaper.curve = curve;
     master = ctx.createGain();
     lastVol = clamp(MO.settings && typeof MO.settings.vol === 'number' ? MO.settings.vol : 0.8, 0, 1);
     master.gain.value = lastVol * lastVol;        // the slider is squared, so loudness changes evenly along its whole travel instead of all at the bottom
     comp.connect(pre); pre.connect(shaper); shaper.connect(master); master.connect(ctx.destination);
-    sfxBus = ctx.createGain(); sfxBus.connect(comp);
-    rainGain = ctx.createGain(); rainGain.gain.value = 0; rainGain.connect(comp);
-    musicGain = ctx.createGain(); musicGain.gain.value = 0; musicGain.connect(comp);
+    sfxBus = ctx.createGain(); sfxBus.connect(trim);
+    rainGain = ctx.createGain(); rainGain.gain.value = 0; rainGain.connect(trim);
+    musicGain = ctx.createGain(); musicGain.gain.value = 0; musicGain.connect(trim);
     for (let i = 0; i < 4; i++) { const g = ctx.createGain(); g.gain.value = stemTargets()[i]; g.connect(musicGain); stemGains.push(g); }
     // build order: the menu sounds now; then the rain, one variant of everything, the music, and the spare variants
     const first = [], loops = [], rest = [], spare = [];
