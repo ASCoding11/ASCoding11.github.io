@@ -56,6 +56,7 @@
     for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rs() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
     M.chars.length = 0; M.me = null;
     HK.Body.clear(HK.Game.scene);
+    HK.Fauna.clear(HK.Game.scene);
     o.roster.forEach((p, i) => {
       const c = new HK.Char(p.id, { name: p.name, color: p.color, bot: p.bot, owned: p.owned, local: p.local });
       const m = W.marks[order[i % order.length]];

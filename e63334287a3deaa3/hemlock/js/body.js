@@ -516,6 +516,8 @@
     }
     B.list.length = 0;
   };
+  // shared with the animals (fauna.js)
+  B.Builder = Builder; B.material = material;
   B.tris = body => [body.hi ? body.hi.geometry.index.count / 3 : 0, body.lo.geometry.index.count / 3];
 
   // ------------------------------------------------------------------ joints -> bones
