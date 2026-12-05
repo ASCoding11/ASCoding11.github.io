@@ -74,6 +74,10 @@ button:disabled{opacity:.5;cursor:default}
 #boostBtn.on{background:rgba(255,95,162,1);transform:scale(.95)}
 #mute{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:236px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:700 16px var(--f-d);color:var(--ink-2)}
 #mute.off{color:var(--ink-3);text-decoration:line-through}
+#mute:hover,#pauseBtn:hover{color:var(--ink)}
+/* touch screens have no Esc key: a pause button sits under the room tag, and the kill feed moves down below it */
+#pauseBtn{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));left:12px;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:700 14px var(--f-d);color:var(--ink-2);letter-spacing:-.1em}
+.tui #feed{top:calc(104px + env(safe-area-inset-top,0px))}
 
 /* overlays */
 .overlay{position:absolute;inset:0;display:flex;overflow:auto}
@@ -98,9 +102,12 @@ button:disabled{opacity:.5;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row+.row{margin-top:10px}
 .cta{background:linear-gradient(180deg,#5ff7c6,#26d69c);color:#05261a;border:0;border-radius:12px;padding:12px 22px;font:700 19px var(--f-d);letter-spacing:.02em;cursor:pointer;box-shadow:0 6px 0 #138a63,0 10px 24px rgba(63,240,182,.25);transition:transform .08s,box-shadow .08s}
+.cta:hover{filter:brightness(1.06)}
 .cta:active{transform:translateY(3px);box-shadow:0 3px 0 #138a63}
 .ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font:700 16px var(--f-d);cursor:pointer;color:var(--ink);white-space:nowrap}
 .ghost:hover{background:rgba(255,255,255,.12)}
+.ghost:active,.arrow:active{background:rgba(255,255,255,.18);transform:translateY(1px)}
+.seg button:hover{color:var(--ink)}
 .prefix{display:flex;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;flex:1;min-width:150px}
 .prefix span{padding-left:12px;font:700 16px var(--f-u);color:var(--ink-3)}
 .prefix .text{border:0;background:transparent;padding-left:2px}
@@ -192,6 +199,7 @@ details.how[open] summary::before{content:'– '}
     <button id="boostBtn" type="button" hidden>BOOST</button>
   </div>
   <button id="mute" type="button" aria-label="Sound on" title="Sound (M)" hidden>♪</button>
+  <button id="pauseBtn" type="button" aria-label="Pause" data-no-ad-refresh hidden>❚❚</button>
 
   <section id="menu" class="overlay menu">
     <div class="inner">
@@ -200,7 +208,7 @@ details.how[open] summary::before{content:'– '}
       <p class="lede">Steer a glowing snake around the arena. Eat to grow longer, boost to cut in front of bigger snakes, and eat what's left when they crash into you.</p>
       <div class="field">
         <label class="label" for="name">Your name</label>
-        <input class="text" id="name" maxlength="14" autocomplete="off" spellcheck="false" style="max-width:300px">
+        <input class="text" id="name" maxlength="14" placeholder="Guest" autocomplete="off" spellcheck="false" style="max-width:300px">
       </div>
       <div class="field">
         <span class="label" id="skinLbl">Skin</span>
@@ -1072,6 +1080,7 @@ function updateHud(dt){
   if(player&&player.alive){
     $('sLen').textContent=Math.floor(player.score);$('sRank').textContent=myRank+' / '+alive.length;$('sKills').textContent=run.kills;
     run.peak=Math.max(run.peak,player.score);if(myRank&&myRank<run.best)run.best=myRank;
+    if(pb>0&&!run.pbShown&&player.score>pb){run.pbShown=true;toast('New best!');sfx('big')}   // passed the best length kept on this device
   }
   let tag='';
   if(mode==='practice')tag='<b>Practice</b> · '+diffKey[0].toUpperCase()+diffKey.slice(1)+' bots';
@@ -1090,7 +1099,7 @@ function addFeed(killer,victim){
   const f=$('feed');f.prepend(el);while(f.children.length>4)f.lastChild.remove();
   setTimeout(()=>el.remove(),5000);
 }
-function showHud(){$('hud').hidden=false;$('mute').hidden=false;$('boostBtn').hidden=!touchUI}
+function showHud(){$('hud').hidden=false;$('mute').hidden=false;$('boostBtn').hidden=!touchUI;$('pauseBtn').hidden=!touchUI;document.documentElement.classList.toggle('tui',touchUI)}
 
 // =====================================================================
 //  Online (Firebase Realtime Database)
@@ -1340,7 +1349,7 @@ function setupAttract(){
   clearWorld((Math.random()*4294967296)>>>0);
   for(let i=0;i<16;i++)spawnBot(DIFFS.normal);
   cam.follow=bots[0];cam.x=bots[0].x;cam.y=bots[0].y;
-  $('hud').hidden=true;$('mute').hidden=true;$('pause').hidden=true;$('end').hidden=true;$('menu').hidden=false;
+  $('hud').hidden=true;$('mute').hidden=true;$('pauseBtn').hidden=true;$('pause').hidden=true;$('end').hidden=true;$('menu').hidden=false;
   $('pbMenu').textContent=pb||'–';
   showAd('adMenu');
 }
@@ -1363,7 +1372,7 @@ function toMenu(){
   setupAttract();
 }
 function openPause(){
-  if(state==='menu'||!$('end').hidden)return;
+  if(state!=='playing'||!$('end').hidden)return;
   paused=mode==='practice';
   $('pause').hidden=false;
   $('pauseRoom').textContent=mode==='online'?(Net.isPublic?'Public arena':'Room '+Net.room):'Practice';
@@ -1400,7 +1409,7 @@ cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerId===
 cv.addEventListener('pointerdown',e=>{
   initAudio();
   if(e.pointerType==='mouse'){aimAt(e.clientX,e.clientY);if(state==='playing'&&e.button===0)input.boost=true}
-  else{touchUI=true;$('boostBtn').hidden=$('hud').hidden;steerId=e.pointerId;aimAt(e.clientX,e.clientY);try{cv.setPointerCapture(e.pointerId)}catch(_){}}
+  else{touchUI=true;$('boostBtn').hidden=$('pauseBtn').hidden=$('hud').hidden;document.documentElement.classList.add('tui');steerId=e.pointerId;aimAt(e.clientX,e.clientY);try{cv.setPointerCapture(e.pointerId)}catch(_){}}
 });
 addEventListener('pointerup',e=>{if(e.pointerType==='mouse')input.boost=false;if(e.pointerId===steerId)steerId=null});
 addEventListener('blur',()=>{input.boost=false;input.keys=0});
@@ -1450,6 +1459,9 @@ $('leave').onclick=toMenu;
 $('again').onclick=again;
 $('toMenu').onclick=toMenu;
 $('mute').onclick=()=>setMuted(!muted);
+$('pauseBtn').onclick=()=>{if($('pause').hidden)openPause();else closePause()};
+// switching tabs or apps in Practice pauses it, so you come back to the pause card rather than straight into play
+document.addEventListener('visibilitychange',()=>{if(document.hidden){input.boost=false;input.keys=0;held.clear();$('boostBtn').classList.remove('on');if(mode==='practice'&&state==='playing'&&$('pause').hidden)openPause()}});
 $('copyInvite').addEventListener('click',()=>{
   const url=location.origin+'/#'+Net.room,m=$('inviteMsg');
   const done=ok=>{m.textContent=ok?'Invite link copied. Your friends open it and enter the code to join.':url};

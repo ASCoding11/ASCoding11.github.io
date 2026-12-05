@@ -15,7 +15,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'CLICK /': 'CLIC /', 'SPACE': 'ESPACIO', 'Change keys': 'Cambiar teclas',
   "Run your head into another snake's body and you're out. Get a snake to run into yours and its whole length spills out as food. Stay inside the red ring.": 'Si tu cabeza choca con el cuerpo de otra serpiente, quedas fuera. Si otra choca contra el tuyo, todo su largo se vuelve comida. Quédate dentro del anillo rojo.',
   'Advertisement': 'Publicidad', 'Best length on this device:': 'Mejor largo en este dispositivo:', 'Privacy': 'Privacidad',
-  'Paused': 'Pausa', 'Resume': 'Seguir', 'Copy invite link': 'Copiar invitación', 'Controls': 'Controles', 'Leave': 'Salir',
+  'Paused': 'Pausa', 'Pause': 'Pausa', 'Resume': 'Seguir', 'Copy invite link': 'Copiar invitación', 'Controls': 'Controles', 'Leave': 'Salir',
   "The arena keeps going while you're here, so watch out.": 'La arena sigue mientras estás aquí, así que cuidado.', 'The arena is frozen. Take your time.': 'La arena está congelada. Tómate tu tiempo.',
   'Game over': 'Fin del juego', 'Cut off': 'Te cortaron', 'Cut off by': 'Te cortó', 'Out of bounds': 'Fuera de la arena', 'Final length': 'Largo final', 'Longest': 'Más largo',
   'Time alive': 'Tiempo vivo', 'Best rank': 'Mejor puesto', 'Personal best': 'Récord personal', 'New best!': '¡Nuevo récord!', 'Play again': 'Jugar otra vez', 'Menu': 'Menú',
