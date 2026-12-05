@@ -462,6 +462,7 @@
     this.mixer.addEventListener('finished', function (e) { self._finished(e.action); });
     this.setUpper(null, 0);
     this._snap = true; this.update(0); this._snap = false;
+    this._fresh = 3;
   }
   var AP = Actor.prototype;
   AP.bone = function (n) { return this.bones[n]; };
@@ -597,6 +598,9 @@
       if (this._skip) { this._acc = (this._acc || 0) + dt; return; }
       dt += this._acc || 0; this._acc = 0;
     }
+    // a new actor's first few frames go straight to their pose: the graph would otherwise fade in from the rest pose
+    // (arms out at 45 degrees) over the first tenth of a second, which showed at every mission start
+    var fresh = this._fresh > 0 && !this._snap; if (fresh) { this._fresh--; this._snap = true; }
     // ---- locomotion weights
     this._strafeW = M.approach(this._strafeW, st.strafe, 5, dt);
     this._stealthW = M.approach(this._stealthW, st.stealth, 4, dt);
@@ -647,7 +651,7 @@
     for (i = 0; i < this.fulls.length; i++) { var f = this.fulls[i]; f.w = M.approach(f.w, f.target, f.rate, dt); f.action.setEffectiveWeight(f.w); F = Math.max(F, f.w); }
     this.fulls = this.fulls.filter(function (f) { if (f.w <= 0 && f.target === 0) { f.action.stop(); return false; } return true; });
     var U = 0;
-    for (i = 0; i < this.upper.length; i++) { var u = this.upper[i]; u.w = M.approach(u.w, u.target, u.rate, dt); U += u.w; }
+    for (i = 0; i < this.upper.length; i++) { var u = this.upper[i]; u.w = this._snap && !u.once ? u.target : M.approach(u.w, u.target, u.rate, dt); U += u.w; }
     var Uc = Math.min(1, U); this._Uc = Uc;
     // a one-shot upper clip over a held pose: the one-shot wins in proportion to its weight
     var onceW = 0; for (i = 0; i < this.upper.length; i++) if (this.upper[i].once) onceW = Math.max(onceW, this.upper[i].w);
@@ -682,6 +686,7 @@
     this.model.position.set(0, 0, 0); this.model.rotation.set(0, 0, 0);
     this.root.updateMatrixWorld(true);
     this._post(dt, F);
+    if (fresh) this._snap = false;
   };
 
   // Running and walking on top of the clips. The motion-capture run plants each foot well out in front of the hips,
