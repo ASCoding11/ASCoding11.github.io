@@ -35,6 +35,7 @@
     pack: { name: 'Hunting pack', warn: 10, dur: 60, r: 30, map: '#e0584a', said: 'A hunting pack has been let loose', tip: 'Hounds cannot climb. Get up a tree, or stand and fight.' },
     gale: { name: 'Gale', warn: 12, dur: 44, r: 50, map: '#c3dc86', said: 'A gale is rising', tip: 'Trees are coming down. Get out from under them, into the open.' },
     herd: { name: 'Stampede', warn: 12, dur: 44, r: 50, map: '#d9a066', said: 'The ground is shaking', tip: 'A herd is stampeding through. Get out of its lane, up a tree, or right behind a big rock.' },
+    flood: { name: 'Flash flood', warn: 14, dur: 52, r: 46, map: '#46b4d8', said: 'A pond is overflowing', tip: 'The water is rising and a whirlpool is opening. Get to high ground, or up a tree, and stay out of the water.' },
     // not a danger: a crate of good gear drifting down under a canopy (the warning is the time it takes to come down,
     // and "dur" how long its smoke goes on marking the place). Only where it lands can hurt.
     drop: { name: 'Supply crate', warn: 26, dur: 70, r: 6, map: '#ffd36b', said: 'A supply crate is coming down', tip: 'Good gear is falling from the sky. Others will be heading for it too.', gift: true }
@@ -57,7 +58,8 @@
     }
     events.length = 0; A.dark = 0; A.rainFar = 0; A.flash = 0; bolts.length = 0; scorch.length = 0; scorchI = 0; burnSlot = 0;
     W.clearBurn(); W.standTrees(); W.galeU.uGale.value.w = 0; A.gale = 0; A.herd = 0; if (A.herdDraw) A.herdDraw.n = 0;
-    for (const m of [puffMesh, decMesh, birdIM, rain, curtain, lid, boltMesh]) if (m) m.visible = false;
+    for (const m of [puffMesh, decMesh, birdIM, rain, curtain, lid, boltMesh, floodMesh]) if (m) m.visible = false;
+    W.flood = null; A.floodNear = 0;
   };
   A.reset = function (seed) {
     A.clear();
@@ -119,6 +121,7 @@
     let k = Math.random() * tot;
     for (let i = 0; i < _w.length; i += 2) { k -= _w[i + 1]; if (k <= 0) { tg = _w[i]; break; } }
     const tx = tg ? tg.pos.x : zn.x, tz = tg ? tg.pos.z : zn.z;
+    if (e.kind === 'flood') return floodNear(tx, tz, zn, M);
     let x = tx, z = tz;
     if (e.kind === 'pack') {
       // let them out a good way off, on dry land, as far from everyone as that allows
@@ -190,6 +193,7 @@
         if (!M.isHost || M.phase !== 'play') continue;
         if (t > e.ta + 8) { e.done = true; continue; }       // its moment has passed (a match started part-way in)
         const p = choose(e);
+        if (!p) { e.done = true; continue; }
         place(e, p.x, p.z, p.r);
         if (M.net && M.net.arena) M.net.arena(e);
       }
@@ -204,7 +208,7 @@
     // clothes that have caught carry on burning for a moment outside the fire; water puts them out
     for (const c of M.chars) {
       if (!(c.burnT > 0)) continue;
-      if (c.alive && (c.swimming || (W.waterDepth(c.pos.x, c.pos.z) > 0.45 && c.pos.y < W.WATER_Y + 0.1))) {
+      if (c.alive && (c.swimming || (W.waterDepth(c.pos.x, c.pos.z) > 0.45 && c.pos.y < W.levelAt(c.pos.x, c.pos.z) + 0.1))) {
         c.burnT = 0; c.fireIn = false;
         HK.emit('sfx', 'douse', c.pos.x, c.pos.y + 1, c.pos.z);
         if (c.isLocal) HK.emit('msg', HK.t('The water puts you out.'));
@@ -248,6 +252,7 @@
       if (e.kind === 'herd') { if (herdLane(e, x, z, t, Math.min(pad || 0, 3))) return e; continue; }              // only in a lane, as a group comes
       const dx = x - e.x, dz = z - e.z;
       if (dx * dx + dz * dz > rr * rr) continue;
+      if (e.kind === 'flood' && W.h(x, z) > e.top + 0.5) continue;                              // above the high-water line
       if (e.kind === 'fire' && dx * e.ux + dz * e.uz < frontAt(e, t) - BAND - 1) continue;      // already burnt: safe ground
       return e;
     }
@@ -334,6 +339,27 @@
         return _th;
       }
     }
+    if (e.kind === 'flood') {
+      // up out of the basin: the nearest ground that will stay dry, inside the fog (worked out now and then, not every
+      // time: it means looking along several ways out)
+      if (!(c.floodAt > t) || c.floodE !== e) {
+        c.floodE = e; c.floodAt = t + 1.5; c.floodGx = null;
+        const ba = Math.atan2(dz, dx);
+        let bc = 1e9;
+        for (const off of ESC) {
+          const a = ba + off, ca = Math.cos(a), sa = Math.sin(a);
+          for (let s = 3; s <= 63; s += 3) {
+            const gx = c.pos.x + ca * s, gz = c.pos.z + sa * s;
+            if (W.h(gx, gz) < e.top + 0.8) continue;
+            let cost = s + Math.abs(off) * 5;
+            if (zone && Math.hypot(gx - zone.x, gz - zone.z) > zone.r - 3) cost += 60;
+            if (cost < bc) { bc = cost; c.floodGx = gx + ca * 2; c.floodGz = gz + sa * 2; }
+            break;
+          }
+        }
+      }
+      if (c.floodGx != null) { _th.gx = c.floodGx; _th.gz = c.floodGz; _th.near = 1.5; return _th; }
+    }
     if (e.kind === 'flock') {
       if (W.nearestTree(c.pos.x, c.pos.z, 2.8)) { _th.hold = true; return _th; }
       const tr = W.nearestTree(c.pos.x, c.pos.z, 24);
@@ -372,7 +398,7 @@
     o.x = e.x + R * (0.7 * Math.sin(w[0] * u + w[1]) + 0.3 * Math.sin(w[2] * u + w[3]));
     o.z = e.z + R * (0.7 * Math.cos(w[4] * u + w[5]) + 0.3 * Math.sin(w[6] * u + w[7]));
   }
-  const groundY = (x, z) => Math.max(W.h(x, z), W.WATER_Y);
+  const groundY = (x, z) => Math.max(W.h(x, z), W.levelAt(x, z));
   function strike(e, s, M) {
     // what everyone sees and hears
     addBolt(s.x, s.top, s.z, e.y + 84, s.sd);
@@ -390,7 +416,7 @@
       let dmg = 0;
       if (s.kind === 'water') {
         // the whole pond carries it
-        const wet = c.swimming || (W.waterDepth(c.pos.x, c.pos.z) > 0.25 && c.pos.y < W.WATER_Y + 0.3);
+        const wet = c.swimming || (W.waterDepth(c.pos.x, c.pos.z) > 0.25 && c.pos.y < W.levelAt(c.pos.x, c.pos.z) + 0.3);
         if (wet && d < 16) dmg = 46 * (1 - 0.4 * d / 16);
         else if (d < 3) dmg = 12 + 24 * (1 - d / 3);
       } else if (d < s.rad) {
@@ -410,7 +436,7 @@
     let y, kind = 'open', rad = 3.6;
     const tree = W.nearestTree(x, z, snap);
     if (tree) { x = tree.x; z = tree.z; y = tree.y; kind = 'tree'; rad = 5.6; }
-    else if (W.h(x, z) < W.WATER_Y - 0.15) { y = W.WATER_Y; kind = 'water'; rad = 2.6; }
+    else if (W.h(x, z) < W.levelAt(x, z) - 0.15) { y = W.levelAt(x, z); kind = 'water'; rad = 2.6; }
     else y = W.h(x, z);
     if (kind === 'water') _n.set(0, 1, 0); else W.normal(x, z, _n);
     return { t, x, y, z, rad, kind, tree, top: tree ? y + tree.h * 0.86 : y, st: 0, sd, nx: _n.x, ny: _n.y, nz: _n.z, tele: TELE };
@@ -642,7 +668,7 @@
     const px = x - e.x, pz = z - e.z;
     if (px * px + pz * pz > e.r * e.r) return false;
     const q = px * e.ux + pz * e.uz, s = frontAt(e, t);
-    return q <= s + 0.5 && q >= s - BAND && W.h(x, z) > W.WATER_Y - 0.3;
+    return q <= s + 0.5 && q >= s - BAND && W.h(x, z) > W.levelAt(x, z) - 0.3;
   }
   KIND.fire = {
     prep(e) {
@@ -1384,6 +1410,145 @@
     }
   };
 
+  // ================================================================== FLASH FLOOD
+  // A pond swells and spills over its banks. The water climbs a couple of metres up the hollow the pond lies in (only as
+  // high as the lowest point on a ring round it, so it never ends in a wall of water), stays up a while, and drains
+  // away. Once it is up, a whirlpool opens over the middle of the pond: the surface sinks into a funnel, and the current
+  // carries anyone swimming round and in, faster the nearer they get, until the eye drags them under. High ground, a tree,
+  // or anywhere out of the water is safe. The water is at one level across the flood's circle (World.levelAt, with the
+  // funnel), so swimming, sinking, dousing flames and the rest all follow it by themselves.
+  const FLOOD_RISE = 16, FLOOD_DIP = 2.1;
+  // the lowest ground on a ring of radius R round (x, z)
+  function ringLow(x, z, R) {
+    let lo = 1e9;
+    for (let k = 0; k < 192; k++) { const a = k * TAU / 192; lo = Math.min(lo, W.h(x + Math.cos(a) * R, z + Math.sin(a) * R)); }
+    return lo;
+  }
+  // how far a flood at this pond would spread: the first ring round it high enough to hold a good rise of water, or the
+  // best there is (null if no ring would hold much). Worked out once per pond: the ground does not change.
+  function floodShape(q) {
+    if (q.floodShape !== undefined) return q.floodShape;
+    let best = null;
+    for (let R = Math.ceil(q.r + 8); R <= q.r + 30; R += 2) {
+      const lo = ringLow(q.x, q.z, R);
+      if (lo >= W.WATER_Y + 2.4) { best = { R, lo }; break; }
+      if (!best || lo > best.lo) best = { R, lo };
+    }
+    return (q.floodShape = best && best.lo >= W.WATER_Y + 1.6 ? best : null);
+  }
+  A.floodShape = floodShape;
+  function pondAt(x, z) {
+    let best = null, bd = 1e9;
+    for (const q of W.ponds) { const d = Math.hypot(q.x - x, q.z - z); if (d < bd) { bd = d; best = q; } }
+    return best && bd < best.r ? best : null;
+  }
+  // host: which pond. One inside the ring the fog is closing to: the nearest to whoever was picked, or failing that the
+  // nearest to anybody. If none is near enough to matter, no flood this time.
+  function floodNear(tx, tz, zn, M) {
+    let best = null, bs = 1e9;
+    for (const q of W.ponds) {
+      if (Math.hypot(q.x - zn.x, q.z - zn.z) > zn.r - 6) continue;
+      const f = floodShape(q);
+      if (!f) continue;
+      let near = 1e9;
+      for (const c of M.chars) if (c.alive && c.present) near = Math.min(near, Math.hypot(c.pos.x - q.x, c.pos.z - q.z));
+      const d = Math.hypot(q.x - tx, q.z - tz), sc = d < 110 ? d : near + 40;
+      if (Math.min(d, near) < 150 && sc < bs) { bs = sc; best = { x: HK.r2(q.x), z: HK.r2(q.z), r: f.R }; }
+    }
+    return best;
+  }
+  // how far up it is (0 to 1): a fifth of the way while the warning lasts, the rest over the next 16 s; down again
+  // over the last 14. The whirlpool spins up once the water is nearly in, and dies away before it drains.
+  const cPond = col(0x3a7c92), cFlood = col(0x52705f);
+  function floodGround(e) {
+    const g = floodMesh.geometry, p = g.attributes.position, gr = g.attributes.ground;
+    for (let i = 0; i < p.count; i++) gr.array[i] = W.h(e.x + p.getX(i) * e.r, e.z + p.getZ(i) * e.r);
+    gr.needsUpdate = true;
+    floodMesh.userData.ev = e;
+  }
+  const floodK = (e, t) => clamp(0.22 * smooth(e.ta, e.ts, t) + 0.78 * smooth(e.ts, e.ts + FLOOD_RISE, t) - smooth(e.te - 14, e.te, t), 0, 1);
+  const whirlK = (e, t) => smooth(e.ts + 6, e.ts + 13, t) * (1 - smooth(e.te - 18, e.te - 10, t));
+  KIND.flood = {
+    prep(e) {
+      const q = pondAt(e.x, e.z);
+      e.pr = q ? q.r : e.r * 0.4;
+      e.top = clamp(ringLow(e.x, e.z, e.r) - 0.45, W.WATER_Y + 0.8, W.WATER_Y + 3);
+      e.y = W.WATER_Y;
+      e.eye = Math.max(2.6, e.pr * 0.14);                   // the eye: what it drags under
+      e.wr = Math.min(e.r * 0.72, e.pr * 1.15);             // how far out the current reaches
+      e.dipMax = Math.max(0, Math.min(FLOOD_DIP, e.top - W.WATER_Y - 0.3));    // how deep the funnel (never below the pond's own level)
+      const e2 = e.eye * e.eye;
+      e.fl = { x: e.x, z: e.z, r2: e.r * e.r, y: W.WATER_Y, dip: 0, e2, c0: e2 / (e.r * e.r + e2) };
+    },
+    step(e, dt, t, M) {
+      const k = floodK(e, t), wk = whirlK(e, t), f = e.fl, T = HK.TUNING;
+      f.y = W.WATER_Y + (e.top - W.WATER_Y) * k; f.dip = e.dipMax * wk * k;
+      if (k > 0.001) W.flood = f; else if (W.flood === f) W.flood = null;
+      if (k <= 0.001) return;
+      for (const c of M.chars) {
+        if (!c.owned || !c.alive) continue;
+        const dx = c.pos.x - e.x, dz = c.pos.z - e.z, d2 = dx * dx + dz * dz;
+        if (d2 > f.r2) continue;
+        const depth = W.waterDepth(c.pos.x, c.pos.z);
+        if (depth < 0.3) continue;
+        if (c.sleeping && depth > 0.5) { c.wake(); if (c.isLocal) HK.emit('msg', HK.t('The water wakes you. Get to high ground!'), 'bad'); }
+        if (wk < 0.001 || c.climb || c.onPlat) continue;
+        // the current: round and in, harder the nearer the eye, and harder still right by it (wading, it only tugs)
+        const d = Math.sqrt(d2) || 1e-3, ux = dx / d, uz = dz / d, sw = c.swimming ? 1 : 0.35 * smooth(0.3, 1.1, depth);
+        const g = smooth(e.wr, e.eye, d) * wk * sw, pull = 1.05 * g + smooth(e.eye * 2.2, e.eye * 0.8, d) * wk * sw;
+        c.pos.x += (-uz * 2.1 * g - ux * pull) * dt; c.pos.z += (ux * 2.1 * g - uz * pull) * dt;
+        W.collide(c.pos, T.RADIUS, c.pos.y, c.pos.y + T.HEIGHT);
+        if (!c.swimming) continue;
+        // fighting it is tiring, and the eye pulls you under
+        c.stamina = Math.max(0, c.stamina - 2 * T.STAM_SWIM * smooth(e.wr * 0.6, e.eye * 1.5, d) * wk * dt);
+        if (d < e.eye * 1.15) {
+          c.hurt(11 * wk * dt, { kind: 'whirl', w: 'the whirlpool' }, true);
+          if (c.isLocal && !(c.whirlMsgT > t)) { c.whirlMsgT = t + 6; HK.emit('msg', HK.t('The whirlpool has you! Swim out, hard!'), 'bad'); }
+        }
+      }
+      // animals wade out of it as it rises (they don't swim)
+      for (const a of M.animals) {
+        if (!a.owned || !a.alive || a.swimY != null) continue;
+        const dx = a.pos.x - e.x, dz = a.pos.z - e.z, d2 = dx * dx + dz * dz;
+        if (d2 > f.r2 || d2 < 1e-6) continue;
+        const depth = W.waterDepth(a.pos.x, a.pos.z);
+        if (depth < 0.45) continue;
+        const d = Math.sqrt(d2), v = 3 * smooth(0.45, 1.1, depth) * dt;
+        a.pos.x += dx / d * v; a.pos.z += dz / d * v;
+      }
+    },
+    draw(e, t, cam) {
+      const k = floodK(e, t), wk = whirlK(e, t);
+      if (k <= 0.001 || !floodMesh) return;
+      const dc = Math.hypot(cam.x - e.x, cam.z - e.z);
+      if (dc > e.r + 300) return;
+      const lvl = W.WATER_Y + (e.top - W.WATER_Y) * k, dip = e.dipMax * wk * k, fm = floodMesh.material, u = fm.userData.u;
+      if (floodMesh.userData.ev !== e) floodGround(e);
+      floodMesh.visible = true;
+      fm.color.copy(cPond).lerp(cFlood, smooth(0.05, 0.6, k));
+      floodMesh.position.set(e.x, lvl, e.z); floodMesh.scale.set(e.r, 1, e.r);
+      u.uDip.value = dip; u.uEye.value = e.eye / e.r; u.uWr.value = e.wr / e.r; u.uK.value = wk; u.uT.value = t - e.ta; u.uDetail.value = lowQ() ? 0 : 1;
+      floodRip.repeat.set(e.r / 5.3, e.r / 5.3); floodRip.offset.copy(W.ripple.offset);
+      // what you hear: the water pouring in as it rises, the roar of the whirlpool, the drain; and the eye gurgling
+      const act = Math.max(smooth(e.ta, e.ta + 3, t) * (1 - smooth(e.ts + FLOOD_RISE - 3, e.ts + FLOOD_RISE + 3, t)), wk, smooth(e.te - 15, e.te - 12, t) * (1 - smooth(e.te - 2, e.te + 1, t)));
+      A.floodNear = Math.max(A.floodNear, act * smooth(e.r + 60, e.wr * 0.5, dc));
+      if (wk > 0.3 && dc < 75 && !(e.gurT > t)) {
+        e.gurT = t + 0.3 + Math.random() * 0.8;
+        const a = Math.random() * TAU, rr = e.eye * (0.7 + Math.random() * 1.8);
+        HK.emit('sfx', 'gurgle', e.x + Math.cos(a) * rr, lvl - dip * 0.5, e.z + Math.sin(a) * rr);
+      }
+      // spray thrown up round the eye, going round with it
+      if (wk > 0.05 && dc < 170) {
+        const g = 0.8 * lightK();
+        for (let j = 0; j < 14; j++) {
+          const q = t * 0.75 + hash(j, 4, 17), ph = q - Math.floor(q), th = j * 0.4488 + t * 0.95 + ph * 0.9, rr = e.eye * (1.05 + 0.6 * hash(j, 9, 23));
+          const sz = 0.8 + ph * 1.9, y = lvl - dip * 0.45 + 0.15 + ph * 1.3;
+          puff(e.x + Math.cos(th) * rr, y, e.z + Math.sin(th) * rr, sz, sz * 0.7, g, g * 1.02, g * 1.04, 0.24 * wk * (1 - ph) * Math.min(1, ph * 5), 0, 3);
+        }
+      }
+    }
+  };
+
   // ------------------------------------------------------------------ a supply crate
   // Not a danger: a crate of good gear that comes down from high above under a striped canopy, drifting in on the wind
   // and swinging a little, onto a ring of light that marks the spot. It lands at ts (anyone right underneath is
@@ -1554,7 +1719,7 @@
   // vent mouths, firelight), the crows, the rain, the storm's curtain and cloud, and the bolts. Puffs and decals are
   // worked out afresh every frame from the time alone, so there is nothing to keep in step between browsers.
   const MAXP = 1500, MAXD = 320;
-  let puffMesh = null, decMesh = null, birdIM = null, rain = null, curtain = null, lid = null, boltMesh = null;
+  let puffMesh = null, decMesh = null, birdIM = null, rain = null, curtain = null, lid = null, boltMesh = null, floodMesh = null, floodRip = null;
   let pPos, pPar, pCol, dPos, dPar, dCol, dNrm, nP = 0, nD = 0, nB = 0, boltPos, boltCol;
   const bolts = [], scorch = [], BURN_AT = ['chest', 'hips', 'haL', 'haR', 'knL', 'knR'];
   let scorchI = 0;
@@ -1789,6 +1954,92 @@
     boltMesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false }));
     boltMesh.frustumCulled = false; boltMesh.visible = false; boltMesh.matrixAutoUpdate = false; boltMesh.renderOrder = 8;
     scene.add(boltMesh);
+    // a flash flood's water: one disc over the whole flood, its rings closer together toward the middle (where the
+    // whirlpool bends the surface down into a funnel), with the whirlpool's foam on it. Shallow water is clearer, so it
+    // fades out toward the shore rather than ending in a hard line.
+    const NA = 96, NRING = 32, fp = [0, 0, 0], fn = [0, 1, 0], fu = [0.5, 0.5], fi = [];
+    for (let j = 1; j <= NRING; j++) {
+      const rr = Math.pow(j / NRING, 1.9);
+      for (let i = 0; i < NA; i++) { const a = i * TAU / NA, x = Math.cos(a) * rr, z = Math.sin(a) * rr; fp.push(x, 0, z); fn.push(0, 1, 0); fu.push(0.5 + x * 0.5, 0.5 - z * 0.5); }
+    }
+    for (let i = 0; i < NA; i++) fi.push(0, 1 + (i + 1) % NA, 1 + i);
+    for (let j = 1; j < NRING; j++) for (let i = 0; i < NA; i++) {
+      const a = 1 + (j - 1) * NA + i, b = 1 + (j - 1) * NA + (i + 1) % NA;
+      fi.push(a, b, b + NA, a, b + NA, a + NA);
+    }
+    const fg = new THREE.BufferGeometry();
+    fg.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3));
+    fg.setAttribute('normal', new THREE.Float32BufferAttribute(fn, 3));
+    fg.setAttribute('uv', new THREE.Float32BufferAttribute(fu, 2));
+    fg.setAttribute('ground', new THREE.BufferAttribute(new Float32Array(fp.length / 3), 1));
+    fg.setIndex(fi);
+    fg.computeBoundingSphere();
+    floodRip = W.ripple.clone();
+    const fm = new THREE.MeshPhongMaterial({ color: cFlood.clone(), specular: col(0xcfe0e8), shininess: 110, transparent: true, opacity: 0.9, depthWrite: false, normalMap: floodRip, normalScale: new THREE.Vector2(0.2, 0.2) });
+    const fu2 = fm.userData.u = { uDip: { value: 0 }, uEye: { value: 0.1 }, uWr: { value: 0.5 }, uK: { value: 0 }, uT: { value: 0 }, uDetail: { value: 1 } };
+    fm.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, fu2);
+      const funnel = 'float fd2 = dot(position.xz, position.xz), fe2 = uEye * uEye, fc0 = fe2 / (1.0 + fe2);';
+      sh.vertexShader = 'uniform float uDip; uniform float uEye; attribute float ground; varying vec2 vFl; varying float vDepth;\n' + sh.vertexShader
+        .replace('#include <beginnormal_vertex>', [
+          // the funnel's slope (in the disc's own units: the mesh's scale takes it back to metres)
+          'vec3 objectNormal = vec3(0.0, 1.0, 0.0);',
+          '{ ' + funnel + ' float fq = fd2 + fe2, fd = sqrt(fd2), fs = uDip * 2.0 * fd * fe2 / (fq * fq) / (1.0 - fc0);',
+          '  vec2 fdir = position.xz / max(fd, 1e-5); objectNormal = normalize(vec3(-fdir.x * fs, 1.0, -fdir.y * fs)); }'].join('\n'))
+        .replace('#include <begin_vertex>', [
+          '#include <begin_vertex>',
+          'vFl = position.xz;',
+          '{ ' + funnel + ' transformed.y -= uDip * (fe2 / (fd2 + fe2) - fc0) / (1.0 - fc0); }',
+          'vDepth = (modelMatrix * vec4(transformed, 1.0)).y - ground;'].join('\n'));
+      sh.fragmentShader = 'uniform float uK; uniform float uT; uniform float uEye; uniform float uWr; uniform float uDetail; varying vec2 vFl; varying float vDepth;\n' + sh.fragmentShader
+        .replace('#include <common>', [
+          '#include <common>',
+          // value noise that wraps round every P cells in x (x goes round the whirlpool)
+          'float fh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+          'float fpn(vec2 p, float P) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); float x0 = mod(i.x, P), x1 = mod(i.x + 1.0, P);',
+          '  return mix(mix(fh(vec2(x0, i.y)), fh(vec2(x1, i.y)), f.x), mix(fh(vec2(x0, i.y + 1.0)), fh(vec2(x1, i.y + 1.0)), f.x), f.y); }'].join('\n'))
+        .replace('#include <color_fragment>', [
+          '#include <color_fragment>',
+          'float hkFoam = 0.0;',
+          '{',
+          '  float d = length(vFl), A = atan(vFl.y, vFl.x) / 6.2831853, ld = log(max(d, 0.004));',
+          '  float w = uK * smoothstep(uWr, uWr * 0.3, d); w *= w;',
+          // the arms: three broad ones and eight fine ones, winding in to the eye and turning with the current, each
+          // broken up along its length (by noise that drifts slowly along it)
+          '  float p1 = 3.0 * A - 1.03 * ld - uT * 0.366, p2 = 8.0 * A - 2.4 * ld - uT * 0.62;',
+          '  float a1 = smoothstep(0.55, 0.97, 0.5 + 0.5 * cos(6.2831853 * p1));',
+          '  float a2 = pow(0.5 + 0.5 * cos(6.2831853 * p2), 7.0);',
+          '  float b1 = fpn(vec2(p1 * 2.0, ld * 1.7 - uT * 0.22), 6.0), b2 = fpn(vec2(p2 * 2.0, ld * 3.2 - uT * 0.4), 16.0);',
+          '  float f1 = a1 * smoothstep(0.32, 0.78, b1) * (0.55 + 0.45 * fpn(vec2(p1 * 6.0, ld * 6.0), 18.0));',
+          '  float f2 = a2 * smoothstep(0.4, 0.85, b2) * 0.75;',
+          // churned white water round the eye
+          '  float ring = smoothstep(uEye * 0.75, uEye * 1.1, d) * (1.0 - smoothstep(uEye * 1.2, uEye * 2.4, d));',
+          '  float ch = fpn(vec2(A * 28.0 - uT * 0.8, ld * 7.0 - uT * 1.3), 28.0);',
+          '  hkFoam = clamp((f1 + f2) * w * smoothstep(uEye * 0.6, uEye * 1.3, d) + uK * ring * smoothstep(0.35, 0.8, ch), 0.0, 1.0);',
+          // and, close to, fine streaks drawn out along the current
+          // (not at Fast quality)
+          '  if (uDetail > 0.5) {',
+          '    hkFoam *= 0.5 + 0.5 * fpn(vec2(A * 96.0 - uT * 1.1, ld * 22.0 - uT * 1.8), 96.0);',
+          // and closer still, finer ones (faded out with distance, where they would only shimmer)
+          '    float fine = 1.0 - smoothstep(10.0, 35.0, length(vViewPosition));',
+          '    hkFoam = clamp(hkFoam * mix(1.0, 0.3 + fpn(vec2(A * 384.0 - uT * 4.4, ld * 88.0 - uT * 7.0), 384.0), fine), 0.0, 1.0);',
+          '  }',
+          // the eye: a dark hole
+          '  float hole = uK * (1.0 - smoothstep(uEye * 0.35, uEye * 1.1, d));',
+          // the water between the arms darker, so the swirl shows even where there is no foam
+          '  diffuseColor.rgb *= 1.0 - 0.16 * w * (0.5 - 0.5 * cos(6.2831853 * p1));',
+          '  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.8, 0.84, 0.82), hkFoam * 0.85);',
+          '  diffuseColor.rgb *= 1.0 - 0.8 * hole;',
+          '  diffuseColor.a = mix(diffuseColor.a, 0.97, clamp(max(hkFoam, hole), 0.0, 1.0));',
+          '  diffuseColor.a *= smoothstep(0.0, 0.9, vDepth) * smoothstep(1.0, 0.965, d);',
+          '}'].join('\n'))
+        // foam is matte: no glint off it
+        .replace('#include <lights_phong_fragment>', '#include <lights_phong_fragment>\nmaterial.specularStrength *= 1.0 - 0.9 * hkFoam;');
+    };
+    fm.customProgramCacheKey = () => 'hk-flood';
+    floodMesh = new THREE.Mesh(fg, fm);
+    floodMesh.visible = false; floodMesh.renderOrder = 3;
+    scene.add(floodMesh);
   };
 
   // the supply crate (KIND.drop): a plank box with iron corners, canvas straps and a painted band; its lid; a striped
@@ -1839,9 +2090,10 @@
   A.draw = function (cam, dt) {
     if (!puffMesh) return;
     const M = HK.Match, live = M.phase !== 'menu' && events.length > 0, t = M.time();
-    nP = 0; nD = 0; nB = 0; A.dark = 0; A.rainFar = 0; A.gale = 0; A.herd = 0; herdDraw.n = 0; W.galeU.uGale.value.w = 0; drawDt = dt > 0 ? dt : 0.016;
+    nP = 0; nD = 0; nB = 0; A.dark = 0; A.rainFar = 0; A.floodNear = 0; A.gale = 0; A.herd = 0; herdDraw.n = 0; W.galeU.uGale.value.w = 0; drawDt = dt > 0 ? dt : 0.016;
     puffMesh.material.uniforms.time.value = decMesh.material.uniforms.time.value = t; W.burnU.uBurnT.value = t;
     curtain.visible = lid.visible = false;
+    if (floodMesh) floodMesh.visible = false;
     if (!live) for (const e of events) if (e.m) for (const k in e.m) e.m[k].visible = false;
     if (live) {
       for (let i = 0; i < events.length; i++) { const e = events[i]; if (e.placed && (!e.done || e.m) && t >= e.ta) KIND[e.kind].draw(e, t, cam); }
