@@ -363,6 +363,21 @@
       this.mvz = damp(this.mvz, fz, 14, dt); this.mvx = damp(this.mvx, fx, 14, dt);
     }
     this.crouchK = damp(this.crouchK, this.crouch ? 1 : 0, 12, dt);
+    // In a bush. Crouched (or asleep) in a big one you are out of sight of anyone more than a few steps away (ai.js
+    // see()), until a swing, a shot, a throw or a blow gives you away for a moment. Pushing through any bush shakes it
+    // and rustles.
+    const bu = this.alive && !this.climb && !this.swimming && !this.onPlat ? W.bushAt(this.pos.x, this.pos.z) : null;
+    const hb = !bu || bu.s >= W.HIDE_S ? bu : W.bushAt(this.pos.x, this.pos.z, W.HIDE_S);
+    if (a.type === 'attack' || a.type === 'loose' || a.type === 'throw' || a.type === 'recoil' || a.type === 'stagger' || a.type === 'flinch') this.showT = 2.5;
+    else if (this.showT > 0) this.showT -= dt;
+    this.concealed = !!hb && (this.crouch || this.sleeping) && !(this.showT > 0) && Math.hypot(this.pos.x - hb.x, this.pos.z - hb.z) < hb.s * W.HIDE_IN;
+    this.hunkK = damp(this.hunkK || 0, this.concealed && this.crouch ? 1 : 0, 6, dt);       // hunkered down lower, under the top of the leaves
+    if (this.concealed && this.isLocal && !HK.hideTold) { HK.hideTold = true; HK.emit('msg', HK.t('Hidden in the bush. Keep still and they will walk right past; moving gives you away up close, and so does a blow.'), 'good'); }
+    if (bu && sp > 0.7) {
+      W.shakeBush(bu, dt * (sp > 3 ? 3 : 1.6));
+      this.rustleT = (this.rustleT || 0) - dt;
+      if (this.rustleT <= 0) { this.rustleT = sp > 3 ? 0.3 : 0.55; HK.emit('sfx', 'rustle', this.pos.x, this.pos.y + 0.6, this.pos.z); }
+    }
     this.airK = damp(this.airK, this.grounded || this.climb || this.swimming ? 0 : 1, 10, dt);
     if (this.alive) { this.dying = false; this.buckleK = 0; this.flingK = 0; this.lieK = damp(this.lieK, this.sleeping ? 1 : 0, 4, dt); }
     else {
@@ -400,7 +415,7 @@
     this.alive = true; this.hp = T.HP; this.stamina = T.STAMINA; this.hunger = 100; this.rest = 100; this.poison = null; this.sickT = 0;
     this.belt = [null, null, null, null]; this.pack = null; this.sel = 0; this.arrowsN = 0; this.hasPack = false; this.item = null;
     this.climb = null; this.sleeping = false; this.swimming = false; this.crouch = false; this.grounded = true; this.kills = 0; this.deadT = 0;
-    this.lieK = 0; this.lastHitBy = null; this.hidden = false; this.wp.fresh = false;
+    this.lieK = 0; this.lastHitBy = null; this.hidden = false; this.concealed = false; this.showT = 0; this.wp.fresh = false;
     this.act = { type: 'idle', t: 0, seq: ++this.actSeq, t0: HK.now() };
     this.changed();
   };
