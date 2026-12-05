@@ -123,5 +123,5 @@
       S.sun.target.updateMatrixWorld();
     }
   };
-  S.clockText = function () { return 'Day ' + S.dayNum + ' · ' + S.phaseName; };
+  S.clockText = function () { return HK.t('Day {n} · {phase}', { n: S.dayNum, phase: HK.t(S.phaseName) }); };
 })();

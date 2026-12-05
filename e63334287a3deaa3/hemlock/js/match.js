@@ -94,8 +94,8 @@
     if (left > 0) c.dropStack({ type, n: left }, 1.4);
     if (left < n) {
       if (c.act.type === 'idle') C.setAct(c, 'pickup', { dur: 0.26 });
-      if (c.isLocal) { HK.emit('sfx', 'pick'); HK.emit('msg', 'Picked up ' + (d.kind === 'ammo' ? n + ' arrow' + (n > 1 ? 's' : '') : d.name.toLowerCase()) + '.'); }
-    } else if (c.isLocal) HK.emit('msg', d.kind === 'pack' ? 'You already carry a backpack.' : 'No room for the ' + d.name.toLowerCase() + '. Drop something first (Q).');
+      if (c.isLocal) { HK.emit('sfx', 'pick'); HK.emit('msg', HK.t('Picked up {what}.', { what: d.kind === 'ammo' ? HK.t(n > 1 ? '{n} arrows' : '1 arrow', { n }) : HK.t(d.name).toLowerCase() })); }
+    } else if (c.isLocal) HK.emit('msg', d.kind === 'pack' ? HK.t('You already carry a backpack.') : HK.t(HK.isTouch ? 'No room for the {item}. Drop something first.' : 'No room for the {item}. Drop something first (Q).', { item: HK.t(d.name).toLowerCase() }));
   };
   // host or solo: hand a loose item to c if it is still there
   M.grant = function (c, id) {
@@ -117,9 +117,9 @@
     if (!c || !c.alive || c.sleeping || c.frozen) return null;
     if (!c.climb) {
       const it = Items.pickTarget(c.pos, eye || _eye.copy(c.eye), dir || _dir.set(Math.sin(c.yaw), 0, Math.cos(c.yaw)), 2.3);
-      if (it) return { kind: 'item', it, text: 'Pick up ' + HK.ITEMS[it.type].name.toLowerCase() + (it.n > 1 ? ' ×' + it.n : '') };
+      if (it) return { kind: 'item', it, text: HK.t('Pick up {item}', { item: HK.t(HK.ITEMS[it.type].name).toLowerCase() + (it.n > 1 ? ' ×' + it.n : '') }) };
       const t = c.climbTarget();
-      if (t) return { kind: 'climb', tree: t, text: Math.abs(c.pos.y - t.perchY) < 0.2 ? 'Climb down' : 'Climb the tree' };
+      if (t) return { kind: 'climb', tree: t, text: HK.t(Math.abs(c.pos.y - t.perchY) < 0.2 ? 'Climb down' : 'Climb the tree') };
     }
     return null;
   };
@@ -136,8 +136,10 @@
   M.hitstop = function (s) { M.stop = Math.max(M.stop, s); };
 
   // ------------------------------------------------------------------ deaths and the winner
-  const HOW = { poison: ' ate something poisonous', hunger: ' starved', fog: ' was lost to the fog', fall: ' fell from a height', drown: ' drowned',
-    bolt: ' was struck by lightning', vent: ' was scalded by a vent', fire: ' burned in the wildfire', flock: ' was picked apart by crows' };
+  // how each death reads in the feed: whole sentences, so a translation (js/es.js) can put the words in its own order
+  const HOW = { poison: '{name} ate something poisonous', hunger: '{name} starved', fog: '{name} was lost to the fog', fall: '{name} fell from a height', drown: '{name} drowned',
+    bolt: '{name} was struck by lightning', vent: '{name} was scalded by a vent', fire: '{name} burned in the wildfire', flock: '{name} was picked apart by crows' };
+  const BY = { knife: 1, sword: 1, axe: 1, spear: 1, bow: 1, fist: 1 };
   const ARENA = { bolt: 1, vent: 1, fire: 1, flock: 1 };
   M.onDeath = function (c, by, w, kind) {
     M.announceDeath(c.id, by, w, kind);
@@ -149,14 +151,18 @@
     if (!c.owned && c.alive) { c.alive = false; c.deadT = 0; c.lieSide = 1; C.setAct(c, 'dead', {}); }
     let text;
     // (someone who wounded them just before the arena finished the job still gets the kill)
-    if (k && k.isChar && k !== c && ARENA[kind]) { k.kills++; text = c.name + HOW[kind] + ', with ' + k.name + ' close behind'; }
-    else if (k && k.isChar && k !== c) { k.kills++; text = c.name + ' fell to ' + k.name + (w && HK.ITEMS[w] ? '’s ' + HK.ITEMS[w].name.toLowerCase() : w === 'fist' ? '’s fists' : ''); }
-    else if (k && k.isAnimal) text = c.name + ' was killed by a ' + k.kind;
-    else text = c.name + (HOW[kind] || ' died');
+    // (say() words it in whichever language is chosen at the time, so the end screen can be re-worded after a switch)
+    const L = HK.t, name = c.name, killer = k && k.name, beast = k && k.kind;
+    let say;
+    if (k && k.isChar && k !== c && ARENA[kind]) { k.kills++; say = () => L('{line}, with {killer} close behind', { line: L(HOW[kind], { name }), killer }); }
+    else if (k && k.isChar && k !== c) { k.kills++; say = () => L(BY[w] ? '{name} fell to {killer}’s ' + (w === 'fist' ? 'fists' : w) : '{name} fell to {killer}', { name, killer }); }
+    else if (k && k.isAnimal) say = () => L('{name} was killed by a ' + beast, { name });
+    else say = () => L(HOW[kind] || '{name} died', { name });
+    text = say();
     const left = M.aliveCount();
     HK.emit('feed', text, left);
     HK.emit('bell', left);
-    if (c.isLocal) { M.spec = k && k.isChar && k.alive ? k.id : null; HK.emit('died', text, left + 1); }
+    if (c.isLocal) { M.spec = k && k.isChar && k.alive ? k.id : null; HK.emit('died', text, left + 1, say); }
     if (k && k.isLocal && k !== c) HK.emit('kill', c.name);
     M.checkWin();
   };

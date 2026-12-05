@@ -37,9 +37,9 @@
   // a compass word for a heading (0 faces south, like the compass on the HUD)
   A.dirName = a => SECT[((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8];
   function whereText(x, z) {
-    if (Math.hypot(x, z) < 50) return 'around the Stone Ring';
-    for (const l of (W.landmarks || [])) if (Math.hypot(l.x - x, l.z - z) < 62) return 'by the ' + l.name.replace(/^The /, '');
-    return 'in the ' + A.dirName(Math.atan2(x, z)) + ' of the arena';
+    if (Math.hypot(x, z) < 50) return HK.t('around the Stone Ring');
+    for (const l of (W.landmarks || [])) if (Math.hypot(l.x - x, l.z - z) < 62) return HK.t('by the ' + l.name.replace(/^The /, ''));
+    return HK.t('in the {dir} of the arena', { dir: HK.t(A.dirName(Math.atan2(x, z))) });
   }
 
   // ------------------------------------------------------------------ the schedule
@@ -110,7 +110,7 @@
   }
   function announce(e) {
     const d = DEF[e.kind];
-    HK.emit('feed', d.said + ' ' + whereText(e.x, e.z) + '.');
+    HK.emit('feed', HK.t(d.said) + ' ' + whereText(e.x, e.z) + '.');
     HK.emit('sfx', 'alarm');
     if (e.kind === 'pack') { HK.emit('sfx', 'howl', e.x, e.y + 1, e.z); setTimeout(() => HK.emit('sfx', 'howl', e.x + 4, e.y + 1, e.z - 3), 1100); }
     HK.emit('arena', e);
@@ -147,7 +147,7 @@
       if (c.alive && (c.swimming || (W.waterDepth(c.pos.x, c.pos.z) > 0.45 && c.pos.y < W.WATER_Y + 0.1))) {
         c.burnT = 0; c.fireIn = false;
         HK.emit('sfx', 'douse', c.pos.x, c.pos.y + 1, c.pos.z);
-        if (c.isLocal) HK.emit('msg', 'The water puts you out.');
+        if (c.isLocal) HK.emit('msg', HK.t('The water puts you out.'));
         continue;
       }
       c.burnT -= dt;
@@ -275,7 +275,7 @@
       c.hurt(dmg, { kind: 'bolt', w: 'lightning', ax: s.x, az: s.z });
       c.flashK = 1;
       if (c.alive && c.grounded && !c.swimming && !c.sleeping) HK.Combat.setAct(c, 'stagger', { dur: 0.5 });
-      if (c.isLocal) HK.emit('msg', s.kind === 'tree' ? 'Struck! Lightning goes for the trees. Get clear of them.' : s.kind === 'water' ? 'Struck! The water carries it. Get out.' : 'Struck! Watch the ground for where the next one lands.', 'bad');
+      if (c.isLocal) HK.emit('msg', HK.t(s.kind === 'tree' ? 'Struck! Lightning goes for the trees. Get clear of them.' : s.kind === 'water' ? 'Struck! The water carries it. Get out.' : 'Struck! Watch the ground for where the next one lands.'), 'bad');
     }
   }
   // a bolt due at time t: it takes the nearest tree within "snap" metres if there is one, or the pond if it lands in water
@@ -431,7 +431,7 @@
             c.ventHit = key;
             c.hurt(14, { kind: 'vent', w: 'a vent', ax: v.x, az: v.z });
             if (c.alive && !c.swimming) { c.vel.y = Math.max(c.vel.y, 7.2); c.grounded = false; c.vel.x += dx * 1.2; c.vel.z += dz * 1.2; }
-            if (c.isLocal) HK.emit('msg', 'Scalded! Listen for the hiss and keep off the vents.', 'bad');
+            if (c.isLocal) HK.emit('msg', HK.t('Scalded! Listen for the hiss and keep off the vents.'), 'bad');
           } else c.hurt(24 * dt, { kind: 'vent', w: 'a vent' }, true);
         }
       }
@@ -549,7 +549,7 @@
         if (!c.fireIn) {
           c.fireIn = true;
           c.hurt(6, { kind: 'fire', w: 'fire', ax: c.pos.x - e.ux * 3, az: c.pos.z - e.uz * 3 });
-          if (c.isLocal) HK.emit('msg', 'You are burning! Get out of the flames, or into water.', 'bad');
+          if (c.isLocal) HK.emit('msg', HK.t('You are burning! Get out of the flames, or into water.'), 'bad');
         } else c.hurt(18 * dt, { kind: 'fire', w: 'fire' }, true);
       }
       // the roar, from wherever the front is nearest the listener
@@ -693,7 +693,7 @@
         c.hurt(3 * m, { kind: 'flock', w: 'crows', ax: c.pos.x + Math.sin(a) * 2, az: c.pos.z + Math.cos(a) * 2 });
         HK.emit('fx', 'blood', c.pos.x, c.pos.y + 1.5, c.pos.z, 0, 0.3, 0);
         HK.emit('sfx', 'flutter', c.pos.x, c.pos.y + 1.6, c.pos.z);
-        if (c.isLocal && !e.told) { e.told = true; HK.emit('msg', 'The crows are on you. Get under a tree!', 'bad'); }
+        if (c.isLocal && !e.told) { e.told = true; HK.emit('msg', HK.t('The crows are on you. Get under a tree!'), 'bad'); }
       }
     },
     draw(e, t) {
