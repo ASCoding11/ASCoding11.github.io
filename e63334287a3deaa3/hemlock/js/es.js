@@ -20,6 +20,8 @@
     'Turn to face the nearest foe when you swing': 'Girar hacia el rival más cercano al golpear', 'Blood': 'Sangre',
     'Invert look up and down': 'Invertir la vista arriba y abajo', 'Graphics': 'Gráficos',
     'Auto': 'Auto', 'Fast': 'Rápidos', 'Balanced': 'Equilibrados', 'Pretty': 'Bonitos',
+    'Auto has put the graphics on Fast, because the game was running slowly here.': 'Auto puso los gráficos en Rápidos, porque el juego iba lento en este equipo.',
+    'The game was running slowly here, so the graphics are now on Fast. You can change that in Settings.': 'El juego iba lento en este equipo, así que ahora los gráficos están en Rápidos. Puedes cambiarlo en Ajustes.',
     'Early version. Tell us what feels wrong.': 'Versión temprana. Cuéntanos qué se siente mal.',
     'Playable preview of the first draft: you against 11 bots. Online rooms run from the real site, not from this preview page.':
       'Vista previa jugable del primer borrador: tú contra 11 bots. Las salas en línea funcionan desde el sitio real, no desde esta vista previa.',
