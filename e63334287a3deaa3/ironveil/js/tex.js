@@ -121,6 +121,31 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
         if (lf > 0.5 * cov + 0.01) { shade = 0.55 + 0.45 * smoothstep(0.0, 0.03, abs(d.y)) ; idd = id; } cov = max(cov, lf); }
       cov *= smoothstep(0.5, 0.4, length(uv - 0.5));
       s.tint = cov; s.alb = mix(vec3(0.014, 0.03, 0.01), vec3(0.05, 0.075, 0.022), idd) * shade * (0.7 + 0.6 * fbm(uv, vec2(5.0), 3)); s.r = 0.86; s.h = cov * shade; s.ao = 0.6 + 0.4 * shade;` },
+    needlecard: { tile: 1, bump: 1.5, src: `
+      // one spruce branch along u, from the trunk (u 0) to its tip (u 1), on v 0.5: a stem, bare near the trunk, and two
+      // rows of shoots angled forward, turn about on each side, every one a bottle brush of needles, reaching out to a
+      // ragged edge that is widest halfway along. The card is half as wide as it is long, so q puts back the same scale
+      // both ways. The shoots overlap, so a branch still covers enough of its card to pass the alpha test seen small
+      vec2 q = vec2(uv.x, (uv.y - 0.5) * 0.5); float cov = 0.0, sh = 0.0, idd = 0.5, tip = 0.0;
+      { float w = 0.012 * (1.4 - q.x), a = step(0.02, q.x) * step(q.x, 0.97) * smoothstep(w, w * 0.5, abs(q.y)); if (a > 0.0) { cov = a; sh = 0.35; } }
+      for (int k = 0; k < 30; k++) {
+        float fk = float(k), lay = fk < 15.0 ? 0.0 : 1.0, kk = mod(fk, 15.0), hk = hash(vec2(fk * 1.7, 3.1)), h2 = hash(vec2(fk, 9.3));
+        float uk = 0.12 + kk * 0.056 + lay * 0.028 + (h2 - 0.5) * 0.02, sd = mod(kk + lay, 2.0) < 0.5 ? 1.0 : -1.0;
+        float env = 0.23 * pow(sin(3.1416 * pow(clamp((uk - 0.08) / 0.92, 0.0, 1.0), 0.75)), 0.6);
+        float ang = 0.8 + 0.35 * hk, len = env / sin(ang) * (0.8 + 0.4 * h2) * (1.0 - 0.4 * lay);
+        vec2 dir = vec2(cos(ang), sd * sin(ang)), d = q - vec2(uk, 0.0);
+        float al = dot(d, dir), ac = dot(d, vec2(-dir.y, dir.x)), tt = al / max(len, 0.001);
+        if (tt < -0.1 || tt > 1.05) continue;
+        ac += sd * 0.25 * len * tt * tt;                 // each shoot curves forward towards its end
+        float fz = pn(vec2(al * 120.0 + fk * 13.0, ac * 40.0), vec2(4096.0)), w = 0.048 * sqrt(max(0.0, 1.0 - max(tt, 0.0) * 0.92)) * (0.65 + 0.5 * fz);
+        float a = smoothstep(w, w * 0.45, abs(ac));      // (its edge ragged with needles)
+        if (a > 0.5) { sh = (0.5 + 0.5 * max(tt, 0.0)) * (0.75 + 0.25 * (1.0 - abs(ac) / max(w, 1e-4))); idd = hk; tip = max(tt, 0.0); }
+        cov = max(cov, a);
+      }
+      cov *= smoothstep(0.0, 0.02, uv.x) * smoothstep(1.0, 0.98, uv.x) * smoothstep(0.0, 0.02, uv.y) * smoothstep(1.0, 0.98, uv.y);
+      float inner = 0.45 + 0.55 * smoothstep(0.08, 0.6, q.x);      // the part of a branch near the trunk is inside the crown, in its shade
+      s.tint = cov; s.alb = mix(mix(vec3(0.008, 0.02, 0.014), vec3(0.014, 0.03, 0.02), idd), vec3(0.026, 0.048, 0.026), tip * tip) * sh * inner * (0.8 + 0.4 * fbm(uv, vec2(5.0), 3));
+      s.r = 0.85; s.h = cov * sh; s.ao = 0.5 + 0.5 * sh;` },
     chain: { tile: 2, bump: 0.5, src: `
       vec2 q = vec2(uv.x + uv.y, uv.x - uv.y) * 30.0 * 0.7071; vec2 f = abs(fract(q) - 0.5); float line = smoothstep(0.36, 0.42, max(f.x, f.y));
       float n = fbm(uv, vec2(8.0), 3); s.tint = line; s.alb = vec3(0.3, 0.29, 0.27) * (0.6 + 0.6 * n); s.alb = mix(s.alb, vec3(0.22, 0.1, 0.04), smoothstep(0.55, 0.75, n) * 0.7); s.m = 0.6; s.r = 0.6; s.h = line;` },
@@ -256,6 +281,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     canvas: { f: 'cloth', c: 0x5a573c, wet: 0.5 }, canvas_dark: { f: 'cloth', c: 0x32331f, wet: 0.5 }, silk: { f: 'cloth', c: 0xb9b59c, wet: 0.3, side: 2 },
     wool_grey: { f: 'cloth', c: 0x5d6660, wet: 0.35 }, wool_olive: { f: 'cloth', c: 0x4b4a30, wet: 0.35 }, wool_khaki: { f: 'cloth', c: 0x7a6a48, wet: 0.35 },
     burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6 }, leaves: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5 }, hedge: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5 }, chain: { f: 'chain', wet: 0.3, alpha: true, side: 2, noCast: true }, leafcard: { f: 'leafcard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true },
+    needlecard: { f: 'needlecard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, whole: true },
     leather: { f: 'leather', c: 0x4a3018, wet: 0.5 }, leather_dark: { f: 'leather', c: 0x1c1410, wet: 0.5 }, glove: { f: 'leather', c: 0x6b4a28, wet: 0.4 },
     walnut: { f: 'walnut', wet: 0.3 }, skin: { f: 'skin', c: 0xc98c6a, wet: 0.15 }, skin_pale: { f: 'skin', c: 0xd7a084, wet: 0.15 }
   };

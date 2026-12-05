@@ -112,6 +112,7 @@
       const W = V.clone(); if (cap) V.set(V.x * 0.5, -1, V.z * 0.5); else V.set(V.x, 0.6 + 0.4 * (1 - t), V.z); V.normalize();
       leafy(g, k, W.multiplyScalar(3), V.x, V.y, V.z, 0.5, cap ? 0.5 : 0.55 + 0.6 * t * t);
     }
+    g.userData.tips = len.map((l, j) => [j / S * 6.2832, l]).filter((e, j) => !(j & 1));      // [angle round the trunk, reach] of each branch tip
     return (whorls[i] = g);
   }
   const lumps = [], columns = [], J = new THREE.Vector3();
@@ -210,12 +211,45 @@
     for (let k = 0; k < cards; k++) { const t = 0.03 + q() * 0.92, a = q() * 6.28, e = w(t) * (0.85 + q() * 0.3), nx = Math.cos(a), nz = Math.sin(a), sz = (1.1 + q() * 0.6) * s;
       if (y0 + C * t - 0.45 * sz < 2.5 * s) continue; b.card('leafcard', sz, x + nx * e, y0 + C * t, z + nz * e, nx, 0.15, nz, (0.45 + q() * 0.8) * (0.85 + 0.35 * t)); }
   }
+  /* a card of needles: from (px, py, pz) along the unit direction d, len long and wid wide, its face turned by roll
+     about d from lying flat (w, at right angles to d, is the way across it when flat); lit as if it faced n */
+  const branchG = new THREE.PlaneGeometry(1, 1).translate(0.5, 0, 0).toNonIndexed(), FA = new THREE.Vector3(), FB = new THREE.Vector3(), FC = new THREE.Vector3();
+  function needles(b, px, py, pz, d, w, roll, len, wid, col, n) {
+    FA.copy(w).multiplyScalar(Math.cos(roll)).addScaledVector(FB.crossVectors(d, w), Math.sin(roll)); FC.crossVectors(d, FA);
+    b.add(branchG, 'needlecard', new THREE.Matrix4().makeBasis(FB.copy(d).multiplyScalar(len), FA.multiplyScalar(wid), FC).setPosition(px, py, pz), col, { keepUV: true, normal: n });
+  }
   function pine(b, q, x, z, s, h) {
     const H = h * (1.6 + q() * 0.45), R0 = (1.7 + q() * 0.5) * s, T = LOW ? 8 : 11, y0 = (3.2 + q() * 0.5) * s, step = (H - y0) / (T + 0.8), tint = [0.19, 0.23, 0.2];
     b.cyl('bark', 0.05 * s, 0.24 * s, H * 0.95, x, H * 0.475, z, { seg: LOW ? 5 : 7 });
     foot(b, x, z, 0.24 * s - 0.19 * s * (0.6 * s - 0.14) / (H * 0.95), 0.6 * s, 0, 0);
+    // the branches take their numbers from a stream of their own, from where the tree stands, so the whorls are as before
+    const qf = MO.rng((Math.imul(Math.round(x * 10), 2246822519) ^ Math.imul(Math.round(z * 10), 3266489917) ^ 0x2545f491) >>> 0), U = new THREE.Vector3(), D = new THREE.Vector3(), W = new THREE.Vector3();
+    /* a branch card from (ax, ay, az) heading f round the trunk, drooping dr, k as wide as it is long. Like a broadleaf's
+       leaves, no needles come below 2.5 times the tree's scale (only the trunk stops a bullet or a soldier's sight, so
+       needles must hide no one the enemy can see): a card that would droops less, and if that is not enough, is shorter.
+       The whorl's solid mass keeps above that line too (until December 2026 the lowest whorls reached 2 times the scale) */
+    const branch = (ax, ay, az, f, dr, roll, len, k, col) => {
+      const sf = Math.sin(f), cf = Math.cos(f), room = ay - 2.5 * s, side = len * k * 0.5 * Math.abs(Math.sin(roll));
+      if (len * Math.sin(dr) + side * Math.cos(dr) > room) dr = Math.max(0.05, Math.asin(MO.clamp((room - side) / len, -1, 1)));
+      const low = len * Math.sin(dr) + side * Math.cos(dr); if (low > room) len *= Math.max(0.2, room / low);
+      U.set(sf, 0, cf); W.set(cf, 0, -sf); D.copy(U).multiplyScalar(Math.cos(dr)).setY(-Math.sin(dr));
+      needles(b, ax, ay, az, D, W, roll, len, len * k, col, [sf * 0.85, 0.45, cf * 0.85]);
+    };
     for (let i = 0; i < T; i++) { const t = i / T, y = y0 + step * i, r = (R0 * Math.pow(1 - t, 0.9) + 0.35 * s) * (0.88 + q() * 0.24), hh = step * 2.3, sh = 0.65 + 0.5 * t;
-      b.add(whorl(i + Math.floor(q() * 4)), 'leaves', xf(x + (q() - 0.5) * 0.15 * s, y + hh * 0.5, z + (q() - 0.5) * 0.15 * s, (q() - 0.5) * 0.1, q() * 6.28, (q() - 0.5) * 0.1, r, hh, r), tint.map((c) => c * sh)); }
+      const g = whorl(i + Math.floor(q() * 4)), cx = x + (q() - 0.5) * 0.15 * s, cy = y + hh * 0.5, cz = z + (q() - 0.5) * 0.15 * s, rx = (q() - 0.5) * 0.1, ry = q() * 6.28;
+      /* the whorl's solid mass is the dark inside of the tree (and most of its shadow); its branches are cards of needles
+         round it, from the trunk out to the whorl's full reach, drooping more on the lower whorls: one lying along the
+         branch, seen from below and above, one on edge, seen from the side, and (not on Low) one more lying beside it. Until December 2026 the
+         whorls were the whole tree, solid cones whose undersides made a flat dark roof */
+      const lw = Math.max(...g.userData.tips.map((e) => e[1])), hv = Math.min(hh * 0.9, (cy - 2.5 * s - 0.62 * r * lw * 0.075) / (0.5 + 0.3 * lw * lw));   // (its lowest tip, tilted, no lower than its needles may go)
+      b.add(g, 'leaves', xf(cx, cy, cz, rx, ry, (q() - 0.5) * 0.1, r * 0.62, hv, r * 0.62), tint.map((c) => c * sh));
+      for (const [th, L] of g.userData.tips) {
+        const f = th + ry, c = sh * (0.75 + qf() * 0.3), len = r * L * (1.1 + qf() * 0.12), dr = 0.32 + 0.3 * (1 - t) + (qf() - 0.5) * 0.16, ax = cx + Math.sin(f) * 0.1, ay = cy + hh * 0.12, az = cz + Math.cos(f) * 0.1;
+        branch(ax, ay, az, f, dr, (qf() - 0.5) * 0.5, len, 0.5, c);
+        branch(ax, ay - 0.05, az, f, dr, 1.57 + (qf() - 0.5) * 0.6, len * 0.92, 0.46, c * 0.9);
+        if (!LOW) branch(ax, ay - 0.1, az, f + (qf() < 0.5 ? -1 : 1) * (0.22 + qf() * 0.12), dr + 0.1, (qf() - 0.5) * 1.2, len * 0.85, 0.53, c * 0.95);
+      }
+    }
     b.add(whorl(3), 'leaves', xf(x, y0 + step * T + 0.9 * s, z, 0, q() * 6.28, 0, 0.35 * s, 1.8 * s, 0.35 * s), tint.map((c) => c * 1.15));
   }
   /* a bush (r its radius): a leafy mass on top and a ring of four or five round it, with leaf cards over them. Its
