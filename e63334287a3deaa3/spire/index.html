@@ -53,6 +53,8 @@ button:disabled{opacity:.45;cursor:default}
 .btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn.big{width:100%;font-size:26px;padding:12px 18px}
 .btn.alt{background:#fff}
+/* Friends and More look held down while the box or card they open is showing */
+.btn.alt[aria-expanded="true"]{background:var(--paper-2);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
 .btn.coral{background:var(--coral);color:#fff}
 .btn.mint{background:var(--mint)}
 .btn.sky{background:var(--sky)}
@@ -63,6 +65,14 @@ button:disabled{opacity:.45;cursor:default}
 .seg button{border:0;background:transparent;padding:6px 11px;font-weight:900;font-size:13.5px}
 .seg button+button{border-left:2px solid var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+/* hover (mouse only, so taps don't leave it stuck) and press feedback for the small menu buttons */
+@media (hover:hover){
+  .seg button:hover:not([aria-pressed="true"]):not(:disabled){background:rgba(24,22,58,.08)}
+  .you:hover,.mods button:hover,.stages button:hover:not(:disabled),.hats button:hover{filter:brightness(1.05)}
+  .mods button:hover,.stages button:hover:not(:disabled),.hats button:hover,.swatches button:hover{transform:translateY(-1px)}
+}
+.mods button,.stages button,.hats button,.swatches button,.you{transition:transform .06s,box-shadow .06s,filter .06s}
+.mods button:active,.stages button:active:not(:disabled),.hats button:active,.swatches button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .field{display:flex;align-items:center;border:3px solid var(--ink);border-radius:13px;background:#fff;padding:0 12px;min-width:0}
 .field span{font-weight:900;color:var(--ink-3)}
 .field input{flex:1;min-width:0;border:0;background:transparent;font:800 17px var(--f-b);padding:9px 2px;outline:0;color:var(--ink)}
@@ -116,6 +126,8 @@ details[open] summary::before{content:'− '}
 .you em b{color:var(--ink)}
 .more-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap-reverse;margin-bottom:14px}
 #moreTabs button{padding:6px 9px}
+/* on a narrow phone the four tabs share the card's width, so the longer Spanish names (Configuración) still fit */
+@media (max-width:420px){#moreTabs{display:flex;width:100%}#moreTabs button{flex:1 1 auto;min-width:0;padding:6px 4px;font-size:12.5px}}
 body:not(.touch) .touchonly{display:none}
 /* a short, wide screen (a phone on its side): name on the left, buttons on the right, so Play shows without scrolling */
 @media (max-height:520px) and (min-width:620px){
@@ -426,8 +438,8 @@ body.touch #banner b{font-size:clamp(28px,9vw,46px)}
         <div class="pane" data-pane="set" hidden>
           <div class="setting" style="margin-top:0"><span>Sensitivity</span><input id="sens" type="range" min=".3" max="2.5" step=".05" aria-label="Camera sensitivity"><output id="sensOut">1.00</output></div>
           <div class="setting"><span>Invert Y</span><div class="seg" id="invY"><button type="button" data-v="0">Off</button><button type="button" data-v="1">On</button></div></div>
-          <div class="setting"><span>Sound</span><input id="vol" type="range" min="0" max="1" step=".05"><output id="volOut">70</output></div>
-          <div class="setting"><span>Music</span><input id="mus" type="range" min="0" max="1" step=".05"><output id="musOut">40</output></div>
+          <div class="setting"><span>Sound</span><input id="vol" aria-label="Sound volume" type="range" min="0" max="1" step=".05"><output id="volOut">70</output></div>
+          <div class="setting"><span>Music</span><input id="mus" aria-label="Music volume" type="range" min="0" max="1" step=".05"><output id="musOut">40</output></div>
           <div class="setting"><span>Graphics</span><div class="seg" id="gfxSeg"><button type="button" data-q="low">Fast</button><button type="button" data-q="high">Pretty</button></div></div>
           <div class="setting"><span>Guide arrow</span><div class="seg" id="guideSeg"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div>
           <div class="row" style="margin-top:12px"><button class="btn sm alt" id="keysMenu" type="button">Controls</button><div data-lang-toggle></div></div>
@@ -439,7 +451,7 @@ body.touch #banner b{font-size:clamp(28px,9vw,46px)}
             <li><b>Go up.</b> A gold arrow floats over the next platform. Walk into a truss and keep pushing to climb it.</li>
             <li><b>Checkpoints</b>: every landing between sections saves your place. Red, or a long fall, puts you back on it.</li>
             <li><b>Watch for</b> ice (you slide), launch pads (they throw you where the arrows point), gusts (wait for a lull) and gold <b>shortcuts</b> (quicker but harder).</li>
-            <li><b>Coins</b> buy hats; levelling up unlocks more.</li>
+            <li><b>Coins</b> <span id="coinHelp">buy hats; levelling up unlocks more.</span></li>
             <li><b>Racing</b>: once someone reaches the top the clock runs twice as fast.</li>
             <li><b>Obby</b>: 49 stages over seven worlds, saved as you go. <b>Practice</b>: any section on its own.</li>
             <li class="kbonly"><b>More keys</b>: R goes back to your checkpoint, the wheel zooms, V is first person, Shift keeps you facing the camera's way. Change them under Settings, Controls.</li>
@@ -488,8 +500,8 @@ body.touch #banner b{font-size:clamp(28px,9vw,46px)}
       </div>
       <div class="setting"><span>Sensitivity</span><input id="sens2" type="range" min=".3" max="2.5" step=".05" aria-label="Camera sensitivity"></div>
       <div class="setting"><span>Invert Y</span><div class="seg" id="invY2"><button type="button" data-v="0">Off</button><button type="button" data-v="1">On</button></div></div>
-      <div class="setting"><span>Sound</span><input id="vol2" type="range" min="0" max="1" step=".05"></div>
-      <div class="setting"><span>Music</span><input id="mus2" type="range" min="0" max="1" step=".05"></div>
+      <div class="setting"><span>Sound</span><input id="vol2" aria-label="Sound volume" type="range" min="0" max="1" step=".05"></div>
+      <div class="setting"><span>Music</span><input id="mus2" aria-label="Music volume" type="range" min="0" max="1" step=".05"></div>
       <div class="row" style="margin-top:12px"><button class="btn sm alt" id="keysPause" type="button">Controls</button><div data-lang-toggle></div></div>
     </div>
   </section>
@@ -2900,7 +2912,7 @@ addEventListener('keydown',e=>{
   const tag=e.target&&e.target.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'){if(e.key==='Escape')e.target.blur();return}
   if(KB.busy())return;
   initAudio();
-  if(!playing())return;
+  if(!playing()){menuEsc(e);return}
   const c=e.code;
   if(c==='Escape'){if(G.pauseOpen){if(performance.now()-pauseShownAt>350)resume()}else if(G.overlay!=='results'||G.mode==='online')showPause();return}
   if(c==='Space'||KB.actionsFor(c).length)e.preventDefault();
@@ -2915,6 +2927,13 @@ addEventListener('keydown',e=>{
   if(KB.is('view',c))toggleView();
 });
 addEventListener('keyup',e=>{keys[e.code]=false});
+// Esc on the menus steps back one level: out of the Obby or Practice picker, else closes More, else the Friends box.
+function menuEsc(e){
+  if(e.code!=='Escape'||e.repeat)return;const wr=$('bfWr');if(wr&&!wr.hidden)return;
+  if(G.overlay==='obbyMenu'||G.overlay==='pracMenu'){showOverlay('menu');sfx('ui')}
+  else if(G.overlay==='menu'&&!$('moreCard').hidden){showMore(null);sfx('ui');$('moreBtn').focus()}
+  else if(G.overlay==='menu'&&!$('roomBox').hidden){showRoom(false);sfx('ui');$('friendsBtn').focus()}
+}
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false;tMove.on=false;tMove.x=tMove.y=0});
 $('keysMenu').addEventListener('click',()=>KB.open());
 $('keysPause').addEventListener('click',()=>KB.open());
@@ -2985,6 +3004,7 @@ function hatIcon(id){return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x
 // The hat shop is closed for now (the owner's call): the four coin hats can't be bought, hats already bought stay yours to wear, level hats
 // still unlock by level, and coins still add up. Set this to true to open buying again.
 const HAT_SHOP_OPEN=false;
+if(!HAT_SHOP_OPEN)$('coinHelp').textContent='add up for the hat shop, opening soon. Levelling up unlocks hats now.';
 function hatMsg(html){const m=$('hatMsg');m.hidden=!html;m.innerHTML=html||''}
 function wearHat(id){myHat=id;store.set('hat',id);if(G.av)G.av.setHat(id);if(Net.refs)Net.upd({k:id});renderHats()}
 function renderHats(){
@@ -3120,6 +3140,8 @@ function applyQuality(){
 }
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});
 // a hidden tab goes quiet (the music would otherwise carry on in the background)
+// Switching to another tab or app mid-climb opens the pause menu (on your own that also stops the clock).
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing()&&!G.pauseOpen&&!G.overlay&&!G.spec&&!KB.busy())showPause()});
 document.addEventListener('visibilitychange',()=>{if(!actx)return;try{(document.hidden?actx.suspend():actx.resume()).catch(()=>{})}catch(e){}});
 addEventListener('pagehide',()=>{if(Net.refs)Net.leave()});
 function showAd(id){

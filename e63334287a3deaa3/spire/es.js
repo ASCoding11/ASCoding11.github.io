@@ -69,6 +69,8 @@ if (window.BackRoomLang) BackRoomLang.add({
   ': every landing between sections saves your place. Red, or a long fall, puts you back on it.': ': cada descanso entre secciones guarda tu lugar. Lo rojo, o una caída larga, te devuelve ahí.',
   'Watch for': 'Cuidado con', 'ice (you slide), launch pads (they throw you where the arrows point), gusts (wait for a lull) and gold': 'el hielo (resbalas), los lanzadores (te tiran hacia donde apuntan las flechas), las ráfagas (espera una pausa) y los',
   'shortcuts': 'atajos', '(quicker but harder).': 'dorados (más rápidos pero más difíciles).', 'Coins': 'Las monedas', 'buy hats; levelling up unlocks more.': 'compran sombreros; al subir de nivel desbloqueas más.',
+  'add up for the hat shop, opening soon. Levelling up unlocks hats now.': 'se juntan para la tienda de sombreros, que abre pronto. Al subir de nivel ya desbloqueas sombreros.',
+  'Sound volume': 'Volumen del sonido', 'Music volume': 'Volumen de la música',
   'Racing': 'Carreras', ': once someone reaches the top the clock runs twice as fast.': ': cuando alguien llega a la cima, el reloj corre el doble de rápido.',
   ': 49 stages over seven worlds, saved as you go.': ': 49 etapas en siete mundos; se guarda tu avance.', ': any section on its own.': ': cualquier sección por separado.',
   'More keys': 'Más teclas', ": R goes back to your checkpoint, the wheel zooms, V is first person, Shift keeps you facing the camera's way. Change them under Settings, Controls.": ': R te devuelve al punto de control, la rueda hace zoom, V es primera persona y Shift te mantiene mirando hacia donde mira la cámara. Cámbialas en Configuración, Controles.',
