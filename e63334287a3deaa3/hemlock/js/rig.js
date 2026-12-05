@@ -320,6 +320,46 @@
     E.copy(S).addScaledVector(t1, a * ca).addScaledVector(t2, a * sa);
   }
 
+  // where a handle lies across a hand (body.js's SEAT, in hand units), from the hand's joint: the hand turns about its
+  // forearm (GD, from the elbow) so the handle (dir) runs through the fist, as body.js's grip() turns it
+  const _s0 = V(), _s1 = V(), _s2 = V();
+  function seatAt(GD, dir, sg, S, out) {
+    out.copy(dir).addScaledVector(GD, -dir.dot(GD));
+    const l = out.length(), k = smooth(0.12, 0.35, l);
+    if (k <= 0) return out.set(0, 0, 0);
+    out.divideScalar(l);
+    _s2.crossVectors(out, GD).multiplyScalar(sg);
+    // bent at the wrist as body.js bends it, which turns the hand's length (GD) toward the handle's thumb side (out)
+    const Wr = HK.Body.WRIST, dv = clamp(Math.atan2(dir.dot(GD), l), -Wr[0], Wr[1]) * k, A = HK.Body.SEAT;
+    return out.multiplyScalar(-Math.sin(dv) * A[0] * S).addScaledVector(GD, Math.cos(dv) * A[0] * S).addScaledVector(_s2, A[1] * S);
+  }
+  // How each hand is held (body.js's HAND poses, eased toward): round the weapon or whatever is carried, and the other
+  // hand round the weapon too when it is on it; a fist to fight with bare hands; three fingers hooked on a drawn
+  // bowstring, let go as it looses; round the trunk while climbing; flat while swimming; spread when falling, flung or
+  // thrown off balance, or letting go of a throw; slack when asleep or dead; otherwise loosely curled.
+  function hands(c, cls, a, dt) {
+    const H = HK.Body.HAND, J = c.J, wp = c.wp;
+    if (!c.handR) { c.handR = Float32Array.from(H.relax); c.handL = Float32Array.from(H.relax); }
+    const inR = !!c.item && wp.pos.distanceToSquared(J.haR) < 1e-6, inL = !!c.item && !inR && wp.pos.distanceToSquared(J.haL) < 1e-6;
+    let tR, tL;
+    if (!c.alive) tR = tL = c.lieK > 0.5 ? H.limp : H.open;
+    else if (c.sleeping) tR = tL = H.limp;
+    else if (c.climbK > 0.3) tR = tL = H.claw;
+    else if (c.swimK > 0.3) tR = tL = H.flat;
+    else {
+      const fall = (!c.grounded && c.vel.y < -5) || c.flingK > 0.3 || a.type === 'stagger';
+      const free = fall ? H.open : cls === 'fist' && (c.combatK > 0.25 || c.alertK > 0.5) ? H.fist : H.relax;
+      tR = inR ? (cls === 'item' ? H.hold : H.grip) : free;
+      tL = inL || c.grip[1] > 0.5 ? H.grip : free;
+      if (inL && cls === 'bow') tR = c.bowK > 0.6 ? (a.type === 'loose' ? H.open : H.hook) : free;
+      if (a.type === 'throw' && a.t > (a.w || 0) && !c.item) tR = H.open;
+      if ((a.type === 'eat' || a.type === 'use') && !inR) tR = H.hold;
+      if (a.type === 'pickup' && !inR) tR = a.t < 0.25 ? H.open : H.hold;
+    }
+    const kR = 1 - Math.exp(-(tR === H.relax || tR === H.limp ? 7 : 18) * dt), kL = 1 - Math.exp(-(tL === H.relax || tL === H.limp ? 7 : 18) * dt);
+    for (let i = 0; i < 20; i++) { c.handR[i] += (tR[i] - c.handR[i]) * kR; c.handL[i] += (tL[i] - c.handL[i]) * kL; }
+  }
+
   // Work out every joint and the weapon's position for one character. Called once a simulation step for everyone.
   Rig.solve = function (c, dt) {
     const J = c.J, fr = c.fr, up = c.up, cls = Rig.clsOf(c.item), def = Rig.defOf(c.item), a = c.act, damp = HK.damp;
@@ -589,6 +629,11 @@
           for (let it = 0; it < 6; it++) { const md = (lo + hi) / 2; tg.copy(wp.pos).addScaledVector(wp.dir, gs + (s0 - gs) * md); if (tg.distanceTo(shS) > ARM) lo = md; else hi = md; }
           gs += (s0 - gs) * hi; tg.copy(wp.pos).addScaledVector(wp.dir, gs);
         }
+        // the weapon is drawn across the holding hand's palm (body.js's SEAT): this hand goes where the same handle
+        // lies across its own (its forearm as it was last step, near enough)
+        const S = c.look ? c.look.hand : 1;
+        tg.add(seatAt(_s0.subVectors(haP, elP).normalize(), wp.dir, m > 0 ? -1 : 1, S, _s1));
+        tg.sub(seatAt(_s0.subVectors(haS, elS).normalize(), wp.dir, m > 0 ? 1 : -1, S, _s1));
         const over = tg.distanceTo(shS) - ARM;
         if (over > 0) lg *= 1 - smooth(0.02, 0.1, over);        // out of reach altogether: let go rather than hold thin air
         t3.lerp(tg, lg);
@@ -602,6 +647,7 @@
       ik(shS, t3, D.UA, D.FA, pole, elS, haS);
     }
     fr.R.copy(R); fr.Ub.copy(Ub); fr.Fb.copy(Fb); fr.cr.copy(cr); fr.cu.copy(cu); fr.cf.copy(cf);
+    hands(c, cls, a, dt);
   };
 
   // ------------------------------------------------------------------ animals
@@ -641,7 +687,7 @@
       scene.add(im);
     }
   };
-  const _mm = new THREE.Matrix4(), _x = V(), _y = V(), _z = V(), _c0 = V(), _c1 = V(), _c2 = V(), _off = V();
+  const _mm = new THREE.Matrix4(), _x = V(), _y = V(), _z = V(), _c0 = V(), _c1 = V(), _c2 = V(), _c3 = V(), _off = V();
   // a body hit this instant flashes pale for a moment
   const tint = c => _flash > 0.01 ? _col.copy(c).lerp(WHITE, _flash) : c;
   const shift = m => { const e = m.elements; e[12] += _off.x; e[13] += _off.y; e[14] += _off.z; return m; };
@@ -672,8 +718,8 @@
     // ---- the body itself: one skinned mesh per contender (body.js), bent to this step's joints
     let b = c.body;
     if (!b) b = c.body = HK.Body.make(_scene, c.look);
-    HK.Body.pose(b, c, _off);
     HK.Body.show(b, near, HK.World.shadows && _d2 < 55 * 55);
+    HK.Body.pose(b, c, _off);
     b.sphere.center.copy(J.chest).add(_off);
     b.mat.emissive.setScalar(_flash * 0.75);
     // ---- what is on their back
@@ -703,18 +749,23 @@
     }
     // ---- what they are holding
     if (c.item && c.lieK < 0.9) {
-      const wp = c.wp, I = HK.Items;
-      _c0.copy(wp.pos).add(_off);
-      // seat it in the fist, a hand's breadth past the wrist, rather than at the wrist itself
-      if (c.item !== 'bow') { const J = c.J, R2 = wp.pos.distanceToSquared(J.haR) < 1e-6, L2 = !R2 && wp.pos.distanceToSquared(J.haL) < 1e-6; if (R2 || L2) _c0.add(_c1.subVectors(R2 ? J.haR : J.haL, R2 ? J.elR : J.elL).normalize().multiplyScalar(0.058)); }
+      const wp = c.wp, I = HK.Items, J = c.J, S = c.look ? c.look.hand : 1;
+      // across the palm of the hand that holds it, where the fingers close round it (body.js's SEAT)
+      const R2 = wp.pos.distanceToSquared(J.haR) < 1e-6, L2 = !R2 && wp.pos.distanceToSquared(J.haL) < 1e-6;
+      if (R2 || L2) HK.Body.handAt(b, R2 ? -1 : 1, HK.Body.SEAT, S, _c2); else _c2.set(0, 0, 0);
+      _c0.copy(wp.pos).add(_c2).add(_off);
       _mm.compose(_c0, wp.quat, _x.set(1, 1, 1));
       I.drawAt(c.item, _mm);
       if (c.item === 'bow') {
-        _c0.copy(wp.pos).addScaledVector(wp.dir, 0.64).addScaledVector(wp.z, -0.15); limb(_c0, wp.str, 0.004, cString);
-        _c0.copy(wp.pos).addScaledVector(wp.dir, -0.64).addScaledVector(wp.z, -0.15); limb(_c0, wp.str, 0.004, cString);
+        // the string, from the bow's tips to its middle, or once drawn to the fingers hooked on it (body.js's HOOKAT)
+        const h = L2 ? smooth(0.5, 0.75, c.bowK) : 0;
+        HK.Body.handAt(b, -1, HK.Body.HOOKAT, S, _c3).multiplyScalar(h).addScaledVector(_c2, 1 - h).add(wp.str);
+        _c1.copy(wp.pos).add(_c2).addScaledVector(wp.dir, 0.64).addScaledVector(wp.z, -0.15); limb(_c1, _c3, 0.004, cString);
+        _c1.copy(wp.pos).add(_c2).addScaledVector(wp.dir, -0.64).addScaledVector(wp.z, -0.15); limb(_c1, _c3, 0.004, cString);
         if (c.bowK > 0.6 && (c.drawK > 0.02 || c.arrowsN > 0)) {
-          _y.copy(wp.z); _x.crossVectors(_y, wp.dir).normalize(); _z.crossVectors(_x, _y);
-          _mm.makeBasis(_x, _y, _z); _c0.copy(wp.str).addScaledVector(wp.z, 0.36).add(_off); _mm.setPosition(_c0);
+          // the arrow, from the string over the knuckles of the hand on the bow
+          _y.copy(wp.pos).add(_c2).addScaledVector(wp.dir, 0.05).sub(_c3).normalize(); _x.crossVectors(_y, wp.dir).normalize(); _z.crossVectors(_x, _y);
+          _mm.makeBasis(_x, _y, _z); _c0.copy(_c3).addScaledVector(_y, 0.36).add(_off); _mm.setPosition(_c0);
           I.drawAt('arrow', _mm);
         }
       }
