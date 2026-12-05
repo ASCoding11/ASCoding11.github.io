@@ -744,12 +744,25 @@
     }
     var calm = (1 - F) * (1 - this._stealthW) * (this.moves.length ? 0 : 1) * M.clamp(sp / 0.8, 0, 1);
     if (calm < 0.01) return;
-    var run = M.clamp((sp - 2) / 1.9, 0, 1), fwd = 1 - this._strafeW;
-    // hips over the feet
-    var drive = calm * fwd * run * (0.16 + 0.05 * this._sprintW);
-    if (drive > 0.002) {
-      for (i = 0; i < 2; i++) { b['foot_' + _gS[i]].getWorldPosition(_gF[i]); b['foot_' + _gS[i]].getWorldQuaternion(_gQ[i]); }
-      var pel = b.pelvis; pel.getWorldPosition(_gA).addScaledVector(ax.z, drive); pel.parent.worldToLocal(_gA); pel.position.copy(_gA); pel.updateMatrixWorld(true);
+    var run = M.clamp((sp - 2) / 1.9, 0, 1), fwd = 1 - this._strafeW, spr = this._sprintW, R3 = this.root, pel = b.pelvis;
+    // Hips. The clips plant each foot well out in front of the hips, and the sprint sinks the hips 15 cm into every
+    // step (to 20 cm under standing height): both read as lunging. The hips are carried forward over the feet, and
+    // their bounce is cut (halved at a sprint) and lifted a little, around its own middle kept over a stride or two.
+    // The legs are then re-solved: a foot on the ground stays exactly where the clip put it (nothing slides), and a
+    // foot in the air behind the hips goes with them (pinning that one as well stretched the trailing leg out straight
+    // behind, like a dancer's, at every stride).
+    pel.getWorldPosition(_gA); R3.worldToLocal(_gA);
+    var py0 = _gA.y, pz0 = _gA.z, gk = calm * fwd * run;
+    this._pelM = this._pelM == null || gk < 0.01 ? py0 : M.damp(this._pelM, py0, 2.5, dt);
+    var drive = gk * (0.16 + 0.05 * spr), dy = (this._pelM - py0) * gk * (0.2 + 0.3 * spr) + gk * (0.015 + 0.03 * spr);
+    if (drive > 0.002 || Math.abs(dy) > 0.002) {
+      for (i = 0; i < 2; i++) {
+        var fb = b['foot_' + _gS[i]]; fb.getWorldPosition(_gF[i]); fb.getWorldQuaternion(_gQ[i]);
+        R3.worldToLocal(_gB.copy(_gF[i]));
+        var carry = M.smooth(M.clamp((_gB.y - 0.08) / 0.2, 0, 1)) * M.smooth(M.clamp((pz0 + drive - _gB.z - 0.1) / 0.25, 0, 1));
+        _gF[i].addScaledVector(ax.z, drive * carry).addScaledVector(ax.y, dy * carry);
+      }
+      pel.getWorldPosition(_gA).addScaledVector(ax.z, drive).addScaledVector(ax.y, dy); pel.parent.worldToLocal(_gA); pel.position.copy(_gA); pel.updateMatrixWorld(true);
       for (i = 0; i < 2; i++) {
         var sd = _gS[i], foot = b['foot_' + sd];
         b['calf_' + sd].getWorldPosition(_gB).addScaledVector(ax.z, 0.3);
@@ -765,10 +778,21 @@
       swingArm(b, 'l', d * amp, calm * held * (0.25 + 0.75 * run) * (0.9 + d * 0.4), ax);
       swingArm(b, 'r', -d * amp * 0.4, 0, ax);
     }
-    var tw = d * calm * (0.12 + 0.12 * run);
+    // Shoulders. A held pose freezes the upper body, so there they are turned against the legs. Running free, the
+    // clips already swing them, the sprint far too much (the shoulder line through 43 degrees each stride, on average
+    // 5 to one side, so the chest turned to face the camera every other step): running, that swing is cut, about its
+    // own middle, to two thirds at a jog and under half at a sprint, with the bias taken out; the head stays on the
+    // road. (This used to add a turn against the legs here too, which more than doubled the sprint's swing.)
+    var tw = d * calm * (0.12 + 0.12 * run) * held;
+    b.upperarm_l.getWorldPosition(_gA); b.upperarm_r.getWorldPosition(_gB); _gB.sub(_gA);
+    var shY = Math.atan2(_gB.dot(ax.z), -_gB.dot(ax.x)), fk = calm * fwd * (1 - held) * run;
+    this._shM = this._shM == null || fk < 0.01 ? shY : M.damp(this._shM, shY, 1.2, dt);
+    tw += ((shY - this._shM) * (0.65 - 0.2 * spr) - shY) * fk * -1;
     if (Math.abs(tw) > 1e-3) {
-      rotWorld(b.spine_03, _q.setFromAxisAngle(ax.y, -tw));
-      if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(ax.y, tw * 0.8));
+      b.spine_01.getWorldPosition(_gA); b.spine_03.getWorldPosition(_gB); _gB.sub(_gA).normalize();
+      if (b.spine_02 && fk > 0.01) { rotWorld(b.spine_02, _q.setFromAxisAngle(_gB, -tw * 0.4)); rotWorld(b.spine_03, _q.setFromAxisAngle(_gB, -tw * 0.6)); }
+      else rotWorld(b.spine_03, _q.setFromAxisAngle(_gB, -tw));
+      if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(ax.y, tw * (0.8 + 0.2 * fk)));
     }
   };
 
@@ -780,13 +804,14 @@
     this._gait(dt, F, ax);
     // posture: the motion-capture loops lean far forward (jog ~25, sprint 35-80 degrees from hips to head); a
     // GTA-style run leans a little into the stride. Measure the lean after the clips and pull it to a target by
-    // speed (walk 3, jog about 11, sprint 18 degrees), and take out sideways roll, over spine_01 and spine_02.
+    // speed (walk 3, jog about 11, sprint 13 degrees), and take out sideways roll, over spine_01 and spine_02. (One
+    // pass lands a few degrees short of the target: a sprint ends at about 20 degrees from hips to head.)
     if (b.Head && b.spine_02 && !this.rag) {
       var pw = (1 - F) * M.clamp(st.speed / 1.2, 0, 1) * (1 - this._stealthW);
       if (pw > 0.01) {
         b.pelvis.getWorldPosition(_pv); b.Head.getWorldPosition(_hv); _hv.sub(_pv);
         var len = _hv.length(); _hv.divideScalar(len);
-        var fz = _hv.dot(ax.z), tgt = (st.speed < 2 ? 3 : st.speed < 4.5 ? 3 + (st.speed - 2) / 2.5 * 10 : 13 + Math.min(1, (st.speed - 4.5) / 2) * 5) * Math.PI / 180;
+        var fz = _hv.dot(ax.z), tgt = (st.speed < 2 ? 3 : st.speed < 4.5 ? 3 + (st.speed - 2) / 2.5 * 10 : 13) * Math.PI / 180;
         _wv.copy(ax.y).multiplyScalar(Math.cos(tgt)).addScaledVector(ax.z, (fz >= 0 ? 1 : -1) * Math.sin(tgt));
         _pq.setFromUnitVectors(_hv, _wv);
         _q.copy(_qI).slerp(_pq, 0.55 * pw); rotWorld(b.spine_01, _q);
@@ -796,7 +821,7 @@
     // lean into turns (roll) and with acceleration (pitch), more when sprinting
     var leanT = M.clamp(-(st.turnRate || 0) * st.speed * 0.035, -0.32, 0.32) * (1 - this._strafeW * 0.7);
     this._lean = M.damp(this._lean, leanT, 6, dt);
-    var pitchT = M.clamp((st.accel || 0) * 0.025 + this._sprintW * 0.12, -0.18, 0.25) + this._stealthW * 0.17 * (1 - M.clamp(st.speed / 1.2, 0, 1));
+    var pitchT = M.clamp((st.accel || 0) * 0.025 + this._sprintW * 0.03, -0.18, 0.25) + this._stealthW * 0.17 * (1 - M.clamp(st.speed / 1.2, 0, 1));
     this._pitchLean = M.damp(this._pitchLean, pitchT, 5, dt);
     if (b.spine_01 && (Math.abs(this._lean) > 0.002 || Math.abs(this._pitchLean) > 0.002)) {
       rotWorld(b.spine_01, _q.setFromAxisAngle(ax.z, this._lean * 0.6));
