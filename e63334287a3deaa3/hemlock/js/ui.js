@@ -159,7 +159,7 @@
       h = '<h3>' + L('Beasts') + '</h3>' + ['<b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.',
         '<b>Boars</b> charge anyone who comes close. They cannot turn quickly, so step aside, then strike while they catch their breath.', '<b>Deer</b> run. Their meat is worth the arrow.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else if (p === 4) {
-      h = '<h3>' + L('The arena itself') + '</h3>' + ['<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
+      h = '<h3>' + L('The arena itself') + '</h3>' + ['<b>The arena is watching.</b> Its dangers go where people are, more often to anyone who stays in one place too long (hiding or not) and to fights.', '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
         '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.', '<b>Wildfire.</b> A line of flame, slower than a run. Get ahead of it or into water. Burnt ground is safe.',
         '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.', '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.',
         '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.',
