@@ -205,6 +205,11 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       // three's reads of the same three maps, and the frame it builds for a normal map, would only be thrown away: leave them out
       if (o.own) f = f.replace('#include <map_fragment>', '').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;')
         .replace('#include <normal_fragment_begin>', 'float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;\n vec3 normal = normalize( vNormal );\n vec3 nonPerturbedNormal = normal;').replace('#include <normal_fragment_maps>', o.fnormal || '');
+      // card: a leaf card's normal is set to point out of the crown or hedge it sits on (it is a scrap of that surface), so
+      // its back is lit the same as its front. three turns a double-sided material's normal round on the back, which lit
+      // the back of every card turned away from you as if it faced the other way: on the dark side of a tree, half its
+      // cards caught the moon and flashed white like confetti (until December 2026)
+      if (o.card) f = f.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0'));
       f = f.replace('#include <map_fragment>', `
 #ifdef USE_MAP
   vec4 tx = texture2D(map, vMapUv); vec3 alb = tx.rgb * tx.rgb;
@@ -238,9 +243,10 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   /* presets: name -> family, tint colour (sRGB hex, for families with a tint mask), roughness and metalness
      multipliers, how much rain wets it, and env: how much of the sky it reflects (1 unless given). Leaves are matte:
      a crown or a bush is thousands of leaves at every angle, so it has no one shine (until December 2026 the leaf
-     masses caught the moon like wet balloons, and the woods' bushes looked like boulders) */
+     masses caught the moon like wet balloons, and the woods' bushes looked like boulders). So is grass: a hedge's bank
+     reflected so much sky that at night it read as a pale grey pipe along the foot of the hedge */
   const PRE = {
-    cobble: { f: 'cobble', wet: 1 }, mud: { f: 'mud', wet: 1 }, grass: { f: 'grass', wet: 0.12 },
+    cobble: { f: 'cobble', wet: 1 }, mud: { f: 'mud', wet: 1 }, grass: { f: 'grass', wet: 0.12, r: 1.3, env: 0.4 },
     stone: { f: 'stone', wet: 0.8 }, plaster: { f: 'plaster', wet: 0.7 }, concrete: { f: 'concrete', wet: 0.9 },
     planks: { f: 'planks', wet: 0.8 }, planks_dark: { f: 'planks', wet: 0.8, c: 0x8a8378 }, slate: { f: 'slate', wet: 1 },
     paint_olive: { f: 'paint', c: 0x4a5230, wet: 1 }, paint_grey: { f: 'paint', c: 0x5a6068, wet: 1 }, paint_dark: { f: 'paint', c: 0x2a2d2c, wet: 1 },
@@ -249,7 +255,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 },
     canvas: { f: 'cloth', c: 0x5a573c, wet: 0.5 }, canvas_dark: { f: 'cloth', c: 0x32331f, wet: 0.5 }, silk: { f: 'cloth', c: 0xb9b59c, wet: 0.3, side: 2 },
     wool_grey: { f: 'cloth', c: 0x5d6660, wet: 0.35 }, wool_olive: { f: 'cloth', c: 0x4b4a30, wet: 0.35 }, wool_khaki: { f: 'cloth', c: 0x7a6a48, wet: 0.35 },
-    burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6 }, leaves: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5 }, hedge: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5 }, chain: { f: 'chain', wet: 0.3, alpha: true, side: 2, noCast: true }, leafcard: { f: 'leafcard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0 },
+    burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6 }, leaves: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5 }, hedge: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5 }, chain: { f: 'chain', wet: 0.3, alpha: true, side: 2, noCast: true }, leafcard: { f: 'leafcard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true },
     leather: { f: 'leather', c: 0x4a3018, wet: 0.5 }, leather_dark: { f: 'leather', c: 0x1c1410, wet: 0.5 }, glove: { f: 'leather', c: 0x6b4a28, wet: 0.4 },
     walnut: { f: 'walnut', wet: 0.3 }, skin: { f: 'skin', c: 0xc98c6a, wet: 0.15 }, skin_pale: { f: 'skin', c: 0xd7a084, wet: 0.15 }
   };
@@ -263,7 +269,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       color: p.c !== undefined ? MO.lin(p.c) : new THREE.Color(1, 1, 1), roughness: p.r || 1, metalness: 1, vertexColors: true, envMapIntensity: p.env === undefined ? 1 : p.env });
     if (p.side) m.side = THREE.DoubleSide;
     if (p.alpha) m.alphaTest = 0.4;
-    MO.patchStd(m, { wet: p.wet, alpha: p.alpha, key: p.alpha ? 'alpha' : 'std' });
+    MO.patchStd(m, { wet: p.wet, alpha: p.alpha, card: p.card, key: p.card ? 'card' : p.alpha ? 'alpha' : 'std' });
     return (mats[name] = m);
   };
   /* special materials other modules make themselves register here so builders can use them by name */
