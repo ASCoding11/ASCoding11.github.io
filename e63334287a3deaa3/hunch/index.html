@@ -109,6 +109,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--aqua);outline-offse
 .k .q i.done{background:transparent}
 .k .kl{position:relative;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .k.allmiss{color:rgba(241,247,255,.38)}
+/* computers: a little light under the mouse */
+@media (hover:hover) and (pointer:fine){
+  .k:hover{filter:brightness(1.18)}
+  .seg button:not(.on):hover{color:var(--ink)}
+  .x:hover{background:rgba(255,255,255,.12);color:var(--ink)}
+  .cta:hover{filter:brightness(1.06)}
+}
 
 /* toast */
 #toast{position:fixed;left:50%;top:calc(104px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
@@ -183,6 +190,15 @@ textarea.copy{width:100%;height:120px;margin-top:8px;background:rgba(255,255,255
   #toast{top:calc(56px + env(safe-area-inset-top,0px))}
   .card{padding:16px 18px}
   .card h2{font-size:22px}
+  /* the results card goes two columns wide, so Share and the countdown fit without scrolling */
+  #stats .card{width:min(720px,100%);display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-content:start}
+  #stats .card>*{grid-column:1}
+  #stats .card>.label{grid-column:2;grid-row:1}
+  #stats .stats4{margin-bottom:10px}
+  #stats .card .endrow{padding-top:10px}
+  #stats .msg{margin-top:4px}
+  #stats .card>#dist{grid-column:2;grid-row:2/span 8;margin-bottom:0}
+  #stats .dr i{height:20px;line-height:20px}
   /* Fourcast needs the width for four boards, so its keyboard stays underneath, in short rows */
   .multi #main{flex-direction:column;align-items:center;gap:0}
   .multi #kb{width:100%;max-width:640px;padding-top:6px;gap:5px}
@@ -517,8 +533,11 @@ function toast(t,ms){const el=document.createElement('div');el.textContent=t;$('
 //  Input
 // =====================================================================
 function anyModal(){return !!document.querySelector('.modal:not([hidden])')}
+let ahead=[];  // keys typed while a row is still flipping, played once it has finished
 function press(k){
-  if(G.busy||G.done||anyModal())return;
+  if(anyModal())return;
+  if(G.busy){if(ahead.length<LEN+2)ahead.push(k);return}
+  if(G.done){if(k==='enter')openStats(false);return}   // finished: Enter brings the results back
   if(k==='enter')return submit();
   if(k==='back'){if(G.cur){G.cur=G.cur.slice(0,-1);render()}return}
   if(/^[a-z]$/.test(k)&&G.cur.length<LEN){
@@ -536,7 +555,7 @@ function submit(){
   if(w.length<LEN){shakeRow();return toast('Not enough letters')}
   if(!VALID.has(w)){shakeRow();return toast('Not in word list')}
   if(BOARDS===1&&G.hard){const p=hardProblem(w,G.guesses,G.ans[0]);if(p){shakeRow();return toast(p,1800)}}
-  if(G.guesses.indexOf(w)>=0&&BOARDS>1){shakeRow();return toast('Already guessed')}
+  if(G.guesses.indexOf(w)>=0){shakeRow();return toast('Already guessed')}
   const r=G.guesses.length;
   const live=[];for(let b=0;b<BOARDS;b++)if(solvedAt(b)<0)live.push(b);
   G.guesses.push(w);G.cur='';
@@ -554,8 +573,9 @@ function submit(){
     G.busy=false;render();
     const solvedNow=live.filter(b=>G.ans[b]===w);
     solvedNow.forEach(b=>{if(!reduced)tileEls[b][r].forEach((t,i)=>{t.style.animationDelay=(i*80)+'ms';t.classList.add('win');setTimeout(()=>{t.classList.remove('win');t.style.animationDelay=''},900)})});
+    const q=ahead;ahead=[];
     if(G.done)onEnd();
-    else if(solvedNow.length&&BOARDS>1)toast(['Nice!','Got one!','Splendid!','On a roll!'][Math.min(3,BOARDS-live.length+solvedNow.length-1)],1000);
+    else{q.forEach(press);if(solvedNow.length&&BOARDS>1)toast(['Nice!','Got one!','Splendid!','On a roll!'][Math.min(3,BOARDS-live.length+solvedNow.length-1)],1000)}
   },(LEN-1)*STEP+DUR+20);
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -580,7 +600,7 @@ $('kb').addEventListener('click',e=>{const k=e.target.closest('.k[data-k]');if(!
 // =====================================================================
 //  Modals: how to play, stats (with share and countdown), settings
 // =====================================================================
-function openModal(id){closeModals();$(id).hidden=false;const b=$(id).querySelector('.cta,.x');if(b&&matchMedia('(pointer: fine)').matches)b.focus()}
+function openModal(id){closeModals();$(id).hidden=false;const b=$(id).querySelector('.cta:not([hidden])')||$(id).querySelector('.x');if(b&&matchMedia('(pointer: fine)').matches)b.focus()}
 function closeModals(){document.querySelectorAll('.modal').forEach(m=>{if(!m.hidden){m.hidden=true;if(m.id==='help')ls.set(SLUG+':seen',1)}})}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModals()}));
 $('helpBtn').onclick=()=>openModal('help');
