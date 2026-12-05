@@ -865,9 +865,11 @@
     a.setBack(backGun(p));
     if (RP.Rag.atRest(a)) return;
     a.root.position.copy(p.rpos || p.pos); a.root.rotation.y = p.ryaw != null ? p.ryaw : p.yaw;   // drawn between simulation steps (main.js blend)
-    // in cover the body is drawn a little nearer the wall than the collision circle allows, so the back rests on it
+    // in cover the body is drawn a little nearer the wall than the collision circle allows, so the back rests on it,
+    // but never so near that the slung gun or an arm goes into the wall (`coverClear` measures it after posing)
     var cb = p.cover && p.state === 'cover' && !p.cover.entering && !p.aiming && !p.cover.blind ? (1 - p.cover.peek) : 0;
-    p._covOff = M.damp(p._covOff || 0, cb * (p.cover && p.cover.low ? 0.1 : 0.15), 8, dt);
+    var covT = Math.min(cb * (p.cover && p.cover.low ? 0.1 : 0.15), p._covMax == null ? 1 : p._covMax);
+    p._covOff = M.damp(p._covOff || 0, covT, covT < (p._covOff || 0) ? 20 : 8, dt);
     if (p._covOff > 0.002 && p.cover) a.root.position.addScaledVector(p.cover.n, -p._covOff);
     if (p.state === 'dead' || p.state === 'ragdoll') { a.update(dt); return; }
     if (p.state === 'swim') {
@@ -925,9 +927,46 @@
     if (aimingPose || fighting) a.setAim(RP.Cam.pitch + (p.recoilP || 0) * 0.5, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -0.9, 0.9) * (aimingPose ? 1 : 0.3));
     else a.setAim(RP.Cam.pitch * 0.35, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1, 1) * 0.35);   // head follows the camera a little
     a.update(dt);
+    if (p.cover && p.state === 'cover' && (cb > 0 || p._covOff > 0.002)) coverClear(p, a); else p._covMax = null;
     if (p.trav && (p.state === 'climb' || p.state === 'vault')) gripLedge(p, a);
     if (RP.Cam.fp && !RP.Cam.scoped && !aimingPose && !fighting && !p.melee && !p.reload) fpArms(p, a);
   };
+  // How near the wall the body may be drawn in cover (p._covMax, used next frame): the slung gun's box corners and the
+  // arms, chest and head (bones, with the flesh round them) stay 2 cm clear of the wall's face, which a ray finds. With
+  // the body turned toward the side, one end of a rifle across the back reached 11 cm into the wall, and an arm 7 cm
+  var _cc = new T.Vector3(), CLEAR = [['hand_l', 0.05], ['hand_r', 0.05], ['lowerarm_l', 0.05], ['lowerarm_r', 0.05], ['upperarm_l', 0.07], ['upperarm_r', 0.07], ['spine_03', 0.14], ['Head', 0.11]];
+  // a shape's outermost points in 26 directions (worked out once per geometry): how far it reaches any way it is turned,
+  // near enough, from a handful of points
+  function extremes(g) {
+    if (g.userData.ext) return g.userData.ext;
+    var P = g.attributes.position, best = [], out = [], dx, dy, dz, i, j, v;
+    for (dx = -1; dx <= 1; dx++) for (dy = -1; dy <= 1; dy++) for (dz = -1; dz <= 1; dz++) if (dx || dy || dz) best.push([dx, dy, dz, -1e9, -1]);
+    for (i = 0; i < P.count; i++) for (j = 0; j < best.length; j++) { v = P.getX(i) * best[j][0] + P.getY(i) * best[j][1] + P.getZ(i) * best[j][2]; if (v > best[j][3]) { best[j][3] = v; best[j][4] = i; } }
+    var seen = {};
+    for (j = 0; j < best.length; j++) { i = best[j][4]; if (i < 0 || seen[i]) continue; seen[i] = 1; out.push(P.getX(i), P.getY(i), P.getZ(i)); }
+    return (g.userData.ext = out);
+  }
+  function coverClear(p, a) {
+    var c = p.cover, n = c.n, hit = W.ray(p.pos.x, p.pos.y + (c.low ? 0.5 : 1.1), p.pos.z, -n.x, 0, -n.z, 1.2);
+    if (!hit) { p._covMax = 0; return; }
+    var wall = p.pos.x * n.x + p.pos.z * n.z - hit.t, top = c.low ? p.pos.y + c.top : 1e9, min = 1e9, i, d;
+    a.root.updateMatrixWorld(true);
+    for (i = 0; i < CLEAR.length; i++) {
+      var b = a.bones[CLEAR[i][0]]; if (!b) continue;
+      b.getWorldPosition(_cc); if (_cc.y > top + CLEAR[i][1]) continue;
+      d = _cc.x * n.x + _cc.z * n.z - wall - CLEAR[i][1]; if (d < min) min = d;
+    }
+    if (a._back) a._back.traverse(function (o) {
+      if (!o.isMesh || !o.visible || /^far/.test(o.name)) return;
+      var e = extremes(o.geometry);
+      for (var k = 0; k < e.length; k += 3) {
+        _cc.set(e[k], e[k + 1], e[k + 2]).applyMatrix4(o.matrixWorld);
+        if (_cc.y > top) continue;
+        d = _cc.x * n.x + _cc.z * n.z - wall; if (d < min) min = d;
+      }
+    });
+    p._covMax = Math.max(0, (p._covOff || 0) + min - 0.02);
+  }
   // climbing, mantling and vaulting: the hands grip the obstacle's top edge (arm IK onto two points either side of
   // the middle of the edge, elbows out and back), taking hold as the body reaches it and letting go as it rises past
   var _gT = new T.Vector3(), _gP = new T.Vector3();
