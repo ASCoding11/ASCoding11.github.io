@@ -71,7 +71,7 @@
       PR.hedge(b, -62, 78, 8, 78); PR.hedge(b, -62, 78, -62, 37); PR.hedge(b, -62, 37, -37, 37); PR.hedge(b, 8, 78, 62, 78); PR.hedge(b, 62, 78, 62, 37); PR.hedge(b, 62, 37, 46, 37);
       PR.glider(b, -34, 54, 0.9);
       PR.tree(b, -8.2, 61, 1.25); PR.chute(b, -8.2, 61);
-      for (const t of [[-50, 44], [-20, 70], [-55, 66], [20, 60], [40, 48], [30, 70], [52, 60], [12, 46]]) PR.tree(b, t[0], t[1], 0.9 + rnd() * 0.5);
+      for (const t of [[-50, 44], [-20, 70], [-55, 66], [20, 60], [40, 48], [30, 70], [52, 60], [12, 46]]) PR.tree(b, t[0], t[1], 0.9 + rnd() * 0.5, false, 'field');
       PR.crates(b, 3.2, 60, 0.3, 2); PR.crate(b, -2.6, 0, 49, 0.9, 1, 'paint_olive');
 
       // --- the trench across the glider field: from its mouth north, a dog-leg, then through the breach in the farm wall
@@ -123,7 +123,7 @@
       // --- the orchard, east of the lane; a trench fills the gap in its wall and runs to gun B
       PR.wall(b, 6.8, 36.5, 6.8, 19, 1.3); PR.wall(b, 6.8, 13.5, 6.8, -2.6, 1.3); PR.wall(b, 6.8, 36.5, 46, 36.5, 1.3); PR.wall(b, 6.8, -2.6, 50, -2.4, 1.3); PR.wall(b, 50, -2.4, 50, 36.5, 1.3);
       for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) { const tx = 12 + i * 6.6 + (rnd() - 0.5) * 1.6, tz = 1.5 + j * 7.2 + (rnd() - 0.5) * 1.6; if (Math.hypot(tx - 30, tz - 15) < 7.5 || Math.hypot(tx - 39, tz - 21) < 4) continue;
-        if (tx < 26 && tz > 7.2 && tz < 20.8) continue; PR.tree(b, tx, tz, 0.72 + rnd() * 0.25); }
+        if (tx < 26 && tz > 7.2 && tz < 20.8) continue; PR.tree(b, tx, tz, 0.72 + rnd() * 0.25, false, 'apple'); }
       PR.trenchWall(b, 7.6, 15.55, 13.55, 15.55, 0, -1); PR.trenchWall(b, 7.6, 17.45, 15.45, 17.45, 0, 1);
       PR.trenchWall(b, 15.45, 17.45, 15.45, 12.45, 1, 0); PR.trenchWall(b, 13.55, 15.55, 13.55, 10.55, -1, 0);
       PR.trenchWall(b, 13.55, 10.55, 23.5, 10.55, 0, -1); PR.trenchWall(b, 15.45, 12.45, 23.5, 12.45, 0, 1);
