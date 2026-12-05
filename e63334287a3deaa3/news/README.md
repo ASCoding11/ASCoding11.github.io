@@ -39,10 +39,10 @@ Copy `_example.json` to a new name that no one else will pick, like `<your-githu
 | field | | |
 |---|---|---|
 | `kind` | required | `game` (a new game), `feature` (a new feature or big update), `fix` (bug fixes and small tweaks) or `soon` (a teaser: tease, never tell) |
-| `title` | required | a few words, shown on the strip while it's the latest entry |
-| `items` | required | the bullet points, one short sentence each, written for players |
+| `title` | required | a few words: the cover's headline (a leading "Game name:" moves up into the kicker) and the line In brief |
+| `items` | required | the bullet points, one short sentence each, written for players; the start of the first is the line under the cover's headline |
 | `games` | for `game` | the new games' names as on their cards (`'Name:folder'` when the folder is named differently) |
-| `img` | optional | a snapshot path inside the Back Room folder, or a list of up to 3 (use `m/thumbs/<folder>.jpg`) |
+| `img` | optional | a snapshot path inside the Back Room folder, or a list of up to 3 (use `m/thumbs/<folder>.jpg`). Covers show the game's own `preview.jpg`, so an update can leave it out |
 | `tags` | optional | up to 4 short keywords |
 | `link` | optional | `{"text": "Open the Marketplace", "href": "/marketplace/"}`, a path on this site |
 | `es` | expected | the Spanish for the title, every item, tag and link text: `{"English line": "Spanish line"}`. A line with no Spanish shows in English (the check warns) |
