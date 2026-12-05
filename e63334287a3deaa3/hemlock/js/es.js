@@ -113,6 +113,8 @@
     '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.': '<b>Jauría de caza.</b> Los sabuesos persiguen a quien esté más cerca. No pueden trepar.',
     '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.':
       '<b>Vendaval.</b> Los árboles se mecen y caen con el viento donde marca una franja de luz. El campo abierto es seguro.',
+    '<b>Supply crates</b> of good gear drift down a few times a match. Yellow smoke marks where. Do not stand under one.':
+      'Unas cuantas veces por partida bajan <b>cajas de suministros</b> con equipo bueno. Un humo amarillo marca dónde. No te quedes debajo.',
     'Staying alive': 'Seguir con vida',
     'A swing must pass through someone to hurt them. Raise your guard as a blade comes in. Raise it at the last moment and you <b>parry</b>: they stagger, and your next cut is quick.':
       'Un golpe tiene que atravesar a alguien para herirlo. Sube la guardia cuando venga una hoja. Si la subes en el último momento, lo <b>desvías</b>: el otro se tambalea y tu siguiente corte sale rápido.',
@@ -183,6 +185,11 @@
     'A stormfront is gathering': 'Se acerca un frente de tormenta', 'The ground is splitting open': 'El suelo se está abriendo', 'A wildfire has been lit': 'Se desató un incendio',
     'Crows are massing': 'Se juntan los cuervos', 'A hunting pack has been let loose': 'Soltaron una jauría de caza',
     'Gale': 'Vendaval', 'A gale is rising': 'Se levanta un vendaval',
+    'Supply crate': 'Caja de suministros', 'A supply crate is coming down': 'Está bajando una caja de suministros',
+    'Good gear is falling from the sky. Others will be heading for it too.': 'Cae equipo bueno del cielo. Los demás también van a ir por él.',
+    'The crate comes down right on top of you!': '¡La caja te cae justo encima!',
+    '{name} was flattened by a supply crate': 'Una caja de suministros aplastó a {name}',
+    'right above you': 'justo encima de ti', 'landed': 'en el suelo', '■ crate': '■ caja',
     'Trees are coming down. Get out from under them, into the open.': 'Se están cayendo árboles. Sal de debajo de ellos, a campo abierto.',
     'The tree is going over, and you with it!': '¡El árbol se viene abajo, y tú con él!',
     'Crushed by a falling trunk! Watch for the band of light on the ground.': '¡Te aplastó un tronco! Fíjate en la franja de luz del suelo.',
