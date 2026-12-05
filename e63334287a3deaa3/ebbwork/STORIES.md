@@ -101,7 +101,9 @@ bringing), `digFloor, sky` (`'day'`, `'cellar'` or a name in `EWEnvs`). Stars: o
   something worked by holding Do (E, or the Do button): a flood board slot, a sluice wheel, a flap, a breaker. `hold`
   is in seconds (0 is a tap), `label(w, f)` is the English after "Hold E: " (game.js translates it, so add the
   Spanish), `act(w, f, api)` runs when the hold completes, `can(w, f)` false hides it, `tool: 'id'` means the player
-  must be holding that tool (`need` is the line shown otherwise). The story draws its fixtures. `w.fixtureById(id)`.
+  must be holding that tool and works it by holding Use (click, or the Use button) instead of Do (`need` is the line
+  shown otherwise). Either way a fixture goes once per press: after its hold completes, the player lets go before it
+  starts again. The story draws its fixtures. `w.fixtureById(id)`.
 - `w.setBar(cells, h, block)`: a fixed barrier h high on those cells (boards, a gate, an ice dam, a snow wall);
   `block: true` with h over 0.45 also stops the player. Water standing there moves to the lowest neighbour.
 - `w.river(x0, z0, x1, z1, level)` returns the river; `w.setRiver(r, level)` moves its level (a tide). Held cells feed
