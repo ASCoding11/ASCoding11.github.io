@@ -96,7 +96,9 @@
   };
   GUARD.item = GUARD.fist;
   const STAGGER = P(0.32, -0.3, 0.06, 0.55, -0.5, 0.67, -0.35, 0.3, 0, { l: [-0.32, -0.2, 0.12], f: [-0.08, -0.16, 0.07], hz: -0.08, hd: 0.09 });
-  const EAT = P(0.06, 0.3, 0.17, 0, 0.9, 0.3, 0, 0.05);
+  const EAT = P(0.04, 0.3, 0.17, 0, 0.9, 0.3, 0, 0.05);
+  // winding a bandage round the other arm above the elbow (the shoulders turned a little toward it)
+  const WRAP = P(-0.18, 0.06, 0.06, 0, 1, 0.2, 0.14, 0.1);
   const PICK = P(0.2, -0.62, 0.36, 0, -0.9, 0.4, 0, 0.75, 0, { l: [-0.2, -0.3, 0.2], hd: 0.24, f: [0.1, -0.08, 0.02] });
   // ---- the cuts. mir = thrown with the left hand (written as if right-handed, then mirrored)
   const CLIPS = Rig.CLIPS = {
@@ -322,7 +324,10 @@
 
   // where a handle lies across a hand (body.js's SEAT, in hand units), from the hand's joint: the hand turns about its
   // forearm (GD, from the elbow) so the handle (dir) runs through the fist, as body.js's grip() turns it
-  const _s0 = V(), _s1 = V(), _s2 = V();
+  const _s0 = V(), _s1 = V(), _s2 = V(), _up = V();
+  // where an elbow is pushed to with the hand up at the mouth (s: 1 the leading arm, -1 the other), or with w = 1
+  // reaching across the body to the other arm
+  const upPole = (crP, cu, cf, s, w) => _up.copy(crP).multiplyScalar(s * (0.2 + 0.3 * w)).addScaledVector(cu, -0.9 + 0.4 * w).addScaledVector(cf, 0.35 + 0.35 * w);
   function seatAt(GD, dir, sg, S, out) {
     out.copy(dir).addScaledVector(GD, -dir.dot(GD));
     const l = out.length(), k = smooth(0.12, 0.35, l);
@@ -333,6 +338,17 @@
     const Wr = HK.Body.WRIST, dv = clamp(Math.atan2(dir.dot(GD), l), -Wr[0], Wr[1]) * k, A = HK.Body.SEAT;
     return out.multiplyScalar(-Math.sin(dv) * A[0] * S).addScaledVector(GD, Math.cos(dv) * A[0] * S).addScaledVector(_s2, A[1] * S);
   }
+  // Eating or using something that isn't what they hold (from the pack, a bot, the eat key): the hand that brings it up,
+  // -1 the right (nothing in hand) or 1 the left (the right keeps hold of its weapon, lowered); 0 when it is the thing
+  // in hand that is eaten, or nothing is.
+  // using a bandage: it is wound round the other arm rather than brought to the mouth
+  Rig.wraps = a => a.type === 'use' && !!a.what && !!HK.ITEMS[a.what] && HK.ITEMS[a.what].kind === 'heal';
+  Rig.eatHand = function (c) {
+    const a = c.act;
+    if ((a.type !== 'eat' && a.type !== 'use') || !a.what || a.what === c.item || !c.alive) return 0;
+    if (!c.item) return -1;
+    return c.item === 'bow' && c.bowK > 0.01 ? 0 : 1;
+  };
   // How each hand is held (body.js's HAND poses, eased toward): round the weapon or whatever is carried, and the other
   // hand round the weapon too when it is on it; a fist to fight with bare hands; three fingers hooked on a drawn
   // bowstring, let go as it looses; round the trunk while climbing; flat while swimming; spread when falling, flung or
@@ -353,7 +369,8 @@
       tL = inL || c.grip[1] > 0.5 ? H.grip : free;
       if (inL && cls === 'bow') tR = c.bowK > 0.6 ? (a.type === 'loose' ? H.open : H.hook) : free;
       if (a.type === 'throw' && a.t > (a.w || 0) && !c.item) tR = H.open;
-      if ((a.type === 'eat' || a.type === 'use') && !inR) tR = H.hold;
+      const eh = Rig.eatHand(c);
+      if (eh > 0) tL = H.hold; else if ((a.type === 'eat' || a.type === 'use') && !inR) tR = H.hold;
       if (a.type === 'pickup' && !inR) tR = a.t < 0.25 ? H.open : H.hold;
     }
     const kR = 1 - Math.exp(-(tR === H.relax || tR === H.limp ? 7 : 18) * dt), kL = 1 - Math.exp(-(tL === H.relax || tL === H.limp ? 7 : 18) * dt);
@@ -388,7 +405,7 @@
     else if (c.sleeping) op = 0.14;
     else {
       const pain = c.painT > 0 ? Math.min(1, c.painT / 0.5) : 0, puff = Math.max(c.stamina != null ? clamp((30 - c.stamina) / 30, 0, 1) : 0, 0.7 * smooth(0.55, 1, c.runAmt));
-      wn = Math.max(pain, c.burnT > 0 || c.poison ? 0.6 : 0, c.climb ? 0.3 : 0, a.type === 'guard' ? 0.3 : 0, a.type === 'draw' ? 0.45 : 0);
+      wn = Math.max(pain, c.burnT > 0 || c.poison ? 0.6 : 0, c.climb ? 0.3 : 0, a.type === 'guard' ? 0.3 : 0, a.type === 'draw' ? 0.45 : 0, Rig.wraps(a) ? 0.4 : 0);
       op = Math.max(0.45 * pain, puff * (0.3 + 0.14 * Math.sin(c.animT * 6.5)));
       if (a.type === 'attack' && a.w != null) {
         if (a.t < a.w) { if (a.heavy || a.held) wn = Math.max(wn, 0.7 * smooth(0, 0.25, a.t)); }
@@ -403,7 +420,9 @@
     if (wantMir !== c.mir) { c.mir = wantMir; mirrorPose(up); if (a.from) mirrorPose(a.from); if (a.to) mirrorPose(a.to); }
     const m = c.mir ? -1 : 1;
     // ---- the pose ----
-    const clipDriven = Rig.actionPose(c, cls, tmpPose);
+    const clipDriven = Rig.actionPose(c, cls, tmpPose), eh = Rig.eatHand(c), wrap = Rig.wraps(a);
+    c.eatLK = damp(c.eatLK || 0, eh > 0 ? 1 : 0, 10, dt); c.eatRK = damp(c.eatRK || 0, eh < 0 ? 1 : 0, 10, dt); c.wrapK = damp(c.wrapK || 0, wrap ? 1 : 0, 10, dt);
+    c.upRK = damp(c.upRK || 0, (a.type === 'eat' || a.type === 'use') && eh <= 0 ? 1 : 0, 10, dt);
     const acting = clipDriven || a.type === 'guard' || a.type === 'stagger' || a.type === 'draw';
     if (a.type === 'guard') { guardAim(c); c.gS = damp(c.gS, _ga[0], 16, dt); c.gH = damp(c.gH, _ga[1], 16, dt); }
     else { c.gS = damp(c.gS, 0, 10, dt); c.gH = damp(c.gH, 0, 10, dt); }
@@ -413,10 +432,16 @@
       let tp = restOf(c, cls), rate = 13;
       if (a.type === 'guard') { tp = guardPose(c, cls, tmpPose); rate = 24; }
       else if (a.type === 'stagger') { tp = STAGGER; rate = 12; }
-      else if (a.type === 'eat' || a.type === 'use') { tp = EAT; rate = 10; }
+      else if (a.type === 'eat' || a.type === 'use') { tp = eh > 0 ? IDLE[cls] || IDLE.item : wrap ? WRAP : EAT; rate = 10; }
       else if (a.type === 'pickup') { tp = PICK; rate = 16; }
       tgt.set(tp);
-      if (a.type === 'eat' || a.type === 'use') { tgt[HU] += Math.sin(c.animT * 9) * 0.03; }
+      if (a.type === 'eat' || a.type === 'use') {
+        // food bobs at the mouth; a bandage goes round and round the arm
+        const E = wrap ? WRAP : EAT, w = wrap ? 0.025 : 0, bx = w * Math.cos(c.animT * 9), bf = w * Math.sin(c.animT * 9), bu = wrap ? 0 : Math.sin(c.animT * 9) * 0.03;
+        // a weapon in the right hand stays down at the side, and the left hand does it instead
+        if (eh > 0) { tgt[LG] = 0; tgt[LR] = -E[HR] - bx; tgt[LU] = E[HU] + bu; tgt[LF] = E[HF] + bf; tgt[LN] = E[LN]; tgt[TW] = -E[TW]; }
+        else { tgt[HR] += bx; tgt[HU] += bu; tgt[HF] += bf; }
+      }
       if (cls === 'bow' && c.bowK > 0.001) {     // an archer stands side-on, left foot to the target
         const k = c.bowK;
         tgt[TW] += -0.95 * k; tgt[HY] += (-0.6 - tgt[HY]) * k; tgt[FL] += (0.2 - tgt[FL]) * k; tgt[FR] += (-0.16 - tgt[FR]) * k; tgt[SW] += (0.04 - tgt[SW]) * k; tgt[HD] += (0.03 - tgt[HD]) * k;
@@ -587,6 +612,9 @@
       c.grip[0] = 0; c.grip[1] = c.bowK;
     } else {
       pole.copy(crP).multiplyScalar(0.3).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
+      // bringing something up to the mouth, or reaching across to wind a bandage round the other arm: the elbow comes
+      // down and round in front, not back into the chest
+      if (c.upRK > 0.001) pole.lerp(upPole(crP, cu, cf, 1, c.wrapK), c.upRK);
       const limp = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
       if (limp > 0) { t2.copy(shP).addScaledVector(crP, ar).addScaledVector(cu, au).addScaledVector(cf, af); hand.lerp(t2, limp); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2); hand.copy(shP).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, 0.12 + 0.1 * Math.cos(c.animT * 4.2)).addScaledVector(cf, 0.12); }
@@ -617,7 +645,7 @@
       const prone = c.lieK > 0.3 || c.swimK > 0.3 || c.climbK > 0.3;
       let lg = prone || !c.item ? 0 : clamp(up[LG], 0, 1);
       const lu2 = up[LU] * cp + up[LF] * sp, lf2 = up[LF] * cp - up[LU] * sp;
-      t3.copy(J.chest).addScaledVector(crP, up[LR]).addScaledVector(cu, lu2).addScaledVector(cf, lf2 + armSw);
+      t3.copy(J.chest).addScaledVector(crP, up[LR]).addScaledVector(cu, lu2).addScaledVector(cf, lf2 + armSw * (1 - c.eatLK));
       if (lg > 0.001) {
         // on the weapon, as near the place the pose asks for as this arm can reach
         let gs = up[GS];
@@ -644,6 +672,7 @@
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2 + Math.PI); t3.copy(shS).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, -0.12 - 0.1 * Math.cos(c.animT * 4.2 + Math.PI)).addScaledVector(cf, 0.12); }
       if (c.climbK > 0.3) t3.copy(J.chest).addScaledVector(cu, 0.36 - 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14);
       pole.copy(crP).multiplyScalar(-0.3).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
+      if (c.eatLK > 0.001) pole.lerp(upPole(crP, cu, cf, -1, c.wrapK), c.eatLK);
       ik(shS, t3, D.UA, D.FA, pole, elS, haS);
     }
     fr.R.copy(R); fr.Ub.copy(Ub); fr.Fb.copy(Fb); fr.cr.copy(cr); fr.cu.copy(cu); fr.cf.copy(cf);
@@ -754,7 +783,8 @@
       const R2 = wp.pos.distanceToSquared(J.haR) < 1e-6, L2 = !R2 && wp.pos.distanceToSquared(J.haL) < 1e-6;
       if (R2 || L2) HK.Body.handAt(b, R2 ? -1 : 1, HK.Body.SEAT, S, _c2); else _c2.set(0, 0, 0);
       _c0.copy(wp.pos).add(_c2).add(_off);
-      _mm.compose(_c0, wp.quat, _x.set(1, 1, 1));
+      const k = c.act.what === c.item ? bitten(c.act) : 1;
+      _mm.compose(_c0, wp.quat, _x.set(k, k, k));
       I.drawAt(c.item, _mm);
       if (c.item === 'bow') {
         // the string, from the bow's tips to its middle, or once drawn to the fingers hooked on it (body.js's HOOKAT)
@@ -770,8 +800,22 @@
         }
       }
     }
+    // ---- something eaten or used that isn't what they hold (Rig.eatHand): on the palm of the hand that brings it up
+    const eh = Rig.eatHand(c);
+    if (eh && c.lieK < 0.9) {
+      const a = c.act, S = c.look ? c.look.hand : 1, e = HK.Body.handBone(b, eh).elements, k = bitten(a);
+      _x.set(e[0], e[1], e[2]).multiplyScalar(eh).normalize();      // along the hand, to the fingers
+      _y.set(-e[4], -e[5], -e[6]).normalize();                       // out of the palm
+      _z.crossVectors(_x, _y);
+      HK.Body.handAt(b, eh, HK.Body.HOLDAT, S, _c2);
+      _c0.copy(eh < 0 ? c.J.haR : c.J.haL).add(_c2).add(_off);
+      _mm.makeBasis(_x, _y, _z).scale(_c1.set(k, k, k)).setPosition(_c0);
+      HK.Items.drawAt(a.what, _mm);
+    }
     _flash = 0;
   }
+  // how much of the food is left as it is eaten (anything else stays whole)
+  const bitten = a => a.type === 'eat' && a.dur ? 1 - 0.55 * smooth(0.25, 1, a.t / a.dur) : 1;
   // chars: every character; animals: every animal; cam: camera position (for dropping detail far away);
   // alpha: how far between the last two simulation steps this frame is (bodies are drawn in between, so motion is smooth
   // on screens faster than 60 Hz)
