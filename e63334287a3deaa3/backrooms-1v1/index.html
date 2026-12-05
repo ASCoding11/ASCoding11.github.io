@@ -81,8 +81,8 @@ button:disabled{opacity:.5;cursor:default}
 #slots{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px - min(260px,44vw) - 16px)}
 .slot{width:62px;height:58px;background:var(--panel);border:1px solid var(--line);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:4px 6px}
 .slot .k{position:absolute;top:3px;left:6px;font-family:var(--f-osd);font-size:17px;color:var(--ink-dim)}
-.slot .nm{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.05}
-.slot .am{font-size:12px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+.slot .nm{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.slot .am{font-size:12px;color:var(--ink-dim);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
 .slot.on{border-color:var(--mustard);box-shadow:inset 0 0 0 1px var(--mustard);background:rgba(60,48,14,.82)}
 .slot.build .nm{color:#bff3ff}
 .slot.gap{margin-left:10px}
@@ -158,6 +158,7 @@ button:disabled{opacity:.5;cursor:default}
 .cta:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--mustard-deep)}
 .ghost-btn{background:transparent;border:1px solid var(--line);padding:10px 18px;font-size:17px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--ink);white-space:nowrap}
 .ghost-btn:hover:not(:disabled){border-color:var(--mustard)}
+.ghost-btn:active:not(:disabled),.seg button:active:not([aria-checked="true"]){background:rgba(226,195,90,.16);color:var(--ink)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .msg{margin:0;min-height:1.3em;font-size:15px;font-weight:600;color:var(--ink-dim)}
 .msg.err{color:#ff8a7a}
@@ -248,9 +249,9 @@ body.touch #vitals{left:calc(60px + env(safe-area-inset-left,0px));bottom:auto;t
 body.touch .bar .num{font-size:15px;width:30px}
 body.touch .bar .track{height:9px}
 body.touch #slots{pointer-events:auto;z-index:1;right:calc(10px + env(safe-area-inset-right,0px));bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));max-width:none;flex-wrap:nowrap;gap:4px}
-body.touch .slot{width:44px;height:42px;padding:3px 4px}
+body.touch .slot{width:44px;height:42px;padding:3px}
 body.touch .slot .k{display:none}
-body.touch .slot .nm{font-size:10px}
+body.touch .slot .nm{font-size:10px;letter-spacing:0}
 body.touch .slot .am{font-size:10px}
 body.touch .slot.gap{margin-left:6px}
 body.touch .osd{display:none}
@@ -1627,6 +1628,9 @@ function sfxHurt(){tone('sine',90,40,.5,.25);burst('lowpass',500,.25,.15)}
 function sfxCrackle(v){burst('highpass',2500,.08*v,.14)}
 function sfxJoin(){tone('triangle',440,660,.12,.18)}
 function sfxFind(){tone('sine',880,1320,.05,.16)}
+// you knocked someone out: a short rising two-note chime; the round's fight begins: one soft note
+function sfxKill(){tone('triangle',660,990,.12,.12);setTimeout(()=>tone('triangle',990,1480,.1,.18),90)}
+function sfxGo(){tone('triangle',520,780,.09,.2)}
 
 /* ---------- HUD ---------- */
 const hud={root:$('hud'),sYou:$('sYou'),sBot:$('sBot'),sYouLbl:$('sYouLbl'),sBotLbl:$('sBotLbl'),round:$('roundLbl'),goal:$('goalLbl'),pips:$('pips'),pipR:$('pipR'),pipB:$('pipB'),hpN:$('hpNum'),hpF:$('hpFill'),shN:$('shNum'),shF:$('shFill'),hint:$('hint'),reload:$('reload'),reloadF:$('reloadFill'),scope:$('scope'),hurt:$('hurt'),hitm:$('hitm'),clock:$('clock'),feed:$('feed'),banner:$('banner'),cl:$('cl'),cr:$('cr'),ct:$('ct'),cb:$('cb'),cross:$('cross'),tags:$('tags'),net:$('net'),find:$('find'),findTxt:$('findTxt'),findBar:$('findBar')};
@@ -1790,7 +1794,7 @@ function onKill(victim,killer,wi,head){
   const w=WEAPONS[wi]||WEAPONS[0],tail=' · '+TX(w.name)+(head?' · '+TX('head'):'');
   if(victim===opp&&window.BackRoomStats){BackRoomStats.add('kills',1);BackRoomStats.add('kdkills',1);BackRoomStats.max('mkills',score.you+1)}
   if(victim===player&&window.BackRoomStats)BackRoomStats.add('deaths',1);
-  if(victim===opp){score.you++;feed(`${esc(TX('You'))} <b>⟶</b> ${esc(TX(oppName))}${tail}`,'you');banner('ENTITY DOWN',head?'Headshot':'Eliminated',2.2)}
+  if(victim===opp){score.you++;sfxKill();feed(`${esc(TX('You'))} <b>⟶</b> ${esc(TX(oppName))}${tail}`,'you');banner('ENTITY DOWN',head?'Headshot':'Eliminated',2.2)}
   else{score.opp++;feed(`${esc(TX(oppName))} <b>⟶</b> ${esc(TX('You'))}${tail}`,'them');banner('ELIMINATED','The entity got you',2.2)}
   hud.sYou.textContent=score.you;hud.sBot.textContent=score.opp;
   if(phase!=='over'){phase='over';phaseT=2.6}
@@ -2306,7 +2310,9 @@ function onRound(r){
     curMatch=null;curRound=0;roster=new Map();watchMode=false;mapKey='';clearPieces();syncRoster();
     player.alive=false;player.present=false;player.model.visible=false;
   }
+  const wasPh=phase;
   phase=r.ph==='cd'?'countdown':r.ph==='fight'?'fight':r.ph==='over'?'over':'waiting';
+  if(wasPh==='countdown'&&phase==='fight'&&activeOnline()&&player.alive)sfxGo();
   if(r.ph==='over'&&(!prev||prev.ph!=='over'||prev.rn!==r.rn)){
     const w=r.rw,my=myTeam();
     banner(!w?'DRAW':my?(w===my?'ROUND WON':'ROUND LOST'):TEAM_NAME[w].toUpperCase()+' TAKES IT',TX('Red {a} – {b} Blue',{a:r.sr|0,b:r.sb|0}),2.6);
@@ -2410,7 +2416,7 @@ function handleEvent(e){
     if(LK&&ent)LK.elim(ent,k===Net.uid?player:remotes.get(k));
     killFeed(k,v,e.w|0,!!e.hd);
     if(k===Net.uid&&window.BackRoomStats){BackRoomStats.add('kills',1);BackRoomStats.add('kdkills',1);BackRoomStats.max('mkills',myKills+1)}
-    if(k===Net.uid){myKills++;kills.set(Net.uid,myKills);banner(TX('{n} DOWN',{n:nameOf(v).toUpperCase()}),e.hd?'Headshot':'Eliminated',1.8);Net.publishSoon()}
+    if(k===Net.uid){myKills++;kills.set(Net.uid,myKills);sfxKill();banner(TX('{n} DOWN',{n:nameOf(v).toUpperCase()}),e.hd?'Headshot':'Eliminated',1.8);Net.publishSoon()}
     if(Net.amHost)hostDead.add(curMatch+':'+curRound+':'+v);
   }
 }
@@ -3007,7 +3013,7 @@ function frame(now){
   if(running&&!online){
     matchTime+=raw;
     // practice round timers run on the wall clock
-    if(phase==='countdown'){phaseT-=raw;if(phaseT<=0)phase='fight'}
+    if(phase==='countdown'){phaseT-=raw;if(phaseT<=0){phase='fight';sfxGo()}}
     else if(phase==='fight')roundT+=raw;
     if(phase==='over'){phaseT-=raw;if(phaseT<=0){if(score.you>=FIRST_TO||score.opp>=FIRST_TO)endMatch();else newRound()}}
     if(state==='playing'){updatePlayer(dt);updateBot(dt)}
@@ -3098,6 +3104,16 @@ addEventListener('blur',clearInput);
 // (including while holding Fire), the slots along the top switch weapons or build pieces, and each button does what its key does.
 let touchUI=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
 const tMove={on:false,x:0,y:0};
+// Switching to another tab or app: let go of everything held (the stick too), pause practice so the Entity doesn't
+// get a free shot on your return, and quiet the room hum until you come back.
+let acHidden=false;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    clearInput();tMove.on=false;tMove.x=tMove.y=0;const kn=document.querySelector('#tStick i');if(kn)kn.style.transform='';
+    if(!online&&state==='playing')pauseGame();
+    if(AC&&AC.state==='running'){acHidden=true;AC.suspend().catch(()=>{})}
+  }else if(acHidden){acHidden=false;if(AC)AC.resume().catch(()=>{})}
+});
 function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on}
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchUI)setTouchUI(true)},true);
 // online, only while you're in the current match (not in the lobby panel, watching, or out of the round)
