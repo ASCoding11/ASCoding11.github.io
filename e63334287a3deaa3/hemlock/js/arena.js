@@ -55,7 +55,7 @@
       if (e.col) { W.dropProp(e.col); e.col = null; }
       dropUnmesh(e);
     }
-    events.length = 0; A.dark = 0; A.flash = 0; bolts.length = 0; scorch.length = 0; scorchI = 0; burnSlot = 0;
+    events.length = 0; A.dark = 0; A.rainFar = 0; A.flash = 0; bolts.length = 0; scorch.length = 0; scorchI = 0; burnSlot = 0;
     W.clearBurn(); W.standTrees(); W.galeU.uGale.value.w = 0; A.gale = 0; A.herd = 0; if (A.herdDraw) A.herdDraw.n = 0;
     for (const m of [puffMesh, decMesh, birdIM, rain, curtain, lid, boltMesh]) if (m) m.visible = false;
   };
@@ -467,6 +467,9 @@
       for (const u of [curtain.material.uniforms, lid.material.uniforms]) { u.k.value = k; u.t.value = t; u.fl.value = fl; u.L.value = L; }
       const dc = Math.hypot(cam.x - e.x, cam.z - e.z), inside = smooth(e.r + 16, e.r - 12, dc) * k;
       if (inside > A.dark) A.dark = inside;
+      // how near the rain is, for the sound of it (sfx.js): heard, muffled, from a good way outside the curtain
+      const near = smooth(e.r + 70, e.r - 4, dc) * k;
+      if (near > A.rainFar) A.rainFar = near;
       // seen from outside, the cloud is a heap of dark billows over the rain (from underneath it is just a dark sky)
       const outK = smooth(e.r - 12, e.r + 26, dc) * k;
       if (outK > 0.02) {
@@ -1836,7 +1839,7 @@
   A.draw = function (cam, dt) {
     if (!puffMesh) return;
     const M = HK.Match, live = M.phase !== 'menu' && events.length > 0, t = M.time();
-    nP = 0; nD = 0; nB = 0; A.dark = 0; A.gale = 0; A.herd = 0; herdDraw.n = 0; W.galeU.uGale.value.w = 0; drawDt = dt > 0 ? dt : 0.016;
+    nP = 0; nD = 0; nB = 0; A.dark = 0; A.rainFar = 0; A.gale = 0; A.herd = 0; herdDraw.n = 0; W.galeU.uGale.value.w = 0; drawDt = dt > 0 ? dt : 0.016;
     puffMesh.material.uniforms.time.value = decMesh.material.uniforms.time.value = t; W.burnU.uBurnT.value = t;
     curtain.visible = lid.visible = false;
     if (!live) for (const e of events) if (e.m) for (const k in e.m) e.m[k].visible = false;

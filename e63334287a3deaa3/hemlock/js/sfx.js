@@ -1,7 +1,7 @@
 /*
  * Hemlock: sound. Everything is synthesised with Web Audio (no sound files): blade whooshes, the clang of a block,
  * the ring of a parry, a thud for a hit, the bell that tolls when a contender falls, wolves, and a quiet bed of wind,
- * birds by day and crickets at night. Sounds with a position get quieter with distance and pan left or right.
+ * birds by day, crickets at night, and rain under a stormfront. Sounds with a position get quieter with distance and pan left or right.
  * Nothing plays until the player clicks or taps (browsers require that); Sfx.unlock() is called from the menu.
  */
 (function () {
@@ -167,7 +167,11 @@
     const rs = ctx.createBufferSource(), rf = ctx.createBiquadFilter(), rg = ctx.createGain();
     rs.buffer = noiseBuf; rs.loop = true; rf.type = 'lowpass'; rf.frequency.value = 110; rf.Q.value = 0.9; rg.gain.value = 0;
     rs.connect(rf); rf.connect(rg); rg.connect(master); rs.start();
-    amb = { wind: g, f, t: 0, next: 2, rumble: rg, hoof: 0 };
+    // rain under a stormfront (arena.js): a muffled hiss as it comes near, that opens out and fills in once it is overhead
+    const ws = ctx.createBufferSource(), wh = ctx.createBiquadFilter(), wl = ctx.createBiquadFilter(), wg = ctx.createGain();
+    ws.buffer = noiseBuf; ws.loop = true; wh.type = 'highpass'; wh.frequency.value = 380; wl.type = 'lowpass'; wl.frequency.value = 1600; wg.gain.value = 0;
+    ws.connect(wh); wh.connect(wl); wl.connect(wg); wg.connect(master); ws.start(0, Math.random());
+    amb = { wind: g, f, t: 0, next: 2, rumble: rg, hoof: 0, rain: wg, rainF: wl, patter: 0 };
   }
   S.tick = function (dt, night, active) {
     if (!ctx || !amb || ctx.state !== 'running') return;
@@ -183,6 +187,15 @@
       amb.hoof = R(0.035, 0.09) / hk;
       const d = out(null, 0, 0, 0.32 * hk * hk);
       tone(d, 'sine', R(55, 85), 34, R(0.08, 0.14), 1);
+    }
+    // rain: far off, a low hiss; overhead, bright and loud, with drops pattering on the leaves close by
+    const rk = active ? (HK.Arena.dark || 0) : 0, rn = active ? (HK.Arena.rainFar || 0) : 0;
+    amb.rain.gain.value = 0.18 * Math.max(rk, 0.4 * rn * rn);
+    amb.rainF.frequency.value = 1300 + 5200 * rk;
+    if (rk > 0.25 && (amb.patter -= dt) <= 0) {
+      amb.patter = R(0.025, 0.1) / rk;
+      const d = out(null, 0, 0, 0.07 * rk), f = R(1300, 5200);
+      noise(d, 'bandpass', f, f * 0.75, 3.5, R(0.015, 0.045), 1);
     }
     amb.next -= dt;
     if (amb.next <= 0 && active) {
