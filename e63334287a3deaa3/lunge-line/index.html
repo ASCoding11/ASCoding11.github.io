@@ -76,6 +76,7 @@ input,select{user-select:text;-webkit-user-select:text}
 .seg{display:inline-flex;flex-wrap:wrap;background:var(--night);border:2px solid var(--edge);box-shadow:inset 0 0 0 2px var(--line);padding:4px;gap:3px}
 .seg button{border:0;background:none;padding:5px 9px;font:400 15px var(--f-u);color:var(--ink-2);cursor:pointer;border-radius:0}
 .seg button[aria-pressed="true"]{background:var(--tide);color:#05211d;box-shadow:inset -2px -2px 0 var(--tide-d)}
+@media (hover:hover){ .seg button:not([aria-pressed="true"]):hover{color:var(--ink);background:rgba(255,255,255,.07)} .cta:hover{filter:brightness(1.1)} }
 .chk{display:inline-flex;align-items:center;gap:6px;font:400 15px var(--f-u);color:var(--ink-2);cursor:pointer;padding:3px 0}
 .chk input{width:17px;height:17px;accent-color:var(--tide)}
 .opts{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}
@@ -117,6 +118,7 @@ details.how[open] summary::before{content:'- '}
 .entry .text{flex:1;min-width:0;padding:6px 9px;font-size:16px}
 .entry select{background:var(--night);border:2px solid var(--edge);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);font:400 15px var(--f-u);padding:6px 7px;border-radius:0}
 .entry .x{background:none;border:0;color:var(--ink-3);font:400 18px var(--f-d);cursor:pointer;padding:4px 8px}
+.entry .x:hover{color:var(--warn)}
 #bracket{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 10px;margin:8px 0}
 .rnd{display:flex;flex-direction:column;justify-content:space-around;gap:10px;min-width:150px}
 .rnd h4{margin:0;font:400 10px var(--f-d);text-transform:uppercase;color:var(--ink-3)}
@@ -2592,7 +2594,9 @@ function fallScene(G, now, dt) {
     rect(x, team.c, 0, yb - 7, iw, 1); rect(x, team.c, 0, yb + 7 * s1 + 7 * 3 + 14, iw, 1);
     text(x, name, iw / 2, yb, team.c, s1, 1, INK);
     text(x, F.name === 'You' ? 'WIN' : 'WINS', iw / 2, yb + 7 * s1 + 6, '#ffffff', 3, 1, team.m);
-    if (Math.floor((now - F.bannerAt) / 450) % 2 === 0) text(x, R.fall.prompt || 'NEXT GAME', iw / 2, yb + 7 * s1 + 7 * 3 + 20, '#ffffff', 1, 1, INK);
+    const pr = R.fall.prompt || 'NEXT GAME', pw = pr.length * 6 + 7, py = yb + 7 * s1 + 7 * 3 + 20;
+    x.globalAlpha = a; rect(x, INK, Math.round(iw / 2 - pw / 2), py - 3, pw, 13); x.globalAlpha = 1;   // a dark plate, so the prompt reads over the tumbling fencer
+    if (Math.floor((now - F.bannerAt) / 450) % 2 === 0) text(x, pr, iw / 2, py, '#ffffff', 1, 1, INK);
   }
   if (R.flash > 0) { x.globalAlpha = Math.min(0.6, R.flash); x.fillStyle = R.flashC; x.fillRect(0, 0, iw, PH); x.globalAlpha = 1; R.flash = Math.max(0, R.flash - dt * 4); }
 }
@@ -3518,7 +3522,7 @@ function show(name) {
   const inGame = name === 'game' || name === 'pause' || (name === 'over' && G.running);
   $('back').hidden = name !== 'menu';
   $('leave').hidden = name === 'menu';
-  $('pauseBtn').hidden = !inGame;
+  $('pauseBtn').hidden = !inGame || !!G.ended;   // nothing to pause once the match is decided
   $('roomPill').hidden = !(Net.room && (name === 'lobby' || inGame));
   if (Net.room) $('roomPill').textContent = Net.isPublic ? 'Public room' : 'Room ' + Net.room.replace(/^gd-/, '');
   if (name === 'game') requestAnimationFrame(layout);
@@ -3612,6 +3616,7 @@ function pauseGame() {
   $('pauseMsg').textContent = G.mode === 'online' ? 'The duel carries on while this is open.' : '';
   $('pauseKeys').innerHTML = keysTable();
   show('pause');
+  $('resume').focus({preventScroll: true});
 }
 function resume() { G.paused = false; G.last = performance.now(); keysDown.clear(); show('game'); }
 function quitMatch() {
@@ -3697,7 +3702,12 @@ function howHTML() {
     (document.body.classList.contains('touch') ? '<li><b>On a touch screen:</b> the arrows on the left move. On the right: ▲ and ▼ move your sword up and down (hold ▼ to crouch; it also rolls while running and picks up swords), the arrow jumps, and the blade attacks.</li>' : '') +
     '</ul>' + keysTable();
 }
-function closeHelp() { $('help').hidden = true; if (G.running && G.scene === 'game') { show('game'); } else show(G.scene || 'menu'); }
+function closeHelp() {
+  // same as Got it: back to whatever was underneath, and if that's the duel itself (not the pause screen), carry on
+  $('help').hidden = true;
+  if (!$('pause').hidden) $('resume').focus({preventScroll: true});
+  else if (G.running) { G.paused = false; G.last = performance.now(); keysDown.clear(); }
+}
 
 // ---------------------------------------------------------------------
 // Menu wiring
@@ -3743,12 +3753,12 @@ function initMenu() {
   $('copyInv').onclick = () => { const url = location.origin + '/#' + Net.room; const done = ok => { $('lbMsg').textContent = ok ? 'Invite link copied.' : 'Invite link: ' + url; }; try { navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); } catch (e) { done(false); } };
   $('lbLeave').onclick = toMenu;
   $('leave').onclick = () => { if (G.mode === 'practice') { toMenu(); return; } if (G.running && !G.ended && G.scene === 'game') { if (G.mode === 'online' || G.mode === 'spec') quitMatch(); else pauseGame(); } else if (G.scene === 'brk' || G.scene === 'tour') { G.tour = null; toMenu(); } else if (G.running) quitMatch(); else toMenu(); };
-  $('pauseBtn').onclick = () => { if ($('pause').hidden) pauseGame(); else resume(); };
+  $('pauseBtn').onclick = () => { if ($('pause').hidden) { if (!G.ended) pauseGame(); } else resume(); };
   $('resume').onclick = resume; $('pQuit').onclick = quitMatch; $('pKeys').onclick = () => KB.open(); $('keysBtn').onclick = () => KB.open();
   $('again').onclick = again; $('oMenu').onclick = () => { if (G.mode === 'tour') { G.tour = null; } toMenu(); };
   $('mute').onclick = toggleMute; $('mute').classList.toggle('off', !Snd.on);
-  $('helpBtn').onclick = () => { if (G.running && G.mode !== 'online' && G.mode !== 'spec') G.paused = true; $('help').hidden = false; };
-  $('helpClose').onclick = () => { $('help').hidden = true; if (G.running && $('pause').hidden) { G.paused = false; G.last = performance.now(); } };
+  $('helpBtn').onclick = () => { if (G.running && G.mode !== 'online' && G.mode !== 'spec') G.paused = true; $('help').hidden = false; $('helpClose').focus({preventScroll: true}); };
+  $('helpClose').onclick = closeHelp;
   const inv = /^#gd-([a-z0-9-]{1,17})$/.exec(location.hash);
   if (inv) { $('room').value = inv[1]; setMsg('You were invited to room gd-' + inv[1] + '. Press Play in room to join.'); $('joinRoom').classList.replace('ghost', 'cta'); }
   else $('room').value = store.get('room', '') || '';
