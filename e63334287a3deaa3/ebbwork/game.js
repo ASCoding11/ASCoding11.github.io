@@ -420,7 +420,7 @@ var TOOLS={
   generator:{alt:1,tip:'Click: put it down somewhere dry · Right click: pick up',ttip:'Use: put down · Alt: pick up',icon:'<path d="M4 9h16v10H4zM7 9V6h10v3M13 11l-3 4h4l-3 4"/>'}
 };
 for(var sti2 in STOOLS)if(!TOOLS[sti2])TOOLS[sti2]=STOOLS[sti2];   // a lent tool: {icon, tip, ttip, alt, use(api, alt), auto, reach, ghost(api), anim(model, s, api)}
-var bar=[],cur=0,bucketVol=0,BUCKET=0.03,swing=0,swingKind=0,useHeld=false,altHeld=false,cool=0,rot=0,inv={},hosePump=null;
+var bar=[],cur=0,bucketVol=0,BUCKET=0.03,swing=0,swingKind=0,useHeld=false,altHeld=false,fxLatch=false,cool=0,rot=0,inv={},hosePump=null;
 function tool(){return bar[cur]}
 function buildBar(){var h=$('hot');h.innerHTML='';h.classList.toggle('one',bar.length<2);bar.forEach(function(id,k){var t=TOOLS[id],b=document.createElement('button');b.setAttribute('data-no-ad-refresh','');b.setAttribute('aria-label',T(GEARBY[id].name));
     b.innerHTML='<em>'+(k+1)+'</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+t.icon+'</svg><span>'+T(GEARBY[id].name)+'</span><u></u>';
@@ -631,8 +631,10 @@ function updateHud(dt){
   $('cross').classList.toggle('act',!!focus);$('tAct').hidden=!(focus&&focus.kind!=='leak'&&!(focus.kind==='fix'&&focus.o.tool));
   if(focus&&focus.kind==='fix'&&!focus.o.tool&&!(focus.o.hold>0)&&inp.tap){inp.act=false;inp.tap=false;var fo=focus.o;if(fo.act)fo.act(world,fo,API);sfx(fo.sfxDone,0.8)}
   if(focus&&(inp.act||inp.tap)&&(focus.kind==='pump'||focus.kind==='station')){inp.act=false;if(focus.kind==='pump'){focus.o.on=!focus.o.on;sfx('tick',1)}else openStation(focus.o.kind)}
-  var fx_=focus&&focus.kind==='fix'?focus.o:null,working=focus&&((focus.kind==='valve'&&inp.act)||(focus.kind==='leak'&&tool()==='wrench'&&useHeld)||(fx_&&fx_.hold>0&&(fx_.tool?tool()===fx_.tool&&useHeld:inp.act)));
-  if(working){hold+=dt/(fx_?fx_.hold:focus.kind==='valve'?0.9:1.6);if(Math.random()<dt*9)sfx(fx_?fx_.sfxHold:'valve',0.35);if(hold>=1){hold=0;inp.act=false;if(fx_){if(fx_.act)fx_.act(world,fx_,API);sfx(fx_.sfxDone,1)}else if(focus.kind==='valve'){world.setValve(focus.o,!focus.o.closed);sfx('shut',1);if(tutK<0)toast(focus.o.closed?T('Tap shut.'):T('Tap open.'),2)}else{world.fixLeak(focus.o);sfx('shut',0.8);toast(T('Joint tightened.'),2)}}}
+  // a fixture worked with a tool goes once per press: after it finishes, Use has to be let go before it starts again
+  if(!useHeld)fxLatch=false;
+  var fx_=focus&&focus.kind==='fix'?focus.o:null,working=focus&&((focus.kind==='valve'&&inp.act)||(focus.kind==='leak'&&tool()==='wrench'&&useHeld)||(fx_&&fx_.hold>0&&(fx_.tool?tool()===fx_.tool&&useHeld&&!fxLatch:inp.act)));
+  if(working){hold+=dt/(fx_?fx_.hold:focus.kind==='valve'?0.9:1.6);if(Math.random()<dt*9)sfx(fx_?fx_.sfxHold:'valve',0.35);if(hold>=1){hold=0;inp.act=false;if(fx_){if(fx_.tool)fxLatch=true;if(fx_.act)fx_.act(world,fx_,API);sfx(fx_.sfxDone,1)}else if(focus.kind==='valve'){world.setValve(focus.o,!focus.o.closed);sfx('shut',1);if(tutK<0)toast(focus.o.closed?T('Tap shut.'):T('Tap open.'),2)}else{world.fixLeak(focus.o);sfx('shut',0.8);toast(T('Joint tightened.'),2)}}}
   else if(hold>0)hold=Math.max(0,hold-dt*2);
   inp.tap=false;
 }

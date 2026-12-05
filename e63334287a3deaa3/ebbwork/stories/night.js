@@ -66,8 +66,7 @@ function gully(b,x,z,o){var d={x:x,z:z,i:b.cell(x,z),rate:o.rate||0.12,cap:o.cap
 function gOf(w,id){var G=w.nt?w.nt.gul:w._ntG||[];for(var k=0;k<G.length;k++)if(G[k].id===id)return G[k];return null}
 // a manhole: a cover the lifter takes off (or puts back). Open, it is a big drain, or a big fountain if the sewer is full.
 function manhole(b,x,z,id,o){o=o||{};gully(b,x,z,{id:id,man:true,rate:o.rate||0.45,cap:40,F:o.F||0.14,inside:o.inside});
-  // (just after it moves, the cover is out of reach for a moment, so a player who keeps holding does not drop it straight back)
-  b.fixture(x,z,{id:id,kind:'manhole',y:0.06,reach:2.7,hold:1.3,tool:'night_lifter',need:'A heavy iron cover. It needs the manhole lifter.',can:function(w){var g=gOf(w,id);return !g||w.t-g.t>2.2},
+  b.fixture(x,z,{id:id,kind:'manhole',y:0.06,reach:2.7,hold:1.3,tool:'night_lifter',need:'A heavy iron cover. It needs the manhole lifter.',
     label:function(w){return gOf(w,id).open?'drop the cover back on':'lift the manhole cover'},act:function(w,f,api){mhToggle(w,id,api)},sfxHold:'night_lever',sfxDone:'night_clank'})}
 function mhToggle(w,id,api){var g=gOf(w,id);g.open=!g.open;g.t=w.t;
   if(g.open){if(w.nt.sew>1){api.sfx('night_burst',1);api.toast(api.T('It bursts up out of the shaft! The sewer is full to the brim. Put the cover back on.'),5)}else api.sfx('night_roar',1)}
@@ -618,7 +617,25 @@ function paintSign(K,tex,x,y,z,w,h,ry){var T3=root.THREE,m=new T3.Mesh(new T3.Pl
 // a roller shutter: ribs on a grey sheet, the face at z (facing +z if s=1, -z if s=-1)
 function shutter(K,x0,x1,y0,y1,z,s,col){var B=K.B;B.plain.box(x0,y0,Math.min(z,z+s*0.04),x1,y1,Math.max(z,z+s*0.04),col||0x4a4e52);for(var y=y0+0.1;y<y1-0.05;y+=0.13)B.plain.box(x0,y,Math.min(z+s*0.04,z+s*0.06),x1,y+0.035,Math.max(z+s*0.04,z+s*0.06),0x5e6266)}
 // a row of town houses with shops underneath, fronts on the line z=zf, facing -z (s=-1) or +z (s=1); gy(x) the pavement
-function terrace(K,xa,xb,zf,s,gy,seed,shops){var B=K.B,H=K.H,G=K.glow,sh=H.shade,r=H.rnd(seed),cols=[0x3e3630,0x4c3a2e,0x3a3a3e,0x52402f,0x403630,0x4a3c36],k=0;
+// what is behind a lit window, in the merged batches just in front of its glow (z is the glow's front, on a wall that looks
+// toward +z when s is 1, -z when s is -1): a flat has a curtain drawn to one side and the frame's bars; a shop has shelves
+// of goods (a launderette, its washing machines); an office, desks and screens
+function zz(z,s,a,b){return[Math.min(z+s*a,z+s*b),Math.max(z+s*a,z+s*b)]}
+function dressFlat(K,x0,y0,x1,y1,z,s,col,r){var G=K.glow,B=K.B,sh=K.H.shade,c=zz(z,s,0.004,0.012),f=zz(z,s,0.012,0.04),cw=(x1-x0)*(0.22+r()*0.28),left=r()<0.5,mid=(x0+x1)/2,ty=y0+(y1-y0)*0.68;
+  if(r()<0.8)G.box(left?x0:x1-cw,y0,c[0],left?x0+cw:x1,y1,c[1],sh(col,0.45+r()*0.15));
+  B.plain.box(mid-0.035,y0,f[0],mid+0.035,y1,f[1],0x3c3a36);B.plain.box(x0,ty-0.035,f[0],x1,ty+0.035,f[1],0x3c3a36)}
+function dressShop(K,x0,y0,x1,y1,z,s,col,r,wash){var G=K.glow,sh=K.H.shade,c=zz(z,s,0.004,0.014),d=zz(z,s,0.014,0.022),x;
+  if(wash){var mw=0.62,n=Math.max(1,Math.floor((x1-x0-0.1)/(mw+0.08))),o=(x1-x0-n*(mw+0.08))/2;
+    for(var k=0;k<n;k++){x=x0+o+k*(mw+0.08);G.box(x,y0,c[0],x+mw,y0+0.85,c[1],sh(col,0.82));G.box(x+0.13,y0+0.14,d[0],x+mw-0.13,y0+0.5,d[1],sh(col,0.28));G.box(x+0.05,y0+0.66,d[0],x+mw-0.05,y0+0.76,d[1],sh(col,0.45))}
+    G.box(x0,y0+1.75,c[0],x1,y0+1.8,c[1],sh(col,0.35));return}
+  G.box(x0,y0,c[0],x1,y0+0.3,c[1],sh(col,0.38));
+  for(var j=0;j<2;j++){var sy=y0+(y1-y0)*(0.34+j*0.3);G.box(x0,sy-0.035,c[0],x1,sy,c[1],sh(col,0.3));
+    for(x=x0+0.06;x<x1-0.2;){var bw=0.08+r()*0.2,bh=0.1+r()*0.28;if(r()<0.85)G.box(x,sy,c[0],Math.min(x1,x+bw),sy+bh,c[1],sh(col,0.3+r()*0.32));x+=bw+0.02+r()*0.07}}}
+function dressOffice(K,x0,y0,x1,y1,z,s,col,r){var G=K.glow,B=K.B,sh=K.H.shade,c=zz(z,s,0.004,0.012),f=zz(z,s,0.012,0.04),ph=y0+(y1-y0)*0.26;
+  G.box(x0,y0,c[0],x1,ph,c[1],sh(col,0.36));
+  for(var x=x0+0.2;x<x1-0.3;x+=0.45+r()*0.4)if(r()<0.65)G.box(x,ph,c[0],x+0.24,ph+0.17,c[1],sh(col,0.22));
+  for(var m=1;m<3;m++){var mx=x0+(x1-x0)*m/3;B.plain.box(mx-0.03,y0,f[0],mx+0.03,y1,f[1],0x22262c)}}
+function terrace(K,xa,xb,zf,s,gy,seed,shops){var B=K.B,H=K.H,G=K.glow,sh=H.shade,r=H.rnd(seed),r2=H.rnd(seed+101),cols=[0x3e3630,0x4c3a2e,0x3a3a3e,0x52402f,0x403630,0x4a3c36],k=0;
   for(var x0=xa;x0<xb-0.1;x0+=6,k++){var x1=x0+6,xc=x0+3,g=gy(xc),top=g+8.3+(k%3)*0.5,col=cols[k%cols.length],zb=zf-s*10,zz0=Math.min(zf,zb),zz1=Math.max(zf,zb),fz=zf+s*0.02;
     B.brick.box(x0,g-0.6,zz0,x1,top,zz1,col);B.plain.box(x0-0.02,top-0.4,Math.min(zf,zf+s*0.14),x1+0.02,top-0.18,Math.max(zf,zf+s*0.14),0x6a6258);
     var ch=x0+0.6+r()*4.2;B.roof.pitch(x0,zz0+0.2,x1,zz1-0.2,top,2.2,0x34383e,null,null,'x');B.brick.box(ch,top,zf-s*2.5-0.4,ch+0.8,top+2.6,zf-s*2.5+0.4,sh(col,0.85));
@@ -626,11 +643,12 @@ function terrace(K,xa,xb,zf,s,gy,seed,shops){var B=K.B,H=K.H,G=K.glow,sh=H.shade
     B.plain.box(x0+0.1,g+2.75,Math.min(zf,fz+s*0.12),x1-0.1,g+3.25,Math.max(zf,fz+s*0.12),sp?sp.fascia:sh(col,0.7));     // the fascia board
     if(sp){G.box(x0+0.5,g+0.45,Math.min(fz,fz+s*0.02),x1-1.7,g+2.6,Math.max(fz,fz+s*0.02),sp.win);G.box(x1-1.45,g+0.02,Math.min(fz,fz+s*0.02),x1-0.45,g+2.3,Math.max(fz,fz+s*0.02),sh(sp.win,0.8));
       for(var m=1;m<4;m++)B.plain.box(x0+0.5+m*(x1-2.2-x0)/4-0.03,g+0.45,Math.min(fz,fz+s*0.05),x0+0.5+m*(x1-2.2-x0)/4+0.03,g+2.6,Math.max(fz,fz+s*0.05),0x2a2c30);
+      dressShop(K,x0+0.5,g+0.45,x1-1.7,g+2.6,fz+s*0.02,s,sp.win,r2,/LAUNDERETTE/.test(sp.text||''));
       if(sp.text)litSign(K,wideSign(sp.text,512,96,sp.bg,sp.fg),xc,g+3.0,zf+s*0.155,5.2,0.46,s>0?0:Math.PI)}
     else if(r()<0.55)shutter(K,x0+0.4,x1-0.4,g,g+2.7,fz,s);
     else{K.glz.box(x0+0.5,g+0.45,Math.min(fz,fz+s*0.02),x1-1.7,g+2.6,Math.max(fz,fz+s*0.02),0x121820);B.plain.box(x1-1.45,g,Math.min(fz,fz+s*0.03),x1-0.45,g+2.3,Math.max(fz,fz+s*0.03),0x2b2f36)}
     for(var f=0;f<2;f++)for(var i=0;i<2;i++){var wx=x0+1.0+i*2.9,wy=g+4.0+f*2.3;B.plain.box(wx-0.1,wy-0.12,Math.min(zf,zf+s*0.1),wx+1.3,wy,Math.max(zf,zf+s*0.1),0x7a7266);
-      if(r()<0.38)G.box(wx,wy,Math.min(fz,fz+s*0.01),wx+1.2,wy+1.45,Math.max(fz,fz+s*0.01),sh(WINC[(r()*WINC.length)|0],0.45+r()*0.4));else K.glz.box(wx,wy,Math.min(fz,fz+s*0.01),wx+1.2,wy+1.45,Math.max(fz,fz+s*0.01),0x131920)}}}
+      if(r()<0.38){var wc=sh(WINC[(r()*WINC.length)|0],0.45+r()*0.4);G.box(wx,wy,Math.min(fz,fz+s*0.01),wx+1.2,wy+1.45,Math.max(fz,fz+s*0.01),wc);dressFlat(K,wx,wy,wx+1.2,wy+1.45,fz+s*0.01,s,wc,r2)}else K.glz.box(wx,wy,Math.min(fz,fz+s*0.01),wx+1.2,wy+1.45,Math.max(fz,fz+s*0.01),0x131920)}}}
 // a train of four cars: a body and its lit windows, built once along +x (its front at x=0), moved by the look
 function trainGroup(K,ydeck){var T3=root.THREE,H=K.H,Bb=new H.Batch(),Bg=new H.Batch(),cars=4,L=19.5,gap=0.9,W=2.8,y0=ydeck+0.35,h=3.4;
   for(var c=0;c<cars;c++){var x0=-c*(L+gap)-L,x1=x0+L;Bb.box(x0,y0,-W/2,x1,y0+h,W/2,0x3a4250);Bb.box(x0+0.3,y0+h,-W/2+0.3,x1-0.3,y0+h+0.16,W/2-0.3,0x2a2f38);
@@ -720,7 +738,7 @@ function lookCarpark(L,w,H,B,grp,opt){var fb=w.fixtureById('fb'),lever=null,ledF
     // the office block over the car park, set back where the ramp goes in
     var OB=0x2c3036;B.plain.box(-16,0.24,6.25,7,15,16,OB);B.plain.box(12.5,0.24,6.25,36,15,16,OB);B.plain.box(7,-0.1,10.5,12.5,15,16,OB);
     for(var f=0;f<4;f++){var y=1.0+f*3.5;[[-16,7,6.24,'n'],[12.5,36,6.24,'n'],[7,12.5,10.49,'n']].forEach(function(s,i){var lit=H.rnd(f*7+i*3+5);
-        K.glz.box(s[0]+0.3,y+(f?0:0.6),s[2]-0.02,s[1]-0.3,y+2.2,s[2],0x10161c);for(var x=s[0]+0.6;x<s[1]-1.2;x+=2.4)if(lit()<(f?0.18:0.1))G.box(x,y+(f?0.15:0.75),s[2]-0.03,x+2.2,y+2.05,s[2]-0.02,f?0xcfe0f0:0xf4e2c0)})}
+        K.glz.box(s[0]+0.3,y+(f?0:0.6),s[2]-0.02,s[1]-0.3,y+2.2,s[2],0x10161c);for(var x=s[0]+0.6;x<s[1]-1.2;x+=2.4)if(lit()<(f?0.18:0.1)){var oc=f?0xcfe0f0:0xf4e2c0;G.box(x,y+(f?0.15:0.75),s[2]-0.03,x+2.2,y+2.05,s[2]-0.02,oc);dressOffice(K,x,y+(f?0.15:0.75),x+2.2,y+2.05,s[2]-0.03,-1,oc,lit)}})}
     G.box(13.5,0.6,6.2,19.6,3.0,6.22,0x8a7a62);   // the lobby, lit
     B.plain.box(-16,0.24,5.5,7,1.15,6.25,0x5d5a55);B.plain.box(12.5,0.24,5.5,36,1.15,6.25,0x5d5a55);   // a planter wall in front, with shrubs
     for(k=0;k<14;k++){var px=k<6?0.6+k*1.1:12.9+(k-6)*0.85;B.plain.blob(px,1.32,5.88,0.5,0.32,0.34,k%2?0x24331f:0x2b3a22,k)}
