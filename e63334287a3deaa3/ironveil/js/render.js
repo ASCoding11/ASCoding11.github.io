@@ -56,8 +56,9 @@
       float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
       void main(){ vec2 d = vUv - 0.5; float r2 = dot(d, d);
-        vec2 ca = d * r2 * 0.012;                                    // a little colour fringing toward the corners
-        vec3 c = vec3(texture2D(tA, vUv + ca).r, texture2D(tA, vUv).g, texture2D(tA, vUv - ca).b);
+        // no colour fringing: until December 2026 red and blue were pulled apart toward the edges (each moved about 6 pixels
+        // in the corners at 1080p), which turned anything a pixel fine, like distant chain-link in the searchlight, magenta and green
+        vec3 c = texture2D(tA, vUv).rgb;
         vec3 b = texture2D(tB, vUv).rgb; c += b * uBloom; c += uFlash * vec3(1.0, 0.82, 0.6);
         c *= uExp * mix(uLift, 1.0, smoothstep(0.012, 0.09, dot(c, vec3(0.2126, 0.7152, 0.0722))));      // the dark part of the picture gets more (sky.js: lift)
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
