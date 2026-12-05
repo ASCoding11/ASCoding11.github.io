@@ -43,5 +43,7 @@ window.BackRoomLang && BackRoomLang.add({
   "{p} is {a} or {b}. If it's {a}, {x} must be {c}; if it's {b}, {y} must be {c}. One of them is {c} either way, so no cell that shares a row, column or box with both of them can be {c}.": '{p} es {a} o {b}. Si es {a}, {x} tiene que ser {c}; si es {b}, {y} tiene que ser {c}. Uno de los dos es {c} sí o sí, así que ninguna casilla que comparta fila, columna o caja con ambos puede ser {c}.',
   '{p} is {pa}, {x} is {xa} and {y} is {ya}. However you fill them, one of the three is {c}, so no cell that shares a row, column or box with all three can be {c}.': '{p} es {pa}, {x} es {xa} y {y} es {ya}. Los completes como los completes, uno de los tres es {c}, así que ninguna casilla que comparta fila, columna o caja con los tres puede ser {c}.',
   'Row {r}, column {c}: empty': 'Fila {r}, columna {c}: vacía', 'Row {r}, column {c}: empty, notes {n}': 'Fila {r}, columna {c}: vacía, notas {n}',
+  // end card and statistics
+  'daily': 'diario', 'no hints': 'sin pistas', '{n} hint': '{n} pista', '{n} hints': '{n} pistas', '{n} mistake': '{n} error', '{n} mistakes': '{n} errores', 'best {t}': 'mejor {t}', '{n} of 3': '{n} de 3',
   'Row {r}, column {c}: {v}, given': 'Fila {r}, columna {c}: {v}, dado', 'Row {r}, column {c}: {v}, wrong': 'Fila {r}, columna {c}: {v}, incorrecto', 'Row {r}, column {c}: {v}': 'Fila {r}, columna {c}: {v}'
 });

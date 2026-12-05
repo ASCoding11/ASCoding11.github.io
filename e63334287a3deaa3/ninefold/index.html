@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
-<script src="/e63334287a3deaa3/stats.js" data-game="ninefold" defer></script>
+<script src="/e63334287a3deaa3/stats.js" data-game="ninefold" data-board-in="#lbHost" defer></script>
 <style>
 /* Ninefold: the daily sudoku. Same dark navy look, fonts, top bar, pills and modals as Deepword and the daily geography games. */
 :root{
@@ -39,8 +39,15 @@ button:disabled{opacity:.45;cursor:default}
 #top .sp{flex:1}
 .ico{width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* the Leaderboard button (stats.js) sits in the top bar, styled like the other pills */
+#lbHost{display:flex;flex:none}
+#lbHost>div{margin:0!important;width:auto!important}
+#lbHost #brlb-open{min-height:38px!important;height:38px!important;padding:0 14px 0 12px!important;background:var(--panel)!important;color:var(--ink-2)!important;border:1px solid var(--line)!important;box-shadow:none!important;font:700 13px var(--f-u)!important}
+#lbHost #brlb-open:hover{color:var(--ink)!important}
+#lbHost #brlb-open:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+@media (max-width:640px){#lbHost #brlb-open{width:38px!important;padding:0!important}#lbHost #brlb-open span{display:none}}
 @media (max-width:440px){#top h1 span{display:none}}
-@media (max-width:380px){#top h1{font-size:19px}#top{gap:6px}.ico{width:34px;height:34px}}
+@media (max-width:380px){#top h1{font-size:19px}#top{gap:6px}.ico{width:34px;height:34px}#lbHost #brlb-open{width:34px!important;height:34px!important;min-height:34px!important}}
 
 #game{position:fixed;left:0;right:0;bottom:0;top:var(--top);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 #stage{position:relative;flex:none;width:var(--bs);height:var(--bs)}
@@ -67,6 +74,7 @@ button:disabled{opacity:.45;cursor:default}
 .c.bx{border-right:2px solid rgba(241,247,255,.5)}
 .c.by{border-bottom:2px solid rgba(241,247,255,.5)}
 .c.g{color:var(--ink);font-weight:700}
+@media (hover:hover){.c:hover{background:rgba(255,255,255,.04)}}
 .c.peer{background:rgba(255,255,255,.055)}
 .c.same{background:rgba(79,227,193,.2)}
 .c.sel{background:rgba(79,227,193,.42)}
@@ -92,13 +100,15 @@ button:disabled{opacity:.45;cursor:default}
 .tool{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:6px 4px;font:700 12px var(--f-u);color:var(--ink-2);cursor:pointer;position:relative}
 .tool svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tool:hover{color:var(--ink);background:rgba(255,255,255,.1)}
+.tool:active{transform:scale(.96)}
+.seg button:not(.on):hover{color:var(--ink)}
 .tool.on{background:rgba(79,227,193,.18);border-color:rgba(79,227,193,.6);color:var(--ink)}
 .tool .badge{position:absolute;top:3px;right:6px;font:800 10px var(--f-u);color:var(--aqua-ink);background:var(--aqua);border-radius:999px;padding:1px 5px}
 .tool.on .badge{background:var(--sun);color:#2c1d00}
 .pad{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
 .pad button{position:relative;border:0;border-radius:10px;background:rgba(255,255,255,.12);font:600 24px/1 var(--f-d);color:var(--ink);cursor:pointer;height:clamp(44px,7vh,58px);padding:0;touch-action:manipulation}
 .pad button:hover{background:rgba(255,255,255,.18)}
-.pad button:active{background:rgba(79,227,193,.35)}
+.pad button:active{background:rgba(79,227,193,.35);transform:scale(.96)}
 .pad button small{position:absolute;top:4px;right:6px;font:700 10px/1 var(--f-u);color:var(--ink-3)}
 .pad button.full{opacity:.32}
 .pad.notes button{color:var(--sun)}
@@ -325,6 +335,7 @@ const top = h('header', { id: 'top' }, [
   h('a', { class: 'pill', href: '/e63334287a3deaa3/daily/', id: 'back', text: '‹ Back' }),
   h('h1', { html: NAME + '<span>daily sudoku</span>' }),
   h('span', { class: 'sp' }),
+  h('span', { id: 'lbHost' }), // stats.js puts its Leaderboard button here (data-board-in on its script tag)
   h('button', { class: 'pill ico', id: 'helpBtn', 'aria-label': 'How to play', title: 'How to play', html: ICONS.help }),
   h('button', { class: 'pill ico', id: 'statsBtn', 'aria-label': 'Statistics', title: 'Statistics', html: ICONS.stats }),
   h('button', { class: 'pill ico', id: 'setBtn', 'aria-label': 'Settings', title: 'Settings', html: ICONS.gear })
@@ -339,6 +350,7 @@ function modal(title, body) {
   const box = h('div', { class: 'box', role: 'dialog', 'aria-modal': 'true', 'aria-label': title }, [
     h('button', { class: 'pill ico x', 'aria-label': 'Close', html: ICONS.x, onclick: closeModal }), h('h2', { text: title }), body]);
   const m = h('div', { class: 'modal', onclick: (e) => { if (e.target === m) closeModal(); } }, [box]);
+  toastEl.classList.remove('on'); // a window opening (like Statistics after a win) shouldn't sit under a leftover message
   lastFocus = document.activeElement; document.body.appendChild(m); openModal = m; box.querySelector('.x').focus();
   tick();
   return m;
@@ -515,7 +527,7 @@ function newFree() { save(); load('free', level, true); }
 
 // ------------------------------------------------------------------ the clock (runs only while you can see the puzzle)
 let lastTick = performance.now();
-function running() { return st && !st.done && !openModal && document.visibilityState === 'visible' && $('busy').hidden; }
+function running() { return st && !st.done && !openModal && !document.querySelector('.lbd-modal:not([hidden])') && document.visibilityState === 'visible' && $('busy').hidden; }
 function tick() {
   const now = performance.now();
   if (running()) st.t += Math.min(5, (now - lastTick) / 1000);
@@ -681,7 +693,7 @@ function endCard() {
   const left = st.mode === 'daily' ? LEVELS.filter((l) => rec[l] == null) : [];
   box.append(
     h('h2', { class: 'win', text: 'Solved in ' + fmtTime(st.t) + '!' }),
-    h('p', { html: '<b>' + LVNAME[st.lv] + '</b>' + (st.mode === 'daily' ? ' daily' : '') + ' · ' + (st.hints ? st.hints + ' hint' + (st.hints > 1 ? 's' : '') : 'no hints') + (settings.check ? ' · ' + st.miss + ' mistake' + (st.miss === 1 ? '' : 's') : '') + (L.best ? ' · best ' + fmtTime(L.best) : '') }),
+    h('p', { 'data-noi18n': '', html: '<b>' + T(LVNAME[st.lv]) + '</b>' + (st.mode === 'daily' ? ' ' + T('daily') : '') + ' · ' + (st.hints ? T(st.hints > 1 ? '{n} hints' : '{n} hint', { n: st.hints }) : T('no hints')) + (settings.check ? ' · ' + T(st.miss === 1 ? '{n} mistake' : '{n} mistakes', { n: st.miss }) : '') + (L.best ? ' · ' + T('best {t}', { t: fmtTime(L.best) }) : '') }),
     h('div', { class: 'row' }, [
       h('button', { type: 'button', class: 'cta', text: 'Share', onclick: share }),
       left.length ? h('button', { type: 'button', class: 'ghost', text: T('Play {l}', { l: T(LVNAME[left[0]]) }), onclick: () => setLevel(left[0]) }) : null,
@@ -784,6 +796,9 @@ document.addEventListener('pointerdown', (e) => {
 });
 
 // ------------------------------------------------------------------ start
+// stats.js (deferred) has put its Leaderboard button in the top bar by now; on phones only its icon shows, so name it.
+document.addEventListener('DOMContentLoaded', () => { const b = $('brlb-open'); if (b) { b.setAttribute('aria-label', 'Leaderboard'); b.title = 'Leaderboard'; } });
+document.addEventListener('backroom:lang', () => { if (st) render(); }); // redraw the end card in the new language
 Daily.load(); // clears a streak that ended before yesterday
 setMode('daily');
 if (!store.get(SLUG + ':seen', 0)) setTimeout(openHelp, 250);
