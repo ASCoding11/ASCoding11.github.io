@@ -195,10 +195,20 @@
   }
   function moveBody(e, dx, dz, speed, dt, faceMove) {
     e.speed = M.approach(e.speed, speed, speed > e.speed ? 7 : 10, dt);
-    // separation from others nearby
-    var sx = 0, sz = 0;
-    RP.G.ents.forEach(function (o) { if (o === e || !o.alive || o.team === 'player' && e.team !== 'civ') return; var ox = e.pos.x - o.pos.x, oz = e.pos.z - o.pos.z, d2 = ox * ox + oz * oz; if (d2 < 0.9 && d2 > 1e-4) { var d = Math.sqrt(d2); sx += ox / d * (0.95 - d); sz += oz / d * (0.95 - d); } });
+    // separation from others nearby, firm once they touch; and someone standing in the way is walked round (passing
+    // them on the side they are not on, so two people meeting head-on step the same way and pass) instead of into
+    var sx = 0, sz = 0, side = 0;
+    RP.G.ents.forEach(function (o) {
+      if (o === e || !o.alive || o.heli || o.team === 'player' && e.team !== 'civ') return;
+      var ox = e.pos.x - o.pos.x, oz = e.pos.z - o.pos.z, d2 = ox * ox + oz * oz;
+      if (d2 > 6.25 || d2 < 1e-4 || Math.abs(e.pos.y - o.pos.y) > 1.5) return;
+      var d = Math.sqrt(d2), nx = ox / d, nz = oz / d;
+      if (d < 0.95) { var k = (0.95 - d) * (d < 0.64 ? 4 : 1); sx += nx * k; sz += nz * k; }
+      var ahead = -(nx * dx + nz * dz), lat = (nz * dx - nx * dz) * d;   // (lat: how far to the side of our way they stand)
+      if (ahead > 0 && Math.abs(lat) < 0.9 && e.speed > 0.3) side += (lat >= 0 ? -1 : 1) * M.clamp((2.5 - d) / 1.3, 0, 1) * (1 - Math.abs(lat) / 0.9);
+    });
     var mx = dx * e.speed + sx * 2, mz = dz * e.speed + sz * 2;
+    if (side) { var sk = M.clamp(side, -1, 1) * e.speed * 0.9; mx += dz * sk; mz -= dx * sk; }
     W.move(e.pos, mx * dt, mz * dt, e.radius, 1.7);
     var gr = W.ground(e.pos.x, e.pos.z, e.pos.y + 0.5, 0.5);
     e.pos.y = M.damp(e.pos.y, gr.y, 18, dt);

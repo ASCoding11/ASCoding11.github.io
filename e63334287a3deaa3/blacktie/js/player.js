@@ -177,6 +177,18 @@
   P.setState = setState;
 
   // ---- ground
+  // people are solid: walking into someone standing (a guard, a passer-by) stops you against them and slides you round
+  // them, instead of through. Bodies on the ground are stepped over; a takedown or a cover move does not come here.
+  function bodyBlock(p) {
+    var ents = RP.G.ents, R = p.radius * 2 - 0.04;
+    for (var i = 0; i < ents.length; i++) {
+      var o = ents[i]; if (o === p || !o.alive || o.heli || o.down || o.ko || (o.actor && o.actor.rag)) continue;
+      var dx = p.pos.x - o.pos.x, dz = p.pos.z - o.pos.z, d2 = dx * dx + dz * dz;
+      if (d2 >= R * R || Math.abs(p.pos.y - o.pos.y) > 1.2) continue;
+      var d = Math.sqrt(d2); if (d < 1e-3) { dx = -Math.sin(p.yaw); dz = -Math.cos(p.yaw); d = 1; }
+      W.move(p.pos, dx / d * (R - Math.sqrt(d2)), dz / d * (R - Math.sqrt(d2)), p.radius, 1.7);
+    }
+  }
   function groundSnap(p, dt) {
     var g = W.ground(p.pos.x, p.pos.z, p.pos.y + 0.05, TU.stepUp + 0.05, _g);
     p.gmat = g.mat;
@@ -237,6 +249,7 @@
     p.moveDir = Math.atan2(dir.x, dir.z) - p.yaw;
     var ox = p.pos.x, oz = p.pos.z;
     W.move(p.pos, dir.x * p.speed * dt, dir.z * p.speed * dt, p.radius, 1.7);
+    bodyBlock(p);
     // walking into a wall: slow down (no running on the spot)
     var moved = Math.hypot(p.pos.x - ox, p.pos.z - oz) / dt;
     if (moved < p.speed * 0.3 && p.speed > 1) p.speed = Math.max(moved, p.speed * 0.6);
