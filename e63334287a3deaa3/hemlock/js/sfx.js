@@ -118,11 +118,15 @@
     crash(d) {
       tone(d, 'sine', 75, 33, 0.75, 0.95); noise(d, 'lowpass', 700, 90, 0.6, 1.4, 0.9); noise(d, 'bandpass', 2300, 900, 0.8, 1.1, 0.55, 0.03);
       for (let i = 0; i < 6; i++) noise(d, 'bandpass', R(1500, 3200), R(900, 1600), 3, 0.05, 0.5, R(0.02, 0.55));
-    }
+    },
+    // a supply crate: a bright rising call when one is on its way, the thump of it landing, the lid going and the flare
+    chime(d) { [[587.3, 0], [784, 0.2], [1174.7, 0.4]].forEach(([f, at]) => { tone(d, 'sine', f, f, 1.5, 0.2, at); tone(d, 'triangle', f * 2, f * 2, 0.7, 0.05, at); tone(d, 'sine', f * 2.76, f * 2.74, 0.4, 0.03, at); }); },
+    thud(d) { tone(d, 'sine', 96, 40, 0.4, 0.95); noise(d, 'lowpass', 900, 160, 0.8, 0.3, 0.8); for (let i = 0; i < 4; i++) noise(d, 'bandpass', R(900, 1600), R(500, 800), 3, 0.06, 0.3, 0.1 + i * 0.07); },
+    pop(d) { noise(d, 'bandpass', 1900, 900, 1.5, 0.08, 0.75); tone(d, 'square', 380, 150, 0.1, 0.16); noise(d, 'highpass', 2800, 4800, 0.7, 1.4, 0.22, 0.12); }
   };
   const recent = [];
   const RANGE = { howl: 220, bell: 1e9, horn: 1e9, snarl: 40, hit: 40, block: 55, parry: 60, clash: 60, swing: 25, loose: 40, thunk: 35,
-    alarm: 1e9, thunder: 430, charge: 50, hiss: 55, geyser: 90, fire: 80, caw: 100, flutter: 30, douse: 30, creak: 70, crack: 150, crash: 190 };
+    alarm: 1e9, thunder: 430, charge: 50, hiss: 55, geyser: 90, fire: 80, caw: 100, flutter: 30, douse: 30, creak: 70, crack: 150, crash: 190, chime: 1e9, thud: 130, pop: 60 };
   S.play = function (name, x, y, z) {
     if (!ctx || ctx.state !== 'running' || !SOUNDS[name]) return;
     // no more than 14 sounds in any tenth of a second, and never the same one twice within 30 ms

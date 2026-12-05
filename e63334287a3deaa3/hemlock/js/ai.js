@@ -29,7 +29,7 @@
   AI.initBot = function (c, skill) {
     c.ai = { skill: skill == null ? 0.25 + Math.random() * 0.65 : skill, state: 'roam', think: Math.random() * 0.3, target: null, gx: 0, gz: 0, hasGoal: false, item: null, pickT: 0,
       strafe: Math.random() < 0.5 ? 1 : -1, strafeT: 0, atkCd: 0.4 + Math.random(), guardAt: -1, guardUntil: -1, seenSeq: -1, backT: 0, avoidT: 0, avoidDir: 0, stuckT: 0, lastX: 0, lastZ: 0,
-      fleeT: 0, rush: Math.random() < 0.42, drawT: -1, shootCd: 0, clock: 0, probe: 0, run: false, napT: 0, aim: new THREE.Vector3(), side: 1, sideT: 0, toWall: false };
+      fleeT: 0, rush: Math.random() < 0.42, greed: Math.random(), drawT: -1, shootCd: 0, clock: 0, probe: 0, run: false, napT: 0, aim: new THREE.Vector3(), side: 1, sideT: 0, toWall: false };
   };
   function bestSlot(c) {
     let best = -1, br = 0;
@@ -244,6 +244,18 @@
     // heading inside the fog wall: keep going until well inside, not just over the line
     if (mustMove) ai.toWall = true; else if (dz1 < zone.nr * 0.72 || zone.nr > 290) ai.toWall = false;
     if (ai.toWall) { goIn(); return; }
+    // a supply crate on its way down not far off (arena.js): be there when it opens, unless too hurt (or too timid) to
+    // fight for it. Waiting a few steps off until it lands; once it is down, what it threw out is ordinary loot.
+    const gift = HK.Arena.gift(c.pos.x, c.pos.z, t, 30);
+    if (gift && c.hp > 50 && !c.poison && c.hunger > 25 && ai.greed > 0.25 && Math.hypot(gift.x - zone.nx, gift.z - zone.nz) < zone.nr - 6) {
+      const d = Math.hypot(gift.x - c.pos.x, gift.z - c.pos.z), down = t >= gift.ts + 0.6;
+      if (d < 70 + 70 * ai.greed && d > (down ? 13 : 5.6)) {
+        const a = Math.atan2(c.pos.z - gift.z, c.pos.x - gift.x);
+        ai.gx = gift.x + Math.cos(a) * (down ? 3 : 5.2); ai.gz = gift.z + Math.sin(a) * (down ? 3 : 5.2);
+        ai.hasGoal = true; ai.state = 'drop'; ai.item = null; return;
+      }
+      if (!down && d <= 5.6) { ai.state = 'drop'; ai.hasGoal = false; ai.item = null; return; }
+    }
     // something worth picking up? (never outside the wall, or where the wall is about to be)
     const hungry = c.hunger < 48, range = t < 25 ? (ai.rush ? 46 : 15) : (hungry ? 90 : 30);
     let bi = null, bs = 0.45;
@@ -495,7 +507,7 @@
         if (d < 1.5 && ai.pickT <= 0) { ai.pickT = 0.4; M.tryPickup(c, it); }
       }
     } else if (ai.hasGoal) {
-      if (travel(c, ai.gx, ai.gz, dt, ai.state === 'zone' || ai.state === 'scatter') < (ai.hzIn && ai.gNear || 2.5)) { ai.hasGoal = false; inp.mz = 0; if (ai.state === 'scatter') ai.state = 'roam'; }
+      if (travel(c, ai.gx, ai.gz, dt, ai.state === 'zone' || ai.state === 'scatter' || ai.state === 'drop') < (ai.hzIn && ai.gNear || 2.5)) { ai.hasGoal = false; inp.mz = 0; if (ai.state === 'scatter') ai.state = 'roam'; }
     }
   };
 

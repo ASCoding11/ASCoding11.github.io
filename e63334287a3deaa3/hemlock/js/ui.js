@@ -162,7 +162,8 @@
       h = '<h3>' + L('The arena itself') + '</h3>' + ['<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
         '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.', '<b>Wildfire.</b> A line of flame, slower than a run. Get ahead of it or into water. Burnt ground is safe.',
         '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.', '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.',
-        '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.'].map(t => '<p>' + L(t) + '</p>').join('');
+        '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.',
+        '<b>Supply crates</b> of good gear drift down a few times a match. Yellow smoke marks where. Do not stand under one.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else {
       h = '<h3>' + L('Staying alive') + '</h3>' + ['A swing must pass through someone to hurt them. Raise your guard as a blade comes in. Raise it at the last moment and you <b>parry</b>: they stagger, and your next cut is quick.',
         'Blocking costs stamina. With none left, your guard breaks.', 'Two swings that meet <b>clash</b>. Nobody is hurt.', 'Sleep at night to rest, somewhere wolves cannot reach.'].map(t => '<p>' + L(t) + '</p>').join('');
@@ -205,6 +206,12 @@
     for (const e of AR.events) {
       if (!e.placed || e.done || tm < e.ta || tm > e.te) continue;
       const d = AR.DEF[e.kind], cx = px(e.x), cy = px(e.z), rr = e.r / W.SIZE * S;
+      if (d.gift) {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = d.map; ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 2; ctx.fillRect(-5, -5, 10, 10); ctx.strokeRect(-5, -5, 10, 10); ctx.restore();
+        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeText(L(d.name), cx, cy - 11); ctx.fillStyle = d.map; ctx.fillText(L(d.name), cx, cy - 11);
+        continue;
+      }
       ctx.globalAlpha = 0.3; ctx.fillStyle = d.map; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.fill();
       ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.strokeStyle = d.map; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.stroke();
       if (e.kind === 'fire') {
@@ -320,21 +327,28 @@
     } else { set('zoneLine', 'text', ''); set('fogv', 'op', 0); }
     // what the arena has let loose nearest to you
     const hp = me.alive ? me.pos : (view || me.pos), tn = M.time(), hz = M.phase === 'play' ? HK.Arena.nearest(hp.x, hp.z, tn) : null;
+    let gf = null;
     if (hz) {
       const d = HK.Arena.DEF[hz.kind], dist = Math.hypot(hz.x - hp.x, hz.z - hp.z), secs = Math.ceil(hz.ts - tn);
       const inside = hz.kind !== 'pack' && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === hz;
       const far = L('{m} m {dir}', { m: Math.round(Math.max(0, dist - (hz.kind === 'pack' ? 0 : hz.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(hz.x - hp.x, hz.z - hp.z))) });
       set('hazLine', 'text', L(d.name) + (hz.kind === 'pack' ? (secs > 0 ? ' · ' + far + ' · ' + secs + ' s' : ' · ' + L('on the hunt')) : inside ? ' · ' + L('you are in it') + (secs > 0 ? ' · ' + secs + ' s' : '') : ' · ' + far + (secs > 0 ? ' · ' + secs + ' s' : '')));
       set('hazLine', 'cls', inside ? 'bad' : '');
+    } else if ((gf = M.phase === 'play' ? HK.Arena.gift(hp.x, hp.z, tn) : null)) {
+      const secs = Math.ceil(gf.ts - tn), under = secs > 0 && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === gf;
+      const far = L('{m} m {dir}', { m: Math.round(Math.hypot(gf.x - hp.x, gf.z - hp.z) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(gf.x - hp.x, gf.z - hp.z))) });
+      set('hazLine', 'text', L('Supply crate') + ' · ' + (under ? L('right above you') : far) + (secs > 0 ? ' · ' + secs + ' s' : ' · ' + L('landed')));
+      set('hazLine', 'cls', under ? 'bad' : 'good');
     } else set('hazLine', 'text', '');
     // compass
     if (!cmp) {
       cmp = [];
       const box = $('compass');
-      for (const c of COMPASS) { const s = document.createElement('span'); s.dataset.en = c[0]; if (c[2]) s.className = 'card'; box.appendChild(s); cmp.push({ el: s, a: c[1] }); }
+      for (const c of COMPASS) { const s = document.createElement('span'); s.dataset.en = c[0]; if (c[2]) s.className = 'cd'; box.appendChild(s); cmp.push({ el: s, a: c[1] }); }
       const mk = document.createElement('span'); mk.className = 'mk'; mk.dataset.en = '◆ ring'; box.appendChild(mk); cmp.ring = mk;
       const zn = document.createElement('span'); zn.className = 'mk zn'; zn.dataset.en = '● safe'; box.appendChild(zn); cmp.zone = zn;
       const hm = document.createElement('span'); hm.className = 'mk hz'; hm.dataset.en = '▲ danger'; box.appendChild(hm); cmp.haz = hm;
+      const gm = document.createElement('span'); gm.className = 'mk gf'; gm.dataset.en = '■ crate'; box.appendChild(gm); cmp.gift = gm;
       cmp.label = () => { for (const e of box.children) e.textContent = L(e.dataset.en); };
       cmp.label();
     }
@@ -345,9 +359,11 @@
     place(cmp.ring, Math.atan2(-p.x, -p.z), Math.hypot(p.x, p.z) > 40);
     if (z) place(cmp.zone, Math.atan2(z.nx - p.x, z.nz - p.z), z.nr < 290 && Math.hypot(z.nx - p.x, z.nz - p.z) > z.nr * 0.6);
     place(cmp.haz, hz ? Math.atan2(hz.x - p.x, hz.z - p.z) : 0, !!hz && Math.hypot(hz.x - p.x, hz.z - p.z) > (hz.kind === 'pack' ? 6 : hz.r * 0.5));
+    const gc = M.phase === 'play' ? HK.Arena.gift(p.x, p.z, tn) : null;
+    place(cmp.gift, gc ? Math.atan2(gc.x - p.x, gc.z - p.z) : 0, !!gc && Math.hypot(gc.x - p.x, gc.z - p.z) > 8);
     // markers that point the same way: keep the more urgent one, and let it cover the letter underneath
-    const mks = [cmp.haz, cmp.zone, cmp.ring], shown = el => el.style.display !== 'none', at = el => parseFloat(el.style.left);
-    for (let i = 1; i < 3; i++) for (let j = 0; j < i; j++) if (shown(mks[i]) && shown(mks[j]) && Math.abs(at(mks[i]) - at(mks[j])) < 70) mks[i].style.display = 'none';
+    const mks = [cmp.haz, cmp.zone, cmp.gift, cmp.ring], shown = el => el.style.display !== 'none', at = el => parseFloat(el.style.left);
+    for (let i = 1; i < mks.length; i++) for (let j = 0; j < i; j++) if (shown(mks[i]) && shown(mks[j]) && Math.abs(at(mks[i]) - at(mks[j])) < 70) mks[i].style.display = 'none';
     for (const c of cmp) if (shown(c.el)) for (const m of mks) if (shown(m) && Math.abs(at(c.el) - at(m)) < 40) { c.el.style.display = 'none'; break; }
     // status chips
     let st = '';
@@ -493,9 +509,9 @@
       const M = HK.Match, me = M.me, d = HK.Arena.DEF[e.kind];
       if (!me || M.phase !== 'play') return;
       const s = me.alive ? me : (M.byId(M.spec) || me), dist = Math.hypot(e.x - s.pos.x, e.z - s.pos.z), pack = e.kind === 'pack';
-      const where = !pack && dist < e.r ? L('right on top of you') : L('{m} m to the {dir}', { m: Math.round(Math.max(0, dist - (pack ? 0 : e.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(e.x - s.pos.x, e.z - s.pos.z))) });
-      UI.big('<span class="az">' + L(d.name) + '</span><small>' + where + '</small>', 3.6);
-      if (me.alive && dist < e.r + (pack ? 70 : 45)) UI.msg(L(d.tip), 'bad');
+      const where = !pack && dist < e.r ? L('right on top of you') : L('{m} m to the {dir}', { m: Math.round(Math.max(0, dist - (pack || d.gift ? 0 : e.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(e.x - s.pos.x, e.z - s.pos.z))) });
+      UI.big('<span class="az' + (d.gift ? ' gift' : '') + '">' + L(d.name) + '</span><small>' + where + '</small>', 3.6);
+      if (me.alive && dist < e.r + (pack ? 70 : d.gift ? 160 : 45)) UI.msg(L(d.tip), d.gift ? 'good' : 'bad');
     });
     HK.on('matchStart', () => { beltSig = ''; cache = {}; $('hazLine').textContent = ''; UI.toggleMap(false); $('feed').innerHTML = ''; $('msgs').innerHTML = ''; $('sleep').classList.remove('on'); UI.logPage = 0; });
     // the preview page (a hosted copy outside the site) can't reach the game database: solo only there

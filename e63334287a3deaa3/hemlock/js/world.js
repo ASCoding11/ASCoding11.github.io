@@ -103,6 +103,8 @@
     if (k >= 0) colliders.splice(k, 1);
   }
   function addPlatform(p) { platforms.push(p); addToGrid(pgrid, p, p.r + 0.4); return p; }
+  // something solid put down (or taken away) during a match: a supply crate (arena.js)
+  W.addProp = addCollider; W.dropProp = dropCollider;
 
   // Push a body (circle of radius rad at p, from y0 up to y1) out of anything solid. Returns what it touched, or null.
   W.collide = function (p, rad, y0, y1) {

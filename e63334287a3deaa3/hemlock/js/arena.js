@@ -32,7 +32,10 @@
     fire: { name: 'Wildfire', warn: 12, dur: 40, r: 52, map: '#ff8a3c', said: 'A wildfire has been lit', tip: 'Outrun the flames, or get into water.' },
     flock: { name: 'Carrion flock', warn: 12, dur: 40, r: 48, map: '#c7b6e6', said: 'Crows are massing', tip: 'Crows mob anyone out in the open. Get under a tree.' },
     pack: { name: 'Hunting pack', warn: 10, dur: 60, r: 30, map: '#e0584a', said: 'A hunting pack has been let loose', tip: 'Hounds cannot climb. Get up a tree, or stand and fight.' },
-    gale: { name: 'Gale', warn: 12, dur: 44, r: 50, map: '#c3dc86', said: 'A gale is rising', tip: 'Trees are coming down. Get out from under them, into the open.' }
+    gale: { name: 'Gale', warn: 12, dur: 44, r: 50, map: '#c3dc86', said: 'A gale is rising', tip: 'Trees are coming down. Get out from under them, into the open.' },
+    // not a danger: a crate of good gear drifting down under a canopy (the warning is the time it takes to come down,
+    // and "dur" how long its smoke goes on marking the place). Only where it lands can hurt.
+    drop: { name: 'Supply crate', warn: 26, dur: 70, r: 6, map: '#ffd36b', said: 'A supply crate is coming down', tip: 'Good gear is falling from the sky. Others will be heading for it too.', gift: true }
   };
   const SECT = ['south', 'south-east', 'east', 'north-east', 'north', 'north-west', 'west', 'south-west'];
   // a compass word for a heading (0 faces south, like the compass on the HUD)
@@ -45,7 +48,11 @@
 
   // ------------------------------------------------------------------ the schedule
   A.clear = function () {
-    for (const e of events) if (e.falls) for (const f of e.falls) f.tr.galeF = null;
+    for (const e of events) {
+      if (e.falls) for (const f of e.falls) f.tr.galeF = null;
+      if (e.col) { W.dropProp(e.col); e.col = null; }
+      dropUnmesh(e);
+    }
     events.length = 0; A.dark = 0; A.flash = 0; bolts.length = 0; scorch.length = 0; scorchI = 0; burnSlot = 0;
     W.clearBurn(); W.standTrees(); W.galeU.uGale.value.w = 0; A.gale = 0;
     for (const m of [puffMesh, decMesh, birdIM, rain, curtain, lid, boltMesh]) if (m) m.visible = false;
@@ -54,9 +61,9 @@
     A.clear();
     const only = HK.params.get('arena');
     if (only === 'off') return;
-    const r = HK.rng(seed + 211), kinds = Object.keys(DEF);
+    const r = HK.rng(seed + 211), kinds = Object.keys(DEF).filter(k => !DEF[k].gift);
     let bag = [], last = '', t = HK.params.has('arenaT') ? +HK.params.get('arenaT') : 72 + r() * 22;
-    for (let i = 0; t + 70 < 760; i++) {
+    for (let i = 0; only !== 'drop' && t + 70 < 760; i++) {
       if (!bag.length) {
         // every kind once, in a new order, before any kind comes round again (and never the same one twice running)
         bag = kinds.slice();
@@ -70,6 +77,13 @@
       events.push({ i, kind, ta: t, ts: t + d.warn, te: t + d.warn + d.dur, seed: sd, placed: false, done: false, x: 0, y: 0, z: 0, r: 0 });
       t += d.warn + d.dur + gap;
     }
+    // supply crates: three, at about 3½, 6½ and 10 minutes as the fog closes in, each landing inside the ring it is
+    // closing to (their own random numbers, so the dangers above come out the same as before there were crates)
+    const rd = HK.rng(seed + 223), dw = DEF.drop, first = HK.params.has('dropT') ? +HK.params.get('dropT') : 0;
+    [first || 196 + rd() * 30, first ? first + 120 : 392 + rd() * 30, 596 + rd() * 26].forEach(ta => {
+      if (ta + dw.warn > 700) return;
+      events.push({ i: events.length, kind: 'drop', ta, ts: ta + dw.warn, te: ta + dw.warn + dw.dur, seed: (rd() * 1e9) | 0, placed: false, done: false, x: 0, y: 0, z: 0, r: 0 });
+    });
   };
   function place(e, x, z, r) {
     e.placed = true; e.x = x; e.z = z; e.r = r; e.y = Math.max(W.h(x, z), W.WATER_Y);
@@ -83,6 +97,7 @@
   };
   // host: where to put it. Near somebody (a person three times as likely as a bot), and inside where the fog will be.
   function choose(e) {
+    if (e.kind === 'drop') return chooseDrop(e);
     const M = HK.Match, d = DEF[e.kind], zn = M.zoneAt(e.te), zs = M.zoneAt(e.ts);
     const R = e.kind === 'pack' ? d.r : Math.round(clamp(zn.r * 0.36, 22, d.r));
     let tot = 0, tg = null;
@@ -110,10 +125,34 @@
     }
     return { x: HK.r2(x), z: HK.r2(z), r: R };
   }
+  // host: a crate comes down on open, dry, fairly level ground inside the ring the fog is closing to: not on anyone's
+  // head, not out of everyone's reach either (somewhere a few people can race for)
+  const _p3 = new THREE.Vector3();
+  function dropOK(x, z) {
+    const h0 = W.h(x, z);
+    if (h0 < 0.7 || Math.hypot(x, z) > 280) return false;
+    for (let k = 0; k < 6; k++) { const a = k * TAU / 6; if (Math.abs(W.h(x + Math.cos(a) * 1.6, z + Math.sin(a) * 1.6) - h0) > 0.55) return false; }
+    _p3.set(x, h0, z);
+    return !W.collide(_p3, 2.4, h0 - 0.5, h0 + 40) && !W.nearestTree(x, z, 5.5);
+  }
+  function chooseDrop(e) {
+    const M = HK.Match, zn = M.zoneAt(e.ts + 20), R = Math.max(8, zn.nr * 0.55);
+    let best = null, bs = -1e9;
+    for (let k = 0; k < 48; k++) {
+      const a = Math.random() * TAU, dd = Math.sqrt(Math.random()) * R, x = zn.nx + Math.cos(a) * dd, z = zn.nz + Math.sin(a) * dd;
+      if (!dropOK(x, z)) continue;
+      let near = 1e9;
+      for (const c of M.chars) if (c.alive && c.present) near = Math.min(near, Math.hypot(c.pos.x - x, c.pos.z - z) * (c.isBot ? 1 : 0.8));
+      const sc = -Math.abs(near - 45) + Math.random() * 12;
+      if (sc > bs) { bs = sc; best = { x, z }; }
+    }
+    if (!best) best = { x: zn.nx, z: zn.nz };
+    return { x: HK.r2(best.x), z: HK.r2(best.z), r: DEF.drop.r };
+  }
   function announce(e) {
     const d = DEF[e.kind];
     HK.emit('feed', HK.t(d.said) + ' ' + whereText(e.x, e.z) + '.');
-    HK.emit('sfx', 'alarm');
+    HK.emit('sfx', d.gift ? 'chime' : 'alarm');
     if (e.kind === 'pack') { HK.emit('sfx', 'howl', e.x, e.y + 1, e.z); setTimeout(() => HK.emit('sfx', 'howl', e.x + 4, e.y + 1, e.z - 3), 1100); }
     HK.emit('arena', e);
   }
@@ -185,7 +224,9 @@
     for (let i = 0; i < events.length; i++) {
       const e = events[i];
       if (!e.placed || e.done || e.kind === 'pack' || t < e.ta || t > e.te) continue;
-      const dx = x - e.x, dz = z - e.z, rr = e.r + (pad || 0);
+      let rr = e.r + (pad || 0);
+      if (e.kind === 'drop') { if (t < e.ts - 5 || t > e.ts + 0.3) continue; rr = 2.3 + Math.min(pad || 0, 2.5); }    // only right under it, as it lands
+      const dx = x - e.x, dz = z - e.z;
       if (dx * dx + dz * dz > rr * rr) continue;
       if (e.kind === 'fire' && dx * e.ux + dz * e.uz < frontAt(e, t) - BAND - 1) continue;      // already burnt: safe ground
       return e;
@@ -197,8 +238,20 @@
     let best = null, bd = 1e9;
     for (let i = 0; i < events.length; i++) {
       const e = events[i];
-      if (!e.placed || e.done || t < e.ta || t > e.te) continue;
+      if (!e.placed || e.done || t < e.ta || t > e.te || e.kind === 'drop') continue;
       const d = Math.hypot(e.x - x, e.z - z) - e.r;
+      if (d < bd) { bd = d; best = e; }
+    }
+    return best;
+  };
+  // The nearest supply crate on its way down or not long down (null if there is none): for the HUD, the compass and
+  // the bots. "after" is how long after it lands it still counts (its smoke lasts until te).
+  A.gift = function (x, z, t, after) {
+    let best = null, bd = 1e9;
+    for (let i = 0; i < events.length; i++) {
+      const e = events[i];
+      if (e.kind !== 'drop' || !e.placed || e.done || t < e.ta || t > (after == null ? e.te : e.ts + after)) continue;
+      const d = Math.hypot(e.x - x, e.z - z);
       if (d < bd) { bd = d; best = e; }
     }
     return best;
@@ -212,6 +265,12 @@
     if (!e) return null;
     const dx = c.pos.x - e.x, dz = c.pos.z - e.z, d = Math.hypot(dx, dz) || 1;
     _th.hold = false; _th.near = 2.5;
+    if (e.kind === 'drop') {
+      // a crate about to land here: a few steps aside (it is only dangerous right underneath)
+      const off = Math.abs(dx) + Math.abs(dz) > 0.05, ux = off ? dx / d : 1, uz = off ? dz / d : 0;
+      _th.gx = e.x + ux * 5.2; _th.gz = e.z + uz * 5.2; _th.near = 0.6;
+      return _th;
+    }
     if (e.kind === 'gale') {
       const f = fallOver(e, c.pos.x, c.pos.z, t, 1.6);
       if (f) {
@@ -979,6 +1038,171 @@
     }
   };
 
+  // ------------------------------------------------------------------ a supply crate
+  // Not a danger: a crate of good gear that comes down from high above under a striped canopy, drifting in on the wind
+  // and swinging a little, onto a ring of light that marks the spot. It lands at ts (anyone right underneath is
+  // flattened), the lid bangs off and what is inside is thrown out round it (the host makes the items, so they travel
+  // like anything else dropped), and a flare in it sends up yellow smoke until te. The crate and its canopy stay where
+  // they fell for the rest of the match, and the crate is solid (you can stand on it).
+  const DROP_H = 95, HANG = 4.6, CRATE_H = 0.7, LID_V = 4.6, LID_S = 2.4, LID_G = 6.5, CHUTE_R = 3, CHUTE_H = 1.5;
+  let crateGeo = null, lidGeo = null, chuteGeo = null, cordGeo = null, crateMat = null, chuteMat = null, cordMat = null, sceneRef = null;
+  const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _sc = new THREE.Vector3(), _ax = new THREE.Vector3(), _eu = new THREE.Euler(), _m2 = new THREE.Matrix4(), _Y = new THREE.Vector3(0, 1, 0);
+  function setM(o, m) { o.matrix.copy(m); o.matrixWorld.copy(m); o.matrixWorldNeedsUpdate = false; o.visible = true; }
+  function dropMeshes(e) {
+    if (!crateGeo || e.m) return;
+    const mk = (o, shadow) => { o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = shadow; o.visible = false; sceneRef.add(o); return o; };
+    e.m = { crate: mk(new THREE.Mesh(crateGeo, crateMat), true), lid: mk(new THREE.Mesh(lidGeo, crateMat), true), chute: mk(new THREE.Mesh(chuteGeo, chuteMat), true), cords: mk(new THREE.LineSegments(cordGeo, cordMat), false) };
+  }
+  function dropUnmesh(e) {
+    if (!e.m) return;
+    for (const k in e.m) sceneRef.remove(e.m[k]);
+    e.m = null;
+  }
+  // a turn that stands something on ground with this slope
+  function onSlope(nx, ny, nz, out) { _v1.set(nx, ny, nz).normalize(); return out.setFromUnitVectors(_Y, _v1); }
+  // what is inside: one good weapon (a bow comes with plenty of arrows), and things to keep you going. The first crate of
+  // a match has a pack in it too.
+  function spill(e, M) {
+    const r = HK.rng(e.seed + 5), wp = ['sword', 'axe', 'spear', 'bow'][Math.floor(r() * 4)];
+    const got = [[wp, 1], ['bandage', 2], ['ration', 2], ['cure', 1]];
+    if (wp === 'bow') got.push(['arrows', 6], ['arrows', 6]); else if (r() < 0.5) got.push(['arrows', 6]);
+    if (events.find(o => o.kind === 'drop') === e) got.push(['backpack', 1]);
+    got.forEach(([type, n], k) => {
+      const a = e.yaw + (k + r() * 0.5) * TAU / got.length, sp = r.range(1.5, 2.5);
+      M.dropItem({ type, n, x: e.x + Math.cos(a) * 0.22, y: e.y + CRATE_H + 0.25, z: e.z + Math.sin(a) * 0.22, v: [Math.cos(a) * sp, r.range(3.2, 4.3), Math.sin(a) * sp], w: [r.range(-7, 7), r.range(-7, 7), r.range(-7, 7)] });
+    });
+  }
+  KIND.drop = {
+    prep(e) {
+      const r = HK.rng(e.seed), wa = r() * TAU;
+      e.yaw = r() * TAU; e.ph = r() * TAU;
+      e.ux = Math.cos(wa); e.uz = Math.sin(wa);          // the wind: it drifts in along it, and its smoke goes with it
+      e.y = W.h(e.x, e.z);
+      W.normal(e.x, e.z, _n); e.nx = _n.x; e.ny = _n.y; e.nz = _n.z;
+      e.yawL = e.yaw + 0.22 * (e.ts - e.ta);              // which way it faces once down (it turns slowly on the way)
+      // where the lid comes down when it bangs off (it goes up and over, and lands upside down)
+      const la = wa + Math.PI + r.range(-0.8, 0.8);
+      e.lx = Math.cos(la); e.lz = Math.sin(la);
+      let gy = e.y;
+      for (let k = 0; k < 2; k++) {
+        e.lt = (LID_V + Math.sqrt(LID_V * LID_V + 4 * LID_G * Math.max(0, e.y + CRATE_H - gy))) / (2 * LID_G);
+        gy = W.h(e.x + e.lx * LID_S * e.lt, e.z + e.lz * LID_S * e.lt);
+      }
+      e.lgy = gy;
+      // where the canopy ends up, collapsed on the ground downwind
+      e.cx = e.x + e.ux * 4.6; e.cz = e.z + e.uz * 4.6; e.cgy = W.h(e.cx, e.cz);
+      // it lies stretched out along the wind: of the two ways round that do that (a half turn changes neither its shape
+      // nor its stripes), the one closer to how it came down, so it does not spin as it settles
+      const wy = Math.atan2(-e.uz, e.ux);
+      e.cyaw = wy + Math.round((e.yawL - wy) / Math.PI) * Math.PI;
+      W.normal(e.cx, e.cz, _n); e.cnx = _n.x; e.cny = _n.y; e.cnz = _n.z;
+      e.landed = e.spilled = false; e.col = null;
+      dropMeshes(e);
+    },
+    step(e, dt, t, M) {
+      if (!e.landed && t >= e.ts) {
+        e.landed = true;
+        e.col = W.addProp({ x: e.x, z: e.z, r: 0.62, y0: e.y - 0.6, y1: e.y + CRATE_H + 0.04, top: true, kind: 'crate' });
+        if (t < e.ts + 1) {
+          HK.emit('sfx', 'thud', e.x, e.y + 0.4, e.z);
+          HK.emit('fx', 'dust', e.x, e.y + 0.3, e.z);
+          const cam = HK.Game.camera.position;
+          if (Math.hypot(cam.x - e.x, cam.z - e.z) < 12) HK.Game.feedback('small');
+          for (const c of M.chars) {
+            if (!c.owned || !c.alive) continue;
+            const d = Math.hypot(c.pos.x - e.x, c.pos.z - e.z);
+            if (d > 1.1 || c.pos.y > e.y + 2.4 || c.pos.y < e.y - 1.2) continue;
+            c.hurt(64, { kind: 'crate', w: 'crate', ax: e.x, az: e.z });
+            if (c.alive && !c.swimming) HK.Combat.setAct(c, 'stagger', { dur: 1.2 });
+            if (c.isLocal) HK.emit('msg', HK.t('The crate comes down right on top of you!'), 'bad');
+          }
+        }
+      }
+      if (!e.spilled && t >= e.ts + 0.55) {
+        e.spilled = true;
+        if (t < e.ts + 2) HK.emit('sfx', 'pop', e.x, e.y + 0.8, e.z);
+        if (M.isHost) spill(e, M);
+      }
+    },
+    draw(e, t, cam) {
+      const m = e.m;
+      if (!m) return;
+      const L = lightK(), far = Math.hypot(cam.x - e.x, cam.z - e.z), land = t >= e.ts;
+      if (!land) {
+        // coming down: hanging under the canopy, drifting in on the wind and swinging, turning slowly
+        const p = clamp((t - e.ta) / (e.ts - e.ta), 0, 1), k = 1 - p, hc = DROP_H * k, calm = smooth(e.ts, e.ts - 1.8, t);
+        const px = e.x - e.ux * 18 * k + Math.sin(t * 0.37 + e.ph) * 1.4 * k, pz = e.z - e.uz * 18 * k + Math.cos(t * 0.31 + e.ph) * 1.4 * k;
+        const sx = 0.1 * Math.sin(t * 1.55 + e.ph) * calm, sz = 0.08 * Math.sin(t * 1.2 + e.ph * 2) * calm, yaw = e.yaw + 0.22 * (t - e.ta);
+        // the rig turns about where the cords meet the canopy
+        _q1.setFromEuler(_eu.set(sx, 0, sz)); _q2.setFromAxisAngle(_Y, yaw); _q1.multiply(_q2);
+        _v1.set(0, -(CRATE_H + HANG), 0).applyQuaternion(_q1);
+        _v2.set(px + _v1.x, e.y + hc + CRATE_H + HANG + _v1.y, pz + _v1.z);
+        _m.compose(_v2, _q1, _sc.set(1, 1, 1));
+        setM(m.crate, _m); setM(m.cords, _m);
+        _m2.makeTranslation(0, CRATE_H, 0); _m2.premultiply(_m); setM(m.lid, _m2);
+        // the canopy shakes out in the first second or so
+        const op = smooth(e.ta, e.ta + 1.4, t), sxz = 0.25 + 0.75 * op + 0.1 * Math.sin(op * Math.PI), sy = 0.55 + 0.45 * op;
+        _m2.compose(_v1.set(0, CRATE_H + HANG, 0), _q3.identity(), _sc.set(sxz, sy, sxz)); _m2.premultiply(_m); setM(m.chute, _m2);
+        m.cords.visible = op > 0.6;
+        if (far < 260) {
+          // the ring where it will land, brighter as it gets close, and its shadow sharpening under it
+          const pulse = 0.75 + 0.25 * Math.sin(t * 5);
+          decal(e.x, e.y + 0.05, e.z, e, 2.3, 1, 0.8, 0.32, (0.3 + 0.55 * p) * pulse, 1, 0.8, 0);
+          decal(e.x, e.y + 0.05, e.z, e, 2.3, 1, 0.75, 0.28, 0.08 + 0.16 * p, 1, 0, 0);
+          if (hc < 40) decal(px, W.h(px, pz) + 0.06, pz, null, 0.75 + hc * 0.06, 0, 0, 0, 0.45 * Math.pow(1 - hc / 40, 2), 0, 0, 0);
+        }
+        return;
+      }
+      // down: the crate on the ground, its lid banged off, the canopy settling downwind
+      onSlope(e.nx, e.ny, e.nz, _q1); _q2.setFromAxisAngle(_Y, e.yawL); _q1.multiply(_q2);
+      _m.compose(_v1.set(e.x, e.y - 0.02, e.z), _q1, _sc.set(1, 1, 1));
+      setM(m.crate, _m);
+      const lt0 = e.ts + 0.55;
+      if (t < lt0) { _m2.makeTranslation(0, CRATE_H, 0); _m2.premultiply(_m); setM(m.lid, _m2); }
+      else {
+        const u = Math.min(t - lt0, e.lt), f = u / e.lt;
+        _ax.set(-e.lz, 0, e.lx); _q3.setFromAxisAngle(_ax, Math.PI * 3 * f); _q3.multiply(_q2);
+        const y = f < 1 ? e.y + CRATE_H + LID_V * u - LID_G * u * u + 0.03 * Math.sin(Math.PI * f) : e.lgy + 0.066;
+        _m2.compose(_v1.set(e.x + e.lx * LID_S * u, y, e.z + e.lz * LID_S * u), _q3, _sc.set(1, 1, 1));
+        setM(m.lid, _m2);
+      }
+      m.cords.visible = false;
+      {
+        // the canopy: it sinks, leans over downwind as the air goes out of it, and settles in a long low heap
+        const u = smooth(e.ts, e.ts + 2.8, t), y0 = e.y + CRATE_H + HANG;
+        onSlope(lerp(0, e.cnx, u), lerp(1, e.cny, u), lerp(0, e.cnz, u), _q3);
+        _ax.set(e.uz, 0, -e.ux); _q2.setFromAxisAngle(_ax, -0.9 * Math.sin(Math.PI * u)); _q3.premultiply(_q2);
+        _q2.setFromAxisAngle(_Y, lerp(e.yawL, e.cyaw, u)); _q3.multiply(_q2);
+        _m2.compose(_v1.set(lerp(e.x, e.cx, u), lerp(y0, e.cgy + 0.02, Math.pow(u, 1.5)), lerp(e.z, e.cz, u)), _q3, _sc.set(lerp(1, 1.32, u), lerp(1, 0.17, u), lerp(1, 0.7, u)));
+        setM(m.chute, _m2);
+      }
+      if (far > 340) return;
+      // dust thrown up as it lands
+      if (t < e.ts + 2.4 && far < 160) {
+        const u = (t - e.ts) / 2.4;
+        for (let j = 0; j < 12; j++) {
+          const a = j * TAU / 12 + hash(j, 9, 55), r0 = 0.8 + 3.4 * Math.sqrt(u), x = e.x + Math.cos(a) * r0, z = e.z + Math.sin(a) * r0, s = 0.8 + 1.9 * u;
+          puff(x, W.h(x, z) + 0.25 + 0.5 * u, z, s, s * 0.7, 0.55 * L, 0.48 * L, 0.38 * L, 0.5 * (1 - u) * (1 - u), 0, 3);
+        }
+      }
+      // a flare in the crate: yellow smoke going up and away on the wind, to be seen from far off
+      const t0 = e.ts + 0.6, env = smooth(t0, t0 + 1.2, t) * (1 - smooth(e.te - 4, e.te + 8, t));
+      if (env < 0.003) return;
+      const n = lowQ() ? 28 : 56, life = 14, el = t - t0;
+      for (let j = 0; j < n; j++) {
+        const born = j * life / n;
+        if (el < born) continue;
+        const age = (el - born) % life, h1 = hash(j, 7, 53), h2 = hash(j, 8, 53), f = age / life, dr = 0.22 * Math.pow(age, 1.45);
+        const x = e.x + e.ux * dr + Math.sin(age * 0.9 + j) * 0.22 * age * h1, z = e.z + e.uz * dr + Math.cos(age * 0.8 + j * 1.7) * 0.22 * age * h2;
+        const y = e.y + CRATE_H + 0.25 + age * (2.6 - 0.08 * age), s = 0.6 + 0.5 * age + 0.35 * h1;
+        const a = 0.74 * Math.pow(1 - f, 1.1) * smooth(0, 0.6, age) * env;
+        puff(x, y, z, s, s, lerp(1, 0.92, f) * L, lerp(0.74, 0.84, f) * L, lerp(0.14, 0.55, f) * L, a, 0, 3);
+      }
+      const fl = 0.75 + 0.25 * Math.sin(t * 31) * Math.sin(t * 17.3);
+      puff(e.x, e.y + CRATE_H + 0.12, e.z, 0.75, 0.75, 1, 0.45, 0.14, 0.85 * fl * env, 1, 0);
+    }
+  };
+
   // ================================================================== drawing
   // Soft round sprites ("puffs": steam, smoke, flame, sparks), flat ones laid on the ground ("decals": scorch marks,
   // vent mouths, firelight), the crows, the rain, the storm's curtain and cloud, and the bolts. Puffs and decals are
@@ -1143,6 +1367,7 @@
   }
   A.build = function (scene) {
     puffMesh = spriteMesh(MAXP, false); decMesh = spriteMesh(MAXD, true);
+    buildCrate(scene);
     pPos = puffMesh.at.iPos.array; pPar = puffMesh.at.iPar.array; pCol = puffMesh.at.iCol.array;
     dPos = decMesh.at.iPos.array; dPar = decMesh.at.iPar.array; dCol = decMesh.at.iCol.array; dNrm = decMesh.at.iNrm.array;
     scene.add(decMesh); scene.add(puffMesh);
@@ -1220,6 +1445,46 @@
     scene.add(boltMesh);
   };
 
+  // the supply crate (KIND.drop): a plank box with iron corners, canvas straps and a painted band; its lid; a striped
+  // canopy; and the cords between them (eight from the canopy's edge to a knot, four from the knot to the corners)
+  function buildCrate(scene) {
+    sceneRef = scene;
+    const G = HK.Geo, P = (g, c) => G.paint(g, c), w1 = col(0x8c6642), w2 = col(0x7a5636), w3 = col(0x94704a), hollow = col(0x24180e), iron = col(0x3a3e45), canvas = col(0x4a4636), band = col(0xd8582a);
+    const cp = [];
+    [w1, w2, w3].forEach((c, i) => cp.push(G.place(P(G.box(1.04, 0.215, 0.72), i < 2 ? c : (x, y, z, nx, ny, nz, o) => o.copy(ny > 0.9 ? hollow : c)), 0, 0.1125 + i * 0.225, 0)));
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) cp.push(G.place(P(G.box(0.08, 0.7, 0.08), iron), sx * 0.5, 0.35, sz * 0.34));
+    for (const sx of [-1, 1]) cp.push(G.place(P(G.box(0.07, 0.705, 0.73), canvas), sx * 0.3, 0.352, 0));
+    cp.push(G.place(P(G.box(0.36, 0.24, 0.725), band), 0, 0.36, 0));
+    for (const sz of [-1, 1]) cp.push(G.place(P(G.box(1.0, 0.035, 0.05), w2), 0, 0.685, sz * 0.335));
+    for (const sx of [-1, 1]) cp.push(G.place(P(G.box(0.05, 0.035, 0.67), w2), sx * 0.495, 0.685, 0));
+    crateGeo = G.merge(cp);
+    lidGeo = G.merge([G.place(P(G.box(1.06, 0.06, 0.74), w3), 0, 0.03, 0)].concat([-1, 1].map(sx => G.place(P(G.box(0.072, 0.066, 0.75), canvas), sx * 0.3, 0.033, 0))));
+    crateMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+    // the canopy: a cap of a sphere, squashed to a dome, in sixteen gores of orange and cream
+    const TH = 1.25, cg = new THREE.SphereGeometry(1, 16, 6, 0, TAU, 0, TH).toNonIndexed();
+    cg.deleteAttribute('uv');
+    const cpos = cg.attributes.position, ccol = new Float32Array(cpos.count * 3), gA = col(0xc9532a), gB = col(0xdcd2bb), c0 = Math.cos(TH);
+    for (let i = 0; i < cpos.count; i += 3) {
+      const ax = cpos.getX(i) + cpos.getX(i + 1) + cpos.getX(i + 2), az = cpos.getZ(i) + cpos.getZ(i + 1) + cpos.getZ(i + 2);
+      const c = Math.floor((Math.atan2(az, ax) + Math.PI) / TAU * 16) % 2 ? gA : gB;
+      for (let j = i; j < i + 3; j++) { const k = 0.74 + 0.26 * (cpos.getY(j) - c0) / (1 - c0); ccol[j * 3] = c.r * k; ccol[j * 3 + 1] = c.g * k; ccol[j * 3 + 2] = c.b * k; }
+    }
+    cg.setAttribute('color', new THREE.BufferAttribute(ccol, 3));
+    const ky = CHUTE_H / (1 - Math.cos(TH));
+    cg.scale(CHUTE_R / Math.sin(TH), ky, CHUTE_R / Math.sin(TH));
+    cg.translate(0, -Math.cos(TH) * ky, 0);
+    cg.computeBoundingSphere();
+    chuteGeo = cg;
+    chuteMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+    const cv = [], kn = CRATE_H + 1.25, top = CRATE_H + HANG;
+    for (let k = 0; k < 8; k++) { const a = (k + 0.5) * TAU / 8; cv.push(Math.cos(a) * CHUTE_R, top, Math.sin(a) * CHUTE_R, 0, kn, 0); }
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) cv.push(0, kn, 0, sx * 0.5, CRATE_H, sz * 0.34);
+    cordGeo = new THREE.BufferGeometry();
+    cordGeo.setAttribute('position', new THREE.Float32BufferAttribute(cv, 3));
+    cordGeo.computeBoundingSphere();
+    cordMat = new THREE.LineBasicMaterial({ color: 0x2b2822 });
+    void scene;
+  }
   // how much was drawn last frame (for measuring)
   A.counts = () => ({ puffs: nP, decals: nD, birds: nB });
 
@@ -1230,8 +1495,9 @@
     nP = 0; nD = 0; nB = 0; A.dark = 0; A.gale = 0; W.galeU.uGale.value.w = 0;
     puffMesh.material.uniforms.time.value = decMesh.material.uniforms.time.value = t; W.burnU.uBurnT.value = t;
     curtain.visible = lid.visible = false;
+    if (!live) for (const e of events) if (e.m) for (const k in e.m) e.m[k].visible = false;
     if (live) {
-      for (let i = 0; i < events.length; i++) { const e = events[i]; if (e.placed && !e.done && t >= e.ta) KIND[e.kind].draw(e, t, cam); }
+      for (let i = 0; i < events.length; i++) { const e = events[i]; if (e.placed && (!e.done || e.m) && t >= e.ta) KIND[e.kind].draw(e, t, cam); }
       // where lightning has been: blasted black ground, smoking for a moment
       for (let i = 0; i < scorch.length; i++) {
         const s = scorch[i], age = t - s.t0;
