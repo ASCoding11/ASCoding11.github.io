@@ -279,7 +279,8 @@
       if (l > 1e-5) { _n.multiplyScalar(1 / l); const vn = it.vel.dot(_n); if (vn < 0) it.vel.addScaledVector(_n, -1.35 * vn); it.ang.multiplyScalar(0.7); }
     }
     // water slows things and they sink to the bottom
-    if (it.pos.y < W.WATER_Y && W.h(it.pos.x, it.pos.z) < W.WATER_Y) { it.vel.multiplyScalar(1 - 3.2 * dt); it.vel.y += GRAV * 0.55 * dt; it.ang.multiplyScalar(1 - 3 * dt); }
+    const lv = W.levelAt(it.pos.x, it.pos.z);
+    if (it.pos.y < lv && W.h(it.pos.x, it.pos.z) < lv) { it.vel.multiplyScalar(1 - 3.2 * dt); it.vel.y += GRAV * 0.55 * dt; it.ang.multiplyScalar(1 - 3 * dt); }
     it.ang.multiplyScalar(1 - (contacts ? 5 : 0.4) * dt);
     if (contacts) { it.vel.x *= 1 - 2.2 * dt; it.vel.z *= 1 - 2.2 * dt; }
     if (contacts && it.vel.lengthSq() < 0.05 && it.ang.lengthSq() < 0.5) { it.restT += dt; if (it.restT > 0.35) { it.state = 0; it.vel.set(0, 0, 0); it.ang.set(0, 0, 0); if (it.mine) HK.emit('itemRest', it); } }

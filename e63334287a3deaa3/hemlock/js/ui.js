@@ -164,6 +164,7 @@
         '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.', '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.',
         '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.',
         '<b>Stampede.</b> Wild oxen charge through in three groups, each down a lane lit on the ground. Step out of the lane, climb, or tuck in right behind a big rock.',
+        '<b>Flash flood.</b> A pond swells into a lake, and a whirlpool opens in the middle: if you swim, its current carries you round, and its eye drags you under. Get to high ground, or up a tree, before the water rises.',
         '<b>Supply crates</b> of good gear drift down a few times a match. Yellow smoke marks where. Do not stand under one.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else {
       h = '<h3>' + L('Staying alive') + '</h3>' + ['A swing must pass through someone to hurt them. Raise your guard as a blade comes in. Raise it at the last moment and you <b>parry</b>: they stagger, and your next cut is quick.',
@@ -370,7 +371,7 @@
       // a stampede: in the lane of a group still to come (and how long until it gets here), or out of the way
       const eta = hz.kind === 'herd' ? HK.Arena.herdAt(hz, hp.x, hp.z, tn) : null;
       if (hz.kind === 'herd' && (eta != null || dist < hz.r)) set('hazLine', 'text', L(d.name) + ' · ' + (eta != null ? L('in its path') + (eta > 0.5 ? ' · ' + Math.ceil(eta) + ' s' : '') : L('out of its path') + (secs > 0 ? ' · ' + secs + ' s' : '')));
-      else set('hazLine', 'text', L(d.name) + (hz.kind === 'pack' ? (secs > 0 ? ' · ' + far + ' · ' + secs + ' s' : ' · ' + L('on the hunt')) : inside ? ' · ' + L('you are in it') + (secs > 0 ? ' · ' + secs + ' s' : '') : ' · ' + far + (secs > 0 ? ' · ' + secs + ' s' : '')));
+      else set('hazLine', 'text', L(d.name) + (hz.kind === 'pack' ? (secs > 0 ? ' · ' + far + ' · ' + secs + ' s' : ' · ' + L('on the hunt')) : inside ? ' · ' + L('you are in it') + (secs > 0 ? ' · ' + secs + ' s' : '') : ' · ' + (hz.kind === 'flood' && dist < hz.r ? L('on high ground') : far) + (secs > 0 ? ' · ' + secs + ' s' : '')));
       set('hazLine', 'cls', inside || eta != null ? 'bad' : '');
     } else if ((gf = M.phase === 'play' ? HK.Arena.gift(hp.x, hp.z, tn) : null)) {
       const secs = Math.ceil(gf.ts - tn), under = secs > 0 && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === gf;

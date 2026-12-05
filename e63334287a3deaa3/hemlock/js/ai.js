@@ -22,6 +22,9 @@
     const tt = W.nearestTree(o.pos.x, o.pos.z, 2.5);
     return tt && Math.abs(o.pos.y - tt.perchY) < 0.4 && Math.hypot(o.pos.x - tt.x, o.pos.z - tt.z) < tt.perchR + 0.3 ? tt : null;
   }
+  // something the arena has let loose at this tree that should send me down it (or keep me from going up): a flood
+  // doesn't, once I am off the ground
+  function treeHot(c, tr, t) { const e = HK.Arena.unsafe(tr.x, tr.z, t, 4); return !!e && !(e.kind === 'flood' && (c.climb || c.onPlat)); }
   // up this tree, or on the way up or down it
   const onTree = (o, tt) => !!o && o.alive && ((o.climb && o.climb.tree === tt) || perchOf(o) === tt);
 
@@ -30,7 +33,7 @@
   // carries on with what it was doing until that danger hurts it, or is plainly about to (a herd a couple of seconds
   // off), and runs like the rest from then on. Decided once per bot and danger. They all know to keep out from under a
   // crate.
-  const OUCH = { storm: 'bolt', vents: 'vent', fire: 'fire', flock: 'flock', pack: 'bite', gale: 'tree', herd: 'herd' };
+  const OUCH = { storm: 'bolt', vents: 'vent', fire: 'fire', flock: 'flock', pack: 'bite', gale: 'tree', herd: 'herd', flood: 'whirl' };
   function heeds(c, ai, e, t) {
     if (!OUCH[e.kind]) return true;
     const k = ai.knows || (ai.knows = {});
@@ -38,6 +41,7 @@
     if (k[e.i]) return true;
     let seen = c.ouchK === OUCH[e.kind] && t - c.ouchT < 4;
     if (!seen && e.kind === 'herd') { const eta = HK.Arena.herdAt(e, c.pos.x, c.pos.z, t); seen = eta != null && eta < 2.2; }
+    if (!seen && e.kind === 'flood') seen = c.swimming;                  // out of their depth in it
     if (seen) k[e.i] = 1;
     return seen;
   }
@@ -158,7 +162,7 @@
     // up a tree (or on the way up or down one): that plan stands until it is done, unless the wall, the arena or hunger
     // says otherwise, or someone climbs up after me
     if (ai.state === 'tree' || ai.state === 'perch' || ai.state === 'down') {
-      const tr = ai.tree, leave = c.inFog || dz0 > zone.r - Math.min(5, zone.r * 0.2) || mustMove || !tr || !!HK.Arena.unsafe(tr.x, tr.z, t, 4);
+      const tr = ai.tree, leave = c.inFog || dz0 > zone.r - Math.min(5, zone.r * 0.2) || mustMove || !tr || treeHot(c, tr, t);
       if (ai.state === 'tree' && (leave || t - ai.treeAt > 10 || (ai.treeWhy === 'after' && !onTree(ai.quarry, tr)))) { ai.state = c.climb ? 'down' : 'roam'; ai.hasGoal = false; return; }
       if (ai.state === 'perch') {
         // something below that would have me the moment I touch the ground: anything still after me, a boar close
@@ -361,7 +365,7 @@
     else if ((ai.probe++) % 5 === 0 && d > 1.5) {
       const fx = Math.sin(yaw), fz = Math.cos(yaw);
       const hit = W.ray(c.pos.x, c.pos.y + 0.9, c.pos.z, fx, 0, fz, 2.4, 0.35, 0.4), solid = hit < 2.4 && W.rayKind !== 'ground';
-      const wet = W.h(c.pos.x + fx * 5, c.pos.z + fz * 5) < -0.7, steep = W.h(c.pos.x + fx * 2.2, c.pos.z + fz * 2.2) - c.pos.y > 1.7;
+      const wet = W.waterDepth(c.pos.x + fx * 5, c.pos.z + fz * 5) > 0.7, steep = W.h(c.pos.x + fx * 2.2, c.pos.z + fz * 2.2) - c.pos.y > 1.7;
       // something the arena has let loose lies ahead (and I am not already in it): go round, like round a pond
       const tn = HK.Match.time(), hot = !ai.hzIn && !solid && !wet && !!HK.Arena.unsafe(c.pos.x + fx * 9, c.pos.z + fz * 9, tn, 3);
       if (solid || wet || steep || hot) {
@@ -647,7 +651,7 @@
     const k = KIND[a.kind];
     // don't wade into ponds
     const fx = Math.sin(yaw), fz = Math.cos(yaw);
-    if (speed > 0 && W.h(a.pos.x + fx * 2.5, a.pos.z + fz * 2.5) < -0.35) yaw += 1.4;
+    if (speed > 0 && W.waterDepth(a.pos.x + fx * 2.5, a.pos.z + fz * 2.5) > 0.35) yaw += 1.4;
     const dy = HK.angDiff(yaw, a.yaw), mt = k.turn * dt * (speed > 3 ? 1 : 1.6);
     a.yaw = HK.wrap(a.yaw + clamp(dy, -mt, mt));
     a.speed = HK.damp(a.speed, speed, 5, dt);

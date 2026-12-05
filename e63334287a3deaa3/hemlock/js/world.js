@@ -77,7 +77,17 @@
     out.set(W.h(x - e, z) - W.h(x + e, z), 2 * e, W.h(x, z - e) - W.h(x, z + e));
     return out.normalize();
   };
-  W.waterDepth = (x, z) => Math.max(0, W.WATER_Y - W.h(x, z));
+  // The water's surface: the ponds' level (WATER_Y), or higher inside a flash flood (arena.js sets W.flood to
+  // { x, z, r2, y, dip, e2, c0 } while one has the water up: everywhere within that circle, the water is at y)
+  W.flood = null;
+  W.levelAt = (x, z) => {
+    const f = W.flood;
+    if (!f || f.y <= W.WATER_Y) return W.WATER_Y;
+    const dx = x - f.x, dz = z - f.z, d2 = dx * dx + dz * dz;
+    // (and where a whirlpool is spinning, sunk into its funnel: deepest at the eye, e2 its radius squared)
+    return d2 >= f.r2 ? W.WATER_Y : f.dip > 0 ? f.y - f.dip * (f.e2 / (d2 + f.e2) - f.c0) / (1 - f.c0) : f.y;
+  };
+  W.waterDepth = (x, z) => Math.max(0, W.levelAt(x, z) - W.h(x, z));
   // how wooded a spot is, 0 (meadow) to 1 (deep forest)
   W.forest = function (x, z) {
     const d = Math.hypot(x, z);

@@ -130,7 +130,8 @@
     this.pitch = inp.pitch;
     const depth = W.waterDepth(this.pos.x, this.pos.z);
     const wasSwim = this.swimming;
-    this.swimming = depth > (wasSwim ? T.SWIM_DEPTH - 0.15 : T.SWIM_DEPTH) && this.pos.y < W.WATER_Y - 0.6;
+    const lvl = W.levelAt(this.pos.x, this.pos.z);
+    this.swimming = depth > (wasSwim ? T.SWIM_DEPTH - 0.15 : T.SWIM_DEPTH) && this.pos.y < lvl - 0.6;
     this.crouch = inp.crouch && this.grounded && !this.swimming;
     let speed = T.WALK;
     const idleAct = a.type === 'idle';
@@ -164,7 +165,7 @@
     if (this.swimming) {
       this.stamina = Math.max(0, this.stamina - T.STAM_SWIM * dt); this.stamT = T.STAM_DELAY;
       if (this.stamina <= 0) this.hurt(5 * dt, { kind: 'drown', w: 'water' }, true);
-      const ty = W.WATER_Y - 1.33;
+      const ty = lvl - 1.33;
       this.pos.y = damp(this.pos.y, ty, 6, dt); this.vel.y = 0; this.grounded = false;
       this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt;
       W.collide(this.pos, T.RADIUS, this.pos.y, this.pos.y + T.HEIGHT);

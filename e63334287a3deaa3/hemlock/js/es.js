@@ -71,7 +71,7 @@
     'GO': '¡YA!',
     'You are in the fog. Get back inside the wall.': 'Estás en la niebla. Vuelve adentro del muro.',
     'The fog is closing in': 'La niebla se está cerrando', 'Fog closes in {t}': 'La niebla se cierra en {t}', 'The fog has closed': 'La niebla ya se cerró',
-    'on the hunt': 'de caza', 'you are in it': 'estás dentro', 'in its path': 'en su camino', 'out of its path': 'fuera de su camino',
+    'on the hunt': 'de caza', 'you are in it': 'estás dentro', 'in its path': 'en su camino', 'out of its path': 'fuera de su camino', 'on high ground': 'en terreno alto',
     '{m} m {dir}': '{m} m al {dir}', '{m} m to the {dir}': '{m} m al {dir}', 'right on top of you': 'justo encima de ti',
     'south': 'sur', 'south-east': 'sureste', 'east': 'este', 'north-east': 'noreste', 'north': 'norte', 'north-west': 'noroeste', 'west': 'oeste', 'south-west': 'suroeste',
     'S': 'S', 'SE': 'SE', 'E': 'E', 'NE': 'NE', 'N': 'N', 'NW': 'NO', 'W': 'O', 'SW': 'SO',
@@ -130,6 +130,8 @@
       '<b>Vendaval.</b> Los árboles se mecen y caen con el viento donde marca una franja de luz. El campo abierto es seguro.',
     '<b>Stampede.</b> Wild oxen charge through in three groups, each down a lane lit on the ground. Step out of the lane, climb, or tuck in right behind a big rock.':
       '<b>Estampida.</b> Reses salvajes cruzan a la carga en tres grupos, cada uno por un carril marcado con luz en el suelo. Sal del carril, trepa o ponte justo detrás de una roca grande.',
+    '<b>Flash flood.</b> A pond swells into a lake, and a whirlpool opens in the middle: if you swim, its current carries you round, and its eye drags you under. Get to high ground, or up a tree, before the water rises.':
+      '<b>Crecida repentina.</b> Una laguna crece hasta volverse un lago, y en el medio se abre un remolino: si nadas, su corriente te hace girar, y el centro te arrastra al fondo. Sube a terreno alto o a un árbol antes de que suba el agua.',
     '<b>Supply crates</b> of good gear drift down a few times a match. Yellow smoke marks where. Do not stand under one.':
       'Unas cuantas veces por partida bajan <b>cajas de suministros</b> con equipo bueno. Un humo amarillo marca dónde. No te quedes debajo.',
     'Staying alive': 'Seguir con vida',
@@ -211,6 +213,11 @@
     'A herd is stampeding through. Get out of its lane, up a tree, or right behind a big rock.': 'Viene una manada en estampida. Sal de su carril, sube a un árbol o ponte justo detrás de una roca grande.',
     'Trampled! Get out of the lane, up a tree, or tuck in right behind a big rock.': '¡La manada te pasó por encima! Sal del carril, sube a un árbol o ponte justo detrás de una roca grande.',
     '{name} was trampled by the herd': 'La manada arrolló a {name}',
+    'Flash flood': 'Crecida repentina', 'A pond is overflowing': 'Una laguna se está desbordando',
+    'The water is rising and a whirlpool is opening. Get to high ground, or up a tree, and stay out of the water.': 'El agua está subiendo y se está abriendo un remolino. Sube a terreno alto o a un árbol, y no te metas al agua.',
+    'The water wakes you. Get to high ground!': 'El agua te despierta. ¡Sube a terreno alto!',
+    'The whirlpool has you! Swim out, hard!': '¡El remolino te atrapó! ¡Nada hacia afuera con todas tus fuerzas!',
+    '{name} was pulled under by the whirlpool': 'El remolino se tragó a {name}',
     'Hidden': 'Fuera de vista',
     'Hidden in the bush. Keep still and they will walk right past; moving gives you away up close, and so does a blow.': 'Estás en el arbusto, fuera de vista. Sin moverte, pasarán de largo; si te mueves, te verán de cerca, y un golpe también te delata.',
     'Supply crate': 'Caja de suministros', 'A supply crate is coming down': 'Está bajando una caja de suministros',
