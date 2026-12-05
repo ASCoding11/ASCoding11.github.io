@@ -6,10 +6,10 @@
    off Macs because Control+W closes the browser tab on Windows and Chromebooks, and a page can't stop that.
    Both: C crouch (toggle; while sprinting it slides), Z prone (toggle), E plant / pick up, F melee, G grenade,
    R reload, T inspect, M map, V ping, 1 and 2 pick a weapon, Q or the mouse wheel swaps, Tab or Caps Lock status,
-   Esc pause. */
+   Esc pause. Behind a scope the sprint key holds your breath (on a touch screen, the Steady button). */
 (function () {
   'use strict';
-  const MO = window.MO, I = MO.input = { mx: 0, my: 0, lx: 0, ly: 0, fire: false, aim: false, sprint: false, crouch: false, prone: false, use: false, status: false, jumpP: false, reloadP: false, pauseP: false, slideP: false, meleeP: false, nadeP: false, inspectP: false, mapP: false, pingP: false, swapP: false, slotP: 0, locked: false, active: false };
+  const MO = window.MO, I = MO.input = { mx: 0, my: 0, lx: 0, ly: 0, fire: false, aim: false, sprint: false, steady: false, crouch: false, prone: false, use: false, status: false, jumpP: false, reloadP: false, pauseP: false, slideP: false, meleeP: false, nadeP: false, inspectP: false, mapP: false, pingP: false, swapP: false, slotP: 0, locked: false, active: false };
   const keys = {}, K = (c) => !!keys[c];
   let canvas, aimToggle = false, mouseAim = false, capsOn = false;
   const mac = () => MO.settings.keys === 'mac';
@@ -66,7 +66,7 @@
     }
   };
   I.endFrame = () => { I.lx = 0; I.ly = 0; I.jumpP = false; I.reloadP = false; I.pauseP = false; I.slideP = false; I.meleeP = false; I.nadeP = false; I.inspectP = false; I.mapP = false; I.pingP = false; I.swapP = false; I.slotP = 0; };
-  I.reset = () => { I.fire = false; I.aim = false; mouseAim = false; I.crouch = false; I.prone = false; I.use = false; I.status = false; aimToggle = false; I.endFrame(); };
+  I.reset = () => { I.fire = false; I.aim = false; I.steady = false; mouseAim = false; I.crouch = false; I.prone = false; I.use = false; I.status = false; aimToggle = false; I.endFrame(); };
 
   // ---- touch
   const stick = { on: false, id: -1, ox: 0, oy: 0 }, look = { id: -1, x: 0, y: 0 };
@@ -82,7 +82,7 @@
     btn('t-aim', () => { aimToggle = !aimToggle; I.aim = aimToggle; document.getElementById('t-aim').classList.toggle('held', aimToggle); });
     btn('t-reload', () => { I.reloadP = true; }); btn('t-jump', () => { I.jumpP = true; });
     btn('t-crouch', () => { I.crouch = !I.crouch; document.getElementById('t-crouch').classList.toggle('held', I.crouch); });
-    btn('t-use', () => { I.use = true; }, () => { I.use = false; }); btn('t-nade', () => { I.nadeP = true; }); btn('t-map', () => { I.mapP = true; }); btn('t-swap', () => { I.swapP = true; }); btn('t-pause', () => { I.pauseP = true; });
+    btn('t-use', () => { I.use = true; }, () => { I.use = false; }); btn('t-steady', () => { I.steady = true; }, () => { I.steady = false; }); btn('t-nade', () => { I.nadeP = true; }); btn('t-map', () => { I.mapP = true; }); btn('t-swap', () => { I.swapP = true; }); btn('t-pause', () => { I.pauseP = true; });
     ui.addEventListener('pointerdown', (e) => {
       if (!I.active || e.target !== ui) return; e.preventDefault();
       if (e.clientX < innerWidth * 0.42 && stick.id < 0) { stick.id = e.pointerId; stick.on = true; stick.ox = e.clientX; stick.oy = e.clientY; base.style.left = e.clientX + 'px'; base.style.top = e.clientY + 'px'; base.classList.add('on'); nub.style.transform = 'translate(-50%,-50%)'; }

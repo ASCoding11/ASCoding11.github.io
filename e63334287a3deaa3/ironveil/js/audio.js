@@ -306,6 +306,38 @@
     k.add(d, clack(k, k.j(1050), 0.018, 160), 1, 0.245);             // forward on the spring
     return d;
   });
+  // the scoped bolt-action rifle: one heavy shot that rolls round the houses (no bolt of its own: the hand works it)...
+  S('shot_rifle', { vars: 3, prio: 3, vol: 1, jit: 0.025, peak: 0.95 }, function (k) {
+    const len = 1.9, d = gunDry(k, len, { crackHp: 2600, crackTau: 0.0018, crack: 1.25, snapF: 3000, snapTau: 0.009, snap: 0.7,
+      t0: 150, t1: 48, tf: 0.035, thumpTau: 0.09, thump: 1, bodyF: 820, bodyTau: 0.035, body: 0.9, lowF: 300, lowTau: 0.07, low: 0.95, drive: 2.6, lo: 0.6 });
+    D.norm(d);
+    const L = d.slice(), R = d.slice(), s = slap(k, d, 1300);
+    k.add(L, gunTail(k, 1.7, 0.42, 2400, 380), 0.26, 0.012); k.add(R, gunTail(k, 1.7, 0.42, 2400, 380), 0.26, 0.012);
+    k.add(L, s, 0.2, k.j(0.16)); k.add(R, s, 0.12, k.j(0.19)); k.add(R, s, 0.14, k.j(0.31)); k.add(L, s, 0.08, k.j(0.42)); k.add(L, s, 0.05, 0.62); k.add(R, s, 0.05, 0.66);      // echoes off the houses, further and softer
+    return [L, R];
+  });
+  // ...and the bolt in two halves: up and back (the case flies out), then forward and down
+  S('bolt_up', { prio: 2, vol: 0.55, peak: 0.85 }, function (k) {
+    const d = k.buf(0.38);
+    k.add(d, clack(k, k.j(2300), 0.006), 0.45);                      // the handle lifts off its notch
+    k.add(d, scrape(k, 0.16, 1300, 2300, 1.6), 0.4, 0.08);           // back along the receiver
+    k.add(d, clack(k, k.j(1150), 0.016, 190), 0.8, 0.235);           // against the stop
+    return d;
+  });
+  S('bolt_down', { prio: 2, vol: 0.55, peak: 0.85 }, function (k) {
+    const d = k.buf(0.38);
+    k.add(d, scrape(k, 0.14, 2200, 1500, 1.6), 0.38);                // forward, taking a round off the magazine
+    k.add(d, clack(k, k.j(980), 0.02, 160), 0.9, 0.13);              // into the chamber
+    k.add(d, clack(k, k.j(2500), 0.005), 0.5, 0.22);                 // the handle turns down and locks
+    return d;
+  });
+  // holding your breath behind the scope, and letting it go
+  S('breath_in', { prio: 1, vol: 0.32, peak: 0.6 }, function (k) {
+    const b = k.noise(0.6); k.env(b, [[0, 0], [0.12, 0.7], [0.38, 1], [0.6, 0]]); k.bp(b, k.j(1500, 0.1), 0.7); k.lp(b, 4200); return D.norm(b);
+  });
+  S('breath_out', { prio: 1, vol: 0.32, peak: 0.6 }, function (k) {
+    const b = k.noise(0.9); k.env(b, [[0, 0], [0.05, 1], [0.3, 0.55], [0.9, 0]]); k.bp(b, k.j(900, 0.1), 0.6); k.lp(b, 3000); return D.norm(b);
+  });
   function rustle(k, sec, f, bumps) {
     const b = k.noise(sec), pts = [[0, 0]];
     for (let i = 0; i < bumps; i++) { const t = (i + 0.5) / bumps * sec * 0.85; pts.push([t - sec * 0.3 / bumps, k.r(0.05, 0.3)], [t, k.r(0.5, 1)]); }

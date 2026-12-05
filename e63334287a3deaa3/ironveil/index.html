@@ -79,6 +79,20 @@ body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
 #ads u{position:absolute;left:-14px;top:-7px;width:28px;height:19px;border:2px solid rgba(236,228,206,.85);border-top:0;border-radius:0 0 11px 11px;box-shadow:0 2px 0 -1px rgba(0,0,0,.5),inset 0 -1px 0 rgba(0,0,0,.35)}
 #ads u::before,#ads u::after{content:'';position:absolute;top:-1px;width:6px;height:2px;background:rgba(236,228,206,.85)}#ads u::before{left:-7px}#ads u::after{right:-7px}
 #ads i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#ffd36b;box-shadow:0 0 0 1.5px rgba(0,0,0,.75),0 0 7px rgba(255,190,80,.85)}
+/* the sniper's scope: a black mask round the lens, the edge of the lens darkened, a fine cross with heavy bars from the
+   sides and a pointed post from below whose tip is the aim; under it, how to hold your breath and how much is left */
+#scope{position:absolute;inset:0;pointer-events:none;opacity:0;overflow:hidden}
+#scope .sc-l{position:absolute;left:50%;top:50%;width:94vmin;height:94vmin;margin:-47vmin 0 0 -47vmin;border-radius:50%;overflow:hidden;box-shadow:0 0 0 100vmax #000,inset 0 0 5vmin 1.4vmin rgba(0,0,0,.9),inset 0 0 1vmin .3vmin #000;background:radial-gradient(circle,rgba(0,0,0,0) 60%,rgba(8,12,18,.2) 86%,rgba(0,0,0,.5) 100%)}
+#scope .sc-l i{position:absolute;background:#040404}
+#scope .sc-h{left:0;right:0;top:50%;height:1.5px;margin-top:-.75px}
+#scope .sc-hl,#scope .sc-hr{top:50%;height:7px;margin-top:-3.5px;width:31%}#scope .sc-hl{left:0}#scope .sc-hr{right:0}
+#scope .sc-v{left:50%;top:0;width:1.5px;margin-left:-.75px;height:50%}
+#scope .sc-post{left:50%;bottom:0;width:7px;margin-left:-3.5px;height:50%;clip-path:polygon(0 2.6%,50% 0,100% 2.6%,100% 100%,0 100%)}
+#scope .sc-hint{position:absolute;left:50%;bottom:calc(var(--gb) + 30px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(228,220,198,.78);text-shadow:0 1px 2px #000;white-space:nowrap;transition:opacity .2s}
+#scope .sc-br{position:absolute;left:50%;bottom:calc(var(--gb) + 18px);width:132px;height:3px;margin-left:-66px;background:rgba(228,220,198,.16)}
+#scope .sc-br s{display:block;height:100%;width:100%;background:rgba(228,220,198,.78);transform-origin:left center}#scope .sc-br.gasp s{background:#c0503a}
+body.touch #scope .sc-hint{bottom:auto;top:calc(var(--gt) + 84px);font-size:11px}body.touch #scope .sc-br{bottom:auto;top:calc(var(--gt) + 104px)}
+@media (orientation:portrait){body.touch #scope .sc-hint{top:calc(var(--gt) + 112px)}body.touch #scope .sc-br{top:calc(var(--gt) + 132px)}}
 #hitm{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;opacity:0}
 #hitm::before,#hitm::after{content:'';position:absolute;left:12px;top:0;width:2px;height:26px;background:linear-gradient(var(--ink) 0 32%,transparent 32% 68%,var(--ink) 68%)}
 #hitm::before{transform:rotate(45deg)}#hitm::after{transform:rotate(-45deg)}
@@ -145,6 +159,7 @@ body.touch #touch.on{display:block}
 #t-pause{right:var(--gr);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:16px}
 #t-swap{right:var(--gr);top:calc(var(--gt) + 50px);width:104px;height:48px;border-radius:6px;border-color:transparent;background:none;font-size:0}
 #t-map{right:calc(var(--gr) + 50px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.04em}
+#t-steady{left:calc(var(--gl) + 18px);bottom:calc(var(--gb) + 168px);width:72px;height:72px;display:none;border-color:var(--brass);color:var(--brass)}#t-steady.show{display:block}
 body.touch .h-ammo{bottom:auto;top:calc(var(--gt) + 50px)}body.touch .h-ammo b{font-size:34px}body.touch .h-ammo .pips{display:none}
 body.touch .h-hp{bottom:auto;top:calc(var(--gt) + 64px)}body.touch #radio{bottom:auto;top:calc(var(--gt) + 110px)}
 body.touch .h-prompt kbd{display:none}
@@ -214,6 +229,7 @@ body.touch .t-keys{display:none}
 <body>
 <div id="app">
   <canvas id="view" tabindex="0"></canvas>
+  <div id="scope" aria-hidden="true"><div class="sc-l"><i class="sc-h"></i><i class="sc-hl"></i><i class="sc-hr"></i><i class="sc-v"></i><i class="sc-post"></i></div><div class="sc-hint" id="sc-hint" data-noi18n></div><div class="sc-br" id="sc-br"><s></s></div></div>
   <div id="fade"></div>
 
   <div id="hud" data-noi18n>
@@ -250,6 +266,7 @@ body.touch .t-keys{display:none}
     <button class="tb" id="t-nade" data-no-ad-refresh>Nade</button>
     <button class="tb" id="t-swap" data-no-ad-refresh aria-label="Switch weapon">Swap</button>
     <button class="tb" id="t-map" data-no-ad-refresh>Map</button>
+    <button class="tb" id="t-steady" data-no-ad-refresh>Steady</button>
     <button class="tb" id="t-pause" data-no-ad-refresh aria-label="Pause">II</button>
   </div>
 
