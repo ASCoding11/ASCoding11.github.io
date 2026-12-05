@@ -529,8 +529,11 @@ function toast(t,ms){const el=document.createElement('div');el.textContent=t;$('
 //  Input
 // =====================================================================
 function anyModal(){return !!document.querySelector('.modal:not([hidden])')}
+let ahead=[];  // keys typed while a row is still flipping, played once it has finished
 function press(k){
-  if(G.busy||G.done||anyModal())return;
+  if(anyModal())return;
+  if(G.busy){if(ahead.length<LEN+2)ahead.push(k);return}
+  if(G.done){if(k==='enter')openStats(false);return}   // finished: Enter brings the results back
   if(k==='enter')return submit();
   if(k==='back'){if(G.cur){G.cur=G.cur.slice(0,-1);render()}return}
   if(/^[a-z]$/.test(k)&&G.cur.length<LEN){
@@ -567,8 +570,9 @@ function submit(){
     G.busy=false;render();
     const solvedNow=live.filter(b=>G.ans[b]===w);
     solvedNow.forEach(b=>{if(!reduced){const bd=document.querySelectorAll('.board')[b];bd.classList.remove('glow');void bd.offsetWidth;bd.classList.add('glow');setTimeout(()=>bd.classList.remove('glow'),950)}if(!reduced)tileEls[b][r].forEach((t,i)=>{t.style.animationDelay=(i*80)+'ms';t.classList.add('win');setTimeout(()=>{t.classList.remove('win');t.style.animationDelay=''},900)})});
+    const q=ahead;ahead=[];
     if(G.done)onEnd();
-    else if(solvedNow.length&&BOARDS>1)toast(['Nice!','Got one!','Splendid!','On a roll!'][Math.min(3,BOARDS-live.length+solvedNow.length-1)],1000);
+    else{q.forEach(press);if(solvedNow.length&&BOARDS>1)toast(['Nice!','Got one!','Splendid!','On a roll!'][Math.min(3,BOARDS-live.length+solvedNow.length-1)],1000)}
   },(LEN-1)*STEP+DUR+20);
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
