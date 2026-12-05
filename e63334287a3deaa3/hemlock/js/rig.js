@@ -812,7 +812,68 @@
       _mm.makeBasis(_x, _y, _z).scale(_c1.set(k, k, k)).setPosition(_c0);
       HK.Items.drawAt(a.what, _mm);
     }
+    // ---- the weapons they carry besides (Rig.carryMask), close enough to make out
+    const cm = c.alive && c.lieK < 0.3 && _d2 < 60 * 60 ? Rig.carryMask(c) : 0;
+    if (cm) carried(c, cm);
     _flash = 0;
+  }
+  // Weapons in the belt or the pack, other than the one in hand, as bits (GEAR). Someone else's character online has
+  // no belt here: theirs comes with their state (net.js), as c.carry.
+  const GEAR = Rig.GEAR = { sword: 1, knife: 2, axe: 4, spear: 8, bow: 16 };
+  Rig.carryMask = function (c) {
+    if (!c.owned && c.net) return c.carry | 0;
+    let m = 0;
+    const scan = (g, belt) => { if (g) for (let i = 0; i < g.length; i++) { const s = g[i]; if (s && GEAR[s.type] && !(belt && i === c.sel && s.type === c.item)) m |= GEAR[s.type]; } };
+    scan(c.belt, true);
+    if (c.hasPack) scan(c.pack, false);
+    return m;
+  };
+  // one carried thing, drawn in its own frame: o where its grip is, y the way its length runs, z (made square to y)
+  // the way its edge or its bow's belly faces
+  const _cy = V(), _cz = V(), _cx = V(), _co = V(), _hu = V(), _hf = V(), _hr = V(), _hb = V();
+  function carry(type, o, y, z) {
+    _cz.copy(z).addScaledVector(y, -z.dot(y)).normalize(); _cx.crossVectors(y, _cz);
+    _mm.makeBasis(_cx, y, _cz).setPosition(o);
+    HK.Items.drawAt(type, _mm);
+  }
+  // A sword in its scabbard hangs back from the left hip and out from the leg; a knife stands in its sheath at the
+  // front of the right hip; an axe goes through the belt behind the right hip, head up, haft down behind the leg; a
+  // bow and a spear are slung crossing on the back with both tops over the left shoulder (over the pack, if there is
+  // one), the spear outside the quiver.
+  function carried(c, cm) {
+    const J = c.J, f = c.fr, pR = f.pR, pF = f.pF, Ub = f.Ub, back = 0.14 + (c.hasPack ? 0.11 : 0);
+    // the sword and the axe hang from the belt by straps, so they keep to the world's up and only turn with the hips: the
+    // scabbard angled well back (clear of a running stride, and further back when crouched), the axe more upright behind
+    // the right hip with its blade to the back, and the knife strapped tight at the front of it
+    _hu.set(0, 1, 0); _hr.set(pR.x, 0, pR.z).normalize(); _hf.set(pF.x, 0, pF.z); const hl = _hf.length();
+    if (hl < 0.2) cm &= ~5; else _hf.multiplyScalar(1 / hl);
+    const k = Math.min(1, c.crouchK + 0.6 * c.hunkK);
+    if (cm & 1) {
+      _cy.copy(_hu).multiplyScalar(-0.67 + 0.3 * k).addScaledVector(_hf, -0.74 - 0.35 * k).addScaledVector(_hr, -0.2).normalize();
+      _co.copy(J.hips).addScaledVector(pR, -0.19).addScaledVector(pF, 0.03).addScaledVector(Ub, 0.04).addScaledVector(_cy, -0.08).add(_off);
+      carry('hilt', _co, _cy, _hf); carry('scabbard', _co, _cy, _hf);
+    }
+    if (cm & 2) {
+      _cy.copy(Ub).multiplyScalar(-0.95).addScaledVector(pF, -0.12).addScaledVector(pR, 0.12).normalize();
+      _co.copy(J.hips).addScaledVector(pR, 0.15).addScaledVector(pF, 0.1).addScaledVector(Ub, 0.02).addScaledVector(_cy, -0.06).add(_off);
+      carry('khilt', _co, _cy, pF); carry('sheath', _co, _cy, pF);
+    }
+    if (cm & 4) {
+      _cy.copy(_hu).multiplyScalar(0.85 - 0.25 * k).addScaledVector(_hf, 0.45 + 0.35 * k).addScaledVector(_hr, -0.15).normalize();
+      _co.copy(J.hips).addScaledVector(pR, 0.18).addScaledVector(pF, -0.12).addScaledVector(Ub, 0.04).addScaledVector(_cy, -0.4).add(_off);
+      carry('axe', _co, _cy, _hb.copy(_hf).negate());
+    }
+    if (cm & 16) {
+      _cy.copy(f.cu).multiplyScalar(0.85).addScaledVector(f.cr, -0.53).normalize();
+      _co.copy(J.chest).addScaledVector(f.cf, -back).addScaledVector(f.cu, 0.02).add(_off);
+      carry('bow', _co, _cy, f.cf); carry('bowstring', _co, _cy, f.cf);
+    }
+    if (cm & 8) {
+      // tip up over the left shoulder, like the bow's top end: the camera looks over the right one
+      _cy.copy(f.cu).multiplyScalar(0.96).addScaledVector(f.cr, -0.28).normalize();
+      _co.copy(J.chest).addScaledVector(f.cf, -back - 0.06).addScaledVector(f.cu, -0.1).addScaledVector(f.cr, 0.05).add(_off);
+      carry('spear', _co, _cy, f.cf);
+    }
   }
   // how much of the food is left as it is eaten (anything else stays whole)
   const bitten = a => a.type === 'eat' && a.dur ? 1 - 0.55 * smooth(0.25, 1, a.t / a.dur) : 1;

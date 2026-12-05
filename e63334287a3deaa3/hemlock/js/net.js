@@ -5,7 +5,7 @@
  * every player writes ONLY their own node, rooms/hk-<code>/players/<uid> (the shared database rules allow just that,
  * and expect n, c, x, z, h and ts to be there). Everything else rides in that node:
  *   st   your character: height, aim, stance flags, health, what you hold, and the action you are in (which cut, when,
- *        what is being eaten)
+ *        what is being eaten), and which weapons you carry besides
  *   ev   your last few events as JSON: hits you claim, results you decided, drops, pick-up requests, arrows, deaths
  *   ms   (host) the match: id, phase, start time, seed, who is in it, the bots, and where each arena event landed (az)
  *   np   (host) the bots and animals, one short string each
@@ -345,14 +345,14 @@
       else c.act = { type, t: 0, clip, heavy: !!(f[9] & 1), w: f[10] / 1000, r: f[11] / 1000, rc: f[12] / 1000, dur: f[12] / 1000, from: new Float64Array(c.up), hit: [], what: f[16] >= 0 ? Items.TYPES[f[16]] : undefined };
       c.act.seq = f[6]; c.act.t0 = f[7]; c.actSeq = f[6];
     }
-    c.drawK = f[13] / 100; c.arrowsN = f[14]; c.kills = f[15];
+    c.drawK = f[13] / 100; c.arrowsN = f[14]; c.kills = f[15]; c.carry = f[17] | 0;
   }
   function encState(c) {
     const a = c.act;
     const flags = (c.crouch ? 1 : 0) | (c.sprinting ? 2 : 0) | (c.grounded ? 4 : 0) | (c.swimming ? 8 : 0) | (c.sleeping ? 16 : 0) | (!c.alive ? 32 : 0) | (c.aiming ? 64 : 0) | (c.hasPack ? 128 : 0) | (c.climb ? 256 : 0) | (!c.alive && c.lieSide < 0 ? 512 : 0);
     return [r2(c.pos.y), r2(c.pitch), flags, Math.ceil(c.hp), c.item ? HK.ITEMS[c.item].idx : -1, Math.max(0, ACTS.indexOf(a.type)), a.seq, Math.round(a.t0 || 0), a.clip ? CLIPS.indexOf(a.clip) : -1,
       (a.heavy ? 1 : 0) | (a.stag ? 2 : 0), Math.round((a.w || 0) * 1000), Math.round((a.r || 0) * 1000), Math.round((a.rc || a.dur || 0) * 1000), Math.round((c.drawK || 0) * 100), c.arrowsN, c.kills,
-      a.what && HK.ITEMS[a.what] ? HK.ITEMS[a.what].idx : -1].join(',');
+      a.what && HK.ITEMS[a.what] ? HK.ITEMS[a.what].idx : -1, HK.Rig.carryMask(c)].join(',');
   }
   function showOutcome(out, x, y, z, dx, dy, dz) {
     if (out === 'hit') { HK.emit('fx', 'blood', x, y, z, dx, dy, dz); HK.emit('sfx', 'hit', x, y, z); }
