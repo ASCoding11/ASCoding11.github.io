@@ -8,7 +8,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const CACHE = path.join(__dirname, 'cache'); fs.mkdirSync(CACHE, { recursive: true });
-const UA = 'DeepwordBankBuilder/1.0 (offline list build for a school-safe word game; one request at a time)';
+const UA = process.env.FETCH_UA || 'DeepwordBankBuilder/1.0 (offline list build for a school-safe word game; one request at a time)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const JOBS = require('./sources.js').jobs;
 
