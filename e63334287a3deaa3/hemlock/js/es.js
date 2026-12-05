@@ -46,6 +46,9 @@
     'You fell': 'Caíste', '{line}. You placed {p} of {n}.': '{line}. Quedaste en el puesto {p} de {n}.',
     'Last one standing': 'Último en pie', 'The forest is yours. {n} felled.': 'El bosque es tuyo. Derribaste a {n}.',
     '{name} is the last one standing.': '{name} es el último en pie.', 'Nobody walked out.': 'Nadie salió.',
+    'Bots': 'Bots', 'Easy': 'Fáciles', 'Normal': 'Normales', 'Hard': 'Difíciles',
+    'Time': 'Tiempo', 'Felled': 'Bajas', 'Hits': 'Golpes', 'Blocks': 'Bloqueos', 'Parries': 'Desvíos', 'Distance': 'Distancia', 'Meals': 'Comidas',
+    'How it went': 'Cómo fue', '{name} walked out': '{name} salió del bosque', '{name} is still standing': '{name} sigue en pie', '{name} left the match': '{name} dejó la partida',
     'Watching {name} · click for the next': 'Mirando a {name} · haz clic para ver al siguiente',
     'Watching {name} · tap for the next': 'Mirando a {name} · toca para ver al siguiente',
 

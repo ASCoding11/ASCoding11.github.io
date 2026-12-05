@@ -100,7 +100,7 @@
     const n = HK.params.has('bots') ? clamp(+HK.params.get('bots'), 0, 11) : 11;
     const r = HK.rng(seed + 1), names = M.BOT_NAMES.slice().sort(() => r() - 0.5);
     const roster = [{ id: 'me', name: name || 'Contender', color: M.COLORS[0], owned: true, local: true }];
-    for (let i = 0; i < n; i++) roster.push({ id: 'bot' + i, name: names[i], color: M.COLORS[(i + 1) % M.COLORS.length], bot: true, owned: true, skill: 0.22 + 0.68 * r() });
+    for (let i = 0; i < n; i++) roster.push({ id: 'bot' + i, name: names[i], color: M.COLORS[(i + 1) % M.COLORS.length], bot: true, owned: true, skill: HK.botSkill(r()) });
     const skip = HK.params.has('t') ? +HK.params.get('t') : 0;
     M.start({ seed, roster, t0: HK.now() + (skip ? -skip : T.COUNTDOWN) * 1000, isHost: true, mode: 'solo' });
     G.lastName = name;
@@ -254,7 +254,7 @@
     if (me && me.owned) {
       readInput(me);
       // footsteps
-      if (me.grounded && me.moveAmt > 0.5 && Math.floor(me.gait / Math.PI) !== stepPh) { stepPh = Math.floor(me.gait / Math.PI); HK.Sfx.play('step'); }
+      if (me.grounded && !me.climb && me.moveAmt > 0.5 && Math.floor(me.gait / Math.PI) !== stepPh) { stepPh = Math.floor(me.gait / Math.PI); HK.Sfx.play(W.waterDepth(me.pos.x, me.pos.z) > 0.06 ? 'splash' : 'step', null, 0, 0, me.crouch ? 0.5 : 1); }
     }
     M.step(dt);
     HK.FX.step(dt);

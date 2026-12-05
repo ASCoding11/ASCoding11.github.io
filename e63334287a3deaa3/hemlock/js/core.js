@@ -139,7 +139,7 @@
   // ---------- tiny event bus (systems tell the HUD and sound what happened without knowing about them) ----------
   const subs = {};
   HK.on = (name, fn) => { (subs[name] = subs[name] || []).push(fn); };
-  HK.emit = function (name, a, b, c, d) { const l = subs[name]; if (l) for (let i = 0; i < l.length; i++) l[i](a, b, c, d); };
+  HK.emit = function (name, a, b, c, d, e) { const l = subs[name]; if (l) for (let i = 0; i < l.length; i++) l[i](a, b, c, d, e); };
 
   // ---------- the shared clock (ms). Online it follows the game server's time so everyone agrees on day and night ----------
   HK.clockOffset = 0;
@@ -147,10 +147,14 @@
 
   // ---------- settings saved in this browser ----------
   const SKEY = 'hemlock:settings';
-  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, blood: true, quality: 'auto', invertY: false, shake: 1, flash: true, assist: false };
+  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, blood: true, quality: 'auto', invertY: false, shake: 1, flash: true, assist: false, bots: 'normal' };
   HK.loadSettings = function () {
     try { const s = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (s && s.v === 1) Object.assign(HK.settings, s); } catch (e) {}
   };
+  // how good the bots are (the menu's and the lobby's Bots choice): a bot's skill (ai.js: how often it blocks and parries,
+  // how quickly it reacts and swings, how well it aims) is drawn from [lowest, lowest + spread]
+  HK.BOT_SKILL = { easy: [0.06, 0.34], normal: [0.22, 0.68], hard: [0.58, 0.4] };
+  HK.botSkill = r => { const k = HK.BOT_SKILL[HK.settings.bots] || HK.BOT_SKILL.normal; return k[0] + k[1] * r; };
   HK.saveSettings = function () { try { localStorage.setItem(SKEY, JSON.stringify(HK.settings)); } catch (e) {} };
   HK.loadSettings();
 

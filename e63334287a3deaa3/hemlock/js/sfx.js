@@ -85,6 +85,7 @@
     land(d) { tone(d, 'sine', 100, 50, 0.12, 0.6); noise(d, 'lowpass', 600, 200, 0.7, 0.1, 0.4); },
     climb(d) { noise(d, 'bandpass', 800, 500, 2, 0.12, 0.25); },
     step(d) { noise(d, 'lowpass', R(500, 800), 250, 0.8, 0.07, 0.16); },
+    splash(d) { noise(d, 'bandpass', R(700, 1100), R(300, 450), 1.1, 0.14, 0.26); noise(d, 'highpass', R(2200, 2800), R(3600, 4400), 0.7, 0.09, 0.07, 0.03); },
     hurt(d) { tone(d, 'sawtooth', 190, 120, 0.2, 0.25); },
     bell(d) { tone(d, 'sine', 196, 195, 3.2, 0.45); tone(d, 'sine', 392.5, 391, 2.6, 0.3); tone(d, 'sine', 588, 586, 1.8, 0.16); tone(d, 'sine', 1041, 1038, 1, 0.07); },
     horn(d) { tone(d, 'sawtooth', 110, 112, 1.5, 0.22); tone(d, 'sawtooth', 164.8, 166, 1.5, 0.16); tone(d, 'triangle', 220, 222, 1.5, 0.2); },
@@ -127,16 +128,22 @@
   };
   const recent = [];
   const RANGE = { howl: 220, bell: 1e9, horn: 1e9, snarl: 40, hit: 40, block: 55, parry: 60, clash: 60, swing: 25, loose: 40, thunk: 35,
-    alarm: 1e9, thunder: 430, charge: 50, hiss: 55, geyser: 90, fire: 80, caw: 100, flutter: 30, douse: 30, creak: 70, crack: 150, crash: 190, chime: 1e9, thud: 130, pop: 60, rustle: 24 };
-  S.play = function (name, x, y, z) {
+    alarm: 1e9, thunder: 430, charge: 50, hiss: 55, geyser: 90, fire: 80, caw: 100, flutter: 30, douse: 30, creak: 70, crack: 150, crash: 190, chime: 1e9, thud: 130, pop: 60, rustle: 24, step: 26, splash: 30 };
+  S.play = function (name, x, y, z, vol) {
     if (!ctx || ctx.state !== 'running' || !SOUNDS[name]) return;
-    // no more than 14 sounds in any tenth of a second, and never the same one twice within 30 ms
-    const now = performance.now();
+    // out of earshot (a quieter sound carries less far): not played, and not counted below either, so a crowd running
+    // far off can't crowd out a blow up close
+    const range = (RANGE[name] || 45) * (vol != null && vol < 1 ? Math.sqrt(vol) : 1);
+    if (x != null && Math.hypot(x - lis.x, z - lis.z, (y || 0) - lis.y) >= range) return;
+    // no more than 14 sounds in any tenth of a second (footsteps no more than 5 of them), and never the same one twice
+    // within 30 ms
+    const now = performance.now(), foot = name === 'step' || name === 'splash';
     while (recent.length && now - recent[0].t > 100) recent.shift();
     if (recent.length >= 14 && !/bell|horn|win|parry|alarm|thunder|crash/.test(name)) return;
+    if (foot && recent.filter(r => r.n === 'step' || r.n === 'splash').length >= 5) return;
     if (recent.some(r => r.n === name && now - r.t < 30)) return;
     recent.push({ n: name, t: now });
-    const d = out(x, y, z, 1, RANGE[name]);
+    const d = out(x, y, z, vol == null ? 1 : vol, range);
     if (d) SOUNDS[name](d);
   };
   // a quiet bed: wind always, birds by day, crickets at night
