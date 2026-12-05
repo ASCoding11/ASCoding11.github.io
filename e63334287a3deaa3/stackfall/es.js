@@ -30,7 +30,7 @@
     'READY': 'LISTOS', 'GO!': '¡YA!', 'QUAD!': '¡CUÁDRUPLE!', 'TRIPLE': 'TRIPLE', 'DOUBLE': 'DOBLE',
     'T-SPIN SINGLE': 'T-SPIN SIMPLE', 'T-SPIN DOUBLE': 'T-SPIN DOBLE', 'MINI T-SPIN SINGLE': 'MINI T-SPIN SIMPLE', 'MINI T-SPIN DOUBLE': 'MINI T-SPIN DOBLE',
     'BACK-TO-BACK': 'EN SERIE', 'COMBO ×{n}': 'COMBO ×{n}', 'CHAIN ×{n}': 'CADENA ×{n}', '{n} COLOURS +{p}': '{n} COLORES +{p}',
-    'COLOUR MIX': 'MEZCLA DE COLORES', '{n} colours +{p}': '{n} colores +{p}', 'LEVEL {n}': 'NIVEL {n}', 'faster!': '¡más rápido!', 'Language': 'Idioma',
+    'COLOUR MIX': 'MEZCLA DE COLORES', '{n} colours +{p}': '{n} colores +{p}', 'LEVEL {n}': 'NIVEL {n}', 'faster!': '¡más rápido!', 'NEW BEST!': '¡NUEVO RÉCORD!', 'Language': 'Idioma',
     // Styles (captains only for now: styles.js)
     'Styles': 'Estilos', 'Captains': 'Capitanes', 'Done': 'Listo', 'Blocks': 'Bloques', 'Boards': 'Tableros', 'Clear effects': 'Efectos al limpiar',
     'Keycaps': 'Teclas', 'Night Well': 'Pozo nocturno', 'Sparks': 'Chispas',
