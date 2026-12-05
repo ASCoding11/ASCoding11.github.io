@@ -94,7 +94,10 @@
   };
   F.setDry = (boxes) => { const u = rain.material.uniforms.uDry.value; for (let i = 0; i < 3; i++) { const b = boxes[i]; if (b) u[i].set(b.minX, b.minZ, b.maxX, b.maxZ); else u[i].set(1e6, 1e6, 1e6, 1e6); } };
   /* a short flash of light: x, y, z, [r,g,b], intensity, reach, seconds */
-  F.light = (x, y, z, c, i, d, dur) => { i *= MO.flashK || 1; let best = lights[0];      // (Settings, Softer flashes: every flash of light is dimmed) for (const l of lights) if (l.userData.t <= 0) { best = l; break; } else if (l.userData.t < best.userData.t) best = l;
+  F.light = (x, y, z, c, i, d, dur) => { i *= MO.flashK || 1;      // (Settings, Softer flashes: every flash of light is dimmed)
+    // a free light, else the one closest to going out (from 2 to 5 December 2026 this search sat inside the comment above, so
+    // every flash took the first light and put out the one before)
+    let best = lights[0]; for (const l of lights) if (l.userData.t <= 0) { best = l; break; } else if (l.userData.t < best.userData.t) best = l;
     best.position.set(x, y, z); best.color.setRGB(c[0], c[1], c[2]); best.distance = d; best.userData.t = best.userData.d = dur; best.userData.i = i; best.intensity = i; };
   const M4 = new THREE.Matrix4(), T = new THREE.Vector3(), B = new THREE.Vector3(), Nn = new THREE.Vector3(), SC = new THREE.Vector3(1, 1, 1), E = new THREE.Euler(), dq = new THREE.Quaternion();
   F.decal = (x, y, z, nx, ny, nz, size, chip) => {
