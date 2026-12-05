@@ -515,7 +515,7 @@
             h('button', { type: 'button', class: 'cta', text: 'Share', onclick: function () { S.share(); } }),
             h('button', { type: 'button', class: 'ghost', text: 'Closest words', onclick: showClosest }),
             h('button', { type: 'button', class: 'ghost', text: st.mode === 'daily' ? 'Play unlimited' : 'Next word', onclick: function () { start('free', null, true); } })]),
-          st.mode === 'daily' ? h('div', { class: 'next', id: 'nextIn', text: 'Next word in ' + countdown() }) : null);
+          st.mode === 'daily' ? h('div', { class: 'next', id: 'nextIn', text: 'Next word in ' + countdown() }) : '');
         listEl.scrollTop = 0;
       }
       if (fresh && !done) listEl.scrollTop = 0; // best guesses first; the newest one is also shown on its own
