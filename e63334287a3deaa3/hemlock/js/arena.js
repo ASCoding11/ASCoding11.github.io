@@ -31,30 +31,39 @@
     vents: { name: 'Scalding vents', warn: 12, dur: 48, r: 44, map: '#f0f3f4', said: 'The ground is splitting open', tip: 'Vents hiss before they blow. Do not stand on one.' },
     fire: { name: 'Wildfire', warn: 12, dur: 40, r: 52, map: '#ff8a3c', said: 'A wildfire has been lit', tip: 'Outrun the flames, or get into water.' },
     flock: { name: 'Carrion flock', warn: 12, dur: 40, r: 48, map: '#c7b6e6', said: 'Crows are massing', tip: 'Crows mob anyone out in the open. Get under a tree.' },
-    pack: { name: 'Hunting pack', warn: 10, dur: 60, r: 30, map: '#e0584a', said: 'A hunting pack has been let loose', tip: 'Hounds cannot climb. Get up a tree, or stand and fight.' }
+    pack: { name: 'Hunting pack', warn: 10, dur: 60, r: 30, map: '#e0584a', said: 'A hunting pack has been let loose', tip: 'Hounds cannot climb. Get up a tree, or stand and fight.' },
+    gale: { name: 'Gale', warn: 12, dur: 44, r: 50, map: '#c3dc86', said: 'A gale is rising', tip: 'Trees are coming down. Get out from under them, into the open.' },
+    // not a danger: a crate of good gear drifting down under a canopy (the warning is the time it takes to come down,
+    // and "dur" how long its smoke goes on marking the place). Only where it lands can hurt.
+    drop: { name: 'Supply crate', warn: 26, dur: 70, r: 6, map: '#ffd36b', said: 'A supply crate is coming down', tip: 'Good gear is falling from the sky. Others will be heading for it too.', gift: true }
   };
   const SECT = ['south', 'south-east', 'east', 'north-east', 'north', 'north-west', 'west', 'south-west'];
   // a compass word for a heading (0 faces south, like the compass on the HUD)
   A.dirName = a => SECT[((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8];
   function whereText(x, z) {
-    if (Math.hypot(x, z) < 50) return 'around the Stone Ring';
-    for (const l of (W.landmarks || [])) if (Math.hypot(l.x - x, l.z - z) < 62) return 'by the ' + l.name.replace(/^The /, '');
-    return 'in the ' + A.dirName(Math.atan2(x, z)) + ' of the arena';
+    if (Math.hypot(x, z) < 50) return HK.t('around the Stone Ring');
+    for (const l of (W.landmarks || [])) if (Math.hypot(l.x - x, l.z - z) < 62) return HK.t('by the ' + l.name.replace(/^The /, ''));
+    return HK.t('in the {dir} of the arena', { dir: HK.t(A.dirName(Math.atan2(x, z))) });
   }
 
   // ------------------------------------------------------------------ the schedule
   A.clear = function () {
+    for (const e of events) {
+      if (e.falls) for (const f of e.falls) f.tr.galeF = null;
+      if (e.col) { W.dropProp(e.col); e.col = null; }
+      dropUnmesh(e);
+    }
     events.length = 0; A.dark = 0; A.flash = 0; bolts.length = 0; scorch.length = 0; scorchI = 0; burnSlot = 0;
-    W.clearBurn();
+    W.clearBurn(); W.standTrees(); W.galeU.uGale.value.w = 0; A.gale = 0;
     for (const m of [puffMesh, decMesh, birdIM, rain, curtain, lid, boltMesh]) if (m) m.visible = false;
   };
   A.reset = function (seed) {
     A.clear();
     const only = HK.params.get('arena');
     if (only === 'off') return;
-    const r = HK.rng(seed + 211), kinds = Object.keys(DEF);
+    const r = HK.rng(seed + 211), kinds = Object.keys(DEF).filter(k => !DEF[k].gift);
     let bag = [], last = '', t = HK.params.has('arenaT') ? +HK.params.get('arenaT') : 72 + r() * 22;
-    for (let i = 0; t + 70 < 760; i++) {
+    for (let i = 0; only !== 'drop' && t + 70 < 760; i++) {
       if (!bag.length) {
         // every kind once, in a new order, before any kind comes round again (and never the same one twice running)
         bag = kinds.slice();
@@ -68,6 +77,13 @@
       events.push({ i, kind, ta: t, ts: t + d.warn, te: t + d.warn + d.dur, seed: sd, placed: false, done: false, x: 0, y: 0, z: 0, r: 0 });
       t += d.warn + d.dur + gap;
     }
+    // supply crates: three, at about 3½, 6½ and 10 minutes as the fog closes in, each landing inside the ring it is
+    // closing to (their own random numbers, so the dangers above come out the same as before there were crates)
+    const rd = HK.rng(seed + 223), dw = DEF.drop, first = HK.params.has('dropT') ? +HK.params.get('dropT') : 0;
+    [first || 196 + rd() * 30, first ? first + 120 : 392 + rd() * 30, 596 + rd() * 26].forEach(ta => {
+      if (ta + dw.warn > 700) return;
+      events.push({ i: events.length, kind: 'drop', ta, ts: ta + dw.warn, te: ta + dw.warn + dw.dur, seed: (rd() * 1e9) | 0, placed: false, done: false, x: 0, y: 0, z: 0, r: 0 });
+    });
   };
   function place(e, x, z, r) {
     e.placed = true; e.x = x; e.z = z; e.r = r; e.y = Math.max(W.h(x, z), W.WATER_Y);
@@ -81,6 +97,7 @@
   };
   // host: where to put it. Near somebody (a person three times as likely as a bot), and inside where the fog will be.
   function choose(e) {
+    if (e.kind === 'drop') return chooseDrop(e);
     const M = HK.Match, d = DEF[e.kind], zn = M.zoneAt(e.te), zs = M.zoneAt(e.ts);
     const R = e.kind === 'pack' ? d.r : Math.round(clamp(zn.r * 0.36, 22, d.r));
     let tot = 0, tg = null;
@@ -108,10 +125,34 @@
     }
     return { x: HK.r2(x), z: HK.r2(z), r: R };
   }
+  // host: a crate comes down on open, dry, fairly level ground inside the ring the fog is closing to: not on anyone's
+  // head, not out of everyone's reach either (somewhere a few people can race for)
+  const _p3 = new THREE.Vector3();
+  function dropOK(x, z) {
+    const h0 = W.h(x, z);
+    if (h0 < 0.7 || Math.hypot(x, z) > 280) return false;
+    for (let k = 0; k < 6; k++) { const a = k * TAU / 6; if (Math.abs(W.h(x + Math.cos(a) * 1.6, z + Math.sin(a) * 1.6) - h0) > 0.55) return false; }
+    _p3.set(x, h0, z);
+    return !W.collide(_p3, 2.4, h0 - 0.5, h0 + 40) && !W.nearestTree(x, z, 5.5);
+  }
+  function chooseDrop(e) {
+    const M = HK.Match, zn = M.zoneAt(e.ts + 20), R = Math.max(8, zn.nr * 0.55);
+    let best = null, bs = -1e9;
+    for (let k = 0; k < 48; k++) {
+      const a = Math.random() * TAU, dd = Math.sqrt(Math.random()) * R, x = zn.nx + Math.cos(a) * dd, z = zn.nz + Math.sin(a) * dd;
+      if (!dropOK(x, z)) continue;
+      let near = 1e9;
+      for (const c of M.chars) if (c.alive && c.present) near = Math.min(near, Math.hypot(c.pos.x - x, c.pos.z - z) * (c.isBot ? 1 : 0.8));
+      const sc = -Math.abs(near - 45) + Math.random() * 12;
+      if (sc > bs) { bs = sc; best = { x, z }; }
+    }
+    if (!best) best = { x: zn.nx, z: zn.nz };
+    return { x: HK.r2(best.x), z: HK.r2(best.z), r: DEF.drop.r };
+  }
   function announce(e) {
     const d = DEF[e.kind];
-    HK.emit('feed', d.said + ' ' + whereText(e.x, e.z) + '.');
-    HK.emit('sfx', 'alarm');
+    HK.emit('feed', HK.t(d.said) + ' ' + whereText(e.x, e.z) + '.');
+    HK.emit('sfx', d.gift ? 'chime' : 'alarm');
     if (e.kind === 'pack') { HK.emit('sfx', 'howl', e.x, e.y + 1, e.z); setTimeout(() => HK.emit('sfx', 'howl', e.x + 4, e.y + 1, e.z - 3), 1100); }
     HK.emit('arena', e);
   }
@@ -147,7 +188,7 @@
       if (c.alive && (c.swimming || (W.waterDepth(c.pos.x, c.pos.z) > 0.45 && c.pos.y < W.WATER_Y + 0.1))) {
         c.burnT = 0; c.fireIn = false;
         HK.emit('sfx', 'douse', c.pos.x, c.pos.y + 1, c.pos.z);
-        if (c.isLocal) HK.emit('msg', 'The water puts you out.');
+        if (c.isLocal) HK.emit('msg', HK.t('The water puts you out.'));
         continue;
       }
       c.burnT -= dt;
@@ -171,6 +212,9 @@
     } else if (e.kind === 'vents' && e.vents.length < 64) {
       W.normal(x, z, _n);
       e.vents.push({ x, y: W.h(x, z), z, P: 0, ph: 0, nx: _n.x, ny: _n.y, nz: _n.z, st: 0, one: at });
+    } else if (e.kind === 'gale') {
+      // a gale sends the tree (its number in World.trees) and the way it falls, in radians
+      addFall(e, W.trees[x | 0], Math.cos(z), Math.sin(z), at, true);
     }
   };
 
@@ -180,7 +224,9 @@
     for (let i = 0; i < events.length; i++) {
       const e = events[i];
       if (!e.placed || e.done || e.kind === 'pack' || t < e.ta || t > e.te) continue;
-      const dx = x - e.x, dz = z - e.z, rr = e.r + (pad || 0);
+      let rr = e.r + (pad || 0);
+      if (e.kind === 'drop') { if (t < e.ts - 5 || t > e.ts + 0.3) continue; rr = 2.3 + Math.min(pad || 0, 2.5); }    // only right under it, as it lands
+      const dx = x - e.x, dz = z - e.z;
       if (dx * dx + dz * dz > rr * rr) continue;
       if (e.kind === 'fire' && dx * e.ux + dz * e.uz < frontAt(e, t) - BAND - 1) continue;      // already burnt: safe ground
       return e;
@@ -192,8 +238,20 @@
     let best = null, bd = 1e9;
     for (let i = 0; i < events.length; i++) {
       const e = events[i];
-      if (!e.placed || e.done || t < e.ta || t > e.te) continue;
+      if (!e.placed || e.done || t < e.ta || t > e.te || e.kind === 'drop') continue;
       const d = Math.hypot(e.x - x, e.z - z) - e.r;
+      if (d < bd) { bd = d; best = e; }
+    }
+    return best;
+  };
+  // The nearest supply crate on its way down or not long down (null if there is none): for the HUD, the compass and
+  // the bots. "after" is how long after it lands it still counts (its smoke lasts until te).
+  A.gift = function (x, z, t, after) {
+    let best = null, bd = 1e9;
+    for (let i = 0; i < events.length; i++) {
+      const e = events[i];
+      if (e.kind !== 'drop' || !e.placed || e.done || t < e.ta || t > (after == null ? e.te : e.ts + after)) continue;
+      const d = Math.hypot(e.x - x, e.z - z);
       if (d < bd) { bd = d; best = e; }
     }
     return best;
@@ -207,6 +265,20 @@
     if (!e) return null;
     const dx = c.pos.x - e.x, dz = c.pos.z - e.z, d = Math.hypot(dx, dz) || 1;
     _th.hold = false; _th.near = 2.5;
+    if (e.kind === 'drop') {
+      // a crate about to land here: a few steps aside (it is only dangerous right underneath)
+      const off = Math.abs(dx) + Math.abs(dz) > 0.05, ux = off ? dx / d : 1, uz = off ? dz / d : 0;
+      _th.gx = e.x + ux * 5.2; _th.gz = e.z + uz * 5.2; _th.near = 0.6;
+      return _th;
+    }
+    if (e.kind === 'gale') {
+      const f = fallOver(e, c.pos.x, c.pos.z, t, 1.6);
+      if (f) {
+        const q = (c.pos.x - f.tr.x) * f.uz - (c.pos.z - f.tr.z) * f.ux, sd = q >= 0 ? 1 : -1, w = f.crown + 2.8 - Math.abs(q);
+        _th.gx = c.pos.x + f.uz * sd * w; _th.gz = c.pos.z - f.ux * sd * w; _th.near = 0.7;
+        return _th;
+      }
+    }
     if (e.kind === 'flock') {
       if (W.nearestTree(c.pos.x, c.pos.z, 2.8)) { _th.hold = true; return _th; }
       const tr = W.nearestTree(c.pos.x, c.pos.z, 24);
@@ -275,7 +347,7 @@
       c.hurt(dmg, { kind: 'bolt', w: 'lightning', ax: s.x, az: s.z });
       c.flashK = 1;
       if (c.alive && c.grounded && !c.swimming && !c.sleeping) HK.Combat.setAct(c, 'stagger', { dur: 0.5 });
-      if (c.isLocal) HK.emit('msg', s.kind === 'tree' ? 'Struck! Lightning goes for the trees. Get clear of them.' : s.kind === 'water' ? 'Struck! The water carries it. Get out.' : 'Struck! Watch the ground for where the next one lands.', 'bad');
+      if (c.isLocal) HK.emit('msg', HK.t(s.kind === 'tree' ? 'Struck! Lightning goes for the trees. Get clear of them.' : s.kind === 'water' ? 'Struck! The water carries it. Get out.' : 'Struck! Watch the ground for where the next one lands.'), 'bad');
     }
   }
   // a bolt due at time t: it takes the nearest tree within "snap" metres if there is one, or the pond if it lands in water
@@ -431,7 +503,7 @@
             c.ventHit = key;
             c.hurt(14, { kind: 'vent', w: 'a vent', ax: v.x, az: v.z });
             if (c.alive && !c.swimming) { c.vel.y = Math.max(c.vel.y, 7.2); c.grounded = false; c.vel.x += dx * 1.2; c.vel.z += dz * 1.2; }
-            if (c.isLocal) HK.emit('msg', 'Scalded! Listen for the hiss and keep off the vents.', 'bad');
+            if (c.isLocal) HK.emit('msg', HK.t('Scalded! Listen for the hiss and keep off the vents.'), 'bad');
           } else c.hurt(24 * dt, { kind: 'vent', w: 'a vent' }, true);
         }
       }
@@ -549,7 +621,7 @@
         if (!c.fireIn) {
           c.fireIn = true;
           c.hurt(6, { kind: 'fire', w: 'fire', ax: c.pos.x - e.ux * 3, az: c.pos.z - e.uz * 3 });
-          if (c.isLocal) HK.emit('msg', 'You are burning! Get out of the flames, or into water.', 'bad');
+          if (c.isLocal) HK.emit('msg', HK.t('You are burning! Get out of the flames, or into water.'), 'bad');
         } else c.hurt(18 * dt, { kind: 'fire', w: 'fire' }, true);
       }
       // the roar, from wherever the front is nearest the listener
@@ -693,7 +765,7 @@
         c.hurt(3 * m, { kind: 'flock', w: 'crows', ax: c.pos.x + Math.sin(a) * 2, az: c.pos.z + Math.cos(a) * 2 });
         HK.emit('fx', 'blood', c.pos.x, c.pos.y + 1.5, c.pos.z, 0, 0.3, 0);
         HK.emit('sfx', 'flutter', c.pos.x, c.pos.y + 1.6, c.pos.z);
-        if (c.isLocal && !e.told) { e.told = true; HK.emit('msg', 'The crows are on you. Get under a tree!', 'bad'); }
+        if (c.isLocal && !e.told) { e.told = true; HK.emit('msg', HK.t('The crows are on you. Get under a tree!'), 'bad'); }
       }
     },
     draw(e, t) {
@@ -742,6 +814,393 @@
       HK.emit('sfx', 'howl', e.x, e.y + 1, e.z);
     },
     draw() {}
+  };
+
+  // ================================================================== GALE
+  // A wind gets up over a patch of forest and brings trees down. A tree that is going creaks and rocks for two seconds,
+  // with a band of light on the ground where it will land, then goes over with the wind: slowly, then fast. The trunk
+  // crushes, the crown knocks you flat, and anyone up it comes down with it. Open ground is safe (the opposite of the
+  // crows), and so is the side of a trunk the wind comes from. What falls stays down for the rest of the match: logs to
+  // step or jump over, and fewer trees to climb. The trees that go on their own are worked out from the event's seed,
+  // so every browser fells the same ones at the same moments; the ones that go for somebody are picked by the browser
+  // that looks after that contender and sent to the others (event 'zp', see mark()).
+  const ROCK = 2.1, DROP = 1.45;
+  const galeK = (e, t) => smooth(Math.min(e.ta + 3, e.ts - 0.5), e.ts, t) * (1 - smooth(e.te - 3, e.te + 7, t));
+  // add a tree to the gale's list (kept in time order: aimed ones arrive late); null if it is down or already going
+  function addFall(e, tr, ux, uz, at, aim) {
+    if (!tr || !e.falls || tr.elder || W.isFelled(tr) || tr.galeF) return null;
+    const L = tr.h * 0.92, gb = W.h(tr.x, tr.z), gt = W.h(tr.x + ux * L, tr.z + uz * L);
+    const f = { tr, ux, uz, t0: at - ROCK - DROP, t1: at - DROP, t2: at, st: 0, aim, done: false,
+      end: Math.acos(clamp((gt - gb + 0.55) / L, -0.42, 0.42)), len: tr.h * 0.66, crown: tr.h * (tr.type === 'pine' ? 0.15 : 0.21) };
+    tr.galeF = f;
+    const F = e.falls;
+    let k = F.length;
+    while (k > e.fi && F[k - 1].t2 > at) k--;
+    F.splice(k, 0, f);
+    return f;
+  }
+  // where a falling tree reaches: 2 under the trunk, 1 under the crown, 0 clear of it
+  function underFall(f, x, z, pad) {
+    const dx = x - f.tr.x, dz = z - f.tr.z, s = dx * f.ux + dz * f.uz, q = Math.abs(dx * f.uz - dz * f.ux);
+    if (s > 0.2 - pad && s < f.len && q < f.tr.r + 0.5 + pad) return 2;
+    if (s > f.len * 0.72 && s < f.tr.h * 1.02 + pad && q < f.crown + pad) return 1;
+    return 0;
+  }
+  // a tree going (or about to) that would come down on (x, z)
+  function fallOver(e, x, z, t, pad) {
+    const F = e.falls;
+    if (!F) return null;
+    for (let i = e.fi; i < F.length; i++) {
+      const f = F[i];
+      if (f.t0 > t + 0.4) break;
+      if (f.st < 3 && underFall(f, x, z, pad)) return f;
+    }
+    return null;
+  }
+  A.fallOver = (x, z, t) => { for (const e of events) if (e.kind === 'gale' && e.placed && !e.done) { const f = fallOver(e, x, z, t, 0); if (f) return f; } return null; };
+  // is there room for it to fall that way, without going through another trunk?
+  function roomToFall(tr, a) {
+    const ux = Math.cos(a), uz = Math.sin(a), o = tr.r + 0.5;
+    W.ray(tr.x + ux * o, tr.y + 1.6, tr.z + uz * o, ux, 0, uz, tr.h * 0.8, 0.25, 0.5);
+    return W.rayKind !== 'tree' && W.rayKind !== 'log';
+  }
+  // for somebody standing at c: a tree the wind could bring down on top of them (one that stands upwind of them,
+  // within its height). Out in the open, or on the windward side of the trees, there is none.
+  function aimTree(e, c) {
+    let best = null, bs = -1e9;
+    const x = c.pos.x, z = c.pos.z;
+    for (const tr of W.trees) {
+      const dx = x - tr.x, dz = z - tr.z;
+      if (Math.abs(dx) > 16 || Math.abs(dz) > 16 || tr.elder || tr.galeF || W.isFelled(tr)) continue;
+      const d = Math.hypot(dx, dz);
+      if (d < 1.2 || d > tr.h * 0.85) continue;
+      const cs = (dx * e.ux + dz * e.uz) / d;
+      if (cs < 0.68) continue;
+      const ex = tr.x - e.x, ez = tr.z - e.z;
+      if (ex * ex + ez * ez > (e.r + 4) * (e.r + 4)) continue;
+      const sc = cs - 0.35 * d / tr.h;
+      if (sc > bs) { bs = sc; best = tr; }
+    }
+    return best;
+  }
+  // it starts to go: anyone in its branches comes down with it
+  function topple(f, M) {
+    const tr = f.tr;
+    W.unroot(tr);
+    HK.emit('sfx', 'crack', tr.x, tr.y + 2, tr.z);
+    for (const c of M.chars) {
+      if (!c.owned || !c.alive) continue;
+      const up = (c.climb && c.climb.tree === tr) || (c.pos.y > tr.y + 2 && Math.hypot(c.pos.x - tr.x, c.pos.z - tr.z) < tr.perchR + 0.4);
+      if (!up) continue;
+      // flung off to the side it is leaning from (the side away from the trunk's road), not under it
+      const q = (c.pos.x - tr.x) * f.uz - (c.pos.z - tr.z) * f.ux, sd = q >= 0 ? 1 : -1;
+      c.climb = null; c.grounded = false; c.onPlat = false;
+      c.hurt(20, { kind: 'tree', w: 'tree', ax: tr.x - f.ux, az: tr.z - f.uz });
+      c.vel.set(f.uz * sd * 4.4 + f.ux * 1.2, 2.4, -f.ux * sd * 4.4 + f.uz * 1.2);
+      if (c.isLocal) HK.emit('msg', HK.t('The tree is going over, and you with it!'), 'bad');
+    }
+  }
+  // it lands
+  function land(f, M, t) {
+    const tr = f.tr;
+    W.fellTree(tr, f.ux, f.uz, f.end);
+    if (t - f.t2 > 0.6) return;                       // long gone (a browser that joined late, or a late message)
+    const mx = tr.x + f.ux * tr.h * 0.55, mz = tr.z + f.uz * tr.h * 0.55;
+    HK.emit('sfx', 'crash', mx, W.h(mx, mz) + 1, mz);
+    for (let d = 1.2; d < tr.h * 0.95; d += 2.4) { const x = tr.x + f.ux * d, z = tr.z + f.uz * d; HK.emit('fx', d < f.len ? 'dust' : 'wood', x, W.h(x, z) + 0.5, z); }
+    const cam = HK.Game.camera.position;
+    if (Math.hypot(cam.x - mx, cam.z - mz) < 24) HK.Game.feedback('small');
+    for (const c of M.chars) {
+      if (!c.owned || !c.alive || c.pos.y - W.h(c.pos.x, c.pos.z) > 3.5) continue;
+      const u = underFall(f, c.pos.x, c.pos.z, 0);
+      if (!u) continue;
+      c.hurt(u === 2 ? 72 : 24, { kind: 'tree', w: 'tree', ax: c.pos.x - f.ux, az: c.pos.z - f.uz });
+      if (c.alive && !c.swimming) HK.Combat.setAct(c, 'stagger', { dur: u === 2 ? 1.1 : 0.6 });
+      if (c.isLocal) HK.emit('msg', HK.t(u === 2 ? 'Crushed by a falling trunk! Watch for the band of light on the ground.' : 'The branches knock you flat. Get out from under the trees.'), 'bad');
+    }
+  }
+  // how far over it is at t (radians from upright): rocking, falling, then a bounce as it lands
+  function tipAt(f, t) {
+    if (t < f.t1) { const u = (t - f.t0) / ROCK; return Math.max(0, 0.03 * u + (0.012 + 0.04 * u) * Math.sin((t - f.t0) * 9.5)); }
+    if (t < f.t2) { const a0 = Math.max(0, 0.03 + 0.052 * Math.sin(ROCK * 9.5)); return a0 + (f.end - a0) * Math.pow((t - f.t1) / DROP, 2.3); }
+    const u = t - f.t2;
+    return f.end - 0.08 * Math.exp(-u * 6) * Math.abs(Math.sin(u * 15));
+  }
+  const _gn = { nx: 0, ny: 1, nz: 0 };
+  function groundN(x, z) { W.normal(x, z, _n); _gn.nx = _n.x; _gn.ny = _n.y; _gn.nz = _n.z; return _gn; }
+  KIND.gale = {
+    prep(e) {
+      const r = HK.rng(e.seed), a = r() * TAU;
+      e.ux = Math.cos(a); e.uz = Math.sin(a);         // the way it blows, and the way the trees go
+      e.falls = []; e.fi = 0; e.y = W.h(e.x, e.z);
+      const cand = [];
+      for (const tr of W.trees) { const dx = tr.x - e.x, dz = tr.z - e.z; if (dx * dx + dz * dz < e.r * e.r * 0.8 && !tr.elder && !W.isFelled(tr) && !tr.galeF) cand.push(tr); }
+      for (let k = cand.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)), x = cand[k]; cand[k] = cand[j]; cand[j] = x; }
+      const n = Math.min(Math.round(cand.length * 0.24), 16), span = e.te - e.ts - 7;
+      for (let k = 0; k < n; k++) {
+        const tr = cand[k], at = e.ts + 4 + span * (k + r() * 0.8) / n;
+        let fa = a + r.range(-0.35, 0.35);
+        for (const da of [0, 0.3, -0.3, 0.6, -0.6]) if (roomToFall(tr, fa + da)) { fa += da; break; }
+        addFall(e, tr, Math.cos(fa), Math.sin(fa), at, false);
+      }
+    },
+    step(e, dt, t, M) {
+      const F = e.falls, k = galeK(e, t);
+      while (e.fi < F.length && F[e.fi].st === 3) e.fi++;
+      for (let i = e.fi; i < F.length; i++) {
+        const f = F[i];
+        if (f.t0 > t) break;
+        if (f.st === 0) { f.st = 1; if (t < f.t1) HK.emit('sfx', 'creak', f.tr.x, f.tr.y + 5, f.tr.z); }
+        if (f.st === 1 && t >= f.t1) { f.st = 2; topple(f, M); }
+        if (f.st === 2 && t >= f.t2) { f.st = 3; land(f, M, t); }
+      }
+      if (t < e.ts || t > e.te) return;
+      for (const c of M.chars) {
+        if (!c.owned || !c.alive) continue;
+        const dx = c.pos.x - e.x, dz = c.pos.z - e.z;
+        if (dx * dx + dz * dz > e.r * e.r) { c.galeT = 0; continue; }
+        // the wind leans on you (less if you duck)
+        if (!c.climb && !c.onPlat && !c.swimming && !c.sleeping && k > 0.3) {
+          const g = k * 0.7 * (0.55 + 0.45 * Math.sin(t * 1.3 + (e.seed & 7))) * (c.crouch ? 0.3 : 1);
+          c.pos.x += e.ux * g * dt; c.pos.z += e.uz * g * dt;
+        }
+        // and every few seconds it brings a tree down on somebody, if there is one that could reach them
+        if (t > e.te - 5) continue;
+        if (!(c.galeT > 0)) { c.galeT = 2 + Math.random() * 3; continue; }
+        if ((c.galeT -= dt) > 0) continue;
+        c.galeT = 5 + Math.random() * 4;
+        const tr = aimTree(e, c);
+        if (!tr) continue;
+        const ang = HK.r2(Math.atan2(c.pos.z - tr.z, c.pos.x - tr.x)), at = HK.r2(t + ROCK + DROP);
+        A.mark(e.i, tr.i, ang, at);
+        M.netEvent(['zp', e.i, tr.i, ang, at]);
+      }
+    },
+    draw(e, t, cam) {
+      const k = galeK(e, t), dc = Math.hypot(cam.x - e.x, cam.z - e.z);
+      if (k > 0.002) {
+        W.galeU.uGale.value.set(e.x, e.z, e.r, k); W.galeU.uGaleD.value.set(e.ux, e.uz); W.galeU.uGaleT.value = t;
+        A.gale = Math.max(A.gale, k * smooth(e.r + 45, e.r - 6, dc));
+      }
+      const L = lightK(), F = e.falls;
+      // the trees that are going: rocking, falling, landing; and a band of light where each will land
+      for (let i = Math.max(0, e.fi - 4); i < F.length; i++) {
+        const f = F[i], tr = f.tr;
+        if (f.t0 > t) break;
+        if (t > f.t2 + 0.7) { if (!f.done && f.st === 3) { f.done = true; W.tipTree(tr, f.ux, f.uz, f.end); } continue; }
+        if (Math.hypot(cam.x - tr.x, cam.z - tr.z) > 190) continue;
+        W.tipTree(tr, f.ux, f.uz, tipAt(f, t));
+        if (t < f.t2 && Math.hypot(cam.x - tr.x, cam.z - tr.z) < 130) {
+          const p = clamp((t - f.t0) / (ROCK + DROP), 0, 1), fk = 0.72 + 0.28 * Math.sin(t * (9 + 16 * p) + i), al = (0.4 + 0.5 * p) * fk, w = tr.r + 0.55;
+          for (let d = 0.7; d < f.len; d += 1.0) { const x = tr.x + f.ux * d, z = tr.z + f.uz * d; decal(x, W.h(x, z) + 0.06, z, groundN(x, z), w, 1, 0.58, 0.16, al, 1, 0); }
+          for (let d = f.len * 0.85; d < tr.h; d += 1.5) { const x = tr.x + f.ux * d, z = tr.z + f.uz * d; decal(x, W.h(x, z) + 0.06, z, groundN(x, z), f.crown * 0.9, 1, 0.58, 0.16, al * 0.5, 1, 0); }
+          // sparks drifting up along both edges of it (they read from further off than the light on the ground)
+          for (let d = 0.9, j = 0; d < tr.h; d += 1.3, j++) {
+            const ww = d < f.len ? w : f.crown * 0.9, q = t * 1.7 + j * 0.37, ph = q - Math.floor(q), sd = j & 1 ? 1 : -1;
+            const x = tr.x + f.ux * d + f.uz * ww * sd, z = tr.z + f.uz * d - f.ux * ww * sd, sz = 0.16 + 0.18 * p;
+            puff(x, W.h(x, z) + 0.15 + ph * 1.1, z, sz, sz, 1, 0.68, 0.28, (0.35 + 0.6 * p) * (1 - ph) * fk, 1, 0);
+          }
+          // leaves shaken loose
+          for (let j = 0; j < 5; j++) {
+            const q = (t - f.t0) * 0.6 + j / 5, ph = q - Math.floor(q), h0 = tr.y + tr.h * 0.72;
+            puff(tr.x + Math.sin(j * 2.3 + i) * f.crown * 0.6 + e.ux * ph * 3, h0 - ph * tr.h * 0.55, tr.z + Math.cos(j * 1.7 + i) * f.crown * 0.6 + e.uz * ph * 3, 0.2, 0.2, 0.2 * L, 0.33 * L, 0.1 * L, 0.9 * (1 - ph), 0, 0);
+          }
+        }
+      }
+      // torn-up ground where the roots came out (fading once the gale has long passed)
+      const rootA = 0.85 * (1 - smooth(e.te + 18, e.te + 30, t));
+      if (rootA > 0.01) for (let i = 0; i < e.fi && i < F.length; i++) {
+        const tr = F[i].tr;
+        if (Math.abs(cam.x - tr.x) > 110 || Math.abs(cam.z - tr.z) > 110) continue;
+        decal(tr.x - F[i].ux * 0.4, tr.y + 0.05, tr.z - F[i].uz * 0.4, groundN(tr.x, tr.z), tr.r * 3.2, 0.07, 0.05, 0.03, rootA, 0, 0.3, 4);
+      }
+      // the wind itself: leaves and grit streaming across the patch
+      if (k < 0.02 || dc > e.r + 90) return;
+      const R = e.r + 8, px = -e.uz, pz = e.ux, n = lowQ() ? 50 : 110;
+      for (let j = 0; j < n; j++) {
+        const h1 = hash(j, 1, 41), h2 = hash(j, 2, 41), h3 = hash(j, 3, 41), sp = 7 + 7 * h3;
+        const s = ((t * sp + h1 * 2 * R) % (2 * R)) - R, l = (h2 * 2 - 1) * R;
+        if (s * s + l * l > R * R) continue;
+        const x = e.x + e.ux * s + px * l + Math.sin(t * 3.1 + j) * 0.6, z = e.z + e.uz * s + pz * l + Math.cos(t * 2.7 + j) * 0.6;
+        if (Math.abs(x - cam.x) > 70 || Math.abs(z - cam.z) > 70) continue;
+        const y = W.h(x, z) + 0.25 + h1 * h1 * 7 + 0.7 * Math.sin(t * 2.4 + j * 1.3), a = k * 0.95 * smooth(R, R - 8, Math.hypot(s, l));
+        const c3 = j % 3, sz = 0.13 + 0.1 * h3;
+        puff(x, y, z, sz, sz * 0.7, (c3 === 0 ? 0.24 : c3 === 1 ? 0.56 : 0.36) * L, (c3 === 0 ? 0.36 : c3 === 1 ? 0.47 : 0.23) * L, (c3 === 0 ? 0.1 : c3 === 1 ? 0.14 : 0.1) * L, a, 0, 0);
+      }
+      for (let j = 0; j < 12; j++) {
+        const h1 = hash(j, 4, 43), h2 = hash(j, 5, 43), s = ((t * 6 + h1 * 2 * R) % (2 * R)) - R, l = (h2 * 2 - 1) * R * 0.8;
+        if (s * s + l * l > R * R) continue;
+        const x = e.x + e.ux * s + px * l, z = e.z + e.uz * s + pz * l;
+        if (Math.abs(x - cam.x) > 80 || Math.abs(z - cam.z) > 80) continue;
+        const sz = 3 + 2 * h2, g = 0.42 * L;
+        puff(x, W.h(x, z) + sz * 0.3, z, sz, sz * 0.5, g, g * 0.92, g * 0.8, 0.1 * k * smooth(R, R - 10, Math.hypot(s, l)), 0, 3);
+      }
+    }
+  };
+
+  // ------------------------------------------------------------------ a supply crate
+  // Not a danger: a crate of good gear that comes down from high above under a striped canopy, drifting in on the wind
+  // and swinging a little, onto a ring of light that marks the spot. It lands at ts (anyone right underneath is
+  // flattened), the lid bangs off and what is inside is thrown out round it (the host makes the items, so they travel
+  // like anything else dropped), and a flare in it sends up yellow smoke until te. The crate and its canopy stay where
+  // they fell for the rest of the match, and the crate is solid (you can stand on it).
+  const DROP_H = 95, HANG = 4.6, CRATE_H = 0.7, LID_V = 4.6, LID_S = 2.4, LID_G = 6.5, CHUTE_R = 3, CHUTE_H = 1.5;
+  let crateGeo = null, lidGeo = null, chuteGeo = null, cordGeo = null, crateMat = null, chuteMat = null, cordMat = null, sceneRef = null;
+  const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _sc = new THREE.Vector3(), _ax = new THREE.Vector3(), _eu = new THREE.Euler(), _m2 = new THREE.Matrix4(), _Y = new THREE.Vector3(0, 1, 0);
+  function setM(o, m) { o.matrix.copy(m); o.matrixWorld.copy(m); o.matrixWorldNeedsUpdate = false; o.visible = true; }
+  function dropMeshes(e) {
+    if (!crateGeo || e.m) return;
+    const mk = (o, shadow) => { o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = shadow; o.visible = false; sceneRef.add(o); return o; };
+    e.m = { crate: mk(new THREE.Mesh(crateGeo, crateMat), true), lid: mk(new THREE.Mesh(lidGeo, crateMat), true), chute: mk(new THREE.Mesh(chuteGeo, chuteMat), true), cords: mk(new THREE.LineSegments(cordGeo, cordMat), false) };
+  }
+  function dropUnmesh(e) {
+    if (!e.m) return;
+    for (const k in e.m) sceneRef.remove(e.m[k]);
+    e.m = null;
+  }
+  // a turn that stands something on ground with this slope
+  function onSlope(nx, ny, nz, out) { _v1.set(nx, ny, nz).normalize(); return out.setFromUnitVectors(_Y, _v1); }
+  // what is inside: one good weapon (a bow comes with plenty of arrows), and things to keep you going. The first crate of
+  // a match has a pack in it too.
+  function spill(e, M) {
+    const r = HK.rng(e.seed + 5), wp = ['sword', 'axe', 'spear', 'bow'][Math.floor(r() * 4)];
+    const got = [[wp, 1], ['bandage', 2], ['ration', 2], ['cure', 1]];
+    if (wp === 'bow') got.push(['arrows', 6], ['arrows', 6]); else if (r() < 0.5) got.push(['arrows', 6]);
+    if (events.find(o => o.kind === 'drop') === e) got.push(['backpack', 1]);
+    got.forEach(([type, n], k) => {
+      const a = e.yaw + (k + r() * 0.5) * TAU / got.length, sp = r.range(1.5, 2.5);
+      M.dropItem({ type, n, x: e.x + Math.cos(a) * 0.22, y: e.y + CRATE_H + 0.25, z: e.z + Math.sin(a) * 0.22, v: [Math.cos(a) * sp, r.range(3.2, 4.3), Math.sin(a) * sp], w: [r.range(-7, 7), r.range(-7, 7), r.range(-7, 7)] });
+    });
+  }
+  KIND.drop = {
+    prep(e) {
+      const r = HK.rng(e.seed), wa = r() * TAU;
+      e.yaw = r() * TAU; e.ph = r() * TAU;
+      e.ux = Math.cos(wa); e.uz = Math.sin(wa);          // the wind: it drifts in along it, and its smoke goes with it
+      e.y = W.h(e.x, e.z);
+      W.normal(e.x, e.z, _n); e.nx = _n.x; e.ny = _n.y; e.nz = _n.z;
+      e.yawL = e.yaw + 0.22 * (e.ts - e.ta);              // which way it faces once down (it turns slowly on the way)
+      // where the lid comes down when it bangs off (it goes up and over, and lands upside down)
+      const la = wa + Math.PI + r.range(-0.8, 0.8);
+      e.lx = Math.cos(la); e.lz = Math.sin(la);
+      let gy = e.y;
+      for (let k = 0; k < 2; k++) {
+        e.lt = (LID_V + Math.sqrt(LID_V * LID_V + 4 * LID_G * Math.max(0, e.y + CRATE_H - gy))) / (2 * LID_G);
+        gy = W.h(e.x + e.lx * LID_S * e.lt, e.z + e.lz * LID_S * e.lt);
+      }
+      e.lgy = gy;
+      // where the canopy ends up, collapsed on the ground downwind
+      e.cx = e.x + e.ux * 4.6; e.cz = e.z + e.uz * 4.6; e.cgy = W.h(e.cx, e.cz);
+      // it lies stretched out along the wind: of the two ways round that do that (a half turn changes neither its shape
+      // nor its stripes), the one closer to how it came down, so it does not spin as it settles
+      const wy = Math.atan2(-e.uz, e.ux);
+      e.cyaw = wy + Math.round((e.yawL - wy) / Math.PI) * Math.PI;
+      W.normal(e.cx, e.cz, _n); e.cnx = _n.x; e.cny = _n.y; e.cnz = _n.z;
+      e.landed = e.spilled = false; e.col = null;
+      dropMeshes(e);
+    },
+    step(e, dt, t, M) {
+      if (!e.landed && t >= e.ts) {
+        e.landed = true;
+        e.col = W.addProp({ x: e.x, z: e.z, r: 0.62, y0: e.y - 0.6, y1: e.y + CRATE_H + 0.04, top: true, kind: 'crate' });
+        if (t < e.ts + 1) {
+          HK.emit('sfx', 'thud', e.x, e.y + 0.4, e.z);
+          HK.emit('fx', 'dust', e.x, e.y + 0.3, e.z);
+          const cam = HK.Game.camera.position;
+          if (Math.hypot(cam.x - e.x, cam.z - e.z) < 12) HK.Game.feedback('small');
+          for (const c of M.chars) {
+            if (!c.owned || !c.alive) continue;
+            const d = Math.hypot(c.pos.x - e.x, c.pos.z - e.z);
+            if (d > 1.1 || c.pos.y > e.y + 2.4 || c.pos.y < e.y - 1.2) continue;
+            c.hurt(64, { kind: 'crate', w: 'crate', ax: e.x, az: e.z });
+            if (c.alive && !c.swimming) HK.Combat.setAct(c, 'stagger', { dur: 1.2 });
+            if (c.isLocal) HK.emit('msg', HK.t('The crate comes down right on top of you!'), 'bad');
+          }
+        }
+      }
+      if (!e.spilled && t >= e.ts + 0.55) {
+        e.spilled = true;
+        if (t < e.ts + 2) HK.emit('sfx', 'pop', e.x, e.y + 0.8, e.z);
+        if (M.isHost) spill(e, M);
+      }
+    },
+    draw(e, t, cam) {
+      const m = e.m;
+      if (!m) return;
+      const L = lightK(), far = Math.hypot(cam.x - e.x, cam.z - e.z), land = t >= e.ts;
+      if (!land) {
+        // coming down: hanging under the canopy, drifting in on the wind and swinging, turning slowly
+        const p = clamp((t - e.ta) / (e.ts - e.ta), 0, 1), k = 1 - p, hc = DROP_H * k, calm = smooth(e.ts, e.ts - 1.8, t);
+        const px = e.x - e.ux * 18 * k + Math.sin(t * 0.37 + e.ph) * 1.4 * k, pz = e.z - e.uz * 18 * k + Math.cos(t * 0.31 + e.ph) * 1.4 * k;
+        const sx = 0.1 * Math.sin(t * 1.55 + e.ph) * calm, sz = 0.08 * Math.sin(t * 1.2 + e.ph * 2) * calm, yaw = e.yaw + 0.22 * (t - e.ta);
+        // the rig turns about where the cords meet the canopy
+        _q1.setFromEuler(_eu.set(sx, 0, sz)); _q2.setFromAxisAngle(_Y, yaw); _q1.multiply(_q2);
+        _v1.set(0, -(CRATE_H + HANG), 0).applyQuaternion(_q1);
+        _v2.set(px + _v1.x, e.y + hc + CRATE_H + HANG + _v1.y, pz + _v1.z);
+        _m.compose(_v2, _q1, _sc.set(1, 1, 1));
+        setM(m.crate, _m); setM(m.cords, _m);
+        _m2.makeTranslation(0, CRATE_H, 0); _m2.premultiply(_m); setM(m.lid, _m2);
+        // the canopy shakes out in the first second or so
+        const op = smooth(e.ta, e.ta + 1.4, t), sxz = 0.25 + 0.75 * op + 0.1 * Math.sin(op * Math.PI), sy = 0.55 + 0.45 * op;
+        _m2.compose(_v1.set(0, CRATE_H + HANG, 0), _q3.identity(), _sc.set(sxz, sy, sxz)); _m2.premultiply(_m); setM(m.chute, _m2);
+        m.cords.visible = op > 0.6;
+        if (far < 260) {
+          // the ring where it will land, brighter as it gets close, and its shadow sharpening under it
+          const pulse = 0.75 + 0.25 * Math.sin(t * 5);
+          decal(e.x, e.y + 0.05, e.z, e, 2.3, 1, 0.8, 0.32, (0.3 + 0.55 * p) * pulse, 1, 0.8, 0);
+          decal(e.x, e.y + 0.05, e.z, e, 2.3, 1, 0.75, 0.28, 0.08 + 0.16 * p, 1, 0, 0);
+          if (hc < 40) decal(px, W.h(px, pz) + 0.06, pz, null, 0.75 + hc * 0.06, 0, 0, 0, 0.45 * Math.pow(1 - hc / 40, 2), 0, 0, 0);
+        }
+        return;
+      }
+      // down: the crate on the ground, its lid banged off, the canopy settling downwind
+      onSlope(e.nx, e.ny, e.nz, _q1); _q2.setFromAxisAngle(_Y, e.yawL); _q1.multiply(_q2);
+      _m.compose(_v1.set(e.x, e.y - 0.02, e.z), _q1, _sc.set(1, 1, 1));
+      setM(m.crate, _m);
+      const lt0 = e.ts + 0.55;
+      if (t < lt0) { _m2.makeTranslation(0, CRATE_H, 0); _m2.premultiply(_m); setM(m.lid, _m2); }
+      else {
+        const u = Math.min(t - lt0, e.lt), f = u / e.lt;
+        _ax.set(-e.lz, 0, e.lx); _q3.setFromAxisAngle(_ax, Math.PI * 3 * f); _q3.multiply(_q2);
+        const y = f < 1 ? e.y + CRATE_H + LID_V * u - LID_G * u * u + 0.03 * Math.sin(Math.PI * f) : e.lgy + 0.066;
+        _m2.compose(_v1.set(e.x + e.lx * LID_S * u, y, e.z + e.lz * LID_S * u), _q3, _sc.set(1, 1, 1));
+        setM(m.lid, _m2);
+      }
+      m.cords.visible = false;
+      {
+        // the canopy: it sinks, leans over downwind as the air goes out of it, and settles in a long low heap
+        const u = smooth(e.ts, e.ts + 2.8, t), y0 = e.y + CRATE_H + HANG;
+        onSlope(lerp(0, e.cnx, u), lerp(1, e.cny, u), lerp(0, e.cnz, u), _q3);
+        _ax.set(e.uz, 0, -e.ux); _q2.setFromAxisAngle(_ax, -0.9 * Math.sin(Math.PI * u)); _q3.premultiply(_q2);
+        _q2.setFromAxisAngle(_Y, lerp(e.yawL, e.cyaw, u)); _q3.multiply(_q2);
+        _m2.compose(_v1.set(lerp(e.x, e.cx, u), lerp(y0, e.cgy + 0.02, Math.pow(u, 1.5)), lerp(e.z, e.cz, u)), _q3, _sc.set(lerp(1, 1.32, u), lerp(1, 0.17, u), lerp(1, 0.7, u)));
+        setM(m.chute, _m2);
+      }
+      if (far > 340) return;
+      // dust thrown up as it lands
+      if (t < e.ts + 2.4 && far < 160) {
+        const u = (t - e.ts) / 2.4;
+        for (let j = 0; j < 12; j++) {
+          const a = j * TAU / 12 + hash(j, 9, 55), r0 = 0.8 + 3.4 * Math.sqrt(u), x = e.x + Math.cos(a) * r0, z = e.z + Math.sin(a) * r0, s = 0.8 + 1.9 * u;
+          puff(x, W.h(x, z) + 0.25 + 0.5 * u, z, s, s * 0.7, 0.55 * L, 0.48 * L, 0.38 * L, 0.5 * (1 - u) * (1 - u), 0, 3);
+        }
+      }
+      // a flare in the crate: yellow smoke going up and away on the wind, to be seen from far off
+      const t0 = e.ts + 0.6, env = smooth(t0, t0 + 1.2, t) * (1 - smooth(e.te - 4, e.te + 8, t));
+      if (env < 0.003) return;
+      const n = lowQ() ? 28 : 56, life = 14, el = t - t0;
+      for (let j = 0; j < n; j++) {
+        const born = j * life / n;
+        if (el < born) continue;
+        const age = (el - born) % life, h1 = hash(j, 7, 53), h2 = hash(j, 8, 53), f = age / life, dr = 0.22 * Math.pow(age, 1.45);
+        const x = e.x + e.ux * dr + Math.sin(age * 0.9 + j) * 0.22 * age * h1, z = e.z + e.uz * dr + Math.cos(age * 0.8 + j * 1.7) * 0.22 * age * h2;
+        const y = e.y + CRATE_H + 0.25 + age * (2.6 - 0.08 * age), s = 0.6 + 0.5 * age + 0.35 * h1;
+        const a = 0.74 * Math.pow(1 - f, 1.1) * smooth(0, 0.6, age) * env;
+        puff(x, y, z, s, s, lerp(1, 0.92, f) * L, lerp(0.74, 0.84, f) * L, lerp(0.14, 0.55, f) * L, a, 0, 3);
+      }
+      const fl = 0.75 + 0.25 * Math.sin(t * 31) * Math.sin(t * 17.3);
+      puff(e.x, e.y + CRATE_H + 0.12, e.z, 0.75, 0.75, 1, 0.45, 0.14, 0.85 * fl * env, 1, 0);
+    }
   };
 
   // ================================================================== drawing
@@ -908,6 +1367,7 @@
   }
   A.build = function (scene) {
     puffMesh = spriteMesh(MAXP, false); decMesh = spriteMesh(MAXD, true);
+    buildCrate(scene);
     pPos = puffMesh.at.iPos.array; pPar = puffMesh.at.iPar.array; pCol = puffMesh.at.iCol.array;
     dPos = decMesh.at.iPos.array; dPar = decMesh.at.iPar.array; dCol = decMesh.at.iCol.array; dNrm = decMesh.at.iNrm.array;
     scene.add(decMesh); scene.add(puffMesh);
@@ -985,6 +1445,46 @@
     scene.add(boltMesh);
   };
 
+  // the supply crate (KIND.drop): a plank box with iron corners, canvas straps and a painted band; its lid; a striped
+  // canopy; and the cords between them (eight from the canopy's edge to a knot, four from the knot to the corners)
+  function buildCrate(scene) {
+    sceneRef = scene;
+    const G = HK.Geo, P = (g, c) => G.paint(g, c), w1 = col(0x8c6642), w2 = col(0x7a5636), w3 = col(0x94704a), hollow = col(0x24180e), iron = col(0x3a3e45), canvas = col(0x4a4636), band = col(0xd8582a);
+    const cp = [];
+    [w1, w2, w3].forEach((c, i) => cp.push(G.place(P(G.box(1.04, 0.215, 0.72), i < 2 ? c : (x, y, z, nx, ny, nz, o) => o.copy(ny > 0.9 ? hollow : c)), 0, 0.1125 + i * 0.225, 0)));
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) cp.push(G.place(P(G.box(0.08, 0.7, 0.08), iron), sx * 0.5, 0.35, sz * 0.34));
+    for (const sx of [-1, 1]) cp.push(G.place(P(G.box(0.07, 0.705, 0.73), canvas), sx * 0.3, 0.352, 0));
+    cp.push(G.place(P(G.box(0.36, 0.24, 0.725), band), 0, 0.36, 0));
+    for (const sz of [-1, 1]) cp.push(G.place(P(G.box(1.0, 0.035, 0.05), w2), 0, 0.685, sz * 0.335));
+    for (const sx of [-1, 1]) cp.push(G.place(P(G.box(0.05, 0.035, 0.67), w2), sx * 0.495, 0.685, 0));
+    crateGeo = G.merge(cp);
+    lidGeo = G.merge([G.place(P(G.box(1.06, 0.06, 0.74), w3), 0, 0.03, 0)].concat([-1, 1].map(sx => G.place(P(G.box(0.072, 0.066, 0.75), canvas), sx * 0.3, 0.033, 0))));
+    crateMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+    // the canopy: a cap of a sphere, squashed to a dome, in sixteen gores of orange and cream
+    const TH = 1.25, cg = new THREE.SphereGeometry(1, 16, 6, 0, TAU, 0, TH).toNonIndexed();
+    cg.deleteAttribute('uv');
+    const cpos = cg.attributes.position, ccol = new Float32Array(cpos.count * 3), gA = col(0xc9532a), gB = col(0xdcd2bb), c0 = Math.cos(TH);
+    for (let i = 0; i < cpos.count; i += 3) {
+      const ax = cpos.getX(i) + cpos.getX(i + 1) + cpos.getX(i + 2), az = cpos.getZ(i) + cpos.getZ(i + 1) + cpos.getZ(i + 2);
+      const c = Math.floor((Math.atan2(az, ax) + Math.PI) / TAU * 16) % 2 ? gA : gB;
+      for (let j = i; j < i + 3; j++) { const k = 0.74 + 0.26 * (cpos.getY(j) - c0) / (1 - c0); ccol[j * 3] = c.r * k; ccol[j * 3 + 1] = c.g * k; ccol[j * 3 + 2] = c.b * k; }
+    }
+    cg.setAttribute('color', new THREE.BufferAttribute(ccol, 3));
+    const ky = CHUTE_H / (1 - Math.cos(TH));
+    cg.scale(CHUTE_R / Math.sin(TH), ky, CHUTE_R / Math.sin(TH));
+    cg.translate(0, -Math.cos(TH) * ky, 0);
+    cg.computeBoundingSphere();
+    chuteGeo = cg;
+    chuteMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+    const cv = [], kn = CRATE_H + 1.25, top = CRATE_H + HANG;
+    for (let k = 0; k < 8; k++) { const a = (k + 0.5) * TAU / 8; cv.push(Math.cos(a) * CHUTE_R, top, Math.sin(a) * CHUTE_R, 0, kn, 0); }
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) cv.push(0, kn, 0, sx * 0.5, CRATE_H, sz * 0.34);
+    cordGeo = new THREE.BufferGeometry();
+    cordGeo.setAttribute('position', new THREE.Float32BufferAttribute(cv, 3));
+    cordGeo.computeBoundingSphere();
+    cordMat = new THREE.LineBasicMaterial({ color: 0x2b2822 });
+    void scene;
+  }
   // how much was drawn last frame (for measuring)
   A.counts = () => ({ puffs: nP, decals: nD, birds: nB });
 
@@ -992,11 +1492,12 @@
   A.draw = function (cam, dt) {
     if (!puffMesh) return;
     const M = HK.Match, live = M.phase !== 'menu' && events.length > 0, t = M.time();
-    nP = 0; nD = 0; nB = 0; A.dark = 0;
+    nP = 0; nD = 0; nB = 0; A.dark = 0; A.gale = 0; W.galeU.uGale.value.w = 0;
     puffMesh.material.uniforms.time.value = decMesh.material.uniforms.time.value = t; W.burnU.uBurnT.value = t;
     curtain.visible = lid.visible = false;
+    if (!live) for (const e of events) if (e.m) for (const k in e.m) e.m[k].visible = false;
     if (live) {
-      for (let i = 0; i < events.length; i++) { const e = events[i]; if (e.placed && !e.done && t >= e.ta) KIND[e.kind].draw(e, t, cam); }
+      for (let i = 0; i < events.length; i++) { const e = events[i]; if (e.placed && (!e.done || e.m) && t >= e.ta) KIND[e.kind].draw(e, t, cam); }
       // where lightning has been: blasted black ground, smoking for a moment
       for (let i = 0; i < scorch.length; i++) {
         const s = scorch[i], age = t - s.t0;

@@ -65,7 +65,7 @@
         for (let z = -78; z < 78; z += 3) { const za = z, zb = Math.min(78, z + 3); if (zb > -2.9 && za < 2.9) { if (za < -2.9) edge(b, bx(za), za, bx(-2.9), -2.9); if (zb > 2.9) edge(b, bx(2.9), 2.9, bx(zb), zb); continue; } edge(b, bx(za), za, bx(zb), zb); }
         for (let z = -74; z < 74; z += 1.3) { if (Math.abs(z) < 5 || (s > 0 && z > -21 && z < -10)) continue; const x = riverX(z) + s * (RW - 0.5 + rnd() * 1.6);
           if (rnd() < 0.3) b.blob('stone', 0.3 + rnd() * 0.5, x - s * 0.8, 0.05, z, { i: (z | 0) & 3, sy: 0.5, col: 0.6 + rnd() * 0.4 }); }
-        for (let z = -68; z <= 68; z += 13.5) { const tz = z + (rnd() - 0.5) * 5; if (Math.abs(tz) < 12 || (s > 0 && tz > -27 && tz < -6)) continue; PR.tree(b, riverX(tz) + s * (RW + 2.2 + rnd() * 1.5), tz, 0.85 + rnd() * 0.35); }
+        for (let z = -68; z <= 68; z += 13.5) { const tz = z + (rnd() - 0.5) * 5; if (Math.abs(tz) < 12 || (s > 0 && tz > -27 && tz < -6)) continue; PR.tree(b, riverX(tz) + s * (RW + 2.2 + rnd() * 1.5), tz, 0.85 + rnd() * 0.35, false, 'river'); }
       }
       // --- the bridge, and the charges' wires along its parapets
       PR.bridge(b, BX0, BX1, 0, 5.4);
@@ -83,12 +83,12 @@
       PR.wall(b, 16.6, -5.0, 30, -5.6, 1.2); PR.wall(b, 30, -5.6, 30, -21, 1.2); PR.wall(b, 30, -21, 14.6, -21, 1.2);
       PR.cart(b, 21, -10.5, 0.7); PR.crates(b, 17, -17.6, 0.3, 4); PR.barrel(b, 5.3, -10.4); PR.barrel(b, 6.0, -10.0); PR.haystack(b, 26, -15.5, 3); PR.tree(b, 23.5, -18.5, 1.25);
       // --- east bank: the road east, the bivouac, hedgerows, the field you come in from
-      for (let x = 34; x <= 58; x += 8) PR.tree(b, x + (rnd() - 0.5) * 2, roadZ(x) - 5.6, 1.1 + rnd() * 0.25);
+      for (let x = 34; x <= 58; x += 8) PR.tree(b, x + (rnd() - 0.5) * 2, roadZ(x) - 5.6, 1.1 + rnd() * 0.25, false, 'poplar');
       PR.truck(b, 28, roadZ(28) + 4.6, Math.PI / 2 + 0.08); PR.tent(b, 21.5, 10.5, 0.3); PR.table(b, 17.6, 9.2, 1.2); PR.crates(b, 25, 12, 0.4, 3); PR.barrel(b, 19, 13); PR.jerry(b, 19.7, 13.3, 0.5);
       PR.hedge(b, 7.5, 32, 24, 32); PR.hedge(b, 29.5, 32, 62, 32); PR.hedge(b, 44, 32, 44, 13.5); PR.fence(b, 24, 32, 26, 32.2);
       PR.hedge(b, 8, -40, 62, -40); PR.hedge(b, 62, -78, 62, 2.5); PR.hedge(b, 62, 11.5, 62, 78); PR.hedge(b, 6, 78, 62, 78); PR.hedge(b, 6, -78, 62, -78);
       PR.haystack(b, 46.5, 58, 3); PR.haystack(b, 38, 44, 2); PR.crate(b, 50.4, 0, 66.8, 0.5, 1.0, 'paint_olive'); PR.cart(b, 56, 40, 2.4);
-      for (const t of [[58, 52], [40, 71], [22, 56], [13, 44], [33, 24], [52, 22], [14, 23], [20, -30], [40, -30], [55, -22], [30, -56], [50, -64], [14, -62]]) PR.tree(b, t[0], t[1], 0.9 + rnd() * 0.5);
+      for (const t of [[58, 52], [40, 71], [22, 56], [13, 44], [33, 24], [52, 22], [14, 23], [20, -30], [40, -30], [55, -22], [30, -56], [50, -64], [14, -62]]) PR.tree(b, t[0], t[1], 0.9 + rnd() * 0.5, false, 'field');
       // --- west end: two nests facing the bridge, a machine gun on the north one
       PR.mgNest(b, NEST.x, NEST.z, NEST.face); PR.sandbags(b, -23.2, 3.4, -19.8, 3.3, 4); PR.sandbags(b, -23.2, 3.4, -23.4, 5.6, 3);       // the north one is manned: it covers the whole bridge
       PR.lamp(b, -24.6, -4.3, 2.4, 3.4); PR.signpost(b, -24.4, 4.4, 0.5); PR.hedgehog(b, -27, 1.9); PR.wireCoil(b, -25.5, 5.4, -31, 6.2);
@@ -96,11 +96,11 @@
       PR.house(b, -31, -9.6, 0, 10, 6.5, { mat: 'plaster', lit: [1, 6], shutter: 'paint_red' });
       PR.crates(b, -24.8, -7.6, 1.2, 3); PR.barrel(b, -36.6, -5.6); PR.barrel(b, -37.2, -6.2, 'paint_red'); PR.table(b, -28, -4.6, 0.1);
       PR.wall(b, -24, 7, -33, 7, 1.3); PR.wall(b, -37, 7, -50, 7, 1.3); PR.wall(b, -50, 7, -50, 34, 1.3); PR.wall(b, -50, 34, -24, 34, 1.3); PR.wall(b, -24, 34, -24, 22, 1.3); PR.wall(b, -24, 16, -24, 7, 1.3);
-      for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) PR.tree(b, -29 - i * 5.6 + (rnd() - 0.5) * 1.5, 12 + j * 7.2 + (rnd() - 0.5) * 1.5, 0.72 + rnd() * 0.25);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) PR.tree(b, -29 - i * 5.6 + (rnd() - 0.5) * 1.5, 12 + j * 7.2 + (rnd() - 0.5) * 1.5, 0.72 + rnd() * 0.25, false, 'apple');
       PR.barn(b, -47, -19, 0, 13, 8.5); PR.cart(b, -40.5, -3.4, 1.3); PR.truck(b, -45, roadZ(-45) + 4.4, -Math.PI / 2 + 0.1); PR.haystack(b, -55, -17, 3);
       PR.hedge(b, -62, -34, -43, -34); PR.hedge(b, -37.5, -34, -20, -34); PR.hedge(b, -62, 44, -43, 44); PR.hedge(b, -37.5, 44, -20, 44);
       PR.hedge(b, -62, -78, -62, -13.5); PR.hedge(b, -62, -4.5, -62, 78); PR.hedge(b, -62, -78, -16, -78); PR.hedge(b, -62, 78, -16, 78);
-      for (const t of [[-52, -44], [-30, -48], [-44, -62], [-22, -66], [-55, 56], [-34, 62], [-22, 52], [-46, 70], [-56, 20], [-56, -26]]) PR.tree(b, t[0], t[1], 0.9 + rnd() * 0.5);
+      for (const t of [[-52, -44], [-30, -48], [-44, -62], [-22, -66], [-55, 56], [-34, 62], [-22, 52], [-46, 70], [-56, 20], [-56, -26]]) PR.tree(b, t[0], t[1], 0.9 + rnd() * 0.5, false, 'field');
       // --- telegraph poles along the road, both banks
       let prev = null;
       for (let x = 58; x >= -58; x -= 16.5) { if (x > -28 && x < 12) { prev = null; continue; } const pz = roadZ(x) + 3.9; PR.pole(b, x, pz, Math.PI / 2 + 0.1);

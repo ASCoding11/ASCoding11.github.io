@@ -10,6 +10,7 @@
   const UI = HK.UI = { screen: 'loading', packOpen: false, logOpen: false, logPage: 0 };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const L = HK.t;                          // words in the player's language (core.js)
 
   // ------------------------------------------------------------------ icons (drawn here, no image files)
   const berries = (a, b, l) => `<circle cx="12" cy="19" r="5" fill="${a}"/><circle cx="20" cy="20" r="5" fill="${b}"/><circle cx="16" cy="13" r="5" fill="${a}"/><ellipse cx="23" cy="8" rx="5" ry="2.4" fill="${l}" transform="rotate(-25 23 8)"/>`;
@@ -57,7 +58,7 @@
     setTimeout(() => d.remove(), 7700);
   };
   let bigT = 0;
-  UI.big = function (html, secs) { $('big').innerHTML = html; bigT = secs || 0; };
+  UI.big = function (html, secs) { $('big').innerHTML = html; bigT = secs || 0; document.body.classList.toggle('banner', !!html); };
   function flash(id, cls) { const e = $(id); e.className = ''; void e.offsetWidth; e.className = 'on ' + (cls || ''); }
   UI.ctext = function (text, cls) { $('ctext').textContent = text; flash('ctext', cls); };
 
@@ -67,12 +68,12 @@
     return '<div class="slot' + (sel ? ' sel' : '') + '" data-i="' + i + '" tabindex="-1">' + (key ? '<em>' + key + '</em>' : '') + (s ? UI.icon(s.type) + (s.n > 1 ? '<b>' + s.n + '</b>' : '') : '') + '</div>';
   }
   UI.belt = function (me) {
-    const sig = me.belt.map(s => s ? s.type + s.n : '-').join(',') + '|' + me.sel + '|' + me.arrowsN;
+    const sig = me.belt.map(s => s ? s.type + s.n : '-').join(',') + '|' + me.sel + '|' + me.arrowsN + '|' + L('Arrows');
     if (sig === beltSig) return;
     beltSig = sig;
     let h = '';
     for (let i = 0; i < 4; i++) h += slotHtml(me.belt[i], i, i === me.sel, i + 1);
-    if (me.arrowsN > 0 || me.belt.some(s => s && s.type === 'bow')) h += '<div id="ammo">' + me.arrowsN + ' arrows</div>';
+    if (me.arrowsN > 0 || me.belt.some(s => s && s.type === 'bow')) h += '<div id="ammo">' + L(me.arrowsN === 1 ? '1 arrow' : '{n} arrows', { n: me.arrowsN }) + '</div>';
     $('belt').innerHTML = h;
     if (UI.packOpen) renderPack();
   };
@@ -87,17 +88,17 @@
     if (me.pack) for (let i = 0; i < me.pack.length; i++) h += slotHtml(me.pack[i], '1:' + i, false, '');
     $('packBag').innerHTML = h;
     $('packBag').hidden = !me.pack;
-    let info = me.pack ? 'Click a thing, then another place to move it there.' : 'No backpack yet: you carry four things on your belt. A backpack holds six more.';
+    let info = L(me.pack ? 'Click a thing, then another place to move it there.' : 'No backpack yet: you carry four things on your belt. A backpack holds six more.');
     if (pick) {
       const g = pick[0] ? me.pack : me.belt, s = g && g[pick[1]];
       const el = document.querySelector('#pack .slot[data-i="' + pick[0] + ':' + pick[1] + '"]');
       if (el) el.classList.add('pick');
-      if (s) { const d = HK.ITEMS[s.type]; info = d.name + (s.n > 1 ? ' ×' + s.n : '') + (d.kind === 'food' ? ' — food. Check the logbook before you eat it.' : d.kind === 'heal' ? ' — heals a good part of your health.' : d.kind === 'cure' ? ' — cures poison.' : ''); }
+      if (s) { const d = HK.ITEMS[s.type], what = d.kind === 'food' ? 'food. Check the logbook before you eat it.' : d.kind === 'heal' ? 'heals a good part of your health.' : d.kind === 'cure' ? 'cures poison.' : ''; info = L(d.name) + (s.n > 1 ? ' ×' + s.n : '') + (what ? ' — ' + L(what) : ''); }
     }
     $('packInfo').textContent = info;
     const s = pick && ((pick[0] ? me.pack : me.belt) || [])[pick[1]];
     $('packUse').disabled = !s; $('packDrop').disabled = !s;
-    $('packUse').textContent = s ? (HK.ITEMS[s.type].kind === 'food' ? 'Eat' : HK.ITEMS[s.type].kind === 'weapon' ? 'Hold' : 'Use') : 'Use';
+    $('packUse').textContent = L(s ? (HK.ITEMS[s.type].kind === 'food' ? 'Eat' : HK.ITEMS[s.type].kind === 'weapon' ? 'Hold' : 'Use') : 'Use');
   }
   UI.togglePack = function (on) {
     const me = HK.Match.me;
@@ -145,23 +146,32 @@
     const M = HK.Match, p = UI.logPage;
     let h = '';
     if (p === 0) {
-      h = '<h3>Forage in this arena</h3>';
+      h = '<h3>' + L('Forage in this arena') + '</h3>';
       for (const t of HK.FORAGE) {
         const tox = M.toxic[t] || 0;
-        h += '<div class="row">' + UI.icon(t) + '<div><b>' + HK.ITEMS[t].name + '</b><span class="v ' + (tox === 2 ? 'no">DEADLY. Do not eat.' : tox === 1 ? 'ill">Makes you sick.' : 'ok">Safe to eat.') + '</span><br><span style="font-size:17px;opacity:.75">' + LOOK[t] + '</span></div></div>';
+        h += '<div class="row">' + UI.icon(t) + '<div><b>' + L(HK.ITEMS[t].name) + '</b><span class="v ' + (tox === 2 ? 'no">' + L('DEADLY. Do not eat.') : tox === 1 ? 'ill">' + L('Makes you sick.') : 'ok">' + L('Safe to eat.')) + '</span><br><span style="font-size:17px;opacity:.75">' + L(LOOK[t]) + '</span></div></div>';
       }
     } else if (p === 1) {
-      h = '<h3>Always safe</h3><div class="row">' + UI.icon('apple') + '<div><b>Wild apple</b>under oaks</div></div><div class="row">' + UI.icon('ration') + '<div><b>Dried ration</b>from the stone ring and caches</div></div><div class="row">' + UI.icon('meat') + '<div><b>Raw meat</b>from deer, boar and wolves</div></div>' +
-        '<h3 style="margin-top:10px">If you eat the wrong thing</h3><div class="row">' + UI.icon('cure') + '<div><b>Charcoal root</b>cures poison. Deadly food kills in about a quarter of a minute without it.</div></div><div class="row">' + UI.icon('bandage') + '<div><b>Bandage</b>mends wounds, not poison.</div></div>';
+      const row = (icon, name, line) => '<div class="row">' + UI.icon(icon) + '<div><b>' + L(name) + '</b>' + L(line) + '</div></div>';
+      h = '<h3>' + L('Always safe') + '</h3>' + row('apple', 'Wild apple', 'under oaks') + row('ration', 'Dried ration', 'from the stone ring and caches') + row('meat', 'Raw meat', 'from deer, boar and wolves') +
+        '<h3 style="margin-top:10px">' + L('If you eat the wrong thing') + '</h3>' + row('cure', 'Charcoal root', 'cures poison. Deadly food kills in about a quarter of a minute without it.') + row('bandage', 'Bandage', 'mends wounds, not poison.');
     } else if (p === 2) {
-      h = '<h3>Beasts</h3><p><b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.</p><p><b>Boars</b> charge anyone who comes close. They cannot turn quickly, so step aside, then strike while they catch their breath.</p><p><b>Deer</b> run. Their meat is worth the arrow.</p>';
+      h = '<h3>' + L('Beasts') + '</h3>' + ['<b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.',
+        '<b>Boars</b> charge anyone who comes close. They cannot turn quickly, so step aside, then strike while they catch their breath.', '<b>Deer</b> run. Their meat is worth the arrow.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else if (p === 4) {
-      h = '<h3>The arena itself</h3><p><b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.</p><p><b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.</p><p><b>Wildfire.</b> A line of flame, slower than a run. Get ahead of it or into water. Burnt ground is safe.</p><p><b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.</p><p><b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.</p>';
+      h = '<h3>' + L('The arena itself') + '</h3>' + ['<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
+        '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.', '<b>Wildfire.</b> A line of flame, slower than a run. Get ahead of it or into water. Burnt ground is safe.',
+        '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.', '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.',
+        '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.',
+        '<b>Supply crates</b> of good gear drift down a few times a match. Yellow smoke marks where. Do not stand under one.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else {
-      h = '<h3>Staying alive</h3><p>A swing must pass through someone to hurt them. Raise your guard as a blade comes in. Raise it at the last moment and you <b>parry</b>: they stagger, and your next cut is quick.</p><p>Blocking costs stamina. With none left, your guard breaks.</p><p>Two swings that meet <b>clash</b>. Nobody is hurt.</p><p>Sleep at night to rest, somewhere wolves cannot reach.</p>';
+      h = '<h3>' + L('Staying alive') + '</h3>' + ['A swing must pass through someone to hurt them. Raise your guard as a blade comes in. Raise it at the last moment and you <b>parry</b>: they stagger, and your next cut is quick.',
+        'Blocking costs stamina. With none left, your guard breaks.', 'Two swings that meet <b>clash</b>. Nobody is hurt.', 'Sleep at night to rest, somewhere wolves cannot reach.'].map(t => '<p>' + L(t) + '</p>').join('');
     }
-    h += '<nav><button id="logPrev" aria-label="Previous page">&#8249;</button><span>Page ' + (p + 1) + ' of 5</span><button id="logShut">Close</button><button id="logNext" aria-label="Next page">&#8250;</button></nav>';
-    $('logbook').innerHTML = h;
+    // the page scrolls inside the book when it is taller than the screen (a phone held sideways); the buttons stay put
+    h = '<div class="pg">' + h + '</div>';
+    h += '<nav><button id="logPrev" aria-label="' + esc(L('Previous page')) + '">&#8249;</button><span>' + L('Page {p} of {n}', { p: p + 1, n: 5 }) + '</span><button id="logShut">' + L('Close') + '</button><button id="logNext" aria-label="' + esc(L('Next page')) + '">&#8250;</button></nav>';
+    $('logbook').innerHTML = h; $('logbook').setAttribute('aria-label', L('Logbook'));
   }
   UI.toggleLog = function (on) {
     on = on == null ? !UI.logOpen : on;
@@ -196,6 +206,12 @@
     for (const e of AR.events) {
       if (!e.placed || e.done || tm < e.ta || tm > e.te) continue;
       const d = AR.DEF[e.kind], cx = px(e.x), cy = px(e.z), rr = e.r / W.SIZE * S;
+      if (d.gift) {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = d.map; ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 2; ctx.fillRect(-5, -5, 10, 10); ctx.strokeRect(-5, -5, 10, 10); ctx.restore();
+        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeText(L(d.name), cx, cy - 11); ctx.fillStyle = d.map; ctx.fillText(L(d.name), cx, cy - 11);
+        continue;
+      }
       ctx.globalAlpha = 0.3; ctx.fillStyle = d.map; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.fill();
       ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.strokeStyle = d.map; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.stroke();
       if (e.kind === 'fire') {
@@ -203,16 +219,16 @@
         ctx.lineWidth = 3; ctx.strokeStyle = '#ffd24a'; ctx.beginPath();
         ctx.moveTo(px(e.x + e.ux * s - e.uz * half), px(e.z + e.uz * s + e.ux * half)); ctx.lineTo(px(e.x + e.ux * s + e.uz * half), px(e.z + e.uz * s - e.ux * half)); ctx.stroke();
       }
-      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeText(d.name, cx, cy + 4); ctx.fillStyle = '#fff'; ctx.fillText(d.name, cx, cy + 4);
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeText(L(d.name), cx, cy + 4); ctx.fillStyle = '#fff'; ctx.fillText(L(d.name), cx, cy + 4);
     }
     // landmarks, by name
     ctx.font = '600 12px "Barlow Condensed", sans-serif'; ctx.textAlign = 'center';
     for (const l of (W.landmarks || [])) {
       ctx.fillStyle = '#1b1b1b'; ctx.beginPath(); ctx.arc(px(l.x), px(l.z), 3.2, 0, 7); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px(l.x), px(l.z), 2, 0, 7); ctx.fill();
-      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.strokeText(l.name, px(l.x), px(l.z) - 7); ctx.fillStyle = '#fff'; ctx.fillText(l.name, px(l.x), px(l.z) - 7);
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.6)'; const ln = L(l.name); ctx.strokeText(ln, px(l.x), px(l.z) - 7); ctx.fillStyle = '#fff'; ctx.fillText(ln, px(l.x), px(l.z) - 7);
     }
-    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.strokeText('Stone Ring', px(0), px(0) - 8); ctx.fillStyle = '#fff'; ctx.fillText('Stone Ring', px(0), px(0) - 8);
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.strokeText(L('Stone Ring'), px(0), px(0) - 8); ctx.fillStyle = '#fff'; ctx.fillText(L('Stone Ring'), px(0), px(0) - 8);
     const s = me && me.alive ? me : M.byId(M.spec);
     if (s) {
       // you: an arrow pointing the way you face (yaw 0 faces south, +z, which is down the map)
@@ -240,10 +256,11 @@
     if (name && document.pointerLockElement) document.exitPointerLock();
   };
   UI.lobby = function (players, isHost, code, note) {
+    UI.lobbyArgs = [players, isHost, code, note];
     $('code').textContent = code;
-    $('plist').innerHTML = players.map(p => '<li><i style="background:#' + ('000000' + p.color.toString(16)).slice(-6) + '"></i>' + esc(p.name) + (p.host ? '<em>host</em>' : '') + '</li>').join('');
+    $('plist').innerHTML = players.map(p => '<li><i style="background:#' + ('000000' + p.color.toString(16)).slice(-6) + '"></i>' + esc(p.you ? L('{name} (you)', { name: p.name }) : p.name) + (p.host ? '<em>' + L('host') + '</em>' : '') + '</li>').join('');
     $('btnStart').hidden = !isHost; $('sBots').disabled = !isHost;
-    $('lobbyNote').textContent = note || (isHost ? 'Share the code. Up to 12 can play. You start the match.' : 'Waiting for the host to start the match.');
+    $('lobbyNote').textContent = L(note || (isHost ? 'Share the code. Up to 12 can play. You start the match.' : 'Waiting for the host to start the match.'));
   };
   UI.end = function (title, line, canWatch) {
     $('endTitle').textContent = title; $('endLine').textContent = line;
@@ -256,14 +273,38 @@
   let cmp = null, cache = {};
   function set(id, prop, v) { const k = id + prop; if (cache[k] === v) return; cache[k] = v; const e = $(id); if (prop === 'text') e.textContent = v; else if (prop === 'w') e.style.width = v; else if (prop === 'cls') e.className = v; else if (prop === 'op') e.style.opacity = v; else if (prop === 'html') e.innerHTML = v; }
   const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+  // ------------------------------------------------------------------ watching, once you are out: who is still standing
+  let watchT = 0, watchSig = '', watchQuick = '';
+  const standing = M => M.chars.filter(c => c.alive && c.present).sort((a, b) => b.kills - a.kills || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  UI.standing = standing;
+  UI.watchPick = function (i) { const M = HK.Match, l = standing(M); if (l[i]) { M.spec = l[i].id; watchT = 0; } };
+  function updateWatch(dt, me, M) {
+    const on = !me.alive && M.phase === 'play' && !UI.screen;
+    if (cache.watching !== on) { cache.watching = on; document.body.classList.toggle('watching', on); $('watch').hidden = !on; watchSig = ''; watchT = 0; }
+    if (!on) return;
+    const quick = M.spec + '|' + M.aliveCount();                    // someone fell, or you switched: at once
+    if (quick !== watchQuick) { watchQuick = quick; watchT = 0; }
+    if ((watchT -= dt) > 0) return;
+    watchT = 0.25;
+    const l = standing(M), sig = l.map(c => c.id + ':' + c.kills + ':' + Math.round(c.hp / 4)).join(',') + '|' + M.spec + '|' + L('Still standing');
+    if (sig === watchSig) return;
+    watchSig = sig;
+    let h = '<div class="h"><span>' + esc(L('Still standing')) + '</span><span>' + esc(L('kills')) + '</span></div><ol>';
+    l.forEach((c, i) => {
+      h += '<li data-i="' + i + '"' + (c.id === M.spec ? ' class="on"' : '') + '><em>' + (!HK.isTouch && i < 9 ? i + 1 : '') + '</em><span>' + esc(c.name) + '</span><small>' + c.kills +
+        '</small><i><u style="width:' + clamp(Math.round(c.hp), 0, 100) + '%"></u></i></li>';
+    });
+    $('watch').innerHTML = h + '</ol><p>' + esc(L(HK.isTouch ? 'Tap a name to follow them' : 'Click to switch, or press their number')) + '</p>';
+  }
   UI.update = function (dt, me, camYaw, view) {
     const M = HK.Match;
-    if (bigT > 0) { bigT -= dt; if (bigT <= 0) $('big').innerHTML = ''; }
+    if (bigT > 0) { bigT -= dt; if (bigT <= 0) { $('big').innerHTML = ''; document.body.classList.remove('banner'); } }
     if (!me) return;
+    updateWatch(dt, me, M);
     if (UI.mapOpen) { mapT -= dt; if (mapT <= 0) { mapT = 0.25; drawMap(); } }
     if (M.phase === 'count') {
       const left = -M.time();
-      UI.big(left > 0 ? Math.ceil(left) + '<small>You start with nothing. Pick what you will run for.</small>' : '', 0);
+      UI.big(left > 0 ? Math.ceil(left) + '<small>' + L('You start with nothing. Pick what you will run for.') + '</small>' : '', 0);
     }
     set('bHp', 'w', clamp(me.hp, 0, 100) + '%');
     set('bSt', 'w', clamp(me.stamina, 0, 100) + '%');
@@ -275,32 +316,41 @@
     UI.belt(me);
     set('aliveN', 'text', String(M.aliveCount()));
     set('killN', 'text', String(me.kills));
-    set('clock', 'text', M.phase === 'count' ? 'Get ready' : HK.Sky.clockText());
+    set('clock', 'text', M.phase === 'count' ? L('Get ready') : HK.Sky.clockText());
     // the fog wall
     const z = M.zone;
     if (z && M.phase !== 'count') {
       const out = me.alive && me.inFog;
-      const txt = out ? 'You are in the fog. Get back inside the wall.' : z.shrinking ? 'The fog is closing in' : z.nextIn > 0 ? 'Fog closes in ' + mmss(z.nextIn) : 'The fog has closed';
+      const txt = out ? L('You are in the fog. Get back inside the wall.') : z.shrinking ? L('The fog is closing in') : z.nextIn > 0 ? L('Fog closes in {t}', { t: mmss(z.nextIn) }) : L('The fog has closed');
       set('zoneLine', 'text', txt); set('zoneLine', 'cls', out ? 'bad' : '');
       set('fogv', 'op', out ? 0.75 : 0);
     } else { set('zoneLine', 'text', ''); set('fogv', 'op', 0); }
     // what the arena has let loose nearest to you
     const hp = me.alive ? me.pos : (view || me.pos), tn = M.time(), hz = M.phase === 'play' ? HK.Arena.nearest(hp.x, hp.z, tn) : null;
+    let gf = null;
     if (hz) {
       const d = HK.Arena.DEF[hz.kind], dist = Math.hypot(hz.x - hp.x, hz.z - hp.z), secs = Math.ceil(hz.ts - tn);
       const inside = hz.kind !== 'pack' && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === hz;
-      const far = Math.round(Math.max(0, dist - (hz.kind === 'pack' ? 0 : hz.r)) / 5) * 5 + ' m ' + HK.Arena.dirName(Math.atan2(hz.x - hp.x, hz.z - hp.z));
-      set('hazLine', 'text', d.name + (hz.kind === 'pack' ? (secs > 0 ? ' · ' + far + ' · ' + secs + ' s' : ' · on the hunt') : inside ? ' · you are in it' + (secs > 0 ? ' · ' + secs + ' s' : '') : ' · ' + far + (secs > 0 ? ' · ' + secs + ' s' : '')));
+      const far = L('{m} m {dir}', { m: Math.round(Math.max(0, dist - (hz.kind === 'pack' ? 0 : hz.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(hz.x - hp.x, hz.z - hp.z))) });
+      set('hazLine', 'text', L(d.name) + (hz.kind === 'pack' ? (secs > 0 ? ' · ' + far + ' · ' + secs + ' s' : ' · ' + L('on the hunt')) : inside ? ' · ' + L('you are in it') + (secs > 0 ? ' · ' + secs + ' s' : '') : ' · ' + far + (secs > 0 ? ' · ' + secs + ' s' : '')));
       set('hazLine', 'cls', inside ? 'bad' : '');
+    } else if ((gf = M.phase === 'play' ? HK.Arena.gift(hp.x, hp.z, tn) : null)) {
+      const secs = Math.ceil(gf.ts - tn), under = secs > 0 && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === gf;
+      const far = L('{m} m {dir}', { m: Math.round(Math.hypot(gf.x - hp.x, gf.z - hp.z) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(gf.x - hp.x, gf.z - hp.z))) });
+      set('hazLine', 'text', L('Supply crate') + ' · ' + (under ? L('right above you') : far) + (secs > 0 ? ' · ' + secs + ' s' : ' · ' + L('landed')));
+      set('hazLine', 'cls', under ? 'bad' : 'good');
     } else set('hazLine', 'text', '');
     // compass
     if (!cmp) {
       cmp = [];
       const box = $('compass');
-      for (const c of COMPASS) { const s = document.createElement('span'); s.textContent = c[0]; if (c[2]) s.className = 'card'; box.appendChild(s); cmp.push({ el: s, a: c[1] }); }
-      const mk = document.createElement('span'); mk.className = 'mk'; mk.textContent = '◆ ring'; box.appendChild(mk); cmp.ring = mk;
-      const zn = document.createElement('span'); zn.className = 'mk zn'; zn.textContent = '● safe'; box.appendChild(zn); cmp.zone = zn;
-      const hm = document.createElement('span'); hm.className = 'mk hz'; hm.textContent = '▲ danger'; box.appendChild(hm); cmp.haz = hm;
+      for (const c of COMPASS) { const s = document.createElement('span'); s.dataset.en = c[0]; if (c[2]) s.className = 'cd'; box.appendChild(s); cmp.push({ el: s, a: c[1] }); }
+      const mk = document.createElement('span'); mk.className = 'mk'; mk.dataset.en = '◆ ring'; box.appendChild(mk); cmp.ring = mk;
+      const zn = document.createElement('span'); zn.className = 'mk zn'; zn.dataset.en = '● safe'; box.appendChild(zn); cmp.zone = zn;
+      const hm = document.createElement('span'); hm.className = 'mk hz'; hm.dataset.en = '▲ danger'; box.appendChild(hm); cmp.haz = hm;
+      const gm = document.createElement('span'); gm.className = 'mk gf'; gm.dataset.en = '■ crate'; box.appendChild(gm); cmp.gift = gm;
+      cmp.label = () => { for (const e of box.children) e.textContent = L(e.dataset.en); };
+      cmp.label();
     }
     const w = $('compass').clientWidth || 300, pxr = w / 2.6;
     const place = (el, a, show) => { const d = HK.wrap(a - camYaw); if (show === false || Math.abs(d) > 1.35) { el.style.display = 'none'; } else { el.style.display = ''; el.style.left = (w / 2 - d * pxr) + 'px'; } };
@@ -309,19 +359,22 @@
     place(cmp.ring, Math.atan2(-p.x, -p.z), Math.hypot(p.x, p.z) > 40);
     if (z) place(cmp.zone, Math.atan2(z.nx - p.x, z.nz - p.z), z.nr < 290 && Math.hypot(z.nx - p.x, z.nz - p.z) > z.nr * 0.6);
     place(cmp.haz, hz ? Math.atan2(hz.x - p.x, hz.z - p.z) : 0, !!hz && Math.hypot(hz.x - p.x, hz.z - p.z) > (hz.kind === 'pack' ? 6 : hz.r * 0.5));
+    const gc = M.phase === 'play' ? HK.Arena.gift(p.x, p.z, tn) : null;
+    place(cmp.gift, gc ? Math.atan2(gc.x - p.x, gc.z - p.z) : 0, !!gc && Math.hypot(gc.x - p.x, gc.z - p.z) > 8);
     // markers that point the same way: keep the more urgent one, and let it cover the letter underneath
-    const mks = [cmp.haz, cmp.zone, cmp.ring], shown = el => el.style.display !== 'none', at = el => parseFloat(el.style.left);
-    for (let i = 1; i < 3; i++) for (let j = 0; j < i; j++) if (shown(mks[i]) && shown(mks[j]) && Math.abs(at(mks[i]) - at(mks[j])) < 70) mks[i].style.display = 'none';
+    const mks = [cmp.haz, cmp.zone, cmp.gift, cmp.ring], shown = el => el.style.display !== 'none', at = el => parseFloat(el.style.left);
+    for (let i = 1; i < mks.length; i++) for (let j = 0; j < i; j++) if (shown(mks[i]) && shown(mks[j]) && Math.abs(at(mks[i]) - at(mks[j])) < 70) mks[i].style.display = 'none';
     for (const c of cmp) if (shown(c.el)) for (const m of mks) if (shown(m) && Math.abs(at(c.el) - at(m)) < 40) { c.el.style.display = 'none'; break; }
     // status chips
     let st = '';
-    if (me.burnT > 0) st += '<span>On fire</span>';
-    if (me.mobK >= 1) st += '<span>Mobbed</span>';
-    if (me.poison) st += '<span>Poisoned</span>';
-    if (me.sickT > 0) st += '<span>Sick</span>';
-    if (me.hunger <= 0) st += '<span>Starving</span>'; else if (me.hunger < 15) st += '<span>Hungry</span>';
-    if (me.rest <= 0) st += '<span class="calm">Exhausted</span>'; else if (me.rest < T.TIRED_AT) st += '<span class="calm">Tired</span>';
-    if (me.riposteT > 0) st += '<span class="calm">Opening!</span>';
+    const chip = (t, calm) => '<span' + (calm ? ' class="calm"' : '') + '>' + L(t) + '</span>';
+    if (me.burnT > 0) st += chip('On fire');
+    if (me.mobK >= 1) st += chip('Mobbed');
+    if (me.poison) st += chip('Poisoned');
+    if (me.sickT > 0) st += chip('Sick');
+    if (me.hunger <= 0) st += chip('Starving'); else if (me.hunger < 15) st += chip('Hungry');
+    if (me.rest <= 0) st += chip('Exhausted', true); else if (me.rest < T.TIRED_AT) st += chip('Tired', true);
+    if (me.riposteT > 0) st += chip('Opening!', true);
     set('status', 'html', st);
     // bow draw
     set('drawbar', 'op', me.act.type === 'draw' ? 1 : 0);
@@ -330,7 +383,7 @@
     const v = me.alive ? Math.max(UI.hurtK || 0, me.hp < 35 ? (35 - me.hp) / 60 : 0) : 0.22;
     UI.hurtK = Math.max(0, (UI.hurtK || 0) - dt * 1.4);
     $('vig').style.opacity = v.toFixed(2);
-    if (me.sleeping) set('sleepT', 'text', 'Rest ' + Math.round(me.rest) + '% · move to get up');
+    if (me.sleeping) set('sleepT', 'text', L('Rest {n}% · move to get up', { n: Math.round(me.rest) }));
   };
   // a red arc round the reticle on the side a hit came from (angle: 0 ahead, + to the left)
   UI.dmgDir = function (angle) {
@@ -369,9 +422,15 @@
     stick.addEventListener('pointerup', sEnd); stick.addEventListener('pointercancel', sEnd);
     const look = $('look');
     let lid = null, px = 0, py = 0;
-    look.addEventListener('pointerdown', e => { if (lid !== null) return; lid = e.pointerId; px = e.clientX; py = e.clientY; look.setPointerCapture(lid); });
+    let lt = 0, lx0 = 0, ly0 = 0;
+    look.addEventListener('pointerdown', e => { if (lid !== null) return; lid = e.pointerId; px = lx0 = e.clientX; py = ly0 = e.clientY; lt = performance.now(); look.setPointerCapture(lid); });
     look.addEventListener('pointermove', e => { if (e.pointerId !== lid) return; TC.lx += e.clientX - px; TC.ly += e.clientY - py; px = e.clientX; py = e.clientY; });
-    const lEnd = e => { if (e.pointerId === lid) lid = null; };
+    const lEnd = e => {
+      if (e.pointerId !== lid) return;
+      lid = null;
+      const M = HK.Match;
+      if (e.type === 'pointerup' && performance.now() - lt < 300 && Math.hypot(e.clientX - lx0, e.clientY - ly0) < 12 && M.me && !M.me.alive && M.phase === 'play') HK.Game.cycleSpec();
+    };
     look.addEventListener('pointerup', lEnd); look.addEventListener('pointercancel', lEnd);
     const hold = (id, down, up) => {
       const b = $(id);
@@ -431,31 +490,42 @@
     $('belt').addEventListener('pointerdown', e => { const el = e.target.closest('.slot'); const me = HK.Match.me; if (el && me && me.alive) { me.select(+el.dataset.i); e.preventDefault(); } });
     if (HK.isTouch) initTouch();
     // what the game tells us
+    $('watch').addEventListener('pointerdown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); HK.Sfx.play('ui'); UI.watchPick(+li.dataset.i); } });
     HK.on('msg', UI.msg);
     HK.on('feed', UI.feed);
     HK.on('inv', () => { beltSig = ''; });
     HK.on('hurt', (dmg, quiet) => { if (!quiet) { UI.hurtK = Math.min(1, 0.35 + dmg / 40); HK.Sfx.play('hurt'); } });
     HK.on('hitmark', (out, part) => { const e = $('hitmark'); e.className = ''; void e.offsetWidth; e.className = 'on' + (part === 'head' ? ' head' : ''); });
     HK.on('combat', what => {
-      if (what === 'parry') UI.ctext('PARRY', 'good'); else if (what === 'block') UI.ctext('BLOCK', '');
-      else if (what === 'clash') UI.ctext('CLASH', ''); else if (what === 'blocked') UI.ctext('BLOCKED', 'bad'); else if (what === 'parried') UI.ctext('PARRIED', 'bad');
+      if (what === 'parry') UI.ctext(L('PARRY'), 'good'); else if (what === 'block') UI.ctext(L('BLOCK'), '');
+      else if (what === 'clash') UI.ctext(L('CLASH'), ''); else if (what === 'blocked') UI.ctext(L('BLOCKED'), 'bad'); else if (what === 'parried') UI.ctext(L('PARRIED'), 'bad');
     });
     HK.on('nostam', () => { const b = document.querySelector('#vitals .bar.st'); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); });
-    HK.on('kill', name => UI.big('<small>You felled ' + esc(name) + '</small>', 2.5));
+    HK.on('kill', name => UI.big('<small>' + esc(L('You felled {name}', { name })) + '</small>', 2.5));
     HK.on('sleep', on => { $('sleep').classList.toggle('on', on); });
-    HK.on('go', () => { UI.big('GO', 1.2); });
+    HK.on('go', () => { UI.big(L('GO'), 1.2); });
     // something has been let loose (arena.js): what, and where it is from you
     HK.on('arena', e => {
       const M = HK.Match, me = M.me, d = HK.Arena.DEF[e.kind];
       if (!me || M.phase !== 'play') return;
       const s = me.alive ? me : (M.byId(M.spec) || me), dist = Math.hypot(e.x - s.pos.x, e.z - s.pos.z), pack = e.kind === 'pack';
-      const where = !pack && dist < e.r ? 'right on top of you' : Math.round(Math.max(0, dist - (pack ? 0 : e.r)) / 5) * 5 + ' m to the ' + HK.Arena.dirName(Math.atan2(e.x - s.pos.x, e.z - s.pos.z));
-      UI.big('<span class="az">' + d.name + '</span><small>' + where + '</small>', 3.6);
-      if (me.alive && dist < e.r + (pack ? 70 : 45)) UI.msg(d.tip, 'bad');
+      const where = !pack && dist < e.r ? L('right on top of you') : L('{m} m to the {dir}', { m: Math.round(Math.max(0, dist - (pack || d.gift ? 0 : e.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(e.x - s.pos.x, e.z - s.pos.z))) });
+      UI.big('<span class="az' + (d.gift ? ' gift' : '') + '">' + L(d.name) + '</span><small>' + where + '</small>', 3.6);
+      if (me.alive && dist < e.r + (pack ? 70 : d.gift ? 160 : 45)) UI.msg(L(d.tip), d.gift ? 'good' : 'bad');
     });
     HK.on('matchStart', () => { beltSig = ''; cache = {}; $('hazLine').textContent = ''; UI.toggleMap(false); $('feed').innerHTML = ''; $('msgs').innerHTML = ''; $('sleep').classList.remove('on'); UI.logPage = 0; });
     // the preview page (a hosted copy outside the site) can't reach the game database: solo only there
-    if (window.HK_PREVIEW) { $('onlineBox').hidden = true; $('draftNote').textContent = 'Playable preview of the first draft: you against 11 bots. Online rooms run from the real site, not from this preview page.'; }
+    if (window.HK_PREVIEW) { $('onlineBox').hidden = true; $('draftNote').textContent = L('Playable preview of the first draft: you against 11 bots. Online rooms run from the real site, not from this preview page.'); }
+    // English / Spanish switched (lang.js): redo what this file put together itself (fixed page text switches by itself)
+    document.addEventListener('backroom:lang', () => {
+      cache = {}; beltSig = ''; delete cache.prompt;
+      if (cmp) cmp.label();
+      if (UI.logOpen) renderLog();
+      if (UI.packOpen) renderPack();
+      if (UI.mapOpen) drawMap();
+      if (UI.screen === 'lobby' && UI.lobbyArgs) UI.lobby.apply(UI, UI.lobbyArgs);
+      if (UI.screen === 'end' && HK.Game.endInfo) UI.end(HK.Game.endInfo[0](), HK.Game.endInfo[1](), !$('btnWatch').hidden);
+    });
     if (HK.params.get('room')) $('room').value = HK.params.get('room');
     else if (/^#hk-/.test(location.hash)) $('room').value = location.hash.slice(4);
     else $('room').value = ['ASH', 'ELM', 'OAK', 'FIR', 'YEW'][Math.floor(Math.random() * 5)] + Math.floor(10 + Math.random() * 90);

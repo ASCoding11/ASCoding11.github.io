@@ -243,8 +243,8 @@
       const pr = Math.min(t.perchR - 0.3, t.r + 0.55);
       this.pos.set(t.x + Math.cos(c.ang) * pr, t.perchY, t.z + Math.sin(c.ang) * pr);
       this.climb = null; this.grounded = true; this.onPlat = true;
-      if (this.isLocal) HK.emit('msg', 'You are up in the branches. Wolves can\'t reach you here.');
-    } else if (c.h <= 0.02) { this.pos.y = t.y; this.climb = null; this.grounded = true; }
+      if (this.isLocal) HK.emit('msg', HK.t('You are up in the branches. Wolves can\'t reach you here.'));
+    } else if (c.h <= 0.02) { this.pos.y = t.y; this.climb = null; this.grounded = true; this.onPlat = false; }
     else if (inp.jump) {
       this.climb = null; this.grounded = false;
       this.vel.set(Math.cos(c.ang) * 3.2, 3, Math.sin(c.ang) * 3.2);
@@ -253,7 +253,7 @@
 
   // ------------------------------------------------------------------ sleep, food, and the slow needs
   P.sleep = function () {
-    if (this.rest > 92) { if (this.isLocal) HK.emit('msg', 'You are not tired enough to sleep.'); return; }
+    if (this.rest > 92) { if (this.isLocal) HK.emit('msg', HK.t('You are not tired enough to sleep.')); return; }
     this.sleeping = true; this.crouch = false;
     HK.Combat.setAct(this, 'sleep', {});
     if (this.isLocal) HK.emit('sleep', true);
@@ -273,10 +273,10 @@
     if (kind) {
       s = null;
       for (const g of [this.belt, this.pack]) { if (!g || s) continue; for (let k = 0; k < g.length; k++) if (g[k] && kindOf(g[k]) === kind && (!type || g[k].type === type)) { group = g; i = k; s = g[k]; break; } }
-      if (!s) { if (this.isLocal) HK.emit('msg', kind === 'food' ? 'You have nothing to eat.' : kind === 'heal' ? 'You have no bandages.' : 'You have no charcoal root.'); return false; }
+      if (!s) { if (this.isLocal) HK.emit('msg', HK.t(kind === 'food' ? 'You have nothing to eat.' : kind === 'heal' ? 'You have no bandages.' : 'You have no charcoal root.')); return false; }
     } else if (!s || !/food|heal|cure/.test(kindOf(s))) return false;
     const d = HK.ITEMS[s.type];
-    if (d.kind === 'heal' && this.hp >= T.HP) { if (this.isLocal) HK.emit('msg', 'You are not hurt.'); return false; }
+    if (d.kind === 'heal' && this.hp >= T.HP) { if (this.isLocal) HK.emit('msg', HK.t('You are not hurt.')); return false; }
     HK.Combat.setAct(this, d.kind === 'food' ? 'eat' : 'use', { dur: d.kind === 'food' ? 1.1 : d.kind === 'heal' ? 2.2 : 1.2, group: group === this.belt ? 0 : 1, slot: i, what: s.type });
     if (this.isLocal) HK.emit('sfx', d.kind === 'food' ? 'eat' : 'cloth');
     return true;
@@ -290,11 +290,11 @@
       const tox = d.forage ? (HK.Match.toxic[s.type] || 0) : 0;
       this.hunger = Math.min(100, this.hunger + d.hunger);
       if (d.heal) this.hp = Math.min(T.HP, this.hp + d.heal);
-      if (tox === 2) { this.poison = { t: T.POISON_DEADLY_TIME, dps: T.POISON_DEADLY_DPS, by: d.name }; if (this.isLocal) HK.emit('msg', d.name + ' — that was poisonous. Find charcoal root, fast.', 'bad'); }
-      else if (tox === 1) { this.sickT = T.POISON_SICK_TIME; this.hunger = Math.max(0, this.hunger - d.hunger - 18); if (this.isLocal) HK.emit('msg', d.name + ' has made you sick.', 'bad'); }
-      else if (this.isLocal) HK.emit('msg', 'Ate ' + d.name.toLowerCase() + '.');
-    } else if (d.kind === 'heal') { this.hp = Math.min(T.HP, this.hp + d.heal); if (this.isLocal) HK.emit('msg', 'Bandaged.'); }
-    else if (d.kind === 'cure') { const had = this.poison || this.sickT > 0; this.poison = null; this.sickT = 0; if (this.isLocal) HK.emit('msg', had ? 'The charcoal root settles your stomach. The poison is gone.' : 'Nothing to cure.', had ? 'good' : ''); }
+      if (tox === 2) { this.poison = { t: T.POISON_DEADLY_TIME, dps: T.POISON_DEADLY_DPS, by: d.name }; if (this.isLocal) HK.emit('msg', HK.t('{food} — that was poisonous. Find charcoal root, fast.', { food: HK.t(d.name) }), 'bad'); }
+      else if (tox === 1) { this.sickT = T.POISON_SICK_TIME; this.hunger = Math.max(0, this.hunger - d.hunger - 18); if (this.isLocal) HK.emit('msg', HK.t('{food} has made you sick.', { food: HK.t(d.name) }), 'bad'); }
+      else if (this.isLocal) HK.emit('msg', HK.t('Ate {food}.', { food: HK.t(d.name).toLowerCase() }));
+    } else if (d.kind === 'heal') { this.hp = Math.min(T.HP, this.hp + d.heal); if (this.isLocal) HK.emit('msg', HK.t('Bandaged.')); }
+    else if (d.kind === 'cure') { const had = this.poison || this.sickT > 0; this.poison = null; this.sickT = 0; if (this.isLocal) HK.emit('msg', HK.t(had ? 'The charcoal root settles your stomach. The poison is gone.' : 'Nothing to cure.'), had ? 'good' : ''); }
   };
   P.stats = function (dt) {
     const a = this.act;
@@ -316,7 +316,7 @@
       const k = HK.Sky.night > 0.5 ? T.REST_SLEEP_NIGHT : T.REST_SLEEP_DAY;
       this.rest = Math.min(100, this.rest + k * dt);
       if (this.rest >= 100 && this.isBot) this.wake();
-      if (this.rest >= 100 && this.isLocal && !this.fullMsg) { this.fullMsg = true; HK.emit('msg', 'Fully rested. Press any move key to get up.', 'good'); }
+      if (this.rest >= 100 && this.isLocal && !this.fullMsg) { this.fullMsg = true; HK.emit('msg', HK.t(HK.isTouch ? 'Fully rested. Move to get up.' : 'Fully rested. Press any move key to get up.'), 'good'); }
     } else { this.rest = Math.max(0, this.rest - 100 / T.REST_TIME * dt); this.fullMsg = false; }
     if (this.poison) {
       this.poison.t -= dt;
@@ -340,7 +340,9 @@
   P.die = function (cl) {
     if (!this.alive) return;
     this.alive = false; this.sleeping = false; this.climb = null; this.deadT = 0;
-    this.lieSide = Math.random() < 0.5 ? 1 : -1;
+    // falls away from whoever struck the blow (mostly): onto the back if it came from in front
+    const ax = cl && cl.ax != null ? cl.ax - this.pos.x : 0, az = cl && cl.az != null ? cl.az - this.pos.z : 0, fr = Math.sin(this.yaw) * ax + Math.cos(this.yaw) * az;
+    this.lieSide = Math.abs(fr) > 0.05 ? ((fr > 0) === (Math.random() < 0.8) ? 1 : -1) : (Math.random() < 0.5 ? 1 : -1);
     HK.Combat.setAct(this, 'dead', {});
     const direct = cl && cl.aid != null;
     const by = direct ? cl.aid : (this.lastHitBy != null && HK.now() - (this.lastHitT || 0) < 12000 ? this.lastHitBy : null);
@@ -362,7 +364,17 @@
     }
     this.crouchK = damp(this.crouchK, this.crouch ? 1 : 0, 12, dt);
     this.airK = damp(this.airK, this.grounded || this.climb || this.swimming ? 0 : 1, 10, dt);
-    this.lieK = damp(this.lieK, (!this.alive || this.sleeping) ? 1 : 0, this.alive ? 4 : 5.5, dt);
+    if (this.alive) { this.dying = false; this.buckleK = 0; this.flingK = 0; this.lieK = damp(this.lieK, this.sleeping ? 1 : 0, 4, dt); }
+    else {
+      // a death: the knees give first, then the body topples, slowly and then faster, and lands with a jolt
+      if (!this.dying) { this.dying = true; this.lie0 = this.lieK; }
+      const t = this.deadT, u = clamp((t - 0.12) / 0.5, 0, 1), land = t - 0.62, l0 = this.lie0;
+      let k = u * u;
+      if (land > 0) k = 1 - 0.07 * Math.exp(-land * 8) * Math.abs(Math.sin(land * 14));
+      this.lieK = l0 + (1 - l0) * k;
+      this.buckleK = (1 - l0) * HK.smooth(0, 0.2, t);
+      this.flingK = (1 - l0) * Math.sin(Math.PI * u) * (land > 0 ? 0 : 1);
+    }
     this.swimK = damp(this.swimK, this.swimming ? 1 : 0, 6, dt);
     this.climbK = damp(this.climbK, this.climb ? 1 : 0, 10, dt);
     this.sprintK = damp(this.sprintK, this.sprinting ? 1 : 0, 9, dt);

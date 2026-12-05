@@ -63,10 +63,11 @@
     input();
     UI.init();
     UI.show('menu');
-    HK.on('died', (text, place) => { endTimer = 2.4; G.endInfo = ['You fell', text + '. You placed ' + place + ' of ' + M.chars.length + '.', true]; });
+    // G.endInfo: [title, line, can watch]; the title and line are worded when shown, so a language switch re-words them
+    HK.on('died', (text, place, say) => { endTimer = 2.4; const n = M.chars.length; G.endInfo = [() => HK.t('You fell'), () => HK.t('{line}. You placed {p} of {n}.', { line: say ? say() : text, p: place, n }), true]; });
     HK.on('matchEnd', (w, mine) => {
-      if (mine) { endTimer = 1.6; G.endInfo = ['Last one standing', 'The forest is yours. ' + (M.me ? M.me.kills : 0) + ' felled.', false]; HK.Sfx.play('win'); }
-      else if (M.me && !M.me.alive) { G.endInfo = ['You fell', (w ? w.name + ' is the last one standing.' : 'Nobody walked out.'), true]; if (UI.screen === 'end' || !UI.screen) endTimer = Math.max(endTimer, 0.5); }
+      if (mine) { endTimer = 1.6; const n = M.me ? M.me.kills : 0; G.endInfo = [() => HK.t('Last one standing'), () => HK.t('The forest is yours. {n} felled.', { n }), false]; HK.Sfx.play('win'); }
+      else if (M.me && !M.me.alive) { const wn = w && w.name; G.endInfo = [() => HK.t('You fell'), () => (wn ? HK.t('{name} is the last one standing.', { name: wn }) : HK.t('Nobody walked out.')), true]; if (UI.screen === 'end' || !UI.screen) endTimer = Math.max(endTimer, 0.5); }
     });
     // Feedback in three sizes, so the whole game stays in proportion: a little shake for small things, shake and a
     // short freeze for a solid hit, more of both for the big moments. Shake is "trauma": hits add to it, it drains away
@@ -118,7 +119,7 @@
       const id = M.id, tips = HK.isTouch
         ? ['Hit swings. Block raises your guard: raise it just as a swing comes in and you parry.', 'Use picks things up and climbs trees. Log is the logbook: check it before you eat anything.', 'Map shows the fog wall. Stay inside it.']
         : ['Left click swings. Right click raises your guard: raise it just as a swing comes in and you parry.', 'E picks things up and climbs trees. L is the logbook: check it before you eat anything.', 'M shows the fog wall. Stay inside it.'];
-      tips.forEach((t, i) => setTimeout(() => { if (M.id === id && M.phase !== 'menu') UI.msg(t); }, 600 + i * 3400));
+      tips.forEach((t, i) => setTimeout(() => { if (M.id === id && M.phase !== 'menu') UI.msg(HK.t(t)); }, 600 + i * 3400));
     }
   }
   G.enter = enter;
@@ -127,6 +128,7 @@
     if (HK.Net.room) HK.Net.leave();
     M.phase = 'menu'; M.chars.length = 0; M.animals.length = 0; M.me = null; M.net = null; M.mode = 'solo'; G.paused = false;
     HK.Body.clear(scene);
+    HK.Fauna.clear(scene);
     HK.Items.clear(); HK.FX.clear(); HK.Arena.clear(); HK.Combat.arrows.length = 0;
     document.getElementById('sleep').classList.remove('on');
     UI.show('menu');
@@ -134,9 +136,9 @@
   G.joinRoom = function (name, code) {
     const err = document.getElementById('menuErr');
     code = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
-    if (!code) { err.textContent = 'Type a room code first (anything you like), then share it.'; return; }
-    err.textContent = 'Connecting…';
-    HK.Net.join(name, code).then(() => { err.textContent = ''; }, e => { err.textContent = e && e.message ? e.message : 'Could not connect.'; });
+    if (!code) { err.textContent = HK.t('Type a room code first (anything you like), then share it.'); return; }
+    err.textContent = HK.t('Connecting…');
+    HK.Net.join(name, code).then(() => { err.textContent = ''; }, e => { err.textContent = e && e.message ? HK.t(e.message) : HK.t('Could not connect.'); });
   };
   G.startOnline = function (bots) { HK.Net.hostStart(bots); };
   G.pause = function (on) {
@@ -172,6 +174,7 @@
       else if (c === 'ArrowLeft') UI.logFlip(-1);
       else if (c === 'ArrowRight') UI.logFlip(1);
       else if (/^Digit[1-4]$/.test(c) && me && me.alive) me.select(+c.slice(5) - 1);
+      else if (/^Digit[1-9]$/.test(c) && me && !me.alive && M.phase === 'play') UI.watchPick(+c.slice(5) - 1);
       else if (c === 'Escape') { if (UI.packOpen) UI.togglePack(false); else if (!UI.screen && M.phase !== 'menu') G.pause(true); else if (UI.screen === 'pause') G.pause(false); }
       else if (c === 'KeyP' && HK.params.has('test')) G.pause(!G.paused);
     });
@@ -203,8 +206,9 @@
     });
     document.addEventListener('pointerlockerror', () => { lookFree = true; });
   }
+  G.cycleSpec = cycleSpec;
   function cycleSpec() {
-    const alive = M.chars.filter(c => c.alive && c.present);
+    const alive = UI.standing(M);                                   // in the order of the list shown while watching
     if (!alive.length) return;
     const i = alive.findIndex(c => c.id === M.spec);
     M.spec = alive[(i + 1) % alive.length].id;
@@ -268,7 +272,7 @@
       if (n === 8) acc = 0;
     }
     if (G.noDraw) return;
-    if (endTimer > 0 && running) { endTimer -= dt; if (endTimer <= 0 && G.endInfo) UI.end(G.endInfo[0], G.endInfo[1], G.endInfo[2] && M.phase === 'play'); }
+    if (endTimer > 0 && running) { endTimer -= dt; if (endTimer <= 0 && G.endInfo) UI.end(G.endInfo[0](), G.endInfo[1](), G.endInfo[2] && M.phase === 'play'); }
     render(dt, running && !G.manual ? acc / STEP : 1);
   }
   function frame(now) {
@@ -381,7 +385,7 @@
     if (!menu && me) {
       target = me.alive ? M.target(me, camera.position, dir) : null;
       if (me.alive) UI.prompt(target ? target.text : null, 'E');
-      else UI.prompt(M.phase === 'play' ? 'Watching ' + ((M.byId(M.spec) || {}).name || '') + ' · click for the next' : null, '');
+      else UI.prompt(M.phase === 'play' ? HK.t(HK.isTouch ? 'Watching {name} · tap for the next' : 'Watching {name} · click for the next', { name: (M.byId(M.spec) || {}).name || '' }) : null, '');
       UI.update(dt, me, camYaw, camera.position);
     }
     HK.Sfx.listener(camera.position.x, camera.position.y, camera.position.z, camYaw);
@@ -416,6 +420,6 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     // let the "Growing the forest" line paint before the land is built
-    setTimeout(() => { try { G.init(); } catch (e) { console.error(e); document.getElementById('loadT').textContent = /WebGL/i.test(e.message) ? 'This browser has 3D graphics switched off, so the game can\'t draw. Try another browser or device.' : 'Something went wrong starting the game: ' + e.message; } }, 30);
+    setTimeout(() => { try { G.init(); } catch (e) { console.error(e); document.getElementById('loadT').textContent = /WebGL/i.test(e.message) ? HK.t('This browser has 3D graphics switched off, so the game can\'t draw. Try another browser or device.') : HK.t('Something went wrong starting the game: {e}', { e: e.message }); } }, 30);
   });
 })();

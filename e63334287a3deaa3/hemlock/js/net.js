@@ -157,7 +157,7 @@
     l.forEach((p, i) => { if (p.uid === Net.uid) myColor = M.COLORS[i % M.COLORS.length]; });
     if (UI.screen === 'lobby') {
       const busy = Net.lastMS && (Net.lastMS.ph === 'count' || Net.lastMS.ph === 'play') && Net.matchId !== Net.lastMS.id;
-      UI.lobby(l.map((p, i) => ({ name: p.n + (p.uid === Net.uid ? ' (you)' : ''), color: M.COLORS[i % M.COLORS.length], host: p.uid === Net.hostUid })), Net.isHost, Net.code.toUpperCase(),
+      UI.lobby(l.map((p, i) => ({ name: p.n, you: p.uid === Net.uid, color: M.COLORS[i % M.COLORS.length], host: p.uid === Net.hostUid })), Net.isHost, Net.code.toUpperCase(),
         busy ? 'A match is under way in this room. You will be in the next one.' : null);
     }
     if (Net.isHost && !was && M.net === Net && (M.phase === 'play' || M.phase === 'count')) becomeHost();
@@ -176,7 +176,7 @@
     if (!Net.isHost) return;
     const l = roster(), r = HK.rng((Net.now() | 0) + 7), names = M.BOT_NAMES.slice().sort(() => r() - 0.5), bl = [];
     if (bots) for (let i = l.length; i < HK.MAX_PLAYERS; i++) bl.push(['bot' + i, names[i], i % M.COLORS.length, r2(0.22 + 0.68 * r())]);
-    if (l.length + bl.length < 2) { document.getElementById('lobbyErr').textContent = 'It takes at least two. Wait for someone, or fill the places with bots.'; return; }
+    if (l.length + bl.length < 2) { document.getElementById('lobbyErr').textContent = HK.t('It takes at least two. Wait for someone, or fill the places with bots.'); return; }
     document.getElementById('lobbyErr').textContent = '';
     const ms = { id: Math.round(Net.now()), ph: 'play', t0: Math.round(Net.now() + (T.COUNTDOWN + 1.5) * 1000), seed: (Math.random() * 1e9) | 0, ro: l.map(p => p.uid), bots: bl, win: '' };
     Net.lastMS = ms;
@@ -203,6 +203,7 @@
   function toLobby() {
     M.phase = 'menu'; M.chars.length = 0; M.animals.length = 0; M.me = null; M.net = null; M.mode = 'solo';
     HK.Body.clear(HK.Game.scene);
+    HK.Fauna.clear(HK.Game.scene);
     Items.clear(); HK.FX.clear(); HK.Arena.clear(); C.arrows.length = 0;
     document.getElementById('sleep').classList.remove('on');
     UI.show('lobby'); refreshLobby();
@@ -246,7 +247,7 @@
     for (const a of M.animals) { a.owned = true; a.net = null; }
     npSent = {};
     if (Net.lastMS) A.update({ ms: Net.lastMS });
-    HK.emit('feed', 'The host left. You now run the bots.', M.aliveCount());
+    HK.emit('feed', HK.t('The host left. You now run the bots.'), M.aliveCount());
   }
   function gone(uid) {
     const o = Net.others.get(uid);
@@ -255,7 +256,7 @@
     const c = M.net === Net ? M.byId(uid) : null;
     if (c && c.present) {
       c.present = false;
-      if (c.alive) { c.alive = false; c.deadT = 0; C.setAct(c, 'dead', {}); HK.emit('feed', c.name + ' left the forest', M.aliveCount()); M.checkWin(); }
+      if (c.alive) { c.alive = false; c.deadT = 0; C.setAct(c, 'dead', {}); HK.emit('feed', HK.t('{name} left the forest', { name: c.name }), M.aliveCount()); M.checkWin(); }
     }
     refreshLobby();
   }
@@ -328,7 +329,7 @@
   function applyState(c, f) {
     c.crouch = !!(f[2] & 1); c.sprinting = !!(f[2] & 2); c.grounded = !!(f[2] & 4); c.swimming = !!(f[2] & 8); c.sleeping = !!(f[2] & 16);
     c.aiming = !!(f[2] & 64); c.hasPack = !!(f[2] & 128); c.climb = (f[2] & 256) ? GHOST_CLIMB : null;
-    if ((f[2] & 32) && c.alive) { c.alive = false; c.deadT = 0; C.setAct(c, 'dead', {}); }
+    if ((f[2] & 32) && c.alive) { c.alive = false; c.deadT = 0; c.lieSide = (f[2] & 512) ? -1 : 1; C.setAct(c, 'dead', {}); }
     c.hp = f[3];
     const item = f[4] >= 0 ? Items.TYPES[f[4]] : null;
     if (item !== c.item) { c.item = item || null; c.wp.fresh = false; }
@@ -343,7 +344,7 @@
   }
   function encState(c) {
     const a = c.act;
-    const flags = (c.crouch ? 1 : 0) | (c.sprinting ? 2 : 0) | (c.grounded ? 4 : 0) | (c.swimming ? 8 : 0) | (c.sleeping ? 16 : 0) | (!c.alive ? 32 : 0) | (c.aiming ? 64 : 0) | (c.hasPack ? 128 : 0) | (c.climb ? 256 : 0);
+    const flags = (c.crouch ? 1 : 0) | (c.sprinting ? 2 : 0) | (c.grounded ? 4 : 0) | (c.swimming ? 8 : 0) | (c.sleeping ? 16 : 0) | (!c.alive ? 32 : 0) | (c.aiming ? 64 : 0) | (c.hasPack ? 128 : 0) | (c.climb ? 256 : 0) | (!c.alive && c.lieSide < 0 ? 512 : 0);
     return [r2(c.pos.y), r2(c.pitch), flags, Math.ceil(c.hp), c.item ? HK.ITEMS[c.item].idx : -1, Math.max(0, ACTS.indexOf(a.type)), a.seq, Math.round(a.t0 || 0), a.clip ? CLIPS.indexOf(a.clip) : -1,
       (a.heavy ? 1 : 0) | (a.stag ? 2 : 0), Math.round((a.w || 0) * 1000), Math.round((a.r || 0) * 1000), Math.round((a.rc || a.dur || 0) * 1000), Math.round((c.drawK || 0) * 100), c.arrowsN, c.kills].join(',');
   }

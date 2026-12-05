@@ -40,9 +40,10 @@
     b.add(MO.chamferBox(t * 1.05, 1.2, len + 0.6, 0.5), 'grass', xf(mx, 0.45, mz, 0, a, 0), 0.55);
     const dxn = Math.cos(a), dzn = -Math.sin(a);       // across the hedge
     b.add(MO.chamferBox(t * 0.5, h - 1.35, len + 0.3, 0.25), 'hedge', xf(mx, 0.95 + (h - 1.35) / 2, mz, 0, a, 0), 0.1);
-    const n = Math.ceil(len * (LOW ? 13 : 26));
+    const n = Math.ceil(len * 26);      // the same draws from the shared stream on every quality: Low builds every other card, larger
     for (let i = 0; i < n; i++) { const u = rnd(), th = -0.5 + rnd() * 4.14, lat = Math.cos(th) * t * 0.42, up = Math.max(-0.2, Math.sin(th)), y = 1.05 + up * (h - 1.5) + (h - 1.5) * 0.25 * (1 - Math.abs(Math.cos(th))) + jit(0.4) + (rnd() < 0.06 ? 0.7 : 0);
-      b.card('leafcard', (0.8 + rnd() * 0.6) * (LOW ? 1.3 : 1), x1 + (x2 - x1) * u + dxn * lat + jit(0.3), Math.max(0.7, y), z1 + (z2 - z1) * u + dzn * lat + jit(0.3), dxn * Math.cos(th), 0.3 + up, dzn * Math.cos(th), 0.45 + rnd() * 0.9); }
+      const sz = (0.8 + rnd() * 0.6) * (LOW ? 1.3 : 1), cx = x1 + (x2 - x1) * u + dxn * lat + jit(0.3), cz = z1 + (z2 - z1) * u + dzn * lat + jit(0.3), c = 0.45 + rnd() * 0.9;
+      if (!LOW || i % 2 === 0) b.card('leafcard', sz, cx, Math.max(0.7, y), cz, dxn * Math.cos(th), 0.3 + up, dzn * Math.cos(th), c); }
     b.colSeg(x1, z1, x2, z2, t * 0.75, 0, 1.15, 'dirt');
     b.colSeg(x1, z1, x2, z2, t * 0.7, 1.15, h - 0.2, 'leaf', true);
   };
@@ -53,17 +54,125 @@
       b.box('planks_dark', 0.035, 0.11, len / n + 0.1, x1 + (x2 - x1) * u, 0.45 + k * 0.5 + jit(0.03), z1 + (z2 - z1) * u, { ry: a, rx: jit(0.03), ch: 0.01, col: 0.8 + rnd() * 0.3 }); }
     b.colSeg(x1, z1, x2, z2, 0.12, 0, 1.05, 'wood');
   };
-  PR.tree = (b, x, z, s, bare) => {
+  /* A tree at x, z, scale s (bare: no leaves). kind is the species: 'oak' (the default: three to five limbs from a fork
+     carry one broad, lumpy crown), 'apple' (low and wide, for orchards), 'poplar' (tall and narrow, like the Lombardy
+     poplars along French roads and rivers) or 'pine' (a spruce: whorls of drooping branches, each a ragged star); or a
+     mix, picked tree by tree: 'woods' (oak and pine), 'field' (mostly oak, some poplars), 'river' (mostly poplars).
+     Leaves are lumpy masses that run into each other, with leaf cards over their outer side so a crown's edge is
+     ragged against the sky. Only the trunk stops a bullet or a soldier's sight, so leaves start above head height, as
+     the old crowns' did. Until December 2026 every tree was seven to ten balls of leaves round the top of a trunk.
+     The trunk's collider and the draws from the shared random stream are exactly the old tree's (at High, on every
+     quality: Low used to draw fewer, which moved what was built after it, so Low's maps differed a little from High's),
+     so nothing built after a tree moves and nothing about play changes; the shapes take their numbers from a stream of
+     their own, and may differ by quality. */
+  const MIX = { woods: [['oak', 0.55], ['pine', 1]], field: [['oak', 0.8], ['poplar', 1]], river: [['poplar', 0.6], ['oak', 1]] };
+  const whorls = [];
+  function whorl(i) {     // one whorl of a spruce: seven branches round the trunk whose tips droop, a ragged star; four shapes cached
+    i = i % 4; if (whorls[i]) return whorls[i];
+    const S = LOW ? 10 : 14, g = new THREE.ConeGeometry(1, 1, S, LOW ? 2 : 3), p = g.attributes.position, n = g.attributes.normal, V = new THREE.Vector3(), r = MO.rng(71 + i);
+    const len = []; for (let j = 0; j < S; j++) len.push(j & 1 ? 0.55 + r() * 0.12 : 0.8 + r() * 0.35);   // even edges are branch tips
+    for (let k = 0; k < p.count; k++) {
+      V.fromBufferAttribute(p, k); const cap = n.getY(k) < -0.99, d = Math.hypot(V.x, V.z), t = cap ? d : 0.5 - V.y;   // t: 0 at the trunk, 1 at the tips
+      const j = Math.round(((Math.atan2(V.x, V.z) / 6.2832 * S) % S + S) % S) % S, R = t * (2 - t) * (1 + (len[j] - 1) * t * t), sc = d > 1e-6 ? R / d : 0;
+      V.x *= sc; V.z *= sc; V.y = (cap ? -0.5 + (1 - t) * 0.55 : V.y) - R * R * (j & 1 ? 0.16 : 0.3); p.setXYZ(k, V.x, V.y, V.z);
+      const W = V.clone(); if (cap) V.set(V.x * 0.5, -1, V.z * 0.5); else V.set(V.x, 0.6 + 0.4 * (1 - t), V.z); V.normalize();
+      leafy(g, k, W.multiplyScalar(3), V.x, V.y, V.z, 0.5, cap ? 0.5 : 0.55 + 0.6 * t * t);
+    }
+    return (whorls[i] = g);
+  }
+  const lumps = [], columns = [], J = new THREE.Vector3();
+  /* leaves face every way, so a mass of them is not shaded like a smooth ball: turn the normal at random by noise about
+     the size of a twig, and darken the hollows and the underside (a colour the builder multiplies in) */
+  function leafy(g, k, V, nx, ny, nz, amt, shade) {
+    J.set(MO.fbm(V.x * 5 + 3, V.y * 5 + V.z * 3 + 1, 2) - 0.375, MO.fbm(V.y * 5 + 11, V.z * 5 + V.x * 3 + 7, 2) - 0.375, MO.fbm(V.z * 5 + 23, V.x * 5 + V.y * 3 + 5, 2) - 0.375);
+    J.multiplyScalar(amt * 2.6).add(V.set(nx, ny, nz)).normalize(); g.attributes.normal.setXYZ(k, J.x, J.y, J.z);
+    let c = g.attributes.color; if (!c) { c = new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3); g.setAttribute('color', c); }
+    c.setXYZ(k, shade, shade, shade);
+  }
+  function lump(i) {      // a mass of leaves: a ball pushed in and out by noise, ragged at the size of a leafy twig; six shapes cached
+    i = i % 6; if (lumps[i]) return lumps[i];
+    const g = new THREE.IcosahedronGeometry(1, LOW ? 1 : 2), p = g.attributes.position, n = g.attributes.normal, V = new THREE.Vector3();
+    for (let k = 0; k < p.count; k++) { V.fromBufferAttribute(p, k);
+      const a = MO.fbm(V.x * 1.5 + i * 9.1 + 20, V.y * 1.5 + V.z * 1.2 + i * 3.7 + 20, 3), c = MO.fbm(V.x * 9 + V.z * 6 + i * 13 + 80, V.y * 9 - V.z * 5 + 80, 2);
+      const f = 0.66 + 0.5 * a + 0.45 * (c - 0.375), y = V.y; V.multiplyScalar(f); p.setXYZ(k, V.x, V.y, V.z);
+      leafy(g, k, V.clone(), V.x / f, y, V.z / f, 0.9, (0.6 + 0.8 * MO.clamp((f - 0.66) / 0.5, 0, 1)) * (0.72 + 0.32 * (y * 0.5 + 0.5))); }
+    return (lumps[i] = g);
+  }
+  function column(i) {    // a poplar's crown: a tall, narrow, lumpy spindle, widest a third of the way up (y 0 to 1); four shapes cached
+    i = i % 4; if (columns[i]) return columns[i];
+    const g = new THREE.CylinderGeometry(1, 1, 1, LOW ? 8 : 11, LOW ? 14 : 22, true), p = g.attributes.position, n = g.attributes.normal, V = new THREE.Vector3();
+    for (let k = 0; k < p.count; k++) { V.fromBufferAttribute(p, k);
+      const t = V.y + 0.5, th = Math.atan2(V.x, V.z), co = Math.cos(th), sn = Math.sin(th);
+      const e = 0.45 + 1.0 * MO.fbm(co * 1.4 + i * 7 + 10, sn * 1.4 + t * 14 + i * 3 + 10, 3) + 0.6 * (MO.fbm(co * 3.5 + 40, sn * 3.5 + t * 34 + i * 5 + 40, 2) - 0.375), f = (Math.sin(Math.PI * Math.pow(t, 0.75)) + 0.04) * e;
+      p.setXYZ(k, sn * f, t, co * f); leafy(g, k, V.set(sn * 2, t * 12, co * 2), sn, 0.2 + 2.5 * Math.max(0, t - 0.8), co, 0.9, 0.55 + 0.6 * MO.clamp((e - 0.45) / 0.8, 0, 1)); }
+    return (columns[i] = g);
+  }
+  /* a branch along points: MO.tube's shape, with fewer segments on Low */
+  const limb = (pts, r, seg) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(q[0], q[1], q[2]))), LOW ? Math.max(3, pts.length * 2 - 1) : Math.max(4, pts.length * 4), r, LOW ? 4 : seg, false);
+  /* one mass of leaves with leaf cards over the half that faces out from the crown's middle (ox, oy, oz) */
+  function clump(b, q, s, cx, cy, cz, r, sy, ox, oy, oz, shade, cards) {
+    b.add(lump(Math.floor(q() * 6)), 'leaves', xf(cx, cy, cz, (q() - 0.5) * 0.4, q() * 6.28, 0, r, r * sy, r), 0.3 * shade);
+    for (let k = 0; k < cards; k++) {
+      let dx = q() * 2 - 1, dy = q() * 2 - 1, dz = q() * 2 - 1; const l = Math.hypot(dx, dy, dz) || 1, e = r * (0.9 + q() * 0.25); dx /= l; dy /= l; dz /= l;
+      if (dx * ox + dy * oy + dz * oz < 0) { dx = -dx; dy = -dy; dz = -dz; }
+      const sz = (1.3 + q() * 0.8) * s, y = cy + dy * e * sy, c = (0.45 + q() * 0.8) * shade; if (y - 0.45 * sz < 2.5 * s) continue;     // none below head height
+      b.card('leafcard', sz, cx + dx * e, y, cz + dz * e, dx, dy + 0.2, dz, c);
+    }
+  }
+  function broadleaf(b, q, x, z, s, h, lx, lz, th, bare, apple) {
+    const fork = apple ? (2.9 + q() * 0.4) * s : th, tx = x + lx * fork, tz = z + lz * fork, cards = LOW ? 10 : 16;
+    b.cyl('bark', (apple ? 0.11 : 0.13) * s, (apple ? 0.2 : 0.27) * s, fork + 0.25 * s, x + lx * fork * 0.5, (fork + 0.25 * s) / 2, z + lz * fork * 0.5, { seg: LOW ? 6 : 8, rz: -lx, rx: lz });
+    b.cyl('bark', (apple ? 0.22 : 0.3) * s, (apple ? 0.3 : 0.42) * s, 0.35, x, 0.12, z, { seg: LOW ? 6 : 8 });
+    const L = 3 + Math.floor(q() * 3), a0 = q() * 6.283, reach = (apple ? 2.0 : 2.1) * s, lift = apple ? 0.6 : 1.0, ends = [];
+    for (let i = 0; i < L; i++) {
+      const a = a0 + i * 6.283 / L + (q() - 0.5) * 0.8, d = reach * (0.7 + q() * 0.55), up = d * lift * (0.68 + q() * 0.3), y0 = fork - (q() * (apple ? 0.3 : 0.6)) * s;
+      const ca = Math.cos(a), sa = Math.sin(a), ex = tx + ca * d, ey = y0 + up, ez = tz + sa * d;
+      b.add(limb([[tx, y0, tz], [tx + ca * d * 0.45, y0 + up * 0.38, tz + sa * d * 0.45], [ex, ey, ez]], (apple ? 0.075 : 0.09) * s, 5), 'bark');
+      if (bare || q() < 0.5) { const b2 = a + (q() - 0.5) * 1.6, l2 = d * 0.5;
+        b.add(limb([[tx + ca * d * 0.5, y0 + up * 0.45, tz + sa * d * 0.5], [tx + ca * d * 0.5 + Math.cos(b2) * l2, y0 + up * 0.45 + l2 * lift * 0.8, tz + sa * d * 0.5 + Math.sin(b2) * l2]], 0.05 * s, 4), 'bark'); }
+      ends.push([ex, ey, ez]);
+    }
+    if (bare) return;
+    // the crown: a mass on the end of every limb, a core and one or two over it, big enough to run into each other
+    const cy = fork + reach * lift * 0.75 + (apple ? 0.4 : 0.8) * s, top = cy + 1.7 * s, sh = (y) => 0.72 + 0.5 * MO.clamp((y - fork) / Math.max(0.5, top - fork), 0, 1);
+    for (const [ex, ey, ez] of ends) {
+      const r = (apple ? 1.15 + q() * 0.3 : 1.45 + q() * 0.4) * s, py = ey + r * 0.3;
+      clump(b, q, s, ex, py, ez, r, 0.8 + q() * 0.15, ex - tx, py - cy, ez - tz, sh(py), cards);
+    }
+    clump(b, q, s, tx, cy - 0.3 * s, tz, (apple ? 1.4 : 1.9) * s, 0.7, 0, -1, 0, sh(cy) * 0.85, LOW ? 3 : 5);     // a core, so no sky shows between the masses
+    for (let i = 0, nt = apple ? 1 : 1 + Math.floor(q() * 2); i < nt; i++) {
+      const a = q() * 6.28, d = (nt > 1 ? 0.7 : 0.3) * s, px = tx + Math.cos(a) * d, pz = tz + Math.sin(a) * d, r = (apple ? 1.25 : 1.55 + q() * 0.3) * s, py = cy + (apple ? 0.1 : 0.35) * s;
+      clump(b, q, s, px, py, pz, r, 0.85, px - tx, 1.2, pz - tz, sh(py + r * 0.5), cards);
+    }
+  }
+  function poplar(b, q, x, z, s, h, lx, lz) {
+    const H = h * (2.0 + q() * 0.5), y0 = (2.5 + q() * 0.4) * s, C = H - y0, R = (1.15 + q() * 0.3) * s, cards = LOW ? 18 : 34;
+    const w = (t) => R * (Math.sin(Math.PI * Math.pow(t, 0.75)) + 0.04);       // the crown's half width t of the way up it
+    b.cyl('bark', 0.06 * s, 0.24 * s, H * 0.75, x + lx * H * 0.06, H * 0.375, z + lz * H * 0.06, { seg: LOW ? 5 : 7, rz: -lx * 0.15, rx: lz * 0.15 });
+    b.cyl('bark', 0.28 * s, 0.36 * s, 0.3, x, 0.1, z, { seg: LOW ? 5 : 7 });
+    b.add(column(Math.floor(q() * 4)), 'leaves', xf(x, y0, z, 0, q() * 6.28, 0, R, C, R), 0.3);
+    for (let i = 0, n = LOW ? 3 : 5; i < n; i++) { const t = 0.15 + 0.65 * (i + q() * 0.7) / n, a = q() * 6.28, r = w(t) * (0.55 + q() * 0.2);
+      b.add(lump(Math.floor(q() * 6)), 'leaves', xf(x + Math.cos(a) * w(t) * 0.6, y0 + C * t, z + Math.sin(a) * w(t) * 0.6, 0, q() * 6.28, 0, r, r * (1.6 + q() * 0.6), r), 0.3 * (0.85 + 0.35 * t)); }
+    for (let k = 0; k < cards; k++) { const t = 0.03 + q() * 0.92, a = q() * 6.28, e = w(t) * (0.85 + q() * 0.3), nx = Math.cos(a), nz = Math.sin(a), sz = (1.1 + q() * 0.6) * s;
+      if (y0 + C * t - 0.45 * sz < 2.5 * s) continue; b.card('leafcard', sz, x + nx * e, y0 + C * t, z + nz * e, nx, 0.15, nz, (0.45 + q() * 0.8) * (0.85 + 0.35 * t)); }
+  }
+  function pine(b, q, x, z, s, h) {
+    const H = h * (1.6 + q() * 0.45), R0 = (1.7 + q() * 0.5) * s, T = LOW ? 8 : 11, y0 = (3.2 + q() * 0.5) * s, step = (H - y0) / (T + 0.8), tint = [0.19, 0.23, 0.2];
+    b.cyl('bark', 0.05 * s, 0.24 * s, H * 0.95, x, H * 0.475, z, { seg: LOW ? 5 : 7 });
+    b.cyl('bark', 0.28 * s, 0.36 * s, 0.3, x, 0.1, z, { seg: LOW ? 5 : 7 });
+    for (let i = 0; i < T; i++) { const t = i / T, y = y0 + step * i, r = (R0 * Math.pow(1 - t, 0.9) + 0.35 * s) * (0.88 + q() * 0.24), hh = step * 2.3, sh = 0.65 + 0.5 * t;
+      b.add(whorl(i + Math.floor(q() * 4)), 'leaves', xf(x + (q() - 0.5) * 0.15 * s, y + hh * 0.5, z + (q() - 0.5) * 0.15 * s, (q() - 0.5) * 0.1, q() * 6.28, (q() - 0.5) * 0.1, r, hh, r), tint.map((c) => c * sh)); }
+    b.add(whorl(3), 'leaves', xf(x, y0 + step * T + 0.9 * s, z, 0, q() * 6.28, 0, 0.35 * s, 1.8 * s, 0.35 * s), tint.map((c) => c * 1.15));
+  }
+  PR.tree = (b, x, z, s, bare, kind) => {
     s = s || 1; const h = (5.2 + rnd() * 2.4) * s, lx = jit(0.12), lz = jit(0.12), th = h * 0.55;
-    b.cyl('bark', 0.13 * s, 0.27 * s, th, x + lx * th * 0.5, th / 2, z + lz * th * 0.5, { seg: 8, rz: -lx, rx: lz });
-    b.cyl('bark', 0.3 * s, 0.42 * s, 0.35, x, 0.12, z, { seg: 8 });
-    const tx = x + lx * th, tz = z + lz * th;
-    for (let i = 0; i < 4; i++) { const a = rnd() * PI * 2, l = (1.2 + rnd() * 1.4) * s, e = 0.45 + rnd() * 0.5;
-      b.add(MO.tube([[tx, th - 0.5 - i * 0.25, tz], [tx + Math.cos(a) * l * 0.5, th + l * e * 0.5, tz + Math.sin(a) * l * 0.5], [tx + Math.cos(a) * l, th + l * e, tz + Math.sin(a) * l]], 0.07 * s, 5), 'bark'); }
-    if (!bare) { const n = 7 + Math.floor(rnd() * 4);
-      for (let i = 0; i < n; i++) { const a = rnd() * PI * 2, d = rnd() * 1.9 * s, r = (1.1 + rnd() * 0.9) * s;
-        const cx = tx + Math.cos(a) * d, cy = th + 0.5 * s + rnd() * 2.2 * s, cz = tz + Math.sin(a) * d; b.blob('leaves', r * 0.85, cx, cy, cz, { i: i, sy: 0.7 + rnd() * 0.3, ry: rnd() * 6, rx: jit(0.6), col: 0.35 });
-        for (let k = 0; k < (LOW ? 9 : 16); k++) { const u1 = rnd() * 2 - 1, ph = rnd() * 6.283, q = Math.sqrt(1 - u1 * u1), nx = q * Math.cos(ph), ny = u1 * 0.8, nz = q * Math.sin(ph); b.card('leafcard', (0.8 + rnd() * 0.7) * s, cx + nx * r * 0.95, cy + ny * r * 0.8, cz + nz * r * 0.95, nx, ny + 0.2, nz, 0.45 + rnd() * 0.9); } } }
+    const seed = rnd(); for (let i = 1; i < 12; i++) rnd();                                                  // the old tree's limbs
+    if (!bare) { const n = 7 + Math.floor(rnd() * 4); for (let i = n * (7 + 4 * 16); i > 0; i--) rnd(); }      // and its balls and leaf cards (High's count on every quality)
+    const q = MO.rng((Math.floor(seed * 4294967296) ^ Math.imul(Math.round(x * 10), 73856093) ^ Math.imul(Math.round(z * 10), 19349663)) >>> 0);
+    if (MIX[kind]) { const u = q(); kind = MIX[kind].find((m) => u < m[1])[0]; }
+    if (kind === 'poplar' && !bare) poplar(b, q, x, z, s, h, lx, lz);
+    else if (kind === 'pine' && !bare) pine(b, q, x, z, s, h);
+    else broadleaf(b, q, x, z, s, h, lx, lz, th, bare, kind === 'apple');
     b.col(x, th / 2, z, 0.5 * s, th, 0.5 * s, 'wood');
   };
 

@@ -35,7 +35,7 @@
       if (a.t < a.w + a.r + a.rc * 0.3) { c.queued = heavy ? 2 : 1; c.queuedT = 0.32; return false; }
       chain = true;
     } else if (a.type !== 'idle' && a.type !== 'guard') return false;
-    if (c.stamina < 2) { if (c.isLocal) { HK.emit('msg', 'Out of breath.'); HK.emit('nostam'); } return false; }
+    if (c.stamina < 2) { if (c.isLocal) { HK.emit('msg', HK.t('Out of breath.')); HK.emit('nostam'); } return false; }
     const set = Rig.ATTACKS[cls];
     let clip, combo = 0;
     if (heavy) clip = set.heavy;
@@ -66,7 +66,7 @@
     const inp = c.inp, a = c.act;
     c.aiming = inp.block;
     if (a.type === 'idle' && inp.attackHeld) {
-      if (c.arrowsN <= 0) { if (inp.attack && c.isLocal) HK.emit('msg', 'No arrows.'); }
+      if (c.arrowsN <= 0) { if (inp.attack && c.isLocal) HK.emit('msg', HK.t('No arrows.')); }
       else if (c.stamina > 4) { C.setAct(c, 'draw', {}); c.drawT = 0; c.stamina -= 6; c.stamT = T.STAM_DELAY; if (c.isLocal) HK.emit('sfx', 'draw'); }
     }
     if (c.act.type === 'draw') {

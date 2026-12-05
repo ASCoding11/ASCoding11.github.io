@@ -7,6 +7,7 @@
      node e63334287a3deaa3/ironveil/tests/play.js --skill human   the weaker player (slow to react, wobbly aim, sees less far)
      node e63334287a3deaa3/ironveil/tests/play.js --numbers       only the shooting numbers
      node e63334287a3deaa3/ironveil/tests/play.js --menus         only the menus and retries
+     node e63334287a3deaa3/ironveil/tests/play.js --sound         only the sound mix (about three minutes; not in the full run)
      BASE=http://localhost:8000 node ...                          a server somewhere else
 
    What it does, per mission, in headless Chromium (Playwright, already installed in the cloud workspace):
@@ -35,6 +36,15 @@
    mission once; Retry and then Quit ends at the title; and four retries leave the same number of textures and
    geometries on the graphics card as two.
 
+   Only with --sound: the mix. The scripted player plays mission 1 for 60 s while the game's sound is rendered offline
+   (an OfflineAudioContext stands in for its AudioContext, and the game is stepped 50 ms at a time between the render's
+   suspend points), at full volume with the Music slider where it starts, and the result is measured the way ITU-R
+   BS.1770 does: loudness (K-weighted and gated), loudness range (EBU 3342) and true peak (4x oversampled). It fails if
+   the true peak at full volume is over -1 dBTP, if the loudness at the default volume (0.8) is outside -18 ± 2 LUFS
+   (the usual aim for laptop and phone speakers), or if the loudness range is under 4.5 LU (a mix squashed flat: this
+   minute of fighting measured about 2.7 LU until December 2026, and about 5.7 after). It also prints the loudness of each layer where the layers meet (the guns with every
+   other sound, the rain bed, the music), which is where to look first when the balance changes.
+
    ROUTES are waypoints through each map: [x, z] walk there; ['use', id] go to that target and hold E; ['wait', x, z, s]
    go there and wait (a fuse); ['hold', x, z] go there and stay (a mission that ends by itself); ['exit'] walk to the
    way out. When a map changes, change its route. The software renderer draws about a frame a second, so the game is
@@ -49,7 +59,7 @@ const ROUTES = {
 };
 const SKILLS = { ace: { see: 60, seeHot: 60, react: 0.35, turn: 4.2, wob: 0.011, tol: 0.035, retreat: 0 }, human: { see: 30, seeHot: 60, react: 0.6, turn: 2.6, wob: 0.03, tol: 0.05, retreat: 35 } };
 const argv = process.argv.slice(2), opt = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : d; };
-const BASE = process.env.BASE || 'http://localhost:8765', skill = opt('skill', 'ace'), only = argv.find((a) => ROUTES[a]), numbersOnly = argv.includes('--numbers'), menusOnly = argv.includes('--menus');
+const BASE = process.env.BASE || 'http://localhost:8765', skill = opt('skill', 'ace'), only = argv.find((a) => ROUTES[a]), numbersOnly = argv.includes('--numbers'), menusOnly = argv.includes('--menus'), soundOnly = argv.includes('--sound');
 let failed = 0; const fail = (m) => { failed++; console.log('  FAIL ' + m); }, pass = (m) => console.log('  ok   ' + m);
 
 /* runs in the page: takes over the input each frame and plays */
@@ -141,6 +151,42 @@ function numbers() {
   S.fov = f0; P.aimK = 0; I.aim = false; return out;
 }
 
+/* --sound: before the page's scripts run, the game's AudioContext becomes an OfflineAudioContext of 8 channels: the
+   game's output in the first two, and taps for the three layers (connected once the game has made them) in the rest */
+function offlineAudio(DUR) {
+  const SR = 48000, O = window.OfflineAudioContext;
+  window.AudioContext = window.webkitAudioContext = function () {
+    const oc = new O(8, Math.ceil(SR * DUR), SR), res = O.prototype.resume, sus = O.prototype.suspend, merger = oc.createChannelMerger(8);
+    merger.connect(oc.destination);
+    const tap = (k) => { const g = new GainNode(oc, { channelCount: 2, channelCountMode: 'explicit', channelInterpretation: 'speakers' }), sp = oc.createChannelSplitter(2);
+      g.connect(sp); sp.connect(merger, 0, 2 * k); sp.connect(merger, 1, 2 * k + 1); return g; };
+    const out = tap(0); Object.defineProperty(oc, 'destination', { get: () => out });
+    oc.resume = () => (window.__rendering ? res.call(oc) : Promise.resolve()); oc.suspend = (t) => (typeof t === 'number' ? sus.call(oc, t) : Promise.resolve());
+    oc.__res = res; oc.__tap = tap; window.__oac = oc; return oc; };
+}
+/* runs in the page once the game is in play: renders DUR seconds while the game is stepped, then measures */
+async function soundRun(DUR) {
+  const oc = window.__oac, B = MO.audio._buses(), DT = 0.05, SR = oc.sampleRate;
+  B.sfx.connect(oc.__tap(1)); B.bed.connect(oc.__tap(2)); B.music.connect(oc.__tap(3));
+  for (let k = 1; k < Math.floor(DUR / DT); k++) oc.suspend(k * DT).then(() => { if (MO.mission.state !== 'done') __mo.step(3); oc.__res.call(oc); });
+  window.__rendering = true; const buf = await oc.startRendering(); window.__rendering = false;
+  const n = buf.length, lk = (z) => -0.691 + 10 * Math.log10(z + 1e-12), hop = SR / 10, win = SR * 0.4;
+  const kw = (x) => { const y = new Float32Array(x.length); let a1 = 0, a2 = 0, b1 = 0, b2 = 0, c1 = 0, c2 = 0, e1 = 0, e2 = 0;      // K-weighting at 48 kHz: the head's shelf, then the high-pass
+    for (let i = 0; i < x.length; i++) { const s = x[i], t = 1.53512485958697 * s - 2.69169618940638 * a1 + 1.19839281085285 * a2 + 1.69065929318241 * b1 - 0.73248077421585 * b2; a2 = a1; a1 = s; b2 = b1; b1 = t;
+      const u = t - 2 * c1 + c2 + 1.99004745483398 * e1 - 0.99007225036621 * e2; c2 = c1; c1 = t; e2 = e1; e1 = u; y[i] = u; } return y; };
+  const meter = (c) => {
+    const kL = kw(buf.getChannelData(c)), kR = kw(buf.getChannelData(c + 1)), bl = [];      // 400 ms blocks every 100 ms
+    for (let s = 0; s + win <= n; s += hop) { let z = 0; for (let i = s; i < s + win; i++) z += kL[i] * kL[i] + kR[i] * kR[i]; bl.push(z / win); }
+    const g1 = bl.filter((z) => lk(z) > -70), g2 = g1.filter((z) => lk(z) > lk(g1.reduce((a, b) => a + b, 0) / Math.max(1, g1.length)) - 10);
+    const st = []; for (let i = 0; i + 30 <= bl.length; i += 10) { let z = 0; for (let j = i; j < i + 30; j++) z += bl[j]; st.push(lk(z / 30)); }      // 3 s short-term, every second
+    const s1 = st.filter((l) => l > -70), gm = lk(s1.reduce((a, l) => a + Math.pow(10, (l + 0.691) / 10), 0) / Math.max(1, s1.length)), s2 = s1.filter((l) => l > gm - 20).sort((a, b) => a - b);
+    return { I: lk(g2.reduce((a, b) => a + b, 0) / Math.max(1, g2.length)), LRA: s2.length ? s2[Math.floor(s2.length * 0.95)] - s2[Math.floor(s2.length * 0.1)] : 0 }; };
+  const H = []; for (let k = 0; k < 48; k++) { const x = (k - 23.5) / 4; H.push((x === 0 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x)) * (0.5 - 0.5 * Math.cos(2 * Math.PI * (k + 0.5) / 48))); }
+  let tp = 0; for (const c of [0, 1]) { const x = buf.getChannelData(c); for (let i = 11; i < n; i++) for (let ph = 0; ph < 4; ph++) { let z = 0; for (let j = 0; j < 12; j++) z += H[ph + 4 * j] * x[i - j]; if (z > tp) tp = z; else if (-z > tp) tp = -z; } }
+  const out = meter(0);
+  return { I: out.I, LRA: out.LRA, tp: 20 * Math.log10(tp + 1e-12), guns: meter(2).I, bed: meter(4).I, music: meter(6).I, kills: MO.enemies.kills, state: MO.mission.state };
+}
+
 (async () => {
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const open = async (mission) => { const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } });
@@ -151,13 +197,29 @@ function numbers() {
     return { page, ctx, errs }; };
   const guard = async (fn) => { try { await fn(); } catch (e) { fail('the check stopped: ' + String((e && e.message) || e).split('\n')[0]); } };      // (a browser that dies or a wait that runs out is a failure, not the end of the run)
 
-  if (!menusOnly) await guard(async () => { console.log('shooting numbers'); const { page, ctx, errs } = await open('nightdrop'); const n = await page.evaluate(numbers);
+  if (soundOnly) await guard(async () => { const DUR = 60; console.log('the sound mix (mission 1, ' + DUR + ' s at full volume)');
+    const ctx = await browser.newContext({ viewport: { width: 640, height: 360 } }), errs = [];
+    await ctx.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); } catch (e) {} });
+    await ctx.addInitScript(offlineAudio, DUR + 1);
+    const page = await ctx.newPage(); page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); page.on('pageerror', (e) => errs.push(e.message));
+    await page.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock=1&m=nightdrop', { waitUntil: 'load' }); await page.waitForFunction('window.__ready === true', null, { timeout: 180000 });
+    await page.evaluate(() => { MO.settings.vol = 1; MO.settings.music = 0.8; window.__mo.deploy(false); }); await page.waitForFunction(inPlay, null, { timeout: 120000 });
+    await page.evaluate(() => { MO.audio._drain(); MO.player.god = true; });      // (every sound built now, and the scripted player cannot die: this is about the sound)
+    await page.evaluate(installBot, [ROUTES.nightdrop, SKILLS.ace]);
+    const r = await page.evaluate(soundRun, DUR), dflt = r.I + 40 * Math.log10(0.8), f1 = (x) => x.toFixed(1);
+    (r.tp <= -1 ? pass : fail)('true peak at full volume ' + f1(r.tp) + ' dBTP (at most -1)');
+    (Math.abs(dflt + 18) <= 2 ? pass : fail)('loudness at the default volume ' + f1(dflt) + ' LUFS (wanted -18 ± 2; ' + f1(r.I) + ' at full volume)');
+    (r.LRA >= 4.5 ? pass : fail)('loudness range ' + f1(r.LRA) + ' LU (at least 4.5)');
+    console.log('       where the layers meet: the guns and every other sound ' + f1(r.guns) + ' LUFS, the rain bed ' + f1(r.bed) + ', the music ' + f1(r.music) + ' (' + r.kills + ' kills, mission ' + r.state + ')');
+    const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
+
+  if (!menusOnly && !soundOnly) await guard(async () => { console.log('shooting numbers'); const { page, ctx, errs } = await open('nightdrop'); const n = await page.evaluate(numbers);
     for (const r of n.ttk) { const line = r.gun + ' on ' + r.target + ' (' + r.hp + '): ' + r.shots + ' rounds, ' + r.s + ' s'; if (r.auto && (r.s < 0.2 || r.s > 0.5)) fail(line + ', outside 0.2 to 0.5 s'); else pass(line); }
     for (const r of n.rate) (Math.abs(r.rounds - r.want) <= 1 ? pass : fail)('full auto at ' + r.fps + ' frames a second: ' + r.rounds + ' rounds in 10 s (the gun fires ' + r.want.toFixed(1) + ')');
     for (const r of n.ads) (Math.abs(r.ratio - r.want) < 0.01 ? pass : fail)('aim turn ratio at field of view ' + r.fov + ': ' + r.ratio + ' (wanted ' + r.want + ')');
     if (errs.length) fail('console errors: ' + errs.slice(0, 3).join(' | ')); await ctx.close(); });
 
-  if (!menusOnly) await guard(async () => { console.log('how soldiers fall'); const { page, ctx, errs } = await open('nightdrop'); const f = await page.evaluate(falls);
+  if (!menusOnly && !soundOnly) await guard(async () => { console.log('how soldiers fall'); const { page, ctx, errs } = await open('nightdrop'); const f = await page.evaluate(falls);
     if (f.err) fail('falls: ' + f.err);
     else { for (const c of f.cases) { const line = c.name + ': struck ' + c.part + ', at rest after ' + c.t + ' s, lowest point ' + c.low + ' m, highest ' + c.high + ' m';
         (c.part === c.want && c.rest && !c.nan && c.low > -0.01 && c.high < 1.0 ? pass : fail)(line); }
@@ -168,7 +230,7 @@ function numbers() {
       const ways = new Set(f.cases.map(way)); console.log('       the eight ended in ' + ways.size + ' different ways: ' + Array.from(ways).join('; ')); }
     const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
 
-  if (menusOnly || (!only && !numbersOnly)) await guard(async () => { console.log('menus and retries'); const { page, ctx, errs } = await open('nightdrop');
+  if (menusOnly || (!only && !numbersOnly && !soundOnly)) await guard(async () => { console.log('menus and retries'); const { page, ctx, errs } = await open('nightdrop');
     const ev = (f, a) => page.evaluate(f, a), wait = (ms) => page.waitForTimeout(ms), click = (id) => ev((id) => document.getElementById(id).click(), id), back = () => page.waitForFunction(inPlay, null, { timeout: 120000 });
     const toPlay = () => ev(() => { for (let i = 0; i < 40 && MO.mission.state === 'intro'; i++) __mo.step(30); __mo.step(30); });      // past the opening lines
     const die = async () => { await ev(() => { const P = MO.player; MO.mission.checkpoint({ x: P.pos.x, z: P.pos.z, yaw: P.yaw }); __mo.step(20); window.__begins = 0; P.damage(999, 0, 0); });
@@ -193,7 +255,7 @@ function numbers() {
     (mem[3] === mem[1] ? pass : fail)('retries leave nothing behind on the graphics card: ' + (mem[3] === mem[1] ? mem[3] + ' after the second and after the fourth' : mem.join(', then ')));
     const moErrs = await ev(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
 
-  for (const mission of numbersOnly || menusOnly ? [] : (only ? [only] : Object.keys(ROUTES))) await guard(async () => {
+  for (const mission of numbersOnly || menusOnly || soundOnly ? [] : (only ? [only] : Object.keys(ROUTES))) await guard(async () => {
     console.log(mission + ' (' + skill + ')'); const { page, ctx, errs } = await open(mission);
     const bad = await page.evaluate(() => window.__mo.reach()); (bad.length ? fail : pass)('reach: ' + (bad.length ? bad.join(', ') : 'everything can be walked to'));
     const nav = await page.evaluate(navCheck); (nav.bad ? fail : pass)('paths: ' + (nav.bad ? nav.bad + ' ways the path grid believes in that a soldier cannot walk, such as ' + nav.first.join('; ') : 'the path grid agrees with the collision (' + nav.links + ' links walked)'));

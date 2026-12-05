@@ -95,7 +95,16 @@
     for (let cz = z0; cz <= z1; cz++) for (let cx = x0; cx <= x1; cx++) { const i = cx + cz * GN; (g[i] = g[i] || []).push(o); }
   }
   function addCollider(c) { colliders.push(c); addToGrid(grid, c, c.r + 0.6); return c; }
+  function dropCollider(c) {
+    const r = c.r + 0.6, x0 = clamp(((c.x - r + HALF) / GC) | 0, 0, GN - 1), x1 = clamp(((c.x + r + HALF) / GC) | 0, 0, GN - 1);
+    const z0 = clamp(((c.z - r + HALF) / GC) | 0, 0, GN - 1), z1 = clamp(((c.z + r + HALF) / GC) | 0, 0, GN - 1);
+    for (let cz = z0; cz <= z1; cz++) for (let cx = x0; cx <= x1; cx++) { const l = grid[cx + cz * GN], k = l ? l.indexOf(c) : -1; if (k >= 0) l.splice(k, 1); }
+    const k = colliders.indexOf(c);
+    if (k >= 0) colliders.splice(k, 1);
+  }
   function addPlatform(p) { platforms.push(p); addToGrid(pgrid, p, p.r + 0.4); return p; }
+  // something solid put down (or taken away) during a match: a supply crate (arena.js)
+  W.addProp = addCollider; W.dropProp = dropCollider;
 
   // Push a body (circle of radius rad at p, from y0 up to y1) out of anything solid. Returns what it touched, or null.
   W.collide = function (p, rad, y0, y1) {
@@ -255,8 +264,8 @@
     if (elder) {
       const s = 2.3, base = TREE.oak, t = { i: trees.length, x: elder.x, z: elder.z, y: elder.y, type: 'oak', s, yaw: 1, r: base.r * s, h: base.h * s, perchY: elder.y + base.perch * s, perchR: 3.1, elder: true };
       trees.push(t); elder.tree = t;
-      addCollider({ x: t.x, z: t.z, r: t.r, y0: t.y - 1, y1: t.y + t.h * 0.8, top: false, kind: 'tree', ref: t });
-      addPlatform({ x: t.x, z: t.z, r: t.perchR, y: t.perchY, kind: 'perch', ref: t });
+      t.col = addCollider({ x: t.x, z: t.z, r: t.r, y0: t.y - 1, y1: t.y + t.h * 0.8, top: false, kind: 'tree', ref: t });
+      t.plat = addPlatform({ x: t.x, z: t.z, r: t.perchR, y: t.perchY, kind: 'perch', ref: t });
     }
     const STEP = 5.6;
     for (let gx = -HALF + 6; gx < HALF - 6; gx += STEP) for (let gz = -HALF + 6; gz < HALF - 6; gz += STEP) {
@@ -272,8 +281,8 @@
       const type = tp < pineAmt ? 'pine' : tb < 0.24 ? 'birch' : 'oak', s = 0.82 + sc * 0.43, base = TREE[type];
       const t = { i: trees.length, x, z, y: h, type, s, yaw: yw * 6.283, r: base.r * s, h: base.h * s, perchY: h + base.perch * s, perchR: base.perchR };
       trees.push(t);
-      addCollider({ x, z, r: t.r, y0: h - 1, y1: h + t.h * 0.8, top: false, kind: 'tree', ref: t });
-      addPlatform({ x, z, r: t.perchR, y: t.perchY, kind: 'perch', ref: t });
+      t.col = addCollider({ x, z, r: t.r, y0: h - 1, y1: h + t.h * 0.8, top: false, kind: 'tree', ref: t });
+      t.plat = addPlatform({ x, z, r: t.perchR, y: t.perchY, kind: 'perch', ref: t });
     }
     // rocks
     r = HK.rng(SEED + 6);
@@ -512,6 +521,34 @@
     '  }',
     '  return k;',
     '}'].join('\n');
+  // A gale (arena.js): trees, bushes and grass inside it lean and stream away from the wind, in gusts. uGale is the
+  // patch (x, z, radius, strength 0..1), uGaleD the way it blows. Done in the vertex shaders, so it costs no work here.
+  const galeU = W.galeU = { uGale: { value: new THREE.Vector4(0, 0, 0, 0) }, uGaleD: { value: new THREE.Vector2(1, 0) }, uGaleT: { value: 0 } };
+  W.GALE_GLSL = ['uniform vec4 uGale;', 'uniform vec2 uGaleD;', 'uniform float uGaleT;',
+    'float galeAt(vec2 p) {',
+    '  float g = uGale.w * (1.0 - smoothstep(uGale.z - 8.0, uGale.z + 16.0, distance(p, uGale.xy)));',
+    // gusts roll through with the wind
+    '  return g * (0.6 + 0.4 * sin(uGaleT * 2.1 - dot(p, uGaleD) * 0.16 + sin(dot(p, vec2(0.07, 0.11))) * 2.0));',
+    '}'].join('\n');
+  // trees, bushes and rocks: bend with height above their foot (the crown sways most); a tree lying down does not
+  function windy(m) {
+    m.onBeforeCompile = function (sh) {
+      Object.assign(sh.uniforms, galeU);
+      sh.vertexShader = W.GALE_GLSL + '\n' + sh.vertexShader.replace('#include <begin_vertex>', [
+        '#include <begin_vertex>',
+        '#ifdef USE_INSTANCING',
+        '  if (uGale.w > 0.001) {',
+        '    mat3 gm = mat3(instanceMatrix);',
+        '    float gs2 = dot(gm[0], gm[0]), gs = sqrt(gs2);',
+        '    float gh = max(position.y, 0.0) * gs;',
+        '    float gk = galeAt(instanceMatrix[3].xz) * max(gm[1].y / gs, 0.0) * 0.0045 * gh * gh;',
+        '    transformed += transpose(gm) * vec3(uGaleD.x * gk, 0.0, uGaleD.y * gk) / gs2;',
+        '  }',
+        '#endif'].join('\n'));
+    };
+    m.customProgramCacheKey = () => 'windy';
+    return m;
+  }
   W.setBurn = function (slot, x, z, r, front, ux, uz) { burnU.uBurnA.value[slot].set(x, z, r, front); burnU.uBurnD.value[slot].set(ux, uz); };
   const tintOf = {}, charred = new Set(), charredB = new Set(), _tint = new THREE.Color();
   // k: 0 as it grew .. 1 burnt black (trunk, branches and what is left of the leaves)
@@ -535,6 +572,58 @@
     for (const b of Array.from(charredB)) W.charBush(b, 0);
     for (let i = 0; i < 2; i++) W.setBurn(i, 0, 0, 0, -1e4, 1, 0);
   };
+  // ------------------------------------------------------------------ trees a gale brings down (arena.js drives it)
+  // A tree is tipped about its foot toward (ux, uz) by ang radians from upright, all three of its drawn copies (full,
+  // simple, and the shadow stand-in). Once it is down its trunk stops being a trunk (nothing to climb, hide behind or
+  // perch in) and lies along the ground as a row of low logs: step over the thin end, jump the thick one. A new match
+  // stands them all up again.
+  const felled = new Set(), _fm = new THREE.Matrix4(), _fq = new THREE.Quaternion(), _fq2 = new THREE.Quaternion(), _fe = new THREE.Euler(), _fv = new THREE.Vector3(), _fs = new THREE.Vector3(), _fa = new THREE.Vector3();
+  W.tipTree = function (t, ux, uz, ang) {
+    if (!t.mref) return;
+    _fe.set(0, t.yaw, 0); _fq.setFromEuler(_fe);
+    if (ang) { _fa.set(uz, 0, -ux).normalize(); _fq.premultiply(_fq2.setFromAxisAngle(_fa, ang)); }
+    _fm.compose(_fv.set(t.x, t.y - 0.2, t.z), _fq, _fs.set(t.s, t.s, t.s));
+    for (let i = 0; i < t.mref.length; i += 2) { const im = t.mref[i]; im.setMatrixAt(t.mref[i + 1], _fm); im.instanceMatrix.needsUpdate = true; }
+    t.tipA = ang;
+  };
+  // the trunk goes (as it starts to fall: anyone in its branches drops with it)
+  W.unroot = function (t) {
+    if (t.col) { t.col.y0 = t.col.y1 = -1e4; t.col.kind = 'felled'; }
+    if (t.plat) t.plat.y = -1e4;
+    t.falling = true;
+  };
+  // ... and it lands, lying toward (ux, uz)
+  W.fellTree = function (t, ux, uz, ang) {
+    W.unroot(t);
+    W.tipTree(t, ux, uz, ang);
+    if (t.down) return;
+    t.down = true; t.fx = ux; t.fz = uz; t.fa = ang;
+    felled.add(t);
+    const len = t.h * 0.66, logs = t.logs = [];
+    for (let d = 0.55; d < len; d += 0.8) {
+      const k = d / len, r = t.r * (1.08 - 0.5 * k), x = t.x + ux * d, z = t.z + uz * d, g = W.h(x, z);
+      logs.push(addCollider({ x, z, r, y0: g - 1, y1: g + Math.min(r * 1.8, 0.85), top: true, kind: 'log', ref: t }));
+    }
+    for (let i = 0; i < t.mref.length; i += 2) t.mref[i].computeBoundingSphere();
+  };
+  W.isFelled = t => !!(t && (t.down || t.falling));
+  W.standTrees = function () {
+    for (const t of felled) {
+      for (const c of t.logs || []) dropCollider(c);
+      t.logs = null; t.down = false;
+    }
+    for (const t of trees) {
+      if (!t.falling && !t.tipA) continue;
+      t.falling = false;
+      if (t.col) { t.col.y0 = t.y - 1; t.col.y1 = t.y + t.h * 0.8; t.col.kind = 'tree'; }
+      if (t.plat) t.plat.y = t.perchY;
+      W.tipTree(t, 1, 0, 0);
+      for (let i = 0; i < t.mref.length; i += 2) t.mref[i].computeBoundingSphere();
+    }
+    felled.clear();
+  };
+  W.felledCount = () => felled.size;
+
   // the ground: black where a fire has been, with embers still glowing in it for a while and a bright line at the front
   function burnable(m) {
     m.onBeforeCompile = function (sh) {
@@ -564,7 +653,7 @@
     const CH = 32, NC = (N - 1) / CH;
     const terrMat = burnable(new THREE.MeshLambertMaterial({ vertexColors: true, map: grainTexture() }));
     const terrMatFar = burnable(new THREE.MeshLambertMaterial({ vertexColors: true, map: terrMat.map, side: THREE.DoubleSide }));
-    const leafMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+    const leafMat = windy(new THREE.MeshLambertMaterial({ vertexColors: true }));
     const shadowMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
     const root = W.root = new THREE.Group();
     scene.add(root);
@@ -575,7 +664,7 @@
     const bushG = G.merge([G.paint(G.place(G.lump(G.ball(1, 1), 0.26, 1.7, 4), 0, 0, 0, 0, 0, 0, 1, 0.72, 1), leaf(col(0x2c4f24), col(0x58853a), 3))]);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), s = new THREE.Vector3(), tint = new THREE.Color();
     const rt = HK.rng(SEED + 40);
-    trees.forEach(t => { tintOf[t.i] = [0.86 + rt() * 0.24, 0.88 + rt() * 0.2, 0.84 + rt() * 0.2]; t.ref = []; });
+    trees.forEach(t => { tintOf[t.i] = [0.86 + rt() * 0.24, 0.88 + rt() * 0.2, 0.84 + rt() * 0.2]; t.ref = []; t.mref = []; });
     for (let cz = 0; cz < NC; cz++) for (let cx = 0; cx < NC; cx++) {
       const x0 = -HALF + cx * CH * CELL, z0 = -HALF + cz * CH * CELL, x1 = x0 + CH * CELL, z1 = z0 + CH * CELL;
       const ck = { x: (x0 + x1) / 2, z: (z0 + z1) / 2, near: [], far: [], prox: [], all: [] };
@@ -599,6 +688,7 @@
             im.setMatrixAt(i, m4.compose(v, q, s));
             const c = tintOf[t.i]; im.setColorAt(i, tint.setRGB(c[0], c[1], c[2]));
             if (lod < 2) t.ref.push(im, i);
+            t.mref.push(im, i);
           });
           im.castShadow = lod === 2; im.matrixAutoUpdate = false;
           if (lod) im.visible = false;

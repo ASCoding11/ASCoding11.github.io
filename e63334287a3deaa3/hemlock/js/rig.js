@@ -211,6 +211,7 @@
     c.kick = V();
     // feet (right, left), and how the body is carrying itself
     c.fp = [foot(), foot()];
+    c.buckleK = 0; c.flingK = 0; c.lookYaw = 0; c.lookTo = 0; c.blinkT = 0.5 + Math.random() * 3; c.blinkS = 1; c.blinkK = 0;
     c.alertT = 0; c.alertK = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0;
     c.grip = [0, 0];          // how firmly each hand (right, left) is closed round the weapon: body.js turns the fist to suit
   };
@@ -249,6 +250,20 @@
     return false;
   };
   // is anyone near enough that this contender would have their guard up?
+  // where a bot's head turns: to the nearest contender or animal in view, or, standing about with nobody near, a look round
+  function lookFor(c) {
+    const M = HK.Match;
+    let best = 14 * 14, rel = null;
+    const chk = o => {
+      const dx = o.pos.x - c.pos.x, dz = o.pos.z - c.pos.z, d2 = dx * dx + dz * dz;
+      if (d2 < best && d2 > 0.04) { const r = HK.angDiff(Math.atan2(dx, dz), c.yaw); if (Math.abs(r) < 1.9) { best = d2; rel = r; } }
+    };
+    if (M && M.chars) { for (const o of M.chars) if (o !== c && o.alive && !o.hidden) chk(o); for (const o of M.animals || []) if (o.alive && !o.hidden) chk(o); }
+    if (rel != null) return clamp(rel, -1.05, 1.05);
+    if (c.stillT < 1.2) return 0;
+    if (Math.random() < 0.12) return (Math.random() * 2 - 1) * 0.8;
+    return Math.random() < 0.2 ? 0 : c.lookTo;
+  }
   function wary(c) {
     const M = HK.Match;
     if (!M || M.phase !== 'play') return false;
@@ -315,7 +330,13 @@
     const fighting = FIGHT[a.type] === 1;
     if (fighting) c.alertT = 4.5; else if (c.alertT > 0) c.alertT -= dt;
     c.scanT -= dt;
-    if (c.scanT <= 0) { c.scanT = 0.33; if (c.alive && c.alertT < 0.8 && wary(c)) c.alertT = 0.8; }
+    if (c.scanT <= 0) { c.scanT = 0.33; if (c.alive && c.alertT < 0.8 && wary(c)) c.alertT = 0.8; c.lookTo = c.isBot && c.alive && !c.sleeping ? lookFor(c) : 0; }
+    c.lookYaw = damp(c.lookYaw, c.lookTo * (1 - 0.75 * c.combatK), 5, dt);
+    // blinking: every few seconds; shut while asleep, and as the body goes down when dead
+    c.blinkT -= dt; c.blinkS += dt;
+    if (c.blinkT <= 0) { c.blinkT = 1.6 + Math.random() * 4.4; c.blinkS = 0; if (Math.random() < 0.15) c.blinkT = 0.28; }
+    const bs = c.blinkS, bl = bs < 0.06 ? bs / 0.06 : bs < 0.17 ? 1 - (bs - 0.06) / 0.11 : 0;
+    c.blinkK = Math.max(bl, c.alive ? (c.sleeping ? smooth(0.4, 0.9, c.lieK) : 0) : smooth(0.2, 0.8, c.lieK));
     c.alertK = damp(c.alertK, c.alertT > 0 && c.alive && !c.sleeping ? 1 : 0, 7, dt);
     // ---- a blow thrown with the other hand: the pose is kept mirrored while it plays ----
     const wantMir = a.type === 'attack' && CLIPS[a.clip] && CLIPS[a.clip].mir ? 1 : 0;
@@ -405,7 +426,7 @@
       if (lim < hipH) hipH = Math.max(lim, hipH0 - 0.035 - 0.5 * (1 - c.gaitK));
     }
     c.hipH = Math.abs(hipH - c.hipH) > 0.5 ? hipH : damp(c.hipH, hipH, 30, dt);
-    hipH = lerp(c.hipH, 0.17, c.lieK); hipH = lerp(hipH, 1.14, c.swimK); hipH = lerp(hipH, 0.9, c.climbK);
+    hipH = lerp(c.hipH - 0.32 * c.buckleK, 0.17, c.lieK); hipH = lerp(hipH, 1.14, c.swimK); hipH = lerp(hipH, 0.9, c.climbK);
     J.hips.set(hpx, c.pos.y + hipH, hpz);
     if (c.climbK > 0) J.hips.addScaledVector(F, -0.12 * c.climbK);
     // ---- pelvis and legs ----
@@ -434,8 +455,8 @@
       ik(hj, t3, D.TH, D.SHIN, pole, kn, ft);
     }
     // ---- spine and chest frame ----
-    const lean = up[LN] + 0.1 * run * mv + 0.3 * c.crouchK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK;
-    const tw = up[TW] * m + c.flinchK * 0.25 * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK);
+    const lean = up[LN] + 0.1 * run * mv + 0.3 * c.crouchK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
+    const tw = up[TW] * m + c.flinchK * 0.25 * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK);
     const rl = up[RL] * m;
     const cl = Math.cos(lean), sl = Math.sin(lean);
     cu.copy(Ub).multiplyScalar(cl).addScaledVector(Fb, sl);
@@ -451,8 +472,14 @@
     J.shL.copy(J.chest).addScaledVector(cu, D.SH_UP).addScaledVector(cr, -D.SH_W);
     J.neck.copy(J.chest).addScaledVector(cu, D.NECK);
     // head: follows where the character is looking (and snaps back from a blow)
-    const hp = clamp(c.pitch * 0.7 + c.flinchK * 0.28 * c.flinchF, -0.75, 0.75) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
+    const hp = (clamp(c.pitch * 0.7 + c.flinchK * 0.28 * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
+    const hyw = c.lookYaw * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
+    if (Math.abs(hyw) > 0.002) {
+      // turned about the body's up axis (from the hips' forward, so the chest's own turn is part of it)
+      const ch = Math.cos(hyw), sh = Math.sin(hyw), d = Ub.dot(fr.hf);
+      t1.crossVectors(Ub, fr.hf); fr.hf.multiplyScalar(ch).addScaledVector(t1, sh).addScaledVector(Ub, d * (1 - ch));
+    }
     fr.hu.copy(Ub).multiplyScalar(chp).addScaledVector(Fb, -shp).lerp(cu, 0.35).normalize();
     fr.hr.crossVectors(fr.hf, fr.hu).normalize();
     fr.hf.crossVectors(fr.hu, fr.hr).normalize();
@@ -467,6 +494,9 @@
     crP.copy(cr).multiplyScalar(m);
     const shP = m > 0 ? J.shR : J.shL, elP = m > 0 ? J.elR : J.elL, haP = m > 0 ? J.haR : J.haL, shS = m > 0 ? J.shL : J.shR, elS = m > 0 ? J.elL : J.elR, haS = m > 0 ? J.haL : J.haR;
     const armSw = Math.sin(c.gait) * 0.2 * mv * (1 - c.combatK) * (1 - 0.8 * c.alertK) * m;      // arms swing against the legs
+    // lying down: a sleeper's hands rest on the belly; the dead's lie out on the ground (flung wide as they fall)
+    const ar = (c.alive ? 0.16 : 0.28) + 0.22 * c.flingK, au = (c.alive ? -0.42 : -0.36) + 0.14 * c.flingK,
+      af = c.alive ? 0.06 + 0.1 * c.lieK : 0.06 * (1 - c.lieK) - 0.07 * c.lieSide * c.lieK;
     hand.copy(J.chest).addScaledVector(crP, up[HR]).addScaledVector(cu, hu2).addScaledVector(cf, hf2 - armSw * (SWING[cls] || 0.5));
     if (c.kickK > 0.001) hand.addScaledVector(c.kick, c.kickK);
     dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).normalize();
@@ -497,7 +527,8 @@
       c.grip[0] = 0; c.grip[1] = c.bowK;
     } else {
       pole.copy(crP).multiplyScalar(0.3).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
-      if (c.lieK > 0.3) hand.copy(shP).addScaledVector(crP, 0.16).addScaledVector(cu, -0.42).addScaledVector(cf, 0.06 + 0.1 * c.lieK);
+      const limp = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
+      if (limp > 0) { t2.copy(shP).addScaledVector(crP, ar).addScaledVector(cu, au).addScaledVector(cf, af); hand.lerp(t2, limp); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2); hand.copy(shP).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, 0.12 + 0.1 * Math.cos(c.animT * 4.2)).addScaledVector(cf, 0.12); }
       if (c.climbK > 0.3) hand.copy(J.chest).addScaledVector(cu, 0.36 + 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, 0.14);
       ik(shP, hand, D.UA, D.FA, pole, elP, haP);
@@ -543,7 +574,8 @@
         t3.lerp(tg, lg);
       }
       c.grip[1] = lg;
-      if (c.lieK > 0.3) t3.copy(shS).addScaledVector(crP, -0.16).addScaledVector(cu, -0.42).addScaledVector(cf, 0.06 + 0.1 * c.lieK);
+      const limpL = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
+      if (limpL > 0) { t2.copy(shS).addScaledVector(crP, -ar).addScaledVector(cu, au).addScaledVector(cf, af); t3.lerp(t2, limpL); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2 + Math.PI); t3.copy(shS).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, -0.12 - 0.1 * Math.cos(c.animT * 4.2 + Math.PI)).addScaledVector(cf, 0.12); }
       if (c.climbK > 0.3) t3.copy(J.chest).addScaledVector(cu, 0.36 - 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14);
       pole.copy(crP).multiplyScalar(-0.3).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
@@ -560,44 +592,9 @@
     // the hunting pack's hounds: a wolf's build, a hand taller, black with a rust-coloured underside
     hound: { len: 0.76, h: 0.7, br: 0.19, headR: 0.125, snout: 0.2, neckF: 0.27, neckU: 0.15, leg: 0.58, tail: 0.46, c: col(0x1c1a1b), c2: col(0x6b3a22), dark: col(0x0c0b0b) }
   };
-  Rig.initAnimal = function (a) {
-    a.J = { hip: V(), sh: V(), head: V(), snout: V(), tail: V(), legs: [] };
-    for (let i = 0; i < 4; i++) a.J.legs.push({ top: V(), kn: V(), ft: V() });
-    a.fr = { F: V(), R: V(), Ua: V() };
-    a.caps = [[a.J.head, a.J.snout, AN[a.kind].headR, 'head'], [a.J.hip, a.J.sh, AN[a.kind].br + 0.03, 'body']];
-    a.eye = a.J.head;
-    a.gait = 0; a.moveAmt = 0; a.runAmt = 0; a.lieK = 0; a.biteK = 0; a.animT = Math.random() * 9; a.headLow = 0;
-  };
-  Rig.solveAnimal = function (a, dt) {
-    const d = AN[a.kind], J = a.J;
-    a.animT += dt;
-    const sy = Math.sin(a.yaw), cy = Math.cos(a.yaw);
-    F.set(sy, 0, cy); R.set(-cy, 0, sy);
-    const tl = a.lieK * 1.45, ctl = Math.cos(tl), stl = Math.sin(tl);
-    t3.set(0, ctl, 0).addScaledVector(R, stl);          // "up" for the animal: tips over sideways when it dies
-    const h = lerp(d.h, d.br + 0.04, a.lieK), bob = Math.sin(a.gait * 2) * 0.025 * a.moveAmt;
-    const W = HK.World;
-    // follow the slope: front and back sit on the ground under them
-    const fx = a.pos.x + F.x * d.len * 0.5, fz = a.pos.z + F.z * d.len * 0.5, bx = a.pos.x - F.x * d.len * 0.5, bz = a.pos.z - F.z * d.len * 0.5;
-    const gf = Math.max(W.h(fx, fz), a.pos.y - 0.6), gb = Math.max(W.h(bx, bz), a.pos.y - 0.6);
-    J.sh.set(fx, gf + h + bob, fz); J.hip.set(bx, gb + h * 0.97 - bob, bz);
-    if (a.lieK > 0) { J.sh.addScaledVector(R, stl * 0.1); J.hip.addScaledVector(R, stl * 0.1); }
-    const low = a.headLow * 0.2 + a.lieK * 0.3;
-    J.head.copy(J.sh).addScaledVector(F, d.neckF + 0.16 * a.biteK).addScaledVector(t3, d.neckU - low + 0.04 * Math.sin(a.animT * 1.7));
-    J.snout.copy(J.head).addScaledVector(F, d.snout).addScaledVector(t3, -0.04 - 0.05 * a.biteK);
-    J.tail.copy(J.hip).addScaledVector(F, -d.tail).addScaledVector(t3, a.kind === 'wolf' || a.kind === 'hound' ? -0.16 + 0.1 * a.runAmt : 0.05);
-    for (let i = 0; i < 4; i++) {
-      const front = i < 2, side = (i % 2) ? -1 : 1, L = J.legs[i];
-      const base = front ? J.sh : J.hip, ph = a.gait + ((i === 0 || i === 3) ? 0 : Math.PI);
-      L.top.copy(base).addScaledVector(R, side * d.br * 0.6).addScaledVector(t3, -d.br * 0.5).addScaledVector(F, front ? -0.06 : 0.06);
-      const stride = (0.16 + 0.22 * a.runAmt) * a.moveAmt, along = Math.sin(ph) * stride, lift = Math.max(0, Math.cos(ph)) * 0.1 * a.moveAmt;
-      L.ft.copy(L.top).addScaledVector(F, along);
-      L.ft.y = (front ? gf : gb) + 0.04 + lift;
-      if (a.lieK > 0) { t1.copy(L.top).addScaledVector(t3, -d.leg * 0.9).addScaledVector(F, front ? 0.1 : -0.1); L.ft.lerp(t1, a.lieK); }
-      L.kn.copy(L.top).lerp(L.ft, 0.5).addScaledVector(F, front ? 0.07 : -0.1);
-    }
-    a.fr.F.copy(F); a.fr.R.copy(R); a.fr.Ua.copy(t3);
-  };
+  // the animals' skeletons, bodies and walk are in fauna.js
+  Rig.initAnimal = a => HK.Fauna.init(a);
+  Rig.solveAnimal = (a, dt) => HK.Fauna.solve(a, dt);
 
   // ------------------------------------------------------------------ drawing
   // Contenders are skinned meshes (body.js). Three instanced meshes draw everything else that moves with a body: balls
@@ -701,30 +698,6 @@
     }
     _flash = 0;
   }
-  function drawAnimal(a) {
-    const d = AN[a.kind], J = a.J, f = a.fr;
-    _flash = a.flashK > 0 ? Math.min(HK.settings.flash ? 0.28 : 0.08, a.flashK * 0.4) : 0;
-    _c0.copy(J.hip).lerp(J.sh, 0.5);
-    _x.subVectors(J.sh, J.hip).normalize();
-    _y.copy(f.Ua).addScaledVector(_x, -f.Ua.dot(_x)).normalize(); _z.crossVectors(_x, _y);
-    ell(_c0, _x, _y, _z, d.len * 0.5 + d.br * 0.75, d.br * 1.05, d.br * 0.95, d.c);
-    _c1.copy(_c0).addScaledVector(_y, -d.br * 0.35); ell(_c1, _x, _y, _z, d.len * 0.42 + d.br * 0.5, d.br * 0.8, d.br * 0.8, d.c2);
-    ell(J.sh, _x, _y, _z, d.br * 1.05, d.br * 1.12, d.br, d.c);
-    taper(J.sh, J.head, d.headR * 1.0, d.c);
-    ell(J.head, _x, _y, _z, d.headR * 1.15, d.headR, d.headR * 0.95, d.c);
-    taper(J.head, J.snout, d.headR * 0.62, d.c2);
-    _lo = true;
-    ball(J.snout, d.headR * 0.3, d.dark);
-    taper(J.hip, J.tail, 0.045, d.c);
-    // ears, eyes
-    _c0.copy(J.head).addScaledVector(_y, d.headR * 0.95).addScaledVector(_z, d.headR * 0.55).addScaledVector(_x, -d.headR * 0.2); ball(_c0, d.headR * 0.36, d.c);
-    _c0.addScaledVector(_z, -d.headR * 1.1); ball(_c0, d.headR * 0.36, d.c);
-    _c0.copy(J.head).addScaledVector(_x, d.headR * 0.75).addScaledVector(_y, d.headR * 0.3).addScaledVector(_z, d.headR * 0.5); ball(_c0, 0.018, d.dark);
-    _c0.addScaledVector(_z, -d.headR); ball(_c0, 0.018, d.dark);
-    if (a.kind === 'boar') { for (let s = -1; s <= 1; s += 2) { _c0.copy(J.snout).addScaledVector(_z, s * d.headR * 0.3).addScaledVector(_y, -0.02); _c1.copy(_c0).addScaledVector(_y, 0.09).addScaledVector(_x, 0.03); taper(_c0, _c1, 0.014, cWhite); } }
-    for (let i = 0; i < 4; i++) { const L = J.legs[i]; taper(L.top, L.kn, 0.055, d.c); taper(L.kn, L.ft, 0.038, d.c2); ball(L.ft, 0.04, d.dark); }
-    _lo = false; _flash = 0;
-  }
   // chars: every character; animals: every animal; cam: camera position (for dropping detail far away);
   // alpha: how far between the last two simulation steps this frame is (bodies are drawn in between, so motion is smooth
   // on screens faster than 60 Hz)
@@ -743,11 +716,15 @@
       _d2 = d2;
       drawHuman(c, d2 < hd);
     }
+    const Fa = HK.Fauna, fd = Fa.hiDist * Fa.hiDist;
+    Fa.hideAll();
     for (const a of animals) {
-      if (a.hidden || a.pos.distanceToSquared(cam) > 150 * 150) continue;
+      if (a.hidden) continue;
+      const d2 = a.pos.distanceToSquared(cam);
+      if (d2 > 150 * 150) continue;
       if (a.ppos) _off.subVectors(a.pos, a.ppos).multiplyScalar(k); else _off.set(0, 0, 0);
       if (_off.lengthSq() > 1) _off.set(0, 0, 0);
-      drawAnimal(a);
+      Fa.draw(a, _scene, d2 < fd, HK.World.shadows && d2 < 55 * 55, _off, a.flashK > 0 ? Math.min(HK.settings.flash ? 0.28 : 0.08, a.flashK * 0.4) : 0);
     }
     _off.set(0, 0, 0);
     return true;
