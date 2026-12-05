@@ -11,6 +11,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   H.init = function () {
+    window.addEventListener('resize', function () { H._omR = null; });
     H.el = { hud: $('hud'), cross: $('cross'), hit: $('hitmark'), hp: $('hpFill'), ar: $('arFill'), alert: $('alert'), wname: $('wName'), ammo: $('wAmmo'), thr: $('wThrow'),
       obj: $('objective'), prompt: $('prompt'), sub: $('subs'), toast: $('toast'), dmg: $('dmgDir'), wheel: $('wheel'), mm: $('minimap'), stam: $('stamina'), stealth: $('stealthTag'), aware: $('aware'), awS1: $('awS1'), awS2: $('awS2') };
     H.mmCtx = H.el.mm.getContext('2d');
@@ -168,6 +169,12 @@
         else { _om.applyMatrix4(cam.projectionMatrix); ox = _om.x * 0.5 * sw; oy = -_om.y * 0.5 * sh; }
         var hx = sw / 2 - mg, hy = sh / 2 - mg, edge = behind || Math.abs(ox) > hx || Math.abs(oy) > hy;
         if (edge) { var kk = Math.min(hx / Math.max(1e-3, Math.abs(ox)), hy / Math.max(1e-3, Math.abs(oy))); ox *= kk; oy *= kk; }
+        // step round the minimap and the weapon box (measured once per window size)
+        if (!H._omR) H._omR = ['bl', 'br'].map(function (id) { var r = $(id).getBoundingClientRect(); return [r.left - 14, r.top - 24, r.right + 14, r.bottom + 30]; });
+        for (var ri = 0; ri < H._omR.length; ri++) {
+          var rr = H._omR[ri], qx = sw / 2 + ox, qy = sh / 2 + oy;
+          if (qx > rr[0] && qx < rr[2] && qy > rr[1] && qy < rr[3]) oy = (rr[1] + rr[3] > sh ? rr[1] : rr[3]) - sh / 2;
+        }
         om.style.transform = 'translate(' + ((sw / 2 + ox) / ui).toFixed(1) + 'px,' + ((sh / 2 + oy) / ui).toFixed(1) + 'px)';
         om.style.setProperty('--r', Math.atan2(oy, ox).toFixed(3) + 'rad');
         om.classList.toggle('edge', edge); om.classList.toggle('dim', !!p.aiming);

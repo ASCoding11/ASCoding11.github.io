@@ -34,7 +34,8 @@
    Once, when no mission is named: the menus and retries. The game letting the mouse go must not pause it when the
    browser reports that late, and the player letting it go (Esc) must; a double-click on Deploy or on Retry starts the
    mission once; Retry and then Quit ends at the title; and four retries leave the same number of textures and
-   geometries on the graphics card as two.
+   geometries on the graphics card as two. (The warm-up at each deploy puts everything on the card, so the count is
+   steady; until December 2026 a shape that first came into view between the second and fourth retry could fail it.)
 
    Only with --sound: the mix. The scripted player plays mission 1 for 60 s while the game's sound is rendered offline
    (an OfflineAudioContext stands in for its AudioContext, and the game is stepped 50 ms at a time between the render's
