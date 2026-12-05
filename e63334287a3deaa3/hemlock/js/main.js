@@ -41,6 +41,7 @@
     if (ql === 'auto') ql = autoQ();
     if (ql !== G.coverQ) { G.coverQ = ql; HK.Cover.build(scene, ql); }
     W.lodNear = ql === 'low' ? 62 : ql === 'high' ? 112 : 88;
+    if (W.barkU) W.barkU.value = ql === 'low' ? 0 : 1;
     HK.Body.hiDist = ql === 'low' ? 9 : ql === 'high' ? 26 : 16;
   };
   function resize() {
