@@ -535,6 +535,12 @@
       lo.visible = true; lo.material = body.mat; lo.castShadow = shadow;
     }
   };
+  B.drop = function (body) {
+    const i = B.list.indexOf(body);
+    if (i < 0) return;                                                  // (already gone with a B.clear)
+    for (const m of [body.lo, body.hi]) if (m) { body.scene.remove(m); m.geometry.dispose(); }
+    body.mat.dispose(); body.skel.dispose(); B.list.splice(i, 1);
+  };
   B.hideAll = function () { for (const b of B.list) { b.lo.visible = false; if (b.hi) b.hi.visible = false; } };
   B.clear = function (scene) {
     for (const b of B.list) {
@@ -620,17 +626,38 @@
     r = (r + (l - r) * k) * 0.86; g = (g + (l - g) * k) * 0.86; b = (b + (l - b) * k) * 0.86;
     return col((Math.round(r) << 16) | (Math.round(g) << 8) | Math.round(b));
   }
-  B.look = function (colorHex, seed) {
+  // A look drawn from a seed (a bot's comes from its id), with any of the hair, its colour, the skin, the beard and the
+  // clothes picked by hand instead (the player's own, from the menu's Your look): pick = { s: seed, h, c, k, b, o },
+  // -1 for "as the seed has it". The seed's numbers are drawn in the same order either way, so a bot looks as it
+  // always has.
+  B.CHOICES = { h: HAIRS.length, c: HAIRC.length, k: SKINS.length, b: 4, o: 3 };
+  B.look = function (colorHex, seed, pick) {
     const r = HK.rng((seed | 0) * 7 + 13);
     const hairStyle = r() < 0.06 ? 9 : r.int(0, 8), bt = r();
-    const beard = hairStyle === 1 || hairStyle === 5 ? 0 : hairStyle === 9 ? (bt < 0.6 ? 2 : 1) : bt < 0.16 ? 1 : bt < 0.3 ? 2 : bt < 0.38 ? 3 : 0;
+    const beardFor = hs => hs === 1 || hs === 5 ? 0 : hs === 9 ? (bt < 0.6 ? 2 : 1) : bt < 0.16 ? 1 : bt < 0.3 ? 2 : bt < 0.38 ? 3 : 0;
+    const beard = beardFor(hairStyle);
     const outfit = r.pick([0, 0, 0, 1, 1, 2]), scarf = r() < 0.28;
-    return { tunic: cloth(colorHex), skin: col(r.pick(SKINS)), hair: col(r.pick(HAIRC)), iris: col(r.pick(EYES)), pants: col(r.pick(PANTSC)), boots: col(r.pick(BOOTSC)), belt: col(r.pick(BELTS)),
+    let ki, ci;
+    const L = { tunic: cloth(colorHex), skin: col(SKINS[ki = Math.floor(r() * SKINS.length)]), hair: col(HAIRC[ci = Math.floor(r() * HAIRC.length)]), iris: col(r.pick(EYES)), pants: col(r.pick(PANTSC)), boots: col(r.pick(BOOTSC)), belt: col(r.pick(BELTS)),
       shirt: col(r.pick(SHIRTS)), vest: col(r.pick(VESTS)), scarfC: col(r.pick(SCARVES)),
       hairStyle, beard, outfit, sleeve: r() < 0.5 ? 1 : 0, vneck: outfit !== 1 && r() < 0.6, wraps: r() < 0.35, strap: r() < 0.45, scarf, hood: !scarf && hairStyle !== 1 && r() < 0.3, guard: r() < 0.3, pouch: r() < 0.55,
       girth: r.range(0.95, 1.07), arm: r.range(0.94, 1.1), leg: r.range(0.96, 1.08), neck: r.range(0.96, 1.08), hand: r.range(1.0, 1.08), head: r.range(1.11, 1.17),
       face: { jaw: r.range(0.22, 0.38), chin: r.range(0.006, 0.012), cheek: r.range(0.002, 0.006), eye: r.range(1.0, 1.16), gap: r.range(0.96, 1.05), tilt: r.range(-0.02, 0.14), nose: r.range(0.88, 1.16),
         mouth: r.range(0.9, 1.1), lip: r.range(0.8, 1.25), smile: r.range(-0.5, 0.9), brow: r.range(-0.001, 0.009), browT: r.range(0.85, 1.25), lash: r.range(0.6, 1.5) },
       seed: r() * 10 };
+    L.idx = { h: hairStyle, c: ci, k: ki, b: beard, o: outfit };          // (which of each the menu shows)
+    if (pick) {
+      const n = (v, k) => v >= 0 && v < B.CHOICES[k] ? v | 0 : -1;
+      const h = n(pick.h, 'h'), c = n(pick.c, 'c'), k = n(pick.k, 'k'), b = n(pick.b, 'b'), o = n(pick.o, 'o');
+      if (h >= 0) { L.hairStyle = h; L.beard = beardFor(h); if (h === 1) L.hood = false; }
+      if (b >= 0) L.beard = b;
+      if (c >= 0) L.hair = col(HAIRC[c]);
+      if (k >= 0) L.skin = col(SKINS[k]);
+      if (o >= 0) { L.outfit = o; if (o === 1) L.vneck = false; }
+      L.idx = { h: L.hairStyle, c: c >= 0 ? c : ci, k: k >= 0 ? k : ki, b: L.beard, o: L.outfit };
+    }
+    return L;
   };
+  // what the menu shows for each choice: the colours as they are, the rest by name
+  B.swatch = (k, i) => k === 'c' ? HAIRC[i] : k === 'k' ? SKINS[i] : null;
 })();

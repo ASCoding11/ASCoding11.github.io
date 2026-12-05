@@ -157,6 +157,18 @@
   HK.botSkill = r => { const k = HK.BOT_SKILL[HK.settings.bots] || HK.BOT_SKILL.normal; return k[0] + k[1] * r; };
   HK.saveSettings = function () { try { localStorage.setItem(SKEY, JSON.stringify(HK.settings)); } catch (e) {} };
   HK.loadSettings();
+  // your look (the menu's Your look): a seed for the face, build and clothes, and whatever you have picked by hand
+  // (-1: as the seed has it). Made up on the first visit, so everyone starts out looking like someone different.
+  HK.lookOf = function (v) {
+    const n = x => Number.isFinite(+x) ? Math.round(+x) : -1;
+    if (v && typeof v === 'string') { const a = v.split(','); v = { s: a[0], h: a[1], c: a[2], k: a[3], b: a[4], o: a[5] }; }
+    if (!v || typeof v !== 'object' || !Number.isFinite(+v.s)) return null;
+    return { s: Math.abs(n(v.s)) % 1e9, h: n(v.h), c: n(v.c), k: n(v.k), b: n(v.b), o: n(v.o) };
+  };
+  HK.settings.look = HK.lookOf(HK.settings.look);
+  HK.newLookSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0] % 1e9; } catch (e) { return Date.now() % 1e9; } };      // (not Math.random: tests seed that)
+  if (!HK.settings.look) { HK.settings.look = { s: HK.newLookSeed(), h: -1, c: -1, k: -1, b: -1, o: -1 }; HK.saveSettings(); }
+  HK.lookStr = l => [l.s, l.h, l.c, l.k, l.b, l.o].join(',');
 
   HK.isTouch = (('ontouchstart' in window) || navigator.maxTouchPoints > 0) && !/[?&]desktop\b/.test(location.search);
   HK.params = new URLSearchParams(location.search);

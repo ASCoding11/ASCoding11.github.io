@@ -29,7 +29,7 @@
     this.kills = 0; this.inp = HK.newInput(); this.fallV = 0; this.deadT = 0; this.lastHitBy = null; this.lastHitW = '';
     let h = 7; for (let i = 0; i < String(id).length; i++) h = (h * 31 + String(id).charCodeAt(i)) | 0;
     Rig.initChar(this);
-    this.look = Rig.makeLook(this.color, h);
+    this.look = o.look ? Rig.makeLook(this.color, o.look.s, o.look) : Rig.makeLook(this.color, h);      // (the player's own: chosen on the menu)
   }
   HK.Char = Char;
   const P = Char.prototype;
