@@ -268,7 +268,8 @@
       // how far away a fight is worth starting: everything in the scramble at the start and once the wall is tight,
       // otherwise only what is close (and bare hands only fight back)
       const late = zone.r < 130;
-      const engage = tgt.isAnimal ? 8 : myR >= 2 ? (t < 40 || late ? 28 : c.hp >= 55 ? 17 : 9) : 4.5;
+      // (in the scramble at the start, the empty-handed running off are let go: there is gear to grab)
+      const engage = tgt.isAnimal ? 8 : myR >= 2 ? (late ? 28 : t < 40 ? (tr >= 2 ? 28 : 12) : c.hp >= 55 ? 17 : 9) : 4.5;
       if (td < engage || (c.item === 'bow' && c.arrowsN > 0 && td < 55 && (late || t < 40 || c.hp >= 55))) { ai.state = 'fight'; return; }
     }
     if (ai.state === 'flee' && ai.fleeT > 0) return;
@@ -432,6 +433,14 @@
       ai.seenSeq = 'b' + o.biteSeq;
       if (Math.random() < 0.3 + 0.5 * ai.skill) { ai.guardAt = ai.clock + 0.05; ai.guardUntil = ai.clock + 0.55; }
     }
+    // just thrown back (blades met, or my blow was blocked): don't swing straight back in on the same beat as them. Read
+    // it (guard up for their next one, which a sharp eye turns into a parry) or hold off a moment.
+    if (c.act.type === 'recoil' && ai.recoilSeq !== c.act.seq) {
+      ai.recoilSeq = c.act.seq;
+      const left = Math.max(0, (c.act.dur || 0.3) - c.act.t);
+      if (o.isChar && Math.random() < 0.3 + 0.45 * ai.skill) { ai.guardAt = ai.clock + left; ai.guardUntil = ai.guardAt + 0.3 + Math.random() * 0.4; }
+      else ai.atkCd = Math.max(ai.atkCd, left + 0.15 + Math.random() * 0.75);
+    }
     if (ai.clock >= ai.guardAt && ai.clock < ai.guardUntil) inp.block = true;
     // ---- spacing ----
     const ideal = reach * 0.82;
@@ -441,11 +450,24 @@
     else if (d > ideal + 0.45) { inp.mz = 1; inp.sprint = d > 8 && c.stamina > 35; }
     else if (d < ideal * 0.5) inp.mz = -0.8;
     else { inp.mx = ai.strafe * 0.85; inp.mz = d > ideal ? 0.5 : -0.15; }
-    if (c.stamina < 14) { inp.mz = -1; inp.sprint = false; if (d < 3.2) inp.block = true; }
+    // winded (once a swing of mine is done): no swinging until the breath is back, to a level picked afresh each time so
+    // two tired fighters don't step back in on the same beat. Against someone who can still swing: backing away behind
+    // the guard. Against someone as tired as me: just out of their reach, guard down, which gets the breath back sooner
+    // (it still goes up when a blow comes, above). And someone winded in front of me is there for the taking.
+    const oReach = o.isChar ? (REACH[Rig.clsOf(o.item)] || 0.8) : 1.4;
+    if (!ai.breath && c.stamina < 12 && c.act.type !== 'attack') { ai.breath = true; ai.breathTo = 22 + Math.random() * 22; }
+    if (ai.breath && c.stamina >= Math.min(ai.breathTo, c.maxStamina() - 4)) ai.breath = false;
+    const oWinded = o.isChar && o.stamina < 12;
+    if (ai.breath) {
+      inp.sprint = false;
+      if (!oWinded || oa.type === 'attack') { inp.mz = -1; inp.mx = 0; if (d < 3.2) inp.block = true; }
+      else { inp.mz = d < Math.max(oReach + 1.3, 3.3) ? -1 : 0; inp.mx = ai.strafe * 0.5; }      // (room enough for someone empty-handed to take the chance and run)
+    }
+    else if (oWinded && c.stamina > 24 && d > ideal) { inp.mz = 1; inp.mx = 0; ai.backT = 0; if (ai.atkCd > 0.15) ai.atkCd = 0.15; }
     // ---- attack ----
     ai.atkCd -= dt;
     const open = o.isChar && (oa.type === 'recoil' || oa.type === 'stagger' || oa.type === 'flinch' || (oa.type === 'attack' && oa.t > oa.w + oa.r));
-    if (!inp.block && d < reach + 0.3 && c.stamina > 18 && (ai.atkCd <= 0 || (open && ai.atkCd < 0.5))) {
+    if (!inp.block && !ai.breath && d < reach + 0.3 && c.stamina > 18 && (ai.atkCd <= 0 || (open && ai.atkCd < 0.5))) {
       if (c.act.type === 'idle' || c.act.type === 'attack') {
         const guarded = o.isChar && oa.type === 'guard';
         if ((guarded && Math.random() < 0.4) || (open && Math.random() < 0.3)) inp.heavy = true; else inp.attack = true;

@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   const HK = window.HK, T = HK.TUNING, W = HK.World, Items = HK.Items, C = HK.Combat, clamp = HK.clamp, lerp = HK.lerp;
-  const M = HK.Match = { phase: 'menu', mode: 'solo', isHost: true, seed: 1, t0: 0, chars: [], animals: [], me: null, toxic: {}, zones: [], winner: null, stop: 0, net: null, spec: null, id: 0 };
+  const M = HK.Match = { phase: 'menu', mode: 'solo', isHost: true, seed: 1, t0: 0, chars: [], animals: [], me: null, toxic: {}, zones: [], winner: null, stop: 0, net: null, spec: null, id: 0, log: [], mine: null, endAt: 0 };
   const index = new Map();
   M.BOT_NAMES = ['Ashby', 'Bram', 'Corin', 'Dell', 'Esme', 'Fenn', 'Garrick', 'Hollis', 'Ivo', 'Juno', 'Kestrel', 'Lark', 'Moss', 'Nettle', 'Orin', 'Piper', 'Quill', 'Rook', 'Sable', 'Tamsin', 'Wren', 'Yarrow'];
   M.COLORS = [0xb8443a, 0x3a78b8, 0x3f9a55, 0xd0a23a, 0x8a4fb0, 0xd06a2e, 0x2f9a9a, 0xc2557f, 0x7a8a2e, 0x5a5fc8, 0x9a6a3a, 0xcfcfc8];
@@ -43,6 +43,9 @@
   M.start = function (o) {
     M.seed = o.seed; M.mode = o.mode || 'solo'; M.isHost = o.isHost !== false; M.t0 = o.t0; M.id = o.id || (M.id + 1);
     M.winner = null; M.spec = null; M.stop = 0; M.endT = 0;
+    // for the end screen: who went out when and how (from the deaths every browser hears about, so it reads the same
+    // online), and the local player's own tally
+    M.log = []; M.endAt = 0; M.mine = { hits: 0, blocks: 0, parries: 0, dist: 0, ate: 0 };
     // which three forage foods are bad this time: two deadly, one that makes you sick
     const r = HK.rng(o.seed + 17), f = HK.FORAGE.slice();
     for (let i = f.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = f[i]; f[i] = f[j]; f[j] = t; }
@@ -161,12 +164,17 @@
     else say = () => L(HOW[kind] || '{name} died', { name });
     text = say();
     const left = M.aliveCount();
+    if (!M.log.some(e => e.id === c.id)) M.log.push({ id: c.id, name: c.name, color: c.color, place: left + 1, t: Math.max(0, M.time()), say });
     HK.emit('feed', text, left);
     HK.emit('bell', left);
     if (c.isLocal) { M.spec = k && k.isChar && k.alive ? k.id : null; HK.emit('died', text, left + 1, say); }
     if (k && k.isLocal && k !== c) HK.emit('kill', c.name);
     M.checkWin();
   };
+  // the local player's tally: blows that landed, blows they stopped, meals
+  HK.on('hitmark', () => { if (M.mine && M.phase === 'play') M.mine.hits++; });
+  HK.on('combat', what => { if (!M.mine || M.phase !== 'play') return; if (what === 'block') M.mine.blocks++; else if (what === 'parry') M.mine.parries++; });
+  HK.on('ate', () => { if (M.mine) M.mine.ate++; });
   M.aliveCount = function () { let n = 0; for (const c of M.chars) if (c.alive && c.present) n++; return n; };
   M.checkWin = function () {
     if (M.phase !== 'play' || !M.isHost) return;
@@ -175,7 +183,7 @@
   };
   M.finish = function (winnerId) {
     if (M.phase === 'end') return;
-    M.phase = 'end'; M.winner = winnerId; M.endT = HK.now();
+    M.phase = 'end'; M.winner = winnerId; M.endT = HK.now(); M.endAt = Math.max(0, M.time());
     const w = M.byId(winnerId);
     HK.emit('matchEnd', w, w && w.isLocal);
     if (M.net && M.isHost) M.net.matchState();
@@ -261,6 +269,9 @@
       // the arena's own dangers
       HK.Arena.step(dt, t);
       if (M.isHost && M.phase === 'play') M.checkWin();
+      // how far the local player has walked (a jump of more than a step's worth is a teleport, not a walk)
+      const me = M.me;
+      if (me && me.alive && M.phase === 'play' && M.mine) { const dd = Math.hypot(me.pos.x - me.ppos.x, me.pos.z - me.ppos.z); if (dd < 1.5) M.mine.dist += dd; }
     }
     void _n;
   };

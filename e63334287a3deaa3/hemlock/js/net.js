@@ -175,7 +175,7 @@
   Net.hostStart = function (bots) {
     if (!Net.isHost) return;
     const l = roster(), r = HK.rng((Net.now() | 0) + 7), names = M.BOT_NAMES.slice().sort(() => r() - 0.5), bl = [];
-    if (bots) for (let i = l.length; i < HK.MAX_PLAYERS; i++) bl.push(['bot' + i, names[i], i % M.COLORS.length, r2(0.22 + 0.68 * r())]);
+    if (bots) for (let i = l.length; i < HK.MAX_PLAYERS; i++) bl.push(['bot' + i, names[i], i % M.COLORS.length, r2(HK.botSkill(r()))]);
     if (l.length + bl.length < 2) { document.getElementById('lobbyErr').textContent = HK.t('It takes at least two. Wait for someone, or fill the places with bots.'); return; }
     document.getElementById('lobbyErr').textContent = '';
     const ms = { id: Math.round(Net.now()), ph: 'play', t0: Math.round(Net.now() + (T.COUNTDOWN + 1.5) * 1000), seed: (Math.random() * 1e9) | 0, ro: l.map(p => p.uid), bots: bl, win: '' };

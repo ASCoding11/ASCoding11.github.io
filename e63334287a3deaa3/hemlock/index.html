@@ -192,6 +192,8 @@ summary{cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:upper
 .rowb.lang{margin:4px 0 0}
 .set{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;font-size:16px;margin:8px 0}
 .set input[type=range]{width:150px}
+.set.diff{margin:-4px 0 14px}
+.set.diff label{font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-dim)}
 .set select{font:600 16px var(--f-hud);background:#1a2016;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
 #plist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px;max-height:38vh;overflow:auto}
 #plist li{display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.35);padding:5px 10px;border-radius:4px;font-size:18px;font-weight:600}
@@ -280,7 +282,26 @@ body.touch #feed{display:none}
   body.touch.watching #prompt{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
   #big{font-size:44px;top:32%}
 }
-@media (max-height:520px){ #big{top:34%;font-size:44px} h1{font-size:44px} .tagline{margin:4px 0 10px} }
+/* the end screen's account of the match */
+#endSum{text-align:left;margin:-8px 0 16px}
+#endSum:empty{display:none}
+#endSum .me{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:4px;margin:0 0 12px}
+#endSum .me div{background:rgba(0,0,0,.35);border-radius:4px;padding:6px 3px 5px;text-align:center}
+#endSum .me b{display:block;font-size:19px;font-weight:700;line-height:1.1;white-space:nowrap}
+#endSum .me span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);margin-top:2px}
+#endSum .h{display:flex;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-dim);margin:0 7px 4px}
+#endSum ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:min(34vh,290px);overflow:auto;overscroll-behavior:contain}
+#endSum li{display:grid;grid-template-columns:22px 10px 1fr auto 18px;align-items:center;gap:7px;padding:4px 7px;border-radius:4px;font-size:15px;background:rgba(0,0,0,.22)}
+#endSum li em{font-style:normal;font-weight:700;color:var(--ink-dim);text-align:right}
+#endSum li i{width:10px;height:10px;border-radius:50%}
+#endSum li span{line-height:1.25}
+#endSum li time{font-size:13px;color:var(--ink-dim)}
+#endSum li small{font-size:14px;font-weight:700;text-align:right}
+#endSum li.win em{color:var(--st)}
+#endSum li.you{background:rgba(143,174,90,.26);box-shadow:inset 0 0 0 1px rgba(143,174,90,.65)}
+@media (max-width:480px){ #endSum .me{grid-template-columns:repeat(4,1fr)} #endSum .me div:first-child{grid-column:span 2} }      /* 2+1+1 over 1+1+1+1 */
+@media (max-height:520px){ #big{top:34%;font-size:44px} h1{font-size:44px} .tagline{margin:4px 0 10px}
+  #end h2{margin-bottom:4px} #endLine{margin:2px 0 10px;font-size:17px} #endSum{margin:0 0 10px} #endSum .me b{font-size:16px} #endSum ol{max-height:30vh} }
 @media (prefers-reduced-motion:reduce){ #logbook{transition:none} #sleep{transition:none} #hazLine.bad{animation:none} }
 </style>
 
@@ -348,6 +369,7 @@ body.touch #feed{display:none}
     <p class="tagline">Twelve walk into the forest. One walks out.</p>
     <div class="field"><label for="name">Your name</label><input type="text" id="name" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Contender"></div>
     <div class="rowb"><button class="btn go" id="btnSolo">Play solo against bots</button></div>
+    <div class="set diff"><label for="sDiff">Bots</label><select id="sDiff"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select></div>
     <div class="field" id="onlineBox"><label for="room">Play online: room code</label>
       <div class="rowb" style="margin:0"><input type="text" id="room" maxlength="12" autocomplete="off" spellcheck="false" style="flex:1 1 130px;text-transform:uppercase"><button class="btn" id="btnJoin">Join or create</button></div></div>
     <p class="err" id="menuErr"></p>
@@ -378,7 +400,8 @@ body.touch #feed{display:none}
     <h2>Room <span id="code" data-noi18n></span></h2>
     <p class="note" id="lobbyNote" data-noi18n>Share the code. Up to 12 can play.</p>
     <ul id="plist" data-noi18n></ul>
-    <div class="set"><label for="sBots">Fill empty places with bots</label><input type="checkbox" id="sBots" checked></div>
+    <div class="set"><label for="sBots">Fill empty places with bots</label><input type="checkbox" id="sBots" checked>
+      <label for="sDiff2">Bots</label><select id="sDiff2"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select></div>
     <div class="rowb"><button class="btn go" id="btnStart">Start the match</button><button class="btn" id="btnLeave">Leave</button></div>
     <p class="err" id="lobbyErr"></p>
   </div>
@@ -388,6 +411,7 @@ body.touch #feed{display:none}
   <div class="card" style="text-align:center">
     <h2 id="endTitle" data-noi18n></h2>
     <p class="tagline" id="endLine" data-noi18n></p>
+    <div id="endSum" data-noi18n></div>
     <div class="rowb" style="justify-content:center"><button class="btn" id="btnWatch">Watch</button><button class="btn go" id="btnAgain">Play again</button><button class="btn" id="btnMenu">Menu</button></div>
   </div>
 </div>
