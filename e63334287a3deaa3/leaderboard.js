@@ -128,7 +128,9 @@
       'Most props found in a round': 'Más objetos encontrados en una ronda', 'Longest survival as a prop': 'Más tiempo sobreviviendo como objeto', 'Props found (all time)': 'Objetos encontrados (histórico)',
       'Most crowns in a row': 'Más coronas seguidas', 'Shows played': 'Shows jugados', 'Answers given (all time)': 'Respuestas dadas (histórico)', 'Longest answer streak': 'Racha de respuestas más larga',
       'Lines cleared (all time)': 'Líneas borradas (histórico)', 'Biggest tile': 'Ficha más grande', 'Most lines': 'Más líneas', 'Watermelons grown (all time)': 'Sandías logradas (histórico)',
-      'Most waves held': 'Más oleadas aguantadas', 'Daily puzzles finished': 'Puzles diarios terminados', 'Best daily streak (any puzzle)': 'Mejor racha diaria (cualquier puzle)',
+      'Most waves held': 'Más oleadas aguantadas', 'Wins against bots': 'Victorias contra bots', 'Bot wins': 'Victorias vs. bots',
+      'Dunks against bots (all time)': 'Volcadas contra bots (histórico)', 'Dunks': 'Volcadas', 'Most shots in a row (practice)': 'Más tiros seguidos (práctica)',
+      'Practice streak': 'Racha de práctica', 'Toughest bot beaten (1 Easy to 4 Expert)': 'Bot más difícil vencido (1 Fácil a 4 Experto)', 'Daily puzzles finished': 'Puzles diarios terminados', 'Best daily streak (any puzzle)': 'Mejor racha diaria (cualquier puzle)',
       'Perfect days': 'Días perfectos', 'Perfect days (no mistakes)': 'Días perfectos (sin errores)', 'Clean daily solves': 'Resueltos limpios diarios', 'Daily clues solved': 'Pistas diarias resueltas',
       'No hints': 'Sin pistas', 'Solved with no hints': 'Resuelto sin pistas', 'Daily puzzles solved': 'Puzles diarios resueltos', 'Guesses to spare': 'Intentos de sobra', 'Mistakes to spare': 'Errores de sobra',
       // A game's main board: who holds its mini badge (miles.js). Names and values are filled in as they are.
@@ -346,6 +348,13 @@
       { k: 'revives', l: 'Teammates pulled out (all time)', chip: 'Rescues', f: 'n', u: 'rescue', rate: 1 / 8 }] },
     { d: 'lanternhold', n: 'Lanternhold', st: [{ k: 'wave', l: 'Most waves held', f: 'n', u: 'wave', hi: 1000 },
       { k: 'bosses', l: 'Gloomwardens beaten (all time)', chip: 'Gloomwardens', f: 'n', u: 'Gloomwarden', rate: 1 / 60 }] },
+    // Rimshot counts only games against the bot: in a 2-player game two people share one browser, so a result isn't one account's.
+    // A match lasts a minute or more, hence a win per 45 seconds played at most; beat is the hardest bot level beaten.
+    { d: 'rimshot', n: 'Rimshot', st: [
+      { k: 'wins', l: 'Wins against bots', chip: 'Bot wins', f: 'n', u: 'win', rate: 1 / 45 },
+      { k: 'dunks', l: 'Dunks against bots (all time)', chip: 'Dunks', f: 'n', u: 'dunk', rate: 0.5 },
+      { k: 'streak', l: 'Most shots in a row (practice)', chip: 'Practice streak', f: 'n', u: 'shot', hi: 1000 },
+      { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
     // Daily Puzzles: grp puts them in their own group in the Board menu. The hub's `done` (one per puzzle finished, counted
     // on the hub page) is checked against the time played in every daily game together (rateOf), as the hub itself is only
     // open for a few seconds between puzzles.
@@ -968,13 +977,13 @@
   var TOP_MODES = { stackfall: ['classic', 'sand'] };
   // The daily puzzles rank by their best daily streak (winning every day in a row), not by wins (days played) or fewest
   // guesses (ties at the minimum); the rest pick the board that says "best", not a count that only grows with play.
-  var TOP_PICK = { blockstorm: 'mkills', beatvault: 'keys', halfsky: 'endless', 'stat-duel': 'streak' };
+  var TOP_PICK = { blockstorm: 'mkills', beatvault: 'keys', halfsky: 'endless', 'stat-duel': 'streak', rimshot: 'streak' };
   ['daily', 'hunch', 'fourcast', 'quartets', 'crosslet', 'sleight', 'nearword', 'warmer', 'hotspot', 'outline', 'unfurl', 'overland', 'ninefold', 'poopdle',
     'deadline-day', 'journeyman', 'scout-report', 'crossbar', 'teamsheet', 'back-four', 'top-bins'].forEach(function (d) { TOP_PICK[d] = 'streak'; });
   var ELO_START = 1000;
   var TOP_MIN = { blockstorm: 5, coil: 300, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
     rampline: 5, flipline: 200, tidewick: 1000, beatvault: 3, halfsky: 300, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
-    'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3 };
+    'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3, rimshot: 10 };
   // Lowest first: the fastest tower must be under 10 minutes (where its miles start); a Putterby card at most 36 strokes,
   // par (27) plus one a hole.
   var TOP_MAX = { spire: 600, putterby: 36 };
