@@ -736,5 +736,5 @@
   Rig.counts = () => [nS, nL, nC, nT];
 
   // how a contender looks is decided in body.js (Body.look): their own colour on the tunic, the rest from their id
-  Rig.makeLook = (colorHex, seed) => HK.Body.look(colorHex, seed);
+  Rig.makeLook = (colorHex, seed, pick) => HK.Body.look(colorHex, seed, pick);
 })();

@@ -61,7 +61,7 @@
     HK.Body.clear(HK.Game.scene);
     HK.Fauna.clear(HK.Game.scene);
     o.roster.forEach((p, i) => {
-      const c = new HK.Char(p.id, { name: p.name, color: p.color, bot: p.bot, owned: p.owned, local: p.local });
+      const c = new HK.Char(p.id, { name: p.name, color: p.color, bot: p.bot, owned: p.owned, local: p.local, look: p.look });
       const m = W.marks[order[i % order.length]];
       c.reset(m.x, m.y, m.z, m.yaw);
       c.frozen = true; c.inp.yaw = m.yaw; c.slot = i;

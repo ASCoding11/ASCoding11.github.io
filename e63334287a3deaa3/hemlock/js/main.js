@@ -99,7 +99,7 @@
     const seed = HK.params.has('seed') ? +HK.params.get('seed') : (Math.random() * 1e9) | 0;
     const n = HK.params.has('bots') ? clamp(+HK.params.get('bots'), 0, 11) : 11;
     const r = HK.rng(seed + 1), names = M.BOT_NAMES.slice().sort(() => r() - 0.5);
-    const roster = [{ id: 'me', name: name || 'Contender', color: M.COLORS[0], owned: true, local: true }];
+    const roster = [{ id: 'me', name: name || 'Contender', color: M.COLORS[0], owned: true, local: true, look: HK.settings.look }];
     for (let i = 0; i < n; i++) roster.push({ id: 'bot' + i, name: names[i], color: M.COLORS[(i + 1) % M.COLORS.length], bot: true, owned: true, skill: HK.botSkill(r()) });
     const skip = HK.params.has('t') ? +HK.params.get('t') : 0;
     M.start({ seed, roster, t0: HK.now() + (skip ? -skip : T.COUNTDOWN) * 1000, isHost: true, mode: 'solo' });
@@ -299,10 +299,38 @@
       tc.lx = tc.ly = 0;
     }
     if (M.phase === 'menu' || !s) {
-      const a = performance.now() / 1000 * 0.05;
-      camera.position.set(Math.sin(a) * 44, W.CENTER_H + 13, Math.cos(a) * 44);
-      camera.lookAt(0, W.CENTER_H + 2.5, 0);
-      camera.fov = 58; camera.updateProjectionMatrix();
+      const now = performance.now() / 1000, a = now * 0.05;
+      // the menu: a slow circle over the arena, or (Your look open) in close on you standing on a start stone
+      dressK = M.phase === 'menu' ? damp(dressK, UI.lookOpen ? 1 : 0, 3.4, Math.min(dt, 0.1)) : 0;
+      const e = dressK * dressK * (3 - 2 * dressK);
+      if (e < 0.002) {
+        camera.position.set(Math.sin(a) * 44, W.CENTER_H + 13, Math.cos(a) * 44);
+        camera.lookAt(0, W.CENTER_H + 2.5, 0);
+        camera.fov = 58; camera.updateProjectionMatrix();
+        return;
+      }
+      const p = ensurePreview(), fx = Math.sin(p.yaw0), fz = Math.cos(p.yaw0);
+      // fit you into the part of the screen the panel leaves free (to its right, or above it on a phone held upright):
+      // from the knees up, or from the waist up when that part is small
+      const sw = window.innerWidth, sh = window.innerHeight, card = document.querySelector('#menu .card').getBoundingClientRect();
+      let x0 = 0, y1 = sh;
+      if (sw >= sh) x0 = clamp(card.right, 0, sw * 0.62); else y1 = clamp(card.top, sh * 0.3, sh);
+      const fw = sw - x0, fh = y1, waist = fh < 420, bh = waist ? 1.1 : 1.62, bc = waist ? 1.45 : 1.17;
+      const ppm = Math.min(0.84 * fh / bh, 0.84 * fw / 0.95);                // pixels to the metre
+      let tn = Math.tan(15 * Math.PI / 180), dist = sh / 2 / (ppm * tn);
+      if (dist > 6) { dist = 6; tn = Math.min(Math.tan(25 * Math.PI / 180), sh / 2 / (ppm * dist)); }     // (a wider lens rather than standing off in the trees)
+      const fov = Math.atan(tn) * 360 / Math.PI;
+      const nx = (x0 + sw) / sw - 1, ny = 1 - y1 / sh;                       // the middle of the free part, -1..1
+      const sway = Math.sin(now * 0.37) * 0.05;
+      _p.set(p.pos.x + fx * dist + fz * sway, p.pos.y + bc + 0.15 + Math.sin(now * 0.23) * 0.03, p.pos.z + fz * dist - fx * sway);
+      // look past you to one side, so you stand in the middle of the free part (screen right is (fz, 0, -fx))
+      const ox = nx * dist * (sw / sh) * tn, oy = ny * dist * tn;
+      _v.set(p.pos.x - fz * ox, p.pos.y + bc - oy, p.pos.z + fx * ox);
+      // from the circle to there: round the arena rather than straight through it
+      const oa = a, ha = Math.atan2(_p.x, _p.z), ang = oa + HK.angDiff(ha, oa) * e, rad = 44 + (Math.hypot(_p.x, _p.z) - 44) * e, hy = W.CENTER_H + 13 + (_p.y - W.CENTER_H - 13) * e;
+      camera.position.set(Math.sin(ang) * rad, hy, Math.cos(ang) * rad);
+      camera.lookAt(_v.x * e, W.CENTER_H + 2.5 + (_v.y - W.CENTER_H - 2.5) * e, _v.z * e);
+      camera.fov = 58 + (fov - 58) * e; camera.updateProjectionMatrix();
       return;
     }
     const me = M.me, mine = s === me;
@@ -363,6 +391,38 @@
     else UI.tag(null);
   }
 
+  // ------------------------------------------------------------------ the menu's Your look: you, on a start stone
+  let preview = null, dressK = 0;
+  const NOBODY = [];
+  function ensurePreview() {
+    if (preview) return preview;
+    // You stand on a stone facing out of the ring and a little to one side (so the stone pillar in the middle is not
+    // right behind your head), on the stone where that faces a little round from the sun: the light falls across
+    // your face.
+    const sd = HK.Sky.sunDir, sa = Math.atan2(sd.x, sd.z) + 0.6, TURN = 0.5;
+    let best = W.marks[0], bs = -2;
+    for (const m of W.marks) { const sc = Math.cos(Math.atan2(m.x, m.z) + TURN - sa); if (sc > bs) { bs = sc; best = m; } }
+    const c = new HK.Char('preview', { name: '', color: M.COLORS[0] });
+    c.yaw0 = Math.atan2(best.x, best.z) + TURN;          // (and the camera stands in front, that way)
+    c.reset(best.x, best.y, best.z, c.yaw0);
+    c.key = '';
+    return (preview = c);
+  }
+  function previewChars(dt) {
+    if (!preview || dressK < 0.002) return NOBODY;
+    const l = HK.settings.look, key = HK.lookStr(l);
+    // made again when the look changes, or when the bodies have been cleared away (a match since)
+    if (key !== preview.key || (preview.body && HK.Body.list.indexOf(preview.body) < 0)) {
+      if (preview.body) HK.Body.drop(preview.body);
+      preview.body = null; preview.key = key;
+      preview.look = HK.Rig.makeLook(preview.color, l.s, l);
+    }
+    preview.yaw = preview.inp.yaw = preview.yaw0 + (UI.spin || 0);
+    preview.act.t += dt;
+    preview.animate(Math.min(dt, 0.1));
+    return [preview];
+  }
+
   function render(dt, alpha) {
     if (alpha == null) alpha = 1;
     updateCamera(dt, alpha);
@@ -375,7 +435,7 @@
     W.update(camera.position, HK.Sky.fogFar, now);
     HK.Cover.update(camera.position, now);
     HK.Items.beginDraw();
-    HK.Rig.draw(M.chars, M.animals, camera.position, alpha);
+    HK.Rig.draw(menu ? previewChars(dt) : M.chars, M.animals, camera.position, alpha);
     HK.Items.drawLoose(camera.position, 130);
     HK.Combat.drawArrows();
     HK.Items.endDraw(); HK.Rig.endDraw();

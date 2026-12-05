@@ -167,7 +167,8 @@
     } else {
       h = '<h3>' + L('Staying alive') + '</h3>' + ['A swing must pass through someone to hurt them. Raise your guard as a blade comes in. Raise it at the last moment and you <b>parry</b>: they stagger, and your next cut is quick.',
         'Blocking costs stamina. With none left, your guard breaks.', 'Two swings that meet <b>clash</b>. Nobody is hurt.', 'Sleep at night to rest, somewhere wolves cannot reach.',
-        '<b>Hide</b> by crouching in a thick bush: anyone more than a few steps off walks right past. Moving, or a swing, gives you away.'].map(t => '<p>' + L(t) + '</p>').join('');
+        '<b>Hide</b> by crouching in a thick bush: anyone more than a few steps off walks right past. Moving, or a swing, gives you away.',
+        '<b>Footsteps carry.</b> Running is heard a long way off, walking closer by. Creep up crouched and nobody hears you until you are at their back.'].map(t => '<p>' + L(t) + '</p>').join('');
     }
     // the page scrolls inside the book when it is taller than the screen (a phone held sideways); the buttons stay put
     h = '<div class="pg">' + h + '</div>';
@@ -250,6 +251,7 @@
   UI.show = function (name) {
     UI.screen = name || '';
     for (const id of ['menu', 'lobby', 'end', 'pause']) $(id).hidden = id !== name;
+    if (name !== 'menu' && UI.lookOpen) $('lookBox').open = false;
     $('loading').hidden = name !== 'loading';
     $('hud').hidden = !!name && name !== 'pause';      // (the end screen says it all itself)
     $('touch').hidden = !HK.isTouch || !!name;
@@ -474,6 +476,47 @@
     tog('tRun', 'run'); tog('tCr', 'crouch');
   }
 
+  // ------------------------------------------------------------------ your look (the menu's Your look)
+  // Hair, beard and clothes by name, the colours as swatches. While it is open the rest of the menu steps aside and the
+  // camera comes in on you, standing on a start stone (main.js). What you pick is saved with the settings
+  // (settings.look, core.js) and sent to the room when you join (net.js), so everyone sees you as you chose.
+  const LOOK_NAMES = { h: ['Tousled', 'Long', 'Top knot', 'Cropped', 'Curls', 'Bob', 'Tied back', 'Crest', 'Swept back', 'Bald'], b: ['No beard', 'Stubble', 'Full beard', 'Goatee'], o: ['Tunic', 'Jerkin', 'Vest'] };
+  const LOOK_ROWS = [['h', 'Hair'], ['c', 'Hair colour'], ['k', 'Skin'], ['b', 'Beard'], ['o', 'Clothes']];
+  const hexOf = v => '#' + v.toString(16).padStart(6, '0'), lum = v => 0.3 * (v >> 16 & 255) + 0.59 * (v >> 8 & 255) + 0.11 * (v & 255);
+  // the colours in a sensible order: hair dark to fair, skin fair to dark
+  const swOrder = k => { const a = [...Array(HK.Body.CHOICES[k]).keys()].sort((i, j) => lum(HK.Body.swatch(k, i)) - lum(HK.Body.swatch(k, j))); return k === 'k' ? a.reverse() : a; };
+  const lookIdx = () => { const l = HK.settings.look; return HK.Body.look(0xffffff, l.s, l).idx; };
+  function renderLook() {
+    const idx = lookIdx();
+    $('lookRows').innerHTML = LOOK_ROWS.map(([k, name]) => {
+      const v = idx[k], lab = '<span' + (LOOK_NAMES[k] ? '' : ' class="lc"') + '>' + esc(L(name)) + '</span>';
+      if (!LOOK_NAMES[k]) return lab + '<div class="sws" role="radiogroup" aria-label="' + esc(L(name)) + '">' + swOrder(k).map((i, n) => '<button class="sw' + (i === v ? ' on' : '') + '" data-k="' + k + '" data-v="' + i + '" role="radio" aria-checked="' + (i === v) + '" aria-label="' + esc(L(name)) + ' ' + (n + 1) + '" style="background:' + hexOf(HK.Body.swatch(k, i)) + '"></button>').join('') + '</div>';
+      return lab + '<div class="pick"><button class="ar" data-k="' + k + '" data-d="-1" aria-label="' + esc(L('Previous')) + '">‹</button><b>' + esc(L(LOOK_NAMES[k][v])) + '</b><button class="ar" data-k="' + k + '" data-d="1" aria-label="' + esc(L('Next')) + '">›</button></div>';
+    }).join('');
+  }
+  UI.lookOpen = false;
+  function lookDress(on) {
+    UI.lookOpen = on; $('menu').classList.toggle('dress', on);
+    if (on) { renderLook(); UI.spin = 0; }
+  }
+  function lookPick(e) {
+    const b = e.target.closest('button[data-k]');
+    if (!b) return;
+    const l = HK.settings.look, k = b.dataset.k, n = HK.Body.CHOICES[k], foc = document.activeElement === b;
+    l[k] = b.dataset.v != null ? +b.dataset.v : (lookIdx()[k] + +b.dataset.d + n) % n;
+    HK.Sfx.unlock(); HK.Sfx.play('ui'); HK.saveSettings(); renderLook();
+    if (foc) { const q = $('lookRows').querySelector(b.dataset.v != null ? '[data-k="' + k + '"][data-v="' + l[k] + '"]' : '[data-k="' + k + '"][data-d="' + b.dataset.d + '"]'); if (q) q.focus(); }
+  }
+  // drag the picture (anywhere off the panel) to turn round
+  function lookSpin() {
+    let px = null;
+    const m = $('menu');
+    m.addEventListener('pointerdown', e => { if (UI.lookOpen && e.target === m) { px = e.clientX; try { m.setPointerCapture(e.pointerId); } catch (er) {} } });
+    m.addEventListener('pointermove', e => { if (px == null) return; UI.spin = (UI.spin || 0) + (e.clientX - px) * 0.011; px = e.clientX; });
+    const up = () => { px = null; };
+    m.addEventListener('pointerup', up); m.addEventListener('pointercancel', up);
+  }
+
   // ------------------------------------------------------------------ set-up
   UI.init = function () {
     const G = HK.Game, s = HK.settings;
@@ -501,6 +544,14 @@
     const click = (id, fn) => $(id).addEventListener('click', () => { HK.Sfx.unlock(); HK.Sfx.play('ui'); fn(); });
     const myName = () => { s.name = $('name').value.trim().slice(0, 14); HK.saveSettings(); return s.name || 'Contender'; };
     click('btnSolo', () => G.startSolo(myName()));
+    // your look
+    $('lookBox').addEventListener('toggle', () => lookDress($('lookBox').open));
+    $('lookRows').addEventListener('click', lookPick);
+    click('btnFace', () => { const l = s.look; Object.assign(l, lookIdx()); l.s = HK.newLookSeed(); HK.saveSettings(); renderLook(); });       // (what the rows show stays)
+    click('btnLookAll', () => { s.look = { s: HK.newLookSeed(), h: -1, c: -1, k: -1, b: -1, o: -1 }; HK.saveSettings(); renderLook(); });
+    click('btnLookDone', () => { $('lookBox').open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && UI.lookOpen && UI.screen === 'menu') $('lookBox').open = false; });
+    lookSpin();
     click('btnJoin', () => { $('menuErr').textContent = ''; G.joinRoom(myName(), $('room').value); });
     $('room').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnJoin').click(); e.stopPropagation(); });
     $('name').addEventListener('keydown', e => e.stopPropagation());
@@ -550,6 +601,7 @@
       if (UI.logOpen) renderLog();
       if (UI.packOpen) renderPack();
       if (UI.mapOpen) drawMap();
+      if (UI.lookOpen) renderLook();
       if (UI.screen === 'lobby' && UI.lobbyArgs) UI.lobby.apply(UI, UI.lobbyArgs);
       if (UI.screen === 'end' && HK.Game.endInfo) UI.end(HK.Game.endInfo[0](), HK.Game.endInfo[1](), !$('btnWatch').hidden);
     });

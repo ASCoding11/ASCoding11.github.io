@@ -47,6 +47,14 @@
     'Last one standing': 'Último en pie', 'The forest is yours. {n} felled.': 'El bosque es tuyo. Derribaste a {n}.',
     '{name} is the last one standing.': '{name} es el último en pie.', 'Nobody walked out.': 'Nadie salió.',
     'Bots': 'Bots', 'Easy': 'Fáciles', 'Normal': 'Normales', 'Hard': 'Difíciles',
+    // your look (menu)
+    'Your look': 'Tu aspecto', 'New face': 'Otra cara', 'Surprise me': 'Sorpréndeme', 'Done': 'Listo',
+    'Drag to turn round. Other players see you like this.': 'Arrastra para girar. Así te ven los demás.',
+    'Hair': 'Pelo', 'Hair colour': 'Color de pelo', 'Skin': 'Piel', 'Beard': 'Barba', 'Clothes': 'Ropa', 'Previous': 'Anterior', 'Next': 'Siguiente',
+    'Tousled': 'Despeinado', 'Long': 'Largo', 'Top knot': 'Moño alto', 'Cropped': 'Muy corto', 'Curls': 'Rizado', 'Bob': 'Melena corta',
+    'Tied back': 'Recogido', 'Crest': 'Cresta', 'Swept back': 'Hacia atrás', 'Bald': 'Sin pelo',
+    'No beard': 'Sin barba', 'Stubble': 'Barba de días', 'Full beard': 'Barba poblada', 'Goatee': 'Perilla',
+    'Tunic': 'Túnica', 'Jerkin': 'Jubón de cuero', 'Vest': 'Chaleco',
     'Time': 'Tiempo', 'Felled': 'Bajas', 'Hits': 'Golpes', 'Blocks': 'Bloqueos', 'Parries': 'Desvíos', 'Distance': 'Distancia', 'Meals': 'Comidas',
     'How it went': 'Cómo fue', '{name} walked out': '{name} salió del bosque', '{name} is still standing': '{name} sigue en pie', '{name} left the match': '{name} dejó la partida',
     'Watching {name} · click for the next': 'Mirando a {name} · haz clic para ver al siguiente',
@@ -126,6 +134,9 @@
     'Sleep at night to rest, somewhere wolves cannot reach.': 'Duerme de noche para descansar, donde los lobos no lleguen.',
     '<b>Hide</b> by crouching in a thick bush: anyone more than a few steps off walks right past. Moving, or a swing, gives you away.':
       '<b>Escóndete</b> agachándote en un arbusto espeso: quien esté a más de unos pasos pasará de largo. Si te mueves o atacas, te delatas.',
+    '<b>Footsteps carry.</b> Running is heard a long way off, walking closer by. Creep up crouched and nobody hears you until you are at their back.':
+      '<b>Los pasos se oyen.</b> Si corres, te oyen desde lejos; si caminas, más de cerca. Acércate agachándote y nadie te oirá hasta que estés a su espalda.',
+    'They heard you coming. Running is heard a long way off; crouch to creep up on someone.': 'Te oyeron llegar. Si corres, te oyen desde lejos; agáchate para acercarte sin que te oigan.',
     'Page {p} of {n}': 'Página {p} de {n}', 'Previous page': 'Página anterior', 'Next page': 'Página siguiente',
 
     // ---------------- the map ----------------

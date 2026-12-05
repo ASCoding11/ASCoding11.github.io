@@ -46,16 +46,23 @@
   function hasType(c, type) { for (const s of c.slots()) if (s && s.type === type) return true; return false; }
   function emptySlot(c) { for (let i = 0; i < 4; i++) if (!c.belt[i]) return i; return -1; }
 
+  // How far off someone is heard, whichever way I face and in the dark as well, much as their footsteps sound to a
+  // player (sfx.js): running, or a blow, a shot or a throw, some way off; walking, nearer; creeping, only right up
+  // close; keeping still, not at all. (Crouched in a bush, the leaves decide: see() below.)
+  function earshot(o) {
+    if (o.sleeping || o.concealed) return 0;
+    if (o.showT > 2) return 8;
+    if (!o.grounded || o.moveAmt < 0.5) return 0;
+    return o.sprinting ? 12 : o.crouch ? 2.2 : 6;
+  }
+  // 1: I can see them; 2: I can't, but I can hear them; 0: neither. Seen means in front of me (or right at my back),
+  // near enough for the light and how low they keep, and not behind a trunk or a rock.
   function see(c, o, night) {
     const d = dist2(c, o);
     let maxD = (night ? 19 : 40) * (o.crouch ? 0.55 : 1) * (o.sleeping ? 0.5 : 1);
     if (o.concealed) maxD = Math.min(maxD, o.moveAmt > 0.3 ? 7 : 3.2);       // crouched in a bush: only close by (closer still if keeping still)
-    if (d > maxD) return false;
-    if (d > 7) {
-      const ang = Math.abs(HK.angDiff(Math.atan2(o.pos.x - c.pos.x, o.pos.z - c.pos.z), c.yaw));
-      if (ang > 1.25) return false;
-    }
-    return W.clear(c.eye, o.eye, 0);
+    if (d <= maxD && (d <= 2.2 || Math.abs(HK.angDiff(Math.atan2(o.pos.x - c.pos.x, o.pos.z - c.pos.z), c.yaw)) <= 1.25) && W.clear(c.eye, o.eye, 0)) return 1;
+    return d < earshot(o) ? 2 : 0;
   }
   function wantItem(c, it, hungry) {
     const d = HK.ITEMS[it.type], M = HK.Match;
@@ -94,16 +101,18 @@
       if (b >= 0 && b !== c.sel && !(ai.state === 'fight' && cls !== 'bow') && !((ai.state === 'perch' || (ai.state === 'fight' && ai.target && ai.target.isChar && perchOf(ai.target))) && cls === 'bow' && c.arrowsN > 0)) c.select(b);
     }
     // who can I see?
-    let tgt = null, td = 1e9;
+    let tgt = null, td = 1e9, heard = false;
     for (const o of M.chars) {
       if (o === c || !o.alive || !o.present) continue;
       const d = dist2(c, o);
-      if (d < td && (o === ai.target ? d < (o.concealed ? 9 : 45) : see(c, o, night))) { td = d; tgt = o; }
+      if (d >= td) continue;
+      const how = o === ai.target ? (d < (o.concealed ? 9 : 45) ? 1 : 0) : see(c, o, night);
+      if (how) { td = d; tgt = o; heard = how === 2; }
     }
     for (const a of M.animals) {
       if (!a.alive || a.kind === 'deer') continue;
       const d = dist2(c, a);
-      if (a.ai && a.ai.target === c && d < 7 && d < td) { td = d; tgt = a; }
+      if (a.ai && a.ai.target === c && d < 7 && d < td) { td = d; tgt = a; heard = false; }
     }
     // whoever I was after has just gone to ground in a bush: walk up toward where they went and look about, then give it
     // up. A step too close, or them moving, and they are found.
@@ -114,6 +123,7 @@
       ai.state = 'search'; ai.searchT = t + 5 + Math.random() * 4; ai.lookYaw = Math.atan2(lost.pos.x - c.pos.x, lost.pos.z - c.pos.z);
     }
     ai.target = tgt;
+    if (heard && tgt.isLocal && !HK.heardTold) { HK.heardTold = true; HK.emit('msg', HK.t('They heard you coming. Running is heard a long way off; crouch to creep up on someone.'), 'bad'); }
     const myR = Math.max(rankOf(c.item), bestRank(c));
     const zone = M.zone || M.zoneAt(Math.max(0, t));
     const dz0 = Math.hypot(c.pos.x - zone.x, c.pos.z - zone.z), dz1 = Math.hypot(c.pos.x - zone.nx, c.pos.z - zone.nz);
@@ -484,7 +494,7 @@
     if (c.sleeping) {
       ai.napT -= dt;
       let near = false;
-      for (const o of M.chars) if (o !== c && o.alive && dist2(c, o) < (o.crouch ? 4 : 10)) near = true;
+      for (const o of M.chars) if (o !== c && o.alive && dist2(c, o) < Math.max(2.2, earshot(o))) near = true;      // woken by what they hear (or someone right beside them)
       const zn = M.zone;
       const wallSoon = zn && (c.inFog || ((zn.shrinking || zn.nextIn < 50) && Math.hypot(c.pos.x - zn.nx, c.pos.z - zn.nz) > zn.nr - 10));
       if (ai.napT <= 0 || near || c.rest >= 96 || wallSoon || HK.Arena.unsafe(c.pos.x, c.pos.z, t, 7)) c.wake();

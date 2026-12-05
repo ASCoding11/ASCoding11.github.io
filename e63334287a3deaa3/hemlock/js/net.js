@@ -124,7 +124,11 @@
     myName = cleanName(name);
     HK.clockOffset = A.offset || 0;
     Items.myTag = Net.uid.replace(/[^A-Za-z0-9]/g, '').slice(0, 7) + '_';
-    await A.join(room, { n: myName, c: hex(myColor), x: 0, z: 0, h: 0, ts: Net.j, j: Net.j, v: 1 }, onNode);
+    // (lk: your look from the menu, so everyone draws you as you chose; should the database ever turn that field down,
+    // join without it and you look as your seat in the room has you)
+    const node = { n: myName, c: hex(myColor), x: 0, z: 0, h: 0, ts: Net.j, j: Net.j, v: 1, lk: HK.lookStr(HK.settings.look) };
+    try { await A.join(room, node, onNode); }
+    catch (e) { if (!/refused/.test(e.message)) throw e; delete node.lk; await A.join(room, node, onNode); }
     try { history.replaceState(null, '', '#' + room); } catch (e) {}
     M.phase = 'menu'; M.mode = 'solo';
     UI.show('lobby');
@@ -211,8 +215,8 @@
   function startMatch(ms) {
     Net.matchId = ms.id; Net.lastMS = ms;
     const players = (ms.ro || []).map((uid, i) => {
-      const o = uid === Net.uid ? { n: myName } : Net.others.get(uid);
-      return { id: uid, name: o ? o.n : 'Contender', color: M.COLORS[i % M.COLORS.length], owned: uid === Net.uid, local: uid === Net.uid };
+      const o = uid === Net.uid ? { n: myName, lk: HK.settings.look } : Net.others.get(uid);
+      return { id: uid, name: o ? o.n : 'Contender', color: M.COLORS[i % M.COLORS.length], owned: uid === Net.uid, local: uid === Net.uid, look: o && o.lk };
     });
     if (!players.some(p => p.local)) { refreshLobby(); return; }            // joined too late for this one
     const bots = (ms.bots || []).map(b => ({ id: b[0], name: b[1], color: M.COLORS[b[2] % M.COLORS.length], bot: true, owned: Net.isHost, skill: b[3] }));
@@ -267,7 +271,7 @@
     let o = Net.others.get(uid);
     const first = !o;
     if (!o) { o = { uid, lag: NetSmooth.lag(), npLag: NetSmooth.lag(), npLast: 0, evSeq: -1, evStr: '', stStr: '', npSeen: {}, tNow: 0, npNow: 0 }; Net.others.set(uid, o); }
-    o.n = cleanName(v.n); o.j = +v.j || +v.ts || 0; o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.at = Net.now();
+    o.n = cleanName(v.n); o.lk = HK.lookOf(v.lk); o.j = +v.j || +v.ts || 0; o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.at = Net.now();
     if (first) refreshLobby();
     // events: everything newer than the last one seen from them (what was already there when we met is old news)
     if (typeof v.ev === 'string' && v.ev !== o.evStr) {

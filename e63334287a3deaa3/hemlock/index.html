@@ -166,10 +166,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:focus-visible,input:focus-visible,.slot:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 
 /* ---------- screens ---------- */
-.screen{position:fixed;inset:0;z-index:10;display:flex;align-items:center;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));overflow:auto;touch-action:pan-y;
+.screen{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-start;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));overflow:auto;touch-action:pan-y;
   background:linear-gradient(90deg,rgba(10,14,9,.9) 0%,rgba(10,14,9,.62) 46%,rgba(10,14,9,0) 82%)}
 .screen.dim{background:rgba(8,11,7,.72);justify-content:center}
-.card{width:min(440px,100%);margin-left:clamp(0px,6vw,90px);padding:6px 0}
+/* (centred up and down with auto margins rather than align-items, so a card taller than the screen scrolls from its top) */
+.card{width:min(440px,100%);margin:auto 0 auto clamp(0px,6vw,90px);padding:6px 0}
 .screen.dim .card{margin:auto}
 h1{font:800 clamp(48px,9vw,88px)/.95 var(--f-big);margin:0;letter-spacing:.07em}
 h2{font:800 30px/1.1 var(--f-big);margin:0 0 10px;letter-spacing:.08em}
@@ -191,6 +192,44 @@ summary{cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:upper
 .lng-opts button{font-family:var(--f-hud);font-size:15px}
 .rowb.lang{margin:4px 0 0}
 .set{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;font-size:16px;margin:8px 0}
+/* Your look: a label, then ‹ what it is now › or the colours to choose from. While it is open the rest of the menu
+   steps aside and the camera comes in on you (main.js). */
+.look{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center;font-size:16px;margin:8px 0 6px}
+.look .pick{display:grid;grid-template-columns:36px 1fr 36px;gap:6px;align-items:center}
+.look .pick b{text-align:center;font-weight:600;white-space:nowrap}
+.look .ar{height:34px;border:1px solid var(--line);border-radius:4px;background:rgba(0,0,0,.3);color:var(--ink);font:700 22px/1 var(--f-hud);cursor:pointer;padding:0}
+.look .ar:hover{background:rgba(143,174,90,.3)}
+.look .sws{display:flex;flex-wrap:wrap;gap:6px}
+.look .sw{width:26px;height:26px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.look .sw.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.look button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+#lookBox{position:relative}
+#btnLookDone{position:absolute;right:0;top:6px;min-height:34px;padding:4px 18px}
+#menu.dress{background:linear-gradient(90deg,rgba(10,14,9,.9) 0%,rgba(10,14,9,.6) 34%,rgba(10,14,9,0) 56%)}
+#menu.dress .card>:not(#lookBox){display:none}
+#menu.dress #lookBox{border-top:0;margin:0;padding-top:4px}
+#menu.dress summary{font:800 26px/34px var(--f-big);letter-spacing:.08em;text-transform:none;margin:0 90px 4px 0;list-style:none}
+#menu.dress summary::-webkit-details-marker{display:none}
+#menu.dress .rowb{margin:0}
+/* a phone held upright: the panel at the bottom, you above it, and each colour row under its name so it fits on one line */
+@media (orientation:portrait){
+  #menu.dress{background:linear-gradient(0deg,rgba(10,14,9,.92) 0%,rgba(10,14,9,.78) 42%,rgba(10,14,9,0) 62%)}
+  #menu.dress .card{margin:auto auto 0}
+}
+@media (max-width:480px){
+  .look .lc,.look .sws{grid-column:1/-1}
+  .look .sws{margin:-3px 0 2px;justify-content:space-between;gap:4px}
+}
+/* short screens (a phone held sideways): tighter rows */
+@media (max-height:500px){
+  #menu.dress{padding-top:8px;padding-bottom:8px}
+  #menu.dress summary{font-size:21px;line-height:30px}
+  #btnLookDone{top:4px;min-height:30px}
+  .look{gap:4px 12px;margin:4px 0}
+  .look .ar{height:30px}
+  .look .sw{width:24px;height:24px}
+  #lookBox .note{margin:4px 0 6px;font-size:14px}
+}
 .set input[type=range]{width:150px}
 .set.diff{margin:-4px 0 14px}
 .set.diff label{font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-dim)}
@@ -373,9 +412,15 @@ body.touch #feed{display:none}
     <div class="field" id="onlineBox"><label for="room">Play online: room code</label>
       <div class="rowb" style="margin:0"><input type="text" id="room" maxlength="12" autocomplete="off" spellcheck="false" style="flex:1 1 130px;text-transform:uppercase"><button class="btn" id="btnJoin">Join or create</button></div></div>
     <p class="err" id="menuErr"></p>
+    <details id="lookBox"><summary>Your look</summary>
+      <button class="btn go" id="btnLookDone">Done</button>
+      <div class="look" id="lookRows"></div>
+      <p class="note">Drag to turn round. Other players see you like this.</p>
+      <div class="rowb"><button class="btn" id="btnFace">New face</button><button class="btn" id="btnLookAll">Surprise me</button></div>
+    </details>
     <details><summary>How to play</summary>
       <p class="note">Everyone starts on a stone around the ring with nothing in their hands. Weapons and supplies lie in the middle and all over the forest. Last one standing wins. A blade only hurts what it actually passes through, so aim your cuts, raise your guard when a swing is coming (raise it at the last moment and you parry), and watch your stamina.</p>
-      <p class="note">The arena does not leave you alone. Storms, scalding vents, wildfire, crows and a hunting pack are let loose as the match goes on. Each is announced and shown on the map, and each can kill: the logbook says how to live through them.</p>
+      <p class="note">The arena does not leave you alone. Storms, scalding vents, wildfire, crows, a hunting pack and a gale are let loose as the match goes on. Each is announced and shown on the map, and each can kill: the logbook says how to live through them.</p>
       <div class="keys" id="keysList"></div>
     </details>
     <details><summary>Settings</summary>
