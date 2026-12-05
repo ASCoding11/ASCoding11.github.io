@@ -105,17 +105,30 @@
     fire(d) { noise(d, 'lowpass', 320, 170, 0.7, 0.5, 0.42); for (let i = 0; i < 5; i++) noise(d, 'bandpass', R(1700, 4300), R(1200, 2600), 3, 0.035, 0.6, R(0, 0.34)); },
     caw(d) { const f = R(520, 700), n = Math.random() < 0.4 ? 2 : 1; for (let i = 0; i < n; i++) { tone(d, 'sawtooth', f, f * 0.72, 0.17, 0.26, i * 0.24); noise(d, 'bandpass', 1500, 1100, 2.5, 0.15, 0.3, i * 0.24); } },
     flutter(d) { for (let i = 0; i < 5; i++) noise(d, 'lowpass', R(600, 900), 300, 0.8, 0.05, 0.4, i * 0.07); },
-    douse(d) { noise(d, 'highpass', 3200, 700, 0.6, 0.55, 0.4); }
+    douse(d) { noise(d, 'highpass', 3200, 700, 0.6, 0.55, 0.4); },
+    // a tree in a gale: it groans (a slow rasp of wood on wood), cracks at the root, and comes down through its branches
+    creak(d) {
+      const t = ctx.currentTime, o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(R(26, 34), t); o.frequency.linearRampToValueAtTime(R(13, 18), t + 1.1); o.frequency.linearRampToValueAtTime(R(30, 40), t + 1.9);
+      f.type = 'bandpass'; f.Q.value = 5; f.frequency.setValueAtTime(R(520, 700), t); f.frequency.linearRampToValueAtTime(R(360, 460), t + 1.9);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.6, t + 0.3); g.gain.setValueAtTime(0.6, t + 1.5); g.gain.exponentialRampToValueAtTime(0.0001, t + 2);
+      o.connect(f); f.connect(g); g.connect(d); o.start(t); o.stop(t + 2.05);
+    },
+    crack(d) { noise(d, 'highpass', 2600, 1800, 0.7, 0.09, 1); tone(d, 'square', 520, 140, 0.12, 0.22); noise(d, 'bandpass', 900, 480, 1.5, 0.6, 0.6, 0.05); noise(d, 'bandpass', 500, 1400, 0.8, 1.3, 0.3, 0.1); },
+    crash(d) {
+      tone(d, 'sine', 75, 33, 0.75, 0.95); noise(d, 'lowpass', 700, 90, 0.6, 1.4, 0.9); noise(d, 'bandpass', 2300, 900, 0.8, 1.1, 0.55, 0.03);
+      for (let i = 0; i < 6; i++) noise(d, 'bandpass', R(1500, 3200), R(900, 1600), 3, 0.05, 0.5, R(0.02, 0.55));
+    }
   };
   const recent = [];
   const RANGE = { howl: 220, bell: 1e9, horn: 1e9, snarl: 40, hit: 40, block: 55, parry: 60, clash: 60, swing: 25, loose: 40, thunk: 35,
-    alarm: 1e9, thunder: 430, charge: 50, hiss: 55, geyser: 90, fire: 80, caw: 100, flutter: 30, douse: 30 };
+    alarm: 1e9, thunder: 430, charge: 50, hiss: 55, geyser: 90, fire: 80, caw: 100, flutter: 30, douse: 30, creak: 70, crack: 150, crash: 190 };
   S.play = function (name, x, y, z) {
     if (!ctx || ctx.state !== 'running' || !SOUNDS[name]) return;
     // no more than 14 sounds in any tenth of a second, and never the same one twice within 30 ms
     const now = performance.now();
     while (recent.length && now - recent[0].t > 100) recent.shift();
-    if (recent.length >= 14 && !/bell|horn|win|parry|alarm|thunder/.test(name)) return;
+    if (recent.length >= 14 && !/bell|horn|win|parry|alarm|thunder|crash/.test(name)) return;
     if (recent.some(r => r.n === name && now - r.t < 30)) return;
     recent.push({ n: name, t: now });
     const d = out(x, y, z, 1, RANGE[name]);
@@ -126,12 +139,15 @@
     const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
     src.buffer = noiseBuf; src.loop = true; f.type = 'lowpass'; f.frequency.value = 420; g.gain.value = 0.05;
     src.connect(f); f.connect(g); g.connect(master); src.start();
-    amb = { wind: g, t: 0, next: 2 };
+    amb = { wind: g, f, t: 0, next: 2 };
   }
   S.tick = function (dt, night, active) {
     if (!ctx || !amb || ctx.state !== 'running') return;
     amb.t += dt;
-    amb.wind.gain.value = (0.04 + 0.025 * Math.sin(amb.t * 0.23) + 0.015 * Math.sin(amb.t * 0.71)) * (active ? 1 : 0.6);
+    // inside a gale (arena.js) the wind roars and gusts, and gets higher in pitch
+    const gk = active ? (HK.Arena.gale || 0) : 0, gu = 0.6 + 0.25 * Math.sin(amb.t * 1.3) + 0.15 * Math.sin(amb.t * 3.7);
+    amb.wind.gain.value = (0.04 + 0.025 * Math.sin(amb.t * 0.23) + 0.015 * Math.sin(amb.t * 0.71)) * (active ? 1 : 0.6) + 0.3 * gk * gu;
+    amb.f.frequency.value = 420 + 650 * gk * gu;
     amb.next -= dt;
     if (amb.next <= 0 && active) {
       if (night > 0.5) {

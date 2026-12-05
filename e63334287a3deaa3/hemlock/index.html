@@ -138,6 +138,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #logbook .v{font-size:19px}
 #logbook .v.ok{color:#2f6b2a}#logbook .v.no{color:#a3231c;font-weight:700}#logbook .v.ill{color:#9a5a12;font-weight:700}
 #logbook p{margin:5px 0}
+#logbook{display:flex;flex-direction:column;max-height:calc(100% - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+#logbook .pg{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#logbook nav{flex:none}
 #logbook nav{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:600 13px var(--f-hud);letter-spacing:.1em;text-transform:uppercase}
 #logbook nav button{background:none;border:1px solid rgba(58,47,34,.4);border-radius:4px;padding:2px 12px;color:var(--paper-ink);min-height:30px}
 
@@ -247,6 +250,7 @@ body.touch #msgs{bottom:auto;top:calc(118px + env(safe-area-inset-top,0px));widt
 body.touch #msgs div{font-size:15px}
 body.touch #logbook{bottom:auto;top:calc(60px + env(safe-area-inset-top,0px));right:auto;left:50%;margin-left:-146px;transform:translateY(calc(-100% - 90px))}
 body.touch #logbook.on{transform:none}
+body.touch #logbook{max-height:calc(100% - 74px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 body.touch #counts b{font-size:19px}
 body.touch #counts div{min-width:48px;padding:3px 8px}
 body.touch #feed{display:none}
@@ -258,7 +262,7 @@ body.touch #feed{display:none}
   body.touch #msgs div{text-align:left;font-size:14px}
   body.touch #top{width:min(196px,24vw)}
   body.touch #hazLine{font-size:14px}
-  body.touch #logbook{top:calc(8px + env(safe-area-inset-top,0px));font-size:18px;padding:8px 14px 6px}
+  body.touch #logbook{top:calc(8px + env(safe-area-inset-top,0px));font-size:18px;padding:8px 14px 6px;max-height:calc(100% - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 }
 @media (orientation:portrait){
   /* upright: bars and counts across the top, compass under them; belt above the stick and buttons */

@@ -111,6 +111,8 @@
       '<b>Incendio.</b> Una línea de fuego, más lenta que una carrera. Adelántate o métete al agua. El suelo quemado es seguro.',
     '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.': '<b>Bandada carroñera.</b> Los cuervos atacan a quien esté a cielo abierto. Quédate bajo un árbol.',
     '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.': '<b>Jauría de caza.</b> Los sabuesos persiguen a quien esté más cerca. No pueden trepar.',
+    '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.':
+      '<b>Vendaval.</b> Los árboles se mecen y caen con el viento donde marca una franja de luz. El campo abierto es seguro.',
     'Staying alive': 'Seguir con vida',
     'A swing must pass through someone to hurt them. Raise your guard as a blade comes in. Raise it at the last moment and you <b>parry</b>: they stagger, and your next cut is quick.':
       'Un golpe tiene que atravesar a alguien para herirlo. Sube la guardia cuando venga una hoja. Si la subes en el último momento, lo <b>desvías</b>: el otro se tambalea y tu siguiente corte sale rápido.',
@@ -180,6 +182,12 @@
     'Stormfront': 'Frente de tormenta', 'Scalding vents': 'Fumarolas hirvientes', 'Wildfire': 'Incendio', 'Carrion flock': 'Bandada carroñera', 'Hunting pack': 'Jauría de caza',
     'A stormfront is gathering': 'Se acerca un frente de tormenta', 'The ground is splitting open': 'El suelo se está abriendo', 'A wildfire has been lit': 'Se desató un incendio',
     'Crows are massing': 'Se juntan los cuervos', 'A hunting pack has been let loose': 'Soltaron una jauría de caza',
+    'Gale': 'Vendaval', 'A gale is rising': 'Se levanta un vendaval',
+    'Trees are coming down. Get out from under them, into the open.': 'Se están cayendo árboles. Sal de debajo de ellos, a campo abierto.',
+    'The tree is going over, and you with it!': '¡El árbol se viene abajo, y tú con él!',
+    'Crushed by a falling trunk! Watch for the band of light on the ground.': '¡Te aplastó un tronco! Fíjate en la franja de luz del suelo.',
+    'The branches knock you flat. Get out from under the trees.': 'Las ramas te derriban. Sal de debajo de los árboles.',
+    '{name} was crushed by a falling tree': 'Un árbol cayó sobre {name}',
     'Lightning is coming. Keep away from trees and out of the water.': 'Se vienen los rayos. Aléjate de los árboles y sal del agua.',
     'Vents hiss before they blow. Do not stand on one.': 'Las fumarolas silban antes de estallar. No te pares encima de una.',
     'Outrun the flames, or get into water.': 'Corre más rápido que las llamas, o métete al agua.',

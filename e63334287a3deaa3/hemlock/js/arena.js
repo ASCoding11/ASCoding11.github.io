@@ -31,7 +31,8 @@
     vents: { name: 'Scalding vents', warn: 12, dur: 48, r: 44, map: '#f0f3f4', said: 'The ground is splitting open', tip: 'Vents hiss before they blow. Do not stand on one.' },
     fire: { name: 'Wildfire', warn: 12, dur: 40, r: 52, map: '#ff8a3c', said: 'A wildfire has been lit', tip: 'Outrun the flames, or get into water.' },
     flock: { name: 'Carrion flock', warn: 12, dur: 40, r: 48, map: '#c7b6e6', said: 'Crows are massing', tip: 'Crows mob anyone out in the open. Get under a tree.' },
-    pack: { name: 'Hunting pack', warn: 10, dur: 60, r: 30, map: '#e0584a', said: 'A hunting pack has been let loose', tip: 'Hounds cannot climb. Get up a tree, or stand and fight.' }
+    pack: { name: 'Hunting pack', warn: 10, dur: 60, r: 30, map: '#e0584a', said: 'A hunting pack has been let loose', tip: 'Hounds cannot climb. Get up a tree, or stand and fight.' },
+    gale: { name: 'Gale', warn: 12, dur: 44, r: 50, map: '#c3dc86', said: 'A gale is rising', tip: 'Trees are coming down. Get out from under them, into the open.' }
   };
   const SECT = ['south', 'south-east', 'east', 'north-east', 'north', 'north-west', 'west', 'south-west'];
   // a compass word for a heading (0 faces south, like the compass on the HUD)
@@ -44,8 +45,9 @@
 
   // ------------------------------------------------------------------ the schedule
   A.clear = function () {
+    for (const e of events) if (e.falls) for (const f of e.falls) f.tr.galeF = null;
     events.length = 0; A.dark = 0; A.flash = 0; bolts.length = 0; scorch.length = 0; scorchI = 0; burnSlot = 0;
-    W.clearBurn();
+    W.clearBurn(); W.standTrees(); W.galeU.uGale.value.w = 0; A.gale = 0;
     for (const m of [puffMesh, decMesh, birdIM, rain, curtain, lid, boltMesh]) if (m) m.visible = false;
   };
   A.reset = function (seed) {
@@ -171,6 +173,9 @@
     } else if (e.kind === 'vents' && e.vents.length < 64) {
       W.normal(x, z, _n);
       e.vents.push({ x, y: W.h(x, z), z, P: 0, ph: 0, nx: _n.x, ny: _n.y, nz: _n.z, st: 0, one: at });
+    } else if (e.kind === 'gale') {
+      // a gale sends the tree (its number in World.trees) and the way it falls, in radians
+      addFall(e, W.trees[x | 0], Math.cos(z), Math.sin(z), at, true);
     }
   };
 
@@ -207,6 +212,14 @@
     if (!e) return null;
     const dx = c.pos.x - e.x, dz = c.pos.z - e.z, d = Math.hypot(dx, dz) || 1;
     _th.hold = false; _th.near = 2.5;
+    if (e.kind === 'gale') {
+      const f = fallOver(e, c.pos.x, c.pos.z, t, 1.6);
+      if (f) {
+        const q = (c.pos.x - f.tr.x) * f.uz - (c.pos.z - f.tr.z) * f.ux, sd = q >= 0 ? 1 : -1, w = f.crown + 2.8 - Math.abs(q);
+        _th.gx = c.pos.x + f.uz * sd * w; _th.gz = c.pos.z - f.ux * sd * w; _th.near = 0.7;
+        return _th;
+      }
+    }
     if (e.kind === 'flock') {
       if (W.nearestTree(c.pos.x, c.pos.z, 2.8)) { _th.hold = true; return _th; }
       const tr = W.nearestTree(c.pos.x, c.pos.z, 24);
@@ -744,6 +757,228 @@
     draw() {}
   };
 
+  // ================================================================== GALE
+  // A wind gets up over a patch of forest and brings trees down. A tree that is going creaks and rocks for two seconds,
+  // with a band of light on the ground where it will land, then goes over with the wind: slowly, then fast. The trunk
+  // crushes, the crown knocks you flat, and anyone up it comes down with it. Open ground is safe (the opposite of the
+  // crows), and so is the side of a trunk the wind comes from. What falls stays down for the rest of the match: logs to
+  // step or jump over, and fewer trees to climb. The trees that go on their own are worked out from the event's seed,
+  // so every browser fells the same ones at the same moments; the ones that go for somebody are picked by the browser
+  // that looks after that contender and sent to the others (event 'zp', see mark()).
+  const ROCK = 2.1, DROP = 1.45;
+  const galeK = (e, t) => smooth(Math.min(e.ta + 3, e.ts - 0.5), e.ts, t) * (1 - smooth(e.te - 3, e.te + 7, t));
+  // add a tree to the gale's list (kept in time order: aimed ones arrive late); null if it is down or already going
+  function addFall(e, tr, ux, uz, at, aim) {
+    if (!tr || !e.falls || tr.elder || W.isFelled(tr) || tr.galeF) return null;
+    const L = tr.h * 0.92, gb = W.h(tr.x, tr.z), gt = W.h(tr.x + ux * L, tr.z + uz * L);
+    const f = { tr, ux, uz, t0: at - ROCK - DROP, t1: at - DROP, t2: at, st: 0, aim, done: false,
+      end: Math.acos(clamp((gt - gb + 0.55) / L, -0.42, 0.42)), len: tr.h * 0.66, crown: tr.h * (tr.type === 'pine' ? 0.15 : 0.21) };
+    tr.galeF = f;
+    const F = e.falls;
+    let k = F.length;
+    while (k > e.fi && F[k - 1].t2 > at) k--;
+    F.splice(k, 0, f);
+    return f;
+  }
+  // where a falling tree reaches: 2 under the trunk, 1 under the crown, 0 clear of it
+  function underFall(f, x, z, pad) {
+    const dx = x - f.tr.x, dz = z - f.tr.z, s = dx * f.ux + dz * f.uz, q = Math.abs(dx * f.uz - dz * f.ux);
+    if (s > 0.2 - pad && s < f.len && q < f.tr.r + 0.5 + pad) return 2;
+    if (s > f.len * 0.72 && s < f.tr.h * 1.02 + pad && q < f.crown + pad) return 1;
+    return 0;
+  }
+  // a tree going (or about to) that would come down on (x, z)
+  function fallOver(e, x, z, t, pad) {
+    const F = e.falls;
+    if (!F) return null;
+    for (let i = e.fi; i < F.length; i++) {
+      const f = F[i];
+      if (f.t0 > t + 0.4) break;
+      if (f.st < 3 && underFall(f, x, z, pad)) return f;
+    }
+    return null;
+  }
+  A.fallOver = (x, z, t) => { for (const e of events) if (e.kind === 'gale' && e.placed && !e.done) { const f = fallOver(e, x, z, t, 0); if (f) return f; } return null; };
+  // is there room for it to fall that way, without going through another trunk?
+  function roomToFall(tr, a) {
+    const ux = Math.cos(a), uz = Math.sin(a), o = tr.r + 0.5;
+    W.ray(tr.x + ux * o, tr.y + 1.6, tr.z + uz * o, ux, 0, uz, tr.h * 0.8, 0.25, 0.5);
+    return W.rayKind !== 'tree' && W.rayKind !== 'log';
+  }
+  // for somebody standing at c: a tree the wind could bring down on top of them (one that stands upwind of them,
+  // within its height). Out in the open, or on the windward side of the trees, there is none.
+  function aimTree(e, c) {
+    let best = null, bs = -1e9;
+    const x = c.pos.x, z = c.pos.z;
+    for (const tr of W.trees) {
+      const dx = x - tr.x, dz = z - tr.z;
+      if (Math.abs(dx) > 16 || Math.abs(dz) > 16 || tr.elder || tr.galeF || W.isFelled(tr)) continue;
+      const d = Math.hypot(dx, dz);
+      if (d < 1.2 || d > tr.h * 0.85) continue;
+      const cs = (dx * e.ux + dz * e.uz) / d;
+      if (cs < 0.68) continue;
+      const ex = tr.x - e.x, ez = tr.z - e.z;
+      if (ex * ex + ez * ez > (e.r + 4) * (e.r + 4)) continue;
+      const sc = cs - 0.35 * d / tr.h;
+      if (sc > bs) { bs = sc; best = tr; }
+    }
+    return best;
+  }
+  // it starts to go: anyone in its branches comes down with it
+  function topple(f, M) {
+    const tr = f.tr;
+    W.unroot(tr);
+    HK.emit('sfx', 'crack', tr.x, tr.y + 2, tr.z);
+    for (const c of M.chars) {
+      if (!c.owned || !c.alive) continue;
+      const up = (c.climb && c.climb.tree === tr) || (c.pos.y > tr.y + 2 && Math.hypot(c.pos.x - tr.x, c.pos.z - tr.z) < tr.perchR + 0.4);
+      if (!up) continue;
+      // flung off to the side it is leaning from (the side away from the trunk's road), not under it
+      const q = (c.pos.x - tr.x) * f.uz - (c.pos.z - tr.z) * f.ux, sd = q >= 0 ? 1 : -1;
+      c.climb = null; c.grounded = false; c.onPlat = false;
+      c.hurt(20, { kind: 'tree', w: 'tree', ax: tr.x - f.ux, az: tr.z - f.uz });
+      c.vel.set(f.uz * sd * 4.4 + f.ux * 1.2, 2.4, -f.ux * sd * 4.4 + f.uz * 1.2);
+      if (c.isLocal) HK.emit('msg', HK.t('The tree is going over, and you with it!'), 'bad');
+    }
+  }
+  // it lands
+  function land(f, M, t) {
+    const tr = f.tr;
+    W.fellTree(tr, f.ux, f.uz, f.end);
+    if (t - f.t2 > 0.6) return;                       // long gone (a browser that joined late, or a late message)
+    const mx = tr.x + f.ux * tr.h * 0.55, mz = tr.z + f.uz * tr.h * 0.55;
+    HK.emit('sfx', 'crash', mx, W.h(mx, mz) + 1, mz);
+    for (let d = 1.2; d < tr.h * 0.95; d += 2.4) { const x = tr.x + f.ux * d, z = tr.z + f.uz * d; HK.emit('fx', d < f.len ? 'dust' : 'wood', x, W.h(x, z) + 0.5, z); }
+    const cam = HK.Game.camera.position;
+    if (Math.hypot(cam.x - mx, cam.z - mz) < 24) HK.Game.feedback('small');
+    for (const c of M.chars) {
+      if (!c.owned || !c.alive || c.pos.y - W.h(c.pos.x, c.pos.z) > 3.5) continue;
+      const u = underFall(f, c.pos.x, c.pos.z, 0);
+      if (!u) continue;
+      c.hurt(u === 2 ? 72 : 24, { kind: 'tree', w: 'tree', ax: c.pos.x - f.ux, az: c.pos.z - f.uz });
+      if (c.alive && !c.swimming) HK.Combat.setAct(c, 'stagger', { dur: u === 2 ? 1.1 : 0.6 });
+      if (c.isLocal) HK.emit('msg', HK.t(u === 2 ? 'Crushed by a falling trunk! Watch for the band of light on the ground.' : 'The branches knock you flat. Get out from under the trees.'), 'bad');
+    }
+  }
+  // how far over it is at t (radians from upright): rocking, falling, then a bounce as it lands
+  function tipAt(f, t) {
+    if (t < f.t1) { const u = (t - f.t0) / ROCK; return Math.max(0, 0.03 * u + (0.012 + 0.04 * u) * Math.sin((t - f.t0) * 9.5)); }
+    if (t < f.t2) { const a0 = Math.max(0, 0.03 + 0.052 * Math.sin(ROCK * 9.5)); return a0 + (f.end - a0) * Math.pow((t - f.t1) / DROP, 2.3); }
+    const u = t - f.t2;
+    return f.end - 0.08 * Math.exp(-u * 6) * Math.abs(Math.sin(u * 15));
+  }
+  const _gn = { nx: 0, ny: 1, nz: 0 };
+  function groundN(x, z) { W.normal(x, z, _n); _gn.nx = _n.x; _gn.ny = _n.y; _gn.nz = _n.z; return _gn; }
+  KIND.gale = {
+    prep(e) {
+      const r = HK.rng(e.seed), a = r() * TAU;
+      e.ux = Math.cos(a); e.uz = Math.sin(a);         // the way it blows, and the way the trees go
+      e.falls = []; e.fi = 0; e.y = W.h(e.x, e.z);
+      const cand = [];
+      for (const tr of W.trees) { const dx = tr.x - e.x, dz = tr.z - e.z; if (dx * dx + dz * dz < e.r * e.r * 0.8 && !tr.elder && !W.isFelled(tr) && !tr.galeF) cand.push(tr); }
+      for (let k = cand.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)), x = cand[k]; cand[k] = cand[j]; cand[j] = x; }
+      const n = Math.min(Math.round(cand.length * 0.24), 16), span = e.te - e.ts - 7;
+      for (let k = 0; k < n; k++) {
+        const tr = cand[k], at = e.ts + 4 + span * (k + r() * 0.8) / n;
+        let fa = a + r.range(-0.35, 0.35);
+        for (const da of [0, 0.3, -0.3, 0.6, -0.6]) if (roomToFall(tr, fa + da)) { fa += da; break; }
+        addFall(e, tr, Math.cos(fa), Math.sin(fa), at, false);
+      }
+    },
+    step(e, dt, t, M) {
+      const F = e.falls, k = galeK(e, t);
+      while (e.fi < F.length && F[e.fi].st === 3) e.fi++;
+      for (let i = e.fi; i < F.length; i++) {
+        const f = F[i];
+        if (f.t0 > t) break;
+        if (f.st === 0) { f.st = 1; if (t < f.t1) HK.emit('sfx', 'creak', f.tr.x, f.tr.y + 5, f.tr.z); }
+        if (f.st === 1 && t >= f.t1) { f.st = 2; topple(f, M); }
+        if (f.st === 2 && t >= f.t2) { f.st = 3; land(f, M, t); }
+      }
+      if (t < e.ts || t > e.te) return;
+      for (const c of M.chars) {
+        if (!c.owned || !c.alive) continue;
+        const dx = c.pos.x - e.x, dz = c.pos.z - e.z;
+        if (dx * dx + dz * dz > e.r * e.r) { c.galeT = 0; continue; }
+        // the wind leans on you (less if you duck)
+        if (!c.climb && !c.onPlat && !c.swimming && !c.sleeping && k > 0.3) {
+          const g = k * 0.7 * (0.55 + 0.45 * Math.sin(t * 1.3 + (e.seed & 7))) * (c.crouch ? 0.3 : 1);
+          c.pos.x += e.ux * g * dt; c.pos.z += e.uz * g * dt;
+        }
+        // and every few seconds it brings a tree down on somebody, if there is one that could reach them
+        if (t > e.te - 5) continue;
+        if (!(c.galeT > 0)) { c.galeT = 2 + Math.random() * 3; continue; }
+        if ((c.galeT -= dt) > 0) continue;
+        c.galeT = 5 + Math.random() * 4;
+        const tr = aimTree(e, c);
+        if (!tr) continue;
+        const ang = HK.r2(Math.atan2(c.pos.z - tr.z, c.pos.x - tr.x)), at = HK.r2(t + ROCK + DROP);
+        A.mark(e.i, tr.i, ang, at);
+        M.netEvent(['zp', e.i, tr.i, ang, at]);
+      }
+    },
+    draw(e, t, cam) {
+      const k = galeK(e, t), dc = Math.hypot(cam.x - e.x, cam.z - e.z);
+      if (k > 0.002) {
+        W.galeU.uGale.value.set(e.x, e.z, e.r, k); W.galeU.uGaleD.value.set(e.ux, e.uz); W.galeU.uGaleT.value = t;
+        A.gale = Math.max(A.gale, k * smooth(e.r + 45, e.r - 6, dc));
+      }
+      const L = lightK(), F = e.falls;
+      // the trees that are going: rocking, falling, landing; and a band of light where each will land
+      for (let i = Math.max(0, e.fi - 4); i < F.length; i++) {
+        const f = F[i], tr = f.tr;
+        if (f.t0 > t) break;
+        if (t > f.t2 + 0.7) { if (!f.done && f.st === 3) { f.done = true; W.tipTree(tr, f.ux, f.uz, f.end); } continue; }
+        if (Math.hypot(cam.x - tr.x, cam.z - tr.z) > 190) continue;
+        W.tipTree(tr, f.ux, f.uz, tipAt(f, t));
+        if (t < f.t2 && Math.hypot(cam.x - tr.x, cam.z - tr.z) < 130) {
+          const p = clamp((t - f.t0) / (ROCK + DROP), 0, 1), fk = 0.72 + 0.28 * Math.sin(t * (9 + 16 * p) + i), al = (0.4 + 0.5 * p) * fk, w = tr.r + 0.55;
+          for (let d = 0.7; d < f.len; d += 1.0) { const x = tr.x + f.ux * d, z = tr.z + f.uz * d; decal(x, W.h(x, z) + 0.06, z, groundN(x, z), w, 1, 0.58, 0.16, al, 1, 0); }
+          for (let d = f.len * 0.85; d < tr.h; d += 1.5) { const x = tr.x + f.ux * d, z = tr.z + f.uz * d; decal(x, W.h(x, z) + 0.06, z, groundN(x, z), f.crown * 0.9, 1, 0.58, 0.16, al * 0.5, 1, 0); }
+          // sparks drifting up along both edges of it (they read from further off than the light on the ground)
+          for (let d = 0.9, j = 0; d < tr.h; d += 1.3, j++) {
+            const ww = d < f.len ? w : f.crown * 0.9, q = t * 1.7 + j * 0.37, ph = q - Math.floor(q), sd = j & 1 ? 1 : -1;
+            const x = tr.x + f.ux * d + f.uz * ww * sd, z = tr.z + f.uz * d - f.ux * ww * sd, sz = 0.16 + 0.18 * p;
+            puff(x, W.h(x, z) + 0.15 + ph * 1.1, z, sz, sz, 1, 0.68, 0.28, (0.35 + 0.6 * p) * (1 - ph) * fk, 1, 0);
+          }
+          // leaves shaken loose
+          for (let j = 0; j < 5; j++) {
+            const q = (t - f.t0) * 0.6 + j / 5, ph = q - Math.floor(q), h0 = tr.y + tr.h * 0.72;
+            puff(tr.x + Math.sin(j * 2.3 + i) * f.crown * 0.6 + e.ux * ph * 3, h0 - ph * tr.h * 0.55, tr.z + Math.cos(j * 1.7 + i) * f.crown * 0.6 + e.uz * ph * 3, 0.2, 0.2, 0.2 * L, 0.33 * L, 0.1 * L, 0.9 * (1 - ph), 0, 0);
+          }
+        }
+      }
+      // torn-up ground where the roots came out (fading once the gale has long passed)
+      const rootA = 0.85 * (1 - smooth(e.te + 18, e.te + 30, t));
+      if (rootA > 0.01) for (let i = 0; i < e.fi && i < F.length; i++) {
+        const tr = F[i].tr;
+        if (Math.abs(cam.x - tr.x) > 110 || Math.abs(cam.z - tr.z) > 110) continue;
+        decal(tr.x - F[i].ux * 0.4, tr.y + 0.05, tr.z - F[i].uz * 0.4, groundN(tr.x, tr.z), tr.r * 3.2, 0.07, 0.05, 0.03, rootA, 0, 0.3, 4);
+      }
+      // the wind itself: leaves and grit streaming across the patch
+      if (k < 0.02 || dc > e.r + 90) return;
+      const R = e.r + 8, px = -e.uz, pz = e.ux, n = lowQ() ? 50 : 110;
+      for (let j = 0; j < n; j++) {
+        const h1 = hash(j, 1, 41), h2 = hash(j, 2, 41), h3 = hash(j, 3, 41), sp = 7 + 7 * h3;
+        const s = ((t * sp + h1 * 2 * R) % (2 * R)) - R, l = (h2 * 2 - 1) * R;
+        if (s * s + l * l > R * R) continue;
+        const x = e.x + e.ux * s + px * l + Math.sin(t * 3.1 + j) * 0.6, z = e.z + e.uz * s + pz * l + Math.cos(t * 2.7 + j) * 0.6;
+        if (Math.abs(x - cam.x) > 70 || Math.abs(z - cam.z) > 70) continue;
+        const y = W.h(x, z) + 0.25 + h1 * h1 * 7 + 0.7 * Math.sin(t * 2.4 + j * 1.3), a = k * 0.95 * smooth(R, R - 8, Math.hypot(s, l));
+        const c3 = j % 3, sz = 0.13 + 0.1 * h3;
+        puff(x, y, z, sz, sz * 0.7, (c3 === 0 ? 0.24 : c3 === 1 ? 0.56 : 0.36) * L, (c3 === 0 ? 0.36 : c3 === 1 ? 0.47 : 0.23) * L, (c3 === 0 ? 0.1 : c3 === 1 ? 0.14 : 0.1) * L, a, 0, 0);
+      }
+      for (let j = 0; j < 12; j++) {
+        const h1 = hash(j, 4, 43), h2 = hash(j, 5, 43), s = ((t * 6 + h1 * 2 * R) % (2 * R)) - R, l = (h2 * 2 - 1) * R * 0.8;
+        if (s * s + l * l > R * R) continue;
+        const x = e.x + e.ux * s + px * l, z = e.z + e.uz * s + pz * l;
+        if (Math.abs(x - cam.x) > 80 || Math.abs(z - cam.z) > 80) continue;
+        const sz = 3 + 2 * h2, g = 0.42 * L;
+        puff(x, W.h(x, z) + sz * 0.3, z, sz, sz * 0.5, g, g * 0.92, g * 0.8, 0.1 * k * smooth(R, R - 10, Math.hypot(s, l)), 0, 3);
+      }
+    }
+  };
+
   // ================================================================== drawing
   // Soft round sprites ("puffs": steam, smoke, flame, sparks), flat ones laid on the ground ("decals": scorch marks,
   // vent mouths, firelight), the crows, the rain, the storm's curtain and cloud, and the bolts. Puffs and decals are
@@ -992,7 +1227,7 @@
   A.draw = function (cam, dt) {
     if (!puffMesh) return;
     const M = HK.Match, live = M.phase !== 'menu' && events.length > 0, t = M.time();
-    nP = 0; nD = 0; nB = 0; A.dark = 0;
+    nP = 0; nD = 0; nB = 0; A.dark = 0; A.gale = 0; W.galeU.uGale.value.w = 0;
     puffMesh.material.uniforms.time.value = decMesh.material.uniforms.time.value = t; W.burnU.uBurnT.value = t;
     curtain.visible = lid.visible = false;
     if (live) {

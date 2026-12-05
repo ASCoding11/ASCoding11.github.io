@@ -22,8 +22,8 @@
     const uR = { value: radius };
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uTime = uTime; sh.uniforms.uR = uR;
-      Object.assign(sh.uniforms, W.burnU);
-      sh.vertexShader = 'uniform float uTime;\nuniform float uR;\n' + W.BURN_GLSL + '\n' + sh.vertexShader.replace('#include <begin_vertex>', [
+      Object.assign(sh.uniforms, W.burnU, W.galeU);
+      sh.vertexShader = 'uniform float uTime;\nuniform float uR;\n' + W.BURN_GLSL + '\n' + W.GALE_GLSL + '\n' + sh.vertexShader.replace('#include <begin_vertex>', [
         '#include <begin_vertex>',
         '#ifdef USE_INSTANCING',
         '  vec3 ip = vec3(instanceMatrix[3].x, instanceMatrix[3].y, instanceMatrix[3].z);',
@@ -36,6 +36,8 @@
         '  transformed.y *= fade;',
         '  transformed.x += sin(uTime * 1.9 + ip.x * 0.35 + ip.z * 0.27) * ' + sway.toFixed(3) + ' * hh * hh;',
         '  transformed.z += cos(uTime * 1.4 + ip.x * 0.21 - ip.z * 0.33) * ' + (sway * 0.7).toFixed(3) + ' * hh * hh;',
+        // flattened by a gale (arena.js)
+        '  { mat3 gm = mat3(instanceMatrix); vec2 gw = uGaleD * galeAt(ip.xz) * ' + (sway * 2.4).toFixed(3) + ' * hh * hh; transformed += transpose(gm) * vec3(gw.x, 0.0, gw.y) / dot(gm[0], gm[0]); }',
         '#endif'].join('\n'));
       // both faces of a blade are lit from above (three.js would otherwise flip the normal on the back and darken it)
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n  normal = normalize(vNormal);');
