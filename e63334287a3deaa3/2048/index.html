@@ -66,7 +66,10 @@ body.framed #back{display:none}
 .sbox small{display:block;font:800 11px var(--f-u);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .sbox b{display:block;font:700 26px/1.1 var(--f-d);font-variant-numeric:tabular-nums;white-space:nowrap}
 .plus{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font:700 20px/1 var(--f-d);color:var(--orange);pointer-events:none;white-space:nowrap;text-shadow:0 1px 0 #fff;animation:plus .8s ease-out forwards;z-index:3}
-#score.bump{animation:bump .26s ease-out}
+#score.bump,#best.bump{animation:bump .26s ease-out}
+#bestBox.cheer{animation:nbglow 1.4s ease-out}
+#bestBox .plus{color:#c48409;font-size:17px}
+@keyframes nbglow{0%,100%{box-shadow:0 0 0 0 rgba(227,165,26,0)}20%{box-shadow:0 0 0 4px rgba(227,165,26,.75)}}
 @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}
 @keyframes plus{0%{opacity:0;transform:translate(-50%,22px) scale(.8)}18%{opacity:1;transform:translate(-50%,2px) scale(1.05)}100%{opacity:0;transform:translate(-50%,-22px) scale(1)}}
 
@@ -77,6 +80,7 @@ body.framed #back{display:none}
 .btn.primary{background:var(--orange)}
 .btn.light{background:rgba(92,70,54,.1);color:var(--ink);box-shadow:none}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 12px 6px 10px;margin-left:auto;border-radius:999px;border:2px solid var(--line);background:var(--panel);font:800 14px var(--f-u);color:var(--ink)}
+.chip:hover{border-color:rgba(92,70,54,.3)}
 .sw{position:relative;width:34px;height:20px;border-radius:999px;background:#cbb9a2;transition:background .15s;flex:none}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
 [aria-checked="true"] .sw{background:var(--orange)}
@@ -137,6 +141,8 @@ body.touch .kh{display:none} body.touch .th{display:inline}
 .setrow span.t{flex:1}
 .setrow small{display:block;font:700 13px/1.35 var(--f-u);color:var(--ink-2)}
 .setrow .val{font:800 14px var(--f-u);color:var(--ink-2)}
+button.setrow:hover .val,button.setrow:hover span.t{color:var(--ink)}
+button.setrow:hover .sw{filter:brightness(1.06)}
 .pfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
@@ -162,6 +168,11 @@ body.touch .kh{display:none} body.touch .th{display:inline}
   #topbar{min-height:36px}
   #hint{font-size:13px}
   #modes .mode{flex:1 1 40%;min-height:32px;font-size:12px}
+  /* The Leaderboard button (../stats.js, bottom left after a few idle seconds) shrinks to its round icon and the
+     column keeps clear of it, so it never covers the hint or the mode picker on a phone held sideways. */
+  body.touch #app{padding-left:max(60px,env(safe-area-inset-left))}
+  body.touch #brlb-open{width:40px!important;height:40px!important;min-height:0!important;padding:0!important}
+  body.touch #brlb-open span{display:none}
 }
 @media (orientation:landscape) and (max-height:380px){
   #hint{display:none}
@@ -175,7 +186,10 @@ body.touch .kh{display:none} body.touch .th{display:inline}
   .mode{padding:4px 4px;font-size:12px}
 }
 @media (orientation:portrait) and (max-height:600px){ #hint{display:none} }
-@media (prefers-reduced-motion:reduce){.plus,.ov,.ov-card,.ov.win .ov-card::before,#score.bump{animation:none}}
+/* Touch, upright: room under the board for the Leaderboard button (../stats.js, bottom left when idle), so on short
+   phones it never sits on the corner tile. Tall phones keep the same board size (it is limited by the width there). */
+@media (orientation:portrait){ body.touch #app{padding-bottom:max(52px,env(safe-area-inset-bottom))} }
+@media (prefers-reduced-motion:reduce){.plus,.ov,.ov-card,.ov.win .ov-card::before,#score.bump,#best.bump,#bestBox.cheer{animation:none}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="2048" data-board="bl" defer></script>
 </head>
@@ -194,7 +208,7 @@ body.touch .kh{display:none} body.touch .th{display:inline}
       <h1 id="logo">2048</h1>
       <div class="scores">
         <div class="sbox" id="scoreBox"><small>Score</small><b id="score" aria-live="polite">0</b></div>
-        <div class="sbox"><small>Best</small><b id="best">0</b></div>
+        <div class="sbox" id="bestBox"><small>Best</small><b id="best">0</b></div>
       </div>
     </div>
     <div id="actions">
@@ -425,6 +439,7 @@ let keys=keysFor(mode.id);
 const G={board:new Array(16).fill(0),score:0,best:0,won:false,winPending:false,undo:null,assisted:false,moves:0,state:'ready',pending:null,paused:null};
 let rand=Math.random;
 let lbSent=0;
+let bestBar=0,cheered=false;   // the best when this game began, and whether beating it has been cheered yet (not saved)
 const lbTile={};
 
 function save(){
@@ -456,6 +471,7 @@ function newGame(){
   G.board=newBoard(rand,mode.n);
   G.score=0;G.won=false;G.winPending=false;G.undo=null;G.assisted=false;G.moves=0;G.pending=null;
   G.state='ready';lbSent=0;
+  bestBar=G.best;cheered=false;
   save();renderHud();
   const sp=[];for(let i=0;i<G.board.length;i++)if(G.board[i])sp.push(i);
   startAnim(null,null,sp,0);
@@ -466,6 +482,7 @@ function enterMode(){
   if(load()){
     if(G.score>G.best){G.best=G.score;store.set(keys.best,G.best)}
     lbSent=0;
+    bestBar=G.best;cheered=false;
     renderHud();redraw();
     if(G.winPending)showWin(false);
     else if(isOver(G.board))showOver(false);
@@ -512,6 +529,7 @@ function input(dir){
   report();
   renderHud();
   if(r.gained)floatPlus(r.gained);
+  if(!cheered&&bestBar>0&&G.score>bestBar){cheered=true;cheerBest();if(G.pending!=='won')sfxBest()}
   sfxMove(r.maxMerge,r.merged.length);
   startAnim(r.slides,r.merged,sp>=0?[sp]:[],SLIDE_MS);
   return true;
@@ -601,7 +619,7 @@ function closeMenu(){
   if(!menuOpen)return;
   menuOpen=false;$('menu').hidden=true;
   G.state=G.paused||'active';G.paused=null;
-  focusSoon('helpBtn');
+  focusSoon(G.state==='won'?'keepBtn':G.state==='over'?'restartBtn':'helpBtn');   // back to the card still showing, if any
 }
 
 // Leaderboard bests (stats.js) only from games where Undo was never used. Each mode has its own stat names.
@@ -647,6 +665,18 @@ function floatPlus(n){
   box.appendChild(s);
   setTimeout(()=>s.remove(),1200);
   if(!REDUCED){const sc=$('score');sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump')}   // the score number bumps too
+}
+// The first time a game passes the best score it began with: the Best box glows and says so, once per game.
+function cheerBest(){
+  const box=$('bestBox');
+  const s=document.createElement('span');
+  s.className='plus';s.textContent=T('New best!');
+  s.addEventListener('animationend',()=>s.remove());
+  box.appendChild(s);
+  setTimeout(()=>s.remove(),1200);
+  if(REDUCED)return;
+  box.classList.remove('cheer');void box.offsetWidth;box.classList.add('cheer');
+  const b=$('best');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
 }
 function setClassic(on){
   opts.classic=!!on;saveOpts();renderHud();
@@ -1169,6 +1199,11 @@ function sfxWin(){
     [523.25,659.25,783.99,1046.5].forEach(f=>tone(f,t+0.6,1.1,'sine',0.07,0.02));
   }catch(e){}
 }
+function sfxBest(){   // a quiet two-note chime after the join sound
+  if(!canPlay())return;
+  const t=ac.currentTime+SLIDE_MS/1000+0.12;
+  try{tone(1046.5,t,0.22,'sine',0.06,0.006);tone(1568,t+0.09,0.35,'sine',0.06,0.006)}catch(e){}
+}
 function sfxOver(){
   if(!canPlay())return;
   const t=ac.currentTime+0.2;
@@ -1262,6 +1297,15 @@ $('helpBtn').onclick=()=>{audio();openMenu()};
 $('menuX').onclick=closeMenu;
 $('resumeBtn').onclick=closeMenu;
 $('menu').addEventListener('click',e=>{if(e.target===$('menu'))closeMenu()});
+// Tab and Shift+Tab stay inside the open menu instead of wandering onto the page behind it.
+$('menu').addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  const f=[...$('menu').querySelectorAll('button,a[href],select,input')].filter(el=>!el.disabled&&el.offsetParent);
+  if(!f.length)return;
+  const first=f[0],last=f[f.length-1],at=document.activeElement;
+  if(e.shiftKey&&(at===first||!$('menu').contains(at))){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&(at===last||!$('menu').contains(at))){e.preventDefault();first.focus()}
+});
 $('keysRow').onclick=()=>KB.open();
 $('keepBtn').onclick=()=>{audio();keepGoing()};
 $('winNewBtn').onclick=()=>{audio();newGame()};

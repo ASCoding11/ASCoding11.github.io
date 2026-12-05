@@ -14,7 +14,7 @@ window.BackRoomLang && BackRoomLang.add({
   'Keep sliding for 4096 and up, or start a fresh board.': 'Sigue deslizando hacia 4096 y más, o empieza un tablero nuevo.',
   'Keep sliding for Princeton, or start a fresh board.': 'Sigue deslizando hacia Princeton, o empieza un tablero nuevo.',
   'Keep sliding for a croquembouche, or start a fresh board.': 'Sigue deslizando hacia un croquembouche, o empieza un tablero nuevo.',
-  'Keep going': 'Seguir jugando', 'No moves left': 'No quedan jugadas', 'New best score!': '¡Nuevo récord!',
+  'Keep going': 'Seguir jugando', 'No moves left': 'No quedan jugadas', 'New best score!': '¡Nuevo récord!', 'New best!': '¡Récord!',
   'The board is full and no touching tiles match.': 'El tablero está lleno y no hay fichas vecinas iguales.',
   'Restart': 'Reiniciar', 'Start a new game?': '¿Empezar una partida nueva?', 'This board and its score will be lost.': 'Se perderán este tablero y sus puntos.',
   'Keep playing': 'Seguir jugando', 'Paused': 'En pausa',
