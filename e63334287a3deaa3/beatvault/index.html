@@ -57,6 +57,7 @@ button:disabled{opacity:.45;cursor:default}
 .label{font-weight:900;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--neon);margin:14px 0 6px}
 .seg{display:inline-flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--line);flex-wrap:wrap}
 .seg button{border:0;background:transparent;padding:7px 11px;font-weight:900;font-size:14px;color:var(--ink-2);min-height:36px}
+.seg button:hover{background:rgba(92,242,255,.1);color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--neon);color:#04121a}
 .setting{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-weight:800;font-size:15px;flex-wrap:wrap}
 .setting>span:first-child{min-width:120px}
@@ -92,6 +93,7 @@ body.calm .logo .halo{animation:none}
 .menubar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(1100px,100%)}
 .tabs{display:flex;gap:8px;justify-content:center}
 .tabs button{font-family:var(--f-d);font-weight:600;font-size:16px;letter-spacing:.06em;text-transform:uppercase;border:0;border-radius:4px 4px 0 0;padding:8px 16px;background:rgba(20,17,42,.7);color:var(--ink-2);box-shadow:inset 0 -2px 0 var(--line)}
+.tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected="true"]{background:rgba(12,10,23,.95);color:var(--neon);box-shadow:inset 0 -2px 0 var(--neon)}
 #mine{width:min(1100px,100%)}
 .mylist{display:flex;flex-direction:column;gap:8px}
@@ -131,6 +133,8 @@ body.calm .pix.beat{animation:none}
 #prac{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(max(8px,env(safe-area-inset-top)) + 38px);background:rgba(12,10,23,.85);border-radius:3px;padding:5px 7px;box-shadow:0 0 0 1px rgba(141,255,207,.5)}
 #pauseBtn{pointer-events:auto;position:absolute;right:max(10px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));width:48px;height:48px;border:0;border-radius:6px;background:rgba(12,10,23,.85);color:var(--neon);box-shadow:inset 0 0 0 1.5px rgba(92,242,255,.6);font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center}
 body.touch #pauseBtn{width:58px;height:58px}
+#pauseBtn:active,#cpBtns button:active{transform:scale(.94);background:rgba(34,29,64,.95)}
+@media (hover:hover){#pauseBtn:hover{background:rgba(34,29,64,.95)}}
 @media (max-width:560px){#hudTop{justify-content:flex-end;gap:8px;padding:0 max(76px,calc(env(safe-area-inset-right) + 72px)) 0 max(148px,calc(env(safe-area-inset-left) + 148px))}#prog{width:auto;flex:1;min-width:40px}}
 #cpBtns{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:10px;pointer-events:auto}
 #cpBtns button{width:58px;height:58px;border:0;border-radius:6px;background:rgba(12,10,23,.85);box-shadow:inset 0 0 0 1.5px rgba(141,255,207,.7);font-weight:900;font-size:13px;line-height:1.05;color:var(--cp)}
@@ -2176,7 +2180,7 @@ var BV = (function () {
     if (!SET.fx) SHAKE.t = 0.22;
     var r = rec(GAME.meta.id), pct = BV.progress(GAME.L, S);
     if (GAME.mode === 'play') { r.a = (r.a || 0) + 1; if (pct > r.b) { r.b = pct; if (pct >= 10) toast(TX('New best: {p}%', { p: pct })); } saveAll(); }
-    else if (GAME.mode === 'practice') { if (pct > (r.pb || 0)) { r.pb = pct; saveAll(); } }
+    else if (GAME.mode === 'practice') { if (pct > (r.pb || 0)) { if (pct >= 10 && r.pb) toast(TX('New practice best: {p}%', { p: pct })); r.pb = pct; saveAll(); } }
   }
   function win() {
     var S = GAME.S, r = rec(GAME.meta.id), meta = GAME.meta, secs = (S.n - (GAME.from ? GAME.from.n : 0)) / HZ;
@@ -2184,7 +2188,7 @@ var BV = (function () {
     sfx('win');
     emit(GAME.L.endX + 3, 3, SET.fx ? 20 : 60, 9, 1.4, [0, 1, 3, 4, 5, 6], 9, 0.22);
     var kn = 0; for (var i = 0; i < 3; i++) if (S.keys & (1 << i)) kn++;
-    var info = { kind: GAME.mode, name: meta.name, att: GAME.att, keys: kn, secs: secs, jumps: S.jumps, keybits: S.keys };
+    var info = { kind: GAME.mode, name: meta.name, att: GAME.att, keys: kn, secs: secs, jumps: S.jumps, keybits: S.keys, first: !r.c, prevT: r.t || 0 };
     if (GAME.mode === 'play') {
       r.a = (r.a || 0) + 1; r.b = 100; r.c = (r.c || 0) + 1; r.k = (r.k || 0) | S.keys; if (!r.t || secs < r.t) r.t = secs; saveAll();
       if (meta.kind === 'main' && !TEST && window.BackRoomStats) {
@@ -2217,7 +2221,7 @@ var BV = (function () {
     if (!auto) { sfx('cp'); toast(TX('Checkpoint')); }
     ringFx(S.x, S.y, C.cp, 0.35, 0.8);
   }
-  function cpDel() { if (GAME.mode !== 'practice' || !GAME.cps.length) return; GAME.cps.pop(); sfx('ui'); toast(TX('Checkpoint removed')); }
+  function cpDel() { if (GAME.mode !== 'practice') return; if (!GAME.cps.length) { toast(TX('No checkpoints yet')); return; } GAME.cps.pop(); sfx('ui'); toast(TX('Checkpoint removed')); }
 
   // ================================================================ MAIN LOOP
   var lastFrame = performance.now(), fpsT = 0, fpsN = 0, FPS = 60;
@@ -2303,7 +2307,12 @@ var BV = (function () {
   // ================================================================ INPUT
   function isTyping(e) { var t = e.target; return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT'); }
   addEventListener('keydown', function (e) {
-    if (KB.busy() || isTyping(e)) return;
+    if (KB.busy()) return;
+    if (e.key === 'Escape' && !e.repeat) {
+      var top = !$('calib').hidden ? 'calClose' : !$('codeBox').hidden ? 'codeClose' : !$('settings').hidden ? 'setDone' : '';
+      if (top) { e.preventDefault(); $(top).click(); return; }
+    }
+    if (isTyping(e)) return;
     var c = e.code;
     if (CAL.on) { if (!e.repeat && (c === 'Space' || KB.is('act', c))) { e.preventDefault(); calTap(e.timeStamp); } return; }
     if (c === 'Space' || KB.actionsFor(c).length) e.preventDefault();
@@ -2321,7 +2330,7 @@ var BV = (function () {
     } else if (GAME.state === 'results') {
       if (!e.repeat && (c === 'Enter' || KB.is('act', c)) && performance.now() - GAME.resAt > 400) $('resNext').hidden ? $('resAgain').click() : $('resNext').click();
       if (!e.repeat && KB.is('restart', c)) $('resAgain').click();
-    } else if (GAME.state === 'menu' && c === 'Escape' && !$('settings').hidden) closeSettings();
+    }
   });
   addEventListener('keyup', function (e) {
     if (held.keys.has(e.code)) { held.keys.delete(e.code); if (!anyHeld() && GAME.state === 'play') push(false, e.timeStamp); }
@@ -2419,7 +2428,8 @@ var BV = (function () {
     PIX.set($('resName'), info.name, innerWidth >= 420 ? 4 : 3, rth.a); $('resName').style.justifyContent = 'center';
     $('resKeys').innerHTML = keysHtml(info.keybits);
     $('rAtt').textContent = info.att; $('rKeys').textContent = info.keys + '/3'; $('rTime').textContent = fmtT(info.secs); $('rJumps').textContent = info.jumps;
-    var note = info.kind === 'practice' ? TX('Practice clears are kept apart from real ones. Now try it without checkpoints!') : info.kind === 'verify' ? TX('Your level is verified: you can share its code now.') : '';
+    var note = info.kind === 'practice' ? TX('Practice clears are kept apart from real ones. Now try it without checkpoints!') : info.kind === 'verify' ? TX('Your level is verified: you can share its code now.') :
+      info.kind === 'play' ? (info.first ? TX('First clear!') : !info.prevT ? '' : info.secs < info.prevT ? TX('New best time! (was {t})', { t: fmtT(info.prevT) }) : TX('Best time {t}', { t: fmtT(info.prevT) })) : '';
     $('resNote').textContent = note; $('resNote').hidden = !note;
     var nextI = GAME.meta.kind === 'main' && GAME.meta.i < BV.LEVELS.length - 1 ? GAME.meta.i + 1 : -1;
     $('resNext').hidden = !(nextI >= 0 || (GAME.meta.kind === 'edit' && ED.ret));
@@ -2439,8 +2449,9 @@ var BV = (function () {
     $('settings').hidden = false;
     $('sMv').value = SET.mv; $('sSv').value = SET.sv; $('sLat').value = SET.lat; setLabels();
     segSet('sFx', SET.fx); segSet('sHb', SET.hb);
+    setTimeout(function () { $('sMv').focus(); }, 0);
   }
-  function closeSettings() { $('settings').hidden = true; store('beatvault:set', SET); }
+  function closeSettings() { $('settings').hidden = true; store('beatvault:set', SET); if (GAME.state === 'menu' && !$('menu').hidden) $('setBtn').focus(); }
   function setLabels() { $('sMvN').textContent = SET.mv + '%'; $('sSvN').textContent = SET.sv + '%'; $('sLatN').textContent = (SET.lat > 0 ? '+' : '') + SET.lat + ' ms'; }
   function segSet(id, v) { Array.prototype.forEach.call($(id).querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(+b.dataset.v === v)); }); }
   [['sMv', 'mv'], ['sSv', 'sv'], ['sLat', 'lat']].forEach(function (p) { $(p[0]).addEventListener('input', function () { SET[p[1]] = +$(p[0]).value; setLabels(); setVolumes(); store('beatvault:set', SET); }); });
@@ -2449,8 +2460,8 @@ var BV = (function () {
   $('setDone').addEventListener('click', closeSettings);
   $('keysBtn').addEventListener('click', function () { KB.open(); });
   var CAL = { on: false, taps: [], clicks: [], base: 0 };
-  $('calBtn').addEventListener('click', function () { $('calib').hidden = false; $('calOut').textContent = ''; $('calUse').hidden = true; $('calBig').textContent = '·'; });
-  $('calClose').addEventListener('click', function () { CAL.on = false; $('calib').hidden = true; });
+  $('calBtn').addEventListener('click', function () { $('calib').hidden = false; $('calOut').textContent = ''; $('calUse').hidden = true; $('calBig').textContent = '·'; setTimeout(function () { $('calGo').focus(); }, 0); });
+  $('calClose').addEventListener('click', function () { CAL.on = false; clearInterval(CAL.iv); $('calib').hidden = true; $('calBtn').focus(); });
   $('calGo').addEventListener('click', function (e) {
     e.stopPropagation();
     var c = audioInit(); if (!c) return;
