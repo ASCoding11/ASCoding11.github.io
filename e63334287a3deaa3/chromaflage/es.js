@@ -94,7 +94,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Turn your body': 'Girar el cuerpo', 'Squeak (bonus point)': 'Chillar (punto extra)', 'CLICK': 'CLIC', 'Tag (seekers; hold to keep firing)': 'Atrapar (buscadores; mantén para disparar)',
   'Eyedropper · brush': 'Gotero · pincel', 'Undo paint': 'Deshacer pintura', 'Switch who you watch': 'Cambiar a quién miras', 'Menu, invite, settings': 'Menú, invitar, ajustes',
   'Crouch · lie · flatten': 'Agacharse · acostarse · aplastarse', 'Let go of the wall': 'Soltarse de la pared',
-  'Settings': 'Ajustes', 'Mouse speed': 'Velocidad del mouse', 'Volume': 'Volumen', 'Graphics': 'Gráficos', 'Graphics quality': 'Calidad gráfica', 'Pretty': 'Lindo', 'Fast': 'Rápido',
+  'Settings': 'Ajustes', 'Mouse speed': 'Velocidad del mouse', 'Look speed': 'Velocidad de la vista', 'Volume': 'Volumen', 'Graphics': 'Gráficos', 'Graphics quality': 'Calidad gráfica', 'Pretty': 'Lindo', 'Fast': 'Rápido',
   'Advertisement': 'Publicidad', 'Online maps today: {a}, {b} and {c}. The map changes every 15 minutes.': 'Mapas online de hoy: {a}, {b} y {c}. El mapa cambia cada 15 minutos.',
   'You were invited to room cf-{c}. Press Play in room to join.': 'Te invitaron a la sala cf-{c}. Pulsa Jugar en sala para entrar.',
   'Connecting…': 'Conectando…', 'Finding a lobby…': 'Buscando una sala…', 'Still signing in…': 'Todavía iniciando sesión…',

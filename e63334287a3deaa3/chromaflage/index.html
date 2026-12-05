@@ -64,6 +64,8 @@ button:disabled{opacity:.45;cursor:default}
 .seg button{border:0;background:transparent;padding:7px 11px;font-weight:900;font-size:13.5px;letter-spacing:.01em;min-width:0}
 .seg button+button{border-left:2px solid var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+/* a mouse pointer gets a light tint over the choices it can press (touch screens skip it, so a tap leaves no stuck tint) */
+@media (hover:hover){.seg button:not([aria-pressed="true"]):hover{background:var(--paper-2)}.tool:not([aria-pressed="true"]):hover{background:var(--paper-2)}.recent button:hover{transform:scale(1.12)}}
 .field{display:flex;align-items:center;border:2.5px solid var(--ink);border-radius:13px;background:#fff;padding:0 12px;min-width:0}
 .field span{font-weight:900;color:var(--ink-3)}
 .field input{flex:1;min-width:0;border:0;background:transparent;font:800 17px var(--f-b);padding:9px 2px;outline:0;color:var(--ink)}
@@ -275,6 +277,7 @@ h1 span{display:inline-block}
    Sideways: Paint and Menu in the top right corner, the lobby card on the left (the stick moves over beside it)
    and the paint studio on the right, both under the pills. */
 body.touch #hint{display:none}
+body.touch #pause details{display:none} /* the keyboard list means nothing on a phone */
 body.touch #lobbyMin{display:inline-flex}
 body.touch #lobby.min .lb-body{display:none}
 body.touch .pill{padding:2px 8px 3px}
@@ -312,6 +315,7 @@ body.touch #lobby{top:calc(150px + env(safe-area-inset-top,0px));left:12px;right
   body.touch #studio:not([hidden])~#touch #tTop{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:calc(12px + env(safe-area-inset-left,0px));right:auto;flex-direction:row}
   body.touch #spec{bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 340px)}
   body.touch #readyBtn{top:calc(62px + env(safe-area-inset-top,0px));bottom:auto}
+  body.touch #banner{top:calc(108px + env(safe-area-inset-top,0px))} /* below the pills and the practice ready button */
   body.touch #blind{padding:56px 160px 110px}
   body.touch #blind b{font-size:min(14vw,20vh)}
   body.touch #blind p{font-size:15px}
@@ -456,7 +460,7 @@ body.touch #lobby{top:calc(150px + env(safe-area-inset-top,0px));left:12px;right
         </div>
         <div class="optrow">
           <span>Map</span><select class="sel" id="pracMap" aria-label="Practice map"></select>
-          <span>Bots</span><div class="seg" id="pracDiff"><button type="button" data-v="1">Easy</button><button type="button" data-v="2">Normal</button><button type="button" data-v="3">Hard</button></div>
+          <span style="display:inline-flex;align-items:center;gap:8px 10px"><span>Bots</span><div class="seg" id="pracDiff"><button type="button" data-v="1">Easy</button><button type="button" data-v="2">Normal</button><button type="button" data-v="3">Hard</button></div></span>
         </div>
         <p id="rotToday" class="note" style="margin:8px 0 0"></p>
         <p id="netMsg" class="msg" role="status"></p>
@@ -497,6 +501,7 @@ body.touch #lobby{top:calc(150px + env(safe-area-inset-top,0px));left:12px;right
             <div><dt>Z</dt><dd>Lie flat</dd></div>
             <div><dt>F</dt><dd>Flatten</dd></div>
             <div><dt>G</dt><dd>Stick to a wall</dd></div>
+            <div><dt>SPACE</dt><dd>Let go of the wall</dd></div>
             <div><dt>Q · E</dt><dd>Turn your body</dd></div>
             <div><dt>T</dt><dd>Squeak (bonus point)</dd></div>
             <div><dt>CLICK</dt><dd>Tag (seekers; hold to keep firing)</dd></div>
@@ -4903,8 +4908,11 @@ $('gfxSeg').onclick=ev=>{const q=ev.target.dataset&&ev.target.dataset.q;if(!q)re
 (function(){const b=document.createElement('button');b.id='readyBtn';b.type='button';b.className='btn teal sm';b.textContent='I\'m hidden, start the search';b.hidden=true;b.onclick=practiceReady;$('hud').appendChild(b);
   const lb=$('leftBox').querySelector('small');lb.id='leftLbl'})();
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});
-if(isTouch){$('touchNote').hidden=false;document.body.classList.add('touch')}
+if(isTouch){$('touchNote').hidden=false;document.body.classList.add('touch');for(const id of ['sens','sens2'])$(id).parentNode.firstElementChild.textContent='Look speed'}
 addEventListener('pagehide',()=>{if(Net.refs)Net.leave()});
+// Practice stops its clock when the tab or app goes to the background (on a phone there is no pointer lock to lose),
+// so switching away for a moment doesn't let the hide or seek time run out. Online rounds keep going as before.
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='practice'&&!G.paused&&$('end').hidden){if(G.studio)closeStudio();showPause()}});
 // A tab in the background gets no animation frames, so the main loop stops. Keep this player in the room with a slow
 // timer instead (browsers still run it about once a second) and, if it's the host, keep the round moving and the tag
 // claims checked; otherwise after LIVE_MS everyone else would count it as gone and the round would stall.
