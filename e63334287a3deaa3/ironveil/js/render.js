@@ -134,7 +134,7 @@
     for (let i = B.length - 1; i > 0; i--) {     // add each smaller level into the one above it (additive blend into the existing target)
       R.mAdd.uniforms.tA.value = B[i].texture; R.mAdd.uniforms.uPx.value.set(1 / B[i].width, 1 / B[i].height); blit(R.mAdd, B[i - 1]);
     }
-    const u = R.mFinal.uniforms; u.tA.value = R.hdr.texture; u.tB.value = B[0].texture; u.uTime.value = time; u.uExp.value = R.exposure; u.uLift.value = R.lift;
+    const u = R.mFinal.uniforms; u.tA.value = R.hdr.texture; u.tB.value = B[0].texture; u.uTime.value = time; const bk = MO.settings.bright || 1; u.uExp.value = R.exposure * Math.pow(bk, 0.4); u.uLift.value = R.lift * Math.pow(bk, 0.6);      // Settings: Brightness, mostly in the dark part (all of it there, 0.4 of it in what is lit)
     blit(R.mFinal, null);
   };
   // additive tent upsample
