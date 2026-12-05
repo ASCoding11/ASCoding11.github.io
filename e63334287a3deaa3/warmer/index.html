@@ -23,6 +23,25 @@
 .cols{display:flex;gap:8px;padding:0 11px;font:800 11px var(--f-u);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);flex:none}
 .cols .nm{flex:1}.cols .n{width:30px}.cols .sc{width:54px;text-align:right}.cols .temp{width:132px}
 @media (max-width:380px){.cols .temp{width:104px}.cols .sc{width:46px}}
+/* headings line up with the rows (the list keeps 2px on its right), and wait for the first guess */
+.cols{padding-right:13px}.last{padding-right:2px}
+.listbox:not(:has(.g)) .cols{visibility:hidden}
+/* a soft glow on the warm rows, stronger the nearer the word */
+.g.k-tepid{background:linear-gradient(90deg,rgba(255,231,163,.10),rgba(255,255,255,.05) 55%)}
+.g.k-warm{background:linear-gradient(90deg,rgba(255,209,102,.16),rgba(255,255,255,.05) 60%)}
+.g.k-hot{background:linear-gradient(90deg,rgba(255,179,107,.22),rgba(255,255,255,.05) 65%)}
+.g.k-burning{background:linear-gradient(90deg,rgba(255,122,89,.30),rgba(255,255,255,.05) 70%)}
+/* the newest guess flashes warm when it beats every earlier one */
+@media (prefers-reduced-motion:no-preference){.last .g.nb{animation:nb 1.3s ease-out}.last .g.new.nb{animation:pop .35s ease-out,nb 1.3s ease-out}}
+@keyframes nb{0%,25%{border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,209,102,.9) inset,0 0 16px rgba(255,160,90,.55)}}
+/* the Leaderboard button (added by stats.js at the end of the page): less empty space round it, and on phones held
+   sideways it sits under the list, so the guess box and keyboard keep the whole right-hand column */
+#game>div:has(>#brlb-open){margin:2px 0 0!important}
+@media (min-aspect-ratio:6/5) and (max-height:520px){
+  #game{grid-template-rows:auto minmax(0,1fr) auto}
+  .ctl{grid-row:2 / 4}
+  #game>div:has(>#brlb-open){grid-column:1!important;grid-row:3}
+}
 </style>
 </head>
 <body>
@@ -50,6 +69,7 @@ const HOW = () => T('<p>Find the <b>secret word</b> by getting warmer. Every gue
   '<li>Stuck? <b>Hint</b> shows a word about halfway between your best guess and the secret. You can also give up.</li></ul>');
 const DIST = [['1-25', '1–25', 25], ['26-50', '26–50', 50], ['51-100', '51–100', 100], ['101-150', '101–150', 150], ['151-250', '151–250', 250], ['251+', '251+', Infinity], ['X', 'Gave up', null]];
 function plural(n, w) { return T(n === 1 ? '{n} ' + w : w === 'guess' ? '{n} guesses' : '{n} ' + w + 's', { n: n }); }
+let G = null; // the game, once made (rowClass looks at its guesses)
 const game = S.game({
   slug: 'warmer', name: 'Warmer', how: HOW, dist: DIST,
   empty: 'Guess any word. The nearer its meaning to the secret word, the higher its score.',
@@ -61,6 +81,13 @@ const game = S.game({
       h('span', { class: 'temp ' + t[1], title: T(t[3]) + (prox ? ', ' + prox + '/1000' : '') }, [t[2] + ' ', prox ? h('span', { class: 'm' }, [h('i', { style: 'width:' + (prox / 10) + '%' })]) : null, prox ? String(prox) : x.reveal ? T('The word') : T(t[3])])];
   },
   order(a, b) { return b.info.sim - a.info.sim; },
+  // k-<temperature> tints the row; nb marks a newest guess that beats every earlier one
+  rowClass(x) {
+    let c = 'k-' + temp(x.info.rank)[1];
+    const st = G && G.st;
+    if (st && !st.done && !x.hint && st.g.length > 1 && x === st.g[st.g.length - 1] && st.g.every(y => y === x || y.info.sim < x.info.sim)) c += ' nb';
+    return c;
+  },
   shareLine(st) {
     const n = st.g.length, k = st.g.filter(x => x.hint).length;
     return (st.win ? T('got it in {g}', { g: plural(n, 'guess') }) : T('gave up after {g}', { g: plural(n, 'guess') })) + (k ? ', ' + plural(k, 'hint') : '');
@@ -81,6 +108,10 @@ const game = S.game({
   closestNote: 'The 100 words nearest in meaning, with their scores (your guesses are highlighted).',
   closest(i, P) { return [h('span', { class: 'r', text: (P.T - i) + '' }), h('span', { class: 'w', text: P.words.list[P.top(i)] }), h('span', { class: 's', text: (P.sim(i) * 100).toFixed(2) })]; }
 });
+G = game;
+// sem.js appends its "Next word in" line with a null in unlimited mode, which shows up as the word "null": drop it
+const endEl = document.querySelector('#game .end');
+if (endEl) new MutationObserver(() => { endEl.childNodes.forEach(n => { if (n.nodeType === 3 && n.data === 'null') n.remove(); }); }).observe(endEl, { childList: true });
 // column headings above the list
 const lb = document.querySelector('.listbox');
 const cols = h('div', { class: 'cols', 'aria-hidden': 'true', 'data-noi18n': '' }, [h('span', { class: 'n', text: '#' }), h('span', { class: 'nm', text: 'Guess' }), h('span', { class: 'sc', text: 'Score' }), h('span', { class: 'temp', text: 'Nearness' })]);
