@@ -2,27 +2,233 @@ list: fruits
 # Curated answers for the list "fruits" (bank file l-fruits.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   109 | Name a fruit
-#   129 | Name a tropical fruit   (filter ^(banana|pineapple|mango|coconut|papaya|passion fruit|dragon fruit|lychee|guava|starfruit|jackfruit|durian|rambutan|mangosteen|plantain|breadfruit|soursop|cherimoya|longan|acai|kiwi)$)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show fruits prints them).
+#   129 | Name a tropical fruit   (a closed set of 21: see l-fruits@129.txt)
 # Then: node tools/curate.js check fruits
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The fruit bowl first, then the lunch box, then the supermarket shelf.
+apple
+banana
+orange
+--- 3
+strawberry
+grape
+watermelon
+pineapple
+mango
+pear
+peach
+--- 10
+cherry
+blueberry
+kiwi
+lemon
+raspberry
+lime
+plum
+melon
+grapefruit
+coconut
+blackberry
+pomegranate
+apricot
+papaya
+passion fruit
+nectarine
+tangerine
+fig
+cranberry
+clementine
+--- 30
+# Said, but by few: every one of these scores 70.
+honeydew
+guava
+date
+mandarin
+plantain
+raisin
+blood orange
+green apple
+red apple
+prune
+persimmon
+currant
+gooseberry
+elderberry
+mulberry
+olive
+boysenberry
+acai
+goji berry
+huckleberry
+crab apple
+rhubarb
+quince
+pomelo
+cucumber
+pumpkin
+bell pepper
+tangelo
+key lime
+sultana
+loganberry
+prickly pear
+navel orange
+squash
+damson
+lingonberry
+tamarind
+sour cherry
+asian pear
+ugli fruit
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# "Technically a fruit" (tomato, avocado) and the showy picks from the exotic shelf. Everyone hunting for a rare
+# fruit reaches for these, so they pay 30. (In "Name a tropical fruit" they are plain said answers.)
+tomato
+avocado
+dragon fruit
+durian
+starfruit
+kumquat
+lychee
+jackfruit
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real fruits a keen player could know that hardly anyone would say.
+cloudberry
+medlar
+jabuticaba
+salak
+feijoa
+buddhas hand
+miracle fruit
+finger lime
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# (every hand-written fruit of weight 3 to 5 is an everyday fruit and is on the said list)
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# One more name for a fruit the list has. A named variety is a spelling of its fruit, so "bing cherry" scores as
+# cherry does instead of turning into an Abyss answer.
+feijoa|pineapple guava|guavasteen
+melon|muskmelon
+sugar apple|sweetsop
+pomelo|shaddock
+mamey|mamey sapote
+grape|concord grape|cotton candy grapes|champagne grapes|black grapes|purple grapes|white grapes|seedless grapes
+cherry|bing cherry|rainier cherry|maraschino cherry|black cherry
+strawberry|wild strawberry|alpine strawberry
+orange|valencia orange|cara cara orange|cara cara
+lime|persian lime
+kaffir lime|makrut lime
+pear|bosc pear|comice pear|conference pear|williams pear
+red apple|braeburn|cox apple|jazz apple|mcintosh|mcintosh apple|cortland|jonagold|ambrosia apple|envy apple|honeycrisp apple|pink lady apple|red delicious apple
+green apple|granny smith apple|bramley|bramley apple
+tomato|cherry tomato|plum tomato
+plum|victoria plum|sugar plum
+white peach|saturn peach
+date|medjool date|medjool
+banana|red banana|cavendish banana|cavendish|lady finger banana|baby banana|blue java banana
+ackee|akee
+hala fruit|pandanus|pandanus fruit
+baobab fruit|monkey bread
+hawthorn berry|hawthorn
+rowan berry|rowan
+serviceberry|juneberry
+chokeberry|aronia berry
+persimmon|american persimmon
+kiwiberry|hardy kiwi
+grapefruit|pink grapefruit|white grapefruit|ruby red grapefruit
+kiwano|kiwano melon
+chili pepper|jalapeno|habanero|chile pepper
+squash|butternut squash
+peas|snow pea|sugar snap pea
+# Fruits the list was missing. Each is a real fruit people eat (or, like the bitter melon and the green bean, a
+# fruit in the botanist's sense, in the same way the list already takes cucumber and okra).
+Acerola|barbados cherry|acerola cherry
+Bilimbi
+Cempedak|chempedak
+Cashew apple|cashew fruit
+Cacao|cocoa pod|cacao pod|cacao fruit|cocoa fruit
+Date-plum
+Desert lime
+Blood lime
+Guarana
+Hackberry
+Ambarella|june plum
+Hog plum|mombin|yellow mombin
+Kabosu
+Sudachi
+Limequat
+Orangequat
+Citrange
+Tangor
+Orangelo
+Oroblanco|sweetie
+Rangpur|rangpur lime
+Kinnow
+Dekopon|sumo orange|sumo citrus
+Seville orange|bitter orange|sour orange
+Nannyberry
+American pawpaw|asimina
+Peach palm|pejibaye
+Pineberry
+Pitanga|surinam cherry|brazilian cherry
+Quandong|desert peach
+Riberry|lilly pilly
+Rollinia|biriba
+Safou
+Salal|salal berry
+Thimbleberry
+Chilean guava|ugni
+Velvet tamarind
+White sapote
+Wineberry
+Yangmei|yumberry|chinese bayberry
+Youngberry
+Olallieberry
+Bitter melon|bitter gourd
+Winter melon|wax gourd
+Crenshaw melon|crenshaw
+Santa Claus melon
+Charentais melon|charentais
+Persian melon
+Hami melon
+Korean melon
+Beach plum
+Cherry plum|myrobalan
+Canistel|eggfruit
+Abiu
+Strawberry guava|cattley guava
+Grumichama
+Bacuri
+Pequi
+Buriti|aguaje
+Banana passionfruit|curuba
+Coco de mer|sea coconut
+Kei apple
+Natal plum
+Chinese quince
+Goumi|goumi berry
+Autumn olive|autumnberry
+Cornelian cherry
+Che fruit|cudrang
+Bearberry
+Crowberry
+Teaberry|wintergreen berry|checkerberry
+Strawberry tree fruit|arbutus berry
+Black raspberry|blackcap
+Nagoonberry|arctic raspberry|arctic bramble
+Fox grape
+Schisandra berry|five flavor berry|magnolia berry
+Saguaro fruit
+Peruvian apple|peruvian apple cactus
+Barbados gooseberry
+Citron melon
+Green bean|string bean
+Vanilla bean|vanilla pod
+Coffee cherry|coffee berry
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

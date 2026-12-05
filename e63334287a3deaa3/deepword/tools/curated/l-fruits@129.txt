@@ -1,14 +1,29 @@
 prompt: 129 | Name a tropical fruit
-# List "fruits", filter ^(banana|pineapple|mango|coconut|papaya|passion fruit|dragon fruit|lychee|guava|starfruit|jackfruit|durian|rambutan|mangosteen|plantain|breadfruit|soursop|cherimoya|longan|acai|kiwi)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "fruits". The filter is a closed set of 21 names, so this file lists all 21 and there is nothing deeper:
+# no gems, and the list's lures (dragon fruit, durian, starfruit, lychee, jackfruit) are plain said answers here.
+# A line must be one of the names the filter spells out ("dragon fruit", not "pitaya").
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
-
-[gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+pineapple
+mango
+banana
+--- 3
+coconut
+papaya
+passion fruit
+kiwi
+guava
+dragon fruit
+lychee
+--- 10
+plantain
+starfruit
+jackfruit
+durian
+acai
+breadfruit
+rambutan
+mangosteen
+soursop
+cherimoya
+longan
