@@ -291,6 +291,7 @@
       if (b.cls === 'far') { farParts.push(b); return; }
       var mesh = new T.Mesh(geoFrom(b), RP.mat.town);
       mesh.castShadow = b.cls !== 'flat'; mesh.receiveShadow = true;
+      if (mesh.castShadow) mesh.customDepthMaterial = RP.MapTex.depth;   // shadows cut out like the town shader (palm leaflets)
       mesh.matrixAutoUpdate = false; mesh.updateMatrix(); mesh.visible = false;
       R.scene.add(mesh); B.meshes.push(mesh); c[b.cls] = mesh;
       B.tris += b.ni / 3;
