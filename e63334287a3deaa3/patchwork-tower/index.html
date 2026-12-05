@@ -38,10 +38,12 @@ body{background:var(--night);color:var(--ink);font-family:var(--body);font-size:
 #back{font-family:var(--display);font-size:16px;color:var(--dim);text-decoration:none;padding:6px 8px;border-radius:6px}
 #back:hover{color:var(--ink)}
 button{font-family:var(--display);color:var(--ink);background:var(--panel);border:2px solid var(--edge);border-radius:6px;font-size:10px;cursor:pointer;touch-action:manipulation}
+@media (hover:hover){button:hover{border-color:var(--dim)}#fix:hover{border-color:#8ff0e2}}
 button:active{background:#2a3478}
 button:focus-visible,a:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
 .ib{height:30px;min-width:34px;padding:0 8px}
 .ib[aria-pressed="true"]{color:var(--dim);border-style:dashed}
+#bPause[aria-pressed="true"]{color:var(--lamp);border-style:solid;font-size:14px;line-height:1}
 .ghost{padding:10px 14px}
 .cta{padding:10px 14px;background:var(--teal);color:#06302b;border-color:#8ff0e2}
 #c{position:absolute;left:0;top:0;display:block;transform-origin:0 0;image-rendering:pixelated;image-rendering:crisp-edges;background:#000;outline:4px solid var(--panel);touch-action:none}
@@ -441,8 +443,8 @@ function drawWindows(){
 function drawBot(a){
   const p=G.p;
   if(p.dead>0&&Math.floor(p.dead*12)%2)return;
-  const gold=p.gold>0;
-  if(p.inv>0&&!gold&&Math.floor(G.tick*14)%2)return;
+  if(p.inv>0&&p.gold<=0&&Math.floor(G.tick*14)%2)return;
+  const gold=p.gold>0&&!(p.gold<0.8&&Math.floor(G.tick*10)%2);   // flickers as the cocoa wears off
   let x=Math.round(p.ox+(p.x-p.ox)*a),y=Math.round(p.oy+(p.y-p.oy)*a);
   if(p.bump>0){x+=p.bd[1]*2;y+=p.bd[0]*2}
   const f=p.face,bodyC=gold?'#ffd35a':'#3fd6c0',head=gold?'#fff0b8':'#9ff2e6';
@@ -494,7 +496,8 @@ function drawHud(){
   txt(T('FLOOR {n}',{n:G.level}),W/2+18,3,1,'#9aa3d6','center');
   txt('+'+String(Math.floor(G.timeLeft)*10).padStart(3,'0'),W/2+18,10,2,'#ffd35a','center');
   txt(T('BOTS'),W-6,3,1,'#9aa3d6','right');
-  for(let i=0;i<G.lives;i++){R(W-13-i*10,11,7,7,'#3fd6c0');R(W-12-i*10,13,5,2,'#16203f')}
+  const lost=G.p.dead>0&&G.state==='play'&&Math.floor(G.p.dead*8)%2?1:0;   // the bot just lost blinks out of the row
+  for(let i=0;i<G.lives+lost;i++){R(W-13-i*10,11,7,7,i>=G.lives?'#ff6b6b':'#3fd6c0');R(W-12-i*10,13,5,2,'#16203f')}
 }
 function banner(a,b,c){
   R(8,118,W-16,84,'#0a0e2a');R(8,118,W-16,2,'#ffd35a');R(8,200,W-16,2,'#ffd35a');
@@ -512,6 +515,7 @@ function draw(a){
   if(WR&&WR.active){const p=G.p;WR.trail(g2,Math.round(p.ox+(p.x-p.ox)*a),Math.round(p.oy+(p.y-p.oy)*a),G.tick)}   // a captain's hop trail (wardrobe.js), under everything that moves
   drawGargoyle(a);drawThings(a);drawBot(a);
   g2.setTransform(1,0,0,1,0,0);
+  if(G.p.dead>0.85&&G.state==='play'){g2.globalAlpha=(G.p.dead-0.85)*3;R(0,23,W,H-23,'#ff3b3b');g2.globalAlpha=1}   // a quick red flash when hit
   drawHud();
   if(paused)banner(T('PAUSED'),'',T('FIX TO GO ON'));
   else if(G.state==='title')banner('PATCHWORK TOWER',T('BEST {s}',{s:String(best).padStart(6,'0')}),T('PRESS FIX TO START'));
@@ -559,8 +563,9 @@ if(window.visualViewport)visualViewport.addEventListener('resize',layout);
 
 /* ---------- input ---------- */
 const inPlay=()=>G.state==='play'||G.state==='clear';
-function setPaused(v){if(v&&!inPlay())return;paused=v;$('bPause').setAttribute('aria-pressed',String(v));if(!v)last=0}
-function down(k){wake();if(paused){if(k==='fix')setPaused(false);return}press(G,k);hold(G,k,true)}
+function setPaused(v){if(v&&!inPlay())return;paused=v;const b=$('bPause');b.setAttribute('aria-pressed',String(v));b.textContent=v?'\u25B6':'II';b.setAttribute('aria-label',T(v?'Resume':'Pause'));if(!v)last=0}
+const sheetUp=()=>howOpen&&how.classList.contains('sheet')&&!how.hidden;
+function down(k){wake();if(sheetUp()){toggleHow(false);return}if(paused){if(k==='fix')setPaused(false);return}press(G,k);hold(G,k,true)}
 function up(k){hold(G,k,false)}
 const KB=window.Keybinds?Keybinds.create({
   game:'patchwork-tower',
@@ -591,7 +596,7 @@ addEventListener('keydown',e=>{
   setTouch(false);keysDown[e.code]=1;
   for(const a of acts){
     if(a==='mute')setMute(!muted);
-    else if(a==='pause'||a==='esc'){wake();if(paused)setPaused(false);else if(inPlay())setPaused(true);else if(a==='pause')press(G,'fix')}
+    else if(a==='pause'||a==='esc'){wake();if(sheetUp())toggleHow(false);else if(paused)setPaused(false);else if(inPlay())setPaused(true);else if(a==='pause')press(G,'fix')}
     else down(a);
   }
 });
@@ -616,7 +621,7 @@ let fixId=null;
 fixB.addEventListener('pointerdown',e=>{e.preventDefault();if(fixId!==null)return;fixId=e.pointerId;try{fixB.setPointerCapture(fixId)}catch(x){}fixB.classList.add('on');down('fix')});
 for(const t of ['pointerup','pointercancel','lostpointercapture'])fixB.addEventListener(t,e=>{if(e.pointerId===fixId){fixId=null;fixB.classList.remove('on');up('fix')}});
 fixB.addEventListener('click',e=>{if(e.detail===0){down('fix');up('fix')}});   // keyboard or switch activation
-cv.addEventListener('pointerdown',e=>{e.preventDefault();wake();if(paused)setPaused(false);else if(G.state!=='play')press(G,'fix')});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();wake();if(sheetUp())toggleHow(false);else if(paused)setPaused(false);else if(G.state!=='play')press(G,'fix')});
 document.addEventListener('touchstart',()=>setTouch(true),{passive:true});
 document.addEventListener('contextmenu',e=>{if(e.target===cv||pad.contains(e.target)||e.target===fixB)e.preventDefault()});
 $('bMute').addEventListener('click',()=>{wake();setMute(!muted)});
@@ -625,8 +630,8 @@ function toggleHow(v){howOpen=v;if(v)setPaused(true);layout()}
 $('bHelp').addEventListener('click',()=>toggleHow(!howOpen));
 $('howClose').addEventListener('click',()=>toggleHow(false));
 if(KB)$('bKeys').addEventListener('click',()=>{setPaused(true);KB.open()});else $('bKeys').hidden=true;
-addEventListener('blur',()=>{for(const k in G.held)hold(G,k,false);if(G.state==='play')setPaused(true)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.state==='play')setPaused(true)});
+addEventListener('blur',()=>{for(const k in G.held)hold(G,k,false);setPaused(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setPaused(true)});
 
 /* ---------- loop: fixed steps of the rules, drawn in between ---------- */
 let last=0,acc=0;
