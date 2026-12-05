@@ -140,6 +140,15 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 #objective{position:absolute;left:max(20px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));max-width:min(440px,60vw);opacity:0;transition:opacity .4s}
 #objective.on{opacity:1}
 #objective b{display:block;font:700 22px/1.15 var(--f-title)} #objective span{display:block;font-size:13px;color:rgba(246,241,231,.86);margin-top:2px}
+/* where the objective is: a gold diamond over it with the distance; off screen it waits at the screen's edge with a
+   pointer the way to go */
+#objMark{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .35s;--r:0deg}
+#objMark.on{opacity:.95} #objMark.on.dim{opacity:.35}
+#objMark i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;box-sizing:border-box;background:#f2c14e;border:2px solid #1c1a14;transform:rotate(45deg);box-shadow:0 1px 4px rgba(0,0,0,.6)}
+#objMark span{position:absolute;left:-40px;top:11px;width:80px;text-align:center;font:600 12px/1 var(--f-ui);letter-spacing:.04em;color:#f6f1e7}
+#objMark b{display:none;position:absolute;left:0;top:0;width:0;height:0;transform:rotate(var(--r))}
+#objMark b:after{content:'';position:absolute;left:13px;top:-6px;border:6px solid transparent;border-right:0;border-left:9px solid #f2c14e;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+#objMark.edge b{display:block}
 #prompt{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);font:600 15px var(--f-ui);background:rgba(10,15,28,.55);padding:6px 14px;border-radius:999px;opacity:0;transition:opacity .2s;white-space:nowrap}
 #prompt.on{opacity:1}
 #subs{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);text-align:center;font-size:15px;width:min(720px,90vw)}
@@ -223,6 +232,7 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
   <div id="dmgDir"></div>
   <div id="aware"><b></b><svg viewBox="0 0 44 28" width="44" height="28"><defs><linearGradient id="awG" x1="0" y1="1" x2="0" y2="0"><stop id="awS1" offset="0" stop-color="#e8c547"/><stop id="awS2" offset="0" stop-color="rgba(16,22,36,.6)"/></linearGradient></defs><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z" fill="url(#awG)" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="14" r="4.4" fill="#fff"/></svg></div>
   <div id="objective"></div>
+  <div id="objMark"><b></b><i></i><span></span></div>
   <div id="alert"><span>ALERT</span><i></i><i></i><i></i><i></i><i></i></div>
   <div id="bl"><canvas id="minimap" width="220" height="220"></canvas>
     <div class="bars fade"><div class="bar2"><i id="hpFill"></i></div><div class="bar2"><i id="arFill"></i></div></div>

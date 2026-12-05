@@ -155,6 +155,26 @@
     else if (H.interact) pr = keyName('interact') + ' ' + H.interact;
     else if (p.state === 'cover') pr = keyName('cover') + ' Leave cover' + (p.cover && p.cover.low ? ' · ' + keyName('jump') + ' Vault' : '');
     e.prompt.textContent = pr; e.prompt.classList.toggle('on', !!pr);
+    // where the objective is (hidden when there is none, once you are there, and scoped; faint while aiming)
+    var ob = RP.G.objPos, om = e.om || (e.om = $('objMark')), omOn = false;
+    if (ob && om && p.alive && !RP.G.over && !RP.Cam.scoped) {
+      var cam = RP.R.camera, ui = RP.uiScale || 1, sw = window.innerWidth, sh = window.innerHeight, mg = 46;
+      var dist = Math.hypot(ob.x - p.pos.x, ob.y - p.pos.y, ob.z - p.pos.z);
+      if (dist > 3) {
+        omOn = true;
+        _om.set(ob.x, ob.y + 1.6, ob.z).applyMatrix4(cam.matrixWorldInverse);
+        var behind = _om.z > -0.2, ox, oy;
+        if (behind) { ox = _om.x * 1e4; oy = (Math.abs(_om.z) + 0.5) * 1e4; }   // behind you: on the bottom edge, to the side it lies
+        else { _om.applyMatrix4(cam.projectionMatrix); ox = _om.x * 0.5 * sw; oy = -_om.y * 0.5 * sh; }
+        var hx = sw / 2 - mg, hy = sh / 2 - mg, edge = behind || Math.abs(ox) > hx || Math.abs(oy) > hy;
+        if (edge) { var kk = Math.min(hx / Math.max(1e-3, Math.abs(ox)), hy / Math.max(1e-3, Math.abs(oy))); ox *= kk; oy *= kk; }
+        om.style.transform = 'translate(' + ((sw / 2 + ox) / ui).toFixed(1) + 'px,' + ((sh / 2 + oy) / ui).toFixed(1) + 'px)';
+        om.style.setProperty('--r', Math.atan2(oy, ox).toFixed(3) + 'rad');
+        om.classList.toggle('edge', edge); om.classList.toggle('dim', !!p.aiming);
+        var dt2 = Math.round(dist) + ' m'; if (om._d !== dt2) { om._d = dt2; om.lastChild.textContent = dt2; }
+      }
+    }
+    if (om && om._on !== omOn) { om._on = omOn; om.classList.toggle('on', omOn); }
     // nearest suspicious guard: an awareness pointer
     var aw = 0, ag = null; RP.G.guards.forEach(function (g) { if (g.alive && g.state !== 'combat' && g.aware > aw) { aw = g.aware; ag = g; } });
     var awOn = aw > 0.05 && RP.Alert.level === 0 && ag;
@@ -185,7 +205,7 @@
     }
     drawMinimap(p);
   };
-  var _mz = new THREE.Vector3(), _md = new THREE.Vector3();
+  var _mz = new THREE.Vector3(), _md = new THREE.Vector3(), _om = new THREE.Vector3();
   function keyName(a) {
     if (RP.In.lastDevice === 'touch') return '';
     if (RP.In.lastDevice === 'pad') return { fire: '[RT]', interact: '[Y]', cover: '[RB]', jump: '[A]' }[a] || '';
