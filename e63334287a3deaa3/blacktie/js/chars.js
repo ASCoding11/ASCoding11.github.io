@@ -794,6 +794,27 @@
       else rotWorld(b.spine_03, _q.setFromAxisAngle(_gB, -tw));
       if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(ax.y, tw * (0.8 + 0.2 * fk)));
     }
+    // Arms. The jog and sprint clips were captured with a pistol in the right hand: that arm stays up in front of the
+    // chest, pumping to the chin and never swinging back, while the left arm swings free. Running with nothing held
+    // up, the right arm takes the left one's swing from half a stride before, mirrored: the left hand and elbow are
+    // logged against the gait phase (relative to their shoulder, in the body's frame), and the right arm reaches for
+    // the mirror image of where they were (a two-bone reach, elbow toward the mirrored elbow), so the arms pump evenly.
+    if (b.lowerarm_r && b.lowerarm_l && b.hand_l && b.hand_r) {
+      var AB = this._armB || (this._armB = { t: 0, h: [], e: [], at: [] }), NB = 24, ph = this.phase, now = (AB.t += dt);
+      var bi = Math.round(ph * NB) % NB;
+      if (!AB.h[bi]) { AB.h[bi] = new T.Vector3(); AB.e[bi] = new T.Vector3(); }
+      b.upperarm_l.getWorldPosition(_gA); R3.worldToLocal(_gA);
+      b.hand_l.getWorldPosition(_gB); R3.worldToLocal(AB.h[bi].copy(_gB)).sub(_gA);
+      b.lowerarm_l.getWorldPosition(_gB); R3.worldToLocal(AB.e[bi].copy(_gB)).sub(_gA);
+      AB.at[bi] = now;
+      var ak = calm * fwd * (1 - held) * run * (this.moves.length ? 0 : 1), f2 = ((ph + 0.5) % 1) * NB, i0 = Math.floor(f2) % NB, i1 = (i0 + 1) % NB, wf = f2 - Math.floor(f2);
+      if (ak > 0.01 && AB.h[i0] && AB.h[i1] && now - AB.at[i0] < 1.2 && now - AB.at[i1] < 1.2) {
+        b.upperarm_r.getWorldPosition(_gA); R3.worldToLocal(_gA);
+        _gB.lerpVectors(AB.h[i0], AB.h[i1], wf); _gB.x = -_gB.x; R3.localToWorld(_gB.add(_gA));
+        _gF[0].lerpVectors(AB.e[i0], AB.e[i1], wf); _gF[0].x = -_gF[0].x; R3.localToWorld(_gF[0].add(_gA));
+        ikPole(b.upperarm_r, b.lowerarm_r, b.hand_r, _gB, _gF[0], ak);
+      }
+    }
   };
 
   // lean, code moves, flinch, aim offset, left-hand IK
