@@ -29,6 +29,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   ': the tunnel never ends, keeps speeding up and changes zone every few hundred metres. Keep picking up crystals for a streak. Once a run you can spend ◆15 to carry on after a fall. The Daily run is the same tunnel for everyone, all day.':
     ': el túnel nunca termina, va cada vez más rápido y cambia de zona cada algunos cientos de metros. Junta cristales seguidos para hacer una racha. Una vez por partida puedes gastar ◆15 para seguir después de caerte. La Carrera del día es el mismo túnel para todos durante todo el día.',
   'unlock runners early and buy trails.': 'desbloquean corredores antes y compran estelas.', 'Keys': 'Teclas',
+  'add up as you play. Spending them on runners and trails is coming soon; for now every runner unlocks free by playing.': 'se van sumando mientras juegas. Pronto podrás gastarlos en corredores y estelas; por ahora todos los corredores se desbloquean gratis jugando.', 'Keys': 'Teclas',
   ": A / D or the arrow keys sidestep, Space, W or the up arrow jumps, S, the down arrow or Shift is Spool's bridge, R restarts, Esc pauses. Change them under Controls.":
     ': A / D o las flechas para esquivar; Espacio, W o la flecha arriba para saltar; S, la flecha abajo o Shift para el puente de Spool; R reinicia y Esc pausa. Cámbialas en Controles.',
   ": the arrow buttons (or the two halves of the screen, in Settings) sidestep, the green button jumps (hold it for a bigger jump), the blue button is Spool's bridge, and the top-left button pauses.":

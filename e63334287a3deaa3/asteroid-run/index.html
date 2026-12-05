@@ -56,6 +56,7 @@ button:disabled{opacity:.45;cursor:default}
 .seg{display:inline-flex;border-radius:10px;overflow:hidden;background:var(--panel-2);flex-wrap:nowrap;max-width:100%}
 .seg button{border:0;background:transparent;padding:6px 10px;font-weight:900;font-size:13.5px;white-space:nowrap;color:var(--tx-2)}
 .seg button[aria-pressed="true"]{background:var(--cyan);color:var(--ink)}
+@media (hover:hover){.seg button:hover:not(:disabled):not([aria-pressed="true"]){background:rgba(255,255,255,.08);color:var(--tx)}.chars button:hover:not([aria-pressed="true"]){border-color:rgba(255,255,255,.22)}}
 .note{font-size:13.5px;font-weight:700;color:var(--tx-2);line-height:1.45}
 .setting{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-weight:800;font-size:14px;flex-wrap:wrap}
 .setting>span:first-child{min-width:80px}
@@ -137,6 +138,8 @@ h1 span{color:var(--lime)}
 .lvinfo .sub{margin:4px 0 8px}
 .gems{font-size:20px;letter-spacing:2px}
 .gems i{font-style:normal;color:var(--cyan)}.gems i.no{color:#3a3f7a}
+.lvinfo .btn.alt{background:var(--panel);border:2px solid var(--line)}
+#mapWrap{scrollbar-color:#3a3f7a #080a20}
 
 /* ---------- HUD: progress, crystals, pause ---------- */
 #hud{position:absolute;inset:0;pointer-events:none;color:#fff}
@@ -268,7 +271,8 @@ body.touch #hint,body.touch .kbonly{display:none}
             <li><b>Tiles</b>: holes are black. <span style="color:#bff4ff">White ice</span> is slippery, <span style="color:#ff9a3c">orange cracked tiles</span> fall away if you land on them, belts push you (<span style="color:#ffc23a">yellow</span> sideways, <span style="color:#3ee68a">green</span> faster, <span style="color:#ff6a78">red</span> slower), <span style="color:#3fe0ff">cyan strips</span> speed you up, <span style="color:#b6ff3b">lime ramps</span> launch you over big gaps and <span style="color:#c27bff">purple goo</span> slows you down. In the dark, tiles light up as you get near.</li>
             <li><b>Levels</b>: reach the ring at the end. Fall and you're straight back at the start. Each level has three crystals. Clear one to open the next; the map splits, and side tunnels each free a new runner.</li>
             <li><b>Endless</b>: the tunnel never ends, keeps speeding up and changes zone every few hundred metres. Keep picking up crystals for a streak. Once a run you can spend ◆15 to carry on after a fall. The Daily run is the same tunnel for everyone, all day.</li>
-            <li><b>Crystals</b> unlock runners early and buy trails.</li>
+            <li id="cryShop" hidden><b>Crystals</b> unlock runners early and buy trails.</li>
+            <li id="cryClosed"><b>Crystals</b> add up as you play. Spending them on runners and trails is coming soon; for now every runner unlocks free by playing.</li>
             <li class="kbonly"><b>Keys</b>: A / D or the arrow keys sidestep, Space, W or the up arrow jumps, S, the down arrow or Shift is Spool's bridge, R restarts, Esc pauses. Change them under Controls.</li>
             <li id="touchNote" hidden><b>Touch</b>: the arrow buttons (or the two halves of the screen, in Settings) sidestep, the green button jumps (hold it for a bigger jump), the blue button is Spool's bridge, and the top-left button pauses.</li>
           </ul>
@@ -1466,7 +1470,7 @@ function toMenu(){
 }
 let pausedAt=0;
 function showPause(){if(!playing()||G.overlay||G.dying||G.finAt)return;G.paused=true;showOverlay('pause');
-  $('pauseSub').textContent=G.mode==='level'?'Level '+LABEL[G.li]+' · '+LEVELS[G.li].n+' · try '+G.tries:(G.daily?'Daily run':'Endless')+' · '+fmtM(G.s.d)+' so far';
+  $('pauseSub').textContent=G.mode==='level'?'Level '+LABEL[G.li]+' · '+LEVELS[G.li].n+(G.tries>1?' · try '+G.tries:''):(G.daily?'Daily run':'Endless')+' · '+fmtM(G.s.d)+' so far';
   $('toMap').hidden=G.mode!=='level';pausedAt=performance.now()}
 function resume(){if(G.overlay!=='pause')return;G.paused=false;showOverlay(null);G.hold=Math.max(G.hold,.3)}
 // Dispatch's lines when a zone is played for the first time (and from the map)
@@ -1758,7 +1762,7 @@ addEventListener('keydown',e=>{
   if(KB.busy())return;
   initAudio();
   const c=e.code;
-  if(c==='Escape'){if(G.overlay==='pause'){if(performance.now()-pausedAt>300)resume()}else if(G.overlay==='story'){closeStory()}else if(G.overlay==='mapMenu'&&G.mode==='menu'){showOverlay('menu');renderMenu()}else if(playing()&&!G.overlay)showPause();return}
+  if(c==='Escape'){if(G.overlay==='pause'){if(performance.now()-pausedAt>300)resume()}else if(G.overlay==='story'){closeStory()}else if(G.overlay==='mapMenu'){$('mapBack').click()}else if(playing()&&!G.overlay)showPause();return}
   if(G.overlay==='story'&&!e.repeat&&(c==='Enter'||c==='Space'||KB.is('jump',c))){e.preventDefault();if(performance.now()-G.resAt>250)closeStory();return}
   // on the results card, jump / Space / Enter does the big button (next level, or run again); R retries
   if(G.overlay==='results'&&!e.repeat&&(c==='Enter'||c==='Space'||KB.is('jump',c))){e.preventDefault();primaryResult();return}
@@ -1853,6 +1857,7 @@ if(navigator.webdriver)window.__ar={AR,G,KB,keys,tIn,set,LABEL,ORDER,get save(){
   stepInput(inp,steps){for(let i=0;i<steps;i++){if(G.s.dead||G.s.fin)break;AR.step(G.W,G.s,inp,false);if(G.s.ev)events(G.s)}},
   info(){return {calls:renderer.info.render.calls,tris:renderer.info.render.triangles,tiles:tiles.count}}};
 
+$('cryShop').hidden=!SHOP_OPEN;$('cryClosed').hidden=SHOP_OPEN;
 setTouchUI(touchUI);renderGfx();applyQuality();renderMenu();startDemo();showOverlay('menu');
 requestAnimationFrame(t=>{last=t;frame(t)});
 })();
