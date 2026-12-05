@@ -136,6 +136,9 @@ input,select{font:inherit}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid var(--line);font:700 15px var(--f-d)}
 .btn:hover:not(:disabled){background:rgba(255,255,255,.16)}
+.btn,.seg button,.tabs button,#kpKeys button{transition:transform .08s ease-out}
+.btn:active:not(:disabled),.seg button:active,.tabs button:active,#kpKeys button:active{transform:scale(.96)}
+#touch .tb:active{transform:scale(.93)}
 .btn.primary{background:var(--teal);border-color:var(--teal);color:#06120f}
 .btn.primary:hover:not(:disabled){background:#86d4c1}
 .btn.warn{background:rgba(224,72,62,.2);border-color:rgba(224,72,62,.5)}
@@ -262,7 +265,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   body.touch #noise .st{margin-top:4px}
   .panel{padding:16px}
 }
-@media (prefers-reduced-motion:reduce){#toast,#noise .bar i,#teach{transition:none}#alarm.on{animation-duration:.01s;opacity:1}}
+@media (prefers-reduced-motion:reduce){.btn,.seg button,.tabs button,#kpKeys button{transition:none}#toast,#noise .bar i,#teach{transition:none}#alarm.on{animation-duration:.01s;opacity:1}}
 </style>
 </head>
 <body>
@@ -371,7 +374,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   <div class="panel" role="dialog" aria-labelledby="setH">
     <h2 id="setH">Settings</h2>
     <div class="set">
-      <label>Mouse sensitivity <output id="oSens"></output><input type="range" id="sSens" min="0.2" max="3" step="0.05"></label>
+      <label><span id="sensLb">Mouse sensitivity</span> <output id="oSens"></output><input type="range" id="sSens" min="0.2" max="3" step="0.05"></label>
       <label>Field of view <output id="oFov"></output><input type="range" id="sFov" min="60" max="100" step="1"></label>
       <label>Master volume <output id="oVol"></output><input type="range" id="sVol" min="0" max="1" step="0.05"></label>
       <label>Effects <output id="oSfx"></output><input type="range" id="sSfx" min="0" max="1" step="0.05"></label>
@@ -2604,7 +2607,7 @@ addEventListener('keydown', e => {
   if (e.code === 'Escape' && G.panel === 'chat') { closeChat(); return; }
   if (typing()) return;
   if (e.code === 'Tab') { e.preventDefault(); if (!e.repeat) { if (G.panel === 'party') closePanels(); else if (!G.panel) openParty(); } return; }
-  if (e.code === 'Escape') { if (G.panel) { closePanels(); } return; }
+  if (e.code === 'Escape') { if (G.panel) { if (G.back === 'pause') openPause(); else closePanels(); } return; }
   if (G.panel) { if (G.panel === 'keypad' && /^Digit\d$|^Numpad\d$/.test(e.code)) kpPress(e.code.slice(-1)); else if (G.panel === 'keypad' && e.code === 'Backspace') kpPress('<'); else if (G.panel === 'keypad' && (e.code === 'Enter' || e.code === 'NumpadEnter')) kpPress('E'); return; }
   if (e.code === 'Enter') { openChat(); e.preventDefault(); return; }
   if (/^Digit[1-5]$/.test(e.code)) { G.sel = +e.code.slice(-1) - 1; renderHotbar(); sfx('click'); return; }
@@ -2737,15 +2740,19 @@ const pingList = [];
 function addPing(u, n, k, x, y, z) { for (let i = pingList.length - 1; i >= 0; i--) if (pingList[i].u === u) { pingList[i].el.remove(); pingList.splice(i, 1); } const el = document.createElement('div'); el.className = 'pg' + (k === 3 ? ' danger' : ''); el.textContent = PINGS[k] || 'HERE'; $('tags').appendChild(el); pingList.push({ u, x, y: y + 0.4, z, t: performance.now(), el }); }
 
 // ---- Panels ----
-function closePanels() { ['party', 'shop', 'keypad', 'settings', 'pause', 'nhelp'].forEach(id => $(id).hidden = true); if (G.panel === 'chat') closeChat(); G.panel = ''; lockPointer(); }
+function closePanels() { G.back = ''; ['party', 'shop', 'keypad', 'settings', 'pause', 'nhelp'].forEach(id => $(id).hidden = true); if (G.panel === 'chat') closeChat(); G.panel = ''; lockPointer(); }
 function openPanel(id) { closePanels(); G.panel = id; $(id).hidden = false; if (document.pointerLockElement) document.exitPointerLock(); }
+// solo only: the pause menu really pauses (the run's clock, the monster and the moving tiles all wait)
+const soloHeld = () => !G.online && G.mode === 'play' && (G.panel === 'pause' || G.back === 'pause');
+// a phone has no pointer lock to lose, so switching apps or tabs opens the pause menu here instead
+document.addEventListener('visibilitychange', () => { if (document.hidden && G.mode === 'play' && G.panel !== 'pause' && G.back !== 'pause' && G.panel !== 'result') openPause(); });
 function openPause() { openPanel('pause'); $('pauseSub').textContent = G.online ? 'The run keeps going for everyone else.' : 'The run is paused.'; }
 $('resume').onclick = () => closePanels();
 $('pauseParty').onclick = () => openParty();
-$('pauseSet').onclick = () => openSettings();
-$('pauseHelp').onclick = () => { openPanel('nhelp'); renderNoiseHelp(); };
+$('pauseSet').onclick = () => { openSettings(); G.back = 'pause'; };
+$('pauseHelp').onclick = () => { openPanel('nhelp'); renderNoiseHelp(); G.back = 'pause'; };
 $('helpBtn').onclick = () => { renderNoiseHelp(); $('nhelp').hidden = false; };
-$('nhelpClose').onclick = () => { $('nhelp').hidden = true; if (G.mode === 'play') closePanels(); };
+$('nhelpClose').onclick = () => { $('nhelp').hidden = true; if (G.mode === 'play') { if (G.back === 'pause') openPause(); else closePanels(); } };
 $('nhelpTips').onclick = () => { SET.tips = {}; saveSet(); $('nhelpTips').textContent = 'Tips will show again'; };
 $('leave').onclick = () => toMenu();
 $('menuBtn').onclick = () => openPause();
@@ -2836,6 +2843,7 @@ function kpWrong() { const s = $('kpScreen'); s.textContent = 'NOPE'; s.classLis
 // settings
 function openSettings() {
   openPanel('settings');
+  $('sensLb').textContent = TOUCH ? 'Look sensitivity' : 'Mouse sensitivity';
   const bind = (id, k, fmt, after) => { const el = $(id), out = $('o' + id.slice(1)); el.value = SET[k]; const show = () => { if (out) out.textContent = fmt(+el.value); }; show(); el.oninput = () => { SET[k] = +el.value; show(); saveSet(); after && after(); }; };
   bind('sSens', 'sens', v => v.toFixed(2) + '×'); bind('sFov', 'fov', v => v + '°', () => { camera.fov = SET.fov; camera.updateProjectionMatrix(); });
   bind('sVol', 'vol', v => Math.round(v * 100) + '%', applyVolume); bind('sSfx', 'sfx', v => Math.round(v * 100) + '%', applyVolume); bind('sAmb', 'amb', v => Math.round(v * 100) + '%', applyVolume);
@@ -2845,7 +2853,9 @@ function openSettings() {
   $('lagRow').hidden = !DEV; if (DEV) bind('sLag', 'lag', v => v + ' ms');
 }
 $('setBtn').onclick = () => { $('settings').hidden = false; openSettings(); G.panel = G.mode === 'play' ? 'settings' : ''; $('menu').hidden = G.mode !== 'menu' ? true : false; };
-$('setClose').onclick = () => { $('settings').hidden = true; if (G.mode === 'play') closePanels(); else G.panel = ''; };
+$('setClose').onclick = () => { $('settings').hidden = true; if (G.mode === 'play') { if (G.back === 'pause') openPause(); else closePanels(); } else G.panel = ''; };
+// on the title screen, Esc closes Settings and How noise works too
+addEventListener('keydown', e => { if (e.code !== 'Escape' || G.mode !== 'menu') return; if (!$('settings').hidden) $('setClose').click(); else if (!$('nhelp').hidden) $('nhelpClose').click(); });
 function applyGfx() { gfx = SET.gfx; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, gfx >= 2 ? 2 : gfx === 1 ? 1.25 : 0.8)); G.fogK = null; drops.visible = gfx > 0; if (LV && LV.cones) LV.cones.visible = gfx > 0; resize(); }
 // results
 $('again').onclick = () => { if (!G.host) { $('resMsg').textContent = 'Waiting for the host…'; return; } $('result').hidden = true; G.panel = ''; hostStartRun(G.S.df); lockPointer(); };
@@ -3139,7 +3149,8 @@ function hostFrame(dt) {
     else if (S.count <= 0) { G.ready = false; Net.upd({ rd: 0 }); hostStartRun(); }
   } else {
     // a background tab still runs the host at a steady rate (see the interval at the bottom)
-    const n = Math.ceil(dt / (1 / 30)); for (let i = 0; i < n; i++) hostStep(S, G.W, dt / n);
+    // a solo run stands still while its pause menu (or Settings / How noise works opened from it) is up
+    if (!soloHeld()) { const n = Math.ceil(dt / (1 / 30)); for (let i = 0; i < n; i++) hostStep(S, G.W, dt / n); }
   }
 }
 function runEvents(dt) {
@@ -3545,7 +3556,7 @@ $('view').addEventListener('click', () => { const me = myRec(); if (me && me.st 
 // A tab in the background gets no animation frames: keep our node fresh and, for the host, the run going.
 setInterval(() => {
   if (!document.hidden || G.mode !== 'play') return;
-  try { if (G.host && (G.S.ph === 'run' || G.S.ph === 'wipe')) for (let i = 0; i < 30; i++) hostStep(G.S, G.W, 1 / 30); if (G.online) { onlineTick(); if (G.host) hostPublish(true); else if (performance.now() - Net.hbT > 2000) Net.upd(nodeBase()); } } catch (err) { console.error(err); }
+  try { if (G.host && !soloHeld() && (G.S.ph === 'run' || G.S.ph === 'wipe')) for (let i = 0; i < 30; i++) hostStep(G.S, G.W, 1 / 30); if (G.online) { onlineTick(); if (G.host) hostPublish(true); else if (performance.now() - Net.hbT > 2000) Net.upd(nodeBase()); } } catch (err) { console.error(err); }
 }, 1000);
 // remember the room for a quick rejoin after a reload or a dropped connection
 const inOnlineRun = () => G.mode === 'play' && G.online && (G.V.ph === 'run' || G.V.ph === 'wipe');
