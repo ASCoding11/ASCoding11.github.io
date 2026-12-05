@@ -67,6 +67,10 @@ button:disabled{opacity:.45;cursor:default}
 .seg button{border:0;background:transparent;padding:7px 13px;font-weight:700;font-size:14px}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#111a2e}
+.seg button:hover:not([aria-pressed="true"]){background:rgba(255,255,255,.1)}
+/* the shared EN | ES switch defaults to a light panel; give it this page's dark one so both choices read */
+#settings .lng{--panel:rgba(0,0,0,.25);--accent:var(--ink);--accent-ink:#111a2e}
+#settings .lng-opts button:hover:not([aria-checked="true"]){background:rgba(255,255,255,.1)}
 .setting{display:flex;align-items:center;gap:12px;margin:12px 0 0;font-weight:600;font-size:15px}
 .setting>span:first-child{min-width:112px;color:var(--ink-2)}
 .setting input[type=range]{flex:1;accent-color:var(--sun);min-width:0}
@@ -185,6 +189,7 @@ body.touch #touch{display:block}
 #doorHint kbd{font:inherit;font-weight:800;color:var(--sun);margin-right:4px}
 body.touch #hint,body.touch #lockHint,body.touch #fpDot{display:none}
 body.touch #keysMenu,body.touch #keysPause{display:none}
+body.touch details .keys{display:none}
 body.touch .menu-btns{grid-template-columns:1fr}
 body.touch #alt{font-size:38px}
 body.touch #alt small{font-size:18px}
@@ -3036,7 +3041,7 @@ function buildScenery(){
   // a plaza round the tower's base
   const pz=new THREE.Mesh(new THREE.PlaneGeometry(110,110),new THREE.MeshLambertMaterial({map:T.paving,color:0x9d978e}));T.paving.repeat.set(28,28);pz.rotation.x=-Math.PI/2;pz.position.y=.02;DR[0].add(pz);
   // hills on the horizon (no fog on them, they're tinted like the haze instead)
-  const hm=new THREE.MeshLambertMaterial({color:0x8fa7c2,fog:false,flatShading:true});hills=hm;const R2=rng(77);
+  const hm=new THREE.MeshLambertMaterial({color:0x8fa7c2,fog:false});hills=hm;const R2=rng(77);
   for(let i=0;i<46;i++){const a=i/46*Math.PI*2+R2()*.1,r=2300+R2()*700,h=90+R2()*210,w=320+R2()*420;const m=new THREE.Mesh(new THREE.ConeGeometry(1,1,7),hm);m.scale.set(w,h,w*.8);m.position.set(Math.sin(a)*r,h/2-20,Math.cos(a)*r);m.rotation.y=R2()*3;DR[0].add(m);hillMeshes.push(m)}
   const sea=new THREE.Mesh(new THREE.PlaneGeometry(9000,9000),new THREE.MeshBasicMaterial({map:T.cloudsea,transparent:true,opacity:0,depthWrite:false,fog:false,color:0xffffff,toneMapped:false}));T.cloudsea.repeat.set(14,14);sea.rotation.x=-Math.PI/2;sea.position.y=330;sea.renderOrder=-5;DR[0].add(sea);
   // Far out, the sea takes the colour the sky has in that direction (the sky shader's sums for below the horizon,
@@ -3941,7 +3946,7 @@ addEventListener('keydown',e=>{
   const tag=e.target&&e.target.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'){if(e.key==='Escape')e.target.blur();return}
   if(KB.busy())return;
   const c=e.code;
-  if(c==='Escape'){if(!$('settings').hidden){closeSettings();return}if(!$('win').hidden){$('winStay').click();return}if(!$('confirm').hidden){$('confirm').hidden=true;return}if(G.spec){stopSpectate();return}if(G.mode==='play'){if(G.paused){if(performance.now()-G.pauseAt>350)resume()}else showPause()}return}
+  if(c==='Escape'){if(!$('settings').hidden){closeSettings();return}if(!$('win').hidden){$('winStay').click();return}if(!$('confirm').hidden){closeConfirm();return}if(G.spec){stopSpectate();return}if(G.mode==='play'){if(G.paused){if(performance.now()-G.pauseAt>350)resume()}else showPause()}return}
   if(G.mode!=='play')return;
   if(c==='Space'||c==='Tab'||(document.pointerLockElement&&KB.actionsFor(c).length))e.preventDefault();
   keys[c]=true;
@@ -4364,7 +4369,7 @@ function cycleSpec(d){const ids=[...others.keys()].filter(k=>others.get(k).live(
 function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
 function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^up-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
 function randomRoom(){return pick(['peak','ledge','summit','cloud','updraft','skyline','rooftop','jetstream','zenith'])+'-'+Math.floor(100+Math.random()*900)}
-function busy(on){for(const id of ['quick','joinRoom','play'])$(id).disabled=on}
+function busy(on){for(const id of ['quick','joinRoom','play','newRun','gateRun'])$(id).disabled=on}
 function saveProfile(){myName=cleanName($('name').value);store.set('name',myName)}
 function enterGame(){
   initAudio();saveProfile();
@@ -4402,7 +4407,7 @@ function showPause(){
   $('pauseSub').textContent=(Net.refs?(Net.isPublic?'Public room':'Room '+Net.room.replace(/^up-/,''))+' · the others keep climbing. ':'The clock is stopped. ')+'Your run is saved where you stand.';
   $('leave').textContent=Net.refs?'Leave the room':'Main menu';
   $('gatePause').hidden=!crownReached()||!course.portal;
-  unlock();saveRun();
+  unlock();saveRun();focusEl('resume');
 }
 function resume(){if(!G.paused)return;G.paused=false;$('pause').hidden=true;requestLock()}
 function toMenu(){
@@ -4421,8 +4426,12 @@ function refreshMenu(){
   const l=best.t3>0||best.h>DIM_Y;$('recLBox').hidden=!l;$('recL').textContent=best.t3?fmtT(best.t3):'–';$('recLBox').parentNode.classList.toggle('four',l);
 }
 function gateStartToast(){const Z=U.ZONES[U.zoneAt(me.y)];toast(TX('The Crown gate'),NUM(3000)+' m · '+TX(Z.intro),4.5);sfx('zone')}
-function openSettings(){$('settings').hidden=false;syncSettings()}
-function closeSettings(){$('settings').hidden=true;if(G.mode==='play'&&!G.paused)requestLock()}
+// keyboard focus follows the menus: onto the safe choice when one opens, back to the button that opened it when it closes
+function focusEl(el){el=typeof el==='string'?$(el):el;if(el&&el.offsetParent)try{el.focus({preventScroll:true})}catch(e){}}
+let setFrom=null;
+function openSettings(){setFrom=document.activeElement;$('settings').hidden=false;syncSettings();focusEl('setDone')}
+function closeSettings(){$('settings').hidden=true;if(G.mode==='play'&&!G.paused)requestLock();else focusEl(setFrom)}
+function closeConfirm(){$('confirm').hidden=true;focusEl('restartBtn')}
 function syncSettings(){
   $('sens').value=sens;$('sensOut').textContent=sens.toFixed(2);$('vol').value=volume;$('volOut').textContent=Math.round(volume*100);$('mus').value=music;$('musOut').textContent=Math.round(music*100);
   for(const b of $('gfxSeg').children)b.setAttribute('aria-pressed',String(b.dataset.q===gfx));
@@ -4446,8 +4455,8 @@ $('quick').onclick=quickMatch;$('joinRoom').onclick=joinPrivate;$('room').addEve
 $('name').value=myName;$('name').addEventListener('input',()=>{myName=cleanName($('name').value);store.set('name',myName)});
 $('room').value=store.get('room','');
 $('resume').onclick=resume;$('leave').onclick=toMenu;
-$('restartBtn').onclick=()=>{$('confirm').hidden=false};
-$('confirmNo').onclick=()=>{$('confirm').hidden=true};
+$('restartBtn').onclick=()=>{$('confirm').hidden=false;focusEl('confirmNo')};
+$('confirmNo').onclick=closeConfirm;
 $('confirmYes').onclick=()=>{$('confirm').hidden=true;newRun();if(G.mode==='play'){resume();toast('Back to the start','The clock is at zero. Good luck.',2.2)}else refreshMenu()};
 $('copyInvite').onclick=()=>{const url=location.origin+'/#'+Net.room,m=$('inviteMsg');const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it and enters the code to join.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
 $('winStay').onclick=()=>{$('win').hidden=true;requestLock()};
@@ -4455,6 +4464,8 @@ $('winSpec').onclick=()=>{if(!startSpectate())$('winSpec').hidden=true};
 $('winNew').onclick=()=>{$('win').hidden=true;newRun();requestLock()};
 $('winGate').onclick=()=>{$('win').hidden=true;newRun('gate');gateStartToast();requestLock()};
 $('winMenu').onclick=toMenu;
+// a soft tick for buttons in the menus (only once sound is on; it never starts the sound by itself)
+document.addEventListener('click',e=>{const t=e.target;if(t&&t.closest&&t.closest('.overlay .btn,.overlay .seg button,.overlay .lng-opts button'))sfx('ui')});
 // Ads
 let adScript=null;
 function showAd(id){
