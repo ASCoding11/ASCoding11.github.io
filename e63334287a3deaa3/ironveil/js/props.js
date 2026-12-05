@@ -454,7 +454,7 @@
       for (let i = 0; i < 10; i++) b.add(new THREE.CylinderGeometry(0.025, 0.03, r, 5), 'planks_dark', m.clone().multiply(xf(0, 0, 0, i / 10 * PI * 2, 0, 0)).multiply(xf(0, r / 2, 0)), 0.8);
       b.add(new THREE.CylinderGeometry(0.1, 0.1, 0.22, 8), 'planks_dark', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)), 0.6); }
     else { b.add(MO.lathe([[0, -wd / 2], [r * 0.82, -wd / 2], [r * 0.96, -wd * 0.36], [r, -wd * 0.15], [r, wd * 0.15], [r * 0.96, wd * 0.36], [r * 0.82, wd / 2], [0, wd / 2]], 16), 'rubber', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)));
-      b.add(MO.lathe([[0, -wd / 2 - 0.02], [r * 0.55, -wd / 2 - 0.02], [r * 0.6, -wd / 2 + 0.03], [r * 0.6, wd / 2 - 0.03], [r * 0.55, wd / 2 + 0.02], [0, wd / 2 + 0.02]], 12), 'paint_grey', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)), 0.7);
+      b.add(MO.lathe([[0, -wd / 2 - 0.02], [r * 0.55, -wd / 2 - 0.02], [r * 0.6, -wd / 2 + 0.03], [r * 0.6, wd / 2 - 0.03], [r * 0.55, wd / 2 + 0.02], [0, wd / 2 + 0.02]], 12), 'paint_field', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)), 0.7);
       b.add(new THREE.CylinderGeometry(0.09, 0.09, wd + 0.1, 8), 'steel_dark', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2))); }
   }
   PR.cart = (b, x, z, ry) => {
@@ -468,7 +468,7 @@
   };
   /* a three-ton army truck, nose toward local +Z */
   PR.truck = (b, x, z, ry, mat) => {
-    mat = mat || 'paint_grey'; b.at(x, 0, z, ry);
+    mat = mat || 'paint_field'; b.at(x, 0, z, ry);
     for (const s of [-1, 1]) { b.box('steel_dark', 0.1, 0.16, 5.6, s * 0.42, 0.72, -0.2, { ch: 0.02 }); wheel(b, xf(s * 0.92, 0.46, 2.0), 0.46, 0.24); wheel(b, xf(s * 0.82, 0.46, -1.9), 0.46, 0.22); wheel(b, xf(s * 1.07, 0.46, -1.9), 0.46, 0.22);
       b.add(MO.extrude([[-0.62, 0], [-0.5, 0.36], [-0.2, 0.52], [0.25, 0.52], [0.55, 0.34], [0.66, 0], [0.56, 0], [0.45, 0.26], [0.2, 0.42], [-0.18, 0.42], [-0.42, 0.28], [-0.52, 0]], 0.34), mat, xf(s * 0.93, 0.62, 2.0, 0, PI / 2 * -1, 0));
       b.cyl('steel_dark', 0.13, 0.13, 0.14, s * 0.62, 1.08, 2.92, { rx: PI / 2, seg: 10 }); b.cyl('glass', 0.06, 0.06, 0.02, s * 0.62, 1.08, 3.0, { rx: PI / 2, seg: 8 });
@@ -548,7 +548,7 @@
      cradle and barrel so the game can slump it when the charge goes off. Built at the origin, facing +Z. */
   PR.flak = () => {
     const group = new THREE.Group(), upper = new THREE.Group(); group.add(upper); upper.position.set(0, 1.05, 0);
-    const b = new MO.Builder(), u = new MO.Builder(), G = 'paint_grey';
+    const b = new MO.Builder(), u = new MO.Builder(), G = 'paint_field';
     for (let i = 0; i < 3; i++) { const a = i * PI * 2 / 3 + PI; b.box(G, 0.22, 0.14, 1.5, Math.sin(a) * 0.8, 0.16, Math.cos(a) * 0.8, { ry: a, ch: 0.03 });
       b.cyl(G, 0.2, 0.24, 0.08, Math.sin(a) * 1.5, 0.05, Math.cos(a) * 1.5, { seg: 10 }); b.cyl('steel_dark', 0.03, 0.03, 0.3, Math.sin(a) * 1.5, 0.2, Math.cos(a) * 1.5, { seg: 6 }); }
     b.cyl(G, 0.58, 0.62, 0.2, 0, 0.3, 0, { seg: 18 }); b.cyl('steel_dark', 0.5, 0.5, 0.06, 0, 0.43, 0, { seg: 18 }); b.cyl(G, 0.2, 0.26, 0.5, 0, 0.7, 0, { seg: 12 });
