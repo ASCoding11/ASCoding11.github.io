@@ -579,7 +579,8 @@
   const SHINE = [[0.06, 16], [0, 1], [0, 1], [0, 1], [0.18, 24], [0.2, 28], [0.05, 20], [0, 1], [0, 1], [0, 1],
     [0.1, 30], [0.9, 40], [0, 1], [0, 1], [0.15, 22], [0, 1], [0.1, 16], [0, 1]];
   // cloth and skin: matt shading, softened so the dark side isn't a hard line, plus a little sky light on the edges and a
-  // highlight from the sun as strong as the region's shine
+  // highlight from the sun as strong as the region's shine (the animals share it; their shine comes from fauna.js, and
+  // the highlight is kept clear of pow(0, 0), which some graphics cards make a black speck)
   let wrapChunk = null;
   function material() {
     const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
@@ -587,7 +588,7 @@
       sh.uniforms.uRim = B.rim;
       if (wrapChunk == null && THREE.ShaderChunk && THREE.ShaderChunk.lights_lambert_pars_fragment) {
         wrapChunk = THREE.ShaderChunk.lights_lambert_pars_fragment.replace(/float dotNL\s*=\s*saturate\(\s*dot\(\s*geometryNormal\s*,\s*directLight\.direction\s*\)\s*\)\s*;/, 'float dotNL = saturate( dot( geometryNormal, directLight.direction ) * 0.66 + 0.34 );')
-          .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * vShine.x * pow( saturate( dot( geometryNormal, hv ) ), vShine.y ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
+          .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * vShine.x * pow( max( dot( geometryNormal, hv ), 1e-4 ), max( vShine.y, 1.0 ) ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
       }
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nvarying vec2 vShine;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine;');
       let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nvarying vec2 vShine;');

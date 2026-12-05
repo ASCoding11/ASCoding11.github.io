@@ -563,6 +563,9 @@
     for (let i = 0; i < rows.length - 1; i++) if (u <= rows[i + 1][0]) { const k = (u - rows[i][0]) / (rows[i + 1][0] - rows[i][0]); return rows[i].map((x, j) => x + (rows[i + 1][j] - x) * k); }
     return rows[rows.length - 1];
   }
+  // how much each colour region shines in the sun and how tight the highlight is (see body.js): fur matt, a wet nose,
+  // mouth and eyes (round, so the highlight is a small glint), glossy hooves, tusks and horns, a bright iron collar
+  const SHINE = [[0, 1], [0, 1], [0.06, 16], [0.35, 40], [0, 1], [0.5, 70], [0.5, 70], [0.2, 30], [0.25, 30], [0.22, 24], [0.8, 40], [0, 1]];
   function geometry(B, palHex) {
     const pal = palHex.map(hx => { const c = col(hx); return [c.r, c.g, c.b]; });
     const n = B.pos.length / 3, colr = new Float32Array(n * 3), L = pal[LIGHT];
@@ -573,6 +576,9 @@
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(B.pos), 3));
     g.setAttribute('color', new THREE.BufferAttribute(colr, 3));
+    const sh = new Float32Array(n * 2);
+    for (let i = 0; i < n; i++) { const v = SHINE[B.reg[i]]; sh[i * 2] = v[0]; sh[i * 2 + 1] = v[1]; }
+    g.setAttribute('shine', new THREE.BufferAttribute(sh, 2));
     g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(B.bi), 4));
     g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(B.bw), 4));
     g.setIndex(B.idx);
