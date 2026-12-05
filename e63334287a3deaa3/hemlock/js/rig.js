@@ -211,6 +211,7 @@
     c.kick = V();
     // feet (right, left), and how the body is carrying itself
     c.fp = [foot(), foot()];
+    c.buckleK = 0; c.flingK = 0; c.lookYaw = 0; c.lookTo = 0; c.blinkT = 0.5 + Math.random() * 3; c.blinkS = 1; c.blinkK = 0;
     c.alertT = 0; c.alertK = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0;
     c.grip = [0, 0];          // how firmly each hand (right, left) is closed round the weapon: body.js turns the fist to suit
   };
@@ -249,6 +250,20 @@
     return false;
   };
   // is anyone near enough that this contender would have their guard up?
+  // where a bot's head turns: to the nearest contender or animal in view, or, standing about with nobody near, a look round
+  function lookFor(c) {
+    const M = HK.Match;
+    let best = 14 * 14, rel = null;
+    const chk = o => {
+      const dx = o.pos.x - c.pos.x, dz = o.pos.z - c.pos.z, d2 = dx * dx + dz * dz;
+      if (d2 < best && d2 > 0.04) { const r = HK.angDiff(Math.atan2(dx, dz), c.yaw); if (Math.abs(r) < 1.9) { best = d2; rel = r; } }
+    };
+    if (M && M.chars) { for (const o of M.chars) if (o !== c && o.alive && !o.hidden) chk(o); for (const o of M.animals || []) if (o.alive && !o.hidden) chk(o); }
+    if (rel != null) return clamp(rel, -1.05, 1.05);
+    if (c.stillT < 1.2) return 0;
+    if (Math.random() < 0.12) return (Math.random() * 2 - 1) * 0.8;
+    return Math.random() < 0.2 ? 0 : c.lookTo;
+  }
   function wary(c) {
     const M = HK.Match;
     if (!M || M.phase !== 'play') return false;
@@ -315,7 +330,13 @@
     const fighting = FIGHT[a.type] === 1;
     if (fighting) c.alertT = 4.5; else if (c.alertT > 0) c.alertT -= dt;
     c.scanT -= dt;
-    if (c.scanT <= 0) { c.scanT = 0.33; if (c.alive && c.alertT < 0.8 && wary(c)) c.alertT = 0.8; }
+    if (c.scanT <= 0) { c.scanT = 0.33; if (c.alive && c.alertT < 0.8 && wary(c)) c.alertT = 0.8; c.lookTo = c.isBot && c.alive && !c.sleeping ? lookFor(c) : 0; }
+    c.lookYaw = damp(c.lookYaw, c.lookTo * (1 - 0.75 * c.combatK), 5, dt);
+    // blinking: every few seconds; shut while asleep, and as the body goes down when dead
+    c.blinkT -= dt; c.blinkS += dt;
+    if (c.blinkT <= 0) { c.blinkT = 1.6 + Math.random() * 4.4; c.blinkS = 0; if (Math.random() < 0.15) c.blinkT = 0.28; }
+    const bs = c.blinkS, bl = bs < 0.06 ? bs / 0.06 : bs < 0.17 ? 1 - (bs - 0.06) / 0.11 : 0;
+    c.blinkK = Math.max(bl, c.alive ? (c.sleeping ? smooth(0.4, 0.9, c.lieK) : 0) : smooth(0.2, 0.8, c.lieK));
     c.alertK = damp(c.alertK, c.alertT > 0 && c.alive && !c.sleeping ? 1 : 0, 7, dt);
     // ---- a blow thrown with the other hand: the pose is kept mirrored while it plays ----
     const wantMir = a.type === 'attack' && CLIPS[a.clip] && CLIPS[a.clip].mir ? 1 : 0;
@@ -405,7 +426,7 @@
       if (lim < hipH) hipH = Math.max(lim, hipH0 - 0.035 - 0.5 * (1 - c.gaitK));
     }
     c.hipH = Math.abs(hipH - c.hipH) > 0.5 ? hipH : damp(c.hipH, hipH, 30, dt);
-    hipH = lerp(c.hipH, 0.17, c.lieK); hipH = lerp(hipH, 1.14, c.swimK); hipH = lerp(hipH, 0.9, c.climbK);
+    hipH = lerp(c.hipH - 0.32 * c.buckleK, 0.17, c.lieK); hipH = lerp(hipH, 1.14, c.swimK); hipH = lerp(hipH, 0.9, c.climbK);
     J.hips.set(hpx, c.pos.y + hipH, hpz);
     if (c.climbK > 0) J.hips.addScaledVector(F, -0.12 * c.climbK);
     // ---- pelvis and legs ----
@@ -434,8 +455,8 @@
       ik(hj, t3, D.TH, D.SHIN, pole, kn, ft);
     }
     // ---- spine and chest frame ----
-    const lean = up[LN] + 0.1 * run * mv + 0.3 * c.crouchK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK;
-    const tw = up[TW] * m + c.flinchK * 0.25 * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK);
+    const lean = up[LN] + 0.1 * run * mv + 0.3 * c.crouchK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
+    const tw = up[TW] * m + c.flinchK * 0.25 * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK);
     const rl = up[RL] * m;
     const cl = Math.cos(lean), sl = Math.sin(lean);
     cu.copy(Ub).multiplyScalar(cl).addScaledVector(Fb, sl);
@@ -451,8 +472,14 @@
     J.shL.copy(J.chest).addScaledVector(cu, D.SH_UP).addScaledVector(cr, -D.SH_W);
     J.neck.copy(J.chest).addScaledVector(cu, D.NECK);
     // head: follows where the character is looking (and snaps back from a blow)
-    const hp = clamp(c.pitch * 0.7 + c.flinchK * 0.28 * c.flinchF, -0.75, 0.75) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
+    const hp = (clamp(c.pitch * 0.7 + c.flinchK * 0.28 * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
+    const hyw = c.lookYaw * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
+    if (Math.abs(hyw) > 0.002) {
+      // turned about the body's up axis (from the hips' forward, so the chest's own turn is part of it)
+      const ch = Math.cos(hyw), sh = Math.sin(hyw), d = Ub.dot(fr.hf);
+      t1.crossVectors(Ub, fr.hf); fr.hf.multiplyScalar(ch).addScaledVector(t1, sh).addScaledVector(Ub, d * (1 - ch));
+    }
     fr.hu.copy(Ub).multiplyScalar(chp).addScaledVector(Fb, -shp).lerp(cu, 0.35).normalize();
     fr.hr.crossVectors(fr.hf, fr.hu).normalize();
     fr.hf.crossVectors(fr.hu, fr.hr).normalize();
@@ -467,6 +494,9 @@
     crP.copy(cr).multiplyScalar(m);
     const shP = m > 0 ? J.shR : J.shL, elP = m > 0 ? J.elR : J.elL, haP = m > 0 ? J.haR : J.haL, shS = m > 0 ? J.shL : J.shR, elS = m > 0 ? J.elL : J.elR, haS = m > 0 ? J.haL : J.haR;
     const armSw = Math.sin(c.gait) * 0.2 * mv * (1 - c.combatK) * (1 - 0.8 * c.alertK) * m;      // arms swing against the legs
+    // lying down: a sleeper's hands rest on the belly; the dead's lie out on the ground (flung wide as they fall)
+    const ar = (c.alive ? 0.16 : 0.28) + 0.22 * c.flingK, au = (c.alive ? -0.42 : -0.36) + 0.14 * c.flingK,
+      af = c.alive ? 0.06 + 0.1 * c.lieK : 0.06 * (1 - c.lieK) - 0.07 * c.lieSide * c.lieK;
     hand.copy(J.chest).addScaledVector(crP, up[HR]).addScaledVector(cu, hu2).addScaledVector(cf, hf2 - armSw * (SWING[cls] || 0.5));
     if (c.kickK > 0.001) hand.addScaledVector(c.kick, c.kickK);
     dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).normalize();
@@ -497,7 +527,8 @@
       c.grip[0] = 0; c.grip[1] = c.bowK;
     } else {
       pole.copy(crP).multiplyScalar(0.3).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
-      if (c.lieK > 0.3) hand.copy(shP).addScaledVector(crP, 0.16).addScaledVector(cu, -0.42).addScaledVector(cf, 0.06 + 0.1 * c.lieK);
+      const limp = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
+      if (limp > 0) { t2.copy(shP).addScaledVector(crP, ar).addScaledVector(cu, au).addScaledVector(cf, af); hand.lerp(t2, limp); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2); hand.copy(shP).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, 0.12 + 0.1 * Math.cos(c.animT * 4.2)).addScaledVector(cf, 0.12); }
       if (c.climbK > 0.3) hand.copy(J.chest).addScaledVector(cu, 0.36 + 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, 0.14);
       ik(shP, hand, D.UA, D.FA, pole, elP, haP);
@@ -543,7 +574,8 @@
         t3.lerp(tg, lg);
       }
       c.grip[1] = lg;
-      if (c.lieK > 0.3) t3.copy(shS).addScaledVector(crP, -0.16).addScaledVector(cu, -0.42).addScaledVector(cf, 0.06 + 0.1 * c.lieK);
+      const limpL = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
+      if (limpL > 0) { t2.copy(shS).addScaledVector(crP, -ar).addScaledVector(cu, au).addScaledVector(cf, af); t3.lerp(t2, limpL); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2 + Math.PI); t3.copy(shS).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, -0.12 - 0.1 * Math.cos(c.animT * 4.2 + Math.PI)).addScaledVector(cf, 0.12); }
       if (c.climbK > 0.3) t3.copy(J.chest).addScaledVector(cu, 0.36 - 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14);
       pole.copy(crP).multiplyScalar(-0.3).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);

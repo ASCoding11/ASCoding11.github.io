@@ -57,6 +57,12 @@
   HK.lerp = (a, b, t) => a + (b - a) * t;
   HK.smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   HK.wrap = a => { a = (a + Math.PI) % (2 * Math.PI); if (a < 0) a += 2 * Math.PI; return a - Math.PI; };
+  // Words on screen in the player's language: the Back Room's lang.js (English or Spanish, with js/es.js) when the page
+  // has it, English otherwise. {name} parts are filled in either way: HK.t('Picked up {what}.', { what: 'a knife' }).
+  HK.t = function (en, vars) {
+    if (window.BackRoomLang) return window.BackRoomLang.t(en, vars);
+    return vars ? String(en).replace(/\{(\w+)\}/g, (m, k) => vars[k] != null ? String(vars[k]) : m) : en;
+  };
   HK.angDiff = (a, b) => HK.wrap(a - b);
   HK.easeOut = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
   HK.easeInOut = t => { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };

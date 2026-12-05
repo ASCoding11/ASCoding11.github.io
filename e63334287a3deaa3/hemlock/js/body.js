@@ -43,6 +43,12 @@
     for (let k = 0; k < 4; k++) { this.bi.push(w[k] ? w[k][0] : 0); this.bw.push(w[k] ? w[k][1] : 0); }
     return i;
   };
+  // how far corner i moves when the blink (morph target 0) is fully on
+  BP.morph = function (i, dx, dy, dz) {
+    const m = this.mph || (this.mph = []);
+    while (m.length < (i + 1) * 3) m.push(0);
+    m[i * 3] = dx; m[i * 3 + 1] = dy; m[i * 3 + 2] = dz;
+  };
   // cos and sin of t, squared off by e (2 = an ellipse, more = boxier): a torso is not a pipe
   const sq = (v, e) => e === 2 ? v : Math.sign(v) * Math.pow(Math.abs(v), 2 / e);
   // a ring of n corners round centre c, with half-axes a and b (vectors)
@@ -129,6 +135,7 @@
     for (const v of o.bi) this.bi.push(v);
     for (const v of o.bw) this.bw.push(v);
     for (const i of o.idx) this.idx.push(i + base);
+    if (o.mph) { const m = this.mph || (this.mph = []); while (m.length < base * 3) m.push(0); for (const v of o.mph) m.push(v * s); }
   };
 
   // ------------------------------------------------------------------ the body
@@ -352,7 +359,21 @@
           const a = Math.PI * (1 - k / 8), ca = Math.cos(a), sa = Math.sin(a), px = ex + w * 1.03 * ca, py = ey + hh * 0.84 * sa + sg * ca * w * F.tilt, pz = faceZ(px, py, F) + 0.0042, outer = sg * ca > 0.8, th = (0.0005 + 0.0017 * Math.pow(sa, 0.7) + (outer ? 0.0008 : 0)) * F.lash;
           lb.push([px, py - 0.0005, pz]); lt.push([px + (outer ? sg * 0.0012 : 0), py + th, pz - 0.0006]);
         }
+        const ls = h.pos.length / 3;
         h.ribbon(lt, lb, SKIN, W, 0.26);
+        // the upper lid itself: a thin fold tucked under the lash line, which comes down over the eye to blink
+        const lid0 = h.pos.length / 3, dn = k => { const a = Math.PI * (1 - k / 8), ca = Math.cos(a), sa = Math.sin(a), px = ex + w * ca;
+          return [px, ey + hh * 0.84 * sa + sg * ca * w * F.tilt, ey - hh * 0.8 * sa + sg * ca * w * F.tilt]; };
+        for (let r = 0; r < 3; r++) for (let k = 0; k <= 8; k++) {
+          // (open, it sits just behind the lash line; shut, just in front of the eye)
+          const [px, yUp, yDn] = dn(k), f = r / 2, yr = yUp - 0.0003 * r, yc = yUp + (yDn - yUp) * f, zr = faceZ(px, yr, F) + 0.0034, zc = surf(px, yc, 0.0036);
+          h.morph(h.vert(px, yr, zr, SKIN, W, 0.95 - 0.08 * f), 0, yc - yr, zc - zr);
+        }
+        for (let r = 0; r < 2; r++) for (let k = 0; k < 8; k++) { const a = lid0 + r * 9 + k, b = a + 1, c2 = a + 9, d = c2 + 1; h.idx.push(a, c2, b, b, c2, d); }
+        for (let k = 0; k <= 8; k++) {
+          const dy = dn(k)[2] - dn(k)[1];
+          for (const [v, j] of [[lt[k], ls + 2 * k], [lb[k], ls + 2 * k + 1]]) h.morph(j, 0, dy, surf(v[0], v[1] + dy, 0.0044) - v[2]);
+        }
         // the lid above it catches a little shade
         const dt = [], db = [];
         for (let k = 0; k <= 6; k++) { const a = Math.PI * (1 - k / 6), ca = Math.cos(a), sa = Math.sin(a), px = ex + w * 0.98 * ca, py = ey + hh * 0.84 * sa + 0.0034 + 0.0042 * sa + sg * ca * w * F.tilt; dt.push([px, py + 0.0016, faceZ(px, py + 0.0016, F) + 0.0012]); db.push([px, py, faceZ(px, py, F) + 0.0014]); }
@@ -457,6 +478,12 @@
     g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(b.bw), 4));
     g.setIndex(b.idx);
     g.computeVertexNormals();
+    if (b.mph) {
+      // the blink, as a morph target (only the detailed head has one)
+      const m = new Float32Array(b.pos.length);
+      m.set(b.mph.length > m.length ? b.mph.slice(0, m.length) : b.mph);
+      g.morphAttributes.position = [new THREE.BufferAttribute(m, 3)]; g.morphTargetsRelative = true;
+    }
     return g;
   }
   // cloth and skin: plain matt shading, softened so the dark side isn't a hard line, plus a little sky light on the edges
@@ -566,6 +593,7 @@
   // drawing in between simulation steps)
   B.pose = function (body, c, off) {
     const J = c.J, f = c.fr, bn = body.bones;
+    if (body.hi && body.hi.morphTargetInfluences) body.hi.morphTargetInfluences[0] = c.blinkK || 0;
     o.copy(off);
     L0.copy(f.pR).negate(); L1.copy(f.cr).negate(); L2.copy(f.hr).negate();      // (the pelvis turns on its own: f.pR, f.pF)
     set(bn[HIPS], L0, f.Ub, f.pF, J.hips);
