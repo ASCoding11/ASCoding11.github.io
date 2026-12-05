@@ -590,10 +590,14 @@ function enter(d){
   if(!def.depot&&tutK<0)toast(T(def.brief),4.5);
 }
 function finishJob(){
-  state='result';var t=world.t,fr=world.fraction(),stars=1+(t<=def.par*1.6?1:0)+(t<=def.par&&fr<=0.015?1:0),r=save.jobs[def.id]||{stars:0,best:0,n:0},again=r.n>0,pay=Math.round(def.pay*(0.6+0.2*stars)*(again?0.5:1));
+  state='result';var t=world.t,fr=world.fraction(),stars=1+(t<=def.par*1.6?1:0)+(t<=def.par&&fr<=0.015?1:0),r=save.jobs[def.id]||{stars:0,best:0,n:0},again=r.n>0,pay=Math.round(def.pay*(0.6+0.2*stars)*(again?0.5:1)),oldBest=again?r.best:0;
   r.n=(r.n||0)+1;r.stars=Math.max(r.stars,stars);r.best=r.best?Math.min(r.best,Math.round(t)):Math.round(t);save.jobs[def.id]=r;save.coins+=pay;persist();
   $('rTitle').textContent=T('{p} is dry',{p:def.name});$('rStars').innerHTML=starsHtml(stars);
-  $('rSum').innerHTML='<span>'+esc(T('Time'))+'</span><b>'+fmtTime(t)+'</b><span>'+esc(again?T('Pay (half for a repeat)'):T('Pay'))+'</span><b>'+pay+' ◈</b>';
+  $('rSum').innerHTML='<span>'+esc(T('Time'))+'</span><b>'+fmtTime(t)+'</b>'+(oldBest?'<span>'+esc(T('Best'))+'</span><b>'+fmtTime(r.best)+'</b>':'')+'<span>'+esc(again?T('Pay (half for a repeat)'):T('Pay'))+'</span><b>'+pay+' ◈</b>';
+  // what the next star needs (the same sums as `stars` above), and a word when a repeat beats the old time
+  var note=oldBest&&Math.round(t)<oldBest?T('New best time!')+' ':'';
+  if(stars<2)note+=T('Finish inside {t} for a second star.',{t:fmtTime(def.par*1.6)});else if(stars<3)note+=T('Finish inside {t}, with almost no water left, for a third star.',{t:fmtTime(def.par)});
+  $('rNote').textContent=note;$('rNote').hidden=!note;
   show('result');sfx('done',1);
 }
 function pause(){if(state!=='play')return;state='pause';show('pause')}
@@ -603,6 +607,9 @@ function toDepot(){enter(EWMaps.depot)}
 function play(){if(firstJob()){selJob='yard';enter(jobBy('yard'))}else toDepot()}
 function lockPointer(){if(!touchUI&&canvas.requestPointerLock){try{var p=canvas.requestPointerLock();if(p&&p.catch)p.catch(function(){})}catch(e){}}canvas.focus()}
 document.addEventListener('pointerlockchange',function(){if(!document.pointerLockElement&&state==='play'&&!touchUI)pause()});
+// A hidden tab stops the water (the loop skips its frames), so pause the job (touch screens have no pointer lock to lose)
+// and stop the sound with it: the pump hum and the lapping used to carry on in the background.
+document.addEventListener('visibilitychange',function(){if(document.hidden){keys={};useHeld=altHeld=false;inp.act=false;if(state==='play')pause();if(AC&&AC.state==='running')AC.suspend()}else if(AC&&AC.state==='suspended')AC.resume()});
 $('bStart').onclick=play;
 $('bResume').onclick=resume;$('bQuit').onclick=toDepot;$('bTitle').onclick=toTitle;$('bRestart').onclick=function(){enter(def)};
 $('bAgain').onclick=function(){enter(def)};$('bBack').onclick=toDepot;
@@ -612,6 +619,8 @@ $('bSet1').onclick=$('bSet2').onclick=function(){openSub('settings')};$('bHow').
 $('bJournal').onclick=$('bJournal2').onclick=function(){openSub('journal')};
 $('bSetDone').onclick=$('bHowDone').onclick=$('bJDone').onclick=$('bBoardX').onclick=$('bShopX').onclick=$('bVanX').onclick=closeSub;
 $('bPause').onclick=pause;$('bScan').onclick=function(){scan();canvas.focus()};
+function fsLabel(){$('bFull').textContent=document.fullscreenElement?T('Leave full screen'):T('Full screen')}
+document.addEventListener('fullscreenchange',fsLabel);if(!document.documentElement.requestFullscreen)$('bFull').hidden=true;
 $('bFull').onclick=function(){var d=document;if(d.fullscreenElement)d.exitFullscreen();else if(d.documentElement.requestFullscreen){var p=d.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){})}};
 // depot: the job board; later the gear bench; later still, the van
 var pick=null;
@@ -651,6 +660,7 @@ addEventListener('keydown',function(e){
     else if(e.code==='KeyR'){rot=(rot+1)%4;sfx('tick',0.5)}
     else if(e.code==='KeyP')pause();
     else if(/^Digit[1-9]$/.test(e.code))selectTool(+e.code.slice(5)-1,true);
+  }else if(e.code==='Enter'&&state==='result'&&!$('result').hidden&&!(document.activeElement&&document.activeElement.tagName==='BUTTON')){e.preventDefault();$('bBack').click();
   }else if(e.code==='Escape'||e.code==='Tab'||e.code==='KeyJ'){
     e.preventDefault();if(!$('pause').hidden){if(e.code==='Escape')resume()}else if($('menu').hidden&&$('result').hidden)closeSub();
   }

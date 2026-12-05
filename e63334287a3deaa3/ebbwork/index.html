@@ -104,6 +104,9 @@ button.gi{min-height:64px}
 .sum{display:grid;grid-template-columns:1fr auto;gap:5px 16px;font-size:16px;margin:10px auto;color:var(--tx-2);max-width:240px;text-align:left}
 .sum b{color:var(--tx);text-align:right}
 #result .card{text-align:center;width:min(380px,100%)}
+#result .card #rNote{font-size:14px;margin:4px auto 6px;max-width:30ch}
+#result:not([hidden]) .stars{animation:starpop .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes starpop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
 
 /* ---------- HUD ---------- */
 #hud{position:absolute;inset:0;pointer-events:none}
@@ -304,6 +307,7 @@ body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:ca
       <h2 id="rTitle" data-noi18n></h2>
       <div class="stars" id="rStars" data-noi18n></div>
       <div class="sum" id="rSum" data-noi18n></div>
+      <p id="rNote" data-noi18n hidden></p>
       <div class="row mid"><button class="btn alt" id="bAgain">Again</button><button class="btn" id="bBack">Next</button></div>
     </div>
   </div>

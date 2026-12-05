@@ -21,7 +21,7 @@ var TEX={
 
 // ---------------------------------------------------------------- one merged mesh per kind of surface
 var UNIT=(function(){
-  function ni(g){var n=g.toNonIndexed();n.computeVertexNormals();return n}
+  function ni(g){var n=g.index?g.toNonIndexed():g;n.computeVertexNormals();return n}
   var roof=new THREE.BufferGeometry();roof.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,.5, .5,0,.5, .5,1,0, -.5,0,.5, .5,1,0, -.5,1,0,  .5,0,-.5, -.5,0,-.5, -.5,1,0, .5,0,-.5, -.5,1,0, .5,1,0],3));roof.computeVertexNormals();
   var gab=new THREE.BufferGeometry();gab.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,-.5, -.5,0,.5, -.5,1,0,  .5,0,.5, .5,0,-.5, .5,1,0],3));gab.computeVertexNormals();
   return{box:ni(new THREE.BoxGeometry(1,1,1)),cyl:ni(new THREE.CylinderGeometry(1,1,1,10)),cyl6:ni(new THREE.CylinderGeometry(1,1,1,6)),cone:ni(new THREE.CylinderGeometry(0.72,1,1,10)),ico:ni(new THREE.IcosahedronGeometry(1,1)),roof:roof,gable:gab}})();
