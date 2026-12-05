@@ -88,6 +88,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'New best time!': '¡Nuevo mejor tiempo!', 'New best!': '¡Nuevo récord!', 'Finish': 'Terminar', '{n} flips': '{n} giros', '1 flip': '1 giro', 'Under {t}': 'Menos de {t}',
   '{n} new medals (+{c} coins)': '{n} medallas nuevas (+{c} monedas)', 'coins': 'monedas', 'Secret vehicle unlocked: {v}': 'Vehículo secreto desbloqueado: {v}',
   'Again': 'Otra vez', 'Next level': 'Nivel siguiente', 'Watch the crash': 'Ver el choque', 'Edit': 'Editar',
+  'Finish level {n} first': 'Termina antes el nivel {n}',
   'Tap to go again': 'Toca para volver a empezar', '{k} to go again': '{k} para volver a empezar', 'Tap anywhere else to go again': 'Toca en cualquier otro lugar para volver a empezar', '{k} or {r} to go again': '{k} o {r} para volver a empezar',
   // one button, the run multiplier, gems and the new pieces (1.54)
   'Touch and hold to ride. Hold in the air to flip': 'Toca y mantén para avanzar. Mantén en el aire para girar',

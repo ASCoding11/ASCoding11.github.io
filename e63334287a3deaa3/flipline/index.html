@@ -99,6 +99,10 @@ h3{font-size:19px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;width:min(560px,100%);margin-bottom:10px}
 .tabs{display:flex;gap:6px;margin:12px 0 10px;flex-wrap:wrap}
 .tabs button{border:2px solid var(--edge);background:var(--glass-2);border-radius:999px;padding:4px 14px;font-weight:900}
+.tabs button:hover,.palette button:hover{border-color:var(--cyan)}
+.tabs button:active,.palette button:active,.lv:active:not(:disabled){transform:translateY(1px)}
+.lvlock{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:12px;font-weight:800;color:var(--txt-3)}
+.lvlock svg{width:12px;height:12px;flex:none}
 .tabs button[aria-selected="true"]{background:var(--cyan);color:#04121c;border-color:#9ff6ff}
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .item{border:2px solid var(--edge);border-radius:12px;background:#0d1130;padding:6px 6px 8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
@@ -116,7 +120,7 @@ h3{font-size:19px}
 .lv:hover:not(:disabled){border-color:var(--cyan)}
 .lv b{font-weight:900;font-size:14px;line-height:1.15}
 .lv b em{font-style:normal;color:var(--cyan);margin-right:4px}
-.lv:disabled{opacity:.4}
+.lv:disabled{opacity:.55;cursor:default}
 .medals{display:flex;gap:4px;margin-top:4px}
 .medal{width:20px;height:20px;border-radius:50%;border:2px solid var(--edge);display:grid;place-items:center;background:#0b0e26;color:var(--txt-3)}
 .medal svg{width:12px;height:12px}
@@ -1814,7 +1818,7 @@ function restart(){
   G.replay=null;G.rec.length=0;G.newBest=false;G.simIn=FL.inCode(0,0);pnum=0;scarfPts=null;G.trail.length=0;G.rings=[];G.lastA=null;G.spin=0;G.flash=0;G.firsts={};G.combo=0;G.lastFin=null;G.crouch=0;G.lean=0;
   G.gs=G.ghost?FL.newState(G.tr):null;if(G.gs)G.gs.noPick=true;G.gk=0;G.gc=FL.inCode(0,0);
   const s=G.s;G.cam.x=s.x+camLead();G.cam.y=s.y+1.5;G.cam.z=1;G.cam.vx=0;
-  hideAll();if(G.mode!=='demo'){$('hud').hidden=false;$('levelBar').hidden=!G.L;}
+  hideAll();$('pauseBtn').hidden=false;if(G.mode!=='demo'){$('hud').hidden=false;$('levelBar').hidden=!G.L;}
   setHint(G.mode==='demo'?'':readyHint());updateHud(true);
   AU.song(THEMES.indexOf(theme()));
   if(G.held&&G.mode!=='demo')beginRun(performance.now());
@@ -1950,6 +1954,7 @@ function showResults(sum,earned,newBest,medals,medalsNew,chMsgs,feats){
   if(s.gems)cells.push([NUM(s.gems),TX('Gems')],['×'+(s.st.maxRm||1),TX('Best multiplier')]);
   $('resStats').innerHTML=cells.map(c=>'<div class="stat"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join('');
   let more='';
+  if(newBest&&!medalsNew)AU.S.medal(); // a new best gets the medal chime too (new medals already played it)
   if(newBest)more+='<p class="unlock">'+esc(G.mode==='level'?TX('New best time!'):TX('New best!'))+'</p>';
   if(G.mode==='level'){const goals=[[1,TX('Finish')],[2,L.f===1?TX('1 flip'):TX('{n} flips',{n:L.f})],[4,TX('Under {t}',{t:fmtTime(L.t)})]];
     more+='<div class="medals" style="gap:12px;margin:6px 0;flex-wrap:wrap">'+goals.map(g=>'<span style="display:flex;align-items:center;gap:6px;font-weight:800">'+medalIcon(g[0],(save.lv[L.id]||{}).m&g[0])+esc(g[1])+'</span>').join('')+'</div>';
@@ -1966,13 +1971,14 @@ function showResults(sum,earned,newBest,medals,medalsNew,chMsgs,feats){
   if(G.mode==='custom')add(TX('Edit'),'sm',()=>openEditor());
   add(TX('Menu'),'sm',()=>toMenu());
   $('resKey').textContent=touchUI?TX('Tap anywhere else to go again'):TX('{k} or {r} to go again',{k:keyName('go'),r:keyName('restart')});
-  $('results').hidden=false;$('hud').hidden=false;setHint('');
+  $('results').hidden=false;$('hud').hidden=false;$('pauseBtn').hidden=true;setHint(''); // the pause button does nothing over the results card, so it steps aside
 }
 function restartSame(){if(G.mode==='endless')newRun('endless');else restart()}
 function crashTitle(w){return w==='fall'?TX('Down the gap!'):w==='hazard'?TX('Ouch!'):w==='stuck'?TX('Stuck!'):w==='tilt'?TX('Bad landing!'):TX('Crashed!')}
 function fmtTime(t){const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
 const MEDAL_SVG={1:'<path d="M3 11V2h7l-2 2.5L10 7H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',2:'<path d="M9.5 4.5A4 4 0 1 0 10 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7.5 2.5l2.2 2-2.6 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',4:'<circle cx="6" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 7V5M5 1.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'};
+const LOCK_SVG='<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1.2" fill="currentColor"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 function medalIcon(b,on){return'<span class="medal '+(b===1?'fin':b===2?'flip':'time')+(on?' on':'')+'"><svg viewBox="0 0 12 12">'+MEDAL_SVG[b]+'</svg></span>'}
 
 // ======================= CRASH REPLAY (slow motion, on demand) =======================
@@ -2166,18 +2172,19 @@ $('mGarage').onclick=()=>{AU.resume();AU.S.ui();openGarage('veh')};
 $('mEditor').onclick=()=>{AU.resume();AU.S.ui();openEditor()};
 $('setBtn').onclick=()=>{AU.resume();AU.S.ui();menuFrom='menu';openSettings()};
 $('pauseBtn').onclick=e=>{e.stopPropagation();AU.S.ui();if(G.shown)return;pause()};
-$('pResume').onclick=()=>{AU.S.ui();resume()};$('pRestart').onclick=()=>{AU.S.ui();G.paused=false;restartSame()};$('pMenu').onclick=()=>{AU.S.ui();toMenu()};
+$('pResume').onclick=()=>{AU.resume();AU.S.ui();resume()};$('pRestart').onclick=()=>{AU.resume();AU.S.ui();G.paused=false;restartSame()};$('pMenu').onclick=()=>{AU.resume();AU.S.ui();toMenu()};
 function pause(){if(G.mode==='demo'||G.mode==='menu')return;G.paused=true;keys.clear();ptrs.clear();G.held=false;G.inC=FL.inCode(0,0);if(G.phase==='run')G.inQ.push({t:performance.now(),c:G.inC});
   $('pMusic').value=save.set.mus;$('pSfx').value=save.set.sfx;hideAll();$('pause').hidden=false;$('hud').hidden=false}
-function resume(){$('pause').hidden=true;G.paused=false;G.rt=performance.now();$('hud').hidden=false}
+function resume(){AU.resume();$('pause').hidden=true;G.paused=false; // AU.resume: sound was suspended if the tab was hidden while paused
+  G.rt=performance.now();$('hud').hidden=false}
 function openLevels(){
   const box=$('lvList');box.innerHTML='';
   for(let t=0;t<4;t++){const sec=document.createElement('div');sec.className='lv-tier';let got=0;for(let i=t*6;i<t*6+6;i++){const m=(save.lv[LV[i].id]||{}).m|0;got+=(m&1?1:0)+(m&2?1:0)+(m&4?1:0)}
     sec.innerHTML='<h3><span>'+esc(TX(TIERS[t]))+'</span><small data-noi18n>'+got+' / 18</small></h3>';const g=document.createElement('div');g.className='lvgrid';
     for(let i=t*6;i<t*6+6;i++){const L=LV[i],m=(save.lv[L.id]||{}).m|0,open=i===0||((save.lv[LV[i-1].id]||{}).m&1)||TEST&&location.search.includes('unlock');
       const b=document.createElement('button');b.type='button';b.className='lv';b.disabled=!open;
-      b.innerHTML='<b data-noi18n><em>'+(i+1)+'</em>'+esc(L.n)+'</b><span class="medals">'+medalIcon(1,m&1)+medalIcon(2,m&2)+medalIcon(4,m&4)+'</span>';
-      b.title=TX('Flips: {f} · Time: {t}',{f:L.f,t:fmtTime(L.t)});b.onclick=()=>{AU.S.ui();newRun('level',{i})};g.appendChild(b)}
+      b.innerHTML='<b data-noi18n><em>'+(i+1)+'</em>'+esc(L.n)+'</b>'+(open?'<span class="medals">'+medalIcon(1,m&1)+medalIcon(2,m&2)+medalIcon(4,m&4)+'</span>':'<span class="lvlock" data-noi18n>'+LOCK_SVG+esc(TX('Finish level {n} first',{n:i}))+'</span>');
+      b.title=open?TX('Flips: {f} · Time: {t}',{f:L.f,t:fmtTime(L.t)}):TX('Finish level {n} first',{n:i});b.onclick=()=>{AU.S.ui();newRun('level',{i})};g.appendChild(b)}
     sec.appendChild(g);box.appendChild(sec)}
   $('lvMedals').textContent=medalCount()+' / '+LV.length*3;show('levels');
 }
@@ -2199,7 +2206,7 @@ function buildShop(){
     const c=document.createElement('canvas');c.width=300;c.height=200;d.appendChild(c);
     const nm=document.createElement('b');nm.textContent=it.feat&&!own?'???':it.n;nm.setAttribute('data-noi18n','');d.appendChild(nm);
     const sm=document.createElement('small');sm.textContent=it.feat?(own?TX('Secret'):TX(FEAT[it.feat])):own?(sel?TX('Riding'):TX('Yours')):SHOP_OPEN?TX('{c} coins',{c:NUM(it.cost)}):TX('Coming soon');d.appendChild(sm);
-    const b=document.createElement('button');b.type='button';b.className='btn sm'+(sel?'':own?' teal':' clay');
+    const b=document.createElement('button');b.type='button';b.className='btn sm'+(sel?'':own?' teal':SHOP_OPEN&&!it.feat?' clay':''); // a locked item's button stays quiet; only something you can buy is bright
     b.textContent=sel?TX('Chosen'):own?TX('Choose'):it.feat||!SHOP_OPEN?TX('Locked'):TX('Buy');b.disabled=sel||(!own&&(!SHOP_OPEN||it.feat||save.coins<it.cost));
     b.onclick=()=>{if(!own){if(!SHOP_OPEN||it.feat||save.coins<it.cost)return;save.coins-=it.cost;save.own[it.id]=1;AU.S.buy();toast(TX('{n} is yours!',{n:it.n}))}else AU.S.ui();
       if(garTab==='veh')save.veh=it.id;else if(garTab==='rid')save.rid=it.id;else{save.thm=it.id;bgCache=null}persist();buildShop()};
