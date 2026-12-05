@@ -1,0 +1,1061 @@
+/*
+ * Hemlock: the arena itself turns on the contenders. Every minute or so something is let loose over part of the
+ * forest: a stormfront whose lightning walks across the ground, scalding vents, a wildfire, a flock of crows, or a
+ * hunting pack. Each one is announced a few seconds ahead, marked on the map, and can kill.
+ *
+ * How everyone online sees the same thing: WHEN each event happens and WHAT it is come from the match seed, so every
+ * browser already agrees on those. WHERE it lands is picked by the host as it is announced (near a contender, so it
+ * always matters to somebody) and travels in the match state (ms.az, see net.js). From then on an event is plain
+ * arithmetic on (kind, place, time, seed): each browser works out the same bolts, vents, flames and birds for itself,
+ * and each one hurts only the characters it simulates, exactly like the fog wall. Two things cannot be worked out
+ * ahead, because they depend on where somebody is standing: a bolt that picks a contender out, and a vent that opens
+ * under one. The browser that simulates that contender decides those and tells the others (event 'zp', see mark()).
+ * The hunting pack is the other exception: its hounds are ordinary animals run by the host.
+ *
+ * Test with ?arena=storm (or vents, fire, flock, pack) to get only that kind, ?arenaT=20 for the first one 20 seconds
+ * in, ?arena=off for none, or call HK.Arena.force(kind, x, z, delay) from the console.
+ */
+(function () {
+  'use strict';
+  const HK = window.HK, W = HK.World, clamp = HK.clamp, lerp = HK.lerp, smooth = HK.smooth, col = HK.col, hash = HK.hash;
+  const A = HK.Arena = { events: [], dark: 0, flash: 0 };
+  const events = A.events, KIND = {}, TAU = Math.PI * 2;
+  const TAIL = 30;                // seconds an event lingers after it ends (smoke, embers, birds leaving)
+  const BAND = 7.5;               // metres of ground alight behind the front of a wildfire
+  const TELE = 1.15;              // seconds of warning on the ground before a bolt lands
+  const TELE_AIM = 1.5;           // ... and before one that has picked somebody out
+
+  // name, seconds of warning, seconds it lasts, widest radius (m), colour on the map, the feed line, the tip
+  const DEF = A.DEF = {
+    storm: { name: 'Stormfront', warn: 14, dur: 46, r: 52, map: '#7fa8e6', said: 'A stormfront is gathering', tip: 'Lightning is coming. Keep away from trees and out of the water.' },
+    vents: { name: 'Scalding vents', warn: 12, dur: 48, r: 44, map: '#f0f3f4', said: 'The ground is splitting open', tip: 'Vents hiss before they blow. Do not stand on one.' },
+    fire: { name: 'Wildfire', warn: 12, dur: 40, r: 52, map: '#ff8a3c', said: 'A wildfire has been lit', tip: 'Outrun the flames, or get into water.' },
+    flock: { name: 'Carrion flock', warn: 12, dur: 40, r: 48, map: '#c7b6e6', said: 'Crows are massing', tip: 'Crows mob anyone out in the open. Get under a tree.' },
+    pack: { name: 'Hunting pack', warn: 10, dur: 60, r: 30, map: '#e0584a', said: 'A hunting pack has been let loose', tip: 'Hounds cannot climb. Get up a tree, or stand and fight.' }
+  };
+  const SECT = ['south', 'south-east', 'east', 'north-east', 'north', 'north-west', 'west', 'south-west'];
+  // a compass word for a heading (0 faces south, like the compass on the HUD)
+  A.dirName = a => SECT[((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8];
+  function whereText(x, z) {
+    if (Math.hypot(x, z) < 50) return 'around the Stone Ring';
+    for (const l of (W.landmarks || [])) if (Math.hypot(l.x - x, l.z - z) < 62) return 'by the ' + l.name.replace(/^The /, '');
+    return 'in the ' + A.dirName(Math.atan2(x, z)) + ' of the arena';
+  }
+
+  // ------------------------------------------------------------------ the schedule
+  A.clear = function () {
+    events.length = 0; A.dark = 0; A.flash = 0; bolts.length = 0; scorch.length = 0; scorchI = 0; burnSlot = 0;
+    W.clearBurn();
+    for (const m of [puffMesh, decMesh, birdIM, rain, curtain, lid, boltMesh]) if (m) m.visible = false;
+  };
+  A.reset = function (seed) {
+    A.clear();
+    const only = HK.params.get('arena');
+    if (only === 'off') return;
+    const r = HK.rng(seed + 211), kinds = Object.keys(DEF);
+    let bag = [], last = '', t = HK.params.has('arenaT') ? +HK.params.get('arenaT') : 72 + r() * 22;
+    for (let i = 0; t + 70 < 760; i++) {
+      if (!bag.length) {
+        // every kind once, in a new order, before any kind comes round again (and never the same one twice running)
+        bag = kinds.slice();
+        for (let k = bag.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)), x = bag[k]; bag[k] = bag[j]; bag[j] = x; }
+        if (bag[bag.length - 1] === last) bag.unshift(bag.pop());
+      }
+      let kind = bag.pop();
+      last = kind;
+      if (DEF[only]) kind = only;
+      const d = DEF[kind], sd = (r() * 1e9) | 0, gap = 16 + r() * 26;
+      events.push({ i, kind, ta: t, ts: t + d.warn, te: t + d.warn + d.dur, seed: sd, placed: false, done: false, x: 0, y: 0, z: 0, r: 0 });
+      t += d.warn + d.dur + gap;
+    }
+  };
+  function place(e, x, z, r) {
+    e.placed = true; e.x = x; e.z = z; e.r = r; e.y = Math.max(W.h(x, z), W.WATER_Y);
+    KIND[e.kind].prep(e);
+    if (HK.Match.time() < e.ts + 4) announce(e);
+  }
+  // where the host put them (from the match state): { index: [x, z, radius] }
+  A.sync = function (az) {
+    if (!az || typeof az !== 'object') return;
+    for (const k in az) { const e = events[+k], v = az[k]; if (e && !e.placed && v && v.length >= 3) place(e, +v[0], +v[1], +v[2]); }
+  };
+  // host: where to put it. Near somebody (a person three times as likely as a bot), and inside where the fog will be.
+  function choose(e) {
+    const M = HK.Match, d = DEF[e.kind], zn = M.zoneAt(e.te), zs = M.zoneAt(e.ts);
+    const R = e.kind === 'pack' ? d.r : Math.round(clamp(zn.r * 0.36, 22, d.r));
+    let tot = 0, tg = null;
+    for (const c of M.chars) if (c.alive && c.present) tot += c.isBot ? 1 : 3;
+    let k = Math.random() * tot;
+    for (const c of M.chars) if (c.alive && c.present) { k -= c.isBot ? 1 : 3; if (k <= 0) { tg = c; break; } }
+    const tx = tg ? tg.pos.x : zn.x, tz = tg ? tg.pos.z : zn.z;
+    let x = tx, z = tz;
+    if (e.kind === 'pack') {
+      // let them out a good way off, on dry land, as far from everyone as that allows
+      let bs = -1;
+      for (let i = 0; i < 18; i++) {
+        const a = Math.random() * TAU, dd = 46 + Math.random() * 16, px = tx + Math.cos(a) * dd, pz = tz + Math.sin(a) * dd;
+        if (W.h(px, pz) < 0.6 || Math.hypot(px - zs.x, pz - zs.z) > zs.r - 6 || Math.hypot(px, pz) > 285) continue;
+        let near = 1e9;
+        for (const c of M.chars) if (c.alive && c.present) near = Math.min(near, Math.hypot(c.pos.x - px, c.pos.z - pz));
+        if (near > bs) { bs = near; x = px; z = pz; }
+      }
+      if (bs < 0) { const l = Math.hypot(zs.x - tx, zs.z - tz) || 1, g = Math.min(l, 40); x = tx + (zs.x - tx) / l * g; z = tz + (zs.z - tz) / l * g; }
+    } else {
+      const a = Math.random() * TAU, dd = Math.sqrt(Math.random()) * R * 0.55;
+      x = tx + Math.cos(a) * dd; z = tz + Math.sin(a) * dd;
+      const lim = Math.max(0, zn.r - R * 0.5), dc = Math.hypot(x - zn.x, z - zn.z);
+      if (dc > lim) { x = zn.x + (x - zn.x) * lim / dc; z = zn.z + (z - zn.z) * lim / dc; }
+    }
+    return { x: HK.r2(x), z: HK.r2(z), r: R };
+  }
+  function announce(e) {
+    const d = DEF[e.kind];
+    HK.emit('feed', d.said + ' ' + whereText(e.x, e.z) + '.');
+    HK.emit('sfx', 'alarm');
+    if (e.kind === 'pack') { HK.emit('sfx', 'howl', e.x, e.y + 1, e.z); setTimeout(() => HK.emit('sfx', 'howl', e.x + 4, e.y + 1, e.z - 3), 1100); }
+    HK.emit('arena', e);
+  }
+  // put one down right now (for testing): delay is the warning in seconds
+  A.force = function (kind, x, z, delay, r) {
+    const t = HK.Match.time(), d = DEF[kind];
+    const e = { i: events.length, kind, ta: t, ts: t + (delay == null ? d.warn : delay), te: 0, seed: 12345 + events.length * 7919, placed: false, done: false, x: 0, y: 0, z: 0, r: 0 };
+    e.te = e.ts + d.dur;
+    events.push(e);
+    place(e, x, z, r || d.r);
+    return e;
+  };
+
+  // ------------------------------------------------------------------ one simulation step
+  A.step = function (dt, t) {
+    const M = HK.Match;
+    for (let i = 0; i < events.length; i++) {
+      const e = events[i];
+      if (e.done || t < e.ta) continue;
+      if (!e.placed) {
+        if (!M.isHost || M.phase !== 'play') continue;
+        if (t > e.ta + 8) { e.done = true; continue; }       // its moment has passed (a match started part-way in)
+        const p = choose(e);
+        place(e, p.x, p.z, p.r);
+        if (M.net && M.net.arena) M.net.arena(e);
+      }
+      KIND[e.kind].step(e, dt, t, M);
+      if (t > e.te + TAIL) e.done = true;
+    }
+    // clothes that have caught carry on burning for a moment outside the fire; water puts them out
+    for (const c of M.chars) {
+      if (!(c.burnT > 0)) continue;
+      if (c.alive && (c.swimming || (W.waterDepth(c.pos.x, c.pos.z) > 0.45 && c.pos.y < W.WATER_Y + 0.1))) {
+        c.burnT = 0; c.fireIn = false;
+        HK.emit('sfx', 'douse', c.pos.x, c.pos.y + 1, c.pos.z);
+        if (c.isLocal) HK.emit('msg', 'The water puts you out.');
+        continue;
+      }
+      c.burnT -= dt;
+      if (c.burnT <= 0) c.fireIn = false;
+      if (c.owned && c.alive) c.hurt(8 * dt, { kind: 'fire', w: 'fire' }, true);
+    }
+  };
+
+  // A bolt or a vent aimed at somebody, due at time "at". The browser that looks after them decides it and tells the
+  // others (net.js, event 'zp'), so everyone sees the same warning and the same strike.
+  A.mark = function (i, x, z, at) {
+    const e = events[i];
+    if (!e || !e.placed || e.done || !(at > 0)) return;
+    if (e.kind === 'storm') {
+      const S = e.strikes;
+      let k = S.length;
+      while (k > e.si && S[k - 1].t > at) k--;
+      const s = makeStrike(x, z, at, (at * 997) | 0, 4.5);
+      s.tele = TELE_AIM;
+      S.splice(k, 0, s);
+    } else if (e.kind === 'vents' && e.vents.length < 64) {
+      W.normal(x, z, _n);
+      e.vents.push({ x, y: W.h(x, z), z, P: 0, ph: 0, nx: _n.x, ny: _n.y, nz: _n.z, st: 0, one: at });
+    }
+  };
+
+  // ------------------------------------------------------------------ what the bots and the HUD ask
+  // Is this spot inside something dangerous right now (or about to be)? Returns the event, or null.
+  A.unsafe = function (x, z, t, pad) {
+    for (let i = 0; i < events.length; i++) {
+      const e = events[i];
+      if (!e.placed || e.done || e.kind === 'pack' || t < e.ta || t > e.te) continue;
+      const dx = x - e.x, dz = z - e.z, rr = e.r + (pad || 0);
+      if (dx * dx + dz * dz > rr * rr) continue;
+      if (e.kind === 'fire' && dx * e.ux + dz * e.uz < frontAt(e, t) - BAND - 1) continue;      // already burnt: safe ground
+      return e;
+    }
+    return null;
+  };
+  // The nearest thing going on, for the HUD line and the compass (null when the arena is quiet).
+  A.nearest = function (x, z, t) {
+    let best = null, bd = 1e9;
+    for (let i = 0; i < events.length; i++) {
+      const e = events[i];
+      if (!e.placed || e.done || t < e.ta || t > e.te) continue;
+      const d = Math.hypot(e.x - x, e.z - z) - e.r;
+      if (d < bd) { bd = d; best = e; }
+    }
+    return best;
+  };
+  // A bot standing in (or just beside) something dangerous: where should it go? null when it is fine where it is.
+  // hold = true means "stay put, you are under cover" (the crows).
+  const _th = { gx: 0, gz: 0, hold: false, near: 2.5 };
+  const ESC = [0, 0.6, -0.6, 1.2, -1.2, 1.9, -1.9, Math.PI];
+  A.threat = function (c, t, zone) {
+    const e = A.unsafe(c.pos.x, c.pos.z, t, 7);
+    if (!e) return null;
+    const dx = c.pos.x - e.x, dz = c.pos.z - e.z, d = Math.hypot(dx, dz) || 1;
+    _th.hold = false; _th.near = 2.5;
+    if (e.kind === 'flock') {
+      if (W.nearestTree(c.pos.x, c.pos.z, 2.8)) { _th.hold = true; return _th; }
+      const tr = W.nearestTree(c.pos.x, c.pos.z, 24);
+      if (tr && (!zone || (Math.hypot(tr.x - zone.nx, tr.z - zone.nz) < zone.nr - 4 && Math.hypot(tr.x - zone.x, tr.z - zone.z) < zone.r - 4))) {
+        const l = Math.hypot(c.pos.x - tr.x, c.pos.z - tr.z) || 1;
+        _th.gx = tr.x + (c.pos.x - tr.x) / l * (tr.r + 0.7); _th.gz = tr.z + (c.pos.z - tr.z) / l * (tr.r + 0.7);
+        _th.near = 1.5;                          // right in under it: stopping short leaves you out in the open
+        return _th;
+      }
+    }
+    // out by the shortest way that stays inside the fog wall (and, with a fire, never back through the flames)
+    let ax = dx / d, az = dz / d;
+    if (e.kind === 'fire') { ax += e.ux * 1.3; az += e.uz * 1.3; const l = Math.hypot(ax, az) || 1; ax /= l; az /= l; }
+    const base = Math.atan2(az, ax), R = e.r + 14;
+    for (let i = 0; i < ESC.length; i++) {
+      const a = base + ESC[i], ca = Math.cos(a), sa = Math.sin(a);
+      const b = dx * ca + dz * sa, disc = b * b - (d * d - R * R), len = disc > 0 ? Math.max(6, -b + Math.sqrt(disc)) : 14;
+      const gx = c.pos.x + ca * len, gz = c.pos.z + sa * len;
+      if (zone && (Math.hypot(gx - zone.nx, gz - zone.nz) > zone.nr - 4 || Math.hypot(gx - zone.x, gz - zone.z) > zone.r - 4)) continue;
+      if (e.kind === 'fire') { if (i && ca * e.ux + sa * e.uz < -0.15) continue; }
+      else if (W.h(gx, gz) < -0.5) continue;
+      _th.gx = gx; _th.gz = gz;
+      return _th;
+    }
+    _th.gx = c.pos.x + ax * 20; _th.gz = c.pos.z + az * 20;
+    return _th;
+  };
+
+  // ================================================================== STORMFRONT
+  // Three points wander about under the cloud, and a bolt lands at each every second and a half, so the lightning
+  // "walks": you can see which way it is heading and get out of its road. A bolt goes for a tree if one is close
+  // (so trees are the worst place to shelter) and through the water if it lands in a pond.
+  const _wp = { x: 0, z: 0 };
+  function walkPos(e, k, t, o) {
+    const w = e.walk[k], u = t - e.ts, R = e.r * 0.78;
+    o.x = e.x + R * (0.7 * Math.sin(w[0] * u + w[1]) + 0.3 * Math.sin(w[2] * u + w[3]));
+    o.z = e.z + R * (0.7 * Math.cos(w[4] * u + w[5]) + 0.3 * Math.sin(w[6] * u + w[7]));
+  }
+  const groundY = (x, z) => Math.max(W.h(x, z), W.WATER_Y);
+  function strike(e, s, M) {
+    // what everyone sees and hears
+    addBolt(s.x, s.top, s.z, e.y + 84, s.sd);
+    if (s.kind !== 'water') scorchAt(s.x, s.y, s.z, s.rad * 0.4);
+    HK.emit('fx', s.kind === 'tree' ? 'wood' : s.kind === 'water' ? 'splash' : 'dust', s.x, s.top + 0.3, s.z);
+    HK.emit('fx', 'bigspark', s.x, s.top + 0.4, s.z);
+    const cam = HK.Game.camera.position, dc = Math.hypot(cam.x - s.x, cam.z - s.z);
+    A.flash = Math.max(A.flash, clamp(1.15 - dc / 190, 0, 1));
+    if (dc < 30) HK.Game.feedback('small');
+    setTimeout(() => HK.emit('sfx', 'thunder', s.x, s.top + 10, s.z), Math.min(1600, dc / 343 * 1000));      // sound takes its time
+    // what it does to the characters this browser looks after
+    for (const c of M.chars) {
+      if (!c.owned || !c.alive) continue;
+      const d = Math.hypot(c.pos.x - s.x, c.pos.z - s.z);
+      let dmg = 0;
+      if (s.kind === 'water') {
+        // the whole pond carries it
+        const wet = c.swimming || (W.waterDepth(c.pos.x, c.pos.z) > 0.25 && c.pos.y < W.WATER_Y + 0.3);
+        if (wet && d < 16) dmg = 46 * (1 - 0.4 * d / 16);
+        else if (d < 3) dmg = 12 + 24 * (1 - d / 3);
+      } else if (d < s.rad) {
+        dmg = 10 + 36 * Math.pow(1 - d / s.rad, 0.8);
+        if (s.kind === 'tree' && ((c.climb && c.climb.tree === s.tree) || (c.pos.y - s.y > 2 && d < 3.6))) dmg = 96;      // up the tree it hit
+        else if (c.crouch) dmg *= 0.5;                                                                                 // low to the ground
+      }
+      if (dmg <= 0) continue;
+      c.hurt(dmg, { kind: 'bolt', w: 'lightning', ax: s.x, az: s.z });
+      c.flashK = 1;
+      if (c.alive && c.grounded && !c.swimming && !c.sleeping) HK.Combat.setAct(c, 'stagger', { dur: 0.5 });
+      if (c.isLocal) HK.emit('msg', s.kind === 'tree' ? 'Struck! Lightning goes for the trees. Get clear of them.' : s.kind === 'water' ? 'Struck! The water carries it. Get out.' : 'Struck! Watch the ground for where the next one lands.', 'bad');
+    }
+  }
+  // a bolt due at time t: it takes the nearest tree within "snap" metres if there is one, or the pond if it lands in water
+  function makeStrike(x, z, t, sd, snap) {
+    let y, kind = 'open', rad = 3.6;
+    const tree = W.nearestTree(x, z, snap);
+    if (tree) { x = tree.x; z = tree.z; y = tree.y; kind = 'tree'; rad = 5.6; }
+    else if (W.h(x, z) < W.WATER_Y - 0.15) { y = W.WATER_Y; kind = 'water'; rad = 2.6; }
+    else y = W.h(x, z);
+    if (kind === 'water') _n.set(0, 1, 0); else W.normal(x, z, _n);
+    return { t, x, y, z, rad, kind, tree, top: tree ? y + tree.h * 0.86 : y, st: 0, sd, nx: _n.x, ny: _n.y, nz: _n.z, tele: TELE };
+  }
+  KIND.storm = {
+    prep(e) {
+      const r = HK.rng(e.seed);
+      e.walk = [];
+      for (let k = 0; k < 3; k++) e.walk.push([0.07 + r() * 0.05, r() * TAU, 0.17 + r() * 0.1, r() * TAU, 0.07 + r() * 0.05, r() * TAU, 0.17 + r() * 0.1, r() * TAU]);
+      e.strikes = [];
+      for (let k = 0; k < 3; k++) for (let tt = e.ts + 3 + k * 0.55; tt < e.te - 1; tt += 1.65) {
+        walkPos(e, k, tt, _wp);
+        const x = _wp.x + r.range(-2.2, 2.2), z = _wp.z + r.range(-2.2, 2.2), sd = (r() * 1e6) | 0;
+        e.strikes.push(makeStrike(x, z, tt, sd, 6.5));
+      }
+      e.strikes.sort((a, b) => a.t - b.t);
+      e.si = 0;
+    },
+    step(e, dt, t, M) {
+      const S = e.strikes;
+      while (e.si < S.length && S[e.si].t < t - 1) e.si++;
+      for (let i = e.si; i < S.length; i++) {
+        const s = S[i];
+        if (s.t - TELE_AIM > t) break;
+        if (s.t - s.tele > t) continue;
+        if (s.st === 0) { s.st = 1; HK.emit('sfx', 'charge', s.x, s.y + 1, s.z); }
+        if (s.st === 1 && t >= s.t) { s.st = 2; strike(e, s, M); }
+      }
+      // and it goes looking for people: every few seconds a bolt is aimed at where each contender under the cloud is
+      // standing. Trees close by, water and height draw it sooner; ducking in the open nearly hides you. There is
+      // the same ring of sparks first, so anyone who moves at once is clear of the worst of it.
+      if (t < e.ts + 2 || t > e.te - 2) return;
+      for (const c of M.chars) {
+        if (!c.owned || !c.alive) continue;
+        const dx = c.pos.x - e.x, dz = c.pos.z - e.z;
+        if (dx * dx + dz * dz > e.r * e.r) { c.zapT = 0; continue; }
+        if (!(c.zapT > 0)) { c.zapT = 3 + Math.random() * 3.5; continue; }
+        const high = c.climb || c.pos.y - W.h(c.pos.x, c.pos.z) > 2, wet = c.swimming || W.waterDepth(c.pos.x, c.pos.z) > 0.25;
+        c.zapT -= dt * (high ? 3 : wet ? 2 : W.nearestTree(c.pos.x, c.pos.z, 4.5) ? 1.6 : c.crouch ? 0.3 : 1);
+        if (c.zapT > 0) continue;
+        c.zapT = 6 + Math.random() * 4;
+        const x = HK.r2(c.pos.x), z = HK.r2(c.pos.z), at = HK.r2(t + TELE_AIM);
+        A.mark(e.i, x, z, at);
+        M.netEvent(['zp', e.i, x, z, at]);
+      }
+    },
+    draw(e, t, cam) {
+      const k = smooth(e.ta, e.ts - 2, t) * (1 - smooth(e.te, e.te + 8, t));
+      if (k <= 0.005) return;
+      const L = 0.3 + 0.7 * HK.Sky.light, fl = A.flash * (HK.settings.flash ? 1 : 0.3);
+      curtain.visible = lid.visible = true;
+      curtain.position.set(e.x, e.y - 14, e.z); curtain.scale.set(e.r, 99, e.r);
+      lid.position.set(e.x, e.y + 85, e.z); lid.scale.set(e.r * 1.5, 1, e.r * 1.5);
+      for (const u of [curtain.material.uniforms, lid.material.uniforms]) { u.k.value = k; u.t.value = t; u.fl.value = fl; u.L.value = L; }
+      const dc = Math.hypot(cam.x - e.x, cam.z - e.z), inside = smooth(e.r + 16, e.r - 12, dc) * k;
+      if (inside > A.dark) A.dark = inside;
+      // seen from outside, the cloud is a heap of dark billows over the rain (from underneath it is just a dark sky)
+      const outK = smooth(e.r - 12, e.r + 26, dc) * k;
+      if (outK > 0.02) {
+        for (let j = 0; j < 20; j++) {
+          const rim = j < 12, a = j / (rim ? 12 : 8) * TAU + hash(j, 3, 9) * 0.5 + t * 0.012, rr = e.r * (rim ? 1.08 : 0.5) * (0.8 + 0.4 * hash(j, 1, 9)), sz = e.r * (0.8 + 0.5 * hash(j, 2, 9));
+          puff(e.x + Math.cos(a) * rr, e.y + 88 + (rim ? 0 : 13) + 5 * Math.sin(t * 0.1 + j), e.z + Math.sin(a) * rr, sz, sz * 0.62, 0.075 * L + fl * 0.4, 0.09 * L + fl * 0.45, 0.115 * L + fl * 0.6, 0.92 * outK, 0, 3);
+        }
+      }
+      // where the next bolts will land: a ring of sparks the size of the danger, brighter as it charges
+      const S = e.strikes;
+      for (let i = e.si; i < S.length; i++) {
+        const s = S[i];
+        if (s.t - TELE_AIM > t) break;
+        if (s.t - s.tele > t || t >= s.t || Math.hypot(cam.x - s.x, cam.z - s.z) > 140) continue;
+        const p = clamp(1 - (s.t - t) / (s.tele || TELE), 0, 1), fk = 0.7 + 0.3 * Math.sin(t * 61 + i), n = 7, sz = 0.26 + 0.3 * p;
+        decal(s.x, s.y + 0.07, s.z, s, s.rad, 0.5, 0.75, 1, (0.5 + 0.5 * p) * fk, 1, 0.86);
+        decal(s.x, s.y + 0.06, s.z, s, s.rad * 0.95, 0.35, 0.6, 1, 0.34 * p * p, 1, 0);
+        for (let j = 0; j < n; j++) {
+          const a = j / n * TAU + t * 2.6 + i, px = s.x + Math.cos(a) * s.rad, pz = s.z + Math.sin(a) * s.rad;
+          puff(px, groundY(px, pz) + 0.25, pz, sz, sz, 0.6, 0.85, 1, (0.3 + 0.6 * p) * fk, 1);
+        }
+        for (let j = 0; j < 4; j++) {
+          const q = t * 2.2 + j / 4, ph = q - Math.floor(q);
+          puff(s.x + Math.sin(j * 2.4 + t * 9) * 0.3, s.top + 0.2 + ph * (1.2 + 2 * p), s.z + Math.cos(j * 1.7 + t * 8) * 0.3, 0.3, 0.3, 0.55, 0.8, 1, (1 - ph) * (0.3 + 0.7 * p), 1);
+        }
+      }
+    }
+  };
+
+  // ================================================================== SCALDING VENTS
+  // Cracks open across a patch of ground. Each vent rests, hisses for two seconds, then blows scalding steam for a
+  // second and a half, on its own rhythm: you can cross if you watch them.
+  let ventK = 0, ventN = 0;
+  // what a vent is doing at t: 0 resting, 1 hissing, 2 blowing (ventK = how far through that it is, ventN = which time round)
+  function ventAt(e, v, t) {
+    const u = t - e.ts;
+    ventK = 0;
+    if (v.one) {
+      // one that opened under somebody: a hiss, one blast, and then it is just a hole
+      const d = t - v.one;
+      ventN = 0;
+      if (d >= 0 && d < 1.5) { ventK = d / 1.5; return 2; }
+      if (d < 0 && d > -2.3) { ventK = 1 + d / 2.3; return 1; }
+      return 0;
+    }
+    if (u < 0) return 0;
+    const c = u / v.P + v.ph, left = (1 - (c - Math.floor(c))) * v.P;      // seconds until this round ends
+    if (left >= 3.4) return 0;
+    const hs = u - (3.4 - left);                                            // when this round's hiss began
+    if (hs < 0.2 || hs > e.te - e.ts - 3.4) return 0;                       // every blow gets its full warning, and finishes
+    ventN = Math.floor(c);
+    if (left < 1.5) { ventK = 1 - left / 1.5; return 2; }
+    ventK = 1 - (left - 1.5) / 1.9;
+    return 1;
+  }
+  const _n = new THREE.Vector3();
+  KIND.vents = {
+    prep(e) {
+      const r = HK.rng(e.seed), n = Math.round(clamp(e.r * e.r / 100, 8, 22));
+      e.vents = [];
+      for (let k = 0; k < n * 16 && e.vents.length < n; k++) {
+        const a = r() * TAU, d = Math.sqrt(r()) * (e.r - 2.5), P = 5.4 + r() * 2.8, ph = r();
+        const x = e.x + Math.cos(a) * d, z = e.z + Math.sin(a) * d, h = W.h(x, z);
+        if (h < 0.35 || W.nearestTree(x, z, 1.4)) continue;
+        let ok = true;
+        for (const v of e.vents) if (Math.hypot(v.x - x, v.z - z) < 6.5) { ok = false; break; }
+        if (!ok) continue;
+        W.normal(x, z, _n);
+        e.vents.push({ x, y: h, z, P, ph, nx: _n.x, ny: _n.y, nz: _n.z, st: 0 });
+      }
+    },
+    step(e, dt, t, M) {
+      if (t < e.ts || t > e.te + 0.2) return;
+      for (let i = 0; i < e.vents.length; i++) {
+        const v = e.vents[i], st = ventAt(e, v, t), n = ventN;
+        if (st !== v.st) {
+          v.st = st;
+          if (st === 1) HK.emit('sfx', 'hiss', v.x, v.y + 0.5, v.z);
+          else if (st === 2) { HK.emit('sfx', 'geyser', v.x, v.y + 1, v.z); HK.emit('fx', 'dust', v.x, v.y + 0.2, v.z); }
+        }
+        if (st !== 2) continue;
+        for (const c of M.chars) {
+          if (!c.owned || !c.alive) continue;
+          const dx = c.pos.x - v.x, dz = c.pos.z - v.z, up = c.pos.y - v.y;
+          if (dx * dx + dz * dz > 2.4 * 2.4 || up < -1.5 || up > 9) continue;
+          const key = e.i * 100000 + i * 1000 + (n % 1000);
+          if (c.ventHit !== key) {
+            // caught as it blows: scalded and thrown
+            c.ventHit = key;
+            c.hurt(14, { kind: 'vent', w: 'a vent', ax: v.x, az: v.z });
+            if (c.alive && !c.swimming) { c.vel.y = Math.max(c.vel.y, 7.2); c.grounded = false; c.vel.x += dx * 1.2; c.vel.z += dz * 1.2; }
+            if (c.isLocal) HK.emit('msg', 'Scalded! Listen for the hiss and keep off the vents.', 'bad');
+          } else c.hurt(24 * dt, { kind: 'vent', w: 'a vent' }, true);
+        }
+      }
+      // the ground also splits under anyone who lingers: a new vent opens where they are heading, hisses, and blows
+      if (t < e.ts + 1 || t > e.te - 4) return;
+      for (const c of M.chars) {
+        if (!c.owned || !c.alive || c.swimming) continue;
+        const dx = c.pos.x - e.x, dz = c.pos.z - e.z;
+        if (dx * dx + dz * dz > e.r * e.r) { c.ventT = 0; continue; }
+        if (!(c.ventT > 0)) { c.ventT = 2 + Math.random() * 3; continue; }
+        c.ventT -= dt;
+        if (c.ventT > 0 || !c.grounded) continue;
+        const x = HK.r2(c.pos.x + c.vel.x * 0.5), z = HK.r2(c.pos.z + c.vel.z * 0.5), at = HK.r2(t + 2.3);
+        if (W.h(x, z) < 0.3) continue;
+        c.ventT = 5 + Math.random() * 3.5;
+        A.mark(e.i, x, z, at);
+        M.netEvent(['zp', e.i, x, z, at]);
+      }
+    },
+    draw(e, t, cam) {
+      const fadeAll = smooth(e.ta, e.ta + 3, t) * (1 - smooth(e.te + 4, e.te + 14, t));
+      if (fadeAll <= 0.005) return;
+      const L = lightK(), low = lowQ();
+      for (let i = 0; i < e.vents.length; i++) {
+        const v = e.vents[i], dc = Math.hypot(cam.x - v.x, cam.z - v.z);
+        if (dc > 230) continue;
+        const st = ventAt(e, v, t), k = ventK, fade = fadeAll * (v.one ? smooth(v.one - 2.3, v.one - 1.9, t) : 1);
+        // the mouth: cracked black ground with a pale crust round the hole, and a glow down in it that builds before it blows
+        decal(v.x, v.y + 0.04, v.z, v, 2.6, 0.016, 0.014, 0.013, 0.9 * fade, 0, 0, 4);
+        decal(v.x, v.y + 0.05, v.z, v, 1.15, 0.5 * L, 0.47 * L, 0.36 * L, 0.6 * fade, 0, 0.5);
+        const glow = st === 1 ? (0.35 + 0.65 * k) * (0.75 + 0.25 * Math.sin(t * 38 + i)) : st === 2 ? 1 : 0.16 + 0.05 * Math.sin(t * 2 + i);
+        decal(v.x, v.y + 0.06, v.z, v, 0.75, 1, 0.42, 0.06, 0.95 * glow * fade, 1, 0);
+        if (st === 2) {
+          // the jet, the head of steam it throws up, and a skirt of spray round the mouth
+          const env = Math.min(1, k * 7) * (1 - smooth(0.74, 1, k)), H = 10.5 * (0.35 + 0.65 * Math.min(1, k * 5));
+          puff(v.x, v.y + H * 0.5 - 0.2, v.z, 4.4, H, 0.9 * L, 0.94 * L, 0.97 * L, 0.95 * env * fade, 0, 2);
+          if (dc < 160) {
+            const n = dc < 70 && !low ? 9 : 5;
+            for (let j = 0; j < n; j++) {
+              const q = t * 1.1 + j / n, ph = q - Math.floor(q), sd = Math.floor(q) * 7 + j, a2 = hash(sd, i, 1) * TAU, sp = 0.6 + ph * 3.2;
+              puff(v.x + Math.cos(a2) * sp, v.y + H * (0.6 + 0.55 * ph), v.z + Math.sin(a2) * sp, 2.8 + ph * 4.4, 2.8 + ph * 4.4, 0.92 * L, 0.95 * L, 0.97 * L, 0.8 * (1 - ph) * env * fade, 0, 3);
+            }
+            for (let j = 0; j < 5; j++) {
+              const q = t * 1.9 + j / 5, ph = q - Math.floor(q), a2 = j / 5 * TAU + Math.floor(q) * 2.4, sp = 0.5 + ph * 2.6;
+              puff(v.x + Math.cos(a2) * sp, v.y + 0.5 + ph * 0.7, v.z + Math.sin(a2) * sp, 1.3 + ph * 1.8, 1.1 + ph * 1.3, 0.9 * L, 0.93 * L, 0.96 * L, 0.65 * (1 - ph) * env * fade, 0, 3);
+            }
+          }
+        } else if (st === 1) {
+          // spitting: short jets and quick steam, harder as it builds
+          const fl = 0.55 + 0.45 * Math.sin(t * 31 + i * 1.7);
+          puff(v.x, v.y + 0.6 + 0.9 * k, v.z, 0.9 + 0.5 * k, 1.4 + 2.2 * k, 0.9 * L, 0.94 * L, 0.97 * L, (0.35 + 0.5 * k) * fl * fade, 0, 2);
+          if (dc < 150) for (let j = 0; j < 4; j++) {
+            const q = t * 1.2 + j / 4, ph = q - Math.floor(q);
+            puff(v.x + Math.sin(j * 2.1 + Math.floor(q)) * 0.3, v.y + 0.3 + ph * (2 + 2.5 * k), v.z + Math.cos(j * 1.3 + Math.floor(q)) * 0.3, 0.7 + ph * 1.5, 0.7 + ph * 1.5, 0.9 * L, 0.93 * L, 0.96 * L, 0.42 * (1 - ph) * (0.4 + 0.6 * k) * fade, 0, 3);
+          }
+        } else if (dc < 190) {
+          // at rest: a lazy thread of steam, so the whole field can be seen smoking from a way off
+          for (let j = 0; j < 2; j++) {
+            const q = t * 0.22 + v.ph + j * 0.5, ph = q - Math.floor(q);
+            puff(v.x + ph * 1.4, v.y + 0.3 + ph * 4.6, v.z + ph * 0.5, 0.7 + ph * 1.9, 0.7 + ph * 1.9, 0.88 * L, 0.91 * L, 0.94 * L, 0.24 * (1 - ph) * Math.min(1, ph * 6) * fade, 0, 3);
+          }
+        }
+      }
+    }
+  };
+
+  // ================================================================== WILDFIRE
+  // A line of fire crosses the patch from one side to the other, a little slower than a walk. Stand in it and you
+  // burn, and go on burning for a moment afterwards. Water is safe; ground it has already crossed is safe. What it
+  // crosses stays burnt for the rest of the match (world.js): black ground, no grass, charred trees.
+  const TREE_BURN = 11;           // seconds a tree burns once the fire reaches it
+  const WX = 0.92, WZ = 0.38;     // the way the smoke leans
+  const FAR = { x: 1e6, y: 0, z: 1e6 };
+  let burnSlot = 0;
+  function frontAt(e, t) { return t < e.ts ? -e.r + 2 * smooth(e.ta, e.ts, t) : -e.r + 2 + (t - e.ts) * e.v; }
+  A.frontAt = frontAt;
+  function inFlames(e, x, z, t) {
+    const px = x - e.x, pz = z - e.z;
+    if (px * px + pz * pz > e.r * e.r) return false;
+    const q = px * e.ux + pz * e.uz, s = frontAt(e, t);
+    return q <= s + 0.5 && q >= s - BAND && W.h(x, z) > W.WATER_Y - 0.3;
+  }
+  KIND.fire = {
+    prep(e) {
+      const r = HK.rng(e.seed), a = r() * TAU;
+      e.ux = Math.cos(a); e.uz = Math.sin(a);
+      const dur = clamp(2 * e.r / 2.6, 20, 44);
+      e.v = 2 * e.r / dur;
+      e.te = e.ts + (2 * e.r + BAND) / e.v;            // until the last of it has burnt out at the far edge
+      e.slot = burnSlot++ & 1;
+      e.sites = [];
+      const G = 4.2;
+      for (let gx = -e.r; gx <= e.r; gx += G) for (let gz = -e.r; gz <= e.r; gz += G) {
+        const jx = r(), jz = r(), h1 = r(), h2 = r(), px = gx + (jx - 0.5) * 3.2, pz = gz + (jz - 0.5) * 3.2;
+        if (px * px + pz * pz > e.r * e.r) continue;
+        const x = e.x + px, z = e.z + pz, y = W.h(x, z);
+        if (y < W.WATER_Y + 0.05) continue;
+        W.normal(x, z, _n);
+        e.sites.push({ x, y, z, q: px * e.ux + pz * e.uz, h1, h2, nx: _n.x, ny: _n.y, nz: _n.z });
+      }
+      // everything standing in its way
+      e.trees = []; e.bushes = [];
+      for (const tr of W.trees) { const dx = tr.x - e.x, dz = tr.z - e.z; if (dx * dx + dz * dz < e.r * e.r) e.trees.push({ t: tr, q: dx * e.ux + dz * e.uz, k: -1 }); }
+      for (const b of W.bushes) { const dx = b.x - e.x, dz = b.z - e.z; if (dx * dx + dz * dz < e.r * e.r) e.bushes.push({ b, q: dx * e.ux + dz * e.uz, k: -1 }); }
+      // someone who only hears of it after it has burnt out (they joined late) still sees what it left behind
+      if (HK.Match.time() > e.te + TAIL - 2) KIND.fire.draw(e, e.te + TAIL - 2, FAR);
+    },
+    step(e, dt, t, M) {
+      if (t < e.ts || t > e.te) return;
+      for (const c of M.chars) {
+        if (!c.alive) continue;
+        if (!inFlames(e, c.pos.x, c.pos.z, t) || c.pos.y - W.h(c.pos.x, c.pos.z) > 14) { if (!(c.burnT > 0)) c.fireIn = false; continue; }
+        c.burnT = 2.4;
+        if (!c.owned) continue;
+        if (!c.fireIn) {
+          c.fireIn = true;
+          c.hurt(6, { kind: 'fire', w: 'fire', ax: c.pos.x - e.ux * 3, az: c.pos.z - e.uz * 3 });
+          if (c.isLocal) HK.emit('msg', 'You are burning! Get out of the flames, or into water.', 'bad');
+        } else c.hurt(18 * dt, { kind: 'fire', w: 'fire' }, true);
+      }
+      // the roar, from wherever the front is nearest the listener
+      e.snd = (e.snd || 0) - dt;
+      if (e.snd <= 0) {
+        e.snd = 0.3 + Math.random() * 0.22;
+        const cam = HK.Game.camera.position, s = clamp(frontAt(e, t) - 2, -e.r, e.r), half = Math.sqrt(Math.max(0, e.r * e.r - s * s));
+        const wq = clamp((cam.x - e.x) * -e.uz + (cam.z - e.z) * e.ux, -half, half), fx = e.x + e.ux * s - e.uz * wq, fz = e.z + e.uz * s + e.ux * wq;
+        HK.emit('sfx', 'fire', fx, groundY(fx, fz) + 1, fz);
+      }
+    },
+    draw(e, t, cam) {
+      const s = frontAt(e, t), v = e.v;
+      W.setBurn(e.slot, e.x, e.z, e.r, s - 0.6, e.ux, e.uz);
+      // trees and bushes blacken as they burn (in steps, so their colours are only sent to the card when they change)
+      for (let i = 0; i < e.trees.length; i++) {
+        const tr = e.trees[i], k = Math.round(clamp((s - tr.q) / v / (TREE_BURN * 0.75), 0, 1) * 6) / 6;
+        if (k !== tr.k) { tr.k = k; if (k > (tr.t.charK || 0)) W.charTree(tr.t, k); }
+      }
+      for (let i = 0; i < e.bushes.length; i++) {
+        const bu = e.bushes[i], k = Math.round(clamp((s - bu.q) / v / 2.5, 0, 1) * 3) / 3;
+        if (k !== bu.k) { bu.k = k; if (k > (bu.b.charK || 0)) W.charBush(bu.b, k); }
+      }
+      if (Math.hypot(cam.x - e.x, cam.z - e.z) > e.r + 260) return;
+      const L = lightK(), out = 1 - smooth(e.te, e.te + 20, t), low = lowQ();
+      // the ground alight: tall flames along the leading edge, dying back to nothing behind it
+      for (let i = 0; i < e.sites.length; i++) {
+        const st = e.sites[i], b = (s - st.q) / BAND;        // below 0 not yet alight, 0..1 burning, above 1 burnt
+        if (b < 0) continue;
+        const age = (b - 1) * BAND / v;                      // seconds since it burnt out
+        if (age > 16) continue;
+        const dc = Math.hypot(cam.x - st.x, cam.z - st.z);
+        if (dc > 200) continue;
+        if (b <= 1) {
+          const lead = 1 - smooth(0.04, 0.8, b), n = low ? 1 : dc < 60 ? 3 : dc < 120 ? 2 : 1;
+          for (let j = 0; j < n; j++) {
+            const q = t * (1.15 + 0.3 * st.h1) + st.h2 * 5 + j * 0.5, ph = q - Math.floor(q), sd = Math.floor(q), grow = Math.sin(Math.PI * Math.pow(ph, 0.6));
+            const hh = (1 + 4.1 * lead) * (0.5 + 0.5 * grow) * (0.8 + 0.45 * hash(sd, i, 5 + j)), ww = (1.5 + 1.1 * lead) * (n === 1 ? 1.5 : 1);
+            flame(st.x + (hash(sd, i, 3 + j) - 0.5) * 2.8, st.y - 0.15, st.z + (hash(sd, i, 7 + j) - 0.5) * 2.8, ww, hh, Math.min(1, grow * 2.5), 1);
+          }
+          decal(st.x, st.y + 0.05, st.z, st, 3.6, 1, 0.2, 0.012, 0.3 * (0.45 + 0.55 * lead), 1, 0);
+          if (dc < 70) {
+            const q = t * 0.8 + st.h2 * 5, ph = q - Math.floor(q), sd = Math.floor(q);
+            puff(st.x + (hash(sd, i, 11) - 0.5) * 2 + ph * 2.5, st.y + 0.5 + ph * 7, st.z + (hash(sd, i, 12) - 0.5) * 2 + ph, 0.13, 0.13, 1, 0.45, 0.06, 1 - ph, 1);
+          }
+        }
+        // smoke rolling up off it, leaning with the wind
+        if (dc < 150 && (b <= 1 || !(i & 1)) && (!low || !(i & 3))) {
+          const q = t * 0.2 + st.h1 * 3, ph = q - Math.floor(q), hot = b <= 1 ? 1 - ph : 0, g = 0.075 * L + 0.012;
+          const sk = (b <= 1 ? 0.55 + 0.45 * b : 1 - smooth(4, 16, age)) * out;
+          puff(st.x + WX * ph * 7, st.y + 2 + ph * 15, st.z + WZ * ph * 7, 2.6 + ph * 6.5, 2.6 + ph * 6.5, g + 0.07 * hot, g + 0.02 * hot, g, 0.5 * sk * (1 - ph) * Math.min(1, ph * 7), 0, 3);
+        }
+      }
+      // trees: fire climbs the trunk, takes the crown, and leaves it black and smoking
+      for (let i = 0; i < e.trees.length; i++) {
+        const tr = e.trees[i], u = (s - tr.q) / v;
+        if (u < 0 || u > TREE_BURN + 14) continue;
+        const T = tr.t, dc = Math.hypot(cam.x - T.x, cam.z - T.z);
+        if (dc > 210) continue;
+        const env = smooth(0, 1.6, u) * (1 - smooth(TREE_BURN - 4, TREE_BURN, u));
+        if (env > 0.01) {
+          const n = dc < 70 && !low ? 6 : dc < 140 ? 4 : 2, climb = smooth(0, 3.5, u), ch = T.h * 0.3;
+          for (let j = 0; j < n; j++) {
+            const q = t * (1 + 0.17 * j) + i * 0.37 + j * 0.31, ph = q - Math.floor(q), sd = Math.floor(q), grow = Math.sin(Math.PI * Math.pow(ph, 0.6));
+            // the first is at the foot of the trunk; the rest are up in the crown, once the fire has climbed that far
+            // (out on the surface of the crown, where they can be seen, and off the top of it)
+            const up = j === 0 ? 0.02 : (0.5 + 0.36 * hash(sd, i, 20 + j)) * climb, rad = j === 0 ? 0.5 : T.h * 0.2, an = hash(sd, i, 30 + j) * TAU;
+            const hh = (j === 0 ? 3 : ch * 1.4) * (0.55 + 0.45 * grow) * env, ww = (j === 0 ? 2 : ch * 0.85) * (n < 6 ? 1.25 : 1);
+            flame(T.x + Math.cos(an) * rad, T.y + T.h * up, T.z + Math.sin(an) * rad, ww, hh, Math.min(1, grow * 2.5) * env, 1);
+          }
+          if (dc < 110) decal(T.x, T.y + 0.06, T.z, null, 4.5, 1, 0.2, 0.012, 0.3 * env, 1, 0);
+        }
+        if (dc < 170 && (!low || !(i & 1))) {
+          const q = t * 0.17 + i * 0.61, ph = q - Math.floor(q), sk = smooth(0, 2, u) * (1 - smooth(TREE_BURN + 4, TREE_BURN + 14, u)) * out, g = 0.07 * L + 0.012;
+          puff(T.x + WX * ph * 9, T.y + T.h * 0.8 + ph * 16, T.z + WZ * ph * 9, 3 + ph * 7, 3 + ph * 7, g + 0.05 * env, g + 0.015 * env, g, 0.5 * sk * (1 - ph) * Math.min(1, ph * 7), 0, 3);
+        }
+      }
+      // the column of smoke over it, which is how you find a fire from the far side of the arena
+      if (t < e.te + 8) {
+        const sc = clamp(s, -e.r, e.r), cx = e.x + e.ux * sc, cz = e.z + e.uz * sc, g = 0.06 * L + 0.012, kk = smooth(e.ta, e.ts, t) * (1 - smooth(e.te - 2, e.te + 8, t));
+        for (let j = 0; j < 7; j++) {
+          const q = t * 0.06 + j / 7, ph = q - Math.floor(q);
+          puff(cx + WX * ph * 40 + Math.sin(j * 2.3) * 10, e.y + 8 + ph * 78, cz + WZ * ph * 40 + Math.cos(j * 1.7) * 10, 16 + ph * 38, 16 + ph * 38, g, g, g, 0.5 * kk * (1 - ph) * Math.min(1, ph * 5), 0, 3);
+        }
+      }
+    }
+  };
+
+  // ================================================================== CARRION FLOCK
+  // Crows wheel over a patch of forest and mob anyone standing in the open under them. A tree overhead (within three
+  // and a half metres of a trunk) or deep water is cover; ducking, a raised guard and a swung weapon all buy a little.
+  const NB = 210;
+  const vict = [null, null, null, null, null, null, null];
+  const _b0 = { x: 0, y: 0, z: 0, s: 0 }, _b1 = { x: 0, y: 0, z: 0, s: 0 };
+  function exposed(e, c) {
+    const dx = c.pos.x - e.x, dz = c.pos.z - e.z;
+    return dx * dx + dz * dz < e.r * e.r && !c.swimming && !W.nearestTree(c.pos.x, c.pos.z, 3.5);
+  }
+  // where bird j is at time t: one of a great wheel of birds all turning the same way over the patch, lower in the
+  // middle than at the rim; or (blended in) swirling round the head of whoever it is mobbing
+  function bird(e, j, t, o) {
+    const h1 = hash(j, 1, e.seed & 1023), h2 = hash(j, 2, 77), h3 = hash(j, 3, 77);
+    const drop = smooth(-3, 3, t - e.ts), leave = smooth(e.te, e.te + 7, t);
+    const rho = e.r * (0.1 + 0.84 * Math.sqrt(h1)) * (1.25 - 0.25 * drop + 0.9 * leave) * (1 + 0.1 * Math.sin(t * 0.45 + j * 0.9));
+    const a = h3 * TAU + (6.5 + 3.5 * h2) / Math.max(9, rho) * t + 0.3 * Math.sin(t * 0.7 + j);
+    o.x = e.x + Math.cos(a) * rho; o.z = e.z + Math.sin(a) * rho;
+    o.y = Math.max(e.y + 7 + 8 * h2 + 11 * rho / e.r, W.h(o.x, o.z) + 6) + (1 - drop) * 16 + leave * 30 + 1.8 * Math.sin(t * 0.8 + j * 1.7);
+    o.s = smooth(e.ta, e.ta + 4, t) * (1 - leave);
+    const v = vict[j % 7];
+    if (v && j % 3 !== 2) {
+      const m = smooth(0, 1, v.mobK);
+      if (m > 0) {
+        const a2 = t * (4 + 2 * h2) * (j & 1 ? 1 : -1) + h3 * TAU, rr = 0.55 + 1.7 * (0.5 + 0.5 * Math.sin(t * 1.9 + j));
+        o.x = lerp(o.x, v.pos.x + Math.cos(a2) * rr, m); o.z = lerp(o.z, v.pos.z + Math.sin(a2) * rr, m);
+        o.y = lerp(o.y, v.pos.y + 1.6 + 0.85 * Math.sin(t * 2.7 + j * 2.3), m);
+      }
+    }
+  }
+  KIND.flock = {
+    prep(e) { e.y = W.h(e.x, e.z); },
+    step(e, dt, t, M) {
+      const active = t >= e.ts && t <= e.te;
+      e.caw = (e.caw || 0) - dt;
+      if (e.caw <= 0 && t < e.te + 3) {
+        e.caw = active ? 0.3 + Math.random() * 0.7 : 0.7 + Math.random() * 1.3;
+        bird(e, (Math.random() * NB) | 0, t, _b0);
+        HK.emit('sfx', 'caw', _b0.x, _b0.y, _b0.z);
+      }
+      for (const c of M.chars) {
+        const ex = active && c.alive && exposed(e, c);
+        let k = clamp((c.mobK || 0) + (ex ? dt / 1.5 : -dt / 0.7), 0, 1);
+        if (c.act.type === 'attack' && k > 0.45) k = 0.45;        // a swing scatters them for a moment
+        c.mobK = k;
+        if (!c.owned || !ex || k < 1) continue;
+        const m = (c.crouch ? 0.6 : 1) * (c.act.type === 'guard' ? 0.6 : 1);
+        c.hurt(3 * m * dt, { kind: 'flock', w: 'crows' }, true);
+        c.mobT = (c.mobT || 0) - dt;
+        if (c.mobT > 0) continue;
+        c.mobT = 0.8;
+        const a = Math.random() * TAU;
+        c.hurt(3 * m, { kind: 'flock', w: 'crows', ax: c.pos.x + Math.sin(a) * 2, az: c.pos.z + Math.cos(a) * 2 });
+        HK.emit('fx', 'blood', c.pos.x, c.pos.y + 1.5, c.pos.z, 0, 0.3, 0);
+        HK.emit('sfx', 'flutter', c.pos.x, c.pos.y + 1.6, c.pos.z);
+        if (c.isLocal && !e.told) { e.told = true; HK.emit('msg', 'The crows are on you. Get under a tree!', 'bad'); }
+      }
+    },
+    draw(e, t) {
+      if (t > e.te + 8) return;
+      const M = HK.Match;
+      for (let i = 0; i < 7; i++) vict[i] = null;
+      for (let i = 0, nv = 0; i < M.chars.length && nv < 7; i++) { const c = M.chars[i]; if (c.mobK > 0.02 && !c.hidden) vict[nv++] = c; }
+      const n = lowQ() ? 100 : NB;
+      for (let j = 0; j < n && nB < NB; j++) {
+        bird(e, j, t, _b0);
+        if (_b0.s < 0.03) continue;
+        bird(e, j, t + 0.06, _b1);
+        _f.set(_b1.x - _b0.x, _b1.y - _b0.y, _b1.z - _b0.z);
+        if (_f.lengthSq() < 1e-8) _f.set(0, 0, 1);
+        _f.normalize();
+        _r.set(_f.z, 0, -_f.x);
+        if (_r.lengthSq() < 1e-6) _r.set(1, 0, 0);
+        _r.normalize(); _u.crossVectors(_f, _r);
+        // wings: the tips sit above the body in the model, so squashing it up and down is a wing beat (with glides)
+        const hq = hash(j, 5, 1), gl = ((t * 0.4 + hq) % 1) < 0.22 ? 0.22 : 1, flap = Math.sin(t * (17 + 8 * hq) + j) * gl, sc = _b0.s * (1.25 + 0.6 * hq);
+        _m.makeBasis(_r.multiplyScalar(sc), _u.multiplyScalar(sc * flap), _f.multiplyScalar(sc)).setPosition(_b0.x, _b0.y, _b0.z);
+        birdIM.setMatrixAt(nB++, _m);
+      }
+    }
+  };
+
+  // ================================================================== HUNTING PACK
+  // Hounds (ai.js): bigger and blacker than the wolves, let out together a little way from someone. For a minute they
+  // run down whoever is nearest on the ground, day or night; after that they are just more wolves in the forest.
+  KIND.pack = {
+    prep() {},
+    step(e, dt, t, M) {
+      if (!M.isHost || e.spawned || t < e.ts) return;
+      e.spawned = true;
+      if (t > e.ts + 20) return;
+      let alive = 0;
+      for (const c of M.chars) if (c.alive && c.present) alive++;
+      const cnt = alive <= 4 ? 2 : alive <= 8 ? 3 : 4;
+      for (let k = 0; k < cnt; k++) {
+        const id = 'h' + (e.i * 10 + k);
+        if (M.byId(id)) continue;
+        const a = HK.AI.makeAnimal(id, 'hound', e.x + (Math.random() - 0.5) * 7, e.z + (Math.random() - 0.5) * 7, true);
+        a.ai.pack = 40 + e.i; a.ai.hunt = e.te; a.ai.hx = e.x; a.ai.hz = e.z;
+        M.addAnimal(a);
+      }
+      HK.emit('sfx', 'howl', e.x, e.y + 1, e.z);
+    },
+    draw() {}
+  };
+
+  // ================================================================== drawing
+  // Soft round sprites ("puffs": steam, smoke, flame, sparks), flat ones laid on the ground ("decals": scorch marks,
+  // vent mouths, firelight), the crows, the rain, the storm's curtain and cloud, and the bolts. Puffs and decals are
+  // worked out afresh every frame from the time alone, so there is nothing to keep in step between browsers.
+  const MAXP = 1500, MAXD = 320;
+  let puffMesh = null, decMesh = null, birdIM = null, rain = null, curtain = null, lid = null, boltMesh = null;
+  let pPos, pPar, pCol, dPos, dPar, dCol, dNrm, nP = 0, nD = 0, nB = 0, boltPos, boltCol;
+  const bolts = [], scorch = [], BURN_AT = ['chest', 'hips', 'haL', 'haR', 'knL', 'knR'];
+  let scorchI = 0;
+  const _m = new THREE.Matrix4(), _f = new THREE.Vector3(), _r = new THREE.Vector3(), _u = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color(), _c2 = new THREE.Color();
+  const cStorm = col(0x4a535f), cStormTop = col(0x232a33);
+  const lightK = () => (0.14 + 0.86 * HK.Sky.light) * (1 - 0.35 * A.dark);
+  const lowQ = () => { const q = HK.settings.quality; return q === 'low' || (q === 'auto' && HK.isTouch); };
+
+  // One sprite, always turned to the camera. add: 0 covers what is behind it (smoke, steam), 1 adds its light to it
+  // (sparks, glows), anything between is a bit of both (flame). shape: 0 a soft round glow, 1 a tongue of flame,
+  // 2 a jet, 3 a billow (smoke or steam: a lumpy edge, lit from above).
+  // What covers is lit like the world; what glows is given as the colour it should be on the screen.
+  function puff(x, y, z, sx, sy, r, g, b, a, add, shape) {
+    if (nP >= MAXP || a <= 0.004) return;
+    let o = nP * 3;
+    pPos[o] = x; pPos[o + 1] = y; pPos[o + 2] = z;
+    o = nP * 4;
+    pCol[o] = r; pCol[o + 1] = g; pCol[o + 2] = b; pCol[o + 3] = shape || 0;
+    pPar[o] = sx; pPar[o + 1] = sy; pPar[o + 2] = a; pPar[o + 3] = add;
+    nP++;
+  }
+  // a tongue of flame standing on (x, y, z): w wide and h tall; k dims it (1 is full)
+  function flame(x, y, z, w, h, a, k) { puff(x, y + h * 0.46, z, w, h, k, k, k, a, 0.3, 1); }
+  // A sprite lying on the ground. n: anything with nx, ny, nz (the slope there), or null for flat. shape: 0 a soft
+  // disc (a ring, if "inner" is above 0), 4 a ragged star (cracked or blasted ground; "inner" 0..1 shortens its points).
+  function decal(x, y, z, n, rad, r, g, b, a, add, inner, shape) {
+    if (nD >= MAXD || a <= 0.004) return;
+    let o = nD * 3;
+    dPos[o] = x; dPos[o + 1] = y; dPos[o + 2] = z;
+    dNrm[o] = n ? n.nx : 0; dNrm[o + 1] = n ? n.ny : 1; dNrm[o + 2] = n ? n.nz : 0;
+    o = nD * 4;
+    dCol[o] = r; dCol[o + 1] = g; dCol[o + 2] = b; dCol[o + 3] = shape || 0;
+    dPar[o] = rad; dPar[o + 1] = inner; dPar[o + 2] = a; dPar[o + 3] = add;
+    nD++;
+  }
+  function scorchAt(x, y, z, rad) {
+    W.normal(x, z, _n);
+    const s = { x, y, z, nx: _n.x, ny: _n.y, nz: _n.z, r: rad, t0: HK.Match.time() };
+    if (scorch.length < 36) scorch.push(s); else { scorch[scorchI] = s; scorchI = (scorchI + 1) % 36; }
+  }
+  // a bolt from the cloud to (x, y0, z): a jagged ribbon with two forks, turned to face the camera as it is made
+  function addBolt(x, y0, z, y1, sd) {
+    const cam = HK.Game.camera.position, r = HK.rng(sd), N = 13, H = y1 - y0, ox = r.range(-12, 12), oz = r.range(-12, 12), pts = [], segs = [];
+    for (let i = 0; i <= N; i++) {
+      const f = i / N, wob = Math.pow(Math.sin(f * Math.PI), 0.6) * 2.4 + 0.25;
+      pts.push(new THREE.Vector3(x + ox * f + (i && i < N ? r.range(-wob, wob) : 0), y0 + H * f, z + oz * f + (i && i < N ? r.range(-wob, wob) : 0)));
+    }
+    for (let i = 0; i < N; i++) segs.push([pts[i], pts[i + 1], 1]);
+    for (let k = 0; k < 2; k++) {
+      let p = pts[4 + Math.floor(r() * 6)];
+      const ax = r.range(-1, 1), az = r.range(-1, 1);
+      for (let i = 0; i < 4; i++) { const q = new THREE.Vector3(p.x + ax * 3 + r.range(-1.2, 1.2), p.y - 3 - r() * 3, p.z + az * 3 + r.range(-1.2, 1.2)); segs.push([p, q, 0.5 - i * 0.08]); p = q; }
+    }
+    const v = new Float32Array(segs.length * 36), k = new Float32Array(segs.length * 12);
+    let o = 0, ko = 0;
+    for (let layer = 0; layer < 2; layer++) for (const sg of segs) {
+      const a = sg[0], b = sg[1], w = (layer ? 1.7 : 0.26) * sg[2];
+      _a.subVectors(b, a); _b.subVectors(cam, a); _s.crossVectors(_a, _b);
+      if (_s.lengthSq() < 1e-8) _s.set(1, 0, 0);
+      _s.normalize().multiplyScalar(w * 0.5);
+      const put = (p, sgn) => { v[o++] = p.x + _s.x * sgn; v[o++] = p.y + _s.y * sgn; v[o++] = p.z + _s.z * sgn; k[ko++] = layer ? 0.1 : 1; };
+      put(a, -1); put(a, 1); put(b, 1); put(a, -1); put(b, 1); put(b, -1);
+    }
+    bolts.push({ v, k, n: segs.length * 12, t0: HK.Match.time() });
+    if (bolts.length > 4) bolts.shift();
+  }
+
+  const FRAG = [
+    'varying vec2 vUv; varying vec4 vC; varying float vAdd; varying float vIn; varying float vShape; varying float vPh;',
+    '#include <fog_pars_fragment>',
+    'void main(){',
+    '  vec2 q = vUv - 0.5;',
+    '  vec3 c = vC.rgb;',
+    '  float a;',
+    '  if (vShape < 0.5) {',
+    '    float d = length(q) * 2.0;',
+    '    a = smoothstep(1.0, 0.2, d) * smoothstep(vIn - 0.25, vIn, d + 0.0001);',
+    '  } else if (vShape < 1.5) {',
+    // a tongue of flame: broad at the foot, drawn up to a point that wanders; red at the edge, orange, pale at the heart
+    '    float y = vUv.y, x = q.x * 2.0;',
+    '    x -= (sin(y * 4.0 + vPh) * 0.24 + sin(y * 9.0 - vPh * 1.6) * 0.09) * y;',
+    '    float w = pow(max(1.0 - y, 0.0), 0.7) * smoothstep(-0.02, 0.16, y) * 0.76;',
+    '    float e = abs(x) / max(w, 0.0001);',
+    '    a = 1.0 - smoothstep(0.72, 1.0, e);',
+    '    float heat = clamp((1.0 - e) * (1.0 - y * 0.8), 0.0, 1.0);',
+    '    c = mix(vec3(0.69, 0.034, 0.003), vec3(1.0, 0.2, 0.008), smoothstep(0.04, 0.3, heat));',
+    '    c = mix(c, vec3(1.0, 0.78, 0.3), smoothstep(0.36, 0.78, heat)) * vC.rgb;',
+    '  } else if (vShape < 2.5) {',
+    // a jet: narrow at the mouth and opening out, streaked, torn off at the top
+    '    float y = vUv.y, x = q.x * 2.0 + sin(y * 13.0 - vPh * 2.0) * 0.07 * (0.3 + y);',
+    '    float e = abs(x) / (0.42 + 0.5 * y * y);',
+    '    a = (1.0 - smoothstep(0.55, 1.0, e)) * smoothstep(0.0, 0.05, y) * (1.0 - smoothstep(0.6, 1.0, y));',
+    '    a *= 0.74 + 0.26 * sin(x * 17.0 + sin(y * 9.0 - vPh * 3.0) * 1.5);',
+    '    c *= 0.84 + 0.22 * (1.0 - min(e, 1.0));',
+    '  } else if (vShape < 3.5) {',
+    // a billow: a lumpy edge, and lit from above
+    '    float ang = atan(q.y, q.x);',
+    '    float d = length(q) * 2.0 * (1.0 + 0.1 * sin(ang * 5.0 + vPh) + 0.06 * sin(ang * 8.0 - vPh * 1.7));',
+    '    a = smoothstep(1.0, 0.42, d);',
+    '    c *= 0.76 + 0.36 * smoothstep(-0.45, 0.45, q.y + q.x * 0.25);',
+    '  } else {',
+    // blasted or cracked ground: a dark heart with long ragged points
+    '    float ang = atan(q.y, q.x), d = length(q) * 2.0;',
+    '    float edge = 0.4 + 0.22 * vIn + (1.0 - vIn) * (0.42 * pow(abs(sin(ang * 3.0 + vPh)), 5.0) + 0.2 * pow(abs(sin(ang * 5.0 - vPh * 2.0)), 9.0));',
+    '    a = smoothstep(edge, edge - 0.2, d);',
+    '  }',
+    '  a *= vC.a;',
+    '  if (a < 0.003) discard;',
+    '  #ifdef TONE_MAPPING',
+    '    if (vAdd < 0.01) c = toneMapping(c);',
+    '  #endif',
+    '  #ifdef USE_FOG',
+    '    vec3 fc = fogColor;',
+    '    #ifdef TONE_MAPPING',
+    '      fc = toneMapping(fc);',
+    '    #endif',
+    '    c = mix(c, fc * (1.0 - vAdd), smoothstep(fogNear, fogFar, vFogDepth));',
+    '  #endif',
+    '  gl_FragColor = vec4(c, 1.0);',
+    '  #include <encodings_fragment>',
+    // premultiplied, so one mesh can hold both the things that glow (flame, sparks) and the things that cover (smoke)
+    '  gl_FragColor = vec4(gl_FragColor.rgb * a, a * (1.0 - vAdd));',
+    '}'].join('\n');
+  function spriteMesh(max, flat) {
+    const base = new THREE.PlaneGeometry(1, 1), g = new THREE.InstancedBufferGeometry();
+    g.index = base.index; g.setAttribute('position', base.attributes.position); g.setAttribute('uv', base.attributes.uv);
+    const mk = n => { const at = new THREE.InstancedBufferAttribute(new Float32Array(max * n), n); at.setUsage(THREE.DynamicDrawUsage); return at; };
+    const at = { iPos: mk(3), iPar: mk(4), iCol: mk(4) };
+    if (flat) at.iNrm = mk(3);
+    for (const k in at) g.setAttribute(k, at[k]);
+    g.instanceCount = 0;
+    const vs = [
+      'attribute vec3 iPos; attribute vec4 iPar; attribute vec4 iCol;' + (flat ? ' attribute vec3 iNrm;' : ''),
+      'uniform float time;',
+      'varying vec2 vUv; varying vec4 vC; varying float vAdd; varying float vIn; varying float vShape; varying float vPh;',
+      '#include <fog_pars_vertex>',
+      'void main(){',
+      '  vUv = uv; vC = vec4(iCol.rgb, iPar.z); vAdd = iPar.w; vShape = iCol.w;',
+      // flames and jets move by themselves; smoke changes shape only as it drifts
+      '  vPh = dot(iPos, vec3(1.3, 0.7, 1.7)) + (abs(iCol.w - 1.5) < 1.0 ? time * 7.0 : 0.0);',
+      flat
+        ? '  vIn = iPar.y; vec3 n = normalize(iNrm); vec3 tx = normalize(cross(vec3(0.0, 0.0, 1.0), n)); vec3 tz = cross(n, tx);\n  vec4 mvPosition = viewMatrix * vec4(iPos + (tx * position.x + tz * position.y) * 2.0 * iPar.x, 1.0);'
+        : '  vIn = 0.0; vec4 mvPosition = viewMatrix * vec4(iPos, 1.0);\n  mvPosition.xy += position.xy * iPar.xy;',
+      '  gl_Position = projectionMatrix * mvPosition;',
+      '  #include <fog_vertex>',
+      '}'].join('\n');
+    const mat = new THREE.ShaderMaterial({
+      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { time: { value: 0 } }]), vertexShader: vs, fragmentShader: FRAG, fog: true, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor
+    });
+    if (flat) { mat.polygonOffset = true; mat.polygonOffsetFactor = -3; mat.polygonOffsetUnits = -3; }
+    const m = new THREE.Mesh(g, mat);
+    m.frustumCulled = false; m.visible = false; m.matrixAutoUpdate = false; m.renderOrder = flat ? 2 : 6;
+    m.at = at;
+    return m;
+  }
+  A.build = function (scene) {
+    puffMesh = spriteMesh(MAXP, false); decMesh = spriteMesh(MAXD, true);
+    pPos = puffMesh.at.iPos.array; pPar = puffMesh.at.iPar.array; pCol = puffMesh.at.iCol.array;
+    dPos = decMesh.at.iPos.array; dPar = decMesh.at.iPar.array; dCol = decMesh.at.iCol.array; dNrm = decMesh.at.iNrm.array;
+    scene.add(decMesh); scene.add(puffMesh);
+    // a crow: two wings whose tips sit above the body (so squashing it flaps them), a body and a tail
+    const bv = new Float32Array([0, 0, 0.13, 0, 0, -0.12, -0.5, 0.32, -0.04, 0, 0, 0.13, 0.5, 0.32, -0.04, 0, 0, -0.12, 0, 0, 0.3, 0.045, 0, 0, -0.045, 0, 0, 0, 0, -0.34, -0.07, 0, -0.1, 0.07, 0, -0.1]);
+    const bg = new THREE.BufferGeometry();
+    bg.setAttribute('position', new THREE.BufferAttribute(bv, 3));
+    birdIM = new THREE.InstancedMesh(bg, new THREE.MeshBasicMaterial({ color: col(0x0b0b0f), side: THREE.DoubleSide }), NB);
+    birdIM.count = 0; birdIM.frustumCulled = false; birdIM.visible = false; birdIM.matrixAutoUpdate = false;
+    scene.add(birdIM);
+    // rain: thin streaks in a box that follows the camera
+    const NR = lowQ() ? 260 : 620, rb = new THREE.PlaneGeometry(1, 1), rg = new THREE.InstancedBufferGeometry(), off = new Float32Array(NR * 3);
+    for (let i = 0; i < off.length; i++) off[i] = Math.random();
+    rg.index = rb.index; rg.setAttribute('position', rb.attributes.position);
+    rg.setAttribute('iOff', new THREE.InstancedBufferAttribute(off, 3));
+    rg.instanceCount = NR;
+    rain = new THREE.Mesh(rg, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false,
+      uniforms: { cam: { value: new THREE.Vector3() }, time: { value: 0 }, alpha: { value: 0 }, colr: { value: new THREE.Color() } },
+      vertexShader: [
+        'attribute vec3 iOff; uniform vec3 cam; uniform float time; uniform float alpha; varying float vA;',
+        'void main(){',
+        '  vec3 box = vec3(26.0, 18.0, 26.0);',
+        '  vec3 p = iOff * box;',
+        '  p.y -= time * (15.0 + iOff.x * 6.0); p.x += time * 2.2;',
+        '  vec3 rel = mod(p - cam, box) - box * 0.5;',
+        '  vec3 wp = cam + rel;',
+        '  vec2 tc = normalize(vec2(cam.x - wp.x, cam.z - wp.z) + vec2(0.0001, 0.0));',
+        '  wp += vec3(tc.y, 0.0, -tc.x) * position.x * 0.016 + vec3(0.14, 1.0, 0.0) * position.y * 0.8;',
+        '  vA = alpha * smoothstep(13.0, 8.0, length(rel.xz)) * (0.35 + 0.65 * iOff.z);',
+        '  gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);',
+        '}'].join('\n'),
+      fragmentShader: 'uniform vec3 colr; varying float vA; void main(){ gl_FragColor = vec4(colr, vA); }'
+    }));
+    rain.frustumCulled = false; rain.visible = false; rain.matrixAutoUpdate = false; rain.renderOrder = 7;
+    scene.add(rain);
+    // the storm from outside: a curtain of rain under a slab of cloud
+    const su = () => ({ t: { value: 0 }, k: { value: 0 }, fl: { value: 0 }, L: { value: 1 } });
+    const cg = new THREE.CylinderGeometry(1, 1, 1, 64, 1, true);
+    cg.translate(0, 0.5, 0);
+    curtain = new THREE.Mesh(cg, new THREE.ShaderMaterial({
+      transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: false, uniforms: su(),
+      vertexShader: 'varying vec2 vUv; varying float vY; void main(){ vUv = uv; vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: [
+        'uniform float t; uniform float k; uniform float fl; uniform float L; varying vec2 vUv; varying float vY;',
+        'void main(){',
+        '  float s = 0.5 + 0.5 * sin(vUv.x * 520.0 + sin(vY * 11.0 - t * 2.4) * 1.6);',
+        '  float s2 = 0.5 + 0.5 * sin(vUv.x * 173.0 - t * 0.3);',
+        '  float a = (0.15 + 0.13 * s + 0.09 * s2) * smoothstep(0.0, 0.07, vY) * (0.4 + 0.6 * vY) * k;',
+        '  gl_FragColor = vec4(mix(vec3(0.2, 0.235, 0.29), vec3(0.07, 0.085, 0.115), vY) * L + vec3(0.5, 0.55, 0.7) * fl, a);',
+        '}'].join('\n')
+    }));
+    const lg = new THREE.CircleGeometry(1, 40);
+    lg.rotateX(-Math.PI / 2);
+    lid = new THREE.Mesh(lg, new THREE.ShaderMaterial({
+      transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: false, uniforms: su(),
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: [
+        'uniform float t; uniform float k; uniform float fl; uniform float L; varying vec2 vUv;',
+        'void main(){',
+        '  vec2 q = vUv - 0.5; float d = length(q) * 2.0;',
+        '  float n = 0.5 + 0.25 * sin(q.x * 23.0 + t * 0.21) * sin(q.y * 19.0 - t * 0.17) + 0.25 * sin((q.x + q.y) * 41.0 + t * 0.13);',
+        '  float a = smoothstep(1.0, 0.5 + 0.2 * n, d) * k * 0.96;',
+        '  gl_FragColor = vec4(vec3(0.07, 0.085, 0.11) * (0.7 + 0.6 * n) * L + vec3(0.55, 0.6, 0.75) * fl, a);',
+        '}'].join('\n')
+    }));
+    for (const m of [curtain, lid]) { m.frustumCulled = false; m.visible = false; m.renderOrder = 5; scene.add(m); }
+    // bolts
+    const MAXV = 4 * 21 * 12, g = new THREE.BufferGeometry();
+    boltPos = new Float32Array(MAXV * 3); boltCol = new Float32Array(MAXV * 3);
+    g.setAttribute('position', new THREE.BufferAttribute(boltPos, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(boltCol, 3));
+    boltMesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    boltMesh.frustumCulled = false; boltMesh.visible = false; boltMesh.matrixAutoUpdate = false; boltMesh.renderOrder = 8;
+    scene.add(boltMesh);
+  };
+
+  // how much was drawn last frame (for measuring)
+  A.counts = () => ({ puffs: nP, decals: nD, birds: nB });
+
+  // every frame, straight after the sky is set (it changes the light, the fog and how far you can see)
+  A.draw = function (cam, dt) {
+    if (!puffMesh) return;
+    const M = HK.Match, live = M.phase !== 'menu' && events.length > 0, t = M.time();
+    nP = 0; nD = 0; nB = 0; A.dark = 0;
+    puffMesh.material.uniforms.time.value = decMesh.material.uniforms.time.value = t; W.burnU.uBurnT.value = t;
+    curtain.visible = lid.visible = false;
+    if (live) {
+      for (let i = 0; i < events.length; i++) { const e = events[i]; if (e.placed && !e.done && t >= e.ta) KIND[e.kind].draw(e, t, cam); }
+      // where lightning has been: blasted black ground, smoking for a moment
+      for (let i = 0; i < scorch.length; i++) {
+        const s = scorch[i], age = t - s.t0;
+        if (age > 55 || age < 0 || Math.abs(cam.x - s.x) > 150 || Math.abs(cam.z - s.z) > 150) continue;
+        decal(s.x, s.y + 0.04, s.z, s, s.r * 1.15, 0.012, 0.011, 0.01, 0.8 * (1 - smooth(35, 55, age)), 0, 0.55, 4);
+        if (age < 3) {
+          decal(s.x, s.y + 0.06, s.z, s, s.r * 0.6, 1, 0.35, 0.05, 0.7 * (1 - age / 3), 1, 0);
+          const L = lightK();
+          for (let j = 0; j < 3; j++) { const q = age * 0.7 + j / 3, ph = q - Math.floor(q); puff(s.x + Math.sin(j * 2 + i) * 0.4, s.y + 0.3 + ph * 4, s.z + Math.cos(j * 3 + i) * 0.4, 0.8 + ph * 1.6, 0.8 + ph * 1.6, 0.5 * L, 0.5 * L, 0.5 * L, 0.3 * (1 - ph) * (1 - age / 3), 0, 3); }
+        }
+      }
+      // anyone alight: flames on the body and limbs, and smoke off them
+      for (const c of M.chars) {
+        if (!(c.burnT > 0) || c.hidden || !c.J) continue;
+        const kk = Math.min(1, c.burnT), L = lightK();
+        for (let j = 0; j < 6; j++) {
+          const p = c.J[BURN_AT[j]], q = t * (1.9 + 0.3 * j) + j * 0.41, ph = q - Math.floor(q), grow = Math.sin(Math.PI * Math.pow(ph, 0.6));
+          flame(p.x + Math.sin(q * 7 + j) * 0.06, p.y - 0.14, p.z + Math.cos(q * 6 + j) * 0.06, 0.42, (0.5 + 0.5 * grow) * (j < 2 ? 0.95 : 0.6), Math.min(1, grow * 2.5) * kk, 1);
+        }
+        const q = t * 0.9, ph = q - Math.floor(q), g = 0.08 * L + 0.012;
+        puff(c.J.head.x + ph * 0.6, c.J.head.y + 0.3 + ph * 2.4, c.J.head.z, 0.5 + ph * 1.2, 0.5 + ph * 1.2, g, g, g, 0.45 * kk * (1 - ph) * Math.min(1, ph * 6), 0, 3);
+      }
+    }
+    puffMesh.visible = nP > 0; decMesh.visible = nD > 0; birdIM.visible = nB > 0;
+    if (nP) { puffMesh.geometry.instanceCount = nP; for (const k in puffMesh.at) puffMesh.at[k].needsUpdate = true; }
+    if (nD) { decMesh.geometry.instanceCount = nD; for (const k in decMesh.at) decMesh.at[k].needsUpdate = true; }
+    if (nB) { birdIM.count = nB; birdIM.instanceMatrix.needsUpdate = true; }
+    // bolts: on, off, on again, gone in a third of a second (one soft fade with "Flash when hit" off)
+    let o = 0;
+    for (let i = bolts.length - 1; i >= 0; i--) {
+      const b = bolts[i], age = t - b.t0;
+      if (age > 0.36 || age < 0) { bolts.splice(i, 1); continue; }
+      const br = HK.settings.flash ? (age < 0.06 ? 1 : age < 0.1 ? 0.22 : age < 0.18 ? 0.85 : 0.85 * (1 - (age - 0.18) / 0.18)) : 0.6 * Math.pow(1 - age / 0.36, 2);
+      for (let j = 0; j < b.n && o < boltPos.length / 3; j++, o++) {
+        boltPos[o * 3] = b.v[j * 3]; boltPos[o * 3 + 1] = b.v[j * 3 + 1]; boltPos[o * 3 + 2] = b.v[j * 3 + 2];
+        const k = b.k[j] * br;
+        boltCol[o * 3] = 2.6 * k; boltCol[o * 3 + 1] = 2.9 * k; boltCol[o * 3 + 2] = 3.6 * k;
+      }
+    }
+    boltMesh.visible = o > 0;
+    if (o) { boltMesh.geometry.setDrawRange(0, o); boltMesh.geometry.attributes.position.needsUpdate = true; boltMesh.geometry.attributes.color.needsUpdate = true; }
+    // under the storm: rain, a dark sky and a close horizon; and the sky lit for an instant by each bolt
+    const S = HK.Sky, dk = live ? A.dark : 0, fl = A.flash * (HK.settings.flash ? 1 : 0.3);
+    rain.visible = dk > 0.02;
+    if (rain.visible) {
+      const u = rain.material.uniforms, L = 0.3 + 0.7 * S.light;
+      u.cam.value.copy(cam); u.time.value = t; u.alpha.value = dk * 0.42;
+      u.colr.value.setRGB(0.62 * L + fl, 0.68 * L + fl, 0.78 * L + fl);
+    }
+    if (dk > 0.005 || fl > 0.005) {
+      const L = 0.25 + 0.75 * S.light, fog = S.scene.fog, u = S.domeMat.uniforms;
+      S.sun.intensity *= 1 - 0.65 * dk;
+      S.hemi.intensity = S.hemi.intensity * (1 - 0.2 * dk) + fl * 1.1;
+      _c.copy(cStorm).multiplyScalar(L); _c2.copy(cStormTop).multiplyScalar(L);
+      fog.color.lerp(_c, 0.78 * dk); fog.near = lerp(fog.near, 10, 0.6 * dk); fog.far = S.fogFar = lerp(fog.far, 150, 0.6 * dk);
+      u.top.value.lerp(_c2, 0.9 * dk); u.hor.value.lerp(_c, 0.82 * dk); u.cloudCol.value.lerp(_c, 0.8 * dk); u.cloudShade.value.lerp(_c2, 0.8 * dk);
+      u.sunCol.value.multiplyScalar(1 - 0.92 * dk);
+      if (fl > 0.005) { u.top.value.addScalar(fl * 0.25); u.hor.value.addScalar(fl * 0.3); }
+    }
+    A.flash = Math.max(0, A.flash - dt * 5);
+  };
+})();
