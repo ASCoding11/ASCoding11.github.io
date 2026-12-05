@@ -667,7 +667,7 @@
           // slope it can hold on to, and the crags show through it
           'float steep = smoothstep(0.38, 0.58, slp + (tri.g - 0.3) * 0.34 + (big - 0.5) * 0.22 * (1.0 - built) + built * 0.1);',
           // limestone: beds a couple of metres thick, each its own tone, a dark seam between them, ochre and grey stains
-          'float sy = vWP.y * 0.4 + (tri.r - 0.3) * 2.2 + big * 3.0 + sin(vWP.x * 0.021 + vWP.z * 0.017) * 1.2;',
+          'float sy = vWP.y * 0.4 + (tri.r - 0.3) * 0.6 + (lNoise(vWP.xz * 0.07 + 5.0) - 0.5) * 1.1 + big * 3.0 + sin(vWP.x * 0.021 + vWP.z * 0.017) * 1.2;',
           'float seam = 1.0 - smoothstep(0.0, 0.16, abs(fract(sy) - 0.5));',
           'float bed = lHash(vec2(floor(sy + 0.5), 3.7));',
           // fine grain, triplanar like the rest (a top-down lookup smeared into streaks down the cliffs)
@@ -678,6 +678,20 @@
           'float camD = length(vWP - cameraPosition), nearK = 1.0 - smoothstep(6.0, 30.0, camD);',
           LOW ? '' : 'float det = texture2D(map, vWP.zy * 1.7).b * bw.x + texture2D(map, vWP.xz * 1.7).b * bw.y + texture2D(map, vWP.xy * 1.7).b * bw.z;',
           LOW ? '' : 'rock *= 1.0 + clamp((det - 0.58) * 2.6, -0.35, 0.35) * nearK;',
+          // ledges: each bed stands a little proud of the one below, so its foot sits in the shade of the lip above and
+          // its top rounds over into a lip that catches the light (the normal is tilted to match, further down); and
+          // joints, the vertical cracks across each bed, a couple of metres apart and offset from bed to bed
+          'float lfb = fract(sy + 0.5), lbi = floor(sy + 0.5);',
+          'float lJn = 0.0;',
+          'for (int ji = 0; ji < 2; ji++) {',
+          '  float jk = ji == 0 ? bw.x : bw.z; if (jk < 0.05) continue;',
+          '  float ju = (ji == 0 ? vWP.z : vWP.x) * 0.42 + lHash(vec2(lbi, 1.3 + float(ji))) * 5.0 + (lNoise(vec2(vWP.y * 0.9, lbi * 3.1)) - 0.5) * 0.25;',
+          '  float jid = floor(ju), jf = fract(ju), jw = 0.014 + 0.022 * lHash(vec2(jid, lbi + 4.2)), jaa = fwidth(ju);',
+          '  lJn += jk * step(0.38, lHash(vec2(jid, lbi + 0.7))) * (1.0 - smoothstep(jw * 0.4 - jaa, jw + jaa, abs(jf - 0.3 - 0.4 * lHash(vec2(jid, lbi + 2.1))))) * (1.0 - smoothstep(0.7, 1.0, jaa / jw * 0.2));',
+          '}',
+          'float lRk = steep * (1.0 - built);',
+          'rock *= 1.0 - lRk * (0.3 * (1.0 - smoothstep(0.0, 0.26, lfb)) + 0.5 * lJn);',
+          'rock *= 1.0 + lRk * 0.1 * smoothstep(0.78, 0.96, lfb);',
           'float streak = lNoise(vec2(dot(vWP.xz, vec2(0.8, 0.6)) * 0.33, vWP.y * 0.035 + 3.0));',
           'rock = mix(rock, rock * vec3(0.48, 0.45, 0.42), smoothstep(0.5, 0.8, streak) * 0.7);',
           'rock = mix(rock, rock * vec3(1.22, 0.95, 0.68), smoothstep(0.55, 0.9, lNoise(vWP.xz * 0.043 + vWP.y * 0.09)) * 0.5);',
@@ -726,10 +740,11 @@
           ' lwn = normalize(lWN + (vec3(0.0, nmA.y, nmA.x)*bwn.x + vec3(nmB.x, 0.0, nmB.y)*bwn.y + vec3(nmC.x, nmC.y, 0.0)*bwn.z) * (0.55 + 0.9 * lVm)',   // scrub is lumpier than rock
           '   + (vec3(0.0, nfA.y, nfA.x)*bwn.x + vec3(nfB.x, 0.0, nfB.y)*bwn.y + vec3(nfC.x, nfC.y, 0.0)*bwn.z) * 0.6 * nk);',
           '#endif',
+          'lwn = normalize(lwn + vec3(0.0, lRk * (0.55 * smoothstep(0.74, 0.97, lfb) - 0.45 * (1.0 - smoothstep(0.0, 0.2, lfb))), 0.0));',
           'normal = normalize((viewMatrix * vec4(lwn, 0.0)).xyz);'
         ].join('\n'));
     };
-    land.customProgramCacheKey = function () { return 'land6' + (LOW ? 'l' : ''); };
+    land.customProgramCacheKey = function () { return 'land7' + (LOW ? 'l' : ''); };
     RP.mat.land = land;
   };
 
