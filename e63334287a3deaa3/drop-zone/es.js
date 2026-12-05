@@ -39,8 +39,9 @@
     'Reload': 'Recargar', 'Big map': 'Mapa grande', 'Menu and invite link': 'Menú y enlace de invitación',
     'When out: watch the next player': 'Si quedas fuera: mira al siguiente jugador',
     'Change keys': 'Cambiar teclas',
-    'On a phone? Turn it sideways for the best view. Tap the slots at the top to switch items, tap the scrap count to build, and tap the map to make it big. Aim at something you built and an Edit button appears: hold it, drag another finger over the tiles and let go to cut a door or a window.':
-      '¿En un celular? Ponlo de costado para ver mejor. Toca las casillas de arriba para cambiar de objeto, toca la chatarra para construir y toca el mapa para agrandarlo. Apunta a algo que construiste y aparece el botón Editar: mantenlo, pasa otro dedo por las casillas y suelta para abrir una puerta o una ventana.',
+    'On a phone? Turn it sideways for the best view.': '¿En un celular? Ponlo de costado para ver mejor.',
+    'Tap the slots at the top to switch items, tap the scrap count to build, and tap the map to make it big. Aim at something you built and an Edit button appears: hold it, drag another finger over the tiles and let go to cut a door or a window.':
+      'Toca las casillas de arriba para cambiar de objeto, toca la chatarra para construir y toca el mapa para agrandarlo. Apunta a algo que construiste y aparece el botón Editar: mantenlo, pasa otro dedo por las casillas y suelta para abrir una puerta o una ventana.',
     'SPACE': 'ESPACIO', 'Space': 'Espacio', 'CLICK': 'CLIC', 'LEFT CLICK': 'CLIC IZQ.', 'RIGHT CLICK': 'CLIC DER.', 'Left click': 'Clic izquierdo', 'Right click': 'Clic derecho',
     'MIDDLE CLICK': 'CLIC CENTRAL', 'Middle click': 'Clic central',
     'Language · Idioma': 'Idioma · Language', 'Map': 'Mapa', 'Island map': 'Mapa de la isla',

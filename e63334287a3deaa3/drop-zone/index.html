@@ -185,6 +185,7 @@ button:disabled{opacity:.5;cursor:default}
   #menu .menu-inner>.group{grid-column:2;gap:8px}
   #menu .m-head+.group{border-top:0;padding-top:0}
   #menu .menu-inner>#touchNote{grid-column:1 / -1}
+  #touchNote .tn-turn{display:none}   /* already sideways: skip the "turn it sideways" tip */
   #menu .title{font-size:50px} #menu .lede{font-size:15px}
   #lobby .menu-inner{gap:8px;padding-block:calc(12px + env(safe-area-inset-top,0px)) 12px} #lobby .title{font-size:34px!important} #lobby .title br{display:none} #lobby .title span{margin-left:.3em} #lobby .plist{max-height:24vh}
 }
@@ -203,6 +204,8 @@ button:disabled{opacity:.5;cursor:default}
 .cta:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 var(--sun-deep)}
 .ghost-btn{background:transparent;border:1px solid var(--line);padding:10px 18px;font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--ink);white-space:nowrap;border-radius:6px}
 .ghost-btn:hover:not(:disabled){border-color:var(--sun)}
+.ghost-btn:active:not(:disabled),.mode-pick button:active:not(:disabled){background:rgba(255,201,60,.12);transform:translateY(1px)}
+select:focus-visible,summary:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .msg{margin:0;min-height:1.3em;font-size:15px;font-weight:600;color:var(--ink-dim)}
 .msg.err{color:#ff9a8a}
@@ -577,7 +580,7 @@ body.touch.mbar #topc{top:calc(58px + env(safe-area-inset-top,0px))}
           <button class="ghost-btn" id="keysMenu" type="button">Change keys</button>
         </details>
       </div>
-      <p id="touchNote" class="note" hidden>On a phone? Turn it sideways for the best view. Tap the slots at the top to switch items, tap the scrap count to build, and tap the map to make it big. Aim at something you built and an Edit button appears: hold it, drag another finger over the tiles and let go to cut a door or a window.</p>
+      <p id="touchNote" class="note" hidden><span class="tn-turn">On a phone? Turn it sideways for the best view.</span> <span>Tap the slots at the top to switch items, tap the scrap count to build, and tap the map to make it big. Aim at something you built and an Edit button appears: hold it, drag another finger over the tiles and let go to cut a door or a window.</span></p>
     </div>
   </section>
 
@@ -1533,7 +1536,7 @@ function fence(x0,z0,x1,z1){
     else{sbox(x0-.05,.75,Math.min(az0,az1),x0+.05,.9,Math.max(az0,az1),0xf2ede2,3,true);sbox(x0-.05,.35,Math.min(az0,az1),x0+.05,.5,Math.max(az0,az1),0xf2ede2,3,true);solid(x0-.08,0,Math.min(az0,az1),x0+.08,1.1,Math.max(az0,az1),3)}
   }))}});
 }
-const CYL=new THREE.CylinderGeometry(1,1,1,9,1).toNonIndexed(),CONE=new THREE.ConeGeometry(1,1,7,1).toNonIndexed(),ICO=new THREE.IcosahedronGeometry(1,0).toNonIndexed(),DODE=new THREE.DodecahedronGeometry(1,0).toNonIndexed();
+const CYL=new THREE.CylinderGeometry(1,1,1,9,1).toNonIndexed(),CONE=new THREE.ConeGeometry(1,1,7,1).toNonIndexed(),ICO=(g=>g.index?g.toNonIndexed():g)(new THREE.IcosahedronGeometry(1,0)),DODE=(g=>g.index?g.toNonIndexed():g)(new THREE.DodecahedronGeometry(1,0));   // r187 builds these without an index already (calling toNonIndexed on them only logged a warning)
 function shape(geo,x,y,z,sx,sy,sz,hex,ry,shade,B){_e.set(0,ry||0,0);_q.setFromEuler(_e);_m4.compose(_p.set(x,y,z),_q,_s.set(sx,sy,sz));bagAdd(B||chunkOf(x,z),geo,_m4,hex,shade||1)}
 function pine(x,z,s){brk(170,14,()=>pine0(x,z,s))}
 function pine0(x,z,s){s=s||1;const l0=LAY;LAY=TX.BK;shape(CYL,x,1.4*s,z,.32*s,2.8*s,.32*s,0x6b4a2f);const g=[0x2f7a3f,0x357f45,0x2a6b3a][Math.floor(Math.random()*3)];
@@ -7710,6 +7713,8 @@ for(const el of [$('editRelease'),$('editReleaseP')]){el.checked=editRelease;el.
 sensEl.addEventListener('input',()=>setSens(parseFloat(sensEl.value)));
 const nameEl=$('name');nameEl.value=myName;
 nameEl.addEventListener('input',()=>{myName=nameEl.value.replace(/[<>]/g,'').trim().slice(0,16)||'Glider';store.set('name',myName)});
+nameEl.addEventListener('blur',()=>{if(nameEl.value.trim()!==myName)nameEl.value=myName});   // left empty (or with < >), show the name you'll really play as
+nameEl.addEventListener('keydown',e=>{if(e.key==='Enter')nameEl.blur()});
 $('room').value=store.get('room','')||randomRoom();
 $('play').addEventListener('click',startPractice);
 $('quick').addEventListener('click',quickMatch);
@@ -7758,6 +7763,9 @@ if(touchUI)setTouchUI(true);
 addEventListener('pagehide',()=>Net.leave());
 // a background tab keeps its node fresh (and, if it's the host, keeps the match moving)
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&online)Net.publishSoon()});
+// a phone switching apps (or any tab hidden without pointer lock) opens the pause panel, so Practice's clock stops and
+// nobody comes back to a half-finished drag on the touch stick; pauseGame() itself skips the lobby, results and tools
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
 
 // An invite opens this page with #dz-<code>: fill in the room and point at the join button.
 const inv=/^#dz-([a-z0-9-]{1,17})$/.exec(location.hash);
