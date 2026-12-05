@@ -36,6 +36,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-of
 .sticker{background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
 .chip{background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;letter-spacing:.02em;box-shadow:0 3px 0 var(--ink)}
 .chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+/* Mouse hover: buttons lift a little so it's clear what you're about to press (touch screens skip this) */
+@media (hover:hover) and (pointer:fine){
+  .chip,.btn,.seg button,.sw{transition:transform .08s ease-out,box-shadow .08s ease-out,filter .08s}
+  .chip:hover,.seg button:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--ink)}
+  .btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink);filter:brightness(1.05)}
+  .sw:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
+  .chip:active,.seg button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+  .btn:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink);filter:none}
+}
 
 /* ---------- menu ---------- */
 #menu{position:absolute;inset:0;display:flex;align-items:flex-start;overflow-y:auto;padding:calc(20px + var(--sat)) 16px calc(20px + var(--sab));pointer-events:none;background:linear-gradient(90deg,rgba(27,23,51,.28),rgba(27,23,51,0) 60%)}
@@ -129,10 +138,12 @@ body.touch #bKeys{display:none}
 #slot .key{position:absolute;top:-12px;right:-12px;font:700 11px var(--f-ui);background:var(--ink);color:#fff;border-radius:6px;padding:2px 6px}
 @keyframes pulse{50%{transform:translateY(-3px)}}
 #hpWrap{display:flex;flex-direction:column;gap:4px;margin-bottom:4px}
-#hpWrap .lbl{color:var(--ink);text-shadow:0 1px 0 #fff}
+#hpWrap .lbl{color:#fff;text-shadow:-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink),1px 1px 0 var(--ink),0 2px 0 var(--ink)}
 #hp{width:170px;height:18px;border:3px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
 #hpFill{height:100%;width:100%;background:var(--mint);transition:width .15s ease-out}
 #hpFill.mid{background:var(--sun)} #hpFill.low{background:var(--pop)}
+#hp.hit{animation:hpHit .3s ease-out}
+@keyframes hpHit{0%{transform:translateX(0) scale(1.06);background:#ffd0da}25%{transform:translateX(-4px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}100%{transform:none}}
 #banner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);text-align:center;width:min(92vw,560px)}
 #bTitle{font-family:var(--f-display);font-size:clamp(40px,7vw,64px);line-height:1;color:var(--sun);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink)}
 #bTitle.bad{color:var(--pop)}
@@ -252,9 +263,10 @@ body.touch #hint,body.touch #itemTip{bottom:calc(210px + var(--sab))}
   body.touch .lb-row:nth-child(n+5):not(.me){display:none}
   body.touch #joy{bottom:calc(30px + var(--sab))}
   body.touch #hudBtns{top:calc(178px + var(--sat))}
+  body.touch #hint,body.touch #itemTip{bottom:calc(112px + var(--sab))}
 }
 @media (prefers-reduced-motion:reduce){
-  #slot.has,.kf{animation:none}
+  #slot.has,.kf,#hp.hit{animation:none}
 }
 @media (max-height:860px) and (min-width:641px){.logo{font-size:64px}.menu-col{gap:10px}.menu-card{gap:10px;padding-top:14px}}
 
@@ -3257,6 +3269,11 @@ $('#bKeys').addEventListener('click', () => KB.open());
 $('#bKeysMenu').addEventListener('click', () => KB.open());
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
+// Switching tabs: hush the engine and effects (the frame loop stops, so the engine note would otherwise hum on) and drop held keys; sound comes back with the tab.
+document.addEventListener('visibilitychange', () => {
+  const c = Snd.ctx; if (document.hidden) { keys.clear(); fireQueued = false; }
+  if (c) try { if (document.hidden) c.suspend(); else if (c.state === 'suspended') c.resume(); } catch (_) {}
+});
 
 let isTouch = matchMedia('(pointer: coarse)').matches;
 if (isTouch) document.body.classList.add('touch');
@@ -3292,7 +3309,7 @@ const IDLE = { throttle: 0, steer: 0, fire: false };
 // =====================================================================
 //  HUD
 // =====================================================================
-let bannerT = 0, lastItem, hudT = 0, tipT = 0, objT = 0, gooT = 0;
+let hudHp = 100, bannerT = 0, lastItem, hudT = 0, tipT = 0, objT = 0, gooT = 0;
 const roll = { n: 0, t: 0, tick: 0, item: null }, tipsSeen = {};
 // Tips show the first two times you get each item, and every time for specials.
 function showItemTip(it) {
@@ -3405,6 +3422,8 @@ function updateHud(dt) {
   if (me) {
     const hp = me.dead ? 0 : me.hp, f = $('#hpFill');
     f.style.width = hp + '%'; f.className = hp > 60 ? '' : hp > 30 ? 'mid' : 'low';
+    if (hp < hudHp - .5) { const b = $('#hp'); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); }   // armour bar jolts when you take a hit
+    hudHp = hp;
   }
   // hint
   S.hintT += dt;
@@ -3564,6 +3583,9 @@ $('#inName').value = player.name;
 $('#inName').addEventListener('input', e => { player.name = e.target.value.trim().slice(0, 14) || 'Driver'; store.set('name', player.name); });
 $('#inRoom').value = sanitizeRoom(decodeURIComponent(location.hash.slice(1))) || store.get('room', '') || randomRoom();
 $('#inRoom').addEventListener('input', e => { const v = sanitizeRoom(e.target.value); if (v !== e.target.value) e.target.value = v; store.set('room', v); });
+// Enter in the room box joins it (same as Play online); Enter in the name box just closes the keyboard.
+$('#inName').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.target.blur(); } });
+$('#inRoom').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && !$('#bOnline').disabled) { e.preventDefault(); e.target.blur(); startOnline(); } });
 $('#bNewRoom').addEventListener('click', () => { $('#inRoom').value = randomRoom(); store.set('room', $('#inRoom').value); });
 const sw = $('#swatches');
 COLORS.forEach((c, i) => {
