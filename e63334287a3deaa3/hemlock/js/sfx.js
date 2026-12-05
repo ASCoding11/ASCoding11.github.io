@@ -124,11 +124,21 @@
     chime(d) { [[587.3, 0], [784, 0.2], [1174.7, 0.4]].forEach(([f, at]) => { tone(d, 'sine', f, f, 1.5, 0.2, at); tone(d, 'triangle', f * 2, f * 2, 0.7, 0.05, at); tone(d, 'sine', f * 2.76, f * 2.74, 0.4, 0.03, at); }); },
     thud(d) { tone(d, 'sine', 96, 40, 0.4, 0.95); noise(d, 'lowpass', 900, 160, 0.8, 0.3, 0.8); for (let i = 0; i < 4; i++) noise(d, 'bandpass', R(900, 1600), R(500, 800), 3, 0.06, 0.3, 0.1 + i * 0.07); },
     rustle(d) { const n = 2 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) noise(d, 'bandpass', R(2200, 3800), R(1300, 2400), 0.9, R(0.07, 0.15), R(0.12, 0.2), i * R(0.04, 0.08)); noise(d, 'lowpass', 700, 300, 0.7, 0.12, 0.05); },
-    pop(d) { noise(d, 'bandpass', 1900, 900, 1.5, 0.08, 0.75); tone(d, 'square', 380, 150, 0.1, 0.16); noise(d, 'highpass', 2800, 4800, 0.7, 1.4, 0.22, 0.12); }
+    pop(d) { noise(d, 'bandpass', 1900, 900, 1.5, 0.08, 0.75); tone(d, 'square', 380, 150, 0.1, 0.16); noise(d, 'highpass', 2800, 4800, 0.7, 1.4, 0.22, 0.12); },
+    // a stampede: an ox bellowing (a low rasping call that rises and falls) and somebody going under the hooves
+    bellow(d) {
+      const t = ctx.currentTime, o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(), f0 = R(88, 120), len = R(0.8, 1.3);
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(f0 * 0.8, t); o.frequency.linearRampToValueAtTime(f0 * 1.12, t + len * 0.35); o.frequency.linearRampToValueAtTime(f0 * 0.7, t + len);
+      f.type = 'bandpass'; f.Q.value = 2.2; f.frequency.setValueAtTime(380, t); f.frequency.linearRampToValueAtTime(620, t + len * 0.4); f.frequency.linearRampToValueAtTime(330, t + len);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.7, t + 0.12); g.gain.setValueAtTime(0.7, t + len * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(f); f.connect(g); g.connect(d); o.start(t); o.stop(t + len + 0.05);
+      noise(d, 'bandpass', 500, 300, 1.5, len * 0.8, 0.12);
+    },
+    trample(d) { tone(d, 'sine', 90, 38, 0.35, 0.95); noise(d, 'lowpass', 900, 150, 0.8, 0.3, 0.9); for (let i = 0; i < 4; i++) tone(d, 'sine', R(60, 85), 35, 0.12, 0.6, 0.08 + i * R(0.07, 0.11)); }
   };
   const recent = [];
   const RANGE = { howl: 220, bell: 1e9, horn: 1e9, snarl: 40, hit: 40, block: 55, parry: 60, clash: 60, swing: 25, loose: 40, thunk: 35,
-    alarm: 1e9, thunder: 430, charge: 50, hiss: 55, geyser: 90, fire: 80, caw: 100, flutter: 30, douse: 30, creak: 70, crack: 150, crash: 190, chime: 1e9, thud: 130, pop: 60, rustle: 24, step: 26, splash: 30 };
+    alarm: 1e9, bellow: 160, trample: 60, thunder: 430, charge: 50, hiss: 55, geyser: 90, fire: 80, caw: 100, flutter: 30, douse: 30, creak: 70, crack: 150, crash: 190, chime: 1e9, thud: 130, pop: 60, rustle: 24, step: 26, splash: 30 };
   S.play = function (name, x, y, z, vol) {
     if (!ctx || ctx.state !== 'running' || !SOUNDS[name]) return;
     // out of earshot (a quieter sound carries less far): not played, and not counted below either, so a crowd running
@@ -151,7 +161,11 @@
     const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
     src.buffer = noiseBuf; src.loop = true; f.type = 'lowpass'; f.frequency.value = 420; g.gain.value = 0.05;
     src.connect(f); f.connect(g); g.connect(master); src.start();
-    amb = { wind: g, f, t: 0, next: 2 };
+    // the rumble of a stampede (arena.js), silent until there is one
+    const rs = ctx.createBufferSource(), rf = ctx.createBiquadFilter(), rg = ctx.createGain();
+    rs.buffer = noiseBuf; rs.loop = true; rf.type = 'lowpass'; rf.frequency.value = 110; rf.Q.value = 0.9; rg.gain.value = 0;
+    rs.connect(rf); rf.connect(rg); rg.connect(master); rs.start();
+    amb = { wind: g, f, t: 0, next: 2, rumble: rg, hoof: 0 };
   }
   S.tick = function (dt, night, active) {
     if (!ctx || !amb || ctx.state !== 'running') return;
@@ -160,6 +174,14 @@
     const gk = active ? (HK.Arena.gale || 0) : 0, gu = 0.6 + 0.25 * Math.sin(amb.t * 1.3) + 0.15 * Math.sin(amb.t * 3.7);
     amb.wind.gain.value = (0.04 + 0.025 * Math.sin(amb.t * 0.23) + 0.015 * Math.sin(amb.t * 0.71)) * (active ? 1 : 0.6) + 0.3 * gk * gu;
     amb.f.frequency.value = 420 + 650 * gk * gu;
+    // a stampede: a rumble that grows as it comes, and hooves drumming when it is close
+    const hk = active ? (HK.Arena.herd || 0) : 0;
+    amb.rumble.gain.value = 0.9 * hk * (0.85 + 0.15 * Math.sin(amb.t * 9.5));
+    if (hk > 0.25 && (amb.hoof -= dt) <= 0) {
+      amb.hoof = R(0.035, 0.09) / hk;
+      const d = out(null, 0, 0, 0.32 * hk * hk);
+      tone(d, 'sine', R(55, 85), 34, R(0.08, 0.14), 1);
+    }
     amb.next -= dt;
     if (amb.next <= 0 && active) {
       if (night > 0.5) {

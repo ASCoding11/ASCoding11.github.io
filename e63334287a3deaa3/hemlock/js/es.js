@@ -14,8 +14,8 @@
     'How to play': 'Cómo se juega', 'Settings': 'Ajustes', 'Language': 'Idioma',
     'Everyone starts on a stone around the ring with nothing in their hands. Weapons and supplies lie in the middle and all over the forest. Last one standing wins. A blade only hurts what it actually passes through, so aim your cuts, raise your guard when a swing is coming (raise it at the last moment and you parry), and watch your stamina.':
       'Todos empiezan sobre una piedra alrededor del círculo, con las manos vacías. Las armas y las provisiones están en el centro y por todo el bosque. Gana quien quede en pie. Una hoja solo hiere lo que de verdad atraviesa: apunta tus cortes, sube la guardia cuando venga un golpe (súbela en el último momento y lo desvías) y cuida tu aguante.',
-    'The arena does not leave you alone. Storms, scalding vents, wildfire, crows and a hunting pack are let loose as the match goes on. Each is announced and shown on the map, and each can kill: the logbook says how to live through them.':
-      'La arena no te deja en paz. A medida que avanza la partida se desatan tormentas, fumarolas hirvientes, incendios, cuervos y una jauría de caza. Cada uno se anuncia y aparece en el mapa, y cualquiera puede matarte: el diario explica cómo sobrevivir.',
+    'The arena does not leave you alone. Storms, scalding vents, wildfire, crows, a hunting pack, a gale and a stampede are let loose as the match goes on. Each is announced and shown on the map, and each can kill: the logbook says how to live through them.':
+      'La arena no te deja en paz. A medida que avanza la partida se desatan tormentas, fumarolas hirvientes, incendios, cuervos, una jauría de caza, un vendaval y una estampida. Cada uno se anuncia y aparece en el mapa, y cualquiera puede matarte: el diario explica cómo sobrevivir.',
     'Look speed': 'Velocidad de la vista', 'Sound': 'Sonido', 'Screen shake': 'Temblor de pantalla', 'Flash when hit': 'Destello al recibir un golpe',
     'Turn to face the nearest foe when you swing': 'Girar hacia el rival más cercano al golpear', 'Blood': 'Sangre',
     'Invert look up and down': 'Invertir la vista arriba y abajo', 'Graphics': 'Gráficos',
@@ -69,7 +69,7 @@
     'GO': '¡YA!',
     'You are in the fog. Get back inside the wall.': 'Estás en la niebla. Vuelve adentro del muro.',
     'The fog is closing in': 'La niebla se está cerrando', 'Fog closes in {t}': 'La niebla se cierra en {t}', 'The fog has closed': 'La niebla ya se cerró',
-    'on the hunt': 'de caza', 'you are in it': 'estás dentro',
+    'on the hunt': 'de caza', 'you are in it': 'estás dentro', 'in its path': 'en su camino', 'out of its path': 'fuera de su camino',
     '{m} m {dir}': '{m} m al {dir}', '{m} m to the {dir}': '{m} m al {dir}', 'right on top of you': 'justo encima de ti',
     'south': 'sur', 'south-east': 'sureste', 'east': 'este', 'north-east': 'noreste', 'north': 'norte', 'north-west': 'noroeste', 'west': 'oeste', 'south-west': 'suroeste',
     'S': 'S', 'SE': 'SE', 'E': 'E', 'NE': 'NE', 'N': 'N', 'NW': 'NO', 'W': 'O', 'SW': 'SO',
@@ -124,6 +124,8 @@
     '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.': '<b>Jauría de caza.</b> Los sabuesos persiguen a quien esté más cerca. No pueden trepar.',
     '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.':
       '<b>Vendaval.</b> Los árboles se mecen y caen con el viento donde marca una franja de luz. El campo abierto es seguro.',
+    '<b>Stampede.</b> Wild oxen charge through in three groups, each down a lane lit on the ground. Step out of the lane, climb, or tuck in right behind a big rock.':
+      '<b>Estampida.</b> Reses salvajes cruzan a la carga en tres grupos, cada uno por un carril marcado con luz en el suelo. Sal del carril, trepa o ponte justo detrás de una roca grande.',
     '<b>Supply crates</b> of good gear drift down a few times a match. Yellow smoke marks where. Do not stand under one.':
       'Unas cuantas veces por partida bajan <b>cajas de suministros</b> con equipo bueno. Un humo amarillo marca dónde. No te quedes debajo.',
     'Staying alive': 'Seguir con vida',
@@ -201,6 +203,10 @@
     'A stormfront is gathering': 'Se acerca un frente de tormenta', 'The ground is splitting open': 'El suelo se está abriendo', 'A wildfire has been lit': 'Se desató un incendio',
     'Crows are massing': 'Se juntan los cuervos', 'A hunting pack has been let loose': 'Soltaron una jauría de caza',
     'Gale': 'Vendaval', 'A gale is rising': 'Se levanta un vendaval',
+    'Stampede': 'Estampida', 'The ground is shaking': 'La tierra tiembla',
+    'A herd is stampeding through. Get out of its lane, up a tree, or right behind a big rock.': 'Viene una manada en estampida. Sal de su carril, sube a un árbol o ponte justo detrás de una roca grande.',
+    'Trampled! Get out of the lane, up a tree, or tuck in right behind a big rock.': '¡La manada te pasó por encima! Sal del carril, sube a un árbol o ponte justo detrás de una roca grande.',
+    '{name} was trampled by the herd': 'La manada arrolló a {name}',
     'Hidden': 'Fuera de vista',
     'Hidden in the bush. Keep still and they will walk right past; moving gives you away up close, and so does a blow.': 'Estás en el arbusto, fuera de vista. Sin moverte, pasarán de largo; si te mueves, te verán de cerca, y un golpe también te delata.',
     'Supply crate': 'Caja de suministros', 'A supply crate is coming down': 'Está bajando una caja de suministros',

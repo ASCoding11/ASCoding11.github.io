@@ -1,7 +1,8 @@
 /*
  * Hemlock: the arena itself turns on the contenders. Every minute or so something is let loose over part of the
- * forest: a stormfront whose lightning walks across the ground, scalding vents, a wildfire, a flock of crows, or a
- * hunting pack. Each one is announced a few seconds ahead, marked on the map, and can kill.
+ * forest: a stormfront whose lightning walks across the ground, scalding vents, a wildfire, a flock of crows, a
+ * hunting pack, a gale that brings trees down, or a stampede. Each one is announced a few seconds ahead, marked on the
+ * map, and can kill.
  *
  * How everyone online sees the same thing: WHEN each event happens and WHAT it is come from the match seed, so every
  * browser already agrees on those. WHERE it lands is picked by the host as it is announced (near a contender, so it
@@ -12,7 +13,7 @@
  * under one. The browser that simulates that contender decides those and tells the others (event 'zp', see mark()).
  * The hunting pack is the other exception: its hounds are ordinary animals run by the host.
  *
- * Test with ?arena=storm (or vents, fire, flock, pack) to get only that kind, ?arenaT=20 for the first one 20 seconds
+ * Test with ?arena=storm (or vents, fire, flock, pack, gale, herd) to get only that kind, ?arenaT=20 for the first one 20 seconds
  * in, ?arena=off for none, or call HK.Arena.force(kind, x, z, delay) from the console.
  */
 (function () {
@@ -33,6 +34,7 @@
     flock: { name: 'Carrion flock', warn: 12, dur: 40, r: 48, map: '#c7b6e6', said: 'Crows are massing', tip: 'Crows mob anyone out in the open. Get under a tree.' },
     pack: { name: 'Hunting pack', warn: 10, dur: 60, r: 30, map: '#e0584a', said: 'A hunting pack has been let loose', tip: 'Hounds cannot climb. Get up a tree, or stand and fight.' },
     gale: { name: 'Gale', warn: 12, dur: 44, r: 50, map: '#c3dc86', said: 'A gale is rising', tip: 'Trees are coming down. Get out from under them, into the open.' },
+    herd: { name: 'Stampede', warn: 12, dur: 44, r: 50, map: '#d9a066', said: 'The ground is shaking', tip: 'A herd is stampeding through. Get out of its lane, up a tree, or right behind a big rock.' },
     // not a danger: a crate of good gear drifting down under a canopy (the warning is the time it takes to come down,
     // and "dur" how long its smoke goes on marking the place). Only where it lands can hurt.
     drop: { name: 'Supply crate', warn: 26, dur: 70, r: 6, map: '#ffd36b', said: 'A supply crate is coming down', tip: 'Good gear is falling from the sky. Others will be heading for it too.', gift: true }
@@ -54,7 +56,7 @@
       dropUnmesh(e);
     }
     events.length = 0; A.dark = 0; A.flash = 0; bolts.length = 0; scorch.length = 0; scorchI = 0; burnSlot = 0;
-    W.clearBurn(); W.standTrees(); W.galeU.uGale.value.w = 0; A.gale = 0;
+    W.clearBurn(); W.standTrees(); W.galeU.uGale.value.w = 0; A.gale = 0; A.herd = 0; if (A.herdDraw) A.herdDraw.n = 0;
     for (const m of [puffMesh, decMesh, birdIM, rain, curtain, lid, boltMesh]) if (m) m.visible = false;
   };
   A.reset = function (seed) {
@@ -226,6 +228,7 @@
       if (!e.placed || e.done || e.kind === 'pack' || t < e.ta || t > e.te) continue;
       let rr = e.r + (pad || 0);
       if (e.kind === 'drop') { if (t < e.ts - 5 || t > e.ts + 0.3) continue; rr = 2.3 + Math.min(pad || 0, 2.5); }    // only right under it, as it lands
+      if (e.kind === 'herd') { if (herdLane(e, x, z, t, Math.min(pad || 0, 3))) return e; continue; }              // only in a lane, as a group comes
       const dx = x - e.x, dz = z - e.z;
       if (dx * dx + dz * dz > rr * rr) continue;
       if (e.kind === 'fire' && dx * e.ux + dz * e.uz < frontAt(e, t) - BAND - 1) continue;      // already burnt: safe ground
@@ -269,6 +272,28 @@
       // a crate about to land here: a few steps aside (it is only dangerous right underneath)
       const off = Math.abs(dx) + Math.abs(dz) > 0.05, ux = off ? dx / d : 1, uz = off ? dz / d : 0;
       _th.gx = e.x + ux * 5.2; _th.gz = e.z + uz * 5.2; _th.near = 0.6;
+      return _th;
+    }
+    if (e.kind === 'herd') {
+      const w = herdLane(e, c.pos.x, c.pos.z, t, 3);
+      if (!w) return null;
+      // straight out of the lane, to a spot a couple of steps past its edge, on the nearer side: unless another group
+      // would be on that spot soon after we got there (they come ten seconds apart, so a lane whose group is still a
+      // while off will do for now), or it is out in the fog. The spot is fixed in the lane, so the choice holds steady.
+      const s = dx * e.ux + dz * e.uz, l = -dx * e.uz + dz * e.ux, px = -e.uz, pz = e.ux;
+      let bc = 1e9;
+      for (const sd of [1, -1]) {
+        const gl = w.off + sd * (w.hw + 2.2), dist = Math.abs(gl - l), gx = e.x + e.ux * s + px * gl, gz = e.z + e.uz * s + pz * gl;
+        let cost = dist;
+        for (const o of e.waves) {
+          if (o === w || Math.abs(gl - o.off) > o.hw + 1) continue;
+          const eta = o.t0 + (s - o.s0) / o.v - t;
+          if (eta > -o.len / o.v - 0.6 && eta < dist / 5 + 6) cost += 100;
+        }
+        if (zone && Math.hypot(gx - zone.x, gz - zone.z) > zone.r - 3) cost += 50;
+        if (cost < bc) { bc = cost; _th.gx = gx; _th.gz = gz; }
+      }
+      _th.near = 1.2;
       return _th;
     }
     if (e.kind === 'gale') {
@@ -1038,6 +1063,294 @@
     }
   };
 
+  // ================================================================== STAMPEDE
+  // A herd of wild oxen, maddened by the arena, thunders across the patch in three groups, one after another, each down
+  // its own lane (the first straight through the middle, where somebody was standing). The ground shakes and dust
+  // rises where they are coming from, and a band of light shows each group's lane a few seconds before it arrives.
+  // Anyone in the way is trampled and thrown. Up a tree, up on a rock, in deep water, tucked in right behind a big rock
+  // or a thick trunk (the herd parts round it, and closes up again a few steps further on), or simply out of the lane,
+  // you are safe. Every beast's road is worked out from the event's seed and the lie of the land (the trees, rocks and
+  // stones it swerves round are the same in every browser), so nothing is sent: each browser tramples only the
+  // characters it looks after, and draws the herd for itself.
+  const HERD_V = 9, HERD_IN = 50, HERD_N = 3;       // a gallop (m/s); how far outside the patch each group starts
+  const BODY_BACK = 1.2, BODY_FRONT = 1.6, BODY_W = 0.95;   // where a beast hits you: from its rump to its horns, and how wide
+  const TRAMPLE = 36;                                         // what being caught by a group costs (once a group)
+  const LEE_R = 0.8;                                          // a rock or trunk this wide leaves a safe pocket behind it
+  const SWIM_Y = W.WATER_Y - 1.05;                            // in deep water they swim, the back just out of it
+  // the solid things it swerves round, in the patch's own frame (s along the way it runs, l across it). Trees, rocks
+  // and stones only: never logs or crates, which come and go during a match and so might not be in every browser yet.
+  function herdObstacles(e) {
+    const o = [], R = e.r, S = R + HERD_IN + 8, Lm = R * 0.5 + 14;
+    for (const c of W.colliders) {
+      if (c.kind !== 'tree' && c.kind !== 'rock' && c.kind !== 'stone') continue;
+      const dx = c.x - e.x, dz = c.z - e.z, s = dx * e.ux + dz * e.uz, l = -dx * e.uz + dz * e.ux;
+      if (Math.abs(s) < S && Math.abs(l) < Lm) o.push({ s, l, r: c.r });
+    }
+    return o.sort((a, b) => a.s - b.s);
+  }
+  // a beast's road: how far across the lane it is (l) every metre along it, from where it starts to where it leaves.
+  // It is the cheapest road (found by a small search over a grid across the lane, a metre at a time) that keeps near
+  // its own line, swerves no more than about 40 degrees, keeps inside the lane that is lit for it, and never runs into
+  // anything solid: each trunk, rock and stone is out of bounds, as wide as a beast either side, from a step before its
+  // front to a step past its back (a few steps past a big one, so there is a sheltered pocket right behind it). Where
+  // there is no way through, it swerves out of the lane sooner than run through something (it only tramples inside the
+  // lane, though). It also keeps out of the way of the beasts beside it whose roads are found already, so they don't
+  // run through each other where the herd squeezes past something. Then the grid's steps are smoothed away and a
+  // little weave is added. In deep water they swim.
+  // The search takes a moment, so the roads are found a few at a time while the ground shakes (herdWarm), or all at
+  // once for a group that is needed before then (herdReady).
+  const HG_D = 0.4, HG_N = 45, HG_M = 2, HG_SM = 0.36, HG_DV = 0.02, HG_MG = 0.2;   // cell width, cells, most cells aside a metre, costs
+  function herdPath(e, w, bi) {
+    const b = w.b[bi], n = Math.ceil(w.s1 - w.s0) + 3, P = new Float32Array(n), base = w.off + b.lat, mid = (HG_N - 1) / 2;
+    const blk = new Uint8Array(n * HG_N), band = new Float32Array(HG_N), edge = w.hw - BODY_W, near = new Float32Array(n * HG_N);
+    let any = false;
+    for (let j = 0; j < HG_N; j++) { const out = Math.abs(base + (j - mid) * HG_D - w.off) - edge; if (out > 0) { band[j] = 400 * (out + 0.3); any = true; } }
+    for (const o of w.obs) {
+      const big = o.r >= LEE_R, c = o.r + (big ? BODY_W - 0.05 + HG_MG : 0.75) + b.wv;      // (a thin trunk: just clear of its flank)
+      const ka = Math.max(0, Math.ceil(o.s - o.r - BODY_FRONT - w.s0)), kb = Math.min(n - 1, Math.floor(o.s + o.r + (big ? 3 : BODY_BACK) - w.s0));
+      const ja = Math.max(0, Math.ceil((o.l - c - base) / HG_D + mid)), jb = Math.min(HG_N - 1, Math.floor((o.l + c - base) / HG_D + mid));
+      if (ka > kb || ja > jb) continue;
+      any = true;
+      for (let k = ka; k <= kb; k++) blk.fill(1, k * HG_N + ja, k * HG_N + jb + 1);
+    }
+    // the ones already on their roads alongside it (a body length or less ahead or behind): room for each other
+    for (let j = 0; j < bi; j++) {
+      const o = w.b[j], d = b.lag - o.lag, rad = 1.25 * (1 - smooth(1.6, 2.8, Math.abs(d)));
+      if (rad < 0.05 || !o.path) continue;
+      const dk = Math.round(d);
+      any = true;
+      for (let k = Math.max(0, -dk); k < Math.min(n, n - dk); k++) {
+        const rel = o.path[k + dk] - base - b.wv * Math.sin(b.wf * (w.s0 + k) + b.wp);      // where it is, in this one's cells
+        const c0 = Math.max(0, Math.ceil((rel - rad) / HG_D + mid)), c1 = Math.min(HG_N - 1, Math.floor((rel + rad) / HG_D + mid));
+        for (let c = c0; c <= c1; c++) { const q = 1 - Math.abs((c - mid) * HG_D - rel) / rad; near[k * HG_N + c] += 1200 * q * q; }
+      }
+    }
+    if (any) {
+      let cost = new Float32Array(HG_N), nxt = new Float32Array(HG_N);
+      const back = new Int8Array(n * HG_N);
+      for (let j = 0; j < HG_N; j++) { const d = (j - mid) * HG_D; cost[j] = HG_DV * d * d + band[j] + blk[j] * 1e4 + near[j]; }
+      for (let k = 1; k < n; k++) {
+        const row = k * HG_N;
+        for (let j = 0; j < HG_N; j++) {
+          let best = 1e30, bd = 0;
+          for (let d = -HG_M; d <= HG_M; d++) { const i = j + d; if (i < 0 || i >= HG_N) continue; const c = cost[i] + HG_SM * d * d; if (c < best) { best = c; bd = d; } }
+          const dl = (j - mid) * HG_D;
+          nxt[j] = best + HG_DV * dl * dl + band[j] + blk[row + j] * 1e4 + near[row + j];
+          back[row + j] = bd;
+        }
+        const tmp = cost; cost = nxt; nxt = tmp;
+      }
+      let j = 0;
+      for (let i = 1; i < HG_N; i++) if (cost[i] < cost[j]) j = i;
+      for (let k = n - 1; k >= 0; k--) { P[k] = (j - mid) * HG_D; if (k) j += back[k * HG_N + j]; }
+      for (let it = 0; it < 3; it++) { let a = P[0], m = P[1]; for (let k = 1; k < n - 1; k++) { const c = P[k + 1]; P[k] = (a + 2 * m + c) / 4; a = m; m = c; } }
+    }
+    for (let k = 0; k < n; k++) P[k] += base + b.wv * Math.sin(b.wf * (w.s0 + k) + b.wp);
+    return P;
+  }
+  function herdWarm(e, k) {
+    for (const w of e.waves) for (let i = 0; i < w.b.length; i++) if (!w.b[i].path) { w.b[i].path = herdPath(e, w, i); e.todo--; if (--k <= 0) return; }
+  }
+  function herdReady(e, w) {
+    if (w.ready) return;
+    for (let i = 0; i < w.b.length; i++) if (!w.b[i].path) { w.b[i].path = herdPath(e, w, i); e.todo--; }
+    w.ready = true;
+  }
+  // tucked in right behind something big (a rock, a stone, a great trunk): the herd parts round it, so nothing there
+  // is trampled, whatever a road that had to squeeze between two things close together did
+  function herdLee(e, s, l) {
+    for (const o of e.obs) {
+      if (o.s > s) break;
+      if (o.r >= LEE_R && s - o.s < o.r + 1.6 && Math.abs(l - o.l) < o.r - 0.15) return true;
+    }
+    return false;
+  }
+  // where a beast is across the lane when it is s metres along, and which way its road bends there (dl/ds)
+  function herdL(w, b, s) {
+    const P = b.path, u = clamp(s - w.s0, 0, P.length - 1.001), k = Math.floor(u), f = u - k;
+    _hl.l = P[k] + (P[k + 1] - P[k]) * f; _hl.d = P[k + 1] - P[k];
+    return _hl;
+  }
+  const _hl = { l: 0, d: 0 };
+  const herdS = (w, b, t) => w.s0 + w.v * (t - w.t0) - b.lag;
+  // the group whose lane (x, z) is in, that is on its way there or going past (pad: metres either side of the lane)
+  function herdLane(e, x, z, t, pad, ahead) {
+    if (!e.waves) return null;
+    const dx = x - e.x, dz = z - e.z, s = dx * e.ux + dz * e.uz, l = -dx * e.uz + dz * e.ux;
+    for (const w of e.waves) {
+      if (Math.abs(l - w.off) > w.hw + pad) continue;
+      const tl = w.t0 + (s - w.s0) / w.v, tt = tl + w.len / w.v;
+      if (t > tl - (ahead || 7) && t < tt + 0.6) return w;
+    }
+    return null;
+  }
+  // for the HUD: how long until the group whose lane (x, z) is in gets there (null when it is in no lane still to come)
+  A.herdAt = function (e, x, z, t) {
+    const w = herdLane(e, x, z, t, 0, 60);
+    if (!w) return null;
+    return w.t0 + ((x - e.x) * e.ux + (z - e.z) * e.uz - w.s0) / w.v - t;
+  };
+  // the beasts we draw: plain objects the animals' code knows how to pose and draw (fauna.js), made when first seen
+  // and kept for the stampede after next (the same place in the herd gets the same beast, bull or cow)
+  const herdDraw = A.herdDraw = { list: [], n: 0 }, herdPool = {};
+  function herdBeast(b, x, y, z) {
+    if (b.a) return b.a;
+    let a = herdPool[b.slot];
+    if (!a) { a = herdPool[b.slot] = { id: 'ox' + b.slot, kind: 'ox', isAnimal: true, alive: true, hidden: false, pos: new THREE.Vector3(x, y, z), yaw: 0, ai: null, d2: 0, swimY: SWIM_Y }; HK.Fauna.init(a); }
+    a.pos.set(x, y, z); a.lastT = null;
+    return (b.a = a);
+  }
+  KIND.herd = {
+    prep(e) {
+      const r = HK.rng(e.seed), R = e.r;
+      e.y = W.h(e.x, e.z);
+      // the way it runs: of eight headings, the one that crosses the least water (and stays in the arena)
+      const a0 = r() * TAU;
+      let best = a0, bw = 1e9;
+      for (let k = 0; k < 8; k++) {
+        const a = a0 + k * TAU / 8, ux = Math.cos(a), uz = Math.sin(a);
+        let wet = 0;
+        for (let s = -R - 24; s <= R + 24; s += 4) for (let l = -R * 0.5; l <= R * 0.5 + 0.1; l += R * 0.25) {
+          const x = e.x + ux * s - uz * l, z = e.z + uz * s + ux * l;
+          if (W.h(x, z) < W.WATER_Y - 0.4 || Math.hypot(x, z) > W.PLAY_R - 6) wet++;
+        }
+        if (wet < bw) { bw = wet; best = a; }
+      }
+      e.ux = Math.cos(best); e.uz = Math.sin(best);
+      const obs = e.obs = herdObstacles(e), gap = 10;
+      e.waves = []; e.todo = 0;
+      let side = r() < 0.5 ? 1 : -1;
+      for (let k = 0; k < HERD_N; k++) {
+        const off = k === 0 ? r.range(-0.08, 0.08) * R : side * r.range(0.28, 0.46) * R;
+        if (k) side = -side;
+        const cols = r() < 0.5 ? 4 : 5, rows = r() < 0.4 ? 4 : 5;
+        const w = { t0: e.ts + 0.5 + k * gap, off, v: HERD_V * r.range(0.96, 1.04), b: [], s0: -R - HERD_IN, s1: R + HERD_IN, hw: cols * 1.05 + 1.3, len: rows * 2.9 + 1.5 };
+        for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+          if (r() < 0.26 && i > 0) continue;            // gaps in the herd (never in its front rank)
+          w.b.push({ lat: (j - (cols - 1) / 2) * 2.1 + (i % 2 ? 1.05 : 0) - 0.5 + r.range(-0.3, 0.3), lag: i * 2.9 + r.range(0, 0.9),
+            wv: r.range(0.15, 0.4), wf: r.range(0.16, 0.3), wp: r() * TAU, slot: (e.i & 1) + '.' + k + '.' + i + '.' + j, a: null, path: null });
+        }
+        w.t1 = w.t0 + (w.s1 - w.s0 + w.len) / w.v;
+        w.obs = obs.filter(o => Math.abs(o.l - off) < w.hw + o.r + 11);     // all a beast of this group could come near
+        e.todo += w.b.length;
+        e.waves.push(w);
+      }
+    },
+    step(e, dt, t, M) {
+      const W0 = e.waves;
+      if (e.todo > 0) herdWarm(e, 2);
+      if (!W0 || t < W0[0].t0 || t > W0[W0.length - 1].t1) return;
+      const im = e.imm || (e.imm = {});
+      for (const c of M.chars) {
+        if (!c.owned || !c.alive || im[c.id] > t) continue;          // (trampled by this group already: the rest goes over)
+        // up a tree, up on a rock or the dais, or swimming: out of reach
+        if (c.climb || c.swimming || c.pos.y - W.h(c.pos.x, c.pos.z) > 1.25) continue;
+        const dx = c.pos.x - e.x, dz = c.pos.z - e.z, s = dx * e.ux + dz * e.uz, l = -dx * e.uz + dz * e.ux;
+        if (herdLee(e, s, l)) continue;
+        let hit = null;
+        for (const w of W0) {
+          if (t < w.t0 || t > w.t1 || Math.abs(l - w.off) > w.hw + 0.3) continue;     // (outside the lit lane: safe)
+          herdReady(e, w);
+          for (const b of w.b) {
+            const sb = herdS(w, b, t), ds = s - sb;
+            if (sb < w.s0 || sb > w.s1 || ds < -BODY_BACK || ds > BODY_FRONT) continue;
+            const hl = herdL(w, b, sb);
+            if (Math.abs(l - hl.l) < BODY_W) { hit = { w, b, side: l >= hl.l ? 1 : -1 }; break; }
+          }
+          if (hit) break;
+        }
+        if (!hit) continue;
+        // trampled: knocked flat and thrown along and out toward the nearer edge of the lane. Once a group: the rest of
+        // it goes over you, until the last of it is past where you are.
+        const w = hit.w, rel = l - w.off, sd = Math.abs(rel) > 0.3 ? Math.sign(rel) : hit.side, px = -e.uz, pz = e.ux;
+        im[c.id] = w.t0 + (s - w.s0 + w.len + 2.5) / w.v + 0.4;
+        c.hurt(TRAMPLE, { kind: 'herd', w: 'herd', ax: c.pos.x - e.ux * 2, az: c.pos.z - e.uz * 2 });
+        HK.emit('sfx', 'trample', c.pos.x, c.pos.y + 0.8, c.pos.z);
+        if (c.alive && !c.swimming) {
+          HK.Combat.setAct(c, 'stagger', { dur: 0.9 });
+          c.vel.set(e.ux * 3.5 + px * sd * 5.5, 4, e.uz * 3.5 + pz * sd * 5.5); c.grounded = false;
+        }
+        if (c.isLocal) { HK.Game.feedback('large'); HK.emit('msg', HK.t('Trampled! Get out of the lane, up a tree, or tuck in right behind a big rock.'), 'bad'); }
+      }
+    },
+    draw(e, t, cam) {
+      const W0 = e.waves, L = lightK(), R = e.r, fx = e.ux, fz = e.uz, px = -e.uz, pz = e.ux;
+      if (!W0) return;
+      const dcE = Math.hypot(cam.x - e.x, cam.z - e.z);
+      // before the first group comes: dust going up beyond the patch, where they are coming from, and a rumble
+      if (t < W0[0].t0 + 2 && dcE < R + 220) {
+        const k = smooth(e.ta + 2, e.ts, t) * (1 - smooth(W0[0].t0 + 1, W0[0].t0 + 2, t));
+        for (let j = 0; j < 14; j++) {
+          const q = t * 0.25 + j / 14, ph = q - Math.floor(q), l = (hash(j, 1, 61) * 2 - 1) * R * 0.6, s = -R - HERD_IN - 8 - hash(j, 2, 61) * 22;
+          const x = e.x + fx * s + px * l, z = e.z + fz * s + pz * l, sz = 4 + ph * 7, g = 0.5 * L;
+          puff(x, W.h(x, z) + 1 + ph * 7, z, sz, sz * 0.7, g, g * 0.84, g * 0.64, 0.35 * k * Math.sin(Math.PI * ph), 0, 3);
+        }
+        A.herd = Math.max(A.herd, 0.35 * k * smooth(R + 200, R, dcE));
+      }
+      for (let wi = 0; wi < W0.length; wi++) {
+        const w = W0[wi];
+        if (t < w.t0 - 3.5 || t > w.t1 + 1) continue;
+        const sLead = w.s0 + w.v * (t - w.t0), sTail = sLead - w.len, ox = e.x + px * w.off, oz = e.z + pz * w.off;
+        // the lane, lit ahead of the group: two lines of light along its edges, pulsing faster as the herd gets near
+        if (dcE < R + 140 && sLead < R + 2) {
+          const fk = 0.75 + 0.25 * Math.sin(t * 7 + wi * 2), a0 = 0.6 * smooth(w.t0 - 3.5, w.t0 - 1.5, t);
+          for (let s = Math.max(-R - 2, Math.ceil((sLead + 1) / 2.5) * 2.5); s <= R + 2; s += 2.5) {
+            if (s * s + w.off * w.off > (R + 4) * (R + 4)) continue;
+            const near = smooth(30, 4, s - sLead), al = a0 * fk * (0.55 + 0.45 * near);
+            for (const sd of [-1, 1]) {
+              const x = ox + fx * s + px * sd * w.hw, z = oz + fz * s + pz * sd * w.hw;
+              if (Math.abs(x - cam.x) > 140 || Math.abs(z - cam.z) > 140) continue;
+              decal(x, W.h(x, z) + 0.06, z, groundN(x, z), 0.9, 1, 0.62, 0.22, al, 1, 0);
+            }
+            if ((s | 0) % 5 === 0) { const x = ox + fx * s, z = oz + fz * s; if (Math.abs(x - cam.x) < 140 && Math.abs(z - cam.z) < 140) decal(x, W.h(x, z) + 0.05, z, groundN(x, z), w.hw * 0.95, 1, 0.55, 0.2, al * 0.16, 1, 0); }
+          }
+        }
+        if (t < w.t0) continue;
+        // the beasts
+        herdReady(e, w);
+        let nearD = 1e9;
+        for (let bi = 0; bi < w.b.length; bi++) {
+          const b = w.b[bi], s = herdS(w, b, t);
+          if (s < w.s0 || s > w.s1) continue;
+          const hl = herdL(w, b, s), l = hl.l, x = e.x + fx * s + px * l, z = e.z + fz * s + pz * l, dx = x - cam.x, dz = z - cam.z, d2 = dx * dx + dz * dz;
+          if (d2 < nearD) nearD = d2;
+          if (d2 > 160 * 160) continue;
+          const y = Math.max(W.h(x, z), SWIM_Y), a = herdBeast(b, x, y, z);
+          if (a.lastT == null || Math.abs(t - a.lastT) > 0.5) a.fa.lx = null;
+          a.lastT = t;
+          a.pos.set(x, y, z); a.yaw = Math.atan2(fx + px * hl.d, fz + pz * hl.d); a.moveAmt = 1; a.runAmt = 1; a.d2 = d2;
+          HK.Fauna.solve(a, Math.min(drawDt, 0.05));
+          if (herdDraw.n < 64) herdDraw.list[herdDraw.n++] = a;
+          // dust kicked up behind it, and a splash in the shallows
+          if (d2 < 120 * 120) {
+            const wet = W.waterDepth(x, z) > 0.08;
+            for (let j = 0; j < 2; j++) {
+              const q = t * 1.4 + j * 0.5 + b.wp, ph = q - Math.floor(q), bx = x - fx * (0.8 + ph * 4.5) + px * (j - 0.5) * 0.8, bz = z - fz * (0.8 + ph * 4.5) + pz * (j - 0.5) * 0.8, sz = 0.9 + ph * 2.6;
+              if (wet) puff(bx, W.WATER_Y + 0.2 + ph * 0.8, bz, sz * 0.6, sz * 0.5, 0.75 * L, 0.82 * L, 0.88 * L, 0.45 * (1 - ph), 0, 3);
+              else { const g = 0.48 * L; puff(bx, y + 0.35 + ph * 1.6, bz, sz, sz * 0.8, g, g * 0.84, g * 0.63, 0.42 * (1 - ph) * Math.min(1, ph * 5), 0, 3); }
+            }
+          }
+          // now and then one bellows
+          if (d2 < 70 * 70 && hash(bi, Math.floor(t * 0.7), 67) < 0.03 && (t * 0.7) % 1 < drawDt * 0.7 + 0.001) HK.emit('sfx', 'bellow', x, y + 1.5, z);
+        }
+        // and the cloud they raise, hanging over the ground they have just crossed
+        const tailA = smooth(w.t0, w.t0 + 2, t) * (1 - smooth(w.t1 - 2, w.t1 + 1, t));
+        if (tailA > 0.01) for (let j = 0; j < 12; j++) {
+          const q = t * 0.35 + j / 12, ph = q - Math.floor(q), s = sTail + 2 - ph * 16, l = w.off + (hash(j, 3, 71) * 2 - 1) * w.hw * 0.9;
+          if (s < w.s0 || s > w.s1) continue;
+          const x = e.x + fx * s + px * l, z = e.z + fz * s + pz * l;
+          if (Math.abs(x - cam.x) > 160 || Math.abs(z - cam.z) > 160) continue;
+          const sz = 2.5 + ph * 4.5, g = 0.46 * L;
+          puff(x, W.h(x, z) + 0.8 + ph * 2.6, z, sz, sz * 0.62, g, g * 0.84, g * 0.64, 0.32 * tailA * (1 - ph) * Math.min(1, ph * 4), 0, 3);
+        }
+        // how loud: the nearest beast, and the shaking underfoot when they are close
+        const dn = Math.sqrt(nearD);
+        A.herd = Math.max(A.herd, smooth(95, 5, dn));
+        if (dn < 10 && t - (e.shakeT || 0) > 0.3) { e.shakeT = t; HK.Game.feedback('small'); }
+      }
+    }
+  };
+
   // ------------------------------------------------------------------ a supply crate
   // Not a danger: a crate of good gear that comes down from high above under a striped canopy, drifting in on the wind
   // and swinging a little, onto a ring of light that marks the spot. It lands at ts (anyone right underneath is
@@ -1489,10 +1802,11 @@
   A.counts = () => ({ puffs: nP, decals: nD, birds: nB });
 
   // every frame, straight after the sky is set (it changes the light, the fog and how far you can see)
+  let drawDt = 0.016;
   A.draw = function (cam, dt) {
     if (!puffMesh) return;
     const M = HK.Match, live = M.phase !== 'menu' && events.length > 0, t = M.time();
-    nP = 0; nD = 0; nB = 0; A.dark = 0; A.gale = 0; W.galeU.uGale.value.w = 0;
+    nP = 0; nD = 0; nB = 0; A.dark = 0; A.gale = 0; A.herd = 0; herdDraw.n = 0; W.galeU.uGale.value.w = 0; drawDt = dt > 0 ? dt : 0.016;
     puffMesh.material.uniforms.time.value = decMesh.material.uniforms.time.value = t; W.burnU.uBurnT.value = t;
     curtain.visible = lid.visible = false;
     if (!live) for (const e of events) if (e.m) for (const k in e.m) e.m[k].visible = false;
