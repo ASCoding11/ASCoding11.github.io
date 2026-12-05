@@ -104,11 +104,14 @@
     MO.uiK = MO.touch || !canZoom ? 1 : MO.clamp(Math.min(w / 1366, h / 768), 1, 2); document.documentElement.style.setProperty('--ui', MO.uiK.toFixed(3));
   };
   /* Build every shader the scene can need before play starts, so the first shot, blast, soldier or squadmate does not
-     stall a frame while its program is compiled. Everything hidden is shown for one real frame through the real path
-     (which also uploads what is in view), and the rest is compiled without being drawn. Call it behind a covered screen. */
-  R.warm = () => { const r = R.renderer, hid = [], hw = R.hideWeapon; R.scene.traverse((o) => { if (o.visible === false) { hid.push(o); o.visible = true; } }); R.hideWeapon = false;
+     stall a frame while its program is compiled. Everything hidden is shown, and everything out of view is drawn too,
+     for one real frame through the real path, so every shape and texture is on the graphics card before play starts
+     (until December 2026 only what was in view was, and the rest went up the first time it turned into view, which
+     could stall that frame); the rest is compiled without being drawn. Call it behind a covered screen. */
+  R.warm = () => { const r = R.renderer, hid = [], cul = [], hw = R.hideWeapon;
+    R.scene.traverse((o) => { if (o.visible === false) { hid.push(o); o.visible = true; } if (o.frustumCulled) { cul.push(o); o.frustumCulled = false; } }); R.hideWeapon = false;
     try { R.render(MO.time, 0); if (r.compile && R.hdr) { r.setRenderTarget(R.hdr); r.compile(R.scene, R.camera); r.compile(R.scene, R.wcam); } } catch (e) { MO.errors.push('warm: ' + (e && e.message || e)); }
-    R.hideWeapon = hw; for (const o of hid) o.visible = false; r.setRenderTarget(null); };
+    R.hideWeapon = hw; for (const o of hid) o.visible = false; for (const o of cul) o.frustumCulled = true; r.setRenderTarget(null); };
   function blit(mat, target) { R.fs.quad.material = mat; R.renderer.setRenderTarget(target); R.renderer.render(R.fs.scene, R.fs.cam); }
 
   const size = new THREE.Vector2(); let frame = 0;
