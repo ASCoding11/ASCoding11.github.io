@@ -30,7 +30,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Use': 'Usar', 'Jump': 'Saltar', 'Run': 'Correr', 'Kneel': 'Arrodillarse', 'Leaf finder': 'Buscador de hojas', 'Journal': 'Diario', 'Pause': 'Pausa',
   '1 leaf left': 'Queda 1 hoja', '{n} leaves left': 'Quedan {n} hojas', 'The last leaves are in your sack': 'Las últimas hojas están en tu saco',
   'Empty your sack': 'Vaciar el saco', 'Clear half of {a} to open this gate': 'Limpia la mitad de {a} para abrir este portón',
-  '{a}: opens for {n} acorns': '{a}: se abre con {n} bellotas', 'Open {a} for {n} acorns': 'Abrir {a} por {n} bellotas',
+  '{a}: opens for {n} acorns': '{a}: se abre con {n} bellotas', '{n} more to go': 'faltan {n}', 'Open {a} for {n} acorns': 'Abrir {a} por {n} bellotas',
   '+{n} acorns': '+{n} bellotas', 'full sack bonus': 'premio por saco lleno', '{a} is open': '{a} está abierto', '{a} is clear!': '¡{a} quedó limpio!',
   'Sack full. Empty it at a bin with a red flag': 'Saco lleno. Vacíalo en una compostera con bandera roja',
   'Buy the rake in the shed first': 'Primero compra el rastrillo en el cobertizo', 'Buy the blower in the shed first': 'Primero compra la sopladora en el cobertizo',

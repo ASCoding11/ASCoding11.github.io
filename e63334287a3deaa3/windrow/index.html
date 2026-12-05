@@ -33,7 +33,7 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:800}
 #hud{position:absolute;inset:0;pointer-events:none}
 .chip{display:flex;align-items:center;gap:7px;background:rgba(246,236,212,.9);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.14)}
 #hTop{position:absolute;left:calc(10px + var(--sl));top:calc(10px + var(--st));display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-#hAcorns svg{width:18px;height:18px}
+#hAcorns{position:relative}#hAcorns svg{width:18px;height:18px}
 #acN{min-width:2ch;font-variant-numeric:tabular-nums}
 #acN.pop{animation:pop .3s}
 @keyframes pop{40%{transform:scale(1.25);color:var(--rust)}}
@@ -49,13 +49,15 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:800}
 #hArea .meter i{background:linear-gradient(90deg,var(--gold),var(--rust))}
 #cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.45);opacity:.85}
 #hTools{position:absolute;left:50%;bottom:calc(12px + var(--sb));transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}
-.slot{position:relative;width:62px;height:54px;border-radius:12px;border:2px solid var(--line);background:rgba(246,236,212,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:0;color:var(--ink)}
+.slot{position:relative;width:62px;height:54px;border-radius:12px;border:2px solid var(--line);background:rgba(246,236,212,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:0;color:var(--ink);transition:transform .14s ease-out,box-shadow .14s,border-color .14s,background .14s}
+@media (hover:hover){.slot:hover:not(.on){background:var(--paper);border-color:rgba(196,85,45,.55)}}
 .slot svg{width:24px;height:24px}
 .slot kbd{position:absolute;left:5px;top:2px;font:inherit;font-size:11px;color:var(--ink-2)}
 .slot.on{background:var(--paper);border-color:var(--rust);box-shadow:0 0 0 2px rgba(196,85,45,.35),0 3px 10px rgba(0,0,0,.25);transform:translateY(-3px)}
 .slot.locked{opacity:.45}
 /* the one line of instruction (#hint) and the thing you can do here (#hPrompt) share a place: bottom middle */
-#hPrompt,#hint{position:absolute;left:50%;bottom:calc(88px + var(--sb));transform:translateX(-50%);width:max-content;background:rgba(30,24,14,.72);color:#fff;border-radius:999px;padding:8px 18px;font-size:17px;text-align:center;max-width:min(88vw,520px);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+#hPrompt,#hint{position:absolute;left:50%;bottom:calc(88px + var(--sb));transform:translateX(-50%);width:max-content;background:rgba(30,24,14,.72);color:#fff;border-radius:999px;padding:8px 18px;font-size:17px;text-align:center;max-width:min(88vw,520px);text-shadow:0 1px 2px rgba(0,0,0,.4);text-wrap:balance}
+#hPrompt .nw{white-space:nowrap}
 #hint.pulse{animation:hintIn .45s}
 @keyframes hintIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}}
 #hShed{position:absolute;right:calc(12px + var(--sr));top:calc(12px + var(--st));font-size:14px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);background:rgba(30,24,14,.45);border-radius:999px;padding:4px 12px}
@@ -69,11 +71,13 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:800}
 @keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 #hPrompt kbd{font:inherit;background:var(--gold);color:var(--ink);border-radius:5px;padding:0 7px;margin-right:4px}
 #toasts{position:absolute;left:50%;top:16%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;width:min(92vw,520px)}
-.toast{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--rust);border-radius:10px;padding:8px 14px;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:rise .3s;text-align:center}
+.toast{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--rust);border-radius:10px;padding:8px 14px;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:rise .3s;text-align:center;transition:opacity .3s,transform .3s}
+.toast.out{opacity:0;transform:translateY(-6px)}
 .toast.big{font-family:var(--f-d);font-size:22px;border-left-color:var(--gold);padding:12px 18px}
 .toast small{display:block;font-family:var(--f-b);font-size:14px;color:var(--ink-2);font-weight:700}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-#gain{position:absolute;left:calc(104px + var(--sl));top:calc(15px + var(--st));font-weight:800;font-size:15px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);opacity:0;transition:opacity .4s}
+/* the acorns just earned: always just right of the acorn chip, however wide its number grows */
+#gain{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);white-space:nowrap;font-weight:800;font-size:15px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);opacity:0;transition:opacity .4s}
 #gain.on{opacity:1}
 
 /* touch controls: hidden until a finger touches the screen */
@@ -141,7 +145,7 @@ body.touch .slot{width:56px;height:50px}
 .btn:active:not(:disabled){transform:scale(.97)}
 .btn.go{background:var(--green);border-color:var(--green-2);color:#fff;font-size:20px;padding:12px 18px}
 .btn.sm{font-size:14px;padding:6px 11px;border-radius:9px}
-#title .card{width:min(380px,100%)}.btn.ghost{background:none;border-color:transparent;color:var(--ink-2);align-self:center}
+#title .card{width:min(380px,100%)}#pause .card{text-align:center}.btn.ghost{background:none;border-color:transparent;color:var(--ink-2);align-self:center}
 .tabs{align-items:center}.tabs h2{font-size:22px;margin-right:6px}
 .btn.buy{background:var(--gold);border-color:#b98e1e;min-width:84px}
 .btn:disabled{opacity:.5;cursor:default}
@@ -182,13 +186,12 @@ ol.how li{margin-bottom:5px}
 
   <div id="hud" hidden>
     <div id="hTop">
-      <div class="chip" id="hAcorns" title="Acorns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9c0-3 3-5 7-5s7 2 7 5z" fill="#7a4a1e"/><path d="M6.5 10h11c0 6-3 10-5.5 10S6.5 16 6.5 10z" fill="#d9a23a"/><rect x="11.2" y="1.5" width="1.6" height="3" rx=".8" fill="#5a3a1a"/></svg><span id="acN" data-noi18n>0</span></div>
+      <div class="chip" id="hAcorns" title="Acorns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9c0-3 3-5 7-5s7 2 7 5z" fill="#7a4a1e"/><path d="M6.5 10h11c0 6-3 10-5.5 10S6.5 16 6.5 10z" fill="#d9a23a"/><rect x="11.2" y="1.5" width="1.6" height="3" rx=".8" fill="#5a3a1a"/></svg><span id="acN" data-noi18n>0</span><div id="gain" data-noi18n></div></div>
       <div class="chip" id="hBag"><span>Sack</span><div class="meter"><i id="bagBar"></i></div><small id="bagN" data-noi18n>0/30</small></div>
     </div>
     <div class="chip" id="hArea"><b id="arName" data-noi18n></b><div class="row"><div class="meter"><i id="arBar"></i></div><small id="arPct" data-noi18n>0%</small></div><small id="arLeft" data-noi18n hidden></small></div>
     <div id="hShed" class="kbonly" hidden><kbd id="hShedKey" data-noi18n>Tab</kbd><span>Shed</span></div>
     <div id="flash"></div>
-    <div id="gain" data-noi18n></div>
     <div id="cross"></div>
     <div id="hint" hidden data-noi18n></div>
     <div id="intro" hidden><b>The old gardens are buried in leaves. Clear every last one.</b><span id="introDo" data-noi18n></span></div>

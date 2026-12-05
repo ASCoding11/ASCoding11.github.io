@@ -306,7 +306,7 @@
       if (g.area === 0) { best = { type: 'gate', d: d, ok: false, text: T('Clear every leaf in the yard and this gate opens') }; continue; }
       var need = a.need && leaves.share(a.need[0]) < a.need[1];
       best = need ? { type: 'gate', d: d, ok: false, text: T('Clear half of {a} to open this gate', { a: T(A[a.need[0]].name) }) }
-        : state.acorns < a.cost ? { type: 'gate', d: d, ok: false, text: T('{a}: opens for {n} acorns', { a: T(a.name), n: a.cost }) }
+        : state.acorns < a.cost ? { type: 'gate', d: d, ok: false, text: T('{a}: opens for {n} acorns', { a: T(a.name), n: a.cost }) + ' · <span class="nw">' + T('{n} more to go', { n: Math.ceil(a.cost - state.acorns) }) + '</span>' }
         : { type: 'gate', area: g.area, d: d, ok: true, text: T('Open {a} for {n} acorns', { a: T(a.name), n: a.cost }) }; }
     return best;
   }
@@ -375,7 +375,7 @@
      arrives when it first matters: percent cleared after the first bin, the shed after the first acorns, the tool bar
      with a second tool, garden names, the map, gate signs and the finder once the first gate has opened. */
   var hudT = 0, sayTxt = null, sayT = 0, markT = 0;
-  function toast(html, big, secs) { var d = document.createElement('div'); d.className = 'toast' + (big ? ' big' : ''); d.setAttribute('data-noi18n', ''); d.innerHTML = html; var box = $('toasts'); while (box.children.length > 1) box.removeChild(box.firstChild); box.appendChild(d); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, (secs || (big ? 4.5 : 2.2)) * 1000); }
+  function toast(html, big, secs) { var d = document.createElement('div'); d.className = 'toast' + (big ? ' big' : ''); d.setAttribute('data-noi18n', ''); d.innerHTML = html; var box = $('toasts'); while (box.children.length > 1) box.removeChild(box.firstChild); box.appendChild(d); setTimeout(function () { d.classList.add('out'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 300); }, (secs || (big ? 4.5 : 2.2)) * 1000); }
   function say(text, secs) { sayTxt = text; sayT = secs || 8; hudT = 0; }
   function pulse(id) { var el = $(id); if (!el) return; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
   function shedOpen() { return state.earned > 0; }
@@ -436,7 +436,9 @@
   /* ---------- menus ---------- */
   function showOv() { ['title', 'pause', 'journal', 'settings', 'how'].forEach(function (id) { $(id).hidden = ov[ov.length - 1] !== id; }); $('hud').hidden = !inGame || ov.length > 0; }
   function open(id) {
-    if (playing()) { save(); keys.clear(); mouseUse = touchUse = false; if (document.pointerLockElement) { wasLocked = false; document.exitPointerLock(); } }
+    if (playing()) { save(); keys.clear(); mouseUse = touchUse = false; if (document.pointerLockElement) { wasLocked = false; document.exitPointerLock(); }
+      // a thumb still on the stick when a menu opens (or the phone switches app) must not keep walking afterwards
+      stick.x = stick.y = 0; stick.id = -1; lookId = -1; $('tStick').firstElementChild.style.transform = ''; }
     ov.push(id); showOv(); Au.click();
     if (id === 'journal') renderJournal(); if (id === 'settings') fillSettings();
     Au.frame && Au.ready && Au.frame(0.016, 0, false, false, 0);
