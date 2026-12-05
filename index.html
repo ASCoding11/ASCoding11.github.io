@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'"> <!-- blocks plugins and <base> tags only (see README) -->
 <script>
 // On ascoding11.com (not ascoding11.github.io) the landing page is the showcase (showcase/). Only a bare visit goes there:
 // anything after the address (#new, invite links like #br-1234, #pt- parties, ?game=) still opens this page.
