@@ -408,6 +408,7 @@
     S.history[S.round + 1] = {you: after, mkt: p.MKT};
     H.SFX.reveal();
     save(); render(); window.scrollTo({top: 0, behavior: "smooth"});
+    try { $("dNext").focus({preventScroll: true}); } catch (e){} // keyboard players can press Enter to go on
     const you = S.roundRet[S.round];
     if (you > .0005) H.toast("NICE", "Your portfolio gained " + pct(you) + " this round.");
     else if (you < -.0005) H.toast("OUCH", "Your portfolio lost " + pct(Math.abs(you)).replace("+", "") + " this round.");
@@ -448,10 +449,11 @@
   function renderCard(){
     const el = $("dailyCardStatus"); if (!el) return;
     const d = store.get(key(today()));
+    const started = d && (d.round > 0 || d.phase !== "trade" || d.trades > 0);
     if (d && d.phase === "done" && d.final) el.textContent = "You played today: " + pct(d.final.you) + " vs. market " + pct(d.final.mkt) + ". New market in " + untilMidnight() + ".";
-    else if (d && d.round > 0) el.textContent = "In progress: round " + (d.round + 1) + " of " + ROUNDS + ".";
+    else if (started) el.textContent = "In progress: round " + (d.round + 1) + " of " + ROUNDS + ".";
     else el.textContent = "Daily Challenge #" + dayNum(today()) + " · 5 rounds · about 5 minutes";
-    $("dailyPlay").textContent = d && d.phase === "done" ? "See today's result" : d && d.round > 0 ? "Keep playing" : "Play today's market";
+    $("dailyPlay").textContent = d && d.phase === "done" ? "See today's result" : started ? "Keep playing" : "Play today's market";
   }
   $("dailyPlay").addEventListener("click", openDaily);
   renderCard(); setInterval(() => { if (!open) renderCard(); }, 1000);

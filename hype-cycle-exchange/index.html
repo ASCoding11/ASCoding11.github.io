@@ -100,6 +100,7 @@ button.buy{background:var(--up-bg);border-color:transparent;color:var(--up);font
 button.sell{background:var(--down-bg);border-color:transparent;color:var(--down);font-weight:600}
 button.danger{color:var(--down)}
 button.link{background:none;border:0;color:var(--ink-2);text-decoration:underline;min-height:auto;padding:4px 0}
+button:active:not(:disabled){transform:translateY(1px)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:40px;max-width:100%}
 input[type=number]{width:84px;font-family:var(--mono)}
@@ -272,6 +273,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 .toast span{font-size:14px}
 @keyframes toastIn{from{opacity:0;transform:translateY(-24px) scale(.9)}}
 @keyframes toastOut{to{opacity:0;transform:translateY(-12px)}}
+@media (max-width:520px){.toast{flex-wrap:wrap;gap:2px 12px}.toast b{white-space:normal}}
 
 /* leaderboard climbs */
 .board tr{transition:none}
@@ -353,6 +355,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 .d-sub{font-size:17px;max-width:48ch}
 .d-squares{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .d-squares span{font-family:var(--mono);font-size:13px;font-weight:600;padding:8px 10px;border-radius:8px;color:#fff;min-width:74px;text-align:center}
+@media (max-width:520px){.d-squares{gap:6px;flex-wrap:nowrap}.d-squares span{min-width:0;flex:1 1 0;padding:8px 2px;font-size:12px}}
 .d-squares .win{background:var(--up)} .d-squares .loss{background:var(--down)} .d-squares .even{background:var(--ink-2)}
 .d-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 @media (max-width:640px){.d-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -747,13 +750,16 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 
   function showNotice(text){ const n = $("notice"); n.textContent = text; n.hidden = !text; }
 
-  if (!window.firebase || String(FIREBASE_CONFIG.apiKey).startsWith("PASTE")){
+  if (String(FIREBASE_CONFIG.apiKey).startsWith("PASTE")){
     showNotice("Setup isn't finished: paste your Firebase settings into FIREBASE_CONFIG near the top of index.html. See README.md for the steps.");
     return;
   }
-
-  firebase.initializeApp(FIREBASE_CONFIG);
-  const auth = firebase.auth(), fs = firebase.firestore();
+  // If the Firebase scripts are blocked (some school networks) or offline, multiplayer can't run,
+  // but the Daily Challenge needs no server, so keep the page working without it.
+  const offline = !window.firebase;
+  const OFFLINE_TEXT = "Multiplayer can't reach the game server right now (it may be blocked on this network). The Daily Challenge still works.";
+  if (!offline) firebase.initializeApp(FIREBASE_CONFIG);
+  const auth = offline ? null : firebase.auth(), fs = offline ? null : firebase.firestore();
 
   let uid = null, code = null, isHost = false;
   let state = null, players = [], me = null, revealed = {};
@@ -1171,6 +1177,9 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const f = document.createElement("div"); f.className = "fly " + kind; f.textContent = text;
     f.style.left = x + "px"; f.style.top = y + "px"; document.body.appendChild(f);
+    // keep the floating label on screen when the button is near an edge (phones)
+    const half = f.offsetWidth * 0.6, vw = document.documentElement.clientWidth;
+    if (half * 2 + 16 < vw) f.style.left = Math.min(Math.max(x, half + 8), vw - half - 8) + "px";
     setTimeout(() => f.remove(), 1400);
     const colors = kind === "buy" ? ["var(--up)", "#FFD66B", "var(--accent)"] : ["var(--down)", "#FFD66B", "var(--warn)"];
     for (let i = 0; i < 12; i++){
@@ -1781,6 +1790,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     ev.preventDefault();
     const c = $("joinCode").value.trim().toUpperCase(), name = $("joinName").value.trim().slice(0, 28);
     if (!c || !name) return;
+    if (offline){ say("joinMsg", OFFLINE_TEXT, "err"); return; }
     say("joinMsg", "Joining…");
     try {
       const g = await fs.collection("games").doc(c).get();
@@ -1812,6 +1822,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   $("hostForm").addEventListener("submit", async ev => {
     ev.preventDefault();
     const f = $("roundsFile").files[0]; if (!f) return;
+    if (offline){ say("hostFormMsg", OFFLINE_TEXT, "err"); return; }
     let rounds, data;
     try {
       data = JSON.parse(await f.text());
@@ -1949,6 +1960,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   });
 
   /* ---------- boot ---------- */
+  if (offline){ showLanding(); showNotice(OFFLINE_TEXT); return; }
   showNotice("Connecting…");
   auth.onAuthStateChanged(async u => {
     if (!u) return;
@@ -1964,7 +1976,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     }
     showLanding();
   });
-  auth.signInAnonymously().catch(() => showNotice("Couldn't sign in. In Firebase, turn on Anonymous sign-in (Security → Authentication → Sign-in method)."));
+  auth.signInAnonymously().catch(() => { showLanding(); showNotice("Couldn't sign in to multiplayer. Check your connection and reload; the Daily Challenge still works."); });
 })();
 </script>
 <script src="daily.js"></script>
