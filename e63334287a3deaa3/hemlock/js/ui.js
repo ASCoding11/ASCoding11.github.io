@@ -532,6 +532,9 @@
     m.addEventListener('pointerup', up); m.addEventListener('pointercancel', up);
   }
 
+  // the line under Graphics when Auto has moved a slow computer to Fast (main.js: G.watchFrames)
+  UI.qualNote = () => { $('sQualNote').hidden = !(HK.settings.quality === 'auto' && HK.settings.autoFast && !HK.isTouch); };
+
   // ------------------------------------------------------------------ set-up
   UI.init = function () {
     const G = HK.Game, s = HK.settings;
@@ -546,7 +549,8 @@
     $('sFlash').addEventListener('change', e => { s.flash = e.target.checked; HK.saveSettings(); });
     $('sAssist').addEventListener('change', e => { s.assist = e.target.checked; HK.saveSettings(); });
     $('sInv').addEventListener('change', e => { s.invertY = e.target.checked; HK.saveSettings(); });
-    $('sQual').addEventListener('change', e => { s.quality = e.target.value; HK.saveSettings(); G.applyQuality(); });
+    $('sQual').addEventListener('change', e => { s.quality = e.target.value; if (s.quality === 'auto') s.autoFast = false; HK.saveSettings(); G.applyQuality(); UI.qualNote(); });
+    UI.qualNote();
     // how good the bots are: one setting, chosen on the menu (solo) or in the lobby (the host's bots)
     for (const id of ['sDiff', 'sDiff2']) {
       $(id).value = HK.BOT_SKILL[s.bots] ? s.bots : 'normal';

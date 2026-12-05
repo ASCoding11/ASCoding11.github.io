@@ -21,9 +21,13 @@
   // solo matches run on their own clock (so pausing really pauses); online everyone shares the server's time
   HK.now = () => M.mode === 'online' ? Date.now() + HK.clockOffset : simMs;
 
+  // Graphics 'auto' is Balanced on a computer and Fast on a touch screen. A computer that still can't keep up once
+  // autores.js has taken the resolution most of the way down is moved to Fast for good (settings.autoFast, see
+  // G.watchFrames); picking Auto again in Settings gives Balanced another go.
+  const autoQ = () => HK.isTouch || HK.settings.autoFast ? 'low' : 'medium';
   function quality() {
     let q = HK.settings.quality;
-    if (q === 'auto') q = HK.isTouch ? 'low' : 'medium';
+    if (q === 'auto') q = autoQ();
     return { low: { pr: 0.85, aa: false, shadow: 0 }, medium: { pr: 1, aa: true, shadow: 1024 }, high: { pr: 1.5, aa: true, shadow: 2048 } }[q] || { pr: 1, aa: true, shadow: 1024 };
   }
   G.applyQuality = function () {
@@ -34,7 +38,7 @@
     if (q.shadow && sun.shadow.mapSize.x !== q.shadow) { sun.shadow.mapSize.set(q.shadow, q.shadow); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
     scene.traverse(o => { if (o.material) o.material.needsUpdate = true; });
     let ql = HK.settings.quality;
-    if (ql === 'auto') ql = HK.isTouch ? 'low' : 'medium';
+    if (ql === 'auto') ql = autoQ();
     if (ql !== G.coverQ) { G.coverQ = ql; HK.Cover.build(scene, ql); }
     W.lodNear = ql === 'low' ? 62 : ql === 'high' ? 112 : 88;
     HK.Body.hiDist = ql === 'low' ? 9 : ql === 'high' ? 26 : 16;
@@ -277,11 +281,29 @@
   }
   function frame(now) {
     requestAnimationFrame(frame);
-    const dt = Math.min(0.1, (now - last) / 1000 || 0);
+    const ms = now - last, dt = Math.min(0.1, ms / 1000 || 0);
     last = now; frames++;
     if (frames === 2) document.getElementById('loading').hidden = true;
+    if (!G.manual && !HK.params.has('test')) G.watchFrames(ms);
     tick(dt);
   }
+  // Watching the frame time for Auto graphics (see autoQ): only on Balanced picked by Auto, only while a match is on
+  // screen and nothing covers it. Frames slower than about 40 a second (as a running average) for six seconds, while
+  // autores.js already has the resolution at 0.6 or below, mean pixels aren't the problem, so it switches to Fast,
+  // says so once, and remembers it in this browser. (Called with made-up frame times by the tests.)
+  let qAvg = 16, qSlow = 0;
+  G.watchFrames = function (ms) {
+    if (HK.settings.quality !== 'auto' || autoQ() !== 'medium') return;
+    if (!(ms > 0 && ms < 250) || document.hidden || M.phase === 'menu' || G.paused || UI.screen) return;
+    qAvg += (ms - qAvg) * 0.05;
+    const res = window.AutoRes ? AutoRes.scale : 0;
+    qSlow = qAvg > 25 && res <= 0.61 ? qSlow + ms : Math.max(0, qSlow - ms * 0.5);
+    if (qSlow < 6000) return;
+    qSlow = 0; qAvg = 16;
+    HK.settings.autoFast = true; HK.saveSettings(); G.applyQuality();
+    UI.msg(HK.t('The game was running slowly here, so the graphics are now on Fast. You can change that in Settings.'));
+    UI.qualNote();
+  };
 
   // ------------------------------------------------------------------ camera
   function subjectOf() {
