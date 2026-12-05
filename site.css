@@ -1,8 +1,16 @@
+/* Stand-ins for Big Shoulders Display while it downloads, on computers and phones without Arial Narrow or Impact
+   (Chromebooks, Android, Linux): a font that's already there, shrunk to the same width and line height, so headings
+   wrap the same and the page doesn't jump when the real font arrives. They're never downloaded, and once the real
+   font is in they're not used (the unicode-range keeps symbols it lacks in the usual font). Numbers: README. */
+@font-face{font-family:"Big Shoulders Fallback";src:local("Arimo Bold"),local("Arimo-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:700;size-adjust:60.55%;ascent-override:162.51%;descent-override:35.18%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-017E,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2122,U+2212}
+@font-face{font-family:"Big Shoulders Fallback";src:local("Arimo Bold"),local("Arimo-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800;size-adjust:64.41%;ascent-override:152.77%;descent-override:33.07%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-017E,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2122,U+2212}
+@font-face{font-family:"Big Shoulders Fallback Roboto";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:700;size-adjust:65.42%;ascent-override:150.41%;descent-override:32.56%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-017E,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2122,U+2212}
+@font-face{font-family:"Big Shoulders Fallback Roboto";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:800;size-adjust:69.78%;ascent-override:141.01%;descent-override:30.52%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-017E,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2122,U+2212}
 :root{
   color-scheme:light;
   --ground:#EEF1EC; --panel:#FFFFFF; --panel-2:#F6F8F4; --ink:#16201B; --ink-2:#4A5751; --line:#D3DAD2;
   --accent:#1D6A4B; --accent-ink:#FFFFFF; --up:#0B7A43; --down:#B42318; --tape:#10261C; --tape-ink:#D8F2E3;
-  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,"Big Shoulders Fallback","Big Shoulders Fallback Roboto",sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
