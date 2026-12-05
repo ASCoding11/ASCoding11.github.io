@@ -22,7 +22,7 @@ window.BackRoomLang && BackRoomLang.add({
   'Put back / pause': 'Devolver / pausa', 'Language': 'Idioma',
   'Drag a piece onto the board · or {a} to pick, {b} to move, {c} to place': 'Arrastra una pieza al tablero · o {a} para elegir, {b} para mover, {c} para colocar',
   // drawn on the board
-  'Nice!': '¡Bien!', 'Great!': '¡Genial!', 'Amazing!': '¡Increíble!', 'Incredible!': '¡Tremendo!', 'Unbelievable!': '¡Impresionante!', 'No room there': 'No entra ahí',
+  'Nice!': '¡Bien!', 'Great!': '¡Genial!', 'Amazing!': '¡Increíble!', 'Incredible!': '¡Tremendo!', 'Unbelievable!': '¡Impresionante!', 'No room there': 'No entra ahí', 'New best!': '¡Nuevo récord!',
   // Styles (captains only for now: styles.js)
   'Styles': 'Estilos', 'Captains': 'Capitanes', 'Done': 'Listo', 'Blocks': 'Bloques', 'Boards': 'Tableros',
   'Plain Blocks': 'Bloques lisos', 'Night Board': 'Tablero nocturno',

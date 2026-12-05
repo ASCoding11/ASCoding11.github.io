@@ -54,9 +54,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 #app.h #bar{flex-wrap:wrap;justify-content:flex-start;padding:0}
 .icons{display:flex;gap:6px}
 #back{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 13px 0 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);text-decoration:none;font:700 15px var(--f-u)}
-#back:hover{background:rgba(255,255,255,.12)}
 .ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);display:inline-flex;align-items:center;justify-content:center;padding:0}
-.ib:hover{background:rgba(255,255,255,.12)}
 .ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ib b{font:700 18px var(--f-d)}
 #muteBtn .off{display:none}
@@ -81,6 +79,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 #app.h #comboPill{margin-top:10px}
 #comboPill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff5fb7}
 #comboPill i.used{background:rgba(255,95,183,.25)}
+/* one placement left to keep the combo going: the pill glows on and off */
+#comboPill.last{border-color:#ff5fb7;animation:lastc .55s ease-in-out infinite alternate}
+@keyframes lastc{from{box-shadow:0 0 0 rgba(255,95,183,0);background:rgba(255,95,183,.16)}to{box-shadow:0 0 14px rgba(255,95,183,.7);background:rgba(255,95,183,.32)}}
+/* passing your old best mid-game: the crown and number flash */
+.best.beat{animation:beat .9s ease-out}
+@keyframes beat{0%,100%{text-shadow:none}30%{text-shadow:0 0 12px rgba(255,210,63,.95);color:#fff3b0}}
 #kbhint{position:absolute;z-index:1;pointer-events:none;font:700 12px var(--f-u);color:var(--ink-3);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #app.h #kbhint{text-align:left;white-space:normal;line-height:1.6}
 html.touch .kbonly{display:none!important}
@@ -104,7 +108,10 @@ html.touch .kbonly{display:none!important}
 .cta{border:0;background:linear-gradient(180deg,#ffe066,#ffb627);color:#2a1a00;box-shadow:0 4px 0 #c98200}
 .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #c98200}
 .ghost{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
-.ghost:hover{background:rgba(255,255,255,.12)}
+.ghost{transition:background-color .12s,transform .08s}
+/* hover only where there is a real pointer (so a tapped button doesn't stay lit on phones); every button dips a little when pressed */
+@media (hover:hover){#back:hover,.ib:hover,.ghost:hover{background:rgba(255,255,255,.12)}.cta:hover{filter:brightness(1.06)}}
+#back:active,.ib:active,.ghost:active{transform:translateY(1px) scale(.97);background:rgba(255,255,255,.16)}
 .row2{display:flex;gap:8px}
 .row2>*{flex:1}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:2px 0 12px;text-align:left;font-size:14px;color:var(--ink-2)}
@@ -128,7 +135,7 @@ html.touch .kbonly{display:none!important}
   #helpOv .btns>*{flex:1}
 }
 @media (max-height:520px){.mark{display:none}}
-@media (prefers-reduced-motion:reduce){.newbest,#score.hop{animation:none}}
+@media (prefers-reduced-motion:reduce){.newbest,#score.hop,#comboPill.last,.best.beat{animation:none}}
 @media (max-height:420px){
   #helpOv .btns{bottom:-12px}
   .panel{padding:18px 16px 12px;border-radius:18px}
@@ -423,7 +430,7 @@ let st=null;
 let state='ready',stateBeforePause='active';
 let best=readBest(),bestAtStart=0;
 let resolveUntil=0,overPending=false,overAt=0,overShown=false;
-let lastReportedScore=0;
+let lastReportedScore=0,beatShown=false;   // beatShown: the "New best!" callout has been shown this game
 
 function readBest(){const v=Number(store.get(LS_BEST));return Number.isFinite(v)&&v>=0&&v<1e10?Math.floor(v):0}
 function writeBest(){store.set(LS_BEST,best)}
@@ -457,6 +464,7 @@ const sfx={
   combo(k){if(!ac)return;const t=ac.currentTime+0.2,b=Math.min(k,9)*2;
     for(let i=0;i<3;i++)tone(523*Math.pow(2,(b+i*4)/12),t+i*0.065,0.2,'triangle',0.11)},
   over(){if(!ac)return;const t=ac.currentTime;[523,440,349,262].forEach((f,i)=>tone(f,t+i*0.17,0.42,'triangle',0.17));tone(131,t+0.68,0.7,'sine',0.2,90)},
+  beat(){if(!ac)return;const t=ac.currentTime+0.25;[784,988,1319].forEach((f,i)=>tone(f,t+i*0.07,0.28,'sine',0.1))},
   best(){if(!ac)return;const t=ac.currentTime+0.5;[523,659,784,1047].forEach((f,i)=>tone(f,t+i*0.09,0.35,'sine',0.12))}
 };
 function setMuted(m){
@@ -704,7 +712,7 @@ function playing(){return state==='active'||state==='resolving'}
 function newGame(){
   closeAll();
   st=newState(rng);
-  bestAtStart=best;lastReportedScore=0;
+  bestAtStart=best;lastReportedScore=0;beatShown=false;
   overPending=false;overShown=false;resolveUntil=0;
   resetFx();
   const now=performance.now();for(let i=0;i<3;i++)trayAt[i]=now+i*70;
@@ -718,7 +726,7 @@ function restore(){
   st=got.st;
   if(got.best>best){best=got.best;writeBest()}
   if(st.score>best){best=st.score;writeBest()}
-  bestAtStart=best;lastReportedScore=st.score;
+  bestAtStart=best;lastReportedScore=st.score;beatShown=false;
   return true;
 }
 
@@ -768,6 +776,13 @@ function commitMove(slot,r,c){
   }
   if(res.dealt){for(let i=0;i<3;i++)trayAt[i]=now+(res.lines?380:120)+i*70;setTimeout(()=>sfx.deal(),res.lines?380:120)}
   if(st.score>best){best=st.score;writeBest()}
+  // the first time this game passes the best from before it started, say so once (not on a first ever game)
+  if(!beatShown&&bestAtStart>0&&st.score>bestAtStart){
+    beatShown=true;sfx.beat();
+    // low on the board and a moment after any clear's own words, so the two don't sit on each other
+    setTimeout(()=>floatText('New best!',L.bx+L.bs/2,L.by+L.bs*0.84,Math.round(L.cell*0.5),'#ffd23f',1400,L.cell*0.5),res.lines?380:0);
+    const b=document.querySelector('#scorebox .best');b.classList.remove('beat');void b.offsetWidth;b.classList.add('beat');
+  }
   if(st.score>lastReportedScore){lastReportedScore=st.score;window.BackRoomStats&&BackRoomStats.max('score',st.score)}
   overPending=res.over;
   if(res.over&&!res.lines)toOver(now);
@@ -786,7 +801,10 @@ function toOver(now){
 }
 function showOver(){
   overShown=true;
-  $('finScore').textContent=String(st.score);
+  // the final score counts up (at once with reduce-motion on)
+  const fin=$('finScore'),target=st.score,t0=performance.now(),ms=calm()?0:Math.min(900,300+target*2);
+  fin.textContent=ms?'0':String(target);
+  if(ms){const step=now=>{const k=Math.min(1,(now-t0)/ms);fin.textContent=String(Math.round(target*easeOut(k)));if(k<1&&!$('overOv').hidden)requestAnimationFrame(step);else fin.textContent=String(target)};requestAnimationFrame(step)}
   $('finBest').textContent=String(best);
   $('newBest').hidden=!(st.score>bestAtStart&&st.score>0);
   $('overOv').hidden=false;
@@ -805,6 +823,7 @@ function updateHud(snap){
     const dots=pill.querySelectorAll('i');
     // dots = placements left to keep the combo alive (3 after a clear)
     for(let i=0;i<3;i++)dots[i].classList.toggle('used',i>=3-st.miss);
+    pill.classList.toggle('last',st.miss>=2);
   }else pill.hidden=true;
   $('score').textContent=String(Math.round(shownScore));
 }
@@ -1047,6 +1066,7 @@ addEventListener('keydown',e=>{
     // let the menu buttons take Enter and Space; only stop the arrows scrolling
     if(c.startsWith('Arrow'))e.preventDefault();
     if(KB.is('mute',c))setMuted(!muted);
+    else if(KB.is('restart',c)&&!$('overOv').hidden){e.preventDefault();newGame()}
     return;
   }
   const t=e.target;
