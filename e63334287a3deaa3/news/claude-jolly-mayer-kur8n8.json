@@ -1,0 +1,24 @@
+{
+  "kind": "fix",
+  "title": "Main pages load faster and read better",
+  "tags": ["Speed", "Accessibility"],
+  "items": [
+    "The home page and the Projects, Productivity and Engineering pages load much faster on a phone: their pictures are now far smaller files that look the same.",
+    "The Projects page no longer jumps while its fonts load.",
+    "Small grey labels on the home page and the Showcase page are a little darker, so they're easier to read.",
+    "Project Daedalus: the list in the 3D build viewer can now be read in light mode, and wide tables can be scrolled with the keyboard.",
+    "Screen readers: headings on the Projects, Productivity, Engineering, Marketplace and Prompted pages are now in order, and the Harvest Steps page has a main heading.",
+    "The Engineering page no longer shows the Joukowsky Dynamics steps twice, and a shared link to the Terms page now shows a preview."
+  ],
+  "es": {
+    "Main pages load faster and read better": "Las páginas principales cargan más rápido y se leen mejor",
+    "Speed": "Velocidad",
+    "Accessibility": "Accesibilidad",
+    "The home page and the Projects, Productivity and Engineering pages load much faster on a phone: their pictures are now far smaller files that look the same.": "La página de inicio y las páginas de Proyectos, Productividad e Ingeniería cargan mucho más rápido en el celular: sus imágenes ahora son archivos mucho más livianos que se ven igual.",
+    "The Projects page no longer jumps while its fonts load.": "La página de Proyectos ya no salta mientras cargan sus fuentes.",
+    "Small grey labels on the home page and the Showcase page are a little darker, so they're easier to read.": "Las etiquetas grises pequeñas de la página de inicio y de la página Showcase son un poco más oscuras, así que se leen mejor.",
+    "Project Daedalus: the list in the 3D build viewer can now be read in light mode, and wide tables can be scrolled with the keyboard.": "Project Daedalus: la lista del visor 3D de armado ya se puede leer en modo claro, y las tablas anchas se pueden desplazar con el teclado.",
+    "Screen readers: headings on the Projects, Productivity, Engineering, Marketplace and Prompted pages are now in order, and the Harvest Steps page has a main heading.": "Lectores de pantalla: los títulos de las páginas de Proyectos, Productividad, Ingeniería, Marketplace y Prompted ahora van en orden, y la página de Harvest Steps tiene un título principal.",
+    "The Engineering page no longer shows the Joukowsky Dynamics steps twice, and a shared link to the Terms page now shows a preview.": "La página de Ingeniería ya no muestra dos veces los pasos de Joukowsky Dynamics, y un enlace compartido a la página de Términos ahora muestra una vista previa."
+  }
+}
