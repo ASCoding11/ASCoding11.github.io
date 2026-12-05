@@ -25,7 +25,7 @@ window.BackRoomLang && BackRoomLang.add({
   'Move to aim · click or {k} to drop': 'Mueve para apuntar · clic o {k} para soltar',
   'Melon burst!': '¡Explotó el melón!', '+{n} bonus': 'bono +{n}',
   'Your first one this game. Touch two together for a +{n} bonus.': 'Tu primera en esta partida. Junta dos para un bono de +{n}.',
-  'Language': 'Idioma',
+  'Language': 'Idioma', 'Play again': 'Jugar de nuevo', 'Chain ×{n}': 'Cadena ×{n}', 'NEW BEST': 'NUEVO RÉCORD',
   // drawn on the canvas
   'SCORE': 'PUNTOS', 'BEST': 'RÉCORD', 'NEXT': 'SIGUE',
   // fruit and dinner

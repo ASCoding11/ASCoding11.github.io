@@ -76,6 +76,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .row+.row{margin-top:10px}
 .cta{background:linear-gradient(180deg,#ff9a72,#ff6f4d);color:#3a0f05;border:0;border-radius:12px;padding:11px 22px;font:700 19px var(--f-d);cursor:pointer;box-shadow:0 5px 0 #c2472b,0 10px 24px rgba(255,122,89,.25);transition:transform .08s,box-shadow .08s}
 .cta:active{transform:translateY(3px);box-shadow:0 2px 0 #c2472b}
+@media (hover:hover){.cta:hover{filter:brightness(1.07)}}
+.ghost:active,.ib:active:not(:disabled),#back:active{transform:scale(.96)}
+.ghost,.ib,#back{transition:transform .08s,background-color .12s}
 .ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:10px 15px;font:700 16px var(--f-d);cursor:pointer;color:var(--ink);white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
 .ghost:hover{background:rgba(255,255,255,.13)}
 .foot{margin:16px 0 0;font:700 13px var(--f-u);color:var(--ink-3)}
@@ -178,7 +181,7 @@ html:not(.touch) .touch-only{display:none!important}
         <div class="pb"><b id="eBest">0</b><small>Best</small></div>
         <div><b id="eMerges">0</b><small>Merges</small></div>
       </div>
-      <div class="row"><button class="cta" id="again" type="button">Restart</button><a class="ghost" href="/e63334287a3deaa3/">Back to games</a></div>
+      <div class="row"><button class="cta" id="again" type="button">Play again</button><a class="ghost" href="/e63334287a3deaa3/">Back to games</a></div>
     </div>
   </section>
 
@@ -888,7 +891,7 @@ function clampAim(x,stage){const r=RADII[stage||1]+1;return Math.max(r,Math.min(
 function newGame(seed){
   if(seed!=null){G.rng=mulberry32(seed);}
   G.sim.reset();
-  G.cur=pick();G.nxt=pick();G.cool=0;G.acc=0;G.newBest=false;
+  G.cur=pick();G.nxt=pick();G.cool=0;G.acc=0;G.newBest=false;G.passedBest=false;
   G.endT=0;G.popT=0;G.glowId=0;G.glowT=0;G.shake=0;G.flash=0;G.danger=0;G.evR=0;
   clearFx();
   G.aimX=clampAim(G.aimX,G.cur);
@@ -905,6 +908,8 @@ function tryDrop(){
 }
 function setState(s){
   G.state=s;
+  // back in play: drop focus from a menu button, so Space drops fruit instead of pressing it
+  if(s==='active'){const f=document.activeElement;if(f&&f.closest&&f.closest('.overlay'))f.blur()}
   $('ovStart').hidden=s!=='ready';
   $('ovOver').hidden=s!=='over';
   if(s!=='paused'){$('ovPause').hidden=true;$('ovConfirm').hidden=true;$('ovHelp').hidden=true}
@@ -918,7 +923,9 @@ function pauseWith(panel){
   $('ovPause').hidden=panel!=='pause';$('ovConfirm').hidden=panel!=='confirm';$('ovHelp').hidden=panel!=='help';
   $('pauseScore').textContent='Score '+G.sim.score;
   G.armed=false;
+  focusIn({pause:'resume',confirm:'confirmYes',help:'helpClose'}[panel]);
 }
+function focusIn(id){if(!touchUI&&id)try{$(id).focus({preventScroll:true})}catch(e){}}
 function resume(){if(G.state!=='paused')return;setState('active');G.acc=0;lastT=performance.now()}
 function askRestart(){
   if(G.state==='over'||G.state==='ready'){newGame();return}
@@ -930,13 +937,13 @@ function askRestart(){
 function openHelp(){
   if(G.state==='active'||G.state==='paused'){G.prevOverlay=G.state==='paused'&&!$('ovPause').hidden?'pause':null;pauseWith('help');return}
   G.prevOverlay=G.state;  // ready / over / resolving
-  $('ovStart').hidden=true;$('ovOver').hidden=true;$('ovHelp').hidden=false;
+  $('ovStart').hidden=true;$('ovOver').hidden=true;$('ovHelp').hidden=false;focusIn('helpClose');
 }
 function closeHelp(){
   $('ovHelp').hidden=true;
-  if(G.state==='paused'){if(G.prevOverlay==='pause')$('ovPause').hidden=false;else resume()}
-  else if(G.state==='ready')$('ovStart').hidden=false;
-  else if(G.state==='over')$('ovOver').hidden=false;
+  if(G.state==='paused'){if(G.prevOverlay==='pause'){$('ovPause').hidden=false;focusIn('resume')}else resume()}
+  else if(G.state==='ready'){$('ovStart').hidden=false;focusIn('play')}
+  else if(G.state==='over'){$('ovOver').hidden=false;focusIn('again')}
   G.prevOverlay=null;
 }
 function saveBest(){if(G.sim.score>G.best){G.best=G.sim.score;G.newBest=true}store.set(STORE_BEST,G.best)}
@@ -951,7 +958,7 @@ function finishGameOver(){
   $('eBig').textContent=G.sim.maxStage?FR[G.sim.maxStage].n:'–';$('eMerges').textContent=G.sim.merges;
   $('newBest').hidden=!G.newBest;$('eScore').parentNode.classList.toggle('best',!!G.newBest);
   drawEndArt();
-  $('again').focus({preventScroll:true});
+  focusIn('again');
 }
 
 /* =====================================================================
@@ -962,7 +969,10 @@ let pW=0;
 function part(kind,x,y,vx,vy,s,life,col){const p=PS[pW++%MAXP];p.kind=kind;p.x=x;p.y=y;p.vx=vx;p.vy=vy;p.s=s;p.life=p.max=life;p.col=col;p.rot=Math.random()*TAU;p.vr=(Math.random()-.5)*12}
 const MAXT=24,TX=[];for(let i=0;i<MAXT;i++)TX.push({life:0,x:0,y:0,txt:'',col:'#fff',size:1,font:''});
 let tW=0;
-function popup(x,y,txt,col,size){const t=TX[tW++%MAXT];t.life=1;t.x=x;t.y=y;t.txt=txt;t.col=col;t.size=size;t.font='700 '+Math.round(size)+'px Fredoka, system-ui, sans-serif'}
+function popup(x,y,txt,col,size){
+  // nudge a new label up past any fresh one it would sit on, so a chain's scores stay readable
+  for(let n=0;n<4;n++){let hit=false;for(const o of TX)if(o.life>.7&&Math.abs(o.y-y)<(o.size+size)*.5&&Math.abs(o.x-x)<(o.size+size)*1.6){y=o.y-(o.size+size)*.55;hit=true}if(!hit)break}
+  const t=TX[tW++%MAXT];t.life=1;t.x=x;t.y=y;t.txt=txt;t.col=col;t.size=size;t.font='700 '+Math.round(size)+'px Fredoka, system-ui, sans-serif'}
 function clearFx(){for(const p of PS)p.life=0;for(const t of TX)t.life=0;$('banner').hidden=true;G.bannerT=0}
 const CONF=['#ff5a6e','#ffd166','#7fe08a','#5ec8ff','#c49af5','#ff9a1f','#ffffff'];
 // Drawing only: a merged fruit is drawn squashed wide, then tall, then settles, over POP_T seconds (its real size and
@@ -991,7 +1001,7 @@ function handleEvents(){
       for(let i=S.bodies.length-1;i>=0;i--)if(S.bodies[i].id===e.id){S.bodies[i].vp=G.clk;break}
       burst(e.x,e.y,e.s,6+e.s*2);
       popup(e.x,e.y-RADII[e.s]*.3,'+'+e.v,e.c>1?'#ffd166':'#fff6ea',14+e.s*1.6);
-      if(e.c>1)popup(e.x,e.y+RADII[e.s]*.35,'Chain ×'+e.c,'#ff9a72',13+e.c);
+      if(e.c>1)popup(e.x,e.y+RADII[e.s]*.35,T('Chain ×{n}',{n:e.c}),'#ff9a72',13+e.c);
       sfxMerge(e.s,e.c);
       G.shake=Math.max(G.shake,e.s>=8?e.s*.6:0);
       if(e.s===11){if(window.BackRoomStats){try{BackRoomStats.add('melons',1)}catch(x){}}}
@@ -1008,6 +1018,8 @@ function handleEvents(){
     }
   }
   if(S.tapV>0){sfxTap(S.tapV,S.tapR);S.tapV=0}
+  // passing your saved best mid-game: a little chime once (the HUD label turns gold and reads NEW BEST)
+  if(!G.passedBest&&G.best>0&&S.score>G.best){G.passedBest=true;tone(784,784,.12,'triangle',.12);tone(1175,1175,.22,'triangle',.12,.1)}
 }
 
 /* =====================================================================
@@ -1369,7 +1381,7 @@ function big(txt,x,y,size,col,align){ctx.font=fontD(size);ctx.fillStyle=col;ctx.
 function drawHud(t){
   const d=L.dpr,sim=G.sim;
   if(sim.score!==G.scoreShown){G.scoreShown=sim.score;scoreStr=String(sim.score)}
-  const best=Math.max(G.best,sim.score);
+  const best=Math.max(G.best,sim.score),beating=G.best>0&&sim.score>G.best;
   if(best!==G.bestShown){G.bestShown=best;bestStr=String(best)}
   const showNext=G.state==='active'||G.state==='paused';
   // the next fruit pops into its bubble (drawing only)
@@ -1380,7 +1392,7 @@ function drawHud(t){
     const cw=L.col,cx=cw/2,top=HG.top,fs=HG.fs;
     label('SCORE',cx,top,Math.max(11,Math.round(fs*.26)),'rgba(255,246,234,.5)');
     big(scoreStr,cx,top+fs*.78,fs,'#fff6ea');
-    label('BEST',cx,top+fs*1.62,Math.max(11,Math.round(fs*.24)),'rgba(255,246,234,.45)');
+    label(beating?'NEW BEST':'BEST',cx,top+fs*1.62,Math.max(11,Math.round(fs*.24)),beating?'#ffd166':'rgba(255,246,234,.45)');
     big(bestStr,cx,top+fs*2.12,Math.round(fs*.5),'#ffd166');
     const nr=HG.nr,ny=HG.ny;
     if(HG.next){
@@ -1407,9 +1419,9 @@ function drawHud(t){
     const y0=L.hudY,hh=L.hudH,fs=Math.round(Math.min(34,hh*.52));
     label('SCORE',14,y0+hh*.2,11,'rgba(255,246,234,.5)','left');
     big(scoreStr,14,y0+hh*.58,fs,'#fff6ea','left');
-    // (Spanish: the SCORE label is wider than a short score, so BEST moves over to clear it; English is unchanged)
-    const sw=Math.max(ctx.measureText(scoreStr).width,T('SCORE')==='SCORE'?0:(ctx.font=fontU(11),ctx.measureText(T('SCORE')).width));
-    label('BEST',sw+28,y0+hh*.2,11,'rgba(255,246,234,.45)','left');
+    // the SCORE label is wider than a short score, so BEST moves over to clear whichever is wider
+    const sw=Math.max(ctx.measureText(scoreStr).width,(ctx.font=fontU(11),ctx.measureText(T('SCORE')).width));
+    label(beating?'NEW BEST':'BEST',sw+28,y0+hh*.2,11,beating?'#ffd166':'rgba(255,246,234,.45)','left');
     big(bestStr,sw+28,y0+hh*.6,Math.round(fs*.6),'#ffd166','left');
     const nr=HG.nr,nx=HG.nx,ny=HG.ny;
     label('NEXT',nx-nr-8,ny,11,'rgba(255,246,234,.5)','right');
