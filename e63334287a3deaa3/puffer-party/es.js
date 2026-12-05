@@ -43,7 +43,8 @@ if (window.BackRoomLang) BackRoomLang.add({
   '{n} left': '{n} se fue', 'Round {r} · {n} starts': 'Ronda {r} · empieza {n}', '{n} goes first': 'Empieza {n}', 'New category!': '¡Nueva categoría!',
   'Round {n}': 'Ronda {n}', 'out': 'fuera',
   // results and help
-  'Game over': 'Fin del juego', 'You win!': '¡Ganaste!', '{n} wins!': '¡Gana {n}!', 'answers · best run': 'respuestas · mejor racha', 'Rematch': 'Revancha',
+  'Game over': 'Fin del juego', 'You win!': '¡Ganaste!', '{n} wins!': '¡Gana {n}!', 'answers · best run': 'respuestas · mejor racha', 'answer · best run': 'respuesta · mejor racha',
+  'Press Leave again to quit the match': 'Pulsa Salir otra vez para dejar la partida', 'Rematch': 'Revancha',
   'Play again': 'Jugar otra vez', 'Ask for a rematch': 'Pedir revancha', 'The next match starts in a moment.': 'La próxima partida empieza en un momento.',
   'Asked the host for a rematch…': 'Le pediste la revancha al anfitrión…',
   'Take turns': 'Por turnos', 'around the ring. When the puffer faces you and your name glows, type something that fits the category and press Enter (or Send).': 'alrededor del círculo. Cuando el pez te mira y tu nombre brilla, escribe algo que encaje en la categoría y pulsa Enter (o Enviar).',

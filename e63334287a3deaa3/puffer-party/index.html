@@ -148,6 +148,8 @@ details.how[open] summary::before{content:'– '}
 #used .none{background:none;color:var(--ink-3)}
 #ansForm{display:flex;gap:8px;align-items:stretch}
 .ans{flex:1;min-width:0;background:rgba(255,255,255,.07);border:2px solid var(--line);border-radius:14px;padding:11px 14px;font:700 clamp(18px,4.5vw,24px) var(--f-u);color:var(--ink);outline:0;transition:border-color .15s,box-shadow .15s,background .15s}
+.ans:focus-visible{outline:0}
+.ans:focus:not(.mine):not(.ok):not(.dup):not(.bad){border-color:rgba(79,227,193,.45)}
 .ans::placeholder{color:var(--ink-3);font-weight:600}
 .ans.mine{border-color:var(--sun);box-shadow:0 0 0 4px rgba(255,209,102,.2);background:rgba(255,209,102,.07)}
 .ans.ok{border-color:var(--green);box-shadow:0 0 0 4px rgba(94,240,143,.18)}
@@ -161,9 +163,12 @@ details.how[open] summary::before{content:'– '}
 #stage{flex:1 1 auto;min-height:0;width:min(900px,100%);position:relative}
 #ring{position:absolute;inset:0}
 .seat{position:absolute;left:0;top:0;width:var(--sw,70px);display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .4s}
-.seat .av{width:var(--sa,48px);height:var(--sa,48px);border-radius:50%;background:var(--c);display:grid;place-items:center;font:700 calc(var(--sa,48px)*.46) var(--f-d);color:#071425;box-shadow:0 0 0 3px rgba(4,17,31,.8),0 6px 16px rgba(0,0,0,.35);position:relative;transition:transform .25s}
+.seat .av{width:var(--sa,48px);height:var(--sa,48px);border-radius:50%;background:var(--c);display:grid;place-items:center;font:700 calc(var(--sa,48px)*.46) var(--f-d);color:#071425;box-shadow:0 0 0 3px rgba(4,17,31,.8),0 6px 16px rgba(0,0,0,.35);position:relative;transition:transform .25s,translate .25s}
 .seat .av::before{content:'';position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--sun) calc(var(--t,0)*360deg),rgba(255,255,255,.12) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));opacity:0;transition:opacity .2s}
-.seat.cur .av{transform:scale(1.14)}
+.seat.cur .av{transform:scale(1.14);translate:0 -4px}
+/* the grown avatar and its fuse ring would cover the name: nudge the name and lives down a little while it's their turn */
+.seat .sn,#ring:not(.tight) .seat .lv{transition:translate .25s}
+.seat.cur .sn,#ring:not(.tight) .seat.cur .lv{translate:0 4px}
 .seat.cur .av::before{opacity:1}
 .seat.cur.low .av::before{background:conic-gradient(var(--red) calc(var(--t,0)*360deg),rgba(255,255,255,.12) 0)}
 .seat .bot{position:absolute;right:-5px;bottom:-3px;font:800 8px var(--f-u);letter-spacing:.06em;background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line);border-radius:6px;padding:1px 3px}
@@ -277,10 +282,12 @@ details.how[open] summary::before{content:'– '}
         <span class="label">Solo practice</span>
         <div class="row">
           <button id="solo" class="cta aqua" type="button">Play vs bots</button>
-          <div class="seg" id="botSeg" role="group" aria-label="Number of bots">
-            <button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="7">7</button>
-          </div>
-          <span style="color:var(--ink-3);font:700 13px var(--f-u)">bots</span>
+          <span style="display:inline-flex;align-items:center;gap:8px">
+            <div class="seg" id="botSeg" role="group" aria-label="Number of bots">
+              <button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="7">7</button>
+            </div>
+            <span style="color:var(--ink-3);font:700 13px var(--f-u)">bots</span>
+          </span>
         </div>
       </div>
       <div class="stats3">
@@ -1237,8 +1244,8 @@ function renderOver(rs){
   const order=rs.pl.slice().sort((a,b)=>{const ea=a===win?1e9:rs.out.indexOf(a)<0?1e8+(rs.lv[a]|0)*100+(rs.sc[a]|0):(rs.el[a]|0),eb=b===win?1e9:rs.out.indexOf(b)<0?1e8+(rs.lv[b]|0)*100+(rs.sc[b]|0):(rs.el[b]|0);return eb-ea});
   order.forEach((u,i)=>{const li=document.createElement('li');if(u===Net.uid)li.className='me';
     const rk=document.createElement('span'),dot=document.createElement('span'),q=document.createElement('span'),s=document.createElement('span');
-    rk.className='rk'+(u===win?' crown':'');rk.textContent=u===win?'★':String(i+1);dot.className='dot';dot.style.background=colorOf(u);q.className='nm';q.setAttribute('data-noi18n','');q.textContent=nameOf(u)+(isBot(u)?' (bot)':'');
-    s.className='st';const a=document.createElement('b');a.textContent=String(rs.sc[u]|0);s.append(a,document.createTextNode(' answers · best run '));const b=document.createElement('b');b.textContent=String(rs.bs[u]|0);s.appendChild(b);
+    rk.className='rk'+(u===win?' crown':'');rk.textContent=u===win?'★':String(i+1);dot.className='dot';dot.style.background=colorOf(u);q.className='nm';q.setAttribute('data-noi18n','');q.textContent=isBot(u)?LT('{n} (bot)',{n:nameOf(u)}):nameOf(u);
+    s.className='st';const a=document.createElement('b');a.textContent=String(rs.sc[u]|0);s.append(a,document.createTextNode((rs.sc[u]|0)===1?' answer · best run ':' answers · best run '));const b=document.createElement('b');b.textContent=String(rs.bs[u]|0);s.appendChild(b);
     li.append(rk,dot,q,s);ol.appendChild(li)});
   $('rematch').textContent=B.host?'Play again':'Ask for a rematch';$('oMsg').textContent=Net.isPublic?'The next match starts in a moment.':'';
   const humans=rs.pl.filter(u=>!isBot(u)).length;
@@ -1249,6 +1256,7 @@ function renderOver(rs){
     if(!Net.solo&&humans>=2&&!B.counted.has('w'+rs.id)){B.counted.add('w'+rs.id);store.set('wins',(+store.get('wins',0)||0)+1);if(window.BackRoomStats){try{BackRoomStats.add('wins',1)}catch(e){}}}}
   else Snd.bad();
   showAd('adEnd');
+  if(!document.body.classList.contains('touch'))setTimeout(()=>{if(G.scene==='over')try{$('rematch').focus({preventScroll:true})}catch(e){}},400);
 }
 
 // =====================================================================
@@ -1309,7 +1317,14 @@ $('copyInv').addEventListener('click',()=>{
   const done=ok=>{m.textContent=ok?'Invite link copied. Friends open it and press Play in room.':url};
   if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>done(true)).catch(()=>done(false));else done(false);
 });
-$('leaveLobby').addEventListener('click',toMenu);$('oLeave').addEventListener('click',toMenu);$('quit').addEventListener('click',toMenu);
+$('leaveLobby').addEventListener('click',toMenu);$('oLeave').addEventListener('click',toMenu);
+// In the middle of a match (still in it, not out), Leave needs a second press within 3 s; anywhere else it leaves at once.
+let quitArmed=0;
+$('quit').addEventListener('click',()=>{
+  const rs=B.rs,live=G.scene==='game'&&rs&&(rs.ph==='turn'||rs.ph==='count'||rs.ph==='pop')&&rs.pl.indexOf(Net.uid)>=0&&rs.out.indexOf(Net.uid)<0;
+  if(live&&performance.now()-quitArmed>3000){quitArmed=performance.now();toast('Press Leave again to quit the match',2600);return}
+  quitArmed=0;toMenu();
+});
 
 // =====================================================================
 //  Drawing: the sea, the pufferfish and the confetti
@@ -1514,8 +1529,8 @@ addEventListener('keydown',e=>{
   if(G.scene==='game'&&myTurn()&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey)focusInput($('ans')); // typing anywhere goes into the box
 });
 $('mute').addEventListener('click',()=>{ac();setMuted(!muted)});
-function openHelp(){G.helpUnder=G.scene;$('help').hidden=false;$('helpBtn').hidden=true}
-function closeHelp(){$('help').hidden=true;$('helpBtn').hidden=false;if(G.scene==='game'&&myTurn())focusInput($('ans'))}
+function openHelp(){G.helpUnder=G.scene;$('help').hidden=false;$('helpBtn').hidden=true;try{$('helpClose').focus({preventScroll:true})}catch(e){}}
+function closeHelp(){$('help').hidden=true;$('helpBtn').hidden=false;if(G.scene==='game'&&myTurn())focusInput($('ans'));else if(document.activeElement===$('helpClose')||document.activeElement===document.body)try{$('helpBtn').focus({preventScroll:true})}catch(e){}}
 $('helpBtn').addEventListener('click',openHelp);$('helpClose').addEventListener('click',closeHelp);
 $('name').addEventListener('change',saveName);
 if(matchMedia('(pointer: coarse)').matches)document.body.classList.add('touch');
