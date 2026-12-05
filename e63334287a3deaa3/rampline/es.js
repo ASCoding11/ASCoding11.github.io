@@ -68,7 +68,7 @@
     '{t} · test drive': '{t} · prueba', 'Not counted: you went back to a checkpoint. Press R for a clean run.': 'No cuenta: volviste a un punto de control. Toca R para una vuelta limpia.',
     '{d} against your best ({t})': '{d} contra tu récord ({t})', 'Your first time on this track.': 'Tu primera vez en esta pista.',
     'Times count once the track checks out (one start, one finish, all joined).': 'Los tiempos cuentan cuando la pista está bien armada (una salida, una meta, todo unido).',
-    'Retry (R)': 'Otra vez (R)', 'Watch replay': 'Ver repetición', 'Next track: {n}': 'Siguiente pista: {n}', 'My tracks': 'Mis pistas', 'All tracks': 'Todas las pistas',
+    'Retry (R)': 'Otra vez (R)', 'Retry': 'Otra vez', 'Watch replay': 'Ver repetición', 'Next track: {n}': 'Siguiente pista: {n}', 'My tracks': 'Mis pistas', 'All tracks': 'Todas las pistas',
     'Track {n} · {t}': 'Pista {n} · {t}', 'No medal yet': 'Sin medalla todavía', 'Old layout {a} · Gold {b}': 'Trazado anterior {a} · Oro {b}', 'Gold {t}': 'Oro {t}',
     '{a} of {b} medals': '{a} de {b} medallas', 'Your best': 'Tu récord', 'You': 'Tú', 'did not finish': 'no terminó', 'Compare with: nobody': 'Comparar con: nadie',
     'Compare with: Your best': 'Comparar con: tu récord', 'Compare with: {n}': 'Comparar con: {n}', 'Pause': 'Pausa', 'Play': 'Jugar',

@@ -61,7 +61,9 @@ input,textarea{font:inherit;color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .note{font-size:13.5px;font-weight:700;color:var(--ink-2);line-height:1.45}
 .setting{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-weight:800;font-size:14px;flex-wrap:wrap}
-.setting>span:first-child{min-width:92px}
+/* one label column for every settings and garage row, so the switches line up (long Spanish labels wrap inside it) */
+.setting>span:first-child{flex:0 0 97px}
+.lbl{font-weight:800;font-size:14px;flex:0 0 99px}
 .setting input[type=range]{flex:1;accent-color:var(--coral);min-width:80px}
 details{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
 summary{cursor:pointer;font-family:var(--f-d);font-size:15px;list-style:none}
@@ -95,6 +97,13 @@ kbd{display:inline-block;font:900 12px var(--f-b);border:2px solid var(--ink);bo
 .swatches{display:flex;gap:7px;flex-wrap:wrap}
 .swatches button{width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);padding:0}
 .swatches button[aria-pressed="true"]{outline:3px solid var(--grape);outline-offset:2px}
+/* a little feedback under the mouse on the option buttons (computers only: touch screens keep no hover) */
+@media (hover:hover){
+  .seg button:not([aria-pressed="true"]):hover{background:var(--paper-2)}
+  .cars button:not([aria-pressed="true"]):hover,.pal:not([aria-pressed="true"]):hover{background:#fff7d6}
+  .swatches button{transition:transform .1s}.swatches button:hover{transform:scale(1.12)}
+  .ib:hover{background:#fff}
+}
 
 /* ---------- track list ---------- */
 .pick-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -202,7 +211,7 @@ ol.board .btn.sm{padding:3px 8px;font-size:12.5px}
 #invPill{background:#fecaca}
 #waitHint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:400 22px var(--f-d);color:#fff;text-shadow:0 3px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink);white-space:nowrap;pointer-events:none}
 .garage .seg{margin-top:2px}
-.garage input.nm{border:3px solid var(--ink);border-radius:11px;padding:5px 9px;font-weight:900;width:min(220px,100%);user-select:text;-webkit-user-select:text}
+.garage input.nm{border:3px solid var(--ink);border-radius:11px;padding:5px 9px;font-weight:900;flex:1 1 0;max-width:220px;min-width:0;user-select:text;-webkit-user-select:text}
 /* ---------- replay viewer ---------- */
 #rv{position:absolute;left:0;right:0;bottom:0;padding:8px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(22,33,58,.55) 30%);display:grid;gap:6px;pointer-events:auto}
 #rvTop{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -256,6 +265,7 @@ body.touch #edHelp{display:none}
   #edPal{padding-top:3px}
   .pal{width:64px}.pal canvas{width:44px;height:44px}
   #edTools{gap:5px}#edTools .ib{width:40px;height:40px}
+  #edLayer{min-width:34px;padding:3px 6px}
   #banner{font-size:48px}
 }
 </style>
@@ -341,11 +351,11 @@ body.touch #edHelp{display:none}
         <div class="garage" id="garageBox"></div>
         <div class="label">Settings</div>
         <div class="setting"><span>Sound</span><input id="vol" type="range" min="0" max="1" step=".05" aria-label="Sound volume"></div>
-        <div class="row" style="margin-top:10px"><span style="font-weight:800;font-size:14px;min-width:92px">Graphics</span><div class="seg" id="gfxSeg"><button type="button" data-q="low">Fast</button><button type="button" data-q="high">Pretty</button></div></div>
-        <div class="row" style="margin-top:10px"><span style="font-weight:800;font-size:14px;min-width:92px">Camera</span><div class="seg" id="camSeg"><button type="button" data-c="0">Chase</button><button type="button" data-c="1">Far</button><button type="button" data-c="2">Hood</button></div></div>
-        <div class="row" style="margin-top:10px"><span style="font-weight:800;font-size:14px;min-width:92px">Ghost</span><div class="seg" id="ghostSeg"><button type="button" data-g="1">Show my best</button><button type="button" data-g="0">Off</button></div></div>
-        <div class="row" style="margin-top:10px"><span style="font-weight:800;font-size:14px;min-width:92px">Speed effects</span><div class="seg" id="fxSeg" title="Speed lines and the view widening at speed"><button type="button" data-fx="1">On</button><button type="button" data-fx="0">Off</button></div></div>
-        <div class="row" style="margin-top:10px"><span style="font-weight:800;font-size:14px;min-width:92px">Language</span><div data-lang-toggle></div></div>
+        <div class="row" style="margin-top:10px"><span class="lbl">Graphics</span><div class="seg" id="gfxSeg"><button type="button" data-q="low">Fast</button><button type="button" data-q="high">Pretty</button></div></div>
+        <div class="row" style="margin-top:10px"><span class="lbl">Camera</span><div class="seg" id="camSeg"><button type="button" data-c="0">Chase</button><button type="button" data-c="1">Far</button><button type="button" data-c="2">Hood</button></div></div>
+        <div class="row" style="margin-top:10px"><span class="lbl">Ghost</span><div class="seg" id="ghostSeg"><button type="button" data-g="1">Show my best</button><button type="button" data-g="0">Off</button></div></div>
+        <div class="row" style="margin-top:10px"><span class="lbl">Speed effects</span><div class="seg" id="fxSeg" title="Speed lines and the view widening at speed"><button type="button" data-fx="1">On</button><button type="button" data-fx="0">Off</button></div></div>
+        <div class="row" style="margin-top:10px"><span class="lbl">Language</span><div data-lang-toggle></div></div>
         <div class="row" style="margin-top:12px"><button class="btn sm alt kbonly" id="keysMenu" type="button">Controls</button></div>
         <details>
           <summary>How to play</summary>
@@ -422,9 +432,9 @@ body.touch #edHelp{display:none}
         <button class="btn alt" id="pQuit" type="button">Tracks</button>
       </div>
       <div class="setting"><span>Sound</span><input id="vol2" type="range" min="0" max="1" step=".05" aria-label="Sound volume"></div>
-      <div class="row" style="margin-top:10px"><span style="font-weight:800;font-size:14px;min-width:92px">Ghost</span><div class="seg" id="ghostSeg2"><button type="button" data-g="1">On</button><button type="button" data-g="0">Off</button></div></div>
-      <div class="row" style="margin-top:10px"><span style="font-weight:800;font-size:14px;min-width:92px">Speed effects</span><div class="seg" id="fxSeg2" title="Speed lines and the view widening at speed"><button type="button" data-fx="1">On</button><button type="button" data-fx="0">Off</button></div></div>
-        <div class="row" style="margin-top:10px"><span style="font-weight:800;font-size:14px;min-width:92px">Language</span><div data-lang-toggle></div></div>
+      <div class="row" style="margin-top:10px"><span class="lbl">Ghost</span><div class="seg" id="ghostSeg2"><button type="button" data-g="1">On</button><button type="button" data-g="0">Off</button></div></div>
+      <div class="row" style="margin-top:10px"><span class="lbl">Speed effects</span><div class="seg" id="fxSeg2" title="Speed lines and the view widening at speed"><button type="button" data-fx="1">On</button><button type="button" data-fx="0">Off</button></div></div>
+        <div class="row" style="margin-top:10px"><span class="lbl">Language</span><div data-lang-toggle></div></div>
       <div class="row" style="margin-top:12px"><button class="btn sm alt kbonly" id="keysPause" type="button">Controls</button></div>
     </div>
   </section>
@@ -1377,7 +1387,7 @@ const myLk=()=>GX&&garageOn()?GX.wire():'';
 const myLook=()=>{const x=myLk();return x?Object.assign({},gar,{x}):gar};
 function statsHook(kind,k,v){if(window.BackRoomStats){try{BackRoomStats[kind](k,v)}catch(e){}}}
 const fmt=ms=>{if(!(ms>=0))return '–:––.–––';ms=Math.round(ms);const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,r=ms%1000;return m+':'+String(s).padStart(2,'0')+'.'+String(r).padStart(3,'0')};
-const fmtD=ms=>(ms<0?'−':'+')+(Math.abs(ms)/1000).toFixed(3);
+const fmtD=ms=>(Math.round(ms)===0?'±':ms<0?'−':'+')+(Math.abs(ms)/1000).toFixed(3); // a dead heat reads ±0.000, not +
 const MEDALS=['Bronze','Silver','Gold','Builder'];
 const medalBy=(m,ms)=>{if(!m||!(ms>=0))return 0;if(ms<=m[0])return 4;if(ms<=m[1])return 3;if(ms<=m[2])return 2;if(ms<=m[3])return 1;return 0};
 function medalOf(i,ms){return medalBy(TRACKS[i].m,ms)}
@@ -1965,7 +1975,7 @@ function showResults(){
   const sp=$('resSplits');sp.textContent='';r.sp.forEach((t,k)=>{const s=document.createElement('span');s.textContent='CP'+(k+1)+' '+fmt(t);sp.appendChild(s)});
   const bb=$('resBtns');bb.textContent='';
   const add=(t,c,f)=>{const e=document.createElement('button');e.type='button';e.className='btn '+c;e.textContent=t;e.addEventListener('click',()=>{sfx.click();f()});bb.appendChild(e);return e};
-  add('Retry (R)','big mint',()=>restart(false));
+  add(touchUI?'Retry':'Retry (R)','big mint',()=>restart(false)); // no key to name on a touch screen
   if(r.g){const rec=tagRec(RL.decInputs(r.g,72000,2),r.v);if(rec)add('Watch replay','alt',()=>openReplay({B:G.B,key:G.key,name:G.track.name,runs:[{name:'You',rec,col:gar.col,car:gar.car}]}))}
   if(G.test)add('Back to the builder','alt',backToEditor);
   else if(bi>=0&&bi<TRACKS.length-1)add('Next track: '+TRACKS[bi+1].name,'coral',()=>startRace(builtinTrack(bi+1),TRACKS[bi+1].id,bi+1,false));
