@@ -337,6 +337,26 @@
     if (c.blinkT <= 0) { c.blinkT = 1.6 + Math.random() * 4.4; c.blinkS = 0; if (Math.random() < 0.15) c.blinkT = 0.28; }
     const bs = c.blinkS, bl = bs < 0.06 ? bs / 0.06 : bs < 0.17 ? 1 - (bs - 0.06) / 0.11 : 0;
     c.blinkK = Math.max(bl, c.alive ? (c.sleeping ? smooth(0.4, 0.9, c.lieK) : 0) : smooth(0.2, 0.8, c.lieK));
+    // the face (body.js's morph targets): the mouth opens to gasp when hurt, pant, shout with a heavy cut, chew, and
+    // hangs slack in death; a wince knits the brows over narrowed eyes and bares clenched teeth (hurt, winding up a
+    // heavy cut, drawing a bow, bracing behind a guard, climbing, burning, poisoned)
+    if (c.flinchK > (c.flk0 || 0) + 0.3 || (c.hp0 != null && c.hp < c.hp0 - 3)) c.painT = 0.8;
+    c.flk0 = c.flinchK; c.hp0 = c.hp;
+    if (c.painT > 0) c.painT -= dt;
+    let op = 0, wn = 0;
+    if (!c.alive) op = 0.55 * smooth(0.1, 0.7, c.lieK);
+    else if (c.sleeping) op = 0.14;
+    else {
+      const pain = c.painT > 0 ? Math.min(1, c.painT / 0.5) : 0, puff = Math.max(c.stamina != null ? clamp((30 - c.stamina) / 30, 0, 1) : 0, 0.7 * smooth(0.55, 1, c.runAmt));
+      wn = Math.max(pain, c.burnT > 0 || c.poison ? 0.6 : 0, c.climb ? 0.3 : 0, a.type === 'guard' ? 0.3 : 0, a.type === 'draw' ? 0.45 : 0);
+      op = Math.max(0.45 * pain, puff * (0.3 + 0.14 * Math.sin(c.animT * 6.5)));
+      if (a.type === 'attack' && a.w != null) {
+        if (a.t < a.w) { if (a.heavy || a.held) wn = Math.max(wn, 0.7 * smooth(0, 0.25, a.t)); }
+        else if (a.t < a.w + a.r + 0.12) { op = Math.max(op, a.heavy ? 0.9 : 0.28); if (a.heavy) wn = Math.max(wn, 0.35); }
+      } else if (a.type === 'throw' && a.t > (a.w || 0)) op = Math.max(op, 0.4);
+      if (a.type === 'eat') op = Math.max(op, 0.18 + 0.2 * Math.sin(c.animT * 15));
+    }
+    c.mouthK = damp(c.mouthK || 0, op, 14, dt); c.winceK = damp(c.winceK || 0, wn, 10, dt);
     c.alertK = damp(c.alertK, c.alertT > 0 && c.alive && !c.sleeping ? 1 : 0, 7, dt);
     // ---- a blow thrown with the other hand: the pose is kept mirrored while it plays ----
     const wantMir = a.type === 'attack' && CLIPS[a.clip] && CLIPS[a.clip].mir ? 1 : 0;

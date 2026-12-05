@@ -43,9 +43,10 @@
     for (let k = 0; k < 4; k++) { this.bi.push(w[k] ? w[k][0] : 0); this.bw.push(w[k] ? w[k][1] : 0); }
     return i;
   };
-  // how far corner i moves when the blink (morph target 0) is fully on
-  BP.morph = function (i, dx, dy, dz) {
-    const m = this.mph || (this.mph = []);
+  // how far corner i moves when morph target t is fully on (the face's: 0 the blink, 1 the mouth open, 2 the wince)
+  const NM = 3;
+  BP.morph = function (i, dx, dy, dz, t) {
+    const all = this.mph || (this.mph = Array.from({ length: NM }, () => [])), m = all[t || 0];
     while (m.length < (i + 1) * 3) m.push(0);
     m[i * 3] = dx; m[i * 3 + 1] = dy; m[i * 3 + 2] = dz;
   };
@@ -135,7 +136,10 @@
     for (const v of o.bi) this.bi.push(v);
     for (const v of o.bw) this.bw.push(v);
     for (const i of o.idx) this.idx.push(i + base);
-    if (o.mph) { const m = this.mph || (this.mph = []); while (m.length < base * 3) m.push(0); for (const v of o.mph) m.push(v * s); }
+    if (o.mph) {
+      const all = this.mph || (this.mph = Array.from({ length: NM }, () => []));
+      o.mph.forEach((om, t) => { const m = all[t]; while (m.length < base * 3) m.push(0); for (const v of om) m.push(v * s); });
+    }
   };
 
   // ------------------------------------------------------------------ the body
@@ -344,6 +348,11 @@
   ];
   function buildHead(L, q) {
     const h = new Builder(), W = [[HEAD, 1]], F = L.face, sd = L.seed;
+    // the mouth's line, its half width, and the jaw: for the mouth opening (morph target 1) everything below the mouth
+    // turns down a little about a hinge behind and level with it, so the chin drops and hardly moves back
+    const MY = -0.059, wm = 0.0218 * F.mouth, JH = [-0.06, -0.05], JA = 0.1, jc = Math.cos(JA) - 1, js = Math.sin(JA);
+    const jawD = (p, w) => { const Y = p[1] - JH[0], Z = p[2] - JH[1]; return [0, (Y * jc - Z * js) * w, (Y * js + Z * jc) * w]; };
+    let m0 = 0, m1 = 0;
     // ---- the head itself, with painted shade: darker eye sockets and under the jaw, flushed cheeks
     h.blob([0, 0, 0], HR, q ? 20 : 10, q ? 30 : 14, SKIN, W, p => {
       shapeHead(p, F);
@@ -400,16 +409,51 @@
           const u = k / 6, bx = ex + sg * (-0.019 + u * 0.043), by = ey + 0.0255 * F.eye + Math.sin(u * Math.PI * 0.85) * 0.0042 + (u - 0.45) * F.brow, bz = faceZ(bx, by, F) + 0.003, th = lerp(0.0036, 0.0012, u * u) * F.browT;
           bt2.push([bx, by + th, bz]); bb.push([bx, by - th, bz + 0.0006]);
         }
+        const b0 = h.pos.length / 3;
         h.ribbon(bt2, bb, BROW, W);
+        // (the wince: down and in, the inner end most, staying on the face)
+        for (let k = 0; k <= 6; k++) {
+          const u = k / 6, i = 1 - u, dx = -sg * 0.0026 * i, dy = -0.0018 - 0.0036 * i, y = (bt2[k][1] + bb[k][1]) / 2;
+          const dz = faceZ(bt2[k][0] + dx, y + dy, F) - faceZ(bt2[k][0], y, F);
+          h.morph(b0 + 2 * k, dx, dy, dz, 2); h.morph(b0 + 2 * k + 1, dx, dy, dz, 2);
+        }
       }
-      // mouth: the line between the lips, a thin upper lip and a fuller lower one
-      const my = -0.059, wm = 0.0218 * F.mouth, n = 8, r0 = [], r1 = [], r2 = [], r3 = [];
+      // mouth: the line between the lips, a thin upper lip and a fuller lower one. Morph target 1 opens it: the lower lip
+      // goes down with the jaw (jawD), the dark line between the lips stretches into the inside of the mouth, the upper
+      // teeth show under the upper lip and the lower ones over the lower lip (both rows of teeth have no height while
+      // it is shut). Target 2 is a grimace: the lips pulled wide and apart over clenched teeth.
+      const n = 8, r0 = [], r1 = [], r2 = [], r3 = [], es = [];
       for (let k = 0; k <= n; k++) {
-        const u = k / n * 2 - 1, e = 1 - u * u, mx = u * wm, y0 = my + F.smile * 0.0046 * (u * u - 0.55), z = faceZ(mx, y0, F) + 0.0016, th = 0.0005 + 0.0011 * e;
+        const u = k / n * 2 - 1, e = 1 - u * u, mx = u * wm, y0 = MY + F.smile * 0.0046 * (u * u - 0.55), z = faceZ(mx, y0, F) + 0.0016, th = 0.0005 + 0.0011 * e;
         r0.push([mx, y0 + th + 0.0034 * Math.pow(e, 0.7) * F.lip * (1 - 0.22 * Math.exp(-u * u * 30)), z]); r1.push([mx, y0 + th, z + 0.0012]);
-        r2.push([mx, y0 - th, z + 0.0012]); r3.push([mx, y0 - th - 0.0052 * Math.pow(e, 0.8) * F.lip, z + 0.0004]);
+        r2.push([mx, y0 - th, z + 0.0012]); r3.push([mx, y0 - th - 0.0052 * Math.pow(e, 0.8) * F.lip, z + 0.0004]); es.push(e);
       }
+      m0 = h.pos.length / 3;
       h.ribbon(r0, r1, LIPS, W, 0.86); h.ribbon(r1, r2, LIPS, W, 0.34); h.ribbon(r2, r3, LIPS, W, 1.06);
+      // (a tenth of a millimetre tall while shut, which nobody can see, so the graphics card can still light them)
+      const tu = r1.map(p => [p[0], p[1], p[2] + 0.0004]), tu2 = r1.map(p => [p[0], p[1] - 0.0001, p[2] + 0.0004]);
+      const tl = r2.map(p => [p[0], p[1] + 0.0001, p[2] + 0.0004]), tl2 = r2.map(p => [p[0], p[1], p[2] + 0.0004]);
+      h.ribbon(tu, tu2, EYEW, W, 0.82); h.ribbon(tl, tl2, EYEW, W, 0.68);
+      m1 = h.pos.length / 3;
+      const R = 2 * (n + 1), mo = (i, d, t) => h.morph(i, d[0], d[1], d[2], t);
+      for (let k = 0; k <= n; k++) {
+        const e = es[k], f = 0.3 + 0.7 * e, mx = r1[k][0], th = (r1[k][1] - r2[k][1]) / 2, s3 = 0.4 + 0.6 * e;
+        // open: the lower lip down with the jaw, the corners in (so it opens round rather than in a grin), the upper lip
+        // up a little in the middle; the upper teeth hang from it, the lower ones stand on the lower lip
+        const j2 = jawD(r2[k], f), j3 = jawD(r3[k], f), cin = -mx * 0.14, cdn = -0.001 * (1 - e);
+        const o0 = [cin * 0.7, 0.001 * e + cdn * 0.7, 0], o1 = [cin, 0.0015 * e + cdn, 0], o2 = [j2[0] + cin, j2[1] + cdn, j2[2]], o3 = [j3[0] + cin, j3[1] + cdn, j3[2]];
+        mo(m0 + 2 * k, o0, 1); mo(m0 + 2 * k + 1, o1, 1); mo(m0 + R + 2 * k, o1, 1); mo(m0 + R + 2 * k + 1, o2, 1);
+        mo(m0 + 2 * R + 2 * k, o2, 1); mo(m0 + 2 * R + 2 * k + 1, o3, 1);
+        mo(m0 + 3 * R + 2 * k, o1, 1); mo(m0 + 3 * R + 2 * k + 1, [o1[0], o1[1] - 0.0034 * s3, 0], 1);
+        mo(m0 + 4 * R + 2 * k, [o2[0], o2[1] + 0.0026 * s3, o2[2]], 1); mo(m0 + 4 * R + 2 * k + 1, o2, 1);
+        // the grimace: lips drawn wide, the corners down, apart over teeth clenched at the middle of the gap
+        const cw = mx * 0.15, w0 = [mx * 0.12, 0.0012 * e - 0.0008 * (1 - e), 0], w1 = [cw, 0.0014 * e - 0.0012 * (1 - e), 0], w2 = [cw, -0.0026 * e - 0.0012 * (1 - e), 0];
+        const w3 = [mx * 0.12, -0.0014 * e - 0.001 * (1 - e), 0], bite = (w1[1] + w2[1]) / 2;
+        mo(m0 + 2 * k, w0, 2); mo(m0 + 2 * k + 1, w1, 2); mo(m0 + R + 2 * k, w1, 2); mo(m0 + R + 2 * k + 1, w2, 2);
+        mo(m0 + 2 * R + 2 * k, w2, 2); mo(m0 + 2 * R + 2 * k + 1, w3, 2);
+        mo(m0 + 3 * R + 2 * k, w1, 2); mo(m0 + 3 * R + 2 * k + 1, [cw, bite - th + 0.0001, 0], 2);
+        mo(m0 + 4 * R + 2 * k, [cw, bite + th - 0.0001, 0], 2); mo(m0 + 4 * R + 2 * k + 1, w2, 2);
+      }
     } else {
       // far away: two dark marks for eyes are all that shows
       for (let sg = -1; sg <= 1; sg += 2) { const ex = sg * EX * F.gap, z = faceZ(ex, EY, F) + 0.004; h.fan([ex, EY, z + 0.002], [[ex - 0.017, EY, z], [ex, EY - 0.009, z], [ex + 0.017, EY, z], [ex, EY + 0.011, z]], BROW, W, 0.9); }
@@ -534,6 +578,14 @@
       });
       if (q && !stub) for (let sg = -1; sg <= 1; sg += 2) h.blob([sg * 0.0125, -0.0495, faceZ(0.0125, -0.0495, F) + 0.0015], [0.0155, 0.0058, 0.0065], 4, 7, HAIR, W);
     }
+    // the jaw, for the mouth opening: the face below the mouth (and a beard on it) goes down with it, fading out toward
+    // the ears and the back (the lips and teeth have theirs already)
+    if (q) for (let i = 0, nv = h.pos.length / 3; i < nv; i++) {
+      if (i >= m0 && i < m1) continue;
+      const x = h.pos[i * 3], y = h.pos[i * 3 + 1], z = h.pos[i * 3 + 2], ax = Math.abs(x);
+      const w = smooth(MY - 0.004, MY - 0.024, y) * smooth(-0.04, 0.01, z) * smooth(0.09, 0.07, ax);
+      if (w > 0.001) { const d = jawD([x, y, z], w); h.morph(i, d[0], d[1], d[2], 1); }
+    }
     return h;
   }
 
@@ -565,10 +617,9 @@
     g.setIndex(b.idx);
     g.computeVertexNormals();
     if (b.mph) {
-      // the blink, as a morph target (only the detailed head has one)
-      const m = new Float32Array(b.pos.length);
-      m.set(b.mph.length > m.length ? b.mph.slice(0, m.length) : b.mph);
-      g.morphAttributes.position = [new THREE.BufferAttribute(m, 3)]; g.morphTargetsRelative = true;
+      // the face's morph targets (only the detailed head has them): the blink, the mouth open, the wince
+      g.morphAttributes.position = b.mph.map(mp => { const m = new Float32Array(b.pos.length); m.set(mp.length > m.length ? mp.slice(0, m.length) : mp); return new THREE.BufferAttribute(m, 3); });
+      g.morphTargetsRelative = true;
     }
     return g;
   }
@@ -695,7 +746,8 @@
   // drawing in between simulation steps)
   B.pose = function (body, c, off) {
     const J = c.J, f = c.fr, bn = body.bones;
-    if (body.hi && body.hi.morphTargetInfluences) body.hi.morphTargetInfluences[0] = c.blinkK || 0;
+    const mi = body.hi && body.hi.morphTargetInfluences;
+    if (mi) { mi[0] = Math.max(c.blinkK || 0, 0.3 * (c.winceK || 0)); if (mi.length >= NM) { mi[1] = c.mouthK || 0; mi[2] = c.winceK || 0; } }
     o.copy(off);
     L0.copy(f.pR).negate(); L1.copy(f.cr).negate(); L2.copy(f.hr).negate();      // (the pelvis turns on its own: f.pR, f.pF)
     set(bn[HIPS], L0, f.Ub, f.pF, J.hips);
