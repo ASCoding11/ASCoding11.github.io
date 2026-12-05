@@ -9,7 +9,7 @@
   let slx = 0, slz = 0;
   const TP = (MO.TUNE = MO.TUNE || {}).player = { hp: 100, regenWait: 4, regen: 25 };      // health; seconds without a hit before it comes back; how much a second
   let bob = 0, stepD = 0, land = 0, lastHurt = -99, roll = 0, hurtK = 0, kp = 0, ky = 0, lag = 0;
-  P.reset = (s) => { P.pos.set(s.x, 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.kickP = P.kickY = kp = ky = 0; P.shots = P.hits = 0; lastHurt = -99; hurtK = 0; land = 0; lag = 0; MO.input.crouch = false; MO.input.prone = false; };
+  P.reset = (s) => { P.pos.set(s.x, s.y || 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.kickP = P.kickY = kp = ky = 0; P.shots = P.hits = 0; lastHurt = -99; hurtK = 0; land = 0; lag = 0; MO.input.crouch = false; MO.input.prone = false; };
   P.damage = (n, fx, fz) => {
     if (!P.alive || P.god) return; n *= MO.hurtK || 1; P.hp -= n; lastHurt = MO.time; hurtK = Math.min(1, hurtK + n / 30);
     MO.emit('hurt', n, fx, fz); MO.audio && MO.audio.play('hurt', { vol: 0.9 });
@@ -54,6 +54,7 @@
     const fl = MO.phys.floor(P.pos.x, P.pos.y, P.pos.z, RAD * 0.6);
     if (P.pos.y <= fl) { if (!P.grounded && P.vel.y < -3) { land = Math.min(1, -P.vel.y / 9); MO.audio && MO.audio.play('land', { vol: 0.4 + land * 0.5 }); P.noise = Math.max(P.noise, 0.6); }
       P.pos.y = fl; P.vel.y = 0; P.grounded = true; }
+    else if (g0 && P.vel.y <= 0 && y0 - fl < 0.46) { lag += y0 - fl; P.pos.y = fl; P.vel.y = 0; }      // walked off a step (stairs, a kerb): down onto it, not a fall; the view eases down
     else if (P.pos.y > fl + 0.05) P.grounded = false;
     if (g0 && P.grounded && P.pos.y > y0 + 0.02 && P.pos.y < y0 + 0.5) lag -= P.pos.y - y0;      // walked up a low step: the view catches up over a moment
     lag = MO.damp(lag, 0, 13, dt);
