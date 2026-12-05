@@ -200,6 +200,7 @@ h1 .w span:nth-child(odd){transform:rotate(-3deg)}h1 .w span:nth-child(even){tra
 #podium h2{font-family:var(--f-d);font-weight:700;font-size:30px;margin:0;line-height:1.05}
 #podium p{margin:4px 0 0;font-weight:800;color:var(--ink-2);font-size:14px}
 #podium .row{justify-content:center;margin-top:10px}
+#podMsg:empty{display:none}
 
 /* ---------- lobby ---------- */
 #lobby{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top,0px));width:min(350px,calc(100vw - 28px));max-height:calc(100% - 28px);overflow:hidden;pointer-events:auto;padding:16px;display:flex;flex-direction:column}
@@ -462,10 +463,10 @@ body.touch #banner{top:30%}
         <button class="btn red" id="leave" type="button">Leave</button>
       </div>
       <p class="msg" id="inviteMsg"></p>
-      <label class="setting"><span>Sensitivity</span><input type="range" id="sens2" min="0.2" max="3" step="0.05"></label>
+      <label class="setting"><span>Sensitivity</span><input type="range" id="sens2" min="0.2" max="3" step="0.05"><output id="sensOut2"></output></label>
       <label class="setting"><span>Invert camera Y</span><input type="checkbox" id="invY2"></label>
-      <label class="setting"><span>Music</span><input type="range" id="mus2" min="0" max="1" step="0.05"></label>
-      <label class="setting"><span>Sounds</span><input type="range" id="sfxv2" min="0" max="1" step="0.05"></label>
+      <label class="setting"><span>Music</span><input type="range" id="mus2" min="0" max="1" step="0.05"><output id="musOut2"></output></label>
+      <label class="setting"><span>Sounds</span><input type="range" id="sfxv2" min="0" max="1" step="0.05"><output id="sfxOut2"></output></label>
     </div>
   </section>
 </div>
@@ -3451,7 +3452,7 @@ function hostSet(k,v){if(!G.host||!G.rs||G.rs.ph!=='lobby')return;const set=Obje
 // =====================================================================
 //  Modes: menu backdrop, solo show, practice, online
 // =====================================================================
-let pauseShownAt=0;
+let pauseShownAt=0,hintTimer=0;
 function showMenu(){
   G.mode='menu';G.host=false;G.rs=null;G.paused=false;G.lkey='';
   clearEnts(false);loadLevel('yard',3);G.t0=G.vt;
@@ -3465,7 +3466,7 @@ function enterGame(){
   $('menu').hidden=true;$('hud').hidden=false;$('pause').hidden=true;syncTouchUI();$('touch').hidden=!isTouch;hideCards();
   setText('rndLbl','');setHidden('cntBox',true);setHidden('clkBox',true);camSnap();
   $('hint').innerHTML=isTouch?'':'<span><kbd>'+esc(KB.label(['up','left','down','right'],' ','',1))+'</kbd> run</span><span><kbd>'+esc(KB.short('jump'))+'</kbd> jump</span><span><kbd>'+esc(KB.short('dive'))+'</kbd> dive</span><span><kbd>'+esc(KB.short('grab'))+'</kbd> grab</span><span><kbd>Esc</kbd> menu</span>';
-  setTimeout(()=>{$('hint').innerHTML=''},12000);
+  clearTimeout(hintTimer);hintTimer=setTimeout(()=>{$('hint').innerHTML=''},12000);
 }
 function startSolo(){
   initAudio();saveProfile();if(Net.refs)Net.leave();
@@ -3522,7 +3523,17 @@ function showPause(){
   $('pauseSub').textContent=G.mode==='practice'?'Practice · '+G.L.def.name+' · the clock is stopped':G.mode==='solo'?'Solo show · the clock is stopped':(Net.isPublic?'Public lobby':'Room '+Net.room)+' · the show keeps going';
   releaseLock();held.clear();
 }
-function resume(){$('pause').hidden=true;G.paused=false;requestLock()}
+function resume(){$('pause').hidden=true;G.paused=false;resetLeave();requestLock()}
+// Leave sits next to Resume (right under it on a phone): while a show is running, the first press only asks, so a
+// slip of the finger doesn't throw the show away. Practice, the lobby and the podium leave at once, as before.
+let leaveAsk=0;
+function resetLeave(){clearTimeout(leaveAsk);leaveAsk=0;const b=$('leave');b.textContent='Leave'}
+function leaveClick(){
+  const rs=G.rs,live=(G.mode==='solo'||G.mode==='online')&&rs&&(rs.ph==='round'||rs.ph==='results');
+  if(!live||leaveAsk){resetLeave();toMenu();return}
+  $('leave').textContent=G.mode==='solo'?'Leave the show?':'Leave the room?';sfx('warn');
+  leaveAsk=setTimeout(resetLeave,3000);
+}
 function saveProfile(){myName=cleanName($('name').value);store.set('name',myName)}
 
 // =====================================================================
@@ -3643,7 +3654,7 @@ $('name').value=myName;$('name').addEventListener('input',()=>{myName=cleanName(
 $('room').value=store.get('room','');
 $('quick').onclick=quickMatch;$('joinRoom').onclick=joinPrivate;
 $('solo').onclick=startSolo;$('practice').onclick=()=>startPractice(+$('pracMap').value);
-$('resume').onclick=resume;$('leave').onclick=toMenu;$('podMenu').onclick=toMenu;
+$('resume').onclick=resume;$('leave').onclick=leaveClick;$('podMenu').onclick=toMenu;
 $('rematch').onclick=()=>{if(G.mode==='solo'){setRS(newShow(lobbyRS(null,{mx:16,len:1,bots:1,col:1})))}else if(G.host&&G.rs){setRS(newShow(G.rs))}};
 $('podLobby').onclick=()=>{if(G.host&&G.rs)setRS(lobbyRS(G.rs))};
 $('startShow').onclick=()=>{if(G.host&&G.rs&&G.rs.ph==='lobby')setRS(newShow(G.rs))};
@@ -3653,9 +3664,9 @@ $('lobbyMin').onclick=()=>{$('lobby').classList.toggle('min');$('lobbyMin').text
 const copyInvite=msgEl=>{const url=location.origin+'/#'+Net.room,m=$(msgEl);const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it and enters the code to join.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
 $('lobbyInvite').onclick=()=>copyInvite('lobbyMsg');$('copyInvite').onclick=()=>copyInvite('inviteMsg');
 $('keysMenu').onclick=()=>KB.open();$('keysPause').onclick=()=>KB.open();
-const setSens=v=>{if(!Number.isFinite(Number(v)))return;sens=sensOk(v);store.set('sens',sens);$('sensOut').textContent=sens.toFixed(2);$('sens').value=sens;$('sens2').value=sens};
-const setMus=v=>{musVol=+v;store.set('mus',musVol);$('musOut').textContent=Math.round(musVol*100);$('mus').value=musVol;$('mus2').value=musVol;setVolumes()};
-const setSfx=v=>{sfxVol=+v;store.set('sfx',sfxVol);$('sfxOut').textContent=Math.round(sfxVol*100);$('sfxv').value=sfxVol;$('sfxv2').value=sfxVol;setVolumes()};
+const setSens=v=>{if(!Number.isFinite(Number(v)))return;sens=sensOk(v);store.set('sens',sens);$('sensOut').textContent=$('sensOut2').textContent=sens.toFixed(2);$('sens').value=sens;$('sens2').value=sens};
+const setMus=v=>{musVol=+v;store.set('mus',musVol);$('musOut').textContent=$('musOut2').textContent=Math.round(musVol*100);$('mus').value=musVol;$('mus2').value=musVol;setVolumes()};
+const setSfx=v=>{sfxVol=+v;store.set('sfx',sfxVol);$('sfxOut').textContent=$('sfxOut2').textContent=Math.round(sfxVol*100);$('sfxv').value=sfxVol;$('sfxv2').value=sfxVol;setVolumes()};
 const setInv=v=>{invY=!!v;store.set('invY',invY);$('invY').checked=invY;$('invY2').checked=invY};
 setSens(sens);setMus(musVol);setSfx(sfxVol);setInv(invY);
 $('sens').oninput=()=>setSens($('sens').value);$('sens2').oninput=()=>setSens($('sens2').value);
@@ -3666,6 +3677,15 @@ const renderGfx=()=>{for(const b of $('gfxSeg').children)b.setAttribute('aria-pr
 $('gfxSeg').onclick=ev=>{const q=ev.target.dataset&&ev.target.dataset.q;if(!q)return;gfx=q;store.set('gfx',q);renderGfx();renderer.shadowMap.enabled=gfx==='high';sun.castShadow=gfx==='high';scene.traverse(o=>{if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.needsUpdate=true)}});resize()};
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});
 addEventListener('pagehide',()=>{if(Net.refs)Net.leave()});
+// Switching tabs: a solo show or practice stops its clock behind the pause card (rather than carrying on without you),
+// and the music and sounds go quiet until you come back. Online the show goes on, as it always has.
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    held.clear();touch.grab=false;
+    if((G.mode==='solo'||G.mode==='practice')&&$('pause').hidden&&$('podium').hidden&&!KB.busy())showPause();
+    if(actx&&actx.state==='running')actx.suspend().catch(()=>{});
+  }else if(actx&&actx.state==='suspended')actx.resume().catch(()=>{});
+});
 syncTouchUI();
 // An invite opens this page with #ko-<code>: fill in the room and point at the join button.
 const inv=/^#ko-([a-z0-9-]{1,17})$/.exec(location.hash);

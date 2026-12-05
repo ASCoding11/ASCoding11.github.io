@@ -62,7 +62,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Pretty': 'Lindos', 'Fast': 'Rápidos', 'Advertisement': 'Publicidad', 'Language': 'Idioma', 'Grab': 'Agarrar',
   // pause
   'Paused': 'En pausa', 'Copy invite link': 'Copiar enlace de invitación',
-  'Practice · {n} · the clock is stopped': 'Práctica · {n} · el reloj está detenido', 'Solo show · the clock is stopped': 'Show en solitario · el reloj está detenido',
+  'Practice · {n} · the clock is stopped': 'Práctica · {n} · el reloj está detenido', 'Solo show · the clock is stopped': 'Show en solitario · el reloj está detenido', 'Leave the show?': '¿Salir del show?', 'Leave the room?': '¿Salir de la sala?',
   'Public lobby · the show keeps going': 'Sala pública · el show sigue', 'Room {r} · the show keeps going': 'Sala {r} · el show sigue',
   // online
   'Connecting…': 'Conectando…', 'Finding a lobby…': 'Buscando una sala…',
