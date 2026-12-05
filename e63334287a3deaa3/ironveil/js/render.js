@@ -52,14 +52,14 @@
     R.mUp = pass(`uniform sampler2D tA; uniform sampler2D tB; uniform vec2 uPx; uniform float uK;
       void main(){ vec3 c = texture2D(tA, vUv + vec2(-1, 0) * uPx).rgb + texture2D(tA, vUv + vec2(1, 0) * uPx).rgb + texture2D(tA, vUv + vec2(0, -1) * uPx).rgb + texture2D(tA, vUv + vec2(0, 1) * uPx).rgb;
         c = c * 0.125 + texture2D(tA, vUv).rgb * 0.5; gl_FragColor = vec4(texture2D(tB, vUv).rgb + c * uK, 1.0); }`, { tA: { value: null }, tB: { value: null }, uPx: { value: new THREE.Vector2() }, uK: { value: 0.9 } });
-    R.mFinal = pass(`uniform sampler2D tA; uniform sampler2D tB; uniform vec2 uPx; uniform float uExp; uniform float uBloom; uniform float uTime; uniform float uHurt; uniform float uLow; uniform float uFade; uniform float uFlash; uniform float uAim;
+    R.mFinal = pass(`uniform sampler2D tA; uniform sampler2D tB; uniform vec2 uPx; uniform float uExp; uniform float uBloom; uniform float uTime; uniform float uHurt; uniform float uLow; uniform float uFade; uniform float uFlash; uniform float uAim; uniform float uLift;
       float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
       void main(){ vec2 d = vUv - 0.5; float r2 = dot(d, d);
         vec2 ca = d * r2 * 0.012;                                    // a little colour fringing toward the corners
         vec3 c = vec3(texture2D(tA, vUv + ca).r, texture2D(tA, vUv).g, texture2D(tA, vUv - ca).b);
         vec3 b = texture2D(tB, vUv).rgb; c += b * uBloom; c += uFlash * vec3(1.0, 0.82, 0.6);
-        c *= uExp;
+        c *= uExp * mix(uLift, 1.0, smoothstep(0.012, 0.09, dot(c, vec3(0.2126, 0.7152, 0.0722))));      // the dark part of the picture gets more (sky.js: lift)
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
         c = mix(vec3(l), c, 1.08);                                   // filmic curve, pulled a little toward neutral so bright lights don't go neon
         vec3 t = aces(c); float tl = dot(t, vec3(0.2126, 0.7152, 0.0722)); t = mix(vec3(tl), t, 0.9 - 0.25 * smoothstep(0.6, 1.0, tl));
@@ -70,8 +70,8 @@
         t = mix(t, vec3(0.5, 0.02, 0.0) * (0.4 + tg), uHurt * smoothstep(0.1, 0.5, r2 * 1.6));
         t = pow(max(t, 0.0), vec3(1.0 / 2.2));
         float g = hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 91.7) - 0.5; t += g * (0.035 * (1.0 - tl) + 0.012);
-        gl_FragColor = vec4(t * uFade, 1.0); }`, { tA: { value: null }, tB: { value: null }, uPx: { value: new THREE.Vector2() }, uExp: { value: 1 }, uBloom: { value: 0.09 }, uTime: { value: 0 }, uHurt: { value: 0 }, uLow: { value: 0 }, uFade: { value: 1 }, uFlash: { value: 0 }, uAim: { value: 0 } });
-    R.exposure = 1; R.hooks = []; R.w = 0; R.h = 0;
+        gl_FragColor = vec4(t * uFade, 1.0); }`, { tA: { value: null }, tB: { value: null }, uPx: { value: new THREE.Vector2() }, uExp: { value: 1 }, uBloom: { value: 0.09 }, uTime: { value: 0 }, uHurt: { value: 0 }, uLow: { value: 0 }, uFade: { value: 1 }, uFlash: { value: 0 }, uAim: { value: 0 }, uLift: { value: 1 } });
+    R.exposure = 1; R.lift = 1; R.hooks = []; R.w = 0; R.h = 0;
     R.resize();
     // iPhone Safari sends 'resize' before the page has its new size (hiding the toolbar, turning the phone), so also
     // watch the game area itself, and check again a moment after anything that can change the size
@@ -134,7 +134,7 @@
     for (let i = B.length - 1; i > 0; i--) {     // add each smaller level into the one above it (additive blend into the existing target)
       R.mAdd.uniforms.tA.value = B[i].texture; R.mAdd.uniforms.uPx.value.set(1 / B[i].width, 1 / B[i].height); blit(R.mAdd, B[i - 1]);
     }
-    const u = R.mFinal.uniforms; u.tA.value = R.hdr.texture; u.tB.value = B[0].texture; u.uTime.value = time; u.uExp.value = R.exposure;
+    const u = R.mFinal.uniforms; u.tA.value = R.hdr.texture; u.tB.value = B[0].texture; u.uTime.value = time; u.uExp.value = R.exposure; u.uLift.value = R.lift;
     blit(R.mFinal, null);
   };
   // additive tent upsample
