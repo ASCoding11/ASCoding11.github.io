@@ -326,7 +326,7 @@ details.box>div{padding:0 12px 12px}
     <div class="dlg-b">
       <div id="dpStep1">
         <p class="muted" style="margin:0 0 10px">Copy the supplement questions from the application portal or the college's website and paste them below. Prompted finds each prompt, its word or character limit, and whether it's optional. You can check and fix everything before adding.</p>
-        <textarea id="dpText" rows="10" placeholder="1. Why are you interested in attending? (250 words)&#10;&#10;2. Describe a community you belong to. (200 words)&#10;&#10;Optional: Is there anything else you'd like us to know? (300 words)"></textarea>
+        <textarea id="dpText" rows="10" aria-label="Prompts to paste" placeholder="1. Why are you interested in attending? (250 words)&#10;&#10;2. Describe a community you belong to. (200 words)&#10;&#10;Optional: Is there anything else you'd like us to know? (300 words)"></textarea>
         <p class="msg warn hide" id="dpMsg"></p>
       </div>
       <div id="dpStep2" class="hide">
@@ -391,7 +391,7 @@ details.box>div{padding:0 12px 12px}
         <span class="saved" id="edSaved"></span>
       </div>
       <details class="box" id="edVersBox"><summary>Saved versions <span class="muted" id="edVersN"></span></summary><div><ul class="vers" id="edVers"></ul></div></details>
-      <details class="box" id="edNotesBox"><summary>Notes and brainstorming</summary><div><textarea id="edNotes" rows="5" placeholder="Ideas, specific programs or professors to mention, feedback from readers…"></textarea></div></details>
+      <details class="box" id="edNotesBox"><summary>Notes and brainstorming</summary><div><textarea id="edNotes" rows="5" aria-label="Notes and brainstorming" placeholder="Ideas, specific programs or professors to mention, feedback from readers…"></textarea></div></details>
     </div>
     <div class="dlg-f">
       <button class="btn sm ghost danger left" type="button" id="edDelete">Delete prompt</button>
