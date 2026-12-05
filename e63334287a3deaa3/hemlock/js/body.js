@@ -154,7 +154,8 @@
   function torsoZ(x, y, g) { const t = torsoAt(y, g), u = Math.min(0.999, Math.abs(x) / t[0]); return t[2] + t[1] * Math.pow(1 - Math.pow(u, TE), 1 / TE); }
   const wTorso = y => y <= 0.98 ? [[HIPS, 1]] : y >= 1.22 ? [[CHEST, 1]] : [[HIPS, 1 - (y - 0.98) / 0.24], [CHEST, (y - 0.98) / 0.24]];
   // the skirt of the tunic swings with the thighs
-  const wHem = (x, y) => { const k = clamp((0.99 - y) / 0.2, 0, 1) * 0.6, l = k * clamp(0.5 + x / 0.14, 0, 1), r = k - l; return k < 0.02 ? [[HIPS, 1]] : [[HIPS, 1 - k], [THL, l], [THR, r]]; };
+  // (its front follows the thighs more than its back, so a crouch lifts it in front without folding the back in)
+  const wHem = (x, y, z) => { const k = clamp((0.99 - y) / 0.2, 0, 1) * (z == null ? 0.6 : lerp(0.55, 0.8, smooth(-0.08, 0.1, z))), l = k * clamp(0.5 + x / 0.14, 0, 1), r = k - l; return k < 0.02 ? [[HIPS, 1]] : [[HIPS, 1 - k], [THL, l], [THR, r]]; };
 
   function buildBody(b, L, q) {
     const N = q ? 20 : 12, NL = q ? 12 : 8, g = L.girth, A = L.arm, G = L.leg;
@@ -180,7 +181,9 @@
     }
     // ---- the tunic's skirt, flaring over the hips, with a darker border
     const hem = [];
-    const H = (y, o, reg, cut, tint) => { const t = torsoAt(Math.max(y, 0.93), g); hem.push([[0, y, 0], [t[0] + o, 0, 0], [0, 0, t[1] + o], reg, wHem, cut, tint]); };
+    // (wide enough for the thighs as well as the hips: on a slim build with strong legs they would show through its sides)
+    const thighX = y => y >= 0.96 ? 0 : 0.095 + G * (y > 0.89 ? lerp(0.088, 0.07, (y - 0.89) / 0.07) : 0.088);
+    const H = (y, o, reg, cut, tint) => { const t = torsoAt(Math.max(y, 0.93), g); hem.push([[0, y, 0], [Math.max(t[0] + o, thighX(y) + 0.005 + o * 0.35), 0, 0], [0, 0, t[1] + o], reg, wHem, cut, tint]); };
     H(1.0, 0.004, TUNIC, false, 0.8); H(0.95, 0.012, TUNIC, false, 0.9); H(0.9, 0.021, TUNIC); H(0.842, 0.03, TUNIC);
     H(0.84, 0.031, TRIM, true, 1.25); H(0.802, 0.037, TRIM, false, 1.25); H(0.798, 0.033, TRIM, false, 0.8); H(0.82, 0.014, TRIM, false, 0.5);
     b.tube(hem, N, 2.4);
@@ -249,7 +252,19 @@
         [[hx(0.6), 1.435, 0.002], [0, 0.033 * S, 0], [0, 0, 0.044 * S], SKIN, hw, false, 0.95], [[hx(0.622), 1.432, 0.002], [0, 0.027 * S, 0], [0, 0, 0.039 * S], SKIN, hw, false, 0.86]];
       const hr = b.tube(hand, n, 3.4);
       b.cap(hr[hr.length - 1], n, SKIN, hw, [hx(0.57), 1.44, 0], 0.005 * S, 0.84);
-      if (q) b.blob([hx(0.578), 1.443, 0.044 * S], [0.026 * S, 0.014 * S, 0.016 * S], 5, 7, SKIN, hw, null, 0.96);
+      // the thumb: from the heel of the hand along its side, curling in over the first two fingers at the front
+      if (q) {
+        const TB = [[0.534, 1.429, 0.033, 0.0165], [0.563, 1.429, 0.047, 0.0145], [0.593, 1.426, 0.05, 0.0128], [0.615, 1.421, 0.039, 0.011], [0.626, 1.419, 0.022, 0.0088]];
+        const pt = k => [hx(TB[k][0]), 1.44 + (TB[k][1] - 1.44) * S, TB[k][2] * S], secs = [];
+        for (let k = 0; k < TB.length; k++) {
+          const a = pt(Math.max(0, k - 1)), c = pt(Math.min(TB.length - 1, k + 1)), tx = c[0] - a[0], ty = c[1] - a[1], tz = c[2] - a[2], tl = Math.hypot(tx, ty, tz) || 1;
+          // across the thumb: one axis level (square to its line), the other square to both
+          const ul = Math.hypot(tx, tz) || 1, ux = -tz / ul, uz = tx / ul, vx = ty * uz / tl, vy = (tz * ux - tx * uz) / tl, vz = -ty * ux / tl, r = TB[k][3] * S;
+          secs.push([pt(k), [ux * r, 0, uz * r], [vx * r * 0.86, vy * r * 0.86, vz * r * 0.86], SKIN, hw, false, k === 0 ? 0.92 : k === TB.length - 1 ? 0.9 : 0.98]);
+        }
+        const tr = b.tube(secs, 7, 2);
+        b.cap(tr[0], 7, SKIN, hw, pt(1), 0, 0.92); b.cap(tr[tr.length - 1], 7, SKIN, hw, pt(TB.length - 2), 0.004 * S, 0.9);
+      }
       // fingers curled round the grip: a knuckle, the middle joint across the front, the tip tucked underneath
       if (q) for (let k = 0; k < 4; k++) {
         const z = (0.028 - k * 0.0185) * S, r = (k === 3 ? 0.86 : k === 0 ? 0.97 : 1) * S;
@@ -263,7 +278,7 @@
       const w = t => t <= -0.02 ? [[HIPS, 1]] : t < 0.08 ? [[HIPS, 1 - (t + 0.02) / 0.1], [TH, (t + 0.02) / 0.1]] : t <= 0.39 ? [[TH, 1]] : t < 0.5 ? [[TH, 1 - (t - 0.39) / 0.11], [SH, (t - 0.39) / 0.11]] : t < 0.84 ? [[SH, 1]] : [[SH, 1 - (t - 0.84) / 0.09], [FT, (t - 0.84) / 0.09]];
       const leg = [];
       const P = (t, rx, rz, reg, zo, cut, tint) => leg.push([[sg * 0.095, 0.89 - t, zo || 0], [rx * G, 0, 0], [0, 0, rz * G], reg, w(Math.min(t, 0.93)), cut, tint]);
-      P(-0.07, 0.07, 0.085, PANTS); P(0, 0.094, 0.1, PANTS); P(0.1, 0.092, 0.098, PANTS, 0.004); P(0.25, 0.08, 0.085, PANTS, 0.004); P(0.38, 0.064, 0.068, PANTS, 0.003); P(0.445, 0.061, 0.065, PANTS, 0.007, false, 1.1);
+      P(-0.07, 0.07, 0.085, PANTS); P(0, 0.088, 0.1, PANTS); P(0.1, 0.088, 0.097, PANTS, 0.004); P(0.25, 0.08, 0.085, PANTS, 0.004); P(0.38, 0.064, 0.068, PANTS, 0.003); P(0.445, 0.061, 0.065, PANTS, 0.007, false, 1.1);
       P(0.5, 0.058, 0.064, PANTS, -0.003); P(0.545, 0.059, 0.066, PANTS, -0.008);
       P(0.545, 0.059, 0.066, CUFF, -0.008, true, 0.6); P(0.547, 0.071, 0.078, CUFF, -0.008); P(0.59, 0.07, 0.078, CUFF, -0.01); P(0.592, 0.064, 0.072, CUFF, -0.01, false, 0.6);
       P(0.592, 0.064, 0.072, BOOTS, -0.01, true, 0.8); P(0.63, 0.062, 0.07, BOOTS, -0.011); P(0.72, 0.053, 0.059, BOOTS, -0.008); P(0.82, 0.046, 0.052, BOOTS, -0.002, false, 0.92); P(0.89, 0.047, 0.055, BOOTS, 0, false, 0.9);
@@ -542,6 +557,9 @@
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(b.pos), 3));
     g.setAttribute('color', new THREE.BufferAttribute(colr, 3));
+    const sh = new Float32Array(n * 2);
+    for (let i = 0; i < n; i++) { const v = SHINE[b.reg[i]]; sh[i * 2] = v[0]; sh[i * 2 + 1] = v[1]; }
+    g.setAttribute('shine', new THREE.BufferAttribute(sh, 2));
     g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(b.bi), 4));
     g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(b.bw), 4));
     g.setIndex(b.idx);
@@ -554,16 +572,25 @@
     }
     return g;
   }
-  // cloth and skin: plain matt shading, softened so the dark side isn't a hard line, plus a little sky light on the edges
+  // how much each colour region shines in the sun, and how tight the highlight is: cloth matt, skin and hair a soft
+  // sheen, leather a gloss, metal bright (in region order: skin, tunic, trim, trousers, boots, belt, hair, eye whites,
+  // irises, pupils, lips, metal, brows, shirt, vest, scarf, boot cuffs, stubble). The eyes stay matt: their parts are
+  // nearly flat, so a highlight would grey the whole iris at once instead of making a small glint.
+  const SHINE = [[0.06, 16], [0, 1], [0, 1], [0, 1], [0.18, 24], [0.2, 28], [0.05, 20], [0, 1], [0, 1], [0, 1],
+    [0.1, 30], [0.9, 40], [0, 1], [0, 1], [0.15, 22], [0, 1], [0.1, 16], [0, 1]];
+  // cloth and skin: matt shading, softened so the dark side isn't a hard line, plus a little sky light on the edges and a
+  // highlight from the sun as strong as the region's shine
   let wrapChunk = null;
   function material() {
     const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     m.onBeforeCompile = sh => {
       sh.uniforms.uRim = B.rim;
       if (wrapChunk == null && THREE.ShaderChunk && THREE.ShaderChunk.lights_lambert_pars_fragment) {
-        wrapChunk = THREE.ShaderChunk.lights_lambert_pars_fragment.replace(/float dotNL\s*=\s*saturate\(\s*dot\(\s*geometryNormal\s*,\s*directLight\.direction\s*\)\s*\)\s*;/, 'float dotNL = saturate( dot( geometryNormal, directLight.direction ) * 0.66 + 0.34 );');
+        wrapChunk = THREE.ShaderChunk.lights_lambert_pars_fragment.replace(/float dotNL\s*=\s*saturate\(\s*dot\(\s*geometryNormal\s*,\s*directLight\.direction\s*\)\s*\)\s*;/, 'float dotNL = saturate( dot( geometryNormal, directLight.direction ) * 0.66 + 0.34 );')
+          .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * vShine.x * pow( saturate( dot( geometryNormal, hv ) ), vShine.y ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
       }
-      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;');
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nvarying vec2 vShine;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine;');
+      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nvarying vec2 vShine;');
       if (wrapChunk) f = f.replace('#include <lights_lambert_pars_fragment>', wrapChunk);
       sh.fragmentShader = f.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n{ float rk = 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ); totalEmissiveRadiance += diffuseColor.rgb * uRim * ( rk * rk * rk ) * ( 0.6 + 0.4 * normal.y ); }');
     };
