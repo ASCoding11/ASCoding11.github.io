@@ -53,12 +53,17 @@ button:disabled{opacity:.45;cursor:default}
   .touch #stage{height:100%}
   .touch #panel{flex:0 0 min(440px,50vw);height:100%;max-width:none;margin:0;border-left:1px solid var(--line);background:rgba(5,16,34,.55);justify-content:flex-end;overflow:auto}
   .touch #panel .mode{margin-bottom:auto}
+  /* the Leaderboard row stats.js adds at the end of <main> would be a third column here and squeeze the ladder off the screen,
+     so it sits in the empty space under the mode switch instead */
+  .touch #game>div:not([id]){position:absolute;right:max(0px,env(safe-area-inset-right,0px));top:46px;width:min(440px,50vw)!important;margin:0!important;pointer-events:none}
+  .touch #game>div:not([id])>*{pointer-events:auto}
 }
 @media (hover:hover) and (pointer:fine){#panel{padding-bottom:18px}}
 .mode{display:flex;gap:6px;align-items:center;flex:none}
 .seg{display:inline-flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
 .seg button{border:0;background:none;border-radius:999px;padding:6px 12px;font:700 13px var(--f-u);color:var(--ink-2);cursor:pointer;white-space:nowrap}
 .seg button.on{background:var(--aqua);color:var(--aqua-ink)}
+@media (hover:hover){.seg button:not(.on):hover{color:var(--ink);background:rgba(255,255,255,.08)}.cta:hover{filter:brightness(1.07)}}
 .mode .info{margin-left:auto;font:700 13px var(--f-u);color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
 .mode .info b{color:var(--ink)}
 
@@ -86,7 +91,9 @@ button:disabled{opacity:.45;cursor:default}
 @keyframes pop{0%{transform:scale(.9);opacity:.4}100%{transform:none;opacity:1}}
 .tip{font:700 12px var(--f-u);color:var(--ink-3);text-align:center;margin-top:2px}
 .win .t{animation:bounce .6s ease-out both}
+.win .t:nth-child(2){animation-delay:.08s}.win .t:nth-child(3){animation-delay:.16s}.win .t:nth-child(4){animation-delay:.24s}
 @keyframes bounce{0%{transform:translateY(0)}40%{transform:translateY(-10px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.win .t,.rw.new .t,.rw.bad .tiles{animation:none}}
 
 /* actions, end card, keyboard */
 .acts{display:flex;gap:6px;flex:none}
@@ -94,7 +101,8 @@ button:disabled{opacity:.45;cursor:default}
 .cta{background:linear-gradient(180deg,#7af0d6,#2fcfa6);color:var(--aqua-ink);border:0;border-radius:14px;padding:10px 18px;font:700 18px var(--f-d);cursor:pointer;box-shadow:0 4px 0 #148a6b;flex:none;white-space:nowrap}
 .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #148a6b}
 .ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:9px 14px;font:700 15px var(--f-d);cursor:pointer;color:var(--ink);white-space:nowrap}
-.ghost:hover{background:rgba(255,255,255,.12)}
+@media (hover:hover){button.ghost:hover:not(:disabled){background:rgba(255,255,255,.12)}}
+button.ghost:active:not(:disabled){transform:translateY(1px);background:rgba(255,255,255,.14)}
 .ghost.warn{border-color:rgba(255,122,89,.7);color:#ffc3b2}
 .hintline{flex:none;font:700 14px/1.35 var(--f-u);color:var(--sun);text-align:center;min-height:19px}
 .end{flex:none;background:var(--panel-3);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
@@ -108,7 +116,7 @@ button:disabled{opacity:.45;cursor:default}
 .kb{flex:none;display:flex;flex-direction:column;gap:5px;user-select:none;-webkit-user-select:none}
 .kb div{display:flex;gap:4px;justify-content:center}
 .kb button{flex:1 1 0;min-width:0;max-width:44px;height:clamp(38px,6vh,50px);border:0;border-radius:8px;background:rgba(255,255,255,.12);font:700 17px var(--f-u);color:var(--ink);cursor:pointer;padding:0;touch-action:manipulation;text-transform:uppercase}
-.kb button:active{background:rgba(79,227,193,.35)}
+.kb button:active{background:rgba(79,227,193,.35);transform:scale(.94)}
 .kb button.w{max-width:66px;flex-grow:1.5;font-size:13px;text-transform:none}
 .kb button.go{background:var(--aqua);color:var(--aqua-ink)}
 @media (max-aspect-ratio:6/5) and (max-height:700px){:root{--tile:44px}#panel{gap:6px;padding-top:6px}.kb button{height:40px}.ghost{padding:7px 12px}}
@@ -318,7 +326,17 @@ function openStats(meKey) {
 }
 $('helpBtn').addEventListener('click', openHelp);
 $('statsBtn').addEventListener('click', () => openStats(st && st.mode === 'daily' && st.done ? (st.win ? distKey(st.moves - st.par) : 'X') : ''));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openModal) { e.preventDefault(); closeModal(); } }, true);
+document.addEventListener('keydown', (e) => {
+  if (!openModal) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+  if (e.key === 'Tab') {
+    // keep Tab inside the open window, so it doesn't wander onto the game behind it
+    const f = Array.from(openModal.querySelectorAll('button,a[href]')).filter((x) => !x.disabled && x.offsetParent);
+    if (!f.length) return;
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey ? i <= 0 : i === f.length - 1 || i < 0) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+  }
+}, true);
 
 // ------------------------------------------------------------------ mode switch, actions, keyboard
 const n0 = dayNum(today());
@@ -332,6 +350,7 @@ const aGive = h('button', { type: 'button', class: 'ghost', id: 'giveBtn', text:
 $('acts').append(aUndo, aHint, aGive);
 const touch = (() => { try { return matchMedia('(pointer:coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0); } catch (e) { return false; } })();
 const kb = $('kb');
+const SURE = touch ? 'Sure? Tap again' : 'Sure? Click again';
 if (touch) {
   document.documentElement.classList.add('touch');
   kb.hidden = false;
@@ -443,7 +462,7 @@ function hint() {
 }
 function giveUp() {
   if (!st || st.done) return;
-  if (Date.now() - giveArmed > 3000) { giveArmed = Date.now(); aGive.textContent = 'Sure? Tap again'; aGive.classList.add('warn'); setTimeout(() => { if (giveArmed && Date.now() - giveArmed >= 2900) { giveArmed = 0; renderActs(); } }, 3000); return; }
+  if (Date.now() - giveArmed > 3000) { giveArmed = Date.now(); aGive.textContent = SURE; aGive.classList.add('warn'); setTimeout(() => { if (giveArmed && Date.now() - giveArmed >= 2900) { giveArmed = 0; renderActs(); } }, 3000); return; }
   giveArmed = 0; finish(false); save(); render();
 }
 function finish(win) {
@@ -514,7 +533,7 @@ function renderLadder(animate) {
 function renderActs() {
   aUndo.disabled = st.done || st.words.length < 2;
   aHint.disabled = st.done;
-  aGive.textContent = giveArmed ? 'Sure? Tap again' : '🏳 Give up'; aGive.classList.toggle('warn', !!giveArmed);
+  aGive.textContent = giveArmed ? SURE : '🏳 Give up'; aGive.classList.toggle('warn', !!giveArmed);
   $('acts').hidden = st.done;
 }
 function render(animate) {

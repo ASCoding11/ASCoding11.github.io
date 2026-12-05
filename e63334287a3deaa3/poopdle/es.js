@@ -3,7 +3,7 @@ window.BackRoomLang && BackRoomLang.add({
   '‹ Back': '‹ Volver', 'word ladder': 'escalera de palabras', 'Statistics': 'Estadísticas', 'Privacy': 'Privacidad', 'Daily': 'Diario', 'Daily #{n}': 'Diario #{n}',
   'Unlimited': 'Ilimitado', 'Mode': 'Modo', 'Start': 'Inicio', 'Goal': 'Meta', 'Start: {w}': 'Inicio: {w}', 'Goal: {w}': 'Meta: {w}', '{n}: {w}': '{n}: {w}', 'empty': 'vacío',
   'Your word ladder': 'Tu escalera de palabras', 'Type a word and press Enter': 'Escribe una palabra (en inglés) y presiona Enter',
-  '↩ Undo': '↩ Deshacer', '💡 Hint': '💡 Pista', '🏳 Give up': '🏳 Rendirse', 'Sure? Tap again': '¿Seguro?', 'Undo': 'Deshacer', 'Hint': 'Pista',
+  '↩ Undo': '↩ Deshacer', '💡 Hint': '💡 Pista', '🏳 Give up': '🏳 Rendirse', 'Sure? Tap again': '¿Seguro?', 'Sure? Click again': '¿Seguro?', "Here's a way": 'Así se llegaba', 'Undo': 'Deshacer', 'Hint': 'Pista',
   "<p>Turn today's start word into <b>POOP</b>, one letter at a time. Every step has to be a real four-letter word.</p>":
     '<p>Convierte la palabra inicial de hoy en <b>POOP</b> (caca, en inglés), cambiando una letra por vez. Cada paso tiene que ser una palabra real de cuatro letras en inglés.</p>',
   '<ul><li><b>Par</b> is the fewest steps it can be done in. Match it for a perfect score.</li><li>Letters already in the right place for POOP turn <b style="color:var(--green)">green</b>.</li><li><b>Undo</b> takes you back a word, but the move still counts.</li><li><b>Hint</b> first tells you which letter to change, then a word that keeps you on a shortest path. <b>Give up</b> shows you a way there.</li><li>Type on your keyboard and press Enter, or use the keys on screen.</li><li>Unlimited mode has random start words, and can pick a random goal word too.</li></ul>':
