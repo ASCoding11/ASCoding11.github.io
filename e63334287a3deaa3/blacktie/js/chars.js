@@ -794,9 +794,9 @@
       else rotWorld(b.spine_03, _q.setFromAxisAngle(_gB, -tw));
       if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(ax.y, tw * (0.8 + 0.2 * fk)));
     }
-    // Arms. The jog and sprint clips were captured with a pistol in the right hand: that arm stays up in front of the
-    // chest, pumping to the chin and never swinging back, while the left arm swings free. Running with nothing held
-    // up, the right arm takes the left one's swing from half a stride before, mirrored: the left hand and elbow are
+    // Arms. The walk, jog and sprint clips were captured with a pistol in the right hand: that arm stays up in front of
+    // the chest (at a sprint pumping to the chin) and never swings back, while the left arm swings free. Moving with
+    // nothing held up, the right arm takes the left one's swing from half a stride before, mirrored: the left hand and elbow are
     // logged against the gait phase (relative to their shoulder, in the body's frame), and the right arm reaches for
     // the mirror image of where they were (a two-bone reach, elbow toward the mirrored elbow), so the arms pump evenly.
     if (b.lowerarm_r && b.lowerarm_l && b.hand_l && b.hand_r) {
@@ -807,7 +807,7 @@
       b.hand_l.getWorldPosition(_gB); R3.worldToLocal(AB.h[bi].copy(_gB)).sub(_gA);
       b.lowerarm_l.getWorldPosition(_gB); R3.worldToLocal(AB.e[bi].copy(_gB)).sub(_gA);
       AB.at[bi] = now;
-      var ak = calm * fwd * (1 - held) * run * (this.moves.length ? 0 : 1), f2 = ((ph + 0.5) % 1) * NB, i0 = Math.floor(f2) % NB, i1 = (i0 + 1) % NB, wf = f2 - Math.floor(f2);
+      var ak = calm * fwd * (1 - held) * M.clamp((sp - 0.6) / 0.6, 0, 1) * (this.moves.length ? 0 : 1), f2 = ((ph + 0.5) % 1) * NB, i0 = Math.floor(f2) % NB, i1 = (i0 + 1) % NB, wf = f2 - Math.floor(f2);
       if (ak > 0.01 && AB.h[i0] && AB.h[i1] && now - AB.at[i0] < 1.2 && now - AB.at[i1] < 1.2) {
         b.upperarm_r.getWorldPosition(_gA); R3.worldToLocal(_gA);
         _gB.lerpVectors(AB.h[i0], AB.h[i1], wf); _gB.x = -_gB.x; R3.localToWorld(_gB.add(_gA));
