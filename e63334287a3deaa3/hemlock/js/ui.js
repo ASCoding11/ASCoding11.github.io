@@ -161,11 +161,14 @@
     } else if (p === 4) {
       h = '<h3>' + L('The arena itself') + '</h3>' + ['<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
         '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.', '<b>Wildfire.</b> A line of flame, slower than a run. Get ahead of it or into water. Burnt ground is safe.',
-        '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.', '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.'].map(t => '<p>' + L(t) + '</p>').join('');
+        '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.', '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.',
+        '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else {
       h = '<h3>' + L('Staying alive') + '</h3>' + ['A swing must pass through someone to hurt them. Raise your guard as a blade comes in. Raise it at the last moment and you <b>parry</b>: they stagger, and your next cut is quick.',
         'Blocking costs stamina. With none left, your guard breaks.', 'Two swings that meet <b>clash</b>. Nobody is hurt.', 'Sleep at night to rest, somewhere wolves cannot reach.'].map(t => '<p>' + L(t) + '</p>').join('');
     }
+    // the page scrolls inside the book when it is taller than the screen (a phone held sideways); the buttons stay put
+    h = '<div class="pg">' + h + '</div>';
     h += '<nav><button id="logPrev" aria-label="' + esc(L('Previous page')) + '">&#8249;</button><span>' + L('Page {p} of {n}', { p: p + 1, n: 5 }) + '</span><button id="logShut">' + L('Close') + '</button><button id="logNext" aria-label="' + esc(L('Next page')) + '">&#8250;</button></nav>';
     $('logbook').innerHTML = h; $('logbook').setAttribute('aria-label', L('Logbook'));
   }
