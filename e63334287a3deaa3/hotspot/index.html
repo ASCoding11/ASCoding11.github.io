@@ -19,6 +19,15 @@
 .legend i{display:block;width:96px;height:8px;border-radius:99px;background:linear-gradient(90deg,#fff2d8,#fbd88c,#f9b04a,#f47b20,#e8401c,#c0172b)}
 .g .rank{width:20px;color:var(--ink-3);font-size:12px;text-align:right;flex:none}
 .reveal{align-self:center}
+button.g.sel{border-color:rgba(241,247,255,.5)}
+button.g.win.sel{border-color:var(--green)}
+@media (hover:hover){button.g:hover{background:rgba(255,255,255,.09)}.zoom button:hover{background:var(--panel-3)}}
+.zoom button:active{transform:scale(.94)}
+.end.fresh{animation:endIn .4s ease-out}
+@keyframes endIn{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+/* the Leaderboard button (stats.js) sits in the top-left corner of the globe, clear of the legend and the on-screen keyboard */
+#brlb-open{top:calc(var(--top) + 10px)!important;bottom:auto!important}
+body:has(.modal) #brlb-open{display:none!important}
 </style>
 </head>
 <body>
@@ -79,7 +88,7 @@ const globe = new G.Globe($('globe'), { lon: 15, lat: 25, maxZoom: 60, style: st
 $('zin').onclick = () => globe.zoomBy(1.6);
 $('zout').onclick = () => globe.zoomBy(1 / 1.6);
 let tipId = null;
-globe.onTap = id => { tipId = st && id && (st.guesses.indexOf(id) >= 0 || (st.done && id === st.answer)) ? id : null; placeTip(); globe.draw(); };
+globe.onTap = id => { tipId = st && id && (st.guesses.indexOf(id) >= 0 || (st.done && id === st.answer)) ? id : null; placeTip(); markSel(); globe.draw(); };
 globe.onMove = placeTip;
 function placeTip() {
   const t = $('tip');
@@ -89,6 +98,8 @@ function placeTip() {
   t.hidden = false; t.style.left = p[0] + 'px'; t.style.top = p[1] + 'px';
   t.textContent = c.name + (tipId === st.answer && st.done ? '' : ' · ' + G.fmtKm(dist(tipId)));
 }
+// outline the list row of the country the tip is showing
+function markSel() { document.querySelectorAll('#list .g').forEach(r => r.classList.toggle('sel', r.dataset.id === tipId)); }
 function dist(id) { return G.borderKm(id, st.answer); }
 function styleOf(id) {
   if (!st) return null;
@@ -107,7 +118,7 @@ function labelsOf() {
 
 function saveDaily() { if (st.mode === 'daily') G.store.set(SLUG + ':day', { day: st.day, guesses: st.guesses, done: st.done, win: st.win, gaveUp: st.gaveUp, t0: st.t0, t1: st.t1 }); }
 function start(m) {
-  mode = m; tipId = null;
+  mode = m; tipId = null; confirmGive = 0;
   if (m === 'daily') {
     const day = G.today(), saved = G.store.get(SLUG + ':day', null);
     st = { mode: 'daily', day, answer: G.answerFor(SLUG, day), guesses: [], done: false, win: false, gaveUp: false, t0: 0, t1: 0 };
@@ -149,17 +160,17 @@ function render(full, newId) {
   if (!order.length) L.appendChild(h('div', { class: 'hint', text: TR(st.mode === 'daily' ? 'Today\'s mystery country is hidden somewhere on the globe. Make a first guess anywhere.' : 'A random mystery country. Make a first guess anywhere.') }));
   order.forEach((id, i) => {
     const c = G.byId[id], d = dist(id), win = id === st.answer;
-    const row = h('button', { type: 'button', class: 'g' + (win ? ' win' : '') + (id === newId ? ' new' : ''), title: TR('Show {c} on the globe', { c: c.name }) }, [
+    const row = h('button', { type: 'button', 'data-id': id, class: 'g' + (win ? ' win' : '') + (id === newId ? ' new' : ''), title: TR('Show {c} on the globe', { c: c.name }) }, [
       h('span', { class: 'rank', text: String(st.guesses.indexOf(id) + 1) }),
       h('span', { class: 'sw', style: 'background:' + (win ? '#5ef08f' : heat(d)) }),
       h('span', { class: 'nm', text: c.name }),
       h('span', { class: 'km', text: win ? TR('Found it!') : G.fmtKm(d) })]);
-    row.onclick = () => { tipId = id; const z = c.area < 30000 ? Math.max(globe.zoom, 5) : globe.zoom; globe.flyTo(c.lon, c.lat, z, 600); };
+    row.onclick = () => { tipId = id; const z = c.area < 30000 ? Math.max(globe.zoom, 5) : globe.zoom; globe.flyTo(c.lon, c.lat, z, 600); markSel(); };
     L.appendChild(row);
   });
   if (!st.done && st.guesses.length >= 10) {
-    const b = h('button', { type: 'button', class: 'ghost reveal', text: TR(confirmGive ? 'Tap again to give up' : 'Give up and show it') });
-    b.onclick = () => { if (!confirmGive) { confirmGive = 1; render(); setTimeout(() => { confirmGive = 0; if (!st.done) render(); }, 3000); return; } confirmGive = 0; finish(false, true); saveDaily(); render(); const a = G.byId[st.answer]; globe.flyTo(a.lon, a.lat, a.area < 30000 ? 5 : 2, 800); };
+    const b = h('button', { type: 'button', class: 'ghost reveal', text: TR(confirmGive ? 'Press again to give up' : 'Give up and show it') });
+    b.onclick = () => { if (!confirmGive) { confirmGive = 1; render(); setTimeout(() => { confirmGive = 0; if (!st.done) render(); }, 3000); return; } confirmGive = 0; finish(false, true); saveDaily(); render(false, st.answer); const a = G.byId[st.answer]; globe.flyTo(a.lon, a.lat, a.area < 30000 ? 5 : 2, 800); };
     L.appendChild(b);
   }
   const n = st.guesses.length, best = order.length ? dist(order[0]) : null;
@@ -168,7 +179,7 @@ function render(full, newId) {
   const E = $('endBox'); E.hidden = !st.done; E.innerHTML = '';
   if (st.done) {
     const a = G.byId[st.answer];
-    E.className = 'end';
+    E.className = 'end' + (newId ? ' fresh' : '');
     E.append(
       h('h2', { class: st.win ? 'win' : 'lose', text: st.win ? TR(n === 1 ? 'Found it in {n} guess!' : 'Found it in {n} guesses!', { n: n }) : TR('It was {c}', { c: a.name }) }),
       h('p', { 'data-noi18n': '', html: st.win ? TR('The mystery country was <b>{c}</b> ({k}).', { c: a.name, k: TR(G.CONT_NAME[a.cont]) }) : TR('You made {n} guesses. The nearest was {d} away.', { n: n, d: G.fmtKm(best) }) }),
@@ -177,7 +188,11 @@ function render(full, newId) {
         st.mode === 'daily' ? h('button', { type: 'button', class: 'ghost', text: 'Play unlimited', onclick: () => start('free') }) : h('button', { type: 'button', class: 'ghost', text: 'Next country', onclick: () => start('free') }),
         st.mode === 'daily' ? h('span', { class: 'next', id: 'nextIn', text: 'Next in ' + G.countdown() }) : null]));
     if (newId) L.scrollTop = 0;
+  } else if (newId) {
+    // keep the guess just made in view, even when it lands below the fold of a long list
+    const nr = L.querySelector('.g.new'); if (nr && nr.scrollIntoView) nr.scrollIntoView({ block: 'nearest' });
   }
+  markSel();
   if (full) box.clear();
   globe.draw();
   placeTip();

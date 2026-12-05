@@ -37,7 +37,7 @@
       'Un desafío nuevo cada día a la medianoche de tu hora, el mismo para todos. El modo Ilimitado te da países al azar que no cuentan para tus estadísticas. Formas de los países de Natural Earth (dominio público). ·',
     "Today's mystery country is hidden somewhere on the globe. Make a first guess anywhere.": 'El país misterioso de hoy está escondido en algún lugar del globo. Prueba con cualquier país para empezar.',
     'A random mystery country. Make a first guess anywhere.': 'Un país misterioso al azar. Prueba con cualquier país para empezar.',
-    'Show {c} on the globe': 'Mostrar {c} en el globo', 'Found it!': '¡Lo encontraste!', 'Tap again to give up': 'Toca otra vez para rendirte', 'Give up and show it': 'Rendirse y mostrarlo',
+    'Show {c} on the globe': 'Mostrar {c} en el globo', 'Found it!': '¡Lo encontraste!', 'Press again to give up': 'Pulsa otra vez para rendirte', 'Give up and show it': 'Rendirse y mostrarlo',
     '<b>{n}</b> guess': '<b>{n}</b> intento', '<b>{n}</b> guesses': '<b>{n}</b> intentos', ' · nearest <b>{d}</b>': ' · mín. <b>{d}</b>', 'far': 'lejos', 'near': 'cerca',
     'Found it in {n} guess!': '¡Lo encontraste en {n} intento!', 'Found it in {n} guesses!': '¡Lo encontraste en {n} intentos!', 'It was {c}': 'Era {c}',
     'The mystery country was <b>{c}</b> ({k}).': 'El país misterioso era <b>{c}</b> ({k}).', 'You made {n} guesses. The nearest was {d} away.': 'Hiciste {n} intentos. El más cercano estaba a {d}.',
