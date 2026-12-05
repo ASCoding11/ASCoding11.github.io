@@ -279,7 +279,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     steel: { f: 'steel', c: 0x55585c, wet: 0.6 }, steel_dark: { f: 'steel', c: 0x1c1d1f, wet: 0.5 }, steel_blue: { f: 'steel', c: 0x14171c, wet: 0.5, r: 0.8 },
     brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 },
     canvas: { f: 'cloth', c: 0x5a573c, wet: 0.5 }, canvas_dark: { f: 'cloth', c: 0x32331f, wet: 0.5 }, silk: { f: 'cloth', c: 0xb9b59c, wet: 0.3, side: 2 },
-    wool_grey: { f: 'cloth', c: 0x5d6660, wet: 0.35 }, wool_olive: { f: 'cloth', c: 0x4b4a30, wet: 0.35 }, wool_khaki: { f: 'cloth', c: 0x7a6a48, wet: 0.35 },
+    wool_grey: { f: 'cloth', c: 0x575c4c, wet: 0.35 }, wool_olive: { f: 'cloth', c: 0x4b4a30, wet: 0.35 }, wool_khaki: { f: 'cloth', c: 0x6e6650, wet: 0.35 },
     burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6 }, leaves: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5 }, hedge: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5 }, chain: { f: 'chain', wet: 0.3, alpha: true, side: 2, noCast: true }, leafcard: { f: 'leafcard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true },
     needlecard: { f: 'needlecard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, whole: true },
     leather: { f: 'leather', c: 0x4a3018, wet: 0.5 }, leather_dark: { f: 'leather', c: 0x1c1410, wet: 0.5 }, glove: { f: 'leather', c: 0x6b4a28, wet: 0.4 },
