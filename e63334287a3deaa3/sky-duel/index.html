@@ -58,6 +58,10 @@ h2{font-family:var(--f-d);font-weight:400;font-size:28px;margin:0 0 4px}
 .btn.blue{background:var(--sky);color:#fff}
 .btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
 .btn[disabled]{opacity:.5;cursor:default}
+/* a small lift under the mouse, so it is clear what can be pressed (mouse and trackpad only, never on touch) */
+@media (hover:hover) and (pointer:fine){.btn:not([disabled]):hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 4px 0 var(--ink)}.btn:not([disabled]):active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}.seg button:not(.on):not([disabled]):hover{background:#e7f0fb}.hangar button:not(.on):hover{border-color:var(--ink-2)}.swatches button:not(.on):hover{transform:scale(1.1)}}
+.swatches button{transition:transform .08s}
+#endMsg:empty{display:none}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .roomrow{display:flex;gap:8px;margin-top:10px}
 .field{display:flex;align-items:center;flex:1;min-width:0;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:0 10px;min-height:44px}
@@ -209,7 +213,7 @@ body.touch .dmg i{top:-110px}
 #tTop{position:absolute;left:calc(8px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));display:flex;gap:6px}
 #tTop button{min-width:56px;height:38px;padding:0 10px;font-size:13px}
 @media (max-width:379px){#tbtns{grid-template-columns:repeat(3,48px);grid-template-rows:50px 62px}#thr{width:36px;left:calc(144px + env(safe-area-inset-left,0px))}}
-body.touch #hint,body.touch #clickPlay,body.touch #reticle{display:none}
+body.touch #hint,body.touch #clickPlay,body.touch #reticle,body.touch #keysBtn2{display:none}
 body.touch #radar{left:calc(8px + env(safe-area-inset-left,0px));bottom:auto;top:calc(54px + env(safe-area-inset-top,0px));width:92px;height:92px}
 body.touch #feed{top:calc(60px + env(safe-area-inset-top,0px));font-size:12.5px}
 body.touch #top{padding:3px 9px;gap:7px}
@@ -573,6 +577,8 @@ function sfx(name,pos,scale){
     case 'win':[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.18*v,null,i*.13));break;
     case 'lose':[392,330,262].forEach((f,i)=>tone(f,.3,'triangle',.16*v,null,i*.16));break;
     case 'click':tone(520,.04,'square',.05*v);break;
+    case 'count':tone(660,.12,'triangle',.13*v);break;
+    case 'go':tone(990,.28,'triangle',.15*v);tone(1320,.22,'triangle',.08*v,null,.04);break;
   }
 }
 let engT=0;
@@ -2203,7 +2209,7 @@ const txt=(el,v)=>{v=String(v);if(el._t===v)return;el._t=v;const n=el.firstChild
 const css=(el,k,v)=>{const c='_'+k;if(el[c]!==v){el[c]=v;el.style[k]=v}};
 const marks=[];
 (function(){const box=$('marks');for(let i=0;i<8;i++){const d=document.createElement('div');d.className='mark';d.hidden=true;d.innerHTML='<u><i></i></u><span></span>';box.appendChild(d);marks.push({el:d,name:d.querySelector('span'),hp:d.querySelector('i'),txt:'',hpv:-1,cls:'',dt:-9})}})();
-let hudT=0,bannerT=0,hitT=0;
+let hudT=0,bannerT=0,hitT=0,cdN=0;
 const HE={};for(const id of ['vign','white','reticle','nose','lead','lockRing','hpF','boF','heF'])HE[id]=$(id);
 function banner(t,sub,ms){const b=$('banner');b.textContent=TX(t);if(sub){const s=document.createElement('small');s.textContent=TX(sub);b.appendChild(s)}b.classList.add('on');bannerT=(ms||1500)/1000}
 // your kill: the aim ring, gun cross, lead and target boxes fade for a moment so they don't cover the explosion
@@ -2280,7 +2286,8 @@ function updateHud(dt){
     const left=now<rs.t0?rs.tl:rs.tl-(now-rs.t0)/1000;txt($('clock'),fmtClock(left));
     let a=0,b=0;if(rs.md===1){a=me?me.kills:0;for(const e of G.ents.values())if(e!==me&&!e.out&&e.kills>b)b=e.kills}else{const t=me&&me.team===1?1:0;a=teamScore(t);b=teamScore(1-t)}
     txt($('scoreL'),a);txt($('scoreR'),b);
-    if(G.phase==='play'&&now<rs.t0)banner(TX('Take off in {n}',{n:Math.ceil((rs.t0-now)/1000)}),TX(MODE_NAME[rs.md]+', first to {n}',{n:rs.kl}),400);
+    if(G.phase==='play'&&now<rs.t0){const n=Math.ceil((rs.t0-now)/1000);banner(TX('Take off in {n}',{n}),TX(MODE_NAME[rs.md]+', first to {n}',{n:rs.kl}),400);if(n!==cdN&&n<=3&&!G.paused)sfx('count');cdN=n}
+    else if(cdN){cdN=0;if(G.phase==='play'){sfx('go');banner('Fight!',null,900)}}
   }
   css($('status'),'visibility',fly?'visible':'hidden');
   if(fly){
@@ -2421,7 +2428,7 @@ function renderLobby(){
 }
 function lobbyCfg(){return isHost()||!G.rs?onlineCfg:G.rs}
 function openPause(){
-  if(G.phase!=='play'||G.paused)return;G.paused=true;showHint();keys.clear();touch.fire=touch.boost=false;
+  if(G.phase!=='play'||G.paused)return;G.paused=true;G.pausedAt=G.online?0:Date.now();showHint();keys.clear();touch.fire=touch.boost=false;
   if(document.pointerLockElement)try{document.exitPointerLock()}catch(e){}
   $('pauseSub').textContent=G.online?'The fight goes on without you: your plane holds a safe course on autopilot.':'The match is paused.';
   $('copyInvite').hidden=!G.online||Net.isPublic;$('toLobby').hidden=!G.online||Net.isPublic||!isHost();$('inviteMsg').textContent='';
@@ -2429,6 +2436,8 @@ function openPause(){
 }
 function closePause(){
   if(!G.paused)return;G.paused=false;$('pause').hidden=true;last=performance.now();
+  // solo: the match clock (and a take-off countdown) waits while paused
+  if(!G.online&&G.pausedAt&&G.rs){G.rs.t0+=Date.now()-G.pausedAt}G.pausedAt=0;
   if(!touchUI&&G.phase==='play'){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 }
 function togglePause(){if(G.paused)closePause();else openPause()}
@@ -2544,6 +2553,8 @@ kitSync();if(CAPTAINS)CAPTAINS.onChange(kitSync);
 (function warmShaders(){const hid=[];scene.traverse(o=>{if((o.isMesh||o.isPoints||o.isLine)&&!o.visible){hid.push(o);o.visible=true}});try{renderer.compile(scene,camera)}catch(e){}for(const o of hid)o.visible=false})();
 setSky(0);showMenu();requestAnimationFrame(frame);
 addEventListener('pagehide',()=>{if(G.online)Net.leave()});
+// solo: switching tabs or apps pauses the match, so it hasn't run on (or its clock run out) when you come back
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!G.online&&G.mode==='solo')openPause()});
 // A hook for automated tests only (browsers driven by a test tool say so with navigator.webdriver).
 if(navigator.webdriver)window.__skd={get KIT(){return KIT},kitOn,kitLoad,ff(s){for(let i=0;i<s*30;i++)simStep(1/30,performance.now())},G,Net,FX,PICKS,KB,camera,spawn,kill,emit,hostStart,hostTick,groundH,keys,touch,standings,fireMissile,dropFlare,setSky,onlineCfg,solo,DIFF,mkEnt,endMatch,rateMatch,startSolo,renderer,scene,simStep,updateHud,drawEnts,updateCamera,frame,PLANE_GEO,CP};
 })();
