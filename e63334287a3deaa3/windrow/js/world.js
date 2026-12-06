@@ -9,7 +9,7 @@
      garden a cell belongs to, and `flow`/`curX`/`curZ` mark moving water and its current.
    - Things that stand still (ground, walls, hedges, trees, benches, bins, chutes, gates) are built from the plan's
      lists; the plan's own scenery comes from its draw(ctx). All shapes and textures are made here in code; nothing is
-     downloaded. The story notes (README) describe every plan field. */
+     downloaded. STORIES.md (the story notes) describes every plan field. */
 (function () {
   'use strict';
   var WR = window.WR = window.WR || {};
