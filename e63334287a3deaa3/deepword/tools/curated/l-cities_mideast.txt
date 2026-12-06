@@ -1,0 +1,233 @@
+list: cities_mideast
+# Curated answers for the list "cities_mideast" (bank file l-cities_mideast.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   336 | Name a city in the Middle East
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_mideast prints them).
+# Then: node tools/curate.js check cities_mideast
+
+[said]
+# A mostly American and British crowd with 30 seconds: Dubai first, then the cities of faith and of the news.
+# The list counts Egypt, Turkey and Iran as the Middle East, so Cairo, Istanbul and Tehran are all up here.
+dubai
+jerusalem
+baghdad
+--- 3
+tehran
+cairo
+abu dhabi
+mecca
+riyadh
+tel aviv
+istanbul
+--- 10
+doha
+gaza
+damascus
+beirut
+kuwait city
+amman
+medina
+ankara
+jeddah
+aleppo
+mosul
+bethlehem
+sharjah
+alexandria
+basra
+nazareth
+fallujah
+haifa
+isfahan
+jericho
+--- 30
+# From here on every answer scores 70: places from the Bible, from holidays and from twenty years of headlines.
+petra
+giza
+luxor
+ramallah
+hebron
+rafah
+erbil
+shiraz
+kirkuk
+najaf
+karbala
+tikrit
+raqqa
+homs
+izmir
+antalya
+aden
+aqaba
+tripoli
+tabriz
+mashhad
+bursa
+eilat
+ajman
+fujairah
+ras al khaimah
+al ain
+suez
+sharm el sheikh
+khan yunis
+idlib
+ramadi
+aswan
+jaffa
+port said
+hurghada
+
+[lure]
+# The small Gulf and Arabian capitals that quiz-minded players reach for, and the old name everybody knows.
+muscat
+manama
+sanaa
+constantinople
+
+[gem]
+# Deep, real and fun to land on: a city that shares its name with a superhero, three ports of the ancient world,
+# a saint's home town, a spiral minaret, Roman temples, and the port that coffee is named after.
+batman
+byblos
+tyre
+acre
+tarsus
+samarra
+baalbek
+mocha
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# --- other names for answers the list has
+jerusalem|yerushalayim
+mecca|mekka|meca
+istanbul|byzantium
+damascus|dimashq
+cairo|al qahira
+muscat|masqat
+aleppo|halab
+izmir|smyrna
+antakya|antioch|hatay
+izmit|kocaeli
+adapazari|sakarya
+afyonkarahisar|afyon
+gelibolu|gallipoli
+eilat|elat
+beersheba|beer sheva|beer sheba
+byblos|jbeil
+ras al khaimah|rak
+umm al quwain city|umm al quwain
+al buraymi|buraimi
+al farwaniyah|farwaniya
+al fahahil|fahaheel
+jizan|jazan
+nasiriyah|nasiriya
+al diwaniyah|diwaniyah
+sulaymaniyah|sulaimaniyah|sulaimaniya|suleimaniya|suleimaniyah|sulaymaniya
+karbala|kerbala
+qom|qum
+mashhad|meshed|mashad
+ray|rey
+daraa|deraa
+tadmur|tadmor
+suwayda|sweida
+ar ramtha|ramtha
+faiyum|fayoum
+el mahalla el kubra|mahalla
+modiin makkabbim reut|modiin
+latakia|lattakia
+trabzon|trebizond
+ahvaz|ahwaz
+beirut|beruit
+al wakrah|wakrah|wakra
+hodeidah|hudaydah
+salalah|salala
+# --- Gulf states, Saudi Arabia, Yemen, Oman
+Khor Fakkan|khorfakkan
+Dibba
+Al Khor|al khawr
+Mesaieed
+Khasab
+Duqm
+Salmiya
+Jahra|al jahra
+Marib
+Mocha|mokha|al mukha
+Seiyun|seiyoun|sayun
+# --- Lebanon, Jordan, Israel, Iran
+Batroun
+Karak|kerak|al karak
+Wadi Musa
+Tafilah|tafila
+Kiryat Shmona|qiryat shemona
+Beit Shean|beit shean
+Arad
+Qeshm
+# --- Turkey
+Side
+Kas
+Goreme
+Pamukkale
+Didim
+# --- Egypt
+Dahab
+Marsa Alam
+El Gouna
+Siwa
+Nuweiba
+
+[drop]
+# Spellings that read an ordinary word or a different place as one of these cities.
+qods|gods
+kars|cars
+al ain|spring
+alasehir|philadelphia
+soran|diana
+al ahmadi|ahmad
+al qanatir al khayriyah|barrage|delta barrage|delta barrage station
+at tall|tall
+sivas|megalopolis
+nevsehir|neapolis
+bush|naser
+behshahr|ashraf
+isparta|baris|hamid
+alvand|alborz
+aran bidgol|aran
+# A second copy of Basra: without it "Basrah" is read as Basra and scores what Basra scores.
+basrah
+buraydah saudi arabia
+
+[show]
+# Plain names for the answers people type (the data's names carry marks most players never see).
+qods|Karaj
+tadmur|Palmyra
+rafah|Rafah
+khan yunis|Khan Yunis
+aswan|Aswan
+samarra|Samarra
+tartus|Tartus
+hamadan|Hamadan
+holon|Holon
+rehovot|Rehovot
+arish|Arish
+najran|Najran
+ardabil|Ardabil
+gorgan|Gorgan
+arak|Arak
+ilam|Ilam
+shush|Shush
+arar city|Arar
+sakaka saudi arabia|Sakaka
+umm al quwain city|Umm Al Quwain
+al ahmadi|Ahmadi
+hawalli|Hawalli
+kalba|Kalba
+ibri|Ibri
+al ula|AlUla
+modiin makkabbim reut|Modi'in
+6th of october|6th of October City

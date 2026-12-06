@@ -1,0 +1,106 @@
+list: island_countries
+# Curated answers for the list "island_countries" (bank file l-island_countries.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   351 | Name a country that is an island or a group of islands
+# One answer per line, in any spelling the list accepts (node tools/curate.js show island_countries prints them).
+# Then: node tools/curate.js check island_countries
+#
+# A closed set of 48, all hand-written, so the order is the whole job. Territories stay out, as in the game's
+# other country lists (Greenland, Puerto Rico, Hawaii, the Cook Islands and Niue are answers to the territories
+# question instead).
+
+[said]
+# The island nation everybody thinks of, then the two big Caribbean ones.
+japan
+jamaica
+cuba
+--- 3
+# Big and famous. Australia and Britain are said less than their fame suggests, because people stop to wonder
+# whether a continent or a kingdom counts.
+australia
+united kingdom
+iceland
+ireland
+philippines
+new zealand
+madagascar
+--- 10
+# Holiday islands, the big archipelago, and well-known countries that a player has to remember are islands.
+bahamas
+indonesia
+fiji
+haiti
+dominican republic
+sri lanka
+taiwan
+singapore
+maldives
+malta
+cyprus
+barbados
+trinidad and tobago
+papua new guinea
+samoa
+tonga
+seychelles
+mauritius
+saint lucia
+antigua and barbuda
+--- 30
+# Known mostly to people who like maps, who are also the people hunting for a rare answer here.
+vanuatu
+palau
+kiribati
+solomon islands
+grenada
+marshall islands
+micronesia
+
+[lure]
+# The two tiny Pacific states that every quiz fan produces as "the one nobody knows".
+tuvalu
+nauru
+
+[gem]
+# Three that almost nobody says: the islands between Mozambique and Madagascar, the two islands on the Equator
+# off West Africa, and the Gulf kingdom that few remember is an island at all.
+comoros
+sao tome and principe
+bahrain
+
+[deep]
+# No lines needed: the six answers left out of every section above are weight 2, so they are deep (90) as they
+# stand. They are the ones genuinely rarely said here: Saint Vincent and the Grenadines and Saint Kitts and Nevis
+# (the two long Caribbean names), Dominica (mistaken for the Dominican Republic), and three that do not come to
+# mind as islands: Brunei (a corner of Borneo), East Timor (half of Timor) and Cape Verde (far out in the
+# Atlantic). With the three gems that is 9 of the 48.
+
+[add]
+# Other names people type. No new answers: the set is complete.
+united kingdom|gb|united kingdom of great britain and northern ireland
+sri lanka|ceylon
+taiwan|formosa|chinese taipei|roc
+japan|nippon|nihon
+new zealand|aotearoa
+australia|oz
+philippines|philippine islands|filipinas|pilipinas
+fiji|fiji islands
+palau|belau
+vanuatu|new hebrides
+marshall islands|marshalls
+papua new guinea|new guinea
+dominican republic|dr
+bahamas|bahama islands
+haiti|hati|hayti
+singapore|singapura|singapur
+seychelles|seychelle islands|seychelles islands
+comoros|comoro islands|comores
+cape verde|cape verde islands
+kiribati|kiribas
+ireland|irish republic
+saint kitts and nevis|st christopher and nevis
+tuvalu|ellice islands
+
+[drop]
+
+[show]

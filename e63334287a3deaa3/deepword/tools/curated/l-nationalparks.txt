@@ -8,12 +8,114 @@ list: nationalparks
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
+# The crowd is mostly American, with some players from the UK and elsewhere: the big three, then the parks people
+# have been to or seen on a road-trip list, with Banff, the Serengeti and the best-known British parks mixed in.
+yellowstone
+yosemite
+grand canyon
+--- 3
+zion
+glacier
+great smoky mountains
+everglades
+rocky mountain
+acadia
+joshua tree
+--- 10
+arches
+death valley
+sequoia
+grand teton
+bryce canyon
+denali
+olympic
+redwood
+banff
+mount rainier
+badlands
+shenandoah
+lake district
+serengeti
+crater lake
+peak district
+carlsbad caverns
+hawaii volcanoes
+# "Volcanoes National Park" is how most people name the Hawaiian park; the bank reads it as Rwanda's park of that
+# name (see the note at the end of this section), so that one sits right here
+volcanoes national park
+canyonlands
+--- 30
+# From here on everything scores 70: parks an ordinary player knows but few type.
+big bend
+mammoth cave
+kruger
+mesa verde
+snowdonia
+hot springs
+capitol reef
+glacier bay
+kings canyon
+haleakala
+petrified forest
+jasper
+saguaro
+white sands
+great sand dunes
+yorkshire dales
+gateway arch
+indiana dunes
+dartmoor
+cuyahoga valley
+galapagos
+new forest
+# the data has the New Forest twice (with and without "National Park"): both lines, so both score the same
+new forest national park
+kilimanjaro
+cairngorms
+north cascades
+channel islands
+katmai
+kenai fjords
+exmoor
+lassen volcanic
+theodore roosevelt
+new river gorge
+brecon beacons
+biscayne
+virgin islands
+wind cave
+south downs
+isle royale
+congaree
+north york moors
+northumberland
+loch lomond
+pembrokeshire coast
+broads
+# Typed words that the bank reads as another park than the player means; an [add] cannot move a spelling that
+# already belongs to an answer, so these sit on the said list to score about what the park the player meant
+# would score: "Volcanoes" (meant: Hawaii Volcanoes; read as Rwanda's Volcanoes National Park, placed above),
+# "Cascades" (meant: North Cascades; read as Cascade National Park in New South Wales) and "the Lakes" (meant:
+# the Lake District; read as The Lakes National Park in Victoria).
+cascade national park
+lakes national park
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The two "least visited" parks every trivia fan reaches for.
+gates of the arctic
+dry tortugas
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+kobuk valley
+wrangell st elias
+black canyon of the gunnison
+torres del paine
+plitvice lakes
+kakadu
+komodo
+fiordland
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
@@ -22,9 +124,244 @@ list: nationalparks
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+#
+# --- short forms and full names of the US parks
+great smoky mountains|smokies|great smokies|great smoky|smoky mountains national park|great smokies national park|smokies national park
+grand teton|tetons|teton|grand tetons national park|tetons national park|teton national park
+mount rainier|rainier|rainier national park|mt rainier national park
+bryce canyon|bryce|bryce national park
+carlsbad caverns|carlsbad|carlsbad national park
+redwood|redwood forest|redwood national and state parks|redwood national and state park
+sequoia|sequoia and kings canyon|sequoia kings canyon|sequoia and kings canyon national parks|sequoia and kings canyon national park
+rocky mountain|rockies|rocky mountains national park
+denali|denali national park|mckinley|mt mckinley|mt mckinley national park|mckinley national park
+black canyon of the gunnison|black canyon|black canyon of gunnison|black canyon national park|black canyon of gunnison national park
+wrangell st elias|wrangell|wrangell st elias national park|wrangell national park
+theodore roosevelt|teddy roosevelt|roosevelt|teddy roosevelt national park|roosevelt national park
+lassen volcanic|lassen|lassen national park|lassen volcano|lassen volcano national park
+guadalupe mountains|guadalupe|guadalupe national park
+cuyahoga valley|cuyahoga|cuyahoga national park
+gateway arch|st louis arch|saint louis arch
+dry tortugas|tortugas
+biscayne|biscayne bay|biscayne bay national park
+virgin islands|us virgin islands
+kobuk valley|kobuk
+lake clark|lake clark national park|lake clark national park and preserve
+new river gorge|new river gorge national park|new river gorge national park and preserve
+glacier bay|glacier bay national park
+katmai|katmai national park
+gates of the arctic|gates of the arctic national park|gates of arctic
+hot springs|hot springs arkansas
+hawaii volcanoes|hawaiian volcanoes|hawaiian volcanoes national park
+joshua tree|j tree|jtree
+#
+# --- Britain and Ireland
+North York Moors National Park|north york moors|north yorkshire moors|yorkshire moors
+loch lomond and the trossachs national park|loch lomond|trossachs|loch lomond national park|loch lomond and trossachs
+pembrokeshire coast national park|pembrokeshire|pembrokeshire national park
+peak district national park|peaks
+yorkshire dales national park|dales
+brecon beacons national park|brecons|brecon|beacons
+broads|broads national park|norfolk broads national park|norfolk and suffolk broads
+wicklow mountains national park|wicklow|wicklow national park
+wild nephin national park|ballycroy|ballycroy national park|wild nephin ballycroy national park
+#
+# --- Canada
+Glacier National Park of Canada|glacier national park canada|canadian glacier national park
+Fathom Five National Marine Park|fathom five
+waterton lakes national park|waterton
+pacific rim national park reserve|pacific rim|pacific rim national park
+cape breton highlands national park|cape breton
+nahanni national park reserve|nahanni|nahanni national park
+kluane national park and reserve|kluane|kluane national park
+prince edward island national park|pei|pei national park
+mount revelstoke national park|revelstoke
+kejimkujik national park|keji
+sable island national park reserve|sable island|sable island national park
+gwaii haanas|gwaii haanas national park|gwaii haanas national park reserve
+gulf islands national park reserve|gulf islands|gulf islands national park
+mingan archipelago national park reserve|mingan archipelago|mingan|mingan archipelago national park
+#
+# --- Australia and New Zealand
+uluru|ayers rock|kata tjuta|ayers rock national park
+cradle mountain lake st clair national park|cradle mountain|cradle mountain national park
+whitsunday islands national park|whitsunday
+purnululu national park|bungle bungles|bungle bungle
+egmont national park|taranaki|taranaki national park
+mount aspiring national park|mt aspiring|mt aspiring national park
+kosciuszko national park|kosciusko
+daintree national park|daintree rainforest
+#
+# --- Africa
+Tsingy de Bemaraha National Park|tsingy de bemaraha|tsingy|bemaraha
+Andasibe-Mantadia National Park|andasibe mantadia|andasibe|mantadia
+Kgalagadi Transfrontier Park|kgalagadi|kgalagadi national park|kalahari gemsbok national park|kalahari gemsbok
+Pilanesberg National Park|pilanesberg
+Royal Natal National Park|royal natal
+Richtersveld National Park|richtersveld
+Tassili n'Ajjer National Park|tassili najjer|tassili
+Ahaggar National Park|ahaggar|hoggar national park|hoggar
+tsavo east national park|tsavo
+addo elephant national park|addo
+lake nakuru national park|nakuru
+lake manyara national park|manyara
+south luangwa national park|luangwa
+namib naukluft national park|namib
+simien mountains national park|simien|semien|simien national park
+ras muhammad national park|ras mohammed|ras mohamed
+murchison falls national park|murchison
+kidepo valley national park|kidepo
+mgahinga gorilla national park|mgahinga
+matobo national park|matopos
+udzungwa mountains national park|udzungwa
+mount kenya national park|mt kenya|mt kenya national park
+mount elgon national park|mt elgon|mt elgon national park
+mahale mountains national park|mahale
+augrabies falls national park|augrabies
+djoudj national bird sanctuary|djoudj|djoudj national park
+#
+# --- Asia
+Taman Negara|taman negara national park
+Sanjiangyuan National Park|sanjiangyuan|three river source national park|three rivers source national park
+Northeast China Tiger and Leopard National Park|northeast china tiger and leopard|northeast tiger and leopard national park
+Hainan Tropical Rainforest National Park|hainan tropical rainforest
+Wuyishan National Park|wuyishan|wuyi mountain national park|wuyi mountains national park
+Mu Ko Similan National Park|mu ko similan|similan islands|similan|similan islands national park|similan national park
+Hat Noppharat Thara-Mu Ko Phi Phi National Park|phi phi|koh phi phi|ko phi phi|phi phi islands|phi phi national park|phi phi islands national park
+Masada National Park|masada
+Caesarea National Park|caesarea
+Mount Nemrut National Park|nemrut|nemrut dagi national park|nemrut dagi
+mu ko chang national park|ko chang|koh chang
+mu ko lanta national park|ko lanta|koh lanta
+khao laem ya mu ko samet national park|ko samet|koh samet
+gallipoli peninsula historical site|gallipoli|gallipoli national park
+jim corbett national park|corbett|corbett national park
+tadoba andhari tiger reserve|tadoba|tadoba national park
+sagarmatha national park|everest national park
+bromo tengger semeru national park|bromo|bromo tengger
+mount rinjani national park|rinjani
+ao phang nga national park|phang nga bay|phang nga
+phong nha ke bang national park|phong nha
+puerto princesa subterranean river national park|puerto princesa|puerto princesa underground river|underground river
+zhangjiajie national forest park|zhangjiajie|zhangjiajie national park
+jiuzhaigou|jiuzhaigou national park
+taroko national park|taroko gorge
+gorkhi terelj national park|terelj
+#
+# --- Europe
+Lahemaa National Park|lahemaa
+Soomaa National Park|soomaa
+Brijuni National Park|brijuni|brioni
+Aiguestortes i Estany de Sant Maurici National Park|aiguestortes|aiguestortes national park|aiguestortes i estany de sant maurici
+Parnassos National Park|parnassos|parnassus|parnassus national park
+Parnitha National Park|parnitha
+tatra national park|high tatras
+dolomiti bellunesi national park|dolomites|belluno dolomites|dolomites national park
+ordesa y monte perdido national park|ordesa|ordesa national park
+peneda geres national park|geres
+samaria national park|samaria gorge
+vikos aoos national park|vikos|vikos gorge|vikos national park
+national marine park of zakynthos|zakynthos|zakynthos national marine park
+thethi national park|theth|theth national park
+valbona valley|valbona|valbona valley national park|valbona national park
+northeast greenland national park|greenland national park
+olympus national park|mount olympus national park
+# plain-letter spellings of names whose special letters the game cannot fold (ł, ø, æ, đ, ı)
+Białowieża National Park|bialowieza national park|bialowieza|bialowieza forest
+Slovincian National Park|slowinski national park|slowinski
+Stołowe Mountains National Park|stolowe mountains national park|stolowe mountains
+Đerdap National Park|djerdap national park|djerdap|derdap national park|derdap
+Snæfellsjökull National Park|snaefellsjokull national park|snaefellsjokull
+Børgefjell National Park|borgefjell national park|borgefjell
+Øvre Pasvik National Park|ovre pasvik national park|ovre pasvik
+Øvre Dividal National Park|ovre dividal national park|ovre dividal
+Sør-Spitsbergen National Park|sor spitsbergen national park|sor spitsbergen
+Blåfjella–Skjækerfjella National Park|blafjella skjaekerfjella national park|blafjella skjaekerfjella
+Varangerhalvøya National Park|varangerhalvoya national park|varangerhalvoya
+Møysalen National Park|moysalen national park|moysalen
+Færder National Park|faerder national park|faerder
+Kongernes Nordsjælland|kongernes nordsjaelland|kongernes nordsjaelland national park
+Saklıkent National Park|saklikent national park|saklikent
+Altındere Valley National Park|altindere valley national park|altindere valley|altindere
+Altınbeşik Cave National Park|altinbesik cave national park|altinbesik cave|altinbesik
+Beydağları Coastal National Park|beydaglari coastal national park|beydaglari
+Kızıldağ National Park|kizildag national park|kizildag
+Sarıkamış-Allahuekber Mountains National Park|sarikamis allahuekber mountains national park|sarikamis
+#
+# --- Latin America and the Caribbean
+Vinales National Park|vinales
+Tulum National Park|tulum
+Palenque National Park|palenque
+Masaya Volcano National Park|masaya volcano|masaya|volcan masaya
+Cocos Island National Park|cocos island|isla del coco|isla del coco national park
+La Amistad International Park|la amistad|la amistad national park
+Lucayan National Park|lucayan
+Nelson's Dockyard National Park|nelsons dockyard
+Pumalin Douglas Tompkins National Park|pumalin|pumalin national park|pumalin park
+iguazu national park|iguazu falls|iguazu falls national park
+iguacu national park|iguassu|iguassu national park|iguacu falls
+galapagos|galapagos islands|galapagos islands national park
+tayrona national natural park|tayrona|tayrona national park
+tijuca national park|tijuca forest
+fernando de noronha marine national park|fernando de noronha|noronha|fernando de noronha national park
+pantanal matogrossense national park|pantanal|pantanal national park
+arenal volcano national park|arenal
+poas volcano national park|poas
+irazu volcano national park|irazu
+iztaccihuatl popocatepetl national park|popocatepetl|izta popo
+brimstone hill fortress national park|brimstone hill
+archipielago de los roques national park|los roques|los roques national park
+sumidero canyon national park|canon del sumidero|sumidero
+sierra nevada del cocuy|cocuy|cocuy national park
+bahia de loreto national park|loreto bay
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# not national parks: a category, a fossil site, two buildings, two Kenyan national reserves, a state park
+Regional nature parks of France
+Chengjiang Fossil Site
+St. Peter's Church, Capernaum
+Capernaum synagogue
+Buffalo Springs National Reserve
+Shaba National Reserve
+Belum-Temengor
+# the same two parks a second time, as one World Heritage entry
+Nanda Devi and Valley of Flowers National Parks
+# bare first names, everyday words and place names that the data made into spellings of small parks: a guess such
+# as "Lincoln", "Maria" or "Desert" should not count. The full name ("Lincoln National Park") still does.
+# ("royal" also made "Isle Royal" read as Sydney's Royal National Park.)
+Royal National Park|royal
+Desert National Park|desert
+Palms National Park|palms
+Alpine National Park|alpine
+Nahal Alexander|alexander
+Archipelago National Park|archipelago
+Expedition National Park|expedition
+Freshwater National Park|freshwater
+Warren National Park|warren
+Lincoln National Park|lincoln
+Churchill National Park|churchill
+Maria National Park|maria
+Alfred National Park|alfred
+Tel Dor|dora
+Maryland National Park|maryland
+Serpentine National Park|serpentine
+Precipice National Park|precipice
+Shannon National Park|shannon
+Conway National Park|conway
+Deepwater National Park|deepwater
+Scott National Park|scott
+Morton National Park|morton
+Wellington National Park|wellington
+Livingstone National Park|livingstone
+Alton National Park|alton
+Gloucester National Park|gloucester
+Taunton National Park|taunton
+Delft National Park|delft
+Sanjay National Park|sanjay
+Ayub National Park|ayub
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+kanha tiger reserve|Kanha National Park
+mount olympus|Mount Olympus (Olympus National Park)

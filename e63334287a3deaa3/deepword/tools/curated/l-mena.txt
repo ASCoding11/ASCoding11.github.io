@@ -1,0 +1,66 @@
+list: mena
+# Curated answers for the list "mena" (bank file l-mena.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   361 | Name a country in the Middle East or North Africa
+# A closed set of 22: the Middle East in its usual sense (Egypt and Turkey to Iran, the Arabian Peninsula, Cyprus)
+# and North Africa as the UN draws it (Morocco, Algeria, Tunisia, Libya, Egypt, Sudan). Nineteen are on the said
+# list; the three that people rarely think of here are the gems.
+# Left out on purpose: Afghanistan and Pakistan (South and Central Asia; only the loose "Greater Middle East"
+# takes them in), Dubai and Abu Dhabi (emirates of the UAE, not countries), Western Sahara (a disputed territory),
+# Mauritania, Djibouti and Somalia (West and East Africa on most maps), Armenia, Azerbaijan and Georgia (the
+# Caucasus), Malta, Kurdistan.
+# Then: node tools/curate.js check mena
+
+[said]
+# Egypt sits in both halves of the question and is the first thing most people type.
+egypt
+saudi arabia
+iran
+--- 3
+israel
+iraq
+united arab emirates
+syria
+turkey
+morocco
+qatar
+--- 10
+jordan
+libya
+kuwait
+lebanon
+Palestine
+yemen
+algeria
+tunisia
+oman
+
+[lure]
+# None: on a set this small the clever picks (Qatar, Oman, Yemen) sit where they really fall on the said list.
+
+[gem]
+# Cyprus is in Western Asia, off the coast of Syria and Lebanon; Sudan is North Africa on the UN's map; Bahrain is
+# the small island kingdom in the Gulf that people skip for Qatar and Kuwait.
+cyprus
+sudan
+bahrain
+
+[deep]
+
+[add]
+# Other names people type: the old name of Iran, the spelling of Iraq used in most other languages, the formal
+# names of Saudi Arabia and Palestine, and the French name on Morocco's own stamps and shirts.
+iran|persia
+iraq|irak
+saudi arabia|kingdom of saudi arabia
+morocco|maroc
+Palestine|state of palestine|palestinian territories|palestinian territory
+sudan|north sudan
+# The game only guesses at misspellings of said answers, so the likely slips in the three gems are written out.
+cyprus|cyprys|ciprus|cypris|cypros|cyprius|cyrpus|cypres
+sudan|soudan|suddan|sudann
+bahrain|baharain|bharain|bahrian|barain|bahrin|bahran|baharin|bahrane|bahrien|bahraine
+
+[drop]
+
+[show]

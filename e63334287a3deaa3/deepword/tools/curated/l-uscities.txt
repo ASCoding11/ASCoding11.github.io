@@ -2,32 +2,2177 @@ list: uscities
 # Curated answers for the list "uscities" (bank file l-uscities.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   12 | Name a US city
-#   58 | Name a US city that starts with S   (filter ^s)
-#   402 | Name a US city with two or more words in its name   (filter [a-z] [a-z])
-#   403 | Name a US city with a double letter in its name   (filter aa|bb|cc|dd|ee|ff|gg|ll|mm|nn|oo|pp|rr|ss|tt|zz)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show uscities prints them).
+#   58 | Name a US city that starts with S   (filter ^s)   -> l-uscities@58.txt
+#   402 | Name a US city with two or more words in its name   (filter [a-z] [a-z])   -> l-uscities@402.txt
+#   403 | Name a US city with a double letter in its name   (filter aa|bb|...|zz)   -> l-uscities@403.txt
+# The data's fame numbers are no use here (most answers have none), so every city an ordinary player knows is
+# ranked by hand below; what is left off scores 90.
 # Then: node tools/curate.js check uscities
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The three everyone types.
+new york
+los angeles
+chicago
+--- 3
+# The big names from films, sport and holidays.
+miami
+houston
+las vegas
+san francisco
+boston
+dallas
+washington
+--- 10
+seattle
+atlanta
+philadelphia
+denver
+phoenix
+san diego
+orlando
+austin
+detroit
+new orleans
+nashville
+portland
+san antonio
+honolulu
+minneapolis
+pittsburgh
+baltimore
+charlotte
+salt lake city
+cleveland
+--- 30
+# Big cities and team towns that come a little later.
+kansas city
+st louis
+tampa
+sacramento
+memphis
+indianapolis
+columbus
+milwaukee
+cincinnati
+san jose
+hollywood
+buffalo
+oklahoma city
+raleigh
+oakland
+brooklyn
+tucson
+omaha
+louisville
+jacksonville
+fort worth
+el paso
+richmond
+tulsa
+savannah
+charleston
+santa fe
+reno
+juneau
+birmingham
+beverly hills
+long beach
+tallahassee
+chattanooga
+fresno
+virginia beach
+colorado springs
+providence
+hartford
+newark
+jersey city
+des moines
+madison
+spokane
+boulder
+aspen
+key west
+palm springs
+malibu
+santa monica
+pasadena
+berkeley
+cambridge
+annapolis
+baton rouge
+little rock
+fargo
+cheyenne
+santa barbara
+st paul
+tacoma
+albany
+springfield
+green bay
+lincoln
+topeka
+jackson
+montgomery
+helena
+scranton
+dover
+trenton
+fort lauderdale
+daytona beach
+myrtle beach
+atlantic city
+niagara falls
+harrisburg
+concord
+augusta
+montpelier
+frankfort
+lansing
+bismarck
+pierre
+carson city
+olympia
+salem
+scottsdale
+flagstaff
+sedona
+galveston
+laredo
+knoxville
+asheville
+wilmington
+st augustine
+pensacola
+mobile
+biloxi
+shreveport
+wichita
+duluth
+ann arbor
+toledo
+akron
+dayton
+lexington
+roanoke
+syracuse
+rochester
+ithaca
+new haven
+worcester
+burlington
+bangor
+compton
+anaheim
+st petersburg
+palo alto
+bakersfield
+burbank
+flint
+waco
+durham
+fairbanks
+corpus christi
+grand rapids
+sioux falls
+norfolk
+lubbock
+amarillo
+gainesville
+tuscaloosa
+huntsville
+winston-salem
+greensboro
+greenville
+arlington
+riverside
+stockton
+irvine
+modesto
+san bernardino
+huntington beach
+santa cruz
+monterey
+napa
+glendale
+inglewood
+eugene
+bellevue
+tempe
+mesa
+yuma
+roswell
+billings
+missoula
+bozeman
+casper
+rapid city
+cedar rapids
+fort wayne
+south bend
+gary
+evansville
+peoria
+youngstown
+erie
+allentown
+lancaster
+hershey
+gettysburg
+princeton
+hoboken
+yonkers
+stamford
+manchester
+portland maine
+alexandria
+charlottesville
+chapel hill
+fayetteville
+columbia
+athens
+macon
+naples
+sarasota
+fort myers
+clearwater
+west palm beach
+boca raton
+miami beach
+panama city
+jefferson city
+branson
+hot springs
+lafayette
+plano
+provo
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The picks that feel clever and are not: the long spelling, the far-away states, the funny names.
+albuquerque
+anchorage
+boise
+kalamazoo
+walla walla
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
-
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Small places with a story, known to a few players in a hundred.
+truth or consequences
+punxsutawney
+kitty hawk
+tombstone
+sleepy hollow
+deadwood
+ketchikan
+ypsilanti
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Real places the list did not have (each tried and refused).
+Butte
+Bar Harbor
+Harpers Ferry
+Milford
+Dickinson
+Methuen
+Upper Darby
+sainte genevieve|ste genevieve|st genevieve
+Mackinac Island|Mackinac
+Mackinaw City
+Mendocino
+Rancho Santa Margarita
+Cedar Key
+Everglades City
+Hanalei
+Okoboji
+Wareham
+Saugatuck
+Moorestown
+Cloudcroft
+Red River
+Ellicottville
+Medora
+Put-in-Bay
+Bird-in-Hand
+Little Compton
+Edisto Beach
+Pawleys Island
+Wounded Knee
+Dickson
+Bell Buckle
+Luckenbach
+Round Top
+Terlingua
+West University Place
+Torrey
+Killington
+Quechee
+Quantico
+Tangier
+La Conner
+Berkeley Springs
+Minocqua
+Culver City
+Helen
+Ponce
+Bayamón
+Mayagüez
+Hagåtña|Agana|Hagatna
+Charlotte Amalie
+# Short forms and nicknames people type.
+chicago|chi town|chitown|windy city
+detroit|motor city|motown
+nashville|music city
+jacksonville|jax
+cincinnati|cincy
+albuquerque|abq
+st louis|stl
+minneapolis|mpls
+new orleans|nawlins
+new york|new york new york
+los angeles|los angeles california|los angeles ca
+st petersburg|st pete
+sault ste marie|sault saint marie|sault sainte marie
+# The short way of writing Saint, Fort and Mount, which the data left out for these (St. Helena, Ft. Bragg, Mt. Airy).
+fort bragg|ft bragg
+fort wayne|ft wayne
+mount airy|mt airy
+mount olympus|mt olympus
+fort smith|ft smith
+saint bernard|st bernard
+saint andrews|st andrews
+fort dodge|ft dodge
+fort lee|ft lee
+saint helena|st helena
+fort cavazos|ft cavazos
+fort ashby|ft ashby
+mount vernon triangle|mt vernon triangle
+fort payne|ft payne
+fort thomas|ft thomas
+fort hunt|ft hunt
+fort leonard wood|ft leonard wood
+saint martin|st martin
+fort campbell north|ft campbell north
+fort mill|ft mill
+saint simons island|st simons island
+fort drum|ft drum
+saint helens|st helens
+fort morgan|ft morgan
+fort atkinson|ft atkinson
+saint albans|st albans
+fort madison|ft madison
+fort salonga|ft salonga
+fort oglethorpe|ft oglethorpe
+saint pete beach|st pete beach
+fort meade|ft meade
+saint dennis|st dennis
+fort polk south|ft polk south
+fort irwin|ft irwin
+saint stephens|st stephens
+fort valley|ft valley
+fort bliss|ft bliss
+fort mitchell|ft mitchell
+mount joy|mt joy
+fort scott|ft scott
+fort lupton|ft lupton
+fort riley north|ft riley north
+fort dix|ft dix
+mount horeb|mt horeb
+saint augustine shores|st augustine shores
+fort belvoir|ft belvoir
+fort myers beach|ft myers beach
+mount ivy|mt ivy
+fort stockton|ft stockton
+fort pierce north|ft pierce north
+fort lincoln|ft lincoln
+saint augustine beach|st augustine beach
+saint martinville|st martinville
+mount healthy|mt healthy
+fort wright|ft wright
+fort myers shores|ft myers shores
+fort pierce south|ft pierce south
+saint augustine south|st augustine south
+fort stewart|ft stewart
+mount hood village|mt hood village
+mount olive|mt olive
+fort novosel|ft novosel
+saint robert|st robert
+saint lawrence|st lawrence
+fort mckinley|ft mckinley
+saint james city|st james city
+fort shawnee|ft shawnee
+mount orab|mt orab
+fort defiance|ft defiance
+saint augusta|st augusta
+fort edward|ft edward
+mount healthy heights|mt healthy heights
+fort benton|ft benton
+fort hall|ft hall
+fort polk north|ft polk north
+fort branch|ft branch
+fort kent|ft kent
+saint ignace|st ignace
+fort plain|ft plain
+saint croix falls|st croix falls
+fort pierre|ft pierre
+saint bonaventure|st bonaventure
+fort fairfield|ft fairfield
+mount gay shamrock|mt gay shamrock
+saint francisville|st francisville
+fort washakie|ft washakie
+fort hancock|ft hancock
+saint johnsville|st johnsville
+saint david|st david
+mount ayr|mt ayr
+fort montgomery|ft montgomery
+saint regis park|st regis park
+saint elmo|st elmo
+mount wolf|mt wolf
+saint leo|st leo
+fort covington hamlet|ft covington hamlet
+fort belknap agency|ft belknap agency
+fort thompson|ft thompson
+fort totten|ft totten
+fort deposit|ft deposit
+fort clark springs|ft clark springs
+fort davis|ft davis
+fort gaines|ft gaines
+saint ansgar|st ansgar
+saint jo|st jo
+# SPLIT-OUT CITIES (see the note above [drop]). Each line is a city the bank had folded into another answer; the
+# name is written with its state code stuck on so that it is a new answer, and [show] gives it its real name
+# (which is then what a player types and sees).
+BuckeyeAZUSA
+BentonvilleARUSA
+FremontCAUSA
+Santa MariaCA
+SonomaCA
+ReddingCA
+EurekaCA
+GilroyCA
+WatsonvilleCA
+IndioCA
+TracyCA
+FolsomCA
+Grass ValleyCAUSA
+BishopCAUSA
+HawthorneCAUSA
+Union CityCA
+SaratogaCA
+South San FranciscoCA
+BrentwoodCA
+San RamonCA
+DanvilleCA
+WoodlandCA
+San PedroCA
+La MesaCAUSA
+TehachapiCA
+PuebloCOUSA
+TellurideCOUSA
+Commerce CityCOUSA
+NorwichCTUSA
+StratfordCT
+Rehoboth BeachDE
+GeorgetownDEUSA
+Lake Buena VistaFL
+Ormond BeachFLUSA
+Lake CityFL
+KendallFL
+ThomasvilleGA
+CartersvilleGA
+Post FallsID
+McCallID
+BloomingtonIL
+MacombIL
+PekinIL
+RosemontIL
+LibertyvilleIL
+St. CharlesIL
+BedfordINUSA
+WarsawIN
+MerrillvilleIN
+Crown PointIN
+BrownsburgIN
+FranklinIN
+WaterlooIAUSA
+DyersvilleIA
+LenexaKS
+SalinaKSUSA
+EmporiaKSUSA
+DerbyKS
+ChanuteKS
+ElizabethtownKY
+HopkinsvilleKYUSA
+LondonKY
+NewportKYUSA
+Lake CharlesLAUSA
+West MonroeLA
+KennebunkportME
+RocklandME
+HagerstownMDUSA
+SalisburyMDUSA
+College ParkMDUSA
+GermantownMD
+DundalkMD
+ChestertownMD
+PotomacMD
+AmherstMA
+LenoxMA
+BraintreeMAUSA
+DeerfieldMA
+IpswichMA
+DartmouthMA
+Bay CityMI
+BrightonMI
+LakevilleMN
+BlaineMN
+MarshallMNUSA
+VicksburgMSUSA
+ClarksdaleMSUSA
+GrenadaMSUSA
+FlorissantMO
+ChesterfieldMO
+LibertyMO
+CarthageMO
+Lake OzarkMO
+BallwinMO
+GladstoneMO
+KennettMO
+Deer LodgeMT
+Columbia FallsMT
+KearneyNEUSA
+BlairNE
+Boulder CityNVUSA
+LaughlinCITY
+TonopahNV
+Virginia CityNV
+BeattyNV
+YeringtonCITY
+HanoverNH
+MerrimackNH
+BerlinCITY
+PatersonCITY
+ElizabethNJ
+New BrunswickNJ
+VinelandNJ
+MorristownNJ
+Cape MayNJ
+Perth AmboyNJ
+WayneNJ
+KearnyNJ
+RahwayNJ
+SummitNJ
+PiscatawayNJ
+BelmarNJ
+FlemingtonCITY
+NutleyNJ
+BridgewaterNJ
+HillsboroughNJ
+Truth or ConsequencesNM
+Silver CityNMUSA
+TucumcariNM
+ArtesiaNM
+LordsburgNM
+BelenCITY
+Niagara FallsNYUSA
+CooperstownNY
+WoodstockNY
+SouthamptonCITY
+ElmiraNY
+OleanCITY
+Glens FallsNY
+Lake GeorgeNY
+OgdensburgNY
+West PointNY
+OssiningNY
+Great NeckNY
+LevittownNY
+MineolaNY
+PatchogueNY
+FredoniaNY
+ChautauquaNY
+GloversvilleNY
+HorseheadsNY
+WebsterNY
+LiverpoolNY
+New CityNY
+HickoryNC
+ApexNC
+StatesvilleNC
+Elizabeth CityNCUSA
+Roanoke RapidsNC
+EdentonCITY
+SouthportNC
+PittsboroNC
+MandanCITY
+LorainOHUSA
+DelawareOH
+IrontonOH
+PainesvilleOH
+PiquaOH
+FairbornOH
+CentervilleOH
+MasonOH
+West ChesterOH
+HillsboroOH
+GahannaOH
+PickeringtonOH
+DefianceOH
+Port ClintonOH
+GalionOH
+BlufftonOH
+AvonOH
+RavennaOH
+North CantonOH
+New PhiladelphiaOHUSA
+St. ClairsvilleOH
+Martins FerryOH
+BethanyOK
+CorvallisOR
+Coos BayOR
+TillamookOR
+Lincoln CityOR
+PendletonOR
+La GrandeOR
+Gold BeachOR
+TualatinOR
+TroutdaleOR
+AllentownPA
+ReadingPA
+BethlehemPA
+ChesterPA
+NorristownPA
+PottstownPA
+LititzPA
+New HopePA
+BensalemPA
+DowningtownPA
+GreensburgPA
+LewisburgPA
+QuakertownPA
+NarberthPA
+MalvernPA
+MechanicsburgPA
+Camp HillPA
+HuntingdonPA
+Slippery RockPA
+SharonPA
+JohnstonRI
+TivertonRI
+AikenSCUSA
+ClemsonSC
+Goose CreekSC
+MauldinSC
+CherawSC
+BennettsvilleSC
+CayceSC
+West ColumbiaSC
+SenecaSC
+WallSD
+LeadSD
+Box ElderSD
+TeaSD
+TullahomaTN
+TownsendTN
+LewisvilleTXUSA
+FredericksburgTXUSA
+SpringTX
+Big SpringTXUSA
+PampaTXUSA
+ShermanTXUSA
+KellerTX
+EnnisTX
+CrawfordTX
+South Padre IslandTX
+KingsvilleTXUSA
+MercedesTX
+MuleshoeTX
+BurkburnettTX
+KemahTX
+StaffordTX
+LaytonUTUSA
+DraperUT
+VernalUTUSA
+Pleasant GroveUT
+RivertonUT
+MidvaleUT
+BlandingUT
+EphraimUT
+StoweVT
+ColchesterVT
+SwantonVT
+CharlottesvilleVA
+FairfaxVA
+McLeanVA
+ViennaVA
+AshburnVA
+CentrevilleVA
+WythevilleVA
+RadfordVA
+ChristiansburgVA
+CulpeperVA
+MechanicsvilleVA
+ForksWA
+EdmondsWAUSA
+PuyallupWAUSA
+IssaquahWAUSA
+LynnwoodWAUSA
+SequimWA
+Oak HarborWAUSA
+CamasWA
+ColvilleWA
+CheneyWAUSA
+StanwoodWA
+LyndenWA
+BeckleyWVUSA
+ClarksburgWV
+BluefieldWV
+White Sulphur SpringsWV
+Charles TownWV
+WilliamsonWV
+WelchWV
+South CharlestonWV
+MoundsvilleWV
+New MartinsvilleWV
+Eau ClaireWIUSA
+BeloitWI
+MiddletonWI
+Wisconsin RapidsWI
+RhinelanderWI
+Sturgeon BayWI
+Two RiversWI
+River FallsWI
+PlattevilleWI
+AlgomaWI
+WaupunWI
+AftonWY
+South FultonGA
+NewtownCTUSA
+AnsoniaCTUSA
+SaralandAL
+Loma LindaCAUSA
+FairburnGA
+WellsburgWV
+CharltonMA
+HertfordNC
+DundeeMI
+East DundeeIL
+West DundeeIL
+GlenvilleWV
+Boulder CreekCA
+Ninety SixSC
+Cambridge SpringsPA
+ManvilleNJ
+WalkersvilleMD
+MiddlesexNJ
+ByronGA
+PickensCITY
+MercersburgPA
+Stephens CityVA
+HadleyMA
+HatfieldMA
+RobbinsvilleNJ
+ThurmontMD
+Gas CityIN
+MechanicvilleNY
+SaukvilleWI
+New ConcordOH
+WheelersburgOH
+Mount AngelOR
+WakarusaIN
+BroctonCITY
+PaxtonIL
+PaxtangPA
+New LexingtonOH
+AnamosaIAUSA
+Sheboygan FallsWI
+HampdenME
+SmithvilleTX
+WintersvilleOH
+DuPontWA
+New BuffaloMI
+NewfaneNY
+Marble HillMO
+DraytonCITY
+Great Neck PlazaNY
+ArcanumOH
+Pine LevelNC
+Coal ValleyIL
+ElversonPA
+BrookdaleSC
+TouchetWA
+Temple CityCA
+Elk Grove VillageIL
+Melrose ParkIL
+Rockville CentreNY
+CrystalMN
+Columbia CityIN
+Hartford CityIN
+OrlandCA
+GroveOK
+Parma HeightsOH
+Santa Rosa BeachFL
+Riverdale ParkMD
+Plymouth MeetingPA
+Hastings-on-HudsonCITY
+Manchester-by-the-SeaMA
+Diamond SpringsCA
+GrovesTX
+TorontoCITY
+AustintownOH
+Fort WashingtonMD
+CharlestownMA
+LemontIL
+DenvilleNJ
+BridgetownOH
+Glenn DaleMD
+WeddingtonNC
+Arizona CityAZ
+SalineMI
+MilanTN
+BaldwinsvilleNY
+HalifaxMA
+GarnetCA
+North SpringfieldVA
+PacificMO
+AustellGA
+ViolaNY
+MechanicstownCITY
+ColumbianaOH
+North ManchesterIN
+Saint ClairsvilleOH
+New BurlingtonOH
+Colorado CityAZ
+ColemanTX
+GraysonKY
+AlgonacMI
+HardinMT
+FranklintonLA
+Paw PawMI
+Terra BellaCA
+Mineral SpringsNC
+Shackle IslandTN
+BartonWI
+New TownCITY
+Warm BeachWA
+LomiraWI
+StormstownPA
+PanhandleTX
+BronsonMI
+PlattsburgMO
+ThayerMO
+AlsteadNH
+New AthensIL
+FrenchtownMT
+South WhitleyIN
+Port EdwardsWI
+Prairie CityIA
+RamseurNC
+FranklinvilleNY
+HatchNM
+MarksMS
+OsburnID
+GreeneNY
+MacArthurWV
+ShoshoneID
+MoodusCT
+AnstedWV
+WoxallPA
+BarryIL
+MiamitownOH
+Melcher-DallasIA
+TownshendVT
+La HarpeIL
+EstherMO
+PandoraOH
+Ship BottomNJ
+Appleton CityMO
+Mound CityMO
+TuscarawasOH
+BelfieldND
+AshtonID
+Mount IdaCITY
+GreenburghNY
+Saint CharlesMOUSA
+HamdenCT
+Mount ProspectIL
+SevernMD
+SheltonCTUSA
+MarlboroNJ
+OakleyCA
+Sun CityAZ
+MattapanMA
+West TorringtonCT
+East FlorenceAL
+WoodridgeIL
+North RidgevilleOH
+CheshireCT
+West Falls ChurchVA
+NorwoodMA
+Glen EllynIL
+West ChicagoIL
+SpanawayWA
+BelmontCA
+PrairievilleLA
+SaugusMA
+Four CornersFL
+HuntleyIL
+UniondaleNY
+KernersvilleNC
+DoltonIL
+MiddleboroughMA
+WindhamCT
+PelhamAL
+LincolniaVA
+New BrightonMN
+MerrickNY
+Sugar HillGA
+West PensacolaFL
+South MilwaukeeWI
+PleasantvilleNJ
+RotterdamNY
+RamonaCA
+OregonOH
+LyndhurstNJ
+SeldenCITY
+Forest ParkGA
+HowardWI
+SilverdaleWA
+RutherfordNJ
+YorkvilleIL
+LimerickPA
+TallmadgeOH
+ImperialCA
+HoldenMA
+Fairview HeightsIL
+New MilfordNJ
+ShorewoodIL
+BethpageNY
+Prospect HeightsIL
+RooseveltNY
+Floral ParkNY
+GrandvilleMI
+La MarqueTX
+WinderGA
+WestburyNY
+AdelphiMD
+EllingtonCT
+HollinsVA
+Forrest CityAR
+GrovetonVA
+Valle VistaCA
+HopatcongNJ
+FairviewNJ
+Mount HollyNC
+Five ForksCITY
+NorthbridgeMA
+Rocky PointNY
+King CityCA
+Forest CityFL
+SharonvilleOH
+West RichlandWA
+Port OrchardWA
+JerichoNY
+RidgeNY
+Red HillSC
+CarriereMS
+FostoriaOH
+WaylandMA
+Saddle BrookNJ
+CommerceCA
+MedwayMA
+ShilohIL
+New KensingtonPA
+LilburnGA
+Cedar GroveNJ
+Spring CreekNV
+TimberlakeVA
+ChoctawOK
+Mount SinaiNY
+LeedsAL
+TerryvilleNY
+Florham ParkNJ
+SomersworthNH
+MacedoniaOH
+Lexington ParkMD
+RehobothMA
+MendotaCA
+D'IbervilleMS
+Jefferson HillsPA
+MagaliaCA
+MerriamKS
+Lake GroveNY
+White HouseTN
+HaysvilleKS
+North SmithfieldRI
+River ForestIL
+JeffersonLA
+NewmanCA
+Highland CityFL
+LindonUT
+FarmersvilleCA
+CrestlineCA
+WintonCA
+DentOH
+VermilionOH
+KinnelonNJ
+Shasta LakeCA
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Data answers that are not a city or town.
+New York metropolitan area
+Tri-Cities
+Golden Triangle
+Naval Academy
+Little Havana
+Foggy Bottom
+# One wrong spelling of an answer: a nickname or a foreign place that the data hung on the wrong city.
+washington|mile high city
+waldorf|beantown
+houston|halifax
+topeka|google
+dayton|chinatown
+wilmington|armenia
+newark|salzburg
+aragon|long
+# Spellings the data hung on a well-known city that are not its name: foreign transcriptions, old names of
+# namesake towns, and "city, state" forms of other towns. Left in, they let the city into questions its real name
+# does not fit (Nashville counted as a two-word city through "hells valley").
+chicago|chi ka ko|chicago juncion|queen of the west
+houston|mineral springs city|hiu su tun|halifax court house|camp houston|houston siding|petro metro
+las vegas|vegas de las gallinas|las vegas mission|senora de los dolores de las vegas
+boston|boston heights|boston khajts|boston ledges|walking city|hub of the universe
+seattle|new york alki
+washington|federal capital|federal city|heards fort|fort warburton|bassora|goosetown|new washington|forks of tar river|washington center|washington green|mansfield woodhouse|tkah skwi ut ke|basset town|catfishs camp|lead city
+dallas|ansonia connecticut|ansonia ct
+atlanta|clear creek|reeds spur|big peach|marthasville georgia
+philadelphia|coaquannock|fi sang|quaker settlement|nju filadelfija|new philadelphia ohio
+phoenix|kuh na ta ha|three river rifts|east phoenix|phoenix az
+denver|denver city|denver siti|queen city of the west|queen city of the plains
+san diego|davis folly
+detroit|d town
+orlando|theme park capital of the world|orlando ok
+austin|austin centre|austintown centre
+nashville|hells valley|mine creek|nashville tn
+portland|richland station|east middletown|portland center|fort stephenson|p town|portland i oregon|portland me
+minneapolis|min ni a po li su|minneapolis mn
+baltimore|baltemore town|baltimor shaary
+cleveland|blackwoods cross roads|blackwoods crossroads|alvarez station|cleveland station|mount yonah|coleman station|centerville station|cleveland oh
+pittsburgh|new pittsburg|new pittsburgh|fort dunmore|fort duquesne|new york of the pacific|smoky city|pittsburg pennsylvania|grenada mississippi|grenada ms
+st louis|lacledes village|loma linda california
+kansas city|fort cavagnolle|caasimada kansas
+salt lake city|aliamanu salt lakes foster village
+honolulu|big pineapple|urban honolulu|honolulu cdp
+anchorage|hobbs station|alaska city|city of lights and flowers|municipality of anchorage
+charlotte|charlotte i nord carolina|sharlott|sharlot|sarlotsvilis|sharlotsvil|eaton centre|charlotte four corners|charlotte nc
+indianapolis|railroad city|racing capital of the world
+columbus|columbus i ohio|black horse|encroaching corners|kolambija fols|eagles nest|discovery city|biggest small town in america|columbus ga|columbus ne|columbus in|columbus ms
+cincinnati|covalts station|cincinnati oh|cin city
+milwaukee|mahn a wau kee seepe|milwaukee city wisconsin|milwaukee wi
+memphis|memphis tennesiae|memphis tn
+louisville|louis station|louisville jefferson county|louisville jefferson county kentucky|mouth of beargrass
+oklahoma city|caayr oklahoma
+jacksonville|cow creek|cow ford|saus falton|jacksonville ar
+sacramento|new helvetia|sacramento stad|indomitable city|capitol city
+oakland|oakland city|oklend siti|ouklehnd siti|armstrongs in the green glades|oakland station|west waterfield|oakland i california|oakland ca
+raleigh|raleigh hills|beckleyville|rali gills|roli khills|raleigh nc|beckley west virginia|beckley wv
+richmond|smiths mill|smitvil|fort johnston|galloway cross roads|none such|richmond city|yokun town|bradford junction|union city junction|dupont boro|richmond va|richmond ca|richmond in|richmond ky
+buffalo|nju baffalo|buffalo wy
+albuquerque|la villa de alburquerque
+tucson|san casme del tucson|s cuk son
+el paso|sand ford|commerce town|commerce city colorado|derby connecticut|derby ct
+reno|fullers crossing|lakes crossing
+birmingham|west bellevue|varm bich|birmingham al
+charleston|lejk charls|lejk charlz|saus charleston|charlz taun|charls taun|saut charlston|sent charls|charlton centre|centre village|fort number four|charlestown hopkinton depot|dorrville|cross mills|crosss mills|buffaloe town|sehjnt charls|charleston sc|charleston il|charleston wv|st charles missouri|saint charles mo|lake charles louisiana
+savannah|savannah ga
+santa fe|la villa de santa fe|yooto|white shell water place
+long beach|scotts station|lonnk bits
+mesa|mesa city
+providence|savageville|providence ri|city of providence rhode island
+hartford|clemmons city|fort hartford|hartford court house|hartford station|new aberdeen|phelps point|sherwood bridge|ist dandi|vest dandi|khartford siti|harpendings corners|north hartford|oaksville|sucker city|dundee junction|ouk kharbur|hartford hartford county connecticut|oak harbor washington
+newark|new ark|new worke|lockville|salisburys mills
+jersey city|arissheck
+madison|madison center|madison station|boone court house|east guilford|madison village|battle hill|bottle hill|madison lakelands|madison center cdp|madison centr|madison wi|madison al|madison in
+spokane|spokane wa
+boulder|bolder krik|boulder krik|bolder siti|boulder valley|boulder co|boulder city nevada
+aspen|ute city
+hollywood|hollywood by the sea|hollywood fl
+pasadena|summit knoll|indiana colony|pasadena ca|pasadena tx
+berkeley|berkeley acres
+cambridge|fort ninety six|najnti siks|cambridge i massachusetts|dorrs corners|north white creek|cambridge ma|cambridge md
+annapolis|anne arundels towne|annapolis md
+juneau|dzanti kiheeni
+cheyenne|saien|saiena|cheyenne ok|cheyenne wy
+helena|helena west helena|epl yutsmn|gelena vest gelena|khelena vest khelena|hillsborough cdp|hillsboro texas
+lincoln|lincoln center|lincoln center city|lincoln centre|fork meeting house|uokersvill|uolkersvill|long hollow|middlseks|lincoln gulch city|fort lincoln estates|cutler city|de lake|lincoln ne|kingsville texas|georgetown texas|lincoln il|mandan north dakota|mandan nd|georgetown delaware|georgetown kentucky
+topeka|mid continent|pomme de terre
+jackson|pajn level|jackson station|silver town|ripley landing|bloomingville|city of byron|meeks mill|old hickory|botellas|botilleas|botilleas spring|jackson hole|jackson ms|jackson mi|jackson tn|jackson mn|jackson wy
+montgomery|montgomery city|mons gomerici|maunt ajda|montgomeri siti|boles ferry|pickens station|montgomery station|pickens court house|pickensville|shakal|shakl islehnd|coal valley city|koal vehlli|montgomery al
+tallahassee|apalache old fields|mercers station|alstead village|hungry hill|poverty hill|nju taun|tallahassee fl|newtown connecticut|newtown ct
+dover|logans store|dover i delaware|dover centre|old tye|canal dover|canal dover village|dover center|dover common
+trenton|mill hill
+albany|city of opportunity|albany i new york|osheans view
+harrisburg|fair hill|harris depot|gas siti|ges siti|mechanicville village|saint finbars|east milwaukee|harrisburg il
+concord|post of concord|concord station|nju konkord|concord depot|concord centre|concord i massachusetts|vanfossenville|concord i new hampshire|drunken indian|concord ca|concord nc|concord nh
+augusta|chickasaw crossing|chickasaw landing|augusta richmond county|saer|sajehr|barrettsville|ridge creek|augusta me
+montpelier|eagle creek|egal creek|montpee|montpelier vt
+frankfort|frankfort station|frankfort ky
+springfield|sprinnkfilnt|gillistown|post town|saus vitli|gmina springfield|municipio de springfield|springfield cdp|springfield township|springfield mo|springfield il|springfield ma
+lansing|lansinnk|lansing mi
+bismarck|bismarck i nord dakota|edwinton nd|bismarck nd
+carson city|panhandle city
+olympia|olympia wa
+salem|pilot hill|salem in fulton county|salem saline konderria|fenwicks colony|ferkens creek|new salem|marskholl|salem city|salem center|naamkeek|salem cross roads|bensalem township|municipio de bensalem|vest sejlem|deer creek switch
+scottsdale|scottsdale az
+flagstaff|flagstaff az
+galveston|galveston tx
+chattanooga|chattanooga tn
+knoxville|knoxville tn
+asheville|sent klairsvill|asheville nc
+wilmington|fort altena|fort christina|new carthage|new liverpool|wilmington center|robertsons mills|wilmington de|wilmington oh|wilmington nc
+pensacola|pensacola fl
+mobile|la mobila|la mobile|mo il la
+shreveport|shreve town|shreves landing|shreveport la
+wichita|camp beecher|camp davidson|doo dah|wichita ks
+duluth|howells crossroad
+toledo|majority point|preri siti|prospect city|paxton centre|fort industry|port lawrence|toledo city
+akron|akron city
+dayton|sequatchie|sequatchie station|henderson city|henderson station|dayton station|gold creek station
+lexington|lexington fayette|fayette county|lexington station|nju leksington|nju leksingtun|saxe gotha|lexington city|shrine of the south|cambridge farms|lexington centre|lexington ky|lexington fayette urban county|lexington nc|anamosa iowa|anamosa ia
+roanoke|chulafinnee|high pine|big lick|old lick
+syracuse|bogardus corners|cossitts corners|kah ya hoo neh
+rochester|marion ma|rochester centre|ga sko sa ga|waukeeshah|shibojgan fols|med city|rochester mn|young lion of the west|worlds image centre|rochester nh
+ithaca|cayuga city
+scranton|deep hollow
+new haven|blish mill
+worcester|grafton gore|pakachoog|worchester massachusetts|worcester ma
+burlington|craigs camp|berlinnkton|nju barlington|nju berlington|independence grove|burlington centre|hampden village|burlington ia|b town
+bangor|kenduskeag plantation
+manchester|koledz park|kolledzh park|saeptum collegii|noodle doosey|masseys station|central manchester|jeffreys creek|manchehster baj zeh si|poine du chene|derryfield|harrytown|najagara fols|niagara akvofalo|nimisilla|turkey foot mine|manchester nh|niagara falls new york|manchester ia|college park maryland
+riverside|illinois|harshmanville|river side|riverside ca
+gary|gary lake county indiana
+tacoma|robertsons store|franklin depot|fort la harpe|hancock prairie|franklin centre|sausampton|vehst pojnt|franklin falls|sautkhamptun|promontorium occidentale|meekersville|commencement city|puyallup washington|puyallup wa|franklin tennessee|west point mississippi
+saint paul|sent paals|st paul minnesota|saint paul ramsey minnesota united states
+columbia|german hill|esser|allens fall|columbia i sor carolina|columbia i s r carolina|emporia city|kolumbija siti|baldwins bridge|dixonville|wrights ferry|columbia diggings|hildreths diggings|tellerajd|kolambija siti|kolumbia siti|columbia mo|columbia md|emporia kansas|emporia ks|telluride colorado
+clearwater|clearwater harbor|clear water|clearwater village|o kler|clearwater fl|eau claire wisconsin|city of eau claire
+west palm beach|litus palmense occidentale
+kalamazoo|kalamazoo mi
+huntsville|hunters spring|standing stone|huntsville al|huntsville tx
+athens|athens i georgia|nju asens|keepatau|athens boro|dales mills|edenville|cedar shoals
+greenville|greenville city|greenville court house|greenville courthouse|sehlajn|selajn|mason harbor|mason village|fort green ville|fort greenville|west greenville|greenville al|greenville tx|greenville ms|greenville nc|greenville sc
+brooklyn|south milan|milan depot|borough of brooklyn|brooklyn village|camp avery|fort avery
+bakersfield|alkali city|bakers field|bakersfield ca
+eugene|eugine city
+grand rapids|grand rapids mills
+flint|flint city|flint siti|siti of flint|city of flint michigan
+compton|compton ca
+anaheim|anaheim ca
+glendale|glen dale|glenn dejl|glen dejl|gravel bottom|glendale station|glendale los angeles county california|glendale california usa|glendale az
+naples|bottoms
+norfolk|norfolk city|north wrentham|ka na ta se ke|norfolk ne
+yuma|kolorado siti|crow junction
+fairbanks|barnettes cache|fairbanks ak
+burbank|burbank ca
+durham|durham station
+stockton|stock town|brockville|croghanville|stockton ca|fremont california|freemont california|fremont ca|fremont ohio|fremont oh|fremont nebraska|fremont ne
+amarillo|amarillo tx
+miami beach|saut bich
+arlington|arlington junction|hookstown|applton siti|ship bottom beach|withe depot|arlinnkton|bell creek|tory hollow|haller|haller city|arlington tx|arlington wa
+bellevue|south capitol|amsdens corners|bellevue wa|bellevue ne
+alexandria|alexandria city|alexandria la|alexandria mn
+princeton|prince place|boon hill|freedom hill|princeton centre|prince town|princes town|treats landing
+tuscaloosa|black warrior town|tuscaloosa al
+greensboro|new troy|choptank bridge|greensborough north carolina|greensboro nc
+lubbock|lubbock tx
+irvine|causeys chapel|cincinnati junction
+gainesville|mule camp springs|gainesville fl|gainesville tx|gainesville ga
+sarasota|sarasota fl
+billings|billings metropolitan area|billings mt
+hot springs|minne ka tah|minne kahta|truth or consequences new mexico
+casper|red hill city
+inglewood|inglewood ca
+cedar rapids|sehdar rapids|sidar rapids|sidur rapids
+lafayette|la fayette|pav pav|tastiest town of the south|happiest city in america|lafayette al|lafayette in
+roswell|roswell ga|roswell nm
+santa cruz|city of the holy cross
+erie|erie city|gem of the great lakes|flagship city
+stamford|rippowams|devils halfacre|stamford ct
+missoula|im i sul e tiku|in mae soo la|missoula mt
+plano|plano store
+fayetteville|cross creek|manlius four corners|fayetteville nc|fayetteville ar
+bozeman|bozeman mt
+provo|fort utah|provo city
+macon|fort hawkins|south macon|macon city
+modesto|modesto ca
+tempe|butte city|haydens butte|haydens ferry
+lancaster|wallaces crossroads|new lancaster|barnetsville|barnettsville|lancasterville|lancaster center|lancaster centre|lancaster village|de as gwah da ga neh|ga squen da geh|lancaster ca
+evansville|evansville in
+napa|napa city|nappa
+walla walla|steptoe city|steptoeville
+peoria|au pay|au pe|le pe
+branson|branson mo
+# SPLIT-OUT CITIES. The bank build folded real cities into other answers wherever an old or foreign name of one
+# matched the other (Fremont was read as Stockton, Niagara Falls as Manchester, Charlottesville as Charlotte,
+# Allentown as Key West). Each line here takes the city's name off the answer that had swallowed it; the matching
+# [add] and [show] lines make it an answer of its own. When the build no longer folds them, these three blocks
+# (here, under [add] and under [show]) can go: check will say so, because the drop lines stop matching.
+monrovia|buckeye|danville|danvill
+elba|bentonville|bentonvil|bentonvill
+stockton|fremont|frimont|fremount|frehmont|freemont
+central city|santa maria
+surprise|sonoma|sanoma|ennis|ehnnis|enis
+kirksville|redding|reading|reding|reddin|elizabethtown|elizabeth town|hopkinsville|hagerstown|elizabeth city|moundsville
+indianola|eureka|ehureka|eurika
+pleasant valley|gilroy|gilroj
+pajaro|watsonville
+indian wells|indio|indiou
+tracy city|tracy
+galena|folsom|folsum|germantown|germantaun|german town|hanover|khanover|ganover
+troy|grass valley|merrillville|merrillvill|chesterfield|chehsterfild|chesterfild|kearney|kearny|centerville|centreville|sentervill|slippery rock|swanton|svanton|vienna|venna|sentrevill|stanwood|shorewood|lexington park|leksington park
+brookings|bishop|bishup
+cicero|hawthorne|hawthorn
+fairmont|union city
+schuylerville|saratoga
+baden|south san francisco
+highland|brentwood|la marque|carriere
+new london|san ramon|san raman|london|landon|limerick|limerik
+wellton|san pedro
+lamesa|la mesa
+greenwich|tehachapi|teachapi|tehachapa
+independence|pueblo|puehblo
+columbia|telluride|telluride co|emporia|emporija|columbia city|baldwinsville|columbiana|kolambiana|ramseur|esther|pandora
+el paso|commerce city|commerce city co|derby|derbi
+chelsea|norwich|noruich|norvich
+strafford|stratford|strehtford|stafford|staford
+rehobeth|rehoboth beach|rehobeth beach
+lincoln|georgetown|george town|georgetown il|georgetown tx|georgetown de|georgetown ky|mandan|tillamook|lincoln city|kingsville|kingsvil|kingsvill|kingsville tx|walkersville|middlesex|stormstown|stormstaun|osburn|osbarn|osbern
+new britain|ormond beach|ormond bich
+american fork|lake city
+massillon|kendall|kendal
+inverness|thomasville|tomasvill|thomas village|choctaw
+birmingham|cartersville|fairburn|warm beach
+marshalltown|post falls|post fols|post folls|marshall|marshal|cheney
+lakeport|mccall|rocky point|roki point|rockypoint
+lowell|bloomington|blumington|bloominton
+washington|macomb|liverpool|liverpul|lead|fort washington|fort vashington|fort voshington
+new pekin|pekin|pikin
+windsor|rosemont|rozemont|belmont|behlmont
+burlington|libertyville|narberth|hampden|khampden|new burlington
+charleston|st charles|st charlz|st charles mo|lake charles|lake charles la|townsend|townshend|charles town|charlestown|charles towne|charley town|charleytown|south charleston|wellsburg|charlton|taunshend
+westminster|bedford|behdford
+thunderbolt|warsaw
+paulsboro|crown point|crownpoint
+harrisburg|brownsburg|brovnsburg|brownsburgh|mechanicsville|mechanicville|machanicsville|mechaniksvill|thurmont|gas city|saukville|saukvill|viola|mechanicstown|mechanics town|mechanic town|moodus|modus|woxall
+tacoma|franklin|frenklin|nutley|southampton|west point|vest point|vest pojnt|westpoint|uest pojnt|west point ms|martins ferry|martins fehrri|puyallup|denville|denvill|pacific|franklinton|franklintown|franklin tn|franklinville|franklinsville|franklinvill|franklin village|la harpe
+logansport|waterloo|vaterloo
+dyersburg|dyersville|daersvill
+kingman|lenexa|sherman|shehrman
+deming|chanute
+parkersburg|newport|new port
+trenton|west monroe|vest monroe|vest monro|tuscarawas
+arundel|kennebunkport|kennebunk port|kenebankport
+hayden|rockland|rokland
+clayton|salisbury|salisbjuri|salisbari
+manchester|college park|college park md|niagara falls|niagara falls ny|forks|manchester by the sea|north manchester|nord manchester|algonac|algonak
+avondale|dundalk|dandalk
+upland|chestertown|chester town|chester|chestehr|chehster|colchester|kolchester|cheshire|cheshir
+north potomac|potomac|n potomac
+seven oaks|amherst|amkherst|amerst|amhurst
+lennox|lenox
+quincy|braintree|brantree
+deerfield beach|deerfield
+agawam|ipswich|ipsvich
+orange|dartmouth|west falls church|huntley|jefferson hills|jefferson
+seal beach|bay city
+beaver falls|brighton
+fairfield|lakeville|lake ville|fairborn
+cornelia|blaine|blain
+nogales|vicksburg|viksburg
+clarksville|clarksdale
+pittsburgh|grenada|pittsboro|pitcboro|pitsboro|tullahoma|tallagoma|tallahoma
+ferdinand|florissant|fleurissant|florisant
+odenville|liberty|liberti|imperial
+moundville|carthage|carthago
+lakeside|lake ozark
+baldwin|ballwin|balluin
+evanston|gladstone|gladston|gladstoun|gledston
+butler|kennett|kehnnett|tonopah|tonapah|tonopa
+cottonwood|deer lodge|deerlodge
+columbus|columbia falls
+porterville|blair
+boulder|boulder city|boulder city nv|boulder creek
+laflin|laughlin
+virginia|virginia city
+beattyville|beatty|beatti
+greenfield|yerington|erington|jerington
+east merrimack|merrimack
+burley|berlin|ber lin|berlino|berli|north canton
+patterson|paterson|patersun
+dale|elizabeth|ehlizabeht|ehlizabet|elizabet
+brunswick|new brunswick
+southern pines|vineland
+henryville|morristown|morristaun|morris town
+cape may court house|cape may|caep may
+amboy|perth amboy
+costa mesa|wayne|fairview heights|fairview|fair view
+greensboro|rahway|greensburg|greensburgh|grinsburg|greenburg|bridgetown|bridge town
+twin city|summit|sammit
+tumwater|piscataway|piscattaway|painesville
+bellmawr|belmar|behlmar
+lake waccamaw|flemington|flehmington
+bridgeport|bridgewater|gahanna|gahana|gahannan|tualatin|tualatun|tualitin
+helena|hillsborough|hillsboro|khillsboro|gillsboro|khilsboro|hillsbury|gilsboro|hillsboro tx|manville|manvill
+hot springs|truth or consequences
+meriden|silver city|silver siti
+douglas|tucumcari
+cape canaveral|artesia
+la verne|lordsburg|lordsberg
+bethel|belen|behlen|belem
+coopertown|cooperstown
+anniston|woodstock
+eldon|elmira|ehlmira
+hamilton|olean
+citrus ridge|glens falls|four corners|for korners|middleborough
+ogden|ogdensburg|ogdensburgh
+mount pleasant|ossining|mclean
+copiague|great neck|greatneck|grejt nek
+willingboro|levittown|levittaun|lewittown
+minneola|mineola|miniola
+amelia|patchogue|downingtown|downings town
+carlisle|fredonia|fredonija|bennettsville|bennetville
+richmond|chautauqua|chatauqua|smithville|smitsvill|smitvill|wintersville|vintersvill|dupont|djupont|du pont|arcanum|arkanum
+gloverville|gloversville|gloversvill
+fairport|horseheads
+webster groves|webster|vebster
+hempstead|new city
+berryville|hickory
+escondido|apex
+statenville|statesville
+great falls|roanoke rapids|roanok rapids|roanouk rapids|somersworth
+denton|edenton|eden town
+kenosha|southport|sautport|south port
+lockport|lorain
+millville|delaware
+wilsonville|ironton|iron town
+chillicothe|piqua
+kirkwood|mason
+westchester|west chester
+jacksonville|pickerington|pikerington|south fulton|saut fulton|drayton
+glenwood springs|defiance
+portage|port clinton|port klinton
+goshen|galion|galeon|galijon
+lanett|bluffton
+hampton|avon|avin
+ravena|ravenna|ravehnna|revenna
+philadelphia|new philadelphia|new philadelphia oh
+asheville|st clairsville|saint clairsville
+wadley|bethany|bethpage
+norwalk|corvallis|korvalis|korvallis
+empire|coos bay|coose bay
+waycross|pendleton|pendlton|pehndlton
+brownsville|la grande|la grand|west pensacola|vest pensakola
+ellensburg|gold beach|gold bich|gold bijch
+sandy|troutdale
+key west|allentown|allen town|allens town
+carmel|bethlehem|bethleham|betlegem|betlehema
+norris|norristown
+pottsgrove|pottstown
+warwick|lititz
+antioch|new hope|newhope
+salem|bensalem|wakarusa|vakarusa|brocton|terra bella|tera bela
+morrilton|lewisburg|levisburg|lewisburgh
+vincentown|quakertown|quakytown
+eagan|malvern|malvehrn
+mascoutah|mechanicsburg
+whitehall|camp hill
+huntsville|huntingdon|khantingdon
+dora|sharon|sheron|sharonville|sharon village
+johnson|johnston
+pocasset|tiverton
+superior|aiken|ajken
+calhoun|clemson|klemson
+toms river|goose creek
+huntersville|mauldin|maaldin|mount holly
+chatham|cheraw|chera|cherah
+granby|cayce
+brookland|west columbia|valle vista|vali vista|vallevista|vall vista|hopatcong|khopatkong
+castle rock|seneca|seneka
+brigham city|box elder|boxelder
+jackson|tea|byron|bryon|pine level
+thornton|lewisville
+camden|fredericksburg|fredericksbrg|frederiksberg|frederiksburg|fredericksburgh
+spring hill|spring
+tuscumbia|big spring|bigspring
+glasgow|pampa
+ashdown|keller
+pine bush|crawford
+palm beach|south padre island
+jal|muleshoe
+gilbert|burkburnett|berkbernett
+evergreen|kemah
+safford|layton
+eden|draper
+oxford|vernal|vurnal
+griffin|pleasant grove|pleasant grv|pleasantgrove
+jamestown|riverton|rivehton
+east jordan|midvale
+berkeley|blanding|grayson
+salida|ephraim|ephriam
+stow|stowe
+charlotte|charlottesville|charlottesvle|newfane
+valley|fairfax|culpeper
+marion|ashburn|ashbern
+abbeville|wytheville
+central|radford
+bangs|christiansburg|christiansburgh
+englewood|issaquah
+lynwood|lynnwood
+seguin|sequim
+hartford|oak harbor|oakharbor|ouk kharbor|oak harbor wa|hertford|dundee|east dundee|west dundee|glenville|glenvil|glenvill|hartford city
+kamas|camas
+elwood|colville
+linden|lynden|lindon
+raleigh|beckley
+odon|clarksburg|klarksburg|clarkesburg|clarkesburgh
+graham|bluefield|blufild|sturgeon bay
+sulphur springs|white sulphur springs
+williamston|williamson|villiamson
+welsh|welch|velch
+martinsville|new martinsville
+clearwater|eau claire|eauclaire|eau claire wi
+raton|beloit|belojt
+middletown|middleton|middlton|midlton
+grand rapids|wisconsin rapids
+pelican rapids|rhinelander
+nashotah|two rivers|tu rivers
+greenwood|river falls|river fols
+lebanon|platteville|plattevil|plattevill
+oshkosh|algoma
+madrid|waupun|vaupun
+affton|afton|aftan|florham park
+tallahassee|newtown|new town|mercersburg|mercersburgh|mersersberg|stephens city|hadley|hatfield|robbinsville|alstead
+dallas|ansonia|ansonija|marble hill|marbl khill|greene|melcher dallas|mehlcher dallas
+cleveland|saraland|coleman|koleman
+st louis|loma linda|lomalinda|loma linda ca|mound city
+cambridge|ninety six|cambridge springs
+montgomery|pickens|pikens|coal valley|shackle island|mount ida|maunt ida
+concord|new concord|wheelersburg|wheelersburgh|plattsburg|platcburg
+frankfort|mount angel|maunt angel
+toledo|paxton|paxtang|paxtaug|prairie city
+lexington|new lexington|anamosa
+rochester|sheboygan falls|shebojgan folls
+buffalo|new buffalo|nju buffalo
+atlanta|great neck plaza|grejt nek plaza|brookdale
+springfield|elverson|north springfield|nort springfild|lomira|south whitley
+dayton|touchet
+temple|temple city
+elk grove|elk grove village
+melrose|melrose park|melroz park|melrouz park
+rockville|rockville centre|rockville center
+crystal springs|crystal
+orland park|orland|oreland|orlend
+grove city|grove
+parma|parma heights
+santa rosa|santa rosa beach|santa rosa bich
+riverdale|riverdale park
+plymouth|plymouth meeting
+hastings|hastings on hudson|hastings upon hudson
+diamond|diamond springs|dajmond springs
+newburg|toronto
+austin|austintown
+athens|lemont|limont|new athens
+glendale|glenn dale
+providence|weddington|veddington
+yuma|arizona city|arizona siti|colorado city
+greenville|saline|salin|mineral springs
+brooklyn|milan
+houston|halifax|belfield|belfild
+palm springs|garnet
+irvine|austell
+albany|hardin|khardin|ashton|ashtun|eshton
+lafayette|paw paw
+newark|barton
+carson city|panhandle|pankhandl
+kalamazoo|bronson
+augusta|thayer
+alexandria|frenchtown|frenchtaun|french town|port edwards|port edvards
+santa barbara|hatch|khatch
+riverside|marks
+hollywood|macarthur
+naples|shoshone|shoshon
+new haven|ansted
+worcester|barry|barri
+miami|miamitown|miami town
+arlington|ship bottom|ship botom|appleton city|appleton siti
+dobbs ferry|greenburgh
+hahnville|saint charles
+west jefferson|hamden
+newburgh|mount prospect|maunt prospekt
+boone|severn|sevehrn|sevren
+huntington|shelton|sheltun
+marlborough|marlboro|malboro
+tiffin|oakley
+marinette|sun city
+dorchester|mattapan|matapan
+torrington|west torrington|vest torrington
+sweetwater|east florence
+avalon|woodridge|wood ridge
+ridgeville|north ridgeville|ridge
+centre|norwood|windham|tallmadge
+prospect park|glen ellyn|glen elin
+junction city|west chicago|vest chikago
+lake park|spanaway
+waukesha|prairieville
+lynn|saugus|saugas
+east meadow|uniondale
+dobson|kernersville
+dalton|dolton
+shelbyville|pelham|pelam|pelkham
+fairland|lincolnia|linconia|linkolnija
+ocean city|new brighton
+ozark|merrick|merrik
+belton|sugar hill|shugar khill
+oak creek|south milwaukee
+adamstown|pleasantville|plesantvill
+constantia|rotterdam
+nuevo|ramona
+florence|oregon|oregono
+boiling springs|lyndhurst
+westfield|selden
+astor|forest park|forist park
+durand|howard
+goldendale|silverdale
+rutherfordton|rutherford
+bristol|yorkville
+golden|holden|kholden
+roseville|new milford|nju milford
+peoria heights|prospect heights
+carteret|roosevelt|rusevelt
+hinsdale|floral park
+beaufort|grandville|granville|granvill|grandvil|grandvill
+brandon|winder
+old westbury|westbury
+arkansas city|adelphi
+dexter|ellington|ehllington
+enon|hollins|gollins
+waterbury|forrest city|forest city|forest siti
+grovetown|groveton|groverton|grovton
+king|five forks
+rockdale|northbridge
+le roy|king city|kings city
+enterprise|west richland|uest richland
+sidney|port orchard
+bainbridge|jericho
+varnell|red hill|red khill
+rome|fostoria|fostorija
+crozet|wayland
+saddle river|saddle brook|saddlebrook
+nauvoo|commerce
+midway|medway
+springdale|shiloh|shilokh|shilo
+kensington|new kensington|nju kensington
+bryan|lilburn|lilbern
+oak ridge|cedar grove|cedargrove|leeds
+brillion|spring creek
+erlanger|timberlake|timber lake|timberlak
+mount vernon|mount sinai|maunt sinai
+calhoun falls|terryville|terrivill
+jonesboro|macedonia|maedonia|makedonija
+nassau|rehoboth
+parsons|mendota|mehndota
+seymour|diberville
+jennings|magalia
+glenwood|merriam
+lakeland|lake grove|lakegrove
+fallston|white house|whitehouse
+crothersville|haysville
+slater|north smithfield
+harlem|river forest|river forist
+newnan|newman
+talladega|highland city
+farmerville|farmersville|farmersvill|farmersvil
+livingston|crestline|crest line|krestlin
+vinton|winton
+cordova|dent
+vermillion|vermilion|vehrmilion
+smoke rise|kinnelon|kinelon|kinnehlon
+central valley|shasta lake
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# Oak Bluffs is the town's name today; Cottage City is what it was called until 1907.
+cottage city|Oak Bluffs
+# SPLIT-OUT CITIES: the real name of each (see [drop]).
+BuckeyeAZUSA|Buckeye
+BentonvilleARUSA|Bentonville
+FremontCAUSA|Fremont
+Santa MariaCA|Santa Maria
+SonomaCA|Sonoma
+ReddingCA|Redding
+EurekaCA|Eureka
+GilroyCA|Gilroy
+WatsonvilleCA|Watsonville
+IndioCA|Indio
+TracyCA|Tracy
+FolsomCA|Folsom
+Grass ValleyCAUSA|Grass Valley
+BishopCAUSA|Bishop
+HawthorneCAUSA|Hawthorne
+Union CityCA|Union City
+SaratogaCA|Saratoga
+South San FranciscoCA|South San Francisco
+BrentwoodCA|Brentwood
+San RamonCA|San Ramon
+DanvilleCA|Danville
+WoodlandCA|Woodland
+San PedroCA|San Pedro
+La MesaCAUSA|La Mesa
+TehachapiCA|Tehachapi
+PuebloCOUSA|Pueblo
+TellurideCOUSA|Telluride
+Commerce CityCOUSA|Commerce City
+NorwichCTUSA|Norwich
+StratfordCT|Stratford
+Rehoboth BeachDE|Rehoboth Beach
+GeorgetownDEUSA|Georgetown
+Lake Buena VistaFL|Lake Buena Vista
+Ormond BeachFLUSA|Ormond Beach
+Lake CityFL|Lake City
+KendallFL|Kendall
+ThomasvilleGA|Thomasville
+CartersvilleGA|Cartersville
+Post FallsID|Post Falls
+McCallID|McCall
+BloomingtonIL|Bloomington
+MacombIL|Macomb
+PekinIL|Pekin
+RosemontIL|Rosemont
+LibertyvilleIL|Libertyville
+St. CharlesIL|St. Charles
+BedfordINUSA|Bedford
+WarsawIN|Warsaw
+MerrillvilleIN|Merrillville
+Crown PointIN|Crown Point
+BrownsburgIN|Brownsburg
+FranklinIN|Franklin
+WaterlooIAUSA|Waterloo
+DyersvilleIA|Dyersville
+LenexaKS|Lenexa
+SalinaKSUSA|Salina
+EmporiaKSUSA|Emporia
+DerbyKS|Derby
+ChanuteKS|Chanute
+ElizabethtownKY|Elizabethtown
+HopkinsvilleKYUSA|Hopkinsville
+LondonKY|London
+NewportKYUSA|Newport
+Lake CharlesLAUSA|Lake Charles
+West MonroeLA|West Monroe
+KennebunkportME|Kennebunkport
+RocklandME|Rockland
+HagerstownMDUSA|Hagerstown
+SalisburyMDUSA|Salisbury
+College ParkMDUSA|College Park
+GermantownMD|Germantown
+DundalkMD|Dundalk
+ChestertownMD|Chestertown
+PotomacMD|Potomac
+AmherstMA|Amherst
+LenoxMA|Lenox
+BraintreeMAUSA|Braintree
+DeerfieldMA|Deerfield
+IpswichMA|Ipswich
+DartmouthMA|Dartmouth
+Bay CityMI|Bay City
+BrightonMI|Brighton
+LakevilleMN|Lakeville
+BlaineMN|Blaine
+MarshallMNUSA|Marshall
+VicksburgMSUSA|Vicksburg
+ClarksdaleMSUSA|Clarksdale
+GrenadaMSUSA|Grenada
+FlorissantMO|Florissant
+ChesterfieldMO|Chesterfield
+LibertyMO|Liberty
+CarthageMO|Carthage
+Lake OzarkMO|Lake Ozark
+BallwinMO|Ballwin
+GladstoneMO|Gladstone
+KennettMO|Kennett
+Deer LodgeMT|Deer Lodge
+Columbia FallsMT|Columbia Falls
+KearneyNEUSA|Kearney
+BlairNE|Blair
+Boulder CityNVUSA|Boulder City
+LaughlinCITY|Laughlin
+TonopahNV|Tonopah
+Virginia CityNV|Virginia City
+BeattyNV|Beatty
+YeringtonCITY|Yerington
+HanoverNH|Hanover
+MerrimackNH|Merrimack
+BerlinCITY|Berlin
+PatersonCITY|Paterson
+ElizabethNJ|Elizabeth
+New BrunswickNJ|New Brunswick
+VinelandNJ|Vineland
+MorristownNJ|Morristown
+Cape MayNJ|Cape May
+Perth AmboyNJ|Perth Amboy
+WayneNJ|Wayne
+KearnyNJ|Kearny
+RahwayNJ|Rahway
+SummitNJ|Summit
+PiscatawayNJ|Piscataway
+BelmarNJ|Belmar
+FlemingtonCITY|Flemington
+NutleyNJ|Nutley
+BridgewaterNJ|Bridgewater
+HillsboroughNJ|Hillsborough
+Truth or ConsequencesNM|Truth or Consequences
+Silver CityNMUSA|Silver City
+TucumcariNM|Tucumcari
+ArtesiaNM|Artesia
+LordsburgNM|Lordsburg
+BelenCITY|Belen
+Niagara FallsNYUSA|Niagara Falls
+CooperstownNY|Cooperstown
+WoodstockNY|Woodstock
+SouthamptonCITY|Southampton
+ElmiraNY|Elmira
+OleanCITY|Olean
+Glens FallsNY|Glens Falls
+Lake GeorgeNY|Lake George
+OgdensburgNY|Ogdensburg
+West PointNY|West Point
+OssiningNY|Ossining
+Great NeckNY|Great Neck
+LevittownNY|Levittown
+MineolaNY|Mineola
+PatchogueNY|Patchogue
+FredoniaNY|Fredonia
+ChautauquaNY|Chautauqua
+GloversvilleNY|Gloversville
+HorseheadsNY|Horseheads
+WebsterNY|Webster
+LiverpoolNY|Liverpool
+New CityNY|New City
+HickoryNC|Hickory
+ApexNC|Apex
+StatesvilleNC|Statesville
+Elizabeth CityNCUSA|Elizabeth City
+Roanoke RapidsNC|Roanoke Rapids
+EdentonCITY|Edenton
+SouthportNC|Southport
+PittsboroNC|Pittsboro
+MandanCITY|Mandan
+LorainOHUSA|Lorain
+DelawareOH|Delaware
+IrontonOH|Ironton
+PainesvilleOH|Painesville
+PiquaOH|Piqua
+FairbornOH|Fairborn
+CentervilleOH|Centerville
+MasonOH|Mason
+West ChesterOH|West Chester
+HillsboroOH|Hillsboro
+GahannaOH|Gahanna
+PickeringtonOH|Pickerington
+DefianceOH|Defiance
+Port ClintonOH|Port Clinton
+GalionOH|Galion
+BlufftonOH|Bluffton
+AvonOH|Avon
+RavennaOH|Ravenna
+North CantonOH|North Canton
+New PhiladelphiaOHUSA|New Philadelphia
+St. ClairsvilleOH|St. Clairsville
+Martins FerryOH|Martins Ferry
+BethanyOK|Bethany
+CorvallisOR|Corvallis
+Coos BayOR|Coos Bay
+TillamookOR|Tillamook
+Lincoln CityOR|Lincoln City
+PendletonOR|Pendleton
+La GrandeOR|La Grande
+Gold BeachOR|Gold Beach
+TualatinOR|Tualatin
+TroutdaleOR|Troutdale
+AllentownPA|Allentown
+ReadingPA|Reading
+BethlehemPA|Bethlehem
+ChesterPA|Chester
+NorristownPA|Norristown
+PottstownPA|Pottstown
+LititzPA|Lititz
+New HopePA|New Hope
+BensalemPA|Bensalem
+DowningtownPA|Downingtown
+GreensburgPA|Greensburg
+LewisburgPA|Lewisburg
+QuakertownPA|Quakertown
+NarberthPA|Narberth
+MalvernPA|Malvern
+MechanicsburgPA|Mechanicsburg
+Camp HillPA|Camp Hill
+HuntingdonPA|Huntingdon
+Slippery RockPA|Slippery Rock
+SharonPA|Sharon
+JohnstonRI|Johnston
+TivertonRI|Tiverton
+AikenSCUSA|Aiken
+ClemsonSC|Clemson
+Goose CreekSC|Goose Creek
+MauldinSC|Mauldin
+CherawSC|Cheraw
+BennettsvilleSC|Bennettsville
+CayceSC|Cayce
+West ColumbiaSC|West Columbia
+SenecaSC|Seneca
+WallSD|Wall
+LeadSD|Lead
+Box ElderSD|Box Elder
+TeaSD|Tea
+TullahomaTN|Tullahoma
+TownsendTN|Townsend
+LewisvilleTXUSA|Lewisville
+FredericksburgTXUSA|Fredericksburg
+SpringTX|Spring
+Big SpringTXUSA|Big Spring
+PampaTXUSA|Pampa
+ShermanTXUSA|Sherman
+KellerTX|Keller
+EnnisTX|Ennis
+CrawfordTX|Crawford
+South Padre IslandTX|South Padre Island
+KingsvilleTXUSA|Kingsville
+MercedesTX|Mercedes
+MuleshoeTX|Muleshoe
+BurkburnettTX|Burkburnett
+KemahTX|Kemah
+StaffordTX|Stafford
+LaytonUTUSA|Layton
+DraperUT|Draper
+VernalUTUSA|Vernal
+Pleasant GroveUT|Pleasant Grove
+RivertonUT|Riverton
+MidvaleUT|Midvale
+BlandingUT|Blanding
+EphraimUT|Ephraim
+StoweVT|Stowe
+ColchesterVT|Colchester
+SwantonVT|Swanton
+CharlottesvilleVA|Charlottesville
+FairfaxVA|Fairfax
+McLeanVA|McLean
+ViennaVA|Vienna
+AshburnVA|Ashburn
+CentrevilleVA|Centreville
+WythevilleVA|Wytheville
+RadfordVA|Radford
+ChristiansburgVA|Christiansburg
+CulpeperVA|Culpeper
+MechanicsvilleVA|Mechanicsville
+ForksWA|Forks
+EdmondsWAUSA|Edmonds
+PuyallupWAUSA|Puyallup
+IssaquahWAUSA|Issaquah
+LynnwoodWAUSA|Lynnwood
+SequimWA|Sequim
+Oak HarborWAUSA|Oak Harbor
+CamasWA|Camas
+ColvilleWA|Colville
+CheneyWAUSA|Cheney
+StanwoodWA|Stanwood
+LyndenWA|Lynden
+BeckleyWVUSA|Beckley
+ClarksburgWV|Clarksburg
+BluefieldWV|Bluefield
+White Sulphur SpringsWV|White Sulphur Springs
+Charles TownWV|Charles Town
+WilliamsonWV|Williamson
+WelchWV|Welch
+South CharlestonWV|South Charleston
+MoundsvilleWV|Moundsville
+New MartinsvilleWV|New Martinsville
+Eau ClaireWIUSA|Eau Claire
+BeloitWI|Beloit
+MiddletonWI|Middleton
+Wisconsin RapidsWI|Wisconsin Rapids
+RhinelanderWI|Rhinelander
+Sturgeon BayWI|Sturgeon Bay
+Two RiversWI|Two Rivers
+River FallsWI|River Falls
+PlattevilleWI|Platteville
+AlgomaWI|Algoma
+WaupunWI|Waupun
+AftonWY|Afton
+South FultonGA|South Fulton
+NewtownCTUSA|Newtown
+AnsoniaCTUSA|Ansonia
+SaralandAL|Saraland
+Loma LindaCAUSA|Loma Linda
+FairburnGA|Fairburn
+WellsburgWV|Wellsburg
+CharltonMA|Charlton
+HertfordNC|Hertford
+DundeeMI|Dundee
+East DundeeIL|East Dundee
+West DundeeIL|West Dundee
+GlenvilleWV|Glenville
+Boulder CreekCA|Boulder Creek
+Ninety SixSC|Ninety Six
+Cambridge SpringsPA|Cambridge Springs
+ManvilleNJ|Manville
+WalkersvilleMD|Walkersville
+MiddlesexNJ|Middlesex
+ByronGA|Byron
+PickensCITY|Pickens
+MercersburgPA|Mercersburg
+Stephens CityVA|Stephens City
+HadleyMA|Hadley
+HatfieldMA|Hatfield
+RobbinsvilleNJ|Robbinsville
+ThurmontMD|Thurmont
+Gas CityIN|Gas City
+MechanicvilleNY|Mechanicville
+SaukvilleWI|Saukville
+New ConcordOH|New Concord
+WheelersburgOH|Wheelersburg
+Mount AngelOR|Mount Angel
+WakarusaIN|Wakarusa
+BroctonCITY|Brocton
+PaxtonIL|Paxton
+PaxtangPA|Paxtang
+New LexingtonOH|New Lexington
+AnamosaIAUSA|Anamosa
+Sheboygan FallsWI|Sheboygan Falls
+HampdenME|Hampden
+SmithvilleTX|Smithville
+WintersvilleOH|Wintersville
+DuPontWA|DuPont
+New BuffaloMI|New Buffalo
+NewfaneNY|Newfane
+Marble HillMO|Marble Hill
+DraytonCITY|Drayton
+Great Neck PlazaNY|Great Neck Plaza
+ArcanumOH|Arcanum
+Pine LevelNC|Pine Level
+Coal ValleyIL|Coal Valley
+ElversonPA|Elverson
+BrookdaleSC|Brookdale
+TouchetWA|Touchet
+Temple CityCA|Temple City
+Elk Grove VillageIL|Elk Grove Village
+Melrose ParkIL|Melrose Park
+Rockville CentreNY|Rockville Centre
+CrystalMN|Crystal
+Columbia CityIN|Columbia City
+Hartford CityIN|Hartford City
+OrlandCA|Orland
+GroveOK|Grove
+Parma HeightsOH|Parma Heights
+Santa Rosa BeachFL|Santa Rosa Beach
+Riverdale ParkMD|Riverdale Park
+Plymouth MeetingPA|Plymouth Meeting
+Hastings-on-HudsonCITY|Hastings-on-Hudson
+Manchester-by-the-SeaMA|Manchester-by-the-Sea
+Diamond SpringsCA|Diamond Springs
+GrovesTX|Groves
+TorontoCITY|Toronto
+AustintownOH|Austintown
+Fort WashingtonMD|Fort Washington
+CharlestownMA|Charlestown
+LemontIL|Lemont
+DenvilleNJ|Denville
+BridgetownOH|Bridgetown
+Glenn DaleMD|Glenn Dale
+WeddingtonNC|Weddington
+Arizona CityAZ|Arizona City
+SalineMI|Saline
+MilanTN|Milan
+BaldwinsvilleNY|Baldwinsville
+HalifaxMA|Halifax
+GarnetCA|Garnet
+North SpringfieldVA|North Springfield
+PacificMO|Pacific
+AustellGA|Austell
+ViolaNY|Viola
+MechanicstownCITY|Mechanicstown
+ColumbianaOH|Columbiana
+North ManchesterIN|North Manchester
+Saint ClairsvilleOH|Saint Clairsville
+New BurlingtonOH|New Burlington
+Colorado CityAZ|Colorado City
+ColemanTX|Coleman
+GraysonKY|Grayson
+AlgonacMI|Algonac
+HardinMT|Hardin
+FranklintonLA|Franklinton
+Paw PawMI|Paw Paw
+Terra BellaCA|Terra Bella
+Mineral SpringsNC|Mineral Springs
+Shackle IslandTN|Shackle Island
+BartonWI|Barton
+New TownCITY|New Town
+Warm BeachWA|Warm Beach
+LomiraWI|Lomira
+StormstownPA|Stormstown
+PanhandleTX|Panhandle
+BronsonMI|Bronson
+PlattsburgMO|Plattsburg
+ThayerMO|Thayer
+AlsteadNH|Alstead
+New AthensIL|New Athens
+FrenchtownMT|Frenchtown
+South WhitleyIN|South Whitley
+Port EdwardsWI|Port Edwards
+Prairie CityIA|Prairie City
+RamseurNC|Ramseur
+FranklinvilleNY|Franklinville
+HatchNM|Hatch
+MarksMS|Marks
+OsburnID|Osburn
+GreeneNY|Greene
+MacArthurWV|MacArthur
+ShoshoneID|Shoshone
+MoodusCT|Moodus
+AnstedWV|Ansted
+WoxallPA|Woxall
+BarryIL|Barry
+MiamitownOH|Miamitown
+Melcher-DallasIA|Melcher-Dallas
+TownshendVT|Townshend
+La HarpeIL|La Harpe
+EstherMO|Esther
+PandoraOH|Pandora
+Ship BottomNJ|Ship Bottom
+Appleton CityMO|Appleton City
+Mound CityMO|Mound City
+TuscarawasOH|Tuscarawas
+BelfieldND|Belfield
+AshtonID|Ashton
+Mount IdaCITY|Mount Ida
+GreenburghNY|Greenburgh
+Saint CharlesMOUSA|Saint Charles
+HamdenCT|Hamden
+Mount ProspectIL|Mount Prospect
+SevernMD|Severn
+SheltonCTUSA|Shelton
+MarlboroNJ|Marlboro
+OakleyCA|Oakley
+Sun CityAZ|Sun City
+MattapanMA|Mattapan
+West TorringtonCT|West Torrington
+East FlorenceAL|East Florence
+WoodridgeIL|Woodridge
+North RidgevilleOH|North Ridgeville
+CheshireCT|Cheshire
+West Falls ChurchVA|West Falls Church
+NorwoodMA|Norwood
+Glen EllynIL|Glen Ellyn
+West ChicagoIL|West Chicago
+SpanawayWA|Spanaway
+BelmontCA|Belmont
+PrairievilleLA|Prairieville
+SaugusMA|Saugus
+Four CornersFL|Four Corners
+HuntleyIL|Huntley
+UniondaleNY|Uniondale
+KernersvilleNC|Kernersville
+DoltonIL|Dolton
+MiddleboroughMA|Middleborough
+WindhamCT|Windham
+PelhamAL|Pelham
+LincolniaVA|Lincolnia
+New BrightonMN|New Brighton
+MerrickNY|Merrick
+Sugar HillGA|Sugar Hill
+West PensacolaFL|West Pensacola
+South MilwaukeeWI|South Milwaukee
+PleasantvilleNJ|Pleasantville
+RotterdamNY|Rotterdam
+RamonaCA|Ramona
+OregonOH|Oregon
+LyndhurstNJ|Lyndhurst
+SeldenCITY|Selden
+Forest ParkGA|Forest Park
+HowardWI|Howard
+SilverdaleWA|Silverdale
+RutherfordNJ|Rutherford
+YorkvilleIL|Yorkville
+LimerickPA|Limerick
+TallmadgeOH|Tallmadge
+ImperialCA|Imperial
+HoldenMA|Holden
+Fairview HeightsIL|Fairview Heights
+New MilfordNJ|New Milford
+ShorewoodIL|Shorewood
+BethpageNY|Bethpage
+Prospect HeightsIL|Prospect Heights
+RooseveltNY|Roosevelt
+Floral ParkNY|Floral Park
+GrandvilleMI|Grandville
+La MarqueTX|La Marque
+WinderGA|Winder
+WestburyNY|Westbury
+AdelphiMD|Adelphi
+EllingtonCT|Ellington
+HollinsVA|Hollins
+Forrest CityAR|Forrest City
+GrovetonVA|Groveton
+Valle VistaCA|Valle Vista
+HopatcongNJ|Hopatcong
+FairviewNJ|Fairview
+Mount HollyNC|Mount Holly
+Five ForksCITY|Five Forks
+NorthbridgeMA|Northbridge
+Rocky PointNY|Rocky Point
+King CityCA|King City
+Forest CityFL|Forest City
+SharonvilleOH|Sharonville
+West RichlandWA|West Richland
+Port OrchardWA|Port Orchard
+JerichoNY|Jericho
+RidgeNY|Ridge
+Red HillSC|Red Hill
+CarriereMS|Carriere
+FostoriaOH|Fostoria
+WaylandMA|Wayland
+Saddle BrookNJ|Saddle Brook
+CommerceCA|Commerce
+MedwayMA|Medway
+ShilohIL|Shiloh
+New KensingtonPA|New Kensington
+LilburnGA|Lilburn
+Cedar GroveNJ|Cedar Grove
+Spring CreekNV|Spring Creek
+TimberlakeVA|Timberlake
+ChoctawOK|Choctaw
+Mount SinaiNY|Mount Sinai
+LeedsAL|Leeds
+TerryvilleNY|Terryville
+Florham ParkNJ|Florham Park
+SomersworthNH|Somersworth
+MacedoniaOH|Macedonia
+Lexington ParkMD|Lexington Park
+RehobothMA|Rehoboth
+MendotaCA|Mendota
+D'IbervilleMS|D'Iberville
+Jefferson HillsPA|Jefferson Hills
+MagaliaCA|Magalia
+MerriamKS|Merriam
+Lake GroveNY|Lake Grove
+White HouseTN|White House
+HaysvilleKS|Haysville
+North SmithfieldRI|North Smithfield
+River ForestIL|River Forest
+JeffersonLA|Jefferson
+NewmanCA|Newman
+Highland CityFL|Highland City
+LindonUT|Lindon
+FarmersvilleCA|Farmersville
+CrestlineCA|Crestline
+WintonCA|Winton
+DentOH|Dent
+VermilionOH|Vermilion
+KinnelonNJ|Kinnelon
+Shasta LakeCA|Shasta Lake

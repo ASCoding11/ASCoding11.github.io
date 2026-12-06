@@ -2,29 +2,63 @@ list: spanish
 # Curated answers for the list "spanish" (bank file l-spanish.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   44 | Name a Spanish-speaking country
-# One answer per line, in any spelling the list accepts (node tools/curate.js show spanish prints them).
+# A closed set of 21: the twenty countries where Spanish is an official language, and Puerto Rico (a US
+# territory, but one of the first answers an American crowd gives, so it counts). 18 are on the said list; the
+# three almost nobody reaches are the gems.
 # Then: node tools/curate.js check spanish
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The two everyone starts with, then the big South American name.
+mexico
+spain
+argentina
+--- 3
+# Countries an American hears about all the time: music, football, holidays, the news, the family next door.
+colombia
+cuba
+peru
+chile
+puerto rico
+venezuela
+costa rica
+--- 10
+# Central America and the Caribbean come before the quiet middle of South America for this crowd.
+guatemala
+dominican republic
+ecuador
+el salvador
+honduras
+panama
+bolivia
+nicaragua
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: a closed set. Equatorial Guinea is the quiz-lover's pick, but far too few players know it for a lure.
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The only Spanish-speaking country in Africa, and the two small South American neighbours a crowd forgets.
+equatorial guinea
+paraguay
+uruguay
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing else: the three deep members are the gems.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Other names for answers the list has: the country's own name, the initials people use, and the misspellings of
+# the three gems (a typo is only forgiven by itself for answers on the said list).
+spain|espana
+mexico|mejico
+colombia|columbia
+dominican republic|dr|republica dominicana|dom rep
+puerto rico|pr
+equatorial guinea|guinea ecuatorial|equitorial guinea|ecuatorial guinea|equatorial guniea
+paraguay|paraguai|paraquay|parguay
+uruguay|urugay|uruguai|urguay
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Nothing to drop: every answer is hand-written.
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# Nothing to rename.

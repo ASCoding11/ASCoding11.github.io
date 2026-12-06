@@ -1,0 +1,116 @@
+list: capital_not_biggest
+# Curated answers for the list "capital_not_biggest" (bank file l-capital_not_biggest.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   428 | Name a capital city that is not its country's biggest city
+# One answer per line, in any spelling the list accepts (node tools/curate.js show capital_not_biggest prints them).
+# Then: node tools/curate.js check capital_not_biggest
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# The crowd: mostly Americans, so Washington first, then the two capitals everyone learns as a trick question
+# (not Sydney, not Toronto). After that come the other well-known "it isn't the famous city" capitals, then the
+# big countries people check in their heads (China, India), then the capitals only people who learned them know.
+# A closed set of about 45, so nearly all of it is ranked; the bottom of the order is under [gem] and in the
+# notes under [deep].
+Washington
+Canberra
+Ottawa
+--- 3
+Brasilia
+Ankara
+Wellington
+Bern
+Beijing
+New Delhi
+Abu Dhabi
+--- 10
+Pretoria
+Hanoi
+Abuja
+Rabat
+Islamabad
+Cape Town
+Edinburgh
+Manila
+La Paz
+Quito
+Dodoma
+Sucre
+Yamoussoukro
+Valletta
+Vaduz
+Belmopan
+Yaounde
+San Marino
+Port of Spain
+Porto-Novo
+--- 30
+Banjul
+Malabo
+Mbabane
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The two show-off capitals of every geography quiz: the empty new capital of Myanmar and the renamed one of
+# Kazakhstan.
+Naypyidaw
+Astana
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# South Africa's third capital, Sri Lanka's official one (not Colombo), and Palau's, the least populated
+# capital of any country.
+Bloemfontein
+Sri Jayawardenepura Kotte
+Ngerulmud
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to list. Deep without a line: Gitega and Palikir (weight 2), and the adds Lobamba, Yaren, Taipei and
+# Ciudad de la Paz. With the three gems that is nine deep answers, a fifth of the set.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# --- capitals the list left out
+# South Africa has three capitals and Johannesburg is bigger than all of them.
+Cape Town
+Bloemfontein|Bloemfontain|Bloemfontien|Blomfontein|Mangaung
+# Ecuador: Guayaquil is bigger (2022 census).
+Quito
+# The Gambia: Serekunda is many times bigger.
+Banjul
+# Sri Lanka's official capital, next door to the much bigger Colombo.
+Sri Jayawardenepura Kotte|Kotte|Sri Jayawardenepura|Jayawardenepura Kotte|Jayawardenepura|Sri Jayewardenepura Kotte|Sri Jayawardenapura Kotte|Sri Jayawardenapura
+# Eswatini's royal and legislative capital (Mbabane is the administrative one; Manzini is the biggest town).
+Lobamba
+# Scotland is a country (the game's own Europe list accepts it) and Glasgow is bigger.
+Edinburgh|Edinborough|Edinburg
+# Nauru has no official capital; Yaren is the one every atlas gives, and it is not the most populated district.
+Yaren|Yaren District
+# Taiwan (the game's Asia list accepts it): New Taipei, Taichung and Kaohsiung all have more people.
+Taipei|Taibei
+# Equatorial Guinea's new capital on the mainland (named capital in January 2026); Bata is the biggest city.
+Ciudad de la Paz|Oyala|Djibloho
+# --- other names people use for answers the list has
+Washington|District of Columbia
+Bern|Berna
+Beijing|Pekin
+New Delhi|Nueva Delhi
+Pretoria|Tshwane
+Yamoussoukro|Yamusukro|Yamasukro
+Valletta|La Valletta|La Valeta
+San Marino|City of San Marino|San Marino City|Citta di San Marino
+Ngerulmud|Melekeok|Ngerulmund|Ngerelmud
+Port of Spain|Puerto Espana
+Naypyidaw|Nay Pyi Daw
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Nothing: every answer here was written by hand.
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+Washington|Washington, D.C.

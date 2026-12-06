@@ -2,29 +2,70 @@ list: med_coast
 # Curated answers for the list "med_coast" (bank file l-med_coast.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   360 | Name a country with a coast on the Mediterranean Sea
-# One answer per line, in any spelling the list accepts (node tools/curate.js show med_coast prints them).
+# A closed set of 22 (21 UN members and Palestine, whose coast is the Gaza Strip). The Adriatic, Aegean and Ionian
+# count as parts of the Mediterranean. Eighteen are on the said list; the four that people rarely think of are the
+# deep end (three gems and one deep).
+# Left out on purpose: Portugal, Jordan, Bulgaria, Serbia, North Macedonia (no Mediterranean coast), the United
+# Kingdom (only through Gibraltar and the bases on Cyprus, which are territories), Gibraltar, Gaza and Northern
+# Cyprus (not countries), Monte Carlo and Tunis (a district and a city).
 # Then: node tools/curate.js check med_coast
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The holiday three first: "Mediterranean" means Italy, Greece and Spain to nearly everybody.
+italy
+greece
+spain
+--- 3
+france
+egypt
+turkey
+morocco
+croatia
+israel
+# Malta is "the island in the Mediterranean", so it is said more than the long North African coasts.
+malta
+--- 10
+cyprus
+libya
+tunisia
+algeria
+lebanon
+monaco
+syria
+albania
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: on a set this small the clever picks (Malta, Cyprus, Monaco) sit where they really fall on the said list.
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The short coasts at the top of the Adriatic that people forget: Bosnia's 20 km at Neum, Slovenia's 47 km around
+# Koper and Piran, Montenegro's Bay of Kotor.
+bosnia and herzegovina
+slovenia
+montenegro
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Palestine (right, through the Gaza Strip, but almost nobody types it) is a weight-2 answer that no line above
+# names, so it is deep (90) without a line here.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Other names people type. Local names that are unmistakable, the usual abbreviation for Bosnia, and the formal
+# names of Palestine.
+italy|italia
+spain|españa|espana
+greece|hellas
+croatia|hrvatska
+morocco|maroc
+monaco|monoco
+bosnia and herzegovina|bih|herzegovina
+Palestine|state of palestine|palestinian territories|palestinian territory
+montenegro|crna gora
+# The game only guesses at misspellings of said answers, so the likely slips in the four deep ones are written out.
+slovenia|slovania|slovenija|slovinia|slovena|sloveina|solvenia|slovenea|slovenya
+montenegro|montenagro|montengro|montenegero|montinegro|montenigro|montnegro|monetnegro|montenegrow
+bosnia and herzegovina|bosnia and herzgovina|bosnia and herzogovina|bosnia and hertzegovina|bosnia and herzagovina|bosnia and herzigovina|bosnia and herzegovnia|bosnia and herzegovena|bosnia and herzegovinia|bosnia hercegovina|bosnia herzgovina|bosnia herzogovina|bosnia hertzegovina|bosnia herzagovina|bosnia i hercegovina|bosna i hercegovina|bosna|bosina
+Palestine|palestein|palastine|palistine|palestina|palestin|pallestine|palestien|palestene|palastein
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

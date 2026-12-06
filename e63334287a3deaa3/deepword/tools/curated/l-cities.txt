@@ -1,0 +1,750 @@
+list: cities
+# Curated answers for the list "cities" (bank file l-cities.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   11 | Name a big city anywhere in the world
+# The list "allcities" (Name a city that starts with S / B / M) is built from this one and others, so every line
+# here has to be a real city.
+# Then: node tools/curate.js check cities
+
+[said]
+# What a mostly American crowd types, most said first: home first (New York far ahead), then the world's famous
+# giants. "Big" pulls Tokyo, Beijing, Shanghai and Mexico City up, and pushes pretty but small places down.
+new york
+tokyo
+london
+--- 3
+los angeles
+paris
+chicago
+beijing
+shanghai
+mexico city
+hong kong
+--- 10
+mumbai
+sydney
+dubai
+moscow
+rome
+berlin
+delhi
+toronto
+houston
+seoul
+sao paulo
+miami
+singapore
+cairo
+rio de janeiro
+las vegas
+san francisco
+istanbul
+# The two "clever" giants: plenty of people reach for them because they sound rare.
+lagos
+jakarta
+--- 30
+# Past here every answer scores the same (Deep water), so the order only matters for lists built from this one.
+madrid
+barcelona
+bangkok
+boston
+dallas
+washington
+seattle
+amsterdam
+philadelphia
+atlanta
+buenos aires
+melbourne
+phoenix
+vancouver
+montreal
+johannesburg
+denver
+san diego
+detroit
+cape town
+athens
+dublin
+vienna
+manila
+metro manila
+austin
+munich
+milan
+venice
+lisbon
+prague
+osaka
+nashville
+new orleans
+orlando
+portland
+kyoto
+san antonio
+havana
+lima
+bogota
+st petersburg
+minneapolis
+pittsburgh
+cleveland
+baltimore
+manchester
+st. louis
+saint louis
+kansas city
+charlotte
+liverpool
+edinburgh
+brussels
+copenhagen
+stockholm
+florence
+budapest
+zurich
+tehran
+baghdad
+kuala lumpur
+taipei
+bangalore
+kolkata
+nairobi
+casablanca
+auckland
+santiago
+glasgow
+birmingham
+indianapolis
+columbus
+salt lake city
+honolulu
+sacramento
+san jose
+tampa
+cincinnati
+milwaukee
+memphis
+oklahoma city
+hamburg
+frankfurt
+naples
+warsaw
+oslo
+helsinki
+geneva
+kyiv
+jerusalem
+riyadh
+abu dhabi
+doha
+mecca
+hanoi
+ho chi minh city
+ottawa
+calgary
+louisville
+raleigh
+jacksonville
+fort worth
+el paso
+tucson
+albuquerque
+omaha
+buffalo
+anchorage
+marseille
+lyon
+nice
+seville
+valencia
+porto
+krakow
+cologne
+koln
+reykjavik
+tel aviv
+kabul
+damascus
+beirut
+islamabad
+chennai
+hyderabad
+kathmandu
+wuhan
+pyongyang
+ulaanbaatar
+ulan bator
+timbuktu
+marrakech
+addis ababa
+accra
+brisbane
+perth
+guadalajara
+cancun
+tijuana
+caracas
+brasilia
+medellin
+panama city
+san juan
+kingston
+edmonton
+quebec city
+quebec
+winnipeg
+newark
+oakland
+leeds
+belfast
+cardiff
+bristol
+newcastle upon tyne
+sheffield
+bucharest
+belgrade
+ankara
+alexandria
+algiers
+tunis
+tripoli
+khartoum
+dakar
+mogadishu
+dar es salaam
+luanda
+durban
+pretoria
+abuja
+kampala
+adelaide
+canberra
+wellington
+yokohama
+hiroshima
+nagasaki
+busan
+macau
+chengdu
+nanjing
+xian
+nagoya
+sapporo
+phnom penh
+yangon
+colombo
+jaipur
+pune
+agra
+quito
+montevideo
+la paz
+monterrey
+acapulco
+santo domingo
+cartagena
+turin
+rotterdam
+minsk
+sofia
+zagreb
+stuttgart
+dusseldorf
+antwerp
+bordeaux
+salzburg
+riga
+tallinn
+sarajevo
+genoa
+bologna
+malaga
+bilbao
+dresden
+nuremberg
+odesa
+vladivostok
+bratislava
+the hague
+amman
+kuwait city
+jeddah
+aleppo
+medina
+baku
+kigali
+harare
+rabat
+fez
+fes
+tangier
+mombasa
+chiang mai
+kobe
+hangzhou
+harbin
+volgograd
+kazan
+sochi
+nottingham
+leicester
+halifax
+gold coast
+christchurch
+virginia beach
+long beach
+fresno
+tulsa
+wichita
+richmond
+boise
+reno
+des moines
+little rock
+baton rouge
+madison
+charleston
+guatemala city
+san salvador
+cusco
+port-au-prince
+
+[lure]
+# None. The megacities people reach for to look clever (Mumbai, Sao Paulo, Lagos, Jakarta) are on the said list
+# where they fall.
+
+[gem]
+# Eight of the biggest cities on Earth that almost nobody in this crowd thinks of: each has well over ten
+# million people in its urban area, and a player who follows the news or has family there can land on one.
+chongqing
+kinshasa
+dhaka
+lahore
+tianjin
+guangzhou
+shenzhen
+karachi
+
+[deep]
+# Nothing to write here: no hand-written answer of weight 3 to 5 is left off the said list. The hand-written
+# answers of weight 1 that are not named above (Bruges) are deep already.
+
+[add]
+# Big cities the list did not have.
+Brasília|brasilia|brasilia df
+Mendoza|mendoza argentina
+Kherson
+# The English name, where the list only had the local one, and the local name where it only had the English.
+makkah|mecca|mekka|meca
+macau|macao
+turin|torino
+genoa|genova
+prague|praha
+vienna|wien
+munich|munchen
+florence|firenze
+venice|venezia
+lisbon|lisboa
+warsaw|warszawa
+moscow|moskva
+brussels|bruxelles
+antwerp|antwerpen|anvers
+geneva|geneve
+bruges|brugge
+mexico city|ciudad de mexico
+new york|nueva york
+ulaanbaatar|ulan bataar|ulaan baatar|ulan batar|ulaanbator
+nizhny novgorod|nizhni novgorod|gorky
+rostov-on-don|rostov
+cluj-napoca|cluj
+# Older names people still use.
+st petersburg|leningrad|petrograd
+odesa|odessa
+chennai|madras
+yangon|rangoon
+busan|pusan
+cusco|cuzco
+gdańsk|danzig
+wrocław|breslau
+kaliningrad|konigsberg|koenigsberg
+kinshasa|leopoldville
+chongqing|chungking
+istanbul|byzantium
+kharkiv|kharkov
+visakhapatnam|vizag
+# Nicknames and short forms.
+chicago|chi town|chitown|windy city
+los angeles|city of angels
+detroit|motor city|motown
+boston|beantown
+nashville|music city
+oklahoma city|okc
+indianapolis|indy
+kansas city|kc
+jacksonville|jax
+cincinnati|cincy
+johannesburg|jozi
+pittsburgh|pittsburg
+# The game only forgives typos in answers on the said list. The eight gems are the hardest of the megacities to
+# spell, so their likely misspellings are written out.
+chongqing|chongquing|chonqing|chongking|chonquing|chongching|chongqin|chongqung|chongqinq|chong ching|chongqing china
+guangzhou|guangzou|guanzhou|guangzho|gaungzhou|guangchou|guangzhuo|gwangzhou|guangjou|guang zhou|guangzhou china
+shenzhen|shenzen|shenzhin|shenzehn|shenjen|schenzhen|shenzhan|shen zhen|shenzhen china|senzhen|shenzheng
+tianjin|tianjing|tainjin|tianjn|tianjian|tianjin china|tienjin|tian jin
+kinshasa|kinshasha|kinsasha|kinshassa|kinshaza|kinsasa|kinshasa congo|kinshasa drc
+lahore|lahor|lahour|lahore pakistan|lahorr|lahoor
+dhaka|dakha|dhakka|dakka|dhaka bangladesh|daka|dhaca|dahka
+karachi|karachee|karanchi|krachi|karachi pakistan|karaci|karachie
+
+[drop]
+# Boroughs and districts of New York and London: parts of a city, not cities.
+Queens
+Brooklyn
+Manhattan
+The Bronx
+Staten Island
+Barking
+Archway
+Islington
+Bexley
+Sutton
+Croydon
+Ilford
+Enfield Town
+City of Westminster
+# Arrondissements of Paris.
+Paris 15 Vaugirard
+Paris 20 Ménilmontant
+Paris 18 Buttes-Montmartre
+Paris 13 Gobelins
+Paris 19 Buttes-Chaumont
+Paris 16 Passy
+Paris 17 Batignolles-Monceau
+# Whole metropolitan areas, provinces and counties.
+New York metropolitan area
+Greater Buenos Aires
+Metropolis of Lyon
+Tri-Cities
+Phrae province
+Bandundu Province
+Longling County
+Pingwu County
+# Cities that no longer exist under that name, and a township on Long Island that shares a name with one.
+East Berlin
+Tenochtitlan
+Babylon
+# Unincorporated places, neighbourhoods and former cities that are now part of another city.
+Paradise
+Sunrise Manor
+Spring Valley
+Cypress
+Meads
+East Chattanooga
+Altona
+Nepean
+Etobicoke
+Lander
+Minamirinkan
+Plano Piloto
+Barra da Tijuca
+Sadr City
+Batu Caves
+Benfica
+Ciudad Lineal
+Mokotów
+Praga Południe
+Novi Beograd
+Zemun
+Santa Anita - Los Ficus
+Arroyo Naranjo
+San Miguel del Padrón
+Fontanar
+Tempe Junction
+# Villages and small towns that the data took for cities.
+Kurów
+Końskowola
+Uetersen
+Montsoreau
+Almazán
+Monzón
+Siligo
+# A second, clumsier entry for a city or district the list already has, where nothing is lost by dropping it.
+Buraydah, Saudi Arabia
+Ontario
+Nada
+Tottori-shi
+Kamensk-Uralsky
+Yuen Long San Hui
+Yuen Long Kau Hui
+Thiès Nones
+Raurkela Industrial Township
+# Districts of Shanghai and Beijing.
+Pudong
+Minhang
+Songjiang
+Jiading
+Xuhui
+Yangpu
+Putuo
+Qingpu
+Jinshan
+Hongkou
+Huangpu
+Chongming
+Mentougou
+Tanggu
+# Districts of Istanbul, Ankara, Izmir, Bursa, Antalya and Denizli.
+Esenyurt
+Küçükçekmece
+Bağcılar
+Bahçelievler
+Ümraniye
+Üsküdar
+Esenler
+Kadıköy
+Sancaktepe
+Sultangazi
+Maltepe
+Beylikdüzü
+Ataşehir
+Sultanbeyli
+Fatih
+Şişli
+Sarıyer
+Zeytinburnu
+Beykoz
+Beşiktaş
+Başakşehir
+Arnavutköy
+Büyükçekmece
+Çankaya
+Karabağlar
+Bornova
+Konak
+Karşıyaka
+Çiğli
+Nilüfer
+Muratpaşa
+Merkezefendi
+# Boroughs of Mexico City.
+Iztapalapa
+Coyoacán
+Tlalpan
+Xochimilco
+Azcapotzalco
+Miguel Hidalgo
+Iztacalco
+Tláhuac
+Magdalena Contreras
+Delegación Cuajimalpa de Morelos
+# Districts and new towns of Hong Kong.
+Tuen Mun
+Sha Tin
+Sham Shui Po
+Wong Tai Sin
+Kowloon City
+Tseung Kwan O
+Kwai Chung
+Tsuen Wan
+Tin Shui Wai
+Tai Po
+Fanling
+Ma On Shan
+Yuen Long
+Tsing Yi Town
+Wan Chai
+# Wards of Tokyo.
+Kotō
+Katsushika
+Shinagawa
+Minato
+Nakano
+Chūō
+# Districts of Hanoi, Ho Chi Minh City and Da Nang, and Vietnamese townships.
+Quận Mười
+Quận Mười Một
+Quận Sáu
+Quận Ba
+Quận Bốn
+Quận Năm
+Đống Đa
+Long Bien
+Hai Bà Trưng
+Cầu Giấy
+Thanh Xuân
+Bắc Từ Liêm
+Gia Lâm
+Ba Vì
+Ba Dinh
+Tây Hồ
+Thanh Khê
+Thị Trấn Đông Triều
+Thị Trấn Đại Từ
+Thị Trấn Thuận Châu
+# Districts of Luanda, Lagos and Abidjan.
+Kikolo
+Maianga
+Talatona
+Cazenga
+Camama
+Hoji ya Henda
+Kilamba
+Mulenvos
+Calumbo
+Ramiros
+Samba
+Sambizanga
+Rangel
+Agege
+Ajegunle
+Obalende
+Alimosho
+Akowonjo
+Mushin
+Surulere
+Oshodi
+Shomolu
+Abobo
+Koumassi
+Marcory
+# Suburbs and housing estates around Kuala Lumpur, Johor Bahru and Penang, and Singapore's new towns.
+Kampung Baru Subang
+Bukit Rahman Putra
+Kota Damansara
+Taman Petaling
+Kampung Kangkar Teberau
+Kampung Larkin Lama
+Selayang Baru Utara
+Bandar Seri Alam
+Bandar Utama
+Bukit Jalil
+Bandar Tasik Puteri
+Setia Alam
+Wangsa Maju
+Setapak
+Pelentong
+Mukim Pulai
+Paya Terubong
+Bedok New Town
+Ulu Bedok
+Sengkang New Town
+Jurong Town
+Jurong West
+Woodlands
+Yishun New Town
+Choa Chu Kang New Town
+Ang Mo Kio New Town
+Punggol
+# Districts of Bangkok, Dhaka and Yangon.
+Bang Khae
+Sai Mai
+Khlong Sam Wa
+Lat Krabang
+Watthana
+Chatuchak
+Bang Khun Thian
+Nong Chok
+Nong Khaem
+Ban Khlong Prawet
+Mohammadpur
+Kafrul
+Motijheel
+Paltan
+Hlaingthaya
+Insein
+# Parts of Delhi, Hyderabad, Mumbai, Chennai and Visakhapatnam.
+Najafgarh
+Narela
+Nāngloi Jāt
+Kirāri Sulemānnagar
+Sultan Pur Majra
+Bhālswa Jahangirpur
+Dalūpura
+Hashtsāl
+Deoli
+Kukatpally
+Lal Bahadur Nagar
+Quthbullapur
+Serilingampalle
+Malkajgiri
+Borivli
+Ambattur
+Gajuwaka
+# Barangays (neighbourhoods) of Philippine cities.
+Commonwealth
+Bagong Silang
+Mansilingan
+Mantampay
+Malingao
+Budta
+Panalanoy
+# One spelling of an answer that is an ordinary word or another city's misspelling, so that a slip does not count as a city.
+krasnoyarsk|krasnodor
+edinburgh|dinedin
+beijing|chi
+lima|lime
+perth|pert
+lyon|lion
+amsterdam|adam
+genoa|genes
+leeds|lids
+raleigh|roles
+changsha|tan
+asunción|assumption
+gold coast|gold
+diyarbakır|amid
+qods|gods
+bari|barium
+bari|bare
+douala|dual
+qinzhou|chin
+loni|lone
+al ain|spring
+henderson|basic
+touba|tuba
+homs|hems
+vitória|tunas
+kalemyo|kale
+little rock|acropolis
+cuenca|cue
+groningen|grins
+wanning|manning
+thiès|ties
+tallahassee|newton
+tallahassee|newtown
+toruń|torn
+annaba|bone
+tarsus|tars
+lutsk|luck
+pandi|panda
+munger|manger
+manisa|magnesia
+puri|juggernaut
+escondido|apex
+gilgit|gilt
+lashkargah|bust
+floridablanca|florida
+hamilton|tron
+columbus|franklin
+nizhny novgorod|nino
+
+[show]
+# The name English speakers use, without the region tacked on.
+makkah|Mecca
+qods|Karaj
+chihuahua city|Chihuahua
+kochi kochi|Kochi
+leon guanajuato|León
+mianzhu deyang sichuan|Mianzhu
+ota gunma|Ōta
+colon panama|Colón
+bayda libya|Bayda
+nogales sonora|Nogales
+joetsu niigata|Jōetsu
+zamora michoacan|Zamora
+sakaka saudi arabia|Sakaka
+magugpo poblacion|Tagum
+kandahar|Kandahar
+herat|Herat
+aswan|Aswan

@@ -2,29 +2,73 @@ list: euro_countries
 # Curated answers for the list "euro_countries" (bank file l-euro_countries.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   356 | Name a country where people pay in euros
-# One answer per line, in any spelling the list accepts (node tools/curate.js show euro_countries prints them).
+# A closed set of 27: the 21 members of the euro area (Bulgaria joined on 1 January 2026), the four microstates
+# that mint their own euro coins (Andorra, Monaco, San Marino, Vatican City) and the two that simply use it
+# (Montenegro, Kosovo). Fewer than 30 answers, so there is no Deep water band: the five that people genuinely
+# rarely say are the Abyss, and three of them are the gems.
 # Then: node tools/curate.js check euro_countries
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The holiday countries first: a mostly American crowd thinks of Paris, Germany and Rome before Spain.
+france
+germany
+italy
+--- 3
+spain
+ireland
+greece
+portugal
+netherlands
+belgium
+austria
+--- 10
+# From here on people are hunting for one the others will not say, or are less sure the country has the euro.
+finland
+malta
+croatia
+cyprus
+estonia
+slovakia
+slovenia
+lithuania
+latvia
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" small ones that lots of players reach for.
+vatican city
+luxembourg
+monaco
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Not in the European Union at all, yet the euro is the money in the shops; and the old republic inside Italy.
+montenegro
+kosovo
+san marino
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to list: Andorra (a map-lover's answer) and Bulgaria (it only switched from the lev in 2026, and few
+# players know yet) were hand-written as rare, so they are deep already: the Abyss, with the three gems.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Local, Spanish and formal names people type, and the homophone children write for Greece. (Alemania and
+# Irlanda are left out on purpose: they made the game offer Germany for a typed Albania, and Ireland for
+# Islandia, the Spanish for Iceland.)
+germany|deutschland
+france|francia
+spain|espana
+italy|italia
+greece|grecia|hellas|grease
+ireland|irish republic|southern ireland
+netherlands|nederland|holanda
+belgium|belgique|belgie|belgica
+austria|osterreich
+luxembourg|luxemburgo
+slovakia|slovak republic
+cyprus|republic of cyprus
+vatican city|vatican city state|vatican state
+# Misspellings of a deep one (the game only guesses at answers people know).
+kosovo|kosova|kosavo|kosvo|cosovo
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

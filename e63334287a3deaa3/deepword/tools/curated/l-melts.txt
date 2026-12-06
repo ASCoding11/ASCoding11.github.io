@@ -2,29 +2,231 @@ list: melts
 # Curated answers for the list "melts" (bank file l-melts.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   636 | Name something that melts
-# One answer per line, in any spelling the list accepts (node tools/curate.js show melts prints them).
+# A subjective list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
 # Then: node tools/curate.js check melts
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The freezer and the kitchen first, then the winter things, then what melts only in a fire.
+ice
+ice cream
+chocolate
+--- 3
+snow
+butter
+cheese
+candle
+popsicle
+snowman
+icicle
+--- 10
+marshmallow
+crayon
+glacier
+iceberg
+snowflake
+frost
+snowball
+plastic
+metal
+lava
+gold
+sugar
+caramel
+slushie
+frozen yogurt
+lipstick
+ice cap
+jelly
+margarine
+milkshake
+--- 30
+# Said, but by few (70).
+sorbet
+hail
+ice sculpture
+lip balm
+lard
+glass
+snow cone
+igloo
+gelato
+sherbet
+froyo
+chapstick
+fudge
+toffee
+silver
+iron
+steel
+copper
+whipped cream
+cream
+frosting
+icing
+honey
+gummy bear
+lollipop
+candy floss
+soap
+rubber
+tar
+lead
+tin
+asphalt
+coconut oil
+hot glue
+glue stick
+sleet
+ice rink
+snow fort
+ice pack
+frozen pizza
+frozen peas
+gelatin
+gummies
+styrofoam
+record
+sea ice
+aluminum
+fat
+hard candy
+peanut butter
+frozen food
+rock
+sand
+plastic toy
+snowdrift
+frozen lake
+shaved ice
+bronze
+brass
+chewing gum
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The witty answer (a heart melts), the film answer (the witch who melts) and the science-video answer (the metal
+# that melts in your hand): each feels clever and each is what lots of clever players say.
+heart
+wicked witch
+gallium
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, deep, and each one makes a player say "oh, of course".
+permafrost
+solder
+beeswax
+cocoa butter
+sealing wax
+nuclear reactor
+tallow
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# (every hand-written answer of weight 3 to 5 is on the said list)
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# One more name for an answer the list has. A kind of a common answer is a spelling of it, so "mozzarella" scores
+# as cheese does and "ice cream sandwich" as ice cream does, instead of turning into Abyss answers.
+ice|ice block|block of ice|crushed ice
+ice cream|ice cream cone|ice cream sandwich|ice cream cake|ice cream bar|soft serve|sundae|ice cream sundae|choc ice
+chocolate|chocolate bar|chocolate chips|chocolate chip|candy bar|milk chocolate|white chocolate|dark chocolate|easter egg|chocolate bunny|chocolate truffle
+cheese|mozzarella|cheddar|american cheese|string cheese|cheese slice|raclette|brie|swiss cheese|melted cheese
+butter|stick of butter|butter stick
+popsicle|freeze pop|freezie|ice pole|paleta
+snowman|snowmen|olaf|frosty|frosty the snowman
+candle|birthday candle|tealight|tea light
+sealing wax|wax seal
+slushie|slush|slurpee
+frozen yogurt|frozen yoghurt
+sugar|brown sugar|sugar cube
+frosting|buttercream
+crayon|wax crayon|oil pastel
+asphalt|blacktop|tarmac|bitumen
+tar|pitch
+lava|magma|molten rock
+record|vinyl record
+vinyl|pvc
+gummy bear|gummy worm|gummy worms
+ice cap|polar ice|arctic ice|arctic|north pole|antarctica|antarctic ice
+sea ice|pack ice|ice floe|ice floes
+frost|hoarfrost|hoar frost
+ice sculpture|ice statue|ice carving
+snow fort|snow castle
+ice rink|skating rink
+hot glue|glue|hot glue stick
+lollipop|sucker
+paraffin|paraffin wax
+plastic|plastic bottle|plastic bag|plastic wrap|plastic cup|plastic spoon|plastic fork
+# Answers the list was missing. Each one really does melt (goes from solid to liquid when it warms up), or, like
+# the witch, is famous for it. Left out on purpose: dry ice (it turns straight to gas), salt, a tire (it burns),
+# a cough drop or a bath bomb (they dissolve), mercury (liquid already).
+Tallow|beef tallow
+Suet
+Bacon grease|bacon fat
+Duck fat|goose fat
+Schmaltz|chicken fat
+Dripping|beef dripping
+Fat|animal fat|grease
+Shea butter
+Peanut butter
+Chocolate spread|hazelnut spread
+Butterscotch
+Hard candy|boiled sweet|boiled sweets|candy|sweets
+Candy cane
+Jelly beans|jelly bean
+Aspic
+Ganache
+Fudge pop|fudgsicle
+Shaved ice|shave ice|kakigori
+Italian ice|water ice
+Granita
+Frozen custard
+Frozen lemonade
+Frozen food|frozen dinner|frozen meat|frozen vegetables|frozen chicken
+Ice shelf
+Ice sheet
+Frozen lake|frozen pond|frozen river
+Snowdrift|snowbank|snow bank|snow pile|snow drift
+Snowpack
+Black ice
+Ice hotel|ice castle|ice palace
+Wax melt|wax melts|wax tart
+Wax figure|waxwork|wax statue
+Surf wax|ski wax
+Pomade|hair wax
+Shoe polish
+Deodorant|stick deodorant
+Petroleum jelly|vaseline
+Makeup|make up|cosmetics
+Plasticine|modelling clay|modeling clay
+Chewing gum|gum|bubble gum
+Aluminum|aluminium|aluminum foil|tinfoil
+Zinc
+Bronze
+Brass
+Pewter
+Platinum
+Nickel
+Titanium
+Tungsten
+Gallium
+Cesium|caesium
+Rubidium
+Sodium
+Potassium
+Indium
+Bismuth
+Coin|penny|coins
+Jewelry|jewellery|ring|gold ring|necklace
+Wire|copper wire
+Tin can|can|soda can|aluminum can
+Rock|stone|rocks
+Sand
+Plastic toy|toy|action figure|toy soldier|army man|lego
+Polyester
+Acrylic
+Polyethylene|polythene
+Nuclear reactor|reactor|reactor core|nuclear fuel
+Wicked Witch|wicked witch of the west|witch
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

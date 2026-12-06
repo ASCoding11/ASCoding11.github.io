@@ -2,29 +2,118 @@ list: landlocked
 # Curated answers for the list "landlocked" (bank file l-landlocked.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   43 | Name a landlocked country
-# One answer per line, in any spelling the list accepts (node tools/curate.js show landlocked prints them).
+# A closed set of 45 (the 44 landlocked UN members and observers, and Kosovo). 36 are on the said list; the nine
+# that people genuinely do not come up with are the deep end (six under [deep], three under [gem]).
 # Then: node tools/curate.js check landlocked
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Switzerland is the textbook answer. Austria comes with it; Mongolia is the one a map makes obvious.
+switzerland
+austria
+mongolia
+--- 3
+# The famous facts: Nepal in the Himalayas, Bolivia and its lost coast (with Paraguay, the only two in South
+# America), Afghanistan from the news, the middle of Europe, and "the biggest landlocked country".
+nepal
+bolivia
+afghanistan
+hungary
+paraguay
+czech republic
+kazakhstan
+--- 10
+# Small rich Europe, the middle of Africa, and the "clever" small ones a player hunting for a rare country
+# reaches for (Vatican City, Liechtenstein, Lesotho, Andorra, Bhutan): in a closed set they go where they fall.
+luxembourg
+vatican city
+chad
+ethiopia
+serbia
+liechtenstein
+uganda
+laos
+zimbabwe
+slovakia
+uzbekistan
+zambia
+rwanda
+belarus
+botswana
+lesotho
+mali
+bhutan
+niger
+andorra
+--- 30
+san marino
+kyrgyzstan
+armenia
+tajikistan
+moldova
+turkmenistan
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: a closed set. The clever picks are ranked on the said list where a crowd really puts them.
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Three of the forgotten nine that a player with a good map in their head can still reach.
+burkina faso
+eswatini
+malawi
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# The members almost nobody types: long names, new countries, a country most people do not think of as
+# landlocked because it has a Caspian shore, and two small Balkan states. They are hand-written with weight 1,
+# so they are deep without a line (the tool warns that a line here would do nothing):
+#   central african republic, south sudan, burundi, azerbaijan, north macedonia, kosovo
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Other names for answers the list has. Short and formal forms:
+central african republic|central african rep
+south sudan|s sudan
+north macedonia|n macedonia|republic of macedonia|republic of north macedonia
+czech republic|czech rep
+slovakia|slovak republic
+vatican city|vatican city state
+moldova|republic of moldova
+eswatini|kingdom of eswatini
+laos|lao pdr
+# Older names of the same countries:
+burkina faso|upper volta
+zimbabwe|rhodesia|southern rhodesia
+zambia|northern rhodesia
+malawi|nyasaland
+botswana|bechuanaland
+lesotho|basutoland
+ethiopia|abyssinia
+mongolia|outer mongolia
+turkmenistan|turkmenia
+kyrgyzstan|kirghizia|kirgizia
+# The country's own name for itself, and the Spanish names a bilingual player in the US types:
+switzerland|suisse|schweiz|svizzera|suiza
+austria|osterreich
+chad|tchad
+hungary|hungria
+czech republic|chequia|republica checa
+slovakia|eslovaquia
+belarus|bielorrusia
+kazakhstan|kazajistan
+kyrgyzstan|kirguistan
+tajikistan|tayikistan
+azerbaijan|azerbaiyan
+malawi|malaui
+eswatini|suazilandia
+botswana|botsuana
+north macedonia|macedonia del norte
+vatican city|vaticano|ciudad del vaticano
+central african republic|republica centroafricana
+south sudan|sudan del sur
+luxembourg|luxemburgo
+ethiopia|etiopia
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Nothing to drop: every answer is hand-written and all 45 are landlocked.
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# Nothing to rename.

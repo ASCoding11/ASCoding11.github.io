@@ -8,12 +8,99 @@ list: ~32
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
+# The big six first (Sicily far ahead), then the holiday islands every teenager has seen pictures of, then the
+# package-holiday and school-book names, then what a traveller knows.
+sicily
+crete
+cyprus
+--- 3
+malta
+sardinia
+corsica
+santorini
+ibiza
+majorca
+mykonos
+--- 10
+rhodes
+capri
+corfu
+lesbos
+minorca
+kos
+ithaca
+zakynthos
+naxos
+gozo
+stromboli
+formentera
+kefalonia
+paros
+ischia
+lampedusa
+hvar
+milos
+hydra
+samos
+--- 30
+skiathos
+ios
+chios
+djerba
+balearic islands
+lemnos
+aegina
+lefkada
+murano
+euboea
+krk
+brac
+korcula
+thasos
+lipari
+tinos
+comino
+skyros
+andros
+karpathos
+pantelleria
+syros
+burano
+symi
+antiparos
+spetses
+paxos
+salamis
+cyclades
+ikaria
+sifnos
+kythira
+mljet
+vis
+poros
+kalymnos
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# Elba: Napoleon's exile, the one everybody thinks nobody else will say.
+elba
+# sardegna is Sardinia's Italian name, written in prompts.js as an answer of its own (weight 1), so it would pay 90
+# where Sardinia pays 30. A hand-written answer cannot be dropped; as a lure it pays the same 30 as Sardinia.
+sardegna
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Montecristo (the Count's island is real), Vulcano (it gave volcanoes their name), Delos (where Apollo was born),
+# Patmos (where Revelation was written), Spinalonga (the leper island off Crete), Skopelos (where Mamma Mia! was
+# filmed), Skorpios (the Onassis island), Samothrace (the Winged Victory).
+montecristo
+vulcano
+delos
+patmos
+spinalonga
+skopelos
+skorpios
+samothrace
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
@@ -22,9 +109,136 @@ list: ~32
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+# islands the data did not have
+Procida|isola di procida
+Kekova|kekova island
+Farwa|farwa island
+Bendor|ile de bendor
+Isola dei Conigli
+Albarella|isola di albarella
+Isola delle Femmine
+# other names for the well-known ones: local names, Spanish names, "island of", the misspelling everyone makes
+crete|kriti|kreta|island of crete|isle of crete
+cyprus|cypress|chipre|kypros|kibris
+malta|island of malta
+sardinia|cerdena
+corsica|corse|corcega|korsika|island of corsica
+rhodes|island of rhodes|isle of rhodes
+ibiza|ibitha
+elba|isola d'elba|isle of elba|island of elba
+gozo|ghawdex
+djerba|jerba|gerba
+hydra|idra
+chios|khios|hios
+karpathos|carpathos
+lipari|eolie|isole eolie|eolian islands
+Balearic Islands|baleares
+Euboea|evia
+Thasos|thassos
+Salamis Island|salamina
+Kythira|kythera|kithira
+Skyros|skiros
+Symi|simi
+Syros|siros
+Kea|tzia
+Delos|dilos
+Ithaca|ithaka
+Lefkada|leukas|levkas
+Spetses|spetsai
+Kalymnos|kalimnos
+Kastellorizo|castellorizo|kastelorizo|megisti|meis|castelrosso
+Irakleia|iraklia
+Schoinoussa|schinoussa|schinousa
+Arkoi|arki
+Sapientza|sapienza
+Pontikonisi|mouse island
+Dodecanese|dodecanese islands
+Cyclades|cyclades islands
+Venice Lido|lido
+Montecristo|island of monte cristo|isle of monte cristo|monte christo|isola di montecristo
+Aegadian Islands|egadi islands|egadi|isole egadi
+Pelagian Islands|pelagie islands|isole pelagie
+Sirenuse|li galli
+San Pantaleo|mozia|motya
+Correnti|isola delle correnti
+Île d’If|if|chateau d'if
+Île Sainte-Marguerite|sainte marguerite|st marguerite
+Île Saint-Honorat|saint honorat
+Archipel des Sanguinaires|sanguinaires|sanguinaires islands
+île de Riou|riou
+Illa de Tagomago|tagomago
+S'Espalmador|espalmador
+Tabarca|nueva tabarca|isla de tabarca
+Medes Islands|illes medes|islas medes
+Perejil Island|isla perejil|isla de perejil
+Benidorm Island|isla de benidorm
+Dragonera|sa dragonera
+Peñón de Vélez de la Gomera|penon de velez
+Brijuni|brioni|brijuni islands|brioni islands
+Elaphiti Islands|elafiti islands|elafiti
+Galešnjak|lovers island
+Our Lady of the Rocks|gospa od skrpjela
+Islets of Ksamil|ksamil islands
+Sedir Island|cleopatra island|cleopatras island
+Arwad|ruad|ruad island
+Galite Islands|la galite|galita
+Nikouria near Amorgos|nikouria
+# names the data spelt with letters the game cannot read (d with a stroke, dotless i)
+Sveti Đorđe Island|sveti dorde|sveti djordje|sveti dorde island
+Sveta Neđelja|sveta nedelja|sveta nedjelja
+Arkanđel|arkandel|arkandjel
+Kızılada, Fethiye|kizilada
+Yılanlı Island|yilanli island|yilanli
+Panayır Island|panayir island|panayir
+Kargı Adası|kargi adasi|kargi
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# not an island at all, or not a name (just "the islands of Greece")
+Greek Islands
+Venetian Ghetto
+Monastery of Saint Mary
+Cabrera National Park
+Asinara National Park
+Point Cires
+# islands in lakes and rivers, not in the sea: Trasimeno, Bolsena, Lake Skadar, the Krka, the Osum
+Isola Maggiore
+Isola Polvese
+Isola Minore
+Isola Bisentina
+Isola Martana
+Vranjina
+Grmožur
+Lesendro
+Beška
+Visovac
+Visovac Monastery
+Osum Island
+# the same island twice, once with a typing mistake
+Cavallo Iland
+# spellings that are another place, a sea, a people or a scrap of a name
+Dugi Otok|long island
+aegina|gina
+Maltese islands|maltese
+Ionian Islands|ionian
+Aegean Islands|aegean
+North Aegean islands|north aegean
+East Aegean Islands|east aegean
+Makronisos|helena|helene
+Ada Bojana|vada|ada
+lipari|olian islands|olian
+Levant Island|le minimum|levant
+Unije|nia
+Isla del Rey|king island
+Benidorm Island|benidorm
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+Levant Island|Île du Levant
+Franc Jozeph Island|Franz Joseph Island
+Dino, Calabria|Isola di Dino
+Nikouria near Amorgos|Nikouria
+île Maïre|Île Maïre
+île Piana|Île Piana
+île de Gargalo|Île de Gargalo
+île de Riou|Île de Riou

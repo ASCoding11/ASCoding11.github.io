@@ -6,25 +6,316 @@ list: cities_seasia
 # Then: node tools/curate.js check cities_seasia
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# A mostly American and British crowd with 30 seconds: Bangkok far ahead, then the city-state, then the capitals
+# people know from the news, the Vietnam War and holidays. "Bali" is read as Denpasar and "Saigon" as Ho Chi Minh
+# City, which is why those two sit as high as they do.
+bangkok
+singapore
+manila
+--- 3
+hanoi
+ho chi minh city
+jakarta
+kuala lumpur
+phnom penh
+bali
+phuket
+--- 10
+chiang mai
+yangon
+cebu
+da nang
+siem reap
+hue
+mandalay
+pattaya
+penang
+quezon city
+davao
+luang prabang
+hoi an
+surabaya
+krabi
+nha trang
+malacca
+makati
+haiphong
+yogyakarta
+--- 30
+# From here on every answer scores 70: the holiday towns, the second cities, and what players with family in the
+# Philippines, Vietnam, Malaysia or Indonesia say.
+bandung
+johor bahru
+baguio
+chiang rai
+ayutthaya
+medan
+ha long
+ko samui
+kota kinabalu
+ubud
+sapa
+dalat
+hua hin
+kuching
+ipoh
+sihanoukville
+putrajaya
+semarang
+makassar
+battambang
+bagan
+vang vieng
+kuta
+palembang
+zamboanga
+iloilo
+taguig
+pasig
+can tho
+cagayan de oro
+bacolod
+vung tau
+caloocan
+tagaytay
+puerto princesa
+phu quoc
+angeles city
+metro manila
+pasay
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The small capitals that quiz-minded players reach for because they feel rare.
+naypyidaw
+bandar seri begawan
+dili
+vientiane
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Deep, real and fun to land on: a famous battle, a river bridge, an old kingdom, a tsunami, a poem, a pepper,
+# a Spanish colonial town and a capital that is still being built.
+dien bien phu
+kanchanaburi
+sukhothai
+banda aceh
+mawlamyine
+kampot
+vigan
+nusantara
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# --- other names for answers the list has
+singapore|singapura
+manila|manila city|maynila
+jakarta|djakarta
+hanoi|hanoi city
+ho chi minh city|hcm
+chiang mai|chang mai|chiang mai city
+siem reap|siem riep|seam reap
+phuket|phuket city
+pattaya|pattaya city
+penang|pulau pinang
+quezon city|qc
+johor bahru|johor baru|johore bahru
+yogyakarta|yogya
+ayutthaya|ayuthaya|ayuthia|ayudhya
+hue|hue city
+ha long|ha long city
+can tho|can tho city
+ko samui|koh samui|samui
+kota kinabalu|kk
+petaling jaya|pj
+makassar|ujung pandang|ujungpandang
+bagan|pagan
+vientiane|viangchan
+bandar seri begawan|bsb|bandar sri begawan
+cagayan de oro|cdo
+zamboanga|zamboanga city
+puerto princesa|puerto princesa city
+dumaguete|dumaguete city
+tacloban|tacloban city
+olongapo|olongapo city
+naga|naga city
+tagbilaran city|tagbilaran
+marawi city|marawi
+ozamiz city|ozamiz
+batac city|batac
+nia valencia|valencia
+city of isabela|isabela|isabela city
+udon thani|udon|udorn|udorn thani
+ubon ratchathani|ubon
+si racha|sriracha
+hat yai|haad yai|had yai
+kota bharu|kota bahru|kota baru
+sukhothai|sukothai|sukhotai
+banda aceh|banda atjeh
+vigan|vigan city
+manado|menado
+tagaytay|tagaytay city
+pematangsiantar|siantar
+buon ma thuot|ban me thuot
+Đồng Xoài|dong xoai
+paoy paet|poipet
+muang phonsavan|phonsavan
+kampong cham|kompong cham
+kampong thom city|kompong thom
+kampong chhnang|kompong chhnang
+xam nua|xam neua
+taungoo|toungoo
+kawthoung|kawthaung
+# --- Thailand: provincial towns and resorts the data missed
+Mae Hong Son
+Mae Sai
+Chiang Saen
+Chiang Khong
+Nan
+Phayao
+Tak
+Trat
+Buriram|buri ram
+Yasothon
+Ranong
+Phang Nga|phangnga
+Uthai Thani
+Chai Nat|chainat
+Sing Buri|singburi
+Nakhon Nayok
+Sa Kaeo
+Pathum Thani
+Aranyaprathet
+Bueng Kan
+Patong
+Ao Nang
+# --- Laos
+Luang Namtha|louang namtha
+Huay Xai|houayxay|houayxai|huay xay
+Muang Xay|oudomxay|oudomxai|udomxai
+Attapeu
+Salavan|saravan
+Paksan|pakxan
+Phongsali|phongsaly
+Champasak
+# --- Cambodia
+Banlung|ban lung
+Svay Rieng
+Stung Treng|stoeng treng
+Pailin
+Sisophon|serei saophoan
+Sen Monorom|senmonorom
+# --- Vietnam
+Khe Sanh
+Quang Tri
+# --- Myanmar
+Loikaw
+Hakha
+Hsipaw
+# --- Malaysia, Brunei, East Timor
+Butterworth
+Seberang Perai
+Mersing
+Kampar
+Seria
+Tutong
+Baucau
+Maliana
+Suai
+Lospalos
+# --- Indonesia
+Tomohon
+Tidore
+Sofifi
+Fakfak
+# --- Philippines
+Baler
+Silay
+San Carlos
+Bogo
+Lamitan
+Puerto Galera
+Coron
+Sagada
+Banaue
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Spellings that read a different place or an ordinary word as one of these cities.
+dili|delhi|dilhi
+plaridel|panda
+labuhan deli|deli
+selong|balli
+ban khoan|golden triangle|zloty trojkat
+toli toli|baru
+pinamalayan|wawa
+kampung perak|perak
+kampung setia|setia
+sik|syed
+sungai siput|selatan
+toledo|dakbayan sa talisay
+taguig|santa ana|san joaquin
+zamboanga|burleigh school
+val dor|valley of gold|hua du cun
+# Not cities: parts of Singapore (the city itself is on the list), numbered districts of Ho Chi Minh City,
+# housing estates, a temple, and words that only mean "town centre" or "town".
+woodlands
+bedok new town
+ulu bedok
+jurong town
+jurong west
+jurong east
+yishun new town
+punggol
+choa chu kang new town
+ang mo kio new town
+bukit panjang new town
+kampong pasir ris
+sembawang estate
+queenstown estate
+bukit timah
+marine parade
+novena
+eunos
+keat hong village
+yew tee
+matilda estate
+quan muoi
+quan muoi mot
+quan sau
+quan ba
+quan bon
+quan nam
+vinhomes smart city
+vinhomes ocean park
+vinhomes times city
+commonwealth
+bel air
+elmina
+poblacion
+bandar
+taman greenwood
+taman universiti
+bandar country homes
+candi prambanan
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+ko samui|Koh Samui
+magugpo poblacion|Tagum
+kaysone phomvihane|Savannakhet
+muang phonsavan|Phonsavan
+paoy paet|Poipet
+khemarak phoumin|Koh Kong
+kampong thom city|Kampong Thom
+phrae province|Phrae
+cam pha mines|Cẩm Phả
+phong thanh|Cao Lãnh
+thanh pho ba ria|Bà Rịa
+thanh pho uong bi|Uông Bí
+nia valencia|Valencia
+city of isabela|Isabela City
+yawnghwe|Nyaungshwe
+jambi city|Jambi
+xam nua|Xam Neua
+temerluh|Temerloh

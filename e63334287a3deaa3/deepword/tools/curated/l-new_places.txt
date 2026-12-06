@@ -1,0 +1,393 @@
+list: new_places
+# Curated answers for the list "new_places" (bank file l-new_places.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   430 | Name a place with "New" in its name
+# One answer per line, in any spelling the list accepts (node tools/curate.js show new_places prints them).
+# Then: node tools/curate.js check new_places
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# The crowd: mostly Americans, so the four "New" states, New York City and New Orleans, with New Zealand as the
+# one country everybody has. Then the well-known American towns, with Newcastle and the other British ones from
+# the players over there. Further down are places plenty of people have heard of but few would type first.
+New York
+New Jersey
+New Zealand
+--- 3
+New Mexico
+New Orleans
+New Hampshire
+New England
+New Delhi
+Newark
+Newcastle
+--- 10
+New Haven
+Newport
+New South Wales
+New Brunswick
+Newport Beach
+Newton
+Newport News
+New Bedford
+New London
+Newtown
+New Amsterdam
+New Rochelle
+New Britain
+New Braunfels
+Newburgh
+New Paltz
+New Canaan
+Newquay
+New Castle
+New Hope
+--- 30
+New Albany
+New Bern
+New Smyrna Beach
+New Port Richey
+New Forest
+Newbury
+Newmarket
+New Plymouth
+New Westminster
+New Spain
+New World
+New Territories
+Newburyport
+New Iberia
+Newry
+New France
+New Taipei City
+New Glasgow
+Newham
+Newnan
+New Milford
+New City
+New Hyde Park
+West New York
+New Windsor
+New Hartford
+New Carrollton
+New Berlin
+New Lenox
+New Ulm
+New Brighton
+Newington
+Newbridge
+New Cross
+New Malden
+New Holland
+New River Gorge
+New Netherland
+Upstate New York
+East New York
+Newton Abbot
+Newcastle-under-Lyme
+New Kensington
+New Philadelphia
+Newberry
+Newberg
+Newport Pagnell
+Stoke Newington
+Newtownards
+Newtownabbey
+New Ross
+# Nova Scotia (hand-written, so it cannot be dropped here) has no "New" in its name; it is left unranked so that
+# it falls to the very end of this list.
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The three answers that feel clever to everyone at once: the "New" in the middle of a country's name, the "New"
+# hidden inside a word, and the far-off Pacific island.
+Papua New Guinea
+Newfoundland
+New Caledonia
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Arctic islands off Siberia; the old name of Vanuatu; the island Nassau stands on; the Missouri town of the
+# great 1811 earthquakes; the utopian town in Indiana; the Scottish mill village; the Irish tomb older than
+# Stonehenge.
+New Siberian Islands
+New Hebrides
+New Providence
+New Madrid
+New Harmony
+New Lanark
+Newgrange
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# An island of Papua New Guinea that few people outside the Pacific could name.
+New Ireland
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# --- other names people use for answers the list has: postal and everyday short forms, the full name, Spanish
+# and French names
+New York|NYC|NY|New York State|State of New York|New York New York|Nueva York
+New Jersey|NJ|Nueva Jersey
+New Mexico|NM|Nuevo Mexico
+New Hampshire|NH|Nuevo Hampshire
+New Zealand|NZ|Nueva Zelanda|Nouvelle-Zelande
+New Orleans|NOLA|Nawlins|New Orleans Louisiana|Nueva Orleans|Nouvelle-Orleans
+New England|Nueva Inglaterra
+New Delhi|Nueva Delhi
+New South Wales|NSW|Nueva Gales del Sur
+Papua New Guinea|PNG|Papua Nueva Guinea|Nueva Guinea
+New Caledonia|Nueva Caledonia|Nouvelle-Caledonie
+New Brunswick|Nouveau-Brunswick
+Newfoundland|Newfoundland and Labrador
+Newcastle|Newcastle upon Tyne|Newcastle on Tyne|Newcastle NSW
+Newark|Newark New Jersey|Newark NJ|Newark-on-Trent
+Newport|Newport Rhode Island|Newport Wales|Newport Gwent|Newport Isle of Wight
+New Haven|New Haven Connecticut
+Newburgh|Newburg
+New Mirpur City|New Mirpur
+New Hanover Island|New Hanover
+# --- regions, districts and countries of the past
+New Territories
+New Kowloon
+New Spain
+New France
+New Netherland|New Netherlands
+New Sweden
+New Granada
+New Holland
+New Albion
+New Castile
+New Galicia
+New Russia|Novorossiya
+New Carthage
+New Rome
+New World|The New World
+New Helvetia
+New Archangel
+New Iceland
+New Swabia|New Schwabenland
+Western New Guinea|West New Guinea
+West New Britain
+East New Britain
+Upstate New York
+Western New York
+# --- United States: towns, neighbourhoods and parks
+New Hyde Park
+New Hartford
+New Windsor
+New Carrollton
+New Hempstead
+New Lebanon
+New Baltimore
+New Boston
+New Cumberland
+New Fairfield
+New Ipswich
+New Lexington
+New Martinsville
+New Prague
+New Richmond
+New Roads
+New Salem
+New Concord
+New Bremen
+New Egypt
+New Gloucester
+New Hampton
+New Lisbon
+New Shoreham
+New Carlisle
+New Palestine
+New Whiteland
+New Oxford
+New Stanton
+New Freedom
+New Wilmington
+New Bloomfield
+New Bethlehem
+New Kent
+New River
+New River Gorge|New River Gorge National Park
+New Cassel
+New Dorp
+New Springville
+New Utrecht
+New Lots
+New Square
+New Scotland
+New Marlborough
+New Braintree
+New Ashford
+New Durham
+New Sharon
+New Portland
+New Preston
+New Vernon
+New Gretna
+New Harbor
+New Almaden
+New Cuyama
+New Waverly
+New Deal
+New Llano
+New Athens
+New Baden
+New Hudson
+New Holstein
+New Richland
+New York Mills
+New Germany
+New Munich
+New Vienna
+New Paris
+New Chicago
+New Miami
+New Knoxville
+New Franklin
+New Florence
+New Rockford
+New Tazewell
+New Johnsonville
+New Ellenton
+New Meadows
+New Stuyahok
+New Echota
+New Tampa
+East New York
+Newtown Square
+Newtok
+Newhall
+Newbury Park
+Newman
+Newaygo
+Newcomerstown
+Newton Falls
+Newfane
+Newfields
+Newfield
+Newville
+Newland
+Newell
+Newkirk
+Newhalem
+# --- Canada
+New Liskeard
+New Hamburg
+New Tecumseth
+New Minas
+New Waterford
+New Denmark
+New Denver
+New Hazelton
+New Maryland
+New Norway
+New Dundee
+New Edinburgh
+New Toronto
+# --- Britain and Ireland
+Newcastle-under-Lyme|Newcastle under Lyme
+Newcastle Emlyn
+Newcastle West
+Newport Pagnell
+Newport-on-Tay
+Stoke Newington
+Newton Abbot
+Newton Aycliffe
+Newton-le-Willows
+Newton Stewart
+Newton Mearns
+Newtonmore
+Newton Poppleford
+Newton Ferrers
+Newton Heath
+Newtongrange
+Newtonhill
+Newtownstewart
+Newtownhamilton
+Newtownbutler
+Newtownmountkennedy
+Newtown St Boswells
+New Alresford
+New Addington
+New Barnet
+New Southgate
+New Eltham
+New Cross Gate
+New Ash Green
+New Haw
+New Ferry
+New Earswick
+New Ollerton
+New Galloway
+New Cumnock
+New Deer
+New Pitsligo
+New Abbey
+New Stevenston
+New Radnor
+New Tredegar
+New Inn
+Newbiggin-by-the-Sea|Newbiggin
+Newburn
+Newent
+Newlyn
+Newnham
+Newick
+Newmachar
+Newmilns
+Newmains
+Newarthill
+Newstead
+Newby Bridge
+Newborough
+Newchurch
+Newdigate
+Newbold
+Newcastleton
+Newlands
+Newgrange
+Newbliss
+Newmarket-on-Fergus
+# --- Australia and New Zealand
+New Norcia
+New Farm
+New Lambton
+New Italy
+New Gisborne
+# --- Asia, Africa, the Caribbean and Europe
+New Manila
+New Clark City
+New Washington
+New Bataan
+New Lucena
+New Bagan
+New Tehri
+New Alipore
+New Jalpaiguri
+New Bussa
+New Juaben
+New Kru Town
+New Kingston
+New Nickerie|Nieuw Nickerie
+New Administrative Capital
+New Alamein
+New Valley|New Valley Governorate
+New Gourna
+New Belgrade|Novi Beograd
+New Zagreb|Novi Zagreb
+New Jerusalem
+New Julfa
+New Athos
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# New Hempstead is a different village from New City (both are in Rockland County, New York); it is added above
+# as an answer of its own.
+New City|new hempstead
+
+[show]
+# A better name to show for an answer: answer|Shown Name

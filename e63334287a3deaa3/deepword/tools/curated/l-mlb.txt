@@ -1,0 +1,222 @@
+list: mlb
+# Curated answers for the list "mlb" (bank file l-mlb.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   283 | Name a Major League Baseball team
+# One answer per line, in any spelling the list accepts (node tools/curate.js show mlb prints them).
+# Then: node tools/curate.js check mlb
+#
+# How this list is laid out. The thirty clubs playing today are the answers people say, so all thirty are on the
+# said list (the least-said of them still scores 50: it is place 30 of a question most players can answer). The
+# deep end is baseball's past: the Expos are the one old name ordinary fans still say (place 31), and everything
+# older (the Senators, the Browns, the Pilots, the 1800s clubs) is the Abyss.
+# A name is its own answer when the club itself was a different one in people's heads (Expos, Senators, Browns,
+# Highlanders, Robins); the same nickname in the same place is a spelling of today's club (Indians, Devil Rays,
+# Florida Marlins, Anaheim Angels), as prompts.js already had it.
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# The three clubs known far outside baseball (the cap, the rivalry, the 2024 and 2025 champions).
+yankees
+dodgers
+red sox
+--- 3
+# The big-city and big-following clubs every casual fan names next.
+cubs
+mets
+braves
+giants
+astros
+phillies
+cardinals
+--- 10
+# Canada's team and the 2025 pennant winner, then the second teams of Chicago and Los Angeles and the clubs with
+# a star or a recent run; the small-market and newest clubs come last.
+blue jays
+white sox
+padres
+mariners
+angels
+tigers
+orioles
+rangers
+pirates
+guardians
+athletics
+twins
+royals
+reds
+brewers
+nationals
+rockies
+diamondbacks
+rays
+marlins
+--- 30
+# The one team of the past that ordinary fans still say (it left Montreal in 2004).
+expos
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: the clever picks here are the small clubs (Marlins, Rays, Rockies), and those are on the said list.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Old clubs a keen fan can name: Washington's two teams that left town, the St. Louis team that became the
+# Orioles, Seattle's one-year club, Houston's first name, the Yankees' first name, and the worst team ever fielded.
+senators
+st louis browns
+seattle pilots
+houston colt 45s
+highlanders
+cleveland spiders
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# None: every hand-written answer here is a club playing today.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# 1. More ways of writing the thirty clubs: nicknames fans use, the city where only one club plays there, the usual
+#    Spanish names from US Spanish-language broadcasts, scoreboard codes people really type, and misspellings a
+#    spell-checker would not guess ("Red Socks").
+yankees|nyy|yanquis|bombers
+red sox|bosox|bo sox|red socks|boston red socks|medias rojas
+dodgers|doyers|los doyers|trolley dodgers|brooklyn trolley dodgers|lad
+cubs|chicago cubbies|north siders|chc|cachorros
+mets|amazins|amazin mets|metropolitans|new york metropolitans|nym
+braves|bravos|atl
+giants|sf|san fran|san fran giants|sfg|gigantes
+astros|houston stros
+phillies|fightin phils|fighting phils|phightin phils|phila|filis
+cardinals|saint louis|stl|stl cardinals|st louis cards|redbirds|cardenales
+blue jays|azulejos
+white sox|pale hose|south siders|white socks|chicago white socks|cws|chw|medias blancas
+padres|sd|sd padres
+mariners|ms|seattle ms|marineros
+angels|los angeles angels of anaheim|la angels of anaheim|angels of anaheim|laa|angelinos
+tigers|tigres
+orioles|os|baltimore os
+pirates|buccos|piratas
+guardians|guards|cleveland guards|tribe|guardianes
+athletics|oakland as|oakland|sacramento as|las vegas as|oak|atleticos
+twins|twinkies|minneapolis|mellizos
+royals|kc|kcr|reales
+reds|cincy|cinci|cincy reds|rojos
+brewers|crew|cerveceros
+nationals|dc|washington nats|nacionales
+rockies|rox|denver|denver rockies
+diamondbacks|az|az diamondbacks|az dbacks|arizona dbacks|phoenix|cascabeles
+rays|tampa|tampa rays|tampa devil rays|d rays|drays|tb|tb rays
+marlins|fish
+# 2. More ways of writing the old teams the list already has.
+expos|montreal|les expos|spos
+seattle pilots|pilots
+st louis browns|saint louis browns
+houston colt 45s|colt 45
+highlanders|new york highlanders|ny highlanders
+superbas|brooklyn superbas
+beaneaters|boston beaneaters
+bridegrooms|brooklyn bridegrooms|grooms|brooklyn grooms
+philadelphia athletics|philadelphia as|philly as
+kansas city athletics|kansas city as|kc as|kc athletics
+new york giants|ny giants
+# 3. Earlier names of today's American and National League clubs (a different nickname is its own answer).
+Cleveland Naps|naps
+Cleveland Bronchos|cleveland broncos
+Cleveland Blues|cleveland bluebirds
+Brooklyn Robins|robins
+Boston Americans
+Boston Doves|doves
+Boston Rustlers|rustlers
+Boston Bees
+Boston Red Stockings|boston red caps|red caps
+Chicago White Stockings|white stockings
+Chicago Colts
+Chicago Orphans|orphans
+Cincinnati Redlegs|redlegs|red legs
+Cincinnati Red Stockings
+Pittsburgh Alleghenys|pittsburgh alleghenies|alleghenys|alleghenies
+Philadelphia Quakers|quakers
+St. Louis Perfectos|saint louis perfectos|perfectos
+St. Louis Brown Stockings|saint louis brown stockings|brown stockings
+New York Gothams|gothams
+# 4. National League clubs of 1876 to 1899 that folded.
+Cleveland Spiders|spiders
+Louisville Colonels|colonels|louisville eclipse
+Providence Grays
+Buffalo Bisons
+Detroit Wolverines
+Troy Trojans
+Worcester Ruby Legs|ruby legs|worcester worcesters|worcesters
+Hartford Dark Blues|dark blues
+Louisville Grays
+New York Mutuals|mutuals
+Indianapolis Hoosiers
+Kansas City Cowboys
+St. Louis Maroons|saint louis maroons|maroons
+Syracuse Stars
+Milwaukee Grays
+Indianapolis Blues
+# 5. Clubs of the other leagues that Major League Baseball's own record books count as major: the American
+#    Association (1882-91), the Union Association (1884), the Players' League (1890) and the Federal League
+#    (1914-15).
+Toledo Blue Stockings
+Columbus Solons|solons
+Rochester Broncos
+Kelly's Killers|cincinnati kellys killers
+Brooklyn Gladiators
+Wilmington Quicksteps|quicksteps
+Altoona Mountain Citys|altoona mountain city|mountain citys
+Ward's Wonders|brooklyn wards wonders
+Pittsburgh Burghers|burghers
+Cleveland Infants
+Chicago Whales|whales|chi feds|chicago chi feds
+Baltimore Terrapins|terrapins
+Brooklyn Tip-Tops|tip tops
+Buffalo Blues|buffalo buffeds|buffeds
+Kansas City Packers
+Newark Peppers|newark pepper
+Pittsburgh Rebels
+St. Louis Terriers|saint louis terriers
+# 6. Negro Leagues clubs of 1920 to 1948, which Major League Baseball raised to major-league status in 2020 and
+#    whose records it merged into its own in 2024.
+Kansas City Monarchs|monarchs|kc monarchs
+Homestead Grays
+Pittsburgh Crawfords|crawfords
+Newark Eagles
+Birmingham Black Barons|black barons
+Chicago American Giants|american giants
+Baltimore Elite Giants|elite giants|nashville elite giants
+New York Cubans
+Indianapolis Clowns
+Memphis Red Sox
+Philadelphia Stars
+Cleveland Buckeyes
+New York Black Yankees|black yankees
+Detroit Stars
+St. Louis Stars|saint louis stars
+Hilldale Club|hilldale|hilldale daisies|hilldale giants
+Bacharach Giants|atlantic city bacharach giants
+Baltimore Black Sox
+Indianapolis ABCs
+Brooklyn Royal Giants
+Lincoln Giants|new york lincoln giants
+Cuban Stars
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# None. (Boston Braves, Milwaukee Braves, Philadelphia and Kansas City Athletics, California Angels and the New
+# York Giants stay as answers of their own: dropping one would refuse it, and a spelling cannot be moved.)
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+senators|Washington Senators
+expos|Montreal Expos
+superbas|Brooklyn Superbas
+beaneaters|Boston Beaneaters
+bridegrooms|Brooklyn Bridegrooms
+highlanders|New York Highlanders

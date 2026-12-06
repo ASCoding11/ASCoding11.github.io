@@ -1,0 +1,122 @@
+list: megacities
+# Curated answers for the list "megacities" (bank file l-megacities.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   427 | Name a megacity with more than 10 million people
+# One answer per line, in any spelling the list accepts (node tools/curate.js show megacities prints them).
+# Then: node tools/curate.js check megacities
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# The crowd: mostly Americans. "Biggest city in the world" means Tokyo to nearly everyone, New York is the home
+# answer, and after that people go to China, India and Mexico. A closed set of about fifty, so nearly all of it is
+# ranked; the bottom of the order is under [gem] and [deep].
+Tokyo
+New York
+Shanghai
+--- 3
+Beijing
+Mexico City
+Mumbai
+Delhi
+Los Angeles
+London
+Sao Paulo
+--- 10
+Seoul
+Cairo
+Moscow
+Paris
+Istanbul
+Karachi
+Manila
+Bangkok
+Rio de Janeiro
+Buenos Aires
+Kolkata
+Osaka
+Shenzhen
+Guangzhou
+Wuhan
+Chongqing
+Lima
+Bogota
+Tehran
+Bangalore
+--- 30
+# Big cities people have heard of but seldom think of as giants.
+Kinshasa
+Ho Chi Minh City
+Chengdu
+Lahore
+Johannesburg
+Chennai
+Hyderabad
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The three "bet you didn't know how big it is" cities: the answers of everyone who wants to look well travelled.
+Jakarta
+Lagos
+Dhaka
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The Terracotta Army city, Angola's capital, and Japan's third city: each a name people know, none one they
+# think of as a ten-million city.
+Xi'an
+Luanda
+Nagoya
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# A Chinese giant few people outside China could name. Hangzhou and Nanjing (weight 2) are deep without a line,
+# and so are Dongguan and Rhine-Ruhr, added below: eight deep answers with the gems, a sixth of the set.
+Tianjin
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# --- two the list left out. Dongguan: 10.5 million at the 2020 census and on China's own list of megacities.
+# Rhine-Ruhr: the Cologne-Dusseldorf-Dortmund-Essen region, about 10 to 11 million, on most lists of megacities.
+Dongguan
+Rhine-Ruhr|Rhein-Ruhr|Rhine-Ruhr region|Rhine-Ruhr metropolitan region
+# --- other names people use: short forms, the wider metro name, older spellings, Spanish names, slips a
+# spell-checker would not guess
+New York|NY|New York New York|Big Apple|Nueva York
+Tokyo|Tokio|Greater Tokyo|Tokyo-Yokohama
+Mexico City|Ciudad de Mexico|Mexico DF|DF|Distrito Federal
+Delhi|Dheli|Nueva Delhi|Delhi NCR
+Sao Paulo|San Pablo|Sampa
+London|Greater London|Londres
+Beijing|Pekin
+Shanghai|Shangai
+Seoul|Seul|Seoul-Incheon
+Cairo|El Cairo|Greater Cairo
+Moscow|Moskva|Moscu
+Istanbul|Constantinople|Estambul
+Manila|Metro Manila
+Bangkok|Krung Thep
+Buenos Aires|Bs As
+Osaka|Keihanshin|Osaka-Kobe|Osaka-Kobe-Kyoto|Osaka-Kyoto-Kobe
+Guangzhou|Guangzhou-Foshan
+Jakarta|Djakarta|Yakarta|Jabodetabek
+Dhaka|Dacca|Dakha|Daka
+Tehran|Teheran
+Bogota|Santa Fe de Bogota
+Ho Chi Minh City|Ho Chi Minh|HCMC|HCM City|Sai Gon
+Johannesburg|Joburg|Jozi|Johannesburg-Pretoria
+Chongqing|Chungking
+Nanjing|Nanking
+Tianjin|Tientsin
+Hangzhou|Hangchow
+Xi'an|Sian
+Nagoya|Chukyo|Greater Nagoya
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Nothing: every answer here was written by hand.
+
+[show]
+# A better name to show for an answer: answer|Shown Name

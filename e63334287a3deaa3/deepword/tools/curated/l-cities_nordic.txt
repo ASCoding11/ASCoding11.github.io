@@ -1,0 +1,282 @@
+list: cities_nordic
+# Curated answers for the list "cities_nordic" (bank file l-cities_nordic.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   340 | Name a city in Scandinavia or the Nordic countries
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_nordic prints them).
+# Then: node tools/curate.js check cities_nordic
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# The five capitals take nearly all the answers; then the second cities, the northern-lights and Olympic towns, and
+# what people know from holidays, football, hockey, crime dramas and flat-pack furniture.
+Stockholm
+Oslo
+Copenhagen
+--- 3
+Helsinki
+Reykjavik
+Bergen
+Gothenburg
+Malmo
+Trondheim
+Tromso
+--- 10
+Uppsala
+Aarhus
+Lillehammer
+Stavanger
+Odense
+Turku
+Tampere
+Aalborg
+Rovaniemi
+Lund
+Kiruna
+Akureyri
+Keflavik
+Billund
+Torshavn
+Narvik
+Helsingor
+Espoo
+Oulu
+Kristiansand
+--- 30
+# Known to people who know the countries; hardly ever a first answer.
+Roskilde
+Alesund
+Vik
+Helsingborg
+Esbjerg
+Bodo
+Linkoping
+Vantaa
+Umea
+Orebro
+Lulea
+Vasteras
+Drammen
+Norrkoping
+Jonkoping
+Lahti
+Kuopio
+Skagen
+Molde
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# Greenland's capital: short, memorable, in the news, and everybody's idea of a clever answer.
+Nuuk
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The town the phone maker is named after; the far-north towns of Svalbard and Finnmark; the capital of the Aland
+# islands; the walled town on Gotland; the Eurovision-film town; the town with the giant straw goat; Wallander's town.
+Nokia
+Longyearbyen
+Hammerfest
+Mariehamn
+Visby
+Husavik
+Gavle
+Ystad
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to list: every answer of weight 3 or more is ranked above or is the lure; the regional towns of weight 1
+# (Sundsvall, Karlstad, Vejle, Pori, Joensuu, Haugesund ...) are deep already.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# --- other names and spellings for answers the list has
+Helsinki|Helsingfors
+Copenhagen|Kopenhagen|København|Köpenhamn|CPH
+Oslo|Olso
+Malmo|Malmø
+Frederikshavn|Fredrikshavn
+Mariehamn|Maarianhamina
+Kirkkonummi|Kyrkslätt
+Taastrup|Høje-Taastrup|Hoje Taastrup
+Ísafjörður|Isafjordur
+Siglufjörður|Siglufjordur
+Kirkjubæjarklaustur|Kirkjubaejarklaustur
+Bø|Bo
+# --- Norway: towns and well-known villages the data left out
+Flåm
+Geiranger
+Reine
+Hell
+Vardø|Vardo
+Karasjok
+Henningsvær|Henningsvaer
+Olden
+Hemsedal
+Ny-Ålesund
+Eidsvoll
+Lørenskog|Lorenskog
+Hokksund
+Mjøndalen|Mjondalen
+Ålgård
+Osøyro|Osoyro
+Kolbotn
+Kleppestø|Kleppesto
+Langesund
+# --- Sweden
+Abisko
+Sälen
+Smögen
+Marstrand
+Fjällbacka
+Jukkasjärvi
+Arjeplog
+Tyresö
+# --- Finland
+Fiskars
+Saariselkä
+Nummela
+# --- Iceland
+Seyðisfjörður|Seydisfjordur
+Hella
+Hvolsvöllur
+Ólafsvík
+Grundarfjörður|Grundarfjordur
+Djúpivogur
+Eskifjörður|Eskifjordur
+Reyðarfjörður|Reydarfjordur
+Patreksfjörður|Patreksfjordur
+Reykjahlíð|Reykjahlid
+# --- Faroe Islands and Greenland
+Klaksvík
+Qaqortoq
+Kangerlussuaq
+Qaanaaq|Thule
+Maniitsoq
+# --- Denmark
+Ærøskøbing|Aeroskobing|Aeroeskoebing
+Marstal
+Svaneke
+Gudhjem
+Gentofte
+Gladsaxe
+Herlev
+Kastrup
+Rødby|Rodby
+Gedser
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Data slips: a doubled entry, a second copy under a clumsy name, a place that has been in Russia since 1944.
+Tollarp1
+Odda Municipality
+Petsamo
+# A region's name given as a spelling of a small town:
+Karup|midtjylland
+# Districts of Stockholm and Gothenburg:
+Rinkeby
+Kista
+Västra Frölunda
+Hammarkullen
+Gårdsten
+Lövgärdet
+Rannebergen
+Eriksbo
+# Districts of Helsinki:
+Kannelmäki
+Malminkartano
+Pihlajamäki
+Ylä-Malmi
+Ala-Malmi
+Jakomäki
+Kallahti
+Meri-Rastila
+Itä-Pasila
+Länsi-Pakila
+Tapulikaupunki
+Siltamäki
+Pihlajisto
+Veräjämäki
+Kurkimäki
+Heikinlaakso
+Hakuninmaa
+# Districts of Vantaa:
+Myyrmäki
+Martinlaakso
+Tikkurila
+Korso
+Hakunila
+Havukoski
+Simonkylä
+Koivukylä
+Rekola
+Kaivoksela
+Länsimäki
+Hiekkaharju
+Ylästö
+Ilola
+Jokiniemi
+Viertola
+Ruskeasanta
+Päiväkumpu
+Tammisto
+Vapaala
+Asola
+Rajakylä
+Kuninkaala
+Itä-Hakkila
+Hämeenkylä
+Vantaanlaakso
+Kivistö
+Keimola
+Metsola
+Leppäkorpi
+Matari
+Varisto
+Nikinmäki
+Vaarala
+# Districts of Espoo (one of them was also taking the Dutch city name "Breda"):
+Laaksolahti
+Saunalahti
+Lintuvaara
+Nöykkiö
+Kivenlahti
+Pohjois-Tapiola
+Laajalahti
+Kauklahti
+Haukilahti
+Viherlaakso
+Soukka
+Kaitaa
+Lippajärvi
+Järvenperä
+Laurinlahti
+Latokaski
+Karhusuo
+Niipperi
+Kalajärvi
+Muurala
+Vanttila
+Kuurinniitty
+Kurttila
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+Innbygda|Trysil
+Malmo|Malmö
+Tromso|Tromsø
+Alesund|Ålesund
+Bodo|Bodø
+Helsingor|Helsingør
+Torshavn|Tórshavn
+Linkoping|Linköping
+Orebro|Örebro
+Vasteras|Västerås
+Norrkoping|Norrköping
+Jonkoping|Jönköping
+Umea|Umeå
+Lulea|Luleå
+Gavle|Gävle
+Husavik|Húsavík
+Vik|Vík

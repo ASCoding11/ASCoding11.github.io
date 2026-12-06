@@ -8,23 +8,230 @@ list: cities_spain
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
+# The crowd: mostly Americans (Spanish class, travel, football on TV), some British (holidays, La Liga).
+# Madrid and Barcelona take most of the answers between them; everything after is a long thin tail.
+Madrid
+Barcelona
+Seville
+--- 3
+Valencia
+Granada
+Malaga
+Ibiza
+Toledo
+Pamplona
+Bilbao
+--- 10
+Cordoba
+Zaragoza
+San Sebastian
+Marbella
+Salamanca
+Palma
+Alicante
+Cadiz
+Santiago de Compostela
+Segovia
+Benidorm
+Murcia
+Girona
+Valladolid
+Santander
+Cartagena
+Vigo
+Las Palmas
+Oviedo
+A Coruna
+--- 30
+# Known to plenty of players, said by few: football towns, holiday resorts, the cities of the school textbook.
+Santa Cruz de Tenerife
+Gijon
+Tarragona
+Almeria
+Villarreal
+Burgos
+Guernica
+Leon
+Torremolinos
+Getafe
+Ronda
+Jerez
+Avila
+Merida
+Elche
+Huelva
+Vitoria
+Gasteiz
+Magaluf
+Sitges
+Lloret de Mar
+Logrono
+Cuenca
+Salou
+Caceres
+Badajoz
+Fuengirola
+Nerja
+Torrevieja
+Benalmadena
+Estepona
+Leganes
+Eibar
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: the picks that feel clever here (Pamplona, Ibiza, Toledo, Bilbao) are already in the first ten.
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The two Spanish cities on the African coast; Dali's home town; the windy southern tip; the town mayonnaise is
+# named after; the tomato-fight town; the treaty town of the history books; the town of the guitar concerto.
+Ceuta
+Melilla
+Figueres
+Tarifa
+Mahon
+Buñol
+Tordesillas
+Aranjuez
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to list: every answer of weight 3 or more is ranked above, and the quieter provincial capitals (Lugo,
+# Soria, Teruel, Zamora, Albacete ...) have weight 1 or 2, so they are deep already.
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+# --- other names people use for answers the list has
+Barcelona|Barca|Barna|BCN
+Marbella|Marbs
+A Coruna|Corunna|La Corunna
+Palma|Palma de Majorca|Palma Majorca|Palma Mallorca
+Elche|Elx
+Gijon|Xixon
+Oviedo|Uvieu
+Torrejón de Ardoz|Torrejon
+Pozuelo de Alarcón|Pozuelo
+Rivas-Vaciamadrid|Rivas
+Cornellà de Llobregat|Cornella
+Sant Boi de Llobregat|Sant Boi
+El Prat de Llobregat|El Prat
+Mollet del Vallès|Mollet
+Esplugues de Llobregat|Esplugues
+Sant Just Desvern|Sant Just
+Sant Quirze del Vallès|Sant Quirze
+Barberà del Vallès|Barbera
+Parets del Vallès|Parets
+Vilafranca del Penedès|Vilafranca
+Vilassar de Mar|Vilassar
+Talavera de la Reina|Talavera
+Estella-Lizarra|Estella|Lizarra
+Baiona|Bayona
+Vejer de la Frontera|Vejer
+Sant Antoni de Portmany|Sant Antoni
+Santa Eulària des Riu|Santa Eularia
+La Seu d'Urgell|Seo de Urgel|Seu d'Urgell|La Seu
+Castell-Platja d'Aro|Platja d'Aro|Playa de Aro
+Port d'Alcúdia|Puerto de Alcudia|Puerto Alcudia
+Ciutadella|Ciutadella de Menorca
+Mogán|Puerto de Mogan
+Oropesa del Mar|Oropesa
+# --- towns the data left out (small, but places people visit and name)
+Cadaqués
+Peñíscola
+Albarracín
+Morella
+Besalú
+Pals
+L'Estartit|Estartit
+Valldemossa
+Deià|Deya
+Sant Josep de sa Talaia|Sant Josep
+Frigiliana
+Grazalema
+Zahara de la Sierra|Zahara
+Trevélez
+Jabugo
+Guadalupe
+El Toboso
+Guadalest|El Castell de Guadalest
+Moraira
+Belchite
+Sos del Rey Católico
+Aínsa
+Benasque
+Lerma
+Sahagún
+Puente la Reina
+Viana
+Comillas
+Potes
+Luarca
+Getaria|Guetaria
+Mundaka|Mundaca
+Noia|Noya
+Pontedeume|Puentedeume
+Melide
+Portomarín
+L'Ametlla de Mar|Ametlla de Mar
+Los Cristianos
+Los Gigantes
+Caleta de Fuste
+Morro Jable
+Puerto Rico de Gran Canaria
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Names that mean a country or territory to nearly everyone (the Spanish places are a small resort and a small
+# town; the resort comes back above under its full name):
+Puerto Rico
+Andorra
+# An island, not a town (Mallorca and Tenerife are not answers either):
+Formentera
+# Districts and neighbourhoods of a city, and a ruin:
+Ciudad Lineal
+Chamartín
+El Goloso
+El Pardo
+Santutxu
+Llefià
+Natahoyo
+Son Rapinya
+Tamaraceite
+Nazaret
+Barrio de Peral
+Barrio de la Concepción
+Madinat al-Zahra
+# Spellings that are not what the town is called (parish saints, a joke renaming, another town's name):
+Laudio / Llodio|plaza
+Durango|tavira
+Moaña|san martin
+Fuentes de Andalucía|ucrania|ukraine
+Fene|san salvador
+Narón|san julian
+Puerto de la Cruz|orotava
+Culleredo|san esteban
+Nigrán|san felix
+Coristanco|san pelayo
+Mazo|el pueblo
+Mesia|san cristobal
+Yeste|este
+San Juan del Puerto|san juan
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+Gasteiz / Vitoria|Vitoria-Gasteiz
+Laudio / Llodio|Llodio
+Arrasate / Mondragón|Mondragón
+Agurain / Salvatierra|Agurain-Salvatierra
+Urduña / Orduña|Orduña
+Oion / Oyón|Oyón
+Tamarit de Llitera / Tamarite de Litera|Tamarite de Litera
+L'Entregu/El Entrego|El Entrego
+Santa Lucía|Santa Lucía de Tirajana
+Santillana|Santillana del Mar
+Mugia|Muxía
+Sama|Sama de Langreo
+Valdepeñas de Jaén|Valdepeñas

@@ -1,0 +1,256 @@
+list: ab_nycmuseums
+# Curated answers for the list "ab_nycmuseums" (bank file l-ab_nycmuseums.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   834 | Name a museum in New York City
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_nycmuseums prints them).
+# Then: node tools/curate.js check ab_nycmuseums
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# The crowd is mostly not from New York: the three everyone knows, then the ones a visitor has been taken to or
+# seen in a film, then what teenagers post about (ice cream, illusions, spies) mixed with what museum-goers know.
+the met
+natural history
+moma
+--- 3
+guggenheim
+9/11 museum
+whitney
+intrepid
+madame tussauds
+brooklyn museum
+museum of ice cream
+--- 10
+frick
+tenement museum
+museum of the city of new york
+transit museum
+children's museum of manhattan
+ellis island
+new museum
+cooper hewitt
+museum of the moving image
+morgan library
+museum of illusions
+moma ps1
+new-york historical society
+statue of liberty museum
+jewish museum
+spyscape
+museum of broadway
+national museum of mathematics
+hall of science
+neue galerie
+--- 30
+# From here on everything scores 70: museums a museum-goer or a New Yorker knows but few would type.
+museum of the american indian
+queens museum
+# the data has the Frick a second time as its building, the Henry Clay Frick House: kept as an answer here (an
+# [add] cannot move its spelling to the Frick, and dropping it would refuse the name)
+henry clay frick house
+fire museum
+# the data has the Fire Museum and the Police Museum a second time under their long names: both lines, so both
+# score the same
+new york city fire museum
+museum of arts and design
+el museo del barrio
+museum of jewish heritage
+studio museum in harlem
+south street seaport museum
+rubin museum
+noguchi museum
+brooklyn children's museum
+skyscraper museum
+paley center for media
+american folk art museum
+bronx museum
+police museum
+new york city police museum
+fraunces tavern
+museum of chinese in america
+international center of photography
+staten island museum
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The one every "I know a quieter one" visitor names.
+cloisters
+# Not a lure: the data has Madame Tussauds a second time as "Madame Tussauds New York". An [add] cannot move a
+# spelling that already belongs to an answer, so this line gives the long name the 30 the short one scores.
+madame tussauds new york
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+merchant's house
+edgar allan poe cottage
+louis armstrong house
+museum of the dog
+mmuseumm
+jackie robinson museum
+hamilton grange
+morris-jumel mansion
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# House museums, small galleries and societies that only a local or a specialist would name.
+drawing center
+leslie-lohman
+poster house
+asia society
+japan society
+museum of american finance
+snug harbor
+wave hill
+dyckman farmhouse
+lefferts house
+weeksville
+king manor
+bartow-pell
+van cortlandt house
+mount vernon hotel
+gracie mansion
+federal hall
+african burial ground
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# --- museums the list did not have
+Ellis Island|ellis island museum|ellis island immigration museum|ellis island national museum of immigration|national museum of immigration|immigration museum|museum of immigration
+South Street Seaport Museum|seaport museum|south street seaport|south street museum
+Museum at Eldridge Street|eldridge street museum|eldridge street synagogue|eldridge street
+Jackie Robinson Museum|jackie robinson
+Italian American Museum|italian american museum of new york
+Coney Island Museum
+National Lighthouse Museum|lighthouse museum|staten island lighthouse museum
+Theodore Roosevelt Birthplace|teddy roosevelt birthplace|theodore roosevelt birthplace national historic site|roosevelt birthplace
+Fotografiska|fotografiska new york|fotografiska museum
+Ripley's Believe It or Not|ripleys|ripleys believe it or not museum|ripleys times square|ripleys museum
+The Hip Hop Museum|hip hop museum|universal hip hop museum|museum of hip hop
+Banksy Museum|banksy
+Mercer Labs|mercer labs museum|mercer labs museum of art and technology
+KGB Espionage Museum|kgb museum|kgb spy museum
+Museum of Reclaimed Urban Space|morus
+Waterfront Museum|waterfront barge museum|lehigh valley barge
+Harbor Defense Museum|fort hamilton museum
+Staten Island Children's Museum
+Sugar Hill Children's Museum|sugar hill childrens museum of art and storytelling|sugar hill museum
+Jewish Children's Museum
+Bronx Children's Museum
+Museum of Bronx History|valentine varian house|bronx history museum
+City Island Nautical Museum|city island museum
+Noble Maritime Collection|noble maritime museum|noble maritime
+#
+# --- the names people really type for the famous ones
+natural history|museum of natural history|american natural history museum|natural history museum of new york|new york museum of natural history|national history museum|museum of national history|american museum of national history|natural museum of history
+# "met fifth": the data had "The Met Fifth Avenue" as a second answer (dropped below); the game reads a typed
+# "Met Fifth Avenue" without the word avenue, so this spelling keeps it counting, as the Met
+the met|met museum of art|metropolitan art museum|metropolitan museum of arts|met art museum|new york metropolitan museum of art|met fifth|met 5th|met on fifth
+moma|modern art museum|modern art|museum of modern art nyc|new york museum of modern art
+guggenheim|guggenheim art museum
+9/11 museum|9 11|september 11|national 9 11 museum|national 9 11 memorial|national 9 11 memorial and museum|national 9 11 memorial museum|ground zero museum|world trade center museum|wtc museum|twin towers museum|9 11 memorial museum|911 memorial museum|sept 11 museum|sept 11 memorial|september 11 museum|september 11th museum
+# "whitney of art": the data counted "Whitney Museum of Art" as the old Whitney building on Madison Avenue
+# (dropped below); the game reads the typed name without the word museum, so this spelling makes it the Whitney
+whitney|whitney of art|whitney art museum|whitney of american art
+intrepid|intrepid air and space museum|intrepid sea air space museum|intrepid air and space|intrepid sea air and space|intrepid air sea and space museum|intrepid aircraft carrier|intrepid museum of sea air and space
+madame tussauds|tussauds|madame tussauds wax museum|wax museum|madame tussauds nyc|tussauds wax museum
+brooklyn museum|brooklyn art museum
+museum of ice cream|ice cream museum
+frick|frick art collection|frick house|frick mansion
+tenement museum|tenement|tenement house museum|les tenement museum
+cloisters|cloisters met
+museum of the city of new york|museum of city of new york|museum of the city of ny|museum of new york city|museum of nyc|city of new york museum|museum of new york
+transit museum|subway museum|train museum|mta museum|mta transit museum|ny transit museum|new york city transit museum|brooklyn transit museum
+children's museum of manhattan|cmom|manhattan childrens museum|childrens museum
+cooper hewitt|smithsonian design museum|cooper hewitt design museum|cooper hewett
+museum of the moving image|museum of moving image|moving image museum|moving image|american museum of the moving image|momi
+morgan library|pierpont morgan|pierpont morgan museum|jp morgan library|j p morgan library|morgan museum|jp morgan library and museum
+museum of illusions|illusion museum|illusions museum
+new-york historical society|ny historical society|historical society|new york history museum|nyc historical society
+statue of liberty museum|liberty island museum
+spyscape|spy museum|spyscape spy museum
+museum of broadway|broadway museum
+national museum of mathematics|math museum|museum of math|museum of maths|maths museum|mathematics museum
+hall of science|ny hall of science|nysci|nyc hall of science|queens hall of science
+queens museum|queens museum of art|queens art museum
+neue galerie|neue gallery
+fire museum|firefighter museum|firefighters museum|nyc fire museum|fdny museum|fdny fire museum|new york fire museum
+police museum|nyc police museum|nypd museum|new york police museum
+museum of arts and design|museum of art and design|arts and design museum
+el museo del barrio|el museo|museo del barrio|el barrio museum
+museum of the american indian|nmai|american indian museum|museum of american indian|native american museum|smithsonian museum of the american indian|heye center|national museum of american indian
+studio museum in harlem|studio museum|harlem studio museum
+rubin museum|rubin|rubin museum of art|rubin museum of himalayan art
+noguchi museum|noguchi|isamu noguchi museum|isamu noguchi garden museum
+paley center for media|museum of broadcasting|paley museum|museum of television|museum of tv and radio
+american folk art museum|folk art museum
+bronx museum|bronx art museum
+museum of chinese in america|museum of chinese in the americas|chinese american museum|museum of the chinese in america
+museum of the dog|dog museum|american kennel club museum of the dog
+museum of american finance|finance museum|museum of finance|museum of american financial history
+louis armstrong house|louis armstrong museum|armstrong house|louis armstrong house and museum|louis armstrong|louis armstrongs house|louis armstrong home
+museum at fit|museum of the fashion institute of technology|fit museum|museum at the fashion institute of technology|fit
+federal hall|federal hall national memorial
+merchant's house|merchant house museum|merchant house
+hamilton grange|hamilton grange national memorial|alexander hamilton house|hamilton house|grange|alexander hamiltons house|hamiltons house|hamiltons home|alexander hamiltons home|hamilton home
+african burial ground|african burial ground national monument
+national jazz museum in harlem|jazz museum|harlem jazz museum|national jazz museum
+jacques marchais museum of tibetan art|tibetan museum|museum of tibetan art|jacques marchais|tibetan art museum
+society of illustrators|museum of american illustration|museum of illustration
+dia chelsea|dia|dia art foundation
+snug harbor|snug harbor cultural center|sailors snug harbor
+children's museum of the arts|childrens museum of art
+queens county farm|queens farm|queens farm museum
+historic richmond town|richmond town|richmondtown
+morris-jumel mansion|morris jumel|jumel mansion|morris jumel house|morris mansion
+dyckman farmhouse|dyckman farm
+city reliquary|reliquary
+mmuseumm|mmuseum|museumm
+lefferts house|lefferts historic house
+van cortlandt house|van cortlandt mansion
+wyckoff house|wyckoff farmhouse|wyckoff farmhouse museum
+old stone house|old stone house of brooklyn
+conference house|billopp house
+bowne house|john bowne house
+edgar allan poe cottage|poe house|edgar allan poe house|poes cottage|edgar allen poe cottage|edgar allen poe house|allan poe cottage|edgar poe cottage
+hispanic society|hispanic society museum and library|hispanic museum
+national academy of design|national academy museum|national academy
+nicholas roerich museum|roerich museum|nicholas roerich|roerich
+onassis cultural center|onassis|onassis center
+girl scout museum and archives|girl scout museum|girl scouts museum
+dahesh museum of art|dahesh museum|dahesh
+barnum's american museum|barnums museum|barnum museum|pt barnums museum|barnum american museum|p t barnums american museum
+uss growler|growler|growler submarine
+Józef Piłsudski Institute of America|pilsudski institute|pilsudski institute of america|jozef pilsudski institute of america
+alice austen house|alice austen|alice austen museum
+moma ps1|ps1 contemporary art center|ps1 moma
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# The Met a second time, as a building (its typed name still counts, see the note under [add]):
+The Met Fifth Avenue
+# Not museums: an apartment building, a room inside the Met, an office building, a film archive in San Francisco,
+# a cinema, a small gallery, an artists' society of the 1920s, an arts centre and a technology studio.
+Master Apartments
+Studiolo from the Ducal Palace in Gubbio
+2 Columbus Circle
+Prelinger Archives
+Anthology Film Archives
+Microscope Gallery
+Société Anonyme
+Asian American Arts Centre
+Eyebeam
+# The old Whitney building on Madison Avenue (later the Met Breuer, then Frick Madison, now an auction house):
+# "Whitney Museum of Art" must mean the Whitney, and the auction house is not a museum.
+945 madison avenue|whitney museum of art|sothebys breuer|sothebys new york
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+natural history|American Museum of Natural History
+september 11 memorial|9/11 Memorial & Museum
+intrepid|Intrepid Museum
+945 madison avenue|Breuer Building (Met Breuer, Frick Madison)
+national museum of mathematics|Museum of Mathematics (MoMath)

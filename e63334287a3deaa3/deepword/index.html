@@ -792,6 +792,9 @@ function fullEntries(name){
 // The curated part of a list (DW_EXT.rank), read once: s the said lines (most said first), l lures, g gems, x the
 // hand-written answers that are deep, all first spellings; p the same four for single prompts, keyed by the prompt's place in BANK.prompts, where a said
 // line may be "first spelling|spelling": the answer is shown and passes the filter under that spelling there.
+// A single prompt may also have a, the answers that count there whatever its filter says (first spellings, in
+// order; ain is the same as a Set, since a data feed can put a few thousand names there), and d, the answers its
+// filter lets through that are wrong there (a Set of first spellings). entriesOf() applies both.
 const rankCache=new Map();
 function rankData(name){
   if(rankCache.has(name))return rankCache.get(name);
@@ -801,7 +804,8 @@ function rankData(name){
     d={s:names(r.s),l:names(r.l),g:names(r.g),x:names(r.x),p:{}};
     if(r.p&&typeof r.p==='object')for(const k in r.p){
       const q=r.p[k];if(!q||typeof q!=='object')continue;
-      d.p[k]={s:(typeof q.s==='string'?q.s.split(';'):[]).map(t=>t.split('|').map(norm)).filter(f=>f[0]),l:names(q.l),g:names(q.g),x:names(q.x)};
+      const a=names(q.a);
+      d.p[k]={s:(typeof q.s==='string'?q.s.split(';'):[]).map(t=>t.split('|').map(norm)).filter(f=>f[0]),l:names(q.l),g:names(q.g),x:names(q.x),a,ain:new Set(a),d:new Set(names(q.d))};
     }
   }
   rankCache.set(name,d);return d;
@@ -824,12 +828,27 @@ function filtered(src,re){
 }
 function entriesOf(p){ // every answer the prompt accepts right now (the big file's too once it has loaded)
   if(p.ent)return p.ent;
-  let ents=filtered(fullEntries(p.L),p.f?safeRe(p.f):null);
+  const full=fullEntries(p.L);
+  let ents=filtered(full,p.f?safeRe(p.f):null);
   // one of the prompt's own said lines may name the spelling the answer is shown under here ("cougar|puma" for P)
   const ps=promptRank(p);
   if(ps){
     const via=new Map();for(const f of ps.s)if(f[1]&&f[1]!==f[0])via.set(f[0],f[1]);
     if(via.size)ents=ents.map(e=>{const v=via.get(e.n);return v&&e.al.indexOf(v)>=0?Object.assign({},e,{raw:v,via:v}):e});
+    // the prompt's own drops, then its own adds. A dropped answer leaves this prompt only. An added answer comes
+    // in whole, as the list has it (its own name, every spelling, no via): one the filter misses goes after the
+    // others, in the order of a; one the filter lets through under some of its spellings only stays where it is.
+    // A name the list does not have yet (its tail file has not arrived) is passed over: the tail's arrival
+    // clears p.ent (clearList) and this runs again.
+    if(ps.d.size)ents=ents.filter(e=>!ps.d.has(e.n));
+    if(ps.a.length){
+      const got=new Map();for(const e of full)if(ps.ain.has(e.n))got.set(e.n,e);
+      if(got.size){
+        const at=new Map();ents.forEach((e,i)=>{if(got.has(e.n))at.set(e.n,i)});
+        ents=ents.slice(); // never the list's own array (filtered() hands that back when there is no filter)
+        for(const n of ps.a){const e=got.get(n);if(!e)continue;const i=at.get(n);if(i===undefined){at.set(n,ents.length);ents.push(e)}else ents[i]=e}
+      }
+    }
   }
   p.ent=ents;return ents;
 }
@@ -930,18 +949,23 @@ function guess(p,t){
 // 'fix' for a guess, level B; '' for no match) and check.typed is what was typed, so the reveal can say what an
 // answer was read as.
 const STRIP=/\b(mount|mt|river|lake|island|isle|cheese|bread|sauce|soup|breed|dog|fc|afc|cf|sushi|roll|knot|hat|font|typeface|bridge|park|museum|street|avenue|ave|game|the)\b/g;
+// A plural in -es is only made from, or cut back to, a word that takes one (it ends in s, x, z, ch, sh or o:
+// fox/foxes, church/churches, tomato/tomatoes), so "snak" is never read as a listed "snakes", nor "fires" as "fir".
+const ES=/(?:[sxzo]|ch|sh)$/;
 function check(p,text){
   const t=norm(text);check.how='';check.typed=String(text==null?'':text).trim();
   if(!t)return null;const m=mapOf(p);
   let e=m.get(t);if(e){check.how='exact';return e}
   if(p.words)return null;
-  // level A. A stray plural either way, and "cheddar cheese", "Mount Everest", "Labrador dog", "Arial font": the
-  // answer with a generic word around it
+  // level A. A stray plural either way (-s and -es; typed -ies for -y and -ves for -f or -fe: "puppies", "calves"),
+  // and "cheddar cheese", "Mount Everest", "Labrador dog", "Arial font": the answer with a generic word around it
   check.how='same';
   const c=[t];
-  if(t.length>3&&t.endsWith('es'))c.push(t.slice(0,-2));
+  if(t.length>3&&t.endsWith('es')&&ES.test(t.slice(0,-2)))c.push(t.slice(0,-2));
   if(t.length>2&&t.endsWith('s'))c.push(t.slice(0,-1));
-  c.push(t+'s',t+'es');
+  c.push(t+'s');if(ES.test(t))c.push(t+'es');
+  if(t.length>4&&t.endsWith('ies'))c.push(t.slice(0,-3)+'y');                     // puppies -> puppy
+  if(t.length>4&&t.endsWith('ves'))c.push(t.slice(0,-3)+'f',t.slice(0,-3)+'fe');  // calves -> calf, knives -> knife
   const bare=t.replace(STRIP,' ').replace(/\s+/g,' ').trim();
   if(bare!==t&&bare.length>=3){c.push(bare);if(bare.endsWith('s'))c.push(bare.slice(0,-1))}
   for(let i=1;i<c.length;i++)if((e=m.get(c[i])))return e;
@@ -1023,7 +1047,8 @@ const absBand=e=>e.core?[90,90,70,50,30,10][clamp(e.w|0,1,5)]:e.fm>=WORD_FAMILIA
 // (the gems that can be the Seafloor find here), cur (curated), words ('@words').
 function rankOf(p){
   if(p.rk)return p.rk;
-  const ents=entriesOf(p),by=byN(p),re=p.f?safeRe(p.f):null,first=e=>!re||re.test(e.n),d=rankData(p.L),ps=promptRank(p);
+  const ents=entriesOf(p),by=byN(p),re=p.f?safeRe(p.f):null,d=rankData(p.L),ps=promptRank(p);
+  const first=e=>!re||re.test(e.n)||!!(ps&&ps.ain.has(e.n)); // an answer the prompt adds (a) passes by its first spelling
   const k={said:[],pos:new Map(),on:new Set(),lure:new Set(),pool:[],cur:false,words:p.L==='@words',re,fs:null,fe:null};
   const put=e=>{if(e&&!k.pos.has(e.n)){k.said.push(e);k.pos.set(e.n,k.said.length)}};
   const find=n=>by.get(n)||mapOf(p).get(n); // curated lines are first spellings; any other spelling of an answer is read as that answer

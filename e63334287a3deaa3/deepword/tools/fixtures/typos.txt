@@ -26,6 +26,20 @@
 # ---------------------------------------------------------------- level A: must count
 59 | Elephants | same | elephant | a stray plural
 59 | foxes | same | fox | a stray -es
+644 | boxes | same | box | -es after x
+109 | tomatoes | same | tomato | -es after o
+320 | churches | same | church | -es after ch
+310 | buses | same | bus | -es after s
+296 | heroes | same | hero | -es after o
+266 | watches | same | watch | -es after ch
+59 | snakes | same | snake | a word that ends in e takes -s: this is "snake" + s, not "snak" + es
+302 | capes | same | cape | the same: the plural of cape, not of cap
+59 | ponies | same | pony | -ies for -y
+59 | puppies | same | dog | -ies for -y, onto a spelling (puppy) of the answer
+59 | fireflies | count | firefly | -ies for -y (count: a bigger bank may list the plural itself)
+59 | calves | same | calf | -ves for -f
+636 | candies | same | candy | -ies for -y
+109 | strawberrys | same | strawberry | the plural spelt wrong still counts
 59 | aye-ayes | same | aye-aye | a stray plural counts for a deep answer too
 59 | hooded pitohuis | same | hooded pitohui | the same, two words
 59 | kingcobra | same | king cobra | the space left out
@@ -64,6 +78,16 @@
 151 | b read | no | bread | no spacing help on a word prompt
 92 | elephant | nothing | - | a real animal that fails the filter is not an answer here
 6 | oklahoma | nothing | - | part of "Oklahoma City" is not it
+# -es is only a plural after s, x, z, ch, sh or o. It is never stuck on, or cut off, any other word:
+59 | snak | no | snake | a clipped word: "snak" + es must not be read as a listed "snakes"
+7 | castri | no | castries | the same, where the list does spell it with -es: "castri" is not Castries
+11 | napl | no | naples | "napl" is not Naples
+2 | emirat | no | united arab emirates | "emirat" is not the listed spelling "emirates"
+276 | fires | no | fir | a different word: "fires" is not the plural of fir
+310 | cares | no | car | "cares" is not the plural of car
+82 | cubes | no | cub | "cubes" is not the plural of cub
+302 | capes | no | cap | "capes" is cape, not cap
+59 | tigeres | button | tiger | -es on a word that takes -s is a slip: offered as a button, not counted
 
 # ---------------------------------------------------------------- level B: must count (answers everyone knows)
 59 | elephamt | fix | elephant | one letter wrong

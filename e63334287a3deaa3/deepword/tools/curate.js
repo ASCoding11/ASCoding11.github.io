@@ -24,8 +24,8 @@
  *                              line 2 ...), read again through this list's spellings (the ones it does not have are
  *                              skipped and counted); their lures, gems, adds, drops and shown names come too.
  *   <bank file>@<index>.txt    one prompt: first line `prompt: 92 | Name an animal that starts with H` (the prompt's
- *                              place in BANK.prompts and its question, checked). Sections [said], [lure], [gem] and
- *                              [deep] only.
+ *                              place in BANK.prompts and its question, checked). Sections [said], [lure], [gem],
+ *                              [deep], and its own [add] and [drop] (below); no [show].
  *   daily.txt                  one line per prompt: index | yes or no | question | reason
  *   SNAPSHOT.txt               written by `apply`: each curated prompt's places 1-3, 4-10, 11-30, how many answers
  *                              score 70, its gems and lures. Review a curation change as a diff of this file.
@@ -46,13 +46,30 @@
  *     [show]   answer|Shown Name   a better name to show
  *   In a prompt file a line must pass the prompt's filter as it is written: "puma" under "starts with P", even
  *   where the list calls the animal a cougar (it is then shown as Puma there).
+ *   A prompt file's own [add] and [drop] are about that one prompt. Many filters are a hand-written list of names
+ *   ("a tropical fruit", "a sport done on wheels"): it misses real answers and lets a few wrong ones through.
+ *     [add]    rollerblading               an answer the list has, in any spelling of it: it counts for this prompt
+ *                                          whatever the filter says, under its own name and with every spelling
+ *              Roller derby|rollerderby    an answer the list does not have (Shown Name|spelling|spelling): it joins
+ *                                          the list, just as if the line stood in the list file's [add], and counts
+ *                                          for this prompt. The same answer added in the list file or in another
+ *                                          prompt file is one answer. More spellings for an answer the list already
+ *                                          has go in the list file, not here.
+ *     [drop]   iced tea                    an answer the filter lets through that is wrong for this prompt. It
+ *                                          still counts for the list's other prompts, and may be hand-written.
+ *   An answer under a prompt's [add] may be named in that file's [said], [lure], [gem] and [deep], in any spelling;
+ *   one that no said line names is deep there (90), like any answer. A name cannot be under both. For a prompt
+ *   whose file has either section `show` and `check` print "N answers: F through the filter, A added, D dropped"
+ *   and the names. A prompt with no filter may have them too; a word prompt may not.
  *
  * HOW A LIST IS SCORED from them is in ../index.html (said(), rankInfo()). The DW_EXT.rank line this writes:
- *     DW_EXT.rank&&DW_EXT.rank("<list>",{v:1,s:"…",l:"…",g:"…",x:"…",a:"…",d:"…",n:{…},p:{"92":{s:"…",l:"…",g:"…",x:"…"}}});
+ *     DW_EXT.rank&&DW_EXT.rank("<list>",{v:1,s:"…",l:"…",g:"…",x:"…",a:"…",d:"…",n:{…},p:{"92":{s:"…",l:"…",g:"…",x:"…",a:"…",d:"…"}}});
  *   s said, l lures, g gems, x deep (first spellings, ';' between them), a adds, d drops, n shown names, p the same
  *   four for single prompts (a said entry there is `first spelling|spelling` when the answer only passes the filter
- *   under that spelling). An answer a curated line names that is only in a list's tail files also rides in `a`,
- *   so it is there as soon as the head file is (a full build moves it into the head).
+ *   under that spelling) and a prompt's own a and d: the first spellings its [add] lets in and its [drop] takes
+ *   out (a new answer from a prompt's [add] is in the list's `a` like any add; the prompt's `a` names it). An
+ *   answer a curated line names (a prompt's [add] line too) that is only in a list's tail files also rides in the
+ *   list's `a`, so it is there as soon as the head file is (a full build moves it into the head).
  */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -60,6 +77,7 @@ const game = require('./game.js');
 const { flagged } = require('./check-safe.js');
 const HERE = __dirname;
 const SECTIONS = ['said', 'lure', 'gem', 'deep', 'add', 'drop', 'show'], PROMPT_SECTIONS = ['said', 'lure', 'gem', 'deep'], MARKS = [3, 10, 30], MAX_LURES = 8, MIN_GEMS = 2, MAX_GEMS = 8;
+const PROMPT_FILE = PROMPT_SECTIONS.concat(['add', 'drop']); // what a prompt file may hold; its [add] and [drop] are about that one prompt
 const mask = s => s.replace(/[a-z]{3,}/g, w => w[0] + '*'.repeat(w.length - 2) + w[w.length - 1]);
 const fmt = n => Number(n).toLocaleString('en-US');
 const fileOf = game.fileOf;
@@ -95,7 +113,7 @@ function parseFile(dir, fname) {
       const s = sm[1].trim(); cur = '?';
       if (SECTIONS.indexOf(s) < 0) err(ln, 'unknown section [' + s + '] (the sections are ' + SECTIONS.map(x => '[' + x + ']').join(' ') + ')');
       else if (f.sec[s]) err(ln, 'section [' + s + '] is there twice');
-      else if (f.kind === 'prompt' && PROMPT_SECTIONS.indexOf(s) < 0) err(ln, '[' + s + '] belongs in the list file, not in a prompt file');
+      else if (f.kind === 'prompt' && PROMPT_FILE.indexOf(s) < 0) err(ln, '[' + s + '] belongs in the list file, not in a prompt file');
       else { f.sec[s] = []; cur = s; }
       return;
     }
@@ -164,7 +182,7 @@ function nearest(g, map, n) {
  */
 function compile(g, C, key) {
   const own = C.lists.get(key) || null, pfiles = C.prompts.get(key) || new Map();
-  const R = { key, errors: [], warnings: [], notes: [], payload: null, added: new Set(), said: [], lure: [], gem: [], deep: [], psaid: new Map(), inheritSkipped: 0, own, pfiles };
+  const R = { key, errors: [], warnings: [], notes: [], payload: null, added: new Set(), said: [], lure: [], gem: [], deep: [], psaid: new Map(), pnamed: new Map(), force: new Map(), addedIn: new Map(), inheritSkipped: 0, own, pfiles };
   const E = (f, ln, msg) => R.errors.push(f.name + (ln ? ':' + ln : '') + ': ' + msg), W = (f, ln, msg) => R.warnings.push(f.name + (ln ? ':' + ln : '') + ': ' + msg);
   const words = key === '@words';
   g.setRank(key, null);
@@ -176,6 +194,7 @@ function compile(g, C, key) {
   if (words && own) for (const s of ['said', 'lure', 'gem', 'deep', 'show']) if (own.sec[s] && own.sec[s].length) E(own, own.sec[s][0].ln, 'the word list takes only [add] and [drop] (a word is scored by its own tier and familiarity; gems go in a prompt file)');
   // ---- adds, drops and shown names: this file's, then the inherited lists' (quietly: their own check reports them)
   const addTok = [], addOwner = new Map(), dropTok = [], shown = {};
+  const newAt = new Map(); // the place in addTok of each [add] that made a new answer -> that answer's first spelling
   const inherited = own ? own.inherit.map(k => C.lists.get(k)).filter(Boolean) : [];
   if (own) for (const k of own.inherit) if (g.index[k] && !C.lists.get(k)) R.notes.push(own.name + ': inherit: "' + k + '" has no curated file yet');
   function addLine(f, x, quiet) {
@@ -205,14 +224,17 @@ function compile(g, C, key) {
       addTok.push([X.n].concat(extra).join('|'));
     } else {
       addOwner.set(ns[0], addTok.length); for (const s of extra) addOwner.set(g.norm(s), addTok.length);
+      newAt.set(addTok.length, ns[0]);
       addTok.push([fields[0]].concat(extra).join('|'));
-      if (!quiet) R.added.add(ns[0]);
+      if (!quiet) { R.added.add(ns[0]); R.addedIn.set(ns[0], f.name); }
     }
   }
   function dropLine(f, x, quiet) {
     const ns = x.text.split('|').map(g.norm), e = map0.get(ns[0]);
     const e_ = msg => { if (!quiet) E(f, x.ln, msg); };
-    if (!e) return e_('[drop] "' + x.text.split('|')[0].trim() + '" is not an answer of this list' + near(map0, ns[0], false));
+    // a drop of something that is not there (any more) only warns: the data under these files changes with every
+    // rebuild of the bank, and a line that has nothing left to do must not stop `apply` or a build
+    if (!e) { if (!quiet) W(f, x.ln, '[drop] "' + x.text.split('|')[0].trim() + '" is not an answer of this list, so there is nothing to drop (delete the line unless it is a typing mistake)' + near(map0, ns[0], false)); return; }
     if (ns.length < 2) {
       if (e.core) return e_('[drop] ' + e.raw + ' is a hand-written answer in prompts.js: only answers that came from the data can be dropped');
       if (ns[0] !== e.n && !quiet) W(f, x.ln, '[drop] "' + x.text.trim() + '" is another spelling of ' + e.raw + ': this drops the whole answer; to drop just that spelling write ' + e.raw + '|' + x.text.trim());
@@ -222,12 +244,12 @@ function compile(g, C, key) {
     const sp = [];
     for (const s of ns.slice(1)) {
       const i = e.al.indexOf(s);
-      if (i < 0) return e_('[drop] "' + s + '" is not a spelling of ' + e.raw);
+      if (i < 0) { if (!quiet) W(f, x.ln, '[drop] "' + s + '" is not a spelling of ' + e.raw + ', so there is nothing to drop (delete it unless it is a typing mistake)'); continue; }
       if (i === 0) return e_('[drop] "' + s + '" is the first spelling of ' + e.raw + ': drop the answer, or give it a better name under [show]');
       if (!quiet && hand.has(e.n) && hand.get(e.n).has(s)) W(f, x.ln, '[drop] "' + s + '" is written in prompts.js: the Brawl before the bank file is in, Mainstream and Puffer Party still take it');
       sp.push(s);
     }
-    dropTok.push([e.n].concat(sp).join('|'));
+    if (sp.length) dropTok.push([e.n].concat(sp).join('|'));
   }
   const near = (map, n, addHint) => { const c = nearest(g, map, n); return (c.length ? '; nearest: ' + c.join(', ') : '; nothing close') + (addHint ? '; put it under [add] if it is real' : ''); };
   // the drops first, as the game does (fullEntries): a wrong data answer can be dropped and its real names added
@@ -239,6 +261,57 @@ function compile(g, C, key) {
   for (const f of inherited) for (const x of answers(f.sec.add)) addLine(f, x, true);
   g.setRank(key, { a: addTok.join(';'), d: dropTok.join(';') });
   let map1 = spellMap(g.all(key));
+  // ---- the prompt files' [add] lines. An answer the list has (after the list file's own adds and drops) counts
+  // for that prompt whatever its filter says. A line that names no answer of the list is a new answer: it joins
+  // the LIST, just as if it stood in the list file's [add] (every answer to "a sport on wheels" is an answer to
+  // "a sport"), and counts for that prompt. The same new answer in the list file's [add] or in another prompt
+  // file is one answer, its spellings merged. forceIn: prompt index -> Map(first spelling -> { x: the line, made:
+  // the line made the answer }). With no `into` (an inherited list's prompt file, read quietly) only a new answer
+  // is taken.
+  const psorted = [...pfiles].sort((a, b) => a[0] - b[0]), forceIn = new Map();
+  function promptAdd(f, x, into) {
+    const quiet = !into, fields = x.text.split('|').map(s => s.replace(/\s+/g, ' ').trim()), ns = fields.map(g.norm);
+    const e_ = msg => { if (!quiet) E(f, x.ln, msg); }, w_ = msg => { if (!quiet) W(f, x.ln, msg); };
+    if (ns.some(n => !n)) return e_('[add] has an empty name: ' + x.text);
+    for (const n of ns) if (flagged(n)) return e_('[add] fails the school-safe rule: ' + mask(n) + ' (see ALLOW in check-safe.js if it is an innocent name)');
+    if (fields.some(s => /:[1-5]$/.test(s))) return e_('[add] cannot end in ":" and a digit (the bank reads that as a weight): ' + x.text);
+    let X = map1.get(ns[0]) || null;
+    if (!X) { const c = g.check(pall, fields[0]); if (c && g.check.how === 'same') { X = map1.get(c.n) || c; w_('[add] "' + fields[0] + '" is read as ' + X.raw + ' (the same answer written differently): that is the answer let in'); } }
+    let at = addOwner.get(X ? X.n : ns[0]); if (at != null && !newAt.has(at)) at = null; // the [add] that made this answer, if one did
+    if (!X && at == null && map0.has(ns[0])) return e_('[add] "' + fields[0] + '" is dropped from the list by a [drop] line in ' + fileOf(key) + '.txt: take that line out before letting it in here');
+    let name, made = false;
+    if (X && at == null) { // an answer the list has
+      if (fields.length > 1) return e_('[add] ' + fields[0] + ' is ' + (g.norm(X.raw) === ns[0] ? 'an answer the list has' : X.raw + ', an answer the list has') + ': write it alone here; another spelling of it goes in ' + fileOf(key) + '.txt under [add] as "' + X.raw + '|new spelling"');
+      name = X.n;
+    } else { // a new answer: made by this line, or by an [add] line read before it
+      if (at == null) { at = addTok.length; addTok.push(fields[0]); addOwner.set(ns[0], at); newAt.set(at, ns[0]); made = true; if (!quiet) { R.added.add(ns[0]); R.addedIn.set(ns[0], f.name); } }
+      name = newAt.get(at);
+      for (let i = 1; i < ns.length; i++) { // the other fields are more spellings of it, unless they mean another answer already
+        const o2 = addOwner.get(ns[i]); let o = map1.get(ns[i]) || null;
+        if (o2 === at || (o && o.n === name)) continue;
+        if (!o && o2 == null) { const c = g.check(pall, fields[i]); if (c && g.check.how === 'same' && c.n !== name) o = map1.get(c.n) || c; }
+        if (o || o2 != null) { w_('[add] "' + fields[i] + '" already counts as ' + (o ? o.raw : addTok[o2].split('|')[0]) + ' and keeps meaning that'); continue; }
+        addTok[at] += '|' + fields[i]; addOwner.set(ns[i], at);
+      }
+    }
+    if (!into) return;
+    if (into.has(name)) return e_('[add] two lines landing on one answer: "' + x.text + '" and "' + into.get(name).x.text + '"');
+    into.set(name, { x, made });
+  }
+  if (!words) {
+    const before = addTok.join(';');
+    for (const [idx, f] of psorted) { const into = new Map(); forceIn.set(idx, into); for (const x of answers(f.sec.add)) promptAdd(f, x, into); }
+    // the new answers the inherited lists' prompt files gave those lists come too (a line that names an answer
+    // that list's bank file has adds nothing there, so it adds nothing here)
+    for (const k of own ? own.inherit : []) {
+      const lines = []; for (const [, pf] of [...(C.prompts.get(k) || new Map())].sort((a, b) => a[0] - b[0])) for (const x of answers(pf.sec.add)) lines.push([pf, x]);
+      if (!lines.length || !g.EXT[k]) continue;
+      const has = new Set(); for (const e of g.listEntries(k)) for (const a of e.al) has.add(a);
+      for (const str of [g.EXT[k].a].concat(Object.keys(g.MORE[k] || {}).map(j => g.MORE[k][j]))) for (const tok of str.split(';')) for (const s of tok.replace(/:[1-5]$/, '').split('|')) has.add(g.norm(s));
+      for (const [pf, x] of lines) if (!has.has(g.norm(x.text.split('|')[0]))) promptAdd(pf, x, null);
+    }
+    if (addTok.join(';') !== before) { g.setRank(key, { a: addTok.join(';'), d: dropTok.join(';') }); map1 = spellMap(g.all(key)); }
+  }
   function showLine(f, x, quiet) {
     const fields = x.text.split('|').map(s => s.replace(/\s+/g, ' ').trim()), e = map1.get(g.norm(fields[0]));
     const e_ = msg => { if (!quiet) E(f, x.ln, msg); };
@@ -254,9 +327,42 @@ function compile(g, C, key) {
   for (const f of inherited) for (const x of answers(f.sec.show)) showLine(f, x, true);
   const phase1 = { a: addTok.join(';'), d: dropTok.join(';'), n: shown };
   g.setRank(key, phase1); map1 = spellMap(g.all(key));
+  // ---- what each prompt file's [add] and [drop] do to its prompt, against what the filter lets through. Then the
+  // prompts' a and d are set in the game, so the said, lure, gem and deep lines below are read against each
+  // prompt's own answers. R.force: prompt index -> { through, a, d, added, spell, dropped } (see printPrompt).
+  if (!words && psorted.some(([idx, f]) => forceIn.get(idx).size || answers(f.sec.drop).length)) {
+    const byFirst = new Map(), P0 = {}; for (const e of g.all(key)) byFirst.set(e.n, e);
+    for (const [idx, f] of psorted) {
+      const into = forceIn.get(idx), drops = answers(f.sec.drop);
+      if (!into.size && !drops.length) continue;
+      const mine = g.byN(f.p), fo = { through: mine.size, a: [], d: [], added: [], spell: [], dropped: [] };
+      for (const [name, { x, made }] of into) {
+        const full = byFirst.get(name), cur = mine.get(name);
+        if (!full) { E(f, x.ln, '[add] "' + x.text + '" did not become an answer of the list'); continue; }
+        if (cur && !made && cur.al.length === full.al.length) { W(f, x.ln, '[add] ' + full.raw + ' already counts in this prompt, under every spelling: the line does nothing'); continue; }
+        fo.a.push(name);
+        if (cur && !made) fo.spell.push(full.raw + ' (+ ' + full.al.filter(a => cur.al.indexOf(a) < 0).join(', ') + ')');
+        else { fo.added.push(full.raw); if (cur) fo.through--; }
+      }
+      for (const x of drops) {
+        if (x.text.indexOf('|') >= 0) { E(f, x.ln, '[drop] in a prompt file is one answer a line (the answer leaves this prompt only); a wrong spelling is dropped in ' + fileOf(key) + '.txt: ' + x.text); continue; }
+        const w = g.norm(x.text), e = w ? map1.get(w) : null;
+        if (!e) { W(f, x.ln, '[drop] "' + x.text + '" is not an answer of this list, so there is nothing to drop (delete the line unless it is a typing mistake)' + near(map1, w || x.text, false)); continue; }
+        if (into.has(e.n)) { E(f, x.ln, e.raw + ' is under [add] and [drop]: it cannot be both'); continue; }
+        if (fo.d.indexOf(e.n) >= 0) { E(f, x.ln, '[drop] two lines landing on one answer: ' + e.raw); continue; }
+        if (!mine.has(e.n)) { W(f, x.ln, '[drop] ' + e.raw + (f.p.f ? ' does not pass this prompt\'s filter' : ' is not an answer of this prompt') + ': the line does nothing'); continue; }
+        fo.d.push(e.n); fo.dropped.push(e.raw);
+      }
+      if (fo.a.length || fo.d.length) { P0[idx] = {}; if (fo.a.length) P0[idx].a = fo.a.join(';'); if (fo.d.length) P0[idx].d = fo.d.join(';'); }
+      R.force.set(idx, fo);
+    }
+    if (Object.keys(P0).length) { g.setRank(key, Object.assign({}, phase1, { p: P0 })); map1 = spellMap(g.all(key)); }
+  }
 
   // ---- said, lure, gem lines of one file -> entries. `map` is what a line is looked up in; `re` the prompt's filter.
-  function section(f, name, map, re) {
+  // In a prompt file: `inn` the first spellings its [add] lets in (the filter is not asked about those), `outs`
+  // the ones its [drop] takes out.
+  function section(f, name, map, re, inn, outs) {
     const out = [], seen = new Map(); let count = 0; const marks = {};
     for (const x of f.sec[name] || []) {
       if (x.mark != null) {
@@ -269,12 +375,13 @@ function compile(g, C, key) {
       if (x.text.indexOf('|') >= 0) { E(f, x.ln, 'one answer on a line, in one spelling (other spellings go under [add]): ' + x.text); continue; }
       const w = g.norm(x.text), e = w ? map.get(w) : null;
       if (!e) {
-        const o = re && map1.get(w);
-        if (o) E(f, x.ln, '"' + x.text + '" fails this prompt\'s filter ' + re + ' (write the spelling that passes it)');
+        const o = map !== map1 && w ? map1.get(w) : null;
+        if (o && outs && outs.has(o.n)) E(f, x.ln, '"' + x.text + '" is under [drop] in this file, so it is not an answer of this prompt');
+        else if (o && re) E(f, x.ln, '"' + x.text + '" fails this prompt\'s filter ' + re + ' (write the spelling that passes it; an answer the filter misses goes under [add] in this file first)');
         else E(f, x.ln, '"' + x.text + '" matches no answer' + near(map, w || x.text, true));
         continue;
       }
-      if (re && !re.test(w)) { E(f, x.ln, '"' + x.text + '" fails this prompt\'s filter ' + re + ' (it is ' + e.raw + '; write the spelling that passes it)'); continue; }
+      if (re && !re.test(w) && !(inn && inn.has(e.n))) { E(f, x.ln, '"' + x.text + '" fails this prompt\'s filter ' + re + ' (it is ' + e.raw + '; write the spelling that passes it)'); continue; }
       if (seen.has(e.n)) { E(f, x.ln, 'two lines landing on one answer: "' + x.text + '" and "' + seen.get(e.n) + '" are both ' + e.raw); continue; }
       seen.set(e.n, x.text); out.push({ e, w, ln: x.ln, text: x.text });
     }
@@ -289,8 +396,8 @@ function compile(g, C, key) {
     }
     return out;
   }
-  function three(f, map, re) {
-    const s = section(f, 'said', map, re), l = section(f, 'lure', map, re), gm = section(f, 'gem', map, re), dp = section(f, 'deep', map, re);
+  function three(f, map, re, inn, outs) {
+    const s = section(f, 'said', map, re, inn, outs), l = section(f, 'lure', map, re, inn, outs), gm = section(f, 'gem', map, re, inn, outs), dp = section(f, 'deep', map, re, inn, outs);
     const where = new Map();
     for (const [nm, arr] of [['said', s], ['lure', l], ['gem', gm], ['deep', dp]]) for (const x of arr) {
       if (where.has(x.e.n)) E(f, x.ln, x.e.raw + ' is under [' + where.get(x.e.n) + '] and [' + nm + ']: an answer goes in one of said, lure, gem, deep'); else where.set(x.e.n, nm);
@@ -321,17 +428,21 @@ function compile(g, C, key) {
   R.said = said; R.lure = lure; R.gem = gem; R.deep = deep;
   // ---- the prompt files
   const P = {}, pres = new Map();
-  for (const [idx, f] of [...pfiles].sort((a, b) => a[0] - b[0])) {
+  for (const [idx, f] of psorted) {
     const p = f.p, re = p.f ? g.safeRe(p.f) : null;
-    if (words) for (const s of ['said', 'lure', 'deep']) if (f.sec[s] && f.sec[s].length) E(f, f.sec[s][0].ln, 'a word prompt takes only [gem] (a word is scored by its own tier and familiarity)');
-    const t = three(f, g.mapOf(p), re), first = e => !re || re.test(e.n);
+    if (words) for (const s of ['said', 'lure', 'deep', 'add', 'drop']) if (f.sec[s] && f.sec[s].length) E(f, f.sec[s][0].ln, 'a word prompt takes only [gem] (a word is scored by its own tier and familiarity)');
+    const fo = R.force.get(idx), inn = new Set(fo ? fo.a : []), outs = new Set(fo ? fo.d : []);
+    const t = three(f, g.mapOf(p), re, inn, outs), first = e => !re || re.test(e.n) || inn.has(e.n); // an answer [add] lets in passes by its first spelling
     const sec = {};
     if (t.s.length && !words) sec.s = t.s.map(x => first(x.e) || x.w === x.e.n ? x.e.n : x.e.n + '|' + x.w).join(';');
     if (t.l.length && !words) sec.l = t.l.map(x => x.e.n).join(';');
     if (t.g.length) sec.g = t.g.map(x => x.e.n).join(';');
     if (t.x.length && !words) sec.x = t.x.map(x => x.e.n).join(';');
+    if (fo && fo.a.length) sec.a = fo.a.join(';');
+    if (fo && fo.d.length) sec.d = fo.d.join(';');
     if (Object.keys(sec).length) P[idx] = sec;
     pres.set(idx, t); R.psaid.set(idx, new Set(t.s.map(x => x.e.n)));
+    R.pnamed.set(idx, new Set([...t.s, ...t.l, ...t.g, ...t.x].map(x => x.e.n)));
   }
   // ---- the payload
   const pay = { a: phase1.a, d: phase1.d, n: shown, s: said.map(e => e.n).join(';'), l: lure.map(e => e.n).join(';'), g: gem.map(e => e.n).join(';'), x: deep.map(e => e.n).join(';'), p: P };
@@ -341,6 +452,7 @@ function compile(g, C, key) {
     if (words) for (const w of g.EXT[key].a.split(';')) inHead.add(w);
     const tail = new Map(); for (const k in g.MORE[key] || {}) for (const tok of g.MORE[key][k].split(';')) { const n = g.norm(tok.split('|')[0]); if (n && !tail.has(n)) tail.set(n, tok); }
     const named = new Set([...said, ...lure, ...gem, ...deep].map(e => e.n)); for (const t of pres.values()) for (const x of [...t.s, ...t.l, ...t.g, ...t.x]) named.add(x.e.n);
+    for (const fo of R.force.values()) for (const n of fo.a) named.add(n); // an answer only a prompt's [add] names is named too
     const ride = []; for (const n of named) if (!inHead.has(n) && tail.has(n) && !addOwner.has(n)) ride.push(tail.get(n));
     if (ride.length) { pay.a = (pay.a ? pay.a + ';' : '') + ride.join(';'); R.notes.push((own || [...pfiles.values()][0]).name + ': ' + ride.length + ' named answer' + (ride.length > 1 ? 's are' : ' is') + ' only in the tail files and ride in the rank line until the next full build'); }
   }
@@ -360,7 +472,15 @@ function compile(g, C, key) {
     const lureCheck = (f, x, ps) => { const where = ps.filter(p => g.byN(p).has(x.e.n)); if (where.length && where.every(p => g.rankInfo(p, g.byN(p).get(x.e.n), '').pos > 0)) W(f, x.ln, 'lure ' + x.e.raw + ' is also said in every prompt it applies to, so it scores by its place there'); };
     for (const x of o.l) lureCheck(own, x, prompts);
     for (const [idx, t] of pres) for (const x of t.l) lureCheck(pfiles.get(idx), x, [pfiles.get(idx).p]);
-    for (const x of [...o.g.map(x => [own, x])].concat(...[...pres].map(([idx, t]) => t.g.map(x => [pfiles.get(idx), x])))) if (R.added.has(x[1].e.n)) W(x[0], x[1].ln, 'gem ' + x[1].e.raw + ' comes from [add] in ' + own.name + ': make sure it is a real, well-attested thing before it becomes a Seafloor find');
+    // the plural of an answer a line names must not be a different answer: typed "apples" would score as that one
+    // (usually a stray data answer at 90) instead of as the apple
+    const mapZ = spellMap(g.all(key)), toldPl = new Set();
+    const plurals = a => [a + 's', a + 'es'].concat(/[^aeiou]y$/.test(a) ? [a.slice(0, -1) + 'ies'] : [], /fe?$/.test(a) ? [a.replace(/fe?$/, 'ves')] : []);
+    const plural = (f, x) => { for (const a of x.e.al) for (const v of plurals(a)) { const y = mapZ.get(v); if (!y || y.n === x.e.n || toldPl.has(f.name + '|' + v)) continue; toldPl.add(f.name + '|' + v);
+      W(f, x.ln, 'typing "' + v + '" gives ' + y.raw + ', a different answer from ' + x.e.raw + (y.core ? ' (both are hand-written in prompts.js)' : ': under [drop] in the list file write ' + (y.al.length > 1 && y.n !== v ? y.n + '|' + v : y.n) + (y.al.length > 1 && y.n === v ? ' (that drops the whole answer and its ' + (y.al.length - 1) + ' other spelling' + (y.al.length > 2 ? 's' : '') + ')' : ''))); } };
+    if (own) for (const x of [...o.s, ...o.l, ...o.g]) plural(own, x);
+    for (const [idx, t] of pres) for (const x of [...t.s, ...t.l, ...t.g]) plural(pfiles.get(idx), x);
+    for (const x of [...o.g.map(x => [own, x])].concat(...[...pres].map(([idx, t]) => t.g.map(x => [pfiles.get(idx), x])))) if (R.added.has(x[1].e.n)) W(x[0], x[1].ln, 'gem ' + x[1].e.raw + ' comes from [add] in ' + (R.addedIn.get(x[1].e.n) || 'a curated file') + ': make sure it is a real, well-attested thing before it becomes a Seafloor find');
   }
   return R;
 }
@@ -370,7 +490,7 @@ function rankLine(key, o) {
   for (const f of ['s', 'l', 'g', 'x', 'a', 'd']) if (o[f]) parts.push(f + ':' + q(o[f]));
   if (o.n && Object.keys(o.n).length) parts.push('n:' + q(o.n));
   const ks = Object.keys(o.p || {}).sort((a, b) => a - b);
-  if (ks.length) parts.push('p:{' + ks.map(k => q(String(k)) + ':{' + ['s', 'l', 'g', 'x'].filter(f => o.p[k][f]).map(f => f + ':' + q(o.p[k][f])).join(',') + '}').join(',') + '}');
+  if (ks.length) parts.push('p:{' + ks.map(k => q(String(k)) + ':{' + ['s', 'l', 'g', 'x', 'a', 'd'].filter(f => o.p[k][f]).map(f => f + ':' + q(o.p[k][f])).join(',') + '}').join(',') + '}');
   return parts.length ? 'DW_EXT.rank&&DW_EXT.rank(' + q(key) + ',{v:1,' + parts.join(',') + '});' : '';
 }
 // Every curated list (or the ones named): Map(list -> compile result). Leaves each list's curated part set in g.
@@ -385,6 +505,7 @@ function bands(g, p, R) {
   const said = g.said(p), b = { p, total: 0, b1: [], b2: [], b3: [], later: [], n70: 0, via: [], lures: [], gems: g.gemPool(p).map(e => e.raw), adds90: [], curated: false };
   const onList = new Set(R ? R.said.map(e => e.n) : []);
   b.lines = saidLines(g, p, R); b.lead = b.lines.lead; b.topup = said.length - b.lines.n;
+  b.force = (R && R.force.get(p.b)) || null; // what the prompt file's [add] and [drop] did, when it has any
   for (const e of said) { const q = g.rankInfo(p, e, '').pos; (q <= 3 ? b.b1 : q <= 10 ? b.b2 : q <= 30 ? b.b3 : b.later).push(e.raw); }
   for (const e of g.entriesOf(p)) {
     b.total++;
@@ -407,6 +528,13 @@ const sample = (a, n) => a.length <= n ? a.join(', ') : a.slice(0, n).join(', ')
 function printPrompt(g, p, R, out) {
   const b = bands(g, p, R);
   out('  #' + p.b + ' ' + p.q + '  [' + (p.f ? 'filter ' + p.f : 'no filter') + '; ' + fmt(b.total) + ' answers; ' + fmt(b.b1.length + b.b2.length + b.b3.length + b.later.length) + ' said: ' + fmt(b.lines.n) + ' curated line' + (b.lines.n === 1 ? '' : 's') + ' + ' + fmt(b.topup) + ' hand-written top-up]');
+  if (b.force) { // the prompt file has [add] or [drop] lines
+    const fo = b.force;
+    out('    ' + fmt(b.total) + ' answers: ' + fmt(fo.through) + (p.f ? ' through the filter, ' : ' on the list, ') + fo.added.length + ' added, ' + fo.dropped.length + ' dropped');
+    if (fo.added.length) out('    added: ' + fo.added.join(', '));
+    if (fo.spell.length) out('    let in under every spelling: ' + fo.spell.join(', '));
+    if (fo.dropped.length) out('    dropped: ' + fo.dropped.join(', '));
+  }
   out('    1-3:   ' + (b.b1.join(', ') || '-'));
   out('    4-10:  ' + (b.b2.join(', ') || '-'));
   out('    11-30: ' + (b.b3.join(', ') || '-'));
@@ -427,8 +555,12 @@ function dailyProblems(g, p, RES) {
   if (!pay || !(pay.s || (pay.p[p.b] && pay.p[p.b].s))) { why.push('its list "' + p.L + '" is not curated (no [said] lines)'); return why; }
   const ents = g.entriesOf(p), said = g.said(p), need = Math.min(30, ents.length), lead = saidLines(g, p, R).lead;
   if (lead < need) why.push('only its first ' + lead + ' said places are curated lines (it needs the first ' + need + '; the hand-written top-up does not count)');
-  const closed = ents.length >= 31 && said.length === ents.length, pool = g.gemPool(p).length;
-  if (!closed && !(ents.length >= 60 && pool >= 2)) why.push('it is neither a closed set of 31+ answers that are all on the said list, nor 60+ answers with a gem pool of 2+ (it has ' + fmt(ents.length) + ' answers, ' + said.length + ' said, a gem pool of ' + pool + ')');
+  // a closed set: every answer is on the said list, or every answer is named by a curated line (said, lure, gem or
+  // deep; the list file's or the prompt file's), so a set whose few rarely said members are under [deep] and [gem] counts
+  const named = new Set([...R.said, ...R.lure, ...R.gem, ...R.deep].map(e => e.n)); for (const n of R.pnamed.get(p.b) || []) named.add(n);
+  const loose = ents.filter(e => !named.has(e.n)).length;
+  const closed = ents.length >= 31 && (said.length === ents.length || !loose), pool = g.gemPool(p).length;
+  if (!closed && !(ents.length >= 60 && pool >= 2)) why.push('it is neither a closed set of 31+ answers that are all named by a curated line (said, lure, gem or deep), nor 60+ answers with a gem pool of 2+ (it has ' + fmt(ents.length) + ' answers, ' + said.length + ' said, ' + fmt(loose) + ' that no curated line names, a gem pool of ' + pool + ')');
   return why;
 }
 function readDaily(g, dir) {
@@ -471,7 +603,10 @@ function snapshot(g, RES) {
   for (const p of ps) {
     const b = bands(g, p, RES.get(p.L));
     lines.push('== ' + p.b + ' | ' + p.L + ' | ' + p.q, '1-3: ' + b.b1.join(', '), '4-10: ' + b.b2.join(', '), '11-30: ' + b.b3.join(', '), 'at 70: ' + b.n70,
-      'gems: ' + b.gems.join(', '), 'lures: ' + b.lures.map(s => s.replace(/ \(from \d+\)$/, '')).join(', '), '');
+      'gems: ' + b.gems.join(', '), 'lures: ' + b.lures.map(s => s.replace(/ \(from \d+\)$/, '')).join(', '));
+    if (b.force && (b.force.added.length || b.force.spell.length)) lines.push('added: ' + b.force.added.concat(b.force.spell).join(', '));
+    if (b.force && b.force.dropped.length) lines.push('dropped: ' + b.force.dropped.join(', '));
+    lines.push('');
   }
   return { text: lines.join('\n'), prompts: ps.length };
 }
@@ -525,7 +660,11 @@ function namedBy(key, dir) {
   dir = dir || path.join(HERE, 'curated');
   const out = [], f0 = fileOf(key);
   if (!fs.existsSync(dir)) return out;
-  const take = fname => { const f = parseFile(dir, fname); for (const s of PROMPT_SECTIONS) for (const x of answers(f.sec[s])) out.push(x.text); return f; };
+  const take = fname => {
+    const f = parseFile(dir, fname); for (const s of PROMPT_SECTIONS) for (const x of answers(f.sec[s])) out.push(x.text);
+    if (f.kind === 'prompt') for (const x of answers(f.sec.add)) out.push(x.text.split('|')[0].trim()); // an answer a prompt's [add] lets in is named too
+    return f;
+  };
   const files = fs.readdirSync(dir).filter(n => n.endsWith('.txt'));
   for (const fname of files) if (fname === f0 + '.txt' || fname.startsWith(f0 + '@')) {
     const f = take(fname);
@@ -572,6 +711,8 @@ function cmdInit(g, dir, args) {
       '# List "' + key + '", filter ' + p.f + '. A line must pass the filter as it is written ("puma" under "starts with P", even', '# where the list calls the animal a cougar). This prompt\'s own lines come before the list\'s.', ''];
     if (!words) T.push('[said]', '# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.', '', '[lure]', '', '[deep]', '# Hand-written answers that are deep in this prompt (see the list file).', '');
     T.push('[gem]', '# ' + MIN_GEMS + ' to ' + MAX_GEMS + ' answers that are deep in this prompt. When this section has any, the list\'s own gems are not used here.', '');
+    if (!words) T.push('[add]', '# Answers that count for THIS prompt whatever its filter says.', '# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling', '# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.', '',
+      '[drop]', '# Answers the filter lets through that are wrong for THIS prompt (they still count for the list\'s other prompts).', '');
     write(fileOf(key) + '@' + p.b + '.txt', T.join('\n'));
   }
   console.log('init ' + key + ': wrote ' + (made.length ? made.join(', ') : 'nothing') + (kept.length ? '; left alone (already there): ' + kept.join(', ') : '') + '  in ' + dir);
@@ -603,7 +744,8 @@ function cmdShow(g, dir, args) {
     out('  under the current curated files:');
     printPrompt(g, p, R, s => out('  ' + s));
     if (one) {
-      const pass = R.said.map((e, i) => [e, i + 1]).filter(([e]) => !re || re.test(e.n));
+      // (an answer this prompt's [add] lets in passes; one its [drop] takes out does not)
+      const fo = R.force.get(p.b), pass = R.said.map((e, i) => [e, i + 1]).filter(([e]) => (!re || re.test(e.n) || (fo && fo.a.indexOf(e.n) >= 0)) && !(fo && fo.d.indexOf(e.n) >= 0));
       out('  the list\'s said lines that pass this prompt\'s filter (' + pass.length + ' of ' + R.said.length + '), with their place in the list:');
       out('    ' + (pass.map(([e, i]) => e.raw + ' #' + i).join(', ') || '-'));
     }

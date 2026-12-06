@@ -6,25 +6,73 @@ list: equator_tropics
 # Then: node tools/curate.js check equator_tropics
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# A closed set of 39: 13 on the Equator, 17 on the Tropic of Cancer, 10 on the Tropic of Capricorn (Brazil is on
+# two lines). Most players think of the Equator first: the Amazon, the country named after the line, and the
+# equator signs of East Africa. Then the big hot countries they can picture a tropic running through.
+brazil
+ecuador
+kenya
+--- 3
+mexico
+australia
+indonesia
+colombia
+india
+congo
+egypt
+--- 10
+south africa
+uganda
+argentina
+chile
+china
+somalia
+saudi arabia
+bahamas
+gabon
+maldives
+libya
+paraguay
+algeria
+namibia
+republic of the congo
+botswana
+mozambique
+taiwan
+bangladesh
+myanmar
+--- 30
+united arab emirates
+mali
+niger
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The island that feels like a clever pick on any question about the tropics, so plenty of players type it.
+madagascar
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Hardly ever said and fun to find: the two-island country the Equator clips, the Pacific country whose atolls
+# lie on both sides of the Equator, and the Saharan one the Tropic of Cancer runs through.
+sao tome and principe
+kiribati
+mauritania
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to list: Chad and Oman (the Tropic of Cancer crosses both) are deep already. With the three gems that
+# is 5 of the 39.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Other names for a country the list has: older and local names, short forms, and slips in the deep names.
+congo|zaire
+australia|aus|oz
+india|bharat
+kiribati|kiribas|kirabas|kirbati|kiribatti|kirribati
+sao tome and principe|sao tome e principe|sao tome and princepe|sao tome and principle|sao tomey
+mauritania|mauretania|mauritana
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Nothing here came from data.
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# Two Congos are on this list, so the bigger one is shown under the name that tells them apart.
+congo|DR Congo

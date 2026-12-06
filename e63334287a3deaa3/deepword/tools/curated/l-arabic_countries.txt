@@ -6,25 +6,66 @@ list: arabic_countries
 # Then: node tools/curate.js check arabic_countries
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# A closed set of 23. Saudi Arabia has the word in its name and is what most players type; then Egypt and the
+# country of Dubai; then the Middle East of the news, then North Africa, then the Gulf's smaller states.
+saudi arabia
+egypt
+united arab emirates
+--- 3
+iraq
+qatar
+syria
+jordan
+morocco
+lebanon
+kuwait
+--- 10
+yemen
+libya
+oman
+algeria
+tunisia
+palestine
+bahrain
+sudan
+djibouti
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None. Djibouti is the usual show-off pick for any country question, so it is on the said list above and not a
+# deep find.
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The three hardly anyone thinks of: an island country off East Africa, a landlocked country in the middle of
+# Africa where Arabic shares the job with French, and the desert country on Africa's Atlantic coast.
+comoros
+chad
+mauritania
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Arabic is official beside Somali, which very few players know. With the three gems that is 4 of the 23.
+somalia
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Other names for a country the list has: full official names, the country's own name for itself, the French or
+# other spelling people bring from home, and slips in the deep names.
+saudi arabia|kingdom of saudi arabia
+egypt|misr|masr|arab republic of egypt
+morocco|maroc|kingdom of morocco
+iraq|irak|irack
+syria|syrian arab republic
+lebanon|liban|lubnan
+jordan|hashemite kingdom of jordan|kingdom of jordan
+kuwait|koweit
+bahrain|kingdom of bahrain
+oman|sultanate of oman
+sudan|north sudan
+palestine|palestinian territories|palestinian territory
+comoros|comoro islands|comores|comoros islands|comoras|camoros
+chad|tchad
+mauritania|mauretania|mauritana|mauritiana|moritania
+somalia|somolia|somali republic
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Nothing here came from data.
 
 [show]
-# A better name to show for an answer: answer|Shown Name

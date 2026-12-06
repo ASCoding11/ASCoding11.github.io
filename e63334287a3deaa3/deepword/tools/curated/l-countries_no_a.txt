@@ -2,29 +2,86 @@ list: countries_no_a
 # Curated answers for the list "countries_no_a" (bank file l-countries_no_a.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   370 | Name a country with no letter A in its name
-# One answer per line, in any spelling the list accepts (node tools/curate.js show countries_no_a prints them).
+# A closed set: the 31 countries whose everyday English name has no A, and four more whose other standard name
+# has none (Côte d'Ivoire, Timor-Leste, the Kyrgyz Republic, the Holy See). A spelling added here must itself be
+# free of the letter A unless it is a plain misspelling: "Britain", "Ivory Coast" and "Czechia" are other names
+# WITH an A and must stay refused.
 # Then: node tools/curate.js check countries_no_a
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The neighbour first, then the short famous names that are quick to check letter by letter.
+mexico
+egypt
+greece
+--- 3
+peru
+turkey
+sweden
+united kingdom
+chile
+belgium
+fiji
+--- 10
+morocco
+philippines
+cyprus
+yemen
+congo
+czech republic
+luxembourg
+kosovo
+belize
+niger
+togo
+montenegro
+# Djibouti and Liechtenstein are the "clever" picks; in a closed set they sit where they really fall.
+liechtenstein
+djibouti
+brunei
+benin
+seychelles
+burundi
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: a closed set (see the note at Liechtenstein).
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Two small countries almost nobody thinks of, and two that only work under the name on their own passports.
+comoros
+lesotho
+Côte d'Ivoire
+Timor-Leste
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# The Republic of the Congo (the smaller Congo, weight 1), the Kyrgyz Republic and the Holy See are deep too (90)
+# without a line here. With the four gems that is seven of the 35 in the Abyss.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Countries that have no A under their other standard name. Their everyday names (Ivory Coast, East Timor,
+# Kyrgyzstan, Vatican City) have an A and are NOT spellings here.
+Côte d'Ivoire|cote divoire|cote d ivoire|cote de ivoire|cote divore|cote d ivore|cote divoir|cote d ivoir
+Timor-Leste|timor leste|timor|timore leste|timor lest
+Kyrgyz Republic|kyrgyz rep|kirghiz republic|kirgiz republic|kyrgiz republic
+Holy See
+# Other ways of writing answers the list has (each one free of the letter A, or a plain misspelling). The gems
+# get their misspellings by hand, because the typo rule only helps answers on the said list.
+congo|dem rep congo|dem rep of congo|dem rep of the congo
+republic of the congo|rep of congo|rep of the congo|congo rep
+czech republic|czech rep
+philippines|republic of the philippines
+greece|hellenic republic
+sweden|sverige
+belgium|belgique|belgie
+lesotho|lesuto|lesutu|lesotu|lesothu|leshoto|lestho|kingdom of lesotho
+comoros|comores|comoro|comorros|commoros|cormoros|union of the comoros
+cyprus|republic of cyprus
+kosovo|republic of kosovo
+yemen|republic of yemen
+niger|republic of niger
+fiji|republic of fiji
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Nothing came from data: all 31 answers were written by hand, and every one is right.
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# No changes.

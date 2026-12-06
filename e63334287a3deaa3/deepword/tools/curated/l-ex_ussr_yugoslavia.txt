@@ -1,0 +1,73 @@
+list: ex_ussr_yugoslavia
+# Curated answers for the list "ex_ussr_yugoslavia" (bank file l-ex_ussr_yugoslavia.js), in our own words. How this
+# file works is at the top of tools/curate.js. Prompts that use the list:
+#   363 | Name a country that was once part of the USSR or Yugoslavia
+# A closed set of 22: the fifteen republics the Soviet Union broke into, and the seven countries on the ground of
+# Yugoslavia (Kosovo, which was a province of Serbia inside it, included). Eighteen are on the said list; the four
+# that people rarely get to are the deep end (three gems, and Turkmenistan at 90).
+# Left out on purpose: Poland, Czechoslovakia (Czechia, Slovakia), Hungary, Romania, Bulgaria, East Germany and
+# Albania (allies or neighbours, never part of either), Mongolia, Finland, the two unions themselves, "Serbia and
+# Montenegro" (no longer a country), and places that are not countries (Chechnya, Crimea, Siberia, Transnistria,
+# Abkhazia, South Ossetia).
+# Then: node tools/curate.js check ex_ussr_yugoslavia
+
+[said]
+# Russia and Ukraine for the USSR, Serbia for Yugoslavia.
+russia
+ukraine
+serbia
+--- 3
+croatia
+belarus
+kazakhstan
+georgia
+bosnia and herzegovina
+lithuania
+estonia
+--- 10
+latvia
+slovenia
+uzbekistan
+armenia
+azerbaijan
+# Kosovo is the "newest country" pick that people hunting for a rare answer reach for.
+kosovo
+north macedonia
+moldova
+
+[lure]
+# None: on a set this small the clever picks (Kosovo, Uzbekistan, Moldova) sit where they really fall on the said
+# list.
+
+[gem]
+# The two mountain republics of Central Asia that nobody can place or spell, and the small Adriatic country that
+# stayed joined to Serbia until 2006.
+kyrgyzstan
+tajikistan
+montenegro
+
+[deep]
+# Nothing to write here: Turkmenistan (weight 2) is deep (90) already when no line above names it.
+
+[add]
+# Other names people type: the usual abbreviations, the names North Macedonia went by before 2019, the Soviet-era
+# English names of two Central Asian republics, and local names that are unmistakable.
+north macedonia|fyrom|fyr macedonia|former yugoslav republic of macedonia|republic of macedonia|n macedonia|northern macedonia
+bosnia and herzegovina|bih|herzegovina
+kyrgyzstan|kirghizia|kirgizia|kyrgyzia
+turkmenistan|turkmenia
+croatia|hrvatska
+serbia|srbija
+montenegro|crna gora
+estonia|eesti
+lithuania|lietuva
+kazakhstan|qazaqstan
+# The game only guesses at misspellings of said answers, so the likely slips in the four deep ones are written out.
+kyrgyzstan|kirgistan|kyrgistan|kirgyzstan|kyrgyztan|krygyzstan|kyrgizstan|kyrghyzstan|kyrgyzistan|kirgystan|kyrgzystan|kyrygzstan|kyrgstan|kyrgastan|kyrzygstan|kyrgizistan|kirgizistan|kirghistan|kirghizistan|kirgisistan|kirguistan|kergistan|kurgistan|kygyzstan|kyrgysztan|kirgiztan|krgyzstan|krygzstan|krygystan|kirgyztan|kyrgiztan
+tajikistan|tajikastan|tajakistan|tadzhikistan|tadzhikstan|tadjikstan|tazikistan|tajekistan|tajkistan|tajikisan|tajikiston|tojikiston|tajikhistan|tajickistan|tagikistan|tajistan|tajikestan|tajikitan
+turkmenistan|turkmanistan|turkministan|turkemistan|turkmenastan|turkmenisten|turkmensitan|turkemenistan|turkmeinstan|turkminstan|turkmanstan|turkmenestan|turkmenitan|tukmenistan|turmenistan|turkeminstan
+montenegro|montenagro|montengro|montenegero|montinegro|montenigro|montnegro|monetnegro|montenegrow
+
+[drop]
+
+[show]

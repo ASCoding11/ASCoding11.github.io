@@ -1,0 +1,387 @@
+# Deepword: what the curated files give each prompt. Written by `node tools/curate.js apply`; do not edit.
+# Review a change to tools/curated/ as a diff of this file. Per prompt: places 1-3, 4-10, 11-30 of its said list,
+# how many answers score 70, the gem pool (one is the day's Seafloor find) and the lures that are capped at 30.
+
+== 2 | asia | Name a country in Asia
+1-3: china, japan, india
+4-10: south korea, vietnam, thailand, north korea, philippines, russia, indonesia
+11-30: taiwan, singapore, pakistan, malaysia, nepal, kazakhstan, cambodia, afghanistan, laos, iran, saudi arabia, iraq, bangladesh, sri lanka, turkey, myanmar, israel, united arab emirates, uzbekistan, maldives
+at 70: 8
+gems: brunei, east timor, kyrgyzstan
+lures: mongolia, bhutan
+
+== 5 | states | Name a US state
+1-3: california, texas, new york
+4-10: florida, hawaii, alaska, washington, ohio, colorado, arizona
+11-30: georgia, michigan, nevada, oregon, illinois, new jersey, pennsylvania, virginia, utah, massachusetts, north carolina, mississippi, rhode island, montana, tennessee, wyoming, delaware, maine, louisiana, vermont
+at 70: 20
+gems: 
+lures: 
+
+== 46 | eu | Name a country in the European Union
+1-3: france, germany, italy
+4-10: spain, netherlands, ireland, belgium, poland, portugal, greece
+11-30: sweden, austria, denmark, finland, luxembourg, hungary, czech republic, malta, romania, croatia, bulgaria, estonia
+at 70: 0
+gems: cyprus, slovenia, latvia
+lures: 
+
+== 59 | animals | Name an animal
+1-3: dog, cat, lion
+4-10: elephant, tiger, horse, giraffe, monkey, bear, cow
+11-30: pig, zebra, fish, Bird, rabbit, snake, shark, wolf, panda, penguin, dolphin, whale, fox, mouse, sheep, chicken, duck, frog, kangaroo, turtle
+at 70: 278
+gems: binturong, Aye-aye, Olm, Saiga, Kinkajou, numbat, Tamandua, dhole
+lures: platypus, okapi, capybara, narwhal, axolotl, aardvark, pangolin, quokka
+
+== 87 | allanimals | Name an animal that starts with A
+1-3: alligator, ant, alpaca
+4-10: antelope, armadillo, anteater, albatross, Anglerfish, ape, Amphibian
+11-30: arctic hare, arctic fox, american robin, african grey
+at 70: 23
+gems: aye aye
+lures: axolotl, aardvark
+
+== 88 | allanimals | Name an animal that starts with B
+1-3: bear, Bird, butterfly
+4-10: bee, bat, beaver, bison, bull, beetle, bobcat
+11-30: badger, blue whale, baboon, Bulldog, Beagle, Bumblebee, boa constrictor, budgie, blue jay, bald eagle, buzzard, beluga, Barracuda, barnacle, black bear, black widow, Brontosaurus, brown recluse, blackbird, burmese python
+at 70: 27
+gems: binturong
+lures: 
+
+== 89 | allanimals | Name an animal that starts with C
+1-3: cat, cow, chicken
+4-10: cheetah, camel, crocodile, chimpanzee, crab, cougar, crow
+11-30: caterpillar, cricket, cobra, chameleon, chipmunk, chinchilla, clownfish, coyote, Chihuahua, cockroach, centipede, cockatoo, canary, cardinal, crane, condor, cassowary, catfish, cod, cuttlefish
+at 70: 41
+gems: 
+lures: capybara
+
+== 90 | allanimals | Name an animal that starts with D
+1-3: dog, dolphin, duck
+4-10: deer, donkey, dinosaur, dragonfly, dingo, Dalmatian, dodo
+11-30: dove, dormouse, Dachshund, desert tortoise
+at 70: 8
+gems: dhole
+lures: duck billed platypus
+
+== 91 | allanimals | Name an animal that starts with G
+1-3: giraffe, goat, gorilla
+4-10: goose, guinea pig, gazelle, grasshopper, gecko, gerbil, grizzly bear
+11-30: great white shark, goldfish, German Shepherd, Golden Retriever, gibbon, groundhog, Greyhound, garden spider, green anaconda, garden snail, grass snake, great blue heron, grey seal
+at 70: 13
+gems: 
+lures: 
+
+== 92 | allanimals | Name an animal that starts with H
+1-3: horse, hippo, hamster
+4-10: hedgehog, hyena, hawk, hen, hare, hummingbird, honey badger
+11-30: human, husky, heron, hornet, hog, hammerhead shark, humpback whale, honeybee, hermit crab, herring, hound, house cat, housefly, halibut, haddock, horsefly, highland cow, howler monkey, Horseshoe Crab, harp seal
+at 70: 20
+gems: hoopoe, hartebeest, Hagfish, hellbender, hoatzin, hamerkop, humuhumunukunukuapuaa
+lures: 
+
+== 93 | allanimals | Name an animal that starts with K
+1-3: kangaroo, koala, komodo dragon
+4-10: kiwi, kookaburra, kingfisher, krill, king penguin, king snake
+11-30: 
+at 70: 7
+gems: kinkajou
+lures: 
+
+== 94 | allanimals | Name an animal that starts with L
+1-3: lion, leopard, lizard
+4-10: llama, lobster, lamb, ladybug, lynx, lemur, Labrador
+11-30: lemming, locust, leopard seal, leopard tortoise, lemon shark
+at 70: 11
+gems: 
+lures: 
+
+== 95 | allanimals | Name an animal that starts with M
+1-3: monkey, mouse, moose
+4-10: meerkat, mosquito, moth, mule, mongoose, mole, manatee
+11-30: megalodon, macaw, magpie, mussel, mandrill, muskrat, mink, marmot, millipede, Mammal, mourning dove
+at 70: 16
+gems: 
+lures: mexican walking fish
+
+== 96 | allanimals | Name an animal that starts with O
+1-3: owl, octopus, otter
+4-10: orangutan, ostrich, ox, orca, opossum, oyster, ocelot
+11-30: 
+at 70: 4
+gems: Olm
+lures: okapi
+
+== 97 | allanimals | Name an animal that starts with P
+1-3: pig, panda, penguin
+4-10: parrot, polar bear, panther, peacock, pigeon, pony, python
+11-30: pelican, puffin, porcupine, piranha, Poodle, Pug, Pterodactyl, pheasant, pufferfish, prawn, prairie dog, praying mantis, piglet, painted turtle, porpoise
+at 70: 15
+gems: 
+lures: platypus, pangolin
+
+== 98 | allanimals | Name an animal that starts with R
+1-3: rabbit, rhino, rat
+4-10: raccoon, rooster, reindeer, robin, raven, red panda, rattlesnake
+11-30: Reptile, Rodent, Rottweiler, red tailed hawk, river dolphin, reef shark, redback, river otter
+at 70: 17
+gems: 
+lures: 
+
+== 99 | allanimals | Name an animal that starts with S
+1-3: snake, shark, sheep
+4-10: spider, squirrel, sloth, seal, swan, skunk, starfish
+11-30: seahorse, squid, shrimp, snail, scorpion, sparrow, seagull, sea lion, stingray, salmon, swordfish, snow leopard, Stegosaurus, slug, salamander, stork, swallow, sperm whale, sea urchin, sponge
+at 70: 34
+gems: Saiga
+lures: scaly anteater, short tailed wallaby
+
+== 100 | allanimals | Name an animal that starts with T
+1-3: tiger, turtle, turkey
+4-10: tortoise, toad, toucan, tasmanian devil, tuna, tapir, Tyrannosaurus Rex
+11-30: Triceratops, termite, tick, tarantula, tadpole, Tabby, turkey vulture, three toed sloth, two toed sloth
+at 70: 4
+gems: tamandua
+lures: 
+
+== 101 | allanimals | Name an animal that starts with W
+1-3: wolf, whale, walrus
+4-10: worm, wasp, woodpecker, wombat, wallaby, weasel, warthog
+11-30: wildebeest, woolly mammoth, wolverine, whale shark, wild boar, wolf spider, woodlouse, wood pigeon
+at 70: 10
+gems: 
+lures: 
+
+== 102 | allanimals | Name an animal with three letters in its name
+1-3: dog, cat, cow
+4-10: pig, fox, owl, rat, bee, ant, bat
+11-30: hen, fly, emu, yak, eel, elk, cod, ape
+at 70: 10
+gems: Olm
+lures: 
+
+== 103 | allanimals | Name an animal with four letters in its name
+1-3: lion, bear, fish
+4-10: Bird, wolf, duck, frog, deer, goat, seal
+11-30: crab, swan, crow, bull, pony, lamb, worm, wasp, moth, toad, hawk, kiwi, lynx, mule, orca, tuna, mole, hare, Pug, dodo
+at 70: 23
+gems: 
+lures: 
+
+== 109 | fruits | Name a fruit
+1-3: apple, banana, orange
+4-10: strawberry, grape, watermelon, pineapple, mango, pear, peach
+11-30: cherry, blueberry, kiwi, lemon, raspberry, lime, plum, melon, grapefruit, coconut, blackberry, pomegranate, apricot, papaya, passion fruit, nectarine, tangerine, fig, cranberry, clementine
+at 70: 40
+gems: cloudberry, medlar, jabuticaba, salak, feijoa, buddhas hand, miracle fruit, finger lime
+lures: dragon fruit, lychee, starfruit, jackfruit, durian, kumquat, tomato, avocado
+
+== 129 | fruits | Name a tropical fruit
+1-3: pineapple, mango, banana
+4-10: coconut, papaya, passion fruit, kiwi, guava, dragon fruit, lychee
+11-30: plantain, starfruit, jackfruit, durian, acai, breadfruit, rambutan, mangosteen, soursop, cherimoya, longan
+at 70: 0
+gems: 
+lures: 
+
+== 352 | monarchies | Name a country that has a king, queen, emperor or prince
+1-3: united kingdom, japan, spain
+4-10: saudi arabia, sweden, denmark, monaco, norway, netherlands, thailand
+11-30: canada, belgium, jordan, australia, morocco, united arab emirates, qatar, luxembourg, new zealand, kuwait, brunei, tonga, jamaica, bahrain, oman, malaysia, cambodia, bahamas, vatican city, belize
+at 70: 1
+gems: lesotho, eswatini, andorra, tuvalu
+lures: liechtenstein, bhutan
+
+== 356 | euro_countries | Name a country where people pay in euros
+1-3: france, germany, italy
+4-10: spain, ireland, greece, portugal, netherlands, belgium, austria
+11-30: finland, malta, croatia, cyprus, estonia, slovakia, slovenia, lithuania, latvia
+at 70: 0
+gems: montenegro, kosovo, san marino
+lures: luxembourg, monaco, vatican city
+
+== 360 | med_coast | Name a country with a coast on the Mediterranean Sea
+1-3: italy, greece, spain
+4-10: france, egypt, turkey, morocco, croatia, israel, malta
+11-30: cyprus, libya, tunisia, algeria, lebanon, monaco, syria, albania
+at 70: 0
+gems: bosnia and herzegovina, slovenia, montenegro
+lures: 
+
+== 404 | states | Name a US state that ends in A
+1-3: california, florida, alaska
+4-10: arizona, georgia, alabama, virginia, montana, indiana, louisiana
+11-30: nevada, pennsylvania, oklahoma, minnesota, north carolina, south carolina, iowa, nebraska, north dakota, south dakota, west virginia
+at 70: 0
+gems: 
+lures: 
+
+== 405 | states | Name a US state with an O in its name
+1-3: ohio, colorado, oregon
+4-10: florida, california, new york, oklahoma, arizona, idaho, iowa
+11-30: washington, georgia, illinois, missouri, minnesota, wisconsin, wyoming, montana, connecticut, vermont, rhode island, new mexico, louisiana, north carolina, south carolina, north dakota, south dakota
+at 70: 0
+gems: 
+lures: 
+
+== 406 | states | Name a US state with an I in its name
+1-3: mississippi, hawaii, illinois
+4-10: michigan, florida, california, virginia, ohio, indiana, idaho
+11-30: iowa, wisconsin, missouri, minnesota, arizona, washington, louisiana, georgia, pennsylvania, maine, connecticut, wyoming, new mexico, rhode island, new hampshire, west virginia, north carolina, south carolina
+at 70: 0
+gems: 
+lures: 
+
+== 497 | allanimals | Name an animal that starts with E
+1-3: elephant, eagle, emu
+4-10: eel, elk, earthworm, echidna, electric eel, emperor penguin, elephant seal
+11-30: 
+at 70: 11
+gems: 
+lures: 
+
+== 498 | allanimals | Name an animal that starts with F
+1-3: fish, fox, frog
+4-10: flamingo, fly, falcon, ferret, flea, finch, firefly
+11-30: fire ant, fur seal, fruit bat, funnel web spider
+at 70: 7
+gems: 
+lures: 
+
+== 499 | allanimals | Name an animal that starts with I
+1-3: Insect, iguana, impala
+4-10: inchworm
+11-30: 
+at 70: 2
+gems: 
+lures: 
+
+== 500 | allanimals | Name an animal that starts with J
+1-3: jaguar, jellyfish, jackal
+4-10: jumping spider, jackrabbit
+11-30: 
+at 70: 3
+gems: 
+lures: 
+
+== 501 | allanimals | Name an animal that starts with N
+1-3: newt, northern cardinal
+4-10: 
+11-30: 
+at 70: 7
+gems: numbat
+lures: narwhal
+
+== 502 | allanimals | Name an animal that starts with V
+1-3: vulture, Velociraptor, viper
+4-10: vole, vampire bat
+11-30: 
+at 70: 3
+gems: 
+lures: 
+
+== 503 | allanimals | Name an animal that starts with Q, U, X, Y or Z
+1-3: zebra, yak, quail
+4-10: quokka, queen bee, urchin, Yorkshire Terrier, zebrafish, X-ray Tetra, yellow jacket
+11-30: quetzal, zebu, yellowfin tuna, zebra shark, zebra finch, umbrellabird, unicornfish, quoll, quagga, yeti crab, Xerus, Zorse, zebra mussel, queen snake, yellow perch, Xoloitzcuintli, Zonkey, yabby, yellow eyed penguin, queen angelfish
+at 70: 8
+gems: zorilla, yapok, quelea, zokor, uromastyx, Xenops, quahog, uakari
+lures: unicorn whale
+
+== 504 | allanimals | Name an animal with exactly five letters
+1-3: tiger, horse, zebra
+4-10: snake, shark, panda, whale, mouse, sheep, koala
+11-30: hippo, rhino, eagle, camel, llama, sloth, moose, hyena, otter, goose, skunk, human, bison, squid, snail, cobra, gecko, robin, raven, lemur
+at 70: 44
+gems: Saiga, dhole
+lures: okapi
+
+== 505 | allanimals | Name an animal with exactly six letters
+1-3: monkey, rabbit, turtle
+4-10: parrot, spider, lizard, donkey, jaguar, turkey, beaver
+11-30: Insect, alpaca, cougar, pigeon, walrus, shrimp, beetle, python, iguana, falcon, puffin, toucan, bobcat, badger, gerbil, ferret, wombat, salmon, baboon, weasel
+at 70: 67
+gems: numbat
+lures: okapie, narwal, axlotl, quokka
+
+== 506 | allanimals | Name an animal whose name ends in O
+1-3: kangaroo, hippo, rhino
+4-10: flamingo, mosquito, gecko, armadillo, dingo, dodo, cockatoo
+11-30: buffalo
+at 70: 6
+gems: 
+lures: 
+
+== 507 | allanimals | Name an animal whose name ends in A
+1-3: zebra, panda, koala
+4-10: gorilla, llama, hyena, alpaca, cobra, iguana, chinchilla
+11-30: orca, piranha, tuna, red panda, Chihuahua, flea, tarantula, kookaburra, echidna, beluga, Barracuda, impala, cicada, green anaconda, sulcata
+at 70: 9
+gems: Saiga, tamandua
+lures: capybara, quokka
+
+== 508 | allanimals | Name an animal with an X in its name
+1-3: fox, lynx, ox
+4-10: Tyrannosaurus Rex, arctic fox
+11-30: 
+at 70: 3
+gems: 
+lures: axolotl
+
+== 509 | allanimals | Name an animal with a Z in its name
+1-3: zebra, lizard, chimpanzee
+4-10: gazelle, grizzly bear, buzzard
+11-30: 
+at 70: 7
+gems: 
+lures: 
+
+== 510 | allanimals | Name an animal with a double O in its name
+1-3: kangaroo, raccoon, moose
+4-10: goose, rooster, woodpecker, baboon, mongoose, Poodle, woolly mammoth
+11-30: cockatoo, kookaburra, sabertooth, canada goose, woodlouse, wood pigeon
+at 70: 7
+gems: 
+lures: 
+
+== 511 | allanimals | Name an animal with a colour in its name
+1-3: blue whale, goldfish, red panda
+4-10: Golden Retriever, blue jay, black bear, black widow, Greyhound, brown recluse, green anaconda
+11-30: blackbird, blue shark, red tailed hawk, grey seal, redback
+at 70: 18
+gems: 
+lures: 
+
+== 512 | allanimals | Name an animal with "sea" in its name
+1-3: seal, seahorse, seagull
+4-10: sea lion, sea urchin, sea anemone, sea otter, harbor seal, leopard seal, harp seal
+11-30: grey seal, california sea lion, fur seal, elephant seal
+at 70: 4
+gems: 
+lures: 
+
+== 513 | allanimals | Name an animal with "king" or "queen" in its name
+1-3: kingfisher, king penguin, basking shark
+4-10: king snake
+11-30: 
+at 70: 4
+gems: 
+lures: mexican walking fish
+
+== 514 | allanimals | Name an animal with a compass direction or place in its name
+1-3: komodo dragon, tasmanian devil, arctic hare
+4-10: canada goose, northern cardinal, arctic fox, american robin, african grey, california sea lion
+11-30: 
+at 70: 24
+gems: 
+lures: mexican walking fish
+
+== 636 | melts | Name something that melts
+1-3: ice, ice cream, chocolate
+4-10: snow, butter, cheese, candle, popsicle, snowman, icicle
+11-30: marshmallow, crayon, glacier, iceberg, snowflake, frost, snowball, plastic, metal, lava, gold, sugar, caramel, slushie, frozen yogurt, lipstick, ice cap, jelly, margarine, milkshake
+at 70: 60
+gems: permafrost, solder, beeswax, cocoa butter, sealing wax, Nuclear reactor, Tallow
+lures: heart, Gallium, Wicked Witch

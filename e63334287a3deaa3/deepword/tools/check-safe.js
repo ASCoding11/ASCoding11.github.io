@@ -3,7 +3,8 @@
  * rebuilding bank/:
  *     node check-safe.js            (add --bank <dir> to check another copy of the bank)
  * It reads prompts.js and every bank file the way the game does (through game.js: the head files' DW_EXT.add, the
- * curated DW_EXT.rank lines with their hand-made adds `a` and shown names `n`, and the tail files' DW_EXT.more)
+ * curated DW_EXT.rank lines with their hand-made adds `a`, shown names `n` and each prompt's own part `p`, which
+ * may let answers in (`a`) and take answers out (`d`) for that prompt, and the tail files' DW_EXT.more)
  * and fails (exit 1) if any answer or spelling, in any list (prompts.js's own lists, answers written inline in a
  * prompt, the word list, the big files), contains a slur, a sexual term or a drug, or a word that starts like one
  * (the HARD and LOOK lists in blocklist.js, kept as hashes so this folder doesn't spell them out). ALLOW below
@@ -53,7 +54,8 @@ if (require.main === module) {
     const r = g.RANK[k] || {};
     for (const f of ['a', 's', 'l', 'g', 'x', 'd']) if (typeof r[f] === 'string') scan('bank ' + k + ' curated ' + f, r[f], ';');
     if (r.n && typeof r.n === 'object') scan('bank ' + k + ' curated shown names', Object.keys(r.n).map(x => x + '|' + r.n[x]).join(';'), ';');
-    if (r.p && typeof r.p === 'object') for (const i in r.p) for (const f of ['s', 'l', 'g', 'x']) if (r.p[i] && typeof r.p[i][f] === 'string') scan('bank ' + k + ' curated prompt ' + i + ' ' + f, r.p[i][f], ';');
+    // a prompt's own part: its said, lure, gem and deep lines, and the answers it lets in (a) and takes out (d)
+    if (r.p && typeof r.p === 'object') for (const i in r.p) for (const f of ['s', 'l', 'g', 'x', 'a', 'd']) if (r.p[i] && typeof r.p[i][f] === 'string') scan('bank ' + k + ' curated prompt ' + i + ' ' + f, r.p[i][f], ';');
   }
   if (bad.length) { console.log(bad.length + ' answers fail the school-safe check:\n' + bad.join('\n')); process.exit(1); }
   console.log('OK: no answer or spelling in prompts.js or bank/ matches the school-safe lists (' + files + ' bank files checked, ' + Object.keys(g.RANK).length + ' with a curated part).');

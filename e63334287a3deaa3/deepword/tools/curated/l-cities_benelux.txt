@@ -1,0 +1,186 @@
+list: cities_benelux
+# Curated answers for the list "cities_benelux" (bank file l-cities_benelux.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   341 | Name a city in the Netherlands, Belgium or Luxembourg
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_benelux prints them).
+# Then: node tools/curate.js check cities_benelux
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# Amsterdam is more than half the answers and Brussels most of the rest. "Luxembourg" comes high because the
+# question itself names the country. After the big cities: university and war-history towns, cheese towns,
+# football clubs and racing circuits.
+Amsterdam
+Brussels
+Rotterdam
+--- 3
+Luxembourg
+The Hague
+Antwerp
+Bruges
+Utrecht
+Ghent
+Eindhoven
+--- 10
+Maastricht
+Delft
+Leiden
+Haarlem
+Groningen
+Liege
+Ypres
+Arnhem
+Leuven
+Nijmegen
+Charleroi
+Edam
+Ostend
+Tilburg
+Breda
+Spa
+Namur
+Bastogne
+Mons
+Alkmaar
+--- 30
+# Known to people who have been there or follow the football; hardly ever a first answer.
+Zandvoort
+Den Bosch
+Mechelen
+Volendam
+Almere
+Zwolle
+Dordrecht
+Apeldoorn
+Enschede
+Amersfoort
+Leeuwarden
+Venlo
+Kortrijk
+Hasselt
+Genk
+Tournai
+Zeebrugge
+Knokke
+Hilversum
+Middelburg
+Heerenveen
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The battle everybody knows and the cheese everybody knows: both real towns, both everybody's clever answer.
+Waterloo
+Gouda
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The saxophone town under the cliff; the castle town and the second city of Luxembourg, and its village that
+# open borders are named after; the town English speakers called Flushing; Brooklyn's namesake; the town cut
+# into a jigsaw of Belgian and Dutch pieces; the motorcycle-racing town.
+Dinant
+Vianden
+Esch-sur-Alzette
+Schengen
+Vlissingen
+Breukelen
+Baarle-Nassau
+Assen
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to list: every answer of weight 3 or more is ranked above or is a lure; the smaller towns of weight 1
+# and 2 that are not ranked (Roermond, Deventer, Aalst, Turnhout, Arlon, Diekirch ...) are deep already.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# --- other names people use: the French, Dutch, German and Spanish names, old English ones, short forms
+Brussels|Bruxelles|Bruselas
+Antwerp|Antwerpen|Anvers
+The Hague|'s-Gravenhage|La Haye|La Haya
+Luxembourg|Lëtzebuerg|Luxembourg-Ville|Luxembourg Ville|Luxemburgo
+Bruges|Brujas
+Ghent|Gante
+Liege|Lüttich|Lieja
+Leuven|Lovaina
+Kortrijk|Courtrai
+Ostend|Ostende
+Ypres|Wipers
+Mechelen|Mechlin
+Leiden|Leyden
+Nijmegen|Nymegen|Nimwegen
+Leeuwarden|Ljouwert
+Gorinchem|Gorkum
+Tongeren|Tongres
+Sint-Truiden|St Truiden|St. Truiden
+Saint-Vith|St. Vith|St Vith
+Molenbeek-Saint-Jean|Molenbeek
+Uccle|Ukkel
+Saint-Josse-ten-Noode|Saint-Josse|Sint-Joost
+Mondorf-les-Bains|Mondorf
+Zolder|Heusden-Zolder
+Sittard|Sittard-Geleen
+Valkenburg|Valkenburg aan de Geul
+Hamont|Hamont-Achel
+Houthalen|Houthalen-Helchteren
+Baarle-Nassau|Baarle
+# --- the Netherlands: towns and well-known villages the data left out
+Kinderdijk
+Marken
+Hindeloopen
+Stavoren
+Sloten
+Veere
+Hulst
+Sluis
+Domburg
+Zoutelande
+Bourtange
+Kaatsheuvel
+Leidschendam
+Houten
+Landgraaf
+Driebergen-Rijsenburg|Driebergen
+Rosmalen
+Vlijmen
+Zevenbergen
+Wateringen
+Hardinxveld-Giessendam
+Nieuwkoop
+Holten
+Malden
+Susteren
+Ravenstein
+# --- Belgium
+Brasschaat
+Londerzeel
+Lasne
+Malle
+Flémalle
+Han-sur-Lesse
+Westvleteren
+# --- Luxembourg
+Clervaux
+Rumelange
+Hesperange
+Larochette
+Esch-sur-Sûre
+Troisvierges
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# A village that shares its name with the French city just over the border, and a village that shares its
+# name with a whole province: typed here, both nearly always mean the other thing.
+Lille
+Zeeland
+# Stray words given as spellings of small places:
+Lent|tent
+Halen|hole
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+Outer|Ninove
+Ysselsteyn|IJsselstein
+Noordwijk-Binnen|Noordwijk

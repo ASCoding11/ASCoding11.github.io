@@ -6,25 +6,97 @@ list: commonwealth
 # Then: node tools/curate.js check commonwealth
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# A closed set: the 56 members. Players think "countries that used to be British": the two big English-speaking
+# ones first, then India, Britain itself and New Zealand, then the best-known members in Africa, the Caribbean
+# and Asia. The order below mixes the regions the way a crowd's answers would.
+canada
+australia
+india
+--- 3
+united kingdom
+new zealand
+south africa
+jamaica
+nigeria
+kenya
+pakistan
+--- 10
+singapore
+ghana
+malaysia
+bahamas
+sri lanka
+barbados
+bangladesh
+fiji
+trinidad and tobago
+uganda
+malta
+tanzania
+cyprus
+zambia
+belize
+rwanda
+botswana
+papua new guinea
+guyana
+mozambique
+--- 30
+# From here on every answer scores 70: members an ordinary player has heard of and might say, but few do.
+cameroon
+namibia
+malawi
+sierra leone
+samoa
+tonga
+mauritius
+saint lucia
+grenada
+tuvalu
+seychelles
+maldives
+antigua and barbuda
+nauru
+solomon islands
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: nothing here is a "clever" pick that a crowd piles onto.
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real members hardly anyone names: a rich sultanate on Borneo, a Pacific island chain once run jointly by Britain
+# and France, a mountain kingdom inside South Africa, and a French-speaking country that joined in 2022.
+brunei
+vanuatu
+lesotho
+togo
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to list: the seven members no line above names (Kiribati, Saint Kitts and Nevis, Saint Vincent and the
+# Grenadines, Dominica, Gambia, Eswatini, Gabon) are deep already. With the four gems that is 11 of the 56, a fifth.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Other names for a member the list has: the parts of the United Kingdom (each sends its own team to the
+# Commonwealth Games), official names that have "Commonwealth" in them, older and local names, short forms, and
+# the usual slips in the names of the deep ones (a slip in a well-known name is forgiven by the game itself).
+united kingdom|scotland|wales|northern ireland|gb|united kingdom of great britain and northern ireland
+australia|aus|oz|commonwealth of australia
+new zealand|aotearoa
+india|bharat
+sri lanka|ceylon
+bahamas|commonwealth of the bahamas
+dominica|commonwealth of dominica|dominca|domenica
+fiji|fiji islands|figi|fidji
+trinidad and tobago|t&t
+kiribati|kiribas|kirabas|kirbati|kiribatti|kirribati
+lesotho|kingdom of lesotho|lesotto|lethoso
+eswatini|kingdom of eswatini|kingdom of swaziland|eswatani|eswantini
+vanuatu|vanatu|vanuato|vanuatoo
+brunei|brunie|burnei
+gambia|gambiya
+saint kitts and nevis|st kitts & nevis|st kits|saint kits and nevis|st kits and nevis
+saint vincent and the grenadines|st vincent and grenadines|saint vincent and grenadines|svg
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Nothing here came from data.
 
 [show]
-# A better name to show for an answer: answer|Shown Name

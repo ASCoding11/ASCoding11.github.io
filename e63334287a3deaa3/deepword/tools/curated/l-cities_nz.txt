@@ -1,0 +1,283 @@
+list: cities_nz
+# Curated answers for the list "cities_nz" (bank file l-cities_nz.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   350 | Name a city or town in New Zealand
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_nz prints them).
+# Then: node tools/curate.js check cities_nz
+#
+# Most of the crowd has never been there: three cities take nearly everyone, then the adventure town, then
+# whatever stuck from a holiday, a film or a rugby match. Names that sound English (Hamilton, Nelson, Hastings,
+# Cambridge) get said more than their size deserves, because they can be guessed.
+
+[said]
+# What people actually say, most said first.
+auckland
+wellington
+christchurch
+--- 3
+queenstown
+dunedin
+hamilton
+rotorua
+nelson
+napier
+tauranga
+--- 10
+# The other cities, and the towns on the tourist loop.
+invercargill
+palmerston north
+wanaka
+taupo
+new plymouth
+whangarei
+kaikoura
+gisborne
+hastings
+picton
+blenheim
+timaru
+whanganui
+lower hutt
+greymouth
+te anau
+oamaru
+cambridge
+whakatane
+masterton
+--- 30
+# Places a visitor or a New Zealander's friend has heard of, said by very few.
+franz josef
+milford sound
+mount maunganui
+upper hutt
+porirua
+paihia
+kerikeri
+thames
+levin
+ashburton
+westport
+cromwell
+gore
+motueka
+whitianga
+paraparaumu
+twizel
+hanmer springs
+pukekohe
+coromandel
+kaitaia
+
+[lure]
+# The town next to the Hobbiton film set: the pick of everyone who thinks nobody else knows where it is.
+matamata
+
+[gem]
+# Small, real and worth knowing: the glow-worm caves, the French harbour town, the greenstone town of the West
+# Coast, the lake under the darkest skies, the surf town, the oyster port at the bottom of the road, the first
+# capital, the gold-rush street.
+waitomo
+akaroa
+hokitika
+tekapo
+raglan
+bluff
+russell
+arrowtown
+
+[deep]
+# Nothing: every hand-written answer of weight 3 or more is ranked above.
+
+[add]
+# Short forms and nicknames people type.
+palmerston north|palmy
+christchurch|chch
+wellington|welly
+auckland|akl
+mount maunganui|mt maunganui|the mount
+rotorua|rotovegas
+hamilton|the tron|hamiltron
+franz josef|franz josef glacier
+lake hawea|hawea
+# Real towns and townships the data did not have. South Island:
+Milford Sound|milford
+Glenorchy
+Haast
+Fox Glacier
+Punakaiki
+Reefton
+Blackball
+Ross
+Kumara
+Whataroa
+Harihari
+Granity
+Murchison
+Karamea
+Collingwood
+Kaiteriteri
+Havelock
+St Arnaud|saint arnaud
+Seddon
+Cheviot
+Culverden
+Waipara
+Fairlie
+Mount Cook Village|aoraki mount cook village|aoraki village
+Omarama
+Kurow
+Moeraki
+Middlemarch
+Ranfurly
+Naseby
+Clyde
+Roxburgh
+Lawrence
+Owaka
+Kaka Point
+Tuatapere
+Manapouri
+Lumsden
+Riversdale
+Kingston
+Cardrona
+Makarora
+Oban|halfmoon bay
+# North Island:
+Pukekohe
+Mangonui
+Kaeo
+Opononi
+Omapere
+Kohukohu
+Whangaroa
+Awanui
+Waitangi
+Tutukaka
+Matakana
+Maungaturoto
+Kaiwaka
+Ruawai
+Hahei
+Tirau
+Mangakino
+Kawhia
+Piopio
+Mokau
+Urenui
+Okato
+Kaponga
+Whangamomona
+Wairakei
+Kinloch
+Matata
+Te Kaha
+Ruatoria
+Tolaga Bay
+Tokomaru Bay
+Mahia|mahia beach
+Waipukurau
+Otane
+Takapau
+Norsewood
+Eketahuna
+National Park|national park village
+Waiouru
+Mangaweka
+Hunterville
+Ratana|ratana pa
+Sanson
+Rongotea
+Waverley
+
+[drop]
+# Suburbs, not towns: neighbourhoods inside Auckland, Wellington and the Hutt, Christchurch, Dunedin, Hamilton,
+# Tauranga, Napier, New Plymouth, Palmerston North, Whangarei, Nelson, Invercargill and Queenstown. Many share a
+# name with somewhere famous (Brooklyn, Albany, Belfast, Bethlehem), so a guess would have counted.
+albany
+bethlehem
+stoke
+brooklyn
+fairfield
+newtown
+belfast
+victoria
+papatoetoe
+manurewa
+remuera
+avondale
+new lynn
+mangere
+otahuhu
+takanini
+mount eden
+karori
+homai
+halswell
+onehunga
+howick
+wigram
+johnsonville
+takapuna
+favona
+pakuranga
+spreydon
+north east valley
+hornby
+khandallah
+otumoetai
+kelvin grove
+parnell
+onekawa
+claudelands
+titahi bay
+unsworth heights
+onerahi
+new brighton
+oteha valley
+ngaio
+waikowhai
+fendalton
+kilbirnie
+mount victoria
+belmont
+greerton
+mission bay
+moturoa
+schnapper rock
+aotea
+mount pleasant
+windsor park
+rosedale
+frankton
+wadestown
+fitzroy
+silverstream
+sumner
+mornington
+tahunanui
+campbells bay
+atawhai
+bayswater
+wallaceville
+paremata
+heretaunga
+waikiwi
+heathcote valley
+saint clair
+redcliffs
+yaldhurst
+newmarket
+clifton
+harewood
+kennedys bush
+opaheke
+# Two specks on the map with famous names (a commune on the Whanganui River, a farming crossroads in Canterbury).
+jerusalem
+ealing
+# A headland, not the town; and a stray short spelling.
+gisborne|east cape
+napier|nape
+
+[show]
+manukau city|Manukau

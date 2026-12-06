@@ -8,12 +8,128 @@ list: asiacities
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
+# Tokyo is far ahead of everything; then the two Chinese names everyone knows and Hong Kong. Japan's second and
+# third cities come early with this crowd. Cities of the Middle East are known to everybody but come to mind late
+# for "Asia", so they sit lower than their fame alone would put them.
+tokyo
+beijing
+hong kong
+--- 3
+shanghai
+seoul
+bangkok
+singapore
+mumbai
+delhi
+kyoto
+--- 10
+osaka
+dubai
+manila
+taipei
+hanoi
+kuala lumpur
+jakarta
+ho chi minh city
+istanbul
+wuhan
+pyongyang
+hiroshima
+jerusalem
+kolkata
+baghdad
+kabul
+tehran
+bangalore
+karachi
+nagasaki
+--- 30
+# Known to an ordinary player, said by few: these score 70. Mecca, Gaza and Fallujah are in the data a second time
+# under another spelling (Makkah, Gaza, Al Fallujah); both copies are ranked here so either spelling scores the same.
+islamabad
+macau
+abu dhabi
+dhaka
+shenzhen
+mecca
+Makkah
+phnom penh
+busan
+chennai
+bali
+hyderabad
+lahore
+guangzhou
+riyadh
+doha
+tel aviv
+yokohama
+phuket
+sapporo
+chengdu
+damascus
+nagoya
+okinawa
+colombo
+yangon
+ankara
+beirut
+chiang mai
+xian
+kobe
+chongqing
+jaipur
+nanjing
+cebu
+agra
+tashkent
+goa
+astana
+baku
+fukuoka
+amman
+kuwait city
+medina
+almaty
+muscat
+jeddah
+lhasa
+incheon
+hangzhou
+harbin
+pune
+nara
+da nang
+ahmedabad
+kandahar
+aleppo
+gaza city
+Gaza
+mosul
+bethlehem
+quezon city
+fukushima
+nazareth
+fallujah
+Al Fallujah
+jericho
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The two capitals everybody reaches for to be clever.
+ulaanbaatar
+kathmandu
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+samarkand
+Vladivostok
+Mandalay
+Luang Prabang
+varanasi
+isfahan
+Yogyakarta
+Darjeeling
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
@@ -23,8 +139,268 @@ list: asiacities
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 
+# Other names and common misspellings of answers the list has.
+busan|pusan
+malacca|melaka
+jakarta|jarkata
+mecca|mekka
+istanbul|byzantium
+tbilisi|tiflis
+bishkek|frunze
+Yogyakarta|jogjakarta|jogja|yogya
+Davao|davao city
+Zamboanga|zamboanga city
+Hsinchu|hsinchu city
+Visakhapatnam|vizag
+Mangaluru|mangalore
+Antakya|antioch
+Izmir|smyrna
+Bergama|pergamon|pergamum
+Iznik|nicaea
+Bodrum|halicarnassus
+Trabzon|trebizond
+Erbil|irbil
+Ashgabat|ashkhabad|ashgabad
+Karbala|kerbala
+Urumqi|urumchi
+Qarshi|karshi
+Navoiy|navoi
+Alappuzha|alleppey
+Surakarta|solo
+Buon Ma Thuot|ban me thuot
+# Turkish and Vietnamese names whose plain-letter spelling the list did not read (the dotless i and the barred d).
+Kuşadası|kusadasi
+Şırnak|sirnak
+Çankırı|cankiri
+Bartın|bartin
+Đồng Xoài|dong xoai
+# The city with its country after it, for the answers most people give.
+tokyo|tokyo japan
+beijing|beijing china
+hong kong|hong kong china
+shanghai|shanghai china
+seoul|seoul south korea|seoul korea
+mumbai|mumbai india
+delhi|delhi india|new delhi india
+kyoto|kyoto japan
+osaka|osaka japan
+manila|manila philippines
+taipei|taipei taiwan
+hanoi|hanoi vietnam
+kuala lumpur|kuala lumpur malaysia
+jakarta|jakarta indonesia
+ho chi minh city|ho chi minh city vietnam|saigon vietnam
+istanbul|istanbul turkey
+wuhan|wuhan china
+pyongyang|pyongyang north korea
+hiroshima|hiroshima japan
+jerusalem|jerusalem israel
+kolkata|kolkata india|calcutta india
+baghdad|baghdad iraq
+kabul|kabul afghanistan
+tehran|tehran iran
+bangalore|bangalore india
+karachi|karachi pakistan
+nagasaki|nagasaki japan
+kathmandu|kathmandu nepal
+ulaanbaatar|ulaanbaatar mongolia
+islamabad|islamabad pakistan
+dhaka|dhaka bangladesh
+
+# Russia east of the Urals: the data had none of it.
+Vladivostok
+Novosibirsk
+Yekaterinburg|ekaterinburg|sverdlovsk
+Omsk
+Krasnoyarsk
+Irkutsk
+Chelyabinsk
+Tyumen
+Khabarovsk
+Tomsk
+Barnaul
+Kemerovo
+Novokuznetsk
+Yakutsk
+Ulan-Ude
+Chita
+Magadan
+Norilsk
+Surgut
+Kurgan
+Yuzhno-Sakhalinsk
+Petropavlovsk-Kamchatsky
+Blagoveshchensk
+Komsomolsk-on-Amur
+Bratsk
+Nakhodka
+Tobolsk
+Anadyr
+Kyzyl
+Abakan
+Angarsk
+Nizhnevartovsk
+# Cyprus is an island of western Asia.
+Nicosia|lefkosia
+Limassol
+Larnaca
+Paphos
+Famagusta
+# Cities the data left out.
+Chiang Rai
+Putrajaya
+Sihanoukville
+Eilat|elat
+Takayama
+Ishigaki
+Hualien
+Kampot
+Vigan
+Tagaytay
+Tagbilaran
+Nuwara Eliya
+Gwadar
+Taxila
+Al Wakrah|al wakra
+Umm Al Quwain|umm al qaiwain
+Nizwa
+AlUla|al ula
+Jerash
+Madaba
+Jenin
+Sderot
+Fethiye
+Dien Bien Phu
+Turkmenbashi
+Hotan|khotan
+Kurukshetra
+Qufu
+Sharm El Sheikh|sharm el sheik
+# The two best-known city wards of Tokyo; both call themselves a city in English, and the data already has others.
+Shibuya
+Shinjuku
+# Famous cities of the ancient world whose sites are in Asia. The data already counts Petra and Angkor, so these
+# count as well.
+Babylon
+Troy
+Persepolis
+Ephesus
+Palmyra|tadmur
+Nineveh
+Ur
+Mohenjo-daro|mohenjodaro
+Xanadu|shangdu
+Karakorum|kharkhorin
+Bagan
+
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
+# In the European part of Turkey: the towns of Thrace and the districts of Istanbul west of the Bosphorus.
+Edirne
+Tekirdağ
+Kırklareli
+Lüleburgaz
+Çerkezköy
+Fatih
+Esenyurt
+Küçükçekmece
+Bağcılar
+Bahçelievler
+Esenler
+Sultangazi
+Beylikdüzü
+Şişli
+Zeytinburnu
+Beşiktaş
+Sarıyer
+Başakşehir
+Arnavutköy
+Büyükçekmece
+# Parts of Hong Kong, Singapore, Quezon City, Lahore and Jamshedpur that are not cities and that share a name with
+# a famous place or an everyday word.
+Aberdeen
+Victoria
+Woodlands
+Commonwealth
+Model Town
+Mango
+# Not names of the city they were hung on.
+bandar seri begawan|kistna
+bandar seri begawan|krishna
+# Spellings that are a famous city somewhere else, or an everyday word, so a wrong answer was counting.
+Changchun|cancun
+Mashhad|alexandria
+Taguig|santa ana
+Sahiwal|montgomery
+Samarra|samara
+Alasehir|philadelphia
+La Trinidad|trinidad
+Bilimora|mora
+Queenstown Estate|queenstown
+colombo|columbum
+sapporo|sapara
+da nang|turon
+Isparta|baris
+Homs|hems
+phnom penh|nam van
+beijing|chi
+Plaridel|panda
+Al Ain|spring
+Changsha|tan
+Qinzhou|chin
+Tanggu|tango
+Erode|brod
+Diyarbakir|amid
+Tyre|sour
+Qods|gods
+Loni|lone
+Kalemyo|kale
+Wanning|manning
+Watampone|bone
+Concepcion|conception
+Munger|manger
+Beed|bid
+Lashkargah|bust
+Gilgit|gilt
+Kozan|sis
+Sinah|sine
+Baneh|bane
+Puri|juggernaut
+Tarsus|tars
+
 [show]
 # A better name to show for an answer: answer|Shown Name
+# The data filed Karaj, one of Iran's biggest cities, as a spelling of its small neighbour Qods; show the name
+# people type.
+Qods|Karaj
+xian|Xi'an
+bali|Denpasar (Bali)
+Kandahar|Kandahar
+Herat|Herat
+Jalalabad|Jalalabad
+Urumqi|Urumqi
+Izmir|Izmir
+Nikko|Nikko
+Hoi An|Hoi An
+Can Tho|Can Tho
+Kaesong|Kaesong
+Ayutthaya|Ayutthaya
+Makati|Makati
+Salalah|Salalah
+Rafah|Rafah
+Khan Younis|Khan Younis
+Aurangabad|Aurangabad
+Ghaziabad|Ghaziabad
+Thane|Thane
+Hamadan|Hamadan
+Taif|Taif
+Hamhung|Hamhung
+Wonsan|Wonsan
+Samarra|Samarra
+Vung Tau|Vung Tau
+Ha Long|Ha Long
+Bamiyan|Bamiyan
+Legazpi|Legazpi
+Phrae|Phrae
+Tartus|Tartus

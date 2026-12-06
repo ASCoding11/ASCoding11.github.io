@@ -2,29 +2,92 @@ list: southern_hemisphere
 # Curated answers for the list "southern_hemisphere" (bank file l-southern_hemisphere.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   364 | Name a country that lies mostly south of the Equator
-# One answer per line, in any spelling the list accepts (node tools/curate.js show southern_hemisphere prints them).
+# A closed set: the forty sovereign countries with most of their land south of the line (8 in South America, 20 in
+# Africa, Indonesia and East Timor, 10 in Oceania). Left out on purpose because most of their land is north of it:
+# Kenya, Uganda, Somalia, Colombia, the Maldives, Sao Tome and Principe, Kiribati. Territories (Tahiti, New
+# Caledonia, the Falklands) and Antarctica are not countries.
 # Then: node tools/curate.js check southern_hemisphere
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# One answer towers over the rest; then the biggest country of South America and the one with "South" in its name.
+australia
+brazil
+south africa
+--- 3
+# The rest of what comes to mind from a globe: Australia's neighbour, the long tail of South America, and the two
+# "clever but everyone knows them" islands.
+new zealand
+argentina
+chile
+peru
+madagascar
+fiji
+bolivia
+--- 10
+# Known countries that take a second of thought (is it really below the line?), and the well-known half of
+# southern Africa. Ecuador is the pun pick; Lesotho is the map-lover's pick.
+uruguay
+indonesia
+zimbabwe
+paraguay
+ecuador
+tanzania
+mozambique
+papua new guinea
+namibia
+botswana
+zambia
+congo
+angola
+samoa
+lesotho
+rwanda
+tonga
+malawi
+mauritius
+seychelles
+--- 30
+# Heard of, seldom said.
+eswatini
+vanuatu
+solomon islands
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: in a closed set the clever picks (Madagascar, Fiji, Ecuador, Lesotho) sit where they really fall above.
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Three small countries a keen player can land on: islands off Mozambique, a young country across the sea from Darwin, and
+# nine low coral islands in the South Pacific.
+comoros
+east timor
+tuvalu
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to write: the four other seldom-said answers are weight 2, so they are deep (90) without a line. They
+# are Gabon and the Republic of the Congo (the two that only just qualify: the Equator runs through both),
+# Burundi (Rwanda's quieter twin) and Nauru (the smallest island republic, half a degree south of the line).
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Short forms, nicknames, older names and the Maori name.
+australia|oz|aus|down under|commonwealth of australia
+new zealand|aotearoa|n zealand
+south africa|sa|republic of south africa
+congo|zaire|congo drc|dem rep of congo|dem rep congo
+zimbabwe|rhodesia
+papua new guinea|new guinea
+# Four letters is too short for the game to guess at, so Fiji's two usual slips are written out.
+fiji|fiji islands|figi|fidji
+republic of the congo|rep of the congo|rep of congo|congo rep
+# Deep answers get no typo help from the game, so the slips people make are written out.
+comoros|comoro islands|comoros islands|comores|komoros|comorros|camoros
+nauru|naru|nauro
+tuvalu|tuvalo|tovalu|tuvulu
+burundi|burindi|barundi|burundy|burandi
+gabon|gabone|gabbon|gaban
+east timor|east timore|timor este|e timor
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# Two Congos are right here; say which one the plain word was read as.
+congo|DR Congo

@@ -1,0 +1,146 @@
+list: usstatecaps
+# Curated answers for the list "usstatecaps" (bank file l-usstatecaps.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
+#   6 | Name a US state capital
+# A closed set of 50. People answer with the capital of a big state they learned as a trick question (Sacramento,
+# not Los Angeles), with a big city that happens to be a capital, or with their own state's.
+# Then: node tools/curate.js check usstatecaps
+
+[said]
+sacramento
+austin
+boston
+--- 3
+albany
+atlanta
+denver
+phoenix
+tallahassee
+honolulu
+nashville
+--- 10
+juneau
+salt lake city
+columbus
+indianapolis
+oklahoma city
+raleigh
+baton rouge
+little rock
+santa fe
+boise
+richmond
+springfield
+olympia
+madison
+providence
+salem
+lansing
+hartford
+des moines
+st paul
+--- 30
+# Remembered from the school test by fewer people every year. Cheyenne, Helena and Bismarck are the ones people
+# reach for when they want a rare one, so they are not at the very bottom.
+montgomery
+harrisburg
+trenton
+jackson
+topeka
+annapolis
+carson city
+cheyenne
+helena
+bismarck
+charleston
+lincoln
+columbia
+
+[lure]
+
+[gem]
+# Small capitals of small states that a few players still have from fifth grade: the smallest capital of all,
+# the one said "peer", and the one that is neither Louisville nor Lexington.
+montpelier
+pierre
+frankfort
+
+[deep]
+# Nothing to write here: Jefferson City, Concord, Augusta and Dover (weight 2) are deep already when no line
+# above names them. With the three gems they are the bottom seven of the fifty.
+
+[add]
+# Short forms people type.
+jefferson city|jeff city|jefferson
+carson city|carson
+oklahoma city|okla city
+atlanta|atl
+phoenix|phx
+tallahassee|tally
+# Misspellings the typo check cannot reach (too short, or too far off).
+juneau|juno
+cheyenne|shyanne|shyenne|cheyan
+# The game only forgives typos in answers on the said list, so the likely misspellings of the seven deep ones
+# are written out. A player who types Frankfurt or Montpellier here means the capital, not the European city.
+montpelier|montpellier|montpilier|montpeiler|montpeliar|montpelior|montpeilier|montpillier|mount pelier|montpeller|montpeler|montpielier|monpelier|montplier|montepelier|montipelier|montpelliar|montpellior|mont pelier|mount pellier
+pierre|piere|peirre|peire|pierr|pirre|pieere|pierrre|peiree
+frankfort|frankfurt|frankford|frankfourt|frankfot|frankfert|frakfort|frankfrot|franfort|frankforte|frankfurth|frankfor
+jefferson city|jeferson city|jefferson cty|jefferson citty|jeffersen city|jefersen city|jeffeson city|jefferson cit|jefforson city|jeffereson city|jeffersn city|jeffferson city
+concord|concorde|conkord|concrod|conchord|concored|concod|conccord|concourd
+augusta|agusta|augusa|auguste|augustia|augasta|agousta|augutsa|auguta
+dover|dovar|dovor|dovre
+# "Austin, Texas" and "Austin TX": the capital with its state after it.
+montgomery|montgomery alabama|montgomery al
+juneau|juneau alaska|juneau ak
+phoenix|phoenix arizona|phoenix az
+little rock|little rock arkansas|little rock ar
+sacramento|sacramento california|sacramento ca
+denver|denver colorado|denver co
+hartford|hartford connecticut|hartford ct
+dover|dover delaware|dover de
+tallahassee|tallahassee florida|tallahassee fl
+atlanta|atlanta georgia|atlanta ga
+honolulu|honolulu hawaii|honolulu hi
+boise|boise idaho|boise id
+springfield|springfield illinois|springfield il
+indianapolis|indianapolis indiana|indianapolis in
+des moines|des moines iowa|des moines ia
+topeka|topeka kansas|topeka ks
+frankfort|frankfort kentucky|frankfort ky
+baton rouge|baton rouge louisiana|baton rouge la
+augusta|augusta maine|augusta me
+annapolis|annapolis maryland|annapolis md
+boston|boston massachusetts|boston ma
+lansing|lansing michigan|lansing mi
+st paul|st paul minnesota|st paul mn|saint paul minnesota|saint paul mn
+jackson|jackson mississippi|jackson ms
+jefferson city|jefferson city missouri|jefferson city mo
+helena|helena montana|helena mt
+lincoln|lincoln nebraska|lincoln ne
+carson city|carson city nevada|carson city nv
+concord|concord new hampshire|concord nh
+trenton|trenton new jersey|trenton nj
+santa fe|santa fe new mexico|santa fe nm
+albany|albany new york|albany ny
+raleigh|raleigh north carolina|raleigh nc
+bismarck|bismarck north dakota|bismarck nd
+columbus|columbus ohio|columbus oh
+oklahoma city|oklahoma city oklahoma|oklahoma city ok
+salem|salem oregon|salem or
+harrisburg|harrisburg pennsylvania|harrisburg pa
+providence|providence rhode island|providence ri
+columbia|columbia south carolina|columbia sc
+pierre|pierre south dakota|pierre sd
+nashville|nashville tennessee|nashville tn
+austin|austin texas|austin tx
+salt lake city|salt lake city utah|salt lake city ut
+montpelier|montpelier vermont|montpelier vt
+richmond|richmond virginia|richmond va
+olympia|olympia washington|olympia wa
+charleston|charleston west virginia|charleston wv
+madison|madison wisconsin|madison wi
+cheyenne|cheyenne wyoming|cheyenne wy
+
+[drop]
+
+[show]

@@ -1,0 +1,47 @@
+# Lead's running state (update as things finish)
+
+## Background workflows (task id, run id)
+- build-engine wi1latq1x wf_f9e7ed8d-4e0: core/screens/tools DONE; pilot (fruits, states, melts, animals, allanimals) RUNNING -> writes CURATOR_BRIEF.md
+- expand-sources wufi22275 wf_edb756fb-c0e: geo DONE; nature RUNNING; culture RUNNING
+- A4 (prompt-level [add]/[drop], es-plural fix, daily closed-set rule) w2fbz8iyi wf_33d9086b-e23: implement -> review. Spec: SPEC-A4.md
+- sources:words (rhymes via CMUdict, pattern lists via ENABLE) w00776o78 wf_103bb19a-000 -> tools/sources-words.js + buildNotes
+- curation wave 1a (188 plain lists of geo/life/sports, 51 batches; wave-1a.json groups 0..9):
+  g0 wtqk1e4bt wf_7fc21147-b6a | g1 wa8sgbvdf wf_7d9bb501-472 | g2 ws7777je5 wf_06a62b48-448 | g3 wm1acrxn0 wf_3d65e8eb-3d5
+  g4 waun1fdof wf_946d8c23-541 | g5 wex2n51y4 wf_c52429b2-6ce | g6 wt61w0fbq wf_29e65210-1e4 | g7 wjda8vwfj wf_6debabe3-bcb
+  g8 wh97f9mht wf_68cf8860-41c | g9 wtff8cpzt wf_9e84f6ea-89a
+  script: /root/.claude/projects/-home-user-ASCoding11-github-io/8bf4734d-3efb-5df3-8cbb-28e213e5115b/workflows/scripts/deepword-curate-wf_2a4f2645-d15.js
+  args form: {"batches":[["cat","list","list"],...]}  (node mkwave.js <name> <cats|A4> <nWorkflows>; waves-done.json = lists not to re-batch)
+- pageviews: two background node processes (PV_SLICE 0/2, 1/2), logs pv0.log pv1.log; re-run after new jobs are downloaded
+
+## Curators' environment
+- frozen tools + expanded bank snapshot: cur-env/ (bank built 23:42 without curated; tools/curated and tools/cache are symlinks to the repo)
+- guide: CURATOR_GUIDE.md (mine), CURATOR_BRIEF.md (pilot's, when it exists); helper cur-env/tools/probe.js
+- REFRESH cur-env (cp index.html, tools/*.js; rebuild bank) when A4 lands and when nature/culture/words feeds are final
+
+## Still to launch
+- wave 1b: plain lists of animals, food, science, pop, words (260) after nature/culture/words feeds settle + cur-env refresh
+- wave 2: the 46 "A4" lists + merged lists (allanimals, allcities, produce) after A4 lands; pilot lists get a verify pass
+- build round 2 (one agent, after sources finish): promptFeeds -> p[idx].a (geo feeds rivers_us etc. for prompts 8,9,10,23,24,31,35,36,39,40),
+  geo buildNotes (unzip cities1000 in fetch.js, blocklist exceptions Erta Ale/Negros/Rio Negro, norm dotless i, "Mount Fuji mount" generic-word expansion,
+  SOURCES.md), download jobs for countryInfo.txt / lb_categories.tsv.gz, words buildNotes, 508 answers lost vs committed bank: adjudicate
+- then: fetch remaining jobs, safety --force, pageviews top-up, REAL build to bank/, curate apply, check-safe, check-scores
+- daily editor pass -> daily.txt -> DAILY_POOLS era (2026-12-12 or later, >= 7 days ahead of ship)
+- tiers.txt from probes; re-measure probe acceptance (baseline: deep 82.3%, variants 61.9%)
+- review workflow; browser tests desktop/phone; README bullet, SOURCES.md, news entry (kind feature, Spanish), commit + push (no PR)
+- verified: tools/fixtures/picks.json equals original code (5f8fd2a) for 120 days
+
+## 2026-12-06 00:30 UTC: the old model's monthly spend limit stopped every running agent (session now on Opus)
+Finished before the stop (reports in notes/agent-reports.json):
+- engine (core, screens, tools) and the pilot (fruits, states, melts, animals, allanimals; CURATOR_BRIEF.md written)
+- sources: geo DONE, nature DONE; culture FAILED part-way (tools/sources-culture.js partly edited)
+- curation wave 1a, FIRST curator done for 12 batches (no second-curator check yet for any):
+  ~13 ~14 ~15 ~19 | monarchies equator_tropics commonwealth arabic_countries | lakes landlocked spanish french |
+  southern_hemisphere pop_50m flag_stars flag_green | cities_africa africa europe |
+  cities_easteurope cities_ireland cities_southamerica cities_brazil | countries_7 countries_8 countries_1vowel hot_places |
+  ~32 deserts currencies flags_red | med_coast mena central_caribbean ex_ussr_yugoslavia |
+  eu bigcountries smallcountries mexstates | flag_two_colours flag_rwb countries_no_a countries_6 |
+  euro_countries dollar_countries left_driving borders_russia_china
+- the other 39 wave-1a batches FAILED part-way: their curated files may be half done (the guide tells the next curator to improve, not overwrite)
+- A4 FAILED part-way: page side (rankData a/d, entriesOf adds/drops, ES plural rule) is in index.html and parses; curate.js has 196 changed lines, state unknown -> must be finished and reviewed
+- sources:words FAILED part-way: tools/sources-words.js exists, unfinished
+- resume any curate run: Workflow({scriptPath: <workflows/deepword-curate-...js>, resumeFromRunId: <run>, args: <same>}) replays finished agents from cache

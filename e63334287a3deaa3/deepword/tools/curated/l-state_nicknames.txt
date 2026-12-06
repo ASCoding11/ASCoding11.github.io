@@ -1,0 +1,193 @@
+list: state_nicknames
+# Curated answers for the list "state_nicknames" (bank file l-state_nicknames.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   419 | Name a US state's nickname (like "the Sunshine State")
+# One answer per line, in any spelling the list accepts (node tools/curate.js show state_nicknames prints them).
+# Then: node tools/curate.js check state_nicknames
+#
+# The list holds one answer per state: every nickname of a state is a spelling of that state's main nickname, so a
+# state's place below is how often people name ANY of its nicknames (Michigan = Great Lakes / Wolverine / Mitten).
+# The question prints "the Sunshine State" as its example, so plenty of people type it or the next ones they know.
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+Lone Star State
+Golden State
+Sunshine State
+--- 3
+Empire State
+Garden State
+Aloha State
+Peach State
+Last Frontier
+Show-Me State
+Buckeye State
+--- 10
+Evergreen State
+Grand Canyon State
+Silver State
+Keystone State
+Volunteer State
+Tar Heel State
+Bluegrass State
+Hoosier State
+Ocean State
+Land of Lincoln
+First State
+Big Sky Country
+Great Lakes State
+Beehive State
+Sooner State
+Old Dominion
+Badger State
+Cornhusker State
+Bay State
+Mountain State
+--- 30
+Green Mountain State
+Granite State
+Hawkeye State
+Sunflower State
+Pelican State
+Gem State
+Palmetto State
+Magnolia State
+Constitution State
+Pine Tree State
+Mount Rushmore State
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The two that do not end in "State" are the ones people pick to be different.
+Land of 10,000 Lakes
+Land of Enchantment
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+Yellowhammer State
+Old Line State
+Peace Garden State
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+Equality State
+Centennial State
+Natural State
+Beaver State
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# Every line here is another nickname (or the bare short form) of a state the list already has.
+Yellowhammer State|Cotton State
+Last Frontier|Land of the Midnight Sun|Great Land|Seward's Folly|Seward's Icebox
+Grand Canyon State|Copper State|Valentine State|Apache State
+Natural State|Natural|Land of Opportunity|Wonder State|Bear State|Razorback State|Toothpick State
+Golden State|El Dorado State|Eureka State
+Centennial State|Colorful Colorado|Rocky Mountain State|Mile High State
+# Connecticut's other two nicknames came from the data as an answer called "Connecticut" (dropped below, because the
+# state's name must not count). The tool cannot move a dropped answer's spellings, so they are written here one
+# letter off ("Provision State", "Land of Steady Habbits"): the game's typo forgiveness then reads the real
+# "Provisions State" and "Land of Steady Habits" as the Constitution State.
+Constitution State|Constitution|Nutmeg|Provision State|Land of Steady Habbits|Blue Law State
+First State|1st State|Diamond State|Blue Hen State|Small Wonder
+Sunshine State|Everglade State|Orange State|Alligator State|Gator State|Peninsula State
+Peach State|Empire State of the South|Goober State|Peanut State
+Aloha State|Paradise of the Pacific|Pineapple State|Rainbow State
+Gem State|Gem of the Mountains|Potato State|Spud State
+Land of Lincoln|Prairie|Sucker State
+Hoosier State|Crossroads of America
+Hawkeye State|Corn State|Tall Corn State
+Sunflower State|Jayhawk State|Jayhawker State|Jayhawk|Wheat State
+Pelican State|Bayou State|Creole State|Sportsman's Paradise|Sugar State
+Pine Tree State|Lumber State
+Old Line State|Old Line|America in Miniature|Chesapeake State|Chesapeake Bay State|Terrapin State|Cockade State|Monumental State
+Bay State|Old Colony State|Old Bay State|Pilgrim State|Puritan State|Baked Bean State|Codfish State
+Great Lakes State|Great Lakes|Lake State|Wolverine|Mitten State|The Mitten|Water Wonderland|Water Winter Wonderland
+Land of 10,000 Lakes|10,000 Lakes|Ten Thousand Lakes|Land of 10k Lakes|Land of Lakes|North Star|Gopher|Land of Sky Blue Waters|Bread and Butter State|State of Hockey
+Magnolia State|Hospitality State
+Show-Me State|Cave State|Bullion State|Ozark State|Mother of the West|Gateway to the West
+Big Sky Country|Big Sky State|Treasure|Last Best Place|Land of the Shining Mountains|Land of Shining Mountains|Bonanza State
+Cornhusker State|Husker State|Beef State|Tree Planters State|Antelope State
+Silver State|Battle Born State|Battle Born|Sagebrush State|Sage State|Sage Hen State
+Granite State|White Mountain State|Mother of Rivers|Switzerland of America
+Garden State|Jersey Blue State|Clam State|Crossroads of the Revolution|Pathway of the Revolution
+Land of Enchantment|Cactus State|Land of Sunshine|Spanish State
+Empire State|Excelsior State|Knickerbocker State
+Tar Heel State|First in Flight|Turpentine State|Land of the Sky
+Peace Garden State|Roughrider State|Rough Rider State|Flickertail State|Sioux State|Land of the Dakotas
+Buckeye State|Birthplace of Aviation|Mother of Modern Presidents|Heart of It All
+Sooner State|Native America|Boomer State
+Beaver State|Webfoot State|Sunset State|Pacific Wonderland
+Keystone State|Coal State|Oil State|Steel State
+Ocean State|Little Rhody|Lil Rhody|Plantation State|Land of Roger Williams
+Palmetto State|Rice State|Swamp State|Iodine State|Sandlapper State
+Mount Rushmore State|Mount Rushmore|Rushmore State|Coyote State|Blizzard State|Artesian State|Land of Infinite Variety
+Volunteer State|Big Bend State|Hog and Hominy State|Butternut State
+Lone Star State|Jumbo State|Banner State
+Beehive State|Mormon State|Deseret State|Deseret|Salt Lake State|Crossroads of the West|Land of the Saints
+Old Dominion|Mother of Presidents|Mother of States|Mother of Statesmen|Cavalier State
+Evergreen State|Chinook State|Green Tree State
+Mountain State|Mountaineer State|Panhandle State|Almost Heaven|Wild and Wonderful
+Badger State|Dairy State|Dairyland|Cheese State
+Equality State|Equality|Cowboy|Big Wyoming|Suffrage State
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# The data filed each state's own name as a spelling of its nickname. "Texas" is not a nickname: typing a state's
+# name must not count (and would hand out the deep states for free).
+Connecticut
+Sunshine State|florida
+Golden State|california
+Lone Star State|texas
+Empire State|new york
+Aloha State|hawaii
+Garden State|new jersey|jersey
+Last Frontier|alaska
+Grand Canyon State|arizona
+Peach State|georgia
+Show-Me State|missouri
+Big Sky Country|montana
+Silver State|nevada
+Land of Enchantment|new mexico
+Buckeye State|ohio
+Keystone State|pennsylvania
+Volunteer State|tennessee
+Evergreen State|washington
+Bluegrass State|kentucky
+Land of 10,000 Lakes|minnesota
+Land of Lincoln|illinois
+Great Lakes State|michigan
+Ocean State|rhode island
+First State|delaware
+Tar Heel State|north carolina
+Beehive State|utah
+Old Dominion|virginia
+Yellowhammer State|alabama
+Natural State|arkansas
+Centennial State|colorado
+Gem State|idaho
+Hoosier State|indiana
+Hawkeye State|iowa
+Sunflower State|kansas
+Pelican State|louisiana
+Pine Tree State|maine
+Old Line State|maryland
+Bay State|massachusetts
+Magnolia State|mississippi
+Cornhusker State|nebraska
+Granite State|new hampshire
+Peace Garden State|north dakota
+Sooner State|oklahoma
+Beaver State|oregon
+Palmetto State|south carolina
+Mount Rushmore State|south dakota
+Green Mountain State|vermont
+Mountain State|west virginia
+Badger State|wisconsin
+Equality State|wyoming
+
+[show]
+# A better name to show for an answer: answer|Shown Name

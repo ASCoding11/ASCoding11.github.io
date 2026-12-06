@@ -4,27 +4,266 @@ list: cities_mexico
 #   348 | Name a city in Mexico
 # One answer per line, in any spelling the list accepts (node tools/curate.js show cities_mexico prints them).
 # Then: node tools/curate.js check cities_mexico
+#
+# The crowd is mostly American: the capital, the beach resorts and the border towns come first, and the big inland
+# cities that Mexicans would name first (Leon, Queretaro, Toluca) come well down.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first.
+mexico city
+cancun
+tijuana
+--- 3
+guadalajara
+acapulco
+cabo san lucas
+puerto vallarta
+monterrey
+ciudad juarez
+tulum
+--- 10
+# Holiday places and the cities with a name people have heard: cruise stops, the Riviera Maya, the border.
+cozumel
+playa del carmen
+puebla
+mazatlan
+veracruz
+merida
+ensenada
+guanajuato
+mexicali
+san miguel de allende
+durango
+leon
+nogales
+culiacan
+rosarito
+matamoros
+nuevo laredo
+la paz
+toluca
+# Ruins rather than a town today, but a crowd types it, so it is placed where it is said.
+chichen itza
+--- 30
+# Known, but few say them: the second row of resorts, the big northern and central cities, and the Aztec capital
+# everybody met at school.
+queretaro
+zacatecas
+zihuatanejo
+hermosillo
+morelia
+cuernavaca
+tampico
+reynosa
+ixtapa
+tenochtitlan
+aguascalientes
+san luis potosi
+isla mujeres
+puerto escondido
+saltillo
+torreon
+san jose del cabo
+puerto penasco
+tecate
+sayulita
+huatulco
+# The same two cities under their formal names: they score like the short name does, not like a find.
+santiago de queretaro
+victoria de durango
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The two "clever" picks: the food city everyone has just learnt to spell, and the one named like the dog.
+oaxaca
+chihuahua
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real places a few players in a hundred know, each with something to it: the silver town, the Maya city in the
+# jungle, the home of the jalapeno, the lake town of the Day of the Dead, the town with the giant pyramid (and the
+# hot sauce), the walled pirate port, the lagoon town, the highland town of Chiapas. (Tequila is a real town and
+# counts, but a drink is not what a school game should hold up as the find of the day.)
+taxco
+palenque
+xalapa
+patzcuaro
+cholula
+campeche
+bacalar
+san cristobal de las casas
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing: every hand-written answer of weight 3 or more is ranked above.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Other names people type for answers the list has.
+mexico city|ciudad de mexico|df|distrito federal|la ciudad de mexico
+tijuana|tj
+guadalajara|gdl
+monterrey|mty|monterey|monteray
+puerto vallarta|puerto vayarta
+oaxaca|oaxaca de juarez|wahaca|oaxaka
+puebla|puebla de zaragoza|heroica puebla de zaragoza|puebla city
+veracruz|puerto de veracruz
+cozumel|isla cozumel|isla de cozumel|san miguel de cozumel
+isla mujeres|isla de mujeres
+rosarito|rosarito beach
+san miguel de allende|san miguel allende
+zihuatanejo|zihua
+huatulco|bahias de huatulco|santa maria huatulco|santa cruz huatulco
+puerto penasco|penasco
+san luis potosi|slp
+chichen itza|chitzen itza|chichen itsa
+teotihuacan de arista|teotihuacan|san juan teotihuacan
+santo domingo tehuantepec|tehuantepec
+ciudad nezahualcoyotl|ciudad neza
+xico|valle de chalco|valle de chalco solidaridad
+guadalupe|gustavo a madero
+# Real towns the data did not have. Beach and island places of the Caribbean coast and Yucatan:
+Tequila|santiago de tequila|tequilla
+Holbox|isla holbox
+Puerto Morelos
+Akumal
+Mahahual|majahual
+Puerto Aventuras
+Xcalak
+Celestún
+Río Lagartos
+Pisté
+Xpujil
+# The Pacific coast and Baja California:
+Nuevo Vallarta|nuevo nayarit
+Punta Mita|punta de mita
+San Pancho
+Rincón de Guayabitos|guayabitos
+Barra de Navidad
+Melaque|san patricio melaque
+Troncones
+Mazunte
+Zipolite
+Puerto Ángel
+Topolobampo
+Bahía de Kino|kino bay|bahia kino
+Mulegé
+San Ignacio
+Los Barriles
+San Quintín
+Puerto Nuevo
+Valle de Guadalupe
+Bahía de los Ángeles
+Los Algodones|algodones
+# The north and the border:
+Puerto Palomas|palomas|puerto palomas de villa
+Naco
+Casas Grandes
+Creel
+Batopilas
+Badiraguato
+Cosalá
+Mapimí
+Nombre de Dios
+# Colonial and mountain towns of the centre, west and south:
+Real de Catorce
+Xilitla
+Aquismón
+Bernal|pena de bernal|san sebastian bernal
+Amealco|amealco de bonfil
+Mineral de Pozos|pozos
+Huasca de Ocampo|huasca
+Mineral del Chico
+Juchipila
+Ojocaliente
+Mascota
+Talpa de Allende|talpa
+San Sebastián del Oeste
+Tapalpa
+Mazamitla
+Comala
+Tzintzuntzan
+Tlalpujahua
+Angangueo
+Aguililla
+Malinalco
+Tonatico
+El Oro|el oro de hidalgo
+Ixtlahuaca
+Cuetzalan|cuetzalan del progreso
+Zacapoaxtla
+Tlayacapan
+Tequesquitengo
+Mitla|san pablo villa de mitla
+Teotitlán del Valle
+Guelatao|guelatao de juarez
+San Juan Chamula|chamula
+Zinacantán
+Boca del Río
+Tlacotalpan
+Tecolutla
+Naolinco
+La Antigua
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Not towns: a prison, an industrial estate and housing estates that the data counted as places.
+centro de readaptacion social
+parque industrial ciudad mitras
+fraccionamiento real palmas
+real del valle fraccionamiento
+villas de la hacienda fraccionamiento
+fraccionamiento ciudad olmeca
+fraccionamiento geovillas los pinos
+fraccionamiento la trinidad
+conjunto habitacional villas del pedregal
+unidad habitacional jose maria morelos y pavon
+centro familiar la soledad
+villa del prado 2da seccion
+# Spellings that are not the town: states (Nayarit, Jalisco, Morelos, Hidalgo, the State of Mexico, and "Chiapa",
+# which let Chiapas through as a plural) and a twin town in Japan.
+tepic|nayarit
+mazatlan|edo de mex
+xalisco|jalisco
+villa vicente guerrero|morelos
+ciudad hidalgo|hidalgo
+chiapa de corzo|chiapa
+ciudad delicias|akitakata
+# Bare names that mean a famous city somewhere else (or a country) and were only a loose short form of a small
+# Mexican town: an American who types San Antonio or San Jose is not thinking of Mexico. The towns still count
+# under their own names.
+xonacatlan|san francisco
+san antonio la isla|san antonio
+ciudad de nanacamilpa|san jose
+san juan tezompa|san juan
+santa cruz xoxocotlan|santa cruz
+santo domingo tehuantepec|santo domingo
+contla|san bernardino
+santa maria xonacatepec|santa maria
+ciudad mendoza|santa rosa
+la canada|canada
+# A housing area in Queretaro that let "Casablanca" through.
+casa blanca
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# Shorter, usual names for towns the data lists under their full official name.
+chichen itza|Chichén Itzá
+teotihuacan de arista|Teotihuacán
+heroica ciudad de juchitan de zaragoza|Juchitán
+tuxpam de rodriguez cano|Tuxpan
+heroica zitacuaro|Zitácuaro
+ciudad de huajuapan de leon|Huajuapan de León
+delegacion cuajimalpa de morelos|Cuajimalpa
+santa maria chimalhuacan|Chimalhuacán
+texcoco de mora|Texcoco
+poza rica de hidalgo|Poza Rica
+iguala de la independencia|Iguala
+chalco de diaz covarrubias|Chalco
+chicoloapan de juarez|Chicoloapan
+san francisco coacalco|Coacalco
+zamora michoacan|Zamora
+heroica caborca|Caborca
+ciudad de villa de alvarez|Villa de Álvarez
+ciudad de nanacamilpa|Nanacamilpa
+villa cuauhtemoc|Cuauhtémoc
+tula de allende|Tula
+santo domingo tehuantepec|Tehuantepec
+ciudad apodaca|Apodaca
+ciudad general escobedo|General Escobedo
+ciudad rio bravo|Río Bravo
+ciudad delicias|Delicias

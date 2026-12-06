@@ -81,6 +81,8 @@ tamarind
 sour cherry
 asian pear
 ugli fruit
+# the lazy answer: it counts, but it is nobody's deep cut
+berry
 
 [lure]
 # "Technically a fruit" (tomato, avocado) and the showy picks from the exotic shelf. Everyone hunting for a rare
@@ -113,6 +115,7 @@ finger lime
 # cherry does instead of turning into an Abyss answer.
 feijoa|pineapple guava|guavasteen
 melon|muskmelon
+berry|berries
 sugar apple|sweetsop
 pomelo|shaddock
 mamey|mamey sapote
@@ -231,7 +234,15 @@ Vanilla bean|vanilla pod
 Coffee cherry|coffee berry
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# The data lists these plurals as answers of their own, so typing "apples" scored 90 beside apple at 10.
+# Dropped, the plural is read as the fruit itself.
+apples
+oranges
+pears
+plums
+nectarines
+# the data has "berries" beside "berry": one answer now (see [add])
+berries
 
 [show]
 # A better name to show for an answer: answer|Shown Name

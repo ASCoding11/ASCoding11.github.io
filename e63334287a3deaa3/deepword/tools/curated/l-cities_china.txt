@@ -1,0 +1,197 @@
+list: cities_china
+# Curated answers for the list "cities_china" (bank file l-cities_china.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   333 | Name a city in China
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_china prints them).
+# Then: node tools/curate.js check cities_china
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# A mostly American and British crowd: the capital, Shanghai and Hong Kong far ahead; then Wuhan (everyone has
+# heard of it since 2020), the southern boom cities, the pandas' city and the terracotta army's; then the big
+# cities that only players who follow China, or have family there, would type.
+Beijing
+Shanghai
+Hong Kong
+--- 3
+Wuhan
+Shenzhen
+Guangzhou
+Chengdu
+Xi'an
+Macau
+Nanjing
+--- 10
+Chongqing
+Tianjin
+Hangzhou
+Suzhou
+Qingdao
+Kunming
+Guilin
+Xiamen
+Dalian
+Shenyang
+Zhengzhou
+Changsha
+Urumqi
+Ningbo
+Fuzhou
+Dongguan
+Jinan
+Changchun
+Sanya
+Foshan
+--- 30
+# From here on everything scores 70: provincial capitals and well-known cities that few players type.
+Hefei
+Kashgar
+Luoyang
+Lijiang
+Wuxi
+Lanzhou
+Zhuhai
+Nanchang
+Shijiazhuang
+Nanning
+Kaifeng
+Taiyuan
+Wenzhou
+Guiyang
+Haikou
+Hohhot
+Dali
+Datong
+Xining
+Yinchuan
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The ice-festival city and the capital of Tibet: the two answers people who want to look clever go to first.
+Harbin
+Lhasa
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+Dunhuang
+Turpan
+Pingyao
+Jingdezhen
+Qufu
+Zhangjiajie
+Shigatse
+Shangri-La
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# --- other names and spellings people type (pinyin of the two special regions, older romanisations, slips)
+Hong Kong|xianggang|heung gong
+Macau|aomen
+Wuhan|hankou|hankow|hanyang
+Hangzhou|hangchow
+Xi'an|sian
+Urumqi|urumchi|wulumuqi
+Hohhot|huhehot|huhehaote
+Guangzhou|guanzhou
+Chengdu|chengdo
+Kashgar|kashi
+Chengde|jehol
+Shangri-La|zhongdian|xianggelila
+Zhenjiang|chinkiang
+Jiujiang|kiukiang
+Yan'an|yenan
+Zhangjiakou|kalgan
+Anqing|anking
+Shache|yarkand|yarkant
+Hami|kumul
+Aqsu|aksu
+Ghulja|yining|gulja|kulja
+Yunjinghong|jinghong|xishuangbanna
+Tengyue|tengchong
+Mengmao|ruili
+Gujangbagh|hotan|khotan|hetian
+Mianzhu, Deyang, Sichuan|mianzhu
+# the data names these cities after the town at their centre; the city's own name is what people type
+Xincheng|kuqa|kucha
+Jinshanlu|altay|altai
+Jingling|tianmen
+Chengtangcun|tengzhou
+Xiulin|shishou
+Encheng|enping
+Qingnian|linqing
+Puqi|chibi
+Chenghua|chenghai
+Zhenzhou|yizheng
+#
+# --- cities the list is missing
+Dujiangyan
+Emeishan|emei
+Dengfeng
+Erenhot|erlian|erlianhaote
+Mohe
+Gyantse|gyangze
+Tumen
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# two parishes of Macau and a district of Lhasa, not cities
+Santo António
+Nossa Senhora de Fátima
+Chéngguān Qū
+# spellings that let a wrong answer count: "Cancun" as Changchun, the provinces Henan and Hunan (through "honan")
+# as Luoyang, Xinjiang (through "xinjing") as Changchun, the region Ningxia as Yinchuan, and stray short words
+Changchun|cancun
+Changchun|cancuna
+Changchun|cangcun
+Changchun|xinjing
+Luoyang|honan
+Yinchuan|ningxia
+Yinchuan|ho lan
+Beijing|chi
+Changsha|tan
+Taizhou|tai
+Tanggu|tango
+Pulandian|adams
+Chengtangcun|teng
+# two small towns whose names read as something else (Mount Fuji; the Spanish word): not cities anyone means
+Fuji
+Nada
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+Aqsu|Aksu
+Ghulja|Yining
+Yunjinghong|Jinghong
+Tengyue|Tengchong
+Mengmao|Ruili
+Gujangbagh|Hotan
+Mianzhu, Deyang, Sichuan|Mianzhu
+Ordos City|Ordos
+Huangshan City|Huangshan
+Wenshan City|Wenshan
+Linxia Chengguanzhen|Linxia
+Gangu Chengguanzhen|Gangu
+Xincheng|Kuqa
+Jinshanlu|Altay
+Jingling|Tianmen
+Chengtangcun|Tengzhou
+Xiulin|Shishou
+Encheng|Enping
+Qingnian|Linqing
+Puqi|Chibi
+Chenghua|Chenghai
+Zhenzhou|Yizheng
+Guankou|Liuyang
+Guli|Yongkang
+Dongcun|Haiyang
+Basuo|Dongfang
+Nianbo|Haidong
+Xindi|Honghu
+Shiqiao|Panyu

@@ -356,6 +356,55 @@ coyote|wolves
 protestant
 # the same wasp twice: the data's "Yellowjackets" beside the hand-written "yellow jacket" (added back as one answer)
 yellowjackets
+# Plurals the data lists as answers of their own ("raccoons" scored 90 beside raccoon at 70); dropped, the plural
+# is read as the animal. "geckos" and "kingfishes" were hung on the wrong animals.
+raccoons
+peacocks
+woodpeckers
+honey bees
+hercules beetles
+snake eels
+sri lanka humpnose viper|geckos
+kingcroakers|kingfishes
+# Other animals the data filed under the eel: typed, each scored as "eel".
+eel|rockfish
+eel|avocet
+eel|glass snake
+eel|hamlet
+eel|coney
+eel|scamp
+eel|yellowfish
+eel|black grouper
+eel|black rockfish
+eel|small grouper
+eel|warsaw grouper
+eel|comb grouper
+eel|mottled grouper
+eel|scamp grouper
+eel|black jewfish
+eel|marbled rockfish
+eel|harlequin rockfish
+eel|crossband rockfish
+eel|blackbelly rosefish
+eel|small red scorpionfish
+# The same again for other answers on the said list: a mullet scored as "barracuda", a lungfish as "catfish",
+# an angel shark as "anglerfish". The real animals among them are added back as answers of their own below.
+robin|kingston|cigarfish|mackerel scad
+raccoon|halfmoon butterflyfish|moon butterfly fish|moon butterflyfish|raccoon butterfly|raccoon butterflyfish
+hedgehog|ballonfish|black spotted porcupinefish|burrfish
+porcupine|ajargo|hedgehog fish|spiny puffer|freckled porcupinefish|porcupinefish
+spotted lanternfish|porcupine fish
+peacock|peacock butterfly
+swordfish|sea pike|garfish|atlantic needlefish|bluebone
+catfish|lungfish|west african lungfish|african lungfish|tana lungfish
+cod|ling|cobia|spanish mackerel|yellow tail|skip jack|greater amberjack|runner|sailors choice|jenny lind
+anglerfish|angel shark|angelshark|sawback angelshark|spiny angelshark|smoothback angel shark
+bulldog|elephant nose
+barracuda|sockeye|snit|kingfish|king fish|wahoo|wahoo fish|queen fish|king mackerel|roncador|tomcod|king croaker
+barracuda|carolina whiting|sand whiting|sea mullet|sea smelt|southamerican kingcroaker|springer|grey mullet|haarder
+barracuda|mullet|black mullet|mowel|thin lipped grey mullet|thinlip grey mullet|thinlip mullet|lesser grey mullet
+barracuda|thichlip mullet|thick lipped mullet|thick lipped grey mullet|thicklip grey mullet|fusca croaker|fusca drum
+barracuda|slender baardman|slender tasselfish|striped mullet|blunt snouted mullet|bluntsnouted mullet|striped goatfish|snouted mullet
 
 [show]
 olm|Olm
@@ -478,6 +527,26 @@ King Parrot
 Zorse
 Zonkey
 Yellowjacket|yellow jacket|yellowjackets|yellow jackets
+# named by its proper name (the letter prompts call it a water bear)
+Tardigrade|water bear|moss piglet
+# The real animals the drops above took off the wrong answers, back as answers of their own.
+glass lizards|glass snake
+rockfishes|black rockfish
+Grouper|black grouper|warsaw grouper
+Porcupinefish|porcupine fish|burrfish
+butterfly fish|raccoon butterflyfish
+Peacock Butterfly
+Lungfish|african lungfish
+Ling
+Cobia
+Spanish Mackerel
+King Mackerel|kingfish|king fish
+Wahoo
+Mullet|grey mullet|gray mullet|striped mullet
+Tomcod
+Garfish
+Angel Shark|angelshark
+red salmon|sockeye
 # ---- generated block (see the note above it): do not edit by hand below this line ----
 # 1088 animals and 121 lines of spellings, written by a script from the game's own hand-written lists in
 # prompts.js (the lists "allanimals" is made of), so that "Name an animal" takes everything the letter prompts take.
@@ -964,6 +1033,7 @@ Sandpiper
 Plover
 Oystercatcher
 Curlew
+Avocet
 Egret
 Spoonbill
 Bittern
@@ -1484,7 +1554,6 @@ Cave Cricket|camel cricket
 Weta|giant weta
 Hornworm|tomato hornworm
 Waxworm
-Water Bear|tardigrade
 Head Louse
 Velvet Ant
 Gall Wasp

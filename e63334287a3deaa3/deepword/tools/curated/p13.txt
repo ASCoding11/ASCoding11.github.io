@@ -6,25 +6,246 @@ list: ~13
 # Then: node tools/curate.js check ~13
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The crowd is mostly American, most of it not Texan. Three cities take most of the first answers; then the
+# cities everyone has heard of from songs, sport, television and the border.
+dallas
+houston
+austin
+--- 3
+san antonio
+el paso
+fort worth
+waco
+galveston
+amarillo
+corpus christi
+--- 10
+# The second row: the names people reach for when they want something a little less obvious.
+lubbock
+arlington
+laredo
+plano
+odessa
+abilene
+midland
+frisco
+brownsville
+texarkana
+irving
+college station
+# Marfa is the "clever" pick of people who have read about the art town; it is said about as often as these.
+marfa
+denton
+beaumont
+mcallen
+tyler
+killeen
+wichita falls
+katy
+--- 30
+# Everything else an ordinary player knows: the big suburbs, the college and beach towns, the places in the news.
+garland
+sugar land
+san marcos
+round rock
+mckinney
+uvalde
+paris
+new braunfels
+the woodlands
+mesquite
+pasadena
+grand prairie
+san angelo
+temple
+port arthur
+fredericksburg
+south padre island
+victoria
+huntsville
+georgetown
+richardson
+carrollton
+lewisville
+allen
+pearland
+league city
+baytown
+conroe
+longview
+harlingen
+edinburg
+cedar park
+del rio
+eagle pass
+lufkin
+texas city
+bryan
+sherman
+kerrville
+flower mound
+southlake
+grapevine
+spring
+cypress
+humble
+mission
+rockwall
+mansfield
+kyle
+missouri city
+big spring
+alpine
+pecos
+kingsville
+port aransas
+fort hood
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None. The clever-feeling picks here (Waco, Amarillo, Lubbock, Texarkana, Marfa) are said often enough to sit
+# on the said list where they really fall.
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real towns with names a few players in a hundred know: a song, a chili cook-off, the funny names Texans love,
+# and the barbecue capital.
+luckenbach
+terlingua
+nacogdoches
+waxahachie
+muleshoe
+pflugerville
+lockhart
+cut and shoot
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Short forms and nicknames people type.
+fort worth|ft worth
+corpus christi|corpus
+houston|h-town|htx
+austin|atx
+san antonio|san antone|satx
+dallas|big d
+abilene|abeline
+South Padre Island|south padre|spi
+Port Aransas|port a
+Fort Cavazos|fort hood|ft hood
+Fort Stockton|ft stockton
+Fort Davis|ft davis
+Fort Bliss|ft bliss
+Saint Jo|st jo
+Saint Paul|st paul
+Sulphur Springs|sulfur springs
+Sienna Plantation|sienna
+# The gems get no typo help from the game (only said answers do), so their usual misspellings are written out.
+Nacogdoches|nacadoches|nacagdoches|nacogdoces|nacogdotches
+Waxahachie|waxahatchie|waxahatchee|waxahachee|waxahachi
+Pflugerville|pflugersville|flugerville|pfluggerville
+Lockhart|lockheart
+# Not fixable here: the data folds six real towns into another town's old name, so each counts but is shown as
+# the other town: Orange (as Jefferson), Mount Pleasant (Fairfield), Mount Vernon (Lone Star), Olton (Alton),
+# Liberty City (Liberty), Walnut Springs (Seguin). An [add] is checked against the list before its drops, so a
+# dropped spelling cannot come back as an answer of its own; dropping the spelling alone would refuse a right answer.
+# Cities and census places of 1,000 people or more that the data left out because they sit inside a bigger
+# city's outline: the enclaves of Houston, Dallas and San Antonio.
+Bellaire
+University Park
+Highland Park
+West University Place|west university|west u
+Southside Place
+Bunker Hill Village|bunker hill
+Hunters Creek Village|hunters creek
+Piney Point Village|piney point
+Hedwig Village
+Spring Valley Village|spring valley
+Jacinto City
+Galena Park
+Dickinson
+Atascocita
+Aldine
+Cloverleaf
+Cockrell Hill
+Alamo Heights
+Terrell Hills
+Olmos Park
+Castle Hills
+Leon Valley
+Balcones Heights
+Shavano Park
+Hollywood Park
+Hill Country Village
+Kirby
+Jollyville
+Sunset Valley
+Del Valle
+Gun Barrel City
+Montgomery
+Spring Branch
+Dickens
+New London
+# Small places (under 1,000 people, so not in the data) that players know by name: songs, films, Big Bend,
+# presidents, antiques fairs, and the place names Texans collect.
+Luckenbach|luckenback|lukenbach
+Terlingua|terlinga|terlengua
+Marathon
+Lajitas
+Langtry
+Valentine
+Balmorhea
+Round Top
+Crawford
+Turkey
+Happy
+Uncertain
+Dime Box
+Ding Dong
+Utopia
+Stonewall
+Noodle
+Oatmeal
+Bug Tussle
+Telephone
+Tarzan
+Notrees
+Zephyr
+Egypt
+Blessing
+Paradise
+Nazareth
+Hunt
+Center Point
+Spicewood
+Driftwood
+Concan
+Camp Wood
+Buffalo Gap
+Cross Plains
+Quitaque
+Mobeetie
+Chappell Hill
+San Felipe
+Snook
+Surfside Beach|surfside
+Matagorda
+# Texas's newest city: Boca Chica Village voted to become Starbase in 2025.
+Starbase|boca chica|boca chica village
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# A housing estate, not a town.
+The Trails of Frisco
+# Old names from the data that would let a famous place outside Texas count.
+Denver City|denver
+Colorado City|colorado
+Panhandle|carson city
+South Padre Island|palm beach
+Rhome|rome
+Ennis|sonoma
+Pampa|glasgow
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# The Army post took back the name Fort Hood in 2025; the others are the data's clumsy census names.
+Fort Cavazos|Fort Hood
+Roma-Los Saenz|Roma
+Beverly|Beverly Hills
+Sienna Plantation|Sienna

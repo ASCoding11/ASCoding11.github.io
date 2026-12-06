@@ -4,27 +4,522 @@ list: aussie
 #   20 | Name a city in Australia
 # One answer per line, in any spelling the list accepts (node tools/curate.js show aussie prints them).
 # Then: node tools/curate.js check aussie
+#
+# The crowd is mostly American, with some British players and a few Australians. Nearly everyone knows the state
+# capitals and a handful of holiday places; after about place 30 the list is the big regional cities an Australian
+# or a well-travelled player says. Country towns are left off on purpose: they are the Abyss here.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Sydney by a mile, then Melbourne; Brisbane is the third city people have heard of (Bluey, the 2032 Olympics).
+sydney
+melbourne
+brisbane
+--- 3
+# The other capitals and the two reef-and-beach names tourists know.
+perth
+canberra
+adelaide
+gold coast
+darwin
+cairns
+hobart
+--- 10
+# What comes after the capitals: the big second cities, then places known from holidays, surfing and sport.
+newcastle
+wollongong
+byron bay
+townsville
+geelong
+fremantle
+sunshine coast
+Surfers Paradise
+launceston
+broome
+toowoomba
+ballarat
+wagga wagga
+bendigo
+Noosa
+port douglas
+rockhampton
+mackay
+coffs harbour
+bundaberg
+--- 30
+# Regional cities and well-known resort towns: said by players who know the country.
+dubbo
+Parramatta
+tamworth
+albury
+Port Macquarie
+mildura
+Ipswich
+Hervey Bay
+Central Coast
+Margaret River
+Airlie Beach
+Bunbury
+Geraldton
+Albany
+Shepparton
+Orange
+Bathurst
+Devonport
+Gladstone
+Katherine
+Warrnambool
+Wodonga
+Penrith
+Burnie
+Lismore
+Armidale
+Mandurah
+Port Hedland
+Karratha
+Mount Gambier
+Palmerston
+Gosford
+Logan
+Maitland
+Goulburn
+Queanbeyan
+# Not a city at all, but it is a hand-written answer that cannot be dropped and some players do type it: at the
+# end of the said list it pays 70 instead of the 90 of a real find.
+ayers rock
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The outback town everybody who wants a "rare" one reaches for.
+alice springs
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Famous far-off towns that a player who knows a little about Australia can land on.
+Coober Pedy
+kalgoorlie
+Broken Hill
+Mount Isa
+Katoomba
+Longreach
+Lightning Ridge
+Kununurra
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Short names and nicknames people really use.
+sydney|sydney australia
+melbourne|melbourne australia
+brisbane|brissie|brizzie|brissy|brisvegas|brisbane australia
+perth|perth australia
+byron bay|byron
+fremantle|freo
+rockhampton|rocky
+bundaberg|bundy
+wollongong|the gong
+newcastle|newy
+mount isa|the isa
+sunshine coast|sunny coast
+gold coast|the goldie
+kalgoorlie|calgoorlie|kalgoorie
+Port Macquarie|port mac
+Airlie Beach|airlie
+Katherine|catherine
+Shepparton|shepp
+dubbo|dubo
+Kingston|kingston se
+# Cities and towns the data did not have. Queensland.
+Surfers Paradise|surfers|surfers paradise queensland
+Maroochydore
+Nambour
+Caboolture
+Redcliffe
+Coolangatta
+Southport
+Burleigh Heads|burleigh
+Innisfail
+Mission Beach
+Cardwell
+Palm Cove
+Gordonvale
+Babinda
+Yungaburra
+Herberton
+Ravenshoe
+Chillagoe
+Karumba
+Normanton
+Burketown
+Croydon
+Bamaga
+Julia Creek
+Hughenden
+Winton
+Barcaldine
+Blackall
+Tambo
+Cunnamulla
+Quilpie
+Thargomindah
+Boulia
+Bedourie
+Windorah
+St George|saint george
+Texas
+Inglewood
+Taroom
+Monto
+Mundubbera
+Kilcoy
+Esk
+Tewantin
+Cooroy
+Eumundi
+Montville
+Rainbow Beach
+Childers
+Gin Gin
+Seventeen Seventy|1770|town of 1770|town of seventeen seventy
+Mount Morgan|mt morgan
+Collinsville
+Jimboomba
+Millmerran
+Allora
+Killarney
+Mitchell
+Injune
+Surat
+Dirranbandi
+Augathella
+Capella
+Springsure
+Theodore
+# New South Wales.
+Blacktown
+Bankstown
+Fairfield
+Lake Macquarie
+Wyong
+Woy Woy
+Terrigal
+The Entrance
+Raymond Terrace
+Nelson Bay
+Kurri Kurri
+Camden
+Windsor
+Springwood
+Blackheath
+Casino
+Murwillumbah
+Kingscliff
+Bangalow
+Nimbin
+Dorrigo
+Bowraville
+Crescent Head
+Old Bar
+Hawks Nest
+Bulahdelah
+Dungog
+Stroud
+Denman
+Merriwa
+Murrurundi
+Werris Creek
+Barraba
+Bingara
+Warialda
+Guyra
+Boggabri
+Coonabarabran
+Coonamble
+Baradine
+Dunedoo
+Coolah
+Rylstone
+Kandos
+Hill End
+Millthorpe
+Peak Hill
+Trangie
+Warren
+Brewarrina
+Wilcannia
+Menindee
+Silverton
+White Cliffs
+Tibooburra
+Ivanhoe
+Hillston
+Lake Cargelligo
+Wentworth
+Balranald
+Barham
+Jerilderie
+Berrigan
+Lockhart
+Culcairn
+Henty
+Holbrook
+Tumbarumba
+Batlow
+Adelong
+Gundagai
+Harden
+Boorowa
+Braidwood
+Bombala
+Perisher|perisher valley
+Pambula
+Tathra
+Bermagui
+Cobargo
+Milton
+Huskisson
+Gerringong
+Kangaroo Valley
+Berrima
+Helensburgh
+Morisset
+# Victoria.
+Frankston
+Dandenong
+Werribee
+Melton
+Sunbury
+Pakenham
+Cranbourne
+Mornington
+Rosebud
+Sorrento
+Dromana
+Hastings
+Queenscliff
+Lara
+Lorne
+Apollo Bay
+Winchelsea
+Yarra Glen
+Warburton
+Marysville
+Yea
+Eildon
+Whittlesea
+Macedon
+Trentham
+Hepburn Springs
+Clunes
+Maldon
+Avoca
+Beaufort
+Wedderburn
+St Arnaud|saint arnaud
+Donald
+Charlton
+Boort
+Wycheproof
+Birchip
+Sea Lake
+Ouyen
+Hopetoun
+Dimboola
+Kaniva
+Edenhope
+Casterton
+Coleraine
+Dunkeld
+Halls Gap
+Mortlake
+Cobden
+Nagambie
+Murchison
+Rushworth
+Tongala
+Nathalia
+Glenrowan
+Chiltern
+Tallangatta
+Corryong
+Mount Beauty
+Mount Hotham|mt hotham|hotham
+Omeo
+Mallacoota
+Metung
+Heyfield
+Foster
+Port Albert
+Walhalla
+# South Australia.
+Elizabeth
+Burra
+Moonta
+Yorketown
+Ardrossan
+Port Wakefield
+Peterborough
+Jamestown
+Crystal Brook
+Quorn
+Hawker
+Leigh Creek
+Marree
+Andamooka
+Oodnadatta
+Innamincka
+Streaky Bay
+Elliston
+Cummins
+Tumby Bay
+Cowell
+Kimba
+Wudinna
+Tailem Bend
+Meningie
+Robe
+Beachport
+Penola
+Keith
+Pinnaroo
+Lameroo
+McLaren Vale
+Yankalilla
+Normanville
+Kingscote
+Penneshaw
+Birdwood
+Lyndoch
+# Western Australia.
+Wanneroo
+Armadale
+Mundaring
+Yanchep
+Two Rocks
+Gingin
+Bindoon
+New Norcia
+Toodyay
+Moora
+Lancelin
+Cervantes
+Jurien Bay
+Dongara
+Northampton
+Mullewa
+Morawa
+Three Springs
+Dalwallinu
+Wongan Hills
+Cunderdin
+Kellerberrin
+Southern Cross
+Coolgardie
+Kambalda
+Norseman
+Eucla
+Beverley
+Brookton
+Corrigin
+Kulin
+Hyden
+Lake Grace
+Wagin
+Kojonup
+Nannup
+Pemberton
+Walpole
+Augusta
+Bremer Bay
+Ravensthorpe
+Leonora
+Leinster
+Wiluna
+Meekatharra
+Cue
+Mount Magnet|mt magnet
+Marble Bar
+Paraburdoo
+Pannawonica
+Dampier
+Roebourne
+Onslow
+Coral Bay
+Denham
+Halls Creek
+Fitzroy Crossing
+Wyndham
+# Tasmania.
+Glenorchy
+Sorell
+Queenstown
+Strahan
+Zeehan
+Rosebery
+Stanley
+Sheffield
+Evandale
+Ross
+Oatlands
+Bothwell
+Swansea
+Bicheno
+Scamander
+St Marys|saint marys
+Fingal
+Bridport
+Beaconsfield
+Beauty Point
+Exeter
+Westbury
+Cressy
+Railton
+Port Sorell
+Waratah
+Cygnet
+Geeveston
+Dover
+Dunalley
+Triabunna
+Orford
+Coles Bay
+Currie
+Whitemark
+# Northern Territory.
+Jabiru
+Humpty Doo
+Batchelor
+Pine Creek
+Mataranka
+Daly Waters
+Elliott
+Borroloola
+Timber Creek
+Wadeye|port keats
+Yuendumu
+Hermannsburg|ntaria
+Papunya
+Alyangula
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Not a town: a region and an island.
+Adelaide Hills
+Phillip Island
+# One end of a town that is already on the list.
+West Wodonga
+Port Augusta West
+Katherine East
+East Devonport
+North Gosford
+East Lismore
+Lismore Heights
+West Kempsey
+West Busselton
+East Ballina
+North Wonthaggi
+Nowra Hill
+Singleton Heights
+Frankston East
+# A spelling that is an ordinary word, not the name.
+Flying Fish Cove|settlement
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# The rock's own name is the one used now.
+ayers rock|Uluru

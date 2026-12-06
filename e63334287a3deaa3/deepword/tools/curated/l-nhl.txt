@@ -1,0 +1,145 @@
+list: nhl
+# Curated answers for the list "nhl" (bank file l-nhl.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   284 | Name an NHL team
+# One answer per line, in any spelling the list accepts (node tools/curate.js show nhl prints them).
+# Then: node tools/curate.js check nhl
+#
+# How this list is laid out. The 32 clubs playing today are all on the said list. Two teams that are gone are
+# on it as well, because ordinary fans still say them: the Coyotes (they stopped playing in 2024) and the
+# Whalers (the favourite "clever" answer, kept alive by the logo). Every other team of the past is the Abyss.
+# A team of the past with its own name or its own city is its own answer (Atlanta Flames, Colorado Rockies);
+# the same team under a slightly different name is a spelling (Mighty Ducks of Anaheim, Chicago Black Hawks).
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# Two big American hockey cities and the team whose name everyone knows.
+bruins
+rangers
+maple leafs
+--- 3
+# The rest of the old six, the Crosby team, the McDavid team, the Las Vegas team and Philadelphia.
+penguins
+blackhawks
+red wings
+canadiens
+oilers
+golden knights
+flyers
+--- 10
+# Recent winners and stars (Ovechkin's Capitals, the Panthers' two Cups, Tampa, Colorado), the Los Angeles and
+# film-famous teams, the new Seattle team everyone thinks is a rare pick, then the clubs only their own fans name.
+capitals
+panthers
+lightning
+avalanche
+kings
+ducks
+kraken
+sharks
+devils
+stars
+islanders
+blues
+canucks
+wild
+flames
+jets
+senators
+sabres
+predators
+hurricanes
+--- 30
+# From here on an answer scores 70: the two least-said clubs of today, and the two teams of the past that
+# ordinary fans still say.
+blue jackets
+utah mammoth
+coyotes
+whalers
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: the Kraken, the Ducks and the Whalers are the picks that feel rare, and they are on the said list.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Teams a hockey fan remembers: Quebec's team (now the Avalanche), Minnesota's first (now the Stars), Atlanta's
+# second (now the Jets), the Bay Area's 1970s team in green and gold, and Montreal's other Stanley Cup winner.
+quebec nordiques
+minnesota north stars
+atlanta thrashers
+california golden seals
+montreal maroons
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# None: every hand-written answer is a club playing today, and all of them are on the said list.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# 1. More ways of writing today's clubs: short names fans use, the city where only one club plays, French names.
+maple leafs|tml|toronto leafs
+canadiens|les canadiens|canadiens de montreal|habitants|les habitants|montreal habs
+bruins|bs|boston bs
+rangers|nyr|blueshirts|broadway blueshirts
+blackhawks|hawks|chicago hawks
+red wings|detroit wings
+penguins|pittsburgh pens
+oilers|oil
+flyers|philly flyers|broad street bullies
+capitals|washington caps|dc
+lightning|tampa bay bolts|tb lightning
+avalanche|colorado avs|denver
+golden knights|vgk|vegas knights|las vegas knights
+kings|los angeles|la
+sharks|sj sharks|sj
+ducks|mighty ducks of anaheim
+blues|saint louis blues|saint louis|stl
+wild|mn wild
+predators|smashville|nashville preds
+canucks|vancouver nucks
+senators|ottawa sens
+islanders|nyi|ny isles|long island
+devils|nj|njd|jersey|jersey devils
+hurricanes|carolina canes|raleigh
+panthers|cats|florida cats
+blue jackets|cbj
+utah hockey club|utah hc|salt lake|salt lake city|utah mammoths
+# 2. Teams that are gone. First the two that are on the said list.
+Arizona Coyotes|coyotes|phoenix coyotes|yotes|arizona|phoenix
+Hartford Whalers|whalers|hartford|the whale
+# The 1970s to 2011 teams that moved.
+Quebec Nordiques|nordiques|nordiques de quebec|nords|quebec
+Minnesota North Stars|north stars|northstars
+Atlanta Thrashers|thrashers
+Atlanta Flames
+Colorado Rockies
+Kansas City Scouts|scouts|kc scouts
+California Golden Seals|golden seals|oakland seals|california seals|seals
+Cleveland Barons|barons
+# The league's first decades (1917 to 1942).
+Montreal Maroons|maroons
+Montreal Wanderers|wanderers
+New York Americans|brooklyn americans|ny americans
+Pittsburgh Pirates
+Philadelphia Quakers|quakers
+St. Louis Eagles|saint louis eagles
+Hamilton Tigers
+Quebec Bulldogs
+Detroit Cougars
+Detroit Falcons
+Toronto Arenas|arenas
+Toronto St. Patricks|toronto st pats|st pats|st patricks|toronto saint patricks
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# None: the list has no data answers.
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+# The Utah club took the name Mammoth in 2025, after one season as the Utah Hockey Club.
+utah hockey club|Utah Mammoth

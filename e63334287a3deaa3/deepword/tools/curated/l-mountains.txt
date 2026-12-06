@@ -1,0 +1,429 @@
+list: mountains
+# Curated answers for the list "mountains" (bank file l-mountains.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   25 | Name a mountain
+# One answer per line, in any spelling the list accepts (node tools/curate.js show mountains prints them).
+# Then: node tools/curate.js check mountains
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# Everest is far ahead; then the "Mount ..." names every American learns at school and the two volcanoes everyone
+# knows. The Alps come a little later with this crowd than they would in Europe; Ben Nevis and Snowdon are the
+# British answers.
+everest
+kilimanjaro
+fuji
+--- 3
+k2
+mount rushmore
+st helens
+olympus
+denali
+vesuvius
+rainier
+--- 10
+matterhorn
+mont blanc
+etna
+whitney
+mount hood
+pikes peak
+mount sinai
+mount shasta
+ben nevis
+mauna loa
+krakatoa
+aconcagua
+mount ararat
+snowdon
+elbrus
+annapurna
+table mountain
+kangchenjunga
+# Mount Washington is in the data a second time as plain "Washington": both copies are ranked so either spelling
+# scores the same. The same goes for Kenya and Kosciusko further down.
+mount washington
+Washington
+--- 30
+# Known to an ordinary player, said by few: these score 70.
+half dome
+el capitan
+grand teton
+mount zion
+mount cook
+Kilauea
+mount pinatubo
+mount kosciuszko
+Mount Kosciusko
+eiger
+Mount Baker
+mount kenya
+Kenya
+Stone Mountain
+scafell pike
+Mount Adams
+Diamond Head
+mount logan
+Sugarloaf Mountain
+Sugarloaf
+chimborazo
+Lassen Peak
+jungfrau
+Mount of Olives
+Mount Mitchell
+Haleakala
+Katahdin
+Clingmans Dome
+Mount Carmel
+Camelback Mountain
+Longs Peak
+Machu Picchu
+Mammoth Mountain
+Helvellyn
+Lookout Mountain
+Mount Bachelor
+Carrauntoohil
+Mount Diablo
+Bear Mountain
+Slieve Donard
+Mount Marcy
+Whiteface Mountain
+Devils Tower
+Whistler Mountain
+Ben Lomond
+Cairn Gorm
+Pen y Fan
+Arthur's Seat
+Teide
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The two "well, actually" mountains: the tallest in the solar system and the tallest from its base. "Mount K2" is
+# the data's second copy of K2 (place 4 above): as a lure it scores what K2 scores without taking a place.
+olympus mons
+mauna kea
+Mount K2
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+Fitz Roy
+nanga parbat
+popocatepetl
+Kailash
+Mount Roraima
+mount erebus
+Kinabalu
+Tambora
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+
+# Other names, nicknames and common misspellings of mountains the list has.
+k2|mt k2
+kilimanjaro|kili
+fuji|fugi
+el capitan|el cap
+matterhorn|monte cervino|cervino
+mont blanc|monte bianco
+vesuvius|vesuvio|monte vesuvio
+snowdon|yr wyddfa
+mount stanley|margherita peak|stanley
+mount zion|zion
+mount moriah|moriah
+popocatepetl|popo|el popo
+aconcagua|cerro aconcagua
+Gasherbrum|hidden peak
+Mount Paektu|baekdusan|paektusan|changbai mountain|changbaishan
+Yushan|jade mountain
+Kata Tjuta|mount olga|the olgas
+Camelback Mountain|camelback
+Whistler Mountain|whistler
+Killington Peak|killington
+Whiteface Mountain|whiteface
+Old Rag Mountain|old rag
+Maroon Bells|maroon peak
+Three Sisters|south sister
+Stawamus Chief|the chief
+Misti|el misti
+Arenal Volcano|arenal|volcan arenal
+Volcan de Fuego|fuego volcano
+Volcan Baru|baru|baru volcano
+Corno Grande|gran sasso
+San Bruno Mountain|mount san bruno
+Plynlimon|pumlumon
+Mount Sharp|aeolis mons
+Hoher Dachstein|dachstein
+Kawagarbo|kawagebo|kawa karpo|meili snow mountain
+Volcan Tajumulco|tajumulco
+Irazu Volcano|irazu|volcan irazu
+Poas Volcano|poas|volcan poas
+Cerro Chirripo|chirripo|mount chirripo
+Batura Sar|batura
+Passu Sar|passu peak
+Rimo Massif|rimo
+Khuiten Peak|khuiten
+Mount Nyangani|inyangani|mount inyangani
+Jabal Umm ad Dami|jabal umm al dami|umm al dami
+# Names whose plain-letter spelling the list did not read (o with a stroke, ae, eth, thorn, sharp s, barred l and d,
+# dotless i). Only the best-known ones; the data has about 170 more.
+Galdhøpiggen|galdhopiggen
+Snæfellsjökull|snaefellsjokull
+Snøhetta|snohetta
+Herðubreið|herdubreid
+Großvenediger|grossvenediger
+Großer Arber|grosser arber
+Großer Feldberg|grosser feldberg
+Fløyen|floyen
+Weißkugel|weisskugel
+Slættaratindur|slaettaratindur
+Srđ|srd
+Łysica|lysica
+Łysa Góra|lysa gora
+Gubałówka|gubalowka
+Skjaldbreiður|skjaldbreidur
+Tahtalı Dağı|tahtali dagi|tahtali
+
+# Mountains the data left out. Asia:
+Trango Towers|trango tower|great trango tower
+Tirich Mir
+Mount Hua|huashan|hua shan
+Mount Koya|koyasan|koya san
+Mount Gilboa|gilboa
+Nun Kun
+Bhagirathi Parbat|bhagirathi peak
+Mount Hakkoda|hakkoda|hakkodasan
+# Europe:
+Watzmann
+Marmolada
+Tre Cime di Lavaredo|tre cime|drei zinnen
+Halti|haltitunturi
+Kinder Scout
+Rock of Gibraltar
+Buachaille Etive Mor|stob dearg|the buachaille
+Old Man of Coniston|coniston old man
+Crinkle Crags
+Harrison Stickle
+Pike of Stickle
+Y Garn
+Cnicht
+Mangerton Mountain|mangerton
+Fagradalsfjall
+Mount Taygetus|taygetus|taygetos
+Mount Cithaeron|cithaeron|kithairon
+Mount Dikti|dikti
+# Africa:
+Mount Mulanje|mulanje|mulanje massif
+Mount Nimba|nimba
+Champagne Castle
+# The Americas:
+Machu Picchu|machu picchu mountain
+Torres del Paine|paine towers
+Mont Tremblant|mount tremblant|tremblant
+Mount Norquay|norquay
+Mount Revelstoke
+Big White Mountain|big white
+Silver Star Mountain|silver star
+The Lions
+Mount Marathon
+Mount Le Conte|mount leconte|le conte|leconte
+Thunderhead Mountain
+Shiprock|ship rock
+San Gorgonio Mountain|san gorgonio|mount san gorgonio
+Mount Hollywood
+Mount Rose
+Tabletop Mountain|table top mountain
+Sugar Mountain
+Beech Mountain
+Lone Mountain|lone peak
+Rendezvous Mountain
+Vail Mountain
+Gore Mountain
+Hunter Mountain
+Okemo Mountain|okemo
+Jay Peak
+Loon Mountain
+Mount Sunapee|sunapee
+Roan Mountain
+Kings Mountain
+Kennesaw Mountain
+Signal Mountain
+Slide Mountain
+Mount Cardigan
+Saddleback Mountain
+Mount Battie
+Teewinot Mountain|teewinot
+Mount Sopris|sopris
+Sandia Crest|sandia peak
+Sierra Blanca Peak|sierra blanca
+South Mountain
+Superstition Mountain
+Saddle Mountain
+Larch Mountain
+Mount Defiance
+Mount Umunhum|umunhum
+Mission Peak
+Banner Peak
+Sentinel Dome
+Cowles Mountain
+Iron Mountain
+Rocky Top
+Schweitzer Mountain|schweitzer
+Brundage Mountain|brundage
+Snow King Mountain|snow king
+Brian Head Peak|brian head
+Blue Knob
+Massanutten Mountain|massanutten
+Snowshoe Mountain
+Cheat Mountain
+Whitetop Mountain|whitetop
+Looking Glass Rock
+Table Rock Mountain|table rock
+Yonah Mountain|mount yonah
+Monte Sano|monte sano mountain
+Petit Jean Mountain|petit jean
+Pinnacle Mountain
+Mount Cristo Rey
+Pilot Knob
+Spirit Mountain|avi kwa ame
+Thunder Mountain
+Big Rock Candy Mountain
+Mount Austen
+Mount Tumbledown|tumbledown mountain
+Mount Longdon
+# Australia and the Pacific:
+Mount Coot-tha|coot-tha
+Mount Macedon|macedon
+Mont Orohena|mount orohena|orohena
+# Off the Earth (the list already has Olympus Mons and the other great Martian volcanoes):
+Maxwell Montes
+Mons Huygens
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+# Not mountains: an island, a range of hills, a tidal island with an abbey; and a small cone in Canada that the
+# data calls "The Volcano", which made the bare word "volcano" count.
+Late
+Lushai Hills
+South Island
+Mont Saint-Michel
+The Volcano
+# A bare everyday word, or the name of a range, that counted as a mountain.
+Mount Maunganui|mount
+Victoria Peak|peak
+Mount Andes|andes
+Mount Atlas|atlas
+# The data lets "Mount X" be typed as plain "X". For these little-known peaks that made a famous city or country
+# count as a mountain. "Mount Paris" and the rest still count when written in full.
+Mount Paris|paris
+Mount London|london
+Mount Berlin|berlin
+Mount Brazil|brazil
+Mount England|england
+Mount York|york
+Mount Oxford|oxford
+Mount Virginia|virginia
+Mount Vancouver|vancouver
+Mount Melbourne|melbourne
+Mount Austin|austin
+Mount Raleigh|raleigh
+Mount Buffalo|buffalo
+Mount Augusta|augusta
+Mount Dayton|dayton
+Mount Eugene|eugene
+Mount Durham|durham
+Mount Aberdeen|aberdeen
+Mount Plymouth|plymouth
+Mount Sheffield|sheffield
+Mount Northampton|northampton
+Mount Carlisle|carlisle
+Mount Calais|calais
+Mount Bergen|bergen
+Mount Salisbury|salisbury
+Mount Colombo|colombo
+Mount Sapporo|sapporo
+Mount Medina|medina
+Mount Kigali|kigali
+Mount Hamilton|hamilton
+Mount Spokane|spokane
+Mount Juneau|juneau
+Mount Stirling|stirling
+Mount Speyer|speyer
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+# The data stores many mountains by the bare name; show the name people know.
+Washington|Mount Washington
+Kenya|Mount Kenya
+Mount Kosciusko|Mount Kosciuszko
+Mount K2|K2
+Baker|Mount Baker
+Adams|Mount Adams
+Lassen|Lassen Peak
+Mitchell|Mount Mitchell
+Katahdin|Mount Katahdin
+Marcy|Mount Marcy
+Carmel|Mount Carmel
+Teide|Mount Teide
+Kailash|Mount Kailash
+Kinabalu|Mount Kinabalu
+Tambora|Mount Tambora
+Fitz Roy|Mount Fitz Roy
+Meru|Mount Meru
+Hermon|Mount Hermon
+Tabor|Mount Tabor
+Nebo|Mount Nebo
+Athos|Mount Athos
+Monch|Mönch
+Aso|Mount Aso
+Unzen|Mount Unzen
+Ontake|Mount Ontake
+Bromo|Mount Bromo
+Rinjani|Mount Rinjani
+Ruapehu|Mount Ruapehu
+Massive|Mount Massive
+Temple|Mount Temple
+Markham|Mount Markham
+Hunter|Mount Hunter
+Bogong|Mount Bogong
+Columbia|Mount Columbia
+Saint Elias|Mount Saint Elias
+Foraker|Mount Foraker
+Wrangell|Mount Wrangell
+Waddington|Mount Waddington
+Orizaba|Pico de Orizaba
+Harvard|Mount Harvard
+Assiniboine|Mount Assiniboine
+Monadnock|Mount Monadnock
+Greylock|Mount Greylock
+Spurr|Mount Spurr
+Shuksan|Mount Shuksan
+Alberta|Mount Alberta
+Jefferson|Mount Jefferson
+Edith Cavell|Mount Edith Cavell
+Stuart|Mount Stuart
+Pelee|Mount Pelée
+Robson|Mount Robson
+Tasman|Mount Tasman
+Mansfield|Mount Mansfield
+Redoubt|Mount Redoubt
+Garibaldi|Mount Garibaldi
+Wilhelm|Mount Wilhelm
+Cameroon|Mount Cameroon
+Mazama|Mount Mazama
+Katmai|Mount Katmai
+Apo|Mount Apo
+Agung|Mount Agung
+Merapi|Mount Merapi
+Pulag|Mount Pulag
+Emei|Mount Emei
+Tai Shan|Mount Tai
+Kazbek|Mount Kazbek
+Parnassus|Mount Parnassus
+Eyjafjallajokull|Eyjafjallajökull

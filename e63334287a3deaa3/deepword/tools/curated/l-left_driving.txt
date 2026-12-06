@@ -1,0 +1,110 @@
+list: left_driving
+# Curated answers for the list "left_driving" (bank file l-left_driving.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   358 | Name a country where cars drive on the left
+# A closed set: the 54 countries that drive on the left. Places that do but are not countries (Hong Kong, Macau,
+# Bermuda, the US Virgin Islands, the Isle of Man) are left out on purpose; Scotland, Wales and Northern Ireland
+# count as the United Kingdom, as England already did.
+# The deep end is eleven countries, about a fifth of the set: the three gems and eight that were hand-written as
+# rare and are left off the said list (Nauru, Tuvalu, Kiribati, East Timor, Eswatini, Dominica, Saint Kitts and
+# Nevis, Saint Vincent and the Grenadines).
+# Then: node tools/curate.js check left_driving
+
+[said]
+# Britain is the answer; then the two places people know from films, holidays and imported cars.
+united kingdom
+australia
+japan
+--- 3
+# The rest of the old British world that everybody has heard of, and the beach holidays.
+india
+ireland
+new zealand
+south africa
+thailand
+jamaica
+singapore
+--- 10
+# "It was British once" guesses that happen to be right, and the two in Europe that people forget.
+kenya
+pakistan
+malaysia
+bahamas
+indonesia
+sri lanka
+malta
+bangladesh
+cyprus
+fiji
+nepal
+barbados
+zimbabwe
+trinidad and tobago
+uganda
+tanzania
+botswana
+zambia
+namibia
+maldives
+--- 30
+# Known countries that few players connect with the left side of the road.
+mauritius
+guyana
+mozambique
+papua new guinea
+seychelles
+saint lucia
+malawi
+grenada
+brunei
+antigua and barbuda
+tonga
+lesotho
+solomon islands
+
+[lure]
+# None: the "clever" picks here (Japan, Thailand, Malta, Cyprus) are simply on the said list where they fall.
+
+[gem]
+# Suriname: Dutch-speaking South America, on the left. Samoa: swapped sides in 2009 to match Australia and
+# New Zealand. Bhutan: the Himalayan kingdom follows India.
+suriname
+samoa
+bhutan
+
+[deep]
+# Nothing to list: the eight others named at the top were hand-written as rare, so they are deep already.
+
+[add]
+# The four countries of the United Kingdom, and short, local and older names. (Not "Barbuda" on its own: with
+# it, a typed Bermuda, which is not a country, was offered Antigua and Barbuda.)
+united kingdom|scotland|wales|northern ireland|n ireland|gb|united kingdom of great britain and northern ireland
+ireland|irish republic|southern ireland
+australia|aus|oz|down under
+japan|nippon|nihon
+new zealand|aotearoa
+south africa|sa|republic of south africa
+india|bharat
+thailand|siam
+sri lanka|ceylon
+malaysia|malaya
+cyprus|republic of cyprus
+zimbabwe|rhodesia
+papua new guinea|new guinea
+bahamas|bahama islands
+fiji|fiji islands|fidji
+trinidad and tobago|tobago|t and t
+saint kitts and nevis|nevis|saint christopher and nevis|st christopher and nevis
+saint vincent and the grenadines|saint vincent and grenadines|st vincent and grenadines
+dominica|commonwealth of dominica
+# Misspellings of the deep ones (the game only guesses at answers people know).
+kiribati|kiribas|kirbati|kiribatti
+nauru|naru
+tuvalu|tuvulu|tuvalo
+bhutan|bhuttan|buhtan|bootan
+samoa|somoa
+eswatini|eswatani|kingdom of eswatini
+
+[drop]
+
+[show]
