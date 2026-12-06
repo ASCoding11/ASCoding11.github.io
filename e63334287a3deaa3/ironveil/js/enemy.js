@@ -641,6 +641,6 @@
     feed(dt);
     let dead = 0; for (let i = EN.list.length - 1; i >= 0; i--) { const s = EN.list[i]; if (!s.alive && s.deadT > 2) { dead++; if (dead > 7 || s.deadT > 60) { s.remove(); EN.list.splice(i, 1); } } }
     const P = MO.player; for (const d of drops) if (d.on && Math.hypot(d.x - P.pos.x, d.z - P.pos.z) < 1.1 && MO.weapon.needsAmmo()) { d.on = false; d.mesh.visible = false; MO.weapon.addAmmo(); MO.audio && MO.audio.play('mag_in', { vol: 0.5, pitch: 1.3 }); if (MO.weapon.nades < 3 && Math.random() < 0.35) { MO.weapon.nades++; MO.emit('msg', MO.T('Ammunition, +1 grenade')); } else MO.emit('msg', MO.T('Ammunition')); }
-    let c = 0; for (const s of EN.list) if (s.alive && (s.state === 'combat' || s.hunting)) c++; EN.inCombat = c;      // (a man hunting someone else is in the fight too)
+    let c = 0, y = 0; for (const s of EN.list) if (s.alive) { if (s.state === 'combat') y++; else if (s.hunting) c++; } EN.inCombat = c + y; EN.onYou = y;      // (inCombat: a man hunting someone else is in the fight too; onYou: only the men fighting you, for the HUD)
   };
 })();

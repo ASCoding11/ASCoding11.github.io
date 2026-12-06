@@ -186,7 +186,7 @@
      along ROUTE. Soldiers sent after him (focus: CR) shoot at him and call CR.hit. While any of them is near, he runs to
      the nearest place none of them can see and keeps his head down there; he moves on when they are dead, or when none
      of them has seen him for a long while (so a soldier stuck somewhere out of your sight cannot stop the mission). */
-  const TC = (MO.TUNE = MO.TUNE || {}).courier = { hp: 100, dmg: { r: 6.5, s: 3.2, mg: 4 }, regenWait: 7, regen: 3, walk: 1.5, hurry: 2.6, run: 4.2, near: 48, brave: 22 };      // health; what one hit of each weapon takes; seconds unhurt before it comes back, and how much a second; walking, hurrying and running speeds (m/s); how near a hunter keeps him in cover (m); seconds unseen before he moves on anyway
+  const TC = (MO.TUNE = MO.TUNE || {}).courier = { hp: 100, dmg: { r: 6.5, s: 3.2, mg: 4 }, regenWait: 7, regen: 3, walk: 1.7, hurry: 2.6, run: 4.2, near: 48, brave: 22 };      // health; what one hit of each weapon takes; seconds unhurt before it comes back, and how much a second; walking, hurrying and running speeds (m/s); how near a hunter keeps him in cover (m); seconds unseen before he moves on anyway
   const ROUTE = [[-52, -2.4], [-31, -2.8], [-20, 1.5], [-10, 8], [0, 14.5], [9, 17], [13, 24], [14.6, 31], [14.6, 40], [13, 63]];
   const PAPERS = 1, MIDWAY = 4, THROUGH = 7;      // where he shows his papers; a checkpoint; out of the square (and out of your sight soon after)
   /* who comes for him, by the point he has just reached: post soldiers from L.posts with that wave number, and men who
@@ -208,7 +208,7 @@
     const s = CR.s, dx = CR.x - by.x, dz = CR.z - by.z, l = Math.hypot(dx, dz) || 1, F = MO.TUNE.enemy.fall;
     CR.live = false; CR.hp = 0; CR.deadT = 0; s.alive = false; s.state = 'dead'; s.deadT = 0;
     s.kill = { x: CR.x - dx / l * 0.2, y: CR.y + 1.15, z: CR.z - dz / l * 0.2, dx: dx / l, dy: 0, dz: dz / l, f: F.base + 12 * F.perDmg, kind: 'shot', head: false, vx: 0, vz: 0 };
-    MO.mission.say(WHO, 'Marcel is down!', 3);
+    MO.hud.escort(MO.T('Marcel'), 0); MO.mission.say(WHO, 'Marcel is down!', 3);
   }
   function spawnCourier(i) {
     const r = ROUTE[i]; CR.s = MO.enemies.actor('c', r[0], r[1], true); CR.s.h = PI / 2;
@@ -236,7 +236,7 @@
     if (!CR.live) { s.deadT += dt; s.pose(dt, 0, 0); CR.deadT += dt; if (CR.deadT > 2.4 && !CR.failed) { CR.failed = true; M.fail('Marcel is down. The plans are lost.'); } return; }
     if (CR.gone) return;
     CR.hurtT += dt; if (CR.hurtT > TC.regenWait) CR.hp = Math.min(TC.hp, CR.hp + TC.regen * dt);
-    if (st.phase === 'watch') MO.hud.escort(MO.T('Marcel'), CR.hp / TC.hp);
+    if (st.phase === 'watch' && !st.through) MO.hud.escort(MO.T('Marcel'), CR.hp / TC.hp);
     if (CR.hp < 40 && !CR.lowSaid && st.phase === 'watch') { CR.lowSaid = 1; M.say(WHO, 'He is hit! Keep them off him!', 3); }
     let near = null, nd = TC.near, seen = null;
     for (const e of EN.list) if (e.alive && e.focus === CR) { const d = Math.hypot(e.x - s.x, e.z - s.z); if (d < nd) { nd = d; near = e; } if (e.fLos) seen = e; }
@@ -263,7 +263,7 @@
   function arrive(M, st) {
     const i = CR.i, EN = MO.enemies, w = WAVES[i];
     if (i === PAPERS && !CR.papers) { CR.papers = true; CR.stopT = 4; M.say(WHO, 'The checkpoint. If his papers hold, he walks straight through.', 4); }
-    if (i === MIDWAY && !EN.list.some((e) => e.alive && e.focus === CR)) { st.crI = i; M.checkpoint({ x: 0.2, y: BELL, z: -9.3, yaw: PI }); }
+    if (i === MIDWAY && (st.crI || 0) < MIDWAY && !EN.list.some((e) => e.alive && e.focus === CR)) { st.crI = i; M.checkpoint({ x: 0.2, y: BELL, z: -9.3, yaw: PI }); }
     if (w && (st.wave || 0) < w.n) {      // they go for him
       st.wave = w.n; st.hot = true; st.crI = Math.max(st.crI || 0, i);
       for (const p of MO.level.posts) if (p.wave === w.n) for (const e of EN.list) if (e.alive && e.state !== 'combat' && e.post.x === p.x && e.post.z === p.z) { e.focus = CR; e.think = Math.random() * 0.4; }
