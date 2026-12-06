@@ -257,7 +257,7 @@ var beck={id:'beck',name:'Beck Green',sub:'The green by the beck',w:30,h:24,seed
   tick:beckTick,
   incoming:function(w){return w.beck.broke<0},
   done:function(w){return basinLeft(w)<BASIN},   // however big the flood was, the lower green has to be all but dry
-  tasks:function(w,api){var f=w.fixtureById('dam'),v=basinLeft(w);return[{t:api.T('Get the beck running again'),s:f.state?api.T('Running.'):api.T('Something is holding it back upstream.'),done:!!f.state},
+  tasks:function(w,api){var f=w.fixtureById('dam'),v=basinLeft(w);return[{t:api.T('Get the beck running again'),s:f.state?api.T('Flowing again.'):api.T('Something is holding it back upstream.'),done:!!f.state},
     {t:api.T('Drain the lower green'),s:v<BASIN?api.T('Dry.'):api.T('{v} litres lying behind the bank.',{v:Math.round(v*1000)}),done:v<BASIN}]}
 };
 
@@ -820,7 +820,7 @@ if(root.BackRoomLang)root.BackRoomLang.add({
   'Only shut off the pipes that have burst':'Cierra solo los caños que reventaron',
   'The {n} tap is shut, but nothing has burst there. Turn it back on.':'La llave {n} está cerrada, pero ahí no reventó nada. Vuelve a abrirla.',
   'The school needs its water.':'La escuela necesita su agua.',
-  'Get the beck running again':'Haz que el arroyo vuelva a correr','Running.':'Corre.','Something is holding it back upstream.':'Algo lo frena río arriba.',
+  'Get the beck running again':'Haz que el arroyo vuelva a correr','Flowing again.':'Vuelve a correr.','Something is holding it back upstream.':'Algo lo frena río arriba.',
   'Drain the lower green':'Vacía la parte baja del prado','Dry.':'Seco.','{v} litres lying behind the bank.':'{v} litros estancados detrás del terraplén.',
   'Keep the road water out of the yard':'Que el agua del camino no entre al patio','It is coming in at the gate.':'Está entrando por el portón.','Held back at the gate.':'Frenada en el portón.',
   'Wait for the water off the fell to ease':'Espera a que baje el agua de la montaña','Still pouring down the road.':'Sigue bajando a chorros por el camino.','Down to a trickle.':'Ya es un hilito.',
