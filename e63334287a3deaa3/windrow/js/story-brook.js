@@ -1025,7 +1025,7 @@
       { id: 'willow', name: 'Willow Bank', x0: -20, x1: -2, z0: -14, z1: 0, ground: LAWN, leaves: 600, units: 600, cost: 120, need: [MY, 0.5], bonus: 140,
         reward: 'crouch', rewardName: 'Knee pads', rewardText: 'Hold C to kneel: hands gather twice as fast', pal: ['#d8c24a', '#c9a83a', '#b9b04a', '#e6cf6a', '#9c8a32'] },
       { id: 'ponds', name: 'Lily Ponds', x0: -2, x1: 18, z0: -14, z1: 0, ground: FLAG, leaves: 800, units: 1100, cost: 380, need: [WB, 0.5], bonus: 260,
-        reward: 'swift', rewardName: 'Clear channels', rewardText: 'Every current runs a third faster', pal: ['#c8452a', '#d96a2b', '#b5301f', '#e08a32', '#9c3a22'] },
+        reward: 'swift', rewardName: 'Clear channels', rewardText: 'Every current runs 30% faster', pal: ['#c8452a', '#d96a2b', '#b5301f', '#e08a32', '#9c3a22'] },
       { id: 'weir', name: 'The Weir', x0: -2, x1: 18, z0: 0, z1: 15, ground: LAWN, leaves: 1000, units: 1900, cost: 800, need: [LP, 0.5], bonus: 500,
         reward: 'crown', rewardName: 'Keeper of the mill', rewardText: 'Millbrook is ready for the weekend', pal: ['#b07a3c', '#96602c', '#c79a52', '#d9a23a', '#7d5630'] }
     ],
@@ -1211,7 +1211,7 @@
     'Hold the left mouse button to push leaves into the race: the water carries them to the mill net': 'Mantén el botón izquierdo del mouse para empujar hojas al canal: el agua las lleva hasta la red del molino',
     'Hold Rake to push leaves into the race: the water carries them to the mill net': 'Mantén Rastrillo para empujar hojas al canal: el agua las lleva hasta la red del molino',
     'Mill Yard': 'Patio del molino', 'Willow Bank': 'Orilla de los sauces', 'Lily Ponds': 'Estanques de nenúfares', 'The Weir': 'La presa',
-    'Clear channels': 'Canales despejados', 'Every current runs a third faster': 'Todas las corrientes van un tercio más rápido',
+    'Clear channels': 'Canales despejados', 'Every current runs 30% faster': 'Todas las corrientes van un 30% más rápido',
     'Keeper of the mill': 'Guardián del molino', 'Millbrook is ready for the weekend': 'El Arroyo del Molino está listo para el fin de semana',
     'Long-handled net': 'Red de mango largo', 'Fish leaves off the water from the bank': 'Saca hojas del agua desde la orilla',
     'Deeper nets': 'Redes más hondas', 'The nets hold more before they fill': 'Las redes aguantan más antes de llenarse',
