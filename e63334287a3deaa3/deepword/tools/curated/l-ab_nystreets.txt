@@ -4,27 +4,734 @@ list: ab_nystreets
 #   836 | Name a famous street or avenue in New York City
 # One answer per line, in any spelling the list accepts (node tools/curate.js show ab_nystreets prints them).
 # Then: node tools/curate.js check ab_nystreets
+#
+# Every hand-written answer was given "X street" and "X avenue" spellings automatically, so most kinds of short
+# form people type (5th Ave, 42nd St, Queens Blvd, Lex) were refused: the common ones are added below. Left out on
+# purpose: squares and circles that are not streets (Times Square, Herald Square, Union Square, Columbus Circle),
+# neighbourhoods (Little Italy, Chinatown, SoHo), expressways (the BQE, the Cross Bronx, the LIE), and the famous
+# streets of other places (Baker Street, Rodeo Drive, Bourbon Street, Michigan Avenue, Sesame Street, and Pennsylvania
+# Avenue: Brooklyn has one, but a player who types it means the one in Washington).
 
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
+# Most of the crowd is not from New York: the three streets the whole world knows (the theatres, the stock market,
+# the shops), the other avenues of films and adverts, the big numbered streets (Times Square, Macy's, Harlem), then
+# the downtown streets a visitor walks down and what a New Yorker names from each borough.
+broadway
+wall street
+fifth avenue
+--- 3
+park avenue
+madison avenue
+42nd
+lexington
+34th
+canal
+houston
+--- 10
+bleecker
+avenue of the americas
+seventh
+delancey
+14th
+125th
+bowery
+christopher
+central park west
+central park south
+fulton
+riverside drive
+fdr drive
+west side highway
+malcolm x boulevard
+amsterdam
+first
+eighth
+columbus
+waverly place
+--- 30
+# From here on everything scores 70: streets a New Yorker or a regular visitor knows.
+tenth
+57th street
+second
+third
+23rd street
+ninth
+flatbush
+atlantic
+grand concourse
+eleventh
+mott
+prince
+spring
+110th street
+lafayette
+bedford
+astor place
+south street
+orchard
+west end
+york
+72nd street
+eastern parkway
+ocean parkway
+queens boulevard
+59th street
+86th street
+macdougal
+roosevelt
+fordham road
+west broadway
+park row
+avenue a
+water
+pearl
+chambers
+church
+hudson
+greenwich
+liberty
+varick
+broad
+nassau
+irving place
+avenue b
+elizabeth
+essex
+ludlow
+rivington
+steinway
+ditmars
+main street
+northern boulevard
+jamaica
+kings highway
+avenue c
+116th street
+myrtle
+nostrand
+court
+smith
+montague
+dekalb
+metropolitan
+coney island avenue
+surf
+brighton beach avenue
+frederick douglass boulevard
+st. nicholas
+dyckman
+avenue d
+jerome
+southern boulevard
+hillside
+victory boulevard
+hylan boulevard
+forest avenue
+richmond avenue
+west 4th street
+96th street
+centre street
+grand
+fourth avenue
+adam clayton powell jr. boulevard
+vesey street
+henry hudson parkway
+harlem river drive
+181st street
+east broadway
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The East Village street every "cool" guide sends you to, and the Little Italy street people name to show they
+# know a real one.
+st. marks place
+mulberry
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Chinatown's crooked street with the most violent corner of the 1900s, the Bronx street where hip hop was born, the
+# Bronx's real Little Italy, Harlem's row of grand houses, the old lane named for the girls who washed clothes in a
+# stream there, the theatre alley every Broadway fan knows, the block where American pop songs were written, and
+# Peter Parker's street in Queens.
+doyers
+sedgwick avenue
+arthur avenue
+strivers' row
+maiden lane
+shubert alley
+tin pan alley
+ingram street
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Small downtown and Village streets, mews and courts that only a local or a walking-tour fan would name (Stone
+# Street, one of the first paved streets, is a bar street a few visitors know).
+stone
+pell
+beaver
+front
+william
+john
+cortlandt
+mercer
+greene
+wooster
+crosby
+stanton
+gay
+perry
+charles
+bank
+jane
+bethune
+gansevoort
+little west 12th
+minetta
+sullivan
+thompson
+washington mews
+patchin place
+sniffen court
+pomander walk
+convent
+graham
+knickerbocker
+bay
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+#
+# --- streets the list did not have
+South Street|south st|south street seaport
+Park Row|newspaper row
+West Broadway|w broadway
+East Broadway|e broadway
+Avenue A|ave a
+Avenue B|ave b
+Avenue C|ave c|loisaida avenue|loisaida
+Avenue D|ave d
+Centre Street|center street|centre st
+Vesey Street|vesey st
+23rd Street|23rd|23rd st|23 street|twenty third street|23 st
+57th Street|57th|57th st|57 street|fifty seventh street|billionaires row|57 st
+59th Street|59th|59th st|59 street|fifty ninth street|59 st
+72nd Street|72nd|72nd st|72 street|seventy second street|72 st
+79th Street|79th|79th st|79 street|seventy ninth street|79 st
+86th Street|86th|86th st|86 street|eighty sixth street|86 st
+96th Street|96th|96th st|96 street|ninety sixth street|96 st
+# 110th Street is Cathedral Parkway west of the park and Central Park North along it.
+110th Street|110th|110th st|110 street|cathedral parkway|central park north|110 st|cathedral pkwy
+116th Street|116th|116th st|116 street|116 st
+145th Street|145th|145th st|145 street|145 st
+161st Street|161st|161st st|161 street|east 161st street|161 st|east 161st st|e 161st st
+181st Street|181st|181st st|181 street|181 st
+47th Street|47th|47th st|diamond district|west 47th street|west 47th st|w 47th st
+46th Street|46th|46th st|restaurant row|west 46th street|west 46th st|w 46th st
+# West 8th Street in the Village. (A typed "Eighth Street" still reads as Eighth Avenue: the game drops the word
+# street and finds "eighth", so that spelling cannot be moved here; "8th Street" works.)
+West 8th Street|8th street|w 8th street|w 8th st|west 8th st|8th st|eighth st
+West 4th Street|4th street|fourth street|w 4th street|west fourth street|w 4th st|west 4th st|4th st|fourth st|west fourth st
+Fourth Avenue|4th avenue|4th ave|fourth ave
+Twelfth Avenue|12th avenue|12th ave|twelfth ave
+Adam Clayton Powell Jr. Boulevard|adam clayton powell boulevard|adam clayton powell jr boulevard|adam clayton powell blvd|acp boulevard|acp blvd
+Kings Highway|kings hwy
+Pelham Parkway|pelham pkwy
+Henry Hudson Parkway|henry hudson pkwy
+Harlem River Drive|harlem river dr
+Edgecombe Avenue|edgecombe ave
+East End Avenue|east end ave
+Sutton Place|sutton pl
+Beekman Place|beekman pl
+University Place|university pl
+Washington Street|washington st
+Clinton Street|clinton st
+Carmine Street|carmine st
+# The street of the Ghostbusters firehouse in Tribeca.
+North Moore Street|north moore st
+Shubert Alley
+# Tin Pan Alley was the block of West 28th Street where the song publishers worked.
+Tin Pan Alley|west 28th street|28th street|28th st|west 28th st|w 28th st
+# Peter Parker's address in the comics and films is 20 Ingram Street, a real street in Forest Hills.
+Ingram Street|ingram st
+# Two Brooklyn lettered avenues people know (Di Fara's pizza is on Avenue J). With Avenues A to D on the said
+# list, the game no longer guesses other lettered avenues (or the musical's Avenue Q) as Avenue A.
+Avenue J|ave j
+Avenue U|ave u
+# Swing Street of the jazz clubs (and a Billy Joel album), MoMA's street, and the theatre street of Sardi's.
+52nd Street|52nd|52nd st|52 street|fifty second street|swing street|52 st|swing st
+53rd Street|53rd|53rd st|53 street|fifty third street|53 st
+44th Street|44th|44th st|44 street|forty fourth street|44 st
+# The main shopping streets of Astoria and of Jackson Heights in Queens.
+30th Avenue|30th ave|30 avenue|30 ave
+37th Avenue|37th ave|37 avenue|37 ave
+Gun Hill Road|gun hill rd
+Mermaid Avenue|mermaid ave
+Astoria Boulevard|astoria blvd
+Woodhaven Boulevard|woodhaven blvd
+Austin Street|austin st
+Tremont Avenue|tremont ave
+#
+# --- more real streets, borough by borough (the bare name alone is not added where it is also a person, a
+# place or another street)
+# Manhattan: downtown, Tribeca and the Lower East Side.
+Reade Street|reade st
+Duane Street|duane st
+Worth Street|worth st
+Leonard Street|leonard st
+Franklin Street|franklin st
+White Street|white st
+Walker Street|walker st
+Lispenard Street|lispenard st
+Harrison Street|harrison st
+Hubert Street|hubert st
+Laight Street|laight st
+Vestry Street|vestry st
+Thomas Street|thomas st
+Barclay Street|barclay st
+Murray Street|murray st
+Warren Street|warren st
+Park Place|park pl
+Dey Street|dey st
+Pine Street|pine st
+Cedar Street|cedar st
+New Street|new st
+South William Street|south william st
+Allen Street|allen st
+Eldridge Street|eldridge st
+Forsyth Street|forsyth st
+Chrystie Street|chrystie st
+Norfolk Street|norfolk st
+Suffolk Street|suffolk st
+Pitt Street|pitt st
+Ridge Street|ridge st
+Attorney Street|attorney st
+Columbia Street|columbia st
+Baxter Street|baxter st
+Howard Street|howard st
+# Manhattan: the Village, Midtown and uptown.
+Horatio Street|horatio st
+Morton Street|morton st
+King Street|king st
+Charlton Street|charlton st
+Vandam Street|vandam st
+Washington Place|washington pl
+Washington Square North
+Washington Square South
+Washington Square East
+Washington Square West
+Bridge Street|bridge st
+Stuyvesant Street|stuyvesant st
+Tudor City Place|tudor city pl
+Riverside Boulevard|riverside blvd
+Claremont Avenue|claremont ave
+Morningside Drive|morningside dr
+Morningside Avenue|morningside ave
+Manhattan Avenue|manhattan ave
+Pleasant Avenue|pleasant ave
+Bradhurst Avenue|bradhurst ave
+Hamilton Terrace
+Sylvan Terrace
+Fort Washington Avenue|fort washington ave
+Cabrini Boulevard|cabrini blvd
+Haven Avenue|haven ave
+Audubon Avenue|audubon ave
+Wadsworth Avenue|wadsworth ave
+Nagle Avenue|nagle ave
+Sherman Avenue|sherman ave
+Seaman Avenue|seaman ave
+Isham Street|isham st
+# Manhattan numbered streets known for something: the wide crosstown streets of Harlem and Washington Heights, the
+# hospital street, Inwood's main street, and the block of West 106th named for Duke Ellington.
+135th Street|135th|135th st|135 st|135 street
+155th Street|155th|155th st|155 st|155 street
+168th Street|168th|168th st|168 st|168 street
+207th Street|207th|207th st|207 st|207 street
+106th Street|106th|106th st|106 st|duke ellington boulevard|duke ellington blvd
+# Brooklyn.
+Bushwick Avenue|bushwick ave
+Bergen Street|bergen st
+Dean Street|dean st
+Pacific Street|pacific st
+President Street|president st
+Union Street|union st
+Joralemon Street|joralemon st
+Pierrepont Street|pierrepont st
+Remsen Street|remsen st
+Hicks Street|hicks st
+Columbia Heights
+Pineapple Street|pineapple st
+Cranberry Street|cranberry st
+Orange Street|orange st
+Furman Street|furman st
+Jay Street|jay st
+Plymouth Street|plymouth st
+Wythe Avenue|wythe ave
+Kent Avenue|kent ave
+Berry Street|berry st
+Driggs Avenue|driggs ave
+Vanderbilt Avenue|vanderbilt ave
+Washington Avenue|washington ave
+Franklin Avenue|franklin ave
+Rogers Avenue|rogers ave
+Utica Avenue|utica ave
+Ocean Avenue|ocean ave
+Cortelyou Road|cortelyou rd
+Prospect Park West
+Fort Hamilton Parkway|fort hamilton pkwy
+Bay Ridge Avenue|bay ridge ave
+Shore Road|shore rd
+Bay Parkway|bay pkwy
+McDonald Avenue|mcdonald ave
+Stillwell Avenue|stillwell ave
+Neptune Avenue|neptune ave
+Emmons Avenue|emmons ave
+Flatlands Avenue|flatlands ave
+18th Avenue|18th ave|18 avenue
+13th Avenue|13th ave|13 avenue
+# Queens.
+Union Turnpike|union tpke
+Cross Bay Boulevard|cross bay blvd
+Francis Lewis Boulevard|francis lewis blvd
+Merrick Boulevard|merrick blvd
+Linden Boulevard|linden blvd
+Junction Boulevard|junction blvd
+Rockaway Boulevard|rockaway blvd
+Beach Channel Drive|beach channel dr
+Kissena Boulevard|kissena blvd
+Utopia Parkway|utopia pkwy
+Bell Boulevard|bell blvd
+Jackson Avenue|jackson ave
+Vernon Boulevard|vernon blvd
+Sutphin Boulevard|sutphin blvd
+Archer Avenue|archer ave
+Fresh Pond Road|fresh pond rd
+Wyckoff Avenue|wyckoff ave
+21st Street|21st|21st st|21 st|21 street
+31st Street|31st|31st st|31 st|31 street
+74th Street|74th|74th st|74 st|74 street
+82nd Street|82nd|82nd st|82 st|82 street
+# The Bronx. Sedgwick Avenue: hip hop was born at a party at number 1520 in 1973.
+Sedgwick Avenue|sedgwick ave|1520 sedgwick avenue|1520 sedgwick
+Bruckner Boulevard|bruckner blvd
+Boston Road|boston rd
+White Plains Road|white plains rd
+Westchester Avenue|westchester ave
+City Island Avenue|city island ave
+Webster Avenue|webster ave
+Kingsbridge Road|kingsbridge rd
+Mosholu Parkway|mosholu pkwy
+Castle Hill Avenue|castle hill ave
+Riverdale Avenue|riverdale ave
+Hunts Point Avenue|hunts point ave
+Bedford Park Boulevard|bedford park blvd
+# (Morris Park Avenue cannot be added: the game drops the word "park" and reads it as Morris Street.)
+Burnside Avenue|burnside ave
+East 149th Street|149th street|149th|149th st|149 st|e 149th st|east 149th st
+138th Street|138th|138th st|138 st|east 138th street
+# Staten Island.
+Richmond Terrace
+Richmond Road|richmond rd
+Arthur Kill Road|arthur kill rd
+Todt Hill Road|todt hill rd
+Amboy Road|amboy rd
+Clove Road|clove rd
+Manor Road|manor rd
+Castleton Avenue|castleton ave
+Father Capodanno Boulevard|father capodanno blvd
+New Dorp Lane|new dorp ln
+#
+# --- the short forms and other names people type
+broadway|great white way|lower broadway|upper broadway
+main street|main st
+fifth avenue|5th avenue|5th ave|fifth ave|museum mile|millionaires row
+wall street|wall st
+park avenue|park ave|park avenue south|park ave south
+madison avenue|madison ave|madison
+lexington|lex|lex ave
+42nd|42nd st|42 street|42 st|forty second street|forty second|theater row|theatre row
+34th|34th st|34 street|thirty fourth street|34 st
+14th|14th st|14 street|fourteenth street|14 st
+125th|125th st|125 street|martin luther king jr boulevard|martin luther king boulevard|mlk boulevard|125 st|mlk blvd|martin luther king blvd|martin luther king jr blvd
+canal|canal st
+houston|houston st
+bleecker|bleecker st|bleaker street|bleaker
+delancey|delancey st
+mulberry|mulberry st
+mott|mott st
+christopher|christopher st
+fulton|fulton st
+spring|spring st
+prince|prince st
+stone|stone st
+doyers|doyers st
+avenue of the americas|6th avenue|6th ave
+seventh|7th avenue|7th ave|fashion avenue|seventh avenue south|7th avenue south|7th street|7th st|fashion ave
+eighth|8th avenue|8th ave
+ninth|9th avenue|9th ave|9th street|9th st
+tenth|10th avenue|10th ave|10th street|10th st
+eleventh|11th avenue|11th ave|11th street|11th st
+third|3rd avenue|3rd ave|3rd street|3rd st
+second|2nd avenue|2nd ave|2nd street|2nd st
+# A numbered "street" under 12 goes to the avenue of that number, as the hand-written "second street" already
+# does; otherwise the game guesses it as a nearby numbered street (2nd Street read as 23rd Street).
+first|1st avenue|1st ave|1st street|1st st
+central park west|cpw
+fdr drive|fdr|east river drive|franklin d roosevelt drive|fdr dr|east river dr
+west side highway|west street|joe dimaggio highway|westside highway|west st|west side hwy|westside hwy|joe dimaggio hwy
+riverside drive|riverside dr
+malcolm x boulevard|malcolm x blvd
+frederick douglass boulevard|frederick douglass blvd
+queens boulevard|queens blvd
+northern boulevard|northern blvd
+southern boulevard|southern blvd
+victory boulevard|victory blvd
+hylan boulevard|hylan blvd
+ditmars|ditmars boulevard|ditmars blvd
+ocean parkway|ocean pkwy
+eastern parkway|eastern pkwy
+grand concourse|concourse
+arthur avenue|arthur ave|arthur
+coney island avenue|coney island ave
+brighton beach avenue|brighton beach ave
+forest avenue|forest ave
+richmond avenue|richmond ave
+st. marks place|saint marks place|saint marks|st marks pl
+astor place|astor pl
+irving place|irving pl
+waverly place|waverly pl
+minetta|minetta lane|minetta st
+
+#
+# --- "St", "Pl", "Ln" for the streets above: the game drops a typed "street" or "ave" but not "st", so these are
+# needed one by one ("Mott St" already works the same way).
+great jones|great jones st
+little west 12th|little west 12th st|little w 12th st
+albany|albany st
+ann|ann st
+bank|bank st
+barrow|barrow st
+bay|bay st
+bayard|bayard st
+beaver|beaver st
+bethune|bethune st
+bond|bond st
+broad|broad st
+broome|broome st
+carlisle|carlisle st
+catherine|catherine st
+charles|charles st
+cherry|cherry st
+church|church st
+clarkson|clarkson st
+cliff|cliff st
+commerce|commerce st
+cornelia|cornelia st
+cortlandt|cortlandt st
+court|court st
+crosby|crosby st
+dover|dover st
+downing|downing st
+dutch|dutch st
+edgar|edgar st
+essex|essex st
+fletcher|fletcher st
+front|front st
+gansevoort|gansevoort st
+gay|gay st
+gold|gold st
+greene|greene st
+grove|grove st
+henry|henry st
+hester|hester st
+hudson|hudson st
+jane|jane st
+jersey|jersey st
+john|john st
+jones|jones st
+kenmare|kenmare st
+leroy|leroy st
+ludlow|ludlow st
+marketfield|marketfield st
+mercer|mercer st
+monroe|monroe st
+morris|morris st
+mosco|mosco st
+nassau|nassau st
+oliver|oliver st
+pearl|pearl st
+pell|pell st
+perry|perry st
+platt|platt st
+rector|rector st
+rose|rose st
+smith|smith st
+stanton|stanton st
+state|state st
+sullivan|sullivan st
+thames|thames st
+thompson|thompson st
+varick|varick st
+water|water st
+weehawken|weehawken st
+whitehall|whitehall st
+william|william st
+wooster|wooster st
+grand|grand st
+first|first st
+second|second st
+third|third st
+ninth|ninth st
+tenth|tenth st
+maiden lane|maiden ln
+mill lane|mill ln
+battery place|battery pl
+cleveland place|cleveland pl
+exchange place|exchange pl
+extra place|extra pl
+patchin place|patchin pl
+trinity place|trinity pl
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+# The hand-written names leave out the word Street or Avenue ("Canal", "Lexington"): shown in full.
+lexington|Lexington Avenue
+42nd|42nd Street
+34th|34th Street
+14th|14th Street
+125th|125th Street
+canal|Canal Street
+houston|Houston Street
+bleecker|Bleecker Street
+delancey|Delancey Street
+bowery|The Bowery
+mott|Mott Street
+mulberry|Mulberry Street
+christopher|Christopher Street
+lafayette|Lafayette Street
+west end|West End Avenue
+amsterdam|Amsterdam Avenue
+columbus|Columbus Avenue
+avenue of the americas|Sixth Avenue (Avenue of the Americas)
+seventh|Seventh Avenue
+eighth|Eighth Avenue
+ninth|Ninth Avenue
+tenth|Tenth Avenue
+eleventh|Eleventh Avenue
+third|Third Avenue
+second|Second Avenue
+first|First Avenue
+york|York Avenue
+fulton|Fulton Street
+atlantic|Atlantic Avenue
+flatbush|Flatbush Avenue
+steinway|Steinway Street
+ditmars|Ditmars Boulevard
+roosevelt|Roosevelt Avenue
+doyers|Doyers Street
+pell|Pell Street
+stone|Stone Street
+pearl|Pearl Street
+water|Water Street
+front|Front Street
+beaver|Beaver Street
+broad|Broad Street
+nassau|Nassau Street
+william|William Street
+john|John Street
+liberty|Liberty Street
+cortlandt|Cortlandt Street
+chambers|Chambers Street
+church|Church Street
+greenwich|Greenwich Street
+hudson|Hudson Street
+varick|Varick Street
+spring|Spring Street
+prince|Prince Street
+mercer|Mercer Street
+greene|Greene Street
+wooster|Wooster Street
+crosby|Crosby Street
+elizabeth|Elizabeth Street
+orchard|Orchard Street
+ludlow|Ludlow Street
+essex|Essex Street
+rivington|Rivington Street
+stanton|Stanton Street
+gay|Gay Street
+perry|Perry Street
+charles|Charles Street
+bank|Bank Street
+jane|Jane Street
+bethune|Bethune Street
+gansevoort|Gansevoort Street
+little west 12th|Little West 12th Street
+minetta|Minetta Lane
+macdougal|MacDougal Street
+sullivan|Sullivan Street
+thompson|Thompson Street
+malcolm x boulevard|Malcolm X Boulevard (Lenox Avenue)
+st. nicholas|St. Nicholas Avenue
+convent|Convent Avenue
+dyckman|Dyckman Street
+bedford|Bedford Avenue
+smith|Smith Street
+court|Court Street
+montague|Montague Street
+nostrand|Nostrand Avenue
+myrtle|Myrtle Avenue
+dekalb|DeKalb Avenue
+graham|Graham Avenue
+metropolitan|Metropolitan Avenue
+knickerbocker|Knickerbocker Avenue
+surf|Surf Avenue
+jerome|Jerome Avenue
+jamaica|Jamaica Avenue
+hillside|Hillside Avenue
+bay|Bay Street
+marketfield|Marketfield Street
+edgar|Edgar Street
+thames|Thames Street
+rector|Rector Street
+albany|Albany Street
+carlisle|Carlisle Street
+morris|Morris Street
+state|State Street
+whitehall|Whitehall Street
+dover|Dover Street
+rose|Rose Street
+catherine|Catherine Street
+oliver|Oliver Street
+henry|Henry Street
+monroe|Monroe Street
+cherry|Cherry Street
+mosco|Mosco Street
+bayard|Bayard Street
+hester|Hester Street
+grand|Grand Street
+broome|Broome Street
+kenmare|Kenmare Street
+jersey|Jersey Street
+weehawken|Weehawken Street
+commerce|Commerce Street
+barrow|Barrow Street
+grove|Grove Street
+leroy|Leroy Street
+clarkson|Clarkson Street
+downing|Downing Street
+cornelia|Cornelia Street
+jones|Jones Street
+great jones|Great Jones Street
+bond|Bond Street
+ann|Ann Street
+gold|Gold Street
+platt|Platt Street
+cliff|Cliff Street
+dutch|Dutch Street
+fletcher|Fletcher Street

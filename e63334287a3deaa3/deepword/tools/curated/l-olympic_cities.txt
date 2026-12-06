@@ -8,87 +8,95 @@ list: olympic_cities
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
-# The crowd: mostly Americans. The last Summer Games (Paris), the next ones at home (Los Angeles) and London
-# lead; then the other Games people watched, Athens as "where it started", and the American hosts. Winter hosts
-# come later than Summer ones of the same fame. A closed set of 46, so nearly all of it is ranked; the bottom of
-# the order is under [gem] and [deep].
+# The crowd: mostly Americans. The last Summer Games (Paris), London and the next ones at home (Los Angeles, which
+# has hosted twice already) lead; then the other Games people watched, Athens as "where it started", Atlanta, and
+# Milan from the Winter Games of February 2026. Winter hosts come after Summer ones of the same fame. A set of
+# about fifty, so nearly all of it is ranked; the bottom of the order is under [gem], [lure] and [deep].
+# Brisbane is NOT an answer: its Games are in 2032. It is hand-written, so it is taken out in the prompt's own
+# file, l-olympic_cities@429.txt.
 Paris
-Los Angeles
 London
+Los Angeles
 --- 3
 Tokyo
-Athens
 Beijing
+Athens
 Rio de Janeiro
 Atlanta
 Sydney
-Barcelona
+Milan
 --- 10
 Salt Lake City
-Milan
-Rome
-Berlin
-Moscow
-Seoul
-Munich
+Barcelona
 Vancouver
-Mexico City
-Montreal
+Rome
 Sochi
 Pyeongchang
+Berlin
+Moscow
+Mexico City
+Seoul
+Munich
+Montreal
 Calgary
 St Louis
 Cortina d'Ampezzo
 Turin
-Sarajevo
-Melbourne
 Nagano
+Melbourne
 Stockholm
---- 30
 Amsterdam
+--- 30
 Helsinki
+# The home of the ancient Games for a thousand years (and of the 2004 shot put): plenty of people think of it.
+Olympia
 Innsbruck
 Oslo
 Sapporo
 Albertville
-# Brisbane has NOT hosted yet (its Games are in 2032). It is a hand-written answer, so this file cannot drop it;
-# it is kept in last place until prompts.js is fixed.
-Brisbane
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
-# The two small towns everyone remembers: the Miracle on Ice village and the 1994 Games in Norway.
+# The small or faraway hosts everyone remembers: the Miracle on Ice village, the 1994 Games in Norway, and the
+# 1984 Games whose bobsleigh track became a war ruin. (The blind test's writers picked the same three.)
 Lake Placid
 Lillehammer
+Sarajevo
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
 # The first Winter Games (1924), the Swiss resort that hosted twice, the 1936 Winter town with the long name,
-# and the least remembered Summer host (1920).
+# the least remembered Summer host (1920) and the French city of the 1968 Winter Games.
 Chamonix
 St Moritz
 Garmisch-Partenkirchen
 Antwerp
+Grenoble
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
-# The 1960 Winter host under its new name, and the 1968 one. (Olympia, added below, is deep too: eight deep
-# answers with the gems, a sixth of the set.)
+# The 1960 Winter host under its new name. (Whistler, added below, is deep too: seven deep answers with the gems,
+# about a sixth of the set.)
 Palisades Tahoe
-Grenoble
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
-# --- the list has every Summer and Winter host city. One more answer a sharp player gives: the ancient Games
-# were held at Olympia for a thousand years (and the 2004 shot put was thrown in its stadium).
-Olympia|Ancient Olympia|Olympia Greece
+# --- the list has every Summer and Winter host city. Two more:
+# The ancient Games were held at Olympia, and the 2004 shot put was thrown in its old stadium.
+Olympia|Ancient Olympia
+# Whistler signed the 2010 host contract with Vancouver and held the skiing and sliding ("Vancouver-Whistler").
+Whistler
+# Left out on purpose: Brisbane (2032) and the French Alps (2030), which have not hosted yet; Denver, which gave
+# back the 1976 Winter Games; Youth Olympic hosts only (Singapore, Nanjing, Buenos Aires, Lausanne, Dakar);
+# cities that only held some events (Hong Kong's 2008 horse riding, Marseille's 2024 sailing); and Commonwealth
+# Games hosts (Glasgow, Birmingham, Gold Coast, Delhi).
 # --- other names people use for answers the list has
 # The 1960 Games: the valley is now called Olympic Valley and the resort Palisades Tahoe. (The name the Games
 # were held under is refused by the school-safe rule, so it cannot be added here.)
 Palisades Tahoe|Olympic Valley|Lake Tahoe|Tahoe
-Salt Lake City|SLC|Salt Lake|Salt Lake City Utah
+Salt Lake City|SLC|Salt Lake
 Milan|Milan-Cortina|Milano Cortina
 St Moritz|Sankt Moritz|San Moritz
 Garmisch-Partenkirchen|Garmish-Partenkirchen|Garmish
@@ -111,7 +119,7 @@ Pyeongchang|Pyongchang
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-# Nothing can be dropped here: every answer was written by hand (see the note on Brisbane above).
+# Nothing: every answer here was written by hand. (Brisbane is dropped in l-olympic_cities@429.txt.)
 
 [show]
 # A better name to show for an answer: answer|Shown Name

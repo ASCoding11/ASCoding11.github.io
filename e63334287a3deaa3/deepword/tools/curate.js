@@ -493,7 +493,8 @@ function rankLine(key, o) {
   for (const f of ['s', 'l', 'g', 'x', 'a', 'd']) if (o[f]) parts.push(f + ':' + q(o[f]));
   if (o.n && Object.keys(o.n).length) parts.push('n:' + q(o.n));
   const ks = Object.keys(o.p || {}).sort((a, b) => a - b);
-  if (ks.length) parts.push('p:{' + ks.map(k => q(String(k)) + ':{' + ['s', 'l', 'g', 'x', 'a', 'd'].filter(f => o.p[k][f]).map(f => f + ':' + q(o.p[k][f])).join(',') + '}').join(',') + '}');
+  // (fa: what a data feed adds to one prompt, after its curated a; build.js writes it through apply's opts.feeds)
+  if (ks.length) parts.push('p:{' + ks.map(k => q(String(k)) + ':{' + ['s', 'l', 'g', 'x', 'a', 'd', 'fa'].filter(f => o.p[k][f]).map(f => f + ':' + q(o.p[k][f])).join(',') + '}').join(',') + '}');
   if (o.q) parts.push('q:' + q(o.q)); // the names guess() leaves alone (guard.js); apply adds them, a list with nothing curated too
   return parts.length ? 'DW_EXT.rank&&DW_EXT.rank(' + q(key) + ',{v:1,' + parts.join(',') + '});' : '';
 }
@@ -632,12 +633,39 @@ function apply(opts) {
   if (errors.length) { for (const e of errors) log('REFUSED ' + e); log('apply: the curated files do not pass `node curate.js check`; nothing was written.'); return { ok: false, errors, changed: [] }; }
   const changed = []; let recount = 0;
   const index = JSON.parse(JSON.stringify(g.index));
+  // what a data feed adds to one prompt (opts.feeds, from build.js: { list: { prompt index: [[spelling, ...], ...] } },
+  // one array of spellings an answer): the prompt's fa, after its curated a. An answer counts there if the list has
+  // it (by the first of its spellings the list knows), the filter does not already let it through, and the prompt's
+  // own [drop] does not take it out. FEED: list -> the payload to write (the curated one with fa, or fa alone).
+  const FEED = new Map(), feedLog = [], ferr = m => { errors.push(m); log('REFUSED ' + m); };
+  for (const key of Object.keys(opts.feeds || {})) {
+    if (!g.index[key]) { ferr('feeds: "' + key + '" is not a list in the bank'); continue; }
+    const R = RES.get(key), pay = R && R.line ? JSON.parse(JSON.stringify(R.payload)) : { p: {} }, map = spellMap(g.all(key));
+    pay.p = pay.p || {};
+    let any = false;
+    for (const idx of Object.keys(opts.feeds[key])) {
+      const p = g.P.find(x => x.L === key && x.b === +idx);
+      if (!p) { ferr('feeds: prompt ' + idx + ' is not on the list "' + key + '"'); continue; }
+      const passes = g.byN(p), sec = pay.p[idx] || {}, drop = new Set(String(sec.d || '').split(';').filter(Boolean)), out = [], seen = new Set();
+      let missing = 0;
+      for (const al of opts.feeds[key][idx]) {
+        let e = null; for (const sp of al) { e = map.get(g.norm(sp)); if (e) break; }
+        if (!e) { missing++; continue; }
+        if (passes.has(e.n) || drop.has(e.n) || seen.has(e.n)) continue;
+        seen.add(e.n); out.push(e.n);
+      }
+      if (out.length) { sec.fa = out.join(';'); pay.p[idx] = sec; any = true; }
+      feedLog.push(key + ' #' + idx + ': ' + out.length + ' added by its feed' + (missing ? ', ' + missing + ' not in the list' : ''));
+    }
+    if (any) { FEED.set(key, pay); g.setRank(key, pay); }
+  }
   // the names guess() must leave alone in each list (guard.js): worked out now, when every curated part is set,
   // since the said lines and lures decide what a prompt knows. A list with nothing curated gets a line with q alone.
   const GUARD = opts.guard === false ? new Map() : require('./guard.js').compute(g), qOf = require('./guard.js').qOf;
   for (const key of g.lists) {
     const f = path.join(bank, index[key][0] + '.js'), text = fs.readFileSync(f, 'utf8'), R = RES.get(key), qq = qOf(GUARD.get(key));
-    const line = R && R.line ? rankLine(key, Object.assign({}, R.payload, { q: qq })) : qq ? rankLine(key, { q: qq }) : '';
+    const pay = FEED.get(key) || (R && R.line ? R.payload : null);
+    const line = pay ? rankLine(key, Object.assign({}, pay, { q: qq })) : qq ? rankLine(key, { q: qq }) : '';
     if (line || text.split('\n').some(isRank)) {
       const body = text.split('\n').filter(l => l !== '' && !isRank(l)), at = body.findIndex(l => l.startsWith('DW_EXT.add('));
       if (at < 0) { errors.push(f + ': no DW_EXT.add line'); continue; }
@@ -645,7 +673,7 @@ function apply(opts) {
       const next = body.join('\n') + '\n';
       if (next !== text) { fs.writeFileSync(f, next); changed.push(index[key][0] + '.js'); }
     }
-    if (!R) g.setRank(key, null);
+    if (!R && !FEED.has(key)) g.setRank(key, null);
     const n = g.all(key).length; if (n !== index[key][1]) { index[key][1] = n; recount++; }
   }
   const ixf = path.join(bank, 'index.js'), ixt = fs.readFileSync(ixf, 'utf8'), at = ixt.indexOf('window.DW_EXT=');
@@ -660,7 +688,8 @@ function apply(opts) {
   log('apply: ' + C.files + ' curated file' + (C.files === 1 ? '' : 's') + ', ' + lists + ' list' + (lists === 1 ? '' : 's') + ' with a curated part, ' + snap.prompts + ' prompt' + (snap.prompts === 1 ? '' : 's') + ' in SNAPSHOT.txt; ' +
     (changed.length ? changed.length + ' bank file' + (changed.length === 1 ? '' : 's') + ' written (' + sample(changed, 8) + ')' : 'no bank file changed') + ', ' + recount + ' count' + (recount === 1 ? '' : 's') + ' changed in index.js' +
     (snapChanged ? ', SNAPSHOT.txt ' + (snap.prompts ? 'written' : 'removed') : '') + (warnings.length ? '; ' + warnings.length + ' warning' + (warnings.length === 1 ? '' : 's') + ' (see check)' : '') + '.');
-  return { ok: !errors.length, errors, changed, recount, lists, RES, g, C };
+  for (const l of feedLog) log('apply: ' + l);
+  return { ok: !errors.length, errors, changed, recount, lists, RES, g, C, feeds: feedLog };
 }
 // What a full build needs before it splits a list into head and tail: the names the curated files give that list
 // (its own files' said, lure, gem and deep lines, its prompt files', and the inherited lists'), as written.

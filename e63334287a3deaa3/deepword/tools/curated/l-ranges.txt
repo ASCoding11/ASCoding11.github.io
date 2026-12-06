@@ -5,53 +5,56 @@ list: ranges
 # One answer per line, in any spelling the list accepts (node tools/curate.js show ranges prints them).
 # Then: node tools/curate.js check ranges
 #
-# The crowd is mostly American: after the five world-famous ranges come the ranges Americans grew up near, then
-# the ones from school geography. The said list ends with ranges that are ordinary in one of the players'
-# countries; the ranges only map lovers know (Tian Shan, Zagros, Kunlun) are left off: they are the Abyss here.
+# The crowd is mostly American: the Rockies and the Appalachians are the two ranges every American child learns,
+# the Himalayas are where Everest is, then the Alps and the Andes, then the ranges Americans grow up near or go on
+# holiday to, then the ones from school geography. The said list ends with ranges that are ordinary in one of the
+# players' countries; ranges only map lovers know (Tian Shan, Zagros, Kunlun) are left off: they are the Abyss.
 # The game does not treat "Mountains", "Range" and "Mountain Range" as the same ending, so [add] below spells
-# those forms out for every answer people are likely to type.
+# those forms out for the answers people are likely to type.
+# A country's or a state's part of a range is the range itself, not a new answer: Swiss Alps, French Alps and
+# Bavarian Alps are the Alps, the Canadian and Colorado Rockies are the Rockies (they used to score 50-90 while
+# "Alps" scored 10). Ranges with their own name inside a bigger one stay separate (Bernese Alps, Front Range,
+# Great Smoky Mountains), and so do other ranges called Alps (Japanese, Southern, Dinaric, Transylvanian).
 
 [said]
-# The Rockies first, by a wide margin; the Himalayas and the Alps are the two everyone on earth has heard of.
+# The Rockies first, by a wide margin; then the Appalachians and the Himalayas.
 rocky mountains
-himalayas
-alps
---- 3
-# The other two of the big five, then the American ranges and the two that every school atlas teaches.
 appalachians
+himalayas
+--- 3
+# The Alps and the Andes, then the American ranges families visit and school maps show.
+alps
 andes
-sierra nevada
 smoky mountains
+sierra nevada
 cascades
-urals
-pyrenees
---- 10
-# Regional American ranges, the best-known foreign ones, and "Swiss Alps", which people type as its own answer.
 blue ridge mountains
 ozarks
+--- 10
+# The rest of what a class would come up with: more American ranges, and the best-known ranges abroad.
+urals
 adirondacks
-atlas mountains
-Swiss Alps
+pyrenees
 tetons
-catskills
-caucasus
-carpathians
+atlas mountains
 Black Hills
+catskills
+alaska range
+carpathians
+caucasus
+White Mountains
 dolomites
 Pocono Mountains
-alaska range
 sierra madre
-White Mountains
 apennines
 scottish highlands
-Allegheny Mountains
-Olympic Mountains
 Green Mountains
---- 30
-# Ranges that are ordinary to somebody: the rest of the American West and East, Britain, Canada, Australia, New
-# Zealand, South Africa, and the school-geography names of Europe.
+Olympic Mountains
+Allegheny Mountains
 wasatch
-Canadian Rockies
+--- 30
+# Ranges that are ordinary to somebody: the rest of the American West and East, Britain, Ireland, Canada,
+# Australia, New Zealand, South Africa, India, and the school-geography names of Europe.
 karakoram
 Berkshires
 great dividing range
@@ -59,7 +62,6 @@ southern alps
 balkans
 coast mountains
 pennines
-French Alps
 Bitterroot Mountains
 Sawtooth Mountains
 San Juan Mountains
@@ -130,12 +132,13 @@ Rwenzori Mountains
 [deep]
 
 [add]
-# "Range", "Mountain Range" and "Mountains" forms, short names and usual misspellings of the answers people say.
-rocky mountains|rocky mountain range|rocky mountains range|rocky range|rocky mts|rockys
+# "Range", "Mountain Range" and "Mountains" forms, short names, the parts of a range named after a country or a
+# state, and usual misspellings of the answers people say.
+rocky mountains|rocky mountain range|rocky mountains range|rocky range|rocky mts|rockys|canadian rockies|canadian rocky mountains|colorado rockies|colorado rocky mountains|northern rockies|southern rockies|alberta rockies
 himalayas|himalayan range|himalaya range|himalayas range|himalayan mountain range|himalaya mountain range|himalayas mountain range
-alps|alps mountain range|alps range|alp mountains|alpine mountains|alpine range
+alps|alps mountain range|alps range|alp mountains|alpine mountains|alpine range|swiss alps|french alps|italian alps|austrian alps|bavarian alps|german alps|slovenian alps
 appalachians|appalachian range|appalachian mountain range|appalachians mountain range
-andes|andes range|andean mountains|andean range|andean mountain range
+andes|andes range|andean mountains|andean range|andean mountain range|andean|patagonian andes|peruvian andes|chilean andes|bolivian andes|argentine andes|colombian andes
 sierra nevada|sierra nevada mountain range|high sierra|high sierras
 smoky mountains|smoky mountain range|great smoky mountain range|smokey mountain range|great smoky mountains range|smokeys|smokys
 urals|ural range|ural mountain range
@@ -146,8 +149,8 @@ adirondacks|adirondack range|adirondack mountain range
 atlas mountains|atlas range|atlas mountain range
 tetons|grand teton range|grand teton mountain range
 catskills|catskill range|catskill mountain range
-caucasus|caucasus range|caucasus mountain range|caucasian mountains|caucuses
-carpathians|carpathian range|carpathian mountain range
+caucasus|caucasus range|caucasus mountain range|caucasian mountains|caucuses|kavkaz
+carpathians|carpathian range|carpathian mountain range|karpaty
 Black Hills|black hills mountains|black hills range
 dolomites|dolomite mountains|dolomites mountains|dolomite range|dolomiti
 Pocono Mountains|pocono range|poconos mountains
@@ -160,7 +163,7 @@ Green Mountains|green mountain range
 wasatch|wasatch mountain range
 karakoram|karakoram mountain range
 Berkshires|berkshire range
-great dividing range|great dividing mountain range
+great dividing range|great dividing mountain range|great divide
 balkans|balkan range|stara planina
 coast mountains|coast mountain range
 pennines|pennine mountains|pennine range|pennine hills
@@ -177,17 +180,22 @@ San Bernardino Mountains|san bernardino range
 drakensberg|drakensberg range|drakensberg mountain range
 laurentians|laurentian range
 tatras|tatra range
+Chugach Mountains|chugach range
 Saint Elias Mountains|st elias mountains|st elias range|saint elias range|st elias
-Pacific Coast Ranges|coast range|coast ranges
+Wrangell Mountains|wrangell range
+Pacific Coast Ranges|coast range|coast ranges|coast range mountains
 Superstition Mountains|superstitions
+Ruby Mountains|rubies
 scandinavian mountains|kjolen|kjolen mountains|scandinavian range
 taurus|taurus range
+Western Ghats|ghats
 hindu kush|hindu kush mountains|hindu kush range|hindu kush mountain range
 tian shan|tian shan mountain range|tien shan mountain range
 zagros|zagros range|zagros mountain range
 altai|altai range|altay range
 brooks range|brooks mountain range|brooks mountains
 transantarctic mountains|transantarctic range
+mid atlantic ridge|mid atlantic range|mid atlantic mountain range|atlantic ridge
 Pamir Mountains|pamir range
 Rwenzori Mountains|mountains of the moon|rwenzori range|ruwenzori range
 kunlun|kunlun range|kunlun shan
@@ -201,7 +209,9 @@ Greater Khingan|khingan mountains|khingan range
 Mount Lebanon|lebanon mountains|lebanon range
 Pontic Mountains|pontic alps|pontic range
 Mantiqueira Mountains|serra da mantiqueira
-Cordillera de Talamanca|talamanca range|talamanca mountains
+Cordillera de Talamanca|talamanca range|talamanca mountains|talamanca
+Cordillera de Mérida|sierra nevada de merida|andes de merida|merida andes
+Cordillera Paine|cordillera del paine|paine massif|torres del paine
 Baetic System|baetic mountains|betic cordillera|baetic cordillera
 Verkhoyansk Range|verkhoyansk mountains
 Cheviot Hills|cheviots
@@ -214,14 +224,32 @@ Accursed Mountains|prokletije|albanian alps
 Hisar Range|gissar range|hissar range
 Zarafshan Range|zeravshan range
 Nur Mountains|amanus mountains|amanus
+Gangdise Shan|gangdise|gangdise mountains|gangdise range|kailash range
+Cumbrian Mountains|lake district|lakeland fells|cumbrian fells
+Medicine Bow Mountains|snowy range
+Sierra de Guadarrama|guadarrama|guadarrama mountains
+Sierra de Gredos|gredos|gredos mountains
+Sierras de Cazorla, Segura y las Villas|sierra de cazorla|cazorla
+Serra de Tramuntana|tramuntana
+Silvretta Alps|silvretta
+Fichtel Mountains|fichtelgebirge
+Gamburtsev Mountain Range|gamburtsev mountains|gamburtsev subglacial mountains
+Montseny Massif|montseny
+Mulanje Massif|mulanje
+Tumuk Humak Mountains|tumuc humac mountains|tumuc humac
+Anaimalai Hills|anamalai hills|anamalai
+# Ranges that the data hung on another answer (see [drop]), back as answers of their own.
+Toquima Range|toquima|toquima mountains|toquema range|toquema
+Akaishi Mountains|akaishi|minami alps|akaishi range
+Bear River Range|bear river mountains
+Carson Range|carson spur
+Sierra Madre Occidental
+Atlantic-Indian Ridge|atlantic indian ridge
 # Ranges the data did not have. The Alps and the rest of Europe.
-Bavarian Alps
-Italian Alps
-Austrian Alps
 Maritime Alps
 Pennine Alps
 Bernese Alps|bernese oberland
-Hohe Tauern|high tauern
+Hohe Tauern|high tauern|tauern
 Carnic Alps
 Ligurian Alps
 Cottian Alps
@@ -232,11 +260,18 @@ Stubai Alps
 Karawanks|karawanken
 Mont Blanc Massif
 Gran Sasso|gran sasso d'italia
+Bernina Range|bernina|bernina alps|bernina group
+Massif des Écrins|ecrins|ecrins massif|massif des ecrins
+Ortler Alps|ortler|ortles alps|ortles
+Kitzbühel Alps|kitzbuhel alps
+Karwendel|karwendel range|karwendel mountains
+Wetterstein|wetterstein mountains|wetterstein range
+Northern Limestone Alps|northern calcareous alps
 Lyngen Alps
 Dovrefjell
 Rondane
 Northwest Highlands|north west highlands
-# Africa, Asia, South America, the Pacific.
+# Africa, Asia, South America, the Pacific, Antarctica and the sea floor.
 Cape Fold Belt|cape fold mountains
 Waterberg
 Hottentots Holland Mountains|hottentots holland
@@ -244,7 +279,6 @@ Erongo Mountains
 Nimba Range|nimba mountains
 Cherangani Hills
 Tsaratanana Massif
-Gangdise Mountains|gangdise range|kailash range
 Mahabharat Range
 Mahalangur Himal|mahalangur
 Rajmahal Hills
@@ -252,18 +286,24 @@ Pegu Range|pegu yoma|bago yoma
 Makran Range|makran coastal range
 Hadhramaut Mountains
 Vilcabamba mountain range|cordillera vilcabamba
-Cordillera Paine|cordillera del paine|paine massif
 Sierra de la Laguna
 Venezuelan Coastal Range|cordillera de la costa
+Sierra Gorda
 Border Ranges
 Otway Ranges|otways
 Coromandel Range
+Richmond Range
 Ninety East Ridge|ninetyeast ridge
+Mid-Ocean Ridge|mid ocean ridge
 Koolau Range|koolau|koolau mountains
 Waianae Range|waianae mountains
 # North America.
 Unaka Mountains|unakas
 Massanutten|massanutten mountain
+Catoctin Mountain|catoctin|catoctin mountains
+Shenandoah Mountain|shenandoah mountains
+Talladega Mountains
+Hoosac Range|hoosac mountains
 Trinity Alps
 White Tank Mountains
 Boise Mountains
@@ -275,12 +315,15 @@ Collegiate Peaks
 San Miguel Mountains
 West Elk Mountains
 Flat Tops
+Rabbit Ears Range
 Stansbury Mountains
 Raft River Mountains
+Pine Valley Mountains
 Tobacco Root Mountains
 Mission Mountains
 Swan Range
 Whitefish Range
+Flint Creek Range
 Little Rocky Mountains
 Judith Mountains
 Big Snowy Mountains
@@ -297,12 +340,12 @@ Plott Balsams
 Brushy Mountains
 Uwharrie Mountains|uwharries
 Sauratown Mountains
-Kittatinny Mountains|kittatinny mountain|kittatinny ridge
+Kittatinny Mountains|kittatinny mountain|kittatinny ridge|kittatinny
 Watchung Mountains|watchungs
 Hudson Highlands
 Holyoke Range
 Franconia Range
-Mahoosuc Range
+Mahoosuc Range|mahoosuc|mahoosuc mountains
 Longfellow Mountains
 Mummy Range
 Rampart Range
@@ -316,6 +359,9 @@ Independence Mountains
 Pine Forest Range
 Black Rock Range
 Granite Range
+Virginia Range
+Pine Nut Mountains
+Egan Range
 Coso Range
 El Paso Mountains
 Sierra Pelona
@@ -331,8 +377,8 @@ British Mountains
 Cobequid Mountains
 
 [drop]
-# Not mountain ranges: a canyon, an island, deserts, a castle, a reserve, cliffs, a sea-floor sill, plateaus,
-# a mythical mountain and a person's name.
+# Not mountain ranges: a canyon, an island, deserts, plateaus, a castle, a reserve, cliffs, a sea-floor sill, a
+# mythical mountain, a person's name, single mountains and volcanoes, and a hill ridge called Elm.
 Copper Canyon
 Basse-Terre Island
 Bayuda Desert
@@ -347,14 +393,269 @@ Ergaki Nature Park
 San Rafael Swell
 Mexican Plateau
 Atherton Tableland
-# Spellings that are not the range: a state, a sea, a mountain of the gods, a region, and names of other ranges
-# that the data hung on the wrong answer (the right answer gets them back under [show]).
+Karst Plateau
+Ennedi Plateau
+Adamawa Plateau
+Jos Plateau
+Adrar Plateau
+Vitim Plateau
+Anabar Plateau
+Alazeya Plateau
+Vilyuy Plateau
+Mato Grosso Plateau
+Borborema Plateau
+Bié Plateau
+Lena-Angara plateau
+Langres Plateau
+Trnovo Forest Plateau
+Mambilla Plateau
+Yana Plateau
+East African Plateau
+Parecis Plateau
+Hardangervidda
+Al Ḩamādah al Ḩamrā’
+Gilf Kebir
+Mount Hua
+Mount Danxia
+Mount Akhun
+Mount Hombori
+Mount Haruna
+Mount Akita-Komagatake
+Elm
+# The parts of the Alps and the Rockies named after a country or a province: now spellings of the Alps and the
+# Rockies (see [add]).
+Swiss Alps
+French Alps
+Canadian Rockies
+Alberta's Rockies
+# Spellings that are not the range: a state, a sea, a mountain of the gods, a region, single mountains, and names
+# of other ranges that the data hung on the wrong answer (the right answer gets them back in [add] or [show]).
 alaska range|alaska
 Itbay|red sea
 Olympus Range|olympus
 Patagonia Mountains|patagonia
-sierra madre|sangre de cristo mountains|snowies|s de sangre de christo|la sierra nevada
+sierra madre|sangre de cristo mountains|snowies|s de sangre de christo|la sierra nevada|sierra madre occidental
 Kraków-Częstochowa Upland|jura mountains
+smoky mountains|toquima range|toquima mountains|toquema range|northumberland mountains|mootay range|belmont range|toquima|toquema|mootay
+southern alps|akaishi mountains|minami alps|akaishi
+sierra nevada|sierra nevada de merida|carson range|carson spur|carson
+wasatch|bear river range|bear river mountains|bear river
+mid atlantic ridge|atlantic indian ridge
+cascades|shasta valley|shasta valley mountains|cascade loop
+Absaroka Range|snowy range
+Vinson Massif|mount vinson
+Monte Rosa|mount rose
+Armenian highlands|armenia
+Jerusalem mountains|jerusalem
+Mount Lebanon|lebanon
+# A bare state, country, city, person, animal or everyday word that the data made into a spelling of an obscure
+# range ("Ohio" counted as the Ohio Range in Antarctica). The full names still count.
+Tell Atlas|tell
+Owl Mountains|owl
+Front Range|front
+Star Mountains|star
+Heritage Range|heritage
+United States Range|united states
+Flaming Mountains|flaming
+Bush Mountains|bush
+Lateral Range|lateral
+Abajo Mountains|blues
+Pare Mountains|pare
+Boomerang Range|boomerang
+Supporters Range|supporters
+Ohio Range|ohio
+King Range|king
+Ruby Mountains|ruby
+Nicholas Range|nicholas
+Neptune Range|neptune
+Boston Mountains|boston
+Porcupine Mountains|porcupine
+Bale Mountains|bale
+Walker Mountains|walker
+Holland Range|holland
+Accursed Mountains|accursed
+Columbia Mountains|columbia
+David Range|david
+Cartographers Range|cartographers
+Park Range|park
+Wisconsin Range|wisconsin
+Henry Mountains|henry
+Iran Mountains|iran
+President Range|president
+Argentina Range|argentina
+Grove Mountains|grove
+Sentinel Range|sentinel
+Candy Cane Mountains|candy cane
+Sacramento Mountains|sacramento
+Ravens Mountains|ravens
+Cathedral Range|cathedral
+Douglas Range|douglas
+Florida Mountains|florida
+Parâng Mountains group|parang|paring
+New York Mountains|new york
+Churchill Mountains|churchill
+Gothic Mountains|gothic
+Notre Dame Mountains|notre dame
+Ore Mountains|ore
+Explorers Range|explorers
+Cardamom Mountains|cardamom
+Mountaineer Range|mountaineer
+Santa Rosa Range|santa rosa
+Giant Mountains|giant
+British Empire Range|british empire
+Peck Range|peck
+Yin Mountains|yin
+Cyclops Mountains|cyclops
+Salamander Range|salamander
+Thomas Mountains|thomas
+Grapevine Mountains|grapevine
+Dominion Range|dominion
+Wilson Mountains|wilson
+Alexandra Mountains|alexandra
+San Francisco Mountains|san francisco
+Bender Mountains|bender
+Gore Range|gore
+Liverpool Range|liverpool
+Tweed Range|tweed
+Maya Mountains|maya
+Wyoming Range|wyoming
+Warren Range|warren
+Aïr Mountains|air
+Darwin Mountains|darwin
+Geologists Range|geologists
+Commonwealth Range|commonwealth
+Min Mountains|min
+Sultan Mountains|sultan
+Arrowhead Range|arrowhead
+Adams Mountains|adams
+Emma Range|emma
+Lakeside Mountains|lakeside
+Pegasus Mountains|pegasus
+Weaver Mountains|weaver
+Miller Range|miller
+Anaconda Range|anaconda
+Payer Mountains|payer
+Arthur Range|arthur
+Pensacola Mountains|pensacola
+Las Vegas Range|las vegas|vegas
+Chartreuse Mountains|chartreuse
+Tucson Mountains|tucson
+Eisenhower Range|eisenhower
+Homerun Range|homerun
+Spring Mountains|charleston
+Wanda Mountains|wanda
+Bismarck Range|bismarck
+Premier Range|premier
+Mesa Range|mesa
+Barker Range|barker
+Lewis Range|lewis
+Franklin Mountains|franklin
+Insular Mountains|insular
+Garfield Range|garfield
+Wolverine Range|wolverine
+Kaiser Mountains|kaiser
+Surveyors Range|surveyors
+Madison Range|madison
+Basque Mountains|basque
+Amour Range|amour
+Roosevelt Range|roosevelt
+Admiralty Mountains|admiralty
+Mealy Mountains|mealy
+Aristotle Mountains|aristotle
+Concord Mountains|concord
+Diablo Range|diablo
+Santa Ana Mountains|santa ana
+Flathead Range|flathead
+Hudson Mountains|hudson
+Conway Range|conway
+Berg Mountains|berg
+Trinity Mountains|trinity
+Jones Mountains|jones
+Moma Range|moma
+Davis Mountains|davis
+Pantheon Range|pantheon
+Britannia Range|britannia
+Gibraltar Range|gibraltar
+Kyrgyz Ala-Too Range|kyrgyz
+Pueblo Mountains|pueblo
+Togo Mountains|togo
+Chester Mountains|chester
+Abakan Range|abakan
+Whetstone Mountains|whetstones
+Vermilion Range|vermilion
+Augusta Mountains|augusta
+Boulder Mountains|boulder
+North American Cordillera|cordilleras
+Hejaz Mountains|hejaz
+San Rafael Mountains|san rafael
+Nassau Mountains|nassau
+Worcester Range|worcester
+Pilis Mountains|pilis
+Welch Mountains|welch
+Yenisey Range|yenisei
+Santa Catalina Mountains|santa catalina
+Kenai Mountains|kenai
+Ladakh Range|ladakh
+Rushan Range|rushan
+Ikat Range|ikat
+Luang Prabang Range|luang prabang
+Dragoon Mountains|dragoon
+Everett Range|everett
+Belgica Mountains|belgica
+San Jacinto Mountains|san jacinto
+Nash Range|nash
+Bowers Mountains|bowers
+Visegrád Mountains|visegrad
+Kashgar Range|kashgar
+Phuket Range|phuket
+Eilat Mountains|eilat
+Bunya Mountains|bunya
+Warner Mountains|warner
+Forrestal Range|diamante
+Shikoku Mountains|shikoku
+Perry Range|perry
+Walton Mountains|walton
+Tula Mountains|tula
+Rouen Mountains|rouen
+Stirling Range|stirling
+Laguna Mountains|laguna
+Bryant Range|bryant
+Bristol Mountains|bristol
+Argus Range|argus
+San Andres Mountains|san andres
+Mackay Mountains|mackay
+Malaya Mountains|malaya
+Müller Mountains|muller
+Hays Mountains|hays
+Nock Mountains|nock
+Napier Mountains|napier
+Clearwater Mountains|clearwater
+Lang Mountains|lang
+Kelter Range|kelter
+Trout Creek Mountains|trout creek
+Marshall Mountains|marshall
+Curlew Mountains|curlew
+Seward Mountains|seward
+Suzuka Mountains|suzuka
+Chichester Range|chichester
+Turan Range|turan
+Dunedin Range|dunedin
+Beaufort Range|beaufort
+Nye Mountains|nye
+La Plata Mountains|la plata
+Salmon River Mountains|salmon river
+Elkhorn Mountains|elkhorn
+Temblor Range|temblor
+Tantalus Range|tantalus
+Ophthalmia Range|ophthalmia
+White Rock Mountains|white rock
+Animas Mountains|animas
+Gila Mountains|gila
+Grinnell Range|grinnell
+Conger Range|conger
+Chuckwalla Mountains|chuckwalla
+Eland Mountains|eland
+Negev Mountains|negev
 
 [show]
 # A shown name is also a spelling of its answer: "Sangre de Cristo Mountains" and "Jura Mountains" come back to
@@ -362,6 +663,8 @@ Kraków-Częstochowa Upland|jura mountains
 Sangre de Cristo Range|Sangre de Cristo Mountains
 jura|Jura Mountains
 Itbay|Red Sea Hills
+Gangdise Shan|Gangdise Mountains
+Gamburtsev Mountain Range|Gamburtsev Mountains
 # Capitals and usual names for the hand-written answers.
 rocky mountains|Rocky Mountains
 himalayas|Himalayas

@@ -4,27 +4,194 @@ list: olympicsummer
 #   286 | Name a Summer Olympic sport
 # One answer per line, in any spelling the list accepts (node tools/curate.js show olympicsummer prints them).
 # Then: node tools/curate.js check olympicsummer
+#
+# What counts. Every sport and discipline of the recent Summer Games (Tokyo 2020, Paris 2024) and of Los Angeles
+# 2028 (which brings back baseball and softball and adds cricket, flag football, lacrosse and squash), and the
+# well-known sports the Games once had (tug of war, polo, croquet ...). prompts.js already gives some events and
+# disciplines answers of their own (marathon, decathlon, beach volleyball, BMX, trampoline), so the athletics
+# events people call a sport in their own right (pole vault, javelin, hurdles, sprinting ...) are answers too.
+# An event inside one of the answers is a spelling of it: a swimming stroke is swimming, a gymnastics apparatus is
+# gymnastics, a fencing weapon is fencing, a boat or a gun event is sailing or shooting.
+# Left out on purpose: winter sports (figure skating and ice hockey were once held at a Summer Games, but a player
+# who names them here means the Winter Games), Paralympic-only sports (goalball, boccia, wheelchair basketball),
+# demonstration sports that never got medals (bowling, water skiing, roller hockey), sports that are not Olympic at
+# all (chess, cheerleading, netball, pickleball, padel, parkour, esports, MMA, powerlifting), horse racing, cliff or
+# high diving (a separate championship event, not the Olympic platform), and the 1912-1948 art competitions.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The three sports the Games are famous for (the pool, the gym, the track), then the big ball games and the
+# classics every family watches.
+swimming
+gymnastics
+track and field
+--- 3
+basketball
+soccer
+volleyball
+tennis
+diving
+boxing
+wrestling
+--- 10
+# Next: what people know from a Games on TV or play at school.
+beach volleyball
+fencing
+archery
+golf
+cycling
+baseball
+rowing
+water polo
+weightlifting
+skateboarding
+rugby sevens
+surfing
+table tennis
+badminton
+equestrian
+judo
+field hockey
+softball
+sailing
+marathon
+--- 30
+# Said, but by fewer (70): the other sports on the programme and the track and field events people name.
+canoeing
+shooting
+taekwondo
+karate
+triathlon
+handball
+sport climbing
+javelin
+pole vault
+hurdles
+bmx
+sprinting
+high jump
+long jump
+relay
+shot put
+decathlon
+rhythmic gymnastics
+lacrosse
+cricket
+discus
+heptathlon
+squash
+flag football
+show jumping
+mountain biking
+3x3 basketball
+distance running
+hammer throw
+triple jump
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The picks that feel unusual and that lots of players reach for for that reason: the breakdancing everyone saw
+# in Paris, the trampoline and synchronized swimming. (30 points.)
+breaking
+trampoline
+artistic swimming
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Sports the Games used to have (tug of war until 1920, polo until 1936, croquet in 1900), the athletics events
+# people find funny or forget (race walking, the steeplechase with its water jump), the newest sailing event
+# (kitesurfing, first raced in 2024), the five-sport event made for soldiers (modern pentathlon), and horse
+# "ballet" (dressage).
+tug of war
+polo
+croquet
+race walking
+steeplechase
+kitesurfing
+modern pentathlon
+dressage
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
+# None: every hand-written answer of weight 3 to 5 is on the said list. (Marathon swimming, weight 1, is deep
+# without a line.)
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+#
+# 1. Other names for the answers the list has, and the events inside them.
+track and field|track|running|track and field athletics|track running
+swimming|swim|freestyle|freestyle swimming|front crawl|backstroke|breaststroke|butterfly|butterfly stroke|individual medley|medley
+diving|springboard diving|platform diving|springboard|synchronized diving|high dive|10m platform|dive
+artistic swimming|synchro|synchro swimming|water ballet
+marathon swimming|open water swimming|open water|open water marathon
+gymnastics|artistic gymnastics|balance beam|uneven bars|asymmetric bars|pommel horse|still rings|floor exercise|floor routine|parallel bars|high bar|horizontal bar|vault|womens gymnastics|mens gymnastics
+rhythmic gymnastics|rhythmic
+trampoline|trampolining|trampoline gymnastics
+soccer|futbol|association football|womens soccer|mens soccer
+basketball|bball|womens basketball|mens basketball
+golf|golfing
+volleyball|indoor volleyball
+beach volleyball|sand volleyball|beach volley
+3x3 basketball|3x3|3 on 3 basketball|three on three basketball
+tennis|lawn tennis
+table tennis|ping pong
+wrestling|greco roman wrestling|greco roman|freestyle wrestling
+fencing|foil|epee|sabre|sword fighting
+shooting|sport shooting|target shooting|rifle shooting|pistol shooting|air pistol|air rifle|skeet shooting|skeet|trap shooting|clay pigeon shooting|clay shooting
+weightlifting|olympic weightlifting|lifting
+rowing|crew|sculling|coastal rowing|beach sprint rowing
+canoeing|canoe|kayak|canoe kayak|canoe sprint|sprint canoeing|sprint kayak|flatwater canoeing|flatwater kayaking
+sailing|yachting|yacht racing|sailboat racing
+surfing|surf
+skateboarding|skateboard
+sport climbing|rock climbing|bouldering|speed climbing|lead climbing|wall climbing|indoor climbing
+breaking|breakdance|b boying|bboying|bboy
+modern pentathlon|pentathlon
+equestrian|horse riding|horseback riding|riding|equestrianism
+handball|team handball|olympic handball
+rugby sevens|rugby 7s|sevens|sevens rugby|rugby union
+cricket|t20 cricket|t20
+cycling|biking|bike racing|bicycle racing|cycle racing|road cycling|track cycling|road race cycling|keirin|omnium
+bmx|bmx racing|bmx freestyle|freestyle bmx|bmx biking
+mountain biking|mountain bike|mtb|cross country mountain biking
+marathon|marathon running
+# 2. Athletics events that people call a sport of their own.
+Sprinting|sprint|100m|100 meters|100 metres|100 meter dash|100 metre dash|100m dash|100m sprint|200m|200 meters|200 metres|400m|400 meters|400 metres|dash
+Distance running|long distance running|middle distance running|cross country running|cross country|800m|800 meters|1500m|1500 meters|5000m|5000 meters|10000m|10000 meters
+Hurdles|hurdling|110m hurdles|100m hurdles|400m hurdles|hurdle race
+Relay|relay race|relay racing|medley relay|4x100|4x100m relay|4x100 relay|4x400|4x400m relay|4x400 relay
+Long jump|long jumping|broad jump|standing long jump
+High jump|high jumping|standing high jump
+Triple jump|triple jumping|hop skip and jump|hop step and jump
+Pole vault|pole vaulting|pole jumping
+Shot put|shot putting
+Discus|discus throw|discus throwing
+Javelin|javelin throw|javelin throwing|javelin toss
+Hammer throw|hammer throwing|hammer
+Steeplechase|3000m steeplechase|3000 meter steeplechase
+Race walking|race walk|racewalk|speed walking
+# 3. Sports and disciplines on the programme that are their own thing to most people.
+Canoe slalom|whitewater slalom|slalom canoeing|kayak slalom|whitewater kayaking|whitewater canoeing|kayak cross|extreme slalom
+Windsurfing|windsurf|sailboarding|boardsailing|board sailing
+Kitesurfing|kitesurf|kiteboarding|kite foiling|formula kite
+Dressage
+Show jumping|horse jumping|show jumper
+Eventing|three day eventing|three day event|horse trials
+# 4. Sports the Summer Games once had.
+Tug of war|tug o war
+Polo|horse polo
+Croquet
+Roque
+Jeu de paume|real tennis|court tennis
+Rackets|racquets
+Basque pelota|pelota|jai alai|cesta punta
+Motorboating|powerboating|motorboat racing|powerboat racing
+Rope climbing|rope climb
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# None: the list has no data answers.
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+bmx|BMX

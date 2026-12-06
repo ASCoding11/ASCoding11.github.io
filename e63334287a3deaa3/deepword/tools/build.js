@@ -20,7 +20,9 @@
  * WHAT IT WRITES (the formats are read by loadExt/fullEntries in ../index.html)
  *   bank/index.js              DW_EXT.index = { list: [file, answers, chunks] }   (chunks left out when 1)
  *   bank/<file>.js   the head  DW_EXT.add(list, answers, fame)
- *                              then, when the list has curated files, its DW_EXT.rank line (written by curate.js)
+ *                              then, when the list has curated files, its DW_EXT.rank line (written by curate.js),
+ *                              which also carries the guard names (q, guard.js) and, for a prompt with a feed of its
+ *                              own (PROMPT_FEEDS below), that feed's answers as the prompt's fa
  *     answers  ';' between answers, '|' between spellings: every answer already in prompts.js (its first
  *              spelling, then any new spellings found for it), then the head's share of the answers from the data:
  *              every answer a curated file names and the 400 best known, best known first.
@@ -257,17 +259,24 @@ function taxa(under, opts) {
   }
   return out;
 }
-// Animal classes and groups (QIDs from Wikidata)
+// Animal classes and groups (QIDs from Wikidata, each checked against the parent chains in cache/taxa.json). A value
+// may be several ids: Wikidata hangs some groups off more than one parent (the marsupial orders sit straight under
+// Mammalia, not under Marsupialia), and some have no single taxon (rays, pinnipeds). tools/sources-nature.js has the
+// fuller table its feeds use (and those feeds replace the ones below that read this one).
 const T = {
   animals: 'Q729', mammals: 'Q7377', birds: 'Q5113', reptiles: 'Q10811', amphibians: 'Q10908', insects: 'Q1390',
   arachnids: 'Q1358', crustaceans: 'Q25364', molluscs: 'Q25326', rayfinned: 'Q127282', cartilaginous: 'Q25371',
-  dinosaurs: 'Q430', pterosaurs: 'Q47506', lepidoptera: 'Q28319', beetles: 'Q22671', rodents: 'Q10850', primates: 'Q7380',
-  marsupials: 'Q25336', felids: 'Q25265', canids: 'Q25324', bears: 'Q11788', cetaceans: 'Q160', sharks: 'Q7372', rays: 'Q48178',
-  snakes: 'Q2102', turtles: 'Q11806', lizards: 'Q15879', artiodactyls: 'Q25329', perissodactyls: 'Q25374', cnidaria: 'Q25441',
-  echinoderms: 'Q44631', cephalopods: 'Q1063', pinnipeds: 'Q25349', sirenia: 'Q170355', spiders: 'Q1357', scorpions: 'Q19125',
-  plants: 'Q756', trees: 'Q10884', flowering: 'Q25314'
+  dinosaurs: 'Q430', pterosaurs: 'Q179204', lepidoptera: 'Q28319', beetles: 'Q22671', rodents: 'Q10850', primates: 'Q7380',
+  marsupials: ['Q25336', 'Q26332', 'Q6584653', 'Q213333', 'Q244587', 'Q14196619', 'Q9763859', 'Q13411128'],
+  felids: 'Q25265', canids: 'Q25324', bears: 'Q11788', cetaceans: 'Q160', sharks: 'Q7372',
+  rays: ['Q6495741', 'Q25366201', 'Q6496983'],                     // Batomorphi, Rhinopristiformes, Rajiformes
+  snakes: ['Q25537662', 'Q16986904', 'Q2102'],                     // Serpentes, Ophidia, the group "snake"
+  turtles: 'Q223044', squamates: ['Q122422', 'Q15879'],            // Testudines; Squamata, and Lacertilia (lizards: squamates minus snakes)
+  artiodactyls: 'Q25329', perissodactyls: 'Q25374', cnidaria: 'Q25441', echinoderms: 'Q44631', cephalopods: 'Q128257',
+  pinnipeds: ['Q30263', 'Q25587', 'Q26700', 'Q2292156'],           // Pinnipedia, Phocidae, Otariidae, Odobenidae
+  sirenia: 'Q25431', spiders: 'Q1357', scorpions: 'Q19125', plants: 'Q756', flowering: 'Q25314'
 };
-const tx = (...ks) => ks.map(k => { if (!T[k]) throw new Error('tx: no taxon called "' + k + '" in T'); return T[k]; });
+const tx = (...ks) => [].concat(...ks.map(k => { if (!T[k]) throw new Error('tx: no taxon called "' + k + '" in T'); return T[k]; }));
 
 // ------------------------------------------------------------------ places (GeoNames, CC BY 4.0)
 // towns of 1,000+ people (cities1000.txt, when a sources file has the geonames1000 job) or of 5,000+ (cities5000.txt)
@@ -366,6 +375,15 @@ const lb = (...cats) => {
   return out;
 };
 
+// Abyssal's "-ology" list is fields of study of every kind; these are not sciences ("Name a branch of science",
+// "Name a science that ends in -ology"): beliefs and pseudosciences, religion and philosophy, hobbies, and words that
+// are not fields at all. Studies of a real subject stay, however small (vexillology, gelotology).
+const NOT_SCIENCE = new RegExp('^(' + ('technology mythology astrology numerology phrenology graphology chirology parapsychology cryptozoology ' +
+  'ufology scientology futurology symbology theology ideology terminology methodology eschatology soteriology christology hagiology ' +
+  'demonology angelology mariology patrology ecclesiology pneumatology missiology hymnology liturgiology teleology deontology ' +
+  'epistemology ontology phenomenology axiology noology pantology doxology tautology homology typology mixology deltiology ' +
+  'campanology pogonology philematology kremlinology').split(' ').join('|') + ')$');
+
 // ------------------------------------------------------------------ which data feeds which list (FEEDS)
 // HOW A FEED IS WRITTEN (the same text is in the scratch file FEEDS_FORMAT.md the data agents worked from)
 //   FEEDS[key] is a function with no arguments that returns an array of SOURCE ANSWERS for one list.
@@ -462,7 +480,7 @@ const FEEDS = {
   cats: () => ab('a cat breed').concat(things('cats')),
   bigcats: () => taxa(tx('felids')),
   dinos: () => ab('a dinosaur').concat(taxa(tx('dinosaurs', 'pterosaurs'), { not: tx('birds'), latin: true })),
-  lizards: () => taxa(tx('lizards')),
+  lizards: () => taxa(tx('squamates'), { not: tx('snakes') }),
   turtles: () => taxa(tx('turtles')),
   spiders: () => taxa(tx('arachnids')),
   butterflies_moths: () => taxa(tx('lepidoptera')),
@@ -541,10 +559,10 @@ const FEEDS = {
   rocks: () => ab('a gemstone or mineral').concat(things('minerals'), things('rocktypes')),
   gems: () => things('gems'),
   shapes: () => ab('a geometric shape'),
-  sciences: () => ab('a field of study ending in -ology'),
+  sciences: () => ab('a field of study ending in -ology').filter(e => !NOT_SCIENCE.test(norm(e.names[0]))),
   clouds: () => ab('a type of cloud'),
   proglangs: () => ab('a programming language').concat(things('proglangs')),
-  trees: () => ab('a tree').concat(taxa(tx('trees'))),
+  trees: () => ab('a tree'), // tree genera and families: tools/sources-nature.js ("tree" is not one taxon)
   moons: () => things('moons'),
   planets_moons: () => ab('a planet, dwarf planet, or moon in our solar system').concat(things('moons')),
   spacecraft: () => things('spacecraft'),
@@ -650,6 +668,18 @@ function useFeed(file, key, feed) {
   FEED_FILE[key] = file;
 }
 for (const x of SRC.extras) for (const key in x.feeds) { try { useFeed(x.file, key, x.feeds[key]); } catch (e) { feedErrors.push(e.message); } }
+// Feeds for one prompt (a sources file's promptFeeds: { "<prompt index>": "<feed key>" }), for the prompts that cut a
+// big list down with a hand-written pattern of names, so nothing new could count there ("Name a river in the United
+// States" took 28 rivers). The feed's answers are merged into the prompt's list like the list's own feed's, and count
+// for that prompt whatever its filter says: curate.js apply writes their first spellings into the prompt's fa, after
+// the curated ones (an answer the filter already lets through, or the prompt's [drop] takes out, is left out of fa).
+// They are not put in the head file for that alone. prompts.js stays as it is.
+const PROMPT_FEEDS = {};
+for (const x of SRC.extras) for (const i in x.promptFeeds) {
+  const k = x.promptFeeds[i];
+  if (!FEEDS[k]) feedErrors.push(x.file + ': promptFeeds gives prompt ' + i + ' the feed "' + k + '", and there is no feed of that name');
+  else PROMPT_FEEDS[i] = k;
+}
 // Plain things from Linguabase categories, added to whatever the lists above already get.
 for (const k in LBFEEDS) { const prev = FEEDS[k]; FEEDS[k] = () => (prev ? prev() : []).concat(lb(...LBFEEDS[k])); }
 
@@ -663,12 +693,21 @@ function pctl(entries, key) { // percentile (0..1, 1 = largest) among entries th
 const WT = { pv: 3, w: 2, fam: 2, sl: 1, pop: 2 };
 const enc = v => { const x = Math.max(0, Math.min(1294, Math.round(v * 1294))); return x.toString(36).padStart(2, '0'); };
 const sqz = n => n.indexOf(' ') < 0 ? n : n.replace(/ /g, '');
-// the spellings one stray plural away from n, either way (what check-scores.js calls a plural pair)
-const plurals = n => { const out = [n + 's', n + 'es']; if (n.length > 1 && n.endsWith('s')) out.push(n.slice(0, -1)); if (n.length > 2 && n.endsWith('es')) out.push(n.slice(0, -2)); return out; };
+// the spellings one stray plural away from n, either way (what check-scores.js calls a plural pair): s and es, and
+// the ies / ves plurals the game also reads both ways ("gummy" and "gummies", "leaf" and "leaves", "knife" and "knives")
+const plurals = n => {
+  const out = [n + 's', n + 'es']; if (n.length > 1 && n.endsWith('s')) out.push(n.slice(0, -1)); if (n.length > 2 && n.endsWith('es')) out.push(n.slice(0, -2));
+  if (n.length > 4 && n.endsWith('ies')) out.push(n.slice(0, -3) + 'y'); if (n.length > 3 && /[^aeiou]y$/.test(n)) out.push(n.slice(0, -1) + 'ies');
+  if (n.length > 4 && n.endsWith('ves')) out.push(n.slice(0, -3) + 'f', n.slice(0, -3) + 'fe');
+  if (n.length > 2 && n.endsWith('f')) out.push(n.slice(0, -1) + 'ves'); if (n.length > 3 && n.endsWith('fe')) out.push(n.slice(0, -2) + 'ves');
+  return out;
+};
 // is source answer s better known than the answer e has become so far? (the first signal both have decides)
 const stronger = (s, e) => { for (const k of ['pv', 'sl', 'pop']) if (s[k] != null && e[k] != null && s[k] !== e[k]) return s[k] > e[k]; return false; };
 
-function buildList(key, coreStr) {
+// extra: more source answers, merged after the list's feed (a prompt feed's); track: a Map the answer each source
+// answer became is put in (source answer -> answer), for those that were not refused
+function buildList(key, coreStr, extra, track) {
   const core = parseList(coreStr);
   for (const e of core) e.coreAl = e.al.length; // spellings prompts.js already has; only new ones are written again
   // byAlias: spelling -> answer. bySq: the same with the spaces out. byCanon: under the game's canon(), five letters
@@ -679,8 +718,12 @@ function buildList(key, coreStr) {
   const take = (e, n, raw) => { e.al.push(n); e.raws.push(raw); index(e, n); };
   for (const e of core) for (const a of e.al) if (!byAlias.has(a)) index(e, a);
   // does the game read n as the spelling a already, by a stray plural? (level A of check() in index.html, with its
-  // length limits: typed minus "es" from four letters, minus "s" from three, plus "s", plus "es")
-  const pluralOf = (n, a) => a === n + 's' || a === n + 'es' || (n.length > 2 && n.endsWith('s') && a === n.slice(0, -1)) || (n.length > 3 && n.endsWith('es') && a === n.slice(0, -2));
+  // length limits: typed minus "es" from four letters, minus "s" from three, plus "s", plus "es", and the ies / ves
+  // plurals both ways)
+  const pluralOf = (n, a) => a === n + 's' || a === n + 'es' || (n.length > 2 && n.endsWith('s') && a === n.slice(0, -1)) || (n.length > 3 && n.endsWith('es') && a === n.slice(0, -2)) ||
+    (n.length > 4 && n.endsWith('ies') && a === n.slice(0, -3) + 'y') || (n.length > 3 && /[^aeiou]y$/.test(n) && a === n.slice(0, -1) + 'ies') ||
+    (n.length > 4 && n.endsWith('ves') && (a === n.slice(0, -3) + 'f' || a === n.slice(0, -3) + 'fe')) ||
+    (n.length > 2 && n.endsWith('f') && a === n.slice(0, -1) + 'ves') || (n.length > 3 && n.endsWith('fe') && a === n.slice(0, -2) + 'ves');
   const ownPlural = (e, n) => { for (const v of plurals(n)) if (byAlias.get(v) === e && pluralOf(n, v)) return true; return false; };
   // may n become a spelling of e? Not when it is a spelling already, or is a stray plural or a space away from a
   // different answer's spelling (the game reads those as that other answer), or is a stray plural of one of e's
@@ -701,7 +744,7 @@ function buildList(key, coreStr) {
   // "Chu River" is also an old name for the Pearl).
   const pend = new Map(), todo = [];
   CUR = key;
-  const feed = FEEDS[key] ? FEEDS[key]() : [];
+  const feed = (FEEDS[key] ? FEEDS[key]() : []).concat(extra || []);
   const bad = (i, why) => new FeedError((FEED_FILE[key] || 'build.js') + ': the feed "' + key + '" returned something that is not a source answer at place ' + i + ' (' + why + ')');
   for (let i = 0; i < feed.length; i++) {
     const s = feed[i];
@@ -766,6 +809,7 @@ function buildList(key, coreStr) {
       if (j >= 0 && e.al[0] === ns[0] && s.title) e.titled = true;
     }
     if (s.q) (e.qs || (e.qs = new Set())).add(s.q);
+    if (track) track.set(s, e);
     if (s.hand) { for (let k = 1; k < ns.length; k++) add(e, ns[k], names[k]); } // hand-checked names count at once
     else { for (let k = 1; k < ns.length; k++) if (!pend.has(ns[k])) pend.set(ns[k], e); todo.push([e, names, ns]); }
     if (s.last) { const n = norm(s.last); e.lastCand = n; e.lastRaw = s.last; }
@@ -861,10 +905,30 @@ function main() {
   const stop = lines => { for (const l of lines) console.log(l); process.exit(1); };
   if (ALLOW && OUT === BANKDIR) stop(['REFUSED: --allow-missing only goes with --out <a folder other than ../bank/>; a build from an incomplete cache must never replace the real bank.']);
   if (feedErrors.length) stop(feedErrors.map(e => 'REFUSED ' + e).concat('build.js: nothing was written.'));
-  const unusedFeeds = Object.keys(FEEDS).filter(k => !used.has(k));
+  // the prompt feeds of each list: list -> [[prompt index, feed key]]
+  const pfOf = new Map();
+  for (const i in PROMPT_FEEDS) {
+    const r = BANK.prompts[+i], src = r && r[2], key = !r ? null : src === '@words' ? '@words' : used.has('~' + i) ? '~' + i : src;
+    if (!key || !used.has(key) || key === '@words') stop(['REFUSED: promptFeeds gives prompt ' + i + ' the feed "' + PROMPT_FEEDS[i] + '", and prompt ' + i + (r ? ' is a word prompt or has no list' : ' does not exist') + '. Nothing was written.']);
+    if (!pfOf.has(key)) pfOf.set(key, []); pfOf.get(key).push([+i, PROMPT_FEEDS[i]]);
+  }
+  const promptFed = new Set(Object.values(PROMPT_FEEDS));
+  const unusedFeeds = Object.keys(FEEDS).filter(k => !used.has(k) && !promptFed.has(k));
   if (unusedFeeds.length) note('feeds for lists no prompt uses (skipped): ' + unusedFeeds.join(', '));
   const before = G.index || {}; // ../bank/index.js as it was when this started, to compare sizes with
-  const build = key => { try { return buildList(key, used.get(key)); } catch (e) { if (e instanceof FeedError) stop(['REFUSED ' + e.message, 'build.js: nothing was written.']); throw e; } };
+  // PF: what goes to curate.js apply as opts.feeds: list -> { prompt index: [[spellings of an answer], ...] }
+  const PF = {}, pfStats = new Map(); // pfStats: prompt index -> [feed key, source answers, answers]
+  const build = key => {
+    try {
+      const pfs = pfOf.get(key) || [], track = pfs.length ? new Map() : null, srcs = pfs.map(([, k]) => { CUR = key; return FEEDS[k]().filter(s => s != null); });
+      const out = buildList(key, used.get(key), [].concat(...srcs), track);
+      pfs.forEach(([i, k], j) => {
+        const got = new Set(); for (const s of srcs[j]) { const e = track.get(s); if (e) got.add(e); }
+        (PF[key] || (PF[key] = {}))[i] = [...got].map(e => e.raws.slice(0, 4)); pfStats.set(i, [k, srcs[j].length, got.size]);
+      });
+      return out;
+    } catch (e) { if (e instanceof FeedError) stop(['REFUSED ' + e.message, 'build.js: nothing was written.']); throw e; }
+  };
 
   // ---- --try: a look at a few lists, nothing written
   if (TRY) {
@@ -881,6 +945,12 @@ function main() {
       console.log('   hand-written answers that gained spellings (' + gained.length + '): ' + gained.slice(0, 12).map(e => e.raw + ' [+' + e.raws.slice(e.coreAl).join(', ') + ']').join('; '));
       console.log('   best known from the feed:  ' + data.slice(0, 20).map(e => e.raws.join('|')).join('; '));
       console.log('   least known from the feed: ' + data.slice(-12).map(e => e.raws.join('|')).join('; '));
+      for (const [i, k] of pfOf.get(key) || []) {
+        const p = BANK.prompts[i], re = p[3] ? new RegExp(p[3]) : null, st = pfStats.get(i), ans = PF[key][i].map(al => al.map(norm));
+        const pass = ans.filter(al => re && al.some(a => re.test(a))).length;
+        console.log('   prompt ' + i + ' (' + p[1] + '): the feed ' + k + ' gave ' + fmt(st[1]) + ' source answers, ' + fmt(st[2]) + ' answers; ' + fmt(pass) + ' pass its filter already, the other ' + fmt(ans.length - pass) +
+          ' count through fa, such as ' + PF[key][i].filter(al => !(re && al.map(norm).some(a => re.test(a)))).slice(0, 10).map(al => al[0]).join('; '));
+      }
     }
     if (UNSCANNED.size) miss(fmt(UNSCANNED.size) + ' Wikidata rows in these lists that the safety scan has not seen (node tools/fetch.js safety --force)');
     for (const n of notes) console.log('note: ' + n);
@@ -924,7 +994,7 @@ function main() {
   let res;
   try {
     for (const [name, text] of files) fs.writeFileSync(path.join(tmp, name), text);
-    res = curate.apply({ bank: tmp, curated: CURATED, snapshot: path.join(tmp, 'SNAPSHOT.txt'), log: s => console.log(s) });
+    res = curate.apply({ bank: tmp, curated: CURATED, snapshot: path.join(tmp, 'SNAPSHOT.txt'), log: s => console.log(s), feeds: PF });
   } catch (e) { tidy(); throw e; }
   if (!res.ok) { tidy(); stop(['REFUSED: the curated files do not fit the new lists (see above; `node tools/curate.js check` after fixing them). Nothing was written.']); }
   fs.mkdirSync(OUT, { recursive: true });

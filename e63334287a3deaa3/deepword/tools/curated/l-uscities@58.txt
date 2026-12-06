@@ -3,7 +3,105 @@ prompt: 58 | Name a US city that starts with S
 # where the list calls the animal a cougar). This prompt's own lines come before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer. The California "San"
+# and "Santa" cities and Seattle come first; then the capitals and the big Saints.
+san francisco
+san diego
+seattle
+--- 3
+san antonio
+st louis
+sacramento
+salt lake city
+san jose
+savannah
+santa fe
+--- 10
+santa monica
+santa barbara
+spokane
+springfield
+scottsdale
+saint paul
+santa cruz
+sedona
+st petersburg
+syracuse
+sarasota
+stamford
+salem
+st augustine
+scranton
+shreveport
+sioux falls
+south bend
+stockton
+santa ana
+--- 30
+san bernardino
+santa clara
+sausalito
+sonoma
+salinas
+silver spring
+somerville
+spartanburg
+steamboat springs
+sun valley
+saratoga springs
+schenectady
+state college
+sturgis
+sitka
+stillwater
+starkville
+sheboygan
+sandusky
+santa rosa
+san luis obispo
+san marcos
+simi valley
+sunnyvale
+sugar land
+skokie
+schaumburg
+saginaw
+sparks
+st george
+st cloud
+st joseph
+san mateo
+san rafael
+san clemente
+santa clarita
+south lake tahoe
+sanibel
+sebring
+smyrna
+sandy springs
+statesboro
+sumter
+salisbury
+suffolk
+staunton
+scarsdale
+southampton
+saratoga
+stowe
+sheridan
+santa maria
+surprise
+socorro
+silver city
+san angelo
+sherman
+seguin
+sioux city
+south padre island
+st charles
+sun city
+south beach
+siesta key
 
 [lure]
 
@@ -12,3 +110,26 @@ prompt: 58 | Name a US city that starts with S
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Small S towns with a story: a renamed village from a ghost story, a town named for Christmas, a college town
+# with a famous name, a card game, a fish, a funny old railroad stop, a beach town, a gold-rush port.
+sleepy hollow
+santa claus
+slippery rock
+show low
+spearfish
+smackover
+ship bottom
+skagway
+
+[drop]
+# Answers that only start with S through a nickname or a stray spelling the data gave them (Chicago as "Second
+# City", Las Vegas as "Sin City", Kodiak through its old native name). Ventura stays: its full name is San Buenaventura.
+chicago
+las vegas
+columbia
+ogden
+oxford
+champaign
+kodiak
+williamsburg
+rockford

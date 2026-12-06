@@ -24,31 +24,34 @@ Ghent
 Eindhoven
 --- 10
 Maastricht
-Delft
-Leiden
-Haarlem
 Groningen
+Haarlem
+Leiden
+Delft
 Liege
-Ypres
 Arnhem
+Ypres
 Leuven
 Nijmegen
-Charleroi
 Edam
-Ostend
 Tilburg
 Breda
-Spa
-Namur
 Bastogne
+Charleroi
+Ostend
+Spa
+# the Dutch Grand Prix circuit: Formula One fans know the name
+Zandvoort
 Mons
 Alkmaar
 --- 30
-# Known to people who have been there or follow the football; hardly ever a first answer.
-Zandvoort
+# Known to people who have been there, follow the football or scroll travel videos; hardly ever a first answer.
+Namur
+Volendam
 Den Bosch
 Mechelen
-Volendam
+# the football club everybody in Belgium knows (a town inside Brussels)
+Anderlecht
 Almere
 Zwolle
 Dordrecht
@@ -63,9 +66,15 @@ Genk
 Tournai
 Zeebrugge
 Knokke
+# the canal village with no roads, and the windmill village: both all over travel videos
+Giethoorn
+Kinderdijk
+Zaandam
+Scheveningen
 Hilversum
 Middelburg
 Heerenveen
+Lelystad
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
@@ -99,7 +108,7 @@ Assen
 # --- other names people use: the French, Dutch, German and Spanish names, old English ones, short forms
 Brussels|Bruxelles|Bruselas
 Antwerp|Antwerpen|Anvers
-The Hague|'s-Gravenhage|La Haye|La Haya
+The Hague|'s-Gravenhage|La Haye|La Haya|Haag
 Luxembourg|Lëtzebuerg|Luxembourg-Ville|Luxembourg Ville|Luxemburgo
 Bruges|Brujas
 Ghent|Gante
@@ -126,6 +135,57 @@ Valkenburg|Valkenburg aan de Geul
 Hamont|Hamont-Achel
 Houthalen|Houthalen-Helchteren
 Baarle-Nassau|Baarle
+# Amsterdam's old nickname; Dordrecht's everyday short name
+Amsterdam|Mokum
+Dordrecht|Dordt
+Tienen|Tirlemont
+Brielle|Den Briel
+Auderghem|Oudergem
+Watermael-Boitsfort|Watermaal-Bosvoorde|Boitsfort
+Woluwe-Saint-Lambert|Woluwe
+Saint-Gilles|Sint-Gillis
+Esch-sur-Alzette|Esch an der Alzette
+Diekirch|Dikrech
+Echternach|Iechternach
+Wiltz|Wolz
+Dudelange|Dudelingen
+Differdange|Differdingen
+# --- a municipality's full name for a town the list has
+Egmond aan Zee|Egmond
+Noordwijk-Binnen|Noordwijk aan Zee
+Volendam|Edam-Volendam
+Rijssen|Rijssen-Holten
+Hoogezand|Hoogezand-Sappemeer
+Son|Son en Breugel
+Horst|Horst aan de Maas
+Puurs|Puurs-Sint-Amands
+Scherpenheuvel|Scherpenheuvel-Zichem
+Dilsen|Dilsen-Stokkem
+Comines|Comines-Warneton
+Ottignies|Ottignies-Louvain-la-Neuve
+Libramont|Libramont-Chevigny
+Hechtel|Hechtel-Eksel
+Thimister|Thimister-Clermont
+Leuze|Leuze-en-Hainaut
+Aiseau|Aiseau-Presles
+Chastre-Villeroux-Blanmont|Chastre
+Rebecq-Rognon|Rebecq
+# --- towns whose names were sitting on another town (taken off it under [drop] below)
+Katwijk aan Zee|Katwijk
+Sassenheim
+Ouddorp
+De Lier
+Gendt
+Haaren
+Eijsden
+Haelen
+Epen
+Moerbeke
+Beersel
+Machelen
+Anthisnes
+Baelen
+Capellen
 # --- the Netherlands: towns and well-known villages the data left out
 Kinderdijk
 Marken
@@ -139,7 +199,7 @@ Domburg
 Zoutelande
 Bourtange
 Kaatsheuvel
-Leidschendam
+Leidschendam|Leidschendam-Voorburg
 Houten
 Landgraaf
 Driebergen-Rijsenburg|Driebergen
@@ -153,6 +213,80 @@ Holten
 Malden
 Susteren
 Ravenstein
+# two big municipalities known by their own names (Schiphol's, and the greenhouse coast's)
+Haarlemmermeer
+Westland
+Langedijk
+Wormerveer
+Bergen aan Zee
+Petten
+Ilpendam
+Ankeveen
+De Cocksdorp
+Oudeschild
+Stellendam
+Zevenhuizen
+Poortugaal
+Maasdam
+Puttershoek
+Hazerswoude-Dorp|Hazerswoude
+Kockengen
+Eemnes
+Haarzuilens
+Lage Vuursche
+Wolfheze
+Garderen
+Hoenderloo
+Millingen aan de Rijn
+Berg en Dal
+Ubbergen
+Batenburg
+Blokzijl
+Hellendoorn
+Diepenheim
+Nagele
+Holwerd
+Witmarsum
+Earnewald|Eernewoude
+Nes
+Hollum
+Oost-Vlieland
+# the island's one village has the island's name
+Schiermonnikoog
+Warffum
+Pieterburen
+Nieuweschans
+Winsum
+Lauwersoog
+Erica
+Exloo
+Orvelte
+Odoorn
+Zweeloo
+Kruiningen
+Sint-Maartensdijk
+Brouwershaven
+Renesse
+Burgh-Haamstede|Haamstede
+Cadzand|Cadzand-Bad
+Kortgene
+Colijnsplaat
+Moergestel
+Woensdrecht
+Willemstad
+Moerdijk
+Sprang-Capelle
+Lage Zwaluwe
+Megen
+Beek en Donk
+Aalst-Waalre
+Biezenmortel
+Swalmen
+Slenaken
+Noorbeek
+Wittem
+Mheer
+Cadier en Keer
 # --- Belgium
 Brasschaat
 Londerzeel
@@ -161,13 +295,177 @@ Malle
 Flémalle
 Han-sur-Lesse
 Westvleteren
-# --- Luxembourg
-Clervaux
+Bonheiden
+Laakdal
+Erpe-Mere
+Zwalm
+Horebeke
+Kluisbergen
+Heuvelland
+Kemmel
+Ledegem
+Vleteren
+Lo-Reninge
+Spiere-Helkijn
+Duinbergen
+Sint-Idesbald
+Lombardsijde
+# the smallest town with city rights in Belgium (a First World War battle name in English)
+Mesen|Messines
+Haacht
+Kampenhout
+Affligem
+Lennik
+Pepingen
+Linter
+Voeren|Fourons
+'s-Gravenvoeren
+Hoeselt
+# the smallest municipality in Belgium
+Herstappe
+Woluwe-Saint-Pierre|Sint-Pieters-Woluwe
+Hélécine
+Orp-Jauche
+Walhain
+Plancenoit
+Mont-Saint-Jean
+Écaussinnes
+Estinnes
+Gerpinnes
+Les Bons Villers
+Frasnes-lez-Anvaing
+Celles
+Mont-de-l'Enclus
+Pecq
+Sivry-Rance|Sivry
+Burg-Reuland
+Grâce-Hollogne
+Neupré
+Nandrin
+Sambreville
+Hastière
+Vresse-sur-Semois
+Viroinval
+Assesse
+Fernelmont
+Denée
+Martelange
+Fauvillers
+Daverdisse
+Herbeumont
+Rouvroy
+Redu
+# villages of the Battle of the Bulge and its cemeteries
+Foy
+Recogne
+Elsenborn
+Neerijse
+# --- Luxembourg: communes and villages the data left out
+Clervaux|Clerf
 Rumelange
 Hesperange
-Larochette
+Larochette|Fels
 Esch-sur-Sûre
-Troisvierges
+Troisvierges|Ulflingen
+Redange|Redange-sur-Attert
+Steinsel
+Lorentzweiler
+Niederanven
+Contern
+Schuttrange
+Weiler-la-Tour
+Roeser
+Käerjeng|Kaerjeng
+Dippach
+Garnich
+Kehlen
+Kopstal
+Leudelange
+Reckange-sur-Mess
+Frisange
+Remerschen
+Wormeldange
+Ehnen
+Mertert
+Manternach
+Biwer
+Betzdorf
+Flaxweiler
+Lenningen
+Stadtbredimus
+Bous
+Dalheim
+Waldbredimus
+Beaufort
+Berdorf
+Consdorf
+Nommern
+Fischbach
+Heffingen
+Waldbillig
+Müllerthal|Mullerthal
+Rosport|Rosport-Mompach
+Mompach
+Bech
+Colmar-Berg
+Boevange-sur-Attert
+Tuntange
+Lintgen
+Vichten
+Wahl
+Grosbous
+Useldange
+Saeul
+Beckerich
+Ell
+Rambrouch
+Goesdorf
+Bourscheid
+Erpeldange
+Schieren
+Bettendorf
+Reisdorf
+Tandel
+Hosingen
+Wincrange
+Weiswampach
+Winseler
+Boulaide
+Niederkorn
+Oberkorn
+Heisdorf
+Munsbach
+Senningerberg
+Moutfort
+Canach
+Machtum
+Wellenstein
+Schwebsingen
+Nospelt
+Holzem
+Hautcharage
+Clemency
+Pontpierre
+Foetz
+Livange
+Noertzange
+Huncherange
+Crauthem
+Hellange
+Gonderange
+Bourglinster
+Mullendorf
+Heiderscheid
+Kautenbach
+Feulen
+Mertzig
+Gilsdorf
+Bastendorf
+Brandenbourg
+Hoscheid
+Marnach
+Munshausen
+Heinerscheid
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
@@ -175,12 +473,64 @@ Troisvierges
 # name with a whole province: typed here, both nearly always mean the other thing.
 Lille
 Zeeland
-# Stray words given as spellings of small places:
+# The same for a Belgian village named like the French football town over the border, and for two parts of
+# Belgian towns named like a German city and the capital of Serbia:
+Lens
+Duisburg
+Belgrade
+# Other countries' cities, a province and a region's name given as spellings of small places:
+Bazel|basel
+Limbourg|limburg
+Schagen|skagen
+Halle|galle
+# Other towns' names sitting on a town (each comes back under [add] as its own answer):
+Katwijk aan den Rijn|katwijk
+Sanem|sassenheim
+Oudorp|ouddorp
+Lier|de lier
+Ghent|gendt
+Haren|haaren
+Eisden|eijsden
+Eupen|epen
+Meerbeke|moerbeke
+Beerzel|beersel
+Machelen-aan-de-Leie|machelen
+Sint-Gillis-bij-Dendermonde|sint gillis
+Aubel|anthisnes
+Balen|baelen
+Kapellen|capellen
+# Stray English words and other places' names given as spellings of small places:
 Lent|tent
-Halen|hole
+Halen|hole|hale|haelen
+Namur|name
+Thuin|twin
+Tielt|tilt
+Baarn|barn
+Aalter|alter
+Lessines|lessen
+Thorn|torn
+Woerden|verden
+Ciney|sine
+Lobbes|lobe
+Mettet|mete
+Seraing|sere
+Manhay|mane
+Borgloon|loon
+Kayl|keel
+Maarheeze|mares
+Moorsel|morsel
+Den Burg|burg
+Sint-Laureins|saint laurent
+Sint-Pauwels|saint paul
+Sint-Kruis|sainte croix
+Sint-Michiels|saint michel
 
 [show]
 # A better name to show for an answer: answer|Shown Name
 Outer|Ninove
 Ysselsteyn|IJsselstein
 Noordwijk-Binnen|Noordwijk
+Rollingen|Lamadelaine
+Bullange|Büllingen
+Amblève|Amel
+Brunehault|Brunehaut

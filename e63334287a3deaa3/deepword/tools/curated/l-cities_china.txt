@@ -65,6 +65,14 @@ Dali
 Datong
 Xining
 Yinchuan
+# known to families with roots there or to travellers: the earthquake city, the karst river town, the Giant Buddha's
+# city, the old home of many Chinese-American families, a southern port and the market city
+Tangshan
+Yangshuo
+Leshan
+Taishan
+Shantou
+Yiwu
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
@@ -138,6 +146,25 @@ Erenhot|erlian|erlianhaote
 Mohe
 Gyantse|gyangze
 Tumen
+Kaiping
+Wuzhen
+# towns whose names the data had given to another city (dropped there under [drop])
+Xiantao
+Laiwu
+Linzhou
+#
+# --- more older names and romanisations
+Beijing|peiping
+Kunming|yunnanfu|yunnan fu
+# Wuchang is the third of the three towns that make up Wuhan, with Hankou and Hanyang
+Wuhan|wuchang
+Jingzhou|shashi
+Yichang|ichang|i chang
+Baotou|paotow
+Haikou|hoihow
+Xining|sining
+Taishan|toisan|hoisan
+Turpan|turfan
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
@@ -163,6 +190,15 @@ Chengtangcun|teng
 # two small towns whose names read as something else (Mount Fuji; the Spanish word): not cities anyone means
 Fuji
 Nada
+# spellings that are other places: Xiantao, Laiwu and Linzhou are added back as their own answers, Wuchang is part
+# of Wuhan, "i chang" is Yichang; Boluo is a county in Guangdong and Dagu a fort town by Tianjin
+Mianyang|xiantao|hsien tao chen
+Shantou|laiwu|chiu lai wu|lai vu|lai bu chhi
+Liuzhou|linzhou
+Ezhou|wuchang
+Zhenzhou|i chang
+Luoyang|boluo
+Datong|dagu
 
 [show]
 # A better name to show for an answer: answer|Shown Name

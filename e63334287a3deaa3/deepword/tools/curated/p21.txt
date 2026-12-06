@@ -118,6 +118,9 @@ Lloydminster
 Yorkton
 Prince Rupert
 Squamish
+Mont-Tremblant
+Drummondville
+Chicoutimi
 
 [lure]
 # The names people reach for because they sound far away and funny: said about as often as Halifax.
@@ -146,10 +149,19 @@ vancouver|vancity|van city|van|vancouver canada
 montreal|mtl|montreal quebec|montreal qc|montreal canada
 ottawa|ottawa canada
 calgary|cowtown|yyc
-edmonton|yeg|edmonton canada
-winnipeg|the peg|winterpeg|winnipeg canada
+edmonton|yeg|e town|edmonton canada
+winnipeg|the peg|winterpeg|peg city|winnipeg canada
 halifax|halifax nova scotia|halifax ns|halifax canada
 saskatoon|saskatoon saskatchewan|saskatoon sk|stoon
+hamilton|the hammer|steeltown
+mississauga|sauga
+thunder bay|tbay|t bay
+Drumheller|drumhellar
+st paul|saint paul
+Cap-aux-Meules|magdalen islands
+Mont-Royal|town of mount royal
+L'Ancienne-Lorette|ancienne lorette
+Portugal Cove-St. Phillip’s|portugal cove
 banff|banff alberta
 niagara falls|niagara|niagra|niagra falls|niagara falls canada
 st johns|st johns nl|st johns nfld
@@ -209,7 +221,7 @@ Beauport
 Chicoutimi
 Jonquière
 # Cities and towns the data did not have. The North.
-Tuktoyaktuk|tuk
+Tuktoyaktuk|tuk|tuktoyuktuk|tuktuyaktuk
 Churchill|churchill manitoba
 Churchill Falls
 Watson Lake
@@ -229,6 +241,33 @@ Resolute|resolute bay
 Gjoa Haven
 Nain
 Wabush
+Hopedale
+Cartwright
+Faro
+Mayo
+Teslin
+Aklavik
+Fort McPherson
+Fort Providence
+Fort Resolution
+Paulatuk
+Sachs Harbour
+Ulukhaktok
+Taloyoak
+Kugaaruk
+Coral Harbour
+Chesterfield Inlet
+Whale Cove
+Naujaat|repulse bay
+Sanirajak|hall beach
+Clyde River
+Qikiqtarjuaq
+Arctic Bay
+Kimmirut
+Sanikiluaq
+Inukjuak
+Salluit
+Kangiqsujuaq
 # British Columbia and the Prairies.
 Lake Louise
 Harrison Hot Springs
@@ -254,6 +293,8 @@ Daajing Giids|queen charlotte|queen charlotte city
 Alert Bay
 Bamfield
 Lions Bay
+Keremeos
+Sicamous
 Fort Langley
 Steveston
 Ladner
@@ -291,7 +332,18 @@ Morris
 Emerson
 Carberry
 Souris
-# Ontario.
+Crowsnest Pass
+Bassano
+Leaf Rapids
+# Ontario. East York was one of the six cities of Metro Toronto, like Etobicoke; Barrhaven is an Ottawa town
+# centre like Orleans.
+Georgina
+East York
+Barrhaven
+Port Credit
+Streetsville
+Pikangikum
+Fort Albany
 Kawartha Lakes
 Clarington
 Lakeshore
@@ -368,6 +420,7 @@ Saint-Donat|st donat
 Lac-Etchemin
 Danville
 Kingsey Falls
+Sillery
 # The Atlantic provinces.
 Baddeck
 Louisbourg
@@ -400,6 +453,11 @@ Burgeo
 Gambo
 Glovertown
 Rocky Harbour
+Witless Bay
+Bay Bulls
+Petty Harbour
+Fortune
+Heart's Content
 
 [drop]
 # The same city twice: the data's copy goes, and the hand-written answer is shown under the data's name (see
@@ -454,6 +512,24 @@ Burquitlam
 Saint John West
 Saint John East
 Aldergrove East
+Ville-Marie
+Cartierville
+Willowdale
+Fleetwood
+Bridgeview
+Harewood
+Tillicum
+Lakeburn
+Gunningsville
+Kingscourt
+Pemberton Heights
+Albro Lake
+Port Wallace
+Kearney Lake
+Millidgeville
+Forest Hills
+# "Saint Paul" goes to St. Paul in Alberta (a town of 6,000), not to a small parish south of Montreal.
+Saint-Paul-d'Abbotsford|saint paul
 
 [show]
 # Proper capitals for the hand-written names, and the usual name where the data's is odd.
@@ -490,3 +566,4 @@ sudbury|Greater Sudbury
 moncton|Moncton
 Saint-Thomas|St. Thomas
 Eskasoni 3|Eskasoni
+Cross Lake 19A|Cross Lake

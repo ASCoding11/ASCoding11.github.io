@@ -6,16 +6,18 @@ list: cities_germany
 # Then: node tools/curate.js check cities_germany
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# A mostly American and British crowd with 30 seconds: the capital, Oktoberfest and the airport city, then the
+# football clubs, the car makers, the US Army and Air Force towns many families have lived in, and the old
+# capital. Kaiserslautern, Ramstein and Gelsenkirchen sit as high as they do because of the bases and the
+# 2024 Euros.
 berlin
 munich
 frankfurt
 --- 3
 hamburg
 cologne
-stuttgart
 dortmund
+stuttgart
 dusseldorf
 dresden
 nuremberg
@@ -26,28 +28,32 @@ hanover
 heidelberg
 bremen
 leverkusen
-essen
 wolfsburg
+essen
 potsdam
 mainz
 freiburg
 aachen
-mannheim
-baden-baden
-karlsruhe
 augsburg
+kaiserslautern
+gelsenkirchen
+mannheim
+karlsruhe
+baden-baden
+monchengladbach
+ramstein miesenbach
+--- 30
+# From here on every answer scores 70: the other big cities, the castle and Christmas-market towns, the Alps,
+# the clubs and the bases.
+wiesbaden
 kiel
 lubeck
 munster
-wiesbaden
---- 30
 duisburg
-weimar
-gelsenkirchen
-monchengladbach
 bochum
+dachau
+weimar
 regensburg
-kaiserslautern
 wurzburg
 trier
 rostock
@@ -58,7 +64,6 @@ bielefeld
 ulm
 wuppertal
 koblenz
-dachau
 saarbrucken
 chemnitz
 halle
@@ -71,15 +76,49 @@ ingolstadt
 gottingen
 tubingen
 konstanz
-ramstein miesenbach
 hoffenheim
 heidenheim an der brenz
+passau
+oldenburg
+osnabruck
+paderborn
+bremerhaven
+schwerin
+fussen
+berchtesgaden
+oberammergau
+landstuhl
+grafenwohr
+vilseck
+spangdahlem
+baumholder
+ansbach
+bitburg
+solingen
+furth
+sindelfingen
+boblingen
+schweinfurt
+heilbronn
+pforzheim
+ludwigshafen
+krefeld
+oberhausen
+hamm
+hagen
+cottbus
+zwickau
+eisenach
+stralsund
+luneburg
+celle
+flensburg
+wilhelmshaven
+cuxhaven
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
-# The data keeps "Köln" as its own answer, apart from Cologne (place 5), and the two cannot be joined in this file.
-# As a lure it scores 30, the same as Cologne, instead of 90.
-köln
+# None: no German city is the "clever" pick that crowds of players reach for. Baden-Baden and Heidelberg come
+# closest and are ranked above.
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
@@ -112,8 +151,36 @@ Sankt Goarshausen|st goarshausen|goarshausen
 Kaub
 Heringsdorf|seebad heringsdorf|ostseebad heringsdorf
 Peenemünde|peenemuende
+Eisenhüttenstadt|stalinstadt
+Oberwiesenthal|kurort oberwiesenthal
+Seiffen|kurort seiffen
+Helgoland|heligoland
+Usedom
+Juist
+Polle
+Nürburg|nuerburg
+Ettal
+Marktl|marktl am inn
+Wildau
+Rüdersdorf|ruedersdorf|rudersdorf bei berlin
+Hoppegarten
+Oderberg
+Chorin
+# Towns of the US bases that the data missed
+Hohenfels
+Illesheim
+Büchel|buechel
+Sembach
 Spangdahlem
 # Other names for the well-known ones
+cologne|köln|koeln
+trier|treves
+hann munden|muenden
+wangen|wangen im allgau
+leinefelde worbis|leinefelde
+oranienbaum|wörlitz|oranienbaum wörlitz
+spiesen elversberg|elversberg
+westerland|sylt
 munich|munchen
 frankfurt|frankfurt main|frankfurt on the main|frankfurt on main
 cologne|colonia
@@ -270,6 +337,14 @@ berg
 sand
 polling
 grub
+# Villages and small market towns whose names are everyday English words, or spellings that are
+Floß
+massing
+inning am ammersee|inning
+waging am see|waging
+bad ems|ems
+# Köln came as an answer of its own, apart from Cologne: it is a spelling of Cologne now (see [add])
+köln
 # The same town twice
 hansestadt stade
 universitats und hansestadt greifswald
@@ -300,7 +375,7 @@ rhede|rede
 schotten|shotten
 tittling|titling
 sinzing|zincing
-palling|paling
+palling
 rotthalmunster|minster
 dohna|dona
 lathen|laten

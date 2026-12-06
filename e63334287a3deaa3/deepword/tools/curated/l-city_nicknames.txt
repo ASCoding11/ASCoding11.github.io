@@ -4,27 +4,392 @@ list: city_nicknames
 #   421 | Name a famous nickname for a city (like "the Big Apple")
 # One answer per line, in any spelling the list accepts (node tools/curate.js show city_nicknames prints them).
 # Then: node tools/curate.js check city_nicknames
+#
+# One answer per nickname (City of Love and City of Light are two answers, both Paris); two ways of writing the same
+# nickname are spellings (Rose City, City of Roses). A city's own name is never an answer: the data had filed city
+# names as nicknames (Detroit, Denver, Boston, "Austin, Texas"), so those are dropped below and the real nicknames
+# that came with them are added back as their own answers.
+# Not answers on purpose: the plain abbreviations of a city's name (NYC, LA, DC, SF), and slogans with the city's
+# name in them (Wonderful Copenhagen, Keep Austin Weird).
 
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
+# The example, then the handful every American teenager knows.
+Big Apple
+Windy City
+Sin City
+--- 3
+City of Angels
+City of Love
+City that Never Sleeps
+Motor City
+City of Light
+Big Easy
+City of Brotherly Love
+--- 10
+Chi-Town
+Emerald City
+Music City
+Mile High City
+Philly
+Beantown
+ATL
+Vegas
+Steel City
+Concrete Jungle
+H-Town
+Eternal City
+La La Land
+Space City
+NOLA
+Tinseltown
+Hotlanta
+Twin Cities
+Magic City
+The 6ix
+--- 30
+Frisco
+Charm City
+City by the Bay
+Big D
+Gateway to the West
+Floating City
+Queen City
+Indy
+Rose City
+Crescent City
+City of Canals
+Lion City
+Alamo City
+Silicon Valley
+Empire City
+Holy City
+Valley of the Sun
+San Fran
+Biggest Little City in the World
+Rain City
+Venice of the North
+City of Dreams
+Hollywood North
+Surf City
+Titletown
+Pearl of the Orient
+City of Seven Hills
+Fog City
+Bayou City
+City of Big Shoulders
+Cowtown
+The Burgh
+Clutch City
+Rip City
+Cincy
+Hockeytown
+Live Music Capital of the World
+Entertainment Capital of the World
+The Land
+River City
+Square Mile
+Brum
+The Toon
+Cradle of Democracy
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The ones players pick to sound clever (the blind test's writer named the same three).
+Gotham
+Big Smoke
+Second City
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+Big Durian
+Big Mango
+Auld Reekie
+Cottonopolis
+Mainhattan
+Porkopolis
+Little Red Dot
+Stumptown
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Known mostly in their own city or country: a player elsewhere would not think of them.
+City of Oaks
+Cream City
+Bluff City
+Scenic City
+Electric City
+Elm City
+Glass City
+Gem City
+Furniture City
+Cereal City
+Mill City
+Gate City
+Hostess City
+City Beautiful
+Athens of the South
+Red Stick
+Granite City
+Blue City
+City of Lakes
+City of a Hundred Spires
+City of Music
+Pearl of the Danube
+La Serenissima
+Jozi
+City of a Thousand Minarets
+Marvelous City
+Paris of South America
+City of Eternal Spring
+Hogtown
+Stampede City
+The Peg
+Capital of the World
+Brew City
+Rubber City
+Bull City
+Old Pueblo
+Duke City
+City Different
+Flour City
+Salt City
+Nickel City
+Mad City
+Circle City
+America's Finest City
+City of Trees
+City of Sails
+City of Dreaming Spires
+Pink City
+City of Joy
+Mother City
+Garden City
+Harbour City
+The Big Peach
+Rocket City
+Derby City
+Jet City
+Forest City
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+# Nicknames split off an answer they had been filed under (each is dropped from there below):
+City of Love
+Gotham|Gotham City
+La La Land|Lalaland
+ATL|The ATL|A-Town
+The 6ix|The Six|The 6
+T-Dot
+Indy
+Floating City
+The Land
+# Real nicknames that came in the data under a city's name (dropped below):
+Sin City
+Entertainment Capital of the World
+Cradle of Liberty
+The Hub|Hub of the Universe
+Third Rome
+Paris of the East
+Bride of the Sea
+Window to the West|Window to Europe|Window on Europe
+City of White Nights
+Northern Capital
+City of the Violet Crown
+Classic City
+Monte Carlo of the Orient
+Las Vegas of the East
+Fair City
+Athens of the North
+Hornet's Nest
+Live Music Capital of the World
+Miltown|Mil Town
+Little Paris|Paris of the Balkans
+City of Lights and Flowers
+Sun City
+Panther City
+Funkytown|Funky Town
+City of Lions
+Star City
+Hub City
+City of Palaces
+Orange City
+City of Churches
+Med City
+Friendly City
+City Under Seven Flags
+# More nicknames people type (each checked: a real, common name for that city).
+Concrete Jungle
+Empire City
+City of Big Shoulders|City of the Big Shoulders|City of Broad Shoulders
+Fog City
+San Fran
+Bayou City
+Clutch City
+Rip City
+Stumptown
+The Burgh
+Cincy
+Porkopolis
+Hockeytown
+Nashvegas
+Naptown
+Vancity
+Winterpeg
+River City
+Bmore|B'more
+Chucktown
+Mini Apple
+Oaktown
+Sactown
+Big Guava
+Cigar City
+Square Mile
+Brum
+Cottonopolis
+Madchester
+Dear Green Place
+Rebel City
+City of Tribes
+City of Canals
+City of Bridges
+Queen of the Adriatic
+Mokum
+Mainhattan
+Florence on the Elbe|Florence of the Elbe
+Golden City
+Cradle of Democracy
+Little Red Dot
+Fragrant Harbour
+Silicon Valley of India
+Jacaranda City
+Red City
+White City
+Paris of the Middle East
+City of Kings
+Brisvegas
+City of Fountains
+Quaker City
+Athens of America
+City of Good Neighbors
+# More found by trying answers region by region:
+Energy Capital of the World
+City That Care Forgot
+Birthplace of Jazz
+Grind City
+Home of the Blues
+The 305
+O-Town
+Sunshine City
+Jax
+City of Champions
+The Lou
+Paris of the Plains
+Racing Capital of the World
+Witch City
+Chocolate Town
+Beervana
+City of a Hundred Steeples
+Pompey
+Treaty City
+Maiden City
+Caput Mundi
+City of Water
+Pearl of the Adriatic
+City of David
+City of Peace
+Tavern of the Seas
+Green City in the Sun
+Venice of the East
+City of Pearls
+Navel of the World
+# More spellings of answers the list has:
+City of Light|La Ville Lumiere
+Big Smoke|The Smoke
+Steel City|Steeltown
+Mad City|Madtown
+Garden City|Garden City of India
+Marvelous City|Cidade Maravilhosa
+Motor City|Motor Town
+Queen City|Queen City of the Plains|Queen City of the West|Queen City of the Lakes
+City of Oaks|Oak City
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# City names the data filed as spellings of a nickname (a city's name is not its nickname):
+Windy City|gqeberha|friendly city
+Motor City|detroit
+Mile High City|denver
+Space City|houston
+Magic City|birmingham alabama
+Frisco|san francisco
+Gateway to the West|laredo texas|city under seven flags
+Crescent City|new orleans
+Jet City|seattle
+City of Trees|boise idaho
+Duke City|albuquerque new mexico
+Forest City|cleveland
+Furniture City|grand rapids michigan
+City Beautiful|orlando florida
+City of Dreaming Spires|oxford
+Venice of the North|amsterdam
+Big Mango|bangkok
+Lion City|singapore
+Pearl of the Orient|manila
+Garden City|melbourne|christchurch
+Harbour City|sydney
+Big Durian|jakarta
+Jozi|johannesburg
+City that Never Sleeps|new york city
+The Big Peach|atlanta
+# Different nicknames filed under one answer: moved to answers of their own above. "The A" (read as the single
+# letter a) is not moved: one letter is too easy to type by accident.
+City of Light|city of love
+City that Never Sleeps|gotham
+Tinseltown|la la land
+Hotlanta|atl|a
+Hogtown|6ix|six|t dot|tdot
+Circle City|indy
+La Serenissima|floating city|floatingcity
+Forest City|land
+# Answers the data named after a city (typing "Boston" must not count): the real nicknames in them are added above.
+Boston
+Moscow
+Shanghai
+Venice
+Saint Petersburg
+Las Vegas
+Athens
+Macau
+Dublin
+Edinburgh
+Charlotte, North Carolina
+Austin, Texas
+Milwaukee
+Copenhagen
+Bucharest
+Anchorage, Alaska
+El Paso, Texas
+Fort Worth, Texas
+Kazan
+Lviv
+Isfahan
+Krasnodar
+Lincoln, Nebraska
+Virginia Beach, Virginia
+Lubbock, Texas
+Mysore
+Nagpur
+Fort Wayne, Indiana
+Akureyri
+Rochester, Minnesota
+Rzeszów
+Sialkot
+Jonava
+Zoetermeer
 
 [show]
 # A better name to show for an answer: answer|Shown Name

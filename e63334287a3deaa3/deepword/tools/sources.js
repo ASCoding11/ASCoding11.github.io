@@ -140,13 +140,14 @@ const jobs = [
   { id: 'geonames_admin1', url: 'https://download.geonames.org/export/dump/admin1CodesASCII.txt', file: 'admin1.txt' },
   { id: 'linguabase', url: 'https://huggingface.co/datasets/linguabase/linguabase/resolve/main/vocabulary/vocabulary.core.tsv.gz', file: 'lb_vocab_core.tsv.gz' },
 ];
-// More jobs, by group: every tools/sources-<group>.js exports (helpers) => ({ jobs: [...], feeds: {...} }).
+// More jobs, by group: every tools/sources-<group>.js exports (helpers) => ({ jobs: [...], feeds: {...} }), and may
+// add promptFeeds: { "<prompt index>": "<feed key>" } (see PROMPT_FEEDS in build.js).
 // A job there with the id of one above replaces it (a lower cut-off, say); new ids are added before the safety scan,
 // which must stay last of the Wikidata jobs. build.js reads the same files for `feeds`.
 const extras = [];
 for (const f of require('fs').readdirSync(__dirname).filter(f => /^sources-[a-z0-9]+\.js$/.test(f)).sort()) {
   const x = require('./' + f)({ things, people, V, HEAD, TAIL });
-  extras.push({ file: f, feeds: x.feeds || {}, jobs: x.jobs || [] });
+  extras.push({ file: f, feeds: x.feeds || {}, jobs: x.jobs || [], promptFeeds: x.promptFeeds || {} });
   for (const j of x.jobs || []) {
     const i = jobs.findIndex(k => k.id === j.id);
     if (i >= 0) jobs[i] = j; else jobs.splice(jobs.findIndex(k => k.id === 'safety'), 0, j);

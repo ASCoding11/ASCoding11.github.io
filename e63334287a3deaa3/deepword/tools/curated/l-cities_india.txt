@@ -18,12 +18,12 @@ Kolkata
 Bangalore
 Chennai
 Hyderabad
-Jaipur
 Agra
-Pune
-Ahmedabad
---- 10
+Jaipur
 Varanasi
+Pune
+--- 10
+Ahmedabad
 Lucknow
 Amritsar
 Kochi
@@ -41,11 +41,11 @@ Nagpur
 Kanpur
 Indore
 Pondicherry
-Thiruvananthapuram
 Rishikesh
+Coimbatore
 --- 30
 # From here on everything scores 70: big or famous cities that few players type.
-Coimbatore
+Thiruvananthapuram
 Visakhapatnam
 Madurai
 Vadodara
@@ -91,6 +91,15 @@ Kota
 Bikaner
 Pushkar
 Gandhinagar
+# famous to families from India: the bridge and station, the twin city, two pilgrim towns, three hill stations, the backwaters
+Howrah
+Secunderabad
+Vrindavan
+Shirdi
+Mussoorie
+Kodaikanal
+Lonavala
+Alleppey
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
@@ -195,6 +204,18 @@ Tawang
 Konark|konarak
 Puttaparthi
 Kavaratti
+Jorhat
+Atrauli
+Manipal
+Mandu|mandav
+Sanchi
+Kovalam
+#
+# --- more old names and spellings
+Vrindavan|brindavan|brindaban|vrindaban
+Kollam|quilon
+# Jalore is its own town (the bank has it as Jalor); the data had put "jalore" under Ajmer, dropped there below
+Jalor|jalore
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
@@ -204,12 +225,22 @@ Darjiling
 Electronic City Phase I
 # "Jaypur" belongs to Jaipur (the game's own guess then reads it so), not to Jeypore in Odisha
 Jeypore|jaypur
-# ("jalore" is a spelling of Ajmer in the bank, though Jalore is another city, in the list as Jalor. It stays: dropped,
-# "Jalore" would be refused, because an [add] cannot give Jalor a spelling the bank gave to another answer.)
-# everyday words that are not names of these towns
+# spellings that are other towns: each is added back as its own answer under [add]
+Ajmer|jalore
+Sibsagar|jorhat|dzhorkhat
+Aligarh|atrauli
+# names of foreign capitals the data gave to small Indian places: "Islamabad" (an old name of Anantnag) and a small
+# Bihar town called Dhaka. A player who types them means Pakistan's or Bangladesh's capital, not these.
+Anantnag|islamabad
+Dhāka
+# everyday words and a first name that are not names of these towns
 Loni|lone
 Beed|bid
 Bokaro|karo
+Noida|naveen
+Puri|juggernaut
+Munger|manger
+Bilimora|mora
 
 [show]
 # A better name to show for an answer: answer|Shown Name

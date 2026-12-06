@@ -61,7 +61,7 @@ if (require.main === module) {
     for (const f of ['a', 's', 'l', 'g', 'x', 'd', 'q']) if (typeof r[f] === 'string') scan('bank ' + k + ' curated ' + f, r[f], ';');
     if (r.n && typeof r.n === 'object') scan('bank ' + k + ' curated shown names', Object.keys(r.n).map(x => x + '|' + r.n[x]).join(';'), ';');
     // a prompt's own part: its said, lure, gem and deep lines, and the answers it lets in (a) and takes out (d)
-    if (r.p && typeof r.p === 'object') for (const i in r.p) for (const f of ['s', 'l', 'g', 'x', 'a', 'd']) if (r.p[i] && typeof r.p[i][f] === 'string') scan('bank ' + k + ' curated prompt ' + i + ' ' + f, r.p[i][f], ';');
+    if (r.p && typeof r.p === 'object') for (const i in r.p) for (const f of ['s', 'l', 'g', 'x', 'a', 'd', 'fa']) if (r.p[i] && typeof r.p[i][f] === 'string') scan('bank ' + k + ' curated prompt ' + i + ' ' + f, r.p[i][f], ';');
   }
   if (bad.length) { console.log(bad.length + ' answers fail the school-safe check:\n' + bad.join('\n')); process.exit(1); }
   console.log('OK: no answer or spelling in prompts.js or bank/ matches the school-safe lists (' + files + ' bank files checked, ' + Object.keys(g.RANK).length + ' with a curated part).');

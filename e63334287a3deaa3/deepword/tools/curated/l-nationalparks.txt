@@ -163,7 +163,7 @@ wicklow mountains national park|wicklow|wicklow national park
 wild nephin national park|ballycroy|ballycroy national park|wild nephin ballycroy national park
 #
 # --- Canada
-Glacier National Park of Canada|glacier national park canada|canadian glacier national park
+Glacier National Park of Canada|canadian glacier national park
 Fathom Five National Marine Park|fathom five
 waterton lakes national park|waterton
 pacific rim national park reserve|pacific rim|pacific rim national park
@@ -215,6 +215,8 @@ mount elgon national park|mt elgon|mt elgon national park
 mahale mountains national park|mahale
 augrabies falls national park|augrabies
 djoudj national bird sanctuary|djoudj|djoudj national park
+# Rwanda's gorilla park under its French name
+Volcanoes National Park|parc national des volcans|parc des volcans
 #
 # --- Asia
 Taman Negara|taman negara national park

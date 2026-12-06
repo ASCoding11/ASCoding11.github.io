@@ -4,6 +4,12 @@ list: new_places
 #   430 | Name a place with "New" in its name
 # One answer per line, in any spelling the list accepts (node tools/curate.js show new_places prints them).
 # Then: node tools/curate.js check new_places
+#
+# What counts: a place whose English name has "New" at the start of a word (New York, Newark, Stoke Newington,
+# Papua New Guinea; Newry and Newnan too, whatever the word means). Not a name that only means "new" in another
+# language (Nova Scotia, Nueva York, Novi Sad, Neuchatel, Nieuw Nickerie), so no translated spellings are added
+# here, and the hand-written Nova Scotia is taken out in l-new_places@430.txt. Not "new" hidden inside a word
+# (Kennewick, Stonewall), and not made-up places from games or films (New Vegas, New Donk City).
 
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
@@ -20,8 +26,8 @@ New Orleans
 New Hampshire
 New England
 New Delhi
-Newark
 Newcastle
+Newark
 --- 10
 New Haven
 Newport
@@ -29,11 +35,11 @@ New South Wales
 New Brunswick
 Newport Beach
 Newton
-Newport News
-New Bedford
-New London
-Newtown
 New Amsterdam
+Newport News
+New London
+New Bedford
+Newtown
 New Rochelle
 New Britain
 New Braunfels
@@ -41,8 +47,8 @@ Newburgh
 New Paltz
 New Canaan
 Newquay
-New Castle
 New Hope
+New Castle
 --- 30
 New Albany
 New Bern
@@ -55,12 +61,12 @@ New Plymouth
 New Westminster
 New Spain
 New World
-New Territories
+New Territory
+New Taipei City
 Newburyport
 New Iberia
 Newry
 New France
-New Taipei City
 New Glasgow
 Newham
 Newnan
@@ -84,6 +90,7 @@ New River Gorge
 New Netherland
 Upstate New York
 East New York
+New York Harbor
 Newton Abbot
 Newcastle-under-Lyme
 New Kensington
@@ -95,8 +102,6 @@ Stoke Newington
 Newtownards
 Newtownabbey
 New Ross
-# Nova Scotia (hand-written, so it cannot be dropped here) has no "New" in its name; it is left unranked so that
-# it falls to the very end of this list.
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
@@ -128,30 +133,36 @@ New Ireland
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
-# --- other names people use for answers the list has: postal and everyday short forms, the full name, Spanish
-# and French names
-New York|NYC|NY|New York State|State of New York|New York New York|Nueva York
-New Jersey|NJ|Nueva Jersey
-New Mexico|NM|Nuevo Mexico
-New Hampshire|NH|Nuevo Hampshire
-New Zealand|NZ|Nueva Zelanda|Nouvelle-Zelande
-New Orleans|NOLA|Nawlins|New Orleans Louisiana|Nueva Orleans|Nouvelle-Orleans
-New England|Nueva Inglaterra
-New Delhi|Nueva Delhi
-New South Wales|NSW|Nueva Gales del Sur
-Papua New Guinea|PNG|Papua Nueva Guinea|Nueva Guinea
-New Caledonia|Nueva Caledonia|Nouvelle-Caledonie
-New Brunswick|Nouveau-Brunswick
+# --- other names people use for answers the list has: postal and everyday short forms, the full name, the county
+New York|NYC|NY|New York State|State of New York|New York County|New York metropolitan area
+New Jersey|NJ
+New Mexico|NM
+New Hampshire|NH
+New Zealand|NZ
+New Orleans|NOLA|Nawlins|Greater New Orleans
+New South Wales|NSW
+Papua New Guinea|PNG
 Newfoundland|Newfoundland and Labrador
-Newcastle|Newcastle upon Tyne|Newcastle on Tyne|Newcastle NSW
-Newark|Newark New Jersey|Newark NJ|Newark-on-Trent
-Newport|Newport Rhode Island|Newport Wales|Newport Gwent|Newport Isle of Wight
-New Haven|New Haven Connecticut
+Newcastle|Newcastle upon Tyne|Newcastle on Tyne
+Newark|Newark-on-Trent
+New Haven|New Haven County
+New London|New London County
+New Castle|New Castle County
+New Hartford|New Hartford Center
+New Madrid|New Madrid County
+New Forest|New Forest National Park
 Newburgh|Newburg
 New Mirpur City|New Mirpur
-New Hanover Island|New Hanover
+New Administrative Capital|The New Capital|New Capital
+# --- answers that were sharing a name with another place
+# New Hempstead is a different village from New City (both are in Rockland County, New York).
+New Hempstead
+# A player typing "New Hanover" means the North Carolina county (Wilmington); the island off Papua New Guinea
+# keeps its full name.
+New Hanover County|New Hanover
 # --- regions, districts and countries of the past
-New Territories
+# Hong Kong's New Territories (the data spells it in the singular).
+New Territory|New Territories
 New Kowloon
 New Spain
 New France
@@ -162,14 +173,13 @@ New Holland
 New Albion
 New Castile
 New Galicia
-New Russia|Novorossiya
+New Russia
 New Carthage
 New Rome
 New World|The New World
 New Helvetia
 New Archangel
 New Iceland
-New Swabia|New Schwabenland
 Western New Guinea|West New Guinea
 West New Britain
 East New Britain
@@ -177,10 +187,8 @@ Upstate New York
 Western New York
 # --- United States: towns, neighbourhoods and parks
 New Hyde Park
-New Hartford
 New Windsor
 New Carrollton
-New Hempstead
 New Lebanon
 New Baltimore
 New Boston
@@ -209,7 +217,7 @@ New Freedom
 New Wilmington
 New Bloomfield
 New Bethlehem
-New Kent
+New Kent|New Kent County
 New River
 New River Gorge|New River Gorge National Park
 New Cassel
@@ -261,7 +269,6 @@ East New York
 Newtown Square
 Newtok
 Newhall
-Newbury Park
 Newman
 Newaygo
 Newcomerstown
@@ -337,7 +344,7 @@ Newent
 Newlyn
 Newnham
 Newick
-Newmachar
+Newmachar|Newmacher
 Newmilns
 Newmains
 Newarthill
@@ -372,22 +379,165 @@ New Bussa
 New Juaben
 New Kru Town
 New Kingston
-New Nickerie|Nieuw Nickerie
-New Administrative Capital
+New Nickerie
 New Alamein
 New Valley|New Valley Governorate
 New Gourna
-New Belgrade|Novi Beograd
-New Zagreb|Novi Zagreb
+New Belgrade
+New Zagreb
 New Jerusalem
 New Julfa
 New Athos
+# --- places from the game's own city, island, river and park lists that this list did not take
+New Pekin
+New Kingman-Butler
+Newport East
+Newtonville
+New Port Richey East
+Newton Highlands
+Newton Upper Falls
+Newton Lower Falls
+Newton Corner
+Newton Centre|Newton Center
+Newtown Grant
+New Century
+New Matamoras
+Newmanstown
+New Eagle
+New Middletown
+New Sarpy
+New Beaver
+New Union
+New Castle Northwest
+New California
+New Berlinville
+New Summerfield
+Newellton
+New Columbia
+West Newton
+North New Hyde Park
+Elko New Market
+West Newbury
+North Newton
+East Newnan
+New Buildings
+Newbold Verdon
+New Denham
+Newton Longville
+Sturminster Newton
+Maiden Newton
+North Newbald
+New-Wes-Valley
+Newtown Creek
+Newtown Barge Park|Newtown Barge
+Newtown Cunningham
+New Year Island
+New Zealand Outlying Islands
+New England National Park
+Newry Islands National Park
+Mount Newall
+Newala
+Newala Kisimani
+Felege Neway
+Tilda Newra
+# --- real places the game was turning into other answers (New Basford read as New Bedford, New Marske as
+# Newmarket, Newfound Lake as Newfoundland, New Canton as New Canaan, New Minden as New Malden, New Home as
+# New Hope)
+New Basford
+New Marske
+Newfound Lake|Newfound
+New Canton
+New Minden
+New Home
+# --- more real places a player from there might type
+# United States
+New Trier
+New Vineyard
+New Tripoli
+New Era
+New Galilee
+New Alexandria
+New Auburn
+New Madison
+New Riegel
+New Straitsville
+New Lothrop
+New Salisbury
+New Point
+New Liberty
+New Albin
+New Virginia
+New Cambria
+New Melle
+New Leipzig
+New Effington
+New Underwood
+New Fairview
+New Hebron
+New Augusta
+New Site
+New Brockton
+New Idria
+New Pine Creek
+# Canada
+New Aiyansh
+New Sarepta
+New Lowell
+# Britain and Ireland
+New Hythe
+New Brancepeth
+New Bolingbroke
+New Moston
+New Bradwell
+New Rossington
+New Silksworth
+New Herrington
+New Hartley
+New Scone
+New Elgin
+New Aberdour
+New Luce
+Newtyle
+Newtownforbes
+Newtownshandrum
+Newcestown
+# Australia (a ghost town in the Wolgan Valley)
+Newnes
+# Asia and Africa: Navi Mumbai's English name when it was planned, Egypt's new desert cities, Ghana's towns
+New Bombay
+New Damietta
+New Minya
+New Assiut
+New Sohag
+New Mansoura
+New Borg El Arab
+New Aswan
+New Heliopolis
+New Takoradi
+New Edubiase
+New Abirem
+# Landmarks: Shakespeare's last home in Stratford, Lord Byron's abbey, and the eastern half of New Orleans.
+New Place
+Newstead Abbey
+New Orleans East
+# --- names of the past: Vermont's first name (1777) and the land grants it grew from; Spain's provinces in
+# Venezuela, Mexico and Peru
+New Connecticut
+New Hampshire Grants
+New Andalusia
+New Biscay
+New Toledo
+New Santander
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-# New Hempstead is a different village from New City (both are in Rockland County, New York); it is added above
-# as an answer of its own.
+# New Hempstead is a different village from New City; it is added above as an answer of its own.
 New City|new hempstead
+# (Newbury Park in California is read as Newbury, because the game takes "Park" off a typed name; it cannot be
+# made an answer of its own here. It counts, shown as Newbury.)
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+New Territory|New Territories
+New Bani Sewif City|New Beni Suef
+New Moor|New Moore Island

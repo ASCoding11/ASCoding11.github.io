@@ -166,6 +166,7 @@ St. Catherine's Park|saint catherines park
 #
 # --- Brooklyn
 Luna Park|luna park coney island|coney island luna park
+Deno's Wonder Wheel Amusement Park|denos wonder wheel park|denos wonder wheel|denos amusement park
 Marsha P. Johnson State Park|marsha p johnson park|marsha johnson park|east river state park
 Bushwick Inlet Park|bushwick inlet
 Cadman Plaza Park|cadman plaza|cadman park
@@ -198,7 +199,7 @@ Spring Creek Park
 Linden Park
 Parade Ground|prospect park parade ground|parade grounds
 Squibb Park
-Floyd Bennett Field
+Floyd Bennett Field|floyd bennett|floyd bennett airfield
 #
 # --- Queens
 Hunter's Point South Park|hunters point south|hunters point park|hunters point south waterfront park

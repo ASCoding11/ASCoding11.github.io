@@ -46,3 +46,15 @@ schoolbag | paint | paints | paintbrush /
 ontoast | pepper | peppers | 
 orangefood | yam | yams | sweet potato / 
 orangefood | cheese puff | cheese puffs | cheetos
+# -ies and -ves pairs (check 8 reads these plurals too since the game forgives them both ways): the same thing
+# twice in a hand-written list, or two answers that differ, as prompts.js has them
+~130 | cranberry | cranberries | the same fruit twice in the hand list
+pastries | patty | patties | Jamaican patty / puff patty
+gameitems | extra life | extra lives | 1-up / life
+sticky | gummy | gummies | gummy bears / gummies
+wizardpack | firefly | fireflies | the same twice
+moontrip | battery | batteries | the same twice
+floats | cranberry | cranberries | the same twice
+ontoast | strawberry | strawberries | the same twice
+incastle | tapestry | tapestries | the same twice
+madeofwood | shelf | shelves | the same twice

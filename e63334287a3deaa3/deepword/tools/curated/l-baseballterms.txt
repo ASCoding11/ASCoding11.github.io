@@ -1,0 +1,107 @@
+list: baseballterms
+# Curated answers for the list "baseballterms" (bank file l-baseballterms.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
+#   292 | Name a baseball word
+# A subjective list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
+# A "baseball word" here is any word or phrase from the game's own vocabulary: hits, pitches, plays, rules and
+# calls, positions, the field, the gear, the stats, the season and the slang. Names of players and teams are not
+# words of the game and stay out.
+# Then: node tools/curate.js check baseballterms
+
+[said]
+
+[lure]
+
+[gem]
+
+[deep]
+
+[add]
+# More names for answers the list has. A kind of an answer, a nickname and the verb are spellings of it ("round
+# tripper" is a home run, "heater" a fastball, "hot corner" third base, "bunting" a bunt).
+home run|big fly|round tripper|long ball|going yard|four bagger|solo shot|solo home run|bomb|jack
+strike|swinging strike|called strike|strike looking|strike one|strike two
+inning|frame
+pitcher|starting pitcher|hurler
+ball|baseball
+out|outs|three outs|youre out
+batter|hitter|slugger
+base|bag
+strikeout|strike out|struck out|strike three|backwards k|whiff|punch out|punchout
+grand slam|grand salami
+fastball|four seam fastball|four seamer|two seam fastball|two seamer|heater|high heat|high cheese
+bat|baseball bat|wooden bat|aluminum bat|lumber
+glove|baseball glove|catchers mitt|first base mitt
+walk|ball four|intentional walk|free pass
+double|two bagger|two base hit
+triple|three bagger|three base hit
+bunt|bunting|sacrifice bunt|sac bunt|drag bunt
+steal|stealing|steal second|steal home|double steal|stole
+foul ball|foul tip|foul off
+fly ball|pop up|popup|pop out|fly out|flyout
+double play|twin killing|turn two|dp
+outfield|outfielder
+infield|infielder
+dugout|dug out
+mound|pitchers mound|hill|rubber|pitchers rubber
+home plate|plate|dish
+umpire|home plate umpire|blue
+curveball|curve|hook|uncle charlie|yakker|knuckle curve|deuce
+world series|fall classic
+ground ball|groundball|ground out|groundout|chopper|worm burner|roller
+first base|first baseman|1st base|1b
+second base|second baseman|2nd base|keystone|2b
+third base|third baseman|3rd base|hot corner|3b
+left field|left fielder
+center field|center fielder|centerfield
+right field|right fielder
+diamond|baseball diamond|baseball field|ball field
+slider|sweeper
+changeup|circle change|circle changeup
+knuckleball|knuckler
+rbi|runs batted in|run batted in|ribbie|ribby
+batting average|average|avg
+at bat|plate appearance
+on deck|on deck circle|on deck batter
+bases loaded|bases juiced|loaded bases
+full count|3 2 count|three two count|payoff pitch
+seventh inning stretch|7th inning stretch
+walk off|walk off home run|walk off hit|walk off win
+no hitter|no no
+perfect game|perfecto
+shutout|shut out
+line drive|liner|rope|frozen rope|laser|screamer
+slide|sliding|head first slide|hook slide
+sinker|sinkerball
+splitter|split finger|split finger fastball|splitty
+cutter|cut fastball
+screwball|scroogie
+spitball|spitter
+era|earned run average|earned run
+spring training|grapefruit league|cactus league
+closer|fireman
+relief pitcher|relievers|setup man|setup pitcher
+pinch hitter|pinch hit
+sacrifice fly|sac fly|sacrifice
+squeeze play|squeeze|squeeze bunt|safety squeeze
+pickoff|pick off|pickoff move|picked off
+hit by pitch|hbp|hit by a pitch|plunked
+bloop|blooper|bloop single
+moonshot|moon shot
+cleanup hitter|cleanup|clean up|cleanup spot
+leadoff|leadoff hitter|leadoff man
+rookie|rookie of the year
+minor leagues|minors|minor league|farm system|farm team|triple a|aaa
+major leagues|majors|major league|mlb|major league baseball|big leagues
+scorecard|scorebook|score book
+bleachers|bleacher seats
+batters box|box
+radar gun|speed gun
+bat boy|batboy|bat girl|batgirl
+extra innings|extras
+mercy rule|run rule
+tag out|tag|tagged out
+force out|force play
+infield fly rule|infield fly
+rundown|hot box
+stretch|set position

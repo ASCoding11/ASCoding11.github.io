@@ -2,7 +2,7 @@
 // a place with its state or country after it (geography prompts only, level A), "isle of" / "island of" / "desert"
 // stripped, and no plural made from a two-letter spelling.
 const {load,ok,eq,done}=require('./lib');
-const g=load({bank:['l-eu','l-europe','l-states','p13','l-deserts','l-islands','l-animals','l-capitals']});
+const g=load({bank:['l-eu','l-europe','l-states','p13','l-deserts','l-islands','l-animals','l-capitals','l-candy','l-pizza','l-spices','l-rivers']});
 const P=q=>{const p=g.P.find(p=>p.q===q);if(!p)throw new Error('no prompt '+q);return p};
 const hit=(p,t)=>{const e=g.check(p,t);return e?e.n+' '+g.check.how:null};
 const eu=P('Name a country in the European Union'),europe=P('Name a country in Europe');
@@ -46,4 +46,28 @@ eq(hit(st,'gas'),null,'"gas" is not GA');
 eq(hit(st,'his'),null,'"his" is not HI');
 eq(hit(st,'georgias'),'georgia same','a plural of a longer name still counts');
 g.ctx.DW_EXT.rank('states',{});
+
+// ---- a singular typed for an answer the list only has as an -ies / -ves plural
+const candy=P('Name a candy or chocolate bar'),pizza=g.P.find(p=>p.L==='pizza'&&!p.f),spices=g.P.find(p=>p.L==='spices'&&!p.f);
+eq(hit(candy,'gummy'),hit(candy,'gummies')&&hit(candy,'gummies').replace(/ \w+$/,' same'),'gummy -> gummies');
+ok(/ (same|exact)$/.test(hit(pizza,'strawberry')||''),'strawberry -> '+hit(pizza,'strawberry'));
+ok(/ (same|exact)$/.test(hit(spices,'curry leaf')||''),'curry leaf -> '+hit(spices,'curry leaf'));
+ok(/ (same|exact)$/.test(hit(spices,'kaffir lime leaf')||''),'kaffir lime leaf -> '+hit(spices,'kaffir lime leaf'));
+
+// ---- fa: answers a data feed gives one prompt (build.js PROMPT_FEEDS), after the curated a
+const us=P('Name a river in the United States'),anyRiver=g.P.find(p=>p.L==='rivers'&&!p.f);
+eq(hit(us,'Kanawha River'),null,'without fa, the US-river prompt refuses the Kanawha (its filter is a list of 28 names)');
+eq(hit(us,'Danube'),null,'... and the Danube');
+g.ctx.DW_EXT.rank('rivers',{p:{23:{fa:'kanawha river;not a river in the list'}}});
+eq(hit(us,'Kanawha River'),'kanawha river exact','with fa, it counts');
+eq(hit(us,'Kanawha Rivers'),'kanawha river same','... written another way too (level A)');
+eq(hit(us,'Danube'),null,'a river fa does not name is still refused');
+ok(g.entriesOf(us).length===29,'one more answer than the filter gives ('+g.entriesOf(us).length+')');
+eq(g.rankInfo(us,g.byN(us).get('kanawha river'),'').R,90,'an answer only fa lets in scores as deep (90) on a prompt nothing curated');
+ok(!!hit(anyRiver,'Kanawha River'),'the list\'s other prompts are not touched');
+g.ctx.DW_EXT.rank('rivers',{p:{23:{a:'danube',fa:'kanawha river;danube'}}});
+eq(g.entriesOf(us).filter(e=>e.n==='danube').length,1,'a name in both a and fa is one answer');
+eq(g.entriesOf(us).slice(-2).map(e=>e.n),['danube','kanawha river'],'the curated adds come first');
+g.ctx.DW_EXT.rank('rivers',{});
+eq(hit(us,'Kanawha River'),null,'no rank data: the old behaviour');
 done('t11-guard-places');

@@ -23,8 +23,8 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 // Words a bare name is checked against (see also() in the feeds), read once from two files the build needs anyway:
-// plain: the lower-case words among Google Books' 20,000 most used that are in the ENABLE dictionary ("egg",
-//        "heaven", "useful"); token: any dictionary word, or one of the 50,000 most used in either case ("america").
+// plain: the words among Google Books' 20,000 most used that are in the ENABLE dictionary ("egg", "heaven",
+//        "club", "useful"); token: any dictionary word, or one of the 50,000 most used in either case ("america").
 let WORDS = null;
 function words() {
   if (WORDS) return WORDS;
@@ -33,10 +33,12 @@ function words() {
   if (!fs.existsSync(file('gw.txt')) || !fs.existsSync(file('enable1.txt'))) return WORDS; // then only PLAIN below applies
   const en = new Set(fs.readFileSync(file('enable1.txt'), 'utf8').split(/\s+/));
   for (const w of en) WORDS.token.add(w);
+  // (gw.txt gives each word once, in the case it is most often written: "Club", "Rock", "Golden" are capitalised
+  // there because of names, but are everyday words all the same, so the test is on the lower case)
   for (const line of fs.readFileSync(file('gw.txt'), 'utf8').split('\n')) {
     const m = /^(\d+)\s+(\S+)/.exec(line); if (!m || +m[1] > 50000) continue;
-    WORDS.token.add(m[2].toLowerCase());
-    if (+m[1] <= 20000 && en.has(m[2])) WORDS.plain.add(m[2]);
+    const w = m[2].toLowerCase(); WORDS.token.add(w);
+    if (+m[1] <= 20000 && en.has(w)) WORDS.plain.add(w);
   }
   return WORDS;
 }
@@ -421,10 +423,10 @@ module.exports = h => {
       (h, G) => G.named(G.COLOUR, 15).concat(G.only(G.town(r => r.pop >= 10000 && G.ENGLISH.includes(r.cc) && G.COLOUR.test(r.label)), G.COLOUR))),
     animal_places: f('places with an animal in the name: the same two sources, with an animal word',
       (h, G) => G.named(G.ANIMAL, 15).concat(G.only(G.town(r => r.pop >= 10000 && G.ENGLISH.includes(r.cc) && G.ANIMAL.test(r.label)), G.ANIMAL))),
-    // ---------------------------------------------------------------- lists these prompts would need (see the notes)
-    // Ten geo prompts filter a big list with a hand-written pattern of names, so nothing new can ever count
-    // there ("Name a river in the United States" takes 28 rivers). If prompts.js gives each its own list (the
-    // names in the pattern as its hand list, no filter), these feeds fill them:
+    // ---------------------------------------------------------------- feeds for one prompt each (promptFeeds below)
+    // Ten geo prompts filter a big list with a hand-written pattern of names, so nothing new could ever count
+    // there ("Name a river in the United States" took 28 rivers). prompts.js stays as it is; build.js merges each of
+    // these feeds into the prompt's list and lets its answers count for that prompt (PROMPT_FEEDS in build.js):
     rivers_us: f('rivers in the United States (prompt 23)', (h, G) => G.also(G.rivers(G.inUS), G.RE.river)),
     rivers_europe: f('rivers in Europe (prompt 24): every country of the river counts, Russia, Turkey and Kazakhstan left to the hand list', (h, G) => G.also(G.rivers(G.inEurope), G.RE.river)),
     islands_caribbean: f('islands in the Caribbean (prompt 31), by coordinate', (h, G) => G.also(G.all(G.ISLANDS, G.caribbean), G.RE.island)),
@@ -436,5 +438,8 @@ module.exports = h => {
     capitals_asia: f('capital cities in Asia (prompt 9); Moscow is in Europe', (h, G) => h.things('capitals_wd', r => !/ District$/.test(r.label) && G.qids(r.ofs).some(c => h.has(h.COUNTRY_CONT[c], 'Q48') && c !== 'Q159'))),
     capitals_africa: f('capital cities in Africa (prompt 10)', (h, G) => h.things('capitals_wd', r => !/ District$/.test(r.label) && G.qids(r.ofs).some(c => h.has(h.COUNTRY_CONT[c], 'Q15')))),
   };
-  return { jobs, feeds };
+  // prompt index in prompts.js -> the feed whose answers count for that prompt whatever its filter says
+  const promptFeeds = { 8: 'capitals_europe', 9: 'capitals_asia', 10: 'capitals_africa', 23: 'rivers_us', 24: 'rivers_europe',
+    31: 'islands_caribbean', 35: 'languages_europe', 36: 'languages_asia', 39: 'landmarks_europe', 40: 'landmarks_us' };
+  return { jobs, feeds, promptFeeds };
 };

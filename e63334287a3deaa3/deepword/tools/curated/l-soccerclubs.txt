@@ -4,27 +4,1715 @@ list: soccerclubs
 #   285 | Name a soccer club
 # One answer per line, in any spelling the list accepts (node tools/curate.js show soccerclubs prints them).
 # Then: node tools/curate.js check soccerclubs
+#
+# How this list is laid out. The crowd is mostly American teenagers, so the top is the handful of European giants
+# everyone has heard of plus Messi's Inter Miami and the Beckham-era LA Galaxy; Club America and Chivas sit in the
+# top 30 because so many Mexican-American families follow Liga MX. Place 31 on is everything an ordinary player
+# knows: every MLS, NWSL and Liga MX club (people name their local team), the Premier League clubs of today and of
+# the last twenty years, the well-known clubs of Spain, Italy, Germany, France, the big clubs of Portugal, the
+# Netherlands, Scotland, Turkey and Eastern Europe, the giants of Brazil and Argentina and the Saudi clubs with
+# famous stars. Lower divisions, small European clubs and most of Asia and Africa are the Abyss.
+# Not a soccer club, so left out on purpose: AFC Richmond (the club in Ted Lasso is made up), Sidemen FC (a charity
+# match side), national teams, and reserve sides such as Real Madrid Castilla or Jong Ajax.
 
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
+# The three most famous clubs in the world.
+real madrid
+barcelona
+manchester united
+--- 3
+# The rest of the giants an American teenager knows, with Messi's club among them.
+liverpool
+inter miami
+manchester city
+chelsea
+arsenal
+psg
+bayern munich
+--- 10
+# The next ring: Italy's and Germany's big names, the Beckham club, Ronaldo's Saudi club, Mexico's two most
+# followed clubs, the bigger Premier League names, the Los Angeles and Atlanta MLS clubs, and Celtic and Benfica.
+juventus
+galaxy
+ac milan
+tottenham
+al nassr
+club america
+atletico madrid
+inter milan
+borussia dortmund
+chivas
+newcastle
+ajax
+aston villa
+napoli
+lafc
+celtic
+everton
+west ham
+atlanta united
+benfica
+--- 30
+# From here on an answer scores 70: every club an ordinary player knows, in a rough order of how often it is said.
+seattle sounders
+roma
+leicester city
+porto
+cruz azul
+rangers
+boca juniors
+al hilal
+leeds united
+orlando city
+nycfc
+bayer leverkusen
+tigres
+fulham
+crystal palace
+galatasaray
+red bulls
+brighton
+nottingham forest
+monterrey
+wolves
+river plate
+sporting cp
+lazio
+pumas
+sevilla
+flamengo
+santos
+toronto fc
+rb leipzig
+marseille
+portland timbers
+schalke
+valencia
+fc cincinnati
+villarreal
+lyon
+monaco
+fenerbahce
+columbus crew
+al ittihad
+psv
+feyenoord
+toluca
+real betis
+real sociedad
+athletic bilbao
+bournemouth
+brentford
+burnley
+sunderland
+austin fc
+southampton
+chicago fire
+ipswich town
+santos laguna
+sheffield united
+fc dallas
+watford
+corinthians
+houston dynamo
+norwich city
+palmeiras
+nashville sc
+west bromwich albion
+stoke city
+philadelphia union
+swansea city
+angel city
+cardiff city
+real salt lake
+derby county
+middlesbrough
+sporting kansas city
+birmingham city
+san diego wave
+blackburn rovers
+new england revolution
+bolton wanderers
+portsmouth
+minnesota united
+st louis city
+portland thorns
+san diego fc
+san jose earthquakes
+sao paulo
+vancouver whitecaps
+cf montreal
+colorado rapids
+dc united
+charlotte fc
+gotham fc
+fluminense
+botafogo
+vasco da gama
+gremio
+internacional
+atletico mineiro
+cruzeiro
+independiente
+racing club
+san lorenzo
+penarol
+nacional
+colo-colo
+besiktas
+shakhtar donetsk
+dynamo kyiv
+zenit
+spartak moscow
+cska moscow
+olympiacos
+panathinaikos
+red star belgrade
+red star
+club brugge
+anderlecht
+red bull salzburg
+copenhagen
+dinamo zagreb
+kansas city current
+eintracht frankfurt
+borussia monchengladbach
+vfb stuttgart
+werder bremen
+hamburg
+wolfsburg
+cologne
+hertha berlin
+freiburg
+hoffenheim
+washington spirit
+atalanta
+fiorentina
+bologna
+torino
+parma
+sampdoria
+genoa
+udinese
+como
+orlando pride
+lille
+nice
+rennes
+lens
+nantes
+bordeaux
+saint-etienne
+north carolina courage
+celta vigo
+espanyol
+getafe
+girona
+osasuna
+rayo vallecano
+mallorca
+deportivo la coruna
+malaga
+las palmas
+granada
+alaves
+real valladolid
+levante
+cadiz
+elche
+Seattle Reign
+Chicago Stars
+Houston Dash
+Racing Louisville
+Utah Royals
+Bay FC
+Boston Legacy
+Denver Summit
+wigan athletic
+hull city
+queens park rangers
+luton town
+sheffield wednesday
+coventry city
+reading
+millwall
+huddersfield town
+charlton athletic
+pachuca
+leon
+atlas
+tijuana
+club necaxa
+puebla
+queretaro
+juarez
+atletico san luis
+Mazatlan FC
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The little Welsh club two Hollywood actors bought: it feels like a deep cut, but the TV series made it famous.
+wrexham
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The club from a breakaway strip of Moldova that won at Real Madrid's stadium in 2021; the Arctic Circle club
+# that beat Roma 6-1; Hamburg's punk club with the skull and crossbones; the Berlin club whose fans built their own
+# stadium; the little Lancashire club made famous by a milk advert; the world's first vegan football club;
+# Lionel Messi's boyhood club in Rosario; and Pele's club in New York in the 1970s.
+sheriff tiraspol
+bodo glimt
+st pauli
+union berlin
+accrington stanley
+forest green rovers
+newells old boys
+New York Cosmos
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
+# None: every hand-written answer of weight 3 to 5 is a famous club and is on the said list.
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+#
+# 1. Clubs whose names had been filed under a famous club (typing "Cambridge United" scored as Manchester United,
+#    "York City" as Manchester City, "St Johnstone" as Southampton). The wrong spellings are under [drop]; here
+#    each club gets its own answer.
+Cambridge United|cambridge united fc|cambridge united football club|cambridge
+Carlisle United|carlisle united fc|carlisle united football club|carlisle|cumbrians
+Colchester United|colchester united fc|colchester united football club|colchester
+Ayr United|ayr united fc|ayr united football club|ayr|honest men
+Southend United|southend united fc|southend united football club|southend|shrimpers
+Torquay United|torquay united fc|torquay united football club|torquay|gulls
+Boston United|boston united fc|boston united football club
+Maidstone United|maidstone united fc|maidstone united football club|maidstone|stones
+Sutton United|sutton united fc|sutton united football club|sutton
+barnsley|barnsley fc|barnsley football club|tykes|barnsley st peters
+Crawley Town|crawley town fc|crawley town football club|crawley
+Cliftonville|cliftonville fc|cliftonville football and athletic club
+Livingston|livingston fc|livingston football club|livi
+Limerick FC|limerick football club|limerick
+Larne|larne fc|larne football club
+CSD Municipal|municipal|club social y deportivo municipal
+Bangor City|bangor city fc|bangor city football club|bangor
+York City|york city fc|york city football club|york|minstermen
+Chesterfield|chesterfield fc|chesterfield football club|spireites
+St Johnstone|st johnstone fc|st johnstone football club|saint johnstone
+St Patrick's Athletic|st patricks athletic fc|st patricks athletic football club|saint patricks athletic|st pats|st patricks
+The New Saints|new saints fc|new saints|tns
+Barnet|barnet fc|barnet football club
+Melbourne City|melbourne city fc|melbourne city football club|melbourne heart|melbourne heart fc|melbourne heart football club
+Stevenage|stevenage fc|stevenage football club|stevenage borough|stevenage borough fc
+lincoln city|lincoln city fc|lincoln city football club|imps|lincoln
+Tamworth|tamworth fc|tamworth football club|lambs
+Dunfermline Athletic|dunfermline athletic fc|dunfermline athletic football club|dunfermline|pars
+Bloemfontein Celtic|bloemfontein celtic fc|bloemfontein celtic football club
+America Mineiro|america mg|america futebol clube
+America de Natal|america rn
+CD Nacional|cd nacional|nacional da madeira|clube desportivo nacional
+River Plate Montevideo|club atletico river plate montevideo
+# Nicknames that belong to a better-known club than the one the data gave them to ("Blues" is Chelsea, "Bluebirds"
+# is Cardiff City); the old spellings are under [drop].
+chelsea|blues
+cardiff city|bluebirds
+#
+# 2. The data had a second copy of these clubs under a longer name ("SS Lazio" next to Lazio, "Santos FC" next to
+#    Santos), so "SS Lazio" would have paid 90 and "Lazio" 70. The copies are under [drop]; their spellings join
+#    the one answer here.
+lazio|ss lazio|sslazio|societa sportiva lazio|lazio calcio
+santos|santos fc|santos futebol clube
+palmeiras|se palmeiras|sociedade esportiva palmeiras
+frosinone|frosinone calcio|frosinone football club|frosinone fc
+fluminense|fluminense fc|fluminense football club
+1860 munich|tsv 1860 munich|tsv 1860 munchen
+zenit|fc zenit saint petersburg|zenit saint petersburg|football club zenit|fc zenit
+palermo|palermo fc|us palermo|us citta di palermo|palermo football club
+sao paulo|sao paulo fc|sao paulo futebol clube
+malaga|malaga cf|malaga football club
+braga|sc braga|sporting de braga|sporting clube de braga|sporting braga
+cska moscow|pfc cska moscow
+tenerife|cd tenerife|club deportivo tenerife
+osasuna|ca osasuna|club atletico osasuna
+nurnberg|1 fc nurnberg
+almeria|ud almeria|union deportiva almeria
+paderborn|sc paderborn 07|paderborn 07
+leganes|cd leganes|club deportivo leganes
+livorno|us livorno 1915|us livorno
+siena|siena fc|siena football club|robur siena|ac siena
+sturm graz|sk sturm graz
+darmstadt|sv darmstadt 98
+al ahli|al ahli saudi fc|al ahli fc|al ahli football club|al ahli saudi|al ahli jeddah
+lorient|fc lorient
+chivas|cd guadalajara|chivas del guadalajara|club deportivo guadalajara|chivas rayadas|rebano sagrado
+bari|ssc bari|fc bari|bari calcio|as bari
+huesca|sd huesca|sociedad deportiva huesca
+energie cottbus|fc energie cottbus
+benevento|benevento calcio|benevento fc
+salernitana|us salernitana 1919|salernitana fc
+brescia|brescia calcio|brescia fc
+perugia|ac perugia calcio|ac perugia
+cordoba|cordoba cf|cordoba club de futbol
+hercules|hercules cf
+cremonese|us cremonese
+nancy|as nancy lorraine|as nancy
+ascoli|ascoli calcio 1898 fc|ascoli picchio|ascoli calcio
+amiens|amiens sc
+ajaccio|ac ajaccio
+troyes|es troyes ac|troyes ac|estac
+reggina|as reggina 1914|reggina calcio
+ingolstadt|fc ingolstadt 04
+le mans|le mans fc|le mans uc
+modena|modena fc 2018|modena fc|modena calcio
+novara|novara fc|novara calcio
+carpi|ac carpi
+numancia|cd numancia
+recreativo huelva|recreativo de huelva
+nantes|fc nantes
+malmo|malmo ff
+valenciennes|valenciennes fc
+pisa|pisa sc|sc pisa|ac pisa
+padova|calcio padova
+metz|fc metz
+avellino|us avellino 1912|us avellino
+castellon|cd castellon
+granada|granada cf
+piacenza|piacenza calcio 1919|piacenza calcio
+cesena|ac cesena|cesena fc
+toluca|toluca fc|deportivo toluca|diablos rojos
+salamanca|ud salamanca
+sabadell|ce sabadell fc
+eibar|sd eibar
+waldhof mannheim|sv waldhof mannheim
+foggia|calcio foggia 1920|us foggia
+spezia|spezia calcio|ac spezia
+cannes|as cannes
+burgos|burgos cf
+hansa rostock|fc hansa rostock
+ancona|ssc ancona asd|ssc ancona|us ancona
+compostela|sd compostela
+extremadura|extremadura ud|cf extremadura
+logrones|cd logrones|ud logrones
+botafogo|botafogo fr|botafogo de futebol e regatas
+ferencvaros|ferencvarosi tc|ferencvarosi torna club|ftc
+estudiantes|estudiantes de la plata|estudiantes lp|club estudiantes de la plata
+cruzeiro|cruzeiro ec|cruzeiro esporte clube
+montpellier|montpellier hsc
+genk|krc genk
+brest|stade brestois 29
+caen|stade malherbe caen|sm caen
+sochaux|fc sochaux montbeliard
+grenoble|grenoble foot 38
+evian|thonon evian grand geneve fc|evian thonon gaillard fc|evian thonon gaillard
+albacete|albacete balompie
+red star|red star fc|red star paris|red star saint ouen
+# The same for two copies that both came from the data.
+Molde|molde fk
+Heerenveen|sc heerenveen
+Djurgarden|djurgardens if fotboll|djurgardens if
+AIK|aik fotboll|aik solna|aik stockholm
+HJK|helsingin jalkapalloklubi|hjk helsinki
+Brondby|brondby if
+Midtjylland|fc midtjylland
+Rijeka|hnk rijeka
+Omonia|ac omonia|omonia nicosia
+Basaksehir|istanbul basaksehir fk|istanbul basaksehir
+Utrecht|fc utrecht
+Vitoria Guimaraes|vitoria sc|vitoria de guimaraes
+#
+# 3. Other names people type for the clubs on the said list: short forms, nicknames, the Spanish names heard on
+#    US Spanish-language broadcasts, and the English name of Porto.
+real madrid|merengues|los merengues|rmcf
+barcelona|blaugrana|fc barca
+manchester united|utd
+arsenal|gooners
+bayern munich|bayern muenchen
+ac milan|rossoneri
+al nassr|nassr
+club america|aguilas|las aguilas|aguilas del america
+inter milan|inter de milan|nerazzurri
+ajax|ajax de amsterdam
+napoli|naples|partenopei
+porto|oporto|fc oporto|dragoes
+cruz azul|la maquina
+boca juniors|boca jrs|cabj|club atletico boca juniors|xeneizes
+juventus|bianconeri|old lady|vecchia signora|la vecchia signora
+atletico madrid|colchoneros
+roma|giallorossi
+lazio|biancocelesti
+benfica|benfica lisbon
+nottingham forest|nottingham
+tottenham|lilywhites
+hearts|jambos|jam tarts
+flamengo|mengao
+corinthians|timao
+palmeiras|verdao
+santos|peixe
+cruzeiro|raposa
+botafogo|fogao
+al ittihad|ittihad|ittihad jeddah
+olympiacos|olympiakos
+marseille|olympique marsella|marsella
+lyon|olympique lyon
+copenhagen|kobenhavn
+cologne|koeln
+sporting cp|sporting de lisboa|sporting clube de portugal
+philadelphia union|philly union
+sporting kansas city|kansas city wizards|kc wizards|skc
+kansas city current|kc current|current
+north carolina courage|nc courage|courage
+san diego wave|sd wave|wave
+gotham fc|nj ny gotham fc|ny nj gotham fc|gotham
+washington spirit|spirit
+orlando pride|pride
+angel city|acfc
+cf montreal|impact
+atlanta united|five stripes
+st louis city|stl city
+pumas|unam
+tigres|uanl
+san lorenzo|san lorenzo de almagro
+internacional|inter de porto alegre|internacional de porto alegre
+newells old boys|newells
+#
+# 4. Clubs the list was missing. The NWSL clubs and the clubs of the USL and Canada's league are what many players
+#    here would name first: their own local team.
+Seattle Reign|seattle reign fc|ol reign|reign fc
+Chicago Stars|chicago stars fc|chicago red stars
+Houston Dash|dash
+Racing Louisville|racing louisville fc
+Utah Royals|utah royals fc
+Bay FC
+Boston Legacy|boston legacy fc
+Denver Summit|denver summit fc
+New York Cosmos|ny cosmos|cosmos
+Chivas USA
+Tampa Bay Rowdies|rowdies
+Tampa Bay Mutiny
+Miami Fusion
+Fort Lauderdale Strikers
+Chicago Sting
+Minnesota Kicks
+Louisville City|lou city
+Sacramento Republic
+Phoenix Rising
+San Antonio FC|san antonio
+Indy Eleven
+Detroit City FC|detroit city
+El Paso Locomotive
+New Mexico United
+Orange County SC|orange county
+Las Vegas Lights
+Hartford Athletic
+Birmingham Legion
+Memphis 901
+Oakland Roots
+Colorado Springs Switchbacks|switchbacks
+Rhode Island FC|rhode island
+Monterey Bay FC|monterey bay
+Charleston Battery
+Pittsburgh Riverhounds|riverhounds
+Loudoun United
+Lexington SC|lexington
+Rochester Rhinos
+North Carolina FC
+FC Tulsa|tulsa
+Tormenta FC|tormenta
+Union Omaha
+Forward Madison
+Chattanooga FC|chattanooga
+Greenville Triumph
+Spokane Velocity
+One Knoxville
+Forge FC|forge
+Cavalry FC|cavalry
+Pacific FC
+HFX Wanderers
+York United|york9
+Atletico Ottawa
+Valour FC|valour
+# Liga MX and Mexico's other well-known clubs: the short names of the clubs the data has in full, then the clubs it
+# was missing.
+C.F. Pachuca|pachuca|tuzos
+Club León|leon|la fiera
+Atlas F.C.|atlas|zorros del atlas
+Club Tijuana|tijuana|xolos|xolos de tijuana
+Club Puebla|puebla|la franja
+FC Juárez|juarez|bravos de juarez
+Atlético San Luis|san luis
+Atlante F.C.|atlante
+Atlético Morelia|morelia|monarcas morelia|monarcas
+C.D. Veracruz|veracruz|tiburones rojos
+Jaguares F.C.|jaguares|jaguares de chiapas
+Dorados de Sinaloa|dorados
+Mazatlan FC|mazatlan
+Leones Negros|leones negros udeg
+Correcaminos
+# South America, Central America and the Caribbean.
+Belgrano|club atletico belgrano|atletico belgrano
+Platense|club atletico platense|atletico platense
+Arsenal de Sarandi
+Chacarita Juniors
+Motagua|fc motagua
+Real Espana
+Marathon
+FAS|cd fas
+Aguila|cd aguila
+Arabe Unido
+Tauro FC|tauro
+# Europe.
+Hapoel Beer Sheva|hapoel be er sheva|hapoel beersheba
+Dnipro|fc dnipro|dnipro dnipropetrovsk
+Braintree Town
+Eastleigh
+Maidenhead United
+Solihull Moors
+Truro City
+Wealdstone
+Boreham Wood
+Brackley Town
+Hereford United|hereford|hereford fc
+Chester City|chester fc|chester
+Macclesfield Town|macclesfield
+Kettering Town
+Scarborough
+Rushden and Diamonds
+Dulwich Hamlet
+Hashtag United
+Corinthian-Casuals|corinthian casuals
+Montrose
+Forfar Athletic
+Albion Rovers
+Brechin City
+Elgin City
+Peterhead
+Stranraer
+Annan Athletic
+Edinburgh City
+Kelty Hearts
+Third Lanark
+Merthyr Town
+Caernarfon Town
+Penybont
+Haverfordwest County
+Treaty United
+# Africa and Asia.
+Young Africans|yanga
+Azam FC|azam
+AFC Leopards|leopards
+Al Hilal Omdurman
+Zesco United
+Cape Town City
+Stellenbosch FC|stellenbosch
+Jiangsu Suning
+Chengdu Rongcheng
+Jamshedpur FC|jamshedpur
+Hyderabad FC|hyderabad
+# 5. The short name of clubs the data only had in full ("Haugesund" for FK Haugesund, "Kitchee" for Kitchee SC).
+#    A bare name was left out where it is a town with a better-known club (Eindhoven, Tiraspol, Lviv, Yerevan),
+#    a country, an ordinary word, or the name of more than one club (Vitoria, Guarani, Radnicki, Besa, Uniao).
+#    Names written with ø, æ, ß or ı also get the plain-letter spelling (Tromso, Stabaek, Preussen Munster).
+Djurgarden|djurgardens
+Östers IF|osters
+Newcastle Jets FC|newcastle jets
+Bohemians 1905|bohemians praha
+Bengaluru FC|bengaluru
+Gillingham F.C.|new brompton
+Selangor F.C.|selangor
+IFK Goteborg|goteborg
+Austria Vienna|austria wien
+PEC Zwolle|zwolle
+FC Dynamo Moscow|dynamo moscow|dinamo moskva
+ŠK Slovan Bratislava|slovan bratislava
+Raja CA|raja
+NK Maribor|maribor
+SK Brann|brann
+FC Pyunik|pyunik
+Club Atlético Vélez Sarsfield|atletico velez sarsfield
+Al Sadd SC|al sadd
+FC Vaduz|vaduz
+FC Dinamo București|dinamo bucuresti|dinamo bucharest
+FC St. Gallen|st gallen
+FC Akhmat Grozny|akhmat grozny|terek grozny
+Esteghlal F.C.|esteghlal
+FC Lugano|lugano
+KV Mechelen|mechelen
+IF Elfsborg|elfsborg
+Guangzhou F.C.|guangzhou
+PFC Krylia Sovetov Samara|krylia sovetov samara|krylia sovetov
+FC Sion|sion
+PFC Levski Sofia|levski sofia
+FC Flora|flora tallinn
+FK Sarajevo|sarajevo
+FK Vojvodina|vojvodina|vojvodina novi
+Hammarby Fotboll|hammarby
+FC Astana|astana
+NK Lokomotiva Zagreb|lokomotiva zagreb|lokomotiva
+MŠK Žilina|zilina
+Beitar Jerusalem F.C.|beitar jerusalem
+Royal Antwerp FC|antwerp
+NK Osijek|osijek
+FC Chornomorets Odesa|chornomorets odesa
+FC Ural Yekaterinburg|ural sverdlovsk oblast
+Viking FK|viking
+St Mirren F.C.|saint mirren
+Videoton FC Fehérvár|videoton
+FK Vardar|vardar
+FC Nordsjælland|nordsj lland|nordsjaelland
+KF Tirana|tirana
+FC Torpedo Moscow|torpedo moscow
+Valletta F.C.|valletta
+FC Santa Coloma|santa coloma
+FC Luzern|luzern
+AS Trenčín|trencin
+FC Thun|thun
+Al Ain FC|al ain
+KF Skënderbeu|skenderbeu
+Bohemian F.C.|bohemian
+C.F. Os Belenenses|os belenenses
+FK Željezničar Sarajevo|zeljeznicar sarajevo
+1. FC Magdeburg|magdeburg
+FC Ararat Yerevan|ararat yerevan
+FC Shakhtyor Soligorsk|shakhtyor soligorsk|shakhtyor salihorsk|shakhtyor
+Wolfsberger AC|wolfsberger
+FC Zorya Luhansk|zorya luhansk
+FK Rabotnicki|rabotnicki
+Odense Boldklub|odense
+FC Amkar Perm|amkar perm
+IFK Norrköping|norrkoping
+Rio Ave F.C.|rio ave
+Royal Charleroi SC|royal charleroi|r charleroi
+KF Shkëndija|shkendija
+FC Alashkert|alashkert
+Östersunds FK|ostersunds
+Kasımpaşa S.K.|kas mpasa|kasimpasa
+FK Budućnost Podgorica|buducnost podgorica
+FC Slovan Liberec|slovan liberec
+FC Karpaty Lviv|karpaty lviv
+Helsingborgs IF|helsingborgs
+MKE Ankaragücü|ankaragucu
+Tokyo Verdy|yomiuri
+Auckland City FC|auckland city
+Shirak SC|shirak
+Shanghai Shenhua F.C.|shanghai shenhua|shanghai greenland shenhua
+Qabala İK|qabala|gabala
+FC Groningen|groningen
+FK Kukësi|kukesi
+Vålerenga Fotball|valerenga
+Odds BK|odd grenland
+Ulsan HD FC|ulsan hd|hyundai horang i|ulsan hyundai
+Kispest-Honvéd FC|kispest honved|budapest honved
+Rosario Central|atletico rosario central
+Club Atlético Lanús|atletico lanus|lanus
+FC Aktobe|aktobe
+FC Carl Zeiss Jena|carl zeiss jena
+FC Baník Ostrava|banik ostrava
+FC Metalist Kharkiv|metalist kharkiv
+Admira Wacker|admira wacker modling|admira wien
+CD Lugo|lugo|deportivo lugo
+Şamaxı FK|samax|samaxi|shamakhi|kesla|inter baku
+Pakhtakor FC|pakhtakor|pakhtakor tashkent
+C.D. Santa Clara|santa clara
+FC Astra Giurgiu|astra giurgiu
+MFK Ružomberok|ruzomberok
+FC Urartu|urartu|banants
+Sepahan S.C.|foolad mobarakeh sepahan
+Gil Vicente F.C.|gil vicente
+KF Teuta|teuta|teuta durres
+FK Mladá Boleslav|mlada boleslav
+FC Inter Turku|inter turku|international turku
+SK Sigma Olomouc|sigma olomouc
+FC Alania Vladikavkaz|alania vladikavkaz
+FC Milsami Orhei|milsami orhei|milsami|milsami ursidos
+Apollon Limassol FC|apollon limassol
+CS Universitatea Craiova|craiova
+Shanghai Port F.C.|shanghai port|sipg|shanghai sipg|shanghai haigang|shanghai dongya
+Busan IPark|saehan motors|pusan icons|pusan daewoo royals|daewoo royals|busan icons
+Pafos FC|pafos|paphos
+Sabah FK|sabah
+FC Dila Gori|dila gori
+FC Dynamo Brest|dynamo brest
+FC Dinamo City|dinamo city|dinamo tirana
+OFI Crete F.C.|ofi crete
+Cork City F.C.|cork city
+Wydad AC|wydad
+Club Athletico Paranaense|atletico paranaense
+FC Krasnodar|krasnodar
+Pohang Steelers|pohang atoms|pohang steel|pohang steel dolphins|pohang steel atoms
+U.D. Leiria|leiria
+Fredrikstad FK|fredrikstad
+Athlitiki Enosi Larissa F.C.|athlitiki enosi larissa|larissas
+OFK Bačka|backa|backa backa palanka
+NK Slaven Belupo|slaven belupo
+Al-Gharafa SC|al gharafa|al gharrafa
+FK Sutjeska Nikšić|sutjeska niksic
+SV Ried|ried
+FC Tobol|tobol
+JK Narva Trans|narva trans
+FC Seoul|lucky goldstar
+FC Neman Grodno|neman grodno
+Danubio F.C.|danubio
+Portimonense S.C.|portimonense|portimonense sporting
+SC Rheindorf Altach|rheindorf altach
+FC Gomel|homiel
+Club Universidad de Chile|universidad de chile
+Vejle Boldklub|vejle
+FC Khimki|khimki
+Randers FC|randers
+FC Volendam|volendam
+FC Shakhter Karagandy|shakhter karagandy|shakhtyor karaganda
+Birkirkara F.C.|birkirkara
+Gaziantep F.K.|gaziantep
+KF Laçi|laci
+SC Cambuur|cambuur|cambuur leeuwarden
+FC Emmen|emmen
+Shandong Taishan F.C.|shandong taishan
+KF Vllaznia|vllaznia|vllaznia shkoder
+1. FC Lokomotive Leipzig|lokomotive leipzig
+Al Masry SC|al masry
+Club Atlético Huracán|atletico huracan
+Esporte Clube Bahia|bahia
+Avaí FC|avai
+FC Tom Tomsk|tom tomsk
+KV Oostende|oostende
+NK Domžale|domzale
+Shelbourne F.C.|shelbourne
+Derry City F.C.|derry city
+Seongnam FC|seongnam|songnam ilhwa chungma|chionan ilhwa chunma|cheonan ilhwa chunma
+FC Iberia 1999|saburtalo
+Riga FC|riga
+Kalmar FF|kalmar
+Club Atlético Banfield|atletico banfield
+NK Inter Zaprešić|inter zapresic
+Club Universitario de Deportes|universitario de deportes
+Defensor Sporting|defensor
+FC Prishtina|prishtina
+FC Arsenal Tula|arsenal tula
+Al-Ettifaq Club|ettifaq
+FC Rapid București|rapid bucuresti
+IFK Mariehamn|mariehamn
+NK Široki Brijeg|siroki brijeg
+Tromsø IL|troms|tromso
+FK Čukarički|cukaricki
+Ross County F.C.|ross county
+SV Mattersburg|mattersburg
+Al Qadsiah FC|al qadsiah|qadsiah|al qadsiah saudi
+Anorthosis Famagusta FC|anorthosis famagusta
+1. FC Saarbrücken|saarbrucken
+Shabab Al Ahli Club|shabab al ahli|shabab alahli dubai|shabab al ahli dubai
+Club Deportivo Universidad Católica|deportivo universidad catolica
+KV Kortrijk|kortrijk
+FC Noah|artsakh
+NK Istra 1961|istra|istra pula
+FC Belshina Bobruisk|belshina bobruisk
+FC Torpedo-BelAZ Zhodino|torpedo belaz zhodino
+Asteras Tripolis F.C.|asteras tripoli
+FC Koper|koper
+Foolad F.C.|foolad|foolad khuzestan
+Esporte Clube Juventude|juventude
+CS Fola Esch|fola esch
+Göztepe S.K.|goztepe
+F.C. Arouca|arouca
+FC Lovech|lovech
+Aalesunds FK|aalesunds
+FC Oleksandriya|oleksandriya|oleksandria
+Győri ETO FC|gyori eto|gyori egyetertes torna osztaly
+Al Wahda FC|al wahda
+KFC Uerdingen 05|uerdingen
+Al Jazira Club|al jazira
+Mumbai City FC|mumbai city
+Hamilton Academical F.C.|hamilton academical
+Al Wasl F.C.|al wasl
+FC Hradec Králové|hradec kralove
+Halmstads BK|halmstads
+Lyngby Boldklub|lyngby
+PFC Slavia Sofia|slavia sofia
+Khazar Lankaran FK|khazar
+Beijing Guoan F.C.|beijing guoan|beijing|beijing sinobo guoan
+Goiás Esporte Clube|goias
+1. FC Slovácko|slovacko|synot
+FC Petržalka|petrzalka|artmedia petrzalka
+Flamurtari FC|flamurtari
+Al Duhail SC|al duhail
+FC Rotor Volgograd|rotor volgograd
+F.C. Famalicão|famalicao
+FC Lokomotiv Sofia|lokomotiv sofia|lokomotiv 1929 sofia
+Figueirense FC|figueirense
+ASC Oțelul Galați|otelul galati
+PFC Beroe Stara Zagora|beroe stara zagora
+FC Winterthur|winterthur
+FK Zeta|zeta|zeta golubovci
+Hapoel Haifa F.C.|hapoel haifa
+FC Lahti|lahti
+FC Viitorul Constanța|viitorul constanta
+FC Differdange 03|differdange
+SS Juve Stabia|juve stabia
+FC Aarau|aarau
+CD Mirandés|mirandes|deportivo mirandes
+Lierse SK|lierse|k lierse
+FK Teplice|teplice
+FC DAC 1904 Dunajská Streda|dac 1904 dunajska streda
+FC Ordabasy|ordabasy|ordabasy shymkent
+FK TSC|fudbalski klub topolya|backa topola
+FC Gandzasar Kapan|gandzasar kapan
+FC Torpedo Kutaisi|torpedo kutaisi
+C.D. Tondela|tondela
+FCI Tallinn|infonet
+FC Ballkani|ballkani
+FC Orenburg|orenburg|gazovik orenburg
+Al Fateh SC|al fateh
+FC Zürich|zurich
+Coritiba Foot Ball Club|coritiba foot ball|coritiba
+Club Atlético Colón|atletico colon
+Glentoran F.C.|glentoran
+Vasas SC|vasas
+Örebro SK|orebro
+US Boulogne|boulogne
+AC Reggiana 1919|reggiana|reggio emilia|reggio audace
+AC Arlésien|arlesien|arles
+Hamrun Spartans F.C.|hamrun spartans|amrun spartans
+Niteroiense FC|niteroiense
+Tre Fiori FC|tre fiori
+Red Bull Bragantino|atletico bragantino
+Nuova Ternana 1925|nuova ternana|ternana|ternana unicusano
+S.C. Olhanense|olhanense
+FC Bunyodkor|bunyodkor
+FC Dacia Chișinău|dacia chisinau
+FC Ararat-Armenia|ararat armenia
+PFC Sochi|sochi
+Almere City FC|almere city
+FC Irtysh Pavlodar|irtysh pavlodar
+Floriana F.C.|floriana
+Atromitos F.C.|atromitos
+Viborg FF|viborg
+Crusaders F.C.|crusaders
+FC Shinnik Yaroslavl|shinnik yaroslavl
+Kapaz PFK|kapaz
+Montevideo Wanderers F.C.|montevideo wanderers
+FC Progrès Niederkorn|progres niederkorn|progres niedercorn
+Dumbarton F.C.|dumbarton
+Chemnitzer FC|chemnitzer
+São Caetano Futebol|sao caetano
+Stabæk Fotball|stab k|stabaek
+SC Preußen Münster|preu en munster|preussen munster
+Kitchee SC|kitchee
+FC Unirea Urziceni|unirea urziceni
+AC Bellinzona|bellinzona
+FK Liepāja|liepaja|liepaja mogo
+Cape Town Spurs F.C.|cape town spurs
+F.C. Nassaji Mazandaran|nassaji mazandaran
+Mantova 1911|mantova
+SK Beveren|beveren
+FC Zestaponi|zestaponi
+FC Cartagena|cartagena
+CS Sedan Ardennes|sedan ardennes|sportif sedan ardennes
+AD Alcorcón|alcorcon
+FC Lusitanos|lusitanos
+Club Deportivo Palestino|deportivo palestino
+Bnei Yehuda Tel Aviv F.C.|bnei yehuda tel aviv
+FC Baltika Kaliningrad|baltika kaliningrad
+Knattspyrnudeild Keflavík|keflavik
+FC Volyn Lutsk|volyn lutsk
+Kyoto Sanga FC|kyoto sanga
+Enyimba F.C.|enyimba|enyimba international
+Ceará Sporting Club|ceara
+Fatih Karagümrük S.K.|fatih karagumruk
+PFC Cherno More Varna|cherno more varna
+Sumgayit FK|sumgayit
+FC Wacker Innsbruck|wacker innsbruck
+Dalkurd FF|dalkurd
+SC Fortuna Köln|fortuna koln
+FK Jelgava|jelgava
+Myllykosken Pallo −47|myllykosken pallo
+VfL Osnabrück|osnabruck
+FC Petrocub Hîncești|petrocub hincesti|petrocub
+Marsaxlokk F.C.|marsaxlokk
+FC Metalurgi Rustavi|metalurgi rustavi|olimpi rustavi
+Maccabi Netanya F.C.|maccabi netanya
+FC Vaslui|vaslui
+FK Viktoria Žižkov|viktoria zizkov
+Zira FK|zira
+FC Olimpik Donetsk|olimpik donetsk
+Criciúma Esporte Clube|criciuma
+Varese FC|varese
+FC Sioni Bolnisi|sioni bolnisi
+US Alessandria Calcio 1912|alessandria
+FC VSS Košice|vss kosice
+FC Zbrojovka Brno|zbrojovka brno
+FK Haugesund|haugesund
+Drogheda United F.C.|drogheda united
+FC Bălți|balti|zaria balti|olimpia balti
+Hartlepool United F.C.|hartlepool
+Ulisses FC|ulisses
+KF Besa Kavajë|besa kavaje
+FK Rudar Pljevlja|rudar pljevlja
+Hapoel Ironi Kiryat Shmona F.C.|hapoel ironi kiryat shmona|ironi kiryat shmona
+FK Dečić|decic
+FK Sileks|sileks
+FK Radnički Niš|radnicki nis
+FC Slavia Mozyr|slavia mozyr
+OFK Titograd|titograd|mladost podgorica
+Sliema Wanderers F.C.|sliema wanderers
+KF Egnatia|egnatia
+Valmiera FC|valmiera
+FC Altyn Asyr|altyn asyr
+Al Taawoun FC|al taawoun|al taawon
+FK Dukla Prague|dukla prague|dukla praha
+Nea Salamis Famagusta FC|nea salamis famagusta|nea salamina famagusta
+FC Rostov|rostov
+Johor Darul Ta'zim F.C.|johor darul tazim
+Club Atlético Tigre|atletico tigre
+FK Spartak Subotica|spartak subotica
+Buriram United F.C.|buriram united
+Zhejiang Professional F.C.|zhejiang professional|zhejiang|hangzhou greentown
+Åtvidabergs FF|atvidabergs
+SSV Jahn Regensburg|jahn regensburg|regensburg|jahn
+Zob Ahan Esfahan F.C.|zob ahan
+Bala Town F.C.|bala town
+Al-Arabi SC|al arabi
+SV Wehen Wiesbaden|wehen wiesbaden
+Sharjah FC|sharjah|al sharjah
+AC Horsens|horsens
+Atlético Clube Goianiense|goianiense
+FK Mogren|mogren
+US Ben Guerdane|ben guerdane
+FC Saturn Ramenskoye|saturn ramenskoye|leon saturn|saturn moscow oblast
+US Catanzaro 1929|catanzaro
+Jeju SK FC|jeju|bucheon yukong
+Odisha FC|odisha|delhi dynamos
+Al-Fayha Club|al fayha|al feiha
+Asante Kotoko S.C.|asante kotoko|kumasi asante kotoko
+Iraklis F.C.|iraklis|iraklis thessaloniki
+AS Cittadella|cittadella
+Gefle IF|gefle
+FC Kuressaare|kuressaare
+SV Sandhausen|sandhausen
+Casale FBC|casale
+FK Inter Bratislava|inter bratislava
+SS Folgore Falciano Calcio|folgore falciano
+FC Nitra|nitra
+Barry Town United F.C.|barry town united|barry town
+FC Dordoi Bishkek|dordoi bishkek|dordoi dynamo
+FC Zlín|zlin|trinity zlin|fastav zlin
+PFC Lokomotiv Plovdiv|lokomotiv plovdiv
+FC Samtredia|samtredia
+SC Telstar|telstar
+Talleres de Córdoba|atletico talleres
+FC Dordrecht|dordrecht
+Neftçi PFK|neftchi baku
+FK Sūduva|suduva
+Ítróttarfelag Fuglafjarðar|fuglafj r ur|fuglafj rdur|fuglafjordur
+Al-Wakrah SC|al wakrah
+Hallescher FC|hallescher
+KF Renova|renova
+Accra Hearts of Oak S.C.|accra hearts of oak
+Waterford F.C.|waterford|waterford united
+FC Yenisey Krasnoyarsk|yenisey krasnoyarsk
+Tianjin Jinmen Tiger F.C.|tianjin jinmen tiger
+SC Austria Lustenau|austria lustenau
+PFC Spartak Nalchik|spartak nalchik
+JK Sillamäe Kalev|sillamae kalev
+Xanthi F.C.|xanthi
+FK Napredak Kruševac|napredak krusevac
+Quilmes Atlético Club|quilmes atletico|quilmes
+Aurora Pro Patria 1919|aurora pro patria
+CD Alcoyano|alcoyano|deportivo alcoyano
+NK Rudar Velenje|rudar velenje
+FK Pelister|pelister
+Maccabi Petah Tikva F.C.|maccabi petah tikva
+Newtown A.F.C.|newtown
+Sandefjord Fotball|sandefjord
+Paksi FC|paksi
+Enosis Neon Paralimni FC|enosis neon paralimni
+FC Taraz|taraz
+Falkenbergs FF|falkenbergs
+Sarpsborg 08 FF|sarpsborg
+Puskás Akadémia FC|puskas akademia
+FK Riteriai|riteriai|trakai
+FK Panevėžys|panevezys
+FC Hegelmann|hegelmann
+Arema F.C.|arema
+Al-Muharraq SC|al muharraq
+FK Makedonija G.P.|makedonija gp|makedonija gjorce petrov
+Altay S.K.|altay
+Hanoi FC|hanoi|hanoi t and t|ha noi t and t|ha noi
+FK Dukla Banská Bystrica|dukla banska bystrica
+FC Locomotive Tbilisi|locomotive tbilisi|lokomotivi tbilisi
+C.D. Feirense|desportivo feirense
+SD Ponferradina|ponferradina
+First Vienna FC|first vienna
+HNK Cibalia|cibalia
+F.C. United of Manchester|united of manchester
+FC Atyrau|atyrau
+FC Kaisar|kaysar
+FK Senica|senica
+Kapfenberger SV|kapfenberger|kapfenberg
+IF Brommapojkarna|brommapojkarna
+FK Rad|rad belgrade
+Stade Lavallois|stade lavallois mayenne
+Al Wehda FC|al wehda
+FC Gifu|gifu
+Paraná Clube|parana
+FC Vitebsk|vitebsk
+NK Čelik Zenica|celik zenica
+FC Den Bosch|den bosch
+Ehime FC|ehime
+Clyde F.C.|clyde
+Tochigi SC|tochigi|tochigi soccer
+FC Südtirol|sudtirol|suedtirol|south tyrol|alto adige|sudtirol alto adige
+F.C. Vizela|vizela
+University College Dublin A.F.C.|university college dublin
+FC Machida Zelvia|machida zelvia
+Tartu JK Tammeka|tammeka tartu
+FC Istiklol|istiklol
+FK Banga Gargždai|banga gargzdai
+Ars et Labor Ferrara Calcio|ars et labor ferrara
+FC Džiugas Telšiai|dziugas
+Clube Náutico Capibaribe|nautico capibaribe
+Club Deportivo El Nacional|deportivo el nacional
+Unión de Santa Fe|atletico union
+Wuppertaler SV|wuppertaler
+Gwangju FC|gwangju
+FC Rot-Weiß Erfurt|rot wei erfurt|rot weiss erfurt
+Al-Shorta SC|al shorta
+AS Vita Club|vita kinshasa|vita club kinshasa
+Club Bolívar|bolivar
+NK Varaždin|varazdin|varteks|varazdin sn
+FK Teteks|teteks
+FSV Zwickau|zwickau
+Al-Faisaly SC|al faisaly
+FC Daugava|daugava daugavpils
+Balzan F.C.|balzan
+FCV Farul Constanța|farul constanta
+Hebei F.C.|hebei
+HIFK Fotboll|hifk
+KF Bylis|bylis|bylis ballsh
+FC Nizhny Novgorod|nizhny novgorod|olimpiyets nizhny novgorod
+KF Shkupi|shkupi
+FC Kolos Kovalivka|kolos kovalivka
+SG Wattenscheid 09|wattenscheid
+Sogndal Fotball|sogndal|sogndal idrettslag
+Gimcheon Sangmu FC|gimcheon sangmu
+FC WIT Georgia|wit georgia
+NK Zadar|zadar
+FC Kryvbas Kryvyi Rih|kryvbas kryvyi rih
+FC Universitatea Cluj|universitatea cluj
+FK Olimpik|olimpik sarajevo
+FK Sloboda Tuzla|sloboda tuzla
+Saipa F.C.|saipa
+HNK Šibenik|sibenik
+FK Metalurg Skopje|metalurg skopje
+SK Dynamo České Budějovice|dynamo ceske budejovice
+Greenock Morton F.C.|greenock morton|morton
+Ethnikos Achna FC|ethnikos achna
+SC Sète|sete|setois
+FK Novi Pazar|novi pazar
+Coleraine F.C.|coleraine
+Huachipato FC|deportivo huachipato
+Casa Pia A.C.|casa pia
+Raith Rovers F.C.|raith rovers
+F.C. Penafiel|penafiel
+Ismaily SC|ismaily
+IK Sirius Fotboll|sirius
+Connah's Quay Nomads F.C.|connahs quay nomads|gap connahs quay|gap connahs quay nomads
+Muangthong United F.C.|muangthong united
+FC Desna Chernihiv|desna chernihiv
+Erzurumspor F.K.|erzurumspor
+FK TransINVEST|transinvest
+FK Jonava|lietava jonava
+FK Nevėžis|nevezis|nevezis kedainiai
+FC Schaffhausen|schaffhausen
+1. FC Tatran Prešov|tatran presov
+CF Fuenlabrada|fuenlabrada
+Lucchese Calcio|lucchese|sporting lucchese|lucca
+C.D. Jorge Wilstermann|jorge wilstermann|deportivo jorge wilstermann
+FC 08 Homburg|08 homburg
+Aberystwyth Town F.C.|aberystwyth town
+Akademisk Boldklub|akademisk|polyteknisk
+AC Libertas|libertas
+GFK Pobeda|pobeda
+Thể Công–Viettel FC|viettel
+Changchun Yatai F.C.|changchun yatai
+Chennaiyin FC|chennaiyin
+CS Pandurii Târgu Jiu|pandurii targu jiu
+Club Sol de América|sol de america
+FC Encamp|encamp
+JK Tallinna Kalev|tallinna kalev|kalev tallinn
+FC Struga|struga
+East Bengal FC|east bengal
+FC ViOn Zlaté Moravce|vion zlate moravce|zlate moravce
+FC Blau-Weiß Linz|blau wei linz|blau weiss linz
+Syrianska FC|syrianska|suryoyo
+FC Politehnica Timișoara|politehnica timisoara
+FC Zhenis|zhenis
+FC Naftan Novopolotsk|naftan novopolotsk
+Pontevedra CF|pontevedra
+FC Neftchi Fergana|neftchi fergana
+AFC Eskilstuna|eskilstuna
+Bray Wanderers F.C.|bray wanderers
+HNK Gorica|gorica
+Umm Salal SC|umm salal
+FC Chikhura Sachkhere|chikhura sachkhere
+Caracas F.C.|caracas
+Dalian Shide F.C.|dalian shide|dalian wanda
+CS Sfaxien|sfaxien
+Hapoel Petah Tikva F.C.|hapoel petah tikva
+F.C. Ashdod|ashdod
+Degerfors IF|degerfors
+Matsumoto Yamaga FC|matsumoto yamaga
+FC Nasaf|nasaf
+Atlético Morelia|deportivo morelia
+KF Trepça '89|trepca
+FK Mladost Lučani|mladost lucani
+FK Palanga|palanga
+Llanelli Town A.F.C.|llanelli town|llanelli|llanelly
+FK Příbram|pribram
+AC Oulu|oulu
+Shuvalan FK|shuvalan
+BFC Daugavpils|daugavpils
+FC Zhetysu|zhetysu
+Gangwon FC|gangwon
+US Grosseto 1912|grosseto
+Cowdenbeath F.C.|cowdenbeath
+Chamois Niortais FC|chamois niortais
+UD Ibiza|ibiza
+Wuhan Three Towns F.C.|wuhan three towns
+Hafia FC|hafia
+SV Grödig|grodig
+CR Belouizdad|belouizdad
+Assyriska FF|assyriska
+FK Jagodina|jagodina
+FF Jaro|jaro
+FK Borac 1926|borac cacak
+Istres FC|istres ouest provence
+FC Argeș Pitești|arges
+Hvidovre IF|hvidovre
+FC Tskhinvali|tskhinvali
+FC Dnepr Mogilev|dnepr mogilev
+FK Radnik Bijeljina|radnik bijeljina
+FC SKA-Khabarovsk|ska khabarovsk|ska energiya khabarovsk
+FC Okzhetpes|okzhetpes
+Calcio Lecco 1912|lecco
+Bryne FK|bryne
+C.D. Olimpia|deportivo olimpia
+FK Auda|auda
+Mjøndalen IF Fotball|mj ndalen|mjondalen
+FC Botoșani|botosani
+Baniyas Club|baniyas
+Finn Harps F.C.|finn harps
+F.C. Alverca|alverca
+Saint George SC|saint george
+Apollon Smyrnis F.C.|apollon smyrnis
+Al-Hazem FC|al hazem
+CS Grevenmacher|grevenmacher
+SS Arezzo|arezzo
+Portadown F.C.|portadown
+FC SKA Rostov-on-Don|ska rostov on don
+Al-Khor SC|al khor
+Al-Talaba SC|al talaba|talaba
+1. Wiener Neustädter SC|wiener neustadter|wiener neustadt|magna wiener neustadt
+Al-Zawraa SC|al zawraa
+Envigado F.C.|envigado
+PAS Tehran F.C.|pas tehran
+Mosta F.C.|mosta
+Airdrieonians F.C.|airdrieonians|airdrie united
+AC Juvenes/Dogana|juvenes dogana
+PAS Lamia 1964|pas lamia
+NK Rudeš|rudes
+Neom SC|neom|al suqoor
+FK Babrungas Plungė|babrungas plunge
+Airbus UK Broughton F.C.|airbus uk broughton
+FC Pune City|pune city
+Malavan F.C.|malavan
+FC Brașov|brasov
+CD Eldense|eldense|deportivo eldense
+Western United FC|western melbourne
+C.A. Bella Vista|bella vista|atletico bella vista
+USD Novese|novese
+FC La Chaux-de-Fonds|la chaux de fonds
+Yverdon-Sport FC|yverdon
+O'Higgins F.C.|ohiggins|deportivo ohiggins
+Platanias F.C.|platanias|platanias chania|platania
+Gold Coast United FC|gold coast united
+FK Lovćen|lovcen
+Galway United F.C.|galway united
+FK Apolonia|apolonia
+Skála ÍF|skala
+FCV Dender EH|verbroedering dender eendracht hekelgem
+FC Politehnica Iași|politehnica iasi
+FC Fakel Voronezh|fakel voronezh
+FK Čelik Nikšić|celik niksic
+Bnei Sakhnin F.C.|ihud bnei sakhnin
+FC Martigues|martigues
+Dempo SC|dempo
+BG Pathum United F.C.|bg pathum united|bangkok glass
+Paykan F.C.|paykan
+South Melbourne FC|south melbourne
+Tampines Rovers FC|tampines rovers|bg tampines rovers
+FC Tirol Innsbruck|tirol innsbruck
+FC Sachsen Leipzig|sachsen leipzig
+Kavala F.C.|kavala|kavalas
+Oriente Petrolero|deportivo oriente petrolero
+FC Abdysh-Ata|abdysh ata
+Al-Wehdat SC|al wehdat
+FC Gagra|gagra
+FK Hajduk Kula|hajduk kula
+Gżira United F.C.|gzira united
+Fukushima United FC|fukushima united
+FC SKA-1938 Minsk|ska 1938 minsk|enierhietyk bdu minsk
+FK Radnički 1923|radnicki kragujevac
+Bali United F.C.|bali united
+FC Košice|kosice
+FC Rukh Lviv|rukh lviv|rukh vynnyky
+Tianjin Tianhai F.C.|tianjin tianhai
+Kristiansund BK|kristiansund
+FK Mornar|mornar
+FK Železiarne Podbrezová|zeleziarne podbrezova
+OFK Petrovac|petrovac
+FBC Melgar|melgar
+Sabail FK|sabail|s bail
+Gretna F.C.|gretna
+SK Austria Kärnten|austria karnten
+Al-Sailiya SC|al sailiya
+Skeid Fotball|skeid
+NK Triglav Kranj|triglav kranj
+Al-Shamal SC|al shamal
+Trelleborgs FF|trelleborgs
+Borussia Neunkirchen|neunkirchen
+CS Gaz Metan Mediaș|gaz metan medias
+CD Atlético Baleares|atletico baleares|deportivo atletico baleares
+Jönköpings Södra IF|jonkopings sodra
+Brynäs IF|brynas
+FC Liefering|liefering
+Jaguares F.C.|chiapas
+Old Etonians F.C.|old etonians
+CF Reus Deportiu|reus deportiu
+FK Voždovac|vozdovac
+FK Obilić|obilic|obilic belgrade
+Lion City Sailors FC|lion city sailors|home united
+Dalian Professional F.C.|dalian professional|dalian yifang|dalian aerbin
+Guangzhou City F.C.|guangzhou city
+FK Zemun|zemun
+KS Kastrioti|kastrioti
+Chonburi F.C.|chonburi
+FK Metta|metta
+Phnom Penh Crown FC|phnom penh crown
+FC Dynamo Makhachkala|dynamo makhachkala
+Al-Riyadh SC|al riyadh
+Club Blooming|blooming
+Prestatyn Town F.C.|prestatyn town
+Luftëtari FC|luftetari
+FK Javor Ivanjica|javor ivanjica|javor matis
+Herfølge Boldklub|herf lge|herfolge
+Ajman Club|ajman
+FC Fredericia|fredericia
+Yangon United F.C.|yangon united
+St Joseph's F.C.|st josephs|st joseph
+MFK Zemplín Michalovce|zemplin michalovce
+Preah Khan Reach Svay Rieng FC|preah khan reach svay rieng|svay rieng|preah khan reach
+Panthrakikos F.C.|panthrakikos
+Damac Club|damac
+Daegu FC|daegu
+NorthEast United FC|northeast united
+Union Sportive Créteil Football|creteil lusitanos
+FC Voluntari|voluntari
+Deportes Magallanes|deportivo magallanes
+Arbroath F.C.|arbroath
+Song Lam Nghe An FC|song lam nghe an
+Port F.C.|singhtarua
+Police Tero F.C.|police tero|police tebrau|bec tero sasana
+A.O. Kerkyra|kerkyra
+FC AP Brera Strumica|ap brera strumica
+Beijing Chengfeng F.C.|beijing chengfeng|guizhou renhe
+Macarthur FC|macarthur|macarthur south west united
+FK Arkadag|arkadag
+SC Veendam|veendam
+FC Chiasso|chiasso
+FK Metalac Gornji Milanovac|metalac gornji milanovac
+Boldklubben af 1893|93 copenhagen
+NK IB 1975 Ljubljana|ib 1975 ljubljana|interblock
+KF Elbasani|elbasani
+Vannes OC|vannes olympique
+Carmarthen Town A.F.C.|carmarthen town
+CD Badajoz|badajoz|deportivo badajoz
+RWDM Brussels FC|rwdm brussels|molenbeek brussels strombeek|molenbeek brussels
+FC Domagnano|domagnano
+FK Tauras Tauragė|tauras taurage
+Kilikia FC|kilikia
+FC Sogdiana|sogdiana
+Varzim S.C.|varzim
+US Quevilly-Rouen Métropole|quevilly rouen metropole|quevilly|quevilly rouen
+Thanh Hoa FC|thanh hoa|flc thanh hoa
+Royal Engineers A.F.C.|royal engineers
+Cosenza Calcio|cosenza
+Shenzhen F.C.|shenzhen|shenzhen ruby
+FC KAMAZ Naberezhnye Chelny|kamaz naberezhnye chelny
+Horoya AC|horoya
+NK Hrvatski Dragovoljac|hrvatski dragovoljac
+FC Avenir Beggen|avenir beggen
+FK Tomori|tomori
+Longford Town F.C.|longford town
+Paysandu Sport Club|paysandu
+Simba S.C.|simba
+Londrina Esporte Clube|londrina
+FK Sloga Jugomagnat|sloga jugomagnat
+Al-Khaleej FC|al khaleej|khaleej
+Cardiff Met F.C.|cardiff metropolitan university
+FC Trapani 1905|trapani
+Chiangrai United F.C.|chiangrai united
+Ljungskile SK|ljungskile
+Hønefoss BK|h nefoss|honefoss
+Al Merrikh SC|al merrikh
+AC Legnano|legnano
+AEL Kalloni F.C.|ael kalloni|kalloni
+Ahal FK|ahal
+FK Radnik Surdulica|radnik surdulica
+Lorca FC|lorca
+NK Krško Posavje|krsko posavje
+FC Isloch Minsk Raion|isloch minsk raion|islac
+Henan F.C.|henan
+SC Gjilani|gjilani
+FK Leotar|leotar
+FC Akzhayik|akzhayik
+Kagoshima United FC|kagoshima united
+Al Shabab Al Arabi Club|al shabab al arabi
+Brasiliense FC|brasiliense
+SS Murata|murata
+SC Faetano|faetano
+FC Stahl Linz|stahl linz
+FK Tuzla City|tuzla city|sloga simin han
+Volos F.C.|volos
+Carrarese Calcio 1908|carrarese
+FC Biel-Bienne|biel bienne
+FK Vėtra|vetra
+SV River Plate Aruba|river plate aruba
+FC AGMK|agmk|olmaliq
+Al-Riffa SC|al riffa|riffa
+FC Sportul Studențesc București|sportul studentesc bucuresti
+Hobro IK|hobro
+Becamex Ho Chi Minh City FC|becamex ho chi minh city|becamex binh duong
+Blackburn Olympic F.C.|blackburn olympic
+Rah Ahan Tehran F.C.|rah ahan tehran|rah ahan
+Tarxien Rainbows F.C.|tarxien rainbows
+Cong An Ho Chi Minh City FC|cong an ho chi minh city
+Club Olimpo|olimpo
+SC Toulon|toulon
+C.S. Cartaginés|cartagines
+Paulista Futebol Clube|paulista
+Treze Futebol Clube|treze
+FK Bokelj|bokelj
+FK Rudar Prijedor|rudar prijedor
+FK Horizont Turnovo|horizont turnovo
+IK Brage|brage
+PNG Hekari FC|png hekari
+Sriwijaya F.C.|sriwijaya
+SK Jugoslavija|jugoslavija
+Dungannon Swifts F.C.|dungannon swifts
+KS Lushnja|lushnja
+FK Slavija Sarajevo|slavija sarajevo|slavija istocno sarajevo
+Alloa Athletic F.C.|alloa athletic
+Kano Pillars F.C.|kano pillars
+Lommel SK|lommel
+KF Llapi|llapi
+Cefn Druids A.F.C.|cefn druids|newi cefn druids
+MFK Karviná|karvina|okd karvina
+FK Bregalnica Štip|bregalnica stip
+Sanat Naft Abadan F.C.|sanat naft abadan|sanat naft
+CF Rayo Majadahonda|rayo majadahonda
+Mirassol Futebol Clube|mirassol
+Club Real Potosí|real potosi|bamin real potosi
+Al-Karamah SC|al karamah
+Al Ittihad Ahli of Aleppo SC|al ittihad ahli of aleppo|ahli of aleppo
+KF Milano Kumanovë|milano kumanove|milano kumanovo
+Rimini Calcio S.S.D.|rimini
+FC Neftekhimik Nizhnekamsk|neftekhimik nizhnekamsk
+ACF Gloria Bistrița|gloria progresul bistrita
+FC Kärnten|karnten
+Al-Hussein SC|al hussein
+FK Pardubice|pardubice
+Port Talbot Town F.C.|port talbot town
+Araks Ararat FC|araks ararat
+FK Smederevo 1924|smederevo
+Ratchaburi F.C.|ratchaburi|ratchaburi mitr phol
+FC Dinamo-Auto Tiraspol|dinamo auto tiraspol
+Liaoning F.C.|liaoning|liaoning whowin
+Renofa Yamaguchi FC|renofa yamaguchi
+SC Sagamihara|sagamihara
+FK Šilas Kazlų Rūda|silas kazlu ruda
+FC Gueugnon|gueugnon
+Ashanti Gold S.C.|ashanti gold
+SD Amorebieta|amorebieta
+FK Modriča|modrica
+Geylang International FC|geylang international|geylang united
+Gor Mahia F.C.|gor mahia
+Shamkir FC|shamkir
+FC Aşgabat|asgabat
+MFK Skalica|skalica
+FC Mulhouse|mulhouse
+FC Akron Tolyatti|akron tolyatti
+VfB Lübeck|lubeck
+Maccabi Ironi Ashdod F.C.|maccabi ironi ashdod
+FC Viktoria Köln|viktoria koln
+FC Sfîntul Gheorghe|sfintul gheorghe
+Bangu Atlético Clube|bangu atletico
+Barakaldo CF|barakaldo
+Afan Lido F.C.|afan lido
+FC Ryukyu|ryukyu|ryukyu okinawa
+FC Suðuroy|su uroy|suduroy
+Simurq PIK|simurq
+FC Smorgon|smorgon|smarhon
+FC Vado|vado
+FC Mikashevichi|mikashevichi|granit mikashevichi
+Churchill Brothers FC|churchill brothers
+Cerro Largo F.C.|cerro largo
+FK Sloboda Užice|sloboda uzice
+C.D. Primeiro de Agosto|primeiro de agosto|desportivo primeiro de agosto
+CS Concordia Chiajna|concordia chiajna
+FC Juniors OÖ|juniors oo|pasching
+FC Besa Peja|besa peja
+Stenhousemuir F.C.|stenhousemuir
+Cwmbrân Town A.F.C.|cwmbran town
+Sanat Mes Kerman F.C.|sanat mes kerman|mes kerman
+Erbil SC|erbil
+Mezőkövesdi SE|mezokovesdi|mezokovesd zsory
+Hoang Anh Gia Lai FC|hoang anh gia lai
+Egaleo F.C.|egaleo
+Safa SC|safa|al safa
+Hapoel Ramat Gan Givatayim F.C.|hapoel ramat gan givatayim
+Ravenna FC|ravenna
+Shooting Stars S.C.|shooting stars
+Vila Nova Futebol Clube|vila nova
+ENPPI SC|enppi
+Ards F.C.|ards
+Al Ittihad Alexandria Club|al ittihad alexandria
+S.D. Aucas|aucas
+Al-Nahda Club|al nahda
+FC Alay|alay
+NK Veres Rivne|veres rivne
+Al-Seeb Club|seeb
+# 6. The names people use for clubs the data writes another way, and a few the data has no answer for.
+#    A town that is the name of one club and no better-known one counts for that club (Tokyo, Seoul, Lviv).
+manchester united|manchester united women|manchester united wfc|muwfc
+Raja CA|raja casablanca
+Wydad AC|wydad casablanca
+C.D. Olimpia|olimpia honduras|olimpia tegucigalpa
+Club Olimpia|olimpia asuncion|olimpia paraguay
+Vitória F.C.|vitoria setubal|setubal
+Esporte Clube Vitória|vitoria|vitoria bahia
+Guarani FC|guarani|guarani campinas
+Club Guaraní|guarani asuncion
+Club Deportivo Universidad Católica|universidad catolica|u catolica
+Club de Gimnasia y Esgrima La Plata|gimnasia la plata|gimnasia
+Godoy Cruz Antonio Tomba|godoy cruz
+Club Atlético Colón|colon|colon santa fe
+Unión de Santa Fe|union santa fe
+Royal Charleroi SC|charleroi|sporting charleroi
+Lyn Fotball|lyn
+Stade Lavallois|laval
+Associação Chapecoense de Futebol|chapecoense
+Bangu Atlético Clube|bangu
+FC 08 Homburg|homburg
+SSV Ulm 1846|ulm|ssv ulm
+MTK Budapest FC|mtk budapest
+Tractor S.C.|tractor
+CF Reus Deportiu|reus
+Racing Club de France Football|racing club de france
+Clube do Remo|remo
+Kigwancha Sports Club|kigwancha
+April 25 Sports Club|april 25
+Talleres de Córdoba|talleres|talleres cordoba
+Vannes OC|vannes
+Espérance Sportive de Tunis|esperance
+Heracles Almelo|heracles
+Club Atlético Huracán|huracan
+Club Atlético Banfield|banfield
+Associação Atlética Ponte Preta|ponte preta
+Pau FC|pau
+Atlético Petróleos de Luanda|petro de luanda|petro luanda|petro atletico
+Chamois Niortais FC|niort
+Rodez AF|rodez
+USL Dunkerque|dunkerque|dunkirk
+Union Sportive Créteil Football|creteil|us creteil
+bodo glimt|bodo|glimt
+FC Tokyo|tokyo
+FC Seoul|seoul
+FC Lviv|lviv
+FC Yerevan|yerevan
+Yokohama FC|yokohama
+FC Flora|flora
+FC Haka|haka
+IK Start|start
+Odds BK|odd
+TP Mazembe|mazembe
+Yokohama F. Marinos|marinos|yokohama marinos
+Ulsan HD FC|ulsan
+Atlético Nacional|nacional medellin|atletico nacional medellin
+Atlético Junior|junior barranquilla|junior de barranquilla
+AD Ceuta|ceuta
+FC Annecy|annecy
+SV Babelsberg 03|babelsberg|babelsberg 03
+Bourg-Péronnas|bourg en bresse peronnas
+Cultural Leonesa|cultural y deportiva leonesa
+Erzgebirge Aue|aue
+US Orléans|orleans
+SC Verl|verl
+SV Meppen|meppen
+Wacker Burghausen|burghausen
+Hednesford Town
+Spennymoor Town
+Stalybridge Celtic
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+#
+# 1. Other clubs' names that sat under a famous club (each club gets its own answer under [add]).
+manchester united|cambridge united fc|carlisle united fc|colchester united fc|ayr united fc|southend united fc|torquay united fc|boston united fc|maidstone united fc|sutton united fc|cufc|cambridge united football club|cambridge united|cambridge|cumbrians|carlisle united football club|carlisle united|carlisle|colchester united football club|colchester united|colchester|honest men|ayr united football club|ayr united|aufc|ayr|southend united|shrimpers|southend|southend united football club|tufc|torquay united football club|torquay united|gulls|torquay|boston united football club|boston united|bufc|boston|stones|maidstone united football club|maidstone united|maidstone|sutton united football club|sutton united|sutton
+liverpool|barnsley fc|crawley town fc|cliftonville fc|livingston fc|csd municipal|limerick fc|larne fc|tykes|barnsley st peters|barnsley football club|ctfc|crawley town football club|crawley town|crawley|cliftonville football and athletic club|cfac|cliftonville|livingston football club|livi|livingston|devils|limerick football club|limerick|larne football club|larne
+manchester city|bangor city fc|york city fc|bangor city football club|bangor city|bcfc|bangor|minstermen|york city football club|ycfc|york city|york
+chelsea|chesterfield fc|spireites|chesterfield football club|chesterfield
+southampton|st johnstone fc|st patricks athletic fc|new saints fc|st johnstone football club|st johnstone|sjfc|st pats|st patricks athletic football club|st patricks athletic|spafc|st patricks|pats|tnsfc|new saints|tns
+brentford|barnet fc|barnet football club|barnet
+hearts|melbourne city fc|melbourne heart football club|melbourne heart|city blues|melbourne heart fc|melbourne city|melbourne city football club|city boys
+middlesbrough|stevenage fc|stevenage football club|stevenage borough fc|stevenage borough|sbfc|stevenage
+leicester city|lincoln city fc|imps|lincoln city football club|lincoln
+toronto fc|tamworth fc|lambs|tamworth football club|tamworth
+athletic bilbao|dunfermline athletic fc|pars|dunfermline athletic football club|dunfermline athletic|dafc|dunfermline
+celtic|bloemfontein celtic fc|bloemfontein celtic football club|bloemfontein celtic
+club america|america futebol clube|america mg|america mineiro|america rn|america de natal
+nacional|cd nacional|nacional da madeira|clube desportivo nacional
+river plate|river plate montevideo
+bengaluru fc|blues
+barrow afc|bluebirds
+# "Lilywhites" is first of all Tottenham (and Preston), not Rhyl.
+Rhyl F.C.|lilywhites
+#
+# 2. Second copies of clubs the list already has (their spellings join the one answer under [add]).
+ss lazio
+santos fc
+se palmeiras
+frosinone calcio
+fluminense fc
+tsv 1860 munich
+fc zenit saint petersburg
+palermo fc
+sao paulo fc
+malaga cf
+sc braga
+pfc cska moscow
+cd tenerife
+ca osasuna
+1 fc nurnberg
+ud almeria
+sc paderborn 07
+cd leganes
+us livorno 1915
+siena fc
+sk sturm graz
+sv darmstadt 98
+al ahli saudi fc
+fc lorient
+cd guadalajara
+ssc bari
+sd huesca
+fc energie cottbus
+benevento calcio
+us salernitana 1919
+brescia calcio
+ac perugia calcio
+cordoba cf
+hercules cf
+us cremonese
+as nancy lorraine
+ascoli calcio 1898 fc
+amiens sc
+ac ajaccio
+es troyes ac
+as reggina 1914
+fc ingolstadt 04
+le mans fc
+modena fc 2018
+novara fc
+ac carpi
+cd numancia
+recreativo de huelva
+fc nantes
+malmo ff
+valenciennes fc
+pisa sc
+calcio padova
+fc metz
+us avellino 1912
+cd castellon
+granada cf
+piacenza calcio 1919
+ac cesena
+cesena fc
+toluca fc
+ud salamanca
+ce sabadell fc
+sd eibar
+sv waldhof mannheim
+calcio foggia 1920
+spezia calcio
+as cannes
+burgos cf
+fc hansa rostock
+ssc ancona asd
+sd compostela
+extremadura ud
+cf extremadura
+cd logrones
+ud logrones
+botafogo fr
+ferencvarosi tc
+estudiantes de la plata
+cruzeiro ec
+montpellier hsc
+krc genk
+stade brestois 29
+stade malherbe caen
+fc sochaux montbeliard
+grenoble foot 38
+thonon evian grand geneve fc
+albacete balompie
+red star fc
+molde fk
+sc heerenveen
+djurgardens if fotboll
+aik fotboll
+helsingin jalkapalloklubi
+br ndby if
+fc midtjylland
+hnk rijeka
+ac omonia
+istanbul basaksehir fk
+fc utrecht
+vitoria sc
+#
+# 3. Not clubs: national sides, and the reserve, youth or women's sides of clubs (the women's side of Manchester
+#    United counts as Manchester United under [add]).
+Manchester United W.F.C.
+tibet national football team
+sapmi football team
+real madrid castilla
+real madrid c
+fc barcelona atletic
+fc barcelona c
+fc bayern munich ii
+borussia dortmund ii
+jong ajax
+villarreal cf b
+real sociedad b
+sevilla atletico
+atletico madrileno
+valencia cf mestalla
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+# The two gems with letters plain typing cannot show.
+bodo glimt|Bodø/Glimt
+st pauli|St. Pauli

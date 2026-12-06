@@ -4,27 +4,560 @@ list: refcalls
 #   613 | Name something a referee or umpire might call
 # One answer per line, in any spelling the list accepts (node tools/curate.js show refcalls prints them).
 # Then: node tools/curate.js check refcalls
+#
+# A subjective list with no data behind it: it only knows what somebody typed in by hand, so most of the work here is
+# the [add] section. What counts: a ruling, a signal or a word an official calls out in any sport (a foul, a score,
+# "play ball", "en garde", "seconds out"). What does not: tactics and systems (offside trap, power play, Hawk-Eye),
+# a player's own action (fair catch, tagging up), or an appeal made TO the umpire (howzat is kept only because it
+# was already hand-written). l-refcalls@613.txt drops the hand-written answers that are not calls.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The crowd is mostly American teenagers: the basketball and baseball calls everyone has heard come first, then
+# football and soccer, then the other sports. "You're out" is its own hand-written answer, so it is ranked on its
+# own, just under the plain "out".
+foul
+out
+strike
+--- 3
+penalty
+offside
+timeout
+safe
+travel
+touchdown
+youre out
+--- 10
+red card
+yellow card
+foul ball
+ball
+holding
+double dribble
+handball
+out of bounds
+goal
+technical foul
+false start
+play ball
+pass interference
+home run
+batter up
+charging
+first down
+free kick
+jump ball
+fault
+--- 30
+# Said, but by fewer (70). Order no longer matters from here, only that every ordinary answer is on the list.
+delay of game
+full time
+half time
+ejection
+free throw
+unnecessary roughness
+penalty kick
+corner
+fair ball
+tripping
+blocking
+flagrant foul
+personal foul
+extra time
+knockout
+fight
+walk
+hit by pitch
+dive
+throw in
+goal kick
+kick off
+play on
+advantage
+safety
+touchback
+fumble
+incomplete
+interception
+good
+no good
+roughing the passer
+facemask
+illegal motion
+too many men on the field
+unsportsmanlike conduct
+targeting
+taunting
+high sticking
+slashing
+hooking
+roughing
+interference
+goaltending
+and one
+carrying
+three seconds
+shot clock violation
+backcourt
+reaching
+double fault
+game set and match
+match point
+quiet please
+net
+in
+lbw
+no ball
+wide
+not out
+four
+six
+knock on
+forward pass
+scrum
+try
+sin bin
+booking
+sending off
+var
+substitution
+challenge
+no goal
+warning
+disqualified
+tko
+stop
+heads or tails
+ready go
+dead ball
+obstruction
+encroachment
+face off
+injury time
+cross checking
+boarding
+misconduct
+penalty shot
+clipping
+horse collar
+excessive celebration
+roughing the kicker
+check swing
+foul tip
+time wasting
+dissent
+caution
+hand check
+illegal screen
+over the back
+intentional foul
+kicked ball
+rain delay
+forfeit
+pin
+takedown
+low blow
+point
+game point
+set point
+break point
+pushing
+elbowing
+spearing
+two minute warning
+overturned
+call stands
+lineout
+high tackle
+over
+five seconds
+time in
+go
+held ball
+score
+possession
+count it
+offsetting penalties
+penalty declined
+mercy rule
+water break
+code violation
+tiebreak
+red flag
+no call
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The calls that feel like a deep cut but that plenty of clever players reach for: baseball's two famous oddities,
+# hockey's one rule every fan explains, football's best-known "weird" penalty, and the tennis words.
+balk
+infield fly
+icing
+intentional grounding
+let
+love
+deuce
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real calls a few players in a hundred know, each fun to learn: baseball's bounce-over-the-wall double, Wimbledon's
+# ball change, judo's winning point, the fencing referee's first word, the football whistle blown by mistake, the
+# boxing count for a fighter still on his feet, and the tennis umpire changing a line judge's call.
+ground rule double
+new balls please
+ippon
+en garde
+inadvertent whistle
+standing eight count
+overrule
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# None: every hand-written answer of weight 3 to 5 is on the said list.
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+#
+# 1. More ways of writing the answers the list has. A kind of a call is a spelling of it (a shooting foul is a
+#    foul, a strikeout is strike three, a 15-yard penalty is a penalty), so it scores what the plain call scores.
+foul|fowl|falta|fouled|foul play|shooting foul|offensive foul|defensive foul|loose ball foul|common foul|professional foul|thats a foul
+out|ball out|out ball|its out|thats out|called out|tagged out|tag out|force out|forced out|out at first|out at second|out at third|out at home|run out|stumped|caught behind|caught out|bowled|hit wicket
+strike|strike two|strike 2|strike 1|strike 3|called strike|swinging strike|called third strike|strike three youre out|strikeout|strike out|struck out|punch out|rung up|steerike|stee rike|steee rike
+penalty|flag on the play|flag|penalty flag|yellow flag|flag thrown|15 yard penalty|fifteen yard penalty|5 yard penalty|five yard penalty|10 yard penalty|ten yard penalty|15 yards|fifteen yards|5 yards|five yards|penalty stroke|stroke penalty|two stroke penalty|one stroke penalty
+offside|offside flag|accidental offside|offside position|fuera de lugar|fuera de juego
+timeout|injury timeout|official timeout|officials timeout|tv timeout|media timeout|injury time out|stop the clock|clock stops
+safe|youre safe|hes safe|safe at home|safe at first|safe at second|safe at third
+travel|walking|travel violation|traveling violation|too many steps
+touchdown|td
+youre out|hes out|he is out|shes out|she is out|batter out|runner out
+red card|tarjeta roja|red|straight red|second yellow|second yellow card|two yellows|second booking
+yellow card|tarjeta amarilla|yellow|card|carded
+ball|ball 4|ball one|ball two|ball three|ball 1|ball 2|ball 3
+holding|defensive holding|offensive holding|holding penalty|holding the stick
+double dribble|double dribbling
+handball|mano|hands|handling|handled the ball
+out of bounds|oob|ball out of bounds
+goal|gol|goool|gooool|goooal|gooooal|good goal|goal given|goal awarded|goal stands|its a goal
+technical foul|tech|technicals
+false start|jumped the gun|jumping the gun|flinch
+play ball|lets play ball
+pass interference|pi|dpi|opi|defensive pass interference|offensive pass interference
+home run|homer|homerun|grand slam
+charging|player control foul|offensive charge|charging foul
+first down|first and goal|1st down|first and ten|first and 10|1st and 10|1st and ten
+free kick|direct free kick|indirect free kick|direct kick|indirect kick|indirect|ifk
+jump ball|tip off|tipoff
+fault|service fault|serve fault
+delay of game|delay|delay of the game|puck over the glass|puck over glass
+full time|game over|end of game|end of the game|final buzzer|thats the game|end of the match|match over|final siren|times up
+half time|end of the half|end of half
+penalty kick|pk|penalty spot|penal|penalti
+fair ball|fair
+blocking|blocking foul
+flagrant foul|flagrant 1|flagrant 2|flagrant one|flagrant two
+personal foul|personal
+extra time|ot|extra period|golden score|sudden death|golden goal
+knockout|ten count|10 count|counted out|knocked out
+fight|fighting|five for fighting
+dive|embellishment|flopping|flop
+good|field goal|field goal is good|extra point|extra point is good|kick good|two point conversion
+no good|wide right|wide left|field goal no good
+roughing the passer|roughing passer
+facemask|face masking|facemasking|face mask penalty
+illegal motion|illegal shift|illegal procedure
+too many men on the field|too many men|too many men on the ice|12 men on the field|twelve men on the field|too many men in the huddle|12 men in the huddle
+unsportsmanlike conduct|unsportsmanlike|unsportsmanlike penalty|unsportsmanlike foul
+high sticking|high stick|high sticks|high sticked
+incomplete|incompletion|incomplete forward pass|no catch
+fumble|fumbled
+and one|and 1|plus one
+carrying|palming|carrying the ball
+three seconds|3 seconds|three second violation|3 second violation|defensive three seconds|defensive 3 seconds
+shot clock violation|shot clock|24 seconds|24 second violation
+disqualified|disqualify|disqualifying foul|fouled out|foul out|default|defaulted|dsq
+ready go|ready|take your marks|take your mark|get set|ready steady go|on your mark
+no goal|waved off|washed out|goal disallowed|disallowed goal|disallowed
+sin bin|penalty box|sin binned
+icing|icing the puck|iced the puck
+infield fly|infield fly rule
+ground rule double|ground rule|automatic double
+var|var check|var review|tmo|drs|video referee|third umpire
+challenge|after further review|coaches challenge|challenge flag|replay review|instant replay
+warning|last warning|first warning|official warning|verbal warning
+lbw|leg before
+four|boundary|4 runs
+six|six runs|6 runs
+wide|wide ball|wides
+let|yes let|let ball|let serve|net let|let first serve
+love|love all play|fifteen love|15 love|love fifteen|love all|forty love|40 love|thirty love|30 love
+quiet please|silence please|quiet
+new balls please|new balls|ball change
+change ends|change sides|switch ends|change of ends
+heads or tails|coin toss|coin flip|toss|heads|tails|call it in the air
+restart|do over|redo
+stop|stop the fight|fight is over|stoppage|referee stoppage|stop play|play stopped
+back to your corners|neutral corner|go to a neutral corner
+knock on|knock forward|knocked on
+forward pass|forward|throw forward
+scrum|scrum down|scrummage
+high tackle|too high|head high|high shot
+not straight|crooked feed
+lift|double contact|lifting
+rotation|overlap|rotation fault
+net|net violation|net touch|touching the net|in the net|net fault
+in|ball in|its in|in bounds
+held|holding the ball
+time wasting|wasting time
+injury time|added time|additional time
+advantage|advantage played|play advantage
+play on|keep playing|carry on
+dangerous play|high boot|high foot|high kick|playing in a dangerous manner
+#
+# 2. Calls the list was missing, sport by sport. Each one is something an official really calls, signals or
+#    announces. Left out on purpose: fair catch (the player signals it), power play (what a penalty leads to),
+#    Hawk-Eye and the whistle (tools, not calls), a draw or a tie (judges and results, not calls), "run" (umpires'
+#    slang for an ejection, but typed alone it means a run scored), and "caught" alone (it reads as a football
+#    catch). The ways a batter or runner is out (run out, stumped, bowled, tagged out) are spellings of "out" above.
+# American football
+Unnecessary roughness|roughness|late hit|late hit out of bounds|hit on a defenseless player|defenseless receiver
+Targeting|helmet to helmet|helmet to helmet hit|use of helmet|leading with the helmet|lowering the head|lowering the helmet
+Taunting
+Excessive celebration|celebration penalty|excessive celebrating
+Clipping
+Horse collar|horse collar tackle|horsecollar
+Roughing the kicker|roughing the punter|roughing the holder
+Running into the kicker|running into the punter
+Chop block
+Block in the back|illegal block in the back|illegal block
+Illegal use of hands|illegal hands to the face|hands to the face|illegal hands
+Illegal contact
+Neutral zone infraction|neutral zone
+Ineligible receiver downfield|ineligible man downfield|illegal man downfield|ineligible receiver|ineligible downfield|lineman downfield
+Illegal forward pass
+Fair catch interference|kick catch interference
+Illegal substitution|illegal participation
+Illegal touching
+Spearing
+Inadvertent whistle
+Offsetting penalties|offsetting|offsetting fouls|double foul|coincidental minors|coincidental penalties
+Penalty declined|declined|declined penalty|decline the penalty
+Replay the down|repeat the down|replay down|repeat down
+Loss of down
+Turnover on downs
+Automatic first down
+Down by contact|down|ruled down|knee down
+Forward progress
+Catch|its a catch|catch is good|complete pass|completion|complete
+Overturned|reversed|call reversed|call overturned|ruling overturned|the call is overturned
+Call stands|umpires call|the call stands|ruling stands|the ruling on the field stands|ruling on the field stands|upheld|confirmed|call confirmed|play stands
+Two-minute warning|two minute warning|2 minute warning
+Measurement|measure|bring out the chains
+# Basketball
+Backcourt|backcourt violation|over and back
+Five seconds|5 seconds|five second violation|5 second violation|closely guarded
+Eight seconds|8 seconds|eight second violation|8 second violation
+Ten seconds|10 seconds|ten second violation|10 second violation
+Kicked ball|kicking|kicked|foot|feet
+Lane violation|free throw violation|lane infraction
+Basket interference
+Reaching|reach in|reaching in|reach|reaching foul|reach in foul
+Hand check|hand checking|handcheck
+Illegal screen|moving screen|moving pick|illegal pick|screen|screening
+Over the back|over the back foul
+Intentional foul|intentional
+Clear path foul|clear path
+Elbowing|elbow|elbows|throwing an elbow
+Hanging on the rim|hanging on rim
+Free throw|free throws|foul shot|foul shots|two shots|2 shots|three shots|3 shots|shooting two|one and one|1 and 1|bonus|double bonus
+Count it|basket counts|the basket counts|good basket|basket good
+No basket|no count|basket does not count|basket doesnt count
+Three-pointer|three pointer|3 pointer|three point shot|three points|3 points|three point goal
+Possession|change of possession|possession arrow|alternating possession|alternate possession|blue ball|white ball
+Violation
+# Hockey (and lacrosse)
+Cross checking|cross check|crosscheck|cross checked
+Boarding
+Kneeing
+Interference|interference penalty|batter interference|batters interference|runner interference|runners interference|fan interference|spectator interference
+Goaltender interference|goalie interference|goalkeeper interference
+Catcher's interference|catcher interference|catchers interference
+Misconduct|game misconduct|ten minute misconduct|10 minute misconduct|gross misconduct
+Major penalty|major|five minute major|5 minute major|five minutes|5 minutes
+Minor penalty|minor|two minute minor|2 minute minor|double minor|two minutes|2 minutes|two minute penalty|2 minute penalty
+Penalty shot
+Delayed penalty|delayed call
+Hand pass
+Checking from behind|hit from behind
+Headbutt|head butting|headbutting
+Pushing|push|pushing foul|push in the back|push off
+Crease violation|in the crease|crease
+Warding|warding off
+# Baseball and softball
+Batter up
+Hit by pitch|hbp|hit by the pitch|hit batter|hit batsman|hit by a pitch|take your base|beaned|plunked
+Walk|base on balls|intentional walk|walked
+Check swing|checked swing|he went|no swing|swing|went around|half swing
+Foul tip
+Illegal pitch|quick pitch|spitball|foreign substance|doctored ball
+Pitch clock violation|pitch clock|pitch timer|pitch timer violation|clock violation|timer violation|automatic strike|automatic ball
+Dropped third strike|uncaught third strike
+Ejection|ejected|eject|kicked out|ejected from the game|youre ejected|youre outta here|youre out of here|outta here|tossed|thrown out|you are ejected|exclusion
+Rain delay|weather delay|lightning delay|rain out|rainout|rain stops play|rain stopped play|bad light
+Mercy rule|run rule|ten run rule|called game|game called
+# Soccer (and the restarts of other football codes)
+Foul throw|foul throw in|bad throw in|illegal throw in
+Retake|retake the penalty|retake the kick|retaken
+Water break|drinks break|drinks|cooling break|hydration break
+Ten yards|10 yards|back ten yards|ten metres|10 metres|back ten|not ten metres
+Green card
+# Tennis, squash, badminton, volleyball and table tennis
+Code violation|code violation warning|coaching violation|racket abuse|racquet abuse|ball abuse
+Time violation|time warning|serve clock violation
+Point penalty|penalty point
+Not up|double bounce|two bounces|bounced twice
+Overrule|overruled|correction
+Advantage receiver|ad out|advantage out|advantage returner
+Score|thirty all|30 all|fifteen all|15 all|forty all|40 all
+Tiebreak|tie break|tiebreaker|tie breaker
+No let
+Stroke
+Hand out|handout
+Four hits|4 hits|four touches|4 touches|too many hits|too many touches
+Reaching over|over the net|reaching over the net|reach over the net
+Centerline violation|center line violation|centre line violation|centerline|centreline|center line|centre line
+Antenna|antenna violation|hit the antenna|outside the antenna
+Interval|lunch|tea|lunch break|tea break|lunch interval|tea interval
+# Rugby, Australian rules and netball
+Penalty try
+Not releasing|holding on|not releasing the ball|not releasing the player|holding on to the ball
+Not rolling away|roll away|rolling away
+Hands in the ruck|hands in ruck|hands off|hands away
+Ruck|ruck formed
+Maul|maul formed
+Use it|use it use it
+Crouch, bind, set|crouch bind set|crouch touch pause engage|crouch touch set|crouch bind
+Mark
+Drop out|22 drop out|twenty two drop out|goal line drop out
+Collapsing|collapsing the scrum|collapsed scrum|collapsing the maul|collapse
+Spear tackle|tip tackle
+Off your feet|off feet|off his feet|off their feet
+Side entry|in from the side|coming in from the side|entering from the side
+Release|release the ball|release the player
+Ball up|ballup
+Out on the full|on the full
+Fifty-metre penalty|fifty metre penalty|50 metre penalty|fifty meter penalty|50 meter penalty|50 metres|fifty metres
+Over a third|over third|over the third
+Toss up|tossup
+Penalty pass|free pass
+# Cricket
+Over|end of over|over up
+Leg bye|leg byes
+Bye|byes
+Short run|one short
+Free hit
+Stumps|close of play|end of play
+Five penalty runs|penalty runs|5 penalty runs
+# Boxing, wrestling and the other combat sports
+TKO|technical knockout|technical knock out
+Standing eight count|standing eight|standing 8|standing 8 count|eight count|8 count|mandatory eight count
+Low blow|below the belt|hitting below the belt
+Rabbit punch
+Point deduction|deducted point|deduct a point|point deducted|take a point
+Submission|tap out|tapped out|tapout
+Pin|pinned|fall|three count|3 count|pinfall
+Takedown|take down
+Near fall|nearfall
+Escape
+Reversal
+Stalling|stall
+Illegal hold|illegal move|illegal slam
+Technical fall|tech fall
+Seconds out|seconds out round one|seconds away
+Touch gloves|touch em up|touch them up
+Let's get it on|lets get it on
+No contest
+Forfeit|forfeited|forfeiture|win by forfeit
+Matte
+Toketa
+Hikiwake
+Waza-ari|waza ari|wazaari
+Yuko
+Shido
+Osaekomi
+Sore made|soremade
+Hansoku-make|hansoku make|hansokumake
+Yame
+Shijak|si jak|shi jak
+Kalyeo|kal yeo
+Keuman|keu man
+Kyong go|kyeong go|kyonggo
+Gam jeom|gamjeom
+Hakkiyoi|hakkeyoi|hakke yoi
+Nokotta
+En garde|on guard|engarde
+Allez|pret|prets|pret allez|prets allez|ready fence|fence|fencers ready
+Halt|halte
+Touché|touche|touchee
+# Other sports and the start or end of any game
+Hip drop tackle|hip drop
+Six again|set restart
+On report|placed on report
+Incorrect disposal|dropping the ball|dropped the ball|throwing the ball
+Black card
+Seven-metre throw|seven metre throw|7 metre throw|seven meter throw|7 meter throw|7m throw|seven metres
+Passive play
+Illegal body check|illegal check
+Eye poke|poke in the eye
+Ball in hand
+Touch move|touch move rule
+Expedite
+Slow play
+No foul|no call|no-call
+Take foul|transition take foul
+Match penalty
+Instigator|instigating|instigator penalty
+Intent to blow|intent to blow the whistle
+Violent conduct
+Serious foul play
+Shirt pulling|pulling|pulling a shirt|shirt pull
+Persistent infringement
+Unsporting behaviour|unsporting behavior|unsporting
+DOGSO|denial of an obvious goal scoring opportunity|denying an obvious goal scoring opportunity|denying a goal scoring opportunity|last man
+Hindrance|deliberate hindrance
+Back row attack|back row violation|back row attacker|illegal back row attack
+No try
+Stand up|stand them up
+Knockdown|knock down|knocked down
+Slip
+Illegal equipment|illegal bat|illegal stick|equipment violation|uniform violation|corked bat
+face off|puck drop|drop the puck|faceoff violation|face off violation
+One hundred and eighty|180|one eighty
+Game shot
+Foul and a miss|miss
+Free ball
+Touching ball
+Scratch
+Red flag|red flagged
+Black flag
+Checkered flag|chequered flag
+Safety car|pace car|full course yellow|virtual safety car
+Time penalty|five second penalty|5 second penalty|ten second penalty|10 second penalty|drive through penalty|drive through|stop and go penalty|stop go penalty
+Track limits|track limits violation|exceeding track limits
+Time in|start the clock|wind the clock|clock starts
+Dead heat
+Penalty corner|short corner
+Back stick|backstick
+Square ball|in the square
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# The list has no data answers. One hand-written spelling is taken off: "corners" belonged to the boxing call
+# "back to your corners", so a player typing corners (corner kicks) was scored as boxing.
+back to your corners|corners
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+youre out|You're out
+var|VAR
+lbw|LBW
+game set and match|Game, set and match
+new balls please|New balls, please
+quiet please|Quiet, please
+ready go|Ready, set, go

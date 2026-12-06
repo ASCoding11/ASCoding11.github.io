@@ -25,31 +25,36 @@ Tromso
 Uppsala
 Aarhus
 Lillehammer
+# Santa Claus's official home town: families know it
+Rovaniemi
 Stavanger
 Odense
 Turku
 Tampere
 Aalborg
-Rovaniemi
 Lund
 Kiruna
 Akureyri
 Keflavik
 Billund
 Torshavn
-Narvik
+Roskilde
+# the football club's European runs made the town's name known
+Bodo
 Helsingor
-Espoo
-Oulu
-Kristiansand
+Narvik
+Alesund
 --- 30
 # Known to people who know the countries; hardly ever a first answer.
-Roskilde
-Alesund
+Espoo
 Vik
+Kristiansand
+Oulu
 Helsingborg
 Esbjerg
-Bodo
+Geiranger
+Flåm
+Grindavik
 Linkoping
 Vantaa
 Umea
@@ -104,6 +109,14 @@ Taastrup|Høje-Taastrup|Hoje Taastrup
 Siglufjörður|Siglufjordur
 Kirkjubæjarklaustur|Kirkjubaejarklaustur
 Bø|Bo
+# Trondheim's medieval name (the cathedral still has it)
+Trondheim|Nidaros
+# the town was in the data twice (typed with and without the Icelandic letters): one answer
+Hafnarfjordur|Hafnarfjörður|Hafnarfjoerdur
+Vestmannaeyjar|Heimaey
+# --- towns that had another town's name as a spelling (moved off it under [drop] below)
+Hamina|Fredrikshamn
+Sala
 # --- Norway: towns and well-known villages the data left out
 Flåm
 Geiranger
@@ -124,6 +137,15 @@ Osøyro|Osoyro
 Kolbotn
 Kleppestø|Kleppesto
 Langesund
+# Bærum: a municipality of well over 100,000 next to Oslo (Sandvika is its centre)
+Bærum|Baerum|Barum
+Nordkapp
+Loen
+Balestrand
+Lærdal|Laerdal|Lardal
+Aurland
+Gudvangen
+Beitostølen|Beitostolen
 # --- Sweden
 Abisko
 Sälen
@@ -137,6 +159,8 @@ Tyresö
 Fiskars
 Saariselkä
 Nummela
+Levi
+Utsjoki
 # --- Iceland
 Seyðisfjörður|Seydisfjordur
 Hella
@@ -148,12 +172,29 @@ Eskifjörður|Eskifjordur
 Reyðarfjörður|Reydarfjordur
 Patreksfjörður|Patreksfjordur
 Reykjahlíð|Reykjahlid
+Njarðvík|Njardvik
+Sandgerði|Sandgerdi
+Eyrarbakki
+Stokkseyri
+Laugarvatn
+Hólmavík|Holmavik
+Reykholt
+Hellissandur
+Flúðir|Fludir
 # --- Faroe Islands and Greenland
 Klaksvík
+Runavík|Runavik
+Tvøroyri|Tvoroyri
+Vágur|Vagur
+Sørvágur|Sorvagur
+Gjógv|Gjogv
+Kirkjubøur|Kirkjubour
 Qaqortoq
 Kangerlussuaq
 Qaanaaq|Thule
 Maniitsoq
+Paamiut
+Narsarsuaq
 # --- Denmark
 Ærøskøbing|Aeroskobing|Aeroeskoebing
 Marstal
@@ -165,6 +206,7 @@ Herlev
 Kastrup
 Rødby|Rodby
 Gedser
+Blokhus
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
@@ -174,6 +216,16 @@ Odda Municipality
 Petsamo
 # A region's name given as a spelling of a small town:
 Karup|midtjylland
+Kalix|kainuu|kaihnuu
+# The footballer's surname (a farm name in the municipality) typed as a joke would count as Sola:
+Sola|haaland|haland
+# Other towns' names sitting on a town (each comes back under [add] as its own answer):
+Fredericia|hamina|fredrikshamn|gamina
+Salo|sala
+# The same town a second time (its spellings are added to the hand-written Hafnarfjordur):
+Hafnarfjörður
+# A Viking-age trading town that is now an archaeological site, not a town:
+Birka
 # Districts of Stockholm and Gothenburg:
 Rinkeby
 Kista
@@ -280,3 +332,4 @@ Lulea|Luleå
 Gavle|Gävle
 Husavik|Húsavík
 Vik|Vík
+Hafnarfjordur|Hafnarfjörður

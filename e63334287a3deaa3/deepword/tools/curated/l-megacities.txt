@@ -98,7 +98,7 @@ Pearl River Delta
 # Foshan and Quezon City, which are parts of a megacity but not one on their own; and the Ruhr alone (5 million).
 # --- other names people use: short forms, the wider metro name, older spellings, Spanish names, slips a
 # spell-checker would not guess
-New York|NY|New York New York|Big Apple|Nueva York|Greater New York
+New York|NY|Big Apple|Nueva York|Greater New York
 Tokyo|Tokio|Greater Tokyo|Tokyo-Yokohama
 Mexico City|Ciudad de Mexico|Mexico DF|DF|Distrito Federal|Greater Mexico City
 Delhi|Dheli|Nueva Delhi|Delhi NCR

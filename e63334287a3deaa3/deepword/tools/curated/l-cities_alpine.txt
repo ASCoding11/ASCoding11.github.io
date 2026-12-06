@@ -8,23 +8,331 @@ list: cities_alpine
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
+# Vienna for Austria, Zurich and Geneva for Switzerland take most of the answers. Then the capital, the Sound of
+# Music city, the Olympic and ski towns, the lake towns of the travel posters and the Matterhorn's village.
+Vienna
+Zurich
+Geneva
+--- 3
+Salzburg
+Bern
+Innsbruck
+Basel
+Lucerne
+Zermatt
+Lausanne
+--- 10
+Graz
+Interlaken
+St Moritz
+# the World Economic Forum's town: in the news every January
+Davos
+Lugano
+Linz
+Kitzbuhel
+Montreux
+Grindelwald
+Klagenfurt
+Locarno
+St Gallen
+Gstaad
+Zug
+Winterthur
+Verbier
+Bregenz
+St Anton
+Villach
+# the valley of waterfalls that fills travel feeds
+Lauterbrunnen
+--- 30
+# Known to skiers, travellers and people from nearby; said by few.
+Chur
+Thun
+Sion
+Fribourg
+Neuchatel
+Schaffhausen
+Wengen
+Mayrhofen
+Ischgl
+Biel
+Bellinzona
+Vevey
+Zell am See
+Solden
+Saalbach
+Lech
+Engelberg
+Saas-Fee
+Andermatt
+Kaprun
+Crans-Montana
+Arosa
+Klosters
+Bad Gastein
+Bad Ischl
+Schladming
+Seefeld in Tirol
+Eisenstadt
+St Polten
+Wiener Neustadt
+Baden
+Krems
+Melk
+Wels
+Steyr
+Dornbirn
+Feldkirch
+Kufstein
+Appenzell
+Ascona
+Rapperswil
+Einsiedeln
+Brig
+Leukerbad
+Laax
+Murren
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The lakeside village from a million photos (it even has a copy in China): everybody's idea of a clever answer.
+Hallstatt
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Sherlock Holmes's waterfall town; William Tell's town; the cheese town with the castle; the home of European
+# football's governing body; the Sound of Music wedding church; the castle where Richard the Lionheart was held;
+# the town that gave Switzerland its name; the Austrian Grand Prix town that shares a film director's name.
+Meiringen
+Altdorf
+Gruyères
+Nyon
+Mondsee
+Dürnstein
+Schwyz
+Spielberg
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to list: every answer of weight 3 or more is ranked above or is the lure.
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+# --- the German, French, Italian and Spanish names people use, and short forms
+Vienna|Wien|Wenen
+Zurich|Zürich|Zurigo|Zurique
+Geneva|Genève|Ginevra|Ginebra|Genebra
+Lausanne|Losanna
+Neuchatel|Neuenburg
+Linz|Linz an der Donau
+# these three were in the data a second time under a longer or German name (the copies are dropped below)
+St Gallen|Sankt Gallen|St Gall
+Sion|Sitten|Sedunum
+Klagenfurt|Klagenfurt am Wörthersee|Celovec
+Klosters|Klosters-Serneus|Klosters Serneus
+Serneus
+Rapperswil|Rapperswil-Jona
+Brig|Brig-Glis
+Crans-Montana|Crans
+Yverdon-les-Bains|Yverdon
+Marin-Epagnier|Marin
+Spittal an der Drau|Spittal
+Ybbs an der Donau|Ybbs
+Pörtschach am Wörthersee|Pörtschach
+Küssnacht|Küssnacht am Rigi
+Goldau|Arth-Goldau
+Wals|Wals-Siezenheim
+Oetz|Ötz
+Effretikon|Illnau-Effretikon
+Sils im Engadin|Sils|Sils Maria|Sils-Maria
+# the short French "St-" and German "St." forms of saints' towns (the data mostly had only the long forms)
+Saint-Imier|St-Imier
+Saint-Maurice|St-Maurice
+Saint-Prex|St-Prex
+Sainte-Croix|Ste-Croix
+Saint-Blaise|St-Blaise
+Sankt Veit an der Glan|St. Veit an der Glan
+Sankt Johann im Pongau|St. Johann im Pongau
+Sankt Johann in Tirol|St. Johann
+Sankt Wolfgang im Salzkammergut|St. Wolfgang
+Sankt Georgen an der Gusen|St. Georgen an der Gusen
+Sankt Veit im Pongau|St. Veit im Pongau
+Sankt Stefan im Rosental|St. Stefan im Rosental
+Sankt Florian|St. Florian
+Sankt Margarethen im Burgenland|St. Margarethen im Burgenland|St. Margarethen
+Sankt Lorenzen im Mürztal|St. Lorenzen im Mürztal
+Sankt Niklaus|St. Niklaus
+Sankt Andrä vor dem Hagenthale|St. Andrä vor dem Hagenthale
+Sankt Paul im Lavanttal|St. Paul im Lavanttal
+Sankt Ulrich bei Steyr|St. Ulrich bei Steyr
+Sankt Marien|St. Marien
+Sankt Marein im Mürztal|St. Marein im Mürztal
+Sankt Ruprecht an der Raab|St. Ruprecht an der Raab
+Sankt Andrä am Zicksee|St. Andrä am Zicksee
+Sankt Margarethen an der Raab|St. Margarethen an der Raab
+Sankt Martin im Mühlkreis|St. Martin im Mühlkreis
+Sankt Lambrecht|St. Lambrecht
+Sankt Aegyd am Neuwalde|St. Aegyd am Neuwalde
+Sankt Kathrein am Offenegg|St. Kathrein am Offenegg
+Sankt Jakob-Breitenau|St. Jakob-Breitenau
+Sankt Peter am Wimberg|St. Peter am Wimberg
+Sankt Stefan ob Leoben|St. Stefan ob Leoben
+# --- towns whose names were sitting on another town (taken off it under [drop] below)
+Küsnacht|Kusnacht|Kuesnacht
+Erlach|Cerlier
+Längenfeld
+Berndorf
+Heiligenkreuz
+Ried im Innkreis|Ried
+Gosau
+Oberndorf bei Salzburg|Oberndorf
+Neusiedl am See|Neusiedl
+# an Austrian village the typo fixer was turning into the Swiss resort Klosters
+Klösterle
+# --- Switzerland: towns and villages the data left out
+# Geneva's third-biggest town
+Lancy
+Hermance
+Les Diablerets
+Le Sentier
+Le Brassus
+Môtiers
+Täsch
+Randa
+Le Châble
+Haute-Nendaz
+Morgins
+Grimentz
+Zinal
+Riederalp
+Bettmeralp
+Belalp
+Ulrichen
+Morcote
+Gandria
+Ponte Tresa
+Tenero
+Bignasco
+Sonogno
+Olivone
+Silvaplana
+Splügen
+Savognin
+Bergün
+Sedrun
+S-chanf
+Soglio
+Guarda
+Müstair
+Diessenhofen
+Bischofszell
+Eglisau
+Ostermundigen
+Mürren|Murren
+Gimmelwald
+Hasliberg
+Brunnen
+Oberägeri
+Braunwald
+# --- Austria
+Wolfsberg
+Gurk
+Maria Wörth
+Bad Bleiberg
+Bad Tatzmannsdorf
+Bernstein
+Krimml
+Filzmoos
+Gerlos
+Hintertux
+Going am Wilden Kaiser|Going
+Biberwier
+Galtür
+Ladis
+St. Christoph am Arlberg|St. Christoph
+Matrei am Brenner
+# the smallest town in Austria
+Rattenberg
+Kramsach
+Pertisau
+Rum
+Kals am Großglockner|Kals am Grossglockner|Kals
+Zürs|Zürs am Arlberg
+Warth
+Damüls
+Schoppernau
+Obergurgl
+Hochgurgl
+Obertauern
+Flachau
+Leogang
+Millstatt
+Bad Kleinkirchheim
+Dürnstein|Duernstein
+Weißenkirchen in der Wachau|Weissenkirchen in der Wachau|Weißenkirchen|Weissenkirchen
+Lilienfeld
+Semmering
+Mayerling
+Obertraun
+Attersee am Attersee|Attersee
+Unterach am Attersee|Unterach
+Mauthausen
+Altaussee
+Riegersburg
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# The same town a second time (its names are added to the first one above):
+Sankt Gallen
+Sitten
+Klagenfurt am Wörthersee
+Klosters Serneus
+# Districts of Winterthur and Vernier, a stray abbreviation, and a river-valley district whose bare name means a
+# coast to nearly everyone:
+Seen
+Wülflingen
+Les Avanchets
+WÖS
+Riviera
+# The middle of Winterthur, as a second copy of the city:
+Stadt Winterthur
+# Latin for Greece, and an ordinary word, given as spellings:
+Graz|graecia
+Vals Platz|platz
+# The bishop's town in Italian South Tyrol: a village in Tyrol keeps its full name but not the bare "Brixen"
+Brixen im Thale|brixen
+# Other towns' names sitting on a town (each comes back under [add] as its own answer):
+Küssnacht|kusnacht|kuesnacht
+Bad Erlach|erlach|cerlier|erilachus
+Lengenfeld|langenfeld|laengenfeld
+Berndorf bei Salzburg|berndorf
+Heiligenkreuz am Waasen|heiligenkreuz
+Ried in der Riedmark|ried
+Gossau|gosau
+Oberndorf in Tirol|oberndorf
+Neusiedl an der Zaya|neusiedl
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+Kitzbuhel|Kitzbühel
+St Polten|St. Pölten
+St Moritz|St. Moritz
+St Gallen|St. Gallen
+St Anton|St. Anton
+Neuchatel|Neuchâtel
+Spielberg bei Knittelfeld|Spielberg
+Zwettl Stadt|Zwettl
+Martigny-Ville|Martigny
+Vals Platz|Vals
+Domat|Domat/Ems
+Bleiburg/Pliberk|Bleiburg
+Dietlikon / Dietlikon|Dietlikon
+Volketswil / Volketswil|Volketswil
+Hausen am Albis / Hausen|Hausen am Albis
+Seitenstetten Markt|Seitenstetten
+Krumbach Markt|Krumbach
+Sankt Peter in der Au Markt|Sankt Peter in der Au
+Seuzach Dorf|Seuzach
+Märstetten-Dorf|Märstetten

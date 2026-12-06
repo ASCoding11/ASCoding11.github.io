@@ -1,0 +1,16 @@
+prompt: 310 | Name a vehicle
+# List "vehicles", no filter. This file only takes two hand-written answers out of this question: a lift (elevator)
+# and a moving staircase are machines in a building, not vehicles, and they would otherwise pay 90 as "deep cuts".
+# The said order, lures and gems of this question are the list file's.
+
+[said]
+
+[lure]
+
+[deep]
+
+[gem]
+
+[drop]
+elevator
+escalator

@@ -794,7 +794,9 @@ function fullEntries(name){
 // line may be "first spelling|spelling": the answer is shown and passes the filter under that spelling there.
 // A single prompt may also have a, the answers that count there whatever its filter says (first spellings, in
 // order; ain is the same as a Set, since a data feed can put a few thousand names there), and d, the answers its
-// filter lets through that are wrong there (a Set of first spellings). entriesOf() applies both.
+// filter lets through that are wrong there (a Set of first spellings). entriesOf() applies both. The rank line
+// keeps the curated adds (a) apart from a data feed's (fa: tools/build.js PROMPT_FEEDS, "every river in the United
+// States"); here they are one list, the curated ones first.
 // q: names guess() must leave alone in this list (a Set; tools/guard.js). A list nobody curated may have a line
 // with q alone: it is still scored as not curated (rankOf() looks at s).
 const rankCache=new Map();
@@ -806,7 +808,7 @@ function rankData(name){
     d={s:names(r.s),l:names(r.l),g:names(r.g),x:names(r.x),q:new Set(names(r.q)),p:{}};
     if(r.p&&typeof r.p==='object')for(const k in r.p){
       const q=r.p[k];if(!q||typeof q!=='object')continue;
-      const a=names(q.a);
+      const a=names(q.a),fa=names(q.fa);if(fa.length){const has=new Set(a);for(const t of fa)if(!has.has(t)){has.add(t);a.push(t)}}
       d.p[k]={s:(typeof q.s==='string'?q.s.split(';'):[]).map(t=>t.split('|').map(norm)).filter(f=>f[0]),l:names(q.l),g:names(q.g),x:names(q.x),a,ain:new Set(a),d:new Set(names(q.d))};
     }
   }
@@ -1017,6 +1019,9 @@ function levelA(p,t,m){
   c.push(t+'s');if(ES.test(t))c.push(t+'es');
   if(t.length>4&&t.endsWith('ies'))c.push(t.slice(0,-3)+'y');                     // puppies -> puppy
   if(t.length>4&&t.endsWith('ves'))c.push(t.slice(0,-3)+'f',t.slice(0,-3)+'fe');  // calves -> calf, knives -> knife
+  if(t.length>3&&/[^aeiou]y$/.test(t))c.push(t.slice(0,-1)+'ies');                // gummy -> gummies (a list that has only the plural)
+  if(t.length>2&&t.endsWith('f'))c.push(t.slice(0,-1)+'ves');                      // leaf -> leaves
+  if(t.length>3&&t.endsWith('fe'))c.push(t.slice(0,-2)+'ves');                     // knife -> knives
   const sp=x=>x.replace(/\s+/g,' ').trim(),b1=sp(t.replace(STRIP,' '));
   for(const bare of [b1,sp(t.replace(STRIP2,' ')),sp(b1.replace(STRIP2,' '))])
     if(bare!==t&&bare.length>=3&&c.indexOf(bare)<0){c.push(bare);if(bare.length>3&&bare.endsWith('s'))c.push(bare.slice(0,-1))}

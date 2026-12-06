@@ -6,7 +6,7 @@ list: cities_russia
 # Then: node tools/curate.js check cities_russia
 #
 # Two answers take most of the crowd. After them people reach for the far end of the railway, the war (Stalingrad
-# counts as Volgograd), the Olympics, and the names that stuck from a board game, a news story or a video.
+# counts as Volgograd), the Olympics, the news, and the names that stuck from a board game, a video or a meme.
 
 [said]
 # What people actually say, most said first.
@@ -22,48 +22,97 @@ yekaterinburg
 kaliningrad
 omsk
 --- 10
-# Heard of, one way or another: Arctic convoys, the World Cup host cities, a meteor, a war, a battle, a closed city.
+# Heard of, one way or another: Arctic convoys, a meteor, a battle and a submarine, the World Cup host cities, the
+# wars in the Caucasus, a board game's map of Siberia, the news from the border.
 murmansk
+chelyabinsk
+kursk
 nizhny novgorod
 rostov-on-don
 irkutsk
-chelyabinsk
+smolensk
 samara
 grozny
 krasnoyarsk
 novgorod
-kursk
-krasnodar
-smolensk
-arkhangelsk
-ufa
 perm
-tula
 norilsk
+belgorod
+krasnodar
+ufa
+arkhangelsk
+tula
 voronezh
 magadan
-tomsk
 --- 30
-# Big cities and old ones that a player who knows a little about Russia could name, and few do.
+# Big cities and old ones that a player who knows a little about Russia could name, and few do: regional capitals,
+# the Golden Ring, the spa towns, the palaces outside St Petersburg, the coldest village and the cosmonauts' town.
+tomsk
+vladimir
 khabarovsk
-belgorod
+tver
 saratov
 pskov
-tyumen
 yaroslavl
-vladimir
+tyumen
 astrakhan
-tver
 tolyatti
+oymyakon
 izhevsk
 ryazan
-bryansk
 makhachkala
+bryansk
 magnitogorsk
 chita
 orenburg
 stavropol
 barnaul
+peterhof
+kemerovo
+novokuznetsk
+ulyanovsk
+kaluga
+vladikavkaz
+oryol
+lipetsk
+penza
+kirov
+petrozavodsk
+vologda
+kostroma
+ivanovo
+surgut
+yuzhno-sakhalinsk
+nakhodka
+taganrog
+novorossiysk
+sergiev posad
+cheboksary
+kolomna
+vyborg
+tobolsk
+pyatigorsk
+kislovodsk
+kronstadt
+pushkin
+star city
+beslan
+krasnaya polyana
+naberezhnye chelny
+blagoveshchensk
+komsomolsk-on-amur
+birobidzhan
+bratsk
+abakan
+syktyvkar
+salekhard
+khanty-mansiysk
+novy urengoy
+dubna
+sarov
+severodvinsk
+cherepovets
+nizhny tagil
 
 [lure]
 # The coldest city on Earth: everyone who has seen one video about it thinks nobody else will say it.
@@ -71,8 +120,9 @@ yakutsk
 
 [gem]
 # Deep, real and each with a story: the Golden Ring town of onion domes, the Arctic mining town of the labour
-# camps, the volcano city of Kamchatka, the city with the giant head of Lenin, Russia's oldest city on the Caspian,
-# the capital of Tuva at the centre of Asia, the last town before Alaska, the chess capital on the steppe.
+# camps (and a famous video game level), the volcano city of Kamchatka, the city with the giant head of Lenin,
+# Russia's oldest city on the Caspian, the capital of Tuva at the centre of Asia, the last town before Alaska, the
+# chess capital on the steppe.
 suzdal
 vorkuta
 petropavlovsk-kamchatsky
@@ -104,24 +154,52 @@ nizhny tagil|tagil
 mineralnye vody|min vody
 rostov veliky|rostov the great
 pushkin|tsarskoye selo|tsarskoe selo
+lomonosov|oranienbaum
+kronstadt|kronshtadt
+khanty mansiysk|khanty mansiisk
+sarov|arzamas 16
 znamensk|kapustin yar
 chaykovskiy|tchaikovsky|chaikovsky
 usolye sibirskoye|usolye
 petropavlovsk-kamchatsky|petropavlovsk kamchatskiy
 gay|gai
+# The data has these four towns twice; the second copy is dropped below and its spellings join the first.
+naryan mar|narian mar
+nikolayevsk on amur|nikolayevsk on amure|nikolaevsk na amur|nikolaevsk na amure
+kamensk uralskiy|kamensk uralsky
+shebekino|gorod shebekino
+# Towns the data had folded into another town (an old name they once shared, or a district of the same name);
+# their spellings are dropped below and given back here as answers of their own.
+Korolyov|korolev|korolyov
+Severouralsk
+Istra
+Belogorsk|belagorsk
+Krasnaya Polyana
+Dzerzhinsky|dzerzhinskiy|dzerzhinskij
 # Real towns the data did not have. The far north and east:
-Oymyakon
+Oymyakon|oimyakon
 Verkhoyansk
 Tiksi
 Pevek
 Provideniya
+Egvekinot
+Lavrentiya
+Uelen
 Dikson
 Igarka
 Susuman
+Ust-Nera
+Khandyga
+Batagay
+Chersky
 Bilibino
 Okhotsk
 Severo-Kurilsk
+Kurilsk
+Yuzhno-Kurilsk
+Uglegorsk
 Srednekolymsk
+Olyokminsk|olekminsk
 Vilyuysk|vilyuisk
 Nyurba
 Aniva
@@ -129,6 +207,7 @@ Dolinsk
 Aleksandrovsk-Sakhalinsky|alexandrovsk sakhalinsky
 Arsenyev|arseniev
 Skovorodino
+Tsiolkovsky
 Zabaykalsk|zabaikalsk
 Kirensk
 Listvyanka
@@ -137,14 +216,17 @@ Shagonar
 Shlisselburg
 Staraya Ladoga
 Novaya Ladoga
+Izborsk
 Olonets
 Kem
 Belomorsk
 Kola
 Teriberka
+Gadzhiyevo
+Plesetsk
 Ivangorod
 Pechory
-Svetlogorsk
+Svetlogorsk|rauschen
 Murino
 Krasnoye Selo
 Kargopol
@@ -154,15 +236,22 @@ Kirillov
 Belozersk
 Plyos|plyes
 Myshkin
+Staritsa
+Gorokhovets
+Palekh
+Gzhel
 Borovsk
 Tarusa
 Ruza
 Taldom
 Semyonov|semenov
 Star City|zvyozdny gorodok|zvezdny gorodok
-# The Volga, the Caucasus, the Urals and Siberia:
+# The Volga, the south, the Caucasus, the Urals and Siberia:
 Innopolis
+Sviyazhsk
 Bolgar|bolghar
+Khvalynsk
+Taman
 Magas
 Dombay|dombai
 Teberda
@@ -171,6 +260,243 @@ Yurga
 Koltsovo
 Sheregesh
 Belokurikha
+# Small towns with full town status that the data lacked (found by going through the regions one by one; a
+# player from the region, or one who reads the news, can name them). The north-west:
+Syasstroy
+Lyuban
+Kamennogorsk
+Primorsk
+Vysotsk
+Volosovo
+Pitkyaranta
+Lakhdenpokhya
+Suoyarvi
+Pudozh
+Zaozyorsk|zaozersk
+Snezhnogorsk
+Ostrovnoy|ostrovnoi
+Mezen
+Shenkursk
+Vuktyl
+Mikun
+Babayevo
+Vytegra
+Kadnikov
+Krasavino
+Ustyuzhna
+Kharovsk
+Malaya Vishera
+Okulovka
+Soltsy
+Kholm
+Opochka
+Porkhov
+Dno
+Novorzhev
+Pustoshka
+Sebezh
+Gdov
+Novosokolniki
+Pytalovo
+# The old towns of the centre:
+Krasnozavodsk
+Yakhroma
+Vysokovsk
+Drezna
+Vereya
+Andreapol
+Bely
+Toropets
+Zapadnaya Dvina
+Zubtsov
+Kalyazin
+Krasny Kholm
+Kuvshinovo
+Likhoslavl
+Vesyegonsk
+Lyubim
+Poshekhonye
+Soligalich
+Chukhloma
+Kologriv
+Makaryev
+Yuryevets
+Navoloki
+Yuzha
+Zavolzhsk
+Puchezh
+Gavrilov Posad
+Kosterevo
+Sudogda
+Kameshkovo
+Meshchovsk
+Mosalsk
+Medyn
+Kondrovo
+Zhizdra
+Belousovo
+Zhukov
+Kremyonki|kremenki
+Yermolino
+Spas-Demensk
+Sosensky
+Chekalin
+Bolokhovo
+Lipki
+Mikhaylov|mikhailov
+Shatsk
+Spas-Klepiki
+Spassk-Ryazansky
+Korablino
+Chaplygin
+Zadonsk
+Ertil
+Novokhopyorsk|novokhopersk
+Bolkhov
+Dmitrovsk
+Novosil
+Maloarkhangelsk
+Fatezh
+Oboyan
+Sudzha
+Dmitriev
+Biryuch
+Grayvoron
+Korocha
+Prokhorovka
+Surazh
+Sevsk
+Mglin
+Zlynka
+Yelnya
+Rudnya
+Dorogobuzh
+Dukhovshchina
+Demidov
+Velizh
+Pochinok
+# The Volga and the south:
+Mariinsky Posad
+Tsivilsk
+Yadrin
+Kozlovka
+Laishevo
+Mamadysh
+Tetyushi
+Insar
+Ardatov
+Temnikov
+Krasnoslobodsk
+Sursk
+Belinsky
+Sengiley|sengilei
+Krasny Kut
+Shikhany
+Arkadak
+Petrov Val
+Serafimovich
+Narimanov
+Lagan
+Navashino
+Uren
+Chkalovsk
+Vetluga
+Volodarsk
+Knyaginino
+Lukoyanov
+Pervomaysk|pervomaisk
+Perevoz
+Gorbatov
+Zvenigovo
+Kambarka
+Zuyevka
+Malmyzh
+Nolinsk
+Urzhum
+Orlov
+Luza
+Belaya Kholunitsa
+Sosnovka
+Murashi
+Yuzhno-Sukhokumsk
+Digora
+Maysky|mayskiy|maisky
+Adygeysk|adygeisk
+# The Urals and Siberia:
+Gremyachinsk
+Okhansk
+Cherdyn
+Chermoz
+Minyar
+Nyazepetrovsk
+Verkhneuralsk
+Novaya Lyalya
+Volchansk
+Dalmatovo
+Petukhovo
+Makushino
+Tyukalinsk
+Nazyvayevsk
+Kedrovy
+Chulym
+Zmeinogorsk
+Salair
+Uyar
+Zaozyorny|zaozerny
+Artyomovsk
+Sorsk
+Ak-Dovurak
+Chadan
+Turan
+Svirsk
+Alzamay|alzamai
+Biryusinsk
+Zheleznogorsk-Ilimsky
+Babushkin
+Zakamensk
+Petrovsk-Zabaykalsky|petrovsk zabaikalsky
+Khilok
+Mogocha
+Sretensk
+Shilka
+Baley|balei
+# The Far East and the Kaliningrad exclave:
+Zavitinsk
+Obluchye
+Makarov
+Shakhtyorsk|shakhtersk
+Tomari
+Tommot
+Gvardeysk|gvardeisk
+Pionersky
+Bagrationovsk
+Mamonovo
+Ladushkin
+Polessk
+Pravdinsk
+Nesterov
+Neman
+Slavsk
+# More towns the data had folded into another one (see the drops): Pestovo under Zavolzhye, Nikolayevsk under
+# Pugachyov (its old name), Lesnoy under Nizhnyaya Tura, Nikolskoye under Sheksna, Otradnoye under Otradny,
+# Yemva under Zheleznodorozhny (its old name), Gorodovikovsk under Bataysk, Aleksandrovsk under Polyarny.
+Pestovo|pestowo
+Nikolayevsk|nikolaevsk
+Lesnoy|lesnoj|lesnoi
+Nikolskoye|nikolskoe
+Otradnoye|otradnoe
+Yemva|emva
+Gorodovikovsk
+Aleksandrovsk|alexandrovsk
+# German and code names of towns the list has, and spellings the data lacks.
+chernyakhovsk|insterburg
+baltiysk|pillau
+gusev|gumbinnen
+ozersk|chelyabinsk 40|chelyabinsk 65
+seversk|tomsk 7
+polyarnyye zori|polyarnye zori
+likino dulevo|likino dulyovo
+mezgore|mezhgorye
 # The usual English spellings of towns the data writes with -yy, -iy or -ay.
 buy|bui
 yeysk|yeisk
@@ -264,24 +590,82 @@ novosilikatnyy|novosilikatny
 nizhnesortymskiy|nizhnesortymsky
 
 [drop]
-# The same city twice: the data's spelling of two answers that are already hand-written, and two misspelt doubles.
+# The same city twice: the data's spelling of answers that are already hand-written, misspelt doubles, and the
+# second copies of four towns (their names are joined to the first copies above).
 nizhniy novgorod
 velikiy novgorod
 kisilevsk
 gorod solnetchnogorsk
+narian mar
+nikolayevsk on amure
+kamensk uralsky
+gorod shebekino
 # Crimea is not Russia on the maps a school uses; and the Donetsk nearly everyone means is the one in Ukraine
 # (a small Russian town shares the name).
 kerch
 yevpatoria
 donetsk
-# Spellings that are another place: a slip for Krasnodar, and a city in Colombia.
+# Districts of Moscow and St Petersburg, not towns of their own.
+novo peredelkino
+cheremushki
+vostochnoe degunino
+obruchevo
+vostryakovo
+vnukovo
+metallostroy
+shushary
+# Spellings that are another place: a slip for Krasnodar, a city in Colombia, a town in Sweden and one in Finland.
 krasnoyarsk|krasnodor
 derbent|cali
+bor|boras
+luga|laukaa
 # Stray short spellings that are not names of the city.
 kazan|caza
 nizhny novgorod|nino
 votkinsk|votka
 kemerovo|kemer
+ezhva|sloboda
+# Spellings that belong to a different town (each is given back as its own answer in [add]): Korolyov (once also
+# called Kaliningrad) under Kaliningrad, Severouralsk under Petropavlovsk-Kamchatsky, Istra under Voskresensk (its
+# old name), Belogorsk under Polyarny (both were once Aleksandrovsk), Krasnaya Polyana (the Sochi ski resort) under
+# a district of Lobnya, and Dzerzhinsky under Naryan-Mar.
+kaliningrad|korolev
+petropavlovsk-kamchatsky|severouralsk
+voskresensk|istra
+polyarnyy|belogorsk
+polyarnyy|belagorsk
+lobnya|krasnaya polyana
+naryan mar|dzerzhinskiy
+naryan mar|dzerzhinskij
+naryan mar|dzerzjinskij
+# More of the same (each given back in [add]): Pestovo, Nikolayevsk, Lesnoy, Nikolskoye, Otradnoye, Yemva,
+# Gorodovikovsk and Aleksandrovsk; with them go a few stray labels that are no town's name (Pella, Aleksandrovka).
+zavolzhye|pestovo
+zavolzhye|pestowo
+zavolzhye|piestowo
+zavolzhye|pjestowo
+pugachev|nikolayevsk
+pugachev|nikolaevsk
+pugachev|nikolaevskaya
+pugachev|nikolaevski
+nizhnyaya tura|lesnoy
+nizhnyaya tura|lesnoj
+sheksna|nikolskoye
+sheksna|nikolskoe
+sheksna|nikolskoje
+otradnyy|otradnoye
+otradnyy|otradnoe
+otradnyy|otradnoje
+otradnyy|pella
+zheleznodorozhnyy|yemva
+zheleznodorozhnyy|emva
+bataysk|gorodovikovsk
+polyarnyy|aleksandrovsk
+polyarnyy|alexandrovsk
+polyarnyy|aleksandrovsk i russland
+polyarnyy|aleksandrovskas
+polyarnyy|aleksandrovskiy
+polyarnyy|aleksandrovka
 
 [show]
 gay|Gai
@@ -298,3 +682,6 @@ artem|Artyom
 polyarnyy|Polyarny
 bolsoj kamen|Bolshoy Kamen
 naryan mar|Naryan-Mar
+kamensk uralskiy|Kamensk-Uralsky
+nikolayevsk on amur|Nikolayevsk-on-Amur
+mezgore|Mezhgorye

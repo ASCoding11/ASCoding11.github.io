@@ -28,6 +28,22 @@ never look up, copy or paraphrase its prompts, answers, tier names or wording. D
   maps each list to the probe answers it refused (`{i, a, k}`). Curators must go through their lists' misses: add
   each one that is genuinely right (as an answer or as another spelling), and leave out the wrong ones.
   `tools/fixtures/tiers.txt` is generated from the probes at the end, not written by curators.
+- **A4. Prompt-level `[add]` / `[drop]`** (rank payload `p[idx].a` / `p[idx].d`), the Spanish plural fix and the
+  daily closed-set rule: see SPEC-A4.md. DONE and tested.
+- **A5. Guard names** (rank payload field `q`, `;`-separated norms): names `guess()` never turns into another answer
+  (Iceland is not guessed as Ireland); they still get the answer as a button. Written by `curate.js apply` from
+  tools/guard.js (a well-known name that is an answer of the same kind in some list and 1-2 edits from a known
+  answer). DONE, tests-core/t11.
+- **A6. Level A additions.** On geography prompts a place followed by a state, province or country ("Houston, TX,
+  USA", "Paris France") is the place; "isle of", "island of" and a trailing "desert" are stripped (STRIP2); no plural
+  is made from a spelling of fewer than 3 letters ("gas" is not GA); plurals fold both ways for -s, -es, -ies/-y and
+  -ves/-f/-fe (gummy finds gummies, leaf finds leaves). DONE, t11; t8 updated for the intended changes.
+- **A7. Per-question data feeds** (rank payload `p[idx].fa`). A group sources file may export `promptFeeds:
+  {idx: feedKey}`; build.js runs that feed for that one prompt, and `curate.js apply` writes into `p[idx].fa` the
+  first spelling of each feed answer the prompt's filter does not already take and its `[drop]` does not remove.
+  The page merges `fa` after the curated `a`. Used for prompts 8, 9, 10, 23, 24, 31, 35, 36, 39, 40 (sources-geo.js),
+  whose filters are short closed lists. `check-scores` check 2 ignores `q` and `fa` when it compares curated
+  content. DONE, t11.
 
 ## 0. What the owner asked for (in priority order)
 

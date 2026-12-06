@@ -66,3 +66,26 @@ Finished before the stop (reports in notes/agent-reports.json):
   Emily Dickinson, shitake, analgesic...; build.js now honours ALLOW (it did not before: cockatiel was dropped)
 - CURATOR_BRIEF.md: "Problems the lead has fixed" section (curators told not to work around them)
 - TODO from the nature report (nature-report.txt): T table wrong ids in build.js, safety/pageviews, sciences drops
+
+## 2026-12-06 build round 2 (lead, while culture/words and wave 1a run)
+- build.js T table: wrong taxon ids fixed (marsupials, rays, snakes, turtles, squamates, cephalopods, pinnipeds,
+  sirenia, pterosaurs; ids may be arrays; tx() throws on an unknown key); lizards = squamates minus snakes; trees from
+  ab('a tree'); sciences drop non-sciences (NOT_SCIENCE regex: technology, mythology, astrology, theology...)
+- sources-geo.js words() case-blind (gw.txt capitalises Club/Rock/Golden), so bare everyday-word places are refused
+- plurals: ies<->y and ves<->f/fe both ways in index.html levelA, build.js plurals()/pluralOf(), check-scores check 8
+  (10 hand-written pairs allow-listed in fixtures/plurals.txt)
+- PER-QUESTION FEEDS (SPEC A7): sources-geo.js promptFeeds {8,9,10,23,24,31,35,36,39,40}; build.js PROMPT_FEEDS,
+  buildList track map, --try prints per-prompt feed stats; curate.js apply writes p[idx].fa (first spellings, after
+  curated a, minus filter passes, minus [drop], deduped); index.html rankData merges fa; check-scores check 2 ignores
+  q/fa; check-safe scans fa. Prompt 23 (US rivers): 28 -> ~643 answers. t11 has 45 asserts, all pass on strip/.
+- check-scores check 2 guard test: flags a q name only if takenByAll (every non-word prompt of its list takes it)
+- scratch build bt/out1 (no curated part, 57 s, 656,496 answers): check-safe OK; check-scores OK except check 6
+  artifacts of the empty curated dir (pony/puppy/calf come from curated [add])
+- LOST ANSWERS vs committed bank: bt/lost2.js (acceptance-based) -> bt/lost2.txt / lost2.json. Real regressions to fix
+  after culture/words land: jobs pianist/chimney sweep (jobs.json lacks them), athletes Pau Gasol, J. R. Smith,
+  Kagiso Rabada (ath_more not downloaded), ~138 caper, units (Dobson unit, arpent, geographical mile, colony-forming
+  unit, international unit), islands Paracel Islands, astronauts Nichole Ayers/Sophie Adenot, mythgods Aesir;
+  cartoons 885 / superheroes 329 / gamechars 97 lost: wait for culture feeds
+- jobs still to download: bands15 filmcomposers taylorswift beatles moviegenres tvtypes filmseries soccerclubs10
+  stadiums8 yoga sportkinds equipment leagueclubs ath_more unisexnames hobbies kitchenware; safety scan 89,931 unseen
+- SPEC.md amendments A4-A7 written

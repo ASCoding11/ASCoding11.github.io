@@ -54,6 +54,7 @@
  */
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), vm = require('vm');
+const { hash } = require('./blocklist.js');
 const CACHE = path.join(__dirname, 'cache');
 const cacheFile = f => path.join(CACHE, f);
 
@@ -107,8 +108,23 @@ const PATTERNS = {
   w_onevowel: w => w.length >= 7 && count(w, /[aeiou]/g) === 1 && !/y/.test(w),
 };
 
+// Words no list here adds, kept as FNV-1a hashes like blocklist.js (node -e "console.log(require('./blocklist.js')
+// .hash('word'))"), so this file does not spell them out. Both were found by reading every word the lists below
+// gained.
+// UNSAFE: what the school-safe blocklist lets through but a school game should not offer: slurs, sexual and
+// vulgar words, drugs and drug slang, alcoholic drinks and the places that sell them.
+const UNSAFE = new Set(''.split(' ').filter(Boolean));
+// SAID_OTHERWISE: words the spelling rules (a and c below) get wrong, because CMU has no example of how their
+// language says them: French -ée ("passee" rhymes with DAY, not BEE), Greek -zoon (two syllables), Japanese -ake,
+// one-syllable loanwords ("ghat").
+const SAID_OTHERWISE = new Set(''.split(' ').filter(Boolean));
+
 // ------------------------------------------------------------------ the word data, read once on first use
 const LB_FAMILIAR = 0.62, GW_TOP = 150000, LB_VERY = 0.9;
+// how familiar (Linguabase) both parts of a compound must be for it to count written as two words too
+const SPACED_FAM = 0.85;
+// two consonants an English word can start with ("bday", "hmu", "kbar" start otherwise: abbreviations)
+const ONSET = /^(bl|br|ch|cl|cr|dj|dr|dw|fl|fr|gh|gl|gn|gr|gw|kh|kl|kn|kr|kv|ph|pl|pn|pr|ps|pt|qu|rh|sc|sh|sk|sl|sm|sn|sp|sq|st|sv|sw|th|tr|ts|tw|tz|vl|wh|wr|zw)/;
 const LETTERS = { a: 'EY', b: 'B IY', c: 'S IY', d: 'D IY', e: 'IY', f: 'EH F', g: 'JH IY', h: 'EY CH', i: 'AY', j: 'JH EY', k: 'K EY', l: 'EH L',
   m: 'EH M', n: 'EH N', o: 'OW', p: 'P IY', q: 'K Y UW', r: 'AA R', s: 'EH S', t: 'T IY', u: 'Y UW', v: 'V IY', w: 'D AH B AH L Y UW', x: 'EH K S', y: 'W AY', z: 'Z IY' };
 let DATA = null;
@@ -142,18 +158,22 @@ function data() {
     if (d.cmu.has(w)) d.cmu.get(w).push(ph); else d.cmu.set(w, [ph]);
   }
   const spelled = w => d.spelt.has(w);
+  const base = w => d.enable.has(w) || d.own.has(w);
   const lbWord = w => {
     const f = d.lb.get(w); if (f == null || f < LB_FAMILIAR || w.length < 3) return false;
-    if (!(f >= LB_VERY || (d.gw.get(w) || Infinity) <= GW_TOP)) return false;
+    const books = (d.gw.get(w) || Infinity) <= GW_TOP;
+    if (!(books || (f >= LB_VERY && w.length >= 4))) return false; // "aww", "meh", "hmu" are not in the book counts
     if (!/[aeiouy]/.test(w) || /(.)\1\1/.test(w) || (d.twin.get(w) || 0) >= f) return false;
+    if (!/[aeiouy]/.test(w[0]) && !/[aeiouy]/.test(w[1]) && !ONSET.test(w)) return false;
+    if (/in$/.test(w) && base(w + 'g')) return false; // "prayin", "goin": the -ing word written as said
     return !spelled(w);
   };
   const memo = new Map();
-  d.isWord = w => { let v = memo.get(w); if (v === undefined) { v = d.enable.has(w) || d.own.has(w) || lbWord(w); memo.set(w, v); } return v; };
+  d.isWord = w => { let v = memo.get(w); if (v === undefined) { v = (base(w) || lbWord(w)) && !UNSAFE.has(hash(w)); memo.set(w, v); } return v; };
   // every word, best known first (Linguabase familiarity; a word it does not know last), then by the alphabet
   const all = new Set(d.enable); for (const w of d.own) all.add(w); for (const w of d.lb.keys()) if (lbWord(w)) all.add(w);
   d.fam = w => { const f = d.lb.get(w); return f == null ? -1 : f; };
-  d.words = [...all].sort((a, b) => d.fam(b) - d.fam(a) || (a < b ? -1 : a > b ? 1 : 0));
+  d.words = [...all].filter(d.isWord).sort((a, b) => d.fam(b) - d.fam(a) || (a < b ? -1 : a > b ? 1 : 0));
   return d;
 }
 
@@ -161,6 +181,9 @@ function data() {
 const WEAK = { AH: 1, IH: 1, ER: 1 };                 // vowels that are reduced when CMU marks them 0
 // first parts a compound may have besides whole words of three letters or more
 const PREFIX = { un: 1, re: 1, up: 1, in: 1, on: 1, by: 1, non: 1, pre: 1, mis: 1, sub: 1, out: 1, semi: 1, anti: 1 };
+// and, for a word CMU does not have, these ("deplane", "belay", "entrain", "cochair"); not where CMU's own words are
+// measured, where they would split words that are no compounds ("entree" is not en + tree, nor "despot" de + spot)
+const PREFIX_TOO = { de: 1, be: 1, en: 1, em: 1, co: 1 };
 // The end of one pronunciation: the last vowel, its stress and what follows, with AO read as AA except before R.
 function ending(ph) {
   let i = ph.length - 1; while (i >= 0 && !/[012]$/.test(ph[i])) i--;
@@ -172,9 +195,16 @@ function ending(ph) {
 const keyOfTarget = s => { const p = s.split(' '); if (p[0] === 'AO' && p[1] !== 'R') p[0] = 'AA'; return p.join(' '); };
 // rule 2: is this last syllable strong enough to rhyme on? (a final IY: only with the main stress or spelled "ee")
 const strong = (e, w) => e.v === 'IY' && e.open ? e.s === 1 || /ee$/.test(w) : e.s > 0 || !WEAK[e.v];
-const TAIL_SURE = 0.8; // a last part must keep its sound in 4 of 5 of the compounds CMU has (see `tails`)
+const TAIL_SURE = 0.8;  // a last part must keep its sound in 4 of 5 of the compounds CMU has (see `tails`)
+const SPELL_SURE = 0.5; // and be said that way at the end of at least half the CMU words spelled with it (`endsIn`)
+// The ending rule (c): [least words, share that must rhyme] for one-syllable words and for longer ones
+const BY_ENDING = { mono: [4, 0.95], poly: [5, 0.95] };
+// a last part this familiar (Linguabase) makes a compound a real one ("bobcat", "pancake"), whose ending says
+// nothing about how other words with those letters sound
+const COMMON = 0.9;
 let RH = null;
-// Every rhyme list at once: list -> { words: [...], how: Map(word -> 'cmu' | 'compound' | 'past' | 'ending') }
+// Every rhyme list at once: list -> { words: [...], how: Map(word -> 'cmu' | 'compound' | 'past' | 'ending') };
+// RH.spaced: Map(compound -> "first last"), the compound written as two words
 function rhymes() {
   if (RH) return RH;
   const d = data(), byKey = new Map(), lists = {};
@@ -186,9 +216,12 @@ function rhymes() {
   };
   const memo = new Map();
   const cmuLists = w => { let out = memo.get(w); if (!out) memo.set(w, out = listsOf(d.cmu.get(w) || [], w)); return out; };
+  // does one of these pronunciations end in `key` on a syllable strong enough to rhyme on?
+  const endsLike = (prons, key) => prons.some(ph => { const e = ending(ph); return e && e.key === key && (e.s > 0 || !WEAK[e.v]); });
+  const keyOf = w => { const e = ending(d.cmu.get(w)[0]); return e && e.key; };
 
-  // a. compounds. A word is read as first part + last part at the first place (the longest last part) where both
-  // are words; a form of a shorter word ("abated", "briefly", "frosty", "frothing") is never read as one.
+  // A form of a shorter word ("abated", "briefly", "frosty", "frothing"): never read as a compound, and never
+  // guessed from its ending (an -ing, -ly or -y on the end is not stressed: "ripply" is not a rhyme for SKY)
   const inflected = w => {
     const cut = (n, add) => d.isWord(w.slice(0, -n) + (add || ''));
     const dbl = n => w.length > n + 3 && w[w.length - n - 1] === w[w.length - n - 2] && d.isWord(w.slice(0, -n - 1));
@@ -199,10 +232,12 @@ function rhymes() {
     if (/y$/.test(w)) return cut(1) || cut(1, 'e') || dbl(1);
     return false;
   };
-  const split = w => {
+  // a. compounds. A word is read as first part + last part at the first place (the longest last part) where both
+  // are words; a form of a shorter word is never read as one.
+  const split = (w, more) => {
     for (let i = 2; i <= w.length - 3; i++) {
       const a = w.slice(0, i), b = w.slice(i);
-      if (d.cmu.has(b) && d.isWord(b) && (PREFIX[a] || (i >= 3 && d.isWord(a)))) return inflected(w) ? null : b;
+      if (d.cmu.has(b) && d.isWord(b) && (PREFIX[a] || (more && PREFIX_TOO[a]) || (i >= 3 && d.isWord(a)))) return inflected(w) ? null : b;
     }
     return null;
   };
@@ -213,35 +248,80 @@ function rhymes() {
   for (const [w, prons] of d.cmu) {
     if (!d.isWord(w)) continue;
     const b = split(w); if (!b) continue;
-    const eb = ending(d.cmu.get(b)[0]); let t = tails.get(b); if (!t) tails.set(b, t = { n: 0, ok: 0 });
-    t.n++; if (prons.some(ph => { const e = ending(ph); return e && e.key === eb.key && (e.s > 0 || !WEAK[e.v]); })) t.ok++;
+    const kb = keyOf(b); if (!kb) continue;
+    let t = tails.get(b); if (!t) tails.set(b, t = { n: 0, ok: 0 });
+    t.n++; if (endsLike(prons, kb)) t.ok++;
   }
-  const sure = b => { const t = tails.get(b) || { n: 0, ok: 0 }; return t.ok >= t.n * TAIL_SURE && (b.length > 3 || t.ok > 0); }; // a three-letter one needs a CMU compound behind it
-  const compound = w => { const b = split(w); return b && sure(b) ? listsOf([d.cmu.get(b)[0]], b) : []; };
+  // ...and on every CMU word that ends in the same letters, compound or not: "one" ends "anyone", but also
+  // "alone", "phone", "ozone" and 120 more, so a word CMU does not have that merely looks like x + "one"
+  // ("quinone", "debone") is not taken for one. Not measured for last parts that end like an inflection
+  // (-ing, -ed, -s), where every participle would count against them.
+  const endsIn = new Map(); // last part -> { n, ok }
+  for (const [w, prons] of d.cmu) {
+    if (!d.isWord(w)) continue;
+    for (let k = 3; k < w.length; k++) {
+      const b = w.slice(-k); if (!d.cmu.has(b) || /(?:ing|ed|s)$/.test(b)) continue;
+      const kb = keyOf(b); if (!kb) continue;
+      let t = endsIn.get(b); if (!t) endsIn.set(b, t = { n: 0, ok: 0 });
+      t.n++; if (endsLike(prons, kb)) t.ok++;
+    }
+  }
+  const sure = b => {
+    const t = tails.get(b) || { n: 0, ok: 0 }, s = endsIn.get(b);
+    if (s && s.n >= 3 && s.ok < s.n * SPELL_SURE) return false;
+    return t.ok >= t.n * TAIL_SURE && (b.length > 3 || t.ok > 0); // a three-letter one needs a CMU compound behind it
+  };
+  const compound = (w, more) => { const b = split(w, more); return b && sure(b) ? listsOf([d.cmu.get(b)[0]], b) : []; };
 
-  // c. word endings, learnt from the CMU words that are words here. A one-syllable word goes by its spelling from
-  // its only vowel group on; a longer one by its last 3 to 6 letters, the longest ending with enough words behind it.
+  // b. a regular past tense of a word CMU has: the stem's sounds, then D (T after a voiceless sound). When CMU has
+  // the stem this decides, rhyme or not: "gambolled" is "gambol" + d, however other words in -olled sound.
+  const past = w => {
+    if (!/ed$/.test(w)) return null;
+    let known = false; const out = [];
+    for (const stem of [w.slice(0, -1), w.slice(0, -2), w.length > 4 && w[w.length - 3] === w[w.length - 4] ? w.slice(0, -3) : '']) {
+      if (!stem || !d.cmu.has(stem) || !d.isWord(stem)) continue;
+      known = true;
+      for (const ph of d.cmu.get(stem)) {
+        const last = ph[ph.length - 1]; if (last === 'T' || last === 'D' || /[012]$/.test(last)) continue;
+        const e = ending(ph.concat(/^(P|K|F|TH|S|SH|CH)$/.test(last) ? 'T' : 'D')), L = e && byKey.get(e.key);
+        if (L && strong(e, w) && out.indexOf(L) < 0) out.push(L);
+      }
+      if (out.length) break;
+    }
+    return known ? out : null;
+  };
+
+  // c. word endings, learnt from the CMU words that are words here and are neither real compounds nor forms of
+  // other words (those two kinds have rules of their own, and the endings of compounds say nothing about other
+  // words: "pancake" and "cupcake" do not make "shiitake" rhyme with CAKE, nor "bobcat" "ducat" with CAT). A real
+  // compound ends in a familiar word and sounds like it; "arcane" (arc + ane) and "carrot" (car + rot) are no
+  // compounds and count. A one-syllable word goes by its spelling from its only vowel group on; a longer one by its
+  // last 3 to 6 letters, the longest ending with enough words behind it.
   const groups = w => count(w.replace(/e$/, ''), /[aeiouy]+/g) || 1; // vowel groups, a final silent e aside
   const rime = w => { const m = /[aeiouy]+[^aeiouy]*e?$/.exec(w); return m && groups(w) === 1 ? m[0] : null; };
   const wOnset = w => (/^(w|wh|qu|squ|sw|tw|dw|thw)/.test(w) ? 'w' : '');   // "what", "swat", "war": w changes the vowel
+  const realCompound = w => { const b = split(w); return !!b && d.fam(b) >= COMMON && endsLike(d.cmu.get(w), keyOf(b)); };
   const mono = new Map(), poly = new Map(); // ending -> { n, hit: { list: count } }
   const tally = (m, k, ls) => { let t = m.get(k); if (!t) m.set(k, t = { n: 0, hit: {} }); t.n++; for (const L of ls) t.hit[L] = (t.hit[L] || 0) + 1; };
   for (const [w, prons] of d.cmu) {
-    if (!d.isWord(w)) continue;
+    if (!d.isWord(w) || inflected(w)) continue;
     const ls = cmuLists(w), syl = Math.min(...prons.map(ph => ph.filter(p => /[012]$/.test(p)).length));
     if (syl === 1) { const r = rime(w); if (r) tally(mono, wOnset(w) + r, ls); }
-    else for (let k = 3; k <= 6 && k < w.length; k++) tally(poly, w.slice(-k), ls);
+    else if (!realCompound(w)) for (let k = 3; k <= 6 && k < w.length; k++) tally(poly, w.slice(-k), ls);
   }
   const byEnding = w => {
     if (groups(w) === 1) {
-      const r = rime(w), t = r && mono.get(wOnset(w) + r); if (!t || t.n < 4) return [];
-      return Object.keys(t.hit).filter(L => t.hit[L] >= t.n * 0.95);
+      const r = rime(w), t = r && mono.get(wOnset(w) + r); if (!t || t.n < BY_ENDING.mono[0]) return [];
+      return Object.keys(t.hit).filter(L => t.hit[L] >= t.n * BY_ENDING.mono[1]);
     }
-    for (let k = Math.min(6, w.length - 1); k >= 3; k--) { const t = poly.get(w.slice(-k)); if (t && t.n >= 6) return Object.keys(t.hit).filter(L => t.hit[L] >= t.n * 0.97); }
+    for (let k = Math.min(6, w.length - 1); k >= 3; k--) {
+      const t = poly.get(w.slice(-k));
+      if (t && t.n >= BY_ENDING.poly[0]) return Object.keys(t.hit).filter(L => t.hit[L] >= t.n * BY_ENDING.poly[1]);
+    }
     return [];
   };
 
-  const add = (L, w, how) => { if (w !== RHYMES[L][0] && !lists[L].how.has(w)) { lists[L].how.set(w, how); lists[L].words.push(w); } };
+  const add = (L, w, how) => { if (w !== RHYMES[L][0] && !lists[L].how.has(w) && !SAID_OTHERWISE.has(hash(w))) { lists[L].how.set(w, how); lists[L].words.push(w); } };
   for (const w of d.words) {
     const prons = d.cmu.get(w);
     if (prons) {
@@ -250,26 +330,25 @@ function rhymes() {
       if (prons.some(ph => { const e = ending(ph); return e && e.key === 'IY' && e.s === 2; })) for (const L of compound(w)) add(L, w, 'compound');
       continue;
     }
-    let ls = compound(w);
-    if (ls.length) { for (const L of ls) add(L, w, 'compound'); continue; }
-    // b. a regular past tense of a CMU word: the stem's sounds, then D (T after a voiceless sound)
-    if (/ed$/.test(w)) {
-      let found = false;
-      for (const stem of [w.slice(0, -1), w.slice(0, -2), w[w.length - 3] === w[w.length - 4] ? w.slice(0, -3) : '']) {
-        if (!stem || !d.cmu.has(stem) || !d.isWord(stem)) continue;
-        for (const ph of d.cmu.get(stem)) {
-          const last = ph[ph.length - 1]; if (last === 'T' || last === 'D' || /[012]$/.test(last)) continue;
-          const e = ending(ph.concat(/^(P|K|F|TH|S|SH|CH)$/.test(last) ? 'T' : 'D')), L = e && byKey.get(e.key);
-          if (L && strong(e, w)) { add(L, w, 'past'); found = true; }
-        }
-        if (found) break;
-      }
-      if (found) continue;
-    }
-    // c. by its ending
+    // a word CMU does not have: a compound decides if it is one, else a past tense, else (not a form of another
+    // word) its ending
+    if (split(w, true)) { for (const L of compound(w, true)) add(L, w, 'compound'); continue; }
+    const p = past(w);
+    if (p) { for (const L of p) add(L, w, 'past'); continue; }
+    if (inflected(w)) continue;
     for (const L of byEnding(w)) add(L, w, 'ending');
   }
-  RH = lists; RH._ = { tails, sure, split, inflected, compound, byEnding, cmuLists, mono, poly };
+  // compounds of two familiar words also count written as two words ("door mat" for "doormat"): word prompts
+  // take only the exact spelling
+  const spaced = new Map();
+  for (const L in lists) for (const w of lists[L].words) {
+    if (spaced.has(w)) continue;
+    for (let i = 3; i <= w.length - 3; i++) {
+      const a = w.slice(0, i), b = w.slice(i);
+      if (d.isWord(a) && d.isWord(b) && d.fam(a) >= SPACED_FAM && d.fam(b) >= SPACED_FAM && !inflected(w)) { spaced.set(w, a + ' ' + b); break; }
+    }
+  }
+  RH = lists; RH.spaced = spaced; RH._ = { tails, endsIn, sure, split, inflected, compound, past, byEnding, cmuLists, mono, poly };
   return RH;
 }
 

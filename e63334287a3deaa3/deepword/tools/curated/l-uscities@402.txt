@@ -3,7 +3,172 @@ prompt: 402 | Name a US city with two or more words in its name
 # where the list calls the animal a cougar). This prompt's own lines come before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer. The big two-word cities
+# first, then the "San", "Santa", "Fort", "Saint" and "Beach" cities people know from TV and holidays.
+new york
+los angeles
+las vegas
+--- 3
+san francisco
+san diego
+new orleans
+salt lake city
+san antonio
+kansas city
+washington dc
+--- 10
+st louis
+san jose
+oklahoma city
+santa fe
+el paso
+fort worth
+palm springs
+beverly hills
+long beach
+virginia beach
+colorado springs
+santa monica
+baton rouge
+little rock
+jersey city
+key west
+santa barbara
+green bay
+saint paul
+fort lauderdale
+--- 30
+daytona beach
+myrtle beach
+atlantic city
+carson city
+ann arbor
+corpus christi
+new haven
+grand rapids
+sioux falls
+st petersburg
+palo alto
+miami beach
+santa cruz
+san bernardino
+santa ana
+south bend
+rapid city
+iowa city
+jefferson city
+panama city
+niagara falls
+cedar rapids
+west palm beach
+palm beach
+boca raton
+fort myers
+cape canaveral
+huntington beach
+newport beach
+ocean city
+cherry hill
+hot springs
+twin falls
+idaho falls
+great falls
+grand junction
+fort collins
+park city
+sun valley
+steamboat springs
+las cruces
+santa rosa
+simi valley
+thousand oaks
+chula vista
+rancho cucamonga
+san mateo
+mountain view
+santa clara
+redwood city
+daly city
+half moon bay
+costa mesa
+laguna beach
+san clemente
+san luis obispo
+palm desert
+south lake tahoe
+lake havasu city
+fort wayne
+terre haute
+bowling green
+johnson city
+pigeon forge
+rock hill
+hilton head island
+chapel hill
+winston salem
+high point
+rocky mount
+newport news
+college park
+silver spring
+new brunswick
+asbury park
+white plains
+new rochelle
+mount vernon
+saratoga springs
+lake placid
+state college
+wilkes barre
+east lansing
+battle creek
+traverse city
+eau claire
+la crosse
+sioux city
+council bluffs
+overland park
+dodge city
+st joseph
+grand forks
+coeur d'alene
+north las vegas
+st george
+cedar city
+los alamos
+round rock
+sugar land
+college station
+wichita falls
+san marcos
+south padre island
+broken arrow
+fort smith
+pine bluff
+north little rock
+lake charles
+bossier city
+gulf shores
+fort walton beach
+port st lucie
+coral springs
+pompano beach
+delray beach
+cape coral
+key largo
+marco island
+st augustine
+cocoa beach
+winter park
+coral gables
+mount pleasant
+north charleston
+falls church
+oak ridge
+new braunfels
+grand prairie
+st cloud
+st charles
 
 [lure]
 
@@ -12,3 +177,269 @@ prompt: 402 | Name a US city with two or more words in its name
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Places whose long names are the fun part: a town renamed after a radio quiz show, the Wright brothers' town, the
+# village from the ghost story, a town named for Christmas, two Amish and island towns with hyphens, a historic
+# river town, a Texas town named in a fight.
+truth or consequences
+kitty hawk
+sleepy hollow
+santa claus
+bird in hand
+put in bay
+harpers ferry
+cut and shoot
+
+[add]
+# The short forms people type for the big two-word cities (NYC, Vegas, OKC, SF, NOLA, KC, SLC, STL) fail the
+# filter as written: these lines let every spelling of the city count here.
+new york
+las vegas
+oklahoma city
+san francisco
+new orleans
+kansas city
+salt lake city
+st louis
+# Cities whose name starts with "The", which the game reads without it.
+the villages
+the woodlands
+the dalles
+the colony
+
+[drop]
+# One-word cities that pass the filter only through a two-word spelling the data gave them: the state after the
+# name ("Seattle Washington"), "City of", or a nickname ("Windy City", "Motor City"). Washington DC, Carmel (by the
+# Sea), Ventura (San Buenaventura) and Lexington (Lexington-Fayette) stay: their full names have two words.
+chicago
+houston
+miami
+seattle
+dallas
+phoenix
+detroit
+orlando
+austin
+nashville
+portland
+minneapolis
+cleveland
+anchorage
+charlotte
+columbus
+cincinnati
+milwaukee
+memphis
+louisville
+tampa
+jacksonville
+sacramento
+oakland
+raleigh
+richmond
+buffalo
+albuquerque
+tucson
+omaha
+boise
+reno
+tulsa
+birmingham
+charleston
+savannah
+fresno
+mesa
+providence
+hartford
+newark
+madison
+spokane
+boulder
+aspen
+hollywood
+malibu
+pasadena
+berkeley
+cambridge
+annapolis
+fargo
+cheyenne
+helena
+lincoln
+topeka
+jackson
+montgomery
+tallahassee
+dover
+albany
+harrisburg
+concord
+augusta
+montpelier
+frankfort
+springfield
+lansing
+bismarck
+pierre
+olympia
+salem
+scottsdale
+flagstaff
+sedona
+galveston
+laredo
+chattanooga
+knoxville
+asheville
+wilmington
+pensacola
+mobile
+biloxi
+shreveport
+wichita
+duluth
+toledo
+akron
+dayton
+rochester
+worcester
+burlington
+bangor
+manchester
+riverside
+gary
+tacoma
+henderson
+columbia
+clearwater
+kalamazoo
+ogden
+queens
+huntsville
+athens
+greenville
+bakersfield
+eugene
+flint
+compton
+anaheim
+vancouver
+manhattan
+glendale
+naples
+norfolk
+yuma
+camden
+fairbanks
+bridgeport
+quincy
+burbank
+bronx
+waco
+independence
+durham
+stockton
+amarillo
+blacksburg
+aurora
+brownsville
+arlington
+dearborn
+bellevue
+tyler
+rome
+alexandria
+edison
+oxford
+princeton
+tuscaloosa
+midland
+dublin
+plymouth
+greensboro
+lubbock
+irvine
+gainesville
+joliet
+sarasota
+billings
+melbourne
+paris
+logan
+auburn
+bethesda
+casper
+inglewood
+lawrence
+norman
+lafayette
+roswell
+erie
+abilene
+frisco
+sparks
+odessa
+garland
+cary
+sitka
+bellingham
+irving
+everett
+spartanburg
+mcallen
+kingsport
+davenport
+torrance
+temecula
+tupelo
+joplin
+laramie
+chandler
+sunnyvale
+wildwood
+beaumont
+mystic
+killeen
+hialeah
+durango
+champaign
+mckinney
+oxnard
+oceanside
+owensboro
+murfreesboro
+hattiesburg
+texarkana
+naperville
+nome
+ames
+pocatello
+stillwater
+kodiak
+kissimmee
+williamsburg
+orem
+muncie
+wasilla
+sheboygan
+hilo
+morgantown
+racine
+starkville
+rockford
+cody
+gulfport
+elko
+somerville
+greeley
+olathe
+nantucket
+mesquite
+lawton
+medford
+kennewick
+yorktown
+taos
+breckenridge
+sturgis
+vail
+gatlinburg

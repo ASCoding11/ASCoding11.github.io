@@ -8,23 +8,201 @@ list: cities_japan
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
+# A mostly American crowd: Tokyo far ahead, then the old capital and Osaka; the two cities of the war; Okinawa
+# (bases, karate, the battle); Kobe (the beef, and the basketball player named after it), Yokohama, Sapporo (the
+# beer) and Nagoya. After them the news (Fukushima), brands (Kawasaki), anime and travel (Saitama, Shibuya, Nara,
+# Kamakura, Hakone) and the cities whose names are also prefectures.
+Tokyo
+Kyoto
+Osaka
+--- 3
+Hiroshima
+Okinawa City
+Nagasaki
+Kobe
+Yokohama
+Sapporo
+Nagoya
+--- 10
+Fukushima
+Kawasaki
+Fukuoka
+Nara
+Sendai
+Saitama
+Yokosuka
+Nagano
+Chiba
+Shibuya
+Kamakura
+Naha
+Akita
+Hakone
+Shinjuku
+Nikko
+Kanazawa
+Himeji
+Kagoshima
+Kumamoto
+--- 30
+# From here on everything scores 70: prefecture capitals, the cities named like their prefecture, and towns
+# famous for castles, hot springs, snow or the airport.
+Hakodate
+Aomori
+Niigata
+Okayama
+Shizuoka
+Kitakyushu
+Hamamatsu
+Takayama
+Matsumoto
+Beppu
+Narita
+Otaru
+Matsuyama
+Hitachi
+Asahikawa
+Morioka
+Yamagata
+Utsunomiya
+Mito
+Gifu
+Toyama
+Fukui
+Wakayama
+Tottori
+Matsue
+Yamaguchi
+Tokushima
+Takamatsu
+Kochi
+Oita
+Miyazaki
+Saga
+Sakai
+Ise
+Atami
+Kushiro
+Sasebo
+Shimonoseki
+Odawara
+Hachioji
+Kawagoe
+Tsukuba
+Kofu
+Maebashi
+Otsu
+Tsu
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The car maker's home town, and Fuji: a real city, but most who type it mean the mountain ("Mount Fuji" reads as
+# the city too), so it must not pay like a deep find.
+Toyota
+Fuji
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The whirlpool city that shares a ninja's name; the town that cheered for a US president; the home of matcha;
+# the northernmost city; drift ice and an old prison; Hell Valley's hot springs; a tropical island city; a canal town.
+Naruto
+Obama
+Uji
+Wakkanai
+Abashiri
+Noboribetsu
+Ishigaki
+Kurashiki
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
+# (none: every hand-written answer of weight 3-5 is on the said list)
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+#
+# --- cities whose names the data had given to another city (each spelling is dropped there under [drop])
+# Okinawa City is its own city, north of Naha; "Okinawa" is what most players type
+Okinawa City|okinawa|okinava|okinawa shi|okinawa chhi|lungsod ng okinawa
+Kitahiroshima|kitahirosima|kitahiroshima hokkaido
+Sakaiminato|sakaiminatas
+Mimasaka
+Date
+Ōzu|ozu|odzu|oozu chhi
+Izumiōtsu|izumiotsu|izumi otsu|idzumotsu
+# the data's "Mie" was a town now merged into Bungo-ōno (dropped below: "Mie" is a prefecture's name)
+Bungo-ōno|bungo ono|bungoono
+#
+# --- the rest of Tokyo's 23 special wards: each is a municipality that calls itself a city in English, and the
+# data already counts eight of them (Minato, Chūō, Kotō, Shinagawa, Nakano, Kita, Katsushika, Ōta)
+Shibuya
+Shinjuku
+Chiyoda
+Bunkyō|bunkyo
+Taitō|taito
+Sumida
+Meguro
+Setagaya
+Suginami
+Toshima
+Arakawa
+Itabashi
+Nerima
+Adachi
+Edogawa
+#
+# --- towns and cities the list is missing
+Biei
+Rikuzentakata
+Hiraizumi
+Takachiho
+# without it, "Arita" (the porcelain town) was corrected to Akita
+Arita
+Niseko
+Kōya|koya|koyasan
+Yakushima
+#
+# --- old cities now inside a bigger one, and a spa town's own name
+Kitakyushu|kokura|moji
+Fukuoka|hakata
+Yufu|yufuin
+# a city and a town the data had filed under the name of a district inside them (dropped below)
+Tomisato
+Bihoro|biboro|biholo
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# spellings that are other cities: each is added back as its own answer under [add]
+Naha|okinawa|okinava|okinawa chhi|lungsod ng okinawa|okinawa city
+Hiroshima|kitahiroshima|kitahirosima|kitahiroshima hokkaido
+Sakai|sakaiminato|sakaiminatas
+Kurashiki|mimasaka
+Nagaoka|date
+Otsu|ozu|odzu|oozu chhi|izumiotsu|idzumotsu
+# spellings that are a prefecture, a district of Nagoya, a town in Iwate, an English word and a Californian valley
+Okazaki|aichi
+Sakai|sakae
+Koriyama|shiwa
+Himeji|hime
+Naha|napa
+Nagaoka|nishi mombetsu
+# a former town and a former city whose names are now only prefectures: typing "Mie" or "Ishikawa" names a
+# prefecture, not a city (Ishikawa town merged into Uruma, which the list has)
+Mie
+Ishikawa
+# districts, not cities: two parts of Kyoto and one of its wards, and two place names the data used for the city
+# or town around them (Tomisato and Bihoro are added back above)
+Gion
+Arashiyama
+Kamigyō-ku
+Ryōgoku
+Motomachi
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+# a village in Gunma and the old town at the heart of Iga are both called Ueno
+Ueno-ebisumachi|Ueno
+# the whirlpool city in Tokushima is written Naruto, with no long vowel
+Narutō|Naruto

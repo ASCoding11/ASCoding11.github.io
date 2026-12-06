@@ -10,6 +10,8 @@ list: uscities
 # Then: node tools/curate.js check uscities
 
 [said]
+# What people actually say, most said first, as a crowd of a few hundred players (mostly American teenagers and
+# their families, some British) would type it with 30 seconds on the clock.
 # The three everyone types.
 new york
 los angeles
@@ -24,6 +26,7 @@ boston
 dallas
 washington
 --- 10
+# The rest of the big cities and team towns everyone has heard of (Kansas City for the Chiefs).
 seattle
 atlanta
 philadelphia
@@ -38,15 +41,18 @@ nashville
 portland
 san antonio
 honolulu
+kansas city
 minneapolis
 pittsburgh
 baltimore
-charlotte
 salt lake city
-cleveland
+charlotte
 --- 30
-# Big cities and team towns that come a little later.
-kansas city
+# From here on all score 70, so the order does not matter, only that every city an ordinary player knows is
+# here: big cities, state capitals, team towns, college towns, holiday and history towns, the boroughs people
+# call cities, and the foreign-sounding US towns (Paris, Rome, London, Vancouver) people may type thinking of
+# the European or Canadian one, so a mix-up never pays like a deep cut.
+cleveland
 st louis
 tampa
 sacramento
@@ -87,7 +93,6 @@ providence
 hartford
 newark
 jersey city
-des moines
 madison
 spokane
 boulder
@@ -246,14 +251,228 @@ hot springs
 lafayette
 plano
 provo
+aurora
+cooperstown
+santa ana
+nantucket
+henderson
+vail
+kissimmee
+chandler
+state college
+destin
+hialeah
+manhattan
+queens
+fremont
+lake placid
+park city
+irving
+frisco
+gatlinburg
+pigeon forge
+west point
+williamsburg
+plymouth
+garland
+mckinney
+cocoa beach
+key largo
+palm beach
+the villages
+hilton head island
+moab
+taos
+sturgis
+dodge city
+woodstock
+yorktown
+jamestown
+mystic
+newport
+bar harbor
+kennebunkport
+montauk
+sonoma
+carmel
+lahaina
+hilo
+nome
+sitka
+ames
+iowa city
+lawrence
+norman
+stillwater
+college station
+corvallis
+bloomington
+champaign
+evanston
+east lansing
+oxford
+starkville
+auburn
+clemson
+blacksburg
+morgantown
+davis
+amherst
+hanover
+poughkeepsie
+schenectady
+oshkosh
+sheboygan
+joliet
+naperville
+dearborn
+bethesda
+bridgeport
+brownsville
+mcallen
+midland
+odessa
+las cruces
+texarkana
+tupelo
+vicksburg
+gulfport
+hattiesburg
+rockford
+racine
+kenosha
+davenport
+sioux city
+terre haute
+muncie
+wilkes-barre
+utica
+binghamton
+white plains
+new rochelle
+greenwich
+waterbury
+lowell
+new bedford
+fall river
+brockton
+quincy
+somerville
+newton
+paterson
+elizabeth
+edison
+camden
+cherry hill
+toms river
+asbury park
+wildwood
+ocean city
+cape may
+rehoboth beach
+bowling green
+paducah
+owensboro
+murfreesboro
+clarksville
+franklin
+johnson city
+kingsport
+spartanburg
+rock hill
+cary
+high point
+jonesboro
+fort smith
+pine bluff
+joplin
+independence
+overland park
+olathe
+lawton
+abilene
+san angelo
+wichita falls
+tyler
+killeen
+round rock
+sugar land
+the woodlands
+katy
+denton
+grand prairie
+mesquite
+beaumont
+port arthur
+grand junction
+fort collins
+greeley
+pueblo
+durango
+laramie
+cody
+great falls
+butte
+idaho falls
+pocatello
+coeur d'alene
+twin falls
+ogden
+st george
+logan
+orem
+sparks
+elko
+bend
+medford
+ashland
+astoria
+bellingham
+yakima
+everett
+vancouver
+kennewick
+wasilla
+kodiak
+bronx
+staten island
+paris
+rome
+london
+dublin
+melbourne
+cape canaveral
+panama city beach
+oxnard
+rancho cucamonga
+thousand oaks
+torrance
+sunnyvale
+santa clara
+santa rosa
+ventura
+temecula
+oceanside
+newport beach
+cupertino
+mountain view
+san mateo
+san luis obispo
+chula vista
+gilbert
+breckenridge
+sun valley
+kailua-kona
 
 [lure]
-# The picks that feel clever and are not: the long spelling, the far-away states, the funny names.
+# The picks that feel clever and are not: the hard spellings, the far-away states, the funny names, the Midwest
+# capital people name when they want to sound random.
 albuquerque
 anchorage
 boise
 kalamazoo
 walla walla
+des moines
 
 [gem]
 # Small places with a story, known to a few players in a hundred.
@@ -263,7 +482,7 @@ kitty hawk
 tombstone
 sleepy hollow
 deadwood
-ketchikan
+santa claus
 ypsilanti
 
 [add]
@@ -439,7 +658,7 @@ fort gaines|ft gaines
 saint ansgar|st ansgar
 saint jo|st jo
 # SPLIT-OUT CITIES (see the note above [drop]). Each line is a city the bank had folded into another answer; its
-# name was taken off that answer under [drop], and this line makes it an answer of its own. Twenty of them (the
+# name was taken off that answer under [drop], and this line makes it an answer of its own. Twenty-three of them (the
 # ones with a state code stuck on, such as WoodlandCA) would otherwise be read as a near neighbour already on the
 # list (Woodland as The Woodlands, Salina as Salinas, College Park as College), so they keep a made-up first
 # spelling and [show] gives them their real name (which is then what a player types and sees).
@@ -465,6 +684,9 @@ Brentwood
 San Ramon
 Danville
 WoodlandCA
+Mount JacksonVA
+Bainbridge IslandWA
+Galena ParkTX
 San Pedro
 La MesaCAUSA
 Tehachapi
@@ -1019,6 +1241,226 @@ Vermilion
 Kinnelon
 Shasta LakeCA
 
+# Made again, with only its own name, after the data answer is dropped whole (see the last block of [drop]).
+Stamford
+Missoula
+Plano
+Fayetteville
+Provo
+Macon
+Tempe
+Lancaster
+Evansville
+Napa
+Walla Walla
+Peoria
+Branson
+Surprise
+Seguin
+Mount Pleasant|Mt Pleasant
+Lowell
+Greenwich
+Clarksville
+Evanston
+Cape Canaveral
+Great Falls
+Denton
+Kenosha
+Toms River
+Palm Beach
+Gilbert
+Jamestown
+Oshkosh
+Ocean City
+Waterbury
+Jonesboro
+Moab
+Yakima
+Modesto
+Ashland
+Newton
+Utica
+Bozeman
+Brockton
+# Real towns the data had hung on another answer as a spelling, now answers of their own.
+Lovell
+South Bound Brook
+Lowellville
+Blooming Grove
+Glen Gardner
+West Nyack
+Peapack-Gladstone|Peapack and Gladstone
+Putnam
+Electric City
+Walnut Springs
+Darnestown
+Casselton
+Summit Hill
+Jonesborough
+Town Creek
+Three Rivers
+Union Gap
+Ralston
+Ashland City
+Pocomoke City
+Lonsdale
+Dousman
+Marbury
+New Brockton
+Swainsboro
+New Paris
+Beresford
+St. Paris|Saint Paris
+Lemoyne
+Jonesville
+Barboursville
+Pagedale
+Terra Alta
+Lena
+Cranberry Township|Cranberry
+Ashley
+Coalville
+Pine Knot
+Sweet Springs
+Black Lick|Blacklick
+Wurtsboro
+Alum Creek
+# Towns the data hung on another answer (the partial drops in the second block of [drop]).
+Walpole
+Stateline
+Watkins Glen
+Bluff
+St. Michaels
+Tipp City
+New Windsor
+Shiprock
+Lenoir City
+Ingleside
+Blackstone
+Monett
+Cresskill
+Perryville
+Runnemede
+Center Line
+Hooper
+Buxton
+Mahomet
+Mecca
+Malverne
+East Rockaway
+New Hyde Park
+North College Hill
+Wharton
+Woodside
+# More real towns that were refused (each tried).
+Talkeetna
+Diamond Bar
+Stinson Beach
+Dewey Beach
+Captiva
+Lubec
+Boys Town
+Ocracoke
+Boring
+Haverford
+Bandera
+Atascocita
+Mexican Hat
+Escalante
+Scotch Plains
+Cockeysville
+Braselton
+Helena-West Helena
+Granville
+Gun Barrel City
+Denver City
+Black Jack
+# The towns of Puerto Rico (every municipality but Florida, which would let the state in), and the larger ones of
+# Guam, American Samoa, the Northern Marianas and the US Virgin Islands, with Ponce, Bayamon, Mayaguez, Hagatna and
+# Charlotte Amalie above.
+Saipan
+Dededo
+Tamuning
+Yigo
+Christiansted
+Frederiksted
+Carolina
+Arecibo
+Guaynabo
+Trujillo Alto
+Fajardo
+Vega Baja
+Cataño
+Guayama
+Humacao
+Yauco
+Cayey
+Manatí
+Dorado
+Isabela
+San Germán
+Cabo Rojo
+Luquillo
+Adjuntas
+Aguada
+Aguas Buenas
+Aibonito
+Añasco
+Arroyo
+Barceloneta
+Barranquitas
+Camuy
+Canóvanas
+Ceiba
+Ciales
+Cidra
+Coamo
+Comerío
+Corozal
+Culebra
+Guánica
+Guayanilla
+Gurabo
+Hatillo
+Hormigueros
+Jayuya
+Juana Díaz
+Juncos
+Lajas
+Lares
+Las Marías
+Las Piedras
+Loíza
+Maricao
+Maunabo
+Moca
+Morovis
+Naguabo
+Naranjito
+Orocovis
+Patillas
+Peñuelas
+Quebradillas
+Sabana Grande
+San Sebastián
+Santa Isabel
+Toa Alta
+Toa Baja
+Utuado
+Vega Alta
+Vieques
+Villalba
+Yabucoa
+Tafuna
+Garapan
+Mangilao
+Barrigada
+# Short names people use.
+kailua-kona|kona
+tysons|tysons corner
+ventura|san buenaventura
+lexington|lexington-fayette
+
 [drop]
 # Data answers that are not a city or town.
 New York metropolitan area
@@ -1107,7 +1549,7 @@ cheyenne|saien|saiena|cheyenne ok|cheyenne wy
 helena|helena west helena|epl yutsmn|gelena vest gelena|khelena vest khelena|hillsborough cdp|hillsboro texas
 lincoln|lincoln center|lincoln center city|lincoln centre|fork meeting house|uokersvill|uolkersvill|long hollow|middlseks|lincoln gulch city|fort lincoln estates|cutler city|de lake|lincoln ne|kingsville texas|georgetown texas|lincoln il|mandan north dakota|mandan nd|georgetown delaware|georgetown kentucky
 topeka|mid continent|pomme de terre
-jackson|pajn level|jackson station|silver town|ripley landing|bloomingville|city of byron|meeks mill|old hickory|botellas|botilleas|botilleas spring|jackson hole|jackson ms|jackson mi|jackson tn|jackson mn|jackson wy
+jackson|pajn level|jackson station|silver town|ripley landing|bloomingville|city of byron|meeks mill|old hickory|botellas|botilleas|botilleas spring|jackson ms|jackson mi|jackson tn|jackson mn|jackson wy
 montgomery|montgomery city|mons gomerici|maunt ajda|montgomeri siti|boles ferry|pickens station|montgomery station|pickens court house|pickensville|shakal|shakl islehnd|coal valley city|koal vehlli|montgomery al
 tallahassee|apalache old fields|mercers station|alstead village|hungry hill|poverty hill|nju taun|tallahassee fl|newtown connecticut|newtown ct
 dover|logans store|dover i delaware|dover centre|old tye|canal dover|canal dover village|dover center|dover common
@@ -1197,31 +1639,15 @@ lafayette|la fayette|pav pav|tastiest town of the south|happiest city in america
 roswell|roswell ga|roswell nm
 santa cruz|city of the holy cross
 erie|erie city|gem of the great lakes|flagship city
-stamford|rippowams|devils halfacre|stamford ct
-missoula|im i sul e tiku|in mae soo la|missoula mt
-plano|plano store
-fayetteville|cross creek|manlius four corners|fayetteville nc|fayetteville ar
-bozeman|bozeman mt
-provo|fort utah|provo city
-macon|fort hawkins|south macon|macon city
-modesto|modesto ca
-tempe|butte city|haydens butte|haydens ferry
-lancaster|wallaces crossroads|new lancaster|barnetsville|barnettsville|lancasterville|lancaster center|lancaster centre|lancaster village|de as gwah da ga neh|ga squen da geh|lancaster ca
-evansville|evansville in
-napa|napa city|nappa
-walla walla|steptoe city|steptoeville
-peoria|au pay|au pe|le pe
-branson|branson mo
 # SPLIT-OUT CITIES. The bank build folded real cities into other answers wherever an old or foreign name of one
 # matched the other (Fremont was read as Stockton, Niagara Falls as Manchester, Charlottesville as Charlotte,
 # Allentown as Key West). Each line here takes the city's name off the answer that had swallowed it; the matching
-# [add] line (and for twenty of them a [show] line) makes it an answer of its own. When the build no longer folds
+# [add] line (and for twenty-three of them a [show] line) makes it an answer of its own. When the build no longer folds
 # them, these blocks can go: check will say so, because the drop lines stop matching.
 monrovia|buckeye|danville|danvill
 elba|bentonville|bentonvil|bentonvill
 stockton|fremont|frimont|fremount|frehmont|freemont
 central city|santa maria
-surprise|sonoma|sanoma|ennis|ehnnis|enis
 kirksville|redding|reading|reding|reddin|elizabethtown|elizabeth town|hopkinsville|hagerstown|elizabeth city|moundsville
 indianola|eureka|ehureka|eurika
 pleasant valley|gilroy|gilroj
@@ -1239,7 +1665,6 @@ highland|brentwood|la marque|carriere
 new london|san ramon|san raman|london|landon|limerick|limerik
 wellton|san pedro
 lamesa|la mesa
-greenwich|tehachapi|teachapi|tehachapa
 independence|pueblo|puehblo
 columbia|telluride|telluride co|emporia|emporija|columbia city|baldwinsville|columbiana|kolambiana|ramseur|esther|pandora
 el paso|commerce city|commerce city co|derby|derbi
@@ -1254,7 +1679,6 @@ inverness|thomasville|tomasvill|thomas village|choctaw
 birmingham|cartersville|fairburn|warm beach
 marshalltown|post falls|post fols|post folls|marshall|marshal|cheney
 lakeport|mccall|rocky point|roki point|rockypoint
-lowell|bloomington|blumington|bloominton
 washington|macomb|liverpool|liverpul|lead|fort washington|fort vashington|fort voshington
 new pekin|pekin|pikin
 windsor|rosemont|rozemont|belmont|behlmont
@@ -1280,23 +1704,21 @@ upland|chestertown|chester town|chester|chestehr|chehster|colchester|kolchester|
 north potomac|potomac|n potomac
 seven oaks|amherst|amkherst|amerst|amhurst
 lennox|lenox
-quincy|braintree|brantree
+quincy|braintree|brantree|bluffs
 deerfield beach|deerfield
 agawam|ipswich|ipsvich
-orange|dartmouth|west falls church|huntley|jefferson hills|jefferson
+orange|dartmouth|west falls church|huntley|jefferson hills|jefferson|watkins glen|votkins glen
 seal beach|bay city
 beaver falls|brighton
 fairfield|lakeville|lake ville|fairborn
 cornelia|blaine|blain
 nogales|vicksburg|viksburg
-clarksville|clarksdale
 pittsburgh|grenada|pittsboro|pitcboro|pitsboro|tullahoma|tallagoma|tallahoma
 ferdinand|florissant|fleurissant|florisant
 odenville|liberty|liberti|imperial
 moundville|carthage|carthago
 lakeside|lake ozark
 baldwin|ballwin|balluin
-evanston|gladstone|gladston|gladstoun|gledston
 butler|kennett|kehnnett|tonopah|tonapah|tonopa
 cottonwood|deer lodge|deerlodge
 columbus|columbia falls
@@ -1321,12 +1743,11 @@ twin city|summit|sammit
 tumwater|piscataway|piscattaway|painesville
 bellmawr|belmar|behlmar
 lake waccamaw|flemington|flehmington
-bridgeport|bridgewater|gahanna|gahana|gahannan|tualatin|tualatun|tualitin
+bridgeport|bridgewater|gahanna|gahana|gahannan|tualatin|tualatun|tualitin|lemoyne|lemojn|jonesville|dzhonsvil'|dzhonsvill|dzhonesvill
 helena|hillsborough|hillsboro|khillsboro|gillsboro|khilsboro|hillsbury|gilsboro|hillsboro tx|manville|manvill
 hot springs|truth or consequences
 meriden|silver city|silver siti
 douglas|tucumcari
-cape canaveral|artesia
 la verne|lordsburg|lordsberg
 bethel|belen|behlen|belem
 coopertown|cooperstown
@@ -1335,7 +1756,6 @@ eldon|elmira|ehlmira
 hamilton|olean
 citrus ridge|glens falls|four corners|for korners|middleborough
 ogden|ogdensburg|ogdensburgh
-mount pleasant|ossining|mclean
 copiague|great neck|greatneck|grejt nek
 willingboro|levittown|levittaun|lewittown
 minneola|mineola|miniola
@@ -1349,9 +1769,6 @@ hempstead|new city
 berryville|hickory
 escondido|apex
 statenville|statesville
-great falls|roanoke rapids|roanok rapids|roanouk rapids|somersworth
-denton|edenton|eden town
-kenosha|southport|sautport|south port
 lockport|lorain
 millville|delaware
 wilsonville|ironton|iron town
@@ -1371,7 +1788,7 @@ wadley|bethany|bethpage
 norwalk|corvallis|korvalis|korvallis
 empire|coos bay|coose bay
 waycross|pendleton|pendlton|pehndlton
-brownsville|la grande|la grand|west pensacola|vest pensakola
+brownsville|la grande|la grand|west pensacola|vest pensakola|sweet springs|svit springs
 ellensburg|gold beach|gold bich|gold bijch
 sandy|troutdale
 key west|allentown|allen town|allens town
@@ -1379,11 +1796,11 @@ carmel|bethlehem|bethleham|betlegem|betlehema
 norris|norristown
 pottsgrove|pottstown
 warwick|lititz
-antioch|new hope|newhope
+antioch|new hope|newhope|runnemede
 salem|bensalem|wakarusa|vakarusa|brocton|terra bella|tera bela
 morrilton|lewisburg|levisburg|lewisburgh
 vincentown|quakertown|quakytown
-eagan|malvern|malvehrn
+eagan|malvern|malvehrn|malverne
 mascoutah|mechanicsburg
 whitehall|camp hill
 huntsville|huntingdon|khantingdon
@@ -1392,7 +1809,6 @@ johnson|johnston
 pocasset|tiverton
 superior|aiken|ajken
 calhoun|clemson|klemson
-toms river|goose creek
 huntersville|mauldin|maaldin|mount holly
 chatham|cheraw|chera|cherah
 granby|cayce
@@ -1401,21 +1817,18 @@ castle rock|seneca|seneka
 brigham city|box elder|boxelder
 jackson|tea|byron|bryon|pine level
 thornton|lewisville
-camden|fredericksburg|fredericksbrg|frederiksberg|frederiksburg|fredericksburgh
+camden|fredericksburg|fredericksbrg|frederiksberg|frederiksburg|fredericksburgh|barboursville|barboarsvill
 spring hill|spring
 tuscumbia|big spring|bigspring
 glasgow|pampa
 ashdown|keller
 pine bush|crawford
-palm beach|south padre island
 jal|muleshoe
-gilbert|burkburnett|berkbernett
 evergreen|kemah
 safford|layton
 eden|draper
-oxford|vernal|vurnal
+oxford|vernal|vurnal|ashley|ashley station|ashli|ashley center|coalville|koalvill|koulvil
 griffin|pleasant grove|pleasant grv|pleasantgrove
-jamestown|riverton|rivehton
 east jordan|midvale
 berkeley|blanding|grayson
 salida|ephraim|ephriam
@@ -1428,27 +1841,25 @@ central|radford
 bangs|christiansburg|christiansburgh
 englewood|issaquah
 lynwood|lynnwood
-seguin|sequim
 hartford|oak harbor|oakharbor|ouk kharbor|oak harbor wa|hertford|dundee|east dundee|west dundee|glenville|glenvil|glenvill|hartford city
 kamas|camas
 elwood|colville
 linden|lynden|lindon
 raleigh|beckley
-odon|clarksburg|klarksburg|clarkesburg|clarkesburgh
+odon|clarksburg|klarksburg|clarkesburg|clarkesburgh|north college hill
 graham|bluefield|blufild|sturgeon bay
-sulphur springs|white sulphur springs
+sulphur springs|white sulphur springs|new windsor|nju vindsor|new windsor center
 williamston|williamson|villiamson
 welsh|welch|velch
 martinsville|new martinsville
 clearwater|eau claire|eauclaire|eau claire wi
 raton|beloit|belojt
-middletown|middleton|middlton|midlton
+middletown|middleton|middlton|midlton|mahomet|makhomet
 grand rapids|wisconsin rapids
 pelican rapids|rhinelander
 nashotah|two rivers|tu rivers
 greenwood|river falls|river fols
 lebanon|platteville|plattevil|plattevill
-oshkosh|algoma
 madrid|waupun|vaupun
 affton|afton|aftan|florham park
 tallahassee|newtown|new town|mercersburg|mercersburgh|mersersberg|stephens city|hadley|hatfield|robbinsville|alstead
@@ -1519,7 +1930,7 @@ torrington|west torrington|vest torrington
 sweetwater|east florence
 avalon|woodridge|wood ridge
 ridgeville|north ridgeville|ridge
-centre|norwood|windham|tallmadge
+centre|norwood|windham|tallmadge|center line|centerline
 prospect park|glen ellyn|glen elin
 junction city|west chicago|vest chikago
 lake park|spanaway
@@ -1530,7 +1941,6 @@ dobson|kernersville
 dalton|dolton
 shelbyville|pelham|pelam|pelkham
 fairland|lincolnia|linconia|linkolnija
-ocean city|new brighton
 ozark|merrick|merrik
 belton|sugar hill|shugar khill
 oak creek|south milwaukee
@@ -1540,7 +1950,7 @@ nuevo|ramona
 florence|oregon|oregono
 boiling springs|lyndhurst
 westfield|selden
-astor|forest park|forist park
+astor|forest park|forist park|monett|monehtt
 durand|howard
 goldendale|silverdale
 rutherfordton|rutherford
@@ -1556,16 +1966,15 @@ old westbury|westbury
 arkansas city|adelphi
 dexter|ellington|ehllington
 enon|hollins|gollins
-waterbury|forrest city|forest city|forest siti
 grovetown|groveton|groverton|grovton
 king|five forks
 rockdale|northbridge
 le roy|king city|kings city
 enterprise|west richland|uest richland
 sidney|port orchard
-bainbridge|jericho
+bainbridge|jericho|bainbridge island
 varnell|red hill|red khill
-rome|fostoria|fostorija
+rome|fostoria|fostorija|wurtsboro|alum creek|alum krik
 crozet|wayland
 saddle river|saddle brook|saddlebrook
 nauvoo|commerce
@@ -1578,7 +1987,6 @@ brillion|spring creek
 erlanger|timberlake|timber lake|timberlak
 mount vernon|mount sinai|maunt sinai
 calhoun falls|terryville|terrivill
-jonesboro|macedonia|maedonia|makedonija
 nassau|rehoboth
 parsons|mendota|mehndota
 seymour|diberville
@@ -1598,12 +2006,83 @@ cordova|dent
 vermillion|vermilion|vehrmilion
 smoke rise|kinnelon|kinelon|kinnehlon
 central valley|shasta lake
+# More towns the data hung on a well-known one (split off as answers of their own under [add]).
+paris|swainsboro|suehjnsboro|svejnsboro|new paris|nju paris|nju peris|beresford|saint paris|sent paris
+midland|pagedale|pagedejl
+terre haute|terra alta|lena|lina|cranberry|cranberry station|cranberry summit
+high point|pine knot|pajn knot
+auburn|black lick|blacklick|blak lik
+# Data answers only in the tail files that a said line names, dropped whole and made again under [add].
+# A said line makes such an answer "ride" in the rank line with every spelling the data gave it, after the
+# drops, so an "answer|spelling" drop on it is undone (Bloomington stayed under Lowell). Dropped whole, the
+# towns the data hung on it (Bloomington, Riverton, Goose Creek, South Padre Island) are answers of their own,
+# and old names and "city, state" forms stop letting a city into the questions with a filter.
+stamford
+missoula
+plano
+fayetteville
+provo
+macon
+tempe
+lancaster
+evansville
+napa
+walla walla
+peoria
+branson
+surprise
+seguin
+mount pleasant
+lowell
+greenwich
+clarksville
+evanston
+cape canaveral
+great falls
+denton
+kenosha
+toms river
+palm beach
+gilbert
+jamestown
+oshkosh
+ocean city
+waterbury
+jonesboro
+moab
+yakima
+modesto
+ashland
+newton
+utica
+bozeman
+brockton
+# Smaller towns the data hung on another answer (split off under [add]).
+fortville|walpole|uolpol|valpoul
+middleburg|state line|stat lin
+saint michael|sent michaels|st michaels
+hyattsville|tipp city|tip siti
+needles|shiprock
+lenoir|lenoir city|lenor siti
+bellefonte|blackstone|blackstone village
+closter|cresskill|krehsskil|kreskil
+chesapeake|perryville|pehrrivill|perrijvill
+endwell|hooper|guper|khuper
+beckemeyer|buxton|bakston
+walters|mecca|meka|mekka
+atlantic|east rockaway|near rockaway
+plainville|new hyde park
+covington|wharton|uorton|vorton|varton
+edgewood|woodside
+stokesdale|pine
+columbus grove|pleasant
 
 [show]
 # Oak Bluffs is the town's name today; Cottage City is what it was called until 1907.
 cottage city|Oak Bluffs
 # SPLIT-OUT CITIES that need a made-up first spelling (see [add]): the real name of each.
 WoodlandCA|Woodland
+Mount JacksonVA|Mount Jackson
 La MesaCAUSA|La Mesa
 Lake Buena VistaFL|Lake Buena Vista
 Lake CityFL|Lake City
@@ -1623,3 +2102,5 @@ Mount HollyNC|Mount Holly
 Lexington ParkMD|Lexington Park
 River ForestIL|River Forest
 Shasta LakeCA|Shasta Lake
+Bainbridge IslandWA|Bainbridge Island
+Galena ParkTX|Galena Park

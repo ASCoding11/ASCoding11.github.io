@@ -18,7 +18,8 @@
  *   6 typos           the cases in fixtures/typos.txt (its format is at the top of that file)
  *   7 tiers           the blind cases in fixtures/tiers.txt (index | answer | allowed R values)
  *   8 plurals         no list a non-word prompt uses has two different answers one stray plural apart ("shark" and
- *                     "sharks" as two answers), apart from the hand-written pairs in fixtures/plurals.txt
+ *                     "sharks", or "leaf" and "leaves", as two answers), apart from the hand-written pairs in
+ *                     fixtures/plurals.txt
  *   9 no bank file    every prompt scored with no bank file loaded still gives six-value R
  */
 'use strict';
@@ -55,15 +56,21 @@ const h = game.load({ bank: BANKDIR, rank: false, html: HTML }), C = curate.read
   const fails = C.errors.slice(); for (const R of RES.values()) fails.push(...R.errors);
   let n = C.files;
   for (const key of g.lists) {
-    // (q, the names guess() leaves alone, comes from guard.js at apply time, not from the curated files)
-    const want = RES.has(key) ? RES.get(key).line : '', have = g.RANK[key] ? curate.rankLine(key, Object.assign({}, g.RANK[key], { q: '' })) : '';
+    // (q, the names guess() leaves alone, comes from guard.js at apply time, and a prompt's fa from a data feed at
+    // build time, not from the curated files: both are left out of the comparison)
+    const built = r => { const o = Object.assign({}, r, { q: '' }), p = {}; for (const i in r.p || {}) { const x = Object.assign({}, r.p[i]); delete x.fa; if (Object.keys(x).length) p[i] = x; } o.p = p; return o; };
+    const want = RES.has(key) ? RES.get(key).line : '', have = g.RANK[key] ? curate.rankLine(key, built(g.RANK[key])) : '';
     if (want !== have) fails.push('bank/' + g.index[key][0] + '.js: its curated part is not what tools/curated/ gives now (run node tools/curate.js apply)');
     const r = g.RANK[key]; if (!r) continue;
     const map = new Map(); for (const e of g.all(key)) for (const a of e.al) if (!map.has(a)) map.set(a, e);
     const names = (s, where) => { for (const t of String(s || '').split(';')) { const a = g.norm(t.split('|')[0]); if (!a) continue; n++; if (!map.has(a)) fails.push('bank/' + g.index[key][0] + '.js ' + where + ': "' + a + '" is not an answer of the list'); } };
     names(r.s, 's'); names(r.l, 'l'); names(r.g, 'g'); names(r.x, 'x');
-    for (const t of String(r.q || '').split(';')) { const a = g.norm(t); if (!a) continue; n++; if (map.has(a)) fails.push('bank/' + g.index[key][0] + '.js q: "' + a + '" is an answer of the list, so leaving it to the buttons does nothing (run node tools/curate.js apply)'); }
-    for (const i in r.p || {}) { if (!byB.has(+i) || byB.get(+i).L !== key) fails.push('bank/' + g.index[key][0] + '.js: prompt ' + i + ' is not on this list'); for (const f of ['s', 'l', 'g', 'x']) names(r.p[i][f], 'p[' + i + '].' + f); }
+    // a guard name does something on a prompt that does not take it already (a list's answer can still be one a
+    // prompt's filter keeps out, where a guess could turn it into another answer); one every prompt takes is stale
+    const qps = g.promptsOf(key).filter(p => !p.words).concat(g.makePrompt({ q: '\u0001q', L: key, f: '' }));
+    const takenByAll = a => qps.every(p => { const e = g.check(p, a); return !!e && (g.check.how === 'exact' || g.check.how === 'same'); });
+    for (const t of String(r.q || '').split(';')) { const a = g.norm(t); if (!a) continue; n++; if (map.has(a) && takenByAll(a)) fails.push('bank/' + g.index[key][0] + '.js q: "' + a + '" is taken by every prompt of the list, so leaving it to the buttons does nothing (run node tools/curate.js apply)'); }
+    for (const i in r.p || {}) { if (!byB.has(+i) || byB.get(+i).L !== key) fails.push('bank/' + g.index[key][0] + '.js: prompt ' + i + ' is not on this list'); for (const f of ['s', 'l', 'g', 'x', 'fa']) names(r.p[i][f], 'p[' + i + '].' + f); }
     const count = g.all(key).length; if (count !== g.index[key][1]) fails.push('bank/index.js: ' + key + ' says ' + g.index[key][1] + ' answers, the files give ' + count + ' (run node tools/curate.js apply)');
   }
   report('2 curated', n, fails, RES.size + ' curated lists');
@@ -161,7 +168,8 @@ const h = game.load({ bank: BANKDIR, rank: false, html: HTML }), C = curate.read
   const wordLists = new Set(g.P.filter(p => p.words).map(p => p.L)), lists = [...new Set(g.P.map(p => p.L))].filter(L => !wordLists.has(L));
   for (const L of lists) {
     const map = new Map(); for (const e of g.all(L)) for (const a of e.al) if (!map.has(a)) map.set(a, e);
-    for (const [a, e] of map) for (const v of [a + 's', a + 'es']) {
+    const more = a => /[^aeiou]y$/.test(a) && a.length > 3 ? [a.slice(0, -1) + 'ies'] : a.endsWith('fe') && a.length > 3 ? [a.slice(0, -2) + 'ves'] : a.endsWith('f') && a.length > 2 ? [a.slice(0, -1) + 'ves'] : [];
+    for (const [a, e] of map) for (const v of [a + 's', a + 'es'].concat(more(a))) {
       n++; const o = map.get(v);
       if (o && o !== e && !allow.has(L + '|' + a + '|' + v)) fails.push(L + ': "' + a + '" is ' + e.raw + ' but "' + v + '" is ' + o.raw);
     }

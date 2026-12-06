@@ -8,63 +8,60 @@ list: mountains
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
-# Everest is far ahead; then the "Mount ..." names every American learns at school and the two volcanoes everyone
-# knows. The Alps come a little later with this crowd than they would in Europe; Ben Nevis and Snowdon are the
-# British answers.
+# Everest is far ahead of everything. Kilimanjaro and Fuji are the two "other famous mountains of the world" nearly
+# everyone has; Mount Rushmore is the first "Mount ..." an American child learns, but the British and others in the
+# crowd hardly say it, so it opens the next band. K2 (the well-known second highest) and Olympus (Greek myths, Percy
+# Jackson) come next, then the volcanoes and the big American peaks.
 everest
 kilimanjaro
 fuji
 --- 3
-k2
 mount rushmore
-st helens
+k2
 olympus
+st helens
 denali
 vesuvius
 rainier
 --- 10
 matterhorn
 mont blanc
-etna
-whitney
-mount hood
 pikes peak
+etna
+mount hood
+whitney
+Kilauea
 mount sinai
-mount shasta
+mount washington
 ben nevis
+mount shasta
 mauna loa
 krakatoa
-aconcagua
+Stone Mountain
 mount ararat
 snowdon
-elbrus
-annapurna
-table mountain
-kangchenjunga
-# Mount Washington is in the data a second time as plain "Washington": both copies are ranked so either spelling
-# scores the same. The same goes for Kenya and Kosciusko further down.
-mount washington
-Washington
+el capitan
+half dome
+grand teton
+aconcagua
 --- 30
 # Known to an ordinary player, said by few: these score 70.
-half dome
-el capitan
-grand teton
+elbrus
+annapurna
+kangchenjunga
+table mountain
+mount elbert
 mount zion
 mount cook
-Kilauea
 mount pinatubo
 mount kosciuszko
-Mount Kosciusko
 eiger
 Mount Baker
 mount kenya
-Kenya
-Stone Mountain
+mount logan
 scafell pike
 Mount Adams
 Diamond Head
-mount logan
 Sugarloaf Mountain
 Sugarloaf
 chimborazo
@@ -96,14 +93,23 @@ Cairn Gorm
 Pen y Fan
 Arthur's Seat
 Teide
+mount moriah
+Stromboli
+Mount Robson
+Mount Royal
+Mount Tamalpais
+Mount San Antonio
+Mount Monadnock
+Cadillac Mountain
+Grandfather Mountain
+Mount Timpanogos
+Uluru
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
-# The two "well, actually" mountains: the tallest in the solar system and the tallest from its base. "Mount K2" is
-# the data's second copy of K2 (place 4 above): as a lure it scores what K2 scores without taking a place.
+# The two "well, actually" mountains: the tallest in the solar system and the tallest from its base on the sea floor.
 olympus mons
 mauna kea
-Mount K2
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
@@ -304,6 +310,317 @@ Mont Orohena|mount orohena|orohena
 Maxwell Montes
 Mons Huygens
 
+# The data had these a second time as bare names (Washington, Kenya, Meru ...): those copies are dropped below and
+# their names kept here, so each mountain is one answer whichever way it is typed.
+mount washington|washington
+mount kenya|kenya
+mount kosciuszko|kosciusko
+mount meru|meru
+mount hermon|hermon
+mount tabor|tabor
+mount nebo|nebo
+mount athos|athos
+# The Temple Mount in Jerusalem is the hill of Mount Moriah. The data had it under Mount Temple in Canada, stored as
+# plain "Temple": that answer is dropped below and comes back here under its full name.
+mount moriah|temple mount
+Mount Temple|mt temple
+# Cyprus's highest peak, also called Mount Olympus or Troodos: the data had folded it into the Greek Olympus.
+Chionistra|troodos
+# A huge sandstone mountain in the Australian desert; many people know it by its old English name.
+Uluru|ayers rock
+
+# Other names and spellings people type for mountains the list has.
+k2|mount k2
+everest|chomolungma
+mauna kea|mona kea
+mauna loa|mona loa
+lhotse|lotse
+Shishapangma|xixabangma|shisha pangma
+Lenin Peak|peak lenin|pik lenin
+Pobeda|pik pobeda|peak pobeda
+Seoraksan|mount seorak|seorak
+Mount Kumgang|kumgangsan
+Huangshan|mount huang|huang shan
+Kinabalu|gunung kinabalu
+Fansipan|phan xi pang|phansipan
+Fitz Roy|cerro fitz roy|monte fitz roy|cerro chalten
+Iztaccihuatl|izta
+Malinche|la malinche
+Volcan de Fuego|fuego
+Teide|pico del teide
+Aneto|pico de aneto
+mount toubkal|jebel toubkal
+Mount Nemrut|nemrut dagi|nemrud
+Jabal al-Nour|mount hira|jabal al noor
+Jebel Jais|jabal jais|jebel bil ays
+Rwenzori|ruwenzori
+Jebel Barkal|gebel barkal
+Mount Catherine|gebel katherina|jebel katherina
+Mount Judi|mount cudi|cudi
+Mount Süphan|mount sipan
+Masherbrum|k1
+Mount Bintumani|loma mansa
+Klyuchevskaya Sopka|klyuchevskoy|kliuchevskoi
+Tangkuban Perahu|tangkuban parahu
+Nyamuragira|nyamulagira
+Pico do Fogo|mount fogo|fogo volcano
+Kedarnath|kedarnath peak
+Lobuche|lobuche peak
+Jezercë|jezerca
+Gjeravica|deravica
+Mons Hadley|mount hadley
+Storm King Mountain|storm king
+# The summits of Kilimanjaro's main cone and of Mount Kenya: real peaks a climber names, kept apart from the
+# mountain itself as the data already does for Kibo and Mawenzi.
+Mount Kibo|uhuru peak
+Batian|batian peak
+Nelion
+Point Lenana|lenana
+
+# Real mountains the data left out, found by trying answers. The United States:
+Four Peaks
+Picacho Peak
+Mount Beacon
+Breakneck Ridge
+Mount Pierce
+Mount Equinox
+Bigelow Mountain
+Rich Mountain
+Hawk Mountain
+Mount Nittany
+Hanging Rock
+Sharp Top|sharp top mountain
+Max Patch
+Mount Livermore
+Mount Bonnell
+Koko Head|koko crater|koko head crater
+Olomana|mount olomana
+Mount Weather
+Raven Rock Mountain|raven rock
+Terry Peak
+# Canada, Latin America and the Caribbean:
+Blackcomb Peak|blackcomb|blackcomb mountain
+Mount Begbie
+Tacaná|tacana volcano|volcan tacana
+Atitlán|volcan atitlan|atitlan volcano
+San Pedro Volcano|volcan san pedro
+Masaya Volcano|masaya|volcan masaya
+Cerro Negro
+Pico Bonito
+Dedo de Deus
+# Europe:
+Pic du Midi|pic du midi de bigorre
+Les Drus|aiguille du dru
+Dents du Midi
+Blüemlisalp|bluemlisalp|blumlisalp
+Grindelwald First|first grindelwald
+Omu Peak|varful omu
+Bárðarbunga|bardarbunga
+# Africa, the Middle East and Asia:
+Jebel Chambi|chambi
+Mount Seir
+Calvary|mount calvary|golgotha
+Mount Sinjar|jabal sinjar|jebel sinjar
+Mount Dena
+Mount Behistun|bisotun|behistun
+Hamburger Hill|dong ap bia
+Mount Harriet
+Kang Yatse
+Nokrek Peak|nokrek
+Nilkantha|neelkanth
+Chandrashila
+Indrasan
+Hanuman Tibba
+Arunachala
+Kudremukh
+Agasthyarkoodam|agasthyamalai
+Meesapulimala
+Himlung Himal|himlung
+Pisang Peak
+Mount Wudang|wudangshan|wudang shan
+Mount Jiuhua|jiuhua shan|jiuhuashan
+Avatar Hallelujah Mountain|hallelujah mountain|avatar mountain
+Anak Krakatau|anak krakatoa
+Whakaari|white island
+# Australia, New Zealand and beyond the Earth:
+Tamborine Mountain|mount tamborine
+Mount Keira
+Rangitoto
+Boösaule Montes|boosaule montes
+
+# "Mt" spellings for the mountains whose bare name (Lincoln for Mount Lincoln) is dropped below: the game reads a
+# typed "Mt Lincoln" through "lincoln", so without these lines "Mt Lincoln" would stop counting and "Mount Lincoln"
+# would not.
+Mount Aaron|mt aaron
+Mount Alexander|mt alexander
+Mount Alibi|mt alibi
+Mount Archer|mt archer
+Mount Arthur|mt arthur
+Mount Ashley|mt ashley
+Mount Asphyxia|mt asphyxia
+Mount Aurora|mt aurora
+Mount Avers|mt avers
+Mount Bachelor|mt bachelor
+Mount Baleen|mt baleen
+Mount Barrow|mt barrow
+Mount Bastion|mt bastion
+Mount Bearskin|mt bearskin
+Mount Benjamin|mt benjamin
+Mount Bentley|mt bentley
+Mount Berry|mt berry
+Mount Betty|mt betty
+Mount Blades|mt blades
+Mount Blue Sky|mt blue sky
+Mount Booth|mt booth
+Mount Bowers|mt bowers
+Mount Brandon|mt brandon
+Mount Bray|mt bray
+Mount Browning|mt browning
+Mount Bunt|mt bunt
+Mount Burrows|mt burrows
+Mount Camber|mt camber
+Mount Cameroon|mt cameroon
+Mount Chandler|mt chandler
+Mount Charleston|mt charleston
+Mount Coleman|mt coleman
+Mount Cole|mt cole
+Mount Creak|mt creak
+Mount Cupola|mt cupola
+Mount Darling|mt darling
+Mount Dean|mt dean
+Mount Discovery|mt discovery
+Mount Dodge|mt dodge
+Mount Dodo|mt dodo
+Mount Elder|mt elder
+Mount Elizabeth|mt elizabeth
+Mount Ester|mt ester
+Mount Falconer|mt falconer
+Mount Faraway|mt faraway
+Mount Finch|mt finch
+Mount Foster|mt foster
+Mount Freeman|mt freeman
+Mount Freya|mt freya
+Mount Fries|mt fries
+Mount Fuller|mt fuller
+Mount Gabriel|mt gabriel
+Mount Gale|mt gale
+Mount Gran|mt gran
+Mount Greene|mt greene
+Mount Griffin|mt griffin
+Mount Hale|mt hale
+Mount Hall|mt hall
+Mount Hardy|mt hardy
+Mount Harry|mt harry
+Mount Hart|mt hart
+Mount Hopeful|mt hopeful
+Mount Jason|mt jason
+Mount Jumper|mt jumper
+Mount June|mt june
+Mount Kennedy|mt kennedy
+Mount King|mt king
+Mount Kyle|mt kyle
+Mount Lama|mt lama
+Mount Lao|mt lao
+Mount Leek|mt leek
+Mount Leo|mt leo
+Mount Lira|mt lira
+Mount Louis|mt louis
+Mount Mace|mt mace
+Mount Mackintosh|mt mackintosh
+Mount Madison|mt madison
+Mount Maria|mt maria
+Mount Marquis|mt marquis
+Mount Mason|mt mason
+Mount Maya|mt maya
+Mount Meager|mt meager
+Mount Michael|mt michael
+Mount Miller|mt miller
+Mount Morning|mt morning
+Mount Moses|mt moses
+Mount Mull|mt mull
+Mount Nemesis|mt nemesis
+Mount Newton|mt newton
+Mount Nicholas|mt nicholas
+Mount Nils|mt nils
+Mount Nirvana|mt nirvana
+Mount Ochre|mt ochre
+Mount Overlord|mt overlord
+Mount Park|mt park
+Mount Parry|mt parry
+Mount Parsons|mt parsons
+Mount Patrick|mt patrick
+Mount Payer|mt payer
+Mount Peck|mt peck
+Mount Peter|mt peter
+Mount Pierre|mt pierre
+Mount Pinafore|mt pinafore
+Mount Pollock|mt pollock
+Mount Pond|mt pond
+Mount Potter|mt potter
+Mount Press|mt press
+Mount Quandary|mt quandary
+Mount Rae|mt rae
+Mount Razorback|mt razorback
+Mount Reed|mt reed
+Mount Riley|mt riley
+Mount Rouge|mt rouge
+Mount Royalist|mt royalist
+Mount Royal|mt royal
+Mount Rummage|mt rummage
+Mount Ruth|mt ruth
+Mount Sage|mt sage
+Mount Sago|mt sago
+Mount Scenery|mt scenery
+Mount Showers|mt showers
+Mount Skittle|mt skittle
+Mount Song|mt song
+Mount Spencer|mt spencer
+Mount Stent|mt stent
+Mount Tadpole|mt tadpole
+Mount Tarō|mt taro
+Mount Theodore|mt theodore
+Mount Tricorn|mt tricorn
+Mount Trident|mt trident
+Mount Tuck|mt tuck
+Mount Victoria|mt victoria
+Mount Wade|mt wade
+Mount Walker|mt walker
+Mount Warden|mt warden
+Mount Ward|mt ward
+Mount Watt|mt watt
+Mount Weaver|mt weaver
+Mount Weir|mt weir
+Mount Whiting|mt whiting
+Mount William|mt william
+Mount Wood|mt wood
+Mount Wyatt|mt wyatt
+Mount Zeppelin|mt zeppelin
+Mount Paris|mt paris
+Mount Berlin|mt berlin
+Mount Brazil|mt brazil
+Mount England|mt england
+Mount York|mt york
+Mount Virginia|mt virginia
+Mount Melbourne|mt melbourne
+Mount Austin|mt austin
+Mount Raleigh|mt raleigh
+Mount Buffalo|mt buffalo
+Mount Dayton|mt dayton
+Mount Eugene|mt eugene
+Mount Durham|mt durham
+Mount Aberdeen|mt aberdeen
+Mount Plymouth|mt plymouth
+Mount Sheffield|mt sheffield
+Mount Northampton|mt northampton
+Mount Calais|mt calais
+Mount Bergen|mt bergen
+Mount Colombo|mt colombo
+Mount Sapporo|mt sapporo
+Mount Medina|mt medina
+Mount Kigali|mt kigali
+Mount Stirling|mt stirling
+Mount Speyer|mt speyer
+
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
@@ -314,6 +631,33 @@ Lushai Hills
 South Island
 Mont Saint-Michel
 The Volcano
+# A whole mountain range, not one mountain (ranges have their own question).
+Sierra Nevada
+# Real peaks in Iceland, Switzerland and Austria whose whole name is an everyday word, and one in Austria named
+# Daniel: typed on their own these are "ok", "first", "loser" and a first name, not someone naming a mountain.
+# (Mount Daniel in Washington State is a separate answer and still counts.)
+Ok
+First
+Loser
+Daniel
+# Second copies of mountains the hand-written list already has (their names are kept under [add]).
+Washington
+Kenya
+Mount Kosciusko
+Mount K2
+Meru
+Hermon
+Tabor
+Nebo
+Athos
+# Names of other mountains that the data had hung on these: Mount Everett and other Taconic names on Mount
+# Washington ("everett" also sat one letter from Everest), the Cyprus peak on Olympus, and the bare word "table" on
+# Table Mountain. Mount Temple (Canada) was stored as plain "Temple", so "Temple Mount" read as it: it is re-added
+# under [add] by its full name.
+mount washington|everett|mount everett|mt everett|dome of the taconics|bald dome|bald peak|taughanuc mountain|takonnack mountain
+olympus|chionistra|troodos
+Temple
+table mountain|table
 # A bare everyday word, or the name of a range, that counted as a mountain.
 Mount Maunganui|mount
 Victoria Peak|peak
@@ -355,14 +699,186 @@ Mount Spokane|spokane
 Mount Juneau|juneau
 Mount Stirling|stirling
 Mount Speyer|speyer
+# The same for little-known "Mount X" peaks whose bare name is an everyday word or a first name ("king",
+# "morning", "lincoln", "victoria"): typed alone those are not someone naming a mountain. The full names still count.
+Bull Nunatak|bull
+Coal Nunatak|coal
+Ezhimala|dilli
+Gimmigela Chuli|twins
+Glen Peak|glen
+Holiday Peak|heart
+Lugnaquilla|lug
+Mana Peak|mana
+Mount Aaron|aaron
+Mount Alexander|alexander
+Mount Alibi|alibi
+Mount Archer|archer
+Mount Arthur|arthur
+Mount Ashley|ashley
+Mount Asphyxia|asphyxia
+Mount Aurora|aurora
+Mount Avers|avers
+Mount Bachelor|bachelor
+Mount Baleen|baleen
+Mount Barrow|barrow
+Mount Bastion|bastion
+Mount Bearskin|bearskin
+Mount Benjamin|benjamin
+Mount Bentley|bentley
+Mount Berry|berry
+Mount Betty|betty
+Mount Blades|blades
+Mount Blue Sky|blue sky
+Mount Booth|booth
+Mount Bowers|bowers
+Mount Brandon|brandon
+Mount Bray|bray
+Mount Browning|browning
+Mount Brown|brown
+Mount Bunt|bunt
+Mount Burrows|burrows
+Mount Camber|camber
+Mount Cameroon|cameron
+Mount Challenger|challenger
+Mount Chandler|chandler
+Mount Charleston|charleston
+Mount Cleveland|cleveland
+Mount Coleman|coleman
+Mount Cole|cole
+Mount Constitution|constitution
+Mount Creak|creak
+Mount Cupola|cupola
+Mount Darling|darling
+Mount Dean|dean
+Mount Democrat|democrat
+Mount Discovery|discovery
+Mount Dodge|dodge
+Mount Dodo|dodo
+Mount Eddy|eddy
+Mount Elder|elder
+Mount Elizabeth|elizabeth
+Mount Ester|ester
+Mount Falconer|falconer
+Mount Faraway|faraway
+Mount Finch|finch
+Mount Foster|foster
+Mount Franklin|franklin
+Mount Freeman|freeman
+Mount Freya|freya
+Mount Fries|fries
+Mount Fuller|fuller
+Mount Gabriel|gabriel
+Mount Gale|gale
+Mount Gran|gran
+Mount Greene|greene
+Mount Griffin|griffin
+Mount Hale|hale
+Mount Hall|hall
+Mount Hardy|hardy
+Mount Harry|harry
+Mount Hart|hart
+Mount Haystack|haystack
+Mount Helen|helen
+Mount Hopeful|hopeful
+Mount Jackson|jackson
+Mount James|james
+Mount Jason|jason
+Mount Jumper|jumper
+Mount June|june
+Mount Kennedy|kennedy
+Mount King|king
+Mount Kyle|kyle
+Mount Lama|lama
+Mount Lao|lao
+Mount Leek|leek
+Mount Leo|leo
+Mount Lincoln|lincoln
+Mount Lira|lira
+Mount Louis|louis
+Mount Mace|mace
+Mount Mackintosh|mackintosh
+Mount Madison|madison
+Mount Maria|maria
+Mount Marquis|marquis
+Mount Mason|mason
+Mount Maya|maya
+Mount Meager|meager
+Mount Meeker|meeker
+Mount Michael|michael
+Mount Miller|miller
+Mount Morning|morning
+Mount Moses|moses
+Mount Mull|mull
+Mount Nemesis|nemesis
+Mount Newton|newton
+Mount Nicholas|nicholas
+Mount Nils|nils
+Mount Nirvana|nirvana
+Mount Ochre|ochre
+Mount Overlord|overlord
+Mount Owen|owen
+Mount Park|park
+Mount Parry|parry
+Mount Parsons|parsons
+Mount Patrick|patrick
+Mount Payer|payer
+Mount Peck|peck
+Mount Peter|peter
+Mount Pierre|pierre
+Mount Pinafore|pinafore
+Mount Pollock|pollock
+Mount Pond|pond
+Mount Potter|potter
+Mount Press|press
+Mount Quandary|quandary
+Mount Rae|roe
+Mount Razorback|razorback
+Mount Reed|reed
+Mount Riley|riley
+Mount Rouge|rouge
+Mount Royalist|royalist
+Mount Royal|royal
+Mount Rummage|rummage
+Mount Ruth|ruth
+Mount Sage|sage
+Mount Sago|sago
+Mount Scenery|scenery
+Mount Sentinel|sentinel
+Mount Showers|showers
+Mount Skittle|skittle
+Mount Skylight|skylight
+Mount Song|song
+Mount Spencer|spencer
+Mount Stent|stent
+Mount Tadpole|tadpole
+Mount Tarō|taro
+Mount Taylor|taylor
+Mount Terror|terror
+Mount Theodore|theodore
+Mount Tricorn|tricorn
+Mount Trident|trident
+Mount Tuck|tuck
+Mount Victoria|victoria
+Mount Wade|wade
+Mount Walker|walker
+Mount Warden|warden
+Mount Ward|ward
+Mount Warren|warren
+Mount Watt|watt
+Mount Weaver|weaver
+Mount Weir|weir
+Mount Whiting|whiting
+Mount William|william
+Mount Wood|wood
+Mount Wyatt|wyatt
+Mount Zeppelin|zeppelin
+Risen Peak|risen
+Tent Nunatak|tent
+Txamantxoia|maze
 
 [show]
 # A better name to show for an answer: answer|Shown Name
 # The data stores many mountains by the bare name; show the name people know.
-Washington|Mount Washington
-Kenya|Mount Kenya
-Mount Kosciusko|Mount Kosciuszko
-Mount K2|K2
 Baker|Mount Baker
 Adams|Mount Adams
 Lassen|Lassen Peak
@@ -375,11 +891,6 @@ Kailash|Mount Kailash
 Kinabalu|Mount Kinabalu
 Tambora|Mount Tambora
 Fitz Roy|Mount Fitz Roy
-Meru|Mount Meru
-Hermon|Mount Hermon
-Tabor|Mount Tabor
-Nebo|Mount Nebo
-Athos|Mount Athos
 Monch|Mönch
 Aso|Mount Aso
 Unzen|Mount Unzen
@@ -388,7 +899,6 @@ Bromo|Mount Bromo
 Rinjani|Mount Rinjani
 Ruapehu|Mount Ruapehu
 Massive|Mount Massive
-Temple|Mount Temple
 Markham|Mount Markham
 Hunter|Mount Hunter
 Bogong|Mount Bogong

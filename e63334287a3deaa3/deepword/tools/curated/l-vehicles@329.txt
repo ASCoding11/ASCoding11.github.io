@@ -4,11 +4,66 @@ prompt: 329 | Name a vehicle that starts with S
 
 [said]
 # Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Ship, submarine and scooter are the three everyone has ready; segway stays a lure (from the list file).
+scooter
+submarine
+ship
+--- 3
+skateboard
+school bus
+suv
+spaceship
+sled
+sailboat
+semi
+--- 10
+snowmobile
+sedan
+sports car
+speedboat
+subway
+stroller
+steamboat
+station wagon
+snowplow
+streetcar
+seaplane
+steam train
+stagecoach
+squad car
+skates
+stretch limo
+steamroller
+supercar
+stock car
+sailing ship
+--- 30
+steamship
+street sweeper
+shopping cart
+ski lift
+sea doo
+smart car
+sport bike
+shuttle bus
+spy plane
+stealth bomber
+self driving car
+space rocket
+sidecar
 
 [lure]
+# (segway, the "clever" S pick, is a lure from the list file)
 
 [deep]
 # Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+schooner
+sampan
+snowcat
+submersible
+sedan chair
+sulky
+sloop

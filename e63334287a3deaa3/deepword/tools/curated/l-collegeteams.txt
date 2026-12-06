@@ -1,0 +1,487 @@
+list: collegeteams
+# Curated answers for the list "collegeteams" (bank file l-collegeteams.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   632 | Name a US college with a famous sports team (or its nickname)
+# One answer per line, in any spelling the list accepts (node tools/curate.js show collegeteams prints them).
+# Then: node tools/curate.js check collegeteams
+#
+# How this list is laid out (as of the 2025-26 seasons). An answer is a school; its nickname, its full name
+# ("University of Michigan", "Duke University"), its short forms (UK, OU, PSU) and "school + nickname" ("Utah Utes")
+# are spellings of it. A bare nickname shared by many schools counts as the best-known one, as prompts.js already
+# did (Tigers is LSU, Bulldogs Georgia, Wildcats Kentucky); here Eagles is Boston College, Broncos Boise State,
+# Panthers Pitt, Cowboys Oklahoma State, Dukes James Madison.
+# - Said: the football and basketball giants first (Alabama, Duke, Ohio State, Michigan, Notre Dame ...), with
+#   this decade's champions and stars pulling schools up (Indiana's 2025 title, Colorado under Deion Sanders,
+#   Iowa and Caitlin Clark, UConn, South Carolina's women). Then every power-conference school, the Big East, the
+#   Ivy League and the service academies (famous colleges that players name even when the question says sports),
+#   the best-known schools of the smaller conferences, and the famous HBCUs.
+# - Lure: Gonzaga, the small school everybody reaches for.
+# - The deep end: smaller conferences, hockey and lacrosse powers, more HBCUs, and the March Madness Cinderellas,
+#   which make the gems: UMBC and Fairleigh Dickinson (the two 16 seeds that beat a 1 seed), Saint Peter's,
+#   Florida Gulf Coast ("Dunk City"), Loyola Chicago, Davidson (Stephen Curry's college), Appalachian State (beat
+#   Michigan in 2007) and North Dakota State (the small-college football dynasty).
+# - Not added: colleges famous for other things (MIT, Caltech), Division II and III programs, junior colleges.
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+alabama
+duke
+ohio state
+--- 3
+michigan
+notre dame
+texas
+lsu
+georgia
+north carolina
+kentucky
+--- 10
+florida
+usc
+ucla
+clemson
+oregon
+kansas
+florida state
+penn state
+tennessee
+indiana
+oklahoma
+miami
+auburn
+texas a&m
+uconn
+colorado
+michigan state
+stanford
+iowa
+harvard
+--- 30
+syracuse
+villanova
+wisconsin
+south carolina
+arizona
+nebraska
+arkansas
+ole miss
+baylor
+louisville
+purdue
+washington
+virginia
+army
+navy
+byu
+oklahoma state
+texas tech
+tcu
+boise state
+iowa state
+kansas state
+west virginia
+arizona state
+utah
+houston
+virginia tech
+georgia tech
+maryland
+missouri
+mississippi state
+vanderbilt
+illinois
+yale
+minnesota
+rutgers
+northwestern
+california
+oregon state
+washington state
+cincinnati
+memphis
+pitt
+boston college
+nc state
+wake forest
+smu
+ucf
+georgetown
+princeton
+air force
+marquette
+creighton
+xavier
+butler
+san diego state
+unlv
+tulane
+dayton
+st johns
+providence
+seton hall
+wichita state
+saint marys
+vcu
+james madison
+hawaii
+fresno state
+utah state
+colorado state
+wyoming
+new mexico
+nevada
+liberty
+marshall
+south florida
+temple
+east carolina
+howard
+jackson state
+grambling state
+florida a&m
+cornell
+penn
+columbia
+brown
+dartmouth
+rice
+tulsa
+north texas
+western kentucky
+depaul
+umass
+southern miss
+coastal carolina
+texas state
+troy
+georgia southern
+louisiana
+utep
+utsa
+uab
+san jose state
+toledo
+boston university
+johns hopkins
+northeastern
+southern university
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+gonzaga
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+umbc
+fairleigh dickinson
+saint peters
+florida gulf coast
+loyola chicago
+davidson
+appalachian state
+north dakota state
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# Full names, short forms and "school + nickname" for the schools prompts.js has, biggest first.
+alabama|university of alabama|alabama university
+ohio state|ohio state university|ohio st
+michigan|university of michigan|michigan university|u of m|umich
+notre dame|university of notre dame|notre dame university|irish|nd
+duke|duke university
+north carolina|university of north carolina|unc chapel hill|chapel hill
+kentucky|university of kentucky|uk
+kansas|university of kansas|kansas university|ku
+texas|university of texas|ut austin|texas austin|university of texas at austin
+usc|university of southern california
+ucla|university of california los angeles
+lsu|louisiana state university
+georgia|university of georgia
+florida|university of florida|uf
+clemson|clemson university
+florida state|florida state university|florida st|florida state seminoles
+oklahoma|university of oklahoma|ou
+penn state|penn state university|pennsylvania state university|pennsylvania state|psu|penn st
+oregon|university of oregon
+tennessee|university of tennessee
+auburn|auburn university|war eagle
+texas a&m|texas a&m university|tamu|a&m|texas a&m aggies
+miami|university of miami|miami florida|miami fl
+michigan state|michigan state university|michigan st
+uconn|university of connecticut
+gonzaga|gonzaga university
+stanford|stanford university
+wisconsin|university of wisconsin|wisconsin madison
+nebraska|university of nebraska|nebraska lincoln|nebraska cornhuskers
+iowa|university of iowa
+washington|university of washington
+villanova|villanova university
+syracuse|syracuse university|orangemen
+louisville|university of louisville
+indiana|indiana university|iu
+purdue|purdue university|purdue boilermakers
+arizona|university of arizona
+arizona state|arizona state university|arizona st|arizona state sun devils
+california|uc berkeley|university of california berkeley|cal berkeley|california golden bears
+colorado|university of colorado|cu boulder|colorado boulder|colorado buffaloes|colorado buffs
+utah|university of utah|utah utes
+byu|brigham young university
+baylor|baylor university
+tcu|texas christian university|texas christian|tcu horned frogs
+texas tech|texas tech university|texas tech red raiders
+oklahoma state|oklahoma state university|oklahoma st|cowboys
+kansas state|kansas state university|kansas st|kansas state wildcats
+iowa state|iowa state university|iowa st|iowa state cyclones
+west virginia|west virginia university|wvu|west virginia mountaineers
+virginia|university of virginia|virginia cavaliers|hoos
+virginia tech|virginia tech hokies|vt
+nc state|north carolina state university|ncsu|nc state wolfpack
+wake forest|wake forest university|wake|wake forest demon deacons
+georgia tech|georgia institute of technology|gt|georgia tech yellow jackets
+tennessee|university of tennessee knoxville|ut knoxville|utk|tennessee vols
+south carolina|university of south carolina|south carolina gamecocks|usc gamecocks
+ole miss|university of mississippi|ole miss rebels
+arkansas|university of arkansas|arkansas razorbacks
+maryland|university of maryland|maryland terrapins|maryland terps|umd
+mississippi state|mississippi state university|mississippi st|mississippi state bulldogs
+missouri|university of missouri|missouri tigers|mizzou tigers
+vanderbilt|vanderbilt university|vanderbilt commodores
+rutgers|rutgers university|rutgers scarlet knights
+minnesota|university of minnesota|minnesota golden gophers|minnesota gophers
+illinois|university of illinois|illinois fighting illini|uiuc
+northwestern|northwestern university
+houston|university of houston
+cincinnati|university of cincinnati|cincinnati bearcats
+memphis|university of memphis
+ucf|university of central florida|ucf knights
+pitt|university of pittsburgh|panthers
+boston college|boston college eagles|eagles
+boise state|boise state university|boise st|boise|broncos
+oregon state|oregon state university|oregon st|oregon state beavers
+washington state|washington state university|washington st|wsu|washington state cougars
+smu|southern methodist|southern methodist university|smu mustangs
+tulane|tulane university
+san diego state|san diego state university|san diego st|san diego state aztecs|san diego
+unlv|university of nevada las vegas|nevada las vegas|unlv rebels|unlv runnin rebels
+virginia tech|virginia polytechnic institute
+uconn|connecticut huskies
+# The service academies.
+army|united states military academy|us military academy|army west point|army black knights|cadets
+navy|united states naval academy|us naval academy|naval academy|usna|annapolis|navy midshipmen
+air force|united states air force academy|us air force academy|air force academy|usafa
+# The Big East and the Ivy League.
+georgetown|georgetown university|georgetown hoyas
+st johns|st johns university|saint johns|saint johns university|st johns red storm
+marquette|marquette university|marquette golden eagles
+creighton|creighton university|creighton bluejays
+butler|butler university
+xavier|xavier university|xavier musketeers
+providence|providence college|providence friars
+seton hall|seton hall university|seton hall pirates
+depaul|depaul university
+harvard|harvard university
+yale|yale university
+princeton|princeton university
+# Nicknames alone and the short names fans use.
+alabama|tide
+north carolina|carolina|heels|unc tar heels|university of north carolina at chapel hill
+texas|ut|horns|ut longhorns
+kentucky|cats|uk wildcats|bbn
+purdue|boilers
+tcu|frogs
+wake forest|deacs|deacons
+dayton|flyers|university of dayton
+south florida|university of south florida|south florida bulls|usf bulls|bulls
+# The rest of the schools the list has: full names, short forms, "school + nickname".
+james madison|james madison university|jmu dukes
+appalachian state|appalachian state university|appalachian st|appalachian|app state mountaineers
+hawaii|university of hawaii|hawaii rainbow warriors|rainbow wahine
+fresno state|fresno st|fresno state bulldogs
+wyoming|university of wyoming|wyoming cowboys
+new mexico|university of new mexico|unm|new mexico lobos
+north dakota state|north dakota state university|north dakota st|north dakota state bison|ndsu bison
+jackson state|jackson state university|jackson state tigers
+grambling state|grambling state university|grambling tigers
+howard|howard university
+florida a&m|florida a&m university|florida agricultural and mechanical|famu rattlers
+temple|temple university|temple owls
+saint marys|st marys|saint marys college|saint marys gaels
+wichita state|wichita state university|wichita st|wichita state shockers
+loyola chicago|loyola|loyola university chicago|loyola ramblers|loyola chicago ramblers
+davidson|davidson college|davidson wildcats
+vcu|virginia commonwealth|virginia commonwealth university|vcu rams
+george mason|george mason university|gmu|mason|george mason patriots
+florida atlantic|florida atlantic university|fau owls
+south dakota state|south dakota state university|south dakota st
+montana|university of montana|griz
+colorado state|colorado state university|colorado st|colorado state rams
+utah state|utah state university|utah st|utah state aggies|usu
+nevada|university of nevada|nevada reno|unr|nevada wolf pack
+san jose state|san jose state university|sjsu|san jose state spartans
+tulsa|university of tulsa
+rice|rice university
+north texas|university of north texas|unt
+east carolina|east carolina university|east carolina pirates|ecu pirates
+marshall|marshall university
+western kentucky|western kentucky university|wku
+toledo|university of toledo
+ohio|ohio university|ohio u|ohio bobcats
+miami ohio|miami university|miami of ohio|miami oh|miami redhawks
+northern illinois|northern illinois university|northern illinois huskies
+ball state|ball state university|ball state cardinals
+kent state|kent state university
+akron|university of akron
+buffalo|university at buffalo|ub
+uab|university of alabama at birmingham|alabama birmingham
+troy|troy university
+liberty|liberty university
+coastal carolina|coastal carolina university
+georgia southern|georgia southern university|georgia southern eagles
+louisiana|louisiana lafayette|ul lafayette|university of louisiana|university of louisiana at lafayette|louisiana ragin cajuns
+texas state|texas state university|texas state bobcats
+utsa|university of texas at san antonio|ut san antonio|texas san antonio
+utep|university of texas at el paso|ut el paso|texas el paso|texas western
+new mexico state|new mexico state university|nmsu|new mexico state aggies
+cornell|cornell university
+columbia|columbia university
+brown|brown university
+dartmouth|dartmouth college
+penn|university of pennsylvania
+saint josephs|st josephs|saint josephs university
+la salle|la salle university
+drexel|drexel university
+delaware|university of delaware
+richmond|university of richmond
+william and mary|college of william and mary|tribe
+vermont|university of vermont|uvm
+maine|university of maine
+new hampshire|university of new hampshire|unh
+umass|university of massachusetts|massachusetts|umass amherst
+rhode island|university of rhode island|uri
+holy cross|college of the holy cross
+colgate|colgate university
+lehigh|lehigh university
+bucknell|bucknell university
+oral roberts|oral roberts university|oru
+murray state|murray state university
+belmont|belmont university
+valparaiso|valparaiso university
+drake|drake university
+bradley|bradley university
+northern iowa|university of northern iowa
+missouri state|missouri state university
+southern illinois|southern illinois university|siu
+long beach state|cal state long beach|csulb|long beach
+uc irvine|uci
+cal poly|cal poly slo|cal poly san luis obispo
+pepperdine|pepperdine university
+santa clara|santa clara university
+san francisco|university of san francisco
+loyola marymount|loyola marymount university
+saint peters|saint peters university|st peters university
+fairleigh dickinson|fairleigh dickinson university
+umbc|university of maryland baltimore county
+florida gulf coast|florida gulf coast university
+# Schools the list did not have. Football's top division (FBS) as of 2025.
+Charlotte|unc charlotte|charlotte 49ers
+Arkansas State|arkansas st|arkansas state red wolves|red wolves
+Georgia State|georgia st|georgia state panthers
+Louisiana Monroe|ul monroe|ulm|louisiana monroe warhawks|warhawks
+Old Dominion|odu|old dominion monarchs|monarchs
+South Alabama|south alabama jaguars
+Southern Miss|southern mississippi|university of southern mississippi|usm|southern miss golden eagles
+Bowling Green|bowling green state|bgsu|bowling green falcons
+Central Michigan|cmu|central michigan chippewas|chippewas
+Eastern Michigan|emu|eastern michigan eagles
+Western Michigan|wmu|western michigan broncos
+FIU|florida international|florida international university|fiu panthers
+Jacksonville State|jacksonville st|jax state|jacksonville state gamecocks
+Kennesaw State|kennesaw st|kennesaw state owls
+Louisiana Tech|la tech|louisiana tech bulldogs
+Middle Tennessee|middle tennessee state|mtsu|middle tennessee blue raiders|blue raiders
+Sam Houston|sam houston state|shsu|sam houston bearkats|bearkats
+# Hockey and lacrosse powers.
+Denver|university of denver|du|denver pioneers|pioneers
+North Dakota|university of north dakota|und|north dakota fighting hawks|fighting hawks
+Minnesota Duluth|minnesota duluth bulldogs|duluth
+Minnesota State|minnesota state mankato|mankato|minnesota state mavericks
+St Cloud State|saint cloud state|st cloud state huskies
+Boston University|bu|boston university terriers
+Northeastern|northeastern university|northeastern huskies
+Quinnipiac|quinnipiac university|quinnipiac bobcats
+UMass Lowell|umass lowell river hawks|lowell
+Michigan Tech|michigan technological university|michigan tech huskies
+Colorado College|colorado college tigers
+Clarkson|clarkson university|clarkson golden knights
+Johns Hopkins|johns hopkins university|hopkins|jhu|johns hopkins blue jays
+Loyola Maryland|loyola university maryland|loyola greyhounds|greyhounds
+# Historically Black colleges in the top division, besides the ones the list has.
+Southern University|southern|southern u|southern jaguars
+Tennessee State|tennessee st|tennessee state tigers
+North Carolina A&T|nc a&t|ncat|north carolina a&t aggies
+Morgan State|morgan st|morgan state bears
+Norfolk State|norfolk st|norfolk state spartans
+Hampton|hampton university|hampton pirates
+Alabama State|alabama st|alabama state hornets
+Alabama A&M|aamu|alabama a&m bulldogs
+Alcorn State|alcorn|alcorn st|alcorn state braves
+Prairie View A&M|prairie view|pvamu|prairie view panthers
+Texas Southern|texas southern tigers
+Bethune-Cookman|bcu|bethune cookman wildcats
+South Carolina State|sc state|south carolina st|south carolina state bulldogs
+North Carolina Central|nc central|nccu|north carolina central eagles
+Mississippi Valley State|mvsu|mississippi valley|mississippi valley state delta devils
+Delaware State|delaware st|delaware state hornets
+Coppin State|coppin st|coppin state eagles
+# Basketball schools and smaller football schools with famous teams, upsets or players.
+Grand Canyon|grand canyon university|gcu|grand canyon antelopes|lopes
+Saint Louis|saint louis university|st louis university|slu|billikens
+St Bonaventure|saint bonaventure|st bonaventure bonnies|bonnies
+Duquesne|duquesne university|duquesne dukes
+George Washington|george washington university|gw|gwu|george washington colonials
+Fordham|fordham university|fordham rams
+Iona|iona college|iona university|iona gaels
+Siena|siena college|siena saints
+Hofstra|hofstra university|hofstra pride
+College of Charleston|charleston|cofc|charleston cougars
+UNC Wilmington|uncw|unc wilmington seahawks
+Furman|furman university|furman paladins
+Mercer|mercer university|mercer bears
+Wofford|wofford college|wofford terriers
+McNeese|mcneese state|mcneese cowboys
+Indiana State|indiana st|indiana state sycamores|sycamores
+Illinois State|illinois st|illinois state redbirds|redbirds
+Weber State|weber st|weber state wildcats
+Seattle U|seattle university|seattle redhawks
+Stephen F Austin|stephen f austin state|sfa|sfa lumberjacks
+Abilene Christian|abilene christian university|abilene christian wildcats
+Winthrop|winthrop university|winthrop eagles
+Oakland|oakland university|oakland golden grizzlies
+Portland|university of portland|portland pilots|pilots
+University of San Diego|san diego toreros|toreros
+Pacific|university of the pacific|pacific tigers
+Chattanooga|utc|chattanooga mocs|mocs
+ETSU|east tennessee state|east tennessee|east tennessee state buccaneers
+Cal State Fullerton|fullerton|csuf|cal state fullerton titans
+Youngstown State|youngstown st|youngstown state penguins
+Montana State|montana st|montana state bobcats
+Idaho|university of idaho|idaho vandals|vandals
+Eastern Washington|ewu|eastern washington eagles
+Sacramento State|sacramento st|sac state|sacramento state hornets
+Towson|towson university|towson tigers
+The Citadel|citadel bulldogs
+VMI|virginia military institute|vmi keydets|keydets
+UC San Diego|ucsd|uc san diego tritons|tritons
+South Dakota|university of south dakota|south dakota coyotes
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name
