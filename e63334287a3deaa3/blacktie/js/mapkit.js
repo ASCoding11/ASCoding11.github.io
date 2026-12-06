@@ -919,8 +919,9 @@
   function part(root, geo, mat, x, y, z, rx, ry, rz) { var m = new T.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); m.rotation.set(rx || 0, ry || 0, rz || 0); root.add(m); return m; }
   function flatMat(hex, metal) { return { color: C(hex), metalness: metal || 0 }; }
   function tyre(root, R, w, x, z) {
-    part(root, new T.CylinderGeometry(R, R, w, 10), flatMat('#151515'), x, R, z, 0, 0, Math.PI / 2);
-    part(root, new T.CylinderGeometry(R * 0.58, R * 0.58, w * 1.06, 8), flatMat('#b9bdc2', 0.9), x, R, z, 0, 0, Math.PI / 2);
+    part(root, new T.CylinderGeometry(R, R, w, 16), flatMat('#151515'), x, R, z, 0, 0, Math.PI / 2);
+    part(root, new T.CylinderGeometry(R * 0.6, R * 0.6, w * 1.04, 12), flatMat('#b9bdc2', 0.9), x, R, z, 0, 0, Math.PI / 2);
+    part(root, new T.CylinderGeometry(R * 0.2, R * 0.24, w * 1.12, 8), flatMat('#2a2b2e'), x, R, z, 0, 0, Math.PI / 2);
   }
   // an invented small three-wheel delivery van (a cab on one front wheel, an open load bed with crates of lemons)
   // and a compact car (the Lucciola's own model), parked as cover
@@ -928,23 +929,75 @@
     y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
     var c = Math.cos(yaw), s = Math.sin(yaw), PF = RP.Vehicles.prof, g = new T.Group();
     if (kind === 'van') {
-      var body = flatMat(hex), dark = flatMat('#1b1b1d'), wood = flatMat('#8a6a48'), GL = RP.Vehicles.mats().glass;
-      // cab: a rounded box with a raked screen, set on the frame
-      part(g, PF([[-0.3, 0.34], [0.86, 0.34], [0.95, 0.5, 0.95, 0.74], [0.93, 1.0], [0.72, 1.62, 0.6, 1.68], [-0.22, 1.7], [-0.3, 1.62]], 1.36, 0.09, true), body);
-      part(g, PF([[0.905, 1.04], [0.93, 1.04], [0.75, 1.56], [0.725, 1.56]], 1.12, 0.012, true), GL);            // windscreen
-      part(g, new T.BoxGeometry(1.375, 0.4, 0.62), GL, 0, 1.3, 0.3);                                          // door windows
-      part(g, new T.BoxGeometry(1.0, 0.36, 0.02), GL, 0, 1.32, -0.305);                                       // back window
-      part(g, new T.BoxGeometry(1.4, 0.05, 0.9), dark, 0, 0.98, 0.3);                                         // waist rubbing strip
-      part(g, new T.SphereGeometry(0.1, 8, 5).scale(1, 1, 0.5), RP.Vehicles.mats().head, 0, 0.78, 0.94);     // one headlamp
-      part(g, new T.BoxGeometry(1.2, 0.1, 0.1), dark, 0, 0.36, 0.9);                                          // bumper
-      part(g, new T.CylinderGeometry(0.3, 0.3, 0.2, 7, 1, false, 0, Math.PI), body, 0, 0.27, 0.6, 0, 0, Math.PI / 2);   // front mudguard
-      // frame and load bed: a wooden floor, steel drop sides, crates of lemons and tomatoes
-      part(g, new T.BoxGeometry(1.0, 0.16, 2.9), dark, 0, 0.36, -0.7);
-      part(g, new T.BoxGeometry(1.4, 0.07, 1.8), wood, 0, 0.56, -1.22);
-      [[-0.68, 0, 0.05, 1.8], [0.68, 0, 0.05, 1.8]].forEach(function (b) { part(g, new T.BoxGeometry(b[2], 0.38, b[3]), body, b[0], 0.78, -1.22); });
-      part(g, new T.BoxGeometry(1.4, 0.38, 0.05), body, 0, 0.78, -2.1);
-      [[-0.32, -0.9, '#e9c93a'], [0.32, -0.95, '#c9402e'], [-0.3, -1.6, '#e9c93a'], [0.33, -1.62, '#b99a6e']].forEach(function (k) {
-        part(g, new T.BoxGeometry(0.56, 0.3, 0.6), flatMat('#a98a60'), k[0], 0.74, k[1]); part(g, new T.BoxGeometry(0.5, 0.06, 0.54), flatMat(k[2]), k[0], 0.9, k[1]);
+      var body = flatMat(hex), dark = flatMat('#1b1b1d'), rub = flatMat('#232427'), trim = flatMat('#2c2d30'), wood = flatMat('#8a6a48'),
+        chrome = flatMat('#c9ccd0', 0.9), VM = RP.Vehicles.mats(), GL = VM.glass,
+        bed = { color: C(hex).clone().multiplyScalar(0.9), metalness: 0 }, rib = { color: C(hex).clone().multiplyScalar(0.78), metalness: 0 };
+      // cab: profile [z, y] extruded across its width. The extrusion's bevel grows the outline by cb all round, so
+      // the screen and windows are set on the grown surface (cb out along the face's normal), not inside the body
+      var cb = 0.05, CW = 1.36, hw = CW / 2;
+      part(g, PF([[-0.3, 0.36], [0.9, 0.36], [0.98, 0.38, 0.98, 0.6], [0.97, 0.98], [0.76, 1.56], [0.7, 1.68, 0.56, 1.68], [-0.2, 1.68], [-0.3, 1.68, -0.3, 1.58]], CW, cb), body);
+      var FA = [0.97, 0.98], fl = Math.hypot(-0.21, 0.58), fu = [-0.21 / fl, 0.58 / fl], fn = [fu[1], -fu[0]];
+      var onF = function (t, o) { return [FA[0] + fu[0] * t * fl + fn[0] * o, FA[1] + fu[1] * t * fl + fn[1] * o]; };
+      var quadF = function (t0, t1, o0, o1) { return [onF(t0, o0), onF(t0, o1), onF(t1, o1), onF(t1, o0)]; };
+      var frontZ = function (yy, o) { var t = (yy - FA[1] - fn[1] * o) / fu[1]; return FA[0] + fn[0] * o + fu[0] * t; };   // the screen's line, moved o along its normal, at height yy
+      part(g, PF(quadF(0.03, 0.97, cb - 0.01, cb + 0.008), CW - 0.1, 0.003), rub);                    // windscreen rubber
+      part(g, PF(quadF(0.06, 0.94, cb, cb + 0.014), CW - 0.16, 0.003), GL);                           // windscreen
+      // door windows, each in a rubber frame on the flat side, with the quarter-light bar; door shut lines and handle
+      part(g, PF([[-0.195, 1.035], [frontZ(1.035, -0.015), 1.035], [frontZ(1.585, -0.015), 1.585], [-0.1, 1.585], [-0.195, 1.585, -0.195, 1.49]], CW + 0.006, 0.002), rub);
+      part(g, PF([[-0.17, 1.06], [frontZ(1.06, -0.04), 1.06], [frontZ(1.56, -0.04), 1.56], [-0.1, 1.56], [-0.17, 1.56, -0.17, 1.49]], CW + 0.012, 0.002), GL);
+      part(g, new T.BoxGeometry(CW + 0.016, 0.5, 0.025), rub, 0, 1.31, 0.4);
+      part(g, new T.BoxGeometry(CW + 0.004, 1.19, 0.012), trim, 0, 1.025, -0.215);
+      part(g, new T.BoxGeometry(CW + 0.004, 0.012, 1.11), trim, 0, 0.43, 0.34);
+      part(g, new T.BoxGeometry(CW + 0.004, 0.6, 0.012), trim, 0, 0.73, 0.895);
+      part(g, new T.BoxGeometry(CW + 0.03, 0.026, 0.11), chrome, 0, 1.0, -0.1);
+      // the front: two round lamps in chrome rings, indicators, an intake with a bar, a badge, bumper and wipers
+      [-1, 1].forEach(function (sd) {
+        part(g, new T.CylinderGeometry(0.085, 0.085, 0.04, 14), chrome, sd * 0.42, 0.82, 1.024, Math.PI / 2, 0, 0);
+        part(g, new T.SphereGeometry(0.07, 10, 6).scale(1, 1, 0.45), VM.head, sd * 0.42, 0.82, 1.04);
+        part(g, new T.BoxGeometry(0.11, 0.05, 0.03), flatMat('#e3902a'), sd * 0.42, 0.69, 1.03);
+        part(g, new T.BoxGeometry(0.42, 0.014, 0.014), dark, sd * 0.22, onF(0.07, cb + 0.02)[1], onF(0.07, cb + 0.02)[0]);
+        // mirror on a short arm off the screen pillar
+        part(g, new T.BoxGeometry(0.17, 0.022, 0.022), dark, sd * (hw + 0.07), 1.08, 0.86);
+        part(g, new T.BoxGeometry(0.04, 0.15, 0.1), dark, sd * (hw + 0.16), 1.14, 0.86);
+        part(g, new T.BoxGeometry(0.02, 0.022, 0.84), trim, sd * (hw - 0.008), 1.695, 0.19);   // roof gutter
+      });
+      part(g, new T.BoxGeometry(0.52, 0.08, 0.03), dark, 0, 0.56, 1.03);
+      part(g, new T.BoxGeometry(0.54, 0.014, 0.014), chrome, 0, 0.56, 1.048);
+      part(g, new T.BoxGeometry(0.14, 0.03, 0.012), chrome, 0, 0.93, 1.03);
+      part(g, new T.BoxGeometry(1.3, 0.1, 0.12), dark, 0, 0.36, 1.02);
+      // back of the cab: a small window in its rubber
+      part(g, new T.BoxGeometry(0.98, 0.42, 0.01), rub, 0, 1.33, -0.353);
+      part(g, new T.BoxGeometry(0.92, 0.36, 0.01), GL, 0, 1.33, -0.358);
+      // frame and load bed: a wooden floor, ribbed steel drop sides on dark corner posts, lamps, plate and mud flaps
+      part(g, new T.BoxGeometry(0.9, 0.14, 2.9), dark, 0, 0.38, -0.75);
+      part(g, new T.BoxGeometry(1.3, 0.1, 0.08), dark, 0, 0.38, -2.18);
+      part(g, new T.BoxGeometry(1.42, 0.06, 1.8), wood, 0, 0.6, -1.27);
+      [-1, 1].forEach(function (sd) {
+        part(g, new T.BoxGeometry(0.035, 0.36, 1.8), bed, sd * 0.6925, 0.81, -1.27);
+        part(g, new T.BoxGeometry(0.05, 0.03, 1.82), body, sd * 0.6925, 1.0, -1.27);
+        [0.74, 0.88].forEach(function (ry) { part(g, new T.BoxGeometry(0.014, 0.03, 1.74), rib, sd * 0.716, ry, -1.27); });
+        part(g, new T.BoxGeometry(0.05, 0.42, 0.05), trim, sd * 0.7, 0.81, -2.15);
+        part(g, new T.BoxGeometry(0.05, 0.42, 0.05), trim, sd * 0.7, 0.81, -0.39);
+        part(g, new T.BoxGeometry(0.12, 0.08, 0.03), VM.tail, sd * 0.55, 0.5, -2.235);
+        part(g, new T.BoxGeometry(0.2, 0.22, 0.012), dark, sd * 0.6, 0.2, -1.83);
+      });
+      part(g, new T.BoxGeometry(1.42, 0.36, 0.035), bed, 0, 0.81, -2.1525);
+      part(g, new T.BoxGeometry(1.44, 0.03, 0.05), body, 0, 1.0, -2.1525);
+      [0.74, 0.88].forEach(function (ry) { part(g, new T.BoxGeometry(1.36, 0.03, 0.014), rib, 0, ry, -2.176); });
+      part(g, new T.BoxGeometry(1.42, 0.36, 0.035), bed, 0, 0.81, -0.3875);
+      part(g, new T.BoxGeometry(0.32, 0.11, 0.012), flatMat('#e9e6d8'), 0, 0.5, -2.23);
+      // slatted crates (dark between the slats) heaped with lemons, tomatoes and oranges; one stacked
+      var fruitG = new T.SphereGeometry(0.07, 7, 5), crateW = flatMat('#b08f64');
+      [[-0.31, -0.66, 0, '#e9c93a', 0.03], [0.31, -0.67, 0, '#c9402e', -0.04], [-0.31, -1.15, 0, '#e08a2a', 0.02], [0.31, -1.16, 0, '#e9c93a', -0.02],
+       [-0.3, -1.64, 0, '#c9402e', 0.05], [-0.3, -0.68, 1, '#e9c93a', -0.07]].forEach(function (k, ki) {
+        var cy = 0.63 + k[2] * 0.275, cr = k[4], cg = new T.Group(); cg.position.set(k[0], cy, k[1]); cg.rotation.y = cr; g.add(cg);
+        part(cg, new T.BoxGeometry(0.53, 0.25, 0.39), dark, 0, 0.13, 0);
+        [0.04, 0.135, 0.23].forEach(function (sy) { part(cg, new T.BoxGeometry(0.56, 0.07, 0.42), crateW, 0, sy, 0); });
+        for (var fi = 0; fi < 9; fi++) {
+          var fx = ((fi % 3) - 1) * 0.165 + (M.hash2(ki, fi) - 0.5) * 0.04, fz = (Math.floor(fi / 3) - 1) * 0.125 + (M.hash2(fi, ki + 7) - 0.5) * 0.03;
+          var fc = C(k[3]).clone().multiplyScalar(0.86 + M.hash2(ki + 3, fi) * 0.24);
+          part(cg, fruitG, { color: fc, metalness: 0 }, fx, 0.255 + M.hash2(fi + 5, ki) * 0.03, fz).scale.set(1, 0.85, 1);
+        }
       });
       tyre(g, 0.25, 0.16, 0, 0.6); tyre(g, 0.25, 0.18, 0.6, -1.5); tyre(g, 0.25, 0.18, -0.6, -1.5);
       bake(g, x, y, z, yaw, { minR: 0.05 });
@@ -956,21 +1009,48 @@
     B.shade(x, y, z, 1.25, 2.3, yaw);
     W.addBox({ x: x, z: z, y0: y, y1: y + 1.42, hx: 0.84, hz: 1.92, yaw: yaw, mat: 'car', cover: true, kind: 'car' });
   };
-  // an invented step-through scooter on its stand (low cover): rounded tail, saddle, flat floor, a leg shield
-  // rising to the bars and lamp, a mudguard over the front wheel
+  // an invented step-through scooter on its stand (low cover): a tail cowl with a seam and vents, a saddle with a
+  // rack behind it, a ribbed floor over a dark tunnel, a leg shield that narrows as it rises and leans back toward the
+  // bars, a headset with the lamp and mirrors, and a real arched mudguard over the front wheel
+  function arcPts(cz, cy, r0, r1, a0, a1, n) {   // a band of an arch in [z, y], from angle a0 to a1 (0 = forward, up is +)
+    var out = [], i, a;
+    for (i = 0; i <= n; i++) { a = a0 + (a1 - a0) * i / n; out.push([cz + r1 * Math.cos(a), cy + r1 * Math.sin(a)]); }
+    for (i = n; i >= 0; i--) { a = a0 + (a1 - a0) * i / n; out.push([cz + r0 * Math.cos(a), cy + r0 * Math.sin(a)]); }
+    return out;
+  }
   K.scooter = function (x, z, yaw, hex, y) {
     y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
-    var PF = RP.Vehicles.prof, g = new T.Group(), body = flatMat(hex || '#c7d9d2'), dark = flatMat('#1b1b1d'), chrome = flatMat('#c9ccd0', 0.9);
-    part(g, PF([[-0.86, 0.44], [-0.86, 0.6, -0.74, 0.7], [-0.16, 0.7], [-0.06, 0.6, -0.08, 0.34], [-0.2, 0.3], [-0.78, 0.32]], 0.4, 0.09, true), body);        // tail
-    part(g, PF([[-0.74, 0.7], [-0.72, 0.8, -0.6, 0.81], [-0.2, 0.8], [-0.12, 0.78, -0.12, 0.7]], 0.3, 0.05, true), flatMat('#3a2c22'));                         // saddle
-    part(g, new T.BoxGeometry(0.36, 0.06, 0.6), body, 0, 0.27, 0.16);                                                                                    // floor
-    part(g, PF([[0.38, 0.26], [0.47, 0.26], [0.64, 0.9], [0.6, 0.95, 0.54, 0.92], [0.4, 0.34]], 0.44, 0.045, true), body);                                      // leg shield
-    part(g, new T.CylinderGeometry(0.25, 0.25, 0.15, 7, 1, false, 0, Math.PI), body, 0, 0.24, 0.72, 0, 0, Math.PI / 2);                                  // front mudguard
-    part(g, new T.CylinderGeometry(0.028, 0.028, 0.34, 6), dark, 0, 1.0, 0.585, 0.25, 0, 0);                                                              // steering column
-    part(g, new T.CylinderGeometry(0.02, 0.02, 0.62, 6), chrome, 0, 1.13, 0.55, 0, 0, Math.PI / 2);                                                       // bars
-    [-0.31, 0.31].forEach(function (hx) { part(g, new T.CylinderGeometry(0.03, 0.03, 0.12, 6), dark, hx, 1.13, 0.55, 0, 0, Math.PI / 2); });              // grips
-    part(g, new T.SphereGeometry(0.085, 8, 5).scale(1, 1, 0.6), RP.Vehicles.mats().head, 0, 0.98, 0.66);                                                 // lamp
-    part(g, new T.BoxGeometry(0.05, 0.3, 0.05), chrome, 0.1, 0.16, -0.1, 0, 0, -0.5);                                                                     // stand
+    var PF = RP.Vehicles.prof, VM = RP.Vehicles.mats(), g = new T.Group(), body = flatMat(hex || '#c7d9d2'), dark = flatMat('#1b1b1d'),
+      seat = flatMat('#2a2420'), chrome = flatMat('#c9ccd0', 0.9), seam = { color: C(hex || '#c7d9d2').clone().multiplyScalar(0.55), metalness: 0 };
+    part(g, PF([[-0.12, 0.3], [-0.7, 0.33], [-0.86, 0.38, -0.88, 0.5], [-0.8, 0.66, -0.66, 0.7], [-0.2, 0.7], [-0.08, 0.66, -0.07, 0.5]], 0.36, 0.05), body);   // tail cowl
+    part(g, new T.BoxGeometry(0.372, 0.4, 0.01), seam, 0, 0.52, -0.45);                                                                // cowl seam
+    [0.47, 0.52, 0.57].forEach(function (vy) { part(g, new T.BoxGeometry(0.376, 0.016, 0.15), dark, 0, vy, -0.64); });                 // vents
+    part(g, PF([[-0.78, 0.74], [-0.78, 0.82, -0.68, 0.84], [-0.18, 0.84], [-0.1, 0.82, -0.12, 0.74]], 0.3, 0.035), seat);                       // saddle
+    part(g, new T.BoxGeometry(0.33, 0.012, 0.6), chrome, 0, 0.738, -0.45);                                                                // saddle trim
+    [-0.1, 0.1].forEach(function (rx) { part(g, new T.BoxGeometry(0.016, 0.016, 0.2), chrome, rx, 0.79, -0.9); });                      // rack
+    part(g, new T.BoxGeometry(0.22, 0.016, 0.016), chrome, 0, 0.79, -0.99);
+    part(g, new T.BoxGeometry(0.11, 0.05, 0.04), VM.tail, 0, 0.6, -0.935);                                                               // tail lamp
+    part(g, new T.BoxGeometry(0.17, 0.1, 0.012), flatMat('#e9e6d8'), 0, 0.43, -0.94, 0.15, 0, 0);                                       // plate
+    part(g, new T.CylinderGeometry(0.04, 0.045, 0.42, 8), dark, 0.17, 0.2, -0.72, Math.PI / 2, 0, 0);                                     // exhaust
+    part(g, new T.BoxGeometry(0.34, 0.05, 0.62), body, 0, 0.3, 0.2);                                                                     // floor
+    [-0.1, 0, 0.1].forEach(function (rx) { part(g, new T.BoxGeometry(0.014, 0.01, 0.54), dark, rx, 0.328, 0.2); });                     // its rubber strips
+    part(g, new T.BoxGeometry(0.2, 0.12, 0.6), dark, 0, 0.21, 0.2);                                                                      // tunnel under it
+    // leg shield: drawn flat in [x, y] (turned a quarter so the profile faces forward), then leaned back toward the bars
+    part(g, PF([[-0.23, 0], [0.23, 0], [0.24, 0.32], [0.2, 0.56, 0.13, 0.64], [-0.13, 0.64], [-0.2, 0.56, -0.24, 0.32]], 0.036, 0.012), body, 0, 0.29, 0.52, -0.2, Math.PI / 2, 0);
+    part(g, new T.BoxGeometry(0.05, 0.5, 0.05), dark, 0.075, 0.46, 0.66, -0.2, 0, 0);                                                  // fork link
+    part(g, PF(arcPts(0.72, 0.21, 0.235, 0.262, -0.15, 2.15, 10), 0.13, 0.01), body);                                                  // front mudguard
+    // headset: a rounded nacelle with the lamp in a chrome ring, bars, grips and two round mirrors
+    part(g, PF([[0.3, 0.96], [0.46, 0.96], [0.5, 1.0, 0.47, 1.06], [0.3, 1.08], [0.26, 1.02, 0.3, 0.96]], 0.26, 0.03), body);
+    part(g, new T.CylinderGeometry(0.068, 0.068, 0.03, 12), chrome, 0, 1.01, 0.52, Math.PI / 2, 0, 0);
+    part(g, new T.SphereGeometry(0.056, 10, 6).scale(1, 1, 0.5), VM.head, 0, 1.01, 0.535);
+    part(g, new T.CylinderGeometry(0.03, 0.03, 0.2, 6), dark, 0, 0.88, 0.4, -0.2, 0, 0);                                                 // column
+    part(g, new T.CylinderGeometry(0.016, 0.016, 0.62, 6), chrome, 0, 1.08, 0.36, 0, 0, Math.PI / 2);                                    // bars
+    [-1, 1].forEach(function (sd) {
+      part(g, new T.CylinderGeometry(0.026, 0.026, 0.12, 8), dark, sd * 0.31, 1.08, 0.36, 0, 0, Math.PI / 2);                             // grip
+      part(g, new T.CylinderGeometry(0.007, 0.007, 0.22, 5), chrome, sd * 0.24, 1.18, 0.37, 0, 0, sd * 0.25);                            // mirror stalk
+      part(g, new T.CylinderGeometry(0.05, 0.05, 0.018, 12), chrome, sd * 0.27, 1.29, 0.37, Math.PI / 2, 0, 0);                          // mirror
+    });
+    part(g, new T.BoxGeometry(0.05, 0.3, 0.05), chrome, 0.1, 0.16, -0.1, 0, 0, -0.5);                                                    // stand
     tyre(g, 0.21, 0.1, 0, 0.72); tyre(g, 0.21, 0.1, 0, -0.6);
     bake(g, x, y, z, yaw, { minR: 0.04 });
     B.shade(x, y, z, 0.5, 1.15, yaw);
