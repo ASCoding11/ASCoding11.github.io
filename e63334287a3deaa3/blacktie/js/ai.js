@@ -209,7 +209,12 @@
     });
     var mx = dx * e.speed + sx * 2, mz = dz * e.speed + sz * 2;
     if (side) { var sk = M.clamp(side, -1, 1) * e.speed * 0.9; mx += dz * sk; mz -= dx * sk; }
+    var px = e.pos.x, pz = e.pos.z;
     W.move(e.pos, mx * dt, mz * dt, e.radius, 1.7);
+    // stuck: walking but hardly getting anywhere the way they mean to go (a waypoint they cannot reach, a parked car
+    // or a tree in the way). Callers drop the walk after a few seconds rather than walk on the spot for good
+    var got = (e.pos.x - px) * dx + (e.pos.z - pz) * dz;
+    e.stuckT = e.speed > 0.5 && got < e.speed * dt * 0.2 ? (e.stuckT || 0) + dt : 0;
     var gr = W.ground(e.pos.x, e.pos.z, e.pos.y + 0.5, 0.5);
     e.pos.y = M.damp(e.pos.y, gr.y, 18, dt);
     if (faceMove && e.speed > 0.2) e.yaw = M.approachAngle(e.yaw, Math.atan2(dx, dz), 7, dt);
@@ -299,7 +304,7 @@
       var wp = g.patrol[g.pi];
       if (g.wait > 0) { g.wait -= dt; g.speed = M.approach(g.speed, 0, 6, dt); if (wp.yaw != null) g.yaw = M.approachAngle(g.yaw, wp.yaw, 2, dt); return; }
       var mv = goTo(g, wp.x, wp.z, dt);
-      if (mv.d < 0.8) { g.pi = (g.pi + 1) % g.patrol.length; g.wait = wp.wait == null ? 2 + Math.random() * 3 : wp.wait; g.path = null; return; }
+      if (mv.d < 0.8 || g.stuckT > 3) { g.pi = (g.pi + 1) % g.patrol.length; g.wait = wp.wait == null ? 2 + Math.random() * 3 : wp.wait; g.path = null; g.stuckT = 0; return; }
       moveBody(g, mv.dx, mv.dz, TU.walk * 0.9, dt, true);
     } else {
       var d = Math.hypot(g.post.x - g.pos.x, g.post.z - g.pos.z);
@@ -461,7 +466,8 @@
         c.fleeT -= dt;
         var wp = c.path[Math.min(c.pathI, c.path.length - 1)], dx = wp.x - c.pos.x, dz = wp.z - c.pos.z, dd = Math.hypot(dx, dz);
         if (dd < 0.7 && c.pathI < c.path.length - 1) c.pathI++;
-        if ((dd < 0.7 && c.pathI >= c.path.length - 1) || c.fleeT <= 0) { c.state = 'cower'; c.cowerT = 8 + Math.random() * 6; c.speed = 0; }
+        if (c.stuckT > 1.5) { var ra = Math.random() * 6.28; c.path = null; c.stuckT = 0; c.from = c.pos.clone().add(new T.Vector3(Math.cos(ra), 0, Math.sin(ra))); }   // blocked: run another way
+        else if ((dd < 0.7 && c.pathI >= c.path.length - 1) || c.fleeT <= 0) { c.state = 'cower'; c.cowerT = 8 + Math.random() * 6; c.speed = 0; }
         else moveBody(c, dd ? dx / dd : 0, dd ? dz / dd : 0, 4.6, dt, true);
       } else if (c.state === 'cower') {
         c.speed = M.approach(c.speed, 0, 8, dt); c.cowerT -= dt;
@@ -476,6 +482,7 @@
           if (W.navOk(tx, tz)) { c.path = W.path(c.pos.x, c.pos.z, tx, tz, 1500); c.pathI = 1; }
           c.wait = 5 + Math.random() * 8;
         }
+        if (c.path && c.stuckT > 2.5) { c.path = null; c.stuckT = 0; c.wait = 1 + Math.random() * 3; }   // can't get there: stop and choose again
         if (c.path) {
           var w2 = c.path[Math.min(c.pathI, c.path.length - 1)], ex = w2.x - c.pos.x, ez = w2.z - c.pos.z, ed = Math.hypot(ex, ez);
           if (ed < 0.5) { if (c.pathI < c.path.length - 1) c.pathI++; else c.path = null; }

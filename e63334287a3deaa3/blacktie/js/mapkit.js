@@ -288,6 +288,26 @@
   // ------------------------------------------------------------------ plants
   function leaf(x, y, z, sx, sy, sz, hex, rot) { B.leaf(x, y, z, sx, sy, sz, Cv(hex, 0.85 + Math.random() * 0.3), rot); }
   K.leaf = leaf;
+  // a clipped hedge, len along x, base at y0: a subdivided box whose edges are rounded (radius rr) and whose surface is
+  // pushed in and out (lump), mapped in metres like a box, instead of a sharp-edged box of leaves
+  var hedgeG = {};
+  K.hedge = function (x, y0, z, len, h, d, yaw, col, o) {
+    o = o || {};
+    var key = [len, h, d].join('x'), g = hedgeG[key];
+    if (!g) {
+      g = hedgeG[key] = new T.BoxGeometry(len, h, d, Math.max(4, Math.round(len / 0.3)), Math.max(3, Math.round(h / 0.25)), Math.max(3, Math.round(d / 0.25)));
+      var P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, v = new T.Vector3(), c = new T.Vector3(), n = new T.Vector3();
+      var rr = Math.min(0.3, h / 3, d / 3), ex = len / 2 - rr, ey = h / 2 - rr, ez = d / 2 - rr;
+      for (var i = 0; i < P.count; i++) {
+        v.fromBufferAttribute(P, i); c.set(M.clamp(v.x, -ex, ex), M.clamp(v.y, -ey, ey), M.clamp(v.z, -ez, ez));
+        n.subVectors(v, c); if (n.lengthSq() < 1e-10) n.set(0, 1, 0); n.normalize(); v.copy(c).addScaledVector(n, rr);
+        P.setXYZ(i, v.x, v.y + h / 2, v.z); N.setXYZ(i, n.x, n.y, n.z);
+        if (Math.abs(n.y) > 0.7) U.setXY(i, v.x, v.z); else U.setXY(i, v.x + v.z, v.y + h / 2);
+      }
+    }
+    B.geo('foliage', g, x, y0, z, yaw || 0, 1, 1, 1, col, { cls: 'shell', aoY: y0, ao: 0.3, lump: o.lump == null ? 0.12 : o.lump });
+    if (o.collide !== false) W.addBox({ x: x, z: z, y0: y0, y1: y0 + h, hx: len / 2, hz: d / 2, yaw: yaw || 0, mat: 'cloth', cover: true, kind: 'hedge' });
+  };
   // How many numbers each of these kinds used to draw from the map's one shared random stream. They now take their
   // variety from a private stream (seeded by the first of those draws) and use up the rest, so reshaping a tree
   // never moves the houses, rocks and plants that are placed after it.

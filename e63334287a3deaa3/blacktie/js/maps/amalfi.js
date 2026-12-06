@@ -239,7 +239,11 @@
     var r = 1, g = 1, b = 1, veg = 0.85, built = 0;   // built: steep faces here are dry-stone walls (towns, terraces)
     if (outer) { out[0] = 0.98; out[1] = 1; out[2] = 1.02; out[3] = h < 1 ? 0 : 0.9; return; }
     var occ = K.occAt(x, z), te = x > 540 && x < 850 ? terr(x) : 0;
-    if (occ) { r = 0.98; g = 0.94; b = 0.88; veg = 0.12; built = 1; }
+    // Villa Calcara's estate is marked occupied only to keep houses off it: inside its walls the garden is a watered
+    // lawn (it read as grey trodden earth), and outside them the headland keeps its own scrub
+    var villa = x > -204 && x < -132 && z > 7 && z < 73, lawn = x > -196.5 && x < -137.5 && z > 5.5 && z < 66;
+    if (lawn) { r = 0.84; g = 1.05; b = 0.78; veg = 0.97; built = 1; }
+    else if (occ && !villa) { r = 0.98; g = 0.94; b = 0.88; veg = 0.12; built = 1; }
     else if (te > 0.3 && h > 9) { r = 0.9; g = 0.98; b = 0.8; veg = 0.95; built = 1; }
     else {
       // inside the towns the ground between houses is trodden earth and garden, not macchia
@@ -698,8 +702,11 @@
     K.tree('pine', -150, 12); K.tree('pine', -186, 66); K.tree('pine', -142, 52);
     for (i = 0; i < 5; i++) {
       var hx2 = -186 + i * 6;
-      B.box('foliage', hx2, y - 0.2, 12, 4.4, 1.25, 1.0, 0, { col: C('#35522a'), collide: 'cloth', cover: true, kind: 'hedge', cls: 'shell' });
-      K.leaf(hx2, y + 1.1, 12, 4.6, 0.8, 1.6, '#3f6131', 0); K.leaf(hx2, y + 0.6, 12, 4.6, 1.2, 1.5, '#3f6131', 0);
+      // on the lawn itself: the garden falls away north of the house to the lemon terrace's level (about 20 m), and
+      // set at the house's level these floated three and a half metres up
+      var hb = Math.min(W.terrainH(hx2 - 2, 11.6), W.terrainH(hx2 + 2, 11.6), W.terrainH(hx2, 12.4)) - 0.25;
+      K.hedge(hx2, hb, 12, 4.4, 1.25, 1.0, 0, C('#35522a'));
+      K.leaf(hx2, hb + 1.3, 12, 4.6, 0.8, 1.6, '#3f6131', 0); K.leaf(hx2, hb + 0.8, 12, 4.6, 1.2, 1.5, '#3f6131', 0);
     }
     [[-153.5, 37.6], [-146.5, 37.8], [-141, 37.6], [-141, 14.5]].forEach(function (t) { K.tree('lemon', t[0], t[1], y); });   // round the pool, not in it
     // lemon terraces below the villa (stealth route): dry-stone retaining walls and pergolas
