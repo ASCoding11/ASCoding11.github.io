@@ -94,6 +94,20 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       float run = smoothstep(0.55, 0.9, fbm(uv, vec2(30.0, 3.0), 4)) * 0.5;
       s.tint = 1.0 - chip; s.alb = mix(vec3(0.62) * (0.82 + 0.3 * f) * (1.0 - 0.3 * halo - 0.35 * run), mix(vec3(0.16, 0.07, 0.03), vec3(0.07, 0.065, 0.06), f) , chip);
       s.m = chip * 0.55; s.r = mix(0.52 + 0.2 * f, 0.85, chip); s.h = 0.5 - chip * 0.25 + f * 0.04; s.ao = 1.0 - 0.2 * chip;` },
+    /* painted boards (the rail yard's goods wagons): the paint takes the material's tint; worn edges show the dark wood */
+    boards: { tile: 2, bump: 1.4, src: `
+      float pl = floor(uv.x * 12.0), fx = fract(uv.x * 12.0), id = hash(vec2(pl, 5.0));
+      float g = fbm(vec2(uv.x, uv.y + id), vec2(96.0, 3.0), 4), n = fbm(uv, vec2(5.0, 9.0), 4);
+      float gap = smoothstep(0.0, 0.06, min(fx, 1.0 - fx));
+      float wear = smoothstep(0.66, 0.74, fbm(vec2(uv.x, uv.y + id * 3.0), vec2(60.0, 8.0), 4) + 0.2 * (1.0 - gap)), grime = smoothstep(0.35, 0.85, n) * 0.4;
+      vec3 wood = mix(vec3(0.075, 0.05, 0.032), vec3(0.17, 0.125, 0.08), g);
+      s.tint = 1.0 - wear; s.alb = mix(vec3(0.62) * (0.86 + 0.14 * id) * (0.92 + 0.12 * g) * (1.0 - grime), wood, wear) * (0.4 + 0.6 * gap);
+      s.h = gap * (0.62 + 0.15 * g) - wear * 0.06; s.r = mix(0.72 + 0.12 * n, 0.88, wear); s.ao = 0.5 + 0.5 * gap;` },
+    /* sooty black paint (a steam engine): grime and streaks, no chips */
+    soot: { tile: 2, bump: 0.5, src: `
+      float n = fbm(uv, vec2(5.0, 8.0), 5), f = fbm(uv + 0.37, vec2(64.0), 3), st = smoothstep(0.4, 0.95, fbm(uv, vec2(36.0, 2.0), 4));
+      s.tint = 1.0; s.alb = vec3(0.62) * (0.78 + 0.3 * n) * (1.0 - 0.3 * st) * (0.93 + 0.14 * f);
+      s.r = 0.5 + 0.28 * n + 0.15 * st; s.h = 0.5 + 0.04 * f - 0.02 * st;` },
     steel: { tile: 0.5, bump: 0.5, src: `
       float n = fbm(uv, vec2(64.0), 4), sc = smoothstep(0.86, 0.93, pn(uv * vec2(6.0, 300.0), vec2(6.0, 300.0))) * step(0.5, fbm(uv, vec2(7.0), 2) );
       s.tint = 1.0; s.alb = vec3(0.55) * (0.8 + 0.4 * n) + sc * 0.35; s.m = 1.0; s.r = 0.4 + 0.22 * n - sc * 0.15; s.h = 0.5 + n * 0.1 - sc * 0.1;` },
@@ -121,6 +135,31 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
         if (lf > 0.5 * cov + 0.01) { shade = 0.55 + 0.45 * smoothstep(0.0, 0.03, abs(d.y)) ; idd = id; } cov = max(cov, lf); }
       cov *= smoothstep(0.5, 0.4, length(uv - 0.5));
       s.tint = cov; s.alb = mix(vec3(0.014, 0.03, 0.01), vec3(0.05, 0.075, 0.022), idd) * shade * (0.7 + 0.6 * fbm(uv, vec2(5.0), 3)); s.r = 0.86; s.h = cov * shade; s.ao = 0.6 + 0.4 * shade;` },
+    needlecard: { tile: 1, bump: 1.5, src: `
+      // one spruce branch along u, from the trunk (u 0) to its tip (u 1), on v 0.5: a stem, bare near the trunk, and two
+      // rows of shoots angled forward, turn about on each side, every one a bottle brush of needles, reaching out to a
+      // ragged edge that is widest halfway along. The card is half as wide as it is long, so q puts back the same scale
+      // both ways. The shoots overlap, so a branch still covers enough of its card to pass the alpha test seen small
+      vec2 q = vec2(uv.x, (uv.y - 0.5) * 0.5); float cov = 0.0, sh = 0.0, idd = 0.5, tip = 0.0;
+      { float w = 0.012 * (1.4 - q.x), a = step(0.02, q.x) * step(q.x, 0.97) * smoothstep(w, w * 0.5, abs(q.y)); if (a > 0.0) { cov = a; sh = 0.35; } }
+      for (int k = 0; k < 30; k++) {
+        float fk = float(k), lay = fk < 15.0 ? 0.0 : 1.0, kk = mod(fk, 15.0), hk = hash(vec2(fk * 1.7, 3.1)), h2 = hash(vec2(fk, 9.3));
+        float uk = 0.12 + kk * 0.056 + lay * 0.028 + (h2 - 0.5) * 0.02, sd = mod(kk + lay, 2.0) < 0.5 ? 1.0 : -1.0;
+        float env = 0.23 * pow(sin(3.1416 * pow(clamp((uk - 0.08) / 0.92, 0.0, 1.0), 0.75)), 0.6);
+        float ang = 0.8 + 0.35 * hk, len = env / sin(ang) * (0.8 + 0.4 * h2) * (1.0 - 0.4 * lay);
+        vec2 dir = vec2(cos(ang), sd * sin(ang)), d = q - vec2(uk, 0.0);
+        float al = dot(d, dir), ac = dot(d, vec2(-dir.y, dir.x)), tt = al / max(len, 0.001);
+        if (tt < -0.1 || tt > 1.05) continue;
+        ac += sd * 0.25 * len * tt * tt;                 // each shoot curves forward towards its end
+        float fz = pn(vec2(al * 120.0 + fk * 13.0, ac * 40.0), vec2(4096.0)), w = 0.048 * sqrt(max(0.0, 1.0 - max(tt, 0.0) * 0.92)) * (0.65 + 0.5 * fz);
+        float a = smoothstep(w, w * 0.45, abs(ac));      // (its edge ragged with needles)
+        if (a > 0.5) { sh = (0.5 + 0.5 * max(tt, 0.0)) * (0.75 + 0.25 * (1.0 - abs(ac) / max(w, 1e-4))); idd = hk; tip = max(tt, 0.0); }
+        cov = max(cov, a);
+      }
+      cov *= smoothstep(0.0, 0.02, uv.x) * smoothstep(1.0, 0.98, uv.x) * smoothstep(0.0, 0.02, uv.y) * smoothstep(1.0, 0.98, uv.y);
+      float inner = 0.45 + 0.55 * smoothstep(0.08, 0.6, q.x);      // the part of a branch near the trunk is inside the crown, in its shade
+      s.tint = cov; s.alb = mix(mix(vec3(0.008, 0.02, 0.014), vec3(0.014, 0.03, 0.02), idd), vec3(0.026, 0.048, 0.026), tip * tip) * sh * inner * (0.8 + 0.4 * fbm(uv, vec2(5.0), 3));
+      s.r = 0.85; s.h = cov * sh; s.ao = 0.5 + 0.5 * sh;` },
     chain: { tile: 2, bump: 0.5, src: `
       vec2 q = vec2(uv.x + uv.y, uv.x - uv.y) * 30.0 * 0.7071; vec2 f = abs(fract(q) - 0.5); float line = smoothstep(0.36, 0.42, max(f.x, f.y));
       float n = fbm(uv, vec2(8.0), 3); s.tint = line; s.alb = vec3(0.3, 0.29, 0.27) * (0.6 + 0.6 * n); s.alb = mix(s.alb, vec3(0.22, 0.1, 0.04), smoothstep(0.55, 0.75, n) * 0.7); s.m = 0.6; s.r = 0.6; s.h = line;` },
@@ -247,15 +286,20 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
      reflected so much sky that at night it read as a pale grey pipe along the foot of the hedge */
   const PRE = {
     cobble: { f: 'cobble', wet: 1 }, mud: { f: 'mud', wet: 1 }, grass: { f: 'grass', wet: 0.12, r: 1.3, env: 0.4 },
-    stone: { f: 'stone', wet: 0.8 }, plaster: { f: 'plaster', wet: 0.7 }, concrete: { f: 'concrete', wet: 0.9 },
+    stone: { f: 'stone', wet: 0.8 }, plaster: { f: 'plaster', wet: 0.7 }, concrete: { f: 'concrete', wet: 0.9 }, concrete_in: { f: 'concrete', wet: 0.15 },
     planks: { f: 'planks', wet: 0.8 }, planks_dark: { f: 'planks', wet: 0.8, c: 0x8a8378 }, slate: { f: 'slate', wet: 1 },
+    /* paint_field is the enemy's trucks and flak guns, a dark field grey. They were paint_grey until December 2026, which the
+       blue moon turned a pale toy blue; paint_grey is still the soldiers' kit, the mast, lockers, bollards and searchlight */
     paint_olive: { f: 'paint', c: 0x4a5230, wet: 1 }, paint_grey: { f: 'paint', c: 0x5a6068, wet: 1 }, paint_dark: { f: 'paint', c: 0x2a2d2c, wet: 1 },
+    paint_field: { f: 'paint', c: 0x4a4d42, wet: 1 },
+    wagon_red: { f: 'boards', c: 0x7a3d2c, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, charred: { f: 'soot', c: 0x1c1b1a, wet: 0.3, r: 1.5 }, coal: { f: 'stone', c: 0x303032, wet: 0.7 },      // the rail yard's goods wagons, engine and coal
     paint_red: { f: 'paint', c: 0x6a2a20, wet: 1 }, paint_tan: { f: 'paint', c: 0x8a7a55, wet: 1 }, paint_blue: { f: 'paint', c: 0x3c4a58, wet: 1 },
     steel: { f: 'steel', c: 0x55585c, wet: 0.6 }, steel_dark: { f: 'steel', c: 0x1c1d1f, wet: 0.5 }, steel_blue: { f: 'steel', c: 0x14171c, wet: 0.5, r: 0.8 },
     brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 },
     canvas: { f: 'cloth', c: 0x5a573c, wet: 0.5 }, canvas_dark: { f: 'cloth', c: 0x32331f, wet: 0.5 }, silk: { f: 'cloth', c: 0xb9b59c, wet: 0.3, side: 2 },
-    wool_grey: { f: 'cloth', c: 0x5d6660, wet: 0.35 }, wool_olive: { f: 'cloth', c: 0x4b4a30, wet: 0.35 }, wool_khaki: { f: 'cloth', c: 0x7a6a48, wet: 0.35 },
+    wool_grey: { f: 'cloth', c: 0x575c4c, wet: 0.35 }, wool_olive: { f: 'cloth', c: 0x4b4a30, wet: 0.35 }, wool_khaki: { f: 'cloth', c: 0x6e6650, wet: 0.35 },
     burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6 }, leaves: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5 }, hedge: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5 }, chain: { f: 'chain', wet: 0.3, alpha: true, side: 2, noCast: true }, leafcard: { f: 'leafcard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true },
+    needlecard: { f: 'needlecard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, whole: true },
     leather: { f: 'leather', c: 0x4a3018, wet: 0.5 }, leather_dark: { f: 'leather', c: 0x1c1410, wet: 0.5 }, glove: { f: 'leather', c: 0x6b4a28, wet: 0.4 },
     walnut: { f: 'walnut', wet: 0.3 }, skin: { f: 'skin', c: 0xc98c6a, wet: 0.15 }, skin_pale: { f: 'skin', c: 0xd7a084, wet: 0.15 }
   };

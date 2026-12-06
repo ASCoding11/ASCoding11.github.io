@@ -12,7 +12,7 @@
   const P = [];                 // live particles
   const decals = [];
   let decalI = 0;
-  const cBlood = col(0x8f0f12), cBloodD = col(0x5e0a0c), cDust = col(0x9a948a), cWood = col(0x8a6a44), cSpark = new THREE.Color(1, 0.86, 0.5), cSparkW = new THREE.Color(1, 1, 0.92);
+  const cBlood = col(0x8f0f12), cBloodD = col(0x5e0a0c), cDust = col(0x9a948a), cWood = col(0x8a6a44), cSpark = new THREE.Color(1, 0.86, 0.5), cSparkW = new THREE.Color(1, 1, 0.92), cDrip = col(0xc9dde4);
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _n = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
 
   FX.build = function (scene) {
@@ -64,6 +64,8 @@
       for (let i = 0; i < 9; i++) add('dust', x, y, z, R() * 3.5, 1 + Math.random() * 2, R() * 3.5, 0.015 + Math.random() * 0.02, 0.4 + Math.random() * 0.4, cWood);
     } else if (kind === 'dust') {
       for (let i = 0; i < 8; i++) add('dust', x, y, z, R() * 1.6, 0.4 + Math.random(), R() * 1.6, 0.03 + Math.random() * 0.04, 0.4 + Math.random() * 0.4, cDust);
+    } else if (kind === 'drip') {
+      add('dust', x, y, z, R() * 0.12, -0.25 - Math.random() * 0.35, R() * 0.12, 0.009 + Math.random() * 0.006, 1.1, cDrip);
     } else if (kind === 'splash') {
       for (let i = 0; i < 10; i++) add('dust', x, y, z, R() * 2.4, 1.5 + Math.random() * 2, R() * 2.4, 0.02 + Math.random() * 0.03, 0.4 + Math.random() * 0.3, col(0xbfd6de));
     }

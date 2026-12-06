@@ -96,7 +96,9 @@
   };
   GUARD.item = GUARD.fist;
   const STAGGER = P(0.32, -0.3, 0.06, 0.55, -0.5, 0.67, -0.35, 0.3, 0, { l: [-0.32, -0.2, 0.12], f: [-0.08, -0.16, 0.07], hz: -0.08, hd: 0.09 });
-  const EAT = P(0.06, 0.3, 0.17, 0, 0.9, 0.3, 0, 0.05);
+  const EAT = P(0.04, 0.3, 0.17, 0, 0.9, 0.3, 0, 0.05);
+  // winding a bandage round the other arm above the elbow (the shoulders turned a little toward it)
+  const WRAP = P(-0.18, 0.06, 0.06, 0, 1, 0.2, 0.14, 0.1);
   const PICK = P(0.2, -0.62, 0.36, 0, -0.9, 0.4, 0, 0.75, 0, { l: [-0.2, -0.3, 0.2], hd: 0.24, f: [0.1, -0.08, 0.02] });
   // ---- the cuts. mir = thrown with the left hand (written as if right-handed, then mirrored)
   const CLIPS = Rig.CLIPS = {
@@ -206,7 +208,7 @@
     c.caps = [[J.head, J.head, 0.125, 'head'], [J.hips, J.neck, 0.175, 'torso'],
       [J.shR, J.elR, 0.055, 'arm'], [J.elR, J.haR, 0.05, 'arm'], [J.shL, J.elL, 0.055, 'arm'], [J.elL, J.haL, 0.05, 'arm'],
       [J.hjR, J.knR, 0.085, 'leg'], [J.knR, J.ftR, 0.07, 'leg'], [J.hjL, J.knL, 0.085, 'leg'], [J.knL, J.ftL, 0.07, 'leg']];
-    c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.swimK = 0; c.climbK = 0; c.climbPh = 0;
+    c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.wetK = 0; c.rainK = 0; c.rainChk = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.swimK = 0; c.climbK = 0; c.climbPh = 0;
     c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.drawK = 0; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
     c.kick = V();
     // feet (right, left), and how the body is carrying itself
@@ -320,6 +322,62 @@
     E.copy(S).addScaledVector(t1, a * ca).addScaledVector(t2, a * sa);
   }
 
+  // where a handle lies across a hand (body.js's SEAT, in hand units), from the hand's joint: the hand turns about its
+  // forearm (GD, from the elbow) so the handle (dir) runs through the fist, as body.js's grip() turns it
+  const _s0 = V(), _s1 = V(), _s2 = V(), _up = V();
+  // where an elbow is pushed to with the hand up at the mouth (s: 1 the leading arm, -1 the other), or with w = 1
+  // reaching across the body to the other arm
+  const upPole = (crP, cu, cf, s, w) => _up.copy(crP).multiplyScalar(s * (0.2 + 0.3 * w)).addScaledVector(cu, -0.9 + 0.4 * w).addScaledVector(cf, 0.35 + 0.35 * w);
+  function seatAt(GD, dir, sg, S, out) {
+    out.copy(dir).addScaledVector(GD, -dir.dot(GD));
+    const l = out.length(), k = smooth(0.12, 0.35, l);
+    if (k <= 0) return out.set(0, 0, 0);
+    out.divideScalar(l);
+    _s2.crossVectors(out, GD).multiplyScalar(sg);
+    // bent at the wrist as body.js bends it, which turns the hand's length (GD) toward the handle's thumb side (out)
+    const Wr = HK.Body.WRIST, dv = clamp(Math.atan2(dir.dot(GD), l), -Wr[0], Wr[1]) * k, A = HK.Body.SEAT;
+    return out.multiplyScalar(-Math.sin(dv) * A[0] * S).addScaledVector(GD, Math.cos(dv) * A[0] * S).addScaledVector(_s2, A[1] * S);
+  }
+  // Eating or using something that isn't what they hold (from the pack, a bot, the eat key): the hand that brings it up,
+  // -1 the right (nothing in hand) or 1 the left (the right keeps hold of its weapon, lowered); 0 when it is the thing
+  // in hand that is eaten, or nothing is.
+  // using a bandage: it is wound round the other arm rather than brought to the mouth
+  Rig.wraps = a => a.type === 'use' && !!a.what && !!HK.ITEMS[a.what] && HK.ITEMS[a.what].kind === 'heal';
+  Rig.eatHand = function (c) {
+    const a = c.act;
+    if ((a.type !== 'eat' && a.type !== 'use') || !a.what || a.what === c.item || !c.alive) return 0;
+    if (!c.item) return -1;
+    return c.item === 'bow' && c.bowK > 0.01 ? 0 : 1;
+  };
+  // How each hand is held (body.js's HAND poses, eased toward): round the weapon or whatever is carried, and the other
+  // hand round the weapon too when it is on it; a fist to fight with bare hands; three fingers hooked on a drawn
+  // bowstring, let go as it looses; round the trunk while climbing; flat while swimming; spread when falling, flung or
+  // thrown off balance, or letting go of a throw; slack when asleep or dead; otherwise loosely curled.
+  function hands(c, cls, a, dt) {
+    const H = HK.Body.HAND, J = c.J, wp = c.wp;
+    if (!c.handR) { c.handR = Float32Array.from(H.relax); c.handL = Float32Array.from(H.relax); }
+    const inR = !!c.item && wp.pos.distanceToSquared(J.haR) < 1e-6, inL = !!c.item && !inR && wp.pos.distanceToSquared(J.haL) < 1e-6;
+    let tR, tL;
+    if (!c.alive) tR = tL = c.lieK > 0.5 ? H.limp : H.open;
+    else if (c.sleeping) tR = tL = H.limp;
+    else if (c.climbK > 0.3) tR = tL = H.claw;
+    else if (c.swimK > 0.3) tR = tL = H.flat;
+    else {
+      const fall = (!c.grounded && c.vel.y < -5) || c.flingK > 0.3 || a.type === 'stagger';
+      const free = fall ? H.open : cls === 'fist' && (c.combatK > 0.25 || c.alertK > 0.5) ? H.fist : H.relax;
+      tR = inR ? (cls === 'item' ? H.hold : H.grip) : free;
+      tL = inL || c.grip[1] > 0.5 ? H.grip : free;
+      if (inL && cls === 'bow') tR = c.bowK > 0.6 ? (a.type === 'loose' ? H.open : H.hook) : free;
+      if (a.type === 'throw' && a.t > (a.w || 0) && !c.item) tR = H.open;
+      const eh = Rig.eatHand(c);
+      if (eh > 0) tL = H.hold; else if ((a.type === 'eat' || a.type === 'use') && !inR) tR = H.hold;
+      if (a.type === 'pickup' && !inR) tR = a.t < 0.25 ? H.open : H.hold;
+      if (c.swapT < SWAP * SW_GRAB) tR = H.open;           // reaching for a carried weapon
+    }
+    const kR = 1 - Math.exp(-(tR === H.relax || tR === H.limp ? 7 : 18) * dt), kL = 1 - Math.exp(-(tL === H.relax || tL === H.limp ? 7 : 18) * dt);
+    for (let i = 0; i < 20; i++) { c.handR[i] += (tR[i] - c.handR[i]) * kR; c.handL[i] += (tL[i] - c.handL[i]) * kL; }
+  }
+
   // Work out every joint and the weapon's position for one character. Called once a simulation step for everyone.
   Rig.solve = function (c, dt) {
     const J = c.J, fr = c.fr, up = c.up, cls = Rig.clsOf(c.item), def = Rig.defOf(c.item), a = c.act, damp = HK.damp;
@@ -337,13 +395,55 @@
     if (c.blinkT <= 0) { c.blinkT = 1.6 + Math.random() * 4.4; c.blinkS = 0; if (Math.random() < 0.15) c.blinkT = 0.28; }
     const bs = c.blinkS, bl = bs < 0.06 ? bs / 0.06 : bs < 0.17 ? 1 - (bs - 0.06) / 0.11 : 0;
     c.blinkK = Math.max(bl, c.alive ? (c.sleeping ? smooth(0.4, 0.9, c.lieK) : 0) : smooth(0.2, 0.8, c.lieK));
+    // the face (body.js's morph targets): the mouth opens to gasp when hurt, pant, shout with a heavy cut, chew, and
+    // hangs slack in death; a wince knits the brows over narrowed eyes and bares clenched teeth (hurt, winding up a
+    // heavy cut, drawing a bow, bracing behind a guard, climbing, burning, poisoned)
+    if (c.flinchK > (c.flk0 || 0) + 0.3 || (c.hp0 != null && c.hp < c.hp0 - 3)) c.painT = 0.8;
+    c.flk0 = c.flinchK; c.hp0 = c.hp;
+    if (c.painT > 0) c.painT -= dt;
+    let op = 0, wn = 0;
+    if (!c.alive) op = 0.55 * smooth(0.1, 0.7, c.lieK);
+    else if (c.sleeping) op = 0.14;
+    else {
+      const pain = c.painT > 0 ? Math.min(1, c.painT / 0.5) : 0, puff = Math.max(c.stamina != null ? clamp((30 - c.stamina) / 30, 0, 1) : 0, 0.7 * smooth(0.55, 1, c.runAmt));
+      wn = Math.max(pain, c.burnT > 0 || c.poison ? 0.6 : 0, c.climb ? 0.3 : 0, a.type === 'guard' ? 0.3 : 0, a.type === 'draw' ? 0.45 : 0, Rig.wraps(a) ? 0.4 : 0);
+      op = Math.max(0.45 * pain, puff * (0.3 + 0.14 * Math.sin(c.animT * 6.5)));
+      if (a.type === 'attack' && a.w != null) {
+        if (a.t < a.w) { if (a.heavy || a.held) wn = Math.max(wn, 0.7 * smooth(0, 0.25, a.t)); }
+        else if (a.t < a.w + a.r + 0.12) { op = Math.max(op, a.heavy ? 0.9 : 0.28); if (a.heavy) wn = Math.max(wn, 0.35); }
+      } else if (a.type === 'throw' && a.t > (a.w || 0)) op = Math.max(op, 0.4);
+      if (a.type === 'eat') op = Math.max(op, 0.18 + 0.2 * Math.sin(c.animT * 15));
+    }
+    c.mouthK = damp(c.mouthK || 0, op, 14, dt); c.winceK = damp(c.winceK || 0, wn, 10, dt);
     c.alertK = damp(c.alertK, c.alertT > 0 && c.alive && !c.sleeping ? 1 : 0, 7, dt);
     // ---- a blow thrown with the other hand: the pose is kept mirrored while it plays ----
     const wantMir = a.type === 'attack' && CLIPS[a.clip] && CLIPS[a.clip].mir ? 1 : 0;
     if (wantMir !== c.mir) { c.mir = wantMir; mirrorPose(up); if (a.from) mirrorPose(a.from); if (a.to) mirrorPose(a.to); }
     const m = c.mir ? -1 : 1;
+    // ---- a weapon taken from where it was carried (SWAP): spotted by the thing in hand changing to one that was in
+    // the carried set last step ----
+    if (c.item !== c.swapItem) {
+      const bit = GEAR[c.item];
+      c.swapT = bit && (c.swapMask & bit) && c.alive ? 0 : SWAP; c.swapOf = c.item; c.swapItem = c.item;
+    }
+    c.swapMask = Rig.carryMask(c);
+    if (c.swapT < SWAP) {
+      const t0 = c.swapT;
+      c.swapT += dt;
+      if (a.type !== 'idle' || c.mir || c.lieK > 0.2 || c.swimK > 0.2 || c.climbK > 0.2 || c.bowK > 0.05) c.swapT = SWAP;
+      else if (t0 < SW_GRAB * SWAP && c.swapT >= SW_GRAB * SWAP) HK.emit('sfx', GEAR[c.swapOf] & 3 ? 'unsheathe' : 'cloth', J.hips.x, J.hips.y, J.hips.z);
+    }
+    // ---- wet through after a swim, or slowly out in a stormfront's rain; drying over a minute and a half (body.js
+    // darkens and glosses the clothes and hair, and drawHuman lets drops fall from them). Worked out the same way in
+    // every browser, from where each contender is.
+    if (!((c.rainChk -= dt) > 0)) { c.rainChk = 0.5; c.rainK = HK.Arena && HK.Arena.rainAt && HK.Match ? HK.Arena.rainAt(c.pos.x, c.pos.z, HK.Match.time()) : 0; }
+    if (c.swimK > 0.3) c.wetK = Math.min(1, c.wetK + 2 * dt);
+    else if (c.rainK > 0.05) c.wetK = Math.min(1, c.wetK + c.rainK * dt / 18);
+    else if (c.wetK > 0) c.wetK = Math.max(0, c.wetK - dt / 90);
     // ---- the pose ----
-    const clipDriven = Rig.actionPose(c, cls, tmpPose);
+    const clipDriven = Rig.actionPose(c, cls, tmpPose), eh = Rig.eatHand(c), wrap = Rig.wraps(a);
+    c.eatLK = damp(c.eatLK || 0, eh > 0 ? 1 : 0, 10, dt); c.eatRK = damp(c.eatRK || 0, eh < 0 ? 1 : 0, 10, dt); c.wrapK = damp(c.wrapK || 0, wrap ? 1 : 0, 10, dt);
+    c.upRK = damp(c.upRK || 0, (a.type === 'eat' || a.type === 'use') && eh <= 0 ? 1 : 0, 10, dt);
     const acting = clipDriven || a.type === 'guard' || a.type === 'stagger' || a.type === 'draw';
     if (a.type === 'guard') { guardAim(c); c.gS = damp(c.gS, _ga[0], 16, dt); c.gH = damp(c.gH, _ga[1], 16, dt); }
     else { c.gS = damp(c.gS, 0, 10, dt); c.gH = damp(c.gH, 0, 10, dt); }
@@ -353,10 +453,16 @@
       let tp = restOf(c, cls), rate = 13;
       if (a.type === 'guard') { tp = guardPose(c, cls, tmpPose); rate = 24; }
       else if (a.type === 'stagger') { tp = STAGGER; rate = 12; }
-      else if (a.type === 'eat' || a.type === 'use') { tp = EAT; rate = 10; }
+      else if (a.type === 'eat' || a.type === 'use') { tp = eh > 0 ? IDLE[cls] || IDLE.item : wrap ? WRAP : EAT; rate = 10; }
       else if (a.type === 'pickup') { tp = PICK; rate = 16; }
       tgt.set(tp);
-      if (a.type === 'eat' || a.type === 'use') { tgt[HU] += Math.sin(c.animT * 9) * 0.03; }
+      if (a.type === 'eat' || a.type === 'use') {
+        // food bobs at the mouth; a bandage goes round and round the arm
+        const E = wrap ? WRAP : EAT, w = wrap ? 0.025 : 0, bx = w * Math.cos(c.animT * 9), bf = w * Math.sin(c.animT * 9), bu = wrap ? 0 : Math.sin(c.animT * 9) * 0.03;
+        // a weapon in the right hand stays down at the side, and the left hand does it instead
+        if (eh > 0) { tgt[LG] = 0; tgt[LR] = -E[HR] - bx; tgt[LU] = E[HU] + bu; tgt[LF] = E[HF] + bf; tgt[LN] = E[LN]; tgt[TW] = -E[TW]; }
+        else { tgt[HR] += bx; tgt[HU] += bu; tgt[HF] += bf; }
+      }
       if (cls === 'bow' && c.bowK > 0.001) {     // an archer stands side-on, left foot to the target
         const k = c.bowK;
         tgt[TW] += -0.95 * k; tgt[HY] += (-0.6 - tgt[HY]) * k; tgt[FL] += (0.2 - tgt[FL]) * k; tgt[FR] += (-0.16 - tgt[FR]) * k; tgt[SW] += (0.04 - tgt[SW]) * k; tgt[HD] += (0.03 - tgt[HD]) * k;
@@ -527,10 +633,21 @@
       c.grip[0] = 0; c.grip[1] = c.bowK;
     } else {
       pole.copy(crP).multiplyScalar(0.3).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
+      // bringing something up to the mouth, or reaching across to wind a bandage round the other arm: the elbow comes
+      // down and round in front, not back into the chest
+      if (c.upRK > 0.001) pole.lerp(upPole(crP, cu, cf, 1, c.wrapK), c.upRK);
       const limp = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
       if (limp > 0) { t2.copy(shP).addScaledVector(crP, ar).addScaledVector(cu, au).addScaledVector(cf, af); hand.lerp(t2, limp); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2); hand.copy(shP).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, 0.12 + 0.1 * Math.cos(c.animT * 4.2)).addScaledVector(cf, 0.12); }
       if (c.climbK > 0.3) hand.copy(J.chest).addScaledVector(cu, 0.36 + 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, 0.14);
+      // taking a weapon from where it was carried (SWAP): to it, along its case, then round to the pose
+      _GF.pR = fr.pR; _GF.pF = fr.pF;
+      const sw = c.swapT < SWAP && gearAt(c, GEAR[c.swapOf], _GF, _go, _gy, _gz) ? c.swapT / SWAP : -1, gb = GEAR[c.swapOf], hold = SW_HOLD[gb] || 0;
+      if (sw >= 0) {
+        t1.copy(_go).addScaledVector(_gy, hold);
+        if (sw < SW_GRAB) hand.lerp(t1, smooth(0, SW_GRAB, sw));
+        else hand.lerp(t1.addScaledVector(_gy, -(SW_PULLD[gb] || 0) * smooth(SW_GRAB, SW_PULL, sw)), 1 - smooth(SW_PULL, 1, sw));
+      }
       ik(shP, hand, D.UA, D.FA, pole, elP, haP);
       // what is in the hand (something being carried stays in the right hand whichever fist is thrown)
       if (m < 0 && cls === 'item') { wp.pos.copy(J.haR); fistHit = true; }
@@ -545,6 +662,18 @@
       if (wp.z.lengthSq() < 1e-4) wp.z.copy(cf);
       wp.z.addScaledVector(wp.dir, -wp.z.dot(wp.dir)).normalize();
       if (cls === 'bow') { wp.z.copy(cf); wp.z.addScaledVector(wp.dir, -wp.z.dot(wp.dir)).normalize(); wp.str.copy(wp.pos).addScaledVector(wp.z, -0.15); }
+      if (sw >= SW_GRAB) {
+        // in hand: still lying along its case until it is drawn clear, then turning to the pose; a spear or a bow taken
+        // by its shaft or limb slides through the hand to its grip
+        const k = smooth(SW_PULL, 1, sw);
+        t1.copy(_gy).lerp(wp.dir, k);
+        if (t1.lengthSq() > 0.04) wp.dir.copy(t1).normalize();
+        t2.copy(_gz).lerp(wp.z, k);
+        t2.addScaledVector(wp.dir, -t2.dot(wp.dir));
+        if (t2.lengthSq() > 0.01) wp.z.copy(t2).normalize(); else wp.z.addScaledVector(wp.dir, -wp.z.dot(wp.dir)).normalize();
+        if (hold) wp.pos.addScaledVector(wp.dir, -hold * (1 - smooth(SW_GRAB, SW_PULL + 0.15, sw)));
+        if (cls === 'bow') wp.str.copy(wp.pos).addScaledVector(wp.z, -0.15);
+      }
     }
     t1.crossVectors(wp.dir, wp.z);
     _m.makeBasis(t1, wp.dir, wp.z);
@@ -557,7 +686,7 @@
       const prone = c.lieK > 0.3 || c.swimK > 0.3 || c.climbK > 0.3;
       let lg = prone || !c.item ? 0 : clamp(up[LG], 0, 1);
       const lu2 = up[LU] * cp + up[LF] * sp, lf2 = up[LF] * cp - up[LU] * sp;
-      t3.copy(J.chest).addScaledVector(crP, up[LR]).addScaledVector(cu, lu2).addScaledVector(cf, lf2 + armSw);
+      t3.copy(J.chest).addScaledVector(crP, up[LR]).addScaledVector(cu, lu2).addScaledVector(cf, lf2 + armSw * (1 - c.eatLK));
       if (lg > 0.001) {
         // on the weapon, as near the place the pose asks for as this arm can reach
         let gs = up[GS];
@@ -569,6 +698,11 @@
           for (let it = 0; it < 6; it++) { const md = (lo + hi) / 2; tg.copy(wp.pos).addScaledVector(wp.dir, gs + (s0 - gs) * md); if (tg.distanceTo(shS) > ARM) lo = md; else hi = md; }
           gs += (s0 - gs) * hi; tg.copy(wp.pos).addScaledVector(wp.dir, gs);
         }
+        // the weapon is drawn across the holding hand's palm (body.js's SEAT): this hand goes where the same handle
+        // lies across its own (its forearm as it was last step, near enough)
+        const S = c.look ? c.look.hand : 1;
+        tg.add(seatAt(_s0.subVectors(haP, elP).normalize(), wp.dir, m > 0 ? -1 : 1, S, _s1));
+        tg.sub(seatAt(_s0.subVectors(haS, elS).normalize(), wp.dir, m > 0 ? 1 : -1, S, _s1));
         const over = tg.distanceTo(shS) - ARM;
         if (over > 0) lg *= 1 - smooth(0.02, 0.1, over);        // out of reach altogether: let go rather than hold thin air
         t3.lerp(tg, lg);
@@ -579,9 +713,11 @@
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2 + Math.PI); t3.copy(shS).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, -0.12 - 0.1 * Math.cos(c.animT * 4.2 + Math.PI)).addScaledVector(cf, 0.12); }
       if (c.climbK > 0.3) t3.copy(J.chest).addScaledVector(cu, 0.36 - 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14);
       pole.copy(crP).multiplyScalar(-0.3).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
+      if (c.eatLK > 0.001) pole.lerp(upPole(crP, cu, cf, -1, c.wrapK), c.eatLK);
       ik(shS, t3, D.UA, D.FA, pole, elS, haS);
     }
     fr.R.copy(R); fr.Ub.copy(Ub); fr.Fb.copy(Fb); fr.cr.copy(cr); fr.cu.copy(cu); fr.cf.copy(cf);
+    hands(c, cls, a, dt);
   };
 
   // ------------------------------------------------------------------ animals
@@ -590,7 +726,10 @@
     boar: { len: 0.72, h: 0.52, br: 0.27, headR: 0.2, snout: 0.2, neckF: 0.3, neckU: -0.02, leg: 0.36, tail: 0.15, c: col(0x4a3a2e), c2: col(0x5e4b3a), dark: col(0x211a15) },
     deer: { len: 0.82, h: 0.88, br: 0.19, headR: 0.1, snout: 0.15, neckF: 0.26, neckU: 0.45, leg: 0.8, tail: 0.14, c: col(0x9a7448), c2: col(0xc9b08a), dark: col(0x2a2018) },
     // the hunting pack's hounds: a wolf's build, a hand taller, black with a rust-coloured underside
-    hound: { len: 0.76, h: 0.7, br: 0.19, headR: 0.125, snout: 0.2, neckF: 0.27, neckU: 0.15, leg: 0.58, tail: 0.46, c: col(0x1c1a1b), c2: col(0x6b3a22), dark: col(0x0c0b0b) }
+    hound: { len: 0.76, h: 0.7, br: 0.19, headR: 0.125, snout: 0.2, neckF: 0.27, neckU: 0.15, leg: 0.58, tail: 0.46, c: col(0x1c1a1b), c2: col(0x6b3a22), dark: col(0x0c0b0b) },
+    // the stampede's wild oxen (arena.js): never a hunted animal, only ever part of the herd. "drop": how far below the
+    // head joint the muzzle is (the face points down)
+    ox: { len: 1.1, h: 1.36, br: 0.36, headR: 0.2, snout: 0.3, drop: 0.2, neckF: 0.4, neckU: -0.06, leg: 0.95, tail: 0.75, c: col(0x2a1f18), c2: col(0x6b4a30), dark: col(0x120e0c) }
   };
   // the animals' skeletons, bodies and walk are in fauna.js
   Rig.initAnimal = a => HK.Fauna.init(a);
@@ -618,7 +757,7 @@
       scene.add(im);
     }
   };
-  const _mm = new THREE.Matrix4(), _x = V(), _y = V(), _z = V(), _c0 = V(), _c1 = V(), _c2 = V(), _off = V();
+  const _mm = new THREE.Matrix4(), _x = V(), _y = V(), _z = V(), _c0 = V(), _c1 = V(), _c2 = V(), _c3 = V(), _off = V();
   // a body hit this instant flashes pale for a moment
   const tint = c => _flash > 0.01 ? _col.copy(c).lerp(WHITE, _flash) : c;
   const shift = m => { const e = m.elements; e[12] += _off.x; e[13] += _off.y; e[14] += _off.z; return m; };
@@ -649,10 +788,24 @@
     // ---- the body itself: one skinned mesh per contender (body.js), bent to this step's joints
     let b = c.body;
     if (!b) b = c.body = HK.Body.make(_scene, c.look);
-    HK.Body.pose(b, c, _off);
     HK.Body.show(b, near, HK.World.shadows && _d2 < 55 * 55);
+    HK.Body.pose(b, c, _off);
     b.sphere.center.copy(J.chest).add(_off);
     b.mat.emissive.setScalar(_flash * 0.75);
+    b.mat.userData.wet.value = c.wetK;
+    // drops falling from wet clothes, hands and hair (close by, and not while still in the water)
+    if (c.wetK > 0.2 && near && c.swimK < 0.2 && c.lieK < 0.5) {
+      const now = performance.now();
+      if (!(c.dripAt > now)) {
+        c.dripAt = now + (70 + Math.random() * 230) / c.wetK;
+        const r = Math.random(), a = Math.random() * 6.283;
+        if (r < 0.45) _c0.copy(J.hips).addScaledVector(f.Ub, -0.17).addScaledVector(f.pR, Math.cos(a) * 0.17).addScaledVector(f.pF, Math.sin(a) * 0.12);
+        else if (r < 0.75) _c0.copy(r < 0.6 ? J.haR : J.haL).addScaledVector(f.Ub, -0.06);
+        else _c0.copy(J.head).addScaledVector(f.hu, -0.1).addScaledVector(f.hr, Math.cos(a) * 0.08).addScaledVector(f.hf, -0.05 + Math.sin(a) * 0.03);
+        _c0.add(_off);
+        HK.FX.burst('drip', _c0.x, _c0.y, _c0.z);
+      }
+    }
     // ---- what is on their back
     if (c.hasPack) {
       _c0.copy(J.chest).addScaledVector(f.cf, -0.2).addScaledVector(f.cu, 0.02); ell(_c0, f.cr, f.cu, f.cf, 0.15, 0.2, 0.1, cLeather);
@@ -679,25 +832,126 @@
       _lo = false;
     }
     // ---- what they are holding
-    if (c.item && c.lieK < 0.9) {
-      const wp = c.wp, I = HK.Items;
-      _c0.copy(wp.pos).add(_off);
-      // seat it in the fist, a hand's breadth past the wrist, rather than at the wrist itself
-      if (c.item !== 'bow') { const J = c.J, R2 = wp.pos.distanceToSquared(J.haR) < 1e-6, L2 = !R2 && wp.pos.distanceToSquared(J.haL) < 1e-6; if (R2 || L2) _c0.add(_c1.subVectors(R2 ? J.haR : J.haL, R2 ? J.elR : J.elL).normalize().multiplyScalar(0.058)); }
-      _mm.compose(_c0, wp.quat, _x.set(1, 1, 1));
+    // (while the hand is still reaching for it, it is drawn where it was carried instead: see SWAP)
+    const reaching = c.swapT < SWAP * SW_GRAB;
+    if (c.item && c.lieK < 0.9 && !reaching) {
+      const wp = c.wp, I = HK.Items, J = c.J, S = c.look ? c.look.hand : 1;
+      // across the palm of the hand that holds it, where the fingers close round it (body.js's SEAT)
+      const R2 = wp.pos.distanceToSquared(J.haR) < 1e-6, L2 = !R2 && wp.pos.distanceToSquared(J.haL) < 1e-6;
+      if (R2 || L2) HK.Body.handAt(b, R2 ? -1 : 1, HK.Body.SEAT, S, _c2); else _c2.set(0, 0, 0);
+      _c0.copy(wp.pos).add(_c2).add(_off);
+      const k = c.act.what === c.item ? bitten(c.act) : 1;
+      _mm.compose(_c0, wp.quat, _x.set(k, k, k));
       I.drawAt(c.item, _mm);
       if (c.item === 'bow') {
-        _c0.copy(wp.pos).addScaledVector(wp.dir, 0.64).addScaledVector(wp.z, -0.15); limb(_c0, wp.str, 0.004, cString);
-        _c0.copy(wp.pos).addScaledVector(wp.dir, -0.64).addScaledVector(wp.z, -0.15); limb(_c0, wp.str, 0.004, cString);
+        // the string, from the bow's tips to its middle, or once drawn to the fingers hooked on it (body.js's HOOKAT)
+        const h = L2 ? smooth(0.5, 0.75, c.bowK) : 0;
+        HK.Body.handAt(b, -1, HK.Body.HOOKAT, S, _c3).multiplyScalar(h).addScaledVector(_c2, 1 - h).add(wp.str);
+        _c1.copy(wp.pos).add(_c2).addScaledVector(wp.dir, 0.64).addScaledVector(wp.z, -0.15); limb(_c1, _c3, 0.004, cString);
+        _c1.copy(wp.pos).add(_c2).addScaledVector(wp.dir, -0.64).addScaledVector(wp.z, -0.15); limb(_c1, _c3, 0.004, cString);
         if (c.bowK > 0.6 && (c.drawK > 0.02 || c.arrowsN > 0)) {
-          _y.copy(wp.z); _x.crossVectors(_y, wp.dir).normalize(); _z.crossVectors(_x, _y);
-          _mm.makeBasis(_x, _y, _z); _c0.copy(wp.str).addScaledVector(wp.z, 0.36).add(_off); _mm.setPosition(_c0);
+          // the arrow, from the string over the knuckles of the hand on the bow
+          _y.copy(wp.pos).add(_c2).addScaledVector(wp.dir, 0.05).sub(_c3).normalize(); _x.crossVectors(_y, wp.dir).normalize(); _z.crossVectors(_x, _y);
+          _mm.makeBasis(_x, _y, _z); _c0.copy(_c3).addScaledVector(_y, 0.36).add(_off); _mm.setPosition(_c0);
           I.drawAt('arrow', _mm);
         }
       }
     }
+    // ---- something eaten or used that isn't what they hold (Rig.eatHand): on the palm of the hand that brings it up
+    const eh = Rig.eatHand(c);
+    if (eh && c.lieK < 0.9) {
+      const a = c.act, S = c.look ? c.look.hand : 1, e = HK.Body.handBone(b, eh).elements, k = bitten(a);
+      _x.set(e[0], e[1], e[2]).multiplyScalar(eh).normalize();      // along the hand, to the fingers
+      _y.set(-e[4], -e[5], -e[6]).normalize();                       // out of the palm
+      _z.crossVectors(_x, _y);
+      HK.Body.handAt(b, eh, HK.Body.HOLDAT, S, _c2);
+      _c0.copy(eh < 0 ? c.J.haR : c.J.haL).add(_c2).add(_off);
+      _mm.makeBasis(_x, _y, _z).scale(_c1.set(k, k, k)).setPosition(_c0);
+      HK.Items.drawAt(a.what, _mm);
+    }
+    // ---- the weapons they carry besides (Rig.carryMask), close enough to make out
+    // (and a sword's or knife's empty scabbard or sheath stays on the belt while it is in hand)
+    const gearOK = c.alive && c.lieK < 0.3 && _d2 < 60 * 60;
+    const cm = gearOK ? Rig.carryMask(c) | (reaching ? GEAR[c.swapOf] || 0 : 0) : 0, hb = gearOK && c.item && !reaching ? (GEAR[c.item] || 0) & 3 : 0;
+    if (cm || hb) carried(c, cm, hb);
     _flash = 0;
   }
+  // Weapons in the belt or the pack, other than the one in hand, as bits (GEAR). Someone else's character online has
+  // no belt here: theirs comes with their state (net.js), as c.carry.
+  const GEAR = Rig.GEAR = { sword: 1, knife: 2, axe: 4, spear: 8, bow: 16 };
+  // Taking a weapon from where it was carried (only the look: the switch itself is instant, and anything the contender
+  // does cancels it): for the first SW_GRAB of SWAP seconds the open hand reaches for it, then draws it straight out of
+  // its case (SW_PULLD metres, until SW_PULL) and brings it round to where the pose holds it. A spear is taken by its
+  // shaft and a bow by its lower limb at the right hip (SW_HOLD, along its length from its grip), and slides through
+  // the hand to its grip as it comes round. Other browsers do the same when someone's weapon in hand changes to one
+  // their carried set (c.carry) had a moment before.
+  const SWAP = 0.55, SW_GRAB = 0.28, SW_PULL = 0.62, SW_HOLD = { 8: -0.45, 16: -0.42 }, SW_PULLD = { 1: 0.6, 2: 0.2 };
+  const _go = V(), _gy = V(), _gz = V(), _GF = { pR: null, pF: null, Ub, cu, cr, cf };
+  Rig.carryMask = function (c) {
+    if (!c.owned && c.net) return c.carry | 0;
+    let m = 0;
+    const g = c.belt, p = c.hasPack && c.pack;
+    if (g) for (let i = 0; i < g.length; i++) { const s = g[i]; if (s && GEAR[s.type] && !(i === c.sel && s.type === c.item)) m |= GEAR[s.type]; }
+    if (p) for (let i = 0; i < p.length; i++) { const s = p[i]; if (s && GEAR[s.type]) m |= GEAR[s.type]; }
+    return m;
+  };
+  // Where a carried weapon (one GEAR bit) sits on the body: o where its grip is, y the way its length runs, z (square to
+  // y) the way its edge or its bow's belly faces. f is the body's frame: c.fr when drawing, this step's own while
+  // Rig.solve works out the arms (so a weapon being drawn is taken from where it is now). A sword in its scabbard hangs
+  // back from the left hip and out from the leg; a knife stands in its sheath at the front of the right hip; an axe goes
+  // through the belt behind the right hip, head up, haft down behind the leg; a bow and a spear are slung crossing on
+  // the back with both tops over the left shoulder (over the pack, if there is one), the spear outside the quiver.
+  const _cy = V(), _cz = V(), _cx = V(), _co = V(), _hu = V(), _hf = V(), _hr = V();
+  function gearAt(c, bit, f, o, y, z) {
+    const J = c.J, pR = f.pR, pF = f.pF, Ub = f.Ub, back = 0.14 + (c.hasPack ? 0.11 : 0);
+    if (bit === 1 || bit === 4) {
+      // the sword and the axe hang from the belt by straps, so they keep to the world's up and only turn with the hips:
+      // the scabbard angled well back (clear of a running stride, and further back when crouched), the axe more
+      // upright with its blade to the back
+      _hu.set(0, 1, 0); _hr.set(pR.x, 0, pR.z).normalize(); _hf.set(pF.x, 0, pF.z);
+      const hl = _hf.length(), k = Math.min(1, c.crouchK + 0.6 * c.hunkK);
+      if (hl < 0.2) return false;
+      _hf.multiplyScalar(1 / hl);
+      if (bit === 1) {
+        y.copy(_hu).multiplyScalar(-0.67 + 0.3 * k).addScaledVector(_hf, -0.74 - 0.35 * k).addScaledVector(_hr, -0.2).normalize();
+        o.copy(J.hips).addScaledVector(pR, -0.19).addScaledVector(pF, 0.03).addScaledVector(Ub, 0.04).addScaledVector(y, -0.08);
+        z.copy(_hf);
+      } else {
+        y.copy(_hu).multiplyScalar(0.85 - 0.25 * k).addScaledVector(_hf, 0.45 + 0.35 * k).addScaledVector(_hr, -0.15).normalize();
+        o.copy(J.hips).addScaledVector(pR, 0.18).addScaledVector(pF, -0.12).addScaledVector(Ub, 0.04).addScaledVector(y, -0.4);
+        z.copy(_hf).negate();
+      }
+    } else if (bit === 2) {
+      y.copy(Ub).multiplyScalar(-0.95).addScaledVector(pF, -0.12).addScaledVector(pR, 0.12).normalize();
+      o.copy(J.hips).addScaledVector(pR, 0.15).addScaledVector(pF, 0.1).addScaledVector(Ub, 0.02).addScaledVector(y, -0.06);
+      z.copy(pF);
+    } else if (bit === 16) {
+      y.copy(f.cu).multiplyScalar(0.85).addScaledVector(f.cr, -0.53).normalize();
+      o.copy(J.chest).addScaledVector(f.cf, -back).addScaledVector(f.cu, 0.02);
+      z.copy(f.cf);
+    } else {
+      // the spear's tip goes over the left shoulder too, like the bow's top end: the camera looks over the right one
+      y.copy(f.cu).multiplyScalar(0.96).addScaledVector(f.cr, -0.28).normalize();
+      o.copy(J.chest).addScaledVector(f.cf, -back - 0.06).addScaledVector(f.cu, -0.1).addScaledVector(f.cr, 0.05);
+      z.copy(f.cf);
+    }
+    z.addScaledVector(y, -z.dot(y)).normalize();
+    return true;
+  }
+  const GEAR_ORDER = [1, 2, 4, 16, 8], GEAR_SHAPES = { 1: ['hilt', 'scabbard'], 2: ['khilt', 'sheath'], 4: ['axe'], 8: ['spear'], 16: ['bow', 'bowstring'] };
+  // cm: what is carried (each drawn whole); empty: the sword or knife in hand, whose scabbard or sheath is drawn alone
+  function carried(c, cm, empty) {
+    for (let i = 0; i < GEAR_ORDER.length; i++) {
+      const bit = GEAR_ORDER[i];
+      if (!((cm | empty) & bit) || !gearAt(c, bit, c.fr, _co, _cy, _cz)) continue;
+      _co.add(_off); _cx.crossVectors(_cy, _cz);
+      _mm.makeBasis(_cx, _cy, _cz).setPosition(_co);
+      const sh = GEAR_SHAPES[bit];
+      for (let j = cm & bit ? 0 : 1; j < sh.length; j++) HK.Items.drawAt(sh[j], _mm);
+    }
+  }
+  // how much of the food is left as it is eaten (anything else stays whole)
+  const bitten = a => a.type === 'eat' && a.dur ? 1 - 0.55 * smooth(0.25, 1, a.t / a.dur) : 1;
   // chars: every character; animals: every animal; cam: camera position (for dropping detail far away);
   // alpha: how far between the last two simulation steps this frame is (bodies are drawn in between, so motion is smooth
   // on screens faster than 60 Hz)
@@ -727,6 +981,14 @@
       Fa.draw(a, _scene, d2 < fd, HK.World.shadows && d2 < 55 * 55, _off, a.flashK > 0 ? Math.min(HK.settings.flash ? 0.28 : 0.08, a.flashK * 0.4) : 0);
     }
     _off.set(0, 0, 0);
+    // a stampede's herd (arena.js): not animals of the simulation, but posed and drawn the same way
+    // (dozens at once: the fine mesh only as close as people get theirs, and shadows from the nearest ten)
+    const herd = HK.Arena && HK.Arena.herdDraw;
+    if (herd && herd.n) {
+      const hd = (HK.Body.hiDist + 2) * (HK.Body.hiDist + 2), sh = HK.World.shadows;
+      let ns = 0;
+      for (let i = 0; i < herd.n; i++) { const a = herd.list[i], s = sh && a.d2 < 32 * 32 && ns < 10; if (s) ns++; Fa.draw(a, _scene, a.d2 < hd, s, _off, 0); }
+    }
     return true;
   };
   Rig.endDraw = function () {
@@ -736,5 +998,5 @@
   Rig.counts = () => [nS, nL, nC, nT];
 
   // how a contender looks is decided in body.js (Body.look): their own colour on the tunic, the rest from their id
-  Rig.makeLook = (colorHex, seed) => HK.Body.look(colorHex, seed);
+  Rig.makeLook = (colorHex, seed, pick) => HK.Body.look(colorHex, seed, pick);
 })();

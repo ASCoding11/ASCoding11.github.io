@@ -29,7 +29,7 @@
     this.kills = 0; this.inp = HK.newInput(); this.fallV = 0; this.deadT = 0; this.lastHitBy = null; this.lastHitW = '';
     let h = 7; for (let i = 0; i < String(id).length; i++) h = (h * 31 + String(id).charCodeAt(i)) | 0;
     Rig.initChar(this);
-    this.look = Rig.makeLook(this.color, h);
+    this.look = o.look ? Rig.makeLook(this.color, o.look.s, o.look) : Rig.makeLook(this.color, h);      // (the player's own: chosen on the menu)
   }
   HK.Char = Char;
   const P = Char.prototype;
@@ -130,7 +130,8 @@
     this.pitch = inp.pitch;
     const depth = W.waterDepth(this.pos.x, this.pos.z);
     const wasSwim = this.swimming;
-    this.swimming = depth > (wasSwim ? T.SWIM_DEPTH - 0.15 : T.SWIM_DEPTH) && this.pos.y < W.WATER_Y - 0.6;
+    const lvl = W.levelAt(this.pos.x, this.pos.z);
+    this.swimming = depth > (wasSwim ? T.SWIM_DEPTH - 0.15 : T.SWIM_DEPTH) && this.pos.y < lvl - 0.6;
     this.crouch = inp.crouch && this.grounded && !this.swimming;
     let speed = T.WALK;
     const idleAct = a.type === 'idle';
@@ -164,7 +165,7 @@
     if (this.swimming) {
       this.stamina = Math.max(0, this.stamina - T.STAM_SWIM * dt); this.stamT = T.STAM_DELAY;
       if (this.stamina <= 0) this.hurt(5 * dt, { kind: 'drown', w: 'water' }, true);
-      const ty = W.WATER_Y - 1.33;
+      const ty = lvl - 1.33;
       this.pos.y = damp(this.pos.y, ty, 6, dt); this.vel.y = 0; this.grounded = false;
       this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt;
       W.collide(this.pos, T.RADIUS, this.pos.y, this.pos.y + T.HEIGHT);
@@ -334,6 +335,7 @@
     if (!this.alive || dmg <= 0) return;
     this.hp -= dmg;
     if (cl && cl.aid != null) { this.lastHitBy = cl.aid; this.lastHitW = cl.w || ''; this.lastHitT = HK.now(); }
+    if (cl && cl.kind) { this.ouchK = cl.kind; this.ouchT = HK.Match.time(); }                     // (what last hurt me: a bot learns from it)
     if (!quiet) { if (this.sleeping) this.wake(); if (this.climb) { this.climb = null; this.grounded = false; } }
     if (this.isLocal) HK.emit('hurt', dmg, quiet, cl);
     if (this.hp <= 0) { this.hp = 0; this.die(cl); }

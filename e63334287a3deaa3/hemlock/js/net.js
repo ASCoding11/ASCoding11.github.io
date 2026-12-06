@@ -4,7 +4,8 @@
  * Same shape as the site's other online games: a room is rooms/hk-<code> in the shared Firebase Realtime Database and
  * every player writes ONLY their own node, rooms/hk-<code>/players/<uid> (the shared database rules allow just that,
  * and expect n, c, x, z, h and ts to be there). Everything else rides in that node:
- *   st   your character: height, aim, stance flags, health, what you hold, and the action you are in (which cut, when)
+ *   st   your character: height, aim, stance flags, health, what you hold, and the action you are in (which cut, when,
+ *        what is being eaten), and which weapons you carry besides
  *   ev   your last few events as JSON: hits you claim, results you decided, drops, pick-up requests, arrows, deaths
  *   ms   (host) the match: id, phase, start time, seed, who is in it, the bots, and where each arena event landed (az)
  *   np   (host) the bots and animals, one short string each
@@ -124,7 +125,11 @@
     myName = cleanName(name);
     HK.clockOffset = A.offset || 0;
     Items.myTag = Net.uid.replace(/[^A-Za-z0-9]/g, '').slice(0, 7) + '_';
-    await A.join(room, { n: myName, c: hex(myColor), x: 0, z: 0, h: 0, ts: Net.j, j: Net.j, v: 1 }, onNode);
+    // (lk: your look from the menu, so everyone draws you as you chose; should the database ever turn that field down,
+    // join without it and you look as your seat in the room has you)
+    const node = { n: myName, c: hex(myColor), x: 0, z: 0, h: 0, ts: Net.j, j: Net.j, v: 1, lk: HK.lookStr(HK.settings.look) };
+    try { await A.join(room, node, onNode); }
+    catch (e) { if (!/refused/.test(e.message)) throw e; delete node.lk; await A.join(room, node, onNode); }
     try { history.replaceState(null, '', '#' + room); } catch (e) {}
     M.phase = 'menu'; M.mode = 'solo';
     UI.show('lobby');
@@ -211,8 +216,8 @@
   function startMatch(ms) {
     Net.matchId = ms.id; Net.lastMS = ms;
     const players = (ms.ro || []).map((uid, i) => {
-      const o = uid === Net.uid ? { n: myName } : Net.others.get(uid);
-      return { id: uid, name: o ? o.n : 'Contender', color: M.COLORS[i % M.COLORS.length], owned: uid === Net.uid, local: uid === Net.uid };
+      const o = uid === Net.uid ? { n: myName, lk: HK.settings.look } : Net.others.get(uid);
+      return { id: uid, name: o ? o.n : 'Contender', color: M.COLORS[i % M.COLORS.length], owned: uid === Net.uid, local: uid === Net.uid, look: o && o.lk };
     });
     if (!players.some(p => p.local)) { refreshLobby(); return; }            // joined too late for this one
     const bots = (ms.bots || []).map(b => ({ id: b[0], name: b[1], color: M.COLORS[b[2] % M.COLORS.length], bot: true, owned: Net.isHost, skill: b[3] }));
@@ -267,7 +272,7 @@
     let o = Net.others.get(uid);
     const first = !o;
     if (!o) { o = { uid, lag: NetSmooth.lag(), npLag: NetSmooth.lag(), npLast: 0, evSeq: -1, evStr: '', stStr: '', npSeen: {}, tNow: 0, npNow: 0 }; Net.others.set(uid, o); }
-    o.n = cleanName(v.n); o.j = +v.j || +v.ts || 0; o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.at = Net.now();
+    o.n = cleanName(v.n); o.lk = HK.lookOf(v.lk); o.j = +v.j || +v.ts || 0; o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.at = Net.now();
     if (first) refreshLobby();
     // events: everything newer than the last one seen from them (what was already there when we met is old news)
     if (typeof v.ev === 'string' && v.ev !== o.evStr) {
@@ -337,16 +342,17 @@
     if (c.alive && (f[6] !== c.act.seq || type !== c.act.type)) {
       const clip = f[8] >= 0 ? CLIPS[f[8]] : null;
       if (type === 'recoil') C.recoil(c, f[12] / 1000, !!(f[9] & 2));
-      else c.act = { type, t: 0, clip, heavy: !!(f[9] & 1), w: f[10] / 1000, r: f[11] / 1000, rc: f[12] / 1000, dur: f[12] / 1000, from: new Float64Array(c.up), hit: [] };
+      else c.act = { type, t: 0, clip, heavy: !!(f[9] & 1), w: f[10] / 1000, r: f[11] / 1000, rc: f[12] / 1000, dur: f[12] / 1000, from: new Float64Array(c.up), hit: [], what: f[16] >= 0 ? Items.TYPES[f[16]] : undefined };
       c.act.seq = f[6]; c.act.t0 = f[7]; c.actSeq = f[6];
     }
-    c.drawK = f[13] / 100; c.arrowsN = f[14]; c.kills = f[15];
+    c.drawK = f[13] / 100; c.arrowsN = f[14]; c.kills = f[15]; c.carry = f[17] | 0;
   }
   function encState(c) {
     const a = c.act;
     const flags = (c.crouch ? 1 : 0) | (c.sprinting ? 2 : 0) | (c.grounded ? 4 : 0) | (c.swimming ? 8 : 0) | (c.sleeping ? 16 : 0) | (!c.alive ? 32 : 0) | (c.aiming ? 64 : 0) | (c.hasPack ? 128 : 0) | (c.climb ? 256 : 0) | (!c.alive && c.lieSide < 0 ? 512 : 0);
     return [r2(c.pos.y), r2(c.pitch), flags, Math.ceil(c.hp), c.item ? HK.ITEMS[c.item].idx : -1, Math.max(0, ACTS.indexOf(a.type)), a.seq, Math.round(a.t0 || 0), a.clip ? CLIPS.indexOf(a.clip) : -1,
-      (a.heavy ? 1 : 0) | (a.stag ? 2 : 0), Math.round((a.w || 0) * 1000), Math.round((a.r || 0) * 1000), Math.round((a.rc || a.dur || 0) * 1000), Math.round((c.drawK || 0) * 100), c.arrowsN, c.kills].join(',');
+      (a.heavy ? 1 : 0) | (a.stag ? 2 : 0), Math.round((a.w || 0) * 1000), Math.round((a.r || 0) * 1000), Math.round((a.rc || a.dur || 0) * 1000), Math.round((c.drawK || 0) * 100), c.arrowsN, c.kills,
+      a.what && HK.ITEMS[a.what] ? HK.ITEMS[a.what].idx : -1, HK.Rig.carryMask(c)].join(',');
   }
   function showOutcome(out, x, y, z, dx, dy, dz) {
     if (out === 'hit') { HK.emit('fx', 'blood', x, y, z, dx, dy, dz); HK.emit('sfx', 'hit', x, y, z); }

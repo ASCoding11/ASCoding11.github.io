@@ -22,10 +22,29 @@
     const tt = W.nearestTree(o.pos.x, o.pos.z, 2.5);
     return tt && Math.abs(o.pos.y - tt.perchY) < 0.4 && Math.hypot(o.pos.x - tt.x, o.pos.z - tt.z) < tt.perchR + 0.3 ? tt : null;
   }
+  // something the arena has let loose at this tree that should send me down it (or keep me from going up): a flood
+  // doesn't, once I am off the ground
+  function treeHot(c, tr, t) { const e = HK.Arena.unsafe(tr.x, tr.z, t, 4); return !!e && !(e.kind === 'flood' && (c.climb || c.onPlat)); }
   // up this tree, or on the way up or down it
   const onTree = (o, tt) => !!o && o.alive && ((o.climb && o.climb.tree === tt) || perchOf(o) === tt);
 
   // ------------------------------------------------------------------ bots
+  // Not every bot knows how to live through every danger (the less able, the likelier it doesn't): one that doesn't
+  // carries on with what it was doing until that danger hurts it, or is plainly about to (a herd a couple of seconds
+  // off), and runs like the rest from then on. Decided once per bot and danger. They all know to keep out from under a
+  // crate.
+  const OUCH = { storm: 'bolt', vents: 'vent', fire: 'fire', flock: 'flock', pack: 'bite', gale: 'tree', herd: 'herd', flood: 'whirl' };
+  function heeds(c, ai, e, t) {
+    if (!OUCH[e.kind]) return true;
+    const k = ai.knows || (ai.knows = {});
+    if (k[e.i] == null) k[e.i] = Math.random() < 0.55 + 0.45 * ai.skill ? 1 : 0;
+    if (k[e.i]) return true;
+    let seen = c.ouchK === OUCH[e.kind] && t - c.ouchT < 4;
+    if (!seen && e.kind === 'herd') { const eta = HK.Arena.herdAt(e, c.pos.x, c.pos.z, t); seen = eta != null && eta < 2.2; }
+    if (!seen && e.kind === 'flood') seen = c.swimming;                  // out of their depth in it
+    if (seen) k[e.i] = 1;
+    return seen;
+  }
   AI.initBot = function (c, skill) {
     c.ai = { skill: skill == null ? 0.25 + Math.random() * 0.65 : skill, state: 'roam', think: Math.random() * 0.3, target: null, gx: 0, gz: 0, hasGoal: false, item: null, pickT: 0,
       strafe: Math.random() < 0.5 ? 1 : -1, strafeT: 0, atkCd: 0.4 + Math.random(), guardAt: -1, guardUntil: -1, seenSeq: -1, backT: 0, avoidT: 0, avoidDir: 0, stuckT: 0, lastX: 0, lastZ: 0,
@@ -46,16 +65,23 @@
   function hasType(c, type) { for (const s of c.slots()) if (s && s.type === type) return true; return false; }
   function emptySlot(c) { for (let i = 0; i < 4; i++) if (!c.belt[i]) return i; return -1; }
 
+  // How far off someone is heard, whichever way I face and in the dark as well, much as their footsteps sound to a
+  // player (sfx.js): running, or a blow, a shot or a throw, some way off; walking, nearer; creeping, only right up
+  // close; keeping still, not at all. (Crouched in a bush, the leaves decide: see() below.)
+  function earshot(o) {
+    if (o.sleeping || o.concealed) return 0;
+    if (o.showT > 2) return 8;
+    if (!o.grounded || o.moveAmt < 0.5) return 0;
+    return o.sprinting ? 12 : o.crouch ? 2.2 : 6;
+  }
+  // 1: I can see them; 2: I can't, but I can hear them; 0: neither. Seen means in front of me (or right at my back),
+  // near enough for the light and how low they keep, and not behind a trunk or a rock.
   function see(c, o, night) {
     const d = dist2(c, o);
     let maxD = (night ? 19 : 40) * (o.crouch ? 0.55 : 1) * (o.sleeping ? 0.5 : 1);
     if (o.concealed) maxD = Math.min(maxD, o.moveAmt > 0.3 ? 7 : 3.2);       // crouched in a bush: only close by (closer still if keeping still)
-    if (d > maxD) return false;
-    if (d > 7) {
-      const ang = Math.abs(HK.angDiff(Math.atan2(o.pos.x - c.pos.x, o.pos.z - c.pos.z), c.yaw));
-      if (ang > 1.25) return false;
-    }
-    return W.clear(c.eye, o.eye, 0);
+    if (d <= maxD && (d <= 2.2 || Math.abs(HK.angDiff(Math.atan2(o.pos.x - c.pos.x, o.pos.z - c.pos.z), c.yaw)) <= 1.25) && W.clear(c.eye, o.eye, 0)) return 1;
+    return d < earshot(o) ? 2 : 0;
   }
   function wantItem(c, it, hungry) {
     const d = HK.ITEMS[it.type], M = HK.Match;
@@ -94,16 +120,18 @@
       if (b >= 0 && b !== c.sel && !(ai.state === 'fight' && cls !== 'bow') && !((ai.state === 'perch' || (ai.state === 'fight' && ai.target && ai.target.isChar && perchOf(ai.target))) && cls === 'bow' && c.arrowsN > 0)) c.select(b);
     }
     // who can I see?
-    let tgt = null, td = 1e9;
+    let tgt = null, td = 1e9, heard = false;
     for (const o of M.chars) {
       if (o === c || !o.alive || !o.present) continue;
       const d = dist2(c, o);
-      if (d < td && (o === ai.target ? d < (o.concealed ? 9 : 45) : see(c, o, night))) { td = d; tgt = o; }
+      if (d >= td) continue;
+      const how = o === ai.target ? (d < (o.concealed ? 9 : 45) ? 1 : 0) : see(c, o, night);
+      if (how) { td = d; tgt = o; heard = how === 2; }
     }
     for (const a of M.animals) {
       if (!a.alive || a.kind === 'deer') continue;
       const d = dist2(c, a);
-      if (a.ai && a.ai.target === c && d < 7 && d < td) { td = d; tgt = a; }
+      if (a.ai && a.ai.target === c && d < 7 && d < td) { td = d; tgt = a; heard = false; }
     }
     // whoever I was after has just gone to ground in a bush: walk up toward where they went and look about, then give it
     // up. A step too close, or them moving, and they are found.
@@ -114,6 +142,7 @@
       ai.state = 'search'; ai.searchT = t + 5 + Math.random() * 4; ai.lookYaw = Math.atan2(lost.pos.x - c.pos.x, lost.pos.z - c.pos.z);
     }
     ai.target = tgt;
+    if (heard && tgt.isLocal && !HK.heardTold) { HK.heardTold = true; HK.emit('msg', HK.t('They heard you coming. Running is heard a long way off; crouch to creep up on someone.'), 'bad'); }
     const myR = Math.max(rankOf(c.item), bestRank(c));
     const zone = M.zone || M.zoneAt(Math.max(0, t));
     const dz0 = Math.hypot(c.pos.x - zone.x, c.pos.z - zone.z), dz1 = Math.hypot(c.pos.x - zone.nx, c.pos.z - zone.nz);
@@ -133,7 +162,7 @@
     // up a tree (or on the way up or down one): that plan stands until it is done, unless the wall, the arena or hunger
     // says otherwise, or someone climbs up after me
     if (ai.state === 'tree' || ai.state === 'perch' || ai.state === 'down') {
-      const tr = ai.tree, leave = c.inFog || dz0 > zone.r - Math.min(5, zone.r * 0.2) || mustMove || !tr || !!HK.Arena.unsafe(tr.x, tr.z, t, 4);
+      const tr = ai.tree, leave = c.inFog || dz0 > zone.r - Math.min(5, zone.r * 0.2) || mustMove || !tr || treeHot(c, tr, t);
       if (ai.state === 'tree' && (leave || t - ai.treeAt > 10 || (ai.treeWhy === 'after' && !onTree(ai.quarry, tr)))) { ai.state = c.climb ? 'down' : 'roam'; ai.hasGoal = false; return; }
       if (ai.state === 'perch') {
         // something below that would have me the moment I touch the ground: anything still after me, a boar close
@@ -164,7 +193,8 @@
     if ((c.inFog || dz0 > zone.r - Math.min(5, zone.r * 0.2)) && (!tgt || td > 3)) { goIn(); return; }
     // the arena's own dangers (arena.js): out from under a storm, off the vents, away from the fire, under a tree from
     // the crows. Only someone right on top of me matters more.
-    const hz = HK.Arena.threat(c, t, zone);
+    let hz = HK.Arena.threat(c, t, zone);
+    if (hz && !heeds(c, ai, hz.e, t)) hz = null;
     ai.hzIn = !!hz;
     if (hz && (!tgt || td > 3.2)) {
       if (!hz.hold) { ai.gx = hz.gx; ai.gz = hz.gz; ai.gNear = hz.near; ai.hasGoal = true; ai.state = 'zone'; ai.item = null; return; }
@@ -335,7 +365,7 @@
     else if ((ai.probe++) % 5 === 0 && d > 1.5) {
       const fx = Math.sin(yaw), fz = Math.cos(yaw);
       const hit = W.ray(c.pos.x, c.pos.y + 0.9, c.pos.z, fx, 0, fz, 2.4, 0.35, 0.4), solid = hit < 2.4 && W.rayKind !== 'ground';
-      const wet = W.h(c.pos.x + fx * 5, c.pos.z + fz * 5) < -0.7, steep = W.h(c.pos.x + fx * 2.2, c.pos.z + fz * 2.2) - c.pos.y > 1.7;
+      const wet = W.waterDepth(c.pos.x + fx * 5, c.pos.z + fz * 5) > 0.7, steep = W.h(c.pos.x + fx * 2.2, c.pos.z + fz * 2.2) - c.pos.y > 1.7;
       // something the arena has let loose lies ahead (and I am not already in it): go round, like round a pond
       const tn = HK.Match.time(), hot = !ai.hzIn && !solid && !wet && !!HK.Arena.unsafe(c.pos.x + fx * 9, c.pos.z + fz * 9, tn, 3);
       if (solid || wet || steep || hot) {
@@ -484,7 +514,7 @@
     if (c.sleeping) {
       ai.napT -= dt;
       let near = false;
-      for (const o of M.chars) if (o !== c && o.alive && dist2(c, o) < (o.crouch ? 4 : 10)) near = true;
+      for (const o of M.chars) if (o !== c && o.alive && dist2(c, o) < Math.max(2.2, earshot(o))) near = true;      // woken by what they hear (or someone right beside them)
       const zn = M.zone;
       const wallSoon = zn && (c.inFog || ((zn.shrinking || zn.nextIn < 50) && Math.hypot(c.pos.x - zn.nx, c.pos.z - zn.nz) > zn.nr - 10));
       if (ai.napT <= 0 || near || c.rest >= 96 || wallSoon || HK.Arena.unsafe(c.pos.x, c.pos.z, t, 7)) c.wake();
@@ -621,7 +651,7 @@
     const k = KIND[a.kind];
     // don't wade into ponds
     const fx = Math.sin(yaw), fz = Math.cos(yaw);
-    if (speed > 0 && W.h(a.pos.x + fx * 2.5, a.pos.z + fz * 2.5) < -0.35) yaw += 1.4;
+    if (speed > 0 && W.waterDepth(a.pos.x + fx * 2.5, a.pos.z + fz * 2.5) > 0.35) yaw += 1.4;
     const dy = HK.angDiff(yaw, a.yaw), mt = k.turn * dt * (speed > 3 ? 1 : 1.6);
     a.yaw = HK.wrap(a.yaw + clamp(dy, -mt, mt));
     a.speed = HK.damp(a.speed, speed, 5, dt);

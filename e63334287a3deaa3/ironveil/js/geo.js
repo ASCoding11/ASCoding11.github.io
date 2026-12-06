@@ -14,7 +14,7 @@
   // and edges catch a highlight without extra geometry
   MO.chamferBox = (w, h, d, c) => {
     c = Math.min(c === undefined ? 0.02 : c, w / 2, h / 2, d / 2);
-    if (MO.lightBoxes) return lightBox(w, h, d, c);
+    if (MO.lightBoxes) { const lg = lightBox(w, h, d, c); lg.userData.sh = [w, h, d, c]; return lg; }
     const g = new THREE.BoxGeometry(w, h, d, 3, 3, 3), p = g.attributes.position, hx = w / 2 - c, hy = h / 2 - c, hz = d / 2 - c;
     // project every vertex onto a rounded box of radius c around the inner core
     for (let i = 0; i < p.count; i++) {
@@ -26,8 +26,18 @@
       if (l > 1e-6) { V.multiplyScalar(c / l); p.setXYZ(i, cx + V.x, cy + V.y, cz + V.z); }
     }
     g.computeVertexNormals();
+    g.userData.sh = [w, h, d, c];      // its size, for the plainer stand-in the shadow copy draws (see shadowStand)
     return g;
   };
+  /* what a bevelled box puts in the shadow copy (see Builder.build) in its place: a plain box when the bevel is small (up
+     to 6 cm, so the box's outline differs by at most 2.5 cm at a corner, a third of a shadow texel on High), else the
+     light bevel. The shadow pass draws the back faces of what casts, so a caster a little bigger than what you see never
+     darkens its own edges, and one a little smaller (the light bevel's flat cut lies inside the round one) changes
+     nothing either. On High a bevelled box is 108 triangles; this is 12 (or 44). Returns the positions, unindexed. */
+  function shadowStand(s) {
+    const g = (s[3] <= 0.06 ? new THREE.BoxGeometry(s[0], s[1], s[2]) : lightBox(s[0], s[1], s[2], s[3])).toNonIndexed(), p = g.attributes.position.array;
+    g.dispose(); return p;
+  }
 
   /* the same box with a single flat bevel: 44 triangles in place of 108. The level builder uses it on Low quality
      (MO.lightBoxes is set while a mission's world is built), where a sandbag wall is hundreds of these; the shape and the
@@ -73,6 +83,7 @@
     at(x, y, z, ry) { this.base = (x === undefined) ? null : MO.xf(x, y, z, 0, ry || 0, 0); return this; }
     /* add(geometry, material name, matrix, colour multiplier [r,g,b] or number, uvScale) */
     add(g, mat, m, col, o) {
+      const sh = g.userData.sh;      // a bevelled box: the shadow copy gets its stand-in (see shadowStand)
       if (g.index) g = g.toNonIndexed();
       if (this.base) m = m ? this.base.clone().multiply(m) : this.base;
       const p = g.attributes.position, n = g.attributes.normal, cnt = p.count, src = g.attributes.color;
@@ -95,7 +106,11 @@
         }
         C[j * 3] = cr * (src ? src.getX(i) : 1); C[j * 3 + 1] = cg * (src ? src.getY(i) : 1); C[j * 3 + 2] = cb * (src ? src.getZ(i) : 1);
       }
-      (this.b[mat] = this.b[mat] || []).push({ P: P, N: Nn, U: U, C: C, bone: this.bone || 0 });
+      let S = null;
+      if (sh) { const sp = shadowStand(sh), sn = sp.length / 3; S = new Float32Array(sn * 3);
+        for (let i = 0; i < sn; i++) { V.set(sp[i * 3], sp[i * 3 + 1], sp[i * 3 + 2]); if (m) V.applyMatrix4(m);
+          const j = flip ? (i - (i % 3)) + (2 - (i % 3)) : i; S[j * 3] = V.x; S[j * 3 + 1] = V.y; S[j * 3 + 2] = V.z; } }
+      (this.b[mat] = this.b[mat] || []).push({ P: P, N: Nn, U: U, C: C, bone: this.bone || 0, S: S });
       return this;
     }
     box(mat, w, h, d, x, y, z, o) { o = o || {}; return this.add(o.ch === 0 ? new THREE.BoxGeometry(w, h, d) : MO.chamferBox(w, h, d, o.ch), mat, MO.xf(x, y, z, o.rx, o.ry, o.rz), o.col, o); }
@@ -142,12 +157,14 @@
     }
     /* build(parent, {cast, receive, ao, layer}) -> array of meshes, one per material */
     /* build(parent, {cast, receive, ao, layer, dynamic, chunk}) -> meshes, one per material (per material and grid
-       cell when chunk is a cell size in metres, so the camera can skip what is behind it) */
+       cell when chunk is a cell size in metres, so the camera can skip what is behind it; but a material marked whole,
+       the spruces' needles, stays one mesh: it has few triangles for the ground it covers, so drawing all of it in one
+       call costs less than a call in every cell) */
     build(parent, o) {
       o = o || {}; const out = [];
       for (const mat in this.b) {
         let groups = [this.b[mat]];
-        if (o.chunk) { const cells = {};
+        if (o.chunk && !MO.matInfo(mat).whole) { const cells = {};
           for (const q of this.b[mat]) { let x = 0, z = 0; const n = q.P.length / 3, st = Math.max(1, Math.floor(n / 6));
             let c = 0; for (let i = 0; i < n; i += st) { x += q.P[i * 3]; z += q.P[i * 3 + 2]; c++; }
             const k = Math.floor(x / c / o.chunk) + ',' + Math.floor(z / c / o.chunk); (cells[k] = cells[k] || []).push(q); }
@@ -161,9 +178,9 @@
         }
       }
       if (o.chunk && o.cast !== false) {    // one merged copy of every shadow caster, seen only by the shadow pass (layer 2)
-        let n = 0; for (const mat in this.b) if (!MO.matInfo(mat).noCast) for (const q of this.b[mat]) n += q.P.length;
+        let n = 0; for (const mat in this.b) if (!MO.matInfo(mat).noCast) for (const q of this.b[mat]) n += (q.S || q.P).length;
         const P = new Float32Array(n); let k = 0;
-        for (const mat in this.b) if (!MO.matInfo(mat).noCast) for (const q of this.b[mat]) { P.set(q.P, k); k += q.P.length; }
+        for (const mat in this.b) if (!MO.matInfo(mat).noCast) for (const q of this.b[mat]) { const qp = q.S || q.P; P.set(qp, k); k += qp.length; }
         const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.computeBoundingSphere();
         const sm = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); sm.castShadow = true; sm.layers.set(2); sm.matrixAutoUpdate = false; sm.frustumCulled = false;
         if (parent) parent.add(sm); out.shadow = sm;

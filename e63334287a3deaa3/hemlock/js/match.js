@@ -61,7 +61,7 @@
     HK.Body.clear(HK.Game.scene);
     HK.Fauna.clear(HK.Game.scene);
     o.roster.forEach((p, i) => {
-      const c = new HK.Char(p.id, { name: p.name, color: p.color, bot: p.bot, owned: p.owned, local: p.local });
+      const c = new HK.Char(p.id, { name: p.name, color: p.color, bot: p.bot, owned: p.owned, local: p.local, look: p.look });
       const m = W.marks[order[i % order.length]];
       c.reset(m.x, m.y, m.z, m.yaw);
       c.frozen = true; c.inp.yaw = m.yaw; c.slot = i;
@@ -142,9 +142,10 @@
   // how each death reads in the feed: whole sentences, so a translation (js/es.js) can put the words in its own order
   const HOW = { poison: '{name} ate something poisonous', hunger: '{name} starved', fog: '{name} was lost to the fog', fall: '{name} fell from a height', drown: '{name} drowned',
     bolt: '{name} was struck by lightning', vent: '{name} was scalded by a vent', fire: '{name} burned in the wildfire', flock: '{name} was picked apart by crows',
-    tree: '{name} was crushed by a falling tree', crate: '{name} was flattened by a supply crate' };
+    tree: '{name} was crushed by a falling tree', crate: '{name} was flattened by a supply crate', herd: '{name} was trampled by the herd',
+    whirl: '{name} was pulled under by the whirlpool' };
   const BY = { knife: 1, sword: 1, axe: 1, spear: 1, bow: 1, fist: 1 };
-  const ARENA = { bolt: 1, vent: 1, fire: 1, flock: 1, tree: 1, crate: 1 };
+  const ARENA = { bolt: 1, vent: 1, fire: 1, flock: 1, tree: 1, crate: 1, herd: 1, whirl: 1 };
   M.onDeath = function (c, by, w, kind) {
     M.announceDeath(c.id, by, w, kind);
     if (M.net) M.net.event(['die', c.id, by, w, kind]);

@@ -14,12 +14,14 @@
     'How to play': 'Cómo se juega', 'Settings': 'Ajustes', 'Language': 'Idioma',
     'Everyone starts on a stone around the ring with nothing in their hands. Weapons and supplies lie in the middle and all over the forest. Last one standing wins. A blade only hurts what it actually passes through, so aim your cuts, raise your guard when a swing is coming (raise it at the last moment and you parry), and watch your stamina.':
       'Todos empiezan sobre una piedra alrededor del círculo, con las manos vacías. Las armas y las provisiones están en el centro y por todo el bosque. Gana quien quede en pie. Una hoja solo hiere lo que de verdad atraviesa: apunta tus cortes, sube la guardia cuando venga un golpe (súbela en el último momento y lo desvías) y cuida tu aguante.',
-    'The arena does not leave you alone. Storms, scalding vents, wildfire, crows and a hunting pack are let loose as the match goes on. Each is announced and shown on the map, and each can kill: the logbook says how to live through them.':
-      'La arena no te deja en paz. A medida que avanza la partida se desatan tormentas, fumarolas hirvientes, incendios, cuervos y una jauría de caza. Cada uno se anuncia y aparece en el mapa, y cualquiera puede matarte: el diario explica cómo sobrevivir.',
+    'The arena does not leave you alone. Storms, scalding vents, wildfire, crows, a hunting pack, a gale and a stampede are let loose as the match goes on, and if you stay put too long they come looking for you. Each is announced and shown on the map, and each can kill: the logbook says how to live through them.':
+      'La arena no te deja en paz. A medida que avanza la partida se desatan tormentas, fumarolas hirvientes, incendios, cuervos, una jauría de caza, un vendaval y una estampida, y si te quedas demasiado tiempo en un sitio, vienen a buscarte. Cada uno se anuncia y aparece en el mapa, y cualquiera puede matarte: el diario explica cómo sobrevivir.',
     'Look speed': 'Velocidad de la vista', 'Sound': 'Sonido', 'Screen shake': 'Temblor de pantalla', 'Flash when hit': 'Destello al recibir un golpe',
     'Turn to face the nearest foe when you swing': 'Girar hacia el rival más cercano al golpear', 'Blood': 'Sangre',
     'Invert look up and down': 'Invertir la vista arriba y abajo', 'Graphics': 'Gráficos',
     'Auto': 'Auto', 'Fast': 'Rápidos', 'Balanced': 'Equilibrados', 'Pretty': 'Bonitos',
+    'Auto has put the graphics on Fast, because the game was running slowly here.': 'Auto puso los gráficos en Rápidos, porque el juego iba lento en este equipo.',
+    'The game was running slowly here, so the graphics are now on Fast. You can change that in Settings.': 'El juego iba lento en este equipo, así que ahora los gráficos están en Rápidos. Puedes cambiarlo en Ajustes.',
     'Early version. Tell us what feels wrong.': 'Versión temprana. Cuéntanos qué se siente mal.',
     'Playable preview of the first draft: you against 11 bots. Online rooms run from the real site, not from this preview page.':
       'Vista previa jugable del primer borrador: tú contra 11 bots. Las salas en línea funcionan desde el sitio real, no desde esta vista previa.',
@@ -47,6 +49,14 @@
     'Last one standing': 'Último en pie', 'The forest is yours. {n} felled.': 'El bosque es tuyo. Derribaste a {n}.',
     '{name} is the last one standing.': '{name} es el último en pie.', 'Nobody walked out.': 'Nadie salió.',
     'Bots': 'Bots', 'Easy': 'Fáciles', 'Normal': 'Normales', 'Hard': 'Difíciles',
+    // your look (menu)
+    'Your look': 'Tu aspecto', 'New face': 'Otra cara', 'Surprise me': 'Sorpréndeme', 'Done': 'Listo',
+    'Drag to turn round. Other players see you like this.': 'Arrastra para girar. Así te ven los demás.',
+    'Hair': 'Pelo', 'Hair colour': 'Color de pelo', 'Skin': 'Piel', 'Beard': 'Barba', 'Clothes': 'Ropa', 'Previous': 'Anterior', 'Next': 'Siguiente',
+    'Tousled': 'Despeinado', 'Long': 'Largo', 'Top knot': 'Moño alto', 'Cropped': 'Muy corto', 'Curls': 'Rizado', 'Bob': 'Melena corta',
+    'Tied back': 'Recogido', 'Crest': 'Cresta', 'Swept back': 'Hacia atrás', 'Bald': 'Sin pelo',
+    'No beard': 'Sin barba', 'Stubble': 'Barba de días', 'Full beard': 'Barba poblada', 'Goatee': 'Perilla',
+    'Tunic': 'Túnica', 'Jerkin': 'Jubón de cuero', 'Vest': 'Chaleco',
     'Time': 'Tiempo', 'Felled': 'Bajas', 'Hits': 'Golpes', 'Blocks': 'Bloqueos', 'Parries': 'Desvíos', 'Distance': 'Distancia', 'Meals': 'Comidas',
     'How it went': 'Cómo fue', '{name} walked out': '{name} salió del bosque', '{name} is still standing': '{name} sigue en pie', '{name} left the match': '{name} dejó la partida',
     'Watching {name} · click for the next': 'Mirando a {name} · haz clic para ver al siguiente',
@@ -61,7 +71,7 @@
     'GO': '¡YA!',
     'You are in the fog. Get back inside the wall.': 'Estás en la niebla. Vuelve adentro del muro.',
     'The fog is closing in': 'La niebla se está cerrando', 'Fog closes in {t}': 'La niebla se cierra en {t}', 'The fog has closed': 'La niebla ya se cerró',
-    'on the hunt': 'de caza', 'you are in it': 'estás dentro',
+    'on the hunt': 'de caza', 'you are in it': 'estás dentro', 'in its path': 'en su camino', 'out of its path': 'fuera de su camino', 'on high ground': 'en terreno alto',
     '{m} m {dir}': '{m} m al {dir}', '{m} m to the {dir}': '{m} m al {dir}', 'right on top of you': 'justo encima de ti',
     'south': 'sur', 'south-east': 'sureste', 'east': 'este', 'north-east': 'noreste', 'north': 'norte', 'north-west': 'noroeste', 'west': 'oeste', 'south-west': 'suroeste',
     'S': 'S', 'SE': 'SE', 'E': 'E', 'NE': 'NE', 'N': 'N', 'NW': 'NO', 'W': 'O', 'SW': 'SO',
@@ -106,6 +116,8 @@
       '<b>Los jabalíes</b> embisten a quien se acerque. No giran rápido: hazte a un lado y golpea mientras recuperan el aliento.',
     '<b>Deer</b> run. Their meat is worth the arrow.': '<b>Los ciervos</b> huyen. Su carne vale la flecha.',
     'The arena itself': 'La arena misma',
+    '<b>The arena is watching.</b> Its dangers go where people are, more often to anyone who stays in one place too long (hiding or not) and to fights.':
+      '<b>La arena te observa.</b> Sus peligros van a donde está la gente, y más a menudo a quien se queda demasiado tiempo en un sitio (escondido o no) y a las peleas.',
     '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.':
       '<b>Frente de tormenta.</b> Los rayos recorren el suelo y eligen a quien se quede quieto: un anillo de luz marca el lugar un momento antes de que caigan. Buscan los árboles y corren por el agua. Sigue moviéndote a campo abierto, o agáchate.',
     '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.':
@@ -116,6 +128,10 @@
     '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.': '<b>Jauría de caza.</b> Los sabuesos persiguen a quien esté más cerca. No pueden trepar.',
     '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.':
       '<b>Vendaval.</b> Los árboles se mecen y caen con el viento donde marca una franja de luz. El campo abierto es seguro.',
+    '<b>Stampede.</b> Wild oxen charge through in three groups, each down a lane lit on the ground. Step out of the lane, climb, or tuck in right behind a big rock.':
+      '<b>Estampida.</b> Reses salvajes cruzan a la carga en tres grupos, cada uno por un carril marcado con luz en el suelo. Sal del carril, trepa o ponte justo detrás de una roca grande.',
+    '<b>Flash flood.</b> A pond swells into a lake, and a whirlpool opens in the middle: if you swim, its current carries you round, and its eye drags you under. Get to high ground, or up a tree, before the water rises.':
+      '<b>Crecida repentina.</b> Una laguna crece hasta volverse un lago, y en el medio se abre un remolino: si nadas, su corriente te hace girar, y el centro te arrastra al fondo. Sube a terreno alto o a un árbol antes de que suba el agua.',
     '<b>Supply crates</b> of good gear drift down a few times a match. Yellow smoke marks where. Do not stand under one.':
       'Unas cuantas veces por partida bajan <b>cajas de suministros</b> con equipo bueno. Un humo amarillo marca dónde. No te quedes debajo.',
     'Staying alive': 'Seguir con vida',
@@ -126,6 +142,9 @@
     'Sleep at night to rest, somewhere wolves cannot reach.': 'Duerme de noche para descansar, donde los lobos no lleguen.',
     '<b>Hide</b> by crouching in a thick bush: anyone more than a few steps off walks right past. Moving, or a swing, gives you away.':
       '<b>Escóndete</b> agachándote en un arbusto espeso: quien esté a más de unos pasos pasará de largo. Si te mueves o atacas, te delatas.',
+    '<b>Footsteps carry.</b> Running is heard a long way off, walking closer by. Creep up crouched and nobody hears you until you are at their back.':
+      '<b>Los pasos se oyen.</b> Si corres, te oyen desde lejos; si caminas, más de cerca. Acércate agachándote y nadie te oirá hasta que estés a su espalda.',
+    'They heard you coming. Running is heard a long way off; crouch to creep up on someone.': 'Te oyeron llegar. Si corres, te oyen desde lejos; agáchate para acercarte sin que te oigan.',
     'Page {p} of {n}': 'Página {p} de {n}', 'Previous page': 'Página anterior', 'Next page': 'Página siguiente',
 
     // ---------------- the map ----------------
@@ -190,6 +209,15 @@
     'A stormfront is gathering': 'Se acerca un frente de tormenta', 'The ground is splitting open': 'El suelo se está abriendo', 'A wildfire has been lit': 'Se desató un incendio',
     'Crows are massing': 'Se juntan los cuervos', 'A hunting pack has been let loose': 'Soltaron una jauría de caza',
     'Gale': 'Vendaval', 'A gale is rising': 'Se levanta un vendaval',
+    'Stampede': 'Estampida', 'The ground is shaking': 'La tierra tiembla',
+    'A herd is stampeding through. Get out of its lane, up a tree, or right behind a big rock.': 'Viene una manada en estampida. Sal de su carril, sube a un árbol o ponte justo detrás de una roca grande.',
+    'Trampled! Get out of the lane, up a tree, or tuck in right behind a big rock.': '¡La manada te pasó por encima! Sal del carril, sube a un árbol o ponte justo detrás de una roca grande.',
+    '{name} was trampled by the herd': 'La manada arrolló a {name}',
+    'Flash flood': 'Crecida repentina', 'A pond is overflowing': 'Una laguna se está desbordando',
+    'The water is rising and a whirlpool is opening. Get to high ground, or up a tree, and stay out of the water.': 'El agua está subiendo y se está abriendo un remolino. Sube a terreno alto o a un árbol, y no te metas al agua.',
+    'The water wakes you. Get to high ground!': 'El agua te despierta. ¡Sube a terreno alto!',
+    'The whirlpool has you! Swim out, hard!': '¡El remolino te atrapó! ¡Nada hacia afuera con todas tus fuerzas!',
+    '{name} was pulled under by the whirlpool': 'El remolino se tragó a {name}',
     'Hidden': 'Fuera de vista',
     'Hidden in the bush. Keep still and they will walk right past; moving gives you away up close, and so does a blow.': 'Estás en el arbusto, fuera de vista. Sin moverte, pasarán de largo; si te mueves, te verán de cerca, y un golpe también te delata.',
     'Supply crate': 'Caja de suministros', 'A supply crate is coming down': 'Está bajando una caja de suministros',

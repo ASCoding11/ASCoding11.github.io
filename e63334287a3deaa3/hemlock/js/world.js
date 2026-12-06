@@ -77,7 +77,17 @@
     out.set(W.h(x - e, z) - W.h(x + e, z), 2 * e, W.h(x, z - e) - W.h(x, z + e));
     return out.normalize();
   };
-  W.waterDepth = (x, z) => Math.max(0, W.WATER_Y - W.h(x, z));
+  // The water's surface: the ponds' level (WATER_Y), or higher inside a flash flood (arena.js sets W.flood to
+  // { x, z, r2, y, dip, e2, c0 } while one has the water up: everywhere within that circle, the water is at y)
+  W.flood = null;
+  W.levelAt = (x, z) => {
+    const f = W.flood;
+    if (!f || f.y <= W.WATER_Y) return W.WATER_Y;
+    const dx = x - f.x, dz = z - f.z, d2 = dx * dx + dz * dz;
+    // (and where a whirlpool is spinning, sunk into its funnel: deepest at the eye, e2 its radius squared)
+    return d2 >= f.r2 ? W.WATER_Y : f.dip > 0 ? f.y - f.dip * (f.e2 / (d2 + f.e2) - f.c0) / (1 - f.c0) : f.y;
+  };
+  W.waterDepth = (x, z) => Math.max(0, W.levelAt(x, z) - W.h(x, z));
   // how wooded a spot is, 0 (meadow) to 1 (deep forest)
   W.forest = function (x, z) {
     const d = Math.hypot(x, z);
@@ -476,6 +486,15 @@
     const k = clamp(ny * 0.5 + 0.5 + HK.vnoise(x * 0.35 + seed, z * 0.35 + y * 0.3, 9) * 0.1, 0, 1);
     o.copy(dark).lerp(light, k);
   };
+  // merge the parts of something drawn with the tree material, marking which corners are bark and of what kind (see
+  // barkU); everything drawn with that material needs the attribute, even if it is all 0
+  function withBark(parts, kinds) {
+    const g = G.merge(parts), a = new Float32Array(g.attributes.position.count);
+    let o = 0;
+    parts.forEach((q, i) => { const n = q.attributes.position.count; if (kinds && kinds[i]) a.fill(kinds[i], o, o + n); o += n; });
+    g.setAttribute('bark', new THREE.BufferAttribute(a, 1));
+    return g;
+  }
   const bark = (base) => (x, y, z, nx, ny, nz, o) => { o.copy(base).multiplyScalar(0.78 + 0.3 * (HK.vnoise(y * 2.1, Math.atan2(z, x) * 2.4, 5) * 0.5 + 0.5)); };
   function branches(parts, y, n, len, r0, paintFn, tilt) {
     for (let i = 0; i < n; i++) {
@@ -492,14 +511,14 @@
     if (far) {
       p.push(G.paint(G.place(G.cyl(0.3, 0.46, 8, 5, true), 0, 4, 0), cBark));
       p.push(G.paint(G.place(G.ball(1, 0), 0, 9.8, 0, 0, 0, 0, 4.5, 3.5, 4.5), lf));
-      return G.merge(p);
+      return withBark(p);
     }
     p.push(G.paint(G.place(G.cyl(0.3, 0.5, 7.8, 9, true), 0, 3.75, 0), bk));
     p.push(G.paint(G.place(G.cyl(0.13, 0.3, 3.6, 6, true), 0, 9.3, 0), bk));
     branches(p, 5.12, 5, 2.2, 0.15, bk);
     const blobs = [[0, 10.5, 0, 3.4], [2.2, 9.3, 0.6, 2.7], [-1.9, 9.5, 1.5, 2.8], [-0.6, 9.1, -2.3, 2.7], [1.2, 11.7, -0.8, 2.3]];
     blobs.forEach((b, i) => p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.2, 1.5, i * 3.7 + 1), b[0], b[1], b[2], 0, i, 0, b[3], b[3] * 0.8, b[3]), lf)));
-    return G.merge(p);
+    return withBark(p, [1, 1]);
   }
   function pineGeo(far) {
     const p = [], bk = bark(cBark);
@@ -508,7 +527,7 @@
       p.push(G.paint(G.place(G.cyl(0.14, 0.36, 9, 5, true), 0, 4.5, 0), cBark));
       p.push(G.paint(G.place(G.cone(3, 7, 6), 0, 8, 0), lf));
       p.push(G.paint(G.place(G.cone(2, 7, 6), 0, 13.2, 0), lf));
-      return G.merge(p);
+      return withBark(p);
     }
     p.push(G.paint(G.place(G.cyl(0.1, 0.4, 16.6, 8, true), 0, 8.2, 0), bk));
     branches(p, 6.2, 5, 1.7, 0.11, bk, 0.05);
@@ -516,7 +535,7 @@
       const rr = lerp(3.2, 1.15, i / 4), hh = 4.1, y0 = 6.7 + i * 2.35;
       p.push(G.paint(G.place(G.lump(G.cone(rr, hh, 9), 0.07, 1.1, i), 0, y0 + hh / 2, 0, 0, i * 0.7, 0), lf));
     }
-    return G.merge(p);
+    return withBark(p, [4]);
   }
   function birchGeo(far) {
     const p = [], lf = leaf(cBirchD, cBirchL, 5);
@@ -524,17 +543,17 @@
     if (far) {
       p.push(G.paint(G.place(G.cyl(0.14, 0.25, 7.5, 5, true), 0, 3.75, 0), cBarkPale));
       p.push(G.paint(G.place(G.ball(1, 0), 0, 8.6, 0, 0, 0, 0, 2.7, 3, 2.7), lf));
-      return G.merge(p);
+      return withBark(p);
     }
-    p.push(G.paint(G.place(G.cyl(0.12, 0.26, 9.4, 7, true), 0, 4.6, 0), bk));
+    p.push(G.paint(G.place(G.cyl(0.12, 0.26, 9.4, 7, true), 0, 4.6, 0), (x, y, z, nx, ny, nz, o) => { o.copy(cBarkPale).multiplyScalar(0.93 + 0.05 * HK.vnoise(y * 0.8, Math.atan2(z, x), 12)); }));
     branches(p, 4.55, 4, 1.5, 0.09, bk, 0.3);
     const blobs = [[0, 9.3, 0, 2.3], [1.1, 8, 0.5, 1.9], [-1, 8.3, -0.7, 2]];
     blobs.forEach((b, i) => p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.2, 1.7, i * 5.1 + 9), b[0], b[1], b[2], 0, i, 0, b[3], b[3] * 0.95, b[3]), lf)));
-    return G.merge(p);
+    return withBark(p, [2]);
   }
   function rockGeo(seed) {
     const g = G.lump(G.ball(1, 1), 0.24, 1.25, seed);
-    return G.merge([G.paint(g, (x, y, z, nx, ny, nz, o) => {
+    return withBark([G.paint(g, (x, y, z, nx, ny, nz, o) => {
       o.copy(cStoneD).lerp(cStone, clamp(0.5 + ny * 0.5 + HK.vnoise(x * 2, z * 2 + y, seed) * 0.3, 0, 1));
       o.lerp(cMoss, smooth(0.45, 0.95, ny) * 0.45);
     })]);
@@ -575,11 +594,56 @@
     '  return g * (0.6 + 0.4 * sin(uGaleT * 2.1 - dot(p, uGaleD) * 0.16 + sin(dot(p, vec2(0.07, 0.11))) * 2.0));',
     '}'].join('\n');
   // trees, bushes and rocks: bend with height above their foot (the crown sways most); a tree lying down does not
+  // Bark, drawn by the tree shader rather than modelled or painted on the corners: ridges and furrows that wander up oaks,
+  // pines and logs, with plates of slightly different shades between them, and the dark dashes, patches and rough foot of
+  // a birch. Only on the near trees' trunks (the `bark` attribute: 0 none, 1 oak, 2 birch, 3 a log lying along x, 4 pine),
+  // worked out round the trunk's own axis, so it is seamless and turns and bends with the tree. It fades out with distance
+  // into the plain colour the far trees have, keeps the same overall brightness, and is off on Fast (W.barkU).
+  const barkU = W.barkU = { value: 1 };
+  const BARK_GLSL = ['uniform float uBarkOn;', 'varying float vBark;', 'varying vec3 vBarkP;',
+    'float bkHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+    // value noise that repeats every P across x, so a pattern can go all the way round a trunk without a seam
+    'float bkNoise(vec2 p, float P) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
+    '  float x0 = mod(i.x, P), x1 = mod(i.x + 1.0, P);',
+    '  return mix(mix(bkHash(vec2(x0, i.y)), bkHash(vec2(x1, i.y)), f.x), mix(bkHash(vec2(x0, i.y + 1.0)), bkHash(vec2(x1, i.y + 1.0)), f.x), f.y); }',
+    'float barkTone(float kind, vec3 p, float dist) {',
+    '  vec2 cs = normalize(p.xz + vec2(1e-4, 0.0));',
+    '  float a = atan(cs.y, cs.x) * 0.1591549 + 0.5, y = p.y;',
+    '  if (abs(kind - 2.0) > 0.5) {',
+    // ridges round the trunk that wander as they go up, with furrows between them that open, close and break off; fine
+    // streaks along the ridges; on a pine the ridges are cut across into plates
+    '    float pine = step(3.5, kind), N = mix(10.0, 8.0, pine), w = bkNoise(vec2(a * 3.0, y * mix(0.45, 0.7, pine)), 3.0);',
+    '    float u = a * N + (w - 0.5) * mix(1.8, 2.6, pine), fu = fract(u), e = min(fu, 1.0 - fu);',
+    '    float idx = mod(floor(u + 0.5), N), cell = mod(floor(u), N);',
+    '    float op = bkNoise(vec2(idx * 3.7, y * 1.1), 1e4), wd = mix(0.05, 0.2, op);',
+    '    float line = (1.0 - smoothstep(wd * 0.45, wd, e)) * smoothstep(0.12, 0.3, op);',
+    '    float st = bkNoise(vec2(a * 48.0 + w * 8.0, y * 0.8), 48.0);',
+    '    float yb = y * 1.25 + bkHash(vec2(cell, 5.0)) * 2.0, plate = bkHash(vec2(cell, floor(yb)));',
+    '    float cut = pine * smoothstep(0.455, 0.49, abs(fract(yb) - 0.5)) * step(0.35, bkHash(vec2(cell, floor(yb + 0.5) + 0.5)));',
+    '    float t = (0.8 + 0.36 * smoothstep(0.0, 0.5, e)) * (0.86 + 0.26 * st) * (mix(0.9, 0.82, pine) + mix(0.2, 0.36, pine) * plate) * mix(1.0, 0.28, max(line, cut * 0.55)) * 1.12;',
+    '    return mix(1.0, t, 1.0 - smoothstep(18.0, 48.0, dist));',
+    '  }',
+    // birch: thin dark dashes across the trunk, of any length, in rows that don't line up; dark patches; a dark rough foot
+    '  float row = floor(y * 7.0), ly = fract(y * 7.0);',
+    '  float qx = a * 12.0 + bkHash(vec2(row, 2.0)) * 12.0, cx = mod(floor(qx), 12.0), lx = fract(qx);',
+    '  vec2 ci = vec2(cx, row);',
+    '  float r = bkHash(ci + vec2(3.0, 0.0)), L = 0.12 + 0.32 * bkHash(ci + vec2(1.0, 8.0)), c0 = L + (1.0 - 2.0 * L) * bkHash(ci + vec2(6.0, 2.0));',
+    '  float th = 0.05 + 0.06 * bkHash(ci + vec2(4.0, 9.0)), cy = 0.25 + 0.5 * bkHash(ci + vec2(9.0, 4.0));',
+    '  float dash = step(0.42, r) * (1.0 - smoothstep(th * 0.55, th, abs(ly - cy))) * (1.0 - smoothstep(L - 0.05, L, abs(lx - c0)));',
+    '  float pk = smoothstep(0.76, 0.81, bkNoise(vec2(a * 8.0, y * 2.4), 8.0));',
+    '  float foot = (1.0 - smoothstep(0.25, 1.5, y + 0.6 * bkNoise(vec2(a * 9.0, 0.5), 9.0))) * (0.6 + 0.35 * bkNoise(vec2(a * 30.0, y * 5.0), 30.0));',
+    '  float t = mix(1.06, 0.1, max(max(dash * (1.0 - smoothstep(10.0, 30.0, dist)), pk * 0.8), foot));',
+    '  return mix(1.0, t, 1.0 - smoothstep(20.0, 52.0, dist));',
+    '}'].join('\n');
   function windy(m) {
     m.onBeforeCompile = function (sh) {
       Object.assign(sh.uniforms, galeU);
-      sh.vertexShader = W.GALE_GLSL + '\n' + sh.vertexShader.replace('#include <begin_vertex>', [
+      sh.uniforms.uBarkOn = barkU;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + BARK_GLSL)
+        .replace('#include <color_fragment>', '#include <color_fragment>\nif (vBark > 0.5 && uBarkOn > 0.5) diffuseColor.rgb *= barkTone(vBark, vBarkP, length(vViewPosition));');
+      sh.vertexShader = W.GALE_GLSL + '\nattribute float bark;\nvarying float vBark;\nvarying vec3 vBarkP;\n' + sh.vertexShader.replace('#include <begin_vertex>', [
         '#include <begin_vertex>',
+        'vBark = bark; vBarkP = abs(bark - 3.0) < 0.5 ? position.yxz : position;',
         '#ifdef USE_INSTANCING',
         '  if (uGale.w > 0.001) {',
         '    mat3 gm = mat3(instanceMatrix);',
@@ -705,7 +769,7 @@
       oak: [oakGeo(false), oakGeo(true)], pine: [pineGeo(false), pineGeo(true)], birch: [birchGeo(false), birchGeo(true)]
     };
     const rockG = [rockGeo(1), rockGeo(2), rockGeo(3)];
-    const bushG = G.merge([G.paint(G.place(G.lump(G.ball(1, 1), 0.26, 1.7, 4), 0, 0, 0, 0, 0, 0, 1, 0.72, 1), leaf(col(0x2c4f24), col(0x58853a), 3))]);
+    const bushG = withBark([G.paint(G.place(G.lump(G.ball(1, 1), 0.26, 1.7, 4), 0, 0, 0, 0, 0, 0, 1, 0.72, 1), leaf(col(0x2c4f24), col(0x58853a), 3))]);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), s = new THREE.Vector3(), tint = new THREE.Color();
     const rt = HK.rng(SEED + 40);
     trees.forEach(t => { tintOf[t.i] = [0.86 + rt() * 0.24, 0.88 + rt() * 0.2, 0.84 + rt() * 0.2]; t.ref = []; t.mref = []; });
@@ -784,14 +848,15 @@
         l.list.forEach((q, i) => parts.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.16, 1.2, 30 + i), q.x, W.WATER_Y - 0.02, q.z, 0, i, 0, 0.95, 0.3, 0.9), stonePaint(30 + i))));
       }
     }
-    const cairn = new THREE.Mesh(G.merge(parts), leafMat);
+    const cairn = new THREE.Mesh(withBark(parts), leafMat);
     cairn.castShadow = true; cairn.receiveShadow = true; cairn.matrixAutoUpdate = false;
     root.add(cairn);
     // fallen logs at the caches
     if (caches.length) {
-      const lg = G.merge([G.paint(G.place(G.cyl(0.27, 0.33, 3.7, 9), 0, 0, 0, 0, 0, Math.PI / 2), (x, y, z, nx, ny, nz, o) => {
+      const lg = withBark([G.paint(G.place(G.cyl(0.27, 0.33, 3.7, 9), 0, 0, 0, 0, 0, Math.PI / 2), (x, y, z, nx, ny, nz, o) => {
         if (Math.abs(nx) > 0.9) o.copy(col(0xb59a6a)); else bark(cBark)(x, y, z, nx, ny, nz, o);
-      })]);
+      })], [3]);
+      { const bk = lg.attributes.bark.array, nr = lg.attributes.normal.array; for (let i = 0; i < bk.length; i++) if (Math.abs(nr[i * 3]) > 0.9) bk[i] = 0; }
       const im = new THREE.InstancedMesh(lg, leafMat, caches.length);
       caches.forEach((c, i) => { e.set(0, c.yaw, 0); q.setFromEuler(e); v.set(c.x, c.y + 0.22, c.z); s.set(1, 1, 1); im.setMatrixAt(i, m4.compose(v, q, s)); });
       im.castShadow = true; im.receiveShadow = true; im.matrixAutoUpdate = false;

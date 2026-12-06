@@ -112,6 +112,7 @@
       const W = V.clone(); if (cap) V.set(V.x * 0.5, -1, V.z * 0.5); else V.set(V.x, 0.6 + 0.4 * (1 - t), V.z); V.normalize();
       leafy(g, k, W.multiplyScalar(3), V.x, V.y, V.z, 0.5, cap ? 0.5 : 0.55 + 0.6 * t * t);
     }
+    g.userData.tips = len.map((l, j) => [j / S * 6.2832, l]).filter((e, j) => !(j & 1));      // [angle round the trunk, reach] of each branch tip
     return (whorls[i] = g);
   }
   const lumps = [], columns = [], J = new THREE.Vector3();
@@ -141,6 +142,26 @@
       p.setXYZ(k, sn * f, t, co * f); leafy(g, k, V.set(sn * 2, t * 12, co * 2), sn, 0.2 + 2.5 * Math.max(0, t - 0.8), co, 0.9, 0.55 + 0.6 * MO.clamp((e - 0.45) / 0.8, 0, 1)); }
     return (columns[i] = g);
   }
+  /* the foot of a trunk, where it spreads into four or five roots and runs into the ground (until December 2026 every
+     trunk stood on a plinth: a short, wider cylinder). r is the trunk's radius where they meet, h the foot's height,
+     and rx, rz lean it with the trunk. Which of four cached shapes a tree gets comes from where it stands, so it draws
+     nothing from any stream; each shape is 1 across at the top and starts 0.14 m under the ground. */
+  const feet = [];
+  function foot(b, x, z, r, h, rx, rz) {
+    const i = (Math.round(x * 7) ^ Math.round(z * 13)) & 3;
+    if (!feet[i]) {
+      const S = LOW ? 9 : 14, g = new THREE.CylinderGeometry(1, 1, 1, S, LOW ? 3 : 5, true), p = g.attributes.position, V = new THREE.Vector3(), q = MO.rng(131 + i);
+      const nr = 4 + (i & 1), ang = [], amp = [], C = new Float32Array(p.count * 3);
+      for (let k = 0; k < nr; k++) { ang.push((k + (q() - 0.5) * 0.5) * 6.2832 / nr); amp.push(0.7 + q() * 0.6); }
+      for (let k = 0; k < p.count; k++) { V.fromBufferAttribute(p, k);
+        const u = V.y + 0.5, th = Math.atan2(V.x, V.z); let L = 0;
+        for (let m = 0; m < nr; m++) { let a = th - ang[m]; a -= 6.2832 * Math.round(a / 6.2832); L = Math.max(L, amp[m] * Math.exp(-a * a / 0.11)); }
+        const R = 1 + Math.pow(1 - u, 2.2) * (0.22 + 1.15 * L), c = 0.72 + 0.28 * Math.pow(u, 0.7);      // darker where it meets the soil
+        p.setXYZ(k, Math.sin(th) * R, u, Math.cos(th) * R); C[k * 3] = C[k * 3 + 1] = C[k * 3 + 2] = c; }
+      g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.computeVertexNormals(); feet[i] = g;
+    }
+    b.add(feet[i], 'bark', xf(x, -0.14, z, rx, 0, rz, r, h, r));
+  }
   /* a branch along points: MO.tube's shape, with fewer segments on Low */
   const limb = (pts, r, seg) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(q[0], q[1], q[2]))), LOW ? Math.max(3, pts.length * 2 - 1) : Math.max(4, pts.length * 4), r, LOW ? 4 : seg, false);
   /* one mass of leaves with leaf cards over the half that faces out from the crown's middle (ox, oy, oz) */
@@ -156,7 +177,7 @@
   function broadleaf(b, q, x, z, s, h, lx, lz, th, bare, apple) {
     const fork = apple ? (2.9 + q() * 0.4) * s : th, tx = x + lx * fork, tz = z + lz * fork, cards = LOW ? 10 : 16;
     b.cyl('bark', (apple ? 0.11 : 0.13) * s, (apple ? 0.2 : 0.27) * s, fork + 0.25 * s, x + lx * fork * 0.5, (fork + 0.25 * s) / 2, z + lz * fork * 0.5, { seg: LOW ? 6 : 8, rz: -lx, rx: lz });
-    b.cyl('bark', (apple ? 0.22 : 0.3) * s, (apple ? 0.3 : 0.42) * s, 0.35, x, 0.12, z, { seg: LOW ? 6 : 8 });
+    { const bot = (apple ? 0.2 : 0.27) * s, top = (apple ? 0.11 : 0.13) * s, fh = (apple ? 0.55 : 0.75) * s; foot(b, x, z, bot - (bot - top) * (fh - 0.14) / (fork + 0.25 * s), fh, lz, -lx); }
     const L = 3 + Math.floor(q() * 3), a0 = q() * 6.283, reach = (apple ? 2.0 : 2.1) * s, lift = apple ? 0.6 : 1.0, ends = [];
     for (let i = 0; i < L; i++) {
       const a = a0 + i * 6.283 / L + (q() - 0.5) * 0.8, d = reach * (0.7 + q() * 0.55), up = d * lift * (0.68 + q() * 0.3), y0 = fork - (q() * (apple ? 0.3 : 0.6)) * s;
@@ -183,19 +204,52 @@
     const H = h * (2.0 + q() * 0.5), y0 = (2.5 + q() * 0.4) * s, C = H - y0, R = (1.15 + q() * 0.3) * s, cards = LOW ? 18 : 34;
     const w = (t) => R * (Math.sin(Math.PI * Math.pow(t, 0.75)) + 0.04);       // the crown's half width t of the way up it
     b.cyl('bark', 0.06 * s, 0.24 * s, H * 0.75, x + lx * H * 0.06, H * 0.375, z + lz * H * 0.06, { seg: LOW ? 5 : 7, rz: -lx * 0.15, rx: lz * 0.15 });
-    b.cyl('bark', 0.28 * s, 0.36 * s, 0.3, x, 0.1, z, { seg: LOW ? 5 : 7 });
+    foot(b, x, z, 0.24 * s - 0.18 * s * (0.6 * s - 0.14) / (H * 0.75), 0.6 * s, lz * 0.15, -lx * 0.15);
     b.add(column(Math.floor(q() * 4)), 'leaves', xf(x, y0, z, 0, q() * 6.28, 0, R, C, R), 0.3);
     for (let i = 0, n = LOW ? 3 : 5; i < n; i++) { const t = 0.15 + 0.65 * (i + q() * 0.7) / n, a = q() * 6.28, r = w(t) * (0.55 + q() * 0.2);
       b.add(lump(Math.floor(q() * 6)), 'leaves', xf(x + Math.cos(a) * w(t) * 0.6, y0 + C * t, z + Math.sin(a) * w(t) * 0.6, 0, q() * 6.28, 0, r, r * (1.6 + q() * 0.6), r), 0.3 * (0.85 + 0.35 * t)); }
     for (let k = 0; k < cards; k++) { const t = 0.03 + q() * 0.92, a = q() * 6.28, e = w(t) * (0.85 + q() * 0.3), nx = Math.cos(a), nz = Math.sin(a), sz = (1.1 + q() * 0.6) * s;
       if (y0 + C * t - 0.45 * sz < 2.5 * s) continue; b.card('leafcard', sz, x + nx * e, y0 + C * t, z + nz * e, nx, 0.15, nz, (0.45 + q() * 0.8) * (0.85 + 0.35 * t)); }
   }
+  /* a card of needles: from (px, py, pz) along the unit direction d, len long and wid wide, its face turned by roll
+     about d from lying flat (w, at right angles to d, is the way across it when flat); lit as if it faced n */
+  const branchG = new THREE.PlaneGeometry(1, 1).translate(0.5, 0, 0).toNonIndexed(), FA = new THREE.Vector3(), FB = new THREE.Vector3(), FC = new THREE.Vector3();
+  function needles(b, px, py, pz, d, w, roll, len, wid, col, n) {
+    FA.copy(w).multiplyScalar(Math.cos(roll)).addScaledVector(FB.crossVectors(d, w), Math.sin(roll)); FC.crossVectors(d, FA);
+    b.add(branchG, 'needlecard', new THREE.Matrix4().makeBasis(FB.copy(d).multiplyScalar(len), FA.multiplyScalar(wid), FC).setPosition(px, py, pz), col, { keepUV: true, normal: n });
+  }
   function pine(b, q, x, z, s, h) {
     const H = h * (1.6 + q() * 0.45), R0 = (1.7 + q() * 0.5) * s, T = LOW ? 8 : 11, y0 = (3.2 + q() * 0.5) * s, step = (H - y0) / (T + 0.8), tint = [0.19, 0.23, 0.2];
     b.cyl('bark', 0.05 * s, 0.24 * s, H * 0.95, x, H * 0.475, z, { seg: LOW ? 5 : 7 });
-    b.cyl('bark', 0.28 * s, 0.36 * s, 0.3, x, 0.1, z, { seg: LOW ? 5 : 7 });
+    foot(b, x, z, 0.24 * s - 0.19 * s * (0.6 * s - 0.14) / (H * 0.95), 0.6 * s, 0, 0);
+    // the branches take their numbers from a stream of their own, from where the tree stands, so the whorls are as before
+    const qf = MO.rng((Math.imul(Math.round(x * 10), 2246822519) ^ Math.imul(Math.round(z * 10), 3266489917) ^ 0x2545f491) >>> 0), U = new THREE.Vector3(), D = new THREE.Vector3(), W = new THREE.Vector3();
+    /* a branch card from (ax, ay, az) heading f round the trunk, drooping dr, k as wide as it is long. Like a broadleaf's
+       leaves, no needles come below 2.5 times the tree's scale (only the trunk stops a bullet or a soldier's sight, so
+       needles must hide no one the enemy can see): a card that would droops less, and if that is not enough, is shorter.
+       The whorl's solid mass keeps above that line too (until December 2026 the lowest whorls reached 2 times the scale) */
+    const branch = (ax, ay, az, f, dr, roll, len, k, col) => {
+      const sf = Math.sin(f), cf = Math.cos(f), room = ay - 2.5 * s, side = len * k * 0.5 * Math.abs(Math.sin(roll));
+      if (len * Math.sin(dr) + side * Math.cos(dr) > room) dr = Math.max(0.05, Math.asin(MO.clamp((room - side) / len, -1, 1)));
+      const low = len * Math.sin(dr) + side * Math.cos(dr); if (low > room) len *= Math.max(0.2, room / low);
+      U.set(sf, 0, cf); W.set(cf, 0, -sf); D.copy(U).multiplyScalar(Math.cos(dr)).setY(-Math.sin(dr));
+      needles(b, ax, ay, az, D, W, roll, len, len * k, col, [sf * 0.85, 0.45, cf * 0.85]);
+    };
     for (let i = 0; i < T; i++) { const t = i / T, y = y0 + step * i, r = (R0 * Math.pow(1 - t, 0.9) + 0.35 * s) * (0.88 + q() * 0.24), hh = step * 2.3, sh = 0.65 + 0.5 * t;
-      b.add(whorl(i + Math.floor(q() * 4)), 'leaves', xf(x + (q() - 0.5) * 0.15 * s, y + hh * 0.5, z + (q() - 0.5) * 0.15 * s, (q() - 0.5) * 0.1, q() * 6.28, (q() - 0.5) * 0.1, r, hh, r), tint.map((c) => c * sh)); }
+      const g = whorl(i + Math.floor(q() * 4)), cx = x + (q() - 0.5) * 0.15 * s, cy = y + hh * 0.5, cz = z + (q() - 0.5) * 0.15 * s, rx = (q() - 0.5) * 0.1, ry = q() * 6.28;
+      /* the whorl's solid mass is the dark inside of the tree (and most of its shadow); its branches are cards of needles
+         round it, from the trunk out to the whorl's full reach, drooping more on the lower whorls: one lying along the
+         branch, seen from below and above, one on edge, seen from the side, and (not on Low) one more lying beside it. Until December 2026 the
+         whorls were the whole tree, solid cones whose undersides made a flat dark roof */
+      const lw = Math.max(...g.userData.tips.map((e) => e[1])), hv = Math.min(hh * 0.9, (cy - 2.5 * s - 0.62 * r * lw * 0.075) / (0.5 + 0.3 * lw * lw));   // (its lowest tip, tilted, no lower than its needles may go)
+      b.add(g, 'leaves', xf(cx, cy, cz, rx, ry, (q() - 0.5) * 0.1, r * 0.62, hv, r * 0.62), tint.map((c) => c * sh));
+      for (const [th, L] of g.userData.tips) {
+        const f = th + ry, c = sh * (0.75 + qf() * 0.3), len = r * L * (1.1 + qf() * 0.12), dr = 0.32 + 0.3 * (1 - t) + (qf() - 0.5) * 0.16, ax = cx + Math.sin(f) * 0.1, ay = cy + hh * 0.12, az = cz + Math.cos(f) * 0.1;
+        branch(ax, ay, az, f, dr, (qf() - 0.5) * 0.5, len, 0.5, c);
+        branch(ax, ay - 0.05, az, f, dr, 1.57 + (qf() - 0.5) * 0.6, len * 0.92, 0.46, c * 0.9);
+        if (!LOW) branch(ax, ay - 0.1, az, f + (qf() < 0.5 ? -1 : 1) * (0.22 + qf() * 0.12), dr + 0.1, (qf() - 0.5) * 1.2, len * 0.85, 0.53, c * 0.95);
+      }
+    }
     b.add(whorl(3), 'leaves', xf(x, y0 + step * T + 0.9 * s, z, 0, q() * 6.28, 0, 0.35 * s, 1.8 * s, 0.35 * s), tint.map((c) => c * 1.15));
   }
   /* a bush (r its radius): a leafy mass on top and a ring of four or five round it, with leaf cards over them. Its
@@ -400,7 +454,7 @@
       for (let i = 0; i < 10; i++) b.add(new THREE.CylinderGeometry(0.025, 0.03, r, 5), 'planks_dark', m.clone().multiply(xf(0, 0, 0, i / 10 * PI * 2, 0, 0)).multiply(xf(0, r / 2, 0)), 0.8);
       b.add(new THREE.CylinderGeometry(0.1, 0.1, 0.22, 8), 'planks_dark', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)), 0.6); }
     else { b.add(MO.lathe([[0, -wd / 2], [r * 0.82, -wd / 2], [r * 0.96, -wd * 0.36], [r, -wd * 0.15], [r, wd * 0.15], [r * 0.96, wd * 0.36], [r * 0.82, wd / 2], [0, wd / 2]], 16), 'rubber', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)));
-      b.add(MO.lathe([[0, -wd / 2 - 0.02], [r * 0.55, -wd / 2 - 0.02], [r * 0.6, -wd / 2 + 0.03], [r * 0.6, wd / 2 - 0.03], [r * 0.55, wd / 2 + 0.02], [0, wd / 2 + 0.02]], 12), 'paint_grey', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)), 0.7);
+      b.add(MO.lathe([[0, -wd / 2 - 0.02], [r * 0.55, -wd / 2 - 0.02], [r * 0.6, -wd / 2 + 0.03], [r * 0.6, wd / 2 - 0.03], [r * 0.55, wd / 2 + 0.02], [0, wd / 2 + 0.02]], 12), 'paint_field', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)), 0.7);
       b.add(new THREE.CylinderGeometry(0.09, 0.09, wd + 0.1, 8), 'steel_dark', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2))); }
   }
   PR.cart = (b, x, z, ry) => {
@@ -413,8 +467,8 @@
     b.col(0, 0.8, 0, 2.0, 1.6, 3.2, 'wood'); b.at();
   };
   /* a three-ton army truck, nose toward local +Z */
-  PR.truck = (b, x, z, ry, mat) => {
-    mat = mat || 'paint_grey'; b.at(x, 0, z, ry);
+  PR.truck = (b, x, z, ry, mat, o) => {      // o.open: the canvas rolled up at the back, dark inside (a truck you climb into)
+    mat = mat || 'paint_field'; b.at(x, 0, z, ry);
     for (const s of [-1, 1]) { b.box('steel_dark', 0.1, 0.16, 5.6, s * 0.42, 0.72, -0.2, { ch: 0.02 }); wheel(b, xf(s * 0.92, 0.46, 2.0), 0.46, 0.24); wheel(b, xf(s * 0.82, 0.46, -1.9), 0.46, 0.22); wheel(b, xf(s * 1.07, 0.46, -1.9), 0.46, 0.22);
       b.add(MO.extrude([[-0.62, 0], [-0.5, 0.36], [-0.2, 0.52], [0.25, 0.52], [0.55, 0.34], [0.66, 0], [0.56, 0], [0.45, 0.26], [0.2, 0.42], [-0.18, 0.42], [-0.42, 0.28], [-0.52, 0]], 0.34), mat, xf(s * 0.93, 0.62, 2.0, 0, PI / 2 * -1, 0));
       b.cyl('steel_dark', 0.13, 0.13, 0.14, s * 0.62, 1.08, 2.92, { rx: PI / 2, seg: 10 }); b.cyl('glass', 0.06, 0.06, 0.02, s * 0.62, 1.08, 3.0, { rx: PI / 2, seg: 8 });
@@ -427,6 +481,7 @@
     b.box('planks', 2.2, 0.1, 3.6, 0, 1.2, -2.0, { ch: 0.015, col: 0.75 }); b.box('planks', 2.2, 0.55, 0.07, 0, 1.5, -3.78, { ch: 0.012, col: 0.8 }); b.box('planks', 2.2, 0.55, 0.07, 0, 1.5, -0.22, { ch: 0.012, col: 0.8 });
     const arch = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * PI; arch.push([Math.cos(a) * 1.12, Math.sin(a) * 0.85 + 0.5]); } arch.push([-1.12, 0], [1.12, 0]);
     b.add(MO.extrude(arch.slice(0, 11).concat([[-1.12, 0], [1.12, 0]]), 3.5), 'canvas', xf(0, 1.75, -2.0), 0.9);
+    if (o && o.open) b.add(MO.extrude(arch.slice(0, 11).map((p) => [p[0] * 0.9, (p[1] - 0.5) * 0.9 + 0.5]).concat([[-1.0, 0.06], [1.0, 0.06]]), 0.02), 'void', xf(0, 1.75, -3.77));
     b.col(0, 1.3, 1.6, 2.1, 2.6, 3.2, 'metal'); b.col(0, 1.55, -2.0, 2.3, 3.1, 3.7, 'wood');
     b.at();
   };
@@ -494,7 +549,7 @@
      cradle and barrel so the game can slump it when the charge goes off. Built at the origin, facing +Z. */
   PR.flak = () => {
     const group = new THREE.Group(), upper = new THREE.Group(); group.add(upper); upper.position.set(0, 1.05, 0);
-    const b = new MO.Builder(), u = new MO.Builder(), G = 'paint_grey';
+    const b = new MO.Builder(), u = new MO.Builder(), G = 'paint_field';
     for (let i = 0; i < 3; i++) { const a = i * PI * 2 / 3 + PI; b.box(G, 0.22, 0.14, 1.5, Math.sin(a) * 0.8, 0.16, Math.cos(a) * 0.8, { ry: a, ch: 0.03 });
       b.cyl(G, 0.2, 0.24, 0.08, Math.sin(a) * 1.5, 0.05, Math.cos(a) * 1.5, { seg: 10 }); b.cyl('steel_dark', 0.03, 0.03, 0.3, Math.sin(a) * 1.5, 0.2, Math.cos(a) * 1.5, { seg: 6 }); }
     b.cyl(G, 0.58, 0.62, 0.2, 0, 0.3, 0, { seg: 18 }); b.cyl('steel_dark', 0.5, 0.5, 0.06, 0, 0.43, 0, { seg: 18 }); b.cyl(G, 0.2, 0.26, 0.5, 0, 0.7, 0, { seg: 12 });
@@ -803,6 +858,323 @@
     cb.cyl('brass', 0.011, 0.011, 0.11, 0.09, 0.56, 0.24, { seg: 6, rz: 0.9 }); for (const [o, mat] of [[0, 'paint_red'], [0.03, 'paint_dark']]) cb.add(MO.tube([[0.13 + o, 0.58, 0.24], [0.2 + o, 0.5, 0.26], [0.22 + o, 0.36, 0.25]], 0.011, 4), mat);
     b.build(group, { dynamic: true, ao: false }); wb.build(wires, { dynamic: true, ao: false, cast: false }); cb.build(cut, { dynamic: true, ao: false, cast: false }); cut.visible = false;
     return { group: group, r: 0, h: 0, my: PR.DECK + 1.45, blow: () => { wires.visible = false; cut.visible = true; }, mend: () => { wires.visible = true; cut.visible = false; } };
+  };
+
+  // ---- mission 4: the rail yard
+  PR.RAIL = 0.26;      // the top of a rail above the ground
+  /* a straight track from (x0, z0) to (x1, z1): a ballast bed half sunk in the ground, sleepers every 0.68 m and two rails
+     at standard gauge (1.435 m). No collider: all of it is lower than a step. */
+  PR.track = (b, x0, z0, x1, z1) => {
+    const len = hyp(x1 - x0, z1 - z0), dx = (x1 - x0) / len, dz = (z1 - z0) / len, a = Math.atan2(dx, dz);
+    for (let s = 0; s < len - 0.05; s += 20) { const l = Math.min(20, len - s), cx = x0 + dx * (s + l / 2), cz = z0 + dz * (s + l / 2);
+      b.box('stone', 3.4, 0.12, l, cx, 0, cz, { ry: a, ch: 0.05, uv: 2.5, col: 0.4 });
+      for (const k of [-0.72, 0.72]) { const rx = cx + dz * k, rz = cz - dx * k;
+        b.box('steel', 0.07, 0.12, l - 0.02, rx, PR.RAIL - 0.06, rz, { ry: a, ch: 0.012 }); b.box('steel_dark', 0.15, 0.03, l - 0.02, rx, 0.155, rz, { ry: a, ch: 0 }); } }
+    for (let s = 0.34; s < len; s += 0.68) b.box('planks_dark', 2.6, 0.1, 0.24, x0 + dx * s, 0.1, z0 + dz * s, { ry: a + jit(0.04), ch: 0, col: 0.4 + rnd() * 0.25 });
+  };
+  const WR = 0.46, AY = PR.RAIL + WR;      // a wagon's wheel radius; its axle height
+  /* the running gear every wagon shares, in the frame b.at set (the wagon's length along local x, centred): its axles
+     (at axles, else two at half the wheelbase wb either side), each with wheels, axle boxes and leaf springs; the
+     solebars; and at each end a headstock with two buffers and a coupling hook. len: over the headstocks */
+  function gear(b, len, wb, axles) {
+    const sg = LOW ? 12 : 18;
+    for (const ax of axles || [-wb / 2, wb / 2]) {
+      b.cyl('steel_dark', 0.065, 0.065, 1.66, ax, AY, 0, { rx: PI / 2, seg: 6 });
+      for (const s of [-1, 1]) {
+        b.cyl('steel_dark', WR, WR, 0.13, ax, AY, s * 0.75, { rx: PI / 2, seg: sg, col: 1.2 });
+        if (!LOW) b.cyl('steel', WR + 0.03, WR + 0.03, 0.03, ax, AY, s * 0.67, { rx: PI / 2, seg: sg, col: 0.6 });      // the flange, inside (hidden behind the wheel on Low)
+        b.box('steel_dark', 0.34, 0.36, 0.2, ax, AY + 0.05, s * 0.97, { ch: 0.03, col: 1.3 });                 // axle box
+        b.box('steel_dark', 1.6, 0.1, 0.11, ax, AY + 0.33, s * 0.97, { ch: 0.02, col: 1.1 });                  // leaf spring
+        for (const k of [-1, 1]) b.box('steel_dark', 0.06, 0.3, 0.06, ax + k * 0.78, AY + 0.24, s * 0.97, { ch: 0 }); } }
+    for (const s of [-1, 1]) {
+      b.box('steel_dark', len, 0.3, 0.1, 0, 1.15, s * 0.97, { ch: 0.015 });                                    // solebars
+      b.box('paint_red', 0.18, 0.36, 2.72, s * len / 2, 1.12, 0, { ch: 0.02, col: 0.75 });                     // headstocks
+      for (const t of [-1, 1]) { b.cyl('steel_dark', 0.085, 0.11, 0.42, s * (len / 2 + 0.2), 1.08, t * 0.875, { rz: PI / 2, seg: 10 });
+        b.cyl('steel', 0.21, 0.21, 0.05, s * (len / 2 + 0.43), 1.08, t * 0.875, { rz: PI / 2, seg: 14, col: 0.7 }); }      // buffers
+      b.box('steel_dark', 0.38, 0.07, 0.08, s * (len / 2 + 0.17), 1.08, 0, { ch: 0 }); }                       // coupling hook
+  }
+  PR.WAGON = { box: 9.54, tank: 8.74, open: 8.94, flat: 9.74 };      // length over the buffers of each kind (for laying out a rake)
+  /* a covered goods wagon on a track along X, centred at x, z: red-brown boards on a steel frame, a shallow curved roof,
+     a sliding door in each side (o.open: how far the +z one stands open, 0 to 1). 4 m to the top of the roof; the
+     collider is the whole wagon. */
+  PR.boxcar = (b, x, z, o) => {
+    o = o || {}; const L = 8.6, W = 2.76, H = 2.25, y0 = 1.3, mat = o.mat || 'wagon_red', op = o.open || 0, R = 2.6, hw = Math.asin((W / 2 + 0.06) / R), c = 0.8 + rnd() * 0.35;
+    b.at(x, 0, z, o.ry || 0); gear(b, L, 4.5);
+    b.box('planks_dark', L, 0.09, W + 0.04, 0, y0 - 0.03, 0, { ch: 0.01, col: 0.6 });
+    b.box(mat, L - 0.12, H, W, 0, y0 + H / 2, 0, { ch: 0.025, col: c });
+    for (let i = 0; i <= 6; i++) { const px = -L / 2 + 0.12 + i * (L - 0.24) / 6; if (Math.abs(px) < 1.2) continue;
+      for (const s of [-1, 1]) b.box('steel_dark', 0.08, H - 0.04, 0.05, px, y0 + H / 2, s * (W / 2 + 0.02), { ch: 0 }); }
+    for (const s of [-1, 1]) { const d = s > 0 ? op : 0;
+      if (d > 0.05) b.box('void', 1.95 * d, H - 0.22, 0.02, -0.97 + 0.97 * d, y0 + H / 2 - 0.05, s * (W / 2 + 0.01), { ch: 0 });      // the dark inside, where the door has slid away
+      b.box(mat, 2.0, H - 0.1, 0.07, 1.9 * d, y0 + H / 2 - 0.03, s * (W / 2 + 0.065), { ch: 0.02, col: c * 0.88 });
+      for (const k of [-0.68, 0, 0.68]) b.box('steel_dark', 0.06, H - 0.16, 0.03, 1.9 * d + k, y0 + H / 2 - 0.03, s * (W / 2 + 0.11), { ch: 0 });
+      b.box('steel_dark', 4.4, 0.07, 0.07, 0.95, y0 + H - 0.02, s * (W / 2 + 0.11), { ch: 0 }); b.box('steel_dark', 4.4, 0.05, 0.06, 0.95, y0 + 0.08, s * (W / 2 + 0.1), { ch: 0 });
+      b.box('paint_grey', 0.55, 0.34, 0.02, -2.85, y0 + 0.8, s * (W / 2 + 0.035), { ch: 0, col: 1.5 }); }      // the label board
+    const arc = []; for (let i = 0; i <= 8; i++) { const t = -hw + i / 8 * 2 * hw; arc.push([R * Math.sin(t), R * Math.cos(t) - R * Math.cos(hw)]); }
+    for (const s of [-1, 1]) b.add(MO.extrude(arc, 0.06), mat, xf(s * (L / 2 - 0.09), y0 + H, 0, 0, PI / 2, 0), c);      // the ends follow the roof's curve
+    b.add(new THREE.CylinderGeometry(R, R, L + 0.14, LOW ? 10 : 16, 1, true, PI / 2 - hw, 2 * hw), 'paint_dark', xf(0, y0 + H - R * Math.cos(hw) + 0.02, 0, 0, 0, PI / 2), 0.8);
+    b.col(0, (y0 + H + 0.45) / 2, 0, L + 1.0, y0 + H + 0.45, W + 0.22, 'wood');
+    b.at();
+  };
+  /* a tank wagon: a black barrel on saddles with dished ends, two bands, a dome with its lid, handrails along the top and a
+     ladder up the +z side. o.hut: a brakeman's hut at the -x end. o.noCol leaves the collider out (for a tank wagon drawn
+     apart from the map, whose collider the map adds: see tankerBox). */
+  PR.tanker = (b, x, z, o) => {
+    o = o || {}; const L = 7.8, R = 1.06, cy = 1.45 + R, TL = L - (o.hut ? 2.2 : 1.0), tx = o.hut ? 0.6 : 0, mat = o.mat || 'paint_dark', sg = LOW ? 14 : 22, c = o.col || 1;
+    b.at(x, 0, z, o.ry || 0); gear(b, L, 4.0);
+    b.box('steel_dark', L - 0.3, 0.1, 2.0, 0, 1.34, 0, { ch: 0.01 });
+    for (const sx of [-1.7, 1.7]) b.box('steel_dark', 0.32, 0.4, 1.9, sx * (TL / 6) + tx, 1.55, 0, { ch: 0.03 });
+    b.cyl(mat, R, R, TL, tx, cy, 0, { rz: PI / 2, seg: sg, col: c });
+    const cap = new THREE.SphereGeometry(R, sg, 5, 0, PI * 2, 0, PI / 2);
+    for (const s of [-1, 1]) b.add(cap, mat, xf(tx + s * TL / 2, cy, 0, 0, 0, -s * PI / 2, 1, 0.24, 1), c);      // dished ends
+    for (const bx of [-0.22, 0.22]) b.add(new THREE.TorusGeometry(R + 0.01, 0.028, 4, sg), 'steel_dark', xf(tx + bx * TL, cy, 0, 0, PI / 2, 0));      // bands
+    b.cyl(mat, 0.42, 0.44, 0.42, tx, cy + R + 0.08, 0, { seg: 14, col: c }); b.cyl('steel_dark', 0.47, 0.47, 0.07, tx, cy + R + 0.3, 0, { seg: 14 });      // dome, lid
+    b.cyl('steel_dark', 0.07, 0.07, 0.5, tx, cy - R - 0.15, 0, { seg: 8 }); b.box('steel_dark', 0.06, 0.06, 0.7, tx, cy - R - 0.38, 0, { ch: 0 });      // outlet, valve bar
+    for (const s of [-1, 1]) { b.cyl('steel_dark', 0.018, 0.018, TL - 0.6, tx, cy + R * 0.8, s * R * 0.66, { rz: PI / 2, seg: 4 });
+      for (const k of [-1, 0, 1]) b.cyl('steel_dark', 0.016, 0.016, 0.24, tx + k * (TL / 2 - 0.4), cy + R * 0.72, s * R * 0.66, { seg: 4 }); }
+    for (const k of [-0.22, 0.22]) b.box('steel_dark', 0.04, cy - 1.0, 0.04, tx + k, (1.4 + cy + 0.4) / 2, R + 0.13, { ch: 0 });      // ladder
+    for (let i = 0; i < 4; i++) b.box('steel_dark', 0.44, 0.03, 0.03, tx, 1.6 + i * 0.36, R + 0.13, { ch: 0 });
+    if (o.hut) { const hx = -L / 2 + 0.75;
+      b.box('planks_dark', 1.3, 2.2, 2.5, hx, 2.5, 0, { ch: 0.03, col: 0.75 }); b.box('paint_dark', 1.45, 0.08, 2.7, hx, 3.62, 0, { ch: 0.02 });
+      for (const s of [-1, 1]) b.box('void', 0.5, 0.45, 0.02, hx, 2.95, s * 1.26, { ch: 0 });
+      b.box('void', 0.02, 0.45, 0.7, hx - 0.66, 2.95, 0, { ch: 0 }); }
+    if (!o.noCol) PR.tankerBox(b, 0, 0);
+    b.at();
+  };
+  PR.tankerBox = (b, x, z) => b.col(x, 1.95, z, 8.8, 3.9, 2.7, 'metal');      // a tank wagon's collider
+  /* an open wagon: plank sides 1.25 m high on a steel frame; o.load 'coal' heaps coal above the sides */
+  PR.openWagon = (b, x, z, o) => {
+    o = o || {}; const L = 8.0, W = 2.7, y0 = 1.3, H = 1.25, c = 0.75 + rnd() * 0.4;
+    b.at(x, 0, z, o.ry || 0); gear(b, L, 4.2);
+    b.box('planks_dark', L, 0.09, W, 0, y0 - 0.03, 0, { ch: 0.01, col: 0.5 });
+    for (const s of [-1, 1]) { b.box(o.mat || 'planks', L - 0.1, H, 0.09, 0, y0 + H / 2, s * (W / 2 - 0.05), { ch: 0.012, col: 0.6 * c }); b.box(o.mat || 'planks', 0.09, H, W - 0.1, s * (L / 2 - 0.1), y0 + H / 2, 0, { ch: 0.012, col: 0.55 * c });
+      for (let i = 0; i <= 5; i++) b.box('steel_dark', 0.07, H + 0.04, 0.04, -L / 2 + 0.2 + i * (L - 0.4) / 5, y0 + H / 2, s * (W / 2 + 0.01), { ch: 0 }); }
+    if (o.load === 'coal') for (let i = 0; i < 6; i++) b.blob('coal', 0.95 + rnd() * 0.25, -L / 2 + 0.9 + i * (L - 1.8) / 5 + jit(0.3), y0 + H - 0.4, jit(0.35), { i: i, sy: 0.55, col: 0.8 + rnd() * 0.4 });
+    b.col(0, (y0 + H + 0.1) / 2, 0, L + 1.0, y0 + H + 0.1, W + 0.1, 'wood');
+    b.at();
+  };
+  /* a flat wagon with stakes and o.load: 'tarp' (something big under a tarpaulin), 'crates' or 'rails' */
+  PR.flatWagon = (b, x, z, o) => {
+    o = o || {}; const L = 8.8, W = 2.7, y0 = 1.3; let top = y0 + 0.1;
+    b.at(x, 0, z, o.ry || 0); gear(b, L, 5.0);
+    b.box('planks', L, 0.1, W, 0, y0, 0, { ch: 0.012, col: 0.5 });
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) b.box('steel_dark', 0.07, 0.9, 0.07, -L / 2 + 0.6 + i * (L - 1.2) / 3, y0 + 0.45, s * (W / 2 - 0.02), { ch: 0 });
+    if (o.load === 'tarp') { b.add(MO.chamferBox(L - 1.4, 1.7, W - 0.3, 0.42), 'canvas_dark', xf(0, y0 + 0.92, 0), 0.85 + rnd() * 0.3); top = y0 + 1.8;
+      for (const k of [-2.6, 0, 2.6]) b.add(MO.tube([[k, y0 + 0.1, -W / 2 + 0.1], [k, y0 + 1.45, -W / 2 + 0.16], [k + 0.05, y0 + 1.79, 0], [k, y0 + 1.45, W / 2 - 0.16], [k, y0 + 0.1, W / 2 - 0.1]], 0.02, 4), 'burlap', null, 0.6); }
+    else if (o.load === 'crates') { for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) PR.crate(b, -2.7 + i * 2.7, y0 + 0.05, -0.62 + j * 1.24, jit(0.1), 1.05, 'paint_olive'); top = y0 + 0.7; }
+    else if (o.load === 'rails') { for (let i = 0; i < 8; i++) b.box('steel', L - 0.4, 0.12, 0.12, 0, y0 + 0.11 + (i >> 2) * 0.13, -0.6 + (i & 3) * 0.4, { ch: 0.01, col: 0.6 }); top = y0 + 0.4; }
+    b.col(0, top / 2, 0, L + 1.0, top, W + 0.1, 'wood');
+    b.at();
+  };
+  /* a rake of wagons along a track at z, from x0 eastward: kinds is a string, one letter a wagon (b covered, t tank, o
+     open with coal, e empty open, f tarpaulin flat, c crate flat, r rail flat). Returns where the rake ends. */
+  PR.rake = (b, x0, z, kinds) => {
+    let x = x0;
+    for (const k of kinds) { const L = k === 'b' ? PR.WAGON.box : k === 't' ? PR.WAGON.tank : k === 'o' || k === 'e' ? PR.WAGON.open : PR.WAGON.flat, cx = x + L / 2;
+      if (k === 'b') PR.boxcar(b, cx, z, { open: rnd() < 0.2 ? 0.3 + rnd() * 0.6 : 0, ry: rnd() < 0.5 ? PI : 0 });
+      else if (k === 't') PR.tanker(b, cx, z, { ry: rnd() < 0.5 ? PI : 0, mat: rnd() < 0.4 ? 'tank_grey' : 'loco_black' });
+      else if (k === 'o' || k === 'e') PR.openWagon(b, cx, z, { load: k === 'o' ? 'coal' : '', ry: rnd() < 0.5 ? PI : 0 });
+      else PR.flatWagon(b, cx, z, { load: k === 'f' ? 'tarp' : k === 'c' ? 'crates' : 'rails' });
+      x += L; }
+    return x;
+  };
+  /* a steam locomotive and its tender on a track along X, the engine's front toward +x (o.ry: PI turns it round), the
+     middle of the engine at x, z: a boiler with a smokebox, chimney, two domes and smoke deflectors; four coupled axles
+     of red driving wheels with their rods; a pony truck; the cylinders; a cab whose fire door is open (o.fire: it lights
+     the footplate); a tender with coal. 21 m over the buffers. Returns where the chimney top and the cylinders are, for
+     the steam. */
+  PR.loco = (b, x, z, o) => {
+    o = o || {}; const sg = LOW ? 14 : 22, BY = 2.95, BR = 0.86, DR = 0.7, DY = PR.RAIL + DR, BL = 'loco_black', RD = 'paint_red';
+    b.at(x, 0, z, o.ry || 0);
+    for (const s of [-1, 1]) b.box(RD, 11.8, 0.8, 0.06, 0.25, 1.15, s * 0.6, { ch: 0.01, col: 0.8 });      // frames
+    b.box(RD, 0.22, 0.5, 2.9, 6.2, 1.15, 0, { ch: 0.03 });                                                  // buffer beam, buffers
+    for (const t of [-1, 1]) { b.cyl('steel_dark', 0.09, 0.12, 0.42, 6.52, 1.08, t * 0.875, { rz: PI / 2, seg: 10 }); b.cyl('steel', 0.22, 0.22, 0.05, 6.75, 1.08, t * 0.875, { rz: PI / 2, seg: 14, col: 0.7 }); }
+    // the driving wheels: four coupled axles, red centres in steel tyres, each with a counterweight and a crank pin
+    const AXL = [-2.4, -0.8, 0.8, 2.4], CR = 0.3, CA = 0.5, pxo = CR * Math.cos(CA), py = DY + CR * Math.sin(CA);
+    for (const ax of AXL) { b.cyl('steel_dark', 0.08, 0.08, 1.7, ax, DY, 0, { rx: PI / 2, seg: 6 });
+      for (const s of [-1, 1]) {
+        b.cyl('steel_dark', DR, DR, 0.13, ax, DY, s * 0.75, { rx: PI / 2, seg: sg, col: 1.15 });
+        b.cyl(RD, DR - 0.09, DR - 0.09, 0.14, ax, DY, s * 0.75, { rx: PI / 2, seg: sg, col: 0.8 });
+        b.cyl(RD, 0.15, 0.15, 0.2, ax, DY, s * 0.78, { rx: PI / 2, seg: 10, col: 0.9 });
+        b.box(RD, 0.62, 0.22, 0.05, ax - 0.36 * Math.cos(CA), DY - 0.36 * Math.sin(CA), s * 0.83, { rz: CA + PI / 2, ch: 0.02, col: 0.75 });      // counterweight
+        b.cyl('steel', 0.05, 0.05, 0.14, ax + pxo, py, s * 0.86, { rx: PI / 2, seg: 6, col: 0.8 }); } }
+    for (const s of [-1, 1]) {
+      b.box('steel', 4.95, 0.1, 0.05, pxo, py, s * 0.91, { ch: 0.02, col: 0.7 });                                // coupling rod
+      b.cyl(BL, 0.34, 0.34, 0.95, 4.15, 1.2, s * 1.08, { rz: PI / 2, seg: 14 });                                  // cylinder, its covers, the valve chest
+      for (const cx of [3.65, 4.65]) b.cyl('steel_dark', 0.36, 0.36, 0.06, cx, 1.2, s * 1.08, { rz: PI / 2, seg: 14 });
+      b.box(BL, 0.85, 0.34, 0.42, 4.15, 1.7, s * 1.02, { ch: 0.04 });
+      for (const y of [1.08, 1.32]) b.box('steel', 1.0, 0.05, 0.06, 3.15, y, s * 1.0, { ch: 0, col: 0.8 });      // slide bars, crosshead
+      b.box('steel_dark', 0.22, 0.28, 0.12, 3.0, 1.2, s * 1.0, { ch: 0.02 });
+      const mx0 = 3.0, my0 = 1.2, mx1 = 0.8 + pxo, ml = hyp(mx1 - mx0, py - my0);                               // the main rod, to the third axle
+      b.box('steel', ml, 0.11, 0.05, (mx0 + mx1) / 2, (my0 + py) / 2, s * 0.96, { rz: Math.atan2(py - my0, mx1 - mx0), ch: 0.02, col: 0.75 });
+      b.cyl('steel_dark', 0.43, 0.43, 0.12, 5.2, PR.RAIL + 0.43, s * 0.75, { rx: PI / 2, seg: sg });              // pony truck
+      b.box('steel_dark', 8.9, 0.05, 0.42, 1.3, 1.98, s * 1.27, { ch: 0.01 }); b.box(BL, 8.9, 0.22, 0.04, 1.3, 1.86, s * 1.47, { ch: 0.01, col: 0.9 });      // running board, valance
+      b.cyl('steel', 0.016, 0.016, 6.6, 1.6, BY + 0.25, s * (BR + 0.1), { rz: PI / 2, seg: 4, col: 0.7 });         // handrail
+      b.box(BL, 1.7, 1.75, 0.04, 5.25, 3.05, s * 1.3, { ch: 0.01 }); }                                            // smoke deflector
+    // boiler and its bands, smokebox and its door, chimney, domes, safety valves
+    b.cyl(BL, BR, BR, 7.0, 1.1, BY, 0, { rz: PI / 2, seg: sg });
+    for (const bx of [-1.6, 0.2, 2.0, 3.8]) b.add(new THREE.TorusGeometry(BR + 0.008, 0.02, 4, sg), 'steel', xf(bx, BY, 0, 0, PI / 2, 0), 0.7);
+    b.cyl('steel_dark', BR + 0.04, BR + 0.04, 1.4, 5.3, BY, 0, { rz: PI / 2, seg: sg, col: 0.9 });
+    b.add(new THREE.SphereGeometry(BR - 0.06, sg, 5, 0, PI * 2, 0, PI / 2), 'steel_dark', xf(6.0, BY, 0, 0, 0, -PI / 2, 1, 0.16, 1), 0.85);
+    b.box('steel', 0.06, 0.06, 0.8, 6.14, BY, 0, { ch: 0, col: 0.8 });
+    b.cyl('steel_dark', 0.25, 0.3, 0.75, 5.35, BY + BR + 0.3, 0, { seg: 14 }); b.cyl('steel_dark', 0.31, 0.31, 0.06, 5.35, BY + BR + 0.67, 0, { seg: 14 });
+    for (const [dx, r, hh] of [[1.7, 0.42, 0.5], [-0.3, 0.36, 0.42]]) { b.cyl(BL, r, r + 0.04, hh, dx, BY + BR + 0.08, 0, { seg: 14 });
+      b.add(new THREE.SphereGeometry(r, 14, 4, 0, PI * 2, 0, PI / 2), BL, xf(dx, BY + BR + 0.08 + hh / 2, 0, 0, 0, 0, 1, 0.45, 1)); }
+    for (const k of [-0.12, 0.12]) b.cyl('brass', 0.05, 0.05, 0.3, -2.0, BY + BR + 0.12, k, { seg: 8 });
+    // firebox and cab
+    b.box(BL, 1.6, 1.85, 1.9, -3.3, 2.85, 0, { ch: 0.18 });
+    const CX = -4.65;
+    b.box(BL, 0.08, 2.25, 3.0, CX + 0.95, 3.07, 0, { ch: 0.02 });
+    for (const k of [-1, 1]) b.cyl('glass', 0.2, 0.2, 0.02, CX + 1.0, 3.75, k * 1.05, { rz: PI / 2, seg: 12 });
+    for (const s of [-1, 1]) { b.box(BL, 1.9, 1.0, 0.06, CX, 2.45, s * 1.47, { ch: 0.01 }); b.box(BL, 0.45, 1.25, 0.06, CX + 0.72, 3.55, s * 1.47, { ch: 0.01 }); b.box(BL, 0.2, 1.25, 0.06, CX - 0.85, 3.55, s * 1.47, { ch: 0.01 }); }
+    const CRR = 3.2, chw = Math.asin(1.6 / CRR);
+    b.add(new THREE.CylinderGeometry(CRR, CRR, 2.3, 12, 1, true, PI / 2 - chw, 2 * chw), BL, xf(CX - 0.15, 4.2 - CRR * Math.cos(chw), 0, 0, 0, PI / 2), 0.9);
+    b.box('planks_dark', 1.9, 0.06, 2.9, CX, 1.98, 0, { ch: 0, col: 0.5 });
+    b.box('glow_warm', 0.02, 0.3, 0.4, -4.12, 2.5, 0, { ch: 0 });                                                 // the fire door, open
+    for (const t of [-1, 1]) { b.box(BL, 0.2, 0.24, 0.2, 6.28, 1.58, t * 0.9, { ch: 0.02 }); b.box('glow_warm', 0.02, 0.03, 0.12, 6.39, 1.58, t * 0.9, { ch: 0 }); }      // lamps, blacked out to a slit
+    // the tender
+    const TX = -10.4;
+    for (const ax of [-2.7, -1.0, 1.0, 2.7]) { b.cyl('steel_dark', 0.065, 0.065, 1.66, TX + ax, PR.RAIL + 0.5, 0, { rx: PI / 2, seg: 6 });
+      for (const s of [-1, 1]) { b.cyl('steel_dark', 0.5, 0.5, 0.13, TX + ax, PR.RAIL + 0.5, s * 0.75, { rx: PI / 2, seg: sg, col: 1.15 }); b.box('steel_dark', 0.34, 0.36, 0.2, TX + ax, PR.RAIL + 0.55, s * 0.97, { ch: 0.03, col: 1.3 }); } }
+    for (const s of [-1, 1]) { b.box(RD, 7.9, 0.5, 0.08, TX, 1.15, s * 1.0, { ch: 0.02, col: 0.75 }); b.box('steel_dark', 7.6, 0.1, 0.12, TX, 1.32, s * 0.97, { ch: 0.01 }); }
+    b.box(BL, 7.6, 2.05, 2.9, TX, 2.42, 0, { ch: 0.08 });
+    for (const s of [-1, 1]) b.box(BL, 4.6, 0.55, 0.06, TX + 1.3, 3.72, s * 1.42, { ch: 0.01 });
+    b.box(BL, 0.06, 0.55, 2.9, TX - 0.95, 3.72, 0, { ch: 0.01 });
+    for (let i = 0; i < 5; i++) b.blob('coal', 0.92, TX + 3.1 - i * 0.92, 3.5, jit(0.3), { i: i + 2, sy: 0.5, col: 0.9 + rnd() * 0.3 });
+    b.cyl('steel_dark', 0.32, 0.32, 0.2, TX - 2.6, 3.52, 0, { seg: 12 });
+    b.box(RD, 0.22, 0.5, 2.9, TX - 3.95, 1.15, 0, { ch: 0.03 });
+    for (const t of [-1, 1]) { b.cyl('steel_dark', 0.09, 0.12, 0.42, TX - 4.27, 1.08, t * 0.875, { rz: PI / 2, seg: 10 }); b.cyl('steel', 0.22, 0.22, 0.05, TX - 4.5, 1.08, t * 0.875, { rz: PI / 2, seg: 14, col: 0.7 }); }
+    b.col(0.4, 2.3, 0, 12.8, 4.6, 3.1, 'metal'); b.col(TX, 2.0, 0, 8.4, 4.0, 3.0, 'metal');
+    const fp = new THREE.Vector3(-4.5, 2.6, 0).applyMatrix4(b.base); if (o.fire) PR.lights.push({ x: fp.x, y: fp.y, z: fp.z, c: [1, 0.42, 0.12], i: 2.4, d: 8, flicker: true });
+    const out = { chimney: new THREE.Vector3(5.35, BY + BR + 0.75, 0).applyMatrix4(b.base), cyl: [1, -1].map((s) => new THREE.Vector3(4.15, 0.9, s * 1.3).applyMatrix4(b.base)) };
+    b.at(); return out;
+  };
+  /* a signal box: a stone ground floor, a timber upper floor glazed on three sides (o.lit: its lamp is on), a slate roof
+     and an outside stair up the -x end. The windows face +z. */
+  PR.signalBox = (b, x, z, ry, o) => {
+    o = o || {}; const w = 5.2, d = 3.6, h1 = 3.0, h2 = 2.6, N = 4;
+    b.at(x, 0, z, ry || 0);
+    b.box('stone', w, h1, d, 0, h1 / 2, 0, { ch: 0.04 }); b.box('stone', w + 0.14, 0.4, d + 0.14, 0, 0.2, 0, { ch: 0.04, col: 0.8 });
+    for (const k of [-1.5, 0, 1.5]) { b.box('void', 0.6, 0.8, 0.02, k, 1.7, d / 2 + 0.01, { ch: 0 }); for (const q of [-0.15, 0, 0.15]) b.box('steel_dark', 0.03, 0.8, 0.03, k + q, 1.7, d / 2 + 0.03, { ch: 0 }); }
+    b.box('planks_dark', w + 0.3, h2, d + 0.3, 0, h1 + h2 / 2, 0, { ch: 0.03, col: 0.8 });
+    for (let i = 0; i < N; i++) b.box(o.lit && (i === 1 || i === 2) ? 'window_lit' : 'glass', w / N - 0.2, 1.3, 0.02, -w / 2 + (i + 0.5) * w / N, h1 + 1.45, d / 2 + 0.16, { ch: 0 });
+    for (let i = 0; i <= N; i++) b.box('planks_dark', 0.08, 1.42, 0.06, -w / 2 + i * w / N, h1 + 1.45, d / 2 + 0.18, { ch: 0, col: 0.6 });
+    for (const s of [-1, 1]) b.box('glass', 0.02, 1.3, d - 0.5, s * (w / 2 + 0.16), h1 + 1.45, 0, { ch: 0 });
+    b.add(MO.extrude([[-(d + 0.3) / 2, 0], [(d + 0.3) / 2, 0], [0, 1.3]], w + 0.28), 'planks_dark', xf(0, h1 + h2 - 0.01, 0, 0, PI / 2, 0), 0.7);
+    roof(b, w + 0.3, d + 0.3, h1 + h2, 1.3, 'slate', 0.35);
+    const sx = -w / 2 - 0.55;      // the stair, climbing toward -z to a landing by the door
+    for (let i = 0; i < 9; i++) b.box('planks_dark', 0.9, 0.06, 0.3, sx, 0.33 * (i + 1), d / 2 - 0.15 - i * 0.33, { ch: 0, col: 0.65 });
+    for (const k of [-0.45, 0.45]) b.box('planks_dark', 0.06, 0.2, 4.2, sx + k, 1.55, 0.3, { rx: PI / 4, ch: 0, col: 0.5 });
+    b.box('planks_dark', 1.0, 0.08, 1.0, sx, h1, -d / 2 + 0.2, { ch: 0, col: 0.6 }); b.box('planks', 0.06, 2.0, 0.9, -w / 2 - 0.17, h1 + 1.0, -d / 2 + 0.55, { ch: 0.01, col: 0.6 });
+    if (o.lit) { const p = new THREE.Vector3(0, h1 + 1.4, d / 2 + 1.0).applyMatrix4(b.base); PR.lights.push({ x: p.x, y: p.y, z: p.z, c: [1, 0.6, 0.25], i: 2.0, d: 11 }); }
+    b.col(0, (h1 + h2 + 0.8) / 2, 0, w + 0.3, h1 + h2 + 0.8, d + 0.3, 'stone'); b.col(sx, h1 / 2, 0, 1.0, h1, d, 'wood');
+    b.at();
+  };
+  /* a water tower for the engines: a riveted tank on four steel legs with a conical roof, a ladder, and an arm with a
+     leather hose that swings out over the track toward -z. You can walk under it: below the tank only the legs collide. */
+  PR.waterTower = (b, x, z, ry) => {
+    const H = 6.2, R = 2.5, TH = 3.0, sg = LOW ? 16 : 28, br = hyp(3.5, 2.8), ba = Math.atan2(3.5, 2.8);
+    b.at(x, 0, z, ry || 0);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { b.cyl('steel_dark', 0.14, 0.17, H, sx * 1.75, H / 2, sz * 1.75, { seg: 8 }); b.box('concrete', 0.6, 0.3, 0.6, sx * 1.75, 0.15, sz * 1.75, { ch: 0.04 }); b.col(sx * 1.75, H / 2, sz * 1.75, 0.4, H, 0.4, 'metal'); }
+    for (const s of [-1, 1]) for (const y of [1.6, 4.4]) for (const k of [-1, 1]) {      // crossed bracing on every side, two tiers
+      b.box('steel_dark', 0.05, br, 0.05, s * 1.75, y, 0, { rx: k * ba, ch: 0 }); b.box('steel_dark', 0.05, br, 0.05, 0, y, s * 1.75, { rz: k * ba, ch: 0 }); }
+    for (const s of [-1, 1]) { b.box('steel_dark', 3.6, 0.16, 0.12, 0, H - 0.1, s * 1.75, { ch: 0.01 }); b.box('steel_dark', 0.12, 0.16, 3.6, s * 1.75, H - 0.1, 0, { ch: 0.01 }); }
+    b.cyl('paint_dark', R, R, TH, 0, H + TH / 2, 0, { seg: sg, col: 1.2 }); b.cyl('steel_dark', R + 0.06, R + 0.06, 0.12, 0, H + 0.06, 0, { seg: sg });
+    for (const y of [H + 1.0, H + 2.0, H + TH - 0.05]) b.add(new THREE.TorusGeometry(R + 0.006, 0.022, 4, sg), 'steel_dark', xf(0, y, 0, PI / 2, 0, 0));
+    b.add(new THREE.ConeGeometry(R + 0.2, 1.1, sg, 1, true), 'paint_dark', xf(0, H + TH + 0.55, 0), 0.75); b.sph('steel_dark', 0.12, 0, H + TH + 1.12, 0, { seg: 8, seg2: 6 });
+    for (const k of [-0.22, 0.22]) b.box('steel_dark', 0.04, H + TH, 0.04, k, (H + TH) / 2, R + 0.16, { ch: 0 });      // ladder
+    for (let y = 0.35; y < H + TH; y += 0.32) b.box('steel_dark', 0.44, 0.03, 0.03, 0, y, R + 0.16, { ch: 0 });
+    b.cyl('steel_dark', 0.16, 0.16, 1.2, 0, H - 0.6, -R + 0.5, { seg: 8 }); b.cyl('steel_dark', 0.14, 0.14, 3.2, 0, H - 1.2, -R - 1.0, { rx: PI / 2, seg: 8 });      // the arm and its hose
+    b.cyl('rubber', 0.12, 0.1, 1.6, 0, H - 2.0, -R - 2.5, { seg: 8 });
+    b.col(0, H + TH / 2, 0, 2 * R, TH, 2 * R, 'metal');
+    b.at();
+  };
+  /* an engine shed you can fight through: a long hall of stone walls h high, from x0, z0 to x1, z1, under a slate roof with
+     a vent along the ridge, open inside to the roof trusses. open: its openings, [side, centre, width, height], side 'n'
+     (-z), 's' (+z), 'w' (-x) or 'e' (+x), centre in world metres along that wall; a doorway the path grid must get
+     through is at least 2 m wide with its centre on a whole metre. Windows high in the long walls; lamps: [x, z] where a
+     lamp hangs inside. */
+  PR.shed = (b, x0, z0, x1, z1, h, open, lamps) => {
+    const T = 0.5, W = x1 - x0, D = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, rh = D * 0.3;
+    const run = (ax, c, a0, a1, holes) => {
+      const part = (u0, u1, y0, y1, col) => { if (u1 - u0 < 0.02 || y1 - y0 < 0.02) return; const m = (u0 + u1) / 2, l = u1 - u0, cy = (y0 + y1) / 2, hh = y1 - y0;
+        if (ax === 'x') { b.box('stone', l, hh, T, m, cy, c, { ch: 0.02, col: col }); b.col(m, cy, c, l, hh, T, 'stone'); } else { b.box('stone', T, hh, l, c, cy, m, { ch: 0.02, col: col }); b.col(c, cy, m, T, hh, l, 'stone'); } };
+      let at = a0;
+      for (const g of holes.slice().sort((p, q) => p[0] - q[0])) { const g0 = g[0] - g[1] / 2, g1 = g[0] + g[1] / 2; part(at, g0, 0, h); part(g0, g1, g[2], h, 0.9); at = g1;
+        if (ax === 'x') b.box('stone', g[1] + 0.5, 0.3, T + 0.12, g[0], g[2] + 0.15, c, { ch: 0.03, col: 1.2 }); else b.box('stone', T + 0.12, 0.3, g[1] + 0.5, c, g[2] + 0.15, g[0], { ch: 0.03, col: 1.2 }); }      // lintel
+      part(at, a1, 0, h); };
+    const side = (k) => open.filter((q) => q[0] === k).map((q) => q.slice(1)), near = (k, a) => side(k).some((q) => Math.abs(q[0] - a) < q[1] / 2 + 1.6);
+    run('x', z0 + T / 2, x0, x1, side('n')); run('x', z1 - T / 2, x0, x1, side('s'));
+    run('z', x0 + T / 2, z0 + T, z1 - T, side('w')); run('z', x1 - T / 2, z0 + T, z1 - T, side('e'));
+    for (let px = x0 + 2.25; px < x1 - 1; px += 4.5) for (const s of [-1, 1]) { const wz = s < 0 ? z0 : z1;      // pilasters outside; tall windows between them, glazed both faces
+      b.box('stone', 0.6, h, 0.2, px, h / 2, wz + s * 0.1, { ch: 0.03, col: 0.82 });
+      if (px + 2.25 < x1 - 1 && !near(s < 0 ? 'n' : 's', px + 2.25)) for (const f of [s * 0.02, -s * (T + 0.02)]) {
+        b.box('glass', 2.4, 2.4, 0.03, px + 2.25, h - 2.1, wz + f, { ch: 0 });
+        for (const k of [-0.6, 0, 0.6]) b.box('steel_dark', 0.05, 2.4, 0.05, px + 2.25 + k, h - 2.1, wz + f, { ch: 0 });
+        b.box('steel_dark', 2.4, 0.05, 0.05, px + 2.25, h - 2.1, wz + f, { ch: 0 }); } }
+    b.box('concrete_in', W - 2 * T, 0.04, D - 2 * T, cx, 0.02, cz, { ch: 0, col: 0.55 });      // the floor (dry: it is under a roof)
+    b.at(cx, 0, cz, 0);
+    for (let px = -W / 2 + 4.5; px < W / 2 - 1; px += 4.5) { b.box('steel_dark', 0.14, 0.24, D - 0.4, px, h - 0.12, 0, { ch: 0.01 });      // roof trusses
+      for (const s of [-1, 1]) b.box('steel_dark', 0.1, 0.14, hyp(D / 2, rh) - 0.3, px, h + rh / 2 - 0.1, s * D / 4, { rx: s * Math.atan2(rh, D / 2), ch: 0 }); }
+    for (const s of [-1, 1]) b.add(MO.extrude([[-D / 2, 0], [D / 2, 0], [0, rh]], T), 'stone', xf(s * (W / 2 - T / 2), h - 0.01, 0, 0, PI / 2, 0), 0.9);      // gable ends
+    roof(b, W, D, h, rh, 'slate', 0.4);
+    b.box('slate', W - 4, 0.6, 1.4, 0, h + rh + 0.42, 0, { ch: 0.04, col: 0.8 }); b.box('void', W - 4.4, 0.36, 1.5, 0, h + rh + 0.3, 0, { ch: 0 });      // the smoke vent
+    b.at();
+    for (const q of lamps || []) { b.cyl('steel_dark', 0.008, 0.008, 1.5, q[0], h - 0.75, q[1], { seg: 4 }); b.cyl('paint_dark', 0.22, 0.05, 0.14, q[0], h - 1.5, q[1], { seg: 10 }); b.sph('glow_warm', 0.06, q[0], h - 1.58, q[1], { seg: 6, seg2: 4 });
+      PR.lights.push({ x: q[0], y: h - 1.8, z: q[1], c: [1, 0.55, 0.2], i: 2.4, d: 12 }); }
+    b.col(cx, h + rh * 0.3, cz, W, rh * 0.6, D, 'stone');      // the roof stops bullets
+    PR.dry.push({ minX: x0, maxX: x1, minZ: z0, maxZ: z1, maxY: h + rh });
+  };
+  /* the end of a track: a timber beam with two buffers on posts, braced back to the rails. Faces +x. */
+  PR.bufferStop = (b, x, z, ry) => {
+    b.at(x, 0, z, ry || 0);
+    for (const s of [-1, 1]) { b.box('steel_dark', 0.25, 1.2, 0.25, 0, 0.6, s * 0.72, { ch: 0.02 }); b.box('steel_dark', 1.7, 0.16, 0.12, -0.72, 0.6, s * 0.72, { rz: 0.62, ch: 0.01 }); }
+    b.box('paint_red', 0.35, 0.5, 2.6, 0.12, 1.08, 0, { ch: 0.03 });
+    for (const t of [-1, 1]) { b.cyl('steel_dark', 0.1, 0.12, 0.35, 0.45, 1.08, t * 0.875, { rz: PI / 2, seg: 10 }); b.cyl('steel', 0.21, 0.21, 0.05, 0.64, 1.08, t * 0.875, { rz: PI / 2, seg: 14, col: 0.7 }); }
+    b.col(0, 0.7, 0, 1.4, 1.4, 2.8, 'metal');
+    b.at();
+  };
+  /* a fire in a perforated drum on legs, where sentries warm their hands: it burns and lights the ground round it */
+  PR.brazier = (b, x, z) => {
+    b.cyl('steel_dark', 0.28, 0.24, 0.55, x, 0.62, z, { seg: 10 }); for (let i = 0; i < 3; i++) { const a = i / 3 * PI * 2; b.box('steel_dark', 0.04, 0.4, 0.04, x + Math.cos(a) * 0.2, 0.2, z + Math.sin(a) * 0.2, { ch: 0 }); }
+    for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; b.box('glow_red', 0.05, 0.05, 0.02, x + Math.cos(a) * 0.265, 0.55, z + Math.sin(a) * 0.265, { ry: -a + PI / 2, ch: 0 }); }      // coals through the holes
+    b.sph('glow_warm', 0.24, x, 0.9, z, { seg: 8, seg2: 4, sy: 0.35 });
+    PR.fires.push({ x: x, y: 0.95, z: z, s: 0.32 }); PR.lights.push({ x: x, y: 1.4, z: z, c: [1, 0.48, 0.15], i: 2.0, d: 8, flicker: true });
+    b.col(x, 0.45, z, 0.6, 0.9, 0.6, 'metal');
+  };
+  /* old sleepers stacked crosswise, n layers (n = 6 is about knee high): cover */
+  PR.sleeperStack = (b, x, z, ry, n) => {
+    b.at(x, 0, z, ry || 0);
+    for (let i = 0; i < n; i++) for (let j = 0; j < 4; j++) { const alt = i % 2, u = -0.9 + j * 0.6;
+      b.box('planks_dark', alt ? 0.24 : 2.6, 0.14, alt ? 2.6 : 0.24, alt ? u : jit(0.08), 0.07 + i * 0.14, alt ? jit(0.08) : u, { ch: 0.01, ry: jit(0.06), col: 0.35 + rnd() * 0.2 }); }
+    b.col(0, n * 0.07, 0, 2.7, n * 0.14, 2.7, 'wood');
+    b.at();
+  };
+  /* a narrow pile of old sleepers laid lengthwise (along local x), four wide and n deep, against the side of a train:
+     cover you crouch behind, 1.1 m from front to back */
+  PR.sleeperPile = (b, x, z, ry, n) => {
+    b.at(x, 0, z, ry || 0);
+    for (let i = 0; i < n; i++) for (let j = 0; j < 4; j++) { if (i === n - 1 && rnd() < 0.3) continue;
+      b.box('planks_dark', 2.6, 0.15, 0.24, jit(0.12), 0.075 + i * 0.15, -0.39 + j * 0.26, { ch: 0.012, ry: jit(0.03), col: 0.35 + rnd() * 0.2 }); }
+    b.col(0, n * 0.075, 0, 2.75, n * 0.15, 1.1, 'wood');
+    b.at();
+  };
+  /* a heap of coal by the coaling stage, r metres across, held back by a wall of old sleepers on its -z side */
+  PR.coalHeap = (b, x, z, r) => {
+    for (let i = 0; i < 7; i++) { const a = i / 7 * PI * 2, d = i ? r * 0.45 : 0; b.blob('coal', r * (i ? 0.45 : 0.6), x + Math.cos(a) * d, 0.1, z + Math.sin(a) * d, { i: i, sy: 0.55, col: 0.8 + rnd() * 0.4 }); }
+    for (let i = 0; i < 4; i++) b.box('planks_dark', 2 * r + 0.6, 0.24, 0.16, x, 0.12 + i * 0.24, z - r - 0.15, { ch: 0.01, col: 0.4 });
+    b.col(x, 0.6, z, 2 * r, 1.2, 2 * r + 0.4, 'dirt');
+  };
+  /* the satchel charge you set on a tank wagon of the fuel train (the wagon's side is local z = 0, the bag faces +z): explosive
+     in a canvas bag strapped to the frame, a time pencil, the cord running off along the frame to the next. Nothing
+     shows until it is set ("blowing" it here is setting it: see mission.js, targets marked instant). */
+  PR.target.satchel = () => {
+    const group = new THREE.Group(), b = new MO.Builder();
+    b.box('canvas', 0.42, 0.32, 0.16, 0, 1.24, 0.06, { ch: 0.05, col: 0.85 }); b.box('leather_dark', 0.44, 0.04, 0.18, 0, 1.3, 0.06, { ch: 0.006 }); b.box('leather_dark', 0.04, 0.5, 0.17, 0.12, 1.3, 0.05, { ch: 0.006 });
+    b.cyl('brass', 0.012, 0.012, 0.16, -0.08, 1.46, 0.12, { seg: 6 }); b.cyl('paint_red', 0.014, 0.014, 0.05, -0.08, 1.56, 0.12, { seg: 6 });
+    b.add(MO.tube([[-0.16, 1.22, 0.1], [-0.4, 1.1, 0.08], [-1.2, 1.12, 0.03], [-2.4, 1.13, 0.03]], 0.008, 4), 'paint_dark', null, 1);
+    b.build(group, { dynamic: true, ao: false, cast: false }); group.visible = false;
+    return { group: group, r: 0, h: 2.5, my: 2.7, blow: () => { group.visible = true; }, mend: () => { group.visible = false; } };
   };
 
   void jit;

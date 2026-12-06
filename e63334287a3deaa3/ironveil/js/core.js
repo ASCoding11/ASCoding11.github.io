@@ -38,7 +38,7 @@
   const KEY = 'ironveil:save';
   const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const DEF = { quality: 'auto', sens: 1, invertY: false, vol: 0.8, fov: 74, blood: true, keys: /Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'classic', autoReload: true, diff: 'regular',
-    shake: calm ? 'off' : 'full', flash: calm, music: 0.8 };      // (someone whose system asks for reduced motion starts with no camera shake and softer flashes)
+    shake: calm ? 'off' : 'full', flash: calm, music: 0.8, bright: 1 };      // (someone whose system asks for reduced motion starts with no camera shake and softer flashes)
   const S = MO.save = { v: 2, settings: Object.assign({}, DEF), missions: {} };
   try {
     const j = JSON.parse(localStorage.getItem(KEY) || 'null');

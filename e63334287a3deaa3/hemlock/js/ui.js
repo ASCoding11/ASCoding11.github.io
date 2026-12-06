@@ -159,15 +159,18 @@
       h = '<h3>' + L('Beasts') + '</h3>' + ['<b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.',
         '<b>Boars</b> charge anyone who comes close. They cannot turn quickly, so step aside, then strike while they catch their breath.', '<b>Deer</b> run. Their meat is worth the arrow.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else if (p === 4) {
-      h = '<h3>' + L('The arena itself') + '</h3>' + ['<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
+      h = '<h3>' + L('The arena itself') + '</h3>' + ['<b>The arena is watching.</b> Its dangers go where people are, more often to anyone who stays in one place too long (hiding or not) and to fights.', '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
         '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.', '<b>Wildfire.</b> A line of flame, slower than a run. Get ahead of it or into water. Burnt ground is safe.',
         '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.', '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.',
         '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.',
+        '<b>Stampede.</b> Wild oxen charge through in three groups, each down a lane lit on the ground. Step out of the lane, climb, or tuck in right behind a big rock.',
+        '<b>Flash flood.</b> A pond swells into a lake, and a whirlpool opens in the middle: if you swim, its current carries you round, and its eye drags you under. Get to high ground, or up a tree, before the water rises.',
         '<b>Supply crates</b> of good gear drift down a few times a match. Yellow smoke marks where. Do not stand under one.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else {
       h = '<h3>' + L('Staying alive') + '</h3>' + ['A swing must pass through someone to hurt them. Raise your guard as a blade comes in. Raise it at the last moment and you <b>parry</b>: they stagger, and your next cut is quick.',
         'Blocking costs stamina. With none left, your guard breaks.', 'Two swings that meet <b>clash</b>. Nobody is hurt.', 'Sleep at night to rest, somewhere wolves cannot reach.',
-        '<b>Hide</b> by crouching in a thick bush: anyone more than a few steps off walks right past. Moving, or a swing, gives you away.'].map(t => '<p>' + L(t) + '</p>').join('');
+        '<b>Hide</b> by crouching in a thick bush: anyone more than a few steps off walks right past. Moving, or a swing, gives you away.',
+        '<b>Footsteps carry.</b> Running is heard a long way off, walking closer by. Creep up crouched and nobody hears you until you are at their back.'].map(t => '<p>' + L(t) + '</p>').join('');
     }
     // the page scrolls inside the book when it is taller than the screen (a phone held sideways); the buttons stay put
     h = '<div class="pg">' + h + '</div>';
@@ -215,6 +218,17 @@
       }
       ctx.globalAlpha = 0.3; ctx.fillStyle = d.map; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.fill();
       ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.strokeStyle = d.map; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.stroke();
+      if (e.kind === 'herd' && e.waves) {
+        for (const w of e.waves) {
+          if (tm > w.t1) continue;
+          const half = Math.sqrt(Math.max(0, e.r * e.r - w.off * w.off)), ox = e.x - e.uz * w.off, oz = e.z + e.ux * w.off;
+          const x0 = px(ox - e.ux * half), y0 = px(oz - e.uz * half), x1 = px(ox + e.ux * half), y1 = px(oz + e.uz * half), ah = 7, an = Math.atan2(y1 - y0, x1 - x0);
+          ctx.globalAlpha = tm < w.t0 - 4 ? 0.45 : 0.9; ctx.lineWidth = Math.max(3, w.hw * 2 / W.SIZE * S); ctx.strokeStyle = d.map;
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+          ctx.fillStyle = d.map; ctx.beginPath(); ctx.moveTo(x1 + Math.cos(an) * ah, y1 + Math.sin(an) * ah); ctx.lineTo(x1 + Math.cos(an + 2.5) * ah, y1 + Math.sin(an + 2.5) * ah); ctx.lineTo(x1 + Math.cos(an - 2.5) * ah, y1 + Math.sin(an - 2.5) * ah); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      }
       if (e.kind === 'fire') {
         const s = clamp(AR.frontAt(e, tm), -e.r, e.r), half = Math.sqrt(Math.max(0, e.r * e.r - s * s));
         ctx.lineWidth = 3; ctx.strokeStyle = '#ffd24a'; ctx.beginPath();
@@ -250,6 +264,7 @@
   UI.show = function (name) {
     UI.screen = name || '';
     for (const id of ['menu', 'lobby', 'end', 'pause']) $(id).hidden = id !== name;
+    if (name !== 'menu' && UI.lookOpen) $('lookBox').open = false;
     $('loading').hidden = name !== 'loading';
     $('hud').hidden = !!name && name !== 'pause';      // (the end screen says it all itself)
     $('touch').hidden = !HK.isTouch || !!name;
@@ -353,8 +368,11 @@
       const d = HK.Arena.DEF[hz.kind], dist = Math.hypot(hz.x - hp.x, hz.z - hp.z), secs = Math.ceil(hz.ts - tn);
       const inside = hz.kind !== 'pack' && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === hz;
       const far = L('{m} m {dir}', { m: Math.round(Math.max(0, dist - (hz.kind === 'pack' ? 0 : hz.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(hz.x - hp.x, hz.z - hp.z))) });
-      set('hazLine', 'text', L(d.name) + (hz.kind === 'pack' ? (secs > 0 ? ' · ' + far + ' · ' + secs + ' s' : ' · ' + L('on the hunt')) : inside ? ' · ' + L('you are in it') + (secs > 0 ? ' · ' + secs + ' s' : '') : ' · ' + far + (secs > 0 ? ' · ' + secs + ' s' : '')));
-      set('hazLine', 'cls', inside ? 'bad' : '');
+      // a stampede: in the lane of a group still to come (and how long until it gets here), or out of the way
+      const eta = hz.kind === 'herd' ? HK.Arena.herdAt(hz, hp.x, hp.z, tn) : null;
+      if (hz.kind === 'herd' && (eta != null || dist < hz.r)) set('hazLine', 'text', L(d.name) + ' · ' + (eta != null ? L('in its path') + (eta > 0.5 ? ' · ' + Math.ceil(eta) + ' s' : '') : L('out of its path') + (secs > 0 ? ' · ' + secs + ' s' : '')));
+      else set('hazLine', 'text', L(d.name) + (hz.kind === 'pack' ? (secs > 0 ? ' · ' + far + ' · ' + secs + ' s' : ' · ' + L('on the hunt')) : inside ? ' · ' + L('you are in it') + (secs > 0 ? ' · ' + secs + ' s' : '') : ' · ' + (hz.kind === 'flood' && dist < hz.r ? L('on high ground') : far) + (secs > 0 ? ' · ' + secs + ' s' : '')));
+      set('hazLine', 'cls', inside || eta != null ? 'bad' : '');
     } else if ((gf = M.phase === 'play' ? HK.Arena.gift(hp.x, hp.z, tn) : null)) {
       const secs = Math.ceil(gf.ts - tn), under = secs > 0 && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === gf;
       const far = L('{m} m {dir}', { m: Math.round(Math.hypot(gf.x - hp.x, gf.z - hp.z) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(gf.x - hp.x, gf.z - hp.z))) });
@@ -474,6 +492,50 @@
     tog('tRun', 'run'); tog('tCr', 'crouch');
   }
 
+  // ------------------------------------------------------------------ your look (the menu's Your look)
+  // Hair, beard and clothes by name, the colours as swatches. While it is open the rest of the menu steps aside and the
+  // camera comes in on you, standing on a start stone (main.js). What you pick is saved with the settings
+  // (settings.look, core.js) and sent to the room when you join (net.js), so everyone sees you as you chose.
+  const LOOK_NAMES = { h: ['Tousled', 'Long', 'Top knot', 'Cropped', 'Curls', 'Bob', 'Tied back', 'Crest', 'Swept back', 'Bald'], b: ['No beard', 'Stubble', 'Full beard', 'Goatee'], o: ['Tunic', 'Jerkin', 'Vest'] };
+  const LOOK_ROWS = [['h', 'Hair'], ['c', 'Hair colour'], ['k', 'Skin'], ['b', 'Beard'], ['o', 'Clothes']];
+  const hexOf = v => '#' + v.toString(16).padStart(6, '0'), lum = v => 0.3 * (v >> 16 & 255) + 0.59 * (v >> 8 & 255) + 0.11 * (v & 255);
+  // the colours in a sensible order: hair dark to fair, skin fair to dark
+  const swOrder = k => { const a = [...Array(HK.Body.CHOICES[k]).keys()].sort((i, j) => lum(HK.Body.swatch(k, i)) - lum(HK.Body.swatch(k, j))); return k === 'k' ? a.reverse() : a; };
+  const lookIdx = () => { const l = HK.settings.look; return HK.Body.look(0xffffff, l.s, l).idx; };
+  function renderLook() {
+    const idx = lookIdx();
+    $('lookRows').innerHTML = LOOK_ROWS.map(([k, name]) => {
+      const v = idx[k], lab = '<span' + (LOOK_NAMES[k] ? '' : ' class="lc"') + '>' + esc(L(name)) + '</span>';
+      if (!LOOK_NAMES[k]) return lab + '<div class="sws" role="radiogroup" aria-label="' + esc(L(name)) + '">' + swOrder(k).map((i, n) => '<button class="sw' + (i === v ? ' on' : '') + '" data-k="' + k + '" data-v="' + i + '" role="radio" aria-checked="' + (i === v) + '" aria-label="' + esc(L(name)) + ' ' + (n + 1) + '" style="background:' + hexOf(HK.Body.swatch(k, i)) + '"></button>').join('') + '</div>';
+      return lab + '<div class="pick"><button class="ar" data-k="' + k + '" data-d="-1" aria-label="' + esc(L('Previous')) + '">‹</button><b>' + esc(L(LOOK_NAMES[k][v])) + '</b><button class="ar" data-k="' + k + '" data-d="1" aria-label="' + esc(L('Next')) + '">›</button></div>';
+    }).join('');
+  }
+  UI.lookOpen = false;
+  function lookDress(on) {
+    UI.lookOpen = on; $('menu').classList.toggle('dress', on);
+    if (on) { renderLook(); UI.spin = 0; }
+  }
+  function lookPick(e) {
+    const b = e.target.closest('button[data-k]');
+    if (!b) return;
+    const l = HK.settings.look, k = b.dataset.k, n = HK.Body.CHOICES[k], foc = document.activeElement === b;
+    l[k] = b.dataset.v != null ? +b.dataset.v : (lookIdx()[k] + +b.dataset.d + n) % n;
+    HK.Sfx.unlock(); HK.Sfx.play('ui'); HK.saveSettings(); renderLook();
+    if (foc) { const q = $('lookRows').querySelector(b.dataset.v != null ? '[data-k="' + k + '"][data-v="' + l[k] + '"]' : '[data-k="' + k + '"][data-d="' + b.dataset.d + '"]'); if (q) q.focus(); }
+  }
+  // drag the picture (anywhere off the panel) to turn round
+  function lookSpin() {
+    let px = null;
+    const m = $('menu');
+    m.addEventListener('pointerdown', e => { if (UI.lookOpen && e.target === m) { px = e.clientX; try { m.setPointerCapture(e.pointerId); } catch (er) {} } });
+    m.addEventListener('pointermove', e => { if (px == null) return; UI.spin = (UI.spin || 0) + (e.clientX - px) * 0.011; px = e.clientX; });
+    const up = () => { px = null; };
+    m.addEventListener('pointerup', up); m.addEventListener('pointercancel', up);
+  }
+
+  // the line under Graphics when Auto has moved a slow computer to Fast (main.js: G.watchFrames)
+  UI.qualNote = () => { $('sQualNote').hidden = !(HK.settings.quality === 'auto' && HK.settings.autoFast && !HK.isTouch); };
+
   // ------------------------------------------------------------------ set-up
   UI.init = function () {
     const G = HK.Game, s = HK.settings;
@@ -488,7 +550,8 @@
     $('sFlash').addEventListener('change', e => { s.flash = e.target.checked; HK.saveSettings(); });
     $('sAssist').addEventListener('change', e => { s.assist = e.target.checked; HK.saveSettings(); });
     $('sInv').addEventListener('change', e => { s.invertY = e.target.checked; HK.saveSettings(); });
-    $('sQual').addEventListener('change', e => { s.quality = e.target.value; HK.saveSettings(); G.applyQuality(); });
+    $('sQual').addEventListener('change', e => { s.quality = e.target.value; if (s.quality === 'auto') s.autoFast = false; HK.saveSettings(); G.applyQuality(); UI.qualNote(); });
+    UI.qualNote();
     // how good the bots are: one setting, chosen on the menu (solo) or in the lobby (the host's bots)
     for (const id of ['sDiff', 'sDiff2']) {
       $(id).value = HK.BOT_SKILL[s.bots] ? s.bots : 'normal';
@@ -501,6 +564,14 @@
     const click = (id, fn) => $(id).addEventListener('click', () => { HK.Sfx.unlock(); HK.Sfx.play('ui'); fn(); });
     const myName = () => { s.name = $('name').value.trim().slice(0, 14); HK.saveSettings(); return s.name || 'Contender'; };
     click('btnSolo', () => G.startSolo(myName()));
+    // your look
+    $('lookBox').addEventListener('toggle', () => lookDress($('lookBox').open));
+    $('lookRows').addEventListener('click', lookPick);
+    click('btnFace', () => { const l = s.look; Object.assign(l, lookIdx()); l.s = HK.newLookSeed(); HK.saveSettings(); renderLook(); });       // (what the rows show stays)
+    click('btnLookAll', () => { s.look = { s: HK.newLookSeed(), h: -1, c: -1, k: -1, b: -1, o: -1 }; HK.saveSettings(); renderLook(); });
+    click('btnLookDone', () => { $('lookBox').open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && UI.lookOpen && UI.screen === 'menu') $('lookBox').open = false; });
+    lookSpin();
     click('btnJoin', () => { $('menuErr').textContent = ''; G.joinRoom(myName(), $('room').value); });
     $('room').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnJoin').click(); e.stopPropagation(); });
     $('name').addEventListener('keydown', e => e.stopPropagation());
@@ -550,6 +621,7 @@
       if (UI.logOpen) renderLog();
       if (UI.packOpen) renderPack();
       if (UI.mapOpen) drawMap();
+      if (UI.lookOpen) renderLook();
       if (UI.screen === 'lobby' && UI.lobbyArgs) UI.lobby.apply(UI, UI.lobbyArgs);
       if (UI.screen === 'end' && HK.Game.endInfo) UI.end(HK.Game.endInfo[0](), HK.Game.endInfo[1](), !$('btnWatch').hidden);
     });
