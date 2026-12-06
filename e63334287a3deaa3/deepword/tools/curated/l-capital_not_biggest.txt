@@ -8,83 +8,86 @@ list: capital_not_biggest
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
-# The crowd: mostly Americans, so Washington first, then the two capitals everyone learns as a trick question
-# (not Sydney, not Toronto). After that come the other well-known "it isn't the famous city" capitals, then the
-# big countries people check in their heads (China, India), then the capitals only people who learned them know.
-# A closed set of about 45, so nearly all of it is ranked; the bottom of the order is under [gem] and in the
-# notes under [deep].
+# The crowd: mostly Americans, so Washington first (New York is bigger), then the two capitals everyone learns as a
+# trick question (not Sydney, not Toronto). Then the other famous "it isn't the city you think" capitals (not Rio,
+# not Istanbul, not Dubai, not Shanghai, not Mumbai, not Zurich, not Auckland), then Africa and Asia for people who
+# know them, Edinburgh from the British players, and last the capitals only quiz fans know.
+# A set of about fifty, so nearly all of it is ranked; the bottom of the order is under [gem], [lure] and in the
+# note under [deep].
 Washington
 Canberra
 Ottawa
 --- 3
 Brasilia
 Ankara
-Wellington
-Bern
+Abu Dhabi
 Beijing
 New Delhi
-Abu Dhabi
+Bern
+Wellington
 --- 10
 Pretoria
-Hanoi
 Abuja
-Rabat
 Islamabad
-Cape Town
 Edinburgh
+Hanoi
+Rabat
+Cape Town
 Manila
 La Paz
+Sucre
 Quito
 Dodoma
-Sucre
-Yamoussoukro
+Belmopan
 Valletta
 Vaduz
-Belmopan
-Yaounde
 San Marino
-Port of Spain
+Yaounde
 Porto-Novo
---- 30
+Port of Spain
 Banjul
+--- 30
 Malabo
 Mbabane
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
-# The two show-off capitals of every geography quiz: the empty new capital of Myanmar and the renamed one of
-# Kazakhstan.
+# The three show-off capitals of every geography quiz: Myanmar's empty new capital, Kazakhstan's renamed one and
+# the Ivory Coast's basilica town. (The blind test's writers picked the same three.)
 Naypyidaw
 Astana
+Yamoussoukro
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
-# South Africa's third capital, Sri Lanka's official one (not Colombo), and Palau's, the least populated
-# capital of any country.
+# South Africa's third capital (its courts), Sri Lanka's official capital next door to Colombo, Palau's capitol in
+# the jungle (the smallest capital of any country) and Burundi's capital since 2019 (Bujumbura is far bigger).
 Bloemfontein
 Sri Jayawardenepura Kotte
 Ngerulmud
+Gitega
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
-# Nothing to list. Deep without a line: Gitega and Palikir (weight 2), and the adds Lobamba, Yaren, Taipei and
-# Ciudad de la Paz. With the three gems that is nine deep answers, a fifth of the set.
+# No line needed. Deep without one: Palikir (weight 2) and the adds Lobamba, Yaren, Taipei, Ciudad de la Paz,
+# Brussels, Putrajaya and Cetinje.
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 # --- capitals the list left out
 # South Africa has three capitals and Johannesburg is bigger than all of them.
-Cape Town
+Cape Town|Capetown
 Bloemfontein|Bloemfontain|Bloemfontien|Blomfontein|Mangaung
-# Ecuador: Guayaquil is bigger (2022 census).
+# Ecuador: Guayaquil has always been the bigger city (the 2022 census put Quito's wider district just ahead, so
+# Quito is ranked low rather than left out).
 Quito
 # The Gambia: Serekunda is many times bigger.
 Banjul
 # Sri Lanka's official capital, next door to the much bigger Colombo.
-Sri Jayawardenepura Kotte|Kotte|Sri Jayawardenepura|Jayawardenepura Kotte|Jayawardenepura|Sri Jayewardenepura Kotte|Sri Jayawardenapura Kotte|Sri Jayawardenapura
-# Eswatini's royal and legislative capital (Mbabane is the administrative one; Manzini is the biggest town).
+Sri Jayawardenepura Kotte|Kotte|Sri Jayawardenepura|Jayawardenepura Kotte|Jayawardenepura|Sri Jayewardenepura Kotte|Sri Jayewardenepura|Sri Jayawardenapura Kotte|Sri Jayawardenapura
+# Eswatini's royal and legislative capital (Mbabane is the administrative one; Manzini is about as big).
 Lobamba
 # Scotland is a country (the game's own Europe list accepts it) and Glasgow is bigger.
 Edinburgh|Edinborough|Edinburg
@@ -92,14 +95,27 @@ Edinburgh|Edinborough|Edinburg
 Yaren|Yaren District
 # Taiwan (the game's Asia list accepts it): New Taipei, Taichung and Kaohsiung all have more people.
 Taipei|Taibei
-# Equatorial Guinea's new capital on the mainland (named capital in January 2026); Bata is the biggest city.
+# Equatorial Guinea's new capital on the mainland, which the government is moving to; Bata is the biggest city.
 Ciudad de la Paz|Oyala|Djibloho
+# Belgium: the constitution makes the City of Brussels the capital, and that city (about 200,000 people) is much
+# smaller than Antwerp (over half a million), the same reason Manila counts next to Quezon City.
+Brussels|Bruxelles|Brussel|City of Brussels
+# Malaysia: Putrajaya is the administrative capital (the prime minister, the ministries and the top courts), a
+# planned town far smaller than Kuala Lumpur.
+Putrajaya
+# Montenegro: the constitution names Cetinje its Old Royal Capital; Podgorica is the capital and far bigger.
+Cetinje
+# Left out on purpose: The Hague (the seat of government, but famously not the capital), Sejong (South Korea's
+# courts ruled that Seoul stays the capital), Aden and Port Sudan (wartime seats of government), Nusantara and
+# Egypt's New Administrative Capital (not the official capital yet), Bonn and every other former capital, and state
+# capitals such as Albany or Sacramento (the question says "its country's").
 # --- other names people use for answers the list has
 Washington|District of Columbia
 Bern|Berna
 Beijing|Pekin
 New Delhi|Nueva Delhi
 Pretoria|Tshwane
+Manila|City of Manila|Manila City
 Yamoussoukro|Yamusukro|Yamasukro
 Valletta|La Valletta|La Valeta
 San Marino|City of San Marino|San Marino City|Citta di San Marino
@@ -109,8 +125,10 @@ Naypyidaw|Nay Pyi Daw
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-# Nothing: every answer here was written by hand.
+# Nothing: every answer here was written by hand or added above.
 
 [show]
 # A better name to show for an answer: answer|Shown Name
 Washington|Washington, D.C.
+Brasilia|Brasília
+Yaounde|Yaoundé

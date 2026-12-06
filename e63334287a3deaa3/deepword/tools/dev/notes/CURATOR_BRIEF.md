@@ -73,9 +73,9 @@ lines come first, then the list's. Sections allowed: [said], [lure], [gem], [dee
 `[add]` makes an answer count for THIS question whatever its filter says (a list answer by any spelling, or a new
 `Shown Name|spelling` which also joins the list); `[drop]` removes an answer the filter lets through that is wrong
 for this question. Use them wherever a filter is a hand-written set of names ("tropical fruit", "sport on wheels",
-"drink served hot"): that is where right answers are refused most. The tools copy you use may still refuse these
-two sections in a prompt file for the first hour (the update is being installed): write them anyway and say so in
-your report.
+"drink served hot"): that is where right answers are refused most. The tools now accept both sections in a prompt
+file: `check` prints "N answers: F through the filter, A added, D dropped" for each prompt, and probe.js and the
+one-line node test see them (the test reads the bank without your adds, so an [add] shows only in check and probe).
 
 ## The file and the commands (run from /tmp/claude-0/s/899252238317/scratchpad/cur-env, as the guide says)
 ```
@@ -137,6 +137,30 @@ dropped spelling is refused from then on unless you add it back as its own answe
    there: `[add]` the missing members in the prompt file (sapodilla, ackee for a tropical fruit) and give the
    other names as spellings in the list file (`dragon fruit|pitaya`, `starfruit|carambola`).
 10. Hundreds of adds typed in one go without `check` in between. Add fifty, check, read the bands, go on.
+
+## Problems the lead has fixed or is fixing in the game itself (do not work around them in your files)
+Earlier curators reported these. Rank and add as if they were fixed, and do not report them again (report only new
+kinds of problem). Items marked FIXED already work in the tools you run from cur-env.
+1. The automatic guess turning one real thing into another (Iceland read as Ireland, Australia as Austria, South
+   America as South Africa, money as monkey). FIXED in the game: a well-known name that is an answer of the same kind
+   elsewhere is no longer guessed into a different answer; the player gets a "Did you mean" button. It is worked out
+   when the curated files are applied, so probe.js and check do not show it yet. Do NOT leave a real answer off the
+   said list, add odd drops or remove helpful spellings to stop such a guess.
+2. FIXED: place answers with the state or country after them ("Houston Texas", "Pompeii, Italy", "Paris France",
+   "Austin TX USA") count on geography questions. Do not add those as spellings.
+3. FIXED: "Isle of Man", "Island of Crete" and "Sahara Desert" are read with "isle of", "island of" and "desert"
+   taken off, as mount, lake, river and island already were. Add the bare name where it is missing (Gobi for Gobi
+   Desert), not the long forms.
+4. FIXED: no plural is made from a two-letter spelling ("gas" is no longer GA, Georgia). Postal codes are safe.
+5. FIXED: the school-safe check no longer refuses Bras d'Or Lake, Lake Fagnano, Lake Faguibine, Erta Ale, Negros, Rio
+   Negro, Negro River, cockatiel or Emily Dickinson: add them where they belong. Name any other innocent name it
+   refuses in your report.
+6. FIXED: moving a spelling from one answer to another: `[drop] wrong answer|spelling`, then `[add] right
+   answer|spelling` (or `[add] Right Name|spelling` for a new answer), in the same file. If a file has a comment
+   saying a spelling "cannot be moved" (Salt Lake under Moses Lake, Orange under Jefferson, Indio under Indian
+   Wells, US dollar under United States dollar), move it now and delete the comment.
+7. Bare data names that are ordinary words ("heaven", "wild", "club" counting as lakes): the next build stops making
+   them. Drop the ones you see as spellings (`Heaven Lake|heaven`); that is harmless after the fix.
 
 ## What to report when you finish a list
 The last line of `check` for your lists (0 REFUSED) and each warning you left, with the reason; how many said

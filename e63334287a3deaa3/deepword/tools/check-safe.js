@@ -14,19 +14,25 @@
 'use strict';
 const path = require('path');
 const { on, look, HARD } = require('./blocklist.js');
-// innocent names the rules catch (birds, places, foods): exact normalised spellings
+// innocent names the rules catch (birds, places, foods): exact normalised spellings. build.js reads this set too,
+// so a data row with one of these names is kept (its own rules are stricter: they also drop alcohol words)
 const ALLOW = new Set([
   // animals
   'blue tit', 'great tit', 'coal tit', 'marsh tit', 'willow tit', 'crested tit', 'long tailed tit', 'penduline tit', 'tit', 'titmouse',
   'booby', 'blue footed booby', 'red footed booby', 'brown booby', 'masked booby', 'sperm whale', 'pygmy sperm whale', 'dwarf sperm whale', 'sperm',
-  'horny toad', 'maine coon', 'cockatoo', 'cock of the rock', 'woodcock',
+  'horny toad', 'maine coon', 'cockatoo', 'cock of the rock', 'woodcock', 'cockatiel', 'cockatiels',
   // food
   'pasta fagioli', 'pasta e fagioli', 'fagioli', 'fagottini', 'fagottini pasta', 'cock a leekie', 'hoe cake', 'dicks drive in',
+  'shitake', 'shitake mushroom', 'shitake mushrooms',
   // places
   'rio negro', 'fagradalsfjall', 'mount fagradalsfjall', 'fagradalsfjall a reykjanesi', 'wankhede', 'wankhede stadium', 'scunthorpe',
+  'negro river', 'rio negro province', 'negros', 'negros island', 'bras d or lake', 'bras d or', 'bras dor lake', 'lake bras d or',
+  'lake faguibine', 'faguibine', 'lake fagnano', 'fagnano', 'erta ale', 'penistone',
+  // people
+  'emily dickinson', 'dickinson', 'angie dickinson', 'bruce dickinson',
   // everyday words and names
   'hoe', 'hoes', 'tinder', 'weed', 'butt', 'buttocks', 'butt kicks', 'rectum', 'bra', 'joint pain', 'wire stripper', 'trivia crack',
-  'crack the whip', 'honky tonk', 'bing bong', 'isis', 'holocaust'
+  'crack the whip', 'honky tonk', 'bing bong', 'isis', 'holocaust', 'analgesic', 'analgesics'
 ]);
 // true when a normalised name breaks the rule (and isn't one of the innocent names above)
 const flagged = n => !!n && !ALLOW.has(n) && (on(HARD, n) || look(n));
@@ -52,7 +58,7 @@ if (require.main === module) {
   for (const k in g.MORE) for (const j in g.MORE[k]) { files++; scan('bank ' + k + ' tail ' + j, g.MORE[k][j], ';'); }
   for (const k in g.RANK) {
     const r = g.RANK[k] || {};
-    for (const f of ['a', 's', 'l', 'g', 'x', 'd']) if (typeof r[f] === 'string') scan('bank ' + k + ' curated ' + f, r[f], ';');
+    for (const f of ['a', 's', 'l', 'g', 'x', 'd', 'q']) if (typeof r[f] === 'string') scan('bank ' + k + ' curated ' + f, r[f], ';');
     if (r.n && typeof r.n === 'object') scan('bank ' + k + ' curated shown names', Object.keys(r.n).map(x => x + '|' + r.n[x]).join(';'), ';');
     // a prompt's own part: its said, lure, gem and deep lines, and the answers it lets in (a) and takes out (d)
     if (r.p && typeof r.p === 'object') for (const i in r.p) for (const f of ['s', 'l', 'g', 'x', 'a', 'd']) if (r.p[i] && typeof r.p[i][f] === 'string') scan('bank ' + k + ' curated prompt ' + i + ' ' + f, r.p[i][f], ';');

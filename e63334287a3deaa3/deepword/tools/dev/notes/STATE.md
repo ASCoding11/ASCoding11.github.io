@@ -45,3 +45,24 @@ Finished before the stop (reports in notes/agent-reports.json):
 - A4 FAILED part-way: page side (rankData a/d, entriesOf adds/drops, ES plural rule) is in index.html and parses; curate.js has 196 changed lines, state unknown -> must be finished and reviewed
 - sources:words FAILED part-way: tools/sources-words.js exists, unfinished
 - resume any curate run: Workflow({scriptPath: <workflows/deepword-curate-...js>, resumeFromRunId: <run>, args: <same>}) replays finished agents from cache
+
+## 2026-12-06 00:40-01:30 UTC: restarted
+- RESUMED all 10 wave-1a curate runs (same run ids and args; new task ids wk9r6udeo wt0xlipww wxd3hno3o wye6uj761
+  wyic49iv6 w1oqkmjx6 w2a8fhfy7 wnpz0ol0m wg1ul78es w80ult1wh): finished curators replay, the rest and every verify run
+- sources continuation (culture + words, continue from the partial files) w71fq5pns wf_4a1b016a-a08
+- A4: DONE and tested end to end (cur-a4 test files: tropical fruit takes sapodilla/ackee/quenepa, refuses kiwi;
+  sport on wheels takes go-karting/soapbox derby, drops triathlon). Moving a spelling between answers works.
+- cur-env tools refreshed (index.html, curate.js, check-safe.js, check-scores.js, guard.js; bank unchanged)
+- engine fixes (index.html region), all with tests (tests-core/t11-guard-places.js; t0 t3 t4 t5 t7 t8 t11 pass on
+  strip/ = repo with no curated part):
+  * guard names: tools/guard.js; curate.js apply writes each list's q (names guess() leaves alone: a well-known
+    name that is an answer of the same kind in some list, 1-2 edits from a known answer). cur-env bank: 6,126
+    names in 421 lists, 53 KB. Iceland/Australia/South America/Marco/Money get a button; Franc/Germane still fixed.
+  * "Houston Texas", "Paris, France", "Austin TX USA" on geography prompts (placeOnly, quals())
+  * STRIP2: isle of / island of / desert (also on top of STRIP: "Mount Escalante Desert")
+  * plurals only cut back to 3+ letters ("gas" is not GA)
+  * t8-compat updated for the two intended plural changes
+- blocklist: check-safe ALLOW gained Bras d'Or, Fagnano, Faguibine, Erta Ale, Negros, Negro River, cockatiel,
+  Emily Dickinson, shitake, analgesic...; build.js now honours ALLOW (it did not before: cockatiel was dropped)
+- CURATOR_BRIEF.md: "Problems the lead has fixed" section (curators told not to work around them)
+- TODO from the nature report (nature-report.txt): T table wrong ids in build.js, safety/pageviews, sciences drops

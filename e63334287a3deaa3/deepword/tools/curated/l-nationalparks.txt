@@ -8,8 +8,9 @@ list: nationalparks
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
-# The crowd is mostly American, with some players from the UK and elsewhere: the big three, then the parks people
-# have been to or seen on a road-trip list, with Banff, the Serengeti and the best-known British parks mixed in.
+# The crowd is mostly American: the big three, then the parks families visit and road-trip lists repeat. The British
+# players' first picks (the Lake District, the Peak District, Snowdonia) and the famous foreign names (Banff, the
+# Serengeti) sit among them at about the rate a few hundred players would type them.
 yellowstone
 yosemite
 grand canyon
@@ -23,64 +24,63 @@ acadia
 joshua tree
 --- 10
 arches
-death valley
-sequoia
 grand teton
+death valley
+lake district
+sequoia
 bryce canyon
 denali
 olympic
 redwood
-banff
 mount rainier
+banff
+peak district
 badlands
 shenandoah
-lake district
 serengeti
 crater lake
-peak district
-carlsbad caverns
 hawaii volcanoes
-# "Volcanoes National Park" is how most people name the Hawaiian park; the bank reads it as Rwanda's park of that
-# name (see the note at the end of this section), so that one sits right here
+# "Volcanoes National Park" typed in full is the Rwandan gorilla park's real name, but most players who type it mean
+# Hawaii's park, so it sits next to that one and scores the same. (Bare "volcanoes" now counts as Hawaii's park.)
 volcanoes national park
-canyonlands
+carlsbad caverns
+snowdonia
 --- 30
 # From here on everything scores 70: parks an ordinary player knows but few type.
+canyonlands
 big bend
 mammoth cave
 kruger
 mesa verde
-snowdonia
+jasper
+kings canyon
 hot springs
 capitol reef
 glacier bay
-kings canyon
 haleakala
 petrified forest
-jasper
+yorkshire dales
+dartmoor
 saguaro
 white sands
 great sand dunes
-yorkshire dales
-gateway arch
-indiana dunes
-dartmoor
-cuyahoga valley
 galapagos
 new forest
-# the data has the New Forest twice (with and without "National Park"): both lines, so both score the same
-new forest national park
 kilimanjaro
+gateway arch
+indiana dunes
 cairngorms
+cuyahoga valley
 north cascades
 channel islands
 katmai
 kenai fjords
 exmoor
+loch lomond
+brecon beacons
 lassen volcanic
 theodore roosevelt
 new river gorge
-brecon beacons
 biscayne
 virgin islands
 wind cave
@@ -89,25 +89,19 @@ isle royale
 congaree
 north york moors
 northumberland
-loch lomond
 pembrokeshire coast
 broads
-# Typed words that the bank reads as another park than the player means; an [add] cannot move a spelling that
-# already belongs to an answer, so these sit on the said list to score about what the park the player meant
-# would score: "Volcanoes" (meant: Hawaii Volcanoes; read as Rwanda's Volcanoes National Park, placed above),
-# "Cascades" (meant: North Cascades; read as Cascade National Park in New South Wales) and "the Lakes" (meant:
-# the Lake District; read as The Lakes National Park in Victoria).
-cascade national park
-lakes national park
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
-# The two "least visited" parks every trivia fan reaches for.
+# The remote, least-visited parks that trivia fans reach for when they want a rare one.
 gates of the arctic
 dry tortugas
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The largest US park, Arctic sand dunes, a sheer Colorado gorge, Patagonia's towers, Croatia's waterfall lakes,
+# Australia's rock-art park, the dragons' islands and New Zealand's fjords.
 kobuk valley
 wrangell st elias
 black canyon of the gunnison
@@ -120,6 +114,8 @@ fiordland
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
+# (none: every hand-written answer of weight 3-5 is on the said list; pinnacles, great basin, voyageurs, american
+# samoa, lake clark and guadalupe mountains are weight 1 and stay deep at 90)
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
@@ -152,7 +148,7 @@ glacier bay|glacier bay national park
 katmai|katmai national park
 gates of the arctic|gates of the arctic national park|gates of arctic
 hot springs|hot springs arkansas
-hawaii volcanoes|hawaiian volcanoes|hawaiian volcanoes national park
+hawaii volcanoes|hawaiian volcanoes|hawaiian volcanoes national park|volcanoes
 joshua tree|j tree|jtree
 #
 # --- Britain and Ireland
@@ -256,7 +252,8 @@ Aiguestortes i Estany de Sant Maurici National Park|aiguestortes|aiguestortes na
 Parnassos National Park|parnassos|parnassus|parnassus national park
 Parnitha National Park|parnitha
 tatra national park|high tatras
-dolomiti bellunesi national park|dolomites|belluno dolomites|dolomites national park
+# not bare "dolomites": the range as a whole is not a national park
+dolomiti bellunesi national park|belluno dolomites|dolomites national park
 ordesa y monte perdido national park|ordesa|ordesa national park
 peneda geres national park|geres
 samaria national park|samaria gorge
@@ -265,7 +262,7 @@ national marine park of zakynthos|zakynthos|zakynthos national marine park
 thethi national park|theth|theth national park
 valbona valley|valbona|valbona valley national park|valbona national park
 northeast greenland national park|greenland national park
-olympus national park|mount olympus national park
+olympus national park|mount olympus national park|mount olympus|olympus|oros olympos
 # plain-letter spellings of names whose special letters the game cannot fold (ł, ø, æ, đ, ı)
 Białowieża National Park|bialowieza national park|bialowieza|bialowieza forest
 Slovincian National Park|slowinski national park|slowinski
@@ -314,6 +311,43 @@ archipielago de los roques national park|los roques|los roques national park
 sumidero canyon national park|canon del sumidero|sumidero
 sierra nevada del cocuy|cocuy|cocuy national park
 bahia de loreto national park|loreto bay
+#
+# --- spellings moved here from other answers (each is dropped from the wrong answer under [drop])
+# bare "cascade(s)" is what Americans type for North Cascades, not the small park in New South Wales
+north cascades|cascade|cascades
+# "the Lakes" is the everyday British name for the Lake District, not the park in Victoria
+lake district|lakes
+# the data had the New Forest twice; the second entry's name is now a spelling of the first
+new forest|new forest national park
+# Australia's Kings Canyon is in Watarrka National Park: its own answer, not the Californian park
+Watarrka National Park|watarrka|watarrka np
+#
+# --- misspellings the automatic guess does not catch
+dartmoor|dartmore
+exmoor|exmore
+voyageurs|voyagers|voyagers national park
+crater lake|crater lake park
+#
+# --- short names for parks the data has only in full
+Rouge National Urban Park|rouge park|rouge national park
+Nááts'ihch'oh National Park Reserve|naatsihchoh|naats ihch oh|naatsihchoh national park
+Thaidene Nëné National Park Reserve|thaidene nene|thaidene nene national park
+Noel Kempff Mercado National Park|noel kempff|noel kempff national park
+Christoffelpark|christoffel|christoffel national park
+Exuma Cays Land and Sea Park|exuma cays|exuma cays park
+#
+# --- real national parks the data is missing
+Kellerwald-Edersee National Park|kellerwald|kellerwald edersee|kellerwald national park
+De Biesbosch National Park|biesbosch|de biesbosch|biesbosch national park
+La Maddalena Archipelago National Park|la maddalena|maddalena archipelago|la maddalena national park
+Gran Sasso and Monti della Laga National Park|gran sasso|gran sasso national park|gran sasso e monti della laga
+Monti Sibillini National Park|sibillini|monti sibillini|sibillini national park
+Atlantic Islands of Galicia National Park|islas atlanticas|islas atlanticas de galicia|atlantic islands of galicia
+Islas Marietas National Park|islas marietas|marietas|marieta islands|marietas islands
+Revillagigedo National Park|revillagigedo|revillagigedo islands
+Grutas de Cacahuamilpa National Park|cacahuamilpa|grutas de cacahuamilpa|cacahuamilpa caves
+Köprülü Canyon National Park|koprulu canyon|koprulu kanyon|koprulu kanyon national park
+Ciénaga de Zapata National Park|cienaga de zapata|zapata swamp|zapata swamp national park|zapata national park
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
@@ -360,8 +394,39 @@ Taunton National Park|taunton
 Delft National Park|delft
 Sanjay National Park|sanjay
 Ayub National Park|ayub
+# spellings that belong to another park (moved under [add])
+Volcanoes National Park|volcanoes
+Cascade National Park|cascade
+The Lakes National Park|lakes
+kings canyon|watarrka national park|watarrka|watarrka np
+# the same park twice: merged into New Forest and into Olympus National Park under [add]
+New Forest National Park
+Mount Olympus
+# Park Service codes and joke names that are ordinary words: typing "cave", "care" or "ever" is not naming a park
+yellowstone|yell
+everglades|ever
+carlsbad caverns|cave
+capitol reef|care
+haleakala|hale
+gateway arch|jeff
+death valley|hottest place in the world
+# bare everyday words that the data made into spellings of small parks (the full names still count)
+Southwest National Park|southwest|south west
+Sundown National Park|sundown
+Nightcap National Park|nightcap
+Meerkat National Park|meerkat
 
 [show]
 # A better name to show for an answer: answer|Shown Name
 kanha tiger reserve|Kanha National Park
-mount olympus|Mount Olympus (Olympus National Park)
+new forest|New Forest National Park
+glenveagh|Glenveagh National Park
+jiuzhaigou|Jiuzhaigou National Park
+paklenica|Paklenica National Park
+coiba|Coiba National Park
+qumran|Qumran National Park
+monfrague|Monfragüe National Park
+yangmingshan|Yangmingshan National Park
+tanjung puting|Tanjung Puting National Park
+thingvellir|Þingvellir National Park
+nyungwe|Nyungwe National Park

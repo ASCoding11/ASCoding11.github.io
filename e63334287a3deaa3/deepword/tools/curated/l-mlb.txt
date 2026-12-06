@@ -9,9 +9,12 @@ list: mlb
 # said list (the least-said of them still scores 50: it is place 30 of a question most players can answer). The
 # deep end is baseball's past: the Expos are the one old name ordinary fans still say (place 31), and everything
 # older (the Senators, the Browns, the Pilots, the 1800s clubs) is the Abyss.
-# A name is its own answer when the club itself was a different one in people's heads (Expos, Senators, Browns,
-# Highlanders, Robins); the same nickname in the same place is a spelling of today's club (Indians, Devil Rays,
-# Florida Marlins, Anaheim Angels), as prompts.js already had it.
+# A name is its own answer when the club went by a different nickname (Expos, Senators, Browns, Highlanders,
+# Robins, Colt .45s); the same nickname is a spelling of today's club wherever it played, as prompts.js already
+# had it for the Brooklyn Dodgers, Florida Marlins, Anaheim Angels and Devil Rays (and Indians, kept as Guardians).
+# So the Boston and Milwaukee Braves, the Philadelphia and Kansas City Athletics, the California Angels and the
+# baseball New York Giants are spellings of today's Braves, Athletics, Angels and Giants: the data had them as
+# answers of their own, which paid 90 for "New York Giants" typed by someone thinking of the football team.
 
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
@@ -63,13 +66,17 @@ expos
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
 # Old clubs a keen fan can name: Washington's two teams that left town, the St. Louis team that became the
-# Orioles, Seattle's one-year club, Houston's first name, the Yankees' first name, and the worst team ever fielded.
+# Orioles, Seattle's one-year club, the Yankees' first name, the worst team ever fielded (20 wins, 134 losses in
+# 1899), and the two best-known Negro Leagues clubs (Jackie Robinson's and Satchel Paige's Monarchs, Josh Gibson's
+# Grays), whose seasons of 1920 to 1948 Major League Baseball now counts as major-league.
+# Not a gem: the Houston Colt .45s (a real club, 90, but named after a gun and shared with a beer brand).
 senators
 st louis browns
 seattle pilots
-houston colt 45s
 highlanders
 cleveland spiders
+kansas city monarchs
+homestead grays
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
@@ -105,13 +112,19 @@ guardians|guards|cleveland guards|tribe|guardianes
 athletics|oakland as|oakland|sacramento as|las vegas as|oak|atleticos
 twins|twinkies|minneapolis|mellizos
 royals|kc|kcr|reales
-reds|cincy|cinci|cincy reds|rojos
+reds|cincy|cinci|cincy reds|rojos|big red machine
 brewers|crew|cerveceros
 nationals|dc|washington nats|nacionales
-rockies|rox|denver|denver rockies
+rockies|rox|denver|denver rockies|rockys
 diamondbacks|az|az diamondbacks|az dbacks|arizona dbacks|phoenix|cascabeles
 rays|tampa|tampa rays|tampa devil rays|d rays|drays|tb|tb rays
 marlins|fish
+# The same nickname in another city or an older form is the same answer (see the top of this file). The data's
+# own answers for these six are dropped below and their names come back here as spellings.
+braves|boston braves|milwaukee braves
+athletics|philadelphia athletics|philadelphia as|philly as|kansas city athletics|kansas city as|kc as|kc athletics
+angels|california angels
+giants|new york giants|ny giants
 # 2. More ways of writing the old teams the list already has.
 expos|montreal|les expos|spos
 seattle pilots|pilots
@@ -121,15 +134,12 @@ highlanders|new york highlanders|ny highlanders
 superbas|brooklyn superbas
 beaneaters|boston beaneaters
 bridegrooms|brooklyn bridegrooms|grooms|brooklyn grooms
-philadelphia athletics|philadelphia as|philly as
-kansas city athletics|kansas city as|kc as|kc athletics
-new york giants|ny giants
 # 3. Earlier names of today's American and National League clubs (a different nickname is its own answer).
 Cleveland Naps|naps
 Cleveland Bronchos|cleveland broncos
 Cleveland Blues|cleveland bluebirds
 Brooklyn Robins|robins
-Boston Americans
+Boston Americans|boston pilgrims
 Boston Doves|doves
 Boston Rustlers|rustlers
 Boston Bees
@@ -209,8 +219,14 @@ Cuban Stars
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-# None. (Boston Braves, Milwaukee Braves, Philadelphia and Kansas City Athletics, California Angels and the New
-# York Giants stay as answers of their own: dropping one would refuse it, and a spelling cannot be moved.)
+# Six data answers that are today's clubs under the same nickname: dropped here, and their names are added back
+# above as spellings of the Braves, Athletics, Angels and Giants.
+Boston Braves
+Milwaukee Braves
+Philadelphia Athletics
+Kansas City Athletics
+California Angels
+New York Giants
 
 [show]
 # A better name to show for an answer: answer|Shown Name

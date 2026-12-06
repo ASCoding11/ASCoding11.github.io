@@ -97,7 +97,9 @@ function parseList(str) {
   return out;
 }
 const BLK = new Map(); // the school-safe filter, remembered (the same town is offered to many lists)
-const blocked = (n, hand) => { const k = (hand ? '1' : '0') + n; let v = BLK.get(k); if (v === undefined) { v = blockedRaw(n, hand); BLK.set(k, v); } return v; };
+// the innocent names the rules catch (Rio Negro, cockatiel, Emily Dickinson) are kept: check-safe.js's ALLOW
+const { ALLOW: SAFE_NAMES } = require('./check-safe.js');
+const blocked = (n, hand) => { if (SAFE_NAMES.has(n)) return false; const k = (hand ? '1' : '0') + n; let v = BLK.get(k); if (v === undefined) { v = blockedRaw(n, hand); BLK.set(k, v); } return v; };
 
 // ------------------------------------------------------------------ inputs
 // problems: the cache is incomplete, so there is no build. notes: worth a look, but not a reason to stop.

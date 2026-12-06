@@ -438,583 +438,585 @@ fort davis|ft davis
 fort gaines|ft gaines
 saint ansgar|st ansgar
 saint jo|st jo
-# SPLIT-OUT CITIES (see the note above [drop]). Each line is a city the bank had folded into another answer; the
-# name is written with its state code stuck on so that it is a new answer, and [show] gives it its real name
-# (which is then what a player types and sees).
-BuckeyeAZUSA
-BentonvilleARUSA
-FremontCAUSA
-Santa MariaCA
-SonomaCA
-ReddingCA
-EurekaCA
-GilroyCA
-WatsonvilleCA
-IndioCA
-TracyCA
-FolsomCA
-Grass ValleyCAUSA
-BishopCAUSA
-HawthorneCAUSA
-Union CityCA
-SaratogaCA
-South San FranciscoCA
-BrentwoodCA
-San RamonCA
-DanvilleCA
+# SPLIT-OUT CITIES (see the note above [drop]). Each line is a city the bank had folded into another answer; its
+# name was taken off that answer under [drop], and this line makes it an answer of its own. Twenty of them (the
+# ones with a state code stuck on, such as WoodlandCA) would otherwise be read as a near neighbour already on the
+# list (Woodland as The Woodlands, Salina as Salinas, College Park as College), so they keep a made-up first
+# spelling and [show] gives them their real name (which is then what a player types and sees).
+Buckeye
+Bentonville
+Fremont
+Santa Maria
+Sonoma
+Redding
+Eureka
+Gilroy
+Watsonville
+Indio
+Tracy
+Folsom
+Grass Valley
+Bishop
+Hawthorne
+Union City
+Saratoga
+South San Francisco
+Brentwood
+San Ramon
+Danville
 WoodlandCA
-San PedroCA
+San Pedro
 La MesaCAUSA
-TehachapiCA
-PuebloCOUSA
-TellurideCOUSA
-Commerce CityCOUSA
-NorwichCTUSA
-StratfordCT
-Rehoboth BeachDE
-GeorgetownDEUSA
+Tehachapi
+Pueblo
+Telluride
+Commerce City
+Norwich
+Stratford
+Rehoboth Beach
+Georgetown
 Lake Buena VistaFL
-Ormond BeachFLUSA
+Ormond Beach
 Lake CityFL
-KendallFL
-ThomasvilleGA
-CartersvilleGA
-Post FallsID
-McCallID
-BloomingtonIL
-MacombIL
-PekinIL
-RosemontIL
-LibertyvilleIL
-St. CharlesIL
-BedfordINUSA
-WarsawIN
-MerrillvilleIN
-Crown PointIN
-BrownsburgIN
-FranklinIN
-WaterlooIAUSA
-DyersvilleIA
-LenexaKS
+Kendall
+Thomasville
+Cartersville
+Post Falls
+McCall
+Bloomington
+Macomb
+Pekin
+Rosemont
+Libertyville
+St. Charles
+Bedford
+Warsaw
+Merrillville
+Crown Point
+Brownsburg
+Franklin
+Waterloo
+Dyersville
+Lenexa
 SalinaKSUSA
-EmporiaKSUSA
-DerbyKS
-ChanuteKS
-ElizabethtownKY
-HopkinsvilleKYUSA
-LondonKY
-NewportKYUSA
-Lake CharlesLAUSA
-West MonroeLA
-KennebunkportME
-RocklandME
-HagerstownMDUSA
-SalisburyMDUSA
+Emporia
+Derby
+Chanute
+Elizabethtown
+Hopkinsville
+London
+Newport
+Lake Charles
+West Monroe
+Kennebunkport
+Rockland
+Hagerstown
+Salisbury
 College ParkMDUSA
-GermantownMD
-DundalkMD
-ChestertownMD
-PotomacMD
-AmherstMA
-LenoxMA
-BraintreeMAUSA
-DeerfieldMA
-IpswichMA
-DartmouthMA
-Bay CityMI
-BrightonMI
-LakevilleMN
-BlaineMN
-MarshallMNUSA
-VicksburgMSUSA
-ClarksdaleMSUSA
-GrenadaMSUSA
-FlorissantMO
-ChesterfieldMO
-LibertyMO
-CarthageMO
+Germantown
+Dundalk
+Chestertown
+Potomac
+Amherst
+Lenox
+Braintree
+Deerfield
+Ipswich
+Dartmouth
+Bay City
+Brighton
+Lakeville
+Blaine
+Marshall
+Vicksburg
+Clarksdale
+Grenada
+Florissant
+Chesterfield
+Liberty
+Carthage
 Lake OzarkMO
-BallwinMO
-GladstoneMO
-KennettMO
-Deer LodgeMT
-Columbia FallsMT
-KearneyNEUSA
-BlairNE
-Boulder CityNVUSA
-LaughlinCITY
-TonopahNV
-Virginia CityNV
-BeattyNV
-YeringtonCITY
-HanoverNH
-MerrimackNH
-BerlinCITY
-PatersonCITY
-ElizabethNJ
-New BrunswickNJ
-VinelandNJ
-MorristownNJ
-Cape MayNJ
-Perth AmboyNJ
-WayneNJ
-KearnyNJ
-RahwayNJ
-SummitNJ
-PiscatawayNJ
-BelmarNJ
-FlemingtonCITY
-NutleyNJ
-BridgewaterNJ
-HillsboroughNJ
-Truth or ConsequencesNM
-Silver CityNMUSA
-TucumcariNM
-ArtesiaNM
-LordsburgNM
-BelenCITY
-Niagara FallsNYUSA
-CooperstownNY
-WoodstockNY
-SouthamptonCITY
-ElmiraNY
-OleanCITY
-Glens FallsNY
+Ballwin
+Gladstone
+Kennett
+Deer Lodge
+Columbia Falls
+Kearney
+Blair
+Boulder City
+Laughlin
+Tonopah
+Virginia City
+Beatty
+Yerington
+Hanover
+Merrimack
+Berlin
+Paterson
+Elizabeth
+New Brunswick
+Vineland
+Morristown
+Cape May
+Perth Amboy
+Wayne
+Kearny
+Rahway
+Summit
+Piscataway
+Belmar
+Flemington
+Nutley
+Bridgewater
+Hillsborough
+Truth or Consequences
+Silver City
+Tucumcari
+Artesia
+Lordsburg
+Belen
+Niagara Falls
+Cooperstown
+Woodstock
+Southampton
+Elmira
+Olean
+Glens Falls
 Lake GeorgeNY
-OgdensburgNY
-West PointNY
-OssiningNY
-Great NeckNY
-LevittownNY
-MineolaNY
-PatchogueNY
-FredoniaNY
-ChautauquaNY
-GloversvilleNY
-HorseheadsNY
-WebsterNY
-LiverpoolNY
-New CityNY
-HickoryNC
-ApexNC
-StatesvilleNC
-Elizabeth CityNCUSA
-Roanoke RapidsNC
-EdentonCITY
-SouthportNC
-PittsboroNC
-MandanCITY
-LorainOHUSA
-DelawareOH
-IrontonOH
-PainesvilleOH
-PiquaOH
-FairbornOH
-CentervilleOH
-MasonOH
+Ogdensburg
+West Point
+Ossining
+Great Neck
+Levittown
+Mineola
+Patchogue
+Fredonia
+Chautauqua
+Gloversville
+Horseheads
+Webster
+Liverpool
+New City
+Hickory
+Apex
+Statesville
+Elizabeth City
+Roanoke Rapids
+Edenton
+Southport
+Pittsboro
+Mandan
+Lorain
+Delaware
+Ironton
+Painesville
+Piqua
+Fairborn
+Centerville
+Mason
 West ChesterOH
-HillsboroOH
-GahannaOH
-PickeringtonOH
-DefianceOH
-Port ClintonOH
-GalionOH
-BlufftonOH
-AvonOH
-RavennaOH
-North CantonOH
-New PhiladelphiaOHUSA
-St. ClairsvilleOH
-Martins FerryOH
-BethanyOK
-CorvallisOR
-Coos BayOR
-TillamookOR
-Lincoln CityOR
-PendletonOR
-La GrandeOR
-Gold BeachOR
-TualatinOR
-TroutdaleOR
-AllentownPA
-ReadingPA
-BethlehemPA
-ChesterPA
-NorristownPA
-PottstownPA
-LititzPA
-New HopePA
-BensalemPA
-DowningtownPA
-GreensburgPA
-LewisburgPA
-QuakertownPA
-NarberthPA
-MalvernPA
-MechanicsburgPA
-Camp HillPA
-HuntingdonPA
-Slippery RockPA
-SharonPA
-JohnstonRI
-TivertonRI
-AikenSCUSA
-ClemsonSC
-Goose CreekSC
-MauldinSC
-CherawSC
-BennettsvilleSC
-CayceSC
-West ColumbiaSC
-SenecaSC
+Hillsboro
+Gahanna
+Pickerington
+Defiance
+Port Clinton
+Galion
+Bluffton
+Avon
+Ravenna
+North Canton
+New Philadelphia
+St. Clairsville
+Martins Ferry
+Bethany
+Corvallis
+Coos Bay
+Tillamook
+Lincoln City
+Pendleton
+La Grande
+Gold Beach
+Tualatin
+Troutdale
+Allentown
+Reading
+Bethlehem
+Chester
+Norristown
+Pottstown
+Lititz
+New Hope
+Bensalem
+Downingtown
+Greensburg
+Lewisburg
+Quakertown
+Narberth
+Malvern
+Mechanicsburg
+Camp Hill
+Huntingdon
+Slippery Rock
+Sharon
+Johnston
+Tiverton
+Aiken
+Clemson
+Goose Creek
+Mauldin
+Cheraw
+Bennettsville
+Cayce
+West Columbia
+Seneca
 WallSD
-LeadSD
-Box ElderSD
-TeaSD
-TullahomaTN
-TownsendTN
-LewisvilleTXUSA
-FredericksburgTXUSA
-SpringTX
-Big SpringTXUSA
-PampaTXUSA
-ShermanTXUSA
-KellerTX
-EnnisTX
-CrawfordTX
-South Padre IslandTX
-KingsvilleTXUSA
-MercedesTX
-MuleshoeTX
-BurkburnettTX
-KemahTX
-StaffordTX
-LaytonUTUSA
-DraperUT
-VernalUTUSA
-Pleasant GroveUT
-RivertonUT
-MidvaleUT
-BlandingUT
-EphraimUT
-StoweVT
-ColchesterVT
-SwantonVT
-CharlottesvilleVA
-FairfaxVA
-McLeanVA
-ViennaVA
-AshburnVA
-CentrevilleVA
-WythevilleVA
-RadfordVA
-ChristiansburgVA
-CulpeperVA
-MechanicsvilleVA
-ForksWA
+Lead
+Box Elder
+Tea
+Tullahoma
+Townsend
+Lewisville
+Fredericksburg
+Spring
+Big Spring
+Pampa
+Sherman
+Keller
+Ennis
+Crawford
+South Padre Island
+Kingsville
+Mercedes
+Muleshoe
+Burkburnett
+Kemah
+Stafford
+Layton
+Draper
+Vernal
+Pleasant Grove
+Riverton
+Midvale
+Blanding
+Ephraim
+Stowe
+Colchester
+Swanton
+Charlottesville
+Fairfax
+McLean
+Vienna
+Ashburn
+Centreville
+Wytheville
+Radford
+Christiansburg
+Culpeper
+Mechanicsville
+Forks
 EdmondsWAUSA
-PuyallupWAUSA
-IssaquahWAUSA
-LynnwoodWAUSA
-SequimWA
-Oak HarborWAUSA
-CamasWA
-ColvilleWA
-CheneyWAUSA
-StanwoodWA
-LyndenWA
-BeckleyWVUSA
-ClarksburgWV
-BluefieldWV
-White Sulphur SpringsWV
-Charles TownWV
-WilliamsonWV
-WelchWV
-South CharlestonWV
-MoundsvilleWV
-New MartinsvilleWV
-Eau ClaireWIUSA
-BeloitWI
-MiddletonWI
-Wisconsin RapidsWI
-RhinelanderWI
-Sturgeon BayWI
-Two RiversWI
-River FallsWI
-PlattevilleWI
-AlgomaWI
-WaupunWI
-AftonWY
-South FultonGA
-NewtownCTUSA
-AnsoniaCTUSA
-SaralandAL
-Loma LindaCAUSA
-FairburnGA
-WellsburgWV
-CharltonMA
-HertfordNC
-DundeeMI
-East DundeeIL
-West DundeeIL
-GlenvilleWV
-Boulder CreekCA
-Ninety SixSC
-Cambridge SpringsPA
-ManvilleNJ
-WalkersvilleMD
-MiddlesexNJ
-ByronGA
-PickensCITY
-MercersburgPA
-Stephens CityVA
-HadleyMA
-HatfieldMA
-RobbinsvilleNJ
-ThurmontMD
-Gas CityIN
-MechanicvilleNY
-SaukvilleWI
-New ConcordOH
-WheelersburgOH
-Mount AngelOR
-WakarusaIN
-BroctonCITY
-PaxtonIL
-PaxtangPA
-New LexingtonOH
-AnamosaIAUSA
-Sheboygan FallsWI
-HampdenME
-SmithvilleTX
-WintersvilleOH
-DuPontWA
-New BuffaloMI
-NewfaneNY
-Marble HillMO
-DraytonCITY
-Great Neck PlazaNY
-ArcanumOH
-Pine LevelNC
-Coal ValleyIL
-ElversonPA
-BrookdaleSC
-TouchetWA
-Temple CityCA
-Elk Grove VillageIL
+Puyallup
+Issaquah
+Lynnwood
+Sequim
+Oak Harbor
+Camas
+Colville
+Cheney
+Stanwood
+Lynden
+Beckley
+Clarksburg
+Bluefield
+White Sulphur Springs
+Charles Town
+Williamson
+Welch
+South Charleston
+Moundsville
+New Martinsville
+Eau Claire
+Beloit
+Middleton
+Wisconsin Rapids
+Rhinelander
+Sturgeon Bay
+Two Rivers
+River Falls
+Platteville
+Algoma
+Waupun
+Afton
+South Fulton
+Newtown
+Ansonia
+Saraland
+Loma Linda
+Fairburn
+Wellsburg
+Charlton
+Hertford
+Dundee
+East Dundee
+West Dundee
+Glenville
+Boulder Creek
+Ninety Six
+Cambridge Springs
+Manville
+Walkersville
+Middlesex
+Byron
+Pickens
+Mercersburg
+Stephens City
+Hadley
+Hatfield
+Robbinsville
+Thurmont
+Gas City
+Mechanicville
+Saukville
+New Concord
+Wheelersburg
+Mount Angel
+Wakarusa
+Brocton
+Paxton
+Paxtang
+New Lexington
+Anamosa
+Sheboygan Falls
+Hampden
+Smithville
+Wintersville
+DuPont
+New Buffalo
+Newfane
+Marble Hill
+Drayton
+Great Neck Plaza
+Arcanum
+Pine Level
+Coal Valley
+Elverson
+Brookdale
+Touchet
+Temple City
+Elk Grove Village
 Melrose ParkIL
-Rockville CentreNY
-CrystalMN
-Columbia CityIN
-Hartford CityIN
-OrlandCA
-GroveOK
-Parma HeightsOH
-Santa Rosa BeachFL
+Rockville Centre
+Crystal
+Columbia City
+Hartford City
+Orland
+Grove
+Parma Heights
+Santa Rosa Beach
 Riverdale ParkMD
-Plymouth MeetingPA
-Hastings-on-HudsonCITY
-Manchester-by-the-SeaMA
-Diamond SpringsCA
-GrovesTX
-TorontoCITY
-AustintownOH
-Fort WashingtonMD
-CharlestownMA
-LemontIL
-DenvilleNJ
-BridgetownOH
-Glenn DaleMD
-WeddingtonNC
-Arizona CityAZ
+Plymouth Meeting
+Hastings-on-Hudson
+Manchester-by-the-Sea
+Diamond Springs
+Groves
+Toronto
+Austintown
+Fort Washington
+Charlestown
+Lemont
+Denville
+Bridgetown
+Glenn Dale
+Weddington
+Arizona City
 SalineMI
-MilanTN
-BaldwinsvilleNY
-HalifaxMA
-GarnetCA
-North SpringfieldVA
-PacificMO
-AustellGA
-ViolaNY
-MechanicstownCITY
-ColumbianaOH
-North ManchesterIN
-Saint ClairsvilleOH
-New BurlingtonOH
-Colorado CityAZ
-ColemanTX
-GraysonKY
-AlgonacMI
-HardinMT
-FranklintonLA
-Paw PawMI
-Terra BellaCA
-Mineral SpringsNC
-Shackle IslandTN
-BartonWI
-New TownCITY
-Warm BeachWA
-LomiraWI
-StormstownPA
-PanhandleTX
-BronsonMI
-PlattsburgMO
-ThayerMO
-AlsteadNH
-New AthensIL
-FrenchtownMT
-South WhitleyIN
-Port EdwardsWI
-Prairie CityIA
-RamseurNC
-FranklinvilleNY
-HatchNM
-MarksMS
-OsburnID
-GreeneNY
-MacArthurWV
-ShoshoneID
-MoodusCT
-AnstedWV
-WoxallPA
-BarryIL
-MiamitownOH
-Melcher-DallasIA
-TownshendVT
-La HarpeIL
-EstherMO
-PandoraOH
-Ship BottomNJ
-Appleton CityMO
-Mound CityMO
-TuscarawasOH
-BelfieldND
-AshtonID
-Mount IdaCITY
-GreenburghNY
-Saint CharlesMOUSA
-HamdenCT
+Milan
+Baldwinsville
+Halifax
+Garnet
+North Springfield
+Pacific
+Austell
+Viola
+Mechanicstown
+Columbiana
+North Manchester
+Saint Clairsville
+New Burlington
+Colorado City
+Coleman
+Grayson
+Algonac
+Hardin
+Franklinton
+Paw Paw
+Terra Bella
+Mineral Springs
+Shackle Island
+Barton
+New Town
+Warm Beach
+Lomira
+Stormstown
+Panhandle
+Bronson
+Plattsburg
+Thayer
+Alstead
+New Athens
+Frenchtown
+South Whitley
+Port Edwards
+Prairie City
+Ramseur
+Franklinville
+Hatch
+Marks
+Osburn
+Greene
+MacArthur
+Shoshone
+Moodus
+Ansted
+Woxall
+Barry
+Miamitown
+Melcher-Dallas
+Townshend
+La Harpe
+Esther
+Pandora
+Ship Bottom
+Appleton City
+Mound City
+Tuscarawas
+Belfield
+Ashton
+Mount Ida
+Greenburgh
+Saint Charles
+Hamden
 Mount ProspectIL
-SevernMD
-SheltonCTUSA
-MarlboroNJ
-OakleyCA
-Sun CityAZ
-MattapanMA
-West TorringtonCT
-East FlorenceAL
-WoodridgeIL
-North RidgevilleOH
-CheshireCT
-West Falls ChurchVA
-NorwoodMA
-Glen EllynIL
-West ChicagoIL
-SpanawayWA
-BelmontCA
-PrairievilleLA
-SaugusMA
-Four CornersFL
-HuntleyIL
-UniondaleNY
-KernersvilleNC
-DoltonIL
-MiddleboroughMA
-WindhamCT
-PelhamAL
-LincolniaVA
-New BrightonMN
-MerrickNY
-Sugar HillGA
-West PensacolaFL
-South MilwaukeeWI
-PleasantvilleNJ
-RotterdamNY
-RamonaCA
-OregonOH
-LyndhurstNJ
-SeldenCITY
+Severn
+Shelton
+Marlboro
+Oakley
+Sun City
+Mattapan
+West Torrington
+East Florence
+Woodridge
+North Ridgeville
+Cheshire
+West Falls Church
+Norwood
+Glen Ellyn
+West Chicago
+Spanaway
+Belmont
+Prairieville
+Saugus
+Four Corners
+Huntley
+Uniondale
+Kernersville
+Dolton
+Middleborough
+Windham
+Pelham
+Lincolnia
+New Brighton
+Merrick
+Sugar Hill
+West Pensacola
+South Milwaukee
+Pleasantville
+Rotterdam
+Ramona
+Oregon
+Lyndhurst
+Selden
 Forest ParkGA
-HowardWI
-SilverdaleWA
-RutherfordNJ
-YorkvilleIL
-LimerickPA
-TallmadgeOH
-ImperialCA
-HoldenMA
-Fairview HeightsIL
-New MilfordNJ
-ShorewoodIL
-BethpageNY
-Prospect HeightsIL
-RooseveltNY
-Floral ParkNY
-GrandvilleMI
-La MarqueTX
-WinderGA
-WestburyNY
-AdelphiMD
-EllingtonCT
-HollinsVA
-Forrest CityAR
-GrovetonVA
-Valle VistaCA
-HopatcongNJ
-FairviewNJ
+Howard
+Silverdale
+Rutherford
+Yorkville
+Limerick
+Tallmadge
+Imperial
+Holden
+Fairview Heights
+New Milford
+Shorewood
+Bethpage
+Prospect Heights
+Roosevelt
+Floral Park
+Grandville
+La Marque
+Winder
+Westbury
+Adelphi
+Ellington
+Hollins
+Forrest City
+Groveton
+Valle Vista
+Hopatcong
+Fairview
 Mount HollyNC
-Five ForksCITY
-NorthbridgeMA
-Rocky PointNY
-King CityCA
-Forest CityFL
-SharonvilleOH
-West RichlandWA
-Port OrchardWA
-JerichoNY
-RidgeNY
-Red HillSC
-CarriereMS
-FostoriaOH
-WaylandMA
-Saddle BrookNJ
-CommerceCA
-MedwayMA
-ShilohIL
-New KensingtonPA
-LilburnGA
-Cedar GroveNJ
-Spring CreekNV
-TimberlakeVA
-ChoctawOK
-Mount SinaiNY
-LeedsAL
-TerryvilleNY
-Florham ParkNJ
-SomersworthNH
-MacedoniaOH
+Five Forks
+Northbridge
+Rocky Point
+King City
+Forest City
+Sharonville
+West Richland
+Port Orchard
+Jericho
+Ridge
+Red Hill
+Carriere
+Fostoria
+Wayland
+Saddle Brook
+Commerce
+Medway
+Shiloh
+New Kensington
+Lilburn
+Cedar Grove
+Spring Creek
+Timberlake
+Choctaw
+Mount Sinai
+Leeds
+Terryville
+Florham Park
+Somersworth
+Macedonia
 Lexington ParkMD
-RehobothMA
-MendotaCA
-D'IbervilleMS
-Jefferson HillsPA
-MagaliaCA
-MerriamKS
-Lake GroveNY
-White HouseTN
-HaysvilleKS
-North SmithfieldRI
+Rehoboth
+Mendota
+D'Iberville
+Jefferson Hills
+Magalia
+Merriam
+Lake Grove
+White House
+Haysville
+North Smithfield
 River ForestIL
-JeffersonLA
-NewmanCA
-Highland CityFL
-LindonUT
-FarmersvilleCA
-CrestlineCA
-WintonCA
-DentOH
-VermilionOH
-KinnelonNJ
+Jefferson
+Newman
+Highland City
+Lindon
+Farmersville
+Crestline
+Winton
+Dent
+Vermilion
+Kinnelon
 Shasta LakeCA
 
 [drop]
@@ -1213,8 +1215,8 @@ branson|branson mo
 # SPLIT-OUT CITIES. The bank build folded real cities into other answers wherever an old or foreign name of one
 # matched the other (Fremont was read as Stockton, Niagara Falls as Manchester, Charlottesville as Charlotte,
 # Allentown as Key West). Each line here takes the city's name off the answer that had swallowed it; the matching
-# [add] and [show] lines make it an answer of its own. When the build no longer folds them, these three blocks
-# (here, under [add] and under [show]) can go: check will say so, because the drop lines stop matching.
+# [add] line (and for twenty of them a [show] line) makes it an answer of its own. When the build no longer folds
+# them, these blocks can go: check will say so, because the drop lines stop matching.
 monrovia|buckeye|danville|danvill
 elba|bentonville|bentonvil|bentonvill
 stockton|fremont|frimont|fremount|frehmont|freemont
@@ -1600,579 +1602,24 @@ central valley|shasta lake
 [show]
 # Oak Bluffs is the town's name today; Cottage City is what it was called until 1907.
 cottage city|Oak Bluffs
-# SPLIT-OUT CITIES: the real name of each (see [drop]).
-BuckeyeAZUSA|Buckeye
-BentonvilleARUSA|Bentonville
-FremontCAUSA|Fremont
-Santa MariaCA|Santa Maria
-SonomaCA|Sonoma
-ReddingCA|Redding
-EurekaCA|Eureka
-GilroyCA|Gilroy
-WatsonvilleCA|Watsonville
-IndioCA|Indio
-TracyCA|Tracy
-FolsomCA|Folsom
-Grass ValleyCAUSA|Grass Valley
-BishopCAUSA|Bishop
-HawthorneCAUSA|Hawthorne
-Union CityCA|Union City
-SaratogaCA|Saratoga
-South San FranciscoCA|South San Francisco
-BrentwoodCA|Brentwood
-San RamonCA|San Ramon
-DanvilleCA|Danville
+# SPLIT-OUT CITIES that need a made-up first spelling (see [add]): the real name of each.
 WoodlandCA|Woodland
-San PedroCA|San Pedro
 La MesaCAUSA|La Mesa
-TehachapiCA|Tehachapi
-PuebloCOUSA|Pueblo
-TellurideCOUSA|Telluride
-Commerce CityCOUSA|Commerce City
-NorwichCTUSA|Norwich
-StratfordCT|Stratford
-Rehoboth BeachDE|Rehoboth Beach
-GeorgetownDEUSA|Georgetown
 Lake Buena VistaFL|Lake Buena Vista
-Ormond BeachFLUSA|Ormond Beach
 Lake CityFL|Lake City
-KendallFL|Kendall
-ThomasvilleGA|Thomasville
-CartersvilleGA|Cartersville
-Post FallsID|Post Falls
-McCallID|McCall
-BloomingtonIL|Bloomington
-MacombIL|Macomb
-PekinIL|Pekin
-RosemontIL|Rosemont
-LibertyvilleIL|Libertyville
-St. CharlesIL|St. Charles
-BedfordINUSA|Bedford
-WarsawIN|Warsaw
-MerrillvilleIN|Merrillville
-Crown PointIN|Crown Point
-BrownsburgIN|Brownsburg
-FranklinIN|Franklin
-WaterlooIAUSA|Waterloo
-DyersvilleIA|Dyersville
-LenexaKS|Lenexa
 SalinaKSUSA|Salina
-EmporiaKSUSA|Emporia
-DerbyKS|Derby
-ChanuteKS|Chanute
-ElizabethtownKY|Elizabethtown
-HopkinsvilleKYUSA|Hopkinsville
-LondonKY|London
-NewportKYUSA|Newport
-Lake CharlesLAUSA|Lake Charles
-West MonroeLA|West Monroe
-KennebunkportME|Kennebunkport
-RocklandME|Rockland
-HagerstownMDUSA|Hagerstown
-SalisburyMDUSA|Salisbury
 College ParkMDUSA|College Park
-GermantownMD|Germantown
-DundalkMD|Dundalk
-ChestertownMD|Chestertown
-PotomacMD|Potomac
-AmherstMA|Amherst
-LenoxMA|Lenox
-BraintreeMAUSA|Braintree
-DeerfieldMA|Deerfield
-IpswichMA|Ipswich
-DartmouthMA|Dartmouth
-Bay CityMI|Bay City
-BrightonMI|Brighton
-LakevilleMN|Lakeville
-BlaineMN|Blaine
-MarshallMNUSA|Marshall
-VicksburgMSUSA|Vicksburg
-ClarksdaleMSUSA|Clarksdale
-GrenadaMSUSA|Grenada
-FlorissantMO|Florissant
-ChesterfieldMO|Chesterfield
-LibertyMO|Liberty
-CarthageMO|Carthage
 Lake OzarkMO|Lake Ozark
-BallwinMO|Ballwin
-GladstoneMO|Gladstone
-KennettMO|Kennett
-Deer LodgeMT|Deer Lodge
-Columbia FallsMT|Columbia Falls
-KearneyNEUSA|Kearney
-BlairNE|Blair
-Boulder CityNVUSA|Boulder City
-LaughlinCITY|Laughlin
-TonopahNV|Tonopah
-Virginia CityNV|Virginia City
-BeattyNV|Beatty
-YeringtonCITY|Yerington
-HanoverNH|Hanover
-MerrimackNH|Merrimack
-BerlinCITY|Berlin
-PatersonCITY|Paterson
-ElizabethNJ|Elizabeth
-New BrunswickNJ|New Brunswick
-VinelandNJ|Vineland
-MorristownNJ|Morristown
-Cape MayNJ|Cape May
-Perth AmboyNJ|Perth Amboy
-WayneNJ|Wayne
-KearnyNJ|Kearny
-RahwayNJ|Rahway
-SummitNJ|Summit
-PiscatawayNJ|Piscataway
-BelmarNJ|Belmar
-FlemingtonCITY|Flemington
-NutleyNJ|Nutley
-BridgewaterNJ|Bridgewater
-HillsboroughNJ|Hillsborough
-Truth or ConsequencesNM|Truth or Consequences
-Silver CityNMUSA|Silver City
-TucumcariNM|Tucumcari
-ArtesiaNM|Artesia
-LordsburgNM|Lordsburg
-BelenCITY|Belen
-Niagara FallsNYUSA|Niagara Falls
-CooperstownNY|Cooperstown
-WoodstockNY|Woodstock
-SouthamptonCITY|Southampton
-ElmiraNY|Elmira
-OleanCITY|Olean
-Glens FallsNY|Glens Falls
 Lake GeorgeNY|Lake George
-OgdensburgNY|Ogdensburg
-West PointNY|West Point
-OssiningNY|Ossining
-Great NeckNY|Great Neck
-LevittownNY|Levittown
-MineolaNY|Mineola
-PatchogueNY|Patchogue
-FredoniaNY|Fredonia
-ChautauquaNY|Chautauqua
-GloversvilleNY|Gloversville
-HorseheadsNY|Horseheads
-WebsterNY|Webster
-LiverpoolNY|Liverpool
-New CityNY|New City
-HickoryNC|Hickory
-ApexNC|Apex
-StatesvilleNC|Statesville
-Elizabeth CityNCUSA|Elizabeth City
-Roanoke RapidsNC|Roanoke Rapids
-EdentonCITY|Edenton
-SouthportNC|Southport
-PittsboroNC|Pittsboro
-MandanCITY|Mandan
-LorainOHUSA|Lorain
-DelawareOH|Delaware
-IrontonOH|Ironton
-PainesvilleOH|Painesville
-PiquaOH|Piqua
-FairbornOH|Fairborn
-CentervilleOH|Centerville
-MasonOH|Mason
 West ChesterOH|West Chester
-HillsboroOH|Hillsboro
-GahannaOH|Gahanna
-PickeringtonOH|Pickerington
-DefianceOH|Defiance
-Port ClintonOH|Port Clinton
-GalionOH|Galion
-BlufftonOH|Bluffton
-AvonOH|Avon
-RavennaOH|Ravenna
-North CantonOH|North Canton
-New PhiladelphiaOHUSA|New Philadelphia
-St. ClairsvilleOH|St. Clairsville
-Martins FerryOH|Martins Ferry
-BethanyOK|Bethany
-CorvallisOR|Corvallis
-Coos BayOR|Coos Bay
-TillamookOR|Tillamook
-Lincoln CityOR|Lincoln City
-PendletonOR|Pendleton
-La GrandeOR|La Grande
-Gold BeachOR|Gold Beach
-TualatinOR|Tualatin
-TroutdaleOR|Troutdale
-AllentownPA|Allentown
-ReadingPA|Reading
-BethlehemPA|Bethlehem
-ChesterPA|Chester
-NorristownPA|Norristown
-PottstownPA|Pottstown
-LititzPA|Lititz
-New HopePA|New Hope
-BensalemPA|Bensalem
-DowningtownPA|Downingtown
-GreensburgPA|Greensburg
-LewisburgPA|Lewisburg
-QuakertownPA|Quakertown
-NarberthPA|Narberth
-MalvernPA|Malvern
-MechanicsburgPA|Mechanicsburg
-Camp HillPA|Camp Hill
-HuntingdonPA|Huntingdon
-Slippery RockPA|Slippery Rock
-SharonPA|Sharon
-JohnstonRI|Johnston
-TivertonRI|Tiverton
-AikenSCUSA|Aiken
-ClemsonSC|Clemson
-Goose CreekSC|Goose Creek
-MauldinSC|Mauldin
-CherawSC|Cheraw
-BennettsvilleSC|Bennettsville
-CayceSC|Cayce
-West ColumbiaSC|West Columbia
-SenecaSC|Seneca
 WallSD|Wall
-LeadSD|Lead
-Box ElderSD|Box Elder
-TeaSD|Tea
-TullahomaTN|Tullahoma
-TownsendTN|Townsend
-LewisvilleTXUSA|Lewisville
-FredericksburgTXUSA|Fredericksburg
-SpringTX|Spring
-Big SpringTXUSA|Big Spring
-PampaTXUSA|Pampa
-ShermanTXUSA|Sherman
-KellerTX|Keller
-EnnisTX|Ennis
-CrawfordTX|Crawford
-South Padre IslandTX|South Padre Island
-KingsvilleTXUSA|Kingsville
-MercedesTX|Mercedes
-MuleshoeTX|Muleshoe
-BurkburnettTX|Burkburnett
-KemahTX|Kemah
-StaffordTX|Stafford
-LaytonUTUSA|Layton
-DraperUT|Draper
-VernalUTUSA|Vernal
-Pleasant GroveUT|Pleasant Grove
-RivertonUT|Riverton
-MidvaleUT|Midvale
-BlandingUT|Blanding
-EphraimUT|Ephraim
-StoweVT|Stowe
-ColchesterVT|Colchester
-SwantonVT|Swanton
-CharlottesvilleVA|Charlottesville
-FairfaxVA|Fairfax
-McLeanVA|McLean
-ViennaVA|Vienna
-AshburnVA|Ashburn
-CentrevilleVA|Centreville
-WythevilleVA|Wytheville
-RadfordVA|Radford
-ChristiansburgVA|Christiansburg
-CulpeperVA|Culpeper
-MechanicsvilleVA|Mechanicsville
-ForksWA|Forks
 EdmondsWAUSA|Edmonds
-PuyallupWAUSA|Puyallup
-IssaquahWAUSA|Issaquah
-LynnwoodWAUSA|Lynnwood
-SequimWA|Sequim
-Oak HarborWAUSA|Oak Harbor
-CamasWA|Camas
-ColvilleWA|Colville
-CheneyWAUSA|Cheney
-StanwoodWA|Stanwood
-LyndenWA|Lynden
-BeckleyWVUSA|Beckley
-ClarksburgWV|Clarksburg
-BluefieldWV|Bluefield
-White Sulphur SpringsWV|White Sulphur Springs
-Charles TownWV|Charles Town
-WilliamsonWV|Williamson
-WelchWV|Welch
-South CharlestonWV|South Charleston
-MoundsvilleWV|Moundsville
-New MartinsvilleWV|New Martinsville
-Eau ClaireWIUSA|Eau Claire
-BeloitWI|Beloit
-MiddletonWI|Middleton
-Wisconsin RapidsWI|Wisconsin Rapids
-RhinelanderWI|Rhinelander
-Sturgeon BayWI|Sturgeon Bay
-Two RiversWI|Two Rivers
-River FallsWI|River Falls
-PlattevilleWI|Platteville
-AlgomaWI|Algoma
-WaupunWI|Waupun
-AftonWY|Afton
-South FultonGA|South Fulton
-NewtownCTUSA|Newtown
-AnsoniaCTUSA|Ansonia
-SaralandAL|Saraland
-Loma LindaCAUSA|Loma Linda
-FairburnGA|Fairburn
-WellsburgWV|Wellsburg
-CharltonMA|Charlton
-HertfordNC|Hertford
-DundeeMI|Dundee
-East DundeeIL|East Dundee
-West DundeeIL|West Dundee
-GlenvilleWV|Glenville
-Boulder CreekCA|Boulder Creek
-Ninety SixSC|Ninety Six
-Cambridge SpringsPA|Cambridge Springs
-ManvilleNJ|Manville
-WalkersvilleMD|Walkersville
-MiddlesexNJ|Middlesex
-ByronGA|Byron
-PickensCITY|Pickens
-MercersburgPA|Mercersburg
-Stephens CityVA|Stephens City
-HadleyMA|Hadley
-HatfieldMA|Hatfield
-RobbinsvilleNJ|Robbinsville
-ThurmontMD|Thurmont
-Gas CityIN|Gas City
-MechanicvilleNY|Mechanicville
-SaukvilleWI|Saukville
-New ConcordOH|New Concord
-WheelersburgOH|Wheelersburg
-Mount AngelOR|Mount Angel
-WakarusaIN|Wakarusa
-BroctonCITY|Brocton
-PaxtonIL|Paxton
-PaxtangPA|Paxtang
-New LexingtonOH|New Lexington
-AnamosaIAUSA|Anamosa
-Sheboygan FallsWI|Sheboygan Falls
-HampdenME|Hampden
-SmithvilleTX|Smithville
-WintersvilleOH|Wintersville
-DuPontWA|DuPont
-New BuffaloMI|New Buffalo
-NewfaneNY|Newfane
-Marble HillMO|Marble Hill
-DraytonCITY|Drayton
-Great Neck PlazaNY|Great Neck Plaza
-ArcanumOH|Arcanum
-Pine LevelNC|Pine Level
-Coal ValleyIL|Coal Valley
-ElversonPA|Elverson
-BrookdaleSC|Brookdale
-TouchetWA|Touchet
-Temple CityCA|Temple City
-Elk Grove VillageIL|Elk Grove Village
 Melrose ParkIL|Melrose Park
-Rockville CentreNY|Rockville Centre
-CrystalMN|Crystal
-Columbia CityIN|Columbia City
-Hartford CityIN|Hartford City
-OrlandCA|Orland
-GroveOK|Grove
-Parma HeightsOH|Parma Heights
-Santa Rosa BeachFL|Santa Rosa Beach
 Riverdale ParkMD|Riverdale Park
-Plymouth MeetingPA|Plymouth Meeting
-Hastings-on-HudsonCITY|Hastings-on-Hudson
-Manchester-by-the-SeaMA|Manchester-by-the-Sea
-Diamond SpringsCA|Diamond Springs
-GrovesTX|Groves
-TorontoCITY|Toronto
-AustintownOH|Austintown
-Fort WashingtonMD|Fort Washington
-CharlestownMA|Charlestown
-LemontIL|Lemont
-DenvilleNJ|Denville
-BridgetownOH|Bridgetown
-Glenn DaleMD|Glenn Dale
-WeddingtonNC|Weddington
-Arizona CityAZ|Arizona City
 SalineMI|Saline
-MilanTN|Milan
-BaldwinsvilleNY|Baldwinsville
-HalifaxMA|Halifax
-GarnetCA|Garnet
-North SpringfieldVA|North Springfield
-PacificMO|Pacific
-AustellGA|Austell
-ViolaNY|Viola
-MechanicstownCITY|Mechanicstown
-ColumbianaOH|Columbiana
-North ManchesterIN|North Manchester
-Saint ClairsvilleOH|Saint Clairsville
-New BurlingtonOH|New Burlington
-Colorado CityAZ|Colorado City
-ColemanTX|Coleman
-GraysonKY|Grayson
-AlgonacMI|Algonac
-HardinMT|Hardin
-FranklintonLA|Franklinton
-Paw PawMI|Paw Paw
-Terra BellaCA|Terra Bella
-Mineral SpringsNC|Mineral Springs
-Shackle IslandTN|Shackle Island
-BartonWI|Barton
-New TownCITY|New Town
-Warm BeachWA|Warm Beach
-LomiraWI|Lomira
-StormstownPA|Stormstown
-PanhandleTX|Panhandle
-BronsonMI|Bronson
-PlattsburgMO|Plattsburg
-ThayerMO|Thayer
-AlsteadNH|Alstead
-New AthensIL|New Athens
-FrenchtownMT|Frenchtown
-South WhitleyIN|South Whitley
-Port EdwardsWI|Port Edwards
-Prairie CityIA|Prairie City
-RamseurNC|Ramseur
-FranklinvilleNY|Franklinville
-HatchNM|Hatch
-MarksMS|Marks
-OsburnID|Osburn
-GreeneNY|Greene
-MacArthurWV|MacArthur
-ShoshoneID|Shoshone
-MoodusCT|Moodus
-AnstedWV|Ansted
-WoxallPA|Woxall
-BarryIL|Barry
-MiamitownOH|Miamitown
-Melcher-DallasIA|Melcher-Dallas
-TownshendVT|Townshend
-La HarpeIL|La Harpe
-EstherMO|Esther
-PandoraOH|Pandora
-Ship BottomNJ|Ship Bottom
-Appleton CityMO|Appleton City
-Mound CityMO|Mound City
-TuscarawasOH|Tuscarawas
-BelfieldND|Belfield
-AshtonID|Ashton
-Mount IdaCITY|Mount Ida
-GreenburghNY|Greenburgh
-Saint CharlesMOUSA|Saint Charles
-HamdenCT|Hamden
 Mount ProspectIL|Mount Prospect
-SevernMD|Severn
-SheltonCTUSA|Shelton
-MarlboroNJ|Marlboro
-OakleyCA|Oakley
-Sun CityAZ|Sun City
-MattapanMA|Mattapan
-West TorringtonCT|West Torrington
-East FlorenceAL|East Florence
-WoodridgeIL|Woodridge
-North RidgevilleOH|North Ridgeville
-CheshireCT|Cheshire
-West Falls ChurchVA|West Falls Church
-NorwoodMA|Norwood
-Glen EllynIL|Glen Ellyn
-West ChicagoIL|West Chicago
-SpanawayWA|Spanaway
-BelmontCA|Belmont
-PrairievilleLA|Prairieville
-SaugusMA|Saugus
-Four CornersFL|Four Corners
-HuntleyIL|Huntley
-UniondaleNY|Uniondale
-KernersvilleNC|Kernersville
-DoltonIL|Dolton
-MiddleboroughMA|Middleborough
-WindhamCT|Windham
-PelhamAL|Pelham
-LincolniaVA|Lincolnia
-New BrightonMN|New Brighton
-MerrickNY|Merrick
-Sugar HillGA|Sugar Hill
-West PensacolaFL|West Pensacola
-South MilwaukeeWI|South Milwaukee
-PleasantvilleNJ|Pleasantville
-RotterdamNY|Rotterdam
-RamonaCA|Ramona
-OregonOH|Oregon
-LyndhurstNJ|Lyndhurst
-SeldenCITY|Selden
 Forest ParkGA|Forest Park
-HowardWI|Howard
-SilverdaleWA|Silverdale
-RutherfordNJ|Rutherford
-YorkvilleIL|Yorkville
-LimerickPA|Limerick
-TallmadgeOH|Tallmadge
-ImperialCA|Imperial
-HoldenMA|Holden
-Fairview HeightsIL|Fairview Heights
-New MilfordNJ|New Milford
-ShorewoodIL|Shorewood
-BethpageNY|Bethpage
-Prospect HeightsIL|Prospect Heights
-RooseveltNY|Roosevelt
-Floral ParkNY|Floral Park
-GrandvilleMI|Grandville
-La MarqueTX|La Marque
-WinderGA|Winder
-WestburyNY|Westbury
-AdelphiMD|Adelphi
-EllingtonCT|Ellington
-HollinsVA|Hollins
-Forrest CityAR|Forrest City
-GrovetonVA|Groveton
-Valle VistaCA|Valle Vista
-HopatcongNJ|Hopatcong
-FairviewNJ|Fairview
 Mount HollyNC|Mount Holly
-Five ForksCITY|Five Forks
-NorthbridgeMA|Northbridge
-Rocky PointNY|Rocky Point
-King CityCA|King City
-Forest CityFL|Forest City
-SharonvilleOH|Sharonville
-West RichlandWA|West Richland
-Port OrchardWA|Port Orchard
-JerichoNY|Jericho
-RidgeNY|Ridge
-Red HillSC|Red Hill
-CarriereMS|Carriere
-FostoriaOH|Fostoria
-WaylandMA|Wayland
-Saddle BrookNJ|Saddle Brook
-CommerceCA|Commerce
-MedwayMA|Medway
-ShilohIL|Shiloh
-New KensingtonPA|New Kensington
-LilburnGA|Lilburn
-Cedar GroveNJ|Cedar Grove
-Spring CreekNV|Spring Creek
-TimberlakeVA|Timberlake
-ChoctawOK|Choctaw
-Mount SinaiNY|Mount Sinai
-LeedsAL|Leeds
-TerryvilleNY|Terryville
-Florham ParkNJ|Florham Park
-SomersworthNH|Somersworth
-MacedoniaOH|Macedonia
 Lexington ParkMD|Lexington Park
-RehobothMA|Rehoboth
-MendotaCA|Mendota
-D'IbervilleMS|D'Iberville
-Jefferson HillsPA|Jefferson Hills
-MagaliaCA|Magalia
-MerriamKS|Merriam
-Lake GroveNY|Lake Grove
-White HouseTN|White House
-HaysvilleKS|Haysville
-North SmithfieldRI|North Smithfield
 River ForestIL|River Forest
-JeffersonLA|Jefferson
-NewmanCA|Newman
-Highland CityFL|Highland City
-LindonUT|Lindon
-FarmersvilleCA|Farmersville
-CrestlineCA|Crestline
-WintonCA|Winton
-DentOH|Dent
-VermilionOH|Vermilion
-KinnelonNJ|Kinnelon
 Shasta LakeCA|Shasta Lake

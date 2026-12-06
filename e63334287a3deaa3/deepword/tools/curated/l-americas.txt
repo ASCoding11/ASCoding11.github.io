@@ -3,8 +3,9 @@ list: americas
 # the top of tools/curate.js. Prompts that use the list:
 #   3 | Name a country in the Americas
 # A closed set: the 35 countries from Canada to Chile, plus three Dutch Caribbean islands that are countries
-# within the Kingdom of the Netherlands. Territories that are not countries (Puerto Rico, Greenland, Bermuda,
-# French Guiana, the Virgin Islands) are left out on purpose.
+# within the Kingdom of the Netherlands (the game's other country lists take them too). Territories that are not
+# countries are left out on purpose: Puerto Rico, Greenland, Bermuda, the Caymans, the Virgin Islands, Turks and
+# Caicos, the Falklands, French Guiana, Martinique, Guadeloupe and Bonaire.
 # Then: node tools/curate.js check americas
 
 [said]
@@ -21,33 +22,31 @@ peru
 cuba
 venezuela
 --- 10
-# Holidays, family roots and the news; then the small "clever" picks (Uruguay, Belize, Guyana, Suriname), which
-# are said more than their size suggests.
+# Holidays, family roots and the news; then the small islands people know as beaches.
 jamaica
 costa rica
 panama
 ecuador
-dominican republic
 guatemala
-haiti
-bolivia
+dominican republic
 el salvador
 honduras
+haiti
+bolivia
 uruguay
-bahamas
 paraguay
+bahamas
 nicaragua
-belize
 guyana
-suriname
 trinidad and tobago
 barbados
-saint lucia
---- 30
-# Known to everyone as a beach, seldom thought of as a country.
 aruba
+saint lucia
 
 [lure]
+# The two small mainland countries a player picks to look clever, and so do a great many others.
+suriname
+belize
 
 [gem]
 # The two-name island countries of the eastern Caribbean: real, hard to bring to mind, and fun to land on.
@@ -57,15 +56,21 @@ saint vincent and the grenadines
 
 [deep]
 # Nothing to write here: Grenada and Dominica (weight 1) and the data answers Curacao and Sint Maarten are deep
-# already when no line above names them. Dominica is kept out of the gems because "Dominican" is one letter away.
+# already when no line above names them.
 
 [add]
-# Short forms, older names and the Spanish name.
+# Short forms, older names and the Spanish names many US players grew up with.
 united states|estados unidos|eeuu
 dominican republic|dr
 haiti|hati
+colombia|columbia
 guyana|british guiana
-belize|british honduras
+belize|british honduras|belice
+bahamas|las bahamas
+saint kitts and nevis|san cristobal y nieves
+saint vincent and the grenadines|san vicente y las granadinas
+# A misspelling two letters off, which the typo guess does not reach.
+honduras|hondorus
 # One island of a two-island country stands for the country, as Trinidad and Antigua already do.
 trinidad and tobago|tobago
 saint kitts and nevis|nevis|st kitts nevis

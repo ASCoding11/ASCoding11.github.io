@@ -39,14 +39,14 @@ mountain range
 coast
 swamp
 crater
-prairie
+ravine
 waterfall
 --- 30
 # Said, but by few (70).
 forest
 ocean
 peak
-ravine
+prairie
 jungle
 bluff
 marsh
@@ -139,6 +139,8 @@ scrubland
 cliffside
 rock formation
 seabed
+oxbow lake
+fold mountain
 
 [lure]
 # The geography-class words that feel like a find and are what every clever player types.
@@ -151,7 +153,8 @@ atoll
 
 [gem]
 # Real, deep, and fun to land on: the desert's rock chimneys, the sandbar that ties an island to the shore, what
-# the ice left behind, and the two a traveller brings home.
+# the ice left behind, the pillar the waves cut off a headland, and the flooded sinkhole a traveller brings home.
+# (Slot canyon is left out on purpose: it is a kind of canyon, a variety of a common answer.)
 hoodoo
 tombolo
 drumlin
@@ -159,7 +162,7 @@ esker
 cirque
 arete
 cenote
-slot canyon
+stack
 
 [deep]
 # Hand-written answers few players have heard of or would think to type (90).
@@ -192,25 +195,25 @@ seamount
 abyssal plain
 mid-ocean ridge
 volcanic cone
-stack
 boulder field
 overhang
 
 [add]
 # One more name for an answer the list has.
-mountain|mount|mtn|fold mountain|block mountain|fault-block mountain|dome mountain
+mountain|mount|mtn
 hill|rolling hills
 hillside|mountainside|slope|hill slope|mountain slope
-peak|mountaintop|hilltop|mountain peak
+peak|mountaintop|hilltop|mountain peak|peek
 ridge|ridgeline|crest|mountain ridge
 mountain range|mountain chain
-volcano|supervolcano
-cliff|clif|precipice|rock face|cliff face|sea cliff|palisade|palisades
-escarpment|scarp
+volcano|supervolcano|active volcano|dormant volcano|extinct volcano|volcanic mountain
+cliff|clif|precipice|rock face|cliff face|sea cliff|palisade|palisades|clifftop|cliff top
+escarpment|scarp|fault scarp
 valley|vale|v-shaped valley|mountain valley
 plain|flatland|plane
 floodplain|alluvial plain|bottomland
-island|isle|deserted island|volcanic island|tropical island
+# ("desert island" cannot be added here: the game strips the word island and reads it as desert. Same score, 30.)
+island|isle|deserted island|volcanic island|tropical island|coral island|continental island
 archipelago|island chain|chain of islands|island group
 reef|barrier reef|fringing reef
 shore|shoreline|lakeshore
@@ -222,7 +225,7 @@ cave|sea cave|cave system
 arch|natural bridge|sea arch|rock arch|stone arch
 sinkhole|doline|swallow hole
 hollow|holler
-pass|gap|notch|defile|water gap
+pass|gap|notch|defile|water gap|wind gap
 cirque|corrie|cwm
 pinnacle|spire|rock spire|needle|rock pillar|pillar
 knoll|hillock|hummock|knob
@@ -255,7 +258,7 @@ seamount|underwater mountain|undersea mountain|underwater volcano|submarine volc
 karst|tower karst|karst tower
 outcrop|outcropping|rock outcrop
 hot spring|thermal spring
-plateau|plato|high plateau|altiplano
+plateau|plato|platue|high plateau|altiplano
 isthmus|ismus
 butte|bute
 mesa|messa
@@ -271,11 +274,15 @@ volcanic cone|cone|spatter cone|tuff cone|ash cone
 fen|fenland
 swamp|swampland
 bush|bushland
+tundra|arctic tundra|alpine tundra
 coast|seaside|seacoast
+# A desert, however it is spelled: the pudding is the commonest slip of all, and no spell-checker catches it.
+desert|dessert|cold desert|polar desert
+barrier island|barrier beach
 # Water that shapes the land. The list already took bays, gulfs, straits and lagoons; these are the ones people
 # type just as readily, and the encyclopedias' lists of landforms have them too.
-river
-lake|salt lake|glacial lake|loch|lough
+river|braided river
+lake|salt lake|glacial lake|loch|lough|mere
 ocean
 sea
 waterfall|falls|cascade|cataract
@@ -296,6 +303,10 @@ river mouth|mouth|mouth of a river
 riverbed|river bed|streambed|creek bed|dry riverbed
 meander|river bend
 confluence
+tributary
+headwaters|headwater|river source
+plunge pool
+pothole
 # Landforms the list was missing, by where you find them. The big pieces first.
 continent
 subcontinent
@@ -304,13 +315,16 @@ rock formation|balanced rock|balancing rock
 monolith
 depression
 land bridge
-# Mountains and rock
+supercontinent
+# Mountains and rock. The textbook kinds of mountain are answers of their own, as the kinds of volcano are.
+fold mountain|folded mountain
+fault-block mountain|fault block mountain|block mountain
 arête
 horn|glacial horn|pyramidal peak
 cuesta
 hogback|hogback ridge
 spur|mountain spur|interlocking spurs|truncated spur
-dome|granite dome|rock dome
+dome|granite dome|rock dome|dome mountain
 nunatak
 tepui|tepuy
 couloir
@@ -320,7 +334,9 @@ rock fin|fin
 downs|downland
 flatiron
 rock glacier
+mushroom rock|pedestal rock|rock pedestal
 # Valleys and hollows
+dry valley
 slot canyon
 box canyon
 hanging valley
@@ -356,6 +372,8 @@ pediment
 yardang
 erg|sand sea|dune field|dune sea
 barchan|barchan dune|crescent dune
+star dune
+seif dune|linear dune|longitudinal dune
 desert pavement|reg
 hamada|hammada
 veld|veldt
@@ -399,3 +417,4 @@ continental rise
 [show]
 # The entry is filed as "canyonland"; "badlands" is the word people use.
 canyonland|badlands
+stack|Sea stack

@@ -7,8 +7,8 @@ list: cities_seasia
 
 [said]
 # A mostly American and British crowd with 30 seconds: Bangkok far ahead, then the city-state, then the capitals
-# people know from the news, the Vietnam War and holidays. "Bali" is read as Denpasar and "Saigon" as Ho Chi Minh
-# City, which is why those two sit as high as they do.
+# people know from the news, the Vietnam War, family and holidays. "Bali" is read as Denpasar and "Saigon" as
+# Ho Chi Minh City, which is why those two sit as high as they do.
 bangkok
 singapore
 manila
@@ -17,91 +17,102 @@ hanoi
 ho chi minh city
 jakarta
 kuala lumpur
-phnom penh
 bali
 phuket
+phnom penh
 --- 10
 chiang mai
-yangon
 cebu
+yangon
 da nang
 siem reap
-hue
-mandalay
 pattaya
-penang
 quezon city
 davao
-luang prabang
+mandalay
+penang
+hue
 hoi an
-surabaya
-krabi
 nha trang
-malacca
+krabi
+luang prabang
 makati
+malacca
+surabaya
 haiphong
 yogyakarta
 --- 30
-# From here on every answer scores 70: the holiday towns, the second cities, and what players with family in the
-# Philippines, Vietnam, Malaysia or Indonesia say.
+# From here on every answer scores 70: the holiday towns, the second cities, the cave rescue, and what players
+# with family in the Philippines, Vietnam, Thailand, Malaysia or Indonesia say.
+chiang rai
+ha long
+koh samui
 bandung
 johor bahru
 baguio
-chiang rai
 ayutthaya
-medan
-ha long
-ko samui
+putrajaya
 kota kinabalu
+dili
+medan
 ubud
+kuta
 sapa
 dalat
 hua hin
-kuching
-ipoh
 sihanoukville
-putrajaya
-semarang
-makassar
 battambang
 bagan
-vang vieng
-kuta
-palembang
-zamboanga
+can tho
+vung tau
+phu quoc
+bien hoa
 iloilo
+zamboanga
 taguig
 pasig
-can tho
 cagayan de oro
 bacolod
-vung tau
 caloocan
 tagaytay
 puerto princesa
-phu quoc
 angeles city
 metro manila
 pasay
+general santos
+dumaguete
+tacloban
+olongapo
+batangas
+antipolo
+mandaluyong
+marikina
+las pinas
+paranaque
+muntinlupa
+legazpi
+semarang
+makassar
+palembang
+ipoh
 
 [lure]
 # The small capitals that quiz-minded players reach for because they feel rare.
 naypyidaw
 bandar seri begawan
-dili
 vientiane
 
 [gem]
-# Deep, real and fun to land on: a famous battle, a river bridge, an old kingdom, a tsunami, a poem, a pepper,
-# a Spanish colonial town and a capital that is still being built.
+# Deep, real and fun to land on: a famous battle, the bridge on the River Kwai, Thailand's first capital, the
+# 2004 tsunami, a pepper, a Spanish colonial town, the city of cat statues, and Kipling's "old Moulmein Pagoda".
 dien bien phu
 kanchanaburi
 sukhothai
 banda aceh
-mawlamyine
 kampot
 vigan
-nusantara
+kuching
+mawlamyine
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
@@ -109,11 +120,16 @@ nusantara
 
 [add]
 # --- other names for answers the list has
-singapore|singapura
+bangkok|krung thep maha nakhon
+singapore|singapura|singapur
 manila|manila city|maynila
 jakarta|djakarta
 hanoi|hanoi city
 ho chi minh city|hcm
+# The game drops the letter Đ when it reads a typed answer, so "Đà Nẵng" arrives as "a nang": these two lines
+# catch the Vietnamese spelling.
+da nang|Đà Nẵng
+dien bien phu|Điện Biên Phủ|dien bien
 chiang mai|chang mai|chiang mai city
 siem reap|siem riep|seam reap
 phuket|phuket city
@@ -133,6 +149,10 @@ makassar|ujung pandang|ujungpandang
 bagan|pagan
 vientiane|viangchan
 bandar seri begawan|bsb|bandar sri begawan
+nusantara|ibu kota nusantara|ikn
+magway|magwe
+keng tung|kyaingtong
+cukai|kemaman
 cagayan de oro|cdo
 zamboanga|zamboanga city
 puerto princesa|puerto princesa city
@@ -146,6 +166,18 @@ ozamiz city|ozamiz
 batac city|batac
 nia valencia|valencia
 city of isabela|isabela|isabela city
+masbate|masbate city
+munoz|science city of munoz|munoz city
+surigao|surigao city
+ormoc|ormoc city
+bayugan|bayugan city
+santiago|santiago city
+ilagan|ilagan city
+tabuk|tabuk city
+urdaneta|urdaneta city
+malolos|malolos city
+san jose|san jose city
+tayabas|tayabas city
 udon thani|udon|udorn|udorn thani
 ubon ratchathani|ubon
 si racha|sriracha
@@ -218,27 +250,129 @@ Butterworth
 Seberang Perai
 Mersing
 Kampar
+Port Klang|pelabuhan klang|port swettenham
+Skudai
+Gua Musang
+Yong Peng
+Alor Gajah
+Tampin
+Gemas
+Gopeng
+Parit Buntar
+Arau
+Padang Besar
+Gurun
+Kuala Pilah
+Kuala Lipis
+Nilai
+Kota Belud
+Papar
+Beaufort
+Ranau
+Lawas
+Kota Samarahan
 Seria
 Tutong
+Muara
+Bangar
 Baucau
 Maliana
 Suai
 Lospalos
+Viqueque
+Pante Macassar|oecusse|oecussi
+Aileu
+Liquiçá|liquica
+Manatuto
 # --- Indonesia
 Tomohon
 Tidore
 Sofifi
 Fakfak
+Gianyar
+Bangli
+Ketapang
+Brebes
+Kebumen
+Temanggung
+Wonogiri
+Ngawi
+Pacitan
+Trenggalek
+Bajawa
+Larantuka
+Kalabahi
+Saumlaki
+Jailolo
+Sanana
+Serui
+Agats
+Kaimana
+Bintuni
+Teminabuan
+Waisai
+Malinau
+Tanjung Redeb|berau
+Sangatta
+Tenggarong
+Penajam
+Tanah Grogot
+Pelaihari
+Buntok
+Kasongan
+Putussibau
+Sanggau
+Mempawah
+Sambas
+Muntok
+Muara Enim
+Kayuagung|kayu agung
+Sekayu
+Mukomuko|muko muko
+Muara Bungo
+Rengat
+Tembilahan
+Bengkalis
+Siak Sri Indrapura|siak
+Bagansiapiapi|bagan siapiapi
+Duri
+Tanjung Balai Karimun
+Ranai
+Lubuk Pakam
+Stabat
+Balige
+Takengon
+Sigli
+Kutacane
+Sinabang
+Calang
 # --- Philippines
 Baler
 Silay
 San Carlos
 Bogo
 Lamitan
+Baybay|baybay city
+Guihulngan|guihulngan city
+Palayan|palayan city
+Tandag|tandag city
+Tangub|tangub city
+Cauayan|cauayan city
+Candon|candon city
+Maasin|maasin city
+Ligao|ligao city
+Trece Martires|trece martires city
+Boac
+Bongao
+Basco
+Bontoc
+Lagawe
 Puerto Galera
 Coron
 Sagada
 Banaue
+# Left out on purpose: islands and bays that are not cities (Boracay, Lombok, Langkawi, Siargao, Koh Phi Phi,
+# Halong Bay), districts of big cities (Cholon), and Bangko and El Salvador (a typo of Bangkok, and a country).
 
 [drop]
 # Spellings that read a different place or an ordinary word as one of these cities.
@@ -257,6 +391,17 @@ toledo|dakbayan sa talisay
 taguig|santa ana|san joaquin
 zamboanga|burleigh school
 val dor|valley of gold|hua du cun
+watampone|bone
+bangued|banged
+dangkao|rung
+kalemyo|kale
+ca mau|camo
+consolacion|consolation
+# Small towns (not cities) named after famous places elsewhere: a player who types these means the famous one.
+mexico
+san francisco
+san antonio
+la paz
 # Not cities: parts of Singapore (the city itself is on the list), numbered districts of Ho Chi Minh City,
 # housing estates, a temple, and words that only mean "town centre" or "town".
 woodlands
@@ -319,3 +464,6 @@ yawnghwe|Nyaungshwe
 jambi city|Jambi
 xam nua|Xam Neua
 temerluh|Temerloh
+keng tung|Kengtung
+cukai|Chukai
+papaya|General Tinio

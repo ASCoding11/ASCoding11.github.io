@@ -55,12 +55,14 @@ const h = game.load({ bank: BANKDIR, rank: false, html: HTML }), C = curate.read
   const fails = C.errors.slice(); for (const R of RES.values()) fails.push(...R.errors);
   let n = C.files;
   for (const key of g.lists) {
-    const want = RES.has(key) ? RES.get(key).line : '', have = g.RANK[key] ? curate.rankLine(key, g.RANK[key]) : '';
+    // (q, the names guess() leaves alone, comes from guard.js at apply time, not from the curated files)
+    const want = RES.has(key) ? RES.get(key).line : '', have = g.RANK[key] ? curate.rankLine(key, Object.assign({}, g.RANK[key], { q: '' })) : '';
     if (want !== have) fails.push('bank/' + g.index[key][0] + '.js: its curated part is not what tools/curated/ gives now (run node tools/curate.js apply)');
     const r = g.RANK[key]; if (!r) continue;
     const map = new Map(); for (const e of g.all(key)) for (const a of e.al) if (!map.has(a)) map.set(a, e);
     const names = (s, where) => { for (const t of String(s || '').split(';')) { const a = g.norm(t.split('|')[0]); if (!a) continue; n++; if (!map.has(a)) fails.push('bank/' + g.index[key][0] + '.js ' + where + ': "' + a + '" is not an answer of the list'); } };
     names(r.s, 's'); names(r.l, 'l'); names(r.g, 'g'); names(r.x, 'x');
+    for (const t of String(r.q || '').split(';')) { const a = g.norm(t); if (!a) continue; n++; if (map.has(a)) fails.push('bank/' + g.index[key][0] + '.js q: "' + a + '" is an answer of the list, so leaving it to the buttons does nothing (run node tools/curate.js apply)'); }
     for (const i in r.p || {}) { if (!byB.has(+i) || byB.get(+i).L !== key) fails.push('bank/' + g.index[key][0] + '.js: prompt ' + i + ' is not on this list'); for (const f of ['s', 'l', 'g', 'x']) names(r.p[i][f], 'p[' + i + '].' + f); }
     const count = g.all(key).length; if (count !== g.index[key][1]) fails.push('bank/index.js: ' + key + ' says ' + g.index[key][1] + ' answers, the files give ' + count + ' (run node tools/curate.js apply)');
   }

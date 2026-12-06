@@ -8,8 +8,9 @@ list: ab_nycparks
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
-# Most of the crowd is not from New York: Central Park by a mile, then the parks of films, tourists and the news,
-# then the big borough parks and the Manhattan squares a New Yorker names.
+# Most of the crowd is not from New York: Central Park by a mile, then Brooklyn's big park and the Midtown and
+# downtown parks every visitor walks through, then the big borough parks, the waterfront parks and the squares a
+# New Yorker names (and the beach everyone knows, which the city runs as a park).
 central park
 prospect park
 bryant park
@@ -17,84 +18,95 @@ bryant park
 washington square park
 battery park
 high line
-madison square park
 union square
-riverside park
+madison square park
 brooklyn bridge park
---- 10
 flushing meadows
+--- 10
+riverside park
 hudson river park
+little island
+governors island
 tompkins square park
 van cortlandt park
-little island
-zuccotti park
-governors island
+randall's island
 fort tryon park
 morningside park
+coney island
 mccarren park
 marcus garvey park
 domino park
-fort greene park
 city hall park
-randall's island
-inwood hill park
+fort greene park
 east river park
+inwood hill park
 astoria park
 forest park
-bronx park
+zuccotti park
 --- 30
-# From here on everything scores 70: parks a New Yorker knows but few others would type.
-luna park
-botanical garden
-stuyvesant square
+# From here on everything scores 70: parks a New Yorker or a regular visitor knows.
 carl schurz park
-marine park
-sunset park
-bowling green
-columbus park
-highbridge park
-gantry plaza
-sara d. roosevelt park
-seward park
-st. nicholas park
-jackie robinson park
-crotona park
-riverbank state park
+bronx park
+botanical garden
+luna park
 jacob riis park
-gateway national recreation area
-alley pond park
-socrates sculpture park
-kissena park
-cunningham park
-silver lake park
-clove lakes park
-great kills park
 orchard beach
+sunset park
+marine park
+stuyvesant square
+columbus park
+gantry plaza
+seward park
+highbridge park
+socrates sculpture park
+st. nicholas park
+crotona park
+jackie robinson park
+riverbank state park
+sara d. roosevelt park
+liberty park
+kissena park
+alley pond park
+cunningham park
+clove lakes park
+silver lake park
+great kills park
 ferry point park
 juniper valley park
 owl's head park
 fort washington park
+gateway national recreation area
+staten island greenbelt
+rockaway beach
+queens botanical garden
+wave hill
+snug harbor
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
-# The quiz answer (the city's biggest park, not Central Park) and the famous locked one.
+# The quiz answer (the city's biggest park, three times Central Park) and the famous locked one with the keys.
 pelham bay park
 gramercy park
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The streetball court every basketball fan has heard of, the city's oldest park (the Charging Bull stands at its
+# end), the pocket park with a waterfall wall, FDR's memorial at the tip of Roosevelt Island, the landfill turning
+# into a park three times Central Park's size, the little park of the Stonewall monument, and the city's first
+# airport, now a park where you can camp.
 rucker park
+bowling green
 paley park
 four freedoms park
 freshkills
-septuagesimo uno
 christopher park
-greenacre park
+floyd bennett field
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
 # Neighbourhood and pocket parks that only people living nearby would name.
+greenacre park
 collect pond park
 foley square
 duane park
@@ -205,7 +217,7 @@ MacNeil Park|hermon macneil park|hermon a macneil park
 Powell's Cove Park|powells cove
 John Golden Park
 Grover Cleveland Park
-Rufus King Park|king park
+Rufus King Park
 St. Albans Park|saint albans park
 MacDonald Park
 Athens Square|athens square park
@@ -251,11 +263,21 @@ Schmul Park
 Mount Loretto Unique Area|mount loretto|mt loretto
 Reed's Basket Willow Swamp Park|reeds basket willow swamp
 #
+# --- beaches, squares and ball fields the city runs as parks
+# The beach and boardwalk at Coney Island and at the Rockaways are Parks Department properties; a player naming
+# Coney Island for a park is naming that (or its amusement parks: Luna Park is its own answer).
+Coney Island Beach & Boardwalk|coney island|coney island beach|coney island boardwalk|riegelmann boardwalk
+Rockaway Beach & Boardwalk|rockaway beach|rockaway boardwalk|rockaways
+Herald Square|herald square park
+# The ball fields on the site of the old Yankee Stadium.
+Heritage Field
+#
 # --- the names people really type
 # "flushing meadows corona": the data had the park a second time under its full name (dropped below); the game
 # reads a typed "Flushing Meadows Corona Park" without the word park, so this spelling keeps it counting
 flushing meadows|flushing meadows corona|corona park|flushing meadow corona|flushing corona park|flushing meadows queens
-central park|central park nyc|central park new york
+# Its two best-known corners, the Lennon memorial and the big lawn, are named parts of Central Park.
+central park|central park nyc|central park new york|strawberry fields|sheep meadow
 battery park|battery park manhattan
 high line|highline park|high line nyc
 washington square park|washington park|washington sq|wash square park
@@ -271,7 +293,7 @@ inwood hill park|inwood park
 marcus garvey park|mount morris park|mt morris park
 randall's island|wards island|wards island park|randalls and wards island|randalls and wards islands
 governors island|governors island national monument
-east river park|john v lindsay east river park|lindsay east river park|east side park
+east river park|john v lindsay east river park|lindsay east river park
 rucker park|rucker|ruckers|holcombe rucker park|rucker playground|rucker court
 gantry plaza|gantry plaza state park|gantry state park|gantry park|gantry
 riverbank state park|riverbank park|riverbank
@@ -317,15 +339,18 @@ abe lebewohl park|lebewohl park
 domino park|domino sugar park|domino sugar factory park
 juniper valley park|juniper park
 socrates sculpture park|socrates park|socrates
+# Empire-Fulton Ferry State Park became part of Brooklyn Bridge Park in 2010; Little Island stands on Pier 55.
+brooklyn bridge|empire fulton ferry|empire fulton ferry park|empire fulton ferry state park
+little island|pier 55
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 # Flushing Meadows a second time (its full name still counts, see the note under [add]):
 Flushing Meadows–Corona Park
-# Not parks in New York City: a walk inside Central Park (typing just "mall" counted), a traffic plaza, a garden
-# that closed two centuries ago, a community garden, and a park that is in Chicago.
+# Not parks in New York City: a walk inside Central Park (typing just "mall" counted), a garden that closed two
+# centuries ago, a community garden, and a park that is in Chicago. (Grand Army Plaza stays: both the Brooklyn one
+# at the gate of Prospect Park and the Manhattan one by the Plaza Hotel are Parks Department properties.)
 Central Park Mall
-Grand Army Plaza
 Elgin Botanic Garden
 Green Oasis Community Garden
 Millennium Park

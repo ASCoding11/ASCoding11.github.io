@@ -21,7 +21,10 @@ for(const f of ['^h','^(a|b)$','^.{5}$','(?=x)','a{2,}','[a-c]+','','^b....$'])e
 // exact spellings count exactly as before, on every prompt (a sample of spellings of each)
 let ex=0,exBad=0;for(let i=0;i<g.P.length;i++){const m=g.mapOf(g.P[i]);let c=0;for(const [a,e] of m){if(c++%97)continue;ex++;const x=g.check(g.P[i],a),y=o.check(o.P[i],a);if(!x||!y||x.n!==y.n||g.check.how!=='exact')exBad++}}
 eq(exBad,0,'exact spellings resolve to the same answers as before ('+ex+' sampled)');
-// what the old page accepted through a plural or a generic word still counts
-let pl=0,plBad=0;for(let i=0;i<g.P.length;i+=3){const p=g.P[i];if(p.words)continue;let c=0;for(const e of g.entriesOf(p)){if(c++%53)continue;for(const t of [e.n+'s',e.n+'es','mount '+e.n,e.n+' cheese']){const y=o.check(o.P[i],t);if(!y)continue;pl++;const x=g.check(p,t);if(!x||x.n!==y.n){plBad++;if(plBad<5)console.log('  ',p.q,t,y.n,x&&x.n)}}}}
+// what the old page accepted through a plural or a generic word still counts; except, on purpose (SPEC 2): an -es
+// plural of a word that does not take one ("tuscaloosaes", "egyptes") and the plural of a two-letter spelling ("gas"
+// is not GA, Georgia)
+const ES=/(?:[sxzo]|ch|sh)$/;
+let pl=0,plBad=0;for(let i=0;i<g.P.length;i+=3){const p=g.P[i];if(p.words)continue;let c=0;for(const e of g.entriesOf(p)){if(c++%53)continue;for(const t of [e.n.length>2?e.n+'s':'',ES.test(e.n)?e.n+'es':'','mount '+e.n,e.n+' cheese'].filter(Boolean)){const y=o.check(o.P[i],t);if(!y)continue;pl++;const x=g.check(p,t);if(!x||x.n!==y.n){plBad++;if(plBad<5)console.log('  ',p.q,t,y.n,x&&x.n)}}}}
 eq(plBad,0,'answers the old check took through a plural or a generic word still count ('+pl+' tried)');
 done('t8-compat');

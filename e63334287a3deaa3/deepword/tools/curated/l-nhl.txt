@@ -8,8 +8,10 @@ list: nhl
 # How this list is laid out. The 32 clubs playing today are all on the said list. Two teams that are gone are
 # on it as well, because ordinary fans still say them: the Coyotes (they stopped playing in 2024) and the
 # Whalers (the favourite "clever" answer, kept alive by the logo). Every other team of the past is the Abyss.
-# A team of the past with its own name or its own city is its own answer (Atlanta Flames, Colorado Rockies);
-# the same team under a slightly different name is a spelling (Mighty Ducks of Anaheim, Chicago Black Hawks).
+# A team of the past with its own nickname is its own answer (Quebec Nordiques, Colorado Rockies); the same
+# nickname is a spelling of today's club, in another city too (Atlanta Flames are the Flames, Brooklyn Americans
+# the New York Americans, Mighty Ducks of Anaheim the Ducks, Chicago Black Hawks the Blackhawks, the first
+# Winnipeg Jets the Jets). The baseball list (l-mlb.txt) follows the same rule.
 
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
@@ -65,12 +67,14 @@ whalers
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
 # Teams a hockey fan remembers: Quebec's team (now the Avalanche), Minnesota's first (now the Stars), Atlanta's
-# second (now the Jets), the Bay Area's 1970s team in green and gold, and Montreal's other Stanley Cup winner.
+# second (now the Jets), the Bay Area's 1970s team in green and gold, Montreal's other Stanley Cup winner, and
+# Kansas City's two-season team of 1974 to 1976 (it moved to Denver, then became the New Jersey Devils).
 quebec nordiques
 minnesota north stars
 atlanta thrashers
 california golden seals
 montreal maroons
+kansas city scouts
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
@@ -109,6 +113,8 @@ hurricanes|carolina canes|raleigh
 panthers|cats|florida cats
 blue jackets|cbj
 utah hockey club|utah hc|salt lake|salt lake city|utah mammoths
+# The Flames played in Atlanta from 1972 to 1980: the same nickname, so the same answer (see the top).
+flames|atlanta flames
 # 2. Teams that are gone. First the two that are on the said list.
 Arizona Coyotes|coyotes|phoenix coyotes|yotes|arizona|phoenix
 Hartford Whalers|whalers|hartford|the whale
@@ -116,7 +122,6 @@ Hartford Whalers|whalers|hartford|the whale
 Quebec Nordiques|nordiques|nordiques de quebec|nords|quebec
 Minnesota North Stars|north stars|northstars
 Atlanta Thrashers|thrashers
-Atlanta Flames
 Colorado Rockies
 Kansas City Scouts|scouts|kc scouts
 California Golden Seals|golden seals|oakland seals|california seals|seals

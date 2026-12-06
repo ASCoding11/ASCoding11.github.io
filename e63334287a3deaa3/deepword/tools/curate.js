@@ -11,7 +11,9 @@
  *                                              anything refused; prints each prompt's bands
  *     node curate.js apply                     write the curated part into ../bank/ (each list's DW_EXT.rank line and
  *                                              the counts in bank/index.js) and curated/SNAPSHOT.txt. Needs no cache,
- *                                              changes nothing else, and running it twice changes nothing.
+ *                                              changes nothing else, and running it twice changes nothing. Each line
+ *                                              also gets q, the names guess() leaves alone (see guard.js); --no-guard
+ *                                              leaves q out (for tests).
  *     node curate.js daily [YYYYMMDD]          read curated/daily.txt and print the DAILY_POOLS era for index.html
  *   <list> is a list name in prompts.js (animals, ~13, @words) or its bank file name (l-animals, p13, words).
  *   --bank <dir>, --curated <dir> and --html <file> point at other copies of ../bank/, curated/ and ../index.html
@@ -64,7 +66,8 @@
  *
  * HOW A LIST IS SCORED from them is in ../index.html (said(), rankInfo()). The DW_EXT.rank line this writes:
  *     DW_EXT.rank&&DW_EXT.rank("<list>",{v:1,s:"…",l:"…",g:"…",x:"…",a:"…",d:"…",n:{…},p:{"92":{s:"…",l:"…",g:"…",x:"…",a:"…",d:"…"}}});
- *   s said, l lures, g gems, x deep (first spellings, ';' between them), a adds, d drops, n shown names, p the same
+ *   s said, l lures, g gems, x deep (first spellings, ';' between them), a adds, d drops, n shown names, q the names
+ *   guess() must leave alone (written by apply from guard.js, not from the curated files), p the same
  *   four for single prompts (a said entry there is `first spelling|spelling` when the answer only passes the filter
  *   under that spelling) and a prompt's own a and d: the first spellings its [add] lets in and its [drop] takes
  *   out (a new answer from a prompt's [add] is in the list's `a` like any add; the prompt's `a` names it). An
@@ -491,6 +494,7 @@ function rankLine(key, o) {
   if (o.n && Object.keys(o.n).length) parts.push('n:' + q(o.n));
   const ks = Object.keys(o.p || {}).sort((a, b) => a - b);
   if (ks.length) parts.push('p:{' + ks.map(k => q(String(k)) + ':{' + ['s', 'l', 'g', 'x', 'a', 'd'].filter(f => o.p[k][f]).map(f => f + ':' + q(o.p[k][f])).join(',') + '}').join(',') + '}');
+  if (o.q) parts.push('q:' + q(o.q)); // the names guess() leaves alone (guard.js); apply adds them, a list with nothing curated too
   return parts.length ? 'DW_EXT.rank&&DW_EXT.rank(' + q(key) + ',{v:1,' + parts.join(',') + '});' : '';
 }
 // Every curated list (or the ones named): Map(list -> compile result). Leaves each list's curated part set in g.
@@ -628,8 +632,12 @@ function apply(opts) {
   if (errors.length) { for (const e of errors) log('REFUSED ' + e); log('apply: the curated files do not pass `node curate.js check`; nothing was written.'); return { ok: false, errors, changed: [] }; }
   const changed = []; let recount = 0;
   const index = JSON.parse(JSON.stringify(g.index));
+  // the names guess() must leave alone in each list (guard.js): worked out now, when every curated part is set,
+  // since the said lines and lures decide what a prompt knows. A list with nothing curated gets a line with q alone.
+  const GUARD = opts.guard === false ? new Map() : require('./guard.js').compute(g), qOf = require('./guard.js').qOf;
   for (const key of g.lists) {
-    const f = path.join(bank, index[key][0] + '.js'), text = fs.readFileSync(f, 'utf8'), R = RES.get(key), line = R ? R.line : '';
+    const f = path.join(bank, index[key][0] + '.js'), text = fs.readFileSync(f, 'utf8'), R = RES.get(key), qq = qOf(GUARD.get(key));
+    const line = R && R.line ? rankLine(key, Object.assign({}, R.payload, { q: qq })) : qq ? rankLine(key, { q: qq }) : '';
     if (line || text.split('\n').some(isRank)) {
       const body = text.split('\n').filter(l => l !== '' && !isRank(l)), at = body.findIndex(l => l.startsWith('DW_EXT.add('));
       if (at < 0) { errors.push(f + ': no DW_EXT.add line'); continue; }
@@ -801,10 +809,10 @@ if (require.main === module) {
   const bank = opt('--bank') || path.join(HERE, '..', 'bank'), dir = opt('--curated') || path.join(HERE, 'curated'), html = opt('--html') || undefined;
   const cmd = argv.shift();
   if (['init', 'show', 'check', 'apply', 'daily'].indexOf(cmd) < 0) {
-    console.error('usage: node curate.js init <list> [--prompts] | show <list>[@<index>] | check [list ...] | apply | daily [YYYYMMDD]   (see the top of this file)');
+    console.error('usage: node curate.js init <list> [--prompts] | show <list>[@<index>] | check [list ...] | apply [--no-guard] | daily [YYYYMMDD]   (see the top of this file)');
     process.exit(1);
   }
-  if (cmd === 'apply') process.exit(apply({ bank, curated: dir, html }).ok ? 0 : 1);
+  if (cmd === 'apply') process.exit(apply({ bank, curated: dir, html, guard: argv.indexOf('--no-guard') < 0 }).ok ? 0 : 1);
   const g = game.load({ bank, rank: false, html });
   process.exit(cmd === 'init' ? cmdInit(g, dir, argv) : cmd === 'show' ? cmdShow(g, dir, argv) : cmd === 'check' ? cmdCheck(g, dir, argv) : cmdDaily(g, dir, argv));
 }

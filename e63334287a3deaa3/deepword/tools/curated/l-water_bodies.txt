@@ -25,7 +25,6 @@ canal
 waterfall
 estuary
 channel
-puddle
 reservoir
 pool
 brook
@@ -40,10 +39,10 @@ tributary
 wetland
 glacier
 rapids
+hot spring
 --- 30
 # Said, but by few (70).
 basin
-hot spring
 geyser
 oasis
 bog
@@ -73,18 +72,21 @@ salt marsh
 open sea
 cascade
 shallows
+swimming hole
 
 [lure]
 # The words that feel like a find and that every clever player types: the Norwegian one, the Louisiana one, the
-# Scottish one and the tropical one.
+# Scottish one, the tropical one, and the cheeky one from the pavement.
 fjord
 bayou
 loch
 lagoon
+puddle
 
 [gem]
 # Real, deep and fun to land on: the lake a river leaves behind and its Australian cousin, the mountain pool, the
-# flooded sinkhole, the Scottish river mouth, the wide open bay, and the dark blue hole in a reef.
+# flooded sinkhole, the Scottish river mouth, the wide open bay, the dark blue hole in a reef, and the lake left
+# where a block of glacier ice melted.
 oxbow lake
 billabong
 tarn
@@ -92,6 +94,7 @@ cenote
 firth
 bight
 blue hole
+kettle lake
 
 [deep]
 # Hand-written answers few players have heard of, or would think of as a body of water (90).
@@ -126,7 +129,6 @@ gyre
 snowfield
 mudflat
 floodplain
-kettle lake
 vernal pool
 roadstead
 anchorage
@@ -153,7 +155,7 @@ estuary|tidal estuary
 loch|sea loch
 swamp|swampland
 marsh|marshland|freshwater marsh|tidal marsh
-bog|peat bog|mire|quagmire|muskeg|peatland|morass
+bog|peat bog|mire|quagmire|muskeg|peatland|morass|cranberry bog
 fen|fenland
 mangrove|mangroves|mangrove forest
 mudflat|tidal flat|tideflat
@@ -196,6 +198,9 @@ vernal pool|vernal pond|ephemeral pool|seasonal pond
 # Bodies of water the list was missing. Kinds of sea, lake and river that are answers of their own.
 inland sea|landlocked sea|enclosed sea
 glacial lake|meltwater lake|proglacial lake
+tarn|cirque lake|corrie lake
+rift lake|rift valley lake
+subglacial lake
 melt pond|meltwater pond
 underground lake|subterranean lake
 underground river|subterranean river|underground stream

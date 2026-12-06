@@ -795,13 +795,15 @@ function fullEntries(name){
 // A single prompt may also have a, the answers that count there whatever its filter says (first spellings, in
 // order; ain is the same as a Set, since a data feed can put a few thousand names there), and d, the answers its
 // filter lets through that are wrong there (a Set of first spellings). entriesOf() applies both.
+// q: names guess() must leave alone in this list (a Set; tools/guard.js). A list nobody curated may have a line
+// with q alone: it is still scored as not curated (rankOf() looks at s).
 const rankCache=new Map();
 function rankData(name){
   if(rankCache.has(name))return rankCache.get(name);
   const r=RANK[name];let d=null;
   if(r){
     const names=s=>typeof s==='string'?s.split(';').map(t=>norm(t.split('|')[0])).filter(Boolean):[];
-    d={s:names(r.s),l:names(r.l),g:names(r.g),x:names(r.x),p:{}};
+    d={s:names(r.s),l:names(r.l),g:names(r.g),x:names(r.x),q:new Set(names(r.q)),p:{}};
     if(r.p&&typeof r.p==='object')for(const k in r.p){
       const q=r.p[k];if(!q||typeof q!=='object')continue;
       const a=names(q.a);
@@ -933,8 +935,12 @@ function knownIx(p){
 // A guess (level B), for five letters or more: the one known answer that is the same under canon(); else the one
 // known answer of five letters or more, first letter right, that is one edit away; else, from nine letters typed,
 // the only one within two edits.
+// Never for a name the list's rank line has in q (tools/guard.js): a well-known name of something else, one or two
+// letters from an answer here (Iceland and Ireland, Australia and Austria, horse and house). That is a different
+// thing, not a slip of the finger, so it only gets a "Did you mean" button (level C), where the player chooses.
 function guess(p,t){
   const sq=t.replace(/ /g,'');if(sq.length<5)return null;
+  const d=rankData(p.L);if(d&&d.q.size&&(d.q.has(t)||d.q.has(sq)))return null;
   const x=knownIx(p),c=x.cn.get(canon(t));if(c)return c;
   const two=sq.length>=9?2:1;let e1=null,n1=0,e2=null,n2=0;
   for(const [b,e] of x.by[sq[0]]||[]){
@@ -949,6 +955,27 @@ function guess(p,t){
 // 'fix' for a guess, level B; '' for no match) and check.typed is what was typed, so the reveal can say what an
 // answer was read as.
 const STRIP=/\b(mount|mt|river|lake|island|isle|cheese|bread|sauce|soup|breed|dog|fc|afc|cf|sushi|roll|knot|hat|font|typeface|bridge|park|museum|street|avenue|ave|game|the)\b/g;
+// and "Isle of Man", "Island of Crete", "Sahara Desert", taken off by themselves as well as with the words above (so
+// "Mount Escalante Desert" is still the Escalante Desert)
+const STRIP2=/\b(isles? of|islands? of|desert)\b/g;
+// A place with its state, province or country written after it ("Houston Texas", "Pompeii, Italy", "Portland OR",
+// "Toronto Ontario"): on a geography prompt the place before it is the answer, when that part matches by itself
+// (level A, never a guess). The names: the hand-written US states, countries and Canadian provinces with all their
+// spellings, the two-letter state codes, and the parts of the UK and the states of Australia.
+const POSTAL='al ak az ar ca co ct de fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy dc';
+const QUAL_MORE='england;scotland;wales;northern ireland;new south wales;nsw;queensland;qld;victoria;vic;tasmania;south australia;western australia;northern territory;nt;act;bc';
+let qualSet=null,placeLs=null;
+function quals(){
+  if(qualSet)return qualSet;
+  qualSet=new Set(POSTAL.split(' ').concat(QUAL_MORE.split(';')));
+  for(const l of ['states','countries','provinces'])for(const e of listEntries(l))for(const a of e.al)if(a.length>1)qualSet.add(a);
+  return qualSet;
+}
+function placePrompt(p){
+  if(p.cat!=='brawl')return p.cat==='geo';
+  if(!placeLs){placeLs=new Set();for(const x of P)if(x.cat==='geo')placeLs.add(x.L)}
+  return placeLs.has(p.L);
+}
 // A plural in -es is only made from, or cut back to, a word that takes one (it ends in s, x, z, ch, sh or o:
 // fox/foxes, church/churches, tomato/tomatoes), so "snak" is never read as a listed "snakes", nor "fires" as "fir".
 const ES=/(?:[sxzo]|ch|sh)$/;
@@ -960,20 +987,42 @@ function check(p,text){
   // level A. A stray plural either way (-s and -es; typed -ies for -y and -ves for -f or -fe: "puppies", "calves"),
   // and "cheddar cheese", "Mount Everest", "Labrador dog", "Arial font": the answer with a generic word around it
   check.how='same';
-  const c=[t];
-  if(t.length>3&&t.endsWith('es')&&ES.test(t.slice(0,-2)))c.push(t.slice(0,-2));
-  if(t.length>2&&t.endsWith('s'))c.push(t.slice(0,-1));
-  c.push(t+'s');if(ES.test(t))c.push(t+'es');
-  if(t.length>4&&t.endsWith('ies'))c.push(t.slice(0,-3)+'y');                     // puppies -> puppy
-  if(t.length>4&&t.endsWith('ves'))c.push(t.slice(0,-3)+'f',t.slice(0,-3)+'fe');  // calves -> calf, knives -> knife
-  const bare=t.replace(STRIP,' ').replace(/\s+/g,' ').trim();
-  if(bare!==t&&bare.length>=3){c.push(bare);if(bare.endsWith('s'))c.push(bare.slice(0,-1))}
-  for(let i=1;i<c.length;i++)if((e=m.get(c[i])))return e;
-  for(const x of c)if((e=sameAs(p,x)))return e;
+  if((e=levelA(p,t,m)))return e;
+  // a place with its state or country after it ("Austin TX", "Austin, Texas, USA"): the place alone, by level A
+  if(placePrompt(p)&&t.indexOf(' ')>0&&(e=placeOnly(p,t.split(' '),m,2)))return e;
   // level B
   check.how='fix';
   if((e=guess(p,t)))return e;
   check.how='';return null;
+}
+// The words w of a typed place less a state, province or country at the end (up to `more` of them), when what is
+// left is an answer by level A.
+function placeOnly(p,w,m,more){
+  const Q=quals();
+  for(let k=1;k<=4&&k<w.length;k++){
+    if(!Q.has(w.slice(-k).join(' ')))continue;
+    const hw=w.slice(0,-k),head=hw.join(' ');let e;
+    if(head.length>=3&&(e=m.get(head)||levelA(p,head,m)))return e;
+    if(more>1&&hw.length>1&&(e=placeOnly(p,hw,m,more-1)))return e;
+  }
+  return null;
+}
+// Level A for a typed (normalised) t that is not a spelling itself: a stray plural either way, the answer with a
+// generic word around it, the spaces moved, the other country's spelling. A plural is only cut back to three
+// letters or more ("gas" is not GA, Georgia; two-letter spellings are codes and short forms, not plural nouns).
+function levelA(p,t,m){
+  let e;const c=[t];
+  if(t.length>4&&t.endsWith('es')&&ES.test(t.slice(0,-2)))c.push(t.slice(0,-2));
+  if(t.length>3&&t.endsWith('s'))c.push(t.slice(0,-1));
+  c.push(t+'s');if(ES.test(t))c.push(t+'es');
+  if(t.length>4&&t.endsWith('ies'))c.push(t.slice(0,-3)+'y');                     // puppies -> puppy
+  if(t.length>4&&t.endsWith('ves'))c.push(t.slice(0,-3)+'f',t.slice(0,-3)+'fe');  // calves -> calf, knives -> knife
+  const sp=x=>x.replace(/\s+/g,' ').trim(),b1=sp(t.replace(STRIP,' '));
+  for(const bare of [b1,sp(t.replace(STRIP2,' ')),sp(b1.replace(STRIP2,' '))])
+    if(bare!==t&&bare.length>=3&&c.indexOf(bare)<0){c.push(bare);if(bare.length>3&&bare.endsWith('s'))c.push(bare.slice(0,-1))}
+  for(let i=1;i<c.length;i++)if((e=m.get(c[i])))return e;
+  for(const x of c)if((e=sameAs(p,x)))return e;
+  return null;
 }
 // Bounded edit distance (a swap of two neighbours is one edit).
 function dlev(a,b,max){
