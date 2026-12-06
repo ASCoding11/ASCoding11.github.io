@@ -506,50 +506,60 @@
       parts.push(G.paint(g, paintFn));
     }
   }
+  // the codes for each part, in order: the trunk's (n of them), 0 for the branches, then `leaves` for the rest (the crown)
+  const codes = (p, trunk, n, leaves, from) => p.map((g, i) => i < n ? trunk : i >= from ? leaves : 0);
   function oakGeo(far) {
     const p = [], bk = bark(cBark), lf = leaf(cLeafD, cLeafL, 1);
     if (far) {
-      p.push(G.paint(G.place(G.cyl(0.3, 0.46, 8, 5, true), 0, 4, 0), cBark));
+      p.push(G.paint(G.place(G.cyl(0.3, 0.46, 8, 4, true), 0, 4, 0), cBark));
       p.push(G.paint(G.place(G.ball(1, 0), 0, 9.8, 0, 0, 0, 0, 4.5, 3.5, 4.5), lf));
-      return withBark(p);
+      return withBark(p, [0, 5]);
     }
     p.push(G.paint(G.place(G.cyl(0.3, 0.5, 7.8, 9, true), 0, 3.75, 0), bk));
     p.push(G.paint(G.place(G.cyl(0.13, 0.3, 3.6, 6, true), 0, 9.3, 0), bk));
     branches(p, 5.12, 5, 2.2, 0.15, bk);
-    const blobs = [[0, 10.5, 0, 3.4], [2.2, 9.3, 0.6, 2.7], [-1.9, 9.5, 1.5, 2.8], [-0.6, 9.1, -2.3, 2.7], [1.2, 11.7, -0.8, 2.3]];
+    const from = p.length, blobs = [[0, 10.5, 0, 3.4], [2.2, 9.3, 0.6, 2.7], [-1.9, 9.5, 1.5, 2.8], [-0.6, 9.1, -2.3, 2.7], [1.2, 11.7, -0.8, 2.3]];
     blobs.forEach((b, i) => p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.2, 1.5, i * 3.7 + 1), b[0], b[1], b[2], 0, i, 0, b[3], b[3] * 0.8, b[3]), lf)));
-    return withBark(p, [1, 1]);
+    return withBark(p, codes(p, 1, 2, 5, from));
+  }
+  // a tier of a pine's branches: a cone whose rim is not a clean circle but a ring of drooping branch tips, the rim
+  // between them drawn up and in
+  function tier(r, h, n, notch) {
+    const g = new THREE.ConeGeometry(r, h, n * 2, 1, true), pos = g.attributes.position;
+    for (let x = 1; x < n * 2; x += 2) { const i = n * 2 + 1 + x; pos.setXYZ(i, pos.getX(i) * 0.8, pos.getY(i) + h * notch, pos.getZ(i) * 0.8); }
+    return g;
   }
   function pineGeo(far) {
     const p = [], bk = bark(cBark);
     const lf = (x, y, z, nx, ny, nz, o) => { o.copy(cPineD).lerp(cPineL, clamp(0.35 + ny * 0.5 + HK.vnoise(x * 0.5, z * 0.5, 4) * 0.1, 0, 1)); };
     if (far) {
-      p.push(G.paint(G.place(G.cyl(0.14, 0.36, 9, 5, true), 0, 4.5, 0), cBark));
-      p.push(G.paint(G.place(G.cone(3, 7, 6), 0, 8, 0), lf));
-      p.push(G.paint(G.place(G.cone(2, 7, 6), 0, 13.2, 0), lf));
-      return withBark(p);
+      p.push(G.paint(G.place(G.cyl(0.14, 0.36, 9, 4, true), 0, 4.5, 0), cBark));
+      p.push(G.paint(G.place(tier(3, 7, 5, 0.14), 0, 8, 0), lf));
+      p.push(G.paint(G.place(tier(2, 7, 5, 0.14), 0, 13.2, 0, 0, 0.6, 0), lf));
+      return withBark(p, [0, 7, 7]);
     }
     p.push(G.paint(G.place(G.cyl(0.1, 0.4, 16.6, 8, true), 0, 8.2, 0), bk));
     branches(p, 6.2, 5, 1.7, 0.11, bk, 0.05);
+    const from = p.length;
     for (let i = 0; i < 5; i++) {
       const rr = lerp(3.2, 1.15, i / 4), hh = 4.1, y0 = 6.7 + i * 2.35;
-      p.push(G.paint(G.place(G.lump(G.cone(rr, hh, 9), 0.07, 1.1, i), 0, y0 + hh / 2, 0, 0, i * 0.7, 0), lf));
+      p.push(G.paint(G.place(G.lump(tier(rr, hh, 9, 0.2), 0.07, 1.1, i), 0, y0 + hh / 2, 0, 0, i * 0.7, 0), lf));
     }
-    return withBark(p, [4]);
+    return withBark(p, codes(p, 4, 1, 7, from));
   }
   function birchGeo(far) {
     const p = [], lf = leaf(cBirchD, cBirchL, 5);
     const bk = (x, y, z, nx, ny, nz, o) => { const f = HK.vnoise(y * 3.3, Math.atan2(z, x) * 1.5, 12); o.copy(cBarkPale).multiplyScalar(f > 0.45 ? 0.35 : 0.9 + f * 0.1); };
     if (far) {
-      p.push(G.paint(G.place(G.cyl(0.14, 0.25, 7.5, 5, true), 0, 3.75, 0), cBarkPale));
+      p.push(G.paint(G.place(G.cyl(0.14, 0.25, 7.5, 4, true), 0, 3.75, 0), cBarkPale));
       p.push(G.paint(G.place(G.ball(1, 0), 0, 8.6, 0, 0, 0, 0, 2.7, 3, 2.7), lf));
-      return withBark(p);
+      return withBark(p, [0, 6]);
     }
     p.push(G.paint(G.place(G.cyl(0.12, 0.26, 9.4, 7, true), 0, 4.6, 0), (x, y, z, nx, ny, nz, o) => { o.copy(cBarkPale).multiplyScalar(0.93 + 0.05 * HK.vnoise(y * 0.8, Math.atan2(z, x), 12)); }));
     branches(p, 4.55, 4, 1.5, 0.09, bk, 0.3);
-    const blobs = [[0, 9.3, 0, 2.3], [1.1, 8, 0.5, 1.9], [-1, 8.3, -0.7, 2]];
+    const from = p.length, blobs = [[0, 9.3, 0, 2.3], [1.1, 8, 0.5, 1.9], [-1, 8.3, -0.7, 2]];
     blobs.forEach((b, i) => p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.2, 1.7, i * 5.1 + 9), b[0], b[1], b[2], 0, i, 0, b[3], b[3] * 0.95, b[3]), lf)));
-    return withBark(p, [2]);
+    return withBark(p, codes(p, 2, 1, 6, from));
   }
   function rockGeo(seed) {
     const g = G.lump(G.ball(1, 1), 0.24, 1.25, seed);
@@ -598,7 +608,7 @@
   // pines and logs, with plates of slightly different shades between them, and the dark dashes, patches and rough foot of
   // a birch. Only on the near trees' trunks (the `bark` attribute: 0 none, 1 oak, 2 birch, 3 a log lying along x, 4 pine),
   // worked out round the trunk's own axis, so it is seamless and turns and bends with the tree. It fades out with distance
-  // into the plain colour the far trees have, keeps the same overall brightness, and is off on Fast (W.barkU).
+  // into the plain colour the far trees have, keeps the same overall brightness, and is off on Fast (W.treeDetail).
   const barkU = W.barkU = { value: 1 };
   const BARK_GLSL = ['uniform float uBarkOn;', 'varying float vBark;', 'varying vec3 vBarkP;',
     'float bkHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
@@ -635,15 +645,116 @@
     '  float t = mix(1.06, 0.1, max(max(dash * (1.0 - smoothstep(10.0, 30.0, dist)), pk * 0.8), foot));',
     '  return mix(1.0, t, 1.0 - smoothstep(20.0, 52.0, dist));',
     '}'].join('\n');
+  // Leaves, drawn by the same shader: every crown and bush (`bark` 5 oak, 6 birch, 7 pine, 8 bush) is covered in clumps
+  // of leaves, each clump a low dome lit on its sunny side and shaded on the other, with darker gaps between, and up close
+  // the single leaves in each clump, each turned its own way so they catch the sun differently. Pine needles hang in long
+  // narrow clumps. It is worked out in the crown's own space, scaled to the tree's size (a leaf is as big on the elder oak
+  // as anywhere) and moved along a bit for each tree so no two match, so it sways and falls with the tree. Each layer
+  // fades out where it would be only a few pixels across, so it never shimmers and a distant crown is its plain colour;
+  // the gaps' darkness is divided back out, so a crown is as bright as before at any distance. Off on Fast, like the bark.
+  // Light also comes through leaves (in every setting: it is only a few sums): the side of a crown away from the sun
+  // glows a little, and a lot when you look up through it toward the sun, and undersides take some of the sky's light,
+  // so crowns are no longer black underneath.
+  //
+  // The scatter of points the pattern is built round is worked out once, the first time the detail is switched on,
+  // rather than for every pixel: a cube of 48 x 48 x 48 texels holding 6 x 6 x 6 cells (it repeats after that), one
+  // point somewhere in each cell. Each texel holds the way from the nearest point to it (rgb) and how far that is (a).
+  // Read with smoothing, the way is exact inside each point's patch (it changes evenly there) and only blurred along the
+  // lines between patches, where the gaps between clumps and leaves are anyway.
+  const leafU = { value: null };
+  function leafCells() {
+    const N = 48, M = 6, K = N / M, pts = new Float32Array(M * M * M * 3), rnd = HK.rng(1789);
+    for (let i = 0; i < pts.length; i++) pts[i] = 0.5 + (rnd() - 0.5) * 0.7;
+    const wrap = [M - 1]; for (let c = 0; c <= M; c++) wrap.push(c % M);
+    const data = new Uint8Array(N * N * N * 4), enc = v => Math.max(0, Math.min(255, Math.round((v * 0.5 + 0.5) * 255)));
+    for (let k = 0; k < N; k++) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const qx = (i + 0.5) / K, qy = (j + 0.5) / K, qz = (k + 0.5) / K, cx = Math.floor(qx), cy = Math.floor(qy), cz = Math.floor(qz);
+      let best = 1e9, rx = 0, ry = 0, rz = 0;
+      for (let dz = -1; dz <= 1; dz++) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const X = cx + dx, Y = cy + dy, Z = cz + dz, o = (wrap[X + 1] + wrap[Y + 1] * M + wrap[Z + 1] * M * M) * 3;
+        const ex = qx - X - pts[o], ey = qy - Y - pts[o + 1], ez = qz - Z - pts[o + 2], d = ex * ex + ey * ey + ez * ez;
+        if (d < best) { best = d; rx = ex; ry = ey; rz = ez; }
+      }
+      const o = (i + j * N + k * N * N) * 4;
+      data[o] = enc(rx); data[o + 1] = enc(ry); data[o + 2] = enc(rz); data[o + 3] = Math.min(255, Math.round(Math.sqrt(best) / 1.2 * 255));
+    }
+    const t = new THREE.Data3DTexture(data, N, N, N);
+    t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.needsUpdate = true;
+    return t;
+  }
+  // the bark and the leaves on or off (off on Fast); the leaves' points are worked out the first time they are needed
+  W.treeDetail = function (on) { barkU.value = on ? 1 : 0; if (on && !leafU.value) leafU.value = leafCells(); };
+  const LEAF_GLSL = [
+    'uniform highp sampler3D uLeafTex;',
+    'vec3 lfHash(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }',
+    // the nearest of a scatter of points, about one in each unit cell: xyz = p less that point, w = how far that is;
+    // hc = that point's own random numbers (from its cell, so they don't repeat when the scatter does)
+    'vec4 lfCell(vec3 p, out vec3 hc) {',
+    '  vec4 t = texture(uLeafTex, p / 6.0);',
+    '  vec3 r = t.xyz * 2.0 - 1.0;',
+    '  hc = lfHash(floor(p - r));',
+    '  return vec4(r, t.w * 1.2);',
+    '}',
+    // what the leaves do to the colour; g gets the slope of the clumps (per unit of crown space) for the lighting.
+    // fp is how much crown space one pixel covers.
+    'vec3 lfTone(float kind, vec3 p, float fp, out vec3 g) {',
+    '  g = vec3(0.0);',
+    '  float S = kind < 5.5 ? 1.05 : kind < 6.5 ? 0.78 : kind < 7.5 ? 0.6 : 0.5;',
+    '  vec3 st = abs(kind - 7.0) < 0.5 ? vec3(1.0, 0.45, 1.0) : vec3(1.0);',
+    '  float w1 = 1.0 - smoothstep(S * 0.08, S * 0.25, fp);',
+    '  if (w1 <= 0.0) return vec3(1.0);',
+    '  vec3 hc; vec4 c = lfCell(p * st / S, hc);',
+    '  g = -1.0 * c.xyz * st * w1;',
+    '  vec3 t = (1.0 - 0.34 * smoothstep(0.45, 0.78, c.w)) / 0.908 * (0.88 + 0.24 * hc.x) * mix(vec3(0.94, 1.0, 1.07), vec3(1.08, 1.02, 0.86), hc.y);',
+    // single leaves: a pointed oval in each small cell, lying its own way and tilted its own way (so each catches the
+    // sun differently), darker in the gaps between them
+    '  float S2 = S * 0.2, w2 = 1.0 - smoothstep(S2 * 0.1, S2 * 0.22, fp);',
+    '  if (w2 > 0.0) {',
+    '    vec3 h2; vec4 c2 = lfCell(p * st / S2, h2);',
+    '    float q = dot(c2.xyz, normalize(h2 - 0.499)), lf = 1.0 - smoothstep(0.46, 0.56, sqrt(max(c2.w * c2.w - 0.82 * q * q, 0.0)));',
+    '    g += (h2.zxy - 0.5) * lf * w2;',
+    '    t *= mix(1.0, mix(0.78, 0.88 + 0.26 * h2.x, lf) / 0.947, w2);',
+    '  }',
+    '  return mix(vec3(1.0), t, w1);',
+    '}'].join('\n');
   function windy(m) {
     m.onBeforeCompile = function (sh) {
       Object.assign(sh.uniforms, galeU);
-      sh.uniforms.uBarkOn = barkU;
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + BARK_GLSL)
-        .replace('#include <color_fragment>', '#include <color_fragment>\nif (vBark > 0.5 && uBarkOn > 0.5) diffuseColor.rgb *= barkTone(vBark, vBarkP, length(vViewPosition));');
+      sh.uniforms.uBarkOn = barkU; sh.uniforms.uLeafTex = leafU;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + BARK_GLSL + '\n' + LEAF_GLSL)
+        .replace('#include <color_fragment>', [
+          '#include <color_fragment>',
+          // (the slopes of things across the screen are taken here, outside any branch, where they are always right)
+          'vec3 lfPx = dFdx(vBarkP), lfPy = dFdy(vBarkP), lfSx = dFdx(-vViewPosition), lfSy = dFdy(-vViewPosition), lfG = vec3(0.0);',
+          'bool lfOn = vBark > 4.5;',
+          'if (vBark > 0.5 && !lfOn && uBarkOn > 0.5) diffuseColor.rgb *= barkTone(vBark, vBarkP, length(vViewPosition));',
+          'if (lfOn && uBarkOn > 0.5) diffuseColor.rgb *= lfTone(vBark, vBarkP, max(length(lfPx), length(lfPy)), lfG);'].join('\n'))
+        // tilt the normal over each clump (bump mapping from the height's slope across the screen)
+        .replace('#include <normal_fragment_maps>', [
+          '#include <normal_fragment_maps>',
+          'if (lfOn && uBarkOn > 0.5) {',
+          '  vec3 lfR1 = cross(lfSy, normal), lfR2 = cross(normal, lfSx); float lfDet = dot(lfSx, lfR1);',
+          '  normal = normalize(abs(lfDet) * normal - sign(lfDet) * (dot(lfG, lfPx) * lfR1 + dot(lfG, lfPy) * lfR2));',
+          '}'].join('\n'))
+        .replace('#include <lights_fragment_end>', [
+          '#include <lights_fragment_end>',
+          // (the sun's light through the leaves, strongest looking toward it; and the sky's, on the undersides)
+          'if (lfOn) {',
+          '  vec3 lfT = BRDF_Lambert(diffuseColor.rgb * vec3(1.2, 1.3, 0.55));',
+          '  #if NUM_DIR_LIGHTS > 0',
+          '    vec3 lfL = directionalLights[0].direction;',
+          '    reflectedLight.directDiffuse += directionalLights[0].color * lfT * max(-dot(normal, lfL), 0.0) * (0.6 + 1.1 * pow(max(-dot(normalize(vViewPosition), lfL), 0.0), 4.0));',
+          '  #endif',
+          '  #if NUM_HEMI_LIGHTS > 0',
+          '    reflectedLight.indirectDiffuse += hemisphereLights[0].skyColor * lfT * max(-dot(normal, hemisphereLights[0].direction), 0.0);',
+          '  #endif',
+          '}'].join('\n'));
       sh.vertexShader = W.GALE_GLSL + '\nattribute float bark;\nvarying float vBark;\nvarying vec3 vBarkP;\n' + sh.vertexShader.replace('#include <begin_vertex>', [
         '#include <begin_vertex>',
         'vBark = bark; vBarkP = abs(bark - 3.0) < 0.5 ? position.yxz : position;',
+        '#ifdef USE_INSTANCING',
+        '  if (bark > 4.5) { vBarkP *= length(instanceMatrix[0].xyz); vBarkP.xz += fract(instanceMatrix[3].xz * vec2(0.0731, 0.0617)) * 41.0; }',
+        '#endif',
         '#ifdef USE_INSTANCING',
         '  if (uGale.w > 0.001) {',
         '    mat3 gm = mat3(instanceMatrix);',
@@ -769,7 +880,7 @@
       oak: [oakGeo(false), oakGeo(true)], pine: [pineGeo(false), pineGeo(true)], birch: [birchGeo(false), birchGeo(true)]
     };
     const rockG = [rockGeo(1), rockGeo(2), rockGeo(3)];
-    const bushG = withBark([G.paint(G.place(G.lump(G.ball(1, 1), 0.26, 1.7, 4), 0, 0, 0, 0, 0, 0, 1, 0.72, 1), leaf(col(0x2c4f24), col(0x58853a), 3))]);
+    const bushG = withBark([G.paint(G.place(G.lump(G.ball(1, 1), 0.26, 1.7, 4), 0, 0, 0, 0, 0, 0, 1, 0.72, 1), leaf(col(0x2c4f24), col(0x58853a), 3))], [8]);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), s = new THREE.Vector3(), tint = new THREE.Color();
     const rt = HK.rng(SEED + 40);
     trees.forEach(t => { tintOf[t.i] = [0.86 + rt() * 0.24, 0.88 + rt() * 0.2, 0.84 + rt() * 0.2]; t.ref = []; t.mref = []; });
