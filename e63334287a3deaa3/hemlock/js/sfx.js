@@ -1,7 +1,7 @@
 /*
  * Hemlock: sound. Everything is synthesised with Web Audio (no sound files): blade whooshes, the clang of a block,
  * the ring of a parry, a thud for a hit, the bell that tolls when a contender falls, wolves, and a quiet bed of wind,
- * birds by day and crickets at night. Sounds with a position get quieter with distance and pan left or right.
+ * birds by day, crickets at night, rain under a stormfront, and the roar of a flash flood's whirlpool. Sounds with a position get quieter with distance and pan left or right.
  * Nothing plays until the player clicks or taps (browsers require that); Sfx.unlock() is called from the menu.
  */
 (function () {
@@ -75,6 +75,8 @@
     thunk(d) { tone(d, 'sine', 210, 90, 0.09, 0.8); noise(d, 'bandpass', 1800, 900, 2, 0.05, 0.5); },
     loose(d) { tone(d, 'triangle', 250, 105, 0.16, 0.5); noise(d, 'bandpass', 900, 2600, 1, 0.22, 0.35); },
     draw(d) { tone(d, 'sawtooth', 70, 96, 0.5, 0.08); },
+    // a blade drawn from its scabbard or sheath: a rising scrape and a faint ring
+    unsheathe(d) { noise(d, 'bandpass', 2400, 5600, 1.6, 0.26, 0.2); tone(d, 'triangle', R(3000, 3400), R(2800, 3100), 0.34, 0.045, 0.06); },
     throw(d) { noise(d, 'bandpass', 400, 1500, 1, 0.3, 0.5); },
     eat(d) { for (let i = 0; i < 3; i++) noise(d, 'bandpass', R(900, 1500), R(600, 900), 2, 0.09, 0.4, i * 0.3 + 0.1); },
     cloth(d) { noise(d, 'bandpass', 1200, 700, 0.8, 0.5, 0.2); },
@@ -107,6 +109,12 @@
     caw(d) { const f = R(520, 700), n = Math.random() < 0.4 ? 2 : 1; for (let i = 0; i < n; i++) { tone(d, 'sawtooth', f, f * 0.72, 0.17, 0.26, i * 0.24); noise(d, 'bandpass', 1500, 1100, 2.5, 0.15, 0.3, i * 0.24); } },
     flutter(d) { for (let i = 0; i < 5; i++) noise(d, 'lowpass', R(600, 900), 300, 0.8, 0.05, 0.4, i * 0.07); },
     douse(d) { noise(d, 'highpass', 3200, 700, 0.6, 0.55, 0.4); },
+    // the eye of a whirlpool (arena.js): a slosh, and a run of bubbles bursting, each one rising in pitch
+    gurgle(d) {
+      noise(d, 'lowpass', R(500, 700), R(200, 260), 1.2, R(0.35, 0.5), 0.5);
+      const n = 3 + Math.floor(Math.random() * 4);
+      for (let i = 0; i < n; i++) { const f = R(170, 420); tone(d, 'sine', f, f * R(1.4, 1.9), R(0.04, 0.09), 0.45, i * R(0.05, 0.11)); }
+    },
     // a tree in a gale: it groans (a slow rasp of wood on wood), cracks at the root, and comes down through its branches
     creak(d) {
       const t = ctx.currentTime, o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
@@ -138,7 +146,7 @@
   };
   const recent = [];
   const RANGE = { howl: 220, bell: 1e9, horn: 1e9, snarl: 40, hit: 40, block: 55, parry: 60, clash: 60, swing: 25, loose: 40, thunk: 35,
-    alarm: 1e9, bellow: 160, trample: 60, thunder: 430, charge: 50, hiss: 55, geyser: 90, fire: 80, caw: 100, flutter: 30, douse: 30, creak: 70, crack: 150, crash: 190, chime: 1e9, thud: 130, pop: 60, rustle: 24, step: 26, splash: 30 };
+    alarm: 1e9, bellow: 160, trample: 60, thunder: 430, charge: 50, hiss: 55, geyser: 90, fire: 80, caw: 100, flutter: 30, douse: 30, gurgle: 70, creak: 70, crack: 150, crash: 190, chime: 1e9, thud: 130, pop: 60, rustle: 24, step: 26, splash: 30, unsheathe: 24 };
   S.play = function (name, x, y, z, vol) {
     if (!ctx || ctx.state !== 'running' || !SOUNDS[name]) return;
     // out of earshot (a quieter sound carries less far): not played, and not counted below either, so a crowd running
@@ -165,7 +173,15 @@
     const rs = ctx.createBufferSource(), rf = ctx.createBiquadFilter(), rg = ctx.createGain();
     rs.buffer = noiseBuf; rs.loop = true; rf.type = 'lowpass'; rf.frequency.value = 110; rf.Q.value = 0.9; rg.gain.value = 0;
     rs.connect(rf); rf.connect(rg); rg.connect(master); rs.start();
-    amb = { wind: g, f, t: 0, next: 2, rumble: rg, hoof: 0 };
+    // rain under a stormfront (arena.js): a muffled hiss as it comes near, that opens out and fills in once it is overhead
+    const ws = ctx.createBufferSource(), wh = ctx.createBiquadFilter(), wl = ctx.createBiquadFilter(), wg = ctx.createGain();
+    ws.buffer = noiseBuf; ws.loop = true; wh.type = 'highpass'; wh.frequency.value = 380; wl.type = 'lowpass'; wl.frequency.value = 1600; wg.gain.value = 0;
+    ws.connect(wh); wh.connect(wl); wl.connect(wg); wg.connect(master); ws.start(0, Math.random());
+    // a flash flood (arena.js): water pouring in as it rises, then the churning roar of the whirlpool
+    const fs = ctx.createBufferSource(), ff = ctx.createBiquadFilter(), fg = ctx.createGain();
+    fs.buffer = noiseBuf; fs.loop = true; ff.type = 'bandpass'; ff.frequency.value = 520; ff.Q.value = 0.7; fg.gain.value = 0;
+    fs.connect(ff); ff.connect(fg); fg.connect(master); fs.start(0, Math.random());
+    amb = { wind: g, f, t: 0, next: 2, rumble: rg, hoof: 0, rain: wg, rainF: wl, patter: 0, flood: fg, floodF: ff };
   }
   S.tick = function (dt, night, active) {
     if (!ctx || !amb || ctx.state !== 'running') return;
@@ -182,6 +198,19 @@
       const d = out(null, 0, 0, 0.32 * hk * hk);
       tone(d, 'sine', R(55, 85), 34, R(0.08, 0.14), 1);
     }
+    // rain: far off, a low hiss; overhead, bright and loud, with drops pattering on the leaves close by
+    const rk = active ? (HK.Arena.dark || 0) : 0, rn = active ? (HK.Arena.rainFar || 0) : 0;
+    amb.rain.gain.value = 0.18 * Math.max(rk, 0.4 * rn * rn);
+    amb.rainF.frequency.value = 1300 + 5200 * rk;
+    if (rk > 0.25 && (amb.patter -= dt) <= 0) {
+      amb.patter = R(0.025, 0.1) / rk;
+      const d = out(null, 0, 0, 0.07 * rk), f = R(1300, 5200);
+      noise(d, 'bandpass', f, f * 0.75, 3.5, R(0.015, 0.045), 1);
+    }
+    // a flash flood: louder the nearer, and churning (the pitch wanders)
+    const fk = active ? (HK.Arena.floodNear || 0) : 0;
+    amb.flood.gain.value = 0.24 * fk * (0.85 + 0.15 * Math.sin(amb.t * 2.3));
+    amb.floodF.frequency.value = 480 + 140 * Math.sin(amb.t * 0.9) + 90 * Math.sin(amb.t * 2.7);
     amb.next -= dt;
     if (amb.next <= 0 && active) {
       if (night > 0.5) {

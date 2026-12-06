@@ -44,7 +44,7 @@
   Items.TYPES = Object.keys(DEF);
 
   // ------------------------------------------------------------------ shapes
-  const steel = col(0xc5cad2), steelD = col(0x8d939c), wood = col(0x7b5a3c), woodD = col(0x4f3826), leather = col(0x3d2c22), cloth = col(0xd9d2bf),
+  const steel = col(0xc5cad2), steelD = col(0x8d939c), wood = col(0x7b5a3c), woodD = col(0x4f3826), leather = col(0x3d2c22), leatherL = col(0x5a4232), iron = col(0x5f646c), cloth = col(0xd9d2bf),
     tan = col(0xb89b6a), white = col(0xe9e6dc), green = col(0x5d9a3e), greenD = col(0x35662c);
   const P = (g, c) => G.paint(g, c);
   function arrowParts(dx, dz, rot) {
@@ -82,9 +82,11 @@
         P(G.place(new THREE.ConeGeometry(0.037, 0.09, 4), 0, 0.905, 0, 0, Math.PI / 4, 0, 0.26, 1, 1), steel)];
     },
     axe() {
-      return [P(G.place(G.cyl(0.017, 0.02, 0.92, 7), 0, 0.15, 0), wood), P(G.place(G.box(0.04, 0.13, 0.1), 0, 0.52, 0.03), steelD),
-        P(G.place(G.box(0.016, 0.21, 0.09), 0, 0.52, 0.12), steel), P(G.place(G.box(0.006, 0.24, 0.03), 0, 0.52, 0.175), steel),
-        P(G.place(G.cyl(0.022, 0.022, 0.05, 7), 0, -0.29, 0), leather)];
+      // the head: an iron socket round the haft, a cheek that flares out to the edge with a beard hanging below, and a
+      // bright ground edge along it
+      return [P(G.place(G.cyl(0.017, 0.02, 0.92, 7), 0, 0.15, 0), wood), P(G.place(G.box(0.04, 0.095, 0.07), 0, 0.53, 0.01), iron),
+        P(G.place(G.place(G.cyl(0.115, 0.06, 0.12, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, 0.511, 0.102, Math.PI / 2 + 0.33, 0, 0, 0.1, 1, 1), iron),
+        P(G.place(G.box(0.008, 0.165, 0.02), 0, 0.49, 0.166, 0.33, 0, 0), steel), P(G.place(G.cyl(0.022, 0.022, 0.05, 7), 0, -0.29, 0), leather)];
     },
     spear() {
       return [P(G.place(G.cyl(0.015, 0.017, 2.04, 7), 0, 0.27, 0), wood), P(G.place(G.cyl(0.021, 0.021, 0.1, 7), 0, 1.27, 0), leather),
@@ -102,6 +104,21 @@
       return p;
     },
     bowstring() { return [P(G.place(G.cyl(0.003, 0.003, 1.28, 4), 0, 0, -0.15), cloth)]; },
+    // carried, not in hand (rig.js draws them on the body): a sword's hilt and the scabbard it sits in, and a knife's
+    // handle and its sheath, each in its weapon's own frame, so the hilt sits on the mouth of the case. The cases are
+    // flat (a square turned to face the axes, then pressed thin), tapering to a metal-capped tip.
+    hilt() { return SHAPES.sword().slice(0, 3); },
+    scabbard() {
+      return [P(G.place(G.place(G.cyl(0.038, 0.046, 0.8, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, 0.48, 0, 0, 0, 0, 0.34, 1, 1), leather),
+        P(G.place(G.box(0.027, 0.035, 0.07), 0, 0.1, 0), steelD), P(G.place(G.box(0.025, 0.02, 0.06), 0, 0.62, 0), leatherL),
+        P(G.place(G.place(new THREE.ConeGeometry(0.038, 0.07, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, 0.915, 0, 0, 0, 0, 0.34, 1, 1), steelD)];
+    },
+    khilt() { return SHAPES.knife().slice(0, 2); },
+    sheath() {
+      return [P(G.place(G.place(G.cyl(0.026, 0.032, 0.22, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, 0.17, 0, 0, 0, 0, 0.42, 1, 1), leather),
+        P(G.place(G.box(0.03, 0.02, 0.05), 0, 0.09, 0), leatherL),
+        P(G.place(G.place(new THREE.ConeGeometry(0.026, 0.05, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, 0.305, 0, 0, 0, 0, 0.42, 1, 1), leather)];
+    },
     arrow() { return arrowParts(0, 0, 0); },
     arrows() {
       let p = [];
@@ -262,7 +279,8 @@
       if (l > 1e-5) { _n.multiplyScalar(1 / l); const vn = it.vel.dot(_n); if (vn < 0) it.vel.addScaledVector(_n, -1.35 * vn); it.ang.multiplyScalar(0.7); }
     }
     // water slows things and they sink to the bottom
-    if (it.pos.y < W.WATER_Y && W.h(it.pos.x, it.pos.z) < W.WATER_Y) { it.vel.multiplyScalar(1 - 3.2 * dt); it.vel.y += GRAV * 0.55 * dt; it.ang.multiplyScalar(1 - 3 * dt); }
+    const lv = W.levelAt(it.pos.x, it.pos.z);
+    if (it.pos.y < lv && W.h(it.pos.x, it.pos.z) < lv) { it.vel.multiplyScalar(1 - 3.2 * dt); it.vel.y += GRAV * 0.55 * dt; it.ang.multiplyScalar(1 - 3 * dt); }
     it.ang.multiplyScalar(1 - (contacts ? 5 : 0.4) * dt);
     if (contacts) { it.vel.x *= 1 - 2.2 * dt; it.vel.z *= 1 - 2.2 * dt; }
     if (contacts && it.vel.lengthSq() < 0.05 && it.ang.lengthSq() < 0.5) { it.restT += dt; if (it.restT > 0.35) { it.state = 0; it.vel.set(0, 0, 0); it.ang.set(0, 0, 0); if (it.mine) HK.emit('itemRest', it); } }
