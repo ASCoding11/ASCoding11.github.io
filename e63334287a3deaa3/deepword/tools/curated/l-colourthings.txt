@@ -1,30 +1,397 @@
 list: colourthings
-# Curated answers for the list "colourthings" (bank file l-colourthings.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "colourthings" (bank file l-colourthings.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
 #   669 | Name a colour that is also something else (like ORANGE)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show colourthings prints them).
+# A subjective list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
 # Then: node tools/curate.js check colourthings
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The example sends players to fruit first (lime, peach, lemon), then to the metals and the flowers. Orange itself
+# is the lazy answer and is typed a lot.
+lime
+orange
+gold
+--- 3
+peach
+rose
+silver
+violet
+lemon
+cherry
+plum
+--- 10
+chocolate
+olive
+salmon
+mint
+lavender
+cream
+turquoise
+coral
+emerald
+ruby
+lilac
+bronze
+copper
+sky
+coffee
+amber
+banana
+strawberry
+indigo
+tan
+--- 30
+# Said, but by few (70). Order does not matter from here on.
+sapphire
+khaki
+caramel
+honey
+mustard
+jade
+pearl
+ivory
+ebony
+mahogany
+charcoal
+slate
+rust
+brick
+platinum
+steel
+cobalt
+chrome
+sand
+camel
+cocoa
+vanilla
+mocha
+apricot
+tangerine
+raspberry
+blueberry
+mango
+melon
+grape
+avocado
+pistachio
+toffee
+cinnamon
+ginger
+chestnut
+hazel
+amethyst
+magenta
+mauve
+orchid
+cyan
+aqua
+denim
+ocean
+seafoam
+forest
+sage
+grass
+canary
+flamingo
+midnight
+royal blue
+baby blue
+baby pink
+bubblegum
+candy
+snow
+fire
+scarlet
+crimson
+tomato
+carrot
+pumpkin
+berry
+cranberry
+pink
+barbie pink
+# Not a colour, but it was written in by hand; it must not pay 90.
+rainbow
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The colour names that feel clever (the navy, a duck, a plant, Maroon 5, a wine region, an eggplant, a liqueur) and
+# that lots of players reach for.
+navy
+teal
+fuchsia
+maroon
+burgundy
+aubergine
+chartreuse
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Each is a thing first and a colour second, and each makes a good story: a red bird, a blue-green bird, cuttlefish
+# ink, an Italian city, a sea snail, a black stone, volcanic glass, a flowering tree.
+cardinal
+peacock
+sepia
+sienna
+periwinkle
+jet
+obsidian
+magnolia
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Hand-written answers of weight 3 that few players would think of as colours (90).
+saffron
+walnut
+almond
+garnet
+topaz
+onyx
+ash
+smoke
+iron
+pewter
+brass
+terracotta
+stone
+fawn
+mouse
+buff
+ochre
+umber
+claret
+espresso
+latte
+biscuit
+wheat
+straw
+corn
+buttercup
+daffodil
+primrose
+sunflower
+marigold
+poppy
+heather
+cornflower
+forget me not
+iris
+moss
+fern
+pine
+leaf
+apple
+pea
+bottle green
+racing green
+robin egg blue
+tortoiseshell
+shell pink
+milk
+bone
+chalk
+cloud
+fog
+storm
+shadow
+night
+coal
+ink
+pitch
+raven
+flame
+vermilion
+paprika
+chilli
+mulberry
+pomegranate
+rhubarb
+beetroot
+lobster
+shrimp
+oyster
+zinc
+mercury
+titanium
+graphite
+lead
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# One more name for an answer the list has: the colour said with its colour word ("lime green", "jet black"), a kind
+# of it ("burnt orange", "rose gold"), and the misspellings the game does not guess by itself.
+orange|burnt orange|blood orange
+lime|lime green|key lime
+gold|golden|rose gold
+peach|peachy
+rose|rose pink|rose red|dusty rose|rose quartz
+silver|silvery
+lemon|lemon yellow
+cherry|cherry red
+plum|plum purple
+chocolate|chocolate brown|milk chocolate|dark chocolate
+olive|olive green|olive drab
+salmon|salmon pink
+mint|mint green
+coral|coral pink|coral red
+turquoise|turquoise blue
+emerald|emerald green
+ruby|ruby red
+coffee|coffee brown|cappuccino
+banana|banana yellow
+strawberry|strawberry red|strawberry blonde
+sapphire|sapphire blue
+indigo|indigo blue
+khaki|khaki green
+caramel|carmel|caramel brown
+honey|honey gold|honey blonde
+mustard|mustard yellow
+jade|jade green
+pearl|pearl white|pearly white
+ivory|ivory white
+ebony|ebony black
+mahogany|mahogany brown
+charcoal|charcoal grey
+slate|slate grey|slate blue
+rust|rusty|rust red|rust orange
+brick|brick red
+platinum|platinum blonde
+steel|steel grey|steel blue
+cobalt|cobalt blue
+sand|sandy
+camel|camel brown
+cocoa|cocoa brown
+mocha|mocha brown
+tangerine|mandarin|mandarin orange|clementine
+raspberry|raspberry red|raspberry pink
+melon|cantaloupe|honeydew
+grape|grape purple
+avocado|avocado green
+pistachio|pistachio green
+chestnut|chestnut brown
+amethyst|amethyst purple|amythest
+aqua|aqua blue
+denim|denim blue
+ocean|ocean blue
+seafoam|seafoam green
+sage|sage green
+candy|candy apple red|candy red|cotton candy
+scarlet|scarlet red
+crimson|crimson red
+tomato|tomato red
+carrot|carrot orange
+pumpkin|pumpkin orange
+berry|blackberry
+cranberry|cranberry red
+navy|navy blue
+teal|teal blue|teal green
+fuchsia|fuschia|fushia
+burgundy|burgundy red
+aubergine|eggplant purple
+jet|jet black
+pitch|pitch black
+coal|coal black
+ink|ink black
+raven|raven black
+sienna|burnt sienna|raw sienna
+umber|burnt umber|raw umber
+ochre|yellow ochre|red ochre
+periwinkle|periwinkle blue
+cornflower|cornflower blue
+racing green|british racing green
+moss|moss green
+fern|fern green
+pine|pine green
+apple|apple red
+shell pink|seashell|shell
+milk|milk white|milky white
+bone|bone white
+chalk|chalk white
+fog|fog grey
+storm|storm grey
+flame|flame red|flame orange
+chilli|chilli red|chili red|chilli pepper|chili pepper
+beetroot|beet|beet red
+lobster|lobster red
+shrimp|shrimp pink
+oyster|oyster grey|oyster white
+titanium|titanium white
+graphite|graphite grey
+lead|lead grey
+ash|ash grey|ash blonde
+smoke|smoke grey|smoky grey|smokey grey
+iron|iron grey
+stone|stone grey
+mouse|mouse brown|mousy|mousey
+straw|straw yellow
+corn|corn yellow
+buttercup|buttercup yellow
+daffodil|daffodil yellow
+primrose|primrose yellow
+sunflower|sunflower yellow
+poppy|poppy red
+saffron|saffron yellow
+garnet|garnet red
+onyx|onyx black
+robin egg blue|robins egg blue|robins egg|robin egg
+# Moved here from the wrong answer (see [drop]).
+Baby pink
+Duck egg blue|duck egg
+# Answers the list was missing: each is a colour name and also a real thing (a bird, a flower, a stone, a food, a
+# place, a brand). Left out on purpose: green, blue, red and the other plain colours (what else they name was named
+# after the colour, not the other way round; pink is in because the colour took its name from the flower), and
+# colours that are only colours in English (taupe, puce, cerise, beige, azure, cerulean).
+Pink
+Barbie pink
+Chartreuse
+Cardinal|cardinal red
+Obsidian|obsidian black
+Magnolia
+Gunmetal|gunmetal grey|gun metal grey
+Auburn
+Champagne
+Wine|wine red
+Bordeaux
+Blood|blood red|oxblood
+Papaya
+Kiwi|kiwi green
+Carnation|carnation pink
+Dandelion|dandelion yellow
+Cherry blossom|cherry blossom pink
+Wisteria
+Blush|blush pink
+Rouge
+Lapis lazuli|lapis|lapis blue
+Malachite|malachite green
+Peridot
+Citrine
+Alabaster
+Mink
+Sable
+Dove|dove grey
+Butter|butter yellow
+Butterscotch
+Oatmeal
+Eggshell|eggshell white
+Linen
+Liquorice|licorice|licorice black
+Matcha|matcha green
+Turmeric|tumeric|turmeric yellow
+Carmine
+Shamrock|shamrock green
+Army green|army
+Hunter green|hunter
+Kelly green|kelly
+Tiffany blue|tiffany
+Carolina blue|carolina
+Prussian blue
+Oxford blue
+Cambridge blue
+Powder blue|powder
+Ice|ice blue|icy blue
+Space grey|space gray
+School bus yellow
+Titian|titian red
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Spellings written under the wrong answer in prompts.js; each is added back above as an answer of its own.
+baby blue|baby pink
+robin egg blue|duck egg|duck egg blue
 
 [show]
-# A better name to show for an answer: answer|Shown Name

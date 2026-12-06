@@ -1,30 +1,163 @@
 list: bundesliga
-# Curated answers for the list "bundesliga" (bank file l-bundesliga.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "bundesliga" (bank file l-bundesliga.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
 #   620 | Name a club that has played in Germany's Bundesliga
 # One answer per line, in any spelling the list accepts (node tools/curate.js show bundesliga prints them).
 # Then: node tools/curate.js check bundesliga
+#
+# A closed set: every club that has played a season of the Bundesliga since it began in 1963, 59 of them now that
+# Elversberg came up in 2026 (with Schalke and Paderborn). The crowd knows Bayern and Dortmund, then Leverkusen and
+# Leipzig, then the famous old names (Schalke, Hamburg, Bremen) and the clubs of the German cities everyone has
+# heard of; the old and small clubs are known to very few, so they stay in the Abyss and the most fun are the gems.
+# Never in the Bundesliga, so left out: Magdeburg, Carl Zeiss Jena, BFC Dynamo, Chemnitz, Erzgebirge Aue,
+# Sandhausen, Jahn Regensburg, Osnabruck, Wehen Wiesbaden, Wurzburger Kickers, Viktoria Koln, FSV Frankfurt,
+# Hessen Kassel, Rot-Weiss Erfurt, Hallescher FC, Red Bull Salzburg (Austria).
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Bayern first by a long way, then Dortmund and Leverkusen.
+bayern munich
+borussia dortmund
+bayer leverkusen
+--- 3
+# The Red Bull club, the famous old names and the clubs of the big cities.
+rb leipzig
+schalke
+eintracht frankfurt
+hamburg
+vfb stuttgart
+werder bremen
+wolfsburg
+--- 10
+# The rest of the clubs in the league now and lately (the video games have them all), and the famous old names
+# parents remember.
+borussia monchengladbach
+cologne
+union berlin
+hertha berlin
+hoffenheim
+freiburg
+mainz
+augsburg
+kaiserslautern
+hannover 96
+nurnberg
+bochum
+heidenheim
+darmstadt
+holstein kiel
+fortuna dusseldorf
+arminia bielefeld
+paderborn
+elversberg
+greuther furth
+--- 30
+# Said, but by fewer (70): Bundesliga clubs of the last thirty years that fans remember.
+ingolstadt
+karlsruhe
+eintracht braunschweig
+duisburg
+energie cottbus
+alemannia aachen
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of players reach for: the cult club from Hamburg's harbour with the skull and crossbones,
+# and Munich's other club.
+st pauli
+1860 munich
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real Bundesliga clubs a few fans in a hundred remember, each with a story: the Berlin club with the worst season
+# the league has seen (two wins in 1965-66), the Berlin football club named after tennis, the first club from the
+# old East Germany to play in the league (1991), the great East German club from Dresden, the small club from near
+# Munich that beat Leverkusen on the last day of 1999-2000 and handed Bayern the title, the club of Helmut Rahn (who
+# scored the winning goal of the 1954 World Cup final), one of the sixteen clubs of the very first season, and the
+# Offenbach club of the early 1970s.
+tasmania berlin
+tennis borussia berlin
+hansa rostock
+dynamo dresden
+unterhaching
+rot-weiss essen
+preussen munster
+kickers offenbach
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# None: every hand-written answer of weight 3 to 5 is on the said list.
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+#
+# 1. More ways of writing the clubs the list has: the letters and numbers in the full name ("1. FC", "SV", "SpVgg",
+#    the year), the short name fans use (Werder, Arminia, Hansa, Bayer for Leverkusen), the English name of the city
+#    (Munich, Brunswick), and the city alone where it means one club (Munich for Bayern; not Berlin, which has two).
+#    The game reads "1. FC Koln" as "1 fc koln", so the "1. FC" forms need their own line.
+bayern munich|munich|munchen
+bayer leverkusen|bayer|bayer 04|bayer 04 leverkusen
+rb leipzig|rasenballsport leipzig
+werder bremen|werder|sv werder bremen
+borussia monchengladbach|mgladbach
+cologne|koeln
+union berlin|1 fc union berlin|union
+hertha berlin|hertha bsc berlin
+hoffenheim|tsg 1899 hoffenheim
+mainz|fsv mainz|fsv mainz 05|1 fsv mainz 05
+kaiserslautern|1 fc kaiserslautern|lautern
+nurnberg|1 fc nurnberg|1 fc nuremberg
+heidenheim|1 fc heidenheim
+darmstadt|darmstadt 98|sv darmstadt 98
+arminia bielefeld|arminia
+paderborn|sc paderborn|sc paderborn 07|paderborn 07
+elversberg|sv elversberg
+greuther furth|spvgg greuther furth
+ingolstadt|ingolstadt 04|fc ingolstadt 04
+eintracht braunschweig|brunswick
+duisburg|meidericher sv
+1860 munich|munich 1860|tsv 1860 munich|tsv 1860 munchen|1860
+st pauli|sankt pauli
+dynamo dresden|sg dynamo dresden|dynamo
+unterhaching|spvgg unterhaching|haching
+rot-weiss essen|rot-weiß essen|rw essen
+waldhof mannheim|sv waldhof mannheim|waldhof
+hansa rostock|hansa
+energie cottbus|energie
+alemannia aachen|alemannia
+holstein kiel|holstein
+karlsruhe|ksc
+schalke|s04
+#
+# 2. Clubs that played in the Bundesliga and were missing (with their seasons, so the next person can check them),
+#    with the German spellings (ß, ü) and the city names people type for them.
+# Preussen Munster and Saarbrucken were in the very first season (1963-64); Neunkirchen in the 1960s; Tasmania
+# Berlin 1965-66; Offenbach, Oberhausen and Wuppertal around 1970; Tennis Borussia 1974-75 and 1976-77; Fortuna
+# Koln 1973-74; Uerdingen (from Krefeld, long called Bayer Uerdingen) in the 1980s and 1990s; Homburg, Blau-Weiss
+# Berlin and Stuttgarter Kickers in the late 1980s; Wattenscheid 1990-94; VfB Leipzig (the old Lokomotive)
+# 1993-94; SSV Ulm 1999-2000.
+Preussen Munster|preußen münster|preussen muenster|sc preussen munster|munster
+Saarbrucken|1 fc saarbrucken|saarbrücken|saarbruecken
+Borussia Neunkirchen|neunkirchen
+Tasmania Berlin|tasmania|sc tasmania berlin|tasmania 1900 berlin
+Kickers Offenbach|offenbach
+Rot-Weiss Oberhausen|rot-weiß oberhausen|rw oberhausen|oberhausen
+Wuppertaler SV|wuppertal|wuppertaler
+Tennis Borussia Berlin|tennis borussia|tebe
+Fortuna Koln|fortuna köln|fortuna cologne|sc fortuna koln
+Uerdingen|bayer uerdingen|kfc uerdingen|kfc uerdingen 05|bayer 05 uerdingen|krefeld
+Homburg|fc 08 homburg
+Blau-Weiss Berlin|blau-weiß berlin|blau-weiss 90 berlin|blau-weiß 90 berlin
+Stuttgarter Kickers|stuttgart kickers
+Wattenscheid|sg wattenscheid 09|wattenscheid 09
+VfB Leipzig|lokomotive leipzig|lok leipzig
+SSV Ulm|ulm|ssv ulm 1846|ulm 1846
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# None: every answer is hand-written.
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+# German letters plain typing cannot show, and the full name where the short one says little.
+preussen munster|Preußen Münster
+saarbrucken|1. FC Saarbrücken
+fortuna koln|Fortuna Köln
+blau-weiss berlin|Blau-Weiß 90 Berlin
+borussia monchengladbach|Borussia Mönchengladbach

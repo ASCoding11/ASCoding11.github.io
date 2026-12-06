@@ -19,7 +19,21 @@ node check-scores.js  # the scoring and matching checks (six values, curated lin
 a file a job needs, no pageviews, Wikidata rows the safety scan has not seen (`node fetch.js safety --force` after
 adding jobs), or a feed that fails. It builds in a scratch folder, applies the curated files there, and only then
 moves the files into `../bank/`, so a refused build leaves `bank/` as it was. More data for a group of lists goes in a
-`sources-<group>.js` file (jobs and feeds; how a feed is written is at the top of the FEEDS section of `build.js`).
+`sources-<group>.js` file (jobs and feeds; how a feed is written is at the top of the FEEDS section of `build.js`):
+`sources-geo.js` (places), `sources-nature.js` (animals, food, science), `sources-culture.js` (pop culture, sport,
+everyday life) and `sources-words.js` (rhymes and letter patterns). A group file's feed with the key of a list replaces
+`build.js`'s own feed for it (`base()` keeps the old one and adds to it).
+
+Per-question feeds: a question whose filter is a short closed list of names ("Name a river in the United States"
+accepted 28 rivers; "Name a unit for measuring length or distance" 22 units) would refuse every right answer the
+filter does not name. A group file can export `promptFeeds: { <question number>: '<feed key>' }`: the build runs that
+feed for that one question, adds its answers to the question's list, and `curate.js apply` writes into the question's
+rank data (`p[<number>].fa`) the first spelling of each feed answer the filter does not already take and the
+question's own `[drop]` does not remove; the page counts those as answers to that question only. `node build.js --try
+<list>` prints, per question, how many answers the feed gives and how many of them the filter already took. Used for
+capitals by continent, rivers in the US and in Europe, Caribbean islands, languages of Europe and of Asia, landmarks in
+Europe and in the US (`sources-geo.js`), and metals, units of length and units named after a person
+(`sources-nature.js`).
 
 Then run `node check.js` in `../../mainstream/` (it reads `prompts.js`, not `bank/`, but run it anyway after any bank change).
 

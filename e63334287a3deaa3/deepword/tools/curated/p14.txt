@@ -162,8 +162,52 @@ antioch
 rialto
 chino
 lakewood
-# Indio, the festival city, is folded into Indian Wells in the data (see the note under [add]).
-indian wells
+# Second pass: the festival city (now an answer of its own, see [drop]) and more of the places a Californian says
+# as readily as the ones above: celebrity, beach, wine, college and desert towns, and the bigger suburbs.
+indio
+montecito
+dana point
+hermosa beach
+lodi
+paso robles
+claremont
+morro bay
+camarillo
+mill valley
+tiburon
+pacifica
+burlingame
+south san francisco
+yuba city
+crescent city
+placerville
+lake arrowhead
+la quinta
+rancho mirage
+el centro
+calexico
+national city
+la mesa
+chino hills
+south pasadena
+bishop
+pacific grove
+capitola
+danville
+san ramon
+dublin
+turlock
+tulare
+hesperia
+apple valley
+menifee
+lake elsinore
+upland
+vista
+watsonville
+goleta
+lompoc
+arcata
 
 [lure]
 # The two "nobody will say this" picks that plenty of people do say: the funny name and Apple's home town.
@@ -186,7 +230,7 @@ needles
 
 [add]
 # Short forms and nicknames people type.
-san francisco|san fran
+san francisco|san fran|yerba buena
 san diego|sd
 san jose|sj
 sacramento|sac|sactown
@@ -302,12 +346,77 @@ Two Harbors
 Pioneertown
 Bombay Beach
 Zzyzx
-# A real city in Siskiyou County, named after its founder Abner Weed.
-Weed
-# Not fixable here: the data folds real towns into another town's old name, so each counts but is shown as the
-# other town: Indio (as Indian Wells), Watsonville (Pajaro), Ramona (Nuevo), McFarland (Lone Pine), Sebastopol
-# (Lincoln), Villa Park (Mountain View), Portola Valley (Portola), Fair Oaks (Atherton), Baker (Boron). An [add]
-# is checked against the list before its drops, so a dropped spelling cannot come back as an answer of its own.
+# Real towns the data filed as another town's other name (see [drop]), back as answers of their own.
+Indio
+Watsonville
+Ramona
+McFarland|mc farland
+Sebastopol
+Villa Park
+Portola Valley
+Fair Oaks
+Baker
+Dunnigan
+Pine Grove
+Highgrove
+Valley Springs
+Cressey
+Fairview
+El Dorado
+# Small incorporated cities the data left out.
+Amador City
+Sand City
+Plymouth
+Tehama
+Etna
+Fort Jones
+Dorris
+Tulelake
+Loyalton
+# More small places with a name of their own: the north coast, the desert, the east side of the Sierra.
+Bodega
+Jenner
+Dillon Beach
+Tomales
+Olema
+Elk
+Albion
+Little River
+Westport
+Philo
+Shelter Cove
+Petrolia
+Scotia
+Loleta
+Samoa
+Orick
+Klamath
+Smith River
+Cedarville
+Sierra City
+Olancha
+Keeler
+Darwin
+Randsburg
+Johannesburg
+Amboy
+Nipton
+Landers
+Desert Center
+Winterhaven
+Ocotillo
+Jacumba Hot Springs|jacumba
+Warner Springs
+Pala
+# Los Angeles districts with a post-office name of their own, like the ones above.
+Harbor City
+Sun Valley
+North Hills
+Valley Village
+Arleta
+Playa Vista
+# "Mt Shasta" cannot be added: the game reads it as Shasta (it takes "mt" off) and keeps that, so it counts but
+# shows as Shasta, a different town; "Mount Shasta" in full is right.
 
 [drop]
 # Old names from the data that would let a famous place outside California count, and two that are not fit to show.
@@ -321,6 +430,24 @@ San Ramon|limerick
 Brea|la brea
 Concord|drunken indian
 Taft|moron
+# Real towns the data filed under another town (each is back under [add] as itself), and a region that is not a city.
+Indian Wells|indio|indiou
+Pajaro|watsonville
+Nuevo|ramona
+Lone Pine|mcfarland|makfarland
+Lincoln|sebastopol|sebastapal|pine grove|pinegrove|pajn grouv
+mountain view|villa park|vila park|vila parkas
+Portola|portola valley|portola vali|portolo valley
+Atherton|fair oaks|fairoaks|fer ouks
+Boron|baker
+Antelope|dunnigan|danigan|dannigen
+Citrus|highgrove
+Spring Valley|valley springs|vali springs
+Livingston|cressey
+Costa Mesa|fairview
+Mountain Ranch|el dorado|el dorado town
+Dublin|amador
+Santa Maria|central valley
 # Neighbourhoods with no name of their own at the post office.
 Bayview-Hunters Point
 Turtle Rock

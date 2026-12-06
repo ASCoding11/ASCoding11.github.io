@@ -1,0 +1,130 @@
+list: wilddogs
+# Curated answers for the list "wilddogs" (bank file l-wilddogs.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   490 | Name a wild member of the dog family
+# One answer per line, in any spelling the list accepts (node tools/curate.js show wilddogs prints them).
+# Then: node tools/curate.js check wilddogs
+#
+# Not accepted on purpose (they are not in the dog family): hyena, aardwolf (a hyena), thylacine / Tasmanian wolf
+# (a marsupial), prairie dog (a rodent), fossa, wolverine, red panda. Domestic dogs and breeds (husky, wolfhound)
+# are not wild. Latin names and family words (canine, canid) are left out.
+
+[said]
+# A school-age player with 30 seconds: the wolf first by a long way, then the other two everyone knows.
+wolf
+coyote
+fox
+--- 3
+jackal
+dingo
+arctic fox
+red fox
+african wild dog
+gray wolf
+arctic wolf
+--- 10
+# The animals a keen nature-show watcher adds. Dire wolf is extinct but was a wild dog, and the de-extinction
+# headlines made it a common pick.
+red wolf
+dire wolf
+gray fox
+dhole
+kit fox
+golden jackal
+silver fox
+swift fox
+mexican wolf
+black backed jackal
+coywolf
+tundra wolf
+eurasian wolf
+african wolf
+alaskan wolf
+side striped jackal
+japanese wolf
+himalayan wolf
+indian wolf
+iberian wolf
+--- 30
+# From here every answer scores 70: wolves people name by place, and the fox colour forms.
+arabian wolf
+eastern wolf
+steppe wolf
+italian wolf
+cross fox
+great plains wolf
+canadian timber wolf
+coydog
+
+[lure]
+# The "rare" picks lots of players reach for: the tiny big-eared desert fox, the internet's fox on stilts, and the
+# raccoon dog (Tom Nook of Animal Crossing is one, and it was all over the news in 2023).
+fennec fox
+maned wolf
+raccoon dog
+
+[gem]
+# Real, fun, and a few players in a hundred could get them.
+# A South American wild dog with webbed feet that looks more like an otter.
+bush dog
+bat eared fox
+# Africa's rarest wild dog, living only in the Ethiopian highlands.
+ethiopian wolf
+new guinea singing dog
+# The square-faced fox of the Tibetan Plateau.
+tibetan fox
+# A pocket-sized fox found only on California's Channel Islands.
+island fox
+# A South American fox that eats crabs on muddy shores.
+crab eating fox
+
+[deep]
+
+[add]
+# Other names people type.
+wolf|wolfe|she wolf
+coyote|song dog
+fox|vixen
+gray wolf|lobo|lobo wolf|black wolf
+arctic fox|white fox
+silver fox|black fox
+kit fox|san joaquin kit fox
+island fox|channel islands fox|channel island fox
+darwins fox|chiloe fox
+culpeo|culpeo fox
+chilla|patagonian fox
+cape fox|silver backed fox
+dhole|whistling dog
+dingo|australian dingo|australian wild dog|warrigal
+new guinea singing dog|highland wild dog|new guinea highland wild dog
+coywolf|eastern coyote
+eurasian wolf|european wolf|russian wolf|siberian wolf
+african wolf|golden wolf
+ethiopian wolf|abyssinian wolf|simien wolf|ethiopian jackal
+falkland islands wolf|falklands fox
+Ezo red fox|hokkaido fox|ezo fox
+Japanese red fox|japanese fox
+Interior Alaskan wolf|alaskan wolf
+Northwestern wolf|canadian timber wolf|alaskan timber wolf|rocky mountain wolf
+Great Plains wolf|buffalo wolf|plains wolf
+Italian wolf|apennine wolf
+Florida black wolf|florida wolf
+Kenai Peninsula wolf|kenai wolf
+Baffin Island wolf|baffin wolf
+# Moved from the wrong answer (see [drop]).
+corsac fox|corsac
+red fox|common fox
+golden jackal|common jackal
+
+[drop]
+# A group name, not an animal.
+true foxes
+# Known from one pelt that turned out to be a domestic dog; not a real wild species.
+Andean wolf
+# "Corsac" is the corsac fox, not Blanford's fox; "common fox" means the red fox.
+blanfords fox|corsac
+crab eating fox|common fox
+# The common jackal is the golden jackal: it moves there as a spelling.
+Common jackal
+
+[show]

@@ -202,6 +202,8 @@ kampong chhnang|kompong chhnang
 xam nua|xam neua
 taungoo|toungoo
 kawthoung|kawthaung
+pyin oo lwin|pyin u lwin
+san fernando|san fernando city
 # --- Thailand: provincial towns and resorts the data missed
 Mae Hong Son
 Mae Sai
@@ -234,6 +236,7 @@ Salavan|saravan
 Paksan|pakxan
 Phongsali|phongsaly
 Champasak
+Muang Sing
 # --- Cambodia
 Banlung|ban lung
 Svay Rieng
@@ -244,10 +247,12 @@ Sen Monorom|senmonorom
 # --- Vietnam
 Khe Sanh
 Quang Tri
+Phong Nha
 # --- Myanmar
 Loikaw
 Hakha
 Hsipaw
+Inwa|ava
 # --- Malaysia, Brunei, East Timor
 Butterworth
 Seberang Perai
@@ -274,6 +279,8 @@ Beaufort
 Ranau
 Lawas
 Kota Samarahan
+Tanah Rata
+Brinchang
 Seria
 Tutong
 Muara
@@ -287,6 +294,8 @@ Pante Macassar|oecusse|oecussi
 Aileu
 Liquiçá|liquica
 Manatuto
+Ermera
+Gleno
 # --- Indonesia
 Tomohon
 Tidore
@@ -349,6 +358,8 @@ Sigli
 Kutacane
 Sinabang
 Calang
+Bulukumba
+Kolaka
 # --- Philippines
 Baler
 Silay
@@ -374,6 +385,15 @@ Puerto Galera
 Coron
 Sagada
 Banaue
+Iba
+Mamburao
+Romblon
+Odiongan
+San Jose de Buenavista
+Nabunturan
+Cabarroguis
+General Luna
+Dapa
 # Left out on purpose: islands and bays that are not cities (Boracay, Lombok, Langkawi, Siargao, Koh Phi Phi,
 # Halong Bay), districts of big cities (Cholon), and Bangko and El Salvador (a typo of Bangkok, and a country).
 

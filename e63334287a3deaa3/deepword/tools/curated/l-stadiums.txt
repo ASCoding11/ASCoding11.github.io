@@ -6,25 +6,700 @@ list: stadiums
 # Then: node tools/curate.js check stadiums
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# A mostly American crowd with some British and other players. The Garden and Yankee Stadium lead for the Americans,
+# Wembley for everyone else; then the great football grounds every FIFA player knows, the newest Super Bowl and World
+# Cup stadiums, and the old ballparks. After 30: every current NFL, MLB, NBA and NHL home (each is somebody's local
+# answer), the big college grounds, Europe's and South America's famous grounds, Britain's Premier League grounds,
+# and the best-known homes of tennis, golf, motor racing, horse racing and cricket.
+madison square garden
+wembley
+yankee stadium
+--- 3
+old trafford
+camp nou
+sofi stadium
+fenway park
+santiago bernabeu
+at&t stadium
+anfield
+--- 10
+wrigley field
+metlife stadium
+dodger stadium
+lambeau field
+rose bowl
+arrowhead stadium
+crypto.com arena
+soldier field
+maracana
+emirates stadium
+superdome
+etihad stadium
+stamford bridge
+allianz arena
+mercedes-benz stadium
+wimbledon
+michigan stadium
+td garden
+united center
+chase center
+--- 30
+# Said by fewer (70). The order from here on does not change the score.
+allegiant stadium
+gillette stadium
+hard rock stadium
+lincoln financial field
+barclays center
+san siro
+stade de france
+tottenham hotspur stadium
+signal iduna park
+estadio azteca
+la bombonera
+levis stadium
+lucas oil stadium
+ford field
+nrg stadium
+us bank stadium
+empower field
+highmark stadium
+acrisure stadium
+m&t bank stadium
+raymond james stadium
+lumen field
+state farm stadium
+Northwest Stadium
+Paycor Stadium
+Huntington Bank Field
+EverBank Stadium
+Nissan Stadium
+Bank of America Stadium
+melbourne cricket ground
+lords
+parc des princes
+juventus stadium
+stadio olimpico
+metropolitano
+el monumental
+johan cruyff arena
+estadio da luz
+st james park
+celtic park
+ibrox
+hampden park
+twickenham
+murrayfield
+principality stadium
+aviva stadium
+croke park
+london stadium
+the o2
+birds nest
+lusail stadium
+arthur ashe stadium
+roland garros
+rod laver arena
+augusta national
+st andrews
+pebble beach
+TPC Sawgrass
+daytona international speedway
+indianapolis motor speedway
+Talladega Superspeedway
+Bristol Motor Speedway
+silverstone
+monza
+spa-francorchamps
+suzuka
+nurburgring
+Circuit de Monaco
+Circuit de la Sarthe
+Circuit of the Americas
+churchill downs
+aintree
+ascot
+Belmont Park
+Cheltenham Racecourse
+cameron indoor stadium
+allen fieldhouse
+rupp arena
+Pauley Pavilion
+ohio stadium
+beaver stadium
+tiger stadium
+neyland stadium
+bryant-denny stadium
+notre dame stadium
+kyle field
+Ben Hill Griffin Stadium
+Sanford Stadium
+Darrell K Royal-Texas Memorial Stadium
+Memorial Stadium
+Doak Campbell Stadium
+Autzen Stadium
+los angeles memorial coliseum
+cotton bowl
+busch stadium
+coors field
+petco park
+oracle park
+citi field
+camden yards
+pnc park
+minute maid park
+t-mobile park
+truist park
+kauffman stadium
+Target Field
+Comerica Park
+Nationals Park
+Great American Ball Park
+rogers centre
+Angel Stadium
+Globe Life Field
+Citizens Bank Park
+Progressive Field
+Rate Field
+American Family Field
+Chase Field
+Tropicana Field
+LoanDepot Park
+Oakland Coliseum
+kaseya center
+ball arena
+fiserv forum
+little caesars arena
+scotiabank arena
+american airlines center
+Capital One Arena
+Toyota Center
+State Farm Arena
+Xfinity Mobile Arena
+Spectrum Center
+Target Center
+Smoothie King Center
+Paycom Center
+Golden 1 Center
+Moda Center
+Delta Center
+Intuit Dome
+FedExForum
+Kia Center
+Frost Bank Center
+Gainbridge Fieldhouse
+Rocket Arena
+Mortgage Matchup Center
+bell centre
+T-Mobile Arena
+Climate Pledge Arena
+Rogers Place
+Rogers Arena
+Scotiabank Saddledome
+Enterprise Center
+Xcel Energy Center
+PPG Paints Arena
+Bridgestone Arena
+Prudential Center
+UBS Arena
+Benchmark International Arena
+Amerant Bank Arena
+Nationwide Arena
+KeyBank Center
+Canada Life Centre
+Canadian Tire Centre
+Honda Center
+SAP Center
+Lenovo Center
+shea stadium
+candlestick park
+the forum
+oracle arena
+Giants Stadium
+highbury
+upton park
+maine road
+Maple Leaf Gardens
+goodison park
+villa park
+elland road
+stadium of light
+craven cottage
+selhurst park
+amex stadium
+molineux
+king power stadium
+city ground
+turf moor
+bramall lane
+hillsborough
+st marys
+the hawthorns
+carrow road
+gtech community stadium
+vitality stadium
+hill dickinson stadium
+portman road
+racecourse ground
+Cardiff City Stadium
+san mames
+mestalla
+benito villamarin
+ramon sanchez-pizjuan
+reale arena
+veltins-arena
+olympiastadion
+diego armando maradona stadium
+stade velodrome
+groupama stadium
+stade louis ii
+de kuip
+luzhniki stadium
+Estádio do Dragão
+Estádio José Alvalade
+BayArena
+Philips Stadion
+Atatürk Olympic Stadium
+soccer city
+eden gardens
+wankhede stadium
+narendra modi stadium
+M. Chinnaswamy Stadium
+sydney cricket ground
+the oval
+edgbaston
+headingley
+the gabba
+eden park
+ellis park
+optus stadium
+adelaide oval
+marvel stadium
+stadium australia
+suncorp stadium
+tokyo dome
+japan national stadium
+montreal olympic stadium
+water cube
+bc place
+bmo field
+Chase Stadium
+red bull arena
+MGM Grand Garden Arena
+Rucker Park
+alexandra palace
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The Roman Colosseum: it feels like the clever, unexpected answer, which is exactly why so many players give it.
+colosseum
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, famous in their own world, and a happy find: the marble stadium of the first modern Olympics, Rome's chariot
+# track, the Brooklyn Dodgers' lost ballpark, the stadium of Japan's high-school baseball tournament (fitting for a
+# school crowd), the first domed stadium, the ground of the first World Cup final, the theatre where the snooker
+# world championship is played, and the North Korean stadium often called the biggest in the world.
+panathenaic stadium
+circus maximus
+ebbets field
+koshien
+astrodome
+Estadio Centenario
+the crucible
+Rungrado 1st of May Stadium
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# (every hand-written answer of weight 3 to 5 is on the said list)
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# More names for answers the list has: short forms, old names, sponsor names and common ways of writing them.
+madison square garden|madison sq garden
+yankee stadium|old yankee stadium|new yankee stadium|house that ruth built|yankees stadium
+camp nou|camp nou stadium|barcelona stadium|barca stadium
+at&t stadium|att stadium|dallas cowboys stadium
+old trafford|theatre of dreams
+wrigley field|friendly confines
+metlife stadium|new meadowlands stadium
+arrowhead stadium|geha field
+san siro|san siro stadium|stadio san siro|stadio giuseppe meazza
+signal iduna park|signal iduna
+estadio azteca|estadio banorte|banorte stadium|mexico city stadium|estadio ciudad de mexico
+el monumental|estadio monumental|monumental stadium|river plate stadium|estadio mas monumental|mas monumental|antonio vespucio liberti stadium|estadio antonio vespucio liberti
+mestalla|mestalla stadium|estadio de mestalla
+san mames|san mames stadium|estadio san mames
+twickenham|twickenham stadium|allianz stadium twickenham
+hillsborough|hillsborough stadium
+metropolitano|riyadh air metropolitano|estadio metropolitano|civitas metropolitano
+empower field|empower field at mile high|broncos stadium at mile high|invesco field|invesco field at mile high|sports authority field at mile high
+EverBank Stadium|tiaa bank field|everbank field
+lincoln financial field|lincoln financial
+lumen field|qwest field|seahawks stadium
+levis stadium|levis
+hard rock stadium|dolphin stadium|sun life stadium|joe robbie stadium|pro player stadium
+Nissan Stadium|lp field|adelphia coliseum|titans stadium
+colosseum|coliseum
+panathenaic stadium|kallimarmaro
+montreal olympic stadium|olympic stadium montreal|stade olympique de montreal
+japan national stadium|new national stadium|tokyo olympic stadium
+narendra modi stadium|motera
+optus stadium|perth stadium
+marvel stadium|docklands stadium|telstra dome|colonial stadium
+hill dickinson stadium|everton stadium|bramley moore dock|bramley moore dock stadium
+st marys|st marys stadium
+gtech community stadium|gtech
+Pride Park Stadium|pride park
+Parken Stadium|parken
+Maksimir Stadium|maksimir
+Estádio José Alvalade|jose alvalade|alvalade
+bell centre|centre bell|molson centre
+Scotiabank Saddledome|saddledome
+olympiastadion|olympiastadion berlin|olympiastadion munchen|olympiastadion munich
+nurburgring|nordschleife
+augusta national|augusta national golf club
+pebble beach|pebble beach golf links
+arthur ashe stadium|billie jean king national tennis center|usta billie jean king national tennis center|national tennis center|usta national tennis center
+ascot|royal ascot|ascot racecourse
+aintree|aintree racecourse
+Sporting Park|childrens mercy park
+# The answers below are real venues the list was missing.
+# Football in the NFL, baseball, basketball and hockey homes, past and present
+Bank of America Stadium|bofa stadium|ericsson stadium|panthers stadium
+Globe Life Field
+Choctaw Stadium|globe life park|globe life park in arlington|ballpark in arlington|rangers ballpark in arlington|ameriquest field
+Citizens Bank Park
+Progressive Field|jacobs field|the jake
+Rate Field|guaranteed rate field|us cellular field|comiskey park|new comiskey park
+American Family Field|miller park|amfam field
+Chase Field|bank one ballpark
+Oakland Coliseum|oakland alameda county coliseum|ringcentral coliseum|oco coliseum|o co coliseum|overstock coliseum|mcafee coliseum|network associates coliseum
+Sutter Health Park|raley field
+Turner Field|centennial olympic stadium|atlanta olympic stadium|center parc stadium|georgia state stadium
+Polo Grounds
+Kingdome
+Metrodome|hubert h humphrey metrodome|humphrey metrodome
+Three Rivers Stadium
+Veterans Stadium
+Riverfront Stadium|cinergy field
+Cleveland Municipal Stadium|cleveland stadium
+Texas Stadium
+Sun Devil Stadium
+Forbes Field
+Crosley Field
+Sportsman's Park
+State Farm Arena|philips arena
+Xfinity Mobile Arena|wells fargo center|wachovia center|first union center|corestates center
+Spectrum Center|time warner cable arena|charlotte bobcats arena
+Target Center
+Smoothie King Center|new orleans arena
+Paycom Center|chesapeake energy arena|oklahoma city arena
+Golden 1 Center|golden one center
+Rogers Place
+Xcel Energy Center
+PPG Paints Arena|consol energy center
+Benchmark International Arena|amalie arena|tampa bay times forum|st pete times forum
+Nationwide Arena
+UBS Arena
+Maple Leaf Gardens
+Montreal Forum|forum de montreal
+Chicago Stadium
+Philadelphia Spectrum|spectrum philadelphia|the spectrum
+Herb Brooks Arena|lake placid olympic center|olympic center lake placid
+MGM Grand Garden Arena|mgm grand garden|mgm grand arena|mgm grand
+Rucker Park|holcombe rucker park
+West 4th Street Courts|west fourth street courts
+# Football (soccer) in North America
+Chase Stadium|drv pnk stadium|inter miami stadium
+BMO Stadium|banc of california stadium
+Lower.com Field|scottsmiracle gro field
+Q2 Stadium
+Allianz Field
+Subaru Park|talen energy stadium|ppl park
+Energizer Park|citypark
+Snapdragon Stadium
+PayPal Park|avaya stadium
+DSG Park
+Toyota Stadium
+# College football and basketball
+Ben Hill Griffin Stadium|the swamp|florida field
+Sanford Stadium
+Darrell K Royal-Texas Memorial Stadium|dkr|texas memorial stadium|darrell k royal stadium|dkr texas memorial stadium
+Memorial Stadium|clemson memorial stadium|nebraska memorial stadium|california memorial stadium
+Doak Campbell Stadium|doak
+Autzen Stadium|autzen
+Jordan-Hare Stadium|jordan hare
+Kinnick Stadium|kinnick
+Camp Randall Stadium|camp randall
+Husky Stadium
+Spartan Stadium
+Williams-Brice Stadium
+Gaylord Family Oklahoma Memorial Stadium|oklahoma memorial stadium|owen field
+Vaught-Hemingway Stadium
+Lane Stadium
+Yale Bowl
+Harvard Stadium
+Franklin Field
+Pauley Pavilion
+Dean Smith Center|dean dome|smith center
+Hinkle Fieldhouse
+Palestra
+Assembly Hall|simon skjodt assembly hall
+Mackey Arena
+JMA Wireless Dome|carrier dome|jma dome
+# Tennis, golf, motor racing and horse racing
+Louis Armstrong Stadium
+Indian Wells Tennis Garden|indian wells
+Queen's Club|queens club
+Foro Italico
+John Cain Arena|hisense arena|melbourne arena
+TPC Sawgrass|sawgrass|tpc at sawgrass
+Pinehurst|pinehurst no 2|pinehurst resort
+Carnoustie
+Royal Birkdale|birkdale
+Torrey Pines
+Bethpage Black|bethpage
+Oakmont|oakmont country club
+Shinnecock Hills|shinnecock
+Royal Troon|troon
+Muirfield
+Whistling Straits
+Valhalla Golf Club|valhalla
+Royal Portrush|portrush
+Royal St George's|royal st georges
+Royal Liverpool|hoylake
+Le Golf National
+Winged Foot|winged foot golf club
+Medinah|medinah country club
+Kiawah Island Golf Resort|kiawah island|kiawah
+Merion|merion golf club
+Baltusrol|baltusrol golf club
+Talladega Superspeedway|talladega
+Bristol Motor Speedway
+Martinsville Speedway|martinsville
+Charlotte Motor Speedway|lowes motor speedway
+Darlington Raceway|darlington
+Watkins Glen International|watkins glen
+Las Vegas Motor Speedway
+Pocono Raceway|pocono
+Phoenix Raceway
+Homestead-Miami Speedway|homestead miami speedway
+Texas Motor Speedway
+Atlanta Motor Speedway
+Dover Motor Speedway|dover international speedway|monster mile
+Richmond Raceway
+Michigan International Speedway
+Kansas Speedway
+Auto Club Speedway|california speedway|fontana speedway
+Circuit of the Americas|cota
+Circuit de Monaco|monaco circuit|monte carlo circuit|circuit de monte carlo|monaco grand prix circuit
+Circuit de la Sarthe|le mans|le mans circuit|circuit des 24 heures
+Imola|autodromo enzo e dino ferrari|imola circuit
+Interlagos|autodromo jose carlos pace
+Mount Panorama|mount panorama circuit|bathurst
+Laguna Seca|weathertech raceway laguna seca|mazda raceway laguna seca
+Sebring International Raceway|sebring
+Brands Hatch
+Hockenheimring|hockenheim
+Circuit Zandvoort|zandvoort
+Red Bull Ring|a1 ring|osterreichring
+Hungaroring
+Yas Marina Circuit|yas marina
+Marina Bay Street Circuit|marina bay circuit
+Albert Park Circuit|albert park|melbourne grand prix circuit
+Circuit Gilles Villeneuve|gilles villeneuve circuit
+Las Vegas Strip Circuit|las vegas street circuit
+Miami International Autodrome
+Jeddah Corniche Circuit
+Bahrain International Circuit|sakhir
+Shanghai International Circuit
+Snaefell Mountain Course|isle of man tt course|tt course
+Belmont Park
+Pimlico Race Course|pimlico
+Saratoga Race Course
+Santa Anita Park|santa anita
+Del Mar Racetrack
+Keeneland
+Epsom Downs|epsom|epsom racecourse
+Cheltenham Racecourse|cheltenham|prestbury park
+Newmarket Racecourse|newmarket|rowley mile
+Goodwood|goodwood racecourse|goodwood circuit
+Flemington Racecourse|flemington
+ParisLongchamp|longchamp|longchamp racecourse|hippodrome de longchamp
+Meydan Racecourse|meydan
+Happy Valley Racecourse
+The Curragh|curragh racecourse
+# Britain and Ireland
+Wembley Arena|ovo arena wembley|wembley ovo arena
+Riverside Stadium
+Ewood Park
+Deepdale
+Loftus Road
+Ashton Gate
+Valley Parade
+Bloomfield Road
+Oakwell
+Pittodrie|pittodrie stadium
+Tynecastle|tynecastle park
+Easter Road
+Windsor Park
+bet365 Stadium|britannia stadium
+Thomond Park
+Twickenham Stoop|the stoop
+Kingsholm
+Welford Road
+Old Trafford Cricket Ground|emirates old trafford|old trafford cricket
+Trent Bridge
+Sophia Gardens
+Utilita Bowl|ageas bowl|hampshire bowl
+# Europe
+Estadi Olímpic Lluís Companys|montjuic|estadi olimpic|montjuic stadium|olympic stadium barcelona
+Vicente Calderón
+Riazor|estadio de riazor|abanca riazor
+BayArena|bay arena
+Deutsche Bank Park|waldstadion|commerzbank arena|frankfurt stadium
+RheinEnergieStadion|rhein energie stadion|mungersdorfer stadion|cologne stadium
+Weserstadion
+Borussia-Park
+Stadio Artemio Franchi|artemio franchi
+Gewiss Stadium|atleti azzurri ditalia|stadio atleti azzurri ditalia
+Philips Stadion|philips stadium|psv stadium
+Krestovsky Stadium|gazprom arena|saint petersburg stadium|st petersburg stadium|zenit arena
+Lukoil Arena|otkritie arena|otkritie bank arena|spartak stadium
+Türk Telekom Stadium|turk telekom arena|rams park|rams global stadium|ali sami yen
+Şükrü Saracoğlu Stadium|sukru saracoglu|fenerbahce stadium|ulker stadium
+Atatürk Olympic Stadium|ataturk stadium
+Tüpraş Stadium|vodafone park|besiktas stadium|inonu stadium
+Karaiskakis Stadium|georgios karaiskakis stadium
+Athens Olympic Stadium|oaka|spyros louis stadium|olympic stadium athens
+St. Jakob-Park|st jakob park
+Stade de Suisse
+Puskás Aréna|puskas ferenc stadium|nepstadion
+Stade Geoffroy-Guichard|geoffroy guichard
+Olympisch Stadion|amsterdam olympic stadium|olympic stadium amsterdam
+NSC Olimpiyskiy|olimpiyskiy|olimpiyskiy stadium|kyiv olympic stadium|olympic stadium kyiv|olimpiski|olimpijski
+Olimpiyskiy Sports Complex|olympiysky sports complex|olympic stadium moscow|olympic stadium in moscow|moscow olympic stadium
+Ashgabat Olympic Stadium|saparmurat turkmenbashy olympic stadium|saparmurat turkmenbashi olympic stadium
+Sydney Football Stadium|allianz stadium sydney|sfs
+Verona Arena|arena di verona|verona amphitheatre
+Hippodrome of Constantinople|hippodrome of istanbul
+Ancient Olympia|olympia|stadium at olympia|stadium of olympia|ancient olympic stadium
+El Jem Amphitheatre|amphitheatre of el jem|el jem
+Holmenkollen|holmenkollbakken|holmenkollen ski jump
+London Aquatics Centre
+# Latin America
+Morumbi|estadio do morumbi|morumbis|cicero pompeu de toledo
+Neo Química Arena|arena corinthians|corinthians arena|itaquerao
+Allianz Parque|palestra italia
+Julio Martínez Prádanos National Stadium|estadio nacional de chile
+Estadio Hernando Siles|hernando siles
+Estadio Akron|estadio guadalajara|guadalajara stadium|estadio chivas
+Estadio BBVA|estadio bbva bancomer|monterrey stadium|gigante de acero
+Estadio Jalisco
+Estadio Olímpico Universitario|cu stadium
+Estadio Universitario|el volcan
+Estadio Metropolitano Roberto Meléndez|roberto melendez
+Estadio El Campín|el campin|nemesio camacho
+# Asia, Africa and Oceania
+Rungrado 1st of May Stadium|rungrado may day stadium|may day stadium|rungrado stadium|rungnado may day stadium
+Gelora Bung Karno Stadium|gelora bung karno|gbk stadium
+Bukit Jalil National Stadium|bukit jalil|bukit jalil stadium
+Rajamangala National Stadium|rajamangala stadium|rajamangala
+Workers' Stadium|beijing workers stadium
+Salt Lake Stadium|yuva bharati krirangan|yuba bharati krirangan|vivekananda yuba bharati krirangan
+Rizal Memorial Stadium
+Araneta Coliseum|smart araneta coliseum|araneta
+King Fahd International Stadium|king fahd stadium
+Seoul Olympic Stadium|jamsil olympic stadium|jamsil stadium|jamsil
+Sapporo Dome
+Meiji Jingu Stadium|jingu stadium
+Singapore National Stadium|national stadium singapore|singapore sports hub
+Kaohsiung National Stadium|world games stadium
+M. Chinnaswamy Stadium|chinnaswamy stadium|chinnaswamy|m chinnaswamy stadium
+MA Chidambaram Stadium|chepauk|chidambaram stadium|chepauk stadium
+Arun Jaitley Stadium|feroz shah kotla|kotla
+Rajiv Gandhi International Cricket Stadium|rajiv gandhi international stadium|uppal stadium
+Sawai Mansingh Stadium
+Dubai International Cricket Stadium
+Sharjah Cricket Stadium
+Sabina Park
+Queen's Park Oval|queens park oval
+WACA Ground|waca
+Bellerive Oval|blundstone arena
+Basin Reserve
+Wanderers Stadium
+SuperSport Park|centurion park
+Galle International Stadium
+Nassau County International Cricket Ground
+Cairo International Stadium|cairo stadium
+Stade Mohammed V|mohammed v stadium
+Ibn Batouta Stadium|grand stade de tanger|stade ibn batouta
+Prince Moulay Abdellah Stadium|moulay abdellah stadium|stade prince moulay abdellah
+Moshood Abiola National Stadium|abuja national stadium|national stadium abuja
+Olembe Stadium|paul biya stadium
+Stade du 5 Juillet|stade 5 juillet|5 july stadium
+Borg El Arab Stadium|borg el arab
+Stade Tata Raphaël|20th of may stadium|stade du 20 mai
+Kasarani Stadium|moi international sports centre|kasarani
+Moses Mabhida Stadium|moses mabhida
+Orlando Stadium
+Loftus Versfeld|loftus versfeld stadium
+Kings Park Stadium|kings park
+Sky Stadium|wellington regional stadium|westpac stadium|the cake tin
+Forsyth Barr Stadium|forsyth barr|dunedin stadium
+Cbus Super Stadium|robina stadium|skilled park
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Data answers that are not a famous stadium, arena or sports ground: a generic word or temporary venue name, a
+# volcano, a concert hall, convention and exhibition centres, and a "National Stadium" whose names mix up stadiums
+# in two countries (both come back under [add] with their own names).
+Skatepark
+Basketball Arena
+Water Polo Arena
+Ice Palace
+La Grande Soufrière
+Crocus City Hall
+Los Angeles Convention Center
+Earls Court Exhibition Centre
+Riocentro
+National Stadium
+# Second copies of grounds the list already has: their names move to the hand-written answer under [add].
+Estadio Monumental
+Mestalla Stadium
+San Mamés Stadium
+Twickenham Stadium
+Hillsborough Stadium
+# Names attached to the wrong answer. Junk words: hawk, safe, can, yard, arena, stick, riot, tribune, indoor hall.
+# Names of other venues: the Titans' old names on the LA Coliseum, other cities' Olympic stadiums on the London
+# Stadium, Sydney's ground on Juventus's, Prague's arena on London's O2, a Nigerian stadium on Swansea's, Spartak
+# Moscow's ground on a Kyrgyz one. "Coliseum" moves to the Roman Colosseum, which is what most people mean by it.
+lumen field|hawk
+t-mobile park|safe
+ball arena|can
+ball arena|denver debacle
+camden yards|yard
+johan cruyff arena|arena
+juventus stadium|sydney football stadium
+los angeles memorial coliseum|coliseum
+los angeles memorial coliseum|lp field
+los angeles memorial coliseum|adelphia coliseum
+london stadium|centennial olympic stadium
+london stadium|atlanta olympic stadium
+london stadium|amsterdam olympic stadium
+london stadium|saparmurat turkmenbashy olympic stadium
+london stadium|saparmurat turkmenbashi olympic stadium
+london stadium|ashgabat olympic stadium
+london stadium|olympiysky sports complex
+london stadium|olympic stadium moscow
+london stadium|olympic stadium in moscow
+london stadium|olimpiyskiy
+london stadium|olimpiski
+london stadium|olimpijski
+olympiastadion|olympia
+the o2|sazka arena
+Mortgage Matchup Center|stick
+America First Field|riot
+Stade de la Beaujoire|tribune
+Swansea.com Stadium|obafemi awolowo stadium
+Copper Box Arena|handball arena
+Telekom Center Athens|indoor hall
+Dolen Omurzakov Stadium|spartak stadium
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+Sporting Park|Children's Mercy Park

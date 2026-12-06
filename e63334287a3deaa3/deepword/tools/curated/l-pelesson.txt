@@ -1,0 +1,274 @@
+list: pelesson
+# Curated answers for the list "pelesson" (bank file l-pelesson.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   608 | Name something you might do in a PE lesson
+# One answer per line, in any spelling the list accepts (node tools/curate.js show pelesson prints them).
+# Then: node tools/curate.js check pelesson
+#
+# A subjective list with no data behind it: it only knows what somebody typed in by hand. What counts: anything a
+# class does in PE (gym class): sports and games, exercises and drills, fitness tests, athletics, gymnastics, dance,
+# swimming and outdoor activities, and the everyday parts of the lesson (warming up, getting changed, picking
+# teams, sitting out). The catch-alls (exercise, sports, games) count and sit on the said list, so they never pay
+# 90. A kind of an answer is a spelling of it: bombardment and prison ball are dodgeball, double dutch is jump rope,
+# curl-ups are sit-ups, the mile and the 1500m are running laps, judo and karate are martial arts.
+# Left out on purpose: "suicides" (a sprint drill, but not a word for a school game; "shuttle runs" and "line
+# sprints" count), showering, and sports that schools do not teach in PE (skiing, ice hockey, boxing, horse riding).
+
+[said]
+# Running (run, laps, the mile) and dodgeball are what everyone remembers; basketball is the sport most gyms are
+# built for.
+running laps
+dodgeball
+basketball
+--- 3
+soccer
+push-ups
+volleyball
+the beep test
+jumping jacks
+sit-ups
+stretching
+--- 10
+kickball
+badminton
+pickleball
+jump rope
+exercise
+capture the flag
+flag football
+swimming
+tag
+gymnastics
+tennis
+sprints
+softball
+baseball
+relay race
+floor hockey
+netball
+rounders
+burpees
+weight training
+--- 30
+# Said, but by fewer (70). From here the order no longer matters, only that every ordinary answer is on the list.
+yoga
+ultimate frisbee
+track and field
+cross country
+plank
+squats
+pull-ups
+dance
+cartwheel
+handstand
+table tennis
+sports
+games
+cricket
+rugby
+hurdles
+long jump
+high jump
+shot put
+javelin
+discus
+fitness test
+sit and reach
+lunges
+mountain climbers
+crunches
+tumbling
+trampolining
+archery
+golf
+bowling
+lacrosse
+wrestling
+four square
+wall ball
+gaga ball
+spikeball
+obstacle course
+tug of war
+circuit training
+aerobics
+zumba
+pilates
+hula hoop
+throwing and catching
+changing
+picking teams
+sitting out
+cool down
+walking
+cycling
+skating
+climbing
+balance beam
+vault
+field hockey
+handball
+tee ball
+wiffle ball
+cornhole
+red light green light
+simon says
+sharks and minnows
+freeze tag
+british bulldog
+steal the bacon
+duck duck goose
+leapfrog
+wheelbarrow race
+three-legged race
+sack race
+egg and spoon race
+high knees
+wall sit
+bear crawl
+crab walk
+crab soccer
+dribbling
+sports day
+self defense
+kickboxing
+juggling
+team handball
+futsal
+jumping
+hopping
+butt kicks
+flutter kicks
+leg raises
+tuck jumps
+box jumps
+headstand
+
+[lure]
+# The memorable picks a player reaches for to sound rare: lots of players remember the same ones.
+rope climb
+parachute games
+square dancing
+scooter boards
+
+[gem]
+# Real, a few players in a hundred would think of them, and each is worth learning about.
+# Played with eyeshades on and a ball with bells inside, by ear: a Paralympic sport many schools now teach.
+goalball
+# A Paralympic target-ball game like bowls, played seated: a favourite of inclusive PE lessons.
+boccia
+# Finding your way round a course of checkpoints with a map and compass.
+orienteering
+# Speed stacking plastic cups into pyramids and back, against the clock.
+cup stacking
+# On a gym floor, with stones on rollers (new age kurling), or on real ice.
+curling
+# Swords, masks and white suits: some schools teach it with foam or plastic blades.
+fencing
+# The South Asian tag-and-wrestle team game, where a raider holds their breath chanting "kabaddi".
+kabaddi
+# Volleyball with a low net, played sitting on the floor.
+sitting volleyball
+
+[deep]
+
+[add]
+# Catch-alls: they count, and sit on the said list so they never pay 90.
+Exercise|exercising|workout|working out|work out|cardio|calisthenics|fitness
+Sports|sport|play sports|playing sports
+Games|play games|playing games|games lesson
+# Everyday parts of the lesson.
+Picking teams|pick teams|choosing teams|picking sides
+Sitting out|sit out|sitting on the bench|sit on the bench
+# Exercises and drills the hand-written list is missing.
+Crunches
+Box jumps
+Tuck jumps|tuck jump
+Butt kicks
+Headstand|headstands
+Triple jump
+Dribbling
+Frog jumps
+Leg raises
+Flutter kicks
+V-ups|v ups|v sits|v-sit
+Russian twists
+Inchworms
+Side shuffles|side shuffle
+Grapevine|carioca
+Hopping
+Jumping
+Agility ladder|ladders|ladder drills
+Flexed arm hang
+Vertical jump
+Treadmill
+Pole vault
+Bocce|bocce ball
+Horseshoes
+Everybody's it|everyone's it
+Pac-Man tag|pacman tag
+Crows and cranes
+Rob the nest
+Team building|team building games
+# Sports and games some schools teach.
+Field hockey
+Korfball
+Tchoukball
+Squash
+Racquetball
+Disc golf|frisbee golf|frolf
+Rowing|indoor rowing|rowing machine
+Canoeing|kayaking
+Red light green light|red light green light 1 2 3
+Simon says
+Octopus|octopus tag
+# More names for answers the list has.
+running laps|run|run laps|running around|jog|run the mile|run a mile|timed mile|800m|1500m|the 1500|1 mile run|one mile run|jogging laps|laps around the track|laps around the gym|run around the track|run around the field|run around the gym
+the beep test|multistage fitness test|multi stage fitness test|fitnessgram pacer test|pacer run
+sit-ups|curl ups|curl-ups
+stretching|warming up|warm ups|toe touches|touch your toes|arm circles
+basketball|shooting hoops|shoot hoops|bball|b-ball|free throws|layups|lay ups
+soccer|footy|footie
+floor hockey|floorball|uni hoc
+jump rope|double dutch|jumping rope|jump rope for heart
+dodgeball|dodge ball|bombardment|prison ball|doctor dodgeball
+self defense|judo|karate|taekwondo
+track and field|track
+sprints|sprint|200m|400m|40 yard dash|line sprints
+tumbling|roly poly|backward roll|log roll
+square dancing|cha cha slide|cupid shuffle
+dance|dancing|hip hop|hip hop dance|street dance
+changing|get changed|dress out|dressing out|change clothes|changing clothes
+fitness test|presidential fitness test|presidential physical fitness test
+weight training|lifting weights|lift weights|lifting|weight room|bench press|strength training
+swimming|swim|swimming lessons|swim lessons
+tee ball|t ball|tball
+cool down|cooling down
+squats|jump squats
+circuit training|hiit|tabata
+fitness test|12 minute run|cooper test|physical fitness test
+push-ups|push up test
+weight training|deadlift
+cycling|biking|exercise bike|spin class|stationary bike
+laps of the field|laps around the field
+skills drills|skills|passing|passing drills|kicking|batting|serving
+flag football|american football
+kickboxing|boxing
+climbing|bouldering|wall bars|apparatus|climbing frame
+skating|rollerblading|inline skating
+gaga ball|gaga
+british bulldog|bulldog
+sharks and minnows|fishy fishy|fishy fishy cross my ocean
+sports day|field day
+bean bag games|beanbag toss|bean bag toss
+cup stacking|speed stacking|sport stacking
+throwing and catching|throwing
+gymnastics|bridge|floor routine|the splits|splits|round off|backflip|back flip|pommel horse|parallel bars|uneven bars|rings|springboard|balancing|balances
+rope climb|climb the rope|the rope|rope
+walking|hiking
+relay race|baton passing|baton
+
+[drop]
+
+[show]
+the beep test|The beep test (PACER)

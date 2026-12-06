@@ -128,6 +128,8 @@ sticky trap
 sticky floor
 nectar
 marshmallow fluff
+caramel popcorn
+licorice
 
 [lure]
 # The "clever" non-food answers lots of players reach for because they feel rare.
@@ -152,51 +154,51 @@ gaffer tape
 [add]
 # One more name for an answer the list has. A brand or a plain variety of a common answer is a spelling of it
 # ("Elmer's" scores as white glue does, "maple syrup" as syrup).
-glue|craft glue|tacky glue|wood glue|spray glue|spray adhesive|fabric glue|nail glue|eyelash glue|liquid glue|glue bottle|adhesive|mod podge
+glue|glue dots|wig glue|denture adhesive|denture glue|craft glue|tacky glue|wood glue|spray glue|spray adhesive|fabric glue|nail glue|eyelash glue|liquid glue|glue bottle|adhesive|mod podge
 tape|clear tape|electrical tape|washi tape|medical tape|athletic tape|kinesiology tape|tape roll
 duct tape|duck tape
 superglue|krazy glue|crazy glue
 white glue|school glue|elmers glue|elmers|elmer's glue|pva
 hot glue|glue gun|hot glue gun|hot glue stick
-honey|raw honey|runny honey|honey pot
-syrup|corn syrup|chocolate syrup|caramel syrup|simple syrup|agave|agave syrup
-jam|marmalade|preserves|strawberry jam|grape jam
-peanut butter|pb|jif|skippy
+honey|raw honey|runny honey|honey pot|honey jar
+syrup|syrup bottle|corn syrup|chocolate syrup|caramel syrup|simple syrup|agave|agave syrup
+jam|jam jar|marmalade|preserves|strawberry jam|grape jam
+peanut butter|pb|jif|skippy|peanut butter sandwich
 sap|pine sap|maple sap
-resin|rosin|pine resin|tree resin
+resin|rosin|rosin bag|pine resin|tree resin
 tar|pine tar|tar pit|asphalt|bitumen
-sticker|bumper sticker|decal|name tag|name sticker|sticker book
+sticker|gold star|barcode sticker|fruit sticker|price sticker|contact paper|bumper sticker|decal|name tag|name sticker|sticker book
 band aid|adhesive bandage|elastoplast
 masking tape|painters tape|painter's tape
 double sided tape|double sided sticky tape|mounting tape
-caramel|caramel sauce|caramel candy
+caramel|caramel sauce|caramel candy|dulce de leche|milk duds|sugar daddy
 toffee|butterscotch
-taffy|salt water taffy|saltwater taffy|laffy taffy
-chewy candy|tootsie roll|starburst
-candy|sweets|sweet
+taffy|salt water taffy|saltwater taffy|laffy taffy|bit o honey
+chewy candy|tootsie roll|starburst|airheads|hi chew
+candy|sweets|sweet|jolly rancher|candy cane
 gummy bears|gummy worms|haribo
-gummies|fruit snacks|gushers|gummy candy
+gummies|fruit snacks|gushers|gummy candy|gumdrops|gum drops|swedish fish
 lollipop|dum dums|blow pop
 candy apple|caramel apple|toffee apple
 cotton candy|fairy floss
-melted chocolate|chocolate sauce|hot fudge
-cinnamon roll|cinnabon|sticky bun
+melted chocolate|chocolate sauce|hot fudge|ganache
+cinnamon roll|cinnabon|sticky bun|honey bun
 doughnut|glazed donut|glazed doughnut|krispy kreme
-icing|glaze|sugar glaze
+icing|glaze|sugar glaze|fondant
 dough|cookie dough|pizza dough|bread dough
 batter|cake batter|pancake batter|cake mix
-slime|slime toy|homemade slime
+slime|slime toy|homemade slime|gak|flubber|floam
 putty|silly putty|thinking putty
 play dough|playdoh|plasticine
-snot|mucus|boogers
+snot|mucus|boogers|phlegm
 fly paper|fly strip|flytrap paper|fly catcher
 spider web|spider silk|spiderweb
 burr|burdock|sticky burr
 soda|coke|sprite|spilled drink|fizzy drink|soft drink
-juice|apple juice|orange juice|juice box
+juice|apple juice|orange juice|juice box|spilled juice
 popsicle|freeze pop|ice pop
 mud|wet mud
-wax|beeswax|candle wax|hot wax
+wax|beeswax|candle wax|hot wax|wax strips|waxing strips|hair removal wax
 lip gloss|lipgloss
 hair gel|hair wax|pomade
 sunscreen|sun lotion|sunblock
@@ -206,16 +208,16 @@ rice krispie treat|rice krispies treat|rice krispy treat
 # shut rather than sticking), hot sauce, soy sauce and apple sauce (runny, not sticky), a "sticky situation".
 Rubber cement|contact cement
 Earwax|ear wax
-Chicken wings|sticky wings|wings|honey wings|bbq wings
+Chicken wings|sticky wings|wings|honey wings|bbq wings|buffalo wings
 Fruit roll up|fruit leather|fruit by the foot
-Sticky hand|sticky hand toy
+Sticky hand|sticky hand toy|wall crawler|wacky wall walker|window crawler
 Sticky trap|glue trap|mouse glue trap|bug trap
 Sticky floor|movie theater floor|cinema floor
 Nectar
 Marshmallow fluff|fluff|marshmallow creme|marshmallow cream
 Packing tape|parcel tape|shipping tape|packaging tape
 Lint roller|lint brush|sticky roller
-Mochi|mochi ice cream
+Mochi|mochi ice cream|dango
 Chicle
 Birdlime|bird lime
 Chameleon tongue|chameleon
@@ -231,6 +233,45 @@ Nougat
 Natto
 Okra
 Football gloves|receiver gloves|sticky gloves|goalkeeper gloves|goalie gloves
+gum|gum on a shoe|gum on shoe|gum under the desk|gum under desk|gum under a desk|gum under the table|hubba bubba|bazooka|bazooka gum|juicy fruit|trident|big league chew|dubble bubble|bubble tape
+glue stick|glue pen|glue roller
+blu tack|mounting putty|white tack
+caulk|silicone|silicone sealant|silicone caulk
+paste|flour paste|school paste
+wet paint|finger paint|fresh paint
+clay|wet clay|modeling clay|modelling clay
+sweat|sweaty hands|sweaty skin
+marshmallow|peeps|jet puffed
+label|address label|shipping label|sticky label
+sticky note|sticky note pad|post it pad|sticky pad
+ribs|bbq ribs|sticky ribs|barbecue ribs|spare ribs
+glazed ham|honey ham|honey glazed ham
+frosting|buttercream
+sticky rice|glutinous rice|mango sticky rice
+pb and j|pbj|peanut butter and jelly|peanut butter and jam
+slug|slug slime
+snail|snail trail|snail slime
+frog|frog tongue
+Glazed chicken|sticky chicken|honey chicken|orange chicken|general tso chicken|general tsos chicken|sesame chicken|sweet and sour chicken|teriyaki chicken
+Granola bar|cereal bar|oat bar
+Cookie butter|biscoff|biscoff spread|speculoos spread
+Condensed milk|sweetened condensed milk
+Licorice|liquorice|twizzlers|red vines|black licorice
+Caramel popcorn|caramel corn|popcorn ball|cracker jack
+Turkish delight
+Figs|dried figs
+Dried fruit|prunes|dried apricots
+Slushie|slurpee|icee|slush
+Boba|tapioca pearls|bubble tea|tapioca|boba pearls
+Command strips|command strip|command hooks|adhesive hooks|adhesive strips
+Sticky fingers
+Pine tree|pine|pine trees
+Butterwort
+Toad|toad tongue
+Sticky table|restaurant table
+Splat ball|sticky ball|splat toy
+Plastic wrap|cling film|clingfilm|cling wrap|saran wrap|glad wrap
+sticky toffee pudding|sticky date pudding|toffee pudding
 
 [drop]
 # (no data answers: every answer was written by hand)

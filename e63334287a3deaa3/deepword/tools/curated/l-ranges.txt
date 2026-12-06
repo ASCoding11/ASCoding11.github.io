@@ -480,44 +480,32 @@ Star Mountains|star
 Heritage Range|heritage
 United States Range|united states
 Flaming Mountains|flaming
-Bush Mountains|bush
 Lateral Range|lateral
 Abajo Mountains|blues
 Pare Mountains|pare
 Boomerang Range|boomerang
 Supporters Range|supporters
 Ohio Range|ohio
-King Range|king
-Ruby Mountains|ruby
 Nicholas Range|nicholas
 Neptune Range|neptune
-Boston Mountains|boston
 Porcupine Mountains|porcupine
 Bale Mountains|bale
-Walker Mountains|walker
-Holland Range|holland
 Accursed Mountains|accursed
 Columbia Mountains|columbia
 David Range|david
 Cartographers Range|cartographers
-Park Range|park
 Wisconsin Range|wisconsin
-Henry Mountains|henry
 Iran Mountains|iran
-President Range|president
 Argentina Range|argentina
-Grove Mountains|grove
 Sentinel Range|sentinel
 Candy Cane Mountains|candy cane
 Sacramento Mountains|sacramento
 Ravens Mountains|ravens
-Cathedral Range|cathedral
 Douglas Range|douglas
 Florida Mountains|florida
 Parâng Mountains group|parang|paring
 New York Mountains|new york
 Churchill Mountains|churchill
-Gothic Mountains|gothic
 Notre Dame Mountains|notre dame
 Ore Mountains|ore
 Explorers Range|explorers
@@ -526,36 +514,26 @@ Mountaineer Range|mountaineer
 Santa Rosa Range|santa rosa
 Giant Mountains|giant
 British Empire Range|british empire
-Peck Range|peck
 Yin Mountains|yin
 Cyclops Mountains|cyclops
 Salamander Range|salamander
 Thomas Mountains|thomas
 Grapevine Mountains|grapevine
-Dominion Range|dominion
 Wilson Mountains|wilson
 Alexandra Mountains|alexandra
 San Francisco Mountains|san francisco
-Bender Mountains|bender
-Gore Range|gore
 Liverpool Range|liverpool
-Tweed Range|tweed
 Maya Mountains|maya
 Wyoming Range|wyoming
-Warren Range|warren
 Aïr Mountains|air
 Darwin Mountains|darwin
 Geologists Range|geologists
-Commonwealth Range|commonwealth
 Min Mountains|min
-Sultan Mountains|sultan
 Arrowhead Range|arrowhead
 Adams Mountains|adams
 Emma Range|emma
 Lakeside Mountains|lakeside
 Pegasus Mountains|pegasus
-Weaver Mountains|weaver
-Miller Range|miller
 Anaconda Range|anaconda
 Payer Mountains|payer
 Arthur Range|arthur
@@ -568,12 +546,6 @@ Homerun Range|homerun
 Spring Mountains|charleston
 Wanda Mountains|wanda
 Bismarck Range|bismarck
-Premier Range|premier
-Mesa Range|mesa
-Barker Range|barker
-Lewis Range|lewis
-Franklin Mountains|franklin
-Insular Mountains|insular
 Garfield Range|garfield
 Wolverine Range|wolverine
 Kaiser Mountains|kaiser
@@ -585,36 +557,28 @@ Roosevelt Range|roosevelt
 Admiralty Mountains|admiralty
 Mealy Mountains|mealy
 Aristotle Mountains|aristotle
-Concord Mountains|concord
 Diablo Range|diablo
 Santa Ana Mountains|santa ana
 Flathead Range|flathead
 Hudson Mountains|hudson
 Conway Range|conway
-Berg Mountains|berg
-Trinity Mountains|trinity
-Jones Mountains|jones
 Moma Range|moma
 Davis Mountains|davis
-Pantheon Range|pantheon
 Britannia Range|britannia
 Gibraltar Range|gibraltar
 Kyrgyz Ala-Too Range|kyrgyz
-Pueblo Mountains|pueblo
 Togo Mountains|togo
 Chester Mountains|chester
 Abakan Range|abakan
 Whetstone Mountains|whetstones
 Vermilion Range|vermilion
 Augusta Mountains|augusta
-Boulder Mountains|boulder
 North American Cordillera|cordilleras
 Hejaz Mountains|hejaz
 San Rafael Mountains|san rafael
 Nassau Mountains|nassau
 Worcester Range|worcester
 Pilis Mountains|pilis
-Welch Mountains|welch
 Yenisey Range|yenisei
 Santa Catalina Mountains|santa catalina
 Kenai Mountains|kenai
@@ -627,36 +591,27 @@ Everett Range|everett
 Belgica Mountains|belgica
 San Jacinto Mountains|san jacinto
 Nash Range|nash
-Bowers Mountains|bowers
 Visegrád Mountains|visegrad
 Kashgar Range|kashgar
 Phuket Range|phuket
 Eilat Mountains|eilat
 Bunya Mountains|bunya
-Warner Mountains|warner
 Forrestal Range|diamante
 Shikoku Mountains|shikoku
-Perry Range|perry
 Walton Mountains|walton
 Tula Mountains|tula
 Rouen Mountains|rouen
 Stirling Range|stirling
-Laguna Mountains|laguna
 Bryant Range|bryant
-Bristol Mountains|bristol
 Argus Range|argus
 San Andres Mountains|san andres
 Mackay Mountains|mackay
 Malaya Mountains|malaya
-Müller Mountains|muller
-Hays Mountains|hays
 Nock Mountains|nock
 Napier Mountains|napier
 Clearwater Mountains|clearwater
-Lang Mountains|lang
 Kelter Range|kelter
 Trout Creek Mountains|trout creek
-Marshall Mountains|marshall
 Curlew Mountains|curlew
 Seward Mountains|seward
 Suzuka Mountains|suzuka

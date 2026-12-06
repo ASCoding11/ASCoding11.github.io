@@ -213,6 +213,7 @@ Maroilles
 Époisses|epoisses
 Livarot
 Pouilly-sur-Loire
+Flavigny-sur-Ozerain|flavigny
 # --- war and history: D-Day, the Somme, Agincourt, Joan of Arc, de Gaulle
 Sainte-Mère-Église|sainte mere eglise|ste mere eglise|st mere eglise
 Arromanches-les-Bains|arromanches
@@ -228,6 +229,13 @@ Fromelles
 Belleau
 Colombey-les-Deux-Églises|colombey
 Bernières-sur-Mer|bernieres sur mer
+Vierville-sur-Mer
+Saint-Laurent-sur-Mer|st laurent sur mer
+Sainte-Marie-du-Mont|ste marie du mont
+Saint-Côme-du-Mont
+Bénouville
+Ranville
+Tilly-sur-Seulles
 Bullecourt
 Valmy
 Varennes-en-Argonne
@@ -246,6 +254,17 @@ Bénodet|benodet
 Audierne
 Le Conquet
 Huelgoat
+Saint-Vaast-la-Hougue|st vaast la hougue
+Varengeville-sur-Mer
+Veules-les-Roses
+Plogoff
+Ouessant|ushant
+Groix|ile de groix
+Île-aux-Moines
+Île-de-Bréhat|brehat
+Sauzon
+Arzon
+Brasparts
 # --- the Riviera, Provence and the Pyrenees
 Saint-Jean-Cap-Ferrat|cap ferrat|st jean cap ferrat
 Théoule-sur-Mer
@@ -269,6 +288,12 @@ Lège-Cap-Ferret|cap ferret
 Cauterets
 Gavarnie
 Luz-Saint-Sauveur
+Tende
+La Brigue
+Breil-sur-Roya
+Maussane-les-Alpilles|maussane
+Sault
+Vers-Pont-du-Gard
 # --- the southwest's villages and towns
 Cordes-sur-Ciel|cordes
 Conques
@@ -282,8 +307,10 @@ Brantôme
 Collonges-la-Rouge
 Saint-Martin-de-Ré|saint martin de re|st martin de re
 # --- the Alps and the Massif Central
-Courchevel
+Courchevel|saint-bon-tarentaise
 Méribel
+Les Allues
+Les Belleville
 Val-d'Isère|val disere
 Tignes
 Les Gets
@@ -298,6 +325,15 @@ Salers
 Murat
 La Clusaz
 Le Grand-Bornand
+Vallorcine
+Flumet
+Hauteluce
+Praz-sur-Arly
+Mouthe
+Montbenoît
+Métabief
+Saillans
+Florac-Trois-Rivières|florac
 Samoëns|samoens
 Les Houches
 Combloux
@@ -343,6 +379,8 @@ Coquelles
 Le Perthus
 Figari
 Clermont-de-l'Oise|clermont-en-beauvaisis
+Serris
+Les Épesses
 # --- Corsica and the overseas departments and territories
 L'Île-Rousse|ile rousse
 Cargèse
@@ -357,6 +395,7 @@ Gustavia
 Faaa
 Punaauia
 Dumbéa
+Le Port
 # Left out on purpose: regions and islands (Normandy, Provence, Champagne, Corsica, Belle-Île, Île de Ré), beaches
 # and landmarks (Omaha Beach, Pont du Gard, Lascaux, Mont Blanc), ski areas that are not towns (Alpe d'Huez,
 # Val Thorens, Avoriaz), parks (Disneyland, Puy du Fou), and Monaco, Geneva and Brussels, which are not in France.

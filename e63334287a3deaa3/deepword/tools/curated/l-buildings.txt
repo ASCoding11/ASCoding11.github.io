@@ -6,25 +6,454 @@ list: buildings
 # Then: node tools/curate.js check buildings
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Home first, then the tall one everybody pictures, then where the players spend their day. After that the places in
+# any town (church, library, the store), then the farm, the city skyline and the emergency services.
+house
+skyscraper
+school
+--- 3
+hospital
+apartment
+church
+office building
+library
+restaurant
+store
+--- 10
+bank
+museum
+hotel
+castle
+barn
+mall
+factory
+warehouse
+stadium
+tower
+fire station
+police station
+gym
+grocery store
+mansion
+post office
+airport
+cabin
+movie theater
+prison
+--- 30
+# Said, but by few: every one of these scores 70.
+garage
+shed
+cottage
+palace
+temple
+cathedral
+high school
+gas station
+train station
+hut
+greenhouse
+farmhouse
+condo
+mosque
+synagogue
+chapel
+courthouse
+city hall
+university
+fort
+arena
+theater
+pyramid
+teepee
+wigwam
+tent
+townhouse
+duplex
+bungalow
+motel
+inn
+hostel
+dormitory
+elementary school
+middle school
+kindergarten
+preschool
+high-rise
+cafe
+bakery
+diner
+bar
+pharmacy
+clinic
+doctor's office
+daycare
+nursing home
+dentist office
+vet clinic
+zoo
+aquarium
+planetarium
+observatory
+bowling alley
+skating rink
+arcade
+casino
+nightclub
+laundromat
+car wash
+parking garage
+power plant
+water tower
+silo
+bunker
+embassy
+capitol
+white house
+pentagon
+colosseum
+monastery
+abbey
+convent
+shrine
+mausoleum
+tomb
+amphitheater
+opera house
+concert hall
+auditorium
+gallery
+studio
+workshop
+mill
+brewery
+winery
+distillery
+refinery
+hangar
+bus station
+subway station
+terminal
+depot
+gazebo
+pavilion
+dome
+chalet
+villa
+manor
+chateau
+ranch
+mobile home
+tiny house
+houseboat
+beach house
+vacation home
+guest house
+bed and breakfast
+lodge
+fraternity house
+laboratory
+headquarters
+strip mall
+department store
+storage facility
+convention center
+community center
+recreation center
+data center
+dealership
+sauna
+loft
+boathouse
+stable
+chicken coop
+doghouse
+kennel
+outhouse
+funeral home
+orphanage
+homeless shelter
+animal shelter
+barracks
+armory
+watchtower
+clock tower
+bell tower
+control tower
+schoolhouse
+government building
+parliament
+semi-detached house
+boarding school
+clubhouse
+banquet hall
+visitor center
+pool hall
+barbershop
+auto repair shop
+radio station
+psychiatric hospital
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "creative" buildings lots of players reach for to be different.
+igloo
+lighthouse
+treehouse
+pagoda
+yurt
+windmill
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real kinds of building a keen player could name: the Iroquois longhouse, the stepped temple-tower of Mesopotamia,
+# a dovecote for pigeons, the roadside inn of the Silk Road where caravans stopped, the round hop-drying oast house
+# of Kent, the glass orangery of a country estate, the prairie sod house of the homesteaders and the half-barrel
+# Quonset hut of corrugated steel.
+longhouse
+ziggurat
+dovecote
+caravanserai
+oast house
+orangery
+sod house
+quonset hut
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Other names people type for answers the list has.
+house|home|detached house|single-family home|family home|residence|dwelling
+apartment|flat|block of flats|apartment block|apartment complex|apartment house
+office|office block|office tower|business building
+condo|condominium|condo building
+townhouse|townhome|row house|rowhouse|terraced house|terrace house
+mobile home|manufactured home|trailer home|trailer house|double wide|single wide
+cabin|log cabin|log house
+hut|shanty|hovel|mud hut|grass hut|straw hut|beach hut|tiki hut
+teepee|tepee|wickiup
+dormitory|residence hall|halls of residence|student housing
+manor|manor house|country house|stately home
+ranch|ranch house
+cabana|pool house
+dome|geodesic dome
+igloo|iglu|snow house|snowhouse
+treehouse|tree fort
+school|academy
+high school|secondary school|senior high|senior high school
+university|community college|university building
+museum|art museum|science museum|history museum|natural history museum|science center|science centre|children's museum|wax museum
+library|public library|school library
+capitol|capitol building|state capitol|statehouse|state house|legislative building
+parliament|parliament building|houses of parliament|parliament house
+city hall|municipal hall
+courthouse|law courts|court building
+police station|precinct|police precinct|precinct house|police headquarters|sheriff's office|sheriff station
+prison|penitentiary|detention center|correctional facility|juvenile hall|juvie|county jail|gaol
+hospital|medical center|medical centre|infirmary|children's hospital
+clinic|urgent care|health clinic|medical clinic|health center|health centre
+dentist office|dentist|dentist's office|dental office|dental clinic
+vet clinic|vet|veterinary clinic|animal hospital|vet's office|veterinarian
+nursing home|retirement home|old people's home|old folks home|care home|assisted living|assisted living facility|senior living
+pharmacy|drugstore|chemist|chemist's
+church|parish church|megachurch|kirk
+temple|hindu temple|buddhist temple|mandir
+mosque|masjid
+monastery|friary
+convent|nunnery
+abbey|priory
+theater|playhouse
+movie theater|multiplex|cineplex|movie house|picture house
+concert hall|music hall|symphony hall
+stadium|ballpark|ball park|sports stadium|football stadium|baseball stadium
+arena|sports arena|indoor arena
+gym|gymnasium|fitness center|fitness centre|health club|fitness club|sports hall|fieldhouse|field house
+skating rink|ice rink|ice arena|roller rink|roller skating rink|ice skating rink
+nightclub|disco|discotheque|dance club
+bar|tavern|saloon|cantina
+restaurant|fast food restaurant|fast food place|fast food|eatery|restraunt|resteraunt
+mall|shopping center|shopping centre|outlet mall|shopping plaza
+store|shop|storefront|corner store|convenience store|general store|bodega|bookstore|toy store|pet store|hardware store|clothing store|shoe store|candy store|flower shop|gift shop|thrift store|boutique|furniture store|jewelry store|dollar store|butcher shop
+gas station|petrol station|service station|filling station|truck stop
+train station|railway station|railroad station|rail station|train depot|railroad depot
+bus station|bus terminal|bus depot|coach station
+subway station|metro station|tube station|underground station|subway stop
+terminal|ferry terminal|airport terminal
+parking garage|parking structure|parking deck|parking ramp|multi-storey car park|multistory parking garage
+dealership|car dealership|car showroom
+factory|manufacturing plant|assembly plant
+mill|sawmill|paper mill|textile mill|cotton mill|steel mill|flour mill|grist mill|gristmill|lumber mill
+warehouse|distribution center|fulfillment center|storehouse
+workshop|machine shop
+laboratory|lab|research lab|science lab|research center|research centre|research facility
+refinery|oil refinery
+power plant|nuclear power plant|nuclear plant|nuclear power station|coal plant
+data center|server farm
+studio|recording studio|film studio|tv studio|dance studio|photo studio
+storage facility|storage unit|self storage|self-storage|storage units|storage building
+convention center|conference center|exhibition center|exhibition hall|expo center|civic center
+Headquarters|hq
+barn|cowshed|cow barn|cattle barn|byre|dairy barn|hay barn|pole barn|tobacco barn
+silo|grain silo
+greenhouse|glasshouse|hothouse
+shed|tool shed|toolshed|garden shed|storage shed|woodshed|bike shed|potting shed
+fort|citadel|stronghold|blockhouse|stockade
+bunker|pillbox|bomb shelter|fallout shelter|air raid shelter
+colosseum|coliseum
+Shipping container architecture|container home|container house|shipping container home|shipping container house
+Prefabricated building|prefab|prefab house|prefab building|modular home|modular building|prefabricated house
+Icelandic turf house|turf house
+Sty|pig pen|pig sty
+cottage|thatched cottage
+palace|palazzo|royal palace
+Mountain hut|bothy
+supermarket|grocery
+# Kinds of building the list was missing (checked one by one: each is a building, not a place, a room or a structure
+# such as a bridge, dam, monument or tower mast).
+Elementary school|primary school|grade school|elementary
+Middle school|junior high|junior high school|intermediate school
+Kindergarten
+Preschool|nursery school|pre-k
+Boarding school
+Schoolhouse|school house|one-room schoolhouse|one room schoolhouse
+High-rise|high rise|highrise|tower block|high-rise building|highrise building
+Tiny house|tiny home
+Beach house|beach home
+Vacation home|vacation house|holiday home|summer home|second home
+Guest house|guesthouse
+Bed and breakfast|b&b|bnb|b and b|bed & breakfast
+Lodge|ski lodge|hunting lodge
+Boarding house|rooming house|lodging house
+Fraternity house|frat house|sorority house|greek house
+Carriage house|coach house
+Semi-detached house|semi-detached|semi detached house
+Tenement|tenement building
+Brownstone
+A-frame|a frame house|a-frame house|aframe
+Stilt house|house on stilts
+Fourplex|quadplex|four-plex
+Hacienda
+Adobe|adobe house
+Pueblo
+Wigwam
+Earth lodge
+Sod house|soddy
+Quonset hut|nissen hut|quonset
+Earthship
+Department store|big box store
+Community center|community centre|youth center|senior center|community hall|church hall|village hall
+Recreation center|rec center|recreation centre|leisure centre|leisure center|sports center|sports centre|ymca
+Auditorium
+Visitor center|visitors center|visitor centre|welcome center
+Clubhouse|club house
+Banquet hall|reception hall|event hall
+Government building|federal building|municipal building|civic building
+Doctor's office|doctors office|doctor office|medical office
+Psychiatric hospital|mental hospital|asylum
+Hospice
+Sanatorium|sanitarium
+Orphanage
+Homeless shelter|shelter
+Animal shelter|dog pound
+Funeral home|funeral parlor|funeral parlour|mortuary
+Crematorium|crematory
+Basilica
+Gurdwara
+Stupa
+Ziggurat
+Meeting house|meetinghouse|quaker meeting house
+Kingdom Hall
+Tabernacle
+Rectory|parsonage|vicarage|manse
+Mission|mission church
+Arcade|video arcade|game arcade
+Pool hall|billiard hall|billiards hall
+Dance hall
+Natatorium|indoor pool|indoor swimming pool|aquatic center|aquatics center|swimming baths
+Velodrome
+Barracks
+Armory|armoury|arsenal
+Keep|castle keep|donjon
+Watchtower|watch tower|lookout tower|guard tower
+Clock tower
+Bell tower|belfry|campanile
+Control tower|air traffic control tower
+Bathhouse|bath house|public bath|public baths|roman baths
+Hammam|turkish bath
+Caravanserai|caravansary
+Stable|stables|horse barn|horse stable
+Chicken coop|coop|henhouse|hen house|hen coop|poultry house
+Granary|grain store
+Grain elevator
+Corn crib|corncrib
+Outhouse|privy
+Smokehouse|smoke house
+Icehouse|ice house
+# "dog house" and "lake house" with a space are read as house (the game takes the generic words dog and lake
+# off), so only the one-word doghouse can be its own answer.
+Doghouse
+Kennel|kennels|dog kennel|boarding kennel
+Aviary
+Dovecote|dovecot|pigeon house|pigeon loft
+Oast house|oast
+Orangery
+Folly
+Watermill|water mill
+Roundhouse
+Foundry|iron foundry
+Blacksmith shop|blacksmith|smithy|forge|blacksmith's shop
+Slaughterhouse|abattoir|meatpacking plant
+Cannery
+Creamery
+Water treatment plant|sewage plant|sewage treatment plant|wastewater treatment plant|treatment plant
+Mint
+Customs house|custom house
+Guildhall|guild hall
+Auto repair shop|auto shop|mechanic shop|car repair shop|body shop|mechanic's garage
+Barbershop|barber shop|barber
+Conservatory
+Radio station|tv station|television station|broadcasting station
+Public housing|council house|council flat|housing project
+Baptistery|baptistry
+Dojo
+Hogan
+Cliff dwelling
+Dacha
+Hanok
+Almshouse
+Workhouse|poorhouse
+Pumping station|pump house
+Market hall|market|covered market|indoor market
+
+# Left out on purpose (not a kind of building): rooms and parts of one (classroom, ballroom, emergency room,
+# steeple, spire, minaret, crypt), open places (amusement park, plaza, port, marina, farm, military base, bus stop),
+# structures that are not buildings (bridge, dam, monument, obelisk, pergola, cell tower, radio tower), apartment
+# units (penthouse, bedsit, studio apartment), house styles (Victorian, colonial, Cape Cod), brand names, and
+# people (butcher, mechanic).
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Data answers that are not kinds of building: a manor's land, an entrance room, a tuna-fishing trap, a movement's
+# meeting places, a water tank and one projecting corner of a fort's wall.
+Demesne
+Foyer
+Almadraba
+Self-managed social center
+Cistern
+Bastion
+# The same building twice: these join the hand-written answer as spellings (see [add]).
+lab
+gymnasium
+manufacturing plant
+university building
+log cabin
+# A lodge is its own kind of building, not only the one at an estate's gate.
+Gatehouse|lodge
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+office|Office building
+Sty|Pigsty
+Shipping container architecture|Shipping container home
+Prefabricated building|Prefab building
+Icelandic turf house|Turf house
+Leper colony|Leprosarium
+Pit-house|Pit house

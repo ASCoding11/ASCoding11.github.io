@@ -4,17 +4,19 @@
  * Dictionary); build.js for the feeds. The synonym lists (sy*), ab_nato and ab_greekletters are left to the curators.
  * Nothing here is typed in from another game: every answer is computed from the files below.
  *
- * WHAT COUNTS AS A WORD (isWord): lower-case a-z, two letters or more, and
+ * WHAT COUNTS AS A WORD (d.real): lower-case a-z, two letters or more, and
  *   - in ENABLE (cache/enable1.txt, public domain), or in the game's own word list (prompts.js `words`); or
- *   - in Linguabase's vocabulary as a lower-case single word (cache/lb_vocab_core.tsv.gz) of three letters or more,
- *     AND either familiar there (0.62 or more) and among Google Books' 150,000 most used words (cache/gw.txt: the
- *     rule build.js uses for the '@words' list, which brings "email", "website", "favourite"), or very familiar
- *     (0.9 or more) on Linguabase's word alone ("emoji", "racecar", "treehouse", "smartphone": words newer than
- *     the book counts, or written closed up). Linguabase is not a dictionary (it has "kindergarden" and "ummmm"),
- *     so its words are also dropped when they have no vowel letter ("mph", "kg"), a letter three times in a row
- *     ("awww"), a pronunciation that just spells the letters out ("abc"), or a capitalised twin that Linguabase
- *     knows at least as well ("tv"/"TV", "lego"/"Lego": abbreviations and names).
- *   build.js's helpers (entry) then drop anything the school-safe blocklist refuses.
+ *   - in Linguabase's vocabulary as a lower-case single word of 3 to 15 letters (cache/lb_vocab_core.tsv.gz),
+ *     familiar there (0.62 or more) and among Google Books' 150,000 most used words (cache/gw.txt): the rule
+ *     build.js uses for the '@words' list, which brings "email", "website", "favourite". Linguabase is not a
+ *     dictionary (it has "kindergarden" and "ummmm"), so its words are also dropped when they have no vowel letter
+ *     ("mph"), a letter three times in a row ("awww"), a CMU pronunciation that just spells the letters out
+ *     ("abc"), a capitalised twin that Linguabase knows at least as well ("tv"/"TV", "lego"/"Lego"), two first
+ *     consonants no English word starts with ("bday", "hmu"), an "-ing" word written as said ("goin"), or when
+ *     they are better known (by PART_OF) inside one of Linguabase's two-word entries ("quo" of "status quo").
+ *   d.isWord, what a list may offer, is d.real less UNSAFE (below); build.js's entry() then also drops anything
+ *   the school-safe blocklist refuses. UNSAFE words still count as words where a rule learns from words (how CMU
+ *   says them, what compounds are made of, what a word spells backwards).
  *
  * RHYMES. A word rhymes with the target when, in at least one of its CMU pronunciations,
  *   1. the sounds from its LAST vowel to the end are the target's (cat: AE T; cold: OW L D), and
@@ -28,29 +30,39 @@
  *   The cot/caught pair counts as one vowel except before R (AA = AO), as the hand lists do: "caught" and "yacht"
  *   for HOT, "doll" for BALL, "walk" and "hawk" for SOCK.
  *   The target itself is never added ("cat" for CAT); a word that sounds the same is ("bawl" for BALL).
- *   Words CMU does not have (two thirds of ENABLE) are worked out three ways, each only from CMU's own entries:
- *   a. compounds: "teardrop" = "tear" + "drop", "dragonfly", "toothache", "jellybean", "kiloton", "retold". The
- *      first part must be a word of three letters or more (or one of un, re, up, in, on, by, out), the last part a
- *      word of three letters or more that CMU has and that rhymes by rules 1 and 2;
+ *   Words CMU does not have (two thirds of ENABLE) are worked out three ways, each only from CMU's own entries,
+ *   and the first that applies decides:
+ *   a. compounds: "teardrop" = "tear" + "drop", "dragonfly", "jellybean", "retold", "deplane". The word is cut
+ *      where the last part is longest: the first part a word of three letters or more or one of PREFIX (and, for a
+ *      word CMU does not have, PREFIX_TOO), the last part a word CMU has that rhymes by rules 1 and 2 and that
+ *      keeps its sound at the end of at least 4 in 5 of the compounds CMU has with it, and of at least half of all
+ *      the CMU words spelled with it ("quinone" is not x + "one": "alone", "phone", "ozone"). A form of a shorter
+ *      word ("abated", "frosty") is never cut;
  *   b. regular past tenses: "soled" = "sole" + d, "cajoled", "pigeonholed" (only COLD ends that way);
  *   c. word endings: a word with ONE vowel group whose spelling from that vowel on ("-ite" of "smite", "-awl" of
- *      "trawl", "-op" of "clop") is shared by at least four one-syllable CMU words, all but at most one in twenty
- *      of which rhyme; and a longer word whose last letters ("-oon" of "macaroon", "-mite", "-ight") are shared by
- *      at least six CMU words of two syllables or more, at least 97 in 100 of which rhyme.
- *   What does not fit the rule stays as the hand list has it (see NOT_BY_RULE at the end: phrases, and the loose
- *   rhymes "morning" for RING, "carrot" for HOT, "skeleton" for FUN, "hammock" for SOCK).
+ *      "trawl", "-op" of "clop") is shared by at least four one-syllable CMU words, at least 95 in 100 of which
+ *      rhyme; and a longer word, not a form of a shorter one, whose last 3 to 6 letters ("-oon" of "macaroon",
+ *      "-ight") are shared by at least five CMU words of two syllables or more, at least 95 in 100 of which rhyme
+ *      (the longest such ending decides; real compounds such as "bobcat" and "pancake" are not counted there).
+ *   SAID_OTHERWISE lists the few words rules a and c get wrong. A compound also counts written as two words where
+ *   Linguabase has it so ("door mat", "honey bee"), since word prompts take only the exact spelling.
+ *   What does not fit the rule stays as the hand list has it (see NOT_BY_RULE at the end).
  *
  * PATTERNS. Exactly what each question says, on every word of isWord. Where a question leaves something open the
  * hand-written list decides it (Y is not a vowel in w_novowels and w_onlye; any Y rules a word out of w_onevowel;
- * "abbey" is in alphabetical order; two doubles may be the same letter twice, as in "possess"). The hand lists
+ * "abbey" is in alphabetical order; the two doubles may be the same letter twice, as in "possess"). The hand lists
  * were cut from the game's word list with length limits the questions do not state (w_alpha and w_toprow 5,
  * w_backwards 4, w_novowels 3, w_animal 5): a player who types "dog" for "spells a different word backwards" or
  * "tree" for the top row is right, so the feeds have no such limit (MIN below is the one place to put one back).
- * "An animal" and "a number" are more than the twenty animals and ten numbers the hand lists were cut with:
+ * A word hides an animal or a number when it holds one of the names without being just that name or its plural
+ * ("elephant" hides "ant", "rates" "rat", "often" "ten"; "ants", "foxes", "oxen" and "tens" hide nothing), and
+ * "an animal" and "a number" are more than the twenty animals and ten numbers the hand lists were cut with:
  * ANIMALS and NUMBERS below.
  *
- * FAME. A feed cannot carry familiarity and does not need to: build.js looks every answer up in Linguabase itself
- * (famOf) and no other signal applies to plain words. The feeds are ordered best known first all the same.
+ * FAME. A feed cannot carry familiarity (entry() keeps sl, pv, pop, q, w, hand, last, title) and does not need to
+ * for most words: build.js looks every answer's spellings up in Linguabase itself (famOf) and ranks the list by
+ * that and the hand weights. A word Linguabase does not have gets the low default; the Google Books fallback the
+ * '@words' list uses would need a change in build.js. The feeds are ordered best known first all the same.
  */
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), vm = require('vm');
@@ -367,7 +379,13 @@ function rhymes() {
     if (s && s.n >= 3 && s.ok < s.n * SPELL_SURE) return false;
     return t.ok >= t.n * TAIL_SURE && (b.length > 3 || t.ok > 0); // a three-letter one needs a CMU compound behind it
   };
-  const compound = (w, more) => { const b = split(w, more); return b && sure(b) ? listsOf([d.cmu.get(b)[0]], b) : []; };
+  // A last part that could be an "-ing" put on a word we do not know ("gasking" is not gas + king, nor "munting"
+  // mun + ting) also needs a CMU compound with it, or Linguabase's two-word entry ("nose ring", "bull ring").
+  const compound = (w, more) => {
+    const b = split(w, more); if (!b || !sure(b)) return [];
+    if (/^[^aeiou]ing$/.test(b) && !(tails.get(b) || {}).ok && !d.phrase.has(w.slice(0, -b.length) + ' ' + b)) return [];
+    return listsOf([d.cmu.get(b)[0]], b);
+  };
 
   // b. a regular past tense of a word CMU has: the stem's sounds, then D (T after a voiceless sound). When CMU has
   // the stem this decides, rhyme or not: "gambolled" is "gambol" + d, however other words in -olled sound.
@@ -418,10 +436,12 @@ function rhymes() {
   };
 
   const add = (L, w, how) => { if (w !== RHYMES[L][0] && !lists[L].how.has(w) && !SAID_OTHERWISE.has(w)) { lists[L].how.set(w, how); lists[L].words.push(w); } };
+  // an "-ing" put on a word is never stressed, though CMU marks a few IH2 ("texting", "puking", "coiling")
+  const ingForm = w => /...ing$/.test(w) && inflected(w);
   for (const w of d.words) {
     const prons = d.cmu.get(w);
     if (prons) {
-      for (const L of cmuLists(w)) add(L, w, 'cmu');
+      for (const L of cmuLists(w)) if (L !== 'rhring' || !ingForm(w)) add(L, w, 'cmu');
       // CMU's marks on a final "ee" sound are a muddle ("latchkey" and "company" both 2): a compound says which
       if (prons.some(ph => { const e = ending(ph); return e && e.key === 'IY' && e.s === 2; })) for (const L of compound(w)) add(L, w, 'compound');
       continue;

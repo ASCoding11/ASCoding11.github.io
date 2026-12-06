@@ -118,7 +118,7 @@ jerusalem|yerushalayim|quds
 mecca|mekka|meca|makkah al mukarramah
 dubai|dubayy
 abu dhabi|abu zaby|abu zabi
-bethlehem|bayt lahm
+bethlehem|bayt lahm|bethelem
 jaffa|yafa
 nablus|shechem
 harran|haran
@@ -191,6 +191,8 @@ Ashur
 Nimrud
 Hatra
 Ctesiphon
+Pasargadae|pasargad
+Amarna|tell el-amarna|akhetaten
 # --- Cyprus, which most maps of the Middle East include
 Nicosia|lefkosia|lefkosa
 Limassol|lemesos
@@ -238,6 +240,7 @@ Beit Jala
 Beit Sahour
 Al-Eizariya|al eizariya|bethany
 Quneitra
+Maaloula|maalula
 Jarablus
 Qeshm
 # --- Turkey
