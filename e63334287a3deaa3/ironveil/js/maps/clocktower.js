@@ -305,7 +305,7 @@
   }
   function shelled(M, st) {
     st.phase = 'shelled'; st.shT = 0; st.nextSh = 0.4; st.roof = st.direct = false; wakeTown();
-    M.checkpoint({ x: 0.2, y: BELL, z: -9.3, yaw: PI }); M.objective(); MO.hud.wave(MO.T('Mortars!'));
+    M.checkpoint({ x: 0.2, y: BELL, z: -9.3, yaw: PI }); M.objective(); MO.hud.escort(''); MO.hud.wave(MO.T('Mortars!'));
     M.say(WHO, 'Mortars! They know where the shots came from. Get down those stairs, now!', 4);
   }
   function escapeSet() {
