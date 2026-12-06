@@ -12,14 +12,13 @@
    > the gardens and the truck 0.7.
    The tower: 7.6 m square, walls 0.6 thick, a door north and south. Inside, an open-well stair climbs round the walls
    in four flights of twelve steps (a quarter of a metre each) with a landing in each corner, to the belfry floor at
-   13 m. The belfry has an arch in each wall; their sills are 1.1 m above the floor, so crouching hides you and you
-   stand to shoot. The bell hangs in the middle.
+   13 m. The belfry has an arch in each wall, with a thin sill 0.85 m above the floor: lie down to hide, stand to shoot. The bell hangs in the middle.
    Coordinates: x east, z south, metres. */
 (function () {
   'use strict';
   const MO = window.MO, PR = MO.props, PI = Math.PI;
-  const WHO = 'Cpl. Dunning';
-  const T = { x: 0, z: -11.8 }, RISE = 0.25, TREAD = 4 / 12, BELL = 13, SILL = 13.95, ARCH = 16.6, TOP = 17.6, O = 3.8, I = 3.2;
+  const WHO = 'Cpl. Dunning', DRV = 'Lucien';
+  const T = { x: 0, z: -11.8 }, RISE = 0.25, TREAD = 4 / 12, BELL = 13, SILL = 13.85, ARCH = 16.6, TOP = 17.6, O = 3.8, I = 3.2;
   const TRUCK = { x: 46, z: -62 }, BAKERY = { x: 22, z: -38.5 }, SUP = { x: 23.4, z: -41.7 };
   const SH = ['paint_blue', 'paint_red', 'paint_olive', 'paint_grey', 'planks_dark', 'paint_blue'];
   const inRect = (x, z, x0, z0, x1, z1, f) => Math.min(MO.smooth(x0 - f, x0, x), MO.smooth(x1 + f, x1, x), MO.smooth(z0 - f, z0, z), MO.smooth(z1 + f, z1, z));
@@ -61,10 +60,11 @@
   function tower(b) {
     b.at(T.x, 0, T.z);
     // walls: up to the belfry floor (a door in the north and south walls), the piers either side of each arch, the band above.
-    // Across each arch only a thin parapet at the outer face, so you can step into the arch and see down into the street
-    // (a sill as thick as the wall would hide everything nearer than 30 m); it stands 0.95 m, so crouching still hides you.
+    // Across each arch only a thin parapet at the outer face, so you can step into the arch and see down into the square
+    // (a sill as thick as the wall would hide everything nearer than 30 m). It stands 0.85 m: kneeling leaves only your eyes
+    // over it, lying down hides you.
     for (const s of [-1, 1]) {
-      const zz = s < 0 ? [-O, -I] : [I, O], xx = zz, pp = s < 0 ? [-O, -O + 0.25] : [O - 0.25, O];
+      const zz = s < 0 ? [-O, -I] : [I, O], xx = zz, pp = s < 0 ? [-O, -O + 0.16] : [O - 0.16, O];
       slab(b, 'stone', -O, -1, 0, BELL, zz[0], zz[1]); slab(b, 'stone', 1, O, 0, BELL, zz[0], zz[1]); slab(b, 'stone', -1, 1, 2.4, BELL, zz[0], zz[1]);
       slab(b, 'stone', -O, -1.5, BELL, ARCH, zz[0], zz[1]); slab(b, 'stone', 1.5, O, BELL, ARCH, zz[0], zz[1]); slab(b, 'stone', -1.5, 1.5, BELL, SILL - 0.1, pp[0], pp[1]); slab(b, 'stone', -O, O, ARCH, TOP, zz[0], zz[1]);
       slab(b, 'stone', xx[0], xx[1], 0, BELL, -I, I); slab(b, 'stone', xx[0], xx[1], BELL, ARCH, -I, -1.5); slab(b, 'stone', xx[0], xx[1], BELL, ARCH, 1.5, I); slab(b, 'stone', pp[0], pp[1], BELL, SILL - 0.1, -1.5, 1.5); slab(b, 'stone', xx[0], xx[1], ARCH, TOP, -I, I);
@@ -73,7 +73,7 @@
     const head = [[-1.5, ARCH - 1.5], [-1.5, ARCH], [1.5, ARCH], [1.5, ARCH - 1.5]]; for (let i = 1; i < 12; i++) { const a = i / 12 * PI; head.push([Math.cos(a) * 1.5, ARCH - 1.5 + Math.sin(a) * 1.15]); }
     const hg = MO.extrude(head, 0.6);
     for (let k = 0; k < 4; k++) { const a = k * PI / 2, sx = Math.sin(a), cz = Math.cos(a), m = MO.xf(sx * 3.5, 0, cz * 3.5, 0, a, 0);
-      b.add(hg, 'stone', m); b.add(MO.chamferBox(3.2, 0.1, 0.36, 0.03), 'stone', MO.xf(sx * (O - 0.13), SILL - 0.05, cz * (O - 0.13), 0, a, 0), 1.2); b.col(sx * (O - 0.13), SILL - 0.05, cz * (O - 0.13), sx ? 0.36 : 3.0, 0.1, sx ? 3.0 : 0.36, 'stone');
+      b.add(hg, 'stone', m); b.add(MO.chamferBox(3.2, 0.1, 0.24, 0.03), 'stone', MO.xf(sx * (O - 0.07), SILL - 0.05, cz * (O - 0.07), 0, a, 0), 1.2); b.col(sx * (O - 0.08), SILL - 0.05, cz * (O - 0.08), sx ? 0.16 : 3.0, 0.1, sx ? 3.0 : 0.16, 'stone');
       for (const q of [-1, 1]) b.add(MO.chamferBox(0.22, ARCH - SILL - 1.5, 0.14, 0.02), 'stone', MO.xf(sx * (O + 0.05) + cz * q * 1.62, SILL + (ARCH - SILL - 1.5) / 2, cz * (O + 0.05) - sx * q * 1.62, 0, a, 0), 1.18); }
     // quoins up the four corners, string courses, the cornice
     for (const cx of [-1, 1]) for (const cz of [-1, 1]) for (let y = 0.3, i = 0; y < TOP - 0.3; y += 0.62, i++) { const lng = i % 2 === 0;
@@ -182,7 +182,143 @@
     b.col(x, 0.4, z, 0.9, 0.8, 0.9, 'wood');
   }
 
+  /* ---- Marcel: a figure on the soldiers' rig (EN.actor 'c': long coat, beret, satchel, no weapon) that this script walks
+     along ROUTE. Soldiers sent after him (focus: CR) shoot at him and call CR.hit. While any of them is near, he runs to
+     the nearest place none of them can see and keeps his head down there; he moves on when they are dead, or when none
+     of them has seen him for a long while (so a soldier stuck somewhere out of your sight cannot stop the mission). */
+  const TC = (MO.TUNE = MO.TUNE || {}).courier = { hp: 100, dmg: { r: 6.5, s: 3.2, mg: 4 }, regenWait: 7, regen: 3, walk: 1.5, hurry: 2.6, run: 4.2, near: 48, brave: 22 };      // health; what one hit of each weapon takes; seconds unhurt before it comes back, and how much a second; walking, hurrying and running speeds (m/s); how near a hunter keeps him in cover (m); seconds unseen before he moves on anyway
+  const ROUTE = [[-52, -2.4], [-31, -2.8], [-20, 1.5], [-10, 8], [0, 14.5], [9, 17], [13, 24], [14.6, 31], [14.6, 40], [13, 63]];
+  const PAPERS = 1, MIDWAY = 4, THROUGH = 7;      // where he shows his papers; a checkpoint; out of the square (and out of your sight soon after)
+  /* who comes for him, by the point he has just reached: post soldiers from L.posts with that wave number, and men who
+     come running from further off ([kind, x, z]). Every way they come in crosses ground the belfry can see: the main
+     street right under the tower cannot be seen from up there, nor the far ends of the two streets south. */
+  const WAVES = {
+    2: { n: 1, run: [['r', -52, -3.4]], line: 'They have made him! The two at the checkpoint, and one more from the end of the street!' },
+    3: { n: 2, run: [['r', -13, 46], ['r', -11.6, 49]], line: 'More coming up the south-west street, and the sergeant from the café!' },
+    4: { n: 3, run: [['r', 52, -2.6], ['r', 54, -1.4], ['s', 55, -3.2]], line: 'From the east end of the main street! Keep them off him!' },
+    6: { n: 4, run: [['r', -13, 44], ['s', -11.4, 47]], line: 'Two more up the south-west street, behind him! Clear them!' }
+  };
+  /* the belfry's arches, where you stand to shoot: Marcel only hides where you can still see him */
+  const EYES = [[0.2, BELL + 1.66, -8.5], [-3.3, BELL + 1.66, -11.8], [3.3, BELL + 1.66, -11.8]];
+  const CR = { s: null, live: false, gone: false, hp: 100, x: 0, y: 0, z: 0, ay: 1.3, i: 0, way: null, wi: 0, wayI: -1, cov: null, reT: 0, hurtT: 99, stopT: 0, deadT: 0, quiet: 0, lowSaid: 0, failed: false };
+  CR.hit = (by, w) => { if (!CR.live) return; CR.hp -= (TC.dmg[w] || 8) * (MO.hurtK || 1); CR.hurtT = 0; CR.by = by; if (CR.hp <= 0) down(by); };
+  CR.shotAt = (by) => { if (CR.live) CR.by = by; };
+  CR.from = (e) => EYES.some((q) => MO.phys.los(q[0], q[1], q[2], e.x, e.y + 1.35, e.z) || MO.phys.los(q[0], q[1], q[2], e.x, e.y + 1.62, e.z));      // they only shoot at him from where you could see them from the belfry
+  function down(by) {       // the fall, from where the shot came: the same ragdoll the soldiers use
+    const s = CR.s, dx = CR.x - by.x, dz = CR.z - by.z, l = Math.hypot(dx, dz) || 1, F = MO.TUNE.enemy.fall;
+    CR.live = false; CR.hp = 0; CR.deadT = 0; s.alive = false; s.state = 'dead'; s.deadT = 0;
+    s.kill = { x: CR.x - dx / l * 0.2, y: CR.y + 1.15, z: CR.z - dz / l * 0.2, dx: dx / l, dy: 0, dz: dz / l, f: F.base + 12 * F.perDmg, kind: 'shot', head: false, vx: 0, vz: 0 };
+    MO.mission.say(WHO, 'Marcel is down!', 3);
+  }
+  function spawnCourier(i) {
+    const r = ROUTE[i]; CR.s = MO.enemies.actor('c', r[0], r[1], true); CR.s.h = PI / 2;
+    Object.assign(CR, { live: true, gone: false, hp: TC.hp, i: i, way: null, wi: 0, wayI: -1, cov: null, reT: 0, hurtT: 99, stopT: 0, deadT: 0, quiet: 0, lowSaid: 0, failed: false, by: null, papers: i > PAPERS });
+    CR.x = CR.s.x; CR.y = CR.s.y; CR.z = CR.s.z;
+  }
+  /* the best place to hide from the hunters near him: a ring of spots round him that the path grid can reach, out of
+     sight of every hunter at a kneeling man's head and a little above it, and in sight of the belfry; nearer is better,
+     and so is the way he is going and being further from them */
+  function cover() {
+    const s = CR.s, R = ROUTE[CR.i], hs = MO.enemies.list.filter((e) => e.alive && e.focus === CR && Math.hypot(e.x - s.x, e.z - s.z) < TC.near + 12);
+    let best = null, bs = 1e9;
+    for (const r of [1.6, 3, 4.6, 6.6, 9]) for (let k = 0; k < 16; k++) {
+      const a = (k + r) / 16 * PI * 2, x = s.x + Math.sin(a) * r, z = s.z + Math.cos(a) * r; if (!MO.phys.walkable(x, z)) continue;
+      const y = MO.phys.floor(x, 0, z, 0.2); let ok = true, dn = 99;
+      for (const e of hs) { const ey = e.y + 1.5; if (MO.phys.los(e.x, ey, e.z, x, y + 0.8, z) || MO.phys.los(e.x, ey, e.z, x, y + 1.2, z)) { ok = false; break; } dn = Math.min(dn, Math.hypot(e.x - x, e.z - z)); }
+      if (!ok || !EYES.some((q) => MO.phys.los(q[0], q[1], q[2], x, y + 1.0, z))) continue; const sc = r * 1.2 + Math.hypot(R[0] - x, R[1] - z) * 0.35 - Math.min(dn, 14) * 0.4;
+      if (sc < bs) { bs = sc; best = { x: x, z: z }; } }
+    return best;
+  }
+  const way = (s, x, z) => { const p = MO.phys.path(s.x, s.z, x, z); return p && p.length ? p : [{ x: x, z: z }]; };      // (an empty path: already in the same cell)
+  function follow(s) { const w = CR.way[Math.min(CR.wi, CR.way.length - 1)]; if (Math.hypot(w.x - s.x, w.z - s.z) < 0.45 && CR.wi < CR.way.length - 1) CR.wi++; return w; }
+  function courier(M, dt, st) {
+    const s = CR.s, EN = MO.enemies;
+    if (!CR.live) { s.deadT += dt; s.pose(dt, 0, 0); CR.deadT += dt; if (CR.deadT > 2.4 && !CR.failed) { CR.failed = true; M.fail('Marcel is down. The plans are lost.'); } return; }
+    if (CR.gone) return;
+    CR.hurtT += dt; if (CR.hurtT > TC.regenWait) CR.hp = Math.min(TC.hp, CR.hp + TC.regen * dt);
+    if (st.phase === 'watch') MO.hud.escort(MO.T('Marcel'), CR.hp / TC.hp);
+    if (CR.hp < 40 && !CR.lowSaid && st.phase === 'watch') { CR.lowSaid = 1; M.say(WHO, 'He is hit! Keep them off him!', 3); }
+    let near = null, nd = TC.near, seen = null;
+    for (const e of EN.list) if (e.alive && e.focus === CR) { const d = Math.hypot(e.x - s.x, e.z - s.z); if (d < nd) { nd = d; near = e; } if (e.fLos) seen = e; }
+    CR.quiet = seen || !near ? 0 : CR.quiet + dt;      // (time with hunters near and none of them seeing him)
+    let tx = s.x, tz = s.z, sp = 0, face = s.h, kneel = false;
+    if (near && CR.quiet < TC.brave) {      // --- they are close: into cover, and down
+      CR.reT -= dt;
+      if (!CR.cov || (seen && CR.reT <= 0)) { CR.reT = 1.5; const c = cover(); CR.cov = c || { x: s.x, z: s.z }; CR.way = c ? way(s, c.x, c.z) : null; CR.wi = 0; CR.wayI = -1; }
+      if (CR.way && Math.hypot(CR.cov.x - s.x, CR.cov.z - s.z) > 0.45) { const w = follow(s); tx = w.x; tz = w.z; sp = TC.run; face = Math.atan2(tx - s.x, tz - s.z); }
+      else { kneel = true; const e = seen || near; face = Math.atan2(e.x - s.x, e.z - s.z); }
+    } else {      // --- on his way
+      if (CR.cov) { CR.cov = null; CR.wayI = -1; }
+      const R = ROUTE[CR.i];
+      if (CR.stopT > 0) { CR.stopT -= dt; face = PI / 2; }
+      else {
+        if (CR.wayI !== CR.i) { CR.way = way(s, R[0], R[1]); CR.wi = 0; CR.wayI = CR.i; }
+        const w = follow(s); tx = w.x; tz = w.z; sp = st.hot ? TC.hurry : TC.walk; face = Math.atan2(tx - s.x, tz - s.z);
+        if (Math.hypot(R[0] - s.x, R[1] - s.z) < 0.8) arrive(M, st);
+      }
+    }
+    EN.drive(s, dt, tx, tz, sp, face, false, kneel, 0);
+    CR.x = s.x; CR.y = s.y; CR.z = s.z; CR.ay = s.y + 1.3 - 0.5 * s.crouch;
+  }
+  function arrive(M, st) {
+    const i = CR.i, EN = MO.enemies, w = WAVES[i];
+    if (i === PAPERS && !CR.papers) { CR.papers = true; CR.stopT = 4; M.say(WHO, 'The checkpoint. If his papers hold, he walks straight through.', 4); }
+    if (i === MIDWAY && !EN.list.some((e) => e.alive && e.focus === CR)) { st.crI = i; M.checkpoint({ x: 0.2, y: BELL, z: -9.3, yaw: PI }); }
+    if (w && (st.wave || 0) < w.n) {      // they go for him
+      st.wave = w.n; st.hot = true; st.crI = Math.max(st.crI || 0, i);
+      for (const p of MO.level.posts) if (p.wave === w.n) for (const e of EN.list) if (e.alive && e.state !== 'combat' && e.post.x === p.x && e.post.z === p.z) { e.focus = CR; e.think = Math.random() * 0.4; }
+      for (const q of w.run) { const e = EN.spawn(q[0], q[1], q[2], { focus: CR, face: Math.atan2(CR.x - q[1], CR.z - q[2]) }); e.think = 0.2 + Math.random() * 0.6; }
+      M.say(WHO, w.line, 4.5); CR.lowSaid = 0;
+    }
+    if (i === THROUGH) {      // out of the square: the plans are away, and whoever is left comes for you
+      st.through = true; st.shellIn = 5; MO.hud.escort('');
+      for (const e of EN.list) if (e.alive && e.focus === CR) { e.focus = null; e.alert(MO.player.pos.x, MO.player.pos.z, true); }
+      M.say(WHO, 'He is out of the square. The plans are away.', 4); MO.audio.play('objective', { vol: 0.7 });
+    }
+    if (i === ROUTE.length - 1) { CR.gone = true; CR.s.group.visible = false; return; }
+    CR.i = i + 1;
+  }
+  /* ---- the mortar bombs: a falling whistle, then the burst. The two on the tower are scripted. */
+  let shells = [], bellT = -1, bellA = 0.3, smokeT = 0, godByMe = false;      // not part of the saved state
+  function incoming(x, y, z, kind) { shells.push({ x: x, y: y, z: z, t: 1.1, kind: kind || '' }); MO.audio.play('incoming', { x: x, y: y + 22, z: z, vol: 0.9 }); }
+  function burst(M, q) {
+    const P = MO.player, A = MO.audio, L = MO.level;
+    MO.fx.explosion(q.x, q.y, q.z, q.kind ? 1.25 : 0.9); A.play('explosion', { x: q.x, y: q.y + 1, z: q.z, vol: 1 });
+    if (q.kind) { bellT = 0; bellA = q.kind === 'roof' ? 0.32 : 0.5; A.play('bell', { x: T.x, y: BELL + 2, z: T.z, vol: 1, pitch: q.kind === 'roof' ? 1 : 0.97 }); MO.fx.jolt(0.6); }
+    if (q.kind === 'roof') { if (P.pos.y > BELL - 1) P.damage(40, q.x, q.z); }      // the roof: anyone still in the belfry is knocked about
+    else if (q.kind === 'direct') { if (P.pos.y > 9) M.fail('The belfry took a direct hit.'); }
+    else { const d = Math.hypot(q.x - P.pos.x, q.y - P.pos.y, q.z - P.pos.z); if (d < 6.5 && MO.phys.los(q.x, q.y + 0.5, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(50 * (1 - d / 6.5), q.x, q.z); }
+    void L;
+  }
+  /* ---- the phases */
+  function watch(M, st) {
+    st.phase = 'watch'; st.wave = 0; st.crI = 0; st.hot = false;
+    M.checkpoint({ x: 0.2, y: BELL, z: -9.3, yaw: PI }); spawnCourier(0); M.objective();
+    M.say(WHO, 'That is Marcel at the west end of the main street. Long coat, satchel. Anyone who goes for him, you put down.', 5.5);
+  }
+  function wakeTown() {      // when the shells come, the town is awake: they wait for you below, and their gun covers the back street
+    const EN = MO.enemies, L = MO.level;
+    EN.spawn('r', -3.6, -20.4, { face: PI }); EN.spawn('s', 4.2, -18.6, { face: PI + 0.4 });
+    L.mg.s = EN.spawn('r', L.mg.x, L.mg.z, { face: -PI / 2, mg: true });
+    EN.spawn('r', 26.6, -31.2, { face: -PI / 2 }); EN.spawn('s', 14, -30.5, { path: [[14, -30.5], [-8, -30.5]] }); EN.spawn('r', -12.2, -31.4, { face: PI / 2 });
+    EN.spawn('r', 36, -57.6, { face: -PI / 2 }); EN.spawn('s', 25.5, -60.5, { path: [[25.5, -60.5], [44, -60.5]] });
+  }
+  function shelled(M, st) {
+    st.phase = 'shelled'; st.shT = 0; st.nextSh = 0.4; st.roof = st.direct = false; wakeTown();
+    M.checkpoint({ x: 0.2, y: BELL, z: -9.3, yaw: PI }); M.objective(); MO.hud.wave(MO.T('Mortars!'));
+    M.say(WHO, 'Mortars! They know where the shots came from. Get down those stairs, now!', 4);
+  }
+  function escapeSet() {
+    ['Hale', 'Marsh'].forEach((n, i) => MO.squad.add(n, -3 + i * 1.5, -29.6, true));
+    MO.enemies.wave(2, 1, [MO.level.gates[4], MO.level.gates[5]]);
+  }
+  function escape(M, st) {
+    st.phase = 'escape'; MO.hud.clock(''); M.checkpoint({ x: 0, z: -14.4, yaw: 0 }); escapeSet(); M.openExit();
+    M.say(WHO, 'Out the north door. Hale and Marsh are in the back street. Through the bakery, out the back, and the truck is in the orchard lane.', 6);
+  }
+
   MO.missions.register({
+    courier: CR,      // (for the tests)
     id: 'clocktower', num: 5, seed: 8521, title: 'The Clocktower', place: 'Normandy, 8 June 1944', stamp: 'Normandy, France. 8 June 1944, 21:40',
     line: 'Marcel has the plans of the coast batteries and has to cross the square. Get up the clock tower and keep him alive with the rifle.',
     mood: 'dusk', edge: 64, guns: [2, 0],
@@ -251,15 +387,14 @@
       L.targets = [];
       L.spawn = { x: -40, z: -70, yaw: PI };
       L.posts = [
-        // the back street and the courtyard gate
-        { k: 'r', x: -24, z: -30, path: [[-24, -30], [8, -30]] }, { k: 'r', x: -3.2, z: -27.6, face: PI + 0.35 }, { k: 's', x: 3.4, z: -27.8, face: PI - 0.5 },
-        { k: 'r', x: 3.5, z: -20.5, path: [[3.5, -20.5], [-1.5, -19.5]] },
-        // the tower: one inside by the south door, the lookout up in the belfry
-        { k: 'r', x: 1.5, z: -9.7, face: 0.2 }, { k: 'r', x: 0.4, z: -9.6, face: 0, perch: BELL },
-        // the main street and the square: the checkpoint, the café, the truck
-        { k: 'r', x: -26.6, z: -6.6, face: -PI / 2 }, { k: 'r', x: -27, z: -1.6, face: -PI / 2 + 0.4 },
-        { k: 's', x: 19.6, z: 16.6, face: -PI / 2 }, { k: 'r', x: 35.6, z: -1.6, face: -PI / 2 },
-        { k: 'r', x: 12, z: -4.5, path: [[12, -4.5], [44, -4.5]] }
+        // the back street, the courtyard gate and the tower (part: 'in': gone once you are past them)
+        { k: 'r', x: -24, z: -30, path: [[-24, -30], [8, -30]], part: 'in' }, { k: 'r', x: -3.2, z: -27.6, face: PI + 0.35, part: 'in' }, { k: 's', x: 3.4, z: -27.8, face: PI - 0.5, part: 'in' },
+        { k: 'r', x: 3.5, z: -20.5, path: [[3.5, -20.5], [-1.5, -19.5]], part: 'in' },
+        { k: 'r', x: 1.5, z: -9.7, face: 0.2, part: 'in' }, { k: 'r', x: 0.4, z: -9.6, face: 0, perch: BELL, part: 'in' },      // one inside by the south door; the lookout up in the belfry
+        // the main street and the square: the checkpoint, the café, the truck, a patrol. Each goes after Marcel with its wave.
+        { k: 'r', x: -26.6, z: -6.6, face: -PI / 2, wave: 1 }, { k: 'r', x: -27, z: -1.6, face: -PI / 2 + 0.4, wave: 1 },
+        { k: 's', x: 19.6, z: 16.6, face: -PI / 2, wave: 2 }, { k: 'r', x: 35.6, z: -1.6, face: -PI / 2, wave: 3 },
+        { k: 'r', x: 21, z: -3.6, path: [[21, -3.6], [46, -3.6]], wave: 3 }
       ];
       L.gates = [{ x: -52, z: -4 }, { x: 52, z: -4 }, { x: -13, z: 62 }, { x: 13, z: 62 }, { x: -52, z: -30 }, { x: 52, z: -30 }];
     },
@@ -271,11 +406,57 @@
       L.bell = new THREE.Group(); fb.build(L.bell, { dynamic: false }); L.bell.position.set(T.x, BELL + 2.85, T.z); S.add(L.bell);
       const n = { x: 37.2, z: -29.6, face: -PI / 2 }, g = PR.mgGun(); g.position.set(n.x + Math.sin(n.face) * 0.85, 0.77, n.z + Math.cos(n.face) * 0.85); g.rotation.y = n.face; S.add(g); L.mg = { g: g, s: null, x: n.x, z: n.z };
     },
-    objective: () => ({ title: 'Get into the clock tower' }),
+    objective: (M) => { const p = M.state_().phase; return { title: p === 'climb' ? 'Climb to the belfry' : p === 'watch' ? 'Keep Marcel alive across the square' : p === 'shelled' ? 'Get down from the tower' : 'Get into the clock tower' }; },
     exitWhen: (M) => M.state_().phase === 'escape',
-    intro: (M) => { M.say(WHO, 'Marcel crosses the square at twenty to ten. Every way over it is watched.', 5); },
-    onBegin: (M, st) => { st.phase = st.phase || 'in'; },
-    update: () => {},
+    marks: (M) => [
+      { x: 0, z: -16.4, y: 2.4, label: MO.T('Tower'), get hide() { return M.state_().phase !== 'in'; } },
+      { x: 0, z: -11.8, y: BELL + 1.7, label: MO.T('Belfry'), get hide() { return M.state_().phase !== 'climb'; } },
+      { get x() { return CR.x; }, get z() { return CR.z; }, get y() { return CR.y + 2.3; }, label: MO.T('Marcel'), get hide() { return M.state_().phase !== 'watch' || !CR.live || CR.gone; } },
+      { x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 'escape'; } }
+    ],
+    skipPost: (p, st) => (p.part === 'in' && st.phase !== 'in' && st.phase !== 'climb') || (!!p.wave && ((st.wave || 0) >= p.wave || st.phase === 'shelled' || st.phase === 'escape')),
+    intro: (M) => { M.say(WHO, 'Marcel crosses the square at twenty to ten with the plans of the coast batteries in his coat. Every way over it is watched.', 6);
+      M.say(WHO, 'Get into the clock tower from the courtyard behind it, and up to the belfry. From there you can see every street he has to use.', 6); },
+    onBegin: (M, st) => {
+      const L = MO.level, P = MO.player; shells.length = 0; bellT = -1; smokeT = 0; L.bell.rotation.set(0, 0, 0); L.mg.s = null; CR.s = null; CR.live = false; CR.x = CR.z = 0;
+      if (godByMe) { P.god = false; godByMe = false; }
+      st.phase = st.phase || 'in'; st.go = 0;
+      if (st.phase === 'watch') spawnCourier(st.crI || 0);
+      if (st.phase === 'shelled' || st.phase === 'escape') wakeTown();
+      if (st.phase === 'escape') escapeSet();
+    },
+    update: (M, dt, st) => {
+      const L = MO.level, P = MO.player, A = MO.audio, EN = MO.enemies, inT = Math.abs(P.pos.x - T.x) < I && Math.abs(P.pos.z - T.z) < I;
+      const g = L.mg.s; if (g && g.alive && g.mg) { L.mg.g.rotation.y = g.h; if (!st.mgSaid && g.state === 'combat') { st.mgSaid = true; M.say(WHO, 'Machine gun at the east end of the back street! Keep to the carts and get across to the bakery.', 4.5); } }
+      // --- in at the north door, up the stairs, the man in the belfry
+      if (st.phase === 'in' && inT && P.pos.y < 2) { st.phase = 'climb'; M.checkpoint({ x: -2.6, z: -14.4, yaw: PI }); M.objective(); M.say(WHO, 'Up the stairs. There is a lookout in the belfry: he watches the square, not the stairs.', 4.5); }
+      if (st.phase === 'climb' && P.pos.y > BELL - 0.6 && inT && !EN.list.some((s) => s.alive && s.perch !== undefined)) watch(M, st);
+      // --- the watch: Marcel, and the men sent after him
+      if (CR.s) courier(M, dt, st);
+      if (st.phase === 'watch' && st.through) { st.shellIn -= dt; if (st.shellIn <= 0) shelled(M, st); }
+      // --- the shells: in front of the tower, then the roof, then the belfry itself
+      if (st.phase === 'shelled') {
+        st.shT += dt; st.nextSh -= dt;
+        if (st.nextSh <= 0 && st.shT < 40) { st.nextSh = 1.6 + Math.random() * 1.4; const a = -PI / 2 + Math.random() * PI, r = 6 + Math.random() * 16, x = T.x + Math.sin(a) * r, z = T.z + 4 + Math.cos(a) * r; incoming(x, MO.phys.floor(x, 0, z, 0.2), z); }
+        if (!st.roof && st.shT > 7) { st.roof = true; incoming(T.x + 0.8, TOP + 0.2, T.z - 0.6, 'roof'); }
+        if (!st.direct && st.shT > 16) { st.direct = true; incoming(T.x - 0.4, BELL + 1.6, T.z + 0.5, 'direct'); }
+        const left = Math.max(0, Math.ceil(17.1 - st.shT)); MO.hud.clock(P.pos.y > 9 && P.alive ? MO.T('Get down: {t}', { t: '0:' + (left < 10 ? '0' : '') + left }) : '');
+        if (P.pos.y < 1 && inT) escape(M, st);
+      }
+      // --- out through the bakery (ammunition on the way) to the truck
+      if (st.phase === 'escape' && P.alive) {
+        if (Math.hypot(SUP.x + 0.4 - P.pos.x, SUP.z - P.pos.z) < 1.8 && MO.weapon.restock()) { MO.hud.msg(MO.T('Ammunition restocked')); A.play('mag_in', { vol: 0.7, pitch: 0.85 }); }
+        if (!st.go && Math.hypot(L.exit.x - P.pos.x, L.exit.z - P.pos.z) < 2.8) { st.go = 2.5; if (!P.god) { P.god = true; godByMe = true; } M.say(DRV, 'In! Get in, go!', 2.5); }
+      }
+      if (st.go > 0) { st.go -= dt; if (st.go <= 0) { if (godByMe) { P.god = false; godByMe = false; } M.complete(); } }
+      for (let i = shells.length - 1; i >= 0; i--) { const q = shells[i]; q.t -= dt; if (q.t <= 0) { shells.splice(i, 1); burst(M, q); } }
+    },
+    ambient: (M, dt, st) => {      // the bell swings after a hit; once the belfry has taken one, smoke pours out of its arches
+      const L = MO.level; if (bellT >= 0) { bellT += dt; L.bell.rotation.x = bellA * Math.exp(-bellT * 0.22) * Math.sin(bellT * 2.5); }
+      if (st.direct && (smokeT -= dt) <= 0) { smokeT = 0.12; const a = ((Math.random() * 4) | 0) * PI / 2 + (Math.random() - 0.5) * 0.5;
+        MO.fx.smoke.add({ x: T.x + Math.sin(a) * (O + 0.2), y: BELL + 1.2 + Math.random() * 2, z: T.z + Math.cos(a) * (O + 0.2), vx: Math.sin(a) * 0.9, vy: 0.8 + Math.random() * 0.6, vz: Math.cos(a) * 0.9,
+          life: 4 + Math.random() * 3, size: 0.8, grow: 1.1, r: 0.07, g: 0.065, b: 0.06, a: 0.55, drag: 0.4, spin: (Math.random() - 0.5) * 0.5, fade: 1 }); }
+    },
     cpLine: 'You go back to the last place you were safe.', startLine: 'You go back in from the gardens.',
     doneLine: 'The plans were on a boat before midnight.'
   });

@@ -28,6 +28,11 @@
   H.setMarks = (list) => { el.marks.textContent = ''; tags = []; marks = list.map((m) => { const d = document.createElement('div'); d.className = 'h-mark' + (m.exit ? ' exit' : '') + (m.opt ? ' opt' : ''); d.innerHTML = '<b></b><i></i><span></span>'; d.firstChild.textContent = m.label; el.marks.appendChild(d); return { m: m, d: d, s: d.lastChild }; }); };
   H.prompt = (text, k) => { const p = el['h-prompt']; if (!text) { if (last.pr) { last.pr = ''; p.classList.remove('on'); el['t-use'].classList.remove('show'); } return; }
     if (last.pr !== text) { last.pr = text; el['h-pt'].textContent = text; p.classList.add('on'); el['t-use'].classList.add('show'); } el['h-pb'].style.width = (k * 100).toFixed(0) + '%'; };
+  /* the health of someone you are keeping alive (mission 5's courier): a name and a bar like your own; '' hides it. k is 0..1. */
+  H.escort = (name, k) => { const e = $('h-esc'), key = name ? name + '|' + Math.round(k * 100) : '';
+    if (last.esc === key) return; const was = last.escK; last.esc = key; e.classList.toggle('on', !!name); if (!name) return;
+    $('h-escl').textContent = name; $('h-escb').style.width = Math.round(k * 100) + '%'; e.classList.toggle('low', k < 0.35); last.escK = k;
+    if (was !== undefined && k < was - 0.005) { e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); clearTimeout(H._escT); H._escT = setTimeout(() => e.classList.remove('hit'), 180); } };
   H.clock = (t) => { const c = document.getElementById('h-clock'); if (last.ck === t) return; last.ck = t; c.textContent = t; c.classList.toggle('on', !!t); };
   let pingEl = null, pingD = '';
   H.ping = (p) => { pingEl = pingEl || document.getElementById('h-ping'); H.pingAt = p; if (!p) pingEl.style.display = 'none'; };

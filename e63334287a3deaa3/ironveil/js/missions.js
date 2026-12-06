@@ -15,7 +15,5 @@
     return (C.current = next || C.list[C.list.length - 1]);
   };
   /* the rest of the planned campaign, shown on the title as "Coming soon" */
-  C.COMING = [
-    { num: 5, title: 'The Clocktower', line: 'Sniper overwatch over an occupied town while a courier crosses the square.' }
-  ];
+  C.COMING = [];
 })();

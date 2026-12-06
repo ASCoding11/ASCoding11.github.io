@@ -738,6 +738,21 @@
     return k.rev(d, 0.5, 0.4, 0.35);
   });
 
+  S('incoming', { vars: 2, prio: 2, vol: 0.6, jit: 0.04, ref: 14, lpd: 220, peak: 0.8, fi: 0.2, fo: 0.02 }, function (k, v) {      // a mortar bomb coming down: a thin whistle that falls and swells, cut off by the burst
+    const len = 1.15, n = k.n(len), b = new Float32Array(n), sr = k.sr, f0 = v ? 1500 : 1380, f1 = v ? 560 : 640;
+    let ph = 0;
+    for (let i = 0; i < n; i++) { const u = i / n, f = f0 * Math.pow(f1 / f0, u * u) * (1 + 0.01 * Math.sin(TAU * 9 * i / sr)); ph += TAU * f / sr; b[i] = (Math.sin(ph) + 0.15 * Math.sin(2 * ph)) * (0.12 + 0.88 * u * u); }
+    const z = k.noise(len); k.bp(z, 1000, 2.5); for (let i = 0; i < n; i++) z[i] *= (i / n) * (i / n);
+    D.norm(b); D.mix(b, D.norm(z), 0.35, 0); return b;
+  });
+  S('bell', { vars: 1, prio: 2, vol: 0.8, jit: 0, ref: 16, lpd: 320, peak: 0.85, div: 2, fo: 0.5 }, function (k) {      // the tower's bell struck by a shell: a hum under it, out-of-tune partials over it, ringing for seconds
+    const f = 233, d = k.buf(6);
+    k.add(d, k.mo(6, [[f * 0.5, 4.2, 0.55], [f, 3.0, 1], [f * 1.19, 2.4, 0.6], [f * 1.505, 1.8, 0.4], [f * 2, 1.5, 0.7], [f * 2.52, 1.0, 0.32], [f * 2.67, 0.9, 0.28], [f * 3.01, 0.7, 0.22], [f * 4.12, 0.4, 0.14]]), 1);
+    k.add(d, k.nz(0.06, 'hp', 1800, 0.7, 0.012), 0.35);      // the strike
+    for (let i = 0; i < d.length; i++) d[i] *= 1 + 0.12 * Math.sin(i / k.sr * TAU * 1.3);      // the slow beat a real bell has
+    D.norm(d); return k.rev(d, 2.0, 0.5, 0.45);
+  });
+
   // ---- menus ------------------------------------------------------------------------------------------
   S('ui_hover', { vars: 2, prio: 3, vol: 0.22, jit: 0.03, peak: 0.6, now: true }, function (k) {
     const d = k.buf(0.06);

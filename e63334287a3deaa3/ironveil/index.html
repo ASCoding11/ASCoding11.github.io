@@ -62,6 +62,9 @@ body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
 .h-obj span{display:flex;align-items:center;gap:6px;font-family:var(--f-type);font-size:11px;letter-spacing:.14em;color:var(--dim);margin-top:4px}
 .h-obj i{display:inline-block;width:9px;height:9px;border:1px solid var(--ink);opacity:.8}.h-obj i.on{background:var(--brass);border-color:var(--brass)}
 .h-clock{position:absolute;left:var(--gl);top:calc(var(--gt) + 92px);font-family:var(--f-stencil);font-weight:800;font-size:20px;letter-spacing:.08em;color:var(--danger);opacity:0;transition:opacity .3s}.h-clock.on{opacity:1}
+.h-esc{position:absolute;left:var(--gl);top:calc(var(--gt) + 92px);width:min(190px,34vw);opacity:0;transition:opacity .4s;text-shadow:var(--shadow)}.h-esc.on{opacity:1}
+.h-esc small{font-family:var(--f-type);font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.h-esc u{display:block;height:5px;background:var(--faint);margin-top:4px}.h-esc u s{display:block;height:100%;width:100%;background:var(--ink);transition:width .15s,background .15s}.h-esc.low u s{background:var(--danger)}.h-esc.hit u s{background:var(--brass-hot)}
 .h-obj.flash b{animation:objf .9s ease}
 @keyframes objf{0%{color:var(--brass-hot);transform:translateX(6px)}100%{color:var(--ink);transform:none}}
 #compass{position:absolute;left:50%;top:var(--gt);transform:translateX(-50%);width:min(420px,44vw);height:58px}
@@ -215,10 +218,11 @@ body.touch .t-keys{display:none}
   body.touch .h-hp{top:calc(var(--gt) + 128px);width:90px}body.touch #radio{top:calc(var(--gt) + 168px);width:88vw}
   .t-tag{flex-wrap:wrap;gap:4px 10px;font-size:11px;letter-spacing:.14em}
   .h-clock{left:auto;right:var(--gr);top:calc(var(--gt) + 134px);font-size:15px;text-align:right}
+  .h-esc{left:auto;right:var(--gr);top:calc(var(--gt) + 134px);width:110px;text-align:right}
 }
 @media (max-height:460px){
   #t-nade{right:calc(var(--gr) + 250px);bottom:calc(var(--gb) + 70px);width:50px;height:50px}
-  .h-obj{max-width:calc(28vw - 20px)}.h-obj b{font-size:15px}.h-clock{top:calc(var(--gt) + 84px);font-size:16px}
+  .h-obj{max-width:calc(28vw - 20px)}.h-obj b{font-size:15px}.h-clock{top:calc(var(--gt) + 84px);font-size:16px}.h-esc{top:calc(var(--gt) + 84px);width:min(150px,26vw)}
   .t-logo{font-size:clamp(40px,15vh,90px)}.t-rule{margin:8px 0}.t-btns{margin-top:10px}.t-foot{display:none}.t-line{font-size:13px}
   #t-jump{bottom:calc(var(--gb) + 14px);right:calc(var(--gr) + 112px)}#t-fire{bottom:calc(var(--gb) + 60px)}#t-aim{right:calc(var(--gr) + 112px);bottom:calc(var(--gb) + 82px)}#t-reload{right:calc(var(--gr) + 186px);bottom:calc(var(--gb) + 46px)}#t-crouch{right:calc(var(--gr) + 250px);bottom:calc(var(--gb) + 6px);width:50px;height:50px}
   .card{padding:16px 20px}.h-prompt{top:58%}body.touch #h-map{left:42%;top:50%}
@@ -235,6 +239,7 @@ body.touch .t-keys{display:none}
   <div id="hud" data-noi18n>
     <div class="h-obj" id="h-obj"><small id="h-objl"></small><b id="h-objt"></b><span id="h-objs"></span></div>
     <div class="h-clock" id="h-clock"></div>
+    <div class="h-esc" id="h-esc"><small id="h-escl"></small><u><s id="h-escb"></s></u></div>
     <canvas id="compass"></canvas>
     <div class="h-alert" id="h-alert"><span></span><u><s></s></u></div>
     <div class="h-wave" id="h-wave"></div>
