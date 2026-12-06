@@ -187,6 +187,9 @@ ol.how li{margin-bottom:5px}
 #hStory{font-size:14px;max-width:min(60vw,300px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #hStory b{font-weight:800}
 @media (orientation:portrait){body.touch.storyhud #hArea{top:calc(118px + var(--st))}}
+/* a story with four or more tools: on a phone held upright the bar moves left of the Kneel and Lift buttons, and the story line can use the screen's width */
+@media (orientation:portrait){body.touch #hTools:has(.slot:not([hidden])~.slot:not([hidden])~.slot:not([hidden])~.slot:not([hidden])){left:auto;right:calc(96px + var(--sr));transform:none}body.touch #hStory{max-width:calc(100vw - 24px - var(--sl) - var(--sr))}}
+@media (orientation:portrait) and (max-width:370px){body.touch #hTools:has(.slot:not([hidden])~.slot:not([hidden])~.slot:not([hidden])~.slot:not([hidden])){gap:5px}body.touch #hTools:has(.slot:not([hidden])~.slot:not([hidden])~.slot:not([hidden])~.slot:not([hidden])) .slot{width:50px}}
 #hPrompt.hold{background-image:linear-gradient(90deg,rgba(224,181,58,.6) calc(var(--p,0) * 100%),transparent 0)}
 #tAct.hold{background-image:linear-gradient(90deg,rgba(255,247,222,.9) calc(var(--p,0) * 100%),transparent 0)}
 </style>

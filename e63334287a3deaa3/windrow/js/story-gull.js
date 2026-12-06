@@ -239,15 +239,6 @@
      this story is on (choosing a story reloads the page) a bar of four or more keeps 96 px clear of the right edge
      instead, with narrower slots on the narrowest phones, and the wind line (a row of its own, under the sack) may
      use the width of the screen. Shorter bars, laptops and phones held sideways are untouched. */
-  function phoneHud() {
-    if (document.getElementById('gullHud')) return;
-    var el = document.createElement('style'), v = '.slot:not([hidden])', four = 'body.touch #hTools:has(' + v + '~' + v + '~' + v + '~' + v + ')';
-    el.id = 'gullHud';
-    el.textContent = '@media (orientation:portrait){' + four + '{left:auto;right:calc(96px + var(--sr));transform:none}' +
-      'body.touch #hStory{max-width:calc(100vw - 24px - var(--sl) - var(--sr))}}' +
-      '@media (orientation:portrait) and (max-width:370px){' + four + '{gap:5px}' + four + ' .slot{width:50px}}';
-    document.head.appendChild(el);
-  }
   // where the player is aiming on the ground (as the hands do), and the angle that puts the hurdle broadside to them
   function aimAt(p, fwd, out) {
     var d = 2.6, hl = Math.hypot(fwd.x, fwd.z) || 1;
@@ -979,7 +970,7 @@
     },
     draw: function (ctx) {
       var B = ctx.B, glow = ctx.glow;
-      GW = WR.GW; GH = WR.GH; NC = GW * GH; phoneHud();
+      GW = WR.GW; GH = WR.GH; NC = GW * GH;
       coast(); drawHeath(ctx); drawCliffs(B, ctx.lin); drawWalls(B); drawLighthouse(ctx, B, glow); drawGarden(ctx, B, glow); drawHeathThings(ctx, B);
       drawSea(ctx, ctx.skyTexture(azOf(LOOKS.day.sun.pos), LOOKS.day.sky));
       // hurdles (up to eight, one draw call) and the see-through one that shows where the next would go
