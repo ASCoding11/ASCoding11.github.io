@@ -176,7 +176,7 @@ Istra
 Belogorsk|belagorsk
 Krasnaya Polyana
 Dzerzhinsky|dzerzhinskiy|dzerzhinskij
-# Real towns the data did not have. The far north and east:
+# Real towns, and a few famous villages and settlements, that the data did not have. The far north and east:
 Oymyakon|oimyakon
 Verkhoyansk
 Tiksi
@@ -252,6 +252,7 @@ Sviyazhsk
 Bolgar|bolghar
 Khvalynsk
 Taman
+Prokhorovka
 Magas
 Dombay|dombai
 Teberda
@@ -363,7 +364,6 @@ Dmitriev
 Biryuch
 Grayvoron
 Korocha
-Prokhorovka
 Surazh
 Sevsk
 Mglin

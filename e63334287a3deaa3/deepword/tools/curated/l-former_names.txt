@@ -4,27 +4,699 @@ list: former_names
 #   422 | Name an old name for a place, or a country that no longer exists
 # One answer per line, in any spelling the list accepts (node tools/curate.js show former_names prints them).
 # Then: node tools/curate.js check former_names
+#
+# One answer per name: Leningrad, Petrograd and Saint Petersburg's other old names are separate answers, and so are a
+# state and the city that shares its name (Byzantium, the Byzantine Empire).
+# Who says what: everybody reaches for the Soviet Union and Constantinople (school, the old song), then the countries
+# of 20th-century history (Yugoslavia, Czechoslovakia, East Germany, Prussia) and the empires of world history class.
+# The old names of places come next: the textbook renamings (Persia, Burma, Siam, Ceylon, Bombay, Peking) and the
+# American one, New Amsterdam.
+# Not answers: a name that is still in use for the same place today. The data filed today's names as spellings of old
+# states (Russia under the Russian Empire, Japan under the Tokugawa shogunate, Hawaii under the Kingdom of Hawaii,
+# Bavaria, Kent, Rome, Granada), so those are dropped below; the old state still counts under its own name (Kingdom
+# of Hawaii, Republic of Texas, Kingdom of Bavaria). Old names that no current state, county or city uses still count
+# (Bohemia, Wessex, Thrace, Epirus).
+# Also not answers: places that never existed (Atlantis, El Dorado, Camelot), lands from before people named them
+# (Pangaea), and peoples rather than states (the Vikings).
 
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
+Soviet Union
+Constantinople
+Yugoslavia
+--- 3
+Czechoslovakia
+Roman Empire
+Persia
+East Germany
+Ottoman Empire
+New Amsterdam
+Byzantine Empire
+--- 10
+Burma
+Austria-Hungary
+West Germany
+Holy Roman Empire
+Bombay
+Babylon
+Confederate States of America
+Leningrad
+Saigon
+Gaul
+Peking
+Stalingrad
+Holland
+Sparta
+Ancient Egypt
+Ancient Greece
+Formosa
+Swaziland
+Calcutta
+Ancient Rome
+--- 30
+# Said by a few each: the rest of world history class, and the renamings people half remember.
+Edo
+Kiev
+Mongol Empire
+Madras
+Aztec Empire
+Inca Empire
+British Empire
+Maya civilization
+Third Reich
+Kingdom of Hawaii
+Republic of Texas
+Carthage
+Russian Empire
+Troy
+Persian Empire
+Thirteen Colonies
+Bangalore
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The names people pick to sound like they know their history (Prussia is said so often it would score 30 anyway).
+Prussia
+Mesopotamia
+Siam
+Ceylon
+Rhodesia
+Zaire
+Abyssinia
+Byzantium
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+Van Diemen's Land
+Yerba Buena
+Upper Volta
+Dahomey
+Sandwich Islands
+Bytown
+Terminus
+Ayers Rock
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Colonial names and renamed cities few players outside those countries would think of.
+Bechuanaland
+Basutoland
+Nyasaland
+Northern Rhodesia
+South West Africa
+British Honduras
+Dutch Guiana
+British Guiana
+Trucial States
+Transjordan
+New Hebrides
+Gilbert Islands
+Ellice Islands
+Western Samoa
+Christiania
+Breslau
+Smyrna
+Angora
+Dacca
+Tiflis
+Leopoldville
+Salisbury
+# Nanking as well: on the said list it would turn "Nanjing" (today's name, one letter off) into a guess for it.
+Nanking
+Batavia
+New Holland
+New Granada
+Lutetia
+Helvetia
+Lusitania
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+# Other ways of writing answers the list has:
+Ottoman Empire|Ottoman|Ottoman Turkey
+Byzantine Empire|Byzantine
+Mongol Empire|Mongol
+Mughal Empire|Mughal|Mogul Empire|Moghul Empire
+Aztec Empire|Aztec
+Inca Empire|Inca|Inka
+Persian Empire|Ancient Persia
+Mesopotamia|Ancient Mesopotamia
+Babylon|Ancient Babylon
+Babylonia|Babylonian Empire
+Sparta|Ancient Sparta|Lacedaemon
+Troy|Ancient Troy|Ilium|Ilion
+Ancient Egypt|Kemet|Egyptian Empire
+Gaul|Gallia
+Siam|Kingdom of Siam
+Burma|Union of Burma
+Ceylon|Dominion of Ceylon
+Edo|Yedo
+Transjordan|Emirate of Transjordan
+Trucial States|Trucial Oman
+New Spain|Viceroyalty of New Spain|Nueva Espana
+New Granada|Viceroyalty of New Granada|Nueva Granada
+Louisiana Territory|Louisiana Purchase
+Ryukyu Kingdom|Kingdom of Ryukyu
+Republic of Ragusa|Ragusa
+Free State of Fiume|Fiume
+Sultanate of Zanzibar|Zanzibar
+Land of Punt|Punt
+Third Dynasty of Ur|Ur
+Ghana Empire|Wagadu
+Kingdom of Kongo|Kongo
+Asante Empire|Asante|Ashanti
+First Bulgarian Empire|Bulgarian Empire
+Byelorussian Soviet Socialist Republic|Byelorussia|Belorussia|White Russia
+Dutch Republic|United Provinces
+British Raj|British India
+Sumer|Sumeria
+Etruria|Etruscan civilization|Etruscans
+Macedon|Alexander's Empire|Empire of Alexander the Great
+Czechoslovakia|Chekoslovakia
+Zaire|Zair
+Republic of Venice|Serene Republic of Venice|Most Serene Republic of Venice
+Republic of Texas|Lone Star Republic
+County of Edessa|Edessa
+Palmyrene Empire|Palmyra
+Sheba|Kingdom of Saba
+Kingdom of the Isles|Kingdom of Man and the Isles
+New Sweden|Nya Sverige
+Russian America|Russian Alaska
+Alta California|Upper California
+Tenochtitlan|Mexico-Tenochtitlan
+Nubia|Ta-Seti
+# Moved here from answers they had been filed under (dropped there below): "Soviet Russia" means the Soviet Union to
+# most people; the Kingdom of Prussia is the Prussia everybody names; Marthasville is Atlanta's second name, not
+# another spelling of Terminus; Moscovy is the old spelling of Muscovy, not of the Russian Empire; Tibet as a country
+# is named "Kingdom of Tibet", since Tibet is still a place's name.
+Soviet Union|Soviet Russia
+Prussia|Kingdom of Prussia|Free State of Prussia|Prussian Empire
+Marthasville
+Muscovy|Moscovy
+Kingdom of Tibet
+# Countries, empires and colonies that no longer exist:
+Third Reich|Greater German Reich
+Maya civilization|Mayan Empire|Maya Empire|Maya|Mayans|Mayan civilization|Mayan
+Ancient Greece
+Ancient China
+Qin dynasty|Qin|Ch'in dynasty
+Shang dynasty|Shang
+Zhou dynasty|Zhou|Chou dynasty
+Sui dynasty
+Tang dynasty|T'ang dynasty
+Song dynasty|Sung dynasty
+Yuan dynasty
+Ming dynasty|Ming|Great Ming
+Hittite Empire|Hittites|Hittite Kingdom|Hatti
+Akkadian Empire|Akkad
+Ptolemaic Kingdom|Ptolemaic Egypt
+Kingdom of Pontus|Pontus
+Pergamon|Pergamum|Kingdom of Pergamon
+Bactria
+Phrygia
+Sogdiana
+Galatia
+Moesia
+Pannonia
+Hispania
+Germania
+Cambria
+Pictland|Pictavia|Kingdom of the Picts
+Danelaw
+Al-Andalus|Andalus|Moorish Spain
+Kingdom of Kandy|Kandyan Kingdom
+Ayutthaya Kingdom|Kingdom of Ayutthaya
+Pagan Kingdom|Kingdom of Pagan|Pagan Empire
+Champa|Kingdom of Champa
+State of Vietnam
+Kingdom of Haiti
+Empire of Haiti
+Dumnonia
+Kingdom of Alba
+Deheubarth
+Elmet
+Rheged
+Gododdin
+Kingdom of Dyfed
+Brycheiniog
+Kingdom of Lindsey
+Hwicce
+Pale of Calais
+Gilbert and Ellice Islands
+Uganda Protectorate
+Danish Gold Coast
+Swedish Gold Coast
+Brandenburger Gold Coast
+New Courland
+British Leeward Islands|Federation of the Leeward Islands
+British Windward Islands
+Province of Avalon
+Republic of Sonora
+Republic of Baja California
+Nueva Vizcaya
+Nuevo Santander
+Santa Fe de Nuevo Mexico
+Spanish Texas
+Mexican Texas
+Coahuila y Tejas
+Las Californias
+Kingdom of Cusco
+Kingdom of Chimor|Chimor|Chimu
+Wari Empire
+Muisca Confederation
+Demerara
+Berbice
+Kingdom of Tahiti
+Gandhara
+East Bengal
+Kafiristan
+Kingdom of Zimbabwe|Great Zimbabwe
+Kanem-Bornu Empire|Kanem-Bornu|Kanem Empire|Bornu Empire
+Margraviate of Moravia|Moravia
+Duchy of Carniola|Carniola
+Upper Hungary
+Ruthenia|Carpathian Ruthenia|Subcarpathian Ruthenia
+Duchy of Courland|Courland
+Livonia
+Eastern Rumelia
+Spanish Netherlands
+Austrian Netherlands
+Republic of Macedonia|FYROM|Former Yugoslav Republic of Macedonia
+East Berlin
+West Berlin
+Neutral Moresnet|Moresnet
+Tangier International Zone|Tangier Zone
+Shanghai International Settlement
+Kwantung Leased Territory|Kwantung
+British Hong Kong
+Portuguese Macau
+Portuguese India|Portuguese Goa
+French India
+Portuguese Timor
+Mandatory Palestine|British Mandate of Palestine|Mandate Palestine|British Palestine
+Muscat and Oman|Sultanate of Muscat and Oman
+Italian East Africa
+British East Africa|East Africa Protectorate
+Kenya Colony|Colony of Kenya
+French Somaliland
+Afars and Issas|French Territory of the Afars and the Issas|Territory of the Afars and the Issas
+French Congo
+Middle Congo
+French Guinea
+Togoland|German Togoland
+Portuguese West Africa
+French Algeria
+Spanish Morocco
+Rio de Oro
+Cyrenaica
+Tripolitania
+Barbary Coast|Barbary States
+Transkei
+Bophuthatswana
+Ciskei
+Venda
+Southern Rhodesia
+Colony of Natal|Natal
+Malagasy Republic
+Bourbon Island|Ile Bourbon
+Fernando Po|Fernando Poo
+Tartary|Tartaria|Great Tartary
+Turkestan|Turkistan|Russian Turkestan
+Transoxiana
+Manchuria
+East Indies
+Spice Islands
+Spanish East Indies
+Raj of Sarawak|Kingdom of Sarawak
+Mosquito Coast|Mosquito Kingdom|Miskito Kingdom
+Republic of the Rio Grande
+Republic of Yucatan
+Thirteen Colonies|13 Colonies|Thirteen American Colonies
+Province of Carolina|Carolina|Carolina Colony
+Spanish Florida
+West Florida|Republic of West Florida|British West Florida
+East Florida|British East Florida
+State of Franklin|Lost State of Franklin
+Republic of Indian Stream|Indian Stream|Indian Stream Republic
+District of Maine
+Province of Canada|United Province of Canada
+Canada East
+Canada West
+Canal Zone|Panama Canal Zone
+Danish West Indies
+British West Indies
+West Indies Federation|Federation of the West Indies
+Viceroyalty of Peru
+Viceroyalty of the Rio de la Plata
+Colonial Brazil|Colony of Brazil
+Upper Peru
+Spanish Main|Tierra Firme
+Terra Australis
+Swan River Colony
+German New Guinea|Kaiser-Wilhelmsland
+British New Guinea
+Territory of Papua|Papua Territory
+Trust Territory of the Pacific Islands
+French Equatorial Africa
+French West Africa
+Spanish Ifni
+Ancient Athens|Athenian Empire
+Captaincy General of Guatemala|Kingdom of Guatemala
+Plymouth Colony
+Massachusetts Bay Colony
+Colony of Virginia|Virginia Colony
+Roanoke Colony|Lost Colony
+Jefferson Territory
+Dominion of Canada
+Columbia District
+North-Western Territory
+Meluhha
+Magan
+# The territories that became US states, each under its old name:
+Northwest Territory|Territory Northwest of the River Ohio|Old Northwest
+Southwest Territory|Territory South of the River Ohio
+Territory of Orleans|Orleans Territory
+Mississippi Territory|Territory of Mississippi
+Indiana Territory|Territory of Indiana
+Michigan Territory|Territory of Michigan
+Illinois Territory|Territory of Illinois
+Missouri Territory|Territory of Missouri
+Alabama Territory|Territory of Alabama
+Arkansas Territory|Territory of Arkansas
+Florida Territory|Territory of Florida
+Wisconsin Territory|Territory of Wisconsin
+Iowa Territory|Territory of Iowa
+Oregon Territory|Territory of Oregon
+Minnesota Territory|Territory of Minnesota
+New Mexico Territory|Territory of New Mexico
+Utah Territory|Territory of Utah
+Washington Territory|Territory of Washington
+Nebraska Territory|Territory of Nebraska
+Kansas Territory|Territory of Kansas
+Colorado Territory|Territory of Colorado
+Nevada Territory|Territory of Nevada
+Arizona Territory|Territory of Arizona
+Idaho Territory|Territory of Idaho
+Montana Territory|Territory of Montana
+Wyoming Territory|Territory of Wyoming
+Oklahoma Territory|Territory of Oklahoma
+Alaska Territory|Territory of Alaska|District of Alaska
+Territory of Hawaii|Hawaii Territory
+# Old names of cities and other places (each checked: the place really was called that):
+Stamboul|Stambul
+Tsargrad|Tsarigrad
+Miklagard
+Ancyra
+Peiping|Beiping
+Khanbaliq|Cambaluc|Khanbalik|Dadu
+Chang'an
+Ezo|Yezo
+Thang Long
+Cipangu|Zipangu|Cipango
+Serendip|Serendib
+Taprobane
+Dai Viet
+Bangalore
+Poona
+Benares|Banaras
+Cawnpore
+Allahabad
+Gurgaon
+Trivandrum
+Cochin
+Baroda
+Pondicherry
+Orissa
+Simla
+Mangalore
+Calicut
+Indraprastha
+Shahjahanabad
+Chittagong
+Aelia Capitolina
+Celebes
+Ujung Pandang
+Hollandia
+Irian Jaya|West Irian
+Temasek
+Syonan-to|Syonan
+Peak XV
+Kiev
+Kharkov
+Dnipropetrovsk
+Yekaterinoslav|Ekaterinoslav
+Stalino
+Yuzovka|Hughesovka
+Kuybyshev|Kuibyshev
+Kalinin
+Stettin
+Posen
+Memel|Memel Territory|Memelland
+Karl-Marx-Stadt
+Tilsit
+Tselinograd
+Akmola|Akmolinsk
+Nur-Sultan
+Stalinabad
+Erivan
+Singidunum
+Pozsony
+Vindobona
+Ostmark
+Vilna|Wilno
+Kovno
+Reval
+Dorpat
+Nidaros
+Kingstown
+Queenstown
+Jorvik
+Aquae Sulis
+Camulodunum
+Deva Victrix
+Massilia
+Lugdunum
+Mediolanum
+Olisipo
+Aquincum
+Colonia Agrippina
+Gades
+Carthago Nova
+Nineveh
+Uruk
+Port Elizabeth
+Pietersburg
+Nelspruit
+Bathurst
+Usumbura
+Pig's Eye|Pig's Eye Landing
+Losantiville
+Nashborough
+Waterloo
+Great Salt Lake City
+Breuckelen
+Nieuw Haarlem|New Haarlem
+Mannahatta|Manahatta
+Trimountaine|Trimountain|Tremontaine
+Shawmut
+New York Alki
+Federal City
+Washington City
+Cape Kennedy
+Nova Caesarea|New Caesarea
+York|Town of York|Muddy York
+Pile o' Bones|Pile of Bones|Wascana
+Granville|Gastown
+Fort Garry
+St. John's Island|Island of Saint John|Ile Saint-Jean
+Staten Landt|Staten Land|Staaten Landt
+Ayers Rock
+Bearbrass
+Batmania
+Edenglassie
+Palmerston
+Land of the Holy Cross|Terra de Santa Cruz
+Island of the True Cross|Ilha de Vera Cruz
+Angostura
+Ciudad Trujillo
+Porto Rico
+Tsingtao
+Chungking
+Tientsin
+Amoy
+Hsinking
+Heian-kyo|Heiankyo
+Yamato
+Hanseong|Hanyang
+Keijo
+Arakan
+Shangdu|Xanadu
+Thule|Thule Air Base
+New Albion|Nova Albion
+Somers Isles|Somers Islands
+Beverwijck|Beverwyck
+New Orange
+New Archangel|Novo-Arkhangelsk|Novoarkhangelsk
+Markland
+Helluland
+Leninabad
+Krasnovodsk
+Voroshilovgrad
+Zhdanov
+Kirovohrad|Kirovograd
+Laibach
+Agram
+Czernowitz
+Brunn
+Karlsbad
+Marienbad
+Godthab|Godthaab
+Frobisher Bay
+Ctesiphon
+Ecbatana
+Thebes
+Akhetaten
+Naniwa
+Karafuto
+Tourane
+Moulmein
+Pegu
+Buitenzorg
+Jesselton
+Lyallpur
+Coquilhatville
+Tananarive
+Mogador
+Nova Lisboa
+Philippeville
+Hobart Town
+Port Phillip District
+Otaheite
+Port Nicholson
+Kororareka
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Today's names, filed as spellings of the old state (typing "Japan" must not count as an old name):
+Persia|iran
+Gold Coast|ghana
+North Vietnam|vietnam
+South Yemen|yemen
+Moldavia|moldova
+British Somaliland|somaliland
+Kingdom of Hawaii|hawaii|hawai i
+West Germany|federal republic of germany
+Russian Empire|russia|rossia|rusia|russia or moscovy|moscovy or russia
+Kingdom of Italy|italy
+Kingdom of England|england
+Polish–Lithuanian Commonwealth|poland
+Kingdom of Great Britain|great britain
+Tokugawa shogunate|japan
+Austrian Empire|austria
+United Kingdom of Great Britain and Ireland|united kingdom
+Dutch Republic|netherlands
+Second Spanish Republic|spain
+German Reich|germany
+Union of South Africa|south africa
+Kingdom of Hungary|hungary
+Kingdom of Scotland|scotland
+Khedivate of Egypt|egypt
+Grand Duchy of Lithuania|lithuania|lietuva|litva|lithuanian republic
+Kingdom of Afghanistan|afghanistan
+Kingdom of Ireland|ireland
+Second Hellenic Republic|hellenic republic|greece
+Old Swiss Confederacy|swiss confederation|switzerland
+Grand Duchy of Finland|finland
+French Third Republic|french republic
+Kingdom of Nepal|nepal
+Kingdom of Croatia|croatia
+United Principalities of Moldavia and Wallachia|romania
+Ba'athist Syria|syria|syrian arab republic
+Kamerun|cameroon
+French Cameroon|cameroun
+French protectorate of Tunisia|tunisia|tunis
+Kingdom of Georgia|georgia
+Albanian Kingdom|albania
+Alash Autonomy|kazakhstan
+First Republic of Armenia|armenia
+Kingdom of Benin|benin
+Mauretania|mauritania
+Kingdom of Montenegro|montenegro|crna gora|principality
+First Austrian Republic|republic of austria|republik osterreich
+Habsburg Spain|monarchy of spain
+Vermont Republic|state of vermont
+Chenla|kingdom of cambodia
+Second Philippine Republic|republic of the philippines
+Ba'athist Iraq|republic of iraq
+# Today's states, counties, regions and cities, filed as spellings of a state that once had that name:
+Roman Republic|rome
+Kingdom of Jerusalem|jerusalem
+Crimean Khanate|crimea
+Crimean People's Republic|crimean
+Electorate of Bavaria|bavaria
+Duchy of Bavaria|bayern
+Electorate of Saxony|saxony
+Grand Duchy of Hesse|hesse
+Kingdom of Hanover|hanover|hannover
+Duchy of Brunswick|brunswick|braunschweig
+Duchy of Swabia|swabia
+County of Flanders|flanders
+Duchy of Brabant|brabant
+Duchy of Savoy|savoy
+Principality of Catalonia|catalonia
+Duchy of Brittany|bretagne
+Kingdom of Kent|kent
+Kingdom of Sussex|sussex
+Kingdom of Essex|essex
+Kingdom of Gwynedd|gwynedd
+Kingdom of Powys|powys
+Emirate of Granada|granada
+Kingdom of Majorca|majorca
+Dominion of Newfoundland|newfoundland
+Kingdom of Sikkim|sikkim
+Hyderabad State|hyderabad
+State of Katanga|katanga
+Aden Colony|aden
+Emirate of Bukhara|bukhara
+Khanate of Khiva|khiva
+Khanate of Kokand|kokand|khoqand
+Electorate of Mainz|mainz
+Kingdom of Arles|arles
+Kingdom of Khotan|hotan|hetian
+Moghulistan|xinjiang
+# Answers named after a place that still has that name, or a state that still exists:
+Brittany
+Cornwall
+Bosnia
+Maramureș
+Tibet
+Republic of China
+Kingdom of Norway
+Islamic Emirate of Afghanistan
+Northeastern State of Somalia
+# Not names of a place or a country: a period of Spanish history, the North in the Civil War (the United States),
+# and mix-ups (a person, mints, history topics, generic words).
+Restoration
+Union
+Kingdom of Tungning|koxinga
+Commonwealth of England|commonwealth|protectorate|interregnum
+Republic of Texas|not texas
+Assyria|early period
+Persian Empire|history of the persian empire|dynasties in persian history|persian history
+Holy Roman Empire|reich|old empire
+Han dynasty|hane
+Salamis|mint of salamis
+Kourion|mint of curium
+Kition|mint of citium
+Cape Colony|cape of good hope
+# Moved to answers of their own above:
+Russian Soviet Federative Socialist Republic|soviet russia
+Terminus|marthasville
+Russian Empire|moscovy
+Kingdom of Prussia
 
 [show]
 # A better name to show for an answer: answer|Shown Name

@@ -37,17 +37,21 @@ Edam
 Tilburg
 Breda
 Bastogne
-Charleroi
+# the fishing village of every Amsterdam day trip
+Volendam
 Ostend
 Spa
 # the Dutch Grand Prix circuit: Formula One fans know the name
 Zandvoort
-Mons
+# the canal village with no roads, all over travel videos
+Giethoorn
 Alkmaar
 --- 30
 # Known to people who have been there, follow the football or scroll travel videos; hardly ever a first answer.
+# Charleroi (its airport) and Mons (the First World War) first.
+Charleroi
+Mons
 Namur
-Volendam
 Den Bosch
 Mechelen
 # the football club everybody in Belgium knows (a town inside Brussels)
@@ -66,8 +70,7 @@ Genk
 Tournai
 Zeebrugge
 Knokke
-# the canal village with no roads, and the windmill village: both all over travel videos
-Giethoorn
+# the windmill village
 Kinderdijk
 Zaandam
 Scheveningen

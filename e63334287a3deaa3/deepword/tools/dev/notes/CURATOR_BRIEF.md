@@ -159,8 +159,21 @@ kinds of problem). Items marked FIXED already work in the tools you run from cur
    answer|spelling` (or `[add] Right Name|spelling` for a new answer), in the same file. If a file has a comment
    saying a spelling "cannot be moved" (Salt Lake under Moses Lake, Orange under Jefferson, Indio under Indian
    Wells, US dollar under United States dollar), move it now and delete the comment.
-7. Bare data names that are ordinary words ("heaven", "wild", "club" counting as lakes): the next build stops making
-   them. Drop the ones you see as spellings (`Heaven Lake|heaven`); that is harmless after the fix.
+7. FIXED in the build (cur-env gets it at its next refresh): bare data names that are ordinary words ("heaven",
+   "wild", "club" counting as lakes) are no longer made. Drop the ones you still see as spellings
+   (`Heaven Lake|heaven`); that is harmless.
+8. FIXED: plurals fold both ways for -ies/-y and -ves/-f/-fe as well as -s and -es: "gummy" finds gummies, "leaf"
+   finds leaves, "puppies" finds puppy. Do not add singulars or plurals as spellings.
+9. Ten geography questions whose filter is a short closed list now take a data feed of their own, written by the
+   build into the rank line (`fa`), so you do not need to add hundreds of names by hand: 8 capitals in Europe, 9
+   capitals in Asia, 10 capitals in Africa, 23 rivers in the US, 24 rivers in Europe, 31 Caribbean islands, 35
+   languages of Europe, 36 languages of Asia, 39 landmarks in Europe, 40 landmarks in the US; and in science 257
+   metals (all 92), 461 units named after a person (+93), 462 units of length (+176). Rank these prompts and
+   add only what the feed misses; `[drop]` in their prompt file removes a feed answer that is wrong.
+10. Some answers the game accepted before this upgrade are refused by the new build. The lead sorted them in
+   `/tmp/claude-0/s/899252238317/scratchpad/lost-verdicts.json`: for each of your lists, add the `add` names (as
+   an `[add]` line, or as another spelling of an answer the list already has) unless they already count, and do not
+   add the `skip` names.
 
 ## What to report when you finish a list
 The last line of `check` for your lists (0 REFUSED) and each warning you left, with the reason; how many said

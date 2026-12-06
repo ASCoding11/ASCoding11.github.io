@@ -1,0 +1,251 @@
+list: sticky
+# Curated answers for the list "sticky" (bank file l-sticky.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   640 | Name something sticky
+# A subjective list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
+# Then: node tools/curate.js check sticky
+
+[said]
+# Glue and tape first, then the sweet things that stick to your fingers, then the craft cupboard, the outdoors and
+# the body. jam and jelly are two hand-written answers (jelly is the American jam), so they sit close together.
+glue
+tape
+honey
+--- 3
+gum
+syrup
+slime
+sticker
+peanut butter
+sap
+jam
+--- 10
+caramel
+marshmallow
+sticky note
+cotton candy
+jelly
+duct tape
+superglue
+candy
+lollipop
+glue stick
+taffy
+molasses
+band aid
+toffee
+gummy bears
+gummies
+mud
+melted chocolate
+nutella
+cinnamon roll
+--- 30
+# Said, but by few (70).
+ketchup
+bbq sauce
+frosting
+fudge
+sticky rice
+dough
+batter
+tar
+resin
+wax
+hot glue
+gorilla glue
+glitter glue
+white glue
+rubber cement
+epoxy
+paste
+blu tack
+masking tape
+double sided tape
+packing tape
+stamp
+envelope
+label
+price tag
+fly paper
+burr
+pine cone
+wet paint
+nail polish
+hair gel
+hairspray
+lip gloss
+sunscreen
+suncream
+soda
+pop
+cola
+juice
+ribs
+chicken wings
+doughnut
+baklava
+dates
+raisins
+mango
+popsicle
+snot
+sweat
+earwax
+clay
+putty
+play dough
+lolly
+golden syrup
+pancake syrup
+chocolate spread
+icing
+jelly beans
+chewy candy
+suckers
+fruit roll up
+candy apple
+rock candy
+rice krispie treat
+smores
+waffles
+french toast
+pb and j
+jam sandwich
+honeycomb
+flapjack
+sticky toffee pudding
+glazed ham
+caulk
+sealant
+slug
+snail
+frog
+octopus
+tentacles
+sticky hand
+sticky trap
+sticky floor
+nectar
+marshmallow fluff
+
+[lure]
+# The "clever" non-food answers lots of players reach for because they feel rare.
+spider web
+velcro
+
+[gem]
+# Real, deep, and each one makes a player say "oh, of course".
+sundew
+lint roller
+gecko feet
+mochi
+chicle
+birdlime
+chameleon tongue
+
+[deep]
+# Hand-written answers that really are deep (90): the roofer's word and the stage crew's word.
+pitch
+gaffer tape
+
+[add]
+# One more name for an answer the list has. A brand or a plain variety of a common answer is a spelling of it
+# ("Elmer's" scores as white glue does, "maple syrup" as syrup).
+glue|craft glue|tacky glue|wood glue|spray glue|spray adhesive|fabric glue|nail glue|eyelash glue|liquid glue|glue bottle|adhesive|mod podge
+tape|clear tape|electrical tape|washi tape|medical tape|athletic tape|kinesiology tape|tape roll
+duct tape|duck tape
+superglue|krazy glue|crazy glue
+white glue|school glue|elmers glue|elmers|elmer's glue|pva
+hot glue|glue gun|hot glue gun|hot glue stick
+honey|raw honey|runny honey|honey pot
+syrup|corn syrup|chocolate syrup|caramel syrup|simple syrup|agave|agave syrup
+jam|marmalade|preserves|strawberry jam|grape jam
+peanut butter|pb|jif|skippy
+sap|pine sap|maple sap
+resin|rosin|pine resin|tree resin
+tar|pine tar|tar pit|asphalt|bitumen
+sticker|bumper sticker|decal|name tag|name sticker|sticker book
+band aid|adhesive bandage|elastoplast
+masking tape|painters tape|painter's tape
+double sided tape|double sided sticky tape|mounting tape
+caramel|caramel sauce|caramel candy
+toffee|butterscotch
+taffy|salt water taffy|saltwater taffy|laffy taffy
+chewy candy|tootsie roll|starburst
+candy|sweets|sweet
+gummy bears|gummy worms|haribo
+gummies|fruit snacks|gushers|gummy candy
+lollipop|dum dums|blow pop
+candy apple|caramel apple|toffee apple
+cotton candy|fairy floss
+melted chocolate|chocolate sauce|hot fudge
+cinnamon roll|cinnabon|sticky bun
+doughnut|glazed donut|glazed doughnut|krispy kreme
+icing|glaze|sugar glaze
+dough|cookie dough|pizza dough|bread dough
+batter|cake batter|pancake batter|cake mix
+slime|slime toy|homemade slime
+putty|silly putty|thinking putty
+play dough|playdoh|plasticine
+snot|mucus|boogers
+fly paper|fly strip|flytrap paper|fly catcher
+spider web|spider silk|spiderweb
+burr|burdock|sticky burr
+soda|coke|sprite|spilled drink|fizzy drink|soft drink
+juice|apple juice|orange juice|juice box
+popsicle|freeze pop|ice pop
+mud|wet mud
+wax|beeswax|candle wax|hot wax
+lip gloss|lipgloss
+hair gel|hair wax|pomade
+sunscreen|sun lotion|sunblock
+rice krispie treat|rice krispies treat|rice krispy treat
+# Answers the list was missing. Each one is sticky without an argument. Left out on purpose: a magnet and a Venus
+# flytrap (dropped from this question in l-sticky@640.txt: a magnet clings, it is not sticky, and the flytrap snaps
+# shut rather than sticking), hot sauce, soy sauce and apple sauce (runny, not sticky), a "sticky situation".
+Rubber cement|contact cement
+Earwax|ear wax
+Chicken wings|sticky wings|wings|honey wings|bbq wings
+Fruit roll up|fruit leather|fruit by the foot
+Sticky hand|sticky hand toy
+Sticky trap|glue trap|mouse glue trap|bug trap
+Sticky floor|movie theater floor|cinema floor
+Nectar
+Marshmallow fluff|fluff|marshmallow creme|marshmallow cream
+Packing tape|parcel tape|shipping tape|packaging tape
+Lint roller|lint brush|sticky roller
+Mochi|mochi ice cream
+Chicle
+Birdlime|bird lime
+Chameleon tongue|chameleon
+Melted cheese
+Teriyaki sauce|teriyaki|teriyaki glaze
+Papier mache|paper mache|papier mache paste
+Humid weather|humidity|sticky weather|humid day|muggy weather
+Propolis|bee glue
+Anteater tongue|anteater
+Sea anemone|anemone
+Cleavers|goosegrass|catchweed
+Nougat
+Natto
+Okra
+Football gloves|receiver gloves|sticky gloves|goalkeeper gloves|goalie gloves
+
+[drop]
+# (no data answers: every answer was written by hand)
+
+[show]
+# The American name where the list's first spelling is the British one, and the common name where it is a trade one.
+chewing sweet|Candy
+treacle|Molasses
+candy floss|Cotton candy
+plaster|Band-Aid
+post it|Sticky note
+blu tack|Blu Tack
+pva|White glue
+smores|S'mores
+pb and j|PB&J
+bbq sauce|BBQ sauce
+fly paper|Flypaper
+rice krispie treat|Rice Krispies treat

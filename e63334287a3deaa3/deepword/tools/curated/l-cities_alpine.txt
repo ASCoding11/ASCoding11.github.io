@@ -32,33 +32,35 @@ Linz
 Kitzbuhel
 Montreux
 Grindelwald
-Klagenfurt
 Locarno
 St Gallen
 Gstaad
 Zug
-Winterthur
 Verbier
-Bregenz
 St Anton
-Villach
 # the valley of waterfalls that fills travel feeds
 Lauterbrunnen
+# ski towns that skiers (and British school ski trips) know by name
+Zell am See
+Wengen
+Mayrhofen
+Ischgl
 --- 30
-# Known to skiers, travellers and people from nearby; said by few.
+# Known to skiers, travellers and people from nearby; said by few. The regional capitals and big towns that
+# are not tourist names come first.
+Klagenfurt
+Bregenz
+Winterthur
+Villach
 Chur
 Thun
 Sion
 Fribourg
 Neuchatel
 Schaffhausen
-Wengen
-Mayrhofen
-Ischgl
 Biel
 Bellinzona
 Vevey
-Zell am See
 Solden
 Saalbach
 Lech

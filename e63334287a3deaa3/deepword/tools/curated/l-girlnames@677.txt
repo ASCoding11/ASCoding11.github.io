@@ -1,9 +1,159 @@
 prompt: 677 | Name a girl's name with exactly five letters
 # List "girlnames", filter ^.{5}$. A line must pass the filter as it is written ("puma" under "starts with P", even
 # where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# Players count letters on the names they know best, so the top places are the common five-letter names (Emily,
+# Sarah, Grace, Chloe, Megan); "katie" stands for Katherine here and "lilly" for Lily, as those are the five-letter
+# ways people write them. Every ordinary five-letter name is ranked, so only rare ones pay 90.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+emily
+sarah
+grace
+--- 3
+chloe
+megan
+alice
+Katie
+ellie
+bella
+molly
+--- 10
+julia
+sofia
+maria
+kayla
+laura
+avery
+layla
+riley
+paige
+hazel
+daisy
+karen
+susan
+holly
+naomi
+sadie
+piper
+linda
+nancy
+diana
+--- 30
+lucia
+helen
+kylie
+betty
+jenny
+amber
+april
+annie
+tessa
+clara
+elena
+lydia
+faith
+fiona
+freya
+eliza
+josie
+gemma
+julie
+heidi
+kelly
+marie
+rosie
+sally
+penny
+wendy
+mabel
+poppy
+maeve
+sasha
+nadia
+paula
+stacy
+irene
+tracy
+pearl
+willa
+zelda
+lilly
+moana
+tiana
+erica
+ariel
+becky
+greta
+carly
+sandy
+polly
+missy
+nikki
+kerry
+mavis
+celia
+elsie
+flora
+tasha
+trudy
+viola
+mercy
+nelly
+lorna
+maura
+india
+jolie
+perla
+reina
+selma
+myrna
+rhoda
+mamie
+delia
+daria
+luisa
+farah
+leila
+lacey
+libby
+tilly
+olive
+edith
+agnes
+wanda
+norma
+doris
+mandy
+misty
+donna
+janet
+joyce
+peggy
+cindy
+tammy
+tanya
+kiara
+renee
+robin
+sonia
+terri
+ellen
+elise
+aisha
+imani
+priya
+amara
+margo
+hanna
+debra
+haley
+keira
+lucie
+sheri
+vicky
+lexie
+norah
+macey
 
 [lure]
 
@@ -12,3 +162,13 @@ prompt: 677 | Name a girl's name with exactly five letters
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Dinah (Alice's cat in Wonderland), Hilda (an old Germanic name, and a cartoon girl who explores trolls' woods),
+# Hedda (Ibsen's Hedda Gabler), Liesl (the eldest von Trapp child), Golda (Golda Meir), Gerda (the girl who saves Kay
+# in The Snow Queen), Tilda (short for Matilda; Tilda Swinton).
+dinah
+hilda
+hedda
+liesl
+golda
+gerda
+tilda

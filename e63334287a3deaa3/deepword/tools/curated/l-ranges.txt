@@ -167,14 +167,14 @@ great dividing range|great dividing mountain range|great divide
 balkans|balkan range|stara planina
 coast mountains|coast mountain range
 pennines|pennine mountains|pennine range|pennine hills
-Bitterroot Mountains|bitterroot mountain range
+Bitterroot Mountains|bitterroot mountain range|bitterroot range
 Sawtooth Mountains|sawtooth range|sawtooth mountain range
 San Juan Mountains|san juan range|san juan mountain range
 Sangre de Cristo Range|sangre de cristo mountain range
 Bighorn Mountains|bighorn range|big horn range|bighorn mountain range
 Wind River Range|wind river mountains|wind river mountain range
 Uinta Mountains|uinta range|uintah mountains|uintahs
-Front Range|colorado front range
+Front Range|colorado front range|front range mountains
 San Gabriel Mountains|san gabriel range
 San Bernardino Mountains|san bernardino range
 drakensberg|drakensberg range|drakensberg mountain range
@@ -225,7 +225,11 @@ Hisar Range|gissar range|hissar range
 Zarafshan Range|zeravshan range
 Nur Mountains|amanus mountains|amanus
 Gangdise Shan|gangdise|gangdise mountains|gangdise range|kailash range
-Cumbrian Mountains|lake district|lakeland fells|cumbrian fells
+Cumbrian Mountains|lakeland fells|cumbrian fells
+# "Lake District" left out on purpose (a region, not a range; the lead sorted it as skip).
+Amne Machin|amne machin mountains|anyemaqen|anyemaqen shan|anyemaqen mountains
+Sierra de Orihuela
+Serra de Pandols
 Medicine Bow Mountains|snowy range
 Sierra de Guadarrama|guadarrama|guadarrama mountains
 Sierra de Gredos|gredos|gredos mountains
@@ -238,6 +242,21 @@ Montseny Massif|montseny
 Mulanje Massif|mulanje
 Tumuk Humak Mountains|tumuc humac mountains|tumuc humac
 Anaimalai Hills|anamalai hills|anamalai
+black forest|black forest mountains
+Snowdonia|snowdonia mountains
+Klamath Mountains|klamath range
+ardennes|ardennes massif|ardennes mountains
+Zaskar Range|zanskar range|zanskar mountains
+Strawberry Range|strawberry mountains
+Dhauladhar|dhauladhar range|dhauladhar mountains
+Kopet Dag|kopet dagh|koppeh dagh
+High Atlas|high atlas mountains
+Maloti Mountains|maluti mountains|maluti
+Cederberg|cederberg mountains
+Swartberg|swartberg mountains
+Magaliesberg|magaliesberg mountains|magaliesberg range
+Soutpansberg|soutpansberg mountains
+Fouta Djallon|fouta djallon highlands|futa jallon
 # Ranges that the data hung on another answer (see [drop]), back as answers of their own.
 Toquima Range|toquima|toquima mountains|toquema range|toquema
 Akaishi Mountains|akaishi|minami alps|akaishi range
@@ -273,7 +292,7 @@ Rondane
 Northwest Highlands|north west highlands
 # Africa, Asia, South America, the Pacific, Antarctica and the sea floor.
 Cape Fold Belt|cape fold mountains
-Waterberg
+Waterberg|waterberg mountains
 Hottentots Holland Mountains|hottentots holland
 Erongo Mountains
 Nimba Range|nimba mountains
@@ -293,6 +312,7 @@ Border Ranges
 Otway Ranges|otways
 Coromandel Range
 Richmond Range
+Mount Carmel|carmel range|carmel mountains
 Ninety East Ridge|ninetyeast ridge
 Mid-Ocean Ridge|mid ocean ridge
 Koolau Range|koolau|koolau mountains
@@ -369,7 +389,6 @@ Verdugo Mountains
 Providence Mountains
 Clark Mountain Range
 Kingston Range
-Strawberry Mountains
 Ray Mountains
 Philip Smith Mountains
 Romanzof Mountains
@@ -422,6 +441,10 @@ Mount Hombori
 Mount Haruna
 Mount Akita-Komagatake
 Elm
+# The same range twice: these come back as spellings of the other entry (see [add]).
+Zanskar Range
+Ardennes massif
+Bitterroot Range
 # The parts of the Alps and the Rockies named after a country or a province: now spellings of the Alps and the
 # Rockies (see [add]).
 Swiss Alps
@@ -665,6 +688,7 @@ jura|Jura Mountains
 Itbay|Red Sea Hills
 Gangdise Shan|Gangdise Mountains
 Gamburtsev Mountain Range|Gamburtsev Mountains
+Zaskar Range|Zanskar Range
 # Capitals and usual names for the hand-written answers.
 rocky mountains|Rocky Mountains
 himalayas|Himalayas

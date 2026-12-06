@@ -1565,6 +1565,49 @@ Wacker Burghausen|burghausen
 Hednesford Town
 Spennymoor Town
 Stalybridge Celtic
+# 7. Names with a letter the game reads as a gap (ø, æ, ł, ı, ß, ð): "Tromsø" is read as "troms", so a club the
+#    data writes with one of them was refused when typed with plain letters (Lillestrom, Slask Wroclaw), or the
+#    other way round (Brøndby, København). Both forms count now.
+Jagiellonia Białystok|jagiellonia bialystok|jagiellonia
+Śląsk Wrocław|slask wroclaw
+FC Nordsjælland|fc nordsjaelland
+Lillestrøm SK|lillestrom sk|lillestrom
+Kasımpaşa S.K.|kasimpasa sk
+Strømsgodset Toppfotball|stromsgodset toppfotball|stromsgodset|Strømsgodset
+Şamaxı FK|samaxi fk
+Víkingur Gøta|vikingur gota
+Zagłębie Lubin|zaglebie lubin
+Tromsø IL|tromso il
+ŁKS Łódź|lks lodz
+Fimleikafélag Hafnarfjarðar|fimleikafelag hafnarfjardar
+Stabæk Fotball|stabaek fotball
+Knattspyrnufélagið Fram|knattspyrnufelagid fram
+Elazığspor|elazigspor
+Ítróttarfelag Fuglafjarðar|itrottarfelag fuglafjardar
+Sønderjyske Fodbold|sonderjyske fodbold|sonderjyske
+Breiðablik|breidablik
+Podbeskidzie Bielsko-Biała|podbeskidzie bielsko biala
+Wisła Płock|wisla plock
+FC Blau-Weiß Linz|fc blau weiss linz
+Mjøndalen IF Fotball|mjondalen if fotball
+Gøtu Ítróttarfelag|gotu itrottarfelag
+HB Køge|hb koge|koge|Køge
+GKS Bełchatów|gks belchatow|belchatow|be chatow
+Tvøroyrar Bóltfelag|tvoroyrar boltfelag
+Herfølge Boldklub|herfolge boldklub
+Hønefoss BK|honefoss bk
+Zagłębie Sosnowiec|zaglebie sosnowiec
+Ungmennafélagið Fjölnir|ungmennafelagid fjolnir
+GKS Górnik Łęczna|gks gornik leczna|gornik leczna
+Diyarbakırspor|diyarbakirspor
+FC Suðuroy|fc suduroy
+Widzew Łódź|widzew
+Brondby|Brøndby|Brøndby IF|brondby idraetsforening
+copenhagen|København
+legia warsaw|legia|legia warszawa
+rot-weiss essen|Rot-Weiß Essen
+Raków Częstochowa|rakow
+Karşıyaka|karsiyaka|karsiyaka sk
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
@@ -1716,3 +1759,5 @@ valencia cf mestalla
 # The two gems with letters plain typing cannot show.
 bodo glimt|Bodø/Glimt
 st pauli|St. Pauli
+# The data's two copies of Brøndby were merged into the one written "Brondby".
+brondby|Brøndby IF

@@ -91,6 +91,7 @@ epernay
 albertville
 val d'isere
 roubaix
+meribel
 arcachon
 juan-les-pins
 le touquet
@@ -128,7 +129,7 @@ aigues-mortes
 
 [add]
 # --- other names for answers the list has
-paris|lutece|paree|paname|parigi
+paris|lutece|paree|parigi
 marseille|massalia|massilia|masalia|marsella
 lyon|lugdunum
 nice|nizza|niza
@@ -138,7 +139,7 @@ brive-la-gaillarde|brive
 neuilly-sur-seine|neuilly
 vitry-sur-seine|vitry
 le puy-en-velay|le puy
-saint-remy-de-provence|saint remy
+saint-remy-de-provence|saint remy|st remy|st remy de provence
 la baule-escoublac|la baule
 mandelieu-la-napoule|mandelieu
 roquebrune-cap-martin|roquebrune
@@ -152,24 +153,68 @@ neufchatel-hardelot|hardelot
 soorts|hossegor|soorts hossegor
 le cap d'agde|cap d'agde
 vallauris|golfe-juan
+evry|evry courcouronnes|evry-courcouronnes
+bourg-saint-maurice|bourg st maurice
+l'ile-d'yeu|ile d'yeu
+Hœnheim|hoenheim
+vandoeuvre-les-nancy|vandoeuvre
+# --- "St" and "Ste" for the better-known Saint towns (the game reads "St" as "Saint" only where a line says so)
+saint-germain-en-laye|st germain en laye|saint germain|st germain
+saint-quentin|st quentin
+saint-quentin-en-yvelines|st quentin en yvelines
+saint-pierre|st pierre
+saint-paul|st paul
+saint-jean-de-luz|st jean de luz
+saint-raphael|st raphael
+saint-ouen|st ouen
+saint-maur-des-fosses|st maur des fosses|st maur
+saint-dizier|st dizier
+saint-avold|st avold
+saint-chamond|st chamond
+saint-claude|st claude
+saint-gaudens|st gaudens
+saint-girons|st girons
+saint-flour|st flour
+saint-mihiel|st mihiel
+saint-jean-de-maurienne|st jean de maurienne
+saint-jean-de-monts|st jean de monts
+saint-jean-d'angely|st jean d'angely
+saint-julien-en-genevois|st julien en genevois
+saint-gervais-les-bains|st gervais les bains|st gervais
+saint-gilles-croix-de-vie|st gilles croix de vie
+saint-paul-de-vence|st paul de vence
+saint-valery-en-caux|st valery en caux
+saint-laurent-du-maroni|st laurent du maroni
+saint-laurent-du-var|st laurent du var
+saint-benoit|st benoit
+saint-amand-les-eaux|st amand les eaux
+saint-pol-de-leon|st pol de leon
+saint-pierre-d'oleron|st pierre d'oleron
+saint-maximin-la-sainte-baume|st maximin la sainte baume|st maximin
+sainte-maxime|ste maxime|st maxime|saint maxime
 # --- wine, cheese and food towns
 Cognac
 Chablis
-Saint-Émilion|saint emilion
+Saint-Émilion|saint emilion|st emilion
 Camembert
 Roquefort-sur-Soulzon|roquefort
 Châteauneuf-du-Pape|chateauneuf du pape
 Espelette
 Margaux
-Saint-Estèphe|saint estephe
+Saint-Estèphe|saint estephe|st estephe
 Pomerol
 Sauternes
 Meursault
 Pommard
 Sancerre
-Saint-Nectaire
+Saint-Nectaire|st nectaire
+Laguiole
+Maroilles
+Époisses|epoisses
+Livarot
+Pouilly-sur-Loire
 # --- war and history: D-Day, the Somme, Agincourt, Joan of Arc, de Gaulle
-Sainte-Mère-Église|sainte mere eglise
+Sainte-Mère-Église|sainte mere eglise|ste mere eglise|st mere eglise
 Arromanches-les-Bains|arromanches
 Colleville-sur-Mer
 Azincourt|agincourt
@@ -182,6 +227,11 @@ Beaumont-Hamel
 Fromelles
 Belleau
 Colombey-les-Deux-Églises|colombey
+Bernières-sur-Mer|bernieres sur mer
+Bullecourt
+Valmy
+Varennes-en-Argonne
+Alise-Sainte-Reine|alesia
 # --- Normandy and Brittany
 Étretat|etretat
 L'Aigle
@@ -197,11 +247,11 @@ Audierne
 Le Conquet
 Huelgoat
 # --- the Riviera, Provence and the Pyrenees
-Saint-Jean-Cap-Ferrat|cap ferrat
+Saint-Jean-Cap-Ferrat|cap ferrat|st jean cap ferrat
 Théoule-sur-Mer
 Ramatuelle
 Gassin
-Saintes-Maries-de-la-Mer|saintes maries
+Saintes-Maries-de-la-Mer|saintes maries|stes maries de la mer|ste maries de la mer
 Les Baux-de-Provence|les baux|baux de provence
 Fontaine-de-Vaucluse
 Gordes
@@ -213,7 +263,7 @@ Castellane
 Alès|ales
 Font-Romeu|font romeu odeillo via
 Villefranche-de-Conflent
-Saint-Jean-Pied-de-Port
+Saint-Jean-Pied-de-Port|st jean pied de port
 Seignosse
 Lège-Cap-Ferret|cap ferret
 Cauterets
@@ -223,14 +273,14 @@ Luz-Saint-Sauveur
 Cordes-sur-Ciel|cordes
 Conques
 Rocamadour
-Saint-Cirq-Lapopie|saint cirq
+Saint-Cirq-Lapopie|saint cirq|st cirq lapopie
 Domme
 La Roque-Gageac
 Beynac|beynac et cazenac
 Les Eyzies|les eyzies de tayac
 Brantôme
 Collonges-la-Rouge
-Saint-Martin-de-Ré|saint martin de re
+Saint-Martin-de-Ré|saint martin de re|st martin de re
 # --- the Alps and the Massif Central
 Courchevel
 Méribel
@@ -246,6 +296,22 @@ Le Mont-Dore
 La Bourboule
 Salers
 Murat
+La Clusaz
+Le Grand-Bornand
+Samoëns|samoens
+Les Houches
+Combloux
+Seyssel
+Pérouges|perouges
+Grignan
+Buis-les-Baronnies
+Largentière|largentiere
+Les Vans
+Joyeuse
+Ruoms
+Clermont-l'Hérault|clermont l'herault
+Le Vigan
+Langogne|langonha
 # --- the east, the north, the Loire and around Paris
 Vézelay|vezelay
 Bar-le-Duc
@@ -256,7 +322,7 @@ Kaysersberg
 Eguisheim
 Le Cateau-Cambrésis|le cateau
 Montreuil-sur-Mer
-Saint-Valery-sur-Somme
+Saint-Valery-sur-Somme|st valery sur somme
 Le Crotoy
 Chenonceaux|chenonceau
 Chambord
@@ -269,6 +335,14 @@ Giverny
 Roissy-en-France
 Chessy
 Avion
+Bourgoin-Jallieu|bourgoin
+Le Bourget
+Magny-Cours
+Wissant
+Coquelles
+Le Perthus
+Figari
+Clermont-de-l'Oise|clermont-en-beauvaisis
 # --- Corsica and the overseas departments and territories
 L'Île-Rousse|ile rousse
 Cargèse
@@ -374,7 +448,6 @@ tulle|tula
 quincy-voisins|quincy
 corbas|korba
 tarascon|barra
-nissan-lez-enserune|nissan
 mirande|miranda
 houdain|uden
 louhans|luan
@@ -396,6 +469,12 @@ brindas|brenda
 juan-les-pins|juan
 brives-charensac|brives
 # Short names that belong to a better-known town (they are added to that town under [add]).
+saint-germain-sur-morin|saint germain
+le bourget-du-lac|le bourget
+# Langogne (in the Lozere hills) came as a spelling of Langon (near Bordeaux): it is a town of its own (see [add]).
+langon|langogne|langonha
+# Clermont-en-Beauvaisis (north of Paris) came as a spelling of Clermont-Ferrand: it is a town of its own (see [add]).
+clermont-ferrand|clermont en beauvaisis
 roquefort-la-bedoule|roquefort
 neuilly-en-thelle|neuilly
 vitry-en-artois|vitry

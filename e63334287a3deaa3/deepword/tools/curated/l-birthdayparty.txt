@@ -1,0 +1,309 @@
+list: birthdayparty
+# Curated answers for the list "birthdayparty" (bank file l-birthdayparty.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   651 | Name something you'd see at a birthday party
+# A subjective list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
+# The hand-written list leans British (crisps, jelly, pass the parcel); the crowd is mostly American, so the US
+# names lead the order and are the shown names (candy, chips, bounce house, goodie bags), with the UK ones kept.
+# Then: node tools/curate.js check birthdayparty
+
+[said]
+# The cake table first, then the decorations, then the food, the people and the entertainment.
+cake
+balloons
+presents
+--- 3
+candles
+party hats
+confetti
+streamers
+piñata
+ice cream
+clown
+--- 10
+cupcakes
+decorations
+banner
+friends
+pizza
+bouncy castle
+party bags
+sweets
+wrapping paper
+kids
+children
+magician
+cards
+games
+music
+guests
+noisemakers
+party poppers
+family
+birthday boy
+--- 30
+# Said, but by few (70). Order from here on does not change the score.
+frosting
+sprinkles
+happy birthday
+singing
+dancing
+cookies
+soda
+gift bags
+juice
+crisps
+hot dogs
+photos
+plates
+face painter
+napkins
+cups
+sparklers
+dj
+glitter
+crown
+tiara
+bubbles
+camera
+invitations
+ribbon
+bow
+tissue paper
+candy floss
+popcorn
+lemonade
+punch
+cake pops
+lollipops
+chocolate
+fruit
+sandwiches
+pony
+petting zoo
+trampoline
+water balloons
+costumes
+dressing up
+grandma
+cousins
+parents
+mum
+dad
+siblings
+auntie
+uncle
+tears
+mess
+wish
+toys
+money
+gift card
+disco
+lights
+speaker
+karaoke
+treasure hunt
+pass the parcel
+musical statues
+jelly
+sausage rolls
+biscuits
+bunting
+fancy dress
+songs
+food
+desserts
+smiles
+glow sticks
+video games
+number balloons
+piñata stick
+cake knife
+photo booth
+table
+slide
+teddy
+thank you cards
+slime
+straws
+cutlery
+chairs
+burgers
+fries
+nuggets
+muffins
+brownies
+doughnuts
+grapes
+strawberries
+watermelon
+squash
+pop
+fizzy drinks
+magic show
+entertainer
+sash
+masks
+princess
+superhero
+pirate
+fireworks
+ball pit
+soft play
+swimming pool
+bowling
+laser tag
+arcade
+cinema
+sleepover
+bbq
+barbecue
+picnic
+garden
+animals
+dog
+crafts
+colouring
+rubbish
+tantrum
+lego
+bike
+book
+voucher
+water
+garland
+hide and seek
+tag
+water guns
+playground
+popsicles
+pigs in a blanket
+tacos
+pretzels
+wings
+skating
+laughter
+nerf guns
+
+[lure]
+# The party games and the balloon twister: each feels like a nostalgic deep cut, and each is what lots of
+# players reach for.
+balloon animals
+pin the tail on the donkey
+musical chairs
+
+[gem]
+# Real, deep, and each one makes a player say "oh, of course" or teaches them a party from somewhere else.
+blindfold
+cake topper
+lighter
+fairy bread
+brigadeiros
+longevity noodles
+las mañanitas
+bumps
+
+[deep]
+# Hand-written answers few would think of.
+candle smoke
+sweets cone
+
+[add]
+# Spellings moved off answers they did not mean (see [drop]): a party blower is a noisemaker, not a popper; paper
+# cups are cups; grandparents are grandma and grandad; a cake slice typed by an American is a slice of cake;
+# helium balloons are balloons; fairy lights are not a disco; photos are not a photo booth.
+noisemakers|party blowers|blowers|party horn|party horns|blowouts|party whistles|whistles|kazoo|kazoos
+cups|paper cups|plastic cups|party cups|red cups|solo cups
+grandma|grandparents|grandpa|granddad|grandmother|grandfather|granny|gran|nana|nan|abuela|abuelo
+cake|cake slice|slice of cake|piece of cake|chocolate cake|vanilla cake|sheet cake|layer cake|sponge cake|ice cream cake|cookie cake|smash cake|cake smash|tres leches|tres leches cake|colin the caterpillar|cake with candles
+balloons|helium balloons|balloon arch|balloon garland|balloon bouquet|foil balloons|mylar balloons|party balloons
+# More names for answers the list has.
+presents|birthday presents|birthday gifts|wrapped presents|gift box|gift boxes|pressies|prezzies
+candles|birthday candles|number candles|trick candles|cake candles|blowing out candles|blowing out the candles|blow out the candles
+party hats|birthday hat|cone hat|paper hat
+streamers|crepe paper|crepe paper streamers|paper streamers
+ice cream|gelato|sundae|ice cream sundae|ice cream sandwich|ice cream bar
+cupcakes|fairy cakes|cupcake tower
+decorations|decor|party decorations
+banner|happy birthday banner|birthday banner|happy birthday sign|birthday sign|sign|yard sign
+friends|best friends|classmates|mates|buddies|pals
+bouncy castle|moon bounce|jumping castle|bouncy house|jump house|inflatable castle|inflatable
+party bags|party favors|party favor|favor bags|treat bags|take home bags
+sweets|dulces|gummy bears|gummies|gummy worms|jelly beans|lollies|sweeties
+wrapping paper|gift wrap|wrapping|gift wrapping
+kids|little kids|lots of kids|screaming kids|happy kids
+children|child|babies|toddlers
+cards|greeting card|greeting cards|envelopes
+games|board games
+music|playlist|live music|band|live band
+guests|people|party guests|partygoers|visitors|crowd
+party poppers|confetti cannon|confetti popper
+family|relatives|family members|whole family|extended family
+birthday boy|birthday child|birthday kid|birthday person
+# Answers the list was missing.
+frosting|icing|buttercream|cake frosting|cake icing
+sprinkles|hundreds and thousands|jimmies|nonpareils|rainbow sprinkles
+cake pops|cake pop
+photos|pictures|photographs|selfies|taking pictures|taking photos
+gift bags|gift bag
+tissue paper
+lights|fairy lights|string lights|twinkle lights|party lights|strobe lights
+siblings|brother|sister|brothers|sisters|big sister|little sister|big brother|little brother
+food|party food|snacks|snack|refreshments|finger food|buffet
+desserts|dessert|dessert table|sweet table|candy table|candy buffet|treats
+smiles|smile|smiling|happy faces|happiness|joy
+laughter|laughing|laughs
+glow sticks|glowsticks|glow bracelets|glow necklaces
+video games|video game|gaming
+water|bottled water|water bottles
+garland|garlands|paper garland
+hide and seek|hide and go seek
+tag|playing tag
+water guns|water gun|squirt gun|water pistol|super soaker
+nerf guns|nerf|nerf gun|nerf war|nerf battle
+playground|swings|swing set|jungle gym|climbing frame|play area|playset
+skating|ice skating|roller skating|skating rink|roller rink|ice rink|roller disco
+popsicles|popsicle|ice lolly|ice lollies|ice pops|freeze pops
+pigs in a blanket|pigs in blankets
+tacos|taco|taco bar
+pretzels
+wings|chicken wings|buffalo wings
+cake topper|cake toppers
+lighter|lighters|matches|candle lighter
+fairy bread
+brigadeiros
+longevity noodles|long life noodles|birthday noodles
+las mañanitas|las mananitas|mananitas
+bumps|birthday bumps|the bumps
+
+[drop]
+# Spellings that are moved to the answer they mean (the [add] lines above take them in).
+party poppers|party blowers|blowers|party horn
+plates|paper cups
+parents|grandparents
+cake knife|cake slice
+number balloons|helium balloons
+disco|lights
+photo booth|photos
+
+[show]
+sweets|candy
+crisps|chips
+jelly|jello
+bouncy castle|bounce house
+party bags|goodie bags
+candy floss|cotton candy
+birthday boy|birthday boy or girl
+face painter|face painting
+mum|mom
+grandma|grandparents
+auntie|aunt
+garden|backyard
+rubbish|trash
+cinema|movies
+colouring|coloring
+teddy|teddy bear
+dj|DJ
+bbq|BBQ
+bumps|the bumps

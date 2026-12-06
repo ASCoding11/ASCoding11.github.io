@@ -7,46 +7,44 @@ list: cities
 # Then: node tools/curate.js check cities
 
 [said]
-# What a mostly American crowd types, most said first: home first (New York far ahead), then the world's famous
-# giants. "Big" pulls Tokyo, Beijing, Shanghai and Mexico City up, and pushes pretty but small places down.
+# What a mostly American crowd types, most said first: New York far ahead, then the world's famous giants. "Big"
+# pulls Tokyo, Beijing, Shanghai and Mexico City up, and Dubai is the city teenagers know from its skyline.
 new york
 tokyo
 london
 --- 3
-los angeles
 paris
-chicago
+los angeles
 beijing
 shanghai
+chicago
 mexico city
-hong kong
---- 10
-mumbai
-sydney
 dubai
+--- 10
+hong kong
+mumbai
 moscow
 rome
-berlin
+sydney
+seoul
 delhi
 toronto
-houston
-seoul
-sao paulo
-miami
-singapore
+berlin
 cairo
+houston
+sao paulo
+singapore
+miami
+istanbul
 rio de janeiro
 las vegas
 san francisco
-istanbul
-# The two "clever" giants: plenty of people reach for them because they sound rare.
-lagos
-jakarta
---- 30
-# Past here every answer scores the same (Deep water), so the order only matters for lists built from this one.
-madrid
-barcelona
 bangkok
+madrid
+--- 30
+# Past here every answer scores the same (Deep water), so the order only matters for the lists built from this
+# one. It runs through the big and famous cities a class would come up with between them, home towns included.
+barcelona
 boston
 dallas
 washington
@@ -68,7 +66,6 @@ athens
 dublin
 vienna
 manila
-metro manila
 austin
 munich
 milan
@@ -92,7 +89,6 @@ cleveland
 baltimore
 manchester
 st. louis
-saint louis
 kansas city
 charlotte
 liverpool
@@ -118,6 +114,7 @@ birmingham
 indianapolis
 columbus
 salt lake city
+lexington
 honolulu
 sacramento
 san jose
@@ -131,6 +128,7 @@ frankfurt
 naples
 warsaw
 oslo
+tacoma
 helsinki
 geneva
 kyiv
@@ -144,6 +142,7 @@ ho chi minh city
 ottawa
 calgary
 louisville
+fort lauderdale
 raleigh
 jacksonville
 fort worth
@@ -153,15 +152,16 @@ albuquerque
 omaha
 buffalo
 anchorage
+colorado springs
 marseille
 lyon
 nice
+hartford
 seville
 valencia
 porto
 krakow
 cologne
-koln
 reykjavik
 tel aviv
 kabul
@@ -170,19 +170,21 @@ beirut
 islamabad
 chennai
 hyderabad
+scottsdale
 kathmandu
 wuhan
 pyongyang
 ulaanbaatar
-ulan bator
 timbuktu
 marrakech
 addis ababa
 accra
 brisbane
 perth
+newcastle
 guadalajara
 cancun
+bakersfield
 tijuana
 caracas
 brasilia
@@ -192,10 +194,11 @@ san juan
 kingston
 edmonton
 quebec city
-quebec
 winnipeg
 newark
 oakland
+saint paul
+knoxville
 leeds
 belfast
 cardiff
@@ -209,6 +212,7 @@ alexandria
 algiers
 tunis
 tripoli
+grand rapids
 khartoum
 dakar
 mogadishu
@@ -222,6 +226,7 @@ adelaide
 canberra
 wellington
 yokohama
+chattanooga
 hiroshima
 nagasaki
 busan
@@ -235,6 +240,7 @@ phnom penh
 yangon
 colombo
 jaipur
+rochester
 pune
 agra
 quito
@@ -248,6 +254,7 @@ turin
 rotterdam
 minsk
 sofia
+toledo
 zagreb
 stuttgart
 dusseldorf
@@ -255,64 +262,75 @@ antwerp
 bordeaux
 salzburg
 riga
+tallahassee
 tallinn
 sarajevo
+plano
 genoa
 bologna
+irvine
 malaga
 bilbao
+mesa
 dresden
 nuremberg
+virginia beach
 odesa
 vladivostok
+long beach
 bratislava
 the hague
+anaheim
 amman
 kuwait city
+fresno
 jeddah
 aleppo
+tulsa
 medina
 baku
+jersey city
 kigali
 harare
+wichita
 rabat
 fez
-fes
+richmond
 tangier
 mombasa
+pasadena
 chiang mai
 kobe
+boise
 hangzhou
 harbin
+providence
 volgograd
 kazan
+reno
 sochi
 nottingham
+des moines
 leicester
 halifax
+spokane
 gold coast
 christchurch
-virginia beach
-long beach
-fresno
-tulsa
-wichita
-richmond
-boise
-reno
-des moines
 little rock
-baton rouge
-madison
-charleston
 guatemala city
 san salvador
+baton rouge
 cusco
 port-au-prince
+arlington
+madison
+charleston
+corpus christi
 
 [lure]
-# None. The megacities people reach for to look clever (Mumbai, Sao Paulo, Lagos, Jakarta) are on the said list
-# where they fall.
+# The two giants a player names to look clever, and so do a great many others.
+lagos
+jakarta
 
 [gem]
 # Eight of the biggest cities on Earth that almost nobody in this crowd thinks of: each has well over ten
@@ -333,8 +351,56 @@ karachi
 [add]
 # Big cities the list did not have.
 Brasília|brasilia|brasilia df
-Mendoza|mendoza argentina
+Mendoza
 Kherson
+Goma
+Yongin
+Playa del Carmen
+Brașov|brasov
+Heraklion|iraklio|iraklion
+# Cities the data had filed under the name of another city (Cancun under Changchun, Mashhad under Alexandria,
+# Salvador under San Salvador ...). [drop] takes the names off the wrong city; here each one becomes its own city.
+Cancún|ciudad cancun|kankun|cancoon
+Mashhad|mashad|meshhed
+Salvador|salvador da bahia|salvador bahia
+Colorado Springs|colorado spgs
+Surrey|city of surrey
+Victoria
+Dili|city of dili
+Sylhet|silet|sylhet town
+Stavropol|voroshilovsk
+Duque de Caxias
+São Luís|sao luis maranhao
+San Luis Río Colorado|san luis rio kolorado
+Las Tunas|victoria de las tunas
+Santiago de los Caballeros
+George Town, Penang|penang|penang city
+Taguig|taguig city|city of taguig
+Samarra|samarrah
+Sahiwal
+San Pablo|san pablo city
+Saint-Louis, Senegal|ndar
+Bally
+saint paul|st paul
+st louis|saint louis
+ciudad juarez|juarez
+jeju city|jeju|jeju si
+cabo san lucas|cabo|los cabos
+# The same city entered twice: the second entry is under [drop] and its names come here.
+cologne|koln|koeln
+fez|fes
+ulaanbaatar|ulan bator|ulan bataar|ulaan baatar|ulan batar|ulaanbator
+quebec city|quebec
+manila|metro manila|metropolitan manila
+gaza city|gaza|gaaza
+ghent|gent|gand
+jilin|jilin city|kirin
+fallujah|al fallujah
+mandaluyong|mandaluyong city
+al hasakah|hasakah|hassakeh
+jubail|al jubayl|al jubail
+qamishli|al qamishli
+vasai virar|virar|vasai virar city
 # The English name, where the list only had the local one, and the local name where it only had the English.
 makkah|mecca|mekka|meca
 macau|macao
@@ -346,18 +412,33 @@ munich|munchen
 florence|firenze
 venice|venezia
 lisbon|lisboa
-warsaw|warszawa
+warsaw|warszawa|varsovia
 moscow|moskva
-brussels|bruxelles
+brussels|bruxelles|bruselas
 antwerp|antwerpen|anvers
-geneva|geneve
+geneva|geneve|ginebra
 bruges|brugge
 mexico city|ciudad de mexico
 new york|nueva york
-ulaanbaatar|ulan bataar|ulaan baatar|ulan batar|ulaanbator
 nizhny novgorod|nizhni novgorod|gorky
 rostov-on-don|rostov
 cluj-napoca|cluj
+mangaluru|mangalore
+puducherry|pondicherry
+ciudad nezahualcoyotl|nezahualcoyotl
+san miguel de tucuman|tucuman
+a coruna|la coruna|corunna
+mykolayiv|mykolaiv|nikolaev|nikolayev
+# The Spanish names many US players grew up with (the ones not already here as the city's own spelling).
+london|londres
+delhi|nueva delhi
+istanbul|estambul
+athens|atenas
+singapore|singapur
+jakarta|yakarta
+new orleans|nueva orleans
+marseille|marsella
+tunis|tunez
 # Older names people still use.
 st petersburg|leningrad|petrograd
 odesa|odessa
@@ -373,6 +454,7 @@ chongqing|chungking
 istanbul|byzantium
 kharkiv|kharkov
 visakhapatnam|vizag
+beijing|peiping
 # Nicknames and short forms.
 chicago|chi town|chitown|windy city
 los angeles|city of angels
@@ -386,16 +468,18 @@ jacksonville|jax
 cincinnati|cincy
 johannesburg|jozi
 pittsburgh|pittsburg
+# A misspelling the typo check does not reach (two letters swapped and the answer is deep in the said list).
+beirut|beruit
 # The game only forgives typos in answers on the said list. The eight gems are the hardest of the megacities to
 # spell, so their likely misspellings are written out.
-chongqing|chongquing|chonqing|chongking|chonquing|chongching|chongqin|chongqung|chongqinq|chong ching|chongqing china
-guangzhou|guangzou|guanzhou|guangzho|gaungzhou|guangchou|guangzhuo|gwangzhou|guangjou|guang zhou|guangzhou china
-shenzhen|shenzen|shenzhin|shenzehn|shenjen|schenzhen|shenzhan|shen zhen|shenzhen china|senzhen|shenzheng
-tianjin|tianjing|tainjin|tianjn|tianjian|tianjin china|tienjin|tian jin
-kinshasa|kinshasha|kinsasha|kinshassa|kinshaza|kinsasa|kinshasa congo|kinshasa drc
-lahore|lahor|lahour|lahore pakistan|lahorr|lahoor
-dhaka|dakha|dhakka|dakka|dhaka bangladesh|daka|dhaca|dahka
-karachi|karachee|karanchi|krachi|karachi pakistan|karaci|karachie
+chongqing|chongquing|chonqing|chongking|chonquing|chongching|chongqin|chongqung|chongqinq|chong ching
+guangzhou|guangzou|guanzhou|guangzho|gaungzhou|guangchou|guangzhuo|gwangzhou|guangjou|guang zhou
+shenzhen|shenzen|shenzhin|shenzehn|shenjen|schenzhen|shenzhan|shen zhen|senzhen|shenzheng
+tianjin|tianjing|tainjin|tianjn|tianjian|tienjin|tian jin
+kinshasa|kinshasha|kinsasha|kinshassa|kinshaza|kinsasa
+lahore|lahor|lahour|lahorr|lahoor
+dhaka|dakha|dhakka|dakka|daka|dhaca|dahka
+karachi|karachee|karanchi|krachi|karaci|karachie
 
 [drop]
 # Boroughs and districts of New York and London: parts of a city, not cities.
@@ -704,7 +788,6 @@ al ain|spring
 henderson|basic
 touba|tuba
 homs|hems
-vitória|tunas
 kalemyo|kale
 little rock|acropolis
 cuenca|cue
@@ -714,7 +797,7 @@ thiès|ties
 tallahassee|newton
 tallahassee|newtown
 toruń|torn
-annaba|bone
+annaba|bone|bon
 tarsus|tars
 lutsk|luck
 pandi|panda
@@ -728,6 +811,107 @@ floridablanca|florida
 hamilton|tron
 columbus|franklin
 nizhny novgorod|nino
+singapore|spore
+agra|agro
+lille|lil
+basel|bale
+vinh|vin
+munster|minster
+concepcion|conception
+carolina|caroline
+turku|abo
+ibb|abb
+bilimora|mora
+ivanovo|ivanov
+machilipatnam|krishna
+bihar sharif|bihar
+arrah|ara
+thatta|tata
+neuss|neu
+angren|turk
+aurora|fletcher
+taizhou|tai
+chenzhou|chen
+shangluo|shang
+peicheng|pei
+fengcheng|feng
+cali|kali
+guadalupe|gustavo adolfo madero|delegacion gustavo a madero
+wellington|hie ling dong
+# Another city's names that the data filed under this one; [add] makes each of them a city of its own.
+changchun|cancun|cancuna|kankoun|kankun|ciudad cancun|cancun quintana roo|cancun mexico|cancoon
+alexandria|mashhad|masant|masat
+san salvador|salvador|bahia|baia|salvador da bahia|salvador bahia|sao salvador da bahia de todos os santos
+el paso|colorado springs|colorado spgs|fontes coloratenses|colorado springs colorado|olympic city usa|colorado springs co
+sari|surrey|surrej|surrey british columbia|surrey bc|city of surrey
+vitoria|victoria|las tunas|las tunasas|tunas|viktoriya|viktori|viktoria|viktoria vretanikis kolomvias|victoria city|victoria seychelles|port victoria|victoria de las tunas
+delhi|dili|city of dili
+jalalabad|sylhet|rajnagar|silet|sylhet town|sylhet mahanagar|city of srihatta
+tolyatti|stavropol|stawropol|stauropoli|voroshilovsk
+caxias do sul|duque de caxias|duke de kashijas|duke de kasijasas|duque de caxias rio de janeiro|caxias das aldeias altas|caxias maranhao
+san luis potosi|sao luis|maranham|maranhao|sao luis maranhao|san luis rio colorado|san luis rio kolorado|san luis argentina
+santiago|santiago de los caballeros|santjago de los kabaleros|santiago de los kampagieros
+georgetown|george town penang|penang city
+santa ana|taguig|city of taguig|tagig|taguig metro manila|taguig city
+samara|samarra|samarrah|saimarreh
+montgomery|sahiwal|sakhivale|sohiwal|sahivalas|sakhival
+salinas|san pablo|san pablo city|san pablas|san pamplo
+sao paulo|st paul
+ciudad benito juarez|juarez
+yei|jejus
+cabo de santo agostinho|cabo
+# Saint-Louis in Senegal had the plain "Saint Louis" that Americans type for St. Louis: it comes back under [add]
+# as Saint-Louis, Senegal, and St. Louis takes the plain name.
+saint louis
+# A small or different place whose name the data filed under a big city (Napa under Naha, Galle under Halle,
+# French Lick under Nashville, Kita ward under Quito, the Olympic town of Albertville under Kalemie).
+naha|napa
+halle|galle
+joao pessoa|fredericia|paraiba
+kalemie|albertville
+quito|kita|kita city|kita ku
+warsaw|phoenix city
+nashville|french lick
+# The same city entered twice: the second entry goes, and its names are added to the first under [add].
+koln
+fes
+ulan bator
+quebec
+metro manila
+gaza
+gent
+jilin city
+zhu cheng city
+puer city
+al fallujah
+mandaluyong city
+hasakah
+al jubayl
+jiayuguan city
+al qamishli
+virar
+# Not cities: districts of Chinese and Taiwanese cities (Tongzhou in Beijing, Longgang in Shenzhen, Banan in
+# Chongqing ...), a district of Vietnam, communes and neighbourhoods of Kinshasa, Conakry, Luanda and Guarulhos, a
+# prefecture of Togo and a subdivision of Kerala, and a town near Kolkata listed under the name of the island of Bali
+# (it comes back as Bally, its usual name).
+bade
+tongzhou
+longgang
+banan
+dongsheng
+chengguan qu
+heshan
+hengshan
+neihu
+shulin
+viet yen
+masina
+camayenne
+nova vida
+jardim presidente dutra
+golfe
+kanayannur
+bali
 
 [show]
 # The name English speakers use, without the region tacked on.

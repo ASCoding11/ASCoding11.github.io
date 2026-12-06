@@ -114,7 +114,7 @@ mocha
 
 [add]
 # --- other names for answers the list has
-jerusalem|yerushalayim
+jerusalem|yerushalayim|quds
 mecca|mekka|meca|makkah al mukarramah
 dubai|dubayy
 abu dhabi|abu zaby|abu zabi
@@ -170,6 +170,11 @@ beirut|beruit
 al wakrah|wakrah|wakra
 hodeidah|hudaydah
 salalah|salala
+buraydah|burayda
+# The data joins two cities near Tehran under the one answer "Qods": Karaj, the big one, gets its own answer here
+# (its spellings are dropped from Qods below), and Qods keeps its long name.
+Karaj|karadj|karadje
+qods|shahr-e qods
 # --- ancient cities of the region that players name (Petra and Palmyra are on the list already)
 Babylon
 Nineveh|ninive
@@ -259,6 +264,7 @@ Quseir|el quseir|al quseir
 [drop]
 # Spellings that read an ordinary word or a different place as one of these cities.
 qods|gods
+qods|karaj|karadj|karadje
 kars|cars
 al ain|spring
 alasehir|philadelphia
@@ -289,6 +295,7 @@ bush
 constantinople
 # A second copy of Basra: without it "Basrah" is read as Basra and scores what Basra scores.
 basrah
+# A second copy of Buraydah under a name with the country on the end: "Buraydah" still counts without it.
 buraydah saudi arabia
 # Districts of Istanbul, Izmir, Ankara, Bursa, Antalya and Denizli: parts of a city, not cities.
 fatih
@@ -326,7 +333,6 @@ merkezefendi
 
 [show]
 # Plain names for the answers people type (the data's names carry marks most players never see).
-qods|Karaj
 tadmur|Palmyra
 rafah|Rafah
 khan yunis|Khan Yunis

@@ -2,30 +2,619 @@ list: clothing
 # Curated answers for the list "clothing" (bank file l-clothing.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   302 | Name a piece of clothing
-#   674 | Name a piece of clothing that starts with S   (filter ^s)
+#   674 | Name a piece of clothing that starts with S   (filter ^s: see l-clothing@674.txt)
 # One answer per line, in any spelling the list accepts (node tools/curate.js show clothing prints them).
 # Then: node tools/curate.js check clothing
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The laundry basket first (shirt, pants, socks), then the closet and the shoe rack, then the winter drawer.
+shirt
+pants
+socks
+--- 3
+jeans
+hoodie
+dress
+hat
+shoes
+jacket
+sweater
+--- 10
+shorts
+skirt
+coat
+underwear
+scarf
+gloves
+sweatpants
+leggings
+tie
+belt
+boots
+pajamas
+beanie
+sneakers
+tank top
+vest
+bra
+blouse
+suit
+cap
+--- 30
+# Said, but by few: every one of these scores 70.
+flip-flops
+sandals
+crop top
+cardigan
+mittens
+swimsuit
+slippers
+high heels
+polo
+jersey
+overalls
+tuxedo
+raincoat
+turtleneck
+bikini
+robe
+blazer
+flannel
+uniform
+tights
+onesie
+romper
+jumpsuit
+crocs
+slides
+windbreaker
+parka
+puffer jacket
+leather jacket
+denim jacket
+cape
+apron
+bow tie
+suspenders
+headband
+bandana
+earmuffs
+swim trunks
+boxers
+briefs
+undershirt
+nightgown
+gown
+wedding dress
+leotard
+sari
+tracksuit
+fleece
+trench coat
+peacoat
+shawl
+balaclava
+henley
+letterman jacket
+sundress
+maxi dress
+miniskirt
+pencil skirt
+sweater vest
+stockings
+knee socks
+thermal
+sweatband
+cargo pants
+khakis
+chinos
+capris
+culottes
+camisole
+slip
+mask
+costume
+scrubs
+lab coat
+yoga pants
+bodysuit
+corset
+crewneck
+v-neck
+top
+hood
+bib
+beret
+fedora
+cowboy hat
+top hat
+bucket hat
+sun hat
+visor
+straw hat
+bowler hat
+graduation cap
+turban
+hijab
+burqa
+durag
+bonnet
+veil
+headscarf
+kippah
+fez
+chef hat
+hard hat
+swim cap
+rain hat
+loafers
+flats
+moccasins
+cleats
+dress shoes
+platform shoes
+bell-bottoms
+corduroys
+bike shorts
+skort
+jeggings
+snow pants
+snowsuit
+wetsuit
+rash guard
+quarter zip
+tube top
+halter top
+bomber jacket
+fur coat
+diaper
+leg warmers
+panties
+boxer briefs
+knickers
+hawaiian shirt
+tunic
+kaftan
+anorak
+cloak
+sash
+sarong
+dungarees
+coveralls
+grass skirt
+loincloth
+fatigues
+safety vest
+sailor suit
+ballet shoes
+tap shoes
+boat shoes
+mary janes
+mules
+espadrilles
+slip-ons
+jelly shoes
+waders
+sailor hat
+flat cap
+newsboy cap
+panama hat
+trapper hat
+pith helmet
+tin foil hat
+tankini
+cover-up
+tailcoat
+spacesuit
+karate gi
+shacket
+arm warmers
+neck gaiter
+feather boa
+nightshirt
+rugby shirt
+bolo tie
+ascot
+parachute pants
+harem pants
+rain pants
+chaps
+bloomers
+girdle
+garter
+hoop skirt
+petticoat
+breeches
+smock
+wrap
+habit
+kurta
+dashiki
+hanbok
+muumuu
+hosiery
+garment
+footwear
+headgear
+outerwear
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "unusual" picks everyone hunting for a rare one reaches for: the costume shelf (kilt, toga, kimono, tutu,
+# lederhosen, sombrero), the poncho, and the funny-word one (cummerbund). Each pays 30.
+kilt
+kimono
+toga
+poncho
+tutu
+sombrero
+lederhosen
+cummerbund
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real clothes a keen player could name and hardly anyone does: the cartoon gangster's spats, Sherlock's
+# deerstalker, the rider's jodhpurs, rubber galoshes over your shoes, the fisherman's sou'wester, a Shakespearean
+# doublet, the palace guard's tall bearskin, and the little hat at a royal wedding.
+spats
+deerstalker
+jodhpurs
+galoshes
+sou'wester
+doublet
+bearskin
+fascinator
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# (every hand-written answer of weight 3 to 5 is an everyday garment and is on the said list)
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# One more name for an answer the list has. A kind of a garment that only differs by colour, print, cut or brand is a
+# spelling of it, so "graphic tee" scores as shirt does and "skinny jeans" as jeans does, instead of paying 90.
+# (The data had several of these as answers of their own: they are dropped below and come back here.)
+shirt|tee|tee shirt|white shirt|striped shirt|graphic tee|white tee|dress shirt|button-down|button down shirt|button up|button up shirt|oxford shirt|long sleeve|long sleeve shirt|short sleeve shirt|bowling shirt|baby tee|baseball tee|tie dye shirt|tie dye|poet shirt|pirate shirt
+pants|black pants|dress pants|wide leg pants|work pants|leather pants
+jeans|skinny jeans|mom jeans|boyfriend jeans|straight leg jeans|bootcut jeans|baggy jeans|wide leg jeans|flare jeans|blue jeans|denim jeans
+dress|black dress|little black dress|lbd|prom dress|cocktail dress|party dress|evening dress|mini dress|midi dress|slip dress|shift dress|sheath dress|wrap dress|shirt dress|sweater dress|tennis dress|jersey dress|a-line dress|maternity dress
+skirt|a-line skirt|midi skirt|maxi skirt|tennis skirt|pleated skirt|poodle skirt|denim skirt|wrap skirt
+sweater|pullover|cashmere sweater|oversized sweater|christmas sweater|ugly sweater|holiday sweater|cable knit sweater|fisherman sweater|aran sweater|knit sweater
+hoodie|zip up hoodie|zip up|pullover hoodie|zip hoodie|hooded sweatshirt
+coat|winter coat|overcoat|topcoat|camel coat|wool coat|greatcoat|dress coat
+jacket|winter jacket|suit jacket|track jacket|ski jacket|shell jacket|softshell|softshell jacket|field jacket|safari jacket|barn jacket|chore jacket|harrington jacket|tweed jacket|snow jacket
+blazer|sport coat|sport jacket|sports jacket|navy blazer|school blazer
+shorts|bermuda shorts|bermudas|jean shorts|jorts|denim shorts|cutoffs|gym shorts|basketball shorts|running shorts|athletic shorts|short shorts|cargo shorts|hot pants|sweat shorts
+sweatpants|sweats|track pants|trackies|tracksuit bottoms|tracky bottoms|jogging bottoms|jogging pants|lounge pants
+socks|ankle socks|crew socks|tube socks|compression socks|no show socks|toe socks|wool socks|fuzzy socks|athletic socks|dress socks|slipper socks|argyle socks|sox
+knee socks|knee high socks|knee highs|over the knee socks
+stockings|nylons|thigh highs
+tights|pantyhose|panty hose|fishnets|fishnet tights|fishnet stockings|hose
+underwear|undies|underpants|smalls|drawers
+briefs|tighty whities|y-fronts
+boxers|boxer shorts
+bra|bralette|brassiere
+thermal|thermals|thermal underwear|base layer
+tank top|tank|tank shirt|singlet top|vest top|muscle shirt|muscle tee|sleeveless shirt|wife beater
+camisole|cami|camisole top
+turtleneck|polo neck|roll neck|mock neck|mock turtleneck|turtleneck sweater
+cardigan|cardi|cardigan sweater
+vest|gilet|body warmer|puffer vest|down vest
+puffer jacket|puffer coat|puffy jacket|puffy coat|down jacket|down coat|puffa jacket
+raincoat|rain jacket|slicker|mac|mackintosh|macintosh|cagoule|kagoul|pac a mac|waterproof jacket
+windbreaker|windcheater
+denim jacket|jean jacket|trucker jacket
+leather jacket|moto jacket|biker jacket|motorcycle jacket
+bomber jacket|bomber|flight jacket
+letterman jacket|varsity jacket|letterman
+fleece|fleece jacket|polar fleece|sherpa jacket
+trench coat|trench
+tuxedo|tux|dinner jacket
+flannel|flannel shirt|plaid shirt
+polo|golf shirt
+jersey|football jersey|basketball jersey|hockey jersey|soccer jersey|baseball jersey|sports jersey
+uniform|school uniform|sports uniform|baseball uniform|cheer uniform|cheerleading uniform|military uniform|police uniform
+capris|capri pants|pedal pushers
+culottes|gauchos|gaucho pants
+cargo pants|cargos
+swimsuit|swimming costume|cozzie|cossie|swimmers|bathers|togs|swimwear|speedo|one piece|one piece swimsuit|bathing costume|swimming suit|swim briefs|speedo swimsuit
+bikini|two piece|bikini top|two piece swimsuit|bikini bottoms
+swim trunks|trunks|swimming trunks|swim shorts|board shorts
+pajamas|jammies|jim jams|pajama pants|pajama bottoms|pyjama bottoms|pj pants|footie pajamas|footed pajamas|sleepwear|nightwear|nightclothes
+nightgown|nightie|nightdress
+robe|dressing gown|housecoat|choir robe|judges robe|monk robe|kimono robe
+gown|ball gown|evening gown|graduation gown|academic gown|cap and gown
+wedding dress|wedding gown|bridal gown|bridal dress
+slip|half slip|full slip
+romper|playsuit|romper suit
+onesie|babygro|babygrow|sleepsuit
+jumpsuit|prison jumpsuit|flight suit
+coveralls|boiler suit
+overalls|bib overalls|shortalls
+tracksuit|sweatsuit|track suit|jogging suit|shell suit
+tutu|ballet tutu|ballet skirt
+cap|baseball hat|snapback|trucker hat|trucker cap|dad hat|fitted cap|fitted hat|ball cap
+beanie|toque|tuque|knit cap|knit hat|winter hat|woolly hat|bobble hat|pom pom hat|ski hat|wool hat|wool cap|beany
+cowboy hat|stetson|ten gallon hat
+balaclava|ski mask
+hood|cowl
+bandana|kerchief
+gloves|fingerless gloves|winter gloves|work gloves|driving gloves|leather gloves|gauntlets|opera gloves|ski gloves
+mittens|mitts
+scarf|infinity scarf|neck scarf|muffler|winter scarf|blanket scarf
+tie|clip on tie
+suspenders|braces
+sweatband|wristband|wrist band
+earmuffs|ear warmers
+costume|halloween costume|fancy dress|fancy dress costume
+mask|face mask|halloween mask
+cape|superhero cape|capelet|rain cape
+shawl|pashmina
+sarong|pareo|pareu|lava lava|sulu
+poncho|ruana|rain poncho
+apron|pinny
+boots|rain boots|rainboots|wellies|wellington boots|wellingtons|gumboots|rubber boots|cowboy boots|combat boots|hiking boots|snow boots|winter boots|ankle boots|chelsea boots|work boots|riding boots|knee high boots|thigh high boots|doc martens|docs|timberlands|timbs|uggs|ugg boots|army boots|military boots
+athletic shoe|sneaker|running shoes|tennis shoes|gym shoes|kicks|high tops|basketball shoes|runners|plimsolls|jordans|nikes|converse|vans
+high-heeled shoe|stilettos|stiletto heels|pumps|kitten heels|wedges|wedge heels|court shoes
+clog|crocs|sabots
+sandal|birkenstocks|gladiator sandals|huaraches|sandles
+slippers|house shoes|bunny slippers
+dress shoe|oxfords|oxford shoes|wingtips
+moccasin|mocassin
+platform shoe|platform sneakers|platform boots
+combination|union suit|combinations
+bonnet|sleep bonnet|satin bonnet|hair bonnet
+suit|pinstripe suit|three piece suit
+leggings|flare leggings
+corset|corset top
+top|peplum top
+boonie hat|bush hat|safari hat
+panties|panty|pantys
+# Answers the list was missing. Each is a real thing you wear, said by somebody somewhere; left out on purpose:
+# jewellery, bags, glasses, watches, wigs and hair ties (worn, but not clothing), helmets, skates, shin guards and
+# life jackets (gear), lingerie, the thong and the sports bra (the school-safe check refuses them).
+Flip-flops|flip flop|jandals
+Slides|sliders|slide sandals
+Loafers|loafer|penny loafers
+Flats|ballet flats
+Cleats|football boots|soccer cleats|soccer boots|football cleats|baseball cleats
+Boat shoes|deck shoes|topsiders
+Ballet shoes|ballet slippers|pointe shoes
+Tap shoes
+Jelly shoes|jellies|jelly sandals
+Slip-ons|slip on shoes
+Galoshes|galosh|overshoes
+Mukluks|mukluk|muckluck
+Waders|fishing waders
+Geta
+Zori
+Bell-bottoms|bell bottoms|flares|flared pants|flare pants
+Corduroys|cords|corduroy pants|corduroy trousers
+Jeggings
+Bike shorts|biker shorts|cycling shorts|bicycle shorts
+Skort
+Snow pants|ski pants|salopettes|snow trousers|ski trousers
+Rain pants|rain trousers|waterproof trousers|overtrousers
+Harem pants
+Parachute pants
+Jodhpurs|jodphurs|riding pants|riding breeches|jodpurs
+Chaps
+Fatigues|combat fatigues|camo|camo pants|camos|cammies
+Snowsuit|snow suit|ski suit
+Drysuit|dry suit
+Rash guard|rashguard|rash vest|swim shirt
+Spacesuit|space suit
+Unitard
+Singlet|wrestling singlet
+Gi|karate gi|judo gi|karate uniform|keikogi|dobok
+Tankini
+Cover-up|cover up|beach cover up|swim cover up
+Diaper|nappy|nappies|diapers
+Quarter zip|quarter zip sweater|half zip|1/4 zip
+Shacket|shirt jacket|overshirt
+Tube top|bandeau
+Halter top|halter|halterneck
+Hawaiian shirt|aloha shirt
+Fur coat|faux fur coat|mink coat
+Shearling jacket|shearling coat|sheepskin coat|sheepskin jacket
+Duffle coat|duffel coat|toggle coat
+Tailcoat|tails|tail coat|morning coat|morning suit
+Frock coat
+Smoking jacket
+Safety vest|high visibility vest|hi vis vest|hi-vis|hi viz|reflective vest|high vis vest
+Pinafore|pinafore dress|jumper dress
+Nightshirt|night shirt|sleep shirt
+Muumuu|mumu|muu muu
+Grass skirt|hula skirt
+Hoop skirt|crinoline|hoopskirt
+Bodice
+Bustle
+Farthingale
+Ruff
+Bloomers
+Girdle
+Garter|garters|sock garters
+Leg warmers|legwarmers
+Arm warmers
+Gaiters|leg gaiters
+Spats
+Puttees|puttee
+Neck gaiter|neck warmer|neck gator
+Bolo tie|bola tie
+Cummerbund
+Neckerchief
+Feather boa|boa
+Shrug
+Beret
+Fedora
+Sombrero
+Sun hat|sunhat
+Rain hat|rainhat|rain cap
+Visor|sun visor
+Panama hat|panama
+Boater|boater hat|straw boater
+Newsboy cap|newsboy hat|paperboy cap|cabbie hat|baker boy hat
+Deerstalker|deerstalker hat
+Busby
+Fez|tarboosh
+Turban
+Hijab
+Headscarf|head scarf|babushka
+Durag|du rag|do rag|doo rag|wave cap
+Veil|wedding veil|bridal veil
+Chef hat|chefs hat|chef's hat|toque blanche
+Hard hat|hardhat|construction hat
+Swim cap|swimming cap|bathing cap
+Kippah|yarmulke|yarmulka|kippa|skullcap|skull cap
+Fascinator
+Tam o' shanter|tam o shanter|tam|tammy
+Mob cap
+Wimple
+Keffiyeh|kufiya|kaffiyeh|keffiyah|shemagh
+Kufi|kufi cap|taqiyah
+Yukata
+Hakama
+Hanbok
+Lehenga|lehenga choli|lengha
+Choli
+Sherwani
+Dhoti|veshti
+Lungi
+Dupatta|chunni
+Nehru jacket
+Mao suit|mao jacket
+Zoot suit
+Kebaya
+Barong|barong tagalog
+Terno|filipiniana
+Malong
+Djellaba|jellabiya|djellabah|galabeya|jalabiya
+Thobe|thawb|dishdasha|kandura
+Abaya
+Burqa|burka|burkha
+Niqab
+Chador
+Jilbab
+Kanga|khanga
+Kanzu
+Shuka
+Chiton
+Himation
+Peplos
+Dirndl|dirndl dress
+Serape|sarape
+Huipil
+Guayabera
+Rebozo
+Charro suit|mariachi suit
+Amauti
+Pollera
+Tallit|tallis|prayer shawl
+Chef coat|chef jacket|chef whites|chefs whites
+Tricorn|tricorne|tricorn hat|three cornered hat|pirate hat
+Bicorne|bicorn|bicorne hat|napoleon hat
+Witch hat|witches hat
+Wizard hat
+# more names for answers the list already had (a cheongsam is a qipao, a kurti a short kurta)
+cheongsam|qipao
+kurta|kurti
+shalwar kameez|salwar|shalwar|salwar suit
+knickers|knickerbockers
+ascot|cravat
+duster coat|duster
+vestment|alb|chasuble
+ushanka|trapper hat|russian hat|fur hat|earflap hat
+square academic cap|mortarboard
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Not a piece of clothing: kinds of clothing, styles and ideas about clothes, a cloth (songket), a bomb belt, and
+# ice skates (gear).
+Fashion accessory
+Vintage clothing
+Haute couture
+Sportswear
+Ready-to-wear
+Winter clothing
+Fur clothing
+Formal wear
+Informal wear
+Children's clothing
+E-textiles
+Clothing in ancient Egypt
+Streetwear
+Islamic clothing
+Japanese clothing
+Clothing in India
+Explosive belt
+Japanese street fashion
+See-through clothing
+Latex clothing
+Religious clothing
+Ready-made garment
+Skin-tight garment
+Chinese clothing
+Vietnamese clothing
+Songket
+Fig leaf
+Figure skate
+# "attire" is all your clothes, not a costume; "rain hat" is any rain hat, not the sou'wester gem (it comes back as
+# its own answer above); "one piece" means a swimsuit to most players, not a dress (moved to swimsuit above)
+Costume|attire
+Sou'wester|rain hat|rainhat
+dress|one piece
+# The data has these as answers of their own; each is a kind of a garment the list has, and comes back above as one
+# more spelling of it (graphic tee is a shirt, skinny jeans are jeans).
+tee
+white shirt
+striped shirt
+graphic tee
+white tee
+dress shirt
+button-down
+oxford shirt
+black pants
+dress pants
+black dress
+little black dress
+LBD
+slip dress
+shift dress
+sheath dress
+wrap dress
+skinny jeans
+mom jeans
+boyfriend jeans
+straight leg jeans
+a-line skirt
+midi skirt
+pullover
+cashmere sweater
+oversized sweater
+overcoat
+topcoat
+camel coat
+navy blazer
+sport coat
+bermuda shorts
+boxer shorts
+capri pants
+flannel shirt
+trunks
+bridal gown
+evening gown
+ball gown
+Nightwear
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+athletic shoe|Sneakers
+high-heeled shoe|High heels
+sandal|Sandals
+clog|Clogs
+moccasin|Moccasins
+espadrille|Espadrilles
+mule|Mules
+platform shoe|Platform shoes
+brogue shoe|Brogues
+dress shoe|Dress shoes
+mary jane shoes|Mary Janes
+slingback|Slingbacks
+dress boot|Dress boots
+square academic cap|Graduation cap
+combination|Union suit

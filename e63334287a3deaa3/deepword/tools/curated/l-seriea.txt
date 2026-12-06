@@ -1,0 +1,165 @@
+list: seriea
+# Curated answers for the list "seriea" (bank file l-seriea.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   619 | Name a club that has played in Italy's Serie A
+# One answer per line, in any spelling the list accepts (node tools/curate.js show seriea prints them).
+# Then: node tools/curate.js check seriea
+#
+# A closed set: every club that has played a season of Serie A since it became one national league in 1929, about
+# 68 of them. The crowd knows the big three (Juventus, the two Milan clubs), then the clubs of the famous cities
+# (Naples, Rome, Florence) and whatever is in the current football video games; players who do not follow the
+# league guess Italian cities, and many of those really had a club in Serie A (Pisa, Verona, Venice, Siena).
+# The old and small clubs are known to very few, so they stay in the Abyss and the most fun of them are the gems.
+# Never in Serie A, so left out: Cosenza, Taranto, Arezzo, Rimini, Sambenedettese, Cittadella, Sudtirol, Juve
+# Stabia, Trapani, Siracusa, Andrea Doria (only the split 1945-46 wartime season, before it joined Sampdoria).
+
+[said]
+# The big three: Juventus first by a long way for an American crowd, then the two Milan clubs.
+juventus
+ac milan
+inter milan
+--- 3
+# The clubs of the famous cities and the recent champions and European finalists.
+napoli
+roma
+lazio
+fiorentina
+atalanta
+torino
+bologna
+--- 10
+# Clubs in the current league and the video games, the 1990s names parents remember, and the famous cities
+# players guess that really had a club in Serie A.
+parma
+sampdoria
+genoa
+udinese
+palermo
+hellas verona
+cagliari
+sassuolo
+monza
+pisa
+lecce
+empoli
+salernitana
+frosinone
+brescia
+bari
+cremonese
+spezia
+siena
+catania
+--- 30
+# Said, but by fewer (70): Serie A clubs of the last twenty years that football fans remember.
+livorno
+benevento
+crotone
+spal
+reggina
+cesena
+pescara
+
+[lure]
+# The "clever" picks lots of players reach for: the club by the famous lake with the famous owners and manager,
+# the club with the fashionable kits (and Venice for players who guess cities), and the little Verona club
+# whose rise is the league's favourite fairy tale.
+como
+venezia
+chievo
+
+[gem]
+# Real Serie A clubs a few fans in a hundred remember, each with a story: the seven-time champions from before the
+# national league who played in its first seasons, the club that went a whole season unbeaten (1978-79) and still
+# finished second, the club where Paolo Rossi became a star and Roberto Baggio began, the club of the city where
+# Enzo Ferrari was born and balsamic vinegar comes from, Zeman's all-attack team of the early 1990s, the Trieste club
+# that was second in 1948, the small town that reached Serie A in 2015, and the club that for years fielded only
+# Italian players.
+pro vercelli
+perugia
+vicenza
+modena
+foggia
+triestina
+carpi
+piacenza
+
+[deep]
+# None: every hand-written answer of weight 3 to 5 is on the said list.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# 1. More ways of writing the clubs the list has: the English name of the city the club is named after, the city
+#    itself where the club's name is made from it (Udine for Udinese, Salerno for Salernitana: players who guess
+#    cities mean that club), the letters in front (SS, US, AC) or "Calcio" after, the older name, and the
+#    nicknames English commentary uses.
+juventus|juventus turin|bianconeri|old lady|la vecchia signora
+ac milan|rossoneri
+inter milan|internazionale milano|nerazzurri|ambrosiana|ambrosiana inter
+napoli|naples|partenopei
+roma|rome|giallorossi
+lazio|ss lazio|biancocelesti
+fiorentina|florence|firenze|acf fiorentina|viola|la viola
+atalanta|atalanta bergamo|bergamo|la dea
+torino|turin|torino calcio|grande torino
+genoa|genoa cfc
+sampdoria|samp|uc sampdoria
+udinese|udinese calcio|udine
+cagliari|cagliari calcio
+hellas verona|hellas
+parma|parma calcio|parma ac
+sassuolo|us sassuolo
+como|como 1907
+monza|ac monza
+lecce|us lecce
+venezia|venice
+salernitana|us salernitana|salerno
+frosinone|frosinone calcio
+spezia|la spezia|spezia calcio
+cremonese|us cremonese|cremona
+pisa|pisa sc
+brescia|brescia calcio
+bari|as bari|ssc bari
+catania|calcio catania
+siena|ac siena|robur siena
+livorno|as livorno
+perugia|ac perugia
+pescara|delfino pescara
+vicenza|lanerossi vicenza|lr vicenza
+padova|padua|calcio padova
+triestina|us triestina|trieste
+ancona|anconitana
+reggina|reggio calabria
+ascoli|ascoli piceno
+pro vercelli|vercelli
+spal|spal ferrara|ferrara
+#
+# 2. Clubs that played in Serie A and were missing (with the seasons, so the next person can check them).
+# Catanzaro 1971-83 (seven seasons), Ternana 1972-73 and 1974-75, Pistoiese 1980-81, Alessandria in the first
+# season (1929-30) and on and off until 1960, Reggiana in the 1990s (not Reggina, the Reggio Calabria club), Mantova
+# in the 1960s, Lucchese in the 1930s and around 1950, Varese and Lecco in the 1960s, Pro Patria around 1950,
+# Legnano in the 1930s and 1950s, Casale in the early 1930s, Sampierdarenese in the 1930s (it later joined Andrea
+# Doria to make Sampdoria). Mantua and Lucca are the English and the city names people type for two of them.
+Catanzaro
+Ternana|terni
+Pistoiese|pistoia
+Alessandria
+Reggiana|reggio emilia
+Mantova|mantua
+Lucchese|lucca
+Varese
+Lecco
+Pro Patria
+Legnano
+Casale
+Sampierdarenese
+
+[drop]
+# None: every answer is hand-written.
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+spal|SPAL
+pro vercelli|Pro Vercelli

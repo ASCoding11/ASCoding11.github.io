@@ -2,29 +2,320 @@ list: inthesky
 # Curated answers for the list "inthesky" (bank file l-inthesky.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   667 | Name something you'd see in the sky
-# One answer per line, in any spelling the list accepts (node tools/curate.js show inthesky prints them).
+# A subjective list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
 # Then: node tools/curate.js check inthesky
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The daytime sky first (sun, clouds), then the night sky, then what flies through it.
+sun
+clouds
+moon
+--- 3
+stars
+bird
+plane
+rainbow
+helicopter
+balloon
+lightning
+--- 10
+kite
+shooting star
+rocket
+fireworks
+sunset
+jet
+drone
+rain
+satellite
+planet
+snow
+eagle
+comet
+storm
+meteor
+sunrise
+spaceship
+eclipse
+full moon
+alien
+--- 30
+# Said, but by few (70). Order does not matter from here on.
+tornado
+thunder
+blimp
+space
+galaxy
+constellation
+big dipper
+north star
+mars
+venus
+jupiter
+saturn
+space station
+iss
+asteroid
+parachute
+skydiver
+parachutist
+glider
+seagull
+crow
+hawk
+butterfly
+bat
+geese
+pigeon
+owl
+vulture
+duck
+swan
+falcon
+parrot
+robin
+sparrow
+raven
+dove
+hummingbird
+cardinal
+blue jay
+pelican
+flock
+bee
+bug
+insects
+fly
+flies
+dragonfly
+swarm
+santa
+sleigh
+reindeer
+dragon
+angel
+witch
+broomstick
+fairy
+peter pan
+flying carpet
+flying saucer
+superhero
+iron man
+pterodactyl
+jetpack
+airship
+zeppelin
+paper plane
+vapour trail
+flag
+lantern
+frisbee
+ball
+leaf
+bubble
+hail
+hailstones
+sleet
+fog
+mist
+smoke
+smog
+haze
+hurricane
+cyclone
+twister
+snowflake
+raindrop
+skyscraper
+mountain
+tower
+crane
+power lines
+wires
+sunbeam
+sun rays
+sunlight
+dusk
+dawn
+# The lazy or not-quite answers: they count (they were written in by hand), but they must not pay 90.
+wind
+sky
+blue
+darkness
+heaven
+horizon
+air
+atmosphere
+ozone
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The picks that feel rare and are not: the "fun" answer (a UFO), the bucket-list answer (the northern lights, the
+# Milky Way) and the comic-book answer ("it's a bird, it's a plane").
+ufo
+northern lights
+aurora
+superman
+milky way
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, deep, and each one is something you could really look up and see.
+skywriting
+murmuration
+moonbow
+pleiades
+orion
+wingsuit
+bat signal
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Hand-written answers of weight 3 that few would think of for the sky.
+flying fish
+searchlight
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# One more name for an answer the list has. A kind of a common answer is a spelling of it: a cumulus cloud scores as
+# clouds, a jumbo jet as a jet, a blood moon as the moon.
+clouds|cumulus|cumulus cloud|cirrus|cirrus cloud|stratus|stratus cloud|nimbus|cumulonimbus|nimbostratus|altocumulus|altostratus|cirrostratus|cirrocumulus|stratocumulus|rain cloud|dark cloud|white cloud|grey cloud|fluffy cloud|puffy cloud|cloud formation
+moon|crescent moon|half moon|new moon|quarter moon|gibbous moon|waxing moon|waning moon|blood moon|harvest moon|blue moon|supermoon|moonlight|moonbeam|moonrise
+stars|starlight|starry sky|stars at night|twinkling stars
+sun|sunshine|the sun shining
+plane|plain|airliner|passenger plane|cargo plane|biplane|seaplane|crop duster|cessna|boeing|boeing 747|747|airbus|concorde|air force one|model plane|toy plane|rc plane|propeller plane|small plane
+jet|jumbo jet|private jet|jet plane|fighter plane|jet fighter|military jet|military plane|warplane|bomber|stealth bomber|spy plane|blue angels|red arrows|air show|airshow
+helicopter|chopper|copter|heli
+balloon|weather balloon|party balloon|helium balloon|red balloon
+blimp|goodyear blimp
+airship|dirigible
+glider|paragliding|hang gliding|sailplane
+parachute|parachuting|parasail|parasailing
+skydiver|skydiving|base jumper|base jumping
+drone|quadcopter
+rocket|rocket ship|model rocket|rocket launch|spacex|spacex rocket|falcon 9
+spaceship|spacecraft|space shuttle|shuttle|starship|space capsule
+ufo|alien spaceship|alien ship|unidentified flying object|uap
+satellite|satellight|starlink|starlink satellite|starlink train|weather satellite
+iss|international space station
+space|universe|cosmos
+meteor|meteor shower|meteorite|fireball
+shooting star|falling star|wishing star
+comet|halleys comet|haleys comet
+galaxy|galaxies
+milky way|milky way galaxy
+north star|polaris
+big dipper|plough|ursa major
+orion|orions belt|belt of orion
+venus|evening star|morning star
+aurora|aurora australis
+lightning|lightning bolt|thunderbolt|forked lightning|fork lightning|sheet lightning|heat lightning|lightning strike|bolt of lightning
+storm|thunderstorm|rainstorm|snowstorm|blizzard|hailstorm|dust storm|sandstorm|electrical storm|lightning storm|supercell
+tornado|waterspout
+hurricane|typhoon|tropical storm
+rain|drizzle|rainfall|downpour|rain shower
+snow|snowfall
+rainbow|double rainbow
+sunset|sundown
+sunrise|sunup
+dusk|twilight|nightfall
+dawn|daybreak|first light
+sunlight|daylight
+sun rays|rays of sun|rays of light|light rays|crepuscular rays|god rays
+sky|night sky|clear sky|red sky|cloudy sky|evening sky
+vapour trail|jet trail|chemtrail|smoke trail
+contrail|condensation trail
+smog|pollution|air pollution
+ash|ash cloud|volcanic ash
+bird|migrating birds|flying birds|birds flying
+flock|flock of birds
+geese|canada geese|canada goose|v formation|flock of geese
+eagle|bald eagle|golden eagle
+falcon|peregrine falcon|peregrine
+seagull|gull
+insects|gnats|midges
+pterodactyl|pteranodon|pterosaur
+reindeer|rudolph|santas reindeer
+sleigh|santas sleigh
+witch|witch on a broomstick|wicked witch
+broomstick|broom|flying broom
+flying carpet|aladdin
+fairy|tinker bell
+superhero|supergirl|thor|captain marvel|wonder woman|green lantern
+ball|baseball|soccer ball|beach ball|pop fly|fly ball|volleyball|tennis ball|golf ball|basketball
+fireworks|firework display|fireworks show|firework show|bottle rocket|roman candle
+lantern|paper lantern|floating lantern
+banner|banner plane|plane with a banner|aerial banner|plane banner
+seeds|dandelion fluff|dandelion seed|dandelion
+mountain|mountain peaks|mountaintop
+tower|cell tower|radio tower
+paper plane|paper aeroplane
+# Moved here from the wrong answer (see [drop]): a flying squirrel is not a flying fish, nor a flying car a carpet.
+Flying squirrel
+Flying car
+# Answers the list was missing. Each one can really be seen up there (or, like Dumbo, famously flies).
+# Left out on purpose: a black hole (it cannot be seen), a dinosaur (only the pterosaurs flew), penguins, ostriches
+# and chickens (they do not fly), ghosts, trees and buildings that stand on the ground (Eiffel Tower, wind turbine),
+# colours other than the blue that was there already.
+Sundog|sundogs|parhelion
+Moonbow|lunar rainbow
+Fogbow|white rainbow
+Halo|sun halo|moon halo|ring around the moon|ring around the sun
+Green flash
+Noctilucent clouds|night shining clouds
+Lenticular clouds|lenticular cloud
+Mammatus clouds|mammatus
+Ball lightning
+Murmuration|starling murmuration
+Bat-Signal|batman signal
+Pleiades|seven sisters
+Andromeda|andromeda galaxy
+Little Dipper|ursa minor
+Sirius
+Nebula|nebulae|orion nebula
+Supernova
+Asteroid
+Uranus
+Neptune
+Pluto
+Space junk|space debris
+Flare|signal flare|distress flare
+Raven
+Dove
+Stork
+Buzzard
+Condor|california condor|andean condor
+Swift
+Starling
+Blackbird
+Cardinal
+Blue jay
+Hummingbird
+Parakeet
+Flamingo
+Albatross
+Osprey
+Red kite
+Magpie
+Kingfisher
+Woodpecker
+Bluebird
+Egret
+Skylark|lark
+Finch
+Jackdaw
+Phoenix
+Griffin|gryphon
+Mary Poppins
+Dumbo
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Spellings written under the wrong answer in prompts.js; each one is added back under the right answer above.
+# Not fixable here: "sun dog" and "dog star" are read as sun and stars (the game takes "dog" off a typed answer);
+# "sundog" and "sun dogs" do reach Sundog. Aurora / northern lights, meteor / shooting star and fly / flies are
+# each two hand-written answers for one thing: both of each pair are kept in the same score band.
+sunlight|moonlight|starlight|twilight
+full moon|crescent moon|half moon|new moon
+flying fish|flying squirrel
+flying carpet|flying car
+space station|international space station
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+iss|International Space Station

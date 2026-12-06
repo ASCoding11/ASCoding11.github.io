@@ -50,7 +50,6 @@ san marcos
 round rock
 mckinney
 uvalde
-paris
 new braunfels
 the woodlands
 mesquite
@@ -100,10 +99,48 @@ pecos
 kingsville
 port aransas
 fort hood
+# Second pass: the bigger suburbs a Texan says as readily as the ones above, and towns known from Blue Bell ice
+# cream, the Kemah boardwalk, Palo Duro Canyon and seventh-grade Texas history.
+brenham
+kemah
+canyon
+goliad
+rockport
+gonzales
+coppell
+boerne
+keller
+seguin
+prosper
+friendswood
+bastrop
+rowlett
+desoto
+pharr
+tomball
+leander
+euless
+wylie
+cedar hill
+schertz
+north richland hills
+weslaco
+burleson
+bedford
+alvin
+hurst
+the colony
+corsicana
+weatherford
+denison
+marshall
+kilgore
 
 [lure]
-# None. The clever-feeling picks here (Waco, Amarillo, Lubbock, Texarkana, Marfa) are said often enough to sit
-# on the said list where they really fall.
+# Paris: "Paris, Texas" (the film, the songs, the Eiffel Tower in a cowboy hat) is the joke everyone reaches for.
+# The other clever-feeling picks (Waco, Amarillo, Lubbock, Texarkana, Marfa) are said often enough to sit on the
+# said list where they really fall.
+paris
 
 [gem]
 # Real towns with names a few players in a hundred know: a song, a chili cook-off, the funny names Texans love,
@@ -127,6 +164,8 @@ houston|h-town|htx
 austin|atx
 san antonio|san antone|satx
 dallas|big d
+fort worth|cowtown
+houston|space city
 abilene|abeline
 South Padre Island|south padre|spi
 Port Aransas|port a
@@ -143,10 +182,14 @@ Nacogdoches|nacadoches|nacagdoches|nacogdoces|nacogdotches
 Waxahachie|waxahatchie|waxahatchee|waxahachee|waxahachi
 Pflugerville|pflugersville|flugerville|pfluggerville
 Lockhart|lockheart
-# Not fixable here: the data folds six real towns into another town's old name, so each counts but is shown as
-# the other town: Orange (as Jefferson), Mount Pleasant (Fairfield), Mount Vernon (Lone Star), Olton (Alton),
-# Liberty City (Liberty), Walnut Springs (Seguin). An [add] is checked against the list before its drops, so a
-# dropped spelling cannot come back as an answer of its own; dropping the spelling alone would refuse a right answer.
+Muleshoe|mulshoe
+# Real towns the data filed as another town's other name (see [drop]), back as answers of their own. Mount Vernon
+# needs no line: the game reads "Mount Vernon" as Vernon (it takes "mount" off), so it counts but shows as Vernon.
+Orange
+Mount Pleasant|mt pleasant
+Olton
+Liberty City
+Walnut Springs
 # Cities and census places of 1,000 people or more that the data left out because they sit inside a bigger
 # city's outline: the enclaves of Houston, Dallas and San Antonio.
 Bellaire
@@ -161,7 +204,6 @@ Hedwig Village
 Spring Valley Village|spring valley
 Jacinto City
 Galena Park
-Dickinson
 Atascocita
 Aldine
 Cloverleaf
@@ -228,6 +270,21 @@ San Felipe
 Snook
 Surfside Beach|surfside
 Matagorda
+# More real small towns and census places a player from there would type.
+Lometa
+Evant
+Iredell
+Thrall
+Texline
+Higgins
+Round Mountain
+Richland Springs
+Christoval
+Port Mansfield
+Study Butte
+Dell City
+McLean
+Toyah
 # Texas's newest city: Boca Chica Village voted to become Starbase in 2025.
 Starbase|boca chica|boca chica village
 
@@ -242,6 +299,13 @@ South Padre Island|palm beach
 Rhome|rome
 Ennis|sonoma
 Pampa|glasgow
+# Real Texas towns the data filed under another town (each is back under [add] as itself).
+Jefferson|orange
+Fairfield|mount pleasant|mt pleasant|maunt plezant
+Lone Star|mount vernon|maunt vernon
+Alton|olton
+Liberty|liberty city|liberti siti
+Seguin|walnut springs
 
 [show]
 # The Army post took back the name Fort Hood in 2025; the others are the data's clumsy census names.

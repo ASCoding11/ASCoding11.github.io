@@ -122,6 +122,9 @@ mawlamyine
 # --- other names for answers the list has
 bangkok|krung thep maha nakhon
 singapore|singapura|singapur
+# Sembawang is a town inside Singapore (its data answer is dropped below with Singapore's other estates); without this
+# line the game guesses it as Semarang, in Indonesia.
+singapore|sembawang
 manila|manila city|maynila
 jakarta|djakarta
 hanoi|hanoi city

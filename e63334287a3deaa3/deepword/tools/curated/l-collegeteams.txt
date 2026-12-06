@@ -6,21 +6,27 @@ list: collegeteams
 # Then: node tools/curate.js check collegeteams
 #
 # How this list is laid out (as of the 2025-26 seasons). An answer is a school; its nickname, its full name
-# ("University of Michigan", "Duke University"), its short forms (UK, OU, PSU) and "school + nickname" ("Utah Utes")
-# are spellings of it. A bare nickname shared by many schools counts as the best-known one, as prompts.js already
-# did (Tigers is LSU, Bulldogs Georgia, Wildcats Kentucky); here Eagles is Boston College, Broncos Boise State,
-# Panthers Pitt, Cowboys Oklahoma State, Dukes James Madison.
+# ("University of Michigan", "Duke University"), its short forms (UK, OU, PSU, UT for Texas) and "school + nickname"
+# ("Utah Utes") are spellings of it. A bare nickname shared by many schools counts as the best-known one, as
+# prompts.js already did (Tigers is LSU, Bulldogs Georgia, Wildcats Kentucky); here Eagles is Boston College,
+# Broncos Boise State, Panthers Pitt, Bulls South Florida. Nicknames with no clear owner stay refused (Rams, Pirates,
+# Lions, Cougs), so the player types the school instead. "Dukes" stays Duke (the game reads it as a plural).
 # - Said: the football and basketball giants first (Alabama, Duke, Ohio State, Michigan, Notre Dame ...), with
-#   this decade's champions and stars pulling schools up (Indiana's 2025 title, Colorado under Deion Sanders,
-#   Iowa and Caitlin Clark, UConn, South Carolina's women). Then every power-conference school, the Big East, the
-#   Ivy League and the service academies (famous colleges that players name even when the question says sports),
-#   the best-known schools of the smaller conferences, and the famous HBCUs.
+#   this decade's champions and stars pulling schools up (Indiana's rise under Curt Cignetti, Colorado under Deion
+#   Sanders, Iowa and Caitlin Clark, UConn, South Carolina's women). Then every power-conference school, the Big
+#   East, the Ivy League and the service academies (famous colleges that players name even when the question says
+#   sports), the best-known schools of the smaller conferences, and the famous HBCUs.
 # - Lure: Gonzaga, the small school everybody reaches for.
-# - The deep end: smaller conferences, hockey and lacrosse powers, more HBCUs, and the March Madness Cinderellas,
-#   which make the gems: UMBC and Fairleigh Dickinson (the two 16 seeds that beat a 1 seed), Saint Peter's,
+# - The deep end: the rest of football's top division, hockey and lacrosse powers (Denver, North Dakota, Johns
+#   Hopkins ...), every top-division HBCU, basketball schools known for a title, an upset or a star (Indiana State
+#   for Larry Bird, Weber State for Damian Lillard), and the March Madness Cinderellas, which make the gems: UMBC
+#   and Fairleigh Dickinson (the only two 16 seeds to beat a 1 seed in the men's tournament), Saint Peter's,
 #   Florida Gulf Coast ("Dunk City"), Loyola Chicago, Davidson (Stephen Curry's college), Appalachian State (beat
 #   Michigan in 2007) and North Dakota State (the small-college football dynasty).
-# - Not added: colleges famous for other things (MIT, Caltech), Division II and III programs, junior colleges.
+# - Refused on purpose: colleges famous for other things (MIT, Caltech, University of Chicago), Division II and III
+#   programs (Grand Valley State, Mount Union, Morehouse, Tuskegee), junior colleges, high schools (IMG Academy),
+#   Canadian universities, and the top-division schools whose teams are not known beyond their conference
+#   (Wagner, Radford, Northern Arizona ...). That last line is a judgement call on the word "famous".
 
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
@@ -443,8 +449,8 @@ Coppin State|coppin st|coppin state eagles
 Grand Canyon|grand canyon university|gcu|grand canyon antelopes|lopes
 Saint Louis|saint louis university|st louis university|slu|billikens
 St Bonaventure|saint bonaventure|st bonaventure bonnies|bonnies
-Duquesne|duquesne university|duquesne dukes
-George Washington|george washington university|gw|gwu|george washington colonials
+Duquesne|duquesne university|duquesne dukes|duquense
+George Washington|george washington university|gw|gwu|george washington revolutionaries|george washington colonials
 Fordham|fordham university|fordham rams
 Iona|iona college|iona university|iona gaels
 Siena|siena college|siena saints
@@ -479,6 +485,53 @@ The Citadel|citadel bulldogs
 VMI|virginia military institute|vmi keydets|keydets
 UC San Diego|ucsd|uc san diego tritons|tritons
 South Dakota|university of south dakota|south dakota coyotes
+Lafayette|lafayette college|lafayette leopards
+# Short forms the game would otherwise guess wrong ("Okie State" went to Ohio State, "Mich State" to Mississippi
+# State, "ND State" to NC State) or refuse, and a few more nicknames and famous cheers.
+oklahoma state|okie state|ok state|okstate|okla state
+michigan state|mich state|mich st
+mississippi state|miss st
+washington state|wash state
+north dakota state|nd state
+south dakota state|sd state
+georgia tech|ga tech
+virginia tech|va tech
+utah|u of u
+louisville|u of l|uofl
+california|cal golden bears
+pitt|pittsburgh panthers
+montana|grizzlies
+liberty|flames
+iowa state|clones
+uconn|husky
+kansas|rock chalk
+oklahoma|boomer sooner
+texas|hook em
+texas a&m|gig em
+# More schools with their team names in full.
+western kentucky|western kentucky hilltoppers
+wichita state|wichita
+depaul|depaul blue demons
+tulane|tulane green wave
+marshall|marshall thundering herd
+tulsa|tulsa golden hurricane
+north texas|north texas mean green
+toledo|toledo rockets
+uab|uab blazers
+utep|utep miners
+utsa|utsa roadrunners
+james madison|james madison dukes
+appalachian state|appalachian state mountaineers
+coastal carolina|coastal carolina chanticleers
+florida a&m|florida a&m rattlers
+cornell|cornell big red
+dartmouth|dartmouth big green
+penn|penn quakers
+umass|umass minutemen
+richmond|richmond spiders
+# The two top-division historically Black colleges not listed above.
+Arkansas Pine Bluff|uapb|arkansas pine bluff golden lions
+Maryland Eastern Shore|umes|maryland eastern shore hawks
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

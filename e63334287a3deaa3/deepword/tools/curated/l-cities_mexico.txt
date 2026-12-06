@@ -325,6 +325,8 @@ Tlacotalpan
 Tecolutla
 Naolinco
 La Antigua
+Carlos A. Carrillo|carlos a carrillo
+San Agustín Tlaxiaca|san agustin tlaxiaca
 # Ancient cities, now ruins, that a player who knows Mexico's history may name (Chichen Itza, Teotihuacan and
 # Tenochtitlan were already in):
 Monte Albán

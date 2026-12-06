@@ -447,8 +447,18 @@ function compile(g, C, key) {
     pres.set(idx, t); R.psaid.set(idx, new Set(t.s.map(x => x.e.n)));
     R.pnamed.set(idx, new Set([...t.s, ...t.l, ...t.g, ...t.x].map(x => x.e.n)));
   }
+  // ---- what the last build gave this list besides the curated files: each prompt's fa (a data feed's answers) and
+  // the guard names q. They are kept as they are (minus what a prompt file now drops), so check and probe show what
+  // players get; a full build works them out again (apply with opts.feeds, and guard.js)
+  const was = (g.bankRank && g.bankRank[key]) || {};
+  for (const idx in was.p || {}) {
+    if (!was.p[idx] || !was.p[idx].fa || !g.P.some(x => x.L === key && x.b === +idx)) continue;
+    const drop = new Set(String((P[idx] && P[idx].d) || '').split(';')), fa = String(was.p[idx].fa).split(';').filter(n => n && !drop.has(n));
+    if (fa.length) (P[idx] || (P[idx] = {})).fa = fa.join(';');
+  }
   // ---- the payload
   const pay = { a: phase1.a, d: phase1.d, n: shown, s: said.map(e => e.n).join(';'), l: lure.map(e => e.n).join(';'), g: gem.map(e => e.n).join(';'), x: deep.map(e => e.n).join(';'), p: P };
+  if (was.q) pay.q = was.q;
   // an answer a line names that is only in the tail files rides in `a`, so it is there with the head
   if (g.index[key] && g.index[key][2] > 1) {
     const inHead = new Set(g.listEntries(key).map(e => e.n)); for (const e of g.parseList(words ? '' : g.EXT[key].a)) inHead.add(e.n);
@@ -647,6 +657,7 @@ function apply(opts) {
       const p = g.P.find(x => x.L === key && x.b === +idx);
       if (!p) { ferr('feeds: prompt ' + idx + ' is not on the list "' + key + '"'); continue; }
       const passes = g.byN(p), sec = pay.p[idx] || {}, drop = new Set(String(sec.d || '').split(';').filter(Boolean)), out = [], seen = new Set();
+      delete sec.fa; // the last build's, which compile() kept: this feed replaces it
       let missing = 0;
       for (const al of opts.feeds[key][idx]) {
         let e = null; for (const sp of al) { e = map.get(g.norm(sp)); if (e) break; }
@@ -654,10 +665,18 @@ function apply(opts) {
         if (passes.has(e.n) || drop.has(e.n) || seen.has(e.n)) continue;
         seen.add(e.n); out.push(e.n);
       }
-      if (out.length) { sec.fa = out.join(';'); pay.p[idx] = sec; any = true; }
+      if (out.length) { sec.fa = out.join(';'); pay.p[idx] = sec; any = true; } else if (pay.p[idx] && !Object.keys(pay.p[idx]).length) delete pay.p[idx];
       feedLog.push(key + ' #' + idx + ': ' + out.length + ' added by its feed' + (missing ? ', ' + missing + ' not in the list' : ''));
     }
     if (any) { FEED.set(key, pay); g.setRank(key, pay); }
+  }
+  // apply run by itself (no feeds): a list with nothing curated keeps the fa its bank file has, set before the guard
+  // below is worked out, as a full build sets it
+  if (!opts.feeds) for (const key of g.lists) {
+    if (RES.has(key)) continue;
+    const was = g.bankRank[key] && g.bankRank[key].p, p = {};
+    for (const idx in was || {}) if (was[idx] && was[idx].fa) p[idx] = { fa: was[idx].fa };
+    if (Object.keys(p).length) { FEED.set(key, { p }); g.setRank(key, { p }); }
   }
   // the names guess() must leave alone in each list (guard.js): worked out now, when every curated part is set,
   // since the said lines and lures decide what a prompt knows. A list with nothing curated gets a line with q alone.

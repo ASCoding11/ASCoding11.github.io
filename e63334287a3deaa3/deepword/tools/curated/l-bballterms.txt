@@ -159,6 +159,8 @@ charge
 Triple threat
 NCAA
 Baller
+Sneakers
+Shorts
 
 [lure]
 # (none: no single "clever" basketball word is a crowd favourite; the fun ones are spread thin over many players)
@@ -306,6 +308,9 @@ Offense|offence
 Coach|head coach|coaching
 Referee|ref|refs|official
 Jersey|jerseys|uniform
+# The rest of the kit, like the jersey (a typed "shorts" was otherwise read as a misspelt "shots").
+Shorts|basketball shorts
+Sneakers|basketball shoes|shoes|kicks|high tops
 Scoreboard
 HORSE|h o r s e|pig
 Around the world
@@ -340,6 +345,7 @@ Three point contest|3 point contest
 Rookie|rookie of the year
 Starting lineup|starting five|starter|starters
 Layup line|layup lines|layup drill
+Line drills|suicides|suicide drill|down and backs
 Stretch four|stretch 4
 Swingman|swing man
 Rim protector

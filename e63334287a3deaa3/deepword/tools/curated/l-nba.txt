@@ -4,27 +4,160 @@ list: nba
 #   282 | Name an NBA team
 # One answer per line, in any spelling the list accepts (node tools/curate.js show nba prints them).
 # Then: node tools/curate.js check nba
+#
+# How this list is laid out. All 30 teams playing today are on the said list, in the order a class of teenagers
+# would call them out, so each of them scores 50 or less. The Abyss is the teams of the past. A team that moved but
+# kept its nickname is the same answer as today's team (Minneapolis Lakers, Vancouver Grizzlies, Kansas City Kings,
+# New Orleans Jazz), as in the hockey and baseball files; a team of the past with a nickname of its own is its own
+# answer (Washington Bullets, Buffalo Braves, Charlotte Bobcats). The New Orleans Hornets count as the Hornets by
+# that rule, although the Pelicans are that team today.
+# Left out on purpose: WNBA teams, teams that only ever played in the ABA (Kentucky Colonels, Spirits of St. Louis),
+# the Harlem Globetrotters and college teams. "Royals" on its own is left out too: it is nearly always the baseball
+# team.
 
 [said]
 # What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
 # 10th and 30th answer.
+# LeBron's team, Steph Curry's team and the team with the most titles.
+lakers
+warriors
+celtics
+--- 3
+# Michael Jordan's team, the big-city teams of Miami and New York, and the teams with famous stars of the last few
+# years (LeBron in Cleveland, Luka and then Cooper Flagg in Dallas, Wembanyama in San Antonio).
+bulls
+heat
+knicks
+cavaliers
+mavericks
+nets
+spurs
+--- 10
+# Recent champions and contenders, then the teams named mostly by their own region.
+thunder
+bucks
+76ers
+rockets
+suns
+clippers
+nuggets
+raptors
+timberwolves
+hawks
+magic
+pistons
+pacers
+grizzlies
+kings
+jazz
+trail blazers
+hornets
+pelicans
+wizards
+--- 30
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# Seattle's team until 2008 (today's Oklahoma City Thunder): the team of the past everybody reaches for.
+supersonics
 
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The Wizards' name until 1997, changed because of the violence in the city; Buffalo's team of the 1970s, which
+# moved to San Diego and became the Clippers; the Syracuse team (today's 76ers) whose owner pushed for the 24-second
+# shot clock; Charlotte's team of 2004 to 2014, owned by Michael Jordan, before it took back the Hornets name; Oscar
+# Robertson's Cincinnati team, today's Sacramento Kings; and the Toronto team that played the very first game of
+# the league in November 1946, against the Knicks.
+washington bullets
+buffalo braves
+syracuse nationals
+charlotte bobcats
+Cincinnati Royals
+Toronto Huskies
 
 [deep]
 # Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
+# None: every hand-written answer is a team playing today, and all of them are on the said list.
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
+#
+# 1. Other ways of writing today's teams: nicknames, the city where only one NBA team plays, and the three-letter
+#    codes on scoreboards and in fantasy leagues (not DEN, MIN and WAS, which are ordinary words).
+lakers|lal|lake show|lakeshow
+celtics|bos
+warriors|dub nation|oakland|san francisco|oakland warriors
+bulls|chi
+heat|mia
+nets|bkn|new jersey|nj nets
+spurs|sas
+mavericks|dal
+rockets|hou|clutch city
+cavaliers|cle
+76ers|phi
+bucks|mil
+suns|phx
+clippers|lac
+raptors|tor
+trail blazers|por|rip city
+timberwolves|minneapolis
+pelicans|nop|nola
+grizzlies|mem|vancouver
+kings|sac|sactown|kansas city
+hawks|atl
+hornets|cha
+magic|orl
+pacers|ind|indy
+pistons|det
+wizards|wsh|dc
+jazz|uta
+supersonics|seattle
+# 2. Teams that moved but kept their nickname: the same answer as today's team. Copies the data had of some of
+#    them are under [drop].
+lakers|minneapolis lakers
+warriors|philadelphia warriors|san francisco warriors
+clippers|san diego clippers
+grizzlies|vancouver grizzlies
+kings|kansas city kings|kansas city omaha kings
+jazz|new orleans jazz
+hornets|new orleans hornets|new orleans oklahoma city hornets|oklahoma city hornets
+nets|new york nets
+rockets|san diego rockets
+hawks|st louis hawks|milwaukee hawks
+pistons|fort wayne pistons
+# 3. Teams of the past with a nickname of their own, from the first seasons in 1946 on.
+washington bullets|baltimore bullets|capital bullets
+charlotte bobcats|bobcats
+Cincinnati Royals|rochester royals
+Tri-Cities Blackhawks
+Chicago Packers
+Chicago Zephyrs
+Toronto Huskies
+Providence Steamrollers
+Washington Capitols
+St. Louis Bombers
+Chicago Stags
+Pittsburgh Ironmen
+Cleveland Rebels
+Detroit Falcons
+Indianapolis Jets
+Indianapolis Olympians
+Anderson Packers
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Second copies of today's teams under an older city (their names join today's team under [add]).
+Minneapolis Lakers
+San Diego Clippers
+Vancouver Grizzlies
+Kansas City Kings
+New Orleans Jazz
+New Orleans Hornets
+# The Bobcats twice: "Bobcats" joins Charlotte Bobcats under [add].
+Bobcats
 
 [show]
 # A better name to show for an answer: answer|Shown Name
+supersonics|Seattle SuperSonics

@@ -463,6 +463,49 @@ gilbert
 breckenridge
 sun valley
 kailua-kona
+dubuque
+selma
+traverse city
+ocala
+canton
+telluride
+reading
+kalispell
+sandusky
+portsmouth
+prescott
+lakeland
+nashua
+los alamos
+saginaw
+frederick
+grand forks
+natchez
+marquette
+lake havasu city
+lynchburg
+appleton
+kailua
+wheeling
+eau claire
+gallup
+huntington
+la crosse
+minot
+boone
+wausau
+farmington
+valdosta
+st cloud
+kahului
+rockville
+mankato
+sheridan
+dothan
+kearney
+lihue
+lewiston
+grand island
 
 [lure]
 # The picks that feel clever and are not: the hard spellings, the far-away states, the funny names, the Midwest
@@ -1258,6 +1301,8 @@ Branson
 Surprise
 Seguin
 Mount Pleasant|Mt Pleasant
+Huntington
+Lakeland
 Lowell
 Greenwich
 Clarksville
@@ -1293,6 +1338,20 @@ Peapack-Gladstone|Peapack and Gladstone
 Putnam
 Electric City
 Walnut Springs
+Alapaha
+Atherton
+Sebastopol
+Ilion
+Bonner Springs
+Old Town
+Winters
+Marengo
+Rockton
+Milltown
+Opportunity
+Sappington
+Sandston
+Sandstone
 Darnestown
 Casselton
 Summit Hill
@@ -1673,7 +1732,7 @@ strafford|stratford|strehtford|stafford|staford
 rehobeth|rehoboth beach|rehobeth beach
 lincoln|georgetown|george town|georgetown il|georgetown tx|georgetown de|georgetown ky|mandan|tillamook|lincoln city|kingsville|kingsvil|kingsvill|kingsville tx|walkersville|middlesex|stormstown|stormstaun|osburn|osbarn|osbern
 new britain|ormond beach|ormond bich
-american fork|lake city
+american fork|lake city|old town|oldtown|indian oldtown
 massillon|kendall|kendal
 inverness|thomasville|tomasvill|thomas village|choctaw
 birmingham|cartersville|fairburn|warm beach
@@ -1710,7 +1769,7 @@ agawam|ipswich|ipsvich
 orange|dartmouth|west falls church|huntley|jefferson hills|jefferson|watkins glen|votkins glen
 seal beach|bay city
 beaver falls|brighton
-fairfield|lakeville|lake ville|fairborn
+fairfield|lakeville|lake ville|fairborn|sandston|sandstone|city of sandstone|sehndstoun
 cornelia|blaine|blain
 nogales|vicksburg|viksburg
 pittsburgh|grenada|pittsboro|pitcboro|pitsboro|tullahoma|tallagoma|tallahoma
@@ -1759,7 +1818,7 @@ ogden|ogdensburg|ogdensburgh
 copiague|great neck|greatneck|grejt nek
 willingboro|levittown|levittaun|lewittown
 minneola|mineola|miniola
-amelia|patchogue|downingtown|downings town
+amelia|patchogue|downingtown|downings town|milltown|milltaun|miltaun
 carlisle|fredonia|fredonija|bennettsville|bennetville
 richmond|chautauqua|chatauqua|smithville|smitsvill|smitvill|wintersville|vintersvill|dupont|djupont|du pont|arcanum|arkanum
 gloverville|gloversville|gloversvill
@@ -1844,7 +1903,7 @@ lynwood|lynnwood
 hartford|oak harbor|oakharbor|ouk kharbor|oak harbor wa|hertford|dundee|east dundee|west dundee|glenville|glenvil|glenvill|hartford city
 kamas|camas
 elwood|colville
-linden|lynden|lindon
+linden|lynden|lindon|marengo
 raleigh|beckley
 odon|clarksburg|klarksburg|clarkesburg|clarkesburgh|north college hill
 graham|bluefield|blufild|sturgeon bay
@@ -1921,7 +1980,6 @@ hahnville|saint charles
 west jefferson|hamden
 newburgh|mount prospect|maunt prospekt
 boone|severn|sevehrn|sevren
-huntington|shelton|sheltun
 marlborough|marlboro|malboro
 tiffin|oakley
 marinette|sun city
@@ -1992,7 +2050,6 @@ parsons|mendota|mehndota
 seymour|diberville
 jennings|magalia
 glenwood|merriam
-lakeland|lake grove|lakegrove
 fallston|white house|whitehouse
 crothersville|haysville
 slater|north smithfield
@@ -2033,6 +2090,8 @@ branson
 surprise
 seguin
 mount pleasant
+huntington
+lakeland
 lowell
 greenwich
 clarksville
@@ -2075,6 +2134,14 @@ plainville|new hyde park
 covington|wharton|uorton|vorton|varton
 edgewood|woodside
 stokesdale|pine
+fair oaks|atherton|aterton
+midtown|sebastopol|sebastapal
+remington|ilion
+edwardsville|bonner springs|boner springs|bonner
+winterville|winters|winters station|uinters|vinters|uinturs
+pecatonica|rockton|rokton
+desoto|opportunity
+gambrills|sappington|sappington station|sapington
 columbus grove|pleasant
 
 [show]

@@ -89,3 +89,24 @@ Finished before the stop (reports in notes/agent-reports.json):
 - jobs still to download: bands15 filmcomposers taylorswift beatles moviegenres tvtypes filmseries soccerclubs10
   stadiums8 yoga sportkinds equipment leagueclubs ath_more unisexnames hobbies kitchenware; safety scan 89,931 unseen
 - SPEC.md amendments A4-A7 written
+- 01:20 culture continuation FAILED again (API content filter: the agent typed long lists of character names as
+  test answers). Relaunched as wisecmq8f wf_c8bafb6f-a95 ("third go"): told to use tests2*.json and probes.json,
+  never long name lists; given lost2.json verdict guidance for cartoons/superheroes/gamechars/athletes/jobs and
+  promptFeeds candidates (297, 544, 554, 556, 562, 617). words continuation (wf_4a1b016a-a08) still running.
+- lost-verdicts.json: lead's add/skip verdicts for every non-culture list's lost answers (CURATOR_BRIEF item 10);
+  wave-1a lists (rivers, mountains, ranges, volcanoes, islands, languages, cities_benelux/alpine/nz) the lead applies
+  after wave 1a ends, unless its curators did
+- sources-nature.js: jobs units_length (210 rows) + units_eponym (126 rows) fetched; feeds units_length,
+  units_eponym, metals_pt (static periodic table, 92 metals); promptFeeds {257, 461, 462}; elements feed drops
+  element 119. --try: units 311 -> 709 answers; 461 +93 via fa, 462 +176, 257 +37
+- 01:35 curate.js compile keeps each prompt's fa (and the list's q) from the bank's rank line (game.js g.bankRank,
+  filled when loading with rank:false), minus what a prompt file drops, so check/probe show what players get;
+  apply with feeds replaces fa; standalone apply keeps the bank's fa for uncurated lists (set before the guard):
+  standalone apply on bt/out1 == the build's own apply, byte for byte. check-scores on bt/out1: same as before.
+- cur-env REFRESHED 01:33: bank is now a symlink (bank -> bank-v2, built 01:33 from current sources, no curated
+  part, with fa + q lines); bank-v1 = the old one. index.html, es.js, tools/*.js copied (probe.js kept).
+- WAVE 1b LAUNCHED (animals, food, science: 149 lists, 40 batches; wave-1b.json, wave-1b-g0..5.json; waves-done.json
+  now 342 lists): w1klda58e wf_79bda530-9ff | w6hgf076z wf_c7dd8ed3-1f4 | wwj3zj5o9 wf_9a810474-e93 |
+  wt0rgdj3a wf_aefe4966-fef | wqcxl6fkz wf_0bc4be7f-69c | wxt5aut5l wf_1b9666cb-d5b
+  (resume: Workflow({scriptPath: deepword-curate-wf_2a4f2645-d15.js, resumeFromRunId, args: wave-1b-gN.json}))
+- still to launch: wave 1b pop + words (after culture/words sources report), wave 2 (A4 + merged lists)

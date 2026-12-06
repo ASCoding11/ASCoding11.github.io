@@ -313,7 +313,7 @@ Mons Huygens
 # The data had these a second time as bare names (Washington, Kenya, Meru ...): those copies are dropped below and
 # their names kept here, so each mountain is one answer whichever way it is typed.
 mount washington|washington
-mount kenya|kenya
+mount kenya|kenya|kirinyaga
 mount kosciuszko|kosciusko
 mount meru|meru
 mount hermon|hermon
@@ -331,13 +331,13 @@ Uluru|ayers rock
 
 # Other names and spellings people type for mountains the list has.
 k2|mount k2
-everest|chomolungma
+everest|chomolungma|everest mountain
 mauna kea|mona kea
 mauna loa|mona loa
 lhotse|lotse
 Shishapangma|xixabangma|shisha pangma
 Lenin Peak|peak lenin|pik lenin
-Pobeda|pik pobeda|peak pobeda
+Pobeda|pik pobeda
 Seoraksan|mount seorak|seorak
 Mount Kumgang|kumgangsan
 Huangshan|mount huang|huang shan
@@ -363,13 +363,27 @@ Mount Bintumani|loma mansa
 Klyuchevskaya Sopka|klyuchevskoy|kliuchevskoi
 Tangkuban Perahu|tangkuban parahu
 Nyamuragira|nyamulagira
-Pico do Fogo|mount fogo|fogo volcano
+Pico do Fogo|mount fogo
 Kedarnath|kedarnath peak
 Lobuche|lobuche peak
 Jezercë|jezerca
 Gjeravica|deravica
 Mons Hadley|mount hadley
 Storm King Mountain|storm king
+Volcán Tacaná|tacana|tacana volcano
+Volcán Atitlán|atitlan|atitlan volcano
+Volcán San Pedro|san pedro volcano
+Pic du Midi de Bigorre|pic du midi
+Aiguille du Dru|les drus
+# The game takes "Mount" and "Mt" off a typed answer but not "volcano": the volcanoes people name most, with it.
+Kilauea|kilauea volcano
+etna|etna volcano|mount etna volcano
+vesuvius|vesuvius volcano|mount vesuvius volcano
+krakatoa|krakatoa volcano
+st helens|st helens volcano|mount st helens volcano
+mount pinatubo|pinatubo volcano
+popocatepetl|popocatepetl volcano
+Tambora|tambora volcano
 # The summits of Kilimanjaro's main cone and of Mount Kenya: real peaks a climber names, kept apart from the
 # mountain itself as the data already does for Kibo and Mawenzi.
 Mount Kibo|uhuru peak
@@ -398,19 +412,16 @@ Olomana|mount olomana
 Mount Weather
 Raven Rock Mountain|raven rock
 Terry Peak
+Mount Dickey
+Mount Kimball
+Mount Gerdine
 # Canada, Latin America and the Caribbean:
 Blackcomb Peak|blackcomb|blackcomb mountain
 Mount Begbie
-Tacaná|tacana volcano|volcan tacana
-Atitlán|volcan atitlan|atitlan volcano
-San Pedro Volcano|volcan san pedro
 Masaya Volcano|masaya|volcan masaya
-Cerro Negro
 Pico Bonito
 Dedo de Deus
 # Europe:
-Pic du Midi|pic du midi de bigorre
-Les Drus|aiguille du dru
 Dents du Midi
 Blüemlisalp|bluemlisalp|blumlisalp
 Grindelwald First|first grindelwald
@@ -418,7 +429,9 @@ Omu Peak|varful omu
 Bárðarbunga|bardarbunga
 # Africa, the Middle East and Asia:
 Jebel Chambi|chambi
+Mount Nyiro
 Mount Seir
+Mount Gilead
 Calvary|mount calvary|golgotha
 Mount Sinjar|jabal sinjar|jebel sinjar
 Mount Dena
@@ -445,8 +458,11 @@ Whakaari|white island
 # Australia, New Zealand and beyond the Earth:
 Tamborine Mountain|mount tamborine
 Mount Keira
+Mount Barker
 Rangitoto
 Boösaule Montes|boosaule montes
+# The Czech hill of the founding legend, stored as plain "Rip" (dropped below): back under a name that is not slang.
+Říp Mountain|mount rip|hora rip
 
 # "Mt" spellings for the mountains whose bare name (Lincoln for Mount Lincoln) is dropped below: the game reads a
 # typed "Mt Lincoln" through "lincoln", so without these lines "Mt Lincoln" would stop counting and "Mount Lincoln"
@@ -633,13 +649,14 @@ Mont Saint-Michel
 The Volcano
 # A whole mountain range, not one mountain (ranges have their own question).
 Sierra Nevada
-# Real peaks in Iceland, Switzerland and Austria whose whole name is an everyday word, and one in Austria named
-# Daniel: typed on their own these are "ok", "first", "loser" and a first name, not someone naming a mountain.
-# (Mount Daniel in Washington State is a separate answer and still counts.)
+# Real peaks in Iceland, Switzerland and Austria whose whole name is an everyday word, one in Austria named
+# Daniel, and the Czech hill Rip: typed on their own these are "ok", "first", "loser", a first name and "rip", not
+# someone naming a mountain. (Mount Daniel in Washington State, Grindelwald First and Rip Mountain still count.)
 Ok
 First
 Loser
 Daniel
+Říp
 # Second copies of mountains the hand-written list already has (their names are kept under [add]).
 Washington
 Kenya
@@ -658,6 +675,8 @@ mount washington|everett|mount everett|mt everett|dome of the taconics|bald dome
 olympus|chionistra|troodos
 Temple
 table mountain|table
+# Old spellings of Shasta that only made ordinary words ("salty", "sassy", "chatty", "saltine") read as Mount Shasta.
+mount shasta|sasty peak|mount shaste|mount sasty|mount sastise|mount sastine|mount chasty|shaste|sasty|sastise|sastine|chasty|shaste peak
 # A bare everyday word, or the name of a range, that counted as a mountain.
 Mount Maunganui|mount
 Victoria Peak|peak

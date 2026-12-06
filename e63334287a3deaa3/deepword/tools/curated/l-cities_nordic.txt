@@ -30,8 +30,9 @@ Rovaniemi
 Stavanger
 Odense
 Turku
-Tampere
-Aalborg
+# the black-sand-beach village of every Iceland road trip, and the fjord of the cruise ships
+Vik
+Geiranger
 Lund
 Kiruna
 Akureyri
@@ -45,14 +46,14 @@ Helsingor
 Narvik
 Alesund
 --- 30
-# Known to people who know the countries; hardly ever a first answer.
+# Known to people who know the countries; hardly ever a first answer. Finland's and Denmark's other big cities first.
+Tampere
+Aalborg
 Espoo
-Vik
 Kristiansand
 Oulu
 Helsingborg
 Esbjerg
-Geiranger
 Flåm
 Grindavik
 Linkoping

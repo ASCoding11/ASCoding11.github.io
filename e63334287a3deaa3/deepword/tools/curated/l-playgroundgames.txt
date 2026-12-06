@@ -1,0 +1,242 @@
+list: playgroundgames
+# Curated answers for the list "playgroundgames" (bank file l-playgroundgames.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   607 | Name a playground game
+# One answer per line, in any spelling the list accepts (node tools/curate.js show playgroundgames prints them).
+# Then: node tools/curate.js check playgroundgames
+#
+# A subjective list with no data behind it: it only knows what somebody typed in by hand. What counts: a game
+# children play at break or recess, in the school yard, the park or the street: chasing and hiding games, ball
+# games played against a wall or in a square, rope and hand games, singing circle games, sports-day races, and
+# the pick-up sports kids play at break (soccer, basketball). The hand-written list also takes the playground
+# itself (monkey bars, swings, slide, seesaw): they are not games, but people type them, so they sit at the end of
+# the said list (70) instead of paying 90 like a real find. A kind of a game is a spelling of it (sharks and
+# minnows and bullrush are British bulldog; grandmother's footsteps is red light green light; elastics is French
+# skipping). Left out on purpose: cowboys and indians (a name schools no longer use), games with crude or violent
+# names (butts up, bloody knuckles, murder ball), and pranks (knock down ginger, ding dong ditch).
+
+[said]
+# Tag by a distance (tig, it and chase are spellings of it), then the two every child knows by name.
+tag
+hide and seek
+hopscotch
+--- 3
+four square
+dodgeball
+kickball
+red rover
+duck duck goose
+tetherball
+jump rope
+--- 10
+freeze tag
+red light green light
+capture the flag
+simon says
+the floor is lava
+monkey bars
+british bulldog
+wall ball
+gaga ball
+whats the time mr wolf
+piggy in the middle
+cops and robbers
+manhunt
+double dutch
+hula hoop
+ring around the rosie
+mother may i
+handball
+soccer
+basketball
+--- 30
+# Said, but by fewer (70). From here the order no longer matters, only that every ordinary answer is on the list.
+swings
+follow the leader
+musical chairs
+hot potato
+tug of war
+rock paper scissors
+ghost in the graveyard
+sardines
+slide
+telephone
+knockout
+horse
+around the world
+king of the hill
+tv tag
+blob tag
+octopus
+zombie tag
+steal the bacon
+london bridge
+heads up seven up
+races
+relay race
+sack race
+three-legged race
+egg and spoon race
+wheelbarrow race
+obstacle course
+treasure hunt
+hacky sack
+keepy uppy
+frisbee
+ultimate frisbee
+flag football
+touch football
+spikeball
+wiffle ball
+rounders
+cricket
+netball
+volleyball
+baseball
+clapping games
+thumb war
+i spy
+truth or dare
+limbo
+seesaw
+sandbox
+climbing frame
+parachute games
+make believe
+superheroes
+pogs
+yo-yo
+trading cards
+beyblades
+chalk drawing
+paper airplanes
+two square
+nine square
+prison ball
+pickle
+shadow tag
+kiss chase
+grounders
+lava monster
+ninja
+marco polo
+squid game
+hokey pokey
+cat and mouse
+snowball fight
+ball tag
+flashlight tag
+street hockey
+doctor dodgeball
+poison ball
+bench ball
+penalty shootout
+world cup
+heads and volleys
+hide the object
+farmer in the dell
+
+[lure]
+# The old-fashioned picks a player reaches for to sound rare; lots of players do the same.
+marbles
+kick the can
+jacks
+leapfrog
+
+[gem]
+# Real, a few players in a hundred would think of them, and each has a story worth learning.
+# Horse chestnuts threaded on string, each player trying to smash the other's: a British autumn classic.
+conkers
+# A line of children holding hands runs and swings round, and the one at the end gets flung off.
+crack the whip
+# A loop of string passed between two pairs of hands, making a new shape each time.
+cats cradle
+# A ball thrown high while a number is called; that player catches it and shouts "Spud!" to freeze everyone.
+spud
+# Street baseball with a broom handle and a rubber ball, played in New York City streets.
+stickball
+# Jumping patterns over a long loop of elastic stretched around two players' ankles.
+french skipping
+# Blindfolded "it" tries to catch and name the other players.
+blind mans bluff
+# The Indian team chasing game where chasers sit in a row and take turns.
+kho kho
+
+[deep]
+
+[add]
+# Chasing and hiding games the hand-written list is missing.
+Kiss chase|kiss chasey|kiss catch
+Grounders
+Lava monster
+Zombie tag|zombies|infection tag|virus tag
+Ninja|ninja game
+Marco Polo
+Squid game|ojingeo
+Blind man's bluff|blind mans buff|blind man's buff
+Kho kho|khokho
+Off-ground tag|off ground tig|off ground touch
+Flashlight tag|torch tag
+Ball tag
+Cat and mouse
+Fox and hounds|hare and hounds
+Ringolevio|ring a levio|ringalevio|relievio|relievo
+Johnny on the pony|johnny on a pony|buck buck
+Drop the handkerchief|drop the hanky
+# Ball and street games.
+Five hundred|500
+Stoop ball|stoopball
+Punchball|punch ball
+Skully|skelly|skelzies|skully caps
+Netball
+Volleyball
+Baseball
+Street hockey
+Touch rugby|tag rugby
+French cricket
+Kabaddi
+Gilli danda|gulli danda
+Seven stones|lagori|pithu|pitthu
+Patintero
+Tumbang preso
+Ddakji|ttakji
+Snowball fight|snowballs
+# Singing circle games and others.
+Hokey pokey|hokey cokey
+Here we go round the mulberry bush|mulberry bush
+Spinning tops|spinning top|whip and top
+Four corners
+# More names for answers the list has.
+tag|tiggy|chasey|chasings
+red light green light|green light red light|grandmother's footsteps|grannys footsteps
+whats the time mr wolf|whats the time mister wolf|what time is it mister wolf|mr wolf
+british bulldog|bullrush|bull rush
+piggy in the middle|pig in the middle
+the floor is lava|hot lava|floor is lava
+cops and robbers|jailbreak|jail break
+make believe|playing house|pretend
+jump rope|skip rope
+jacks|fivestones|five stones|knucklebones|jackstones
+hopscotch|potsy
+spikeball|roundnet
+hacky sack|footbag
+ultimate frisbee|ultimate
+pickle|running bases|hotbox
+nine square|nine square in the air|9 square in the air
+telephone|broken telephone
+rock paper scissors|roshambo|rochambeau|scissors paper stone|paper scissors rock|rock paper scissors shoot
+clapping games|hand clapping games|hand clapping|clapping|pat a cake|stella ella ola
+dodgeball|bombardment
+pogs|tazos
+octopus|octopus tag
+toilet tag|flush tag
+heads up seven up|heads up 7 up
+capture the flag|steal the flag
+king of the hill|king of the castle|king of the mountain
+thumb war|thumb wrestling
+in and out the dusty bluebells|dusty bluebells
+chalk drawing|chalk
+
+[drop]
+
+[show]

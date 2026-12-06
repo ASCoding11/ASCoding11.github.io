@@ -318,7 +318,7 @@ Handball
 Netball
 Water polo ball
 Hockey ball|field hockey ball|street hockey ball
-Tetherball
+Tetherball|swingball
 Bocce ball|bocce|boules|boule|petanque ball
 Billiard ball|pool ball|cue ball|snooker ball|eight ball|8 ball
 Exercise ball|stability ball|yoga ball|swiss ball|balance ball|fitness ball|physio ball|gym ball|pilates ball|bosu ball|bosu
@@ -402,7 +402,7 @@ Shot clock
 Flag belt|flag football belt|flag football flags|flags|flag|tag belt
 Visor|sun visor|eye shield|tennis visor|golf visor
 Baseball cap|ball cap
-Gym bag|sports bag|duffel bag|duffle bag|equipment bag|bat bag|hockey bag|kit bag|gear bag
+Gym bag|duffel bag|duffle bag|equipment bag|bat bag|hockey bag|kit bag|gear bag
 Belt|weight belt|lifting belt|weightlifting belt|karate belt|martial arts belt|judo belt
 Singlet|wrestling singlet
 Wrestling shoes|wrestling boots
@@ -456,6 +456,12 @@ Lawn bowl|lawn bowls|bowls
 Australian rules football|afl ball|aussie rules ball|afl football|sherrin
 Lifting straps
 Sandbag
+# A pogo stick is the gear of extreme pogo (a sport with its own contests); without this line a typed "pogo stick"
+# was read as a misspelt "pool stick" and shown as Pool cue.
+Pogo stick|pogo
+# "Sports bag" (the British gym bag) is an answer of its own that nobody ranks: as a spelling of the gym bag, a
+# typed "sports bra", "sports car" or "sports day" was read as a misspelling of it and shown as Gym bag.
+Sports bag
 
 [drop]
 # (nothing: the list has no data answers)

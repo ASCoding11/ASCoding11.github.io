@@ -15,23 +15,24 @@ japan
 jamaica
 cuba
 --- 3
-# Big and famous. Australia and Britain are said less than their fame suggests, because people stop to wonder
-# whether a continent or a kingdom counts.
-australia
-united kingdom
+# Big and famous: the island with "ice" in its name, the island of the cartoon films, and the rest. Australia and
+# Britain are said less than their fame suggests, because people stop to wonder whether a continent or a kingdom
+# counts.
 iceland
-ireland
-philippines
-new zealand
 madagascar
+philippines
+united kingdom
+new zealand
+australia
+ireland
 --- 10
-# Holiday islands, the big archipelago, and well-known countries that a player has to remember are islands.
-bahamas
+# The big archipelago, holiday islands, and well-known countries that a player has to remember are islands.
 indonesia
-fiji
+bahamas
 haiti
-dominican republic
+fiji
 sri lanka
+dominican republic
 taiwan
 singapore
 maldives
@@ -100,7 +101,90 @@ kiribati|kiribas
 ireland|irish republic
 saint kitts and nevis|st christopher and nevis
 tuvalu|ellice islands
+# The smaller island of a two-island country, old and colonial names, a few slips that the game does not guess, and
+# the official long names.
+trinidad and tobago|tobago|republic of trinidad and tobago
+antigua and barbuda|barbuda
+saint kitts and nevis|nevis
+saint vincent and the grenadines|grenadines|the grenadines
+sao tome and principe|principe
+madagascar|malagasy republic
+kiribati|gilbert islands|republic of kiribati
+nauru|pleasant island|republic of nauru
+tonga|friendly islands|kingdom of tonga
+fiji|fidji|republic of fiji
+tuvalu|tuvula
+cape verde|cape verdi|republic of cabo verde
+cyprus|republic of cyprus
+philippines|republic of the philippines
+indonesia|republic of indonesia
+bahrain|kingdom of bahrain
+singapore|republic of singapore
+malta|republic of malta
+cuba|republic of cuba
+haiti|republic of haiti
+comoros|union of the comoros
+dominica|commonwealth of dominica
+east timor|democratic republic of timor leste
+samoa|independent state of samoa
+palau|republic of palau
+vanuatu|republic of vanuatu
+mauritius|republic of mauritius
+seychelles|republic of seychelles
+bahamas|commonwealth of the bahamas
+maldives|republic of maldives
+australia|commonwealth of australia
+marshall islands|republic of the marshall islands
 
 [drop]
 
 [show]
+# The hand-written names are all lower case; each country is shown with its capitals.
+japan|Japan
+united kingdom|United Kingdom
+australia|Australia
+new zealand|New Zealand
+iceland|Iceland
+ireland|Ireland
+cuba|Cuba
+jamaica|Jamaica
+madagascar|Madagascar
+philippines|Philippines
+indonesia|Indonesia
+sri lanka|Sri Lanka
+fiji|Fiji
+bahamas|Bahamas
+singapore|Singapore
+taiwan|Taiwan
+maldives|Maldives
+malta|Malta
+cyprus|Cyprus
+haiti|Haiti
+dominican republic|Dominican Republic
+barbados|Barbados
+trinidad and tobago|Trinidad and Tobago
+papua new guinea|Papua New Guinea
+samoa|Samoa
+tonga|Tonga
+seychelles|Seychelles
+mauritius|Mauritius
+bahrain|Bahrain
+antigua and barbuda|Antigua and Barbuda
+brunei|Brunei
+cape verde|Cape Verde
+comoros|Comoros
+dominica|Dominica
+east timor|East Timor
+grenada|Grenada
+kiribati|Kiribati
+marshall islands|Marshall Islands
+micronesia|Micronesia
+nauru|Nauru
+palau|Palau
+saint kitts and nevis|Saint Kitts and Nevis
+saint lucia|Saint Lucia
+saint vincent and the grenadines|Saint Vincent and the Grenadines
+sao tome and principe|São Tomé and Príncipe
+solomon islands|Solomon Islands
+tuvalu|Tuvalu
+vanuatu|Vanuatu

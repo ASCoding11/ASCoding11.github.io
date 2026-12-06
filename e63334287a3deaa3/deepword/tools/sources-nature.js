@@ -91,6 +91,11 @@ WHERE { INCLUDE %items . ${not ? 'MINUS { INCLUDE %not }' : ''} ?item wikibase:s
     kinds('diseases', ['Q12136'], 18, 'both', { not: ['Q12198', 'Q7632070'] }),
     // units of measurement that measure a quantity or convert to another unit, without the currencies; was 10
     kinds('units', ['Q47574'], 8, 'inst', { not: ['Q8142', 'Q1368'], extra: 'FILTER EXISTS { ?item wdt:P111|wdt:P2370|wdt:P2442 ?x }' }),
+    // for two questions whose filter is a short closed list (promptFeeds at the end): every unit of length (220 rows
+    // at 2+ Wikipedias: verst, li, parasang, cubit...), and every unit named after (P138) a person, without money,
+    // cryptocurrencies and physical constants (new)
+    kinds('units_length', ['Q1978718'], 2, 'inst'),
+    kinds('units_eponym', ['Q47574'], 2, 'inst', { not: ['Q8142', 'Q1368', 'Q13479982', 'Q173227'], extra: '?item wdt:P138 ?who . ?who wdt:P31 wd:Q5 .' }),
     h.things('moons', ['Q2537', 'Q1086783', 'Q1632885'], 1, 'inst', 'OPTIONAL { ?item wdt:P397 ?parent }', '(SAMPLE(?parent) AS ?par)'), // was 3
     h.things('dwarfplanets', ['Q2199'], 1),                             // new
     h.things('spacecraft', ['Q26529', 'Q148578', 'Q40218', 'Q752783', 'Q41291', 'Q697175', 'Q2133344'], 4), // was 14
@@ -282,7 +287,7 @@ WHERE { INCLUDE %items . ${not ? 'MINUS { INCLUDE %not }' : ''} ?item wikibase:s
     '~140': f => f.things('teas'),                                                // a kind of tea
     spices: f => f.ab('a spice or herb').concat(f.things('spices', r => !/^(spice|spice mix|soup vegetables|seasoning)$/i.test(r.label))),
     // ------------------------------------------------------------------------------------------- science
-    elements: f => f.base().concat(f.things('elements')),                         // adds "wolfram", "quicksilver", "aluminum"
+    elements: f => f.base().concat(f.things('elements', r => !/^(ununennium|unbinilium)$|^eka-/i.test(r.label))), // adds "wolfram", "quicksilver", "aluminum"; not element 119, which nobody has made
     constellations: f => f.base().concat(f.things('constellations')),             // adds their English names
     // moons with a name: not "S/2007 (60621) 1" or "moon of planetoid ..."
     moons: f => f.things('moons', NAMED_MOON),
@@ -310,6 +315,30 @@ WHERE { INCLUDE %items . ${not ? 'MINUS { INCLUDE %not }' : ''} ?item wikibase:s
     // as build.js, without the constants Wikidata also calls units ("1", the speed of light) and two that are not units
     units: f => f.ab('a unit of measurement').concat(f.things('units', r => !/^1$|speed of light|constant$|elementary charge|^passenger$|zakat/i.test(r.label))),
     ab_bodyparts: f => f.base().concat(f.things('bones'), f.things('muscles')),   // "an organ, bone or muscle": the human bones and muscles
+    // ---- per-question feeds (promptFeeds below): each adds its answers to that one question, which a closed filter
+    // would otherwise hold to the few names it lists (and adds them to the question's list, where they are right too)
+    units_length: f => f.things('units_length', r => !/^(span \(unit\)|atomo)$/i.test(r.label)),
+    units_eponym: f => f.things('units_eponym', r => !NOT_EPONYM_UNIT.test(r.label)),
+    metals_pt: f => ELEMENTS.filter((n, i) => METAL_Z.some(([a, b]) => i + 1 >= a && i + 1 <= b)).map(n => f.entry(n, ELEMENT_ALT[n] || [], { hand: true })),
   };
-  return { jobs, feeds };
+  // "Name a unit named after a person": not pi, a constant, a statistic, an index, a coin or a wine-bottle size
+  const NOT_EPONYM_UNIT = /^pi$|constant|bacon number|yule's q|craniofacial|dirichlet|cardano|trump|coinye|^ada$|jeroboam|salmanazar|nabuchodonosor|m[łl]ynarki|miurg|adamcova|wolf number|cronbach|bovis/i;
+  // the 118 elements by atomic number, and the runs of atomic numbers that are metals (lithium and beryllium; sodium
+  // to aluminium; potassium to gallium; rubidium to tin; caesium to polonium; francium to livermorium): everything
+  // but the nonmetals, the noble gases, the halogens and the metalloids (boron, silicon, germanium, arsenic,
+  // antimony, tellurium)
+  const ELEMENTS = ('hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminum silicon phosphorus sulfur chlorine argon ' +
+    'potassium calcium scandium titanium vanadium chromium manganese iron cobalt nickel copper zinc gallium germanium arsenic selenium bromine krypton ' +
+    'rubidium strontium yttrium zirconium niobium molybdenum technetium ruthenium rhodium palladium silver cadmium indium tin antimony tellurium iodine xenon ' +
+    'cesium barium lanthanum cerium praseodymium neodymium promethium samarium europium gadolinium terbium dysprosium holmium erbium thulium ytterbium lutetium ' +
+    'hafnium tantalum tungsten rhenium osmium iridium platinum gold mercury thallium lead bismuth polonium astatine radon ' +
+    'francium radium actinium thorium protactinium uranium neptunium plutonium americium curium berkelium californium einsteinium fermium mendelevium nobelium lawrencium ' +
+    'rutherfordium dubnium seaborgium bohrium hassium meitnerium darmstadtium roentgenium copernicium nihonium flerovium moscovium livermorium tennessine oganesson').split(' ');
+  const METAL_Z = [[3, 4], [11, 13], [19, 31], [37, 50], [55, 84], [87, 116]];
+  const ELEMENT_ALT = { aluminum: ['aluminium'], cesium: ['caesium'], tungsten: ['wolfram'], mercury: ['quicksilver'] };
+  if (ELEMENTS.length !== 118) throw new Error('sources-nature.js: ELEMENTS has ' + ELEMENTS.length + ' names, not 118');
+  // A7 (SPEC): 257 "Name a metal on the periodic table" (filter: 55 names), 461 "Name a unit named after a person"
+  // (23), 462 "Name a unit for measuring length or distance" (22)
+  const promptFeeds = { 257: 'metals_pt', 461: 'units_eponym', 462: 'units_length' };
+  return { jobs, feeds, promptFeeds };
 };

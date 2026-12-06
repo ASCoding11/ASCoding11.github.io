@@ -57,10 +57,11 @@ function load(opts) {
   g.index = (ctx.DW_EXT && ctx.DW_EXT.index) || {};
   g.lists = Object.keys(g.index);
   const realRank = ctx.DW_EXT.rank;
+  g.bankRank = {}; // with rank: false, each bank file's curated part as written (not applied): curate.js keeps its fa and q
   g.loadList = name => {
     const ix = g.index[name]; if (!ix) return false;
     const files = [ix[0]]; for (let k = 2; k <= (ix[2] > 1 ? ix[2] : 1); k++) files.push(ix[0] + '.' + k);
-    if (opts.rank === false) ctx.DW_EXT.rank = () => {};
+    if (opts.rank === false) ctx.DW_EXT.rank = (n, o) => { g.bankRank[n] = o; };
     try {
       for (const f of files) { const p = path.join(bank, f + '.js'); if (!fs.existsSync(p)) throw new Error('game.js: ' + p + ' is in bank/index.js but not on disk'); run(fs.readFileSync(p, 'utf8'), 'bank/' + f + '.js'); }
     } finally { ctx.DW_EXT.rank = realRank; }

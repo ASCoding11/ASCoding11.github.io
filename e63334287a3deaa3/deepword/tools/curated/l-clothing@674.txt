@@ -1,17 +1,92 @@
 prompt: 674 | Name a piece of clothing that starts with S
 # List "clothing", filter ^s. A line must pass the filter as it is written ("puma" under "starts with P", even
 # where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# Several S answers are other names of an answer that does not start with S (sweatshirt is the hoodie, sneakers the
+# athletic shoe, skinny jeans are jeans, slacks are pants): written here, they are shown and ranked by that name.
 
 [said]
 # Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+shirt
+socks
+shorts
+--- 3
+sweater
+skirt
+shoes
+scarf
+sweatshirt
+sweatpants
+sneakers
+--- 10
+suit
+sandals
+slippers
+swimsuit
+skinny jeans
+slides
+stockings
+suspenders
+sundress
+sun hat
+sari
+stilettos
+scrubs
+slacks
+snow pants
+ski mask
+swim trunks
+shawl
+sweater vest
+sarong
+--- 30
+snapback
+sash
+slip
+sweatband
+snowsuit
+school uniform
+sport coat
+ski jacket
+swim cap
+skort
+smock
+sweatsuit
+sleepwear
+straw hat
+stetson
+shacket
+singlet
+safety vest
+sleeveless shirt
+slicker
+sailor hat
+sun visor
+sports jersey
+slip-ons
+spacesuit
+shrug
+stole
+sweater dress
+skull cap
 
 [lure]
+# The "exotic" S pick everyone hunting for a rare one reaches for (sari and sarong are said often enough here to
+# be ranked above instead).
+sombrero
 
 [deep]
 # Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Real S clothes a keen player could name: spats, the fisherman's sou'wester, the Mexican serape, a smoking jacket,
+# the sherwani a groom wears in South Asia, the shalwar kameez, and the white surplice a choir wears.
+spats
+sou'wester
+serape
+smoking jacket
+sherwani
+shalwar kameez
+surplice
 
 [add]
 # Answers that count for THIS prompt whatever its filter says.
@@ -20,3 +95,6 @@ prompt: 674 | Name a piece of clothing that starts with S
 
 [drop]
 # Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The graduation cap gets in only through its stiff data name "square academic cap" and would show as "Graduation
+# cap" under S, which looks wrong; nobody types that name.
+square academic cap
