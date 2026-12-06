@@ -461,6 +461,12 @@
     var self = this;
     this.mixer.addEventListener('finished', function (e) { self._finished(e.action); });
     this.setUpper(null, 0);
+    // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
+    if (this.bones.Head) {
+      this.root.updateMatrixWorld(true);
+      var hq0 = this.bones.Head.getWorldQuaternion(new T.Quaternion()), rq0 = this.root.getWorldQuaternion(new T.Quaternion());
+      this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize();
+    }
     this._snap = true; this.update(0); this._snap = false;
     this._fresh = 3;
   }
@@ -852,6 +858,23 @@
     if (b.spine_01 && (Math.abs(this._lean) > 0.002 || Math.abs(this._pitchLean) > 0.002)) {
       rotWorld(b.spine_01, _q.setFromAxisAngle(ax.z, this._lean * 0.6));
       rotWorld(b.spine_01, _q.setFromAxisAngle(ax.x, this._pitchLean));
+    }
+    // gaze: straightening the clips' forward lean (above) tips the head back with the chest, so a walking guard
+    // looked 8-10 degrees up at the sky and the player's walk 7 (standing, both look about 7 down). Moving and not
+    // aiming, the face is brought back to looking a little down the way ahead (7 degrees walking, 10 running),
+    // half through the neck and half through the head
+    if (this._headFwd && b.Head && b.neck_01 && !this.rag && !this.moves.length && !/aim|fire|Cover/i.test(this._upperName || '')) {
+      var gw = (1 - F) * M.clamp(st.speed / 0.8, 0, 1) * (1 - (this._wAim || 0));
+      if (gw > 0.01) {
+        b.Head.getWorldQuaternion(_rq); _hv.copy(this._headFwd).applyQuaternion(_rq);
+        var gp = Math.asin(M.clamp(_hv.y, -1, 1)), gt = -0.12 - 0.055 * M.clamp((st.speed - 2) / 3, 0, 1);
+        var dp = M.clamp(gt - gp, -0.6, 0.6) * gw;
+        _wv.crossVectors(_hv, ax.y);
+        if (Math.abs(dp) > 0.003 && _wv.lengthSq() > 1e-4) {
+          _wv.normalize();
+          rotWorld(b.neck_01, _q.setFromAxisAngle(_wv, dp * 0.5)); rotWorld(b.Head, _q.setFromAxisAngle(_wv, dp * 0.5));
+        }
+      }
     }
     // code moves
     var rootLift = 0, rootPitch = 0;
