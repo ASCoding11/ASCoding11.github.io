@@ -228,8 +228,8 @@ var EW=(function(){
   P.roofArea=function(x0,z0,x1,z1){var w=this;w.each(x0,z0,x1,z1,function(i){w.roof[i]=1})};
   // a leak: water comes out at (x,z). valve: id of the valve that feeds it (shut it to stop it). wrench:true = can be
   // tightened by hand with the wrench. (nx,nz) is which way the pipe faces, y its height above the ground.
-  P.leak=function(x,z,o){o=o||{};var l={x:x,z:z,i:this.cell(x,z),rate:o.rate||0.02,valve:o.valve||null,wrench:!!o.wrench,fixed:false,on:true,y:o.y==null?0.7:o.y,nx:o.nx||0,nz:o.nz||0,px:o.px==null?x:o.px,pz:o.pz==null?z:o.pz,label:o.label||'',
-      at:o.at||0,id:o.id||null};this.leaks.push(l);return l};   // at: seconds into the job before it starts (a pipe that bursts as it thaws); game.js plays the burst
+  P.leak=function(x,z,o){o=o||{};var l={x:x,z:z,i:this.cell(x,z),rate:o.rate||0.02,valve:o.valve||null,wrench:!!o.wrench,fixed:false,on:!(o.at>0),y:o.y==null?0.7:o.y,nx:o.nx||0,nz:o.nz||0,px:o.px==null?x:o.px,pz:o.pz==null?z:o.pz,label:o.label||'',
+      at:o.at||0,id:o.id||null};this.leaks.push(l);return l};   // at: seconds into the job before it starts (a pipe that bursts as it thaws), off until then; game.js plays the burst
   P.valve=function(x,z,id,o){o=o||{};var v={x:x,z:z,id:id,closed:false,y:o.y==null?0.9:o.y,nx:o.nx||0,nz:o.nz||0,turn:0};this.valves.push(v);return v};
   P.socket=function(x,z,o){o=o||{};var s={x:x,z:z,y:o.y==null?1.0:o.y,nx:o.nx||0,nz:o.nz||0,live:o.live!==false,id:o.id||null};this.sockets.push(s);return s};   // live:false = dead until a story switches it on
   P.station=function(x,z,kind,o){o=o||{};this.stations.push({x:x,z:z,kind:kind,y:o.y==null?1.2:o.y,nx:o.nx||0,nz:o.nz||0})};
