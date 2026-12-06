@@ -430,7 +430,7 @@
       const g = L.mg.s; if (g && g.alive && g.mg) { L.mg.g.rotation.y = g.h; if (!st.mgSaid && g.state === 'combat') { st.mgSaid = true; M.say(WHO, 'Machine gun at the east end of the back street! Keep to the carts and get across to the bakery.', 4.5); } }
       // --- in at the north door, up the stairs, the man in the belfry
       if (st.phase === 'in' && inT && P.pos.y < 2) { st.phase = 'climb'; M.checkpoint({ x: -2.6, z: -14.4, yaw: PI }); M.objective(); M.say(WHO, 'Up the stairs. There is a lookout in the belfry: he watches the square, not the stairs.', 4.5); }
-      if (st.phase === 'climb' && P.pos.y > BELL - 0.6 && inT && !EN.list.some((s) => s.alive && s.perch !== undefined)) watch(M, st);
+      if (st.phase === 'climb' && P.pos.y > BELL - 0.6 && Math.abs(P.pos.x - T.x) < O && Math.abs(P.pos.z - T.z) < O && !EN.list.some((s) => s.alive && s.perch !== undefined)) watch(M, st);      // (in the belfry, arches included)
       // --- the watch: Marcel, and the men sent after him
       if (CR.s) courier(M, dt, st);
       if (st.phase === 'watch' && st.through) { st.shellIn -= dt; if (st.shellIn <= 0) shelled(M, st); }
