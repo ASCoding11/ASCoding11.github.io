@@ -30,7 +30,7 @@
 - review workflow; browser tests desktop/phone; README bullet, SOURCES.md, news entry (kind feature, Spanish), commit + push (no PR)
 - verified: tools/fixtures/picks.json equals original code (5f8fd2a) for 120 days
 
-## 2026-12-06 00:30 UTC: the old model's monthly spend limit stopped every running agent (session now on Opus)
+## 2026-12-06 00:30 UTC: a monthly spend limit stopped every running agent
 Finished before the stop (reports in notes/agent-reports.json):
 - engine (core, screens, tools) and the pilot (fruits, states, melts, animals, allanimals; CURATOR_BRIEF.md written)
 - sources: geo DONE, nature DONE; culture FAILED part-way (tools/sources-culture.js partly edited)
