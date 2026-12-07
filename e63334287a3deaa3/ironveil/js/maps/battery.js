@@ -367,6 +367,13 @@
       // --- the trench line, the sap north through the wire, the wire
       trench(b, TRENCH, { 3: [[-1, 7.05, 8.95]] });
       trench(b, [[SAP.x, SAP.z0], [SAP.x, SAP.z1]]);
+      // behind a bay on the z 5.5 line the earth of its back wall stops 0.75 m short of the big bank's foot: a slot just wide
+      // enough to squeeze into and too narrow for the path grid (backing away along the foot, you could end up in it), so
+      // the earth is heaped on to the foot there. (The run of each back wall, as trench() and PR.trenchWall build it, past
+      // the corner trench by the command post's door.)
+      for (const [x0, x1] of [[-63.7, -49.05], [-35.95, -17.05], [-3.95, 14.95], [28.05, 46.95]]) {
+        b.add(MO.chamferBox(0.9, 0.86, x1 - x0, 0.3), 'grass', MO.xf((x0 + x1) / 2, 0.4, 8.62, 0, PI / 2, 0), 0.6);
+        b.col((x0 + x1) / 2, 0.41, 8.62, x1 - x0, 0.82, 0.86, 'dirt'); }
       for (const [x, z, nz] of [[-58.5, 4.62, 1], [-46.5, 2.38, -1], [-26.5, 4.62, 1], [-10.5, 2.38, -1], [5.5, 4.62, 1], [21.5, 2.38, -1], [37.5, 4.62, 1], [53.5, 2.38, -1]]) lantern(b, x, z, nz);
       const belt = (x0, x1, coil) => {
         if (coil) { PR.wireCoil(b, x0, WIRE_Z, x1, WIRE_Z); PR.wireCoil(b, x0, WIRE_Z - 2.2, x1, WIRE_Z - 2.2); }
