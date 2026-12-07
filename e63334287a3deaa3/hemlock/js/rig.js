@@ -808,7 +808,7 @@
   // own colour, so every animal, pack and quiver together cost a handful of draw calls.
   let sphIM, sphLoIM, cylIM, tapIM, nS = 0, nL = 0, nC = 0, nT = 0, _flash = 0, _lo = false;
   const CAP_S = 700, CAP_L = 2200, CAP_C = 1200, CAP_T = 1000;
-  const cDark = col(0x1a1614), cString = col(0xd8cfb8), cLeather = col(0x5a4630), cWhite = col(0xf4f1e8), cBelt = col(0x35261a), cLip = col(0x8f4d42), cBuckle = col(0xb9a26a);
+  const cDark = col(0x1a1614), cString = col(0xd8cfb8), cLeather = col(0x5a4630), cWhite = col(0xf4f1e8), cBelt = col(0x35261a), cLid = col(0x46331f), cLip = col(0x8f4d42), cBuckle = col(0xb9a26a);
   const WHITE = new THREE.Color(1, 1, 1), _col = new THREE.Color();
   let _scene = null, _d2 = 0;
   Rig.build = function (scene) {
@@ -833,8 +833,13 @@
     else { sphIM.setMatrixAt(nS, shift(_mm)); sphIM.setColorAt(nS++, tint(c)); }
   }
   function ball(p, r, c) { _mm.makeScale(r, r, r).setPosition(p); putBall(c); }
+  // a ball squashed along three axes. A ball is the same shape mirrored, but a mirroring matrix turns its faces inside
+  // out (it is drawn from the inside, dark and with the body showing through), and a body's right, up and forward
+  // (c.fr's cr, cu, cf, which packs use) are such a set of axes: so one axis is turned round when they are.
+  const _hd = V();
   function ell(p, x, y, z, sx, sy, sz, c) {
     _x.copy(x).multiplyScalar(sx); _y.copy(y).multiplyScalar(sy); _z.copy(z).multiplyScalar(sz);
+    if (_hd.crossVectors(_x, _y).dot(_z) < 0) _x.negate();
     _mm.makeBasis(_x, _y, _z).setPosition(p); putBall(c);
   }
   function limb(a, b, r, c) { if (nC >= CAP_C) return; cylIM.setMatrixAt(nC, shift(G.limbMatrix(a, b, r, _mm))); cylIM.setColorAt(nC++, tint(c)); }
@@ -856,6 +861,7 @@
     let b = c.body;
     if (!b) b = c.body = HK.Body.make(_scene, c.look);
     HK.Body.show(b, near, HK.World.shadows && _d2 < 55 * 55);
+    HK.Body.pack(b, near && c.hasPack);       // the pack's shoulder straps (the pack itself is drawn below)
     HK.Body.pose(b, c, _off);
     b.sphere.center.copy(J.chest).add(_off);
     b.mat.emissive.setScalar(_flash * 0.75);
@@ -878,18 +884,9 @@
     // ---- what is on their back
     if (c.hasPack) {
       _c0.copy(J.chest).addScaledVector(f.cf, -0.2).addScaledVector(f.cu, 0.02); ell(_c0, f.cr, f.cu, f.cf, 0.15, 0.2, 0.1, cLeather);
-      _c0.addScaledVector(f.cu, 0.14).addScaledVector(f.cf, -0.005); ell(_c0, f.cr, f.cu, f.cf, 0.142, 0.075, 0.095, cBelt);
+      _c0.addScaledVector(f.cu, 0.14).addScaledVector(f.cf, -0.005); ell(_c0, f.cr, f.cu, f.cf, 0.142, 0.075, 0.095, cLid);
       if (near) {
-        _lo = true;
         _c0.copy(J.chest).addScaledVector(f.cf, -0.3).addScaledVector(f.cu, -0.06); ell(_c0, f.cr, f.cu, f.cf, 0.085, 0.07, 0.035, cBelt);
-        for (let s = -1; s <= 1; s += 2) {     // straps over the shoulders
-          _c0.copy(J.chest).addScaledVector(f.cr, s * 0.105).addScaledVector(f.cu, 0.235).addScaledVector(f.cf, -0.1);
-          _c1.copy(J.chest).addScaledVector(f.cr, s * 0.118).addScaledVector(f.cu, 0.2).addScaledVector(f.cf, 0.1);
-          _c2.copy(J.chest).addScaledVector(f.cr, s * 0.14).addScaledVector(f.cu, -0.02).addScaledVector(f.cf, 0.085);
-          limb(_c0, _c1, 0.016, cBelt); limb(_c1, _c2, 0.016, cBelt);
-          _c0.copy(J.chest).addScaledVector(f.cr, s * 0.15).addScaledVector(f.cu, -0.1).addScaledVector(f.cf, -0.12); limb(_c2, _c0, 0.016, cBelt);
-        }
-        _lo = false;
       }
     }
     if (c.arrowsN > 0 && near) {

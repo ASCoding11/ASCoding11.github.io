@@ -50,7 +50,7 @@
   }
   // which piece of clothing a corner is on (Builder.gm, kept per corner; the shader's cloth.w): its folds, seams and
   // stitching are worked out from where it is in the bind pose (CLOTH_GLSL)
-  const G_TORSO = 1, G_SKIRT = 2, G_ARM = 3, G_LEG = 4, G_FOOT = 5, G_BELT = 6, G_SCARF = 7, G_COLLAR = 8, G_STRAP = 9, G_TAIL = 10, G_HOOD = 11;
+  const G_TORSO = 1, G_SKIRT = 2, G_ARM = 3, G_LEG = 4, G_FOOT = 5, G_BELT = 6, G_SCARF = 7, G_COLLAR = 8, G_STRAP = 9, G_TAIL = 10, G_HOOD = 11, G_PACK = 12;
   // colour regions
   const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17;
 
@@ -706,15 +706,64 @@
   // ------------------------------------------------------------------ one contender's meshes
   B.list = [];
   B.rim = { value: new THREE.Color(0.16, 0.2, 0.26) };       // light off the sky catching the edges; rig.js keeps it up to date
+  // ---- a pack's shoulder straps, built on their own and shown only while the contender carries a pack (B.pack; the
+  // pack itself is rig.js's, on the chest's frame: its bag centred 0.2 behind the chest joint and 0.02 above it). From
+  // the top of the pack each goes over its shoulder, down the chest, and round under the arm, leaving the body behind
+  // the side for the pack's bottom corner. They lie on the torso (and over a hood); the fraction of each corner's
+  // garment code is how far across the strap it is (-0.4 to 0.4), for the shader to sew its edges.
+  function buildPackStraps(b, L) {
+    const g = L.girth, half = 0.017, off = 0.0065;
+    // how far inside the torso a point is (1 on its skin; the cross-sections squared off like the torso's tube), and
+    // which way is out from it
+    const F = (x, y, z) => { if (y > 1.505) return 9; const t = torsoAt(y, g); return Math.pow(Math.abs(x) / t[0], TE) + Math.pow(Math.abs(z - t[2]) / t[1], TE); };
+    const out = p => { const e = 0.002, gx = F(p[0] + e, p[1], p[2]) - F(p[0] - e, p[1], p[2]), gy = F(p[0], p[1] + e, p[2]) - F(p[0], p[1] - e, p[2]), gz = F(p[0], p[1], p[2] + e) - F(p[0], p[1], p[2] - e), l = Math.hypot(gx, gy, gz) || 1; return [gx / l, gy / l, gz / l]; };
+    const NA = 16, NC = 10, NAIR = 3;
+    for (const s of [-1, 1]) {
+      const P = [], N = [];
+      // over the shoulder: straight out from a point in the chest, round from the back over the top to the front, as
+      // far as the skin (a little wider apart on the chest than on the back)
+      for (let k = 0; k <= NA; k++) {
+        const a = -1.05 + 2.95 * k / NA, x = s * (0.095 + 0.02 * smooth(-0.3, 1.9, a)), dy = Math.cos(a), dz = Math.sin(a);
+        let lo = 0, hi = 0.3;
+        for (let i = 0; i < 22; i++) { const r = (lo + hi) / 2; if (F(x, 1.36 + r * dy, r * dz) < 1) lo = r; else hi = r; }
+        P.push([x, 1.36 + lo * dy, lo * dz]);
+      }
+      // then round under the arm on the torso's cross-sections, from where that came down on the front round the side
+      // to just behind it, falling steeply at first and levelling out
+      const e = P[NA], t1 = torsoAt(e[1], g), ph1 = Math.asin(Math.min(1, Math.pow(Math.abs(e[0]) / t1[0], TE / 2))), ph2 = 2.0, y1 = e[1], y2 = 1.17;
+      for (let k = 1; k <= NC; k++) {
+        const u = k / NC, ph = lerp(ph1, ph2, u), y = y1 - (y1 - y2) * (1 - (1 - u) * (1 - u)), t = torsoAt(y, g);
+        P.push([s * sq(Math.sin(ph), TE) * t[0], y, t[2] + sq(Math.cos(ph), TE) * t[1]]);
+      }
+      // out on the skin (and over the hood on the back)
+      for (const p of P) { const n = out(p), o = off + (n[2] < 0 ? hoodAt(L, p[0], p[1]) : 0); p[0] += n[0] * o; p[1] += n[1] * o; p[2] += n[2] * o; N.push(n); }
+      // and across the gap to inside the bottom of the pack
+      const last = P[P.length - 1], end = [s * 0.09, 1.12, -0.19];
+      for (let k = 1; k <= NAIR; k++) { const u = k / NAIR; P.push([lerp(last[0], end[0], u), lerp(last[1], end[1], u), lerp(last[2], end[2], u)]); N.push(N[N.length - 1]); }
+      const first = b.pos.length / 3;
+      for (let k = 0; k < P.length; k++) {
+        const p = P[k], a = P[Math.max(0, k - 1)], c = P[Math.min(P.length - 1, k + 1)], n = N[k];
+        let tx = c[0] - a[0], ty = c[1] - a[1], tz = c[2] - a[2];
+        let lx = n[1] * tz - n[2] * ty, ly = n[2] * tx - n[0] * tz, lz = n[0] * ty - n[1] * tx;
+        const ll = Math.hypot(lx, ly, lz) || 1; lx /= ll; ly /= ll; lz /= ll;
+        const W = wTorso(p[1]);
+        b.gm = G_PACK - 0.4; b.vert(p[0] + lx * half, p[1] + ly * half, p[2] + lz * half, BELT, W, 0.9);
+        b.gm = G_PACK + 0.4; b.vert(p[0] - lx * half, p[1] - ly * half, p[2] - lz * half, BELT, W, 0.9);
+      }
+      for (let k = 0; k < P.length - 1; k++) { const a = first + k * 2; if (s > 0) b.idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); else b.idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); }
+    }
+    b.gm = 0;
+  }
   function colours(L) {
     const k = c => [c.r, c.g, c.b], mix = (c, d, t) => c.clone().lerp(d, t), dark = col(0x14110f), S = HAIRS[L.hairStyle % HAIRS.length];
     return [k(L.skin), k(L.tunic), k(mix(L.tunic, dark, 0.5)), k(L.pants), k(L.boots), k(L.belt), k(S && S.buzz ? mix(L.hair, L.skin, 0.3) : L.hair), k(col(0xf4f1ea)), k(L.iris), k(col(0x0d0b0a)),
       k(mix(L.skin, col(0x9a3f3c), 0.42)), k(col(0xc2a45e)), k(mix(L.hair, dark, 0.4)), k(L.shirt), k(L.vest), k(L.scarfC), k(mix(L.boots, col(0xa08462), 0.3)), k(mix(L.skin, L.hair, 0.4))];
   }
-  function geometry(L, q) {
+  // part: 'pack' for a pack's shoulder straps alone, otherwise the whole body and head
+  function geometry(L, q, part) {
     const b = new Builder();
-    buildBody(b, L, q);
-    b.add(buildHead(L, q), L.head, 0, 1.635 + (L.head - 1) * 0.118, 0.004);
+    if (part === 'pack') buildPackStraps(b, L);
+    else { buildBody(b, L, q); b.add(buildHead(L, q), L.head, 0, 1.635 + (L.head - 1) * 0.118, 0.004); }
     const n = b.pos.length / 3, pal = colours(L), colr = new Float32Array(n * 3), fl = col(0xb8453c);
     for (let i = 0; i < n; i++) {
       const c = pal[b.reg[i]], t = b.tint[i], w = b.warm[i] * 0.26;
@@ -1061,6 +1110,13 @@
     '  if (gm == 8) thr += clStitch(p.y - 1.4855, atan(p.x, p.z) * 0.08, fw);',
     // ---- a hood: a seam down its middle, sewn either side
     '  if (gm == 11) { dk += 0.3 * clSeam(p.x, vec3(1.0, 0.0, 0.0), 0.0006, fw); thr += clStitch(abs(p.x) - 0.0045, p.y + abs(p.z), fw); }',
+    // ---- a pack's shoulder straps: the same (how far across them from the garment code's fraction; along them by the
+    // angle round the shoulder above the chest, and round the body below it)
+    '  if (gm == 12) {',
+    '    float d = abs(k.w - 12.0) * 0.0425, al = p.y > 1.31 ? atan(p.z, p.y - 1.36) * 0.135 : atan(abs(p.x), p.z) * 0.15;',
+    '    thr += clStitch(d - 0.0125, al, fw);',
+    '    m *= 1.0 - 0.15 * smoothstep(0.011, 0.016, d);',
+    '  }',
     '  if (gm == 9) {',
     '    float x0 = sign(p.x) * pow(min(abs(p.x) / 0.172, 1.0), 1.25), d = abs(p.y - 1.238 + 0.222 * x0);',
     '    thr += clStitch(d - 0.016, p.x + p.z, fw);',
@@ -1145,8 +1201,8 @@
     // the skin moves with the bones, not the mesh, so each mesh carries a bounding ball (kept at the chest by rig.js)
     // for the renderer to skip bodies that are off screen or outside the shadow map
     const sphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 1.7);
-    const mk = q => {
-      const m = new THREE.SkinnedMesh(geometry(look, q), mat);
+    const mk = (q, part) => {
+      const m = new THREE.SkinnedMesh(geometry(look, q, part), mat);
       m.bind(skel, IDENT);
       m.boundingSphere = sphere; m.frustumCulled = true; m.castShadow = false; m.receiveShadow = false; m.matrixAutoUpdate = false; m.visible = false;
       scene.add(m);
@@ -1169,16 +1225,21 @@
       lo.visible = true; lo.material = body.mat; lo.castShadow = shadow;
     }
   };
+  // a pack's shoulder straps, shown with the detailed body while the contender carries one (made the first time)
+  B.pack = function (body, on) {
+    if (on && !body.pk) body.pk = body.mk(1, 'pack');
+    if (body.pk) body.pk.visible = on;
+  };
   B.drop = function (body) {
     const i = B.list.indexOf(body);
     if (i < 0) return;                                                  // (already gone with a B.clear)
-    for (const m of [body.lo, body.hi]) if (m) { body.scene.remove(m); m.geometry.dispose(); }
+    for (const m of [body.lo, body.hi, body.pk]) if (m) { body.scene.remove(m); m.geometry.dispose(); }
     body.mat.dispose(); body.skel.dispose(); B.list.splice(i, 1);
   };
-  B.hideAll = function () { for (const b of B.list) { b.lo.visible = false; if (b.hi) b.hi.visible = false; } };
+  B.hideAll = function () { for (const b of B.list) { b.lo.visible = false; if (b.hi) b.hi.visible = false; if (b.pk) b.pk.visible = false; } };
   B.clear = function (scene) {
     for (const b of B.list) {
-      for (const m of [b.lo, b.hi]) if (m) { (scene || b.scene).remove(m); m.geometry.dispose(); }
+      for (const m of [b.lo, b.hi, b.pk]) if (m) { (scene || b.scene).remove(m); m.geometry.dispose(); }
       b.mat.dispose(); b.skel.dispose();
     }
     B.list.length = 0;
