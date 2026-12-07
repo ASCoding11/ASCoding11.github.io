@@ -531,7 +531,13 @@
     const pw = c.standK * (1 - c.gaitK), fp = c.fp;
     // during a blow the feet go straight to where its end wants them, so the step lands with the hit and not after it
     const blow = clipDriven && a.type !== 'recoil' && a.t > a.w - 0.07 && a.t < a.w + a.r, fpose = blow ? CLIPS[a.clip].E : up;
-    const fwR = m > 0 ? fpose[FR] : fpose[FL], fwL = m > 0 ? fpose[FL] : fpose[FR], hy = up[HY] * m * c.standK;
+    // Going sideways in the stride the pelvis turns (sB, to the right) toward the way they are going, by up to 40 degrees,
+    // and each foot keeps to a line half a stance out along the turned hips, so the leg that crosses over passes in front
+    // of the other instead of through it; the chest turns a quarter as far. Going back and to the side the hips turn the
+    // other way, so the legs walk backwards in line; somewhere between there and straight sideways the turn has to go
+    // through nothing, and is made to do it quickly. (hy: the pelvis turned to the left)
+    const gz = c.mvz < 0 ? clamp(1 + 2.83 * c.mvz, -1, 1) : 1, sB = 0.7 * c.mvx * gz * mv * c.gaitK * (1 - c.combatK) * c.standK;
+    const fwR = m > 0 ? fpose[FR] : fpose[FL], fwL = m > 0 ? fpose[FL] : fpose[FR], hy = up[HY] * m * c.standK - sB;
     let advL = 0;
     if (blow) advL = (Rig.CLIP_INFO[a.clip].adv || 0) * (a.heavy ? 1.15 : 1) * (1 - clamp((a.t - a.w) / (a.r * 0.85), 0, 1));     // how far the blow has yet to carry the body
     for (let i = 0; i < 2; i++) {
@@ -617,7 +623,11 @@
     const lx = stand && !c.wasStand ? c.vel.x * dt : 0, lz = stand && !c.wasStand ? c.vel.z * dt : 0;
     for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, f = fp[i], ft = i ? J.ftL : J.ftR, mem = keep && f.ok;
-      const sw = s * (0.105 + 0.05 * c.crouchK), sf = s * (0.1 * c.airK - 0.03 * c.crouchK), ox0 = c.pos.x + R.x * sw + F.x * sf, oz0 = c.pos.z + R.z * sw + F.z * sf;   // the line the foot keeps to
+      // the line the foot keeps to: half a stance out to its side along the hips (turned going sideways, sB) (lnx, lnz:
+      // the line's offset to the right and forward)
+      const sw = s * (0.105 + 0.05 * c.crouchK), sf = s * (0.1 * c.airK - 0.03 * c.crouchK);
+      const lnx = sw * Math.cos(sB), lnz = sf - sw * Math.sin(sB);
+      const ox0 = c.pos.x + R.x * lnx + F.x * lnz, oz0 = c.pos.z + R.z * lnx + F.z * lnz;
       let u = ((c.gait + (s > 0 ? 0 : Math.PI)) / (2 * Math.PI) - 0.25) % 1, along, lift, v = -1, b0 = gb, rel = false;
       if (u < 0) u += 1;
       if (!mem) f.gm = 0;
@@ -758,7 +768,7 @@
       c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
     }
     const lean = up[LN] + mv * (0.03 * c.mvz + 0.12 * run) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
-    const tw = up[TW] * m + c.flinchK * 0.25 * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK);
+    const tw = up[TW] * m - 0.25 * sB + c.flinchK * 0.25 * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK);
     const rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1);
     const cl = Math.cos(lean), sl = Math.sin(lean);
     cu.copy(Ub).multiplyScalar(cl).addScaledVector(Fb, sl);
