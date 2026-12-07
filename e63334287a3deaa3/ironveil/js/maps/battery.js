@@ -58,9 +58,13 @@
     const yard = inRect(x, z, BX1, 10, 90, 34, 2) * 0.7 + inRect(x, z, -92, -9, 92, 9, 1) * 0.5;      // trodden ground behind the wire
     const beach = MO.smooth(SEA - 12, SEA - 6, z), water = MO.smooth(SEA - 0.6, SEA + 1.2, z + (n2 - 0.5) * 1.2);
     const rf = roofed(x, z);      // under the bank and the casemates: concrete floors, so no grass coming up through them, and stone underfoot
-    const mud = MO.sat(Math.max(road, track, gtrack, trench, sand * 0.85, yard, beach)) * (1 - rf);
-    const grass = MO.sat((1 - mud) * MO.smooth(0.25, 0.42, n + 0.15) + sand * (1 - beach) * MO.smooth(0.55, 0.7, n2) * 0.8) * (1 - water) * (1 - rf);
-    let low = 0.5 + (n - 0.5) * 0.24 + (n2 - 0.5) * 0.07 - trench * 0.12 - road * 0.05 * MO.smooth(0.4, 0.6, n2);
+    // worn: the tracks, the trench line and the trodden ground, where no grass grows. Everywhere outside the concrete is
+    // earth under the grass (the mask's mud), so the bare patches between the tufts are earth, not the stone underfoot
+    const worn = MO.sat(Math.max(road, track, gtrack, trench, sand * 0.85, yard, beach)) * (1 - rf), mud = 1 - rf;
+    const grass = MO.sat((1 - worn) * MO.smooth(0.2, 0.38, n + 0.15) + sand * (1 - beach) * MO.smooth(0.55, 0.7, n2) * 0.8) * (1 - water) * (1 - rf);
+    // the open fields drain: they stand a little higher, so only their real hollows hold water (a field full of shallow
+    // pools showed under the low moon as one white sheet, like ice); the tracks, the road and the trench keep theirs
+    let low = 0.5 + 0.12 * (1 - worn) + (n - 0.5) * 0.24 + (n2 - 0.5) * 0.07 - trench * 0.12 - road * 0.05 * MO.smooth(0.4, 0.6, n2);
     low -= beach * 0.28 * MO.smooth(SEA - 8, SEA - 1, z);      // the wet sand near the water
     low -= 0.5 * water;
     return [low + (0.5 - low) * rf, mud, grass, water];

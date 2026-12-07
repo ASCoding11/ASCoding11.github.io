@@ -51,9 +51,16 @@
     }
     // one mesh for each 52 m square of the map, so what is behind the camera is not drawn (a tuft is 27 numbers of position)
     const CELL = 52, cells = {}; for (let t = 0; t < k; t++) { const key = Math.floor(P[t * 27] / CELL) + ',' + Math.floor(P[t * 27 + 2] / CELL); (cells[key] = cells[key] || []).push(t); }
-    const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(0.05, 0.065, 0.03), roughness: 0.55, metalness: 0, vertexColors: true, side: THREE.DoubleSide });
-    MO.patchStd(m, { wet: 0, macro: 0.8, key: 'blade', uniforms: { uTime: MO.shared.uTime }, vpars: 'uniform float uTime;',
+    const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(0.05, 0.065, 0.03), roughness: 0.8, metalness: 0, vertexColors: true, side: THREE.DoubleSide });
+    MO.patchStd(m, { wet: 0, macro: 0.8, key: 'blade', uniforms: { uTime: MO.shared.uTime }, vpars: 'uniform float uTime;', fend: 'reflectedLight.indirectSpecular *= 0.35;',
       vbegin: 'float gw = sin(uTime * 1.3 + position.x * 0.21 + position.z * 0.17) * 0.6 + sin(uTime * 3.1 + position.x * 1.3) * 0.4; transformed.x += uv.y * (0.05 + 0.09 * gw); transformed.z += uv.y * 0.05 * gw;' });
+    // a blade keeps a fifth of the moon's (or sun's) highlight and about a third of the sky's reflection (fend above). Its
+    // normal points straight up like the ground's, so looking toward a low moon every blade caught the full glare and the
+    // field read as white straw (mission 6, December 2026); real blades stand up and scatter it. Lamps, fires and flashes
+    // still glint on them. Done as in ground.js (gSpec).
+    { const ob = m.onBeforeCompile, a = '#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )', e = '#if ( NUM_RECT_AREA_LIGHTS > 0 ) && defined( RE_Direct_RectArea )';
+      m.onBeforeCompile = (sh, r) => { ob(sh, r); const f = sh.fragmentShader;
+        if (f.indexOf(a) > 0 && f.indexOf(e) > f.indexOf(a)) sh.fragmentShader = f.replace(a, 'vec3 bS0 = reflectedLight.directSpecular;\n' + a).replace(e, 'reflectedLight.directSpecular = bS0 + (reflectedLight.directSpecular - bS0) * 0.2;\n' + e); }; }
     L.grass = new THREE.Group(); L.grass.matrixAutoUpdate = false; S.add(L.grass);
     for (const key in cells) { const ts = cells[key], n = ts.length, p = new Float32Array(n * 27), nn = new Float32Array(n * 27), u = new Float32Array(n * 18), c = new Float32Array(n * 27);
       ts.forEach((t, i) => { p.set(P.subarray(t * 27, t * 27 + 27), i * 27); nn.set(N.subarray(t * 27, t * 27 + 27), i * 27); u.set(U.subarray(t * 18, t * 18 + 18), i * 18); c.set(C.subarray(t * 27, t * 27 + 27), i * 27); });
