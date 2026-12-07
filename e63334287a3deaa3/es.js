@@ -205,6 +205,7 @@
     "Radar, target boxes, a kill feed, contrails and four planes to pick from": "Radar, recuadros de blanco, registro de bajas, estelas y cuatro aviones para elegir",
     "Glowing tracers, burning wrecks that fall out of the sky, and respawns that put you straight back into the fight": "Trazadoras brillantes, restos en llamas que caen del cielo y reapariciones que te devuelven enseguida al combate",
     "Mouse and keyboard (the keys can be changed), or a stick, throttle and buttons on a phone.": "Mouse y teclado (las teclas se pueden cambiar), o palanca, acelerador y botones en el celular.",
+    // Midnight Ops: its card and phone row are off while it is back in preview (see README); the Spanish stays ready.
     "War campaign": "Campaña de guerra",
     "A Second World War campaign by night: eight missions behind the lines, with your squad beside you.": "Una campaña de la Segunda Guerra Mundial de noche: ocho misiones tras las líneas enemigas, con tu escuadra a tu lado.",
     "8 missions": "8 misiones", "Squad": "Escuadra", "Checkpoints": "Puntos de control",
