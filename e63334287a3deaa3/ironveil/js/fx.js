@@ -4,7 +4,7 @@
    point lights shared by every flash. */
 (function () {
   'use strict';
-  const MO = window.MO, F = MO.fx = { shake: 0 };
+  const MO = window.MO, F = MO.fx = { shake: 0 }, NDRY = 8;      // NDRY: how many roofed boxes the rain leaves out (MO.props.dry; the first eight)
   const quad = () => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
   const PV = `attribute vec3 iPos; attribute vec4 iData; attribute vec3 iCol; attribute vec3 iVel; varying vec2 vUv; varying vec4 vCol; varying float vKind; varying float vD;
     void main(){ vec4 mv = viewMatrix * vec4(iPos, 1.0); float s = iData.x, r = iData.y; vec2 c = position.xy;
@@ -62,12 +62,12 @@
     // --- rain: every drop's position is a function of a seed and the time, wrapped in a box around the camera
     const n = Math.max(1, Math.floor(9000 * MO.R.Q.rain * MO.mood.rain)), g = quad(), seed = new Float32Array(n * 4); for (let i = 0; i < n * 4; i++) seed[i] = Math.random();
     g.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seed, 4)); g.instanceCount = n;
-    const dry = []; for (let i = 0; i < 3; i++) dry.push(new THREE.Vector4(1e6, 1e6, 1e6, 1e6));
+    const dry = []; for (let i = 0; i < NDRY; i++) dry.push(new THREE.Vector4(1e6, 1e6, 1e6, 1e6));
     rain = F.rain = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uTime: MO.shared.uTime, uDry: { value: dry }, uDryY: { value: 6 }, uK: { value: 1 } },
-      vertexShader: `attribute vec4 aSeed; uniform float uTime; uniform vec4 uDry[3]; uniform float uDryY; varying float vA; varying vec2 vUv;
+      vertexShader: `attribute vec4 aSeed; uniform float uTime; uniform vec4 uDry[${NDRY}]; uniform float uDryY; varying float vA; varying vec2 vUv;
         void main(){ vec3 box = vec3(30.0, 20.0, 30.0), vel = vec3(2.6, -(17.0 + 5.0 * aSeed.w), 0.9);
           vec3 p = aSeed.xyz * box + vel * uTime; p = mod(p - cameraPosition + 0.5 * box, box) - 0.5 * box + cameraPosition;
-          float a = 1.0; for (int i = 0; i < 3; i++) { if (p.x > uDry[i].x && p.x < uDry[i].z && p.z > uDry[i].y && p.z < uDry[i].w && p.y < uDryY) a = 0.0; } if (p.y < 0.0) a = 0.0;
+          float a = 1.0; for (int i = 0; i < ${NDRY}; i++) { if (p.x > uDry[i].x && p.x < uDry[i].z && p.z > uDry[i].y && p.z < uDry[i].w && p.y < uDryY) a = 0.0; } if (p.y < 0.0) a = 0.0;
           vec4 mv = viewMatrix * vec4(p, 1.0); vec3 vv = (viewMatrix * vec4(normalize(vel), 0.0)).xyz; vec2 d = normalize(vv.xy + vec2(1e-5));
           float len = 0.38 + 0.25 * aSeed.w, w = max(0.006, -mv.z * 0.0011);
           mv.xy += d * position.y * len + vec2(-d.y, d.x) * position.x * w; gl_Position = projectionMatrix * mv;
@@ -92,7 +92,7 @@
     S.add(shells);
     for (let i = 0; i < (MO.R.Q.name === 'low' ? 2 : 3); i++) { const l = new THREE.PointLight(0xffffff, 0, 10, 2); l.layers.enableAll(); l.userData = { t: 0, d: 1, i: 0, gk: 1 }; S.add(l); lights.push(l); }
   };
-  F.setDry = (boxes) => { const u = rain.material.uniforms.uDry.value; for (let i = 0; i < 3; i++) { const b = boxes[i]; if (b) u[i].set(b.minX, b.minZ, b.maxX, b.maxZ); else u[i].set(1e6, 1e6, 1e6, 1e6); } };
+  F.setDry = (boxes) => { const u = rain.material.uniforms.uDry.value; for (let i = 0; i < NDRY; i++) { const b = boxes[i]; if (b) u[i].set(b.minX, b.minZ, b.maxX, b.maxZ); else u[i].set(1e6, 1e6, 1e6, 1e6); } };
   /* a short flash of light: x, y, z, [r,g,b], intensity, reach, seconds, and how much of it your gun and hands get (1
      unless given; see F.forGun) */
   F.light = (x, y, z, c, i, d, dur, gk) => { i *= MO.flashK || 1;      // (Settings, Softer flashes: every flash of light is dimmed)

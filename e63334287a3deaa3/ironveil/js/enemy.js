@@ -612,7 +612,7 @@
     let gs = all.filter((g) => far(g) > 38).sort((a, c) => far(a) - far(c));
     if (!gs.length && q.g) gs = all.slice().sort((a, c) => far(c) - far(a)).slice(0, 1);      // a wave with its own gates always arrives: by the farthest one
     const g = gs[Math.min(gs.length - 1, (Math.random() * 2) | 0)]; if (!g) return;
-    EN.queue.shift(); const s = EN.spawn(q.k, g.x + (Math.random() - 0.5) * 3, g.z + (Math.random() - 0.5) * 3, { state: 'combat' }); s.seen.x = P.pos.x; s.seen.z = P.pos.z; s.seen.t = MO.time;
+    EN.queue.shift(); const w = g.r === undefined ? 3 : g.r * 2, s = EN.spawn(q.k, g.x + (Math.random() - 0.5) * w, g.z + (Math.random() - 0.5) * w, { state: 'combat' });      // (a gate in a narrow place, a trench, gives its own spread r) s.seen.x = P.pos.x; s.seen.z = P.pos.z; s.seen.t = MO.time;
   }
   function segRay(ox, oy, oz, dx, dy, dz, x, y0, y1, z, r, max) {       // ray against an upright capsule; returns distance or -1
     const wx = ox - x, wz = oz - z, a = dx * dx + dz * dz; let t;
