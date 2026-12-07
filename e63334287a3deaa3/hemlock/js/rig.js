@@ -764,11 +764,17 @@
     // the leading hand is the right one, except for a blow thrown with the left
     crP.copy(cr).multiplyScalar(m);
     const shP = m > 0 ? J.shR : J.shL, elP = m > 0 ? J.elR : J.elL, haP = m > 0 ? J.haR : J.haL, shS = m > 0 ? J.shL : J.shR, elS = m > 0 ? J.elL : J.elR, haS = m > 0 ? J.haL : J.haR;
-    const armSw = Math.sin(c.gait) * 0.2 * mv * (1 - c.combatK) * (1 - 0.8 * c.alertK) * m;      // arms swing against the legs
+    // arms swing against the legs; walking nearly straight, the elbows a little bent and the hand coming up a little as it
+    // swings forward; running the elbows bend to near a right angle and the arms pump, the hand coming up toward the
+    // chest and in toward the middle in front, and back past the hip behind (aS: how far forward an arm has swung)
+    const armA = mv * (1 - c.combatK) * (1 - 0.8 * c.alertK), sg = Math.sin(c.gait) * m, armSw = sg * (0.2 + 0.05 * run) * armA;
+    const pumpU = aS => armA * (run * (0.17 + 0.07 * Math.max(0, aS)) + (1 - run) * (0.02 + 0.03 * Math.max(0, aS)));
+    const pumpI = aS => armA * run * 0.07 * Math.max(0, aS), tuck = 1 - 0.75 * run * armA;     // (running, the elbows go back, not out)
     // lying down: a sleeper's hands rest on the belly; the dead's lie out on the ground (flung wide as they fall)
     const ar = (c.alive ? 0.16 : 0.28) + 0.22 * c.flingK, au = (c.alive ? -0.42 : -0.36) + 0.14 * c.flingK,
       af = c.alive ? 0.06 + 0.1 * c.lieK : 0.06 * (1 - c.lieK) - 0.07 * c.lieSide * c.lieK;
-    hand.copy(J.chest).addScaledVector(crP, up[HR]).addScaledVector(cu, hu2).addScaledVector(cf, hf2 - armSw * (SWING[cls] || 0.5));
+    const swk = SWING[cls] || 0.5;
+    hand.copy(J.chest).addScaledVector(crP, up[HR] - pumpI(-sg) * swk).addScaledVector(cu, hu2 + pumpU(-sg) * swk).addScaledVector(cf, hf2 - armSw * swk);
     if (c.kickK > 0.001) hand.addScaledVector(c.kick, c.kickK);
     dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).normalize();
     const wp = c.wp;
@@ -797,7 +803,7 @@
       leftSet = true;
       c.grip[0] = 0; c.grip[1] = c.bowK;
     } else {
-      pole.copy(crP).multiplyScalar(0.3).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
+      pole.copy(crP).multiplyScalar(0.3 * tuck).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
       // bringing something up to the mouth, or reaching across to wind a bandage round the other arm: the elbow comes
       // down and round in front, not back into the chest
       if (c.upRK > 0.001) pole.lerp(upPole(crP, cu, cf, 1, c.wrapK), c.upRK);
@@ -857,7 +863,7 @@
       const prone = c.lieK > 0.3 || c.swimK > 0.3 || c.climbK > 0.3;
       let lg = prone || !c.item ? 0 : clamp(up[LG], 0, 1);
       const lu2 = up[LU] * cp + up[LF] * sp, lf2 = up[LF] * cp - up[LU] * sp;
-      t3.copy(J.chest).addScaledVector(crP, up[LR]).addScaledVector(cu, lu2).addScaledVector(cf, lf2 + armSw * (1 - c.eatLK));
+      t3.copy(J.chest).addScaledVector(crP, up[LR] + pumpI(sg) * (1 - c.eatLK)).addScaledVector(cu, lu2 + pumpU(sg) * (1 - c.eatLK)).addScaledVector(cf, lf2 + armSw * (1 - c.eatLK));
       if (lg > 0.001) {
         // on the weapon, as near the place the pose asks for as this arm can reach
         let gs = up[GS];
@@ -888,7 +894,7 @@
       if (limpL > 0) { t2.copy(shS).addScaledVector(crP, -ar).addScaledVector(cu, au).addScaledVector(cf, af); t3.lerp(t2, limpL); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2 + Math.PI); t3.copy(shS).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, -0.12 - 0.1 * Math.cos(c.animT * 4.2 + Math.PI)).addScaledVector(cf, 0.12); }
       if (c.climbK > 0.3) t3.copy(J.chest).addScaledVector(cu, 0.36 - 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14);
-      pole.copy(crP).multiplyScalar(-0.3).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
+      pole.copy(crP).multiplyScalar(-0.3 * tuck).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
       if (c.eatLK > 0.001) pole.lerp(upPole(crP, cu, cf, -1, c.wrapK), c.eatLK);
       ik(shS, t3, D.UA, D.FA, pole, elS, haS);
     }
