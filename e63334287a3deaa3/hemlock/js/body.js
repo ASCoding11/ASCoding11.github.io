@@ -699,36 +699,8 @@
   // leather a little less, skin about half, hair a little; the eyes, lips, brows, stubble and metal hardly or not at all
   // (so a face stays a face)
   const DIRTR = [0.45, 0.9, 0.9, 1, 1, 0.7, 0.25, 0, 0, 0, 0, 0.15, 0, 0.9, 0.85, 0.8, 1, 0];
-  // The dirt's splotches: a small 3D noise that repeats, laid through the body in its bind pose (so the splotches stay
-  // put on the body as it moves), made once. r: where dirt lands first, evened out so that a share k of the noise lies
-  // below k (so how much of a spot is covered grows steadily with how dirty it is); g: lighter and darker dirt.
-  let dirtTex = null;
-  function dirtNoise() {
-    if (dirtTex) return dirtTex;
-    const N = 32, NN = N * N * N, hash = HK.hash;
-    const vn = (i, j, k, p, s) => {           // value noise with p cells across the N voxels, wrapping round
-      const cs = N / p, fx = i / cs, fy = j / cs, fz = k / cs, ix = Math.floor(fx), iy = Math.floor(fy), iz = Math.floor(fz);
-      const sx = fx - ix, sy = fy - iy, sz = fz - iz, u = sx * sx * (3 - 2 * sx), v = sy * sy * (3 - 2 * sy), w = sz * sz * (3 - 2 * sz);
-      const h = (a, b2, c2) => hash(a % p + 131 * (c2 % p), b2 % p, s);
-      const x0 = ix % p, y0 = iy % p, z0 = iz % p;
-      const l = (a, b2, c2) => h(x0 + a, y0 + b2, z0 + c2);
-      const e = (b2, c2) => l(0, b2, c2) + (l(1, b2, c2) - l(0, b2, c2)) * u;
-      const f2 = c2 => e(0, c2) + (e(1, c2) - e(0, c2)) * v;
-      return f2(0) + (f2(1) - f2(0)) * w;
-    };
-    const v = new Float32Array(NN), d = new Uint8Array(NN * 2);
-    for (let k = 0, n = 0; k < N; k++) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++, n++) {
-      v[n] = vn(i, j, k, 4, 71) + 0.5 * vn(i, j, k, 8, 72) + 0.3 * vn(i, j, k, 16, 73);
-      d[n * 2 + 1] = Math.round(255 * vn(i, j, k, 4, 74));
-    }
-    const ord = Array.from({ length: NN }, (_, n) => n).sort((a, b2) => v[a] - v[b2]);
-    for (let r = 0; r < NN; r++) d[ord[r] * 2] = Math.round(255 * (r + 0.5) / NN);
-    const t = new THREE.Data3DTexture(d, N, N, N);
-    t.format = THREE.RGFormat; t.type = THREE.UnsignedByteType; t.unpackAlignment = 1;
-    t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
-    t.needsUpdate = true;
-    return (dirtTex = t);
-  }
+  // The dirt's splotches come from HK.noise3 (core.js), laid through the body in its bind pose, so they stay put on the
+  // body as it moves: its r says where dirt lands first, its g lighter and darker dirt.
   // the finer of the dirt's two layers of splotches (a second look into the noise): not on Fast (main.js)
   B.dirtU = { value: 1 };
   B.dirtDetail = on => { B.dirtU.value = on ? 1 : 0; };
@@ -751,7 +723,7 @@
         wrapChunk = THREE.ShaderChunk.lights_lambert_pars_fragment.replace(/float dotNL\s*=\s*saturate\(\s*dot\(\s*geometryNormal\s*,\s*directLight\.direction\s*\)\s*\)\s*;/, 'float dotNL = saturate( dot( geometryNormal, directLight.direction ) * 0.66 + 0.34 );')
           .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); float wk = uWet * vWet; reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * ( vShine.x * ( 1.0 - 0.8 * hkDirt ) + 0.3 * wk ) * pow( max( dot( geometryNormal, hv ), 1e-4 ), max( mix( vShine.y, 22.0, wk ), 1.0 ) ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
       }
-      sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: dirtNoise() }; sh.uniforms.uDirtFine = B.dirtU;
+      sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: HK.noise3() }; sh.uniforms.uDirtFine = B.dirtU;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position;');
       // the dirt: once a spot is dirty enough it is covered, splotch by splotch as the noise allows, in the colour of

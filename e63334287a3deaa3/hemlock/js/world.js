@@ -623,6 +623,17 @@
     blobs.forEach((b, i) => p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.2, 1.7, i * 5.1 + 9), b[0], b[1], b[2], 0, i, 0, b[3], b[3] * 0.95, b[3]), lf)));
     return withBark(p, codes(p, 2, 1, 6, from));
   }
+  // the unseen stand-in that casts a near tree's shadow: a pine's far shape, and for an oak or a birch the far shape's
+  // trunk with a round ball for the crown, the far shape's ellipsoid made a little bigger. shadeMat eats it back to a
+  // leafy outline no further out than 0.9 of that ellipsoid; seen from any side, the lumpy ball's outline is never less
+  // than 0.896 of its size, so at 1.016 times the ellipsoid its sides always lie outside the leaves.
+  function shadeGeo(type) {
+    if (type === 'pine') return pineGeo(true);
+    const oak = type === 'oak', p = [], k = 1.016;
+    p.push(G.paint(G.place(G.cyl(oak ? 0.3 : 0.14, oak ? 0.46 : 0.25, oak ? 8 : 7.5, 4, true), 0, oak ? 4 : 3.75, 0), cBark));
+    p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.04, 1.4, oak ? 3 : 7), 0, oak ? 9.8 : 8.6, 0, 0, 0, 0, (oak ? 4.5 : 2.7) * k, (oak ? 3.5 : 3) * k, (oak ? 4.5 : 2.7) * k), cBark));
+    return withBark(p, [0, oak ? 5 : 6]);
+  }
   function rockGeo(seed) {
     const g = G.lump(G.ball(1, 1), 0.24, 1.25, seed);
     return withBark([G.paint(g, (x, y, z, nx, ny, nz, o) => {
@@ -779,6 +790,57 @@
     '  }',
     '  return mix(vec3(1.0), t, w1);',
     '}'].join('\n');
+  // a tree leaning in a gale (the stand-ins that cast the shadows lean with it)
+  const GALE_BEND = ['#ifdef USE_INSTANCING',
+    '  if (uGale.w > 0.001) {',
+    '    mat3 gm = mat3(instanceMatrix);',
+    '    float gs2 = dot(gm[0], gm[0]), gs = sqrt(gs2);',
+    '    float gh = max(position.y, 0.0) * gs;',
+    '    float gk = galeAt(instanceMatrix[3].xz) * max(gm[1].y / gs, 0.0) * 0.0045 * gh * gh;',
+    '    transformed += transpose(gm) * vec3(uGaleD.x * gk, 0.0, uGaleD.y * gk) / gs2;',
+    '  }',
+    '#endif'].join('\n');
+  // ---- the near trees' shadows: leafy ----
+  // The near trees' shadows come from unseen stand-ins (shadeGeo), which made shadows on open ground with a
+  // polyhedron's straight sides. They are drawn into the sun's shadow map by a depth material of their own that eats
+  // into the crown: its edge, as the sun sees it, comes out lobed and ragged, and there are gaps the sun comes through,
+  // more toward the edge (the middle is left solid, which saves looking at the noise there). An oak's or birch's crown
+  // is taken as the far shape's ellipsoid (so how far out a point is, seen from the sun, is exact, and the edge is round
+  // whatever the mesh), a pine's as a cone round its trunk (how far round to the side). Which bits are eaten comes from
+  // HK.noise3 laid through the world, so the shadows keep still as you move; they stir a little, as leaves do, and lean
+  // in a gale with the trees. Trunks stay solid.
+  const shadeU = W.shadeU = { uTsSun: { value: new THREE.Vector3(0, 1, 0) }, uTsT: { value: 0 } };
+  function shadeMat(type) {
+    const m = new THREE.MeshDepthMaterial(), pine = type === 'pine';
+    // (how far out each point is: for a round crown, its place in the ellipsoid scaled to a ball (vTsU) and the sun's
+    // direction scaled the same way (vTsLu), both worked out per corner; for a pine, its place round the trunk and the
+    // sun's direction across the ground)
+    const C = type === 'oak' ? 'vec3(0.0, 9.8, 0.0)' : 'vec3(0.0, 8.6, 0.0)', R = type === 'oak' ? 'vec3(4.5, 3.5, 4.5)' : 'vec3(2.7, 3.0, 2.7)';
+    m.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, galeU, shadeU); sh.uniforms.uTsN = { value: HK.noise3(true) };
+      sh.vertexShader = W.GALE_GLSL + '\nattribute float bark;\nuniform vec3 uTsSun;\nuniform float uTsT;\nvarying vec3 vTsU;\nvarying vec3 vTsLu;\nvarying vec3 vTsQ;\nvarying float vTsB;\n' + sh.vertexShader.replace('#include <begin_vertex>', ['#include <begin_vertex>', GALE_BEND,
+        'vec3 tsW = (modelMatrix * vec4(transformed, 1.0)).xyz, tsL = uTsSun;',
+        '#ifdef USE_INSTANCING',
+        '  tsW = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz; tsL = normalize(transpose(mat3(instanceMatrix)) * uTsSun);',
+        '#endif',
+        pine ? 'vTsU = position; vTsLu = vec3(normalize(tsL.xz + 1e-4), 0.0);'
+          : 'vTsU = (position - ' + C + ') / ' + R + '; vTsLu = normalize(tsL / ' + R + ');',
+        // (the leaves stir: where the noise is looked up wobbles a little)
+        'vTsQ = (tsW + 0.05 * vec3(sin(uTsT * 1.7 + tsW.y * 1.3 + tsW.x * 0.4), 0.0, cos(uTsT * 1.3 + tsW.y * 1.1 + tsW.z * 0.4))) * 0.42; vTsB = bark;'].join('\n'));
+      sh.fragmentShader = 'uniform highp sampler3D uTsN;\nvarying vec3 vTsU;\nvarying vec3 vTsLu;\nvarying vec3 vTsQ;\nvarying float vTsB;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', ['#include <clipping_planes_fragment>',
+        'if (vTsB > 4.5) {',
+        pine ? '  vec2 rh = normalize(vTsU.xz + 1e-4); float rho = abs(rh.x * vTsLu.y - rh.y * vTsLu.x);' : '  float rho = length(vTsU - dot(vTsU, vTsLu) * vTsLu);',
+        // (past 0.9 is always eaten and inside 0.4 always kept, so only the ring between looks at the noise)
+        '  if (rho > 0.9) discard;',
+        '  if (rho > 0.4) {',
+        '    float n = texture(uTsN, vTsQ).r;',
+        '    if (rho > 0.6 + 0.3 * n || n < 0.1 + 0.25 * smoothstep(0.4, 1.0, rho)) discard;',
+        '  }',
+        '}'].join('\n'));
+    };
+    m.customProgramCacheKey = () => 'hk-tshade-' + type;
+    return m;
+  }
   function windy(m) {
     m.onBeforeCompile = function (sh) {
       Object.assign(sh.uniforms, galeU);
@@ -817,15 +879,7 @@
         '#ifdef USE_INSTANCING',
         '  if (bark > 4.5) { vBarkP *= length(instanceMatrix[0].xyz); vBarkP.xz += fract(instanceMatrix[3].xz * vec2(0.0731, 0.0617)) * 41.0; }',
         '#endif',
-        '#ifdef USE_INSTANCING',
-        '  if (uGale.w > 0.001) {',
-        '    mat3 gm = mat3(instanceMatrix);',
-        '    float gs2 = dot(gm[0], gm[0]), gs = sqrt(gs2);',
-        '    float gh = max(position.y, 0.0) * gs;',
-        '    float gk = galeAt(instanceMatrix[3].xz) * max(gm[1].y / gs, 0.0) * 0.0045 * gh * gh;',
-        '    transformed += transpose(gm) * vec3(uGaleD.x * gk, 0.0, uGaleD.y * gk) / gs2;',
-        '  }',
-        '#endif'].join('\n'));
+        GALE_BEND].join('\n'));
     };
     m.customProgramCacheKey = () => 'windy';
     return m;
@@ -946,8 +1000,9 @@
     const root = W.root = new THREE.Group();
     scene.add(root);
     const geos = {
-      oak: [oakGeo(false), oakGeo(true)], pine: [pineGeo(false), pineGeo(true)], birch: [birchGeo(false), birchGeo(true)]
+      oak: [oakGeo(false), oakGeo(true), shadeGeo('oak')], pine: [pineGeo(false), pineGeo(true), shadeGeo('pine')], birch: [birchGeo(false), birchGeo(true), shadeGeo('birch')]
     };
+    const shades = { oak: shadeMat('oak'), pine: shadeMat('pine'), birch: shadeMat('birch') };
     const rockG = [rockGeo(1), rockGeo(2), rockGeo(3)];
     const bushG = withBark([G.paint(G.place(G.lump(G.ball(1, 1), 0.26, 1.7, 4), 0, 0, 0, 0, 0, 0, 1, 0.72, 1), leaf(col(0x2c4f24), col(0x58853a), 3))], [8]);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), s = new THREE.Vector3(), tint = new THREE.Color();
@@ -972,10 +1027,12 @@
       for (const type of ['oak', 'pine', 'birch']) {
         const list = trees.filter(t => t.type === type && inside(t));
         if (!list.length) continue;
-        // three meshes per kind of tree: the full shape (near), the simple shape (far), and the simple shape again as an
-        // unseen stand-in that casts the near trees' shadows (full shapes in the shadow pass would double the work)
+        // three meshes per kind of tree: the full shape (near), the simple shape (far), and an unseen stand-in that casts
+        // the near trees' shadows (shadeGeo, drawn into the shadow map by shadeMat; full shapes in the shadow pass would
+        // double the work)
         for (let lod = 0; lod < 3; lod++) {
-          const im = new THREE.InstancedMesh(geos[type][lod ? 1 : 0], lod === 2 ? shadowMat : leafMat, list.length);
+          const im = new THREE.InstancedMesh(geos[type][lod], lod === 2 ? shadowMat : leafMat, list.length);
+          if (lod === 2) im.customDepthMaterial = shades[type];
           list.forEach((t, i) => {
             e.set(0, t.yaw, 0); q.setFromEuler(e); v.set(t.x, t.y - 0.2, t.z); s.set(t.s, t.s, t.s);
             im.setMatrixAt(i, m4.compose(v, q, s));
@@ -1081,6 +1138,8 @@
     const S = HK.Sky;
     if (S && S.domeMat) { const su = S.domeMat.uniforms, k = W.skyU; k.uSkyTop.value.copy(su.top.value); k.uSkyHor.value.copy(su.hor.value); k.uSkyGnd.value.copy(S.hemi.groundColor).multiplyScalar(S.hemi.intensity); }
     if (t != null) W.skyU.uRip2.value.set(-t * 0.071, t * 0.043);
+    if (S && S.sun) shadeU.uTsSun.value.copy(S.sun.position).sub(S.sun.target.position).normalize();
+    if (t != null) shadeU.uTsT.value = t % 1000;
     for (let i = 0; i < chunks.length; i++) {
       const c = chunks[i], d = Math.hypot(c.x - cam.x, c.z - cam.z), near = d < W.lodNear, vis = d < far + 70;
       const landFar = d > 175;
