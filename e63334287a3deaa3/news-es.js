@@ -7,6 +7,18 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Every university in Your school": "Todas las universidades en Tu escuela",
+    "Your school": "Tu escuela",
+    "Your school now has more than 30,000 universities and colleges from around the world: search for yours and pick it.": "Tu escuela ahora tiene más de 30.000 universidades y colegios terciarios de todo el mundo: busca la tuya y elígela.",
+    "The search forgives typos, so “havard” or “univercity of chicago” still finds the right one, and short names like MIT or UCLA work too.": "La búsqueda perdona los errores, así que “havard” o “univercity of chicago” igual encuentran la correcta, y también funcionan nombres cortos como MIT o UCLA.",
+    "Each result shows its city and country, so schools with the same name are easy to tell apart.": "Cada resultado muestra su ciudad y su país, así que es fácil distinguir escuelas con el mismo nombre.",
+    "Still missing? Add my school asks us to add it.": "¿Todavía no está? Agregar mi escuela nos pide que la agreguemos.",
+    "Holidays: back to the plain winter page": "Fiestas: vuelve la página de invierno sencilla",
+    "Back Room": "Back Room",
+    "Holidays": "Fiestas",
+    "The games page no longer opens on the cabin. You go straight to the games.": "La página de juegos ya no se abre en la cabaña. Entras directo a los juegos.",
+    "The Retro TV look is gone: normal letters, sharp game pictures and no scan lines.": "Se fue el estilo TV retro: letras normales, imágenes de juegos nítidas y sin líneas de barrido.",
+    "The holiday scene stays until January 6: snow, the tree, the snowman, the menorah, the diya, gingerbread and lights.": "La escena de fiestas sigue hasta el 6 de enero: nieve, el árbol, el muñeco de nieve, la menorá, la diya, galletas de jengibre y luces.",
     "Home page: simpler coming-soon card": "Página de inicio: tarjeta de próximamente más sencilla",
     "Home page": "Página de inicio",
     "The Experiments tab on the home page now simply says other sites are coming soon.": "La pestaña Experimentos de la página de inicio ahora dice simplemente que pronto llegarán otros sitios.",
