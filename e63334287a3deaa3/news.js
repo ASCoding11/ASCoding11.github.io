@@ -94,6 +94,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-07', version: '2.33', title: 'New daily puzzle: Forkful', kind: 'game',
+     games: ['Forkful'], img: 'm/thumbs/forkful.jpg', tags: ['Daily puzzles', 'Chess'], items: [
+      'Forkful is a chess puzzle a day: find the move that mates or wins material, then keep going while the other side\'s replies play themselves.',
+      'Monday\'s puzzle is the easiest and Sunday\'s the hardest. A wrong move is taken back so you can try again, and Hint shows the piece, then the move.',
+      'Practice gives you as many puzzles as you like, with a rating that climbs as you solve them cleanly, so they get harder as you go.',
+      'Tap or drag the pieces, on a computer or a phone, either way up.']},
     {date: '2026-12-07', version: '2.32', title: 'Slipstream: ghost laps and Drive alone', kind: 'feature',
      tags: ['Slipstream'], items: [
       'New Drive alone mode: just you on the track, no bots, starting from pole.',

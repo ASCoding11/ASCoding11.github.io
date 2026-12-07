@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New daily puzzle: Forkful": "Nuevo puzle diario: Forkful",
+    "Daily puzzles": "Puzles diarios",
+    "Chess": "Ajedrez",
+    "Forkful is a chess puzzle a day: find the move that mates or wins material, then keep going while the other side's replies play themselves.": "Forkful es un problema de ajedrez por día: encuentra la jugada que da mate o gana material, y sigue mientras las respuestas del rival se juegan solas.",
+    "Monday's puzzle is the easiest and Sunday's the hardest. A wrong move is taken back so you can try again, and Hint shows the piece, then the move.": "El problema del lunes es el más fácil y el del domingo el más difícil. Una jugada equivocada se deshace para que pruebes otra vez, y Pista muestra la pieza y después la jugada.",
+    "Practice gives you as many puzzles as you like, with a rating that climbs as you solve them cleanly, so they get harder as you go.": "Práctica te da todos los problemas que quieras, con una puntuación que sube cuando los resuelves sin errores, así que se hacen más difíciles a medida que avanzas.",
+    "Tap or drag the pieces, on a computer or a phone, either way up.": "Toca o arrastra las piezas, en la computadora o en el teléfono, vertical u horizontal.",
     "Slipstream: ghost laps and Drive alone": "Slipstream: vueltas fantasma y Conducir solo",
     "Slipstream": "Slipstream",
     "New Drive alone mode: just you on the track, no bots, starting from pole.": "Nuevo modo Conducir solo: solo tú en la pista, sin bots, saliendo desde la pole.",
