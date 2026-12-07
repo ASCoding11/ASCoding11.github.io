@@ -962,6 +962,11 @@
       const tf = new THREE.Mesh(terrainChunkFar(cx, cz, CH), terrMatFar);
       tf.matrixAutoUpdate = false; tf.visible = false;
       root.add(tf);
+      // The ground is drawn after the other solid things (three.js otherwise draws its material first, as the oldest),
+      // so the trees, rocks and people standing on it have already filled the depth buffer and the ground behind them
+      // isn't shaded only to be covered; then the sky (sky.js). Everything flat on the ground either writes depth
+      // (blood) or is see-through and drawn after both, so the picture is the same.
+      tm.renderOrder = tf.renderOrder = 1;
       ck.land = tm; ck.landFar = tf;
       const inside = o => o.x >= x0 && o.x < x1 && o.z >= z0 && o.z < z1;
       for (const type of ['oak', 'pine', 'birch']) {
