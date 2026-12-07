@@ -195,7 +195,7 @@
   Rig.clsOf = item => item ? (HK.ITEMS[item].cls || 'item') : 'fist';
   Rig.defOf = item => item && HK.ITEMS[item].cls ? HK.ITEMS[item] : HK.FIST;
 
-  const foot = () => ({ x: 0, z: 0, yaw: 0, k: -1, fx: 0, fz: 0, fyaw: 0, dur: 0.2, h: 0.08, lift: 0, ok: false, dx: 0, dz: 0, dyaw: 0, err: 0, l0: 0, gm: 0, gx: 0, gz: 0, ox: 0, oz: 0, gv: 0, gt: 0, gu: 0, gb0: 0.3, gl0: 1, gd: 0.3, sx: 0, sz: 0 });
+  const foot = () => ({ x: 0, z: 0, yaw: 0, k: -1, fx: 0, fz: 0, fyaw: 0, dur: 0.2, h: 0.08, lift: 0, ok: false, dx: 0, dz: 0, dyaw: 0, err: 0, l0: 0, gm: 0, gx: 0, gz: 0, ox: 0, oz: 0, gv: 0, gt: 0, gu: 0, gb0: 0.3, gl0: 1, gd: 0.3, sx: 0, sz: 0, gh: 0, lf: 0 });
   Rig.initChar = function (c) {
     c.J = {};
     ['hips', 'chest', 'neck', 'head', 'shR', 'shL', 'elR', 'elL', 'haR', 'haL', 'hjR', 'hjL', 'knR', 'knL', 'ftR', 'ftL'].forEach(k => { c.J[k] = V(); });
@@ -618,7 +618,7 @@
       airLift = Math.min(0.16 * smooth(0, 1, c.airK) * smooth(0.04, 0.3, tl), room);
     }
     let gComp = 0;
-    const ex = R.x * c.mvx + F.x * c.mvz, ez = R.z * c.mvx + F.z * c.mvz, gT = 2 * gL * mv;     // the way they are going; how far the body goes per turn of a foot's phase
+    const ex = R.x * c.mvx + F.x * c.mvz, ez = R.z * c.mvx + F.z * c.mvz, el = Math.hypot(ex, ez), gT = 2 * gL * mv;     // the way they are going; how far the body goes per turn of a foot's phase
     // (landing this frame, where a foot was last frame is a frame behind: it was going along with the body)
     const lx = stand && !c.wasStand ? c.vel.x * dt : 0, lz = stand && !c.wasStand ? c.vel.z * dt : 0;
     for (let i = 0; i < 2; i++) {
@@ -633,40 +633,52 @@
       if (!mem) f.gm = 0;
       // coming down without going anywhere (a standing jump, a drop), a foot the stride would have in the air is really on
       // the ground: it stays where it landed, like the other one, until they move off or it steps back under them
-      else if (f.gm === 0 && !c.wasStand && mv < 0.3) { f.gm = 3; f.gx = ft.x + lx; f.gz = ft.z + lz; f.gu = u; }
+      else if (f.gm === 0 && !c.wasStand && mv < 0.3) { f.gm = 3; f.gx = ft.x + lx; f.gz = ft.z + lz; f.gu = u; f.gh = 0; }
       // Down or in the air. Remembering, a foot in the air stays in the air until its phase comes round to land, its swing
       // timed from where it lifted (gb0), however the share of the stride a foot is down changes meanwhile (slowing down
       // it grows); a swing also goes on in its own time (gd, a little longer than it would take at the speed it began at,
-      // so it only counts when the stride stalls; stopping, no more than 0.4 s: gdE), so a foot in the air when they stop
-      // or turn back still comes down, and then stays down until its phase comes round (gm 3: early). (Turning back, the
-      // stride all but stops and then goes on the other way: a swing done in its own time but not yet in phase used to be
-      // carried along over the ground with the body, as if still in the air.) A foot down early that the body has gone on
-      // and left behind the spot the stride lifts a foot from lifts then (rel, its heel from flat), and so does a foot that
-      // is down but has been left well behind where the stride would have it (slowing down keeps it down longer), if it
-      // has been down a while.
+      // so it only counts when the stride stalls; stopping, no more than 0.4 s: gdE, and all but stopped, three quarters of
+      // that), so a foot in the air when they stop or turn back still comes down, and then stays down until its phase
+      // comes round (gm 3: early). (Turning back, the stride all but stops and then goes on the other way: a swing done in
+      // its own time but not yet in phase used to be carried along over the ground with the body, as if still in the air.)
+      // A foot coming down early settles from the height it had (gh, at half a metre a second) instead of dropping to the
+      // ground in one frame.
+      // A foot down early that the body has gone on and left behind the spot the stride lifts a foot from lifts then (rel,
+      // its heel from flat), and so does a foot down in step that has been left more than a few centimetres beyond that
+      // spot (turning back, the foot that was in front would stay planted, the leg stretched out behind on tiptoe), both
+      // only while they are really going (over 1.2 m/s; stopping, a foot left behind stays put and standing brings it in).
+      // So does a foot that is down but has been left well behind where the stride would have it (slowing down keeps it
+      // down longer), if it has been down a while, but not while the way they are going swings through nothing as they
+      // turn back (el, how much of a way there is), when where the stride would have it jumps about.
       let down = u < gb, early = false;
       const gdE = f.gm === 2 ? lerp(Math.min(f.gd, 0.4), f.gd, smooth(0.5, 1, spd)) : 1;
-      if (f.gm === 2) { b0 = f.gb0; down = u < f.gu - 0.5; if (!down && f.gt >= gdE) down = early = true; }
+      if (f.gm === 2) { b0 = f.gb0; down = u < f.gu - 0.5; if (!down && (f.gt >= gdE || (spd < 1 && f.gt >= 0.75 * gdE))) { down = early = true; f.gh = f.lf; } }
       else if (f.gm === 3) {
         down = true;
         if (u < f.gu - 0.5) f.gm = 1;
-        else if (mv > 0.3 && (f.gx - ox0) * ex + (f.gz - oz0) * ez < -gab - 0.05) { down = false; rel = true; b0 = u; f.gl0 = 0; }
+        else if (spd > 1.2 && (f.gx - ox0) * ex + (f.gz - oz0) * ez < -gab - 0.05) { down = false; rel = true; b0 = u; f.gl0 = 0; }
         else early = true;
       }
-      else if (f.gm === 1 && down && u > 0.5 * gb && gaf - gSpan * u / gb - ((f.gx - ox0) * ex + (f.gz - oz0) * ez) > 0.12) { down = false; rel = true; b0 = u; }
-      if (down) { const k = Math.min(1, u / gb); along = gaf - gSpan * k; lift = early ? 0 : gHeel * smooth(0.55, 1, k); gComp = Math.max(gComp, Math.sin(Math.PI * k)); }
+      else if (f.gm === 1 && down) {
+        const fa = (f.gx - ox0) * ex + (f.gz - oz0) * ez;
+        if ((u > 0.5 * gb && gaf - gSpan * u / gb - fa > 0.12 && (spd > 1 || el > 0.9)) || (spd > 1.2 && fa < -gab - 0.08)) { down = false; rel = true; b0 = u; }
+      }
+      if (down) { const k = Math.min(1, u / gb); along = gaf - gSpan * k; lift = early ? (f.gh = Math.max(0, f.gh - 0.5 * dt)) : gHeel * smooth(0.55, 1, k); gComp = Math.max(gComp, Math.sin(Math.PI * k)); }
       else {
         // (where the foot is against the hips, from a swing that eases in and out over the ground: it leaves still, a
-        // little quicker than a plain ease so it doesn't trail far behind, and comes down still, where it will stay; it
-        // covers the ground from where the stride leaves it to where it lands, plus however far the body goes meanwhile)
-        v = clamp(Math.max((u - b0) / (1 - b0), f.gm === 2 ? f.gv + (1 - f.gv) * f.gt / gdE : 0), 0, 0.999); const e = 0.6 * v * (1 - v) * (1 - v) + v * v * (3 - 2 * v), bt = (1 - b0) * gT;
+        // little quicker than a plain ease so it doesn't trail far behind (not when it lifts early from flat, gl0, when its
+        // toe would scuff along the ground), and comes down still, where it will stay; it covers the ground from where the
+        // stride leaves it to where it lands, plus however far the body goes meanwhile)
+        v = clamp(Math.max((u - b0) / (1 - b0), f.gm === 2 ? f.gv + (1 - f.gv) * f.gt / gdE : 0), 0, 0.999); const e = 0.6 * (f.gm === 2 || rel ? f.gl0 : 1) * v * (1 - v) * (1 - v) + v * v * (3 - 2 * v), bt = (1 - b0) * gT;
         along = -gab + (gSpan + bt) * e - bt * v; lift = gHeel * (f.gm === 2 || rel ? f.gl0 : 1) * (1 - v) * (1 - v) + gLift * Math.sin(Math.PI * v);
       }
       t3.set(ox0 + ex * along, c.pos.y, oz0 + ez * along);
       if (mem) {
         const near = Math.hypot(ft.x - c.pos.x, ft.z - c.pos.z) < 1.2;
         if (down) {
-          if ((f.gm !== 1 && f.gm !== 3) || Math.hypot(f.gx - c.pos.x, f.gz - c.pos.z) > 1.2) { f.gm = early ? 3 : 1; f.gx = near ? ft.x + lx : t3.x; f.gz = near ? ft.z + lz : t3.z; }
+          // landing, it stays where it comes down; come down early from a swing, where the stride had it last frame (sx)
+          // rather than where it was shown (ft, mixed with standing), so what is shown doesn't jump as standing takes over
+          if ((f.gm !== 1 && f.gm !== 3) || Math.hypot(f.gx - c.pos.x, f.gz - c.pos.z) > 1.2) { const fs = early && f.gm === 2; f.gm = early ? 3 : 1; f.gx = fs ? f.sx + lx : near ? ft.x + lx : t3.x; f.gz = fs ? f.sz + lz : near ? ft.z + lz : t3.z; }
           // while standing has most of the say and that foot takes a step, the spot the stride remembers goes with it
           // (else the foot would creep the rest of the way after landing, as the stride's last say fades)
           if (f.k >= 0 && pw > 0.5) { f.gx = f.x; f.gz = f.z; }
@@ -692,7 +704,7 @@
         }
         f.gu = u;
       }
-      f.sx = t3.x; f.sz = t3.z;
+      f.sx = t3.x; f.sz = t3.z; f.lf = lift;
       if (!f.ok) { f.x = t3.x; f.z = t3.z; f.yaw = f.dyaw; f.k = -1; f.lift = 0; f.ok = true; }
       if (pw > 0.001) { t3.x += (f.x - t3.x) * pw; t3.z += (f.z - t3.z) * pw; lift += (f.lift - lift) * pw; }
       // while the stride has most of the say, the spot the foot will be planted on when they stop follows where it is
