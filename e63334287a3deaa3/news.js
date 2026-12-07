@@ -94,6 +94,51 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-07', version: '2.32', title: 'Slipstream: ghost laps and Drive alone', kind: 'feature',
+     tags: ['Slipstream'], items: [
+      'New Drive alone mode: just you on the track, no bots, starting from pole.',
+      'Your best lap on each track now comes back as a see-through ghost car you can race, in Drive alone and Practice vs bots.',
+      'While you drive, a panel shows your ghost\'s time, how far ahead or behind you are, and the track record from the Leaderboards.',
+      'Beat your ghost and you get a New best lap banner (and Track record pace if you beat the record).',
+      'Turn the ghost on or off from the menu, the lobby, or the 👻 button while you drive. The game remembers your choice.',
+      'Ghosts can\'t touch you: no crashes, no slipstream, and they never change results, ratings or stats. Online races are unchanged.']},
+    {date: '2026-12-07', version: '2.31', title: 'My replays', kind: 'feature',
+     tags: ['Replays', 'Slipstream', 'Boostball', 'Driftfall'], link: {text: 'Open My replays', href: '/e63334287a3deaa3/replays/'}, items: [
+      'Your replay clips from Slipstream, Boostball and Driftfall are now kept in My replays, so you can watch them again later.',
+      'Open My replays from the games page, the phone version, or the clip panel after a race or match.',
+      'Play, save, share or delete any clip. Your newest 10 are kept, only on your own device, and nothing is uploaded.']},
+    {date: '2026-12-07', version: '2.30', title: 'Tumble Trials: fairer courses', kind: 'feature',
+     img: 'm/thumbs/tumble-trials.jpg', tags: ['Tumble Trials'], items: [
+      'Crown Dash: a step now takes you off the end of the barrel up to the top tier, and a rail round the crown deck stops the crowd shoving you off the back.',
+      'Barrel Roll Row: the barrels turn a little slower, so it takes balance rather than luck.',
+      'Springboard Skyway: the drifting platforms are wider, and a new checkpoint on the sky lane means a slip there no longer sends you back to the start.',
+      'Whirligig Way has two new checkpoints (after the second disc and before the belts), and the hammers swing a little slower.',
+      'Sink or Skip: stepping stones and planks turn red and shake harder before they sink, so you can see it coming.',
+      'Log Jam Lane: smaller gaps where the second and third lanes start, and the logs in those lanes roll a little slower.',
+      'Teeter Tide: the seesaws no longer tip so far that you can\'t climb on, and the last pair is wider.',
+      'Swingset Straits has a wider last bridge, Going Up\'s lifts come round sooner, and Honeycomb Havoc has bigger floors in a small final.',
+      'Gap Rush and Roller Rink get going sooner, so the first half isn\'t a wait.',
+      'If the host has an older or newer copy of the game open, you\'re told to refresh so you both play the same courses.']},
+    {date: '2026-12-07', version: '2.29.1', title: 'Home page: the globe spins upright', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The globe on the Experiments tab now stands straight, with north at the top, and turns level instead of at a slant.']},
+    {date: '2026-12-07', version: '2.29', title: 'Choose which badges show', kind: 'feature',
+     tags: ['Badges'], items: [
+      'Top a lot of leaderboards? You can now pick which of your top-player badges and awards show by your name, and in what order.',
+      'Open You at the top of the Online panel and look for Badges by your name. Tick the ones you want, use the arrows to order them, or go back to automatic.',
+      'Up to 3 top-player shields show at once. Everyone sees your choice, and only badges you really hold can show.',
+      'If you never pick, nothing changes: your badges show just like before.']},
+    {date: '2026-12-07', version: '2.28', title: 'Every university in Your school', kind: 'feature',
+     tags: ['Your school'], items: [
+      'Your school now has more than 30,000 universities and colleges from around the world: search for yours and pick it.',
+      'The search forgives typos, so “havard” or “univercity of chicago” still finds the right one, and short names like MIT or UCLA work too.',
+      'Each result shows its city and country, so schools with the same name are easy to tell apart.',
+      'Still missing? Add my school asks us to add it.']},
+    {date: '2026-12-07', version: '2.27.2', title: 'Holidays: back to the plain winter page', kind: 'fix',
+     tags: ['Back Room', 'Holidays'], items: [
+      'The games page no longer opens on the cabin. You go straight to the games.',
+      'The Retro TV look is gone: normal letters, sharp game pictures and no scan lines.',
+      'The holiday scene stays until January 6: snow, the tree, the snowman, the menorah, the diya, gingerbread and lights.']},
     {date: '2026-12-07', version: '2.27.1', title: 'Home page: simpler coming-soon card', kind: 'fix',
      tags: ['Home page'], items: [
       'The Experiments tab on the home page now simply says other sites are coming soon.']},
@@ -1156,7 +1201,7 @@
   // mock of the part of the site that changed (a page, a panel, a phone…) in fine lines on a ground tinted with the
   // kind's colour. They're drawn with classes (.p paper, .o line, .oa accent line, .a accent, .a2 half accent,
   // .s soft accent, .t text, .m faint text, .sh shadow, .pf paper with no line, .w a line in the paper's colour)
-  // whose colours come from the page's variables, so they suit the light and dark pages and Retro TV by themselves.
+  // whose colours come from the page's variables, so they suit the light and dark pages by themselves.
   // 160 × 100, the reel's 16:10 picture slot. Which one an entry gets: artOf() below.
   function R(x, y, w, h, c, rx) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + (rx ? ' rx="' + rx + '"' : '') + ' class="' + c + '"/>'; }
   function C(x, y, r, c) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + c + '"/>'; }
@@ -1314,7 +1359,7 @@
       '.nws-fig{grid-area:f;position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:2px;background:color-mix(in srgb,var(--kc) 7%,var(--panel,#fff))}' +
       '.nws-fig img,.nws-fig svg{display:block;width:100%;height:100%;object-fit:cover}' +
       // the drawings (NEWS_ART) for entries with no picture: flat shapes and hairlines in the page's own colours on the
-      // fig's tint; the lines stay one pixel at any size. Retro TV: square edges and slightly heavier lines.
+      // fig's tint; the lines stay one pixel at any size.
       '.nws-fig:has(.nws-art){background:color-mix(in srgb,var(--kc) 11%,var(--panel,#fff))}' +
       '.nws-art{--al:color-mix(in srgb,var(--ink,#16201b) 34%,var(--panel,#fff));--ac:color-mix(in srgb,var(--kc) 78%,var(--ink,#16201b));overflow:hidden}' +
       '.nws-art .p,.nws-art .pf{fill:var(--panel,#fff)}.nws-art .p{stroke:var(--al)}.nws-art .pa{stroke:var(--ac)}' +
@@ -1323,7 +1368,6 @@
       '.nws-art .a{fill:var(--ac)}.nws-art .a2{fill:color-mix(in srgb,var(--kc) 48%,var(--panel,#fff))}.nws-art .s{fill:color-mix(in srgb,var(--kc) 20%,var(--panel,#fff))}' +
       '.nws-art .t{fill:color-mix(in srgb,var(--ink,#16201b) 66%,var(--panel,#fff))}.nws-art .m{fill:color-mix(in srgb,var(--ink,#16201b) 16%,var(--panel,#fff))}' +
       '.nws-art .sh{fill:color-mix(in srgb,var(--kc) 17%,transparent)}.nws-art .f{opacity:.45}.nws-art .d{stroke-dasharray:3 3}' +
-      'html.tv-on .nws-art rect{shape-rendering:crispEdges}html.tv-on .nws-art .p,html.tv-on .nws-art .o{stroke-width:1.5}' +
       '.nws-dl{grid-area:d;margin:0;display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden;font-family:var(--mono,var(--f-m,monospace));font-size:11.5px;font-weight:600;line-height:16px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--ink-2,#4a5751)}' +
       '.nws-dl > *{flex:none}.nws-dl > * + *::before{content:"";display:inline-block;width:1px;height:10px;margin-right:10px;vertical-align:-1px;background:var(--line,#d3dad2)}' +
       '.nws-kd{color:color-mix(in srgb,var(--kc) 72%,var(--ink,#16201b))}.nws-nw{color:var(--down,#b42318)}' +

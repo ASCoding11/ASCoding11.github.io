@@ -144,6 +144,7 @@
       'You already hold {c} badges ({l}), the most one player can hold, so this one doesn’t count for you and nobody else gets it.': 'Ya tienes {c} insignias ({l}), el máximo para un jugador, así que esta no te cuenta y nadie más la recibe.',
       '{n} already holds {c} badges ({l}), the most one player can hold, so this one doesn’t count for them and nobody else gets it.': '{n} ya tiene {c} insignias ({l}), el máximo para un jugador, así que esta no le cuenta y nadie más la recibe.',
       'This is one of the {c} that count for you: {l}.': 'Esta es una de las {c} que te cuentan: {l}.',
+      'You can still pick its badge to show by your name in place of another: open You at the top of the Online panel.': 'Igual puedes elegir que su insignia se vea junto a tu nombre en lugar de otra: abre Tú, arriba del panel En línea.',
       'Par days': 'Días en par', 'Par days (no hints)': 'Días en par (sin pistas)', 'Perfect routes': 'Rutas perfectas', 'Most entries found': 'Más respuestas encontradas'
     });
   })(0);
@@ -1124,6 +1125,8 @@
         var l = gameNames(cap.held[p.uid]);
         out.push(me && me(p.uid) ? 'You already hold ' + TITLE_CAP + ' badges (' + l + '), the most one player can hold, so this one doesn’t count for you and nobody else gets it.'
           : p.n + ' already holds ' + TITLE_CAP + ' badges (' + l + '), the most one player can hold, so this one doesn’t count for them and nobody else gets it.');
+        // The badge picker (miles.js) can still show it by their name in place of another; only the display changes.
+        if (me && me(p.uid)) out.push('You can still pick its badge to show by your name in place of another: open You at the top of the Online panel.');
       });
       t.who.forEach(function (p) { if (me && me(p.uid) && cap.over[p.uid] && t.cut.indexOf(p.uid) < 0) out.push('This is one of the ' + TITLE_CAP + ' that count for you: ' + gameNames(cap.held[p.uid]) + '.'); });
     }
@@ -1154,7 +1157,12 @@
     var c = cracker(list, all); out.crack = c.ids; out.crackN = c.n;
     // mini: [[board id, [uid…]], …] in GAMES order, only the boards someone holds (see gameTops), after the cap (capTops):
     // a leader past their TITLE_CAP games is left out of that board's holders, and a board with nobody left is left out.
-    out.mini = capTops(gameTops(list, all), all).list.filter(function (t) { return t.n && t.keep.length; }).map(function (t) { return [t.b.id, t.keep]; });
+    var capped = capTops(gameTops(list, all), all).list;
+    out.mini = capped.filter(function (t) { return t.n && t.keep.length; }).map(function (t) { return [t.b.id, t.keep]; });
+    // miniAll: the same before the cap (every leader, archived games left out), so a player first in more than
+    // TITLE_CAP games can pick which of their shields show (miles.js picker). Only the display reads it: who counts for
+    // the cap (and wallet.js's weekly titles) is unchanged.
+    out.miniAll = capped.filter(function (t) { var g = BY[t.b.d]; return t.n && t.ids.length && !(g && g.gone); }).map(function (t) { return [t.b.id, t.ids.slice()]; });
     return out;
   }
   // The same from raw nodes, for the admin page (which also lists removed and merged accounts): read here as the boards
@@ -1371,6 +1379,8 @@
       if (BA && typeof val[keys[i]].av === 'string') { try { BA.learn(keys[i], val[keys[i]].av); } catch (e) {} }
       // nt: the colour of their name tile, checked by avatar.js the same way (row() paints it).
       if (BA && BA.learnTile && typeof val[keys[i]].nt === 'string') { try { BA.learnTile(keys[i], val[keys[i]].nt); } catch (e) {} }
+      // bp: which of their badges they picked to show; miles.js checks it, and only ever shows badges they hold.
+      if (typeof val[keys[i]].bp === 'string' && window.BackRoomMiles && BackRoomMiles.learnPick) { try { BackRoomMiles.learnPick(keys[i], val[keys[i]].bp); } catch (e) {} }
     }
     people = collapse(out); everyone = out; lastLoad = Date.now();
     pushTops();
