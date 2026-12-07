@@ -234,15 +234,22 @@
     c.h += dh * dt;
     c.ang += -inp.mx * T.CLIMB_ORBIT * dt;
     this.climbPh = (this.climbPh || 0) + Math.abs(dh) * dt * 5 + Math.abs(inp.mx) * dt * 3;
+    // near the top, going up and not steering round, work round the trunk to the limb under the perch they will step
+    // out onto (W.limbAt), so they come up onto a branch and not between two
+    const pr = Math.min(t.perchR - 0.3, t.r + 0.55);
+    if (dh > 0 && c.h > top - 2.0 && Math.abs(inp.mx) < 0.3) {
+      const da = W.limbAt(t, c.ang, pr) - c.ang, st = Math.max(-2.2 * dt, Math.min(2.2 * dt, da));
+      c.ang += st; this.climbPh += Math.abs(st) / T.CLIMB_ORBIT * 3;
+    }
     const rr = t.r + 0.36;
     this.pos.set(t.x + Math.cos(c.ang) * rr, t.y + c.h, t.z + Math.sin(c.ang) * rr);
     this.yaw = Math.atan2(t.x - this.pos.x, t.z - this.pos.z);
     this.pitch = inp.pitch;
     this.vel.set(0, 0, 0);
     if (c.h >= top - 0.75 && dh > 0) {
-      // up onto the perch
-      const pr = Math.min(t.perchR - 0.3, t.r + 0.55);
-      this.pos.set(t.x + Math.cos(c.ang) * pr, t.perchY, t.z + Math.sin(c.ang) * pr);
+      // up onto the perch, onto the nearest limb if it is close (it is, unless they were steering round)
+      const la = W.limbAt(t, c.ang, pr), a = Math.abs(la - c.ang) < 0.35 ? la : c.ang;
+      this.pos.set(t.x + Math.cos(a) * pr, t.perchY, t.z + Math.sin(a) * pr);
       this.climb = null; this.grounded = true; this.onPlat = true;
       if (this.isLocal) HK.emit('msg', HK.t('You are up in the branches. Wolves can\'t reach you here.'));
     } else if (c.h <= 0.02) { this.pos.y = t.y; this.climb = null; this.grounded = true; this.onPlat = false; }
