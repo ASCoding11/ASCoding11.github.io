@@ -1,0 +1,32 @@
+{
+  "kind": "feature",
+  "title": "Tumble Trials: fairer courses",
+  "tags": ["Tumble Trials"],
+  "img": "m/thumbs/tumble-trials.jpg",
+  "items": [
+    "Crown Dash: a step now takes you off the end of the barrel up to the top tier, and a rail round the crown deck stops the crowd shoving you off the back.",
+    "Barrel Roll Row: the barrels turn a little slower, so it takes balance rather than luck.",
+    "Springboard Skyway: the drifting platforms are wider, and a new checkpoint on the sky lane means a slip there no longer sends you back to the start.",
+    "Whirligig Way has two new checkpoints (after the second disc and before the belts), and the hammers swing a little slower.",
+    "Sink or Skip: stepping stones and planks turn red and shake harder before they sink, so you can see it coming.",
+    "Log Jam Lane: smaller gaps where the second and third lanes start, and the logs in those lanes roll a little slower.",
+    "Teeter Tide: the seesaws no longer tip so far that you can't climb on, and the last pair is wider.",
+    "Swingset Straits has a wider last bridge, Going Up's lifts come round sooner, and Honeycomb Havoc has bigger floors in a small final.",
+    "Gap Rush and Roller Rink get going sooner, so the first half isn't a wait.",
+    "If the host has an older or newer copy of the game open, you're told to refresh so you both play the same courses."
+  ],
+  "es": {
+    "Tumble Trials: fairer courses": "Tumble Trials: recorridos más justos",
+    "Tumble Trials": "Tumble Trials",
+    "Crown Dash: a step now takes you off the end of the barrel up to the top tier, and a rail round the crown deck stops the crowd shoving you off the back.": "Crown Dash: ahora un escalón te lleva del final del barril al piso de arriba, y una baranda alrededor de la plataforma de la corona evita que el montón te empuje por detrás.",
+    "Barrel Roll Row: the barrels turn a little slower, so it takes balance rather than luck.": "Barrel Roll Row: los barriles giran un poco más lento, así que hace falta equilibrio y no suerte.",
+    "Springboard Skyway: the drifting platforms are wider, and a new checkpoint on the sky lane means a slip there no longer sends you back to the start.": "Springboard Skyway: las plataformas que se mueven son más anchas, y un nuevo punto de control en el carril del cielo hace que un resbalón ahí ya no te mande al principio.",
+    "Whirligig Way has two new checkpoints (after the second disc and before the belts), and the hammers swing a little slower.": "Whirligig Way tiene dos puntos de control nuevos (después del segundo disco y antes de las cintas), y los martillos giran un poco más lento.",
+    "Sink or Skip: stepping stones and planks turn red and shake harder before they sink, so you can see it coming.": "Sink or Skip: las piedras y los tablones se ponen rojos y tiemblan más antes de hundirse, así que lo ves venir.",
+    "Log Jam Lane: smaller gaps where the second and third lanes start, and the logs in those lanes roll a little slower.": "Log Jam Lane: huecos más chicos donde empiezan el segundo y el tercer carril, y los troncos de esos carriles ruedan un poco más lento.",
+    "Teeter Tide: the seesaws no longer tip so far that you can't climb on, and the last pair is wider.": "Teeter Tide: los subibajas ya no se inclinan tanto que no puedas subirte, y el último par es más ancho.",
+    "Swingset Straits has a wider last bridge, Going Up's lifts come round sooner, and Honeycomb Havoc has bigger floors in a small final.": "Swingset Straits tiene un último puente más ancho, los ascensores de Going Up vuelven antes, y Honeycomb Havoc tiene pisos más grandes en una final chica.",
+    "Gap Rush and Roller Rink get going sooner, so the first half isn't a wait.": "Gap Rush y Roller Rink arrancan antes, así que la primera mitad no es una espera.",
+    "If the host has an older or newer copy of the game open, you're told to refresh so you both play the same courses.": "Si el anfitrión tiene abierta una copia más vieja o más nueva del juego, te avisa que recargues para que los dos jueguen los mismos recorridos."
+  }
+}
