@@ -363,14 +363,16 @@
   // ------------------------------------------------------------------ animation numbers shared by owned characters and ghosts
   P.animate = function (dt) {
     const sp = Math.hypot(this.vel.x, this.vel.z), a = this.act;
-    const moving = this.climb || this.swimming ? (sp > 0.2 ? 1 : 0) : (this.grounded ? clamp(sp / 1.5, 0, 1) : 0);
+    // (in the air it holds what it was, so a leap off a run keeps its stride; see rig.js)
+    const air = !this.grounded && !this.climb && !this.swimming;
+    const moving = this.climb || this.swimming ? (sp > 0.2 ? 1 : 0) : (this.grounded ? clamp(sp / 1.5, 0, 1) : this.moveAmt);
     this.moveAmt = damp(this.moveAmt, moving, 12, dt);
     this.runAmt = damp(this.runAmt, clamp((sp - T.WALK) / (T.SPRINT - T.WALK), 0, 1), 8, dt);
     // One step is half a turn of gait. How far a step carries the body (stepL) grows with speed: a walk's short steps,
     // a run's longer ones and a sprint's longest (rig.js plants each foot for the part of the stride it is down). A foot
     // lands as gait passes a quarter turn (the right) or three quarters (the left), which is when a footstep sounds.
     this.stepL = sp < T.WALK ? lerp(0.6, 0.92, clamp((sp - 1.5) / (T.WALK - 1.5), 0, 1)) : lerp(0.92, 1.38, clamp((sp - T.WALK) / (T.SPRINT - T.WALK), 0, 1));
-    this.gait += sp * dt * Math.PI / this.stepL;
+    if (!air) this.gait += sp * dt * Math.PI / this.stepL;      // in the air rig.js sets the legs for a leap
     // everyone else's footsteps, heard where they fall: a sprint carries, a walk less, a crouch hardly at all, and a foot
     // in the shallows splashes, and on ground a flood has just left squelches (yours are main.js's, straight to the ears)
     if (!this.isLocal && this.alive && this.grounded && !this.climb && !this.swimming && this.moveAmt > 0.5) {
