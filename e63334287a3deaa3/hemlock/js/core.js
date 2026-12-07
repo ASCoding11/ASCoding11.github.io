@@ -1,7 +1,8 @@
 /*
  * Hemlock: core. One namespace (window.HK), one tuning table, and the small maths every other file uses.
  * Every "feel" number lives in HK.TUNING with its unit, so balance changes are one-line edits here.
- * Nothing in this file touches the page or three.js scene; it only needs THREE for vectors.
+ * Nothing in this file touches the page or three.js scene; it only needs THREE for vectors and the one small noise
+ * texture the shaders share (HK.noise3).
  */
 (function () {
   'use strict';
@@ -105,6 +106,45 @@
     let amp = 1, f = 1, sum = 0, norm = 0;
     for (let i = 0; i < oct; i++) { sum += amp * HK.vnoise(x * f, z * f, s + i * 101); norm += amp; amp *= 0.5; f *= 2.03; }
     return sum / norm;
+  };
+  // A small 3D noise that repeats every 32 voxels each way (so it can be laid through anything at any scale), made once,
+  // for shaders: r is evened out so that a share k of it lies below k (a threshold on it covers that share of the
+  // surface), g is a smoother noise for shades. Used by the dirt on the bodies (body.js) and the trees' shadows (world.js).
+  let noise3 = null, noise3flat = null;
+  HK.noise3 = function (flat) {
+    if (flat) {
+      // the same noise without the smaller copies of itself, for a shader that never sees it shrunk much (cheaper)
+      if (!noise3flat) {
+        const s = HK.noise3(), t = new THREE.Data3DTexture(s.image.data, 32, 32, 32);
+        t.format = THREE.RGFormat; t.type = THREE.UnsignedByteType; t.unpackAlignment = 1;
+        t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+        t.needsUpdate = true; noise3flat = t;
+      }
+      return noise3flat;
+    }
+    if (noise3) return noise3;
+    const N = 32, NN = N * N * N;
+    const vn = (i, j, k, p, s) => {           // value noise with p cells across the N voxels, wrapping round
+      const cs = N / p, fx = i / cs, fy = j / cs, fz = k / cs, ix = Math.floor(fx), iy = Math.floor(fy), iz = Math.floor(fz);
+      const sx = fx - ix, sy = fy - iy, sz = fz - iz, u = sx * sx * (3 - 2 * sx), v = sy * sy * (3 - 2 * sy), w = sz * sz * (3 - 2 * sz);
+      const x0 = ix % p, y0 = iy % p, z0 = iz % p;
+      const l = (a, b, c) => hash((x0 + a) % p + 131 * ((z0 + c) % p), (y0 + b) % p, s);
+      const e = (b, c) => l(0, b, c) + (l(1, b, c) - l(0, b, c)) * u;
+      const f = c => e(0, c) + (e(1, c) - e(0, c)) * v;
+      return f(0) + (f(1) - f(0)) * w;
+    };
+    const val = new Float32Array(NN), d = new Uint8Array(NN * 2);
+    for (let k = 0, n = 0; k < N; k++) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++, n++) {
+      val[n] = vn(i, j, k, 4, 71) + 0.5 * vn(i, j, k, 8, 72) + 0.3 * vn(i, j, k, 16, 73);
+      d[n * 2 + 1] = Math.round(255 * vn(i, j, k, 4, 74));
+    }
+    const ord = Array.from({ length: NN }, (_, n) => n).sort((a, b) => val[a] - val[b]);
+    for (let r = 0; r < NN; r++) d[ord[r] * 2] = Math.round(255 * (r + 0.5) / NN);
+    const t = new THREE.Data3DTexture(d, N, N, N);
+    t.format = THREE.RGFormat; t.type = THREE.UnsignedByteType; t.unpackAlignment = 1;
+    t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
+    t.needsUpdate = true;
+    return (noise3 = t);
   };
 
   // Closest distance between segments p1-q1 and p2-q2 (Ericson). Returns the squared distance; HK.segS / HK.segT hold
