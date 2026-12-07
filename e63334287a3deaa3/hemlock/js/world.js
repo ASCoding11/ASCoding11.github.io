@@ -1506,7 +1506,7 @@
     return withBark([G.paint(g, (x, y, z, nx, ny, nz, o) => {
       o.copy(cStoneD).lerp(cStone, clamp(0.5 + ny * 0.5 + HK.vnoise(x * 2, z * 2 + y, seed) * 0.3, 0, 1));
       o.lerp(cMoss, smooth(0.45, 0.95, ny) * 0.45);
-    })]);
+    })], [-1]);
   }
   function stonePaint(seed) {
     return (x, y, z, nx, ny, nz, o) => { o.copy(cStoneD).lerp(cStone, clamp(0.55 + HK.vnoise(x * 1.4 + seed, z * 1.4 + y * 2, 31) * 0.5 + ny * 0.2, 0, 1)); };
@@ -1661,6 +1661,58 @@
     '  }',
     '  return mix(vec3(1.0), t, w1);',
     '}'].join('\n');
+  // Stone, drawn by the same shader: the boulders, the stone ring, the Spire, the Old Arch and the Stepping Stones (`bark`
+  // -1). Broad mottling, warmer and cooler; a grain with dark and pale specks in it; round crusts of lichen in clusters,
+  // a few big ones among many small, mostly pale grey-green and now and then mustard yellow, on whatever doesn't face down
+  // and less on flat tops that get walked on (one in each of some of the cells of the leaves' scatter of points: lfCell);
+  // moss worked into the green tops; a few thin cracks wandering over it, where the lichen isn't; dark streaks
+  // down the steep sides where rain runs off; and a dark, greenish band where it stands in the ponds. Worked out in the
+  // world's own space (a 3D noise), so it runs round any shape without a seam; the light catches the lumps and the grain.
+  // Each part fades where it would be only a few pixels across, the lichen into its average colour. Off on Fast.
+  // (how much of the stone the lichen covers on average, which it fades into with distance: measured from the pattern)
+  const STONE_LICHEN = 0.048;
+  const STONE_GLSL = [
+    'float stH(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }',
+    'float stN(vec3 p) {',
+    '  vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
+    '  vec2 e = vec2(1.0, 0.0);',
+    '  return mix(mix(mix(stH(i), stH(i + e.xyy), f.x), mix(stH(i + e.yxy), stH(i + e.xxy), f.x), f.y),',
+    '    mix(mix(stH(i + e.yyx), stH(i + e.xyx), f.x), mix(stH(i + e.yxx), stH(i + e.xxx), f.x), f.y), f.z);',
+    '}',
+    // c: the colour; p: where (metres); wn: the way the surface faces; fw: how much stone a pixel covers; h: a height for the light
+    'vec3 stoneCol(vec3 c, vec3 p, vec3 wn, float fw, out float h) {',
+    '  float kF = 1.0 - smoothstep(0.012, 0.035, fw), kM = 1.0 - smoothstep(0.05, 0.16, fw), kB = 1.0 - smoothstep(0.3, 0.9, fw);',
+    '  h = 0.0;',
+    '  if (kB <= 0.0) return c;',
+    '  float mo = stN(p * 1.1 + 3.7), mo2 = stN(p * 0.45 + 9.1);',
+    '  vec3 t = mix(vec3(1.0), (0.84 + 0.32 * mo) * mix(vec3(0.95, 0.97, 1.04), vec3(1.06, 1.02, 0.92), mo2), kB);',
+    '  h = 0.05 * mo * kM;',
+    '  float gr = 0.5;',
+    '  if (kF > 0.0) {',
+    '    gr = stN(p * 23.0);',
+    '    t *= mix(1.0, 0.88 + 0.24 * gr, kF);',
+    '    float fl = stN(p * 57.0 + 3.1);',
+    '    t *= mix(1.0, 1.0 - 0.3 * smoothstep(0.72, 0.86, fl) + 0.15 * smoothstep(0.26, 0.12, fl), kF * (1.0 - smoothstep(0.004, 0.01, fw)));',
+    '    h += 0.004 * gr * (1.0 - smoothstep(0.006, 0.016, fw));',
+    '    float mossy = clamp((c.g - c.r) * 12.0, 0.0, 1.0);',
+    '    if (mossy > 0.0) t *= mix(1.0, 0.75 + 0.5 * stN(p * 14.0 + 5.0), mossy * kF);',
+    '  }',
+    '  float steep = 1.0 - smoothstep(0.3, 0.8, abs(wn.y));',
+    '  if (steep > 0.0) t *= 1.0 - 0.22 * steep * mix(0.12, smoothstep(0.58, 0.8, stN(vec3(p.x * 4.0, p.y * 0.3, p.z * 4.0) + 2.0)), kM) * kB;',
+    '  float wl = 1.0 - smoothstep(0.0, 0.25, p.y - ' + W.WATER_Y.toFixed(2) + ' - 0.06 + 0.06 * (mo - 0.5));',
+    '  t *= mix(vec3(1.0), vec3(0.62, 0.68, 0.6), wl);',
+    '  float up = smoothstep(-0.4, 0.3, wn.y) * (1.0 - 0.75 * smoothstep(0.82, 0.97, wn.y)) * (1.0 - wl), lic = 0.0, yel = 0.2;',
+    '  if (kM > 0.0) {',
+    '    float cn = stN(p * vec3(1.3, 0.9, 1.3) + 21.0), cw = max(fwidth(cn), 1e-5);',
+    '    t *= 1.0 - 0.5 * kM * (1.0 - smoothstep(0.0, max(0.025, cw), abs(cn - 0.5))) * min(0.025 / cw, 1.0) * (1.0 - smoothstep(0.36, 0.5, mo2));',
+    '    vec3 hc; vec4 lc = lfCell(p * 3.3 + 17.0, hc);',
+    '    lic = step(hc.y, 0.55) * smoothstep(0.44, 0.62, mo2) * (1.0 - smoothstep(-0.05, 0.05, lc.w - 0.12 - 0.55 * hc.x * hc.x - 0.1 * (gr - 0.5)));',
+    '    yel = step(0.8, hc.z);',
+    '  }',
+    '  c *= t;',
+    '  vec3 lcol = mix(c * vec3(1.45, 1.6, 1.25), c * vec3(2.0, 1.45, 0.45), yel);',
+    '  return mix(c, lcol, 0.6 * mix(' + STONE_LICHEN.toFixed(3) + ', lic, kM) * up * kB);',
+    '}'].join('\n');
   // a tree leaning in a gale (the stand-ins that cast the shadows lean with it)
   const GALE_BEND = ['#ifdef USE_INSTANCING',
     '  if (uGale.w > 0.001) {',
@@ -1716,7 +1768,7 @@
     m.onBeforeCompile = function (sh) {
       Object.assign(sh.uniforms, galeU);
       sh.uniforms.uBarkOn = barkU; sh.uniforms.uLeafTex = leafU;
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + BARK_GLSL + '\n' + LEAF_GLSL)
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + BARK_GLSL + '\n' + LEAF_GLSL + '\n' + STONE_GLSL)
         .replace('#include <color_fragment>', [
           '#include <color_fragment>',
           // (the slopes of things across the screen are taken here, outside any branch, where they are always right)
@@ -1730,6 +1782,13 @@
           'if (lfOn && uBarkOn > 0.5) {',
           '  vec3 lfR1 = cross(lfSy, normal), lfR2 = cross(normal, lfSx); float lfDet = dot(lfSx, lfR1);',
           '  normal = normalize(abs(lfDet) * normal - sign(lfDet) * (dot(lfG, lfPx) * lfR1 + dot(lfG, lfPy) * lfR2));',
+          '}',
+          // stone (see STONE_GLSL): its colour, and the light bent by its lumps and grain
+          'if (vBark < -0.5 && uBarkOn > 0.5) {',
+          '  float stHt;',
+          '  diffuseColor.rgb = stoneCol(diffuseColor.rgb, vBarkP, inverseTransformDirection(normal, viewMatrix), max(length(lfPx), length(lfPy)), stHt);',
+          '  vec3 stR1 = cross(lfSy, normal), stR2 = cross(normal, lfSx); float stDet = dot(lfSx, stR1);',
+          '  normal = normalize(abs(stDet) * normal - sign(stDet) * (dFdx(stHt) * stR1 + dFdy(stHt) * stR2));',
           '}'].join('\n'))
         .replace('#include <lights_fragment_end>', [
           '#include <lights_fragment_end>',
@@ -1749,6 +1808,9 @@
         'vBark = bark; vBarkP = abs(bark - 3.0) < 0.5 ? position.yxz : position;',
         '#ifdef USE_INSTANCING',
         '  if (bark > 4.5) { vBarkP *= length(instanceMatrix[0].xyz); vBarkP.xz += fract(instanceMatrix[3].xz * vec2(0.0731, 0.0617)) * 41.0; }',
+        '  if (bark < -0.5) vBarkP = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz;',
+        '#else',
+        '  if (bark < -0.5) vBarkP = (modelMatrix * vec4(position, 1.0)).xyz;',
         '#endif',
         GALE_BEND].join('\n'));
     };
@@ -2235,7 +2297,7 @@
         l.list.forEach((q, i) => parts.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.16, 1.2, 30 + i), q.x, W.WATER_Y - 0.02, q.z, 0, i, 0, 0.95, 0.3, 0.9), stonePaint(30 + i))));
       }
     }
-    const cairn = new THREE.Mesh(withBark(parts), leafMat);
+    const cairn = new THREE.Mesh(withBark(parts, parts.map(() => -1)), leafMat);
     cairn.castShadow = true; cairn.receiveShadow = true; cairn.matrixAutoUpdate = false;
     root.add(cairn);
     // fallen logs at the caches
