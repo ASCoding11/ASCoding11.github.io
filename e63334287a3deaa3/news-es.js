@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "A brand-new home page": "Una página de inicio totalmente nueva",
+    "Home page": "Página de inicio",
+    "The home page has a new dark look, with the ASCoding name filling the first screen.": "La página de inicio tiene un nuevo aspecto oscuro, con el nombre ASCoding llenando la primera pantalla.",
+    "A live wind tunnel runs behind it: drag the car, the satellite or the chart and watch the air bend around them.": "Detrás hay un túnel de viento en vivo: arrastra el coche, el satélite o la gráfica y mira cómo el aire los rodea.",
+    "Web applications, Engineering and Experiments now sit in one sliding tab bar.": "Aplicaciones web, Ingeniería y Experimentos están ahora en una sola barra de pestañas deslizante.",
+    "Experiments is where the next small websites will go: for now, a spinning globe and a countdown to the new year.": "En Experimentos irán los próximos sitios web pequeños: por ahora, un globo que gira y una cuenta atrás hasta el Año Nuevo.",
+    "The Install app button is always on the home page, with steps for whichever browser you use.": "El botón Instalar app está siempre en la página de inicio, con los pasos para el navegador que uses.",
+    "The games are still one tap away, at the bottom of the page.": "Los juegos siguen a un toque, al final de la página.",
     "Quizstream: new Sherlock Holmes questions": "Quizstream: nuevas preguntas de Sherlock Holmes",
     "Quizstream": "Quizstream",
     "The Historical Lens set has new Sherlock Holmes questions to match the presentation: the theme, Jack the Ripper, Scotland Yard and Dr. Joseph Bell. The set is now 20 questions.": "El conjunto Historical Lens tiene nuevas preguntas de Sherlock Holmes que coinciden con la presentación: el tema, Jack el Destripador, Scotland Yard y el Dr. Joseph Bell. Ahora el conjunto tiene 20 preguntas.",

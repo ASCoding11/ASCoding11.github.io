@@ -94,6 +94,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-07', version: '2.27', title: 'A brand-new home page', kind: 'feature',
+     tags: ['Home page'], items: [
+      'The home page has a new dark look, with the ASCoding name filling the first screen.',
+      'A live wind tunnel runs behind it: drag the car, the satellite or the chart and watch the air bend around them.',
+      'Web applications, Engineering and Experiments now sit in one sliding tab bar.',
+      'Experiments is where the next small websites will go: for now, a spinning globe and a countdown to the new year.',
+      'The Install app button is always on the home page, with steps for whichever browser you use.',
+      'The games are still one tap away, at the bottom of the page.']},
     {date: '2026-12-03', version: '2.26', title: 'Quizstream: new Sherlock Holmes questions', kind: 'feature',
      tags: ['Quizstream'], items: [
       'The Historical Lens set has new Sherlock Holmes questions to match the presentation: the theme, Jack the Ripper, Scotland Yard and Dr. Joseph Bell. The set is now 20 questions.']},
