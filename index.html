@@ -74,7 +74,7 @@ if(/^(www\.)?ascoding11\.com$/.test(location.hostname)&&!location.hash&&!locatio
   --maroon:#800000; --orange:#E77500; --red:#E0353D; --orange-hi:#F58025;
   --accent:#F58025; --accent-ink:#0B0C0E; --head:"Inter Tight",var(--body);
   --wind:#C4CAD3; --wind-slow:#D2242D; --wind-fast:#F58025; --wind-a:.66; --wind-w:1.15;   /* the smoke lines (read by the script) */
-  --shape:#E9EBEE; --shape-ink:#0B0C0E;
+  --shape:#E9EBEE;                      /* the three shapes: one solid colour */
   --ease:cubic-bezier(.2,.7,.2,1);
   --top-h:70px;                         /* the top bar's height; the script keeps it exact */
   overflow-x:clip;                      /* the wind tunnel is 100vw wide; never let a scrollbar's width add a sideways scroll */
@@ -85,7 +85,7 @@ if(/^(www\.)?ascoding11\.com$/.test(location.hostname)&&!location.hash&&!locatio
   --red:#A3121B; --orange-hi:#D96C00;
   --accent:#B45309; --accent-ink:#FFFFFF;
   --wind:#60666F; --wind-slow:#8E0B12; --wind-fast:#E77500; --wind-a:.62; --wind-w:1.1;
-  --shape:#15171A; --shape-ink:#F4F4F1;
+  --shape:#15171A;
 }
 @media (max-width:700px){:root:has(.hero){--top-h:112px}}
 body:has(.hero){background:var(--ground);-webkit-font-smoothing:antialiased}
@@ -151,10 +151,6 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 .aero-shape:focus-visible{outline:2px solid var(--orange-hi);outline-offset:6px;border-radius:8px}
 .aero-shape.ptr:focus-visible{outline:0}   /* picked up with the mouse or a finger: no keyboard ring */
 .aero-shape .s-body{fill:var(--shape)}
-.aero-shape .s-ink{fill:var(--shape-ink)}
-.aero-shape .s-line{fill:none;stroke:var(--shape-ink)}
-.aero-shape .s-rim{fill:var(--shape);stroke:var(--shape-ink)}
-.aero-shape .s-wire{fill:none;stroke:var(--shape)}
 
 .aero-bar{position:relative;z-index:1;margin-top:auto;padding:0 0 16px;display:flex;align-items:center;gap:12px;min-height:46px;font:500 12px/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase;pointer-events:none}
 .aero-bar > i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--orange-hi);box-shadow:0 0 0 4px color-mix(in srgb,var(--orange-hi) 18%,transparent)}
@@ -378,42 +374,34 @@ section#work{padding-top:clamp(36px,6vh,72px)}
       </div>
     </div>
     <!-- The wind tunnel: real airflow worked out by the script at the bottom, shown as smoke lines on the canvas. The
-         three shapes are buttons, so they can be dragged (or moved with the arrow keys): a Boostball car for the games,
-         the Tideline satellite for engineering, and a stock chart for the web apps. Each one's solid outline for the
-         air is the matching path in DEFS in the script; keep the two in step. -->
+         three shapes are buttons, so they can be dragged (or moved with the arrow keys): an F1 car for the games, the
+         Tideline satellite for engineering, and a stock chart for the web apps. Each is a plain silhouette in one
+         colour (the chart's two lines are the only colour). The air sees the paths marked data-air, so the drawing is
+         the outline; DEFS in the script holds each one's size and turn (keep its rot in step with a <g> rotate). -->
     <div class="aero" id="aero">
       <canvas aria-hidden="true"></canvas>
-      <button type="button" class="aero-shape" data-shape="car" aria-label="Boostball car. Drag it through the wind, or move it with the arrow keys.">
-        <svg viewBox="0 0 240 100" aria-hidden="true">
-          <path d="M196 56C214 50 228 54 240 62C228 69 214 74 196 70Z" fill="#F58025"/>
-          <path d="M196 59.5C208 57.5 218 59.5 226 62.5C218 66 208 68 196 67Z" fill="#FFD9B0"/>
-          <path class="s-body" d="M12 76C8 76 6 70 7 62L10 52C12 46 20 43 30 42L70 38L92 17C94 15 97 14 100 14L150 14C160 14 168 18 174 26L186 44C192 46 196 50 196 56L196 70C196 76 192 80 186 80L18 80C14 80 12 78 12 76Z"/>
-          <path class="s-body" d="M158 8L206 2L208 8L160 14ZM178 12L186 11L190 44L180 40Z"/>
-          <path class="s-ink" d="M79 36L97 19.5L120 19L120 36ZM125 18.9L148 18.5C156 18.6 162 22 166 28L171 36L125 36Z"/>
-          <path d="M9 58C10 54 14 51 19 50L28 49L27 55Z" fill="#F58025"/>
-          <path class="s-line" d="M32 60H190" stroke-width="2" opacity=".45"/>
-          <g class="s-rim" stroke-width="3.5"><circle cx="58" cy="76" r="21"/><circle cx="150" cy="76" r="21"/></g>
-          <g class="s-line" stroke-width="3.5"><circle cx="58" cy="76" r="9.5"/><circle cx="150" cy="76" r="9.5"/></g>
+      <button type="button" class="aero-shape" data-shape="car" aria-label="F1 car. Drag it through the wind, or move it with the arrow keys.">
+        <svg viewBox="0 0 240 48" aria-hidden="true">
+          <path class="s-body" data-air d="M2.5 44.2C2.5 42.6 3.4 41.8 5 41.4L27 34.6C29 34 30.4 35 30.4 36.8V43.8C30.4 44.6 29.8 45 29 45H3.6C2.9 45 2.5 44.7 2.5 44.2Z"/>
+          <path class="s-body" data-air d="M5 40.4C5 39.2 5.6 38.6 6.8 38.2L33 29.8L34 35.4L6.6 41.6C5.6 41.8 5 41.3 5 40.4Z"/>
+          <path class="s-body" data-air d="M58 24.6C66 23.4 76 22 84 21.2L88 21C89.6 17.6 92 14.8 95.6 12.8C97 12.1 98.6 11.8 100.4 11.7L115.6 11.2C116.2 9.4 117 8 118.4 7.2L125 6.6C136 6.8 148 9.2 160 13C172 16.8 186 21 200 23.6C208 25 214 25.8 219.4 26.4C220.8 26.6 221.4 27.4 221.4 28.6V30C221.4 31 220.6 31.6 219.6 31.6L216 31.8C214 34 211 37.4 205 40.5L190 44L182 44.8H72C67 44.8 64.4 41.6 64 37L61 33ZM91.8 20.6H102.6C100.8 18.8 101 16 102.8 14.6L97.8 14.8C95.4 16.4 93.4 18.4 91.8 20.6Z"/>
+          <path class="s-body" data-air d="M206 7.6C206 5.8 207.1 4.8 208.9 4.6L233 2.8C234.8 2.7 236 3.7 236 5.5V12.4C236 14 235 14.8 233.4 14.8L209.4 15.2C207.4 15.2 206 14.1 206 12.3ZM212.6 14.6H217L218.8 26.6H214.4ZM206.4 24.4C206.4 23.3 207.3 22.7 208.4 22.7L221.6 22.4C222.7 22.4 223.2 23.1 223.2 23.9C223.2 24.7 222.6 25.3 221.6 25.3L208.4 25.7C207.3 25.7 206.4 25.3 206.4 24.4Z"/>
+          <path class="s-body" data-air d="M32 30a16 16 0 1 0 32 0a16 16 0 1 0-32 0ZM178 30a16 16 0 1 0 32 0a16 16 0 1 0-32 0Z"/>
         </svg>
       </button>
       <button type="button" class="aero-shape" data-shape="sat" aria-label="Tideline satellite. Drag it through the wind, or move it with the arrow keys.">
         <svg viewBox="0 0 220 120" aria-hidden="true">
           <g transform="rotate(-13 110 60)">
-            <path class="s-wire" d="M104 50L84 14M116 50L110 8" stroke-width="2"/>
-            <path d="M112 50L134 6L154 16L128 52Z" fill="#800000" style="stroke:var(--shape)" stroke-width="2"/>
-            <path class="s-wire" d="M119.3 35.3L139.3 45.3M126.6 20.6L146.6 30.6" stroke-width="1.6"/>
-            <path class="s-body" d="M14 62H90V78H14ZM130 62H206V78H130Z"/>
-            <path class="s-line" d="M39 62V78M64 62V78M155 62V78M180 62V78" stroke-width="2.4"/>
-            <path class="s-body" d="M90 50H130V90H90Z"/>
-            <circle class="s-line" cx="110" cy="70" r="9" stroke-width="3"/>
-            <circle class="s-ink" cx="110" cy="70" r="2.6"/>
+            <path class="s-body" data-air d="M12 62.5H208V65.5H12Z"/>
+            <path class="s-body" data-air d="M12 55H33.7V73H12ZM36.2 55H57.8V73H36.2ZM60.3 55H82V73H60.3ZM138 55H159.7V73H138ZM162.2 55H183.8V73H162.2ZM186.3 55H208V73H186.3Z"/>
+            <path class="s-body" data-air d="M98.5 46H121.5Q124 46 124 48.5V79.5Q124 82 121.5 82H98.5Q96 82 96 79.5V48.5Q96 46 98.5 46Z"/>
+            <path class="s-body" data-air d="M108.6 34H111.4V46H108.6ZM94 26C98 37 122 37 126 26H122.4C118.8 32.6 101.2 32.6 97.6 26Z"/>
           </g>
         </svg>
       </button>
       <button type="button" class="aero-shape" data-shape="box" aria-label="Stock chart. Drag it through the wind, or move it with the arrow keys.">
         <svg viewBox="0 0 110 110" aria-hidden="true">
-          <rect class="s-body" x="7" y="7" width="96" height="96" rx="18"/>
-          <path class="s-line" d="M22 39H88M22 55H88M22 71H88" stroke-width="1.4" opacity=".16"/>
+          <path class="s-body" data-air d="M7 7H103V103H7Z"/>
           <path d="M22 80L35 66L45 72L61 30" fill="none" stroke="#12A150" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M61 30L72 58L80 50L90 76" fill="none" stroke="#D2242D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -551,7 +539,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
   var phone=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
 
   /* ---------- settings ---------- */
-  var U0=0.1,            // wind speed, in grid cells per step
+  var U0=0.12,           // wind speed, in grid cells per step (much over this and the solver has to clamp cells round a dragged shape)
       RE=70,             // Reynolds number on a typical shape: low enough for a clean flow you can read
       CS=0.14,           // how strongly hard shear adds viscosity
       PRE=0.45,          // the air runs this many screen crossings before the smoke starts, so the smoke meets a settled flow
@@ -565,20 +553,19 @@ section#work{padding-top:clamp(36px,6vh,72px)}
   // screens; it can switch while the wind runs. Levels 2 and 3 also use a coarser grid and fewer lines (a fresh start).
   var q=0,QMAX=3,QC=[1,1,0.6,0.36],QG=[1,1,1.25,1.5],QD=[8,11,12,13],QR=[2,1.5,1,1],QS=[1,1,1,0.8];
 
-  /* ---------- shapes: the outline the air sees (the same paths as the drawings in the page, without the trim) ---------- */
+  /* ---------- shapes: each drawing's size (its viewBox), its width on a big screen, and its turn ---------- */
+  // The outline the air sees is the drawing itself: every path marked data-air, each filled on its own (so pieces
+  // that overlap simply join). Parts thinner than a grid cell, like the satellite's boom, don't stop the air.
   var DEFS={
-    car:{vw:240,vh:100,base:226,rot:0,
-      mask:'M12 76C8 76 6 70 7 62L10 52C12 46 20 43 30 42L70 38L92 17C94 15 97 14 100 14L150 14C160 14 168 18 174 26L186 44C192 46 196 50 196 56L196 70C196 76 192 80 186 80L18 80C14 80 12 78 12 76Z'+
-           'M37 76a21 21 0 1 0 42 0a21 21 0 1 0-42 0ZM129 76a21 21 0 1 0 42 0a21 21 0 1 0-42 0ZM158 8L206 2L208 8L160 14ZM178 12L186 11L190 44L180 40Z'},
-    sat:{vw:220,vh:120,base:214,rot:-13,
-      mask:'M90 50H130V90H90ZM14 62H90V78H14ZM130 62H206V78H130ZM112 50L134 6L154 16L128 52Z'},
-    box:{vw:110,vh:110,base:104,rot:0,
-      mask:'M25 7H85A18 18 0 0 1 103 25V85A18 18 0 0 1 85 103H25A18 18 0 0 1 7 85V25A18 18 0 0 1 25 7Z'}
+    car:{vw:240,vh:48,base:296,rot:0},
+    sat:{vw:220,vh:120,base:214,rot:-13},
+    box:{vw:110,vh:110,base:104,rot:0}
   };
   var shapes=[];
   [].forEach.call(root.querySelectorAll('[data-shape]'),function(el){
     var d=DEFS[el.getAttribute('data-shape')];
-    if(d)shapes.push({el:el,def:d,id:shapes.length+1,path:new Path2D(d.mask),x:0,y:0,w:0,h:0,k:1,px:0,py:0,vx:0,vy:0,cells:[],moved:false,fx:0,fy:0,user:false});
+    var paths=[].map.call(el.querySelectorAll('[data-air]'),function(p){return new Path2D(p.getAttribute('d'))});
+    if(d&&paths.length)shapes.push({el:el,def:d,id:shapes.length+1,paths:paths,x:0,y:0,w:0,h:0,k:1,px:0,py:0,vx:0,vy:0,cells:[],moved:false,fx:0,fy:0,user:false});
   });
 
   /* ---------- the grid ---------- */
@@ -685,7 +672,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
     if(x1<x0||y1<y0)return;
     mctx.setTransform(1,0,0,1,0,0);mctx.clearRect(0,0,nx,ny);
     mctx.translate(sh.x/s+1,sh.y/s+1);mctx.rotate(d.rot*Math.PI/180);mctx.scale(k,k);mctx.translate(-d.vw/2,-d.vh/2);
-    mctx.fillStyle='#000';mctx.fill(sh.path);
+    mctx.fillStyle='#000';for(var j=0;j<sh.paths.length;j++)mctx.fill(sh.paths[j]);
     var w=x1-x0+1,h=y1-y0+1,im=mctx.getImageData(x0,y0,w,h).data,x,y;
     for(y=0;y<h;y++)for(x=0;x<w;x++)if(im[(y*w+x)*4+3]>110)sh.cells.push(x0+x+(y0+y)*nx);
   }
@@ -854,7 +841,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
     tau0=3*nu+0.5;SMAG=18*Math.SQRT2*CS*CS;
     remask(true);
     seed();
-    rate0=Math.max(150,Math.min(300,W*0.19))/(U0*s);      // steps per second, for a wind of that many px per second on screen
+    rate0=Math.max(270,Math.min(540,W*0.34))/(U0*s);      // steps per second, for a wind of that many px per second on screen
     info.s=s;info.nx=nx;info.ny=ny;info.cells=n;info.lines=lines;info.target=target;info.q=q;
     return true;
   }
@@ -963,7 +950,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
       while(steps<warm&&(silent||did<36)&&performance.now()-t0<lim){k=Math.min(6,warm-steps);chunk(k);did+=k}
     }else{                                // steady: the steps this frame's time calls for, but only as many as fit in a
       steady=true;                        // few milliseconds (on a slow computer the wind runs slower; the page never stalls)
-      acc+=dt*RATE;k=acc|0;acc-=k;if(k>12)k=12;
+      acc+=dt*RATE;k=acc|0;acc-=k;if(k>16)k=16;
       while(k>0){c=k>4?3:k;chunk(c);k-=c;if(performance.now()-t0>7)break}
     }
     if(silent){if(pre<=0&&steps>=warm){silent=false;draw();root.classList.add('on')}}
