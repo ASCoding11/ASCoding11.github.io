@@ -411,6 +411,273 @@
     t.anisotropy = 4;
     return t;
   }
+  // ------------------------------------------------------------------ the meadow floor
+  // The open ground between the grass tufts (cover.js) used to be a smooth lawn colour. Two more small pictures are
+  // painted, like the leaves: the turf from right above (blades lying every way in tufts, the deeper ones darker, with
+  // soil and the odd pebble showing between them), which the ground's own colour is multiplied by with the picture's
+  // average taken out, so it adds only detail and the meadow keeps its greens and dry patches; and what grows in it,
+  // clover and small flowers, which have ranks like the leaves and show where a drift of the shared noise says they grow
+  // thick. The flowers are painted white (with a few yellow ones) and tinted by another drift, so one patch is daisies,
+  // the next buttercups or violets.
+  const MD_TILE = { grass: 1.2, bloom: 1.6 };
+  function meadowPaint(kind) {
+    const S = 512, P = S / MD_TILE[kind], r = HK.rng(kind === 'grass' ? 331 : 332), TAU = Math.PI * 2;
+    const mk = () => { const cv = document.createElement('canvas'); cv.width = cv.height = S; return cv.getContext('2d', { willReadFrequently: true }); };
+    const c = mk(), q = kind === 'bloom' ? mk() : null;
+    const css = (h, k, a) => 'rgba(' + Math.min(255, ((h >> 16) & 255) * (k == null ? 1 : k) | 0) + ',' + Math.min(255, ((h >> 8) & 255) * (k == null ? 1 : k) | 0) + ',' + Math.min(255, (h & 255) * (k == null ? 1 : k) | 0) + ',' + (a == null ? 1 : a) + ')';
+    const grey = v => { const g = Math.round(v * 255); return 'rgb(' + g + ',' + g + ',' + g + ')'; };
+    const pick = a => a[Math.floor(r() * a.length)];
+    // each shape is drawn again across any edge it overlaps, so the picture tiles
+    const wrap = (x, y, rad, f) => {
+      for (let oy = -S; oy <= S; oy += S) for (let ox = -S; ox <= S; ox += S) {
+        const X = x + ox, Y = y + oy;
+        if (X + rad >= 0 && X - rad <= S && Y + rad >= 0 && Y - rad <= S) f(X, Y);
+      }
+    };
+    // (painted a step at a time, so that no one step holds up the page for long: litterStart runs them in turn)
+    const steps = [];
+    if (kind === 'grass') {
+      // soil, dark between the blades, with crumbs and the odd pebble
+      steps.push(() => {
+        c.fillStyle = css(0x2c3d1f); c.fillRect(0, 0, S, S);
+        for (let i = 0; i < 1500; i++) {
+          const s = 0.8 + r() * 2.2;
+          c.fillStyle = css(pick([0x4a3b29, 0x3e3122, 0x5a4831, 0x33291d, 0x2f4420]), 0.7 + r() * 0.6, 0.35 + r() * 0.5);
+          c.fillRect(r() * S, r() * S, s, s * (0.5 + r() * 0.8));
+        }
+        for (let i = 0; i < 7; i++) {
+          const x = r() * S, y = r() * S, a = (0.004 + r() * 0.004) * P, b = a * (0.6 + r() * 0.3), ang = r() * TAU, tone = pick([0x8a8478, 0x77716a, 0x968c7c, 0x7d6f60]);
+          wrap(x, y, a + 3, (X, Y) => {
+            c.beginPath(); c.ellipse(X + 1, Y + 1.4, a, b, ang, 0, TAU); c.fillStyle = 'rgba(0,0,0,0.4)'; c.fill();
+            const g = c.createLinearGradient(X - a, Y - a, X + a, Y + a);
+            g.addColorStop(0, css(tone, 1.2)); g.addColorStop(1, css(tone, 0.75));
+            c.beginPath(); c.ellipse(X, Y, a, b, ang, 0, TAU); c.fillStyle = g; c.fill();
+          });
+        }
+      });
+      // a blade seen from above, from t0 to t1 of its length: curving a little, narrowing to a point
+      const bladePath = (b, t0, t1, X, Y) => {
+        for (let side = 0; side < 2; side++) for (let i = 0; i <= 3; i++) {
+          const t = side ? t1 - (t1 - t0) * i / 3 : t0 + (t1 - t0) * i / 3, a = b.a + b.bend * t, hw = b.w * 0.5 * Math.pow(1 - t, 0.6) + 0.12;
+          const px = b.bend ? b.len / b.bend * (Math.sin(a) - Math.sin(b.a)) : Math.cos(a) * b.len * t;
+          const py = b.bend ? -b.len / b.bend * (Math.cos(a) - Math.cos(b.a)) : Math.sin(a) * b.len * t;
+          const s = side ? -hw : hw, x = X + px - Math.sin(a) * s, y = Y + py + Math.cos(a) * s;
+          if (!side && !i) c.moveTo(x, y); else c.lineTo(x, y);
+        }
+        c.closePath();
+      };
+      const midPath = (b, X, Y) => {
+        for (let i = 0; i <= 3; i++) {
+          const t = 0.12 + 0.6 * i / 3, a = b.a + b.bend * t;
+          const px = b.bend ? b.len / b.bend * (Math.sin(a) - Math.sin(b.a)) : Math.cos(a) * b.len * t;
+          const py = b.bend ? -b.len / b.bend * (Math.cos(a) - Math.cos(b.a)) : Math.sin(a) * b.len * t;
+          if (i) c.lineTo(X + px, Y + py); else c.moveTo(X + px, Y + py);
+        }
+      };
+      // The blades, in three layers: short dark ones deep down, then tufts, then the tallest on top and lightest, with a
+      // few dead ones gone the colour of straw. Each layer casts a soft shadow on the ones below, and each blade is darker
+      // at its base, in the shade of the rest, than at its tip. (Drawn in batches, a path per colour: thousands of blades
+      // one at a time would be slow to paint.)
+      const STRAW = [0xa39a5c, 0xb3a768, 0x998d52, 0xbfb27a];
+      const layer = (tufts, per, loose, len, wid, pal, straw, shade, rib) => {
+        const cols = pal.concat(STRAW), bl = [];
+        const add = (x, y, a) => {
+          const bend = (r() - 0.5) * 1.3;
+          bl.push({ x, y, a, bend: Math.abs(bend) < 0.01 ? 0.01 : bend, len: (len[0] + r() * (len[1] - len[0])) * P, w: wid[0] + r() * (wid[1] - wid[0]),
+            c: r() < straw ? pal.length + Math.floor(r() * STRAW.length) : Math.floor(r() * pal.length) });
+        };
+        // a tuft: most lean over one way, in a fan, and some spread all round
+        for (let t = 0; t < tufts; t++) {
+          const x = r() * S, y = r() * S, n = per[0] + Math.floor(r() * (per[1] - per[0] + 1)), a0 = r() * TAU, fan = r() < 0.3 ? TAU : 1.4 + r() * 1.4;
+          for (let i = 0; i < n; i++) {
+            const a = fan === TAU ? a0 + (i + r() * 0.8) * TAU / n : a0 + ((i + r()) / n - 0.5) * fan, o = r() * 0.006 * P;
+            add(x + Math.cos(a) * o, y + Math.sin(a) * o, a);
+          }
+        }
+        for (let i = 0; i < loose; i++) add(r() * S, r() * S, r() * TAU);
+        return [0, 1, 2, 3].map(k => () => {
+          const B = bl.filter((b, i) => i % 4 === k);
+          if (shade) {
+            c.beginPath(); for (const b of B) wrap(b.x, b.y, b.len + 3, (X, Y) => bladePath(b, 0, 1, X + 1, Y + 1.4));
+            c.fillStyle = 'rgba(0,0,0,' + shade + ')'; c.fill();
+          }
+          for (let ci = 0; ci < cols.length; ci++) {
+            const C = B.filter(b => b.c === ci);
+            if (!C.length) continue;
+            for (const [t0, t1, kk] of [[0, 0.42, 0.7], [0.38, 0.74, 0.88], [0.7, 1, 1.0]]) {
+              c.beginPath(); for (const b of C) wrap(b.x, b.y, b.len + 2, (X, Y) => bladePath(b, t0, t1, X, Y));
+              c.fillStyle = css(cols[ci], kk); c.fill();
+            }
+            if (rib) {
+              c.beginPath(); for (const b of C) wrap(b.x, b.y, b.len + 2, (X, Y) => midPath(b, X, Y));
+              c.strokeStyle = css(cols[ci], 1.25, 0.3); c.lineWidth = 0.6; c.stroke();
+            }
+          }
+        });
+      };
+      for (const L of [
+        [0, 0, 5200, [0.018, 0.042], [1.3, 2.0], [0x3d5528, 0x38502a, 0x44602e, 0x334a24, 0x4a6430], 0.04, 0, false],
+        [260, [5, 11], 500, [0.026, 0.06], [1.5, 2.3], [0x4a6a2e, 0x52742f, 0x47642a, 0x577834, 0x4c6c36, 0x54753b], 0.06, 0.26, true],
+        [150, [4, 9], 260, [0.034, 0.075], [1.6, 2.5], [0x5c823a, 0x648a3c, 0x6b8e42, 0x5a7e3c, 0x70924a, 0x62883f], 0.08, 0.24, true]]) {
+        let batch = null;
+        for (let k = 0; k < 4; k++) steps.push(() => { if (!batch) batch = layer(...L); batch[k](); });
+      }
+    } else {
+      steps.push(() => {
+        // what the shader never shows (rank 1), coloured like the turf so the edges blend into it
+        c.fillStyle = css(0x46652e); c.fillRect(0, 0, S, S);
+        q.fillStyle = '#fff'; q.fillRect(0, 0, S, S);
+        const items = [], rank = () => 0.02 + r() * 0.9;
+        const disc = (ctx, X, Y, s) => { ctx.beginPath(); ctx.arc(X, Y, s, 0, TAU); };
+        // clover: leaves of three, each leaflet with a pale band, in clusters, now and then with a round head of flowers
+        const trefoil = (x, y, s, ang, tone, rank) => ({ x, y, rad: s * 2.3 + 2, rank, draw(ctx, X, Y, rk) {
+          for (let j = 0; j < 3; j++) {
+            const a = ang + j * TAU / 3, lx = X + Math.cos(a) * s * 0.95, ly = Y + Math.sin(a) * s * 0.95;
+            ctx.beginPath(); ctx.ellipse(lx, ly, s, s * 0.82, a, 0, TAU);
+            if (rk) { ctx.fillStyle = ctx.strokeStyle = grey(rank); ctx.lineWidth = 1.4; ctx.fill(); ctx.stroke(); continue; }
+            ctx.fillStyle = css(tone, 0.88 + 0.12 * j); ctx.fill(); ctx.lineWidth = 0.8; ctx.strokeStyle = 'rgba(18,28,10,0.55)'; ctx.stroke();
+            ctx.beginPath(); ctx.arc(lx - Math.cos(a) * s * 0.35, ly - Math.sin(a) * s * 0.35, s * 0.55, a - 1.1, a + 1.1);
+            ctx.strokeStyle = css(tone, 1.6, 0.55); ctx.lineWidth = 0.7; ctx.stroke();
+          }
+        } });
+        const head = (x, y, s, rank) => {
+          const fl = []; for (let i = 0; i < 9; i++) { const a = r() * TAU, d = Math.sqrt(r()) * s * 0.7; fl.push(Math.cos(a) * d, Math.sin(a) * d, r() < 0.5); }
+          return { x, y, rad: s + 2, rank, draw(ctx, X, Y, rk) {
+            disc(ctx, X, Y, s + (rk ? 0.7 : 0.4));
+            if (rk) { ctx.fillStyle = grey(rank); ctx.fill(); return; }
+            ctx.fillStyle = 'rgba(30,36,18,0.6)'; ctx.fill();
+            disc(ctx, X, Y, s); ctx.fillStyle = css(0xd8cfc4); ctx.fill();
+            for (let i = 0; i < fl.length; i += 3) { disc(ctx, X + fl[i], Y + fl[i + 1], Math.max(0.6, s * 0.22)); ctx.fillStyle = fl[i + 2] ? css(0xf4eeea) : css(0xb7a9a4); ctx.fill(); }
+          } };
+        };
+        // a small white flower with a yellow eye (the shader tints these, patch by patch)
+        const daisy = (x, y, s, rank) => {
+          const n = 9 + Math.floor(r() * 4), a0 = r() * TAU;
+          return { x, y, rad: s + 2, rank, draw(ctx, X, Y, rk) {
+            disc(ctx, X, Y, s + (rk ? 0.7 : 0.4));
+            if (rk) { ctx.fillStyle = grey(rank); ctx.fill(); return; }
+            ctx.fillStyle = 'rgba(28,38,16,0.55)'; ctx.fill();
+            ctx.beginPath();
+            for (let i = 0; i < n; i++) { const a = a0 + i * TAU / n; ctx.moveTo(X + Math.cos(a) * s * 0.3, Y + Math.sin(a) * s * 0.3); ctx.lineTo(X + Math.cos(a) * s * 0.86, Y + Math.sin(a) * s * 0.86); }
+            ctx.lineCap = 'round'; ctx.lineWidth = Math.max(0.9, s * 0.34); ctx.strokeStyle = css(0xf6f3ea); ctx.stroke();
+            disc(ctx, X, Y, s * 0.3); ctx.fillStyle = css(0xe2a81e); ctx.fill();
+          } };
+        };
+        // a buttercup: five round, glossy yellow petals
+        const cup = (x, y, s, rank) => {
+          const a0 = r() * TAU;
+          return { x, y, rad: s + 2, rank, draw(ctx, X, Y, rk) {
+            disc(ctx, X, Y, s + (rk ? 0.7 : 0.4));
+            if (rk) { ctx.fillStyle = grey(rank); ctx.fill(); return; }
+            ctx.fillStyle = 'rgba(28,38,16,0.55)'; ctx.fill();
+            for (let i = 0; i < 5; i++) { const a = a0 + i * TAU / 5; disc(ctx, X + Math.cos(a) * s * 0.45, Y + Math.sin(a) * s * 0.45, s * 0.5); ctx.fillStyle = css(0xf2c21c, 0.88 + 0.06 * ((i * 3) % 5)); ctx.fill(); }
+            disc(ctx, X, Y, s * 0.25); ctx.fillStyle = css(0x9a8a1a); ctx.fill();
+            disc(ctx, X - s * 0.25, Y - s * 0.3, s * 0.2); ctx.fillStyle = 'rgba(255,255,230,0.55)'; ctx.fill();
+          } };
+        };
+        for (let k = 0; k < 28; k++) {
+          const cx = r() * S, cy = r() * S, R = (0.04 + r() * 0.05) * P, n = 5 + Math.floor(r() * 12), rk0 = 0.02 + r() * 0.78;
+          const tone = pick([0x4f7a44, 0x5a8450, 0x46703c, 0x618a52, 0x527c48]);
+          for (let i = 0; i < n; i++) {
+            const a = r() * TAU, d = Math.sqrt(r()) * R;
+            items.push(trefoil(cx + Math.cos(a) * d, cy + Math.sin(a) * d, (0.0068 + r() * 0.0035) * P, r() * TAU, tone, Math.min(0.92, rk0 + r() * 0.12)));
+          }
+          if (r() < 0.45) for (let i = 0, m = 1 + Math.floor(r() * 3); i < m; i++) {
+            const a = r() * TAU, d = Math.sqrt(r()) * R * 0.8;
+            items.push(head(cx + Math.cos(a) * d, cy + Math.sin(a) * d, (0.0075 + r() * 0.0025) * P, Math.min(0.92, rk0 + 0.04 + r() * 0.1)));
+          }
+        }
+        for (let i = 0; i < 110; i++) items.push(daisy(r() * S, r() * S, (0.009 + r() * 0.005) * P, rank()));
+        for (let i = 0; i < 45; i++) items.push(cup(r() * S, r() * S, (0.008 + r() * 0.004) * P, rank()));
+        // highest rank first, at the bottom
+        items.sort((a, b) => b.rank - a.rank);
+        for (const it of items) wrap(it.x, it.y, it.rad, (X, Y) => { it.draw(c, X, Y, false); it.draw(q, X, Y, true); });
+      });
+    }
+    steps.push(() => {
+      const a = c.getImageData(0, 0, S, S).data, b = q ? q.getImageData(0, 0, S, S).data : null, d = new Uint8Array(S * S * 4);
+      const LT = new Float32Array(256); for (let i = 0; i < 256; i++) { const v = i / 255; LT[i] = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+      // its average colour (linear, as the shader sees it); for the flowers, how much of the ground they cover at a quarter,
+      // half, three quarters and full thickness, and their average colour, split into the part the shader tints and the rest
+      const avg = [0, 0, 0], tU = [0, 0, 0], tT = [0, 0, 0], fr = [0, 0, 0, 0];
+      let nf = 0;
+      for (let i = 0; i < S * S; i++) {
+        const o = i * 4, R = LT[a[o]], Gc = LT[a[o + 1]], B = LT[a[o + 2]];
+        d[o] = a[o]; d[o + 1] = a[o + 1]; d[o + 2] = a[o + 2]; d[o + 3] = b ? b[o] : 255;
+        avg[0] += R; avg[1] += Gc; avg[2] += B;
+        if (!b) continue;
+        const k = b[o] / 255;
+        for (let j = 0; j < 4; j++) if (k < (j + 1) * 0.25) fr[j]++;
+        if (k < 0.95) {
+          const m = Math.min(R, B), w = m <= 0.25 ? 0 : m >= 0.5 ? 1 : (m - 0.25) / 0.25, ws = w * w * (3 - 2 * w);
+          tU[0] += R * (1 - ws); tU[1] += Gc * (1 - ws); tU[2] += B * (1 - ws); tT[0] += R * ws; tT[1] += Gc * ws; tT[2] += B * ws; nf++;
+        }
+      }
+      const n = S * S, rd = v => +v.toFixed(5);
+      // The turf is kept as what it does to the ground's colour: each colour over the picture's average, a quarter scale
+      // (so 0 to 4 times), straight (not as an sRGB colour, which is slower to read in software rendering). It averages to
+      // a quarter, 1 once the shader multiplies it back up.
+      if (!b) for (let i = 0; i < n * 4; i += 4) for (let k = 0; k < 3; k++) d[i + k] = Math.round(Math.min(1, LT[a[i + k]] / (avg[k] / n) / 4) * 255);
+      const t = new THREE.DataTexture(d, S, S, THREE.RGBAFormat, THREE.UnsignedByteType);
+      if (b) t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
+      t.needsUpdate = true;
+      return { tex: t, avg: avg.map(v => rd(v / n)), frac: fr.map(v => rd(v / n)), colU: tU.map(v => rd(v / Math.max(1, nf))), colT: tT.map(v => rd(v / Math.max(1, nf))) };
+    });
+    return steps;
+  }
+  // how much of the ground at (x, z) is grass, for the meadow floor: none on sand, mud or rock, and a little less on the
+  // trodden ring round the middle and under the trees, where (the shader takes it more steeply for these) few flowers grow
+  function grassAt(x, z, h, ny) {
+    const dd = Math.hypot(x, z), f = W.forest(x, z);
+    const dirt = smooth(34, 28, dd) * smooth(9, 17, dd) * 0.5 + smooth(9, 6.6, dd) * 0.4;
+    const bare = Math.max(smooth(1.5, 0.3, h), smooth(0.1, -1.3, h), clamp(smooth(0.87, 0.7, ny) + smooth(27, 37, h) * 0.85, 0, 1));
+    return (1 - bare) * (1 - 0.6 * dirt) * (1 - 0.3 * f);
+  }
+  // What the flowers and clover look like from afar (see LIT_FAR): used until the pictures are painted. (If the painting
+  // changes, copy the new numbers in here from World.mdStats once it's done.)
+  const MD_FAR = { frac: [0.01541, 0.0492, 0.08337, 0.11332], colU: [0.10822, 0.15414, 0.04587], colT: [0.08512, 0.08252, 0.07197] };
+  // The shader's part, run before the leaves go on (so they lie on top of it). Near the eye the turf picture multiplies
+  // the ground's colour, wherever it is grassy (the litter map's alpha, from grassAt); it averages to 1, so where it
+  // blurs out with distance it changes nothing and can stop. The flowers and clover work like the leaves: their colour
+  // from afar mixed in by how much of the ground they cover, and near the eye the picture itself, showing what is ranked
+  // below how thick they grow there. How thick that is, and which flowers, come from two drifts of the shared noise.
+  const MD_GLSL = 'uniform sampler2D uMdG; uniform sampler2D uMdB; uniform vec3 uMdC[2]; uniform vec4 uMdF;';
+  function mdFrag() {
+    const [MG, OG] = litMat(0.7, MD_TILE.grass, 0.21, 0.43), [MC, OC] = litMat(2.6, MD_TILE.grass * 4.3, 0.66, 0.3), [MB, OB] = litMat(2.2, MD_TILE.bloom, 0.57, 0.12);
+    return [
+      '    if (uLitDet > 0.5 && lit.a > 0.01 && lw < 0.15) {',
+      '      vec2 mn = texture(uLitN, vec3(vBurnP * 0.061, 0.71)).rg;',
+      '      float mk = clamp((mn.r - 0.4) * 2.0, 0.0, 0.95) * smoothstep(0.55, 1.0, lit.a);',
+      // the flowers' colour in this patch: daisies, buttercups, violets, or daisies again
+      '      vec3 mt = mix(vec3(1.0), vec3(1.0, 0.78, 0.12), smoothstep(0.38, 0.43, mn.g));',
+      '      mt = mix(mt, vec3(0.55, 0.32, 0.9), smoothstep(0.5, 0.55, mn.g));',
+      '      mt = mix(mt, vec3(1.0), smoothstep(0.62, 0.67, mn.g));',
+      '      vec3 gc = diffuseColor.rgb;',
+      '      float gnear = 1.0 - smoothstep(0.012, 0.03, lw), gmid = (1.0 - gnear) * (1.0 - smoothstep(0.07, 0.15, lw)) * 0.6;',
+      '      if (gnear > 0.001) {',
+      '        vec4 gs = textureGrad(uMdG, ' + MG + ' * vBurnP + ' + OG + ', ' + MG + ' * lpx, ' + MG + ' * lpy);',
+      '        gc *= mix(vec3(1.0), gs.rgb * 4.0, gnear * lit.a);',
+      '      }',
+      // (farther off, the same turf at four times the size: longer grass, in clumps, which is all that shows from there)
+      '      if (gmid > 0.001) {',
+      '        vec4 gs = textureGrad(uMdG, ' + MC + ' * vBurnP + ' + OC + ', ' + MC + ' * lpx, ' + MC + ' * lpy);',
+      '        gc *= mix(vec3(1.0), gs.rgb * 4.0, gmid * lit.a);',
+      '      }',
+      '      if (mk > 0.01) {',
+      '        vec3 mf = mix(gc, (uMdC[0] + uMdC[1] * mt) * lg, litFr(uMdF, mk) * (1.0 - smoothstep(0.1, 0.15, lw)));',
+      '        float mnear = 1.0 - smoothstep(0.02, 0.055, lw);',
+      '        if (mnear > 0.001) {',
+      '          vec4 ms = textureGrad(uMdB, ' + MB + ' * vBurnP + ' + OB + ', ' + MB + ' * lpx, ' + MB + ' * lpy);',
+      '          vec3 mc = mix(gc, ms.rgb * mix(vec3(1.0), mt, smoothstep(0.25, 0.5, min(ms.r, ms.b))) * lg, smoothstep(ms.a - 0.03, ms.a + 0.03, mk));',
+      '          mf = mix(mf, mc, mnear);',
+      '        }',
+      '        gc = mf;',
+      '      }',
+      '      diffuseColor.rgb = gc;',
+      '    }'].join('\n');
+  }
   // ------------------------------------------------------------------ the forest floor
   // Fallen leaves and needles under the trees, drawn by the ground's own shader (no extra triangles). Three small
   // pictures are painted here once, each tiling without a seam: oak leaves (with a few twigs and acorns), birch leaves,
@@ -435,15 +702,18 @@
     const css = (h, k, a) => 'rgba(' + Math.min(255, ((h >> 16) & 255) * k | 0) + ',' + Math.min(255, ((h >> 8) & 255) * k | 0) + ',' + Math.min(255, (h & 255) * k | 0) + ',' + (a == null ? 1 : a) + ')';
     const grey = v => { const g = Math.round(v * 255); return 'rgb(' + g + ',' + g + ',' + g + ')'; };
     const pal = LIT_PAL[kind], pick = () => pal[Math.floor(r() * pal.length)], duff = LIT_PAL.duff[kind];
+    // (painted a step at a time, so that no one step holds up the page for long: litterStart runs them in turn)
+    const steps = [], items = [];
     // the mould: dark, with specks and crumbs of older leaves
-    c.fillStyle = css(duff, 1); c.fillRect(0, 0, S, S);
-    q.fillStyle = '#fff'; q.fillRect(0, 0, S, S);
-    for (let i = 0; i < 3200; i++) {
-      const x = r() * S, y = r() * S, s = 0.8 + r() * 2.4;
-      c.fillStyle = css(r() < 0.55 ? duff : pick(), 0.55 + r() * 0.9, 0.22 + r() * 0.4);
-      c.fillRect(x, y, s, s * (0.4 + r()));
-    }
-    const items = [];
+    steps.push(() => {
+      c.fillStyle = css(duff, 1); c.fillRect(0, 0, S, S);
+      q.fillStyle = '#fff'; q.fillRect(0, 0, S, S);
+      for (let i = 0; i < 3200; i++) {
+        const x = r() * S, y = r() * S, s = 0.8 + r() * 2.4;
+        c.fillStyle = css(r() < 0.55 ? duff : pick(), 0.55 + r() * 0.9, 0.22 + r() * 0.4);
+        c.fillRect(x, y, s, s * (0.4 + r()));
+      }
+    });
     // a path through points given in the thing's own frame (u along it, v across, in pixels), centred on X, Y
     const path = (ctx, pts, X, Y, ca, sa) => {
       ctx.beginPath();
@@ -579,47 +849,58 @@
       } };
     };
     const rank = () => 0.02 + r() * 0.9;
-    if (kind === 'oak') {
-      for (let i = 0; i < 4; i++) items.push(twigItem(r() * S, r() * S, r() * TAU, (0.16 + r() * 0.2) * P, 1.8 + r() * 1.4, rank()));
-      for (let i = 0; i < 8; i++) items.push(nutItem(r() * S, r() * S, r() * TAU, 0.022 * P, false, rank()));
-      for (let i = 0; i < 700; i++) items.push(leafItem(r() * S, r() * S, r() * TAU, (0.085 + r() * 0.05) * P, 0.32 + r() * 0.08, true, pick(), rank()));
-    } else if (kind === 'birch') {
-      for (let i = 0; i < 2; i++) items.push(twigItem(r() * S, r() * S, r() * TAU, (0.12 + r() * 0.12) * P, 1.2 + r() * 0.8, rank()));
-      for (let i = 0; i < 800; i++) items.push(leafItem(r() * S, r() * S, r() * TAU, (0.042 + r() * 0.022) * P, 0.36 + r() * 0.08, false, pick(), rank()));
-    } else {
-      for (let i = 0; i < 3; i++) items.push(twigItem(r() * S, r() * S, r() * TAU, (0.14 + r() * 0.16) * P, 1.8 + r() * 1.2, rank()));
-      for (let i = 0; i < 3; i++) items.push(nutItem(r() * S, r() * S, r() * TAU, (0.055 + r() * 0.025) * P, true, rank()));
-      for (let i = 0; i < 340; i++) items.push(clumpItem(r() * S, r() * S, rank(), pick()));
-    }
-    // highest rank first, at the bottom; each drawn again across any edge it overlaps, so the picture tiles
-    items.sort((a, b) => b.rank - a.rank);
-    for (const it of items) for (let oy = -S; oy <= S; oy += S) for (let ox = -S; ox <= S; ox += S) {
-      const X = it.x + ox, Y = it.y + oy;
-      if (X + it.rad < 0 || X - it.rad > S || Y + it.rad < 0 || Y - it.rad > S) continue;
-      it.draw(c, X, Y, false); it.draw(q, X, Y, true);
-    }
-    const a = c.getImageData(0, 0, S, S).data, b = q.getImageData(0, 0, S, S).data, d = new Uint8Array(S * S * 4);
-    // what it looks like from far off, where the picture is too fine to draw: how much of the ground it covers once the
-    // litter is a quarter, half, three quarters and fully thick, and its colour (linear, as the shader sees it) with
-    // and without the mould
-    const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-    const LT = new Float32Array(256); for (let i = 0; i < 256; i++) LT[i] = lin(i);
-    const fr = [0, 0, 0, 0], cl = [0, 0, 0], ca = [0, 0, 0];
-    let nl = 0;
-    for (let i = 0; i < S * S; i++) {
-      const o = i * 4, rk = b[o];
-      d[o] = a[o]; d[o + 1] = a[o + 1]; d[o + 2] = a[o + 2]; d[o + 3] = rk;
-      const R = LT[a[o]], Gc = LT[a[o + 1]], B = LT[a[o + 2]], k = rk / 255;
-      ca[0] += R; ca[1] += Gc; ca[2] += B;
-      if (k < 0.95) { cl[0] += R; cl[1] += Gc; cl[2] += B; nl++; }
-      for (let j = 0; j < 4; j++) if (k < (j + 1) * 0.25) fr[j]++;
-    }
-    const t = new THREE.DataTexture(d, S, S, THREE.RGBAFormat, THREE.UnsignedByteType);
-    t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
-    t.needsUpdate = true;
-    const n = S * S;
-    return { tex: t, frac: fr.map(v => v / n), leafCol: cl.map(v => v / Math.max(1, nl)), allCol: ca.map(v => v / n) };
+    steps.push(() => {
+      if (kind === 'oak') {
+        for (let i = 0; i < 4; i++) items.push(twigItem(r() * S, r() * S, r() * TAU, (0.16 + r() * 0.2) * P, 1.8 + r() * 1.4, rank()));
+        for (let i = 0; i < 8; i++) items.push(nutItem(r() * S, r() * S, r() * TAU, 0.022 * P, false, rank()));
+        for (let i = 0; i < 700; i++) items.push(leafItem(r() * S, r() * S, r() * TAU, (0.085 + r() * 0.05) * P, 0.32 + r() * 0.08, true, pick(), rank()));
+      } else if (kind === 'birch') {
+        for (let i = 0; i < 2; i++) items.push(twigItem(r() * S, r() * S, r() * TAU, (0.12 + r() * 0.12) * P, 1.2 + r() * 0.8, rank()));
+        for (let i = 0; i < 800; i++) items.push(leafItem(r() * S, r() * S, r() * TAU, (0.042 + r() * 0.022) * P, 0.36 + r() * 0.08, false, pick(), rank()));
+      } else {
+        for (let i = 0; i < 3; i++) items.push(twigItem(r() * S, r() * S, r() * TAU, (0.14 + r() * 0.16) * P, 1.8 + r() * 1.2, rank()));
+        for (let i = 0; i < 3; i++) items.push(nutItem(r() * S, r() * S, r() * TAU, (0.055 + r() * 0.025) * P, true, rank()));
+        for (let i = 0; i < 340; i++) items.push(clumpItem(r() * S, r() * S, rank(), pick()));
+      }
+      // highest rank first, at the bottom
+      items.sort((a, b) => b.rank - a.rank);
+    });
+    // then drawn an eighth at a time, each drawn again across any edge it overlaps, so the picture tiles
+    for (let k = 0; k < 8; k++) steps.push(() => {
+      for (let i = Math.round(items.length * k / 8), i1 = Math.round(items.length * (k + 1) / 8); i < i1; i++) {
+        const it = items[i];
+        for (let oy = -S; oy <= S; oy += S) for (let ox = -S; ox <= S; ox += S) {
+          const X = it.x + ox, Y = it.y + oy;
+          if (X + it.rad < 0 || X - it.rad > S || Y + it.rad < 0 || Y - it.rad > S) continue;
+          it.draw(c, X, Y, false); it.draw(q, X, Y, true);
+        }
+      }
+    });
+    steps.push(() => {
+      const a = c.getImageData(0, 0, S, S).data, b = q.getImageData(0, 0, S, S).data, d = new Uint8Array(S * S * 4);
+      // what it looks like from far off, where the picture is too fine to draw: how much of the ground it covers once the
+      // litter is a quarter, half, three quarters and fully thick, and its colour (linear, as the shader sees it) with
+      // and without the mould
+      const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      const LT = new Float32Array(256); for (let i = 0; i < 256; i++) LT[i] = lin(i);
+      const fr = [0, 0, 0, 0], cl = [0, 0, 0], ca = [0, 0, 0];
+      let nl = 0;
+      for (let i = 0; i < S * S; i++) {
+        const o = i * 4, rk = b[o];
+        d[o] = a[o]; d[o + 1] = a[o + 1]; d[o + 2] = a[o + 2]; d[o + 3] = rk;
+        const R = LT[a[o]], Gc = LT[a[o + 1]], B = LT[a[o + 2]], k = rk / 255;
+        ca[0] += R; ca[1] += Gc; ca[2] += B;
+        if (k < 0.95) { cl[0] += R; cl[1] += Gc; cl[2] += B; nl++; }
+        for (let j = 0; j < 4; j++) if (k < (j + 1) * 0.25) fr[j]++;
+      }
+      const t = new THREE.DataTexture(d, S, S, THREE.RGBAFormat, THREE.UnsignedByteType);
+      t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
+      t.needsUpdate = true;
+      const n = S * S;
+      return { tex: t, frac: fr.map(v => v / n), leafCol: cl.map(v => v / Math.max(1, nl)), allCol: ca.map(v => v / n) };
+    });
+    return steps;
   }
   // how thick the fallen litter lies at each corner of the height grid, and of which kind (oak, birch, pine): full under
   // a crown, thinning out to nothing a little past its edge, and blown a little to the east
@@ -637,7 +918,13 @@
       }
     }
     const d = new Uint8Array(N * N * 4);
-    for (let k = 0; k < N * N; k++) { for (let c = 0; c < 3; c++) d[k * 4 + c] = Math.round(clamp(LIT[k * 3 + c], 0, 1) * 255); d[k * 4 + 3] = 255; }
+    for (let k = 0; k < N * N; k++) {
+      for (let c = 0; c < 3; c++) d[k * 4 + c] = Math.round(clamp(LIT[k * 3 + c], 0, 1) * 255);
+      // (and in its alpha, how much of the ground is grass, for the meadow floor: none where the leaves lie thick enough
+      // to smother it, which also spares the shader the turf there, where the leaves would hide nearly all of it)
+      const g = grassAt(-HALF + (k % N) * CELL, -HALF + Math.floor(k / N) * CELL, H[k], NRM[k * 3 + 1]);
+      d[k * 4 + 3] = Math.round(g * (1 - smooth(0.45, 1, LIT[k * 3] + LIT[k * 3 + 1] + LIT[k * 3 + 2])) * 255);
+    }
     const tex = new THREE.DataTexture(d, N, N, THREE.RGBAFormat, THREE.UnsignedByteType);
     tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.needsUpdate = true;
     return tex;
@@ -652,7 +939,9 @@
   const litU = W.litU = {
     uLitM: { value: null }, uLitMap: { value: new THREE.Vector4() }, uLitO: { value: null }, uLitB: { value: null }, uLitP: { value: null },
     uLitDet: { value: 1 }, uLitN: { value: null },
-    uLitC: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) }, uLitF: { value: [0, 1, 2].map(() => new THREE.Vector4()) }
+    uLitC: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) }, uLitF: { value: [0, 1, 2].map(() => new THREE.Vector4()) },
+    // the meadow floor's (see meadowPaint)
+    uMdG: { value: null }, uMdB: { value: null }, uMdC: { value: [new THREE.Vector3(), new THREE.Vector3()] }, uMdF: { value: new THREE.Vector4() }
   };
   // What each kind looks like from afar, as litterPaint measures it: used until the pictures are painted, and on Fast,
   // where they never are. (If the painting changes, copy the new numbers in here from World.litStats once it's done.)
@@ -663,6 +952,7 @@
   };
   const LIT_KINDS = ['oak', 'birch', 'pine'];
   const litFar = (i, L) => { litU.uLitC.value[i * 2].fromArray(L.leafCol); litU.uLitC.value[i * 2 + 1].fromArray(L.allCol); litU.uLitF.value[i].fromArray(L.frac); };
+  const mdFar = L => { litU.uMdC.value[0].fromArray(L.colU); litU.uMdC.value[1].fromArray(L.colT); litU.uMdF.value.fromArray(L.frac); };
   let litState = 0, litWant = 0;     // the pictures: 0 not started, 1 being painted, 2 ready; how much detail is wanted
   function litterSetup() {
     litU.uLitM.value = litterMap();
@@ -670,18 +960,28 @@
     litU.uLitMap.value.set(s, s, o, o);
     litU.uLitN.value = HK.noise3(true);
     LIT_KINDS.forEach((k, i) => litFar(i, LIT_FAR[k]));
+    mdFar(MD_FAR);
   }
   // The pictures take a moment to paint, so it is done after loading, one at a time with a pause between (it never holds
   // up the start), and only once they're wanted (not on Fast); until then the ground has the colours from afar.
   function litterStart() {
     if (litState) return;
     litState = 1;
-    let i = 0;
-    const step = () => {
-      const L = litterPaint(LIT_KINDS[i]);
+    // Each picture is made when its turn comes, painted a step at a time with a pause between (so the page and the menu
+    // keep moving), and put to use with what its last step gives. The meadow's first: it is what you see at the start.
+    const jobs = [
+      [() => meadowPaint('grass'), L => { litU.uMdG.value = L.tex; W.mdStats = { grassAvg: L.avg }; }],
+      [() => meadowPaint('bloom'), L => { litU.uMdB.value = L.tex; mdFar(L); W.mdStats.bloom = { frac: L.frac, colU: L.colU, colT: L.colT }; }]
+    ].concat(LIT_KINDS.map((k, i) => [() => litterPaint(k), L => {
       litU[['uLitO', 'uLitB', 'uLitP'][i]].value = L.tex; litFar(i, L);
-      W.litStats = W.litStats || {}; W.litStats[LIT_KINDS[i]] = { frac: L.frac, leafCol: L.leafCol, allCol: L.allCol };
-      if (++i < LIT_KINDS.length) setTimeout(step, 40);
+      W.litStats = W.litStats || {}; W.litStats[k] = { frac: L.frac, leafCol: L.leafCol, allCol: L.allCol };
+    }]));
+    let j = 0, steps = null, i = 0;
+    const step = () => {
+      if (!steps) { steps = jobs[j][0](); i = 0; }
+      const out = steps[i++]();
+      if (i === steps.length) { jobs[j++][1](out); steps = null; }
+      if (j < jobs.length) setTimeout(step, 20);
       else { litState = 2; litU.uLitDet.value = litWant; litAniso(); }
     };
     setTimeout(step, 60);
@@ -689,7 +989,7 @@
   W.litterReady = () => litState === 2;
   // how much of it to draw: 0 only the colours from afar (Fast), 1 one layer of each kind's picture (Balanced), 2 two
   // (the pictures are filtered for slanting views only on Pretty: in software rendering that alone doubles the cost)
-  const litAniso = () => { for (const k of ['uLitO', 'uLitB', 'uLitP']) { const t = litU[k].value, a = litWant > 1 ? 4 : 1; if (t && t.anisotropy !== a) { t.anisotropy = a; t.needsUpdate = true; } } };
+  const litAniso = () => { for (const k of ['uLitO', 'uLitB', 'uLitP', 'uMdG', 'uMdB']) { const t = litU[k].value, a = litWant > 1 ? 4 : 1; if (t && t.anisotropy !== a) { t.anisotropy = a; t.needsUpdate = true; } } };
   W.litterDetail = function (level) { litWant = level; litU.uLitDet.value = litState === 2 ? level : 0; litAniso(); if (level) litterStart(); };
   // The shader's part, run on the ground's colour before it is lit (so the burnt ground and wet shores still go over
   // it). Near the eye the pictures are laid down at two turns and sizes, the second one sparser and on top, so their
@@ -710,6 +1010,7 @@
   const LIT_GLSL = [
     'uniform sampler2D uLitM; uniform vec4 uLitMap; uniform sampler2D uLitO; uniform sampler2D uLitB; uniform sampler2D uLitP;',
     'uniform float uLitDet; uniform highp sampler3D uLitN; uniform vec3 uLitC[6]; uniform vec4 uLitF[3];',
+    MD_GLSL,
     // how much of the ground a kind covers once its litter is k thick (straight lines between the four measured points)
     'float litFr(vec4 L, float k) {',
     '  float x = clamp(k, 0.0, 1.0) * 4.0, i = min(floor(x), 3.0);',
@@ -727,19 +1028,21 @@
     // (the slopes are taken out here, where every pixel runs, so the pictures are blurred right inside the branches)
     '    vec2 lpx = dFdx(vBurnP), lpy = dFdy(vBurnP);',
     '    vec4 lit = texture(uLitM, vBurnP * uLitMap.xy + uLitMap.zw);',
+    // how much ground one pixel covers, allowing for the stretch along a slanting view that filtering takes care of
+    // (on Pretty, where the pictures are filtered for slanting views, uLitDet 2; on Balanced they blur sooner, so stop sooner)
+    '    float lx = length(lpx), ly = length(lpy), lw = max(min(lx, ly), max(lx, ly) * (uLitDet > 1.5 ? 0.25 : 0.6));',
+    '    float lg = 1.0;',
+    '    #ifdef USE_MAP',
+    '      lg = sampledDiffuseColor.r;',
+    '    #endif',
+    // the meadow floor (see meadowPaint)
+    mdFrag(),
     '    if (lit.r + lit.g + lit.b > 0.004) {',
     '      vec3 lk = lit.rgb * (0.3 + 1.2 * texture(uLitN, vec3(vBurnP * 0.083, 0.37)).r);',
-    '      float lg = 1.0;',
-    '      #ifdef USE_MAP',
-    '        lg = sampledDiffuseColor.r;',
-    '      #endif',
     '      vec3 lc = diffuseColor.rgb, lf = lc;',
     '      lf = mix(lf, mix(uLitC[4], uLitC[5], smoothstep(0.97, 1.03, lk.b)) * lg, litFr(uLitF[2], lk.b));',
     '      lf = mix(lf, mix(uLitC[2], uLitC[3], smoothstep(0.97, 1.03, lk.g)) * lg, litFr(uLitF[1], lk.g));',
     '      lf = mix(lf, mix(uLitC[0], uLitC[1], smoothstep(0.97, 1.03, lk.r)) * lg, litFr(uLitF[0], lk.r));',
-    // how much ground one pixel covers, allowing for the stretch along a slanting view that filtering takes care of
-    // (on Pretty, where the pictures are filtered for slanting views, uLitDet 2; on Balanced they blur sooner, so stop sooner)
-    '      float lx = length(lpx), ly = length(lpy), lw = max(min(lx, ly), max(lx, ly) * (uLitDet > 1.5 ? 0.25 : 0.6));',
     '      float lnear = min(uLitDet, 1.0) * (1.0 - smoothstep(0.02, 0.055, lw));',
     '      if (lnear > 0.001) {'
   ].concat(LIT_LAYERS.map(([tx, ch, kk, [M, O]]) =>
