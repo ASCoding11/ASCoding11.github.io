@@ -7,7 +7,7 @@
   const v = new THREE.Vector3();
   const set = (k, e, val) => { if (last[k] !== val) { last[k] = val; e.textContent = val; } };
   H.init = () => {
-    ['hud', 'h-obj', 'h-objl', 'h-objt', 'h-objs', 'compass', 'h-alert', 'h-wave', 'h-fuse', 'cross', 'hitm', 'h-prompt', 'h-pt', 'h-pb', 'h-msg', 'h-hp', 'h-hpl', 'h-hpb', 'h-am', 'h-ar', 'h-pips', 'h-wn', 'marks', 'radio', 'r-who', 'r-txt', 'touch', 't-use'].forEach((k) => { el[k] = $(k); });
+    ['hud', 'h-obj', 'h-objl', 'h-objt', 'h-objs', 'compass', 'h-alert', 'h-wave', 'h-fuse', 'cross', 'hitm', 'h-prompt', 'h-pt', 'h-pb', 'h-msg', 'h-hp', 'h-hpl', 'h-hpb', 'h-am', 'h-ar', 'h-pips', 'h-wn', 'marks', 'radio', 'r-who', 'r-txt', 'touch', 't-use', 'scope', 'sc-hint', 'sc-br', 't-steady'].forEach((k) => { el[k] = $(k); });
     cctx = el.compass.getContext('2d');
     for (let i = 0; i < 30; i++) { const p = document.createElement('i'); el['h-pips'].appendChild(p); pips.push(p); }
     el.dmg = [].slice.call(document.querySelectorAll('.h-dmg i')); el.ct = [].slice.call(document.querySelectorAll('#cross i'));
@@ -16,7 +16,7 @@
     MO.on('msg', (t) => H.msg(t));
     if (MO.touch) document.body.classList.add('touch');
   };
-  H.show = (on) => { el.hud.classList.toggle('on', on); el.touch.classList.toggle('on', on); if (!on) { mapOn = false; document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
+  H.show = (on) => { el.hud.classList.toggle('on', on); el.touch.classList.toggle('on', on); if (!on) { el.scope.style.opacity = 0; last.zk = 0; } if (!on) { mapOn = false; document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
   H.msg = (t) => { const m = el['h-msg']; m.textContent = t; m.className = 'h-msg'; void m.offsetWidth; m.className = 'h-msg on'; };
   H.wave = (t) => { const m = el['h-wave']; m.textContent = t; m.className = 'h-wave'; void m.offsetWidth; m.className = 'h-wave on'; };
   H.objective = (label, title, done, total, word) => {
@@ -28,6 +28,11 @@
   H.setMarks = (list) => { el.marks.textContent = ''; tags = []; marks = list.map((m) => { const d = document.createElement('div'); d.className = 'h-mark' + (m.exit ? ' exit' : '') + (m.opt ? ' opt' : ''); d.innerHTML = '<b></b><i></i><span></span>'; d.firstChild.textContent = m.label; el.marks.appendChild(d); return { m: m, d: d, s: d.lastChild }; }); };
   H.prompt = (text, k) => { const p = el['h-prompt']; if (!text) { if (last.pr) { last.pr = ''; p.classList.remove('on'); el['t-use'].classList.remove('show'); } return; }
     if (last.pr !== text) { last.pr = text; el['h-pt'].textContent = text; p.classList.add('on'); el['t-use'].classList.add('show'); } el['h-pb'].style.width = (k * 100).toFixed(0) + '%'; };
+  /* the health of someone you are keeping alive (mission 5's courier): a name and a bar like your own; '' hides it. k is 0..1. */
+  H.escort = (name, k) => { const e = $('h-esc'), key = name ? name + '|' + Math.round(k * 100) : '';
+    if (last.esc === key) return; const was = last.escK; last.esc = key; e.classList.toggle('on', !!name); if (!name) return;
+    $('h-escl').textContent = name; $('h-escb').style.width = Math.round(k * 100) + '%'; e.classList.toggle('low', k < 0.35); last.escK = k;
+    if (was !== undefined && k < was - 0.005) { e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); clearTimeout(H._escT); H._escT = setTimeout(() => e.classList.remove('hit'), 180); } };
   H.clock = (t) => { const c = document.getElementById('h-clock'); if (last.ck === t) return; last.ck = t; c.textContent = t; c.classList.toggle('on', !!t); };
   let pingEl = null, pingD = '';
   H.ping = (p) => { pingEl = pingEl || document.getElementById('h-ping'); H.pingAt = p; if (!p) pingEl.style.display = 'none'; };
@@ -93,12 +98,17 @@
     // health: only while hurt
     const hp = Math.round(P.hp); if (last.hp !== hp) { last.hp = hp; el['h-hp'].classList.toggle('on', hp < 100); el['h-hp'].classList.toggle('low', hp < 40); el['h-hpb'].style.width = hp + '%'; set('hl', el['h-hpl'], MO.T('Health')); }
     // crosshair opens with spread, hides when aiming
-    const g = 5 + (W.spread || 0.03) * 520; el.cross.style.opacity = P.aimK > 0.5 || P.sprintK > 0.6 || W.reloading || !P.alive ? 0 : 0.85;
-    const ad = P.aimK > 0.6 && !W.reloading && P.alive ? 1 : 0; if (last.ad !== ad) { last.ad = ad; document.getElementById('ads').style.opacity = ad; }
+    const g = 5 + (W.spread || 0.03) * 520; el.cross.style.opacity = P.aimK > 0.5 || P.sprintK > 0.6 || W.reloading || W.busy || !P.alive ? 0 : 0.85;
+    const ad = P.aimK > 0.6 && !W.reloading && P.alive && !W.scope ? 1 : 0; if (last.ad !== ad) { last.ad = ad; document.getElementById('ads').style.opacity = ad; }
+    // the scope: the mask and reticle fade in as the eye reaches it; under it, how to steady it and how much breath is left
+    const zk = Math.round(MO.smoother((W.scopeK - 0.25) / 0.6) * 50) / 50; if (last.zk !== zk) { last.zk = zk; el.scope.style.opacity = zk; el['t-steady'].classList.toggle('show', zk > 0.5); }
+    if (zk > 0) { const hint = W.gasping ? MO.T('Catch your breath') : W.holding ? '' : MO.touch ? MO.T('Hold Steady to hold your breath') : MO.T('Hold {k} to hold your breath', { k: MO.settings.keys === 'mac' ? 'Control' : 'Shift' });
+      set('sh', el['sc-hint'], hint); const b = Math.round(W.breath * 100) / 100; if (last.sb !== b) { last.sb = b; el['sc-br'].firstChild.style.transform = 'scaleX(' + b + ')'; }
+      if (last.sg !== W.gasping) { last.sg = W.gasping; el['sc-br'].classList.toggle('gasp', W.gasping); } }
     const gk = g | 0; if (last.g !== gk) { last.g = gk; el.ct[0].style.top = (-g - 9) + 'px'; el.ct[1].style.top = g + 'px'; el.ct[2].style.left = (-g - 9) + 'px'; el.ct[3].style.left = g + 'px'; }
     // being seen: a meter that fills while a soldier is working out what you are, red once the fight is on
     let aw = 0; for (const s of MO.enemies.list) if (s.alive && s.state !== 'combat' && s.aware > aw) aw = s.aware;
-    const a = el['h-alert'], hot = MO.enemies.inCombat > 0, st = hot ? 'h' : aw > 0.08 ? 'w' : '';
+    const a = el['h-alert'], hot = (MO.enemies.onYou || 0) > 0, st = hot ? 'h' : aw > 0.08 ? 'w' : '';
     if (last.al !== st) { last.al = st; a.className = 'h-alert' + (st ? ' on' : '') + (hot ? ' hot' : ''); a.firstChild.textContent = hot ? MO.T('Under fire') : MO.T('Seen'); }
     if (st) a.lastChild.firstChild.style.width = (hot ? 100 : Math.min(100, aw * 100)).toFixed(0) + '%';
     // compass

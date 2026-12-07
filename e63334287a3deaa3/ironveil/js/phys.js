@@ -31,17 +31,17 @@
     out.x = MO.clamp(x, -HALF + 2, HALF - 2); out.z = MO.clamp(z, -HALF + 2, HALF - 2); return out;
   };
   /* the highest surface under a point that a body with feet at y could stand on */
-  P.floor = (x, y, z, r) => {
+  P.floor = (x, y, z, r) => {      // (every grid cell the circle touches: until December 2026 only the centre's, so a step that began on a cell line could not be stepped onto)
     let top = 0; r = r || 0.2;
-    const L = grid[ci(z) * GN + ci(x)]; if (!L) return 0;
-    for (let k = 0; k < L.length; k++) { const b = L[k]; if (b.dead) continue;
-      if (x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r && b.maxY <= y + 0.45 && b.maxY > top) top = b.maxY; }
+    for (let j = ci(z - r); j <= ci(z + r); j++) for (let i = ci(x - r); i <= ci(x + r); i++) { const L = grid[j * GN + i]; if (!L) continue;
+      for (let k = 0; k < L.length; k++) { const b = L[k]; if (b.dead) continue;
+        if (x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r && b.maxY <= y + 0.45 && b.maxY > top) top = b.maxY; } }
     return top;
   };
   /* is there headroom to stand (height h) at x, y, z */
   P.blocked = (x, y, z, r, h) => {
-    const L = grid[ci(z) * GN + ci(x)]; if (!L) return false;
-    for (let k = 0; k < L.length; k++) { const b = L[k]; if (!b.dead && x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r && b.minY < y + h && b.maxY > y + 0.45) return true; }
+    for (let j = ci(z - r); j <= ci(z + r); j++) for (let i = ci(x - r); i <= ci(x + r); i++) { const L = grid[j * GN + i]; if (!L) continue;
+      for (let k = 0; k < L.length; k++) { const b = L[k]; if (!b.dead && x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r && b.minY < y + h && b.maxY > y + 0.45) return true; } }
     return false;
   };
 

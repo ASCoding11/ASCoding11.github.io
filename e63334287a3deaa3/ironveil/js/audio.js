@@ -306,6 +306,38 @@
     k.add(d, clack(k, k.j(1050), 0.018, 160), 1, 0.245);             // forward on the spring
     return d;
   });
+  // the scoped bolt-action rifle: one heavy shot that rolls round the houses (no bolt of its own: the hand works it)...
+  S('shot_rifle', { vars: 3, prio: 3, vol: 1, jit: 0.025, peak: 0.95 }, function (k) {
+    const len = 1.9, d = gunDry(k, len, { crackHp: 2600, crackTau: 0.0018, crack: 1.25, snapF: 3000, snapTau: 0.009, snap: 0.7,
+      t0: 150, t1: 48, tf: 0.035, thumpTau: 0.09, thump: 1, bodyF: 820, bodyTau: 0.035, body: 0.9, lowF: 300, lowTau: 0.07, low: 0.95, drive: 2.6, lo: 0.6 });
+    D.norm(d);
+    const L = d.slice(), R = d.slice(), s = slap(k, d, 1300);
+    k.add(L, gunTail(k, 1.7, 0.42, 2400, 380), 0.26, 0.012); k.add(R, gunTail(k, 1.7, 0.42, 2400, 380), 0.26, 0.012);
+    k.add(L, s, 0.2, k.j(0.16)); k.add(R, s, 0.12, k.j(0.19)); k.add(R, s, 0.14, k.j(0.31)); k.add(L, s, 0.08, k.j(0.42)); k.add(L, s, 0.05, 0.62); k.add(R, s, 0.05, 0.66);      // echoes off the houses, further and softer
+    return [L, R];
+  });
+  // ...and the bolt in two halves: up and back (the case flies out), then forward and down
+  S('bolt_up', { prio: 2, vol: 0.55, peak: 0.85 }, function (k) {
+    const d = k.buf(0.38);
+    k.add(d, clack(k, k.j(2300), 0.006), 0.45);                      // the handle lifts off its notch
+    k.add(d, scrape(k, 0.16, 1300, 2300, 1.6), 0.4, 0.08);           // back along the receiver
+    k.add(d, clack(k, k.j(1150), 0.016, 190), 0.8, 0.235);           // against the stop
+    return d;
+  });
+  S('bolt_down', { prio: 2, vol: 0.55, peak: 0.85 }, function (k) {
+    const d = k.buf(0.38);
+    k.add(d, scrape(k, 0.14, 2200, 1500, 1.6), 0.38);                // forward, taking a round off the magazine
+    k.add(d, clack(k, k.j(980), 0.02, 160), 0.9, 0.13);              // into the chamber
+    k.add(d, clack(k, k.j(2500), 0.005), 0.5, 0.22);                 // the handle turns down and locks
+    return d;
+  });
+  // holding your breath behind the scope, and letting it go
+  S('breath_in', { prio: 1, vol: 0.32, peak: 0.6 }, function (k) {
+    const b = k.noise(0.6); k.env(b, [[0, 0], [0.12, 0.7], [0.38, 1], [0.6, 0]]); k.bp(b, k.j(1500, 0.1), 0.7); k.lp(b, 4200); return D.norm(b);
+  });
+  S('breath_out', { prio: 1, vol: 0.32, peak: 0.6 }, function (k) {
+    const b = k.noise(0.9); k.env(b, [[0, 0], [0.05, 1], [0.3, 0.55], [0.9, 0]]); k.bp(b, k.j(900, 0.1), 0.6); k.lp(b, 3000); return D.norm(b);
+  });
   function rustle(k, sec, f, bumps) {
     const b = k.noise(sec), pts = [[0, 0]];
     for (let i = 0; i < bumps; i++) { const t = (i + 0.5) / bumps * sec * 0.85; pts.push([t - sec * 0.3 / bumps, k.r(0.05, 0.3)], [t, k.r(0.5, 1)]); }
@@ -704,6 +736,21 @@
       k.add(d, b, 1, blasts[q][0]);
     }
     return k.rev(d, 0.5, 0.4, 0.35);
+  });
+
+  S('incoming', { vars: 2, prio: 2, vol: 0.6, jit: 0.04, ref: 14, lpd: 220, peak: 0.8, fi: 0.2, fo: 0.02 }, function (k, v) {      // a mortar bomb coming down: a thin whistle that falls and swells, cut off by the burst
+    const len = 1.15, n = k.n(len), b = new Float32Array(n), sr = k.sr, f0 = v ? 1500 : 1380, f1 = v ? 560 : 640;
+    let ph = 0;
+    for (let i = 0; i < n; i++) { const u = i / n, f = f0 * Math.pow(f1 / f0, u * u) * (1 + 0.01 * Math.sin(TAU * 9 * i / sr)); ph += TAU * f / sr; b[i] = (Math.sin(ph) + 0.15 * Math.sin(2 * ph)) * (0.12 + 0.88 * u * u); }
+    const z = k.noise(len); k.bp(z, 1000, 2.5); for (let i = 0; i < n; i++) z[i] *= (i / n) * (i / n);
+    D.norm(b); D.mix(b, D.norm(z), 0.35, 0); return b;
+  });
+  S('bell', { vars: 1, prio: 2, vol: 0.8, jit: 0, ref: 16, lpd: 320, peak: 0.85, div: 2, fo: 0.5 }, function (k) {      // the tower's bell struck by a shell: a hum under it, out-of-tune partials over it, ringing for seconds
+    const f = 233, d = k.buf(6);
+    k.add(d, k.mo(6, [[f * 0.5, 4.2, 0.55], [f, 3.0, 1], [f * 1.19, 2.4, 0.6], [f * 1.505, 1.8, 0.4], [f * 2, 1.5, 0.7], [f * 2.52, 1.0, 0.32], [f * 2.67, 0.9, 0.28], [f * 3.01, 0.7, 0.22], [f * 4.12, 0.4, 0.14]]), 1);
+    k.add(d, k.nz(0.06, 'hp', 1800, 0.7, 0.012), 0.35);      // the strike
+    for (let i = 0; i < d.length; i++) d[i] *= 1 + 0.12 * Math.sin(i / k.sr * TAU * 1.3);      // the slow beat a real bell has
+    D.norm(d); return k.rev(d, 2.0, 0.5, 0.45);
   });
 
   // ---- menus ------------------------------------------------------------------------------------------
