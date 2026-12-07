@@ -94,6 +94,19 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-07', version: '2.32', title: 'Slipstream: ghost laps and Drive alone', kind: 'feature',
+     tags: ['Slipstream'], items: [
+      'New Drive alone mode: just you on the track, no bots, starting from pole.',
+      'Your best lap on each track now comes back as a see-through ghost car you can race, in Drive alone and Practice vs bots.',
+      'While you drive, a panel shows your ghost\'s time, how far ahead or behind you are, and the track record from the Leaderboards.',
+      'Beat your ghost and you get a New best lap banner (and Track record pace if you beat the record).',
+      'Turn the ghost on or off from the menu, the lobby, or the 👻 button while you drive. The game remembers your choice.',
+      'Ghosts can\'t touch you: no crashes, no slipstream, and they never change results, ratings or stats. Online races are unchanged.']},
+    {date: '2026-12-07', version: '2.31', title: 'My replays', kind: 'feature',
+     tags: ['Replays', 'Slipstream', 'Boostball', 'Driftfall'], link: {text: 'Open My replays', href: '/e63334287a3deaa3/replays/'}, items: [
+      'Your replay clips from Slipstream, Boostball and Driftfall are now kept in My replays, so you can watch them again later.',
+      'Open My replays from the games page, the phone version, or the clip panel after a race or match.',
+      'Play, save, share or delete any clip. Your newest 10 are kept, only on your own device, and nothing is uploaded.']},
     {date: '2026-12-07', version: '2.30', title: 'Tumble Trials: fairer courses', kind: 'feature',
      img: 'm/thumbs/tumble-trials.jpg', tags: ['Tumble Trials'], items: [
       'Crown Dash: a step now takes you off the end of the barrel up to the top tier, and a rail round the crown deck stops the crowd shoving you off the back.',

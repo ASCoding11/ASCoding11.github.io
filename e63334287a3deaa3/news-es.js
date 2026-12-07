@@ -7,6 +7,23 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slipstream: ghost laps and Drive alone": "Slipstream: vueltas fantasma y Conducir solo",
+    "Slipstream": "Slipstream",
+    "New Drive alone mode: just you on the track, no bots, starting from pole.": "Nuevo modo Conducir solo: solo tú en la pista, sin bots, saliendo desde la pole.",
+    "Your best lap on each track now comes back as a see-through ghost car you can race, in Drive alone and Practice vs bots.": "Tu mejor vuelta en cada circuito vuelve como un auto fantasma transparente contra el que puedes competir, en Conducir solo y en Práctica contra bots.",
+    "While you drive, a panel shows your ghost's time, how far ahead or behind you are, and the track record from the Leaderboards.": "Mientras conduces, un panel muestra el tiempo de tu fantasma, cuánto le llevas o te lleva, y el récord del circuito de las clasificaciones.",
+    "Beat your ghost and you get a New best lap banner (and Track record pace if you beat the record).": "Si le ganas a tu fantasma aparece el cartel Nueva mejor vuelta (y Ritmo de récord si superas el récord).",
+    "Turn the ghost on or off from the menu, the lobby, or the 👻 button while you drive. The game remembers your choice.": "Activa o desactiva el fantasma desde el menú, la sala o el botón 👻 mientras conduces. El juego recuerda lo que elegiste.",
+    "Ghosts can't touch you: no crashes, no slipstream, and they never change results, ratings or stats. Online races are unchanged.": "Los fantasmas no te tocan: no hay choques ni rebufo, y nunca cambian resultados, puntuaciones ni estadísticas. Las carreras en línea no cambian.",
+    "My replays": "Mis repeticiones",
+    "Replays": "Repeticiones",
+    "Slipstream": "Slipstream",
+    "Boostball": "Boostball",
+    "Driftfall": "Driftfall",
+    "Your replay clips from Slipstream, Boostball and Driftfall are now kept in My replays, so you can watch them again later.": "Tus clips de repetición de Slipstream, Boostball y Driftfall ahora se guardan en Mis repeticiones, para que los veas otra vez cuando quieras.",
+    "Open My replays from the games page, the phone version, or the clip panel after a race or match.": "Abre Mis repeticiones desde la página de juegos, la versión para celular o el panel del clip al terminar una carrera o partida.",
+    "Play, save, share or delete any clip. Your newest 10 are kept, only on your own device, and nothing is uploaded.": "Reproduce, guarda, comparte o borra cualquier clip. Se guardan tus 10 más nuevos, solo en tu dispositivo, y nada se sube.",
+    "Open My replays": "Abrir Mis repeticiones",
     "Tumble Trials: fairer courses": "Tumble Trials: recorridos más justos",
     "Tumble Trials": "Tumble Trials",
     "Crown Dash: a step now takes you off the end of the barrel up to the top tier, and a rail round the crown deck stops the crowd shoving you off the back.": "Crown Dash: ahora un escalón te lleva del final del barril al piso de arriba, y una baranda alrededor de la plataforma de la corona evita que el montón te empuje por detrás.",
