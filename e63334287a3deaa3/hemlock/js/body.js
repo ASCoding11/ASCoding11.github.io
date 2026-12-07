@@ -166,9 +166,12 @@
   };
 
   // ------------------------------------------------------------------ the body
-  // torso cross-sections: [height, half width, half depth, forward offset]
+  // torso cross-sections: [height, half width, half depth, forward offset]. Above the chest the shoulders slope up to
+  // the neck (the trapezius), and the sections there move back, so the neck comes out of the torso low in front and
+  // high at the sides and back.
   const TORSO = [[0.8, 0.105, 0.098, 0], [0.86, 0.15, 0.112, 0], [0.93, 0.16, 0.118, -0.004], [1.0, 0.15, 0.11, 0], [1.08, 0.136, 0.1, 0.002], [1.18, 0.146, 0.106, 0.006],
-    [1.28, 0.16, 0.118, 0.01], [1.37, 0.17, 0.122, 0.01], [1.438, 0.181, 0.112, 0.004], [1.47, 0.166, 0.096, 0], [1.492, 0.112, 0.078, 0], [1.505, 0.066, 0.064, 0]];
+    [1.28, 0.16, 0.118, 0.01], [1.37, 0.17, 0.122, 0.01], [1.438, 0.181, 0.112, 0.004], [1.462, 0.172, 0.1, -0.002], [1.482, 0.155, 0.088, -0.008], [1.5, 0.128, 0.075, -0.011],
+    [1.513, 0.1, 0.064, -0.011], [1.523, 0.072, 0.056, -0.008], [1.531, 0.046, 0.04, -0.002]];
   const TE = 2.5;       // how square the torso is
   function torsoAt(y, g) {
     for (let i = 0; i < TORSO.length - 1; i++) {
@@ -179,13 +182,39 @@
   }
   // how far forward the chest is at (x, y)
   function torsoZ(x, y, g) { const t = torsoAt(y, g), u = Math.min(0.999, Math.abs(x) / t[0]); return t[2] + t[1] * Math.pow(1 - Math.pow(u, TE), 1 / TE); }
+  // how far inside the torso a point is (1 on its skin), its top taken as open
+  const TOP = TORSO[TORSO.length - 1][0];
+  function torsoF(x, y, z, g) { if (y > TOP) return 9; const t = torsoAt(y, g); return Math.pow(Math.abs(x) / t[0], TE) + Math.pow(Math.abs(z - t[2]) / t[1], TE); }
+  // the height of the torso's top at (x, z) (below lo when (x, z) is beyond its sides)
+  function torsoTop(x, z, g, lo) { let a = lo, b = TOP; if (torsoF(x, a, z, g) >= 1) return a; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if (torsoF(x, m, z, g) < 1) a = m; else b = m; } return (a + b) / 2; }
+  // the neck's cross-sections: [height, half width, half depth, forward offset] (times L.neck), and between them
+  const NECK = [[1.45, 0.064, 0.062, 0], [1.5, 0.06, 0.058, 0.002], [1.56, 0.056, 0.056, 0.005], [1.63, 0.054, 0.055, 0.008]];
+  function neckAt(y, nk) {
+    let i = 0; while (i < NECK.length - 2 && y > NECK[i + 1][0]) i++;
+    const a = NECK[i], b = NECK[i + 1], k = clamp((y - a[0]) / (b[0] - a[0]), 0, 1);
+    return [lerp(a[1], b[1], k) * nk, lerp(a[2], b[2], k) * nk, lerp(a[3], b[3], k)];
+  }
+  // where the neck comes out of the torso at t round it (0 its left side, pi/2 its front, as the rings go round): how
+  // high, by halving
+  function neckFoot(t, g, nk) {
+    const ct = Math.cos(t), st = Math.sin(t);
+    let a = 1.42, b = 1.6;
+    for (let i = 0; i < 22; i++) { const m = (a + b) / 2, n = neckAt(m, nk); if (torsoF(n[0] * ct, m, n[2] + n[1] * st, g) < 1) a = m; else b = m; }
+    return (a + b) / 2;
+  }
+  // the head sits this much higher on its bone than it was first built, for more neck below the jaw
+  const HEAD_UP = 0.016;
   // The hood lying on the back (L.hood, built in buildBody): how far out from the back it stands at u across it (-1 to
   // 1) and v down it (0 at the neckline, 1 at its point), its half width at v, and so how far out it is at (x, y)
   // (hoodAt), for straps to go over it
-  const HOOD_H = 0.225, hoodW = v => 0.122 * Math.pow(Math.max(0, 1 - Math.pow(v, 2.5)), 0.6) * (1 + 0.12 * Math.sin(v * Math.PI));
+  const HOOD_Y = 1.5, HOOD_H = 0.235, hoodW = v => 0.122 * Math.pow(Math.max(0, 1 - Math.pow(v, 2.5)), 0.6) * (1 + 0.12 * Math.sin(v * Math.PI));
   const hoodFold = (L, u, v) => Math.sin(u * 7.5 + L.seed) * (1 - u * u) * smooth(0.05, 0.5, v);
   const hoodTh = (L, u, v) => { const k = smooth(0, 0.25, v); return 0.004 + 0.03 * Math.pow(1 - u * u, 0.8) * (k * (1 - Math.pow(v, 1.5)) + 0.3 * (1 - k)) + 0.003 * hoodFold(L, u, v); };
-  const hoodAt = (L, x, y) => { const v = (1.49 - y) / HOOD_H, w = hoodW(v), u = x / Math.max(w, 1e-4); return L.hood && v >= 0 && v <= 1 && Math.abs(u) < 1 ? hoodTh(L, u, v) : 0; };
+  const hoodAt = (L, x, y) => { const v = (HOOD_Y - y) / HOOD_H, w = hoodW(v), u = x / Math.max(w, 1e-4); return L.hood && v >= 0 && v <= 1 && Math.abs(u) < 1 ? hoodTh(L, u, v) : 0; };
+  // the scarf's roll round the neck: its middle at ph round (0 in front) is (sin ph R[0], Y[0] - Y[1] cos ph - Y[2] cos 2ph,
+  // cos ph R[1] + R[2]): lying on the shoulders behind and at the sides, lower over the chest in front (the shader's ribs
+  // are worked out round the same line)
+  const SCARF_R = [0.095, 0.094, 0.006], SCARF_Y = [1.5258, 0.0365, 0.0193];
   const wTorso = y => y <= 0.98 ? [[HIPS, 1]] : y >= 1.22 ? [[CHEST, 1]] : [[HIPS, 1 - (y - 0.98) / 0.24], [CHEST, (y - 0.98) / 0.24]];
   // the skirt of the tunic swings with the thighs
   // (its front follows the thighs more than its back, so a crouch lifts it in front without folding the back in)
@@ -240,13 +269,25 @@
     b.cap(tr[0], N, PANTS, [[HIPS, 1]], [0, 0.9, 0], 0.02);
     // ---- neck and collar
     b.gm = 0;
-    const NK = L.neck;
-    b.tube([[[0, 1.45, 0], [0.058 * NK, 0, 0], [0, 0, 0.06 * NK], SKIN, [[CHEST, 1]], false, 0.86], [[0, 1.5, 0.003], [0.053 * NK, 0, 0], [0, 0, 0.056 * NK], SKIN, [[CHEST, 0.7], [HEAD, 0.3]], false, 0.86],
-      [[0, 1.56, 0.006], [0.05 * NK, 0, 0], [0, 0, 0.054 * NK], SKIN, [[CHEST, 0.25], [HEAD, 0.75]], false, 0.82], [[0, 1.63, 0.008], [0.05 * NK, 0, 0], [0, 0, 0.054 * NK], SKIN, [[HEAD, 1]], false, 0.8]], q ? 12 : 8, 2);
-    const cl = L.outfit === 1 ? TUNIC : TRIM;
-    b.gm = G_COLLAR;
-    b.tube([[[0, 1.478, 0.001], [0.086, 0, 0], [0, 0, 0.08], cl, [[CHEST, 1]]], [[0, 1.512, 0.002], [0.066 * NK + 0.004, 0, 0], [0, 0, 0.068 * NK + 0.004], cl, [[CHEST, 1]]],
-      [[0, 1.512, 0.002], [0.057 * NK, 0, 0], [0, 0, 0.06 * NK], cl, [[CHEST, 1]], false, 0.6]], N, 2);
+    const NK = L.neck, NW = [[[CHEST, 1]], [[CHEST, 0.7], [HEAD, 0.3]], [[CHEST, 0.25], [HEAD, 0.75]], [[HEAD, 1]]], NT = [0.86, 0.86, 0.82, 0.8];
+    b.tube(NECK.map((s, i) => [[0, s[0], s[3]], [s[1] * NK, 0, 0], [0, 0, s[2] * NK], SKIN, NW[i], false, NT[i]]), q ? 12 : 8, 2);
+    // the collar: a band standing round the foot of the neck, following it down in front and up over the shoulders
+    // behind, from a little inside the torso to just over a centimetre above it; the garment code's fraction is how far
+    // above the foot of the neck a corner is, for the shader to sew it down
+    const cl = L.outfit === 1 ? TUNIC : TRIM, foot = [];
+    for (let k = 0; k < N; k++) foot.push(neckFoot(k / N * Math.PI * 2, g, NK));
+    let cr = -1;
+    for (const [dy, o, tint] of [[-0.012, 0.007, 1], [0.003, 0.011, 1], [0.01, 0.01, 0.95], [0.0135, 0.004, 0.75], [0.0135, 0, 0.6]]) {
+      const r = b.pos.length / 3;
+      b.gm = G_COLLAR + dy / 0.03;
+      for (let k = 0; k < N; k++) {
+        const t = k / N * Math.PI * 2, ct = Math.cos(t), st = Math.sin(t), y = foot[k] + dy, n = neckAt(y, NK);
+        const ox = ct / n[0], oz = st / n[1], ol = Math.hypot(ox, oz);
+        b.vert(n[0] * ct + ox / ol * o, y, n[2] + n[1] * st + oz / ol * o, cl, [[CHEST, 1]], tint);
+      }
+      if (cr >= 0) b.bridge(cr, r, N);
+      cr = r;
+    }
     // ---- a laced slit below the collar
     b.gm = 0;
     if (L.vneck && q) {
@@ -298,8 +339,8 @@
       const n = q ? 14 : 8, m = q ? 7 : 5, first = b.pos.length / 3, W = [[CHEST, 1]];
       b.gm = G_SCARF;
       for (let k = 0; k < n; k++) {
-        const ph = k / n * Math.PI * 2, cx = Math.sin(ph) * 0.086, cz = Math.cos(ph) * 0.08 + 0.004, dip = Math.cos(ph) * 0.022;
-        for (let j = 0; j < m; j++) { const a = j / m * Math.PI * 2, rr = 0.031 + 0.007 * Math.sin(ph * 3 + L.seed); b.vert(cx + Math.sin(ph) * Math.cos(a) * rr, 1.488 - dip + Math.sin(a) * rr * 1.2, cz + Math.cos(ph) * Math.cos(a) * rr, SCARF, W, 0.82 + 0.22 * Math.sin(a)); }
+        const ph = k / n * Math.PI * 2, cp = Math.cos(ph), cx = Math.sin(ph) * SCARF_R[0], cz = cp * SCARF_R[1] + SCARF_R[2], yc = SCARF_Y[0] - SCARF_Y[1] * cp - SCARF_Y[2] * (2 * cp * cp - 1);
+        for (let j = 0; j < m; j++) { const a = j / m * Math.PI * 2, rr = 0.031 + 0.007 * Math.sin(ph * 3 + L.seed); b.vert(cx + Math.sin(ph) * Math.cos(a) * rr, yc + Math.sin(a) * rr * 1.2, cz + cp * Math.cos(a) * rr, SCARF, W, 0.82 + 0.22 * Math.sin(a)); }
       }
       for (let k = 0; k < n; k++) for (let j = 0; j < m; j++) { const a = first + k * m + j, c = first + k * m + (j + 1) % m, a2 = first + ((k + 1) % n) * m + j, c2 = first + ((k + 1) % n) * m + (j + 1) % m; b.idx.push(a, a2, c, c, a2, c2); }
       const z0 = torsoZ(0.05, 1.42, g), z1 = torsoZ(0.06, 1.3, g);
@@ -318,7 +359,7 @@
       for (let j = 0; j <= nv; j++) {
         const v = j / nv, hw = hoodW(v);
         for (let i = 0; i <= nu; i++) {
-          const u = i / nu * 2 - 1, x = u * hw, y = 1.49 - HOOD_H * v - 0.014 * u * u * (1 - v), fold = hoodFold(L, u, v);
+          const u = i / nu * 2 - 1, x = u * hw, y = HOOD_Y - HOOD_H * v - 0.014 * u * u * (1 - v), fold = hoodFold(L, u, v);
           b.vert(x, y, backZ(x, y) - hoodTh(L, u, v), TUNIC, W, (0.86 + 0.14 * (1 - v)) * (1 - 0.2 * Math.pow(Math.abs(u), 3)) * (1 + 0.06 * fold));
         }
       }
@@ -326,8 +367,9 @@
       const ns = q ? 15 : 7, nr = q ? 8 : 5, secs = [];
       for (let k = 0; k <= ns; k++) {
         const e = Math.abs(k / ns * 2 - 1), ph = Math.PI + (k / ns * 2 - 1) * 2.45, sp = Math.sin(ph), cp = Math.cos(ph);
-        const R = 0.101 - 0.011 * Math.pow(e, 1.5) - 0.02 * Math.pow(e, 4), y = 1.5 + 0.006 * Math.sin(e * Math.PI) - 0.024 * Math.pow(e, 4), rr = 0.013 * (1 - 0.45 * e * e);
-        secs.push([[sp * R, y, cp * R * 0.93 + 0.006], [sp * rr * 1.25, 0, cp * rr * 1.25 * 0.93], [0, rr, 0], TUNIC, W, false, 0.94 - 0.1 * e]);
+        const R = 0.096 - 0.01 * Math.pow(e, 1.5) - 0.019 * Math.pow(e, 4), rr = 0.013 * (1 - 0.45 * e * e), x = sp * R, z = cp * R * 0.93 + 0.006;
+        const y = torsoTop(x, z, g, 1.44) + rr * (0.75 - 0.5 * Math.pow(e, 4)) + 0.004 * Math.sin(e * Math.PI);
+        secs.push([[x, y, z], [sp * rr * 1.25, 0, cp * rr * 1.25 * 0.93], [0, rr, 0], TUNIC, W, false, 0.94 - 0.1 * e]);
       }
       const rim = b.tube(secs, nr, 2);
       b.cap(rim[0], nr, TUNIC, W, b.centre(rim[1], nr), 0.003, 0.84); b.cap(rim[ns], nr, TUNIC, W, b.centre(rim[ns - 1], nr), 0.003, 0.84);
@@ -624,14 +666,14 @@
       };
       // how far back the body is at (x, y) in the head's own frame (neck, collar, a scarf, shoulders and back), so hair
       // down the back lies on it rather than through it
-      const hs = L.head, hy0 = 1.635 + (hs - 1) * 0.118, NK = L.neck, G = L.girth;
+      const hs = L.head, hy0 = 1.635 + HEAD_UP + (hs - 1) * 0.118, NK = L.neck, G = L.girth;
       const backZ = (x, y) => {
         const xb = Math.abs(x) * hs, yb = hy0 + y * hs;
         let zb = 1;
-        if (yb > 1.44 && xb < 0.05 * NK) zb = -0.054 * NK * Math.sqrt(1 - (xb / (0.05 * NK)) ** 2);
-        if (yb > 1.46 && yb < 1.53 && xb < 0.09) zb = Math.min(zb, -0.084 * Math.sqrt(1 - (xb / 0.09) ** 2));
-        if (L.scarf && yb > 1.455 && yb < 1.534 + 0.022 * (1 - xb / 0.126) && xb < 0.126) zb = Math.min(zb, -0.118 * Math.sqrt(1 - (xb / 0.126) ** 2));
-        if (yb < 1.505) { const t = torsoAt(yb, G); if (xb < t[0]) zb = Math.min(zb, t[2] - t[1] * Math.pow(1 - Math.pow(xb / t[0], TE), 1 / TE)); }
+        if (yb > 1.44) { const n = neckAt(yb, NK); if (xb < n[0]) zb = n[2] - n[1] * Math.sqrt(1 - (xb / n[0]) ** 2); }
+        if (yb > 1.5 && yb < 1.545 && xb < 0.076) zb = Math.min(zb, -0.074 * Math.sqrt(1 - (xb / 0.076) ** 2));
+        if (L.scarf && yb > 1.49 && yb < 1.595 && xb < 0.135) zb = Math.min(zb, -0.13 * Math.sqrt(1 - (xb / 0.135) ** 2));
+        if (yb < TOP) { const t = torsoAt(yb, G); if (xb < t[0]) zb = Math.min(zb, t[2] - t[1] * Math.pow(1 - Math.pow(xb / t[0], TE), 1 / TE)); }
         return (zb - 0.004) / hs;
       };
       // (wide: how far out each column has come so far, for hair that hangs; hl: each column's hairline corner and shade)
@@ -748,7 +790,7 @@
     const g = L.girth, half = 0.017, off = 0.0065;
     // how far inside the torso a point is (1 on its skin; the cross-sections squared off like the torso's tube), and
     // which way is out from it
-    const F = (x, y, z) => { if (y > 1.505) return 9; const t = torsoAt(y, g); return Math.pow(Math.abs(x) / t[0], TE) + Math.pow(Math.abs(z - t[2]) / t[1], TE); };
+    const F = (x, y, z) => torsoF(x, y, z, g);
     const out = p => { const e = 0.002, gx = F(p[0] + e, p[1], p[2]) - F(p[0] - e, p[1], p[2]), gy = F(p[0], p[1] + e, p[2]) - F(p[0], p[1] - e, p[2]), gz = F(p[0], p[1], p[2] + e) - F(p[0], p[1], p[2] - e), l = Math.hypot(gx, gy, gz) || 1; return [gx / l, gy / l, gz / l]; };
     const NA = 16, NC = 10, NAIR = 3;
     for (const s of [-1, 1]) {
@@ -796,7 +838,7 @@
   function geometry(L, q, part) {
     const b = new Builder();
     if (part === 'pack') buildPackStraps(b, L);
-    else { buildBody(b, L, q); b.add(buildHead(L, q), L.head, 0, 1.635 + (L.head - 1) * 0.118, 0.004); }
+    else { buildBody(b, L, q); b.add(buildHead(L, q), L.head, 0, 1.635 + HEAD_UP + (L.head - 1) * 0.118, 0.004); }
     const n = b.pos.length / 3, pal = colours(L), colr = new Float32Array(n * 3), fl = col(0xb8453c);
     for (let i = 0; i < n; i++) {
       const c = pal[b.reg[i]], t = b.tint[i], w = b.warm[i] * 0.26;
@@ -988,7 +1030,7 @@
     '    if (lt > 0.5) {',
     '      thr += clStitch(abs(p.z - zs) - 0.0045, p.y + ax, fw);',
     '      float xs = 0.072 + 0.02 * smoothstep(1.25, 1.46, p.y), d = ax - xs;',
-    '      if (p.y < 1.47) { dk += 0.3 * clSeam(d, vec3(sign(p.x), 0.0, 0.0), 0.0007, fw); thr += clStitch(abs(d) - 0.0045, p.y, fw); }',
+    '      if (p.y < 1.535) { dk += 0.3 * clSeam(d, vec3(sign(p.x), 0.0, 0.0), 0.0007, fw); thr += clStitch(abs(d) - 0.0045, p.y, fw); }',
     '      if (ax > 0.12) thr += clStitch(length(vec2(p.y - 1.44, p.z)) - 0.074, atan(p.z, p.y - 1.44) * 0.074, fw);',
     '    }',
     '    if (gm == 1 && kf > 0.0) {',
@@ -1132,15 +1174,15 @@
     '  if (gm == 7 || gm == 10) {',
     '    float kr = 1.0 - smoothstep(0.003, 0.008, fw), rib;',
     '    if (gm == 7) {',
-    '      float ph = atan(p.x, p.z - 0.004); vec3 nr = vec3(sin(ph), 0.0, cos(ph));',
-    '      vec3 o2 = p - vec3(nr.x * 0.086, 1.488 - nr.z * 0.022, nr.z * 0.08 + 0.004);',
+    '      float ph = atan(p.x, p.z - ' + SCARF_R[2] + '); vec3 nr = vec3(sin(ph), 0.0, cos(ph));',
+    '      vec3 o2 = p - vec3(nr.x * ' + SCARF_R[0] + ', ' + SCARF_Y[0] + ' - ' + SCARF_Y[1] + ' * nr.z - ' + SCARF_Y[2] + ' * (2.0 * nr.z * nr.z - 1.0), nr.z * ' + SCARF_R[1] + ' + ' + SCARF_R[2] + ');',
     '      float R = dot(o2, nr), Y = o2.y, a = atan(Y, R);',
     '      rib = clFold(0.0009 * kr, vec3(0.0), a * 11.0, 11.0 * (R * vec3(0.0, 1.0, 0.0) - Y * nr) / max(R * R + Y * Y, 1e-5));',
     '    } else rib = clFold(0.0008 * kr, vec3(0.0), p.x * 740.0, vec3(740.0, 0.0, 0.0));',
     '    m *= 1.0 + 0.1 * kr * rib;',
     '  }',
     // ---- the collar, sewn down; the strap, sewn along both edges and darker along them
-    '  if (gm == 8) thr += clStitch(p.y - 1.4855, atan(p.x, p.z) * 0.08, fw);',
+    '  if (gm == 8) thr += clStitch((k.w - 8.0) * 0.03 - 0.002, atan(p.x, p.z) * 0.08, fw);',
     // ---- a hood: a seam down its middle, sewn either side
     '  if (gm == 11) { dk += 0.3 * clSeam(p.x, vec3(1.0, 0.0, 0.0), 0.0006, fw); thr += clStitch(abs(p.x) - 0.0045, p.y + abs(p.z), fw); }',
     // ---- a pack's shoulder straps: the same (how far across them from the garment code's fraction; along them by the
@@ -1339,7 +1381,7 @@
   const MO = new THREE.Vector3(), MT = new THREE.Vector3(), PQ = new THREE.Quaternion();
   function eatAt(c, J, f, sg) {
     if (HK.Rig.wraps(c.act)) return MT.copy(sg < 0 ? J.shL : J.shR).lerp(sg < 0 ? J.elL : J.elR, 0.6);
-    return MT.copy(J.head).addScaledVector(f.hu, -0.06).addScaledVector(f.hf, 0.095);
+    return MT.copy(J.head).addScaledVector(f.hu, HEAD_UP - 0.06).addScaledVector(f.hf, 0.095);
   }
   function palmTo(bone, el, ha, T, k) {
     MO.subVectors(T, ha);
