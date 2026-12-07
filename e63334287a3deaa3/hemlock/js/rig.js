@@ -378,6 +378,43 @@
     for (let i = 0; i < 20; i++) { c.handR[i] += (tR[i] - c.handR[i]) * kR; c.handL[i] += (tL[i] - c.handL[i]) * kL; }
   }
 
+  // Dirt, built up over a match (body.js shows it), in c.dirt: [0] mud up the boots and trouser legs with every step on
+  // the ground, a little on dry ground and much faster on wet (the edges of the ponds, the shallows, out in a
+  // stormfront's rain); [1] the knees and hands, from going about crouched, kneeling, climbing and picking things up;
+  // [2] all over, from sleeping on the ground, hard landings, being knocked flat and the fall when dying. A swim washes nearly all of it off in a
+  // few seconds, wading the boots, and rain a little. Each creeps toward 1 and never past it. Only for show, and worked
+  // out in every browser from what it can see, like the soaking.
+  function dirt(c, a, dt) {
+    const D = c.dirt || (c.dirt = [0, 0, 0]), up = (i, k) => { D[i] += (1 - D[i]) * Math.min(1, k); };
+    if (!((c.mudT -= dt) > 0)) {
+      c.mudT = 0.5;
+      const W = HK.World;
+      c.wade = W.levelAt(c.pos.x, c.pos.z) - W.h(c.pos.x, c.pos.z);      // how deep the water is (below 0: how far above it)
+      c.mudK = (1 + 4 * smooth(-0.5, -0.12, c.wade)) * (1 + 3 * c.rainK);
+    }
+    const mud = c.mudK, alive = c.alive;
+    const step = alive && c.grounded && !c.climb && !c.swimming && !c.onPlat ? Math.hypot(c.vel.x, c.vel.z) * dt : 0;
+    if (step > 0) {
+      up(0, step * 0.0004 * mud * (1 + 0.8 * c.runAmt));
+      if (c.crouchK > 0.5) up(1, step * 0.005 * mud);
+    }
+    if (alive) {
+      if (c.hunkK > 0.5 || (c.crouchK > 0.5 && step < 0.002 * dt)) up(1, dt * 0.0025 * mud);
+      if (c.climbK > 0.5) up(1, dt * 0.012);
+      if (a.type === 'pickup') up(1, dt * 0.15);
+      // knocked flat, or a guard broken (a stumble): dust, and a hand down
+      if (a.type === 'stagger' && c.dirtSeq !== a.seq) { c.dirtSeq = a.seq; up(2, 0.15); up(1, 0.1); }
+    }
+    if (alive && c.lieK > 0.5) up(2, dt * 0.006 * Math.min(mud, 3));
+    // a hard landing: a drop of more than about half a second (from a tree, a ledge, being thrown)
+    if (!c.grounded && !c.climb && !c.swimming) c.airT = (c.airT || 0) + dt;
+    else { if (c.airT > 0.55 && c.grounded) { up(0, 0.08 * mud); up(1, 0.12); up(2, 0.06); } c.airT = 0; }
+    if (!alive && !c.dirtDead && c.lieK > 0.9) { c.dirtDead = true; up(2, 0.35); }
+    if (c.swimK > 0.3) { const k = Math.min(1, dt * 0.6); D[0] -= D[0] * k; D[1] -= D[1] * k; D[2] -= D[2] * k; }
+    else if (c.wade > 0.2) D[0] -= D[0] * Math.min(1, dt * 0.2);
+    if (c.rainK > 0.05) { const k = dt * c.rainK / 150; D[1] -= D[1] * k; D[2] -= D[2] * k; }
+  }
+
   // Work out every joint and the weapon's position for one character. Called once a simulation step for everyone.
   Rig.solve = function (c, dt) {
     const J = c.J, fr = c.fr, up = c.up, cls = Rig.clsOf(c.item), def = Rig.defOf(c.item), a = c.act, damp = HK.damp;
@@ -440,6 +477,7 @@
     if (c.swimK > 0.3) c.wetK = Math.min(1, c.wetK + 2 * dt);
     else if (c.rainK > 0.05) c.wetK = Math.min(1, c.wetK + c.rainK * dt / 18);
     else if (c.wetK > 0) c.wetK = Math.max(0, c.wetK - dt / 90);
+    dirt(c, a, dt);
     // ---- the pose ----
     const clipDriven = Rig.actionPose(c, cls, tmpPose), eh = Rig.eatHand(c), wrap = Rig.wraps(a);
     c.eatLK = damp(c.eatLK || 0, eh > 0 ? 1 : 0, 10, dt); c.eatRK = damp(c.eatRK || 0, eh < 0 ? 1 : 0, 10, dt); c.wrapK = damp(c.wrapK || 0, wrap ? 1 : 0, 10, dt);
@@ -793,6 +831,7 @@
     b.sphere.center.copy(J.chest).add(_off);
     b.mat.emissive.setScalar(_flash * 0.75);
     b.mat.userData.wet.value = c.wetK;
+    if (c.dirt) b.mat.userData.dirt.value.fromArray(c.dirt);
     // drops falling from wet clothes, hands and hair (close by, and not while still in the water)
     if (c.wetK > 0.2 && near && c.swimK < 0.2 && c.lieK < 0.5) {
       const now = performance.now();
