@@ -11,7 +11,7 @@
   const MO = window.MO, G = MO.ground = {};
   const N = 512, SIZE = 200;
   G.size = SIZE;
-  G.build = (paint, flow) => {
+  G.build = (paint, flow, sea) => {      // sea: past this z the world beyond the mask is open water, not fields (the coast of mission 6)
     const R = MO.R, data = G.data = new Uint8Array(N * N * 4);
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
       const x = (i + 0.5) / N * SIZE - SIZE / 2, z = (j + 0.5) / N * SIZE - SIZE / 2, p = paint(x, z), o = (j * N + i) * 4;
@@ -22,10 +22,10 @@
     const planar = R.Q.planar > 0;
     const U = G.u = { tMask: { value: mask }, tMudA: { value: mud.map }, tMudO: { value: mud.orm }, tMudN: { value: mud.normal }, tGrassA: { value: grs.map },
       tRefl: { value: null }, uReflM: { value: new THREE.Matrix4() }, uGSize: { value: SIZE }, uTime: MO.shared.uTime, uPlanar: { value: planar ? 1 : 0 },
-      uFlow: { value: new THREE.Vector2(flow ? flow[0] : 0, flow ? flow[1] : 0.6) } };      // the current, metres a second (x, z)
+      uFlow: { value: new THREE.Vector2(flow ? flow[0] : 0, flow ? flow[1] : 0.6) }, uSea: { value: sea === undefined ? 1e5 : sea } };      // the current, metres a second (x, z)
     const m = new THREE.MeshStandardMaterial({ map: cob.map, normalMap: cob.normal, roughnessMap: cob.orm, roughness: 1, metalness: 0 });
     MO.patchStd(m, { wet: 0, key: 'ground', own: true, uniforms: U,
-      fpars: `uniform sampler2D tMask, tMudA, tMudO, tMudN, tGrassA, tRefl; uniform mat4 uReflM; uniform float uGSize, uTime, uPlanar; uniform vec2 uFlow; vec3 gNts; float gPud, gSpec;
+      fpars: `uniform sampler2D tMask, tMudA, tMudO, tMudN, tGrassA, tRefl; uniform mat4 uReflM; uniform float uGSize, uTime, uPlanar; uniform vec2 uFlow; uniform float uSea; vec3 gNts; float gPud, gSpec;
         float gh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
         vec2 ripple(vec2 p, float t){ vec2 acc = vec2(0.0);
           for (int l = 0; l < 3; l++) { float sc = l == 0 ? 2.1 : (l == 1 ? 3.7 : 6.3); vec2 q = p * sc + float(l) * 13.1, c = floor(q), f = fract(q) - 0.5;
@@ -33,7 +33,7 @@
             float ring = sin((r - ph * 0.42) * 44.0) * smoothstep(0.07, 0.0, abs(r - ph * 0.42)) * (1.0 - ph) * (1.0 - ph); acc += d / (r + 1e-4) * ring; }
           return acc; }`,
       fnormal: `{ vec2 g = vWP.xz; vec4 mk = texture2D(tMask, g / uGSize + 0.5);
-        float edge = smoothstep(uGSize * 0.5, uGSize * 0.46, max(abs(g.x), abs(g.y))); mk = mix(vec4(0.5, 0.0, 1.0, 0.0), mk, edge); float riv = smoothstep(0.3, 0.7, mk.a);
+        float edge = smoothstep(uGSize * 0.5, uGSize * 0.46, max(abs(g.x), abs(g.y))); mk = mix(g.y > uSea ? vec4(0.0, 1.0, 0.0, 1.0) : vec4(0.5, 0.0, 1.0, 0.0), mk, edge); float riv = smoothstep(0.3, 0.7, mk.a);
         vec4 cA = texture2D(map, g / 3.0), cM = texture2D(tMudA, g / 4.0), cG = texture2D(tGrassA, g / 4.0), oA = texture2D(roughnessMap, g / 3.0), oM = texture2D(tMudO, g / 4.0);
         vec3 nA = texture2D(normalMap, g / 3.0).xyz * 2.0 - 1.0, nM = texture2D(tMudN, g / 4.0).xyz * 2.0 - 1.0;
         float hb = smoothstep(-0.2, 0.2, (mk.g * 2.0 - 1.0) + (oM.a - oA.a) * 0.7 + 0.25 * (vn3(vec3(g * 0.9, 1.0)) - 0.5));

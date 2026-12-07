@@ -8,11 +8,11 @@
   L.build = (def) => {
     const R = MO.R, S = R.scene, b = new MO.Builder(), P = MO.phys;
     P.reset(); PR.lights.length = 0; PR.dry.length = 0; PR.fires.length = 0; PR.seed(def.seed || 6644);
-    MO.ground.build(def.paint, def.flow);
+    MO.ground.build(def.paint, def.flow, def.sea);
     L.def = def; L.posts = []; L.gates = []; L.targets = [];
     MO.lightBoxes = R.Q.name === 'low';      // (see lightBox in geo.js)
     def.build(b, L, MO.rng((def.seed || 6644) + 33));
-    PR.backdrop(b, def.backdrop || 118);
+    PR.backdrop(b, def.backdrop || 118, def.backdropSkip);      // backdropSkip(x, z): no far hills there (the sea)
     MO.lightBoxes = false;
     L.meshes = b.build(S, { chunk: 40 });
     P.add(b.colliders);
