@@ -318,7 +318,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .soon-kicker i{width:8px;height:8px;border-radius:50%;background:#FF3324;box-shadow:0 0 10px rgba(255,51,36,.85);animation:soon-blink 1.8s steps(1,end) infinite}
 @keyframes soon-blink{0%,55%{opacity:1}56%,100%{opacity:.25}}
 .soon h2{font-size:clamp(30px,3.8vw,50px);color:#F1F2F4;max-width:13ch}
-.soon-text{max-width:40ch;margin:16px 0 0;color:#A2A8B0}
+.soon-text{max-width:40ch;margin:16px 0 0;color:#A2A8B0;text-wrap:balance}
 .led{margin-top:clamp(24px,3.4vw,40px);max-width:500px}
 .led-head{margin-bottom:10px;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7A8088}
 .led-board{padding:10px;border-radius:10px;border:1px solid #1D2025;background:#020202;box-shadow:inset 0 0 26px rgba(255,40,30,.07)}
@@ -370,7 +370,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
   <header class="hero">
     <div class="hero-copy">
       <h1 class="hero-title">ASCoding</h1>
-      <!-- "experiments" is the name for the fun, random websites that are on the way; change the word here and in the third tab. -->
+      <!-- "experiments" is the name for the other sites that are on the way; change the word here and in the third tab. -->
       <p class="hero-sub"><b>Engineering</b>, <b>games</b>, <b>productivity</b> &amp; <b>experiments</b>.</p>
       <div class="hero-app">
         <button type="button" class="hm-btn go" id="getapp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.2l3.5-3.4M2.5 13.5h11"/></svg>Install app</button>
@@ -482,13 +482,13 @@ section#work{padding-top:clamp(36px,6vh,72px)}
             <span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Robotics</span><b>Applied Robotics</b><span>Circuit sheets for a two-wheel rover</span></span></a>
         </div>
       </div>
-      <!-- Experiments: the fun, random websites that aren't here yet. The globe and the countdown are drawn by the script at the bottom. -->
+      <!-- Experiments: the other sites that aren't here yet. The globe and the countdown are drawn by the script at the bottom. -->
       <div class="panel" id="panel-fun" role="tabpanel" aria-labelledby="tab-fun">
         <div class="soon">
           <div class="soon-copy">
-            <p class="soon-kicker"><i></i>Coming soon</p>
-            <h2>Cool, fun, random websites.</h2>
-            <p class="soon-text">The side projects that don't fit anywhere else. They're still being built, so there's nothing to open yet.</p>
+            <p class="soon-kicker"><i></i>Experiments</p>
+            <h2>Other sites coming soon.</h2>
+            <p class="soon-text">They're still being built, so there's nothing to open yet.</p>
             <div class="led">
               <div class="led-head">Countdown to <span id="ledYear">the new year</span></div>
               <div class="led-board"><canvas id="led" width="690" height="110" role="img" aria-label="Countdown to the new year"></canvas></div>
