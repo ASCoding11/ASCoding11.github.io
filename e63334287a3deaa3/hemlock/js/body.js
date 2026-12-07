@@ -50,7 +50,7 @@
   }
   // which piece of clothing a corner is on (Builder.gm, kept per corner; the shader's cloth.w): its folds, seams and
   // stitching are worked out from where it is in the bind pose (CLOTH_GLSL)
-  const G_TORSO = 1, G_SKIRT = 2, G_ARM = 3, G_LEG = 4, G_FOOT = 5, G_BELT = 6, G_SCARF = 7, G_COLLAR = 8, G_STRAP = 9, G_TAIL = 10, G_HOOD = 11, G_PACK = 12;
+  const G_TORSO = 1, G_SKIRT = 2, G_ARM = 3, G_LEG = 4, G_FOOT = 5, G_BELT = 6, G_SCARF = 7, G_COLLAR = 8, G_STRAP = 9, G_TAIL = 10, G_HOOD = 11, G_PACK = 12, G_GUARD = 13;
   // colour regions
   const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17;
 
@@ -333,8 +333,41 @@
       b.cap(rim[0], nr, TUNIC, W, b.centre(rim[1], nr), 0.003, 0.84); b.cap(rim[ns], nr, TUNIC, W, b.centre(rim[ns - 1], nr), 0.003, 0.84);
       b.gm = 0;
     }
-    // ---- a leather guard over the left shoulder
-    if (L.guard) b.blob([0.2, 1.47, 0], [0.082, 0.05, 0.086], q ? 8 : 5, q ? 14 : 8, BELT, [[CHEST, 1]], (p, dx, dy) => { if (dy < 0) p[1] *= 0.2; b.ct = dy < 0.12 ? 0.62 : 0.98 + 0.2 * dy; });
+    // ---- a leather guard over the left shoulder: two curved plates laid over the top and outside of the shoulder and
+    // the upper arm, the upper one overlapping the lower, each a few millimetres thick and flaring a little at its lower
+    // edge, with stitching along it (G_GUARD: the fraction of the garment code is how far down the plate a corner is,
+    // -0.4 to 0.4) and two rivets on the upper one; and a strap round the arm below them. Built round the arm as it
+    // lies in the bind pose (straight out along x, its top up) and moving with the upper arm, so when the arm hangs
+    // down they cover the outside of the shoulder.
+    if (L.guard) {
+      const W = [[UPL, 1]], A = L.arm, nu = q ? 12 : 6, nv = q ? 3 : 1;
+      // the arm's half thickness (up, forward) at s out from the shoulder joint, as its sections below
+      const AR = [[-0.04, 0.02], [-0.032, 0.039], [-0.017, 0.054], [0, 0.06], [0.03, 0.062], [0.07, 0.061], [0.12, 0.06], [0.17, 0.056]];
+      const ar = s => { for (let i = 0; i < AR.length - 1; i++) if (s <= AR[i + 1][0] || i === AR.length - 2) return lerp(AR[i][1], AR[i + 1][1], clamp((s - AR[i][0]) / (AR[i + 1][0] - AR[i][0]), 0, 1)) * A; };
+      const at = (s, ph, o) => { const r = ar(s) + o; return [0.185 + s, 1.44 + Math.cos(ph) * r, Math.sin(ph) * (r + 0.002)]; };
+      for (const [a, c, gap, PH] of [[0.045, 0.118, 0.008, 1.75], [-0.036, 0.062, 0.013, 2.0]]) {
+        const first = b.pos.length / 3, row = nu + 1, side = row * (nv + 1);
+        for (const th of [0, 0.004]) for (let j = 0; j <= nv; j++) {
+          const v = j / nv, sv = lerp(a, c, v), fl = 0.006 * v * v;
+          b.gm = G_GUARD + lerp(-0.4, 0.4, v);
+          for (let i = 0; i <= nu; i++) {
+            const u = i / nu * 2 - 1, ph = u * PH, p = at(sv, ph, gap + fl - th);
+            b.vert(p[0], p[1], p[2], BELT, W, th ? 0.55 : (0.8 + 0.2 * Math.cos(ph * 0.7)) * (j === nv ? 0.82 : 1));
+          }
+        }
+        const quad = (p0, p1, p2, p3) => b.idx.push(p0, p1, p2, p2, p1, p3);
+        for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const o = first + j * row + i; quad(o, o + row, o + 1, o + row + 1); quad(side + o + 1, side + o + row + 1, side + o, side + o + row); }
+        // its edges: top and bottom, then the two ends
+        for (let i = 0; i < nu; i++) { const t = first + i, d = first + nv * row + i; quad(side + t, t, side + t + 1, t + 1); quad(d, side + d, d + 1, side + d + 1); }
+        for (let j = 0; j < nv; j++) { const l = first + j * row, r = l + nu; quad(l, side + l, l + row, side + l + row); quad(side + r, r, side + r + row, r + row); }
+        b.gm = 0;
+        if (q && gap > 0.01) for (const ph of [-0.65, 0.65]) { const p = at(lerp(a, c, 0.42), ph, gap + 0.001); b.blob(p, [0.0055, 0.0055, 0.0055], 3, 6, METAL, W); }
+      }
+      b.gm = 0;
+      const sr = ar(0.146) + 0.004;
+      b.tube([[[0.185 + 0.134, 1.44, 0], [0, sr - 0.002, 0], [0, 0, sr], BELT, W, false, 0.6], [[0.185 + 0.137, 1.44, 0], [0, sr + 0.002, 0], [0, 0, sr + 0.004], BELT, W, false, 0.85],
+        [[0.185 + 0.155, 1.44, 0], [0, sr + 0.002, 0], [0, 0, sr + 0.004], BELT, W, false, 0.85], [[0.185 + 0.158, 1.44, 0], [0, sr - 0.002, 0], [0, 0, sr], BELT, W, false, 0.6]], q ? 12 : 8, 2);
+    }
     // ---- arms (built straight out to each side): a round shoulder, sleeve, forearm with a bracer or wraps, fist
     for (let sg = -1; sg <= 1; sg += 2) {
       const UP = sg < 0 ? UPR : UPL, FO = sg < 0 ? FOR : FOL, HA = sg < 0 ? HAR : HAL;
@@ -1116,6 +1149,13 @@
     '    float d = abs(k.w - 12.0) * 0.0425, al = p.y > 1.31 ? atan(p.z, p.y - 1.36) * 0.135 : atan(abs(p.x), p.z) * 0.15;',
     '    thr += clStitch(d - 0.0125, al, fw);',
     '    m *= 1.0 - 0.15 * smoothstep(0.011, 0.016, d);',
+    '  }',
+    // ---- a shoulder guard's plates: stitched along their lower edges (how far down a plate from the garment code's
+    // fraction; along it by the angle round the arm as it lies in the bind pose)
+    '  if (gm == 13) {',
+    '    float d = (0.4 - (k.w - 13.0)) * 0.09;',
+    '    thr += clStitch(d - 0.006, atan(p.z, p.y - 1.44) * 0.07, fw);',
+    '    m *= 1.0 - 0.12 * smoothstep(0.004, 0.0, d);',
     '  }',
     '  if (gm == 9) {',
     '    float x0 = sign(p.x) * pow(min(abs(p.x) / 0.172, 1.0), 1.25), d = abs(p.y - 1.238 + 0.222 * x0);',
