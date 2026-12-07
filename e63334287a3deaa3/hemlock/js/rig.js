@@ -808,7 +808,7 @@
   // own colour, so every animal, pack and quiver together cost a handful of draw calls.
   let sphIM, sphLoIM, cylIM, tapIM, nS = 0, nL = 0, nC = 0, nT = 0, _flash = 0, _lo = false;
   const CAP_S = 700, CAP_L = 2200, CAP_C = 1200, CAP_T = 1000;
-  const cDark = col(0x1a1614), cString = col(0xd8cfb8), cLeather = col(0x5a4630), cWhite = col(0xf4f1e8), cBelt = col(0x35261a), cLid = col(0x46331f), cLip = col(0x8f4d42), cBuckle = col(0xb9a26a);
+  const cDark = col(0x1a1614), cString = col(0xd8cfb8), cLeather = col(0x5a4630), cBelt = col(0x35261a), cLid = col(0x46331f), cShaft = col(0x8a6a44), cFeather = col(0xe6e0d2), cFeatherR = col(0x9a3b2c), cLip = col(0x8f4d42), cBuckle = col(0xb9a26a);
   const WHITE = new THREE.Color(1, 1, 1), _col = new THREE.Color();
   let _scene = null, _d2 = 0;
   Rig.build = function (scene) {
@@ -825,6 +825,10 @@
     }
   };
   const _mm = new THREE.Matrix4(), _x = V(), _y = V(), _z = V(), _c0 = V(), _c1 = V(), _c2 = V(), _c3 = V(), _off = V();
+  // the quiver's: its line and two ways square to it; an arrow's inner and outer ends, its own line and two ways square to that
+  const _qa = V(), _q1 = V(), _q2 = V(), _qi = V(), _qo = V(), _qd = V(), _qp = V(), _qq = V();
+  // where the arrows stand in the quiver's mouth (across it, and how much further out each stands)
+  const QUIV = [[0, 0, 0], [0.017, 0.009, 1], [-0.015, 0.011, -1], [0.005, -0.017, 0.5], [-0.012, -0.013, -0.5]];
   // a body hit this instant flashes pale for a moment
   const tint = c => _flash > 0.01 ? _col.copy(c).lerp(WHITE, _flash) : c;
   const shift = m => { const e = m.elements; e[12] += _off.x; e[13] += _off.y; e[14] += _off.z; return m; };
@@ -889,12 +893,29 @@
         _c0.copy(J.chest).addScaledVector(f.cf, -0.3).addScaledVector(f.cu, -0.06); ell(_c0, f.cr, f.cu, f.cf, 0.085, 0.07, 0.035, cBelt);
       }
     }
+    // ---- a quiver slung across the back, its mouth over the right shoulder: a leather case narrowing a little to its
+    // capped foot, a darker rim round the mouth (dark inside), and the ends of up to five arrows standing out of it,
+    // fanned a little, each a shaft with two crossed vanes and a dark nock
     if (c.arrowsN > 0 && near) {
-      _c0.copy(J.chest).addScaledVector(f.cf, -0.15 - (c.hasPack ? 0.11 : 0)).addScaledVector(f.cr, 0.13).addScaledVector(f.cu, 0.24);
-      _c1.copy(J.chest).addScaledVector(f.cf, -0.15 - (c.hasPack ? 0.11 : 0)).addScaledVector(f.cr, -0.08).addScaledVector(f.cu, -0.14);
-      limb(_c0, _c1, 0.04, cLeather);
+      const bk = -0.15 - (c.hasPack ? 0.11 : 0);
+      _c0.copy(J.chest).addScaledVector(f.cf, bk).addScaledVector(f.cr, 0.13).addScaledVector(f.cu, 0.24);
+      _c1.copy(J.chest).addScaledVector(f.cf, bk).addScaledVector(f.cr, -0.08).addScaledVector(f.cu, -0.14);
+      _qa.subVectors(_c0, _c1).normalize(); _q1.crossVectors(_qa, f.cf).normalize(); _q2.crossVectors(_qa, _q1);
+      taper(_c0, _c1, 0.043, cLeather);
+      _c2.copy(_c0).addScaledVector(_qa, -0.035); limb(_c2, _c0, 0.047, cBelt);
       _lo = true;
-      for (let i = 0; i < Math.min(3, c.arrowsN); i++) { _c2.copy(_c0).addScaledVector(f.cu, 0.05).addScaledVector(f.cr, 0.03 + (i - 1) * 0.02).addScaledVector(f.cf, (i - 1) * 0.015); ball(_c2, 0.014, cWhite); }
+      _c2.copy(_c0).addScaledVector(_qa, -0.012); ell(_c2, _q1, _qa, _q2, 0.041, 0.004, 0.041, cDark);
+      ell(_c1, _q1, _qa, _q2, 0.031, 0.012, 0.031, cBelt);
+      for (let i = 0, n = Math.min(QUIV.length, c.arrowsN); i < n; i++) {
+        const o = QUIV[i];
+        _qi.copy(_c0).addScaledVector(_qa, -0.06).addScaledVector(_q1, o[0]).addScaledVector(_q2, o[1]);
+        _qo.copy(_c0).addScaledVector(_qa, 0.15 + 0.012 * o[2]).addScaledVector(_q1, o[0] * 1.7).addScaledVector(_q2, o[1] * 1.7);
+        limb(_qi, _qo, 0.0045, cShaft);
+        _qd.subVectors(_qo, _qi).normalize(); _qp.crossVectors(_qd, _q2).normalize(); _qq.crossVectors(_qd, _qp);
+        _c2.copy(_qo).addScaledVector(_qd, -0.045);
+        ell(_c2, _qp, _qd, _qq, 0.011, 0.038, 0.0018, cFeather); ell(_c2, _qq, _qd, _qp, 0.011, 0.038, 0.0018, i % 2 ? cFeather : cFeatherR);
+        ball(_qo, 0.0055, cDark);
+      }
       _lo = false;
     }
     // ---- what they are holding
