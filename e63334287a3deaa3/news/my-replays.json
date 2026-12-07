@@ -1,0 +1,22 @@
+{
+  "kind": "feature",
+  "title": "My replays",
+  "tags": ["Replays", "Slipstream", "Boostball", "Driftfall"],
+  "items": [
+    "Your replay clips from Slipstream, Boostball and Driftfall are now kept in My replays, so you can watch them again later.",
+    "Open My replays from the games page, the phone version, or the clip panel after a race or match.",
+    "Play, save, share or delete any clip. Your newest 10 are kept, only on your own device, and nothing is uploaded."
+  ],
+  "link": { "text": "Open My replays", "href": "/e63334287a3deaa3/replays/" },
+  "es": {
+    "My replays": "Mis repeticiones",
+    "Replays": "Repeticiones",
+    "Slipstream": "Slipstream",
+    "Boostball": "Boostball",
+    "Driftfall": "Driftfall",
+    "Your replay clips from Slipstream, Boostball and Driftfall are now kept in My replays, so you can watch them again later.": "Tus clips de repetición de Slipstream, Boostball y Driftfall ahora se guardan en Mis repeticiones, para que los veas otra vez cuando quieras.",
+    "Open My replays from the games page, the phone version, or the clip panel after a race or match.": "Abre Mis repeticiones desde la página de juegos, la versión para celular o el panel del clip al terminar una carrera o partida.",
+    "Play, save, share or delete any clip. Your newest 10 are kept, only on your own device, and nothing is uploaded.": "Reproduce, guarda, comparte o borra cualquier clip. Se guardan tus 10 más nuevos, solo en tu dispositivo, y nada se sube.",
+    "Open My replays": "Abrir Mis repeticiones"
+  }
+}
