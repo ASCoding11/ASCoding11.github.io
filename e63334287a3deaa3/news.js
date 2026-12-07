@@ -94,6 +94,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-07', version: '2.27.1', title: 'Home page: simpler coming-soon card', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The Experiments tab on the home page now simply says other sites are coming soon.']},
     {date: '2026-12-07', version: '2.27', title: 'A brand-new home page', kind: 'feature',
      tags: ['Home page'], items: [
       'The home page has a new dark look, with the ASCoding name filling the first screen.',

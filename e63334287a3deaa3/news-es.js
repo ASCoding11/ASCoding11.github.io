@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Home page: simpler coming-soon card": "Página de inicio: tarjeta de próximamente más sencilla",
+    "Home page": "Página de inicio",
+    "The Experiments tab on the home page now simply says other sites are coming soon.": "La pestaña Experimentos de la página de inicio ahora dice simplemente que pronto llegarán otros sitios.",
     "A brand-new home page": "Una página de inicio totalmente nueva",
     "Home page": "Página de inicio",
     "The home page has a new dark look, with the ASCoding name filling the first screen.": "La página de inicio tiene un nuevo aspecto oscuro, con el nombre ASCoding llenando la primera pantalla.",
