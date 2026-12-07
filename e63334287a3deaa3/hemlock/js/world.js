@@ -1528,6 +1528,84 @@
     return m;
   }
   W.setBurn = function (slot, x, z, r, front, ux, uz) { burnU.uBurnA.value[slot].set(x, z, r, front); burnU.uBurnD.value[slot].set(ux, uz); };
+  // ------------------------------------------------------------------ what a flash flood leaves behind (arena.js drives it)
+  // The newest two floods, like the burns. A: the flood's circle (x, z, radius) and its high-water mark (y). B: the ground
+  // is still wet below `line` (shading off over the top 60 cm of it, so it dries from the high-water mark down, and the
+  // humps before the hollows), how wet (`str`, 0 to 1), how big the puddles left in the flat low spots are (`pud`, 0 none
+  // to 1 the biggest), and how plain the line of debris washed up at the high-water mark is (`strand`), which stays for
+  // the rest of the match, with pale silt below it once the ground has dried and the grass laid flat. The ground's shader
+  // and the ground cover's (cover.js) read them.
+  const wetU = W.wetU = {
+    uWetA: { value: [new THREE.Vector4(), new THREE.Vector4()] },
+    uWetB: { value: [new THREE.Vector4(-1e4, 0, 0, 0), new THREE.Vector4(-1e4, 0, 0, 0)] }
+  };
+  W.WET_GLSL = 'uniform vec4 uWetA[2]; uniform vec4 uWetB[2];';
+  W.setWet = function (slot, x, z, r, hw, line, str, pud, strand) { wetU.uWetA.value[slot].set(x, z, r, hw); wetU.uWetB.value[slot].set(line, str, pud, strand); };
+  // how wet the ground at (x, z) still is after a flood, 0 to 1 (rig.js: muddy boots)
+  W.wetAt = function (x, z) {
+    let k = 0;
+    for (let i = 0; i < 2; i++) {
+      const a = wetU.uWetA.value[i], b = wetU.uWetB.value[i];
+      if (a.z <= 0 || b.y <= 0 || (x - a.x) * (x - a.x) + (z - a.y) * (z - a.y) > a.z * a.z) continue;
+      k = Math.max(k, b.y * (1 - smooth(b.x - 0.6, b.x, W.h(x, z))));
+    }
+    return k;
+  };
+  // what a footstep at (x, z) sounds like: a splash in the shallows, a squelch on ground a flood has just left
+  W.stepSound = (x, z) => W.waterDepth(x, z) > 0.06 ? 'splash' : W.wetAt(x, z) > 0.35 ? 'squelch' : 'step';
+  // The ground shader's part, after the leaves and before the ponds' wet shores and the burns. Below the high-water mark
+  // the silt shows (pale, and only once dry); along it, a ragged line of dark soaked twigs and leaves with pale bits of
+  // dried froth; where it is still wet, the ground is darker and (hkPud, for after the lighting) has a sheen at a slant;
+  // and in the flat low spots the puddles are water, reflecting the sky like the ponds (W.WATER_GLSL), with the sun's glint.
+  const WET_FNS = [W.WET_GLSL,
+    'float hkH(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+    'float hkVN(vec2 p) {',
+    '  vec2 i = floor(p), f = fract(p);',
+    '  f = f * f * (3.0 - 2.0 * f);',
+    '  return mix(mix(hkH(i), hkH(i + vec2(1.0, 0.0)), f.x), mix(hkH(i + vec2(0.0, 1.0)), hkH(i + vec2(1.0, 1.0)), f.x), f.y);',
+    '}'].join('\n');
+  const WET_FRAG = [
+    '  float hkPud = 0.0;',
+    '  if (uWetA[0].z + uWetA[1].z > 0.0) {',
+    '    vec3 wUp = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);',
+    '    float wFlat = smoothstep(0.97, 0.995, dot(normal, wUp));',
+    '    float wob = 0.11 * sin(vBurnP.x * 0.83 + sin(vBurnP.y * 0.61) * 2.0) + 0.07 * sin(vBurnP.y * 1.9 + vBurnP.x * 0.47) + 0.035 * sin(vBurnP.x * 4.3 - vBurnP.y * 3.1);',
+    '    for (int i = 0; i < 2; i++) {',
+    '      vec4 wa = uWetA[i], wb = uWetB[i];',
+    '      vec2 wd = vBurnP - wa.xy;',
+    '      if (wa.z <= 0.0 || dot(wd, wd) > wa.z * wa.z) continue;',
+    '      float rim = 1.0 - smoothstep(wa.z - 5.0, wa.z, length(wd)), sb = vGroundY - wa.w + wob * 0.6;',
+    '      float wk = wb.y * rim * (1.0 - smoothstep(wb.x - 0.6, wb.x, vGroundY + wob));',
+    '      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.13, 0.115, 0.085), wb.w * rim * (1.0 - smoothstep(-0.2, 0.02, sb)) * (0.16 + 0.14 * hkVN(vBurnP * 0.7)) * (1.0 - wk));',
+    // (in clumps along the line, wider in places: soaked leaves and twigs, dark and mid brown, with bleached bits)
+    '      float bw = 0.75 + 0.8 * hkVN(vBurnP * 0.9 + 2.3), band = wb.w * rim * (1.0 - smoothstep(0.03 * bw, 0.17 * bw, abs(sb + 0.03)));',
+    '      if (band > 0.003) {',
+    '        float n1 = hkVN(vBurnP * 4.7), n2 = hkVN(vBurnP * 15.0 + 3.7), n3 = hkVN(vBurnP * 12.0 + 9.1);',
+    '        vec3 deb = mix(vec3(0.02, 0.016, 0.011), vec3(0.085, 0.064, 0.04), n2 * n2);',
+    '        deb = mix(deb, vec3(0.3, 0.27, 0.2), 0.9 * smoothstep(0.68, 0.74, n3));',
+    '        diffuseColor.rgb = mix(diffuseColor.rgb, deb, smoothstep(0.34, 0.56, band * (0.5 * n1 + 0.5 * n2 + 0.3)));',
+    '      }',
+    // (wet: darker, and a little richer in colour, with a sheen)
+    '      diffuseColor.rgb *= 1.0 - wk * vec3(0.36, 0.4, 0.46);',
+    '      hkPud = max(hkPud, 0.22 * wk * wk);',
+    '      if (wb.z > 0.001 && wFlat > 0.0) {',
+    '        float pn = 0.62 * hkVN(vBurnP * 0.29 + 5.1) + 0.38 * hkVN(vBurnP * 1.07 + 1.7), thr = mix(0.93, 0.6, wb.z);',
+    '        float pk = smoothstep(thr, thr + 0.04, pn) * wFlat * rim * (1.0 - smoothstep(wa.w - 1.5, wa.w - 0.5, vGroundY));',
+    '        diffuseColor.rgb *= 1.0 - 0.4 * pk;',
+    '        hkPud = max(hkPud, pk);',
+    '      }',
+    '    }',
+    '  }'].join('\n');
+  const WET_OUT = [
+    '  if (hkPud > 0.002) {',
+    '    vec3 pv = normalize(vViewPosition), pu = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), pg = vec3(0.0);',
+    '    #if NUM_DIR_LIGHTS > 0',
+    '      pg = directionalLights[0].color * pow(max(dot(reflect(-pv, pu), directionalLights[0].direction), 0.0), 900.0) * 3.0 * smoothstep(0.003, 0.03, dot(reflectedLight.directDiffuse, vec3(0.333)));',
+    '    #endif',
+    '    vec4 pw = hkWater(outgoingLight * 0.4, pg, 0.04 + 0.1 * hkPud, pu, pu, pv, pu, length(vViewPosition));',
+    '    outgoingLight = mix(outgoingLight, pw.rgb, pw.a);',
+    '  }',
+    '#include <opaque_fragment>'].join('\n');
   const tintOf = {}, charred = new Set(), charredB = new Set(), _tint = new THREE.Color();
   // k: 0 as it grew .. 1 burnt black (trunk, branches and what is left of the leaves)
   W.charTree = function (t, k) {
@@ -1544,11 +1622,11 @@
     b.charK = k;
     if (k > 0) charredB.add(b); else charredB.delete(b);
   };
-  // a new match: everything grows back
+  // a new match: everything grows back, and dries out
   W.clearBurn = function () {
     for (const t of Array.from(charred)) W.charTree(t, 0);
     for (const b of Array.from(charredB)) W.charBush(b, 0);
-    for (let i = 0; i < 2; i++) W.setBurn(i, 0, 0, 0, -1e4, 1, 0);
+    for (let i = 0; i < 2; i++) { W.setBurn(i, 0, 0, 0, -1e4, 1, 0); W.setWet(i, 0, 0, 0, 0, -1e4, 0, 0, 0); }
   };
   // ------------------------------------------------------------------ trees a gale brings down (arena.js drives it)
   // A tree is tipped about its foot toward (ux, uz) by ang radians from upright, all three of its drawn copies (full,
@@ -1606,13 +1684,15 @@
   // a bright line at the front
   function burnable(m) {
     m.onBeforeCompile = function (sh) {
-      Object.assign(sh.uniforms, burnU, litU);
+      Object.assign(sh.uniforms, burnU, litU, wetU, W.skyU);
       sh.vertexShader = 'varying vec2 vBurnP; varying float vGroundY;\n' + sh.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\n  { vec4 wp = modelMatrix * vec4(transformed, 1.0); vBurnP = wp.xz; vGroundY = wp.y; }');
-      sh.fragmentShader = 'varying vec2 vBurnP; varying float vGroundY;\n' + W.BURN_GLSL + '\n' + LIT_GLSL + '\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', [
+      sh.fragmentShader = 'varying vec2 vBurnP; varying float vGroundY;\n' + W.BURN_GLSL + '\n' + LIT_GLSL + '\n' + W.WATER_GLSL + '\n' + WET_FNS + '\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', [
         '#include <emissivemap_fragment>',
         // fallen leaves and needles under the trees (see litterPaint)
         LIT_FRAG,
+        // where a flood has been (see W.setWet)
+        WET_FRAG,
         // wet ground at the ponds' edges: darker for a hand's breadth above the water (with a ragged top) and under it
         // (only the ponds' shores are this low; the rest of the ground skips it)
         '  if (vGroundY < ' + (W.WATER_Y + 0.4).toFixed(2) + ') {',
@@ -1628,7 +1708,7 @@
         '    vec2 bo = vec2(fract(bh * 7.13), fract(bh * 13.71)) * 0.6 + 0.2;',
         '    float ember = step(0.86, bh) * smoothstep(0.2, 0.05, length(fract(bc) - bo)) * (0.5 + 0.5 * sin(uBurnT * 3.0 + bh * 50.0));',
         '    totalEmissiveRadiance += vec3(1.0, 0.2, 0.02) * (ember * burnK.y * 2.6 + burnK.z * 0.8);',
-        '  }'].join('\n'));
+        '  }'].join('\n')).replace('#include <opaque_fragment>', WET_OUT);
     };
     m.customProgramCacheKey = () => 'burnable';
     return m;

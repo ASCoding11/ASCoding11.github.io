@@ -1549,6 +1549,23 @@
     }
   };
 
+  // What a flood leaves behind, for the newest two (World.setWet): the ground it covered stays wet once the water has
+  // gone, drying from the high-water mark down over about two minutes (dark, with a sheen; boots get muddy there and
+  // footsteps squelch); puddles stay a while longer in the flat low spots, shrinking as they dry; and a line of
+  // washed-up twigs, leaves and froth stays at the high-water mark for the rest of the match, with pale silt below it
+  // and the grass laid flat the way the water drained. All from the event's own times, so every browser sees the same.
+  function wetMarks(t) {
+    let n = 0;
+    for (let i = events.length - 1; i >= 0 && n < 2; i--) {
+      const e = events[i];
+      if (e.kind !== 'flood' || !e.placed || t < e.ta || e.top == null) continue;
+      const lo = W.WATER_Y, hw = lo + (e.top - lo) * (t < e.te - 14 ? floodK(e, t) : 1), dry = smooth(e.te + 8, e.te + 130, t);
+      W.setWet(n++, e.x, e.z, e.r, hw, lo + 0.15 + (hw - lo) * (1 - dry), 1 - smooth(e.te + 110, e.te + 150, t),
+        smooth(e.te - 3, e.te + 2, t) * (1 - smooth(e.te + 40, e.te + 210, t)), smooth(e.te - 12, e.te - 5, t));
+    }
+    for (; n < 2; n++) W.setWet(n, 0, 0, 0, 0, -1e4, 0, 0, 0);
+  }
+
   // ------------------------------------------------------------------ a supply crate
   // Not a danger: a crate of good gear that comes down from high above under a striped canopy, drifting in on the wind
   // and swinging a little, onto a ring of light that marks the spot. It lands at ts (anyone right underneath is
@@ -2104,6 +2121,7 @@
     if (!live) for (const e of events) if (e.m) for (const k in e.m) e.m[k].visible = false;
     if (live) {
       for (let i = 0; i < events.length; i++) { const e = events[i]; if (e.placed && (!e.done || e.m) && t >= e.ta) KIND[e.kind].draw(e, t, cam); }
+      wetMarks(t);
       // where lightning has been: blasted black ground, smoking for a moment
       for (let i = 0; i < scorch.length; i++) {
         const s = scorch[i], age = t - s.t0;

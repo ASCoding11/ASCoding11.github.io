@@ -379,8 +379,8 @@
   }
 
   // Dirt, built up over a match (body.js shows it), in c.dirt: [0] mud up the boots and trouser legs with every step on
-  // the ground, a little on dry ground and much faster on wet (the edges of the ponds, the shallows, out in a
-  // stormfront's rain); [1] the knees and hands, from going about crouched, kneeling, climbing and picking things up;
+  // the ground, a little on dry ground and much faster on wet (the edges of the ponds, the shallows, ground a flood has
+  // just left, out in a stormfront's rain); [1] the knees and hands, from going about crouched, kneeling, climbing and picking things up;
   // [2] all over, from sleeping on the ground, hard landings, being knocked flat and the fall when dying. A swim washes nearly all of it off in a
   // few seconds, wading the boots, and rain a little. Each creeps toward 1 and never past it. Only for show, and worked
   // out in every browser from what it can see, like the soaking.
@@ -390,7 +390,7 @@
       c.mudT = 0.5;
       const W = HK.World;
       c.wade = W.levelAt(c.pos.x, c.pos.z) - W.h(c.pos.x, c.pos.z);      // how deep the water is (below 0: how far above it)
-      c.mudK = (1 + 4 * smooth(-0.5, -0.12, c.wade)) * (1 + 3 * c.rainK);
+      c.mudK = (1 + 4 * Math.max(smooth(-0.5, -0.12, c.wade), 0.8 * W.wetAt(c.pos.x, c.pos.z))) * (1 + 3 * c.rainK);
     }
     const mud = c.mudK, alive = c.alive;
     const step = alive && c.grounded && !c.climb && !c.swimming && !c.onPlat ? Math.hypot(c.vel.x, c.vel.z) * dt : 0;

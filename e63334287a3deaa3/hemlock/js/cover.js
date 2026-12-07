@@ -6,7 +6,7 @@
  * or two is re-placed per step and nothing is ever created or destroyed. What grows in a cell (and whether anything
  * does) comes from a hash of the cell, so the same meadow is there every time you walk back.
  * Blades sway in the wind and shrink away toward the edge of the patch (done in the vertex shader), so there is no
- * hard line where the grass stops. Where a wildfire has passed they are burnt down to black stubble (same shader). Purely decoration: nothing here affects play, and the Fast graphics setting skips it.
+ * hard line where the grass stops. Where a wildfire has passed they are burnt down to black stubble, and where a flood has been they lie flat (same shader). Purely decoration: nothing here affects play, and the Fast graphics setting skips it.
  */
 (function () {
   'use strict';
@@ -22,8 +22,8 @@
     const uR = { value: radius };
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uTime = uTime; sh.uniforms.uR = uR;
-      Object.assign(sh.uniforms, W.burnU, W.galeU);
-      sh.vertexShader = 'uniform float uTime;\nuniform float uR;\n' + W.BURN_GLSL + '\n' + W.GALE_GLSL + '\n' + sh.vertexShader.replace('#include <begin_vertex>', [
+      Object.assign(sh.uniforms, W.burnU, W.galeU, W.wetU);
+      sh.vertexShader = 'uniform float uTime;\nuniform float uR;\n' + W.BURN_GLSL + '\n' + W.GALE_GLSL + '\n' + W.WET_GLSL + '\n' + sh.vertexShader.replace('#include <begin_vertex>', [
         '#include <begin_vertex>',
         '#ifdef USE_INSTANCING',
         '  vec3 ip = vec3(instanceMatrix[3].x, instanceMatrix[3].y, instanceMatrix[3].z);',
@@ -38,6 +38,22 @@
         '  transformed.z += cos(uTime * 1.4 + ip.x * 0.21 - ip.z * 0.33) * ' + (sway * 0.7).toFixed(3) + ' * hh * hh;',
         // flattened by a gale (arena.js)
         '  { mat3 gm = mat3(instanceMatrix); vec2 gw = uGaleD * galeAt(ip.xz) * ' + (sway * 2.4).toFixed(3) + ' * hh * hh; transformed += transpose(gm) * vec3(gw.x, 0.0, gw.y) / dot(gm[0], gm[0]); }',
+        // laid flat where a flood has been (world.js, W.setWet), pointing the way the water drained, and dulled by silt
+        '  { float fk = 0.0; vec2 fv = vec2(0.0);',
+        '    for (int i = 0; i < 2; i++) {',
+        '      if (uWetA[i].z <= 0.0) continue;',
+        '      vec2 fd = uWetA[i].xy - ip.xz; float fl = length(fd);',
+        '      if (fl > uWetA[i].z) continue;',
+        '      float k = uWetB[i].w * (0.45 + 0.55 * uWetB[i].y) * (1.0 - smoothstep(uWetA[i].w - 0.3, uWetA[i].w + 0.02, ip.y)) * (1.0 - smoothstep(uWetA[i].z - 5.0, uWetA[i].z, fl));',
+        '      if (k > fk) { fk = k; fv = fd / max(fl, 0.01); }',
+        '    }',
+        '    if (fk > 0.0) {',
+        '      mat3 gm = mat3(instanceMatrix);',
+        '      transformed += transpose(gm) * vec3(fv.x, 0.0, fv.y) * hh * 1.1 * fk / dot(gm[0], gm[0]);',
+        '      transformed.y *= 1.0 - 0.72 * fk;',
+        '      vColor.rgb = mix(vColor.rgb, vec3(dot(vColor.rgb, vec3(0.3, 0.5, 0.2))) * vec3(1.05, 0.98, 0.82), 0.45 * fk);',
+        '    }',
+        '  }',
         '#endif'].join('\n'));
       // both faces of a blade are lit from above (three.js would otherwise flip the normal on the back and darken it)
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n  normal = normalize(vNormal);');
