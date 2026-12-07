@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* PREVIEW GATE. Open to everyone since December 2026 (IV_PREVIEW = false). Set it back to true to make the game a
-   private preview again: it then runs only in a browser that holds the preview flag (sessionStorage or localStorage
-   'ironveil:preview' = '1'); without the flag the page shows "Not available yet" and loads none of the game's scripts
-   (nor the play-time counting). This is page-only gating, like the site's other hidden features: anyone who reads the
-   source can set the flag. It is not security. */
-window.IV_PREVIEW = false;
+/* PREVIEW GATE. While IV_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'ironveil:preview' = '1', set by the "Midnight Ops (preview)" button on
+   the admin page). Without the flag the page shows "Not available yet" and loads none of the game's scripts. Set it
+   to false to open the game to everyone (the play-time counting below then loads too). It was open for an hour on
+   7 December 2026 and went back to preview for a last play-through. This is page-only gating, like the site's other
+   hidden features: anyone who reads the source can set the flag. It is not security. */
+window.IV_PREVIEW = true;
 (function () {
   if (!window.IV_PREVIEW) return;
   var ok = false;
