@@ -1179,5 +1179,51 @@
     return { group: group, r: 0, h: 2.5, my: 2.7, blow: () => { group.visible = true; }, mend: () => { group.visible = false; } };
   };
 
+  // ---- mission 8: the château
+  /* the general's safe: a steel box of riveted plates on a walnut plinth, its door (hinged on the left as you face it)
+     with a dial, a handle and two hinges, the front toward local +z. The charge blows the door open: it swings back
+     past square and the safe smokes for a while. Inside, a shelf (the plans sit on it: see papers) and bundles of
+     paper above. */
+  PR.target.safe = (t) => {
+    const group = new THREE.Group(), door = new THREE.Group(), b = new MO.Builder(), d = new MO.Builder(), W = 0.9, H = 1.3, D = 0.72, Y = 0.12, th = 0.06;
+    b.box('walnut', W + 0.06, Y, D + 0.06, 0, Y / 2, 0, { ch: 0.015, col: 0.6 });
+    const G = [0.62, 0.78, 0.66];      // the safe's paint: a deep green
+    b.box('paint_dark', W, th, D, 0, Y + th / 2, 0, { ch: 0.01, col: G }); b.box('paint_dark', W, th, D, 0, Y + H - th / 2, 0, { ch: 0.02, col: G });
+    for (const s of [-1, 1]) b.box('paint_dark', th, H, D, s * (W - th) / 2, Y + H / 2, 0, { ch: 0.02, col: G });
+    b.box('paint_dark', W, H, th, 0, Y + H / 2, -(D - th) / 2, { ch: 0.01, col: G });
+    b.box('void', W - 2 * th, H - 2 * th, 0.01, 0, Y + H / 2, -(D - th) / 2 + th / 2 + 0.006, { ch: 0 });      // the dark inside
+    b.box('steel', W - 2 * th, 0.04, D - th - 0.04, 0, 0.5, 0, { ch: 0, col: 0.4 }); b.box('steel', W - 2 * th, 0.03, D - th - 0.04, 0, 0.98, 0, { ch: 0, col: 0.4 });
+    for (let i = 0; i < 3; i++) b.box('silk', 0.22, 0.16 - i * 0.03, 0.3, -0.2 + i * 0.2, 1.08 - i * 0.015, -0.04, { ch: 0.004, col: [1.25, 1.2, 1.0].map((v) => v * (0.8 + i * 0.1)) });
+    for (const s of [-1, 1]) for (let k = 0; k < 6; k++) b.cyl('steel', 0.012, 0.012, 0.01, s * (W / 2 + 0.003), Y + 0.12 + k * 0.21, 0.28, { rz: PI / 2, seg: 6, col: 0.6 });
+    b.build(group, { dynamic: true });
+    // the door, drawn from its hinge: the plate, a raised panel, the dial with its ring of marks, the handle, the hinges
+    d.box('paint_dark', W, H, 0.08, W / 2, H / 2, 0.04, { ch: 0.02, col: G }); d.box('paint_dark', W - 0.16, H - 0.16, 0.02, W / 2, H / 2, 0.09, { ch: 0.008, col: G.map((v) => v * 1.15) });
+    for (const [w, h, x, y] of [[W - 0.24, 0.012, W / 2, 0.12], [W - 0.24, 0.012, W / 2, H - 0.12], [0.012, H - 0.24, 0.12, H / 2], [0.012, H - 0.24, W - 0.12, H / 2]]) d.box('brass', w, h, 0.006, x, y, 0.1, { ch: 0, col: 0.8 });
+    d.cyl('steel', 0.09, 0.1, 0.05, W / 2, H * 0.62, 0.12, { rx: PI / 2, seg: 18, col: 0.85 }); d.cyl('brass', 0.03, 0.03, 0.06, W / 2, H * 0.62, 0.15, { rx: PI / 2, seg: 10 });
+    for (let k = 0; k < 12; k++) { const a = k / 12 * PI * 2; d.box('brass', 0.008, 0.02, 0.006, W / 2 + Math.cos(a) * 0.115, H * 0.62 + Math.sin(a) * 0.115, 0.1, { ch: 0, rz: a }); }
+    d.cyl('steel', 0.02, 0.02, 0.07, W * 0.78, H * 0.45, 0.13, { rx: PI / 2, seg: 8 }); d.box('steel', 0.03, 0.2, 0.03, W * 0.78, H * 0.45 - 0.08, 0.17, { ch: 0.01 });
+    d.box('brass', 0.2, 0.08, 0.008, W / 2, H * 0.84, 0.1, { ch: 0.003, col: 0.8 });      // a plain brass plate (nothing written on it)
+    for (const y of [0.2, H - 0.2]) d.cyl('steel_dark', 0.035, 0.035, 0.18, 0, y, 0.05, { seg: 10 });
+    d.build(door, { dynamic: true });
+    door.position.set(-W / 2, Y, D / 2); group.add(door);
+    let smokeT = 0;
+    return { group: group, r: 0.5, h: Y + H + 0.03, my: 2.0,
+      blow: (instant) => { door.rotation.y = -2.0; PR.darken(door, 0.35); smokeT = instant ? 0 : 9; },
+      mend: () => { door.rotation.y = 0; PR.undarken(door); smokeT = 0; },
+      update: (dt) => { if (smokeT <= 0) return; smokeT -= dt; if (Math.random() < dt * 9) { const a = t.ry || 0, fx = Math.sin(a), fz = Math.cos(a);
+        MO.fx.smoke.add({ x: t.x + fx * 0.45, y: 0.8, z: t.z + fz * 0.45, vx: fx * 0.4 + (Math.random() - 0.5) * 0.2, vy: 0.5, vz: fz * 0.4 + (Math.random() - 0.5) * 0.2, life: 3, size: 0.25, grow: 0.6, r: 0.11, g: 0.105, b: 0.1, a: 0.3 * Math.min(1, smokeT / 3), drag: 0.6, fade: 1 }); } } };
+  };
+  /* papers to take: a leather dispatch case with its strap (t.py: the height it lies at), or, with t.flat, a buff folder of
+     maps tied with tape and a rolled map beside it. Taking them hides them. */
+  PR.target.papers = (t) => {
+    const group = new THREE.Group(), b = new MO.Builder(), y = t.py || 0;
+    if (t.flat) { b.box('canvas', 0.36, 0.025, 0.5, 0, y + 0.0125, 0, { ch: 0.004, col: [1.45, 1.3, 0.85], ry: 0.2 }); b.box('silk', 0.33, 0.012, 0.47, 0.01, y + 0.03, 0.01, { ch: 0.002, ry: 0.15, col: 1.3 });
+      b.box('paint_red', 0.37, 0.034, 0.03, 0, y + 0.017, 0, { ch: 0, ry: 0.2 }); b.cyl('silk', 0.035, 0.035, 0.6, 0.28, y + 0.035, -0.05, { rx: PI / 2, ry: -0.4, seg: 8, col: [1.3, 1.25, 1.0] }); }
+    else { b.box('leather', 0.42, 0.09, 0.3, 0, y + 0.045, 0, { ch: 0.02, col: [0.75, 0.48, 0.3] }); b.box('leather', 0.42, 0.02, 0.18, 0, y + 0.095, 0.07, { ch: 0.008, col: [0.68, 0.42, 0.26] });
+      b.box('brass', 0.05, 0.03, 0.02, 0, y + 0.08, 0.155, { ch: 0.004 }); b.box('leather_dark', 0.03, 0.006, 0.34, 0.12, y + 0.094, 0, { ch: 0 }); b.box('leather_dark', 0.03, 0.006, 0.34, -0.12, y + 0.094, 0, { ch: 0 }); }
+    b.build(group, { dynamic: true, ao: false, cast: false });
+    return { group: group, r: 0, h: 0, my: y + 1.0, blow: () => { group.visible = false; }, mend: () => { group.visible = true; } };
+  };
+
   void jit;
 })();

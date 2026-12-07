@@ -127,8 +127,9 @@
     for (const k of marks) { const m = k.m; if (m.hide) continue; const dx = m.x - P.pos.x, dz = m.z - P.pos.z, brg = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360; let rel = brg - heading; if (rel > 180) rel -= 360; if (rel < -180) rel += 360;
       cm.push({ x: w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, t: m.label + ' ' + Math.round(Math.hypot(dx, dz)) + 'm' }); }
     cm.sort((a, b) => a.x - b.x); cctx.fillStyle = '#d9ad4e'; cctx.font = '700 11px "Barlow Condensed", sans-serif';
-    let px0 = -1e9, row = 0; for (const c of cm) { row = c.x - px0 < 56 ? 1 - row : 0; px0 = c.x;     // labels that would overlap take turns on two rows
-      cctx.save(); cctx.translate(c.x, 31); cctx.rotate(Math.PI / 4); cctx.fillRect(-3, -3, 6, 6); cctx.restore(); cctx.fillText(c.t, c.x, 43 + row * 12); }
+    const ends = [-1e9, -1e9]; for (const c of cm) {      // each label on the first of two rows it fits on, kept inside the strip; one that fits on neither keeps only its diamond
+      const tw = cctx.measureText(c.t).width, tx = MO.clamp(c.x, tw / 2 + 1, w - tw / 2 - 1), l = tx - tw / 2, row = ends[0] + 5 <= l ? 0 : ends[1] + 5 <= l ? 1 : -1;
+      cctx.save(); cctx.translate(c.x, 31); cctx.rotate(Math.PI / 4); cctx.fillRect(-3, -3, 6, 6); cctx.restore(); if (row >= 0) { ends[row] = tx + tw / 2; cctx.fillText(c.t, tx, 43 + row * 12); } }
     for (const k of marks) { const m = k.m; if (m.hide) { k.d.style.display = 'none'; continue; }
       const dx = m.x - P.pos.x, dz = m.z - P.pos.z, dist = Math.hypot(dx, dz);
       v.set(m.x, m.y || 1.6, m.z).project(cam); const behind = v.z > 1;
