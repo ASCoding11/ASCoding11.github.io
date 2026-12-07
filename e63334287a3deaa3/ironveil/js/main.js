@@ -149,9 +149,10 @@
   window.__mo = { MO: MO, step: (n) => { for (let i = 0; i < n; i++) frame(performance.now(), true); }, deploy: deploy, pause: pause, tp: (x, z, yaw) => { MO.player.pos.set(x, 0, z); if (yaw !== undefined) MO.player.yaw = yaw; }, state: () => M.state,
     reach: () => { const L = MO.level, Ph = MO.phys, s = L.spawn, bad = [], ok = (ax, az, x, z) => { const p = Ph.path(ax, az, x, z), e = p && p[p.length - 1]; return !!e && Math.hypot(e.x - x, e.z - z) < 1.5; };
       L.targets.forEach((t) => { const r = (t.reach || 2.6) - 0.3; let q = null;        // somewhere to stand at the target, with a clear view of it, that you can walk to from the start
-        for (let k = 0; k < 16 && !q; k++) { const a = k / 16 * 6.283, x = t.x + Math.cos(a) * r, z = t.z + Math.sin(a) * r; if (Ph.walkable(x, z) && M.clear(t, x, (t.y0 || 0) + 1.66, z) && ok(s.x, s.z, x, z)) q = [x, z]; }
+        if ((t.y0 || 0) > 1) { if (t.foot && Ph.walkable(t.foot.x, t.foot.z) && ok(s.x, s.z, t.foot.x, t.foot.z)) q = [t.foot.x, t.foot.z]; }      // up on a floor the grid doesn't know (a roof): the foot of the way up instead
+        else for (let k = 0; k < 16 && !q; k++) { const a = k / 16 * 6.283, x = t.x + Math.cos(a) * r, z = t.z + Math.sin(a) * r; if (Ph.walkable(x, z) && M.clear(t, x, (t.y0 || 0) + 1.66, z) && ok(s.x, s.z, x, z)) q = [x, z]; }
         if (!q) { bad.push('target ' + t.id); return; }
-        if (t.cp && (!Ph.walkable(t.cp.x, t.cp.z) || Ph.blocked(t.cp.x, 0, t.cp.z, 0.34, 1.78) || !ok(q[0], q[1], t.cp.x, t.cp.z))) bad.push('checkpoint ' + t.id);
+        if (t.cp && !(t.cp.y > 1) && (!Ph.walkable(t.cp.x, t.cp.z) || Ph.blocked(t.cp.x, 0, t.cp.z, 0.34, 1.78) || !ok(q[0], q[1], t.cp.x, t.cp.z))) bad.push('checkpoint ' + t.id);
         if (!ok(q[0], q[1], L.exit.x, L.exit.z)) bad.push('exit from ' + t.id); L.gates.forEach((g, j) => { if (!ok(g.x, g.z, q[0], q[1])) bad.push('gate ' + j + ' to ' + t.id); }); });
       return bad; } };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot); else boot();

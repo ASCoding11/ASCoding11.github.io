@@ -142,6 +142,27 @@
     'You are down and in one piece. Good. The battery in that hamlet is cutting the second wave to bits.': 'Aterrizaste entero. Bien. La batería de esa aldea está haciendo pedazos a la segunda oleada.',
     'Three guns: the farmyard, the orchard, and one by the church. Put a charge on each. Go quiet if you can.': 'Tres cañones: el corral, el huerto y uno junto a la iglesia. Pon una carga en cada uno. Ve en silencio si puedes.',
     'That is all three. Rally at the wayside cross, north end of the lane. Move!': 'Ya son los tres. Reúnete en la cruz del camino, al norte del sendero. ¡Muévete!',
-    'One gun down. They know you are here now. Keep moving.': 'Un cañón menos. Ya saben que estás aquí. No te detengas.', 'Two down. One more and the sky is ours.': 'Van dos. Uno más y el cielo es nuestro.'
+    'One gun down. They know you are here now. Keep moving.': 'Un cañón menos. Ya saben que estás aquí. No te detengas.', 'Two down. One more and the sky is ours.': 'Van dos. Uno más y el cielo es nuestro.',
+    // ---- mission 6, The Battery
+    'The Battery': 'La batería', 'Normandy, 9 June 1944': 'Normandía, 9 de junio de 1944', 'Normandy, France. 9 June 1944, 03:10': 'Normandía, Francia. 9 de junio de 1944, 03:10',
+    'Four big guns in the dunes are still shelling the beach. A charge on each breech, then the flare from the post on the point so the ships know.': 'Cuatro cañones grandes en las dunas siguen bombardeando la playa. Una carga en cada recámara y luego la bengala desde el puesto de la punta, para que los barcos lo sepan.',
+    'Boat': 'Lancha', 'Get down to the boat on the beach': 'Baja a la lancha de la playa', 'Command post': 'Puesto de mando', 'Gun 1': 'Cañón 1', 'Gun 2': 'Cañón 2', 'Gun 3': 'Cañón 3', 'Gun 4': 'Cañón 4',
+    'Fire-control post': 'Puesto de tiro', 'Flare': 'Bengala', 'Sap': 'Zapa', 'Coxswain': 'Timonel', 'Hold to fire the flare': 'Mantén para disparar la bengala',
+    'Get through the wire into the trench line': 'Cruza la alambrada hasta la línea de trincheras', 'Get into the command post at the west end of the trench': 'Entra en el puesto de mando, al oeste de la trinchera',
+    'Wreck the four guns': 'Destroza los cuatro cañones', 'Fire the flare from the roof of the post on the point': 'Dispara la bengala desde el tejado del puesto de la punta', 'Hold the roof until the ships have the range': 'Aguanta en el tejado hasta que los barcos afinen el tiro',
+    'Four guns in the dunes, and every one of them has the beach in range. The ships come back at first light.': 'Cuatro cañones en las dunas, y todos alcanzan la playa. Los barcos vuelven al amanecer.',
+    'There is a sap through the wire west of the gate. Down it into the trench line, along to the command post at the west end, and into the gallery under the guns.': 'Hay una zapa que cruza la alambrada al oeste de la puerta. Bájala hasta la línea de trincheras, sigue hasta el puesto de mando del extremo oeste y entra en la galería que pasa bajo los cañones.',
+    'Hear that? Every round from those guns lands on the beach.': '¿Lo oyes? Cada disparo de esos cañones cae en la playa.',
+    'In. The command post is at the west end of the trench line. Quietly, if we can.': 'Dentro. El puesto de mando está en el extremo oeste de la línea de trincheras. En silencio, si se puede.',
+    'The gallery runs under the whole battery, with a branch to the back of each gun. One charge on every breech.': 'La galería pasa bajo toda la batería, con un ramal hasta la parte trasera de cada cañón. Una carga en cada recámara.',
+    'They have seen us. The whole battery is awake now: keep moving.': 'Nos han visto. Toda la batería está despierta: no te pares.',
+    'Machine gun at the east end of the gallery! Keep to the trolleys and the doorways.': '¡Ametralladora al fondo este de la galería! Pégate a las carretillas y a las puertas.',
+    'One. They will come down the gallery at us from both ends now.': 'Uno. Ahora vendrán por la galería desde los dos extremos.', 'Two. Keep going east.': 'Dos. Sigue hacia el este.', 'Three down, one to go.': 'Van tres, queda uno.',
+    'That is all four! Out of the east end, up onto the post on the point, and fire the flare from its roof.': '¡Ya son los cuatro! Sal por el extremo este, sube al puesto de la punta y dispara la bengala desde su tejado.',
+    'Flare is up! Now hold that roof. The ships need a minute to find the range.': '¡Bengala arriba! Ahora aguanta en ese tejado. Los barcos necesitan un minuto para afinar el tiro.',
+    'Here they come, up the road from the village!': '¡Ahí vienen, por la carretera del pueblo!', 'More of them, along the trench line this time.': 'Vienen más, esta vez por la línea de trincheras.', 'Last push. Hold on!': 'Último empuje. ¡Aguanta!',
+    'There! The ships have found them. Keep your head down.': '¡Ahí! Los barcos les han dado. Agacha la cabeza.', 'That broke them. Down to the beach: the boat is in!': 'Eso los ha roto. Baja a la playa: ¡la lancha ha llegado!',
+    'In! Get in, we are going!': '¡Dentro! ¡Sube, que nos vamos!', 'You go back in from the fields.': 'Vuelves a entrar desde los campos.',
+    'The guns on the point never fired again. At first light the supply ships came in under the dunes.': 'Los cañones de la punta no volvieron a disparar. Al amanecer, los barcos de suministros llegaron al pie de las dunas.'
   });
 })();
