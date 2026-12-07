@@ -1459,7 +1459,7 @@
   }
   // how far up it is (0 to 1): a fifth of the way while the warning lasts, the rest over the next 16 s; down again
   // over the last 14. The whirlpool spins up once the water is nearly in, and dies away before it drains.
-  const cPond = col(0x3a7c92), cFlood = col(0x52705f);
+  const cFlood = col(0x52705f);
   function floodGround(e) {
     const g = floodMesh.geometry, p = g.attributes.position, gr = g.attributes.ground;
     for (let i = 0; i < p.count; i++) gr.array[i] = W.h(e.x + p.getX(i) * e.r, e.z + p.getZ(i) * e.r);
@@ -1525,7 +1525,7 @@
       const lvl = W.WATER_Y + (e.top - W.WATER_Y) * k, dip = e.dipMax * wk * k, fm = floodMesh.material, u = fm.userData.u;
       if (floodMesh.userData.ev !== e) floodGround(e);
       floodMesh.visible = true;
-      fm.color.copy(cPond).lerp(cFlood, smooth(0.05, 0.6, k));
+      fm.color.copy(W.waterCol).lerp(cFlood, smooth(0.05, 0.6, k));
       floodMesh.position.set(e.x, lvl, e.z); floodMesh.scale.set(e.r, 1, e.r);
       u.uDip.value = dip; u.uEye.value = e.eye / e.r; u.uWr.value = e.wr / e.r; u.uK.value = wk; u.uT.value = t - e.ta; u.uDetail.value = lowQ() ? 0 : 1;
       floodRip.repeat.set(e.r / 5.3, e.r / 5.3); floodRip.offset.copy(W.ripple.offset);
@@ -1978,7 +1978,7 @@
     const fm = new THREE.MeshPhongMaterial({ color: cFlood.clone(), specular: col(0xcfe0e8), shininess: 110, transparent: true, opacity: 0.9, depthWrite: false, normalMap: floodRip, normalScale: new THREE.Vector2(0.2, 0.2) });
     const fu2 = fm.userData.u = { uDip: { value: 0 }, uEye: { value: 0.1 }, uWr: { value: 0.5 }, uK: { value: 0 }, uT: { value: 0 }, uDetail: { value: 1 } };
     fm.onBeforeCompile = sh => {
-      Object.assign(sh.uniforms, fu2);
+      Object.assign(sh.uniforms, fu2, W.skyU);
       const funnel = 'float fd2 = dot(position.xz, position.xz), fe2 = uEye * uEye, fc0 = fe2 / (1.0 + fe2);';
       sh.vertexShader = 'uniform float uDip; uniform float uEye; attribute float ground; varying vec2 vFl; varying float vDepth;\n' + sh.vertexShader
         .replace('#include <beginnormal_vertex>', [
@@ -1994,15 +1994,16 @@
       sh.fragmentShader = 'uniform float uK; uniform float uT; uniform float uEye; uniform float uWr; uniform float uDetail; varying vec2 vFl; varying float vDepth;\n' + sh.fragmentShader
         .replace('#include <common>', [
           '#include <common>',
+          W.WATER_GLSL,
           // value noise that wraps round every P cells in x (x goes round the whirlpool)
           'float fh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
           'float fpn(vec2 p, float P) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); float x0 = mod(i.x, P), x1 = mod(i.x + 1.0, P);',
           '  return mix(mix(fh(vec2(x0, i.y)), fh(vec2(x1, i.y)), f.x), mix(fh(vec2(x0, i.y + 1.0)), fh(vec2(x1, i.y + 1.0)), f.x), f.y); }'].join('\n'))
         .replace('#include <color_fragment>', [
           '#include <color_fragment>',
-          'float hkFoam = 0.0;',
+          'float hkFoam = 0.0, hkHole = 0.0, hkD = length(vFl);',
           '{',
-          '  float d = length(vFl), A = atan(vFl.y, vFl.x) / 6.2831853, ld = log(max(d, 0.004));',
+          '  float d = hkD, A = atan(vFl.y, vFl.x) / 6.2831853, ld = log(max(d, 0.004));',
           '  float w = uK * smoothstep(uWr, uWr * 0.3, d); w *= w;',
           // the arms: three broad ones and eight fine ones, winding in to the eye and turning with the current, each
           // broken up along its length (by noise that drifts slowly along it)
@@ -2025,16 +2026,22 @@
           '    hkFoam = clamp(hkFoam * mix(1.0, 0.3 + fpn(vec2(A * 384.0 - uT * 4.4, ld * 88.0 - uT * 7.0), 384.0), fine), 0.0, 1.0);',
           '  }',
           // the eye: a dark hole
-          '  float hole = uK * (1.0 - smoothstep(uEye * 0.35, uEye * 1.1, d));',
+          '  hkHole = uK * (1.0 - smoothstep(uEye * 0.35, uEye * 1.1, d));',
           // the water between the arms darker, so the swirl shows even where there is no foam
           '  diffuseColor.rgb *= 1.0 - 0.16 * w * (0.5 - 0.5 * cos(6.2831853 * p1));',
           '  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.8, 0.84, 0.82), hkFoam * 0.85);',
-          '  diffuseColor.rgb *= 1.0 - 0.8 * hole;',
-          '  diffuseColor.a = mix(diffuseColor.a, 0.97, clamp(max(hkFoam, hole), 0.0, 1.0));',
-          '  diffuseColor.a *= smoothstep(0.0, 0.9, vDepth) * smoothstep(1.0, 0.965, d);',
+          '  diffuseColor.rgb *= 1.0 - 0.8 * hkHole;',
           '}'].join('\n'))
         // foam is matte: no glint off it
-        .replace('#include <lights_phong_fragment>', '#include <lights_phong_fragment>\nmaterial.specularStrength *= 1.0 - 0.9 * hkFoam;');
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + W.WATER_FINE)
+        .replace('#include <lights_phong_fragment>', '#include <lights_phong_fragment>\nmaterial.specularStrength *= 1.0 - 0.9 * hkFoam;')
+        // the water as the ponds have it (world.js), with the foam and the eye laid on it nearly solid, faded out at the disc's rim
+        .replace('#include <opaque_fragment>', [
+          'vec3 wUp = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);',
+          'vec4 wc = hkWater(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, reflectedLight.directSpecular, vDepth, normal, nonPerturbedNormal, normalize(vViewPosition), wUp, length(vViewPosition));',
+          'wc = mix(wc, vec4(outgoingLight, 0.97), clamp(max(hkFoam, hkHole), 0.0, 1.0));',
+          'wc.a *= smoothstep(1.0, 0.965, hkD);',
+          'gl_FragColor = wc;'].join('\n'));
     };
     fm.customProgramCacheKey = () => 'hk-flood';
     floodMesh = new THREE.Mesh(fg, fm);

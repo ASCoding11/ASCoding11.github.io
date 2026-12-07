@@ -428,6 +428,68 @@
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(64, 64);
     return t;
   }
+  // The water's look, shared by the ponds and the flood (arena.js). Looking into water you see the bed fading into the
+  // water's own colour the deeper it is: light goes down to the bed and back up, the way up longer at a slant (Beer's
+  // law over that path, the ray bent as it enters). On top of that the surface reflects what is above it, hardly at
+  // all straight down and more and more the flatter it is seen (Schlick's Fresnel term): the sky's colours from sky.js,
+  // and near the horizon, where a real pond would show its far bank, the ground's colour. Then the sun's glint. The
+  // ground under the water is already drawn, so the result is a colour and how much of it to lay over it. All of it
+  // thins out to nothing a few centimetres short of the shore, so the water has no hard edge (the depth the shader
+  // sees is smoothed a little differently from the ground's triangles, so it stops just short of them).
+  // The ripples are two layers of the same normal map, the second three times finer, turned and drifting another way
+  // (WATER_FINE, added after three.js has applied the first), so the sun's glints sparkle rather than blob; it fades
+  // out by 25 m, where its waves would line up into streaks running away from the eye, and is off on Fast. The ripples tilt the
+  // reflection only a third as much as the light, and less and less with distance, or a slanting view flickers
+  // between sky and bank in coarse blotches.
+  //   body: the water's own colour as lit; glint: the sun's highlight; depth in metres; n the surface with its ripples,
+  //   m without them, v towards the eye and up, all in view space; dist from the eye
+  W.skyU = { uSkyTop: { value: new THREE.Color() }, uSkyHor: { value: new THREE.Color() }, uSkyGnd: { value: new THREE.Color() }, uRip2: { value: new THREE.Vector2() }, uRipFine: { value: 1 } };
+  W.waterDetail = on => { W.skyU.uRipFine.value = on ? 1 : 0; };   // the finer ripples: not on Fast
+  W.WATER_FINE = [
+    'if (uRipFine > 0.5) {',
+    '  vec3 rn = texture2D(normalMap, mat2(0.8, 0.6, -0.6, 0.8) * vNormalMapUv * 3.1 + uRip2).xyz * 2.0 - 1.0;',
+    '  rn.xy *= normalScale * 0.9;',
+    '  normal = normalize(normal + (normalize(tbn * rn) - nonPerturbedNormal) * (1.0 - smoothstep(6.0, 26.0, length(vViewPosition))));',
+    '}'].join('\n');
+  W.WATER_GLSL = [
+    'uniform vec3 uSkyTop; uniform vec3 uSkyHor; uniform vec3 uSkyGnd; uniform vec2 uRip2; uniform float uRipFine;',
+    'vec4 hkWater(vec3 body, vec3 glint, float depth, vec3 n, vec3 m, vec3 v, vec3 up, float dist) {',
+    '  float d = max(depth - 0.04, 0.0), edge = smoothstep(0.0, 0.1, d);',
+    '  vec3 nr = normalize(mix(m, n, 0.3 * (1.0 - smoothstep(10.0, 60.0, dist))));',
+    '  float cv = clamp(dot(nr, v), 0.0, 1.0), ci = clamp(dot(up, v), 0.0, 1.0);',
+    '  float cr = sqrt(1.0 - (1.0 - ci * ci) * 0.565), T = exp(-1.0 * d * (1.0 + 1.0 / cr));',
+    '  float F = (0.02 + 0.98 * pow(1.0 - cv, 5.0)) * edge;',
+    '  float ry = max(dot(reflect(-v, nr), up), 0.0);',
+    '  vec3 sky = mix(mix(uSkyHor, uSkyTop, sqrt(ry)), uSkyGnd, 0.6 * (1.0 - smoothstep(0.0, 0.3, ry)));',
+    '  float a = 1.0 - T * (1.0 - F);',
+    '  vec3 c = body * (1.0 - T) * (1.0 - F) + sky * F + glint * edge;',
+    '  return vec4(min(c / max(a, 0.002), vec3(6.0)), a);',
+    '}'].join('\n');
+  W.waterCol = col(0x2c6470);
+  // the ponds' water: how deep it is comes from the height grid, baked into a small texture (0 at 1 m above the water
+  // level, 1 at 3 m below) and read where each pixel is
+  function waterMaterial() {
+    const d = new Uint8Array(N * N);
+    for (let k = 0; k < N * N; k++) d[k] = clamp(Math.round((W.WATER_Y - H[k] + 1) / 4 * 255), 0, 255);
+    const tex = new THREE.DataTexture(d, N, N, THREE.RedFormat, THREE.UnsignedByteType);
+    tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.unpackAlignment = 1; tex.needsUpdate = true;
+    const s = 1 / (CELL * N), o = (HALF / CELL + 0.5) / N;
+    const u = W.waterU = { uDepth: { value: tex }, uDepthMap: { value: new THREE.Vector4(s, s, o, o) } };
+    const m = new THREE.MeshPhongMaterial({ color: W.waterCol, specular: col(0xcfe0e8), shininess: 110, transparent: true, depthWrite: false, normalMap: W.ripple, normalScale: new THREE.Vector2(0.2, 0.2) });
+    m.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, u, W.skyU);
+      sh.vertexShader = 'varying vec3 vWPos;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = 'uniform sampler2D uDepth; uniform vec4 uDepthMap; varying vec3 vWPos;\n' + sh.fragmentShader
+        .replace('#include <common>', '#include <common>\n' + W.WATER_GLSL)
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + W.WATER_FINE)
+        .replace('#include <opaque_fragment>', [
+          'float wd = texture2D(uDepth, vWPos.xz * uDepthMap.xy + uDepthMap.zw).r * 4.0 - 1.0;',
+          'vec3 wUp = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);',
+          'gl_FragColor = hkWater(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, reflectedLight.directSpecular, wd, normal, nonPerturbedNormal, normalize(vViewPosition), wUp, length(vViewPosition));'].join('\n'));
+    };
+    m.customProgramCacheKey = () => 'hk-water';
+    return m;
+  }
   // The same chunk at half detail for the distance. Where it meets a full-detail neighbour the edges don't quite line up,
   // so a short skirt hangs down from its rim to cover the gap.
   function terrainChunkFar(cx, cz, CH) {
@@ -847,9 +909,16 @@
   function burnable(m) {
     m.onBeforeCompile = function (sh) {
       Object.assign(sh.uniforms, burnU);
-      sh.vertexShader = 'varying vec2 vBurnP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vBurnP = (modelMatrix * vec4(transformed, 1.0)).xz;');
-      sh.fragmentShader = 'varying vec2 vBurnP;\n' + W.BURN_GLSL + '\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', [
+      sh.vertexShader = 'varying vec2 vBurnP; varying float vGroundY;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\n  { vec4 wp = modelMatrix * vec4(transformed, 1.0); vBurnP = wp.xz; vGroundY = wp.y; }');
+      sh.fragmentShader = 'varying vec2 vBurnP; varying float vGroundY;\n' + W.BURN_GLSL + '\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', [
         '#include <emissivemap_fragment>',
+        // wet ground at the ponds' edges: darker for a hand's breadth above the water (with a ragged top) and under it
+        // (only the ponds' shores are this low; the rest of the ground skips it)
+        '  if (vGroundY < ' + (W.WATER_Y + 0.4).toFixed(2) + ') {',
+        '    float wetK = 1.0 - smoothstep(0.03, 0.3, vGroundY - ' + W.WATER_Y.toFixed(2) + ' + 0.05 * sin(vBurnP.x * 1.3 + sin(vBurnP.y * 0.9) * 2.0) + 0.04 * sin(vBurnP.y * 2.1 + vBurnP.x * 0.4));',
+        '    diffuseColor.rgb *= 1.0 - 0.3 * wetK;',
+        '  }',
         '  vec3 burnK = burnAt(vBurnP);',
         '  if (burnK.x > 0.002) {',
         '    vec2 bc = vBurnP * 4.0;',
@@ -975,8 +1044,7 @@
     }
     // water: one sheet at water level; the land hides it everywhere except the ponds
     const ripple = W.ripple = rippleTexture();
-    const water = W.water = new THREE.Mesh(new THREE.PlaneGeometry(SIZE + 80, SIZE + 80),
-      new THREE.MeshPhongMaterial({ color: col(0x3a7c92), specular: col(0xcfe0e8), shininess: 110, transparent: true, opacity: 0.8, depthWrite: false, normalMap: ripple, normalScale: new THREE.Vector2(0.2, 0.2) }));
+    const water = W.water = new THREE.Mesh(new THREE.PlaneGeometry(SIZE + 80, SIZE + 80), waterMaterial());
     water.rotation.x = -Math.PI / 2; water.position.y = W.WATER_Y; water.renderOrder = 2;
     root.add(water);
   };
@@ -1004,6 +1072,10 @@
   // swap whole chunks of trees to their simple far shapes (and hide the far ones in fog)
   W.update = function (cam, far, t) {
     if (W.ripple && t != null) { W.ripple.offset.x = t * 0.012; W.ripple.offset.y = t * 0.007; }
+    // what the water reflects: the sky's colours, and the ground's for the far bank
+    const S = HK.Sky;
+    if (S && S.domeMat) { const su = S.domeMat.uniforms, k = W.skyU; k.uSkyTop.value.copy(su.top.value); k.uSkyHor.value.copy(su.hor.value); k.uSkyGnd.value.copy(S.hemi.groundColor).multiplyScalar(S.hemi.intensity); }
+    if (t != null) W.skyU.uRip2.value.set(-t * 0.071, t * 0.043);
     for (let i = 0; i < chunks.length; i++) {
       const c = chunks[i], d = Math.hypot(c.x - cam.x, c.z - cam.z), near = d < W.lodNear, vis = d < far + 70;
       const landFar = d > 175;
