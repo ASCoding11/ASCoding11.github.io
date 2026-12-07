@@ -262,7 +262,11 @@
     let tx = R[tk.ri][0], tz = R[tk.ri][1], d = Math.hypot(tx - tk.x, tz - tk.z);
     if (!last && d < 2.2) { tk.ri++; return drive(tk, dt); }
     const want = Math.atan2(tx - tk.x, tz - tk.z), err = wrap(want - tk.h), h0 = tk.h;
-    if (d > 0.3) tk.h += MO.clamp(err, -TK.turn * dt, TK.turn * dt);
+    // at the last point it turns on the spot to its heading there (t.face), one track forward and one back, instead of
+    // jumping round to it when it parks
+    const pivot = last && d < 0.3 && tk.t.face !== undefined, left = pivot ? wrap(tk.t.face - tk.h) : 0;
+    if (pivot) tk.h += MO.clamp(left, -TK.turn * 0.7 * dt, TK.turn * 0.7 * dt);
+    else if (d > 0.3) tk.h += MO.clamp(err, -TK.turn * dt, TK.turn * dt);
     let sp = TK.speed * MO.clamp(1 - Math.abs(err) / 0.7, 0.1, 1);
     if (last) sp = Math.min(sp, Math.sqrt(2 * TK.brake * 0.8 * Math.max(0, d - 0.15)));
     else { const n = R[tk.ri + 1], bend = Math.abs(wrap(Math.atan2(n[0] - tx, n[1] - tz) - want)), vb = TK.speed * MO.clamp(1 - bend / 1.7, 0.2, 1); sp = Math.min(sp, Math.sqrt(vb * vb + 2 * TK.brake * 0.8 * Math.max(0, d - 2.2))); }
@@ -271,7 +275,7 @@
     tk.w = wrap(tk.h - h0) / Math.max(dt, 1e-4);
     tk.x += Math.sin(tk.h) * tk.v * dt; tk.z += Math.cos(tk.h) * tk.v * dt;
     tk.odL += (tk.v - tk.w * TX) * dt; tk.odR += (tk.v + tk.w * TX) * dt;
-    if (last && d < 0.25 && tk.v < 0.06) park(tk);
+    if (last && d < 0.25 && tk.v < 0.06 && Math.abs(left) < 0.01) park(tk);
   }
   function park(tk) {
     tk.state = 'park'; tk.v = 0; tk.w = 0; tk.halt = 0;

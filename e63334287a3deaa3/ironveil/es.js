@@ -163,6 +163,27 @@
     'Here they come, up the road from the village!': '¡Ahí vienen, por la carretera del pueblo!', 'More of them, along the trench line this time.': 'Vienen más, esta vez por la línea de trincheras.', 'Last push. Hold on!': 'Último empuje. ¡Aguanta!',
     'There! The ships have found them. Keep your head down.': '¡Ahí! Los barcos les han dado. Agacha la cabeza.', 'That broke them. Down to the beach: the boat is in!': 'Eso los ha roto. Baja a la playa: ¡la lancha ha llegado!',
     'In! Get in, we are going!': '¡Dentro! ¡Sube, que nos vamos!', 'You go back in from the fields.': 'Vuelves a entrar desde los campos.',
-    'The guns on the point never fired again. At first light the supply ships came in under the dunes.': 'Los cañones de la punta no volvieron a disparar. Al amanecer, los barcos de suministros llegaron al pie de las dunas.'
+    'The guns on the point never fired again. At first light the supply ships came in under the dunes.': 'Los cañones de la punta no volvieron a disparar. Al amanecer, los barcos de suministros llegaron al pie de las dunas.',
+    // ---- mission 7, The Crossroads
+    'The Crossroads': 'El cruce', 'Normandy, 11 June 1944': 'Normandía, 11 de junio de 1944', 'Les Quatre-Chemins, Normandy. 11 June 1944, 05:40': 'Les Quatre-Chemins, Normandía. 11 de junio de 1944, 05:40',
+    'Hold the village where four roads meet until the relief column comes. Their armour will come too: a charge on the engine deck stops a tank.': 'Defiende el pueblo donde se cruzan cuatro caminos hasta que llegue la columna de relevo. Sus blindados también vendrán: una carga en la cubierta del motor detiene un tanque.',
+    'Relief column': 'Columna de relevo', 'Meet the relief column on the north road': 'Reúnete con la columna de relevo en la carretera del norte', 'Square': 'Plaza', 'Barricade': 'Barricada', 'Gardens': 'Jardines',
+    'Tank': 'Tanque', 'Tanks': 'Tanques', 'Tank!': '¡Tanque!', 'Here they come': 'Ahí vienen', 'Fall back': 'Repliégate', 'Counter-attack': 'Contraataque', 'Hold to set the charge on its engine deck': 'Mantén para poner la carga en la cubierta del motor',
+    'Get to the barricade on the south road': 'Ve a la barricada de la carretera del sur', 'Hold the crossroads': 'Defiende el cruce', 'Knock out the tank: a charge on its engine deck': 'Destruye el tanque: una carga en la cubierta del motor',
+    'Fall back to the farm west of the square': 'Repliégate a la granja al oeste de la plaza', 'Hold the farm': 'Defiende la granja', 'Knock out the second tank': 'Destruye el segundo tanque',
+    'This crossroads is the only road north their armour can use. We hold it until the relief column gets here.': 'Este cruce es el único camino al norte que pueden usar sus blindados. Lo defendemos hasta que llegue la columna de relevo.',
+    'They will come up the south road first. Get down to the barricade with Abbott and Reyes.': 'Primero vendrán por la carretera del sur. Baja a la barricada con Abbott y Reyes.',
+    'Here they come: up the street, and through the gardens and the orchard either side. Watch the gaps between the houses.': 'Ahí vienen: por la calle, y por los jardines y el huerto de cada lado. Vigila los huecos entre las casas.',
+    'That is the first lot. Ammunition is by the wall behind the barricade. They won\'t come the same way twice.': 'Ese era el primer grupo. Hay munición junto a la pared, detrás de la barricada. No vendrán dos veces por el mismo sitio.',
+    'Mortars! And they are coming round by the east road this time. Don\'t let them into the square behind you.': '¡Morteros! Y esta vez vienen rodeando por la carretera del este. No dejes que entren en la plaza a tu espalda.',
+    'Hear that? Tank, coming up the south road. Bullets won\'t stop it: get round behind it and set a charge on its engine deck.': '¿Lo oyes? Un tanque, subiendo por la carretera del sur. Las balas no lo paran: rodéalo y pon una carga en la cubierta del motor.',
+    'It has stopped at the hedgehogs. Go round through the gardens on the west side and come at it from behind.': 'Se ha parado en los erizos. Rodea por los jardines del lado oeste y atácalo por detrás.',
+    'It is in the lane mouth, firing down the lane into the yard. Out the back of the farmhouse, round by the fields to the north road, and get behind it.': 'Está en la boca del camino, disparando por él hacia el corral. Sal por detrás de la casa, rodea por los campos hasta la carretera del norte y ponte detrás de él.',
+    'Got it! But there is more armour on the way, and the barricade won\'t stop it. Everyone back to the farm west of the square. Move!': '¡Lo tenemos! Pero vienen más blindados, y la barricada no los va a parar. Todos a la granja al oeste de la plaza. ¡Rápido!',
+    'Into the yard and keep your heads down. They will try the west side now. Reyes, Abbott: a gate each.': 'Al corral, y con la cabeza agachada. Ahora probarán por el oeste. Reyes, Abbott: una puerta cada uno.',
+    'Another tank, coming in by the east road. Stay out of sight of the lane until it stops.': 'Otro tanque, entrando por la carretera del este. No te dejes ver desde el camino hasta que se pare.',
+    'That is both of them! And there is the relief column, on the north road. Go and meet them.': '¡Ya son los dos! Y ahí está la columna de relevo, en la carretera del norte. Ve a su encuentro.',
+    'You go back to the square.': 'Vuelves a la plaza.',
+    'The relief column came up the north road at eight. The crossroads held, and their armour never got through.': 'La columna de relevo llegó por la carretera del norte a las ocho. El cruce resistió, y sus blindados nunca pasaron.',
   });
 })();
