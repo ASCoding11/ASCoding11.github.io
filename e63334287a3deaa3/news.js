@@ -94,6 +94,18 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-07', version: '2.30', title: 'Tumble Trials: fairer courses', kind: 'feature',
+     img: 'm/thumbs/tumble-trials.jpg', tags: ['Tumble Trials'], items: [
+      'Crown Dash: a step now takes you off the end of the barrel up to the top tier, and a rail round the crown deck stops the crowd shoving you off the back.',
+      'Barrel Roll Row: the barrels turn a little slower, so it takes balance rather than luck.',
+      'Springboard Skyway: the drifting platforms are wider, and a new checkpoint on the sky lane means a slip there no longer sends you back to the start.',
+      'Whirligig Way has two new checkpoints (after the second disc and before the belts), and the hammers swing a little slower.',
+      'Sink or Skip: stepping stones and planks turn red and shake harder before they sink, so you can see it coming.',
+      'Log Jam Lane: smaller gaps where the second and third lanes start, and the logs in those lanes roll a little slower.',
+      'Teeter Tide: the seesaws no longer tip so far that you can\'t climb on, and the last pair is wider.',
+      'Swingset Straits has a wider last bridge, Going Up\'s lifts come round sooner, and Honeycomb Havoc has bigger floors in a small final.',
+      'Gap Rush and Roller Rink get going sooner, so the first half isn\'t a wait.',
+      'If the host has an older or newer copy of the game open, you\'re told to refresh so you both play the same courses.']},
     {date: '2026-12-07', version: '2.29.1', title: 'Home page: the globe spins upright', kind: 'fix',
      tags: ['Home page'], items: [
       'The globe on the Experiments tab now stands straight, with north at the top, and turns level instead of at a slant.']},
