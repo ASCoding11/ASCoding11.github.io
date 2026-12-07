@@ -637,19 +637,29 @@
       // Down or in the air. Remembering, a foot in the air stays in the air until its phase comes round to land, its swing
       // timed from where it lifted (gb0), however the share of the stride a foot is down changes meanwhile (slowing down
       // it grows); a swing also goes on in its own time (gd, a little longer than it would take at the speed it began at,
-      // so it only counts when the stride stalls), so a foot in the air when they stop still comes down, and then stays
-      // down until its phase comes round (gm 3: early); and a foot that is down but has been left well behind where the
-      // stride would have it (slowing down keeps it down longer) lifts now (rel), if it has been down a while.
+      // so it only counts when the stride stalls; stopping, no more than 0.4 s: gdE), so a foot in the air when they stop
+      // or turn back still comes down, and then stays down until its phase comes round (gm 3: early). (Turning back, the
+      // stride all but stops and then goes on the other way: a swing done in its own time but not yet in phase used to be
+      // carried along over the ground with the body, as if still in the air.) A foot down early that the body has gone on
+      // and left behind the spot the stride lifts a foot from lifts then (rel, its heel from flat), and so does a foot that
+      // is down but has been left well behind where the stride would have it (slowing down keeps it down longer), if it
+      // has been down a while.
       let down = u < gb, early = false;
-      if (f.gm === 2) { b0 = f.gb0; down = u < f.gu - 0.5; if (!down && f.gt >= f.gd && spd < 1) down = early = true; }
-      else if (f.gm === 3) { down = true; if (u < f.gu - 0.5) f.gm = 1; else early = true; }
+      const gdE = f.gm === 2 ? lerp(Math.min(f.gd, 0.4), f.gd, smooth(0.5, 1, spd)) : 1;
+      if (f.gm === 2) { b0 = f.gb0; down = u < f.gu - 0.5; if (!down && f.gt >= gdE) down = early = true; }
+      else if (f.gm === 3) {
+        down = true;
+        if (u < f.gu - 0.5) f.gm = 1;
+        else if (mv > 0.3 && (f.gx - ox0) * ex + (f.gz - oz0) * ez < -gab - 0.05) { down = false; rel = true; b0 = u; f.gl0 = 0; }
+        else early = true;
+      }
       else if (f.gm === 1 && down && u > 0.5 * gb && gaf - gSpan * u / gb - ((f.gx - ox0) * ex + (f.gz - oz0) * ez) > 0.12) { down = false; rel = true; b0 = u; }
       if (down) { const k = Math.min(1, u / gb); along = gaf - gSpan * k; lift = early ? 0 : gHeel * smooth(0.55, 1, k); gComp = Math.max(gComp, Math.sin(Math.PI * k)); }
       else {
         // (where the foot is against the hips, from a swing that eases in and out over the ground: it leaves still, a
         // little quicker than a plain ease so it doesn't trail far behind, and comes down still, where it will stay; it
         // covers the ground from where the stride leaves it to where it lands, plus however far the body goes meanwhile)
-        v = clamp(Math.max((u - b0) / (1 - b0), f.gm === 2 ? f.gv + (1 - f.gv) * f.gt / f.gd : 0), 0, 0.999); const e = 0.6 * v * (1 - v) * (1 - v) + v * v * (3 - 2 * v), bt = (1 - b0) * gT;
+        v = clamp(Math.max((u - b0) / (1 - b0), f.gm === 2 ? f.gv + (1 - f.gv) * f.gt / gdE : 0), 0, 0.999); const e = 0.6 * v * (1 - v) * (1 - v) + v * v * (3 - 2 * v), bt = (1 - b0) * gT;
         along = -gab + (gSpan + bt) * e - bt * v; lift = gHeel * (f.gm === 2 || rel ? f.gl0 : 1) * (1 - v) * (1 - v) + gLift * Math.sin(Math.PI * v);
       }
       t3.set(ox0 + ex * along, c.pos.y, oz0 + ez * along);
@@ -666,11 +676,11 @@
             // lifting: carry how far it is from where the stride would have had it, had it stayed down this frame (not
             // from where its swing has got to); lifted early, from where its swing starts, and from the heel's height
             const b = rel ? 0 : gaf - gSpan * u / gb - along;
-            f.gm = 2; f.ox = f.gx - t3.x - ex * b; f.oz = f.gz - t3.z - ez * b; f.gv = v; f.gt = 0; f.gb0 = b0; f.gd = clamp(1.12 * (1 - v) * (1 - b0) * 2 * gL / Math.max(spd, 1), 0.1, 0.4);
+            f.gm = 2; f.ox = f.gx - t3.x - ex * b; f.oz = f.gz - t3.z - ez * b; f.gv = v; f.gt = 0; f.gb0 = b0; f.gd = clamp(1.12 * (1 - v) * (1 - b0) * 2 * gL / Math.max(spd, 1), 0.1, 1.2);
             f.gl0 = rel ? smooth(0.55, 1, u / gb) : 1;
             if (rel) lift = gHeel * f.gl0;
           }
-          else if (f.gm !== 2) { f.gm = 2; f.ox = near ? ft.x + lx - t3.x : 0; f.oz = near ? ft.z + lz - t3.z : 0; f.gv = v; f.gt = 0; f.gb0 = b0; f.gl0 = 1; f.gd = clamp(1.12 * (1 - v) * (1 - b0) * 2 * gL / Math.max(spd, 1), 0.1, 0.4); }
+          else if (f.gm !== 2) { f.gm = 2; f.ox = near ? ft.x + lx - t3.x : 0; f.oz = near ? ft.z + lz - t3.z : 0; f.gv = v; f.gt = 0; f.gb0 = b0; f.gl0 = rel ? 0 : 1; f.gd = clamp(1.12 * (1 - v) * (1 - b0) * 2 * gL / Math.max(spd, 1), 0.1, 1.2); }
           f.gt += dt;
           const fo = 1 - Math.max(smooth(f.gv, f.gv + 0.6, v), smooth(0, 0.25, f.gt));
           t3.x += f.ox * fo; t3.z += f.oz * fo;
