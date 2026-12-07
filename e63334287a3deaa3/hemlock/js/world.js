@@ -1178,6 +1178,7 @@
           'gl_FragColor = hkWater(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, reflectedLight.directSpecular, wd, normal, nonPerturbedNormal, normalize(vViewPosition), wUp, length(vViewPosition));'].join('\n'));
     };
     m.customProgramCacheKey = () => 'hk-water';
+    m.defines = { HK_ZONE_PX: '' };       // (the closing fog at each pixel, not each corner: see HK.zoneFog in core.js)
     return m;
   }
   // (past 316 m the square's ground is under the ring of hills, rimRing: it sinks away a few metres beneath it)

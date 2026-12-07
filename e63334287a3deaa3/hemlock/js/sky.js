@@ -29,10 +29,11 @@
     scene.fog = new THREE.Fog(0xffffff, 90, 420);
     const mat = S.domeMat = new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, fog: false,
-      uniforms: { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sunDir: { value: S.sunDir }, sunCol: { value: new THREE.Color() }, disc: { value: 1 }, time: { value: 0 }, cloudCol: { value: new THREE.Color() }, cloudShade: { value: new THREE.Color() } },
+      uniforms: { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sunDir: { value: S.sunDir }, sunCol: { value: new THREE.Color() }, disc: { value: 1 }, time: { value: 0 }, cloudCol: { value: new THREE.Color() }, cloudShade: { value: new THREE.Color() }, hkZoneFog: { value: HK.zoneFog }, hkZoneCol: { value: HK.zoneCol } },
       vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }',
       fragmentShader: [
-        'uniform vec3 top; uniform vec3 hor; uniform vec3 sunDir; uniform vec3 sunCol; uniform float disc; uniform float time; uniform vec3 cloudCol; uniform vec3 cloudShade; varying vec3 vDir;',
+        'uniform vec4 hkZoneFog;', HK.ZONE_SKY_GLSL,
+        'uniform vec3 hkZoneCol; uniform vec3 top; uniform vec3 hor; uniform vec3 sunDir; uniform vec3 sunCol; uniform float disc; uniform float time; uniform vec3 cloudCol; uniform vec3 cloudShade; varying vec3 vDir;',
         'float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
         'float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }',
         'float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * vn(p); p = p * 2.03 + 17.0; a *= 0.5; } return s; }',
@@ -53,6 +54,8 @@
         '  gl_FragColor = vec4(c, 1.0);',
         '  #include <tonemapping_fragment>',
         '  #include <encodings_fragment>',
+        // the closing fog (HK.zoneFog in core.js), by how far this line of sight runs outside the ring below its top
+        '  if (hkZoneFog.w > 0.0) gl_FragColor.rgb = mix(gl_FragColor.rgb, hkZoneCol, hkZoneSky(normalize(vDir)));',
         '}'].join('\n')
     });
     const dome = S.dome = new THREE.Mesh(new THREE.SphereGeometry(560, 28, 14), mat);
@@ -70,6 +73,12 @@
     const sg = new THREE.BufferGeometry();
     sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     S.stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false }));
+    // (hidden behind the closing fog as the sky is: see HK.zoneFog in core.js)
+    S.stars.material.onBeforeCompile = sh => {
+      sh.uniforms.hkZoneFog = { value: HK.zoneFog };
+      sh.vertexShader = 'uniform vec4 hkZoneFog;\nvarying float vHkStar;\n' + HK.ZONE_SKY_GLSL + '\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vHkStar = hkZoneFog.w > 0.0 ? hkZoneSky(normalize(position)) : 0.0;');
+      sh.fragmentShader = 'varying float vHkStar;\n' + sh.fragmentShader.replace('#include <fog_fragment>', '#include <fog_fragment>\n  gl_FragColor.a *= 1.0 - vHkStar;');
+    };
     S.stars.frustumCulled = false; S.stars.renderOrder = -9;
     scene.add(S.stars);
   };

@@ -2,7 +2,7 @@
  * Hemlock: core. One namespace (window.HK), one tuning table, and the small maths every other file uses.
  * Every "feel" number lives in HK.TUNING with its unit, so balance changes are one-line edits here.
  * Nothing in this file touches the page or three.js scene; it only needs THREE for vectors and the one small noise
- * texture the shaders share (HK.noise3).
+ * texture the shaders share (HK.noise3), and adds the closing fog to three.js's own fog (HK.zoneFog).
  */
 (function () {
   'use strict';
@@ -209,6 +209,62 @@
   HK.newLookSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0] % 1e9; } catch (e) { return Date.now() % 1e9; } };      // (not Math.random: tests seed that)
   if (!HK.settings.look) { HK.settings.look = { s: HK.newLookSeed(), h: -1, c: -1, k: -1, b: -1, o: -1 }; HK.saveSettings(); }
   HK.lookStr = l => [l.s, l.h, l.c, l.k, l.b, l.o].join(',');
+
+  // The closing fog, in every material that has fog: beyond the ring the arena is closing to, everything fades into
+  // the mist by how far a line of sight runs outside the ring below the fog's top (ZONE_TOP m up), so from inside,
+  // things just past the wall show faintly and those further out not at all, and from outside you see a few tens of
+  // metres. three.js's own fog chunks are replaced with ones that also work this out: at each corner of a shape (cheap;
+  // it changes slowly), or at each pixel for a material that defines HK_ZONE_PX (the water, one sheet with four
+  // corners). The sky and the stars work out the same for their own lines of sight (ZONE_SKY_GLSL, sky.js), so the
+  // fog stands round the ring as a bank, solid along the horizon and thinning upward. Every material reads the same two
+  // arrays (copied by reference when three.js copies a material's uniforms, unlike vectors), which FX.fogView sets each
+  // frame: hkZoneFog, the ring's middle (x, z), its radius and how thick the fog is (per metre; 0 when there is no ring
+  // yet), and hkZoneCol, the mist's colour as shown. A material made without these uniforms has none of it.
+  HK.zoneFog = new Float32Array(4); HK.zoneCol = new Float32Array(3);
+  HK.ZONE_TOP = 60;
+  // (for a line of sight from the camera in the direction dd, out to the sky: needs uniform vec4 hkZoneFog)
+  HK.ZONE_SKY_GLSL = [
+    'float hkZoneSky(vec3 dd) {',
+    '  float s1 = dd.y > 0.002 ? min(max(0.0, (' + HK.ZONE_TOP.toFixed(1) + ' - cameraPosition.y) / dd.y), 600.0) : 600.0;',
+    '  vec2 zc = cameraPosition.xz - hkZoneFog.xy;',
+    '  float za = dot(dd.xz, dd.xz), zb = dot(zc, dd.xz), zcc = dot(zc, zc) - hkZoneFog.z * hkZoneFog.z, zd = zb * zb - za * zcc, zin = zcc < 0.0 ? s1 : 0.0;',
+    '  if (zd > 0.0 && za > 1e-6) { float zq = sqrt(zd); zin = max(0.0, min((zq - zb) / za, s1) - max((-zq - zb) / za, 0.0)); }',
+    '  return 1.0 - exp(-(s1 - zin) * hkZoneFog.w);',
+    '}'].join('\n');
+  (function () {
+    const zu = () => ({ hkZoneFog: { value: HK.zoneFog }, hkZoneCol: { value: HK.zoneCol } });
+    Object.assign(THREE.UniformsLib.fog, zu());
+    for (const k in THREE.ShaderLib) { const u = THREE.ShaderLib[k].uniforms; if (u && u.fogColor) Object.assign(u, zu()); }
+    const C = THREE.ShaderChunk, top = HK.ZONE_TOP.toFixed(1);
+    // o: from the camera to the point, in the world. Of the way from the camera (s = 0) to the point (s = 1), the part
+    // under the fog's top (s0 to s1) and, of that, the part inside the ring (where |c + s o| < r).
+    const ZK = [
+      'float hkZoneK(vec3 o) {',
+      // (the camera and the point both inside the ring, as for most of what is seen: the whole way is inside)
+      '  vec2 c = cameraPosition.xz - hkZoneFog.xy, pe = c + o.xz;',
+      '  float r2 = hkZoneFog.z * hkZoneFog.z, cc = dot(c, c) - r2;',
+      '  if (cc < 0.0 && dot(pe, pe) < r2) return 0.0;',
+      '  float s0 = 0.0, s1 = 1.0, cy = cameraPosition.y;',
+      '  if (abs(o.y) > 1e-3) { float st = (' + top + ' - cy) / o.y; if (o.y > 0.0) s1 = clamp(st, 0.0, 1.0); else s0 = clamp(st, 0.0, 1.0); }',
+      '  else if (cy > ' + top + ') return 0.0;',
+      '  float a = dot(o.xz, o.xz), b = dot(c, o.xz), ins = cc < 0.0 ? s1 - s0 : 0.0, d = b * b - a * cc;',
+      '  if (d > 0.0 && a > 1e-4) { float q = sqrt(d); ins = max(0.0, min((q - b) / a, s1) - max((-q - b) / a, s0)); }',
+      '  return 1.0 - exp(-max(0.0, s1 - s0 - ins) * length(o) * hkZoneFog.w);',
+      '}'].join('\n');
+    C.fog_pars_vertex = ['#ifdef USE_FOG', '  varying float vFogDepth;', '  uniform vec4 hkZoneFog;',
+      '  #ifdef HK_ZONE_PX', '    varying vec3 vHkO;', '  #else', '    varying float vHkZone;', ZK, '  #endif', '#endif', '#define fogDepth vFogDepth'].join('\n');
+    C.fog_vertex = ['#ifdef USE_FOG', '  vFogDepth = - mvPosition.z;',
+      '  #ifdef HK_ZONE_PX', '    vHkO = (vec4(mvPosition.xyz, 0.0) * viewMatrix).xyz;',
+      '  #else', '    vHkZone = hkZoneFog.w > 0.0 ? hkZoneK((vec4(mvPosition.xyz, 0.0) * viewMatrix).xyz) : 0.0;', '  #endif', '#endif'].join('\n');
+    C.fog_pars_fragment = ['#ifdef USE_FOG', '  uniform vec3 fogColor;', '  varying float vFogDepth;', '  uniform vec3 hkZoneCol;',
+      '  #ifdef HK_ZONE_PX', '    uniform vec4 hkZoneFog;', '    varying vec3 vHkO;', ZK, '  #else', '    varying float vHkZone;', '  #endif',
+      '  #ifdef FOG_EXP2', '    uniform float fogDensity;', '  #else', '    uniform float fogNear;', '    uniform float fogFar;', '  #endif', '#endif', '#define fogDepth vFogDepth'].join('\n');
+    C.fog_fragment = ['#ifdef USE_FOG',
+      '  #ifdef FOG_EXP2', '    float fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );', '  #else', '    float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );', '  #endif',
+      '  gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );',
+      '  #ifdef HK_ZONE_PX', '    float vHkZone = hkZoneFog.w > 0.0 ? hkZoneK(vHkO) : 0.0;', '  #endif',
+      '  gl_FragColor.rgb = mix( gl_FragColor.rgb, hkZoneCol, vHkZone );', '#endif'].join('\n');
+  })();
 
   HK.isTouch = (('ontouchstart' in window) || navigator.maxTouchPoints > 0) && !/[?&]desktop\b/.test(location.search);
   HK.params = new URLSearchParams(location.search);
