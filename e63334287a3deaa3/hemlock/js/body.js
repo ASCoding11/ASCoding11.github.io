@@ -50,7 +50,7 @@
   }
   // which piece of clothing a corner is on (Builder.gm, kept per corner; the shader's cloth.w): its folds, seams and
   // stitching are worked out from where it is in the bind pose (CLOTH_GLSL)
-  const G_TORSO = 1, G_SKIRT = 2, G_ARM = 3, G_LEG = 4, G_FOOT = 5, G_BELT = 6, G_SCARF = 7, G_COLLAR = 8, G_STRAP = 9, G_TAIL = 10;
+  const G_TORSO = 1, G_SKIRT = 2, G_ARM = 3, G_LEG = 4, G_FOOT = 5, G_BELT = 6, G_SCARF = 7, G_COLLAR = 8, G_STRAP = 9, G_TAIL = 10, G_HOOD = 11;
   // colour regions
   const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17;
 
@@ -179,6 +179,13 @@
   }
   // how far forward the chest is at (x, y)
   function torsoZ(x, y, g) { const t = torsoAt(y, g), u = Math.min(0.999, Math.abs(x) / t[0]); return t[2] + t[1] * Math.pow(1 - Math.pow(u, TE), 1 / TE); }
+  // The hood lying on the back (L.hood, built in buildBody): how far out from the back it stands at u across it (-1 to
+  // 1) and v down it (0 at the neckline, 1 at its point), its half width at v, and so how far out it is at (x, y)
+  // (hoodAt), for straps to go over it
+  const HOOD_H = 0.225, hoodW = v => 0.122 * Math.pow(Math.max(0, 1 - Math.pow(v, 2.5)), 0.6) * (1 + 0.12 * Math.sin(v * Math.PI));
+  const hoodFold = (L, u, v) => Math.sin(u * 7.5 + L.seed) * (1 - u * u) * smooth(0.05, 0.5, v);
+  const hoodTh = (L, u, v) => { const k = smooth(0, 0.25, v); return 0.004 + 0.03 * Math.pow(1 - u * u, 0.8) * (k * (1 - Math.pow(v, 1.5)) + 0.3 * (1 - k)) + 0.003 * hoodFold(L, u, v); };
+  const hoodAt = (L, x, y) => { const v = (1.49 - y) / HOOD_H, w = hoodW(v), u = x / Math.max(w, 1e-4); return L.hood && v >= 0 && v <= 1 && Math.abs(u) < 1 ? hoodTh(L, u, v) : 0; };
   const wTorso = y => y <= 0.98 ? [[HIPS, 1]] : y >= 1.22 ? [[CHEST, 1]] : [[HIPS, 1 - (y - 0.98) / 0.24], [CHEST, (y - 0.98) / 0.24]];
   // the skirt of the tunic swings with the thighs
   // (its front follows the thighs more than its back, so a crouch lifts it in front without folding the back in)
@@ -278,7 +285,10 @@
     if (L.strap) {
       const n = q ? 28 : 14, half = 0.021, first = b.pos.length / 3;
       b.gm = G_STRAP;
-      const at = (ph, off) => { const x0 = Math.sin(ph), y = clamp(1.238 - 0.222 * x0 + off, 0.99, 1.462), t = torsoAt(y, g); return [sq(x0, TE) * (t[0] + 0.008), y, t[2] + sq(Math.cos(ph), TE) * (t[1] + 0.008)]; };
+      const at = (ph, off) => {
+        const x0 = Math.sin(ph), y = clamp(1.238 - 0.222 * x0 + off, 0.99, 1.462), t = torsoAt(y, g), x = sq(x0, TE) * (t[0] + 0.008), cz = sq(Math.cos(ph), TE);
+        return [x, y, t[2] + cz * (t[1] + 0.008) - (cz < 0 ? Math.max(0, hoodAt(L, x, y) - 0.004) : 0)];
+      };
       for (let k = 0; k < n; k++) { const ph = k / n * Math.PI * 2, p0 = at(ph, half), p1 = at(ph, -half); b.vert(p0[0], p0[1], p0[2], BELT, wTorso(p0[1]), 0.92); b.vert(p1[0], p1[1], p1[2], BELT, wTorso(p1[1]), 0.8); }
       for (let k = 0; k < n; k++) { const a = first + k * 2, c = first + ((k + 1) % n) * 2; b.idx.push(a, a + 1, c, c, a + 1, c + 1); }
       b.gm = 0;
@@ -298,7 +308,30 @@
       b.cap(tl[tl.length - 1], q ? 8 : 6, SCARF, W, [0.06, 1.35, z1], 0, 0.8);
       b.gm = 0;
     } else if (L.hood) {
-      b.blob([0, 1.452, -0.098], [0.128, 0.058, 0.072], q ? 7 : 5, q ? 12 : 8, top, [[CHEST, 1]], (p, dx, dy, dz) => { if (dz > 0.2) p[2] *= 0.5; if (dy > 0 && Math.abs(dx) < 0.5) p[1] *= 0.72; b.ct = 0.78 + 0.24 * dy; });
+      // A hood lying down: its pouch flattened on the back from the neckline to a rounded point between the shoulder
+      // blades (tucked under the rim at the top, thickest just below it where it is doubled over, thinning to the point
+      // and the edges, with soft folds running down), and the rolled rim of its opening lying round the back and sides of
+      // the neck and coming down to the front of the collar. Woven like the tunic, in its colour.
+      const W = [[CHEST, 1]], nu = q ? 12 : 6, nv = q ? 10 : 5, first = b.pos.length / 3;
+      const backZ = (x, y) => { const t = torsoAt(y, g), u = Math.min(0.999, Math.abs(x) / t[0]); return t[2] - t[1] * Math.pow(1 - Math.pow(u, TE), 1 / TE); };
+      b.gm = G_HOOD;
+      for (let j = 0; j <= nv; j++) {
+        const v = j / nv, hw = hoodW(v);
+        for (let i = 0; i <= nu; i++) {
+          const u = i / nu * 2 - 1, x = u * hw, y = 1.49 - HOOD_H * v - 0.014 * u * u * (1 - v), fold = hoodFold(L, u, v);
+          b.vert(x, y, backZ(x, y) - hoodTh(L, u, v), TUNIC, W, (0.86 + 0.14 * (1 - v)) * (1 - 0.2 * Math.pow(Math.abs(u), 3)) * (1 + 0.06 * fold));
+        }
+      }
+      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = first + j * (nu + 1) + i, c = a + nu + 1; b.idx.push(a, c, a + 1, a + 1, c, c + 1); }
+      const ns = q ? 15 : 7, nr = q ? 8 : 5, secs = [];
+      for (let k = 0; k <= ns; k++) {
+        const e = Math.abs(k / ns * 2 - 1), ph = Math.PI + (k / ns * 2 - 1) * 2.45, sp = Math.sin(ph), cp = Math.cos(ph);
+        const R = 0.101 - 0.011 * Math.pow(e, 1.5) - 0.02 * Math.pow(e, 4), y = 1.5 + 0.006 * Math.sin(e * Math.PI) - 0.024 * Math.pow(e, 4), rr = 0.013 * (1 - 0.45 * e * e);
+        secs.push([[sp * R, y, cp * R * 0.93 + 0.006], [sp * rr * 1.25, 0, cp * rr * 1.25 * 0.93], [0, rr, 0], TUNIC, W, false, 0.94 - 0.1 * e]);
+      }
+      const rim = b.tube(secs, nr, 2);
+      b.cap(rim[0], nr, TUNIC, W, b.centre(rim[1], nr), 0.003, 0.84); b.cap(rim[ns], nr, TUNIC, W, b.centre(rim[ns - 1], nr), 0.003, 0.84);
+      b.gm = 0;
     }
     // ---- a leather guard over the left shoulder
     if (L.guard) b.blob([0.2, 1.47, 0], [0.082, 0.05, 0.086], q ? 8 : 5, q ? 14 : 8, BELT, [[CHEST, 1]], (p, dx, dy) => { if (dy < 0) p[1] *= 0.2; b.ct = dy < 0.12 ? 0.62 : 0.98 + 0.2 * dy; });
@@ -1026,6 +1059,8 @@
     '  }',
     // ---- the collar, sewn down; the strap, sewn along both edges and darker along them
     '  if (gm == 8) thr += clStitch(p.y - 1.4855, atan(p.x, p.z) * 0.08, fw);',
+    // ---- a hood: a seam down its middle, sewn either side
+    '  if (gm == 11) { dk += 0.3 * clSeam(p.x, vec3(1.0, 0.0, 0.0), 0.0006, fw); thr += clStitch(abs(p.x) - 0.0045, p.y + abs(p.z), fw); }',
     '  if (gm == 9) {',
     '    float x0 = sign(p.x) * pow(min(abs(p.x) / 0.172, 1.0), 1.25), d = abs(p.y - 1.238 + 0.222 * x0);',
     '    thr += clStitch(d - 0.016, p.x + p.z, fw);',
