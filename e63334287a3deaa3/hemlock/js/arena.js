@@ -491,6 +491,7 @@
       curtain.position.set(e.x, e.y - 14, e.z); curtain.scale.set(e.r, 99, e.r);
       lid.position.set(e.x, e.y + 85, e.z); lid.scale.set(e.r * 1.5, 1, e.r * 1.5);
       for (const u of [curtain.material.uniforms, lid.material.uniforms]) { u.k.value = k; u.t.value = t; u.fl.value = fl; u.L.value = L; }
+      curtain.material.uniforms.R.value = e.r; curtain.material.uniforms.uSl.value.set(Math.cos(e.i * 2.4 + 0.7) * 7, Math.sin(e.i * 2.4 + 0.7) * 7);
       const dc = Math.hypot(cam.x - e.x, cam.z - e.z), inside = smooth(e.r + 16, e.r - 12, dc) * k;
       if (inside > A.dark) A.dark = inside;
       // how near the rain is, for the sound of it (sfx.js): heard, muffled, from a good way outside the curtain
@@ -1736,6 +1737,18 @@
   // vent mouths, firelight), the crows, the rain, the storm's curtain and cloud, and the bolts. Puffs and decals are
   // worked out afresh every frame from the time alone, so there is nothing to keep in step between browsers.
   const MAXP = 1500, MAXD = 320;
+  // a flat slice of the shared noise (its smooth channel), for the storm's streaks: one read of a small flat picture
+  let streakT = null;
+  function streakTex() {
+    if (streakT) return streakT;
+    const src = HK.noise3().image.data, N = 32, d = new Uint8Array(N * N);
+    for (let i = 0; i < N * N; i++) d[i] = src[i * 2 + 1];
+    const t = new THREE.DataTexture(d, N, N, THREE.RedFormat, THREE.UnsignedByteType);
+    // (its streaks are metres across, so it is never seen shrunk much before the haze takes it: no smaller copies)
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+    t.needsUpdate = true;
+    return (streakT = t);
+  }
   let puffMesh = null, decMesh = null, birdIM = null, rain = null, curtain = null, lid = null, boltMesh = null, floodMesh = null, floodRip = null;
   let pPos, pPar, pCol, dPos, dPar, dCol, dNrm, nP = 0, nD = 0, nB = 0, boltPos, boltCol;
   const bolts = [], scorch = [], BURN_AT = ['chest', 'hips', 'haL', 'haR', 'knL', 'knR'];
@@ -1934,18 +1947,40 @@
     scene.add(rain);
     // the storm from outside: a curtain of rain under a slab of cloud
     const su = () => ({ t: { value: 0 }, k: { value: 0 }, fl: { value: 0 }, L: { value: 1 } });
-    const cg = new THREE.CylinderGeometry(1, 1, 1, 64, 1, true);
+    // The rain is a soft column, not a sheet: denser through its middle than at its edges (a line of sight crosses
+    // more of it there: the cosine between the column's outward direction and the line of sight, on the flat), with
+    // ragged edges, in heavier and lighter shafts that drift slowly round it, with faint streaks falling through them,
+    // its foot blown a few metres downwind (uSl, each storm its own way), and hazed with distance like everything else.
+    // The shafts and edges are worked out at the column's corners (128 round, 24 up), from the shared noise; only the
+    // streaks are read for each pixel, from a flat slice of it, which costs much less in software rendering. Both
+    // patterns go a whole number of times round the column, so they meet without a seam.
+    const cg = new THREE.CylinderGeometry(1, 1, 1, 128, 24, true);
     cg.translate(0, 0.5, 0);
     curtain = new THREE.Mesh(cg, new THREE.ShaderMaterial({
-      transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: false, uniforms: su(),
-      vertexShader: 'varying vec2 vUv; varying float vY; void main(){ vUv = uv; vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: [
-        'uniform float t; uniform float k; uniform float fl; uniform float L; varying vec2 vUv; varying float vY;',
+      transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: true,
+      uniforms: Object.assign(su(), THREE.UniformsUtils.clone(THREE.UniformsLib.fog), { R: { value: 50 }, uSl: { value: new THREE.Vector2() }, uN: { value: HK.noise3(true) }, uS: { value: streakTex() } }),
+      vertexShader: [
+        '#include <fog_pars_vertex>',
+        'uniform float t; uniform float k; uniform float R; uniform vec2 uSl; uniform highp sampler3D uN;',
+        'varying vec2 vUv; varying float vY; varying float vA;',
         'void main(){',
-        '  float s = 0.5 + 0.5 * sin(vUv.x * 520.0 + sin(vY * 11.0 - t * 2.4) * 1.6);',
-        '  float s2 = 0.5 + 0.5 * sin(vUv.x * 173.0 - t * 0.3);',
-        '  float a = (0.15 + 0.13 * s + 0.09 * s2) * smoothstep(0.0, 0.07, vY) * (0.4 + 0.6 * vY) * k;',
-        '  gl_FragColor = vec4(mix(vec3(0.2, 0.235, 0.29), vec3(0.07, 0.085, 0.115), vY) * L + vec3(0.5, 0.55, 0.7) * fl, a);',
+        '  vUv = uv; vY = position.y;',
+        '  vec4 wp = modelMatrix * vec4(position, 1.0); wp.xz += uSl * (1.0 - vY) * (1.0 - vY);',
+        '  float th = abs(dot(normalize(position.xz), normalize(cameraPosition.xz - wp.xz)));',
+        '  vec2 n = texture(uN, vec3(uv.x * floor(6.2832 * R / 45.0 + 0.5) + t * 0.002, vY * 99.0 / 260.0 + t * 0.004, 0.3)).rg;',
+        '  vA = (0.07 + 0.38 * smoothstep(0.15, 0.85, n.r)) * smoothstep(0.0, 0.07, vY) * (0.4 + 0.6 * vY);',
+        '  vA *= smoothstep(0.0, 0.5, th + 0.7 * (n.g - 0.5)) * (0.55 + 0.45 * th) * k;',
+        '  vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;',
+        '  #include <fog_vertex>',
+        '}'].join('\n'),
+      fragmentShader: [
+        '#include <fog_pars_fragment>',
+        'uniform float t; uniform float fl; uniform float L; uniform float R; uniform sampler2D uS;',
+        'varying vec2 vUv; varying float vY; varying float vA;',
+        'void main(){',
+        '  float st = texture(uS, vec2(vUv.x * floor(6.2832 * R / 11.0 + 0.5), vY * 1.1 + t * 0.09)).r;',
+        '  gl_FragColor = vec4(mix(vec3(0.2, 0.235, 0.29), vec3(0.07, 0.085, 0.115), vY) * L + vec3(0.5, 0.55, 0.7) * fl, vA * (0.8 + 0.4 * st));',
+        '  #include <fog_fragment>',
         '}'].join('\n')
     }));
     const lg = new THREE.CircleGeometry(1, 40);
