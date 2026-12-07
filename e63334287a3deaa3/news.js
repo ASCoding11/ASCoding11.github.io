@@ -94,6 +94,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-07', version: '2.34', title: 'Home page: faster wind, new shapes', kind: 'feature',
+     tags: ['Home page'], items: [
+      'The wind tunnel on the home page blows almost twice as fast.',
+      'The car is now an F1 car and the satellite is simpler, both as plain silhouettes.',
+      'The chart is a perfect square, with only its green and red lines in colour. You can still drag all three through the wind.']},
     {date: '2026-12-07', version: '2.33', title: 'New daily puzzle: Forkful', kind: 'game',
      games: ['Forkful'], img: 'm/thumbs/forkful.jpg', tags: ['Daily puzzles', 'Chess'], items: [
       'Forkful is a chess puzzle a day: find the move that mates or wins material, then keep going while the other side\'s replies play themselves.',

@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Home page: faster wind, new shapes": "Página de inicio: viento más rápido y figuras nuevas",
+    "Home page": "Página de inicio",
+    "The wind tunnel on the home page blows almost twice as fast.": "El túnel de viento de la página de inicio sopla casi el doble de rápido.",
+    "The car is now an F1 car and the satellite is simpler, both as plain silhouettes.": "El coche ahora es un coche de F1 y el satélite es más sencillo, los dos como siluetas lisas.",
+    "The chart is a perfect square, with only its green and red lines in colour. You can still drag all three through the wind.": "La gráfica es un cuadrado perfecto, y solo sus líneas verde y roja tienen color. Puedes seguir arrastrando las tres por el viento.",
     "New daily puzzle: Forkful": "Nuevo puzle diario: Forkful",
     "Daily puzzles": "Puzles diarios",
     "Chess": "Ajedrez",
