@@ -1884,7 +1884,7 @@
     m.onBeforeCompile = function (sh) {
       Object.assign(sh.uniforms, galeU);
       sh.uniforms.uBarkOn = barkU; sh.uniforms.uLeafTex = leafU;
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + BARK_GLSL + '\n' + LEAF_GLSL + '\n' + STONE_GLSL)
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFootY;\n' + BARK_GLSL + '\n' + LEAF_GLSL + '\n' + STONE_GLSL)
         .replace('#include <color_fragment>', [
           '#include <color_fragment>',
           // (the slopes of things across the screen are taken here, outside any branch, where they are always right)
@@ -1895,7 +1895,14 @@
           '  if (abs(vBark - 2.0) < 0.5) diffuseColor.rgb *= birchCol(vBarkP, max(length(lfPx), length(lfPy)), length(vViewPosition), bkH);',
           '  else diffuseColor.rgb *= barkTone(vBark, vBarkP, length(vViewPosition));',
           '}',
-          'if (lfOn && uBarkOn > 0.5) diffuseColor.rgb *= lfTone(vBark, vBarkP, max(length(lfPx), length(lfPy)), lfG);'].join('\n'))
+          'if (lfOn && uBarkOn > 0.5) diffuseColor.rgb *= lfTone(vBark, vBarkP, max(length(lfPx), length(lfPy)), lfG);',
+          // darker toward the foot, where it meets the ground and sees less of the sky (csPaint darkens the ground's side
+          // of it): a trunk over its lowest metre, a boulder (a lump sunk a fifth of the way into the ground: vFootY is
+          // its own height, -0.2 where it goes in), and a bush near the ground (it sits a third sunk). It fades out from
+          // 28 to 40 m away, before the trees there can change to their simple far shapes, which don't have it.
+          'float ftK = vBark < -0.5 ? smoothstep(-0.2, 0.32, vFootY) : vBark > 0.5 && vBark < 4.5 && abs(vBark - 3.0) > 0.5 ? smoothstep(-0.1, 1.1, vFootY)',
+          '  : abs(vBark - 8.0) < 0.5 ? smoothstep(-0.34, 0.2, vFootY) : 1.0;',
+          'diffuseColor.rgb *= mix(0.61, 1.0, max(ftK, smoothstep(28.0, 40.0, length(vViewPosition))));'].join('\n'))
         // tilt the normal over each clump (bump mapping from the height's slope across the screen)
         .replace('#include <normal_fragment_maps>', [
           '#include <normal_fragment_maps>',
@@ -1929,14 +1936,16 @@
           '    reflectedLight.indirectDiffuse += hemisphereLights[0].skyColor * lfT * max(-dot(normal, hemisphereLights[0].direction), 0.0);',
           '  #endif',
           '}'].join('\n'));
-      sh.vertexShader = W.GALE_GLSL + '\nattribute float bark;\nvarying float vBark;\nvarying vec3 vBarkP;\n' + sh.vertexShader.replace('#include <begin_vertex>', [
+      sh.vertexShader = W.GALE_GLSL + '\nattribute float bark;\nvarying float vBark;\nvarying vec3 vBarkP;\nvarying float vFootY;\n' + sh.vertexShader.replace('#include <begin_vertex>', [
         '#include <begin_vertex>',
-        'vBark = bark; vBarkP = abs(bark - 3.0) < 0.5 ? position.yxz : position;',
+        'vBark = bark; vBarkP = abs(bark - 3.0) < 0.5 ? position.yxz : position; vFootY = position.y;',
         '#ifdef USE_INSTANCING',
         '  if (bark > 4.5) { vBarkP *= length(instanceMatrix[0].xyz); vBarkP.xz += fract(instanceMatrix[3].xz * vec2(0.0731, 0.0617)) * 41.0; }',
         '  if (bark < -0.5) vBarkP = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz;',
         '#else',
         '  if (bark < -0.5) vBarkP = (modelMatrix * vec4(position, 1.0)).xyz;',
+        // (the stone ring, the landmarks and the hills' trees are built where they stand, so their heights are the world's)
+        '  vFootY = 9.0;',
         '#endif',
         GALE_BEND].join('\n'));
     };
@@ -2063,6 +2072,7 @@
     if (t.col) { t.col.y0 = t.col.y1 = -1e4; t.col.kind = 'felled'; }
     if (t.plat) t.plat.y = -1e4;
     t.falling = true;
+    csDirty();
   };
   // ... and it lands, lying toward (ux, uz)
   W.fellTree = function (t, ux, uz, ang) {
@@ -2093,6 +2103,7 @@
       for (let i = 0; i < t.mref.length; i += 2) t.mref[i].computeBoundingSphere();
     }
     felled.clear();
+    csDirty();
   };
   W.felledCount = () => felled.size;
 
@@ -2219,14 +2230,73 @@
     '      diffuseColor.rgb = mix(diffuseColor.rgb, rc, rw);',
     '    }',
     '  }'].join('\n');
+  // ------------------------------------------------------------------ contact shade
+  // Where a trunk, a stone or a bush stands on the ground, the ground round its foot sees less of the sky (and the litter
+  // lies damp against it), so it is darker there; without that they look stood on the ground rather than in it. A small
+  // one-byte picture of it, 64 m across round the camera (512 x 512, 12.5 cm a texel), is painted from the standing trees,
+  // the stones and the bushes in it whenever the camera has gone 6 m from its middle, or a tree comes down or is stood up
+  // again (about 0.4 ms in thick forest), and the ground's shader darkens by it out to 26 m from the camera, fading from
+  // 20 m, so the picture's edge is never seen. Each foot gets a soft ring: darkest at the bark or the stone, falling off
+  // as the square of the way out to about three trunk widths (for a stone, a little more than its own size; a bush's is
+  // fainter). Not on Fast. (The things' own feet are darkened by the tree material's shader: see windy.)
+  const CS_N = 512, CS_W = 64, CS_T = CS_W / CS_N;
+  const csU = W.csU = { uCsT: { value: null }, uCs: { value: new THREE.Vector4(0, 0, 1 / CS_W, 0) } };
+  let csB = null, csX = 1e9, csZ = 1e9, csOn = true;
+  W.contactShade = function (on) { csOn = on; csX = 1e9; if (!on) csU.uCs.value.w = 0; };
+  const csDirty = () => { csX = 1e9; };
+  function csRing(x, z, r0, R, k) {
+    const ox = csX - CS_W / 2, oz = csZ - CS_W / 2;
+    const i0 = Math.max(0, Math.floor((x - R - ox) / CS_T)), i1 = Math.min(CS_N - 1, Math.ceil((x + R - ox) / CS_T));
+    const j0 = Math.max(0, Math.floor((z - R - oz) / CS_T)), j1 = Math.min(CS_N - 1, Math.ceil((z + R - oz) / CS_T));
+    const R2 = R * R, ir = 1 / (R - r0);
+    for (let j = j0; j <= j1; j++) {
+      const dz = oz + (j + 0.5) * CS_T - z, dz2 = dz * dz, row = j * CS_N;
+      if (dz2 >= R2) continue;
+      for (let i = i0; i <= i1; i++) {
+        const dx = ox + (i + 0.5) * CS_T - x, d2 = dx * dx + dz2;
+        if (d2 >= R2) continue;
+        const d = Math.sqrt(d2), f = d <= r0 ? 1 : (R - d) * ir;
+        csB[row + i] = csB[row + i] * (1 - k * f * f) + 0.5;     // (rounded: a Uint8Array keeps the whole part)
+      }
+    }
+  }
+  function csPaint(cx, cz) {
+    csX = cx; csZ = cz;
+    if (!csB) {
+      csB = new Uint8Array(CS_N * CS_N);
+      const t = csU.uCsT.value = new THREE.DataTexture(csB, CS_N, CS_N, THREE.RedFormat, THREE.UnsignedByteType);
+      t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+    }
+    csB.fill(255);
+    const m = CS_W / 2 + 3;
+    for (const t of trees) {
+      if (t.down || t.falling || Math.abs(t.x - cx) > m || Math.abs(t.z - cz) > m) continue;
+      csRing(t.x, t.z, t.r * 0.9, t.r * 3.6 + 0.6, 0.6);
+    }
+    for (const k of rocks) {
+      if (Math.abs(k.x - cx) > m || Math.abs(k.z - cz) > m) continue;
+      csRing(k.x, k.z, k.s * 0.7, k.s * 1.75 + 0.45, 0.5);
+    }
+    for (const k of bushes) {
+      if (Math.abs(k.x - cx) > m || Math.abs(k.z - cz) > m) continue;
+      csRing(k.x, k.z, k.s * 0.6, k.s * 1.35 + 0.3, 0.35);
+    }
+    csU.uCsT.value.needsUpdate = true;
+    csU.uCs.value.set(cx, cz, 1 / CS_W, 1);
+  }
+  const CS_FRAG = [
+    '  if (uCs.w > 0.0) {',
+    '    float csd = length(vBurnP - cameraPosition.xz);',
+    '    if (csd < 26.0) diffuseColor.rgb *= mix(1.0, texture(uCsT, (vBurnP - uCs.xy) * uCs.z + 0.5).r, 1.0 - smoothstep(20.0, 26.0, csd));',
+    '  }'].join('\n');
   // the ground: leaf litter under the trees; black where a fire has been, with embers still glowing in it for a while and
   // a bright line at the front
   function burnable(m) {
     m.onBeforeCompile = function (sh) {
-      Object.assign(sh.uniforms, burnU, litU, wetU, W.skyU, rockU);
+      Object.assign(sh.uniforms, burnU, litU, wetU, W.skyU, rockU, csU);
       sh.vertexShader = 'varying vec2 vBurnP; varying float vGroundY; varying vec3 vGroundN; varying vec4 vRockV;\n' + ROCK_NOISE + '\n' + sh.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\n  { vec4 wp = modelMatrix * vec4(transformed, 1.0); vBurnP = wp.xz; vGroundY = wp.y; vGroundN = normalize(mat3(modelMatrix) * objectNormal); ' + ROCK_VERT + ' }');
-      sh.fragmentShader = 'varying vec2 vBurnP; varying float vGroundY;\n' + W.BURN_GLSL + '\n' + LIT_GLSL + '\n' + W.WATER_GLSL + '\n' + WET_FNS + '\n' + ROCK_GLSL + '\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', [
+      sh.fragmentShader = 'varying vec2 vBurnP; varying float vGroundY;\nuniform sampler2D uCsT; uniform vec4 uCs;\n' + W.BURN_GLSL + '\n' + LIT_GLSL + '\n' + W.WATER_GLSL + '\n' + WET_FNS + '\n' + ROCK_GLSL + '\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', [
         '#include <emissivemap_fragment>',
         // rock (see ROCK_GLSL), under the leaves
         ROCK_FRAG,
@@ -2234,6 +2304,8 @@
         LIT_FRAG,
         // where a flood has been (see W.setWet)
         WET_FRAG,
+        // darker round the feet of trunks and stones (see csPaint)
+        CS_FRAG,
         // wet ground at the ponds' edges: darker for a hand's breadth above the water (with a ragged top) and under it
         // (only the ponds' shores are this low; the rest of the ground skips it)
         '  if (vGroundY < ' + (W.WATER_Y + 0.4).toFixed(2) + ') {',
@@ -2468,6 +2540,7 @@
   let rimFog = null;
   const _fw = new THREE.Vector3();
   W.update = function (cam, far, t, camQ) {
+    if (csOn && (Math.abs(cam.x - csX) > 6 || Math.abs(cam.z - csZ) > 6)) csPaint(Math.round(cam.x), Math.round(cam.z));
     if (W.ripple && t != null) { W.ripple.offset.x = t * 0.012; W.ripple.offset.y = t * 0.007; }
     // what the water reflects: the sky's colours, and the ground's for the far bank
     const S = HK.Sky;
