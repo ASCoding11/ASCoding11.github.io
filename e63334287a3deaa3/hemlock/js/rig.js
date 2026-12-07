@@ -214,7 +214,7 @@
     // feet (right, left), and how the body is carrying itself
     c.fp = [foot(), foot()];
     c.buckleK = 0; c.flingK = 0; c.lookYaw = 0; c.lookTo = 0; c.blinkT = 0.5 + Math.random() * 3; c.blinkS = 1; c.blinkK = 0;
-    c.alertT = 0; c.alertK = 0; c.easeK = 0; c.tallK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0; c.gKeep = false; c.pss = 0; c.pth = 0; c.accF = 0; c.accR = 0;
+    c.alertT = 0; c.alertK = 0; c.easeK = 0; c.tallK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0; c.gKeep = false; c.pss = 0; c.pth = 0; c.accF = 0; c.accR = 0; c.leapF = -1; c.wasStand = true; c.pvy = 0; c.landK = 0; c.landT = 9;
     c.grip = [0, 0];          // how firmly each hand (right, left) is closed round the weapon: body.js turns the fist to suit
   };
   Rig.PART_MULT = { head: 1.35, torso: 1, arm: 0.85, leg: 0.8, body: 1 };
@@ -588,14 +588,42 @@
       const mx = R.x * c.mvx + F.x * c.mvz, mz = R.z * c.mvx + F.z * c.mvz, leftBack = (J.ftR.x - J.ftL.x) * mx + (J.ftR.z - J.ftL.z) * mz > 0;
       c.gait = 2 * Math.PI * (Math.floor(c.gait / (2 * Math.PI)) + gb + 0.2 * (1 - gb) + 0.25) - (leftBack ? Math.PI : 0);
     }
+    // In the air off a run, a leap: the stride's phase stops going round with the speed (entity.js) and is brought here,
+    // only ever forward and no faster than one and a half times a running stride, to where one foot has just pushed off
+    // behind and the other swings through in front with its knee up; as they come down it goes on to where that foot
+    // reaches out ahead to land on, so they come down onto it and run on. Not off a walk (its stride never has both feet
+    // off the ground): there the legs hold where they were. leapF: which foot leads (0 the right), the one nearer to it
+    // as they take off; a foot a little past it already counts as there (it holds), so a leg that is already out in front
+    // stays in front instead of the legs swapping over.
+    if (!stand && c.alive && !c.climb && !c.swimming && c.airK > 0.01 && mv > 0.3 && gb < 0.4) {
+      const ut = lerp(gb + 0.55, 0.96, clamp(-c.vel.y / 5.6, 0, 1)), uR = c.gait / (2 * Math.PI) - 0.25;
+      const togo = u => { const d = ((ut - u) % 1 + 1) % 1; return d > 0.85 ? 0 : d; };
+      if (c.leapF < 0) c.leapF = togo(uR) <= togo(uR + 0.5) ? 0 : 1;
+      const d = togo(uR + 0.5 * c.leapF);
+      if (d > 0) c.gait += Math.min(d, 0.75 * spd * dt / gL) * 2 * Math.PI;
+    } else if (stand) c.leapF = -1;
+    // In the air the feet draw up (airLift: up to 16 cm, easing in as they leave the ground); coming down they reach for
+    // what they will land on (the ground, a rock, a limb) over the last 0.3 s before they get there (by how fast they are
+    // falling and how far they have to go), so they land on their feet rather than with them tucked up, hanging over the
+    // ground until airK fades.
+    let airLift = 0;
+    if (!stand && c.airK > 0.001) {
+      const room = Math.max(0, c.pos.y - W.support(c.pos.x, c.pos.z, c.pos.y)), tl = c.vel.y < -0.1 ? room / -c.vel.y : 9;
+      airLift = Math.min(0.16 * smooth(0, 1, c.airK) * smooth(0.04, 0.3, tl), room);
+    }
     let gComp = 0;
     const ex = R.x * c.mvx + F.x * c.mvz, ez = R.z * c.mvx + F.z * c.mvz, gT = 2 * gL * mv;     // the way they are going; how far the body goes per turn of a foot's phase
+    // (landing this frame, where a foot was last frame is a frame behind: it was going along with the body)
+    const lx = stand && !c.wasStand ? c.vel.x * dt : 0, lz = stand && !c.wasStand ? c.vel.z * dt : 0;
     for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, f = fp[i], ft = i ? J.ftL : J.ftR, mem = keep && f.ok;
       const sw = s * (0.105 + 0.05 * c.crouchK), sf = s * (0.1 * c.airK - 0.03 * c.crouchK), ox0 = c.pos.x + R.x * sw + F.x * sf, oz0 = c.pos.z + R.z * sw + F.z * sf;   // the line the foot keeps to
       let u = ((c.gait + (s > 0 ? 0 : Math.PI)) / (2 * Math.PI) - 0.25) % 1, along, lift, v = -1, b0 = gb, rel = false;
       if (u < 0) u += 1;
       if (!mem) f.gm = 0;
+      // coming down without going anywhere (a standing jump, a drop), a foot the stride would have in the air is really on
+      // the ground: it stays where it landed, like the other one, until they move off or it steps back under them
+      else if (f.gm === 0 && !c.wasStand && mv < 0.3) { f.gm = 3; f.gx = ft.x + lx; f.gz = ft.z + lz; f.gu = u; }
       // Down or in the air. Remembering, a foot in the air stays in the air until its phase comes round to land, its swing
       // timed from where it lifted (gb0), however the share of the stride a foot is down changes meanwhile (slowing down
       // it grows); a swing also goes on in its own time (gd, a little longer than it would take at the speed it began at,
@@ -618,7 +646,7 @@
       if (mem) {
         const near = Math.hypot(ft.x - c.pos.x, ft.z - c.pos.z) < 1.2;
         if (down) {
-          if ((f.gm !== 1 && f.gm !== 3) || Math.hypot(f.gx - c.pos.x, f.gz - c.pos.z) > 1.2) { f.gm = early ? 3 : 1; f.gx = near ? ft.x : t3.x; f.gz = near ? ft.z : t3.z; }
+          if ((f.gm !== 1 && f.gm !== 3) || Math.hypot(f.gx - c.pos.x, f.gz - c.pos.z) > 1.2) { f.gm = early ? 3 : 1; f.gx = near ? ft.x + lx : t3.x; f.gz = near ? ft.z + lz : t3.z; }
           // while standing has most of the say and that foot takes a step, the spot the stride remembers goes with it
           // (else the foot would creep the rest of the way after landing, as the stride's last say fades)
           if (f.k >= 0 && pw > 0.5) { f.gx = f.x; f.gz = f.z; }
@@ -632,7 +660,7 @@
             f.gl0 = rel ? smooth(0.55, 1, u / gb) : 1;
             if (rel) lift = gHeel * f.gl0;
           }
-          else if (f.gm !== 2) { f.gm = 2; f.ox = near ? ft.x - t3.x : 0; f.oz = near ? ft.z - t3.z : 0; f.gv = v; f.gt = 0; f.gb0 = b0; f.gl0 = 1; f.gd = clamp(1.12 * (1 - v) * (1 - b0) * 2 * gL / Math.max(spd, 1), 0.1, 0.4); }
+          else if (f.gm !== 2) { f.gm = 2; f.ox = near ? ft.x + lx - t3.x : 0; f.oz = near ? ft.z + lz - t3.z : 0; f.gv = v; f.gt = 0; f.gb0 = b0; f.gl0 = 1; f.gd = clamp(1.12 * (1 - v) * (1 - b0) * 2 * gL / Math.max(spd, 1), 0.1, 0.4); }
           f.gt += dt;
           const fo = 1 - Math.max(smooth(f.gv, f.gv + 0.6, v), smooth(0, 0.25, f.gt));
           t3.x += f.ox * fo; t3.z += f.oz * fo;
@@ -651,7 +679,7 @@
       // shown (and so does its height), so handing over either way doesn't make it jump
       if (pw < 0.5) { f.x = t3.x; f.z = t3.z; f.lift = lift; f.yaw = f.dyaw; f.k = -1; }
       if (stand && !c.onPlat) { const gy = W.h(t3.x, t3.z); t3.y = clamp(gy, c.pos.y - 0.28, c.pos.y + 0.28); }
-      t3.y += D.ANKLE + lift + 0.16 * c.airK;
+      t3.y += D.ANKLE + lift + airLift;
       ft.copy(t3);
     }
     // ---- standing at ease: now and then the weight goes onto one leg ----
@@ -673,7 +701,12 @@
     // ---- hips: as high as the pose says, but no higher than the legs can reach (a long step or a wide stance sinks) ----
     // (running, they sink as a foot takes the weight and rise with both feet off the ground; walking, they ride highest over
     // the foot that is down)
-    let hipH = D.HIP + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * ((1 - wk) * (0.03 + 0.025 * run) * (0.35 - gComp) - wk * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK;
+    // landing from a jump or a fall the knees give, more the faster they came down: down in a few hundredths of a second
+    // and back up over a third of one
+    if (stand && !c.wasStand) { c.landK = clamp((-c.pvy - 2) / 6, 0, 1); c.landT = 0; }
+    c.wasStand = stand; c.pvy = c.vel.y; c.landT += dt;
+    const landDip = c.landK * (c.landT < 0.06 ? c.landT / 0.06 : 1 - smooth(0.06, 0.4, c.landT));
+    let hipH = D.HIP - 0.09 * landDip + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * ((1 - wk) * (0.03 + 0.025 * run) * (0.35 - gComp) - wk * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK;
     const hipH0 = hipH, hz = up[HZ] * c.standK, hpx = c.pos.x + F.x * hz + R.x * 0.035 * ws, hpz = c.pos.z + F.z * hz + R.z * 0.035 * ws;
     if (c.standK > 0.5) for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, ft = i ? J.ftL : J.ftR, ddx = ft.x - (hpx + R.x * s * D.HIPW), ddz = ft.z - (hpz + R.z * s * D.HIPW);
@@ -774,7 +807,9 @@
     const ar = (c.alive ? 0.16 : 0.28) + 0.22 * c.flingK, au = (c.alive ? -0.42 : -0.36) + 0.14 * c.flingK,
       af = c.alive ? 0.06 + 0.1 * c.lieK : 0.06 * (1 - c.lieK) - 0.07 * c.lieSide * c.lieK;
     const swk = SWING[cls] || 0.5;
-    hand.copy(J.chest).addScaledVector(crP, up[HR] - pumpI(-sg) * swk).addScaledVector(cu, hu2 + pumpU(-sg) * swk).addScaledVector(cf, hf2 - armSw * swk);
+    // in the air the arms come up a little, out and forward, for balance, and go back down as they land (airK fading)
+    const airA = c.alive ? c.airK * (1 - c.combatK) : 0;
+    hand.copy(J.chest).addScaledVector(crP, up[HR] + (0.07 * airA - pumpI(-sg)) * swk).addScaledVector(cu, hu2 + (pumpU(-sg) + 0.14 * airA) * swk).addScaledVector(cf, hf2 + (0.05 * airA - armSw) * swk);
     if (c.kickK > 0.001) hand.addScaledVector(c.kick, c.kickK);
     dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).normalize();
     const wp = c.wp;
@@ -863,7 +898,7 @@
       const prone = c.lieK > 0.3 || c.swimK > 0.3 || c.climbK > 0.3;
       let lg = prone || !c.item ? 0 : clamp(up[LG], 0, 1);
       const lu2 = up[LU] * cp + up[LF] * sp, lf2 = up[LF] * cp - up[LU] * sp;
-      t3.copy(J.chest).addScaledVector(crP, up[LR] + pumpI(sg) * (1 - c.eatLK)).addScaledVector(cu, lu2 + pumpU(sg) * (1 - c.eatLK)).addScaledVector(cf, lf2 + armSw * (1 - c.eatLK));
+      t3.copy(J.chest).addScaledVector(crP, up[LR] + (pumpI(sg) - 0.07 * airA) * (1 - c.eatLK)).addScaledVector(cu, lu2 + (pumpU(sg) + 0.14 * airA) * (1 - c.eatLK)).addScaledVector(cf, lf2 + (armSw + 0.05 * airA) * (1 - c.eatLK));
       if (lg > 0.001) {
         // on the weapon, as near the place the pose asks for as this arm can reach
         let gs = up[GS];
