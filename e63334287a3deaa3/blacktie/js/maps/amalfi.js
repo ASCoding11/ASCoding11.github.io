@@ -396,8 +396,8 @@
     }
     // porch roof, its back wall with the bronze doors, and the striped front above it
     B.box('stone', fx + 2, yT + 6.4, (fz0 + fz1) / 2, 5, 0.8, fz1 - fz0 + 1, 0, { col: C('#efebe3'), cls: 'shell', uvs: 1.5, bottom: true });
-    var wf = K.faceFrame(fx + 4.4, (fz0 + fz1) / 2, 1, 0, 0, 0, -1, 0); wf.fyaw = -Math.PI / 2;
-    [-6.6, 0, 6.6].forEach(function (u, k) { K.fq('dark', wf, u - 1.3, u + 1.3, yT, yT + 4.0, C('#ffffff'), 0.03); K.fq('door', wf, u - 1.2, u + 1.2, yT, yT + 3.9, C(k === 1 ? '#6a7a58' : '#5b3b26'), 0.05, [0, 0, 1, 0, 1, 1, 0, 1]); });
+    var wf = K.faceFrame(fx + 3, (fz0 + fz1) / 2, 1, 0, 0, 0, -1, 0); wf.fyaw = -Math.PI / 2;   // (on the nave's west face: they were drawn 1.4 m inside it, so the porch had no doors)
+    [-bay, 0, bay].forEach(function (u, k) { K.fq('dark', wf, u - 1.3, u + 1.3, yT, yT + 4.0, C('#ffffff'), 0.03); K.fq('door', wf, u - 1.2, u + 1.2, yT, yT + 3.9, C(k === 1 ? '#6a7a58' : '#5b3b26'), 0.05, [0, 0, 1, 0, 1, 1, 0, 1]); });
     W.addZone({ x0: fx - 0.5, z0: fz0, x1: fx + 4.5, z1: fz1, y0: yT - 1, y1: yT + 6, indoor: true, name: 'cathedral porch' });
     var frontY = yT + 7.2, frontH = 13, fw = fz1 - fz0 + 1, zc = (fz0 + fz1) / 2;
     var ff = K.faceFrame(fx + 1.6, zc, 1, 0, -0.3, 0, -1, 0);

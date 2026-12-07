@@ -11,7 +11,7 @@
   var T = THREE, M = RP.M, W = RP.W;
   var V = function (x, z, y) { return { x: x, z: z, y: y }; };
   function near(p, s, r) { return Math.hypot(p.pos.x - s.x, p.pos.z - s.z) < r && (s.y == null || Math.abs(p.pos.y - s.y) < 4); }
-  function guard(type, x, z, yaw, opts) { return RP.AI.spawnGuard(type, { x: x, z: z, yaw: yaw || 0 }, opts); }
+  function guard(type, x, z, yaw, opts) { return RP.AI.spawnGuard(type, { x: x, z: z, y: opts && opts.y, yaw: yaw || 0 }, opts); }   // (opts.y: a roof or tower top rather than the street)
   function pickup(kind, x, z, y) { RP.Run.pickup(kind, x, z, y); }
 
   // ------------------------------------------------------------------ 1. Lemon Light: the villa party
@@ -34,8 +34,7 @@
       guard('enforcer', -184, 58, 0, { patrol: [V(-184, 58), V(-154, 60), V(-150, 48), V(-184, 46)] });
       // inside: an elite by the study door, a marksman on the roof terrace
       guard('elite', -173, 29, Math.PI);
-      guard('marksman', -160, 22, 2.4, {});
-      RP.G.guards[RP.G.guards.length - 1].pos.y = 24 + 7.5;   // on the roof terrace's tiles
+      guard('marksman', -160, 22, 2.4, { y: 24 + 7.5 });   // on the roof terrace's tiles
       // guests on the terrace, in little groups
       var groups = [[-178, 48], [-170, 54], [-160, 50], [-182, 58], [-166, 60]];
       groups.forEach(function (g, i) { for (var k = 0; k < 3; k++) { var a = k / 3 * 6.28 + i; RP.AI.spawnCiv({ x: g[0] + Math.cos(a) * 0.9, z: g[1] + Math.sin(a) * 0.9, yaw: a + Math.PI }, { talk: k !== 1, wander: 0 }); } });
@@ -69,7 +68,7 @@
       m.wave = 0; m.waves = [
         [['sentry', -3, -27], ['sentry', 6, -29], ['enforcer', 2, -34], ['sentry', -10, -36], ['enforcer', 8, -14], ['sentry', -15, -16]],
         [['enforcer', -6, -52], ['shotgunner', -2, -50], ['enforcer', 4, -54], ['sentry', -9, -58], ['marksman', 30, -27, 13]],
-        [['elite', 28, -14, 13], ['elite', 28, -26, 13], ['gunner', 32, -20, 13], ['elite', 20, -12, 9.5]]
+        [['elite', 28, -14, 13], ['elite', 28, -26, 13], ['gunner', 31.2, -20, 13], ['elite', 20, -12, 9.5]]
       ];
       pickup('armour', -14, 12, 2.6); pickup('mod:grip', 3.2, 12.5, 2.6); pickup('mod:extmag', -2.4, 12.5, 2.6); pickup('ammo', -16, -10, 5); pickup('health', 9, -40, 5); pickup('ammo', 12, -6, 5);
     },
@@ -149,10 +148,10 @@
     loadout: { knife: 0, bat: 0, crowbar: 0, hammer: 0, club: 0, machete: 0, corsa: 90, bastion: 36, vespa: 192, tern: 180, gale: 150, breaker: 42, twinbore: 30, longreach: 30, mauler: 200, thumper: 8, hornet: 4, frag: 4, sticky: 3, smoke: 3, _start: 'corsa' },
     setup: function (m) {
       guard('sentry', 8, -30, -2.4); guard('sentry', -12, -8, 2.6, { patrol: [V(-12, -8), V(6, -8), V(6, -34), V(-12, -34)] });
-      guard('sentry', 30, 27, Math.PI); guard('enforcer', 18, 30, 2.8, { patrol: [V(18, 30), V(34, 30), V(35, 70), V(18, 30)] });
+      guard('sentry', 28.5, 27.2, Math.PI); guard('enforcer', 18, 30, 2.8, { patrol: [V(18, 30), V(34, 30), V(35, 70), V(18, 30)] });
       guard('sentry', -134, 11, Math.PI / 2); guard('sentry', -134, 15.5, Math.PI / 2); guard('enforcer', -168, 50, 0, { patrol: [V(-180, 50), V(-155, 52)] }); guard('elite', -170, 30, Math.PI);
       guard('enforcer', 96, 27, -1.6); guard('sentry', 92, 25, -1.6);
-      guard('marksman', 134, 46, -2.2); RP.G.guards[RP.G.guards.length - 1].pos.y = W.terrainH(140, 54) + 13;
+      guard('marksman', 138.4, 52.4, -2.2, { y: W.terrainH(140, 54) + 13 });   // on the Saracen tower's top (he used to hang in the air beside it)
       guard('sentry', -9, -84, 0, { patrol: [V(-9, -84), V(-12, -118), V(-9, -84)] });
       for (var i = 0; i < 8; i++) RP.AI.spawnCiv({ x: -13 + (i % 2) * 2.5, z: -32 + i * 3 }, { talk: i % 3 !== 0, wander: 4 });
       for (i = 0; i < 8; i++) RP.AI.spawnCiv({ x: -30 + i * 7, z: 18 + (i % 2) * 4 }, { wander: 10 });

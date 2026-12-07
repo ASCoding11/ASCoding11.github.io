@@ -57,12 +57,23 @@
   AI.place = placeName;
 
   // ------------------------------------------------------------------ spawn
+  // a spawn spot that a crate, a wall or a lamp post stands on is nudged to the nearest clear ground at the same height,
+  // so nobody starts the mission wedged inside the scenery (and stuck there, or popping out of it on the first step)
+  function clearSpot(spot, y) {
+    if (!W.blocked(spot.x, y + 0.1, spot.z, TU.radius, 1.5)) return;
+    for (var r = 0.35; r < 3; r += 0.35) for (var k = 0; k < 12; k++) {
+      var a = k * Math.PI / 6, nx = spot.x + Math.cos(a) * r, nz = spot.z + Math.sin(a) * r, gy = W.ground(nx, nz, y + 0.5, 0.9).y;
+      if (Math.abs(gy - y) < 0.45 && !W.blocked(nx, gy + 0.1, nz, TU.radius, 1.5)) { spot.x = nx; spot.z = nz; spot.y = gy; return; }
+    }
+  }
   AI.spawnGuard = function (type, spot, opts) {
     opts = opts || {};
+    spot = { x: spot.x, z: spot.z, y: spot.y, yaw: spot.yaw };
     var ty = TYPES[type] || TYPES.sentry, df = RP.diff();
     var a = RP.Chars.spawn(ty.kind);
     RP.R.scene.add(a.root);
     var y = spot.y != null ? spot.y : W.ground(spot.x, spot.z, W.terrainH(spot.x, spot.z) + 1.4).y   /* street level, not a roof above it */;
+    clearSpot(spot, y); if (spot.y != null) y = spot.y;
     var g = {
       actor: a, team: 'guard', type: type, ty: ty, alive: true, radius: TU.radius, pos: new T.Vector3(spot.x, y, spot.z), yaw: spot.yaw || 0,
       hp: ty.hp * df.hp, maxHp: ty.hp * df.hp, armour: ty.armour, weapon: opts.weapon || ty.weapon, mag: 0, aware: 0, state: opts.patrol ? 'patrol' : 'idle',
@@ -82,7 +93,9 @@
     opts = opts || {};
     var a = opts.actor || RP.Chars.spawn('guest', opts);   // (a traffic driver getting out keeps their own actor)
     if (!a.root.parent) RP.R.scene.add(a.root);
+    spot = { x: spot.x, z: spot.z, y: spot.y, yaw: spot.yaw };
     var y = spot.y != null ? spot.y : W.ground(spot.x, spot.z, W.terrainH(spot.x, spot.z) + 1.4).y   /* street level, not a roof above it */;
+    clearSpot(spot, y); if (spot.y != null) y = spot.y;
     var c = { actor: a, team: 'civ', alive: true, radius: TU.radius, pos: new T.Vector3(spot.x, y, spot.z), yaw: spot.yaw == null ? Math.random() * 6.28 : spot.yaw, state: 'idle',
       home: { x: spot.x, z: spot.z }, wander: opts.wander == null ? 6 : opts.wander, wait: Math.random() * 6, path: null, pathI: 0, speed: 0, fear: 0, think: Math.random(), talk: opts.talk };
     c.takeDamage = function (amt, info) { c.scare(info && info.point || c.pos, 4); };
