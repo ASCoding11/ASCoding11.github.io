@@ -23,7 +23,7 @@
   const Rig = HK.Rig = {};
   const V = () => new THREE.Vector3();
   const D = Rig.DIM = { HIP: 0.985, SPINE: 0.31, SH_UP: 0.2, SH_W: 0.185, NECK: 0.27, HEAD: 0.125, UA: 0.285, FA: 0.265, TH: 0.445, SHIN: 0.44, HIPW: 0.095, ANKLE: 0.07 };
-  const LEG2 = Math.pow((D.TH + D.SHIN) * 0.985, 2), ARM = (D.UA + D.FA) * 0.985;
+  const ARM = (D.UA + D.FA) * 0.985;
   // ---- what the numbers of a pose are
   const NP = Rig.NP = 21;
   const HR = 0, HU = 1, HF = 2,       // weapon hand: right, up, forward
@@ -214,7 +214,7 @@
     // feet (right, left), and how the body is carrying itself
     c.fp = [foot(), foot()];
     c.buckleK = 0; c.flingK = 0; c.lookYaw = 0; c.lookTo = 0; c.blinkT = 0.5 + Math.random() * 3; c.blinkS = 1; c.blinkK = 0;
-    c.alertT = 0; c.alertK = 0; c.easeK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0;
+    c.alertT = 0; c.alertK = 0; c.easeK = 0; c.tallK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0;
     c.grip = [0, 0];          // how firmly each hand (right, left) is closed round the weapon: body.js turns the fist to suit
   };
   Rig.PART_MULT = { head: 1.35, torso: 1, arm: 0.85, leg: 0.8, body: 1 };
@@ -308,10 +308,10 @@
 
   const F = V(), R = V(), U = new THREE.Vector3(0, 1, 0), Ub = V(), Fb = V(), cu = V(), cf0 = V(), cf = V(), cr = V(), crP = V(), t1 = V(), t2 = V(), t3 = V(), pole = V(), aimF = V(), aimU = V(), hand = V(), dirW = V(), tg = V();
   const _m = new THREE.Matrix4();
-  function ik(S, T, a, b, pl, E, H) {
+  function ik(S, T, a, b, pl, E, H, mx) {
     t1.subVectors(T, S);
     let L = t1.length();
-    const maxL = (a + b) * 0.995, minL = Math.abs(a - b) + 0.03;
+    const maxL = (a + b) * (mx || 0.995), minL = Math.abs(a - b) + 0.03;
     if (L < 1e-5) { t1.set(0, -1, 0); L = minL; } else t1.multiplyScalar(1 / L);
     L = clamp(L, minL, maxL);
     H.copy(S).addScaledVector(t1, L);
@@ -573,15 +573,22 @@
     // pelvis tips up on that side (the hip joints, tip), so the other knee softens; the shoulders tip the other way.
     const easy = stand && pw > 0.9 && c.stillT > 0.8 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow;
     c.easeK = damp(c.easeK, easy ? 1 : 0, easy ? 1.1 : 8, dt);
+    // Standing still and not on guard, the legs straighten: a leg can reach 99.9% of its length instead of 98.5%, and the
+    // hips rise 7 mm, so the knee of a leg taking the weight is nearly straight (about 5 degrees) and the other one soft,
+    // instead of both bent by 20 degrees or more as if about to sit. Walking, fighting, wary, crouching or drawing a bow
+    // they keep the soft knees (and the guards' own hip drop bends them further).
+    const tall = stand && pw > 0.9 && c.stillT > 0.2 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow;
+    c.tallK = damp(c.tallK, tall ? 1 : 0, tall ? 4 : 10, dt);
+    const legX = (D.TH + D.SHIN) * (0.985 + 0.014 * c.tallK), legX2 = legX * legX;
     let ws = 0;
     if (c.easeK > 0.001) { const wt = c.animT * 0.33; ws = c.easeK * Math.tanh(2.4 * (Math.sin(wt) + 0.6 * Math.sin(wt * 2.37 + 1.7))); }
     const tip = 0.008 * ws;
     // ---- hips: as high as the pose says, but no higher than the legs can reach (a long step or a wide stance sinks) ----
-    let hipH = D.HIP - 0.3 * c.crouchK - 0.19 * c.hunkK - Math.abs(Math.sin(c.gait)) * (0.022 + 0.03 * run) * mv - 0.05 * c.airK - up[HD] * c.standK;
+    let hipH = D.HIP + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK - Math.abs(Math.sin(c.gait)) * (0.022 + 0.03 * run) * mv - 0.05 * c.airK - up[HD] * c.standK;
     const hipH0 = hipH, hz = up[HZ] * c.standK, hpx = c.pos.x + F.x * hz + R.x * 0.035 * ws, hpz = c.pos.z + F.z * hz + R.z * 0.035 * ws;
     if (c.standK > 0.5) for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, ft = i ? J.ftL : J.ftR, ddx = ft.x - (hpx + R.x * s * D.HIPW), ddz = ft.z - (hpz + R.z * s * D.HIPW);
-      const lim = ft.y - c.pos.y + 0.04 - s * tip + Math.sqrt(Math.max(0.09, LEG2 - ddx * ddx - ddz * ddz));
+      const lim = ft.y - c.pos.y + 0.04 - s * tip + Math.sqrt(Math.max(0.09, legX2 - ddx * ddx - ddz * ddz));
       // a stride never drags the hips down far: the leg just stretches (or the foot leaves the ground) instead
       if (lim < hipH) hipH = Math.max(lim, hipH0 - 0.035 - 0.5 * (1 - c.gaitK));
     }
@@ -612,7 +619,7 @@
       const ky = pw * (1 - bodyMode);
       fd.set(Math.sin(f.yaw) * ky, 0, Math.cos(f.yaw) * ky).addScaledVector(pF, 1 - ky).normalize();
       pole.copy(fd).addScaledVector(pR, s * 0.18).addScaledVector(Ub, 0.25 * bodyMode);
-      ik(hj, t3, D.TH, D.SHIN, pole, kn, ft);
+      ik(hj, t3, D.TH, D.SHIN, pole, kn, ft, 0.995 + 0.004 * c.tallK);
     }
     // ---- spine and chest frame ----
     const lean = up[LN] + 0.1 * run * mv + 0.3 * c.crouchK + 0.16 * c.hunkK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
