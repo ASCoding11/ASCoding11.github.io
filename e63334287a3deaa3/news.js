@@ -1156,7 +1156,7 @@
   // mock of the part of the site that changed (a page, a panel, a phone…) in fine lines on a ground tinted with the
   // kind's colour. They're drawn with classes (.p paper, .o line, .oa accent line, .a accent, .a2 half accent,
   // .s soft accent, .t text, .m faint text, .sh shadow, .pf paper with no line, .w a line in the paper's colour)
-  // whose colours come from the page's variables, so they suit the light and dark pages and Retro TV by themselves.
+  // whose colours come from the page's variables, so they suit the light and dark pages by themselves.
   // 160 × 100, the reel's 16:10 picture slot. Which one an entry gets: artOf() below.
   function R(x, y, w, h, c, rx) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + (rx ? ' rx="' + rx + '"' : '') + ' class="' + c + '"/>'; }
   function C(x, y, r, c) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + c + '"/>'; }
@@ -1314,7 +1314,7 @@
       '.nws-fig{grid-area:f;position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:2px;background:color-mix(in srgb,var(--kc) 7%,var(--panel,#fff))}' +
       '.nws-fig img,.nws-fig svg{display:block;width:100%;height:100%;object-fit:cover}' +
       // the drawings (NEWS_ART) for entries with no picture: flat shapes and hairlines in the page's own colours on the
-      // fig's tint; the lines stay one pixel at any size. Retro TV: square edges and slightly heavier lines.
+      // fig's tint; the lines stay one pixel at any size.
       '.nws-fig:has(.nws-art){background:color-mix(in srgb,var(--kc) 11%,var(--panel,#fff))}' +
       '.nws-art{--al:color-mix(in srgb,var(--ink,#16201b) 34%,var(--panel,#fff));--ac:color-mix(in srgb,var(--kc) 78%,var(--ink,#16201b));overflow:hidden}' +
       '.nws-art .p,.nws-art .pf{fill:var(--panel,#fff)}.nws-art .p{stroke:var(--al)}.nws-art .pa{stroke:var(--ac)}' +
@@ -1323,7 +1323,6 @@
       '.nws-art .a{fill:var(--ac)}.nws-art .a2{fill:color-mix(in srgb,var(--kc) 48%,var(--panel,#fff))}.nws-art .s{fill:color-mix(in srgb,var(--kc) 20%,var(--panel,#fff))}' +
       '.nws-art .t{fill:color-mix(in srgb,var(--ink,#16201b) 66%,var(--panel,#fff))}.nws-art .m{fill:color-mix(in srgb,var(--ink,#16201b) 16%,var(--panel,#fff))}' +
       '.nws-art .sh{fill:color-mix(in srgb,var(--kc) 17%,transparent)}.nws-art .f{opacity:.45}.nws-art .d{stroke-dasharray:3 3}' +
-      'html.tv-on .nws-art rect{shape-rendering:crispEdges}html.tv-on .nws-art .p,html.tv-on .nws-art .o{stroke-width:1.5}' +
       '.nws-dl{grid-area:d;margin:0;display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden;font-family:var(--mono,var(--f-m,monospace));font-size:11.5px;font-weight:600;line-height:16px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--ink-2,#4a5751)}' +
       '.nws-dl > *{flex:none}.nws-dl > * + *::before{content:"";display:inline-block;width:1px;height:10px;margin-right:10px;vertical-align:-1px;background:var(--line,#d3dad2)}' +
       '.nws-kd{color:color-mix(in srgb,var(--kc) 72%,var(--ink,#16201b))}.nws-nw{color:var(--down,#b42318)}' +
