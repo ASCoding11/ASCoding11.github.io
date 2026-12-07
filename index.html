@@ -1206,13 +1206,14 @@ section#work{padding-top:clamp(36px,6vh,72px)}
       }
       for(i=0;i<256;i++){seaL[i]=Math.round(9+i*0.05);landL[i]=Math.round(52+i*0.42)}
     }
-    // The view: the ball tipped toward us (so the north shows) and leaning a little, lit from the upper left.
+    // The view: straight on and upright, north at the top and the equator level across the middle, so the land moves
+    // straight across as the ball turns. Lit from the upper left.
     function build(){
       var r=gcv.getBoundingClientRect(),d=Math.round(Math.min(r.width,r.height)*Math.min(window.devicePixelRatio||1,2));
       d=Math.max(120,Math.min(620,d));
       if(d===D)return;
       D=d;gcv.width=gcv.height=D;
-      var N=D*D,R=D/2-1.5,x,y,i=0,px,py,pz,rr,ax=0.36,az=-0.2,ca=Math.cos(ax),sa=Math.sin(ax),cz=Math.cos(az),sz=Math.sin(az),qx,qy,qz,t,la,lo,l;
+      var N=D*D,R=D/2-1.5,x,y,i=0,px,py,pz,rr,t,la,lo,l;
       u0=new Float32Array(N);v0=new Float32Array(N);lit=new Uint8Array(N);cov=new Uint8Array(N);
       img=ctx.createImageData(D,D);out=new Uint32Array(img.data.buffer);
       for(y=0;y<D;y++)for(x=0;x<D;x++,i++){
@@ -1223,10 +1224,8 @@ section#work{padding-top:clamp(36px,6vh,72px)}
         pz=rr<1?Math.sqrt(1-rr):0;
         l=Math.max(0,-0.48*px+0.56*py+0.67*pz);            // the light
         lit[i]=Math.round(255*Math.min(1,0.2+0.8*l));
-        // from the screen to the ball's own north-up frame: undo the lean, then the tip
-        qx=px*cz+py*sz;qy=-px*sz+py*cz;qz=pz;
-        t=qy*ca-qz*sa;qz=qy*sa+qz*ca;qy=t;
-        la=Math.asin(Math.max(-1,Math.min(1,qy)));lo=Math.atan2(qx,qz);
+        // the spot under this pixel: how far north it is, and how far round from the middle of the ball
+        la=Math.asin(Math.max(-1,Math.min(1,py)));lo=Math.atan2(px,pz);
         u0[i]=(lo/(2*Math.PI)+0.5)*TW;
         t=(0.5-la/Math.PI)*TH-0.5;v0[i]=t<0?0:t>TH-1.001?TH-1.001:t;
       }
