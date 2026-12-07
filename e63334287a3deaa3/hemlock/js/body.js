@@ -861,10 +861,14 @@
   function grip(bone, el, ha, sg, c) {
     const wp = c.wp;
     if (!c.item || !wp || c.lieK > 0.5) return;
-    const w = wp.pos.distanceToSquared(ha) < 1e-6 ? 1 : c.grip[1];
+    const own = wp.pos.distanceToSquared(ha) < 1e-6;
+    // (the left hand steadying a sword's scabbard as it is drawn turns to the scabbard instead, thumb toward the hilt:
+    // rig.js's sheathK and sheathDir)
+    const sh = !own && sg > 0 && c.sheathK > 0.01, dir = sh ? c.sheathDir : wp.dir;
+    const w = own ? 1 : sh ? c.sheathK : c.grip[1];
     if (w < 0.01) return;
     GD.subVectors(ha, el).normalize();
-    GZ.copy(wp.dir).addScaledVector(GD, -wp.dir.dot(GD));
+    GZ.copy(dir).addScaledVector(GD, -dir.dot(GD));
     const k = smooth(0.12, 0.35, GZ.length()) * Math.min(1, w);
     if (k <= 0) return;
     const e = bone.matrixWorld.elements;
@@ -872,7 +876,7 @@
     GZ.addScaledVector(GD, -GZ.dot(GD)).normalize();
     // and bends at the wrist, toward the little finger (or a little toward the thumb) as far as a wrist goes, so that a
     // handle running on down the forearm still lies across the palm (rig.js's seatAt does the same)
-    const dv = clamp(Math.atan2(wp.dir.dot(GD), wp.dir.dot(GZ)), -WRIST[0], WRIST[1]) * k;
+    const dv = clamp(Math.atan2(dir.dot(GD), dir.dot(GZ)), -WRIST[0], WRIST[1]) * k;
     if (dv !== 0) { const cd = Math.cos(dv), sd = Math.sin(dv); GT.copy(GD).multiplyScalar(cd).addScaledVector(GZ, -sd); GZ.multiplyScalar(cd).addScaledVector(GD, sd); GD.copy(GT); }
     X.copy(GD).multiplyScalar(sg); GY.crossVectors(GZ, X);
     bone.matrixWorld.makeBasis(X, GY, GZ).setPosition(ha.x + o.x, ha.y + o.y, ha.z + o.z);
