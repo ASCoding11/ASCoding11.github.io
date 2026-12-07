@@ -757,7 +757,7 @@
       c.pss = ss; c.pth = th;
       c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
     }
-    const lean = up[LN] + mv * (0.03 * c.mvz + 0.12 * run) + clamp(0.011 * c.accF, -0.1, 0.2) + 0.3 * c.crouchK + 0.16 * c.hunkK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
+    const lean = up[LN] + mv * (0.03 * c.mvz + 0.12 * run) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
     const tw = up[TW] * m + c.flinchK * 0.25 * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK);
     const rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1);
     const cl = Math.cos(lean), sl = Math.sin(lean);
@@ -800,7 +800,9 @@
     // arms swing against the legs; walking nearly straight, the elbows a little bent and the hand coming up a little as it
     // swings forward; running the elbows bend to near a right angle and the arms pump, the hand coming up toward the
     // chest and in toward the middle in front, and back past the hip behind (aS: how far forward an arm has swung)
-    const armA = mv * (1 - c.combatK) * (1 - 0.8 * c.alertK), sg = Math.sin(c.gait) * m, armSw = sg * (0.2 + 0.05 * run) * armA;
+    // crouching, the arms come forward and the elbows bend, the hands held low in front for balance, swinging less (snk)
+    const snk = c.alive ? c.crouchK * (1 - c.combatK) * (1 - c.bowK) : 0;
+    const armA = mv * (1 - c.combatK) * (1 - 0.8 * c.alertK), sg = Math.sin(c.gait) * m, armSw = sg * (0.2 + 0.05 * run) * armA * (1 - 0.5 * snk);
     const pumpU = aS => armA * (run * (0.17 + 0.07 * Math.max(0, aS)) + (1 - run) * (0.02 + 0.03 * Math.max(0, aS)));
     const pumpI = aS => armA * run * 0.07 * Math.max(0, aS), tuck = 1 - 0.75 * run * armA;     // (running, the elbows go back, not out)
     // lying down: a sleeper's hands rest on the belly; the dead's lie out on the ground (flung wide as they fall)
@@ -809,9 +811,11 @@
     const swk = SWING[cls] || 0.5;
     // in the air the arms come up a little, out and forward, for balance, and go back down as they land (airK fading)
     const airA = c.alive ? c.airK * (1 - c.combatK) : 0;
-    hand.copy(J.chest).addScaledVector(crP, up[HR] + (0.07 * airA - pumpI(-sg)) * swk).addScaledVector(cu, hu2 + (pumpU(-sg) + 0.14 * airA) * swk).addScaledVector(cf, hf2 + (0.05 * airA - armSw) * swk);
+    hand.copy(J.chest).addScaledVector(crP, up[HR] + (0.07 * airA - pumpI(-sg)) * swk + 0.03 * snk).addScaledVector(cu, hu2 + (pumpU(-sg) + 0.14 * airA) * swk + 0.1 * snk).addScaledVector(cf, hf2 + (0.05 * airA - armSw) * swk + 0.15 * snk);
     if (c.kickK > 0.001) hand.addScaledVector(c.kick, c.kickK);
-    dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).normalize();
+    // (sneaking, a weapon in hand is carried flatter, pointing ahead: crouched that low, a sword's tip or a spear's butt
+    // would otherwise drag on the ground; a bow stays upright)
+    dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).addScaledVector(F, cls === 'bow' ? 0 : 0.9 * snk).normalize();
     const wp = c.wp;
     wp.pb0.copy(wp.b0); wp.pb1.copy(wp.b1);
     let leftSet = false, fistHit = false;
@@ -898,7 +902,7 @@
       const prone = c.lieK > 0.3 || c.swimK > 0.3 || c.climbK > 0.3;
       let lg = prone || !c.item ? 0 : clamp(up[LG], 0, 1);
       const lu2 = up[LU] * cp + up[LF] * sp, lf2 = up[LF] * cp - up[LU] * sp;
-      t3.copy(J.chest).addScaledVector(crP, up[LR] + (pumpI(sg) - 0.07 * airA) * (1 - c.eatLK)).addScaledVector(cu, lu2 + (pumpU(sg) + 0.14 * airA) * (1 - c.eatLK)).addScaledVector(cf, lf2 + (armSw + 0.05 * airA) * (1 - c.eatLK));
+      t3.copy(J.chest).addScaledVector(crP, up[LR] + (pumpI(sg) - 0.07 * airA - 0.03 * snk) * (1 - c.eatLK)).addScaledVector(cu, lu2 + (pumpU(sg) + 0.14 * airA + 0.1 * snk) * (1 - c.eatLK)).addScaledVector(cf, lf2 + (armSw + 0.05 * airA + 0.15 * snk) * (1 - c.eatLK));
       if (lg > 0.001) {
         // on the weapon, as near the place the pose asks for as this arm can reach
         let gs = up[GS];
