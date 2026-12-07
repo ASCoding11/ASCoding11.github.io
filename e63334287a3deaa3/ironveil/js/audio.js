@@ -583,6 +583,21 @@
     D.norm(d); k.clip(d, 1.6);
     return k.rev(d, 2.2, 0.6, 0.7);
   });
+  // the enemy tank's gun (tank.js): a hard crack with a chest-deep blast under it, the breech slamming back inside the
+  // turret, then a long roll off the houses and fields. Heard from far off, so it carries further than a rifle.
+  S('tank_gun', { vars: 2, prio: 3, vol: 1, jit: 0.025, ref: 22, lpd: 120, peak: 0.97, sos: true, fo: 0.6 }, function* (k) {
+    const len = 4.4, d = gunDry(k, len, { crackHp: 1500, crackTau: 0.0032, crack: 1.4, snapF: 1700, snapTau: 0.014, snap: 0.9,
+      t0: 95, t1: 30, tf: 0.09, thumpTau: 0.26, thump: 1.25, bodyF: 430, bodyTau: 0.09, body: 0.95, lowF: 170, lowTau: 0.2, low: 1.15, drive: 3.2, lo: 0.8 });
+    k.add(d, k.th(1.4, k.j(62, 0.05), 24, 0.16, 0.42, 0.002), 0.9);                                       // the pressure wave
+    D.norm(d);
+    yield;
+    k.add(d, k.metal(0.5, k.j(340, 0.06), [1, 2.15, 3.4, 5.2], 0.09), 0.07, 0.06);                         // the breech
+    const s = slap(k, d, 900);
+    k.add(d, gunTail(k, 4.0, 1.05, 1500, 140), 0.34, 0.015);
+    k.add(d, s, 0.22, k.j(0.28)); k.add(d, s, 0.16, k.j(0.52)); k.add(d, s, 0.1, k.j(0.9)); k.add(d, s, 0.06, k.j(1.4));
+    yield;
+    return k.rev(d, 1.8, 0.55, 0.35);
+  });
   S('flak', { prio: 1, vol: 0.7, jit: 0.05, ref: 80, lpd: 500, div: 2, fo: 0.5 }, function (k) {
     const len = 3.6, d = k.buf(len), nShots = 3 + (k.rnd() * 3 | 0);
     let t = 0;
@@ -897,6 +912,33 @@
     }
     return out;
   });
+  /* an enemy tank's engine and tracks (mission 7), played through A.loop so they follow the tank. The engine is a big petrol
+     V12 at a fast idle: firing pulses about 46 a second, each a short dark knock, uneven by a few per cent, over a low
+     rumble and the whine of the cooling fans. A.loop raises its pitch as the tank pulls away. Every pulse is wrapped into
+     the loop, so it joins without a seam. */
+  S('tank_engine', { vars: 1, loop: true, internal: true, div: 2, peak: 0.75, ref: 7, lpd: 70 }, function (k) {
+    const sec = 2.4, n = k.n(sec), nx = n + k.n(0.3), out = new Float32Array(n);
+    let t = 0, i = 0;
+    while (t < sec) {
+      const p = k.nz(0.06, 'lp', k.j(520, 0.15), 0.9, k.r(0.008, 0.014), 0.0006), g = (i % 2 ? 0.72 : 1) * k.j(1, 0.12);      // every other cylinder bank a little softer
+      D.mixWrap(out, p, g, Math.round(t * k.sr)); t += k.j(1 / 46, 0.04); i++;
+    }
+    D.norm(out);      // (each knock is filtered on its own: a filter over the wrapped loop would click at the seam)
+    const r = D.noise(nx, k.rnd); k.lp(r, 75); k.hp(r, 22); D.mix(out, D.norm(D.loopify(r, n)), 0.55, 0);                        // the low rumble of the whole hull
+    const w = D.noise(nx, k.rnd); k.bp(w, 1150, 6); D.mix(out, D.norm(D.loopify(w, n)), 0.07, 0);                                 // the fans
+    return out;
+  });
+  /* the tracks: links knocking over the sprockets and road wheels, a dry squeal now and then, and the ground rumbling under
+     them. Its level and pitch follow the tank's speed (A.loop). */
+  S('tank_tracks', { vars: 1, loop: true, internal: true, peak: 0.75, ref: 6, lpd: 50 }, function (k) {
+    const sec = 3, n = k.n(sec), nx = n + k.n(0.3), out = new Float32Array(n);
+    let t = 0;
+    while (t < sec) { D.mixWrap(out, k.metal(0.09, k.j(330, 0.2), [1, 1.6, 2.7, 4.1], 0.02), k.r(0.35, 1), Math.round(t * k.sr)); t += k.r(0.035, 0.075); }
+    for (let q = 0; q < 3; q++) { const s = k.noise(0.5); k.bp(s, k.j(2300, 0.15), 9); D.fade(s, k.n(0.12), k.n(0.25)); D.mixWrap(out, D.norm(s), 0.12, Math.round(k.r(0, sec) * k.sr)); }
+    D.norm(out);
+    const r = D.noise(nx, k.rnd); k.lp(r, 140); k.hp(r, 25); D.mix(out, D.norm(D.loopify(r, n)), 0.6, 0);
+    return out;
+  });
 
   // ---- music: four stems of the same length, D minor, 72 beats a minute, four bars --------------------
   const BPM = 72, BEATS = 16, MUSIC_SEC = BEATS * 60 / BPM;
@@ -1209,6 +1251,38 @@
     voices.push(v);
     src.start(t);
   }
+
+  /* a sound that runs while its owner wants it (a tank's engine): A.loop(name) gives {set(x, y, z, vol, rate), stop()}.
+     Call set every frame with where it is, how loud (0 to 1, times the recipe's vol) and its playback rate (change both
+     gradually: they are set as given); it starts on the first call with some volume, fades smoothly, and goes quiet with
+     stop() or when set is no longer called. It is not one of the pooled voices. */
+  function loop(name) {
+    let v = null;
+    const h = {
+      set(x, y, z, vol, rate) {
+        const d = defs[name]; if (!ctx || !d || !d.bufs.length) return;
+        const t = ctx.currentTime, dist = Math.hypot(x - LP[0], y - LP[1], z - LP[2]), g = d.vol * Math.max(0, vol);
+        if (!v) { if (g < 0.002) return;
+          const src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), gain = ctx.createGain(), pan = ctx.createPanner();
+          src.buffer = d.bufs[0]; src.loop = true; lp.type = 'lowpass'; lp.Q.value = 0.5; gain.gain.value = 0;
+          pan.panningModel = 'equalpower'; pan.distanceModel = 'inverse'; pan.refDistance = d.ref; pan.rolloffFactor = d.roll; pan.maxDistance = 10000;
+          src.connect(lp); lp.connect(gain); gain.connect(pan); pan.connect(sfxBus); src.start(t, Math.random() * src.buffer.duration);
+          v = { src: src, lp: lp, gain: gain, pan: pan }; }
+        if (v.pan.positionX) { v.pan.positionX.value = x; v.pan.positionY.value = y; v.pan.positionZ.value = z; } else v.pan.setPosition(x, y, z);
+        v.lp.frequency.value = clamp(18000 / (1 + Math.pow(dist / d.lpd, 1.5)), 320, 18000); v.src.playbackRate.value = rate || 1;
+        // it fades to the new level, and fades out by itself 0.4 s after the last call, so it never drones on over a menu
+        const gp = v.gain.gain; gp.cancelScheduledValues(t); gp.setTargetAtTime(g, t, 0.12); gp.setTargetAtTime(0, t + 0.4, 0.15);
+      },
+      stop() {
+        if (!v) return; const u = v; v = null; const t = ctx.currentTime;
+        u.gain.gain.cancelScheduledValues(t); u.gain.gain.setTargetAtTime(0, t, 0.1);
+        try { u.src.stop(t + 0.6); } catch (e) {}
+        u.src.onended = () => { try { u.src.disconnect(); u.lp.disconnect(); u.gain.disconnect(); u.pan.disconnect(); } catch (e) {} };
+      }
+    };
+    return h;
+  }
+  A.loop = loop;
 
   // ---- rain bed
   function loopSrc(name, dest, when) {

@@ -11,6 +11,13 @@
   P.add = (list) => { for (const b of list) { b.id = boxes.length; boxes.push(b);
     for (let j = ci(b.minZ); j <= ci(b.maxZ); j++) for (let i = ci(b.minX); i <= ci(b.maxX); i++) (grid[j * GN + i] = grid[j * GN + i] || []).push(b); } };
   P.remove = (b) => { b.dead = true; };
+  /* a box that moves (a tank's hull): out of the grid cells it covered, new bounds, into the cells it covers now. It keeps
+     its id, so a vehicle carries its colliders along without leaving a trail of dead boxes in the cells behind it */
+  P.moveBox = (b, minX, maxX, minZ, maxZ) => {
+    for (let j = ci(b.minZ); j <= ci(b.maxZ); j++) for (let i = ci(b.minX); i <= ci(b.maxX); i++) { const L = grid[j * GN + i]; if (!L) continue; const k = L.indexOf(b); if (k >= 0) L.splice(k, 1); }
+    b.minX = minX; b.maxX = maxX; b.minZ = minZ; b.maxZ = maxZ;
+    for (let j = ci(minZ); j <= ci(maxZ); j++) for (let i = ci(minX); i <= ci(maxX); i++) (grid[j * GN + i] = grid[j * GN + i] || []).push(b);
+  };
 
   /* slide a standing cylinder (feet at y, radius r, height h) to x,z; returns the corrected position in out */
   P.move = (out, x, y, z, r, h) => {

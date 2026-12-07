@@ -49,7 +49,8 @@
    ROUTES are waypoints through each map: [x, z] walk there; ['use', id] go to that target and hold E; ['wait', x, z, s]
    go there and wait (a fuse); ['hold', x, z] go there and stay (a mission that ends by itself); ['exit'] walk to the
    way out; ['straight', x, z] walk straight there, off the path grid (a stair, the belfry floor); ['until', phase] stay
-   put, fighting, until the mission's phase is that (a roof to hold); ['snipe', phases, ring,
+   put, fighting, until the mission's phase is that (a roof to hold); ['ready', id] stay put, fighting, until that target
+   can take a charge (a tank that has stopped); ['snipe', phases, ring,
    arches] while the mission's phase is one of those, stand at whichever arch (points on the ring, walked round in order)
    sees the most soldiers, the ones hunting someone first, else the one that sees the man they are after; ['ring', ring,
    k] walk round the ring to point k; ['phase', name] marks where to carry on after coming back in at a checkpoint in that
@@ -77,7 +78,13 @@ const ROUTES = {
   battery: [[-56, -36], [-56, -29], [-47, -21], [-42.5, -17], [-42.5, -10], ['phase', 'trench'], [-42.5, -2], [-42.5, 1.5], [-50.5, 1.5], [-50.5, 5.5], [-66.5, 5.5], [-66.5, 9.5], [-66, 12.5], [-63, 16],
     ['phase', 'gal'], [-58, 18.5], ['use', 'G1'], ['phase', 'guns'], ['wait', -48, 18.5, 14.5], ['use', 'G2'], ['wait', -16, 18.5, 14.5], ['use', 'G3'], ['wait', 16, 18.5, 14.5], ['use', 'G4'], ['wait', 48, 18.5, 14.5],
     ['phase', 'point'], [57.5, 16], [58, 8], [62, 4.5], [70, 10], [75.5, 18], [75.5, 21.2], ['straight', 74.2, 21.2], ['straight', 67, 21.2], ['straight', 67.2, 23.2], ['straight', 70.2, 23.8], ['use', 'F'],
-    ['phase', 'hold'], ['until', 'boat'], ['phase', 'boat'], ['straight', 67.2, 23.2], ['straight', 67, 21.2], ['straight', 74.4, 21.2], ['straight', 75.6, 21.2], [76, 32], ['exit']]
+    ['phase', 'hold'], ['until', 'boat'], ['phase', 'boat'], ['straight', 67.2, 23.2], ['straight', 67, 21.2], ['straight', 74.4, 21.2], ['straight', 75.6, 21.2], [76, 32], ['exit']],
+  crossroads: [[0, 6], [-1.8, 9.8], ['phase', 'w1'], ['until', 'w2'], ['phase', 'w2'], ['wait', -4.6, 9.4, 1.5], [-1.8, 9.8], ['until', 'tank1'],
+    ['phase', 'tank1'], ['wait', -4.6, 9.4, 1], [-8, 3], [-26.5, 3], [-26.5, 16], [-30, 30], [-27, 41.5], ['ready', 'T1'], [-15, 40.5], ['use', 'T1'], ['wait', -16, 41, 7],
+    ['phase', 'fall'], [-27, 41.5], [-30, 30], [-26.5, 16], [-26.5, 3], [-26.5, -17], [-23, -18], [-23, -23],
+    ['phase', 'hold'], ['wait', -24, -31, 1], ['until', 'tank2'],
+    ['phase', 'tank2'], [-28, -34], [-28, -40], [-26, -46], [-12, -48], ['ready', 'T2'], [0, -48], [0, -34], ['use', 'T2'], ['wait', 1, -42, 7],
+    ['phase', 'relief'], ['exit']]
 };
 const SKILLS = { ace: { see: 60, seeHot: 60, react: 0.35, turn: 4.2, wob: 0.011, tol: 0.035, retreat: 0 }, human: { see: 30, seeHot: 60, react: 0.6, turn: 2.6, wob: 0.03, tol: 0.05, retreat: 35 } };
 const argv = process.argv.slice(2), opt = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : d; };
@@ -128,6 +135,7 @@ function installBot([route, SK]) {
     if (k === 'exit') { goTo(MO.level.exit.x, MO.level.exit.z, dt); return; }
     if (k === 'phase') { B.i++; return; }
     if (k === 'until') { if (MO.mission.state_().phase === w[1]) B.i++; return; }
+    if (k === 'ready') { const t = MO.level.targets.find((q) => q.id === w[1]); if (!t || t.planted || !t.locked || !t.locked(MO.mission)) B.i++; return; }
     if (k === 'straight') { if (Math.hypot(w[1] - P.pos.x, w[2] - P.pos.z) < 0.4) { B.i++; return; } straight(w[1], w[2], dt); return; }
     if (k === 'ring') { ringAt(w[1]); if (ringTo(w[1], w[2], dt)) B.i++; return; }
     if (k === 'snipe') { const ph = MO.mission.state_().phase, R = w[2], C = MO.missions.current.courier; if (w[1].indexOf(ph) < 0) { B.i++; return; } ringAt(R);
