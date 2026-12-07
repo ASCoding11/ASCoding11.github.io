@@ -51,7 +51,7 @@ if(/^(www\.)?ascoding11\.com$/.test(location.hostname)&&!location.hash&&!locatio
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <link rel="stylesheet" href="site.css">
 <link rel="manifest" href="/manifest.webmanifest"> <!-- installable as an app (see install.js) -->
-<meta name="theme-color" content="#10261C">
+<meta name="theme-color" content="#08090B"> <!-- the home page's own dark ground; the script at the bottom keeps it in step with the theme -->
 <link rel="icon" href="/icons/app.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -60,33 +60,37 @@ if(/^(www\.)?ascoding11\.com$/.test(location.hostname)&&!location.hash&&!locatio
 <meta name="google-adsense-account" content="ca-pub-1712937102765568">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap">
 <style>
-/* ---------- Home page look (2026 studio redesign) ----------
+/* ---------- Home page look (wind tunnel redesign) ----------
    Everything here is scoped to the home page's own elements. While the home page is showing (its .hero is in the
    page) the colours below replace site.css's; once the Back Room opens here (reveal() swaps out the header and the
    section), .hero is gone, so :has() stops matching and the Back Room looks exactly as before.
-   Motion vocabulary: 160 ms for hovers, 700 ms ease-out for entrances, 70 ms stagger; one signature piece (the
-   ribbon behind the hero, script at the bottom). */
+   The home page is dark unless Light is picked in the theme switch (Auto is dark here, whatever the device says).
+   Accents: UChicago maroon and Princeton orange, used in equal measure; everything else is black, grey and white.
+   Motion vocabulary: 160 ms for hovers, 500 to 700 ms ease-out for entrances; one signature piece (the wind tunnel
+   behind the hero, script at the bottom). */
 :root:has(.hero){
-  --ground:#F5F5F2; --panel:#FFFFFF; --panel-2:#EEEEEA; --ink:#121416; --ink-2:#5C6167; --ink-3:#8A8F95; --line:#E2E2DD;
-  --accent:#2F4FC4; --accent-ink:#FFFFFF; --head:"Inter Tight",var(--body);
-  --fx-a:#2F4FC4; --fx-b:#5B5BEA; --fx-c:#A57BF0; --fx-line:.9; --fx-glow:0;
+  color-scheme:dark;
+  --ground:#08090B; --panel:#0F1114; --panel-2:#16191D; --ink:#F1F2F4; --ink-2:#A2A8B0; --ink-3:#6C727A; --line:#22262C;
+  --maroon:#800000; --orange:#E77500; --red:#E0353D; --orange-hi:#F58025;
+  --accent:#F58025; --accent-ink:#0B0C0E; --head:"Inter Tight",var(--body);
+  --wind:#C4CAD3; --wind-slow:#D2242D; --wind-fast:#F58025; --wind-a:.66; --wind-w:1.15;   /* the smoke lines (read by the script) */
+  --shape:#E9EBEE; --shape-ink:#0B0C0E;
   --ease:cubic-bezier(.2,.7,.2,1);
+  --top-h:70px;                         /* the top bar's height; the script keeps it exact */
+  overflow-x:clip;                      /* the wind tunnel is 100vw wide; never let a scrollbar's width add a sideways scroll */
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]):has(.hero){
-    --ground:#0C0D0F; --panel:#131416; --panel-2:#1A1B1E; --ink:#ECEDEE; --ink-2:#9CA1A8; --ink-3:#6E737A; --line:#25272B;
-    --accent:#93A8FF; --accent-ink:#0C0D0F;
-    --fx-a:#7B93FF; --fx-b:#9A8BFF; --fx-c:#D9B4FF; --fx-line:.85; --fx-glow:.07;
-  }
+:root[data-theme="light"]:has(.hero){
+  color-scheme:light;
+  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#8A8F95; --line:#DEDED9;
+  --red:#A3121B; --orange-hi:#D96C00;
+  --accent:#B45309; --accent-ink:#FFFFFF;
+  --wind:#60666F; --wind-slow:#8E0B12; --wind-fast:#E77500; --wind-a:.62; --wind-w:1.1;
+  --shape:#15171A; --shape-ink:#F4F4F1;
 }
-:root[data-theme="dark"]:has(.hero){
-  --ground:#0C0D0F; --panel:#131416; --panel-2:#1A1B1E; --ink:#ECEDEE; --ink-2:#9CA1A8; --ink-3:#6E737A; --line:#25272B;
-  --accent:#93A8FF; --accent-ink:#0C0D0F;
-  --fx-a:#7B93FF; --fx-b:#9A8BFF; --fx-c:#D9B4FF; --fx-line:.85; --fx-glow:.07;
-}
+@media (max-width:700px){:root:has(.hero){--top-h:112px}}
 body:has(.hero){background:var(--ground);-webkit-font-smoothing:antialiased}
 body:has(.hero) .wrap{max-width:1180px}
-body:has(.hero) .topbar{border-bottom:1px solid var(--line);padding:16px 0}
+body:has(.hero) .topbar{border-bottom:1px solid transparent;padding:16px 0}
 body:has(.hero) .wordmark{font:600 20px/1 var(--head);letter-spacing:-.02em;text-transform:none;display:inline-flex;align-items:center;gap:10px}
 body:has(.hero) .wordmark::before{content:"";width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--ground) 0 4px,transparent 4.5px),var(--ink)}
 body:has(.hero) .nav{gap:2px}
@@ -96,124 +100,261 @@ body:has(.hero) .nav a[aria-current="page"]{color:var(--ink);background:transpar
 body:has(.hero) #acct button{font:500 14px/1.2 var(--body);text-transform:none;letter-spacing:0;border-radius:8px;color:var(--ink)}
 body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px}
 
-.hm-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:10px;font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:background-color .16s,border-color .16s,transform .16s}
+.hm-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:12px;font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:background-color .16s,border-color .16s,transform .16s}
 .hm-btn:hover{border-color:var(--ink-3)}
 .hm-btn:active{transform:translateY(1px)}
 .hm-btn.go{background:var(--ink);border-color:var(--ink);color:var(--ground)}
 .hm-btn.go:hover{background:color-mix(in srgb,var(--ink) 86%,var(--ground))}
 .hm-btn .arr{transition:transform .16s var(--ease)}.hm-btn:hover .arr{transform:translateX(3px)}
+.hm-btn svg{width:17px;height:17px;flex:none}
+.hm-link{font:600 14px/1 var(--body);color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;border-bottom:1px solid var(--ink-3);padding-bottom:4px;transition:border-color .16s}
+.hm-link:hover{border-color:var(--ink)}
+:is(.hm-btn,.hm-link,.tabs button,.apps a,.bento a,.aero-ctl button):focus-visible{outline:2px solid var(--orange-hi);outline-offset:3px}
 
-/* hero: copy on the left; the ribbon (a WebGL canvas, script at the bottom) fills the hero behind it, full width,
-   and fades out under the text. On narrower screens it becomes a band above the copy. */
-:root:has(.hero){overflow-x:clip}   /* the ribbon is 100vw wide; never let a scrollbar's width add a sideways scroll */
-header.hero{position:relative;isolation:isolate;padding:88px 0 96px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 64px;align-items:center}
-.hero-copy{position:relative;z-index:1}
-.hero > #getapp{grid-column:1;justify-self:start;margin-top:-8px;position:relative;z-index:1}
-.hero-kicker{display:flex;align-items:center;gap:10px;font:500 13px/1 var(--mono);letter-spacing:.02em;color:var(--ink-2);margin:0 0 28px}
-.hero-kicker::before{content:"";width:24px;height:1px;background:var(--ink-3)}
-.hero-title{font:600 clamp(36px,4.9vw,62px)/1.03 var(--head);letter-spacing:-.035em;margin:0;text-transform:none;color:var(--ink);text-wrap:balance}
-.hero-title em{font-style:normal;color:var(--ink-3)}
-.hero-intro{max-width:44ch;color:var(--ink-2);font-size:18px;line-height:1.6;margin:24px 0 36px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero-stats{display:flex;gap:40px;margin:48px 0 0;padding:0;list-style:none}
-.hero-stats li{display:flex;flex-direction:column;gap:6px}
-.hero-stats b{font:600 30px/1 var(--head);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
-.hero-stats span{font-size:13px;line-height:1.3;color:var(--ink-2)}
+/* ---------- hero: the whole first screen ----------
+   The name, the line under it and the install row sit on top of the wind tunnel (.aero), which fills the hero from
+   edge to edge behind them. On narrow or tall screens the wind tunnel becomes a band under the text instead. */
+header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;display:flex;flex-direction:column;
+  min-height:max(540px,calc(100vh - var(--top-h)));min-height:max(540px,calc(100svh - var(--top-h)))}
+.hero-copy{position:relative;z-index:1;width:fit-content;max-width:100%;margin-top:clamp(28px,7vh,72px);pointer-events:none}
+.hero-title{font:700 clamp(84px,min(15.4vw,31vh),236px)/.86 var(--head);letter-spacing:-.058em;margin:0 0 0 -.05em;text-transform:none;color:var(--ink)}
+.hero-sub{font:500 clamp(21px,2.5vw,36px)/1.2 var(--head);letter-spacing:-.022em;color:var(--ink-3);margin:clamp(14px,2.2vh,26px) 0 0}
+.hero-sub b{font-weight:500;color:var(--ink)}
+.hero-app{position:relative;display:flex;align-items:center;gap:16px;margin-top:clamp(18px,3vh,32px);pointer-events:auto;width:fit-content;max-width:100%}
+#getapp{min-height:48px;flex:none}
+.hero-app p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink-2);max-width:33ch}
+.hero-app p b{color:var(--ink);font-weight:600}
+.hero-app .in-app{display:none}
+/* inside the installed app there is nothing to install */
+@media (display-mode:standalone){#getapp,.hero-app .in-browser{display:none}.hero-app .in-app{display:inline}}
+.hero-app.is-app #getapp,.hero-app.is-app .in-browser{display:none}.hero-app.is-app .in-app{display:inline}
+.hero-app.got #getapp{display:none}   /* installed from this page (install.js) */
+/* how to install, for browsers that have no install prompt (install.js fills it in) */
+.app-tip{position:absolute;z-index:6;left:0;top:calc(100% + 12px);width:min(360px,calc(100vw - 32px));padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);box-shadow:0 18px 44px rgba(0,0,0,.45);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.app-tip b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.app-tip button{margin-top:12px;min-height:36px;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13.5px/1 var(--body);cursor:pointer}
+.app-tip button:hover{border-color:var(--ink-3)}
 
-.hero-field{position:absolute;z-index:0;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;pointer-events:none}
-.hero-field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* no WebGL: a soft still wash in the same colours */
-.hero-field.flat{background:radial-gradient(40% 46% at 74% 46%,color-mix(in srgb,var(--fx-b) 22%,transparent),transparent 70%)}
+.aero{position:absolute;z-index:0;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;
+  background:
+    radial-gradient(52% 60% at 100% 0%,color-mix(in srgb,var(--orange) 11%,transparent),transparent 70%),
+    radial-gradient(46% 62% at 0% 100%,color-mix(in srgb,var(--maroon) 27%,transparent),transparent 72%)}
+.aero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease-out}
+.aero.on canvas{opacity:1}
+/* the three shapes: buttons, so they can be dragged, focused and moved with the arrow keys */
+.aero-shape{position:absolute;left:0;top:0;padding:0;border:0;background:none;color:inherit;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;will-change:transform;opacity:0;transition:opacity .6s ease-out}
+.aero.on .aero-shape{opacity:1}
+.aero-shape svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;transition:transform .2s var(--ease),filter .2s}
+.aero-shape:hover svg{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--ink) 26%,transparent))}
+.aero-shape.drag{cursor:grabbing}
+.aero-shape.drag svg{transform:scale(1.04);filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
+.aero-shape:focus-visible{outline:2px solid var(--orange-hi);outline-offset:6px;border-radius:8px}
+.aero-shape.ptr:focus-visible{outline:0}   /* picked up with the mouse or a finger: no keyboard ring */
+.aero-shape .s-body{fill:var(--shape)}
+.aero-shape .s-ink{fill:var(--shape-ink)}
+.aero-shape .s-line{fill:none;stroke:var(--shape-ink)}
+.aero-shape .s-rim{fill:var(--shape);stroke:var(--shape-ink)}
+.aero-shape .s-wire{fill:none;stroke:var(--shape)}
 
-@media (max-width:980px){
-  header.hero{grid-template-columns:minmax(0,1fr);padding:0 0 56px;gap:0}
-  .hero-field{position:relative;grid-row:1;top:auto;bottom:auto;left:auto;margin-left:calc(50% - 50vw);height:clamp(180px,34vw,300px)}
-  .hero-field.flat{background:radial-gradient(60% 50% at 50% 50%,color-mix(in srgb,var(--fx-b) 22%,transparent),transparent 70%)}
-  .hero-copy{margin-top:8px}
-  .hero > #getapp{margin-top:24px}
-  .hero-stats{margin-top:36px}
+.aero-bar{position:relative;z-index:1;margin-top:auto;padding:0 0 16px;display:flex;align-items:center;gap:12px;min-height:46px;font:500 12px/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase;pointer-events:none}
+.aero-bar > i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--orange-hi);box-shadow:0 0 0 4px color-mix(in srgb,var(--orange-hi) 18%,transparent)}
+.aero-bar.off > i{background:var(--ink-3);box-shadow:none}
+.aero-bar .s{display:none}
+.aero-ctl{margin-left:auto;display:flex;gap:6px;pointer-events:auto}
+.aero-ctl button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);background:color-mix(in srgb,var(--ground) 70%,transparent);color:var(--ink-2);cursor:pointer;transition:color .16s,border-color .16s}
+.aero-ctl button:hover{color:var(--ink);border-color:var(--ink-3)}
+.aero-ctl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.aero-ctl [data-act="pause"] .i-play{display:none}
+.aero-ctl [data-act="pause"][aria-pressed="true"] .i-play{display:block}
+.aero-ctl [data-act="pause"][aria-pressed="true"] .i-pause{display:none}
+
+/* narrow or tall screens: the text first, then the wind tunnel as a band under it */
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  .hero-copy{margin-top:clamp(18px,3.4vh,40px)}
+  .hero-title{font-size:clamp(56px,min(22.6vw,38vh),200px)}
+  .hero-sub{font-size:clamp(19px,5.4vw,34px)}
+  .hero-app{align-items:flex-start;flex-direction:column;gap:10px}
+  .hero-app p{max-width:38ch}
+  .aero{position:relative;top:auto;bottom:auto;left:auto;width:auto;flex:1 1 auto;min-height:clamp(300px,46vh,480px);margin:22px calc(50% - 50vw) 0}
+  .aero-bar{position:absolute;left:0;right:0;bottom:0;padding-bottom:10px}
+  .aero-bar .l{display:none}
+  .aero-bar .s{display:inline}
 }
-@media (max-width:480px){
-  header.hero{padding-bottom:44px}
-  .hero-field{height:156px}
-  .hero-kicker{margin-bottom:16px}
-  .hero-kicker::before{display:none}
-  .hero-intro{font-size:16.5px;margin:16px 0 26px}
-  .hero-cta .hm-btn{flex:1 1 auto;justify-content:center}
-  .hero-stats{gap:24px}
-  .hero-stats b{font-size:26px}
-}
 
-/* hero entrance: copy settles in once, in reading order */
+/* hero entrance: the copy settles in once, in reading order */
 @keyframes hm-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .hero-copy > *{animation:hm-in .7s var(--ease) both}
 .hero-copy > :nth-child(2){animation-delay:.07s}.hero-copy > :nth-child(3){animation-delay:.14s}
-.hero-copy > :nth-child(4){animation-delay:.21s}.hero-copy > :nth-child(5){animation-delay:.28s}
 
-/* sections */
-.hm-sec{padding-top:96px}
-.hm-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px 64px;align-items:end;margin:0 0 40px}
-.hm-head .n{display:block;font:500 13px/1 var(--mono);color:var(--ink-3);margin:0 0 16px}
-.hm-head h2{font:600 clamp(30px,3.6vw,44px)/1.05 var(--head);letter-spacing:-.03em;text-transform:none;margin:0}
-.hm-head p{margin:0;color:var(--ink-2);max-width:56ch}
-.hm-head .hm-link{margin-top:14px}
-.hm-link{font:600 14px/1 var(--body);color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;border-bottom:1px solid var(--ink-3);padding-bottom:4px;transition:border-color .16s}
-.hm-link:hover{border-color:var(--ink)}
-@media (max-width:820px){.hm-head{grid-template-columns:minmax(0,1fr);margin-bottom:28px}.hm-sec{padding-top:72px}}
+/* ---------- the three tabs: one long bar, a small | between the words, and a bubble that slides to the open one ---------- */
+section#work{padding-top:clamp(36px,6vh,72px)}
+.tabs{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;height:64px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);
+  --bub:var(--maroon);--bub-ink:#FFFFFF}
+.tabs[data-on="eng"]{--bub:var(--orange);--bub-ink:#0B0C0E}
+.tabs[data-on="fun"]{--bub:var(--ink);--bub-ink:var(--ground)}
+.tabs button{position:relative;z-index:1;height:100%;min-width:0;padding:0 8px;border:0;border-radius:999px;background:none;font:600 17px/1 var(--head);letter-spacing:-.012em;color:var(--ink-2);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--bub-ink)}
+.tabs button .s{display:none}
+.tabs > i{width:1px;height:18px;background:var(--ink-3);opacity:.55;transition:opacity .2s}
+.tabs[data-on="web"] > i:nth-of-type(1),.tabs[data-on="eng"] > i,.tabs[data-on="fun"] > i:nth-of-type(2){opacity:0}
+.tabs-bubble{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:var(--bw,calc((100% - 14px)/3));transform:translateX(var(--bx,6px));border-radius:999px;background:var(--bub)}
+.tabs.ready .tabs-bubble{transition:transform .5s cubic-bezier(.3,1.22,.42,1),width .5s cubic-bezier(.3,1.22,.42,1),background-color .35s}
+@media (max-width:620px){
+  .tabs{height:54px;padding:5px}
+  .tabs button{font-size:14.5px;padding:0 4px}
+  .tabs button .l{display:none}.tabs button .s{display:inline}
+  .tabs-bubble{top:5px;bottom:5px}
+}
+.panels{position:relative;margin-top:clamp(28px,4vw,52px)}
+.panel[hidden]{display:none}
+.panel h2{font:600 clamp(26px,3vw,38px)/1.08 var(--head);letter-spacing:-.03em;text-transform:none;margin:0;text-wrap:balance}
 
-/* engineering: two large, then three */
-.eng{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 20px}
-.eng a{grid-column:span 2;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:var(--ink)}
-.eng a.big,.eng a.wide{grid-column:span 3}
-.eng .ph{position:relative;display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#0B0F16;border:1px solid var(--line)}
-.eng img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.eng a.big img{transform:scale(1.25);transform-origin:62% 50%}
-.eng a:hover img{transform:scale(1.04)}
-.eng a.big:hover img{transform:scale(1.29)}
-.eng .cap{display:flex;flex-direction:column;gap:4px}
-.eng .tag{font:500 12px/1 var(--mono);color:var(--ink-3);margin-bottom:6px}
-.eng .cap b{font:600 19px/1.2 var(--head);letter-spacing:-.015em}
-.eng .cap span:last-child{font-size:14.5px;color:var(--ink-2)}
-.eng a:hover .cap b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-@media (max-width:900px){.eng{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.eng a,.eng a.wide{grid-column:span 1}.eng a.big{grid-column:span 2}}
-@media (max-width:560px){.eng{grid-template-columns:minmax(0,1fr)}.eng a.big{grid-column:auto}}
+/* web applications: every app in a list; the framed preview shows the one that's picked */
+.web{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.apps{list-style:none;margin:clamp(20px,2.4vw,30px) 0 0;padding:0;border-bottom:1px solid var(--line)}
+.apps a{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:4px 16px;padding:17px 2px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink-2);transition:padding .25s var(--ease)}
+.apps .n{font:500 12px/1 var(--mono);color:var(--ink-3)}
+.apps b{display:block;font:600 21px/1.15 var(--head);letter-spacing:-.02em;color:var(--ink-2);transition:color .2s}
+.apps .t > span{display:block;margin-top:4px;font-size:14.5px;line-height:1.35}
+.apps .k{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:6px 9px}
+.apps .arr{color:var(--ink-3);transition:transform .25s var(--ease),color .2s}
+.apps a.on b,.apps a:hover b{color:var(--ink)}
+.apps a.on{padding-left:8px}
+.apps a.on .arr,.apps a:hover .arr{color:var(--ink);transform:translateX(3px)}
+.apps a::before{content:"";position:absolute;left:0;top:-1px;width:0;height:2px;background:linear-gradient(90deg,var(--red),var(--orange-hi))}
+.apps a.on::before{width:100%}
+.apps a.on.tick::before{animation:app-tick 5s linear both}
+@keyframes app-tick{from{width:0}to{width:100%}}
+.web-more{display:flex;flex-wrap:wrap;gap:14px 28px;margin:26px 0 0}
+.web-stage{position:relative;perspective:1700px;cursor:pointer}
+.web-stage::before{content:"";position:absolute;z-index:-1;inset:6% 2% 0 4%;filter:blur(46px);
+  background:radial-gradient(58% 70% at 24% 62%,rgba(128,0,0,.62),transparent 70%),radial-gradient(58% 70% at 80% 36%,rgba(231,117,0,.36),transparent 70%)}
+.browser{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.13);background:#16191D;box-shadow:0 44px 90px -34px rgba(0,0,0,.85);transform:rotateY(-11deg) rotateX(4deg);transform-origin:64% 50%;transition:transform .8s var(--ease)}
+.web-stage:hover .browser{transform:none}
+.browser .bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#1B1E23;border-bottom:1px solid rgba(255,255,255,.08)}
+.browser .bar i{flex:none;width:10px;height:10px;border-radius:50%;background:#3A3F47}
+.browser .url{flex:0 1 auto;min-width:0;margin:0 auto;padding:0 14px;height:22px;border-radius:999px;background:#0F1114;color:#A2A8B0;font:500 11.5px/22px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(-22px)}
+.browser .view{position:relative;aspect-ratio:16/10;background:#F4F4F1}
+.browser .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .45s ease}
+.browser .view img.on{opacity:1}
+@media (max-width:900px){
+  .web{grid-template-columns:minmax(0,1fr);gap:30px}
+  .web-stage{order:-1;perspective:none}
+  .browser{transform:none}
+  .apps a.on{padding-left:2px}
+}
+@media (max-width:480px){
+  .apps a{grid-template-columns:auto minmax(0,1fr) auto;padding:15px 0}
+  .apps a.on{padding-left:0}
+  .apps .k{display:none}
+  .apps b{font-size:19px}
+  .browser .bar{height:32px}.browser .bar i{width:8px;height:8px}
+}
 
-/* the two "use it now" cards (and the Games card that #new adds) */
-#work .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-#work .cats.with-games{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:980px){#work .cats.with-games{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){#work .cats,#work .cats.with-games{grid-template-columns:minmax(0,1fr)}}
-#work .cat{border-radius:16px;border:1px solid var(--line);background:var(--panel);overflow:hidden;transition:border-color .16s}
-#work .cat:hover{border-color:var(--ink-3)}
-#work .cat-art{aspect-ratio:16/8;background:var(--panel-2);padding:20px 20px 0;gap:12px;align-items:end;border-bottom:1px solid var(--line)}
-#work .cat-art img{border-radius:8px 8px 0 0;border:1px solid var(--line);border-bottom:0;transition:transform .5s var(--ease)}
-#work .cat:hover .cat-art img{transform:translateY(-3px)}
-#work .cat .body{padding:26px 28px 28px;gap:12px}
-#work .cat .count{font:500 12px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--ink-3)}
-#work .cat .body h3{font:600 26px/1.1 var(--head);letter-spacing:-.025em;text-transform:none}
-#work .cat .body p{color:var(--ink-2)}
-#work .cat-list{border-top:1px solid var(--line);gap:0;margin-top:6px}
-#work .cat-list li{border:0;border-bottom:1px solid var(--line)}
-#work .cat-list a{padding:14px 2px;border-radius:0;background:none;border:0;align-items:center;transition:padding .16s var(--ease)}
-#work .cat-list a:hover{padding-left:6px}
-#work .cat-list a b{font:600 16px/1.2 var(--head);letter-spacing:-.01em;text-transform:none}
-#work .cat-list a span{font-size:13.5px;color:var(--ink-2)}
-#work .cat .btn{border-radius:10px;min-height:44px;padding:11px 18px;font-weight:600}
-#work .cat .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-#work .cat .btn.primary:hover{filter:none;background:color-mix(in srgb,var(--ink) 86%,var(--ground))}
+/* engineering: the renders as a mosaic; Applied Robotics is listed without its picture */
+.eng-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;margin-bottom:clamp(20px,2.4vw,30px)}
+.eng-head h2{max-width:20ch}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(260px,29vw,350px) clamp(176px,18vw,216px);gap:14px}
+.bento a{position:relative;isolation:isolate;display:block;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#070B10;color:#FFFFFF;text-decoration:none}
+.bento .b-jd{grid-column:span 4}.bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:span 2}
+.bento img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform .9s var(--ease)}
+.bento a:hover img{transform:scale(calc(var(--z,1) + .045))}
+/* Each picture is a screenshot of its project's page (1920 x 1200), menus and all. --w --h say how much of it to show
+   and --cx --cy where that part's middle is, all as shares of the picture; the picture is then sized so that part
+   always covers the tile, whatever the tile's shape, and nothing outside it can show. */
+.bento .b-jd{--w:.70;--h:.51;--cx:.56;--cy:.545}
+.bento .b-td{--w:.50;--h:.74;--cx:.75;--cy:.495}
+.bento .b-hs{--w:.70;--h:.63;--cx:.605;--cy:.555}
+.bento .b-dd{--w:.72;--h:.65;--cx:.56;--cy:.475}
+@supports (width:1cqw){
+  .bento a{container-type:size}
+  .bento img{inset:auto;left:50%;top:50%;width:max(100cqw / var(--w),100cqh / var(--h) * 1.6);height:auto;aspect-ratio:1.6;max-width:none;object-fit:fill;
+    transform-origin:calc(var(--cx) * 100%) calc(var(--cy) * 100%);transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}
+  .bento a:hover img{--zh:1.045;transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}
+}
+@supports not (width:1cqw){      /* older browsers: a plain centred crop, zoomed past the menus */
+  .bento .b-jd img{object-position:50% 44%;transform-origin:70% 50%;--z:1.3}
+  .bento .b-td img{object-position:57% 50%;transform-origin:50% 100%;--z:1.11}
+  .bento .b-hs img{object-position:50% 46%;transform-origin:100% 60%;--z:1.3}
+  .bento .b-dd img{object-position:50% 60%;transform-origin:48% 78%;--z:1.25}
+}
+.bento a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,9,0) 38%,rgba(4,6,9,.9) 100%)}
+.bento .cap{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column;gap:4px}
+.bento .tag{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin-bottom:6px;padding:6px 10px 6px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(8,9,11,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF}
+.bento .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#F58025}
+.bento .b-td .tag::before,.bento .b-dd .tag::before{background:#E0353D}
+.bento b{font:600 21px/1.15 var(--head);letter-spacing:-.02em}
+.bento .b-jd b{font-size:clamp(24px,2.6vw,32px)}
+.bento .cap > span:last-child{font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.76)}
+.bento .go{position:absolute;z-index:1;right:16px;top:16px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(8,9,11,.5);color:#FFFFFF;opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .35s var(--ease)}
+.bento a:hover .go,.bento a:focus-visible .go{opacity:1;transform:none}
+.bento .b-ar{background:var(--panel);color:var(--ink)}
+.bento .b-ar::after{display:none}
+.bento .b-ar .tag{color:var(--ink);border-color:var(--line);background:var(--panel-2)}
+.bento .b-ar .cap > span:last-child{color:var(--ink-2)}
+.bento .b-ar .go{color:var(--ink);border-color:var(--line);background:var(--panel-2)}
+.bento .b-ar svg.sch{position:absolute;right:-6px;top:-4px;width:74%;height:auto;color:var(--ink-3);opacity:.5}
+@media (max-width:900px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+  .bento a{aspect-ratio:16/11}
+  .bento .b-jd{grid-column:span 2;aspect-ratio:16/9}
+  .bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:span 1}
+  .bento .b-ar svg.sch{right:14px;top:16px;width:min(62%,250px);opacity:.42}
+  .bento .b-jd{--h:.58;--cy:.55}
+  .bento .b-td{--w:.78;--h:.75;--cx:.61}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:minmax(0,1fr)}
+  .bento .b-jd,.bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:auto}
+  .bento a,.bento .b-jd{aspect-ratio:16/10}
+  .bento .b-ar{aspect-ratio:auto;min-height:150px}
+  .bento .b-ar svg.sch{right:12px;top:14px;width:min(42%,250px)}
+}
 
-/* the games link at the bottom: deliberately quiet */
-.br-door{margin-top:96px;padding:22px 26px;border-radius:14px;border:1px solid var(--line);background:var(--panel);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
-.br-door p{margin:0;color:var(--ink-2)}
-.br-door .hm-btn{min-height:44px;padding:10px 18px}
-@media (max-width:560px){.br-door .hm-btn{width:100%;justify-content:center}.br-door{margin-top:72px}}
+/* experiments: coming soon, a silhouette globe and a red LED countdown to the new year. A dark stage in both themes. */
+.soon{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:24px;min-height:clamp(430px,42vw,540px);padding:clamp(24px,4.4vw,60px);border-radius:24px;border:1px solid #1D2025;background:#050607;color:#F1F2F4;overflow:hidden}
+.soon-kicker{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#A2A8B0}
+.soon-kicker i{width:8px;height:8px;border-radius:50%;background:#FF3324;box-shadow:0 0 10px rgba(255,51,36,.85);animation:soon-blink 1.8s steps(1,end) infinite}
+@keyframes soon-blink{0%,55%{opacity:1}56%,100%{opacity:.25}}
+.soon h2{font-size:clamp(30px,3.8vw,50px);color:#F1F2F4;max-width:13ch}
+.soon-text{max-width:40ch;margin:16px 0 0;color:#A2A8B0}
+.led{margin-top:clamp(24px,3.4vw,40px);max-width:500px}
+.led-head{margin-bottom:10px;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7A8088}
+.led-board{padding:10px;border-radius:10px;border:1px solid #1D2025;background:#020202;box-shadow:inset 0 0 26px rgba(255,40,30,.07)}
+.led-board canvas{display:block;width:100%;aspect-ratio:69/11}
+.led-units{position:relative;height:16px;margin:8px 11px 0;font:500 10.5px/16px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7A8088}
+.led-units span{position:absolute;top:0;transform:translateX(-50%)}
+.soon-globe{position:relative;justify-self:end;width:min(100%,460px);aspect-ratio:1}
+.soon-globe::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,rgba(162,168,176,.13) 78%,transparent 100%)}
+.soon-globe canvas{position:relative;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.soon-globe canvas.drag{cursor:grabbing}
+@media (max-width:820px){
+  .soon{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
+  .soon-globe{order:-1;justify-self:center;width:min(76%,320px);margin:30px 0 14px}
+  .soon-copy{position:relative}
+}
+
+/* ---------- the games, at the bottom ---------- */
+.br-door{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(64px,9vw,112px);padding:clamp(26px,4.4vw,56px);border-radius:24px;border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 32px;
+  background:
+    radial-gradient(70% 150% at 0% 100%,color-mix(in srgb,var(--maroon) 46%,transparent),transparent 62%),
+    radial-gradient(70% 150% at 100% 0%,color-mix(in srgb,var(--orange) 28%,transparent),transparent 62%),
+    var(--panel)}
+.br-door h2{font:700 clamp(54px,9vw,112px)/.86 var(--head);letter-spacing:-.055em;text-transform:none;margin:0 0 0 -.04em}
+.br-door p{margin:14px 0 0;max-width:52ch;color:var(--ink-2);font-size:17px}
+.br-door .hm-btn{min-height:54px;padding:14px 24px;font-size:16px;border-radius:14px}
+/* #new (the showcase's link) adds three game pictures to the band (script at the bottom) */
+.br-door .br-art{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.br-door .br-art img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+@media (max-width:560px){.br-door .hm-btn{width:100%;justify-content:center}}
 
 /* scroll-in (only when scripts run and motion is allowed) */
 .js-in .rise{opacity:0;transform:translateY(16px);transition:opacity .7s ease-out,transform .7s var(--ease)}
 .js-in .rise.on{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
-  .hero-copy > *{animation:none}
-  .eng img,#work .cat,#work .cat-art img,#work .cat-list a,.hm-btn,.hm-btn .arr{transition:none}
+  .hero-copy > *,.soon-kicker i,.apps a.on.tick::before{animation:none}
+  .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps a,.apps .arr,.browser,.browser .view img,.bento img,.bento .go,.hm-btn,.hm-btn .arr{transition:none}
   .js-in .rise{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -224,205 +365,981 @@ header.hero{position:relative;isolation:isolate;padding:88px 0 96px;border-botto
     <a class="wordmark" href="./">ASCoding</a>
     <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="projects/">Web Development Projects</a><a href="productivity/">Productivity</a><a href="engineering/">Engineering Projects</a><a href="marketplace/">Marketplace</a></nav>
   </div>
-  <!-- The hero. Opening the Back Room here swaps this <header> for the Back Room's own (reveal() in the script below).
-       It must stay the page's first <header>; install.js adds its "Install app" button at the end of it. -->
+  <!-- The hero: the whole first screen. Opening the Back Room here swaps this <header> for the Back Room's own
+       (reveal() in the last script below), so it must stay the page's first <header>. install.js wires up #getapp. -->
   <header class="hero">
-    <!-- The ribbon: a slow, twisting band of fine lines drawn with WebGL by the script at the bottom. Decoration only. -->
-    <div class="hero-field" aria-hidden="true"><canvas id="field"></canvas></div>
     <div class="hero-copy">
-      <p class="hero-kicker">ASCoding</p>
-      <h1 class="hero-title">Engineering design <em>and web software.</em></h1>
-      <p class="hero-intro">Vehicles, satellites and hardware designed in CAD with interactive 3D models, alongside web applications built for classrooms and study.</p>
-      <div class="hero-cta">
-        <a class="hm-btn go" href="#work">Explore projects <span class="arr" aria-hidden="true">→</span></a>
-        <a class="hm-btn" href="engineering/">Engineering</a>
+      <h1 class="hero-title">ASCoding</h1>
+      <!-- "experiments" is the name for the fun, random websites that are on the way; change the word here and in the third tab. -->
+      <p class="hero-sub"><b>Engineering</b>, <b>games</b>, <b>productivity</b> &amp; <b>experiments</b>.</p>
+      <div class="hero-app">
+        <button type="button" class="hm-btn go" id="getapp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.2l3.5-3.4M2.5 13.5h11"/></svg>Install app</button>
+        <p><span class="in-browser"><b>For offline access, install the app.</b> Everything you've opened keeps working without internet.</span><span class="in-app"><b>You're in the app.</b> Everything you've opened keeps working without internet.</span></p>
       </div>
-      <ul class="hero-stats">
-        <li><b>5</b><span>Engineering<br>projects</span></li>
-        <li><b>2</b><span>Web<br>applications</span></li>
-        <li><b>2</b><span>Productivity<br>tools</span></li>
-      </ul>
+    </div>
+    <!-- The wind tunnel: real airflow worked out by the script at the bottom, shown as smoke lines on the canvas. The
+         three shapes are buttons, so they can be dragged (or moved with the arrow keys): a Boostball car for the games,
+         the Tideline satellite for engineering, and a stock chart for the web apps. Each one's solid outline for the
+         air is the matching path in DEFS in the script; keep the two in step. -->
+    <div class="aero" id="aero">
+      <canvas aria-hidden="true"></canvas>
+      <button type="button" class="aero-shape" data-shape="car" aria-label="Boostball car. Drag it through the wind, or move it with the arrow keys.">
+        <svg viewBox="0 0 240 100" aria-hidden="true">
+          <path d="M196 56C214 50 228 54 240 62C228 69 214 74 196 70Z" fill="#F58025"/>
+          <path d="M196 59.5C208 57.5 218 59.5 226 62.5C218 66 208 68 196 67Z" fill="#FFD9B0"/>
+          <path class="s-body" d="M12 76C8 76 6 70 7 62L10 52C12 46 20 43 30 42L70 38L92 17C94 15 97 14 100 14L150 14C160 14 168 18 174 26L186 44C192 46 196 50 196 56L196 70C196 76 192 80 186 80L18 80C14 80 12 78 12 76Z"/>
+          <path class="s-body" d="M158 8L206 2L208 8L160 14ZM178 12L186 11L190 44L180 40Z"/>
+          <path class="s-ink" d="M79 36L97 19.5L120 19L120 36ZM125 18.9L148 18.5C156 18.6 162 22 166 28L171 36L125 36Z"/>
+          <path d="M9 58C10 54 14 51 19 50L28 49L27 55Z" fill="#F58025"/>
+          <path class="s-line" d="M32 60H190" stroke-width="2" opacity=".45"/>
+          <g class="s-rim" stroke-width="3.5"><circle cx="58" cy="76" r="21"/><circle cx="150" cy="76" r="21"/></g>
+          <g class="s-line" stroke-width="3.5"><circle cx="58" cy="76" r="9.5"/><circle cx="150" cy="76" r="9.5"/></g>
+        </svg>
+      </button>
+      <button type="button" class="aero-shape" data-shape="sat" aria-label="Tideline satellite. Drag it through the wind, or move it with the arrow keys.">
+        <svg viewBox="0 0 220 120" aria-hidden="true">
+          <g transform="rotate(-13 110 60)">
+            <path class="s-wire" d="M104 50L84 14M116 50L110 8" stroke-width="2"/>
+            <path d="M112 50L134 6L154 16L128 52Z" fill="#800000" style="stroke:var(--shape)" stroke-width="2"/>
+            <path class="s-wire" d="M119.3 35.3L139.3 45.3M126.6 20.6L146.6 30.6" stroke-width="1.6"/>
+            <path class="s-body" d="M14 62H90V78H14ZM130 62H206V78H130Z"/>
+            <path class="s-line" d="M39 62V78M64 62V78M155 62V78M180 62V78" stroke-width="2.4"/>
+            <path class="s-body" d="M90 50H130V90H90Z"/>
+            <circle class="s-line" cx="110" cy="70" r="9" stroke-width="3"/>
+            <circle class="s-ink" cx="110" cy="70" r="2.6"/>
+          </g>
+        </svg>
+      </button>
+      <button type="button" class="aero-shape" data-shape="box" aria-label="Stock chart. Drag it through the wind, or move it with the arrow keys.">
+        <svg viewBox="0 0 110 110" aria-hidden="true">
+          <rect class="s-body" x="7" y="7" width="96" height="96" rx="18"/>
+          <path class="s-line" d="M22 39H88M22 55H88M22 71H88" stroke-width="1.4" opacity=".16"/>
+          <path d="M22 80L35 66L45 72L61 30" fill="none" stroke="#12A150" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M61 30L72 58L80 50L90 76" fill="none" stroke="#D2242D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="aero-bar">
+      <i></i><span><span class="l">Live airflow simulation</span><span class="s">Live airflow</span> · drag the shapes</span>
+      <div class="aero-ctl">
+        <button type="button" data-act="reset" aria-label="Put the shapes back" title="Put the shapes back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 8a5.4 5.4 0 1 0 1.7-3.9M2.4 2.4v2.9h2.9"/></svg></button>
+        <button type="button" data-act="pause" aria-pressed="false" aria-label="Pause the wind" title="Pause the wind"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg></button>
+      </div>
     </div>
   </header>
 
-  <!-- When you add a project, add it to the matching list below and put its full card on projects/, productivity/ or engineering/.
-       The .cats grid is also where #new adds its Games card (script below), so keep the .cat card markup the same. -->
-  <section aria-label="Sections" id="work" style="padding-top:0">
-    <div class="hm-sec rise">
-      <div class="hm-head">
-        <div><span class="n">01 — Engineering</span><h2>Engineering projects</h2></div>
-        <div>
-          <p>Every part designed in CAD, with the physics worked out: a road car whose wheels swing up into ducted rotors so it can fly, a radar satellite that watches ports through cloud, a floor mat that turns footsteps into electricity, and the circuits for a two-wheel robot.</p>
-          <a class="hm-link" href="engineering/">See all engineering <span aria-hidden="true">→</span></a>
+  <!-- The three tabs. When you add a project, add it to the matching panel below and put its full card on projects/,
+       productivity/ or engineering/. reveal() swaps this whole <section> for the Back Room's, so keep its aria-label. -->
+  <section aria-label="Sections" id="work">
+    <div class="tabs rise" role="tablist" aria-label="What we make" data-on="web">
+      <span class="tabs-bubble" aria-hidden="true"></span>
+      <button type="button" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="true"><span class="l">Web applications</span><span class="s">Web apps</span></button>
+      <i aria-hidden="true"></i>
+      <button type="button" role="tab" id="tab-eng" aria-controls="panel-eng" aria-selected="false">Engineering</button>
+      <i aria-hidden="true"></i>
+      <button type="button" role="tab" id="tab-fun" aria-controls="panel-fun" aria-selected="false">Experiments</button>
+    </div>
+    <div class="panels rise">
+      <!-- Web applications: every app is a row; the framed preview shows the picked one (hover, focus, or by itself every few seconds). -->
+      <div class="panel" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
+        <div class="web">
+          <div>
+            <h2>Built for classrooms, and for getting schoolwork done.</h2>
+            <ol class="apps">
+              <li><a href="hype-cycle-exchange/" class="on" data-url="ascoding11.com/hype-cycle-exchange"><span class="n">01</span><span class="t"><b>Hype Cycle Exchange</b><span>A live market simulation a whole class plays at once</span></span><span class="k">Classroom</span><span class="arr" aria-hidden="true">→</span></a></li>
+              <li><a href="boxed/" data-url="ascoding11.com/boxed"><span class="n">02</span><span class="t"><b>Boxed</b><span>AMC and AIME practice, alone or as a live round</span></span><span class="k">Math</span><span class="arr" aria-hidden="true">→</span></a></li>
+              <li><a href="docket/" data-url="ascoding11.com/docket"><span class="n">03</span><span class="t"><b>Docket</b><span>Turns Canvas assignments into a study plan</span></span><span class="k">Planner</span><span class="arr" aria-hidden="true">→</span></a></li>
+              <li><a href="prompted/" data-url="ascoding11.com/prompted"><span class="n">04</span><span class="t"><b>Prompted</b><span>Keeps track of college supplemental essays</span></span><span class="k">Essays</span><span class="arr" aria-hidden="true">→</span></a></li>
+            </ol>
+            <p class="web-more"><a class="hm-link" href="projects/">All web projects <span aria-hidden="true">→</span></a><a class="hm-link" href="productivity/">Productivity tools <span aria-hidden="true">→</span></a></p>
+          </div>
+          <div class="web-stage" aria-hidden="true">
+            <div class="browser">
+              <div class="bar"><i></i><i></i><i></i><span class="url">ascoding11.com/hype-cycle-exchange</span></div>
+              <div class="view">
+                <img src="hype-cycle-exchange/preview.png" alt="" class="on" loading="lazy">
+                <img src="boxed/preview.jpg" alt="" loading="lazy">
+                <img src="docket/preview.jpg" alt="" loading="lazy" style="object-position:center top">
+                <img src="prompted/preview.jpg" alt="" loading="lazy">
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="eng">
-        <a class="big" href="https://ascoding11.github.io/Joukowsky-Dynamics/"><span class="ph"><img src="joukowsky-dynamics/preview.jpg" alt="" loading="lazy" style="object-position:62% 45%"></span><span class="cap"><span class="tag">Flying car</span><b>Joukowsky Dynamics</b><span>Wheels that swing up into ducted rotors</span></span></a>
-        <a class="wide" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/"><span class="ph"><img src="tideline/preview.jpg" alt="" loading="lazy" style="object-position:52% 50%"></span><span class="cap"><span class="tag">Satellite</span><b>Tideline</b><span>Radar for ports and shipping lanes</span></span></a>
-        <a href="harvest-steps/"><span class="ph"><img src="harvest-steps/preview.jpg" alt="" loading="lazy" style="object-position:58% 50%"></span><span class="cap"><span class="tag">Energy</span><b>Harvest Steps</b><span>Footstep-powered floor mat</span></span></a>
-        <a href="daedalus/"><span class="ph"><img src="daedalus/preview.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="cap"><span class="tag">Hardware</span><b>Project Daedalus</b><span>One-stick Bluetooth controller</span></span></a>
-        <a href="https://ascoding11.github.io/applied-robotics/"><span class="ph"><img src="applied-robotics/preview.jpg" alt="" loading="lazy" style="object-position:50% 62%"></span><span class="cap"><span class="tag">Robotics</span><b>Applied Robotics</b><span>Circuit sheets for a two-wheel rover</span></span></a>
+      <!-- Engineering: the renders as a mosaic. Applied Robotics is listed without its picture (a small drawn circuit instead). -->
+      <div class="panel" id="panel-eng" role="tabpanel" aria-labelledby="tab-eng">
+        <div class="eng-head">
+          <h2>Designed in CAD, with the physics worked out.</h2>
+          <a class="hm-link" href="engineering/">See all engineering <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="bento">
+          <a class="b-jd" href="https://ascoding11.github.io/Joukowsky-Dynamics/"><img src="joukowsky-dynamics/preview.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Flying car</span><b>Joukowsky Dynamics</b><span>Wheels that swing up into ducted rotors</span></span></a>
+          <a class="b-td" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/"><img src="tideline/preview.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Satellite</span><b>Tideline</b><span>Radar for ports and shipping lanes</span></span></a>
+          <a class="b-hs" href="harvest-steps/"><img src="harvest-steps/preview.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Energy</span><b>Harvest Steps</b><span>Footstep-powered floor mat</span></span></a>
+          <a class="b-dd" href="daedalus/"><img src="daedalus/preview.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Hardware</span><b>Project Daedalus</b><span>One-stick Bluetooth controller</span></span></a>
+          <a class="b-ar" href="https://ascoding11.github.io/applied-robotics/">
+            <svg class="sch" viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 34V66M38 42V58M38 50H68M68 50L90 38M96 50H112l5-9 10 18 10-18 10 18 10-18 5 9H180M212 50H228V96H14V50H30"/><circle cx="196" cy="50" r="16"/><path d="M188 57V43l8 9 8-9V57"/><circle cx="68" cy="50" r="2.4" fill="currentColor"/><circle cx="96" cy="50" r="2.4" fill="currentColor"/><path d="M120 96v8M112 104h16M115 108h10"/></svg>
+            <span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Robotics</span><b>Applied Robotics</b><span>Circuit sheets for a two-wheel rover</span></span></a>
+        </div>
       </div>
-    </div>
-
-    <div class="hm-sec rise">
-      <div class="hm-head">
-        <div><span class="n">02 — Software</span><h2>Web applications and tools</h2></div>
-        <p>Built for real-time use in classrooms and for planning schoolwork.</p>
-      </div>
-      <div class="cats">
-        <article class="cat">
-          <a class="cat-art" href="projects/" aria-label="See all web development projects" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-            <img src="hype-cycle-exchange/preview.png" alt="" loading="lazy" style="object-position:left top">
-            <img src="boxed/preview.jpg" alt="" loading="lazy" style="object-position:left top">
-          </a>
-          <div class="body">
-            <span class="count">2 projects · web applications</span>
-            <h3>Web Development Projects</h3>
-            <p>A live market simulation for classrooms and a competition-math practice platform, both built for a whole room at once.</p>
-            <ul class="cat-list">
-              <li><a href="hype-cycle-exchange/"><b>Hype Cycle Exchange</b><span>Classroom market simulation</span></a></li>
-              <li><a href="boxed/"><b>Boxed</b><span>AMC &amp; AIME practice</span></a></li>
-            </ul>
-            <div class="actions"><a class="btn primary" href="projects/">See all projects</a></div>
+      <!-- Experiments: the fun, random websites that aren't here yet. The globe and the countdown are drawn by the script at the bottom. -->
+      <div class="panel" id="panel-fun" role="tabpanel" aria-labelledby="tab-fun">
+        <div class="soon">
+          <div class="soon-copy">
+            <p class="soon-kicker"><i></i>Coming soon</p>
+            <h2>Cool, fun, random websites.</h2>
+            <p class="soon-text">The side projects that don't fit anywhere else. They're still being built, so there's nothing to open yet.</p>
+            <div class="led">
+              <div class="led-head">Countdown to <span id="ledYear">the new year</span></div>
+              <div class="led-board"><canvas id="led" width="690" height="110" role="img" aria-label="Countdown to the new year"></canvas></div>
+              <div class="led-units" aria-hidden="true"><span style="left:15.2%">Days</span><span style="left:42.8%">Hrs</span><span style="left:65.9%">Min</span><span style="left:89.1%">Sec</span></div>
+            </div>
           </div>
-        </article>
-        <article class="cat">
-          <a class="cat-art" href="productivity/" aria-label="See productivity tools" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-            <img src="docket/preview.jpg" alt="" loading="lazy" style="object-position:center top">
-            <img src="prompted/preview.jpg" alt="" loading="lazy" style="object-position:left top">
-          </a>
-          <div class="body">
-            <span class="count">2 tools · productivity</span>
-            <h3>Productivity</h3>
-            <p>A planner that turns Canvas assignments into a schedule, and a tracker for college supplemental essays.</p>
-            <ul class="cat-list">
-              <li><a href="docket/"><b>Docket</b><span>Study planner for Canvas</span></a></li>
-              <li><a href="prompted/"><b>Prompted</b><span>Supplemental essay tracker</span></a></li>
-            </ul>
-            <div class="actions"><a class="btn primary" href="productivity/">See productivity</a></div>
-          </div>
-        </article>
+          <div class="soon-globe"><canvas id="globe" width="2" height="2" aria-hidden="true"></canvas></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- The Back Room button: opens the Back Room here without the code (the script below), like the code does.
-       The code (triple-click the © in the footer) still works too. Kept low-key at the bottom on purpose: the home page doesn't advertise the games. -->
+  <!-- The games, at the bottom. The button opens the Back Room here without the code (the last script below), like the
+       code does; the code (triple-click the © in the footer) still works too. It is a button, not a link, on purpose:
+       the Back Room's address is never written in this page's markup. -->
   <div class="br-door rise">
-    <p>Looking for the games?</p>
-    <button type="button" class="hm-btn" id="brOpen">Take me to the games <span class="arr" aria-hidden="true">→</span></button>
+    <div>
+      <h2>Games</h2>
+      <p>Looking for the games? They're through here.</p>
+    </div>
+    <button type="button" class="hm-btn go" id="brOpen">Take me to the games <span class="arr" aria-hidden="true">→</span></button>
   </div>
 
   <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="contact/">Contact</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a></footer>
 </div>
 <script>
-// Home page extras: sections fade in as you scroll.
+// ---------- Home page: small things ----------
+// The top bar's height (the hero fills the rest of the first screen), the browser's own bar colour, and sections
+// that fade in as you scroll. When the Back Room opens here, the last script below fires `home:gone` on window and
+// everything in this script stops.
 (function(){
+  var root=document.documentElement,bar=document.querySelector('.topbar'),tc=document.querySelector('meta[name="theme-color"]'),gone=false;
+  function top(){if(bar&&!gone)root.style.setProperty('--top-h',bar.offsetHeight+'px')}
+  top();
+  if(window.ResizeObserver&&bar)new ResizeObserver(top).observe(bar);else window.addEventListener('resize',top);
+  function tint(){if(tc&&!gone)tc.content=getComputedStyle(root).getPropertyValue('--ground').trim()||'#08090B'}
+  tint();window.addEventListener('site-theme',function(){setTimeout(tint,0)});
+  window.addEventListener('home:gone',function(){gone=true;if(tc)tc.content='#10261C'});   // the rest of the site's colour
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  document.documentElement.classList.add('js-in');
+  root.classList.add('js-in');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.rise').forEach(function(el){io.observe(el)});
 })();
 
-// The hero ribbon: one slow, twisting band of fine lines with a soft glow, drawn by a single WebGL fragment shader
-// (no libraries). It draws itself in from the left once, then drifts; a mouse over the hero bends it a little toward
-// the pointer (eased, never set directly). Runs only while the hero is on screen and the tab is visible, renders fewer
-// pixels on phones, and with reduced motion draws one still frame. No WebGL: .flat gives a still CSS wash instead.
+// ---------- The wind tunnel ----------
+// Real airflow, worked out on a grid while the page runs (a lattice-Boltzmann solver: nine directions per cell,
+// with a little extra viscosity where the flow shears hard, which keeps it steady). Smoke lines are fed in from the
+// left edge the way a wind tunnel shows the flow over a car: each line is a chain of particles carried by the air.
+// The three shapes are solid to the air; drag one and the flow bends around it, speeds up over the top (orange)
+// and slows and curls up behind (red). No libraries.
+// How hard it works is set by measuring: the first steps are timed, and a slow computer gets a coarser grid before
+// any smoke shows. It stops while the hero is off screen, the tab is hidden, or nothing has been touched for a
+// while; with "reduce motion" on (or after Pause) it works the picture out quietly and shows it still.
 (function(){
-  var cv=document.getElementById('field');if(!cv)return;
-  var box=cv.parentNode,hero=box.closest('.hero')||box,copy=hero.querySelector('.hero-copy');
-  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  'use strict';
+  var root=document.getElementById('aero'),cv=root&&root.querySelector('canvas'),ctx=cv&&cv.getContext&&cv.getContext('2d');
+  if(!ctx||!window.Path2D||!window.Float32Array||!Float32Array.prototype.copyWithin||!Float32Array.prototype.fill)return;
+  var hero=root.closest('.hero'),copy=hero.querySelector('.hero-copy'),bar=hero.querySelector('.aero-bar');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
   var phone=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
-  var gl=null;try{gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'})}catch(e){}
-  if(!gl){box.classList.add('flat');return}
-  var VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  var FS=[
-  '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
-  'uniform vec2 uRes;uniform float uT,uIn,uDpr,uLine,uGlow,uN;uniform vec3 uM,uA,uB,uC;uniform vec4 uLay,uFade;',
-  'float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
-  'void main(){',
-  ' vec2 f=gl_FragCoord.xy/uRes;vec2 p=gl_FragCoord.xy/uRes.y;',     // p: units of the canvas height
-  ' vec2 q=p-uLay.xy;float ca=cos(uLay.z),sa=sin(uLay.z);',
-  ' float u=ca*q.x+sa*q.y,v=-sa*q.x+ca*q.y,t=uT;',                     // u along the ribbon, v across it
-  ' float c=.15*sin(u*1.5+t*.15)+.06*sin(u*2.9-t*.12+1.3)+.025*sin(u*5.1+t*.21+.4);',
-  ' vec2 m=uM.xy-uLay.xy;float mu=ca*m.x+sa*m.y,mv=-sa*m.x+ca*m.y;',
-  ' c+=uM.z*clamp((mv-c)*.35,-.07,.07)*exp(-(u-mu)*(u-mu)*3.);',       // bend toward the pointer
-  ' float tw=u*1.15-t*.19+.7*sin(u*.6+t*.07),ct=cos(tw),face=abs(ct);',  // the twist: edge-on where cos(tw)=0
-  ' float w=(.24+.05*sin(u*.8-t*.12))*uLay.w,we=w*(.1+.9*face);',
-  ' float d=(v-c)/we,px=1./(we*uRes.y);',                              // d: -1..1 across; px: d per pixel
-  ' float N=uN,s=(d*.5+.5)*N,pw=px*N*.5;',                             // N strands; pw: strands per pixel
-  ' float l=1.-smoothstep(.45*uDpr*pw,.45*uDpr*pw+pw,abs(fract(s)-.5));',
-  ' l=mix(l,.38,smoothstep(.22,.55,pw));',                              // too dense to resolve: their average
-  ' float inside=1.-smoothstep(1.-px,1.+px,abs(d));',
-  ' float k=clamp(u*uLay.w*.32+.5+.12*sin(t*.05),0.,1.);',
-  ' vec3 col=mix(uA,uB,smoothstep(0.,.55,k));col=mix(col,uC,smoothstep(.45,1.,k));',
-  ' float lit=.3+.7*pow(face,.7);',
-  ' float a=l*inside*lit*uLine;',
-  ' float g=exp(-pow((v-c)/(w*1.15),2.))*uGlow*(.55+.45*face);',
-  ' float rv=smoothstep(0.,.5,mix(-uLay.w*uFade.w-.6,uLay.w*uFade.w+.6,uIn)-u);', // draw-in, left to right
-  ' float e=smoothstep(uFade.x,uFade.y,f.x)*smoothstep(0.,uFade.z,f.y)*smoothstep(0.,uFade.z,1.-f.y);', // keep clear of the text and edges
-  ' vec4 o=vec4(mix(uA,uB,k)*g,g);o=o*(1.-a)+vec4(col*a,a);o*=rv*e;',
-  ' o.rgb=clamp(o.rgb+(hash(gl_FragCoord.xy+t)-.5)/255.,0.,o.a);',
-  ' gl_FragColor=o;}'].join('\n');
-  function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o}
-  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
-  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){box.classList.add('flat');return}
-  gl.useProgram(pr);
-  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  var U={};['uRes','uT','uIn','uDpr','uLine','uGlow','uN','uM','uA','uB','uC','uLay','uFade'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
-  var W=0,H=0,dpr=1,t0=0,last=0,T=17,raf=0,running=false,vis=true,ptr={x:0,y:0,z:0},aim={x:0,y:0,z:0};
-  function hex(h){h=(h||'').trim().replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');var n=parseInt(h,16)||0;return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]}
-  function colours(){var s=getComputedStyle(hero);
-    gl.uniform3fv(U.uA,hex(s.getPropertyValue('--fx-a')));gl.uniform3fv(U.uB,hex(s.getPropertyValue('--fx-b')));gl.uniform3fv(U.uC,hex(s.getPropertyValue('--fx-c')));
-    var n=function(k,d){var v=parseFloat(s.getPropertyValue(k));return isNaN(v)?d:v};gl.uniform1f(U.uLine,n('--fx-line',.8));gl.uniform1f(U.uGlow,n('--fx-glow',0))}
-  function layout(){
-    var r=box.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;
-    dpr=Math.min(window.devicePixelRatio||1,phone?1.5:2);
-    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);
-    gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uN,Math.round(Math.max(16,Math.min(30,H/14))));  // fewer, wider-spaced strands in a short band
-    var asp=W/H,wide=getComputedStyle(box).position==='absolute';
-    if(wide){                                  // behind the hero: centred in the space right of the text, rising to the right
-      var cr=copy.getBoundingClientRect(),x0=(cr.right-r.left)/W,cx=(x0+1)/2;
-      gl.uniform4f(U.uLay,cx*asp,.54,.36,1);gl.uniform4f(U.uFade,x0-.04,x0+.18,.1,asp*(1-cx)+.3)}
-    else{                                      // a band above the copy: nearly level, full width
-      gl.uniform4f(U.uLay,asp*.5,.5,.1,Math.min(1.25,.9+asp*.03));gl.uniform4f(U.uFade,-1,0,.08,asp*.5)}
+
+  /* ---------- settings ---------- */
+  var U0=0.1,            // wind speed, in grid cells per step
+      RE=70,             // Reynolds number on a typical shape: low enough for a clean flow you can read
+      CS=0.14,           // how strongly hard shear adds viscosity
+      PRE=0.45,          // the air runs this many screen crossings before the smoke starts, so the smoke meets a settled flow
+      PPX=300,TPX=120,PBASE=0.52,   // bright streaks that ride the lines: spacing and tail length in px, and the level between them
+      KD=0.22,           // how much of a line shows behind the text
+      BUDGET=7,          // most milliseconds a frame should spend here; over it, the grid gets coarser
+      MINC=4200,         // fewest grid cells
+      IDLE=90000;        // stop after this long with nothing touched (any movement starts it again)
+  var target=phone?9000:17000;   // grid cells aimed for
+  // Quality, 0 (best) to 3. Level 1 only draws less: no glow, fewer points along a line, a smaller canvas on sharp
+  // screens; it can switch while the wind runs. Levels 2 and 3 also use a coarser grid and fewer lines (a fresh start).
+  var q=0,QMAX=3,QC=[1,1,0.6,0.36],QG=[1,1,1.25,1.5],QD=[8,11,12,13],QR=[2,1.5,1,1],QS=[1,1,1,0.8];
+
+  /* ---------- shapes: the outline the air sees (the same paths as the drawings in the page, without the trim) ---------- */
+  var DEFS={
+    car:{vw:240,vh:100,base:226,rot:0,
+      mask:'M12 76C8 76 6 70 7 62L10 52C12 46 20 43 30 42L70 38L92 17C94 15 97 14 100 14L150 14C160 14 168 18 174 26L186 44C192 46 196 50 196 56L196 70C196 76 192 80 186 80L18 80C14 80 12 78 12 76Z'+
+           'M37 76a21 21 0 1 0 42 0a21 21 0 1 0-42 0ZM129 76a21 21 0 1 0 42 0a21 21 0 1 0-42 0ZM158 8L206 2L208 8L160 14ZM178 12L186 11L190 44L180 40Z'},
+    sat:{vw:220,vh:120,base:214,rot:-13,
+      mask:'M90 50H130V90H90ZM14 62H90V78H14ZM130 62H206V78H130ZM112 50L134 6L154 16L128 52Z'},
+    box:{vw:110,vh:110,base:104,rot:0,
+      mask:'M25 7H85A18 18 0 0 1 103 25V85A18 18 0 0 1 85 103H25A18 18 0 0 1 7 85V25A18 18 0 0 1 25 7Z'}
+  };
+  var shapes=[];
+  [].forEach.call(root.querySelectorAll('[data-shape]'),function(el){
+    var d=DEFS[el.getAttribute('data-shape')];
+    if(d)shapes.push({el:el,def:d,id:shapes.length+1,path:new Path2D(d.mask),x:0,y:0,w:0,h:0,k:1,px:0,py:0,vx:0,vy:0,cells:[],moved:false,fx:0,fy:0,user:false});
+  });
+
+  /* ---------- the grid ---------- */
+  var W=0,H=0,dpr=1,s=8,nx=0,ny=0,n=0;
+  var f0,f1,f2,f3,f4,f5,f6,f7,f8,ux,uy,solid,solidNew,bounce=new Int32Array(0),nb=0;
+  var tau0=0.56,SMAG=0,WA=6/9,WD=6/36;
+  var E=new Float32Array(9),T9=new Float32Array(9);     // the undisturbed wind, and a scratch cell
+  var mcv=document.createElement('canvas'),mctx=null;
+  var keep=null;                                         // the text's rectangle, in px inside the tunnel (lines dim behind it)
+
+  function eq(out,rho,u,v){
+    var u2=1.5*(u*u+v*v),a=rho/9,b=rho/36,p=u+v,m=u-v;
+    out[0]=4*a*(1-u2);
+    out[1]=a*(1+3*u+4.5*u*u-u2);out[2]=a*(1-3*u+4.5*u*u-u2);
+    out[3]=a*(1+3*v+4.5*v*v-u2);out[4]=a*(1-3*v+4.5*v*v-u2);
+    out[5]=b*(1+3*p+4.5*p*p-u2);out[6]=b*(1-3*p+4.5*p*p-u2);
+    out[7]=b*(1+3*m+4.5*m*m-u2);out[8]=b*(1-3*m+4.5*m*m-u2);
   }
-  function render(now){
-    gl.uniform1f(U.uT,T);
-    var k=still?1:Math.min(1,(now-t0)/2200);gl.uniform1f(U.uIn,1-Math.pow(1-k,3));
-    gl.uniform3f(U.uM,ptr.x,ptr.y,ptr.z);
-    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)}
+  function setCell(i,rho,u,v){
+    eq(T9,rho,u,v);
+    f0[i]=T9[0];f1[i]=T9[1];f2[i]=T9[2];f3[i]=T9[3];f4[i]=T9[4];f5[i]=T9[5];f6[i]=T9[6];f7[i]=T9[7];f8[i]=T9[8];
+  }
+  function alloc(){
+    n=nx*ny;
+    f0=new Float32Array(n);f1=new Float32Array(n);f2=new Float32Array(n);f3=new Float32Array(n);f4=new Float32Array(n);
+    f5=new Float32Array(n);f6=new Float32Array(n);f7=new Float32Array(n);f8=new Float32Array(n);
+    ux=new Float32Array(n);uy=new Float32Array(n);solid=new Uint8Array(n);solidNew=new Uint8Array(n);bounce=new Int32Array(n);
+    eq(E,1,U0,0);
+    f0.fill(E[0]);f1.fill(E[1]);f2.fill(E[2]);f3.fill(E[3]);f4.fill(E[4]);f5.fill(E[5]);f6.fill(E[6]);f7.fill(E[7]);f8.fill(E[8]);
+    ux.fill(U0);
+    mcv.width=nx;mcv.height=ny;mctx=mcv.getContext('2d',{willReadFrequently:true});
+  }
+
+  function step(){
+    var x,y,i,e,rho,u,v,a0,a1,a2,a3,a4,a5,a6,a7,a8,u2,a,b,p,m,pxx,pyy,pxy,qq,tau,om,ir;
+    // 1. collide: each cell relaxes toward the balance for its own density and speed
+    for(y=1;y<ny-1;y++){
+      for(i=y*nx+1,e=i+nx-2;i<e;i++){
+        if(solid[i])continue;
+        a0=f0[i];a1=f1[i];a2=f2[i];a3=f3[i];a4=f4[i];a5=f5[i];a6=f6[i];a7=f7[i];a8=f8[i];
+        rho=a0+a1+a2+a3+a4+a5+a6+a7+a8;
+        ir=1/rho;
+        u=(a1+a5+a7-a2-a6-a8)*ir;
+        v=(a3+a5+a8-a4-a6-a7)*ir;
+        if(!(rho>0.5&&rho<1.6)||u*u+v*v>0.09){             // never let a bad cell spread
+          u=Math.max(-0.2,Math.min(0.2,u||0));v=Math.max(-0.2,Math.min(0.2,v||0));
+          setCell(i,1,u,v);ux[i]=u;uy[i]=v;continue;
+        }
+        ux[i]=u;uy[i]=v;
+        // the part of the stress that is out of balance sets a little extra viscosity where the flow shears hard
+        pxx=a1+a2+a5+a6+a7+a8-rho*(1/3+u*u);
+        pyy=a3+a4+a5+a6+a7+a8-rho*(1/3+v*v);
+        pxy=a5+a6-a7-a8-rho*u*v;
+        qq=Math.sqrt(pxx*pxx+pyy*pyy+2*pxy*pxy);
+        tau=0.5*(tau0+Math.sqrt(tau0*tau0+SMAG*qq*ir));
+        om=1/tau;
+        u2=1.5*(u*u+v*v);a=rho/9;b=rho/36;p=u+v;m=u-v;
+        f0[i]=a0+om*(4*a*(1-u2)-a0);
+        f1[i]=a1+om*(a*(1+3*u+4.5*u*u-u2)-a1);
+        f2[i]=a2+om*(a*(1-3*u+4.5*u*u-u2)-a2);
+        f3[i]=a3+om*(a*(1+3*v+4.5*v*v-u2)-a3);
+        f4[i]=a4+om*(a*(1-3*v+4.5*v*v-u2)-a4);
+        f5[i]=a5+om*(b*(1+3*p+4.5*p*p-u2)-a5);
+        f6[i]=a6+om*(b*(1-3*p+4.5*p*p-u2)-a6);
+        f7[i]=a7+om*(b*(1+3*m+4.5*m*m-u2)-a7);
+        f8[i]=a8+om*(b*(1-3*m+4.5*m*m-u2)-a8);
+      }
+    }
+    // 2. edges: undisturbed wind in from the left, top and bottom; the right edge lets the flow leave
+    for(x=0;x<nx;x++){
+      i=x;f0[i]=E[0];f1[i]=E[1];f2[i]=E[2];f3[i]=E[3];f4[i]=E[4];f5[i]=E[5];f6[i]=E[6];f7[i]=E[7];f8[i]=E[8];
+      i=x+(ny-1)*nx;f0[i]=E[0];f1[i]=E[1];f2[i]=E[2];f3[i]=E[3];f4[i]=E[4];f5[i]=E[5];f6[i]=E[6];f7[i]=E[7];f8[i]=E[8];
+    }
+    for(y=1;y<ny-1;y++){
+      i=y*nx;f0[i]=E[0];f1[i]=E[1];f2[i]=E[2];f3[i]=E[3];f4[i]=E[4];f5[i]=E[5];f6[i]=E[6];f7[i]=E[7];f8[i]=E[8];
+      i=y*nx+nx-1;e=i-1;
+      f0[i]=f0[e];f1[i]=f1[e];f2[i]=f2[e];f3[i]=f3[e];f4[i]=f4[e];f5[i]=f5[e];f6[i]=f6[e];f7[i]=f7[e];f8[i]=f8[e];
+    }
+    // 3. stream: every population moves one cell along its own direction. That is a plain shift of the whole array;
+    //    what wraps round lands on edge cells, which step 2 rewrites.
+    f1.copyWithin(1,0,n-1);f2.copyWithin(0,1,n);
+    f3.copyWithin(nx,0,n-nx);f4.copyWithin(0,nx,n);
+    f5.copyWithin(nx+1,0,n-nx-1);f6.copyWithin(0,nx+1,n);
+    f7.copyWithin(0,nx-1,n);f8.copyWithin(nx-1,0,n-nx+1);
+    // 4. walls: what streamed into a solid cell goes back where it came from, plus the push of a shape being dragged
+    var k,sh,wx,wy,t;
+    for(k=0;k<nb;k++){
+      i=bounce[k];sh=shapes[solid[i]-1];wx=sh.vx;wy=sh.vy;
+      f2[i-1]=f1[i]-WA*wx;f1[i+1]=f2[i]+WA*wx;
+      f4[i-nx]=f3[i]-WA*wy;f3[i+nx]=f4[i]+WA*wy;
+      t=WD*(wx+wy);
+      f6[i-nx-1]=f5[i]-t;f5[i+nx+1]=f6[i]+t;
+      t=WD*(wx-wy);
+      f8[i+nx-1]=f7[i]-t;f7[i-nx+1]=f8[i]+t;
+    }
+  }
+
+  /* ---------- the shapes on the grid ---------- */
+  function raster(sh){
+    var d=sh.def,k=sh.k/s,R=Math.max(sh.w,sh.h)*0.75;
+    var x0=Math.max(1,Math.floor((sh.x-R)/s+1)),y0=Math.max(1,Math.floor((sh.y-R)/s+1));
+    var x1=Math.min(nx-2,Math.ceil((sh.x+R)/s+1)),y1=Math.min(ny-2,Math.ceil((sh.y+R)/s+1));
+    sh.cells.length=0;
+    if(x1<x0||y1<y0)return;
+    mctx.setTransform(1,0,0,1,0,0);mctx.clearRect(0,0,nx,ny);
+    mctx.translate(sh.x/s+1,sh.y/s+1);mctx.rotate(d.rot*Math.PI/180);mctx.scale(k,k);mctx.translate(-d.vw/2,-d.vh/2);
+    mctx.fillStyle='#000';mctx.fill(sh.path);
+    var w=x1-x0+1,h=y1-y0+1,im=mctx.getImageData(x0,y0,w,h).data,x,y;
+    for(y=0;y<h;y++)for(x=0;x<w;x++)if(im[(y*w+x)*4+3]>110)sh.cells.push(x0+x+(y0+y)*nx);
+  }
+  function remask(all){
+    var i,j,k,sh,c;
+    for(k=0;k<shapes.length;k++){sh=shapes[k];if(all||sh.moved)raster(sh)}
+    solidNew.fill(0);
+    for(k=0;k<shapes.length;k++){sh=shapes[k];c=sh.cells;for(i=0;i<c.length;i++)solidNew[c[i]]=sh.id}
+    for(i=0;i<n;i++){
+      if(solid[i]&&!solidNew[i]){sh=shapes[solid[i]-1];setCell(i,1,sh.vx,sh.vy);ux[i]=sh.vx;uy[i]=sh.vy}   // air where the shape was
+      else if(!solid[i]&&solidNew[i]){ux[i]=0;uy[i]=0}
+    }
+    var t=solid;solid=solidNew;solidNew=t;
+    nb=0;
+    for(k=0;k<shapes.length;k++){
+      c=shapes[k].cells;
+      for(i=0;i<c.length;i++){
+        j=c[i];
+        if(!solid[j-1]||!solid[j+1]||!solid[j-nx]||!solid[j+nx]||!solid[j-nx-1]||!solid[j-nx+1]||!solid[j+nx-1]||!solid[j+nx+1])bounce[nb++]=j;
+      }
+    }
+    for(k=0;k<shapes.length;k++)shapes[k].moved=false;
+  }
+
+  /* ---------- smoke: one line of particles per injector on the left edge ---------- */
+  var lines=0,CAP=0,A=null,B=null,cnt=null,cnt2=null,total=0,seedY=null;
+  var DMAX=1.25,DMIN=0.3,DBRK=7,maxAge=0,X0=0,phase=null,PER=300,TAIL=100,clock=0;
+  var rs=12345;function rnd(){rs=(rs*1664525+1013904223)>>>0;return rs/4294967296}
+  function buf(c){return{x:new Float32Array(c),y:new Float32Array(c),a:new Float32Array(c),s:new Float32Array(c),b:new Uint8Array(c)}}
+  function seed(){
+    var gap=Math.max(11,Math.min(21,H/36))*QG[q],o=0,j;
+    lines=Math.max(6,Math.round(H/gap));
+    gap=H/lines;
+    CAP=Math.ceil(lines*(nx/(Math.max(0.9,8/s)*0.5))*1.6)+64;
+    A=buf(CAP);B=buf(CAP);cnt=new Int32Array(lines);cnt2=new Int32Array(lines);seedY=new Float32Array(lines);phase=new Float32Array(lines);
+    PER=Math.max(60,Math.round(PPX/(U0*s)));TAIL=Math.max(20,Math.round(TPX/(U0*s)));
+    for(j=0;j<lines;j++)phase[j]=Math.floor(rnd()*PER);
+    X0=0.5-6/s;if(X0<0.02)X0=0.02;
+    for(j=0;j<lines;j++){
+      seedY[j]=((j+0.5)*gap)/s+0.5;
+      A.x[o]=X0;A.y[o]=seedY[j];A.a[o]=0;A.s[o]=1;A.b[o]=1;cnt[j]=1;o+=Math.floor(CAP/lines);
+    }
+    total=lines;
+    maxAge=(nx/U0)*1.9;
+  }
+  function advect(dt){
+    var per=Math.floor(CAP/lines),j,k,c,o,w,x,y,a,b,i,x0,y0,fx,fy,u1,v1,u2,v2,xm,ym,px,py,pa,ps,sp,dx,dy,d2,pend,room;
+    var dmax2=DMAX*DMAX,dmin2=DMIN*DMIN,dbrk2=DBRK*DBRK,xr=nx-1.02,yb=ny-1.02,inv=1/U0;
+    var X=A.x,Y=A.y,AG=A.a,SP=A.s,BR=A.b,X2=B.x,Y2=B.y,AG2=B.a,SP2=B.s,BR2=B.b;
+    total=0;
+    for(j=0;j<lines;j++){
+      o=j*per;c=cnt[j];room=per-2;
+      X2[o]=X0;Y2[o]=seedY[j];AG2[o]=0;SP2[o]=1;BR2[o]=1;w=1;
+      px=X0;py=seedY[j];pa=0;ps=1;pend=0;
+      if(c<2){X[o+1]=X0;Y[o+1]=seedY[j];AG[o+1]=0;SP[o+1]=1;BR[o+1]=0;c=2}   // the injector always has one particle leaving it
+      for(k=1;k<c;k++){
+        x=X[o+k];y=Y[o+k];a=AG[o+k]+dt;b=BR[o+k];
+        // a midpoint step through the air's velocity
+        x0=x|0;y0=y|0;fx=x-x0;fy=y-y0;i=x0+y0*nx;
+        u1=(ux[i]*(1-fx)+ux[i+1]*fx)*(1-fy)+(ux[i+nx]*(1-fx)+ux[i+nx+1]*fx)*fy;
+        v1=(uy[i]*(1-fx)+uy[i+1]*fx)*(1-fy)+(uy[i+nx]*(1-fx)+uy[i+nx+1]*fx)*fy;
+        xm=x+0.5*dt*u1;ym=y+0.5*dt*v1;
+        if(xm<0)xm=0;else if(xm>xr)xm=xr;if(ym<0)ym=0;else if(ym>yb)ym=yb;
+        x0=xm|0;y0=ym|0;fx=xm-x0;fy=ym-y0;i=x0+y0*nx;
+        u2=(ux[i]*(1-fx)+ux[i+1]*fx)*(1-fy)+(ux[i+nx]*(1-fx)+ux[i+nx+1]*fx)*fy;
+        v2=(uy[i]*(1-fx)+uy[i+1]*fx)*(1-fy)+(uy[i+nx]*(1-fx)+uy[i+nx+1]*fx)*fy;
+        x+=dt*u2;y+=dt*v2;
+        if(x>=xr||x<0||y<0.3||y>yb-0.3||a>maxAge||solid[((x+0.5)|0)+((y+0.5)|0)*nx]){pend=1;continue}
+        sp=Math.sqrt(u2*u2+v2*v2)*inv;
+        if(pend){b=1;pend=0}
+        dx=x-px;dy=y-py;d2=dx*dx+dy*dy;
+        if(!b){
+          if(d2<dmin2&&k<c-1)continue;                               // bunched up: drop it
+          if(d2>dbrk2)b=1;                                           // torn apart: stop joining them
+          else if(d2>dmax2&&w<room){                                 // stretched: put one in between
+            X2[o+w]=px+dx*0.5;Y2[o+w]=py+dy*0.5;AG2[o+w]=(pa+a)*0.5;SP2[o+w]=(ps+sp)*0.5;BR2[o+w]=0;w++;
+          }
+        }
+        if(w>=per)break;
+        X2[o+w]=x;Y2[o+w]=y;AG2[o+w]=a;SP2[o+w]=sp;BR2[o+w]=b;w++;
+        px=x;py=y;pa=a;ps=sp;
+      }
+      cnt2[j]=w;total+=w;
+    }
+    var t=A;A=B;B=t;t=cnt;cnt=cnt2;cnt2=t;
+  }
+
+  /* ---------- drawing: lines grouped by colour (how fast the air is there) and by strength ---------- */
+  var COL=[],NC=7,NA=7,paths=[],LW=1.15,BASEA=0.6,GLOW=true;
+  var AL=[1,0.8,0.62,0.47,0.34,0.23,0.13];
+  function rgb(h){h=h.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');var v=parseInt(h,16);return[v>>16&255,v>>8&255,v&255]}
+  function colours(){
+    var cs=getComputedStyle(root);
+    function g(k,d){var v=cs.getPropertyValue(k).trim();return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v)?v:d}
+    function mix(c1,c2,t){var a=rgb(c1),b=rgb(c2);return'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')'}
+    var base=g('--wind','#C4CAD3'),slow=g('--wind-slow','#D2242D'),fast=g('--wind-fast','#F58025');
+    COL=[slow,mix(slow,base,0.3),mix(slow,base,0.68),base,mix(fast,base,0.62),mix(fast,base,0.25),fast];
+    LW=parseFloat(cs.getPropertyValue('--wind-w'))||1.15;
+    BASEA=parseFloat(cs.getPropertyValue('--wind-a'))||0.6;
+  }
+  function bucket(sp){return sp<0.3?0:sp<0.55?1:sp<0.82?2:sp<1.13?3:sp<1.27?4:sp<1.42?5:6}
+  function draw(){
+    var per=Math.floor(CAP/lines),j,k,c,o,x,y,px,py,bk,al,q,P,last,X=A.x,Y=A.y,AG=A.a,SP=A.s,BR=A.b,fade,kx0,ky0,kx1,ky1,d,e,ph,pj;
+    var fadeA=maxAge*0.78,fadeB=1/(maxAge*0.22),inL=1/46,inR=1/60,edge=1/26,itail=1/TAIL,pk=1-PBASE;
+    for(q=0;q<NC*NA;q++)paths[q]=null;
+    if(keep){kx0=keep.x0;ky0=keep.y0;kx1=keep.x1;ky1=keep.y1}
+    for(j=0;j<lines;j++){
+      o=j*per;c=cnt[j];last=-1;pj=clock+phase[j];
+      px=(X[o]-0.5)*s;py=(Y[o]-0.5)*s;
+      for(k=1;k<c;k++){
+        x=(X[o+k]-0.5)*s;y=(Y[o+k]-0.5)*s;
+        if(BR[o+k]){px=x;py=y;last=-1;continue}
+        // how strongly to draw this piece: it fades at the edges, with age, and behind the text
+        fade=1;
+        if(x<46)fade*=x*inL;if(x>W-60)fade*=(W-x)*inR;
+        if(y<26)fade*=y*edge;else if(y>H-26)fade*=(H-y)*edge;
+        e=AG[o+k];if(e>fadeA)fade*=1-(e-fadeA)*fadeB;
+        if(keep){
+          d=Math.max(kx0-x,x-kx1,ky0-y,y-ky1);                       // below 0 inside the text's box
+          if(d<0)fade*=KD;else if(d<70)fade*=KD+(1-KD)*(d/70);
+        }
+        ph=(pj-e)%PER;                                                 // the bright streaks ride along with the air
+        fade*=ph<TAIL?PBASE+pk*(1-ph*itail):PBASE;
+        if(fade<0.06){px=x;py=y;last=-1;continue}
+        al=fade>0.9?0:fade>0.71?1:fade>0.54?2:fade>0.4?3:fade>0.28?4:fade>0.18?5:6;
+        bk=bucket(SP[o+k])*NA+al;
+        P=paths[bk]||(paths[bk]=new Path2D());
+        if(bk!==last)P.moveTo(px,py);
+        P.lineTo(x,y);
+        last=bk;px=x;py=y;
+      }
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    ctx.lineJoin='round';ctx.lineCap='butt';
+    for(q=0;q<NC*NA;q++){
+      P=paths[q];if(!P)continue;
+      c=(q/NA)|0;al=AL[q%NA];
+      ctx.strokeStyle=COL[c];
+      if(GLOW&&(c<2||c>4)){ctx.globalAlpha=al*0.17*(c===0||c===6?1:0.7);ctx.lineWidth=LW*4.2;ctx.stroke(P)}   // a soft glow on the strongly coloured ones
+      ctx.globalAlpha=al*(c===3?BASEA:Math.min(1,BASEA+0.3));ctx.lineWidth=LW;
+      ctx.stroke(P);
+    }
+    ctx.globalAlpha=1;
+  }
+
+  /* ---------- layout ---------- */
+  var ready=false,gone=false,steps=0,warm=0,pre=0,RATE=60,rate0=60,info={};
+  root._aero=info;     // the numbers, for a look in the browser's console
+  function layout(){
+    var r=root.getBoundingClientRect();
+    if(r.width<40||r.height<40)return false;
+    W=r.width;H=r.height;
+    s=Math.max(4.5,Math.min(24,Math.sqrt(W*H/Math.max(MINC,target*QC[q]))));
+    nx=Math.ceil(W/s)+2;ny=Math.ceil(H/s)+2;
+    alloc();
+    tune();
+    // the text's box, when the wind runs behind it (wide screens): lines dim there and the shapes stay out of it
+    keep=null;
+    var c=copy.getBoundingClientRect(),x0=c.left-r.left-22,y0=c.top-r.top-22,x1=c.right-r.left+26,y1=c.bottom-r.top+24;
+    if(x1>40&&y1>40&&x0<W-40&&y0<H-40)keep={x0:x0,y0:y0,x1:x1,y1:y1};
+    place();
+    // viscosity from the Reynolds number on a typical shape height
+    var L=0;shapes.forEach(function(sh){L+=Math.min(sh.w,sh.h)*0.8});L=L/Math.max(1,shapes.length)/s;
+    var nu=Math.max(0.004,U0*L/RE);
+    tau0=3*nu+0.5;SMAG=18*Math.SQRT2*CS*CS;
+    remask(true);
+    seed();
+    rate0=Math.max(150,Math.min(300,W*0.19))/(U0*s);      // steps per second, for a wind of that many px per second on screen
+    info.s=s;info.nx=nx;info.ny=ny;info.cells=n;info.lines=lines;info.target=target;info.q=q;
+    return true;
+  }
+  // the settings that can change while the wind runs
+  function tune(){
+    var d=Math.min(window.devicePixelRatio||1,QR[q]),w=Math.round(W*d),h=Math.round(H*d);
+    dpr=d;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+    DMAX=Math.max(0.9,QD[q]/s);DMIN=DMAX*0.4;
+    GLOW=q===0;
+  }
+  // where the shapes sit: where the visitor left them (as a share of the tunnel), or the starting layout
+  function place(){
+    var sc=keep?Math.max(0.5,Math.min(1.08,Math.min(W/1440,(H+240)/900))):Math.max(0.5,Math.min(0.8,W/700));
+    shapes.forEach(function(sh,i){
+      var d=sh.def,px,py,by,bh,rw;
+      sh.k=d.base*sc/d.vw;sh.w=d.vw*sh.k;sh.h=d.vh*sh.k;
+      if(sh.user){sh.x=sh.fx*W;sh.y=sh.fy*H}
+      else{
+        if(keep){
+          by=keep.y1;bh=H-by;rw=W-keep.x1;
+          if(i===0){px=Math.max(sh.w*0.62,W*0.27);py=by+bh*0.6}                                         // the car: under the text
+          else if(i===1){                                                                                 // the satellite: right of the text
+            if(rw>=sh.w+40){px=keep.x1+rw*0.52;py=Math.max(sh.h*0.7,Math.min(by-40,H*0.3))}
+            else{px=W*0.84;py=by+bh*0.26}
+          }
+          else{px=W*0.69;py=by+bh*(rw>=shapes[1].w+40?0.36:0.7)}                                         // the chart: lower right
+        }else{
+          bh=H-44;                                                                                         // the band under the text; its caption sits along the bottom
+          if(i===0){px=W*0.34;py=bh*0.22}
+          else if(i===1){px=W*0.7;py=bh*0.52}
+          else{px=W*0.3;py=bh*0.8}
+        }
+        sh.x=px;sh.y=py;
+      }
+      clamp(sh);sh.px=sh.x;sh.py=sh.y;sh.vx=sh.vy=0;sh.moved=true;show(sh);
+    });
+  }
+  function clamp(sh){
+    var hw=sh.w/2,hh=sh.h/2,m=6;
+    sh.x=Math.max(hw+m,Math.min(W-hw-m,sh.x));sh.y=Math.max(hh+m,Math.min(H-hh-m,sh.y));
+    if(keep){       // out of the text's box, by the shortest way
+      var ox=Math.min(sh.x+hw-keep.x0,keep.x1-(sh.x-hw)),oy=Math.min(sh.y+hh-keep.y0,keep.y1-(sh.y-hh));
+      if(ox>0&&oy>0){
+        var right=keep.x1+hw,down=keep.y1+hh,left=keep.x0-hw,up=keep.y0-hh,best=Infinity,bx=sh.x,by=sh.y;
+        if(right<=W-hw-m&&right-sh.x<best){best=right-sh.x;bx=right;by=sh.y}
+        if(down<=H-hh-m&&down-sh.y<best){best=down-sh.y;bx=sh.x;by=down}
+        if(left>=hw+m&&sh.x-left<best){best=sh.x-left;bx=left;by=sh.y}
+        if(up>=hh+m&&sh.y-up<best){best=sh.y-up;bx=sh.x;by=up}
+        sh.x=bx;sh.y=by;
+      }
+    }
+  }
+  function show(sh){
+    sh.el.style.width=sh.w+'px';sh.el.style.height=sh.h+'px';
+    sh.el.style.transform='translate3d('+(sh.x-sh.w/2)+'px,'+(sh.y-sh.h/2)+'px,0)';
+  }
+
+  /* ---------- the loop ---------- */
+  var raf=0,running=false,vis=true,last=0,acc=0,cost=0;
+  var ivs=[],base=0,win=[],wt=0,bad=0;  // frame times: the screen's own pace (taken while nothing is drawn), and the last second and a half of running
+  var paused=reduce.matches,silent=paused,burst=0,lastInput=performance.now();
+  var tuned=false,pf=0,pn=0,pt=0;
+  function chunk(k){       // k steps of the air, then the smoke carried through them
+    var i,any=false,sh,vx,vy,m,lim=0.11;
+    for(i=0;i<shapes.length;i++){
+      sh=shapes[i];
+      if(sh.moved){        // a dragged shape pushes the air: its speed in cells per step, kept gentle
+        vx=(sh.x-sh.px)/s/k;vy=(sh.y-sh.py)/s/k;m=Math.sqrt(vx*vx+vy*vy);
+        if(m>lim){vx*=lim/m;vy*=lim/m}
+        sh.vx=vx;sh.vy=vy;sh.px=sh.x;sh.py=sh.y;any=true;
+      }else{sh.vx=sh.vy=0}
+    }
+    if(any)remask(false);
+    for(i=0;i<k;i++)step();
+    steps+=k;clock+=k;
+    advect(k);
+  }
+  function wanted(now){
+    if(!ready||gone||!vis||document.hidden)return false;
+    if(paused)return silent||burst>now;
+    if(now-lastInput>IDLE)return burst>now;
+    return true;
+  }
+  // The first steps are timed (after the one frame in which the browser compiles the solver). If a running frame
+  // would cost too much, the grid is rebuilt coarser straight away, before any smoke has shown.
+  function probe(did,el){
+    if(pf++<1)return;
+    pn+=did;pt+=el;
+    if(pn<90)return;
+    tuned=true;
+    var per=pt/pn*rate0/60*1.3+1;       // the steps of one frame, plus the smoke and the drawing
+    info.probe=per;
+    if(per>BUDGET&&target>MINC){target=Math.max(MINC,target*Math.pow(BUDGET/per,2/3)*0.9);build()}
+  }
   function frame(now){
-    raf=0;if(!running)return;
-    if(!cv.isConnected){running=false;return}   // the Back Room replaced the hero
-    var dt=Math.min(50,now-(last||now));last=now;T+=dt/1000;
-    var a=1-Math.pow(1-.06,dt/16.667);ptr.x+=(aim.x-ptr.x)*a;ptr.y+=(aim.y-ptr.y)*a;ptr.z+=(aim.z-ptr.z)*a;
-    render(now);raf=requestAnimationFrame(frame)}
-  function play(){var on=!still&&vis&&!document.hidden;if(on===running)return;running=on;last=0;if(on&&!raf)raf=requestAnimationFrame(frame)}
-  function redraw(){layout();render(performance.now())}
-  function start(){
-    colours();layout();t0=performance.now();
-    if(window.ResizeObserver)new ResizeObserver(redraw).observe(box);else window.addEventListener('resize',redraw);
-    if(still){render(t0);return}
-    if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;play()}).observe(box);
+    raf=0;
+    if(!cv.isConnected){gone=true;running=false;return}
+    if(!wanted(now)){running=false;bar.classList.toggle('off',paused);return}
+    var iv=last?now-last:0,dt=Math.min(0.05,iv/1000);last=now;
+    var t0=performance.now(),k,c,did=0,lim=silent?14:9,steady=false;
+    if(pre>0){                            // the air runs alone for a moment
+      while(pre>0&&performance.now()-t0<lim){step();step();step();pre-=3;did+=3}
+      if(!tuned)probe(did,performance.now()-t0);
+      if(iv>0&&iv<120&&ivs.length<240)ivs.push(iv);
+    }else if(steps<warm){                 // the wind switching on: run ahead until the smoke has crossed the screen
+      while(steps<warm&&(silent||did<36)&&performance.now()-t0<lim){k=Math.min(6,warm-steps);chunk(k);did+=k}
+    }else{                                // steady: the steps this frame's time calls for, but only as many as fit in a
+      steady=true;                        // few milliseconds (on a slow computer the wind runs slower; the page never stalls)
+      acc+=dt*RATE;k=acc|0;acc-=k;if(k>12)k=12;
+      while(k>0){c=k>4?3:k;chunk(c);k-=c;if(performance.now()-t0>7)break}
+    }
+    if(silent){if(pre<=0&&steps>=warm){silent=false;draw();root.classList.add('on')}}
+    else draw();
+    if(steady)cost+=(performance.now()-t0-cost)*0.06;
+    if(pre<=0&&!paused&&!silent)watch(iv,steady);
+    info.cost=cost;info.steps=steps;info.smoke=total;
+    raf=requestAnimationFrame(frame);
+  }
+  // Frames that keep coming clearly slower than this screen's own pace (and slower than about 43 a second) step the
+  // quality down. One slow stretch can be something else on the page; two in a row, or one very slow one, is the wind.
+  // While the wind is still switching on, each frame runs ahead on purpose, so only "very slow" counts there.
+  // The quality only ever goes down.
+  function num(a,b){return a-b}
+  function watch(iv,steady){
+    if(iv<=0||iv>2000||q>=QMAX)return;
+    win.push(iv);wt+=iv;
+    if(wt<1500)return;
+    win.sort(num);
+    var med=win[win.length>>1],lim,far,to;
+    win.length=0;wt=0;
+    if(!base){ivs.sort(num);base=ivs.length>3?Math.max(6,Math.min(40,ivs[(ivs.length*0.15)|0])):16.7;info.base=base}   // the quicker frames: a slow computer drops some even then
+    lim=Math.max(base*1.4,23);far=med>lim*2;
+    info.med=med;
+    if(med<=lim||(!steady&&!far)){bad=0;return}
+    if(++bad<2&&!far)return;
+    bad=0;
+    to=q+1;
+    if(q===0&&(far||cost>med*0.5))to=med>lim*3?3:2;     // far off, or the solver itself is what's slow: drawing less won't be enough
+    q=Math.min(QMAX,to);info.q=q;
+    if(q>=2)build();else tune();
+  }
+  function play(){
+    if(running||!wanted(performance.now()))return;
+    running=true;last=0;bar.classList.toggle('off',paused&&!silent);
+    if(!raf)raf=requestAnimationFrame(frame);
+  }
+  function build(){
+    ready=false;
+    if(!layout())return;
+    RATE=rate0*QS[q];
+    steps=0;clock=0;acc=0;cost=0;win.length=0;wt=0;bad=0;
+    warm=Math.ceil(nx/U0*1.08);pre=Math.ceil(nx/U0*PRE);
+    if(!tuned){pf=pn=pt=0}
+    silent=paused;
+    ready=true;
+    if(!silent)root.classList.add('on');
+    bar.classList.toggle('off',paused);
+    play();
+  }
+
+  /* ---------- dragging (and the arrow keys) ---------- */
+  function nudge(){lastInput=performance.now();burst=lastInput+2600;play()}
+  shapes.forEach(function(sh){
+    var el=sh.el,grab=null;
+    function moved(){clamp(sh);sh.user=true;sh.fx=sh.x/W;sh.fy=sh.y/H;sh.moved=true;show(sh);nudge()}
+    el.addEventListener('pointerdown',function(e){
+      if(e.button||!ready)return;
+      grab={id:e.pointerId,dx:e.clientX-sh.x,dy:e.clientY-sh.y};
+      try{el.setPointerCapture(e.pointerId)}catch(err){}
+      el.classList.add('drag','ptr');e.preventDefault();el.focus({preventScroll:true});nudge();
+    });
+    el.addEventListener('pointermove',function(e){
+      if(!grab||e.pointerId!==grab.id)return;
+      sh.x=e.clientX-grab.dx;sh.y=e.clientY-grab.dy;moved();
+    });
+    function end(e){if(!grab||e.pointerId!==grab.id)return;grab=null;el.classList.remove('drag')}
+    el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+    el.addEventListener('blur',function(){el.classList.remove('ptr')});
+    el.addEventListener('keydown',function(e){
+      var d=e.shiftKey?48:14,dx=e.key==='ArrowLeft'?-d:e.key==='ArrowRight'?d:0,dy=e.key==='ArrowUp'?-d:e.key==='ArrowDown'?d:0;
+      if(e.key==='Tab')el.classList.remove('ptr');
+      if((!dx&&!dy)||!ready)return;
+      el.classList.remove('ptr');
+      sh.x+=dx;sh.y+=dy;moved();e.preventDefault();
+    });
+  });
+
+  /* ---------- the two small buttons: put the shapes back, and pause ---------- */
+  var pauseBtn=bar.querySelector('[data-act="pause"]'),resetBtn=bar.querySelector('[data-act="reset"]');
+  if(pauseBtn){
+    pauseBtn.setAttribute('aria-pressed',paused?'true':'false');
+    pauseBtn.addEventListener('click',function(){
+      paused=!paused;lastInput=performance.now();burst=0;
+      pauseBtn.setAttribute('aria-pressed',paused?'true':'false');
+      if(silent&&!paused){silent=false;root.classList.add('on')}
+      bar.classList.toggle('off',paused);
+      play();
+    });
+  }
+  if(resetBtn)resetBtn.addEventListener('click',function(){
+    if(!ready)return;
+    shapes.forEach(function(sh){sh.user=false});
+    place();nudge();
+  });
+
+  /* ---------- starting, stopping, resizing ---------- */
+  var rt=0,ro=null,io=null,box='';
+  function size(){var r=root.getBoundingClientRect(),c=copy.getBoundingClientRect();return[r.width,r.height,c.width,c.height,c.left-r.left,c.top-r.top].map(Math.round).join()}
+  function start(){if(gone)return;colours();box=size();build()}
+  function resized(){clearTimeout(rt);rt=setTimeout(function(){if(!gone&&ready&&size()!==box)start()},160)}
+  function wake(){lastInput=performance.now();if(!running)play()}
+  function stop(){
+    gone=true;running=false;clearTimeout(rt);
+    if(raf)cancelAnimationFrame(raf);raf=0;
+    if(ro)ro.disconnect();if(io)io.disconnect();
+  }
+  function begin(){
+    if(ready||gone)return;
+    start();
+    if(window.ResizeObserver){ro=new ResizeObserver(resized);ro.observe(root);ro.observe(copy)}
+    window.addEventListener('resize',resized);
+    if('IntersectionObserver' in window){io=new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;play()});io.observe(root)}
     document.addEventListener('visibilitychange',play);
-    hero.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=box.getBoundingClientRect();
-      aim.x=(e.clientX-r.left)/r.height;aim.y=(r.bottom-e.clientY)/r.height;aim.z=1});
-    hero.addEventListener('pointerleave',function(){aim.z=0});
-    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();running=false;box.classList.add('flat')});
-    play()}
-  function recolour(){colours();if(still||!running)render(performance.now())}
-  window.addEventListener('site-theme',function(){setTimeout(recolour,0)});
-  if(matchMedia('(prefers-color-scheme: dark)').addEventListener)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recolour);
-  // after first paint, so the page never waits for it
-  if(document.readyState==='complete')requestAnimationFrame(start);else window.addEventListener('load',function(){requestAnimationFrame(start)});
+    ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,wake,{passive:true})});
+    window.addEventListener('site-theme',function(){setTimeout(function(){if(gone)return;colours();if(ready&&!running&&!silent)draw()},0)});
+    window.addEventListener('home:gone',stop);
+  }
+  // once the page and its fonts are in (the text's size decides where the shapes go)
+  var go=function(){requestAnimationFrame(begin)};
+  var loaded=function(){if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go,go);setTimeout(go,1500)}else go()};
+  if(document.readyState==='complete')loaded();else window.addEventListener('load',loaded);
+})();
+
+// ---------- The three tabs ----------
+// One bar; the bubble slides to the open tab and takes its colour. Left and Right (and Home and End) move between
+// tabs. No address is written for a tab on purpose: anything after # on this page is read as an invite link.
+(function(){
+  var bar=document.querySelector('.tabs'),wrap=document.querySelector('.panels');if(!bar||!wrap)return;
+  var tabs=[].slice.call(bar.querySelectorAll('[role="tab"]'));
+  var panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'))});
+  var cur=0,still=matchMedia('(prefers-reduced-motion: reduce)'),ht=0;
+  function bubble(){
+    var t=tabs[cur];if(!t.offsetWidth)return;
+    bar.style.setProperty('--bx',t.offsetLeft+'px');bar.style.setProperty('--bw',t.offsetWidth+'px');
+  }
+  function go(i,focus){
+    if(i===cur||!panels[i])return;
+    var from=panels[cur],to=panels[i],dir=i>cur?1:-1,h0=wrap.offsetHeight,h1;
+    cur=i;
+    tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1});
+    bar.setAttribute('data-on',tabs[i].id.replace('tab-',''));
+    bubble();
+    if(focus)tabs[i].focus();
+    from.hidden=true;to.hidden=false;
+    if(still.matches||!to.animate)return;
+    // the panels' box eases to the new height while the new panel slides in from the side it came from
+    h1=wrap.offsetHeight;
+    clearTimeout(ht);
+    if(h1!==h0){
+      wrap.style.height=h0+'px';wrap.style.overflow='clip';wrap.offsetHeight;
+      wrap.style.transition='height .45s cubic-bezier(.2,.7,.2,1)';wrap.style.height=h1+'px';
+    }
+    ht=setTimeout(function(){wrap.style.height=wrap.style.overflow=wrap.style.transition=''},480);
+    to.animate([{opacity:0,transform:'translateX('+(dir*28)+'px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});
+  }
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){go(i)})});
+  bar.addEventListener('keydown',function(e){
+    var k=e.key,i=k==='ArrowRight'?(cur+1)%tabs.length:k==='ArrowLeft'?(cur+tabs.length-1)%tabs.length:k==='Home'?0:k==='End'?tabs.length-1:-1;
+    if(i<0)return;
+    e.preventDefault();go(i,true);
+  });
+  panels.forEach(function(p,i){p.hidden=i!==cur});
+  tabs.forEach(function(t,i){t.tabIndex=i===cur?0:-1});
+  bubble();
+  requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add('ready')})});   // the first placing doesn't slide
+  window.addEventListener('resize',bubble);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(bubble,function(){});
+  // the pictures in the tabs that aren't open load as soon as the tabs come near the screen, so switching is instant
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      if(!es.some(function(e){return e.isIntersecting}))return;
+      io.disconnect();
+      [].forEach.call(wrap.querySelectorAll('img[loading="lazy"]'),function(im){im.loading='eager'});
+    },{rootMargin:'700px 0px'});
+    io.observe(bar);
+  }
+})();
+
+// ---------- Web applications: the framed preview ----------
+// The preview shows the app of the row under the mouse (or with keyboard focus). Left alone it steps through the
+// apps every few seconds, with a line filling along the top of the current row; not with "reduce motion" on.
+(function(){
+  var list=document.querySelector('.apps'),stage=document.querySelector('.web-stage');if(!list||!stage)return;
+  var rows=[].slice.call(list.querySelectorAll('a')),imgs=stage.querySelectorAll('.view img'),url=stage.querySelector('.url');
+  var cur=0,timer=0,hold=false,vis=false,still=matchMedia('(prefers-reduced-motion: reduce)');
+  function show(i,ticking){
+    cur=i;
+    rows.forEach(function(r,j){r.classList.remove('tick');r.classList.toggle('on',j===i)});
+    [].forEach.call(imgs,function(im,j){im.classList.toggle('on',j===i)});
+    url.textContent=rows[i].getAttribute('data-url')||'';
+    if(ticking){rows[i].offsetWidth;rows[i].classList.add('tick')}
+  }
+  function arm(){
+    clearTimeout(timer);timer=0;
+    var auto=vis&&!hold&&!still.matches&&!document.hidden;
+    show(cur,auto);
+    if(auto)timer=setTimeout(function(){cur=(cur+1)%rows.length;arm()},5000);
+  }
+  rows.forEach(function(r,i){
+    r.addEventListener('mouseenter',function(){hold=true;cur=i;arm()});
+    r.addEventListener('focus',function(){hold=true;cur=i;arm()});
+  });
+  list.addEventListener('mouseleave',function(){if(!list.contains(document.activeElement)){hold=false;arm()}});
+  list.addEventListener('focusout',function(e){if(!list.contains(e.relatedTarget)&&!list.matches(':hover')){hold=false;arm()}});
+  stage.addEventListener('click',function(){location.href=rows[cur].href});
+  document.addEventListener('visibilitychange',arm);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;arm()},{threshold:0.2}).observe(stage);
+  window.addEventListener('home:gone',function(){clearTimeout(timer);vis=false});
+})();
+
+// ---------- Experiments: the globe and the countdown ----------
+// The globe: a dark ball with the land as grey silhouettes, turning slowly (drag it sideways to spin it). The land
+// comes from a small map packed into LAND below (720 x 360, half a degree a square, as run lengths starting with
+// sea; made from Natural Earth's public-domain country outlines). Each pixel of the ball knows which spot of the map
+// it looks at, so a frame is one lookup per pixel.
+// The countdown: the days, hours, minutes and seconds left until the next 1 January (this computer's clock), on a
+// red dot-matrix board. It moves on to the next year by itself.
+(function(){
+  var gcv=document.getElementById('globe'),lcv=document.getElementById('led');
+  var still=matchMedia('(prefers-reduced-motion: reduce)'),gone=false;
+  window.addEventListener('home:gone',function(){gone=true});
+
+  /* ---------- the globe ---------- */
+  (function(){
+    var ctx=gcv&&gcv.getContext&&gcv.getContext('2d');if(!ctx||!window.Float32Array||!window.atob)return;
+    var LAND='/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wDGAgQBBBf/AP8AZiIlLv8A/wBSMQwDBwUEAgEpAgH/AP8ASTYGUAoG/wD/ADAEBDAJUAER2AH/AFIJBQMCDQIUBmbXCf8AThADBQMYB2VIBAIGhQv/AE4SAh0NWz0DAQECAQIEAg+HDP8ANgUUDwISAQERXT0JAQYIAo0KBAL/ADQHBQIHCwEZCWRBEp8J/wA0BAMGBgQBAQMYBmdEAwIHAwWZCP8AIAYsAwIPDmVFCQYF/wCyBzkQEmhCBqgJ/wALCg0CGAYIFxFgSwJiBUENAQb9BwYGBgQMAgEGBQICBhMCFQoEU6MOPhz/AAYKBAgHCQsFCwUtT5wMOCowBQIHxQUBEAsGAgYCGipOAgGWCTYyLwsBA8sHHgQDGC5Llwg1MzUCwAoCAnpKlQc4L/wQEwIJBwQKBgQ7R5UHNgQBKwMGFgHeFQwHCAUFCAUGAhEqQpgGMDUCFQoK1Q0BCAEEAgIDBQYLAwYGBgIKBAUqQpYGGgcFAQphGAW2CwMUAQYHCgIEBwcCCQIKJ0OVBhoIBQEFBARfFA4BBK0IAxYBBgkGAwMIICVClAgaCAIEAWsGAQ0VagJBAgoaEAcIIyU2AgeWBhUKAxIBXQUnYg5FHA8IBygeAwI0AwVcAgEBAQUxBhQLAxIBmE4bKAIXGwsJCw8BEx09XBFJCwOsSioUCwMBAwMJHQECBgEDBw4EDRMZBgM2VBw4BQgLAq0VDCgyBiIHEAEJBgYEBwoHDBIgNFQlMgoFCQOuAQ4EEgECGWcDCQMEBAEJBQMIAQQFCAoBAw0iMlEEASkfAggDAQ8DCAMFAdIXZwwHDQQEDQQICwIEDhowWTAKBQguAtwWbwIYAQ8DCgkEBRAWKWA0BgMGMQPdFnABNAkCBxITKWA2BQMEMQTeAgUTnxMXECdfJwEPBzIBAwPpCQQEmAICFA0CCRElGAILAzgqBQcDBAH/ABICEAacAQUBARcMBQYTIBoFAgw2FAEXC/8AGgcICqACBA0VBAMWGSMSMxMIEgv/ABkKBA0JApMCCAkZGxcjEjIVBhUDBAP/ABgnkgMKCQEHEBoXJQ4yFgYYBP8AGimOBgYDBBAQGhYoBjYWBf8AORYBDZEKARsHAgQcFGIWBv8AOyCSEQMYBgMBHRFiFgb/AD4ekRMBCgYBAwkFIBBGARgYB/8AHQIYJJEfDC0PXhkI/wASAwcCFSiPIA0tDV8YCf8ADwcDBREtGgIFBGghESwBAgZgGQj/AA4OESsCAxgCBwdkIhAJASYFUwEMGwIBBAcH/A4HAQIFAjcSAwQRAgFaIhAIA4ocEv0NBUUQBQEYWCIRCASJCwEPCu8GAQoHCgdGAQMMH1cBAR4UBAeJCAMNCgEB7SMGUAcjAwFTHx5vAQIEFAQGCwoCAuojB1EEBAIhAgEBAVIfHnEDAgIbCgQBBgEE6CEMTQQEAyMBAQEBUiAebgkXAgMJAwEGAwLmIw1LBSwBBFgYHm8HFQUECAnrIw5JBDIBAlkWHnAFFgYDBwrqIxBFBTQCA1oSIW0IFAQCBw3oJQ1GAjoCAl8LJWcDAwcUBQECEeYnDUMCQmEFK2MGBAUTAwICCwID5ygNh2AGLF8JBAYTBAIDBPMEAgUBGQmGAgRgBicBBF4IBgYPAQH/AAMCBAQBGgiHAQZeBi5dBwMKCv8AEQECGgiPXQYuXQcECwb/ABMBAxkFkl4GLlsHBAwG/wAWGwSTXwMtXQMHDAb/ABMBBBoDlYsCA2cLA/8AFQIDGgKVAQGIAwNnBwEBA/8AFwMDsQUBggUCZgIBAQr/ABcDBLMDAnIGAgoEcf8AGQMEtAQBbwQCBAIICWj/AB0DBbUDAmsCCAsJZAID/wAdAwK5AgJqAQgMC2L/ACIEAbp3Cw1j/wAfBQG6dxMBAgNk/wAcBgK6eAYBDgFmTQQYBasHA7l3AgICA3VAAwYGFgiqCAG7egEFdj4GBAYUCqnFdAIHeRsCIAcHARUHrAkCu3IDBXscBB0JAwUTCKsKA7puBgN+FAIGBRsUEQerCwS5bAgCcgEMEgUHBBoWEAepDAe1bHsZBAIIBwUXGA8IpgwKtGx7GAwBAwYIFBoOCZ4DAQ0It2t8GAsCBAYJEhsNCZwTAQQCuWt7GAsCBQgHEQkGDA4IAQKYFAK+Z38WDgEHBwYTBQsIEAuXFgG8aH8UDgMJCAMJAQECAwMpBwEBhgIPFQO8ZYITEAILBAECAgYBAgUvBYgDDRcEvGSCEgUCCgINAQcGBi8IhAQEAgYZBLxjghMRAg0CBwYFLwiDBQIGBBkEvWGDEyABCAcGLAp/DwYXBL9dAQKEESACCAgELQqADgcWA8FcAQGFERoGDAMILAqCAwEKBhQEwVyHDxUCBwMNAwkuB4IBBggGEgXCXIsJChAHAQ4CCwQCJwOKCQcOCcJcjAEMFCYCBAMEqQwGDQnEW4wBCRgyqA0GDQnFWY0DAQIDGRkFDQMEpw4GBhDGWIwjKwIFpw0ECA3MVI4hM6kWBAIBAQPSUI4lMaoUAQMEAgHVTY0oL6wRBQEC2kuOLg4EGKwTA95JjjIJBxetEQPgR48yCQoTrhED4AMDQI81Bw8FBASvEgHiAwM/jzkDy/UDAy8HCZD/AAf2AwMuDAWOdQSP9gMCIwgCAQEMBI1WAR4Fj/cDAiEaBIt3BY35AgMeGwWJeQWN9wUDHB0Eh10EGwaJ+gUDGh4FhV8DHAeH/AQDGR8EhV8EHAcEA37/AgQZHgSDYQUbDn3/AAICAxkfA4NiBRsBAQkBAnz/AAICBRYhAYNkBB0IAgkFBmn/AAMDBRUmAX5kBB0GBBVnBQL9AwUUJwF8ZgQcBQYVZQUC/wABAgUTo2cGJxRjBQP/AAIBBhKjZwYpE2AHA/8AChAcCX5pBikVWwkC/wAMDxsCAwh7agUqEiwBLA4B/wAMEB0BBQV5bAQpFAUBIgUo/wAeEA8HEAR3bAQoFgQBHQofBQH/ACERDQcSBXZrBScXAQQcCx0FAv8AIRIMBhQGdGwFJB0cDRvDAmMSDAYcBmxsBiMdGhAZBgS6AmQSCgcdB2psByIeGBEZBQT/ACQRCAgeCGlrByAgFxMYBQT/ACUfFAMFBgcEY20GHiEWFRcdBP8AEByQbgYbIxUWGBwD/wATGo9vBxkkExgZGwT/ABQXkG8HFigSGAUBFBoE/wAXFJBwBxMqEBkEAxUYBP8AGwIFE4dwBhMrDh0BBBYXA/8AJBOFcgUSLQwjFxYD/wAlE4N1BA4wDCQWFgT/ACUShHUDDDMLJBcWAwEB/wAmDoZ1Agk2DCMXFwEBAwEB/wAmAgEIhXcBBToMJAMCERYCAwL/ACoIhXgBAzwLGAELAwIRFwEEAf8AKwcXAm14PwolAwUOGwIBAv8AKQYWAgMBa3YPATEJJQMGDBoBBQH/ACoEFAQDBGp2CgUxCSUCBwwaAgMC/wAqBRAPDQFcdgMLMgglAggJHAMCAf8AKwUQBwEMAgQCAV2DMgcmAQsFGAEHAv8ALgUPBwITX4IyBicBDAMYAQcCAQH/ADAEBAQEHl+ANAUCAiMDCgIYAQkBBAH/AC4IAgICH2B/NAMEAiIECgEYAQ0E/wAuBgMmXX42AgMEIQUtB/8AMQMDJ1x+OwQjAysJ/wAyAQUnXXs9BCMCKwEDBf8AOSddej0EJAMeAg0DAQH/ADkoXhkFWT4DJQQcAw0D/wA7L1gWCFhnBBsFDQH/ADsyVhIMVl0FBgUZB/8ASDNXBBhVXwUFBhYI/wBJNHlOYAUEBhUH/wBLNXlMYgUEBRQI/wBLNXpKZAUDBRMJ/wBKNnpJZgUDBBAN/wBIOHhJaAUDBA4OFAH/ADI6d0drBwICCgICDhMB/wAzOndFagEDBg4TBQEGAQUC/wAwO3hEbAECCAwSBAkGAv8AMDt4Q3EICxEFAQ4B/wAaARU6AgR0QnMHCxEEAQ8BBQH/ABQBFUABAnBCdAcMEAQCBAIQBQMB/wAfRm5CcQEDCAsOBQgPBv8AIz8BCWxAdggCAQgNBQYFAQEBCAEDBAQBAgL/ABpJbD94CAECBw0FBhUDBQb/ABlNaD15CwIBBA0FBhUFAgv/ABZSYzt7CQsDAQYFAwEDBwICBQQFAQ//ABFVYzp8CBEEBgIBAwgBBwEEAQEV/wANV2M4fgcbAgIDGBQNAQEB+1hjN4AFGwICAQEBGxMLAv1bXzYBAYAEGwIEAR0RCgL+XF42xhEEBgYB+FxfNYYENAIHEwMCCQH5Wl82hAcDAywBCBIQAflZYDWGDjIRFAH2WWA1iQ0XAQkBDQ0BBRYB9FhhNJAIBQEEAQcBGgEDBwUEEgIDAfJYYDWZBgIEBgQbBgYEGAHxVmE1qgIhAQkFFwHwVWI2nwIGAy0FFAHzVGM2nwEGATEE/wAIUmU2/wDlUWY1twETAv8AGU9mNrQCAgIRAv8AGU5nNhEBowwJA/8AGk1mNxECoQwLA/8AGUtnOBADoAwLBP8AGUtnOA8Enw0LBP8AGkpnOA8FlwMEDQsF/wAZSmY6DQaVBgMMDAf/ABhJZjkNB5UWCwgqAe1HZjkLBwEBlBkJCP8AG0VlOQkLlRoICP8AHUNlOAoLkQEBHgUKQQPZQWU1DAuRIwMK/wAeQWUzDguRMD8C3j5nMg4LkTA/Ad8+ZzEPC5Ay/wAfPmguEgmRM/8AHzxqLBMJjzf/AB08aiwSCRIBeTwfAfo8bCsSCYhBHwH6Om0rEQoOAXdEHwH5Om4rEAqFRSAC9jpwKg8KhEciAfU5cSoQCYNL/wAWNHYqEAiES/8AFjJ4KhAIhEv/ABYveyoQCIRN/wAULnwpEgaFTv8AEy1+JRYDiE3/ABMsfySiTv8AEix/JKFP/wARLX8koU//ABEtgCOiTv8AES2AIqNP/wAQLYEhpE7/AA8tgx+lTv8ADyyFHadN/wAPK4YcqE3/AA8rhhyoTP8AECgBAYgaqUz/ABAoixirS/8AECeMF6wbBSv/ABAnjBatGAwm/wARJo0VrhMSJP8AEiWOE7ARFQYBG/8AEiWQELESFgQBHP8AEhsBCZAHugkgAgIb/wATHAMElAHABSIBAwEBGf8AEh7/AIkYLQPiHv8AhQIDFy4C4SD/AIoVMALgIf8AihQxAQEB3SH/AIsUMQPdIP8AjRIzAwIC2CD/AI8GAQU2CNgd/wCbATgH2Rf/ANkG2xf/ANoF2hf/ANwE2hf/ANcBBAPbEv8ApAgvCNwBARD/AKUHLgXgAQIQAQH/AKIGLwXgAQES/wCkBS4F4AIBEP8ApwIuBuQQ/wDVCOQQ/wDTB+QBARD/ANMH5RD/ANQI5A//ANUI5Q//ANcF5RH/AP8AwxH/AP8AwRH/AP8AvxP/AP8AvxH/AP8AwRD/AP8Awg//AP8AxQz/AP8AxQz/AP8AyAr/AP8AyAoRBf8A/wCyCxIB/wD/ALUK/wD/AMgFAQX/AP8AxwYBBf8A/wDJAwEG/wD/AMoL/wD/AMoE/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8AEAP/AP8AywT/AP8AywX/AP8AywT/AP8AzQT/AP8AzAbkCVoKCQghC/8AOwTlDEIoAQwPCAUY/wAwA+YSM0UDMP8AKwPeKx6A/wAnBNc2E4j/ACUF0jsQmP8ADQQFCMAFCTwPof8ABgUCDL4HBj0JAQKp/wACBQINjAIsTAew/wACBAENhB4DBwdSBr/uCgINZgEDmQbD6goEDGSeBseyBzMFBA1ingTKyAEqD1+gAsywIQkDEhIBAVv/AG23JQIJAx1b/wBsu1BZ/wBqeSocTVn/AGp0PQZVWv8AaWqgUv8AdmKgUf8Af2aLBAZR/wCGTQYKBQOMVv8Ai02kUv8Aj02dOgsR/wCUTZU+DBD/AIxdlzUNFf8AhGWSMg8h/wB3ZJUuEhn/AH1oniEEHP8AjFizNf8AlFe0Lv8AnFaxFv8AuE+4Df8AwS4JDsME/wDHNP8A2v2v/wD/ABkR/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A5A==';
+    var TW=720,TH=360,map=null,cls=null;
+    var D=0,u0=null,v0=null,lit=null,cov=null,img=null,out=null,seaL=new Uint8Array(256),landL=new Uint8Array(256);
+    var spin=-0.45,vel=0,BASE=2*Math.PI/95,on=false,raf=0,last=0,grab=null,drawn=false;
+    function unpack(){
+      var str=atob(LAND),p=0,v=0,i,j,c,x,y,k;
+      map=new Uint8Array(TW*TH);
+      for(i=0;i<str.length;i++){c=str.charCodeAt(i);if(v)for(j=0;j<c&&p+j<map.length;j++)map[p+j]=1;p+=c;v^=1}
+      // for each square: is it and its three neighbours (right, below, below right) all sea (0), all land (2), or a coast (1)
+      cls=new Uint8Array(TW*TH);
+      for(y=0;y<TH;y++)for(x=0;x<TW;x++){
+        k=y*TW+x;j=y<TH-1?TW:0;c=map[k]+map[y*TW+(x+1)%TW]+map[k+j]+map[y*TW+j+(x+1)%TW];
+        cls[k]=c===0?0:c===4?2:1;
+      }
+      for(i=0;i<256;i++){seaL[i]=Math.round(9+i*0.05);landL[i]=Math.round(52+i*0.42)}
+    }
+    // The view: the ball tipped toward us (so the north shows) and leaning a little, lit from the upper left.
+    function build(){
+      var r=gcv.getBoundingClientRect(),d=Math.round(Math.min(r.width,r.height)*Math.min(window.devicePixelRatio||1,2));
+      d=Math.max(120,Math.min(620,d));
+      if(d===D)return;
+      D=d;gcv.width=gcv.height=D;
+      var N=D*D,R=D/2-1.5,x,y,i=0,px,py,pz,rr,ax=0.36,az=-0.2,ca=Math.cos(ax),sa=Math.sin(ax),cz=Math.cos(az),sz=Math.sin(az),qx,qy,qz,t,la,lo,l;
+      u0=new Float32Array(N);v0=new Float32Array(N);lit=new Uint8Array(N);cov=new Uint8Array(N);
+      img=ctx.createImageData(D,D);out=new Uint32Array(img.data.buffer);
+      for(y=0;y<D;y++)for(x=0;x<D;x++,i++){
+        px=(x+0.5-D/2)/R;py=(D/2-y-0.5)/R;rr=px*px+py*py;
+        t=(1-Math.sqrt(rr))*R+0.5;                         // how far inside the rim, in pixels
+        if(t<=0){cov[i]=0;continue}
+        cov[i]=t>=1?255:Math.round(t*255);
+        pz=rr<1?Math.sqrt(1-rr):0;
+        l=Math.max(0,-0.48*px+0.56*py+0.67*pz);            // the light
+        lit[i]=Math.round(255*Math.min(1,0.2+0.8*l));
+        // from the screen to the ball's own north-up frame: undo the lean, then the tip
+        qx=px*cz+py*sz;qy=-px*sz+py*cz;qz=pz;
+        t=qy*ca-qz*sa;qz=qy*sa+qz*ca;qy=t;
+        la=Math.asin(Math.max(-1,Math.min(1,qy)));lo=Math.atan2(qx,qz);
+        u0[i]=(lo/(2*Math.PI)+0.5)*TW;
+        t=(0.5-la/Math.PI)*TH-0.5;v0[i]=t<0?0:t>TH-1.001?TH-1.001:t;
+      }
+      drawn=false;
+    }
+    function paint(){
+      var N=D*D,i,c,u,v,ix,iy,fx,fy,k,m,a,l,g,off=spin/(2*Math.PI)*TW,ix1,x0,x1,sea,land;
+      off-=Math.floor(off/TW)*TW;
+      for(i=0;i<N;i++){
+        c=cov[i];if(!c){out[i]=0;continue}
+        u=u0[i]-off;if(u<0)u+=TW;u-=0.5;if(u<0)u+=TW;
+        ix=u|0;fx=u-ix;if(ix>=TW){ix-=TW}
+        v=v0[i];iy=v|0;fy=v-iy;
+        k=iy*TW+ix;m=cls[k];l=lit[i];sea=seaL[l];land=landL[l];
+        if(m===0)g=sea;
+        else if(m===2)g=land;
+        else{
+          ix1=ix+1;if(ix1>=TW)ix1=0;
+          x0=map[k]+(map[iy*TW+ix1]-map[k])*fx;
+          x1=iy<TH-1?map[k+TW]+(map[(iy+1)*TW+ix1]-map[k+TW])*fx:x0;
+          a=(x0+(x1-x0)*fy-0.5)*3.2+0.5;                    // a soft edge about a pixel wide
+          g=a<=0?sea:a>=1?land:sea+(land-sea)*a;
+        }
+        g|=0;
+        out[i]=(c<<24)|(Math.min(255,g+6)<<16)|(g+1<<8)|g;      // a cool grey: a little more blue than red
+      }
+      ctx.putImageData(img,0,0);
+      drawn=true;
+    }
+    function frame(now){
+      raf=0;if(!on||gone)return;
+      var dt=Math.min(0.05,(now-(last||now))/1000);last=now;
+      if(!grab){vel+=(BASE-vel)*Math.min(1,dt*1.6);spin+=vel*dt}
+      paint();
+      raf=requestAnimationFrame(frame);
+    }
+    function play(){
+      if(gone)return;
+      if(!map)unpack();
+      build();
+      if(still.matches){if(!drawn)paint();return}
+      if(on&&!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame)}
+    }
+    gcv.addEventListener('pointerdown',function(e){
+      if(e.button)return;
+      grab={id:e.pointerId,x:e.clientX,t:performance.now()};vel=0;
+      try{gcv.setPointerCapture(e.pointerId)}catch(err){}
+      gcv.classList.add('drag');
+    });
+    gcv.addEventListener('pointermove',function(e){
+      if(!grab||e.pointerId!==grab.id)return;
+      var now=performance.now(),dx=e.clientX-grab.x,r=gcv.getBoundingClientRect().width/2||1,d=dx/r;
+      spin-=d;vel=-d/Math.max(0.008,(now-grab.t)/1000);vel=Math.max(-6,Math.min(6,vel));
+      grab.x=e.clientX;grab.t=now;
+      if(still.matches&&map)paint();
+    });
+    function end(e){if(!grab||e.pointerId!==grab.id)return;grab=null;gcv.classList.remove('drag')}
+    gcv.addEventListener('pointerup',end);gcv.addEventListener('pointercancel',end);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){on=es[es.length-1].isIntersecting;if(on)play()}).observe(gcv);
+    else{on=true;play()}
+    document.addEventListener('visibilitychange',function(){if(on)play()});
+    var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(on){play();if(still.matches)paint()}},200)});
+  })();
+
+  /* ---------- the countdown ---------- */
+  (function(){
+    var ctx=lcv&&lcv.getContext&&lcv.getContext('2d');if(!ctx)return;
+    // 5 x 7 dots per digit, a row per number (bit 16 is the left dot)
+    var G={0:[14,17,19,21,25,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,2,4,8,31],3:[30,1,1,14,1,1,30],4:[2,6,10,18,31,2,2],
+           5:[31,16,30,1,1,17,14],6:[6,8,16,30,17,17,14],7:[31,1,2,4,8,8,8],8:[14,17,17,14,17,17,14],9:[14,17,17,15,1,2,12]};
+    var COLS=69,ROWS=11,DIG=[2,8,14,24,30,40,46,56,62],COLON=[21,37,53];   // where each digit and each colon starts, in dots
+    var on=false,timer=0,yearEl=document.getElementById('ledYear'),minute=-1;
+    function left(){
+      var now=new Date(),y=now.getFullYear()+1,ms=new Date(y,0,1).getTime()-now.getTime(),t=Math.max(0,Math.floor(ms/1000));
+      return{y:y,d:Math.floor(t/86400),h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:t%60};
+    }
+    function two(v){return(v<10?'0':'')+v}
+    function draw(){
+      var r=lcv.getBoundingClientRect();if(!r.width)return;
+      var w=Math.round(r.width*Math.min(window.devicePixelRatio||1,2)),p=w/COLS,h=Math.round(p*ROWS);
+      if(lcv.width!==w||lcv.height!==h){lcv.width=w;lcv.height=h}
+      var t=left(),txt=(t.d<10?'00':t.d<100?'0':'')+t.d+two(t.h)+two(t.m)+two(t.s),lit={},i,x,y,g,c,blink=still.matches||t.s%2===0;
+      for(i=0;i<DIG.length;i++){g=G[txt.charAt(i)];for(y=0;y<7;y++)for(x=0;x<5;x++)if(g[y]&(16>>x))lit[(DIG[i]+x)+','+(y+2)]=1}
+      if(blink)for(i=0;i<COLON.length;i++){lit[COLON[i]+',4']=1;lit[COLON[i]+',6']=1}
+      ctx.clearRect(0,0,w,h);
+      ctx.shadowBlur=0;ctx.fillStyle='#260B09';ctx.beginPath();
+      for(y=0;y<ROWS;y++)for(x=0;x<COLS;x++)if(!lit[x+','+y]){c=(x+0.5)*p;g=(y+0.5)*p;ctx.moveTo(c+p*0.34,g);ctx.arc(c,g,p*0.34,0,6.2832)}
+      ctx.fill();
+      ctx.shadowColor='rgba(255,44,26,.8)';ctx.shadowBlur=p*1.1;ctx.fillStyle='#FF3A28';ctx.beginPath();
+      for(y=0;y<ROWS;y++)for(x=0;x<COLS;x++)if(lit[x+','+y]){c=(x+0.5)*p;g=(y+0.5)*p;ctx.moveTo(c+p*0.37,g);ctx.arc(c,g,p*0.37,0,6.2832)}
+      ctx.fill();ctx.shadowBlur=0;
+      if(t.m!==minute){        // the words, for screen readers, once a minute
+        minute=t.m;
+        lcv.setAttribute('aria-label','Countdown to '+t.y+': '+t.d+' days, '+t.h+' hours and '+t.m+' minutes left');
+        if(yearEl)yearEl.textContent=t.y;
+      }
+    }
+    function tick(){
+      clearTimeout(timer);timer=0;
+      if(!on||gone||document.hidden)return;
+      draw();
+      timer=setTimeout(tick,1000-Date.now()%1000+8);
+    }
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){on=es[es.length-1].isIntersecting;tick()}).observe(lcv);
+    else{on=true;tick()}
+    document.addEventListener('visibilitychange',tick);
+    var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(on)draw()},200)});
+  })();
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="home" defer></script>
 <script src="/account/account.js" defer></script>
-<script src="/install.js" defer></script> <!-- "Install app" button (see README) -->
+<script src="/install.js" defer></script> <!-- the hero's "Install app" button (see README) -->
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened games for no-internet play (see README) -->
 <script>
 (function(){
@@ -444,34 +1361,21 @@ header.hero{position:relative;isolation:isolate;padding:88px 0 96px;border-botto
       if(html&&!shown)reveal(html,'/'+key+'/');else if(!html)room=key;
     }).catch(function(){room=key});
   }
-  // The showcase link, home page + #new, keeps the main site as it is and adds a fourth card, Games, next to the others.
-  // The card opens the whole Back Room here without the code, with its Party, Online (chat) and Leaderboard panels;
-  // on a phone too, since the phone version has no Online panel. This does put the Back Room's folder name in this page.
+  // The showcase link, home page + #new, keeps the main site as it is and fills out the Games band at the bottom:
+  // three game pictures and a line about what is inside. The band's button (and the pictures) then open the whole
+  // Back Room here without the code, with its Party, Online (chat) and Leaderboard panels; on a phone too, since the
+  // phone version has no Online panel. This does put the Back Room's folder name in this page.
+  var full=false;
   if(room==='new'){
-    room='';
-    var cats=document.querySelector('.cats');
-    if(cats){
-      var BR='/e63334287a3deaa3/',card=document.createElement('article'),st=document.createElement('style');
-      st.textContent='@media (min-width:980px){.cats.with-games{grid-template-columns:repeat(2,minmax(0,1fr))}}';
-      document.head.appendChild(st);cats.classList.add('with-games');
-      card.className='cat';
-      card.innerHTML='<a class="cat-art" href="'+BR+'" aria-label="Open the games">'+
-        ['rumble-karts','shell-crackers','slipstream'].map(function(g){return '<img src="'+BR+'m/thumbs/'+g+'.jpg" alt="" loading="lazy" style="object-position:center">'}).join('')+'</a>'+
-        '<div class="body"><span class="count">20 games · most are multiplayer</span><h3>Games</h3>'+
-        '<p>Original browser games for a computer or a phone. Make a party with friends, see who else is online, chat, send invites, and climb the leaderboards.</p>'+
-        '<ul class="cat-list">'+
-        '<li><a href="'+BR+'"><b>Rumble Karts</b><span>Kart battles, up to 12</span></a></li>'+
-        '<li><a href="'+BR+'"><b>Shell Crackers</b><span>Egg shooter, ranked</span></a></li>'+
-        '<li><a href="'+BR+'"><b>Showdown</b><span>Texas Hold\'em, up to 8</span></a></li>'+
-        '</ul><div class="actions"><a class="btn primary" href="'+BR+'">Open the games</a></div></div>';
-      card.addEventListener('click',function(e){
-        var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-        e.preventDefault();
-        fetch(BR,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(html){
-          if(!html)location.href=BR;else if(!shown)reveal(html,BR,true);
-        }).catch(function(){location.href=BR});
-      });
-      cats.appendChild(card);
+    room='';full=true;
+    var door=document.querySelector('.br-door');
+    if(door){
+      var BR='/e63334287a3deaa3/',dp=door.querySelector('p'),art=document.createElement('div');
+      if(dp)dp.textContent='Original browser games for a computer or a phone, most of them multiplayer. Make a party with friends, see who else is online, chat, send invites, and climb the leaderboards.';
+      art.className='br-art';art.setAttribute('aria-hidden','true');art.style.cursor='pointer';
+      art.innerHTML=['rumble-karts','shell-crackers','slipstream'].map(function(g){return '<img src="'+BR+'m/thumbs/'+g+'.jpg" alt="" loading="lazy">'}).join('');
+      art.addEventListener('click',function(){var b=document.getElementById('brOpen');if(b)b.click()});
+      door.appendChild(art);
     }
     // The "Tell Arjun" feedback bar (feedback.js, in the Back Room folder) goes at the top of the page, so showcase
     // visitors can send a note before opening the games. reveal() loads it again later; it only draws the bar once.
@@ -504,7 +1408,8 @@ header.hero{position:relative;isolation:isolate;padding:88px 0 96px;border-botto
       history.replaceState(history.state,'',typed);
     }).catch(function(){});
   }
-  // The Back Room button above the footer opens the hidden page without the code (on a phone, the phone version).
+  // The button in the Games band above the footer opens the hidden page without the code (on a phone, the phone
+  // version; with #new, the whole page on a phone too).
   var brBtn=document.getElementById('brOpen');
   if(brBtn)brBtn.addEventListener('click',function(){
     if(shown)return;
@@ -512,7 +1417,7 @@ header.hero{position:relative;isolation:isolate;padding:88px 0 96px;border-botto
     var dir='/e63334287a3deaa3/';
     fetch(dir,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(html){
       brBtn.disabled=false;
-      if(html&&!shown)reveal(html,dir);
+      if(html&&!shown)reveal(html,dir,full);
     }).catch(function(){brBtn.disabled=false});
   });
   async function h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ascoding11:'+s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('').slice(0,16)}
@@ -527,10 +1432,11 @@ header.hero{position:relative;isolation:isolate;padding:88px 0 96px;border-botto
     fr.style.cssText='display:block;width:100%;height:100%;border:0;background:#15122a';
     box.appendChild(fr);document.body.appendChild(box);document.body.style.overflow='hidden';
     shown=true;base=dir;history.pushState({br:1},'',location.href);
+    try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe, the countdown)
   }
 
   // Show the hidden page's games right here, without changing the address.
-  // full: show the whole hidden page even on a phone (the #new Games card), instead of the phone version.
+  // full: show the whole hidden page even on a phone (the #new Games band), instead of the phone version.
   function reveal(html,dir,full){
     if(!full&&matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches)return revealPhone(dir);
     var d=new DOMParser().parseFromString(html,'text/html');
@@ -539,6 +1445,7 @@ header.hero{position:relative;isolation:isolate;padding:88px 0 96px;border-botto
     sec.replaceWith(document.importNode(d.querySelector('section'),true));
     document.querySelectorAll('.nav a[aria-current]').forEach(function(a){a.removeAttribute('aria-current')});
     shown=true;base=dir;history.pushState({br:1},'',location.href);window.scrollTo(0,0);
+    try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe, the countdown)
     var door=document.querySelector('.br-door');if(door)door.style.display='none';
     var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var ly=document.createElement('script');ly.src=dir+'layout.js';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
     var av=document.createElement('script');av.src=dir+'avatar.js';document.body.appendChild(av); // avatars and status tiers by names (avatar.js, miles.js)
