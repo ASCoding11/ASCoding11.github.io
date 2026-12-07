@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Holidays: back to the plain winter page": "Fiestas: vuelve la página de invierno sencilla",
+    "Back Room": "Back Room",
+    "Holidays": "Fiestas",
+    "The games page no longer opens on the cabin. You go straight to the games.": "La página de juegos ya no se abre en la cabaña. Entras directo a los juegos.",
+    "The Retro TV look is gone: normal letters, sharp game pictures and no scan lines.": "Se fue el estilo TV retro: letras normales, imágenes de juegos nítidas y sin líneas de barrido.",
+    "The holiday scene stays until January 6: snow, the tree, the snowman, the menorah, the diya, gingerbread and lights.": "La escena de fiestas sigue hasta el 6 de enero: nieve, el árbol, el muñeco de nieve, la menorá, la diya, galletas de jengibre y luces.",
     "Home page: simpler coming-soon card": "Página de inicio: tarjeta de próximamente más sencilla",
     "Home page": "Página de inicio",
     "The Experiments tab on the home page now simply says other sites are coming soon.": "La pestaña Experimentos de la página de inicio ahora dice simplemente que pronto llegarán otros sitios.",
