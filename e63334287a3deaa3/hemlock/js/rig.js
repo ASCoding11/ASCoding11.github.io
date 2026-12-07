@@ -366,7 +366,7 @@
       const fall = (!c.grounded && c.vel.y < -5) || c.flingK > 0.3 || a.type === 'stagger';
       const free = fall ? H.open : cls === 'fist' && (c.combatK > 0.25 || c.alertK > 0.5) ? H.fist : H.relax;
       tR = inR ? (cls === 'item' ? H.hold : H.grip) : free;
-      tL = inL || c.grip[1] > 0.5 ? H.grip : free;
+      tL = inL || c.grip[1] > 0.5 || c.sheathK > 0.5 ? H.grip : free;
       if (inL && cls === 'bow') tR = c.bowK > 0.6 ? (a.type === 'loose' ? H.open : H.hook) : free;
       if (a.type === 'throw' && a.t > (a.w || 0) && !c.item) tR = H.open;
       const eh = Rig.eatHand(c);
@@ -665,7 +665,7 @@
     const wp = c.wp;
     wp.pb0.copy(wp.b0); wp.pb1.copy(wp.b1);
     let leftSet = false, fistHit = false;
-    c.grip[0] = c.item ? 1 : 0; c.grip[1] = 0;
+    c.grip[0] = c.item ? 1 : 0; c.grip[1] = 0; c.sheathK = 0;
     if (cls === 'bow' && c.bowK > 0.01 && c.lieK < 0.2 && c.climbK < 0.5) {
       // archery: the bow arm (left) points down the aim, the right hand holds the string
       const ap = clamp(c.pitch, -1.2, 1.2), cap = Math.cos(ap), sap = Math.sin(ap);
@@ -700,6 +700,12 @@
       _GF.pR = fr.pR; _GF.pF = fr.pF;
       const sw = c.swapT < SWAP && gearAt(c, GEAR[c.swapOf], _GF, _go, _gy, _gz) ? c.swapT / SWAP : -1, gb = GEAR[c.swapOf], hold = SW_HOLD[gb] || 0;
       if (sw >= 0) {
+        // a sword: the other hand takes the scabbard just below its mouth as this one reaches the hilt, holds it while
+        // the blade comes out and lets go as it clears (the other arm, below; body.js turns the hand to it)
+        if (gb === 1) {
+          c.sheathK = smooth(0.02, SW_GRAB + 0.04, sw) * (1 - smooth(SW_PULL - 0.02, SW_PULL + 0.22, sw));
+          _sh.copy(_go).addScaledVector(_gy, SH_AT); (c.sheathDir || (c.sheathDir = V())).copy(_gy).negate();
+        }
         t1.copy(_go).addScaledVector(_gy, hold);
         if (sw < SW_GRAB) hand.lerp(t1, smooth(0, SW_GRAB, sw));
         else hand.lerp(t1.addScaledVector(_gy, -(SW_PULLD[gb] || 0) * smooth(SW_GRAB, SW_PULL, sw)), 1 - smooth(SW_PULL, 1, sw));
@@ -764,6 +770,11 @@
         t3.lerp(tg, lg);
       }
       c.grip[1] = lg;
+      if (c.sheathK > 0.001) {
+        // on the scabbard, where its line runs through this hand's palm (thumb toward the hilt)
+        tg.copy(_sh).sub(seatAt(_s0.subVectors(haS, elS).normalize(), c.sheathDir, 1, c.look ? c.look.hand : 1, _s1));
+        t3.lerp(tg, c.sheathK);
+      }
       const limpL = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
       if (limpL > 0) { t2.copy(shS).addScaledVector(crP, -ar).addScaledVector(cu, au).addScaledVector(cf, af); t3.lerp(t2, limpL); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2 + Math.PI); t3.copy(shS).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, -0.12 - 0.1 * Math.cos(c.animT * 4.2 + Math.PI)).addScaledVector(cf, 0.12); }
@@ -945,6 +956,9 @@
   // their carried set (c.carry) had a moment before.
   const SWAP = 0.55, SW_GRAB = 0.28, SW_PULL = 0.62, SW_HOLD = { 8: -0.45, 16: -0.42 }, SW_PULLD = { 1: 0.6, 2: 0.2 };
   const _go = V(), _gy = V(), _gz = V(), _GF = { pR: null, pF: null, Ub, cu, cr, cf };
+  // where the other hand holds a sword's scabbard as it is drawn: SH_AT metres down it from the hilt's grip, just under
+  // the steel at its mouth (items.js)
+  const SH_AT = 0.19, _sh = V();
   Rig.carryMask = function (c) {
     if (!c.owned && c.net) return c.carry | 0;
     let m = 0;
