@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Every university in Your school": "Todas las universidades en Tu escuela",
+    "Your school": "Tu escuela",
+    "Your school now has more than 30,000 universities and colleges from around the world: search for yours and pick it.": "Tu escuela ahora tiene más de 30.000 universidades y colegios terciarios de todo el mundo: busca la tuya y elígela.",
+    "The search forgives typos, so “havard” or “univercity of chicago” still finds the right one, and short names like MIT or UCLA work too.": "La búsqueda perdona los errores, así que “havard” o “univercity of chicago” igual encuentran la correcta, y también funcionan nombres cortos como MIT o UCLA.",
+    "Each result shows its city and country, so schools with the same name are easy to tell apart.": "Cada resultado muestra su ciudad y su país, así que es fácil distinguir escuelas con el mismo nombre.",
+    "Still missing? Add my school asks us to add it.": "¿Todavía no está? Agregar mi escuela nos pide que la agreguemos.",
     "Holidays: back to the plain winter page": "Fiestas: vuelve la página de invierno sencilla",
     "Back Room": "Back Room",
     "Holidays": "Fiestas",

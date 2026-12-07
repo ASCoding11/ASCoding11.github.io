@@ -94,6 +94,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-07', version: '2.28', title: 'Every university in Your school', kind: 'feature',
+     tags: ['Your school'], items: [
+      'Your school now has more than 30,000 universities and colleges from around the world: search for yours and pick it.',
+      'The search forgives typos, so “havard” or “univercity of chicago” still finds the right one, and short names like MIT or UCLA work too.',
+      'Each result shows its city and country, so schools with the same name are easy to tell apart.',
+      'Still missing? Add my school asks us to add it.']},
     {date: '2026-12-07', version: '2.27.2', title: 'Holidays: back to the plain winter page', kind: 'fix',
      tags: ['Back Room', 'Holidays'], items: [
       'The games page no longer opens on the cabin. You go straight to the games.',
