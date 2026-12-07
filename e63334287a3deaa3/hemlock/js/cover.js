@@ -5,8 +5,8 @@
  * slots that fall off one edge of the patch are reused for the cells that come into view on the other, so only a row
  * or two is re-placed per step and nothing is ever created or destroyed. What grows in a cell (and whether anything
  * does) comes from a hash of the cell, so the same meadow is there every time you walk back.
- * Blades sway in the wind and shrink away toward the edge of the patch (done in the vertex shader), so there is no
- * hard line where the grass stops. Where a wildfire has passed they are burnt down to black stubble, and where a flood has been they lie flat (same shader). Purely decoration: nothing here affects play, and the Fast graphics setting skips it.
+ * Blades sway in the wind and shrink away toward the edge of the patch, each at a distance of its own (done in the
+ * vertex shader), so the grass thins out rather than stopping along a line. Where a wildfire has passed they are burnt down to black stubble, and where a flood has been they lie flat (same shader). Purely decoration: nothing here affects play, and the Fast graphics setting skips it.
  */
 (function () {
   'use strict';
@@ -22,12 +22,17 @@
     const uR = { value: radius };
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uTime = uTime; sh.uniforms.uR = uR;
-      Object.assign(sh.uniforms, W.burnU, W.galeU, W.wetU);
-      sh.vertexShader = 'uniform float uTime;\nuniform float uR;\n' + W.BURN_GLSL + '\n' + W.GALE_GLSL + '\n' + W.WET_GLSL + '\n' + sh.vertexShader.replace('#include <begin_vertex>', [
+      Object.assign(sh.uniforms, W.burnU, W.galeU, W.wetU, { uLitN: W.litU.uLitN, uMdWind: W.litU.uMdWind });
+      sh.vertexShader = 'uniform float uTime;\nuniform float uR;\n' + W.BURN_GLSL + '\n' + W.GALE_GLSL + '\n' + W.WET_GLSL + '\n' + W.GUST_GLSL + '\n' + sh.vertexShader.replace('#include <begin_vertex>', [
         '#include <begin_vertex>',
         '#ifdef USE_INSTANCING',
         '  vec3 ip = vec3(instanceMatrix[3].x, instanceMatrix[3].y, instanceMatrix[3].z);',
-        '  float fade = 1.0 - smoothstep(uR * 0.68, uR, distance(ip.xz, cameraPosition.xz));',
+        // each blade (or flower, or fern) goes at a distance of its own, from 0.4 of the patch's radius out to its edge,
+        // so the cover thins out over the outer half rather than all of it shrinking away along one line; and as it
+        // goes it takes the ground's own shade (a blade is lighter than the ground it grows from, most of all its tip)
+        '  float hr = fract(sin(dot(floor(ip.xz * 16.0), vec2(12.9898, 78.233))) * 43758.5453);',
+        '  float fade = 1.0 - smoothstep(uR * (0.4 + 0.5 * hr), uR * (0.5 + 0.5 * hr), distance(ip.xz, cameraPosition.xz));',
+        '  vColor.rgb *= mix(0.8, 1.0, fade);',
         '  float hh = max(position.y, 0.0);',
         // where a wildfire has been (world.js): burnt down to black stubble
         '  float burnt = burnAt(ip.xz).x;',
@@ -36,6 +41,10 @@
         '  transformed.y *= fade;',
         '  transformed.x += sin(uTime * 1.9 + ip.x * 0.35 + ip.z * 0.27) * ' + sway.toFixed(3) + ' * hh * hh;',
         '  transformed.z += cos(uTime * 1.4 + ip.x * 0.21 - ip.z * 0.33) * ' + (sway * 0.7).toFixed(3) + ' * hh * hh;',
+        // a gust going through (the same as the meadow's, world.js: W.GUST_GLSL) lightens it and leans it over the way
+        // the wind blows
+        '  { float gu = hkGust(ip.xz); vColor.rgb *= 1.0 + 0.16 * gu; mat3 gm = mat3(instanceMatrix);',
+        '    transformed += transpose(gm) * vec3(-0.79, 0.0, -0.61) * gu * ' + (sway * 1.3).toFixed(3) + ' * hh * hh / dot(gm[0], gm[0]); }',
         // flattened by a gale (arena.js)
         '  { mat3 gm = mat3(instanceMatrix); vec2 gw = uGaleD * galeAt(ip.xz) * ' + (sway * 2.4).toFixed(3) + ' * hh * hh; transformed += transpose(gm) * vec3(gw.x, 0.0, gw.y) / dot(gm[0], gm[0]); }',
         // laid flat where a flood has been (world.js, W.setWet), pointing the way the water drained, and dulled by silt

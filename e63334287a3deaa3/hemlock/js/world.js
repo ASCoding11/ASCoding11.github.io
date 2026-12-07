@@ -675,7 +675,19 @@
   // blurs out with distance it changes nothing and can stop. The flowers and clover work like the leaves: their colour
   // from afar mixed in by how much of the ground they cover, and near the eye the picture itself, showing what is ranked
   // below how thick they grow there. How thick that is, and which flowers, come from two drifts of the shared noise.
-  const MD_GLSL = 'uniform sampler2D uMdG; uniform sampler2D uMdB; uniform vec3 uMdC[2]; uniform vec4 uMdF;';
+  // Grass seen at a slant shows mostly the lit upper parts of its blades, so it looks lighter and a little yellower than
+  // from above, where you see down between them; that also makes the open ground past the tufts (cover.js) match them.
+  // And gusts go over the meadow, laying the grass over in lighter bands that run across the wind and travel with it
+  // (the same way and as fast as the tufts' sway, about 4 m/s): the shared noise's smooth channel, read 83 m to a
+  // repeat across the wind and 33 m along it (bands a few metres wide), sliding along it (uMdWind, from World.update) and
+  // slowly changing as it goes. Both change over metres, so they are worked out at the ground's corners (vMdSh: how slanting, how gusty) and
+  // cost the pixels one multiply.
+  // (W.GUST_GLSL: how gusty it is at p, 0 to 1; needs W.litU's uLitN and uMdWind. cover.js uses it for the tufts too, so
+  // they lighten and lean over as a gust goes through them.)
+  W.GUST_GLSL = 'uniform highp sampler3D uLitN; uniform vec3 uMdWind;\nfloat hkGust(vec2 p) { return smoothstep(0.42, 0.85, texture(uLitN, vec3(dot(p, vec2(0.79, 0.61)) * 0.03 + uMdWind.x, dot(p, vec2(-0.61, 0.79)) * 0.012, uMdWind.z)).g); }';
+  const MD_VERT_PARS = W.GUST_GLSL + '\nvarying vec2 vMdSh;';
+  const MD_VERT = '  vMdSh = vec2(smoothstep(0.75, 0.99, 1.0 - abs(dot(normalize(cameraPosition - wp.xyz), vGroundN))), hkGust(wp.xz));';
+  const MD_GLSL = 'uniform sampler2D uMdG; uniform sampler2D uMdB; uniform vec3 uMdC[2]; uniform vec4 uMdF; varying vec2 vMdSh;';
   function mdFrag() {
     const [MG, OG] = litMat(0.7, MD_TILE.grass, 0.21, 0.43), [MC, OC] = litMat(2.6, MD_TILE.grass * 4.3, 0.66, 0.3), [MB, OB] = litMat(2.2, MD_TILE.bloom, 0.57, 0.12);
     return [
@@ -973,7 +985,8 @@
     uLitDet: { value: 1 }, uLitN: { value: null },
     uLitC: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) }, uLitF: { value: [0, 1, 2].map(() => new THREE.Vector4()) },
     // the meadow floor's (see meadowPaint)
-    uMdG: { value: null }, uMdB: { value: null }, uMdC: { value: [new THREE.Vector3(), new THREE.Vector3()] }, uMdF: { value: new THREE.Vector4() }
+    uMdG: { value: null }, uMdB: { value: null }, uMdC: { value: [new THREE.Vector3(), new THREE.Vector3()] }, uMdF: { value: new THREE.Vector4() },
+    uMdWind: { value: new THREE.Vector3() }
   };
   // What each kind looks like from afar, as litterPaint measures it: used until the pictures are painted, and on Fast,
   // where they never are. (If the painting changes, copy the new numbers in here from World.litStats once it's done.)
@@ -1083,6 +1096,8 @@
     '    #endif',
     // the meadow floor (see meadowPaint)
     mdFrag(),
+    // the meadow seen at a slant, lighter and a little yellower, more so where a gust lays it over (see MD_VERT)
+    '    if (lit.a > 0.01) diffuseColor.rgb *= 1.0 + lit.a * (0.07 * vMdSh.x + 0.17 * vMdSh.y * (0.5 + 0.5 * vMdSh.x)) * vec3(1.0, 1.02, 0.8);',
     '    if (lit.r + lit.g + lit.b > 0.004) {',
     '      vec3 lk = lit.rgb * (0.3 + 1.2 * texture(uLitN, vec3(vBurnP * 0.083, 0.37)).r);',
     '      vec3 lc = diffuseColor.rgb, lf = lc;',
@@ -2295,8 +2310,8 @@
   function burnable(m) {
     m.onBeforeCompile = function (sh) {
       Object.assign(sh.uniforms, burnU, litU, wetU, W.skyU, rockU, csU);
-      sh.vertexShader = 'varying vec2 vBurnP; varying float vGroundY; varying vec3 vGroundN; varying vec4 vRockV;\n' + ROCK_NOISE + '\n' + sh.vertexShader.replace('#include <begin_vertex>',
-        '#include <begin_vertex>\n  { vec4 wp = modelMatrix * vec4(transformed, 1.0); vBurnP = wp.xz; vGroundY = wp.y; vGroundN = normalize(mat3(modelMatrix) * objectNormal); ' + ROCK_VERT + ' }');
+      sh.vertexShader = 'varying vec2 vBurnP; varying float vGroundY; varying vec3 vGroundN; varying vec4 vRockV;\n' + MD_VERT_PARS + '\n' + ROCK_NOISE + '\n' + sh.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\n  { vec4 wp = modelMatrix * vec4(transformed, 1.0); vBurnP = wp.xz; vGroundY = wp.y; vGroundN = normalize(mat3(modelMatrix) * objectNormal); ' + ROCK_VERT + '\n' + MD_VERT + ' }');
       sh.fragmentShader = 'varying vec2 vBurnP; varying float vGroundY;\nuniform sampler2D uCsT; uniform vec4 uCs;\n' + W.BURN_GLSL + '\n' + LIT_GLSL + '\n' + W.WATER_GLSL + '\n' + WET_FNS + '\n' + ROCK_GLSL + '\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', [
         '#include <emissivemap_fragment>',
         // rock (see ROCK_GLSL), under the leaves
@@ -2547,6 +2562,8 @@
     const S = HK.Sky;
     if (S && S.domeMat) { const su = S.domeMat.uniforms, k = W.skyU; k.uSkyTop.value.copy(su.top.value); k.uSkyHor.value.copy(su.hor.value); k.uSkyGnd.value.copy(S.hemi.groundColor).multiplyScalar(S.hemi.intensity); }
     if (t != null) W.skyU.uRip2.value.set(-t * 0.071, t * 0.043);
+    // the gusts over the meadow (see MD_VERT): 4 m/s toward -x, -z (as the tufts sway), slowly changing as they go
+    if (t != null) litU.uMdWind.value.set((t * 4 * 0.03) % 1, 0, (t * 0.003) % 1);
     if (S && S.sun) shadeU.uTsSun.value.copy(S.sun.position).sub(S.sun.target.position).normalize();
     if (t != null) shadeU.uTsT.value = t % 1000;
     for (let i = 0; i < chunks.length; i++) {
