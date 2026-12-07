@@ -214,7 +214,7 @@
     // feet (right, left), and how the body is carrying itself
     c.fp = [foot(), foot()];
     c.buckleK = 0; c.flingK = 0; c.lookYaw = 0; c.lookTo = 0; c.blinkT = 0.5 + Math.random() * 3; c.blinkS = 1; c.blinkK = 0;
-    c.alertT = 0; c.alertK = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0;
+    c.alertT = 0; c.alertK = 0; c.easeK = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0;
     c.grip = [0, 0];          // how firmly each hand (right, left) is closed round the weapon: body.js turns the fist to suit
   };
   Rig.PART_MULT = { head: 1.35, torso: 1, arm: 0.85, leg: 0.8, body: 1 };
@@ -560,12 +560,21 @@
       t3.y += D.ANKLE + lift + 0.16 * c.airK;
       ft.copy(t3);
     }
+    // ---- standing at ease: now and then the weight goes onto one leg ----
+    // Only standing still and not on guard; it comes on slowly after they stop and goes at once when they move. Which leg
+    // (ws: + the right) wanders slowly, held at either end for several seconds. The hips slide over that foot and the
+    // pelvis tips up on that side (the hip joints, tip), so the other knee softens; the shoulders tip the other way.
+    const easy = stand && pw > 0.9 && c.stillT > 0.8 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow;
+    c.easeK = damp(c.easeK, easy ? 1 : 0, easy ? 1.1 : 8, dt);
+    let ws = 0;
+    if (c.easeK > 0.001) { const wt = c.animT * 0.33; ws = c.easeK * Math.tanh(2.4 * (Math.sin(wt) + 0.6 * Math.sin(wt * 2.37 + 1.7))); }
+    const tip = 0.008 * ws;
     // ---- hips: as high as the pose says, but no higher than the legs can reach (a long step or a wide stance sinks) ----
     let hipH = D.HIP - 0.3 * c.crouchK - 0.19 * c.hunkK - Math.abs(Math.sin(c.gait)) * (0.022 + 0.03 * run) * mv - 0.05 * c.airK - up[HD] * c.standK;
-    const hipH0 = hipH, hz = up[HZ] * c.standK, hpx = c.pos.x + F.x * hz, hpz = c.pos.z + F.z * hz;
+    const hipH0 = hipH, hz = up[HZ] * c.standK, hpx = c.pos.x + F.x * hz + R.x * 0.035 * ws, hpz = c.pos.z + F.z * hz + R.z * 0.035 * ws;
     if (c.standK > 0.5) for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, ft = i ? J.ftL : J.ftR, ddx = ft.x - (hpx + R.x * s * D.HIPW), ddz = ft.z - (hpz + R.z * s * D.HIPW);
-      const lim = ft.y - c.pos.y + 0.04 + Math.sqrt(Math.max(0.09, LEG2 - ddx * ddx - ddz * ddz));
+      const lim = ft.y - c.pos.y + 0.04 - s * tip + Math.sqrt(Math.max(0.09, LEG2 - ddx * ddx - ddz * ddz));
       // a stride never drags the hips down far: the leg just stretches (or the foot leaves the ground) instead
       if (lim < hipH) hipH = Math.max(lim, hipH0 - 0.035 - 0.5 * (1 - c.gaitK));
     }
@@ -579,7 +588,7 @@
     pR.copy(R).multiplyScalar(chy).addScaledVector(Fb, shy);
     for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, f = fp[i], hj = i ? J.hjL : J.hjR, kn = i ? J.knL : J.knR, ft = i ? J.ftL : J.ftR, fd = i ? fr.fL : fr.fR;
-      hj.copy(J.hips).addScaledVector(pR, s * D.HIPW).addScaledVector(Ub, -0.04);
+      hj.copy(J.hips).addScaledVector(pR, s * D.HIPW).addScaledVector(Ub, -0.04 + s * tip);
       t3.copy(ft);
       // a foot left behind comes up onto its toes
       if (pw > 0.01) { const back = (hj.x - t3.x) * pF.x + (hj.z - t3.z) * pF.z; t3.y += clamp((back - 0.16) * 0.4, 0, 0.09) * pw; }
@@ -601,7 +610,7 @@
     // ---- spine and chest frame ----
     const lean = up[LN] + 0.1 * run * mv + 0.3 * c.crouchK + 0.16 * c.hunkK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
     const tw = up[TW] * m + c.flinchK * 0.25 * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK);
-    const rl = up[RL] * m;
+    const rl = up[RL] * m + 0.04 * ws;
     const cl = Math.cos(lean), sl = Math.sin(lean);
     cu.copy(Ub).multiplyScalar(cl).addScaledVector(Fb, sl);
     cf0.copy(Fb).multiplyScalar(cl).addScaledVector(Ub, -sl);
@@ -609,12 +618,14 @@
     cf.copy(cf0).multiplyScalar(ctw).addScaledVector(R, -stw);
     cr.copy(R).multiplyScalar(ctw).addScaledVector(cf0, stw);
     if (rl !== 0) { const crl = Math.cos(rl), srl = Math.sin(rl); t1.copy(cu); cu.multiplyScalar(crl).addScaledVector(cr, srl); cr.multiplyScalar(crl).addScaledVector(t1, -srl); }
-    // breathing: slow at rest, hard when winded
-    const puff = c.owned ? 1 - clamp(c.stamina / 55, 0, 1) : 0;
-    J.chest.copy(J.hips).addScaledVector(cu, D.SPINE + Math.sin(c.animT * (1.7 + 3.4 * puff)) * (0.003 + 0.007 * puff) * (1 - bodyMode));
-    J.shR.copy(J.chest).addScaledVector(cu, D.SH_UP).addScaledVector(cr, D.SH_W);
-    J.shL.copy(J.chest).addScaledVector(cu, D.SH_UP).addScaledVector(cr, -D.SH_W);
-    J.neck.copy(J.chest).addScaledVector(cu, D.NECK);
+    // breathing: slow at rest, hard when winded. The chest swells and the shoulders rise with it, more than the chest;
+    // the neck sinks back by most of it, so the head stays nearly still
+    const puff = c.owned ? 1 - clamp(c.stamina / 55, 0, 1) : 0, br = Math.sin(c.animT * (1.7 + 3.4 * puff)) * (1 - bodyMode) * (c.alive ? 1 : 0);
+    const brC = br * (0.0025 + 0.0075 * puff), brS = br * (0.002 + 0.003 * puff);
+    J.chest.copy(J.hips).addScaledVector(cu, D.SPINE + brC);
+    J.shR.copy(J.chest).addScaledVector(cu, D.SH_UP + brS).addScaledVector(cr, D.SH_W);
+    J.shL.copy(J.chest).addScaledVector(cu, D.SH_UP + brS).addScaledVector(cr, -D.SH_W);
+    J.neck.copy(J.chest).addScaledVector(cu, D.NECK - 0.7 * brC);
     // head: follows where the character is looking (and snaps back from a blow)
     const hp = (clamp(c.pitch * 0.7 + c.flinchK * 0.28 * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
