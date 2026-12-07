@@ -653,9 +653,28 @@
     const sh = new Float32Array(n * 2);
     for (let i = 0; i < n; i++) { const v = SHINE[b.reg[i]]; sh[i * 2] = v[0]; sh[i * 2 + 1] = v[1]; }
     g.setAttribute('shine', new THREE.BufferAttribute(sh, 2));
-    const wt = new Float32Array(n);
-    for (let i = 0; i < n; i++) wt[i] = WETR[b.reg[i]];
-    g.setAttribute('wet', new THREE.BufferAttribute(wt, 1));
+    // How each corner takes a soaking and dirt (the shader's "wear"): x the soaking (by region), then how readily it
+    // gathers each of rig.js's three kinds of dirt: y mud kicked up by walking (thick on the boots, thinning up the
+    // shins, more on the backs of the legs), z the knees and shins, the hands (palms most) and the elbows (crouching,
+    // crawling, climbing, picking things up), w all over but the head (lying down, hard landings, being knocked flat).
+    // From where the corner is in the bind pose (standing, arms straight out, palms down), times how readily its region
+    // takes dirt (DIRTR).
+    const wr = new Float32Array(n * 4), P = b.pos;
+    for (let i = 0; i < n; i++) {
+      const r = b.reg[i], dr = DIRTR[r];
+      wr[i * 4] = WETR[r];
+      if (!dr) continue;
+      const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], ax = Math.abs(x), arm = ax > 0.27 && y > 1.2;
+      if (arm) {
+        wr[i * 4 + 2] = dr * (smooth(0.7, 0.76, ax) * (0.55 + 0.45 * smooth(1.46, 1.42, y)) + 0.5 * Math.exp(-((ax - 0.47) * (ax - 0.47)) / 0.006) * smooth(1.45, 1.39, y));
+        wr[i * 4 + 3] = 0.5 * dr;
+      } else {
+        wr[i * 4 + 1] = dr * clamp(1.25 - y / 0.55, 0, 1.25) * (1 + 0.3 * smooth(0, -0.06, z));
+        wr[i * 4 + 2] = dr * smooth(-0.02, 0.05, z) * (Math.exp(-((y - 0.43) * (y - 0.43)) / 0.012) + 0.45 * smooth(0.1, 0.2, y) * smooth(0.42, 0.32, y));
+        wr[i * 4 + 3] = 0.5 * dr * smooth(1.5, 1.42, y);
+      }
+    }
+    g.setAttribute('wear', new THREE.BufferAttribute(wr, 4));
     g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(b.bi), 4));
     g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(b.bw), 4));
     g.setIndex(b.idx);
@@ -676,6 +695,45 @@
   // how much each region shows a soaking (same order): cloth darkens most and takes a sheen, hair nearly as much, leather
   // and skin a little; eyes and metal not at all. How wet the whole contender is (c.wetK) comes in as the uniform uWet.
   const WETR = [0.3, 1, 1, 1, 0.55, 0.45, 0.85, 0, 0, 0, 0.2, 0, 0.6, 1, 0.75, 1, 0.6, 0.4];
+  // how readily each region takes dirt (same order): boots, cuffs and trousers most, the other cloth nearly as much,
+  // leather a little less, skin about half, hair a little; the eyes, lips, brows, stubble and metal hardly or not at all
+  // (so a face stays a face)
+  const DIRTR = [0.45, 0.9, 0.9, 1, 1, 0.7, 0.25, 0, 0, 0, 0, 0.15, 0, 0.9, 0.85, 0.8, 1, 0];
+  // The dirt's splotches: a small 3D noise that repeats, laid through the body in its bind pose (so the splotches stay
+  // put on the body as it moves), made once. r: where dirt lands first, evened out so that a share k of the noise lies
+  // below k (so how much of a spot is covered grows steadily with how dirty it is); g: lighter and darker dirt.
+  let dirtTex = null;
+  function dirtNoise() {
+    if (dirtTex) return dirtTex;
+    const N = 32, NN = N * N * N, hash = HK.hash;
+    const vn = (i, j, k, p, s) => {           // value noise with p cells across the N voxels, wrapping round
+      const cs = N / p, fx = i / cs, fy = j / cs, fz = k / cs, ix = Math.floor(fx), iy = Math.floor(fy), iz = Math.floor(fz);
+      const sx = fx - ix, sy = fy - iy, sz = fz - iz, u = sx * sx * (3 - 2 * sx), v = sy * sy * (3 - 2 * sy), w = sz * sz * (3 - 2 * sz);
+      const h = (a, b2, c2) => hash(a % p + 131 * (c2 % p), b2 % p, s);
+      const x0 = ix % p, y0 = iy % p, z0 = iz % p;
+      const l = (a, b2, c2) => h(x0 + a, y0 + b2, z0 + c2);
+      const e = (b2, c2) => l(0, b2, c2) + (l(1, b2, c2) - l(0, b2, c2)) * u;
+      const f2 = c2 => e(0, c2) + (e(1, c2) - e(0, c2)) * v;
+      return f2(0) + (f2(1) - f2(0)) * w;
+    };
+    const v = new Float32Array(NN), d = new Uint8Array(NN * 2);
+    for (let k = 0, n = 0; k < N; k++) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++, n++) {
+      v[n] = vn(i, j, k, 4, 71) + 0.5 * vn(i, j, k, 8, 72) + 0.3 * vn(i, j, k, 16, 73);
+      d[n * 2 + 1] = Math.round(255 * vn(i, j, k, 4, 74));
+    }
+    const ord = Array.from({ length: NN }, (_, n) => n).sort((a, b2) => v[a] - v[b2]);
+    for (let r = 0; r < NN; r++) d[ord[r] * 2] = Math.round(255 * (r + 0.5) / NN);
+    const t = new THREE.Data3DTexture(d, N, N, N);
+    t.format = THREE.RGFormat; t.type = THREE.UnsignedByteType; t.unpackAlignment = 1;
+    t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
+    t.needsUpdate = true;
+    return (dirtTex = t);
+  }
+  // the finer of the dirt's two layers of splotches (a second look into the noise): not on Fast (main.js)
+  B.dirtU = { value: 1 };
+  B.dirtDetail = on => { B.dirtU.value = on ? 1 : 0; };
+  // The dirt's colours (linear): mud from walking, earth on the knees and hands, and a lighter dust from going down
+  const DIRT_GLSL = 'const vec3 hkMud = vec3(0.181, 0.112, 0.058), hkEarth = vec3(0.216, 0.138, 0.076), hkDust = vec3(0.233, 0.17, 0.1);';
   // cloth and skin: matt shading, softened so the dark side isn't a hard line, plus a little sky light on the edges and a
   // highlight from the sun as strong as the region's shine (when wet: darker, a broader highlight, and the sky caught in
   // the film of water on the edges) (the animals share it; their shine comes from fauna.js, and
@@ -684,16 +742,35 @@
   function material() {
     const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     m.userData.wet = { value: 0 };          // how wet this contender is (rig.js sets it from c.wetK; the animals stay dry)
+    // how dirty (rig.js's c.dirt: mud from walking, knees and hands, all over; the animals stay clean), and where this
+    // contender's splotches fall in the noise (set from its look by make, so everyone's are their own)
+    m.userData.dirt = { value: new THREE.Vector3() }; m.userData.dirtO = { value: new THREE.Vector3() };
     m.onBeforeCompile = sh => {
       sh.uniforms.uRim = B.rim;
       if (wrapChunk == null && THREE.ShaderChunk && THREE.ShaderChunk.lights_lambert_pars_fragment) {
         wrapChunk = THREE.ShaderChunk.lights_lambert_pars_fragment.replace(/float dotNL\s*=\s*saturate\(\s*dot\(\s*geometryNormal\s*,\s*directLight\.direction\s*\)\s*\)\s*;/, 'float dotNL = saturate( dot( geometryNormal, directLight.direction ) * 0.66 + 0.34 );')
-          .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); float wk = uWet * vWet; reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * ( vShine.x + 0.3 * wk ) * pow( max( dot( geometryNormal, hv ), 1e-4 ), max( mix( vShine.y, 22.0, wk ), 1.0 ) ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
+          .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); float wk = uWet * vWet; reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * ( vShine.x * ( 1.0 - 0.8 * hkDirt ) + 0.3 * wk ) * pow( max( dot( geometryNormal, hv ), 1e-4 ), max( mix( vShine.y, 22.0, wk ), 1.0 ) ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
       }
-      sh.uniforms.uWet = m.userData.wet;
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute float wet;\nvarying vec2 vShine;\nvarying float vWet;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wet;');
-      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nvarying vec2 vShine;\nvarying float vWet;')
-        .replace('#include <color_fragment>', '#include <color_fragment>\n{ diffuseColor.rgb *= 1.0 - 0.42 * uWet * vWet; }');
+      sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: dirtNoise() }; sh.uniforms.uDirtFine = B.dirtU;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position;');
+      // the dirt: once a spot is dirty enough it is covered, splotch by splotch as the noise allows, in the colour of
+      // whichever kind of dirt it mostly is (lighter and darker by the noise's g), and its shine goes (hkDirt, which the
+      // highlight above reads); then the soaking darkens dirt and all
+      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nfloat hkDirt = 0.0;\n' + DIRT_GLSL)
+        .replace('#include <color_fragment>', ['#include <color_fragment>',
+          'if (uDirt.x + uDirt.y + uDirt.z > 0.002) {',
+          '  vec3 kk = vDirt * uDirt; float k = kk.x + kk.y + kk.z;',
+          '  if (k > 0.03) {',
+          '    vec2 n1 = texture(uDirtN, vBP * 2.0 + uDirtO).rg, n2 = n1.gr;',
+          '    if (uDirtFine > 0.5) n2 = texture(uDirtN, vBP * 5.5 - uDirtO.zxy).rg;',
+          '    float th = 0.1 + 0.85 * (0.5 * n1.r + 0.5 * n2.r);',
+          '    hkDirt = smoothstep(th - 0.08, th + 0.08, k) * mix(0.4, 1.0, smoothstep(th, th + 0.45, k)) * mix(0.55, 1.0, n2.g);',
+          '    vec3 dc = (hkMud * kk.x + hkEarth * kk.y + hkDust * kk.z) / k * (0.7 + 0.6 * n1.g);',
+          '    diffuseColor.rgb = mix(diffuseColor.rgb, dc, max(0.25 * smoothstep(0.0, 0.8, k), 0.9 * hkDirt));',
+          '  }',
+          '}',
+          '{ diffuseColor.rgb *= 1.0 - 0.42 * uWet * vWet; }'].join('\n'));
       if (wrapChunk) f = f.replace('#include <lights_lambert_pars_fragment>', wrapChunk);
       sh.fragmentShader = f.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n{ float rk = 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ), r3 = rk * rk * rk; totalEmissiveRadiance += ( diffuseColor.rgb + 0.55 * rk * uWet * vWet ) * uRim * r3 * ( 0.6 + 0.4 * normal.y ); }');
     };
@@ -708,7 +785,8 @@
       const p = i < NB0 ? BIND[i] : hj[i - NB0], bn = new THREE.Bone();
       bn.matrixAutoUpdate = false; bones.push(bn); inv.push(new THREE.Matrix4().makeTranslation(-p[0], -p[1], -p[2])); bn.matrixWorld.makeTranslation(p[0], p[1], p[2]);
     }
-    const skel = new THREE.Skeleton(bones, inv), mat = material();
+    const skel = new THREE.Skeleton(bones, inv), mat = material(), sd = look.seed || 0;
+    mat.userData.dirtO.value.set(sd * 0.731 % 1, sd * 0.377 % 1, sd * 0.519 % 1);
     // the skin moves with the bones, not the mesh, so each mesh carries a bounding ball (kept at the chest by rig.js)
     // for the renderer to skip bodies that are off screen or outside the shadow map
     const sphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 1.7);
