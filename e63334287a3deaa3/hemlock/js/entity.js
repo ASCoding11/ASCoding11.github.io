@@ -366,11 +366,15 @@
     const moving = this.climb || this.swimming ? (sp > 0.2 ? 1 : 0) : (this.grounded ? clamp(sp / 1.5, 0, 1) : 0);
     this.moveAmt = damp(this.moveAmt, moving, 12, dt);
     this.runAmt = damp(this.runAmt, clamp((sp - T.WALK) / (T.SPRINT - T.WALK), 0, 1), 8, dt);
-    this.gait += sp * dt * (Math.PI / lerp(0.72, 1.18, this.runAmt)) * (this.crouch ? 1.5 : 1);
+    // One step is half a turn of gait. How far a step carries the body (stepL) grows with speed: a walk's short steps,
+    // a run's longer ones and a sprint's longest (rig.js plants each foot for the part of the stride it is down). A foot
+    // lands as gait passes a quarter turn (the right) or three quarters (the left), which is when a footstep sounds.
+    this.stepL = sp < T.WALK ? lerp(0.6, 0.92, clamp((sp - 1.5) / (T.WALK - 1.5), 0, 1)) : lerp(0.92, 1.38, clamp((sp - T.WALK) / (T.SPRINT - T.WALK), 0, 1));
+    this.gait += sp * dt * Math.PI / this.stepL;
     // everyone else's footsteps, heard where they fall: a sprint carries, a walk less, a crouch hardly at all, and a foot
     // in the shallows splashes, and on ground a flood has just left squelches (yours are main.js's, straight to the ears)
     if (!this.isLocal && this.alive && this.grounded && !this.climb && !this.swimming && this.moveAmt > 0.5) {
-      const ph = Math.floor(this.gait / Math.PI);
+      const ph = Math.floor(this.gait / Math.PI - 0.5);
       if (ph !== this.stepPh) {
         this.stepPh = ph;
         HK.emit('sfx', W.stepSound(this.pos.x, this.pos.z), this.pos.x, this.pos.y, this.pos.z, this.crouch ? 0.22 : 0.45 + 0.55 * this.runAmt);

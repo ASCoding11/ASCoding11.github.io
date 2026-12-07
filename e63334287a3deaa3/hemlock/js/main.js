@@ -259,7 +259,7 @@
     if (me && me.owned) {
       readInput(me);
       // footsteps
-      if (me.grounded && !me.climb && me.moveAmt > 0.5 && Math.floor(me.gait / Math.PI) !== stepPh) { stepPh = Math.floor(me.gait / Math.PI); HK.Sfx.play(W.stepSound(me.pos.x, me.pos.z), null, 0, 0, me.crouch ? 0.5 : 1); }
+      if (me.grounded && !me.climb && me.moveAmt > 0.5 && Math.floor(me.gait / Math.PI - 0.5) !== stepPh) { stepPh = Math.floor(me.gait / Math.PI - 0.5); HK.Sfx.play(W.stepSound(me.pos.x, me.pos.z), null, 0, 0, me.crouch ? 0.5 : 1); }
     }
     M.step(dt);
     HK.FX.step(dt);
