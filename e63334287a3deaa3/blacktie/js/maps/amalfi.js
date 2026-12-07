@@ -127,6 +127,7 @@
     { cx: -133.5, cz: 12.5, r: 5.5, y: 23.7, blend: 5 },                 // the forecourt outside the villa gate
     { cx: -176, cz: 2, r: 13, y: 20, blend: 8 },                         // lemon terrace 1 (below the villa, north)
     { cx: -150, cz: -10, r: 12, y: 16.5, blend: 8 },                     // lemon terrace 2
+    { x0: -158, z0: 6.4, x1: -138.4, z1: 14, y: 23.85, blend: 3 },       // the garden's north-east corner, level with the lawn (the hillside showed through it in a 30 m mound against the wall)
     { cx: 140, cz: 54, r: 9, y: 22, blend: 8 },                          // the watchtower's rock
     { x0: -4.6, z0: -3.4, x1: 5.6, z1: 9.6, y: 2.25, cut: true },        // under the ramp through the Porta della Marina
     { x0: -180.2, z0: 65, x1: -175.8, z1: 89, y: 2.4, cut: true },         // the slot the villa's cliff steps go down
@@ -149,8 +150,8 @@
     { w: 7, mat: 'asphalt', name: 'coast', pts: coastPts },
     // 2 main street north up the valley
     { w: 5, mat: 'basalt', name: 'main', pave: 1.7, pts: [[-4, -36, 5], [-5, -58, 6.8], [-9, -80, 9.3], [-13, -102, 12.4], [-12, -126, 16.2], [-6, -150, 20.6], [-1, -176, 25.6], [0, -205, 32], [2, -238, 39.5]] },
-    // 3 the stair path (scalinata) west from the piazza to the villa's lemon terraces
-    { w: 3.2, mat: 'paving', steps: true, pts: [[-18, -22, 5], [-34, -28, 7.2], [-56, -26, 9.6], [-80, -20, 12], [-104, -14, 14.4], [-128, -12, 16], [-150, -10, 16.5], [-168, -2, 19.2], [-176, 2, 20]] },
+    // 3 the stair path (scalinata) west from the piazza up through the villa's lemon terraces to its service gate
+    { w: 3.2, mat: 'paving', steps: true, pts: [[-18, -22, 5], [-34, -28, 7.2], [-56, -26, 9.6], [-80, -20, 12], [-104, -14, 14.4], [-128, -12, 16], [-150, -10, 16.5], [-168, -2, 19.2], [-171, 4.4, 20]] },   // (it ends at the villa's service gate)
     // 4-6 side lanes (stepped) up the east and west slopes
     { w: 3, mat: 'paving', steps: true, pts: [[-10, -86, 10], [12, -92, 14.5], [30, -88, 19]] },
     { w: 3, mat: 'paving', steps: true, pts: [[-12, -118, 15], [-34, -124, 21], [-50, -118, 26]] },
@@ -738,9 +739,22 @@
     [[-146, 19.35, 6, 0.35], [-146, 32.65, 6, 0.35], [-151.65, 26, 0.35, 6.3], [-140.35, 26, 0.35, 6.3]].forEach(function (r) {
       W.addBox({ x: r[0], z: r[1], y0: y - 0.9, y1: y + 0.12, hx: r[2], hz: r[3], mat: 'stone', cover: false, kind: 'kerb' });
     });
-    // boundary wall (2.2 m: climbable) with the front gate on the east and a service gate to the lemon terraces
+    // boundary wall with the front gate on the east. On the north the lawn falls to the lemon terrace's level (20 m), and
+    // there the wall is low (2.2 m: climbable from the terrace) with the service gate in it; either side of that it stands
+    // at the house's level on the hillside, 6 m above the terrace. (The service gate used to be at x -158..-154, where the
+    // hillside rose to 30 m on both sides of the wall: nobody could get through it.)
     var by = y, WO = { cap: true };
-    K.wall(-196, 6, -158, 6, by - 0.4, 2.6, 0.5, '#e6dccb', WO); K.wall(-154, 6, -138, 6, by - 0.4, 2.6, 0.5, '#e6dccb', WO);
+    K.wall(-196, 6, -188, 6, 21.6, 2.6, 0.5, '#e6dccb', WO); K.wall(-160.5, 6, -138, 6, by - 0.4, 2.6, 0.5, '#e6dccb', WO);   // (the west end runs into the hillside)
+    K.wall(-188, 6, -172.6, 6, 19.6, 2.6, 0.5, '#e6dccb', WO); K.wall(-169.4, 6, -165, 6, 19.6, 2.6, 0.5, '#e6dccb', WO);
+    K.wall(-165, 6, -160.5, 6, 21.6, 2.6, 0.5, '#e6dccb', WO);   // a step up between the two, where the ground rises
+    [-172.9, -169.1].forEach(function (gx, k) {   // the service gate: stone piers, iron gates standing open into the garden
+      B.box('stone', gx, 19.6, 6, 0.6, 3.0, 0.7, 0, { col: C('#d7cbb6'), collide: 'stone', kind: 'pier', cls: 'shell', uvs: 1.5 });
+      B.box('stone', gx, 22.6, 6, 0.78, 0.14, 0.88, 0, { col: C('#ebe4d5'), cls: 'detail', ao: 0, uvs: 1.5 });
+      B.geo('stone', B.geos.sphere, gx, 22.95, 6, 0, 0.42, 0.42, 0.42, C('#ebe4d5'), { cls: 'detail' });
+      var hx = gx + (k ? -0.32 : 0.32);
+      K.railing(hx, 6.15, 20.02, hx + (k ? -0.3 : 0.3), 7.6, 20.02, { noCol: true, h: 1.8 });
+    });
+    B.box('paving', -171, 19.88, 6, 3.2, 0.14, 1.4, 0, { col: C('#d8cfbf'), cls: 'detail', uvs: 2.4 });   // the threshold
     K.wall(-196, 6, -196, 36, by - 0.4, 2.6, 0.5, '#e6dccb', WO);
     K.wall(-138, 6, -138, 10, by - 0.4, 2.6, 0.5, '#e6dccb', WO); K.wall(-138, 16, -138, 44, by - 0.4, 2.6, 0.5, '#e6dccb', WO);
     // gate piers and a guard booth at the front gate
@@ -765,7 +779,18 @@
     }
     [[-153.5, 37.6], [-146.5, 37.8], [-141, 37.6], [-141, 14.5]].forEach(function (t) { K.tree('lemon', t[0], t[1], y); });   // round the pool, not in it
     // lemon terraces below the villa (stealth route): dry-stone retaining walls and pergolas
-    [[-176, 2, 20], [-150, -10, 16.5]].forEach(function (p) {
+    // the upper terrace (20 m): a grove of nine lemons under a pergola of chestnut poles, west of the stair path's last
+    // flight up to the service gate. (It used to run through the garden wall, with a retaining wall buried in the lawn.)
+    var X0 = -184.4, X1 = -173, Z0 = -6.5, Z1 = 5.1, pc = C('#6d5f50');
+    for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) K.tree('lemon', X0 + (X1 - X0) * (a * 2 + 1) / 6, Z0 + (Z1 - Z0) * (b * 2 + 1) / 6, 20);
+    for (a = 0; a < 4; a++) {
+      var px3 = X0 + (X1 - X0) * a / 3;
+      B.box('bark', px3, 22.4, (Z0 + Z1) / 2, 0.08, 0.08, Z1 - Z0 + 0.4, 0, { col: pc, cls: 'detail', ao: 0 });
+      [Z0, (Z0 + Z1) / 2, Z1].forEach(function (pz3) { if (a < 3 || pz3 < Z1) B.geo('bark', B.geos.cyl6, px3, 20, pz3, 0, 0.12, 2.48, 0.12, C('#6d5a45'), { cls: 'detail' }); });
+    }
+    for (a = 0; a < 5; a++) B.box('bark', (X0 + X1) / 2, 22.48, Z0 + (Z1 - Z0) * a / 4, X1 - X0 + 0.4, 0.06, 0.06, 0, { col: pc, cls: 'detail', ao: 0 });
+    // the lower terrace (16.5 m), by the stair path
+    (function (p) {
       for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) {
         var lx = p[0] - 6 + a * 6, lz = p[1] - 5 + b * 5;
         K.tree('lemon', lx, lz, p[2]);
@@ -774,7 +799,7 @@
       K.wall(p[0] - 12, p[1] + 9, p[0] + 12, p[1] + 9, p[2] - 3, 3.1, 0.7, '#b9ac96', { mat: 'rubble', cmat: 'stone', uvs: 2 });
       for (a = 0; a < 4; a++) B.box('bark', p[0] - 9 + a * 6, p[2] + 2.4, p[1], 0.08, 0.08, 14, 0, { col: C('#6d5f50'), cls: 'detail', ao: 0 });
       for (a = 0; a < 5; a++) B.box('bark', p[0], p[2] + 2.48, p[1] - 6 + a * 3, 18, 0.06, 0.06, 0, { col: C('#6d5f50'), cls: 'detail', ao: 0 });
-    });
+    })([-150, -10, 16.5]);
     // steps from the villa down to its private landing (phase 2 boat dock)
     K.stair(-178, 64, y, -178, 80, 3, 2.2, { base: 0, sideMat: 'rubble', cls: 'shell' });   // starts flush with the terrace's edge (half a metre out left a gap to fall into at the top)
     B.box('concrete', -178, 0, 84, 8, 3, 8, 0, { col: C('#c8bdab'), collide: 'stone', kind: 'dock', cls: 'shell', uvs: 3, deck: true });

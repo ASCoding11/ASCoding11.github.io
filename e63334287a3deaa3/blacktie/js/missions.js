@@ -40,13 +40,13 @@
       var groups = [[-178, 48], [-170, 54], [-160, 50], [-182, 58], [-166, 60]];
       groups.forEach(function (g, i) { for (var k = 0; k < 3; k++) { var a = k / 3 * 6.28 + i; RP.AI.spawnCiv({ x: g[0] + Math.cos(a) * 0.9, z: g[1] + Math.sin(a) * 0.9, yaw: a + Math.PI }, { talk: k !== 1, wander: 0 }); } });
       for (var i = 0; i < 4; i++) RP.AI.spawnCiv({ x: -186 + i * 7, z: 42 }, { wander: 5 });
-      pickup('armour', -150, -6, 16.5); pickup('health', -176, 6, 20); pickup('mod:suppressor', -144.5, -11.5, 16.5);
+      pickup('armour', -150, -6, 16.5); pickup('health', -179, 4.6, 20); pickup('mod:suppressor', -144.5, -11.5, 16.5);
       m.unseen = true;
       RP.on('alert', function (l) { if (l > 0 && RP.G.mission === m) m.unseen = false; });
     },
     steps: [
-      { text: 'Get into Villa Calcara', sub: 'Climb the low garden wall or use the service gate. Ctrl: stealth.', at: V(-176, 14, 24),
-        check: function (m) { var p = RP.G.player; return p.pos.y > 22 && p.pos.x < -138 && p.pos.x > -196 && p.pos.z > 6 && p.pos.z < 64; } },
+      { text: 'Get into Villa Calcara', sub: 'Climb the low garden wall above the lemon grove, or use the service gate in it. Ctrl: stealth.', at: V(-171, 8, 20.4),
+        check: function (m) { var p = RP.G.player; return p.pos.y > 19.5 && p.pos.x < -138 && p.pos.x > -196 && p.pos.z > 6.4 && p.pos.z < 64; } },
       { text: 'Find the ledger in the study', sub: 'The study is in the north-west corner of the house.', at: V(-178, 20.2, 24), checkpoint: true,
         enter: function (m) { RP.Run.interactable('Take the ledger', RP.map.spots.ledger, 1.8, function () { m.hasLedger = true; RP.Audio.ui('objective'); }); },
         check: function (m) { return m.hasLedger; } },
