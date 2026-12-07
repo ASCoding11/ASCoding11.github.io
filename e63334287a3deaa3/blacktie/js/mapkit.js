@@ -87,6 +87,14 @@
         var mm = M.smooth((r.w / 2 + (tun ? 2.3 : r.shoulder == null ? 1.2 : r.shoulder) + bl - best) / bl);   // level a little past the kerb (a tunnel's trench wider still: its lining stands inside it)
         if (mm > 0) h = tun ? (h > by ? M.lerp(h, by, mm) : h) : M.lerp(h, by, mm);
       }
+      // a rectangular pad with `post: metres` is laid again after the roads, out to that far past its edge: a road's
+      // levelling reaches 6 m beyond its kerb, and had raised a sloping bank over the first metres of the harbour quay
+      // below the waterfront road (burying a crate that stood on it)
+      for (i = 0; i < P.length; i++) {
+        var q = P[i]; if (!q.post) continue;
+        var qd = Math.hypot(Math.max(q.x0 - x, 0, x - q.x1), Math.max(q.z0 - z, 0, z - q.z1));
+        if (qd < q.post) h = M.lerp(h, q.y, M.smooth((q.post - qd) / q.post));
+      }
       return h;
     };
     L.onRoad = function (x, z, extra) {

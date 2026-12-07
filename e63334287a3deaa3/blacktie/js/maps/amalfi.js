@@ -121,7 +121,7 @@
     { x0: -19, z0: -38, x1: 12, z1: -2, y: 4.75, blend: 5 },             // 1 Piazza Duomo
     { x0: 26, z0: -46, x1: 66, z1: -6, y: 12.75, blend: 6 },             // 2 the cathedral's terrace
     { x0: 11, z0: -30, x1: 26.5, z1: -10, y: 4.6, cut: true },           // 3 under the cathedral steps (the steps are boxes)
-    { x0: 8, z0: 22, x1: 44, z1: 34, y: 1.4, blend: 3 },                 // 4 harbour quay
+    { x0: 8, z0: 22, x1: 44, z1: 34, y: 1.4, blend: 3, post: 1.2 },      // 4 harbour quay (post: again after the roads, which had banked it up)
     { cx: -168, cz: 40, r: 32, y: 23.85, blend: 14 },                    // 5 villa plateau
     { x0: -154, z0: 17.3, x1: -139.2, z1: 35, y: 23.2, cut: true },     // 5b under the villa's pool and its deck (the deck hides the edge)
     { cx: -133.5, cz: 12.5, r: 5.5, y: 23.7, blend: 5 },                 // the forecourt outside the villa gate
