@@ -541,8 +541,9 @@
     b.box('canvas', 0.5, 0.75, 0.32, x + 2.6, 0.75, z + 1.2, { ch: 0.1, rz: 0.2 });
   };
   /* dark shapes far off so the horizon is never a clean line: tree lines, a hill, roofs */
-  PR.backdrop = (b, R) => {
+  PR.backdrop = (b, R, skip) => {
     for (let i = 0; i < 150; i++) { const a = i / 150 * PI * 2 + jit(0.03), r = R + rnd() * 50, s = 6 + rnd() * 9;
+      if (skip && skip(Math.cos(a) * r, Math.sin(a) * r)) continue;
       b.add(MO.blob(i), 'far', xf(Math.cos(a) * r, s * 0.2, Math.sin(a) * r, 0, rnd() * 6, 0, s * 2.2, s * (0.45 + rnd() * 0.3), s * 1.4), [1, 1, 1].map(() => 0.5 + rnd() * 0.9)); }
   };
 

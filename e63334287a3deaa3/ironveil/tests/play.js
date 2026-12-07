@@ -48,7 +48,8 @@
 
    ROUTES are waypoints through each map: [x, z] walk there; ['use', id] go to that target and hold E; ['wait', x, z, s]
    go there and wait (a fuse); ['hold', x, z] go there and stay (a mission that ends by itself); ['exit'] walk to the
-   way out; ['straight', x, z] walk straight there, off the path grid (a stair, the belfry floor); ['snipe', phases, ring,
+   way out; ['straight', x, z] walk straight there, off the path grid (a stair, the belfry floor); ['until', phase] stay
+   put, fighting, until the mission's phase is that (a roof to hold); ['snipe', phases, ring,
    arches] while the mission's phase is one of those, stand at whichever arch (points on the ring, walked round in order)
    sees the most soldiers, the ones hunting someone first, else the one that sees the man they are after; ['ring', ring,
    k] walk round the ring to point k; ['phase', name] marks where to carry on after coming back in at a checkpoint in that
@@ -69,7 +70,14 @@ const ROUTES = {
     ['straight', -2.6, -9.2], ['straight', 2.6, -9.2], ['straight', 2.6, -14.4], ['straight', -2.6, -14.4], ['straight', -2.6, -12.6],
     ['phase', 'watch'], ['snipe', ['climb', 'watch'], BELFRY, [0, 2, 4]], ['phase', 'shelled'], ['ring', BELFRY, 0],
     ['straight', -2.6, -12.6], ['straight', -2.6, -14.4], ['straight', 2.6, -14.4], ['straight', 2.6, -9.2], ['straight', -2.6, -9.2], ['straight', -2.6, -14.4],
-    ['phase', 'escape'], [0, -17], [0, -27], [22, -33], [19, -45], [19, -52], ['exit']]
+    ['phase', 'escape'], [0, -17], [0, -27], [22, -33], [19, -45], [19, -52], ['exit']],
+  // through the hedge gap and down the sap, west along the trench line to the command post, the four guns from the
+  // gallery, out of its east end to the post on the point, up its stair, the flare, the roof until the hold is over,
+  // and down to the boat
+  battery: [[-56, -36], [-56, -29], [-47, -21], [-42.5, -17], [-42.5, -10], ['phase', 'trench'], [-42.5, -2], [-42.5, 1.5], [-50.5, 1.5], [-50.5, 5.5], [-66.5, 5.5], [-66.5, 9.5], [-66, 12.5], [-63, 16],
+    ['phase', 'gal'], [-58, 18.5], ['use', 'G1'], ['phase', 'guns'], ['wait', -48, 18.5, 14.5], ['use', 'G2'], ['wait', -16, 18.5, 14.5], ['use', 'G3'], ['wait', 16, 18.5, 14.5], ['use', 'G4'], ['wait', 48, 18.5, 14.5],
+    ['phase', 'point'], [57.5, 16], [58, 8], [62, 4.5], [70, 10], [75.5, 18], [75.5, 21.2], ['straight', 74.2, 21.2], ['straight', 67, 21.2], ['straight', 67.2, 23.2], ['straight', 70.2, 23.8], ['use', 'F'],
+    ['phase', 'hold'], ['until', 'boat'], ['phase', 'boat'], ['straight', 67.2, 23.2], ['straight', 67, 21.2], ['straight', 74.4, 21.2], ['straight', 75.6, 21.2], [76, 32], ['exit']]
 };
 const SKILLS = { ace: { see: 60, seeHot: 60, react: 0.35, turn: 4.2, wob: 0.011, tol: 0.035, retreat: 0 }, human: { see: 30, seeHot: 60, react: 0.6, turn: 2.6, wob: 0.03, tol: 0.05, retreat: 35 } };
 const argv = process.argv.slice(2), opt = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : d; };
@@ -111,6 +119,7 @@ function installBot([route, SK]) {
       return; }
     I.crouch = false; if (!w) return; const k = w[0];
     if (k === 'use') { const t = MO.level.targets.find((q) => q.id === w[1]); if (!t || t.planted) { B.i++; B.spot = null; B.path = null; return; }
+      if ((t.y0 || 0) > 1) { P.yaw += MO.clamp(MO.angDiff(P.yaw, Math.atan2(-(t.x - P.pos.x), -(t.z - P.pos.z))), -6 * dt, 6 * dt); P.pitch += (-0.5 - P.pitch) * 0.2; I.use = true; return; }      // up on a roof, where 'straight' points brought it
       if (!B.spot) { B.spotT = (B.spotT || 0) - dt; if (B.spotT > 0) return; B.spotT = 1; B.spot = spotFor(t); if (!B.spot) return; }      // (looked for once a second: it is many path searches)
       if (Math.hypot(B.spot[0] - P.pos.x, B.spot[1] - P.pos.z) > 0.45) { goTo(B.spot[0], B.spot[1], dt); return; }
       P.yaw += MO.clamp(MO.angDiff(P.yaw, Math.atan2(-(t.x - P.pos.x), -(t.z - P.pos.z))), -6 * dt, 6 * dt); P.pitch += (-0.25 - P.pitch) * 0.2; I.use = true; return; }
@@ -118,6 +127,7 @@ function installBot([route, SK]) {
     if (k === 'hold') { if (Math.hypot(w[1] - P.pos.x, w[2] - P.pos.z) > 1.5) goTo(w[1], w[2], dt); return; }
     if (k === 'exit') { goTo(MO.level.exit.x, MO.level.exit.z, dt); return; }
     if (k === 'phase') { B.i++; return; }
+    if (k === 'until') { if (MO.mission.state_().phase === w[1]) B.i++; return; }
     if (k === 'straight') { if (Math.hypot(w[1] - P.pos.x, w[2] - P.pos.z) < 0.4) { B.i++; return; } straight(w[1], w[2], dt); return; }
     if (k === 'ring') { ringAt(w[1]); if (ringTo(w[1], w[2], dt)) B.i++; return; }
     if (k === 'snipe') { const ph = MO.mission.state_().phase, R = w[2], C = MO.missions.current.courier; if (w[1].indexOf(ph) < 0) { B.i++; return; } ringAt(R);
