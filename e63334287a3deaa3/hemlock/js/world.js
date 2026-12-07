@@ -1051,9 +1051,20 @@
     '  return mix(lo, hi, x - i) + (1.0 - L.w) * smoothstep(0.97, 1.03, k);',
     '}',
     // one layer: the things ranked below k show
+    // (On Balanced the pictures aren't filtered for slanting views, so each would blur by the longer of its two slopes,
+    // the stretch along the view; and blurred together, the ranks of neighbouring leaves run into one another, so a
+    // few metres off thin litter turned into dark blotches with ragged edges. There the longer slope is cut to one and a
+    // half times the shorter, which keeps the leaves apart for no extra reads of the picture, and the cut-off between
+    // showing and not is softened as the picture shrinks, which smooths their edges.)
     'void litLay(inout vec3 c, sampler2D t, vec2 uv, vec2 gx, vec2 gy, float k, float g) {',
+    '  float w = 0.03;',
+    '  if (uLitDet < 1.5) {',
+    '    float lx = dot(gx, gx), ly = dot(gy, gy);',
+    '    if (ly > 2.25 * lx) gy *= sqrt(2.25 * lx / ly); else if (lx > 2.25 * ly) gx *= sqrt(2.25 * ly / lx);',
+    '    w += 0.07 * smoothstep(1.0, 3.0, 0.5 * log2(max(max(dot(gx, gx), dot(gy, gy)) * 262144.0, 1e-12)));',
+    '  }',
     '  vec4 s = textureGrad(t, uv, gx, gy);',
-    '  c = mix(c, s.rgb * g, smoothstep(s.a - 0.03, s.a + 0.03, k));',
+    '  c = mix(c, s.rgb * g, smoothstep(s.a - w, s.a + w, k));',
     '}'].join('\n');
   const LIT_FRAG = [
     '  {',
