@@ -1,20 +1,53 @@
 /*
  * Hemlock: effects. Blood, sparks and wood chips are small instanced particles; blood that lands leaves a stain on
  * the ground for a while. With "Blood" off in Settings, hits throw grey dust instead and leave no stains.
- * Also the fog wall: the pale ring that closes in on the arena.
+ * Also the fog wall, a bank of mist round the ring the arena is closing to, and the closing fog's colour and place
+ * for every material (FX.fogView; the fog itself is in core.js).
  */
 (function () {
   'use strict';
   const HK = window.HK, W = HK.World, col = HK.col;
   const FX = HK.FX = {};
   const NP = 520, ND = 110;
-  let pIM, sIM, dIM, wall;
+  let pIM, sIM, dIM, wall, wallGy = null, wallX = 1e9, wallZ = 1e9, wallR = 1e9;
+  const WSEG = 256, WROWS = [-2, 0.5, 3, 7, 12, 19, 28, 39, 52, 70], WCOL = (WROWS.length - 1) * 6;       // (the wall's corners round and up; indices per column)
   const P = [];                 // live particles
   const decals = [];
   let decalI = 0;
   const cBlood = col(0x8f0f12), cBloodD = col(0x5e0a0c), cDust = col(0x9a948a), cWood = col(0x8a6a44), cSpark = new THREE.Color(1, 0.86, 0.5), cSparkW = new THREE.Color(1, 1, 0.92), cDrip = col(0xc9dde4);
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _n = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
 
+  // The closing fog's colour and where it is, for every material's fog and the sky's (HK.zoneFog in core.js) and the
+  // wall's. Called each frame after the sky and the storms have set the scene's fog. The mist is the horizon's colour
+  // lifted toward a pale grey by the daylight. Beyond the ring things fade into it over a few tens of metres (half
+  // gone 12 m out, nearly all 50 m out). Out in the fog the stars fade too.
+  const _mc = new THREE.Color(), _mg = new THREE.Color();
+  FX.fogView = function (zone, cam) {
+    if (!wall) return;
+    const S = HK.Sky, u = wall.material.uniforms, L = 0.18 + 0.82 * S.light, zf = HK.zoneFog;
+    _mg.setRGB(0.86 * L, 0.875 * L, 0.88 * L);
+    _mc.copy(S.scene.fog.color).lerp(_mg, 0.78);
+    u.uCol.value.copy(_mc); HK.zoneCol[0] = _mc.r; HK.zoneCol[1] = _mc.g; HK.zoneCol[2] = _mc.b;
+    u.uSun.value.copy(S.sunDir);
+    u.uSunC.value.copy(S.sun.color).multiplyScalar(0.3 * S.sun.intensity * (S.isDay ? 1 : 0.4));
+    if (!zone || zone.r >= 299) { zf[3] = 0; return; }
+    zf[0] = zone.x; zf[1] = zone.z; zf[2] = zone.r; zf[3] = 1 / 17;
+    // Only the part of the wall nearer than the haze's far end (and a little) is drawn: the rest is hidden by the haze
+    // already, and the closing fog shows the bank there. It fades out toward that distance, so there is no end to see.
+    // The columns are listed twice round, so any arc of them is one run.
+    if (cam) {
+      const D = S.scene.fog.far + 30, dx = cam.x - zone.x, dz = cam.z - zone.z, dc = Math.hypot(dx, dz), r = Math.max(0.3, zone.r);
+      let c0 = 0, n = WSEG;
+      const k = dc < 1 ? (r < D ? -2 : 2) : (dc * dc + r * r - D * D) / (2 * dc * r);
+      if (k >= 1) n = 0;
+      else if (k > -1) {
+        const h = Math.acos(k), az = Math.atan2(dz, dx), f = WSEG / (Math.PI * 2), a0 = Math.floor((az - h) * f);
+        n = Math.min(WSEG, Math.ceil((az + h) * f) - a0 + 1); c0 = ((a0 % WSEG) + WSEG) % WSEG;
+      }
+      wall.geometry.setDrawRange(c0 * WCOL, n * WCOL); u.uFar.value = D;
+    }
+    if (cam) { const out = Math.hypot(cam.x - zone.x, cam.z - zone.z) - zone.r; if (out > -2) S.stars.material.opacity *= 1 - Math.min(1, (out + 2) / 10); }
+  };
   FX.build = function (scene) {
     const g = new THREE.IcosahedronGeometry(1, 0);
     pIM = new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({ color: 0xffffff }), NP);
@@ -24,23 +57,65 @@
     dIM = new THREE.InstancedMesh(dg, new THREE.MeshLambertMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), ND);
     for (const im of [pIM, sIM, dIM]) { im.count = 0; im.frustumCulled = false; im.matrixAutoUpdate = false; im.setColorAt(0, cBlood); scene.add(im); }
     dIM.receiveShadow = true;
-    // the fog wall
+    // The fog wall: a bank of mist round the ring the arena is closing to. One open cylinder, 256 corners round, with
+    // rows from 2 m under the ground to 70 m up, its foot following the ground: `gy` is the ground's height under each
+    // column (or the ponds' level where it crosses one), worked out again whenever the ring has moved half a metre. It
+    // is drawn as a shell of mist some metres thick: how opaque it is comes from how much of the shell a line of sight
+    // crosses, so it is thin where you look straight at it and thick where you look along it, as a real bank of fog
+    // is. It is thickest near the ground and thins upward to a ragged top, in billows that drift slowly round, and
+    // smaller ones in them (the shared noise; each a whole number of times round, so they meet without a seam). Its
+    // foot rises softly out of the ground; it fades away within a few metres of the camera, so you walk into it rather
+    // than through a sheet; and it is brighter toward the sun. All of that is worked out at its corners, which keeps it
+    // cheap where it fills the screen; each pixel only does the fading near the camera. Its colour is the mist's
+    // (FX.fogView). What lies beyond it is hidden by the closing fog in every material (HK.zoneFog in core.js).
+    const SEG = WSEG, ROWS = WROWS, NR = ROWS.length, NV = (SEG + 1) * NR;
+    const wp = new Float32Array(NV * 3), wuv = new Float32Array(NV * 2), wi = [];
+    wallGy = new Float32Array(NV);
+    for (let r = 0; r < NR; r++) for (let i = 0; i <= SEG; i++) {
+      const a = i / SEG * Math.PI * 2, o = r * (SEG + 1) + i;
+      wp[o * 3] = Math.cos(a); wp[o * 3 + 1] = ROWS[r]; wp[o * 3 + 2] = Math.sin(a);
+      wuv[o * 2] = i / SEG; wuv[o * 2 + 1] = r / (NR - 1);
+    }
+    for (let j = 0; j < SEG * 2; j++) for (let r = 0; r < NR - 1; r++) { const o = r * (SEG + 1) + j % SEG, c = o + SEG + 1; wi.push(o, c, o + 1, o + 1, c, c + 1); }
+    const cg = new THREE.BufferGeometry();
+    cg.setAttribute('position', new THREE.BufferAttribute(wp, 3)); cg.setAttribute('uv', new THREE.BufferAttribute(wuv, 2));
+    cg.setAttribute('gy', new THREE.BufferAttribute(wallGy, 1)); cg.setIndex(wi);
     const wm = new THREE.ShaderMaterial({
-      transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: false,
-      uniforms: { t: { value: 0 }, c: { value: col(0xd9e2e6) }, night: { value: 0 } },
-      vertexShader: 'varying vec2 vUv; varying float vY; void main(){ vUv = uv; vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: [
-        'uniform float t; uniform vec3 c; uniform float night; varying vec2 vUv; varying float vY;',
+      transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: true,
+      uniforms: Object.assign(THREE.UniformsUtils.clone(THREE.UniformsLib.fog), {
+        t: { value: 0 }, uZ: { value: new THREE.Vector3(0, 0, 300) }, uCol: { value: col(0xd9e2e6) }, uSunC: { value: new THREE.Color(0, 0, 0) },
+        uSun: { value: new THREE.Vector3(0, 1, 0) }, uN: { value: HK.noise3(true) }, uFar: { value: 1e4 } }),
+      vertexShader: [
+        '#include <fog_pars_vertex>',
+        'attribute float gy;',
+        'uniform float t; uniform vec3 uZ; uniform highp sampler3D uN; uniform vec3 uCol; uniform vec3 uSunC; uniform vec3 uSun; uniform float uFar;',
+        'varying vec3 vW; varying vec4 vC;',
         'void main(){',
-        '  float band = 0.5 + 0.5 * sin(vUv.x * 900.0 + t * 0.6 + sin(vY * 6.0 + t) * 1.5);',
-        '  float a = (0.30 + 0.16 * band) * smoothstep(1.0, 0.25, vY) * smoothstep(-0.02, 0.06, vY);',
-        '  gl_FragColor = vec4(c * mix(1.0, 0.35, night), a);',
+        '  float h = position.y;',
+        '  vec3 wp = vec3(uZ.x + position.x * uZ.z, gy + h, uZ.y + position.z * uZ.z);',
+        // (billows wider than they are tall, and smaller ones in them, each a whole number of times round the ring)
+        '  vec2 n = texture(uN, vec3(uv.x * max(3.0, floor(6.2832 * uZ.z / 150.0 + 0.5)) + t * 0.0012, h / 70.0 - t * 0.0016, 0.6)).rg;',
+        '  float n2 = texture(uN, vec3(uv.x * max(9.0, floor(6.2832 * uZ.z / 45.0 + 0.5)) - t * 0.003, h / 25.0 - t * 0.004, 0.2)).g;',
+        '  float dens = (0.35 + 1.25 * smoothstep(0.1, 0.9, n.r)) * (0.6 + 0.8 * n2) * (1.0 - smoothstep(8.0, 58.0, h + 34.0 * (n.g - 0.5))) * smoothstep(-1.0, 2.0, h);',
+        // how squarely the line of sight crosses the wall (from either side): the shell is crossed 1 / that times as far
+        '  vec3 dv = wp - cameraPosition; float dl = length(dv); vec3 v = dv / dl;',
+        '  float th = max(abs(position.x * v.x + position.z * v.z), 0.07);',
+        '  vC = vec4(uCol + uSunC * pow(max(dot(v, uSun), 0.0), 6.0), (1.0 - exp(-0.9 * dens / th)) * (1.0 - smoothstep(uFar - 80.0, uFar, dl)));',
+        '  vW = wp;',
+        '  vec4 mvPosition = viewMatrix * vec4(wp, 1.0); gl_Position = projectionMatrix * mvPosition;',
+        '  #include <fog_vertex>',
+        '}'].join('\n'),
+      fragmentShader: [
+        '#include <fog_pars_fragment>',
+        'varying vec3 vW; varying vec4 vC;',
+        'void main(){',
+        // (fading out within a few metres of the camera, worked out here: the corners are metres apart)
+        '  gl_FragColor = vec4(vC.rgb, vC.a * smoothstep(0.8, 6.0, length(vW - cameraPosition)));',
+        '  #include <fog_fragment>',
         '}'].join('\n')
     });
-    const cg = new THREE.CylinderGeometry(1, 1, 1, 96, 1, true);
-    cg.translate(0, 0.5, 0);
     wall = FX.wall = new THREE.Mesh(cg, wm);
-    wall.frustumCulled = false; wall.renderOrder = 5;
+    wall.frustumCulled = false; wall.renderOrder = 5; wall.matrixAutoUpdate = false;
     scene.add(wall);
   };
 
@@ -116,10 +191,18 @@
     if (dIM.instanceColor) dIM.instanceColor.needsUpdate = true;
     if (zone) {
       wall.visible = zone.r < 299;
-      wall.position.set(zone.x, -10, zone.z);
-      wall.scale.set(Math.max(0.3, zone.r), 110, Math.max(0.3, zone.r));
-      wall.material.uniforms.t.value = time;
-      wall.material.uniforms.night.value = HK.Sky.night;
+      const r = Math.max(0.3, zone.r), u = wall.material.uniforms;
+      u.uZ.value.set(zone.x, zone.z, r); u.t.value = time % 10000;
+      // the ground under the wall's foot, again whenever the ring has moved half a metre
+      if (wall.visible && Math.abs(zone.x - wallX) + Math.abs(zone.z - wallZ) + Math.abs(r - wallR) > 0.5) {
+        wallX = zone.x; wallZ = zone.z; wallR = r;
+        const n = 257, NR = wallGy.length / n;
+        for (let i = 0; i < n; i++) {
+          const a = i / (n - 1) * Math.PI * 2, g = Math.max(W.h(zone.x + Math.cos(a) * r, zone.z + Math.sin(a) * r), W.WATER_Y - 0.3);
+          for (let k = 0; k < NR; k++) wallGy[k * n + i] = g;
+        }
+        wall.geometry.attributes.gy.needsUpdate = true;
+      }
     } else wall.visible = false;
   };
   // ---- the path a blade has just cut through the air, as a ribbon that fades in a sixth of a second

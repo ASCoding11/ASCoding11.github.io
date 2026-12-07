@@ -1928,6 +1928,10 @@
     '  #endif',
     '  gl_FragColor = vec4(c, 1.0);',
     '  #include <encodings_fragment>',
+    // (past the closing fog's wall: see HK.zoneFog in core.js)
+    '  #ifdef USE_FOG',
+    '    gl_FragColor.rgb = mix(gl_FragColor.rgb, hkZoneCol * (1.0 - vAdd), vHkZone);',
+    '  #endif',
     // premultiplied, so one mesh can hold both the things that glow (flame, sparks) and the things that cover (smoke)
     '  gl_FragColor = vec4(gl_FragColor.rgb * a, a * (1.0 - vAdd));',
     '}'].join('\n');
@@ -2107,7 +2111,7 @@
         '  float core = sqrt(vW.x / cw) * (1.0 - smoothstep(cw - 0.5 * px, cw + 0.5 * px, d));',
         '  float halo = (iw0 / iw) * exp(-2.0 * d / iw), glow = f * f * exp(-1.8 * x), fg = 0.0;',
         '  #ifdef USE_FOG',
-        '    fg = smoothstep(fogNear, fogFar, vFogDepth);',
+        '    fg = max(smoothstep(fogNear, fogFar, vFogDepth), vHkZone);',
         '  #endif',
         '  vec3 c = (vec3(1.0, 0.97, 1.0) * 1.8 * core * (1.0 - 0.35 * fg) + (vec3(0.78, 0.78, 1.0) * 0.8 * halo + vec3(0.4, 0.42, 0.9) * 0.85 * glow) * (1.0 - 0.7 * fg)) * vW.z;',
         '  gl_FragColor = vec4(min(c, vec3(1.0)), 1.0);',

@@ -453,6 +453,7 @@
     const menu = M.phase === 'menu';
     HK.Sky.update(menu ? 45 : Math.max(0, M.time()), camera.position);
     HK.Arena.draw(camera.position, dt);
+    HK.FX.fogView(menu ? null : M.zone, camera.position);
     const now = performance.now() / 1000;
     W.stepBushes(dt, now);
     W.update(camera.position, HK.Sky.fogFar, now, camera.quaternion);
