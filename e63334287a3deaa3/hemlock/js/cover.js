@@ -132,7 +132,8 @@
     const hi = quality === 'high';
     layers.push(new Layer(scene, { geo: grassGeo(), n: hi ? 110 : 76, cell: hi ? 0.66 : 0.78, sway: 0.5, seed: 40, place(x, z, r1, r2, c) {
       const f = ground(x, z);
-      if (f < 0 || r1 > 1 - f * 0.72) return 0;
+      // (thinner where fallen leaves lie thick under the trees)
+      if (f < 0 || r1 > (1 - f * 0.72) * (1 - 0.6 * W.litterAt(x, z))) return 0;
       // the trodden ring round the starting stones is thin
       const d = Math.hypot(x, z);
       if (d < 30 && r2 > (d - 7) / 30) return 0;
