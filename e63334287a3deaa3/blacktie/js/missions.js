@@ -35,7 +35,7 @@
       // inside: an elite by the study door, a marksman on the roof terrace
       guard('elite', -173, 29, Math.PI);
       guard('marksman', -160, 22, 2.4, {});
-      RP.G.guards[RP.G.guards.length - 1].pos.y = 24 + 7.2;   // on the roof
+      RP.G.guards[RP.G.guards.length - 1].pos.y = 24 + 7.5;   // on the roof terrace's tiles
       // guests on the terrace, in little groups
       var groups = [[-178, 48], [-170, 54], [-160, 50], [-182, 58], [-166, 60]];
       groups.forEach(function (g, i) { for (var k = 0; k < 3; k++) { var a = k / 3 * 6.28 + i; RP.AI.spawnCiv({ x: g[0] + Math.cos(a) * 0.9, z: g[1] + Math.sin(a) * 0.9, yaw: a + Math.PI }, { talk: k !== 1, wander: 0 }); } });

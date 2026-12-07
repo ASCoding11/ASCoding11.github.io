@@ -534,21 +534,76 @@
     B.box('aged', -174.4, y + 2.4, 26, 2, fh - 2.4, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' });
     // ceiling and the solid upper floor, cornice, roof terrace parapet
     B.box('facade', (hx0 + hx1) / 2, y + fh, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 3.6, hz1 - hz0 + 0.4, 0, { col: wc, collide: 'plaster', kind: 'house', cls: 'shell', fitUV: [7, 1.125], topMat: 'paving' });
-    B.box('aged', (hx0 + hx1) / 2, y - 0.6, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 7.8, hz1 - hz0 + 0.4, 0, { col: wc, uvs: 3, cls: 'far', topCol: C('#d9d2c4') });
-    B.box('stucco', (hx0 + hx1) / 2, y + fh * 2, (hz0 + hz1) / 2, hx1 - hx0 + 0.9, 0.3, hz1 - hz0 + 0.9, 0, { col: C('#f4efe4'), ao: 0, cls: 'shell', uvs: 3 });
+    B.box('aged', (hx0 + hx1) / 2, y - 0.6, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 7.8, hz1 - hz0 + 0.4, 0, { col: wc, uvs: 3, cls: 'far', topCol: C('#c08a6c') });
     B.box('stucco', (hx0 + hx1) / 2, y + fh - 0.1, (hz0 + hz1) / 2, hx1 - hx0 + 0.7, 0.2, hz1 - hz0 + 0.7, 0, { col: C('#f4efe4'), ao: 0, cls: 'detail', uvs: 3, noTop: true });
-    K.railing(hx0, hz1 + 0.3, y + fh * 2 + 0.3, hx1, hz1 + 0.3, y + fh * 2 + 0.3, { noCol: true }); K.railing(hx0, hz0 - 0.3, y + fh * 2 + 0.3, hx1, hz0 - 0.3, y + fh * 2 + 0.3, { noCol: true });
-    // upper-floor windows and shutters (pale green) over the painted bays, fanlights over the French doors
-    var fS = K.faceFrame((hx0 + hx1) / 2, (hz0 + hz1) / 2, 1, 0, 0, (hz1 - hz0) / 2 + 0.2, 0, 1), fN = K.faceFrame((hx0 + hx1) / 2, (hz0 + hz1) / 2, 1, 0, 0, -(hz1 - hz0) / 2 - 0.2, 0, -1);
-    var sp = (hx1 - hx0 + 0.4) / 7, Bz = RP.MapTex.BAY, UV = [0, 0, 1, 0, 1, 1, 0, 1];
-    [fS, fN].forEach(function (F) {
+    // the roof terrace: a cornice in two steps, terracotta tiles on a solid slab (the marksman stands on it), a stone
+    // balustrade all round (no collision, like the iron railings it replaces, so his shots go over it), a stair house
+    // under a low white dome, two chimneys and potted plants; stone quoins up the four corners of the house
+    var cx = (hx0 + hx1) / 2, cz = (hz0 + hz1) / 2, top = y + fh * 2 + 0.3, trimC = C('#f4efe4');
+    var bx0 = hx0 - t / 2, bx1 = hx1 + t / 2, bz0 = hz0 - t / 2, bz1 = hz1 + t / 2;
+    B.box('stucco', cx, y + fh * 2 - 0.2, cz, hx1 - hx0 + 0.62, 0.2, hz1 - hz0 + 0.62, 0, { col: trimC, ao: 0, cls: 'detail', uvs: 3, noTop: true });
+    B.box('stucco', cx, y + fh * 2, cz, hx1 - hx0 + 0.9, 0.3, hz1 - hz0 + 0.9, 0, { col: trimC, ao: 0, cls: 'shell', uvs: 3, topMat: 'paving', topCol: C('#c98d6a'), topUvs: 1.2, collide: 'stone', kind: 'floor' });
+    K.balustrade(bx0, bz1, bx1, bz1, top, { h: 0.9, noCol: true }); K.balustrade(bx0, bz0, bx1, bz0, top, { h: 0.9, noCol: true });
+    K.balustrade(bx0, bz0, bx0, bz1, top, { h: 0.9, noCol: true, noEnds: true }); K.balustrade(bx1, bz0, bx1, bz1, top, { h: 0.9, noCol: true, noEnds: true });
+    var shx = -178.6, shz = 27, domeG = K.villaDome || (K.villaDome = K.quiet(function () { return new T.SphereGeometry(0.5, 24, 7, 0, Math.PI * 2, 0, Math.PI / 2); }));
+    B.box('aged', shx, top, shz, 3.2, 2.6, 4.0, 0, { col: wc, uvs: 3, cls: 'shell', collide: 'plaster', kind: 'wall', cover: true });
+    B.box('stucco', shx, top + 2.6, shz, 3.5, 0.16, 4.3, 0, { col: trimC, ao: 0, cls: 'detail', uvs: 3, bottom: true });
+    B.geo('stucco', domeG, shx, top + 2.76, shz, 0, 2.9, 1.15, 3.7, C('#f4f0e6'), { uScale: 4, vScale: 2, cls: 'shell' });
+    var fSH = K.faceFrame(shx, shz, 1, 0, 1.6, 0, 1, 0);
+    K.fq('door', fSH, -0.48, 0.48, top, top + 2.1, C('#3e5a48'), 0.02, [0, 0, 1, 0, 1, 1, 0, 1]);
+    K.fq('stucco', fSH, -0.6, 0.6, top + 2.1, top + 2.22, trimC, 0.04, null, 'detail');
+    [[-172.8, 19.4], [-165.4, 34.6]].forEach(function (q) {   // chimneys: a stack, a cap, a little tiled hood on four posts
+      B.box('aged', q[0], top, q[1], 0.7, 1.5, 0.7, 0, { col: wc, uvs: 3, cls: 'detail', collide: 'plaster', kind: 'wall' });
+      B.box('stucco', q[0], top + 1.5, q[1], 0.86, 0.08, 0.86, 0, { col: trimC, ao: 0, cls: 'detail' });
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (o) { B.box('stucco', q[0] + o[0] * 0.33, top + 1.58, q[1] + o[1] * 0.33, 0.08, 0.22, 0.08, 0, { col: trimC, ao: 0, cls: 'detail', noTop: true }); });
+      B.box('stucco', q[0], top + 1.8, q[1], 0.9, 0.05, 0.9, 0, { col: trimC, ao: 0, cls: 'detail', bottom: true });
+      B.geo('roof', K.hipGeo(0.9, 0.9, 0.28), q[0], top + 1.85, q[1], 0, 1, 1, 1, C('#ffffff'), { cls: 'detail' });
+    });
+    [[-181.2, 35.2, '#3f6b2c'], [-181.2, 18.8, '#4a7a34'], [-176.2, 35.2, '#c43d77'], [-166, 35.2, '#3f6b2c'], [-159, 35.2, '#4a7a34']].forEach(function (q) { K.planter(q[0], top, q[1], 0, { pot: true, hex: q[2] }); });
+    var qc = C('#efe5d2');
+    [[bx0, bz0, -1, -1], [bx1, bz0, 1, -1], [bx1, bz1, 1, 1], [bx0, bz1, -1, 1]].forEach(function (q) {
+      var X = q[0], Z = q[1], sx = q[2], sz = q[3];
+      for (var c = 0; c < 16; c++) {   // (the blocks stop short of the end shutters: 0.6 m in on the long faces, 0.45 m on the short)
+        var yb = y - 0.6 + c * 0.475, l1 = c % 2 ? 0.32 : 0.55, l2 = c % 2 ? 0.42 : 0.26;
+        B.box('stone', X + sx * (0.04 - l1) / 2, yb, Z + sz * 0.01, l1 + 0.04, 0.44, 0.06, 0, { col: qc, ao: 0, cls: 'detail', uvs: 1.5 });
+        B.box('stone', X + sx * 0.01, yb, Z - sz * (0.02 + l2) / 2, 0.06, 0.44, l2 - 0.02, 0, { col: qc, ao: 0, cls: 'detail', uvs: 1.5 });
+      }
+    });
+    // upper-floor windows and shutters (pale green) over the painted bays on all four faces, fanlights over the French doors
+    var fS = K.faceFrame(cx, cz, 1, 0, 0, (hz1 - hz0) / 2 + 0.2, 0, 1), fN = K.faceFrame(cx, cz, 1, 0, 0, -(hz1 - hz0) / 2 - 0.2, 0, -1);
+    var fE = K.faceFrame(cx, cz, 1, 0, (hx1 - hx0) / 2 + 0.2, 0, 1, 0), fW = K.faceFrame(cx, cz, 1, 0, -(hx1 - hx0) / 2 - 0.2, 0, -1, 0);
+    var Bz = RP.MapTex.BAY, UV = [0, 0, 1, 0, 1, 1, 0, 1];
+    [[fS, hx1 - hx0 + 0.4], [fN, hx1 - hx0 + 0.4], [fE, hz1 - hz0 + 0.4], [fW, hz1 - hz0 + 0.4]].forEach(function (FL) {
+      var F = FL[0], L = FL[1], sp = L / 7;
       for (i = 0; i < 7; i++) {
-        var u = -(hx1 - hx0 + 0.4) / 2 + sp * (i + 0.5), w0 = y + fh + 1.0, w1 = y + fh + 2.5;
+        var u = -L / 2 + sp * (i + 0.5), w0 = y + fh + 1.0, w1 = y + fh + 2.5;
         K.fq('window', F, u - Bz.hw * sp, u + Bz.hw * sp, w0, w1, C('#ffffff'), 0.035, UV);
         K.fq('louvre', F, u - (Bz.hw + Bz.sh + 0.012) * sp, u - (Bz.hw + 0.012) * sp, w0, w1, C('#7fa38a'), 0.05, UV); K.fq('louvre', F, u + (Bz.hw + 0.012) * sp, u + (Bz.hw + Bz.sh + 0.012) * sp, w0, w1, C('#7fa38a'), 0.05, UV);
       }
     });
     doors.forEach(function (d) { B.box('lamp', d, y + 2.7, hz1 + 0.21, 1.7, 0.6, 0.02, 0, { cls: 'flat' }); B.box('stone', d, y + 3.34, hz1 + 0.24, 2.3, 0.14, 0.1, 0, { col: C('#f4efe4'), cls: 'detail', ao: 0 }); });
+    // the ground floor: windows behind iron grilles in stone surrounds (bays 0, 2, 4, 6 front and back, 1 and 5 on the
+    // ends; the glass is on the outside only), and stone surrounds round the service door and the east door
+    var ironC = C('#2a2826');
+    function fb(F, u, y0, along, h, out, o, mat, col) {   // a box on a face: along it, h high, sticking out by out from o
+      var p = K.fp(F, u, y0, o + out / 2);
+      B.box(mat, p.x, y0, p.z, F.nz ? along : out, h, F.nz ? out : along, 0, { col: col, ao: 0, cls: 'detail' });
+    }
+    function gWin(F, u) {
+      var a = y + 0.95, b = y + 2.45;
+      K.fq('window', F, u - 0.5, u + 0.5, a, b, C('#ffffff'), 0.035, UV);
+      fb(F, u - 0.565, a - 0.06, 0.13, b - a + 0.06, 0.07, -0.01, 'stone', qc); fb(F, u + 0.565, a - 0.06, 0.13, b - a + 0.06, 0.07, -0.01, 'stone', qc);
+      fb(F, u, b, 1.3, 0.16, 0.09, -0.01, 'stone', qc); fb(F, u, a - 0.15, 1.5, 0.1, 0.17, -0.01, 'stone', qc);
+      for (var k = 0; k < 5; k++) fb(F, u - 0.4 + k * 0.2, a, 0.026, b - a, 0.026, 0.07, 'metal', ironC);
+      fb(F, u, a + 0.42, 1.0, 0.026, 0.026, 0.07, 'metal', ironC); fb(F, u, b - 0.4, 1.0, 0.026, 0.026, 0.07, 'metal', ironC);
+    }
+    [[fS, hx1 - hx0 + 0.4, [0, 2, 4, 6]], [fN, hx1 - hx0 + 0.4, [0, 2, 4, 6]], [fE, hz1 - hz0 + 0.4, [1, 5]], [fW, hz1 - hz0 + 0.4, [1, 5]]].forEach(function (FL) {
+      FL[2].forEach(function (k) { gWin(FL[0], -FL[1] / 2 + FL[1] / 7 * (k + 0.5)); });
+    });
+    [[fN, (hx0 + hx1) / 2 + 164], [fE, 0]].forEach(function (D) {   // (the openings are 2.4 m wide and 2.4 m high)
+      fb(D[0], D[1] - 1.31, y - 0.1, 0.22, 2.5, 0.08, -0.01, 'stone', qc); fb(D[0], D[1] + 1.31, y - 0.1, 0.22, 2.5, 0.08, -0.01, 'stone', qc);
+      fb(D[0], D[1], y + 2.4, 2.86, 0.24, 0.1, -0.01, 'stone', qc);
+    });
     W.addZone({ x0: hx0, z0: hz0, x1: hx1, z1: hz1, y0: y - 1, y1: y + fh, indoor: true, name: 'villa' });
     // ---- inside the house. The collision boxes are the same four pieces of furniture as before (desk, shelves,
     // sofa, cabinet: all cover); what is drawn is now a room.
