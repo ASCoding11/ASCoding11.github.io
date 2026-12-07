@@ -35,6 +35,31 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Again from the Crown gate': 'Otra vez desde la puerta de la Corona', 'Start at the Crown gate · 3,000 m': 'Empezar en la puerta de la Corona · 3.000 m',
   'Back to the Lodestar': 'Volver a la Estrella Guía', 'Back to the Crown': 'Volver a la Corona', 'Restart from the Crown gate': 'Empezar de nuevo desde la puerta de la Corona',
   'The Crown and its gate, 3000 m': 'La Corona y su puerta, 3000 m',
+  // above the Lodestar (6000 – 11000 m)
+  'Comet Wake': 'Estela de Cometas', 'The Glass Garden': 'El Jardín de Cristal', 'The Iron Moon': 'La Luna de Hierro', 'Clockwork Heights': 'Las Alturas de Relojería',
+  'The Lantern Sea': 'El Mar de Farolillos', 'The Squall': 'La Borrasca', 'The Sky Docks': 'Los Muelles del Cielo', 'Weightless': 'Ingravidez',
+  'The Prism Stair': 'La Escalera de Prismas', 'The Zenith': 'El Cenit', 'Zenith': 'Cenit',
+  'Ride the comets across. Comet ice cracks under you.': 'Cruza montado en los cometas. El hielo de cometa se agrieta bajo tus pies.',
+  'Blooms light up in turn. Step on the lit ones.': 'Las flores se encienden por turnos. Pisa las que están encendidas.',
+  'Heavy gravity: short, low jumps. Forge vents lift you.': 'Gravedad pesada: saltos cortos y bajos. Las bocas de la fragua te levantan.',
+  'Ride the turning hands and swinging weights.': 'Súbete a las agujas que giran y a las pesas que se balancean.',
+  'Ride the lantern boats. Lanterns sink under you.': 'Sube a los botes de farolillos. Los farolillos se hunden bajo tus pies.',
+  'Belts, barges, cannons and airships.': 'Cintas, barcazas, cañones y dirigibles.',
+  'Almost no gravity: long, floating jumps.': 'Casi sin gravedad: saltos largos y flotantes.',
+  'Glyphs, blooms and discs, one after another.': 'Glifos, flores y discos, uno tras otro.',
+  'The last 500 m. The Zenith is waiting at the top.': 'Los últimos 500 m. El Cenit te espera arriba.',
+  '6000 m': '6000 m', '11000 m · the top': '11000 m · la cima',
+  '6,100 m': '6.100 m', '6,300 m': '6.300 m', '6,600 m': '6.600 m', '6,800 m': '6.800 m', '7,100 m': '7.100 m', '7,300 m': '7.300 m', '7,600 m': '7.600 m',
+  '7,800 m': '7.800 m', '8,100 m': '8.100 m', '8,300 m': '8.300 m', '8,570 m': '8.570 m', '8,700 m': '8.700 m', '8,880 m': '8.880 m', '9,160 m': '9.160 m',
+  '9,360 m': '9.360 m', '9,600 m': '9.600 m', '9,800 m': '9.800 m', '10,100 m': '10.100 m', '10,300 m': '10.300 m', '10,630 m': '10.630 m', '10,800 m': '10.800 m',
+  'The climb to the Zenith is timed from here.': 'La subida hasta el Cenit se cronometra desde aquí.',
+  'The climb goes on: 5000 metres more to the Zenith, timed from here.': 'La subida sigue: 5000 metros más hasta el Cenit, cronometrados desde aquí.',
+  '{n} reached the Zenith in {t}!': '¡{n} llegó al Cenit en {t}!', 'You reached the Zenith': 'Llegaste al Cenit',
+  'A new best time from the Lodestar.': 'Un nuevo mejor tiempo desde la Estrella Guía.', 'Best time from the Lodestar {t}.': 'Mejor tiempo desde la Estrella Guía: {t}.',
+  '11000 metres, the top of everything. The time is from the Lodestar to here.': '11000 metros, la cima de todo. El tiempo cuenta desde la Estrella Guía hasta aquí.',
+  'The Lodestar at {t}.': 'La Estrella Guía en {t}.', 'The Lodestar, 6000 m': 'La Estrella Guía, 6000 m',
+  'Back to the Zenith': 'Volver al Cenit', 'Start at the Lodestar · 6,000 m': 'Empezar en la Estrella Guía · 6.000 m',
+  'Restart from the Lodestar': 'Empezar de nuevo desde la Estrella Guía', 'Again from the Lodestar': 'Otra vez desde la Estrella Guía',
   // HUD
   'Run': 'Partida', 'Best': 'Récord', 'Time': 'Tiempo', 'Room': 'Sala', 'Room {r}': 'Sala {r}', 'Public room': 'Sala pública',
   'Click to look around': 'Haz clic para mirar', 'Hold to restart from the bottom': 'Mantén para empezar desde abajo',
@@ -53,8 +78,8 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Up is the only way. Good luck.': 'El único camino es hacia arriba. ¡Suerte!',
   'Secret found: {n}': 'Secreto encontrado: {n}', 'the staff lift': 'el montacargas del personal', 'the service elevator': 'el ascensor de servicio', 'the hidden updraft': 'la corriente escondida',
   // menu
-  "One way to go, and it's six thousand metres. Climb a junkyard, a pile of giant lost things and the clouds to the edge of space, then through the aurora, a storm, a sky town and orbit to the Crown. Its gate opens on another world: out of a pit by a black river, and up through a sky of spells to the Lodestar. Miss a jump and you fall.":
-    "Hay un solo camino, y mide seis mil metros. Trepa un depósito de chatarra, una montaña de cosas perdidas gigantes y las nubes hasta el borde del espacio; después sigue por la aurora, una tormenta, un pueblo en el cielo y la órbita hasta la Corona. Su puerta se abre a otro mundo: sal de un pozo junto a un río negro y sube por un cielo de hechizos hasta la Estrella Guía. Si fallas un salto, te caes.",
+  "One way to go, and it's eleven thousand metres. Climb a junkyard, a pile of giant lost things and the clouds to the edge of space, then through the aurora, a storm, a sky town and orbit to the Crown. Its gate opens on another world: out of a pit by a black river, and up through a sky of spells to the Lodestar, then on past comets, glass gardens, an iron moon and a clockwork sky to the Zenith. Miss a jump and you fall.":
+    "Hay un solo camino, y mide once mil metros. Trepa un depósito de chatarra, una montaña de cosas perdidas gigantes y las nubes hasta el borde del espacio; después sigue por la aurora, una tormenta, un pueblo en el cielo y la órbita hasta la Corona. Su puerta se abre a otro mundo: sal de un pozo junto a un río negro y sube por un cielo de hechizos hasta la Estrella Guía, y de ahí sigue entre cometas, jardines de cristal, una luna de hierro y un cielo de relojería hasta el Cenit. Si fallas un salto, te caes.",
   'Start climbing': 'Empezar a subir', 'Back to the top': 'Volver arriba', 'Keep climbing · {h} m': 'Seguir subiendo · {h} m', 'New run from the bottom': 'Nueva partida desde abajo',
   'Best height': 'Altura récord',
   "On a phone: left stick to move, drag anywhere else to look. Hold Slow while you're in the air to steer in slow motion. The eye button switches to first person. Turn it sideways for the best view.":
@@ -64,8 +89,8 @@ if (window.BackRoomLang) BackRoomLang.add({
     'Hasta 12 escaladores por sala. Cada uno sube su propia partida; se ven entre todos y hay una tabla en vivo de quién va más alto. Tu partida viene contigo.',
   'Move': 'Moverse', 'Space': 'Espacio', 'Sprint (jumps farther)': 'Correr (saltas más lejos)', 'Hold in the air: slow motion': 'Mantén en el aire: cámara lenta',
   'First / third person': 'Primera / tercera persona', 'Mouse': 'Mouse', 'Look, wheel to zoom': 'Mirar, rueda para el zoom', 'Hold to restart': 'Mantén para reiniciar',
-  "Standing jumps are short, running jumps go farther and sprinting jumps go farthest. Jump just as you run off an edge, or a moment after. Hold slow motion while you're in the air to get more time to steer a landing; the clock keeps running at full speed, so it costs you time. Your run is saved where you are, so you can stop and come back. There's one checkpoint: once you've reached the Crown, you can start at its gate.":
-    "Los saltos sin carrera son cortos, corriendo llegas más lejos y a toda velocidad, todavía más. Salta justo cuando sales de un borde, o un instante después. Mantén la cámara lenta en el aire para tener más tiempo de apuntar el aterrizaje; el reloj sigue a velocidad normal, así que te cuesta tiempo. Tu partida se guarda donde estés, así que puedes parar y volver. Hay un solo punto de control: cuando llegaste a la Corona, puedes empezar en su puerta.",
+  "Standing jumps are short, running jumps go farther and sprinting jumps go farthest. Jump just as you run off an edge, or a moment after. Hold slow motion while you're in the air to get more time to steer a landing; the clock keeps running at full speed, so it costs you time. Your run is saved where you are, so you can stop and come back. There are two checkpoints: once you've reached the Crown you can start at its gate, and once you've reached the Lodestar you can start there.":
+    "Los saltos sin carrera son cortos, corriendo llegas más lejos y a toda velocidad, todavía más. Salta justo cuando sales de un borde, o un instante después. Mantén la cámara lenta en el aire para tener más tiempo de apuntar el aterrizaje; el reloj sigue a velocidad normal, así que te cuesta tiempo. Tu partida se guarda donde estés, así que puedes parar y volver. Hay dos puntos de control: cuando llegaste a la Corona puedes empezar en su puerta, y cuando llegaste a la Estrella Guía puedes empezar allí.",
   'Advertisement': 'Publicidad',
   // pause, settings, win
   'Paused': 'En pausa', 'Your run is saved.': 'Tu partida está guardada.', 'Keep climbing': 'Seguir subiendo', 'Copy invite link': 'Copiar enlace de invitación',

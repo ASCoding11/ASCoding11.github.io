@@ -94,6 +94,9 @@ details[open] summary::before{content:'− '}
 .recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
 .recs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .recs.four .rec b{font-size:17px}
+.recs.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.recs.five .rec b{font-size:15px}
+@media (max-width:560px){.recs.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:420px){.recs.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rec{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between}
 .rec b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -121,6 +124,8 @@ details[open] summary::before{content:'− '}
 #bar .mile{position:absolute;left:-5px;right:-5px;height:3px;margin-bottom:-1px;border-radius:2px;background:#ffd36b;box-shadow:0 0 6px #ffd36b}
 #bar .mile.gate{background:#c9b4ff;box-shadow:0 0 7px #a98bff}
 #bar .tick.gate{color:#e2d6ff}
+#bar .tick.low{font-size:0}   /* (the zones under the old summit are too close together on a bar to 11,000 m: just their marks) */
+#bar .mile.lode{background:#9fd6ff;box-shadow:0 0 7px #7fc0ff}
 .btn.gaterun{white-space:normal;line-height:1.2;text-align:center;border-color:rgba(201,180,255,.55);background:linear-gradient(180deg,rgba(150,120,255,.28),rgba(90,60,200,.22))}
 /* the flash going through the gate, and going under in the river */
 #gateFx{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(240,235,255,.95),rgba(170,140,255,.75) 45%,rgba(60,40,140,.6) 100%)}
@@ -293,19 +298,21 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   <section id="menu" class="overlay">
     <div class="menu-wrap">
       <div class="logo"><span>UPDRAFT</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 12h5v10h6V12h5z" fill="#ffb347"/></svg></div>
-      <p class="tag">One way to go, and it's six thousand metres. Climb a junkyard, a pile of giant lost things and the clouds to the edge of space, then through the aurora, a storm, a sky town and orbit to the Crown. Its gate opens on another world: out of a pit by a black river, and up through a sky of spells to the Lodestar. Miss a jump and you fall.</p>
+      <p class="tag">One way to go, and it's eleven thousand metres. Climb a junkyard, a pile of giant lost things and the clouds to the edge of space, then through the aurora, a storm, a sky town and orbit to the Crown. Its gate opens on another world: out of a pit by a black river, and up through a sky of spells to the Lodestar, then on past comets, glass gardens, an iron moon and a clockwork sky to the Zenith. Miss a jump and you fall.</p>
       <div class="menu-cols">
         <div class="card">
           <div class="stack">
             <button class="btn go big" id="play" type="button">Start climbing</button>
             <button class="btn" id="newRun" type="button" hidden>New run from the bottom</button>
             <button class="btn gaterun" id="gateRun" type="button" hidden>Start at the Crown gate · 3,000 m</button>
+            <button class="btn gaterun" id="lodeRun" type="button" hidden>Start at the Lodestar · 6,000 m</button>
           </div>
           <div class="recs">
             <div class="rec"><small>Best height</small><b id="recH">0 m</b></div>
             <div class="rec"><small>Old summit</small><b id="recT">–</b></div>
             <div class="rec"><small>The Crown</small><b id="recW">–</b></div>
             <div class="rec" id="recLBox" hidden><small>Lodestar</small><b id="recL">–</b></div>
+            <div class="rec" id="recZBox" hidden><small>Zenith</small><b id="recZ">–</b></div>
           </div>
           <div class="menu-btns">
             <button class="btn" id="keysMenu" type="button">Controls</button>
@@ -335,7 +342,7 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
               <div><dt data-kb="restart">R</dt><dd>Hold to restart</dd></div>
               <div><dt>Esc</dt><dd>Pause</dd></div>
             </dl>
-            <p class="note">Standing jumps are short, running jumps go farther and sprinting jumps go farthest. Jump just as you run off an edge, or a moment after. Hold slow motion while you're in the air to get more time to steer a landing; the clock keeps running at full speed, so it costs you time. Your run is saved where you are, so you can stop and come back. There's one checkpoint: once you've reached the Crown, you can start at its gate.</p>
+            <p class="note">Standing jumps are short, running jumps go farther and sprinting jumps go farthest. Jump just as you run off an edge, or a moment after. Hold slow motion while you're in the air to get more time to steer a landing; the clock keeps running at full speed, so it costs you time. Your run is saved where you are, so you can stop and come back. There are two checkpoints: once you've reached the Crown you can start at its gate, and once you've reached the Lodestar you can start there.</p>
           </details>
           <div class="adbox" id="adMenu" hidden><span class="ad-lbl">Advertisement</span><ins class="adsbygoogle"></ins></div>
         </div>
@@ -357,6 +364,7 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
         </div>
         <button class="btn" id="restartBtn" type="button">Restart from the bottom</button>
         <button class="btn" id="gatePause" type="button" hidden>Restart from the Crown gate</button>
+        <button class="btn" id="lodePause" type="button" hidden>Restart from the Lodestar</button>
         <button class="btn" id="leave" type="button">Main menu</button>
       </div>
     </div>
@@ -398,6 +406,7 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
         <button class="btn go big" id="winStay" type="button">Look around up here</button>
         <button class="btn" id="winSpec" type="button" hidden>Watch the others climb</button>
         <button class="btn" id="winGate" type="button" hidden>Again from the Crown gate</button>
+        <button class="btn" id="winLode" type="button" hidden>Again from the Lodestar</button>
         <button class="btn" id="winNew" type="button">New run from the bottom</button>
         <button class="btn" id="winMenu" type="button">Main menu</button>
       </div>
@@ -444,6 +453,8 @@ const TAU=Math.PI*2;
 // DIM_Y and nothing in the second is below it, so a height says which side of the gate a climber is on (dimAt). A fall on
 // the far side ends in the black river at RIVER_Y (the page sets you back on the bank). TOP3: the Lodestar, the new top.
 const DIM_Y=3004,RIVER_Y=3005.5,TOP3=6000;
+// TOP4: the Zenith, the top of the 5000 m added above the Lodestar (still on the far side of the gate).
+const TOP4=11000;
 function dimAt(y){return y>=DIM_Y?1:0}
 function angDiff(a,b){let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d}
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -484,7 +495,7 @@ function footHit(c,x,z,rad){
 //  World: static colliders in a grid of 8 m cells, plus moving ones checked every step.
 // ---------------------------------------------------------------------
 const CELL=8;
-function cellKey(i,j,k){return((i+600)*1200+(j+40))*1200+(k+600)}
+function cellKey(i,j,k){return((i+600)*2000+(j+40))*1200+(k+600)}   // (j: up to 1960 cells, 15,600 m)
 function World(course){
   const W={cols:course.cols,stat:[],dyn:[],fans:course.fans,grid:new Map(),t:0,stamp:1,ev:[],course,winds:course.winds||[],blink:[],
     dynBy:[[],[]],only:-1,grow:[],rolls:[]};   // dynBy: moving pieces this side of the Crown's gate and the other side; only: just update one side (-1: both)
@@ -818,7 +829,19 @@ const ZONES=[
   {name:"The Hound's Gate",y0:4000,y1:4500,rho:[26,34],intro:'Ride the great wheel. Cross the slope between boulders.'},
   {name:'The Runestones',y0:4500,y1:5000,rho:[30,26],intro:'Step on a glowing glyph and it carries you to its twin.'},
   {name:'The Spellworks',y0:5000,y1:5500,rho:[26,32],intro:'Crystal discs grow and shrink. Cross while they are full.'},
-  {name:'The Orrery',y0:5500,y1:6000,rho:[30,16],intro:'Moons circle planets. Everything at once, up to the Lodestar.'}
+  {name:'The Orrery',y0:5500,y1:6000,rho:[30,16],intro:'Moons circle planets. Everything at once, up to the Lodestar.'},
+  // Above the Lodestar: 5000 m more, straight up from it on the same side of the gate (y0 is just over 6000 so the
+  // Lodestar itself stays in the Orrery).
+  {name:'Comet Wake',y0:6000.4,y1:6500,rho:[18,30],intro:'Ride the comets across. Comet ice cracks under you.'},
+  {name:'The Glass Garden',y0:6500,y1:7000,rho:[30,26],intro:'Blooms light up in turn. Step on the lit ones.'},
+  {name:'The Iron Moon',y0:7000,y1:7500,rho:[26,32],g:1.35,intro:'Heavy gravity: short, low jumps. Forge vents lift you.'},
+  {name:'Clockwork Heights',y0:7500,y1:8000,rho:[32,26],intro:'Ride the turning hands and swinging weights.'},
+  {name:'The Lantern Sea',y0:8000,y1:8500,rho:[26,34],intro:'Ride the lantern boats. Lanterns sink under you.'},
+  {name:'The Squall',y0:8500,y1:9000,rho:[34,28],intro:'Wind gusts push you in the air. Wait for the calm.'},
+  {name:'The Sky Docks',y0:9000,y1:9500,rho:[28,34],intro:'Belts, barges, cannons and airships.'},
+  {name:'Weightless',y0:9500,y1:10000,rho:[34,26],g:.42,intro:'Almost no gravity: long, floating jumps.'},
+  {name:'The Prism Stair',y0:10000,y1:10500,rho:[26,30],intro:'Glyphs, blooms and discs, one after another.'},
+  {name:'The Zenith',y0:10500,y1:11000,rho:[30,18],intro:'The last 500 m. The Zenith is waiting at the top.'}
 ];
 const SUMMIT=1000;   // the old summit (a milestone now; its `summit` stat is still the time to here)
 const TOP=3000;      // the Crown: the top of the first 3000 m, and the gate to the rest
@@ -866,8 +889,8 @@ function build(seed){
   const rr=(a,b)=>a+(b-a)*rnd(),pick=a=>a[Math.floor(rnd()*a.length)];
   const cols=[],deco=[],path=[],fans=[],signs=[],secrets={};   // secrets: the staff lift, the service elevator and the hidden updraft (see the page script)
   const K={last:null,h:0,flow:true,maxFrac:.62};   // the first zone teaches: no jump past 62% of a sprint jump (zone 2 on allows 80%)
-  function add(o){const c=mk(o);c.zone=zoneAt(c.y1);if(K.nz)c.nz=1;if(K.nw){c.nw=1;c.dim=K.dim}cols.push(c);return c}
-  function dec(o){if(K.nz)o.nz=1;if(K.nw){o.nw=1;o.dim=K.dim}deco.push(o);return o}
+  function add(o){const c=mk(o);c.zone=zoneAt(c.y1);if(K.nz)c.nz=1;if(K.nw){c.nw=1;c.dim=K.dim}if(K.nx)c.nx=1;cols.push(c);return c}
+  function dec(o){if(K.nz)o.nz=1;if(K.nw){o.nw=1;o.dim=K.dim}if(K.nx)o.nx=1;deco.push(o);return o}
   // Every path platform is pulled in toward the one before if the jump would be longer than this
   // zone allows (a safety net under the scripts; the checker and the bot do the real testing).
   function onPath(c){
@@ -1934,6 +1957,384 @@ function build(seed){
     for(let i=cols.length-1;i>=0;i--)if(bad.has(cols[i]))cols.splice(i,1);
   }
   K.nw=0;
+  // =====================================================================================================
+  //  Above the Lodestar (6000 – 11000 m). Added later again, the same way as the two climbs before it: built after
+  //  everything above, from the same random numbers carrying on, with every new piece marked `nx` (and, like all of
+  //  the far side of the gate, `nw` and `dim` 1), so nothing at or below the Lodestar moves. It carries straight on
+  //  up from the Lodestar through ten zones of 500 m to the Zenith at 11000 m. Each zone has its own look and puts
+  //  the climb's tricks together in its own way, and two change gravity: heavy in the Iron Moon (short, low jumps)
+  //  and very light in Weightless. The Lodestar is a checkpoint (the page's "Start at the Lodestar"); a missed jump
+  //  up here falls until something catches you, like everywhere else.
+  // =====================================================================================================
+  const nx0={signs:signs.length,winds:winds.length,fans:fans.length},lodeStar=path.find(c=>c.summit===3);
+  K.nx=1;K.nw=1;K.dim=1;K.maxFrac=.85;K.flow=true;K.g=undefined;
+  for(const s of signs)if(s.text==='The Lodestar')s.sub='6000 m';   // (not the top any more)
+  // jump sizes with the gravity where you land (or where you leave, if that's stronger)
+  const gHere=dh=>{const g=Math.max(gAt(top()+.01),gAt(top()+dh+.01));return g===1?undefined:g};
+  // (a step up is kept well under the top of a jump in that gravity, so near a zone with different gravity it's lower)
+  function capDh(dh){const g=gHere(dh)||1;return Math.min(dh,C.APEX/g-.45)}
+  // A zone's run of ordinary platforms, up to `until`. Jumps are sized for the stronger of the gravity where they start,
+  // where they land and the zone's own (so the first few, still in the zone below, aren't sized for its gravity).
+  function zfill(menu,make,f,dh0,dh1,until){const zg=ZONES[zoneAt(until-1)].g||1;
+    while(top()<until){let dh=capDh(rr(dh0,dh1));if(zg>1)dh=Math.min(dh,C.APEX/zg-.45);const g=Math.max(gHere(dh)||1,zg);K.g=g===1?undefined:g;make(pickW(menu),rr(f[0],f[1])*reach(dh,0,K.g),dh,rr(-.4,.4))}K.g=undefined}
+  {
+    // Leave the Lodestar where the star steps under its edge are lowest (so nothing new hangs over them), between
+    // two of the spires round it, and head out past the steps' ring before the route starts to circle again.
+    const steps=path.filter(c=>c.v==='starstep');let bestA=0,bh=1e9;
+    for(let i=0;i<8;i++){const a=(i+.5)/8*TAU+.2;let h=-1e9;for(const q of steps)if(Math.abs(angDiff(Math.atan2(q.x,q.z),a))<.5)h=Math.max(h,q.y1);if(h<bh){bh=h;bestA=a}}
+    K.h=bestA;K.flow=false;
+  }
+  // ===================== Zone 17: Comet Wake (6000 – 6500 m) =====================
+  // Out past the Lodestar into a stream of comets: icy comet heads, floes and shards of ice, long tails to walk, comets
+  // that streak along the route from one ledge to the next and back, and comet ice that cracks under you.
+  const comet=r=>({t:'cyl',r:r||rr(1.3,1.8),h:1.4,v:'comet',col:pick(['#8fa4b8','#9aaec4','#7f93a8']),surf:'ice'});
+  go(comet(1.7),1.4,.5,0);go(comet(1.7),1.6,.6,0);go(comet(1.8),1.6,.7,.25);K.flow=true;
+  function z17(kind,g,dh,tn){
+    if(kind==='comet')return go(comet(),g,dh,tn);
+    if(kind==='floe')return go({t:'box',w:rr(1.8,2.6),d:rr(2,3),h:.5,yawOff:rr(-.5,.5),v:'cfloe',col:pick(['#cfe8ff','#bfe0f8','#d8f0ff']),surf:'ice'},g,dh,tn);
+    if(kind==='shard')return go({t:'box',w:1.3,d:1.3,h:1.6,yawOff:rr(-.7,.7),v:'mshard',col:pick(['#9ff4ff','#cfe6ff','#a8ffe0']),surf:'glass'},g,dh,tn);
+    if(kind==='tail')return go({t:'box',w:.8,d:rr(4,5.5),h:.3,v:'ctail',col:'#bfe6ff',surf:'ice'},g*.9,Math.min(dh,.9),tn*.5);
+  }
+  const Z17=[[3,'comet'],[1.6,'floe'],[1,'shard'],[.9,'tail']];
+  const fill17=u=>zfill(Z17,z17,diff(.52,.72,.6,.82),.5,1.2,u);
+  // A comet: it waits by one ledge, then streaks along the route `dist` m to beside the next one, `rise` m higher,
+  // waits there and streaks back. Board it at the near end and step off at the far end.
+  function cometRide(dist,rise){
+    K.flow=false;
+    const c=go({t:'cyl',r:1.6,h:1,v:'cshuttle',col:'#e6f6ff',surf:'ice',fixed:1},1.2,.5,0);
+    const ux=Math.sin(K.h),uz=Math.cos(K.h);
+    setDyn(c,{type:'line',dx:ux*dist,dy:rise,dz:uz*dist,T:Math.round(dist*.9+6),dw:.26,ph:rr(0,1)});
+    K.last=anchor(c.x+ux*dist,c.y1+rise,c.z+uz*dist);
+    const n=go(comet(1.9),1.2+1.6,.7,0);n.rest=1;K.flow=true;return n;   // (1.2 m past the comet's edge)
+  }
+  // cracking comet ice: it gives way a moment after you land on it (and comes back a few seconds later)
+  function iceRun(n){for(let i=0;i<n;i++)go({t:'box',w:1.5,d:1.5,h:.45,v:'icef',col:'#d9f1ff',surf:'ice',kind:'fragile'},rr(.9,1.4),rr(.5,.9),rr(-.4,.4));return go(comet(1.8),1.2,.5,0)}
+  fill17(6024);cometRide(18,6);
+  fill17(6060);iceRun(4);
+  fill17(6100);restDeck({v:'cfloe',col:'#cfe8ff',surf:'ice'},'Comet Wake','6,100 m');
+  fill17(6140);cometRide(20,7);
+  fill17(6180);switchback(5,()=>comet(rr(1.2,1.45)),'tramp');
+  fill17(6220);iceRun(5);
+  fill17(6260);cometRide(22,8);
+  fill17(6300);restDeck({v:'cfloe',col:'#cfe8ff',surf:'ice'},'Comet Wake','6,300 m');
+  fill17(6340);cometRide(20,6);iceRun(4);
+  fill17(6400);cometRide(24,9);
+  fill17(6440);iceRun(5);
+  fill17(6494);restDeck({v:'petal',col:'#ffb8e0',surf:'glass'},'The Glass Garden','next stop');
+
+  // ===================== Zone 18: The Glass Garden (6500 – 7000 m) =====================
+  // A garden of glass among the stars: flower heads, leaves to walk up, glass bulbs and panes, blooms that light up in
+  // turn (a dark one can't be stood on) and dewdrop discs that swell and shrink on a beat.
+  const petal=r=>({t:'cyl',r:r||rr(1.4,1.9),h:.5,v:'petal',col:pick(['#ffb8e0','#e2b8ff','#fff0f8','#ffd0a8']),surf:'glass'});
+  function z18(kind,g,dh,tn){
+    if(kind==='petal')return go(petal(),g,dh,tn);
+    if(kind==='bulb')return go({t:'cyl',r:rr(1.1,1.4),h:1.6,v:'gbulb',col:pick(['#9ff4c8','#a8e0ff','#ffe6a0']),surf:'glass'},g,dh,tn);
+    if(kind==='pane')return go({t:'box',w:rr(1.9,2.5),d:rr(2,2.8),h:.3,yawOff:rr(-.5,.5),v:'gpane',col:pick(['#bff0e0','#d8e8ff','#f0d8ff']),surf:'glass'},g,dh,tn);
+    if(kind==='leaf')return go({t:'box',w:.9,d:rr(4.5,6),h:.2,sl:rr(.1,.18),v:'leaf',col:pick(['#5fd68a','#7be0a0','#4ac07a']),surf:'glass'},g*.9,Math.min(dh,.9),tn*.5);
+  }
+  const Z18=[[3,'petal'],[1.3,'bulb'],[1.5,'pane'],[1,'leaf']];
+  const fill18=u=>zfill(Z18,z18,diff(.52,.72,.6,.82),.5,1.2,u);
+  // blooms that light up in turn: each lit for 70% of a beat of T s, the next half a beat later (so two in a row are
+  // lit together a fifth of every beat), then a flower head to stand on
+  function bloomRun(n,T){
+    for(let i=0;i<n;i++){const c=go({t:'box',w:2.3,d:2.3,h:.3,v:'bloom',col:['#ff9ad8','#9ff4ff','#ffe08a'][i%3],surf:'glass',kind:'blink'},rr(.36,.48)*reach(.6),.6,rr(-.3,.3));c.blink={T,on:.7,ph:-((i*.5)%1)}}
+    return go(petal(2.3),rr(.36,.46)*reach(.7),.7,0);
+  }
+  // dewdrops: discs that swell and shrink on a beat, each a third of a beat after the one before
+  function dewRun(n,T,f,after){
+    for(let i=0;i<n;i++){const c=go({t:'cyl',r:1.9,h:.4,v:'disc',col:['#bff8ff','#d8ffe8','#ffe8f4'][i%3],surf:'glass',kind:'grow'},rr(f?f[0]:.42,f?f[1]:.55)*reach(.5),.5,rr(-.3,.3));c.r0=c.r;c.grow={T,on:.6,e:.1,lo:0,ph:((-i/3)%1+1)%1}}
+    return go(after||petal(2.2),rr(.42,.52)*reach(.5),.5,0);
+  }
+  function leafRun(n){for(let i=0;i<n;i++)go({t:'box',w:.95,d:rr(5,6.5),h:.2,sl:rr(.14,.22),v:'leaf',col:['#5fd68a','#7be0a0','#4ac07a'][i%3],surf:'glass'},rr(.32,.45)*reach(.8),.8,rr(-.25,.25))}
+  fill18(6524);bloomRun(4,4.6);
+  fill18(6560);leafRun(5);
+  fill18(6600);restDeck({v:'gpane',col:'#d8e8ff',surf:'glass'},'The Glass Garden','6,600 m');
+  fill18(6636);dewRun(3,6);
+  fill18(6672);bloomRun(5,4.4);
+  fill18(6710);switchback(5,()=>petal(rr(1.3,1.5)),'mushroom');
+  fill18(6750);dewRun(4,5.8,[.5,.6]);
+  fill18(6800);restDeck({v:'gpane',col:'#d8e8ff',surf:'glass'},'The Glass Garden','6,800 m');
+  fill18(6836);bloomRun(6,4.2);
+  fill18(6876);leafRun(4);dewRun(4,5.4,[.52,.64]);
+  fill18(6930);bloomRun(4,4);fill18(6950);bloomRun(5,4);
+  fill18(6994);restDeck({v:'iron',col:'#4a4e58',surf:'metal'},'The Iron Moon','next stop');
+
+  // ===================== Zone 19: The Iron Moon (7000 – 7500 m) =====================
+  // A moon of iron and old forges, with heavy gravity: every jump is shorter and lower, and you fall faster. Iron
+  // plates, ingots, great bolts, pistons that rise and fall, and forge vents that lift you on a beat.
+  const HEAVY=ZONES[18].g;
+  const iron=(w,d)=>({t:'box',w:w||rr(1.8,2.5),d:d||rr(2,2.8),h:.8,yawOff:rr(-.5,.5),v:'iron',col:pick(['#4a4e58','#555a64','#43474f']),surf:'metal'});
+  function z19(kind,g,dh,tn){
+    if(kind==='iron')return go(iron(),g,dh,tn);
+    if(kind==='ingot')return go({t:'box',w:rr(1.5,1.9),d:rr(2.4,3),h:.9,yawOff:rr(-.5,.5),v:'ingot',col:pick(['#6a6e78','#7a6a5a']),surf:'metal'},g,dh,tn);
+    if(kind==='bolt')return go({t:'cyl',r:rr(1.2,1.6),h:1.2,v:'bolt',col:pick(['#5a5e68','#666a74']),surf:'metal'},g,dh,tn);
+  }
+  const Z19=[[3,'iron'],[1.4,'ingot'],[1.6,'bolt']];
+  const fill19=u=>zfill(Z19,z19,diff(.52,.72,.6,.82),.3,.7,u);
+  // pistons: each rises 1.2 m and sinks again, a little after the one before, so a wave runs up them
+  function pistons(n){K.g=HEAVY;for(let i=0;i<n;i++){const c=go({t:'cyl',r:1.4,h:1.2,v:'piston',col:'#6a6e78',surf:'metal',fixed:1},rr(.7,.9),.5,rr(-.15,.15));setDyn(c,{type:'line',dx:0,dy:1.2,dz:0,T:4.4,dw:.22,ph:((-i*.14)%1+1)%1})}
+    const n2=go(iron(2.6,2.6),.9,1.3,0);K.g=undefined;return n2}
+  // a forge vent: like the Burning River's, on a slab of iron; with gravity this strong it lifts you more slowly
+  function forge(lift,T,on){K.g=HEAVY;const n=vent(lift,T,on);K.g=undefined;return n}
+  fill19(7024);forge(9,6,.6);
+  fill19(7060);pistons(5);
+  fill19(7100);restDeck({v:'iron',col:'#4a4e58',surf:'metal'},'The Iron Moon','7,100 m');
+  fill19(7136);forge(10,6,.6);forge(9,6,.6);
+  fill19(7180);pistons(6);
+  fill19(7220);forge(11,6,.6);
+  fill19(7260);pistons(4);
+  fill19(7300);restDeck({v:'iron',col:'#4a4e58',surf:'metal'},'The Iron Moon','7,300 m');
+  fill19(7336);pistons(6);
+  fill19(7376);forge(10,5.5,.6);forge(10,5.5,.6);
+  fill19(7420);pistons(5);
+  fill19(7456);forge(12,6,.6);
+  fill19(7494);restDeck({v:'cogface',col:'#e8dcc0',surf:'stone'},'Clockwork Heights','next stop');
+
+  // ===================== Zone 20: Clockwork Heights (7500 – 8000 m) =====================
+  // A clock tower's insides adrift: clock faces, brass cogs and springs, clock hands that turn (ride one round and
+  // step off when it lines up), great swinging weights, and stairs of cogs that rise and fall.
+  const face=r=>({t:'cyl',r:r||rr(1.4,1.9),h:.45,v:'cogface',col:pick(['#e8dcc0','#f2e8d0','#dccfb0']),surf:'stone'});
+  function z20(kind,g,dh,tn){
+    if(kind==='face')return go(face(),g,dh,tn);
+    if(kind==='cog')return go({t:'cyl',r:rr(1.3,1.8),h:.45,v:'gear',col:pick(['#b58a3a','#9aa3ad','#c99a44']),surf:'metal'},g,dh,tn);
+    if(kind==='plate')return go({t:'box',w:rr(1.8,2.4),d:rr(2,2.8),h:.35,yawOff:rr(-.5,.5),v:'brass',col:pick(['#b58a3a','#a87c34']),surf:'metal'},g,dh,tn);
+    if(kind==='spring')return go({t:'cyl',r:rr(1.1,1.35),h:1.4,v:'spring',col:'#c9ced6',surf:'metal'},g,dh,tn);
+  }
+  const Z20=[[2.6,'face'],[2,'cog'],[1.4,'plate'],[1,'spring']];
+  const fill20=u=>zfill(Z20,z20,diff(.52,.72,.6,.82),.5,1.2,u);
+  // a clock hand turning about its middle: land on its near end as it lines up, step off the far end when it lines up again
+  function hand(len,spd){
+    K.flow=false;
+    const c=go({t:'box',w:1.7,d:len,h:.3,v:'clockhand',col:'#2b2f38',surf:'metal',fixed:1},1.15,.6,0);
+    setDyn(c,{type:'spin',w:spd});
+    const ux=Math.sin(K.h),uz=Math.cos(K.h);K.last=anchor(c.x+ux*len/2,c.y1,c.z+uz*len/2);
+    const n=go(face(2.2),1.15,.6,0);K.flow=true;return n;
+  }
+  // a great weight on a long rod, swinging along the route: ride it from one ledge to the other
+  function weight(){
+    const c=go({t:'box',w:2.2,d:2.4,h:.3,v:'pend',col:'#9aa3ad',surf:'metal',fixed:1},3.4,-.9,0);
+    const L=11,ux=Math.sin(K.h),uz=Math.cos(K.h);
+    setDyn(c,{type:'swing',ax:ux,az:uz,L,amp:.34,T:6.4,ph:rr(0,6),px:c.x,py:c.y1+L,pz:c.z});c.extra={rope:L,star:1};
+    return go(face(1.9),3.4,1,0);
+  }
+  // a stair of cogs that rise and fall 1.5 m one after another
+  function cogStair(n){for(let i=0;i<n;i++){const c=go({t:'box',w:2.2,d:1.8,h:.3,v:'wave',col:['#c99a44','#9aa3ad','#e8dcc0'][i%3],surf:'metal',fixed:1},rr(.9,1.15),.9,rr(-.15,.15));setDyn(c,{type:'line',dx:0,dy:1.5,dz:0,T:4.8,dw:.2,ph:((-i*.12)%1+1)%1})}
+    return go(face(2),1.1,2.2,0)}
+  fill20(7524);hand(10,.42);
+  fill20(7560);weight();
+  fill20(7600);restDeck({v:'brass',col:'#b58a3a',surf:'metal'},'Clockwork Heights','7,600 m');
+  fill20(7636);cogStair(7);
+  fill20(7676);hand(11,-.38);
+  fill20(7712);switchback(5,()=>face(rr(1.3,1.5)),'tramp');
+  fill20(7750);weight();hand(12,.36);
+  fill20(7800);restDeck({v:'brass',col:'#b58a3a',surf:'metal'},'Clockwork Heights','7,800 m');
+  fill20(7836);cogStair(8);
+  fill20(7876);hand(12,-.34);weight();
+  fill20(7930);hand(11,.4);
+  fill20(7994);restDeck({v:'ldeck',col:'#8a5a3a',surf:'wood'},'The Lantern Sea','next stop');
+
+  // ===================== Zone 21: The Lantern Sea (8000 – 8500 m) =====================
+  // A sea of floating paper lanterns at dusk: lantern boats ride currents along the route, paper lanterns sink while you
+  // stand on them, a great wheel turns, and decks and lantern posts float on the warm air.
+  const lant=r=>({t:'cyl',r:r||rr(1.15,1.4),h:1.3,v:'lantern',col:pick(['#ff9f5a','#ffcf6b','#ff7a8a','#ffb3e6']),surf:'cloth'});
+  function z21(kind,g,dh,tn){
+    if(kind==='lantern')return go(lant(),g,dh,tn);
+    if(kind==='deck')return go({t:'box',w:rr(2.2,2.8),d:rr(2.4,3.2),h:.45,yawOff:rr(-.4,.4),v:'ldeck',col:pick(['#8a5a3a','#7a4e32','#9a6440']),surf:'wood'},g,dh,tn);
+    if(kind==='post')return go({t:'cyl',r:rr(.9,1.1),h:1.6,v:'moor',col:'#5a3a2a',surf:'wood'},g,dh,tn);
+  }
+  const Z21=[[2.6,'lantern'],[2.2,'deck'],[1,'post']];
+  const fill21=u=>zfill(Z21,z21,diff(.52,.72,.6,.82),.5,1.2,u);
+  // paper lanterns that sink while you stand on them (and float back up once you're off): don't stop on one
+  function lanterns(n,rise){let c;for(let i=0;i<n;i++){c=go({t:'cyl',r:rr(1.3,1.55),h:.9,v:'lantern',col:pick(['#ffcf6b','#ff9f5a','#ffb3e6']),surf:'cloth'},rr(.42,.56)*reach(rise||.3),rise||rr(0,.3),rr(-.3,.3));setDyn(c,{type:'sink',rate:.3,rise:.9,max:2.4})}return go(lant(1.6),1.1,.4,0)}
+  fill21(8024);ferry(24,3,15);
+  fill21(8060);lanterns(4);
+  fill21(8100);restDeck({v:'ldeck',col:'#8a5a3a',surf:'wood'},'The Lantern Sea','8,100 m');
+  fill21(8136);wheel(9,6,40);
+  fill21(8176);ferry(26,3,16);
+  fill21(8214);switchback(5,()=>lant(rr(1.2,1.4)),'tramp');
+  fill21(8250);lanterns(5,.35);ferry(26,3,16);
+  fill21(8300);restDeck({v:'ldeck',col:'#8a5a3a',surf:'wood'},'The Lantern Sea','8,300 m');
+  fill21(8336);wheel(10,6,42);
+  fill21(8376);lanterns(5,.4);
+  fill21(8416);ferry(28,4,18);
+  fill21(8450);lanterns(4,.3);
+  fill21(8494);restDeck({v:'deck',col:'#59506e'},'The Squall','next stop');
+
+  // ===================== Zone 22: The Squall (8500 – 9000 m) =====================
+  // A violet storm far above the world: storm clouds, lightning rods, hailstones and weather vanes, turbine blades to
+  // ride, and gusts that blow one way for a couple of seconds at a time (each layer of air its own way; streaks warn
+  // you first). Gusts only push you in the air, and every jump here still makes it with a gust in your face.
+  for(let y=8504;y<9000;y+=rr(52,66)){const a=rr(0,TAU);winds.push({y0:y,y1:y+66,dx:Math.sin(a),dz:Math.cos(a),acc:9,T:rr(6.6,8.2),ph:rr(0,1),nx:1})}
+  for(let i=nx0.winds;i+1<winds.length;i++)winds[i].y1=winds[i+1].y0;
+  winds[winds.length-1].y1=9000;
+  const storm=r=>({t:'cyl',r:r||rr(1.6,2.6),h:.8,v:'storm',col:pick(['#6a5a88','#5e5078','#73649a']),surf:'cloud'});
+  function z22(kind,g,dh,tn){
+    if(kind==='storm')return go(storm(),g,dh,tn);
+    if(kind==='rod')return go({t:'cyl',r:rr(1.15,1.4),h:.3,v:'rod',col:'#8a929c',surf:'metal'},g,dh,tn);
+    if(kind==='hail')return go({t:'box',w:rr(1.5,1.9),d:rr(1.5,1.9),h:1.1,yawOff:rr(-.7,.7),v:'hail',col:'#e0d6f2',surf:'ice'},g,dh,tn);
+    if(kind==='vane')return go({t:'box',w:.75,d:rr(4,6),h:.3,v:'vane',col:'#8a6a9a',surf:'metal'},g*.9,dh,tn*.5);
+  }
+  const Z22=[[3,'storm'],[1.4,'rod'],[1.2,'hail'],[1,'vane']];
+  const fill22=u=>zfill(Z22,z22,diff(.4,.58,.46,.64),.5,1.2,u);
+  function blade(len,spd){
+    K.flow=false;
+    const c=go({t:'box',w:1.7,d:len,h:.3,v:'blade',col:'#e9edf2',surf:'metal',fixed:1},1.15,.6,0);
+    setDyn(c,{type:'spin',w:spd});c.extra={hub:'blade'};
+    const ux=Math.sin(K.h),uz=Math.cos(K.h);K.last=anchor(c.x+ux*len/2,c.y1,c.z+uz*len/2);
+    const n=go(storm(2.2),1.15,.6,0);K.flow=true;return n;
+  }
+  fill22(8528);blade(10,.42);
+  fill22(8570);restDeck({v:'deck',col:'#59506e'},'The Squall','8,570 m');
+  fill22(8610);switchback(4,()=>storm(rr(1.5,1.8)),'tramp');
+  fill22(8656);blade(11,-.38);
+  fill22(8700);restDeck({v:'deck',col:'#59506e'},'The Squall','8,700 m');
+  fill22(8740);for(let i=0;i<5;i++)go({t:'cyl',r:1.25,h:.3,v:'rod',col:'#8a929c',surf:'metal'},rr(.4,.55)*reach(.8),.8,rr(-.4,.4));
+  fill22(8790);blade(10,.45);
+  fill22(8836);blade(12,-.34);
+  fill22(8880);restDeck({v:'deck',col:'#59506e'},'The Squall','8,880 m');
+  fill22(8920);blade(11,.4);
+  fill22(8994);restDeck({v:'plank2',col:'#7a5a3a',surf:'wood'},'The Sky Docks','next stop');
+
+  // ===================== Zone 23: The Sky Docks (9000 – 9500 m) =====================
+  // A harbour for ships that sail between the stars, at night: decks and crates, conveyor belts, barges crossing the
+  // route, cannons that throw you over wide gaps, and airships that ferry you up.
+  const dk=(w,d)=>({t:'box',w:w||rr(2.4,3.2),d:d||rr(2.6,3.4),h:.5,v:'plank2',col:pick(['#7a5a3a','#6a4e34','#8a6440']),surf:'wood'});
+  function z23(kind,g,dh,tn){
+    if(kind==='deck')return go(dk(),g,dh,tn);
+    if(kind==='crate')return go({t:'box',w:1.7,d:1.7,h:1.7,yawOff:rr(-.5,.5),v:'crate2',col:pick(['#5a87a6','#8a6aa6','#6a9a8a']),surf:'wood'},g,dh,tn);
+    if(kind==='awning')return go({t:'box',w:rr(2.2,2.8),d:rr(2.4,3),h:.25,v:'awning',col:pick(['#3d4fb6','#7a3db6','#1f8a8a']),surf:'cloth'},g,dh,tn);
+    if(kind==='pontoon')return go({t:'cyl',r:rr(1.2,1.6),h:1,v:'pontoon',col:pick(['#c9ced6','#e6a23c']),surf:'metal'},g,dh,tn);
+  }
+  const Z23=[[3,'deck'],[1.4,'crate'],[1.3,'awning'],[1.2,'pontoon']];
+  // conveyor belts (like Skyport's), in a straight line with the deck at the end straight ahead of the last belt
+  function belts(dirs){K.flow=false;
+    for(const d of dirs){const c=go({t:'box',w:1.7,d:rr(7,9),h:.45,v:'belt',col:'#3a3f47',surf:'metal',fixed:1},d>0?rr(.8,1.1):.25,d>0?.6:.35,0);c.belt=[Math.sin(c.yaw)*BELT*d,Math.cos(c.yaw)*BELT*d];c.extra={belt:d}}
+    const n=go(dk(3,3),.25,.35,0);K.flow=true;return n}
+  const fill23=u=>zfill(Z23,z23,diff(.44,.66,.5,.74),.5,1.25,u);
+  fill23(9022);belts([1,1,-1]);
+  fill23(9058);traffic(3);
+  fill23(9090);cannon(11,3);
+  fill23(9120);blimp(20,9);
+  fill23(9160);restDeck(dk(5.5,5.5),'The Sky Docks','9,160 m');
+  fill23(9196);belts([-1,1,-1,1]);
+  fill23(9230);switchback(5,()=>dk(2.4,2.4),'tramp');
+  fill23(9262);traffic(4);
+  fill23(9294);cannon(13,4);
+  fill23(9326);blimp(24,11);
+  fill23(9360);restDeck(dk(5.5,5.5),'The Sky Docks','9,360 m');
+  fill23(9400);belts([1,-1,1]);cannon(12,3);
+  fill23(9440);traffic(4);
+  fill23(9470);cannon(13,2);
+  fill23(9494);restDeck({v:'module',col:'#e8ecf2',surf:'metal',t:'cyl',r:3},'Weightless','next stop');
+
+  // ===================== Zone 24: Weightless (9500 – 10000 m) =====================
+  // Almost no gravity: every jump floats a long way up and across. Bubbles of air, drifting rocks and station pods,
+  // long leaps, and planets with their moons going round.
+  const LIGHT=ZONES[23].g;
+  function z24(kind,g,dh,tn){
+    if(kind==='bubble')return go({t:'cyl',r:rr(1.4,2),h:.6,v:'bubble',col:pick(['#bfe8ff','#d8f8ff','#e8d8ff']),surf:'glass'},g,dh,tn);
+    if(kind==='rock')return go({t:'cyl',r:rr(1.3,2.2),h:1.3,v:'rock',col:pick(['#8d8a99','#7a7484','#9a9387']),surf:'stone'},g,dh,tn);
+    if(kind==='module')return go({t:'cyl',r:rr(1.3,1.7),h:1.6,v:'module',col:pick(['#e8ecf2','#d9dee6']),surf:'metal'},g,dh,tn);
+    if(kind==='debris')return go({t:'box',w:rr(1.4,2),d:rr(1.6,2.6),h:.5,yawOff:rr(-.8,.8),v:'debris',col:pick(['#9aa3ad','#b0846a','#c9ced6']),surf:'metal'},g,dh,tn);
+  }
+  const Z24=[[2.6,'bubble'],[2,'rock'],[1.4,'module'],[1.2,'debris']];
+  const fill24=u=>zfill(Z24,z24,diff(.48,.68,.54,.76),.6,2,u);
+  // long leaps: bubbles far apart that only this gravity gets you across
+  function leaps(n){for(let i=0;i<n;i++){const dh=capDh(rr(.8,2));K.g=gHere(dh);go({t:'cyl',r:rr(1.8,2.4),h:.6,v:'bubble',col:'#d8f8ff',surf:'glass'},rr(.62,.74)*reach(dh,0,K.g),dh,rr(-.35,.35))}K.g=undefined}
+  fill24(9526);leaps(5);
+  fill24(9560);planets();
+  fill24(9600);restDeck({v:'deck',col:'#8b97a6'},'Weightless','9,600 m');
+  fill24(9640);leaps(6);
+  fill24(9680);leaps(4);
+  fill24(9720);planets();
+  fill24(9760);leaps(6);
+  fill24(9800);restDeck({v:'deck',col:'#8b97a6'},'Weightless','9,800 m');
+  fill24(9840);planets();leaps(5);
+  fill24(9900);planets();
+  fill24(9940);leaps(6);
+  fill24(9990);restDeck({v:'prismslab',col:'#e8f0ff',surf:'glass'},'The Prism Stair','next stop');
+  // back into full gravity: a stair of small, close steps across the line, so a jump that starts floating and ends
+  // heavy still makes it
+  while(top()<10001.5)go({t:'cyl',r:1.7,h:.6,v:'bubble',col:'#e8d8ff',surf:'glass'},rr(.5,.8),.45,rr(-.2,.2));
+
+  // ===================== Zone 25: The Prism Stair (10000 – 10500 m) =====================
+  // A stair of light split into colours: prism slabs and crystals, warp glyphs that carry you to their twins, pulse
+  // prisms that blink in turn, and crystal discs that grow and shrink, often one straight after another.
+  const pslab=(w,d)=>({t:'box',w:w||rr(1.8,2.5),d:d||rr(2,2.8),h:.4,yawOff:rr(-.5,.5),v:'prismslab',col:pick(['#e8f0ff','#f0e8ff','#e8fff4']),surf:'glass'});
+  function z25(kind,g,dh,tn){
+    if(kind==='slab')return go(pslab(),g,dh,tn);
+    if(kind==='prism')return go({t:'box',w:1.45,d:1.45,h:1.8,yawOff:rr(-.7,.7),v:'prism',col:pick(['#ff9ad8','#9ff4ff','#ffe08a','#a8ffcf']),surf:'glass'},g,dh,tn);
+    if(kind==='star')return go({t:'cyl',r:rr(1.1,1.5),h:.5,v:'starp',col:pick(['#fff1b8','#cfe6ff','#ffd6f0']),surf:'glass'},g,dh,tn);
+  }
+  const Z25=[[3,'slab'],[1.4,'prism'],[1.4,'star']];
+  const fill25=u=>zfill(Z25,z25,diff(.54,.74,.62,.83),.5,1.2,u);
+  fill25(10024);glyph(12,5);
+  fill25(10060);bloomRun(5,4.4);
+  fill25(10100);restDeck({v:'prismslab',col:'#e8f0ff',surf:'glass'},'The Prism Stair','10,100 m');
+  fill25(10136);dewRun(4,5.6,[.5,.62],pslab(2.6,2.8));
+  fill25(10176);glyph(14,6,[.6,.72]);bloomRun(4,4.2);
+  fill25(10220);switchback(5,()=>({t:'cyl',r:rr(1.3,1.5),h:.5,v:'starp',col:'#cfe6ff',surf:'glass'}),'mushroom');
+  fill25(10260);dewRun(5,5.2,[.55,.66],pslab(2.6,2.8));glyph(14,5,[.62,.74]);
+  fill25(10300);restDeck({v:'prismslab',col:'#e8f0ff',surf:'glass'},'The Prism Stair','10,300 m');
+  fill25(10336);bloomRun(6,4.2);
+  fill25(10376);glyph(16,6,[.62,.76]);dewRun(4,5,[.55,.68],pslab(2.6,2.8));
+  fill25(10420);bloomRun(5,4);glyph(14,5,[.65,.78]);
+  fill25(10494);restDeck({v:'halostep',col:'#fff4d8',surf:'glass'},'The Zenith','last stretch');
+
+  // ===================== Zone 26: The Zenith (10500 – 11000 m) =====================
+  // White and gold at the top of everything: halo rings, gold plates and star platforms, then all of it at once (a
+  // comet, blooms, a clock hand and a weight, lantern boats, a cannon, planets, glyphs, discs) and a last spiral of
+  // halo steps up to the Zenith at 11000 m.
+  function z26(kind,g,dh,tn){
+    if(kind==='halo')return go({t:'cyl',r:rr(1.4,1.9),h:.4,v:'halo',col:pick(['#fff4d8','#e8f0ff','#fff0f8']),surf:'glass'},g,dh,tn);
+    if(kind==='gold')return go({t:'box',w:rr(1.8,2.6),d:rr(2,3),h:.35,yawOff:rr(-.5,.5),v:'gold',col:pick(['#e3c063','#d9b45a','#f0d27a']),surf:'metal'},g,dh,tn);
+    if(kind==='star')return go({t:'cyl',r:rr(1.1,1.5),h:.5,v:'starp',col:pick(['#fff1b8','#cfe6ff','#ffd6f0']),surf:'glass'},g,dh,tn);
+  }
+  const Z26=[[2.6,'halo'],[2,'gold'],[1.4,'star']];
+  const fill26=u=>zfill(Z26,z26,diff(.56,.75,.62,.84),.5,1.2,u);
+  fill26(10520);cometRide(20,7);
+  fill26(10550);bloomRun(5,4.2);
+  fill26(10590);hand(11,.4);weight();
+  fill26(10630);restDeck({v:'gold',col:'#d9b45a'},'The Zenith','10,630 m');
+  fill26(10660);lanterns(3,.3);ferry(24,3,14);
+  fill26(10700);iceRun(4);cannon(11,2);
+  fill26(10740);planets();glyph(14,6,[.65,.78]);
+  fill26(10780);dewRun(4,5,[.58,.7],{t:'box',w:2.6,d:2.8,h:.35,v:'gold',col:'#e3c063',surf:'metal'});
+  fill26(10800);restDeck({v:'gold',col:'#d9b45a'},'Almost there','10,800 m');
+  fill26(10830);cogStair(6);blade(11,-.38);
+  fill26(10870);switchback(5,()=>({t:'cyl',r:rr(1.3,1.5),h:.4,v:'halo',col:'#fff4d8',surf:'glass'}),'tramp');
+  fill26(10930);
+  // The Zenith: a last spiral of halo steps round its pillar, then the top.
+  {
+    const cR=14;
+    K.flow=false;
+    for(let n=0;n<14;n++){const L=K.last,rho=Math.hypot(L.x,L.z);if(rho<cR+3.6)break;K.h=Math.atan2(-L.x,-L.z)+.5;go({t:'cyl',r:1.4,h:.4,v:'halo',col:'#fff4d8',surf:'glass'},Math.min(rr(1.6,2.4),rho-cR-2.6),rr(.5,1),0)}
+    let a=Math.atan2(K.last.x,K.last.z)+.35,k=0;
+    const HC=['#fff4d8','#ffe08a','#e8f0ff','#ffd6f0'];
+    while(TOP4-K.last.y1>1.2){
+      put({t:'box',x:Math.sin(a)*cR,z:Math.cos(a)*cR,top:TOP4-K.last.y1>2.1?K.last.y1+1.08:TOP4-1,h:.3,w:2.2,d:1.4,yaw:a,v:'halostep',col:HC[k++%4],surf:'glass'});
+      a+=.32;K.h=a+Math.PI/2;
+    }
+    add({t:'cyl',x:0,z:0,top:TOP4-.05,h:70,r:3.8,v:'zenpillar',col:'#f4f0e6',surf:'stone',deco:true});   // (just under the top, so standing over it is standing on the Zenith)
+    const s=put({t:'cyl',x:0,z:0,top:TOP4,h:1.6,r:9.5,v:'zenith',col:'#fffaf0',surf:'stone'});s.summit=4;s.big=1;s.rest=1;
+    signs.push({x:0,y:TOP4,z:-4.5,yaw:0,text:'The Zenith',sub:'11000 m · the top'});
+    dec({s:'zenith',x:0,y:TOP4,z:0,r:9.5});
+  }
+  // far scenery for the climb above the Lodestar (its own random numbers)
+  {
+    const kinds=[['fstar','fcrystal','fstar'],['fcrystal','fstar','fcrystal'],['fplanet','frock','fstar'],['fclock','fstar','fclock'],['fballoon','fstar','fballoon'],['fstorm','fstorm','fturbine'],['fblimp','fstation','fballoon'],['fplanet','fsat','frock','fstation'],['fcrystal','fstar','fcrystal'],['fstar','fstar','fplanet','fastro']];
+    const fr=mulberry(391),fp=a=>a[Math.floor(fr()*a.length)],fq=(a,b)=>a+(b-a)*fr();
+    for(let z=16;z<26;z++){const Z=ZONES[z];for(let i=0;i<26;i++){const a=fr()*TAU,r=fq(80,200),y=fq(Z.y0+10,Z.y1+(z===25?80:0));dec({s:'far',k:fp(kinds[z-16]),x:Math.sin(a)*r,y,z:Math.cos(a)*r,sc:fq(.7,1.6)*(r/110),yaw:fq(0,6.3),tilt:fq(-.5,.5),col:fp(['#ffffff','#ffd36b','#9fd6ff','#ff9fd0'])})}}
+  }
+  // scenery props here that ended up in the way of a jump (or over a platform) are taken out
+  {
+    const NP=path.filter(c=>c.nx||c===lodeStar),W=World({cols,fans,winds}),ck=check({path:NP,cols,fans,W});const bad=new Set();
+    for(const is of ck.issues)if(is[0]==='blocked'||is[0]==='headroom'){const c=cols.find(q=>q.id===is[2]);if(c&&c.deco&&c.path<0&&c.nx)bad.add(c)}
+    for(let i=cols.length-1;i>=0;i--)if(bad.has(cols[i]))cols.splice(i,1);
+  }
+  for(let i=nx0.signs;i<signs.length;i++)signs[i].nx=1;
+  for(let i=nx0.fans;i<fans.length;i++)fans[i].nx=1;
+  K.nx=0;
   return{cols,deco,path,fans,signs,shortcuts,secrets,winds,portal};
 }
 
@@ -2023,7 +2424,7 @@ function check(course){
       for(const c of q){if(c===A||c.dyn||(A.group&&A.group.includes(c)))continue;if(!footHit(c,x,z,ra))continue;if(c.y0<y+C.H+.1&&c.y1>y+.05){out.issues.push(['moving headroom',A.path,c.id,c.v,c.path,+t.toFixed(1)]);k=99;break}}}}
   // headroom over every path platform
   for(const A of P){
-    if(A.dyn||A.big||(A.y1>=SUMMIT-1&&A.y1<SUMMIT+.5)||(A.y1>=TOP-1&&A.y1<TOP+1)||A.y1>=TOP3-1)continue;const q=[];
+    if(A.dyn||A.big||(A.y1>=SUMMIT-1&&A.y1<SUMMIT+.5)||(A.y1>=TOP-1&&A.y1<TOP+1)||(A.y1>=TOP3-1&&A.y1<TOP3+1)||A.y1>=TOP4-1)continue;const q=[];
     const pts=A.t===1?[[A.x,A.z],[A.x+A.r*.7,A.z],[A.x-A.r*.7,A.z],[A.x,A.z+A.r*.7],[A.x,A.z-A.r*.7]]:[[A.x,A.z],toWorld(A,A.hx*.85,A.hz*.85),toWorld(A,-A.hx*.85,-A.hz*.85),toWorld(A,A.hx*.85,-A.hz*.85),toWorld(A,-A.hx*.85,A.hz*.85)];
     for(const p of pts){
       const y=topAt(A,p[0],p[1]);W.query(p[0]-.4,y,p[1]-.4,p[0]+.4,y+C.H+.4,p[1]+.4,q);
@@ -2211,7 +2612,7 @@ function runBot(course,opts){
 }
 function makeWorld(seed){const course=build(seed);course.W=World(course);return course}
 const PORTAL_T=3.6;   // how long the ride through the gate takes (the page's ride is planned to match)
-return{DIM_Y,RIVER_Y,TOP3,PORTAL_T,dimAt,inPortal,ventOn,growS,idxOf,C,ZONES,SUMMIT,TOP,gAt,windAt,blinkOn,blinkU,zoneAt,build,makeWorld,World,setTime,step,Body,check,curve,runBot,Bot,botInput,support,footHit,topAt,toLocal,toWorld,extent,aabb,motion,predict,gapBetween,tAir,reach,GROUND,clampInto,inFan,platVel,mulberry,angDiff,clamp,sq};
+return{DIM_Y,RIVER_Y,TOP3,TOP4,PORTAL_T,dimAt,inPortal,ventOn,growS,idxOf,C,ZONES,SUMMIT,TOP,gAt,windAt,blinkOn,blinkU,zoneAt,build,makeWorld,World,setTime,step,Body,check,curve,runBot,Bot,botInput,support,footHit,topAt,toLocal,toWorld,extent,aabb,motion,predict,gapBetween,tAir,reach,GROUND,clampInto,inFan,platVel,mulberry,angDiff,clamp,sq};
 })();
 if(typeof module!=='undefined')module.exports=UpCore;
 
@@ -2246,7 +2647,7 @@ const AD_SLOT='';
 const PREFIX='up';
 const MAX_ROOM=12;
 const U=UpCore,C=U.C,SUMMIT=U.SUMMIT,TOP=U.TOP;   // SUMMIT: the old summit (1000 m, a milestone now); TOP: the Crown (3000 m)
-const TOP3=U.TOP3,DIM_Y=U.DIM_Y,RIVER_Y=U.RIVER_Y;   // through the gate on the Crown: the Lodestar (6000 m), where the far side starts, the black river
+const TOP3=U.TOP3,TOP4=U.TOP4,DIM_Y=U.DIM_Y,RIVER_Y=U.RIVER_Y;   // through the gate on the Crown: the Lodestar (6000 m), where the far side starts, the black river
 const V3=THREE.Vector3;
 const $=id=>document.getElementById(id);
 // Spanish: es.js holds this game's words; TX() is for text drawn on a canvas or built in code (../lang.js). (T is the textures.)
@@ -2379,8 +2780,26 @@ CHORDS.push(
   [[0,4,7,14],[5,9,12,19],[-3,4,9,16],[7,11,14,21]]
 );
 ROOTS.push(50,52,48,62,60,57);
+// above the Lodestar: Comet Wake (icy, sparse), the Glass Garden (gentle), the Iron Moon (heavy, low), Clockwork Heights
+// (ticking, busy), the Lantern Sea (warm), the Squall (dark), the Sky Docks (lively), Weightless (open, drifting), the
+// Prism Stair (bright, shimmering) and the Zenith (grand, for the end)
+CHORDS.push(
+  [[0,7,14,17],[-3,4,11,14],[2,9,14,18],[-5,2,9,12]],
+  [[0,4,7,11],[5,9,12,16],[-3,4,7,12],[2,5,9,14]],
+  [[0,3,7,10],[-4,0,3,8],[-5,-2,2,7],[-2,2,5,10]],
+  [[0,4,7,12],[2,5,9,14],[-1,2,7,11],[4,7,11,16]],
+  [[0,4,9,12],[5,9,12,17],[-3,0,4,9],[7,11,14,19]],
+  [[0,3,7,10],[-4,0,3,7],[-2,2,5,10],[-5,-1,2,7]],
+  [[0,4,7,12],[5,9,12,17],[7,11,14,19],[2,5,9,14]],
+  [[0,7,14,19],[5,12,17,24],[-2,5,12,17],[3,10,14,19]],
+  [[0,4,7,14],[2,6,9,16],[-3,4,9,14],[5,9,12,19]],
+  [[0,4,7,12,19],[5,9,12,17,24],[-3,4,9,12,16],[7,11,14,19,23]]
+);
+ROOTS.push(64,62,45,60,57,50,60,57,64,60);
 const STYLE=[null,null,null,null,null,['sine',900,'sine',2.6,.5,1],['sawtooth',360,'square',.35,.72,.6],['triangle',1500,'square',.45,.8,.45],['sine',700,'sine',3,.32,1.2],['sawtooth',1700,'triangle',1.2,.82,.6],
-  ['triangle',420,'sine',2.4,.34,1.3],['sawtooth',300,'square',.3,.7,.5],['triangle',380,'triangle',1.8,.4,1.1],['sine',1200,'triangle',2.2,.55,.8],['triangle',1400,'sine',1.4,.75,.5],['sawtooth',1500,'triangle',1.6,.8,.6]];
+  ['triangle',420,'sine',2.4,.34,1.3],['sawtooth',300,'square',.3,.7,.5],['triangle',380,'triangle',1.8,.4,1.1],['sine',1200,'triangle',2.2,.55,.8],['triangle',1400,'sine',1.4,.75,.5],['sawtooth',1500,'triangle',1.6,.8,.6],
+  ['sine',1300,'triangle',2.4,.4,1.1],['triangle',1100,'sine',1.8,.6,.9],['sawtooth',260,'square',.4,.55,.75],['triangle',1600,'square',.3,.9,.4],['sine',800,'triangle',2,.5,1],
+  ['sawtooth',360,'square',.35,.72,.6],['triangle',1500,'square',.45,.8,.45],['sine',700,'sine',3,.32,1.3],['triangle',1800,'triangle',1.2,.85,.5],['sawtooth',1700,'triangle',1.8,.82,.7]];
 function midi(n){return 440*Math.pow(2,(n-69)/12)}
 function startMusic(){musT=ac.currentTime+.5}
 function musicTick(){
@@ -2798,6 +3217,48 @@ function drawCollider(c,get,local){
     case 'lodepillar':{cylinder('plain',col,24,6,10);if(!local)for(let y2=8;y2<h;y2+=9)addGeo(get('glow'),new THREE.TorusGeometry(1,.06,4,40),M(X,Y-y2,Z,0,R*1.01,R*1.01,R*1.01,Math.PI/2),'#a8d8ff');break}
     case 'lodestar':{cylinder('stone','#8a96b8',48,9,1,'stone','#b8c4e0');for(const f of [.95,.7,.42])addGeo(get('glow'),new THREE.TorusGeometry(1,.1,8,72),M(X,Y+.03,Z,0,R*f,R*f,R*f,Math.PI/2),f===.7?'#ffe08a':'#9fd6ff');
       for(let i=0;i<4;i++){const a=i*Math.PI/2;addGeo(get('glow'),GEO.box,M(X+Math.sin(a)*R*.2,Y+.025,Z+Math.cos(a)*R*.2,a,.12,.01,R*.38),'#ffe08a')}break}
+    // ---- above the Lodestar (6000 – 11000 m) ----
+    // Comet Wake: icy comet heads with a glowing tail under them, floes, tails of ice to walk, the comets you ride
+    case 'comet':case 'cshuttle':{cylinder('rock',col,9,2,1.5,'rock',tint(col,'#ffffff',.4));const sh=v==='cshuttle';
+      addGeo(get('glowsoft'),new THREE.ConeGeometry(1,1,9),M(X,Y-h-(sh?2.4:1.5),Z,local?0:c.id,R*.92,sh?4.8:3,R*.92,Math.PI),sh?'#9ff4ff':'#bfe8ff');
+      addGeo(get('glow'),new THREE.TorusGeometry(1,.05,4,18),M(X,Y+.012,Z,0,R*.82,R*.82,R*.82,Math.PI/2),sh?'#ffffff':'#9ff4ff');
+      if(sh)addGeo(get('glow'),new THREE.TorusGeometry(1,.07,4,24),M(X,Y-h*.5,Z,0,R*1.03,R*1.03,R*1.03,Math.PI/2),'#9ff4ff');break}
+    case 'cfloe':box({top:'plain',side:'plain'},col,1.8,tint(col,'#ffffff',.45),.8);if(!local)addGeo(get('glow'),GEO.box,M(c.x,Y+.008,c.z,c.yaw,c.hx*1.7,.01,.06),'#9ff4ff');break;
+    case 'ctail':box({top:'glow',side:'plain'},col,1.5,tint(col,'#ffffff',.3),.75);break;
+    // The Glass Garden: flower heads with a ring of petals, glass bulbs, panes, leaves, blooms that light up in turn
+    case 'petal':{cylinder('plain',col,24,2,1,'glow',tint(col,'#ffffff',.55));const n=8;for(let i=0;i<n;i++){const a=i/n*TAU+(local?0:c.id);addGeo(get('plain'),GEO.sph,M(X+Math.sin(a)*R*.98,Y-h*.45,Z+Math.cos(a)*R*.98,a,R*.32,h*.55,R*.5),shade(col,.9))}
+      addGeo(get('glow'),new THREE.CircleGeometry(1,12).rotateX(-Math.PI/2),M(X,Y+.012,Z,0,R*.28,1,R*.28),'#ffe08a');
+      if(!local)addGeo(get('plain'),cylG(6),M(X,Y-h-2.2,Z,0,.14,4.4,.14),'#4ac07a');break}
+    case 'gbulb':{cylinder('glowsoft',col,18,2,1,'glow',tint(col,'#ffffff',.6));addGeo(get('metal'),new THREE.TorusGeometry(1,.07,4,24),M(X,Y-.06,Z,0,R*1.02,R*1.02,R*1.02,Math.PI/2),'#c9a24a');
+      addGeo(get('glow'),GEO.sph,M(X,Y-h*.55,Z,0,R*.35,h*.25,R*.35),'#fff6d8');break}
+    case 'gpane':box({top:'glow',side:'plain'},col,1.6,tint(col,'#ffffff',.5),.7);if(!local)for(const sg of [-1,1]){const q=toW(c,0,sg*(c.hz-.04));addGeo(get('metal'),GEO.box,M(q[0],Y-h/2,q[1],c.yaw,c.hx*2+.04,h+.04,.08),'#c9a24a')}break;
+    case 'leaf':{box({top:'plain',side:'plain'},col,1.4,tint(col,'#ffffff',.2),.8);if(!local){const q0=toW(c,0,-c.hz),q1=toW(c,0,c.hz);const a=new V3(q0[0],U.topAt(c,q0[0],q0[1])+.012,q0[1]),b=new V3(q1[0],U.topAt(c,q1[0],q1[1])+.012,q1[1]),m=new THREE.Object3D();m.position.copy(a).add(b).multiplyScalar(.5);m.lookAt(b);m.rotateX(Math.PI/2);m.scale.set(.04,a.distanceTo(b),.012);m.updateMatrix();addGeo(get('glow'),GEO.box,m.matrix,'#c8ffd8')}break}
+    case 'bloom':box({top:'glow',side:'plain'},col,2,tint(col,'#ffffff',.45),.7);for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4,q=local?[Math.sin(a)*c.hx*.95,Math.cos(a)*c.hz*.95]:toW(c,Math.sin(a)*c.hx*.95,Math.cos(a)*c.hz*.95);addGeo(get('plain'),GEO.sph,M(q[0],Y-.16,q[1],a+yaw,.55,.14,.9),shade(col,.85))}break;
+    // The Iron Moon: dark iron plates with rivets and glowing seams, ingots, great bolt heads, pistons
+    case 'iron':{box({top:'metal',side:'metal'},col,1.4,shade(col,1.18),.8);if(!local){for(const q of [[1,1],[1,-1],[-1,1],[-1,-1]]){const r=toW(c,q[0]*(c.hx-.22),q[1]*(c.hz-.22));addGeo(get('metal'),GEO.sph,M(r[0],Y+.02,r[1],0,.09,.05,.09),shade(col,1.5))}
+      for(const sg of [-1,1]){const r=toW(c,0,sg*(c.hz-.02));addGeo(get('glow'),GEO.box,M(r[0],Y-h+.1,r[1],c.yaw,c.hx*2,.05,.04),'#ff7a2a')}}break}
+    case 'ingot':{box({top:'metal',side:'metal'},col,1.2,tint(col,'#ffd8a0',.15),.78);if(!local)addGeo(get('glow'),GEO.box,M(c.x,Y+.006,c.z,c.yaw,c.hx*1.2,.01,c.hz*1.6),'#ff9a4a');break}
+    case 'bolt':{cylinder('metal',col,6,2,1,'metal',shade(col,1.2));addGeo(get('metal'),cylG(6),M(X,Y-h-.8,Z,local?0:.5,R*.55,1.6,R*.55),shade(col,.8));addGeo(get('glow'),new THREE.CircleGeometry(1,6).rotateX(-Math.PI/2),M(X,Y+.01,Z,0,R*.35,1,R*.35),'#ff7a2a');break}
+    case 'piston':{cylinder('metal',col,20,2,1,'grate',shade(col,1.1));addGeo(get('metal'),cylG(14),M(X,Y-h-2,Z,0,R*.42,4,R*.42),'#c9ced6');addGeo(get('glow'),new THREE.TorusGeometry(1,.06,4,28),M(X,Y-.04,Z,0,R*1.01,R*1.01,R*1.01,Math.PI/2),'#ff9a4a');break}
+    // Clockwork Heights: clock faces with hour marks, clock hands to ride, springs
+    case 'cogface':{if(c.t===1){cylinder('plain',col,32,2,1,'plain',tint(col,'#ffffff',.25));for(let i=0;i<12;i++){const a=i/12*TAU;addGeo(get('plain'),GEO.box,M(X+Math.sin(a)*R*.8,Y+.01,Z+Math.cos(a)*R*.8,a,.07,.01,i%3?.18:.34),'#2b2f38')}
+      addGeo(get('metal'),new THREE.TorusGeometry(1,.08,4,40),M(X,Y-.04,Z,0,R*1.01,R*1.01,R*1.01,Math.PI/2),'#b58a3a');addGeo(get('metal'),cylG(10),M(X,Y+.04,Z,0,.14,.08,.14),'#b58a3a')}
+      else{box({top:'plain',side:'plain'},col,2,tint(col,'#ffffff',.25),.85);if(!local)for(let i=0;i<12;i++){const a=i/12*TAU;addGeo(get('plain'),GEO.box,M(c.x+Math.sin(a)*Math.min(c.hx,c.hz)*.8,Y+.01,c.z+Math.cos(a)*Math.min(c.hx,c.hz)*.8,a,.07,.01,i%3?.18:.34),'#2b2f38')}}break}
+    case 'clockhand':{box({top:'metal',side:'metal'},col,1.3,shade(col,1.3),.85);addGeo(get('metal'),new THREE.ConeGeometry(1,1,4),M(0+(local?0:X),(local?0:Y)-h/2,(local?0:Z)+c.hz+.5,0,c.hx*1.1,1,h*.8,Math.PI/2,0).multiply(new THREE.Matrix4().makeRotationY(Math.PI/4)),col);
+      addGeo(get('glow'),GEO.box,M(local?0:X,(local?0:Y)+.008,local?0:Z,0,.08,.01,c.hz*1.8),'#ffd36b');addGeo(get('metal'),cylG(14),M(local?0:X,(local?0:Y)-h-.4,local?0:Z,0,.6,.8,.6),'#b58a3a');break}
+    case 'spring':{cylinder('metal',col,16,2,1,'metal',shade(col,1.15));for(let k=1;k<6;k++)addGeo(get('metal'),new THREE.TorusGeometry(1,.06,4,20),M(X,Y-h*k/6,Z,0,R*1.04,R*1.04,R*1.04,Math.PI/2+.12),shade(col,.85));break}
+    // The Lantern Sea: wooden decks with a lantern post
+    case 'ldeck':{box({top:'wood',side:'wood'},col,1.2,shade(col,1.15),.8);if(!local){const q=toW(c,c.hx-.25,c.hz-.25);addGeo(get('wood'),cylG(5),M(q[0],Y+.7,q[1],0,.05,1.4,.05),'#3a2c20');addGeo(get('glow'),GEO.sph,M(q[0],Y+1.5,q[1],0,.2,.26,.2),'#ffcf6b')}break}
+    // Weightless: bubbles of air with a sheen
+    case 'bubble':{cylinder('glowsoft',col,24,2,1,'glow',tint(col,'#ffffff',.55));addGeo(get('glowsoft'),GEO.sph2,M(X,Y-h,Z,0,R,R*.55,R),shade(col,.9),1,1);addGeo(get('glow'),new THREE.TorusGeometry(1,.04,4,36),M(X,Y+.01,Z,0,R*.9,R*.9,R*.9,Math.PI/2),'#ffffff');break}
+    // The Prism Stair: glass slabs with a band of colours along one edge
+    case 'prismslab':{box({top:'glow',side:'plain'},col,1.6,tint(col,'#ffffff',.5),.75);if(!local){const RB=['#ff6a6a','#ffb24a','#ffe86a','#6aff8a','#6ad8ff','#8a6aff'];for(let i=0;i<6;i++){const q=toW(c,-c.hx+(i+.5)*c.hx/3,c.hz+.015);addGeo(get('glow'),GEO.box,M(q[0],Y-h/2,q[1],c.yaw,c.hx/3,h*.6,.02),RB[i])}}break}
+    // The Zenith: halo rings, halo steps, its pillar and the Zenith itself
+    case 'halo':{cylinder('plain',col,28,2,1,'glow',tint(col,'#ffffff',.6));addGeo(get('glow'),new THREE.TorusGeometry(1,.09,6,48),M(X,Y-h*.5,Z,0,R*1.06,R*1.06,R*1.06,Math.PI/2),'#ffe08a');break}
+    case 'halostep':box({top:'glow',side:'plain'},col,2,tint(col,'#ffffff',.5),.75);if(!local)addGeo(get('glow'),GEO.box,M(c.x,c.y0-.04,c.z,c.yaw,c.hx*2.04,.06,c.hz*2.04),'#ffe08a');break;
+    case 'zenpillar':{cylinder('plain',col,28,6,10);if(!local)for(let y2=7;y2<h;y2+=8)addGeo(get('glow'),new THREE.TorusGeometry(1,.07,4,48),M(X,Y-y2,Z,0,R*1.01,R*1.01,R*1.01,Math.PI/2),'#ffe08a');break}
+    case 'zenith':{cylinder('stone','#e8dcc0',56,9,1,'stone','#fff6e0');for(const f of [.96,.74,.5,.26])addGeo(get('glow'),new THREE.TorusGeometry(1,.1,8,80),M(X,Y+.03,Z,0,R*f,R*f,R*f,Math.PI/2),f===.74||f===.26?'#ffe08a':'#ffffff');
+      for(let i=0;i<8;i++){const a=i*Math.PI/4;addGeo(get('glow'),GEO.box,M(X+Math.sin(a)*R*.62,Y+.025,Z+Math.cos(a)*R*.62,a,.1,.01,R*.2),'#ffe08a')}break}
     default:box({top:'plain',side:'plain'},col,2,null,.88);
   }
 }
@@ -2872,7 +3333,7 @@ function moverExtras(c,g){
   if(c.extra&&c.extra.wheel){const sd=c.extra.wheel,a=new THREE.Mesh(GEO.box,L('#4a4652'));a.scale.set(.8,.18,.25);a.position.set(sd*(c.hx+.35),-.1,0);g.add(a);const p=new THREE.Mesh(cylG(8),L('#6a6478'));p.scale.set(.18,.5,.18);p.rotation.z=Math.PI/2;p.position.set(sd*(c.hx+.75),-.1,0);g.add(p)}
   if(c.extra&&c.extra.star){const st=new THREE.Mesh(new THREE.OctahedronGeometry(1,0),new THREE.MeshBasicMaterial({color:0xffe08a}));st.scale.set(.9,1.3,.9);st.position.y=c.dyn.L;g.add(st)}
   if(c.kind==='blink'){const gh=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(c.hx*2,c.y1-c.y0,c.hz*2)),new THREE.LineBasicMaterial({color:new THREE.Color(c.col),transparent:true,opacity:.45}));
-    gh.position.set(c.x,c.y1-(c.y1-c.y0)/2,c.z);gh.rotation.y=c.yaw;DR[0].add(gh);c._ghost=gh}
+    gh.position.set(c.x,c.y1-(c.y1-c.y0)/2,c.z);gh.rotation.y=c.yaw;DR[DRAW_DIM].add(gh);c._ghost=gh}   // (the side of the gate it's on: there are pulse blooms above the Lodestar too)
 }
 function toW(c,lx,lz){return U.toWorld(c,lx,lz)}
 function drawStrut(c){
@@ -2940,6 +3401,11 @@ function drawDeco(d){
     addGeo(sb('glow',d.y),GEO.sph2,M(d.x,d.y+1.4,d.z,0,.9,.9,.9),'#ffe08a');addGeo(sb('metal',d.y),cylG(8),M(d.x,d.y-3,d.z,0,.12,8,.12),'#b58a3a');
     for(let i=0;i<4;i++){const a=i*Math.PI/2;addGeo(sb('metal',d.y),GEO.box,M(d.x+Math.sin(a)*d.R/2,d.y,d.z+Math.cos(a)*d.R/2,a,.08,.08,d.R),'#b58a3a')}return}
   // the Lodestar: eight star spires round the top (below its rim) and a great star above
+  if(d.s==='zenith'){const g2=k=>sb(k,d.y);for(let i=0;i<12;i++){const a=i/12*TAU+.13,r=d.r+.9,x=d.x+Math.sin(a)*r,z=d.z+Math.cos(a)*r;
+      addGeo(g2('plain'),new THREE.ConeGeometry(1,1,6),M(x,d.y+.6,z,a,.35,(i%2?5:7),.35),'#fff4e0');addGeo(g2('plain'),cylG(6),M(x,d.y-4,z,a,.35,3,.35),'#e8dcc0');
+      addGeo(g2('glow'),new THREE.OctahedronGeometry(1,0),M(x,d.y+(i%2?3.4:4.4),z,a,.3,.5,.3),['#ffe08a','#ffffff','#ffd6f0','#cfe6ff'][i%4])}
+    for(const [hh,rr2] of [[10,6],[13,4.2],[15.5,2.6]])addGeo(g2('glow'),new THREE.TorusGeometry(1,.06,8,96),M(d.x,d.y+hh,d.z,0,rr2,rr2,rr2,Math.PI/2),'#ffe08a');
+    addGeo(g2('glow'),new THREE.OctahedronGeometry(1,0),M(d.x,d.y+19,d.z,0,2.4,3.8,2.4),'#fffaf0');return}
   if(d.s==='lodestar'){const g2=k=>sb(k,d.y);for(let i=0;i<8;i++){const a=i/8*TAU+.2,r=d.r+.9,x=d.x+Math.sin(a)*r,z=d.z+Math.cos(a)*r;
       addGeo(g2('plain'),new THREE.ConeGeometry(1,1,6),M(x,d.y+.5,z,a,.4,6,.4),'#dfe8ff');addGeo(g2('plain'),cylG(6),M(x,d.y-4,z,a,.4,3,.4),'#b8c4dc');
       addGeo(g2('glow'),new THREE.OctahedronGeometry(1,0),M(x,d.y+3.9,z,a,.35,.55,.35),['#9fd6ff','#ffe08a','#e2b8ff','#a8ffcf'][i%4])}
@@ -3116,10 +3582,33 @@ const ATMO1=[
   {y:5060,top:'#0c0618',hor:'#3e1e48',fog:'#281430',near:130,far:700,hs:'#ffe2c8',hg:'#2a1a2c',hi:.7,si:.95,sc:'#ffd8a8',st:1,se:-.9,gl:0},
   {y:5460,top:'#0c0618',hor:'#3a1e4a',fog:'#26142e',near:130,far:700,hs:'#ffe2c8',hg:'#2a1a2c',hi:.7,si:.95,sc:'#ffd8a8',st:1,se:-.9,gl:0},
   {y:5560,top:'#01020a',hor:'#13264e',fog:'#0a1228',near:160,far:760,hs:'#c8d4ff',hg:'#18203e',hi:.66,si:1.05,sc:'#ffe2a0',st:1,se:-.9,gl:0},
-  {y:6100,top:'#01020a',hor:'#1a2c5a',fog:'#0c1430',near:160,far:760,hs:'#c8d4ff',hg:'#18203e',hi:.66,si:1.1,sc:'#ffe2a0',st:1,se:-.9,gl:0}
+  {y:6040,top:'#01020a',hor:'#1a2c5a',fog:'#0c1430',near:160,far:760,hs:'#c8d4ff',hg:'#18203e',hi:.66,si:1.1,sc:'#ffe2a0',st:1,se:-.9,gl:0},
+  // above the Lodestar: comets (deep blue, icy haze), the glass garden (teal and rose), the iron moon (rust, close fog),
+  // clockwork (amber), the lantern sea (dusk), the squall (violet storm), the sky docks (night), weightless (soft
+  // violet space), the prism stair (bright), and the Zenith (white and gold)
+  {y:6120,top:'#02040e',hor:'#14324e',fog:'#0c1e32',near:160,far:760,hs:'#cfe8ff',hg:'#18243a',hi:.68,si:1.05,sc:'#e6f4ff',st:1,se:-.9,gl:0},
+  {y:6460,top:'#02050f',hor:'#1a3a58',fog:'#0e2236',near:160,far:760,hs:'#cfe8ff',hg:'#18243a',hi:.68,si:1.05,sc:'#e6f4ff',st:1,se:-.9,gl:0},
+  {y:6560,top:'#06101a',hor:'#2a4a52',fog:'#1a3038',near:150,far:720,hs:'#ffd8ec',hg:'#1a2a2a',hi:.72,si:1,sc:'#ffe8f4',st:.9,se:-.9,gl:0},
+  {y:6960,top:'#081420',hor:'#30525a',fog:'#1c343c',near:150,far:720,hs:'#ffd8ec',hg:'#1a2a2a',hi:.72,si:1,sc:'#ffe8f4',st:.9,se:-.9,gl:0},
+  {y:7060,top:'#0a0606',hor:'#3a2418',fog:'#24160e',near:90,far:520,hs:'#ffc8a0',hg:'#1a1210',hi:.66,si:.8,sc:'#ffb080',st:.4,se:-.9,gl:0},
+  {y:7460,top:'#0c0806',hor:'#42281a',fog:'#281810',near:90,far:520,hs:'#ffc8a0',hg:'#1a1210',hi:.66,si:.8,sc:'#ffb080',st:.4,se:-.9,gl:0},
+  {y:7560,top:'#120c06',hor:'#5a3a1a',fog:'#3a2814',near:120,far:640,hs:'#ffe2b0',hg:'#2a1e12',hi:.7,si:1,sc:'#ffd8a0',st:.6,se:-.9,gl:0},
+  {y:7960,top:'#140e08',hor:'#62401e',fog:'#3e2a16',near:120,far:640,hs:'#ffe2b0',hg:'#2a1e12',hi:.7,si:1,sc:'#ffd8a0',st:.6,se:-.9,gl:0},
+  {y:8060,top:'#1a0c24',hor:'#a04a3a',fog:'#5a2a30',near:120,far:640,hs:'#ffd0a0',hg:'#2a1420',hi:.72,si:1.1,sc:'#ffc890',st:.5,se:-.9,gl:0},
+  {y:8460,top:'#160a22',hor:'#8a3e40',fog:'#4e2630',near:120,far:640,hs:'#ffd0a0',hg:'#2a1420',hi:.72,si:1.1,sc:'#ffc890',st:.5,se:-.9,gl:0},
+  {y:8540,top:'#140e22',hor:'#3e3458',fog:'#2e2644',near:60,far:420,hs:'#c8b8f0',hg:'#1e1a2a',hi:.78,si:.45,sc:'#d8ccf0',st:0,se:-.9,gl:0},
+  {y:8960,top:'#161026',hor:'#44385e',fog:'#322848',near:60,far:440,hs:'#c8b8f0',hg:'#1e1a2a',hi:.78,si:.45,sc:'#d8ccf0',st:0,se:-.9,gl:0},
+  {y:9060,top:'#020414',hor:'#1a2c5a',fog:'#0e1a38',near:140,far:720,hs:'#c0d0ff',hg:'#141c34',hi:.7,si:1,sc:'#d8e4ff',st:1,se:-.9,gl:0},
+  {y:9460,top:'#020414',hor:'#1e3264',fog:'#101c3c',near:140,far:720,hs:'#c0d0ff',hg:'#141c34',hi:.7,si:1,sc:'#d8e4ff',st:1,se:-.9,gl:0},
+  {y:9560,top:'#03020c',hor:'#2a2a6a',fog:'#16164a',near:180,far:800,hs:'#d8d0ff',hg:'#1a1a3a',hi:.66,si:1.15,sc:'#ffffff',st:1,se:-.9,gl:0},
+  {y:9960,top:'#04030e',hor:'#32307a',fog:'#1a1a52',near:180,far:800,hs:'#d8d0ff',hg:'#1a1a3a',hi:.66,si:1.15,sc:'#ffffff',st:1,se:-.9,gl:0},
+  {y:10060,top:'#0a0a1e',hor:'#5a4a8a',fog:'#2a2450',near:150,far:740,hs:'#ffffff',hg:'#2a2440',hi:.74,si:1.2,sc:'#fff8f0',st:.8,se:-.9,gl:0},
+  {y:10460,top:'#0e0c24',hor:'#6a5494',fog:'#302858',near:150,far:740,hs:'#ffffff',hg:'#2a2440',hi:.74,si:1.2,sc:'#fff8f0',st:.8,se:-.9,gl:0},
+  {y:10560,top:'#16163a',hor:'#c8a888',fog:'#6a5e78',near:160,far:800,hs:'#fff4e0',hg:'#4a4050',hi:.8,si:1.3,sc:'#fff0d0',st:.5,se:-.9,gl:0},
+  {y:11100,top:'#1a1a3a',hor:'#e8c890',fog:'#8a7a8a',near:160,far:800,hs:'#fff4e0',hg:'#4a4050',hi:.82,si:1.3,sc:'#fff0d0',st:.4,se:-.9,gl:0}
 ];
 const TAU=Math.PI*2;
-const LANTERN=['#8affc8','#ffb060','#c8c0ff','#7ff2ff','#ff9ae6','#ffe08a'],TAU3=Math.PI*2/3,gateSpots=[],wheelSpots=[];   // lanterns along the route in each new zone; where the gates and the great wheels are
+const LANTERN=['#8affc8','#ffb060','#c8c0ff','#7ff2ff','#ff9ae6','#ffe08a','#bfe8ff','#ff9ad8','#ff9a4a','#ffd27a','#ffb060','#c8a8ff','#9fd6ff','#e8d8ff','#ffffff','#ffe08a'],TAU3=Math.PI*2/3,gateSpots=[],wheelSpots=[];   // lanterns along the route in each new zone; where the gates and the great wheels are
 // turn a geometry inside out (for the pit's wall, seen from inside it): reverse each triangle and its normals
 function insideOut(geo){const g=geo.index?geo.toNonIndexed():geo,P=g.attributes.position,N=g.attributes.normal,U2=g.attributes.uv;
   for(let i=0;i<P.count;i+=3)for(const A of [P,N,U2]){if(!A)continue;const n=A.itemSize;for(let k=0;k<n;k++){const a=A.array[(i+1)*n+k];A.array[(i+1)*n+k]=A.array[(i+2)*n+k];A.array[(i+2)*n+k]=a}}
@@ -3211,7 +3700,7 @@ function updateGates(dt){const cp=camera.position;for(const g of gateFx){if(g.s.
 function farSide(dt,y){
   const t=W.t,k=UW;
   k.river.rotation.y=t*.006;k.sheen.rotation.y=-t*.011;k.fallTex.offset.y=-(t*.55)%1;k.ringTex.offset.x=(t*.02)%1;
-  const open=fade(y,4420,9000,140);k.star.visible=open>0;k.star.material.opacity=open;
+  const open=fade(y,4420,12000,140),st=fade(y,4420,TOP3+30,160);k.star.visible=st>0;k.star.material.opacity=st;   // (the Lodestar's star fades as you climb past it)
   const cp=camera.position;for(const s of k.nebula){s.material.opacity=open*.8;s.position.copy(cp).addScaledVector(s.userData.dir,2600)}
   // motes: embers (rising, orange), ash (drifting, grey), sparks (twinkling, pale violet)
   const z=U.zoneAt(y),M2=k.motes,kind=z===11?0:z===12?1:z>=13?2:-1;M2.m.visible=kind>=0;
@@ -3250,7 +3739,7 @@ const rainFx=(()=>{const n=260,p=new Float32Array(n*6),g=new THREE.BufferGeometr
   const m=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xb8c8dc,transparent:true,opacity:0,depthWrite:false}));m.frustumCulled=false;DR[0].add(m);
   const seeds=[];for(let i=0;i<n;i++)seeds.push([rand(-18,18),rand(-14,14),rand(-18,18)]);return{m,p,seeds}})();
 const windFx=(()=>{const n=70,p=new Float32Array(n*6),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
-  const m=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));m.frustumCulled=false;DR[0].add(m);
+  const m=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));m.frustumCulled=false;scene.add(m);   // (either side of the gate: there's a squall above the Lodestar)
   const seeds=[];for(let i=0;i<n;i++)seeds.push([rand(-12,12),rand(-3,6),rand(-12,12),rand(.6,1.8)]);return{m,p,seeds}})();
 const planetFx=(()=>{const c=cnv(512,256),x=c.getContext('2d');x.fillStyle='#2a5fc4';x.fillRect(0,0,512,256);const R=rng(404);
   for(let i=0;i<70;i++){x.fillStyle=R()<.5?'rgba(80,150,90,.55)':'rgba(255,255,255,.5)';x.beginPath();x.ellipse(R()*512,R()*256,10+R()*60,4+R()*16,R()*3,0,7);x.fill()}
@@ -3393,13 +3882,18 @@ let me=U.Body(START.x,START.y1,START.z);me.gnd=START;me.yaw=Math.PI/2;
 // Through the gate: run.u is the far side's own clock (from stepping out of the gate onto the bank, the same for a
 // run from the street and one from the Crown gate), run.top its time at the Lodestar (0 until then), and run.cp is 1
 // for a run started at the Crown gate (it never counts for the old summit or the Crown).
-const run={t:0,falls:0,jumps:0,maxY:0,fin:0,mile:0,zone:0,u:0,top:0,cp:0};
+// Above the Lodestar: run.v is the clock from the Lodestar (from reaching it, or from starting there) and run.zen its time
+// at the Zenith (0 until then); run.cp is 2 for a run started at the Lodestar (it never counts for the Lodestar's time).
+const run={t:0,falls:0,jumps:0,maxY:0,fin:0,mile:0,zone:0,u:0,top:0,cp:0,v:0,zen:0};
 // best: h best height; time and wins: fastest to the old summit (1000 m) and how many times (the `summit` and `summits`
 // stats, so times from before the course grew still compare); t2 and w2: the same for the Crown (`summit2`)
 // t3 and w3: the fastest climb from the gate on the Crown to the Lodestar, and how many (the `summit3` stat)
-const best=(b=>({h:num(b.h,0,0,TOP3+5),time:num(b.time,0,0,1e7),wins:num(b.wins,0,0,1e6)|0,t2:num(b.t2,0,0,1e7),w2:num(b.w2,0,0,1e6)|0,t3:num(b.t3,0,0,1e7),w3:num(b.w3,0,0,1e6)|0}))(Object(store.get('best',{})));
+// t4 and w4: the fastest climb from the Lodestar to the Zenith, and how many (the `summit4` stat)
+const best=(b=>({h:num(b.h,0,0,TOP4+5),time:num(b.time,0,0,1e7),wins:num(b.wins,0,0,1e6)|0,t2:num(b.t2,0,0,1e7),w2:num(b.w2,0,0,1e6)|0,t3:num(b.t3,0,0,1e7),w3:num(b.w3,0,0,1e6)|0,t4:num(b.t4,0,0,1e7),w4:num(b.w4,0,0,1e6)|0}))(Object(store.get('best',{})));
 // Has this browser reached the Crown, on any run, before or since the gate was there? Then it may start at the gate.
 const crownReached=()=>best.t2>0||best.w2>0||best.h>=TOP-5||run.fin>0||run.cp>0;
+// Has it reached the Lodestar? Then it may start there too.
+const lodeReached=()=>best.t3>0||best.w3>0||best.h>=TOP3-5||run.top>0||run.cp===2;
 const myAv=makeAvatar(myColor);scene.add(myAv.root);const myShadow=makeShadow();
 // Is a body standing at (x, y, z) inside something solid (say, a saved spot after the course changed)?
 const _iq=[];
@@ -3420,7 +3914,7 @@ function placeSaved(s,x,y,z){
   if(s.v&&!insideAt(x,y,z)){
     const b=U.Body(x,y,z),v=Array.isArray(s.v)?s.v:[];
     b.vx=num(v[0],0,-40,40);b.vy=num(v[1],0,-C.MAXFALL,30);b.vz=num(v[2],0,-40,40);
-    b.fallFrom=b.peakY=Math.max(y,num(s.ff,y,0,TOP3+5));b.airCap=Math.max(Math.hypot(b.vx,b.vz),C.WALK);b.cut=true;
+    b.fallFrom=b.peakY=Math.max(y,num(s.ff,y,0,TOP4+5));b.airCap=Math.max(Math.hypot(b.vx,b.vz),C.WALK);b.cut=true;
     return b;
   }
   if(!s.v){
@@ -3438,11 +3932,12 @@ function placeSaved(s,x,y,z){
 function loadRun(){
   const s=store.get('run',null);
   if(!s||typeof s!=='object'||!isFinite(s.x)||!isFinite(s.y)||!isFinite(s.z))return false;
-  me=placeSaved(s,clamp(+s.x,-400,400),clamp(+s.y,0,TOP3+2)+.02,clamp(+s.z,-400,400));
+  me=placeSaved(s,clamp(+s.x,-400,400),clamp(+s.y,0,TOP4+2)+.02,clamp(+s.z,-400,400));
   me.yaw=num(s.yaw,0,-1e4,1e4);me.falls=Math.max(0,s.falls|0);me.jumps=Math.max(0,s.jumps|0);
-  // (ver 3 added u, top and cp: a run saved before them has none, so it's a run from the street that hasn't been through the gate)
-  Object.assign(run,{t:num(s.t,0,0,1e7),falls:me.falls,jumps:me.jumps,maxY:Math.max(num(s.maxY,0,0,TOP3+5),me.y),fin:num(s.fin,0,0,1e7),mile:num(s.mile,0,0,1e7),zone:U.zoneAt(me.y),
-    u:num(s.u,0,0,1e7),top:num(s.top,0,0,1e7),cp:s.cp?1:0});
+  // (ver 3 added u, top and cp: a run saved before them has none, so it's a run from the street that hasn't been through the gate;
+  // ver 4 added v and zen, and cp 2: one saved before them hasn't been above the Lodestar)
+  Object.assign(run,{t:num(s.t,0,0,1e7),falls:me.falls,jumps:me.jumps,maxY:Math.max(num(s.maxY,0,0,TOP4+5),me.y),fin:num(s.fin,0,0,1e7),mile:num(s.mile,0,0,1e7),zone:U.zoneAt(me.y),
+    u:num(s.u,0,0,1e7),top:num(s.top,0,0,1e7),cp:s.cp===2?2:s.cp?1:0,v:num(s.v,0,0,1e7),zen:num(s.zen,0,0,1e7)});
   // a run saved before the course grew (no ver): reaching the top then was reaching the old summit, so that time is
   // the milestone's, and the run carries on from there with the clock where it stopped
   if(!s.ver&&run.fin){run.mile=run.fin;run.t=Math.max(run.t,run.fin);run.fin=0}
@@ -3451,7 +3946,7 @@ function loadRun(){
 // Saved: where you stand; on a moving platform, which one and where on it; in the air, your speed and
 // where the fall started too (so coming back mid-fall carries on with the same fall).
 function saveRun(){
-  const o={ver:3,x:r2(me.x),y:r2(me.y),z:r2(me.z),yaw:r3(me.yaw),t:Math.round(run.t*10)/10,falls:me.falls,jumps:me.jumps,maxY:Math.round(run.maxY*10)/10,fin:run.fin,mile:run.mile,u:Math.round(run.u*10)/10,top:run.top,cp:run.cp};
+  const o={ver:4,x:r2(me.x),y:r2(me.y),z:r2(me.z),yaw:r3(me.yaw),t:Math.round(run.t*10)/10,falls:me.falls,jumps:me.jumps,maxY:Math.round(run.maxY*10)/10,fin:run.fin,mile:run.mile,u:Math.round(run.u*10)/10,top:run.top,cp:run.cp,v:Math.round(run.v*10)/10,zen:run.zen};
   const m=me.mantle,g=me.gnd;
   if(ride){const e=ride.ph[ride.ph.length-1].b;o.x=r2(e[0]);o.y=r2(e[1]);o.z=r2(e[2])}   // in the lift or on the stairs: where they come out
   else if(m){o.x=r2(m.tx);o.y=r2(m.ty);o.z=r2(m.tz)}   // halfway up a ledge: the top of it
@@ -3461,13 +3956,16 @@ function saveRun(){
 }
 function saveBest(){store.set('best',best)}
 // A new run: from the street, or (where: 'gate', for anyone who has reached the Crown) at the gate on the Crown,
-// standing on the bank on its far side where the ride through it comes out, with the far side's clock at zero.
+// standing on the bank on its far side where the ride through it comes out, with the far side's clock at zero, or
+// (where: 'lode', for anyone who has reached the Lodestar) on the Lodestar, facing the way on, with its clock at zero.
+const LODE=PATH.find(c=>c.summit===3),LODE_OUT=LODE&&PATH[LODE.path+1];
+function lodeSpot(){const a=Math.atan2(LODE_OUT.x-LODE.x,LODE_OUT.z-LODE.z);return[LODE.x+Math.sin(a)*5.5,LODE.y1,LODE.z+Math.cos(a)*5.5,a]}
 function newRun(where){
-  const gate=where==='gate'&&!!course.portal,o=gate?course.portal.out:null;
-  me=gate?U.Body(o[0],o[1]+.02,o[2]):U.Body(START.x,START.y1+.02,START.z);me.gnd=gate?course.portal.bank:START;me.yaw=gate?gateFaceYaw():Math.PI/2;camYaw=me.yaw;camPitch=.3;
+  const lode=where==='lode'&&!!LODE_OUT,gate=!lode&&where==='gate'&&!!course.portal,o=gate?course.portal.out:lode?lodeSpot():null;
+  me=gate||lode?U.Body(o[0],o[1]+.02,o[2]):U.Body(START.x,START.y1+.02,START.z);me.gnd=gate?course.portal.bank:lode?LODE:START;me.yaw=gate?gateFaceYaw():lode?o[3]:Math.PI/2;camYaw=me.yaw;camPitch=.3;
   if(ride){ride=null;setHum(false);for(const k in doorWant)doorWant[k]=0;if(myAv.root.parent!==scene)scene.add(myAv.root)}
   const z=U.zoneAt(me.y);
-  Object.assign(run,{t:0,falls:0,jumps:0,maxY:gate?me.y:0,fin:0,mile:0,zone:z,u:0,top:0,cp:gate?1:0});G.winShown=false;G.spec=null;G.pbShown=false;G.lastZone=z;
+  Object.assign(run,{t:0,falls:0,jumps:0,maxY:gate||lode?me.y:0,fin:0,mile:0,zone:z,u:0,top:0,cp:gate?1:lode?2:0,v:0,zen:0});G.winShown=false;G.spec=null;G.pbShown=false;G.lastZone=z;
   saveRun();for(const k in hudCache)delete hudCache[k];
 }
 let hadRun=loadRun();
@@ -4029,7 +4527,8 @@ wt=Date.now()/1000-EPOCH;U.setTime(W,wt);U.setTime(W,wt);
 const hudCache={};
 // the run clocks: this side of the gate the run clock (until the Crown); the far side its own (until the Lodestar), not
 // counting the ride through the gate
-function runTick(dt){if(G.mode!=='play'||G.paused)return;if(U.dimAt(me.y)){if(!run.top&&!(ride&&ride.kind==='portal'))run.u+=dt}else if(!run.fin)run.t+=dt}
+// (above the Lodestar, once it's reached or a run starts there: run.v, from the Lodestar to the Zenith)
+function runTick(dt){if(G.mode!=='play'||G.paused)return;if(U.dimAt(me.y)){if(run.top||run.cp===2){if(!run.zen)run.v+=dt}else if(!(ride&&ride.kind==='portal'))run.u+=dt}else if(!run.fin)run.t+=dt}
 // Is the gate on the Crown open to you? Once you've reached the Crown on this run.
 function gateOpen(){return run.fin>0&&G.mode==='play'}
 // which way to face coming out of the gate on the far side: toward the next platform after the bank
@@ -4116,7 +4615,8 @@ function afterSteps(dt){
   // the old summit (a milestone now) and the top
   if(me.gnd&&me.gnd.summit===1&&!run.mile&&!run.fin){run.mile=Math.max(.1,run.t);onMilestone()}
   if(me.gnd&&me.gnd.summit===2&&!run.fin&&!run.cp){run.fin=Math.max(.1,run.t);onSummit()}
-  if(me.gnd&&me.gnd.summit===3&&!run.top){run.top=Math.max(.1,run.u);onTop3()}
+  if(me.gnd&&me.gnd.summit===3&&!run.top&&run.cp!==2){run.top=Math.max(.1,run.u);onTop3()}
+  if(me.gnd&&me.gnd.summit===4&&!run.zen&&(run.top||run.cp===2)){run.zen=Math.max(.1,run.v);onTop4()}
   // standing on a pulse platform that's about to go dark: it ticks
   if(me.gnd&&me.gnd.kind==='blink'){const c=me.gnd,left=(c.blink.on-U.blinkU(c,W.t))*c.blink.T,q=Math.floor(left*4);if(left<1.2&&q!==G.tickQ){G.tickQ=q;sfx('tick')}}
   // a new zone (the new ones say what's special about them; not over the old summit's banner: it waits)
@@ -4147,7 +4647,7 @@ function fireworks(x,y,z){
 function onSummit(){
   sfx('fanfare');confetti(me.x,me.y,me.z);fireworks(me.x,me.y,me.z);
   best.w2=(best.w2|0)+1;const pbT=!best.t2||run.fin<best.t2;if(pbT)best.t2=Math.round(run.fin*10)/10;best.h=Math.max(best.h,TOP);saveBest();saveRun();
-  $('winTitle').textContent=TX('You reached the Crown');$('winGate').hidden=true;
+  $('winTitle').textContent=TX('You reached the Crown');$('winGate').hidden=true;$('winLode').hidden=true;
   $('wTime').innerHTML=esc(fmtT(run.fin))+(pbT?'<span class="pb">Best!</span>':'');$('wMax').textContent=Math.min(TOP,Math.round(run.maxY))+' m';$('wFalls').textContent=String(me.falls);$('wJumps').textContent=String(me.jumps);
   $('winSub').textContent=(pbT&&best.w2>1?TX('A new best time.'):best.w2>1?TX('Best time {t}.',{t:fmtT(best.t2)}):TX('Your first time up here. 3000 metres, every one of them.'))+(run.mile?' '+TX('Old summit at {t}.',{t:fmtT(run.mile)}):'')+' '+TX('A gate has opened on the Crown: 3000 metres more on the other side.');
   $('winSpec').hidden=!(Net.refs&&[...others.values()].some(o=>o.live()));
@@ -4158,9 +4658,20 @@ function onSummit(){
 function onTop3(){
   sfx('fanfare');confetti(me.x,me.y,me.z);fireworks(me.x,me.y,me.z);
   best.w3=(best.w3|0)+1;const pbT=!best.t3||run.top<best.t3;if(pbT)best.t3=Math.round(run.top*10)/10;best.h=Math.max(best.h,TOP3);saveBest();saveRun();
-  $('winTitle').textContent=TX('You reached the Lodestar');$('winGate').hidden=false;
+  $('winTitle').textContent=TX('You reached the Lodestar');$('winGate').hidden=false;$('winLode').hidden=true;
   $('wTime').innerHTML=esc(fmtT(run.top))+(pbT?'<span class="pb">Best!</span>':'');$('wMax').textContent=Math.min(TOP3,Math.round(run.maxY))+' m';$('wFalls').textContent=String(me.falls);$('wJumps').textContent=String(me.jumps);
-  $('winSub').textContent=(pbT&&best.w3>1?TX('A new best time from the gate.'):best.w3>1?TX('Best time from the gate {t}.',{t:fmtT(best.t3)}):TX('6000 metres. The time is from the gate on the Crown to here.'))+(run.fin&&!run.cp?' '+TX('The Crown at {t}.',{t:fmtT(run.fin)}):'');
+  $('winSub').textContent=(pbT&&best.w3>1?TX('A new best time from the gate.'):best.w3>1?TX('Best time from the gate {t}.',{t:fmtT(best.t3)}):TX('6000 metres. The time is from the gate on the Crown to here.'))+(run.fin&&!run.cp?' '+TX('The Crown at {t}.',{t:fmtT(run.fin)}):'')+' '+TX('The climb goes on: 5000 metres more to the Zenith, timed from here.');
+  $('winSpec').hidden=!(Net.refs&&[...others.values()].some(o=>o.live()));
+  G.winShown=true;$('win').hidden=false;unlock();showAd('adEnd');
+  if(Net.refs)Net.pub(true);
+}
+// The Zenith, 11000 m: the top. Its time is from the Lodestar (from reaching it, or from starting a run on it).
+function onTop4(){
+  sfx('fanfare');confetti(me.x,me.y,me.z);fireworks(me.x,me.y,me.z);
+  best.w4=(best.w4|0)+1;const pbT=!best.t4||run.zen<best.t4;if(pbT)best.t4=Math.round(run.zen*10)/10;best.h=Math.max(best.h,TOP4);saveBest();saveRun();
+  $('winTitle').textContent=TX('You reached the Zenith');$('winGate').hidden=true;$('winLode').hidden=false;
+  $('wTime').innerHTML=esc(fmtT(run.zen))+(pbT?'<span class="pb">Best!</span>':'');$('wMax').textContent=Math.min(TOP4,Math.round(run.maxY))+' m';$('wFalls').textContent=String(me.falls);$('wJumps').textContent=String(me.jumps);
+  $('winSub').textContent=(pbT&&best.w4>1?TX('A new best time from the Lodestar.'):best.w4>1?TX('Best time from the Lodestar {t}.',{t:fmtT(best.t4)}):TX('11000 metres, the top of everything. The time is from the Lodestar to here.'))+(run.top&&run.cp!==2?' '+TX('The Lodestar at {t}.',{t:fmtT(run.top)}):'');
   $('winSpec').hidden=!(Net.refs&&[...others.values()].some(o=>o.live()));
   G.winShown=true;$('win').hidden=false;unlock();showAd('adEnd');
   if(Net.refs)Net.pub(true);
@@ -4175,11 +4686,13 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 let toastT=0;function toast(t,s,sec){const b=$('toast');b.querySelector('b').textContent=t;b.querySelector('span').textContent=s||'';b.style.opacity='1';clearTimeout(toastT);toastT=setTimeout(()=>b.style.opacity='0',(sec||2.4)*1000)}
 function feed(t){const box=$('feed'),d=document.createElement('div');d.textContent=t;box.appendChild(d);while(box.children.length>4)box.firstChild.remove();setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),700)},4200)}
 // zone ticks on the height bar
-// the height bar runs to the Lodestar (6000 m), with a gold mark at the old summit and a violet one at the gate on the Crown
-const BAR=TOP3;
-(function(){const bar=$('bar');for(const z of U.ZONES){if(!z.y0)continue;const t=document.createElement('div');t.className='tick'+(z.at?' gate':'');t.style.bottom=((z.at||z.y0)/BAR*100)+'%';t.textContent=z.name;bar.appendChild(t)}
+// the height bar runs to the Zenith (11000 m), with a gold mark at the old summit, a violet one at the gate on the Crown
+// and a blue one at the Lodestar
+const BAR=TOP4;
+(function(){const bar=$('bar');for(const z of U.ZONES){if(!z.y0)continue;const t=document.createElement('div');t.className='tick'+(z.at?' gate':'')+(z.y0<SUMMIT?' low':'');t.style.bottom=((z.at||z.y0)/BAR*100)+'%';t.textContent=z.name;bar.appendChild(t)}
   const m=document.createElement('div');m.className='mile';m.title='Old summit, 1000 m';m.style.bottom=(SUMMIT/BAR*100)+'%';bar.appendChild(m);
-  const g=document.createElement('div');g.className='mile gate';g.title='The Crown and its gate, 3000 m';g.style.bottom=(TOP/BAR*100)+'%';bar.appendChild(g)})();
+  const g=document.createElement('div');g.className='mile gate';g.title='The Crown and its gate, 3000 m';g.style.bottom=(TOP/BAR*100)+'%';bar.appendChild(g);
+  const l=document.createElement('div');l.className='mile lode';l.title='The Lodestar, 6000 m';l.style.bottom=(TOP3/BAR*100)+'%';bar.appendChild(l)})();
 let hudT=0;
 function updateHud(dt){
   if(G.mode!=='play')return;
@@ -4188,8 +4701,8 @@ function updateHud(dt){
   setText('altN',String(Math.floor(y)));
   setText('zoneName',U.ZONES[U.zoneAt(y)].name);
   setText('runBest',Math.floor(run.maxY)+' m');setText('pbH',Math.floor(Math.max(best.h,run.maxY))+' m');
-  // through the gate the clock is the far side's own, from the gate
-  setText('clock',U.dimAt(me.y)?fmtT(run.top||run.u):fmtT(run.fin||run.t));
+  // through the gate the clock is the far side's own, from the gate; past the Lodestar, the one from the Lodestar
+  setText('clock',U.dimAt(me.y)?(run.top||run.cp===2?fmtT(run.zen||run.v):fmtT(run.u)):fmtT(run.fin||run.t));
   $('barFill').style.height=clamp(y/BAR*100,0,100)+'%';$('barBest').style.bottom=clamp(run.maxY/BAR*100,0,100)+'%';
   // hints
   let h='';
@@ -4210,13 +4723,14 @@ function renderBoard(){
   let md=bar.querySelector('.dot.me');if(!md){md=document.createElement('div');md.className='dot me';bar.appendChild(md)}md.style.background=myColor;md.style.bottom=clamp(me.y/BAR*100,0,100)+'%';
   for(const [id,o] of others)if(o.dot&&!want.has(id)){o.dot.remove();o.dot=null}
   if(!on)return;
-  const rows=[{id:Net.uid||'me',n:(myName||TX('You')),c:myColor,y:me.y,f:run.fin,k:run.top,me:1}];
-  for(const [id,o] of others)if(o.live())rows.push({id,n:o.n,c:o.c,y:o.ent.y,f:o.f,k:o.k||0});
-  // the Lodestar's times first, then everyone through the gate by height, then the Crown's times, then by height
-  const rank=r=>r.k?3e7-r.k:r.y>=DIM_Y?2e7+r.y:r.f?1e7-r.f:r.y;rows.sort((a,b)=>rank(b)-rank(a));
-  const key=rows.map(r=>r.id+Math.floor(r.y)+r.f+r.k+r.n).join('|');if(hudCache.board===key)return;hudCache.board=key;
+  const rows=[{id:Net.uid||'me',n:(myName||TX('You')),c:myColor,y:me.y,f:run.fin,k:run.top,q:run.zen,me:1}];
+  for(const [id,o] of others)if(o.live())rows.push({id,n:o.n,c:o.c,y:o.ent.y,f:o.f,k:o.k||0,q:o.q||0});
+  // the Zenith's times first, then everyone above the Lodestar by height, then the Lodestar's times, then everyone
+  // through the gate by height, then the Crown's times, then by height
+  const rank=r=>r.q?6e7-r.q:r.y>=TOP3+.5?5e7+r.y:r.k?3e7-r.k:r.y>=DIM_Y?2e7+r.y:r.f?1e7-r.f:r.y;rows.sort((a,b)=>rank(b)-rank(a));
+  const key=rows.map(r=>r.id+Math.floor(r.y)+r.f+r.k+r.q+r.n).join('|');if(hudCache.board===key)return;hudCache.board=key;
   setText('boardTitle',Net.isPublic?'Public room':'Room '+(Net.room||'up-test').replace(/^up-/,''));setText('boardN',rows.length+'/'+MAX_ROOM);
-  $('boardList').innerHTML=rows.map((r,i)=>'<li class="'+(r.me?'me':'')+'"><span class="r">'+(i+1)+'</span><span class="d" style="background:'+r.c+'"></span><span class="n">'+esc(r.n)+(r.me?' '+TX('(you)'):'')+'</span><span class="h">'+(r.k?'✦ '+fmtT(r.k):r.f&&r.y<DIM_Y?'★ '+fmtT(r.f):Math.floor(Math.max(0,r.y))+' m')+'</span></li>').join('');
+  $('boardList').innerHTML=rows.map((r,i)=>'<li class="'+(r.me?'me':'')+'"><span class="r">'+(i+1)+'</span><span class="d" style="background:'+r.c+'"></span><span class="n">'+esc(r.n)+(r.me?' '+TX('(you)'):'')+'</span><span class="h">'+(r.q?'☀ '+fmtT(r.q):r.k&&r.y<TOP3+.5?'✦ '+fmtT(r.k):r.f&&r.y<DIM_Y?'★ '+fmtT(r.f):Math.floor(Math.max(0,r.y))+' m')+'</span></li>').join('');
 }
 
 // =====================================================================
@@ -4256,6 +4770,8 @@ const Net={
   node(){const o={n:myName||'Climber',c:myColor,x:r2(me.x),z:r2(me.z),h:r3(me.yaw),ts:Math.round(this.now()),y:r2(me.y),a:animCode(),m:Math.floor(run.maxY),t:Math.floor(run.t),f:run.fin?Math.round(run.fin*10)/10:0,b:Math.floor(best.h),j:this.j};
     // k: time from the gate on the Crown to the Lodestar (only once there; older pages don't read it)
     if(run.top)o.k=Math.round(run.top*10)/10;
+    // q: time from the Lodestar to the Zenith (only once there; older pages don't read it)
+    if(run.zen)o.q=Math.round(run.zen*10)/10;
     // o: what a captain wears (gear.js), only while Gear is open to them and something is worn; null clears it again
     const g=gearCode();if(g||this.oSent)o.o=g||null;this.oSent=!!g;return o},
   async count(room){
@@ -4302,7 +4818,7 @@ function onNode(uid,v){
   const n=cleanName(v.n)||'Climber',c=isColor(v.c)?v.c:'#9aa3ad',ts=fin(v.ts,0,9e15);
   if(!o){
     if(Net.now()-ts>LIVE_MS||!isFinite(+v.x)||!isFinite(+v.z))return;
-    const x0=fin(v.x,-3000,3000),y0=fin(v.y,-5,TOP3+100),z0=fin(v.z,-3000,3000),h0=fin(v.h,-100,100);
+    const x0=fin(v.x,-3000,3000),y0=fin(v.y,-5,TOP4+100),z0=fin(v.z,-3000,3000),h0=fin(v.h,-100,100);
     o={n,c,ts,ent:{x:x0,y:y0,z:z0,yaw:h0,tx:x0,ty:y0,tz:z0,tyaw:h0,a:0,spd:0,vy:0,landT:9},av:makeAvatar(c),seen:performance.now(),f:0,
       live(){return Net.now()-this.ts<LIVE_MS&&performance.now()-this.seen<LIVE_MS}};
     o.sh=makeShadow();scene.add(o.av.root);o.tag=makeTag(n,c);scene.add(o.tag);others.set(uid,o);
@@ -4310,15 +4826,17 @@ function onNode(uid,v){
   }
   if(o.n!==n||o.c!==c){o.n=n;if(o.c!==c){o.c=c;setAvatarColor(o.av,c)}scene.remove(o.tag);freeMesh(o.tag);o.tag=makeTag(n,c);scene.add(o.tag)}
   o.ts=ts;o.seen=performance.now();
-  const e=o.ent;if(isFinite(+v.x)&&isFinite(+v.z)){e.tx=clamp(+v.x,-3000,3000);e.ty=clamp(+v.y||0,-5,TOP3+100);e.tz=clamp(+v.z,-3000,3000)}
+  const e=o.ent;if(isFinite(+v.x)&&isFinite(+v.z)){e.tx=clamp(+v.x,-3000,3000);e.ty=clamp(+v.y||0,-5,TOP4+100);e.tz=clamp(+v.z,-3000,3000)}
   e.tyaw=fin(v.h,-100,100);e.a=v.a|0;
   // keep a short history to draw them from (netsmooth.js); a jump of more than 25 m is a respawn, so start afresh there
   if(!o.lag){o.lag=NetSmooth.lag();o.snaps=[]}
-  if(o.lag.note(ts,Net.now())){const l=o.snaps[o.snaps.length-1];if(l&&Math.hypot(e.tx-l.x,e.ty-l.y,e.tz-l.z)>25)o.snaps.length=0;o.snaps.push({t:ts,x:e.tx,y:e.ty,z:e.tz,h:e.tyaw})}o.m=fin(v.m,0,TOP3+5);o.t=fin(v.t,0,1e7);
+  if(o.lag.note(ts,Net.now())){const l=o.snaps[o.snaps.length-1];if(l&&Math.hypot(e.tx-l.x,e.ty-l.y,e.tz-l.z)>25)o.snaps.length=0;o.snaps.push({t:ts,x:e.tx,y:e.ty,z:e.tz,h:e.tyaw})}o.m=fin(v.m,0,TOP4+5);o.t=fin(v.t,0,1e7);
   // f is the time at the top: the Crown. (An older copy of this page still open somewhere sends its time at 1000 m as f; that isn't the top any more.)
   const f=o.m>=TOP-5?fin(v.f,0,1e7):0;if(f&&!o.f&&performance.now()-(G.joinedAt||0)>2500){feed(TX('{n} reached the Crown in {t}!',{n,t:fmtT(f)}));sfx('best')}o.f=f;
   // k: their time from the gate to the Lodestar (ignored unless their highest this run is up there)
   const k=o.m>=TOP3-5?fin(v.k,0,1e7):0;if(k&&!o.k&&performance.now()-(G.joinedAt||0)>2500){feed(TX('{n} reached the Lodestar in {t}!',{n,t:fmtT(k)}));sfx('best')}o.k=k;
+  // q: their time from the Lodestar to the Zenith (ignored unless their highest this run is up there)
+  const q=o.m>=TOP4-5?fin(v.q,0,1e7):0;if(q&&!o.q&&performance.now()-(G.joinedAt||0)>2500){feed(TX('{n} reached the Zenith in {t}!',{n,t:fmtT(q)}));sfx('best')}o.q=q;
   // o: a captain's Gear (gear.js, fetched only when someone wears something); a reward is drawn only if their best height `b` reached it
   const oc=typeof v.o==='string'&&v.o.length<=16?v.o:'';
   if(oc!==(o.oc||'')){o.oc=oc;const b=fin(v.b,0,TOP+5);if(oc)gearLoad().then(g=>{if(others.get(uid)===o&&o.oc===oc)g.dress(o.av,g.parse(oc,b))}).catch(()=>{});else if(GEAR)GEAR.dress(o.av,null)}
@@ -4402,6 +4920,7 @@ function showPause(){
   $('pauseSub').textContent=(Net.refs?(Net.isPublic?'Public room':'Room '+Net.room.replace(/^up-/,''))+' · the others keep climbing. ':'The clock is stopped. ')+'Your run is saved where you stand.';
   $('leave').textContent=Net.refs?'Leave the room':'Main menu';
   $('gatePause').hidden=!crownReached()||!course.portal;
+  $('lodePause').hidden=!lodeReached()||!LODE_OUT;
   unlock();saveRun();
 }
 function resume(){if(!G.paused)return;G.paused=false;$('pause').hidden=true;requestLock()}
@@ -4413,13 +4932,16 @@ function toMenu(){
 }
 function refreshMenu(){
   const has=run.t>0||me.y>2||run.cp>0,far=U.dimAt(me.y);
-  $('play').textContent=has?(run.top?'Back to the Lodestar':run.fin&&!far?'Back to the Crown':'Keep climbing · '+Math.floor(Math.max(0,me.y))+' m'):'Start climbing';
+  $('play').textContent=has?(run.zen?'Back to the Zenith':run.top&&me.y<TOP3+.5?'Back to the Lodestar':run.fin&&!far?'Back to the Crown':'Keep climbing · '+Math.floor(Math.max(0,me.y))+' m'):'Start climbing';
   $('newRun').hidden=!has;
   // the one checkpoint: anyone whose saved records show they've reached the Crown can start at its gate
   $('gateRun').hidden=!crownReached()||!course.portal;
+  $('lodeRun').hidden=!lodeReached()||!LODE_OUT;
   $('recH').textContent=Math.floor(Math.max(best.h,run.maxY))+' m';$('recT').textContent=best.time?fmtT(best.time):'–';$('recW').textContent=best.t2?fmtT(best.t2):'–';
-  const l=best.t3>0||best.h>DIM_Y;$('recLBox').hidden=!l;$('recL').textContent=best.t3?fmtT(best.t3):'–';$('recLBox').parentNode.classList.toggle('four',l);
+  const l=best.t3>0||best.h>DIM_Y,zr=best.t4>0||best.h>TOP3+.5;$('recLBox').hidden=!l;$('recL').textContent=best.t3?fmtT(best.t3):'–';$('recZBox').hidden=!zr;$('recZ').textContent=best.t4?fmtT(best.t4):'–';
+  $('recLBox').parentNode.classList.toggle('four',l&&!zr);$('recLBox').parentNode.classList.toggle('five',l&&zr);
 }
+function lodeStartToast(){toast(TX('The Lodestar'),NUM(6000)+' m · '+TX('The climb to the Zenith is timed from here.'),4.5);sfx('zone')}
 function gateStartToast(){const Z=U.ZONES[U.zoneAt(me.y)];toast(TX('The Crown gate'),NUM(3000)+' m · '+TX(Z.intro),4.5);sfx('zone')}
 function openSettings(){$('settings').hidden=false;syncSettings()}
 function closeSettings(){$('settings').hidden=true;if(G.mode==='play'&&!G.paused)requestLock()}
@@ -4441,6 +4963,8 @@ $('keysMenu').onclick=()=>KB.open();$('keysPause').onclick=()=>KB.open();
 $('play').onclick=playSolo;
 $('newRun').onclick=()=>{newRun();playSolo()};
 $('gateRun').onclick=()=>{newRun('gate');playSolo();gateStartToast()};
+$('lodeRun').onclick=()=>{newRun('lode');playSolo();lodeStartToast()};
+$('lodePause').onclick=()=>{newRun('lode');resume();lodeStartToast()};
 $('gatePause').onclick=()=>{newRun('gate');resume();gateStartToast()};
 $('quick').onclick=quickMatch;$('joinRoom').onclick=joinPrivate;$('room').addEventListener('keydown',e=>{if(e.key==='Enter')joinPrivate()});
 $('name').value=myName;$('name').addEventListener('input',()=>{myName=cleanName($('name').value);store.set('name',myName)});
@@ -4454,6 +4978,7 @@ $('winStay').onclick=()=>{$('win').hidden=true;requestLock()};
 $('winSpec').onclick=()=>{if(!startSpectate())$('winSpec').hidden=true};
 $('winNew').onclick=()=>{$('win').hidden=true;newRun();requestLock()};
 $('winGate').onclick=()=>{$('win').hidden=true;newRun('gate');gateStartToast();requestLock()};
+$('winLode').onclick=()=>{$('win').hidden=true;newRun('lode');lodeStartToast();requestLock()};
 $('winMenu').onclick=toMenu;
 // Ads
 let adScript=null;
