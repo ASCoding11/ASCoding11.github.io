@@ -30,7 +30,7 @@
     const mat = S.domeMat = new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, fog: false,
       uniforms: { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sunDir: { value: S.sunDir }, sunCol: { value: new THREE.Color() }, disc: { value: 1 }, time: { value: 0 }, cloudCol: { value: new THREE.Color() }, cloudShade: { value: new THREE.Color() } },
-      vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }',
       fragmentShader: [
         'uniform vec3 top; uniform vec3 hor; uniform vec3 sunDir; uniform vec3 sunCol; uniform float disc; uniform float time; uniform vec3 cloudCol; uniform vec3 cloudShade; varying vec3 vDir;',
         'float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
@@ -56,7 +56,10 @@
         '}'].join('\n')
     });
     const dome = S.dome = new THREE.Mesh(new THREE.SphereGeometry(560, 28, 14), mat);
-    dome.frustumCulled = false; dome.renderOrder = -10; dome.matrixAutoUpdate = true;
+    // The dome sits on the far plane (z = w above) and is drawn after everything solid, so the depth test leaves out
+    // every pixel something stands in front of: its clouds are worked out only where the sky shows, not under the
+    // land and trees as well.
+    dome.frustumCulled = false; dome.renderOrder = 50; dome.matrixAutoUpdate = true;
     scene.add(dome);
     // stars
     const r = HK.rng(5), n = 700, pos = new Float32Array(n * 3);
