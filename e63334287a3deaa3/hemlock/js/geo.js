@@ -71,6 +71,39 @@
     for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), l = Math.hypot(x, y, z) || 1; nor.setXYZ(i, x / l, y / l, z / l); }
     return g;
   };
+  // A bent tube through a list of points (THREE.Vector3), with a radius at each, `seg` sides and open ends. Each ring
+  // lies across the tube's direction there (the mean of the ways in and out), and is turned on from the last one along
+  // the bend rather than set afresh, so the tube never twists; where separate cylinders would kink and gape at a bend,
+  // this bends smoothly. (Give the last point a tiny radius to close the tip.)
+  const _tq = new THREE.Quaternion(), _tt = new THREE.Vector3(), _tp = new THREE.Vector3(), _tu = new THREE.Vector3(), _tw = new THREE.Vector3(), _ta = new THREE.Vector3();
+  G.tube = function (pts, rad, seg) {
+    const n = pts.length, pos = [], nor = [], idx = [];
+    for (let i = 0; i < n; i++) {
+      if (i === 0) _tt.subVectors(pts[1], pts[0]).normalize();
+      else if (i === n - 1) _tt.subVectors(pts[i], pts[i - 1]).normalize();
+      else _tt.subVectors(pts[i + 1], pts[i]).normalize().add(_ta.subVectors(pts[i], pts[i - 1]).normalize()).normalize();
+      if (i === 0) { _tu.set(0, 1, 0); if (Math.abs(_tt.y) > 0.9) _tu.set(1, 0, 0); _tu.cross(_tt).normalize(); }
+      else _tu.applyQuaternion(_tq.setFromUnitVectors(_tp, _tt)).normalize();
+      _tp.copy(_tt);
+      _tw.crossVectors(_tt, _tu);
+      for (let k = 0; k < seg; k++) {
+        const a = k / seg * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+        const dx = _tu.x * c + _tw.x * s, dy = _tu.y * c + _tw.y * s, dz = _tu.z * c + _tw.z * s;
+        pos.push(pts[i].x + dx * rad[i], pts[i].y + dy * rad[i], pts[i].z + dz * rad[i]);
+        nor.push(dx, dy, dz);
+      }
+    }
+    // (corner k of ring i, then round to k + 1, then on to ring i + 1: that turns the outside to the front)
+    for (let i = 0; i < n - 1; i++) for (let k = 0; k < seg; k++) {
+      const a = i * seg + k, b = i * seg + (k + 1) % seg, c = a + seg, d = b + seg;
+      idx.push(a, b, c, b, d, c);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    g.setIndex(idx);
+    return g;
+  };
   G.box = (x, y, z) => new THREE.BoxGeometry(x, y, z);
   G.cone = (r, h, seg) => new THREE.ConeGeometry(r, h, seg || 8, 1, true);
 
