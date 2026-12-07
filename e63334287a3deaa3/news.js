@@ -94,6 +94,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-07', version: '2.27.2', title: 'Holidays: back to the plain winter page', kind: 'fix',
+     tags: ['Back Room', 'Holidays'], items: [
+      'The games page no longer opens on the cabin. You go straight to the games.',
+      'The Retro TV look is gone: normal letters, sharp game pictures and no scan lines.',
+      'The holiday scene stays until January 6: snow, the tree, the snowman, the menorah, the diya, gingerbread and lights.']},
     {date: '2026-12-07', version: '2.27.1', title: 'Home page: simpler coming-soon card', kind: 'fix',
      tags: ['Home page'], items: [
       'The Experiments tab on the home page now simply says other sites are coming soon.']},
