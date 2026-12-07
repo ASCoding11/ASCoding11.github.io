@@ -48,17 +48,20 @@
     for (const f of FING) out.push(P(f[1], 0, f[0]), P(f[1] + f[2], 0, f[0]), P(f[1] + f[2] + f[3], 0, f[0]));
     return out;
   }
+  // which piece of clothing a corner is on (Builder.gm, kept per corner; the shader's cloth.w): its folds, seams and
+  // stitching are worked out from where it is in the bind pose (CLOTH_GLSL)
+  const G_TORSO = 1, G_SKIRT = 2, G_ARM = 3, G_LEG = 4, G_FOOT = 5, G_BELT = 6, G_SCARF = 7, G_COLLAR = 8, G_STRAP = 9, G_TAIL = 10;
   // colour regions
   const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17;
 
   // ------------------------------------------------------------------ a small mesh builder with bone weights
-  function Builder() { this.pos = []; this.idx = []; this.reg = []; this.bi = []; this.bw = []; this.tint = []; this.warm = []; this.ct = 1; this.cw = 0; }
+  function Builder() { this.pos = []; this.idx = []; this.reg = []; this.bi = []; this.bw = []; this.tint = []; this.warm = []; this.gar = []; this.gm = 0; this.ct = 1; this.cw = 0; }
   const BP = Builder.prototype;
   // w: bone weights [[bone, weight], ...] or a function of the corner's position; tint: how light (1 = the region's colour)
   BP.vert = function (x, y, z, reg, w, tint, warm) {
     const i = this.pos.length / 3;
     if (typeof w === 'function') w = w(x, y, z);
-    this.pos.push(x, y, z); this.reg.push(reg); this.tint.push(tint == null ? 1 : tint); this.warm.push(warm || 0);
+    this.pos.push(x, y, z); this.reg.push(reg); this.tint.push(tint == null ? 1 : tint); this.warm.push(warm || 0); this.gar.push(this.gm);
     for (let k = 0; k < 4; k++) { this.bi.push(w[k] ? w[k][0] : 0); this.bw.push(w[k] ? w[k][1] : 0); }
     return i;
   };
@@ -150,6 +153,7 @@
     const base = this.pos.length / 3;
     for (let i = 0; i < o.pos.length; i += 3) this.pos.push(o.pos[i] * s + tx, o.pos[i + 1] * s + ty, o.pos[i + 2] * s + tz);
     for (const r of o.reg) this.reg.push(r);
+    for (const v of o.gar) this.gar.push(v);
     for (const v of o.tint) this.tint.push(v);
     for (const v of o.warm) this.warm.push(v);
     for (const v of o.bi) this.bi.push(v);
@@ -222,18 +226,22 @@
     const N = q ? 20 : 12, NL = q ? 12 : 8, g = L.girth, A = L.arm, G = L.leg;
     const top = L.outfit === 1 ? VEST : TUNIC, bare = L.outfit === 2, long = !bare && L.sleeve === 1;
     // ---- torso
+    b.gm = G_TORSO;
     const secs = [];
     for (const t of TORSO) secs.push([[0, t[0], t[3]], [t[1] * g, 0, 0], [0, 0, t[2] * g], t[0] < 0.99 ? PANTS : top, wTorso(t[0])]);
     const tr = b.tube(secs, N, TE);
     b.cap(tr[0], N, PANTS, [[HIPS, 1]], [0, 0.9, 0], 0.02);
     // ---- neck and collar
+    b.gm = 0;
     const NK = L.neck;
     b.tube([[[0, 1.45, 0], [0.058 * NK, 0, 0], [0, 0, 0.06 * NK], SKIN, [[CHEST, 1]], false, 0.86], [[0, 1.5, 0.003], [0.053 * NK, 0, 0], [0, 0, 0.056 * NK], SKIN, [[CHEST, 0.7], [HEAD, 0.3]], false, 0.86],
       [[0, 1.56, 0.006], [0.05 * NK, 0, 0], [0, 0, 0.054 * NK], SKIN, [[CHEST, 0.25], [HEAD, 0.75]], false, 0.82], [[0, 1.63, 0.008], [0.05 * NK, 0, 0], [0, 0, 0.054 * NK], SKIN, [[HEAD, 1]], false, 0.8]], q ? 12 : 8, 2);
     const cl = L.outfit === 1 ? TUNIC : TRIM;
+    b.gm = G_COLLAR;
     b.tube([[[0, 1.478, 0.001], [0.086, 0, 0], [0, 0, 0.08], cl, [[CHEST, 1]]], [[0, 1.512, 0.002], [0.066 * NK + 0.004, 0, 0], [0, 0, 0.068 * NK + 0.004], cl, [[CHEST, 1]]],
       [[0, 1.512, 0.002], [0.057 * NK, 0, 0], [0, 0, 0.06 * NK], cl, [[CHEST, 1]], false, 0.6]], N, 2);
     // ---- a laced slit below the collar
+    b.gm = 0;
     if (L.vneck && q) {
       const P = (x, y, o) => [x, y, torsoZ(x, y, g) + o], W = [[CHEST, 1]], yb = 1.318, yt = 1.44, hw = 0.02;
       const s0 = b.vert(...P(-hw, yt, 0.003), TRIM, W, 0.55), s1 = b.vert(...P(hw, yt, 0.003), TRIM, W, 0.55), s2 = b.vert(...P(0, yb, 0.003), TRIM, W, 0.75);
@@ -247,11 +255,14 @@
     const H = (y, o, reg, cut, tint) => { const t = torsoAt(Math.max(y, 0.93), g); hem.push([[0, y, 0], [Math.max(t[0] + o, thighX(y) + 0.005 + o * 0.35), 0, 0], [0, 0, t[1] + o], reg, wHem, cut, tint]); };
     H(1.0, 0.004, TUNIC, false, 0.8); H(0.95, 0.012, TUNIC, false, 0.9); H(0.9, 0.021, TUNIC); H(0.842, 0.03, TUNIC);
     H(0.84, 0.031, TRIM, true, 1.25); H(0.802, 0.037, TRIM, false, 1.25); H(0.798, 0.033, TRIM, false, 0.8); H(0.82, 0.014, TRIM, false, 0.5);
+    b.gm = G_SKIRT;
     b.tube(hem, N, 2.4);
     // ---- belt and buckle, pouch
     const bt = y => torsoAt(y, g);
+    b.gm = G_BELT;
     b.tube([[[0, 0.98, 0], [bt(0.98)[0] + 0.006, 0, 0], [0, 0, bt(0.98)[1] + 0.007], BELT, wTorso(0.98), false, 0.7], [[0, 0.986, 0], [bt(0.99)[0] + 0.014, 0, 0], [0, 0, bt(0.99)[1] + 0.015], BELT, wTorso(0.99)],
       [[0, 1.032, 0], [bt(1.03)[0] + 0.014, 0, 0], [0, 0, bt(1.03)[1] + 0.015], BELT, wTorso(1.03)], [[0, 1.038, 0], [bt(1.04)[0] + 0.005, 0, 0], [0, 0, bt(1.04)[1] + 0.006], BELT, wTorso(1.04), false, 0.7]], N, TE);
+    b.gm = 0;
     if (q) {
       const zb = bt(1.0)[1] + 0.017;
       b.tube([[[0, 1.009, zb], [0.025, 0, 0], [0, 0.027, 0], METAL, wTorso(1.0), false, 0.75], [[0, 1.009, zb + 0.005], [0.025, 0, 0], [0, 0.027, 0], METAL, wTorso(1.0)], [[0, 1.009, zb + 0.005], [0.016, 0, 0], [0, 0.018, 0], METAL, wTorso(1.0), false, 1.2],
@@ -266,21 +277,26 @@
     // ---- a strap from the right shoulder to the left hip
     if (L.strap) {
       const n = q ? 28 : 14, half = 0.021, first = b.pos.length / 3;
+      b.gm = G_STRAP;
       const at = (ph, off) => { const x0 = Math.sin(ph), y = clamp(1.238 - 0.222 * x0 + off, 0.99, 1.462), t = torsoAt(y, g); return [sq(x0, TE) * (t[0] + 0.008), y, t[2] + sq(Math.cos(ph), TE) * (t[1] + 0.008)]; };
       for (let k = 0; k < n; k++) { const ph = k / n * Math.PI * 2, p0 = at(ph, half), p1 = at(ph, -half); b.vert(p0[0], p0[1], p0[2], BELT, wTorso(p0[1]), 0.92); b.vert(p1[0], p1[1], p1[2], BELT, wTorso(p1[1]), 0.8); }
       for (let k = 0; k < n; k++) { const a = first + k * 2, c = first + ((k + 1) % n) * 2; b.idx.push(a, a + 1, c, c, a + 1, c + 1); }
+      b.gm = 0;
     }
     // ---- a scarf round the neck with one end hanging, or a hood lying on the back
     if (L.scarf) {
       const n = q ? 14 : 8, m = q ? 7 : 5, first = b.pos.length / 3, W = [[CHEST, 1]];
+      b.gm = G_SCARF;
       for (let k = 0; k < n; k++) {
         const ph = k / n * Math.PI * 2, cx = Math.sin(ph) * 0.086, cz = Math.cos(ph) * 0.08 + 0.004, dip = Math.cos(ph) * 0.022;
         for (let j = 0; j < m; j++) { const a = j / m * Math.PI * 2, rr = 0.031 + 0.007 * Math.sin(ph * 3 + L.seed); b.vert(cx + Math.sin(ph) * Math.cos(a) * rr, 1.488 - dip + Math.sin(a) * rr * 1.2, cz + Math.cos(ph) * Math.cos(a) * rr, SCARF, W, 0.82 + 0.22 * Math.sin(a)); }
       }
       for (let k = 0; k < n; k++) for (let j = 0; j < m; j++) { const a = first + k * m + j, c = first + k * m + (j + 1) % m, a2 = first + ((k + 1) % n) * m + j, c2 = first + ((k + 1) % n) * m + (j + 1) % m; b.idx.push(a, a2, c, c, a2, c2); }
       const z0 = torsoZ(0.05, 1.42, g), z1 = torsoZ(0.06, 1.3, g);
+      b.gm = G_TAIL;
       const tl = b.tube([[[0.045, 1.46, z0 + 0.012], [0.026, 0, 0], [0, 0, 0.012], SCARF, W], [[0.052, 1.38, z0 + 0.014], [0.029, 0, 0], [0, 0, 0.01], SCARF, W, false, 0.9], [[0.06, 1.3, z1 + 0.012], [0.031, 0, 0], [0, 0, 0.008], SCARF, W, false, 1.05], [[0.062, 1.285, z1 + 0.012], [0.03, 0, 0], [0, 0, 0.006], SCARF, W, false, 0.8]], q ? 8 : 6, 2.6);
       b.cap(tl[tl.length - 1], q ? 8 : 6, SCARF, W, [0.06, 1.35, z1], 0, 0.8);
+      b.gm = 0;
     } else if (L.hood) {
       b.blob([0, 1.452, -0.098], [0.128, 0.058, 0.072], q ? 7 : 5, q ? 12 : 8, top, [[CHEST, 1]], (p, dx, dy, dz) => { if (dz > 0.2) p[2] *= 0.5; if (dy > 0 && Math.abs(dx) < 0.5) p[1] *= 0.72; b.ct = 0.78 + 0.24 * dy; });
     }
@@ -305,8 +321,10 @@
       const br = L.wraps ? SHIRT : BELT, wt = L.wraps ? 0.62 : 0.9, w0 = L.wraps ? 0.8 : 1, bp = L.wraps ? 0.003 : 0.006;
       P(0.358, 0.048 + pd, 0.049 + pd, br, true, 0.6); P(0.36, 0.048 + bp, 0.049 + bp, br, false, w0); P(0.395, 0.045 + bp, 0.046 + bp, br, false, wt); P(0.43, 0.041 + bp, 0.043 + bp, br, false, w0); P(0.465, 0.036 + bp, 0.039 + bp, br, false, wt); P(0.498, 0.032 + bp, 0.036 + bp, br, false, w0);
       P(0.5, 0.032, 0.037, br, false, 0.5); P(0.5, 0.032, 0.037, SKIN, true, 0.85); P(0.525, 0.03, 0.036, SKIN);
+      b.gm = G_ARM;
       const ar = b.tube(arm, NL, 2.15);
       b.cap(ar[0], NL, cp, [[UP, 1]], [sg * 0.3, 1.44, 0]);
+      b.gm = 0;
       // the hand: far off a loose fist, a mitten round whatever it holds; close up a palm, thumb and jointed fingers
       if (q) buildHand(b, L, sg, HA, FO);
       else {
@@ -327,13 +345,16 @@
       P(0.5, 0.058, 0.064, PANTS, -0.003); P(0.545, 0.059, 0.066, PANTS, -0.008);
       P(0.545, 0.059, 0.066, CUFF, -0.008, true, 0.6); P(0.547, 0.071, 0.078, CUFF, -0.008); P(0.59, 0.07, 0.078, CUFF, -0.01); P(0.592, 0.064, 0.072, CUFF, -0.01, false, 0.6);
       P(0.592, 0.064, 0.072, BOOTS, -0.01, true, 0.8); P(0.63, 0.062, 0.07, BOOTS, -0.011); P(0.72, 0.053, 0.059, BOOTS, -0.008); P(0.82, 0.046, 0.052, BOOTS, -0.002, false, 0.92); P(0.89, 0.047, 0.055, BOOTS, 0, false, 0.9);
+      b.gm = G_LEG;
       const lr = b.tube(leg, NL, 2.2);
       b.cap(lr[0], NL, PANTS, [[HIPS, 1]], [sg * 0.095, 0.7, 0]);
+      b.gm = G_FOOT;
       const fw = [[FT, 1]], x = sg * 0.095, n = q ? 10 : 6;
       const fs = (z, hw2, tp, bot) => [[x, (tp + bot) / 2, z], [hw2, 0, 0], [0, (tp - bot) / 2, 0], BOOTS, fw];
       const foot = [fs(-0.082, 0.032, -0.006, -0.052), fs(-0.06, 0.05, 0.03, -0.067), fs(-0.01, 0.056, 0.046, -0.067), fs(0.045, 0.059, 0.018, -0.067), fs(0.105, 0.061, -0.004, -0.067), fs(0.152, 0.056, -0.014, -0.066), fs(0.182, 0.04, -0.03, -0.062)];
       const fr = b.tube(foot, n, 2.7);
       b.cap(fr[0], n, BOOTS, fw, [x, -0.02, 0], 0.01); b.cap(fr[fr.length - 1], n, BOOTS, fw, [x, -0.03, 0.05], 0.012);
+      b.gm = 0;
     }
     // ---- painted shade: lighter chest, darker under the arms, inside the legs and at the soles
     for (let i = 0; i < b.reg.length; i++) {
@@ -675,6 +696,10 @@
       }
     }
     g.setAttribute('wear', new THREE.BufferAttribute(wr, 4));
+    // what each corner is made of and which piece of clothing it is on (CLOTH_GLSL)
+    const cl = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) { const k = STUFF[b.reg[i]]; if (k) cl[i * 4 + k - 1] = 1; cl[i * 4 + 3] = b.gar[i]; }
+    g.setAttribute('cloth', new THREE.BufferAttribute(cl, 4));
     g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(b.bi), 4));
     g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(b.bw), 4));
     g.setIndex(b.idx);
@@ -738,6 +763,261 @@
     '    }',
     '  }',
     '}'].join('\n');
+  // What each region is made of, for the cloth's detail (same order as SHINE): 1 woven (the tunic, its border, the
+  // trousers, the shirt), 2 leather (the boots, the belt and bracers, the jerkin, the boots' cuffs), 3 knitted (the
+  // scarf), 0 not cloth.
+  const STUFF = [0, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 0];
+  // Cloth that looks like cloth, close up (the near body and the far one alike, on Balanced and Pretty: B.clothDetail).
+  // Drawn by the shader where each corner lies in the bind pose (standing, arms straight out to the sides, palms down),
+  // so it moves with the body and costs no triangles. The cloth attribute says what a corner is made of (x woven, y
+  // leather, z knitted) and which piece it is on (w, G_*). There is:
+  //  - blotches a few centimetres across and the grain under them: slubs running down woven cloth (along a sleeve),
+  //    leather's pores, a knit's fuzz (from HK.noise3, read with its slopes so it fades evenly as it shrinks);
+  //  - seams, each a narrow groove with the cloth puffed a little either side, down the sides of the body and over the
+  //    shoulders, round the tops of the sleeves, down both sides of each trouser leg, up the back of each boot, across
+  //    the toe caps; a jerkin has two more down the front and two down the back, all sewn each side in a pale waxed
+  //    thread (clStitch: dashes 3.5 mm long every 6 mm), and stitching round its armholes; stitching too along the
+  //    tunic's border, a short sleeve's band, the collar, both edges of the belt and the strap, a bracer's ends, the
+  //    boots' cuffs and soles; holes in the belt beside the buckle;
+  //  - folds, each a height h = a sin(ph) whose slope bends the light (clFold), with the hollows shaded: the skirt hangs
+  //    in folds that deepen toward the hem; a tunic blouses over the belt (a jerkin creases across the waist instead);
+  //    cloth gathers under the arms (they hang down in play) in folds fanning out from each armpit; a sleeve hangs in
+  //    folds toward its end; inside a long sleeve's elbow and behind each knee it creases, more as the joint bends
+  //    (uBend, from Body.pose); a long sleeve bunches where it goes into the bracer and trousers above the boots; the
+  //    boots crease round the ankle and up the shaft;
+  //  - cloth wraps on the forearm wound round in a spiral, each turn over the edge of the one before; the knitted scarf
+  //    in ribs; the boots' toes and heels scuffed paler; the belt darker along its edges.
+  // The light is bent by the height's slope in the bind pose (clG), taken across the screen through vBP's own slopes
+  // (as for the trees' leaves), so it needs no tangents and is right however the body bends. Everything thins out with
+  // the size of a pixel (fw, metres across): stitches into a faint line, then seams, then folds (kf), then the blotches
+  // (km), and past 1.5 cm a pixel nothing is worked out at all. Each contender's folds fall their own way (sd, from the
+  // same place in the noise as their dirt).
+  const CLOTH_GLSL = ['uniform vec4 uBend;', 'uniform float uClothOn;', 'varying vec4 vCloth;', 'vec3 clG = vec3(0.0);',
+    // the slope of smoothstep(e0, e1, x)
+    'float clDS(float e0, float e1, float x) { float t = clamp((x - e0) / (e1 - e0), 0.0, 1.0); return 6.0 * t * (1.0 - t) / (e1 - e0); }',
+    // a line d from its middle, w its half width: how strongly it shows in this pixel (a line narrower than a pixel
+    // spreads out and fades, keeping its strength over the pixel the same, so it never flickers)
+    'float clLine(float d, float w, float fw) { float W = max(w, 0.7 * fw); return w / W * exp(-d * d / (W * W)); }',
+    // a seam d across it, u which way is across: the groove and the cloth puffed either side (into clG, while that is
+    // bigger than about a pixel); returns how strongly the line shows
+    'float clSeam(float d, vec3 u, float dep, float fw) {',
+    '  float w = 0.0014, g = exp(-d * d / (w * w)), e = (abs(d) - 0.0038) / 0.003, pu = exp(-e * e);',
+    '  float kb = 1.0 - smoothstep(0.6 * w, 3.0 * w, fw);',
+    '  clG += kb * dep * (2.0 * d / (w * w) * g - 0.8 * e / 0.003 * pu * sign(d)) * u;',
+    '  return clLine(d, w, fw);',
+    '}',
+    // a row of stitches e from its line, "along" how far along it
+    'float clStitch(float e, float along, float fw) {',
+    '  float row = clLine(e, 0.00055, fw), k = 1.0 - smoothstep(0.0009, 0.0026, fw);',
+    '  float f = fract(along / 0.006), dash = smoothstep(0.0, 0.12, f) * (1.0 - smoothstep(0.54, 0.66, f));',
+    '  return row * mix(0.55, dash, k);',
+    '}',
+    // folds h = a sin(ph), ga and gp the slopes of a and ph: bends the light, returns sin(ph) for shading the hollows
+    'float clFold(float a, vec3 ga, float ph, vec3 gp) { float s = sin(ph); clG += ga * s + a * cos(ph) * gp; return s; }',
+    // how far forward the middle of a leg is at height y (the leg's sections in buildBody)
+    'float clLegZ(float y) {',
+    '  if (y > 0.79) return 0.004 * (1.0 - smoothstep(0.79, 0.89, y));',
+    '  if (y > 0.51) return mix(0.003, 0.004, (y - 0.51) / 0.28);',
+    '  if (y > 0.445) return mix(0.007, 0.003, (y - 0.445) / 0.065);',
+    '  if (y > 0.39) return mix(-0.003, 0.007, (y - 0.39) / 0.055);',
+    '  if (y > 0.26) return mix(-0.011, -0.003, (y - 0.26) / 0.13);',
+    '  return mix(0.0, -0.011, clamp(y / 0.26, 0.0, 1.0));',
+    '}',
+    'vec3 clothCol(vec3 c, vec3 p, vec4 k, float fw, vec3 px, vec3 py) {',
+    '  int gm = int(k.w + 0.5);',
+    '  float wv = k.x, lt = k.y, kn = k.z;',
+    '  vec3 o = uDirtO * 7.0;',
+    '  float sd = 6.2832 * fract(dot(uDirtO, vec3(1.7, 2.3, 3.1)));',
+    '  float kf = 1.0 - smoothstep(0.006, 0.014, fw), km = 1.0 - smoothstep(0.009, 0.015, fw);',
+    '  float m = 1.0, dk = 0.0, thr = 0.0;',
+    // blotches, and the grain finer than them
+    '  vec2 n1 = textureGrad(uDirtN, p * 3.1 + o, px * 3.1, py * 3.1).rg;',
+    '  if (wv > 0.01) {',
+    '    vec3 sc = gm == 3 ? vec3(1.6, 9.0, 9.0) : vec3(9.0, 1.6, 9.0);',
+    '    float sl = textureGrad(uDirtN, p * sc - o, px * sc, py * sc).r;',
+    '    m *= 1.0 + wv * km * (0.1 * (n1.g - 0.5) + 0.065 * (sl - 0.5));',
+    '  }',
+    '  if (lt > 0.01) {',
+    '    float gr = textureGrad(uDirtN, p * 23.0 + o.zxy, px * 23.0, py * 23.0).r;',
+    '    m *= 1.0 + lt * km * (0.24 * (n1.g - 0.5) + 0.08 * (gr - 0.5));',
+    '  }',
+    '  if (kn > 0.01) {',
+    '    float fz = textureGrad(uDirtN, p * 14.0 + o.yzx, px * 14.0, py * 14.0).r;',
+    '    m *= 1.0 + kn * km * (0.16 * (n1.g - 0.5) + 0.14 * (fz - 0.5));',
+    '  }',
+    // ---- the body and the skirt: th round the body (0 the front, π/2 the left side)
+    '  if (gm == 1 || gm == 2) {',
+    '    float r2 = max(dot(p.xz, p.xz), 0.0025), th = atan(p.x, p.z), ax = abs(p.x);',
+    '    vec3 gth = vec3(p.z, 0.0, -p.x) / r2;',
+    '    float zs = -0.008 * smoothstep(1.43, 1.47, p.y);',
+    '    dk += 0.3 * clSeam(p.z - zs, vec3(0.0, 0.0, 1.0), 0.0007, fw);',
+    '    if (lt > 0.5) {',
+    '      thr += clStitch(abs(p.z - zs) - 0.0045, p.y + ax, fw);',
+    '      float xs = 0.072 + 0.02 * smoothstep(1.25, 1.46, p.y), d = ax - xs;',
+    '      if (p.y < 1.47) { dk += 0.3 * clSeam(d, vec3(sign(p.x), 0.0, 0.0), 0.0007, fw); thr += clStitch(abs(d) - 0.0045, p.y, fw); }',
+    '      if (ax > 0.12) thr += clStitch(length(vec2(p.y - 1.44, p.z)) - 0.074, atan(p.z, p.y - 1.44) * 0.074, fw);',
+    '    }',
+    '    if (gm == 1 && kf > 0.0) {',
+    '      if (p.y < 1.17) {',
+    '        if (wv > 0.5) {',
+    '          float a = 0.0024 * kf * (1.0 - smoothstep(1.042, 1.16, p.y));',
+    '          vec3 ga = vec3(0.0, -0.0024 * kf * clDS(1.042, 1.16, p.y), 0.0);',
+    '          float ph = 17.0 * th + 1.3 * sin(3.0 * th + sd) + 0.8 * sin(7.0 * th + 2.0 * sd);',
+    '          vec3 gp = (17.0 + 3.9 * cos(3.0 * th + sd) + 5.6 * cos(7.0 * th + 2.0 * sd)) * gth;',
+    '          float f = clFold(a, ga, ph, gp);',
+    '          dk += 0.22 * (a / 0.0024) * smoothstep(0.1, 1.0, -f);',
+    '        } else {',
+    '          float a = 0.0011 * kf * (1.0 - smoothstep(1.042, 1.13, p.y));',
+    '          float ph = (p.y - 1.04) * 330.0 + 1.6 * sin(2.0 * th + sd) + 0.9 * sin(5.0 * th - sd);',
+    '          vec3 gp = vec3(0.0, 330.0, 0.0) + (3.2 * cos(2.0 * th + sd) + 4.5 * cos(5.0 * th - sd)) * gth;',
+    '          float f = clFold(a, vec3(0.0), ph, gp);',
+    '          dk += 0.15 * (a / 0.0011) * smoothstep(0.2, 1.0, -f);',
+    '        }',
+    '      }',
+    '      if (ax > 0.1 && p.y > 1.18 && p.y < 1.42) {',
+    '        vec2 q = vec2(p.z, 1.41 - p.y); float r = length(q), al = atan(q.x, q.y), sx = sign(p.x);',
+    '        float a = 0.0022 * kf * smoothstep(0.025, 0.07, r) * (1.0 - smoothstep(0.1, 0.2, r)) * (1.0 - smoothstep(0.75, 1.35, abs(al))) * smoothstep(0.11, 0.15, ax) * mix(1.0, 0.4, lt);',
+    '        float ph = 7.0 * al + 0.9 * sin(3.0 * al + 1.7 * sd + sx);',
+    '        vec3 gp = (7.0 + 2.7 * cos(3.0 * al + 1.7 * sd + sx)) * vec3(0.0, q.x, q.y) / max(r * r, 1e-4);',
+    '        float f = clFold(a, vec3(0.0), ph, gp);',
+    '        dk += 0.2 * (a / 0.0022) * smoothstep(0.1, 1.0, -f);',
+    '      }',
+    '    }',
+    '    if (gm == 2) {',
+    '      if (kf > 0.0) {',
+    '        float am = 0.7 + 0.3 * sin(2.0 * th + sd), a0 = kf * (0.001 + 0.0042 * (1.0 - smoothstep(0.84, 0.995, p.y)));',
+    '        vec3 ga = vec3(0.0, -0.0042 * kf * clDS(0.84, 0.995, p.y), 0.0) * am + a0 * 0.6 * cos(2.0 * th + sd) * gth;',
+    '        float ph = 13.0 * th + 1.2 * sin(3.0 * th + 2.0 * sd) + 0.7 * sin(5.0 * th + 3.0 * sd);',
+    '        vec3 gp = (13.0 + 3.6 * cos(3.0 * th + 2.0 * sd) + 3.5 * cos(5.0 * th + 3.0 * sd)) * gth;',
+    '        float f = clFold(a0 * am, ga, ph, gp);',
+    '        dk += 0.26 * am * (a0 / 0.0052) * smoothstep(0.1, 1.0, -f);',
+    '      }',
+    '      if (p.y < 0.845) thr += clStitch(p.y - 0.8355, th * sqrt(r2), fw);',
+    '    }',
+    '  }',
+    // ---- the arms: s out along the arm from the shoulder joint, ph0 round it (0 on top, π/2 in front, π underneath)
+    '  if (gm == 3) {',
+    '    float sx = sign(p.x), s = abs(p.x) - 0.185;',
+    '    vec2 q = vec2(p.y - 1.44, p.z); float r2 = max(dot(q, q), 4e-4), ra = sqrt(r2), ph0 = atan(q.y, q.x);',
+    '    vec3 gph = vec3(0.0, -q.y, q.x) / r2, gs = vec3(sx, 0.0, 0.0);',
+    '    float bend = min(p.x < 0.0 ? uBend.x : uBend.y, 1.0);',
+    '    if (wv > 0.5 && s < 0.357) {',
+    '      dk += 0.3 * clSeam(s - 0.014, gs, 0.0007, fw);',
+    '      if (kf > 0.0 && s < 0.2) {',
+    '        float a = 0.0017 * kf * smoothstep(0.035, 0.15, s) * (1.0 - smoothstep(0.165, 0.2, s));',
+    '        float ph = 6.0 * ph0 + 0.9 * sin(2.0 * ph0 + sd);',
+    '        vec3 gp = (6.0 + 1.8 * cos(2.0 * ph0 + sd)) * gph;',
+    '        float f = clFold(a, 0.0017 * kf * (clDS(0.035, 0.15, s) * (1.0 - smoothstep(0.165, 0.2, s)) - smoothstep(0.035, 0.15, s) * clDS(0.165, 0.2, s)) * gs, ph, gp);',
+    '        dk += 0.18 * (a / 0.0017) * smoothstep(0.1, 1.0, -f);',
+    '      }',
+    '      if (s > 0.155 && s < 0.185) thr += clStitch(abs(s - 0.1695) - 0.0085, ph0 * ra, fw);',
+    '      if (kf > 0.0 && s > 0.22) {',
+    '        float e = (s - 0.29) / 0.03, fm = smoothstep(0.15, 0.85, sin(ph0)), cw = cos(ph0 - 1.5708);',
+    '        float ph = (s - 0.29 + 0.016 * (1.0 - cw)) * 300.0 + 0.9 * sin(3.0 * ph0 + sd);',
+    '        vec3 gp = 300.0 * gs + (300.0 * 0.016 * sin(ph0 - 1.5708) + 2.7 * cos(3.0 * ph0 + sd)) * gph;',
+    '        float a = 0.0021 * kf * (0.2 + 0.8 * bend) * exp(-e * e) * fm * (0.55 + 0.45 * sin(0.5 * ph + 2.0 * ph0 + sd));',
+    '        float f = clFold(a, vec3(0.0), ph, gp);',
+    '        dk += 0.25 * (a / 0.0021) * smoothstep(0.0, 1.0, -f);',
+    '        float b = 0.0013 * kf * smoothstep(0.3, 0.352, s) * (0.6 + 0.4 * sin(2.0 * ph0 + 1.3 * sd));',
+    '        ph = s * 340.0 + 2.2 * sin(ph0 + sd) + 1.1 * sin(3.0 * ph0 - sd);',
+    '        gp = 340.0 * gs + (2.2 * cos(ph0 + sd) + 3.3 * cos(3.0 * ph0 - sd)) * gph;',
+    '        f = clFold(b, vec3(0.0), ph, gp);',
+    '        dk += 0.2 * (b / 0.0013) * smoothstep(0.1, 1.0, -f);',
+    '      }',
+    '    }',
+    // cloth wraps: five turns from the wrist up, each over the edge of the one before
+    '    if (wv > 0.5 && s >= 0.357 && s < 0.501) {',
+    '      float bS = (0.5 - s) / 0.142 * 5.0 + ph0 * 0.1591549, fr = fract(bS), kw = 1.0 - smoothstep(0.004, 0.01, fw);',
+    '      clG += kw * 0.0011 * (-5.0 / 0.142 * gs + 0.1591549 * gph);',
+    '      m *= mix(1.0, 0.86 + 0.14 * smoothstep(0.0, 0.6, fr), kw);',
+    '      dk += 0.3 * clLine(fr * 0.0284, 0.0016, fw);',
+    '    }',
+    // leather bracers: sewn round both ends
+    '    if (lt > 0.5 && s > 0.355 && s < 0.502) thr += clStitch(abs(s - 0.4285) - 0.063, ph0 * ra, fw);',
+    '  }',
+    // ---- the legs: ps round each leg (0 the front, π/2 the outside, π the back)
+    '  if (gm == 4) {',
+    '    float sx = sign(p.x);',
+    '    vec2 q = vec2((p.x - sx * 0.095) * sx, p.z - clLegZ(p.y)); float r2 = max(dot(q, q), 4e-4), ps = atan(q.x, q.y), cs = q.y / sqrt(r2);',
+    '    vec3 gps = vec3(q.y * sx, 0.0, -q.x) / r2;',
+    '    if (wv > 0.5) {',
+    '      dk += 0.3 * clSeam(q.y, vec3(0.0, 0.0, 1.0), 0.0007, fw);',
+    '      if (kf > 0.0) {',
+    '        float bend = min(p.x < 0.0 ? uBend.z : uBend.w, 1.0), e = (p.y - 0.44) / 0.034, bk = smoothstep(0.3, 0.85, -cs);',
+    '        float ph = (p.y - 0.44) * 370.0 + 1.4 * sin(2.0 * ps + sd);',
+    '        float a = 0.0024 * kf * (0.2 + 0.8 * bend) * exp(-e * e) * bk * (0.55 + 0.45 * sin(0.5 * ph + 3.0 * ps + sd));',
+    '        vec3 gp = vec3(0.0, 370.0, 0.0) + 2.8 * cos(2.0 * ps + sd) * gps;',
+    '        float f = clFold(a, vec3(0.0), ph, gp);',
+    '        dk += 0.25 * (a / 0.0024) * smoothstep(0.0, 1.0, -f);',
+    '        ph = (p.y - 0.345) * 300.0 + 1.7 * sin(ps + 2.0 * sd) + 0.8 * sin(3.0 * ps - sd);',
+    '        gp = vec3(0.0, 300.0, 0.0) + (1.7 * cos(ps + 2.0 * sd) + 2.4 * cos(3.0 * ps - sd)) * gps;',
+    '        float bv = 0.6 + 0.4 * sin(0.5 * ph + 2.0 * ps + sd), b = 0.0023 * kf * (1.0 - smoothstep(0.35, 0.45, p.y)) * bv;',
+    '        f = clFold(b, vec3(0.0, -0.0023 * kf * clDS(0.35, 0.45, p.y) * bv, 0.0), ph, gp);',
+    '        dk += 0.22 * (b / 0.0023) * smoothstep(0.1, 1.0, -f);',
+    '      }',
+    '    }',
+    '    if (lt > 0.5) {',
+    '      if (p.y > 0.296) thr += clStitch(p.y - 0.3045, ps * sqrt(r2), fw);',
+    '      else {',
+    '        float bm = smoothstep(0.2, 0.6, -cs);',
+    '        dk += 0.3 * bm * clSeam(q.x, vec3(sx, 0.0, 0.0), 0.0006, fw);',
+    '        thr += bm * clStitch(abs(q.x) - 0.0035, p.y, fw);',
+    '        if (kf > 0.0) {',
+    '          float e = (p.y - 0.115) / 0.045;',
+    '          float a = kf * (0.0007 + 0.0014 * smoothstep(0.0, 0.7, cs) * exp(-e * e)) * (1.0 - smoothstep(0.24, 0.29, p.y)) * smoothstep(0.04, 0.08, p.y);',
+    '          float ph = p.y * 190.0 + 1.3 * sin(2.0 * ps + sd) + 0.6 * sin(5.0 * ps);',
+    '          vec3 gp = vec3(0.0, 190.0, 0.0) + (2.6 * cos(2.0 * ps + sd) + 3.0 * cos(5.0 * ps)) * gps;',
+    '          float f = clFold(a, vec3(0.0), ph, gp);',
+    '          dk += 0.2 * (a / 0.0021) * smoothstep(0.2, 1.0, -f);',
+    '        }',
+    '      }',
+    '    }',
+    '  }',
+    // ---- the boots' feet: the welt stitched round the sole, a seam across the toe cap, the toe and heel scuffed paler
+    '  if (gm == 5) {',
+    '    float lx = p.x - sign(p.x) * 0.095;',
+    '    thr += 0.8 * clStitch(p.y + 0.0425, p.z + 1.5 * abs(lx), fw);',
+    '    if (p.y > 0.0) {',
+    '      float d = p.z - 0.098 - 5.0 * lx * lx;',
+    '      dk += 0.25 * clSeam(d, normalize(vec3(-10.0 * lx, 0.0, 1.0)), 0.0006, fw);',
+    '      thr += clStitch(abs(d) - 0.004, lx, fw);',
+    '    }',
+    '    m *= 1.0 + km * (0.3 * smoothstep(0.135, 0.185, p.z) + 0.15 * (1.0 - smoothstep(-0.085, -0.06, p.z))) * n1.r;',
+    '  }',
+    // ---- the belt: sewn along both edges, darker along them, holes beside the buckle
+    '  if (gm == 6) {',
+    '    float d = abs(p.y - 1.009);',
+    '    thr += clStitch(d - 0.0175, atan(p.x, p.z) * 0.16, fw);',
+    '    m *= 1.0 - 0.18 * smoothstep(0.012, 0.023, d);',
+    '    if (p.z > 0.0 && p.x > 0.038 && p.x < 0.118) {',
+    '      float hx = (fract((p.x - 0.038) / 0.02) - 0.5) * 0.02;',
+    '      dk += 0.85 * (1.0 - smoothstep(0.0022, 0.0022 + fw, length(vec2(hx, p.y - 1.009))));',
+    '    }',
+    '  }',
+    // ---- the scarf: ribs along it, round the neck and down its end
+    '  if (gm == 7 || gm == 10) {',
+    '    float kr = 1.0 - smoothstep(0.003, 0.008, fw), rib;',
+    '    if (gm == 7) {',
+    '      float ph = atan(p.x, p.z - 0.004); vec3 nr = vec3(sin(ph), 0.0, cos(ph));',
+    '      vec3 o2 = p - vec3(nr.x * 0.086, 1.488 - nr.z * 0.022, nr.z * 0.08 + 0.004);',
+    '      float R = dot(o2, nr), Y = o2.y, a = atan(Y, R);',
+    '      rib = clFold(0.0009 * kr, vec3(0.0), a * 11.0, 11.0 * (R * vec3(0.0, 1.0, 0.0) - Y * nr) / max(R * R + Y * Y, 1e-5));',
+    '    } else rib = clFold(0.0008 * kr, vec3(0.0), p.x * 740.0, vec3(740.0, 0.0, 0.0));',
+    '    m *= 1.0 + 0.1 * kr * rib;',
+    '  }',
+    // ---- the collar, sewn down; the strap, sewn along both edges and darker along them
+    '  if (gm == 8) thr += clStitch(p.y - 1.4855, atan(p.x, p.z) * 0.08, fw);',
+    '  if (gm == 9) {',
+    '    float x0 = sign(p.x) * pow(min(abs(p.x) / 0.172, 1.0), 1.25), d = abs(p.y - 1.238 + 0.222 * x0);',
+    '    thr += clStitch(d - 0.016, p.x + p.z, fw);',
+    '    m *= 1.0 - 0.15 * smoothstep(0.013, 0.02, d);',
+    '  }',
+    // seams and hollows darken it; thread is a lighter shade of woven cloth, and pale waxed linen on leather
+    '  c *= m * (1.0 - min(dk, 0.7));',
+    '  return mix(c, mix(c * 1.35, vec3(0.36, 0.28, 0.17), lt), 0.75 * min(thr, 1.0));',
+    '}'].join('\n');
+  B.clothU = { value: 1 };
+  B.clothDetail = on => { B.clothU.value = on ? 1 : 0; };
   // cloth and skin: matt shading, softened so the dark side isn't a hard line, plus a little sky light on the edges and a
   // highlight from the sun as strong as the region's shine (when wet: darker, a broader highlight, and the sky caught in
   // the film of water on the edges) (the animals share it; their shine comes from fauna.js, and
@@ -751,20 +1031,29 @@
     m.userData.dirt = { value: new THREE.Vector3() }; m.userData.dirtO = { value: new THREE.Vector3() };
     // how far a bandage has been wound round the left and the right upper arm (rig.js's c.band; 0 none, 1 all of it)
     m.userData.band = { value: new THREE.Vector2() };
+    // how far the right and left elbow and the right and left knee are bent (Body.pose: 0 straight, 1 a right angle), for
+    // the creases in the cloth there
+    m.userData.bend = { value: new THREE.Vector4() };
     m.onBeforeCompile = sh => {
       sh.uniforms.uRim = B.rim;
       if (wrapChunk == null && THREE.ShaderChunk && THREE.ShaderChunk.lights_lambert_pars_fragment) {
         wrapChunk = THREE.ShaderChunk.lights_lambert_pars_fragment.replace(/float dotNL\s*=\s*saturate\(\s*dot\(\s*geometryNormal\s*,\s*directLight\.direction\s*\)\s*\)\s*;/, 'float dotNL = saturate( dot( geometryNormal, directLight.direction ) * 0.66 + 0.34 );')
           .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); float wk = uWet * vWet; reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * ( vShine.x * ( 1.0 - 0.8 * max( hkDirt, hkBand ) ) + 0.3 * wk ) * pow( max( dot( geometryNormal, hv ), 1e-4 ), max( mix( vShine.y, 22.0, wk ), 1.0 ) ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
       }
-      sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: HK.noise3() }; sh.uniforms.uDirtFine = B.dirtU; sh.uniforms.uBand = m.userData.band;
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position;');
+      sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: HK.noise3() }; sh.uniforms.uDirtFine = B.dirtU; sh.uniforms.uBand = m.userData.band; sh.uniforms.uBend = m.userData.bend; sh.uniforms.uClothOn = B.clothU;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nattribute vec4 cloth;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying vec4 vCloth;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position; vCloth = cloth;');
       // the dirt: once a spot is dirty enough it is covered, splotch by splotch as the noise allows, in the colour of
       // whichever kind of dirt it mostly is (lighter and darker by the noise's g), and its shine goes (hkDirt, which the
       // highlight above reads); then the soaking darkens dirt and all
-      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nuniform vec2 uBand;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nfloat hkDirt = 0.0;\nfloat hkBand = 0.0;\n' + DIRT_GLSL)
-        .replace('#include <color_fragment>', ['#include <color_fragment>', BAND_GLSL,
+      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nuniform vec2 uBand;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nfloat hkDirt = 0.0;\nfloat hkBand = 0.0;\n' + DIRT_GLSL + '\n' + CLOTH_GLSL)
+        .replace('#include <color_fragment>', ['#include <color_fragment>',
+          // the cloth's detail (the slopes across the screen are taken here, outside any branch, where they are always right)
+          'vec3 clPx = dFdx(vBP), clPy = dFdy(vBP), clSx = dFdx(-vViewPosition), clSy = dFdy(-vViewPosition);',
+          'if (uClothOn > 0.5 && vCloth.x + vCloth.y + vCloth.z > 0.01) {',
+          '  float clFw = max(length(clPx), length(clPy));',
+          '  if (clFw < 0.015) diffuseColor.rgb = clothCol(diffuseColor.rgb, vBP, vCloth, clFw, clPx, clPy);',
+          '}', BAND_GLSL,
           'if (uDirt.x + uDirt.y + uDirt.z > 0.002) {',
           '  vec3 kk = vDirt * uDirt; float k = kk.x + kk.y + kk.z;',
           '  if (k > 0.03) {',
@@ -778,6 +1067,12 @@
           '}',
           '{ diffuseColor.rgb *= 1.0 - 0.42 * uWet * vWet; }'].join('\n'));
       if (wrapChunk) f = f.replace('#include <lights_lambert_pars_fragment>', wrapChunk);
+      f = f.replace('#include <normal_fragment_maps>', ['#include <normal_fragment_maps>',
+        'if (dot(clG, clG) > 0.0) {',
+        '  vec2 cD = vec2(dot(clG, clPx), dot(clG, clPy)) * (1.0 - hkBand);',
+        '  vec3 cR1 = cross(clSy, normal), cR2 = cross(normal, clSx); float cDet = dot(clSx, cR1);',
+        '  if (abs(cDet) > 1e-14) normal = normalize(abs(cDet) * normal - sign(cDet) * (cD.x * cR1 + cD.y * cR2));',
+        '}'].join('\n'));
       sh.fragmentShader = f.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n{ float rk = 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ), r3 = rk * rk * rk; totalEmissiveRadiance += ( diffuseColor.rgb + 0.55 * rk * uWet * vWet ) * uRim * r3 * ( 0.6 + 0.4 * normal.y ); }');
     };
     m.customProgramCacheKey = () => 'hk-body';
@@ -996,7 +1291,11 @@
     foot(bn[FTR], J.knR, J.ftR, f.fR, f.Ub, -1);
     chain(bn[THL], bn[SHL], null, J.hjL, J.knL, J.ftL, L0, f.Ub, f.pF, bd);
     foot(bn[FTL], J.knL, J.ftL, f.fL, f.Ub, 1);
+    body.mat.userData.bend.value.set(bent(J.shR, J.elR, J.haR), bent(J.shL, J.elL, J.haL), bent(J.hjR, J.knR, J.ftR), bent(J.hjL, J.knL, J.ftL));
   };
+  // how far a joint is bent (0 straight, 1 a right angle), for the creases in the cloth
+  const BA = V(), BB = V();
+  function bent(a, m, c) { BA.subVectors(m, a); BB.subVectors(c, m); const l = BA.length() * BB.length(); return l > 1e-8 ? clamp(1 - BA.dot(BB) / l, 0, 2) : 0; }
 
   // ------------------------------------------------------------------ who looks like what
   const SKINS = [0xf1cdaa, 0xe2ae86, 0xcb9064, 0xad774f, 0x8a5a3c, 0x6e4731, 0xecc09a, 0xd9a273], HAIRC = [0x2c2018, 0x3f2c1c, 0x6b4526, 0x9b6a35, 0xc79a52, 0x211c19, 0x7a2f1c, 0xb9b3a8, 0x4a3628, 0x2e2925],

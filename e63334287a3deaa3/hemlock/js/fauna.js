@@ -632,6 +632,7 @@
     const sh = new Float32Array(n * 2);
     for (let i = 0; i < n; i++) { const v = SHINE[B.reg[i]]; sh[i * 2] = v[0]; sh[i * 2 + 1] = v[1]; }
     g.setAttribute('shine', new THREE.BufferAttribute(sh, 2));
+    g.setAttribute('cloth', new THREE.BufferAttribute(new Float32Array(n * 4), 4));          // (no cloth: body.js's CLOTH_GLSL)
     g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(B.bi), 4));
     g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(B.bw), 4));
     g.setIndex(B.idx);
