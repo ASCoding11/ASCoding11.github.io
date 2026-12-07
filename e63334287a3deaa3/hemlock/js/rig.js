@@ -214,7 +214,7 @@
     // feet (right, left), and how the body is carrying itself
     c.fp = [foot(), foot()];
     c.buckleK = 0; c.flingK = 0; c.lookYaw = 0; c.lookTo = 0; c.blinkT = 0.5 + Math.random() * 3; c.blinkS = 1; c.blinkK = 0;
-    c.alertT = 0; c.alertK = 0; c.easeK = 0; c.tallK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0; c.gKeep = false;
+    c.alertT = 0; c.alertK = 0; c.easeK = 0; c.tallK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0; c.gKeep = false; c.pss = 0; c.pth = 0; c.accF = 0; c.accR = 0;
     c.grip = [0, 0];          // how firmly each hand (right, left) is closed round the weapon: body.js turns the fist to suit
   };
   Rig.PART_MULT = { head: 1.35, torso: 1, arm: 0.85, leg: 0.8, body: 1 };
@@ -712,9 +712,21 @@
       ik(hj, t3, D.TH, D.SHIN, pole, kn, ft, 0.995 + 0.004 * c.tallK);
     }
     // ---- spine and chest frame ----
-    const lean = up[LN] + 0.1 * run * mv + 0.3 * c.crouchK + 0.16 * c.hunkK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
+    // Leaning into the speed: a touch forward walking (back a touch walking backwards), more running and most sprinting;
+    // well forward over the first strides of speeding up and back a little while braking (the way they are going, so
+    // speeding up sideways leans that way); and into a turn. Only in the stride, not fighting; from how the speed and the
+    // heading change, smoothed (more for a player seen over the network, whose speed jumps a little with each update,
+    // so they don't wobble).
+    if (dt > 0) {
+      const ag = stand ? c.gaitK * (1 - c.combatK) : 0, k1 = c.owned ? 16 : 8, k2 = c.owned ? 12 : 8;
+      const ss = damp(c.pss, spd, k1, dt), at = (ss - c.pss) / dt, th = Math.atan2(c.vel.x, c.vel.z);
+      const wv = spd > 0.5 ? HK.angDiff(th, c.pth) / dt : 0;     // how fast the heading turns (to the left, +)
+      c.pss = ss; c.pth = th;
+      c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
+    }
+    const lean = up[LN] + mv * (0.03 * c.mvz + 0.12 * run) + clamp(0.011 * c.accF, -0.1, 0.2) + 0.3 * c.crouchK + 0.16 * c.hunkK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
     const tw = up[TW] * m + c.flinchK * 0.25 * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK);
-    const rl = up[RL] * m + 0.04 * ws;
+    const rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1);
     const cl = Math.cos(lean), sl = Math.sin(lean);
     cu.copy(Ub).multiplyScalar(cl).addScaledVector(Fb, sl);
     cf0.copy(Fb).multiplyScalar(cl).addScaledVector(Ub, -sl);
