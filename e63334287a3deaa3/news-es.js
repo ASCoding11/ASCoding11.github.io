@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New game: Midnight Ops": "Juego nuevo: Midnight Ops",
+    "Midnight Ops": "Midnight Ops",
+    "Shooter": "Disparos",
+    "Campaign": "Campaña",
+    "Midnight Ops is a new first-person campaign shooter: a paratrooper behind the lines in Normandy, June 1944, by night.": "Midnight Ops es un nuevo juego de disparos en primera persona con campaña: un paracaidista tras las líneas enemigas en Normandía, junio de 1944, de noche.",
+    "Eight missions, from a night drop and a radio mast to a village held against tanks and a raid on a château, each with checkpoints and a grade at the end.": "Ocho misiones, desde un salto nocturno y un mástil de radio hasta un pueblo defendido contra tanques y el asalto a un château, cada una con puntos de control y una calificación al final.",
+    "Your squad fights beside you. Go in quietly and use the knife, or go in loud.": "Tu escuadra pelea a tu lado. Entra en silencio y usa el cuchillo, o entra haciendo ruido.",
+    "Mouse and keyboard, or on-screen controls on a phone (best sideways). Open it by typing ascoding11.com/midnight-ops.": "Mouse y teclado, o controles en pantalla en el teléfono (mejor en horizontal). Ábrelo escribiendo ascoding11.com/midnight-ops.",
     "Quizstream: new Sherlock Holmes questions": "Quizstream: nuevas preguntas de Sherlock Holmes",
     "Quizstream": "Quizstream",
     "The Historical Lens set has new Sherlock Holmes questions to match the presentation: the theme, Jack the Ripper, Scotland Yard and Dr. Joseph Bell. The set is now 20 questions.": "El conjunto Historical Lens tiene nuevas preguntas de Sherlock Holmes que coinciden con la presentación: el tema, Jack el Destripador, Scotland Yard y el Dr. Joseph Bell. Ahora el conjunto tiene 20 preguntas.",

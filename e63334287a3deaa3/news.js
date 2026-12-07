@@ -94,6 +94,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-06', version: '2.27', title: 'New game: Midnight Ops', kind: 'game',
+     games: ['Midnight Ops:ironveil'], img: 'm/thumbs/ironveil.jpg', tags: ['Midnight Ops', 'Shooter', 'Campaign'], items: [
+      'Midnight Ops is a new first-person campaign shooter: a paratrooper behind the lines in Normandy, June 1944, by night.',
+      'Eight missions, from a night drop and a radio mast to a village held against tanks and a raid on a château, each with checkpoints and a grade at the end.',
+      'Your squad fights beside you. Go in quietly and use the knife, or go in loud.',
+      'Mouse and keyboard, or on-screen controls on a phone (best sideways). Open it by typing ascoding11.com/midnight-ops.']},
     {date: '2026-12-03', version: '2.26', title: 'Quizstream: new Sherlock Holmes questions', kind: 'feature',
      tags: ['Quizstream'], items: [
       'The Historical Lens set has new Sherlock Holmes questions to match the presentation: the theme, Jack the Ripper, Scotland Yard and Dr. Joseph Bell. The set is now 20 questions.']},
