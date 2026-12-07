@@ -94,6 +94,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-07', version: '2.29', title: 'Choose which badges show', kind: 'feature',
+     tags: ['Badges'], items: [
+      'Top a lot of leaderboards? You can now pick which of your top-player badges and awards show by your name, and in what order.',
+      'Open You at the top of the Online panel and look for Badges by your name. Tick the ones you want, use the arrows to order them, or go back to automatic.',
+      'Up to 3 top-player shields show at once. Everyone sees your choice, and only badges you really hold can show.',
+      'If you never pick, nothing changes: your badges show just like before.']},
     {date: '2026-12-07', version: '2.28', title: 'Every university in Your school', kind: 'feature',
      tags: ['Your school'], items: [
       'Your school now has more than 30,000 universities and colleges from around the world: search for yours and pick it.',

@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Choose which badges show": "Elige qué insignias se ven",
+    "Badges": "Insignias",
+    "Top a lot of leaderboards? You can now pick which of your top-player badges and awards show by your name, and in what order.": "¿Encabezas muchas tablas? Ahora puedes elegir cuáles de tus insignias de mejor jugador y premios se ven junto a tu nombre, y en qué orden.",
+    "Open You at the top of the Online panel and look for Badges by your name. Tick the ones you want, use the arrows to order them, or go back to automatic.": "Abre Tú, arriba del panel En línea, y busca Insignias junto a tu nombre. Marca las que quieras, ordénalas con las flechas o vuelve a automático.",
+    "Up to 3 top-player shields show at once. Everyone sees your choice, and only badges you really hold can show.": "Se ven hasta 3 escudos de mejor jugador a la vez. Todos ven tu elección, y solo se pueden mostrar insignias que de verdad tienes.",
+    "If you never pick, nothing changes: your badges show just like before.": "Si nunca eliges, nada cambia: tus insignias se ven como antes.",
     "Every university in Your school": "Todas las universidades en Tu escuela",
     "Your school": "Tu escuela",
     "Your school now has more than 30,000 universities and colleges from around the world: search for yours and pick it.": "Tu escuela ahora tiene más de 30.000 universidades y colegios terciarios de todo el mundo: busca la tuya y elígela.",
