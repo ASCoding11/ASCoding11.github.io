@@ -706,6 +706,38 @@
   B.dirtDetail = on => { B.dirtU.value = on ? 1 : 0; };
   // The dirt's colours (linear): mud from walking, earth on the knees and hands, and a lighter dust from going down
   const DIRT_GLSL = 'const vec3 hkMud = vec3(0.181, 0.112, 0.058), hkEarth = vec3(0.216, 0.138, 0.076), hkDust = vec3(0.233, 0.17, 0.1);';
+  // A bandage wound round an upper arm (rig.js's c.band), drawn on the body where it lies in the bind pose (the arm
+  // straight out along x at 1.44 m, its axis through z = 0), so it costs no triangles. The strip goes round 4.4 times
+  // from the elbow end up toward the shoulder, each turn over the edge of the one before (bS counts the turns, round
+  // the arm and along it; a dark line where each turn's edge lies on the next); while it is being wound only the turns
+  // laid so far show, the last one up to where its end has got to round the arm. Off-white linen with frayed edges and a
+  // little blood come through on the outside of the arm (where, from the contender's own place in the noise); matt
+  // (hkBand); dirt and a soaking go on it as on the rest of the arm.
+  const BAND_GLSL = ['if (uBand.x + uBand.y > 0.001) {',
+    '  float bAx = abs(vBP.x), bAmt = vBP.x > 0.0 ? uBand.x : uBand.y;',
+    '  vec2 bQ = vec2(vBP.z, vBP.y - 1.44);',
+    '  if (bAmt > 0.001 && bAx > 0.26 && bAx < 0.43 && dot(bQ, bQ) < 0.0121) {',
+    '    float bU = (bAx - 0.29) / 0.11, bA = atan(bQ.y, bQ.x);',
+    '    vec2 bN = texture(uDirtN, vBP * 7.0 + uDirtO.yzx).rg;',
+    '    float bF = 0.05 * (bN.r - 0.5), bS = bU * 4.4 + bA * 0.1591549;',
+    '    float inB = smoothstep(-0.03, 0.0, bU + bF) * smoothstep(1.03, 1.0, bU - bF);',
+    '    inB *= smoothstep(0.0, 0.02, bAmt * 6.0 - (4.0 - floor(bS) + bA * 0.1591549 + 0.5));',
+    '    if (inB > 0.001) {',
+    '      float bFr = fract(bS), bW = fwidth(bS);',
+    '      float lay = mix(0.82 + 0.18 * smoothstep(0.0, 0.6, bFr) - 0.3 * (1.0 - smoothstep(0.0, 0.07, bFr)), 0.9, clamp(bW * 3.0, 0.0, 1.0));',
+    '      vec3 bC = vec3(0.6, 0.56, 0.46) * lay * (0.92 + 0.16 * bN.g);',
+    '      vec2 bD = vec2((bA - 1.2 - 0.8 * uDirtO.x) * 0.045, (bU - 0.3 - 0.4 * uDirtO.y) * 0.11);',
+    '      float bR = length(bD) / 0.021 + 0.5 * (bN.r - 0.5);',
+    '      if (bR < 1.6) {',
+    '        vec2 bM = texture(uDirtN, vBP * 23.0 - uDirtO).rg;',
+    '        bR += 0.55 * (bM.r - 0.5);',
+    '        float bBl = smoothstep(1.0, 0.8, bR);',
+    '        bC = mix(bC, vec3(0.2, 0.035, 0.025) * (0.85 + 0.3 * bM.g) * (1.0 - 0.4 * smoothstep(0.6, 0.95, bR)), 0.75 * bBl);',
+    '      }',
+    '      diffuseColor.rgb = mix(diffuseColor.rgb, bC, inB); hkBand = inB;',
+    '    }',
+    '  }',
+    '}'].join('\n');
   // cloth and skin: matt shading, softened so the dark side isn't a hard line, plus a little sky light on the edges and a
   // highlight from the sun as strong as the region's shine (when wet: darker, a broader highlight, and the sky caught in
   // the film of water on the edges) (the animals share it; their shine comes from fauna.js, and
@@ -717,20 +749,22 @@
     // how dirty (rig.js's c.dirt: mud from walking, knees and hands, all over; the animals stay clean), and where this
     // contender's splotches fall in the noise (set from its look by make, so everyone's are their own)
     m.userData.dirt = { value: new THREE.Vector3() }; m.userData.dirtO = { value: new THREE.Vector3() };
+    // how far a bandage has been wound round the left and the right upper arm (rig.js's c.band; 0 none, 1 all of it)
+    m.userData.band = { value: new THREE.Vector2() };
     m.onBeforeCompile = sh => {
       sh.uniforms.uRim = B.rim;
       if (wrapChunk == null && THREE.ShaderChunk && THREE.ShaderChunk.lights_lambert_pars_fragment) {
         wrapChunk = THREE.ShaderChunk.lights_lambert_pars_fragment.replace(/float dotNL\s*=\s*saturate\(\s*dot\(\s*geometryNormal\s*,\s*directLight\.direction\s*\)\s*\)\s*;/, 'float dotNL = saturate( dot( geometryNormal, directLight.direction ) * 0.66 + 0.34 );')
-          .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); float wk = uWet * vWet; reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * ( vShine.x * ( 1.0 - 0.8 * hkDirt ) + 0.3 * wk ) * pow( max( dot( geometryNormal, hv ), 1e-4 ), max( mix( vShine.y, 22.0, wk ), 1.0 ) ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
+          .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); float wk = uWet * vWet; reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * ( vShine.x * ( 1.0 - 0.8 * max( hkDirt, hkBand ) ) + 0.3 * wk ) * pow( max( dot( geometryNormal, hv ), 1e-4 ), max( mix( vShine.y, 22.0, wk ), 1.0 ) ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
       }
-      sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: HK.noise3() }; sh.uniforms.uDirtFine = B.dirtU;
+      sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: HK.noise3() }; sh.uniforms.uDirtFine = B.dirtU; sh.uniforms.uBand = m.userData.band;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position;');
       // the dirt: once a spot is dirty enough it is covered, splotch by splotch as the noise allows, in the colour of
       // whichever kind of dirt it mostly is (lighter and darker by the noise's g), and its shine goes (hkDirt, which the
       // highlight above reads); then the soaking darkens dirt and all
-      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nfloat hkDirt = 0.0;\n' + DIRT_GLSL)
-        .replace('#include <color_fragment>', ['#include <color_fragment>',
+      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nuniform vec2 uBand;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nfloat hkDirt = 0.0;\nfloat hkBand = 0.0;\n' + DIRT_GLSL)
+        .replace('#include <color_fragment>', ['#include <color_fragment>', BAND_GLSL,
           'if (uDirt.x + uDirt.y + uDirt.z > 0.002) {',
           '  vec3 kk = vDirt * uDirt; float k = kk.x + kk.y + kk.z;',
           '  if (k > 0.03) {',

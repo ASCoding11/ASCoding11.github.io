@@ -214,7 +214,7 @@
     // feet (right, left), and how the body is carrying itself
     c.fp = [foot(), foot()];
     c.buckleK = 0; c.flingK = 0; c.lookYaw = 0; c.lookTo = 0; c.blinkT = 0.5 + Math.random() * 3; c.blinkS = 1; c.blinkK = 0;
-    c.alertT = 0; c.alertK = 0; c.easeK = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0;
+    c.alertT = 0; c.alertK = 0; c.easeK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0;
     c.grip = [0, 0];          // how firmly each hand (right, left) is closed round the weapon: body.js turns the fist to suit
   };
   Rig.PART_MULT = { head: 1.35, torso: 1, arm: 0.85, leg: 0.8, body: 1 };
@@ -482,6 +482,13 @@
     const clipDriven = Rig.actionPose(c, cls, tmpPose), eh = Rig.eatHand(c), wrap = Rig.wraps(a);
     c.eatLK = damp(c.eatLK || 0, eh > 0 ? 1 : 0, 10, dt); c.eatRK = damp(c.eatRK || 0, eh < 0 ? 1 : 0, 10, dt); c.wrapK = damp(c.wrapK || 0, wrap ? 1 : 0, 10, dt);
     c.upRK = damp(c.upRK || 0, (a.type === 'eat' || a.type === 'use') && eh <= 0 ? 1 : 0, 10, dt);
+    // A bandage wound round an arm stays there for the rest of the match (round the left arm when the right hand winds
+    // it, the right when the left does). c.band: how much shows on the left and the right, then how much is kept on
+    // each: it grows as it is wound and is kept once the winding is done; cut short, it comes off again. Every browser
+    // sees the winding, so nothing about it is sent.
+    const BD = c.band;
+    if (wrap && c.alive) { const arm = eh > 0 ? 1 : 0; c.bandArm = arm; c.bandP = clamp(a.t / (a.dur || 2.2), 0, 1); BD[arm] = Math.max(BD[2 + arm], c.bandP); }
+    else if (c.bandArm >= 0) { const arm = c.bandArm; if (c.bandP > 0.9) BD[2 + arm] = 1; BD[arm] = BD[2 + arm]; c.bandArm = -1; }
     const acting = clipDriven || a.type === 'guard' || a.type === 'stagger' || a.type === 'draw';
     if (a.type === 'guard') { guardAim(c); c.gS = damp(c.gS, _ga[0], 16, dt); c.gH = damp(c.gH, _ga[1], 16, dt); }
     else { c.gS = damp(c.gS, 0, 10, dt); c.gH = damp(c.gH, 0, 10, dt); }
@@ -843,6 +850,7 @@
     b.mat.emissive.setScalar(_flash * 0.75);
     b.mat.userData.wet.value = c.wetK;
     if (c.dirt) b.mat.userData.dirt.value.fromArray(c.dirt);
+    if (c.band) b.mat.userData.band.value.set(c.band[0], c.band[1]);
     // drops falling from wet clothes, hands and hair (close by, and not while still in the water)
     if (c.wetK > 0.2 && near && c.swimK < 0.2 && c.lieK < 0.5) {
       const now = performance.now();
