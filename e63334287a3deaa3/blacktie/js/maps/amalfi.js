@@ -882,7 +882,7 @@
       var mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, off = COAST.w / 2 + 1.1, up = W.terrainH(mx + ux * (off + 2.4), mz + uz * (off + 2.4)) - (a[2] + b[2]) / 2;
       var opens = false;   // a lane or steps leaving the road on this side: no wall across them
       for (i = 0; i <= 6; i++) if (LAND.onRoad(a[0] + dx * i / 6 + ux * off, a[1] + dz * i / 6 + uz * off, 0.9)) opens = true;
-      if (up > 1.6 && !opens && !(a[0] >= 1340 && a[0] < 1545)) {
+      if (up > 1.6 && !opens && !(a[0] >= 1340 && a[0] < 1580)) {   // (none where the bowl town's houses line the road: past 1545 a 5 m wall stood along their shopfronts, awnings poking over it)
         var hgt = Math.min(up + 0.3, 4.2), yaw = Math.atan2(dx, dz) + Math.PI / 2, lo = Math.min(a[2], b[2]) - 0.6;
         B.box('rubble', mx + ux * off, lo, mz + uz * off, L + 0.3, (a[2] + b[2]) / 2 + hgt - lo, 0.7, yaw, { col: C('#c9bfad'), uvs: 2.4, cls: 'shell', collide: 'stone', kind: 'wall', topMat: 'stone', ao: 0.3 });
       }
