@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* PREVIEW GATE. While IV_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'ironveil:preview' = '1', set by the "Midnight Ops (preview)" button on
-   the admin page). Without the flag the page shows "Not available yet" and loads none of the game's scripts. Set it
-   to false to open the game to everyone. This is page-only gating, like the site's other hidden features: anyone who
-   reads the source can set the flag. It is not security. */
-window.IV_PREVIEW = true;
+/* PREVIEW GATE. Open to everyone since December 2026 (IV_PREVIEW = false). Set it back to true to make the game a
+   private preview again: it then runs only in a browser that holds the preview flag (sessionStorage or localStorage
+   'ironveil:preview' = '1'); without the flag the page shows "Not available yet" and loads none of the game's scripts
+   (nor the play-time counting). This is page-only gating, like the site's other hidden features: anyone who reads the
+   source can set the flag. It is not security. */
+window.IV_PREVIEW = false;
 (function () {
   if (!window.IV_PREVIEW) return;
   var ok = false;
@@ -353,6 +353,8 @@ body.touch .t-keys{display:none}
 <script>
 if (window.IV_LOCKED) { document.getElementById('app').remove(); document.getElementById('locked').style.display = 'flex'; }
 else {
+  // play time for the Back Room Leaderboards (stats.js) and the site's own page counts, only once the game is public
+  if (!window.IV_PREVIEW) document.write('<script src="/e63334287a3deaa3/stats.js" data-game="ironveil" defer><\/script><script src="/analytics/tracker.js" data-site="ironveil" defer><\/script>');
   var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/maps/clocktower.js', 'js/maps/battery.js', 'js/maps/crossroads.js', 'js/maps/chateau.js', 'js/level.js', 'js/fx.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/enemy.js', 'js/squad.js', 'js/tank.js', 'js/hud.js', 'js/mission.js', 'js/main.js'];
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
 }
