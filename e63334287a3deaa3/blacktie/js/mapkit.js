@@ -690,7 +690,8 @@
     var yaw = Math.atan2(dx, dz) + Math.PI / 2, h = opts.h || 3.4, wc = C(opts.col || '#efe6d3'), bw = L / n;
     for (var i = 0; i <= n; i++) {
       var px = x0 + dx * L * i / n + ox * (out - 0.3), pz = z0 + dz * L * i / n + oz * (out - 0.3);
-      B.box('stone', px, y, pz, 0.62, h - 0.9, 0.62, yaw, { col: C('#e4dccd'), collide: 'stone', cover: true, kind: 'pillar', cls: 'shell', uvs: 1.5 });
+      var gy = Math.min(y, W.terrainH(px, pz) - 0.05);   // (down to the ground where the row runs past the end of a square)
+      B.box('stone', px, gy, pz, 0.62, h - 0.9 + y - gy, 0.62, yaw, { col: C('#e4dccd'), collide: 'stone', cover: true, kind: 'pillar', cls: 'shell', uvs: 1.5 });
       B.box('stone', px, y + h - 0.95, pz, 0.78, 0.14, 0.78, yaw, { col: C('#efe9dc'), ao: 0, cls: 'detail', uvs: 1.5 });
     }
     // the arch wall above the piers: each bay a real opening (a panel cut to the arch on both faces, the curved

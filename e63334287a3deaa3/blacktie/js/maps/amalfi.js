@@ -761,7 +761,7 @@
     K.wall(-138, 6, -138, 10, by - 0.4, 2.6, 0.5, '#e6dccb', WO); K.wall(-138, 16, -138, 44, by - 0.4, 2.6, 0.5, '#e6dccb', WO);
     // gate piers and a guard booth at the front gate
     [9.6, 16.4].forEach(function (gz) {
-      B.box('stone', -138, by, gz, 1, 3.2, 1, 0, { col: C('#d7cbb6'), collide: 'stone', kind: 'pier', cls: 'shell', uvs: 1.5 });
+      B.box('stone', -138, by - 0.8, gz, 1, 4.0, 1, 0, { col: C('#d7cbb6'), collide: 'stone', kind: 'pier', cls: 'shell', uvs: 1.5 });   // (from below the ground: the forecourt falls to 23.4 at the south pier)
       B.box('stone', -138, by + 3.2, gz, 1.25, 0.18, 1.25, 0, { col: C('#ebe4d5'), cls: 'detail', ao: 0, uvs: 1.5 }); B.geo('stone', B.geos.sphere, -138, by + 3.7, gz, 0, 0.6, 0.6, 0.6, C('#ebe4d5'), { cls: 'detail' });
     });
     // (the booth stands inside the gateway on its south side, on level ground and clear of the pool)
@@ -1097,7 +1097,7 @@
     // the railing on the west side, open at the gangway where the launch lies (it used to run past it, with the launch
     // 1.4 m further out: you could only get in from one spot pressed against the rail)
     K.railing(1363.4, py0 + 4, 1.7, 1363.4, 37.2, 1.7); K.railing(1363.4, 42.4, 1.7, 1363.4, py1, 1.7);
-    K.bollard(1363.0, 36.8, 1.7, 'iron'); K.bollard(1363.0, 42.8, 1.7, 'iron'); K.lamp(1366, 54, 1.7); K.nets(1366.4, 48, 1.7); K.crate(1364.6, 24, 0.2, 0.9, null, 1.7);
+    K.bollard(1363.75, 36.8, 1.7, 'iron'); K.bollard(1363.75, 42.8, 1.7, 'iron'); K.lamp(1366, 54, 1.7); K.nets(1366.4, 48, 1.7); K.crate(1364.6, 24, 0.2, 0.9, null, 1.7);
     for (i = 0; i < 6; i++) K.boat(1374 + (i % 3) * 5, 30 + Math.floor(i / 3) * 12 + (i % 2) * 2, 0.2 * (i % 3) - 0.2, ['#f2efe8', '#2f6fa8', '#e9e2d0'][i % 3], 5 + (i % 2));
     for (i = 0; i < 5; i++) K.boat(1440 + i * 9, 44 + (i % 2) * 9, 1.2 + i * 0.3, ['#f2efe8', '#c9473b', '#e9e2d0', '#f2efe8', '#3a8b6f'][i], 6);
     // a watchtower on the rocks west of the beach
@@ -1117,7 +1117,7 @@
     // (parked along the east side: they used to stand across the head of the stair lane down to the church, where the
     // chase's last leg on foot begins, half a metre over the steps)
     K.scooter(px + 7.2, pz - 0.6, 1.45, '#c7d9d2', py); K.scooter(px + 7.4, pz + 0.8, 1.6, '#b8433a', py); K.scooter(px + 7.5, pz + 2.2, 1.5, '#e8d9a8', py);
-    K.lamp(px + 6.5, pz - 3, py); K.lamp(px - 6.5, pz - 2, py); K.bench(px + 5.6, pz + 4.6, py, -2.2); K.bin(px - 7.2, pz + 2.5, py);
+    K.lamp(px + 6.5, pz - 3, py); K.lamp(px - 6.5, pz - 2, py); K.bench(px + 5.6, pz + 4.6, py, -2.2); K.bin(px - 7.0, pz - 3.2, py);
     for (i = 0; i < 3; i++) { K.cafeTable(px + 2 + i * 2.4, pz - 5.6 + i * 1.2, py, { chairs: 2 }); }
     K.umbrella(px + 4.4, pz - 5, py, 1, { r: 2.8 });
 
