@@ -1415,6 +1415,32 @@
       parts.push(G.paint(G.tube(pts, prof.map(q => q[2] * r0), 4), paintFn));
     }
   }
+  // the limbs of an oak (three from under the perch out to the crown's three low masses, and two from higher up into the
+  // middle one) and of a birch (two under the perch, two higher), and a pine's dead twigs (the first four just under the
+  // perch): see limbs and twigs above
+  const OAK_LIMBS = [[0.27, 5.05, 2.3, 7.7, 0.12], [2.47, 5.1, 2.4, 7.85, -0.15], [4.45, 5.0, 2.3, 7.55, 0.1], [5.5, 7.25, 1.9, 9.4, -0.1], [3.46, 7.35, 1.85, 9.5, 0.12]];
+  const BIRCH_LIMBS = [[0.43, 4.51, 1.4, 6.85, 0.15], [3.75, 4.55, 1.4, 7.05, -0.12], [2.1, 6.5, 1.1, 8.2, 0.1], [5.4, 6.65, 1.05, 8.3, -0.1]];
+  // (the trees stand 0.2 m into the ground, so the first four sit that much above the perch's own height, and their tops
+  // come under the feet where a climber stands on them, a little out from the trunk)
+  const PINE_TWIGS = [[0.5, 6.62, 1.55, 0.22, 0.07], [1.85, 6.6, 1.3, 0.3, 0.065], [3.3, 6.64, 1.6, 0.18, 0.07], [4.75, 6.6, 1.45, 0.26, 0.068],
+    [1.1, 5.85, 0.9, 0.3, 0.05], [3.95, 5.55, 0.75, 0.32, 0.045], [5.6, 6.05, 1.0, 0.28, 0.05]];
+  // What is underfoot on each kind's perch, as [angle round the trunk in the tree's own frame, sideways sweep, how far
+  // out the tip is]. A climber coming up steps off onto the nearest (W.limbAt), so they stand on a branch rather than on
+  // the air between two.
+  const UNDER = { oak: OAK_LIMBS.slice(0, 3).map(l => [l[0], l[4], l[2]]), birch: BIRCH_LIMBS.slice(0, 2).map(l => [l[0], l[4], l[2]]), pine: PINE_TWIGS.slice(0, 4).map(l => [l[0], 0, l[2]]) };
+  // the world angle round tree t (as entity.js measures it: atan2(z, x) from the trunk) of the limb under its perch
+  // nearest to ang, at d metres out; given as ang plus the shortest turn to it, so it never jumps a whole turn
+  W.limbAt = function (t, ang, d) {
+    const L = UNDER[t.type];
+    if (!L) return ang;
+    let best = 0, bd = Infinity;
+    for (const [a, sw, tip] of L) {
+      const k = Math.min(1, d / (t.s * tip)), w = a + sw * k * k - t.yaw;      // (a tree is turned by yaw: local angle b is b - yaw)
+      const dd = Math.atan2(Math.sin(w - ang), Math.cos(w - ang));
+      if (Math.abs(dd) < Math.abs(bd)) { bd = dd; best = dd; }
+    }
+    return ang + best;
+  };
   // the codes for each part, in order: the trunk's (n of them), 0 for the branches, then `leaves` for the rest (the crown)
   const codes = (p, trunk, n, leaves, from) => p.map((g, i) => i < n ? trunk : i >= from ? leaves : 0);
   function oakGeo(far) {
@@ -1427,8 +1453,7 @@
     // the trunk, in one piece up into the crown (two cylinders left a ragged rim where the thinner top began)
     p.push(G.paint(G.tube([-0.15, 3.75, 7.65, 9.4, 11.1].map(y => new THREE.Vector3(0, y, 0)), [0.5, 0.405, 0.3, 0.2, 0.12], 9), bk));
     // three limbs from under the perch out to the crown's three low masses, and two from higher up into the middle one
-    limbs(p, [[0.27, 5.05, 2.3, 7.7, 0.12], [2.47, 5.1, 2.4, 7.85, -0.15], [4.45, 5.0, 2.3, 7.55, 0.1],
-      [5.5, 7.25, 1.9, 9.4, -0.1], [3.46, 7.35, 1.85, 9.5, 0.12]], 0.15, 5, bk, 0.9, 70 * Math.PI / 180);
+    limbs(p, OAK_LIMBS, 0.15, 5, bk, 0.9, 70 * Math.PI / 180);
     const from = p.length, blobs = [[0, 10.5, 0, 3.4], [2.2, 9.3, 0.6, 2.7], [-1.9, 9.5, 1.5, 2.8], [-0.6, 9.1, -2.3, 2.7], [1.2, 11.7, -0.8, 2.3]];
     blobs.forEach((b, i) => p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.2, 1.5, i * 3.7 + 1), b[0], b[1], b[2], 0, i, 0, b[3], b[3] * 0.8, b[3]), lf)));
     return withBark(p, codes(p, 1, 1, 5, from));
@@ -1466,8 +1491,7 @@
       return withBark(p, [0, 7, 7]);
     }
     p.push(G.paint(G.place(G.cyl(0.1, 0.4, 16.6, 8, true), 0, 8.2, 0), bk));
-    twigs(p, [[0.5, 6.44, 1.55, 0.22, 0.07], [1.85, 6.4, 1.3, 0.3, 0.065], [3.3, 6.47, 1.6, 0.18, 0.07], [4.75, 6.42, 1.45, 0.26, 0.068],
-      [1.1, 5.85, 0.9, 0.3, 0.05], [3.95, 5.55, 0.75, 0.32, 0.045], [5.6, 6.05, 1.0, 0.28, 0.05]], bk);
+    twigs(p, PINE_TWIGS, bk);
     const from = p.length;
     for (let i = 0; i < 5; i++) {
       const rr = lerp(3.2, 1.15, i / 4), hh = 4.1, y0 = 6.7 + i * 2.35, g = G.lump(tier(rr, hh, 9, 0.2), 0.07, 1.1, i), u = tierUnder(g, 9, hh);
@@ -1484,8 +1508,7 @@
       return withBark(p, [0, 6]);
     }
     p.push(G.paint(G.place(G.cyl(0.12, 0.26, 9.4, 7, true), 0, 4.6, 0), (x, y, z, nx, ny, nz, o) => { o.copy(cBarkPale).multiplyScalar(0.93 + 0.05 * HK.vnoise(y * 0.8, Math.atan2(z, x), 12)); }));
-    limbs(p, [[0.43, 4.51, 1.4, 6.85, 0.15], [3.75, 4.55, 1.4, 7.05, -0.12], [2.1, 6.5, 1.1, 8.2, 0.1], [5.4, 6.65, 1.05, 8.3, -0.1]],
-      0.085, 5, bk, 0.7, 78 * Math.PI / 180);
+    limbs(p, BIRCH_LIMBS, 0.085, 5, bk, 0.7, 78 * Math.PI / 180);
     const from = p.length, blobs = [[0, 9.3, 0, 2.3], [1.1, 8, 0.5, 1.9], [-1, 8.3, -0.7, 2]];
     blobs.forEach((b, i) => p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.2, 1.7, i * 5.1 + 9), b[0], b[1], b[2], 0, i, 0, b[3], b[3] * 0.95, b[3]), lf)));
     return withBark(p, codes(p, 2, 1, 6, from));
