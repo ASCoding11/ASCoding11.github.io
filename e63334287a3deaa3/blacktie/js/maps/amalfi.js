@@ -150,8 +150,9 @@
     { w: 7, mat: 'asphalt', name: 'coast', pts: coastPts },
     // 2 main street north up the valley
     { w: 5, mat: 'basalt', name: 'main', pave: 1.7, pts: [[-4, -36, 5], [-5, -58, 6.8], [-9, -80, 9.3], [-13, -102, 12.4], [-12, -126, 16.2], [-6, -150, 20.6], [-1, -176, 25.6], [0, -205, 32], [2, -238, 39.5]] },
-    // 3 the stair path (scalinata) west from the piazza up through the villa's lemon terraces to its service gate
-    { w: 3.2, mat: 'paving', steps: true, pts: [[-18, -22, 5], [-34, -28, 7.2], [-56, -26, 9.6], [-80, -20, 12], [-104, -14, 14.4], [-128, -12, 16], [-150, -10, 16.5], [-168, -2, 19.2], [-171, 4.4, 20]] },   // (it ends at the villa's service gate)
+    // 3 the stair path (scalinata) west from the piazza (under the arcade, between two houses of the west row) up through
+    // the villa's lemon terraces to its service gate
+    { w: 3.2, mat: 'paving', steps: true, pts: [[-16.5, -28.3, 5], [-34, -28, 7.2], [-56, -26, 9.6], [-80, -20, 12], [-104, -14, 14.4], [-128, -12, 16], [-150, -10, 16.5], [-168, -2, 19.2], [-171, 4.4, 20]] },   // (it ends at the villa's service gate)
     // 4-6 side lanes (stepped) up the east and west slopes
     { w: 3, mat: 'paving', steps: true, pts: [[-10, -86, 10], [12, -92, 14.5], [30, -88, 19]] },
     { w: 3, mat: 'paving', steps: true, pts: [[-12, -118, 15], [-34, -124, 21], [-50, -118, 26]] },
@@ -316,6 +317,7 @@
     // houses framing the piazza (west and north sides), shops on the ground floor
     var west = ['#ecd7a2', '#f0e7d6', '#e9b899', '#efe1c0', '#e4a998'];
     for (i = 0; i < 5; i++) {
+      if (i === 1) continue;   // (its plot is the mouth of the stair lane up to the lemon terraces, which used to run through it)
       var hz = -34 + i * 7.6;
       K.house(-24, hz, 7.4, 10, Math.PI / 2, { floors: 4 + (i % 2), wall: west[i], shutter: SHUTTERS[i % 3], roof: i % 2 ? 'vault' : 'flat', shop: i * 2, base: y, sides: 'party', noBack: true, balc: 0, frames: true, awning: false, lamp: false });
       K.occMark(-24, hz, 10, 7.4, 0, 0.5);
@@ -1092,7 +1094,10 @@
     var py0 = 6, py1 = 56;
     B.box('concrete', 1366, -6, (py0 + py1) / 2, 5.5, 7.7, py1 - py0, 0, { col: C('#cbc4b6'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'mole', deck: true, topMat: 'paving' });
     for (i = 0; i < 5; i++) { K.bollard(1368.2, 14 + i * 9, 1.7, 'iron'); }
-    K.railing(1363.4, py0 + 4, 1.7, 1363.4, py1, 1.7); K.lamp(1366, 54, 1.7); K.nets(1365, 40, 1.7); K.crate(1364.6, 24, 0.2, 0.9, null, 1.7);
+    // the railing on the west side, open at the gangway where the launch lies (it used to run past it, with the launch
+    // 1.4 m further out: you could only get in from one spot pressed against the rail)
+    K.railing(1363.4, py0 + 4, 1.7, 1363.4, 37.2, 1.7); K.railing(1363.4, 42.4, 1.7, 1363.4, py1, 1.7);
+    K.bollard(1363.0, 36.8, 1.7, 'iron'); K.bollard(1363.0, 42.8, 1.7, 'iron'); K.lamp(1366, 54, 1.7); K.nets(1366.4, 48, 1.7); K.crate(1364.6, 24, 0.2, 0.9, null, 1.7);
     for (i = 0; i < 6; i++) K.boat(1374 + (i % 3) * 5, 30 + Math.floor(i / 3) * 12 + (i % 2) * 2, 0.2 * (i % 3) - 0.2, ['#f2efe8', '#2f6fa8', '#e9e2d0'][i % 3], 5 + (i % 2));
     for (i = 0; i < 5; i++) K.boat(1440 + i * 9, 44 + (i % 2) * 9, 1.2 + i * 0.3, ['#f2efe8', '#c9473b', '#e9e2d0', '#f2efe8', '#3a8b6f'][i], 6);
     // a watchtower on the rocks west of the beach
@@ -1204,7 +1209,7 @@
       S.ledger = RP.map.spots.ledger || S.ledger;
       // cars and launches to take (RP.Vehicles, main.js): [type, x, z, yaw]
       RP.map.vehicles = [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, Math.PI / 2], ['boat', 30, 52, Math.PI / 2], ['boat', -178, 91, Math.PI / 2],
-        ['city', 470, 33.6, Math.PI / 2 + 0.1], ['boat', 880, -2, 0], ['city', 1019, 58.6, Math.PI / 2], ['spider', 1393, -149.6, 1.72], ['city', 1457, -61.6, 1.4], ['boat', 1360.6, 40, 0]];
+        ['city', 470, 33.6, Math.PI / 2 + 0.1], ['boat', 880, -2, 0], ['city', 1019, 58.6, Math.PI / 2], ['spider', 1393, -149.6, 1.72], ['city', 1457, -61.6, 1.4], ['boat', 1361.9, 40, 0]];   // (the chase's launch lies alongside the pier, at the gangway)
       RP.map.minimap = K.minimap(LAND, { squares: [[-19, -38, 12, -2], [1376, -44, 1432, -16]] });
       RP.map.onRoad = LAND.onRoad;
       // the driving line east from Amalfi's waterfront: the coast road, then the bowl town's street down to its piazzetta

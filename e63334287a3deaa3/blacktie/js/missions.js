@@ -132,7 +132,7 @@
       { text: 'Through the second tunnel and down into the town', sub: 'Follow the street down to the piazzetta', at: V(1458, -56, 20), checkpoint: true,
         enter: function (m) { ensureCar(); m.chT = 3; },
         check: function (m, dt) { pursuit(m, dt, 2, 4); return near(RP.G.player, { x: 1458, z: -56 }, 16); } },
-      { text: 'Get down to the pier', sub: 'The stair lane by the piazzetta leads to the church and the beach', at: V(1360.6, 36, 1), checkpoint: true,
+      { text: 'Get down to the pier', sub: 'The stair lane by the piazzetta leads to the church and the beach. F by the launch at the gangway.', at: V(1361.9, 40, 1), checkpoint: true,
         enter: function (m) { RP.Alert.set(Math.max(RP.Alert.level, 3)); },
         check: function (m) { var p = RP.G.player; return !!(p.vehicle && p.vehicle.ty.water); } },
       { text: 'Head out to sea', sub: 'South, away from the coast', at: V(1360, 210, 0),
