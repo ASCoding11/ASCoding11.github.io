@@ -1201,14 +1201,35 @@
     return g;
   }
   const bark = (base) => (x, y, z, nx, ny, nz, o) => { o.copy(base).multiplyScalar(0.78 + 0.3 * (HK.vnoise(y * 2.1, Math.atan2(z, x) * 2.4, 5) * 0.5 + 0.5)); };
-  function branches(parts, y, n, len, r0, paintFn, tilt) {
-    for (let i = 0; i < n; i++) {
-      const a = i / n * Math.PI * 2 + 0.4 + i * 0.13;
-      const g = G.cyl(r0 * 0.6, r0, len, 5, true);
-      G.place(g, 0, len / 2 + 0.1, 0);                         // base at the trunk
-      G.place(g, 0, 0, 0, 0, 0, -(Math.PI / 2 - (tilt || 0.16)));   // lay it over, pointing along +X and slightly up
-      G.place(g, 0, y, 0, 0, a, 0);
-      parts.push(G.paint(g, paintFn));
+  // A tree's limbs. Each leaves the trunk a little below where a climber stands on the perch and rises gently out
+  // under their feet (TREE.perch: the top of the limb is about underfoot `d1` out from the middle), then curves on up
+  // and out into the crown, steeper as it goes, thinning, and ends inside a mass of leaves (each of the crown's low
+  // masses sits on one). Each has its own way round the trunk, height, reach and a little sideways sweep, so a wood's
+  // limbs never line up like the arms of telegraph poles. A row of L: [angle round the trunk, height at the trunk, how
+  // far out and how high its tip is, sweep]; beta: how steep it is at the tip.
+  const LIMB_A = 25 * Math.PI / 180;
+  function limbs(parts, L, r0, sides, paintFn, d1, beta) {
+    for (const [a, y0, tipD, tipY, sw] of L) {
+      const y1 = y0 + 0.3 * d1, X = tipD - d1, Y = tipY - y1, det = Math.sin(beta - LIMB_A);
+      // the curve: leaving the first stretch at LIMB_A, arriving at the tip at beta (where they cross is its middle point)
+      let ka = (X * Math.sin(beta) - Y * Math.cos(beta)) / det, kb = (Y * Math.cos(LIMB_A) - X * Math.sin(LIMB_A)) / det, cx, cy;
+      if (ka > 0.05 && kb > 0.05) { cx = d1 + ka * Math.cos(LIMB_A); cy = y1 + ka * Math.sin(LIMB_A); } else { cx = (d1 + tipD) / 2 + 0.1; cy = (y1 + tipY) / 2; }
+      const prof = [[0.12, y0, 1.12], [d1, y1, 0.9]];
+      for (const u of [1 / 3, 2 / 3, 1]) {
+        const v = 1 - u;
+        prof.push([v * v * d1 + 2 * v * u * cx + u * u * tipD, v * v * y1 + 2 * v * u * cy + u * u * tipY, 0.9 - 0.6 * u]);
+      }
+      const pts = prof.map(([d, y]) => { const b = a + sw * (d / tipD) * (d / tipD); return new THREE.Vector3(Math.cos(b) * d, y, Math.sin(b) * d); });
+      parts.push(G.paint(G.tube(pts, prof.map(q => q[2] * r0), sides), paintFn));
+    }
+  }
+  // a pine's dead lower twigs: thin, drooping toward their points, at odd heights (the top ones underfoot on the perch).
+  // A row: [angle round the trunk, height at the trunk, length, how far the point droops, thickness at the trunk].
+  function twigs(parts, L, paintFn) {
+    for (const [a, y, len, droop, r0] of L) {
+      const prof = [[0.08, y, 1.1], [len * 0.45, y - droop * 0.15, 0.72], [len, y - droop, 0.12]];
+      const pts = prof.map(([d, h]) => new THREE.Vector3(Math.cos(a) * d, h, Math.sin(a) * d));
+      parts.push(G.paint(G.tube(pts, prof.map(q => q[2] * r0), 4), paintFn));
     }
   }
   // the codes for each part, in order: the trunk's (n of them), 0 for the branches, then `leaves` for the rest (the crown)
@@ -1220,12 +1241,14 @@
       p.push(G.paint(G.place(G.ball(1, 0), 0, 9.8, 0, 0, 0, 0, 4.5, 3.5, 4.5), lf));
       return withBark(p, [0, 5]);
     }
-    p.push(G.paint(G.place(G.cyl(0.3, 0.5, 7.8, 9, true), 0, 3.75, 0), bk));
-    p.push(G.paint(G.place(G.cyl(0.13, 0.3, 3.6, 6, true), 0, 9.3, 0), bk));
-    branches(p, 5.12, 5, 2.2, 0.15, bk);
+    // the trunk, in one piece up into the crown (two cylinders left a ragged rim where the thinner top began)
+    p.push(G.paint(G.tube([-0.15, 3.75, 7.65, 9.4, 11.1].map(y => new THREE.Vector3(0, y, 0)), [0.5, 0.405, 0.3, 0.2, 0.12], 9), bk));
+    // three limbs from under the perch out to the crown's three low masses, and two from higher up into the middle one
+    limbs(p, [[0.27, 5.05, 2.3, 7.7, 0.12], [2.47, 5.1, 2.4, 7.85, -0.15], [4.45, 5.0, 2.3, 7.55, 0.1],
+      [5.5, 7.25, 1.9, 9.4, -0.1], [3.46, 7.35, 1.85, 9.5, 0.12]], 0.15, 5, bk, 0.9, 70 * Math.PI / 180);
     const from = p.length, blobs = [[0, 10.5, 0, 3.4], [2.2, 9.3, 0.6, 2.7], [-1.9, 9.5, 1.5, 2.8], [-0.6, 9.1, -2.3, 2.7], [1.2, 11.7, -0.8, 2.3]];
     blobs.forEach((b, i) => p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.2, 1.5, i * 3.7 + 1), b[0], b[1], b[2], 0, i, 0, b[3], b[3] * 0.8, b[3]), lf)));
-    return withBark(p, codes(p, 1, 2, 5, from));
+    return withBark(p, codes(p, 1, 1, 5, from));
   }
   // a tier of a pine's branches: a cone whose rim is not a clean circle but a ring of drooping branch tips, the rim
   // between them drawn up and in
@@ -1234,9 +1257,25 @@
     for (let x = 1; x < n * 2; x += 2) { const i = n * 2 + 1 + x; pos.setXYZ(i, pos.getX(i) * 0.8, pos.getY(i) + h * notch, pos.getZ(i) * 0.8); }
     return g;
   }
+  // and its underside: the same rim drawn in to the trunk a little higher up, facing down. A tier alone is an open cone,
+  // and looking up at a pine from close by you see into it from below, where only its outside is drawn: all that
+  // showed was a thin edge round the rim. Seen from above, or from inside (a climber's camera), the underside faces away
+  // and isn't drawn, so the view out of a pine is as open as before.
+  function tierUnder(cone, n, h) {
+    const cp = cone.attributes.position, m = n * 2, pos = [0, -h / 2 + h * 0.35, 0], idx = [];
+    for (let x = 0; x <= m; x++) { const i = m + 1 + x; pos.push(cp.getX(i), cp.getY(i), cp.getZ(i)); }
+    for (let x = 0; x < m; x++) idx.push(0, x + 2, x + 1);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
+  }
   function pineGeo(far) {
     const p = [], bk = bark(cBark);
     const lf = (x, y, z, nx, ny, nz, o) => { o.copy(cPineD).lerp(cPineL, clamp(0.35 + ny * 0.5 + HK.vnoise(x * 0.5, z * 0.5, 4) * 0.1, 0, 1)); };
+    // (the undersides: painted about as the tops are, and left to the light from below to darken)
+    const lfU = (x, y, z, nx, ny, nz, o) => lf(x, y, z, nx, 0.25, nz, o);
     if (far) {
       p.push(G.paint(G.place(G.cyl(0.14, 0.36, 9, 4, true), 0, 4.5, 0), cBark));
       p.push(G.paint(G.place(tier(3, 7, 5, 0.14), 0, 8, 0), lf));
@@ -1244,11 +1283,12 @@
       return withBark(p, [0, 7, 7]);
     }
     p.push(G.paint(G.place(G.cyl(0.1, 0.4, 16.6, 8, true), 0, 8.2, 0), bk));
-    branches(p, 6.2, 5, 1.7, 0.11, bk, 0.05);
+    twigs(p, [[0.5, 6.44, 1.55, 0.22, 0.07], [1.85, 6.4, 1.3, 0.3, 0.065], [3.3, 6.47, 1.6, 0.18, 0.07], [4.75, 6.42, 1.45, 0.26, 0.068],
+      [1.1, 5.85, 0.9, 0.3, 0.05], [3.95, 5.55, 0.75, 0.32, 0.045], [5.6, 6.05, 1.0, 0.28, 0.05]], bk);
     const from = p.length;
     for (let i = 0; i < 5; i++) {
-      const rr = lerp(3.2, 1.15, i / 4), hh = 4.1, y0 = 6.7 + i * 2.35;
-      p.push(G.paint(G.place(G.lump(tier(rr, hh, 9, 0.2), 0.07, 1.1, i), 0, y0 + hh / 2, 0, 0, i * 0.7, 0), lf));
+      const rr = lerp(3.2, 1.15, i / 4), hh = 4.1, y0 = 6.7 + i * 2.35, g = G.lump(tier(rr, hh, 9, 0.2), 0.07, 1.1, i), u = tierUnder(g, 9, hh);
+      p.push(G.paint(G.place(g, 0, y0 + hh / 2, 0, 0, i * 0.7, 0), lf), G.paint(G.place(u, 0, y0 + hh / 2, 0, 0, i * 0.7, 0), lfU));
     }
     return withBark(p, codes(p, 4, 1, 7, from));
   }
@@ -1261,7 +1301,8 @@
       return withBark(p, [0, 6]);
     }
     p.push(G.paint(G.place(G.cyl(0.12, 0.26, 9.4, 7, true), 0, 4.6, 0), (x, y, z, nx, ny, nz, o) => { o.copy(cBarkPale).multiplyScalar(0.93 + 0.05 * HK.vnoise(y * 0.8, Math.atan2(z, x), 12)); }));
-    branches(p, 4.55, 4, 1.5, 0.09, bk, 0.3);
+    limbs(p, [[0.43, 4.51, 1.4, 6.85, 0.15], [3.75, 4.55, 1.4, 7.05, -0.12], [2.1, 6.5, 1.1, 8.2, 0.1], [5.4, 6.65, 1.05, 8.3, -0.1]],
+      0.085, 5, bk, 0.7, 78 * Math.PI / 180);
     const from = p.length, blobs = [[0, 9.3, 0, 2.3], [1.1, 8, 0.5, 1.9], [-1, 8.3, -0.7, 2]];
     blobs.forEach((b, i) => p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.2, 1.7, i * 5.1 + 9), b[0], b[1], b[2], 0, i, 0, b[3], b[3] * 0.95, b[3]), lf)));
     return withBark(p, codes(p, 2, 1, 6, from));
