@@ -1100,14 +1100,17 @@
     '    if (lit.a > 0.01) diffuseColor.rgb *= 1.0 + lit.a * (0.07 * vMdSh.x + 0.17 * vMdSh.y * (0.5 + 0.5 * vMdSh.x)) * vec3(1.0, 1.02, 0.8);',
     '    if (lit.r + lit.g + lit.b > 0.004) {',
     '      vec3 lk = lit.rgb * (0.3 + 1.2 * texture(uLitN, vec3(vBurnP * 0.083, 0.37)).r);',
+    // where it lies thin, out in the sun at the edge of a tree's spread, it is dry and lighter (and the leaves don't make
+    // dark blotches on the open ground); where it lies thick it stays damp and dark. Birch leaves, already pale, the least.
+    '      vec3 ld = lg * (1.0 + vec3(0.8, 0.2, 0.6) * (1.0 - smoothstep(0.35, 0.95, lk)));',
     '      vec3 lc = diffuseColor.rgb, lf = lc;',
-    '      lf = mix(lf, mix(uLitC[4], uLitC[5], smoothstep(0.97, 1.03, lk.b)) * lg, litFr(uLitF[2], lk.b));',
-    '      lf = mix(lf, mix(uLitC[2], uLitC[3], smoothstep(0.97, 1.03, lk.g)) * lg, litFr(uLitF[1], lk.g));',
-    '      lf = mix(lf, mix(uLitC[0], uLitC[1], smoothstep(0.97, 1.03, lk.r)) * lg, litFr(uLitF[0], lk.r));',
+    '      lf = mix(lf, mix(uLitC[4], uLitC[5], smoothstep(0.97, 1.03, lk.b)) * ld.b, litFr(uLitF[2], lk.b));',
+    '      lf = mix(lf, mix(uLitC[2], uLitC[3], smoothstep(0.97, 1.03, lk.g)) * ld.g, litFr(uLitF[1], lk.g));',
+    '      lf = mix(lf, mix(uLitC[0], uLitC[1], smoothstep(0.97, 1.03, lk.r)) * ld.r, litFr(uLitF[0], lk.r));',
     '      float lnear = min(uLitDet, 1.0) * (1.0 - smoothstep(0.02, 0.055, lw));',
     '      if (lnear > 0.001) {'
   ].concat(LIT_LAYERS.map(([tx, ch, kk, [M, O]]) =>
-    '        if (lk.' + ch + ' > 0.01' + (kk !== 1 ? ' && uLitDet > 1.5' : '') + ') litLay(lc, ' + tx + ', ' + M + ' * vBurnP + ' + O + ', ' + M + ' * lpx, ' + M + ' * lpy, lk.' + ch + (kk !== 1 ? ' * ' + kk.toFixed(2) : '') + ', lg);'
+    '        if (lk.' + ch + ' > 0.01' + (kk !== 1 ? ' && uLitDet > 1.5' : '') + ') litLay(lc, ' + tx + ', ' + M + ' * vBurnP + ' + O + ', ' + M + ' * lpx, ' + M + ' * lpy, lk.' + ch + (kk !== 1 ? ' * ' + kk.toFixed(2) : '') + ', ld.' + ch + ');'
   ), [
     '        lf = mix(lf, lc, lnear);',
     '      }',
