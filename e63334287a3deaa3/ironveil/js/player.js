@@ -9,7 +9,7 @@
   let slx = 0, slz = 0;
   const TP = (MO.TUNE = MO.TUNE || {}).player = { hp: 100, regenWait: 4, regen: 25 };      // health; seconds without a hit before it comes back; how much a second
   let bob = 0, stepD = 0, land = 0, lastHurt = -99, roll = 0, hurtK = 0, kp = 0, ky = 0, lag = 0;
-  P.reset = (s) => { P.pos.set(s.x, 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.kickP = P.kickY = kp = ky = 0; P.shots = P.hits = 0; lastHurt = -99; hurtK = 0; land = 0; lag = 0; MO.input.crouch = false; MO.input.prone = false; };
+  P.reset = (s) => { P.pos.set(s.x, s.y || 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.kickP = P.kickY = kp = ky = 0; P.shots = P.hits = 0; lastHurt = -99; hurtK = 0; land = 0; lag = 0; MO.input.crouch = false; MO.input.prone = false; };
   P.damage = (n, fx, fz) => {
     if (!P.alive || P.god) return; n *= MO.hurtK || 1; P.hp -= n; lastHurt = MO.time; hurtK = Math.min(1, hurtK + n / 30);
     MO.emit('hurt', n, fx, fz); MO.audio && MO.audio.play('hurt', { vol: 0.9 });
@@ -21,8 +21,9 @@
     if (P.alive) {
       // aiming narrows the view, so the same hand movement must turn you less: by the ratio of the two views (so a target
       // crosses the sights at the same rate), times 0.8 to steady it. This follows the Field of view setting.
-      const adsFov = S.fov - (S.fov - 50) * 0.72, adsK = 0.8 * Math.tan(adsFov * Math.PI / 360) / Math.tan(S.fov * Math.PI / 360);
-      const sens = 0.0021 * S.sens * (1 - (1 - adsK) * P.aimK);
+      const adsFov = S.fov - (S.fov - 50) * 0.72, adsK = 0.8 * Math.tan(adsFov * Math.PI / 360) / Math.tan(S.fov * Math.PI / 360), W = MO.weapon;
+      // behind a scope the view is W.scope times narrower, so the same rule gives 0.8 / W.scope
+      const sens = 0.0021 * S.sens * MO.lerp(1 - (1 - adsK) * P.aimK, W.scope ? 0.8 / W.scope : 1, W.scopeK || 0);
       P.yaw -= I.lx * sens; P.pitch = MO.clamp(P.pitch - I.ly * sens * (S.invertY ? -1 : 1), -1.45, 1.45);
       // want to stand up? only if there is room
       // slide: C while sprinting drops you low and carries you forward, then leaves you crouched
@@ -35,7 +36,7 @@
       P.crouchK = MO.damp(P.crouchK, wantCrouch ? 1 : 0, sliding ? 20 : 12, dt);
       const moving = Math.hypot(I.mx, I.my) > 0.1, sprint = I.sprint && I.my > 0.5 && !wantProne && !sliding && !I.aim && P.grounded;
       if (sprint) { I.crouch = false; I.prone = false; }
-      P.sprintK = MO.damp(P.sprintK, sprint && moving ? 1 : 0, 10, dt); P.aimK = MO.damp(P.aimK, I.aim && !sprint && !MO.weapon.reloading ? 1 : 0, 14, dt);
+      P.sprintK = MO.damp(P.sprintK, sprint && moving ? 1 : 0, 10, dt); P.aimK = MO.damp(P.aimK, I.aim && !sprint && !MO.weapon.reloading ? (MO.weapon.busy ? 0.3 : 1) : 0, MO.weapon.adsRate || 14, dt);      // (working a bolt takes the gun half down)
       const max = P.proneK > 0.5 ? PRONE : wantCrouch ? CROUCH : I.aim ? AIM : sprint ? RUN : WALK;
       const sy = Math.sin(P.yaw), cy = Math.cos(P.yaw); let wx = (I.mx * cy - I.my * sy) * max, wz = (-I.mx * sy - I.my * cy) * max;
       if (sliding) { const k = SLIDE * Math.pow(P.slideT / 0.85, 0.7); wx = slx * k; wz = slz * k; }
@@ -53,6 +54,7 @@
     const fl = MO.phys.floor(P.pos.x, P.pos.y, P.pos.z, RAD * 0.6);
     if (P.pos.y <= fl) { if (!P.grounded && P.vel.y < -3) { land = Math.min(1, -P.vel.y / 9); MO.audio && MO.audio.play('land', { vol: 0.4 + land * 0.5 }); P.noise = Math.max(P.noise, 0.6); }
       P.pos.y = fl; P.vel.y = 0; P.grounded = true; }
+    else if (g0 && P.vel.y <= 0 && y0 - fl < 0.46) { lag += y0 - fl; P.pos.y = fl; P.vel.y = 0; }      // walked off a step (stairs, a kerb): down onto it, not a fall; the view eases down
     else if (P.pos.y > fl + 0.05) P.grounded = false;
     if (g0 && P.grounded && P.pos.y > y0 + 0.02 && P.pos.y < y0 + 0.5) lag -= P.pos.y - y0;      // walked up a low step: the view catches up over a moment
     lag = MO.damp(lag, 0, 13, dt);
@@ -71,8 +73,11 @@
     const dead = P.alive ? 0 : MO.sat((MO.time - lastHurt) * 1.4);
     P.eye = MO.lerp(MO.lerp(1.66, 1.02, P.crouchK), 0.42, P.proneK) - land * 0.09 - dead * MO.lerp(1.1, 0.25, P.proneK) - (P.slideT > 0 ? 0.18 : 0);
     cam.position.set(P.pos.x + Math.cos(P.yaw) * bx, P.pos.y + Math.max(0.22, P.eye + by + lag), P.pos.z - Math.sin(P.yaw) * bx);
-    cam.rotation.set(P.pitch + kp, P.yaw + ky, roll + dead * 0.9 + Math.sin(bob) * 0.004 * amp, 'YXZ');
-    const fov = S.fov + 5 * P.sprintK - (S.fov - 50) * P.aimK * 0.72; if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    const W = MO.weapon, zk = W.scopeK || 0;
+    cam.rotation.set(P.pitch + kp + W.swayP, P.yaw + ky + W.swayY, roll + dead * 0.9 + Math.sin(bob) * 0.004 * amp, 'YXZ');      // (the scope's drift is where you really aim)
+    let fov = S.fov + 5 * P.sprintK - (S.fov - 50) * P.aimK * 0.72;
+    if (zk > 0) fov = Math.atan(MO.lerp(Math.tan(fov * Math.PI / 360), Math.tan(S.fov * Math.PI / 360) / W.scope, zk)) * 360 / Math.PI;      // into the scope: W.scope times narrower than your normal view
+    if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = fov; cam.updateProjectionMatrix(); }
     const u = MO.R.mFinal.uniforms; u.uHurt.value = MO.damp(u.uHurt.value, hurtK, 10, dt); u.uLow.value = MO.damp(u.uLow.value, P.alive ? MO.sat((45 - P.hp) / 45) : 1, 6, dt); u.uAim.value = P.aimK;
     P.bob = bob; P.bobAmp = amp; P.landK = land;
   };

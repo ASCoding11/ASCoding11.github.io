@@ -15,7 +15,12 @@
     // mission 3: first light under broken cloud, the sun just up in the east, the rain easing to drizzle, mist on the river
     dawn: { sun: [0.93, 0.21, -0.3], light: [1.0, 0.76, 0.56], lightI: 1.3, hemiSky: [0.24, 0.29, 0.38], hemiGnd: [0.075, 0.066, 0.056], hemiI: 0.95, fog: [0.105, 0.118, 0.142], fogD: 0.0125, env: 1.25,
       zen: [0.05, 0.078, 0.13], hor: [0.17, 0.18, 0.21], cloudA: [0.032, 0.038, 0.055], cloudB: [0.34, 0.27, 0.27], rim: [1.3, 0.75, 0.42], halo: [1.0, 0.7, 0.42], disc: 0.7, fire: 0.35, band: [0.9, 0.5, 0.24], fig: [0.15, 0.12, 0.09], exp: 1.3,
-      below: [0.02, 0.022, 0.026], cover: 0.05, storm: false, rain: 0.35, rainVol: 0.6 }
+      below: [0.02, 0.022, 0.026], cover: 0.05, storm: false, rain: 0.35, rainVol: 0.6 },
+    // mission 5: the evening after, the sun just down behind the roofs in the north-west, the cloud breaking up red and the
+    // last of the shower blowing through
+    dusk: { sun: [-0.82, 0.1, -0.56], light: [1.0, 0.6, 0.4], lightI: 1.1, hemiSky: [0.18, 0.2, 0.32], hemiGnd: [0.06, 0.05, 0.045], hemiI: 0.9, fog: [0.09, 0.095, 0.125], fogD: 0.011, env: 1.3,
+      zen: [0.03, 0.045, 0.1], hor: [0.2, 0.15, 0.17], cloudA: [0.03, 0.03, 0.045], cloudB: [0.38, 0.24, 0.22], rim: [1.4, 0.65, 0.35], halo: [1.0, 0.6, 0.35], disc: 0.6, fire: 0.3, band: [1.0, 0.45, 0.2], fig: [0.16, 0.12, 0.1], exp: 1.25, lift: 1.25,
+      below: [0.016, 0.016, 0.02], cover: 0.1, storm: false, rain: 0.15, rainVol: 0.45 }
   };
   K.moonDir = new THREE.Vector3(); K.fogColor = new THREE.Color();
   const FRAG = `precision highp float; varying vec3 vDir; uniform vec3 uMoon; uniform float uTime; uniform float uFlash; uniform float uEnv;
