@@ -1554,13 +1554,15 @@
   // worked out round the trunk's own axis, so it is seamless and turns and bends with the tree. It fades out with distance
   // into the plain colour the far trees have, keeps the same overall brightness, and is off on Fast (W.treeDetail).
   const barkU = W.barkU = { value: 1 };
+  // (see birchCol below: the white the birch is scaled by, and how much of it the lenticels and the dashes cover)
+  const BIRCH_W = 1.17, BIRCH_LEN = 0.024, BIRCH_DASH = 0.024;
   const BARK_GLSL = ['uniform float uBarkOn;', 'varying float vBark;', 'varying vec3 vBarkP;',
     'float bkHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
     // value noise that repeats every P across x, so a pattern can go all the way round a trunk without a seam
     'float bkNoise(vec2 p, float P) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
     '  float x0 = mod(i.x, P), x1 = mod(i.x + 1.0, P);',
     '  return mix(mix(bkHash(vec2(x0, i.y)), bkHash(vec2(x1, i.y)), f.x), mix(bkHash(vec2(x0, i.y + 1.0)), bkHash(vec2(x1, i.y + 1.0)), f.x), f.y); }',
-    'float barkTone(float kind, vec3 p, float dist) {',
+    'float barkTone(float kind, vec3 p, float dist) {',  // (oak, pine and logs)
     '  vec2 cs = normalize(p.xz + vec2(1e-4, 0.0));',
     '  float a = atan(cs.y, cs.x) * 0.1591549 + 0.5, y = p.y;',
     '  if (abs(kind - 2.0) > 0.5) {',
@@ -1577,17 +1579,97 @@
     '    float t = (0.8 + 0.36 * smoothstep(0.0, 0.5, e)) * (0.86 + 0.26 * st) * (mix(0.9, 0.82, pine) + mix(0.2, 0.36, pine) * plate) * mix(1.0, 0.28, max(line, cut * 0.55)) * 1.12;',
     '    return mix(1.0, t, 1.0 - smoothstep(18.0, 48.0, dist));',
     '  }',
-    // birch: thin dark dashes across the trunk, of any length, in rows that don't line up; dark patches; a dark rough foot
-    '  float row = floor(y * 7.0), ly = fract(y * 7.0);',
-    '  float qx = a * 12.0 + bkHash(vec2(row, 2.0)) * 12.0, cx = mod(floor(qx), 12.0), lx = fract(qx);',
-    '  vec2 ci = vec2(cx, row);',
-    '  float r = bkHash(ci + vec2(3.0, 0.0)), L = 0.12 + 0.32 * bkHash(ci + vec2(1.0, 8.0)), c0 = L + (1.0 - 2.0 * L) * bkHash(ci + vec2(6.0, 2.0));',
-    '  float th = 0.05 + 0.06 * bkHash(ci + vec2(4.0, 9.0)), cy = 0.25 + 0.5 * bkHash(ci + vec2(9.0, 4.0));',
-    '  float dash = step(0.42, r) * (1.0 - smoothstep(th * 0.55, th, abs(ly - cy))) * (1.0 - smoothstep(L - 0.05, L, abs(lx - c0)));',
-    '  float pk = smoothstep(0.76, 0.81, bkNoise(vec2(a * 8.0, y * 2.4), 8.0));',
-    '  float foot = (1.0 - smoothstep(0.25, 1.5, y + 0.6 * bkNoise(vec2(a * 9.0, 0.5), 9.0))) * (0.6 + 0.35 * bkNoise(vec2(a * 30.0, y * 5.0), 30.0));',
-    '  float t = mix(1.06, 0.1, max(max(dash * (1.0 - smoothstep(10.0, 30.0, dist)), pk * 0.8), foot));',
-    '  return mix(1.0, t, 1.0 - smoothstep(20.0, 52.0, dist));',
+    '  return 1.0;',
+    '}',
+    // Birch (2) has its own (birchCol): chalky white with greyer and creamier patches in it; fine dark lenticels across it,
+    // a few mm tall and a few cm long, and bolder black dashes, both tapering to points; rough dark patches; black eyes, a
+    // drooping chevron over a knot where a branch once was; strips where the papery outer bark has peeled back from the tan
+    // beneath, with the curled lip catching the light over a thin shadow; and a dark foot split by fissures. h is a height
+    // (metres) for the light. Each part fades as it nears a few pixels across (fw: metres of bark a pixel covers), the
+    // lenticels and dashes into the shade they average to (BIRCH_LEN, BIRCH_DASH, measured from the pattern), and the
+    // bumps before the colours (nothing narrower than about three pixels may catch the light). The whole is scaled by
+    // BIRCH_W, so that above the foot it averages out to the plain colour the far birches have (also measured).
+    'vec3 birchCol(vec3 p, float fw, float dist, out float h) {',
+    '  h = 0.0;',
+    '  float far = 1.0 - smoothstep(20.0, 52.0, dist);',
+    '  if (far <= 0.0) return vec3(1.0);',
+    '  vec2 cs = normalize(p.xz + vec2(1e-4, 0.0));',
+    '  float a = atan(cs.y, cs.x) * 0.1591549 + 0.5, y = p.y, C = 6.2832 * length(p.xz), trunk = 1.0 - smoothstep(0.3, 0.42, length(p.xz));',
+    // (the finer mottling, a few cm across, fades into its mean before it is a few pixels, and is then not worked out)
+    '  float m1 = bkNoise(vec2(a * 6.0, y * 1.6), 6.0), k2 = 1.0 - smoothstep(0.025, 0.06, fw), m2 = 0.5;',
+    '  if (k2 > 0.0) m2 = mix(0.5, bkNoise(vec2(a * 16.0, y * 9.0), 16.0), k2);',
+    '  vec3 t = mix(vec3(0.86, 0.88, 0.92), vec3(1.02, 1.01, 0.97), smoothstep(0.2, 0.8, m1)) * (0.94 + 0.12 * m2);',
+    // lenticels
+    '  float kL = 1.0 - smoothstep(0.0018, 0.0045, fw), le = 0.0;',
+    '  if (kL > 0.0) {',
+    '    float r = floor(y * 26.0), q = a * 24.0 + bkHash(vec2(r, 7.0)) * 24.0;',
+    '    vec2 ci = vec2(mod(floor(q), 24.0), r);',
+    '    float L = 0.15 + 0.3 * bkHash(ci + vec2(2.0, 5.0)), dx = (fract(q) - L - (1.0 - 2.0 * L) * bkHash(ci + vec2(8.0, 1.0))) / L;',
+    '    float th = (0.05 + 0.04 * bkHash(ci + vec2(3.0, 3.0))) * sqrt(max(1.0 - dx * dx, 0.0));',
+    '    le = step(0.5, bkHash(ci + vec2(5.0, 9.0))) * (1.0 - smoothstep(th * 0.5, th, abs(fract(y * 26.0) - 0.3 - 0.4 * bkHash(ci + vec2(1.0, 4.0)))));',
+    '    h += 0.0007 * le * (1.0 - smoothstep(0.0007, 0.0016, fw));',
+    '  }',
+    '  t *= mix(vec3(1.0) - ' + BIRCH_LEN.toFixed(4) + ' * vec3(0.58, 0.63, 0.65), mix(vec3(1.0), vec3(0.42, 0.37, 0.35), le), kL);',
+    // dashes
+    '  float kD = 1.0 - smoothstep(0.016, 0.04, fw), da = 0.0, dk = 0.2;',
+    '  if (kD > 0.0) {',
+    '    float r = floor(y * 7.0), q = a * 12.0 + bkHash(vec2(r, 2.0)) * 12.0;',
+    '    vec2 ci = vec2(mod(floor(q), 12.0), r);',
+    '    float L = 0.12 + 0.3 * bkHash(ci + vec2(1.0, 8.0)), dx = (fract(q) - L - (1.0 - 2.0 * L) * bkHash(ci + vec2(6.0, 2.0))) / L;',
+    '    float th = (0.045 + 0.045 * bkHash(ci + vec2(4.0, 9.0))) * pow(max(1.0 - dx * dx, 0.0), 0.35);',
+    '    da = step(0.45, bkHash(ci + vec2(3.0, 0.0))) * (1.0 - smoothstep(th * 0.6, th, abs(fract(y * 7.0) - 0.25 - 0.5 * bkHash(ci + vec2(9.0, 4.0)))));',
+    '    dk = 0.1 + 0.2 * bkHash(ci + vec2(7.0, 7.0));',
+    '    h += 0.0012 * da * (1.0 - smoothstep(0.0025, 0.006, fw));',
+    '  }',
+    '  t *= mix(vec3(1.0) - ' + BIRCH_DASH.toFixed(4) + ' * vec3(0.8, 0.81, 0.82), mix(vec3(1.0), vec3(dk, dk * 0.95, dk * 0.92), da), kD);',
+    // rough dark patches, wider than tall
+    '  float rg = 1.0 - smoothstep(0.008, 0.02, fw), pn = bkNoise(vec2(a * 7.0, y * 5.0), 7.0);',
+    '  if (rg > 0.0) pn += 0.12 * rg * (bkNoise(vec2(a * 44.0, y * 32.0), 44.0) - 0.5);',
+    '  float pk = smoothstep(0.81, 0.81 + mix(0.05, 0.012, rg), pn);',
+    '  t *= mix(vec3(1.0), vec3(0.24, 0.22, 0.21) * (0.75 + 0.5 * m2), pk);',
+    // eyes
+    '  float kE = (1.0 - smoothstep(0.025, 0.07, fw)) * trunk;',
+    '  if (kE > 0.0) {',
+    '    float r = floor(y * 1.25), q = a * 3.0 + bkHash(vec2(r, 11.0)) * 3.0;',
+    '    vec2 ci = vec2(mod(floor(q), 3.0), r);',
+    '    if (bkHash(ci + vec2(9.0, 1.0)) > 0.55) {',
+    '      float W = (0.08 + 0.08 * bkHash(ci + vec2(2.0, 8.0))) * clamp(C / 1.3, 0.6, 1.0), s = 0.22 + 0.3 * bkHash(ci + vec2(6.0, 6.0));',
+    '      float dx = (fract(q) - 0.3 - 0.4 * bkHash(ci + vec2(4.0, 2.0))) * C / 3.0, dy = y - (r + 0.25 + 0.5 * bkHash(ci + vec2(1.0, 3.0))) / 1.25;',
+    '      float ax = abs(dx), w = 0.006 + 0.02 * max(1.0 - ax / W, 0.0);',
+    '      float eye = (1.0 - smoothstep(w * 0.6, w, abs(dy + s * ax + 2.0 * ax * ax) * inversesqrt(1.0 + s * s))) * (1.0 - smoothstep(W * 0.7, W, ax));',
+    '      eye = max(eye, 1.0 - smoothstep(0.7, 1.0, length(vec2(dx / 0.02, (dy + 0.045) / 0.013))));',
+    '      t *= mix(vec3(1.0), vec3(0.14, 0.13, 0.12), eye * kE);',
+    '    }',
+    '  }',
+    // peeling strips
+    '  float kP = (1.0 - smoothstep(0.012, 0.035, fw)) * trunk;',
+    '  if (kP > 0.0) {',
+    '    float r = floor(y * 3.0), q = a * 5.0 + bkHash(vec2(r, 13.0)) * 5.0;',
+    '    vec2 ci = vec2(mod(floor(q), 5.0), r);',
+    '    if (bkHash(ci + vec2(1.0, 7.0)) > 0.55) {',
+    '      float hh = 0.012 + 0.022 * bkHash(ci + vec2(5.0, 1.0)), dy = y - (r + 0.25 + 0.5 * bkHash(ci + vec2(2.0, 2.0))) / 3.0;',
+    '      float Lh = (0.2 + 0.25 * bkHash(ci + vec2(8.0, 3.0))) * C / 5.0, dx = (fract(q) - 0.5) * C / 5.0;',
+    '      float rag = 0.25 * (bkNoise(vec2(y * 70.0, ci.x * 7.0 + ci.y * 3.0), 1e4) - 0.5);',
+    '      float on = 1.0 - smoothstep(Lh * (0.8 + rag), Lh * (1.0 + rag), abs(dx)), kLp = 1.0 - smoothstep(0.002, 0.005, fw);',
+    '      float band = on * smoothstep(-hh - 0.003, -hh + 0.001, dy) * (1.0 - smoothstep(-0.001, 0.001, dy));',
+    '      float lip = on * (1.0 - smoothstep(0.001, 0.003, abs(dy - 0.002))), shd = on * (1.0 - smoothstep(0.0, 0.004, -dy)) * step(dy, 0.0);',
+    '      t = mix(t, mix(vec3(0.98, 0.82, 0.68), vec3(0.8, 0.6, 0.5), clamp(-dy / hh, 0.0, 1.0)), band * kP);',
+    '      t *= 1.0 - 0.4 * shd * kP * kLp;',
+    '      t = mix(t, vec3(1.1, 1.08, 1.04), lip * kP * kLp);',
+    '      h += (0.0016 * lip - 0.0006 * band) * kP * (1.0 - smoothstep(0.0012, 0.003, fw));',
+    '    }',
+    '  }',
+    // the foot
+    '  float foot = 0.0;',
+    '  if (y < 1.3) foot = 1.0 - smoothstep(0.2, 1.3, y + 0.6 * bkNoise(vec2(a * 9.0, 0.5), 9.0));',
+    '  if (foot > 0.0) {',
+    '    float fis = smoothstep(0.5, 0.75, bkNoise(vec2(a * 26.0, y * 1.3), 26.0)) * smoothstep(0.0, 0.4, foot);',
+    '    vec3 fc = vec3(0.34, 0.31, 0.29) * (0.75 + 0.5 * bkNoise(vec2(a * 40.0, y * 7.0), 40.0)) * (1.0 - 0.6 * fis);',
+    '    t = mix(t, fc, smoothstep(0.0, 0.6, foot));',
+    '    h -= 0.005 * fis * (1.0 - smoothstep(0.004, 0.012, fw));',
+    '  }',
+    '  h *= far;',
+    '  return mix(vec3(1.0), t * ' + BIRCH_W.toFixed(4) + ', far);',
     '}'].join('\n');
   // Leaves, drawn by the same shader: every crown and bush (`bark` 5 oak, 6 birch, 7 pine, 8 bush) is covered in clumps
   // of leaves, each clump a low dome lit on its sunny side and shaded on the other, with darker gaps between, and up close
@@ -1774,11 +1856,21 @@
           // (the slopes of things across the screen are taken here, outside any branch, where they are always right)
           'vec3 lfPx = dFdx(vBarkP), lfPy = dFdy(vBarkP), lfSx = dFdx(-vViewPosition), lfSy = dFdy(-vViewPosition), lfG = vec3(0.0);',
           'bool lfOn = vBark > 4.5;',
-          'if (vBark > 0.5 && !lfOn && uBarkOn > 0.5) diffuseColor.rgb *= barkTone(vBark, vBarkP, length(vViewPosition));',
+          'float bkH = 0.0;',
+          'if (vBark > 0.5 && !lfOn && uBarkOn > 0.5) {',
+          '  if (abs(vBark - 2.0) < 0.5) diffuseColor.rgb *= birchCol(vBarkP, max(length(lfPx), length(lfPy)), length(vViewPosition), bkH);',
+          '  else diffuseColor.rgb *= barkTone(vBark, vBarkP, length(vViewPosition));',
+          '}',
           'if (lfOn && uBarkOn > 0.5) diffuseColor.rgb *= lfTone(vBark, vBarkP, max(length(lfPx), length(lfPy)), lfG);'].join('\n'))
         // tilt the normal over each clump (bump mapping from the height's slope across the screen)
         .replace('#include <normal_fragment_maps>', [
           '#include <normal_fragment_maps>',
+          // birch bark (birchCol): its height's slopes are taken here, outside any branch, then the light bent by them
+          'vec2 bkD = vec2(dFdx(bkH), dFdy(bkH));',
+          'if (abs(vBark - 2.0) < 0.5 && uBarkOn > 0.5) {',
+          '  vec3 bkR1 = cross(lfSy, normal), bkR2 = cross(normal, lfSx); float bkDet = dot(lfSx, bkR1);',
+          '  normal = normalize(abs(bkDet) * normal - sign(bkDet) * (bkD.x * bkR1 + bkD.y * bkR2));',
+          '}',
           'if (lfOn && uBarkOn > 0.5) {',
           '  vec3 lfR1 = cross(lfSy, normal), lfR2 = cross(normal, lfSx); float lfDet = dot(lfSx, lfR1);',
           '  normal = normalize(abs(lfDet) * normal - sign(lfDet) * (dot(lfG, lfPx) * lfR1 + dot(lfG, lfPy) * lfR2));',
