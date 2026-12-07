@@ -28,6 +28,10 @@
   const HIPS = 0, CHEST = 1, HEAD = 2, UPR = 3, FOR = 4, HAR = 5, UPL = 6, FOL = 7, HAL = 8, THR = 9, SHR = 10, FTR = 11, THL = 12, SHL = 13, FTL = 14, NB0 = 15;
   // and past those, fifteen for each hand's fingers (the near body's; the far one has a mitten): right hand, then left
   const NHB = 15, NB = NB0 + 2 * NHB;
+  // and two more past those, one at each shoulder joint, turned from the chest only half as far as the upper arm (the
+  // deltoid's): the top of the shoulder goes part of the way with the arm, so it rounds over from the chest into it
+  // instead of the arm's rounded end turning with it like a ball in a socket
+  const DLR = NB, DLL = NB + 1, NBT = NB + 2;
   // where each bone's joint is in the bind pose
   const BIND = [[0, 0.93, 0], [0, 1.24, 0], [0, 1.635, 0],
     [-0.185, 1.44, 0], [-0.47, 1.44, 0], [-0.735, 1.44, 0], [0.185, 1.44, 0], [0.47, 1.44, 0], [0.735, 1.44, 0],
@@ -170,7 +174,7 @@
   // the neck (the trapezius), and the sections there move back, so the neck comes out of the torso low in front and
   // high at the sides and back.
   const TORSO = [[0.8, 0.105, 0.098, 0], [0.86, 0.15, 0.112, 0], [0.93, 0.16, 0.118, -0.004], [1.0, 0.15, 0.11, 0], [1.08, 0.136, 0.1, 0.002], [1.18, 0.146, 0.106, 0.006],
-    [1.28, 0.16, 0.118, 0.01], [1.37, 0.17, 0.122, 0.01], [1.438, 0.181, 0.112, 0.004], [1.462, 0.172, 0.1, -0.002], [1.482, 0.155, 0.088, -0.008], [1.5, 0.128, 0.075, -0.011],
+    [1.28, 0.16, 0.118, 0.01], [1.37, 0.17, 0.122, 0.01], [1.438, 0.172, 0.112, 0.004], [1.462, 0.16, 0.1, -0.002], [1.482, 0.155, 0.088, -0.008], [1.5, 0.128, 0.075, -0.011],
     [1.513, 0.1, 0.064, -0.011], [1.523, 0.072, 0.056, -0.008], [1.531, 0.046, 0.04, -0.002]];
   const TE = 2.5;       // how square the torso is
   function torsoAt(y, g) {
@@ -258,6 +262,10 @@
     const tr = b.tube(secs, 7, 2);
     b.cap(tr[0], 7, SKIN, hw, at(0.4), 0, 0.92); b.cap(tr[tr.length - 1], 7, SKIN, [[hb + 2, 1]], at(2.5), 0.005 * S, 0.94);
   }
+  // the shoulder: s out along the arm from its joint, the share the shoulder's helper bone has (all of it at the joint
+  // and inside it, none by DLS, where the deltoid ends a third of the way down to the elbow) and the upper arm the rest
+  const DLS = 0.12;
+  function dlW(sg, s) { const k = 1 - smooth(-0.01, DLS, s), D = sg < 0 ? DLR : DLL, U = sg < 0 ? UPR : UPL; return k > 0.999 ? [[D, 1]] : [[D, k], [U, 1 - k]]; }
   function buildBody(b, L, q) {
     const N = q ? 20 : 12, NL = q ? 12 : 8, g = L.girth, A = L.arm, G = L.leg;
     const top = L.outfit === 1 ? VEST : TUNIC, bare = L.outfit === 2, long = !bare && L.sleeve === 1;
@@ -382,7 +390,7 @@
     // lies in the bind pose (straight out along x, its top up) and moving with the upper arm, so when the arm hangs
     // down they cover the outside of the shoulder.
     if (L.guard) {
-      const W = [[UPL, 1]], A = L.arm, nu = q ? 12 : 6, nv = q ? 3 : 1;
+      const W = x => x - 0.185 < DLS ? dlW(1, x - 0.185) : [[UPL, 1]], A = L.arm, nu = q ? 12 : 6, nv = q ? 3 : 1;
       // the arm's half thickness (up, forward) at s out from the shoulder joint, as its sections below
       const AR = [[-0.04, 0.02], [-0.032, 0.039], [-0.017, 0.054], [0, 0.06], [0.03, 0.062], [0.07, 0.061], [0.12, 0.06], [0.17, 0.056]];
       const ar = s => { for (let i = 0; i < AR.length - 1; i++) if (s <= AR[i + 1][0] || i === AR.length - 2) return lerp(AR[i][1], AR[i + 1][1], clamp((s - AR[i][0]) / (AR[i + 1][0] - AR[i][0]), 0, 1)) * A; };
@@ -413,7 +421,7 @@
     // ---- arms (built straight out to each side): a round shoulder, sleeve, forearm with a bracer or wraps, fist
     for (let sg = -1; sg <= 1; sg += 2) {
       const UP = sg < 0 ? UPR : UPL, FO = sg < 0 ? FOR : FOL, HA = sg < 0 ? HAR : HAL;
-      const w = s => s <= 0.235 ? [[UP, 1]] : s < 0.335 ? [[UP, 1 - (s - 0.235) / 0.1], [FO, (s - 0.235) / 0.1]] : [[FO, 1]];
+      const w = s => s < DLS ? dlW(sg, s) : s <= 0.235 ? [[UP, 1]] : s < 0.335 ? [[UP, 1 - (s - 0.235) / 0.1], [FO, (s - 0.235) / 0.1]] : [[FO, 1]];
       const arm = [];
       const P = (s, ry, rz, reg, cut, tint) => arm.push([[sg * (0.185 + s), 1.44, 0], [0, ry * A, 0], [0, 0, rz * A], reg, w(s), cut, tint]);
       const cp = bare ? SKIN : TUNIC;
@@ -431,7 +439,7 @@
       P(0.5, 0.032, 0.037, br, false, 0.5); P(0.5, 0.032, 0.037, SKIN, true, 0.85); P(0.525, 0.03, 0.036, SKIN);
       b.gm = G_ARM;
       const ar = b.tube(arm, NL, 2.15);
-      b.cap(ar[0], NL, cp, [[UP, 1]], [sg * 0.3, 1.44, 0]);
+      b.cap(ar[0], NL, cp, dlW(sg, -1), [sg * 0.3, 1.44, 0]);
       b.gm = 0;
       // the hand: far off a loose fist, a mitten round whatever it holds; close up a palm, thumb and jointed fingers
       if (q) buildHand(b, L, sg, HA, FO);
@@ -1274,8 +1282,8 @@
   let shadowOnly = null;
   B.make = function (scene, look) {
     const bones = [], inv = [], hj = handJoints(look, -1).concat(handJoints(look, 1));
-    for (let i = 0; i < NB; i++) {
-      const p = i < NB0 ? BIND[i] : hj[i - NB0], bn = new THREE.Bone();
+    for (let i = 0; i < NBT; i++) {
+      const p = i < NB0 ? BIND[i] : i < NB ? hj[i - NB0] : BIND[i === DLR ? UPR : UPL], bn = new THREE.Bone();
       bn.matrixAutoUpdate = false; bones.push(bn); inv.push(new THREE.Matrix4().makeTranslation(-p[0], -p[1], -p[2])); bn.matrixWorld.makeTranslation(p[0], p[1], p[2]);
     }
     const skel = new THREE.Skeleton(bones, inv), mat = material(), sd = look.seed || 0;
@@ -1343,6 +1351,14 @@
     X.applyQuaternion(q); Y.applyQuaternion(q); Z.applyQuaternion(q);
     set(b1, X, Y, Z, M);
     if (b2) set(b2, X, Y, Z, C);
+  }
+  // a shoulder's helper bone: the chest's facing turned half as far as the upper arm's (about the same axis), at the
+  // shoulder joint
+  const QH = new THREE.Quaternion();
+  function half(bh, A, M, bx, by, bz, dir) {
+    d.subVectors(M, A).normalize(); q.setFromUnitVectors(dir, d); QH.identity().slerp(q, 0.5);
+    X.copy(bx).applyQuaternion(QH); Y.copy(by).applyQuaternion(QH); Z.copy(bz).applyQuaternion(QH);
+    set(bh, X, Y, Z, A);
   }
   // a foot: pointing the way it was planted (fwd), tipped half-way toward the shin (a trailing foot points its toe
   // down), toes turned out a little
@@ -1479,6 +1495,7 @@
     set(bn[HEAD], L2, f.hu, f.hf, J.head);
     chain(bn[UPR], bn[FOR], bn[HAR], J.shR, J.elR, J.haR, L1, f.cu, f.cf, f.cr);
     chain(bn[UPL], bn[FOL], bn[HAL], J.shL, J.elL, J.haL, L1, f.cu, f.cf, L1);
+    half(bn[DLR], J.shR, J.elR, L1, f.cu, f.cf, f.cr); half(bn[DLL], J.shL, J.elL, L1, f.cu, f.cf, L1);
     grip(bn[HAR], J.elR, J.haR, -1, c); grip(bn[HAL], J.elL, J.haL, 1, c);
     if (c.eatRK > 0.01) palmTo(bn[HAR], J.elR, J.haR, eatAt(c, J, f, -1), c.eatRK);
     if (c.eatLK > 0.01) palmTo(bn[HAL], J.elL, J.haL, eatAt(c, J, f, 1), c.eatLK);
