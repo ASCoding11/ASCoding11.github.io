@@ -41,7 +41,7 @@
     if (ql === 'auto') ql = autoQ();
     if (ql !== G.coverQ) { G.coverQ = ql; HK.Cover.build(scene, ql); }
     W.lodNear = ql === 'low' ? 62 : ql === 'high' ? 112 : 88;
-    W.treeDetail(ql !== 'low'); W.waterDetail(ql !== 'low'); HK.Body.dirtDetail(ql !== 'low'); W.litterDetail(ql === 'low' ? 0 : ql === 'high' ? 2 : 1);
+    W.treeDetail(ql !== 'low'); W.waterDetail(ql !== 'low'); HK.Body.dirtDetail(ql !== 'low'); W.litterDetail(ql === 'low' ? 0 : ql === 'high' ? 2 : 1); W.rockDetail(ql === 'low' ? 1 : 2);
     HK.Body.hiDist = ql === 'low' ? 9 : ql === 'high' ? 26 : 16;
   };
   function resize() {
@@ -455,7 +455,7 @@
     HK.Arena.draw(camera.position, dt);
     const now = performance.now() / 1000;
     W.stepBushes(dt, now);
-    W.update(camera.position, HK.Sky.fogFar, now);
+    W.update(camera.position, HK.Sky.fogFar, now, camera.quaternion);
     HK.Cover.update(camera.position, now);
     HK.Items.beginDraw();
     HK.Rig.draw(menu ? previewChars(dt) : M.chars, M.animals, camera.position, alpha);

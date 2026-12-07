@@ -137,7 +137,7 @@
   // can something grow at (x, z)? returns how wooded it is (0 open .. 1 deep forest), or -1 for bare ground
   function ground(x, z) {
     const h = W.h(x, z), d = Math.hypot(x, z);
-    if (h < 0.4 || d < 7.2 || d > 318 || h > 30) return -1;
+    if (h < 0.4 || d < 7.2 || d > 314 || h > 30) return -1;
     if (d > 22.5 && d < 25.5) for (const m of W.marks) if (Math.abs(m.x - x) < 1.1 && Math.abs(m.z - z) < 1.1) return -1;   // not through the starting stones
     if (W.normal(x, z, _n).y < 0.82) return -1;
     return W.forest(x, z);

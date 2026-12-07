@@ -62,9 +62,36 @@
         h = lerp(h, W.WATER_Y + prof, smooth(2.7, 1.25, dd));
       }
     }
-    const e = smooth(293, 336, d);
-    return h + e * e * 50;
+    return h + rim(x, z, d);
   }
+  // The hills that wall the arena in. Up to the play area's edge (306 m) the ground only starts to rise; past it the
+  // rise breaks up: spurs and gullies (its contours pushed in and out), and up it tiers of cliff with ledges between
+  // (the height held back, then made up in a steep step), tall and sheer in some stretches, small and broken in others
+  // (a slow drift round the arena, `cl`), up to a crest that wanders in and out, rising into crags and dipping into
+  // saddles; behind the crest a shelf, and farther out, lost in the haze, higher hills. The ground's square ends at
+  // 320 m, so a ring of its own carries the hills on from 314 m (rimRing), and past 316 m the square sinks under it.
+  W.RIM_IN = 314;
+  // (how far out the crest is, here)
+  const rimCrest = (x, z) => 356 + 8 * fbm(x / 90, z / 90, 2, SEED + 62);
+  const RIM_W = 0.2;
+  // (0 at u <= 0 to 1 at u >= 1 + RIM_W: a straight slope, rounded into the flat at both ends)
+  const rimRamp = u => { const q = v => v <= 0 ? 0 : v < RIM_W ? v * v / (2 * RIM_W) : v - RIM_W / 2; return q(u) - q(u - 1); };
+  function rim(x, z, d) {
+    if (d <= 297) return 0;
+    const k = smooth(300, 318, d);
+    const rc = rimCrest(x, z), cl = clamp(0.5 + 1.1 * fbm(x / 120, z / 120, 2, SEED + 69), 0, 1);
+    const dd = d - k * (9 * fbm(x / 30, z / 30, 3, SEED + 61) + 3.5 * fbm(x / 11, z / 11, 2, SEED + 70));
+    const hc = 50 + 9 * fbm(x / 70, z / 70, 3, SEED + 63) + 12 * Math.max(0, fbm(x / 26, z / 26, 2, SEED + 64));
+    let h;
+    if (dd < rc) {
+      h = hc * rimRamp((dd - 297) / (rc - 297) * (1 + RIM_W));
+      // the tiers: each `st` of height is a ledge (the first 55% of it, nearly flat) and then a cliff
+      const st = lerp(7, 13, cl), q = h / st, fq = q - Math.floor(q);
+      h = lerp(h, (Math.floor(q) + smooth(0.55, 1, fq)) * st, lerp(0.3, 0.92, cl) * k * (1 - smooth(rc - 10, rc, dd)));
+    } else h = hc - 7 * smooth(rc, rc + 34, dd);
+    return h + 60 * smooth(400, 485, d) * (0.6 + 0.4 * fbm(x / 150, z / 150, 2, SEED + 65));
+  }
+  W.heightAt = (x, z) => height(x, z);    // (the ground's shape itself, between and beyond the grid's corners: for tests)
   W.h = function (x, z) {
     let gx = (x + HALF) / CELL, gz = (z + HALF) / CELL;
     gx = gx < 0 ? 0 : gx > N - 1.001 ? N - 1.001 : gx; gz = gz < 0 ? 0 : gz > N - 1.001 ? N - 1.001 : gz;
@@ -324,12 +351,14 @@
     for (let gx = -HALF + 6; gx < HALF - 6; gx += STEP) for (let gz = -HALF + 6; gz < HALF - 6; gz += STEP) {
       const x = gx + r.range(0, STEP * 0.85), z = gz + r.range(0, STEP * 0.85), pick = r(), tp = r(), tb = r(), sc = r(), yw = r();
       const d = Math.hypot(x, z);
-      if (d < 47 || d > 322 || nearLandmark(x, z, 8.5)) continue;
+      if (d < 47 || d > 312 || nearLandmark(x, z, 8.5)) continue;
       const f = W.forest(x, z);
       if (pick > f * 0.56 + 0.012) continue;
       const h = W.h(x, z);
       if (h < 0.75) continue;
       if (W.normal(x, z, n).y < 0.78) continue;
+      // (nor at the foot of the hills' cliffs, with the rock rising right behind where the crown would be)
+      if (d > 290 && W.h(x * (d + 4) / d, z * (d + 4) / d) - h > 3.5) continue;
       const pineAmt = smooth(9, 24, h) * 0.6 + smooth(-0.15, 0.4, fbm(x / 90, z / 90, 2, SEED + 77)) * 0.55;
       const type = tp < pineAmt ? 'pine' : tb < 0.24 ? 'birch' : 'oak', s = 0.82 + sc * 0.43, base = TREE[type];
       const t = { i: trees.length, x, z, y: h, type, s, yaw: yw * 6.283, r: base.r * s, h: base.h * s, perchY: h + base.perch * s, perchR: base.perchR };
@@ -380,7 +409,7 @@
   const cGrassA = col(0x4e7a37), cGrassB = col(0x6f9340), cDry = col(0x9a9550), cForest = col(0x3e5a2d), cDirt = col(0x7a6646),
     cSand = col(0x9c8c62), cMud = col(0x4d5642), cRock = col(0x7e7b73), cBark = col(0x5a4332), cBarkPale = col(0xd9d6cc),
     cLeafD = col(0x2f5a26), cLeafL = col(0x5f9a3c), cPineD = col(0x1f4226), cPineL = col(0x3d6b38), cBirchD = col(0x6f9a3a), cBirchL = col(0xa8c452),
-    cStone = col(0x8b877d), cStoneD = col(0x625f58), cMoss = col(0x55703a);
+    cStone = col(0x8b877d), cStoneD = col(0x625f58), cMoss = col(0x55703a), cScrub = col(0x4f5c35);
   const _c = new THREE.Color();
   function groundColor(x, z, h, ny, out) {
     const n1 = fbm(x / 34, z / 34, 3, SEED + 21) * 0.5 + 0.5, n2 = HK.vnoise(x / 3.3, z / 3.3, SEED + 22) * 0.5 + 0.5;
@@ -391,7 +420,10 @@
     out.lerp(cDirt, smooth(34, 28, d) * smooth(9, 17, d) * 0.5 + smooth(9, 6.6, d) * 0.4);
     out.lerp(cSand, smooth(1.5, 0.3, h));
     out.lerp(cMud, smooth(0.1, -1.3, h));
-    out.lerp(cRock, clamp(smooth(0.87, 0.7, ny) + smooth(27, 37, h) * 0.85, 0, 1));
+    // (on the hills round the arena, rock only where it is steep: the ledges and the shelf behind the crest are scrub)
+    const rk = smooth(296, 312, d);
+    out.lerp(cScrub, rk * 0.55);
+    out.lerp(cRock, clamp(smooth(0.87, 0.7, ny) + smooth(27, 37, h) * 0.85 * (1 - rk), 0, 1));
     out.multiplyScalar(0.88 + n2 * 0.24);
   }
   W.groundColor = groundColor;
@@ -1027,7 +1059,10 @@
     '  {',
     // (the slopes are taken out here, where every pixel runs, so the pictures are blurred right inside the branches)
     '    vec2 lpx = dFdx(vBurnP), lpy = dFdy(vBurnP);',
-    '    vec4 lit = texture(uLitM, vBurnP * uLitMap.xy + uLitMap.zw);',
+    // (the map stops at the square's edge, so out on the hills, where nothing lies or grows anyway, it is let go, and
+    // past where it is all gone none of this is worked out)
+    '    if (dot(vBurnP, vBurnP) < ' + ((W.RIM_IN + 8) * (W.RIM_IN + 8)) + '.0) {',
+    '    vec4 lit = texture(uLitM, vBurnP * uLitMap.xy + uLitMap.zw) * (1.0 - smoothstep(' + (W.RIM_IN + 2) + '.0, ' + (W.RIM_IN + 8) + '.0, length(vBurnP))) * (1.0 - 0.9 * hkSteep);',
     // how much ground one pixel covers, allowing for the stretch along a slanting view that filtering takes care of
     // (on Pretty, where the pictures are filtered for slanting views, uLitDet 2; on Balanced they blur sooner, so stop sooner)
     '    float lx = length(lpx), ly = length(lpy), lw = max(min(lx, ly), max(lx, ly) * (uLitDet > 1.5 ? 0.25 : 0.6));',
@@ -1051,6 +1086,7 @@
     '        lf = mix(lf, lc, lnear);',
     '      }',
     '      diffuseColor.rgb = lf;',
+    '    }',
     '    }',
     '  }']).join('\n');
 
@@ -1133,21 +1169,30 @@
     m.customProgramCacheKey = () => 'hk-water';
     return m;
   }
+  // (past 316 m the square's ground is under the ring of hills, rimRing: it sinks away a few metres beneath it)
+  const rimSink = (x, z) => 5 * smooth(W.RIM_IN + 2, W.RIM_IN + 7, Math.hypot(x, z));
+  // (and a square of it whose corners are all that far out is left out: the ring covers it)
+  const under = (P, ...vs) => vs.every(v => Math.hypot(P[v * 3], P[v * 3 + 2]) > W.RIM_IN + 7);
   // The same chunk at half detail for the distance. Where it meets a full-detail neighbour the edges don't quite line up,
   // so a short skirt hangs down from its rim to cover the gap.
   function terrainChunkFar(cx, cz, CH) {
     const st = 2, n = CH / st + 1, P = [], Nn = [], Cc = [], U = [], idx = [];
     const push = (gi, gj, drop) => {
       const x = -HALF + gi * CELL, z = -HALF + gj * CELL, k = gi + gj * N;
-      P.push(x, H[k] - drop, z); Nn.push(NRM[k * 3], NRM[k * 3 + 1], NRM[k * 3 + 2]);
+      P.push(x, H[k] - drop - rimSink(x, z), z); Nn.push(NRM[k * 3], NRM[k * 3 + 1], NRM[k * 3 + 2]);
       groundColor(x, z, H[k], NRM[k * 3 + 1], _c); Cc.push(_c.r, _c.g, _c.b); U.push(x / 7, z / 7);
       return P.length / 3 - 1;
     };
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) push(cx * CH + i * st, cz * CH + j * st, 0);
-    for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const a = i + j * n, b = a + 1, c = a + n, d = c + 1; idx.push(a, c, b, b, c, d); }
+    for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) {
+      const a = i + j * n, b = a + 1, c = a + n, d = c + 1;
+      if (!under(P, a, b, c, d)) idx.push(a, c, b, b, c, d);
+    }
     const edge = (list, flip) => {
       for (let k = 0; k < list.length - 1; k++) {
-        const a = list[k], b = list[k + 1], a2 = push(a[0], a[1], 2.2), b2 = push(b[0], b[1], 2.2), ia = a[2], ib = b[2];
+        const a = list[k], b = list[k + 1];
+        if (under(P, a[2], b[2])) continue;
+        const a2 = push(a[0], a[1], 2.2), b2 = push(b[0], b[1], 2.2), ia = a[2], ib = b[2];
         if (flip) idx.push(ia, a2, ib, ib, a2, b2); else idx.push(ia, ib, a2, ib, b2, a2);
       }
     };
@@ -1167,7 +1212,7 @@
     const n = CH + 1, pos = new Float32Array(n * n * 3), nor = new Float32Array(n * n * 3), colr = new Float32Array(n * n * 3), uv = new Float32Array(n * n * 2), idx = [];
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
       const gi = cx * CH + i, gj = cz * CH + j, x = -HALF + gi * CELL, z = -HALF + gj * CELL, k = gi + gj * N, o = (i + j * n) * 3;
-      pos[o] = x; pos[o + 1] = H[k]; pos[o + 2] = z;
+      pos[o] = x; pos[o + 1] = H[k] - rimSink(x, z); pos[o + 2] = z;
       nor[o] = NRM[k * 3]; nor[o + 1] = NRM[k * 3 + 1]; nor[o + 2] = NRM[k * 3 + 2];
       groundColor(x, z, H[k], NRM[k * 3 + 1], _c);
       colr[o] = _c.r; colr[o + 1] = _c.g; colr[o + 2] = _c.b;
@@ -1175,7 +1220,7 @@
     }
     for (let j = 0; j < CH; j++) for (let i = 0; i < CH; i++) {
       const a = i + j * n, b = a + 1, c = a + n, d = c + 1;
-      idx.push(a, c, b, b, c, d);
+      if (!under(pos, a, b, c, d)) idx.push(a, c, b, b, c, d);
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -1185,6 +1230,144 @@
     g.setIndex(idx);
     g.computeBoundingSphere();
     return g;
+  }
+
+  // ------------------------------------------------------------------ the hills round the arena
+  // The ground's square ends at 320 m, so from W.RIM_IN (314 m) the hills are a ring of their own, out to 535 m: fine
+  // where the cliffs are (a row every 1.8 m out to 368 m, 640 corners round) and coarser past them (320 round, the rows
+  // further apart the farther out). Its first metres lie a little under the square's ground, which past 316 m sinks away
+  // under it (rimSink), and where the square is all under it, it isn't drawn at all (under). It is one set of corners,
+  // shaded from all its triangles at once, drawn in ten slices that each have their own bounds, so the slices
+  // behind the camera are skipped and the slices still meet without a seam. Its colours and shader are the ground's.
+  const RING = { NA: 640, NB: 320, R1: 368, rows: [], out: [374, 381, 389, 398, 408, 420, 434, 450, 468, 488, 510, 535], pos: null };
+  function rimRing() {
+    const { NA, NB, R1 } = RING, r0 = W.RIM_IN, TAU = Math.PI * 2, rows = RING.rows;
+    for (let i = 0; i <= 30; i++) rows.push(r0 + (R1 - r0) * i / 30);
+    const nIn = rows.length, nOut = RING.out.length, total = nIn * NA + nOut * NB;
+    const pos = RING.pos = new Float32Array(total * 3);
+    let o = 0;
+    for (let i = 0; i < nIn; i++) for (let k = 0; k < NA; k++, o += 3) {
+      const a = k / NA * TAU, r = rows[i], x = Math.sin(a) * r, z = Math.cos(a) * r;
+      pos[o] = x; pos[o + 1] = height(x, z) - 1.5 * smooth(r0 + 3, r0, r); pos[o + 2] = z;
+    }
+    // (the last of these rows meets the coarser ones: its in-between corners go on the straight line between their
+    // neighbours, so no crack opens along it)
+    const last = (nIn - 1) * NA;
+    for (let k = 1; k < NA; k += 2) for (let c = 0; c < 3; c++) pos[(last + k) * 3 + c] = (pos[(last + k - 1) * 3 + c] + pos[(last + (k + 1) % NA) * 3 + c]) / 2;
+    for (let i = 0; i < nOut; i++) for (let k = 0; k < NB; k++, o += 3) {
+      const a = k / NB * TAU, r = RING.out[i], x = Math.sin(a) * r, z = Math.cos(a) * r;
+      pos[o] = x; pos[o + 1] = height(x, z); pos[o + 2] = z;
+    }
+    const inner = (i, k) => i * NA + k % NA, outer = (i, k) => i < 0 ? last + (2 * k) % NA : nIn * NA + i * NB + k % NB;
+    // the triangles, slice by slice: a corner, the next one out and the next one round (so the top faces up)
+    const SL = 10, slices = [];
+    for (let sl = 0; sl < SL; sl++) {
+      const idx = [];
+      for (let i = 0; i < nIn - 1; i++) for (let k = sl * NA / SL; k < (sl + 1) * NA / SL; k++) {
+        const a = inner(i, k), b = inner(i + 1, k), c = inner(i, k + 1), d = inner(i + 1, k + 1);
+        idx.push(a, b, c, c, b, d);
+      }
+      for (let i = -1; i < nOut - 1; i++) for (let k = sl * NB / SL; k < (sl + 1) * NB / SL; k++) {
+        const a = outer(i, k), b = outer(i + 1, k), c = outer(i, k + 1), d = outer(i + 1, k + 1);
+        idx.push(a, b, c, c, b, d);
+      }
+      slices.push(idx);
+    }
+    // each corner's slope: the triangles round it, the bigger counting for more
+    const nor = new Float32Array(total * 3), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _n = new THREE.Vector3();
+    for (const idx of slices) for (let t = 0; t < idx.length; t += 3) {
+      const A = idx[t] * 3, B = idx[t + 1] * 3, C = idx[t + 2] * 3;
+      _a.set(pos[B] - pos[A], pos[B + 1] - pos[A + 1], pos[B + 2] - pos[A + 2]);
+      _b.set(pos[C] - pos[A], pos[C + 1] - pos[A + 1], pos[C + 2] - pos[A + 2]);
+      _n.crossVectors(_a, _b);
+      for (const v of [A, B, C]) { nor[v] += _n.x; nor[v + 1] += _n.y; nor[v + 2] += _n.z; }
+    }
+    const colr = new Float32Array(total * 3), uv = new Float32Array(total * 2);
+    for (let v = 0; v < total; v++) {
+      const q = v * 3, l = Math.hypot(nor[q], nor[q + 1], nor[q + 2]) || 1;
+      nor[q] /= l; nor[q + 1] /= l; nor[q + 2] /= l;
+      groundColor(pos[q], pos[q + 2], pos[q + 1], nor[q + 1], _c);
+      colr[q] = _c.r; colr[q + 1] = _c.g; colr[q + 2] = _c.b;
+      uv[v * 2] = pos[q] / 7; uv[v * 2 + 1] = pos[q + 2] / 7;
+    }
+    // and a coarser version of each slice for when it lies wholly in the fog, where only its outline against the sky
+    // shows (W.update): the cliffs with every other corner each way, a quarter of the triangles. The far hills' rows,
+    // which make most of the outline, stay as they are, and so do the cliffs' corners along the slice's two edges, so it
+    // still meets its neighbours, coarse or not, without a crack (a strip down each edge joins them to the coarse ones)
+    const coarse = [];
+    for (let sl = 0; sl < SL; sl++) {
+      const idx = [], k0 = sl * NA / SL, k1 = (sl + 1) * NA / SL;
+      for (let i = 0; i < nIn - 1; i += 2) {
+        const L0 = inner(i, k0), L1 = inner(i + 1, k0), L2 = inner(i + 2, k0), R0 = inner(i, k0 + 2), R2 = inner(i + 2, k0 + 2);
+        idx.push(L0, L1, R0, R0, L1, R2, L1, L2, R2);
+        for (let k = k0 + 2; k < k1 - 2; k += 2) {
+          const a = inner(i, k), b = inner(i + 2, k), c = inner(i, k + 2), d = inner(i + 2, k + 2);
+          idx.push(a, b, c, c, b, d);
+        }
+        const C0 = inner(i, k1 - 2), C2 = inner(i + 2, k1 - 2), F0 = inner(i, k1), F1 = inner(i + 1, k1), F2 = inner(i + 2, k1);
+        idx.push(C0, C2, F1, C0, F1, F0, C2, F2, F1);
+      }
+      for (let i = -1; i < nOut - 1; i++) for (let k = sl * NB / SL; k < (sl + 1) * NB / SL; k++) {
+        const a = outer(i, k), b = outer(i + 1, k), c = outer(i, k + 1), d = outer(i + 1, k + 1);
+        idx.push(a, b, c, c, b, d);
+      }
+      coarse.push(idx);
+    }
+    const at = { position: new THREE.BufferAttribute(pos, 3), normal: new THREE.BufferAttribute(nor, 3), color: new THREE.BufferAttribute(colr, 3), uv: new THREE.BufferAttribute(uv, 2) };
+    return slices.map((idx, sl) => {
+      const g = new THREE.BufferGeometry(), pts = [];
+      for (const k in at) g.setAttribute(k, at[k]);
+      // (both versions in one index: the fine one first, the coarse after it; W.update picks one with the draw range)
+      g.setIndex(new THREE.BufferAttribute(new Uint16Array(idx.concat(coarse[sl])), 1));
+      g.userData.lod = [idx.length, coarse[sl].length];
+      g.setDrawRange(0, idx.length);
+      for (let t = 0; t < idx.length; t += 7) pts.push(new THREE.Vector3(pos[idx[t] * 3], pos[idx[t] * 3 + 1], pos[idx[t] * 3 + 2]));
+      // (its bounds from its own corners, not the whole ring's; every 7th of them is plenty, with a margin)
+      g.boundingSphere = new THREE.Sphere().setFromPoints(pts);
+      g.boundingSphere.radius += 12;
+      return g;
+    });
+  }
+  // the ring's surface at (x, z), as drawn (between its corners), for the trees on the crest
+  function ringH(x, z) {
+    const { NA, NB, R1, rows, out, pos } = RING, TAU = Math.PI * 2, r = Math.hypot(x, z);
+    let a = Math.atan2(x, z) / TAU; if (a < 0) a += 1;
+    let i, v, nr, base, n, r0, r1;
+    if (r < R1) {
+      i = clamp(Math.floor((r - rows[0]) / (rows[1] - rows[0])), 0, rows.length - 2); r0 = rows[i]; r1 = rows[i + 1];
+      n = NA; base = (ii, k) => ii * NA + k % NA;
+    } else {
+      i = -1; while (i < out.length - 2 && r >= out[i + 1]) i++;
+      r0 = i < 0 ? R1 : out[i]; r1 = out[i + 1];
+      const last = (rows.length - 1) * NA;
+      n = NB; base = (ii, k) => ii < 0 ? last + (2 * k) % NA : rows.length * NA + ii * NB + k % NB;
+    }
+    v = clamp((r - r0) / (r1 - r0), 0, 1);
+    const fk = a * n, k = Math.floor(fk) % n, u = fk - Math.floor(fk);
+    const h = (ii, kk) => pos[base(ii, kk) * 3 + 1];
+    const ha = h(i, k), hb = h(i + 1, k), hc = h(i, k + 1), hd = h(i + 1, k + 1);
+    return u + v <= 1 ? ha + v * (hb - ha) + u * (hc - ha) : hd + (1 - v) * (hc - hd) + (1 - u) * (hb - hd);
+  }
+  // The trees on the hills: thick along the crest (from just in front of it to a little behind, so they stand on the
+  // skyline), in clumps, and the odd one on a ledge of the cliffs below; only where the ground is gentle enough. Mostly
+  // pines, with stands of oaks. Nobody can get up there, so they're only ever seen from afar and always drawn in their
+  // far shapes, without shadows.
+  function crestTrees() {
+    const list = [], rr = HK.rng(SEED + 67), st = 5;
+    for (let gx = -405; gx <= 405; gx += st) for (let gz = -405; gz <= 405; gz += st) {
+      const x = gx + rr.range(-2.2, 2.2), z = gz + rr.range(-2.2, 2.2), r = Math.hypot(x, z), roll = rr(), s = rr(), yaw = rr();
+      if (r < 320 || r > 400) continue;
+      const rc = rimCrest(x, z), clump = fbm(x / 38, z / 38, 2, SEED + 66);
+      const p = r > rc - 3 && r < rc + 13 ? (clump > -0.2 ? 0.85 : 0.1) : r < rc ? 0.05 : (clump > 0.15 ? 0.3 : 0.02);
+      if (roll > p) continue;
+      const e = 1.6, hx = height(x + e, z) - height(x - e, z), hz = height(x, z + e) - height(x, z - e);
+      if (2 * e / Math.hypot(hx, 2 * e, hz) < 0.8) continue;
+      // (and room for the crown: no cliff rising right behind)
+      const h0 = height(x, z), ox = x / r, oz = z / r;
+      if (height(x + ox * 3, z + oz * 3) - h0 > 3.5 || height(x + ox * 6, z + oz * 6) - h0 > 7) continue;
+      list.push({ x, z, y: ringH(x, z), s: 0.85 + 0.45 * s * s, yaw: yaw * Math.PI * 2, type: fbm(x / 70, z / 70, 2, SEED + 68) > 0.3 ? 'oak' : 'pine' });
+    }
+    return list;
   }
 
   const leaf = (dark, light, seed) => (x, y, z, nx, ny, nz, o) => {
@@ -1342,6 +1525,10 @@
     'uniform vec4 uBurnA[2];', 'uniform vec2 uBurnD[2];', 'uniform float uBurnT;',
     'vec3 burnAt(vec2 p) {',
     '  vec3 k = vec3(0.0);',
+    // (the wobble moves an edge by at most 2.15 m, so a point that far past both fires' edges, or past where they have
+    // got to, is untouched: nearly all the ground, nearly all the time; an unlit slot has got to -10 km)
+    '  vec2 d0 = p - uBurnA[0].xy, d1 = p - uBurnA[1].xy;',
+    '  if ((length(d0) > uBurnA[0].z + 2.2 || dot(d0, uBurnD[0]) > uBurnA[0].w + 2.7) && (length(d1) > uBurnA[1].z + 2.2 || dot(d1, uBurnD[1]) > uBurnA[1].w + 2.7)) return k;',
     '  float wob = sin(p.x * 0.9) * 0.9 + sin(p.y * 1.3 + 2.0) * 0.9 + sin((p.x + p.y) * 2.9) * 0.35;',
     '  for (int i = 0; i < 2; i++) {',
     '    vec2 d = p - uBurnA[i].xy;',
@@ -1721,15 +1908,140 @@
   };
   W.felledCount = () => felled.size;
 
+  // ------------------------------------------------------------------ rock
+  // Where the ground is rock (steep, or the high ground in the arena: groundColor's rule), its shader adds what a grid of
+  // corners 2.5 m apart can't. Beds of stone, warped and tilted, of uneven thickness (about 1 to 5 m), each a slightly
+  // different shade, with a seam under each that is bold in places and fades out along it in others; joints down
+  // through the beds (the edges of a cell pattern on the ground plan, which on a steep face run up and down it), only
+  // here and there; broad patches of warmer and greyer stone; dark streaks down the faces where water runs off; and
+  // lichen on whatever faces up. The light catches the beds' rounded tops, the seams and the joints: the slope is bent
+  // by how that relief changes from one pixel to the next (the surface gradient). Each part fades where a pixel takes in
+  // too much ground for it (and where the fog has all but swallowed it), so nothing flickers in the distance, and the
+  // seams and joints are never drawn thinner than a pixel, only fainter. On Fast only the beds' shades and seams
+  // (uRockDet 1).
+  const rockU = { uRockDet: { value: 2 } };
+  W.rockDetail = (level) => { rockU.uRockDet.value = level; };
+  // (a hash and a value noise without sines, which are slow to work out where there is no graphics card to do it)
+  const ROCK_NOISE = [
+    'float hkRH(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }',
+    'float hkRN(vec2 p) {',
+    '  vec2 i = floor(p), f = fract(p);',
+    '  f = f * f * (3.0 - 2.0 * f);',
+    '  return mix(mix(hkRH(i), hkRH(i + vec2(1.0, 0.0)), f.x), mix(hkRH(i + vec2(0.0, 1.0)), hkRH(i + vec2(1.0, 1.0)), f.x), f.y);',
+    '}'].join('\n');
+  // the rock's broad drifts, which change over metres, worked out at the ground's corners and blended between them,
+  // not at every pixel: how the beds are warped, the warm and grey patches, and two fields for where the seams come and go
+  const ROCK_VERT = 'vRockV = vec4(2.6 * hkRN(wp.xz * 0.021) + 0.9 * hkRN(wp.xz * 0.093 + 4.1), hkRN(wp.xz * 0.047 + vec2(0.0, wp.y * 0.03)), ' +
+    'hkRN(wp.xz * 0.11 + vec2(0.0, wp.y * 0.05)), hkRN(wp.xz * 0.11 + vec2(7.7, wp.y * 0.05 + 3.1)));';
+  const ROCK_GLSL = [
+    'uniform float uRockDet; varying vec3 vGroundN; varying vec4 vRockV;',
+    ROCK_NOISE,
+    // (a scatter of points, one in each unit square: how far the nearest two are, and which squares they are in)
+    'vec2 hkCell(vec2 p, out vec2 id, out vec2 id2) {',
+    '  vec2 i = floor(p), f = fract(p);',
+    '  float d1 = 9.0, d2 = 9.0;',
+    '  id = i; id2 = i;',
+    '  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {',
+    '    vec2 g = vec2(float(x), float(y)), q = i + g;',
+    '    vec3 h3 = fract(vec3(q.xyx) * vec3(0.1031, 0.1030, 0.0973));',
+    '    h3 += dot(h3, h3.yzx + 33.33);',
+    '    vec2 r = g + 0.15 + 0.7 * fract((h3.xx + h3.yz) * h3.zy) - f;',
+    '    float d = dot(r, r);',
+    '    if (d < d1) { d2 = d1; id2 = id; d1 = d; id = q; } else if (d < d2) { d2 = d; id2 = q; }',
+    '  }',
+    '  return sqrt(vec2(d1, d2));',
+    '}'].join('\n');
+  const ROCK_FRAG = [
+    // (how steep it is is kept for the leaves and the meadow, which don't lie on a cliff; and how far into the fog,
+    // since rock that is all but fog by the time it is seen needn't be drawn in detail)
+    '  float hkSteep = 1.0 - smoothstep(0.7, 0.87, normalize(vGroundN).y), hkFogK = 0.0;',
+    '  #if defined(USE_FOG) && !defined(FOG_EXP2)',
+    '    hkFogK = smoothstep(fogNear, fogFar, vFogDepth);',
+    '  #endif',
+    '  {',
+    '    vec3 rn = normalize(vGroundN);',
+    '    float rw = clamp(hkSteep + smoothstep(27.0, 37.0, vGroundY) * 0.85 * (1.0 - smoothstep(296.0, 312.0, length(vBurnP))), 0.0, 1.0);',
+    '    if (rw > 0.01 && uRockDet > 0.5 && hkFogK < 0.95) {',
+    '      vec3 rp = vec3(vBurnP.x, vGroundY, vBurnP.y), rdx = dFdx(rp), rdy = dFdy(rp);',
+    '      float rpx = max(length(rdx), length(rdy));',
+    '      float kFar = 1.0 - smoothstep(1.5, 4.0, rpx), kNear = 1.0 - smoothstep(0.5, 1.3, rpx);',
+    // the beds: the height warped by two drifts across the ground plan (tilt and sag), then unevenly into beds
+    '      float yw = vGroundY + vRockV.x;',
+    '      float sy = yw / 2.2 + 0.18 * sin(yw * 1.13) + 0.07 * sin(yw * 2.71 + 1.3);',
+    '      float bed = floor(sy), sf = fract(sy), bedT = hkRH(vec2(bed, 7.3)), fs = max(fwidth(sy), 1e-4);',
+    // (each bed's shade, and broad patches: warmer where iron stains it, greyer elsewhere)
+    '      float pat = vRockV.y;',
+    '      vec3 rc = diffuseColor.rgb * mix(vec3(1.0), (0.86 + 0.26 * bedT) * mix(vec3(0.92, 0.97, 1.04), vec3(1.1, 0.98, 0.84), pat), kFar);',
+    // the seam under each bed: bold in some beds, faint in others, and coming and going along it; a line along the edge,
+    // its sides eased over a pixel, never thinner than a pixel but fainter instead (8 cm of height, in beds: how fast sy
+    // climbs with the height there)
+    // (each bed takes one of the two fields, or one of them turned over, so the seams of beds one above another come
+    // and go in their own places)
+    '      float sv = fract(bedT * 7.13), sn = sv < 0.5 ? vRockV.z : vRockV.w;',
+    '      if (fract(sv * 2.0) < 0.5) sn = 1.0 - sn;',
+    '      float seamK = (0.25 + 0.75 * hkRH(vec2(bed, 2.9))) * smoothstep(0.2, 0.55, sn);',
+    '      float seamW = 0.08 * (0.4545 + 0.2034 * cos(yw * 1.13) + 0.1897 * cos(yw * 2.71 + 1.3)), hw = 0.5 * max(seamW, fs);',
+    '      float seam = (1.0 - smoothstep(hw - 0.5 * fs, hw + 0.5 * fs, min(sf, 1.0 - sf))) * min(seamW / fs, 1.0) * seamK;',
+    // (each bed's face: out from the seam, then leaning back to the next, so the relief has no jump at the seams. The
+    // step out from the seam is never narrower than three pixels: narrower, and the change from one pixel to the next,
+    // which bends the light, is caught in some pixels and missed in others, which dots the seams with dark specks. For
+    // the same reason the beds stand out only while each is more than about eight pixels tall)
+    '      float bedEnv = smoothstep(0.0, max(0.12, 3.0 * fs), sf) * (1.0 - smoothstep(0.4, 1.0, sf));',
+    '      float relief = (0.05 + 0.1 * seamK) * bedEnv * (1.0 - smoothstep(0.06, 0.13, fs));',
+    '      if (uRockDet > 1.5) {',
+    // dark streaks down the faces (seen side on to x or to z, so the faces running either way get them)
+    '        float sx = abs(rn.z), sz = abs(rn.x);',
+    '        float stk = (hkRN(vec2(rp.x * 0.8, rp.y * 0.05)) * sx + hkRN(vec2(rp.z * 0.8 + 7.0, rp.y * 0.05)) * sz) / max(sx + sz, 0.1);',
+    '        rc *= 1.0 - 0.25 * smoothstep(0.6, 0.85, stk) * (1.0 - abs(rn.y)) * kFar;',
+    // moss and lichen on what faces up: dull green patches
+    '        float lch = hkRN(vBurnP * 0.83 + bed) * smoothstep(0.45, 0.9, rn.y + 0.15 * bedT);',
+    '        rc = mix(rc, vec3(0.16, 0.19, 0.11) * (0.85 + 0.3 * bedT), 0.5 * smoothstep(0.62, 0.75, lch) * kFar);',
+    // the joints, and the blocks between them, where a pixel is small enough to show them: edges of a cell pattern on
+    // the ground plan (shifted for each bed), only some of them (whether two cells have a joint between them is the same
+    // seen from either: a hash of both), fading in and out along them
+    '        float kJ = 1.0 - smoothstep(0.6, 1.0, rpx);',
+    '        if (kJ > 0.0) {',
+    '          vec2 cid, cid2; vec2 cd = hkCell(vBurnP / 4.3 + vec2(bedT * 7.31, bedT * 3.77), cid, cid2);',
+    '          float jd = (cd.y - cd.x) * 0.5 * 4.3, bt = hkRH(cid + bed * 1.31);',
+    // (the line's width in pixels from how much ground a pixel covers: jd itself dips to nothing on the line, so how
+    // fast it changes there says nothing, and taking that broke the line into dots)
+    '          vec2 jfw = fwidth(vBurnP);',
+    '          float jw = 0.05, jf = max(jw, max(jfw.x, jfw.y) * 1.2);',
+    '          float jk = step(0.45, hkRH(cid + cid2 + bed * 1.31)) * smoothstep(0.3, 0.6, hkRN(rp.xz * 0.37 + rp.y * 0.21 + bed));',
+    '          float crack = (1.0 - smoothstep(0.0, jf, jd)) * min(jw / jf, 1.0) * jk * kJ;',
+    '          rc *= mix(1.0, 0.94 + 0.12 * bt, kJ) * (1.0 - 0.35 * crack);',
+    // (and each block stands out from the face by its own amount, back to the face at the joints and the seams. The
+    // crack itself is only drawn dark, not cut into the relief: a groove a pixel or two wide is too narrow for a bump
+    // worked out from one pixel to the next. Nor does the relief know which joints are drawn: which neighbour is the
+    // second nearest jumps across lines near where three blocks meet, and anything in the relief that jumps breaks the
+    // light up into dots along the jump.)
+    '          relief += 0.07 * kJ * (bt - 0.5) * smoothstep(0.0, max(0.5, 3.0 * max(jfw.x, jfw.y)), jd) * bedEnv;',
+    '        }',
+    // the light: bend the slope by how the relief changes across the pixel (until a pixel takes in too much of it)
+    '        if (kNear > 0.01) {',
+    '          vec3 r1 = cross(rdy, rn), r2 = cross(rn, rdx);',
+    '          float det = dot(rdx, r1);',
+    '          if (abs(det) > 1e-9) {',
+    '            vec3 sg = (dFdx(relief) * r1 + dFdy(relief) * r2) / det;',
+    '            normal = normalize(normal - faceDirection * mat3(viewMatrix) * (sg * 1.5 * kNear * rw));',
+    '          }',
+    '        }',
+    '      }',
+    '      rc *= 1.0 - 0.5 * seam * kFar;',
+    '      diffuseColor.rgb = mix(diffuseColor.rgb, rc, rw);',
+    '    }',
+    '  }'].join('\n');
   // the ground: leaf litter under the trees; black where a fire has been, with embers still glowing in it for a while and
   // a bright line at the front
   function burnable(m) {
     m.onBeforeCompile = function (sh) {
-      Object.assign(sh.uniforms, burnU, litU, wetU, W.skyU);
-      sh.vertexShader = 'varying vec2 vBurnP; varying float vGroundY;\n' + sh.vertexShader.replace('#include <begin_vertex>',
-        '#include <begin_vertex>\n  { vec4 wp = modelMatrix * vec4(transformed, 1.0); vBurnP = wp.xz; vGroundY = wp.y; }');
-      sh.fragmentShader = 'varying vec2 vBurnP; varying float vGroundY;\n' + W.BURN_GLSL + '\n' + LIT_GLSL + '\n' + W.WATER_GLSL + '\n' + WET_FNS + '\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', [
+      Object.assign(sh.uniforms, burnU, litU, wetU, W.skyU, rockU);
+      sh.vertexShader = 'varying vec2 vBurnP; varying float vGroundY; varying vec3 vGroundN; varying vec4 vRockV;\n' + ROCK_NOISE + '\n' + sh.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\n  { vec4 wp = modelMatrix * vec4(transformed, 1.0); vBurnP = wp.xz; vGroundY = wp.y; vGroundN = normalize(mat3(modelMatrix) * objectNormal); ' + ROCK_VERT + ' }');
+      sh.fragmentShader = 'varying vec2 vBurnP; varying float vGroundY;\n' + W.BURN_GLSL + '\n' + LIT_GLSL + '\n' + W.WATER_GLSL + '\n' + WET_FNS + '\n' + ROCK_GLSL + '\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', [
         '#include <emissivemap_fragment>',
+        // rock (see ROCK_GLSL), under the leaves
+        ROCK_FRAG,
         // fallen leaves and needles under the trees (see litterPaint)
         LIT_FRAG,
         // where a flood has been (see W.setWet)
@@ -1779,18 +2091,22 @@
     for (let cz = 0; cz < NC; cz++) for (let cx = 0; cx < NC; cx++) {
       const x0 = -HALF + cx * CH * CELL, z0 = -HALF + cz * CH * CELL, x1 = x0 + CH * CELL, z1 = z0 + CH * CELL;
       const ck = { x: (x0 + x1) / 2, z: (z0 + z1) / 2, near: [], far: [], prox: [], all: [] };
-      const tm = new THREE.Mesh(terrainChunk(cx, cz, CH), terrMat);
-      tm.receiveShadow = true; tm.matrixAutoUpdate = false;
-      root.add(tm);
-      const tf = new THREE.Mesh(terrainChunkFar(cx, cz, CH), terrMatFar);
-      tf.matrixAutoUpdate = false; tf.visible = false;
-      root.add(tf);
-      // The ground is drawn after the other solid things (three.js otherwise draws its material first, as the oldest),
-      // so the trees, rocks and people standing on it have already filled the depth buffer and the ground behind them
-      // isn't shaded only to be covered; then the sky (sky.js). Everything flat on the ground either writes depth
-      // (blood) or is see-through and drawn after both, so the picture is the same.
-      tm.renderOrder = tf.renderOrder = 1;
-      ck.land = tm; ck.landFar = tf;
+      // (a chunk out in the corners, all under the hills' ring, has no ground of its own)
+      const tg = terrainChunk(cx, cz, CH);
+      if (tg.index.count) {
+        const tm = new THREE.Mesh(tg, terrMat);
+        tm.receiveShadow = true; tm.matrixAutoUpdate = false;
+        root.add(tm);
+        const tf = new THREE.Mesh(terrainChunkFar(cx, cz, CH), terrMatFar);
+        tf.matrixAutoUpdate = false; tf.visible = false;
+        root.add(tf);
+        // The ground is drawn after the other solid things (three.js otherwise draws its material first, as the oldest),
+        // so the trees, rocks and people standing on it have already filled the depth buffer and the ground behind them
+        // isn't shaded only to be covered; then the sky (sky.js). Everything flat on the ground either writes depth
+        // (blood) or is see-through and drawn after both, so the picture is the same.
+        tm.renderOrder = tf.renderOrder = 1;
+        ck.land = tm; ck.landFar = tf;
+      }
       const inside = o => o.x >= x0 && o.x < x1 && o.z >= z0 && o.z < z1;
       for (const type of ['oak', 'pine', 'birch']) {
         const list = trees.filter(t => t.type === type && inside(t));
@@ -1838,6 +2154,67 @@
         root.add(im); ck.all.push(im); ck.bush = im;
       }
       chunks.push(ck);
+    }
+    // the hills round the arena (drawn with the ground, and like it after the other solid things), and their trees
+    W.rimMeshes = [];      // (the ring's slices and the trees', for tests)
+    // (each slice keeps the corners of a block it lies wholly inside: round the slice from a0 to a1 out from the middle,
+    // r0 to r1 out and y0 to y1 up. Where all of that is past the far end of the fog, so is everything in it, and it
+    // would come out the fog's colour pixel for pixel whatever it was drawn with; W.update then draws it plain.)
+    rimFog = new THREE.MeshBasicMaterial();
+    const hull = (a0, a1, r0, r1, y0, y1) => {
+      const am = (a0 + a1) / 2, ro = r1 / Math.cos((a1 - a0) / 2), h = [];
+      for (const [a, r] of [[a0, r0], [a1, r0], [a1, r1], [am, ro], [a0, r1]]) h.push(Math.sin(a) * r, y0, Math.cos(a) * r, Math.sin(a) * r, y1, Math.cos(a) * r);
+      return h;
+    };
+    const yRange = g => { g.computeBoundingBox(); return [g.boundingBox.min.y - 1, g.boundingBox.max.y + 1]; };
+    rimRing().forEach((g, sl, all) => {
+      const m = new THREE.Mesh(g, terrMat), a0 = sl / all.length * Math.PI * 2, a1 = (sl + 1) / all.length * Math.PI * 2;
+      m.receiveShadow = true; m.matrixAutoUpdate = false; m.renderOrder = 1;
+      m.userData.mat = terrMat; m.userData.hull = hull(a0, a1, W.RIM_IN - 1, RING.out[RING.out.length - 1] + 1, ...yRange(g));
+      root.add(m); W.rimMeshes.push(m);
+    });
+    // (the trees up there never move or change, so each slice's are baked into one mesh: one draw call a slice, tinted
+    // each its own way in their colours)
+    {
+      const ct = crestTrees(), SL = 10, per = [...Array(SL)].map(() => []), nm = new THREE.Matrix3(), pv = new THREE.Vector3();
+      for (const t of ct) per[Math.floor(((Math.atan2(t.x, t.z) / (Math.PI * 2) + 1) % 1) * SL) % SL].push(t);
+      per.forEach((list, sl) => {
+        if (!list.length) return;
+        let nv = 0, ni = 0;
+        for (const t of list) { const g = geos[t.type][1]; nv += g.attributes.position.count; ni += g.index.count; }
+        const P = new Float32Array(nv * 3), Nn = new Float32Array(nv * 3), C = new Float32Array(nv * 3), B = new Float32Array(nv), I = nv < 65536 ? new Uint16Array(ni) : new Uint32Array(ni);
+        let ov = 0, oi = 0;
+        for (const t of list) {
+          const g = geos[t.type][1], ga = g.attributes, gi = g.index.array, n = ga.position.count;
+          e.set(0, t.yaw, 0); q.setFromEuler(e); v.set(t.x, t.y - 0.3, t.z); s.set(t.s, t.s, t.s); m4.compose(v, q, s); nm.getNormalMatrix(m4);
+          tint.setRGB(0.84 + rt() * 0.24, 0.86 + rt() * 0.2, 0.82 + rt() * 0.2);
+          for (let k = 0; k < n; k++) {
+            const o = (ov + k) * 3;
+            pv.fromBufferAttribute(ga.position, k).applyMatrix4(m4); P[o] = pv.x; P[o + 1] = pv.y; P[o + 2] = pv.z;
+            pv.fromBufferAttribute(ga.normal, k).applyMatrix3(nm).normalize(); Nn[o] = pv.x; Nn[o + 1] = pv.y; Nn[o + 2] = pv.z;
+            C[o] = ga.color.getX(k) * tint.r; C[o + 1] = ga.color.getY(k) * tint.g; C[o + 2] = ga.color.getZ(k) * tint.b;
+            B[ov + k] = ga.bark.getX(k);
+          }
+          for (let k = 0; k < gi.length; k++) I[oi + k] = gi[k] + ov;
+          ov += n; oi += gi.length;
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(Nn, 3));
+        g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setAttribute('bark', new THREE.BufferAttribute(B, 1));
+        g.setIndex(new THREE.BufferAttribute(I, 1)); g.computeBoundingSphere();
+        const m = new THREE.Mesh(g, leafMat);
+        m.matrixAutoUpdate = false;
+        // (the block round its trees: how far round either side of the slice's middle and how far out their corners go)
+        const am = (sl + 0.5) / SL * Math.PI * 2;
+        let d0 = 0, d1 = 0, r0 = Infinity, r1 = 0;
+        for (let k = 0; k < nv; k++) {
+          const x = P[k * 3], z = P[k * 3 + 2], r = Math.hypot(x, z), da = Math.atan2(Math.sin(Math.atan2(x, z) - am), Math.cos(Math.atan2(x, z) - am));
+          d0 = Math.min(d0, da); d1 = Math.max(d1, da); r0 = Math.min(r0, r); r1 = Math.max(r1, r);
+        }
+        m.userData.mat = leafMat; m.userData.hull = hull(am + d0 - 0.002, am + d1 + 0.002, r0 - 1, r1 + 1, ...yRange(g));
+        root.add(m); W.rimMeshes.push(m);
+      });
+      W.crestCount = ct.length;
     }
     // the stone ring in the middle: a dais with a standing stone and broken pillars, and twelve starting stones
     const parts = [], ch = W.CENTER_H;
@@ -1900,7 +2277,9 @@
     return cv;
   };
   // swap whole chunks of trees to their simple far shapes (and hide the far ones in fog)
-  W.update = function (cam, far, t) {
+  let rimFog = null;
+  const _fw = new THREE.Vector3();
+  W.update = function (cam, far, t, camQ) {
     if (W.ripple && t != null) { W.ripple.offset.x = t * 0.012; W.ripple.offset.y = t * 0.007; }
     // what the water reflects: the sky's colours, and the ground's for the far bank
     const S = HK.Sky;
@@ -1911,11 +2290,25 @@
     for (let i = 0; i < chunks.length; i++) {
       const c = chunks[i], d = Math.hypot(c.x - cam.x, c.z - cam.z), near = d < W.lodNear, vis = d < far + 70;
       const landFar = d > 175;
-      c.land.visible = !landFar; c.landFar.visible = landFar && vis;
+      if (c.land) { c.land.visible = !landFar; c.landFar.visible = landFar && vis; }
       for (let k = 0; k < c.near.length; k++) c.near[k].visible = near;
       for (let k = 0; k < c.far.length; k++) c.far[k].visible = !near && vis;
       for (let k = 0; k < c.prox.length; k++) c.prox[k].visible = near && W.shadows && d < 150;
       if (c.bush) c.bush.visible = d < 190;
+    }
+    // the hills' slices wholly past the far end of the fog (as the fog measures it: straight ahead of the camera, not
+    // out from it) are drawn plain in its colour, which is how they would come out anyway (see W.build), and the
+    // ring's with its coarser cliffs (see rimRing)
+    if (camQ && rimFog) {
+      _fw.set(0, 0, -1).applyQuaternion(camQ);
+      for (const m of W.rimMeshes) {
+        const h = m.userData.hull;
+        let near = Infinity;
+        for (let i = 0; i < h.length; i += 3) near = Math.min(near, (h[i] - cam.x) * _fw.x + (h[i + 1] - cam.y) * _fw.y + (h[i + 2] - cam.z) * _fw.z);
+        const plain = near > far + 0.5, lod = m.geometry.userData.lod;
+        m.material = plain ? rimFog : m.userData.mat;
+        if (lod) m.geometry.setDrawRange(plain ? lod[0] : 0, lod[plain ? 1 : 0]);
+      }
     }
   };
 })();
