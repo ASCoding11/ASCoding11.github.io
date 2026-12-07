@@ -94,6 +94,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-07', version: '2.29.1', title: 'Home page: the globe spins upright', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The globe on the Experiments tab now stands straight, with north at the top, and turns level instead of at a slant.']},
     {date: '2026-12-07', version: '2.29', title: 'Choose which badges show', kind: 'feature',
      tags: ['Badges'], items: [
       'Top a lot of leaderboards? You can now pick which of your top-player badges and awards show by your name, and in what order.',

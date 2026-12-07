@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Home page: the globe spins upright": "Página de inicio: el globo gira derecho",
+    "Home page": "Página de inicio",
+    "The globe on the Experiments tab now stands straight, with north at the top, and turns level instead of at a slant.": "El globo de la pestaña Experiments ahora está derecho, con el norte arriba, y gira parejo en vez de inclinado.",
     "Choose which badges show": "Elige qué insignias se ven",
     "Badges": "Insignias",
     "Top a lot of leaderboards? You can now pick which of your top-player badges and awards show by your name, and in what order.": "¿Encabezas muchas tablas? Ahora puedes elegir cuáles de tus insignias de mejor jugador y premios se ven junto a tu nombre, y en qué orden.",
