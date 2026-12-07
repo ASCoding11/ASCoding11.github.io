@@ -377,7 +377,7 @@
       }
     });
     // terrace in front of the church
-    B.box('paving', 46, yT - 0.15, -26, 40, 0.15, 40, 0, { col: C('#ddd6c9'), uvs: 3, collide: 'stone', kind: 'floor', cls: 'shell' });
+    B.box('paving', (sx1 + 66) / 2, yT - 0.15, -26, 66 - sx1, 0.15, 40, 0, { col: C('#ddd6c9'), uvs: 3, collide: 'stone', kind: 'floor', cls: 'shell' });   // (from the top of the stair: it began half a metre over the ramp, a 0.47 m lip nobody could walk up)
     K.occMark(40, -26, 54, 44, 0, 0);
     // porch: five arches on striped piers
     var fx = 29, fz0 = -31, fz1 = -9, bay = (fz1 - fz0) / 5;
@@ -1109,7 +1109,9 @@
     B.geo('water', new T.CylinderGeometry(1.12, 1.12, 0.04, 10), px + 2.5, py + 0.62, pz + 1.5, 0, 1, 1, 1, C('#ffffff'), { cls: 'flat' });
     B.geo('stone', B.geos.cyl8, px + 2.5, py + 0.6, pz + 1.5, 0, 0.36, 1.1, 0.36, C('#ddd6c8'), { cls: 'detail' });
     W.addBox({ x: px + 2.5, z: pz + 1.5, y0: py, y1: py + 0.75, hx: 1.2, hz: 1.2, mat: 'stone', cover: true, kind: 'fountain' });
-    K.scooter(px - 5, pz + 4.6, 0.6, '#c7d9d2', py); K.scooter(px - 3.8, pz + 5.4, 0.7, '#b8433a', py); K.scooter(px - 2.5, pz + 6.1, 0.8, '#e8d9a8', py);
+    // (parked along the east side: they used to stand across the head of the stair lane down to the church, where the
+    // chase's last leg on foot begins, half a metre over the steps)
+    K.scooter(px + 7.2, pz - 0.6, 1.45, '#c7d9d2', py); K.scooter(px + 7.4, pz + 0.8, 1.6, '#b8433a', py); K.scooter(px + 7.5, pz + 2.2, 1.5, '#e8d9a8', py);
     K.lamp(px + 6.5, pz - 3, py); K.lamp(px - 6.5, pz - 2, py); K.bench(px + 5.6, pz + 4.6, py, -2.2); K.bin(px - 7.2, pz + 2.5, py);
     for (i = 0; i < 3; i++) { K.cafeTable(px + 2 + i * 2.4, pz - 5.6 + i * 1.2, py, { chairs: 2 }); }
     K.umbrella(px + 4.4, pz - 5, py, 1, { r: 2.8 });
