@@ -1198,7 +1198,7 @@
     let o = 0;
     parts.forEach((q, i) => { const n = q.attributes.position.count; if (kinds && kinds[i]) a.fill(kinds[i], o, o + n); o += n; });
     g.setAttribute('bark', new THREE.BufferAttribute(a, 1));
-    return g;
+    return G.weld(g);
   }
   const bark = (base) => (x, y, z, nx, ny, nz, o) => { o.copy(base).multiplyScalar(0.78 + 0.3 * (HK.vnoise(y * 2.1, Math.atan2(z, x) * 2.4, 5) * 0.5 + 0.5)); };
   // A tree's limbs. Each leaves the trunk a little below where a climber stands on the perch and rises gently out

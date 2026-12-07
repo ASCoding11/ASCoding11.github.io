@@ -52,6 +52,43 @@
     return out;
   };
 
+  // Weld a merged shape's matching corners into one and draw its triangles from a list of them (an index). Painting
+  // leaves a shape as loose triangles, so the five or six that meet at a corner each bring their own copy, and the
+  // graphics card works the corner out once for each of them every frame; welded, it works each out once. Corners
+  // match when every attribute (position, normal, colour, bark) agrees to within 1/10000 (0.1 mm), so the picture
+  // is the same. A table of the corners seen so far, found by a hash of the rounded values, keeps it quick.
+  G.weld = function (g) {
+    if (g.index) g = g.toNonIndexed();
+    const names = Object.keys(g.attributes), at = names.map(k => g.attributes[k]), n = at[0].count;
+    let w = 0;
+    for (const a of at) w += a.itemSize;
+    const q = new Int32Array(n * w);
+    for (let i = 0, o = 0; i < n; i++) for (const a of at) for (let c = 0; c < a.itemSize; c++) q[o++] = Math.round(a.array[i * a.itemSize + c] * 1e4);
+    let size = 2;
+    while (size < n * 2) size *= 2;
+    const table = new Int32Array(size).fill(-1), remap = new Uint32Array(n), first = [];
+    for (let i = 0; i < n; i++) {
+      let h = -2128831035;
+      for (let c = 0; c < w; c++) h = Math.imul(h ^ q[i * w + c], 16777619);
+      for (let s = h & (size - 1); ; s = (s + 1) & (size - 1)) {
+        const j = table[s];
+        if (j < 0) { table[s] = i; remap[i] = first.length; first.push(i); break; }
+        let same = true;
+        for (let c = 0; c < w && same; c++) same = q[j * w + c] === q[i * w + c];
+        if (same) { remap[i] = remap[j]; break; }
+      }
+    }
+    const m = first.length, out = new THREE.BufferGeometry();
+    at.forEach((a, t) => {
+      const k = a.itemSize, arr = new Float32Array(m * k);
+      for (let v = 0; v < m; v++) for (let c = 0; c < k; c++) arr[v * k + c] = a.array[first[v] * k + c];
+      out.setAttribute(names[t], new THREE.BufferAttribute(arr, k));
+    });
+    out.setIndex(new THREE.BufferAttribute(m < 65536 ? new Uint16Array(remap) : remap, 1));
+    out.computeBoundingSphere();
+    return out;
+  };
+
   // Push each corner of a round shape in or out by noise, so rocks and leaves are lumpy rather than perfect balls.
   G.lump = function (g, amount, freq, seed) {
     const pos = g.attributes.position;
