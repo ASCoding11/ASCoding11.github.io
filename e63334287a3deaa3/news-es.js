@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "A new exclusive goal explosion": "Una nueva explosión de gol exclusiva",
+    "Boostball": "Boostball",
+    "Boostball has a second goal explosion made for just one player. You'll know it when you see it.": "Boostball tiene una segunda explosión de gol hecha para un solo jugador. La reconocerás cuando la veas.",
     "Home page: faster wind, new shapes": "Página de inicio: viento más rápido y figuras nuevas",
     "Home page": "Página de inicio",
     "The wind tunnel on the home page blows almost twice as fast.": "El túnel de viento de la página de inicio sopla casi el doble de rápido.",

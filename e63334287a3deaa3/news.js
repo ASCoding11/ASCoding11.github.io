@@ -94,6 +94,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-07', version: '2.35', title: 'A new exclusive goal explosion', kind: 'feature',
+     tags: ['Boostball'], items: [
+      'Boostball has a second goal explosion made for just one player. You\'ll know it when you see it.']},
     {date: '2026-12-07', version: '2.34', title: 'Home page: faster wind, new shapes', kind: 'feature',
      tags: ['Home page'], items: [
       'The wind tunnel on the home page blows almost twice as fast.',
