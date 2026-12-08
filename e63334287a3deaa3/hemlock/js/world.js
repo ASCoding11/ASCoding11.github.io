@@ -2063,12 +2063,111 @@
     '  }',
     '#include <opaque_fragment>'].join('\n');
   const tintOf = {}, charred = new Set(), charredB = new Set(), _tint = new THREE.Color();
+  // ------------------------------------------------------------------ the trees, drawn tree by tree (see W.build)
+  // Each kind has its full, simple and shadow meshes (K.m), and for each the trees in its places in order (K.l). Every
+  // tree keeps its own picture (t.mx: where it stands and how it is tipped; t.cl: its tint, burnt or not) and which place
+  // it has in each mesh (t.sl, -1 for none). A tree joins a mesh at the end; one leaving it gives its place to the
+  // last. The changed run of places is sent to the graphics card once a frame (treeSend, slotSend).
+  const treeKinds = [];
+  let rockKind = null;
+  function treeMat(t) {
+    _fe.set(0, t.yaw, 0); _fq.setFromEuler(_fe);
+    if (t.tipA) { _fa.set(t.tipZ, 0, -t.tipX).normalize(); _fq.premultiply(_fq2.setFromAxisAngle(_fa, t.tipA)); }
+    _fm.compose(_fv.set(t.x, t.y - 0.2, t.z), _fq, _fs.set(t.s, t.s, t.s)).toArray(t.mx);
+  }
+  function treeCol(t) {
+    const c = tintOf[t.i], k = t.charK || 0, f = 1 - 0.88 * k;
+    t.cl[0] = c[0] * f; t.cl[1] = c[1] * f * (1 - 0.12 * k); t.cl[2] = c[2] * f;
+  }
+  const slotDirty = (K, k, s) => { if (s < K.lo[k]) K.lo[k] = s; if (s > K.hi[k]) K.hi[k] = s; };
+  function slotIn(K, k, t) {
+    const im = K.m[k], s = im.count;
+    K.l[k][s] = t; t.sl[k] = s; im.count = s + 1;
+    im.instanceMatrix.array.set(t.mx, s * 16);
+    if (im.instanceColor) im.instanceColor.array.set(t.cl, s * 3);
+    slotDirty(K, k, s);
+  }
+  function slotOut(K, k, t) {
+    const im = K.m[k], l = K.l[k], s = t.sl[k], e = im.count - 1;
+    t.sl[k] = -1; im.count = e;
+    if (s !== e) {
+      const u = l[e]; l[s] = u; u.sl[k] = s;
+      im.instanceMatrix.array.copyWithin(s * 16, e * 16, e * 16 + 16);
+      if (im.instanceColor) im.instanceColor.array.copyWithin(s * 3, e * 3, e * 3 + 3);
+      slotDirty(K, k, s);
+    }
+    l[e] = null;
+  }
+  function slotSend(K) {
+    for (let k = 0; k < K.m.length; k++) {
+      const im = K.m[k];
+      im.visible = im.count > 0;
+      if (K.hi[k] < K.lo[k]) continue;
+      const a = K.lo[k], n = K.hi[k] - a + 1;
+      im.instanceMatrix.addUpdateRange(a * 16, n * 16); im.instanceMatrix.needsUpdate = true;
+      if (im.instanceColor) { im.instanceColor.addUpdateRange(a * 3, n * 3); im.instanceColor.needsUpdate = true; }
+      K.lo[k] = 1e9; K.hi[k] = -1;
+    }
+  }
+  // a tree's picture changed (burnt, tipped): into the places it has
+  function treeSend(t) {
+    const K = t.K;
+    for (let k = 0; k < 3; k++) {
+      const s = t.sl[k];
+      if (s < 0) continue;
+      const im = K.m[k];
+      im.instanceMatrix.array.set(t.mx, s * 16);
+      if (im.instanceColor) im.instanceColor.array.set(t.cl, s * 3);
+      slotDirty(K, k, s);
+    }
+  }
+  // Which trees are drawn how this frame. Full within W.lodNear of the camera (main.js sets it from the graphics setting;
+  // once in, a tree stays full until it is 3 m further, so one standing right on the line doesn't flicker between the
+  // two), simple beyond. Neither when its ball is out of the camera's view or wholly past the far end of the fog (as the
+  // fog measures it: straight ahead of the camera), where it would come out the fog's colour anyway. The shadow
+  // stand-ins of all the full ones, in view or not, when there are shadows. About three thousand trees: a few dot
+  // products each.
+  const _tfr = new THREE.Frustum(), _tpm = new THREE.Matrix4(), _tpl = new Float32Array(24);
+  function treeLod(cam, far, fw, camObj) {
+    let P = null;
+    if (camObj) {
+      camObj.updateMatrixWorld();
+      _tfr.setFromProjectionMatrix(_tpm.multiplyMatrices(camObj.projectionMatrix, camObj.matrixWorldInverse));
+      for (let i = 0; i < 6; i++) { const p = _tfr.planes[i]; _tpl[i * 4] = p.normal.x; _tpl[i * 4 + 1] = p.normal.y; _tpl[i * 4 + 2] = p.normal.z; _tpl[i * 4 + 3] = p.constant; }
+      P = _tpl;
+    }
+    const R = W.lodNear, rIn = R * R, rOut = (R + 3) * (R + 3), sh = W.shadows, cx = cam.x, cy = cam.y, cz = cam.z, fx = fw.x, fy = fw.y, fz = fw.z, ff = far + 1;
+    for (let i = 0; i < trees.length; i++) {
+      const t = trees[i], K = t.K;
+      if (!K) continue;
+      const dx = t.x - cx, dz = t.z - cz, d2 = dx * dx + dz * dz, inR = d2 < (t.nr ? rOut : rIn);
+      t.nr = inR;
+      const by = t.tipA ? t.y : t.y + t.bc, br = t.tipA ? t.bt : t.br;
+      let vis = dx * fx + (by - cy) * fy + dz * fz - br < ff;
+      if (vis && P) for (let j = 0; j < 24; j += 4) if (P[j] * t.x + P[j + 1] * by + P[j + 2] * t.z + P[j + 3] < -br) { vis = false; break; }
+      const w0 = vis && inR, w1 = vis && !inR, w2 = sh && inR;
+      if (w0 !== (t.sl[0] >= 0)) { if (w0) slotIn(K, 0, t); else slotOut(K, 0, t); }
+      if (w1 !== (t.sl[1] >= 0)) { if (w1) slotIn(K, 1, t); else slotOut(K, 1, t); }
+      if (w2 !== (t.sl[2] >= 0)) { if (w2) slotIn(K, 2, t); else slotOut(K, 2, t); }
+    }
+    for (let i = 0; i < treeKinds.length; i++) slotSend(treeKinds[i]);
+    // the rocks likewise, in one mesh: those in view, and (with shadows) any near enough to cast one into it
+    if (rockKind) {
+      const K = rockKind, sr = 70 * 70;
+      for (let i = 0; i < rocks.length; i++) {
+        const k = rocks[i], dx = k.x - cx, dz = k.z - cz;
+        let vis = dx * fx + (k.by - cy) * fy + dz * fz - k.br < ff;
+        if (vis && P) for (let j = 0; j < 24; j += 4) if (P[j] * k.x + P[j + 1] * k.by + P[j + 2] * k.z + P[j + 3] < -k.br) { vis = false; break; }
+        const w = vis || (sh && dx * dx + dz * dz < sr);
+        if (w !== (k.sl[0] >= 0)) { if (w) slotIn(K, 0, k); else slotOut(K, 0, k); }
+      }
+      slotSend(K);
+    }
+  }
   // k: 0 as it grew .. 1 burnt black (trunk, branches and what is left of the leaves)
   W.charTree = function (t, k) {
-    const c = tintOf[t.i], f = 1 - 0.88 * k;
-    if (!c || !t.ref) return;
-    for (let i = 0; i < t.ref.length; i += 2) { const im = t.ref[i]; im.setColorAt(t.ref[i + 1], _tint.setRGB(c[0] * f, c[1] * f * (1 - 0.12 * k), c[2] * f)); im.instanceColor.needsUpdate = true; }
-    t.charK = k;
+    if (!tintOf[t.i] || !t.K) return;
+    t.charK = k; treeCol(t); treeSend(t);
     if (k > 0) charred.add(t); else charred.delete(t);
   };
   W.charBush = function (b, k) {
@@ -2091,12 +2190,9 @@
   // stands them all up again.
   const felled = new Set(), _fm = new THREE.Matrix4(), _fq = new THREE.Quaternion(), _fq2 = new THREE.Quaternion(), _fe = new THREE.Euler(), _fv = new THREE.Vector3(), _fs = new THREE.Vector3(), _fa = new THREE.Vector3();
   W.tipTree = function (t, ux, uz, ang) {
-    if (!t.mref) return;
-    _fe.set(0, t.yaw, 0); _fq.setFromEuler(_fe);
-    if (ang) { _fa.set(uz, 0, -ux).normalize(); _fq.premultiply(_fq2.setFromAxisAngle(_fa, ang)); }
-    _fm.compose(_fv.set(t.x, t.y - 0.2, t.z), _fq, _fs.set(t.s, t.s, t.s));
-    for (let i = 0; i < t.mref.length; i += 2) { const im = t.mref[i]; im.setMatrixAt(t.mref[i + 1], _fm); im.instanceMatrix.needsUpdate = true; }
-    t.tipA = ang;
+    if (!t.K) return;
+    t.tipA = ang; t.tipX = ux; t.tipZ = uz;
+    treeMat(t); treeSend(t);
   };
   // the trunk goes (as it starts to fall: anyone in its branches drops with it)
   W.unroot = function (t) {
@@ -2117,7 +2213,6 @@
       const k = d / len, r = t.r * (1.08 - 0.5 * k), x = t.x + ux * d, z = t.z + uz * d, g = W.h(x, z);
       logs.push(addCollider({ x, z, r, y0: g - 1, y1: g + Math.min(r * 1.8, 0.85), top: true, kind: 'log', ref: t }));
     }
-    for (let i = 0; i < t.mref.length; i += 2) t.mref[i].computeBoundingSphere();
   };
   W.isFelled = t => !!(t && (t.down || t.falling));
   W.standTrees = function () {
@@ -2131,7 +2226,6 @@
       if (t.col) { t.col.y0 = t.y - 1; t.col.y1 = t.y + t.h * 0.8; t.col.kind = 'tree'; }
       if (t.plat) t.plat.y = t.perchY;
       W.tipTree(t, 1, 0, 0);
-      for (let i = 0; i < t.mref.length; i += 2) t.mref[i].computeBoundingSphere();
     }
     felled.clear();
     csDirty();
@@ -2378,10 +2472,55 @@
     const bushG = withBark([G.paint(G.place(G.lump(G.ball(1, 1), 0.26, 1.7, 4), 0, 0, 0, 0, 0, 0, 1, 0.72, 1), leaf(col(0x2c4f24), col(0x58853a), 3))], [8]);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), s = new THREE.Vector3(), tint = new THREE.Color();
     const rt = HK.rng(SEED + 40);
-    trees.forEach(t => { tintOf[t.i] = [0.86 + rt() * 0.24, 0.88 + rt() * 0.2, 0.84 + rt() * 0.2]; t.ref = []; t.mref = []; });
+    trees.forEach(t => { tintOf[t.i] = [0.86 + rt() * 0.24, 0.88 + rt() * 0.2, 0.84 + rt() * 0.2]; });
+    // The trees: three meshes for each kind over the whole arena, the full shape, the simple far shape, and an unseen
+    // stand-in that casts the full ones' shadows (shadeGeo, drawn into the shadow map by shadeMat; full shapes in the
+    // shadow pass would double the work). Each draws only its first few places, and W.update (treeLod) moves every tree
+    // into the places it should be drawn in each frame: full when it is near, simple when it is further, and not at all
+    // when it is out of sight or lost in the fog. One draw call for each, where a mesh for each kind on each 80 m square
+    // of ground came to eighty or more looking across the arena, and only the trees near enough and in view are full.
+    for (const type of ['oak', 'pine', 'birch']) {
+      const list = trees.filter(t => t.type === type);
+      if (!list.length) continue;
+      const g0 = geos[type][0]; g0.computeBoundingSphere();
+      const bs = g0.boundingSphere, K = { m: [], l: [[], [], []], lo: [1e9, 1e9, 1e9], hi: [-1, -1, -1] };
+      for (let lod = 0; lod < 3; lod++) {
+        const im = new THREE.InstancedMesh(geos[type][lod], lod === 2 ? shadowMat : leafMat, list.length);
+        if (lod === 2) im.customDepthMaterial = shades[type];
+        else im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(list.length * 3), 3);
+        im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        if (im.instanceColor) im.instanceColor.setUsage(THREE.DynamicDrawUsage);
+        im.count = 0; im.visible = false; im.frustumCulled = false;
+        im.castShadow = lod === 2; im.matrixAutoUpdate = false;
+        root.add(im); K.m.push(im);
+      }
+      for (const t of list) {
+        t.K = K; t.sl = [-1, -1, -1]; t.nr = false; t.mx = new Float32Array(16); t.cl = new Float32Array(3);
+        // (the ball round it, for whether it is in view: how high its middle is over the foot, and how big it is, standing
+        // and tipped over any way about its foot)
+        t.bc = bs.center.y * t.s - 0.2; t.br = (bs.radius + Math.hypot(bs.center.x, bs.center.z)) * t.s; t.bt = (bs.radius + bs.center.length()) * t.s;
+        treeMat(t); treeCol(t);
+      }
+      treeKinds.push(K);
+    }
+    // the rocks the same way, in one mesh (they differ by turn and squash, not by shape)
+    if (rocks.length) {
+      const g0 = rockG[0]; g0.computeBoundingSphere();
+      const im = new THREE.InstancedMesh(g0, leafMat, rocks.length), rr = g0.boundingSphere.radius + g0.boundingSphere.center.length();
+      im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      im.count = 0; im.visible = false; im.frustumCulled = false;
+      im.castShadow = true; im.receiveShadow = true; im.matrixAutoUpdate = false;
+      root.add(im);
+      rockKind = { m: [im], l: [[]], lo: [1e9], hi: [-1] };
+      for (const k of rocks) {
+        e.set(0, k.yaw, 0); q.setFromEuler(e); v.set(k.x, k.y + k.s * k.sy * 0.2, k.z); s.set(k.s, k.s * k.sy, k.s * 1.08);
+        k.mx = m4.compose(v, q, s).toArray(new Float32Array(16)); k.sl = [-1];
+        k.by = v.y; k.br = rr * k.s * Math.max(1.08, k.sy);
+      }
+    }
     for (let cz = 0; cz < NC; cz++) for (let cx = 0; cx < NC; cx++) {
       const x0 = -HALF + cx * CH * CELL, z0 = -HALF + cz * CH * CELL, x1 = x0 + CH * CELL, z1 = z0 + CH * CELL;
-      const ck = { x: (x0 + x1) / 2, z: (z0 + z1) / 2, near: [], far: [], prox: [], all: [] };
+      const ck = { x: (x0 + x1) / 2, z: (z0 + z1) / 2, all: [] };
       // (a chunk out in the corners, all under the hills' ring, has no ground of its own)
       const tg = terrainChunk(cx, cz, CH);
       if (tg.index.count) {
@@ -2399,39 +2538,6 @@
         ck.land = tm; ck.landFar = tf;
       }
       const inside = o => o.x >= x0 && o.x < x1 && o.z >= z0 && o.z < z1;
-      for (const type of ['oak', 'pine', 'birch']) {
-        const list = trees.filter(t => t.type === type && inside(t));
-        if (!list.length) continue;
-        // three meshes per kind of tree: the full shape (near), the simple shape (far), and an unseen stand-in that casts
-        // the near trees' shadows (shadeGeo, drawn into the shadow map by shadeMat; full shapes in the shadow pass would
-        // double the work)
-        for (let lod = 0; lod < 3; lod++) {
-          const im = new THREE.InstancedMesh(geos[type][lod], lod === 2 ? shadowMat : leafMat, list.length);
-          if (lod === 2) im.customDepthMaterial = shades[type];
-          list.forEach((t, i) => {
-            e.set(0, t.yaw, 0); q.setFromEuler(e); v.set(t.x, t.y - 0.2, t.z); s.set(t.s, t.s, t.s);
-            im.setMatrixAt(i, m4.compose(v, q, s));
-            const c = tintOf[t.i]; im.setColorAt(i, tint.setRGB(c[0], c[1], c[2]));
-            if (lod < 2) t.ref.push(im, i);
-            t.mref.push(im, i);
-          });
-          im.castShadow = lod === 2; im.matrixAutoUpdate = false;
-          if (lod) im.visible = false;
-          root.add(im); (lod === 2 ? ck.prox : lod ? ck.far : ck.near).push(im); ck.all.push(im);
-        }
-      }
-      for (let vi = 0; vi < 1; vi++) {
-        // one mesh of rocks per chunk (they differ by turn and squash, not by shape: fewer draw calls)
-        const list = rocks.filter(inside);
-        if (!list.length) continue;
-        const im = new THREE.InstancedMesh(rockG[0], leafMat, list.length);
-        list.forEach((k, i) => {
-          e.set(0, k.yaw, 0); q.setFromEuler(e); v.set(k.x, k.y + k.s * k.sy * 0.2, k.z); s.set(k.s, k.s * k.sy, k.s * 1.08);
-          im.setMatrixAt(i, m4.compose(v, q, s));
-        });
-        im.castShadow = true; im.receiveShadow = true; im.matrixAutoUpdate = false;
-        root.add(im); ck.all.push(im);
-      }
       const bl = bushes.filter(inside);
       if (bl.length) {
         const im = new THREE.InstancedMesh(bushG, leafMat, bl.length);
@@ -2570,7 +2676,7 @@
   // swap whole chunks of trees to their simple far shapes (and hide the far ones in fog)
   let rimFog = null;
   const _fw = new THREE.Vector3();
-  W.update = function (cam, far, t, camQ) {
+  W.update = function (cam, far, t, camQ, camObj) {
     if (csOn && (Math.abs(cam.x - csX) > 6 || Math.abs(cam.z - csZ) > 6)) csPaint(Math.round(cam.x), Math.round(cam.z));
     if (W.ripple && t != null) { W.ripple.offset.x = t * 0.012; W.ripple.offset.y = t * 0.007; }
     // what the water reflects: the sky's colours, and the ground's for the far bank
@@ -2582,19 +2688,17 @@
     if (S && S.sun) shadeU.uTsSun.value.copy(S.sun.position).sub(S.sun.target.position).normalize();
     if (t != null) shadeU.uTsT.value = t % 1000;
     for (let i = 0; i < chunks.length; i++) {
-      const c = chunks[i], d = Math.hypot(c.x - cam.x, c.z - cam.z), near = d < W.lodNear, vis = d < far + 70;
+      const c = chunks[i], d = Math.hypot(c.x - cam.x, c.z - cam.z), vis = d < far + 70;
       const landFar = d > 175;
       if (c.land) { c.land.visible = !landFar; c.landFar.visible = landFar && vis; }
-      for (let k = 0; k < c.near.length; k++) c.near[k].visible = near;
-      for (let k = 0; k < c.far.length; k++) c.far[k].visible = !near && vis;
-      for (let k = 0; k < c.prox.length; k++) c.prox[k].visible = near && W.shadows && d < 150;
       if (c.bush) c.bush.visible = d < 190;
     }
+    if (camQ) _fw.set(0, 0, -1).applyQuaternion(camQ); else _fw.set(0, 0, -1);
+    treeLod(cam, far, _fw, camObj);
     // the hills' slices wholly past the far end of the fog (as the fog measures it: straight ahead of the camera, not
     // out from it) are drawn plain in its colour, which is how they would come out anyway (see W.build), and the
     // ring's with its coarser cliffs (see rimRing)
     if (camQ && rimFog) {
-      _fw.set(0, 0, -1).applyQuaternion(camQ);
       for (const m of W.rimMeshes) {
         const h = m.userData.hull;
         let near = Infinity;
