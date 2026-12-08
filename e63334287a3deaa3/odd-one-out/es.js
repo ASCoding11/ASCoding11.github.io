@@ -18,6 +18,10 @@ if (window.BackRoomLang) BackRoomLang.add({
   // props of the rainforest map
   'a prop': 'un objeto',
   // props of the spaceship map
+  'Energy cell': 'Celda de energía', 'Space helmet': 'Casco espacial', 'Space meal box': 'Vianda espacial', 'Crew med kit': 'Botiquín de a bordo', 'Power cable coil': 'Rollo de cable',
+  'Cleaning robot': 'Robot de limpieza', 'Oxygen tank': 'Tubo de oxígeno', 'Cargo canister': 'Bidón de carga', "Engineer's tool case": 'Maletín de herramientas', 'Deck stool': 'Banquito de cubierta',
+  'Hydroponic planter': 'Macetero hidropónico', 'Algae tank': 'Tanque de algas', 'Helper bot': 'Robot ayudante', 'Deck terminal': 'Terminal de cubierta', 'Freight pod': 'Cápsula de carga',
+  'Pilot seat': 'Butaca de piloto', 'Crew locker': 'Casillero de la tripulación', 'Spare spacesuit': 'Traje espacial de repuesto',
   // HUD
   'Odd One Out game view': 'Vista del juego Odd One Out', 'Props': 'Objetos', 'Lobby': 'Sala', 'Hunters': 'Cazadores', 'Players': 'Jugadores',
   "You're a hunter": 'Eres cazador', 'Rotation locked': 'Giro bloqueado', 'Turns with your view': 'Gira con tu vista', 'Click to play': 'Haz clic para jugar',
