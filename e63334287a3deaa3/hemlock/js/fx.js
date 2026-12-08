@@ -57,6 +57,7 @@
     dIM = new THREE.InstancedMesh(dg, new THREE.MeshLambertMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), ND);
     for (const im of [pIM, sIM, dIM]) { im.count = 0; im.frustumCulled = false; im.matrixAutoUpdate = false; im.setColorAt(0, cBlood); scene.add(im); }
     dIM.receiveShadow = true;
+    buildRings(scene);
     // The fog wall: a bank of mist round the ring the arena is closing to. One open cylinder, 256 corners round, with
     // rows from 2 m under the ground to 70 m up, its foot following the ground: `gy` is the ground's height under each
     // column (or the ponds' level where it crosses one), worked out again whenever the ring has moved half a metre. It
@@ -121,7 +122,7 @@
 
   function add(kind, x, y, z, vx, vy, vz, size, life, color) {
     if (P.length >= NP + 200) return;
-    P.push({ kind, x, y, z, vx, vy, vz, size, life, max: life, color });
+    P.push({ kind, x, y, z, vx, vy, vz, size, life, max: life, color, wet: color === cSplash || color === cDrip });
   }
   FX.burst = function (kind, x, y, z, dx, dy, dz) {
     dx = dx || 0; dy = dy || 0; dz = dz || 0;
@@ -149,6 +150,19 @@
     } else if (kind === 'strokeOut') {
       // and coming out: drops running off it
       for (let i = 0; i < 4; i++) add('dust', x, y, z, dx * 0.5 + R() * 0.5, 0.2 + Math.random() * 0.6, dz * 0.5 + R() * 0.5, 0.009 + Math.random() * 0.008, 0.35 + Math.random() * 0.2, cSplash);
+    } else if (kind === 'wade') {
+      // a foot coming down into shallow water (dy: how hard, 0.35 walking to 1.6 sprinting; dx, dz: how fast they are
+      // going, which the spray goes on with a little): thrown up and out all round, higher and wider the harder
+      const n = Math.round(6 + 9 * dy);
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * 6.283, r = 0.3 + Math.random() * 0.9 * dy;
+        add('dust', x + Math.cos(a) * 0.06, y, z + Math.sin(a) * 0.06, dx * 0.3 + Math.cos(a) * r, (0.9 + Math.random() * 1.6) * (0.6 + 0.5 * dy), dz * 0.3 + Math.sin(a) * r, 0.016 + Math.random() * 0.024, 0.35 + Math.random() * 0.35, cSplash);
+      }
+      // (and a few bigger, slower blobs of white water just round the foot)
+      for (let i = 0; i < 3; i++) { const a = Math.random() * 6.283; add('dust', x + Math.cos(a) * 0.08, y, z + Math.sin(a) * 0.08, dx * 0.15 + Math.cos(a) * 0.5, 0.5 + Math.random() * 0.7 * dy, dz * 0.15 + Math.sin(a) * 0.5, 0.035 + Math.random() * 0.025, 0.2 + Math.random() * 0.12, cSplash); }
+    } else if (kind === 'wake') {
+      // a leg pushed quickly through deeper water: spray thrown up off the front of it, ahead with them
+      for (let i = 0; i < 4; i++) add('dust', x, y, z, dx * 0.7 + R() * 0.7, 0.6 + Math.random() * 1.2, dz * 0.7 + R() * 0.7, 0.014 + Math.random() * 0.018, 0.3 + Math.random() * 0.25, cSplash);
     }
   };
   function stain(x, y, z, size) {
@@ -167,10 +181,63 @@
       if (!dead && p.vy < 0) {
         const g = W.support(p.x, p.z, p.y + 0.3);
         if (p.y < g + 0.01) { dead = true; if (p.kind === 'blood' && Math.random() < 0.55) stain(p.x, g + 0.012, p.z, 0.05 + Math.random() * 0.13); }
+        else if (p.wet && p.y < W.levelAt(p.x, p.z)) dead = true;      // (spray falls back into the water, not through it)
       }
       if (dead) { P[i] = P[P.length - 1]; P.pop(); }
     }
+    for (let i = rings.length - 1; i >= 0; i--) if ((rings[i].life -= dt) <= 0) { rings[i] = rings[rings.length - 1]; rings.pop(); }
   };
+  // ---- rings spreading over the water (FX.ring): where a foot goes in, and round legs wading through it. Each grows
+  // from r0 to r1 metres, quickly at first and then slowly, fading as it goes, over `life` seconds; k: how bright it
+  // starts. A thin pale band with a fainter one inside it, added onto the water (dimmer by night); the shore hides
+  // what would be over dry ground. They are drawn as bands of triangles shaded across, not a picture of a ring, which
+  // seen at a low angle would blur into a pale disc. When there are too many, the one nearest its end makes way.
+  // FX.collar: a ring for this frame only, where a leg or the body goes through the surface.
+  const NRG = 112, rings = [], collars = [], _rc = new THREE.Color();
+  let rIM = null;
+  FX.ring = function (x, y, z, r0, r1, life, k) {
+    const r = { x, y, z, r0, r1, life, max: life, k, rot: Math.random() * 6.283 };
+    if (rings.length < NRG - 16) { rings.push(r); return; }
+    let j = 0;
+    for (let i = 1; i < rings.length; i++) if (rings[i].life < rings[j].life) j = i;
+    rings[j] = r;
+  };
+  FX.collar = function (x, y, z, r, k) { if (collars.length < 80) collars.push(x, y, z, r, k); };
+  function buildRings(scene) {
+    // (out from the middle: where each loop of corners is, as a share of the radius, and how bright it is)
+    // (brighter in some places round it than others, so it reads as a ripple catching the light and not a drawn circle;
+    // each is turned a different way, FX.ring's rot)
+    const RAD = [0.5, 0.6, 0.7, 0.83, 0.93, 1], LUM = [0, 0.32, 0, 0, 1, 0], SEG = 28, pos = [], cl = [], idx = [];
+    for (let l = 0; l < RAD.length; l++) for (let i = 0; i < SEG; i++) {
+      const a = i / SEG * Math.PI * 2, v = LUM[l] * Math.min(1, Math.max(0.25, 0.6 + 0.28 * Math.sin(2 * a + 0.6) + 0.2 * Math.sin(5 * a + 2.1) + 0.12 * Math.sin(9 * a + 4)));
+      pos.push(Math.cos(a) * RAD[l], 0, Math.sin(a) * RAD[l]); cl.push(v, v, v);
+    }
+    for (let l = 0; l < RAD.length - 1; l++) {
+      if (!LUM[l] && !LUM[l + 1]) continue;
+      for (let i = 0; i < SEG; i++) { const a = l * SEG + i, b = l * SEG + (i + 1) % SEG; idx.push(a, b + SEG, a + SEG, a, b, b + SEG); }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3)); g.setIndex(idx);
+    rIM = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, side: THREE.DoubleSide }), NRG);
+    rIM.count = 0; rIM.frustumCulled = false; rIM.matrixAutoUpdate = false; rIM.renderOrder = 4; rIM.setColorAt(0, cSplash);
+    scene.add(rIM);
+  }
+  function drawRings() {
+    const L = 0.15 + 0.85 * (HK.Sky ? HK.Sky.light : 1);
+    let n = 0;
+    const put = (x, y, z, rad, k, rot) => {
+      _m.compose(_p.set(x, y + 0.012, z), _q.setFromAxisAngle(_up, rot), _s.set(rad, 1, rad));
+      rIM.setMatrixAt(n, _m); rIM.setColorAt(n++, _rc.setRGB(0.75 * k, 0.82 * k, 0.86 * k));
+    };
+    for (const r of rings) {
+      const u = 1 - r.life / r.max, e = 1 - (1 - u) * (1 - u) * (1 - u);
+      put(r.x, r.y, r.z, r.r0 + (r.r1 - r.r0) * e, r.k * (1 - u) * Math.sqrt(1 - u) * L, r.rot);
+    }
+    for (let i = 0; i < collars.length && n < NRG; i += 5) put(collars[i], collars[i + 1], collars[i + 2], collars[i + 3], collars[i + 4] * L, i * 1.7);
+    collars.length = 0;
+    rIM.count = n; rIM.instanceMatrix.needsUpdate = true;
+    if (rIM.instanceColor) rIM.instanceColor.needsUpdate = true;
+  }
   FX.draw = function (zone, time) {
     let n = 0, ns = 0;
     for (let i = 0; i < P.length; i++) {
@@ -195,6 +262,7 @@
     }
     dIM.count = nd; dIM.instanceMatrix.needsUpdate = true;
     if (dIM.instanceColor) dIM.instanceColor.needsUpdate = true;
+    drawRings();
     if (zone) {
       wall.visible = zone.r < 299;
       const r = Math.max(0.3, zone.r), u = wall.material.uniforms;
@@ -259,6 +327,6 @@
     }
     blobIM.count = n; blobIM.instanceMatrix.needsUpdate = true;
   };
-  FX.clear = function () { P.length = 0; decals.length = 0; decalI = 0; };
+  FX.clear = function () { P.length = 0; decals.length = 0; decalI = 0; rings.length = 0; collars.length = 0; };
   HK.on('fx', FX.burst);
 })();
