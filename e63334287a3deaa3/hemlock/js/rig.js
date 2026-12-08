@@ -1100,7 +1100,7 @@
     // sees the winding, so nothing about it is sent.
     const BD = c.band;
     if (wrap && c.alive) { const arm = eh > 0 ? 1 : 0; c.bandArm = arm; c.bandP = clamp(a.t / (a.dur || 2.2), 0, 1); BD[arm] = Math.max(BD[2 + arm], c.bandP); }
-    else if (c.bandArm >= 0) { const arm = c.bandArm; if (c.bandP > 0.9) BD[2 + arm] = 1; BD[arm] = BD[2 + arm]; c.bandArm = -1; }
+    else if (c.bandArm >= 0) { const arm = c.bandArm; if (c.bandP > 0.9) { BD[2 + arm] = 1; if (c.lodged) c.lodged.length = 0; } BD[arm] = BD[2 + arm]; c.bandArm = -1; }
     const acting = clipDriven || a.type === 'guard' || a.type === 'stagger' || a.type === 'draw';
     if (a.type === 'guard') { guardAim(c); c.gS = damp(c.gS, _ga[0], 16, dt); c.gH = damp(c.gH, _ga[1], 16, dt); }
     else { c.gS = damp(c.gS, 0, 10, dt); c.gH = damp(c.gH, 0, 10, dt); }
@@ -2162,6 +2162,7 @@
     const gearOK = c.alive && c.lieK < 0.3 && _d2 < 60 * 60;
     const cm = gearOK ? Rig.carryMask(c) | (reaching ? GEAR[c.swapOf] || 0 : 0) | (c.stowSw ? GEAR[c.item] || 0 : 0) : 0, hb = gearOK && c.item && !reaching && !c.stowSw ? (GEAR[c.item] || 0) & 3 : 0;
     if (cm || hb) carried(c, cm, hb);
+    if (c.lodged && c.lodged.length && _d2 < 60 * 60) lodgedDraw(c);
     _flash = _flashE = 0;
   }
   // Weapons in the belt or the pack, other than the one in hand, as bits (GEAR). Someone else's character online has
@@ -2233,6 +2234,75 @@
     return true;
   }
   const GEAR_ORDER = [1, 2, 4, 16, 8], GEAR_SHAPES = { 1: ['hilt', 'scabbard'], 2: ['khilt', 'sheath'], 4: ['axe'], 8: ['spear'], 16: ['bow', 'bowstring'] };
+  // ---- arrows that hit stay in them (Rig.lodge) ----
+  // An arrow that strikes a contender stays where it went in, and moves with the part it is in: it is kept in the
+  // frame the body's skin uses for that part (body.js's set and chain: the chest, the hips, each upper arm and forearm,
+  // thigh and shin), so it moves exactly as the body does there. Its point is kept inside, near the middle of the part,
+  // and the shaft stands out the way it came. Not in the head (it glances off), at most LODGE_N each (the oldest goes),
+  // and a bandage wound on draws them all out (c.band, above). They stay in the fallen. Every browser lodges its own
+  // from the hit it sees or is told of (combat.js, net.js: key, so the same hit isn't lodged twice), so nothing more
+  // is sent, and none of it matters to play.
+  const LODGE_N = 5, _lP = V(), _lD = V(), _lA = V(), _lB = V(), _lO = V(), _lX = V(), _lY = V(), _lZ = V(), _lS = V(), _lQ = new THREE.Quaternion();
+  // part p's frame into _lX, _lY, _lZ and its origin into _lO: 0 the chest, 1 the hips; then the right upper arm and
+  // forearm (2, 3), the left (4, 5), the right thigh and shin (6, 7), the left (8, 9): the hit capsules' order (c.caps)
+  function partFrame(c, p) {
+    const J = c.J, f = c.fr;
+    if (p === 0) { _lX.copy(f.cr).negate(); _lY.copy(f.cu); _lZ.copy(f.cf); _lO.copy(J.chest); return; }
+    if (p === 1) { _lX.copy(f.pR).negate(); _lY.copy(f.Ub); _lZ.copy(f.pF); _lO.copy(J.hips); return; }
+    const arm = p < 6, R = arm ? p < 4 : p < 8, lower = (p & 1) === 1;
+    const A = arm ? (R ? J.shR : J.shL) : (R ? J.hjR : J.hjL), M = arm ? (R ? J.elR : J.elL) : (R ? J.knR : J.knL), C = arm ? (R ? J.haR : J.haL) : (R ? J.ftR : J.ftL);
+    if (arm) { _lX.copy(f.cr).negate(); _lY.copy(f.cu); _lZ.copy(f.cf); _lS.copy(f.cr); if (!R) _lS.negate(); }
+    else { _lX.copy(f.pR).negate(); _lY.copy(f.Ub); _lZ.copy(f.pF); _lS.copy(f.Ub).negate(); }
+    _lA.subVectors(M, A).normalize(); _lQ.setFromUnitVectors(_lS, _lA);
+    _lX.applyQuaternion(_lQ); _lY.applyQuaternion(_lQ); _lZ.applyQuaternion(_lQ); _lO.copy(A);
+    if (lower) { _lB.subVectors(C, M).normalize(); _lQ.setFromUnitVectors(_lA, _lB); _lX.applyQuaternion(_lQ); _lY.applyQuaternion(_lQ); _lZ.applyQuaternion(_lQ); _lO.copy(M); }
+  }
+  // an arrow at (px, py, pz), flying (dx, dy, dz), has struck c
+  Rig.lodge = function (c, key, px, py, pz, dx, dy, dz) {
+    if (!c || !c.J || !c.caps || !c.fr) return;
+    const L = c.lodged || (c.lodged = []);
+    for (let i = 0; i < L.length; i++) if (L[i].key === key) return;
+    _lP.set(px, py, pz); _lD.set(dx || 0, dy || 0, dz || 0);
+    if (_lD.lengthSq() < 1e-6) return;
+    _lD.normalize();
+    // the part it struck: the hit capsule nearest the point (the head's glances off)
+    let best = -1, bd = 1e9, bs = 0;
+    for (let i = 0; i < c.caps.length; i++) {
+      const cp = c.caps[i];
+      _lB.subVectors(cp[1], cp[0]);
+      const l2 = _lB.lengthSq(), t = l2 > 1e-8 ? clamp(_lA.subVectors(_lP, cp[0]).dot(_lB) / l2, 0, 1) : 0;
+      const d = _lA.copy(cp[0]).addScaledVector(_lB, t).distanceTo(_lP) - cp[2];
+      if (d < bd) { bd = d; best = i; bs = t; }
+    }
+    if (best < 1 || bd > 0.35) return;
+    // its point: where its line passes nearest the middle of that part, then no further out than half the part's girth
+    const cp = c.caps[best];
+    _lO.copy(cp[0]).addScaledVector(_lB.subVectors(cp[1], cp[0]), bs);
+    _lP.addScaledVector(_lD, _lA.subVectors(_lO, _lP).dot(_lD));
+    _lA.subVectors(_lP, _lO);
+    if (_lA.length() > cp[2] * 0.45) _lA.setLength(cp[2] * 0.45);
+    _lP.copy(_lO).add(_lA);
+    // the torso's lower half is the hips'
+    const part = best === 1 ? (_lA.subVectors(_lP, c.J.hips).dot(c.fr.Ub) < 0.15 ? 1 : 0) : best;
+    partFrame(c, part);
+    _lA.subVectors(_lP, _lO);
+    if (L.length >= LODGE_N) L.shift();
+    L.push({ key, part, p: [_lA.dot(_lX), _lA.dot(_lY), _lA.dot(_lZ)], d: [_lD.dot(_lX), _lD.dot(_lY), _lD.dot(_lZ)] });
+  };
+  // each drawn where its part is now (the arrow's point, items.js, is 0.43 up its length)
+  function lodgedDraw(c) {
+    const L = c.lodged;
+    for (let i = 0; i < L.length; i++) {
+      const e = L[i];
+      partFrame(c, e.part);
+      _lP.copy(_lO).addScaledVector(_lX, e.p[0]).addScaledVector(_lY, e.p[1]).addScaledVector(_lZ, e.p[2]).add(_off);
+      _lD.set(0, 0, 0).addScaledVector(_lX, e.d[0]).addScaledVector(_lY, e.d[1]).addScaledVector(_lZ, e.d[2]).normalize();
+      _lB.set(0, 1, 0); if (Math.abs(_lD.y) > 0.9) _lB.set(1, 0, 0);
+      _lX.crossVectors(_lB, _lD).normalize(); _lZ.crossVectors(_lX, _lD);
+      _mm.makeBasis(_lX, _lD, _lZ).setPosition(_lP.addScaledVector(_lD, -0.43));
+      HK.Items.drawAt('arrow', _mm);
+    }
+  }
   // cm: what is carried (each drawn whole); empty: the sword or knife in hand, whose scabbard or sheath is drawn alone
   function carried(c, cm, empty) {
     for (let i = 0; i < GEAR_ORDER.length; i++) {

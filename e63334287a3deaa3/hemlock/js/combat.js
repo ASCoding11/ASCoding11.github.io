@@ -217,6 +217,7 @@
       C.outcome(att, cl, pred);
       if (pred === 'hit') HK.emit('fx', 'blood', cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
       else HK.emit('fx', 'spark', cl.px, cl.py, cl.pz);
+      if (pred === 'hit' && cl.kind === 'arrow') Rig.lodge(tgt, cl.seq + ':' + cl.tid, cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
       M.sendClaim(cl);
     }
   };
@@ -259,6 +260,8 @@
       const dmg = out === 'break' ? cl.dmg * 0.35 : cl.dmg;
       if (out === 'break') { v.stamina = 0; v.stamT = T.STAM_DELAY * 1.5; }
       v.hurt(dmg, cl);
+      // (an arrow stays in them where it went in: rig.js)
+      if (out === 'hit' && cl.kind === 'arrow') Rig.lodge(v, cl.seq + ':' + cl.tid, cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
       if (v.alive) {
         if (out === 'break') C.setAct(v, 'stagger', { dur: T.STAGGER });
         else C.setAct(v, 'flinch', { dur: (FLINCH[cl.w] || T.FLINCH) + (cl.heavy ? 0.08 : 0) });
