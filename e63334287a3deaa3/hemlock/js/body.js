@@ -32,9 +32,10 @@
   // deltoid's): the top of the shoulder goes part of the way with the arm, so it rounds over from the chest into it
   // instead of the arm's rounded end turning with it like a ball in a socket
   const DLR = NB, DLL = NB + 1, NBT = NB + 2;
-  // and three past those for what swings (swingHair): a ponytail's, at its tie, long hair's, at the nape, and a scarf's
-  // hanging end's, where it comes out from under the roll round the neck
-  const TAILB = NBT, LONGB = NBT + 1, SCARFB = NBT + 2, NBX = NBT + 3;
+  // and five past those for what swings (swingHair): a ponytail's, at its tie, long hair's, at the nape, a scarf's
+  // hanging end's, where it comes out from under the roll round the neck, and two for the ends hanging from a headband's
+  // or a bandana's knot (wearKnot), where they come out from under it
+  const TAILB = NBT, LONGB = NBT + 1, SCARFB = NBT + 2, WEARB = NBT + 3, NBX = NBT + 5;
   // where each bone's joint is in the bind pose
   const BIND = [[0, 0.93, 0], [0, 1.24, 0], [0, 1.635, 0],
     [-0.185, 1.44, 0], [-0.47, 1.44, 0], [-0.735, 1.44, 0], [0.185, 1.44, 0], [0.47, 1.44, 0], [0.735, 1.44, 0],
@@ -622,6 +623,78 @@
     if (P.hi) return 0.0022 + 1.3 * Math.max(0, d, y - wearY(P.hi, a0) - m);
     return d >= 0 ? 0.0022 + 1.3 * d : 0.0022 - 0.0052 * smooth(0.004, 0.016, -d);
   };
+  // a point th down from the top of the round head and a0 round from the front, shaped (shapeHead), then o out from it
+  // the way the hair is; and how far down the round head (th) height y is
+  function headPt(th, a0, o, F, out) {
+    const dx = Math.sin(th) * Math.sin(a0), dy = Math.cos(th), dz = Math.sin(th) * Math.cos(a0);
+    out[0] = dx * HR[0]; out[1] = dy * HR[1]; out[2] = dz * HR[2]; shapeHead(out, F);
+    out[0] += dx * o; out[1] += dy * o * 1.08; out[2] += dz * o;
+    return out;
+  }
+  const thAt = y => Math.acos(clamp(y / HR[1], -0.98, 0.98));
+  // how far back the body is at (x, y) in the head's own frame (neck, collar, a scarf, a hood lying on the back with its
+  // rolled rim round the neck, shoulders and back), so hair down the back lies on it rather than through it. With roll,
+  // a scarf is its roll round the neck as buildBody makes it, round (rr across and 1.2 rr high, at its thickest), rather
+  // than a block round the neck: for headwear's ends hanging over it. (Needs setBuild for the look's build.)
+  function backZOf(L, roll) {
+    const hs = L.head, hy0 = 1.635 + HEAD_UP + (hs - 1) * 0.118, NK = L.neck, G = L.girth, rimY = L.hood ? torsoTop(0, -0.083, G, 1.44) : 0;
+    return (x, y) => {
+      const xb = Math.abs(x) * hs, yb = hy0 + y * hs;
+      let zb = 1;
+      if (yb > 1.44) { const n = neckAt(yb, NK); if (xb < n[0]) zb = n[2] - n[1] * Math.sqrt(1 - (xb / n[0]) ** 2); }
+      if (yb > 1.5 && yb < 1.545 && xb < 0.076) zb = Math.min(zb, -0.074 * Math.sqrt(1 - (xb / 0.076) ** 2));
+      if (L.scarf && !roll && yb > 1.49 && yb < 1.595 && xb < 0.135) zb = Math.min(zb, -0.13 * Math.sqrt(1 - (xb / 0.135) ** 2));
+      if (L.scarf && roll && xb < SCARF_R[0]) {
+        const cp = -Math.sqrt(1 - (xb / SCARF_R[0]) ** 2), yc = SCARF_Y[0] - SCARF_Y[1] * cp - SCARF_Y[2] * (2 * cp * cp - 1), u = (yb - yc) / 0.0456;
+        if (Math.abs(u) < 1) zb = Math.min(zb, cp * (SCARF_R[1] + 0.038 * Math.sqrt(1 - u * u)) + SCARF_R[2]);
+      }
+      if (L.hood && yb > rimY - 0.008 && yb < rimY + 0.03 && xb < 0.112) zb = Math.min(zb, -0.102 * Math.sqrt(1 - (xb / 0.112) ** 2));
+      if (yb < TOP) { const t = torsoAt(yb, G); if (xb < t[0]) zb = Math.min(zb, t[2] - t[1] * Math.pow(1 - Math.pow(xb / t[0], TE), 1 / TE) - hoodAt(L, xb, yb)); }
+      return (zb - 0.004) / hs;
+    };
+  }
+  // ---- what hangs from headwear's knot (wearKnot; in the head's own units): the knot's middle and size, and its ends.
+  // A band round the head is knotted at the back, its two ends hanging down (with a ponytail none: it would hide them);
+  // a bandana is knotted at the nape, its point hanging below the knot and its two ends out to either side. For each
+  // end: where it comes out from under the knot (root), which way it sets off, across to its side (sx0, across for each
+  // unit down, easing to sx1 lower down: wearPath), how long it is, how wide (half) at the root and at its end, and which
+  // of the two ends' bones it swings with (a bandana's point, between its ends, with both). swing: whether they swing (not
+  // a bandana's under a ponytail, which hangs over them); len, how long the ends that swing are.
+  function wearKnot(L) {
+    const WR = WEARS[L.wear || 0], S = HAIRS[L.hairStyle % HAIRS.length], F = L.face, P = Math.PI;
+    if (!WR || L.wear > 2 || (L.wear === 1 && S && S.tail)) return null;
+    if (L.wear === 1) {
+      const yb = wearY(WR.lo, P);
+      return { kn: headPt((thAt(wearY(WR.hi, P)) + thAt(yb)) / 2, P, 0.0022 + 0.004 + 0.006, F, [0, 0, 0]), rad: [0.0125, 0.0105, 0.0075], swing: true, len: 0.15,
+        ends: [-1, 1].map(sg => ({ sg, root: headPt(thAt(yb + 0.005), P - sg * 0.09, 0.0102 + (sg > 0 ? 0.0015 : 0), F, [0, 0, 0]), sx0: 0.3, sx1: 0.06, len: 0.15, w0: 0.0105, w1: 0.0088, bone: sg < 0 ? 0 : 1 })) };
+    }
+    const yk = wearY(WR.lo, P);
+    return { kn: headPt(thAt(yk) - 0.06, P, 0.005 + 0.0075, F, [0, 0, 0]), rad: [0.014, 0.011, 0.008], swing: !(S && S.tail), len: 0.075,
+      ends: [{ sg: 1, root: headPt(thAt(yk + 0.008), P, 0.0085, F, [0, 0, 0]), sx0: 0, sx1: 0, len: 0.055, w0: 0.0156, w1: 0.0015, bone: 0.5 }].concat(
+        [-1, 1].map(sg => ({ sg, root: headPt(thAt(yk + 0.006), P - sg * 0.05, 0.0095 + 0.001 * sg, F, [0, 0, 0]), sx0: 1.1, sx1: 0.15, len: 0.075, w0: 0.0075, w1: 0.0058, bone: sg < 0 ? 0 : 1 }))) };
+  }
+  // the line an end hangs along from its root, n + 1 points from the root to its tip: in small steps, setting off across
+  // to its side and down (across easing from sx0 to sx1 over its first few centimetres), and never further forward than
+  // back(x, y) there (what is behind it: the most forward it can be) nor than it was a step above (cloth over a bulge
+  // doesn't come back in under it). The steps are all the same length, so the end is as long whatever it lies over.
+  function wearPath(e, back, n) {
+    const N = n * 8, ds = e.len / N, out = [e.root.slice()];
+    let x = e.root[0], y = e.root[1], z = e.root[2];
+    for (let i = 1; i <= N; i++) {
+      const sx = e.sx1 + (e.sx0 - e.sx1) * Math.exp(-(i - 0.5) * ds / 0.025), l = Math.hypot(sx, 1);
+      // (as little further back as it must go: stepping back shortens the step down, which may change what is behind it)
+      let dz = 0;
+      for (let it = 0; it < 4; it++) {
+        const f = Math.sqrt(Math.max(0, ds * ds - dz * dz)) / l, need = z - Math.min(z, back(x + e.sg * sx * f, y - f));
+        if (need <= dz + 1e-6) break;
+        dz = Math.min(ds, need);
+      }
+      const f = Math.sqrt(Math.max(0, ds * ds - dz * dz)) / l;
+      x += e.sg * sx * f; y -= f; z -= dz;
+      if (i % 8 === 0) out.push([x, y, z]);
+    }
+    return out;
+  }
   function buildHead(L, q) {
     const h = new Builder(), W = [[HEAD, 1]], F = L.face, sd = L.seed;
     // the mouth's line, its half width, and the jaw: for the mouth opening (morph target 1) everything below the mouth
@@ -853,6 +926,7 @@
     // straight down from the widest part of the head rather than following it in underneath; long hair goes on down the
     // back in the same piece (rows down the outside to the locks' tips, then back up the inside), lying on the back.
     const S = HAIRS[L.hairStyle % HAIRS.length], WR = WEARS[L.wear || 0];
+    let tailV = null;                    // (where in h.pos a ponytail is: what headwear's ends hang under, not over)
     if (S) {
       const nA = q ? 72 : 18, nR = q ? 16 : 6, NL = S.locks || 17, lockH = S.lockH == null ? 0.4 : S.lockH, dip = S.dip == null ? 0.007 : S.dip;
       const M = S.drape ? (q ? 6 : 3) : 0, LM = 0.19, rows = nR + 2 * M + 2, hang = S.hang || 0;
@@ -863,19 +937,8 @@
         if (S.burn) y -= S.burn * Math.exp(-((az - 1.2) * (az - 1.2)) / 0.014);
         return y + 0.004 * Math.sin(azs * 7 + sd) * (S.lump + 0.2);
       };
-      // how far back the body is at (x, y) in the head's own frame (neck, collar, a scarf, a hood lying on the back with
-      // its rolled rim round the neck, shoulders and back), so hair down the back lies on it rather than through it
-      const hs = L.head, hy0 = 1.635 + HEAD_UP + (hs - 1) * 0.118, NK = L.neck, G = L.girth, rimY = L.hood ? torsoTop(0, -0.083, G, 1.44) : 0;
-      const backZ = (x, y) => {
-        const xb = Math.abs(x) * hs, yb = hy0 + y * hs;
-        let zb = 1;
-        if (yb > 1.44) { const n = neckAt(yb, NK); if (xb < n[0]) zb = n[2] - n[1] * Math.sqrt(1 - (xb / n[0]) ** 2); }
-        if (yb > 1.5 && yb < 1.545 && xb < 0.076) zb = Math.min(zb, -0.074 * Math.sqrt(1 - (xb / 0.076) ** 2));
-        if (L.scarf && yb > 1.49 && yb < 1.595 && xb < 0.135) zb = Math.min(zb, -0.13 * Math.sqrt(1 - (xb / 0.135) ** 2));
-        if (L.hood && yb > rimY - 0.008 && yb < rimY + 0.03 && xb < 0.112) zb = Math.min(zb, -0.102 * Math.sqrt(1 - (xb / 0.112) ** 2));
-        if (yb < TOP) { const t = torsoAt(yb, G); if (xb < t[0]) zb = Math.min(zb, t[2] - t[1] * Math.pow(1 - Math.pow(xb / t[0], TE), 1 / TE) - hoodAt(L, xb, yb)); }
-        return (zb - 0.004) / hs;
-      };
+      // how far back the body is (backZOf), so hair down the back lies on it rather than through it
+      const backZ = backZOf(L);
       // (wide: how far out each column has come so far, for hair that hangs; hl: each column's hairline corner and shade)
       const start = h.pos.length / 3, p = [0, 0, 0], curls = [], wide = new Float32Array(nA * 2), hl = new Float32Array(nA * 4);
       for (let r = 0; r < rows; r++) {
@@ -951,8 +1014,10 @@
       if (S.tail) {
         // (below the tie it goes more and more with the tail's own bone, which swings it: all of it at the tip)
         const TW = k => [[HEAD, 1 - k], [TAILB, k]];
+        tailV = [h.pos.length, 0];
         h.tube([[[0, 0.052, -0.108], [0.027, 0, 0], [0, 0.027, 0], HAIR, W], [[0, 0.03, -0.146], [0.032, 0, 0], [0, 0.03, 0.012], HAIR, TW(0.12), false, 1.1], [[0, -0.06, -0.17], [0.027, 0, 0], [0, 0.008, 0.026], HAIR, TW(0.6)], [[0, -0.15, -0.166], [0.016, 0, 0], [0, 0.004, 0.016], HAIR, TW(0.93), false, 0.9], [[0, -0.19, -0.158], [0.004, 0, 0], [0, 0.001, 0.004], HAIR, TW(1), false, 0.8]], q ? 8 : 5, 2);
         if (q) h.tube([[[0, 0.047, -0.116], [0.031, 0, 0], [0, 0.03, 0.006], SCARF, W], [[0, 0.04, -0.128], [0.031, 0, 0], [0, 0.03, 0.006], SCARF, W]], 8, 2);
+        tailV[1] = h.pos.length;
       }
     }
     // ---- headwear (L.wear, WEARS): 1 a cloth band round the head, knotted at the back with its two ends hanging; 2 a
@@ -960,16 +1025,7 @@
     // 3 a wool cap, roomy on top and snug at the sides, its edge turned up in a ribbed cuff. Each is a sheet over the
     // head like the hair (and over the hair, pressed flat under it), its edges turned in under it.
     if (WR) {
-      const nC = q ? 96 : 20, pt = [0, 0, 0], KN = [0, 0, 0];
-      // a point th down from the top of the round head and a0 round from the front, shaped, then o out from it the way
-      // the hair is
-      const onHead = (th, a0, o, out) => {
-        const dx = Math.sin(th) * Math.sin(a0), dy = Math.cos(th), dz = Math.sin(th) * Math.cos(a0);
-        out[0] = dx * HR[0]; out[1] = dy * HR[1]; out[2] = dz * HR[2]; shapeHead(out, F);
-        out[0] += dx * o; out[1] += dy * o * 1.08; out[2] += dz * o;
-        return out;
-      };
-      const thAt = y => Math.acos(clamp(y / HR[1], -0.98, 0.98));
+      const nC = q ? 96 : 20, pt = [0, 0, 0], KN = [0, 0, 0], onHead = (th, a0, o, out) => headPt(th, a0, o, F, out);
       // a sheet round the head, its rows top to bottom: each corner from row(i, a0, j) = [th, how far out, shade]
       const sheet = (nRow, row) => {
         const s0 = h.pos.length / 3;
@@ -982,15 +1038,36 @@
           h.idx.push(a, c2, b, b, c2, d);
         }
       };
-      // how far out the hair can come d below the headwear's lower edge, for the knot's ends to hang clear of it
-      const hMax = S ? Math.max(S.top, S.sideT) * (1 + 0.8 * S.lump) * (1 + 0.5 * (S.lockH == null ? 0.4 : S.lockH)) + (S.backV || 0) + (S.curl ? 0.02 : 0) : 0;
-      const hairOut = d => Math.min(hMax, 0.0022 + 1.3 * Math.max(0, d - (q ? 0.004 : 0.012)));
-      // a strip of cloth hanging from a knot, through points [th, a0, how far out, width] on the back of the head: across
-      // it round the head, its thickness out from it
-      const strip = (P, w) => h.tube(P.map(([th, a0, o, wk]) => {
-        onHead(th, a0, o, pt); const cx = Math.cos(a0), sx = Math.sin(a0);
-        return [[pt[0], pt[1], pt[2]], [cx * w * wk, 0, -sx * w * wk], [sx * 0.0017, 0, cx * 0.0017], WEAR, W, false, 0.9];
-      }), q ? 6 : 4, 2);
+      // the knot and the ends hanging from it (wearKnot), each lying over what is behind it on its way down (wearPath):
+      // the head and the hair as made so far (not a ponytail, which hangs over a bandana's knot), the body below it and a
+      // scarf's roll round the neck. Close up, as many corners of what is behind as there are anywhere under the end's
+      // width; far off, where they are much further apart, any within a wider square, and a little further out. Each end
+      // goes more and more with its bone toward its tip, which swings it (swingHair; a bandana's point with both), is a
+      // little twisted lower down (close up), and is darker where it comes out from under the knot.
+      const knotted = () => {
+        const K = wearKnot(L), P = h.pos, cl = [], bz = backZOf(L, true), WX = q ? 0.004 : 0.012, WY = q ? 0.012 : 0.024, MG = q ? 0.0035 : 0.006, nr = q ? 6 : 4;
+        for (let i = 0; i < P.length; i += 3) if (P[i + 2] < -0.03 && Math.abs(P[i]) < 0.1 && !(tailV && i >= tailV[0] && i < tailV[1])) cl.push(P[i], P[i + 1], P[i + 2]);
+        for (const e of K.ends) {
+          const back = (x, y) => {
+            let z = 0;
+            for (let i = 0; i < cl.length; i += 3) if (cl[i + 2] < z && Math.abs(cl[i] - x) < e.w0 + WX && Math.abs(cl[i + 1] - y) < WY) z = cl[i + 2];
+            return Math.min(z, bz(x, y)) - MG;
+          };
+          const pts = wearPath(e, back, q ? 8 : 3), n = pts.length, secs = [], tw = q ? 0.45 * Math.sin(sd * 1.3 + e.sg * 1.9 + e.bone * 2.3) : 0;
+          for (let i = 0; i < n; i++) {
+            const a = pts[Math.max(0, i - 1)], c = pts[Math.min(n - 1, i + 1)], v = i / (n - 1), k = Math.pow(v, 0.75), w = lerp(e.w0, e.w1, v), t2 = tw * v * v;
+            let tx = c[0] - a[0], ty = c[1] - a[1], tz = c[2] - a[2]; const tl = Math.hypot(tx, ty, tz) || 1; tx /= tl; ty /= tl; tz /= tl;
+            // (across it level and square to it, its thickness out from the head: across x along; then turned about it)
+            const al = Math.hypot(ty, tx) || 1, ax0 = -ty / al, ay0 = tx / al, bx0 = ay0 * tz, by0 = -ax0 * tz, bz0 = ax0 * ty - ay0 * tx, ct = Math.cos(t2), st = Math.sin(t2);
+            const A = [(ax0 * ct + bx0 * st) * w, (ay0 * ct + by0 * st) * w, bz0 * st * w], Bv = [(bx0 * ct - ax0 * st) * 0.0017, (by0 * ct - ay0 * st) * 0.0017, bz0 * ct * 0.0017];
+            const wt = !K.swing ? W : e.bone === 0.5 ? [[HEAD, 1 - k], [WEARB, k / 2], [WEARB + 1, k / 2]] : [[HEAD, 1 - k], [WEARB + e.bone, k]];
+            secs.push([pts[i], A, Bv, WEAR, wt, false, 0.8 + 0.12 * smooth(0, 0.35, v)]);
+          }
+          const rg = h.tube(secs, nr, 2);
+          h.cap(rg[n - 1], nr, WEAR, secs[n - 1][4], pts[n - 2], 0, 0.88);
+        }
+        h.blob(K.kn, K.rad, q ? 6 : 3, q ? 10 : 5, WEAR, W, (p, dx, dy) => { h.ct = L.wear === 1 ? 0.8 + 0.14 * dy : 0.78 + 0.16 * dy; });
+      };
       if (L.wear === 1) {
         // the band: from its top edge across to its bottom one, a folded strip of cloth, flat across but for its edges
         const AC = q ? [[-1, -0.002], [0, 0.0013], [0.08, 0.0027], [0.25, 0.0032], [0.5, 0.0034], [0.75, 0.0032], [0.92, 0.0027], [1, 0.0013], [2, -0.002]]
@@ -999,17 +1076,8 @@
           const t0 = thAt(wearY(WR.hi, a0)), t1 = thAt(wearY(WR.lo, a0)), v = AC[i][0];
           return [v < 0 ? t0 + 0.008 : v > 1 ? t1 - 0.008 : lerp(t0, t1, v), 0.0022 + AC[i][1], v < 0 || v > 1 ? 0.6 : 0.9 + 0.1 * Math.min(1, 2.5 * Math.sin(v * Math.PI))];
         });
-        // knotted at the back, its ends hanging down clear of the hair (a ponytail would hide it all: none then)
-        if (!(S && S.tail)) {
-          const yb = wearY(WR.lo, Math.PI);
-          onHead((thAt(wearY(WR.hi, Math.PI)) + thAt(yb)) / 2, Math.PI, 0.0022 + 0.004 + 0.006, KN);
-          h.blob([KN[0], KN[1], KN[2]], [0.0125, 0.0105, 0.0075], q ? 6 : 3, q ? 10 : 5, WEAR, W, (p, dx, dy) => { h.ct = 0.8 + 0.14 * dy; });
-          if (q) for (const sg of [-1, 1]) {
-            const P = [];
-            for (let k = 0; k <= 4; k++) { const d = k * 0.014; P.push([thAt(yb + 0.005 - d), Math.PI - sg * (0.09 + 0.5 * d), Math.max(0.0102, hairOut(d) + 0.0035) + 0.0035 * k / 4 + (sg > 0 ? 0.0015 : 0), 1 - 0.08 * k]); }
-            strip(P, 0.0105);
-          }
-        }
+        // knotted at the back, its ends hanging down (a ponytail would hide it all: none then)
+        if (!(S && S.tail)) knotted();
       } else if (L.wear === 2) {
         // the bandana: over the top of the head to its edge, a rolled hem along it and a dark border just inside that;
         // soft creases all over, deeper where it gathers into the knot. Rows: TOP, how far down from the top to where the
@@ -1032,18 +1100,7 @@
           return [th, 0.005 + FO * smooth(0.02, 0.08, up) + 0.0022 * ck * (0.5 + 0.5 * cr) + 0.0014 * hem + 0.0012 * nz, (1 - 0.25 * ck * (0.5 - 0.5 * cr)) * (1 - 0.05 * hem) * (1 + 0.22 * nz) * (bord ? 0.62 : 1)];
         });
         // the knot at the nape, the bandana's point hanging below it and its two ends out to either side
-        onHead(thAt(yk) - 0.06, Math.PI, 0.005 + 0.0075, KN);
-        h.blob([KN[0], KN[1], KN[2]], [0.014, 0.011, 0.008], q ? 6 : 3, q ? 10 : 5, WEAR, W, (p, dx, dy) => { h.ct = 0.78 + 0.16 * dy; });
-        if (q) {
-          const P = [];
-          for (let k = 0; k <= 4; k++) { const d = 0.004 + k * 0.009; P.push([thAt(yk + 0.012 - d), Math.PI, Math.max(0.0085, hairOut(d) + 0.003), 1.3 * (1 - k / 4.4)]); }
-          strip(P, 0.012);
-          for (const sg of [-1, 1]) {
-            const P2 = [];
-            for (let k = 0; k <= 3; k++) { const d = 0.002 + k * 0.007; P2.push([thAt(yk + 0.008 - d), Math.PI - sg * (0.05 + k * 0.1), Math.max(0.0095, hairOut(d) + 0.004) + 0.001 * sg, 1 - 0.12 * k]); }
-            strip(P2, 0.0075);
-          }
-        }
+        knotted();
       } else {
         // the wool cap: rows [how far down (0 the crown, 1 the top of the cuff, 2 its fold at the bottom), which part]
         const CU = 0.28, B0 = 0.0022 + 0.0048;
@@ -1604,7 +1661,7 @@
   B.make = function (scene, look) {
     const bones = [], inv = [], hj = handJoints(look, -1).concat(handJoints(look, 1)), sw = swingOf(look);
     for (let i = 0; i < NBX; i++) {
-      const sb = i === TAILB ? sw.tail : i === LONGB ? sw.long : i === SCARFB ? sw.scarf : null;
+      const sb = i === TAILB ? sw.tail : i === LONGB ? sw.long : i === SCARFB ? sw.scarf : i >= WEARB && sw.wear ? sw.wear[i - WEARB] : null;
       const p = i < NB0 ? BIND[i] : i < NB ? hj[i - NB0] : i >= TAILB ? (sb ? sb.at : BIND[HEAD]) : BIND[i === DLR ? UPR : UPL], bn = new THREE.Bone();
       bn.matrixAutoUpdate = false; bones.push(bn); inv.push(new THREE.Matrix4().makeTranslation(-p[0], -p[1], -p[2])); bn.matrixWorld.makeTranslation(p[0], p[1], p[2]);
     }
@@ -1620,7 +1677,7 @@
       scene.add(m);
       return m;
     };
-    const body = { hi: null, lo: mk(0), bones, mat, sphere, skel, mk, scene, hj, tail: sw.tail, long: sw.long, scarf: sw.scarf };
+    const body = { hi: null, lo: mk(0), bones, mat, sphere, skel, mk, scene, hj, tail: sw.tail, long: sw.long, scarf: sw.scarf, wear: sw.wear };
     B.list.push(body);
     return body;
   };
@@ -1865,6 +1922,8 @@
   B.TAIL = { k: 110, damp: 6.5, air: 0.35, hang: 0.5, maxA: 1.15, side: 0, fwd: 0.05, felt: 0.04, maxAcc: 22, vy: 1 };
   B.LONG = { k: 80, damp: 7, air: 0.3, hang: 0.6, maxA: 0.6, side: 0.26, fwd: 0.01, felt: 0.05, maxAcc: 18, vy: 0.4 };
   B.SCARF = { k: 90, damp: 7, air: 0.9, hang: 1, maxA: 0.65, side: 0.4, fwd: 0, front: true, up: [0.15, 0.5], felt: 0.04, maxAcc: 15, vy: 0.6 };
+  B.WEAR = [{ k: 52, damp: 5, air: 0.9, hang: 1, maxA: 1.25, side: 0.55, fwd: 0, felt: 0.03, maxAcc: 25, vy: 1, flut: 0.1, fq: 7 }, { k: 60, damp: 5.6, air: 0.9, hang: 1, maxA: 1.25, side: 0.55, fwd: 0, felt: 0.03, maxAcc: 25, vy: 1, flut: 0.1, fq: 8.3 }];
+  B.KNOT = [{ k: 120, damp: 7, air: 0.6, hang: 1, maxA: 0.8, side: 0.5, fwd: 0, felt: 0.03, maxAcc: 25, vy: 1, flut: 0.07, fq: 9 }, { k: 135, damp: 7.5, air: 0.6, hang: 1, maxA: 0.8, side: 0.5, fwd: 0, felt: 0.03, maxAcc: 25, vy: 1, flut: 0.07, fq: 10.1 }];
   // a look's swinging hair: for each, where it hangs from in the bind pose (and from its frame's joint), which way it
   // hangs (y, z) and how long it is; then its state: the tip from where it hangs (u) and how fast that changes (uv),
   // that point's last place and velocity, the acceleration felt, and when it was last moved. (A ponytail's tie and
@@ -1879,14 +1938,17 @@
     };
     let sz = null;
     if (L.scarf) { setBuild(L); sz = scarfEndZ(L.girth); setBuild(null); }
+    // (headwear's two ends hang from where they come out from under the knot, straight down the back of the head)
+    const K = wearKnot(L), wr = (k, P) => { const r = K.ends.find(e => e.bone === k).root, at = [r[0] * s, H0 + r[1] * s, 0.004 + r[2] * s]; return Object.assign(mk(true, HEAD, at, [at[0], at[1] - K.len * s, at[2]]), { P }); };
     return { tail: mk(!!(S && S.tail), HEAD, [0, H0 + TIE[1] * s, 0.004 + TIE[2] * s], [0, H0 + TIP[1] * s, 0.004 + TIP[2] * s]),
       long: mk(!!(S && S.drape), CHEST, [0, H0 - 0.118 * s, 0.004 - 0.075 * s], [0, H0 - 0.308 * s, -0.122]),
-      scarf: sz && mk(true, CHEST, [0.045, 1.46, sz[0] + 0.012], [0.062, 1.285, sz[1] + 0.012]) };
+      scarf: sz && mk(true, CHEST, [0.045, 1.46, sz[0] + 0.012], [0.062, 1.285, sz[1] + 0.012]),
+      wear: K && K.swing ? [wr(0, L.wear === 1 ? B.WEAR[0] : B.KNOT[0]), wr(1, L.wear === 1 ? B.WEAR[1] : B.KNOT[1])] : null };
   }
   // the frame's length, and a count of frames, so a tail that wasn't drawn last frame starts again from rest
   let _dt = 1 / 60, _fn = 0;
   B.tick = function (dt) { _dt = clamp(dt || 1 / 60, 1 / 240, 1 / 20); _fn++; };
-  const TR = V(), TD = V(), TG = V(), TT = V(), TA = V(), TV = V(), TP = V(), TX = V(), TQ = new THREE.Quaternion();
+  const TR = V(), TD = V(), TG = V(), TT = V(), TA = V(), TV = V(), TP = V(), TX = V(), TF = V(), TQ = new THREE.Quaternion();
   function swingHair(S, H, bone, P, PK) {
     const e = H.elements, len = S.len, dt = _dt;
     TR.set(S.rl[0], S.rl[1], S.rl[2]).applyMatrix4(H);
@@ -1931,6 +1993,16 @@
     S.u.copy(TX).multiplyScalar(len);
     S.uv.subVectors(S.u, TP).multiplyScalar(1 / dt);
     S.r.copy(TR); S.p.addVectors(TR, S.u);
+    // a light end flutters in the air going past it (flut, how far at 6 m/s, none standing still; fq how often, faster the
+    // faster it goes): a quick wobble across and up and down, drawn only (where it swings to is as above)
+    if (P.flut) {
+      const sp = Math.min(8, Math.hypot(TV.x, TV.z)), fa = P.flut * smooth(0.8, 6, sp);
+      S.ph = (S.ph || 0) + dt * 6.283 * P.fq * (0.6 + 0.08 * sp);
+      if (fa > 0.002) {
+        TA.set(e[0], e[1], e[2]); TA.addScaledVector(TX, -TA.dot(TX)).normalize(); TF.crossVectors(TX, TA);
+        TX.addScaledVector(TA, fa * Math.sin(S.ph)).addScaledVector(TF, 0.6 * fa * Math.sin(1.7 * S.ph + 1.3)).normalize();
+      }
+    }
     // the bone: the head's axes, turned from where the tail hangs on the head to where it is, at the tie
     TQ.setFromUnitVectors(TD.normalize(), TX);
     X.set(e[0], e[1], e[2]).applyQuaternion(TQ); Y.set(e[4], e[5], e[6]).applyQuaternion(TQ); Z.set(e[8], e[9], e[10]).applyQuaternion(TQ);
@@ -1958,6 +2030,7 @@
     if (body.tail) swingHair(body.tail, bn[HEAD].matrixWorld, bn[TAILB], B.TAIL, c.hasPack ? bn[CHEST].matrixWorld : null);
     if (body.long) { if (c.hasPack || c.arrowsN > 0 || (c.swapMask & 24) || c.lieK > 0.2) stillHair(body.long, bn[CHEST].matrixWorld, bn[LONGB]); else swingHair(body.long, bn[CHEST].matrixWorld, bn[LONGB], B.LONG, null); }
     if (body.scarf) { if (c.lieK > 0.85) stillHair(body.scarf, bn[CHEST].matrixWorld, bn[SCARFB]); else swingHair(body.scarf, bn[CHEST].matrixWorld, bn[SCARFB], B.SCARF, null); }
+    if (body.wear) for (let k = 0; k < 2; k++) { const S = body.wear[k]; if (c.lieK > 0.2) stillHair(S, bn[HEAD].matrixWorld, bn[WEARB + k]); else swingHair(S, bn[HEAD].matrixWorld, bn[WEARB + k], S.P, c.hasPack ? bn[CHEST].matrixWorld : null); }
     chain(bn[UPR], bn[FOR], bn[HAR], J.shR, J.elR, J.haR, L1, f.cu, f.cf, f.cr);
     chain(bn[UPL], bn[FOL], bn[HAL], J.shL, J.elL, J.haL, L1, f.cu, f.cf, L1);
     half(bn[DLR], J.shR, J.elR, L1, f.cu, f.cf, f.cr); half(bn[DLL], J.shL, J.elL, L1, f.cu, f.cf, L1);
