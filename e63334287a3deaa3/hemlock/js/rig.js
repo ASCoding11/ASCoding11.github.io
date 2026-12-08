@@ -279,7 +279,7 @@
     c.caps = [[J.head, J.head, 0.125, 'head'], [J.hips, J.neck, 0.175, 'torso'],
       [J.shR, J.elR, 0.055, 'arm'], [J.elR, J.haR, 0.05, 'arm'], [J.shL, J.elL, 0.055, 'arm'], [J.elL, J.haL, 0.05, 'arm'],
       [J.hjR, J.knR, 0.085, 'leg'], [J.knR, J.ftR, 0.07, 'leg'], [J.hjL, J.knL, 0.085, 'leg'], [J.knL, J.ftL, 0.07, 'leg']];
-    c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.wetK = 0; c.rainK = 0; c.rainChk = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.swimK = 0; c.climbK = 0; c.climbPh = 0; c.swimMv = 0; c.swimPh = 0; c.swimDy = 0; c.stowSw = false;
+    c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.wetK = 0; c.rainK = 0; c.rainChk = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.diedSat = false; c.swimK = 0; c.climbK = 0; c.climbPh = 0; c.swimMv = 0; c.swimPh = 0; c.swimDy = 0; c.stowSw = false;
     c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.flinchA = 1; c.flinchP = 0; c.flinchR = 4.2; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.drawK = 0; c.rlP = 1; c.rlA = null; c.rlD = 0; c.drawKL = 0; c.nockd = false; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
     c.kick = V();
     // feet (right, left), and how the body is carrying itself
@@ -472,7 +472,8 @@
     if (!c.handR) { c.handR = Float32Array.from(H.relax); c.handL = Float32Array.from(H.relax); }
     const inR = !!c.item && wp.pos.distanceToSquared(J.haR) < 1e-6, inL = !!c.item && !inR && wp.pos.distanceToSquared(J.haL) < 1e-6;
     let tR, tL;
-    if (!c.alive) tR = tL = c.lieK > 0.5 ? H.limp : H.open;
+    if (!c.alive) tR = tL = c.seatK > 0.4 ? H.flat : c.lieK > 0.5 ? H.limp : H.open;
+    else if (c.seatK > 0.4) tR = tL = H.flat;     // (pressed flat on the ground, sitting down or getting up)
     else if (c.sleeping) tR = tL = H.limp;
     else if (c.climbK > 0.3) tR = tL = H.claw;
     else if (c.swimK > 0.3) tR = tL = H.flat;
@@ -605,6 +606,16 @@
     t3.copy(_bP).lerp(_bW, u).addScaledVector(U, arc * Math.sin(Math.PI * u));
   }
 
+  // going to sleep: how far the hips end up behind where they stood, how far in front of them the feet are while
+  // sitting, how high the hip joints are sitting on the ground, where the hands go down beside the seat (out to the
+  // side, back) and how far out the legs reach lying down
+  const SIT = Rig.SIT = { back: 0.3, foot: 0.48, hip: 0.15, handOut: 0.25, handBack: 0.17, legs: 0.9 };
+  // where a hand goes down on the ground beside the seat (side + the right), palm down, taking some of the weight
+  function seatHand(c, side, out) {
+    out.copy(c.J.hips).addScaledVector(R, side * SIT.handOut).addScaledVector(F, -SIT.handBack);
+    out.y = HK.World.h(out.x, out.z) + 0.045;
+    return out;
+  }
   // Work out every joint and the weapon's position for one character. Called once a simulation step for everyone.
   // where a badly hurt contender's free hand holds their side, from the chest joint (x out to its side, y up, z
   // forward), and which way its elbow points (px out, py up, pz forward)
@@ -758,7 +769,13 @@
     c.combatK = damp(c.combatK, acting ? 1 : 0, 8, dt);
     c.pitchK = damp(c.pitchK, acting ? 0.85 : 0.15, 10, dt);
     // ---- body frame (tilted when lying down or swimming) ----
-    const tilt = c.lieK * 1.48 * c.lieSide - c.swimK * (0.3 + 0.92 * c.swimMv);
+    // Going to sleep they sit down and then lie back, and getting up they sit up and then stand: sitK (the first half of
+    // lieK) takes the hips down to the ground and back behind the feet (sitZ), and backK (the second half) lays the body
+    // back onto the ground. A death is a fall instead, the whole body toppling (onto the back, lieSide +1, or the front),
+    // except for whoever dies sitting or lying (diedSat, entity.js): they slump back the same way as going to sleep
+    const sleeper = c.lieK > 0 && (c.alive || c.diedSat), sitK = sleeper ? smooth(0, 0.5, c.lieK) : 0, backK = sleeper ? smooth(0.42, 1, c.lieK) : 0;
+    if (c.alive || c.diedSat) c.sitZ = SIT.back * sitK;
+    const tilt = (sleeper ? 1.48 * backK : c.lieK * 1.48 * c.lieSide) - c.swimK * (0.3 + 0.92 * c.swimMv);
     const ct = Math.cos(tilt), st = Math.sin(tilt);
     Ub.set(0, ct, 0).addScaledVector(F, -st);
     Fb.copy(F).multiplyScalar(ct); Fb.y += st;
@@ -1013,8 +1030,9 @@
       if (lim < hipH) hipH = Math.max(lim, hipH0 - 0.035 - 0.5 * smooth(0.5, 1, 1 - c.gaitK));
     }
     c.hipH = Math.abs(hipH - c.hipH) > 0.5 ? hipH : damp(c.hipH, hipH, 30, dt);
-    hipH = lerp(c.hipH - 0.32 * c.buckleK, 0.17, c.lieK); hipH = lerp(hipH, lerp(0.8, 1.08, c.swimMv) + 0.018 * Math.sin(2 * c.swimPh) + c.swimDy, c.swimK); hipH = lerp(hipH, 0.9, c.climbK);
+    hipH = sleeper ? lerp(c.hipH, SIT.hip, sitK) + 0.02 * backK : lerp(c.hipH - 0.32 * c.buckleK, 0.17, c.lieK); hipH = lerp(hipH, lerp(0.8, 1.08, c.swimMv) + 0.018 * Math.sin(2 * c.swimPh) + c.swimDy, c.swimK); hipH = lerp(hipH, 0.9, c.climbK);
     J.hips.set(hpx, c.pos.y + hipH, hpz);
+    if (c.sitZ) J.hips.addScaledVector(F, -c.sitZ);
     if (c.climbK > 0) J.hips.addScaledVector(F, -0.12 * c.climbK);
     // ---- pelvis and legs ----
     const chy = Math.cos(hy), shy = Math.sin(hy), pF = fr.pF, pR = fr.pR;
@@ -1026,7 +1044,15 @@
       t3.copy(ft);
       // a foot left behind comes up onto its toes
       if (pw > 0.01) { const back = (hj.x - t3.x) * pF.x + (hj.z - t3.z) * pF.z; t3.y += clamp((back - 0.16) * 0.4, 0, 0.09) * pw; }
-      if (bodyMode > 0.01) {
+      if (sleeper && c.swimK < 0.01) {
+        // sitting down, the feet stay where they stand while the hips go down behind them, and slide out a little as the
+        // seat reaches the ground, the knees up; lying back, the legs straighten out along the ground
+        const k0 = smooth(0, 0.2, c.lieK), sl = smooth(0.5, 1, sitK), lo = smooth(0.15, 0.85, backK);
+        const hx = c.pos.x - F.x * c.sitZ, hz = c.pos.z - F.z * c.sitZ;
+        const x = lerp(lerp(c.pos.x + R.x * s * 0.11, hx + F.x * SIT.foot + R.x * s * 0.15, sl), hx + F.x * SIT.legs + R.x * s * 0.12, lo);
+        const z = lerp(lerp(c.pos.z + R.z * s * 0.11, hz + F.z * SIT.foot + R.z * s * 0.15, sl), hz + F.z * SIT.legs + R.z * s * 0.12, lo);
+        t3.x += (x - t3.x) * k0; t3.z += (z - t3.z) * k0; t3.y += (W.h(x, z) + lerp(D.ANKLE, 0.075, lo) - t3.y) * k0;
+      } else if (bodyMode > 0.01) {
         // lying, straight out along the body; swimming, a flutter kick two beats to each arm's stroke, or treading
         // water, the feet going round under the hips
         t1.copy(hj).addScaledVector(Ub, -0.85).addScaledVector(Fb, 0.02).addScaledVector(R, s * 0.03);
@@ -1047,6 +1073,7 @@
       const ky = pw * (1 - bodyMode);
       fd.set(Math.sin(f.yaw) * ky, 0, Math.cos(f.yaw) * ky).addScaledVector(pF, 1 - ky).normalize();
       pole.copy(fd).addScaledVector(pR, s * 0.18).addScaledVector(Ub, 0.25 * bodyMode);
+      if (sleeper) pole.lerp(t1.copy(F).addScaledVector(U, 0.8).addScaledVector(R, s * 0.12), smooth(0, 0.2, c.lieK));     // (the knees up)
       ik(hj, t3, D.TH, D.SHIN, pole, kn, ft, 0.995 + 0.004 * c.tallK);
     }
     // ---- spine and chest frame ----
@@ -1062,7 +1089,7 @@
       c.pss = ss; c.pth = th;
       c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
     }
-    const lean = up[LN] + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK) + 0.1 * c.hurtK * (1 - 0.6 * c.combatK) * (1 - bodyMode);
+    const lean = up[LN] + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK) + 0.1 * c.hurtK * (1 - 0.6 * c.combatK) * (1 - bodyMode) + 0.45 * Math.sin(Math.PI * sitK) * (1 - backK);
     const tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + (-Math.sin(c.gait) * (0.05 + 0.05 * jg) * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK)) * (1 - c.swimK) + 0.3 * c.swimK * c.swimMv * Math.sin(c.swimPh - 0.314);
     const rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1) - jolt * 0.14 * jW[0] * c.flinchSide + c.hurtS * 0.08 * c.hurtK * mv * limpD * (1 - pw) * (1 - bodyMode);
     const cl = Math.cos(lean), sl = Math.sin(lean);
@@ -1141,7 +1168,7 @@
     const wp = c.wp;
     wp.pb0.copy(wp.b0); wp.pb1.copy(wp.b1);
     let leftSet = false, fistHit = false;
-    c.grip[0] = c.item ? 1 : 0; c.grip[1] = 0; c.sheathK = 0; c.clutchK = 0;
+    c.grip[0] = c.item ? 1 : 0; c.grip[1] = 0; c.sheathK = 0; c.clutchK = 0; c.seatK = 0;
     if (cls === 'bow' && c.bowK > 0.01 && c.lieK < 0.2 && c.climbK < 0.5) {
       // archery: the string comes back to an anchor at the jaw under the right eye (from the head's own frame, so it
       // stays on the face however they aim); the bow hand is on the arrow's line, as far out as keeps the left arm all
@@ -1206,8 +1233,17 @@
       if (c.upRK > 0.001) pole.lerp(upPole(crP, cu, cf, 1, c.wrapK), c.upRK);
       // a hook or a swinging punch: the elbow up and out, the upper arm level with the shoulder
       if (up[EO] > 0.001) pole.lerp(_eo.copy(crP).addScaledVector(cu, 0.25).addScaledVector(cf, -0.3), clamp(up[EO], 0, 1));
-      const limp = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
-      if (limp > 0) { t2.copy(shP).addScaledVector(crP, ar).addScaledVector(cu, au).addScaledVector(cf, af); hand.lerp(t2, limp); }
+      const limp = sleeper ? smooth(0.35, 0.9, backK) : smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
+      // (sitting down to sleep or getting up, a hand goes back to the ground beside the seat)
+      const pk = sleeper ? smooth(0.3, 0.75, sitK) * (1 - limp) : 0;
+      if (pk > 0.001) { seatHand(c, m, t2); hand.lerp(t2, pk); pole.lerp(t2.copy(F).multiplyScalar(-0.8).addScaledVector(cr, 0.3 * m).addScaledVector(U, -0.2), pk); }
+      c.seatK = Math.max(pk, c.seatK || 0);
+      // (asleep, this hand rests on the belly, the elbow out to the side on the ground; the other arm lies beside them)
+      if (limp > 0) {
+        if (sleeper) { t2.copy(shP).addScaledVector(crP, -0.12).addScaledVector(cu, -0.37).addScaledVector(cf, 0.12); pole.lerp(_eo.copy(crP).addScaledVector(cf, -0.6), limp); }
+        else t2.copy(shP).addScaledVector(crP, ar).addScaledVector(cu, au).addScaledVector(cf, af);
+        hand.lerp(t2, limp);
+      }
       if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, m, shP, _swT, _swP); hand.lerp(_swT, k); pole.lerp(_swP, k); }
       if (c.climbK > 0.3) hand.copy(J.chest).addScaledVector(cu, 0.36 + 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, 0.14);
       // taking a weapon from where it was carried (SWAP): to it, along its case, then round to the pose
@@ -1297,12 +1333,19 @@
       const HU = Rig.HURT;
       if (hk > 0.001) { t2.copy(J.chest).addScaledVector(crP, -HU.x).addScaledVector(cu, HU.y).addScaledVector(cf, HU.z); t3.lerp(t2, hk); }
       c.clutchK = hk; c.clutchL = m > 0;      // (body.js turns its palm to the body)
-      const limpL = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
-      if (limpL > 0) { t2.copy(shS).addScaledVector(crP, -ar).addScaledVector(cu, au).addScaledVector(cf, af); t3.lerp(t2, limpL); }
+      const limpL = sleeper ? smooth(0.35, 0.9, backK) : smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9)), pkL = sleeper ? smooth(0.3, 0.75, sitK) * (1 - limpL) : 0;
+      if (pkL > 0.001) { seatHand(c, -m, t2); t3.lerp(t2, pkL); }
+      c.seatK = Math.max(pkL, c.seatK || 0);
+      if (limpL > 0) {
+        if (sleeper) t2.copy(shS).addScaledVector(crP, -0.12).addScaledVector(cu, -0.44).addScaledVector(cf, -0.05);
+        else t2.copy(shS).addScaledVector(crP, -ar).addScaledVector(cu, au).addScaledVector(cf, af);
+        t3.lerp(t2, limpL);
+      }
       if (c.climbK > 0.3) t3.copy(J.chest).addScaledVector(cu, 0.36 - 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14);
       pole.copy(crP).multiplyScalar(-0.3 * tuck).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
       if (hk > 0.001) pole.lerp(t2.copy(crP).multiplyScalar(-HU.px).addScaledVector(cf, HU.pz).addScaledVector(cu, HU.py), hk);
       if (c.eatLK > 0.001) pole.lerp(upPole(crP, cu, cf, -1, c.wrapK), c.eatLK);
+      if (pkL > 0.001) pole.lerp(t2.copy(F).multiplyScalar(-0.8).addScaledVector(cr, -0.3 * m).addScaledVector(U, -0.2), pkL);
       if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, -m, shS, _swT, _swP); t3.lerp(_swT, k); pole.lerp(_swP, k); }
       ik(shS, t3, D.UA, D.FA, pole, elS, haS);
     }
