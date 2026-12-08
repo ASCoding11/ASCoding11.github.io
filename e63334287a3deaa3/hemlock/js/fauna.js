@@ -874,14 +874,14 @@
     for (let i = 0; i < NB; i++) bn[i].matrixWorld.compose(_pp.copy(pts[i]).add(off), q[i], _one);
   }
   // draw one animal: near (the detailed mesh), shadow (whether it casts one), off (how far to shift it, for drawing in
-  // between simulation steps), flash (how pale it flashes when hit)
+  // between simulation steps), flash (its flashK: how freshly it was hit, for body.js's B.hit)
   Fa.draw = function (a, scene, near, shadow, off, flash) {
     let b = a.mesh;
     if (!b || b.dead) b = a.mesh = make(a, scene);
     pose(b, a, off);
     show(b, near, shadow);
     b.sphere.center.copy(a.J.hip).lerp(a.J.sh, 0.5).add(off);
-    b.mat.emissive.setScalar(flash * 0.75);
+    HK.Body.hit(b.mat, flash);
   };
   Fa.SP = SP; Fa.dims = dims;
 })();

@@ -374,7 +374,11 @@
           C.result(att, key, out);
         } else showOutcome(out, e[6], e[7], e[8], e[9], e[10], e[11]);
         if (tgt && !tgt.owned) {
-          if (out === 'hit' || out === 'break') { tgt.flinchK = 1; tgt.flinchSide = 1; tgt.flinchF = 1; tgt.flashK = 1; }
+          // (the result doesn't say how hard it was, so the attacker's weapon stands in for the damage; an arrow or a
+          // thrown weapon, with the attacker no longer swinging, counts as a middling blow)
+          const sw = att && att.act && att.act.type === 'attack', hv = sw && att.act.heavy;
+          const est = sw ? (HK.Rig.defOf(att.item).dmg || 10) * (hv ? 1.25 : 1) * (out === 'break' ? 0.35 : 1) : 20;
+          if (out === 'hit' || out === 'break') C.jolt(tgt, e[9], e[11], att ? att.pos.x - tgt.pos.x : Math.sin(tgt.yaw), att ? att.pos.z - tgt.pos.z : Math.cos(tgt.yaw), est, null, hv);
           else if (out === 'block' || out === 'parry') C.guardKick(tgt, e[6], e[7], e[8], e[9], e[10], e[11], out === 'parry');
         }
         break;

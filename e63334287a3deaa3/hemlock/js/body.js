@@ -1234,19 +1234,22 @@
     // how far the right and left elbow and the right and left knee are bent (Body.pose: 0 straight, 1 a right angle), for
     // the creases in the cloth there
     m.userData.bend = { value: new THREE.Vector4() };
+    // the flash when hit (B.hit sets it): x a warm glow strongest round the edges, y a brightening in the body's own
+    // colours (so a hit lights a contender up instead of washing their clothes grey)
+    m.userData.hit = { value: new THREE.Vector2() };
     m.onBeforeCompile = sh => {
       sh.uniforms.uRim = B.rim;
       if (wrapChunk == null && THREE.ShaderChunk && THREE.ShaderChunk.lights_lambert_pars_fragment) {
         wrapChunk = THREE.ShaderChunk.lights_lambert_pars_fragment.replace(/float dotNL\s*=\s*saturate\(\s*dot\(\s*geometryNormal\s*,\s*directLight\.direction\s*\)\s*\)\s*;/, 'float dotNL = saturate( dot( geometryNormal, directLight.direction ) * 0.66 + 0.34 );')
           .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); float wk = uWet * vWet; reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * ( vShine.x * ( 1.0 - 0.8 * max( hkDirt, hkBand ) ) + 0.3 * wk ) * pow( max( dot( geometryNormal, hv ), 1e-4 ), max( mix( vShine.y, 22.0, wk ), 1.0 ) ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
       }
-      sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: HK.noise3() }; sh.uniforms.uDirtFine = B.dirtU; sh.uniforms.uBand = m.userData.band; sh.uniforms.uBend = m.userData.bend; sh.uniforms.uClothOn = B.clothU;
+      sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: HK.noise3() }; sh.uniforms.uDirtFine = B.dirtU; sh.uniforms.uBand = m.userData.band; sh.uniforms.uBend = m.userData.bend; sh.uniforms.uClothOn = B.clothU; sh.uniforms.uHit = m.userData.hit;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nattribute vec4 cloth;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying vec4 vCloth;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position; vCloth = cloth;');
       // the dirt: once a spot is dirty enough it is covered, splotch by splotch as the noise allows, in the colour of
       // whichever kind of dirt it mostly is (lighter and darker by the noise's g), and its shine goes (hkDirt, which the
       // highlight above reads); then the soaking darkens dirt and all
-      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nuniform vec2 uBand;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nfloat hkDirt = 0.0;\nfloat hkBand = 0.0;\n' + DIRT_GLSL + '\n' + CLOTH_GLSL)
+      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nuniform vec2 uBand;\nuniform vec2 uHit;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nfloat hkDirt = 0.0;\nfloat hkBand = 0.0;\n' + DIRT_GLSL + '\n' + CLOTH_GLSL)
         .replace('#include <color_fragment>', ['#include <color_fragment>',
           // the cloth's detail (the slopes across the screen are taken here, outside any branch, where they are always right)
           'vec3 clPx = dFdx(vBP), clPy = dFdy(vBP), clSx = dFdx(-vViewPosition), clSy = dFdy(-vViewPosition);',
@@ -1273,7 +1276,7 @@
         '  vec3 cR1 = cross(clSy, normal), cR2 = cross(normal, clSx); float cDet = dot(clSx, cR1);',
         '  if (abs(cDet) > 1e-14) normal = normalize(abs(cDet) * normal - sign(cDet) * (cD.x * cR1 + cD.y * cR2));',
         '}'].join('\n'));
-      sh.fragmentShader = f.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n{ float rk = 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ), r3 = rk * rk * rk; totalEmissiveRadiance += ( diffuseColor.rgb + 0.55 * rk * uWet * vWet ) * uRim * r3 * ( 0.6 + 0.4 * normal.y ); }');
+      sh.fragmentShader = f.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n{ float rk = 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ), r3 = rk * rk * rk; totalEmissiveRadiance += ( diffuseColor.rgb + 0.55 * rk * uWet * vWet ) * uRim * r3 * ( 0.6 + 0.4 * normal.y ); totalEmissiveRadiance += uHit.y * diffuseColor.rgb + uHit.x * ( 0.12 + 0.88 * rk * rk ) * vec3( 1.0, 0.8, 0.66 ); }');
     };
     m.customProgramCacheKey = () => 'hk-body';
     return m;
@@ -1336,6 +1339,16 @@
   };
   // shared with the animals (fauna.js)
   B.Builder = Builder; B.material = material;
+  // the flash when hit, from the hit's flashK (1 at the blow, falling to 0 over about a tenth of a second): a warm glow
+  // round the edges for the first couple of frames, then the body's own colours brighter for a moment. With the
+  // "Flash when hit" setting off it is kept faint. B.FLASH is here for tuning.
+  B.FLASH = { edge: 0.34, own: 0.9 };
+  B.hit = function (mat, k) {
+    const u = mat.userData.hit.value;
+    if (!(k > 0)) { u.set(0, 0); return; }
+    const s = HK.settings.flash ? 1 : 0.3, k2 = k * k;
+    u.set(s * B.FLASH.edge * k2 * k2, s * B.FLASH.own * k * Math.sqrt(k));
+  };
   B.tris = body => [body.hi ? body.hi.geometry.index.count / 3 : 0, body.lo.geometry.index.count / 3];
 
   // ------------------------------------------------------------------ joints -> bones
