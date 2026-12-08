@@ -373,6 +373,8 @@
           if (pred !== out) showOutcome(out, e[6], e[7], e[8], e[9], e[10], e[11]);
           C.result(att, key, out);
         } else showOutcome(out, e[6], e[7], e[8], e[9], e[10], e[11]);
+        // (an arrow that hit stays in them: rig.js; the shooter's browser already has it, from its guess)
+        if (out === 'hit' && e[12] === 1 && tgt) HK.Rig.lodge(tgt, e[3] + ':' + e[4], e[6], e[7], e[8], e[9], e[10], e[11]);
         if (tgt && !tgt.owned) {
           // (the result doesn't say how hard it was, so the attacker's weapon stands in for the damage; an arrow or a
           // thrown weapon, with the attacker no longer swinging, counts as a middling blow)
