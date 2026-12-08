@@ -7,15 +7,21 @@
  *   <link rel="stylesheet" href="../site.css">
  *   <link rel="stylesheet" href="../pages.css">       straight after site.css, before the page's own <style>
  *
- * They match the home page (index.html): the same top bar, Inter Tight headings in sentence case, rounded cards, white
- * main buttons and orange accents, on charcoal grey rather than the home page's near-black. Like the home page they
- * are dark unless Light is picked in the theme switch (theme.js): Auto and Dark both give the grey, Light gives a
- * light grey version. Only colours, type, corners and spacing change here; each page's layout still comes from
- * site.css and the page's own <style>. site.css itself is unchanged, so the Back Room pages that use it keep their
- * look (Hype Cycle Exchange, Boxed and the games have styles of their own).
+ * The top-bar pages and the footer pages are the home page (index.html) colour for colour: near-black, the same top
+ * bar, Inter Tight headings in sentence case, rounded cards, white main buttons and orange accents. Pages inside a
+ * project say so on their <html> tag,
+ *
+ *   <html lang="en" data-look="project">
+ *
+ * and get the same look on charcoal grey with a faint maroon and orange glow at the top: a little different from
+ * the home page, since you're inside something. Like the home page, every one of them is dark unless Light is picked
+ * in the theme switch (theme.js): Auto and Dark both give the dark version, Light gives a light one. Only colours,
+ * type, corners and spacing change here; each page's layout still comes from site.css and the page's own <style>.
+ * site.css itself is unchanged, so the Back Room pages that use it keep their look (Hype Cycle Exchange, Boxed and
+ * the games have styles of their own).
  */
 
-/* ---------- colours: grey unless Light is picked ---------- */
+/* ---------- colours: the home page's, unless Light is picked ---------- */
 :root{
   --head:"Inter Tight",var(--body);
   --display:var(--head);          /* anything still set in site.css's tall display face gets the home page's instead */
@@ -24,23 +30,35 @@
 }
 :root:not([data-theme="light"]){
   color-scheme:dark;
-  --ground:#1B1D21; --panel:#23262B; --panel-2:#2A2E34; --ink:#F1F2F4; --ink-2:#B1B6BE; --ink-3:#8A9099; --line:#353940;
-  --accent:#F58025; --accent-ink:#0B0C0E; --up:#4CC98A; --down:#F2796C; --tape:#121417; --tape-ink:#C9CED5;
-  --glow-a:rgba(128,0,0,.30); --glow-b:rgba(231,117,0,.10); --lift:0 26px 60px -38px rgba(0,0,0,.75);
+  --ground:#08090B; --panel:#0F1114; --panel-2:#16191D; --ink:#F1F2F4; --ink-2:#A2A8B0; --ink-3:#6C727A; --line:#22262C;
+  --accent:#F58025; --accent-ink:#0B0C0E; --up:#4CC98A; --down:#F2796C; --tape:#16191D; --tape-ink:#C9CED5;
+  --lift:none;
 }
 :root[data-theme="light"]{
   color-scheme:light;
-  --ground:#EFEFEC; --panel:#FFFFFF; --panel-2:#E8E8E4; --ink:#101214; --ink-2:#4F555C; --ink-3:#666C73; --line:#D8D8D3;
+  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#8A8F95; --line:#DEDED9;
+  --red:#A3121B; --orange-hi:#D96C00;
   --accent:#B45309; --accent-ink:#FFFFFF; --up:#0B7A43; --down:#B42318; --tape:#16181B; --tape-ink:#D9DDE2;
+  --lift:none;
+}
+
+/* ---------- inside a project (data-look="project"): the same, on charcoal grey ---------- */
+:root[data-look="project"]:not([data-theme="light"]){
+  --ground:#1B1D21; --panel:#23262B; --panel-2:#2A2E34; --ink:#F1F2F4; --ink-2:#B1B6BE; --ink-3:#8A9099; --line:#353940;
+  --tape:#121417;
+  --glow-a:rgba(128,0,0,.30); --glow-b:rgba(231,117,0,.10); --lift:0 26px 60px -38px rgba(0,0,0,.75);
+}
+:root[data-look="project"][data-theme="light"]{
+  --ground:#EFEFEC; --panel:#FFFFFF; --panel-2:#E8E8E4; --ink:#101214; --ink-2:#4F555C; --ink-3:#666C73; --line:#D8D8D3;
   --glow-a:rgba(128,0,0,.07); --glow-b:rgba(231,117,0,.09); --lift:0 22px 48px -34px rgba(16,18,20,.35);
 }
 
 /* ---------- the page ---------- */
-body{
+body{background:var(--ground);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+[data-look="project"] body{
   background:radial-gradient(76% 560px at 104% -160px,var(--glow-b),transparent 70%),
     radial-gradient(64% 600px at -10% -80px,var(--glow-a),transparent 72%),var(--ground);
   background-repeat:no-repeat;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
 }
 .wrap{max-width:1180px}
 ::selection{background:rgba(245,128,37,.32)}
