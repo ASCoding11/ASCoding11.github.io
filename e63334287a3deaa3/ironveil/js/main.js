@@ -71,7 +71,7 @@
     // [key, what it does, short title label or '' to leave it off the title]
     return [['W A S D', 'Move', 'Move'], ['Mouse / trackpad', 'Look (arrow keys also work)', 'Look'], ['Left click', 'Fire', 'Fire'],
       mac ? ['Left Shift (hold)', 'Aim down the sights (right click too)', 'Aim'] : ['Right click (hold)', 'Aim down the sights', 'Aim'],
-      mac ? ['Left Control (hold)', 'Sprint', 'Sprint'] : ['Shift (hold)', 'Sprint', 'Sprint'],
+      mac ? ['Left Control (hold) or W twice', 'Sprint', 'Sprint'] : ['Shift (hold) or W twice', 'Sprint', 'Sprint'],
       ['Space', 'Jump', 'Jump'], ['C', 'Crouch (toggle); while sprinting: slide', 'Crouch'], ['Z', 'Prone (toggle)', ''], ['R', 'Reload (automatic when empty)', 'Reload'],
       ['E', 'Hold to plant a charge', 'Plant charge'], ['F', 'Melee: silent, kills from behind', 'Melee'], ['G', 'Throw a grenade', 'Grenade'], ['T', 'Inspect weapon', ''], ['M', 'Map', 'Map'],
       ['1 / 2 / Q', 'Switch weapon (the mouse wheel too)', 'Switch'], ['V', 'Ping a spot', ''], ['Tab / Caps Lock', 'Status', ''], ['Esc', 'Pause', '']];
@@ -106,6 +106,7 @@
     $('s-keys').value = S.keys; $('s-auto').checked = S.autoReload !== false; keyLists();
     $('s-diff').value = S.diff || 'regular'; $('s-diff').addEventListener('change', (e) => { S.diff = e.target.value; MO.applyDiff(); MO.store(); });
     $('s-shake').value = S.shake || 'full'; $('s-shake').addEventListener('change', (e) => { S.shake = e.target.value; MO.applyFeel(); MO.store(); });
+    $('s-hints').checked = S.hints !== false; $('s-hints').addEventListener('change', (e) => { S.hints = e.target.checked; if (S.hints) { MO.save.hintsSeen = {}; MO.hud.resetHints(); } MO.store(); });      // (back on: every hint again)
     $('s-flash').checked = !!S.flash; $('s-flash').addEventListener('change', (e) => { S.flash = e.target.checked; MO.applyFeel(); MO.store(); });
     $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); $('s-vibe').checked = S.vibe !== false; $('s-vibe').addEventListener('change', (e) => { S.vibe = e.target.checked; MO.store(); if (S.vibe) MO.buzz(40); });      // (only where a phone can buzz)
     $('s-keys').addEventListener('change', (e) => { S.keys = e.target.value; MO.store(); keyLists(); MO.input.reset(); });

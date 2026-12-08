@@ -2,7 +2,8 @@
    of the screen is a floating move stick, the right half looks, and the buttons sit in the corners. Arrow keys also
    look, for browsers that refuse pointer lock.
    Two key layouts (Settings): 'mac' (the default on Macs, for trackpads): hold Left Shift to aim, hold Left Control
-   to sprint; 'classic' (elsewhere): hold Shift to sprint, right click to aim. Control is not the default sprint
+   to sprint; 'classic' (elsewhere): hold Shift to sprint, right click to aim. In both, W pressed twice quickly sprints for as
+   long as W stays held (not a toggle: let go of W and you walk again). Control is not the default sprint
    off Macs because Control+W closes the browser tab on Windows and Chromebooks, and a page can't stop that.
    Both: C crouch (toggle; while sprinting it slides), Z prone (toggle), E plant / pick up, F melee, G grenade,
    R reload, T inspect, M map, V ping, 1 and 2 pick a weapon, Q or the mouse wheel swaps, Tab or Caps Lock status,
@@ -11,7 +12,8 @@
   'use strict';
   const MO = window.MO, I = MO.input = { mx: 0, my: 0, lx: 0, ly: 0, fire: false, aim: false, sprint: false, steady: false, crouch: false, prone: false, use: false, status: false, jumpP: false, reloadP: false, pauseP: false, slideP: false, meleeP: false, nadeP: false, inspectP: false, mapP: false, pingP: false, swapP: false, slotP: 0, locked: false, active: false };
   const keys = {}, K = (c) => !!keys[c];
-  let canvas, aimToggle = false, mouseAim = false, capsOn = false;
+  let canvas, aimToggle = false, mouseAim = false, capsOn = false, wAt = -9, wRun = false;      // wAt: when W was last pressed (s); wRun: W was pressed twice within WTAP and is still held
+  const WTAP = 0.3;
   const mac = () => MO.settings.keys === 'mac';
   I.init = (cv) => {
     canvas = cv;
@@ -19,6 +21,7 @@
       if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : !capsOn;
       if (e.repeat) return; keys[e.code] = true;
       if (!I.active) return;
+      if (e.code === 'KeyW') { const t = performance.now() / 1000; wRun = t - wAt < WTAP; wAt = t; }
       if (e.code === 'Space') { I.jumpP = true; e.preventDefault(); }
       if (e.code === 'KeyR') I.reloadP = true;
       if (e.code === 'KeyC') { if (MO.player.sprintK > 0.5 && Math.hypot(I.mx, I.my) > 0.3) I.slideP = true; else { I.crouch = !I.crouch; I.prone = false; } }
@@ -34,8 +37,8 @@
       if (e.code === 'Enter') I.fire = true;
       if (e.code.startsWith('Arrow') || e.code === 'Tab' || (mac() && e.ctrlKey)) e.preventDefault();
     });
-    addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === 'Enter') I.fire = false; if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : false; });
-    addEventListener('blur', () => { for (const k in keys) keys[k] = false; I.fire = false; I.aim = false; mouseAim = false; });
+    addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === 'KeyW') wRun = false; if (e.code === 'Enter') I.fire = false; if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : false; });
+    addEventListener('blur', () => { for (const k in keys) keys[k] = false; wRun = false; I.fire = false; I.aim = false; mouseAim = false; });
     canvas.addEventListener('mousedown', (e) => { if (!I.active || MO.touch && !I.locked && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
       if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = true; else if (e.button === 2) mouseAim = true; });
     addEventListener('mouseup', (e) => { if (e.button === 0 || e.ctrlKey) I.fire = false; if (e.button === 2) { mouseAim = false; if (e.ctrlKey && mac()) I.fire = false; } });
@@ -60,8 +63,9 @@
     const l = Math.hypot(I.mx, I.my); if (l > 1) { I.mx /= l; I.my /= l; }
     const ks = 520 * dt; I.lx += ((K('ArrowRight') ? 1 : 0) - (K('ArrowLeft') ? 1 : 0)) * ks; I.ly += ((K('ArrowDown') ? 1 : 0) - (K('ArrowUp') ? 1 : 0)) * ks;
     if (!MO.touch || I.locked) {
-      if (mac()) { I.sprint = K('ControlLeft') || K('ControlRight'); I.aim = mouseAim || K('ShiftLeft') || K('ShiftRight'); }
-      else { I.sprint = K('ShiftLeft') || K('ShiftRight'); I.aim = mouseAim; if (K('ControlLeft')) { I.crouch = true; I.prone = false; } }
+      const w2 = wRun && K('KeyW');
+      if (mac()) { I.sprint = K('ControlLeft') || K('ControlRight') || w2; I.aim = mouseAim || K('ShiftLeft') || K('ShiftRight'); }
+      else { I.sprint = K('ShiftLeft') || K('ShiftRight') || w2; I.aim = mouseAim; if (K('ControlLeft')) { I.crouch = true; I.prone = false; } }
       I.use = K('KeyE'); I.status = K('Tab') || capsOn;
     }
   };

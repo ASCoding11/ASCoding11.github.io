@@ -17,7 +17,7 @@
     MO.on('msg', (t) => H.msg(t));
     if (MO.touch) document.body.classList.add('touch');
   };
-  H.show = (on) => { el.hud.classList.toggle('on', on); el.touch.classList.toggle('on', on); if (!on) { el.scope.style.opacity = 0; last.zk = 0; } if (!on) { mapOn = false; document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
+  H.show = (on) => { el.hud.classList.toggle('on', on); hintReset(); el.touch.classList.toggle('on', on); if (!on) { el.scope.style.opacity = 0; last.zk = 0; } if (!on) { mapOn = false; document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
   H.msg = (t) => { const m = el['h-msg']; m.textContent = t; m.className = 'h-msg'; void m.offsetWidth; m.className = 'h-msg on'; };
   H.wave = (t) => { const m = el['h-wave']; m.textContent = t; m.className = 'h-wave'; void m.offsetWidth; m.className = 'h-wave on'; };
   H.objective = (label, title, done, total, word) => {
@@ -90,6 +90,72 @@
   }
   H.fuse = (t) => { const f = el['h-fuse']; if (t <= 0) { if (last.fu) { last.fu = ''; f.classList.remove('on'); } return; } const s = t.toFixed(1); if (last.fu !== s) { last.fu = s; f.textContent = s; f.classList.add('on'); } };
 
+  /* Control hints, the way CoD teaches its controls: one small panel at a time, each at the moment it matters (low on
+     ammunition, the first fight, a soldier within arm's reach, badly hurt) and only until the player has had it on screen
+     for 2.5 s or already does what it teaches. MO.save.hintsSeen remembers both, so a hint never comes back once learnt.
+     Computers: a panel on the left with the keys of the chosen layout. Touch screens: a line in the radio's band near the
+     top, which gives way to the radio (it waits while a line is queued; one cut short before 2.5 s comes back later).
+     Settings > Control hints turns them off; turning them back on shows them all again (H.resetHints). */
+  const macKeys = () => MO.settings.keys === 'mac';
+  const HINTS = [      // in order of urgency. on(c): when it may show; did: what the player does that retires it; keys: rows of [[key caps], label]
+    { id: 'hurt', on: (c) => c.hp < 50, text: 'Badly hurt: get behind cover. A few seconds out of fire and your health comes back.' },
+    { id: 'reload', on: (c) => c.low, did: 'reload', keys: () => [[['R'], 'Reload']], touch: 'Tap Load to reload' },
+    { id: 'melee', on: (c) => c.near, did: 'melee', keys: () => [[['F'], 'Rifle butt: silent, and it kills at once from behind']] },
+    { id: 'aim', on: (c) => c.fight, did: 'aim', keys: () => [[[macKeys() ? 'Left Shift' : 'Right click'], 'Hold to aim down the sights'], [['Left click'], 'Fire']], touch: 'Hold Aim to look down the sights, then tap Fire' },
+    { id: 'stealth', on: (c) => c.seen && !c.fight, did: 'low', keys: () => [[['C'], 'Crouch'], [['Z'], 'Go prone']], text: 'Stay low and out of the light: they take longer to see you.', touch: 'Tap Duck to crouch. Stay low and out of the light: they take longer to see you.' },
+    { id: 'nade', on: (c) => c.fightT > 12 && c.nades > 0, did: 'nade', keys: () => [[['G'], 'Throw a grenade at men behind cover']], touch: 'Tap Nade to throw a grenade at men behind cover' },
+    { id: 'sprint', on: (c) => c.t > 6 && c.ground && !c.fight, did: 'sprint', keys: () => [[[macKeys() ? 'Left Control' : 'Shift'], 'Hold to sprint'], [['W', 'W'], 'Or double-tap W and keep it held']], touch: 'Push your left thumb far forward to sprint' },
+    { id: 'slide', on: (c) => c.runT > 1.2 && !c.fight, did: 'slide', keys: () => [[['C'], 'While sprinting: slide']], touch: 'Tap Duck while sprinting to slide' },
+    { id: 'map', on: (c) => c.t > 45 && !c.fight, did: 'map', keys: () => [[['M'], 'Map: where to go next']], touch: 'Tap Map to see where to go next' },
+    { id: 'swap', on: (c) => c.t > 80 && !c.fight && !!c.other, did: 'swap', keys: () => [[['Q'], 'Switch weapon (or the mouse wheel)']], touch: 'Tap the weapon name at the top right to switch weapons' }
+  ];
+  const hs = { cur: null, vis: 0, dur: 0, gap: 0, chk: 0, counted: false, doneAt: -1, did: {}, c: { t: 0, fightT: 0, runT: 0 } };
+  let hintEl = null;
+  function hintReset() { hintEl = hintEl || $('h-hint'); hintEl.classList.remove('on'); hs.cur = null; hs.gap = 2; hs.c.t = 0; hs.c.fightT = 0; hs.c.runT = 0; }
+  H.resetHints = () => { hs.did = {}; };
+  const hasLine = (h) => !!(MO.touch ? h.touch || (!h.keys && h.text) : h.keys || h.text);      // (melee has no touch button, so no touch line)
+  function hintShow(h) {
+    const e = hintEl; e.textContent = '';
+    if (MO.touch) { const p = document.createElement('p'); p.textContent = MO.T(h.touch || h.text); e.appendChild(p); }
+    else {
+      for (const r of h.keys ? h.keys() : []) { const g = document.createElement('b');      // (a grid: the keys in one column, what they do lined up in the next)
+        for (const k of r[0]) { const b = document.createElement('kbd'); b.textContent = MO.T(k); g.appendChild(b); }
+        const s = document.createElement('span'); s.textContent = MO.T(r[1]); e.appendChild(g); e.appendChild(s); }
+      if (h.text) { const p = document.createElement('p'); p.className = 'tx'; p.textContent = MO.T(h.text); e.appendChild(p); }
+    }
+    hs.cur = h; hs.vis = 0; hs.counted = false; hs.doneAt = -1; hs.dur = h.text ? 8 : 6.5;
+  }
+  function hints(dt, P, W, zk) {
+    const I = MO.input, seen = MO.save.hintsSeen, d = hs.did, c = hs.c;
+    // what the player already does: each retires its hint for good
+    if (P.sprintK > 0.7) d.sprint = 1; if (P.slideT > 0) d.slide = 1; if (P.aimK > 0.7) d.aim = 1; if (W.reloading) d.reload = 1; if (P.crouchK > 0.5) d.low = 1;
+    if (I.meleeP) d.melee = 1; if (I.nadeP) d.nade = 1; if (I.mapP) d.map = 1; if (I.swapP || I.slotP) d.swap = 1;
+    c.t += dt; c.runT = P.sprintK > 0.8 ? c.runT + dt : 0;
+    let tick = false;
+    if ((hs.chk -= dt) <= 0) { hs.chk = 0.25; tick = true;      // the slower checks, four times a second
+      let fight = false, aw = 0, near = false;
+      for (const s of MO.enemies.list) { if (!s.alive) continue; if (s.state === 'combat') fight = true; else if (s.aware > aw) aw = s.aware;
+        const dx = s.x - P.pos.x, dz = s.z - P.pos.z; if (dx * dx + dz * dz < 5.3 && Math.abs(s.y - P.pos.y) < 1.2 && Math.abs(MO.angDiff(P.yaw + Math.PI, Math.atan2(dx, dz))) < 0.9) near = true; }
+      c.fight = fight; c.seen = aw > 0.25; c.near = near; c.hp = P.hp; c.ground = P.grounded; c.nades = W.nades; c.other = W.other;
+      c.low = W.ammo <= Math.max(1, Math.floor(W.mag / 4)) && W.reserve > 0 && !W.reloading;
+      let learnt = false; for (const h of HINTS) if (h.did && d[h.did] && (seen[h.id] || 0) < 9) { seen[h.id] = 9; learnt = true; }
+      if (learnt) MO.store(); }
+    if (c.fight) c.fightT += dt;
+    const S = MO.settings, radio = MO.touch && (radioT > 0 || radioQ.length > 0), off = S.hints === false || !P.alive || !I.active;
+    if (hs.cur) {
+      const h = hs.cur, quiet = mapOn || zk > 0.5;
+      if (!off && !radio && !quiet) hs.vis += dt;
+      if (hs.vis >= 2.5 && !hs.counted) { hs.counted = true; seen[h.id] = Math.max(seen[h.id] || 0, 1); MO.store(); }
+      if (h.did && d[h.did] && hs.doneAt < 0) hs.doneAt = hs.vis;
+      const end = off || radio || hs.vis >= hs.dur || (hs.doneAt >= 0 && hs.vis - hs.doneAt > 1);
+      hintEl.classList.toggle('on', !end && !quiet);
+      if (end) { hs.cur = null; hs.gap = 2.5; }
+      return;
+    }
+    if ((hs.gap -= dt) > 0 || !tick || off || radio || mapOn || zk > 0.5) return;
+    for (const h of HINTS) if (!(seen[h.id] > 0) && !(h.did && d[h.did]) && hasLine(h) && h.on(c)) { hintShow(h); break; }
+  }
+
   H.update = (dt) => {
     const P = MO.player, W = MO.weapon, cam = MO.R.camera;
     // ammunition
@@ -160,6 +226,7 @@
       const rows = [[MO.T('Time'), tm], [MO.T('Ammunition'), W.ammo + ' / ' + W.reserve], [MO.T('Grenades'), W.nades], [MO.T('Enemies down'), MO.enemies.kills], [MO.T('Accuracy'), acc], [MO.T('Health'), Math.round(P.hp)]];
       const key = rows.map((r) => r[1]).join('|'); if (last.sk !== key) { last.sk = key; document.getElementById('hs-t').textContent = MO.T(MO.missions.current.title); const dl = document.getElementById('hs-l'); dl.textContent = '';
         for (const r of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); } } }
+    hints(dt, P, W, zk);
     // radio
     if (radioT > 0) { radioT -= dt; if (radioT <= 0) el.radio.classList.remove('on'); }
     else if (radioQ.length) { const r = radioQ.shift(); el['r-who'].textContent = r.who; el['r-txt'].textContent = r.text; el.radio.classList.add('on'); radioT = r.dur; MO.audio && MO.audio.play('radio', { vol: 0.5 }); }
