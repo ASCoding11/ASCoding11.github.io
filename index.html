@@ -93,7 +93,8 @@ body:has(.hero){background:var(--ground);-webkit-font-smoothing:antialiased}
 body:has(.hero) .wrap{max-width:1180px}
 body:has(.hero) .topbar{border-bottom:1px solid transparent;padding:16px 0}
 body:has(.hero) .wordmark{font:600 20px/1 var(--head);letter-spacing:-.02em;text-transform:none;display:inline-flex;align-items:center;gap:10px}
-body:has(.hero) .wordmark::before{content:"";width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--ground) 0 4px,transparent 4.5px),var(--ink)}
+body:has(.hero) .wordmark::before{content:"";flex:none;width:36px;height:28px;margin:-4px 0;background:url(logo/as-logo-dark-mode.svg) center/contain no-repeat}   /* the logo, hanging over the line so the bar keeps its height (pages.css does the same on the other pages) */
+:root[data-theme="light"] body:has(.hero) .wordmark::before{background-image:url(logo/as-logo-light-mode.svg)}
 body:has(.hero) .nav{gap:2px}
 body:has(.hero) .nav a{font:500 14px/1 var(--body);text-transform:none;letter-spacing:0;color:var(--ink-2);border:0;border-radius:8px;padding:10px 12px;transition:color .16s,background-color .16s}
 body:has(.hero) .nav a:hover{color:var(--ink);background:var(--panel-2)}
@@ -118,7 +119,16 @@ body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-
 header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;display:flex;flex-direction:column;
   min-height:max(540px,calc(100vh - var(--top-h)));min-height:max(540px,calc(100svh - var(--top-h)))}
 .hero-copy{position:relative;z-index:1;width:fit-content;max-width:100%;margin-top:clamp(28px,7vh,72px);pointer-events:none}
-.hero-title{font:700 clamp(84px,min(15.4vw,31vh),236px)/.86 var(--head);letter-spacing:-.058em;margin:0 0 0 -.05em;text-transform:none;color:var(--ink)}
+.hero-title{font:700 clamp(84px,min(15.4vw,31vh),218px)/.86 var(--head);letter-spacing:-.058em;margin:0 0 0 -.05em;text-transform:none;color:var(--ink);
+  display:flex;align-items:center;gap:.16em}
+/* The logo, beside the name (above it on narrow or tall screens): the white version on the dark page, the black one
+   when Light is picked; both are in logo/ (see logo/ in README.md). It's in the <h1>, sized in em, so it grows and
+   shrinks with the name, and aria-hidden, since the name beside it says the same. The name tops out at 218px so the
+   two together always fit the 1180px column. */
+.hero-logo{flex:none;display:block;height:.8em;aspect-ratio:1314/1009;background:url(logo/as-logo-dark-mode.svg) center/contain no-repeat;
+  animation:hm-logo .9s cubic-bezier(.3,1.25,.45,1) .1s both}
+:root[data-theme="light"] .hero-logo{background-image:url(logo/as-logo-light-mode.svg)}
+@keyframes hm-logo{from{opacity:0;transform:scale(.86) rotate(-5deg)}to{opacity:1;transform:none}}
 .hero-sub{font:500 clamp(21px,2.5vw,36px)/1.2 var(--head);letter-spacing:-.022em;color:var(--ink-3);margin:clamp(14px,2.2vh,26px) 0 0}
 .hero-sub b{font-weight:500;color:var(--ink)}
 .hero-app{position:relative;display:flex;align-items:center;gap:16px;margin-top:clamp(18px,3vh,32px);pointer-events:auto;width:fit-content;max-width:100%}
@@ -168,7 +178,8 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 /* narrow or tall screens: the text first, then the wind tunnel as a band under it */
 @media (max-width:860px),(max-aspect-ratio:1/1){
   .hero-copy{margin-top:clamp(18px,3.4vh,40px)}
-  .hero-title{font-size:clamp(56px,min(22.6vw,38vh),200px)}
+  .hero-title{font-size:clamp(56px,min(22.6vw,38vh),200px);display:block}
+  .hero-logo{height:.95em;margin:0 0 .12em .04em}
   .hero-sub{font-size:clamp(19px,5.4vw,34px)}
   .hero-app{align-items:flex-start;flex-direction:column;gap:10px}
   .hero-app p{max-width:38ch}
@@ -351,7 +362,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .js-in .rise{opacity:0;transform:translateY(16px);transition:opacity .7s ease-out,transform .7s var(--ease)}
 .js-in .rise.on{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
-  .hero-copy > *,.soon-kicker i,.apps a.on.tick::before{animation:none}
+  .hero-copy > *,.hero-logo,.soon-kicker i,.apps a.on.tick::before{animation:none}
   .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps a,.apps .arr,.browser,.browser .view img,.bento img,.bento .go,.hm-btn,.hm-btn .arr{transition:none}
   .js-in .rise{opacity:1;transform:none;transition:none}
 }
@@ -367,7 +378,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
        (reveal() in the last script below), so it must stay the page's first <header>. install.js wires up #getapp. -->
   <header class="hero">
     <div class="hero-copy">
-      <h1 class="hero-title">ASCoding</h1>
+      <h1 class="hero-title"><span class="hero-logo" aria-hidden="true"></span>ASCoding</h1>
       <!-- "experiments" is the name for the other sites that are on the way; change the word here and in the third tab. -->
       <p class="hero-sub"><b>Engineering</b>, <b>games</b>, <b>productivity</b> &amp; <b>experiments</b>.</p>
       <div class="hero-app">
