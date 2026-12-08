@@ -1109,7 +1109,7 @@
     if (c.swimK > 0.3) c.wetK = Math.min(1, c.wetK + 2 * dt);
     else if (c.rainK > 0.05) c.wetK = Math.min(1, c.wetK + c.rainK * dt / 18);
     else if (c.wetK > 0) c.wetK = Math.max(0, c.wetK - dt / 90);
-    dirt(c, a, dt);
+    dirt(c, a, dt); woundAge(c, dt);
     // ---- the pose ----
     const clipDriven = Rig.actionPose(c, cls, tmpPose), eh = Rig.eatHand(c), wrap = Rig.wraps(a);
     c.eatLK = damp(c.eatLK || 0, eh > 0 ? 1 : 0, 10, dt); c.eatRK = damp(c.eatRK || 0, eh < 0 ? 1 : 0, 10, dt); c.wrapK = damp(c.wrapK || 0, wrap ? 1 : 0, 10, dt);
@@ -2058,6 +2058,7 @@
     b.mat.userData.wet.value = c.wetK;
     if (c.dirt) b.mat.userData.dirt.value.fromArray(c.dirt);
     if (c.band) b.mat.userData.band.value.set(c.band[0], c.band[1]);
+    HK.Body.wounds(b, c);
     // drops falling from wet clothes, hands and hair (close by, and not while still in the water)
     if (c.wetK > 0.2 && near && c.swimK < 0.2 && c.lieK < 0.5) {
       const now = performance.now();
@@ -2267,11 +2268,14 @@
   // is sent, and none of it matters to play.
   const LODGE_N = 5, _lP = V(), _lD = V(), _lA = V(), _lB = V(), _lO = V(), _lX = V(), _lY = V(), _lZ = V(), _lS = V(), _lQ = new THREE.Quaternion();
   // part p's frame into _lX, _lY, _lZ and its origin into _lO: 0 the chest, 1 the hips; then the right upper arm and
-  // forearm (2, 3), the left (4, 5), the right thigh and shin (6, 7), the left (8, 9): the hit capsules' order (c.caps)
+  // forearm (2, 3), the left (4, 5), the right thigh and shin (6, 7), the left (8, 9): the hit capsules' order (c.caps);
+  // and 10 the head. Each frame is the body's left, up and forward as it stands with its arms straight out (the bind
+  // pose, body.js), turned with that part
   function partFrame(c, p) {
     const J = c.J, f = c.fr;
     if (p === 0) { _lX.copy(f.cr).negate(); _lY.copy(f.cu); _lZ.copy(f.cf); _lO.copy(J.chest); return; }
     if (p === 1) { _lX.copy(f.pR).negate(); _lY.copy(f.Ub); _lZ.copy(f.pF); _lO.copy(J.hips); return; }
+    if (p === 10) { _lX.copy(f.hr).negate(); _lY.copy(f.hu); _lZ.copy(f.hf); _lO.copy(J.head); return; }      // (the head: wounds only)
     const arm = p < 6, R = arm ? p < 4 : p < 8, lower = (p & 1) === 1;
     const A = arm ? (R ? J.shR : J.shL) : (R ? J.hjR : J.hjL), M = arm ? (R ? J.elR : J.elL) : (R ? J.knR : J.knL), C = arm ? (R ? J.haR : J.haL) : (R ? J.ftR : J.ftL);
     if (arm) { _lX.copy(f.cr).negate(); _lY.copy(f.cu); _lZ.copy(f.cf); _lS.copy(f.cr); if (!R) _lS.negate(); }
@@ -2325,6 +2329,130 @@
       _mm.makeBasis(_lX, _lD, _lZ).setPosition(_lP.addScaledVector(_lD, -0.43));
       HK.Items.drawAt('arrow', _mm);
     }
+  }
+  // ------------------------------------------------------------------ wounds
+  // A blow that lands leaves a wound where it went in, drawn on the body by its shader (body.js, B.wounds), so it costs
+  // no triangles: blood soaked into the cloth round a slit along the way a blade was going (a sword, an axe or a knife),
+  // round a hole (a spear, an arrow or a thrown weapon) or a ragged patch (a bite), and on bare skin the cut itself with
+  // a little blood round it; with Blood off in Settings, a grey scuff and the tear. Each is kept in the frame of the part
+  // it is on (partFrame), so it moves with the body: o, the point on the part's middle line it is round; n, out from
+  // there to where the blow went in; u, along the cut; a and b, its half width and half length; L, how far out from the
+  // middle line it reaches (through that part's near side, not on into the next). Fresh blood dries darker over most of
+  // a minute (age, in the simulation's time) and a swim washes it to a third (s). At most WOUND_N (the oldest goes); a
+  // blow close by one already there makes that one bigger instead. The browser that decides a hit works out where on
+  // the part it went in (woundAt, from where it struck relative to the one hit, combat.js) and sends that with the
+  // result (net.js), so it is in the same place in every browser; the attacker's own guess is put right by it, or taken
+  // off if the blow didn't land after all. Only the look: nothing else reads them.
+  const WOUND_N = 8;
+  // each part's middle line in its own frame (up the torso and the head, out along each arm, down each leg), and how far
+  // out from it a wound reaches
+  const PAXIS = [[0, 1, 0], [0, 1, 0], [-1, 0, 0], [-1, 0, 0], [1, 0, 0], [1, 0, 0], [0, -1, 0], [0, -1, 0], [0, -1, 0], [0, -1, 0], [0, 1, 0]],
+    PDEEP = [0.26, 0.26, 0.09, 0.085, 0.09, 0.085, 0.125, 0.105, 0.125, 0.105, 0.15];
+  // by what made it (Rig.woundKind's 1 to 7): half width, half length, a cut (1) or a hole (0), how ragged its edge is
+  const WSZ = [null, [0.028, 0.085, 1, 0.5], [0.036, 0.075, 1, 0.55], [0.02, 0.06, 1, 0.45], [0.034, 0.034, 0, 0.5], [0.026, 0.026, 0, 0.45], [0.032, 0.04, 0, 0.5], [0.046, 0.046, 0, 0.9]];
+  const WCLS = { sword: 1, axe: 2, knife: 3, spear: 4 };
+  // what a hit makes (a claim's kind, weapon and heavy): 0 nothing (a fist, or a bow swung or thrown), else 1 to 7,
+  // plus 8 for a heavy blow
+  Rig.woundKind = (kind, w, heavy) => {
+    const bl = WCLS[w && HK.ITEMS[w] ? Rig.clsOf(w) : ''] || 0;
+    const k = kind === 'arrow' ? 5 : kind === 'bite' ? 7 : kind === 'thrown' ? (bl ? 6 : 0) : bl;
+    return k ? k + (heavy ? 8 : 0) : 0;
+  };
+  // where on c a blow at (px, py, pz), going (dx, dy, dz), went in: [part, x, y, z, and the way it was going x, y, z] in
+  // that part's frame, to the centimetre (it is sent like that), or null if it is nowhere near
+  Rig.woundAt = function (c, px, py, pz, dx, dy, dz) {
+    if (!c || !c.J || !c.caps || !c.fr) return null;
+    _lP.set(px, py, pz); _lD.set(dx || 0, dy || 0, dz || 0);
+    if (_lD.lengthSq() > 1e-8) _lD.normalize();
+    let best = -1, bd = 1e9;
+    for (let i = 0; i < c.caps.length; i++) {
+      const cp = c.caps[i];
+      _lB.subVectors(cp[1], cp[0]);
+      const l2 = _lB.lengthSq(), t = l2 > 1e-8 ? clamp(_lA.subVectors(_lP, cp[0]).dot(_lB) / l2, 0, 1) : 0;
+      const d = _lA.copy(cp[0]).addScaledVector(_lB, t).distanceTo(_lP) - cp[2];
+      if (d < bd) { bd = d; best = i; }
+    }
+    if (best < 0 || bd > 0.4) return null;
+    const part = best === 0 ? 10 : best === 1 ? (_lA.subVectors(_lP, c.J.hips).dot(c.fr.Ub) < 0.15 ? 1 : 0) : best;
+    partFrame(c, part);
+    _lA.subVectors(_lP, _lO);
+    const r = v => Math.round(v * 100) / 100;
+    return [part, r(_lA.dot(_lX)), r(_lA.dot(_lY)), r(_lA.dot(_lZ)), r(_lD.dot(_lX)), r(_lD.dot(_lY)), r(_lD.dot(_lZ))];
+  };
+  // put the wound key made (rec from woundAt, wk from woundKind) on c, or put right the one it already made
+  Rig.wound = function (c, key, rec, wk) {
+    const z = WSZ[wk & 7], part = rec && rec[0], ax = PAXIS[part];
+    if (!c || !z || !ax) return;
+    const W = c.wounds || (c.wounds = []);
+    const px = rec[1], py = rec[2], pz = rec[3], dx = rec[4], dy = rec[5], dz = rec[6], hv = wk & 8 ? 1.25 : 1;
+    // round the point on the middle line nearest where it went in; out from there toward it (or, struck right at the
+    // middle, toward where the blow came from)
+    const al = px * ax[0] + py * ax[1] + pz * ax[2], o = [ax[0] * al, ax[1] * al, ax[2] * al];
+    let nx = px - o[0], ny = py - o[1], nz = pz - o[2], nl = Math.hypot(nx, ny, nz);
+    if (nl < 0.02) {
+      const da = dx * ax[0] + dy * ax[1] + dz * ax[2];
+      nx = da * ax[0] - dx; ny = da * ax[1] - dy; nz = da * ax[2] - dz; nl = Math.hypot(nx, ny, nz);
+      if (nl < 1e-3) { nx = 0; ny = 0; nz = 1; nl = 1; }      // (straight along it: the front)
+    }
+    nx /= nl; ny /= nl; nz /= nl;
+    // along the cut: the way the blow was going, across the body there (for a hole, or a blow straight in, along the part)
+    const dn = dx * nx + dy * ny + dz * nz;
+    let ux = dx - dn * nx, uy = dy - dn * ny, uz = dz - dn * nz, ul = Math.hypot(ux, uy, uz), cut = z[2];
+    if (ul < 0.3) {
+      cut = 0;
+      const an = ax[0] * nx + ax[1] * ny + ax[2] * nz;
+      ux = ax[0] - an * nx; uy = ax[1] - an * ny; uz = ax[2] - an * nz; ul = Math.hypot(ux, uy, uz) || 1;
+    }
+    ux /= ul; uy /= ul; uz /= ul;
+    const a = z[0] * hv, b = (cut ? z[1] : z[0]) * hv, head = part === 10 ? 0.45 : 1;
+    // (the same blow again: its own guess, put right by the result, net.js)
+    const near = q => q.part === part && Math.hypot(q.o[0] - o[0], q.o[1] - o[1], q.o[2] - o[2]) < 0.05 && q.n[0] * nx + q.n[1] * ny + q.n[2] * nz > 0.75;
+    let w = null;
+    for (let i = 0; i < W.length; i++) if (W[i].keys.indexOf(key) >= 0) { w = W[i]; break; }
+    // (a guess that went into a wound close by stays in it if where it really went in is close by too; else it comes
+    // out of it, to be put where it went in)
+    if (w && w.keys.length > 1) {
+      if (near(w)) return;
+      w.keys.splice(w.keys.indexOf(key), 1); w = null;
+    }
+    if (!w) {
+      // close by one already there, on the same side: that one gets bigger
+      for (let i = 0; i < W.length; i++) {
+        const q = W[i];
+        if (near(q)) {
+          q.keys.push(key); q.a = Math.min(q.a * 1.15, q.a0 * 1.6); q.b = Math.min(q.b * 1.15, q.b0 * 1.6); q.age = 0; q.s = 1;
+          return;
+        }
+      }
+      if (W.length >= WOUND_N) W.shift();
+      // (its ragged edge from the blow's own name, so it is the same in every browser)
+      let h = 7;
+      for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 9973;
+      w = { keys: [key], age: 0, s: 1, no: h % 10 };
+      W.push(w);
+    }
+    w.part = part; w.o = o; w.n = [nx, ny, nz]; w.u = [ux, uy, uz]; w.cut = cut;
+    w.a = w.a0 = a * head; w.b = w.b0 = b * head; w.L = PDEEP[part]; w.rag = z[3];
+    c.woundsV = (c.woundsV || 0) + 1;
+  };
+  // the attacker's guess that a blow landed was wrong (key): its wound comes off
+  Rig.unwound = function (c, key) {
+    const W = c && c.wounds;
+    if (!W) return;
+    for (let i = 0; i < W.length; i++) {
+      const k = W[i].keys.indexOf(key);
+      if (k < 0) continue;
+      W[i].keys.splice(k, 1);
+      if (!W[i].keys.length) W.splice(i, 1);
+      c.woundsV = (c.woundsV || 0) + 1;
+      return;
+    }
+  };
+  // fresh blood dries; a swim washes it out
+  function woundAge(c, dt) {
+    const W = c.wounds;
+    if (!W) return;
+    for (let i = 0; i < W.length; i++) { const w = W[i]; w.age += dt; if (c.swimK > 0.5 && w.s > 0.35) w.s = Math.max(0.35, w.s - dt / 10); }
   }
   // cm: what is carried (each drawn whole); empty: the sword or knife in hand, whose scabbard or sheath is drawn alone
   function carried(c, cm, empty) {

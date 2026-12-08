@@ -1273,6 +1273,10 @@
     // (headwear woven cloth, but a wool cap knitted)
     for (let i = 0; i < n; i++) { const k = b.reg[i] === WEAR && L.wear === 3 ? 3 : STUFF[b.reg[i]]; if (k) cl[i * 4 + k - 1] = 1; cl[i * 4 + 3] = b.gar[i]; }
     g.setAttribute('cloth', new THREE.BufferAttribute(cl, 4));
+    // how a wound shows on each corner (WNDR, by region)
+    const wn = new Float32Array(n);
+    for (let i = 0; i < n; i++) wn[i] = WNDR[b.reg[i]] || 0;
+    g.setAttribute('wnd', new THREE.BufferAttribute(wn, 1));
     g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(b.bi), 4));
     g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(b.bw), 4));
     g.setIndex(b.idx);
@@ -1297,6 +1301,9 @@
   // leather a little less, skin about half, hair a little; the eyes, lips, brows, stubble and metal hardly or not at all
   // (so a face stays a face)
   const DIRTR = [0.45, 0.9, 0.9, 1, 1, 0.7, 0.25, 0, 0, 0, 0, 0.15, 0, 0.9, 0.85, 0.8, 1, 0, 0, 0.8];
+  // how a wound shows on each region (same order; WOUND_GLSL): 1 cloth, which the blood soaks into round the slit,
+  // leather less; 2 skin, the cut itself; 0 not at all (hair, the eyes, lips, brows, stubble and metal)
+  const WNDR = [2, 1, 1, 1, 0.45, 0.35, 0, 0, 0, 0, 0, 0, 0, 1, 0.75, 1, 0.9, 0, 2, 1];
   // The dirt's splotches come from HK.noise3 (core.js), laid through the body in its bind pose, so they stay put on the
   // body as it moves: its r says where dirt lands first, its g lighter and darker dirt.
   // the finer of the dirt's two layers of splotches (a second look into the noise): not on Fast (main.js)
@@ -1311,6 +1318,46 @@
   // laid so far show, the last one up to where its end has got to round the arm. Off-white linen with frayed edges and a
   // little blood come through on the outside of the arm (where, from the contender's own place in the noise); matt
   // (hkBand); dirt and a soaking go on it as on the rest of the arm.
+  // Wounds (rig.js's c.wounds, set by B.wounds). Each is round a point in the bind pose (uWnd[4i].xyz) and reaches out
+  // from it the way the blow went in (uWnd[4i+1].xyz, as far as its .w), over an ellipse of half width uWnd[4i].w
+  // across the cut and half length uWnd[4i+2].w along it (uWnd[4i+2].xyz), its edge made ragged by the noise. uWnd[4i+3]
+  // is how fresh it is (1 just made, 0 dried), how strong (a swim washes it out), whether it is a cut (1) or a hole, and
+  // its own place in the noise plus, in the fraction, how ragged. On cloth (vWnd up to 1; leather takes it less) the
+  // blood soaks in round a dark slit or hole, letting mostly red through and thick in the middle, so it shows on a light
+  // shirt and a dark tunic alike; on skin (vWnd 2) it is a thin red cut with a little blood round it. With Blood off in
+  // Settings (uBlood 0): a grey scuff round the tear on cloth, and nothing on skin. Fresh blood is a brighter red, drying
+  // to a dark brown. (Nothing shows more than 1.6 times its size out from its middle, even with the ragged edge, so
+  // everywhere else skips the noise: a body covered in wounds costs little more to draw.)
+  const WOUND_GLSL = ['if (uWndN > 0.5 && vWnd > 0.01) {',
+    '  bool wSk = vWnd > 1.5;',
+    '  float wS = 0.0, wC = 0.0, wF = 0.0;',
+    '  for (int i = 0; i < 8; i++) {',
+    '    if (float(i) >= uWndN) break;',
+    '    vec4 wA = uWnd[i * 4], wN = uWnd[i * 4 + 1], wU = uWnd[i * 4 + 2], wK = uWnd[i * 4 + 3];',
+    '    vec3 wr = vBP - wA.xyz; float wh = dot(wr, wN.xyz);',
+    '    if (wh < -0.01 || wh > wN.w) continue;',
+    '    vec3 wq = wr - wh * wN.xyz; float wx = dot(wq, wU.xyz), wy = length(wq - wx * wU.xyz);',
+    '    float wb = length(vec2(wx / wU.w, wy / wA.w));',
+    '    if (wb > 1.6) continue;',
+    '    vec3 wo = floor(wK.w) * vec3(0.37, 0.61, 0.17);',
+    '    float wn = 0.6 * texture(uDirtN, vBP * 13.0 + wo).r + 0.4 * texture(uDirtN, vBP * 37.0 - wo.zxy).r;',
+    '    float we = wb * (wSk ? 1.8 : 1.0) + (wn - 0.5) * fract(wK.w) * 1.2;',
+    '    float ws = wK.y * smoothstep(1.0, 0.5, we);',
+    '    float wc = wK.y * (wK.z > 0.5 ? smoothstep(wSk ? 0.0035 : 0.0055, wSk ? 0.0012 : 0.0022, wy) * smoothstep(0.85, 0.55, abs(wx) / wU.w) : smoothstep(0.009, 0.005, length(wq)));',
+    '    wS = max(wS, ws); wC = max(wC, wc); wF = max(wF, ws * wK.x);',
+    '  }',
+    '  if (wS + wC > 0.002) {',
+    '    float wFr = clamp(wF / max(wS, 0.001), 0.0, 1.0), wCl = wSk ? 0.0 : min(vWnd, 1.0);',
+    '    if (uBlood > 0.5) {',
+    '      vec3 wT = mix(vec3(0.5, 0.15, 0.11), vec3(0.75, 0.08, 0.06), wFr), wB = mix(vec3(0.075, 0.02, 0.015), vec3(0.2, 0.012, 0.01), wFr);',
+    '      if (wSk) { diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * wT, 0.6 * wS); diffuseColor.rgb = mix(diffuseColor.rgb, wB, 0.85 * wC); }',
+    '      else { diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb * wT, wB, 0.3 + 0.4 * smoothstep(0.4, 1.0, wS)), wS * wCl); diffuseColor.rgb = mix(diffuseColor.rgb, wB * 0.35, 0.85 * wC * wCl); }',
+    '    } else if (!wSk) {',
+    '      diffuseColor.rgb *= 1.0 - 0.28 * wS * wCl;',
+    '      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.025, 0.023, 0.021), 0.8 * wC * wCl);',
+    '    }',
+    '  }',
+    '}'].join('\n');
   const BAND_GLSL = ['if (uBand.x + uBand.y > 0.001) {',
     '  float bAx = abs(vBP.x), bAmt = vBP.x > 0.0 ? uBand.x : uBand.y;',
     '  vec2 bQ = vec2(vBP.z, vBP.y - 1.44);',
@@ -1627,6 +1674,9 @@
     // the flash when hit (B.hit sets it): x a warm glow strongest round the edges, y a brightening in the body's own
     // colours (so a hit lights a contender up instead of washing their clothes grey)
     m.userData.hit = { value: new THREE.Vector2() };
+    // the wounds (B.wounds): four numbers each for at most eight (WOUND_GLSL), and how many there are
+    m.userData.wnd = { value: Array.from({ length: 32 }, () => new THREE.Vector4()) };
+    m.userData.wndN = { value: 0 };
     m.onBeforeCompile = sh => {
       sh.uniforms.uRim = B.rim;
       if (wrapChunk == null && THREE.ShaderChunk && THREE.ShaderChunk.lights_lambert_pars_fragment) {
@@ -1634,12 +1684,13 @@
           .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); float wk = uWet * vWet; reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * ( vShine.x * ( 1.0 - 0.8 * max( hkDirt, hkBand ) ) + 0.3 * wk ) * pow( max( dot( geometryNormal, hv ), 1e-4 ), max( mix( vShine.y, 22.0, wk ), 1.0 ) ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
       }
       sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: HK.noise3() }; sh.uniforms.uDirtFine = B.dirtU; sh.uniforms.uBand = m.userData.band; sh.uniforms.uBend = m.userData.bend; sh.uniforms.uClothOn = B.clothU; sh.uniforms.uHit = m.userData.hit;
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nattribute vec4 cloth;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying vec4 vCloth;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position; vCloth = cloth;');
+      sh.uniforms.uWnd = m.userData.wnd; sh.uniforms.uWndN = m.userData.wndN; sh.uniforms.uBlood = B.bloodU;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nattribute vec4 cloth;\nattribute float wnd;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying vec4 vCloth;\nvarying float vWnd;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position; vCloth = cloth; vWnd = wnd;');
       // the dirt: once a spot is dirty enough it is covered, splotch by splotch as the noise allows, in the colour of
       // whichever kind of dirt it mostly is (lighter and darker by the noise's g), and its shine goes (hkDirt, which the
       // highlight above reads); then the soaking darkens dirt and all
-      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nuniform vec2 uBand;\nuniform vec2 uHit;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nfloat hkDirt = 0.0;\nfloat hkBand = 0.0;\n' + DIRT_GLSL + '\n' + CLOTH_GLSL)
+      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nuniform vec2 uBand;\nuniform vec2 uHit;\nuniform vec4 uWnd[32];\nuniform float uWndN;\nuniform float uBlood;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying float vWnd;\nfloat hkDirt = 0.0;\nfloat hkBand = 0.0;\n' + DIRT_GLSL + '\n' + CLOTH_GLSL)
         .replace('#include <color_fragment>', ['#include <color_fragment>',
           // the cloth's detail (the slopes across the screen are taken here, outside any branch, where they are always right)
           'vec3 clPx = dFdx(vBP), clPy = dFdy(vBP), clSx = dFdx(-vViewPosition), clSy = dFdy(-vViewPosition);',
@@ -1657,7 +1708,7 @@
           '    vec3 dc = (hkMud * kk.x + hkEarth * kk.y + hkDust * kk.z) / k * (0.7 + 0.6 * n1.g);',
           '    diffuseColor.rgb = mix(diffuseColor.rgb, dc, max(0.25 * smoothstep(0.0, 0.8, k), 0.9 * hkDirt));',
           '  }',
-          '}',
+          '}', WOUND_GLSL,
           '{ diffuseColor.rgb *= 1.0 - 0.42 * uWet * vWet; }'].join('\n'));
       if (wrapChunk) f = f.replace('#include <lights_lambert_pars_fragment>', wrapChunk);
       f = f.replace('#include <normal_fragment_maps>', ['#include <normal_fragment_maps>',
@@ -1730,6 +1781,26 @@
   };
   // shared with the animals (fauna.js)
   B.Builder = Builder; B.material = material;
+  // ---- the wounds (rig.js's c.wounds) into this body's shader (WOUND_GLSL): for each, where it is round in the bind pose
+  // (its part's joint there, BIND, plus its own point: each part's frame in rig.js is the bind pose's left, up and
+  // forward turned with that part), which way the blow went in, along the cut, and how fresh and strong it is. Blood
+  // off in Settings, the shader draws scuffs instead (bloodU)
+  const WBONE = [CHEST, HIPS, UPR, FOR, UPL, FOL, THR, SHR, THL, SHL, HEAD];
+  B.bloodU = { value: 1 };
+  B.wounds = function (body, c) {
+    const W = c.wounds, u = body.mat.userData, n = W ? Math.min(W.length, 8) : 0;
+    u.wndN.value = n;
+    if (!n) return;
+    B.bloodU.value = HK.settings.blood ? 1 : 0;
+    const A = u.wnd.value;
+    for (let i = 0; i < n; i++) {
+      const w = W[i], p = BIND[WBONE[w.part]];
+      A[i * 4].set(p[0] + w.o[0], p[1] + w.o[1], p[2] + w.o[2], w.a);
+      A[i * 4 + 1].set(w.n[0], w.n[1], w.n[2], w.L);
+      A[i * 4 + 2].set(w.u[0], w.u[1], w.u[2], w.b);
+      A[i * 4 + 3].set(clamp(1 - w.age / 45, 0, 1), w.s, w.cut, w.no + w.rag);
+    }
+  };
   // the flash when hit, from the hit's flashK (1 at the blow, falling to 0 over about a tenth of a second): a warm glow
   // round the edges for the first couple of frames, then the body's own colours brighter for a moment. With the
   // "Flash when hit" setting off it is kept faint. B.FLASH is here for tuning.

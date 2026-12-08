@@ -387,6 +387,12 @@
         } else showOutcome(out, e[6], e[7], e[8], e[9], e[10], e[11]);
         // (an arrow that hit stays in them: rig.js; the shooter's browser already has it, from its guess)
         if (out === 'hit' && e[12] === 1 && tgt) HK.Rig.lodge(tgt, e[3] + ':' + e[4], e[6], e[7], e[8], e[9], e[10], e[11]);
+        // (the wound it left, where their browser says it went in, in place of the attacker's own guess; or the guess
+        // taken off again if it didn't land: rig.js)
+        if (tgt) {
+          if (out === 'hit' && e.length >= 21) HK.Rig.wound(tgt, e[2] + ':' + key, e.slice(13, 20), e[20]);
+          else if (out !== 'hit') HK.Rig.unwound(tgt, e[2] + ':' + key);
+        }
         if (tgt && !tgt.owned) {
           // (the result doesn't say how hard it was, so the attacker's weapon stands in for the damage; an arrow or a
           // thrown weapon, with the attacker no longer swinging, counts as a middling blow)
