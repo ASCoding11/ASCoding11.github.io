@@ -486,36 +486,78 @@
   // ------------------------------------------------------------------ the head (built round its own centre, then scaled and placed)
   const HR = [0.094, 0.122, 0.106], EX = 0.0365, EY = 0.014;
   const gs = (a, b, s) => Math.exp(-(a * a + b * b) / (s * s));
-  const jawK = (y, F) => y < 0 ? 1 - F.jaw * Math.pow(Math.min(1, -y / 0.122), 1.5) : 1;
+  // Head shapes (the menu's Head; B.look gives each face one, F.shape). Each is a few numbers the head below is shaped by:
+  //   wide   the whole head's width
+  //   jaw    how much narrower it gets from the ears down to the chin, and jawP where (1: evenly all the way down, 2 and
+  //          more: staying wide past the mouth and turning in under it)
+  //   sq     squaring off the jaw's corners (0 round as an egg, 1 the jaw as square as it can go), sqN how sharply
+  //   chinY  the face this much longer (or shorter) below the nose, and crown the head this much taller above the brow
+  //   chin   how far the chin comes forward and chinW how wide it is; cheek the cheekbones; full soft, round cheeks
+  //          (less than 0: hollow under the cheekbones); ridge the brow over the eyes and sock how deep the eyes sit
+  //   nose   the nose's size
+  const HEADS = [
+    { wide: 1, jaw: 0.3, jawP: 1.5, sq: 0, sqN: 3, chinY: 0, crown: 0, chin: 0.009, chinW: 1, cheek: 0.004, full: 0, ridge: 0.005, sock: 0.0085, nose: 1.02 },               // oval
+    { wide: 1.04, jaw: 0.18, jawP: 2, sq: 0.9, sqN: 3.5, chinY: 0.06, crown: -0.06, chin: 0.009, chinW: 1.6, cheek: 0.004, full: 0, ridge: 0.008, sock: 0.0095, nose: 1.06 },   // square
+    { wide: 1.08, jaw: 0.16, jawP: 1.3, sq: 0.15, sqN: 2.6, chinY: -0.16, crown: -0.12, chin: 0.005, chinW: 1.3, cheek: 0.003, full: 0.007, ridge: 0.003, sock: 0.007, nose: 0.9 },   // round
+    { wide: 0.93, jaw: 0.24, jawP: 1.6, sq: 0.1, sqN: 3, chinY: 0.3, crown: 0.12, chin: 0.011, chinW: 0.85, cheek: 0.003, full: -0.002, ridge: 0.006, sock: 0.009, nose: 1.1 },   // narrow
+    { wide: 1.05, jaw: 0.5, jawP: 1.25, sq: 0, sqN: 3, chinY: 0.08, crown: 0.04, chin: 0.011, chinW: 0.7, cheek: 0.005, full: 0, ridge: 0.004, sock: 0.008, nose: 0.96 },      // heart
+    { wide: 1.02, jaw: 0.2, jawP: 2, sq: 0.5, sqN: 3, chinY: 0.1, crown: -0.02, chin: 0.014, chinW: 1.35, cheek: 0.01, full: -0.006, ridge: 0.014, sock: 0.012, nose: 1.2 }  // rugged
+  ];
+  // how much wider the head is made at each height (below the middle: narrower toward the chin, squared off at the jaw's
+  // corners). A function of the height alone, so faceZ can undo it.
+  const jawK = (y, F) => {
+    let k = F.wide;
+    if (y < 0) {
+      const t = Math.min(1, -y / 0.122);
+      k *= 1 - F.jaw * Math.pow(t, F.jawP);
+      if (F.sq) k *= 1 + F.sq * (Math.pow(Math.max(1e-4, 1 - Math.pow(t, F.sqN)), 1 / F.sqN) / Math.sqrt(Math.max(1e-4, 1 - t * t)) - 1);
+    }
+    return k;
+  };
+  // the face longer below the nose and the crown taller above the brow: the shaped head's heights from the round one's,
+  // smoothly (no crease where the stretching starts), and back again
+  const ramp = d => d <= 0 ? 0 : d < 0.03 ? d * d / 0.06 : d - 0.015;
+  const fy = (y, F) => y + F.crown * ramp(y - 0.056) - F.chinY * ramp(-0.045 - y);
+  const fyInv = (y, F) => { let b = y; for (let i = 0; i < 6; i++) b = y - F.crown * ramp(b - 0.056) + F.chinY * ramp(-0.045 - b); return b; };
+  // (behind the jaw, where the neck goes in, the head narrows no more than an oval one does, so a narrow jaw doesn't
+  // leave the neck showing beside it. Only the sides and back: faceZ's points on the face get jawK as it is.)
+  const jawX = (y, z, F) => {
+    const k = jawK(y, F);
+    if (y >= 0 || z > 0.05) return k;
+    const kb = Math.max(k, F.wide * (1 - 0.3 * Math.pow(Math.min(1, -y / 0.122), 1.5)));
+    return kb + (k - kb) * smooth(-0.04, 0.05, z);
+  };
   function shapeHead(p, F) {
     let x = p[0], y = p[1], z = p[2];
+    x *= jawX(y, z, F);
     // (below the middle: narrower at the jaw; behind, tucked in toward the neck with no step at ear height; in front the
     // jaw comes forward under the face, so the mouth and chin stand out in profile instead of the face sloping away
     // under the nose like the bottom of an egg)
     if (y < 0) {
-      const k = Math.min(1, -y / 0.122); x *= jawK(y, F);
+      const k = Math.min(1, -y / 0.122);
       if (z < 0) z *= (1 - 0.36 * k) * (1 + 0.05 * smooth(0.22, 0, k));
       else { const t = Math.max(0, (k - 0.25) / 0.75); z *= (1 - 0.1 * k * k) * (1 + 0.95 * Math.pow(t, 2.2)); }
     }
     else if (z < 0) z *= 1 + 0.05 * (1 - y / 0.122);                                          // a little more skull behind
     if (z > 0) {
-      const ax = Math.abs(x);
+      const ax = Math.abs(x), cw = 0.0008 * F.chinW * F.chinW;
       z *= 0.94;
-      z -= 0.0085 * gs(ax - EX * F.gap, y - EY, 0.021);                                       // eye sockets
-      z += 0.005 * Math.exp(-(x * x) / 0.0034 - ((y - 0.046) * (y - 0.046)) / 0.00018);       // brow
+      z -= F.sock * gs(ax - EX * F.gap, y - EY, 0.021);                                       // eye sockets
+      z += F.ridge * Math.exp(-(x * x) / 0.0034 - ((y - 0.046) * (y - 0.046)) / 0.00018);     // brow
       z += F.cheek * gs(ax - 0.05, y + 0.022, 0.023);                                         // cheekbones
+      z += F.full * gs(ax - 0.05, y + 0.05, 0.026);                                           // full (or hollow) cheeks
       z += 0.0045 * Math.exp(-(x * x) / 0.00008) * smooth(0.03, 0.012, y) * smooth(-0.03, -0.012, y);   // the bridge of the nose
-      z += F.chin * Math.exp(-(x * x) / 0.0008 - ((y + 0.101) * (y + 0.101)) / 0.00025);      // chin
-      z -= 0.0025 * Math.exp(-(x * x) / 0.0006 - ((y + 0.08) * (y + 0.08)) / 0.00008);         // the dip above it
+      z += F.chin * Math.exp(-(x * x) / cw - ((y + 0.101) * (y + 0.101)) / 0.00025);          // chin
+      z -= 0.0025 * Math.exp(-(x * x) / (cw * 0.75) - ((y + 0.08) * (y + 0.08)) / 0.00008);   // the dip above it
       z += 0.003 * Math.exp(-(x * x) / 0.001 - ((y + 0.055) * (y + 0.055)) / 0.0005);         // the mouth sits forward a little
     }
-    p[0] = x; p[1] = y; p[2] = z;
+    p[0] = x; p[1] = fy(y, F); p[2] = z;
   }
   // how far forward the face is at (x, y): for seating the eyes, nose and mouth on it
   const _fp = [0, 0, 0];
   function faceZ(x, y, F) {
-    const x0 = x / jawK(y, F), s = 1 - (x0 / HR[0]) * (x0 / HR[0]) - (y / HR[1]) * (y / HR[1]);
-    _fp[0] = x0; _fp[1] = y; _fp[2] = HR[2] * Math.sqrt(Math.max(0.02, s));
+    const y0 = fyInv(y, F), x0 = x / jawK(y0, F), s = 1 - (x0 / HR[0]) * (x0 / HR[0]) - (y0 / HR[1]) * (y0 / HR[1]);
+    _fp[0] = x0; _fp[1] = y0; _fp[2] = HR[2] * Math.sqrt(Math.max(0.02, s));
     shapeHead(_fp, F);
     return _fp[2];
   }
@@ -537,19 +579,20 @@
     const h = new Builder(), W = [[HEAD, 1]], F = L.face, sd = L.seed;
     // the mouth's line, its half width, and the jaw: for the mouth opening (morph target 1) everything below the mouth
     // turns down a little about a hinge behind and level with it, so the chin drops and hardly moves back
-    const MY = -0.059, wm = 0.0218 * F.mouth, JH = [-0.06, -0.05], JA = 0.1, jc = Math.cos(JA) - 1, js = Math.sin(JA);
+    const MY = fy(-0.059, F), wm = 0.0218 * F.mouth, JH = [fy(-0.06, F), -0.05], JA = 0.1, jc = Math.cos(JA) - 1, js = Math.sin(JA);
     const jawD = (p, w) => { const Y = p[1] - JH[0], Z = p[2] - JH[1]; return [0, (Y * jc - Z * js) * w, (Y * js + Z * jc) * w]; };
     let m0 = 0, m1 = 0;
+    const y086 = fy(-0.086, F), y118 = fy(-0.118, F);
     // ---- the head itself, with painted shade: darker eye sockets and under the jaw, flushed cheeks
     h.blob([0, 0, 0], HR, q ? 20 : 10, q ? 30 : 14, SKIN, W, p => {
       shapeHead(p, F);
       const ax = Math.abs(p[0]);
-      let t = 1 - 0.2 * smooth(-0.086, -0.118, p[1]);
+      let t = 1 - 0.2 * smooth(y086, y118, p[1]);
       if (p[2] > 0) { t -= 0.1 * gs(ax - EX * F.gap, p[1] - EY - 0.004, 0.021); h.cw = 0.7 * gs(ax - 0.052, p[1] + 0.03, 0.024); }
       h.ct = t;
     });
     if (q) {
-      for (let sg = -1; sg <= 1; sg += 2) h.blob([sg * 0.0905, -0.005, -0.012], [0.0065, 0.021, 0.013], 6, 8, SKIN, W, (p, dx, dy, dz) => { h.cw = 0.25; h.ct = dz > 0.3 ? 0.86 : 1; });
+      for (let sg = -1; sg <= 1; sg += 2) h.blob([sg * 0.0907 * jawK(-0.005, F), -0.005, -0.012], [0.0065, 0.021, 0.013], 6, 8, SKIN, W, (p, dx, dy, dz) => { h.cw = 0.25; h.ct = dz > 0.3 ? 0.86 : 1; });
       // nose: narrow at the bridge, wider at the nostrils
       const nz = faceZ(0, -0.028, F);
       h.blob([0, -0.028, nz - 0.003], [0.0138 * F.nose, 0.024, 0.024 * F.nose], 8, 10, SKIN, W, (p, dx, dy) => { if (dy > 0) { const k = 1 - 0.62 * dy; p[0] *= k * 0.8; p[2] *= k; } else { p[0] *= 1 + 0.16 * -dy; if (dy < -0.55) p[1] = -0.55 * 0.024 - (-dy - 0.55) * 0.006; } h.cw = 0.14; h.ct = dy < -0.55 ? 0.8 : 1; });
@@ -752,7 +795,7 @@
       }
       for (const c of curls) { const rr = 0.0148 + 0.006 * c[3]; h.blob([c[0], c[1], c[2]], [rr, rr, rr], 4, 7, HAIR, W, (p2, dx2, dy2) => { h.ct = 0.84 + 0.2 * c[3] + 0.1 * dy2; }); }
       if (q && S.tufts) for (const t of S.tufts) h.blob([t[0], t[1], t[2]], [t[3], t[4], t[5]], 5, 8, HAIR, W, (p, dx, dy) => { h.ct = 0.9 + 0.2 * dy; });
-      if (S.knot) { h.blob([0, 0.112, -0.064], [0.041, 0.039, 0.041], q ? 7 : 4, q ? 9 : 6, HAIR, W, (p, dx, dy) => { h.ct = 0.9 + 0.2 * dy; }); if (q) h.tube([[[0, 0.088, -0.052], [0.027, 0, 0.004], [0, 0.006, 0.026], SCARF, W], [[0, 0.096, -0.056], [0.027, 0, 0.004], [0, 0.006, 0.026], SCARF, W]], 8, 2); }
+      if (S.knot) { h.blob([0, fy(0.112, F), -0.064], [0.041, 0.039, 0.041], q ? 7 : 4, q ? 9 : 6, HAIR, W, (p, dx, dy) => { h.ct = 0.9 + 0.2 * dy; }); if (q) h.tube([[[0, fy(0.088, F), -0.052], [0.027, 0, 0.004], [0, 0.006, 0.026], SCARF, W], [[0, fy(0.096, F), -0.056], [0.027, 0, 0.004], [0, 0.006, 0.026], SCARF, W]], 8, 2); }
       if (S.tail) {
         h.tube([[[0, 0.052, -0.108], [0.027, 0, 0], [0, 0.027, 0], HAIR, W], [[0, 0.03, -0.146], [0.032, 0, 0], [0, 0.03, 0.012], HAIR, W, false, 1.1], [[0, -0.06, -0.17], [0.027, 0, 0], [0, 0.008, 0.026], HAIR, W], [[0, -0.15, -0.166], [0.016, 0, 0], [0, 0.004, 0.016], HAIR, W, false, 0.9], [[0, -0.19, -0.158], [0.004, 0, 0], [0, 0.001, 0.004], HAIR, W, false, 0.8]], q ? 8 : 5, 2);
         if (q) h.tube([[[0, 0.047, -0.116], [0.031, 0, 0], [0, 0.03, 0.006], SCARF, W], [[0, 0.04, -0.128], [0.031, 0, 0], [0, 0.03, 0.006], SCARF, W]], 8, 2);
@@ -760,20 +803,20 @@
     }
     // ---- beard: 1 stubble, 2 full, 3 goatee
     if (L.beard) {
-      const stub = L.beard === 1, goat = L.beard === 3, th0 = stub ? 0.0028 : 0.0105;
+      const stub = L.beard === 1, goat = L.beard === 3, th0 = stub ? 0.0028 : 0.0105, y090 = fy(-0.09, F);
       h.blob([0, 0, 0], HR, q ? 20 : 10, q ? 30 : 14, stub ? STUB : HAIR, W, (p, dx, dy, dz) => {
         shapeHead(p, F);
         const ax = Math.abs(p[0]), y = p[1];
         const line = -0.052 + 0.03 * smooth(0.028, 0.086, ax);                                        // from the mouth's corner up toward the ear
         let on = clamp((line + 0.01 - y) / 0.024, 0, 1) * clamp((p[2] + 0.052) / 0.04, 0, 1);
         if (goat) on *= clamp((0.05 - ax) / 0.022, 0, 1);
-        on *= 1 - smooth(0.03, 0.017, ax) * smooth(-0.078, -0.07, y) * smooth(-0.04, -0.048, y);       // the lips stay clear
+        on *= 1 - smooth(0.03, 0.017, ax) * smooth(fy(-0.078, F), fy(-0.07, F), y) * smooth(-0.04, -0.048, y);       // the lips stay clear
         const n1 = HK.vnoise(dx * 6 + sd, dy * 6 + dz * 3, 3);
         const t = -0.006 + (th0 * (1 + (stub ? 0 : 0.45 * n1)) + 0.006) * on;
-        p[0] += dx * t; p[1] += dy * t * (y < -0.09 && !stub ? 1.25 : 1); p[2] += dz * t;
+        p[0] += dx * t; p[1] += dy * t * (y < y090 && !stub ? 1.25 : 1); p[2] += dz * t;
         h.ct = 0.8 + 0.14 * n1 + 0.1 * on;
       });
-      if (q && !stub) for (let sg = -1; sg <= 1; sg += 2) h.blob([sg * 0.0125, -0.0495, faceZ(0.0125, -0.0495, F) + 0.0015], [0.0155, 0.0058, 0.0065], 4, 7, HAIR, W);
+      if (q && !stub) for (let sg = -1; sg <= 1; sg += 2) { const my = fy(-0.0495, F); h.blob([sg * 0.0125, my, faceZ(0.0125, my, F) + 0.0015], [0.0155, 0.0058, 0.0065], 4, 7, HAIR, W); }
     }
     // the jaw, for the mouth opening: the face below the mouth (and a beard on it) goes down with it, fading out toward
     // the ears and the back (the lips and teeth have theirs already)
@@ -1535,11 +1578,19 @@
     r = (r + (l - r) * k) * 0.86; g = (g + (l - g) * k) * 0.86; b = (b + (l - b) * k) * 0.86;
     return col((Math.round(r) << 16) | (Math.round(g) << 8) | Math.round(b));
   }
-  // A look drawn from a seed (a bot's comes from its id), with any of the hair, its colour, the skin, the beard and the
-  // clothes picked by hand instead (the player's own, from the menu's Your look): pick = { s: seed, h, c, k, b, o },
-  // -1 for "as the seed has it". The seed's numbers are drawn in the same order either way, so a bot looks as it
-  // always has.
-  B.CHOICES = { h: HAIRS.length, c: HAIRC.length, k: SKINS.length, b: 4, o: 3 };
+  // the face given head shape i (HEADS): the shape's numbers, keeping a little of the face's own jaw, chin, cheekbones
+  // and nose (and its own width, wj), so two people with the same shape still look like two people
+  function headShape(F, i, wj) {
+    const P = HEADS[i], j = 0.35;
+    F.jaw = P.jaw + j * (F.jaw - 0.3); F.chin = P.chin + j * (F.chin - 0.009); F.cheek = Math.max(0, P.cheek + j * (F.cheek - 0.004)); F.nose = P.nose + j * (F.nose - 1.02);
+    F.wide = P.wide * (1 + 0.03 * (wj - 0.5)); F.jawP = P.jawP; F.sq = P.sq; F.sqN = P.sqN; F.chinY = P.chinY; F.crown = P.crown; F.chinW = P.chinW;
+    F.full = P.full; F.ridge = P.ridge; F.sock = P.sock; F.shape = i;
+  }
+  // A look drawn from a seed (a bot's comes from its id), with any of the head shape, the hair, its colour, the skin,
+  // the beard and the clothes picked by hand instead (the player's own, from the menu's Your look): pick = { s: seed,
+  // f, h, c, k, b, o }, -1 for "as the seed has it". The seed's numbers are drawn in the same order either way, so a
+  // bot looks as it always has (the head shape's come last, after everything that was drawn before there were any).
+  B.CHOICES = { f: HEADS.length, h: HAIRS.length, c: HAIRC.length, k: SKINS.length, b: 4, o: 3 };
   B.look = function (colorHex, seed, pick) {
     const r = HK.rng((seed | 0) * 7 + 13);
     const hairStyle = r() < 0.06 ? 9 : r.int(0, 8), bt = r();
@@ -1554,17 +1605,21 @@
       face: { jaw: r.range(0.22, 0.38), chin: r.range(0.006, 0.012), cheek: r.range(0.002, 0.006), eye: r.range(1.0, 1.16), gap: r.range(0.96, 1.05), tilt: r.range(-0.02, 0.14), nose: r.range(0.88, 1.16),
         mouth: r.range(0.9, 1.1), lip: r.range(0.8, 1.25), smile: r.range(-0.5, 0.9), brow: r.range(-0.001, 0.009), browT: r.range(0.85, 1.25), lash: r.range(0.6, 1.5) },
       seed: r() * 10 };
-    L.idx = { h: hairStyle, c: ci, k: ki, b: beard, o: outfit };          // (which of each the menu shows)
+    const fs = r.int(0, HEADS.length - 1), wj = r();
+    let fi = fs;
+    L.idx = { f: fs, h: hairStyle, c: ci, k: ki, b: beard, o: outfit };          // (which of each the menu shows)
     if (pick) {
       const n = (v, k) => v >= 0 && v < B.CHOICES[k] ? v | 0 : -1;
-      const h = n(pick.h, 'h'), c = n(pick.c, 'c'), k = n(pick.k, 'k'), b = n(pick.b, 'b'), o = n(pick.o, 'o');
+      const f = n(pick.f, 'f'), h = n(pick.h, 'h'), c = n(pick.c, 'c'), k = n(pick.k, 'k'), b = n(pick.b, 'b'), o = n(pick.o, 'o');
+      if (f >= 0) fi = f;
       if (h >= 0) { L.hairStyle = h; L.beard = beardFor(h); if (h === 1) L.hood = false; }
       if (b >= 0) L.beard = b;
       if (c >= 0) L.hair = col(HAIRC[c]);
       if (k >= 0) L.skin = col(SKINS[k]);
       if (o >= 0) { L.outfit = o; if (o === 1) L.vneck = false; }
-      L.idx = { h: L.hairStyle, c: c >= 0 ? c : ci, k: k >= 0 ? k : ki, b: L.beard, o: L.outfit };
+      L.idx = { f: fi, h: L.hairStyle, c: c >= 0 ? c : ci, k: k >= 0 ? k : ki, b: L.beard, o: L.outfit };
     }
+    headShape(L.face, fi, wj);
     return L;
   };
   // what the menu shows for each choice: the colours as they are, the rest by name

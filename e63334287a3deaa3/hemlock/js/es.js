@@ -52,6 +52,7 @@
     // your look (menu)
     'Your look': 'Tu aspecto', 'New face': 'Otra cara', 'Surprise me': 'Sorpréndeme', 'Done': 'Listo',
     'Drag to turn round. Other players see you like this.': 'Arrastra para girar. Así te ven los demás.',
+    'Head': 'Cabeza', 'Oval': 'Ovalada', 'Square': 'Cuadrada', 'Round': 'Redonda', 'Narrow': 'Estrecha', 'Heart': 'De corazón', 'Rugged': 'Marcada',
     'Hair': 'Pelo', 'Hair colour': 'Color de pelo', 'Skin': 'Piel', 'Beard': 'Barba', 'Clothes': 'Ropa', 'Previous': 'Anterior', 'Next': 'Siguiente',
     'Tousled': 'Despeinado', 'Long': 'Largo', 'Top knot': 'Moño alto', 'Cropped': 'Muy corto', 'Curls': 'Rizado', 'Bob': 'Melena corta',
     'Tied back': 'Recogido', 'Crest': 'Cresta', 'Swept back': 'Hacia atrás', 'Bald': 'Sin pelo',

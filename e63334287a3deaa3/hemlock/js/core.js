@@ -201,14 +201,15 @@
   // (-1: as the seed has it). Made up on the first visit, so everyone starts out looking like someone different.
   HK.lookOf = function (v) {
     const n = x => Number.isFinite(+x) ? Math.round(+x) : -1;
-    if (v && typeof v === 'string') { const a = v.split(','); v = { s: a[0], h: a[1], c: a[2], k: a[3], b: a[4], o: a[5] }; }
+    if (v && typeof v === 'string') { const a = v.split(','); v = { s: a[0], h: a[1], c: a[2], k: a[3], b: a[4], o: a[5], f: a[6] }; }
     if (!v || typeof v !== 'object' || !Number.isFinite(+v.s)) return null;
-    return { s: Math.abs(n(v.s)) % 1e9, h: n(v.h), c: n(v.c), k: n(v.k), b: n(v.b), o: n(v.o) };
+    return { s: Math.abs(n(v.s)) % 1e9, h: n(v.h), c: n(v.c), k: n(v.k), b: n(v.b), o: n(v.o), f: n(v.f) };       // (f, the head shape, came later: missing, -1)
   };
   HK.settings.look = HK.lookOf(HK.settings.look);
   HK.newLookSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0] % 1e9; } catch (e) { return Date.now() % 1e9; } };      // (not Math.random: tests seed that)
-  if (!HK.settings.look) { HK.settings.look = { s: HK.newLookSeed(), h: -1, c: -1, k: -1, b: -1, o: -1 }; HK.saveSettings(); }
-  HK.lookStr = l => [l.s, l.h, l.c, l.k, l.b, l.o].join(',');
+  HK.LOOK_ANY = { h: -1, c: -1, k: -1, b: -1, o: -1, f: -1 };
+  if (!HK.settings.look) { HK.settings.look = Object.assign({ s: HK.newLookSeed() }, HK.LOOK_ANY); HK.saveSettings(); }
+  HK.lookStr = l => [l.s, l.h, l.c, l.k, l.b, l.o, l.f].join(',');
 
   // The closing fog, in every material that has fog: beyond the ring the arena is closing to, everything fades into
   // the mist by how far a line of sight runs outside the ring below the fog's top (ZONE_TOP m up), so from inside,
