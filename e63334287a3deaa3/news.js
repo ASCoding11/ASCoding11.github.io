@@ -94,6 +94,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-08', version: '2.36.1', title: 'The top bar\'s pages are black like the home page', kind: 'fix',
+     tags: ['Website'], items: [
+      'Web Development Projects, Productivity, Engineering Projects and Marketplace now use the home page\'s exact black colours instead of dark grey.',
+      'About, Contact, Terms and the page-not-found page are black too.',
+      'Pages inside a project, like Docket, Prompted, Project Daedalus and the guides, keep a slightly lighter grey so you can tell you\'ve stepped inside one.']},
     {date: '2026-12-08', version: '2.36', title: 'The site\'s pages match the home page', kind: 'feature',
      tags: ['Website'], items: [
       'Web Development Projects, Productivity, Engineering Projects and Marketplace now look like the home page: dark grey instead of plain white, with the same top bar, lettering and buttons.',

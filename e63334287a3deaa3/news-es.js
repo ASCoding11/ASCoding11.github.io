@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The top bar's pages are black like the home page": "Las páginas de la barra superior son negras como la página de inicio",
+    "Website": "Sitio web",
+    "Web Development Projects, Productivity, Engineering Projects and Marketplace now use the home page's exact black colours instead of dark grey.": "Proyectos de desarrollo web, Productividad, Proyectos de ingeniería y Mercado ahora usan exactamente los mismos colores negros que la página de inicio en vez de gris oscuro.",
+    "About, Contact, Terms and the page-not-found page are black too.": "Acerca de, Contacto, Términos y la página de \"no encontrada\" también son negras.",
+    "Pages inside a project, like Docket, Prompted, Project Daedalus and the guides, keep a slightly lighter grey so you can tell you've stepped inside one.": "Las páginas dentro de un proyecto, como Docket, Prompted, Project Daedalus y las guías, mantienen un gris un poco más claro para que sepas que has entrado en uno.",
     "The site's pages match the home page": "Las páginas del sitio combinan con la página de inicio",
     "Website": "Sitio web",
     "Web Development Projects, Productivity, Engineering Projects and Marketplace now look like the home page: dark grey instead of plain white, with the same top bar, lettering and buttons.": "Web Development Projects, Productivity, Engineering Projects y Marketplace ahora se ven como la página de inicio: gris oscuro en vez de blanco liso, con la misma barra de arriba, las mismas letras y los mismos botones.",
