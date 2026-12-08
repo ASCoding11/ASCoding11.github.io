@@ -373,7 +373,7 @@
         } else showOutcome(out, e[6], e[7], e[8], e[9], e[10], e[11]);
         if (tgt && !tgt.owned) {
           if (out === 'hit' || out === 'break') { tgt.flinchK = 1; tgt.flinchSide = 1; tgt.flinchF = 1; tgt.flashK = 1; }
-          else if (out === 'block' || out === 'parry') { tgt.kick.set(e[6] - tgt.wp.pos.x, e[7] - tgt.wp.pos.y, e[8] - tgt.wp.pos.z).multiplyScalar(0.55); tgt.kickK = 1; }
+          else if (out === 'block' || out === 'parry') C.guardKick(tgt, e[6], e[7], e[8], e[9], e[10], e[11], out === 'parry');
         }
         break;
       }

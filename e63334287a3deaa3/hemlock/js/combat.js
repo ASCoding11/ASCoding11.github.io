@@ -12,6 +12,8 @@
  *   otherwise                          -> hit: damage by weapon, cut and body part
  * Online, the attacker's browser spots the contact and the victim's browser resolves it, so a block is judged on the
  * blocker's own screen (see net.js). Both sides play the matching animation: the guard snaps to the incoming blade.
+ * A weapon held on guard is in the sweep too, in front of the body, so a blocked blade stops where it meets it (and
+ * the sparks fly there) rather than at the body behind it; whether it is a block is still decided as above.
  */
 (function () {
   'use strict';
@@ -19,6 +21,7 @@
   const C = HK.Combat = {};
   const V = () => new THREE.Vector3();
   const s0 = V(), s1 = V(), _p = V(), _d = V(), _v = V(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _y = new THREE.Vector3(0, 1, 0), _x = V(), _z = V();
+  const _g0 = V(), _g1 = V(), _gp = V();
 
   C.setAct = function (c, type, o) {
     c.act = Object.assign({ type, t: 0, seq: ++c.actSeq, t0: HK.now() }, o || {});
@@ -122,6 +125,19 @@
   };
 
   // ------------------------------------------------------------------ the sweep: does the blade pass through anyone?
+  // What of a weapon can take a blow on guard (metres along it from the hand): the hilt and the hands on it and the
+  // blade, the whole of an axe's haft or a spear's shaft, a bow's stave; with a little to spare, so a blow that comes
+  // in at the hands is taken on the hilt. Fists guard with the forearms, which are hit boxes anyway.
+  const GSEG = { knife: [-0.06, 0.31], sword: [-0.08, 0.94], axe: [-0.3, 0.6], spear: [-0.6, 1.45], bow: [-0.6, 0.6] };
+  // (a blow taken on the weapon counts as one on the hands that hold it, should the guard be down by the time it is
+  // judged: online, the attacker's screen sees the guard a moment late)
+  const GCAP = [null, null, 0, 'arm'];
+  function guardSeg(t) {
+    const g = t.item && GSEG[Rig.clsOf(t.item)], wp = t.wp;
+    if (!g || !wp.fresh) return false;
+    _g0.copy(wp.pos).addScaledVector(wp.dir, g[0]); _g1.copy(wp.pos).addScaledVector(wp.dir, g[1]);
+    return true;
+  }
   function sweep(c, chars, animals) {
     const a = c.act, wp = c.wp, def = Rig.defOf(c.item), rad = def.b[2];
     const travel = Math.max(wp.b1.distanceTo(wp.pb1), wp.b0.distanceTo(wp.pb0));
@@ -145,11 +161,21 @@
           if (dx * dx + dz * dz > 16 || Math.abs(t.pos.y - c.pos.y) > 3.5) continue;
           const caps = t.caps;
           let best = null, bd = 1e9;
-          for (let q = 0; q < caps.length; q++) {
-            const cp = caps[q], rr = rad + cp[2], d2 = HK.segSegDist2(s0, s1, cp[0], cp[1]);
-            if (d2 < rr * rr && d2 < bd) { bd = d2; best = cp; _p.copy(s0).lerp(s1, HK.segS); }
+          // a weapon held up on guard, facing the blow: the blade meets it before the body (where the two cross); and
+          // a blade that has reached the body with the guard right beside it (the hit boxes are generous: an axe's
+          // reaches 30 cm round the spine) is taken to have met the guard on the way
+          const gd = t.isChar && t.act.type === 'guard' && guardSeg(t) && frontOf(t, c.pos.x, c.pos.z);
+          let g2 = 1e9, gs = 0, gt = 0, met = false;
+          if (gd) { g2 = HK.segSegDist2(s0, s1, _g0, _g1); gs = HK.segS; gt = HK.segT; if (g2 < (rad + 0.05) * (rad + 0.05)) { best = GCAP; met = true; } }
+          if (!best) {
+            for (let q = 0; q < caps.length; q++) {
+              const cp = caps[q], rr = rad + cp[2], d2 = HK.segSegDist2(s0, s1, cp[0], cp[1]);
+              if (d2 < rr * rr && d2 < bd) { bd = d2; best = cp; _p.copy(s0).lerp(s1, HK.segS); }
+            }
+            met = !!best && g2 < (rad + 0.15) * (rad + 0.15);
           }
           if (!best) continue;
+          if (met) { _p.copy(s0).lerp(s1, gs); _gp.copy(_g0).lerp(_g1, gt); _p.lerp(_gp, 0.5); }
           a.hit.push(t.id);
           const info = Rig.CLIP_INFO[a.clip];
           let dmg = def.dmg * info.dm * (a.heavy ? 1.25 : 1) * (Rig.PART_MULT[best[3]] || 1) * (a.hit.length > 1 ? 0.6 : 1);
@@ -230,8 +256,7 @@
       HK.emit('fx', out === 'break' ? 'spark' : 'blood', cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
       if (out === 'hit') HK.emit('sfx', 'hit', cl.px, cl.py, cl.pz);
     } else if (out === 'block' || out === 'parry') {
-      // the guard snaps to where the blade came in
-      v.kick.set(cl.px - v.wp.pos.x, cl.py - v.wp.pos.y, cl.pz - v.wp.pos.z).multiplyScalar(0.55); v.kickK = 1;
+      C.guardKick(v, cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz, out === 'parry');
       if (out === 'parry') { v.riposteT = 1.1; v.stamina = Math.min(v.maxStamina(), v.stamina + 10); }
       else { v.vel.x -= ax / al * 1.1; v.vel.z -= az / al * 1.1; }
       HK.emit('fx', out === 'parry' ? 'bigspark' : 'spark', cl.px, cl.py, cl.pz);
@@ -245,6 +270,17 @@
       if (v.isLocal) HK.emit('combat', 'clash');
     }
     return out;
+  };
+  // The guard takes the blow: knocked on the way the blade was going (a block), or beating out against it (a parry),
+  // and if the blade got past it to the body, across to where it came in; only sideways to the weapon, so a sword
+  // doesn't slide up or down its own length to get there. (net.js does the same for someone else's guard.)
+  C.guardKick = function (v, px, py, pz, dx, dy, dz, parry) {
+    const wp = v.wp, k = v.kick, f = parry ? -0.04 : 0.07;
+    k.set(px - wp.pos.x, py - wp.pos.y, pz - wp.pos.z);
+    k.addScaledVector(wp.dir, -k.dot(wp.dir)).multiplyScalar(0.55);
+    if (k.lengthSq() > 0.0484) k.setLength(0.22);
+    k.x += (dx || 0) * f; k.y += (dy || 0) * f; k.z += (dz || 0) * f;
+    v.kickK = 1;
   };
   // What the attacker does once the contact is decided.
   C.outcome = function (att, cl, out) {
