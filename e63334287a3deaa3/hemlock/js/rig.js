@@ -1119,15 +1119,28 @@
     // (how the legs, arms and body move, jg: from a walk, 0, to a run, 1, and sk: to a sprint, follows the speed over a
     // sixth of a second or so, so turning back or stopping short doesn't snap a knee straight in one frame; the stride's
     // timing and span keep to the speed itself)
+    // Wading (c.wadeD: how deep the water is where they stand, in metres, below 0 dry; eased over a sixth of a second
+    // or so). In the shallows, up to the knees (wS), each foot comes up out of the water as it swings through, the knee
+    // up in front, and comes down into it at the end; deeper, up the thighs to the waist (wDp), they push through it
+    // instead, in a walk even at a running pace, leaning into it, the shoulders turning with each step and the arms held
+    // up over the water. (Splashes and rings on the water: wadeFx.)
+    const wLv = W.levelAt(c.pos.x, c.pos.z), wdep = c.alive && !c.climb ? wLv - c.pos.y : -1;
+    c.wadeD = c.wadeD == null ? wdep : damp(c.wadeD, wdep, 6, dt);
+    const wS = smooth(0.05, 0.25, c.wadeD) * (1 - smooth(0.55, 0.85, c.wadeD)), wDp = smooth(0.45, 0.95, c.wadeD);
     c.gSpd = damp(c.gSpd, spd, 7, dt);
-    const wk = 1 - clamp((spd - 2) / 2.3, 0, 1), gL = c.stepL || 0.92, sk = clamp((spd - 4.3) / 2.4, 0, 1);
-    const jg = clamp((c.gSpd - 2) / 2.3, 0, 1), skS = clamp((c.gSpd - 4.3) / 2.4, 0, 1);
+    const wk = Math.max(1 - clamp((spd - 2) / 2.3, 0, 1), wDp), gL = c.stepL || 0.92, sk = clamp((spd - 4.3) / 2.4, 0, 1);
+    const jg = clamp((c.gSpd - 2) / 2.3, 0, 1) * (1 - 0.85 * wDp), skS = clamp((c.gSpd - 4.3) / 2.4, 0, 1);
     const gb = spd < 4.3 ? lerp(0.27, 0.6, wk) : lerp(0.27, 0.2, sk), gR = lerp(lerp(0.4, 0.36, sk), 0.45, wk);
-    const gHeel = mv * lerp(0.03, lerp(0.09, 0.12, skS), jg) * (1 - 0.5 * c.crouchK), gLift = mv * (jg < 1 ? lerp(0.05, 0.25, jg) : lerp(0.25, 0.38, skS)) * (1 - 0.6 * c.crouchK);
+    const gHeel = mv * lerp(0.03, lerp(0.09, 0.12, skS), jg) * (1 - 0.5 * c.crouchK);
+    let gLift = mv * (jg < 1 ? lerp(0.05, 0.25, jg) : lerp(0.25, 0.38, skS)) * (1 - 0.6 * c.crouchK);
     // (and stays up as the knee comes through, gQ, so the leg reaching out to land is still bent, and comes down onto the
     // ground in the last tenth of the swing; gE: how much sooner than a plain ease the foot sets off forward, less running,
     // or it would reach far out in front and come back to land)
-    const gP = lerp(1, lerp(0.62, 0.75, skS), jg), gQ = lerp(1, lerp(0.75, 0.55, skS), jg), gE = 0.6 * (1 - 0.7 * jg);
+    let gP = lerp(1, lerp(0.62, 0.75, skS), jg), gQ = lerp(1, lerp(0.75, 0.55, skS), jg);
+    const gE = 0.6 * (1 - 0.7 * jg);
+    // (wading in the shallows the foot comes up clear of the water, by up to 36 cm, highest later in the swing, with the
+    // knee up in front, and stays up until it comes down into the water at the end)
+    if (wS > 0.001) { gLift = lerp(gLift, mv * Math.min(0.36, (c.wadeD + 0.1) * (1 + 0.2 * jg)) * (1 - 0.6 * c.crouchK), wS); gP = lerp(gP, 1.2, wS); gQ = lerp(gQ, 0.6, wS); }
     // That holds while the speed stays the same; starting, stopping and turning change the stride under a foot that is
     // down, so (standing, with the stride having any say) a foot keeps to the spot where it came down (gm 1: gx, gz) for
     // as long as the stride has it down, and when it lifts, how far that is from where the stride would have lifted it
@@ -1185,7 +1198,7 @@
       const gbF = gb + (hurtL ? -gLim : gLim), gSpan = 2 * gbF * gL * mv, gaf = gSpan * gR, gab = gSpan - gaf, gst = hurtL ? 1 - 0.55 * c.hurtK : 1;
       // the line the foot keeps to: half a stance out to its side along the hips (turned going sideways, sB) (lnx, lnz:
       // the line's offset to the right and forward)
-      const sw = s * (0.105 + 0.05 * c.crouchK), sf = s * (0.1 * c.airK - 0.03 * c.crouchK);
+      const sw = s * (0.105 + 0.05 * c.crouchK + 0.03 * wDp), sf = s * (0.1 * c.airK - 0.03 * c.crouchK);
       const lnx = sw * Math.cos(sB), lnz = sf - sw * Math.sin(sB);
       const ox0 = c.pos.x + R.x * lnx + F.x * lnz, oz0 = c.pos.z + R.z * lnx + F.z * lnz;
       let u = ((c.gait + (s > 0 ? 0 : Math.PI)) / (2 * Math.PI) - 0.25) % 1, along, lift, v = -1, b0 = gbF, rel = false;
@@ -1413,8 +1426,8 @@
       c.pss = ss; c.pth = th;
       c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
     }
-    let lean = up[LN] + WIND.lean * c.windK + LAND.lean * hardDip + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK) + 0.1 * c.hurtK * (1 - 0.6 * c.combatK) * (1 - bodyMode) + 0.45 * Math.sin(Math.PI * sitK) * (1 - backK);
-    let tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + (-Math.sin(c.gait) * (0.05 + 0.05 * jg) * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK)) * (1 - c.swimK) + 0.3 * c.swimK * c.swimMv * Math.sin(c.swimPh - 0.314);
+    let lean = up[LN] + WIND.lean * c.windK + LAND.lean * hardDip + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run + 0.14 * wDp) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK) + 0.1 * c.hurtK * (1 - 0.6 * c.combatK) * (1 - bodyMode) + 0.45 * Math.sin(Math.PI * sitK) * (1 - backK);
+    let tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + (-Math.sin(c.gait) * (0.05 + 0.05 * jg + 0.07 * wDp) * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK)) * (1 - c.swimK) + 0.3 * c.swimK * c.swimMv * Math.sin(c.swimPh - 0.314);
     let rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1) - jolt * 0.14 * jW[0] * c.flinchSide + c.hurtS * 0.08 * c.hurtK * mv * limpD * (1 - pw) * (1 - bodyMode);
     if (df.on) {
       // a death: falling forward, slumped over the knees, the chest going down onto the ground ahead of the hips (no
@@ -1479,7 +1492,11 @@
     // where a hand hangs standing, IDLE's 0.235 out, 0.315 down and 0.07 forward of the chest.) Crouching, the arms
     // come forward and the elbows bend, the hands held low in front for balance, swinging less (snk)
     const snk = c.alive ? c.crouchK * (1 - c.combatK) * (1 - c.bowK) : 0;
-    const armA = mv * (1 - c.combatK) * (1 - 0.8 * c.alertK), sg = Math.sin(c.gait) * m;
+    const armA = mv * (1 - c.combatK) * (1 - 0.8 * c.alertK) * (1 - 0.45 * wDp), sg = Math.sin(c.gait) * m;
+    // (wading deep, wArmK: the hands are held up over the water, out to the sides a little, the elbows bent and out;
+    // only going about, not fighting, drawing a bow or busy with something)
+    c.wArmK = damp(c.wArmK || 0, stand && a.type === 'idle' && c.bowK < 0.05 ? wDp * (1 - c.combatK) : 0, 5, dt);
+    const wTop = wLv + 0.24;
     const runArm = aS => {
       const th = lerp(-0.1, -0.15, run) + aS * lerp(0.55, 0.8, run), ph = lerp(1.55, 1.65, run) + aS * lerp(0.15, 0.3, run);
       _ra[0] = 0.07 + (0.045 + 0.02 * run) * aS;
@@ -1505,6 +1522,8 @@
     // (sneaking, a weapon in hand is carried flatter, pointing ahead: crouched that low, a sword's tip or a spear's butt
     // would otherwise drag on the ground; a bow stays upright)
     dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).addScaledVector(F, cls === 'bow' ? 0 : 0.9 * snk).normalize();
+    // (and wading deep, a blade is held up out of the water, pointing ahead and up)
+    if (c.wArmK > 0.001 && cls !== 'bow' && cls !== 'fist' && cls !== 'item') dirW.addScaledVector(U, 1.1 * c.wArmK).addScaledVector(F, 0.3 * c.wArmK).normalize();
     const wp = c.wp;
     wp.pb0.copy(wp.b0); wp.pb1.copy(wp.b1);
     let leftSet = false, fistHit = false;
@@ -1617,6 +1636,13 @@
         if (sw < SW_GRAB) hand.lerp(t1, smooth(0, SW_GRAB, sw));
         else hand.lerp(t1.addScaledVector(_gy, -(SW_PULLD[gb] || 0) * smooth(SW_GRAB, SW_PULL, sw)), 1 - smooth(SW_PULL, 1, sw));
       }
+      // (wading deep, over the water)
+      const wa = sw < 0 ? c.wArmK * (1 - limp) * (1 - wkP) * (1 - c.upRK) : 0;
+      if (wa > 0.001) {
+        hand.addScaledVector(crP, 0.08 * wa).addScaledVector(cf, 0.2 * wa);
+        if (hand.y < wTop) hand.y += (wTop - hand.y) * wa;
+        pole.lerp(_eo.copy(crP).multiplyScalar(0.75).addScaledVector(cu, -0.3).addScaledVector(cf, -0.55), 0.7 * wa);
+      }
       ik(shP, hand, D.UA, D.FA, pole, elP, haP);
       // what is in the hand (something being carried stays in the right hand whichever fist is thrown)
       if (m < 0 && cls === 'item') { wp.pos.copy(J.haR); fistHit = true; }
@@ -1718,7 +1744,10 @@
       }
       const clk = c.climbK > 0.01 ? smooth(0.05, 0.6, c.climbK) : 0;
       if (clk > 0) { if (clOn) t2.copy(c.cl.at[m > 0 ? 1 : 0]); else t2.copy(J.chest).addScaledVector(cu, 0.36).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14); t3.lerp(t2, clk); }
+      const waS = c.wArmK * (1 - lg) * (1 - hk) * (1 - wkS) * (1 - hlS) * (1 - c.eatLK) * (1 - c.sheathK) * (1 - limpL) * (c.pickL ? 1 - c.pickK : 1);
+      if (waS > 0.001) { t3.addScaledVector(crP, -0.08 * waS).addScaledVector(cf, 0.2 * waS); if (t3.y < wTop) t3.y += (wTop - t3.y) * waS; }
       pole.copy(crP).multiplyScalar(-0.3 * tuck).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
+      if (waS > 0.001) pole.lerp(t2.copy(crP).multiplyScalar(-0.75).addScaledVector(cu, -0.3).addScaledVector(cf, -0.55), 0.7 * waS);
       if (hk > 0.001) pole.lerp(t2.copy(crP).multiplyScalar(-HU.px).addScaledVector(cf, HU.pz).addScaledVector(cu, HU.py), hk);
       if (wkS > 0.001) pole.lerp(kneePole(m < 0, t2), wkS);
       if (hlS > 0.001) pole.lerp(kneePole(m < 0, t2), hlS);
@@ -1806,6 +1835,49 @@
   }
   Rig.limb = limb; Rig.ball = ball;
 
+  // ---- wading: splashes and rings on the water round the legs (within 30 m of the camera)
+  // A foot coming down into the water throws up spray, more the faster they are going, and starts a ring spreading over
+  // the surface; one coming up out of it sheds drops. Where a leg goes through the surface (up the shin, the thigh, or
+  // deeper round the hips) rings spread out, left behind one after another as they go, closer together the faster;
+  // going quickly it throws spray up off the front of the leg, and standing still a ring spreads slowly from each leg
+  // now and then. All from where the legs are drawn, so everyone online sees the same. (c.wF: whether each foot, the
+  // right then the left, was in the water when last drawn, 1 out and 2 in; c.wRT: when that leg's next ring is due)
+  function wadeFx(c) {
+    const W = HK.World, J = c.J, FX = HK.FX;
+    if (!c.alive || !FX.ring || c.swimK > 0.3 || c.climbK > 0.3 || c.lieK > 0.3 || !(c.wadeD > -0.3)) { c.wF = null; return; }
+    const st = c.wF || (c.wF = [0, 0]), rt = c.wRT || (c.wRT = [0, 0]), now = c.animT;
+    const vx = c.vel.x, vz = c.vel.z, sp = Math.hypot(vx, vz), still = sp < 0.4;
+    for (let i = 0; i < 2; i++) {
+      const ft = i ? J.ftL : J.ftR, kn = i ? J.knL : J.knR, hj = i ? J.hjL : J.hjR;
+      const x = ft.x + _off.x, z = ft.z + _off.z, lv = W.levelAt(x, z);
+      if (lv - W.h(x, z) < 0.03) { st[i] = 0; continue; }
+      const inW = ft.y + _off.y - D.ANKLE < lv;
+      if (st[i] === 1 && inW) {
+        const k = clamp(0.35 + 0.2 * sp, 0.35, 1.6);
+        FX.burst('wade', x, lv + 0.01, z, vx, k, vz);
+        FX.ring(x, lv, z, 0.07, 0.4 + 0.2 * k, 0.9, 0.22 + 0.07 * k);
+      } else if (st[i] === 2 && !inW) {
+        FX.burst('strokeOut', x, lv + 0.03, z, vx, 0, vz);
+        FX.ring(x, lv, z, 0.06, 0.28, 0.6, 0.12);
+      }
+      st[i] = inW ? 2 : 1;
+      // (where this leg goes through the surface: a pale line round it there, and rings spreading from it)
+      const fy = ft.y + _off.y, ky = kn.y + _off.y, hy = hj.y + _off.y;
+      let px, pz, r0;
+      if (fy < lv && ky >= lv) { const u = (lv - fy) / (ky - fy); px = lerp(ft.x, kn.x, u); pz = lerp(ft.z, kn.z, u); r0 = 0.075; }
+      else if (ky < lv && hy >= lv) { const u = (lv - ky) / (hy - ky); px = lerp(kn.x, hj.x, u); pz = lerp(kn.z, hj.z, u); r0 = 0.1; }
+      else if (hy < lv && i === 0) { px = J.hips.x; pz = J.hips.z; r0 = 0.22; }
+      else continue;
+      px += _off.x; pz += _off.z;
+      FX.collar(px, lv, pz, r0, 0.13 + 0.03 * Math.min(sp, 3));
+      if (now < rt[i]) continue;
+      if (still) { rt[i] = now + 1.1 + Math.random() * 0.9; FX.ring(px, lv, pz, r0, r0 + 0.45, 1.8, 0.11); continue; }
+      rt[i] = now + clamp(0.75 / (0.3 + sp), 0.15, 0.6);
+      FX.ring(px, lv, pz, r0, r0 + 0.3 + 0.08 * sp, 0.85, 0.09 + 0.02 * sp);
+      if (sp > 2.2 && r0 < 0.15) FX.burst('wake', px, lv + 0.02, pz, vx, 0, vz);
+    }
+  }
+
   function drawHuman(c, near) {
     const J = c.J, f = c.fr;
     // ---- the body itself: one skinned mesh per contender (body.js), bent to this step's joints
@@ -1846,6 +1918,7 @@
         }
       }
     } else c.swU = null;
+    if (_d2 < 30 * 30) wadeFx(c); else c.wF = null;
     // ---- what is on their back
     if (c.hasPack) {
       _c0.copy(J.chest).addScaledVector(f.cf, -0.2).addScaledVector(f.cu, 0.02); ell(_c0, f.cr, f.cu, f.cf, 0.15, 0.2, 0.1, cLeather);
