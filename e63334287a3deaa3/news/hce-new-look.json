@@ -1,0 +1,17 @@
+{
+  "kind": "feature",
+  "title": "Hype Cycle Exchange gets the new look",
+  "tags": ["Hype Cycle Exchange"],
+  "items": [
+    "Hype Cycle Exchange now matches the home page: dark grey, with the same lettering, cards and buttons.",
+    "Prices, money and the clock are easier to read, and green and red only ever mean up and down.",
+    "Showing it on a classroom projector? Pick Light in the new theme switch at the top right for a bright, high-contrast version."
+  ],
+  "es": {
+    "Hype Cycle Exchange gets the new look": "Hype Cycle Exchange estrena el nuevo aspecto",
+    "Hype Cycle Exchange": "Hype Cycle Exchange",
+    "Hype Cycle Exchange now matches the home page: dark grey, with the same lettering, cards and buttons.": "Hype Cycle Exchange ahora combina con la página de inicio: gris oscuro, con las mismas letras, tarjetas y botones.",
+    "Prices, money and the clock are easier to read, and green and red only ever mean up and down.": "Los precios, el dinero y el reloj se leen mejor, y el verde y el rojo solo significan subida y bajada.",
+    "Showing it on a classroom projector? Pick Light in the new theme switch at the top right for a bright, high-contrast version.": "¿Lo proyectas en clase? Elige Light en el nuevo selector de tema, arriba a la derecha, para una versión clara y con mucho contraste."
+  }
+}
