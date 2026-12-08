@@ -357,7 +357,23 @@
     // lying on the ground (asleep, or getting up) slumps back where they are instead, onto the back (diedSat; rig.js)
     const ax = cl && cl.ax != null ? cl.ax - this.pos.x : 0, az = cl && cl.az != null ? cl.az - this.pos.z : 0, fr = Math.sin(this.yaw) * ax + Math.cos(this.yaw) * az;
     this.diedSat = this.lieK > 0.02;
-    this.lieSide = this.diedSat ? 1 : Math.abs(fr) > 0.05 ? ((fr > 0) === (Math.random() < 0.8) ? 1 : -1) : (Math.random() < 0.5 ? 1 : -1);
+    // (running hard, they mostly go on over forward, whichever way the blow came)
+    const fv = Math.sin(this.yaw) * this.vel.x + Math.cos(this.yaw) * this.vel.z;
+    this.lieSide = this.diedSat ? 1 : fv > 3.5 && Math.random() < 0.85 ? -1 : Math.abs(fr) > 0.05 ? ((fr > 0) === (Math.random() < 0.8) ? 1 : -1) : (Math.random() < 0.5 ? 1 : -1);
+    // (and not down into a rock, a log or a tree trunk: if the way they would go down is blocked and the other way isn't,
+    // they go the other way; the head comes down about 1.7 m from where they stood, forward, or 1.4 m back)
+    if (!this.diedSat) {
+      const W = HK.World, fx = Math.sin(this.yaw), fz = Math.cos(this.yaw), y = this.pos.y, onTop = y > W.h(this.pos.x, this.pos.z) + 0.05;
+      const blocked = s => {
+        for (let d = 0.45; d <= (s < 0 ? 1.75 : 1.45); d += 0.25) for (let w = -0.3; w <= 0.31; w += 0.3) {
+          const x = this.pos.x - s * fx * d - fz * w, z = this.pos.z - s * fz * d + fx * w, top = W.support(x, z, y + 2);
+          if ((top > W.h(x, z) + 0.05 && top > y + 0.18) || (!w && W.nearestTree(x, z, 0.28))) return true;
+          if (onTop && !w && top < y - 0.25) return true;     // (standing on a rock or a log: not over its edge, if they can help it)
+        }
+        return false;
+      };
+      if (blocked(this.lieSide) && !blocked(-this.lieSide)) this.lieSide = -this.lieSide;
+    }
     HK.Combat.setAct(this, 'dead', {});
     const direct = cl && cl.aid != null;
     const by = direct ? cl.aid : (this.lastHitBy != null && HK.now() - (this.lastHitT || 0) < 12000 ? this.lastHitBy : null);
