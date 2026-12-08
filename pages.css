@@ -1,0 +1,112 @@
+/*
+ * The look of the site's pages beyond the home page: the pages the top bar opens (Web Development Projects,
+ * Productivity, Engineering Projects, Marketplace), the footer pages (About, Contact, Terms, page not found), and the
+ * project pages that share the same top bar (Docket, Prompted, Project Daedalus and the Docket, Prompted, Boxed and
+ * Hype Cycle Exchange guides).
+ *
+ *   <link rel="stylesheet" href="../site.css">
+ *   <link rel="stylesheet" href="../pages.css">       straight after site.css, before the page's own <style>
+ *
+ * They match the home page (index.html): the same top bar, Inter Tight headings in sentence case, rounded cards, white
+ * main buttons and orange accents, on charcoal grey rather than the home page's near-black. Like the home page they
+ * are dark unless Light is picked in the theme switch (theme.js): Auto and Dark both give the grey, Light gives a
+ * light grey version. Only colours, type, corners and spacing change here; each page's layout still comes from
+ * site.css and the page's own <style>. site.css itself is unchanged, so the Back Room pages that use it keep their
+ * look (Hype Cycle Exchange, Boxed and the games have styles of their own).
+ */
+
+/* ---------- colours: grey unless Light is picked ---------- */
+:root{
+  --head:"Inter Tight",var(--body);
+  --display:var(--head);          /* anything still set in site.css's tall display face gets the home page's instead */
+  --maroon:#800000; --orange:#E77500; --orange-hi:#F58025; --red:#E0353D;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --ground:#1B1D21; --panel:#23262B; --panel-2:#2A2E34; --ink:#F1F2F4; --ink-2:#B1B6BE; --ink-3:#8A9099; --line:#353940;
+  --accent:#F58025; --accent-ink:#0B0C0E; --up:#4CC98A; --down:#F2796C; --tape:#121417; --tape-ink:#C9CED5;
+  --glow-a:rgba(128,0,0,.30); --glow-b:rgba(231,117,0,.10); --lift:0 26px 60px -38px rgba(0,0,0,.75);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --ground:#EFEFEC; --panel:#FFFFFF; --panel-2:#E8E8E4; --ink:#101214; --ink-2:#4F555C; --ink-3:#666C73; --line:#D8D8D3;
+  --accent:#B45309; --accent-ink:#FFFFFF; --up:#0B7A43; --down:#B42318; --tape:#16181B; --tape-ink:#D9DDE2;
+  --glow-a:rgba(128,0,0,.07); --glow-b:rgba(231,117,0,.09); --lift:0 22px 48px -34px rgba(16,18,20,.35);
+}
+
+/* ---------- the page ---------- */
+body{
+  background:radial-gradient(76% 560px at 104% -160px,var(--glow-b),transparent 70%),
+    radial-gradient(64% 600px at -10% -80px,var(--glow-a),transparent 72%),var(--ground);
+  background-repeat:no-repeat;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+.wrap{max-width:1180px}
+::selection{background:rgba(245,128,37,.32)}
+
+/* ---------- top bar: the same as the home page's ---------- */
+.topbar{border-bottom:1px solid transparent;padding:16px 0}
+.wordmark{font:600 20px/1 var(--head);letter-spacing:-.02em;text-transform:none;display:inline-flex;align-items:center;gap:10px}
+.wordmark::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--ink);
+  -webkit-mask:radial-gradient(circle at 50% 50%,transparent 0 4px,#000 4.5px);mask:radial-gradient(circle at 50% 50%,transparent 0 4px,#000 4.5px)}
+.nav{gap:2px}
+/* also on pages without the Sign in button (account.js does the same where it is): links on the right, or on their own row on a phone */
+@media (min-width:701px){.topbar .nav{margin-left:auto}}
+@media (max-width:700px){.topbar .nav{order:2;flex-basis:100%}}
+.nav a{font:500 14px/1 var(--body);text-transform:none;letter-spacing:0;color:var(--ink-2);border:0;border-radius:8px;padding:10px 12px;transition:color .16s,background-color .16s}
+.nav a:hover{color:var(--ink);background:var(--panel-2)}
+.nav a[aria-current="page"]{color:var(--ink);background:transparent;box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
+.topbar #acct button{font:500 14px/1.2 var(--body);text-transform:none;letter-spacing:0;border-radius:8px;color:var(--ink)}
+
+/* ---------- page heading ---------- */
+header{border-bottom:1px solid var(--line);padding-bottom:40px}
+.topbar + header{padding-top:clamp(36px,6vh,64px)}
+.kicker{display:flex;align-items:center;gap:10px;font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 16px}
+.kicker::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(245,128,37,.18)}
+h1{font:700 clamp(46px,7.2vw,96px)/.96 var(--head);letter-spacing:-.04em;text-transform:none;margin:0 0 0 -.03em;text-wrap:balance}
+.intro{max-width:60ch;font-size:clamp(17px,1.45vw,19px);line-height:1.55;color:var(--ink-2);margin:20px 0 0}
+.crumbs{font:500 12px/1.4 var(--mono);letter-spacing:.03em;color:var(--ink-3);margin:0 0 14px}
+.crumbs a{color:var(--ink-2);text-decoration:none}
+.crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:480px){h1{font-size:clamp(36px,11vw,52px)}}
+
+/* ---------- sections, project cards and steps ---------- */
+h2{font:600 clamp(26px,3vw,36px)/1.1 var(--head);letter-spacing:-.03em;text-transform:none;margin:0 0 18px;text-wrap:balance}
+.project{border-radius:20px;box-shadow:var(--lift)}
+.shot{overflow:hidden}
+.shot img{transition:transform .9s var(--ease)}
+.shot:hover img{transform:scale(1.025)}
+.ticker b{font-family:var(--head);font-weight:700;letter-spacing:-.01em}
+.body{padding:26px 26px 28px}
+.body h3{font:700 clamp(28px,3vw,36px)/1.02 var(--head);letter-spacing:-.035em;text-transform:none}
+.tags li{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);background:transparent;padding:6px 9px}
+.feats{color:var(--ink-2)}
+.feats b{color:var(--ink);font-weight:600}
+.feats li::marker{color:var(--accent)}
+.step{border-radius:16px;padding:18px 20px}
+.step .n{font:500 12px/1 var(--mono);letter-spacing:.08em}
+.step h4{font:600 19px/1.2 var(--head);letter-spacing:-.02em;text-transform:none;margin:10px 0 6px}
+.empty{border:1px dashed var(--ink-3);border-radius:20px}
+.empty h3{font:700 clamp(26px,3vw,34px)/1.05 var(--head);letter-spacing:-.03em;text-transform:none}
+
+/* ---------- buttons: like the home page's (the main one is white on grey) ---------- */
+.btn{min-height:46px;padding:11px 20px;border-radius:12px;font-weight:600;color:var(--ink);transition:background-color .16s,border-color .16s,transform .16s}
+.btn:hover{border-color:var(--ink-3)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.btn.primary:hover{filter:none;background:#D9DCE0;border-color:#D9DCE0}
+:root[data-theme="light"] .btn.primary:hover{background:#2A2D31;border-color:#2A2D31}
+
+/* ---------- reading pages (About, Terms, Contact, the guides) ---------- */
+.guide h2{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.025em;margin:44px 0 12px}
+.guide h3{font:600 19px/1.3 var(--head);letter-spacing:-.015em}
+.guide a{text-underline-offset:3px}
+.guide .callout{border-left-width:3px;border-radius:14px}
+.related a{border-radius:16px;padding:16px 18px;transition:border-color .16s}
+.related a:hover{border-color:var(--ink-3)}
+.related b{font:600 19px/1.25 var(--head);letter-spacing:-.02em;text-transform:none;margin-bottom:4px}
+
+footer{margin-top:64px;padding-top:22px}
+
+@media (prefers-reduced-motion: reduce){.shot img,.nav a,.btn,.related a{transition:none}.shot:hover img{transform:none}}
