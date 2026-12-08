@@ -15,6 +15,9 @@
   let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0;
   const keys = {}, edge = {};
   let mouseL = false, mouseR = false;
+  // sprinting: W tapped twice (the second press within WW_GAP ms of the first) and kept held; letting go of W stops it
+  const WW_GAP = 320;
+  let wDown = -1e9, wRun = false;
   const dir = new THREE.Vector3(), right = new THREE.Vector3(), pivot = new THREE.Vector3(), aim = new THREE.Vector3(), _v = new THREE.Vector3(), _p = new THREE.Vector3(), _ip = new THREE.Vector3();
   let target = null;
 
@@ -123,7 +126,7 @@
       st.tips = (st.tips || 0) + 1; HK.saveSettings();
       const id = M.id, tips = HK.isTouch
         ? ['Hit swings. Block raises your guard: raise it just as a swing comes in and you parry.', 'Use picks things up and climbs trees. Log is the logbook: check it before you eat anything.', 'Map shows the fog wall. Stay inside it.']
-        : ['Left click swings. Right click raises your guard: raise it just as a swing comes in and you parry.', 'E picks things up and climbs trees. L is the logbook: check it before you eat anything.', 'M shows the fog wall. Stay inside it.'];
+        : ['Click to swing. Hold Shift (or the right button) to raise your guard: raise it just as a swing comes in and you parry.', 'Tap W twice and keep it held to sprint. E picks things up and climbs trees.', 'L is the logbook: check it before you eat anything. M shows the fog wall: stay inside it.'];
       tips.forEach((t, i) => setTimeout(() => { if (M.id === id && M.phase !== 'menu') UI.msg(HK.t(t)); }, 600 + i * 3400));
     }
   }
@@ -166,6 +169,7 @@
       if (e.repeat) return;
       keys[c] = true;
       const me = M.me;
+      if (c === 'KeyW') { const now = performance.now(); if (now - wDown < WW_GAP) wRun = true; wDown = now; }
       if (c === 'Space') edge.jump = true;
       else if (c === 'KeyE') edge.use = true;
       else if (c === 'KeyQ') edge.drop = true;
@@ -183,8 +187,8 @@
       else if (c === 'Escape') { if (UI.packOpen) UI.togglePack(false); else if (!UI.screen && M.phase !== 'menu') G.pause(true); else if (UI.screen === 'pause') G.pause(false); }
       else if (c === 'KeyP' && HK.params.has('test')) G.pause(!G.paused);
     });
-    window.addEventListener('keyup', e => { keys[e.code] = false; });
-    window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; mouseL = mouseR = false; });
+    window.addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'KeyW') wRun = false; });
+    window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; mouseL = mouseR = wRun = false; });
     canvas.addEventListener('mousedown', e => {
       HK.Sfx.unlock();
       if (UI.screen || M.phase === 'menu') return;
@@ -234,9 +238,10 @@
       scan(M.chars); scan(M.animals);
       if (best) { const ty = best.isAnimal ? best.J.sh.y : best.J.chest.y; inp.yaw = Math.atan2(best.pos.x - me.pos.x, best.pos.z - me.pos.z); inp.pitch = clamp(Math.atan2(ty - (me.pos.y + 1.3), Math.max(0.6, bd)), -1, 1); }
     }
-    inp.sprint = !!(keys.ShiftLeft || keys.ShiftRight) || (tc.run && tc.mz > 0.6);
+    inp.sprint = (wRun && !!keys.KeyW) || (tc.run && tc.mz > 0.6);
     inp.crouch = !!(keys.KeyC || keys.ControlLeft) || tc.crouch;
-    inp.block = (mouseR || tc.blk) && !ui;
+    // the guard (a bow: aim) on Shift as well as the right button, so it can be held on a laptop's trackpad
+    inp.block = (mouseR || !!(keys.ShiftLeft || keys.ShiftRight) || tc.blk) && !ui;
     inp.attackHeld = (mouseL || tc.atk) && !ui;
     inp.attack = !!(edge.attack || tc.atkEdge) && !ui;
     inp.heavy = !!edge.heavy;
