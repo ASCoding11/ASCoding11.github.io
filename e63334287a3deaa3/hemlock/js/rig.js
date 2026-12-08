@@ -71,7 +71,7 @@
     fist: P(0.13, 0.14, 0.2, 0, 0.3, 1, -0.35, 0.15, 0, { l: [-0.1, 0.16, 0.33], f: SL, hy: -0.3, hz: -0.02, hd: 0.03 }),
     knife: P(0.14, 0.0, 0.34, -0.2, 0.55, 0.8, 0.25, 0.18, 0, { l: [-0.2, 0.06, 0.22], f: SR, hy: 0.3, hz: -0.02, hd: 0.04 }),
     sword: P(0.18, -0.08, 0.32, -0.22, 0.78, 0.58, 0.2, 0.13, 0, { l: [-0.24, -0.1, 0.1], f: SR, hy: 0.25, hz: -0.02, hd: 0.03 }),
-    axe: P(0.04, 0.12, 0.18, 0.42, 0.8, -0.42, -0.3, 0.13, 0, { g: -0.3, f: SL, hy: -0.3, hz: -0.02, hd: 0.03 }),
+    axe: P(0.04, 0.12, 0.18, 0.42, 0.8, -0.42, -0.3, 0.13, 0, { g: -0.28, f: SL, hy: -0.3, hz: -0.02, hd: 0.03 }),
     spear: B(0.2, -0.08, -0.12, 0, 0.1, 1, -0.6, 0.13, 0, { g: 0.46, f: SL, hy: -0.45, hz: -0.02, hd: 0.04 }),
     bow: P(0.2, -0.12, 0.2, -0.2, 0.9, 0.38, 0, 0.1, 0, { l: [-0.2, -0.12, 0.14], f: SL, hy: -0.2, hz: -0.02, hd: 0.02 }),
     item: P(0.2, -0.1, 0.22, 0, 1, 0.1, -0.3, 0.12, 0, { l: [-0.1, 0.16, 0.33], f: SL, hy: -0.3, hz: -0.02, hd: 0.02 })
@@ -79,18 +79,32 @@
   const CARRY = {   // sprinting: weapon held low and back in one hand
     knife: P(0.27, -0.3, 0.0, 0.1, -0.4, 0.9), sword: P(0.28, -0.3, -0.02, 0.15, -0.45, 0.88), axe: P(0.27, -0.28, 0.0, 0.1, 0.2, 0.97), spear: P(0.27, -0.24, 0.0, 0, 0.12, 1)
   };
-  // ---- guards: the ordinary one, and one held high against a blow coming down (they also shift to the side a cut comes from)
+  // ---- guards: the ordinary one, one held high against a blow coming down, and for the weapons one each side, against
+  // a cut from the right (r) and from the left (l): the weapon upright on that side and leaning a little into the cut,
+  // the chest turned to meet it (fists and a bow just shift across toward the cut: see guardPose). The hands are kept
+  // out of the way of the blow: a cut comes in at about shoulder height and an overhead a little left of the middle, so
+  // a sword or axe is held below a cut with the blade or haft standing up into it, the spear with its hands above and
+  // below, and up high the hands are either side of the line a blow comes down. The axe's lower hand is at the knob on
+  // the end of the haft (0.27 below the other; past -0.3 it would be holding air), or up by the head for the high one.
   const GUARD = {
     fist: { mid: P(0.11, 0.2, 0.24, 0, 1, 0.2, -0.12, 0.18, 0, { l: [-0.11, 0.2, 0.26], f: SL, hy: -0.25, hz: -0.03, hd: 0.05 }),
       high: P(0.07, 0.37, 0.22, 0, 1, 0.2, -0.1, 0.13, 0, { l: [-0.07, 0.37, 0.24], f: SL, hy: -0.25, hz: -0.03, hd: 0.07 }) },
     knife: { mid: P(0.1, 0.06, 0.36, -0.55, 0.8, 0.2, 0.15, 0.17, 0, { l: [-0.12, 0.14, 0.3], f: SR, hy: 0.25, hz: -0.03, hd: 0.05 }),
-      high: P(0.08, 0.31, 0.3, -0.9, 0.35, 0.2, 0.1, 0.12, 0, { l: [-0.1, 0.3, 0.28], f: SR, hy: 0.25, hz: -0.03, hd: 0.07 }) },
+      high: P(0.08, 0.31, 0.3, -0.9, 0.35, 0.2, 0.1, 0.12, 0, { l: [-0.1, 0.3, 0.28], f: SR, hy: 0.25, hz: -0.03, hd: 0.07 }),
+      r: B(0.21, 0.02, 0.32, 0.25, 0.9, 0.3, -0.15, 0.15, 0, { l: [-0.12, 0.12, 0.28], f: SR, hy: 0.15, hz: -0.03, hd: 0.05 }),
+      l: B(-0.08, 0.04, 0.34, -0.45, 0.85, 0.3, 0.3, 0.15, 0, { l: [-0.26, 0.1, 0.22], f: SR, hy: 0.3, hz: -0.03, hd: 0.05 }) },
     sword: { mid: P(0.1, -0.04, 0.38, -0.5, 0.82, 0.26, 0, 0.15, 0, { g: -0.11, f: SR, hy: 0.2, hz: -0.03, hd: 0.05 }),
-      high: P(-0.02, 0.33, 0.3, 0.95, 0.24, 0.14, 0, 0.1, 0, { g: -0.11, f: SR, hy: 0.2, hz: -0.03, hd: 0.07 }) },
-    axe: { mid: P(0.2, 0.18, 0.34, 0.6, 0.7, 0.2, -0.1, 0.15, 0, { g: -0.45, f: SL, hy: -0.25, hz: -0.03, hd: 0.05 }),
-      high: P(0.28, 0.4, 0.26, 1, 0.1, 0.05, -0.05, 0.1, 0, { g: -0.5, f: SL, hy: -0.25, hz: -0.03, hd: 0.07 }) },
+      high: P(0.1, 0.33, 0.3, -0.92, 0.3, 0.2, 0, 0.1, 0, { g: -0.11, f: SR, hy: 0.2, hz: -0.03, hd: 0.07 }),
+      r: B(0.24, -0.06, 0.3, 0.2, 0.95, 0.22, -0.25, 0.12, 0, { g: -0.11, f: SR, hy: 0.05, hz: -0.03, hd: 0.06 }),
+      l: B(-0.12, -0.06, 0.34, -0.25, 0.95, 0.2, 0.3, 0.12, 0, { g: -0.11, f: SR, hy: 0.3, hz: -0.03, hd: 0.06 }) },
+    axe: { mid: P(0.2, 0.18, 0.34, 0.6, 0.7, 0.2, -0.1, 0.15, 0, { g: -0.27, f: SL, hy: -0.25, hz: -0.03, hd: 0.05 }),
+      high: P(0.2, 0.4, 0.26, -1, 0.1, 0.05, -0.05, 0.1, 0, { g: 0.42, f: SL, hy: -0.25, hz: -0.03, hd: 0.07 }),
+      r: B(0.24, -0.04, 0.3, 0.18, 0.95, 0.22, -0.2, 0.12, 0, { g: -0.27, f: SL, hy: -0.3, hz: -0.03, hd: 0.06 }),
+      l: B(-0.08, -0.02, 0.32, -0.22, 0.95, 0.2, 0.3, 0.12, 0, { g: -0.27, f: SL, hy: -0.05, hz: -0.03, hd: 0.06 }) },
     spear: { mid: P(0.24, -0.12, 0.26, -0.72, 0.66, 0.2, 0, 0.15, 0, { g: 0.5, f: SL, hy: -0.25, hz: -0.03, hd: 0.05 }),
-      high: P(0.3, 0.38, 0.28, -1, 0.08, 0.06, 0, 0.1, 0, { g: 0.5, f: SL, hy: -0.25, hz: -0.03, hd: 0.07 }) },
+      high: P(0.3, 0.38, 0.28, -1, 0.08, 0.06, 0, 0.1, 0, { g: 0.6, f: SL, hy: -0.25, hz: -0.03, hd: 0.07 }),
+      r: B(0.24, -0.12, 0.28, 0.06, 0.97, 0.2, -0.2, 0.12, 0, { g: 0.62, f: SL, hy: -0.35, hz: -0.03, hd: 0.06 }),
+      l: B(0.02, -0.12, 0.3, -0.4, 0.9, 0.15, 0.25, 0.12, 0, { g: 0.62, f: SL, hy: -0.1, hz: -0.03, hd: 0.06 }) },
     bow: { mid: P(0.16, 0.05, 0.36, -0.3, 0.9, 0.2, 0, 0.15, 0, { l: [-0.12, 0.1, 0.3], f: SL, hy: -0.2, hz: -0.03, hd: 0.04 }),
       high: P(0.2, 0.31, 0.3, -0.9, 0.3, 0.15, 0, 0.1, 0, { l: [-0.14, 0.32, 0.28], f: SL, hy: -0.2, hz: -0.03, hd: 0.06 }) }
   };
@@ -116,13 +130,13 @@
       M: B(0.18, 0.05, 0.25, -0.08, 0.03, 1, 0, 0.12, 0, { l: [-0.18, 0.06, 0.16], f: SR, hy: 0.1, hz: 0.04, hd: 0.1 }),
       E: B(0.06, 0.1, 0.57, -0.03, 0, 1, 0.35, 0.2, 0, { l: [-0.3, 0.02, -0.1], f: [-0.45, 0.2, 0.03], hy: 0.4, hz: 0.08, hd: 0.06 }) },
     // axe: both hands, the lower one sliding up the haft as the head comes round
-    diagR: { W: P(0.4, 0.46, -0.1, 0.55, 0.7, -0.45, -0.6, -0.05, 1, { g: -0.34, f: SL, hy: -0.45, hz: -0.07, hd: 0.03, rl: -0.08 }),
+    diagR: { W: P(0.4, 0.46, -0.1, 0.55, 0.7, -0.45, -0.6, -0.05, 1, { g: -0.28, f: SL, hy: -0.45, hz: -0.07, hd: 0.03, rl: -0.08 }),
       M: P(0.2, 0.22, 0.5, 0.05, 0.35, 0.94, 0, 0.08, 1, { g: -0.24, f: SL, hy: 0.1, hz: 0.05, hd: 0.09 }),
       E: P(-0.22, -0.18, 0.36, -0.75, -0.45, 0.48, 0.6, 0.22, 1, { g: -0.16, f: SL, hy: 0.55, hz: 0.12, hd: 0.14, rl: 0.1 }) },
-    diagL: { W: P(-0.2, 0.44, 0.14, -0.7, 0.66, -0.25, 0.55, -0.03, -1, { g: -0.3, f: SL, hy: 0.4, hz: -0.05, hd: 0.03, rl: 0.08 }),
+    diagL: { W: P(-0.2, 0.44, 0.14, -0.7, 0.66, -0.25, 0.55, -0.03, -1, { g: -0.28, f: SL, hy: 0.4, hz: -0.05, hd: 0.03, rl: 0.08 }),
       M: P(0.16, 0.22, 0.5, 0, 0.3, 0.95, 0, 0.08, -1, { g: -0.22, f: SL, hy: -0.05, hz: 0.05, hd: 0.09 }),
       E: P(0.32, -0.17, 0.26, 0.8, -0.42, 0.42, -0.7, 0.2, -1, { g: -0.16, f: SL, hy: -0.5, hz: 0.1, hd: 0.13, rl: -0.1 }) },
-    chop: { W: P(0.1, 0.5, -0.1, 0.0, 0.25, -0.97, -0.1, -0.22, 0, { g: -0.32, f: [0.14, -0.12, 0.07], hz: -0.06, hd: -0.03 }),
+    chop: { W: P(0.1, 0.5, -0.1, 0.0, 0.25, -0.97, -0.1, -0.22, 0, { g: -0.28, f: [0.14, -0.12, 0.07], hz: -0.06, hd: -0.03 }),
       M: P(0.1, 0.46, 0.3, 0, 0.8, 0.6, 0, 0.05, 0, { g: -0.24, f: [0.14, -0.12, 0.07], hz: 0.04, hd: 0.04 }),
       E: P(0.04, -0.12, 0.42, 0, -0.6, 0.8, 0.05, 0.4, 0, { g: -0.16, f: [0.2, -0.4, 0.07], hz: 0.08, hd: 0.14 }) },
     // knife: quick, close, the empty hand out in front
@@ -186,7 +200,7 @@
     bash: { dm: 1, adv: 0.1, from: 'r' }, throw: { dm: 0, adv: 0.12 }
   };
   // where along each weapon a second hand can hold it (metres from the weapon hand)
-  const GRIP = { sword: [-0.13, -0.09], axe: [-0.5, -0.1], spear: [-0.4, 0.9] };
+  const GRIP = { sword: [-0.13, -0.09], axe: [-0.28, -0.1], spear: [-0.4, 0.9] };
   // how much the weapon arm swings when walking
   const SWING = { fist: 1, item: 0.5, knife: 0.8, sword: 0.5, axe: 0.5, spear: 0.3, bow: 0.6 };
   const FIGHT = { attack: 1, guard: 1, recoil: 1, flinch: 1, stagger: 1, draw: 1, throw: 1, loose: 1 };
@@ -297,11 +311,14 @@
     }
     _ga[0] = bs; _ga[1] = bh;
   }
+  // (s: the side, h: how high, both easing toward where guardAim says; were both somehow full at once, they share)
   function guardPose(c, cls, out) {
-    const g = GUARD[cls] || GUARD.item, s = c.gS, h = c.gH;
-    for (let i = 0; i < NP; i++) out[i] = g.mid[i] + (g.high[i] - g.mid[i]) * h;
-    out[HR] += 0.13 * s; out[DR] += 0.3 * s; out[TW] -= 0.18 * s;
-    if (out[LG] < 0.5) out[LR] += 0.13 * s;
+    const g = GUARD[cls] || GUARD.item, s = c.gS, a = Math.abs(s), n = Math.max(1, a + c.gH), h = c.gH / n, sd = s > 0 ? g.r : g.l, k = a / n;
+    for (let i = 0; i < NP; i++) out[i] = g.mid[i] + (g.high[i] - g.mid[i]) * h + (sd ? (sd[i] - g.mid[i]) * k : 0);
+    if (!sd) {
+      out[HR] += 0.13 * s; out[DR] += 0.3 * s; out[TW] -= 0.18 * s;
+      if (out[LG] < 0.5) out[LR] += 0.13 * s;
+    }
     return out;
   }
   Rig.poses = { IDLE, READY, CARRY, GUARD, STAGGER, EAT, PICK };
