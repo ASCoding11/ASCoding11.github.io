@@ -270,7 +270,7 @@
     c.caps = [[J.head, J.head, 0.125, 'head'], [J.hips, J.neck, 0.175, 'torso'],
       [J.shR, J.elR, 0.055, 'arm'], [J.elR, J.haR, 0.05, 'arm'], [J.shL, J.elL, 0.055, 'arm'], [J.elL, J.haL, 0.05, 'arm'],
       [J.hjR, J.knR, 0.085, 'leg'], [J.knR, J.ftR, 0.07, 'leg'], [J.hjL, J.knL, 0.085, 'leg'], [J.knL, J.ftL, 0.07, 'leg']];
-    c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.wetK = 0; c.rainK = 0; c.rainChk = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.swimK = 0; c.climbK = 0; c.climbPh = 0;
+    c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.wetK = 0; c.rainK = 0; c.rainChk = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.swimK = 0; c.climbK = 0; c.climbPh = 0; c.swimMv = 0; c.swimPh = 0; c.swimDy = 0; c.stowSw = false;
     c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.flinchA = 1; c.flinchP = 0; c.flinchR = 4.2; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.drawK = 0; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
     c.kick = V();
     // feet (right, left), and how the body is carrying itself
@@ -375,7 +375,7 @@
   }
   Rig.poses = { IDLE, READY, CARRY, GUARD, STAGGER, EAT, PICK };
 
-  const F = V(), R = V(), U = new THREE.Vector3(0, 1, 0), Ub = V(), Fb = V(), cu = V(), cf0 = V(), cf = V(), cr = V(), crP = V(), t1 = V(), t2 = V(), t3 = V(), pole = V(), aimF = V(), aimU = V(), hand = V(), dirW = V(), tg = V();
+  const F = V(), R = V(), U = new THREE.Vector3(0, 1, 0), _swT = V(), _swP = V(), _swL = V(), Ub = V(), Fb = V(), cu = V(), cf0 = V(), cf = V(), cr = V(), crP = V(), t1 = V(), t2 = V(), t3 = V(), pole = V(), aimF = V(), aimU = V(), hand = V(), dirW = V(), tg = V();
   const _m = new THREE.Matrix4();
   function ik(S, T, a, b, pl, E, H, mx) {
     t1.subVectors(T, S);
@@ -485,6 +485,43 @@
     if (c.rainK > 0.05) { const k = dt * c.rainK / 150; D[1] -= D[1] * k; D[2] -= D[2] * k; }
   }
 
+  // ---- swimming (c.swimK): a front crawl with the head up when moving, treading water when not (c.swimMv between the
+  // two), c.swimPh going round once for each full turn of the arms. CRAWL is one arm's turn (from u = 0 to 1, the other
+  // arm half a turn behind): where the hand is from the shoulder (f forward, r out to that side, y up, metres) and which
+  // way the elbow points (pf, pr, py). In at arm's length ahead of the shoulder, a reach down for the catch, the pull back
+  // under the chest with the elbow high, a push past the hip and out of the water there, then the recovery forward
+  // through the air, the elbow up and the hand low.
+  const CRAWL = [
+    [0.00, 0.42, 0.02, -0.03, 0.0, 0.6, 0.6],
+    [0.10, 0.50, 0.03, -0.16, 0.0, 0.7, 0.5],
+    [0.25, 0.24, -0.04, -0.36, -0.2, 0.8, 0.4],
+    [0.38, -0.06, 0.0, -0.36, -0.6, 0.5, 0.5],
+    [0.48, -0.32, 0.1, -0.2, -0.6, 0.3, 0.6],
+    [0.55, -0.36, 0.16, 0.02, -0.4, 0.3, 0.8],
+    [0.68, -0.14, 0.25, 0.08, -0.2, 0.8, 0.5],
+    [0.82, 0.14, 0.2, 0.1, 0.0, 0.8, 0.5],
+    [0.92, 0.34, 0.09, 0.05, 0.0, 0.6, 0.6]];
+  const _swK = new Float64Array(6);
+  // a smooth curve through keys like CRAWL's, round and round (u wraps), into o
+  function cyc(K, u, o) {
+    const n = K.length; u -= Math.floor(u);
+    let i = n - 1;
+    for (let j = 1; j < n; j++) if (K[j][0] > u) { i = j - 1; break; }
+    const a = K[(i + n - 1) % n], b = K[i], c = K[(i + 1) % n], d = K[(i + 2) % n], u1 = i + 1 < n ? K[i + 1][0] : 1;
+    const t = (u - b[0]) / (u1 - b[0]), t2 = t * t, t3 = t2 * t;
+    for (let k = 1; k < 7; k++) o[k - 1] = 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t2 + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t3);
+    return o;
+  }
+  // where a swimming arm's hand goes (tg) from its shoulder (sh), and which way its elbow points (pl); s: 1 the right
+  // arm, -1 the left. Treading water, both hands scull out and in together just under the surface in front of the
+  // chest, the elbows out.
+  function swimArm(c, s, sh, tg, pl) {
+    const mv = c.swimMv, ph = c.swimPh, sc = Math.sin(ph);
+    cyc(CRAWL, ph / (2 * Math.PI) + (s > 0 ? 0 : 0.5), _swK);
+    tg.copy(sh).addScaledVector(F, lerp(0.26, _swK[0], mv)).addScaledVector(R, s * lerp(0.13 + 0.12 * sc, _swK[1], mv)).addScaledVector(U, lerp(-0.17 + 0.03 * Math.sin(2 * ph), _swK[2], mv));
+    pl.set(0, 0, 0).addScaledVector(F, lerp(-0.3, _swK[3], mv)).addScaledVector(R, s * lerp(0.8, _swK[4], mv)).addScaledVector(U, lerp(-0.35, _swK[5], mv));
+  }
+
   // A blow landing (combat.js's C.jolt): the shape of the jolt over the time t since it landed, lasting T: up in 45 ms,
   // back down past nothing a little, and still again by T
   function joltCurve(t, T) {
@@ -501,6 +538,16 @@
   Rig.solve = function (c, dt) {
     const J = c.J, fr = c.fr, up = c.up, cls = Rig.clsOf(c.item), def = Rig.defOf(c.item), a = c.act, damp = HK.damp;
     c.animT += dt;
+    if (c.swimK > 0.01 || c.swimMv > 0) {
+      // swimming along or treading water, and the stroke going round: a turn of both arms a little over a second at
+      // full speed, slower treading
+      const sv = Math.hypot(c.vel.x, c.vel.z);
+      c.swimMv = damp(c.swimMv, sv > 0.4 && c.swimK > 0.5 ? 1 : 0, 3.5, dt);
+      c.swimPh += dt * lerp(3.4, 5.6 * clamp(sv / 2.3, 0.6, 1.2), c.swimMv);
+      if (c.swimPh > 1e4) c.swimPh -= 2 * Math.PI * 1500;
+      // (near the edge the bottom holds them up, entity.js keeping them on the ground: the body stays down in the water)
+      c.swimDy = c.pos.y <= HK.World.h(c.pos.x, c.pos.z) + 0.01 ? Math.min(0, HK.World.levelAt(c.pos.x, c.pos.z) - 1.33 - c.pos.y) : 0;
+    } else c.swimDy = 0;
     const sy = Math.sin(c.yaw), cy = Math.cos(c.yaw);
     F.set(sy, 0, cy); R.set(-cy, 0, sy);
     // ---- how wary they are: the guard stays up for a while after any fighting, or while someone is close ----
@@ -546,6 +593,13 @@
       c.swapT = bit && (c.swapMask & bit) && c.alive ? 0 : SWAP; c.swapOf = c.item; c.swapItem = c.item;
     }
     c.swapMask = Rig.carryMask(c);
+    // into deep water a weapon in hand is put away where it is carried (c.stowSw: drawHuman draws it there), so both
+    // arms are free to swim, and drawn again on the way out
+    if (c.swimK > 0.5 && c.alive && GEAR[c.item]) c.stowSw = true;
+    else if (c.stowSw && (c.swimK < 0.2 || !c.alive || !GEAR[c.item])) {
+      c.stowSw = false;
+      if (c.alive && GEAR[c.item] && c.swimK < 0.2) { c.swapT = 0; c.swapOf = c.item; }
+    }
     if (c.swapT < SWAP) {
       const t0 = c.swapT;
       c.swapT += dt;
@@ -610,7 +664,7 @@
     c.combatK = damp(c.combatK, acting ? 1 : 0, 8, dt);
     c.pitchK = damp(c.pitchK, acting ? 0.85 : 0.15, 10, dt);
     // ---- body frame (tilted when lying down or swimming) ----
-    const tilt = c.lieK * 1.48 * c.lieSide - c.swimK * 1.12;
+    const tilt = c.lieK * 1.48 * c.lieSide - c.swimK * (0.3 + 0.92 * c.swimMv);
     const ct = Math.cos(tilt), st = Math.sin(tilt);
     Ub.set(0, ct, 0).addScaledVector(F, -st);
     Fb.copy(F).multiplyScalar(ct); Fb.y += st;
@@ -846,7 +900,7 @@
       if (lim < hipH) hipH = Math.max(lim, hipH0 - 0.035 - 0.5 * smooth(0.5, 1, 1 - c.gaitK));
     }
     c.hipH = Math.abs(hipH - c.hipH) > 0.5 ? hipH : damp(c.hipH, hipH, 30, dt);
-    hipH = lerp(c.hipH - 0.32 * c.buckleK, 0.17, c.lieK); hipH = lerp(hipH, 1.14, c.swimK); hipH = lerp(hipH, 0.9, c.climbK);
+    hipH = lerp(c.hipH - 0.32 * c.buckleK, 0.17, c.lieK); hipH = lerp(hipH, lerp(0.8, 1.08, c.swimMv) + 0.018 * Math.sin(2 * c.swimPh) + c.swimDy, c.swimK); hipH = lerp(hipH, 0.9, c.climbK);
     J.hips.set(hpx, c.pos.y + hipH, hpz);
     if (c.climbK > 0) J.hips.addScaledVector(F, -0.12 * c.climbK);
     // ---- pelvis and legs ----
@@ -860,8 +914,16 @@
       // a foot left behind comes up onto its toes
       if (pw > 0.01) { const back = (hj.x - t3.x) * pF.x + (hj.z - t3.z) * pF.z; t3.y += clamp((back - 0.16) * 0.4, 0, 0.09) * pw; }
       if (bodyMode > 0.01) {
-        const kick = c.swimK > 0.3 ? Math.sin(c.animT * 7 + (s > 0 ? 0 : Math.PI)) * 0.14 : 0;
-        t1.copy(hj).addScaledVector(Ub, -0.85).addScaledVector(Fb, kick + 0.02).addScaledVector(R, s * 0.03);
+        // lying, straight out along the body; swimming, a flutter kick two beats to each arm's stroke, or treading
+        // water, the feet going round under the hips
+        t1.copy(hj).addScaledVector(Ub, -0.85).addScaledVector(Fb, 0.02).addScaledVector(R, s * 0.03);
+        if (c.swimK > 0.01) {
+          const kick = Math.sin(2 * c.swimPh + (s > 0 ? 0 : Math.PI)) * 0.13, ep = c.swimPh + (s > 0 ? 0 : Math.PI);
+          t2.copy(hj).addScaledVector(Ub, -0.84).addScaledVector(Fb, kick + 0.04).addScaledVector(R, s * 0.05);
+          _swL.copy(hj).addScaledVector(U, -0.6).addScaledVector(F, 0.15 + 0.08 * Math.cos(ep)).addScaledVector(R, s * (0.12 + 0.07 * Math.sin(ep)));
+          t1.lerp(t2.lerp(_swL, 1 - c.swimMv), c.swimK / bodyMode);
+          t1.y = Math.max(t1.y, W.h(t1.x, t1.z) + 0.06);
+        }
         t3.lerp(t1, bodyMode);
       }
       if (c.climbK > 0.01) {
@@ -888,7 +950,7 @@
       c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
     }
     const lean = up[LN] + mv * (0.03 * c.mvz + 0.12 * run) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
-    const tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK);
+    const tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + (Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK)) * (1 - c.swimK) + 0.3 * c.swimK * c.swimMv * Math.sin(c.swimPh - 0.314);
     const rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1) - jolt * 0.14 * jW[0] * c.flinchSide;
     const cl = Math.cos(lean), sl = Math.sin(lean);
     cu.copy(Ub).multiplyScalar(cl).addScaledVector(Fb, sl);
@@ -905,8 +967,10 @@
     J.shR.copy(J.chest).addScaledVector(cu, D.SH_UP + brS).addScaledVector(cr, D.SH_W);
     J.shL.copy(J.chest).addScaledVector(cu, D.SH_UP + brS).addScaledVector(cr, -D.SH_W);
     J.neck.copy(J.chest).addScaledVector(cu, D.NECK - 0.7 * brC);
+    // (swimming along, the neck arches back to keep the chin out of the water)
+    if (c.swimK > 0.01) J.neck.addScaledVector(U, 0.06 * c.swimK * c.swimMv);
     // head: follows where the character is looking (and snaps back from a blow)
-    const hp = (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
+    const hp = (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
     const hyw = (c.lookYaw + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide) * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
     if (Math.abs(hyw) > 0.002) {
@@ -914,7 +978,7 @@
       const ch = Math.cos(hyw), sh = Math.sin(hyw), d = Ub.dot(fr.hf);
       t1.crossVectors(Ub, fr.hf); fr.hf.multiplyScalar(ch).addScaledVector(t1, sh).addScaledVector(Ub, d * (1 - ch));
     }
-    fr.hu.copy(Ub).multiplyScalar(chp).addScaledVector(Fb, -shp).lerp(cu, 0.35).normalize();
+    fr.hu.copy(Ub).multiplyScalar(chp).addScaledVector(Fb, -shp).lerp(cu, 0.35 * (1 - 0.8 * c.swimK)).normalize();
     fr.hr.crossVectors(fr.hf, fr.hu).normalize();
     fr.hf.crossVectors(fr.hu, fr.hr).normalize();
     // (hr above is forward x up, which is the character's right)
@@ -982,7 +1046,7 @@
       if (up[EO] > 0.001) pole.lerp(_eo.copy(crP).addScaledVector(cu, 0.25).addScaledVector(cf, -0.3), clamp(up[EO], 0, 1));
       const limp = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
       if (limp > 0) { t2.copy(shP).addScaledVector(crP, ar).addScaledVector(cu, au).addScaledVector(cf, af); hand.lerp(t2, limp); }
-      if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2); hand.copy(shP).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, 0.12 + 0.1 * Math.cos(c.animT * 4.2)).addScaledVector(cf, 0.12); }
+      if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, m, shP, _swT, _swP); hand.lerp(_swT, k); pole.lerp(_swP, k); }
       if (c.climbK > 0.3) hand.copy(J.chest).addScaledVector(cu, 0.36 + 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, 0.14);
       // taking a weapon from where it was carried (SWAP): to it, along its case, then round to the pose
       _GF.pR = fr.pR; _GF.pF = fr.pF;
@@ -1067,10 +1131,10 @@
       if (c.pickAt && c.pickL && c.pickK > 0.01) t3.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
       const limpL = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
       if (limpL > 0) { t2.copy(shS).addScaledVector(crP, -ar).addScaledVector(cu, au).addScaledVector(cf, af); t3.lerp(t2, limpL); }
-      if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2 + Math.PI); t3.copy(shS).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, -0.12 - 0.1 * Math.cos(c.animT * 4.2 + Math.PI)).addScaledVector(cf, 0.12); }
       if (c.climbK > 0.3) t3.copy(J.chest).addScaledVector(cu, 0.36 - 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14);
       pole.copy(crP).multiplyScalar(-0.3 * tuck).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
       if (c.eatLK > 0.001) pole.lerp(upPole(crP, cu, cf, -1, c.wrapK), c.eatLK);
+      if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, -m, shS, _swT, _swP); t3.lerp(_swT, k); pole.lerp(_swP, k); }
       ik(shS, t3, D.UA, D.FA, pole, elS, haS);
     }
     fr.R.copy(R); fr.Ub.copy(Ub); fr.Fb.copy(Fb); fr.cr.copy(cr); fr.cu.copy(cu); fr.cf.copy(cf);
@@ -1175,6 +1239,20 @@
         HK.FX.burst('drip', _c0.x, _c0.y, _c0.z);
       }
     }
+    // swimming along (close by): a splash and its sound where each hand goes into the water, and drops off it as it
+    // comes out (c.swU: how far round the stroke was when last drawn)
+    if (near && c.alive && c.swimK > 0.6 && c.swimMv > 0.5) {
+      const u = c.swimPh / (2 * Math.PI), pu = c.swU != null && Math.abs(u - c.swU) < 0.5 ? c.swU : u;
+      c.swU = u;
+      for (let i = 0; i < 2; i++) {
+        const o = i ? 0.5 : 0, ha = i ? J.haL : J.haR, inW = Math.floor(u + o) > Math.floor(pu + o);
+        if (inW || Math.floor(u + o - 0.55) > Math.floor(pu + o - 0.55)) {
+          const ly = HK.World.levelAt(ha.x, ha.z);
+          HK.FX.burst(inW ? 'stroke' : 'strokeOut', ha.x + _off.x, inW ? ly : Math.max(ly, ha.y + _off.y), ha.z + _off.z, c.vel.x, 0, c.vel.z);
+          if (inW) HK.emit('sfx', 'splash', ha.x, ly, ha.z, 0.55);
+        }
+      }
+    } else c.swU = null;
     // ---- what is on their back
     if (c.hasPack) {
       _c0.copy(J.chest).addScaledVector(f.cf, -0.2).addScaledVector(f.cu, 0.02); ell(_c0, f.cr, f.cu, f.cf, 0.15, 0.2, 0.1, cLeather);
@@ -1224,7 +1302,7 @@
     // (while the hand is still reaching for it, it is drawn where it was carried instead: see SWAP; and something just
     // picked up into it is still lying on the ground until the hand gets there)
     const reaching = c.swapT < SWAP * SW_GRAB;
-    if (c.item && c.lieK < 0.9 && !reaching && !(pk && !got && pk.inHand)) {
+    if (c.item && c.lieK < 0.9 && !reaching && !(pk && !got && pk.inHand) && !c.stowSw && c.swimK <= 0.5) {
       const wp = c.wp, I = HK.Items, J = c.J, S = c.look ? c.look.hand : 1;
       // across the palm of the hand that holds it, where the fingers close round it (body.js's SEAT)
       const R2 = wp.pos.distanceToSquared(J.haR) < 1e-6, L2 = !R2 && wp.pos.distanceToSquared(J.haL) < 1e-6;
@@ -1260,9 +1338,10 @@
       HK.Items.drawAt(a.what, _mm);
     }
     // ---- the weapons they carry besides (Rig.carryMask), close enough to make out
-    // (and a sword's or knife's empty scabbard or sheath stays on the belt while it is in hand)
+    // (and a sword's or knife's empty scabbard or sheath stays on the belt while it is in hand; swimming, the weapon in
+    // hand is back where it is carried: c.stowSw)
     const gearOK = c.alive && c.lieK < 0.3 && _d2 < 60 * 60;
-    const cm = gearOK ? Rig.carryMask(c) | (reaching ? GEAR[c.swapOf] || 0 : 0) : 0, hb = gearOK && c.item && !reaching ? (GEAR[c.item] || 0) & 3 : 0;
+    const cm = gearOK ? Rig.carryMask(c) | (reaching ? GEAR[c.swapOf] || 0 : 0) | (c.stowSw ? GEAR[c.item] || 0 : 0) : 0, hb = gearOK && c.item && !reaching && !c.stowSw ? (GEAR[c.item] || 0) & 3 : 0;
     if (cm || hb) carried(c, cm, hb);
     _flash = _flashE = 0;
   }
