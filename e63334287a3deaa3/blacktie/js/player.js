@@ -667,7 +667,7 @@
     // spread: hip/aimed, moving, stealth, bloom, blind fire
     var c = p.cover, blind = c && c.blind && !p.aiming;
     var spread = P.spreadOf(p, d);
-    if (mag) spread *= 1 - mag.k * (d.pellets ? 0.25 : 0.55);   // assisted shots keep most of their rounds on the body
+    if (mag) spread *= 1 - mag.k * (d.pellets ? 0.3 : 0.7);   // assisted shots keep most of their rounds on the body
     if (blind) { spread = d.spread[0] * 2.2 + 3; if (c.low) dir.y += 0.04; }
     if (p.state === 'air') spread += 3;
     if (d.proj) {

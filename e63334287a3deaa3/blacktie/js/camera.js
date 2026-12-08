@@ -89,8 +89,8 @@
   }
   function assist(p, dt) {
     var I = RP.In, mode = RP.settings.targeting;
-    if (RP.In.lastDevice === 'kbm' && mode !== 'free' && mode !== 'freeAssist') { /* keyboard players can still pick assisted modes */ }
-    var dw = RP.Weapons.DEFS[p.cur], firing = I.down('fire') && p.hipT > 0 && !p.aiming;
+    // firing from the hip: while the trigger is held, and for about half a second after a shot (clicked pistol shots)
+    var dw = RP.Weapons.DEFS[p.cur], firing = !p.aiming && p.hipT > 0 && (I.down('fire') || p.hipT > 0.6);
     if ((!p.aiming && !firing) || mode === 'free' || dw.melee || dw.cat === 'throw' || p.wheelOpen) { C.lock = null; C._wasAim = p.aiming; return; }
     var list = targets(p);
     if (!p.aiming) C.lock = null;
@@ -131,10 +131,11 @@
     }
   }
 
-  // Bullet magnetism: a shot whose sight line passes near a guard (within about 0.8 m of the line from his hips to
-  // his head at his range, never more than 7 degrees off) goes to the nearest point of that line, pulled a little
-  // toward the chest; fully when close, fading out toward the edge. A line already on the body is left alone, so
-  // aimed head shots stay head shots. -> { dir, k } or null.
+  // Bullet magnetism: a shot whose sight line passes near a guard (within about 0.75 m of the line from his hips to
+  // his head at his range, never under 1.25 or over 6 degrees off) goes to the nearest point of that line, pulled a
+  // little toward the chest (a ray bent only part of the way still misses the body, so it is all or nothing). A line
+  // already on the body is left alone, so aimed head shots stay head shots; either way the shot counts as assisted
+  // (k) and the player's code tightens its spread. -> { dir, k } or null.
   var _m0 = new T.Vector3(), _m1 = new T.Vector3(), _m2 = new T.Vector3(), _m3 = new T.Vector3(), _mw = new T.Vector3();
   C.magnet = function (p, ray) {
     if (RP.settings.targeting === 'free') return null;
@@ -147,15 +148,14 @@
       var den = c - b * b, s = den > 1e-6 ? M.clamp((e - b * dd) / den, 0, 1) : 0, t = b * s - dd;
       if (t < 1.5 || t > 120) return;
       var q = _m3.copy(a0).addScaledVector(u, s), miss = q.distanceTo(_mw.copy(o).addScaledVector(dr, t));
-      var R = M.clamp(0.8, t * 0.026, t * 0.12), k = miss / R;
+      var R = M.clamp(0.75, t * 0.022, t * 0.105), k = miss / R;
       if (k >= bk) return;
       if (!W.los(o.x, o.y, o.z, q.x, q.y, q.z) && !W.los(p.pos.x, p.pos.y + 1.5, p.pos.z, q.x, q.y, q.z)) return;
       bk = k; best = g; bp.copy(q).lerp(g.actor.chest(_m2), 0.3);
     });
-    if (!best || bk < 0.12) return null;
-    var w = 1 - M.smooth(M.clamp((bk - 0.55) / 0.45, 0, 1));
-    var to = bp.sub(o).normalize();
-    return { dir: dr.clone().lerp(to, w).normalize(), k: w, g: best };
+    if (!best) return null;
+    if (bk < 0.3) return { dir: dr.clone(), k: 1, g: best };   // already on him
+    return { dir: bp.sub(o).normalize(), k: 1, g: best };
   };
 
   // On a narrow screen the view keeps the vertical angle a wide one has, which left a phone held upright only about 31
