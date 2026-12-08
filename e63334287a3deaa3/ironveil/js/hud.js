@@ -11,7 +11,8 @@
     cctx = el.compass.getContext('2d');
     for (let i = 0; i < 30; i++) { const p = document.createElement('i'); el['h-pips'].appendChild(p); pips.push(p); }
     el.dmg = [].slice.call(document.querySelectorAll('.h-dmg i')); el.ct = [].slice.call(document.querySelectorAll('#cross i'));
-    MO.on('hit', (head, killed) => { const h = el.hitm; h.className = ''; void h.offsetWidth; h.className = 'on' + (killed ? ' kill' : ''); });
+    MO.on('hit', (head, killed) => { const h = el.hitm; h.className = ''; void h.offsetWidth; h.className = 'on' + (killed ? ' kill' : '');
+      MO.audio && MO.audio.play(killed ? 'killmark' : 'hitmark', { vol: 1, pitch: head ? 1.12 : 1 }); });      // (a tick you hear as well as see; higher for the head)
     MO.on('hurt', (n, fx, fz) => { const P = MO.player, a = Math.atan2(fx - P.pos.x, fz - P.pos.z), rel = MO.angDiff(P.yaw + Math.PI, a); const d = el.dmg[dmgI++ % 3]; d.style.transform = 'rotate(' + (-rel * 180 / Math.PI) + 'deg)'; d.className = ''; void d.offsetWidth; d.className = 'on'; });
     MO.on('msg', (t) => H.msg(t));
     if (MO.touch) document.body.classList.add('touch');

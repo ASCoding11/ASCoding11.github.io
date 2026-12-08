@@ -237,7 +237,7 @@
 
   S('shot', { vars: 4, prio: 3, vol: 0.9, jit: 0.03, peak: 0.95 }, function (k) {
     const len = 1.15, d = gunDry(k, len, { crackHp: 2200, crackTau: 0.0016, crack: 0.9, snapF: 3200, snapTau: 0.007, snap: 0.55,
-      t0: 170, t1: 58, tf: 0.03, thumpTau: 0.07, thump: 1, bodyF: 1000, bodyTau: 0.028, body: 1, lowF: 380, lowTau: 0.05, low: 0.8, drive: 2.2, lo: 0.62 });
+      t0: 160, t1: 54, tf: 0.03, thumpTau: 0.08, thump: 1, bodyF: 1000, bodyTau: 0.028, body: 1, lowF: 380, lowTau: 0.055, low: 0.85, drive: 2.2, lo: 0.74 });      // (a heavier low end since December 2026: lo 0.62, thump 170 to 58 Hz)
     // the bolt: slams back just after the shot, then forward again
     k.add(d, k.metal(0.08, k.j(1900), [1, 1.63, 2.47, 3.3], 0.012), 0.24, 0.034);
     k.add(d, k.nz(0.02, 'hp', 4000, 0.7, 0.002), 0.12, 0.034);
@@ -248,6 +248,28 @@
     k.add(L, s, 0.16, k.j(0.11)); k.add(R, s, 0.07, 0.115); k.add(R, s, 0.13, k.j(0.17)); k.add(L, s, 0.05, 0.175);
     k.add(L, s, 0.06, 0.29); k.add(R, s, 0.06, 0.3);
     return [L, R];
+  });
+  // a self-loading rifle's action after its shot (the M1): the bolt slams back, then home on the next round
+  S('action', { vars: 3, prio: 2, vol: 0.28, jit: 0.05, peak: 0.8 }, function (k) {
+    const d = k.buf(0.16);
+    k.add(d, k.metal(0.07, k.j(1800), [1, 1.6, 2.5, 3.4], 0.012), 0.8);
+    k.add(d, k.nz(0.02, 'hp', 3500, 0.7, 0.002), 0.4);
+    k.add(d, k.metal(0.07, k.j(1350), [1, 1.7, 2.6], 0.014), 0.6, 0.05);
+    return d;
+  });
+  // a hit you scored, in your ears rather than where he stands: a short dry tick, and a heavier double one when he goes down
+  S('hitmark', { vars: 2, prio: 3, vol: 0.3, jit: 0.03, peak: 0.8 }, function (k) {
+    const d = k.buf(0.08);
+    k.add(d, k.metal(0.05, k.j(2600, 0.04), [1, 1.5, 2.2], 0.006, 0.6), 1);
+    k.add(d, k.nz(0.02, 'hp', 3000, 0.7, 0.0015), 0.5);
+    return d;
+  });
+  S('killmark', { vars: 2, prio: 3, vol: 0.36, jit: 0.03, peak: 0.8 }, function (k) {
+    const d = k.buf(0.2);
+    k.add(d, k.th(0.12, 260, 120, 0.02, 0.03), 0.8);
+    k.add(d, k.metal(0.06, k.j(2200, 0.04), [1, 1.5, 2.2], 0.008, 0.6), 0.8);
+    k.add(d, k.metal(0.06, k.j(2900, 0.04), [1, 1.5, 2.2], 0.008, 0.6), 0.6, 0.065);
+    return d;
   });
   S('shot_enemy', { vars: 4, prio: 2, vol: 1, jit: 0.03, ref: 12, lpd: 30, peak: 0.95, sos: true }, function (k) {
     const len = 1.6, d = gunDry(k, len, { crackHp: 3200, crackTau: 0.001, crack: 1.7, snapF: 3400, snapTau: 0.011, snap: 1,
