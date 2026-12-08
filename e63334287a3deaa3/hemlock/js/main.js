@@ -466,6 +466,12 @@
       preview.body = null; preview.key = key;
       preview.look = HK.Rig.makeLook(preview.color, l.s, l);
     }
+    // (turning to a view the menu asked for, UI.spinTo, the shorter way round, unless you drag it round yourself)
+    if (UI.spinTo != null) {
+      const s0 = UI.spin || 0, to = UI.spinTo + Math.round((s0 - UI.spinTo) / (2 * Math.PI)) * 2 * Math.PI;
+      UI.spin = s0 + (to - s0) * (1 - Math.exp(-4 * Math.min(dt, 0.1)));
+      if (Math.abs(to - UI.spin) < 0.003) { UI.spin = to; UI.spinTo = null; }
+    }
     preview.yaw = preview.inp.yaw = preview.yaw0 + (UI.spin || 0);
     preview.act.t += dt;
     preview.animate(Math.min(dt, 0.1));
