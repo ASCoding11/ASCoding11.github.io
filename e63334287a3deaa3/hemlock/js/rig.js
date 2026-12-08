@@ -263,7 +263,7 @@
     ['hips', 'chest', 'neck', 'head', 'shR', 'shL', 'elR', 'elL', 'haR', 'haL', 'hjR', 'hjL', 'knR', 'knL', 'ftR', 'ftL'].forEach(k => { c.J[k] = V(); });
     c.fr = { R: V(), Ub: V(), Fb: V(), cr: V(), cu: V(), cf: V(), hr: V(), hu: V(), hf: V(), pR: V(), pF: V(), fR: V(0, 0, 1), fL: V(0, 0, 1) };
     c.up = new Float64Array(IDLE.fist);
-    c.wp = { pos: V(), dir: V(0, 1, 0), z: V(0, 0, 1), quat: new THREE.Quaternion(), b0: V(), b1: V(), pb0: V(), pb1: V(), fresh: false, str: V() };
+    c.wp = { pos: V(), dir: V(0, 1, 0), z: V(0, 0, 1), quat: new THREE.Quaternion(), b0: V(), b1: V(), pb0: V(), pb1: V(), fresh: false, str: V(), arw: V(0, 0, 1) };
     c.eye = V();
     const J = c.J;
     // hit boxes: [from, to, radius, part]. Part multiplies damage: head 1.5, torso 1, limbs less.
@@ -271,7 +271,7 @@
       [J.shR, J.elR, 0.055, 'arm'], [J.elR, J.haR, 0.05, 'arm'], [J.shL, J.elL, 0.055, 'arm'], [J.elL, J.haL, 0.05, 'arm'],
       [J.hjR, J.knR, 0.085, 'leg'], [J.knR, J.ftR, 0.07, 'leg'], [J.hjL, J.knL, 0.085, 'leg'], [J.knL, J.ftL, 0.07, 'leg']];
     c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.wetK = 0; c.rainK = 0; c.rainChk = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.swimK = 0; c.climbK = 0; c.climbPh = 0; c.swimMv = 0; c.swimPh = 0; c.swimDy = 0; c.stowSw = false;
-    c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.flinchA = 1; c.flinchP = 0; c.flinchR = 4.2; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.drawK = 0; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
+    c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.flinchA = 1; c.flinchP = 0; c.flinchR = 4.2; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.drawK = 0; c.rlP = 1; c.rlA = null; c.rlD = 0; c.drawKL = 0; c.nockd = false; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
     c.kick = V();
     // feet (right, left), and how the body is carrying itself
     c.fp = [foot(), foot()];
@@ -375,7 +375,7 @@
   }
   Rig.poses = { IDLE, READY, CARRY, GUARD, STAGGER, EAT, PICK };
 
-  const F = V(), R = V(), U = new THREE.Vector3(0, 1, 0), _swT = V(), _swP = V(), _swL = V(), Ub = V(), Fb = V(), cu = V(), cf0 = V(), cf = V(), cr = V(), crP = V(), t1 = V(), t2 = V(), t3 = V(), pole = V(), aimF = V(), aimU = V(), hand = V(), dirW = V(), tg = V();
+  const F = V(), R = V(), U = new THREE.Vector3(0, 1, 0), _swT = V(), _swP = V(), _swL = V(), _bA = V(), _bd = V(), _bS = V(), _bQ = V(), _bq = V(), _bW = V(), _bP = V(), Ub = V(), Fb = V(), cu = V(), cf0 = V(), cf = V(), cr = V(), crP = V(), t1 = V(), t2 = V(), t3 = V(), pole = V(), aimF = V(), aimU = V(), hand = V(), dirW = V(), tg = V();
   const _m = new THREE.Matrix4();
   function ik(S, T, a, b, pl, E, H, mx) {
     t1.subVectors(T, S);
@@ -436,7 +436,8 @@
       const free = fall ? H.open : cls === 'fist' && (c.combatK > 0.25 || c.alertK > 0.5) ? H.fist : H.relax;
       tR = inR ? (cls === 'item' ? H.hold : H.grip) : free;
       tL = inL || c.grip[1] > 0.5 || c.sheathK > 0.5 ? H.grip : free;
-      if (inL && cls === 'bow') tR = c.bowK > 0.6 ? (a.type === 'loose' ? H.open : H.hook) : free;
+      // (and taking the next arrow: open to let go and reach for it, pinching it from the quiver to the string)
+      if (inL && cls === 'bow') tR = c.bowK > 0.6 || c.rlP < BOW_NOCK ? (c.rlP < 0.47 ? H.open : c.rlP < BOW_NOCK && c.arrowsN > 0 ? H.hold : H.hook) : free;
       if (a.type === 'throw' && a.t > (a.w || 0) && !c.item) tR = H.open;
       const eh = Rig.eatHand(c);
       if (eh > 0) tL = H.hold; else if ((a.type === 'eat' || a.type === 'use') && !inR) tR = H.hold;
@@ -534,6 +535,26 @@
   // else, the head, an arm, a leg)
   const JOLT_W = [[1, 1, 0.8, 0.6], [0.8, 1.7, 0.6, 0.4], [0.6, 0.7, 1.8, 0.3], [0.6, 0.7, 0.5, 1.6]];
 
+  // Taking the next arrow (Rig.solve's archery, c.rlP): when each part ends, as parts of BOW_RL. The follow-through
+  // to BOW_FT, the reach to the quiver to BOW_AT, the fingers closing on an arrow to BOW_PULL, the pull to BOW_OUT,
+  // round to the string by BOW_NOCK, then a moment settling the fingers on it before the string can come back.
+  const BOW_RL = 0.62, BOW_FT = 0.12, BOW_AT = 0.45, BOW_PULL = 0.52, BOW_OUT = 0.68, BOW_NOCK = 0.92, BOW_SHOW = 0.6;
+  // where the drawing wrist is at each key (o): 0 the anchor, the string drawn ft of the way back (the wrist behind and
+  // beside the nock); 1 followed through, back along the jaw and out a little (as far as the shot was drawn); 2 at
+  // the quiver's mouth, over the ends of the arrows; 3 an arrow pulled up out of it; 4 at the string, at rest
+  function bowKey(k, ft, o) {
+    if (k === 0) return o.copy(_bS).lerp(_bA, ft).addScaledVector(aimF, -0.06).addScaledVector(R, 0.03);
+    if (k === 1) return bowKey(0, ft, o).addScaledVector(aimF, -0.03 - 0.09 * ft).addScaledVector(R, 0.04 * ft).addScaledVector(aimU, 0.01 * ft);
+    if (k === 2) return o.copy(_bQ).addScaledVector(_bq, 0.12).addScaledVector(U, 0.06).addScaledVector(cf, 0.02);
+    if (k === 3) return o.copy(_bQ).addScaledVector(_bq, 0.4).addScaledVector(U, 0.06).addScaledVector(cf, 0.02);
+    return bowKey(0, 0, o);
+  }
+  // t3 from key k0 to key k1, u of the way, lifted arc metres at the middle
+  function bowSeg(k0, k1, u, arc, ft) {
+    bowKey(k0, ft, _bP); bowKey(k1, ft, _bW);
+    t3.copy(_bP).lerp(_bW, u).addScaledVector(U, arc * Math.sin(Math.PI * u));
+  }
+
   // Work out every joint and the weapon's position for one character. Called once a simulation step for everyone.
   Rig.solve = function (c, dt) {
     const J = c.J, fr = c.fr, up = c.up, cls = Rig.clsOf(c.item), def = Rig.defOf(c.item), a = c.act, damp = HK.damp;
@@ -548,6 +569,21 @@
       // (near the edge the bottom holds them up, entity.js keeping them on the ground: the body stays down in the water)
       c.swimDy = c.pos.y <= HK.World.h(c.pos.x, c.pos.z) + 0.01 ? Math.min(0, HK.World.levelAt(c.pos.x, c.pos.z) - 1.33 - c.pos.y) : 0;
     } else c.swimDy = 0;
+    // the next arrow (c.rlP, 0 to 1: from a loose to the next arrow on the string, BOW_RL long; see bowKey). A loose that
+    // shot starts it over (c.rlD: how far the string was drawn); one that let the string down without shooting (drawn
+    // less than 0.22) leaves the arrow on. It goes three times as fast once a new draw has begun, so the arrow is on the
+    // string before it can fly. Raising a bow with nothing on the string (c.nockd) starts it at the reach.
+    if (c.item === 'bow') {
+      if (a.type === 'draw') c.drawKL = c.drawK;
+      const p0 = c.rlP;
+      if (a.type === 'loose' && c.rlA !== a) {
+        c.rlA = a;
+        if (c.drawKL > 0.22) { c.rlD = c.drawKL; c.rlP = 0; c.nockd = false; }
+        c.drawKL = 0;
+      } else if (c.rlP < 1) c.rlP = Math.min(1, c.rlP + dt / BOW_RL * (a.type === 'draw' ? 3 : 1));
+      else if (!c.nockd && c.arrowsN > 0 && c.bowK > 0.3) { c.rlD = 0; c.rlP = BOW_FT; }
+      if (p0 < BOW_NOCK && c.rlP >= BOW_NOCK && c.arrowsN > 0) c.nockd = true;
+    }
     const sy = Math.sin(c.yaw), cy = Math.cos(c.yaw);
     F.set(sy, 0, cy); R.set(-cy, 0, sy);
     // ---- how wary they are: the guard stays up for a while after any fighting, or while someone is close ----
@@ -1017,24 +1053,60 @@
     let leftSet = false, fistHit = false;
     c.grip[0] = c.item ? 1 : 0; c.grip[1] = 0; c.sheathK = 0;
     if (cls === 'bow' && c.bowK > 0.01 && c.lieK < 0.2 && c.climbK < 0.5) {
-      // archery: the bow arm (left) points down the aim, the right hand holds the string
+      // archery: the string comes back to an anchor at the jaw under the right eye (from the head's own frame, so it
+      // stays on the face however they aim); the bow hand is on the arrow's line, as far out as keeps the left arm all
+      // but straight (0.545 of its 0.55), its elbow turned out to the side; the drawing elbow goes out behind, at the
+      // height of the arrow
       const ap = clamp(c.pitch, -1.2, 1.2), cap = Math.cos(ap), sap = Math.sin(ap);
       aimF.copy(F).multiplyScalar(cap).addScaledVector(U, sap);
       aimU.copy(U).multiplyScalar(cap).addScaledVector(F, -sap);
-      t3.copy(J.chest).addScaledVector(aimF, 0.56).addScaledVector(aimU, 0.17).addScaledVector(R, -0.03);
+      _bA.copy(J.head).addScaledVector(fr.hf, 0.11).addScaledVector(fr.hu, -0.065).addScaledVector(fr.hr, 0.045);
+      _bd.copy(_bA).addScaledVector(aimU, -0.05).sub(J.shL);
+      const dA = _bd.dot(aimF), disc = dA * dA - _bd.lengthSq() + 0.545 * 0.545;
+      t3.copy(_bA).addScaledVector(aimF, clamp(Math.sqrt(Math.max(0, disc)) - dA, 0.45, 0.74)).addScaledVector(aimU, -0.05);
       // blend up from the carry position
       t1.copy(J.chest).addScaledVector(cr, -0.24).addScaledVector(cu, -0.2).addScaledVector(cf, 0.15);
       t3.lerp(t1, 1 - c.bowK);
-      pole.copy(cr).multiplyScalar(-0.6).addScaledVector(cu, -0.7).addScaledVector(cf, -0.2);
+      pole.copy(R).multiplyScalar(-0.85).addScaledVector(aimU, -0.45).addScaledVector(aimF, -0.1);
       ik(J.shL, t3, D.UA, D.FA, pole, J.elL, J.haL);
       wp.pos.copy(J.haL);
       wp.dir.copy(aimU).multiplyScalar(0.985).addScaledVector(R, 0.17).normalize();
       wp.z.copy(aimF);
-      wp.str.copy(J.haL).addScaledVector(aimF, -(0.15 + 0.42 * c.drawK));
-      t3.copy(wp.str).lerp(t1.copy(J.chest).addScaledVector(cr, 0.24).addScaledVector(cu, -0.24).addScaledVector(cf, 0.06), 1 - c.bowK);
-      pole.copy(cr).multiplyScalar(0.7).addScaledVector(cu, -0.2).addScaledVector(aimF, -0.6);
+      // the string at rest is 15 cm behind the grip; drawn, the nock comes back to the anchor (only once the next arrow
+      // is on it: c.rlP)
+      _bS.copy(J.haL).addScaledVector(aimF, -0.15);
+      const p = c.rlP, on = p >= BOW_NOCK;
+      if (on) {
+        // the wrist behind and beside the nock: the fingers reach forward round the string (body.js's HOOKAT)
+        bowKey(0, c.drawK * smooth(BOW_NOCK, 1, p), t3);
+        pole.copy(R).multiplyScalar(0.75).addScaledVector(aimF, -0.55).addScaledVector(aimU, 0.12);
+      } else {
+        // reloading: the quiver's mouth and its line, where drawHuman draws it
+        const bk = -0.15 - (c.hasPack ? 0.11 : 0);
+        _bQ.copy(J.chest).addScaledVector(cf, bk).addScaledVector(cr, 0.13).addScaledVector(cu, 0.24);
+        _bq.copy(J.chest).addScaledVector(cf, bk).addScaledVector(cr, -0.08).addScaledVector(cu, -0.14);
+        _bq.subVectors(_bQ, _bq).normalize();
+        // the follow-through, then (with arrows left) up over the shoulder to the quiver, a hold while the fingers close
+        // on an arrow, the pull, and round to the string; the elbow goes up for the reach (kq)
+        const ft = c.rlD;
+        let kq = 0;
+        if (p < BOW_FT) bowSeg(0, 1, 1 - (1 - p / BOW_FT) * (1 - p / BOW_FT), 0, ft);
+        else if (c.arrowsN <= 0) bowSeg(1, 4, smooth(BOW_FT, BOW_NOCK, p), 0, ft);
+        else if (p < BOW_AT) { const u = smooth(BOW_FT, BOW_AT, p); bowSeg(1, 2, u, 0.1, ft); kq = u; }
+        else if (p < BOW_PULL) { bowKey(2, ft, t3); kq = 1; }
+        else if (p < BOW_OUT) { bowSeg(2, 3, smooth(BOW_PULL, BOW_OUT, p), 0, ft); kq = 1; }
+        else { const u = smooth(BOW_OUT, BOW_NOCK, p); bowSeg(3, 4, u, 0.08, ft); kq = 1 - u; }
+        t2.copy(R).multiplyScalar(0.75).addScaledVector(aimF, -0.55).addScaledVector(aimU, 0.12);
+        pole.copy(U).multiplyScalar(0.85).addScaledVector(cr, 0.35).addScaledVector(cf, -0.1).lerp(t2, 1 - kq);
+        // the arrow in the hand points down the quiver to its foot as it comes out (drawHuman shows it once its point is
+        // inside, BOW_SHOW), then its point swings out past the right shoulder, clear of the head, and round to the aim
+        const u2 = smooth(BOW_OUT, BOW_NOCK, p);
+        _bP.copy(_bQ).addScaledVector(_bq, -0.4).sub(t3).normalize();
+        wp.arw.copy(_bP).multiplyScalar(1 - u2).addScaledVector(aimF, u2).addScaledVector(R, 0.7 * Math.sin(Math.PI * u2)).normalize();
+      }
+      t3.lerp(t1.copy(J.chest).addScaledVector(cr, 0.24).addScaledVector(cu, -0.24).addScaledVector(cf, 0.06), 1 - c.bowK);
       ik(J.shR, t3, D.UA, D.FA, pole, J.elR, J.haR);
-      if (c.bowK > 0.6) wp.str.copy(J.haR);
+      wp.str.copy(on && c.bowK > 0.6 ? J.haR : _bS);
       leftSet = true;
       c.grip[0] = 0; c.grip[1] = c.bowK;
     } else {
@@ -1274,7 +1346,8 @@
       _lo = true;
       _c2.copy(_c0).addScaledVector(_qa, -0.012); ell(_c2, _q1, _qa, _q2, 0.041, 0.004, 0.041, cDark);
       ell(_c1, _q1, _qa, _q2, 0.031, 0.012, 0.031, cBelt);
-      for (let i = 0, n = Math.min(QUIV.length, c.arrowsN); i < n; i++) {
+      const aOut = c.item === 'bow' && ((c.rlP >= BOW_SHOW && c.rlP < BOW_NOCK && c.bowK > 0.3) || (c.nockd && c.rlP >= BOW_NOCK && c.bowK > 0.6)) ? 1 : 0;
+      for (let i = 0, n = Math.min(QUIV.length, c.arrowsN - aOut); i < n; i++) {
         const o = QUIV[i];
         _qi.copy(_c0).addScaledVector(_qa, -0.06).addScaledVector(_q1, o[0]).addScaledVector(_q2, o[1]);
         _qo.copy(_c0).addScaledVector(_qa, 0.15 + 0.012 * o[2]).addScaledVector(_q1, o[0] * 1.7).addScaledVector(_q2, o[1] * 1.7);
@@ -1313,14 +1386,21 @@
       I.drawAt(c.item, _mm);
       if (c.item === 'bow') {
         // the string, from the bow's tips to its middle, or once drawn to the fingers hooked on it (body.js's HOOKAT)
-        const h = L2 ? smooth(0.5, 0.75, c.bowK) : 0;
+        const h = L2 && c.rlP >= BOW_NOCK ? smooth(0.5, 0.75, c.bowK) : 0;
         HK.Body.handAt(b, -1, HK.Body.HOOKAT, S, _c3).multiplyScalar(h).addScaledVector(_c2, 1 - h).add(wp.str);
         _c1.copy(wp.pos).add(_c2).addScaledVector(wp.dir, 0.64).addScaledVector(wp.z, -0.15); limb(_c1, _c3, 0.004, cString);
         _c1.copy(wp.pos).add(_c2).addScaledVector(wp.dir, -0.64).addScaledVector(wp.z, -0.15); limb(_c1, _c3, 0.004, cString);
-        if (c.bowK > 0.6 && (c.drawK > 0.02 || c.arrowsN > 0)) {
+        if (c.bowK > 0.6 && c.nockd && c.rlP >= BOW_NOCK) {
           // the arrow, from the string over the knuckles of the hand on the bow
           _y.copy(wp.pos).add(_c2).addScaledVector(wp.dir, 0.05).sub(_c3).normalize(); _x.crossVectors(_y, wp.dir).normalize(); _z.crossVectors(_x, _y);
           _mm.makeBasis(_x, _y, _z); _c0.copy(_c3).addScaledVector(_y, 0.36).add(_off); _mm.setPosition(_c0);
+          I.drawAt('arrow', _mm);
+        }
+        if (c.arrowsN > 0 && c.rlP >= BOW_SHOW && c.rlP < BOW_NOCK && c.bowK > 0.3) {
+          // the next arrow, pinched by its nock end in the drawing hand (body.js's HOLDAT), pointing wp.arw
+          HK.Body.handAt(b, -1, HK.Body.HOLDAT, S, _c3).add(J.haR);
+          _y.copy(wp.arw); _x.crossVectors(_y, Math.abs(_y.y) > 0.95 ? R : U).normalize(); _z.crossVectors(_x, _y);
+          _mm.makeBasis(_x, _y, _z); _c0.copy(_c3).addScaledVector(_y, 0.33).add(_off); _mm.setPosition(_c0);
           I.drawAt('arrow', _mm);
         }
       }

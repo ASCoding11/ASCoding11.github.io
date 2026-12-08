@@ -418,7 +418,7 @@
     this.swimK = damp(this.swimK, this.swimming ? 1 : 0, 6, dt);
     this.climbK = damp(this.climbK, this.climb ? 1 : 0, 10, dt);
     this.sprintK = damp(this.sprintK, this.sprinting ? 1 : 0, 9, dt);
-    this.bowK = damp(this.bowK, (a.type === 'draw' || this.aiming) && this.item === 'bow' ? 1 : 0, 12, dt);
+    this.bowK = damp(this.bowK, (a.type === 'draw' || a.type === 'loose' || this.aiming || this.rlP < 1) && this.item === 'bow' ? 1 : 0, 12, dt);     // (kept up through the next arrow: rig.js's c.rlP)
     this.flinchK = Math.max(0, this.flinchK - dt * (this.flinchR || 4.2));
     this.flashK = Math.max(0, this.flashK - dt * 9);
     this.kickK = Math.max(0, this.kickK - dt * 5);
