@@ -651,6 +651,9 @@
     if (!p.aiming) p.hipT = 1.2;   // hip fire turns the body to the crosshair for a moment
     // the sight line: from the camera through the crosshair, to whatever it meets
     var aim = RP.Cam.aimRay();
+    // aim assist: a sight line passing close to a guard bends onto him (camera.js, C.magnet; not for launchers)
+    var mag = !d.proj && RP.Cam.magnet ? RP.Cam.magnet(p, aim) : null;
+    if (mag) aim.dir.copy(mag.dir);
     var aimPoint = RP.Cam.aimPoint(aim, 300);
     // muzzle (from the model if held, else the chest)
     var mz = p.model && p.model.userData.muzzle ? p.model.userData.muzzle.getWorldPosition(_o) : p.actor.chest(_o).add(_dir.set(0, 0.2, 0));
@@ -664,6 +667,7 @@
     // spread: hip/aimed, moving, stealth, bloom, blind fire
     var c = p.cover, blind = c && c.blind && !p.aiming;
     var spread = P.spreadOf(p, d);
+    if (mag) spread *= 1 - mag.k * (d.pellets ? 0.25 : 0.55);   // assisted shots keep most of their rounds on the body
     if (blind) { spread = d.spread[0] * 2.2 + 3; if (c.low) dir.y += 0.04; }
     if (p.state === 'air') spread += 3;
     if (d.proj) {
@@ -672,12 +676,18 @@
       RP.Combat.noise(p.pos, 60, 'shot', p);
     } else {
       var res = RP.Combat.fire(p, mz.clone(), dir, d, { spread: spread, suppressed: d.suppressed });
-      if (res && res.ent) { p.hits++; RP.emit('hitmark', !res.ent.alive ? 'kill' : res.region === 'head' ? 'head' : 'hit'); }
+      if (res && res.ent) {
+        p.hits++; RP.emit('hitmark', !res.ent.alive ? 'kill' : res.region === 'head' ? 'head' : 'hit');
+        if (!res.ent.alive) RP.G.hitstop = Math.max(RP.G.hitstop || 0, d.auto ? 0.03 : 0.06);   // a kill lands: the world catches for a beat
+      }
     }
     // feedback
     var big = d.dmg > 50 || d.pellets || d.cat === 'heavy';
     if (!d.suppressed || Math.random() < 0.3) RP.FX.muzzle(mz, dir, big && !d.suppressed);
-    RP.Audio.shot(d.snd, mz.clone(), { suppressed: d.suppressed });
+    RP.Audio.shot(d.snd, mz.clone(), { suppressed: d.suppressed, own: true });
+    // weight: the view is pushed back a touch, and the phone or pad kicks with it
+    RP.Cam.punch(d.suppressed ? 0.3 : (big ? 2.2 : d.auto ? 0.55 : 1.1) * (p.aiming ? 0.7 : 1));
+    RP.haptic(big ? 'fireBig' : 'fire', d.auto ? 0.8 : 1);
     if (d.rtype !== 'shell' && d.rtype !== 'break' && d.rtype !== 'revolver' && !d.proj) RP.FX.shell(p.model ? p.model.userData.eject.getWorldPosition(new T.Vector3()) : mz, dir, new T.Vector3(-dir.z, 0, dir.x).negate());
     // recoil: the first rounds of a burst climb hard, then the muzzle settles into a smaller, weaving pattern
     // (a learnable spray, not noise); a pause of a quarter second starts a new burst with a new weave
@@ -818,6 +828,7 @@
     if (p.armour > 0 && info && info.region === 'torso' && !info.fall) { var ab = Math.min(p.armour, amt * 0.66); p.armour -= ab; amt -= ab; }
     p.hp -= amt; p.lastHit = RP.G.time;
     RP.emit('hurt', p, info);
+    RP.haptic(info && info.explosion ? 'boom' : 'hurt', 0.5 + amt / 40);
     if (info && info.dir) p.actor.flinch(-info.dir.x, -info.dir.z, Math.min(1, amt / 25));
     if (RP.Cam) RP.Cam.shake(Math.min(0.5, amt / 60));
     if (p.hp <= 0) { p.hp = 0; die(p, info); return; }

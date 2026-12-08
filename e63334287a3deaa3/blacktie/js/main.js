@@ -70,6 +70,9 @@
       if (mm.waveGuards) mm.waveGuards.forEach(function (list, wi) { if (wi < fromStep - 1) list.forEach(function (g) { g.hp = 0; g.alive = false; g.actor.root.visible = false; g.ghost = true; }); });
     }
     enterStep(mm);
+    // the opening card: which mission, and the point of it
+    if (!fromStep) RP.HUD.banner(m.free ? 'Free roam · ' + m.where : 'Mission ' + m.num + ' · ' + m.where, m.goalTitle || m.title, m.goal || '', 6);
+    else { var cs = m.steps[fromStep]; RP.HUD.banner('Checkpoint', cs.text, cs.sub, 3.5); }
     RP.emit('alert', RP.Alert.level);
     R.warm();
     G.paused = false; G.running = true;
@@ -82,7 +85,7 @@
     G.objPos = s.at ? new T.Vector3(s.at.x, s.at.y || 0, s.at.z) : null;
     if (s.checkpoint) { Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; if (mm.step > 0) RP.emit('toast', 'Checkpoint'); }
     if (s.enter) s.enter(mm);
-    if (mm.step > 0) RP.Audio.ui('objective');
+    if (mm.step > 0) { RP.Audio.ui('objective'); RP.HUD.banner('New objective', s.text, s.sub, 4); }
   }
   function stepMission(dt) {
     var mm = G.mission; if (!mm || G.over) return;
@@ -235,7 +238,7 @@
     setFrom = from; qWant = null; showScreen('settings');
     var S = RP.settings, f = $('setForm');
     f.quality.value = R.qname; f.targeting.value = S.targeting; f.difficulty.value = S.difficulty;
-    f.sens.value = S.sens; f.volume.value = S.volume; f.invertY.checked = S.invertY; f.blood.checked = S.blood; f.camShake.checked = S.camShake; f.fov.value = S.fov || 0;
+    f.sens.value = S.sens; f.volume.value = S.volume; f.invertY.checked = S.invertY; f.blood.checked = S.blood; f.camShake.checked = S.camShake; f.vibrate.checked = S.vibrate !== false; f.fov.value = S.fov || 0;
     f.onchange = function (e) {
       var t = e.target;
       if (t.name === 'quality') { qWant = t.value; $('qNote').hidden = qWant === R.qname; return; }   // applied by Done (the page reloads)

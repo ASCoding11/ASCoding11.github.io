@@ -16,7 +16,7 @@
       obj: $('objective'), prompt: $('prompt'), sub: $('subs'), toast: $('toast'), dmg: $('dmgDir'), wheel: $('wheel'), mm: $('minimap'), stam: $('stamina'), stealth: $('stealthTag'), aware: $('aware'), awS1: $('awS1'), awS2: $('awS2') };
     H.mmCtx = H.el.mm.getContext('2d');
     // the hit marker pops (scales in, then fades): white for a hit, gold for a head shot, red for the last one
-    RP.on('hitmark', function (k) { var hm = H.el.hit; hm.className = ''; void hm.offsetWidth; hm.className = 'on ' + k; clearTimeout(H._hm); H._hm = setTimeout(function () { hm.className = ''; }, k === 'kill' ? 340 : 240); RP.Audio.ui(k === 'kill' ? 'kill' : 'hit'); H.lastAction = RP.G.time; });
+    RP.on('hitmark', function (k) { var hm = H.el.hit; hm.className = ''; void hm.offsetWidth; hm.className = 'on ' + k; clearTimeout(H._hm); H._hm = setTimeout(function () { hm.className = ''; }, k === 'kill' ? 340 : 240); RP.Audio.ui(k === 'kill' || k === 'head' ? k : 'hit'); RP.haptic(k === 'kill' || k === 'head' ? k : 'hit'); H.lastAction = RP.G.time; });
     RP.on('sub', function (text, dur) {
       // two guards saying the same line at once show it once
       for (var i = 0; i < H.subs.length; i++) if (H.subs[i].text === text) { H.subs[i].t = Math.max(H.subs[i].t, dur || 2.5); return; }
@@ -42,6 +42,13 @@
   H.dmgArc = function (a) {
     var d = document.createElement('div'); d.className = 'arc'; d.style.transform = 'rotate(' + (-a * 180 / Math.PI) + 'deg)';
     H.el.dmg.appendChild(d); setTimeout(function () { d.remove(); }, 900);
+  };
+  // a centred card over the view: the mission's opening (what it is and what you are there to do) and each new
+  // objective, with its hint (the corner box hides hints on phones); fades out after `secs`
+  H.banner = function (kicker, text, sub, secs) {
+    var b = H.el.banner || (H.el.banner = $('banner')); if (!b) return;
+    b.children[0].textContent = kicker || ''; b.children[1].textContent = text || ''; b.children[2].textContent = sub || '';
+    b.classList.add('on'); H.bannerT = secs || 3.5;
   };
   H.objective = function (text, sub) { H.el.obj.innerHTML = text ? '<b>' + esc(text) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') : ''; H.el.obj.classList.toggle('on', !!text); };
 
@@ -197,6 +204,7 @@
     for (var i = H.subs.length - 1; i >= 0; i--) { H.subs[i].t -= dt; if (H.subs[i].t <= 0) { H.subs.splice(i, 1); ch = true; } }
     if (ch) renderSubs();
     if (H.toastT > 0) { H.toastT -= dt; if (H.toastT <= 0) e.toast.classList.remove('on'); }
+    if (H.bannerT > 0) { H.bannerT -= dt; if (H.bannerT <= 0 && e.banner) e.banner.classList.remove('on'); }
     // what's under the crosshair (for the red reticle)
     H._xt = (H._xt || 0) + dt;
     if (showX && H._xt > 0.1) {

@@ -18,6 +18,7 @@
   RP.missions.register({
     id: 'villa', num: 1, title: 'Lemon Light', where: 'Villa Calcara, Amalfi · dusk',
     blurb: 'Halcyon Group\'s fixer is hosting a party on the terrace of Villa Calcara. His ledger of payments sits in the study. Slip in from the lemon terraces, take it, and leave by the cliff steps. Going unseen earns the Ghost rating.',
+    goal: 'Steal the fixer\'s ledger from the villa study, then escape down the cliff steps. Stay unseen for the Ghost rating.',
     atmos: 'dusk', night: true, start: { x: -146, z: -14, y: 16.5, yaw: -0.65 }, alert: true,
     loadout: { knife: 0, corsa: 45, vespa: 96, smoke: 2, frag: 1, _start: 'corsa' },
     spawns: [{ x: -128, z: 31 }, { x: -150, z: -10 }, { x: -92, z: 35 }, { x: -176, z: 2 }],
@@ -59,6 +60,7 @@
   RP.missions.register({
     id: 'piazza', num: 2, title: 'Saint\'s Square', where: 'Piazza Duomo, Amalfi · late afternoon',
     blurb: 'Your contact is pinned down in the cathedral porch at the top of the steps, and Halcyon\'s men hold the square. Come in through the Porta della Marina, clear the piazza, and get to the porch. Use the fountain, the stall and the van for cover.',
+    goal: 'Fight through three waves of Halcyon gunmen in the square and reach your contact on the cathedral steps.',
     atmos: 'golden', start: { x: 0.5, z: 11, y: 2.6, yaw: Math.PI }, alert: true, reinforce: false, armour: 100,
     loadout: { corsa: 60, tern: 150, breaker: 30, frag: 3, smoke: 1, _start: 'tern' },
     setup: function (m) {
@@ -113,6 +115,7 @@
   RP.missions.register({
     id: 'chase', num: 3, title: 'Coast Road', where: 'Amalfi to the far town · early evening',
     blurb: 'You have the ledger and Halcyon knows it. A Brezza Spider is waiting on the waterfront: take the coast road east, through the tunnels and over the viaduct, down into the next town, and out to sea on the launch at its pier. Their saloons will be on your tail and they have a helicopter.',
+    goal: 'Get the ledger out of Amalfi: drive the coast road east with Halcyon on your tail, then escape by sea.',
     atmos: 'golden', start: { x: 24, z: 20.5, y: 2.6, yaw: 0.9 }, alert: true, reinforce: false, armour: 100, traffic: true,
     loadout: { corsa: 90, vespa: 192, frag: 2, _start: 'corsa' },
     setup: function (m) {
@@ -143,7 +146,8 @@
   // ------------------------------------------------------------------ free roam
   RP.missions.register({
     id: 'free', num: 0, title: 'Free Roam', where: 'Amalfi · afternoon', free: true,
-    blurb: 'The whole town, no objectives. Halcyon\'s guards hold the villa, the harbour, the piazza and the coast road. Start trouble and the alert level climbs; break line of sight and stay out of the search circle to shake them off.',
+    goalTitle: 'Clear Halcyon out of Amalfi', goal: 'Their guards hold the villa, the harbour, the piazza and the coast road. Take them all down, any way you like: the yellow marker leads to the nearest one.',
+    blurb: 'The whole town and every weapon. Halcyon\'s guards hold the villa, the harbour, the piazza and the coast road: take them all down, any way you like (a marker leads to the nearest). Start trouble and the alert level climbs; break line of sight and stay out of the search circle to shake them off.',
     atmos: 'afternoon', start: { x: -4, z: 16, y: 2.6, yaw: Math.PI }, alert: true, armour: 50, traffic: true,
     loadout: { knife: 0, bat: 0, crowbar: 0, hammer: 0, club: 0, machete: 0, corsa: 90, bastion: 36, vespa: 192, tern: 180, gale: 150, breaker: 42, twinbore: 30, longreach: 30, mauler: 200, thumper: 8, hornet: 4, frag: 4, sticky: 3, smoke: 3, _start: 'corsa' },
     setup: function (m) {
@@ -158,6 +162,17 @@
       for (i = 0; i < 5; i++) RP.AI.spawnCiv({ x: -6 - i * 1.5, z: -60 - i * 12 }, { wander: 8 });
       pickup('armour', 12, 20, 2.6); pickup('mod:suppressor', -7, 19, 2.6); pickup('mod:scope', -3, 19.5, 2.6); pickup('mod:grip', 1, 19.5, 2.6); pickup('mod:extmag', 5, 19, 2.6); pickup('health', -16, -10, 5); pickup('ammo', 26, 27, 1.6); pickup('health', -150, -6, 16.5); pickup('armour', 28, -20, 13); pickup('ammo', -9, -100, 13);
     },
-    steps: [{ text: 'Free roam', sub: 'Tab: weapons · Esc: menu', at: null, check: function () { return false; } }]
+    // the bounty: every guard placed at the start; the marker follows the nearest one still standing
+    steps: [{ text: 'Clear Halcyon out of Amalfi', sub: 'Tab: weapons · Esc: menu', at: null,
+      enter: function (m) { m.bounty = RP.G.guards.filter(function (g) { return g.alive; }); m.bLeft = -1; m.bT = 0; },
+      check: function (m, dt) {
+        m.bT -= dt; if (m.bT > 0) return false; m.bT = 0.4;
+        var p = RP.G.player, left = 0, nearest = null, nd = 1e9;
+        m.bounty.forEach(function (g) { if (!g.alive) return; left++; var d = g.pos.distanceTo(p.pos); if (d < nd) { nd = d; nearest = g; } });
+        if (left !== m.bLeft) { m.bLeft = left; RP.HUD.objective('Clear Halcyon out of Amalfi', (m.bounty.length - left) + ' of ' + m.bounty.length + ' guards down · Tab: weapons'); }
+        RP.G.objPos = nearest ? (RP.G.objPos || new T.Vector3()).set(nearest.pos.x, nearest.pos.y + 2.1, nearest.pos.z) : null;
+        return left === 0;
+      } }],
+    rate: function (m) { var p = RP.G.player; return [['Guards down', m.bounty ? m.bounty.length : p.kills], ['Accuracy', p.shots ? Math.round(p.hits / p.shots * 100) + '%' : '—'], ['Time', RP.Run.time()]]; }
   });
 })();
