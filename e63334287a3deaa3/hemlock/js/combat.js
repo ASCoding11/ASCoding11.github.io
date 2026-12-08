@@ -138,7 +138,7 @@
   function guardSeg(t) {
     const g = t.item && GSEG[Rig.clsOf(t.item)], wp = t.wp;
     if (!g || !wp.fresh) return false;
-    _g0.copy(wp.pos).addScaledVector(wp.dir, g[0]); _g1.copy(wp.pos).addScaledVector(wp.dir, g[1]);
+    _g0.copy(wp.pos).addScaledVector(wp.dir, g[0] + (wp.sl || 0)); _g1.copy(wp.pos).addScaledVector(wp.dir, g[1] + (wp.sl || 0));
     return true;
   }
   function sweep(c, chars, animals) {
