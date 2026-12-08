@@ -16,6 +16,11 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Bucket': 'Balde', 'Blue bucket': 'Balde azul', 'Bar stool': 'Banqueta', 'Suitcase': 'Valija', 'Trash bag': 'Bolsa de basura', 'Shopping basket': 'Canasto',
   'Speaker': 'Parlante', 'Watering can': 'Regadera', 'Clothes rack': 'Perchero', 'Laptop': 'Laptop', 'Mini fridge': 'Heladerita', 'Food tray': 'Bandeja',
   // props of the rainforest map
+  'Pebble pile': 'Montón de piedritas', 'Mushroom cluster': 'Racimo de hongos', 'Bunch of bananas': 'Racimo de bananas', 'Camp lantern': 'Farol de campamento',
+  'Campfire pot': 'Olla de fogata', 'Jungle fern': 'Helecho de la selva', 'Broad-leaf plant': 'Planta de hojas anchas', 'Jungle flower': 'Flor de la selva',
+  'River rock': 'Piedra de río', 'Mossy boulder': 'Roca con musgo', 'Clay urn': 'Vasija de barro', 'Tropical fruit basket': 'Canasta de frutas tropicales',
+  'Trail backpack': 'Mochila de excursión', 'Rolled sleeping bag': 'Bolsa de dormir enrollada', 'Camp stool': 'Banquito de campamento',
+  'Expedition crate': 'Cajón de expedición', 'Mossy log': 'Tronco con musgo', 'Stone idol': 'Ídolo de piedra',
   'a prop': 'un objeto',
   // props of the spaceship map
   'Energy cell': 'Celda de energía', 'Space helmet': 'Casco espacial', 'Space meal box': 'Vianda espacial', 'Crew med kit': 'Botiquín de a bordo', 'Power cable coil': 'Rollo de cable',
