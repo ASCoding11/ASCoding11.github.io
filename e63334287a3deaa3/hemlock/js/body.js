@@ -1562,15 +1562,15 @@
     X.copy(bx).applyQuaternion(QH); Y.copy(by).applyQuaternion(QH); Z.copy(bz).applyQuaternion(QH);
     set(bh, X, Y, Z, A);
   }
-  // a foot: pointing the way it was planted (fwd), tipped half-way toward the shin (a trailing foot points its toe
-  // down), toes turned out a little
+  // a foot: pointing the way it was planted (fwd), tipped tip of the way toward the shin (a trailing foot points its
+  // toe down; climbing, much less, so the toes stay to the bark), toes turned out a little
   const FX = V(), FZ = V();
   // a hand on the weapon turns about the forearm so the handle runs through the fist, thumb side toward the blade: the
   // hand holding it, and the other one as far as it is on it too (or, drawing a bow, hooked on the string)
   const GD = V(), GZ = V(), GT = V(), GY = V();
   function grip(bone, el, ha, sg, c) {
     const wp = c.wp;
-    if (!c.item || !wp || c.lieK > 0.5) return;
+    if (!c.item || !wp || c.lieK > 0.5 || c.climbK > 0.5) return;
     const own = wp.pos.distanceToSquared(ha) < 1e-6;
     // (the left hand steadying a sword's scabbard as it is drawn turns to the scabbard instead, thumb toward the hilt:
     // rig.js's sheathK and sheathDir)
@@ -1614,9 +1614,26 @@
     X.set(e[0], e[1], e[2]); GY.set(e[4], e[5], e[6]).applyQuaternion(PQ); GZ.set(e[8], e[9], e[10]).applyQuaternion(PQ);
     bone.matrixWorld.makeBasis(X, GY, GZ).setPosition(ha.x + o.x, ha.y + o.y, ha.z + o.z);
   }
-  function foot(bone, kn, ft, fwd, by, sg) {
+  // climbing, a hand on the bark (rig.js's climbHolds) turns its palm to the trunk of tree t and bends back at the
+  // wrist, so the fingers run up along the bark instead of into it; k of the way
+  const IDQ = new THREE.Quaternion();
+  function onBark(bone, el, ha, t, k) {
+    palmTo(bone, el, ha, MT.set(t.x, ha.y, t.z), k);
+    MO.set(ha.x - t.x, 0, ha.z - t.z);
+    if (MO.lengthSq() < 1e-6) return;
+    MO.normalize();
+    GD.subVectors(ha, el).normalize();
+    GT.copy(GD).addScaledVector(MO, 0.1 - GD.dot(MO));
+    if (GT.lengthSq() < 1e-6) return;
+    PQ.setFromUnitVectors(GD, GT.normalize());
+    if (k < 1) PQ.slerp(IDQ, 1 - k);
+    const e = bone.matrixWorld.elements;
+    X.set(e[0], e[1], e[2]).applyQuaternion(PQ); GY.set(e[4], e[5], e[6]).applyQuaternion(PQ); GZ.set(e[8], e[9], e[10]).applyQuaternion(PQ);
+    bone.matrixWorld.makeBasis(X, GY, GZ).setPosition(ha.x + o.x, ha.y + o.y, ha.z + o.z);
+  }
+  function foot(bone, kn, ft, fwd, by, sg, tip) {
     FX.crossVectors(by, fwd).normalize(); FZ.crossVectors(FX, by);
-    d.subVectors(ft, kn).normalize(); q.setFromUnitVectors(bd, d); q2.set(0, 0, 0, 1).slerp(q, 0.65 * smooth(0.45, 1.1, Math.acos(clamp(bd.dot(d), -1, 1))));
+    d.subVectors(ft, kn).normalize(); q.setFromUnitVectors(bd, d); q2.set(0, 0, 0, 1).slerp(q, tip * smooth(0.45, 1.1, Math.acos(clamp(bd.dot(d), -1, 1))));
     X.copy(FX).applyQuaternion(q2); Y.copy(by).applyQuaternion(q2); Z.copy(FZ).applyQuaternion(q2);
     const a = sg * 0.11, ca = Math.cos(a), sa = Math.sin(a);
     d2.copy(X).multiplyScalar(ca).addScaledVector(Z, -sa); Z.multiplyScalar(ca).addScaledVector(X, sa); X.copy(d2);
@@ -1804,12 +1821,14 @@
     if (c.eatLK > 0.01) palmTo(bn[HAL], J.elL, J.haL, eatAt(c, J, f, 1), c.eatLK);
     // a hand held to a hurt side (rig.js's clutchK) turns its palm in to the body, across and a little back from it
     if (c.clutchK > 0.01) { const L = c.clutchL, ha = L ? J.haL : J.haR; palmTo(bn[L ? HAL : HAR], L ? J.elL : J.elR, ha, MT.copy(ha).addScaledVector(f.cr, L ? 0.2 : -0.2).addScaledVector(f.cf, -0.1), c.clutchK); }
+    if (c.climbK > 0.3 && c.cl && c.cl.tree) { const k = smooth(0.3, 0.7, c.climbK); onBark(bn[HAR], J.elR, J.haR, c.cl.tree, k); onBark(bn[HAL], J.elL, J.haL, c.cl.tree, k); }
     if (body.hi && body.hi.visible) { fingers(body, HAR, -1, c.handR || B.HAND.relax); fingers(body, HAL, 1, c.handL || B.HAND.relax); }
     bd.copy(f.Ub).negate();
+    const tip = 0.65 - 0.45 * (c.climbK || 0);
     chain(bn[THR], bn[SHR], null, J.hjR, J.knR, J.ftR, L0, f.Ub, f.pF, bd);
-    foot(bn[FTR], J.knR, J.ftR, f.fR, f.Ub, -1);
+    foot(bn[FTR], J.knR, J.ftR, f.fR, f.Ub, -1, tip);
     chain(bn[THL], bn[SHL], null, J.hjL, J.knL, J.ftL, L0, f.Ub, f.pF, bd);
-    foot(bn[FTL], J.knL, J.ftL, f.fL, f.Ub, 1);
+    foot(bn[FTL], J.knL, J.ftL, f.fL, f.Ub, 1, tip);
     body.mat.userData.bend.value.set(bent(J.shR, J.elR, J.haR), bent(J.shL, J.elL, J.haL), bent(J.hjR, J.knR, J.ftR), bent(J.hjL, J.knL, J.ftL));
   };
   // how far a joint is bent (0 straight, 1 a right angle), for the creases in the cloth

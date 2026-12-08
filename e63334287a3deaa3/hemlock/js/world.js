@@ -265,6 +265,18 @@
     }
     return best;
   };
+  // How far out the bark of tree t is from the middle of its trunk at height y, as drawn (oakGeo, pineGeo, birchGeo:
+  // each kind's trunk narrows going up; the collider is one size all the way up), for a climber's hands and feet
+  const BARK_OAK = [[-0.15, 0.5], [3.75, 0.405], [7.65, 0.3], [9.4, 0.2], [11.1, 0.12]];
+  W.barkR = function (t, y) {
+    const v = (y - t.y + 0.2) / t.s;      // (its height in the tree's own shape: drawn 0.2 below its foot, and scaled)
+    if (t.type === 'pine') return t.s * (0.4 - 0.3 * clamp((v + 0.1) / 16.6, 0, 1));
+    if (t.type === 'birch') return t.s * (0.26 - 0.14 * clamp((v + 0.1) / 9.4, 0, 1));
+    const P = BARK_OAK;
+    if (v <= P[0][0]) return t.s * P[0][1];
+    for (let i = 1; i < P.length; i++) if (v < P[i][0]) return t.s * (P[i - 1][1] + (P[i][1] - P[i - 1][1]) * (v - P[i - 1][0]) / (P[i][0] - P[i - 1][0]));
+    return t.s * P[P.length - 1][1];
+  };
   // Is the straight line between two points clear of ground, trunks and rocks? (for bots and animals seeing things)
   const _v = new THREE.Vector3();
   W.clear = function (a, b, pad) {

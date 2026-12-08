@@ -237,13 +237,12 @@
     else if (this.stamina <= 0) dh = -1;
     c.h += dh * dt;
     c.ang += -inp.mx * T.CLIMB_ORBIT * dt;
-    this.climbPh = (this.climbPh || 0) + Math.abs(dh) * dt * 5 + Math.abs(inp.mx) * dt * 3;
     // near the top, going up and not steering round, work round the trunk to the limb under the perch they will step
     // out onto (W.limbAt), so they come up onto a branch and not between two
     const pr = Math.min(t.perchR - 0.3, t.r + 0.55);
     if (dh > 0 && c.h > top - 2.0 && Math.abs(inp.mx) < 0.3) {
       const da = W.limbAt(t, c.ang, pr) - c.ang, st = Math.max(-2.2 * dt, Math.min(2.2 * dt, da));
-      c.ang += st; this.climbPh += Math.abs(st) / T.CLIMB_ORBIT * 3;
+      c.ang += st;
     }
     const rr = t.r + 0.36;
     this.pos.set(t.x + Math.cos(c.ang) * rr, t.y + c.h, t.z + Math.sin(c.ang) * rr);
