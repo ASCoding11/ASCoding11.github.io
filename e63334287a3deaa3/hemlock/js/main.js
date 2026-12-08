@@ -325,7 +325,8 @@
       const now = performance.now() / 1000, a = now * 0.05;
       // the menu: a slow circle over the arena, or (Your look open) in close on you standing on a start stone
       dressK = M.phase === 'menu' ? damp(dressK, UI.lookOpen ? 1 : 0, 3.4, Math.min(dt, 0.1)) : 0;
-      const e = dressK * dressK * (3 - 2 * dressK);
+      faceK = damp(faceK, UI.lookOpen && UI.lookFace ? 1 : 0, 3, Math.min(dt, 0.1));
+      const e = dressK * dressK * (3 - 2 * dressK), fk = faceK * faceK * (3 - 2 * faceK), mix = (a, b) => a + (b - a) * fk;
       if (e < 0.002) {
         camera.position.set(Math.sin(a) * 44, W.CENTER_H + 13, Math.cos(a) * 44);
         camera.lookAt(0, W.CENTER_H + 2.5, 0);
@@ -334,18 +335,19 @@
       }
       const p = ensurePreview(), fx = Math.sin(p.yaw0), fz = Math.cos(p.yaw0);
       // fit you into the part of the screen the panel leaves free (to its right, or above it on a phone held upright):
-      // from the knees up, or from the waist up when that part is small
+      // from the knees up, or from the waist up when that part is small; or (choosing a head, hair or beard: UI.lookFace)
+      // the head and shoulders, from nearer eye level
       const sw = window.innerWidth, sh = window.innerHeight, card = document.querySelector('#menu .card').getBoundingClientRect();
       let x0 = 0, y1 = sh;
       if (sw >= sh) x0 = clamp(card.right, 0, sw * 0.62); else y1 = clamp(card.top, sh * 0.3, sh);
-      const fw = sw - x0, fh = y1, waist = fh < 420, bh = waist ? 1.1 : 1.62, bc = waist ? 1.45 : 1.17;
-      const ppm = Math.min(0.84 * fh / bh, 0.84 * fw / 0.95);                // pixels to the metre
+      const fw = sw - x0, fh = y1, waist = fh < 420, bh = mix(waist ? 1.1 : 1.62, 0.58), bc = mix(waist ? 1.45 : 1.17, 1.66);
+      const ppm = Math.min(0.84 * fh / bh, 0.84 * fw / mix(0.95, 0.62));                // pixels to the metre
       let tn = Math.tan(15 * Math.PI / 180), dist = sh / 2 / (ppm * tn);
       if (dist > 6) { dist = 6; tn = Math.min(Math.tan(25 * Math.PI / 180), sh / 2 / (ppm * dist)); }     // (a wider lens rather than standing off in the trees)
       const fov = Math.atan(tn) * 360 / Math.PI;
       const nx = (x0 + sw) / sw - 1, ny = 1 - y1 / sh;                       // the middle of the free part, -1..1
       const sway = Math.sin(now * 0.37) * 0.05;
-      _p.set(p.pos.x + fx * dist + fz * sway, p.pos.y + bc + 0.15 + Math.sin(now * 0.23) * 0.03, p.pos.z + fz * dist - fx * sway);
+      _p.set(p.pos.x + fx * dist + fz * sway, p.pos.y + bc + mix(0.15, 0.05) + Math.sin(now * 0.23) * 0.03, p.pos.z + fz * dist - fx * sway);
       // look past you to one side, so you stand in the middle of the free part (screen right is (fz, 0, -fx))
       const ox = nx * dist * (sw / sh) * tn, oy = ny * dist * tn;
       _v.set(p.pos.x - fz * ox, p.pos.y + bc - oy, p.pos.z + fx * ox);
@@ -417,7 +419,7 @@
   }
 
   // ------------------------------------------------------------------ the menu's Your look: you, on a start stone
-  let preview = null, dressK = 0;
+  let preview = null, dressK = 0, faceK = 0;
   const NOBODY = [];
   function ensurePreview() {
     if (preview) return preview;

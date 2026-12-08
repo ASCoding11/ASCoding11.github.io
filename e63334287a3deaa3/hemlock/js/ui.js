@@ -496,8 +496,8 @@
   // Hair, beard and clothes by name, the colours as swatches. While it is open the rest of the menu steps aside and the
   // camera comes in on you, standing on a start stone (main.js). What you pick is saved with the settings
   // (settings.look, core.js) and sent to the room when you join (net.js), so everyone sees you as you chose.
-  const LOOK_NAMES = { h: ['Tousled', 'Long', 'Top knot', 'Cropped', 'Curls', 'Bob', 'Tied back', 'Crest', 'Swept back', 'Bald'], b: ['No beard', 'Stubble', 'Full beard', 'Goatee'], o: ['Tunic', 'Jerkin', 'Vest'] };
-  const LOOK_ROWS = [['h', 'Hair'], ['c', 'Hair colour'], ['k', 'Skin'], ['b', 'Beard'], ['o', 'Clothes']];
+  const LOOK_NAMES = { f: ['Oval', 'Square', 'Round', 'Narrow', 'Heart', 'Rugged'], h: ['Tousled', 'Long', 'Top knot', 'Cropped', 'Curls', 'Bob', 'Tied back', 'Crest', 'Swept back', 'Bald'], b: ['No beard', 'Stubble', 'Full beard', 'Goatee'], o: ['Tunic', 'Jerkin', 'Vest'] };
+  const LOOK_ROWS = [['f', 'Head'], ['h', 'Hair'], ['c', 'Hair colour'], ['k', 'Skin'], ['b', 'Beard'], ['o', 'Clothes']];
   const hexOf = v => '#' + v.toString(16).padStart(6, '0'), lum = v => 0.3 * (v >> 16 & 255) + 0.59 * (v >> 8 & 255) + 0.11 * (v & 255);
   // the colours in a sensible order: hair dark to fair, skin fair to dark
   const swOrder = k => { const a = [...Array(HK.Body.CHOICES[k]).keys()].sort((i, j) => lum(HK.Body.swatch(k, i)) - lum(HK.Body.swatch(k, j))); return k === 'k' ? a.reverse() : a; };
@@ -512,7 +512,7 @@
   }
   UI.lookOpen = false;
   function lookDress(on) {
-    UI.lookOpen = on; $('menu').classList.toggle('dress', on);
+    UI.lookOpen = on; UI.lookFace = false; $('menu').classList.toggle('dress', on);
     if (on) { renderLook(); UI.spin = 0; }
   }
   function lookPick(e) {
@@ -520,6 +520,7 @@
     if (!b) return;
     const l = HK.settings.look, k = b.dataset.k, n = HK.Body.CHOICES[k], foc = document.activeElement === b;
     l[k] = b.dataset.v != null ? +b.dataset.v : (lookIdx()[k] + +b.dataset.d + n) % n;
+    if (k !== 'k') UI.lookFace = k !== 'o';         // (the camera comes in on your head for a head, hair or beard, back out for clothes)
     HK.Sfx.unlock(); HK.Sfx.play('ui'); HK.saveSettings(); renderLook();
     if (foc) { const q = $('lookRows').querySelector(b.dataset.v != null ? '[data-k="' + k + '"][data-v="' + l[k] + '"]' : '[data-k="' + k + '"][data-d="' + b.dataset.d + '"]'); if (q) q.focus(); }
   }
@@ -567,8 +568,8 @@
     // your look
     $('lookBox').addEventListener('toggle', () => lookDress($('lookBox').open));
     $('lookRows').addEventListener('click', lookPick);
-    click('btnFace', () => { const l = s.look; Object.assign(l, lookIdx()); l.s = HK.newLookSeed(); HK.saveSettings(); renderLook(); });       // (what the rows show stays)
-    click('btnLookAll', () => { s.look = { s: HK.newLookSeed(), h: -1, c: -1, k: -1, b: -1, o: -1 }; HK.saveSettings(); renderLook(); });
+    click('btnFace', () => { const l = s.look; Object.assign(l, lookIdx()); l.s = HK.newLookSeed(); UI.lookFace = true; HK.saveSettings(); renderLook(); });       // (what the rows show stays)
+    click('btnLookAll', () => { s.look = Object.assign({ s: HK.newLookSeed() }, HK.LOOK_ANY); UI.lookFace = false; HK.saveSettings(); renderLook(); });
     click('btnLookDone', () => { $('lookBox').open = false; });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && UI.lookOpen && UI.screen === 'menu') $('lookBox').open = false; });
     lookSpin();
