@@ -12,6 +12,7 @@
   P.reset = (s) => { P.pos.set(s.x, s.y || 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.kickP = P.kickY = P.kickR = kp = ky = kr = 0; P.lungeT = 0; P.shots = P.hits = 0; lastHurt = -99; hurtK = 0; land = 0; lag = 0; MO.input.crouch = false; MO.input.prone = false; };
   P.damage = (n, fx, fz) => {
     if (!P.alive || P.god) return; n *= MO.hurtK || 1; P.hp -= n; lastHurt = MO.time; hurtK = Math.min(1, hurtK + n / 30);
+    P.kickP += 0.006 + Math.min(n, 60) * 0.0004; P.kickY += (Math.random() - 0.5) * 0.016; P.kickR += (Math.random() - 0.5) * 0.03; MO.buzz(70 + Math.min(n, 80) * 2, 1);      // the view flinches and, on a phone, it buzzes
     MO.emit('hurt', n, fx, fz); MO.audio && MO.audio.play('hurt', { vol: 0.9 });
     if (P.hp <= 0) { P.hp = 0; P.alive = false; MO.emit('dead'); }
   };

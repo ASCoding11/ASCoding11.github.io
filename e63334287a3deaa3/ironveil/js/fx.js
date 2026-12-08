@@ -137,9 +137,15 @@
   /* camera shake: F.shake is a 0..1 "trauma" that decays; the frame loop (main.js) turns its square into a smooth wobble, so a
      light knock barely moves the view and a heavy one punches. A blast sets it by distance; a hit on you adds to it. */
   F.jolt = (v) => { F.shake = Math.min(1, F.shake + v); };
+  /* vibration (Settings, Vibration): a buzz of ms milliseconds, k 0-1, on phones that can (navigator.vibrate: Android; iPhones
+     and computers have nothing a page can buzz, so there the camera kick, the shake and the sound carry it). A buzz never
+     cuts a longer one short. */
+  let buzzEnd = 0;
+  MO.buzz = (ms, k) => { if (!MO.touch || !navigator.vibrate || MO.settings.vibe === false) return; const d = Math.round(ms * (k === undefined ? 1 : k)), now = performance.now();
+    if (d < 8 || now + d < buzzEnd) return; buzzEnd = now + d; try { navigator.vibrate(d); } catch (e) {} };
   MO.on('hurt', (n) => F.jolt(0.1 + n / 90));
   F.explosion = (x, y, z, s) => {
-    s = s || 1; F.light(x, y + 1.2, z, [1, 0.6, 0.25], 60 * s, 42 * s, 0.7); F.shake = Math.max(F.shake, 1.2 * s * MO.sat(1.4 - Math.hypot(x - MO.player.pos.x, z - MO.player.pos.z) / 40));
+    s = s || 1; F.light(x, y + 1.2, z, [1, 0.6, 0.25], 60 * s, 42 * s, 0.7); F.shake = Math.max(F.shake, 1.2 * s * MO.sat(1.4 - Math.hypot(x - MO.player.pos.x, z - MO.player.pos.z) / 40)); MO.buzz(320, MO.sat(1.2 * s * (1.2 - Math.hypot(x - MO.player.pos.x, z - MO.player.pos.z) / 40)));
     for (let i = 0; i < 26; i++) add.add({ x: x + rr(1), y: y + 0.4 + R01() * 1.2, z: z + rr(1), vx: rr(9) * s, vy: (2 + R01() * 8) * s, vz: rr(9) * s, life: 0.35 + R01() * 0.5, size: (0.9 + R01() * 1.4) * s, grow: 3.5, r: 7, g: 3.2, b: 0.8, a: 1, drag: 3.5 });
     for (let i = 0; i < 70; i++) add.add({ x: x, y: y + 0.6, z: z, vx: rr(34) * s, vy: (3 + R01() * 20) * s, vz: rr(34) * s, life: 0.7 + R01() * 1.3, size: 0.05 + R01() * 0.05, r: 5, g: 2.4, b: 0.6, kind: 1, grav: 13, drag: 0.8 });
     for (let i = 0; i < 30; i++) smoke.add({ x: x + rr(1.6), y: y + 0.5 + R01() * 1.6, z: z + rr(1.6), vx: rr(5) * s, vy: (1.5 + R01() * 5) * s, vz: rr(5) * s, life: 2.5 + R01() * 3.5, size: (1.1 + R01() * 1.2) * s, grow: 1.5, r: 0.06, g: 0.055, b: 0.055, a: 0.75, drag: 1.4, grav: -0.5, spin: rr(0.8), fade: 1 });

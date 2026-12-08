@@ -21,11 +21,11 @@
   'use strict';
   const MO = window.MO, W = MO.weapon = { reloading: false, nades: 2, inspT: 0, spread: 0.03, flashOnGun: 0.3, scopeK: 0, swayP: 0, swayY: 0, breath: 1, holding: false, gasping: false };      // flashOnGun: fx.js F.forGun; scopeK: how far into the scope view (0-1); sway: the scope's drift, added to the view (player.js)
   const GUNS = [
-    { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20,
+    { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1, vk: 1, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20,
       pose: { p: [0.1, -0.065, -0.30], r: [0, 0.1, -0.05] } },      // held higher and closer, a little turned in, so the gun and hands fill the lower right (until December 2026: p [0.105, -0.082, -0.37], r [0.05, 0.07, -0.10])
-    { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.2, pitch: 0.76, rEmpty: 2.45, rFull: 2.45, pouch: 8, clip: true,
+    { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.2, vk: 3.4, pitch: 1.04, rEmpty: 2.45, rFull: 2.45, pouch: 8, clip: true, sound: 'shot_rifle', act: 'action',      // (the same .30-06 round as the M1903, so the same report, and its action cycling; until December 2026 the Thompson's shot played lower)
       pose: { p: [0.1, -0.064, -0.25], r: [0, 0.1, -0.05] } },      // (until December 2026: p [0.108, -0.09, -0.3], r [0.05, 0.07, -0.10])
-    { name: 'M1903 SNIPER', mag: 5, reserve: 25, cap: 40, rpm: 60, auto: false, dmg: 150, far: 1, hip: 0.055, ads: 0, heatHip: 0.02, heatAds: 0, heat: 0, kick: 2.4, pitch: 1, rEmpty: 0, rFull: 0, pouch: 5,
+    { name: 'M1903 SNIPER', mag: 5, reserve: 25, cap: 40, rpm: 60, auto: false, dmg: 150, far: 1, hip: 0.055, ads: 0, heatHip: 0.02, heatAds: 0, heat: 0, kick: 2.4, vk: 3.8, pitch: 1, rEmpty: 0, rFull: 0, pouch: 5,
       bolt: true, scope: 4, adsRate: 9, eye: true, sound: 'shot_rifle',      // worked by hand; magnifies 4 times; slower to the eye; aimed, its `sight` (the eye point) goes to your eye
       pose: { p: [0.1, -0.07, -0.31], r: [0, 0.1, -0.05] } }      // (a little further out than the others: its scope is big, and the bolt comes back toward your eye)
   ];
@@ -46,6 +46,9 @@
   const PAT = [0, 0.15, 0.45, 0.7, 0.6, 0.25, -0.2, -0.6, -0.8, -0.55, -0.1, 0.4, 0.75, 0.6];
   MO.TUNE.guns = GUNS;
   let flash, flashMat, cool = 0, rT = 0, rDur = 0, rEmpty = false, rStage = 0, flashT = 0, boltZ = 0, trig = 0, heat = 0, dryT = 0;
+  // the kick of a shot in the hands, in metres and radians: snapped back and up at once, then sprung home (vk per gun). Until
+  // December 2026 a shot moved the gun under a millimetre, through the springs above, so firing hardly showed in the hands.
+  const rc = { z: MO.spring(230, 21), p: MO.spring(190, 17), r: MO.spring(150, 13), y: MO.spring(170, 16) };
   const sp = { kz: MO.spring(260, 22), kp: MO.spring(200, 18), ky: MO.spring(160, 16), kr: MO.spring(140, 14), sx: MO.spring(90, 14), sy: MO.spring(90, 14), dy: MO.spring(120, 14) };
   const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), hit = {};
   /* The hands' holds for a reload. The hand models are shaped round the gun: the left round the fore-end (palm under it,
@@ -113,7 +116,7 @@
   /* the start of a mission (or a checkpoint): the mission's two guns, full, the first in the hands */
   W.reset = (lo) => {
     loadout(lo || missionGuns());
-    W.nades = 2; W.inspT = 0; meleeT = 0; meleeCool = 0; melTgt = null; melLanded = true; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; wasFire = false;
+    W.nades = 2; W.inspT = 0; meleeT = 0; meleeCool = 0; melTgt = null; melLanded = true; for (const q in rc) rc[q].x = rc[q].v = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; wasFire = false;
     cyc = -1; rl = null; breath = 1; gasp = 0; gaspLock = false; steadyK = 0; scoped = false; W.holding = false; W.gasping = false; W.breath = 1; W.scopeK = 0; W.swayP = W.swayY = 0;
     ST.forEach((s, i) => { s.ammo = GUNS[i].mag; s.reserve = GUNS[i].reserve; s.open = false;
       if (s.M) { s.M.mag.position.copy(s.magBase); s.M.mag.rotation.set(0, 0, 0); s.M.mag.visible = !GUNS[i].bolt; s.M.lhand.position.copy(s.lBase); s.M.lhand.quaternion.set(0, 0, 0, 1); s.M.rhand.position.copy(s.rBase); s.M.rhand.quaternion.set(0, 0, 0, 1); s.M.rhand.visible = true; if (s.M.bhand) s.M.bhand.visible = false; s.M.root.visible = false; } });
@@ -162,7 +165,9 @@
     if (G.clip && S.ammo === 0) { A && A.play('ping', { vol: 0.9 }); MO.fx.shell(v3.x, v3.y, v3.z, rx * 0.6 + P.vel.x, 2.6, rz * 0.6 + P.vel.z); }      // the empty clip goes with the last case
     const k = MO.lerp(1, 0.62, P.aimK) * (P.crouchK > 0.5 ? 0.85 : 1) * G.kick;
     sp.kz.v += 1.5 * k; sp.kp.v += 1.1 * k; sp.ky.v += (Math.random() - 0.5) * 1.3 * k; sp.kr.v += (Math.random() - 0.5) * 1.6 * k;
-    P.kickP += 0.0085 * k * (1 + heat * 0.6); P.kickY += (pat * 0.0036 + (Math.random() - 0.5) * 0.0022) * k; P.pitch += 0.0026 * k; P.yaw += (pat * 0.0013 + (Math.random() - 0.5) * 0.0006) * k;
+    const vk = G.vk || 1, ak = 1 - 0.45 * P.aimK; rc.z.x += 0.0095 * vk * ak; rc.p.x += 0.015 * vk * ak; rc.r.x += (Math.random() - 0.3) * 0.014 * vk; rc.y.x += (Math.random() - 0.5) * 0.008 * vk;
+    P.kickR += (Math.random() - 0.4) * 0.006 * k; if (G.act) A && A.play(G.act, { vol: 0.9, delay: 0.028 }); MO.buzz(G.auto ? 22 : 60, G.auto ? 0.5 : 1);
+    P.kickP += 0.0085 * k * (1 + heat * 0.6) * (G.auto ? 1 : 1.3);      // (a rifle's kick shows more: it is gone before the next shot) P.kickY += (pat * 0.0036 + (Math.random() - 0.5) * 0.0022) * k; P.pitch += 0.0026 * k; P.yaw += (pat * 0.0013 + (Math.random() - 0.5) * 0.0006) * k;
     boltZ = 0.045; P.noise = 1; MO.emit('shot', P.pos.x, P.pos.z);
     if (G.bolt) { cyc = 0; cycOpen = S.ammo === 0; cycS1 = cycS2 = cycShell = false; }      // now the bolt, by hand (the last round: it stays back)
   }
@@ -196,7 +201,7 @@
     const best = melTgt && melTgt.alive && Math.hypot(melTgt.x - P.pos.x, melTgt.z - P.pos.z) < MEL.reach ? melTgt : inReach(1.9);
     if (!best) {      // nobody there: a wall or a tree in front takes the stock
       if (MO.phys.ray(P.pos.x, P.pos.y + P.eye - 0.25, P.pos.z, fx, 0, fz, 1.1, MH, true)) { melHit = 2; const tag = MH.box ? MH.box.tag : MO.ground.at(MH.x, MH.z).kind;
-        A && A.play('melee_wall', { x: MH.x, y: MH.y, z: MH.z, vol: 0.9 }); MO.fx.impact(MH.x, MH.y, MH.z, MH.nx, MH.ny, MH.nz, tag); MO.fx.jolt(0.3); P.kickP -= 0.012; P.kickY -= 0.02; P.lungeT = 0; P.vel.x *= 0.2; P.vel.z *= 0.2; }
+        A && A.play('melee_wall', { x: MH.x, y: MH.y, z: MH.z, vol: 0.9 }); MO.fx.impact(MH.x, MH.y, MH.z, MH.nx, MH.ny, MH.nz, tag); MO.buzz(60, 0.7); MO.fx.jolt(0.3); P.kickP -= 0.012; P.kickY -= 0.02; P.lungeT = 0; P.vel.x *= 0.2; P.vel.z *= 0.2; }
       return;
     }
     melHit = 1;
@@ -204,7 +209,7 @@
     const behind = Math.sin(best.h) * tx + Math.cos(best.h) * tz < 0.15, unaware = best.state !== 'combat';
     const killed = best.hit(behind || unaware ? 999 : 90, false, fx, fz, true, { x: best.x - fx * 0.25, y: best.y + 1.3 - best.crouch * 0.4, z: best.z - fz * 0.25, f: MO.TUNE.enemy.fall.melee, kind: 'melee' });
     A && A.play('melee_hit', { x: best.x, y: best.y + 1.3, z: best.z, vol: 1 }); MO.fx.impact(best.x - fx * 0.3, best.y + 1.45 - best.crouch * 0.4, best.z - fz * 0.3, -fx, 0.2, -fz, 'cloth'); MO.emit('hit', false, killed);      // (dust off his coat: a blunt blow draws no blood)
-    MO.fx.jolt(0.55); P.kickP -= 0.022; P.kickY -= 0.034; P.kickR -= 0.022; P.lungeT = 0; P.vel.x *= 0.15; P.vel.z *= 0.15;      // the blow stops you dead: the view knocked back the other way
+    MO.buzz(110, 1); MO.fx.jolt(0.55); P.kickP -= 0.022; P.kickY -= 0.034; P.kickR -= 0.022; P.lungeT = 0; P.vel.x *= 0.15; P.vel.z *= 0.15;      // the blow stops you dead: the view knocked back the other way
     if (killed && (behind || unaware)) MO.emit('msg', MO.T('Silent takedown'));
   }
   W.throwKick = () => { sp.dy.v -= 1.4; sp.kp.v -= 1.6; sp.kr.v += 1.2; };
@@ -360,6 +365,7 @@
     // springs
     const S2 = MO.springStep;
     sp.sx.v -= I.lx * 0.012; sp.sy.v -= I.ly * 0.012;
+    const rcz = S2(rc.z, 0, dt), rcp = S2(rc.p, 0, dt), rcr = S2(rc.r, 0, dt), rcy = S2(rc.y, 0, dt);
     const kz = S2(sp.kz, 0, dt), kp = S2(sp.kp, 0, dt), ky = S2(sp.ky, 0, dt), kr = S2(sp.kr, 0, dt), sx = S2(sp.sx, 0, dt), sy = S2(sp.sy, 0, dt), dy = S2(sp.dy, -P.landK * 0.6, dt);
     const aim = P.aimK, run = P.sprintK * (1 - aim), bobA = P.bobAmp * (1 - 0.85 * aim), bx = Math.cos(P.bob) * 0.006 * bobA * (1 + run), by = Math.abs(Math.sin(P.bob)) * -0.008 * bobA * (1 + run * 1.5), t = MO.time;
     const br = Math.sin(t * 1.3) * 0.0016 * (1 - 0.6 * aim), br2 = Math.sin(t * 0.9 + 1) * 0.0012, HIP = G.pose;
@@ -367,10 +373,10 @@
     const ax = -M.sight.x, ay = G.eye ? -M.sight.y : -M.sight.y - 0.078, az = G.eye ? -M.sight.z : -0.3 - M.sight.z;
     root.position.set(MO.lerp(HIP.p[0], ax, aim) + bx + sx * 0.0035 - run * 0.05 + rx,
       MO.lerp(HIP.p[1], ay, aim) + by + br + dy * 0.02 - drop - run * 0.035 - P.crouchK * 0.008 * (1 - aim) + sy * -0.003,
-      MO.lerp(HIP.p[2], az, aim) + kz * 0.016 * (1 - 0.45 * aim) + run * 0.06 + rz);
-    root.rotation.set(MO.lerp(HIP.r[0], 0, aim) + kp * 0.022 * (1 - 0.5 * aim) + sy * -0.004 - run * 0.38 + tiltP + br2,
-      MO.lerp(HIP.r[1], 0, aim) + tiltY + ky * 0.012 + sx * 0.006 + run * 0.62,
-      MO.lerp(HIP.r[2], 0, aim) + kr * 0.012 + sx * 0.01 * (1 - aim) + tiltR + run * 0.12 - I.mx * 0.02 * (1 - aim), 'YXZ');
+      MO.lerp(HIP.p[2], az, aim) + kz * 0.016 * (1 - 0.45 * aim) + run * 0.06 + rz + rcz);
+    root.rotation.set(MO.lerp(HIP.r[0], 0, aim) + kp * 0.022 * (1 - 0.5 * aim) + sy * -0.004 - run * 0.38 + tiltP + br2 + rcp,
+      MO.lerp(HIP.r[1], 0, aim) + tiltY + ky * 0.012 + sx * 0.006 + run * 0.62 + rcy,
+      MO.lerp(HIP.r[2], 0, aim) + kr * 0.012 + sx * 0.01 * (1 - aim) + tiltR + run * 0.12 - I.mx * 0.02 * (1 - aim) + rcr, 'YXZ');
     if (meleeT > 0) {      // the butt stroke: drawn back (aw), driven to the strike pose (w, speeding up into the blow), then back to the ready
       const t = MEL.dur - meleeT, E = MO.smoother, a = E(t / 0.1), sx = MO.sat((t - 0.1) / (MEL.land - 0.1)), s = sx * sx;
       const r = E((t - (melHit === 1 ? 0.27 : 0.23)) / (MEL.dur - 0.27)), aw = a * (1 - s), w = s * (1 - r);
