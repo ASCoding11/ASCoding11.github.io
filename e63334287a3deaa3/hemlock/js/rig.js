@@ -2198,16 +2198,18 @@
     const J = c.J, pR = f.pR, pF = f.pF, Ub = f.Ub, back = 0.14 + (c.hasPack ? 0.11 : 0);
     if (bit === 1 || bit === 4) {
       // the sword and the axe hang from the belt by straps, so they keep to the world's up and only turn with the hips:
-      // the scabbard angled well back (clear of a running stride, and further back when crouched), the axe more
-      // upright with its blade to the back
+      // the scabbard angled well back (clear of a running stride, and further back when crouched) and a little out
+      // from the leg (at a sprint the leg still passes 6 cm clear of it), the axe more upright with its blade to the back
       _hu.set(0, 1, 0); _hr.set(pR.x, 0, pR.z).normalize(); _hf.set(pF.x, 0, pF.z);
       const hl = _hf.length(), k = Math.min(1, c.crouchK + 0.6 * c.hunkK);
       if (hl < 0.2) return false;
       _hf.multiplyScalar(1 / hl);
       if (bit === 1) {
-        y.copy(_hu).multiplyScalar(-0.67 + 0.3 * k).addScaledVector(_hf, -0.74 - 0.35 * k).addScaledVector(_hr, -0.2).normalize();
+        y.copy(_hu).multiplyScalar(-0.67 + 0.3 * k).addScaledVector(_hf, -0.74 - 0.35 * k).addScaledVector(_hr, -0.1).normalize();
         o.copy(J.hips).addScaledVector(pR, -0.19).addScaledVector(pF, 0.03).addScaledVector(Ub, 0.04).addScaledVector(y, -0.08);
-        z.copy(_hf);
+        // (its flat turned a little out to the back, as a strap at its back edge would leave it, so from behind more of
+        // it shows than its edge)
+        z.copy(_hf).multiplyScalar(0.94).addScaledVector(_hr, -0.34);
       } else {
         y.copy(_hu).multiplyScalar(0.85 - 0.25 * k).addScaledVector(_hf, 0.45 + 0.35 * k).addScaledVector(_hr, -0.15).normalize();
         o.copy(J.hips).addScaledVector(pR, 0.18).addScaledVector(pF, -0.12).addScaledVector(Ub, 0.04).addScaledVector(y, -0.4);
@@ -2240,7 +2242,24 @@
       _mm.makeBasis(_cx, _cy, _cz).setPosition(_co);
       const sh = GEAR_SHAPES[bit];
       for (let j = cm & bit ? 0 : 1; j < sh.length; j++) HK.Items.drawAt(sh[j], _mm);
+      if (bit === 1) hanger(c);
     }
+  }
+  // A scabbard's hanger strap: from the brass ring on its upper edge (HANG.at metres down it from the hilt's grip,
+  // items.js) up to the belt behind the hip, worked out each frame so it stays on both however the hips turn and
+  // however far back the scabbard hangs (crouching). The strap is drawn flat to the side, like the scabbard.
+  const HANG = { at: 0.309, edge: 0.03, r: -0.115, f: -0.085, u: 0.024 }, _hA = V(), _hB = V(), _hX = V(), _hZ = V();
+  function hanger(c) {
+    const f = c.fr;
+    _hA.copy(_co).addScaledVector(_cy, HANG.at).addScaledVector(_cz, -HANG.edge);
+    _hB.copy(c.J.hips).addScaledVector(f.pR, HANG.r).addScaledVector(f.pF, HANG.f).addScaledVector(f.Ub, HANG.u).add(_off);
+    _hB.sub(_hA);
+    const L = _hB.length();
+    if (L < 0.02 || L > 0.5) return;
+    _hB.multiplyScalar(1 / L);
+    _hZ.crossVectors(_cx, _hB).normalize(); _hX.crossVectors(_hB, _hZ);
+    _mm.makeBasis(_hX, _hB.multiplyScalar(L), _hZ).setPosition(_hA);
+    HK.Items.drawAt('hanger', _mm);
   }
   // how much of the food is left as it is eaten (anything else stays whole)
   const bitten = a => a.type === 'eat' && a.dur ? 1 - 0.55 * smooth(0.25, 1, a.t / a.dur) : 1;
