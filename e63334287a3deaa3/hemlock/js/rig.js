@@ -1571,10 +1571,10 @@
   // chars: every character; animals: every animal; cam: camera position (for dropping detail far away);
   // alpha: how far between the last two simulation steps this frame is (bodies are drawn in between, so motion is smooth
   // on screens faster than 60 Hz)
-  Rig.draw = function (chars, animals, cam, alpha) {
+  Rig.draw = function (chars, animals, cam, alpha, dt) {
     nS = 0; nL = 0; nC = 0; nT = 0;
     const k = alpha == null ? 0 : alpha - 1;
-    HK.Body.hideAll();
+    HK.Body.hideAll(); HK.Body.tick(dt);
     const sk = HK.Sky, hd = HK.Body.hiDist * HK.Body.hiDist;
     if (sk && sk.hemi) HK.Body.rim.value.copy(sk.hemi.color).multiplyScalar(sk.hemi.intensity * 1.1);
     for (const c of chars) {

@@ -468,7 +468,7 @@
     W.update(camera.position, HK.Sky.fogFar, now, camera.quaternion);
     HK.Cover.update(camera.position, now);
     HK.Items.beginDraw();
-    HK.Rig.draw(menu ? previewChars(dt) : M.chars, M.animals, camera.position, alpha);
+    HK.Rig.draw(menu ? previewChars(dt) : M.chars, M.animals, camera.position, alpha, dt);
     HK.Items.drawLoose(camera.position, 130);
     HK.Combat.drawArrows();
     HK.Items.endDraw(); HK.Rig.endDraw();
