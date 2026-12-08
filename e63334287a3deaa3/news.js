@@ -94,6 +94,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-08', version: '2.37', title: 'Boxed matches the home page', kind: 'feature',
+     tags: ['Boxed'], items: [
+      'Boxed now matches the rest of the site: dark grey, with the home page\'s lettering, cards and buttons, and the problems still on a white sheet.',
+      'The answer bubbles are orange and fill in when you pick one; when you check, the right answer turns green and a wrong pick turns red.',
+      'Showing it on a projector? Pick Light in the theme switch at the top right for a light grey version.']},
     {date: '2026-12-08', version: '2.36.1', title: 'The top bar\'s pages are black like the home page', kind: 'fix',
      tags: ['Website'], items: [
       'Web Development Projects, Productivity, Engineering Projects and Marketplace now use the home page\'s exact black colours instead of dark grey.',
