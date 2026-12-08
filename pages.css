@@ -27,6 +27,7 @@
   --display:var(--head);          /* anything still set in site.css's tall display face gets the home page's instead */
   --maroon:#800000; --orange:#E77500; --orange-hi:#F58025; --red:#E0353D;
   --ease:cubic-bezier(.2,.7,.2,1);
+  --theme-auto:dark;              /* Auto is dark here whatever the device says: the switch's menu (theme.js) says so */
 }
 :root:not([data-theme="light"]){
   color-scheme:dark;
