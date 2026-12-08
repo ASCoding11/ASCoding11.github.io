@@ -279,7 +279,7 @@
     c.caps = [[J.head, J.head, 0.125, 'head'], [J.hips, J.neck, 0.175, 'torso'],
       [J.shR, J.elR, 0.055, 'arm'], [J.elR, J.haR, 0.05, 'arm'], [J.shL, J.elL, 0.055, 'arm'], [J.elL, J.haL, 0.05, 'arm'],
       [J.hjR, J.knR, 0.085, 'leg'], [J.knR, J.ftR, 0.07, 'leg'], [J.hjL, J.knL, 0.085, 'leg'], [J.knL, J.ftL, 0.07, 'leg']];
-    c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.wetK = 0; c.rainK = 0; c.rainChk = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.diedSat = false; c.swimK = 0; c.climbK = 0; c.climbPh = 0; c.swimMv = 0; c.swimPh = 0; c.swimDy = 0; c.stowSw = false;
+    c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.wetK = 0; c.rainK = 0; c.rainChk = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.diedSat = false; c.swimK = 0; c.climbK = 0; c.swimMv = 0; c.swimPh = 0; c.swimDy = 0; c.stowSw = false;
     c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.flinchA = 1; c.flinchP = 0; c.flinchR = 4.2; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.drawK = 0; c.rlP = 1; c.rlA = null; c.rlD = 0; c.drawKL = 0; c.nockd = false; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
     c.kick = V();
     // feet (right, left), and how the body is carrying itself
@@ -287,6 +287,7 @@
     c.buckleK = 0; c.flingK = 0; c.lookYaw = 0; c.lookTo = 0; c.blinkT = 0.5 + Math.random() * 3; c.blinkS = 1; c.blinkK = 0;
     c.alertT = 0; c.alertK = 0; c.runArmK = 0; c.gSpd = 0; c.easeK = 0; c.tallK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0; c.gKeep = false; c.pss = 0; c.pth = 0; c.accF = 0; c.accR = 0; c.leapF = -1; c.wasStand = true; c.pvy = 0; c.landK = 0; c.landT = 9;
     c.grip = [0, 0];          // how firmly each hand (right, left) is closed round the weapon: body.js turns the fist to suit
+    c.clWas = false; c.clWasP = V(); c.outO = V(); c.outT = 9;     // (climbing out at the top: see CL.out)
   };
   Rig.PART_MULT = { head: 1.35, torso: 1, arm: 0.85, leg: 0.8, body: 1 };
 
@@ -475,7 +476,11 @@
     if (!c.alive) tR = tL = c.seatK > 0.4 ? H.flat : c.lieK > 0.5 ? H.limp : H.open;
     else if (c.seatK > 0.4) tR = tL = H.flat;     // (pressed flat on the ground, sitting down or getting up)
     else if (c.sleeping) tR = tL = H.limp;
-    else if (c.climbK > 0.3) tR = tL = H.claw;
+    else if (c.climbK > 0.3) {
+      // (open as it reaches for a new hold, closing on the bark as it gets there)
+      const k = c.cl && c.cl.ok ? c.cl.k : null;
+      tR = k && k[0] >= 0 && k[0] < 0.8 ? H.open : H.claw; tL = k && k[1] >= 0 && k[1] < 0.8 ? H.open : H.claw;
+    }
     else if (c.swimK > 0.3) tR = tL = H.flat;
     else {
       const fall = (!c.grounded && c.vel.y < -5) || c.flingK > 0.3 || a.type === 'stagger';
@@ -616,6 +621,75 @@
     out.y = HK.World.h(out.x, out.z) + 0.045;
     return out;
   }
+  // ---- climbing: hands and feet on the bark ----
+  // A climber holds the trunk with both hands and both feet. Each stays where it took hold while the body goes up past
+  // it (going down, the same backwards), then lets go and reaches up (or down) for a new hold: the right hand with the
+  // left foot, then the left hand with the right foot. Whose turn it is keeps time with how far they have climbed (a
+  // whole round of all four every CL.L metres; going round the trunk counts CL.side times as far), so it is the same for
+  // someone seen over the network. A reach goes from the old hold to where that hand or foot belongs now, which moves
+  // with the body, so it always gets there, even if they stop half way (it takes CL.reach seconds then, and never less
+  // than CL.fast, however fast they go, so it doesn't flicker); it is ahead of the body the way they are going,
+  // so the hold has its whole range to come back through before its next turn. A hold left too far from where it
+  // belongs (they turned back, or went round the trunk) is let go at once. The holds are on the bark as drawn
+  // (World.barkR), round the trunk from where they are: the hands either side of their line, the feet closer together.
+  // For the hands and the feet: [lowest and highest (above pos.y), how far out from the bark (the wrist; the ankle, the
+  // toes against it), how far round to either side (metres across the bark), how far off the bark it comes reaching].
+  // The hips stay CL.hip out from the bark.
+  const CL = Rig.CLIMB = { L: 1, side: 1.5, reach: 0.3, fast: 0.15, out: 0.45, hip: 0.24, hand: [1.14, 1.86, 0.055, 0.2, 0.08], foot: [0.1, 0.52, 0.135, 0.1, 0.1] };
+  const CL_H = (CL.hand[1] - CL.hand[0]) / CL.L, CL_F = (CL.foot[1] - CL.foot[0]) / CL.L, CL_D = (CL_F - CL_H) / 2;
+  const CL_PH = [0, 0.5, 0.5 + CL_D, CL_D];     // (each one's turn: right hand, left hand, right foot, left foot)
+  const _clI = V();
+  // c.cl: P how far through the rounds, A where each one holds, at where it is shown, Fm where a reach set off from, k
+  // how far through a reach (-1 holding), w its turn already taken this round, vy and va how fast they climb and go
+  // round (smoothed), shift how far the hips come in toward the trunk
+  function climbHolds(c, dt) {
+    const W = HK.World, s = c.cl || (c.cl = { ok: false, P: 0, tree: null, vy: 0, va: 0, py: 0, pa: 0, shift: 0, A: [V(), V(), V(), V()], at: [V(), V(), V(), V()], Fm: [V(), V(), V(), V()], k: [-1, -1, -1, -1], w: [0, 0, 0, 0] });
+    // the tree: their climb's, or the one they were on, or (someone seen over the network) the nearest trunk
+    let t = (c.climb && c.climb.tree) || s.tree;
+    if (!t || Math.hypot(c.pos.x - t.x, c.pos.z - t.z) > t.r + 1.4) t = W.nearestTree(c.pos.x, c.pos.z, 1.2);
+    if (!t) { s.ok = false; return false; }
+    if (t !== s.tree) { s.tree = t; s.ok = false; }
+    const dx = c.pos.x - t.x, dz = c.pos.z - t.z, th = Math.atan2(dz, dx), rr = Math.hypot(dx, dz);
+    // how far they came this step (not counting the step up off the top onto the perch)
+    let dP = 0;
+    if (s.ok && c.climb && dt > 0) {
+      const dy = c.pos.y - s.py, da = HK.angDiff(th, s.pa) * rr;
+      if (Math.abs(dy) < 0.5 && Math.abs(da) < 0.5) {
+        dP = Math.hypot(dy, CL.side * da) / CL.L; s.P += dP;
+        s.vy = HK.damp(s.vy, dy / dt, 8, dt); s.va = HK.damp(s.va, da / dt, 8, dt);
+      }
+    } else { s.vy = HK.damp(s.vy, 0, 8, dt); s.va = HK.damp(s.va, 0, 8, dt); }
+    if (s.P > 1e4) s.P -= 1e4;
+    s.py = c.pos.y; s.pa = th;
+    s.shift = rr - W.barkR(t, c.pos.y + 0.9) - CL.hip;
+    // the way they are going: up (uy +1), down, or round the trunk (ua, + the way its angle grows: to their left)
+    const sp = Math.hypot(s.vy, CL.side * s.va), g = smooth(0.15, 0.5, sp) / Math.max(sp, 1e-4), uy = s.vy * g, ua = CL.side * s.va * g;
+    for (let i = 0; i < 4; i++) {
+      const S = i < 2 ? CL.hand : CL.foot, sg = i % 2 ? -1 : 1, rng = S[1] - S[0], H = i < 2 ? CL_H : CL_F, mid = c.pos.y + (S[0] + S[1]) / 2;
+      const f = s.P + CL_PH[i] - Math.floor(s.P + CL_PH[i]), lat = H * CL.L / CL.side / 2;
+      // where it belongs now: the middle of its range, ahead the way they are going
+      const y = mid + uy * rng / 2, rb = W.barkR(t, y), a0 = th - sg * clamp(S[3] / rb, 0.15, 0.95), a = a0 + ua * lat / rb;
+      _clI.set(t.x + Math.cos(a) * (rb + S[2]), y, t.z + Math.sin(a) * (rb + S[2]));
+      // just taking hold: each reaches from where it was
+      if (!s.ok) { s.Fm[i].copy(i === 0 ? c.J.haR : i === 1 ? c.J.haL : i === 2 ? c.J.ftR : c.J.ftL); s.k[i] = 0; s.w[i] = f >= H ? 1 : 0; }
+      if (s.k[i] < 0) {
+        // holding: let go when its turn comes round, or if the hold is out of its range
+        const A = s.A[i], off = Math.abs(A.y - mid) > rng / 2 + 0.12 || Math.abs(HK.angDiff(Math.atan2(A.z - t.z, A.x - t.x), a0)) * rb > lat + 0.15;
+        if ((f >= H && !s.w[i]) || off) { s.Fm[i].copy(A); s.k[i] = 0; s.w[i] = 1; }
+      }
+      if (f < H && s.k[i] < 0) s.w[i] = 0;
+      const P = s.at[i];
+      if (s.k[i] >= 0) {
+        s.k[i] = Math.min(1, s.k[i] + Math.min(Math.max(dP / (1 - H), dt / CL.reach), dt / CL.fast));
+        const k = s.k[i], lift = S[4] * Math.sin(Math.PI * k);
+        P.copy(s.Fm[i]).lerp(_clI, smooth(0, 1, k));
+        P.x += Math.cos(a) * lift; P.z += Math.sin(a) * lift;
+        if (k >= 1) { s.A[i].copy(_clI); s.k[i] = -1; }
+      } else P.copy(s.A[i]);
+    }
+    s.ok = true;
+    return true;
+  }
   // Work out every joint and the weapon's position for one character. Called once a simulation step for everyone.
   // where a badly hurt contender's free hand holds their side, from the chest joint (x out to its side, y up, z
   // forward), and which way its elbow points (px out, py up, pz forward)
@@ -698,12 +772,12 @@
       c.swapT = bit && (c.swapMask & bit) && c.alive ? 0 : SWAP; c.swapOf = c.item; c.swapItem = c.item;
     }
     c.swapMask = Rig.carryMask(c);
-    // into deep water a weapon in hand is put away where it is carried (c.stowSw: drawHuman draws it there), so both
-    // arms are free to swim, and drawn again on the way out
-    if (c.swimK > 0.5 && c.alive && GEAR[c.item]) c.stowSw = true;
-    else if (c.stowSw && (c.swimK < 0.2 || !c.alive || !GEAR[c.item])) {
+    // into deep water or up a tree a weapon in hand is put away where it is carried (c.stowSw: drawHuman draws it
+    // there), so both arms are free to swim or climb, and drawn again on the way out or once up on the perch
+    if ((c.swimK > 0.5 || c.climbK > 0.5) && c.alive && GEAR[c.item]) c.stowSw = true;
+    else if (c.stowSw && ((c.swimK < 0.2 && c.climbK < 0.2) || !c.alive || !GEAR[c.item])) {
       c.stowSw = false;
-      if (c.alive && GEAR[c.item] && c.swimK < 0.2) { c.swapT = 0; c.swapOf = c.item; }
+      if (c.alive && GEAR[c.item] && c.swimK < 0.2 && c.climbK < 0.2) { c.swapT = 0; c.swapOf = c.item; }
     }
     if (c.swapT < SWAP) {
       const t0 = c.swapT;
@@ -1031,9 +1105,16 @@
     }
     c.hipH = Math.abs(hipH - c.hipH) > 0.5 ? hipH : damp(c.hipH, hipH, 30, dt);
     hipH = sleeper ? lerp(c.hipH, SIT.hip, sitK) + 0.02 * backK : lerp(c.hipH - 0.32 * c.buckleK, 0.17, c.lieK); hipH = lerp(hipH, lerp(0.8, 1.08, c.swimMv) + 0.018 * Math.sin(2 * c.swimPh) + c.swimDy, c.swimK); hipH = lerp(hipH, 0.9, c.climbK);
+    // (climbing: where the hands and feet hold the bark, and the hips in close to it)
+    const clOn = c.climbK > 0.01 ? climbHolds(c, dt) : (c.cl && (c.cl.ok = false), false);
     J.hips.set(hpx, c.pos.y + hipH, hpz);
     if (c.sitZ) J.hips.addScaledVector(F, -c.sitZ);
-    if (c.climbK > 0) J.hips.addScaledVector(F, -0.12 * c.climbK);
+    if (c.climbK > 0) J.hips.addScaledVector(F, (clOn ? c.cl.shift : -0.12) * c.climbK);
+    // stepping off the top of a climb onto the perch (entity.js puts them up there in one step), the body is drawn
+    // rising from where it was, eased over CL.out seconds: a pull up on the last holds and a step up onto the limb
+    if (c.clWas && !c.climb && c.alive && c.pos.y - c.clWasP.y > 0.3) { c.outT = 0; c.outO.subVectors(c.clWasP, c.pos); }
+    c.clWas = !!c.climb; if (c.climb) c.clWasP.copy(c.pos);
+    if (c.outT < CL.out) { c.outT += dt; J.hips.addScaledVector(c.outO, 1 - smooth(0, CL.out, c.outT)); }
     // ---- pelvis and legs ----
     const chy = Math.cos(hy), shy = Math.sin(hy), pF = fr.pF, pR = fr.pR;
     pF.copy(Fb).multiplyScalar(chy).addScaledVector(R, -shy);
@@ -1065,15 +1146,19 @@
         }
         t3.lerp(t1, bodyMode);
       }
+      // climbing, on its hold on the bark (climbHolds: 2 the right foot, 3 the left)
       if (c.climbK > 0.01) {
-        t1.copy(hj).addScaledVector(Ub, -0.62 + 0.13 * Math.sin(c.climbPh + (s > 0 ? Math.PI : 0))).addScaledVector(Fb, 0.36).addScaledVector(R, s * 0.05);
+        if (clOn) t1.copy(c.cl.at[2 + i]); else t1.copy(hj).addScaledVector(Ub, -0.62).addScaledVector(Fb, 0.36).addScaledVector(R, s * 0.05);
         t3.lerp(t1, c.climbK);
       }
       // which way the foot points: the way it was planted, or with the pelvis when it is not carrying weight
       const ky = pw * (1 - bodyMode);
       fd.set(Math.sin(f.yaw) * ky, 0, Math.cos(f.yaw) * ky).addScaledVector(pF, 1 - ky).normalize();
+      // (climbing, the toes to the bark, turned out a little, and the knees out to the sides)
+      if (clOn) fd.lerp(t1.copy(F).multiplyScalar(0.94).addScaledVector(R, s * 0.34), c.climbK).normalize();
       pole.copy(fd).addScaledVector(pR, s * 0.18).addScaledVector(Ub, 0.25 * bodyMode);
       if (sleeper) pole.lerp(t1.copy(F).addScaledVector(U, 0.8).addScaledVector(R, s * 0.12), smooth(0, 0.2, c.lieK));     // (the knees up)
+      if (clOn) pole.lerp(t1.copy(R).multiplyScalar(s).addScaledVector(F, 0.1).addScaledVector(U, 0.3), c.climbK);
       ik(hj, t3, D.TH, D.SHIN, pole, kn, ft, 0.995 + 0.004 * c.tallK);
     }
     // ---- spine and chest frame ----
@@ -1089,9 +1174,14 @@
       c.pss = ss; c.pth = th;
       c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
     }
-    const lean = up[LN] + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK) + 0.1 * c.hurtK * (1 - 0.6 * c.combatK) * (1 - bodyMode) + 0.45 * Math.sin(Math.PI * sitK) * (1 - backK);
-    const tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + (-Math.sin(c.gait) * (0.05 + 0.05 * jg) * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK)) * (1 - c.swimK) + 0.3 * c.swimK * c.swimMv * Math.sin(c.swimPh - 0.314);
-    const rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1) - jolt * 0.14 * jW[0] * c.flinchSide + c.hurtS * 0.08 * c.hurtK * mv * limpD * (1 - pw) * (1 - bodyMode);
+    let lean = up[LN] + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK) + 0.1 * c.hurtK * (1 - 0.6 * c.combatK) * (1 - bodyMode) + 0.45 * Math.sin(Math.PI * sitK) * (1 - backK);
+    let tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + (-Math.sin(c.gait) * (0.05 + 0.05 * jg) * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK)) * (1 - c.swimK) + 0.3 * c.swimK * c.swimMv * Math.sin(c.swimPh - 0.314);
+    let rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1) - jolt * 0.14 * jW[0] * c.flinchSide + c.hurtS * 0.08 * c.hurtK * mv * limpD * (1 - pw) * (1 - bodyMode);
+    if (clOn) {
+      // climbing: leaning in to the trunk, the shoulders turned and tipped toward the hand that is higher
+      const dH = clamp((c.cl.at[0].y - c.cl.at[1].y) / 0.7, -1, 1), k = c.climbK;
+      lean = lerp(lean, 0.1, k); tw = lerp(tw, 0.12 * dH, k); rl = lerp(rl, -0.07 * dH, k);
+    }
     const cl = Math.cos(lean), sl = Math.sin(lean);
     cu.copy(Ub).multiplyScalar(cl).addScaledVector(Fb, sl);
     cf0.copy(Fb).multiplyScalar(cl).addScaledVector(Ub, -sl);
@@ -1245,7 +1335,12 @@
         hand.lerp(t2, limp);
       }
       if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, m, shP, _swT, _swP); hand.lerp(_swT, k); pole.lerp(_swP, k); }
-      if (c.climbK > 0.3) hand.copy(J.chest).addScaledVector(cu, 0.36 + 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, 0.14);
+      // climbing: on its hold on the bark (climbHolds: 0 the right hand, 1 the left), the elbow out and down
+      if (c.climbK > 0.01) {
+        const k = smooth(0.05, 0.6, c.climbK);
+        if (clOn) t1.copy(c.cl.at[m > 0 ? 0 : 1]); else t1.copy(J.chest).addScaledVector(cu, 0.36).addScaledVector(cf, 0.36).addScaledVector(crP, 0.14);
+        hand.lerp(t1, k); pole.lerp(t1.copy(crP).multiplyScalar(0.8).addScaledVector(cu, -0.5).addScaledVector(cf, -0.25), k);
+      }
       // taking a weapon from where it was carried (SWAP): to it, along its case, then round to the pose
       _GF.pR = fr.pR; _GF.pF = fr.pF;
       const sw = c.swapT < SWAP && gearAt(c, GEAR[c.swapOf], _GF, _go, _gy, _gz) ? c.swapT / SWAP : -1, gb = GEAR[c.swapOf], hold = SW_HOLD[gb] || 0;
@@ -1341,12 +1436,14 @@
         else t2.copy(shS).addScaledVector(crP, -ar).addScaledVector(cu, au).addScaledVector(cf, af);
         t3.lerp(t2, limpL);
       }
-      if (c.climbK > 0.3) t3.copy(J.chest).addScaledVector(cu, 0.36 - 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14);
+      const clk = c.climbK > 0.01 ? smooth(0.05, 0.6, c.climbK) : 0;
+      if (clk > 0) { if (clOn) t2.copy(c.cl.at[m > 0 ? 1 : 0]); else t2.copy(J.chest).addScaledVector(cu, 0.36).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14); t3.lerp(t2, clk); }
       pole.copy(crP).multiplyScalar(-0.3 * tuck).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
       if (hk > 0.001) pole.lerp(t2.copy(crP).multiplyScalar(-HU.px).addScaledVector(cf, HU.pz).addScaledVector(cu, HU.py), hk);
       if (c.eatLK > 0.001) pole.lerp(upPole(crP, cu, cf, -1, c.wrapK), c.eatLK);
       if (pkL > 0.001) pole.lerp(t2.copy(F).multiplyScalar(-0.8).addScaledVector(cr, -0.3 * m).addScaledVector(U, -0.2), pkL);
       if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, -m, shS, _swT, _swP); t3.lerp(_swT, k); pole.lerp(_swP, k); }
+      if (clk > 0) pole.lerp(t2.copy(crP).multiplyScalar(-0.8).addScaledVector(cu, -0.5).addScaledVector(cf, -0.25), clk);
       ik(shS, t3, D.UA, D.FA, pole, elS, haS);
     }
     fr.R.copy(R); fr.Ub.copy(Ub); fr.Fb.copy(Fb); fr.cr.copy(cr); fr.cu.copy(cu); fr.cf.copy(cf);
@@ -1513,9 +1610,10 @@
     }
     // ---- what they are holding
     // (while the hand is still reaching for it, it is drawn where it was carried instead: see SWAP; and something just
-    // picked up into it is still lying on the ground until the hand gets there)
+    // picked up into it is still lying on the ground until the hand gets there; climbing, both hands hold the bark and
+    // anything else in hand is out of sight)
     const reaching = c.swapT < SWAP * SW_GRAB;
-    if (c.item && c.lieK < 0.9 && !reaching && !(pk && !got && pk.inHand) && !c.stowSw && c.swimK <= 0.5) {
+    if (c.item && c.lieK < 0.9 && !reaching && !(pk && !got && pk.inHand) && !c.stowSw && c.swimK <= 0.5 && c.climbK <= 0.5) {
       const wp = c.wp, I = HK.Items, J = c.J, S = c.look ? c.look.hand : 1;
       // across the palm of the hand that holds it, where the fingers close round it (body.js's SEAT)
       const R2 = wp.pos.distanceToSquared(J.haR) < 1e-6, L2 = !R2 && wp.pos.distanceToSquared(J.haL) < 1e-6;

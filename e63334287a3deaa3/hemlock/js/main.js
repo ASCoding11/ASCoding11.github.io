@@ -376,6 +376,8 @@
     // follow the body where it is drawn: in between the last two simulation steps
     _ip.copy(s.ppos).lerp(s.pos, s.ppos.distanceToSquared(s.pos) < 1 ? alpha : 1);
     pivot.set(_ip.x, _ip.y + pivotY, _ip.z);
+    // (climbing out at the top of a tree, rising with the body as it is drawn: rig.js's CLIMB.out)
+    if (s.outT < HK.Rig.CLIMB.out) pivot.addScaledVector(s.outO, 1 - HK.smooth(0, HK.Rig.CLIMB.out, s.outT));
     // over the right shoulder, pulled in when something is on that side
     const side = s.sleeping || !s.alive ? 0 : bow ? 0.42 : 0.52;
     if (side > 0) {
