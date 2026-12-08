@@ -682,6 +682,21 @@
     item: P(0.22, -0.2, 0.2, 0, 1, 0.1, 0, -0.1, 0, { l: [-0.26, 0.6, 0.12], f: WSTAND })
   };
   const winP = new Float64Array(NP);
+  // ---- set to run ----
+  // On the starting stones, for the last SET.lead seconds of the countdown (HK.Match's time is negative until the go),
+  // empty-handed contenders get set to run: a foot goes back and the knees bend, the weight forward over the front
+  // foot and the chest leaning over it, the arm on the other side forward and the near one back, the head up to look
+  // ahead at the middle (c.setK, easing in over a second or so and gone quickly at the go). Before that, a bot glances round
+  // at the others either side and back to the middle now and then (countLook), instead of staring at one of them.
+  const SET = Rig.SET = { lead: 3, head: 0.36 };
+  const SET_P = P(0.19, -0.02, 0.27, 0, -0.3, 1, 0.12, 0.45, 0, { l: [-0.21, -0.22, -0.13], f: [0.23, -0.22, 0.02], hy: -0.12, hz: 0.09, hd: 0.07 });
+  const setP = new Float64Array(NP);
+  function countLook(c, cdT) {
+    if (cdT < SET.lead + 0.3) return 0;
+    if ((c.glT = (c.glT || 0) - 0.33) > 0) return c.lookTo;
+    c.glT = 0.9 + Math.random() * 1.8;
+    return Math.random() < 0.35 ? 0 : (Math.random() < 0.5 ? -1 : 1) * (0.55 + Math.random() * 0.5);
+  }
   function winPose(c, cls, rest) {
     const t = c.winT, w = c.winUp;
     mix(rest, WIN_P[cls] || WIN_P.item, w, winP);
@@ -886,11 +901,13 @@
       c.winUp = c.winT < 0 ? 0 : smooth(0, WIN.up, c.winT) * (1 - smooth(WIN.down, WIN.end, c.winT)) * c.winK;
       c.alertT = 0;
     }
+    const cdT = MT && MT.phase === 'count' ? -MT.time() : -1;      // (seconds to the go)
+    c.setK = damp(c.setK || 0, c.alive && c.frozen && cdT >= 0 && cdT < SET.lead ? 1 : 0, cdT >= 0 ? 2.4 : 9, dt);
     // ---- how wary they are: the guard stays up for a while after any fighting, or while someone is close ----
     const fighting = FIGHT[a.type] === 1;
     if (fighting) c.alertT = 4.5; else if (c.alertT > 0) c.alertT -= dt;
     c.scanT -= dt;
-    if (c.scanT <= 0) { c.scanT = 0.33; if (c.alive && !won && c.alertT < 0.8 && wary(c)) c.alertT = 0.8; c.lookTo = c.isBot && c.alive && !c.sleeping ? lookFor(c) : 0; }
+    if (c.scanT <= 0) { c.scanT = 0.33; if (c.alive && !won && c.alertT < 0.8 && wary(c)) c.alertT = 0.8; c.lookTo = c.isBot && c.alive && !c.sleeping ? (cdT >= 0 ? countLook(c, cdT) : lookFor(c)) : 0; }
     c.lookYaw = damp(c.lookYaw, c.lookTo * (1 - 0.75 * c.combatK), 5, dt);
     // blinking: every few seconds; shut while asleep, and as the body goes down when dead
     c.blinkT -= dt; c.blinkS += dt;
@@ -1000,6 +1017,7 @@
       else if (a.type === 'pickup') { tp = c.pickP || PICK; rate = 24; }
       else if (c.pickK > 0.02) rate = 13 - 5 * c.pickK;     // (getting up again from a pickup: down quickly, up less so)
       if (c.winUp > 0.001 && a.type === 'idle') { tp = winPose(c, cls, tp); rate = 20; }
+      if (c.setK > 0.001 && cls === 'fist' && a.type === 'idle') { mix(tp, SET_P, c.setK, setP); tp = setP; }
       tgt.set(tp);
       if (a.type === 'eat' || a.type === 'use') {
         // food bobs at the mouth; a bandage goes round and round the arm
@@ -1260,13 +1278,13 @@
     // Only standing still and not on guard; it comes on slowly after they stop and goes at once when they move. Which leg
     // (ws: + the right) wanders slowly, held at either end for several seconds. The hips slide over that foot and the
     // pelvis tips up on that side (the hip joints, tip), so the other knee softens; the shoulders tip the other way.
-    const easy = stand && pw > 0.9 && c.stillT > 0.8 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow;
+    const easy = stand && pw > 0.9 && c.stillT > 0.8 && c.setK < 0.1 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow;
     c.easeK = damp(c.easeK, easy ? 1 : 0, easy ? 1.1 : 8, dt);
     // Standing still and not on guard, the legs straighten: a leg can reach 99.9% of its length instead of 98.5%, and the
     // hips rise 7 mm, so the knee of a leg taking the weight is nearly straight (about 5 degrees) and the other one soft,
     // instead of both bent by 20 degrees or more as if about to sit. Walking, fighting, wary, crouching or drawing a bow
     // they keep the soft knees (and the guards' own hip drop bends them further).
-    const tall = stand && pw > 0.9 && c.stillT > 0.2 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow;
+    const tall = stand && pw > 0.9 && c.stillT > 0.2 && c.setK < 0.1 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow;
     c.tallK = damp(c.tallK, tall ? 1 : 0, tall ? 4 : 10, dt);
     // catching their breath (WIND): it comes on over a second once they stand still, and goes slowly as the breath comes
     // back; moving, acting, on guard or wary, they straighten up at once
@@ -1431,7 +1449,7 @@
     // (swimming along, the neck arches back to keep the chin out of the water)
     if (c.swimK > 0.01) J.neck.addScaledVector(U, 0.06 * c.swimK * c.swimMv);
     // head: follows where the character is looking (and snaps back from a blow)
-    const hp = df.on ? df.hp + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF : (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK - 0.13 * c.hurtK * (1 - c.combatK) + c.windK * (WIND.head + 0.05 * br) + LAND.head * (c.hardDip || 0) + WIN.head * c.winUp + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
+    const hp = df.on ? df.hp + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF : (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK - 0.13 * c.hurtK * (1 - c.combatK) + c.windK * (WIND.head + 0.05 * br) + LAND.head * (c.hardDip || 0) + WIN.head * c.winUp + SET.head * c.setK + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
     const hyw = df.on ? df.hy + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide : (c.lookYaw + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide) * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
     if (Math.abs(hyw) > 0.002) {
