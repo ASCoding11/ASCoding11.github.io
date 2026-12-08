@@ -2149,7 +2149,13 @@ const GOALS=[null,
   },
   // 44 Cloudburst: an exclusive gift like 22 (made for Grey). It is drawn by cloudburst.js, never by a Stage here; this
   // entry only lets the Kit list it for those who have it. An older page has no 44 here and plays the fireball.
-  {gift:'bb-goal-cloudburst',dur:0}
+  {gift:'bb-goal-cloudburst',dur:0},
+  // 45 Event Horizon: an exclusive gift like 22 and 44 (made for Khoren). It is drawn by event-horizon.js, never by a Stage
+  // here; this entry only lets the Kit list it for those who have it. An older page has no 45 here and plays the fireball.
+  {gift:'bb-goal-event-horizon',dur:0},
+  // 46 Herman: an exclusive gift like 22 (made for Shaw). It is drawn by herman.js, never by a Stage here; this entry
+  // only lets the Kit list it for those who have it. An older page has no 46 here and plays the fireball.
+  {gift:'bb-goal-herman',dur:0}
 ];
 let mainStage=null;
 function goal(no,p,team){
@@ -2169,8 +2175,8 @@ function clearGoal(){if(mainStage)mainStage.stop()}
 // boostball-kit ({slot: item id}).
 const CAT=()=>window.BackRoomCosmetics&&window.BackRoomCosmetics.gameItems?window.BackRoomCosmetics:null;
 const LISTS=[DECALS,TRAILS,GOALS,TOPPERS,HATS,WHEELS,ENGINES],TABS=['Decal','Boost trail','Goal explosion','Topper','Hat','Wheels','Engine'];
-// an exclusive gift (GOALS[22] Carbon Star, GOALS[44] Cloudburst) is listed only for a player who has it (G.giftOk: its
-// owner, a captain, or the test switch), labelled with whom it was made for (G.giftFor)
+// an exclusive gift (GOALS[22] Carbon Star, GOALS[44] Cloudburst, GOALS[45] Event Horizon, GOALS[46] Herman) is listed only for a player
+// who has it (G.giftOk: its owner, a captain, or the test switch), labelled with whom it was made for (G.giftFor)
 const giftOf=(slot,no)=>{const d=LISTS[slot]&&LISTS[slot][no];return d&&d.gift||''};
 const shown=(slot,no)=>{const g=giftOf(slot,no);return !g||!!(G.giftOk&&G.giftOk(g))};
 function items(slot){
@@ -2192,7 +2198,7 @@ function wear(slot,it){
   else{const o=saved();if(it)o[SLOTS[slot]]=it.id;else delete o[SLOTS[slot]];G.store.set('kit',JSON.stringify(o))}
   G.setKit(mine());paintMenu();
 }
-function botKit(){const r=(L,p)=>{if(Math.random()>=p)return 0;let i;do{i=1+Math.floor(Math.random()*(L.length-1))}while(L[i]&&L[i].gift);return i};   /* never a gift */return G.kitOf([r(DECALS,.7),r(TRAILS,.7),r(GOALS,.8),r(TOPPERS,.3),r(HATS,.3),r(WHEELS,.4)])}
+function botKit(){const r=(L,p)=>{if(Math.random()>=p)return 0;let i;do{i=1+Math.floor(Math.random()*(L.length-1))}while(!L[i]||L[i].gift);return i};   /* never a gift, nor a number this file does not know */return G.kitOf([r(DECALS,.7),r(TRAILS,.7),r(GOALS,.8),r(TOPPERS,.3),r(HATS,.3),r(WHEELS,.4)])}
 let tab=0,note='',swKey='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function menu(){
@@ -2262,7 +2268,7 @@ const _z=new V3();
 function garageFrame(Gr,dt){
   paintSwatches();
   if(!Gr.model)return false;
-  if(G.giftFrame&&G.giftFrame(Gr,dt))return true;   // an exclusive gift's preview (carbon-star.js, cloudburst.js) is playing in the garage picture
+  if(G.giftFrame&&G.giftFrame(Gr,dt))return true;   // an exclusive gift's preview (carbon-star.js, cloudburst.js, event-horizon.js) is playing in the garage picture
   if(!pv){if(!(tab===1&&cur[1]))return false;pvInit(Gr)}
   const car=Gr.model.g;
   if(pv.stage.live){

@@ -77,6 +77,7 @@ if(/^(www\.)?ascoding11\.com$/.test(location.hostname)&&!location.hash&&!locatio
   --shape:#E9EBEE;                      /* the three shapes: one solid colour */
   --ease:cubic-bezier(.2,.7,.2,1);
   --top-h:70px;                         /* the top bar's height; the script keeps it exact */
+  --theme-auto:dark;                    /* Auto is dark here: the theme switch's menu (theme.js) says so */
   overflow-x:clip;                      /* the wind tunnel is 100vw wide; never let a scrollbar's width add a sideways scroll */
 }
 :root[data-theme="light"]:has(.hero){
@@ -234,6 +235,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .browser .view{position:relative;aspect-ratio:16/10;background:#F4F4F1}
 .browser .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .45s ease}
 .browser .view img.on{opacity:1}
+.browser .view picture,.bento picture{display:contents}   /* the <picture> around each image takes no room of its own */
 @media (max-width:900px){
   .web{grid-template-columns:minmax(0,1fr);gap:30px}
   .web-stage{order:-1;perspective:none}
@@ -444,27 +446,33 @@ section#work{padding-top:clamp(36px,6vh,72px)}
           <div class="web-stage" aria-hidden="true">
             <div class="browser">
               <div class="bar"><i></i><i></i><i></i><span class="url">ascoding11.com/hype-cycle-exchange</span></div>
+              <!-- Each picture is its project's preview.jpg (or .png), with smaller WebP copies (preview-1280.webp,
+                   preview-1920.webp) that the browser picks from by screen size. Only the first comes with the page;
+                   the others (addresses in data-src and data-srcset) load once the page has loaded (script below). -->
               <div class="view">
-                <img src="hype-cycle-exchange/preview.png" alt="" class="on" loading="lazy">
-                <img src="boxed/preview.jpg" alt="" loading="lazy">
-                <img src="docket/preview.jpg" alt="" loading="lazy" style="object-position:center top">
-                <img src="prompted/preview.jpg" alt="" loading="lazy">
+                <picture><source type="image/webp" srcset="hype-cycle-exchange/preview-1280.webp 1280w, hype-cycle-exchange/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img src="hype-cycle-exchange/preview.png" alt="" class="on" loading="lazy"></picture>
+                <picture><source type="image/webp" data-srcset="boxed/preview-1280.webp 1280w, boxed/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="boxed/preview.jpg" alt=""></picture>
+                <picture><source type="image/webp" data-srcset="docket/preview-1280.webp 1280w, docket/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="docket/preview.jpg" alt="" style="object-position:center top"></picture>
+                <picture><source type="image/webp" data-srcset="prompted/preview-1280.webp 1280w, prompted/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="prompted/preview.jpg" alt=""></picture>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <!-- Engineering: the renders as a mosaic. Applied Robotics is listed without its picture (a small drawn circuit instead). -->
+      <!-- Engineering: the renders as a mosaic. Applied Robotics is listed without its picture (a small drawn circuit instead).
+           Each picture has WebP copies too (see the web apps' preview above). Each one's sizes says how wide the mosaic
+           draws it at each screen width (wider than its tile: it's zoomed in, see the CSS); if the mosaic's layout
+           changes, change these too, or the browser may pick a copy that's too small. -->
       <div class="panel" id="panel-eng" role="tabpanel" aria-labelledby="tab-eng">
         <div class="eng-head">
           <h2>Designed in CAD, with the physics worked out.</h2>
           <a class="hm-link" href="engineering/">See all engineering <span aria-hidden="true">→</span></a>
         </div>
         <div class="bento">
-          <a class="b-jd" href="https://ascoding11.github.io/Joukowsky-Dynamics/"><img src="joukowsky-dynamics/preview.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Flying car</span><b>Joukowsky Dynamics</b><span>Wheels that swing up into ducted rotors</span></span></a>
-          <a class="b-td" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/"><img src="tideline/preview.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Satellite</span><b>Tideline</b><span>Radar for ports and shipping lanes</span></span></a>
-          <a class="b-hs" href="harvest-steps/"><img src="harvest-steps/preview.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Energy</span><b>Harvest Steps</b><span>Footstep-powered floor mat</span></span></a>
-          <a class="b-dd" href="daedalus/"><img src="daedalus/preview.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Hardware</span><b>Project Daedalus</b><span>One-stick Bluetooth controller</span></span></a>
+          <a class="b-jd" href="https://ascoding11.github.io/Joukowsky-Dynamics/"><picture><source type="image/webp" srcset="joukowsky-dynamics/preview-1280.webp 1280w, joukowsky-dynamics/preview-1920.webp 1920w" sizes="(max-width:560px) 162vw, (max-width:900px) 150vw, (max-width:1210px) 92vw, 1120px"><img src="joukowsky-dynamics/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Flying car</span><b>Joukowsky Dynamics</b><span>Wheels that swing up into ducted rotors</span></span></a>
+          <a class="b-td" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/"><picture><source type="image/webp" srcset="tideline/preview-1280.webp 1280w, tideline/preview-1920.webp 1920w" sizes="(max-width:560px) 125vw, (max-width:900px) 70vw, (max-width:1220px) 63vw, 770px"><img src="tideline/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Satellite</span><b>Tideline</b><span>Radar for ports and shipping lanes</span></span></a>
+          <a class="b-hs" href="harvest-steps/"><picture><source type="image/webp" srcset="harvest-steps/preview-1280.webp 1280w, harvest-steps/preview-1920.webp 1920w" sizes="(max-width:560px) 149vw, (max-width:900px) 83vw, (max-width:990px) 446px, (max-width:1200px) 46vw, 550px"><img src="harvest-steps/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Energy</span><b>Harvest Steps</b><span>Footstep-powered floor mat</span></span></a>
+          <a class="b-dd" href="daedalus/"><picture><source type="image/webp" srcset="daedalus/preview-1280.webp 1280w, daedalus/preview-1920.webp 1920w" sizes="(max-width:560px) 145vw, (max-width:900px) 80vw, (max-width:990px) 432px, (max-width:1200px) 45vw, 535px"><img src="daedalus/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Hardware</span><b>Project Daedalus</b><span>One-stick Bluetooth controller</span></span></a>
           <a class="b-ar" href="https://ascoding11.github.io/applied-robotics/">
             <svg class="sch" viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 34V66M38 42V58M38 50H68M68 50L90 38M96 50H112l5-9 10 18 10-18 10 18 10-18 5 9H180M212 50H228V96H14V50H30"/><circle cx="196" cy="50" r="16"/><path d="M188 57V43l8 9 8-9V57"/><circle cx="68" cy="50" r="2.4" fill="currentColor"/><circle cx="96" cy="50" r="2.4" fill="currentColor"/><path d="M120 96v8M112 104h16M115 108h10"/></svg>
             <span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Robotics</span><b>Applied Robotics</b><span>Circuit sheets for a two-wheel rover</span></span></a>
@@ -1069,10 +1077,13 @@ section#work{padding-top:clamp(36px,6vh,72px)}
     window.addEventListener('site-theme',function(){setTimeout(function(){if(gone)return;colours();if(ready&&!running&&!silent)draw()},0)});
     window.addEventListener('home:gone',stop);
   }
-  // once the page and its fonts are in (the text's size decides where the shapes go)
+  // Once the text's fonts are in (the text's size decides where the shapes go), or after 1.5 s with whatever font is
+  // showing (if a font comes later and moves the text, the resize watcher above lays the tunnel out again). Not the
+  // whole page: the pictures further down can take a while on a slow connection, and the wind doesn't wait for them.
+  // The wait starts after the first frame is drawn, which is when the browser asks for the fonts.
   var go=function(){requestAnimationFrame(begin)};
-  var loaded=function(){if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go,go);setTimeout(go,1500)}else go()};
-  if(document.readyState==='complete')loaded();else window.addEventListener('load',loaded);
+  var fonts=function(){if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go,go);setTimeout(go,1500)}else go()};
+  requestAnimationFrame(function(){setTimeout(fonts,0)});
 })();
 
 // ---------- The three tabs ----------
@@ -1119,15 +1130,17 @@ section#work{padding-top:clamp(36px,6vh,72px)}
   requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add('ready')})});   // the first placing doesn't slide
   window.addEventListener('resize',bubble);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(bubble,function(){});
-  // the pictures in the tabs that aren't open load as soon as the tabs come near the screen, so switching is instant
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      if(!es.some(function(e){return e.isIntersecting}))return;
-      io.disconnect();
-      [].forEach.call(wrap.querySelectorAll('img[loading="lazy"]'),function(im){im.loading='eager'});
-    },{rootMargin:'700px 0px'});
-    io.observe(bar);
+  // The pictures in the tabs that aren't open load once the page has finished loading and the browser has a quiet
+  // moment, so switching is instant but nothing on the first screen waits for them on a slow connection. Pointing
+  // at the tabs (or touching or tabbing to them) loads them straight away; an opened tab's pictures load anyway.
+  var woke=false;
+  function wake(){
+    if(woke||!wrap.isConnected)return;woke=true;   // (not if the Back Room has already opened in its place)
+    [].forEach.call(wrap.querySelectorAll('img[loading="lazy"]'),function(im){im.loading='eager'});
   }
+  ['pointerenter','touchstart','focusin'].forEach(function(ev){bar.addEventListener(ev,wake,{once:true,passive:true})});
+  var idle=function(){if(window.requestIdleCallback)requestIdleCallback(wake,{timeout:2500});else setTimeout(wake,600)};
+  if(document.readyState==='complete')idle();else window.addEventListener('load',idle);
 })();
 
 // ---------- Web applications: the framed preview ----------
@@ -1137,13 +1150,26 @@ section#work{padding-top:clamp(36px,6vh,72px)}
   var list=document.querySelector('.apps'),stage=document.querySelector('.web-stage');if(!list||!stage)return;
   var rows=[].slice.call(list.querySelectorAll('a')),imgs=stage.querySelectorAll('.view img'),url=stage.querySelector('.url');
   var cur=0,timer=0,hold=false,vis=false,still=matchMedia('(prefers-reduced-motion: reduce)');
+  // Only the first preview comes with the page. The others wait (their addresses in data-src, and their WebP copies'
+  // in data-srcset) until the page has finished loading, or until one is wanted, whichever is first.
+  function wake(im){
+    var s=im.previousElementSibling;   // the <source> in its <picture>
+    if(s&&s.hasAttribute('data-srcset')){s.srcset=s.getAttribute('data-srcset');s.removeAttribute('data-srcset')}
+    if(im.hasAttribute('data-src')){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')}
+  }
+  function picture(i){[].forEach.call(imgs,function(im,j){im.classList.toggle('on',j===i)})}
   function show(i,ticking){
     cur=i;
     rows.forEach(function(r,j){r.classList.remove('tick');r.classList.toggle('on',j===i)});
-    [].forEach.call(imgs,function(im,j){im.classList.toggle('on',j===i)});
+    var im=imgs[i];wake(im);
+    if(im.complete&&im.naturalWidth)picture(i);
+    else im.addEventListener('load',function(){if(cur===i)picture(i)},{once:true});   // the old one stays until it's in
     url.textContent=rows[i].getAttribute('data-url')||'';
     if(ticking){rows[i].offsetWidth;rows[i].classList.add('tick')}
   }
+  var later=function(){if(stage.isConnected)[].forEach.call(imgs,wake)};
+  var idle=function(){if(window.requestIdleCallback)requestIdleCallback(later,{timeout:2500});else setTimeout(later,600)};
+  if(document.readyState==='complete')idle();else window.addEventListener('load',idle);
   function arm(){
     clearTimeout(timer);timer=0;
     var auto=vis&&!hold&&!still.matches&&!document.hidden;

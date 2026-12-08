@@ -94,6 +94,18 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-08', version: '2.38.3', title: 'The home page loads faster', kind: 'fix',
+     tags: ['Website'], items: [
+      'The wind animation at the top of the home page and its three shapes now show up within a second or two, instead of waiting for every picture further down the page, which could take 10 seconds on a slow connection.',
+      'The project pictures on the home page are smaller downloads that look the same, and the ones you can\'t see yet load after the rest of the page, so opening it uses much less data.']},
+    {date: '2026-12-08', version: '2.38.2', title: 'The theme switch says what Auto does', kind: 'fix',
+     tags: ['Website'], items: [
+      'On the home page, the site\'s pages, Boxed and Hype Cycle Exchange, Auto in the theme switch now says "dark on this page", since those pages stay dark unless you pick Light.',
+      'Where Auto really does follow your device\'s light or dark mode, like the Back Room, it still says so.']},
+    {date: '2026-12-08', version: '2.38.1', title: 'New pictures for Boxed and Hype Cycle Exchange', kind: 'fix',
+     tags: ['Boxed', 'Hype Cycle Exchange'], items: [
+      'Boxed and Hype Cycle Exchange have new pictures on their cards and in the home page\'s preview window, showing their new dark grey look.',
+      'Hype Cycle Exchange\'s tile on the phone page is new too, and so is the picture that shows up when you share a link to either game.']},
     {date: '2026-12-08', version: '2.38', title: 'Hype Cycle Exchange gets the new look', kind: 'feature',
      tags: ['Hype Cycle Exchange'], items: [
       'Hype Cycle Exchange now matches the home page: dark grey, with the same lettering, cards and buttons.',

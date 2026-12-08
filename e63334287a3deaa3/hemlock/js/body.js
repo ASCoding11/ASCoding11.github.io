@@ -5,8 +5,8 @@
  * round shoulders, arms, hands with jointed fingers, legs, boots), a sculpted head with eyes, lashes, brows, nose, lips and ears, one of ten
  * hair styles (some with stubble, a goatee or a beard), and layered clothes: a tunic, a leather jerkin over a shirt or
  * a sleeveless vest, with a skirt hem, belt and buckle, bracers or cloth wraps, trousers tucked into cuffed boots, and
- * sometimes a scarf, a hood, a strap across the chest, a shoulder guard or a belt pouch. Build, face, skin, hair, eyes
- * and clothes differ per contender; their own colour is on the cloth so they can be told apart in a fight.
+ * sometimes a scarf, a hood, a strap across the chest, a shoulder guard, a belt pouch, a headband, a bandana or a wool cap.
+ * Build, face, skin, hair, eyes and clothes differ per contender; their own colour is on the cloth so they can be told apart in a fight.
  *
  * Colour is painted per corner (no textures): each corner belongs to a region (skin, tunic, hair ...) and carries its
  * own shade, which is how cheeks get their flush and folds their shadow.
@@ -32,8 +32,9 @@
   // deltoid's): the top of the shoulder goes part of the way with the arm, so it rounds over from the chest into it
   // instead of the arm's rounded end turning with it like a ball in a socket
   const DLR = NB, DLL = NB + 1, NBT = NB + 2;
-  // and two past those for hair that swings (swingHair): a ponytail's, at its tie, and long hair's, at the nape
-  const TAILB = NBT, LONGB = NBT + 1, NBX = NBT + 2;
+  // and three past those for what swings (swingHair): a ponytail's, at its tie, long hair's, at the nape, and a scarf's
+  // hanging end's, where it comes out from under the roll round the neck
+  const TAILB = NBT, LONGB = NBT + 1, SCARFB = NBT + 2, NBX = NBT + 3;
   // where each bone's joint is in the bind pose
   const BIND = [[0, 0.93, 0], [0, 1.24, 0], [0, 1.635, 0],
     [-0.185, 1.44, 0], [-0.47, 1.44, 0], [-0.735, 1.44, 0], [0.185, 1.44, 0], [0.47, 1.44, 0], [0.735, 1.44, 0],
@@ -58,7 +59,7 @@
   // stitching are worked out from where it is in the bind pose (CLOTH_GLSL)
   const G_TORSO = 1, G_SKIRT = 2, G_ARM = 3, G_LEG = 4, G_FOOT = 5, G_BELT = 6, G_SCARF = 7, G_COLLAR = 8, G_STRAP = 9, G_TAIL = 10, G_HOOD = 11, G_PACK = 12, G_GUARD = 13;
   // colour regions
-  const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17, MARK = 18;
+  const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17, MARK = 18, WEAR = 19;
 
   // ------------------------------------------------------------------ a small mesh builder with bone weights
   function Builder() { this.pos = []; this.idx = []; this.reg = []; this.bi = []; this.bw = []; this.tint = []; this.warm = []; this.gar = []; this.gm = 0; this.ct = 1; this.cw = 0; }
@@ -241,6 +242,9 @@
   // cos ph R[1] + R[2]): lying on the shoulders behind and at the sides, lower over the chest in front (the shader's ribs
   // are worked out round the same line)
   const SCARF_R = [0.095, 0.094, 0.006], SCARF_Y = [1.5258, 0.0365, 0.0193];
+  // how far forward the chest is where the scarf's hanging end comes out from under the roll, and near where it ends
+  // (with the build set: setBuild)
+  const scarfEndZ = g => [torsoZ(0.05, 1.42, g), torsoZ(0.06, 1.3, g)];
   const wTorso = y => y <= 0.98 ? [[HIPS, 1]] : y >= 1.22 ? [[CHEST, 1]] : [[HIPS, 1 - (y - 0.98) / 0.24], [CHEST, (y - 0.98) / 0.24]];
   // the skirt of the tunic swings with the thighs
   // (its front follows the thighs more than its back, so a crouch lifts it in front without folding the back in)
@@ -377,10 +381,10 @@
         for (let j = 0; j < m; j++) { const a = j / m * Math.PI * 2, rr = 0.031 + 0.007 * Math.sin(ph * 3 + L.seed); b.vert(cx + Math.sin(ph) * Math.cos(a) * rr, yc + Math.sin(a) * rr * 1.2, cz + cp * Math.cos(a) * rr, SCARF, W, 0.82 + 0.22 * Math.sin(a)); }
       }
       for (let k = 0; k < n; k++) for (let j = 0; j < m; j++) { const a = first + k * m + j, c = first + k * m + (j + 1) % m, a2 = first + ((k + 1) % n) * m + j, c2 = first + ((k + 1) % n) * m + (j + 1) % m; b.idx.push(a, a2, c, c, a2, c2); }
-      const z0 = torsoZ(0.05, 1.42, g), z1 = torsoZ(0.06, 1.3, g);
+      const [z0, z1] = scarfEndZ(g), SW = k => [[CHEST, 1 - k], [SCARFB, k]];   // (its end swings: swingHair)
       b.gm = G_TAIL;
-      const tl = b.tube([[[0.045, 1.46, z0 + 0.012], [0.026, 0, 0], [0, 0, 0.012], SCARF, W], [[0.052, 1.38, z0 + 0.014], [0.029, 0, 0], [0, 0, 0.01], SCARF, W, false, 0.9], [[0.06, 1.3, z1 + 0.012], [0.031, 0, 0], [0, 0, 0.008], SCARF, W, false, 1.05], [[0.062, 1.285, z1 + 0.012], [0.03, 0, 0], [0, 0, 0.006], SCARF, W, false, 0.8]], q ? 8 : 6, 2.6);
-      b.cap(tl[tl.length - 1], q ? 8 : 6, SCARF, W, [0.06, 1.35, z1], 0, 0.8);
+      const tl = b.tube([[[0.045, 1.46, z0 + 0.012], [0.026, 0, 0], [0, 0, 0.012], SCARF, W], [[0.052, 1.38, z0 + 0.014], [0.029, 0, 0], [0, 0, 0.01], SCARF, SW(0.35), false, 0.9], [[0.06, 1.3, z1 + 0.012], [0.031, 0, 0], [0, 0, 0.008], SCARF, SW(0.8), false, 1.05], [[0.062, 1.285, z1 + 0.012], [0.03, 0, 0], [0, 0, 0.006], SCARF, SW(1), false, 0.8]], q ? 8 : 6, 2.6);
+      b.cap(tl[tl.length - 1], q ? 8 : 6, SCARF, SW(1), [0.06, 1.35, z1], 0, 0.8);
       b.gm = 0;
     } else if (L.hood) {
       // A hood lying down: its pouch flattened on the back from the neckline to a rounded point between the shoulder
@@ -603,6 +607,21 @@
     { front: 0.072, side: 0.002, back: -0.092, top: 0.03, sideT: 0.017, lump: 0.45, backV: 0.014, burn: 0.03, dip: 0.005, lockH: 0.45, twist: 0, locks: 15, tufts: [[0.0, 0.112, 0.05, 0.05, 0.02, 0.04]] },   // swept back
     null                                                                                                                                 // none
   ];
+  // headwear (L.wear, picked on Your look or drawn from the seed): where it comes on the head, as heights on the round
+  // head (before shapeHead) at the front, the sides and the back. 1 a cloth band round the head, its lower and upper
+  // edges (clear of the brows and above the ears, lower at the back); 2 a bandana over the top, its lower edge (at the
+  // hairline in front, knotted at the nape); 3 a wool cap, the bottom of its turned-up cuff (above the ears)
+  const WEARS = [null, { lo: [0.059, 0.042, -0.013], hi: [0.088, 0.07, 0.017] }, { lo: [0.068, 0.037, -0.064] }, { lo: [0.064, 0.043, -0.034] }];
+  const wearY = (P, a0) => { const az = Math.abs(a0); return lerp(lerp(P[0], P[1], smooth(0.35, 1.45, az)), P[2], smooth(1.75, 2.85, az)); };
+  // the most hair there can be (how far out from the scalp) at height y on the round head, a0 round from the front, with
+  // headwear P on: pressed flat under it and for m past its edges, and from there no thicker than it can come out from
+  // under it, so none shows through it at its edges. (Further in under a cap or bandana, tucked right under the scalp:
+  // where their corners are further apart their flat faces cut in a little between them, and the hair mustn't show there.)
+  const wearLimit = (P, a0, y, m) => {
+    let d = wearY(P.lo, a0) - m - y;
+    if (P.hi) return 0.0022 + 1.3 * Math.max(0, d, y - wearY(P.hi, a0) - m);
+    return d >= 0 ? 0.0022 + 1.3 * d : 0.0022 - 0.0052 * smooth(0.004, 0.016, -d);
+  };
   function buildHead(L, q) {
     const h = new Builder(), W = [[HEAD, 1]], F = L.face, sd = L.seed;
     // the mouth's line, its half width, and the jaw: for the mouth opening (morph target 1) everything below the mouth
@@ -833,7 +852,7 @@
     // their tips come down past the line between them. Curls are knots of little bumps instead. Hair that hangs falls
     // straight down from the widest part of the head rather than following it in underneath; long hair goes on down the
     // back in the same piece (rows down the outside to the locks' tips, then back up the inside), lying on the back.
-    const S = HAIRS[L.hairStyle % HAIRS.length];
+    const S = HAIRS[L.hairStyle % HAIRS.length], WR = WEARS[L.wear || 0];
     if (S) {
       const nA = q ? 72 : 18, nR = q ? 16 : 6, NL = S.locks || 17, lockH = S.lockH == null ? 0.4 : S.lockH, dip = S.dip == null ? 0.007 : S.dip;
       const M = S.drape ? (q ? 6 : 3) : 0, LM = 0.19, rows = nR + 2 * M + 2, hang = S.hang || 0;
@@ -844,16 +863,17 @@
         if (S.burn) y -= S.burn * Math.exp(-((az - 1.2) * (az - 1.2)) / 0.014);
         return y + 0.004 * Math.sin(azs * 7 + sd) * (S.lump + 0.2);
       };
-      // how far back the body is at (x, y) in the head's own frame (neck, collar, a scarf, shoulders and back), so hair
-      // down the back lies on it rather than through it
-      const hs = L.head, hy0 = 1.635 + HEAD_UP + (hs - 1) * 0.118, NK = L.neck, G = L.girth;
+      // how far back the body is at (x, y) in the head's own frame (neck, collar, a scarf, a hood lying on the back with
+      // its rolled rim round the neck, shoulders and back), so hair down the back lies on it rather than through it
+      const hs = L.head, hy0 = 1.635 + HEAD_UP + (hs - 1) * 0.118, NK = L.neck, G = L.girth, rimY = L.hood ? torsoTop(0, -0.083, G, 1.44) : 0;
       const backZ = (x, y) => {
         const xb = Math.abs(x) * hs, yb = hy0 + y * hs;
         let zb = 1;
         if (yb > 1.44) { const n = neckAt(yb, NK); if (xb < n[0]) zb = n[2] - n[1] * Math.sqrt(1 - (xb / n[0]) ** 2); }
         if (yb > 1.5 && yb < 1.545 && xb < 0.076) zb = Math.min(zb, -0.074 * Math.sqrt(1 - (xb / 0.076) ** 2));
         if (L.scarf && yb > 1.49 && yb < 1.595 && xb < 0.135) zb = Math.min(zb, -0.13 * Math.sqrt(1 - (xb / 0.135) ** 2));
-        if (yb < TOP) { const t = torsoAt(yb, G); if (xb < t[0]) zb = Math.min(zb, t[2] - t[1] * Math.pow(1 - Math.pow(xb / t[0], TE), 1 / TE)); }
+        if (L.hood && yb > rimY - 0.008 && yb < rimY + 0.03 && xb < 0.112) zb = Math.min(zb, -0.102 * Math.sqrt(1 - (xb / 0.112) ** 2));
+        if (yb < TOP) { const t = torsoAt(yb, G); if (xb < t[0]) zb = Math.min(zb, t[2] - t[1] * Math.pow(1 - Math.pow(xb / t[0], TE), 1 / TE) - hoodAt(L, xb, yb)); }
         return (zb - 0.004) / hs;
       };
       // (wide: how far out each column has come so far, for hair that hangs; hl: each column's hairline corner and shade)
@@ -898,17 +918,19 @@
           thk *= 1 + lockH * ridge;
           if (S.curl && !q) thk += 0.008;                         // (far off: the curls' bulk, without the curls)
           // (where it goes on down the back, the hairline is no edge, so it keeps its thickness there)
-          const edge = Math.max(smooth(1, 0.72, u), smooth(0, 0.04, len)), t = tuck ? -0.004 : 0.0012 + (Math.max(0.0012, thk) - 0.0012) * edge;
+          const edge = Math.max(smooth(1, 0.72, u), smooth(0, 0.04, len)), t0 = tuck ? -0.004 : 0.0012 + (Math.max(0.0012, thk) - 0.0012) * edge;
+          // (under headwear, pressed flat: wearLimit)
+          const lim = WR && !tuck ? wearLimit(WR, a0, dy * HR[1], q ? 0.004 : 0.012) : 1, t = Math.min(t0, lim), pressed = t < t0;
           p[0] += dx * t; p[1] += dy * t * 1.08; p[2] += dz * t;
           // hair that hangs comes no further in, below the widest part of the head, than it was there (from the temples round)
           const hk = tuck ? 0 : hang * smooth(0.9, 1.5, Math.abs(a0));
           if (hk > 0) {
             const ax = Math.abs(p[0]);
-            if (ax >= wide[j * 2]) wide[j * 2] = ax; else p[0] = Math.sign(p[0]) * lerp(ax, wide[j * 2], hk);
-            if (p[2] < 0) { const az = -p[2]; if (az >= wide[j * 2 + 1]) wide[j * 2 + 1] = az; else p[2] = -lerp(az, wide[j * 2 + 1], hk); }
+            if (ax >= wide[j * 2] || pressed) wide[j * 2] = ax; else p[0] = Math.sign(p[0]) * lerp(ax, wide[j * 2], hk);
+            if (p[2] < 0) { const az = -p[2]; if (az >= wide[j * 2 + 1] || pressed) wide[j * 2 + 1] = az; else p[2] = -lerp(az, wide[j * 2 + 1], hk); }
           }
           // curls: a ball on the cap here and there, fewer to a row near the crown, staggered row to row
-          if (S.curl && q && r >= 2 && r <= nR - 2 && r % 2 === 0) {
+          if (S.curl && q && r >= 2 && r <= nR - 2 && r % 2 === 0 && lim > t + 0.03) {
             const n = Math.max(5, Math.round(19 * Math.sin(th))), k = Math.floor(j * n / nA + (r % 4 ? 0.5 : 0)), kj = Math.ceil((k - (r % 4 ? 0.5 : 0)) * nA / n);
             if (j === kj % nA) curls.push([p[0] - dx * 0.007, p[1] - dy * 0.007, p[2] - dz * 0.007, HK.hash(r, j, sd | 0)]);
           }
@@ -924,13 +946,120 @@
         if (!same(a, c2) || !same(b, d)) h.idx.push(a, c2, b, b, c2, d);
       }
       for (const c of curls) { const rr = 0.0148 + 0.006 * c[3]; h.blob([c[0], c[1], c[2]], [rr, rr, rr], 4, 7, HAIR, W, (p2, dx2, dy2) => { h.ct = 0.84 + 0.2 * c[3] + 0.1 * dy2; }); }
-      if (q && S.tufts) for (const t of S.tufts) h.blob([t[0], t[1], t[2]], [t[3], t[4], t[5]], 5, 8, HAIR, W, (p, dx, dy) => { h.ct = 0.9 + 0.2 * dy; });
-      if (S.knot) { h.blob([0, fy(0.112, F), -0.064], [0.041, 0.039, 0.041], q ? 7 : 4, q ? 9 : 6, HAIR, W, (p, dx, dy) => { h.ct = 0.9 + 0.2 * dy; }); if (q) h.tube([[[0, fy(0.088, F), -0.052], [0.027, 0, 0.004], [0, 0.006, 0.026], SCARF, W], [[0, fy(0.096, F), -0.056], [0.027, 0, 0.004], [0, 0.006, 0.026], SCARF, W]], 8, 2); }
+      if (q && S.tufts && !(L.wear >= 2)) for (const t of S.tufts) h.blob([t[0], t[1], t[2]], [t[3], t[4], t[5]], 5, 8, HAIR, W, (p, dx, dy) => { h.ct = 0.9 + 0.2 * dy; });
+      if (S.knot && !(L.wear >= 2)) { h.blob([0, fy(0.112, F), -0.064], [0.041, 0.039, 0.041], q ? 7 : 4, q ? 9 : 6, HAIR, W, (p, dx, dy) => { h.ct = 0.9 + 0.2 * dy; }); if (q) h.tube([[[0, fy(0.088, F), -0.052], [0.027, 0, 0.004], [0, 0.006, 0.026], SCARF, W], [[0, fy(0.096, F), -0.056], [0.027, 0, 0.004], [0, 0.006, 0.026], SCARF, W]], 8, 2); }
       if (S.tail) {
         // (below the tie it goes more and more with the tail's own bone, which swings it: all of it at the tip)
         const TW = k => [[HEAD, 1 - k], [TAILB, k]];
         h.tube([[[0, 0.052, -0.108], [0.027, 0, 0], [0, 0.027, 0], HAIR, W], [[0, 0.03, -0.146], [0.032, 0, 0], [0, 0.03, 0.012], HAIR, TW(0.12), false, 1.1], [[0, -0.06, -0.17], [0.027, 0, 0], [0, 0.008, 0.026], HAIR, TW(0.6)], [[0, -0.15, -0.166], [0.016, 0, 0], [0, 0.004, 0.016], HAIR, TW(0.93), false, 0.9], [[0, -0.19, -0.158], [0.004, 0, 0], [0, 0.001, 0.004], HAIR, TW(1), false, 0.8]], q ? 8 : 5, 2);
         if (q) h.tube([[[0, 0.047, -0.116], [0.031, 0, 0], [0, 0.03, 0.006], SCARF, W], [[0, 0.04, -0.128], [0.031, 0, 0], [0, 0.03, 0.006], SCARF, W]], 8, 2);
+      }
+    }
+    // ---- headwear (L.wear, WEARS): 1 a cloth band round the head, knotted at the back with its two ends hanging; 2 a
+    // bandana over the top of the head, gathered in creases into a knot at the nape, its point and ends below the knot;
+    // 3 a wool cap, roomy on top and snug at the sides, its edge turned up in a ribbed cuff. Each is a sheet over the
+    // head like the hair (and over the hair, pressed flat under it), its edges turned in under it.
+    if (WR) {
+      const nC = q ? 96 : 20, pt = [0, 0, 0], KN = [0, 0, 0];
+      // a point th down from the top of the round head and a0 round from the front, shaped, then o out from it the way
+      // the hair is
+      const onHead = (th, a0, o, out) => {
+        const dx = Math.sin(th) * Math.sin(a0), dy = Math.cos(th), dz = Math.sin(th) * Math.cos(a0);
+        out[0] = dx * HR[0]; out[1] = dy * HR[1]; out[2] = dz * HR[2]; shapeHead(out, F);
+        out[0] += dx * o; out[1] += dy * o * 1.08; out[2] += dz * o;
+        return out;
+      };
+      const thAt = y => Math.acos(clamp(y / HR[1], -0.98, 0.98));
+      // a sheet round the head, its rows top to bottom: each corner from row(i, a0, j) = [th, how far out, shade]
+      const sheet = (nRow, row) => {
+        const s0 = h.pos.length / 3;
+        for (let i = 0; i < nRow; i++) for (let j = 0; j < nC; j++) {
+          const a0 = j / nC * Math.PI * 2 - Math.PI, rw = row(i, a0, j);
+          onHead(rw[0], a0, rw[1], pt); h.vert(pt[0], pt[1], pt[2], WEAR, W, rw[2]);
+        }
+        for (let i = 0; i < nRow - 1; i++) for (let j = 0; j < nC; j++) {
+          const a = s0 + i * nC + j, b = s0 + i * nC + (j + 1) % nC, c2 = a + nC, d = b + nC;
+          h.idx.push(a, c2, b, b, c2, d);
+        }
+      };
+      // how far out the hair can come d below the headwear's lower edge, for the knot's ends to hang clear of it
+      const hMax = S ? Math.max(S.top, S.sideT) * (1 + 0.8 * S.lump) * (1 + 0.5 * (S.lockH == null ? 0.4 : S.lockH)) + (S.backV || 0) + (S.curl ? 0.02 : 0) : 0;
+      const hairOut = d => Math.min(hMax, 0.0022 + 1.3 * Math.max(0, d - (q ? 0.004 : 0.012)));
+      // a strip of cloth hanging from a knot, through points [th, a0, how far out, width] on the back of the head: across
+      // it round the head, its thickness out from it
+      const strip = (P, w) => h.tube(P.map(([th, a0, o, wk]) => {
+        onHead(th, a0, o, pt); const cx = Math.cos(a0), sx = Math.sin(a0);
+        return [[pt[0], pt[1], pt[2]], [cx * w * wk, 0, -sx * w * wk], [sx * 0.0017, 0, cx * 0.0017], WEAR, W, false, 0.9];
+      }), q ? 6 : 4, 2);
+      if (L.wear === 1) {
+        // the band: from its top edge across to its bottom one, a folded strip of cloth, flat across but for its edges
+        const AC = q ? [[-1, -0.002], [0, 0.0013], [0.08, 0.0027], [0.25, 0.0032], [0.5, 0.0034], [0.75, 0.0032], [0.92, 0.0027], [1, 0.0013], [2, -0.002]]
+          : [[-1, -0.002], [0, 0.002], [0.5, 0.0042], [1, 0.002], [2, -0.002]];
+        sheet(AC.length, (i, a0) => {
+          const t0 = thAt(wearY(WR.hi, a0)), t1 = thAt(wearY(WR.lo, a0)), v = AC[i][0];
+          return [v < 0 ? t0 + 0.008 : v > 1 ? t1 - 0.008 : lerp(t0, t1, v), 0.0022 + AC[i][1], v < 0 || v > 1 ? 0.6 : 0.9 + 0.1 * Math.min(1, 2.5 * Math.sin(v * Math.PI))];
+        });
+        // knotted at the back, its ends hanging down clear of the hair (a ponytail would hide it all: none then)
+        if (!(S && S.tail)) {
+          const yb = wearY(WR.lo, Math.PI);
+          onHead((thAt(wearY(WR.hi, Math.PI)) + thAt(yb)) / 2, Math.PI, 0.0022 + 0.004 + 0.006, KN);
+          h.blob([KN[0], KN[1], KN[2]], [0.0125, 0.0105, 0.0075], q ? 6 : 3, q ? 10 : 5, WEAR, W, (p, dx, dy) => { h.ct = 0.8 + 0.14 * dy; });
+          if (q) for (const sg of [-1, 1]) {
+            const P = [];
+            for (let k = 0; k <= 4; k++) { const d = k * 0.014; P.push([thAt(yb + 0.005 - d), Math.PI - sg * (0.09 + 0.5 * d), Math.max(0.0102, hairOut(d) + 0.0035) + 0.0035 * k / 4 + (sg > 0 ? 0.0015 : 0), 1 - 0.08 * k]); }
+            strip(P, 0.0105);
+          }
+        }
+      } else if (L.wear === 2) {
+        // the bandana: over the top of the head to its edge, a rolled hem along it and a dark border just inside that;
+        // soft creases all over, deeper where it gathers into the knot. Rows: TOP, how far down from the top to where the
+        // border's rows start; then EDGE, how far above the edge (th); then in under it
+        const TOP = q ? [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.69, 0.78, 0.86, 0.93, 1] : [0, 0.2, 0.4, 0.6, 0.8, 1], FO = q ? 0 : 0.003;
+        const EDGE = q ? [0.12, 0.108, 0.104, 0.083, 0.062, 0.058, 0.04, 0.02, 0] : [0.1, 0.065, 0], yk = wearY(WR.lo, Math.PI);
+        onHead(thAt(yk) - 0.08, Math.PI, 0, KN);
+        sheet(TOP.length + EDGE.length + 1, (i, a0) => {
+          const e = thAt(wearY(WR.lo, a0));
+          if (i === TOP.length + EDGE.length) return [e - 0.008, -0.0025, 0.6];
+          const th = i < TOP.length ? (e - 0.125) * TOP[i] : e - EDGE[i - TOP.length], up = e - th;
+          onHead(th, a0, 0, pt);
+          const r = Math.hypot(pt[0] - KN[0], pt[1] - KN[1], pt[2] - KN[2]), ph = Math.atan2(pt[0] - KN[0], pt[1] - KN[1]);
+          const ck = Math.exp(-r / 0.05) * smooth(0.01, 0.025, r), cr = Math.sin(ph * 8 + 1.3 * Math.sin(ph * 3 + sd));
+          // (soft creases elsewhere, fading out toward the hem, which the band round the head holds flat)
+          const nz = q ? (HK.vnoise(pt[0] * 38 + sd, pt[1] * 30 + pt[2] * 21, 7) - 0.5) * smooth(0.02, 0.07, up) : 0;
+          const hem = smooth(0.075, 0.04, up) * smooth(0.03, 0.06, r), bord = up > 0.06 && up < 0.106 ? 1 : 0;
+          if (up < 0.001) return [e, 0.0038 + 0.001 * hem, 0.86];
+          // (far off, its corners are further apart, so it stands a little further out)
+          return [th, 0.005 + FO * smooth(0.02, 0.08, up) + 0.0022 * ck * (0.5 + 0.5 * cr) + 0.0014 * hem + 0.0012 * nz, (1 - 0.25 * ck * (0.5 - 0.5 * cr)) * (1 - 0.05 * hem) * (1 + 0.22 * nz) * (bord ? 0.62 : 1)];
+        });
+        // the knot at the nape, the bandana's point hanging below it and its two ends out to either side
+        onHead(thAt(yk) - 0.06, Math.PI, 0.005 + 0.0075, KN);
+        h.blob([KN[0], KN[1], KN[2]], [0.014, 0.011, 0.008], q ? 6 : 3, q ? 10 : 5, WEAR, W, (p, dx, dy) => { h.ct = 0.78 + 0.16 * dy; });
+        if (q) {
+          const P = [];
+          for (let k = 0; k <= 4; k++) { const d = 0.004 + k * 0.009; P.push([thAt(yk + 0.012 - d), Math.PI, Math.max(0.0085, hairOut(d) + 0.003), 1.3 * (1 - k / 4.4)]); }
+          strip(P, 0.012);
+          for (const sg of [-1, 1]) {
+            const P2 = [];
+            for (let k = 0; k <= 3; k++) { const d = 0.002 + k * 0.007; P2.push([thAt(yk + 0.008 - d), Math.PI - sg * (0.05 + k * 0.1), Math.max(0.0095, hairOut(d) + 0.004) + 0.001 * sg, 1 - 0.12 * k]); }
+            strip(P2, 0.0075);
+          }
+        }
+      } else {
+        // the wool cap: rows [how far down (0 the crown, 1 the top of the cuff, 2 its fold at the bottom), which part]
+        const CU = 0.28, B0 = 0.0022 + 0.0048;
+        const ROWS = q ? [[0, 0], [0.13, 0], [0.26, 0], [0.38, 0], [0.5, 0], [0.61, 0], [0.71, 0], [0.8, 0], [0.88, 0], [0.95, 0], [1, 1], [1.025, 2], [1.06, 3], [1.25, 3], [1.45, 3], [1.65, 3], [1.83, 3], [1.95, 4], [2, 5], [2, 6]]
+          : [[0, 0], [0.3, 0], [0.6, 0], [0.85, 0], [1.02, 2], [1.5, 3], [2, 5], [2, 6]];
+        sheet(ROWS.length, (i, a0, j) => {
+          const e = thAt(wearY(WR.lo, a0)), tb = e - CU, v = ROWS[i][0], k = ROWS[i][1], rib = q && (k === 3 || k === 4) ? (j & 1 ? 1 : -1) : 0;
+          const th = v <= 1 ? tb * v : tb + CU * (v - 1);
+          if (k === 0) return [th, B0 + (q ? 0 : 0.0015) + 0.0055 * (1 - smooth(0, 0.8, v)), 1 - 0.1 * Math.exp(-(Math.sin(3 * a0) ** 2) / 0.01) * smooth(0.65, 0.15, v)];   // (the decreases meeting at the crown)
+          if (k === 1) return [th, B0, 0.84];                       // (in the shade of the cuff)
+          if (k === 2) return [th, B0 + 0.0034, 0.97];              // the cuff's top edge
+          if (k === 3) return [th, B0 + 0.0046 + 0.0006 * rib, 0.94 + 0.07 * rib];
+          if (k === 4) return [th, B0 + 0.0034 + 0.0004 * rib, 0.88 + 0.05 * rib];
+          if (k === 5) return [th, B0 + 0.0006, 0.7];               // round its fold
+          return [e - 0.008, -0.003, 0.55];                         // and in under it
+        });
       }
     }
     // ---- beard: 1 stubble, 2 full, 3 goatee
@@ -1016,7 +1145,7 @@
   function colours(L) {
     const k = c => [c.r, c.g, c.b], mix = (c, d, t) => c.clone().lerp(d, t), dark = col(0x14110f), S = HAIRS[L.hairStyle % HAIRS.length];
     return [k(L.skin), k(L.tunic), k(mix(L.tunic, dark, 0.5)), k(L.pants), k(L.boots), k(L.belt), k(S && S.buzz ? mix(L.hair, L.skin, 0.3) : L.hair), k(col(0xf4f1ea)), k(L.iris), k(col(0x0d0b0a)),
-      k(mix(L.skin, col(0x9a3f3c), L.body === 1 ? 0.55 : 0.42)), k(col(0xc2a45e)), k(mix(L.hair, dark, 0.4)), k(L.shirt), k(L.vest), k(L.scarfC), k(mix(L.boots, col(0xa08462), 0.3)), k(mix(L.skin, L.hair, 0.4)), k(markColour(L, mix))];
+      k(mix(L.skin, col(0x9a3f3c), L.body === 1 ? 0.55 : 0.42)), k(col(0xc2a45e)), k(mix(L.hair, dark, 0.4)), k(L.shirt), k(L.vest), k(L.scarfC), k(mix(L.boots, col(0xa08462), 0.3)), k(mix(L.skin, L.hair, 0.4)), k(markColour(L, mix)), k(L.wearC || L.scarfC)];
   }
   // the face marks' colour (L.marks): freckles a darker, browner skin; a scar a paler, pinker one; paint charcoal, or a
   // pale clay on the two darkest skins (by how light the skin's swatch is), where charcoal wouldn't show
@@ -1069,7 +1198,8 @@
     g.setAttribute('wear', new THREE.BufferAttribute(wr, 4));
     // what each corner is made of and which piece of clothing it is on (CLOTH_GLSL)
     const cl = new Float32Array(n * 4);
-    for (let i = 0; i < n; i++) { const k = STUFF[b.reg[i]]; if (k) cl[i * 4 + k - 1] = 1; cl[i * 4 + 3] = b.gar[i]; }
+    // (headwear woven cloth, but a wool cap knitted)
+    for (let i = 0; i < n; i++) { const k = b.reg[i] === WEAR && L.wear === 3 ? 3 : STUFF[b.reg[i]]; if (k) cl[i * 4 + k - 1] = 1; cl[i * 4 + 3] = b.gar[i]; }
     g.setAttribute('cloth', new THREE.BufferAttribute(cl, 4));
     g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(b.bi), 4));
     g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(b.bw), 4));
@@ -1087,14 +1217,14 @@
   // irises, pupils, lips, metal, brows, shirt, vest, scarf, boot cuffs, stubble, face marks). The eyes stay matt: their parts are
   // nearly flat, so a highlight would grey the whole iris at once instead of making a small glint.
   const SHINE = [[0.06, 16], [0, 1], [0, 1], [0, 1], [0.18, 24], [0.2, 28], [0.05, 20], [0, 1], [0, 1], [0, 1],
-    [0.1, 30], [0.9, 40], [0, 1], [0, 1], [0.15, 22], [0, 1], [0.1, 16], [0, 1], [0.04, 14]];
+    [0.1, 30], [0.9, 40], [0, 1], [0, 1], [0.15, 22], [0, 1], [0.1, 16], [0, 1], [0.04, 14], [0, 1]];
   // how much each region shows a soaking (same order): cloth darkens most and takes a sheen, hair nearly as much, leather
   // and skin a little; eyes and metal not at all. How wet the whole contender is (c.wetK) comes in as the uniform uWet.
-  const WETR = [0.3, 1, 1, 1, 0.55, 0.45, 0.85, 0, 0, 0, 0.2, 0, 0.6, 1, 0.75, 1, 0.6, 0.4, 0.3];
+  const WETR = [0.3, 1, 1, 1, 0.55, 0.45, 0.85, 0, 0, 0, 0.2, 0, 0.6, 1, 0.75, 1, 0.6, 0.4, 0.3, 1];
   // how readily each region takes dirt (same order): boots, cuffs and trousers most, the other cloth nearly as much,
   // leather a little less, skin about half, hair a little; the eyes, lips, brows, stubble and metal hardly or not at all
   // (so a face stays a face)
-  const DIRTR = [0.45, 0.9, 0.9, 1, 1, 0.7, 0.25, 0, 0, 0, 0, 0.15, 0, 0.9, 0.85, 0.8, 1, 0, 0];
+  const DIRTR = [0.45, 0.9, 0.9, 1, 1, 0.7, 0.25, 0, 0, 0, 0, 0.15, 0, 0.9, 0.85, 0.8, 1, 0, 0, 0.8];
   // The dirt's splotches come from HK.noise3 (core.js), laid through the body in its bind pose, so they stay put on the
   // body as it moves: its r says where dirt lands first, its g lighter and darker dirt.
   // the finer of the dirt's two layers of splotches (a second look into the noise): not on Fast (main.js)
@@ -1137,7 +1267,7 @@
   // What each region is made of, for the cloth's detail (same order as SHINE): 1 woven (the tunic, its border, the
   // trousers, the shirt), 2 leather (the boots, the belt and bracers, the jerkin, the boots' cuffs), 3 knitted (the
   // scarf), 0 not cloth.
-  const STUFF = [0, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 0, 0];
+  const STUFF = [0, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 0, 0, 1];
   // Cloth that looks like cloth, close up (the near body and the far one alike, on Balanced and Pretty: B.clothDetail).
   // Drawn by the shader where each corner lies in the bind pose (standing, arms straight out to the sides, palms down),
   // so it moves with the body and costs no triangles. The cloth attribute says what a corner is made of (x woven, y
@@ -1474,7 +1604,7 @@
   B.make = function (scene, look) {
     const bones = [], inv = [], hj = handJoints(look, -1).concat(handJoints(look, 1)), sw = swingOf(look);
     for (let i = 0; i < NBX; i++) {
-      const sb = i === TAILB ? sw.tail : i === LONGB ? sw.long : null;
+      const sb = i === TAILB ? sw.tail : i === LONGB ? sw.long : i === SCARFB ? sw.scarf : null;
       const p = i < NB0 ? BIND[i] : i < NB ? hj[i - NB0] : i >= TAILB ? (sb ? sb.at : BIND[HEAD]) : BIND[i === DLR ? UPR : UPL], bn = new THREE.Bone();
       bn.matrixAutoUpdate = false; bones.push(bn); inv.push(new THREE.Matrix4().makeTranslation(-p[0], -p[1], -p[2])); bn.matrixWorld.makeTranslation(p[0], p[1], p[2]);
     }
@@ -1490,7 +1620,7 @@
       scene.add(m);
       return m;
     };
-    const body = { hi: null, lo: mk(0), bones, mat, sphere, skel, mk, scene, hj, tail: sw.tail, long: sw.long };
+    const body = { hi: null, lo: mk(0), bones, mat, sphere, skel, mk, scene, hj, tail: sw.tail, long: sw.long, scarf: sw.scarf };
     B.list.push(body);
     return body;
   };
@@ -1708,7 +1838,7 @@
     // slack: asleep or dead
     limp: fing([0.18, 0.3, 0.18, 0.04], [0.24, 0.38, 0.2, 0], [0.3, 0.44, 0.22, -0.03], [0.38, 0.5, 0.25, -0.07], [0.3, 0.1, 0.15, 0.15])
   };
-  // ---- hair that swings: a ponytail, and the ends of long hair. The tip is a weight on a spring, worked out relative
+  // ---- what swings: a ponytail, the ends of long hair, and a scarf's hanging end. The tip is a weight on a spring, worked out relative
   // to where the hair hangs from (a ponytail's tie on the head, long hair's nape, on the chest's frame since it lies
   // down the back) and pulled toward where it hangs from there: as it was modelled, and while the frame is upright
   // partly as it would hang from an upright one, so a ponytail hangs down more than it tips when the head nods, and
@@ -1726,8 +1856,15 @@
   // the acceleration it feels, vy how much of it up and down it feels (long hair lies against the back, and floats
   // less in a jump). Long hair lies still under a pack, a quiver or a bow or spear slung on the back, which
   // it would swing into, and lying down (where away from the back is into the ground).
+  //   A scarf's end (B.SCARF) hangs down the front of the chest, so for it the body is behind (front): it can swing out
+  // from the chest, but never further back into it than it lies on it. It hangs as it would from an upright chest
+  // while the chest is anywhere near upright (up: between how upright the frame is, its up's height, it goes from
+  // keeping to the frame to hanging), so bent over it hangs straight down away from the chest, and leaning back it
+  // lies on it; lying down it keeps to the chest. Cloth, it is light: soft, with more drag from the air, so running
+  // presses it to the chest, and it flies out when they stop, twist or turn.
   B.TAIL = { k: 110, damp: 6.5, air: 0.35, hang: 0.5, maxA: 1.15, side: 0, fwd: 0.05, felt: 0.04, maxAcc: 22, vy: 1 };
   B.LONG = { k: 80, damp: 7, air: 0.3, hang: 0.6, maxA: 0.6, side: 0.26, fwd: 0.01, felt: 0.05, maxAcc: 18, vy: 0.4 };
+  B.SCARF = { k: 90, damp: 7, air: 0.9, hang: 1, maxA: 0.65, side: 0.4, fwd: 0, front: true, up: [0.15, 0.5], felt: 0.04, maxAcc: 15, vy: 0.6 };
   // a look's swinging hair: for each, where it hangs from in the bind pose (and from its frame's joint), which way it
   // hangs (y, z) and how long it is; then its state: the tip from where it hangs (u) and how fast that changes (uv),
   // that point's last place and velocity, the acceleration felt, and when it was last moved. (A ponytail's tie and
@@ -1738,10 +1875,13 @@
     const mk = (on, frame, at, to) => {
       if (!on) return null;
       const dy = to[1] - at[1], dz = to[2] - at[2], l = Math.hypot(dy, dz), F = BIND[frame];
-      return { at, rl: [0, at[1] - F[1], at[2] - F[2]], dy: dy / l, dz: dz / l, len: l, u: V(), uv: V(), r: V(), vr: V(), af: V(), p: V(), n: 0, f: -9 };
+      return { at, rl: [at[0] - F[0], at[1] - F[1], at[2] - F[2]], dy: dy / l, dz: dz / l, len: l, u: V(), uv: V(), r: V(), vr: V(), af: V(), p: V(), n: 0, f: -9 };
     };
+    let sz = null;
+    if (L.scarf) { setBuild(L); sz = scarfEndZ(L.girth); setBuild(null); }
     return { tail: mk(!!(S && S.tail), HEAD, [0, H0 + TIE[1] * s, 0.004 + TIE[2] * s], [0, H0 + TIP[1] * s, 0.004 + TIP[2] * s]),
-      long: mk(!!(S && S.drape), CHEST, [0, H0 - 0.118 * s, 0.004 - 0.075 * s], [0, H0 - 0.308 * s, -0.122]) };
+      long: mk(!!(S && S.drape), CHEST, [0, H0 - 0.118 * s, 0.004 - 0.075 * s], [0, H0 - 0.308 * s, -0.122]),
+      scarf: sz && mk(true, CHEST, [0.045, 1.46, sz[0] + 0.012], [0.062, 1.285, sz[1] + 0.012]) };
   }
   // the frame's length, and a count of frames, so a tail that wasn't drawn last frame starts again from rest
   let _dt = 1 / 60, _fn = 0;
@@ -1753,7 +1893,7 @@
     // which way it hangs on the head (the head's y and z axes are H's second and third columns) ...
     TD.set(e[4] * S.dy + e[8] * S.dz, e[5] * S.dy + e[9] * S.dz, e[6] * S.dy + e[10] * S.dz);
     // ... from an upright head facing the same way, and between the two by how upright the head is
-    const fl = Math.hypot(e[8], e[10]) || 1, up = smooth(0.45, 0.85, e[5]);
+    const fl = Math.hypot(e[8], e[10]) || 1, up = P.up ? smooth(P.up[0], P.up[1], e[5]) : smooth(0.45, 0.85, e[5]);
     TG.set(e[8] / fl * S.dz, S.dy, e[10] / fl * S.dz);
     TT.copy(TD).lerp(TG, P.hang * up).normalize();
     if (S.f !== _fn - 1 || TR.distanceToSquared(S.r) > 0.36) { S.u.copy(TT).multiplyScalar(len); S.uv.set(0, 0, 0); S.af.set(0, 0, 0); S.n = 0; S.r.copy(TR); }
@@ -1776,8 +1916,9 @@
     if (ca < cm) { TA.copy(TX).addScaledVector(TT, -ca).normalize(); TX.copy(TT).multiplyScalar(cm).addScaledVector(TA, Math.sin(P.maxA)); }
     const sx = TX.x * e[0] + TX.y * e[1] + TX.z * e[2];
     if (P.side && Math.abs(sx) > P.side) { const k = sx - Math.sign(sx) * P.side; TX.x -= e[0] * k; TX.y -= e[1] * k; TX.z -= e[2] * k; TX.normalize(); }
-    const fz = TX.x * e[8] + TX.y * e[9] + TX.z * e[10], zm = S.dz + P.fwd;
-    if (fz > zm) { TX.x -= e[8] * (fz - zm); TX.y -= e[9] * (fz - zm); TX.z -= e[10] * (fz - zm); TX.normalize(); }
+    // (for a scarf's end, on the front of the chest, what it mustn't come into is behind it: front)
+    const sg = P.front ? -1 : 1, fz = sg * (TX.x * e[8] + TX.y * e[9] + TX.z * e[10]), zm = sg * S.dz + P.fwd;
+    if (fz > zm) { const k = sg * (fz - zm); TX.x -= e[8] * k; TX.y -= e[9] * k; TX.z -= e[10] * k; TX.normalize(); }
     // with a pack on, it lies on the pack's lid rather than going into it: the lid as rig.js draws it, on the chest's
     // frame (PK; its axes are the chest's left, up and forward), its middle 0.205 behind the chest's joint and 0.16
     // above it, 0.142 across, 0.075 high and 0.095 deep. A tip under the top of the lid goes up onto it.
@@ -1816,6 +1957,7 @@
     set(bn[HEAD], L2, f.hu, f.hf, J.head);
     if (body.tail) swingHair(body.tail, bn[HEAD].matrixWorld, bn[TAILB], B.TAIL, c.hasPack ? bn[CHEST].matrixWorld : null);
     if (body.long) { if (c.hasPack || c.arrowsN > 0 || (c.swapMask & 24) || c.lieK > 0.2) stillHair(body.long, bn[CHEST].matrixWorld, bn[LONGB]); else swingHair(body.long, bn[CHEST].matrixWorld, bn[LONGB], B.LONG, null); }
+    if (body.scarf) { if (c.lieK > 0.85) stillHair(body.scarf, bn[CHEST].matrixWorld, bn[SCARFB]); else swingHair(body.scarf, bn[CHEST].matrixWorld, bn[SCARFB], B.SCARF, null); }
     chain(bn[UPR], bn[FOR], bn[HAR], J.shR, J.elR, J.haR, L1, f.cu, f.cf, f.cr);
     chain(bn[UPL], bn[FOL], bn[HAL], J.shL, J.elL, J.haL, L1, f.cu, f.cf, L1);
     half(bn[DLR], J.shR, J.elR, L1, f.cu, f.cf, f.cr); half(bn[DLL], J.shL, J.elL, L1, f.cu, f.cf, L1);
@@ -1847,7 +1989,8 @@
   // ------------------------------------------------------------------ who looks like what
   const SKINS = [0xf1cdaa, 0xe2ae86, 0xcb9064, 0xad774f, 0x8a5a3c, 0x6e4731, 0xecc09a, 0xd9a273], HAIRC = [0x2c2018, 0x3f2c1c, 0x6b4526, 0x9b6a35, 0xc79a52, 0x211c19, 0x7a2f1c, 0xb9b3a8, 0x4a3628, 0x2e2925],
     EYES = [0x5a3d24, 0x6b4a28, 0x3f73a0, 0x4f8a5c, 0x6f7885, 0x3a2a1c, 0x86692e], PANTSC = [0x3d3b37, 0x4d4334, 0x313c47, 0x594b3a, 0x34382d, 0x2b2a2c], BOOTSC = [0x2c221b, 0x3e2e21, 0x231f1d, 0x4b3625],
-    BELTS = [0x4c3524, 0x35271c, 0x5d422a], SHIRTS = [0xd9cdb1, 0xbab19d, 0x908b7d, 0xcfc4a4, 0xa39a86], VESTS = [0x5b4733, 0x4a3929, 0x6b5339, 0x3f3b37, 0x52463a], SCARVES = [0x8d3b32, 0xb08a3c, 0x55606b, 0x3c6a62, 0x7a5a84, 0xc9bfa6];
+    BELTS = [0x4c3524, 0x35271c, 0x5d422a], SHIRTS = [0xd9cdb1, 0xbab19d, 0x908b7d, 0xcfc4a4, 0xa39a86], VESTS = [0x5b4733, 0x4a3929, 0x6b5339, 0x3f3b37, 0x52463a], SCARVES = [0x8d3b32, 0xb08a3c, 0x55606b, 0x3c6a62, 0x7a5a84, 0xc9bfa6],
+    WEARC = [0x8a3a30, 0x2f4058, 0x5b6b3a, 0xb08a3c, 0x4a4643, 0xc9bfa6, 0x7a2f3f, 0x3c6a62];
   // the contender's own colour, taken down a notch so cloth looks like cloth and not paint
   function cloth(hex) {
     let r = (hex >> 16 & 255), g = (hex >> 8 & 255), b = (hex & 255);
@@ -1865,10 +2008,11 @@
   }
   // A look drawn from a seed (a bot's comes from its id), with any of the head shape, the hair, its colour, the skin,
   // the eyes, the beard, face marks and the clothes picked by hand instead (the player's own, from the menu's Your
-  // look): pick = { s: seed, y, f, h, c, k, e, b, m, o }, -1 for "as the seed has it". The seed's numbers are drawn in
+  // look): pick = { s: seed, y, f, h, c, k, e, b, m, o, w }, -1 for "as the seed has it". The seed's numbers are drawn in
   // the same order either way, so a bot looks as it always has (the head shape's come after everything that was drawn
-  // before there were any, and the face marks' after that).
-  B.CHOICES = { y: 2, f: HEADS.length, h: HAIRS.length, c: HAIRC.length, k: SKINS.length, e: EYES.length, b: 4, m: 4, o: 3 };
+  // before there were any, the face marks' after that, and headwear's last of all: some bots wear it now, but nothing
+  // else about them has changed).
+  B.CHOICES = { y: 2, f: HEADS.length, h: HAIRS.length, c: HAIRC.length, k: SKINS.length, e: EYES.length, b: 4, m: 4, o: 3, w: WEARS.length, n: 3 };
   // the styles of hair the slight build trades a short one for (cropped, crest, swept back, bald), when the seed has one
   const LONGER = [1, 1, 5, 6, 6, 2, 4];
   const remap = (v, a0, a1, b0, b1) => b0 + (v - a0) / (a1 - a0) * (b1 - b0);
@@ -1893,6 +2037,9 @@
     // face marks (none, freckles, a scar, paint): most have none
     const md = r(), marks = md < 0.12 ? 1 : md < 0.18 ? 2 : md < 0.25 ? 3 : 0;
     L.marks = marks;
+    // headwear (WEARS) and its colour, drawn after everything else too: most go bareheaded
+    const wd = r();
+    L.wear = wd < 0.1 ? 1 : wd < 0.17 ? 2 : wd < 0.26 ? 3 : 0; L.wearC = col(WEARC[Math.floor(r() * WEARC.length)]);
     const n = (v, k) => v >= 0 && v < B.CHOICES[k] ? v | 0 : -1, y = pick ? n(pick.y, 'y') : -1;
     L.body = y >= 0 ? y : yd;
     const beardOf = hs => L.body === 1 ? 0 : beardFor(hs);
@@ -1903,9 +2050,10 @@
       L.neck = remap(L.neck, 0.96, 1.08, 0.84, 0.9); L.hand = remap(L.hand, 1.06, 1.14, 0.96, 1.02); L.head = remap(L.head, 1.05, 1.1, 1.03, 1.07);
     }
     let fi = fs;
-    L.idx = { y: L.body, f: fs, h: L.hairStyle, c: ci, k: ki, e: ei, b: L.beard, m: marks, o: outfit };          // (which of each the menu shows)
+    const neckOf = () => L.scarf ? 1 : L.hood ? 2 : 0;      // (round the neck: nothing, a scarf, a hood)
+    L.idx = { y: L.body, f: fs, h: L.hairStyle, c: ci, k: ki, e: ei, b: L.beard, m: marks, o: outfit, w: L.wear, n: neckOf() };          // (which of each the menu shows)
     if (pick) {
-      const f = n(pick.f, 'f'), h = n(pick.h, 'h'), c = n(pick.c, 'c'), k = n(pick.k, 'k'), b = n(pick.b, 'b'), o = n(pick.o, 'o'), e = n(pick.e, 'e'), m = n(pick.m, 'm');
+      const f = n(pick.f, 'f'), h = n(pick.h, 'h'), c = n(pick.c, 'c'), k = n(pick.k, 'k'), b = n(pick.b, 'b'), o = n(pick.o, 'o'), e = n(pick.e, 'e'), m = n(pick.m, 'm'), w = n(pick.w, 'w'), nk = n(pick.n, 'n');
       if (f >= 0) fi = f;
       if (h >= 0) { L.hairStyle = h; L.beard = beardOf(h); if (h === 1) L.hood = false; }
       if (b >= 0) L.beard = b;
@@ -1914,7 +2062,10 @@
       if (o >= 0) { L.outfit = o; if (o === 1) L.vneck = false; }
       if (e >= 0) L.iris = col(EYES[e]);
       if (m >= 0) L.marks = m;
-      L.idx = { y: L.body, f: fi, h: L.hairStyle, c: c >= 0 ? c : ci, k: k >= 0 ? k : ki, e: e >= 0 ? e : ei, b: L.beard, m: L.marks, o: L.outfit };
+      if (w >= 0) L.wear = w;
+      // (a hood picked goes with long hair too, which lies over it; drawn from the seed, long hair never has one)
+      if (nk >= 0) { L.scarf = nk === 1; L.hood = nk === 2; }
+      L.idx = { y: L.body, f: fi, h: L.hairStyle, c: c >= 0 ? c : ci, k: k >= 0 ? k : ki, e: e >= 0 ? e : ei, b: L.beard, m: L.marks, o: L.outfit, w: L.wear, n: neckOf() };
     }
     headShape(L.face, fi, wj);
     // the slight build's face, whichever head shape: a narrower, softer jaw and a smaller chin, less brow ridge and

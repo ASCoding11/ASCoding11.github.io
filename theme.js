@@ -1,5 +1,6 @@
 /*
- * The site's colour theme: Auto (follow the device, the default), Light or Dark.
+ * The site's colour theme: Auto (the default: follow the device, unless the page is dark by default, see below),
+ * Light or Dark.
  *
  *   <script src="/theme.js"></script>      in the <head>, before the stylesheets, and not deferred
  *
@@ -13,6 +14,10 @@
  * Light and Dark. It goes at the end of the page's .topbar by itself (after the Sign in button that account.js puts
  * there, so account/ is unchanged), and any other empty element with data-theme-switch is filled in too (the phone
  * page's header has one). SiteTheme.wire(el) fills one added later.
+ *
+ * The small note beside Auto in the menu says what Auto gives on the page: "follows this device", unless the page's
+ * CSS sets --theme-auto on :root. The home page, the pages that load pages.css, Boxed and Hype Cycle Exchange are dark
+ * unless Light is picked, so they set --theme-auto: dark and the note says "dark on this page" instead.
  *
  * The choice is localStorage `theme` ('light' or 'dark'; removed for Auto), so it carries to every page on the site,
  * and pages already open (other tabs, and pages inside frames, like the home page's phone-version frame) follow a
@@ -48,7 +53,13 @@
     dark: '<path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/>'
   };
   var LABEL = { auto: 'Auto', light: 'Light', dark: 'Dark' };
-  var NOTE = { auto: 'follows this device', light: '', dark: '' };
+  // The note beside Auto (see the top). Read each time it's shown: the page's stylesheets may still be loading when
+  // the switch is built.
+  function autoNote() {
+    var a = '';
+    try { a = getComputedStyle(root).getPropertyValue('--theme-auto').trim(); } catch (e) {}
+    return a === 'dark' || a === 'light' ? a + ' on this page' : 'follows this device';
+  }
   function svg(v) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[v] + '</svg>'; }
   var css = null;
   function addCss() {
@@ -75,13 +86,20 @@
   }
   function show(el, v) {
     var b = el.querySelector('.tsw-b');
-    if (b) {
-      b.innerHTML = svg(v);
-      b.title = 'Theme: ' + LABEL[v] + (NOTE[v] ? ' (' + NOTE[v] + ')' : '');
-      b.setAttribute('aria-label', b.title);
-    }
+    if (b) b.innerHTML = svg(v);
+    label(el, v);
     var o = el.querySelectorAll('[data-v]');
     for (var i = 0; i < o.length; i++) o[i].setAttribute('aria-checked', o[i].getAttribute('data-v') === v ? 'true' : 'false');
+  }
+  // The button's title and the note beside Auto. Only text: the icon isn't redrawn, so a click on it still counts as
+  // a click inside the switch when this runs on opening.
+  function label(el, v) {
+    var b = el.querySelector('.tsw-b'), s = el.querySelector('.tsw-note'), note = autoNote();
+    if (b) {
+      b.title = 'Theme: ' + LABEL[v] + (v === 'auto' ? ' (' + note + ')' : '');
+      b.setAttribute('aria-label', b.title);
+    }
+    if (s) s.textContent = note;
   }
   // One small button showing the current choice; it opens a menu with the three: Auto, Light and Dark.
   function wire(el) {
@@ -91,10 +109,11 @@
     el.innerHTML = '<button type="button" class="tsw-b" aria-haspopup="true" aria-expanded="false"></button>' +
       '<div class="tsw-m" role="menu" aria-label="Colour theme" hidden>' + ['auto', 'light', 'dark'].map(function (v) {
         return '<button type="button" role="menuitemradio" data-v="' + v + '">' + svg(v) + LABEL[v] +
-          (NOTE[v] ? '<small>' + NOTE[v] + '</small>' : '') + '</button>';
+          (v === 'auto' ? '<small class="tsw-note"></small>' : '') + '</button>';
       }).join('') + '</div>';
     var btn = el.querySelector('.tsw-b'), menu = el.querySelector('.tsw-m');
     function open(on) {
+      if (on) label(el, read());   // the note is up to date before the menu is measured
       menu.hidden = !on;
       btn.setAttribute('aria-expanded', on ? 'true' : 'false');
       // the menu hangs from the button's right edge; when the button sits near the left (the top bar wraps Sign in and
@@ -132,6 +151,8 @@
     for (var i = 0; i < all.length; i++) wire(all[i]);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireAll); else wireAll();
+  // every stylesheet has loaded by now: bring the button's label up to date with the page's --theme-auto
+  window.addEventListener('load', function () { switches.forEach(function (el) { label(el, read()); }); });
 
   window.SiteTheme = { get: read, set: set, wire: wire };
 })();

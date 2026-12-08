@@ -43,7 +43,7 @@
     let ql = HK.settings.quality;
     if (ql === 'auto') ql = autoQ();
     if (ql !== G.coverQ) { G.coverQ = ql; HK.Cover.build(scene, ql); }
-    W.lodNear = ql === 'low' ? 62 : ql === 'high' ? 112 : 88;
+    W.lodNear = ql === 'low' ? 44 : ql === 'high' ? 110 : 80;
     W.treeDetail(ql !== 'low'); W.waterDetail(ql !== 'low'); HK.Body.dirtDetail(ql !== 'low'); HK.Body.clothDetail(ql !== 'low'); W.litterDetail(ql === 'low' ? 0 : ql === 'high' ? 2 : 1); W.rockDetail(ql === 'low' ? 1 : 2); W.contactShade(ql !== 'low');
     HK.Body.hiDist = ql === 'low' ? 9 : ql === 'high' ? 26 : 16;
   };
@@ -466,6 +466,12 @@
       preview.body = null; preview.key = key;
       preview.look = HK.Rig.makeLook(preview.color, l.s, l);
     }
+    // (turning to a view the menu asked for, UI.spinTo, the shorter way round, unless you drag it round yourself)
+    if (UI.spinTo != null) {
+      const s0 = UI.spin || 0, to = UI.spinTo + Math.round((s0 - UI.spinTo) / (2 * Math.PI)) * 2 * Math.PI;
+      UI.spin = s0 + (to - s0) * (1 - Math.exp(-4 * Math.min(dt, 0.1)));
+      if (Math.abs(to - UI.spin) < 0.003) { UI.spin = to; UI.spinTo = null; }
+    }
     preview.yaw = preview.inp.yaw = preview.yaw0 + (UI.spin || 0);
     preview.act.t += dt;
     preview.animate(Math.min(dt, 0.1));
@@ -482,7 +488,7 @@
     HK.FX.fogView(menu ? null : M.zone, camera.position);
     const now = performance.now() / 1000;
     W.stepBushes(dt, now);
-    W.update(camera.position, HK.Sky.fogFar, now, camera.quaternion);
+    W.update(camera.position, HK.Sky.fogFar, now, camera.quaternion, camera);
     HK.Cover.update(camera.position, now);
     HK.Items.beginDraw();
     HK.Rig.draw(menu ? previewChars(dt) : M.chars, M.animals, camera.position, alpha, dt);
