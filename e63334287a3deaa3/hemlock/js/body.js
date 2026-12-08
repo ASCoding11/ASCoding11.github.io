@@ -457,10 +457,11 @@
       const w = t => t <= -0.02 ? [[HIPS, 1]] : t < 0.08 ? [[HIPS, 1 - (t + 0.02) / 0.1], [TH, (t + 0.02) / 0.1]] : t <= 0.39 ? [[TH, 1]] : t < 0.5 ? [[TH, 1 - (t - 0.39) / 0.11], [SH, (t - 0.39) / 0.11]] : t < 0.84 ? [[SH, 1]] : [[SH, 1 - (t - 0.84) / 0.09], [FT, (t - 0.84) / 0.09]];
       const leg = [];
       const P = (t, rx, rz, reg, zo, cut, tint) => leg.push([[sg * 0.095, 0.89 - t, zo || 0], [rx * G, 0, 0], [0, 0, rz * G], reg, w(Math.min(t, 0.93)), cut, tint]);
-      P(-0.07, 0.07, 0.085, PANTS); P(0, 0.088, 0.1, PANTS); P(0.1, 0.088, 0.097, PANTS, 0.004); P(0.25, 0.08, 0.085, PANTS, 0.004); P(0.38, 0.064, 0.068, PANTS, 0.003); P(0.445, 0.061, 0.065, PANTS, 0.007, false, 1.1);
-      P(0.5, 0.058, 0.064, PANTS, -0.003); P(0.545, 0.059, 0.066, PANTS, -0.008);
-      P(0.545, 0.059, 0.066, CUFF, -0.008, true, 0.6); P(0.547, 0.071, 0.078, CUFF, -0.008); P(0.59, 0.07, 0.078, CUFF, -0.01); P(0.592, 0.064, 0.072, CUFF, -0.01, false, 0.6);
-      P(0.592, 0.064, 0.072, BOOTS, -0.01, true, 0.8); P(0.63, 0.062, 0.07, BOOTS, -0.011); P(0.72, 0.053, 0.059, BOOTS, -0.008); P(0.82, 0.046, 0.052, BOOTS, -0.002, false, 0.92); P(0.89, 0.047, 0.055, BOOTS, 0, false, 0.9);
+      // (the thigh fuller in front, the knee narrower with its cap forward, the calf full behind it and down into the boot)
+      P(-0.07, 0.07, 0.085, PANTS); P(0, 0.088, 0.1, PANTS); P(0.1, 0.088, 0.097, PANTS, 0.004); P(0.25, 0.079, 0.087, PANTS, 0.008); P(0.38, 0.063, 0.067, PANTS, 0.004); P(0.445, 0.058, 0.063, PANTS, 0.008, false, 1.1);
+      P(0.5, 0.059, 0.066, PANTS, -0.006); P(0.545, 0.062, 0.071, PANTS, -0.013);
+      P(0.545, 0.062, 0.071, CUFF, -0.013, true, 0.6); P(0.547, 0.074, 0.083, CUFF, -0.013); P(0.59, 0.073, 0.082, CUFF, -0.014); P(0.592, 0.066, 0.075, CUFF, -0.014, false, 0.6);
+      P(0.592, 0.066, 0.075, BOOTS, -0.014, true, 0.8); P(0.63, 0.063, 0.072, BOOTS, -0.013); P(0.72, 0.053, 0.059, BOOTS, -0.008); P(0.82, 0.046, 0.052, BOOTS, -0.002, false, 0.92); P(0.89, 0.047, 0.055, BOOTS, 0, false, 0.9);
       b.gm = G_LEG;
       const lr = b.tube(leg, NL, 2.2);
       b.cap(lr[0], NL, PANTS, [[HIPS, 1]], [sg * 0.095, 0.7, 0]);
@@ -1101,11 +1102,12 @@
     // how far forward the middle of a leg is at height y (the leg's sections in buildBody)
     'float clLegZ(float y) {',
     '  if (y > 0.79) return 0.004 * (1.0 - smoothstep(0.79, 0.89, y));',
-    '  if (y > 0.51) return mix(0.003, 0.004, (y - 0.51) / 0.28);',
-    '  if (y > 0.445) return mix(0.007, 0.003, (y - 0.445) / 0.065);',
-    '  if (y > 0.39) return mix(-0.003, 0.007, (y - 0.39) / 0.055);',
-    '  if (y > 0.26) return mix(-0.011, -0.003, (y - 0.26) / 0.13);',
-    '  return mix(0.0, -0.011, clamp(y / 0.26, 0.0, 1.0));',
+    '  if (y > 0.64) return mix(0.008, 0.004, (y - 0.64) / 0.15);',
+    '  if (y > 0.51) return mix(0.004, 0.008, (y - 0.51) / 0.13);',
+    '  if (y > 0.445) return mix(0.008, 0.004, (y - 0.445) / 0.065);',
+    '  if (y > 0.39) return mix(-0.006, 0.008, (y - 0.39) / 0.055);',
+    '  if (y > 0.26) return mix(-0.013, -0.006, (y - 0.26) / 0.13);',
+    '  return mix(0.0, -0.013, clamp(y / 0.26, 0.0, 1.0));',
     '}',
     'vec3 clothCol(vec3 c, vec3 p, vec4 k, float fw, vec3 px, vec3 py) {',
     '  int gm = int(k.w + 0.5);',
@@ -1660,7 +1662,7 @@
     const L = { tunic: cloth(colorHex), skin: col(SKINS[ki = Math.floor(r() * SKINS.length)]), hair: col(HAIRC[ci = Math.floor(r() * HAIRC.length)]), iris: col(r.pick(EYES)), pants: col(r.pick(PANTSC)), boots: col(r.pick(BOOTSC)), belt: col(r.pick(BELTS)),
       shirt: col(r.pick(SHIRTS)), vest: col(r.pick(VESTS)), scarfC: col(r.pick(SCARVES)),
       hairStyle, beard, outfit, sleeve: r() < 0.5 ? 1 : 0, vneck: outfit !== 1 && r() < 0.6, wraps: r() < 0.35, strap: r() < 0.45, scarf, hood: !scarf && hairStyle !== 1 && r() < 0.3, guard: r() < 0.3, pouch: r() < 0.55,
-      girth: r.range(0.95, 1.07), arm: r.range(0.94, 1.1), leg: r.range(0.96, 1.08), neck: r.range(0.96, 1.08), hand: r.range(1.0, 1.08), head: r.range(1.11, 1.17),
+      girth: r.range(0.95, 1.07), arm: r.range(0.94, 1.1), leg: r.range(0.96, 1.08), neck: r.range(0.96, 1.08), hand: r.range(1.06, 1.14), head: r.range(1.05, 1.1),
       face: { jaw: r.range(0.22, 0.38), chin: r.range(0.006, 0.012), cheek: r.range(0.002, 0.006), eye: r.range(1.0, 1.16), gap: r.range(0.96, 1.05), tilt: r.range(-0.02, 0.14), nose: r.range(0.88, 1.16),
         mouth: r.range(0.9, 1.1), lip: r.range(0.8, 1.25), smile: r.range(-0.5, 0.9), brow: r.range(-0.001, 0.009), browT: r.range(0.85, 1.25), lash: r.range(0.6, 1.5) },
       seed: r() * 10 };
