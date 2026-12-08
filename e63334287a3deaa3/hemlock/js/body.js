@@ -58,7 +58,7 @@
   // stitching are worked out from where it is in the bind pose (CLOTH_GLSL)
   const G_TORSO = 1, G_SKIRT = 2, G_ARM = 3, G_LEG = 4, G_FOOT = 5, G_BELT = 6, G_SCARF = 7, G_COLLAR = 8, G_STRAP = 9, G_TAIL = 10, G_HOOD = 11, G_PACK = 12, G_GUARD = 13;
   // colour regions
-  const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17;
+  const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17, MARK = 18;
 
   // ------------------------------------------------------------------ a small mesh builder with bone weights
   function Builder() { this.pos = []; this.idx = []; this.reg = []; this.bi = []; this.bw = []; this.tint = []; this.warm = []; this.gar = []; this.gm = 0; this.ct = 1; this.cw = 0; }
@@ -744,6 +744,49 @@
           h.morph(b0 + 2 * k, dx, dy, dz, 2); h.morph(b0 + 2 * k + 1, dx, dy, dz, 2);
         }
       }
+      // face marks (L.marks, picked on Your look or drawn from the seed): 1 freckles across the cheeks under the eyes, 2
+      // a scar down one cheek, 3 paint, two stripes across each cheekbone. Laid just over the skin (faceZ) in their own
+      // colour (MARK), fading into the skin round their edges: those corners are skin, with the same shade and flush as
+      // the head's own skin there (skinAt, as in the blob above), so no edge shows
+      if (L.marks) {
+        const mr = HK.rng(Math.floor(sd * 1e6) + 17);
+        const skinAt = (x, y) => [1 - 0.1 * gs(Math.abs(x) - EX * F.gap, y - EY - 0.004, 0.021), 0.7 * gs(Math.abs(x) - 0.052, y + 0.03, 0.024)];
+        const at = (x, y, o, reg, tint) => { const z = faceZ(x, y, F) + o; if (reg !== SKIN) return h.vert(x, y, z, reg, W, tint); const [t, w] = skinAt(x, y); return h.vert(x, y, z, SKIN, W, t, w); };
+        // a band along the points cs ([x, y, half width], left to right), its rows [how far across, in half widths;
+        // region; tint]
+        const band = (cs, rows, o) => {
+          const s0 = h.pos.length / 3, n = cs.length, m = rows.length;
+          for (let k = 0; k < n; k++) {
+            const a = cs[Math.max(0, k - 1)], b = cs[Math.min(n - 1, k + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+            for (const [f, reg, tint] of rows) at(cs[k][0] - dy / l * cs[k][2] * f, cs[k][1] + dx / l * cs[k][2] * f, o, reg, tint);
+          }
+          for (let k = 0; k < n - 1; k++) for (let j = 0; j < m - 1; j++) { const a = s0 + k * m + j, b = a + 1, c2 = a + m, d = c2 + 1; h.idx.push(a, c2, b, b, c2, d); }
+        };
+        if (L.marks === 1) {
+          // (most just under the eyes and over the tops of the cheeks, fewer toward the ears and further down)
+          for (let k = 0; k < 36; k++) {
+            const sg = k % 2 ? 1 : -1, u = mr(), x = sg * (0.018 + 0.042 * Math.pow(u, 1.15)), y = EY - 0.019 - 0.004 * u - 0.021 * mr() * (0.45 + 0.55 * u), r = 0.0015 + 0.0013 * mr(), s0 = h.pos.length / 3;
+            at(x, y, 0.0011, MARK, 0.8 + 0.3 * mr());
+            for (let j = 0; j < 6; j++) { const a = j / 6 * Math.PI * 2; at(x + r * Math.cos(a), y + 0.8 * r * Math.sin(a), 0.0011, SKIN); }
+            for (let j = 0; j < 6; j++) h.idx.push(s0, s0 + 1 + j, s0 + 1 + (j + 1) % 6);
+          }
+        } else if (L.marks === 2) {
+          // (from under the outer corner of one eye down toward the jaw, a little curved, paler than the skin)
+          const sg = mr() < 0.5 ? 1 : -1, cs = [];
+          for (let k = 0; k <= 10; k++) { const u = k / 10; cs.push([sg * (0.046 + 0.012 * u - 0.004 * Math.sin(Math.PI * u)), EY - 0.021 - 0.033 * u, 0.0004 + 0.0011 * Math.pow(Math.sin(Math.PI * u), 0.5)]); }
+          if (sg < 0) cs.reverse();
+          band(cs, [[2.3, SKIN], [0.55, MARK, 1.06], [-0.55, MARK, 1.06], [-2.3, SKIN]], 0.0012);
+        } else {
+          // (two thick bars from under the eye out toward the ear, the lower a little shorter, each a brush stroke: square
+          // where it starts and drawn out thinner at its outer end)
+          for (let sg = -1; sg <= 1; sg += 2) for (let st = 0; st < 2; st++) {
+            const cs = [];
+            for (let k = 0; k <= 8; k++) { const u = k / 8; cs.push([sg * (0.025 + (0.031 - 0.004 * st) * u), EY - 0.02 - 0.012 * st - 0.0025 * u, 0.0033 * Math.min(1, 0.5 + 8 * u) * (1 - 0.55 * u * u)]); }
+            if (sg < 0) cs.reverse();
+            band(cs, [[1.4, SKIN], [1, MARK, 1], [-1, MARK, 1], [-1.4, SKIN]], 0.0011);
+          }
+        }
+      }
       // mouth: the line between the lips, a thin upper lip and a fuller lower one. Morph target 1 opens it: the lower lip
       // goes down with the jaw (jawD), the dark line between the lips stretches into the inside of the mouth, the upper
       // teeth show under the upper lip and the lower ones over the lower lip (both rows of teeth have no height while
@@ -973,7 +1016,16 @@
   function colours(L) {
     const k = c => [c.r, c.g, c.b], mix = (c, d, t) => c.clone().lerp(d, t), dark = col(0x14110f), S = HAIRS[L.hairStyle % HAIRS.length];
     return [k(L.skin), k(L.tunic), k(mix(L.tunic, dark, 0.5)), k(L.pants), k(L.boots), k(L.belt), k(S && S.buzz ? mix(L.hair, L.skin, 0.3) : L.hair), k(col(0xf4f1ea)), k(L.iris), k(col(0x0d0b0a)),
-      k(mix(L.skin, col(0x9a3f3c), L.body === 1 ? 0.55 : 0.42)), k(col(0xc2a45e)), k(mix(L.hair, dark, 0.4)), k(L.shirt), k(L.vest), k(L.scarfC), k(mix(L.boots, col(0xa08462), 0.3)), k(mix(L.skin, L.hair, 0.4))];
+      k(mix(L.skin, col(0x9a3f3c), L.body === 1 ? 0.55 : 0.42)), k(col(0xc2a45e)), k(mix(L.hair, dark, 0.4)), k(L.shirt), k(L.vest), k(L.scarfC), k(mix(L.boots, col(0xa08462), 0.3)), k(mix(L.skin, L.hair, 0.4)), k(markColour(L, mix))];
+  }
+  // the face marks' colour (L.marks): freckles a darker, browner skin; a scar a paler, pinker one; paint charcoal, or a
+  // pale clay on the two darkest skins (by how light the skin's swatch is), where charcoal wouldn't show
+  function markColour(L, mix) {
+    const s = L.skin;
+    if (L.marks === 1) return mix(s, col(0x4a2512), 0.48);
+    if (L.marks === 2) return mix(s, col(0xe6c3b6), 0.4);
+    const hx = SKINS[L.idx ? L.idx.k : 0] || SKINS[0];
+    return 0.3 * (hx >> 16 & 255) + 0.59 * (hx >> 8 & 255) + 0.11 * (hx & 255) > 115 ? col(0x1c1a19) : col(0xd6c9b2);
   }
   // part: 'pack' for a pack's shoulder straps alone, otherwise the whole body and head
   function geometry(L, q, part) {
@@ -1032,17 +1084,17 @@
   }
   // how much each colour region shines in the sun, and how tight the highlight is: cloth matt, skin and hair a soft
   // sheen, leather a gloss, metal bright (in region order: skin, tunic, trim, trousers, boots, belt, hair, eye whites,
-  // irises, pupils, lips, metal, brows, shirt, vest, scarf, boot cuffs, stubble). The eyes stay matt: their parts are
+  // irises, pupils, lips, metal, brows, shirt, vest, scarf, boot cuffs, stubble, face marks). The eyes stay matt: their parts are
   // nearly flat, so a highlight would grey the whole iris at once instead of making a small glint.
   const SHINE = [[0.06, 16], [0, 1], [0, 1], [0, 1], [0.18, 24], [0.2, 28], [0.05, 20], [0, 1], [0, 1], [0, 1],
-    [0.1, 30], [0.9, 40], [0, 1], [0, 1], [0.15, 22], [0, 1], [0.1, 16], [0, 1]];
+    [0.1, 30], [0.9, 40], [0, 1], [0, 1], [0.15, 22], [0, 1], [0.1, 16], [0, 1], [0.04, 14]];
   // how much each region shows a soaking (same order): cloth darkens most and takes a sheen, hair nearly as much, leather
   // and skin a little; eyes and metal not at all. How wet the whole contender is (c.wetK) comes in as the uniform uWet.
-  const WETR = [0.3, 1, 1, 1, 0.55, 0.45, 0.85, 0, 0, 0, 0.2, 0, 0.6, 1, 0.75, 1, 0.6, 0.4];
+  const WETR = [0.3, 1, 1, 1, 0.55, 0.45, 0.85, 0, 0, 0, 0.2, 0, 0.6, 1, 0.75, 1, 0.6, 0.4, 0.3];
   // how readily each region takes dirt (same order): boots, cuffs and trousers most, the other cloth nearly as much,
   // leather a little less, skin about half, hair a little; the eyes, lips, brows, stubble and metal hardly or not at all
   // (so a face stays a face)
-  const DIRTR = [0.45, 0.9, 0.9, 1, 1, 0.7, 0.25, 0, 0, 0, 0, 0.15, 0, 0.9, 0.85, 0.8, 1, 0];
+  const DIRTR = [0.45, 0.9, 0.9, 1, 1, 0.7, 0.25, 0, 0, 0, 0, 0.15, 0, 0.9, 0.85, 0.8, 1, 0, 0];
   // The dirt's splotches come from HK.noise3 (core.js), laid through the body in its bind pose, so they stay put on the
   // body as it moves: its r says where dirt lands first, its g lighter and darker dirt.
   // the finer of the dirt's two layers of splotches (a second look into the noise): not on Fast (main.js)
@@ -1085,7 +1137,7 @@
   // What each region is made of, for the cloth's detail (same order as SHINE): 1 woven (the tunic, its border, the
   // trousers, the shirt), 2 leather (the boots, the belt and bracers, the jerkin, the boots' cuffs), 3 knitted (the
   // scarf), 0 not cloth.
-  const STUFF = [0, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 0];
+  const STUFF = [0, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 0, 0];
   // Cloth that looks like cloth, close up (the near body and the far one alike, on Balanced and Pretty: B.clothDetail).
   // Drawn by the shader where each corner lies in the bind pose (standing, arms straight out to the sides, palms down),
   // so it moves with the body and costs no triangles. The cloth attribute says what a corner is made of (x woven, y
@@ -1784,10 +1836,11 @@
     F.full = P.full; F.ridge = P.ridge; F.sock = P.sock; F.shape = i;
   }
   // A look drawn from a seed (a bot's comes from its id), with any of the head shape, the hair, its colour, the skin,
-  // the beard and the clothes picked by hand instead (the player's own, from the menu's Your look): pick = { s: seed,
-  // f, h, c, k, b, o }, -1 for "as the seed has it". The seed's numbers are drawn in the same order either way, so a
-  // bot looks as it always has (the head shape's come last, after everything that was drawn before there were any).
-  B.CHOICES = { y: 2, f: HEADS.length, h: HAIRS.length, c: HAIRC.length, k: SKINS.length, b: 4, o: 3 };
+  // the eyes, the beard, face marks and the clothes picked by hand instead (the player's own, from the menu's Your
+  // look): pick = { s: seed, y, f, h, c, k, e, b, m, o }, -1 for "as the seed has it". The seed's numbers are drawn in
+  // the same order either way, so a bot looks as it always has (the head shape's come after everything that was drawn
+  // before there were any, and the face marks' after that).
+  B.CHOICES = { y: 2, f: HEADS.length, h: HAIRS.length, c: HAIRC.length, k: SKINS.length, e: EYES.length, b: 4, m: 4, o: 3 };
   // the styles of hair the slight build trades a short one for (cropped, crest, swept back, bald), when the seed has one
   const LONGER = [1, 1, 5, 6, 6, 2, 4];
   const remap = (v, a0, a1, b0, b1) => b0 + (v - a0) / (a1 - a0) * (b1 - b0);
@@ -1797,8 +1850,8 @@
     const beardFor = hs => hs === 1 || hs === 5 ? 0 : hs === 9 ? (bt < 0.6 ? 2 : 1) : bt < 0.16 ? 1 : bt < 0.3 ? 2 : bt < 0.38 ? 3 : 0;
     const beard = beardFor(hairStyle);
     const outfit = r.pick([0, 0, 0, 1, 1, 2]), scarf = r() < 0.28;
-    let ki, ci;
-    const L = { tunic: cloth(colorHex), skin: col(SKINS[ki = Math.floor(r() * SKINS.length)]), hair: col(HAIRC[ci = Math.floor(r() * HAIRC.length)]), iris: col(r.pick(EYES)), pants: col(r.pick(PANTSC)), boots: col(r.pick(BOOTSC)), belt: col(r.pick(BELTS)),
+    let ki, ci, ei;
+    const L = { tunic: cloth(colorHex), skin: col(SKINS[ki = Math.floor(r() * SKINS.length)]), hair: col(HAIRC[ci = Math.floor(r() * HAIRC.length)]), iris: col(EYES[ei = Math.floor(r() * EYES.length)]), pants: col(r.pick(PANTSC)), boots: col(r.pick(BOOTSC)), belt: col(r.pick(BELTS)),
       shirt: col(r.pick(SHIRTS)), vest: col(r.pick(VESTS)), scarfC: col(r.pick(SCARVES)),
       hairStyle, beard, outfit, sleeve: r() < 0.5 ? 1 : 0, vneck: outfit !== 1 && r() < 0.6, wraps: r() < 0.35, strap: r() < 0.45, scarf, hood: !scarf && hairStyle !== 1 && r() < 0.3, guard: r() < 0.3, pouch: r() < 0.55,
       girth: r.range(0.95, 1.07), arm: r.range(0.94, 1.1), leg: r.range(0.96, 1.08), neck: r.range(0.96, 1.08), hand: r.range(1.06, 1.14), head: r.range(1.05, 1.1),
@@ -1809,6 +1862,9 @@
     // the build (L.body: 0 broad, 1 slight), drawn after everything else so a broad build looks as it always has. The
     // slight one has no beard, longer hair more often, slimmer arms and neck, smaller hands and a slightly smaller head
     const yd = r() < 0.5 ? 1 : 0, hl = r();
+    // face marks (none, freckles, a scar, paint): most have none
+    const md = r(), marks = md < 0.12 ? 1 : md < 0.18 ? 2 : md < 0.25 ? 3 : 0;
+    L.marks = marks;
     const n = (v, k) => v >= 0 && v < B.CHOICES[k] ? v | 0 : -1, y = pick ? n(pick.y, 'y') : -1;
     L.body = y >= 0 ? y : yd;
     const beardOf = hs => L.body === 1 ? 0 : beardFor(hs);
@@ -1819,16 +1875,18 @@
       L.neck = remap(L.neck, 0.96, 1.08, 0.84, 0.9); L.hand = remap(L.hand, 1.06, 1.14, 0.96, 1.02); L.head = remap(L.head, 1.05, 1.1, 1.03, 1.07);
     }
     let fi = fs;
-    L.idx = { y: L.body, f: fs, h: L.hairStyle, c: ci, k: ki, b: L.beard, o: outfit };          // (which of each the menu shows)
+    L.idx = { y: L.body, f: fs, h: L.hairStyle, c: ci, k: ki, e: ei, b: L.beard, m: marks, o: outfit };          // (which of each the menu shows)
     if (pick) {
-      const f = n(pick.f, 'f'), h = n(pick.h, 'h'), c = n(pick.c, 'c'), k = n(pick.k, 'k'), b = n(pick.b, 'b'), o = n(pick.o, 'o');
+      const f = n(pick.f, 'f'), h = n(pick.h, 'h'), c = n(pick.c, 'c'), k = n(pick.k, 'k'), b = n(pick.b, 'b'), o = n(pick.o, 'o'), e = n(pick.e, 'e'), m = n(pick.m, 'm');
       if (f >= 0) fi = f;
       if (h >= 0) { L.hairStyle = h; L.beard = beardOf(h); if (h === 1) L.hood = false; }
       if (b >= 0) L.beard = b;
       if (c >= 0) L.hair = col(HAIRC[c]);
       if (k >= 0) L.skin = col(SKINS[k]);
       if (o >= 0) { L.outfit = o; if (o === 1) L.vneck = false; }
-      L.idx = { y: L.body, f: fi, h: L.hairStyle, c: c >= 0 ? c : ci, k: k >= 0 ? k : ki, b: L.beard, o: L.outfit };
+      if (e >= 0) L.iris = col(EYES[e]);
+      if (m >= 0) L.marks = m;
+      L.idx = { y: L.body, f: fi, h: L.hairStyle, c: c >= 0 ? c : ci, k: k >= 0 ? k : ki, e: e >= 0 ? e : ei, b: L.beard, m: L.marks, o: L.outfit };
     }
     headShape(L.face, fi, wj);
     // the slight build's face, whichever head shape: a narrower, softer jaw and a smaller chin, less brow ridge and
@@ -1841,5 +1899,5 @@
     return L;
   };
   // what the menu shows for each choice: the colours as they are, the rest by name
-  B.swatch = (k, i) => k === 'c' ? HAIRC[i] : k === 'k' ? SKINS[i] : null;
+  B.swatch = (k, i) => k === 'c' ? HAIRC[i] : k === 'k' ? SKINS[i] : k === 'e' ? EYES[i] : null;
 })();
