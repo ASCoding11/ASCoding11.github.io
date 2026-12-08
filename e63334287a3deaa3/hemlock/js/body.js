@@ -863,16 +863,17 @@
         if (S.burn) y -= S.burn * Math.exp(-((az - 1.2) * (az - 1.2)) / 0.014);
         return y + 0.004 * Math.sin(azs * 7 + sd) * (S.lump + 0.2);
       };
-      // how far back the body is at (x, y) in the head's own frame (neck, collar, a scarf, shoulders and back), so hair
-      // down the back lies on it rather than through it
-      const hs = L.head, hy0 = 1.635 + HEAD_UP + (hs - 1) * 0.118, NK = L.neck, G = L.girth;
+      // how far back the body is at (x, y) in the head's own frame (neck, collar, a scarf, a hood lying on the back with
+      // its rolled rim round the neck, shoulders and back), so hair down the back lies on it rather than through it
+      const hs = L.head, hy0 = 1.635 + HEAD_UP + (hs - 1) * 0.118, NK = L.neck, G = L.girth, rimY = L.hood ? torsoTop(0, -0.083, G, 1.44) : 0;
       const backZ = (x, y) => {
         const xb = Math.abs(x) * hs, yb = hy0 + y * hs;
         let zb = 1;
         if (yb > 1.44) { const n = neckAt(yb, NK); if (xb < n[0]) zb = n[2] - n[1] * Math.sqrt(1 - (xb / n[0]) ** 2); }
         if (yb > 1.5 && yb < 1.545 && xb < 0.076) zb = Math.min(zb, -0.074 * Math.sqrt(1 - (xb / 0.076) ** 2));
         if (L.scarf && yb > 1.49 && yb < 1.595 && xb < 0.135) zb = Math.min(zb, -0.13 * Math.sqrt(1 - (xb / 0.135) ** 2));
-        if (yb < TOP) { const t = torsoAt(yb, G); if (xb < t[0]) zb = Math.min(zb, t[2] - t[1] * Math.pow(1 - Math.pow(xb / t[0], TE), 1 / TE)); }
+        if (L.hood && yb > rimY - 0.008 && yb < rimY + 0.03 && xb < 0.112) zb = Math.min(zb, -0.102 * Math.sqrt(1 - (xb / 0.112) ** 2));
+        if (yb < TOP) { const t = torsoAt(yb, G); if (xb < t[0]) zb = Math.min(zb, t[2] - t[1] * Math.pow(1 - Math.pow(xb / t[0], TE), 1 / TE) - hoodAt(L, xb, yb)); }
         return (zb - 0.004) / hs;
       };
       // (wide: how far out each column has come so far, for hair that hangs; hl: each column's hairline corner and shade)
@@ -2011,7 +2012,7 @@
   // the same order either way, so a bot looks as it always has (the head shape's come after everything that was drawn
   // before there were any, the face marks' after that, and headwear's last of all: some bots wear it now, but nothing
   // else about them has changed).
-  B.CHOICES = { y: 2, f: HEADS.length, h: HAIRS.length, c: HAIRC.length, k: SKINS.length, e: EYES.length, b: 4, m: 4, o: 3, w: WEARS.length };
+  B.CHOICES = { y: 2, f: HEADS.length, h: HAIRS.length, c: HAIRC.length, k: SKINS.length, e: EYES.length, b: 4, m: 4, o: 3, w: WEARS.length, n: 3 };
   // the styles of hair the slight build trades a short one for (cropped, crest, swept back, bald), when the seed has one
   const LONGER = [1, 1, 5, 6, 6, 2, 4];
   const remap = (v, a0, a1, b0, b1) => b0 + (v - a0) / (a1 - a0) * (b1 - b0);
@@ -2049,9 +2050,10 @@
       L.neck = remap(L.neck, 0.96, 1.08, 0.84, 0.9); L.hand = remap(L.hand, 1.06, 1.14, 0.96, 1.02); L.head = remap(L.head, 1.05, 1.1, 1.03, 1.07);
     }
     let fi = fs;
-    L.idx = { y: L.body, f: fs, h: L.hairStyle, c: ci, k: ki, e: ei, b: L.beard, m: marks, o: outfit, w: L.wear };          // (which of each the menu shows)
+    const neckOf = () => L.scarf ? 1 : L.hood ? 2 : 0;      // (round the neck: nothing, a scarf, a hood)
+    L.idx = { y: L.body, f: fs, h: L.hairStyle, c: ci, k: ki, e: ei, b: L.beard, m: marks, o: outfit, w: L.wear, n: neckOf() };          // (which of each the menu shows)
     if (pick) {
-      const f = n(pick.f, 'f'), h = n(pick.h, 'h'), c = n(pick.c, 'c'), k = n(pick.k, 'k'), b = n(pick.b, 'b'), o = n(pick.o, 'o'), e = n(pick.e, 'e'), m = n(pick.m, 'm'), w = n(pick.w, 'w');
+      const f = n(pick.f, 'f'), h = n(pick.h, 'h'), c = n(pick.c, 'c'), k = n(pick.k, 'k'), b = n(pick.b, 'b'), o = n(pick.o, 'o'), e = n(pick.e, 'e'), m = n(pick.m, 'm'), w = n(pick.w, 'w'), nk = n(pick.n, 'n');
       if (f >= 0) fi = f;
       if (h >= 0) { L.hairStyle = h; L.beard = beardOf(h); if (h === 1) L.hood = false; }
       if (b >= 0) L.beard = b;
@@ -2061,7 +2063,9 @@
       if (e >= 0) L.iris = col(EYES[e]);
       if (m >= 0) L.marks = m;
       if (w >= 0) L.wear = w;
-      L.idx = { y: L.body, f: fi, h: L.hairStyle, c: c >= 0 ? c : ci, k: k >= 0 ? k : ki, e: e >= 0 ? e : ei, b: L.beard, m: L.marks, o: L.outfit, w: L.wear };
+      // (a hood picked goes with long hair too, which lies over it; drawn from the seed, long hair never has one)
+      if (nk >= 0) { L.scarf = nk === 1; L.hood = nk === 2; }
+      L.idx = { y: L.body, f: fi, h: L.hairStyle, c: c >= 0 ? c : ci, k: k >= 0 ? k : ki, e: e >= 0 ? e : ei, b: L.beard, m: L.marks, o: L.outfit, w: L.wear, n: neckOf() };
     }
     headShape(L.face, fi, wj);
     // the slight build's face, whichever head shape: a narrower, softer jaw and a smaller chin, less brow ridge and

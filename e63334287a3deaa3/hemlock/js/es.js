@@ -61,6 +61,7 @@
     'Tunic': 'Túnica', 'Jerkin': 'Jubón de cuero', 'Vest': 'Chaleco',
     'Eyes': 'Ojos', 'Face marks': 'Marcas en la cara', 'None': 'Ninguna', 'Freckles': 'Pecas', 'Scar': 'Cicatriz', 'Face paint': 'Pintura en la cara',
     'Headwear': 'En la cabeza', 'Nothing': 'Nada', 'Headband': 'Cinta', 'Bandana': 'Pañuelo', 'Wool cap': 'Gorro de lana',
+    'Scarf or hood': 'Bufanda o capucha', 'Scarf': 'Bufanda', 'Hood': 'Capucha',
     'Time': 'Tiempo', 'Felled': 'Bajas', 'Hits': 'Golpes', 'Blocks': 'Bloqueos', 'Parries': 'Desvíos', 'Distance': 'Distancia', 'Meals': 'Comidas',
     'How it went': 'Cómo fue', '{name} walked out': '{name} salió del bosque', '{name} is still standing': '{name} sigue en pie', '{name} left the match': '{name} dejó la partida',
     'Watching {name} · click for the next': 'Mirando a {name} · haz clic para ver al siguiente',
