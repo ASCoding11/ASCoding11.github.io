@@ -2146,7 +2146,10 @@ const GOALS=[null,
       if(t>.5&&t<.9){const wy=tw.position.y+py*k;S.em(S.x0,wy,3+.8*k,rand(-1,1),-2,rand(-.5,.5),.3,.9*k,CELL.glow,0xffd23f,oGlow)}
       if(S.at(.9)){const by=tw.position.y+17.6*k;S.ring(S.x0,by,3,0xffd23f,1,12,.6);S.burst(S.x0,by,3,70,6,16,1.2,.4,.9,[CELL.star,CELL.spark],[0xffd23f,0xffffff,S.col],oSpark);shk(S,.4)}
     }
-  }
+  },
+  // 44 Cloudburst: an exclusive gift like 22 (made for Grey). It is drawn by cloudburst.js, never by a Stage here; this
+  // entry only lets the Kit list it for those who have it. An older page has no 44 here and plays the fireball.
+  {gift:'bb-goal-cloudburst',dur:0}
 ];
 let mainStage=null;
 function goal(no,p,team){
@@ -2166,7 +2169,8 @@ function clearGoal(){if(mainStage)mainStage.stop()}
 // boostball-kit ({slot: item id}).
 const CAT=()=>window.BackRoomCosmetics&&window.BackRoomCosmetics.gameItems?window.BackRoomCosmetics:null;
 const LISTS=[DECALS,TRAILS,GOALS,TOPPERS,HATS,WHEELS,ENGINES],TABS=['Decal','Boost trail','Goal explosion','Topper','Hat','Wheels','Engine'];
-// an exclusive gift (GOALS[22]) is listed only for a player who has it (G.giftOk: its owner, a captain, or the test switch)
+// an exclusive gift (GOALS[22] Carbon Star, GOALS[44] Cloudburst) is listed only for a player who has it (G.giftOk: its
+// owner, a captain, or the test switch), labelled with whom it was made for (G.giftFor)
 const giftOf=(slot,no)=>{const d=LISTS[slot]&&LISTS[slot][no];return d&&d.gift||''};
 const shown=(slot,no)=>{const g=giftOf(slot,no);return !g||!!(G.giftOk&&G.giftOk(g))};
 function items(slot){
@@ -2229,7 +2233,7 @@ function paintMenu(){
   grid.innerHTML='<button type="button" data-no="0" aria-pressed="'+(!cur[tab])+'">None</button>'+L.map(it=>{
     const lock=!owns(it),r=RC[it.rarity];
     return '<button type="button" data-no="'+it.no+'" aria-pressed="'+(cur[tab]===it.no)+'"'+(lock?' class="locked" aria-disabled="true"':'')+' title="'+esc(it.desc||it.name)+(r?' ('+r.name+')':'')+'">'+
-      (tab===0?'<canvas width="96" height="32" aria-hidden="true"></canvas>':C&&C.itemSvg?C.itemSvg(it.id,26):'')+esc(it.name)+(giftOf(tab,it.no)?'<small style="font-weight:600;opacity:.8">made for Carbon</small>':'')+(r?'<i style="background:'+r.color+'" aria-hidden="true"></i>':'')+'</button>'}).join('');
+      (tab===0?'<canvas width="96" height="32" aria-hidden="true"></canvas>':C&&C.itemSvg?C.itemSvg(it.id,26):'')+esc(it.name)+(giftOf(tab,it.no)?'<small style="font-weight:600;opacity:.8">'+esc(G.giftFor?G.giftFor(giftOf(tab,it.no)):'made for Carbon')+'</small>':'')+(r?'<i style="background:'+r.color+'" aria-hidden="true"></i>':'')+'</button>'}).join('');
   swKey='';
   const it=L.find(x=>x.no===cur[tab]);
   document.getElementById('kitNote').innerHTML=note||(it?'<b>'+esc(it.name)+'.</b> '+esc(it.desc||''):['No decal: plain team paint.','No trail: the usual boost flame.','No goal explosion: the usual fireball.','No topper.','No hat.','The usual wheels.','The usual engine sound.'][tab]);
@@ -2253,12 +2257,12 @@ function pvInit(Gr){
   const b=Build();for(const s of[-1,1])b.cyl(.35,.35,GH,0xf4f6ff,s*GW,GH/2,0);b.cyl(.35,.35,GW*2,0xf4f6ff,0,GH,0,0,0,Math.PI/2);b.box(GW*2,GH,.2,0x16202c,0,GH/2,-9);set.add(b.mesh());
   pv={spr,cam,stage,set,R:{lo:0,hi:TRAIL_MAX,i:0},st:{acc:0}};
 }
-function preview(no){const Gr=G.garage;if(!Gr||!GOALS[no])return;if(GOALS[no].gift){if(pv)pv.stage.stop();if(G.giftPreview)G.giftPreview();return}if(!pv)pvInit(Gr);pv.stage.play(no,new V3(2.5,3,-1.5),0)}
+function preview(no){const Gr=G.garage;if(!Gr||!GOALS[no])return;if(GOALS[no].gift){if(pv)pv.stage.stop();if(G.giftPreview)G.giftPreview(GOALS[no].gift);return}if(!pv)pvInit(Gr);pv.stage.play(no,new V3(2.5,3,-1.5),0)}
 const _z=new V3();
 function garageFrame(Gr,dt){
   paintSwatches();
   if(!Gr.model)return false;
-  if(G.giftFrame&&G.giftFrame(Gr,dt))return true;   // Carbon Star's preview (carbon-star.js) is playing in the garage picture
+  if(G.giftFrame&&G.giftFrame(Gr,dt))return true;   // an exclusive gift's preview (carbon-star.js, cloudburst.js) is playing in the garage picture
   if(!pv){if(!(tab===1&&cur[1]))return false;pvInit(Gr)}
   const car=Gr.model.g;
   if(pv.stage.live){

@@ -1,0 +1,13 @@
+{
+  "kind": "feature",
+  "title": "A new exclusive goal explosion",
+  "tags": ["Boostball"],
+  "items": [
+    "Boostball has a second goal explosion made for just one player. You'll know it when you see it."
+  ],
+  "es": {
+    "A new exclusive goal explosion": "Una nueva explosión de gol exclusiva",
+    "Boostball": "Boostball",
+    "Boostball has a second goal explosion made for just one player. You'll know it when you see it.": "Boostball tiene una segunda explosión de gol hecha para un solo jugador. La reconocerás cuando la veas."
+  }
+}
