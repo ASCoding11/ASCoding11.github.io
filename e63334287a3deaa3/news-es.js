@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The home page loads faster": "La página de inicio carga más rápido",
+    "Website": "Sitio web",
+    "The wind animation at the top of the home page and its three shapes now show up within a second or two, instead of waiting for every picture further down the page, which could take 10 seconds on a slow connection.": "La animación de viento de la parte de arriba de la página de inicio y sus tres figuras ahora aparecen en uno o dos segundos, en vez de esperar a todas las imágenes de más abajo, lo que podía tardar 10 segundos con una conexión lenta.",
+    "The project pictures on the home page are smaller downloads that look the same, and the ones you can't see yet load after the rest of the page, so opening it uses much less data.": "Las imágenes de los proyectos en la página de inicio ahora pesan menos y se ven igual, y las que todavía no se ven cargan después del resto de la página, así que abrirla usa muchos menos datos.",
     "The theme switch says what Auto does": "El selector de tema dice lo que hace Auto",
     "Website": "Sitio web",
     "On the home page, the site's pages, Boxed and Hype Cycle Exchange, Auto in the theme switch now says \"dark on this page\", since those pages stay dark unless you pick Light.": "En la página de inicio, las páginas del sitio, Boxed y Hype Cycle Exchange, la opción Auto del selector de tema ahora dice \"dark on this page\" (oscuro en esta página), porque esas páginas siguen oscuras a menos que elijas Light.",

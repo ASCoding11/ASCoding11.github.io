@@ -94,6 +94,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-08', version: '2.38.3', title: 'The home page loads faster', kind: 'fix',
+     tags: ['Website'], items: [
+      'The wind animation at the top of the home page and its three shapes now show up within a second or two, instead of waiting for every picture further down the page, which could take 10 seconds on a slow connection.',
+      'The project pictures on the home page are smaller downloads that look the same, and the ones you can\'t see yet load after the rest of the page, so opening it uses much less data.']},
     {date: '2026-12-08', version: '2.38.2', title: 'The theme switch says what Auto does', kind: 'fix',
      tags: ['Website'], items: [
       'On the home page, the site\'s pages, Boxed and Hype Cycle Exchange, Auto in the theme switch now says "dark on this page", since those pages stay dark unless you pick Light.',
