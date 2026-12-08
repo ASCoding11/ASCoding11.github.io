@@ -1824,6 +1824,12 @@
     if (c.eatLK > 0.01) palmTo(bn[HAL], J.elL, J.haL, eatAt(c, J, f, 1), c.eatLK);
     // a hand held to a hurt side (rig.js's clutchK) turns its palm in to the body, across and a little back from it
     if (c.clutchK > 0.01) { const L = c.clutchL, ha = L ? J.haL : J.haR; palmTo(bn[L ? HAL : HAR], L ? J.elL : J.elR, ha, MT.copy(ha).addScaledVector(f.cr, L ? 0.2 : -0.2).addScaledVector(f.cf, -0.1), c.clutchK); }
+    // a hand resting on the knee (rig.js's windK, catching their breath) turns its palm down onto the thigh
+    if (c.kneeP > 0.01 || c.kneeS > 0.01) {
+      const kR = c.mir ? c.kneeS : c.kneeP, kL = c.mir ? c.kneeP : c.kneeS;
+      if (kR > 0.01) palmTo(bn[HAR], J.elR, J.haR, MT.copy(J.knR).lerp(J.hjR, 0.3), kR);
+      if (kL > 0.01) palmTo(bn[HAL], J.elL, J.haL, MT.copy(J.knL).lerp(J.hjL, 0.3), kL);
+    }
     if (c.climbK > 0.3 && c.cl && c.cl.tree) { const k = smooth(0.3, 0.7, c.climbK); onBark(bn[HAR], J.elR, J.haR, c.cl.tree, k); onBark(bn[HAL], J.elL, J.haL, c.cl.tree, k); }
     if (body.hi && body.hi.visible) { fingers(body, HAR, -1, c.handR || B.HAND.relax); fingers(body, HAL, 1, c.handL || B.HAND.relax); }
     bd.copy(f.Ub).negate();

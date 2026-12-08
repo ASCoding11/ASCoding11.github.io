@@ -489,6 +489,8 @@
       tL = inL || c.grip[1] > 0.5 || c.sheathK > 0.5 ? H.grip : free;
       // (a hand held to a hurt side lies flat on it)
       if (c.clutchK > 0.4 && !fall) { if (c.clutchL) tL = H.press; else tR = H.press; }
+      // (and resting on the knees, catching their breath)
+      if (!fall) { const kR = c.mir ? c.kneeS : c.kneeP, kL = c.mir ? c.kneeP : c.kneeS; if (kR > 0.4 && !inR) tR = H.press; if (kL > 0.4 && !inL) tL = H.press; }
       // (and taking the next arrow: open to let go and reach for it, pinching it from the quiver to the string)
       if (inL && cls === 'bow') tR = c.bowK > 0.6 || c.rlP < BOW_NOCK ? (c.rlP < 0.47 ? H.open : c.rlP < BOW_NOCK && c.arrowsN > 0 ? H.hold : H.hook) : free;
       if (a.type === 'throw' && a.t > (a.w || 0) && !c.item) tR = H.open;
@@ -619,6 +621,27 @@
   function seatHand(c, side, out) {
     out.copy(c.J.hips).addScaledVector(R, side * SIT.handOut).addScaledVector(F, -SIT.handBack);
     out.y = HK.World.support(out.x, out.z, c.pos.y + 0.3) + 0.045;     // (on the ground, or on the rock or log they sit on)
+    return out;
+  }
+  // ---- catching their breath ----
+  // Out of breath (stamina under WIND.on, until it is back over WIND.off) and standing still, a contender bends over
+  // with their hands on their knees (windK): the hips drop (drop) and go back (back), the pelvis tips forward (tilt) and
+  // the chest further (lean), the head comes up to look ahead (head), and each empty hand rests on the front of the
+  // thigh just above the knee (kneeAt), palm down, the elbow out to the side (kneePole)
+  const WIND = Rig.WIND = { on: 18, off: 70, drop: 0.11, back: 0.08, lean: 0.55, tilt: 0.3, head: 0.45 };
+  const _wa = V(), _wb = V();
+  function kneeAt(c, right, out) {
+    const J = c.J, kn = right ? J.knR : J.knL;
+    _wa.subVectors(right ? J.hjR : J.hjL, kn).normalize();
+    _wb.copy(F).addScaledVector(_wa, -F.dot(_wa)).normalize();
+    return out.copy(kn).addScaledVector(_wa, 0.14).addScaledVector(_wb, 0.075).addScaledVector(R, right ? 0.02 : -0.02);
+  }
+  function kneePole(right, out) { return out.copy(R).multiplyScalar(right ? 0.8 : -0.8).addScaledVector(F, -0.35).addScaledVector(U, 0.15); }
+  // (a spear is stood up on its butt beside that knee and held like a staff: the hand as high up the shaft as its butt
+  // is long, 0.75 m on the spear in items.js, so the butt is on the ground)
+  function spearRest(c, right, out) {
+    out.copy(right ? c.J.knR : c.J.knL).addScaledVector(R, right ? 0.13 : -0.13).addScaledVector(F, 0.05);
+    out.y = HK.World.support(out.x, out.z, c.pos.y + 0.3) + 0.73;
     return out;
   }
   // ---- a death fall ----
@@ -825,12 +848,22 @@
     // (hurtS, + the right, the same leg for a contender all match), hunch, hold a free hand to their side, breathe hard
     // and look pained. hurtK eases in over a second or two after the blow, and out as they heal.
     c.hurtK = damp(c.hurtK || 0, c.alive && !c.sleeping && c.hp != null ? smooth(0.4, 0.15, c.hp / HK.TUNING.HP) : 0, 1.6, dt);
+    // how much stamina they have left (c.stam): known where the contender is simulated; other browsers reckon it from the
+    // sprint flag they are sent, spent and got back at the same rates, for the breathing and for catching their breath
+    const TN = HK.TUNING;
+    if (c.owned) c.stam = c.stamina;
+    else {
+      if (c.stam == null) c.stam = TN.STAMINA;
+      if (c.sprinting && c.alive) { c.stam = Math.max(0, c.stam - TN.STAM_SPRINT * dt); c.stEstT = TN.STAM_DELAY * 0.6; }
+      else if (!((c.stEstT = (c.stEstT || 0) - dt) > 0)) c.stam = Math.min(TN.STAMINA, c.stam + TN.STAM_REGEN * dt);
+    }
+    if (c.stam < WIND.on && c.alive) c.windOn = true; else if (c.stam > WIND.off || !c.alive) c.windOn = false;
     if (c.hurtS == null) c.hurtS = c.look && Math.floor(c.look.seed * 7) % 2 ? 1 : -1;
     let op = 0, wn = 0;
     if (!c.alive) op = 0.55 * smooth(0.1, 0.7, c.lieK);
     else if (c.sleeping) op = 0.14;
     else {
-      const pain = c.painT > 0 ? Math.min(1, c.painT / 0.5) : 0, puff = Math.max(c.stamina != null ? clamp((30 - c.stamina) / 30, 0, 1) : 0, 0.7 * smooth(0.55, 1, c.runAmt), 0.6 * c.hurtK);
+      const pain = c.painT > 0 ? Math.min(1, c.painT / 0.5) : 0, puff = Math.max(clamp((30 - c.stam) / 30, 0, 1), c.windK || 0, 0.7 * smooth(0.55, 1, c.runAmt), 0.6 * c.hurtK);
       wn = Math.max(pain, 0.32 * c.hurtK, c.burnT > 0 || c.poison ? 0.6 : 0, c.climb ? 0.3 : 0, a.type === 'guard' ? 0.3 : 0, a.type === 'draw' ? 0.45 : 0, Rig.wraps(a) ? 0.4 : 0);
       op = Math.max(0.45 * pain, puff * (0.3 + 0.14 * Math.sin(c.animT * 6.5)));
       if (a.type === 'attack' && a.w != null) {
@@ -946,7 +979,7 @@
       dSl = df.gk * Math.atan2(Wd.support(hx + F.x * dd, hz + F.z * dd, c.pos.y + 0.4) - gH, 0.9);
       dGy = lerp(c.pos.y, gH, (dF ? df.b : df.a) * df.gk);
     }
-    const tilt = (seat ? 1.48 * backK - dSl * backK : dF ? dSl * df.b - 0.12 * df.a * (1 - df.b) - dPh : c.lieK * 1.48 * c.lieSide) - c.swimK * (0.3 + 0.92 * c.swimMv);
+    const tilt = (seat ? 1.48 * backK - dSl * backK : dF ? dSl * df.b - 0.12 * df.a * (1 - df.b) - dPh : c.lieK * 1.48 * c.lieSide) - c.swimK * (0.3 + 0.92 * c.swimMv) - WIND.tilt * (c.windK || 0);
     const ct = Math.cos(tilt), st = Math.sin(tilt);
     Ub.set(0, ct, 0).addScaledVector(F, -st);
     Fb.copy(F).multiplyScalar(ct); Fb.y += st;
@@ -1173,6 +1206,10 @@
     // they keep the soft knees (and the guards' own hip drop bends them further).
     const tall = stand && pw > 0.9 && c.stillT > 0.2 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow;
     c.tallK = damp(c.tallK, tall ? 1 : 0, tall ? 4 : 10, dt);
+    // catching their breath (WIND): it comes on over a second once they stand still, and goes slowly as the breath comes
+    // back; moving, acting, on guard or wary, they straighten up at once
+    const wind = c.windOn && !c.sprinting && stand && pw > 0.9 && c.stillT > 0.3 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow && a.type === 'idle';
+    c.windK = damp(c.windK || 0, wind ? 1 : 0, wind ? 3 : c.windOn || c.stillT < 0.3 ? 10 : 2.2, dt);
     const legX = (D.TH + D.SHIN) * (0.985 + 0.014 * c.tallK), legX2 = legX * legX;
     let ws = 0;
     if (c.easeK > 0.001) { const wt = c.animT * 0.33; ws = c.easeK * lerp(Math.tanh(2.4 * (Math.sin(wt) + 0.6 * Math.sin(wt * 2.37 + 1.7))), -c.hurtS, c.hurtK); }
@@ -1191,8 +1228,8 @@
     if (stand && !c.wasStand) { c.landK = clamp((-c.pvy - 2) / 6, 0, 1); c.landT = 0; }
     c.wasStand = stand; c.pvy = c.vel.y; c.landT += dt;
     const landDip = c.landK * (c.landT < 0.06 ? c.landT / 0.06 : 1 - smooth(0.06, 0.4, c.landT));
-    let hipH = D.HIP - 0.09 * landDip + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * (jg * (0.05 + 0.01 * run) * (0.4 - gComp) - (1 - jg) * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK - 0.05 * Math.max(0, jolt) * jW[3] - c.hurtK * (0.012 + 0.045 * mv * limpD * (1 - pw)) * (1 - bodyMode);
-    const hipH0 = hipH, hz = up[HZ] * c.standK, hpx = c.pos.x + F.x * hz + R.x * 0.035 * ws, hpz = c.pos.z + F.z * hz + R.z * 0.035 * ws;
+    let hipH = D.HIP - 0.09 * landDip - WIND.drop * c.windK + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * (jg * (0.05 + 0.01 * run) * (0.4 - gComp) - (1 - jg) * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK - 0.05 * Math.max(0, jolt) * jW[3] - c.hurtK * (0.012 + 0.045 * mv * limpD * (1 - pw)) * (1 - bodyMode);
+    const hipH0 = hipH, hz = up[HZ] * c.standK - WIND.back * c.windK, hpx = c.pos.x + F.x * hz + R.x * 0.035 * ws, hpz = c.pos.z + F.z * hz + R.z * 0.035 * ws;
     if (c.standK > 0.5) for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, ft = i ? J.ftL : J.ftR, ddx = ft.x - (hpx + R.x * s * D.HIPW), ddz = ft.z - (hpz + R.z * s * D.HIPW);
       const lim = ft.y - c.pos.y + 0.04 - s * tip + Math.sqrt(Math.max(0.09, legX2 - ddx * ddx - ddz * ddz));
@@ -1280,7 +1317,7 @@
       c.pss = ss; c.pth = th;
       c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
     }
-    let lean = up[LN] + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK) + 0.1 * c.hurtK * (1 - 0.6 * c.combatK) * (1 - bodyMode) + 0.45 * Math.sin(Math.PI * sitK) * (1 - backK);
+    let lean = up[LN] + WIND.lean * c.windK + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK) + 0.1 * c.hurtK * (1 - 0.6 * c.combatK) * (1 - bodyMode) + 0.45 * Math.sin(Math.PI * sitK) * (1 - backK);
     let tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + (-Math.sin(c.gait) * (0.05 + 0.05 * jg) * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK)) * (1 - c.swimK) + 0.3 * c.swimK * c.swimMv * Math.sin(c.swimPh - 0.314);
     let rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1) - jolt * 0.14 * jW[0] * c.flinchSide + c.hurtS * 0.08 * c.hurtK * mv * limpD * (1 - pw) * (1 - bodyMode);
     if (df.on) {
@@ -1307,7 +1344,7 @@
     if (rl !== 0) { const crl = Math.cos(rl), srl = Math.sin(rl); t1.copy(cu); cu.multiplyScalar(crl).addScaledVector(cr, srl); cr.multiplyScalar(crl).addScaledVector(t1, -srl); }
     // breathing: slow at rest, hard when winded. The chest swells and the shoulders rise with it, more than the chest;
     // the neck sinks back by most of it, so the head stays nearly still
-    const puff = Math.max(c.owned ? 1 - clamp(c.stamina / 55, 0, 1) : 0, 0.6 * c.hurtK), br = Math.sin(c.animT * (1.7 + 3.4 * puff)) * (1 - bodyMode) * (c.alive ? 1 : 0);
+    const puff = Math.max(1 - clamp(c.stam / 55, 0, 1), 0.6 * c.hurtK), br = Math.sin(c.animT * (1.7 + 3.4 * puff)) * (1 - bodyMode) * (c.alive ? 1 : 0);
     const brC = br * (0.0025 + 0.0075 * puff), brS = br * (0.002 + 0.003 * puff);
     J.chest.copy(J.hips).addScaledVector(cu, D.SPINE + brC);
     J.shR.copy(J.chest).addScaledVector(cu, D.SH_UP + brS).addScaledVector(cr, D.SH_W);
@@ -1316,7 +1353,7 @@
     // (swimming along, the neck arches back to keep the chin out of the water)
     if (c.swimK > 0.01) J.neck.addScaledVector(U, 0.06 * c.swimK * c.swimMv);
     // head: follows where the character is looking (and snaps back from a blow)
-    const hp = df.on ? df.hp + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF : (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK - 0.13 * c.hurtK * (1 - c.combatK) + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
+    const hp = df.on ? df.hp + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF : (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK - 0.13 * c.hurtK * (1 - c.combatK) + c.windK * (WIND.head + 0.05 * br) + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
     const hyw = df.on ? df.hy + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide : (c.lookYaw + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide) * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
     if (Math.abs(hyw) > 0.002) {
@@ -1336,6 +1373,7 @@
     const du2 = up[DU] * cp + up[DF] * sp, df2 = up[DF] * cp - up[DU] * sp;
     // the leading hand is the right one, except for a blow thrown with the left
     crP.copy(cr).multiplyScalar(m);
+    c.kneeP = c.kneeS = 0;
     const shP = m > 0 ? J.shR : J.shL, elP = m > 0 ? J.elR : J.elL, haP = m > 0 ? J.haR : J.haL, shS = m > 0 ? J.shL : J.shR, elS = m > 0 ? J.elL : J.elR, haS = m > 0 ? J.haL : J.haR;
     // arms swing against the legs (aS: how far forward an arm has swung, -1 to 1); walking nearly straight, the elbows a
     // little bent and the hand coming up a little as it swings forward. Running each arm swings from the shoulder with
@@ -1450,6 +1488,11 @@
         else t2.copy(shP).addScaledVector(crP, ar).addScaledVector(cu, au).addScaledVector(cf, af);
         hand.lerp(t2, limp);
       }
+      // (catching their breath, an empty hand rests on the knee, and a spear is stood up beside it)
+      const wkP = c.item ? 0 : c.windK * (1 - limp);
+      if (wkP > 0.001) { hand.lerp(kneeAt(c, m > 0, t2), wkP); pole.lerp(kneePole(m > 0, t2), wkP); }
+      else if (cls === 'spear' && c.windK > 0.001) { hand.lerp(spearRest(c, m > 0, t2), c.windK); pole.lerp(kneePole(m > 0, t2), c.windK); }
+      c.kneeP = wkP;
       if (df.on) deadArm(c, df, 1, shP, crP, cu, cf, hand, pole);
       if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, m, shP, _swT, _swP); hand.lerp(_swT, k); pole.lerp(_swP, k); }
       // climbing: on its hold on the bark (climbHolds: 0 the right hand, 1 the left), the elbow out and down
@@ -1478,6 +1521,16 @@
       else {
         wp.pos.copy(haP);
         if (cls === 'fist') wp.dir.subVectors(haP, elP).normalize(); else wp.dir.copy(dirW);
+        // (catching their breath, the weapon's point rests on the ground in front, or hangs down toward it if it is too
+        // short to reach: not straight down into the ground as the chest leans over; a spear stands upright)
+        if (c.windK > 0.01 && cls !== 'fist' && cls !== 'bow' && cls !== 'item') {
+          if (cls === 'spear') t1.copy(U).addScaledVector(F, 0.1).addScaledVector(R, 0.06 * m);
+          else {
+            const L = def.b[1], h = Math.max(0.05, haP.y - W.support(haP.x, haP.z, haP.y)), on = L > h;
+            t1.copy(F).multiplyScalar(on ? Math.sqrt(L * L - h * h) : 0.35 * L).addScaledVector(R, 0.08 * m).addScaledVector(U, on ? -h : -0.94 * L);
+          }
+          wp.dir.lerp(t1.normalize(), c.windK).normalize();
+        }
       }
       // which way the edge faces: down the swing, or sideways for horizontal cuts
       t1.crossVectors(crP, wp.dir);
@@ -1545,6 +1598,9 @@
       const HU = Rig.HURT;
       if (hk > 0.001) { t2.copy(J.chest).addScaledVector(crP, -HU.x).addScaledVector(cu, HU.y).addScaledVector(cf, HU.z); t3.lerp(t2, hk); }
       c.clutchK = hk; c.clutchL = m > 0;      // (body.js turns its palm to the body)
+      const wkS = cls === 'bow' ? 0 : c.windK * (1 - lg) * (1 - hk) * (1 - c.eatLK) * (1 - c.sheathK) * (c.pickL ? 1 - c.pickK : 1);
+      if (wkS > 0.001) t3.lerp(kneeAt(c, m < 0, t2), wkS);
+      c.kneeS = wkS;
       const limpL = sleeper ? smooth(0.35, 0.9, backK) : smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9)), pkL = sleeper ? smooth(0.3, 0.75, sitK) * (1 - limpL) : 0;
       if (pkL > 0.001) { seatHand(c, -m, t2); t3.lerp(t2, pkL); }
       c.seatK = Math.max(pkL, c.seatK || 0);
@@ -1557,6 +1613,7 @@
       if (clk > 0) { if (clOn) t2.copy(c.cl.at[m > 0 ? 1 : 0]); else t2.copy(J.chest).addScaledVector(cu, 0.36).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14); t3.lerp(t2, clk); }
       pole.copy(crP).multiplyScalar(-0.3 * tuck).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
       if (hk > 0.001) pole.lerp(t2.copy(crP).multiplyScalar(-HU.px).addScaledVector(cf, HU.pz).addScaledVector(cu, HU.py), hk);
+      if (wkS > 0.001) pole.lerp(kneePole(m < 0, t2), wkS);
       if (c.eatLK > 0.001) pole.lerp(upPole(crP, cu, cf, -1, c.wrapK), c.eatLK);
       if (pkL > 0.001) pole.lerp(t2.copy(F).multiplyScalar(-0.8).addScaledVector(cr, -0.3 * m).addScaledVector(U, -0.2), pkL);
       if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, -m, shS, _swT, _swP); t3.lerp(_swT, k); pole.lerp(_swP, k); }
