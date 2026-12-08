@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New pictures for Boxed and Hype Cycle Exchange": "Nuevas imágenes para Boxed y Hype Cycle Exchange",
+    "Boxed": "Boxed",
+    "Hype Cycle Exchange": "Hype Cycle Exchange",
+    "Boxed and Hype Cycle Exchange have new pictures on their cards and in the home page's preview window, showing their new dark grey look.": "Boxed y Hype Cycle Exchange tienen nuevas imágenes en sus tarjetas y en la ventana de vista previa de la página de inicio, con su nuevo aspecto gris oscuro.",
+    "Hype Cycle Exchange's tile on the phone page is new too, and so is the picture that shows up when you share a link to either game.": "La miniatura de Hype Cycle Exchange en la página para móviles también es nueva, igual que la imagen que aparece cuando compartes un enlace a cualquiera de los dos juegos.",
     "Hype Cycle Exchange gets the new look": "Hype Cycle Exchange estrena el nuevo aspecto",
     "Hype Cycle Exchange": "Hype Cycle Exchange",
     "Hype Cycle Exchange now matches the home page: dark grey, with the same lettering, cards and buttons.": "Hype Cycle Exchange ahora combina con la página de inicio: gris oscuro, con las mismas letras, tarjetas y botones.",
