@@ -358,13 +358,13 @@
     }
     const me = M.me, mine = s === me;
     const bow = mine && me.item === 'bow' && (me.aiming || me.act.type === 'draw');
-    const wantDist = s.sleeping ? 5.2 : bow ? 1.6 : s.climb ? 3.6 : !s.alive ? 4.2 : 3.3;
+    const wantDist = s.sleeping ? 5.2 : bow ? 1.6 : s.climb ? 3.6 : !s.alive ? 4.2 : 3.3 - 0.7 * s.swimK;      // (a swimmer is only a head and arms above the water: closer in)
     const fov = bow ? 46 : s.sprintK > 0.5 ? 67 : 62;
     if (Math.abs(camera.fov - fov) > 0.05) { camera.fov = damp(camera.fov, fov, 8, dt); camera.updateProjectionMatrix(); }
     const cp = Math.cos(camPitch);
     dir.set(Math.sin(camYaw) * cp, Math.sin(camPitch), Math.cos(camYaw) * cp);
     right.set(-Math.cos(camYaw), 0, Math.sin(camYaw));
-    const py = 1.8 - 0.42 * s.crouchK - 1.2 * s.lieK - 0.6 * s.swimK + 0.32 * (s.hunkK || 0);      // (hidden in a bush: looking out over the leaves)
+    const py = 1.8 - 0.42 * s.crouchK - 1.2 * s.lieK + 0.1 * s.swimK + 0.32 * (s.hunkK || 0);      // (hidden in a bush: looking out over the leaves)
     pivotY = damp(pivotY, py, 10, dt);
     // follow the body where it is drawn: in between the last two simulation steps
     _ip.copy(s.ppos).lerp(s.pos, s.ppos.distanceToSquared(s.pos) < 1 ? alpha : 1);
@@ -379,6 +379,8 @@
     d = Math.max(0.3, d - 0.1);
     camDist = d < camDist ? d : damp(camDist, d, 5, dt);
     camera.position.copy(pivot).addScaledVector(dir, -camDist);
+    // never under water (there is nothing drawn down there): over a pond or a flood the lens stays above the surface
+    if (W.waterDepth(camera.position.x, camera.position.z) > 0) camera.position.y = Math.max(camera.position.y, W.levelAt(camera.position.x, camera.position.z) + 0.2);
     // the boom passes through tree trunks, but the lens never sits inside or right against one: it slides round
     const tr = W.nearestTree(camera.position.x, camera.position.z, 0.5);
     if (tr && camera.position.y < tr.y + tr.h * 0.8) {

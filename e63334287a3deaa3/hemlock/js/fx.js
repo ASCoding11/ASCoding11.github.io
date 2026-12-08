@@ -14,7 +14,7 @@
   const P = [];                 // live particles
   const decals = [];
   let decalI = 0;
-  const cBlood = col(0x8f0f12), cBloodD = col(0x5e0a0c), cDust = col(0x9a948a), cWood = col(0x8a6a44), cSpark = new THREE.Color(1, 0.86, 0.5), cSparkW = new THREE.Color(1, 1, 0.92), cDrip = col(0xc9dde4);
+  const cBlood = col(0x8f0f12), cBloodD = col(0x5e0a0c), cDust = col(0x9a948a), cWood = col(0x8a6a44), cSpark = new THREE.Color(1, 0.86, 0.5), cSparkW = new THREE.Color(1, 1, 0.92), cDrip = col(0xc9dde4), cSplash = col(0xbfd6de);
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _n = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
 
   // The closing fog's colour and where it is, for every material's fog and the sky's (HK.zoneFog in core.js) and the
@@ -142,7 +142,13 @@
     } else if (kind === 'drip') {
       add('dust', x, y, z, R() * 0.12, -0.25 - Math.random() * 0.35, R() * 0.12, 0.009 + Math.random() * 0.006, 1.1, cDrip);
     } else if (kind === 'splash') {
-      for (let i = 0; i < 10; i++) add('dust', x, y, z, R() * 2.4, 1.5 + Math.random() * 2, R() * 2.4, 0.02 + Math.random() * 0.03, 0.4 + Math.random() * 0.3, col(0xbfd6de));
+      for (let i = 0; i < 10; i++) add('dust', x, y, z, R() * 2.4, 1.5 + Math.random() * 2, R() * 2.4, 0.02 + Math.random() * 0.03, 0.4 + Math.random() * 0.3, cSplash);
+    } else if (kind === 'stroke') {
+      // a swimmer's hand going into the water (dx, dz: how fast they are going, which the spray keeps up with a little)
+      for (let i = 0; i < 7; i++) add('dust', x, y, z, dx * 0.4 + R() * 1.3, 0.7 + Math.random() * 1.3, dz * 0.4 + R() * 1.3, 0.012 + Math.random() * 0.016, 0.28 + Math.random() * 0.22, cSplash);
+    } else if (kind === 'strokeOut') {
+      // and coming out: drops running off it
+      for (let i = 0; i < 4; i++) add('dust', x, y, z, dx * 0.5 + R() * 0.5, 0.2 + Math.random() * 0.6, dz * 0.5 + R() * 0.5, 0.009 + Math.random() * 0.008, 0.35 + Math.random() * 0.2, cSplash);
     }
   };
   function stain(x, y, z, size) {
