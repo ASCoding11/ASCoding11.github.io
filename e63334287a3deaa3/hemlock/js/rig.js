@@ -114,7 +114,54 @@
   const EAT = P(0.04, 0.3, 0.17, 0, 0.9, 0.3, 0, 0.05);
   // winding a bandage round the other arm above the elbow (the shoulders turned a little toward it)
   const WRAP = P(-0.18, 0.06, 0.06, 0, 1, 0.2, 0.14, 0.1);
-  const PICK = P(0.2, -0.62, 0.36, 0, -0.9, 0.4, 0, 0.75, 0, { l: [-0.2, -0.3, 0.2], hd: 0.24, f: [0.1, -0.08, 0.02] });
+  // picking something up: down in a crouch with a hand to where it lay (pickAt, eased in and out with pickK). With
+  // empty hands the hand on its side reaches, the other braced on its knee (but the right, if it is to end up in the
+  // right hand: a weapon picked up comes up in it, lying along the ground as it is taken); with something already in
+  // the right hand, that is held up out of the way and the left hand reaches. How far down and over they go, and
+  // which way they turn, is fitted to where it lies (pickReach)
+  const PICK = P(0.16, -0.78, 0.42, 0.3, 0.81, 0.58, 0.12, 0.95, 0, { l: [-0.14, -0.1, 0.3], hd: 0.42, hz: -0.05, rl: 0.16, f: [0.12, -0.1, 0.04] });
+  const PICK_L = Float64Array.from(PICK); mirrorPose(PICK_L);
+  const PICK_GRAB = 0.14;      // (when the hand gets there and takes it)
+  // (held up and a little forward, not straight up, so it is lowered tip first in front on the way back to the stance
+  // instead of swinging out round the side: straight up is nearly the opposite of where it hangs)
+  const PICK_A = P(0.26, 0.02, 0.1, 0.12, 0.97, -0.21, -0.12, 0.85, 0, { l: [-0.16, -0.78, 0.42], hd: 0.36, hz: -0.05, rl: -0.16, f: [0.1, -0.12, 0.04] });
+  // (the wrist goes this far above what it takes, the fingers closing round it from there, and the shoulder is brought
+  // this near to that: a little short of the straight arm)
+  const PICK_UP = 0.085, PICK_ARM = (D.UA + D.FA) * 0.91;
+  // Fitting a pickup to where the thing lies (lr to the right of their feet, lf ahead of them, ly above them): the
+  // reaching shoulder (s: 1 the right, -1 the left) is brought where that arm gets to it, by the shallowest bend that
+  // does it if a crouch and a long reach can (searched over the lean, how far the hips drop and how far forward they
+  // go, the chest turned toward it and bent to the reaching side, as Rig.solve builds the chest); something well out of
+  // reach is taken at the end of the longest reach. Worked out once, as the pickup starts (crouch: how far they were
+  // crouching, which bends them too).
+  function pickReach(base, s, lr, lf, ly, crouch, out) {
+    out.set(base);
+    const ty = ly + PICK_UP, tw = clamp(Math.atan2(s * 0.12 - lr, Math.max(0.25, lf)) * 0.7, -0.6, 0.6), rl = s * clamp(0.1 + 0.3 * s * lr, 0.04, 0.3);
+    const ctw = Math.cos(tw), stw = Math.sin(tw), crl = Math.cos(rl), srl = Math.sin(rl), L = D.SPINE + D.SH_UP, W = s * D.SH_W;
+    let best = 1e9, bl = base[LN], bh = base[HD], bz = base[HZ];
+    for (let ln = 0.1; ln <= 1.36 - 0.3 * crouch; ln += 0.06) {
+      const l = ln + 0.3 * crouch, cl = Math.cos(l), sl = Math.sin(l);
+      // the chest's up and right (x to the right, y up, z ahead): leaned, turned, then tipped sideways
+      const ux = ctw * srl, uy = cl * crl - sl * stw * srl, uz = sl * crl + cl * stw * srl;
+      const rx = ctw * crl, ry = -sl * stw * crl - cl * srl, rz = cl * stw * crl - sl * srl;
+      const ox = ux * L + rx * W, oy = uy * L + ry * W, oz = uz * L + rz * W;
+      for (let hd = 0; hd <= 0.58 - 0.3 * crouch; hd += 0.035) {
+        const dx = lr - ox, dy = ty - (D.HIP - 0.3 * crouch - hd + oy);
+        for (let hz = -0.12; hz <= 0.26; hz += 0.038) {
+          const dz = lf - hz - oz, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          const cost = 12 * Math.max(0, d - PICK_ARM) + 0.3 * ln * ln + 0.8 * hd * hd + hz * hz + 3 * Math.max(0, -dz - 0.05);
+          if (cost < best) { best = cost; bl = ln; bh = hd; bz = hz; }
+        }
+      }
+    }
+    // (what the right hand holds upright, or a weapon being taken lying along the ground, keeps its angle however far
+    // the chest leans)
+    const dl = bl - base[LN], cd = Math.cos(dl), sd = Math.sin(dl), du = base[DU], df = base[DF];
+    out[DU] = du * cd + df * sd; out[DF] = df * cd - du * sd;
+    out[LN] = bl; out[HD] = bh; out[HZ] = bz; out[TW] = tw; out[RL] = rl;
+    return out;
+  }
+  Rig.pickReach = pickReach;
   // ---- the cuts. mir = thrown with the left hand (written as if right-handed, then mirrored)
   const CLIPS = Rig.CLIPS = {
     // sword: one hand for the quick cuts, both for the overhead
@@ -346,7 +393,7 @@
 
   // where a handle lies across a hand (body.js's SEAT, in hand units), from the hand's joint: the hand turns about its
   // forearm (GD, from the elbow) so the handle (dir) runs through the fist, as body.js's grip() turns it
-  const _s0 = V(), _s1 = V(), _s2 = V(), _up = V(), _eo = V();
+  const _s0 = V(), _s1 = V(), _s2 = V(), _up = V(), _eo = V(), _pk = V();
   // where an elbow is pushed to with the hand up at the mouth (s: 1 the leading arm, -1 the other), or with w = 1
   // reaching across the body to the other arm
   const upPole = (crP, cu, cf, s, w) => _up.copy(crP).multiplyScalar(s * (0.2 + 0.3 * w)).addScaledVector(cu, -0.9 + 0.4 * w).addScaledVector(cf, 0.35 + 0.35 * w);
@@ -393,7 +440,8 @@
       if (a.type === 'throw' && a.t > (a.w || 0) && !c.item) tR = H.open;
       const eh = Rig.eatHand(c);
       if (eh > 0) tL = H.hold; else if ((a.type === 'eat' || a.type === 'use') && !inR) tR = H.hold;
-      if (a.type === 'pickup' && !inR) tR = a.t < 0.25 ? H.open : H.hold;
+      // (the hand that reaches for something opens on the way down and closes round it at the bottom)
+      if (a.type === 'pickup') { const sh = a.t < PICK_GRAB ? H.open : H.hold; if (c.pickL) tL = sh; else if (!inR) tR = sh; }
       if (c.swapT < SWAP * SW_GRAB) tR = H.open;           // reaching for a carried weapon
     }
     const kR = 1 - Math.exp(-(tR === H.relax || tR === H.limp ? 7 : 18) * dt), kL = 1 - Math.exp(-(tL === H.relax || tL === H.limp ? 7 : 18) * dt);
@@ -514,6 +562,15 @@
     const acting = clipDriven || a.type === 'guard' || a.type === 'stagger' || a.type === 'draw';
     if (a.type === 'guard') { guardAim(c); c.gS = damp(c.gS, _ga[0], 16, dt); c.gH = damp(c.gH, _ga[1], 16, dt); }
     else { c.gS = damp(c.gS, 0, 10, dt); c.gH = damp(c.gH, 0, 10, dt); }
+    // picking something up: which hand (pickL: the left), where to (somewhere just in front if it isn't known where it
+    // lay), and how far down and over to get there (pickP; see PICK)
+    if (a.type === 'pickup' && c.pickSeq !== a.seq) {
+      const armed = a.armed != null ? !!a.armed : cls !== 'fist', sd = armed ? -0.1 : 0.1;
+      const at = a.at || [c.pos.x + F.x * 0.45 + R.x * sd, c.pos.y, c.pos.z + F.z * 0.45 + R.z * sd], dx = at[0] - c.pos.x, dz = at[2] - c.pos.z, lr = dx * R.x + dz * R.z;
+      c.pickSeq = a.seq; c.pickAt = at; c.pickL = armed || (!a.inHand && lr < -0.06);
+      pickReach(armed ? PICK_A : c.pickL ? PICK_L : PICK, c.pickL ? -1 : 1, lr, dx * F.x + dz * F.z, at[1] - c.pos.y, c.crouchK, c.pickP || (c.pickP = new Float64Array(NP)));
+    }
+    c.pickK = damp(c.pickK || 0, a.type === 'pickup' ? 1 : 0, a.type === 'pickup' ? 28 : 13, dt);
     if (clipDriven) {
       if (a.t < 0.09 && a.type !== 'recoil') mix(a.from, tmpPose, smooth(0, 0.09, a.t), up); else up.set(tmpPose);
     } else {
@@ -521,7 +578,8 @@
       if (a.type === 'guard') { tp = guardPose(c, cls, tmpPose); rate = 24; }
       else if (a.type === 'stagger') { tp = STAGGER; rate = 12; }
       else if (a.type === 'eat' || a.type === 'use') { tp = eh > 0 ? IDLE[cls] || IDLE.item : wrap ? WRAP : EAT; rate = 10; }
-      else if (a.type === 'pickup') { tp = PICK; rate = 16; }
+      else if (a.type === 'pickup') { tp = c.pickP || PICK; rate = 24; }
+      else if (c.pickK > 0.02) rate = 13 - 5 * c.pickK;     // (getting up again from a pickup: down quickly, up less so)
       tgt.set(tp);
       if (a.type === 'eat' || a.type === 'use') {
         // food bobs at the mouth; a bandage goes round and round the arm
@@ -867,6 +925,7 @@
     const airA = c.alive ? c.airK * (1 - c.combatK) : 0;
     hand.copy(J.chest).addScaledVector(crP, up[HR] + (0.07 * airA - pumpI(-sg)) * swk + 0.03 * snk).addScaledVector(cu, hu2 + (pumpU(-sg) + 0.14 * airA) * swk + 0.1 * snk).addScaledVector(cf, hf2 + (0.05 * airA - armSw) * swk + 0.15 * snk);
     if (c.kickK > 0.001) hand.addScaledVector(c.kick, c.kickK);
+    if (c.pickAt && !c.pickL && c.pickK > 0.01) hand.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
     // (sneaking, a weapon in hand is carried flatter, pointing ahead: crouched that low, a sword's tip or a spear's butt
     // would otherwise drag on the ground; a bow stays upright)
     dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).addScaledVector(F, cls === 'bow' ? 0 : 0.9 * snk).normalize();
@@ -985,6 +1044,7 @@
         tg.copy(_sh).sub(seatAt(_s0.subVectors(haS, elS).normalize(), c.sheathDir, 1, c.look ? c.look.hand : 1, _s1));
         t3.lerp(tg, c.sheathK);
       }
+      if (c.pickAt && c.pickL && c.pickK > 0.01) t3.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
       const limpL = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
       if (limpL > 0) { t2.copy(shS).addScaledVector(crP, -ar).addScaledVector(cu, au).addScaledVector(cf, af); t3.lerp(t2, limpL); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2 + Math.PI); t3.copy(shS).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, -0.12 - 0.1 * Math.cos(c.animT * 4.2 + Math.PI)).addScaledVector(cf, 0.12); }
@@ -1034,7 +1094,7 @@
       scene.add(im);
     }
   };
-  const _mm = new THREE.Matrix4(), _x = V(), _y = V(), _z = V(), _c0 = V(), _c1 = V(), _c2 = V(), _c3 = V(), _off = V();
+  const _mm = new THREE.Matrix4(), _x = V(), _y = V(), _z = V(), _c0 = V(), _c1 = V(), _c2 = V(), _c3 = V(), _off = V(), _pq = new THREE.Quaternion();
   // the quiver's: its line and two ways square to it; an arrow's inner and outer ends, its own line and two ways square to that
   const _qa = V(), _q1 = V(), _q2 = V(), _qi = V(), _qo = V(), _qd = V(), _qp = V(), _qq = V();
   // where the arrows stand in the quiver's mouth (across it, and how much further out each stands)
@@ -1128,10 +1188,23 @@
       }
       _lo = false;
     }
+    // ---- something being picked up (match.js take): drawn where it lay until the hand gets to it, then, if it isn't
+    // what is now in the right hand (drawn below), something small in the hand that took it as it comes up
+    const pa = c.act, pk = pa.type === 'pickup' && pa.at && pa.at.length === 7 && pa.got ? pa : null, got = pk && pk.t >= PICK_GRAB;
+    if (pk && !got) HK.Items.drawLying(pk.got, _c0.set(pk.at[0], pk.at[1], pk.at[2]), _pq.set(pk.at[3], pk.at[4], pk.at[5], pk.at[6]));
+    if (got && !pk.inHand && c.lieK < 0.9 && HK.ITEMS[pk.got].kind !== 'weapon' && HK.ITEMS[pk.got].kind !== 'pack') {
+      const sg = c.pickL ? 1 : -1, S = c.look ? c.look.hand : 1, e = HK.Body.handBone(b, sg).elements;
+      _x.set(e[0], e[1], e[2]).multiplyScalar(sg).normalize(); _y.set(-e[4], -e[5], -e[6]).normalize(); _z.crossVectors(_x, _y);
+      HK.Body.handAt(b, sg, HK.Body.HOLDAT, S, _c2);
+      _c0.copy(sg < 0 ? c.J.haR : c.J.haL).add(_c2).add(_off);
+      _mm.makeBasis(_x, _y, _z).setPosition(_c0);
+      HK.Items.drawAt(pk.got, _mm);
+    }
     // ---- what they are holding
-    // (while the hand is still reaching for it, it is drawn where it was carried instead: see SWAP)
+    // (while the hand is still reaching for it, it is drawn where it was carried instead: see SWAP; and something just
+    // picked up into it is still lying on the ground until the hand gets there)
     const reaching = c.swapT < SWAP * SW_GRAB;
-    if (c.item && c.lieK < 0.9 && !reaching) {
+    if (c.item && c.lieK < 0.9 && !reaching && !(pk && !got && pk.inHand)) {
       const wp = c.wp, I = HK.Items, J = c.J, S = c.look ? c.look.hand : 1;
       // across the palm of the hand that holds it, where the fingers close round it (body.js's SEAT)
       const R2 = wp.pos.distanceToSquared(J.haR) < 1e-6, L2 = !R2 && wp.pos.distanceToSquared(J.haL) < 1e-6;

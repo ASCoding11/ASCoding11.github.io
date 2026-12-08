@@ -344,6 +344,8 @@
       if (type === 'recoil') C.recoil(c, f[12] / 1000, !!(f[9] & 2));
       else c.act = { type, t: 0, clip, heavy: !!(f[9] & 1), w: f[10] / 1000, r: f[11] / 1000, rc: f[12] / 1000, dur: f[12] / 1000, from: new Float64Array(c.up), hit: [], what: f[16] >= 0 ? Items.TYPES[f[16]] : undefined };
       c.act.seq = f[6]; c.act.t0 = f[7]; c.actSeq = f[6];
+      const pn = c.pickNet;
+      if (type === 'pickup' && pn && HK.now() - pn.T < 1500) { c.act.at = pn.at; c.act.got = pn.got; c.act.armed = pn.armed; c.act.inHand = !pn.armed && item === pn.got; c.pickNet = null; }
     }
     c.drawK = f[13] / 100; c.arrowsN = f[14]; c.kills = f[15]; c.carry = f[17] | 0;
   }
@@ -388,7 +390,7 @@
       }
       case 'rs': { const it = Items.get(e[2]); if (it && !it.mine) { it.pos.set(e[3], e[4], e[5]); it.quat.set(e[6], e[7], e[8], e[9]); it.vel.set(0, 0, 0); it.ang.set(0, 0, 0); it.state = 0; } break; }
       case 'pk': if (M.isHost) M.grant(M.byId(e[3]), e[2]); break;
-      case 'gr': { Items.remove(e[2]); const c = M.byId(e[3]); if (c && c.owned) M.take(c, e[4], e[5]); break; }
+      case 'gr': { const it = Items.get(e[2]), at = it && M.lying(it); Items.remove(e[2]); const c = M.byId(e[3]); if (c && c.owned) M.take(c, e[4], e[5], at); else M.seenTake(c, e[4], at); break; }
       case 'ar': C.ghostArrow(e[2], null, e[3], e[4], e[5], e[6], e[7], e[8]); break;
       case 'zp': HK.Arena.mark(e[2], +e[3], +e[4], +e[5]); break;      // a bolt or a vent aimed at somebody (arena.js)
     }
