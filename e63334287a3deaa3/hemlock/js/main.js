@@ -41,7 +41,7 @@
     if (ql === 'auto') ql = autoQ();
     if (ql !== G.coverQ) { G.coverQ = ql; HK.Cover.build(scene, ql); }
     W.lodNear = ql === 'low' ? 62 : ql === 'high' ? 112 : 88;
-    W.treeDetail(ql !== 'low'); W.waterDetail(ql !== 'low'); HK.Body.dirtDetail(ql !== 'low');
+    W.treeDetail(ql !== 'low'); W.waterDetail(ql !== 'low'); HK.Body.dirtDetail(ql !== 'low'); HK.Body.clothDetail(ql !== 'low'); W.litterDetail(ql === 'low' ? 0 : ql === 'high' ? 2 : 1); W.rockDetail(ql === 'low' ? 1 : 2); W.contactShade(ql !== 'low');
     HK.Body.hiDist = ql === 'low' ? 9 : ql === 'high' ? 26 : 16;
   };
   function resize() {
@@ -259,7 +259,7 @@
     if (me && me.owned) {
       readInput(me);
       // footsteps
-      if (me.grounded && !me.climb && me.moveAmt > 0.5 && Math.floor(me.gait / Math.PI) !== stepPh) { stepPh = Math.floor(me.gait / Math.PI); HK.Sfx.play(W.waterDepth(me.pos.x, me.pos.z) > 0.06 ? 'splash' : 'step', null, 0, 0, me.crouch ? 0.5 : 1); }
+      if (me.grounded && !me.climb && me.moveAmt > 0.5 && Math.floor(me.gait / Math.PI - 0.5) !== stepPh) { stepPh = Math.floor(me.gait / Math.PI - 0.5); HK.Sfx.play(W.stepSound(me.pos.x, me.pos.z), null, 0, 0, me.crouch ? 0.5 : 1); }
     }
     M.step(dt);
     HK.FX.step(dt);
@@ -453,9 +453,10 @@
     const menu = M.phase === 'menu';
     HK.Sky.update(menu ? 45 : Math.max(0, M.time()), camera.position);
     HK.Arena.draw(camera.position, dt);
+    HK.FX.fogView(menu ? null : M.zone, camera.position);
     const now = performance.now() / 1000;
     W.stepBushes(dt, now);
-    W.update(camera.position, HK.Sky.fogFar, now);
+    W.update(camera.position, HK.Sky.fogFar, now, camera.quaternion);
     HK.Cover.update(camera.position, now);
     HK.Items.beginDraw();
     HK.Rig.draw(menu ? previewChars(dt) : M.chars, M.animals, camera.position, alpha);

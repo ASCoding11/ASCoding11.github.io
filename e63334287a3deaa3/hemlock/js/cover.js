@@ -5,8 +5,8 @@
  * slots that fall off one edge of the patch are reused for the cells that come into view on the other, so only a row
  * or two is re-placed per step and nothing is ever created or destroyed. What grows in a cell (and whether anything
  * does) comes from a hash of the cell, so the same meadow is there every time you walk back.
- * Blades sway in the wind and shrink away toward the edge of the patch (done in the vertex shader), so there is no
- * hard line where the grass stops. Where a wildfire has passed they are burnt down to black stubble (same shader). Purely decoration: nothing here affects play, and the Fast graphics setting skips it.
+ * Blades sway in the wind and shrink away toward the edge of the patch, each at a distance of its own (done in the
+ * vertex shader), so the grass thins out rather than stopping along a line. Where a wildfire has passed they are burnt down to black stubble, and where a flood has been they lie flat (same shader). Purely decoration: nothing here affects play, and the Fast graphics setting skips it.
  */
 (function () {
   'use strict';
@@ -22,12 +22,17 @@
     const uR = { value: radius };
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uTime = uTime; sh.uniforms.uR = uR;
-      Object.assign(sh.uniforms, W.burnU, W.galeU);
-      sh.vertexShader = 'uniform float uTime;\nuniform float uR;\n' + W.BURN_GLSL + '\n' + W.GALE_GLSL + '\n' + sh.vertexShader.replace('#include <begin_vertex>', [
+      Object.assign(sh.uniforms, W.burnU, W.galeU, W.wetU, { uLitN: W.litU.uLitN, uMdWind: W.litU.uMdWind });
+      sh.vertexShader = 'uniform float uTime;\nuniform float uR;\n' + W.BURN_GLSL + '\n' + W.GALE_GLSL + '\n' + W.WET_GLSL + '\n' + W.GUST_GLSL + '\n' + sh.vertexShader.replace('#include <begin_vertex>', [
         '#include <begin_vertex>',
         '#ifdef USE_INSTANCING',
         '  vec3 ip = vec3(instanceMatrix[3].x, instanceMatrix[3].y, instanceMatrix[3].z);',
-        '  float fade = 1.0 - smoothstep(uR * 0.68, uR, distance(ip.xz, cameraPosition.xz));',
+        // each blade (or flower, or fern) goes at a distance of its own, from 0.4 of the patch's radius out to its edge,
+        // so the cover thins out over the outer half rather than all of it shrinking away along one line; and as it
+        // goes it takes the ground's own shade (a blade is lighter than the ground it grows from, most of all its tip)
+        '  float hr = fract(sin(dot(floor(ip.xz * 16.0), vec2(12.9898, 78.233))) * 43758.5453);',
+        '  float fade = 1.0 - smoothstep(uR * (0.4 + 0.5 * hr), uR * (0.5 + 0.5 * hr), distance(ip.xz, cameraPosition.xz));',
+        '  vColor.rgb *= mix(0.8, 1.0, fade);',
         '  float hh = max(position.y, 0.0);',
         // where a wildfire has been (world.js): burnt down to black stubble
         '  float burnt = burnAt(ip.xz).x;',
@@ -36,8 +41,28 @@
         '  transformed.y *= fade;',
         '  transformed.x += sin(uTime * 1.9 + ip.x * 0.35 + ip.z * 0.27) * ' + sway.toFixed(3) + ' * hh * hh;',
         '  transformed.z += cos(uTime * 1.4 + ip.x * 0.21 - ip.z * 0.33) * ' + (sway * 0.7).toFixed(3) + ' * hh * hh;',
+        // a gust going through (the same as the meadow's, world.js: W.GUST_GLSL) lightens it and leans it over the way
+        // the wind blows
+        '  { float gu = hkGust(ip.xz); vColor.rgb *= 1.0 + 0.16 * gu; mat3 gm = mat3(instanceMatrix);',
+        '    transformed += transpose(gm) * vec3(-0.79, 0.0, -0.61) * gu * ' + (sway * 1.3).toFixed(3) + ' * hh * hh / dot(gm[0], gm[0]); }',
         // flattened by a gale (arena.js)
         '  { mat3 gm = mat3(instanceMatrix); vec2 gw = uGaleD * galeAt(ip.xz) * ' + (sway * 2.4).toFixed(3) + ' * hh * hh; transformed += transpose(gm) * vec3(gw.x, 0.0, gw.y) / dot(gm[0], gm[0]); }',
+        // laid flat where a flood has been (world.js, W.setWet), pointing the way the water drained, and dulled by silt
+        '  { float fk = 0.0; vec2 fv = vec2(0.0);',
+        '    for (int i = 0; i < 2; i++) {',
+        '      if (uWetA[i].z <= 0.0) continue;',
+        '      vec2 fd = uWetA[i].xy - ip.xz; float fl = length(fd);',
+        '      if (fl > uWetA[i].z) continue;',
+        '      float k = uWetB[i].w * (0.45 + 0.55 * uWetB[i].y) * (1.0 - smoothstep(uWetA[i].w - 0.3, uWetA[i].w + 0.02, ip.y)) * (1.0 - smoothstep(uWetA[i].z - 5.0, uWetA[i].z, fl));',
+        '      if (k > fk) { fk = k; fv = fd / max(fl, 0.01); }',
+        '    }',
+        '    if (fk > 0.0) {',
+        '      mat3 gm = mat3(instanceMatrix);',
+        '      transformed += transpose(gm) * vec3(fv.x, 0.0, fv.y) * hh * 1.1 * fk / dot(gm[0], gm[0]);',
+        '      transformed.y *= 1.0 - 0.72 * fk;',
+        '      vColor.rgb = mix(vColor.rgb, vec3(dot(vColor.rgb, vec3(0.3, 0.5, 0.2))) * vec3(1.05, 0.98, 0.82), 0.45 * fk);',
+        '    }',
+        '  }',
         '#endif'].join('\n'));
       // both faces of a blade are lit from above (three.js would otherwise flip the normal on the back and darken it)
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n  normal = normalize(vNormal);');
@@ -121,7 +146,7 @@
   // can something grow at (x, z)? returns how wooded it is (0 open .. 1 deep forest), or -1 for bare ground
   function ground(x, z) {
     const h = W.h(x, z), d = Math.hypot(x, z);
-    if (h < 0.4 || d < 7.2 || d > 318 || h > 30) return -1;
+    if (h < 0.4 || d < 7.2 || d > 314 || h > 30) return -1;
     if (d > 22.5 && d < 25.5) for (const m of W.marks) if (Math.abs(m.x - x) < 1.1 && Math.abs(m.z - z) < 1.1) return -1;   // not through the starting stones
     if (W.normal(x, z, _n).y < 0.82) return -1;
     return W.forest(x, z);
@@ -132,7 +157,8 @@
     const hi = quality === 'high';
     layers.push(new Layer(scene, { geo: grassGeo(), n: hi ? 110 : 76, cell: hi ? 0.66 : 0.78, sway: 0.5, seed: 40, place(x, z, r1, r2, c) {
       const f = ground(x, z);
-      if (f < 0 || r1 > 1 - f * 0.72) return 0;
+      // (thinner where fallen leaves lie thick under the trees)
+      if (f < 0 || r1 > (1 - f * 0.72) * (1 - 0.6 * W.litterAt(x, z))) return 0;
       // the trodden ring round the starting stones is thin
       const d = Math.hypot(x, z);
       if (d < 30 && r2 > (d - 7) / 30) return 0;

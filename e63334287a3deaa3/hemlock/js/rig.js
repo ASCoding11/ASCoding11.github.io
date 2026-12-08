@@ -23,9 +23,9 @@
   const Rig = HK.Rig = {};
   const V = () => new THREE.Vector3();
   const D = Rig.DIM = { HIP: 0.985, SPINE: 0.31, SH_UP: 0.2, SH_W: 0.185, NECK: 0.27, HEAD: 0.125, UA: 0.285, FA: 0.265, TH: 0.445, SHIN: 0.44, HIPW: 0.095, ANKLE: 0.07 };
-  const LEG2 = Math.pow((D.TH + D.SHIN) * 0.985, 2), ARM = (D.UA + D.FA) * 0.985;
+  const ARM = (D.UA + D.FA) * 0.985;
   // ---- what the numbers of a pose are
-  const NP = Rig.NP = 21;
+  const NP = Rig.NP = 22;
   const HR = 0, HU = 1, HF = 2,       // weapon hand: right, up, forward
     DR = 3, DU = 4, DF = 5,           // which way the blade points
     TW = 6, LN = 7, ED = 8,           // chest twist (+ to the left), forward lean, which way the edge faces (0 down the swing, +-1 sideways)
@@ -33,9 +33,10 @@
     LG = 12, GS = 13,                 // 1 = the other hand is on the weapon, GS metres along it from the weapon hand
     HY = 14, HZ = 15, HD = 16,        // pelvis: turned (+ to the left), shifted forward, dropped
     FL = 17, FR = 18, SW = 19,        // feet: how far forward the left and the right want to be, and how much wider apart
-    RL = 20;                          // chest tipped sideways (+ to the right)
+    RL = 20,                          // chest tipped sideways (+ to the right)
+    EO = 21;                          // weapon arm's elbow: 0 down and back as usual, 1 out to the side at shoulder height (a hook)
   // x (optional): l = [right, up, forward] the free hand; g = other hand on the weapon, that far along it;
-  // hy, hz, hd = pelvis; f = [left foot forward, right foot forward, extra half width]; rl = tip
+  // hy, hz, hd = pelvis; f = [left foot forward, right foot forward, extra half width]; rl = tip; eo = elbow out
   const P = (hr, hu, hf, dr, du, df, tw, ln, e, x) => {
     const p = new Float64Array(NP);
     p[HR] = hr; p[HU] = hu; p[HF] = hf; p[DR] = dr; p[DU] = du; p[DF] = df; p[TW] = tw || 0; p[LN] = ln || 0; p[ED] = e || 0;
@@ -43,7 +44,7 @@
     if (x) {
       if (x.l) { p[LR] = x.l[0]; p[LU] = x.l[1]; p[LF] = x.l[2]; }
       if (x.g != null) { p[LG] = 1; p[GS] = x.g; }
-      p[HY] = x.hy || 0; p[HZ] = x.hz || 0; p[HD] = x.hd || 0; p[RL] = x.rl || 0;
+      p[HY] = x.hy || 0; p[HZ] = x.hz || 0; p[HD] = x.hd || 0; p[RL] = x.rl || 0; p[EO] = x.eo || 0;
       if (x.f) { p[FL] = x.f[0]; p[FR] = x.f[1]; p[SW] = x.f[2] || 0; }
     }
     return p;
@@ -71,7 +72,7 @@
     fist: P(0.13, 0.14, 0.2, 0, 0.3, 1, -0.35, 0.15, 0, { l: [-0.1, 0.16, 0.33], f: SL, hy: -0.3, hz: -0.02, hd: 0.03 }),
     knife: P(0.14, 0.0, 0.34, -0.2, 0.55, 0.8, 0.25, 0.18, 0, { l: [-0.2, 0.06, 0.22], f: SR, hy: 0.3, hz: -0.02, hd: 0.04 }),
     sword: P(0.18, -0.08, 0.32, -0.22, 0.78, 0.58, 0.2, 0.13, 0, { l: [-0.24, -0.1, 0.1], f: SR, hy: 0.25, hz: -0.02, hd: 0.03 }),
-    axe: P(0.04, 0.12, 0.18, 0.42, 0.8, -0.42, -0.3, 0.13, 0, { g: -0.3, f: SL, hy: -0.3, hz: -0.02, hd: 0.03 }),
+    axe: P(0.04, 0.12, 0.18, 0.42, 0.8, -0.42, -0.3, 0.13, 0, { g: -0.28, f: SL, hy: -0.3, hz: -0.02, hd: 0.03 }),
     spear: B(0.2, -0.08, -0.12, 0, 0.1, 1, -0.6, 0.13, 0, { g: 0.46, f: SL, hy: -0.45, hz: -0.02, hd: 0.04 }),
     bow: P(0.2, -0.12, 0.2, -0.2, 0.9, 0.38, 0, 0.1, 0, { l: [-0.2, -0.12, 0.14], f: SL, hy: -0.2, hz: -0.02, hd: 0.02 }),
     item: P(0.2, -0.1, 0.22, 0, 1, 0.1, -0.3, 0.12, 0, { l: [-0.1, 0.16, 0.33], f: SL, hy: -0.3, hz: -0.02, hd: 0.02 })
@@ -79,18 +80,32 @@
   const CARRY = {   // sprinting: weapon held low and back in one hand
     knife: P(0.27, -0.3, 0.0, 0.1, -0.4, 0.9), sword: P(0.28, -0.3, -0.02, 0.15, -0.45, 0.88), axe: P(0.27, -0.28, 0.0, 0.1, 0.2, 0.97), spear: P(0.27, -0.24, 0.0, 0, 0.12, 1)
   };
-  // ---- guards: the ordinary one, and one held high against a blow coming down (they also shift to the side a cut comes from)
+  // ---- guards: the ordinary one, one held high against a blow coming down, and for the weapons one each side, against
+  // a cut from the right (r) and from the left (l): the weapon upright on that side and leaning a little into the cut,
+  // the chest turned to meet it (fists and a bow just shift across toward the cut: see guardPose). The hands are kept
+  // out of the way of the blow: a cut comes in at about shoulder height and an overhead a little left of the middle, so
+  // a sword or axe is held below a cut with the blade or haft standing up into it, the spear with its hands above and
+  // below, and up high the hands are either side of the line a blow comes down. The axe's lower hand is at the knob on
+  // the end of the haft (0.27 below the other; past -0.3 it would be holding air), or up by the head for the high one.
   const GUARD = {
     fist: { mid: P(0.11, 0.2, 0.24, 0, 1, 0.2, -0.12, 0.18, 0, { l: [-0.11, 0.2, 0.26], f: SL, hy: -0.25, hz: -0.03, hd: 0.05 }),
       high: P(0.07, 0.37, 0.22, 0, 1, 0.2, -0.1, 0.13, 0, { l: [-0.07, 0.37, 0.24], f: SL, hy: -0.25, hz: -0.03, hd: 0.07 }) },
     knife: { mid: P(0.1, 0.06, 0.36, -0.55, 0.8, 0.2, 0.15, 0.17, 0, { l: [-0.12, 0.14, 0.3], f: SR, hy: 0.25, hz: -0.03, hd: 0.05 }),
-      high: P(0.08, 0.31, 0.3, -0.9, 0.35, 0.2, 0.1, 0.12, 0, { l: [-0.1, 0.3, 0.28], f: SR, hy: 0.25, hz: -0.03, hd: 0.07 }) },
+      high: P(0.08, 0.31, 0.3, -0.9, 0.35, 0.2, 0.1, 0.12, 0, { l: [-0.1, 0.3, 0.28], f: SR, hy: 0.25, hz: -0.03, hd: 0.07 }),
+      r: B(0.21, 0.02, 0.32, 0.25, 0.9, 0.3, -0.15, 0.15, 0, { l: [-0.12, 0.12, 0.28], f: SR, hy: 0.15, hz: -0.03, hd: 0.05 }),
+      l: B(-0.08, 0.04, 0.34, -0.45, 0.85, 0.3, 0.3, 0.15, 0, { l: [-0.26, 0.1, 0.22], f: SR, hy: 0.3, hz: -0.03, hd: 0.05 }) },
     sword: { mid: P(0.1, -0.04, 0.38, -0.5, 0.82, 0.26, 0, 0.15, 0, { g: -0.11, f: SR, hy: 0.2, hz: -0.03, hd: 0.05 }),
-      high: P(-0.02, 0.33, 0.3, 0.95, 0.24, 0.14, 0, 0.1, 0, { g: -0.11, f: SR, hy: 0.2, hz: -0.03, hd: 0.07 }) },
-    axe: { mid: P(0.2, 0.18, 0.34, 0.6, 0.7, 0.2, -0.1, 0.15, 0, { g: -0.45, f: SL, hy: -0.25, hz: -0.03, hd: 0.05 }),
-      high: P(0.28, 0.4, 0.26, 1, 0.1, 0.05, -0.05, 0.1, 0, { g: -0.5, f: SL, hy: -0.25, hz: -0.03, hd: 0.07 }) },
+      high: P(0.1, 0.33, 0.3, -0.92, 0.3, 0.2, 0, 0.1, 0, { g: -0.11, f: SR, hy: 0.2, hz: -0.03, hd: 0.07 }),
+      r: B(0.24, -0.06, 0.3, 0.2, 0.95, 0.22, -0.25, 0.12, 0, { g: -0.11, f: SR, hy: 0.05, hz: -0.03, hd: 0.06 }),
+      l: B(-0.12, -0.06, 0.34, -0.25, 0.95, 0.2, 0.3, 0.12, 0, { g: -0.11, f: SR, hy: 0.3, hz: -0.03, hd: 0.06 }) },
+    axe: { mid: P(0.2, 0.18, 0.34, 0.6, 0.7, 0.2, -0.1, 0.15, 0, { g: -0.27, f: SL, hy: -0.25, hz: -0.03, hd: 0.05 }),
+      high: P(0.2, 0.4, 0.26, -1, 0.1, 0.05, -0.05, 0.1, 0, { g: 0.42, f: SL, hy: -0.25, hz: -0.03, hd: 0.07 }),
+      r: B(0.24, -0.04, 0.3, 0.18, 0.95, 0.22, -0.2, 0.12, 0, { g: -0.27, f: SL, hy: -0.3, hz: -0.03, hd: 0.06 }),
+      l: B(-0.08, -0.02, 0.32, -0.22, 0.95, 0.2, 0.3, 0.12, 0, { g: -0.27, f: SL, hy: -0.05, hz: -0.03, hd: 0.06 }) },
     spear: { mid: P(0.24, -0.12, 0.26, -0.72, 0.66, 0.2, 0, 0.15, 0, { g: 0.5, f: SL, hy: -0.25, hz: -0.03, hd: 0.05 }),
-      high: P(0.3, 0.38, 0.28, -1, 0.08, 0.06, 0, 0.1, 0, { g: 0.5, f: SL, hy: -0.25, hz: -0.03, hd: 0.07 }) },
+      high: P(0.3, 0.38, 0.28, -1, 0.08, 0.06, 0, 0.1, 0, { g: 0.6, f: SL, hy: -0.25, hz: -0.03, hd: 0.07 }),
+      r: B(0.24, -0.12, 0.28, 0.06, 0.97, 0.2, -0.2, 0.12, 0, { g: 0.62, f: SL, hy: -0.35, hz: -0.03, hd: 0.06 }),
+      l: B(0.02, -0.12, 0.3, -0.4, 0.9, 0.15, 0.25, 0.12, 0, { g: 0.62, f: SL, hy: -0.1, hz: -0.03, hd: 0.06 }) },
     bow: { mid: P(0.16, 0.05, 0.36, -0.3, 0.9, 0.2, 0, 0.15, 0, { l: [-0.12, 0.1, 0.3], f: SL, hy: -0.2, hz: -0.03, hd: 0.04 }),
       high: P(0.2, 0.31, 0.3, -0.9, 0.3, 0.15, 0, 0.1, 0, { l: [-0.14, 0.32, 0.28], f: SL, hy: -0.2, hz: -0.03, hd: 0.06 }) }
   };
@@ -99,7 +114,54 @@
   const EAT = P(0.04, 0.3, 0.17, 0, 0.9, 0.3, 0, 0.05);
   // winding a bandage round the other arm above the elbow (the shoulders turned a little toward it)
   const WRAP = P(-0.18, 0.06, 0.06, 0, 1, 0.2, 0.14, 0.1);
-  const PICK = P(0.2, -0.62, 0.36, 0, -0.9, 0.4, 0, 0.75, 0, { l: [-0.2, -0.3, 0.2], hd: 0.24, f: [0.1, -0.08, 0.02] });
+  // picking something up: down in a crouch with a hand to where it lay (pickAt, eased in and out with pickK). With
+  // empty hands the hand on its side reaches, the other braced on its knee (but the right, if it is to end up in the
+  // right hand: a weapon picked up comes up in it, lying along the ground as it is taken); with something already in
+  // the right hand, that is held up out of the way and the left hand reaches. How far down and over they go, and
+  // which way they turn, is fitted to where it lies (pickReach)
+  const PICK = P(0.16, -0.78, 0.42, 0.3, 0.81, 0.58, 0.12, 0.95, 0, { l: [-0.14, -0.1, 0.3], hd: 0.42, hz: -0.05, rl: 0.16, f: [0.12, -0.1, 0.04] });
+  const PICK_L = Float64Array.from(PICK); mirrorPose(PICK_L);
+  const PICK_GRAB = 0.14;      // (when the hand gets there and takes it)
+  // (held up and a little forward, not straight up, so it is lowered tip first in front on the way back to the stance
+  // instead of swinging out round the side: straight up is nearly the opposite of where it hangs)
+  const PICK_A = P(0.26, 0.02, 0.1, 0.12, 0.97, -0.21, -0.12, 0.85, 0, { l: [-0.16, -0.78, 0.42], hd: 0.36, hz: -0.05, rl: -0.16, f: [0.1, -0.12, 0.04] });
+  // (the wrist goes this far above what it takes, the fingers closing round it from there, and the shoulder is brought
+  // this near to that: a little short of the straight arm)
+  const PICK_UP = 0.085, PICK_ARM = (D.UA + D.FA) * 0.91;
+  // Fitting a pickup to where the thing lies (lr to the right of their feet, lf ahead of them, ly above them): the
+  // reaching shoulder (s: 1 the right, -1 the left) is brought where that arm gets to it, by the shallowest bend that
+  // does it if a crouch and a long reach can (searched over the lean, how far the hips drop and how far forward they
+  // go, the chest turned toward it and bent to the reaching side, as Rig.solve builds the chest); something well out of
+  // reach is taken at the end of the longest reach. Worked out once, as the pickup starts (crouch: how far they were
+  // crouching, which bends them too).
+  function pickReach(base, s, lr, lf, ly, crouch, out) {
+    out.set(base);
+    const ty = ly + PICK_UP, tw = clamp(Math.atan2(s * 0.12 - lr, Math.max(0.25, lf)) * 0.7, -0.6, 0.6), rl = s * clamp(0.1 + 0.3 * s * lr, 0.04, 0.3);
+    const ctw = Math.cos(tw), stw = Math.sin(tw), crl = Math.cos(rl), srl = Math.sin(rl), L = D.SPINE + D.SH_UP, W = s * D.SH_W;
+    let best = 1e9, bl = base[LN], bh = base[HD], bz = base[HZ];
+    for (let ln = 0.1; ln <= 1.36 - 0.3 * crouch; ln += 0.06) {
+      const l = ln + 0.3 * crouch, cl = Math.cos(l), sl = Math.sin(l);
+      // the chest's up and right (x to the right, y up, z ahead): leaned, turned, then tipped sideways
+      const ux = ctw * srl, uy = cl * crl - sl * stw * srl, uz = sl * crl + cl * stw * srl;
+      const rx = ctw * crl, ry = -sl * stw * crl - cl * srl, rz = cl * stw * crl - sl * srl;
+      const ox = ux * L + rx * W, oy = uy * L + ry * W, oz = uz * L + rz * W;
+      for (let hd = 0; hd <= 0.58 - 0.3 * crouch; hd += 0.035) {
+        const dx = lr - ox, dy = ty - (D.HIP - 0.3 * crouch - hd + oy);
+        for (let hz = -0.12; hz <= 0.26; hz += 0.038) {
+          const dz = lf - hz - oz, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          const cost = 12 * Math.max(0, d - PICK_ARM) + 0.3 * ln * ln + 0.8 * hd * hd + hz * hz + 3 * Math.max(0, -dz - 0.05);
+          if (cost < best) { best = cost; bl = ln; bh = hd; bz = hz; }
+        }
+      }
+    }
+    // (what the right hand holds upright, or a weapon being taken lying along the ground, keeps its angle however far
+    // the chest leans)
+    const dl = bl - base[LN], cd = Math.cos(dl), sd = Math.sin(dl), du = base[DU], df = base[DF];
+    out[DU] = du * cd + df * sd; out[DF] = df * cd - du * sd;
+    out[LN] = bl; out[HD] = bh; out[HZ] = bz; out[TW] = tw; out[RL] = rl;
+    return out;
+  }
+  Rig.pickReach = pickReach;
   // ---- the cuts. mir = thrown with the left hand (written as if right-handed, then mirrored)
   const CLIPS = Rig.CLIPS = {
     // sword: one hand for the quick cuts, both for the overhead
@@ -116,13 +178,13 @@
       M: B(0.18, 0.05, 0.25, -0.08, 0.03, 1, 0, 0.12, 0, { l: [-0.18, 0.06, 0.16], f: SR, hy: 0.1, hz: 0.04, hd: 0.1 }),
       E: B(0.06, 0.1, 0.57, -0.03, 0, 1, 0.35, 0.2, 0, { l: [-0.3, 0.02, -0.1], f: [-0.45, 0.2, 0.03], hy: 0.4, hz: 0.08, hd: 0.06 }) },
     // axe: both hands, the lower one sliding up the haft as the head comes round
-    diagR: { W: P(0.4, 0.46, -0.1, 0.55, 0.7, -0.45, -0.6, -0.05, 1, { g: -0.34, f: SL, hy: -0.45, hz: -0.07, hd: 0.03, rl: -0.08 }),
+    diagR: { W: P(0.4, 0.46, -0.1, 0.55, 0.7, -0.45, -0.6, -0.05, 1, { g: -0.28, f: SL, hy: -0.45, hz: -0.07, hd: 0.03, rl: -0.08 }),
       M: P(0.2, 0.22, 0.5, 0.05, 0.35, 0.94, 0, 0.08, 1, { g: -0.24, f: SL, hy: 0.1, hz: 0.05, hd: 0.09 }),
       E: P(-0.22, -0.18, 0.36, -0.75, -0.45, 0.48, 0.6, 0.22, 1, { g: -0.16, f: SL, hy: 0.55, hz: 0.12, hd: 0.14, rl: 0.1 }) },
-    diagL: { W: P(-0.2, 0.44, 0.14, -0.7, 0.66, -0.25, 0.55, -0.03, -1, { g: -0.3, f: SL, hy: 0.4, hz: -0.05, hd: 0.03, rl: 0.08 }),
+    diagL: { W: P(-0.2, 0.44, 0.14, -0.7, 0.66, -0.25, 0.55, -0.03, -1, { g: -0.28, f: SL, hy: 0.4, hz: -0.05, hd: 0.03, rl: 0.08 }),
       M: P(0.16, 0.22, 0.5, 0, 0.3, 0.95, 0, 0.08, -1, { g: -0.22, f: SL, hy: -0.05, hz: 0.05, hd: 0.09 }),
       E: P(0.32, -0.17, 0.26, 0.8, -0.42, 0.42, -0.7, 0.2, -1, { g: -0.16, f: SL, hy: -0.5, hz: 0.1, hd: 0.13, rl: -0.1 }) },
-    chop: { W: P(0.1, 0.5, -0.1, 0.0, 0.25, -0.97, -0.1, -0.22, 0, { g: -0.32, f: [0.14, -0.12, 0.07], hz: -0.06, hd: -0.03 }),
+    chop: { W: P(0.1, 0.5, -0.1, 0.0, 0.25, -0.97, -0.1, -0.22, 0, { g: -0.28, f: [0.14, -0.12, 0.07], hz: -0.06, hd: -0.03 }),
       M: P(0.1, 0.46, 0.3, 0, 0.8, 0.6, 0, 0.05, 0, { g: -0.24, f: [0.14, -0.12, 0.07], hz: 0.04, hd: 0.04 }),
       E: P(0.04, -0.12, 0.42, 0, -0.6, 0.8, 0.05, 0.4, 0, { g: -0.16, f: [0.2, -0.4, 0.07], hz: 0.08, hd: 0.14 }) },
     // knife: quick, close, the empty hand out in front
@@ -150,17 +212,17 @@
       E: B(0.0, 0.04, 0.4, 0, 0.06, 1, -0.2, 0.34, 0, { g: 0.12, f: [0.24, -0.5, 0.03], hy: -0.05, hz: 0.12, hd: 0.08 }) },
     // fists: a jab with the leading hand, a straight right behind it, a hook, and a big swing
     jabL: { mir: 1, W: B(0.11, 0.17, 0.26, 0, 0.3, 1, 0.3, 0.12, 0, { l: [-0.17, 0.15, 0.14], f: SR, hy: 0.3, hd: 0.05 }),
-      M: B(0.05, 0.18, 0.46, 0, 0.3, 1, 0.45, 0.13, 0, { l: [-0.17, 0.15, 0.14], f: SR, hy: 0.35, hz: 0.03, hd: 0.05 }),
-      E: B(0.0, 0.19, 0.62, 0, 0.3, 1, 0.6, 0.15, 0, { l: [-0.16, 0.15, 0.14], f: SR, hy: 0.4, hz: 0.07, hd: 0.06 }) },
+      M: B(0.05, 0.18, 0.46, 0, 0.3, 1, 0.45, 0.19, 0, { l: [-0.17, 0.15, 0.14], f: SR, hy: 0.35, hz: 0.04, hd: 0.05, rl: -0.03 }),
+      E: B(0.0, 0.19, 0.62, 0, 0.3, 1, 0.6, 0.25, 0, { l: [-0.16, 0.15, 0.14], f: SR, hy: 0.4, hz: 0.08, hd: 0.07, rl: -0.06 }) },
     cross: { W: B(0.2, 0.15, 0.06, 0, 0.3, 1, -0.55, 0.08, 0, { l: [0.0, 0.17, 0.34], f: SL, hy: -0.4, hz: -0.03, hd: 0.05 }),
-      M: B(0.1, 0.17, 0.36, 0, 0.3, 1, 0.05, 0.12, 0, { l: [-0.1, 0.16, 0.26], f: SL, hy: 0.05, hz: 0.04, hd: 0.07 }),
-      E: B(0.0, 0.19, 0.63, 0, 0.3, 1, 0.6, 0.17, 0, { l: [-0.15, 0.15, 0.17], f: [0.17, -0.3, 0.03], hy: 0.45, hz: 0.08, hd: 0.05 }) },
-    hookL: { mir: 1, W: P(0.38, 0.14, 0.04, 0.5, 0.2, 0.6, -0.35, 0.02, 1, { l: [-0.13, 0.15, 0.2], f: SR, hy: -0.1, hd: 0.06, rl: -0.06 }),
-      M: P(0.26, 0.15, 0.42, -0.3, 0.1, 0.9, 0.15, 0.06, 1, { l: [-0.13, 0.15, 0.19], f: SR, hy: 0.3, hz: 0.03, hd: 0.07 }),
-      E: P(-0.14, 0.13, 0.38, -0.9, 0.05, 0.3, 0.62, 0.1, 1, { l: [-0.14, 0.14, 0.18], f: SR, hy: 0.6, hz: 0.05, hd: 0.07, rl: 0.08 }) },
-    hay: { W: P(0.44, 0.2, -0.14, 0.6, 0.3, 0.3, -0.7, -0.05, 1, { l: [-0.14, 0.16, 0.36], f: SL, hy: -0.5, hz: -0.08, hd: 0.03, rl: -0.12 }),
-      M: P(0.28, 0.2, 0.46, -0.3, 0.1, 0.9, 0, 0.08, 1, { l: [-0.2, 0.1, 0.2], f: SL, hy: 0.1, hz: 0.05, hd: 0.08 }),
-      E: P(-0.18, 0.08, 0.42, -0.9, 0, 0.3, 0.62, 0.18, 1, { l: [-0.26, 0.02, 0.0], f: [-0.16, 0.16, 0.05], hy: 0.6, hz: 0.1, hd: 0.08, rl: 0.14 }) },
+      M: B(0.1, 0.17, 0.36, 0, 0.3, 1, 0.05, 0.16, 0, { l: [-0.1, 0.16, 0.26], f: SL, hy: 0.05, hz: 0.05, hd: 0.07 }),
+      E: B(0.0, 0.19, 0.63, 0, 0.3, 1, 0.6, 0.26, 0, { l: [-0.15, 0.15, 0.17], f: [0.17, -0.3, 0.03], hy: 0.45, hz: 0.1, hd: 0.07, rl: -0.05 }) },
+    hookL: { mir: 1, W: P(0.36, 0.17, 0.1, 0.5, 0.2, 0.6, -0.35, 0.04, 1, { l: [-0.13, 0.15, 0.2], f: SR, hy: -0.1, hd: 0.07, rl: -0.06, eo: 0.6 }),
+      M: P(0.21, 0.19, 0.4, -0.3, 0.1, 0.9, 0.15, 0.08, 1, { l: [-0.13, 0.15, 0.19], f: SR, hy: 0.3, hz: 0.04, hd: 0.08, eo: 1 }),
+      E: P(-0.05, 0.18, 0.37, -0.9, 0.05, 0.3, 0.62, 0.14, 1, { l: [-0.14, 0.14, 0.18], f: SR, hy: 0.6, hz: 0.07, hd: 0.08, rl: 0.08, eo: 1 }) },
+    hay: { W: P(0.44, 0.2, -0.14, 0.6, 0.3, 0.3, -0.7, -0.05, 1, { l: [-0.14, 0.16, 0.36], f: SL, hy: -0.5, hz: -0.08, hd: 0.03, rl: -0.12, eo: 0.5 }),
+      M: P(0.28, 0.2, 0.46, -0.3, 0.1, 0.9, 0, 0.08, 1, { l: [-0.16, 0.14, 0.24], f: SL, hy: 0.1, hz: 0.05, hd: 0.08, eo: 1 }),
+      E: P(-0.18, 0.1, 0.42, -0.9, 0, 0.3, 0.62, 0.18, 1, { l: [-0.2, 0.1, 0.14], f: [-0.16, 0.16, 0.05], hy: 0.6, hz: 0.1, hd: 0.08, rl: 0.14, eo: 0.7 }) },
     // the bow as a club
     bash: { W: P(0.34, 0.2, 0.0, 0.4, 0.7, -0.3, -0.4, 0, 1, { l: [-0.16, 0.08, 0.32], f: SL, hy: -0.35, hz: -0.04, hd: 0.04 }),
       M: P(0.2, 0.12, 0.48, 0, 0.4, 0.9, 0, 0.05, 1, { l: [-0.24, 0.0, 0.14], f: SL, hy: 0.05, hz: 0.04, hd: 0.07 }),
@@ -182,11 +244,11 @@
     diagR: { dm: 1, adv: 0.14, from: 'r' }, diagL: { dm: 1, adv: 0.1, from: 'l' }, chop: { dm: 1.15, adv: 0.24, from: 'o' },
     kslashR: { dm: 1, adv: 0.1, from: 'r' }, kslashL: { dm: 1, adv: 0.08, from: 'l' }, stab: { dm: 1.3, adv: 0.3, from: 'c' }, shank: { dm: 1.3, adv: 0.3, from: 'o' },
     jab: { dm: 1, adv: 0.2, from: 'c' }, jabH: { dm: 1, adv: 0.2, from: 'c' }, lunge: { dm: 1.4, adv: 0.55, from: 'c' },
-    jabL: { dm: 0.9, adv: 0.1, from: 'c' }, cross: { dm: 1.15, adv: 0.17, from: 'c' }, hookL: { dm: 1.3, adv: 0.12, from: 'l' }, hay: { dm: 1.9, adv: 0.3, from: 'r' },
+    jabL: { dm: 0.9, adv: 0.1, from: 'c', snap: 3 }, cross: { dm: 1.15, adv: 0.17, from: 'c', snap: 3 }, hookL: { dm: 1.3, adv: 0.12, from: 'l', snap: 2 }, hay: { dm: 1.9, adv: 0.3, from: 'r', snap: 2 },
     bash: { dm: 1, adv: 0.1, from: 'r' }, throw: { dm: 0, adv: 0.12 }
   };
   // where along each weapon a second hand can hold it (metres from the weapon hand)
-  const GRIP = { sword: [-0.13, -0.09], axe: [-0.5, -0.1], spear: [-0.4, 0.9] };
+  const GRIP = { sword: [-0.13, -0.09], axe: [-0.28, -0.1], spear: [-0.4, 0.9] };
   // how much the weapon arm swings when walking
   const SWING = { fist: 1, item: 0.5, knife: 0.8, sword: 0.5, axe: 0.5, spear: 0.3, bow: 0.6 };
   const FIGHT = { attack: 1, guard: 1, recoil: 1, flinch: 1, stagger: 1, draw: 1, throw: 1, loose: 1 };
@@ -195,7 +257,7 @@
   Rig.clsOf = item => item ? (HK.ITEMS[item].cls || 'item') : 'fist';
   Rig.defOf = item => item && HK.ITEMS[item].cls ? HK.ITEMS[item] : HK.FIST;
 
-  const foot = () => ({ x: 0, z: 0, yaw: 0, k: -1, fx: 0, fz: 0, fyaw: 0, dur: 0.2, h: 0.08, lift: 0, ok: false, dx: 0, dz: 0, dyaw: 0, err: 0 });
+  const foot = () => ({ x: 0, z: 0, yaw: 0, k: -1, fx: 0, fz: 0, fyaw: 0, dur: 0.2, h: 0.08, lift: 0, ok: false, dx: 0, dz: 0, dyaw: 0, err: 0, l0: 0, gm: 0, gx: 0, gz: 0, ox: 0, oz: 0, gv: 0, gt: 0, gu: 0, gb0: 0.3, gl0: 1, gd: 0.3, sx: 0, sz: 0, gh: 0, lf: 0 });
   Rig.initChar = function (c) {
     c.J = {};
     ['hips', 'chest', 'neck', 'head', 'shR', 'shL', 'elR', 'elL', 'haR', 'haL', 'hjR', 'hjL', 'knR', 'knL', 'ftR', 'ftL'].forEach(k => { c.J[k] = V(); });
@@ -209,12 +271,12 @@
       [J.shR, J.elR, 0.055, 'arm'], [J.elR, J.haR, 0.05, 'arm'], [J.shL, J.elL, 0.055, 'arm'], [J.elL, J.haL, 0.05, 'arm'],
       [J.hjR, J.knR, 0.085, 'leg'], [J.knR, J.ftR, 0.07, 'leg'], [J.hjL, J.knL, 0.085, 'leg'], [J.knL, J.ftL, 0.07, 'leg']];
     c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.wetK = 0; c.rainK = 0; c.rainChk = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.swimK = 0; c.climbK = 0; c.climbPh = 0;
-    c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.drawK = 0; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
+    c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.flinchA = 1; c.flinchP = 0; c.flinchR = 4.2; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.drawK = 0; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
     c.kick = V();
     // feet (right, left), and how the body is carrying itself
     c.fp = [foot(), foot()];
     c.buckleK = 0; c.flingK = 0; c.lookYaw = 0; c.lookTo = 0; c.blinkT = 0.5 + Math.random() * 3; c.blinkS = 1; c.blinkK = 0;
-    c.alertT = 0; c.alertK = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0;
+    c.alertT = 0; c.alertK = 0; c.easeK = 0; c.tallK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0; c.gKeep = false; c.pss = 0; c.pth = 0; c.accF = 0; c.accR = 0; c.leapF = -1; c.wasStand = true; c.pvy = 0; c.landK = 0; c.landT = 9;
     c.grip = [0, 0];          // how firmly each hand (right, left) is closed round the weapon: body.js turns the fist to suit
   };
   Rig.PART_MULT = { head: 1.35, torso: 1, arm: 0.85, leg: 0.8, body: 1 };
@@ -241,7 +303,11 @@
       const cl = CLIPS[a.clip], t = a.t;
       if (t < a.w) mix(a.from, cl.W, HK.easeOut(t / a.w), out);
       else if (t < a.w + a.r) { let u = (t - a.w) / a.r; u = u * 0.6 + u * u * (3 - 2 * u) * 0.4; lagr(cl.W, cl.M, cl.E, u, out); }
-      else mix(cl.E, idle, HK.easeInOut((t - a.w - a.r) / a.rc), out);
+      else {
+        // back to the stance: a punch snaps back as fast as it went out (snap: how sharply), a weapon comes round
+        const k = Math.min(1, (t - a.w - a.r) / a.rc), sn = (Rig.CLIP_INFO[a.clip] || 0).snap;
+        mix(cl.E, idle, sn ? 1 - Math.pow(1 - k, sn) : HK.easeInOut(k), out);
+      }
       return true;
     }
     if (a.type === 'recoil') {
@@ -297,21 +363,24 @@
     }
     _ga[0] = bs; _ga[1] = bh;
   }
+  // (s: the side, h: how high, both easing toward where guardAim says; were both somehow full at once, they share)
   function guardPose(c, cls, out) {
-    const g = GUARD[cls] || GUARD.item, s = c.gS, h = c.gH;
-    for (let i = 0; i < NP; i++) out[i] = g.mid[i] + (g.high[i] - g.mid[i]) * h;
-    out[HR] += 0.13 * s; out[DR] += 0.3 * s; out[TW] -= 0.18 * s;
-    if (out[LG] < 0.5) out[LR] += 0.13 * s;
+    const g = GUARD[cls] || GUARD.item, s = c.gS, a = Math.abs(s), n = Math.max(1, a + c.gH), h = c.gH / n, sd = s > 0 ? g.r : g.l, k = a / n;
+    for (let i = 0; i < NP; i++) out[i] = g.mid[i] + (g.high[i] - g.mid[i]) * h + (sd ? (sd[i] - g.mid[i]) * k : 0);
+    if (!sd) {
+      out[HR] += 0.13 * s; out[DR] += 0.3 * s; out[TW] -= 0.18 * s;
+      if (out[LG] < 0.5) out[LR] += 0.13 * s;
+    }
     return out;
   }
   Rig.poses = { IDLE, READY, CARRY, GUARD, STAGGER, EAT, PICK };
 
   const F = V(), R = V(), U = new THREE.Vector3(0, 1, 0), Ub = V(), Fb = V(), cu = V(), cf0 = V(), cf = V(), cr = V(), crP = V(), t1 = V(), t2 = V(), t3 = V(), pole = V(), aimF = V(), aimU = V(), hand = V(), dirW = V(), tg = V();
   const _m = new THREE.Matrix4();
-  function ik(S, T, a, b, pl, E, H) {
+  function ik(S, T, a, b, pl, E, H, mx) {
     t1.subVectors(T, S);
     let L = t1.length();
-    const maxL = (a + b) * 0.995, minL = Math.abs(a - b) + 0.03;
+    const maxL = (a + b) * (mx || 0.995), minL = Math.abs(a - b) + 0.03;
     if (L < 1e-5) { t1.set(0, -1, 0); L = minL; } else t1.multiplyScalar(1 / L);
     L = clamp(L, minL, maxL);
     H.copy(S).addScaledVector(t1, L);
@@ -324,7 +393,7 @@
 
   // where a handle lies across a hand (body.js's SEAT, in hand units), from the hand's joint: the hand turns about its
   // forearm (GD, from the elbow) so the handle (dir) runs through the fist, as body.js's grip() turns it
-  const _s0 = V(), _s1 = V(), _s2 = V(), _up = V();
+  const _s0 = V(), _s1 = V(), _s2 = V(), _up = V(), _eo = V(), _pk = V();
   // where an elbow is pushed to with the hand up at the mouth (s: 1 the leading arm, -1 the other), or with w = 1
   // reaching across the body to the other arm
   const upPole = (crP, cu, cf, s, w) => _up.copy(crP).multiplyScalar(s * (0.2 + 0.3 * w)).addScaledVector(cu, -0.9 + 0.4 * w).addScaledVector(cf, 0.35 + 0.35 * w);
@@ -366,12 +435,13 @@
       const fall = (!c.grounded && c.vel.y < -5) || c.flingK > 0.3 || a.type === 'stagger';
       const free = fall ? H.open : cls === 'fist' && (c.combatK > 0.25 || c.alertK > 0.5) ? H.fist : H.relax;
       tR = inR ? (cls === 'item' ? H.hold : H.grip) : free;
-      tL = inL || c.grip[1] > 0.5 ? H.grip : free;
+      tL = inL || c.grip[1] > 0.5 || c.sheathK > 0.5 ? H.grip : free;
       if (inL && cls === 'bow') tR = c.bowK > 0.6 ? (a.type === 'loose' ? H.open : H.hook) : free;
       if (a.type === 'throw' && a.t > (a.w || 0) && !c.item) tR = H.open;
       const eh = Rig.eatHand(c);
       if (eh > 0) tL = H.hold; else if ((a.type === 'eat' || a.type === 'use') && !inR) tR = H.hold;
-      if (a.type === 'pickup' && !inR) tR = a.t < 0.25 ? H.open : H.hold;
+      // (the hand that reaches for something opens on the way down and closes round it at the bottom)
+      if (a.type === 'pickup') { const sh = a.t < PICK_GRAB ? H.open : H.hold; if (c.pickL) tL = sh; else if (!inR) tR = sh; }
       if (c.swapT < SWAP * SW_GRAB) tR = H.open;           // reaching for a carried weapon
     }
     const kR = 1 - Math.exp(-(tR === H.relax || tR === H.limp ? 7 : 18) * dt), kL = 1 - Math.exp(-(tL === H.relax || tL === H.limp ? 7 : 18) * dt);
@@ -379,8 +449,8 @@
   }
 
   // Dirt, built up over a match (body.js shows it), in c.dirt: [0] mud up the boots and trouser legs with every step on
-  // the ground, a little on dry ground and much faster on wet (the edges of the ponds, the shallows, out in a
-  // stormfront's rain); [1] the knees and hands, from going about crouched, kneeling, climbing and picking things up;
+  // the ground, a little on dry ground and much faster on wet (the edges of the ponds, the shallows, ground a flood has
+  // just left, out in a stormfront's rain); [1] the knees and hands, from going about crouched, kneeling, climbing and picking things up;
   // [2] all over, from sleeping on the ground, hard landings, being knocked flat and the fall when dying. A swim washes nearly all of it off in a
   // few seconds, wading the boots, and rain a little. Each creeps toward 1 and never past it. Only for show, and worked
   // out in every browser from what it can see, like the soaking.
@@ -390,7 +460,7 @@
       c.mudT = 0.5;
       const W = HK.World;
       c.wade = W.levelAt(c.pos.x, c.pos.z) - W.h(c.pos.x, c.pos.z);      // how deep the water is (below 0: how far above it)
-      c.mudK = (1 + 4 * smooth(-0.5, -0.12, c.wade)) * (1 + 3 * c.rainK);
+      c.mudK = (1 + 4 * Math.max(smooth(-0.5, -0.12, c.wade), 0.8 * W.wetAt(c.pos.x, c.pos.z))) * (1 + 3 * c.rainK);
     }
     const mud = c.mudK, alive = c.alive;
     const step = alive && c.grounded && !c.climb && !c.swimming && !c.onPlat ? Math.hypot(c.vel.x, c.vel.z) * dt : 0;
@@ -414,6 +484,18 @@
     else if (c.wade > 0.2) D[0] -= D[0] * Math.min(1, dt * 0.2);
     if (c.rainK > 0.05) { const k = dt * c.rainK / 150; D[1] -= D[1] * k; D[2] -= D[2] * k; }
   }
+
+  // A blow landing (combat.js's C.jolt): the shape of the jolt over the time t since it landed, lasting T: up in 45 ms,
+  // back down past nothing a little, and still again by T
+  function joltCurve(t, T) {
+    if (t <= 0 || t >= T) return 0;
+    if (t < 0.045) return Math.sin(t / 0.045 * Math.PI / 2);
+    const u = (t - 0.045) / (T - 0.045), v = 1 - u;
+    return v * v * Math.cos(u * Math.PI * 1.3);
+  }
+  // how much of it each part takes (the body, the head, the arms, the knees), by where it landed (c.flinchP: anywhere
+  // else, the head, an arm, a leg)
+  const JOLT_W = [[1, 1, 0.8, 0.6], [0.8, 1.7, 0.6, 0.4], [0.6, 0.7, 1.8, 0.3], [0.6, 0.7, 0.5, 1.6]];
 
   // Work out every joint and the weapon's position for one character. Called once a simulation step for everyone.
   Rig.solve = function (c, dt) {
@@ -482,9 +564,25 @@
     const clipDriven = Rig.actionPose(c, cls, tmpPose), eh = Rig.eatHand(c), wrap = Rig.wraps(a);
     c.eatLK = damp(c.eatLK || 0, eh > 0 ? 1 : 0, 10, dt); c.eatRK = damp(c.eatRK || 0, eh < 0 ? 1 : 0, 10, dt); c.wrapK = damp(c.wrapK || 0, wrap ? 1 : 0, 10, dt);
     c.upRK = damp(c.upRK || 0, (a.type === 'eat' || a.type === 'use') && eh <= 0 ? 1 : 0, 10, dt);
+    // A bandage wound round an arm stays there for the rest of the match (round the left arm when the right hand winds
+    // it, the right when the left does). c.band: how much shows on the left and the right, then how much is kept on
+    // each: it grows as it is wound and is kept once the winding is done; cut short, it comes off again. Every browser
+    // sees the winding, so nothing about it is sent.
+    const BD = c.band;
+    if (wrap && c.alive) { const arm = eh > 0 ? 1 : 0; c.bandArm = arm; c.bandP = clamp(a.t / (a.dur || 2.2), 0, 1); BD[arm] = Math.max(BD[2 + arm], c.bandP); }
+    else if (c.bandArm >= 0) { const arm = c.bandArm; if (c.bandP > 0.9) BD[2 + arm] = 1; BD[arm] = BD[2 + arm]; c.bandArm = -1; }
     const acting = clipDriven || a.type === 'guard' || a.type === 'stagger' || a.type === 'draw';
     if (a.type === 'guard') { guardAim(c); c.gS = damp(c.gS, _ga[0], 16, dt); c.gH = damp(c.gH, _ga[1], 16, dt); }
     else { c.gS = damp(c.gS, 0, 10, dt); c.gH = damp(c.gH, 0, 10, dt); }
+    // picking something up: which hand (pickL: the left), where to (somewhere just in front if it isn't known where it
+    // lay), and how far down and over to get there (pickP; see PICK)
+    if (a.type === 'pickup' && c.pickSeq !== a.seq) {
+      const armed = a.armed != null ? !!a.armed : cls !== 'fist', sd = armed ? -0.1 : 0.1;
+      const at = a.at || [c.pos.x + F.x * 0.45 + R.x * sd, c.pos.y, c.pos.z + F.z * 0.45 + R.z * sd], dx = at[0] - c.pos.x, dz = at[2] - c.pos.z, lr = dx * R.x + dz * R.z;
+      c.pickSeq = a.seq; c.pickAt = at; c.pickL = armed || (!a.inHand && lr < -0.06);
+      pickReach(armed ? PICK_A : c.pickL ? PICK_L : PICK, c.pickL ? -1 : 1, lr, dx * F.x + dz * F.z, at[1] - c.pos.y, c.crouchK, c.pickP || (c.pickP = new Float64Array(NP)));
+    }
+    c.pickK = damp(c.pickK || 0, a.type === 'pickup' ? 1 : 0, a.type === 'pickup' ? 28 : 13, dt);
     if (clipDriven) {
       if (a.t < 0.09 && a.type !== 'recoil') mix(a.from, tmpPose, smooth(0, 0.09, a.t), up); else up.set(tmpPose);
     } else {
@@ -492,7 +590,8 @@
       if (a.type === 'guard') { tp = guardPose(c, cls, tmpPose); rate = 24; }
       else if (a.type === 'stagger') { tp = STAGGER; rate = 12; }
       else if (a.type === 'eat' || a.type === 'use') { tp = eh > 0 ? IDLE[cls] || IDLE.item : wrap ? WRAP : EAT; rate = 10; }
-      else if (a.type === 'pickup') { tp = PICK; rate = 16; }
+      else if (a.type === 'pickup') { tp = c.pickP || PICK; rate = 24; }
+      else if (c.pickK > 0.02) rate = 13 - 5 * c.pickK;     // (getting up again from a pickup: down quickly, up less so)
       tgt.set(tp);
       if (a.type === 'eat' || a.type === 'use') {
         // food bobs at the mouth; a bandage goes round and round the arm
@@ -524,7 +623,13 @@
     const pw = c.standK * (1 - c.gaitK), fp = c.fp;
     // during a blow the feet go straight to where its end wants them, so the step lands with the hit and not after it
     const blow = clipDriven && a.type !== 'recoil' && a.t > a.w - 0.07 && a.t < a.w + a.r, fpose = blow ? CLIPS[a.clip].E : up;
-    const fwR = m > 0 ? fpose[FR] : fpose[FL], fwL = m > 0 ? fpose[FL] : fpose[FR], hy = up[HY] * m * c.standK;
+    // Going sideways in the stride the pelvis turns (sB, to the right) toward the way they are going, by up to 40 degrees,
+    // and each foot keeps to a line half a stance out along the turned hips, so the leg that crosses over passes in front
+    // of the other instead of through it; the chest turns a quarter as far. Going back and to the side the hips turn the
+    // other way, so the legs walk backwards in line; somewhere between there and straight sideways the turn has to go
+    // through nothing, and is made to do it quickly. (hy: the pelvis turned to the left)
+    const gz = c.mvz < 0 ? clamp(1 + 2.83 * c.mvz, -1, 1) : 1, sB = 0.7 * c.mvx * gz * mv * c.gaitK * (1 - c.combatK) * c.standK;
+    const fwR = m > 0 ? fpose[FR] : fpose[FL], fwL = m > 0 ? fpose[FL] : fpose[FR], hy = up[HY] * m * c.standK - sB;
     let advL = 0;
     if (blow) advL = (Rig.CLIP_INFO[a.clip].adv || 0) * (a.heavy ? 1.15 : 1) * (1 - clamp((a.t - a.w) / (a.r * 0.85), 0, 1));     // how far the blow has yet to carry the body
     for (let i = 0; i < 2; i++) {
@@ -533,41 +638,212 @@
       f.err = Math.hypot(f.dx - f.x, f.dz - f.z) + 0.2 * Math.abs(HK.angDiff(f.dyaw, f.yaw));
     }
     if (pw > 0.5 && fp[0].ok) {
+      // a foot still in the air when the stride hands over to standing (they stopped mid-stride) comes straight down
+      // from the height it is at (dropping it onto where it should stand could drag it a long way just over the ground);
+      // if that isn't where it should stand, it takes a proper step there after
+      for (let i = 0; i < 2; i++) { const f = fp[i]; if (f.k < 0 && f.lift > 0.004) { f.k = 0; f.fx = f.x; f.fz = f.z; f.fyaw = f.yaw; f.dur = 0.15; f.h = 0; f.l0 = f.lift; } }
       const wi = fp[0].err > fp[1].err ? 0 : 1, w = fp[wi], o = fp[1 - wi];
       if (w.err > 1.3) { for (let i = 0; i < 2; i++) { const f = fp[i]; f.x = f.dx; f.z = f.dz; f.yaw = f.dyaw; f.k = -1; f.lift = 0; } }      // moved a long way at once: just be there
       else if (w.k < 0 && w.err > (blow ? 0.09 : c.stillT > 0.45 ? 0.13 : 0.24) && (o.k < 0 || o.k > 0.6 || w.err > 0.75)) {
         const d = Math.hypot(w.dx - w.x, w.dz - w.z);
-        w.k = 0; w.fx = w.x; w.fz = w.z; w.fyaw = w.yaw; w.dur = clamp(0.12 + d * 0.2, 0.13, 0.24) * (spd > 2 ? 0.8 : 1); w.h = clamp(0.035 + d * 0.16, 0.04, 0.13);
+        w.k = 0; w.fx = w.x; w.fz = w.z; w.fyaw = w.yaw; w.dur = clamp(0.12 + d * 0.2, 0.13, 0.24) * (spd > 2 ? 0.8 : 1); w.h = clamp(0.035 + d * 0.16, 0.04, 0.13); w.l0 = 0;
       }
       for (let i = 0; i < 2; i++) {
         const f = fp[i];
         if (f.k < 0) continue;
         f.k += dt / f.dur;
         // aim a little ahead of a moving body, so the foot comes down where it should be by then
-        const lead = blow ? 0 : Math.max(0, 1 - f.k) * f.dur * 0.85, tx = f.dx + c.vel.x * lead, tz = f.dz + c.vel.z * lead, e = smooth(0, 1, f.k);
-        f.x = f.fx + (tx - f.fx) * e; f.z = f.fz + (tz - f.fz) * e; f.yaw = f.fyaw + HK.angDiff(f.dyaw, f.fyaw) * e; f.lift = Math.sin(Math.PI * Math.min(1, f.k)) * f.h;
-        if (f.k >= 1) { f.k = -1; f.lift = 0; if (c.isLocal && f.h > 0.06) HK.emit('footfall'); }
+        const lead = blow ? 0 : Math.max(0, 1 - f.k) * f.dur * 0.85, drop = f.h === 0 && f.l0 > 0, tx = drop ? f.fx : f.dx + c.vel.x * lead, tz = drop ? f.fz : f.dz + c.vel.z * lead, e = smooth(0, 1, f.k);
+        f.x = f.fx + (tx - f.fx) * e; f.z = f.fz + (tz - f.fz) * e; f.yaw = f.fyaw + HK.angDiff(f.dyaw, f.fyaw) * e; f.lift = Math.max(Math.sin(Math.PI * Math.min(1, f.k)) * f.h, f.l0 * (1 - e));
+        if (f.k >= 1) { f.k = -1; f.lift = 0; f.l0 = 0; if (c.isLocal && f.h > 0.06) HK.emit('footfall'); }
       }
     }
+    // ---- the stride: each foot lands a little ahead of the hips and stays where it landed while the body goes over it
+    // (it moves back against the body exactly as fast as the body goes, since gait advances with the speed), and leaves
+    // the ground well behind with the heel already coming up; then it swings through, lifted (on a sprint the heel kicks
+    // up behind), to land again. The share of the stride a foot is down (gb) is most of it walking, a third running and a
+    // quarter sprinting, so a run has moments with both feet off the ground. A foot lands as its phase passes a quarter
+    // turn (entity.js), with that side's arm swung back.
+    const wk = 1 - clamp((spd - 2) / 2.3, 0, 1), gL = c.stepL || 0.92, sk = clamp((spd - 4.3) / 2.4, 0, 1);
+    const gb = spd < 4.3 ? lerp(0.32, 0.6, wk) : lerp(0.32, 0.25, sk), gSpan = 2 * gb * gL * mv, gaf = gSpan * lerp(0.33, 0.45, wk), gab = gSpan - gaf;
+    const gHeel = mv * lerp(0.07, 0.03, wk) * (1 - 0.5 * c.crouchK), gLift = mv * (spd < 4.3 ? lerp(0.09, 0.05, wk) : lerp(0.09, 0.2, sk));
+    // That holds while the speed stays the same; starting, stopping and turning change the stride under a foot that is
+    // down, so (standing, with the stride having any say) a foot keeps to the spot where it came down (gm 1: gx, gz) for
+    // as long as the stride has it down, and when it lifts, how far that is from where the stride would have lifted it
+    // is carried into the swing and fades out over most of it (gm 2: ox, oz, gone 60% of the way on from gv, or a quarter
+    // of a second on, gt, if the stride slows so much that the swing hardly goes on). Standing still or in the air this
+    // is forgotten, and when the stride starts again it takes each foot from where it is shown (ft, last frame's), so a
+    // foot that is down stays there and one the stride has in the air sets off from there. Remembering starts once the
+    // stride has a tenth of the say and only stops when it has none to speak of (a stop lets go of a foot left behind
+    // where the stride has no say to make it jump).
+    if (!stand || pw > 0.995) c.gKeep = false; else if (pw < 0.9) c.gKeep = true;
+    const keep = c.gKeep;
+    // Setting off from standing, the stride starts from where the feet are: the foot further back along the way they are
+    // going has just lifted and swings through, and the other stays down while the body goes over it (if the phase were
+    // left where it stopped, a foot the stride has down could be left far behind and drag the hips down after it). It is
+    // set only while they are barely moving, when the arms' swing, which follows the same phase, is too small to jump.
+    if (stand && !keep && pw > 0.9 && mv > 0.02 && mv < 0.3) {
+      const mx = R.x * c.mvx + F.x * c.mvz, mz = R.z * c.mvx + F.z * c.mvz, leftBack = (J.ftR.x - J.ftL.x) * mx + (J.ftR.z - J.ftL.z) * mz > 0;
+      c.gait = 2 * Math.PI * (Math.floor(c.gait / (2 * Math.PI)) + gb + 0.2 * (1 - gb) + 0.25) - (leftBack ? Math.PI : 0);
+    }
+    // In the air off a run, a leap: the stride's phase stops going round with the speed (entity.js) and is brought here,
+    // only ever forward and no faster than one and a half times a running stride, to where one foot has just pushed off
+    // behind and the other swings through in front with its knee up; as they come down it goes on to where that foot
+    // reaches out ahead to land on, so they come down onto it and run on. Not off a walk (its stride never has both feet
+    // off the ground): there the legs hold where they were. leapF: which foot leads (0 the right), the one nearer to it
+    // as they take off; a foot a little past it already counts as there (it holds), so a leg that is already out in front
+    // stays in front instead of the legs swapping over.
+    if (!stand && c.alive && !c.climb && !c.swimming && c.airK > 0.01 && mv > 0.3 && gb < 0.4) {
+      const ut = lerp(gb + 0.55, 0.96, clamp(-c.vel.y / 5.6, 0, 1)), uR = c.gait / (2 * Math.PI) - 0.25;
+      const togo = u => { const d = ((ut - u) % 1 + 1) % 1; return d > 0.85 ? 0 : d; };
+      if (c.leapF < 0) c.leapF = togo(uR) <= togo(uR + 0.5) ? 0 : 1;
+      const d = togo(uR + 0.5 * c.leapF);
+      if (d > 0) c.gait += Math.min(d, 0.75 * spd * dt / gL) * 2 * Math.PI;
+    } else if (stand) c.leapF = -1;
+    // In the air the feet draw up (airLift: up to 16 cm, easing in as they leave the ground); coming down they reach for
+    // what they will land on (the ground, a rock, a limb) over the last 0.3 s before they get there (by how fast they are
+    // falling and how far they have to go), so they land on their feet rather than with them tucked up, hanging over the
+    // ground until airK fades.
+    let airLift = 0;
+    if (!stand && c.airK > 0.001) {
+      const room = Math.max(0, c.pos.y - W.support(c.pos.x, c.pos.z, c.pos.y)), tl = c.vel.y < -0.1 ? room / -c.vel.y : 9;
+      airLift = Math.min(0.16 * smooth(0, 1, c.airK) * smooth(0.04, 0.3, tl), room);
+    }
+    let gComp = 0;
+    const ex = R.x * c.mvx + F.x * c.mvz, ez = R.z * c.mvx + F.z * c.mvz, el = Math.hypot(ex, ez), gT = 2 * gL * mv;     // the way they are going; how far the body goes per turn of a foot's phase
+    // (landing this frame, where a foot was last frame is a frame behind: it was going along with the body)
+    const lx = stand && !c.wasStand ? c.vel.x * dt : 0, lz = stand && !c.wasStand ? c.vel.z * dt : 0;
     for (let i = 0; i < 2; i++) {
-      const s = i ? -1 : 1, f = fp[i], ft = i ? J.ftL : J.ftR;
-      const ph = c.gait + (s > 0 ? 0 : Math.PI), stride = (0.3 + 0.3 * run) * mv, along = Math.sin(ph) * stride;
-      let lift = Math.max(0, Math.cos(ph)) * (0.08 + 0.11 * run) * mv;
-      t3.copy(c.pos).addScaledVector(R, s * (0.105 + 0.05 * c.crouchK) + c.mvx * along).addScaledVector(F, c.mvz * along + s * 0.1 * c.airK - 0.03 * c.crouchK * s);
-      if (pw < 0.5 || !f.ok) { f.x = t3.x; f.z = t3.z; f.yaw = f.dyaw; f.k = -1; f.lift = 0; f.ok = true; }      // not standing on it: it will be planted wherever it is when they stop
+      const s = i ? -1 : 1, f = fp[i], ft = i ? J.ftL : J.ftR, mem = keep && f.ok;
+      // the line the foot keeps to: half a stance out to its side along the hips (turned going sideways, sB) (lnx, lnz:
+      // the line's offset to the right and forward)
+      const sw = s * (0.105 + 0.05 * c.crouchK), sf = s * (0.1 * c.airK - 0.03 * c.crouchK);
+      const lnx = sw * Math.cos(sB), lnz = sf - sw * Math.sin(sB);
+      const ox0 = c.pos.x + R.x * lnx + F.x * lnz, oz0 = c.pos.z + R.z * lnx + F.z * lnz;
+      let u = ((c.gait + (s > 0 ? 0 : Math.PI)) / (2 * Math.PI) - 0.25) % 1, along, lift, v = -1, b0 = gb, rel = false;
+      if (u < 0) u += 1;
+      if (!mem) f.gm = 0;
+      // coming down without going anywhere (a standing jump, a drop), a foot the stride would have in the air is really on
+      // the ground: it stays where it landed, like the other one, until they move off or it steps back under them
+      else if (f.gm === 0 && !c.wasStand && mv < 0.3) { f.gm = 3; f.gx = ft.x + lx; f.gz = ft.z + lz; f.gu = u; f.gh = 0; }
+      // Down or in the air. Remembering, a foot in the air stays in the air until its phase comes round to land, its swing
+      // timed from where it lifted (gb0), however the share of the stride a foot is down changes meanwhile (slowing down
+      // it grows); a swing also goes on in its own time (gd, a little longer than it would take at the speed it began at,
+      // so it only counts when the stride stalls; stopping, no more than 0.4 s: gdE, and all but stopped, three quarters of
+      // that), so a foot in the air when they stop or turn back still comes down, and then stays down until its phase
+      // comes round (gm 3: early). (Turning back, the stride all but stops and then goes on the other way: a swing done in
+      // its own time but not yet in phase used to be carried along over the ground with the body, as if still in the air.)
+      // A foot coming down early settles from the height it had (gh, at half a metre a second) instead of dropping to the
+      // ground in one frame.
+      // A foot down early that the body has gone on and left behind the spot the stride lifts a foot from lifts then (rel,
+      // its heel from flat), and so does a foot down in step that has been left more than a few centimetres beyond that
+      // spot (turning back, the foot that was in front would stay planted, the leg stretched out behind on tiptoe), both
+      // only while they are really going (over 1.2 m/s; stopping, a foot left behind stays put and standing brings it in).
+      // So does a foot that is down but has been left well behind where the stride would have it (slowing down keeps it
+      // down longer), if it has been down a while, but not while the way they are going swings through nothing as they
+      // turn back (el, how much of a way there is), when where the stride would have it jumps about.
+      let down = u < gb, early = false;
+      const gdE = f.gm === 2 ? lerp(Math.min(f.gd, 0.4), f.gd, smooth(0.5, 1, spd)) : 1;
+      if (f.gm === 2) { b0 = f.gb0; down = u < f.gu - 0.5; if (!down && (f.gt >= gdE || (spd < 1 && f.gt >= 0.75 * gdE))) { down = early = true; f.gh = f.lf; } }
+      else if (f.gm === 3) {
+        down = true;
+        if (u < f.gu - 0.5) f.gm = 1;
+        else if (spd > 1.2 && (f.gx - ox0) * ex + (f.gz - oz0) * ez < -gab - 0.05) { down = false; rel = true; b0 = u; f.gl0 = 0; }
+        else early = true;
+      }
+      else if (f.gm === 1 && down) {
+        const fa = (f.gx - ox0) * ex + (f.gz - oz0) * ez;
+        if ((u > 0.5 * gb && gaf - gSpan * u / gb - fa > 0.12 && (spd > 1 || el > 0.9)) || (spd > 1.2 && fa < -gab - 0.08)) { down = false; rel = true; b0 = u; }
+      }
+      if (down) { const k = Math.min(1, u / gb); along = gaf - gSpan * k; lift = early ? (f.gh = Math.max(0, f.gh - 0.5 * dt)) : gHeel * smooth(0.55, 1, k); gComp = Math.max(gComp, Math.sin(Math.PI * k)); }
+      else {
+        // (where the foot is against the hips, from a swing that eases in and out over the ground: it leaves still, a
+        // little quicker than a plain ease so it doesn't trail far behind (not when it lifts early from flat, gl0, when its
+        // toe would scuff along the ground), and comes down still, where it will stay; it covers the ground from where the
+        // stride leaves it to where it lands, plus however far the body goes meanwhile)
+        v = clamp(Math.max((u - b0) / (1 - b0), f.gm === 2 ? f.gv + (1 - f.gv) * f.gt / gdE : 0), 0, 0.999); const e = 0.6 * (f.gm === 2 || rel ? f.gl0 : 1) * v * (1 - v) * (1 - v) + v * v * (3 - 2 * v), bt = (1 - b0) * gT;
+        along = -gab + (gSpan + bt) * e - bt * v; lift = gHeel * (f.gm === 2 || rel ? f.gl0 : 1) * (1 - v) * (1 - v) + gLift * Math.sin(Math.PI * v);
+      }
+      t3.set(ox0 + ex * along, c.pos.y, oz0 + ez * along);
+      if (mem) {
+        const near = Math.hypot(ft.x - c.pos.x, ft.z - c.pos.z) < 1.2;
+        if (down) {
+          // landing, it stays where it comes down; come down early from a swing, where the stride had it last frame (sx)
+          // rather than where it was shown (ft, mixed with standing), so what is shown doesn't jump as standing takes over
+          if ((f.gm !== 1 && f.gm !== 3) || Math.hypot(f.gx - c.pos.x, f.gz - c.pos.z) > 1.2) { const fs = early && f.gm === 2; f.gm = early ? 3 : 1; f.gx = fs ? f.sx + lx : near ? ft.x + lx : t3.x; f.gz = fs ? f.sz + lz : near ? ft.z + lz : t3.z; }
+          // while standing has most of the say and that foot takes a step, the spot the stride remembers goes with it
+          // (else the foot would creep the rest of the way after landing, as the stride's last say fades)
+          if (f.k >= 0 && pw > 0.5) { f.gx = f.x; f.gz = f.z; }
+          t3.x = f.gx; t3.z = f.gz;
+        } else {
+          if (f.gm === 1) {
+            // lifting: carry how far it is from where the stride would have had it, had it stayed down this frame (not
+            // from where its swing has got to); lifted early, from where its swing starts, and from the heel's height
+            const b = rel ? 0 : gaf - gSpan * u / gb - along;
+            f.gm = 2; f.ox = f.gx - t3.x - ex * b; f.oz = f.gz - t3.z - ez * b; f.gv = v; f.gt = 0; f.gb0 = b0; f.gd = clamp(1.12 * (1 - v) * (1 - b0) * 2 * gL / Math.max(spd, 1), 0.1, 1.2);
+            f.gl0 = rel ? smooth(0.55, 1, u / gb) : 1;
+            if (rel) lift = gHeel * f.gl0;
+          }
+          else if (f.gm !== 2) { f.gm = 2; f.ox = near ? ft.x + lx - t3.x : 0; f.oz = near ? ft.z + lz - t3.z : 0; f.gv = v; f.gt = 0; f.gb0 = b0; f.gl0 = rel ? 0 : 1; f.gd = clamp(1.12 * (1 - v) * (1 - b0) * 2 * gL / Math.max(spd, 1), 0.1, 1.2); }
+          f.gt += dt;
+          const fo = 1 - Math.max(smooth(f.gv, f.gv + 0.6, v), smooth(0, 0.25, f.gt));
+          t3.x += f.ox * fo; t3.z += f.oz * fo;
+          // a foot in the air never goes back the way they are going: when they slow down or stop the stride shrinks and
+          // its swing's end comes back toward the hips, so the foot stops going forward and comes straight down instead of
+          // raking back over the ground
+          const bk = (t3.x - f.sx) * ex + (t3.z - f.sz) * ez;
+          if (bk < 0 && Math.hypot(t3.x - f.sx, t3.z - f.sz) < 0.6) { t3.x -= ex * bk; t3.z -= ez * bk; }
+        }
+        f.gu = u;
+      }
+      f.sx = t3.x; f.sz = t3.z; f.lf = lift;
+      if (!f.ok) { f.x = t3.x; f.z = t3.z; f.yaw = f.dyaw; f.k = -1; f.lift = 0; f.ok = true; }
       if (pw > 0.001) { t3.x += (f.x - t3.x) * pw; t3.z += (f.z - t3.z) * pw; lift += (f.lift - lift) * pw; }
+      // while the stride has most of the say, the spot the foot will be planted on when they stop follows where it is
+      // shown (and so does its height), so handing over either way doesn't make it jump
+      if (pw < 0.5) { f.x = t3.x; f.z = t3.z; f.lift = lift; f.yaw = f.dyaw; f.k = -1; }
       if (stand && !c.onPlat) { const gy = W.h(t3.x, t3.z); t3.y = clamp(gy, c.pos.y - 0.28, c.pos.y + 0.28); }
-      t3.y += D.ANKLE + lift + 0.16 * c.airK;
+      t3.y += D.ANKLE + lift + airLift;
       ft.copy(t3);
     }
+    // ---- standing at ease: now and then the weight goes onto one leg ----
+    // Only standing still and not on guard; it comes on slowly after they stop and goes at once when they move. Which leg
+    // (ws: + the right) wanders slowly, held at either end for several seconds. The hips slide over that foot and the
+    // pelvis tips up on that side (the hip joints, tip), so the other knee softens; the shoulders tip the other way.
+    const easy = stand && pw > 0.9 && c.stillT > 0.8 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow;
+    c.easeK = damp(c.easeK, easy ? 1 : 0, easy ? 1.1 : 8, dt);
+    // Standing still and not on guard, the legs straighten: a leg can reach 99.9% of its length instead of 98.5%, and the
+    // hips rise 7 mm, so the knee of a leg taking the weight is nearly straight (about 5 degrees) and the other one soft,
+    // instead of both bent by 20 degrees or more as if about to sit. Walking, fighting, wary, crouching or drawing a bow
+    // they keep the soft knees (and the guards' own hip drop bends them further).
+    const tall = stand && pw > 0.9 && c.stillT > 0.2 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow;
+    c.tallK = damp(c.tallK, tall ? 1 : 0, tall ? 4 : 10, dt);
+    const legX = (D.TH + D.SHIN) * (0.985 + 0.014 * c.tallK), legX2 = legX * legX;
+    let ws = 0;
+    if (c.easeK > 0.001) { const wt = c.animT * 0.33; ws = c.easeK * Math.tanh(2.4 * (Math.sin(wt) + 0.6 * Math.sin(wt * 2.37 + 1.7))); }
+    const tip = 0.008 * ws;
+    // ---- a blow landing: a jolt that peaks 45 ms after it lands and settles back with a small overshoot (flinchK runs
+    // down from 1 at flinchR a second), the head a beat behind the body; as hard as flinchA says, and taken most by the
+    // part it hit (JOLT_W). The body is thrown back (or forward, hit from behind) and turned and tipped the way the blade
+    // was going, the head snaps after it, the guard is knocked open and the knees give a little
+    const jT = 1 / (c.flinchR || 4.2), jt = (1 - c.flinchK) * jT, jA = c.flinchK > 0 ? c.flinchA || 1 : 0, jW = JOLT_W[c.flinchP || 0];
+    const jolt = jA * joltCurve(jt, jT), joltH = jA * joltCurve(jt - 0.04, jT - 0.04);
     // ---- hips: as high as the pose says, but no higher than the legs can reach (a long step or a wide stance sinks) ----
-    let hipH = D.HIP - 0.3 * c.crouchK - 0.19 * c.hunkK - Math.abs(Math.sin(c.gait)) * (0.022 + 0.03 * run) * mv - 0.05 * c.airK - up[HD] * c.standK;
-    const hipH0 = hipH, hz = up[HZ] * c.standK, hpx = c.pos.x + F.x * hz, hpz = c.pos.z + F.z * hz;
+    // (running, they sink as a foot takes the weight and rise with both feet off the ground; walking, they ride highest over
+    // the foot that is down)
+    // landing from a jump or a fall the knees give, more the faster they came down: down in a few hundredths of a second
+    // and back up over a third of one
+    if (stand && !c.wasStand) { c.landK = clamp((-c.pvy - 2) / 6, 0, 1); c.landT = 0; }
+    c.wasStand = stand; c.pvy = c.vel.y; c.landT += dt;
+    const landDip = c.landK * (c.landT < 0.06 ? c.landT / 0.06 : 1 - smooth(0.06, 0.4, c.landT));
+    let hipH = D.HIP - 0.09 * landDip + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * ((1 - wk) * (0.03 + 0.025 * run) * (0.35 - gComp) - wk * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK - 0.05 * Math.max(0, jolt) * jW[3];
+    const hipH0 = hipH, hz = up[HZ] * c.standK, hpx = c.pos.x + F.x * hz + R.x * 0.035 * ws, hpz = c.pos.z + F.z * hz + R.z * 0.035 * ws;
     if (c.standK > 0.5) for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, ft = i ? J.ftL : J.ftR, ddx = ft.x - (hpx + R.x * s * D.HIPW), ddz = ft.z - (hpz + R.z * s * D.HIPW);
-      const lim = ft.y - c.pos.y + 0.04 + Math.sqrt(Math.max(0.09, LEG2 - ddx * ddx - ddz * ddz));
-      // a stride never drags the hips down far: the leg just stretches (or the foot leaves the ground) instead
-      if (lim < hipH) hipH = Math.max(lim, hipH0 - 0.035 - 0.5 * (1 - c.gaitK));
+      const lim = ft.y - c.pos.y + 0.04 - s * tip + Math.sqrt(Math.max(0.09, legX2 - ddx * ddx - ddz * ddz));
+      // a stride never drags the hips down far: the leg just stretches (or the foot leaves the ground) instead, and
+      // nor does a foot left behind as they stop, which steps in once they are standing
+      if (lim < hipH) hipH = Math.max(lim, hipH0 - 0.035 - 0.5 * smooth(0.5, 1, 1 - c.gaitK));
     }
     c.hipH = Math.abs(hipH - c.hipH) > 0.5 ? hipH : damp(c.hipH, hipH, 30, dt);
     hipH = lerp(c.hipH - 0.32 * c.buckleK, 0.17, c.lieK); hipH = lerp(hipH, 1.14, c.swimK); hipH = lerp(hipH, 0.9, c.climbK);
@@ -579,7 +855,7 @@
     pR.copy(R).multiplyScalar(chy).addScaledVector(Fb, shy);
     for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, f = fp[i], hj = i ? J.hjL : J.hjR, kn = i ? J.knL : J.knR, ft = i ? J.ftL : J.ftR, fd = i ? fr.fL : fr.fR;
-      hj.copy(J.hips).addScaledVector(pR, s * D.HIPW).addScaledVector(Ub, -0.04);
+      hj.copy(J.hips).addScaledVector(pR, s * D.HIPW).addScaledVector(Ub, -0.04 + s * tip);
       t3.copy(ft);
       // a foot left behind comes up onto its toes
       if (pw > 0.01) { const back = (hj.x - t3.x) * pF.x + (hj.z - t3.z) * pF.z; t3.y += clamp((back - 0.16) * 0.4, 0, 0.09) * pw; }
@@ -596,12 +872,24 @@
       const ky = pw * (1 - bodyMode);
       fd.set(Math.sin(f.yaw) * ky, 0, Math.cos(f.yaw) * ky).addScaledVector(pF, 1 - ky).normalize();
       pole.copy(fd).addScaledVector(pR, s * 0.18).addScaledVector(Ub, 0.25 * bodyMode);
-      ik(hj, t3, D.TH, D.SHIN, pole, kn, ft);
+      ik(hj, t3, D.TH, D.SHIN, pole, kn, ft, 0.995 + 0.004 * c.tallK);
     }
     // ---- spine and chest frame ----
-    const lean = up[LN] + 0.1 * run * mv + 0.3 * c.crouchK + 0.16 * c.hunkK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
-    const tw = up[TW] * m + c.flinchK * 0.25 * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK);
-    const rl = up[RL] * m;
+    // Leaning into the speed: a touch forward walking (back a touch walking backwards), more running and most sprinting;
+    // well forward over the first strides of speeding up and back a little while braking (the way they are going, so
+    // speeding up sideways leans that way); and into a turn. Only in the stride, not fighting; from how the speed and the
+    // heading change, smoothed (more for a player seen over the network, whose speed jumps a little with each update,
+    // so they don't wobble).
+    if (dt > 0) {
+      const ag = stand ? c.gaitK * (1 - c.combatK) : 0, k1 = c.owned ? 16 : 8, k2 = c.owned ? 12 : 8;
+      const ss = damp(c.pss, spd, k1, dt), at = (ss - c.pss) / dt, th = Math.atan2(c.vel.x, c.vel.z);
+      const wv = spd > 0.5 ? HK.angDiff(th, c.pth) / dt : 0;     // how fast the heading turns (to the left, +)
+      c.pss = ss; c.pth = th;
+      c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
+    }
+    const lean = up[LN] + mv * (0.03 * c.mvz + 0.12 * run) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
+    const tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK);
+    const rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1) - jolt * 0.14 * jW[0] * c.flinchSide;
     const cl = Math.cos(lean), sl = Math.sin(lean);
     cu.copy(Ub).multiplyScalar(cl).addScaledVector(Fb, sl);
     cf0.copy(Fb).multiplyScalar(cl).addScaledVector(Ub, -sl);
@@ -609,16 +897,18 @@
     cf.copy(cf0).multiplyScalar(ctw).addScaledVector(R, -stw);
     cr.copy(R).multiplyScalar(ctw).addScaledVector(cf0, stw);
     if (rl !== 0) { const crl = Math.cos(rl), srl = Math.sin(rl); t1.copy(cu); cu.multiplyScalar(crl).addScaledVector(cr, srl); cr.multiplyScalar(crl).addScaledVector(t1, -srl); }
-    // breathing: slow at rest, hard when winded
-    const puff = c.owned ? 1 - clamp(c.stamina / 55, 0, 1) : 0;
-    J.chest.copy(J.hips).addScaledVector(cu, D.SPINE + Math.sin(c.animT * (1.7 + 3.4 * puff)) * (0.003 + 0.007 * puff) * (1 - bodyMode));
-    J.shR.copy(J.chest).addScaledVector(cu, D.SH_UP).addScaledVector(cr, D.SH_W);
-    J.shL.copy(J.chest).addScaledVector(cu, D.SH_UP).addScaledVector(cr, -D.SH_W);
-    J.neck.copy(J.chest).addScaledVector(cu, D.NECK);
+    // breathing: slow at rest, hard when winded. The chest swells and the shoulders rise with it, more than the chest;
+    // the neck sinks back by most of it, so the head stays nearly still
+    const puff = c.owned ? 1 - clamp(c.stamina / 55, 0, 1) : 0, br = Math.sin(c.animT * (1.7 + 3.4 * puff)) * (1 - bodyMode) * (c.alive ? 1 : 0);
+    const brC = br * (0.0025 + 0.0075 * puff), brS = br * (0.002 + 0.003 * puff);
+    J.chest.copy(J.hips).addScaledVector(cu, D.SPINE + brC);
+    J.shR.copy(J.chest).addScaledVector(cu, D.SH_UP + brS).addScaledVector(cr, D.SH_W);
+    J.shL.copy(J.chest).addScaledVector(cu, D.SH_UP + brS).addScaledVector(cr, -D.SH_W);
+    J.neck.copy(J.chest).addScaledVector(cu, D.NECK - 0.7 * brC);
     // head: follows where the character is looking (and snaps back from a blow)
-    const hp = (clamp(c.pitch * 0.7 + c.flinchK * 0.28 * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
+    const hp = (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
-    const hyw = c.lookYaw * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
+    const hyw = (c.lookYaw + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide) * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
     if (Math.abs(hyw) > 0.002) {
       // turned about the body's up axis (from the hips' forward, so the chest's own turn is part of it)
       const ch = Math.cos(hyw), sh = Math.sin(hyw), d = Ub.dot(fr.hf);
@@ -637,17 +927,31 @@
     // the leading hand is the right one, except for a blow thrown with the left
     crP.copy(cr).multiplyScalar(m);
     const shP = m > 0 ? J.shR : J.shL, elP = m > 0 ? J.elR : J.elL, haP = m > 0 ? J.haR : J.haL, shS = m > 0 ? J.shL : J.shR, elS = m > 0 ? J.elL : J.elR, haS = m > 0 ? J.haL : J.haR;
-    const armSw = Math.sin(c.gait) * 0.2 * mv * (1 - c.combatK) * (1 - 0.8 * c.alertK) * m;      // arms swing against the legs
+    // arms swing against the legs; walking nearly straight, the elbows a little bent and the hand coming up a little as it
+    // swings forward; running the elbows bend to near a right angle and the arms pump, the hand coming up toward the
+    // chest and in toward the middle in front, and back past the hip behind (aS: how far forward an arm has swung)
+    // crouching, the arms come forward and the elbows bend, the hands held low in front for balance, swinging less (snk)
+    const snk = c.alive ? c.crouchK * (1 - c.combatK) * (1 - c.bowK) : 0;
+    const armA = mv * (1 - c.combatK) * (1 - 0.8 * c.alertK), sg = Math.sin(c.gait) * m, armSw = sg * (0.2 + 0.05 * run) * armA * (1 - 0.5 * snk);
+    const pumpU = aS => armA * (run * (0.17 + 0.07 * Math.max(0, aS)) + (1 - run) * (0.02 + 0.03 * Math.max(0, aS)));
+    const pumpI = aS => armA * run * 0.07 * Math.max(0, aS), tuck = 1 - 0.75 * run * armA;     // (running, the elbows go back, not out)
     // lying down: a sleeper's hands rest on the belly; the dead's lie out on the ground (flung wide as they fall)
     const ar = (c.alive ? 0.16 : 0.28) + 0.22 * c.flingK, au = (c.alive ? -0.42 : -0.36) + 0.14 * c.flingK,
       af = c.alive ? 0.06 + 0.1 * c.lieK : 0.06 * (1 - c.lieK) - 0.07 * c.lieSide * c.lieK;
-    hand.copy(J.chest).addScaledVector(crP, up[HR]).addScaledVector(cu, hu2).addScaledVector(cf, hf2 - armSw * (SWING[cls] || 0.5));
+    const swk = SWING[cls] || 0.5;
+    // in the air the arms come up a little, out and forward, for balance, and go back down as they land (airK fading)
+    const airA = c.alive ? c.airK * (1 - c.combatK) : 0;
+    hand.copy(J.chest).addScaledVector(crP, up[HR] + (0.07 * airA - pumpI(-sg)) * swk + 0.03 * snk).addScaledVector(cu, hu2 + (pumpU(-sg) + 0.14 * airA) * swk + 0.1 * snk).addScaledVector(cf, hf2 + (0.05 * airA - armSw) * swk + 0.15 * snk);
     if (c.kickK > 0.001) hand.addScaledVector(c.kick, c.kickK);
-    dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).normalize();
+    if (jolt !== 0) hand.addScaledVector(cf, -0.07 * jolt * jW[2] * c.flinchF).addScaledVector(cr, -0.06 * jolt * jW[2] * c.flinchSide).addScaledVector(cu, 0.03 * jolt * jW[2]);
+    if (c.pickAt && !c.pickL && c.pickK > 0.01) hand.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
+    // (sneaking, a weapon in hand is carried flatter, pointing ahead: crouched that low, a sword's tip or a spear's butt
+    // would otherwise drag on the ground; a bow stays upright)
+    dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).addScaledVector(F, cls === 'bow' ? 0 : 0.9 * snk).normalize();
     const wp = c.wp;
     wp.pb0.copy(wp.b0); wp.pb1.copy(wp.b1);
     let leftSet = false, fistHit = false;
-    c.grip[0] = c.item ? 1 : 0; c.grip[1] = 0;
+    c.grip[0] = c.item ? 1 : 0; c.grip[1] = 0; c.sheathK = 0;
     if (cls === 'bow' && c.bowK > 0.01 && c.lieK < 0.2 && c.climbK < 0.5) {
       // archery: the bow arm (left) points down the aim, the right hand holds the string
       const ap = clamp(c.pitch, -1.2, 1.2), cap = Math.cos(ap), sap = Math.sin(ap);
@@ -670,10 +974,12 @@
       leftSet = true;
       c.grip[0] = 0; c.grip[1] = c.bowK;
     } else {
-      pole.copy(crP).multiplyScalar(0.3).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
+      pole.copy(crP).multiplyScalar(0.3 * tuck).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
       // bringing something up to the mouth, or reaching across to wind a bandage round the other arm: the elbow comes
       // down and round in front, not back into the chest
       if (c.upRK > 0.001) pole.lerp(upPole(crP, cu, cf, 1, c.wrapK), c.upRK);
+      // a hook or a swinging punch: the elbow up and out, the upper arm level with the shoulder
+      if (up[EO] > 0.001) pole.lerp(_eo.copy(crP).addScaledVector(cu, 0.25).addScaledVector(cf, -0.3), clamp(up[EO], 0, 1));
       const limp = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
       if (limp > 0) { t2.copy(shP).addScaledVector(crP, ar).addScaledVector(cu, au).addScaledVector(cf, af); hand.lerp(t2, limp); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2); hand.copy(shP).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, 0.12 + 0.1 * Math.cos(c.animT * 4.2)).addScaledVector(cf, 0.12); }
@@ -682,6 +988,12 @@
       _GF.pR = fr.pR; _GF.pF = fr.pF;
       const sw = c.swapT < SWAP && gearAt(c, GEAR[c.swapOf], _GF, _go, _gy, _gz) ? c.swapT / SWAP : -1, gb = GEAR[c.swapOf], hold = SW_HOLD[gb] || 0;
       if (sw >= 0) {
+        // a sword: the other hand takes the scabbard just below its mouth as this one reaches the hilt, holds it while
+        // the blade comes out and lets go as it clears (the other arm, below; body.js turns the hand to it)
+        if (gb === 1) {
+          c.sheathK = smooth(0.02, SW_GRAB + 0.04, sw) * (1 - smooth(SW_PULL - 0.02, SW_PULL + 0.22, sw));
+          _sh.copy(_go).addScaledVector(_gy, SH_AT); (c.sheathDir || (c.sheathDir = V())).copy(_gy).negate();
+        }
         t1.copy(_go).addScaledVector(_gy, hold);
         if (sw < SW_GRAB) hand.lerp(t1, smooth(0, SW_GRAB, sw));
         else hand.lerp(t1.addScaledVector(_gy, -(SW_PULLD[gb] || 0) * smooth(SW_GRAB, SW_PULL, sw)), 1 - smooth(SW_PULL, 1, sw));
@@ -724,7 +1036,7 @@
       const prone = c.lieK > 0.3 || c.swimK > 0.3 || c.climbK > 0.3;
       let lg = prone || !c.item ? 0 : clamp(up[LG], 0, 1);
       const lu2 = up[LU] * cp + up[LF] * sp, lf2 = up[LF] * cp - up[LU] * sp;
-      t3.copy(J.chest).addScaledVector(crP, up[LR]).addScaledVector(cu, lu2).addScaledVector(cf, lf2 + armSw * (1 - c.eatLK));
+      t3.copy(J.chest).addScaledVector(crP, up[LR] + (pumpI(sg) - 0.07 * airA - 0.03 * snk) * (1 - c.eatLK)).addScaledVector(cu, lu2 + (pumpU(sg) + 0.14 * airA + 0.1 * snk) * (1 - c.eatLK)).addScaledVector(cf, lf2 + (armSw + 0.05 * airA + 0.15 * snk) * (1 - c.eatLK));
       if (lg > 0.001) {
         // on the weapon, as near the place the pose asks for as this arm can reach
         let gs = up[GS];
@@ -746,11 +1058,18 @@
         t3.lerp(tg, lg);
       }
       c.grip[1] = lg;
+      if (c.sheathK > 0.001) {
+        // on the scabbard, where its line runs through this hand's palm (thumb toward the hilt)
+        tg.copy(_sh).sub(seatAt(_s0.subVectors(haS, elS).normalize(), c.sheathDir, 1, c.look ? c.look.hand : 1, _s1));
+        t3.lerp(tg, c.sheathK);
+      }
+      if (jolt !== 0) t3.addScaledVector(cf, -0.07 * jolt * jW[2] * c.flinchF).addScaledVector(cr, -0.06 * jolt * jW[2] * c.flinchSide).addScaledVector(cu, 0.03 * jolt * jW[2]);
+      if (c.pickAt && c.pickL && c.pickK > 0.01) t3.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
       const limpL = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
       if (limpL > 0) { t2.copy(shS).addScaledVector(crP, -ar).addScaledVector(cu, au).addScaledVector(cf, af); t3.lerp(t2, limpL); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2 + Math.PI); t3.copy(shS).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, -0.12 - 0.1 * Math.cos(c.animT * 4.2 + Math.PI)).addScaledVector(cf, 0.12); }
       if (c.climbK > 0.3) t3.copy(J.chest).addScaledVector(cu, 0.36 - 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14);
-      pole.copy(crP).multiplyScalar(-0.3).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
+      pole.copy(crP).multiplyScalar(-0.3 * tuck).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
       if (c.eatLK > 0.001) pole.lerp(upPole(crP, cu, cf, -1, c.wrapK), c.eatLK);
       ik(shS, t3, D.UA, D.FA, pole, elS, haS);
     }
@@ -777,9 +1096,9 @@
   // Contenders are skinned meshes (body.js). Three instanced meshes draw everything else that moves with a body: balls
   // (also squashed into packs and animal bodies), straight tubes and tapered tubes. Each part is one instance with its
   // own colour, so every animal, pack and quiver together cost a handful of draw calls.
-  let sphIM, sphLoIM, cylIM, tapIM, nS = 0, nL = 0, nC = 0, nT = 0, _flash = 0, _lo = false;
+  let sphIM, sphLoIM, cylIM, tapIM, nS = 0, nL = 0, nC = 0, nT = 0, _flash = 0, _flashE = 0, _lo = false;
   const CAP_S = 700, CAP_L = 2200, CAP_C = 1200, CAP_T = 1000;
-  const cDark = col(0x1a1614), cString = col(0xd8cfb8), cLeather = col(0x5a4630), cWhite = col(0xf4f1e8), cBelt = col(0x35261a), cLip = col(0x8f4d42), cBuckle = col(0xb9a26a);
+  const cDark = col(0x1a1614), cString = col(0xd8cfb8), cLeather = col(0x5a4630), cBelt = col(0x35261a), cLid = col(0x46331f), cShaft = col(0x8a6a44), cFeather = col(0xe6e0d2), cFeatherR = col(0x9a3b2c), cLip = col(0x8f4d42), cBuckle = col(0xb9a26a);
   const WHITE = new THREE.Color(1, 1, 1), _col = new THREE.Color();
   let _scene = null, _d2 = 0;
   Rig.build = function (scene) {
@@ -795,17 +1114,27 @@
       scene.add(im);
     }
   };
-  const _mm = new THREE.Matrix4(), _x = V(), _y = V(), _z = V(), _c0 = V(), _c1 = V(), _c2 = V(), _c3 = V(), _off = V();
-  // a body hit this instant flashes pale for a moment
-  const tint = c => _flash > 0.01 ? _col.copy(c).lerp(WHITE, _flash) : c;
+  const _mm = new THREE.Matrix4(), _x = V(), _y = V(), _z = V(), _c0 = V(), _c1 = V(), _c2 = V(), _c3 = V(), _off = V(), _pq = new THREE.Quaternion();
+  // the quiver's: its line and two ways square to it; an arrow's inner and outer ends, its own line and two ways square to that
+  const _qa = V(), _q1 = V(), _q2 = V(), _qi = V(), _qo = V(), _qd = V(), _qp = V(), _qq = V();
+  // where the arrows stand in the quiver's mouth (across it, and how much further out each stands)
+  const QUIV = [[0, 0, 0], [0.017, 0.009, 1], [-0.015, 0.011, -1], [0.005, -0.017, 0.5], [-0.012, -0.013, -0.5]];
+  // the gear of a body hit this instant flashes with it (body.js's B.hit: _flash the brightening in its own colours,
+  // _flashE the warm glow of the first frames), brighter, with only a touch of white, so dark leather doesn't go grey
+  const tint = c => _flash > 0.01 ? _col.copy(c).multiplyScalar(1 + 0.6 * _flash).lerp(WHITE, 0.3 * _flashE) : c;
   const shift = m => { const e = m.elements; e[12] += _off.x; e[13] += _off.y; e[14] += _off.z; return m; };
   function putBall(c) {
     if (_lo || nS >= CAP_S) { if (nL < CAP_L) { sphLoIM.setMatrixAt(nL, shift(_mm)); sphLoIM.setColorAt(nL++, tint(c)); } }
     else { sphIM.setMatrixAt(nS, shift(_mm)); sphIM.setColorAt(nS++, tint(c)); }
   }
   function ball(p, r, c) { _mm.makeScale(r, r, r).setPosition(p); putBall(c); }
+  // a ball squashed along three axes. A ball is the same shape mirrored, but a mirroring matrix turns its faces inside
+  // out (it is drawn from the inside, dark and with the body showing through), and a body's right, up and forward
+  // (c.fr's cr, cu, cf, which packs use) are such a set of axes: so one axis is turned round when they are.
+  const _hd = V();
   function ell(p, x, y, z, sx, sy, sz, c) {
     _x.copy(x).multiplyScalar(sx); _y.copy(y).multiplyScalar(sy); _z.copy(z).multiplyScalar(sz);
+    if (_hd.crossVectors(_x, _y).dot(_z) < 0) _x.negate();
     _mm.makeBasis(_x, _y, _z).setPosition(p); putBall(c);
   }
   function limb(a, b, r, c) { if (nC >= CAP_C) return; cylIM.setMatrixAt(nC, shift(G.limbMatrix(a, b, r, _mm))); cylIM.setColorAt(nC++, tint(c)); }
@@ -822,16 +1151,17 @@
 
   function drawHuman(c, near) {
     const J = c.J, f = c.fr;
-    _flash = c.flashK > 0 ? Math.min(HK.settings.flash ? 0.28 : 0.08, c.flashK * 0.4) : 0;
     // ---- the body itself: one skinned mesh per contender (body.js), bent to this step's joints
     let b = c.body;
     if (!b) b = c.body = HK.Body.make(_scene, c.look);
     HK.Body.show(b, near, HK.World.shadows && _d2 < 55 * 55);
+    HK.Body.pack(b, near && c.hasPack);       // the pack's shoulder straps (the pack itself is drawn below)
     HK.Body.pose(b, c, _off);
     b.sphere.center.copy(J.chest).add(_off);
-    b.mat.emissive.setScalar(_flash * 0.75);
+    HK.Body.hit(b.mat, c.flashK); _flash = b.mat.userData.hit.value.y; _flashE = b.mat.userData.hit.value.x;
     b.mat.userData.wet.value = c.wetK;
     if (c.dirt) b.mat.userData.dirt.value.fromArray(c.dirt);
+    if (c.band) b.mat.userData.band.value.set(c.band[0], c.band[1]);
     // drops falling from wet clothes, hands and hair (close by, and not while still in the water)
     if (c.wetK > 0.2 && near && c.swimK < 0.2 && c.lieK < 0.5) {
       const now = performance.now();
@@ -848,32 +1178,53 @@
     // ---- what is on their back
     if (c.hasPack) {
       _c0.copy(J.chest).addScaledVector(f.cf, -0.2).addScaledVector(f.cu, 0.02); ell(_c0, f.cr, f.cu, f.cf, 0.15, 0.2, 0.1, cLeather);
-      _c0.addScaledVector(f.cu, 0.14).addScaledVector(f.cf, -0.005); ell(_c0, f.cr, f.cu, f.cf, 0.142, 0.075, 0.095, cBelt);
+      _c0.addScaledVector(f.cu, 0.14).addScaledVector(f.cf, -0.005); ell(_c0, f.cr, f.cu, f.cf, 0.142, 0.075, 0.095, cLid);
       if (near) {
-        _lo = true;
         _c0.copy(J.chest).addScaledVector(f.cf, -0.3).addScaledVector(f.cu, -0.06); ell(_c0, f.cr, f.cu, f.cf, 0.085, 0.07, 0.035, cBelt);
-        for (let s = -1; s <= 1; s += 2) {     // straps over the shoulders
-          _c0.copy(J.chest).addScaledVector(f.cr, s * 0.105).addScaledVector(f.cu, 0.235).addScaledVector(f.cf, -0.1);
-          _c1.copy(J.chest).addScaledVector(f.cr, s * 0.118).addScaledVector(f.cu, 0.2).addScaledVector(f.cf, 0.1);
-          _c2.copy(J.chest).addScaledVector(f.cr, s * 0.14).addScaledVector(f.cu, -0.02).addScaledVector(f.cf, 0.085);
-          limb(_c0, _c1, 0.016, cBelt); limb(_c1, _c2, 0.016, cBelt);
-          _c0.copy(J.chest).addScaledVector(f.cr, s * 0.15).addScaledVector(f.cu, -0.1).addScaledVector(f.cf, -0.12); limb(_c2, _c0, 0.016, cBelt);
-        }
-        _lo = false;
       }
     }
+    // ---- a quiver slung across the back, its mouth over the right shoulder: a leather case narrowing a little to its
+    // capped foot, a darker rim round the mouth (dark inside), and the ends of up to five arrows standing out of it,
+    // fanned a little, each a shaft with two crossed vanes and a dark nock
     if (c.arrowsN > 0 && near) {
-      _c0.copy(J.chest).addScaledVector(f.cf, -0.15 - (c.hasPack ? 0.11 : 0)).addScaledVector(f.cr, 0.13).addScaledVector(f.cu, 0.24);
-      _c1.copy(J.chest).addScaledVector(f.cf, -0.15 - (c.hasPack ? 0.11 : 0)).addScaledVector(f.cr, -0.08).addScaledVector(f.cu, -0.14);
-      limb(_c0, _c1, 0.04, cLeather);
+      const bk = -0.15 - (c.hasPack ? 0.11 : 0);
+      _c0.copy(J.chest).addScaledVector(f.cf, bk).addScaledVector(f.cr, 0.13).addScaledVector(f.cu, 0.24);
+      _c1.copy(J.chest).addScaledVector(f.cf, bk).addScaledVector(f.cr, -0.08).addScaledVector(f.cu, -0.14);
+      _qa.subVectors(_c0, _c1).normalize(); _q1.crossVectors(_qa, f.cf).normalize(); _q2.crossVectors(_qa, _q1);
+      taper(_c0, _c1, 0.043, cLeather);
+      _c2.copy(_c0).addScaledVector(_qa, -0.035); limb(_c2, _c0, 0.047, cBelt);
       _lo = true;
-      for (let i = 0; i < Math.min(3, c.arrowsN); i++) { _c2.copy(_c0).addScaledVector(f.cu, 0.05).addScaledVector(f.cr, 0.03 + (i - 1) * 0.02).addScaledVector(f.cf, (i - 1) * 0.015); ball(_c2, 0.014, cWhite); }
+      _c2.copy(_c0).addScaledVector(_qa, -0.012); ell(_c2, _q1, _qa, _q2, 0.041, 0.004, 0.041, cDark);
+      ell(_c1, _q1, _qa, _q2, 0.031, 0.012, 0.031, cBelt);
+      for (let i = 0, n = Math.min(QUIV.length, c.arrowsN); i < n; i++) {
+        const o = QUIV[i];
+        _qi.copy(_c0).addScaledVector(_qa, -0.06).addScaledVector(_q1, o[0]).addScaledVector(_q2, o[1]);
+        _qo.copy(_c0).addScaledVector(_qa, 0.15 + 0.012 * o[2]).addScaledVector(_q1, o[0] * 1.7).addScaledVector(_q2, o[1] * 1.7);
+        limb(_qi, _qo, 0.0045, cShaft);
+        _qd.subVectors(_qo, _qi).normalize(); _qp.crossVectors(_qd, _q2).normalize(); _qq.crossVectors(_qd, _qp);
+        _c2.copy(_qo).addScaledVector(_qd, -0.045);
+        ell(_c2, _qp, _qd, _qq, 0.011, 0.038, 0.0018, cFeather); ell(_c2, _qq, _qd, _qp, 0.011, 0.038, 0.0018, i % 2 ? cFeather : cFeatherR);
+        ball(_qo, 0.0055, cDark);
+      }
       _lo = false;
     }
+    // ---- something being picked up (match.js take): drawn where it lay until the hand gets to it, then, if it isn't
+    // what is now in the right hand (drawn below), something small in the hand that took it as it comes up
+    const pa = c.act, pk = pa.type === 'pickup' && pa.at && pa.at.length === 7 && pa.got ? pa : null, got = pk && pk.t >= PICK_GRAB;
+    if (pk && !got) HK.Items.drawLying(pk.got, _c0.set(pk.at[0], pk.at[1], pk.at[2]), _pq.set(pk.at[3], pk.at[4], pk.at[5], pk.at[6]));
+    if (got && !pk.inHand && c.lieK < 0.9 && HK.ITEMS[pk.got].kind !== 'weapon' && HK.ITEMS[pk.got].kind !== 'pack') {
+      const sg = c.pickL ? 1 : -1, S = c.look ? c.look.hand : 1, e = HK.Body.handBone(b, sg).elements;
+      _x.set(e[0], e[1], e[2]).multiplyScalar(sg).normalize(); _y.set(-e[4], -e[5], -e[6]).normalize(); _z.crossVectors(_x, _y);
+      HK.Body.handAt(b, sg, HK.Body.HOLDAT, S, _c2);
+      _c0.copy(sg < 0 ? c.J.haR : c.J.haL).add(_c2).add(_off);
+      _mm.makeBasis(_x, _y, _z).setPosition(_c0);
+      HK.Items.drawAt(pk.got, _mm);
+    }
     // ---- what they are holding
-    // (while the hand is still reaching for it, it is drawn where it was carried instead: see SWAP)
+    // (while the hand is still reaching for it, it is drawn where it was carried instead: see SWAP; and something just
+    // picked up into it is still lying on the ground until the hand gets there)
     const reaching = c.swapT < SWAP * SW_GRAB;
-    if (c.item && c.lieK < 0.9 && !reaching) {
+    if (c.item && c.lieK < 0.9 && !reaching && !(pk && !got && pk.inHand)) {
       const wp = c.wp, I = HK.Items, J = c.J, S = c.look ? c.look.hand : 1;
       // across the palm of the hand that holds it, where the fingers close round it (body.js's SEAT)
       const R2 = wp.pos.distanceToSquared(J.haR) < 1e-6, L2 = !R2 && wp.pos.distanceToSquared(J.haL) < 1e-6;
@@ -913,7 +1264,7 @@
     const gearOK = c.alive && c.lieK < 0.3 && _d2 < 60 * 60;
     const cm = gearOK ? Rig.carryMask(c) | (reaching ? GEAR[c.swapOf] || 0 : 0) : 0, hb = gearOK && c.item && !reaching ? (GEAR[c.item] || 0) & 3 : 0;
     if (cm || hb) carried(c, cm, hb);
-    _flash = 0;
+    _flash = _flashE = 0;
   }
   // Weapons in the belt or the pack, other than the one in hand, as bits (GEAR). Someone else's character online has
   // no belt here: theirs comes with their state (net.js), as c.carry.
@@ -926,6 +1277,9 @@
   // their carried set (c.carry) had a moment before.
   const SWAP = 0.55, SW_GRAB = 0.28, SW_PULL = 0.62, SW_HOLD = { 8: -0.45, 16: -0.42 }, SW_PULLD = { 1: 0.6, 2: 0.2 };
   const _go = V(), _gy = V(), _gz = V(), _GF = { pR: null, pF: null, Ub, cu, cr, cf };
+  // where the other hand holds a sword's scabbard as it is drawn: SH_AT metres down it from the hilt's grip, just under
+  // the steel at its mouth (items.js)
+  const SH_AT = 0.19, _sh = V();
   Rig.carryMask = function (c) {
     if (!c.owned && c.net) return c.carry | 0;
     let m = 0;
@@ -1017,7 +1371,7 @@
       if (d2 > 150 * 150) continue;
       if (a.ppos) _off.subVectors(a.pos, a.ppos).multiplyScalar(k); else _off.set(0, 0, 0);
       if (_off.lengthSq() > 1) _off.set(0, 0, 0);
-      Fa.draw(a, _scene, d2 < fd, HK.World.shadows && d2 < 55 * 55, _off, a.flashK > 0 ? Math.min(HK.settings.flash ? 0.28 : 0.08, a.flashK * 0.4) : 0);
+      Fa.draw(a, _scene, d2 < fd, HK.World.shadows && d2 < 55 * 55, _off, a.flashK);
     }
     _off.set(0, 0, 0);
     // a stampede's herd (arena.js): not animals of the simulation, but posed and drawn the same way

@@ -632,6 +632,7 @@
     const sh = new Float32Array(n * 2);
     for (let i = 0; i < n; i++) { const v = SHINE[B.reg[i]]; sh[i * 2] = v[0]; sh[i * 2 + 1] = v[1]; }
     g.setAttribute('shine', new THREE.BufferAttribute(sh, 2));
+    g.setAttribute('cloth', new THREE.BufferAttribute(new Float32Array(n * 4), 4));          // (no cloth: body.js's CLOTH_GLSL)
     g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(B.bi), 4));
     g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(B.bw), 4));
     g.setIndex(B.idx);
@@ -873,14 +874,14 @@
     for (let i = 0; i < NB; i++) bn[i].matrixWorld.compose(_pp.copy(pts[i]).add(off), q[i], _one);
   }
   // draw one animal: near (the detailed mesh), shadow (whether it casts one), off (how far to shift it, for drawing in
-  // between simulation steps), flash (how pale it flashes when hit)
+  // between simulation steps), flash (its flashK: how freshly it was hit, for body.js's B.hit)
   Fa.draw = function (a, scene, near, shadow, off, flash) {
     let b = a.mesh;
     if (!b || b.dead) b = a.mesh = make(a, scene);
     pose(b, a, off);
     show(b, near, shadow);
     b.sphere.center.copy(a.J.hip).lerp(a.J.sh, 0.5).add(off);
-    b.mat.emissive.setScalar(flash * 0.75);
+    HK.Body.hit(b.mat, flash);
   };
   Fa.SP = SP; Fa.dims = dims;
 })();

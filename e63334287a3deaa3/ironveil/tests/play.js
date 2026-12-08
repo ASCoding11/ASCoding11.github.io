@@ -49,7 +49,8 @@
    ROUTES are waypoints through each map: [x, z] walk there; ['use', id] go to that target and hold E; ['wait', x, z, s]
    go there and wait (a fuse); ['hold', x, z] go there and stay (a mission that ends by itself); ['exit'] walk to the
    way out; ['straight', x, z] walk straight there, off the path grid (a stair, the belfry floor); ['until', phase] stay
-   put, fighting, until the mission's phase is that (a roof to hold); ['snipe', phases, ring,
+   put, fighting, until the mission's phase is that (a roof to hold); ['ready', id] stay put, fighting, until that target
+   can take a charge (a tank that has stopped); ['snipe', phases, ring,
    arches] while the mission's phase is one of those, stand at whichever arch (points on the ring, walked round in order)
    sees the most soldiers, the ones hunting someone first, else the one that sees the man they are after; ['ring', ring,
    k] walk round the ring to point k; ['phase', name] marks where to carry on after coming back in at a checkpoint in that
@@ -77,7 +78,22 @@ const ROUTES = {
   battery: [[-56, -36], [-56, -29], [-47, -21], [-42.5, -17], [-42.5, -10], ['phase', 'trench'], [-42.5, -2], [-42.5, 1.5], [-50.5, 1.5], [-50.5, 5.5], [-66.5, 5.5], [-66.5, 9.5], [-66, 12.5], [-63, 16],
     ['phase', 'gal'], [-58, 18.5], ['use', 'G1'], ['phase', 'guns'], ['wait', -48, 18.5, 14.5], ['use', 'G2'], ['wait', -16, 18.5, 14.5], ['use', 'G3'], ['wait', 16, 18.5, 14.5], ['use', 'G4'], ['wait', 48, 18.5, 14.5],
     ['phase', 'point'], [57.5, 16], [58, 8], [62, 4.5], [70, 10], [75.5, 18], [75.5, 21.2], ['straight', 74.2, 21.2], ['straight', 67, 21.2], ['straight', 67.2, 23.2], ['straight', 70.2, 23.8], ['use', 'F'],
-    ['phase', 'hold'], ['until', 'boat'], ['phase', 'boat'], ['straight', 67.2, 23.2], ['straight', 67, 21.2], ['straight', 74.4, 21.2], ['straight', 75.6, 21.2], [76, 32], ['exit']]
+    ['phase', 'hold'], ['until', 'boat'], ['phase', 'boat'], ['straight', 67.2, 23.2], ['straight', 67, 21.2], ['straight', 74.4, 21.2], ['straight', 75.6, 21.2], [76, 32], ['exit']],
+  crossroads: [[0, 6], [-1.8, 9.8], ['phase', 'w1'], ['until', 'w2'], ['phase', 'w2'], ['wait', -4.6, 9.4, 1.5], [-1.8, 9.8], ['until', 'tank1'],
+    ['phase', 'tank1'], ['wait', -4.6, 9.4, 1], [-8, 3], [-26.5, 3], [-26.5, 16], [-30, 30], [-27, 41.5], ['ready', 'T1'], [-15, 40.5], ['use', 'T1'], ['wait', -16, 41, 7],
+    ['phase', 'fall'], [-27, 41.5], [-30, 30], [-26.5, 16], [-26.5, 3], [-26.5, -17], [-23, -18], [-23, -23],
+    ['phase', 'hold'], ['wait', -24, -31, 1], ['until', 'tank2'],
+    ['phase', 'tank2'], [-28, -34], [-28, -40], [-26, -46], [-12, -48], ['ready', 'T2'], [0, -48], [0, -34], ['use', 'T2'], ['wait', 1, -42, 7],
+    ['phase', 'relief'], ['exit']],
+  // through the breach, across the lawn and in by the kitchen door (its ammunition); along the corridor to the operations
+  // room (the maps on its table) and the study; the safe, and back into the operations room for the blast; the plans; out
+  // by the study's door, across the terrace (ammunition) and the stable yard into the signals office; the radio; then
+  // through the arch to the car at the back gate
+  chateau: [[-34, -66], [-33, -58], [-22, -44], [-17, -33], [-17, -27.5], ['phase', 'house'], ['wait', -15.5, -28.4, 0.5], [-12, -28], [-4, -28], [0, -27.5], [8, -28], [8.5, -24.5], ['use', 'O'],
+    [10.5, -17.5], [14.5, -19.5], ['use', 'S'], ['wait', 10.5, -17.5, 7],
+    ['phase', 'alarm'], ['use', 'P'],
+    ['phase', 'yard'], [18, -20], [22, -21], ['wait', 21.5, -27.6, 0.5], [24, -20], [28.5, -20], [34, -18.5], [37, -15], [37, -11.5], ['use', 'R'], ['wait', 33, -19, 7],
+    ['phase', 'out'], ['exit']]
 };
 const SKILLS = { ace: { see: 60, seeHot: 60, react: 0.35, turn: 4.2, wob: 0.011, tol: 0.035, retreat: 0 }, human: { see: 30, seeHot: 60, react: 0.6, turn: 2.6, wob: 0.03, tol: 0.05, retreat: 35 } };
 const argv = process.argv.slice(2), opt = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : d; };
@@ -128,6 +144,7 @@ function installBot([route, SK]) {
     if (k === 'exit') { goTo(MO.level.exit.x, MO.level.exit.z, dt); return; }
     if (k === 'phase') { B.i++; return; }
     if (k === 'until') { if (MO.mission.state_().phase === w[1]) B.i++; return; }
+    if (k === 'ready') { const t = MO.level.targets.find((q) => q.id === w[1]); if (!t || t.planted || !t.locked || !t.locked(MO.mission)) B.i++; return; }
     if (k === 'straight') { if (Math.hypot(w[1] - P.pos.x, w[2] - P.pos.z) < 0.4) { B.i++; return; } straight(w[1], w[2], dt); return; }
     if (k === 'ring') { ringAt(w[1]); if (ringTo(w[1], w[2], dt)) B.i++; return; }
     if (k === 'snipe') { const ph = MO.mission.state_().phase, R = w[2], C = MO.missions.current.courier; if (w[1].indexOf(ph) < 0) { B.i++; return; } ringAt(R);
@@ -304,10 +321,10 @@ async function soundRun(DUR) {
     const bad = await page.evaluate(() => window.__mo.reach()); (bad.length ? fail : pass)('reach: ' + (bad.length ? bad.join(', ') : 'everything can be walked to'));
     const nav = await page.evaluate(navCheck); (nav.bad ? fail : pass)('paths: ' + (nav.bad ? nav.bad + ' ways the path grid believes in that a soldier cannot walk, such as ' + nav.first.join('; ') : 'the path grid agrees with the collision (' + nav.links + ' links walked)'));
     await page.evaluate(installBot, [ROUTES[mission], SKILLS[skill]]);
-    let last = '', stuck = 0, r = null, deaths = 0, end = 'ran out of time', why = null;
+    let last = '', stuck = 0, r = null, deaths = 0, end = 'ran out of time', why = null; const where = [];
     for (let k = 0; k < 900; k++) {
-      r = await page.evaluate(() => { __mo.step(150); const B = window.__bot, P = MO.player, M = MO.mission; return { st: M.state, i: B.i, x: +P.pos.x.toFixed(1), z: +P.pos.z.toFixed(1), t: M.time | 0, kills: MO.enemies.kills, hold: B.route[B.i] && (B.route[B.i][0] === 'hold' || B.route[B.i][0] === 'snipe') }; });
-      if (r.st === 'dead') { deaths++; if (deaths > 40) { end = 'died 40 times'; break; } await page.waitForTimeout(1700); await page.evaluate(() => __mo.deploy(true)); await page.waitForFunction(inPlay, null, { timeout: 120000 });      // (wait for the game, not for a fixed time: a loaded machine is slow to come back in)
+      r = await page.evaluate(() => { __mo.step(150); const B = window.__bot, P = MO.player, M = MO.mission; return { st: M.state, i: B.i, x: +P.pos.x.toFixed(1), z: +P.pos.z.toFixed(1), t: M.time | 0, kills: MO.enemies.kills, ph: M.state_ && M.state_() && M.state_().phase, hold: B.route[B.i] && (B.route[B.i][0] === 'hold' || B.route[B.i][0] === 'snipe') }; });
+      if (r.st === 'dead') { deaths++; where.push((r.ph ? r.ph + ' ' : '') + 'step ' + r.i + ' (' + r.x + ', ' + r.z + ')'); if (deaths > 40) { end = 'died 40 times'; break; } await page.waitForTimeout(1700); await page.evaluate(() => __mo.deploy(true)); await page.waitForFunction(inPlay, null, { timeout: 120000 });      // (wait for the game, not for a fixed time: a loaded machine is slow to come back in)
         await page.evaluate(() => { const B = window.__bot, P = MO.player; B.path = null; B.spot = null; B.waitT = 0; B.rs = -1; let best = B.i, bd = 1e9, j0 = 0, j1 = B.route.length;      // carry on from the step nearest where it came back in
           const ph = MO.mission.state_().phase, m = ph === undefined ? -1 : B.route.findIndex((w) => w[0] === 'phase' && w[1] === ph);      // (within the part of the route for the phase it came back in to, if marked)
           if (m >= 0) { best = j0 = m + 1; const n = B.route.findIndex((w, j) => j > m && w[0] === 'phase'); if (n > 0) j1 = n; }
@@ -317,7 +334,7 @@ async function soundRun(DUR) {
       const key = r.i + '|' + r.x + '|' + r.z + '|' + r.kills; stuck = key === last ? stuck + 1 : 0; last = key;
       if (stuck > (r.hold ? 60 : 24)) { end = 'stuck at step ' + r.i + ' (' + r.x + ', ' + r.z + ')'; why = await page.evaluate(stall); break; }
     }
-    (end === 'done' ? pass : fail)('walk: ' + end + ' after ' + (r ? r.t : 0) + ' s of play, ' + deaths + ' deaths'); if (why) console.log('       what it saw: ' + JSON.stringify(why));
+    (end === 'done' ? pass : fail)('walk: ' + end + ' after ' + (r ? r.t : 0) + ' s of play, ' + deaths + ' deaths'); if (where.length) console.log('       died at: ' + where.join('; ')); if (why) console.log('       what it saw: ' + JSON.stringify(why));
     const gave = await page.evaluate(() => MO.enemies.gaveUp || 0); if (gave > 3) fail('soldiers gave up trying to walk somewhere ' + gave + ' times: something is in their way that the path grid does not know about');
     const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | '));
     await ctx.close();

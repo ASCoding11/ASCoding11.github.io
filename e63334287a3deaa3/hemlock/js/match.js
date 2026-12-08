@@ -92,21 +92,29 @@
   };
   HK.on('itemRest', it => { if (M.net) M.net.itemEvent('rs', it); });
   // on the browser that simulates c: put the thing in their pack (what won't fit goes back on the ground)
-  M.take = function (c, type, n) {
-    const left = c.give(type, n), d = HK.ITEMS[type];
+  // (at: where it lay and how, [x, y, z, qx, qy, qz, qw], for the hand to reach to and for it to be drawn there until the
+  // hand gets to it; armed: something was already in the right hand, so the left reaches; inHand: it went into the right)
+  M.take = function (c, type, n, at) {
+    const armed = !!c.item, before = c.item, left = c.give(type, n), d = HK.ITEMS[type], inHand = c.item === type && before !== type;
     if (left > 0) c.dropStack({ type, n: left }, 1.4);
     if (left < n) {
-      if (c.act.type === 'idle') C.setAct(c, 'pickup', { dur: 0.26 });
+      if (c.act.type === 'idle') C.setAct(c, 'pickup', { dur: 0.26, at, armed, got: type, inHand });
       if (c.isLocal) { HK.emit('sfx', 'pick'); HK.emit('msg', HK.t('Picked up {what}.', { what: d.kind === 'ammo' ? HK.t(n > 1 ? '{n} arrows' : '1 arrow', { n }) : HK.t(d.name).toLowerCase() })); }
     } else if (c.isLocal) HK.emit('msg', d.kind === 'pack' ? HK.t('You already carry a backpack.') : HK.t(HK.isTouch ? 'No room for the {item}. Drop something first.' : 'No room for the {item}. Drop something first (Q).', { item: HK.t(d.name).toLowerCase() }));
   };
+  const lying = it => [it.pos.x, it.pos.y, it.pos.z, it.quat.x, it.quat.y, it.quat.z, it.quat.w];
+  M.lying = lying;
+  // someone else took it (simulated in another browser): kept for a moment, for the pickup their next update starts
+  // (net.js) to reach to where it lay
+  M.seenTake = function (c, type, at) { if (c && at) c.pickNet = { at, got: type, armed: !!c.item, T: HK.now() }; };
   // host or solo: hand a loose item to c if it is still there
   M.grant = function (c, id) {
     const it = Items.get(id);
     if (!it || !c || !c.alive) return false;
+    const at = lying(it);
     Items.remove(id);
     if (M.net) M.net.event(['gr', id, c.id, it.type, it.n]);
-    if (c.owned) M.take(c, it.type, it.n);
+    if (c.owned) M.take(c, it.type, it.n, at); else M.seenTake(c, it.type, at);
     return true;
   };
   M.tryPickup = function (c, it) {

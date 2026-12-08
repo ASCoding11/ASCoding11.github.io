@@ -11,6 +11,13 @@
   P.add = (list) => { for (const b of list) { b.id = boxes.length; boxes.push(b);
     for (let j = ci(b.minZ); j <= ci(b.maxZ); j++) for (let i = ci(b.minX); i <= ci(b.maxX); i++) (grid[j * GN + i] = grid[j * GN + i] || []).push(b); } };
   P.remove = (b) => { b.dead = true; };
+  /* a box that moves (a tank's hull): out of the grid cells it covered, new bounds, into the cells it covers now. It keeps
+     its id, so a vehicle carries its colliders along without leaving a trail of dead boxes in the cells behind it */
+  P.moveBox = (b, minX, maxX, minZ, maxZ) => {
+    for (let j = ci(b.minZ); j <= ci(b.maxZ); j++) for (let i = ci(b.minX); i <= ci(b.maxX); i++) { const L = grid[j * GN + i]; if (!L) continue; const k = L.indexOf(b); if (k >= 0) L.splice(k, 1); }
+    b.minX = minX; b.maxX = maxX; b.minZ = minZ; b.maxZ = maxZ;
+    for (let j = ci(minZ); j <= ci(maxZ); j++) for (let i = ci(minX); i <= ci(maxX); i++) (grid[j * GN + i] = grid[j * GN + i] || []).push(b);
+  };
 
   /* slide a standing cylinder (feet at y, radius r, height h) to x,z; returns the corrected position in out */
   P.move = (out, x, y, z, r, h) => {
@@ -96,8 +103,14 @@
   };
   const nc = (v) => MO.clamp(Math.floor((v + NH) / NS), 0, NN - 1);
   P.walkable = (x, z) => P.nav && !P.nav[nc(z) * NN + nc(x)];
-  function nearestFree(i, j) { if (!P.nav[j * NN + i]) return j * NN + i;
-    for (let r = 1; r < 8; r++) for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { if (Math.max(Math.abs(di), Math.abs(dj)) !== r) continue; const a = i + di, b = j + dj; if (a >= 0 && b >= 0 && a < NN && b < NN && !P.nav[b * NN + a]) return b * NN + a; } return -1; }
+  /* the free cell to start or end a path from when (x, z) is in a blocked one (a man pressed against a wall): the one
+     nearest the real position in the first ring that has any, so a path never starts on the far side of a thin wall */
+  function nearestFree(i, j, x, z) { if (!P.nav[j * NN + i]) return j * NN + i;
+    for (let r = 1; r < 8; r++) { let best = -1, bd = 1e9;
+      for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { if (Math.max(Math.abs(di), Math.abs(dj)) !== r) continue; const a = i + di, b = j + dj;
+        if (a >= 0 && b >= 0 && a < NN && b < NN && !P.nav[b * NN + a]) { const d = Math.hypot((a + 0.5) * NS - NH - x, (b + 0.5) * NS - NH - z); if (d < bd) { bd = d; best = b * NN + a; } } }
+      if (best >= 0) return best; }
+    return -1; }
   function gridClear(x0, z0, x1, z1) { const d = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(d / 0.5); for (let k = 1; k < n; k++) { const t = k / n; if (P.nav[nc(z0 + (z1 - z0) * t) * NN + nc(x0 + (x1 - x0) * t)]) return false; } return true; }
   const gs = new Float32Array(NN * NN), came = new Int32Array(NN * NN), state = new Uint8Array(NN * NN);
   /* the open list: a binary heap kept in two fixed arrays (cost, cell), so a search makes no garbage. A soldier asks for a
@@ -119,7 +132,7 @@
   };
   function search(ax, az, bx, bz) {
     const nav = P.nav; if (!nav) return null;
-    const s = nearestFree(nc(ax), nc(az)), g = nearestFree(nc(bx), nc(bz)); if (s < 0 || g < 0) return null;
+    const s = nearestFree(nc(ax), nc(az), ax, az), g = nearestFree(nc(bx), nc(bz), bx, bz); if (s < 0 || g < 0) return null;
     state.fill(0); hLen = 0; const gi = g % NN, gj = (g / NN) | 0;
     gs[s] = 0; came[s] = -1; state[s] = 1; push(s, 0); let found = false, steps = 0;
     while (hLen && steps++ < 9000) {

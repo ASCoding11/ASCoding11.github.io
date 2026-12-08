@@ -359,7 +359,7 @@
       const out = me.alive && me.inFog;
       const txt = out ? L('You are in the fog. Get back inside the wall.') : z.shrinking ? L('The fog is closing in') : z.nextIn > 0 ? L('Fog closes in {t}', { t: mmss(z.nextIn) }) : L('The fog has closed');
       set('zoneLine', 'text', txt); set('zoneLine', 'cls', out ? 'bad' : '');
-      set('fogv', 'op', out ? 0.75 : 0);
+      set('fogv', 'op', out ? 0.4 : 0);
     } else { set('zoneLine', 'text', ''); set('fogv', 'op', 0); }
     // what the arena has let loose nearest to you
     const hp = me.alive ? me.pos : (view || me.pos), tn = M.time(), hz = M.phase === 'play' ? HK.Arena.nearest(hp.x, hp.z, tn) : null;

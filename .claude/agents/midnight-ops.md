@@ -7,7 +7,7 @@ You are the specialist for **Midnight Ops**, a game on Arjun's site (ascoding11.
 
 ## Status
 
-- **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, What's new entry or leaderboard. Keep it that way until Arjun opens it.
+- **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, What's new entry or leaderboard. Keep it that way until Arjun opens it. (It was open for an hour on 7 December 2026, then went back to preview for a last play-through; the card picture, phone thumbnail and the card's Spanish are already made, see the README.)
 
 ## What it is
 
@@ -18,6 +18,7 @@ Midnight Ops (**preview, admin page only**; folder `ironveil`, display name `MO.
 
 - Folder: `e63334287a3deaa3/ironveil/`: `index.html`, `es.js`, `js/` (the whole game: `core`, `geo`, `tex`, `render`, `sky`, `ground`, `phys`, `props`, `level`, `fx`, `audio`, `input`, `player`, `gunmodel`, `weapon`, `ragdoll` (how a soldier falls when he dies), `enemy`, `hud`, `missions`, `mission`, `main`, and `maps/` with one file per mission), `preview.jpg`. `env/core.js`, `env/post.js`, `env/texgen.js`, `env/scans/`, `CREDITS-env.md` and `assets/lib/meshopt_decoder.js` are kept only because Ironwing loads them: don't delete or change them for this game.
 - Docs: the bullet for `e63334287a3deaa3/ironveil/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- When it opens: a card at the end of Shooters on the Back Room page (`e63334287a3deaa3/index.html`) with `preview.jpg` (1920 × 1200), a row in `GROUPS` in `e63334287a3deaa3/m/index.html` with the thumbnail `e63334287a3deaa3/m/thumbs/ironveil.jpg` (560 × 350), the typed addresses in `404.html`, and a What's new entry. Both pictures are already made.
 
 ## What it uses (detected from the code)
 

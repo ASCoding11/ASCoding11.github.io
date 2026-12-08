@@ -234,15 +234,22 @@
     c.h += dh * dt;
     c.ang += -inp.mx * T.CLIMB_ORBIT * dt;
     this.climbPh = (this.climbPh || 0) + Math.abs(dh) * dt * 5 + Math.abs(inp.mx) * dt * 3;
+    // near the top, going up and not steering round, work round the trunk to the limb under the perch they will step
+    // out onto (W.limbAt), so they come up onto a branch and not between two
+    const pr = Math.min(t.perchR - 0.3, t.r + 0.55);
+    if (dh > 0 && c.h > top - 2.0 && Math.abs(inp.mx) < 0.3) {
+      const da = W.limbAt(t, c.ang, pr) - c.ang, st = Math.max(-2.2 * dt, Math.min(2.2 * dt, da));
+      c.ang += st; this.climbPh += Math.abs(st) / T.CLIMB_ORBIT * 3;
+    }
     const rr = t.r + 0.36;
     this.pos.set(t.x + Math.cos(c.ang) * rr, t.y + c.h, t.z + Math.sin(c.ang) * rr);
     this.yaw = Math.atan2(t.x - this.pos.x, t.z - this.pos.z);
     this.pitch = inp.pitch;
     this.vel.set(0, 0, 0);
     if (c.h >= top - 0.75 && dh > 0) {
-      // up onto the perch
-      const pr = Math.min(t.perchR - 0.3, t.r + 0.55);
-      this.pos.set(t.x + Math.cos(c.ang) * pr, t.perchY, t.z + Math.sin(c.ang) * pr);
+      // up onto the perch, onto the nearest limb if it is close (it is, unless they were steering round)
+      const la = W.limbAt(t, c.ang, pr), a = Math.abs(la - c.ang) < 0.35 ? la : c.ang;
+      this.pos.set(t.x + Math.cos(a) * pr, t.perchY, t.z + Math.sin(a) * pr);
       this.climb = null; this.grounded = true; this.onPlat = true;
       if (this.isLocal) HK.emit('msg', HK.t('You are up in the branches. Wolves can\'t reach you here.'));
     } else if (c.h <= 0.02) { this.pos.y = t.y; this.climb = null; this.grounded = true; this.onPlat = false; }
@@ -356,17 +363,23 @@
   // ------------------------------------------------------------------ animation numbers shared by owned characters and ghosts
   P.animate = function (dt) {
     const sp = Math.hypot(this.vel.x, this.vel.z), a = this.act;
-    const moving = this.climb || this.swimming ? (sp > 0.2 ? 1 : 0) : (this.grounded ? clamp(sp / 1.5, 0, 1) : 0);
+    // (in the air it holds what it was, so a leap off a run keeps its stride; see rig.js)
+    const air = !this.grounded && !this.climb && !this.swimming;
+    const moving = this.climb || this.swimming ? (sp > 0.2 ? 1 : 0) : (this.grounded ? clamp(sp / 1.5, 0, 1) : this.moveAmt);
     this.moveAmt = damp(this.moveAmt, moving, 12, dt);
     this.runAmt = damp(this.runAmt, clamp((sp - T.WALK) / (T.SPRINT - T.WALK), 0, 1), 8, dt);
-    this.gait += sp * dt * (Math.PI / lerp(0.72, 1.18, this.runAmt)) * (this.crouch ? 1.5 : 1);
+    // One step is half a turn of gait. How far a step carries the body (stepL) grows with speed: a walk's short steps,
+    // a run's longer ones and a sprint's longest (rig.js plants each foot for the part of the stride it is down). A foot
+    // lands as gait passes a quarter turn (the right) or three quarters (the left), which is when a footstep sounds.
+    this.stepL = sp < T.WALK ? lerp(0.6, 0.92, clamp((sp - 1.5) / (T.WALK - 1.5), 0, 1)) : lerp(0.92, 1.38, clamp((sp - T.WALK) / (T.SPRINT - T.WALK), 0, 1));
+    if (!air) this.gait += sp * dt * Math.PI / this.stepL;      // in the air rig.js sets the legs for a leap
     // everyone else's footsteps, heard where they fall: a sprint carries, a walk less, a crouch hardly at all, and a foot
-    // in the shallows splashes (yours are main.js's, straight to the ears)
+    // in the shallows splashes, and on ground a flood has just left squelches (yours are main.js's, straight to the ears)
     if (!this.isLocal && this.alive && this.grounded && !this.climb && !this.swimming && this.moveAmt > 0.5) {
-      const ph = Math.floor(this.gait / Math.PI);
+      const ph = Math.floor(this.gait / Math.PI - 0.5);
       if (ph !== this.stepPh) {
         this.stepPh = ph;
-        HK.emit('sfx', W.waterDepth(this.pos.x, this.pos.z) > 0.06 ? 'splash' : 'step', this.pos.x, this.pos.y, this.pos.z, this.crouch ? 0.22 : 0.45 + 0.55 * this.runAmt);
+        HK.emit('sfx', W.stepSound(this.pos.x, this.pos.z), this.pos.x, this.pos.y, this.pos.z, this.crouch ? 0.22 : 0.45 + 0.55 * this.runAmt);
       }
     }
     if (sp > 0.3) {
@@ -406,7 +419,7 @@
     this.climbK = damp(this.climbK, this.climb ? 1 : 0, 10, dt);
     this.sprintK = damp(this.sprintK, this.sprinting ? 1 : 0, 9, dt);
     this.bowK = damp(this.bowK, (a.type === 'draw' || this.aiming) && this.item === 'bow' ? 1 : 0, 12, dt);
-    this.flinchK = Math.max(0, this.flinchK - dt * 4.2);
+    this.flinchK = Math.max(0, this.flinchK - dt * (this.flinchR || 4.2));
     this.flashK = Math.max(0, this.flashK - dt * 9);
     this.kickK = Math.max(0, this.kickK - dt * 5);
     Rig.solve(this, dt);
