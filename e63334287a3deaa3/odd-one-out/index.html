@@ -110,6 +110,11 @@ h1 .o{color:var(--hunt)}h1 .t{color:var(--prop)}
 .optrow{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-top:10px;font-weight:800;font-size:13.5px;color:var(--ink-2)}
 .optrow .seg button{padding:6px 9px;font-size:12.5px}
 .optrow .opt{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+/* the map picker has five buttons: it takes the whole row and its buttons share it; on a narrow phone it sits under its label */
+.optrow .opt.wide{display:flex;flex:1 1 100%;min-width:0}
+.optrow .opt.wide .seg{display:flex;flex:1 1 auto;min-width:0}
+.optrow .opt.wide .seg button{flex:1 1 auto;padding:6px 4px}
+@media (max-width:400px){.optrow .opt.wide{flex-wrap:wrap;gap:4px 8px}.optrow .opt.wide .seg{flex-basis:100%}}
 .how{margin:10px 0 0;padding:0 0 0 18px;font-weight:700;font-size:14px;line-height:1.5;color:var(--ink-2)}
 .how b{color:var(--ink)}
 
@@ -194,6 +199,10 @@ h1 .o{color:var(--hunt)}h1 .t{color:var(--prop)}
 .hset{display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center;margin-top:8px;font-weight:800;font-size:13px}
 .hset .seg button{padding:5px 7px;font-size:12px}
 .hset .seg{justify-self:start;max-width:100%;overflow-x:auto}
+/* the map picker (Rotate and five maps) is too long for the right-hand column: it gets a row of its own under its label */
+.hset .full{grid-column:1/-1}
+.hset .seg.full{display:flex;justify-self:stretch;margin-top:-4px}
+.hset .seg.full button{flex:1 1 auto;padding:5px 3px}
 #lobby.guest .hset .seg{pointer-events:none;opacity:.75}
 #lobbyMin{display:none}
 /* ready up: the button and the count stay outside the scrolling body, so they show even with the card hidden (Hide) */
@@ -340,7 +349,7 @@ body.touch #banner span{font-size:14px}
       <ul id="plist"></ul>
       <div class="label">Match settings <span id="hostNote" style="text-transform:none;letter-spacing:0;font-weight:800"></span></div>
       <div class="hset">
-        <span>Map</span><div class="seg" id="setMap"></div>
+        <span class="full">Map</span><div class="seg full" id="setMap"></div>
         <span>Rounds</span><div class="seg" id="setRounds"><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="7">7</button><button type="button" data-v="10">10</button></div>
         <span>Hide time</span><div class="seg" id="setHide"><button type="button" data-v="20">20s</button><button type="button" data-v="30">30s</button><button type="button" data-v="45">45s</button><button type="button" data-v="60">60s</button></div>
         <span>Hunt time</span><div class="seg" id="setHunt"><button type="button" data-v="180">3:00</button><button type="button" data-v="240">4:00</button><button type="button" data-v="300">5:00</button></div>
@@ -389,7 +398,7 @@ body.touch #banner span{font-size:14px}
           <button id="pracHide" class="btn alt" type="button">Hide practice<small>Fool hunter bots</small></button>
         </div>
         <div class="optrow">
-          <span class="opt">Map <span class="seg" id="pracMap"></span></span>
+          <span class="opt wide">Map <span class="seg" id="pracMap"></span></span>
           <span class="opt">Bots <span class="seg" id="pracDiff"><button type="button" data-v="1">Easy</button><button type="button" data-v="2">Normal</button><button type="button" data-v="3">Hard</button></span></span>
         </div>
         <p id="netMsg" class="msg" role="status"></p>
