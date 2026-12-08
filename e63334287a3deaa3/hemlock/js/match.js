@@ -144,7 +144,9 @@
 
   // ------------------------------------------------------------------ fighting plumbing (routes to the network online)
   M.sendClaim = function (cl) { if (M.net) M.net.event(['hit', cl]); };
-  M.sendResult = function (cl, out, tgt) { if (M.net) M.net.event(['res', cl.aid, cl.seq, cl.tid, out, HK.r2(cl.px), HK.r2(cl.py), HK.r2(cl.pz), HK.r2(cl.dx || 0), HK.r2(cl.dy || 0), HK.r2(cl.dz || 0), cl.kind === 'arrow' ? 1 : 0]); void tgt; };
+  // (a hit that leaves a wound adds where it went in: its part, the spot and the way the blow was going in that part's
+  // frame, and what made it; rig.js's woundAt and woundKind)
+  M.sendResult = function (cl, out, tgt) { if (M.net) M.net.event(['res', cl.aid, cl.seq, cl.tid, out, HK.r2(cl.px), HK.r2(cl.py), HK.r2(cl.pz), HK.r2(cl.dx || 0), HK.r2(cl.dy || 0), HK.r2(cl.dz || 0), cl.kind === 'arrow' ? 1 : 0].concat(out === 'hit' && cl.wr ? cl.wr : [])); void tgt; };
   M.netEvent = function (ev) { if (M.net) M.net.event(ev); };
   M.hitstop = function (s) { M.stop = Math.max(M.stop, s); };
 

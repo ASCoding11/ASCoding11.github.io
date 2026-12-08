@@ -205,6 +205,14 @@
   // ------------------------------------------------------------------ a contact: who decides, and what each side does
   C.claim = function (att, tgt, cl) {
     const M = HK.Match;
+    // (where it struck, as seen from the one hit: across them to their right, up from their feet and ahead of them, and
+    // the way it was going the same way, so the browser that decides the hit can find the spot on its own view of them,
+    // which is a moment on from ours, for the wound it leaves: rig.js)
+    if (tgt.isChar) {
+      const s = Math.sin(tgt.yaw), k = Math.cos(tgt.yaw), rx = cl.px - tgt.pos.x, rz = cl.pz - tgt.pos.z, r = HK.r2;
+      cl.rl = [r(s * rz - k * rx), r(cl.py - tgt.pos.y), r(s * rx + k * rz)];
+      cl.rd = [r(s * (cl.dz || 0) - k * (cl.dx || 0)), r(cl.dy || 0), r(s * (cl.dx || 0) + k * (cl.dz || 0))];
+    }
     if (tgt.owned) {
       const out = C.resolve(tgt, cl);
       C.outcome(att, cl, out);
@@ -218,6 +226,8 @@
       if (pred === 'hit') HK.emit('fx', 'blood', cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
       else HK.emit('fx', 'spark', cl.px, cl.py, cl.pz);
       if (pred === 'hit' && cl.kind === 'arrow') Rig.lodge(tgt, cl.seq + ':' + cl.tid, cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
+      // (and the wound it leaves, where we see it go in, until their browser says where: net.js)
+      if (pred === 'hit' && tgt.isChar) Rig.wound(tgt, cl.aid + ':' + cl.seq + ':' + cl.tid, Rig.woundAt(tgt, cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz), Rig.woundKind(cl.kind, cl.w, cl.heavy));
       M.sendClaim(cl);
     }
   };
@@ -256,6 +266,21 @@
       } else if (a.type === 'attack' && cl.kind === 'melee' && a.t > a.w - 0.1 && a.t < a.w + a.r + 0.06) out = 'clash';
     }
     const ax = cl.ax - v.pos.x, az = cl.az - v.pos.z, al = Math.hypot(ax, az) || 1;
+    if (out === 'hit') {
+      // the wound it leaves, where it went in on them as they are here (from where it struck, as seen from them: claim)
+      // and sent with the result, so every browser puts it in the same place (rig.js, net.js)
+      const wk = Rig.woundKind(cl.kind, cl.w, cl.heavy);
+      if (wk) {
+        let px = cl.px, py = cl.py, pz = cl.pz, dx = cl.dx, dy = cl.dy, dz = cl.dz;
+        if (cl.rl) {
+          const s = Math.sin(v.yaw), k = Math.cos(v.yaw), l = cl.rl, d = cl.rd || [0, 0, 0];
+          px = v.pos.x - k * l[0] + s * l[2]; py = v.pos.y + l[1]; pz = v.pos.z + s * l[0] + k * l[2];
+          dx = s * d[2] - k * d[0]; dy = d[1]; dz = s * d[0] + k * d[2];
+        }
+        const rec = Rig.woundAt(v, px, py, pz, dx, dy, dz);
+        if (rec) { Rig.wound(v, cl.aid + ':' + cl.seq + ':' + cl.tid, rec, wk); cl.wr = rec.concat(wk); }
+      }
+    }
     if (out === 'hit' || out === 'break') {
       const dmg = out === 'break' ? cl.dmg * 0.35 : cl.dmg;
       if (out === 'break') { v.stamina = 0; v.stamT = T.STAM_DELAY * 1.5; }

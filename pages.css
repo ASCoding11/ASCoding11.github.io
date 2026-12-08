@@ -67,8 +67,10 @@ body{background:var(--ground);-webkit-font-smoothing:antialiased;-moz-osx-font-s
 /* ---------- top bar: the same as the home page's ---------- */
 .topbar{border-bottom:1px solid transparent;padding:16px 0}
 .wordmark{font:600 20px/1 var(--head);letter-spacing:-.02em;text-transform:none;display:inline-flex;align-items:center;gap:10px}
-.wordmark::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--ink);
-  -webkit-mask:radial-gradient(circle at 50% 50%,transparent 0 4px,#000 4.5px);mask:radial-gradient(circle at 50% 50%,transparent 0 4px,#000 4.5px)}
+/* the logo before the name: the white version, or the black one when Light is picked (both in logo/). It hangs 4px
+   over the 20px line above and below, so the top bar is no taller than it was with the old dot. */
+.wordmark::before{content:"";flex:none;width:36px;height:28px;margin:-4px 0;background:url(logo/as-logo-dark-mode.svg) center/contain no-repeat}
+:root[data-theme="light"] .wordmark::before{background-image:url(logo/as-logo-light-mode.svg)}
 .nav{gap:2px}
 /* also on pages without the Sign in button (account.js does the same where it is): links on the right, or on their own row on a phone */
 @media (min-width:701px){.topbar .nav{margin-left:auto}}
