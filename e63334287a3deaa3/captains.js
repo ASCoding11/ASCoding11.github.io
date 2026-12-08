@@ -67,10 +67,11 @@
   // and pages draw them only for these accounts. Ids are the cosmetics.js item ids.
   var GIFTS = {
     'BExn2DzDMQYrXn4AVp7BjzQT5dP2': ['bb-goal-carbon-star'],  // Carbon: Boostball's Carbon Star goal explosion
-    'BtkRkTczScP1uXgZN3c1rpEf3Bk1': ['bb-goal-cloudburst']    // Grey: Boostball's Cloudburst goal explosion
+    'BtkRkTczScP1uXgZN3c1rpEf3Bk1': ['bb-goal-cloudburst'],   // Grey: Boostball's Cloudburst goal explosion
+    'N4WbRdSacAYzaIZkH4r1GLfO0Hv1': ['bb-goal-event-horizon']  // Khoren Andrews: Boostball's Event Horizon goal explosion
   };
   // Gifts the captains (the same captains as above) may wear too, in their own Kit, labelled as made for their owner.
-  var CAPTAIN_GIFTS = ['bb-goal-carbon-star', 'bb-goal-cloudburst'];
+  var CAPTAIN_GIFTS = ['bb-goal-carbon-star', 'bb-goal-cloudburst', 'bb-goal-event-horizon'];
 
   var API_KEY = 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM';   // the site's Firebase project (public; the same one as in stats.js)
   var AUTH_KEY = 'firebase:authUser:' + API_KEY + ':[DEFAULT]';
