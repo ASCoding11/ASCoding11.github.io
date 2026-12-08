@@ -54,11 +54,12 @@
     }
   }
   const rr = (a) => (Math.random() - 0.5) * a, R01 = Math.random;
-  let add, smoke, rain, decals, shells, lights = [], dPtr = 0;
+  let add, smoke, gsm, rain, decals, shells, lights = [], dPtr = 0;
 
   F.init = () => {
     const S = MO.R.scene;
     add = F.add = new Pool(900, true); smoke = F.smoke = new Pool(320, false);
+    gsm = F.gunSmoke = new Pool(64, false); gsm.mesh.layers.set(1);      // smoke off your own hot barrel: drawn by the gun's camera, so it rises from the muzzle as you see it
     // --- rain: every drop's position is a function of a seed and the time, wrapped in a box around the camera
     const n = Math.max(1, Math.floor(9000 * MO.R.Q.rain * MO.mood.rain)), g = quad(), seed = new Float32Array(n * 4); for (let i = 0; i < n * 4; i++) seed[i] = Math.random();
     g.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seed, 4)); g.instanceCount = n;
@@ -133,6 +134,7 @@
     else { dust(4, [0.2, 0.19, 0.17], 0.14); sparks(2, [2.5, 1.6, 0.7], 3); for (let i = 0; i < 3; i++) smoke.add({ x: x, y: y, z: z, vx: nx * 2 + rr(2.5), vy: ny * 2 + 1 + rr(2), vz: nz * 2 + rr(2.5), life: 0.6, size: 0.03, r: 0.22, g: 0.2, b: 0.18, a: 1, grav: 10 }); }
     if (tag !== 'cloth') F.decal(x, y, z, nx, ny, nz, 0.055 + R01() * 0.03, tag === 'metal' ? 0.3 : 1);
   };
+  F.barrelSmoke = (x, y, z, k) => { gsm.add({ x: x + rr(0.006), y: y, z: z + rr(0.006), vx: rr(0.1), vy: 0.08 + R01() * 0.08, vz: rr(0.1), life: 1 + R01() * 0.8, size: 0.016 + R01() * 0.01, grow: 0.042, r: 0.3, g: 0.3, b: 0.32, a: 0.1 + 0.32 * k, drag: 1.5, grav: -0.15, spin: rr(1.2), fade: 1 }); };      // k: how hot (0-1)
   F.muzzleSmoke = (x, y, z, dx, dy, dz) => { smoke.add({ x: x, y: y, z: z, vx: dx * 2.5 + rr(0.4), vy: dy * 2.5 + 0.4, vz: dz * 2.5 + rr(0.4), life: 0.6 + R01() * 0.5, size: 0.08, grow: 0.7, r: 0.3, g: 0.3, b: 0.32, a: 0.16, drag: 3, grav: -0.3 }); };
   /* camera shake: F.shake is a 0..1 "trauma" that decays; the frame loop (main.js) turns its square into a smooth wobble, so a
      light knock barely moves the view and a heavy one punches. A blast sets it by distance; a hit on you adds to it; so does
@@ -156,7 +158,7 @@
   };
   let fireT = 0, splashT = 0;
   F.update = (dt, time) => {
-    add.update(dt); smoke.update(dt);
+    add.update(dt); smoke.update(dt); gsm.update(dt);
     F.shake = Math.max(0, Math.min(1, F.shake) - dt * 1.1);
     for (const l of lights) { const u = l.userData; if (u.t > 0) { u.t -= dt; l.intensity = u.t > 0 ? u.i * (u.t / u.d) * (u.t / u.d) : 0; } }
     // brass
