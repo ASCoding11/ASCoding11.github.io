@@ -86,7 +86,9 @@
   // ------------------------------------------------------------------ every step
   C.tick = function (c, dt) {
     const a = c.act;
-    a.t += dt;
+    // a blade that has just cut into someone drags for a moment before it carries on through (a.bite: for how much
+    // longer; see C.outcome)
+    if (a.bite > 0) { a.bite -= dt; a.t += dt * BITE_RATE; } else a.t += dt;
     if (c.queuedT > 0) { c.queuedT -= dt; if (c.queuedT <= 0) c.queued = 0; }
     switch (a.type) {
       case 'attack': {
@@ -292,11 +294,18 @@
     k.x += (dx || 0) * f; k.y += (dy || 0) * f; k.z += (dz || 0) * f;
     v.kickK = 1;
   };
+  // A blow that lands doesn't sail on through as if through air: the swing drags for an instant where it meets them
+  // (seconds of the swing's own time, which runs at BITE_RATE meanwhile): longest for the axe, a moment for a punch.
+  // Only the swing's own browser sees it; others see the swing at its usual pace.
+  const BITE = { fist: 0.03, item: 0.03, knife: 0.045, sword: 0.07, axe: 0.09, spear: 0.06, bow: 0.04 }, BITE_RATE = 0.25;
   // What the attacker does once the contact is decided.
   C.outcome = function (att, cl, out) {
     const mine = att.isLocal;
     if (att.isAnimal) { HK.AI.biteOutcome(att, out); return; }
-    if (out === 'hit' || out === 'break') { if (mine) { HK.emit('hitmark', out, cl.part); HK.Match.hitstop(T.HITSTOP); } }
+    if (out === 'hit' || out === 'break') {
+      if (mine) { HK.emit('hitmark', out, cl.part); HK.Match.hitstop(T.HITSTOP); }
+      if (cl.kind === 'melee' && att.act.type === 'attack' && att.act.seq === cl.seq) att.act.bite = BITE[Rig.clsOf(att.item)] || 0.05;
+    }
     else if (out === 'block') { if (cl.kind === 'melee') C.recoil(att, T.RECOIL); if (mine) HK.emit('combat', 'blocked'); }
     else if (out === 'parry') { if (cl.kind === 'melee') { C.recoil(att, T.STAGGER, true); } if (mine) HK.emit('combat', 'parried'); }
     else if (out === 'clash') { if (cl.kind === 'melee') { C.recoil(att, T.CLASH_RECOIL); att.stamina = Math.max(0, att.stamina - 8); } if (mine) HK.emit('combat', 'clash'); }

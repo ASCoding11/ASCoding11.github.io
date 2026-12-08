@@ -283,6 +283,29 @@
 
   function mix(a, b, k, out) { for (let i = 0; i < NP; i++) out[i] = a[i] + (b[i] - a[i]) * k; }
   function lagr(a, m, b, u, out) { const ka = (1 - u) * (1 - 2 * u), km = 4 * u * (1 - u), kb = u * (2 * u - 1); for (let i = 0; i < NP; i++) out[i] = a[i] * ka + m[i] * km + b[i] * kb; }
+  const lag1 = (a, m, b, u) => a * (1 - u) * (1 - 2 * u) + m * 4 * u * (1 - u) + b * u * (2 * u - 1);
+  // the chest leaned to ln and turned to tw instead of out[LN] and out[TW], with the hand and the blade left where they
+  // were in the world. As Rig.solve builds it: the chest's pivot is SPINE up the leaned body from the hips; the chest
+  // leans about the body's right, turns about its leaned up, then tips (RL), and a hand's offset is turned by the pitch,
+  // p, before all that. (Leaning further, or turning further, in the solve, it all still lines up: the leans and the
+  // turns each add up about one axis.)
+  function rebody(out, ln, tw, p) {
+    const cp = Math.cos(p), sp = Math.sin(p), cr = Math.cos(out[RL]), sr = Math.sin(out[RL]);
+    const ct0 = Math.cos(out[TW]), st0 = Math.sin(out[TW]), cl0 = Math.cos(out[LN]), sl0 = Math.sin(out[LN]);
+    const ct = Math.cos(tw), st = Math.sin(tw), cl = Math.cos(ln), sl = Math.sin(ln);
+    for (let i = HR; i <= DR; i += 3) {
+      // out to the body's right, up and forward
+      const x = out[i], y = out[i + 1] * cp + out[i + 2] * sp, z = out[i + 2] * cp - out[i + 1] * sp;
+      const xr = x * cr + y * sr, yr = y * cr - x * sr, a = xr * ct0 - z * st0, c = xr * st0 + z * ct0;
+      let by = yr * cl0 - c * sl0, bz = yr * sl0 + c * cl0;
+      if (i === HR) { by += D.SPINE * (cl0 - cl); bz += D.SPINE * (sl0 - sl); }
+      // and back into the chest as it now is
+      const yr1 = by * cl + bz * sl, c1 = bz * cl - by * sl, xr1 = a * ct + c1 * st, z1 = c1 * ct - a * st;
+      const x1 = xr1 * cr - yr1 * sr, y1 = xr1 * sr + yr1 * cr;
+      out[i] = x1; out[i + 1] = y1 * cp - z1 * sp; out[i + 2] = z1 * cp + y1 * sp;
+    }
+    out[LN] = ln; out[TW] = tw;
+  }
   // swap a pose between "right hand leads" and "left hand leads"
   function mirrorPose(p) {
     const a = p[HR], b = p[HU], c = p[HF];
@@ -302,7 +325,19 @@
     if (a.type === 'attack' || a.type === 'throw') {
       const cl = CLIPS[a.clip], t = a.t;
       if (t < a.w) mix(a.from, cl.W, HK.easeOut(t / a.w), out);
-      else if (t < a.w + a.r) { let u = (t - a.w) / a.r; u = u * 0.6 + u * u * (3 - 2 * u) * 0.4; lagr(cl.W, cl.M, cl.E, u, out); }
+      else if (t < a.w + a.r) {
+        // (the arm comes through slowly at first, behind the body, and fastest at the middle of the cut, where it meets
+        // what it hits; the follow-through slows as it goes)
+        let u = (t - a.w) / a.r; u = u * 0.35 + u * u * (3 - 2 * u) * 0.65;
+        lagr(cl.W, cl.M, cl.E, u, out);
+        // The body leads the blow: the hips turn into it first, then the shoulders turn and the chest leans into it, and the
+        // arm comes through last, so the cut is whipped round (or down) by the body instead of swung by a body moving with
+        // it. Only the body is ahead: the hand and the blade stay exactly where the plain blend of the three poses puts them
+        // (so what the cut can hit doesn't change)
+        const uh = 1 - (1 - u) * (1 - u) * (1 - u), uc = 1 - (1 - u) * (1 - u);
+        out[HY] = lag1(cl.W[HY], cl.M[HY], cl.E[HY], uh);
+        rebody(out, lag1(cl.W[LN], cl.M[LN], cl.E[LN], uc), lag1(cl.W[TW], cl.M[TW], cl.E[TW], uc), clamp(c.pitch || 0, -1.1, 1.1) * c.pitchK);
+      }
       else {
         // back to the stance: a punch snaps back as fast as it went out (snap: how sharply), a weapon comes round
         const k = Math.min(1, (t - a.w - a.r) / a.rc), sn = (Rig.CLIP_INFO[a.clip] || 0).snap;
