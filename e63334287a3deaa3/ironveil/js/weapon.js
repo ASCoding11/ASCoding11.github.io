@@ -21,11 +21,11 @@
   'use strict';
   const MO = window.MO, W = MO.weapon = { reloading: false, nades: 2, inspT: 0, spread: 0.03, flashOnGun: 0.3, scopeK: 0, swayP: 0, swayY: 0, breath: 1, holding: false, gasping: false };      // flashOnGun: fx.js F.forGun; scopeK: how far into the scope view (0-1); sway: the scope's drift, added to the view (player.js)
   const GUNS = [
-    { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1, vk: 1, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20,
+    { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1, vk: 1, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20, smoke: 0.045,
       pose: { p: [0.1, -0.065, -0.30], r: [0, 0.1, -0.05] } },      // held higher and closer, a little turned in, so the gun and hands fill the lower right (until December 2026: p [0.105, -0.082, -0.37], r [0.05, 0.07, -0.10])
-    { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.2, vk: 3.4, pitch: 1.04, rEmpty: 2.45, rFull: 2.45, pouch: 8, clip: true, sound: 'shot_rifle', act: 'action',      // (the same .30-06 round as the M1903, so the same report, and its action cycling; until December 2026 the Thompson's shot played lower)
+    { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.2, vk: 3.4, pitch: 1.04, rEmpty: 2.45, rFull: 2.45, pouch: 8, smoke: 0.11, clip: true, sound: 'shot_rifle', act: 'action',      // (the same .30-06 round as the M1903, so the same report, and its action cycling; until December 2026 the Thompson's shot played lower)
       pose: { p: [0.1, -0.064, -0.25], r: [0, 0.1, -0.05] } },      // (until December 2026: p [0.108, -0.09, -0.3], r [0.05, 0.07, -0.10])
-    { name: 'M1903 SNIPER', mag: 5, reserve: 25, cap: 40, rpm: 60, auto: false, dmg: 150, far: 1, hip: 0.055, ads: 0, heatHip: 0.02, heatAds: 0, heat: 0, kick: 2.4, vk: 3.8, pitch: 1, rEmpty: 0, rFull: 0, pouch: 5,
+    { name: 'M1903 SNIPER', mag: 5, reserve: 25, cap: 40, rpm: 60, auto: false, dmg: 150, far: 1, hip: 0.055, ads: 0, heatHip: 0.02, heatAds: 0, heat: 0, kick: 2.4, vk: 3.8, pitch: 1, rEmpty: 0, rFull: 0, pouch: 5, smoke: 0.16,
       bolt: true, scope: 4, adsRate: 9, eye: true, sound: 'shot_rifle',      // worked by hand; magnifies 4 times; slower to the eye; aimed, its `sight` (the eye point) goes to your eye
       pose: { p: [0.1, -0.07, -0.31], r: [0, 0.1, -0.05] } }      // (a little further out than the others: its scope is big, and the bolt comes back toward your eye)
   ];
@@ -41,6 +41,9 @@
   // its single-round reload, and the breath behind the scope
   let cyc = -1, cycOpen = false, cycS1 = false, cycS2 = false, cycShell = false, rl = null, breath = 1, gasp = 0, gaspLock = false, steadyK = 0, swayT = 0, scoped = false;
   let meleeT = 0, meleeCool = 0, shotI = 0;
+  // recentring: the pitch the burst began at and how much of its climb is still to come back (radians); and the barrel's
+  // heat for its smoke (0-1) with the time to the next wisp
+  let p0 = 0, owed = 0, smokeH = 0, smokeT = 0;
   /* sideways recoil follows the same path every burst, so it can be learned: straight up for a round, off to one side,
      back across, and round again (a new burst starts 0.35 s after the last round). Only a little of it is chance. */
   const PAT = [0, 0.15, 0.45, 0.7, 0.6, 0.25, -0.2, -0.6, -0.8, -0.55, -0.1, 0.4, 0.75, 0.6];
@@ -116,7 +119,7 @@
   /* the start of a mission (or a checkpoint): the mission's two guns, full, the first in the hands */
   W.reset = (lo) => {
     loadout(lo || missionGuns());
-    W.nades = 2; W.inspT = 0; meleeT = 0; meleeCool = 0; melTgt = null; melLanded = true; for (const q in rc) rc[q].x = rc[q].v = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; wasFire = false;
+    W.nades = 2; W.inspT = 0; meleeT = 0; meleeCool = 0; melTgt = null; melLanded = true; for (const q in rc) rc[q].x = rc[q].v = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; owed = 0; smokeH = 0; wasFire = false;
     cyc = -1; rl = null; breath = 1; gasp = 0; gaspLock = false; steadyK = 0; scoped = false; W.holding = false; W.gasping = false; W.breath = 1; W.scopeK = 0; W.swayP = W.swayY = 0;
     ST.forEach((s, i) => { s.ammo = GUNS[i].mag; s.reserve = GUNS[i].reserve; s.open = false;
       if (s.M) { s.M.mag.position.copy(s.magBase); s.M.mag.rotation.set(0, 0, 0); s.M.mag.visible = !GUNS[i].bolt; s.M.lhand.position.copy(s.lBase); s.M.lhand.quaternion.set(0, 0, 0, 1); s.M.rhand.position.copy(s.rBase); s.M.rhand.quaternion.set(0, 0, 0, 1); s.M.rhand.visible = true; if (s.M.bhand) s.M.bhand.visible = false; s.M.root.visible = false; } });
@@ -135,7 +138,7 @@
 
   function fire() {
     const P = MO.player, cam = MO.R.camera, A = MO.audio;
-    if (sinceShot > 0.35) shotI = 0; const pat = shotI < PAT.length ? PAT[shotI] : PAT[4 + (shotI - 4) % (PAT.length - 4)]; shotI++;      // where in the burst this round is
+    if (sinceShot > 0.35) { shotI = 0; p0 = P.pitch; owed = 0; } const pat = shotI < PAT.length ? PAT[shotI] : PAT[4 + (shotI - 4) % (PAT.length - 4)]; shotI++;      // where in the burst this round is
     S.ammo--; P.shots++; cool += 60 / G.rpm; heat = Math.min(1, heat + G.heat); sinceShot = 0;
     // where the round goes: a cone that opens when moving and with sustained fire, and closes when aiming and crouched
     const spread = (MO.lerp(G.hip, G.ads, P.aimK) + MO.sat(P.speed / 6) * 0.02 * (1 - 0.6 * P.aimK) + heat * MO.lerp(G.heatHip, G.heatAds, P.aimK)) * (P.crouchK > 0.5 ? 0.75 : 1) * (P.grounded ? 1 : 2.2);
@@ -163,16 +166,21 @@
     v3.copy(M.eject).applyMatrix4(root.matrixWorld); const rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
     if (!G.bolt) MO.fx.shell(v3.x, v3.y, v3.z, rx * (1.6 + Math.random()) + P.vel.x, 1.4 + Math.random() * 0.8, rz * (1.6 + Math.random()) + P.vel.z);      // (a bolt gun's case comes out when the bolt is drawn)
     if (G.clip && S.ammo === 0) { A && A.play('ping', { vol: 0.9 }); MO.fx.shell(v3.x, v3.y, v3.z, rx * 0.6 + P.vel.x, 2.6, rz * 0.6 + P.vel.z); }      // the empty clip goes with the last case
-    const k = MO.lerp(1, 0.62, P.aimK) * (P.crouchK > 0.5 ? 0.85 : 1) * G.kick;
+    const k = MO.lerp(1, 0.62, P.aimK) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.85 : 1) * G.kick;      // aimed, crouched and above all lying down, the gun is held steadier
     sp.kz.v += 1.5 * k; sp.kp.v += 1.1 * k; sp.ky.v += (Math.random() - 0.5) * 1.3 * k; sp.kr.v += (Math.random() - 0.5) * 1.6 * k;
-    const vk = G.vk || 1, ak = 1 - 0.45 * P.aimK; rc.z.x += 0.0125 * vk * ak; rc.p.x += 0.02 * vk * ak; rc.r.x += (Math.random() - 0.3) * 0.018 * vk; rc.y.x += (Math.random() - 0.5) * 0.01 * vk;
+    const vk = G.vk || 1, ak = 1 - 0.4 * P.aimK; rc.z.x += 0.016 * vk * ak; rc.p.x += 0.026 * vk * ak; rc.r.x += (Math.random() - 0.3) * 0.022 * vk; rc.y.x += (Math.random() - 0.5) * 0.012 * vk;
     if (G.act) A && A.play(G.act, { vol: 0.9, delay: 0.028 }); MO.buzz(G.auto ? 22 : 60, G.auto ? 0.5 : 1);
-    /* the view: a kick up that comes back (kickP; a rifle's is bigger, being gone before the next shot), a climb that stays
-       (pitch: pull down against it) and the burst's sideways path (PAT, in kickY and yaw). Then the shake, which never moves
-       where the rounds go and follows Settings > Camera shake: a roll every shot, and through a long burst a wobble (fx trauma). */
-    P.kickP += 0.012 * k * (1 + heat * 0.6) * (G.auto ? 1 : 1.3);
-    P.kickY += (pat * 0.0045 + (Math.random() - 0.5) * 0.0028) * k; P.pitch += 0.0034 * k; P.yaw += (pat * 0.0016 + (Math.random() - 0.5) * 0.0007) * k;
-    P.kickR += (Math.random() < 0.6 ? 1 : -1) * (0.5 + 0.5 * Math.random()) * 0.011 * Math.min(k, 1.6) * (MO.shakeK === undefined ? 1 : MO.shakeK); MO.fx.joltCap(G.auto ? 0.12 : 0.3, G.auto ? 0.6 : 0.45);
+    /* the view: a kick up that comes back (kickP; a rifle's is bigger, being gone before the next shot), a climb (pitch: pull
+       down against it; once the gun stops, 70% of what is left of it eases back, W.update) and the burst's sideways path (PAT,
+       in kickY and yaw). Then what never moves where the rounds go and follows Settings > Camera shake: a roll every shot, a
+       punch of the field of view (fovT, per cent: the view jumps back as if the stock shoved you), and through a long burst
+       a wobble (fx trauma). */
+    P.kickP += 0.019 * k * (1 + heat * 0.5) * (G.auto ? 1 : 1.35);
+    const climb = 0.0052 * k; P.pitch += climb; owed += climb * 0.7;
+    P.kickY += (pat * 0.007 + (Math.random() - 0.5) * 0.004) * k; P.yaw += (pat * 0.0025 + (Math.random() - 0.5) * 0.001) * k;
+    const sk = MO.shakeK === undefined ? 1 : MO.shakeK;
+    P.kickR += (Math.random() < 0.6 ? 1 : -1) * (0.5 + 0.5 * Math.random()) * 0.016 * Math.min(k, 1.6) * sk; MO.fx.joltCap(G.auto ? 0.14 : 0.36, G.auto ? 0.65 : 0.5);
+    P.fovT = Math.min(4, P.fovT + 1.1 * k * (G.auto ? 0.75 : 1.1)); smokeH = Math.min(1, smokeH + (G.smoke || 0.05));
     boltZ = 0.045; P.noise = 1; MO.emit('shot', P.pos.x, P.pos.z);
     if (G.bolt) { cyc = 0; cycOpen = S.ammo === 0; cycS1 = cycS2 = cycShell = false; }      // now the bolt, by hand (the last round: it stays back)
   }
@@ -254,9 +262,16 @@
       trig = MO.damp(trig, I.fire && can ? 1 : 0, 30, dt);
     }
     wasFire = I.fire;
+    /* recentring, as CoD's view kick does: 0.1 s after the last round, what is owed of the climb eases back down (most of it in
+       a third of a second), never below where the burst began, so pulling down against it is never undone */
+    if (owed > 0 && sinceShot > 0.1) { const d = Math.min(owed * (1 - Math.exp(-10 * dt)) + 0.02 * dt, owed, Math.max(0, P.pitch - p0)); P.pitch -= d; owed = P.pitch > p0 + 1e-4 ? owed - d : 0; }
+    // a hot barrel smokes: rounds fired build smokeH, and once the shooting stops wisps curl up off the muzzle, drawn with the gun
+    smokeH = Math.max(0, smokeH - dt * 0.28);
+    if (smokeH > 0.12 && sinceShot > 0.1 && P.alive && !MO.R.hideWeapon && (smokeT -= dt) <= 0) { smokeT = 0.03 + 0.06 * (1 - smokeH);
+      root.updateWorldMatrix(true, false); v2.copy(M.muzzle).applyMatrix4(root.matrixWorld); MO.fx.barrelSmoke(v2.x, v2.y, v2.z, smokeH * (1 - 0.6 * P.aimK)); }
     // swapping: the gun in the hands drops out of view, the other comes up
     let swK = 0;
-    if (swT > 0) { const t0 = swT; swT = Math.max(0, swT - dt); if (t0 > 0.28 && swT <= 0.28) { use(swTo); heat = 0; cool = 0.1; } swK = Math.sin(Math.PI * MO.sat(1 - swT / 0.56)); }
+    if (swT > 0) { const t0 = swT; swT = Math.max(0, swT - dt); if (t0 > 0.28 && swT <= 0.28) { use(swTo); heat = 0; cool = 0.1; smokeH = 0; } swK = Math.sin(Math.PI * MO.sat(1 - swT / 0.56)); }
     const lBase = S.lBase, magBase = S.magBase;
     let lx = 0, ly = 0, lz = 0, my = 0, mrx = 0, tiltR = 0, tiltP = 0, drop = 0, tiltY = 0, rx = 0, rz = 0, magOn = true, grab = 0, rgrab = 0;
     // the bolt gun: the bolt worked by hand after each shot, and its reload a round at a time; the right hand does both
