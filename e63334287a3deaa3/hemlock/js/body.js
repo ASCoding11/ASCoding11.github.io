@@ -176,19 +176,39 @@
   const TORSO = [[0.8, 0.105, 0.098, 0], [0.86, 0.15, 0.112, 0], [0.93, 0.16, 0.118, -0.004], [1.0, 0.15, 0.11, 0], [1.08, 0.136, 0.1, 0.002], [1.18, 0.146, 0.106, 0.006],
     [1.28, 0.16, 0.118, 0.01], [1.37, 0.17, 0.122, 0.01], [1.438, 0.172, 0.112, 0.004], [1.462, 0.16, 0.1, -0.002], [1.482, 0.155, 0.088, -0.008], [1.5, 0.128, 0.075, -0.011],
     [1.513, 0.1, 0.064, -0.011], [1.523, 0.072, 0.056, -0.008], [1.531, 0.046, 0.04, -0.002]];
+  // The slight build (L.body 1): the same skeleton and the same hit boxes, with a narrower ribcage and shoulders, a
+  // smaller waist and wider hips set further back (more rows through the chest, where the bust is: bustZ)
+  const TORSO_F = [[0.8, 0.11, 0.1, -0.002], [0.86, 0.16, 0.116, -0.006], [0.93, 0.166, 0.12, -0.009], [1.0, 0.15, 0.108, -0.004], [1.08, 0.124, 0.093, 0], [1.18, 0.13, 0.097, 0.003],
+    [1.235, 0.138, 0.101, 0.005], [1.27, 0.142, 0.103, 0.006], [1.305, 0.146, 0.105, 0.006], [1.34, 0.15, 0.106, 0.006], [1.375, 0.153, 0.106, 0.005], [1.438, 0.158, 0.1, 0.002],
+    [1.462, 0.149, 0.091, -0.003], [1.482, 0.143, 0.081, -0.008], [1.5, 0.119, 0.07, -0.011], [1.513, 0.093, 0.06, -0.011], [1.523, 0.067, 0.052, -0.008], [1.531, 0.043, 0.038, -0.002]];
   const TE = 2.5;       // how square the torso is
+  // the build being made (setBuild, from geometry): its torso sections, and how far the bust stands out (0: none)
+  let TS = TORSO, BUST = 0;
+  function setBuild(L) { const f = !!L && L.body === 1; TS = f ? TORSO_F : TORSO; BUST = f ? 0.038 : 0; }
   function torsoAt(y, g) {
-    for (let i = 0; i < TORSO.length - 1; i++) {
-      const a = TORSO[i], b = TORSO[i + 1];
-      if (y <= b[0] || i === TORSO.length - 2) { const k = clamp((y - a[0]) / (b[0] - a[0]), 0, 1); return [lerp(a[1], b[1], k) * g, lerp(a[2], b[2], k) * g, lerp(a[3], b[3], k)]; }
+    for (let i = 0; i < TS.length - 1; i++) {
+      const a = TS[i], b = TS[i + 1];
+      if (y <= b[0] || i === TS.length - 2) { const k = clamp((y - a[0]) / (b[0] - a[0]), 0, 1); return [lerp(a[1], b[1], k) * g, lerp(a[2], b[2], k) * g, lerp(a[3], b[3], k)]; }
     }
     return [0.1, 0.1, 0];
   }
+  // how much further forward the front of the torso is at (x, y) for the bust: two soft mounds a little either side of
+  // the middle, highest just below the armpits, sloping gently up to the collarbone and rounding back in underneath,
+  // with a shallow valley between them and nothing at the sides
+  function bustZ(x, y) {
+    if (!BUST) return 0;
+    const ax = Math.abs(x), dy = y - 1.305, v = Math.exp(-(dy * dy) / (dy > 0 ? 0.0056 : 0.002));
+    return BUST * v * Math.max(Math.exp(-((ax - 0.064) * (ax - 0.064)) / 0.00176), 0.42 * Math.exp(-(x * x) / 0.0036));
+  }
   // how far forward the chest is at (x, y)
-  function torsoZ(x, y, g) { const t = torsoAt(y, g), u = Math.min(0.999, Math.abs(x) / t[0]); return t[2] + t[1] * Math.pow(1 - Math.pow(u, TE), 1 / TE); }
+  function torsoZ(x, y, g) { const t = torsoAt(y, g), u = Math.min(0.999, Math.abs(x) / t[0]); return t[2] + t[1] * Math.pow(1 - Math.pow(u, TE), 1 / TE) + bustZ(x, y); }
   // how far inside the torso a point is (1 on its skin), its top taken as open
   const TOP = TORSO[TORSO.length - 1][0];
-  function torsoF(x, y, z, g) { if (y > TOP) return 9; const t = torsoAt(y, g); return Math.pow(Math.abs(x) / t[0], TE) + Math.pow(Math.abs(z - t[2]) / t[1], TE); }
+  function torsoF(x, y, z, g) {
+    if (y > TOP) return 9;
+    const t = torsoAt(y, g), dz = z > t[2] ? Math.max(0, z - t[2] - bustZ(x, y)) : t[2] - z;
+    return Math.pow(Math.abs(x) / t[0], TE) + Math.pow(dz / t[1], TE);
+  }
   // the height of the torso's top at (x, z) (below lo when (x, z) is beyond its sides)
   function torsoTop(x, z, g, lo) { let a = lo, b = TOP; if (torsoF(x, a, z, g) >= 1) return a; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if (torsoF(x, m, z, g) < 1) a = m; else b = m; } return (a + b) / 2; }
   // the neck's cross-sections: [height, half width, half depth, forward offset] (times L.neck), and between them
@@ -237,7 +257,7 @@
     };
     // the palm: [u, how far below the hand's line, half thickness, half width, shade]
     const PALM = [[-0.012, 0.002, 0.0225, 0.04, 1], [0.014, 0.003, 0.0185, 0.044, 1], [0.04, 0.0025, 0.015, 0.0435, 0.98], [0.056, 0.002, 0.0122, 0.041, 0.95], [0.063, 0.002, 0.0098, 0.036, 0.92]];
-    const palm = [[[sg * (0.735 - 0.028 * S), 1.44, 0], [0, 0.029, 0], [0, 0, 0.035], SKIN, [[FO, 1]]]];
+    const wa = L.body === 1 ? L.arm : 1, palm = [[[sg * (0.735 - 0.028 * S), 1.44, 0], [0, 0.029 * wa, 0], [0, 0, 0.035 * wa], SKIN, [[FO, 1]]]];
     for (const p of PALM) palm.push([P(p[0], -p[1], 0), [0, p[2] * S, 0], [0, 0, p[3] * S], SKIN, hw, false, p[4]]);
     const pr = b.tube(palm, 10, 2.8);
     b.cap(pr[pr.length - 1], 10, SKIN, hw, P(0.02, 0, 0), 0.003 * S, 0.9);
@@ -267,14 +287,18 @@
   const DLS = 0.12;
   function dlW(sg, s) { const k = 1 - smooth(-0.01, DLS, s), D = sg < 0 ? DLR : DLL, U = sg < 0 ? UPR : UPL; return k > 0.999 ? [[D, 1]] : [[D, k], [U, 1 - k]]; }
   function buildBody(b, L, q) {
-    const N = q ? 20 : 12, NL = q ? 12 : 8, g = L.girth, A = L.arm, G = L.leg;
+    const N = q ? 20 : 12, NL = q ? 12 : 8, g = L.girth, A = L.arm, G = L.leg, SL = L.body === 1, TK = SL ? 1.07 : 1;     // (TK: fuller hips at the tops of the thighs)
+    // the slight build's shoulder: the top of the arm (its up in the bind pose, out to the side when the arm hangs) less
+    // high near the joint, so the shoulders round off narrower and lower
+    const shY = s => SL ? 1 - 0.14 * (1 - smooth(0.04, 0.12, s)) : 1;
     const top = L.outfit === 1 ? VEST : TUNIC, bare = L.outfit === 2, long = !bare && L.sleeve === 1;
     // ---- torso
     b.gm = G_TORSO;
-    const secs = [];
-    for (const t of TORSO) secs.push([[0, t[0], t[3]], [t[1] * g, 0, 0], [0, 0, t[2] * g], t[0] < 0.99 ? PANTS : top, wTorso(t[0])]);
-    const tr = b.tube(secs, N, TE);
-    b.cap(tr[0], N, PANTS, [[HIPS, 1]], [0, 0.9, 0], 0.02);
+    const NR = BUST && q ? 28 : N, secs = [];          // (more corners round a bust)
+    for (const t of TS) secs.push([[0, t[0], t[3]], [t[1] * g, 0, 0], [0, 0, t[2] * g], t[0] < 0.99 ? PANTS : top, wTorso(t[0])]);
+    const tr = b.tube(secs, NR, TE);
+    if (BUST) for (let i = tr[0]; i < tr[tr.length - 1] + NR; i++) { const P = b.pos, y = P[i * 3 + 1]; if (P[i * 3 + 2] > torsoAt(y, g)[2]) P[i * 3 + 2] += bustZ(P[i * 3], y); }
+    b.cap(tr[0], NR, PANTS, [[HIPS, 1]], [0, 0.9, 0], 0.02);
     // ---- neck and collar
     b.gm = 0;
     const NK = L.neck, NW = [[[CHEST, 1]], [[CHEST, 0.7], [HEAD, 0.3]], [[CHEST, 0.25], [HEAD, 0.75]], [[HEAD, 1]]], NT = [0.86, 0.86, 0.82, 0.8];
@@ -307,7 +331,7 @@
     // ---- the tunic's skirt, flaring over the hips, with a darker border
     const hem = [];
     // (wide enough for the thighs as well as the hips: on a slim build with strong legs they would show through its sides)
-    const thighX = y => y >= 0.96 ? 0 : 0.095 + G * (y > 0.89 ? lerp(0.088, 0.07, (y - 0.89) / 0.07) : 0.088);
+    const thighX = y => y >= 0.96 ? 0 : 0.095 + G * TK * (y > 0.89 ? lerp(0.088, 0.07, (y - 0.89) / 0.07) : 0.088);
     const H = (y, o, reg, cut, tint) => { const t = torsoAt(Math.max(y, 0.93), g); hem.push([[0, y, 0], [Math.max(t[0] + o, thighX(y) + 0.005 + o * 0.35), 0, 0], [0, 0, t[1] + o], reg, wHem, cut, tint]); };
     H(1.0, 0.004, TUNIC, false, 0.8); H(0.95, 0.012, TUNIC, false, 0.9); H(0.9, 0.021, TUNIC); H(0.842, 0.03, TUNIC);
     H(0.84, 0.031, TRIM, true, 1.25); H(0.802, 0.037, TRIM, false, 1.25); H(0.798, 0.033, TRIM, false, 0.8); H(0.82, 0.014, TRIM, false, 0.5);
@@ -336,7 +360,7 @@
       b.gm = G_STRAP;
       const at = (ph, off) => {
         const x0 = Math.sin(ph), y = clamp(1.238 - 0.222 * x0 + off, 0.99, 1.462), t = torsoAt(y, g), x = sq(x0, TE) * (t[0] + 0.008), cz = sq(Math.cos(ph), TE);
-        return [x, y, t[2] + cz * (t[1] + 0.008) - (cz < 0 ? Math.max(0, hoodAt(L, x, y) - 0.004) : 0)];
+        return [x, y, t[2] + cz * (t[1] + 0.008) + (cz > 0 ? bustZ(x, y) : cz < 0 ? -Math.max(0, hoodAt(L, x, y) - 0.004) : 0)];
       };
       for (let k = 0; k < n; k++) { const ph = k / n * Math.PI * 2, p0 = at(ph, half), p1 = at(ph, -half); b.vert(p0[0], p0[1], p0[2], BELT, wTorso(p0[1]), 0.92); b.vert(p1[0], p1[1], p1[2], BELT, wTorso(p1[1]), 0.8); }
       for (let k = 0; k < n; k++) { const a = first + k * 2, c = first + ((k + 1) % n) * 2; b.idx.push(a, a + 1, c, c, a + 1, c + 1); }
@@ -394,7 +418,7 @@
       // the arm's half thickness (up, forward) at s out from the shoulder joint, as its sections below
       const AR = [[-0.04, 0.02], [-0.032, 0.039], [-0.017, 0.054], [0, 0.06], [0.03, 0.062], [0.07, 0.061], [0.12, 0.06], [0.17, 0.056]];
       const ar = s => { for (let i = 0; i < AR.length - 1; i++) if (s <= AR[i + 1][0] || i === AR.length - 2) return lerp(AR[i][1], AR[i + 1][1], clamp((s - AR[i][0]) / (AR[i + 1][0] - AR[i][0]), 0, 1)) * A; };
-      const at = (s, ph, o) => { const r = ar(s) + o; return [0.185 + s, 1.44 + Math.cos(ph) * r, Math.sin(ph) * (r + 0.002)]; };
+      const at = (s, ph, o) => { const r = ar(s) + o; return [0.185 + s, 1.44 + Math.cos(ph) * (ar(s) * shY(s) + o), Math.sin(ph) * (r + 0.002)]; };
       for (const [a, c, gap, PH] of [[0.045, 0.118, 0.008, 1.75], [-0.036, 0.062, 0.013, 2.0]]) {
         const first = b.pos.length / 3, row = nu + 1, side = row * (nv + 1);
         for (const th of [0, 0.004]) for (let j = 0; j <= nv; j++) {
@@ -423,7 +447,7 @@
       const UP = sg < 0 ? UPR : UPL, FO = sg < 0 ? FOR : FOL, HA = sg < 0 ? HAR : HAL;
       const w = s => s < DLS ? dlW(sg, s) : s <= 0.235 ? [[UP, 1]] : s < 0.335 ? [[UP, 1 - (s - 0.235) / 0.1], [FO, (s - 0.235) / 0.1]] : [[FO, 1]];
       const arm = [];
-      const P = (s, ry, rz, reg, cut, tint) => arm.push([[sg * (0.185 + s), 1.44, 0], [0, ry * A, 0], [0, 0, rz * A], reg, w(s), cut, tint]);
+      const P = (s, ry, rz, reg, cut, tint) => arm.push([[sg * (0.185 + s), 1.44, 0], [0, ry * A * shY(s), 0], [0, 0, rz * A], reg, w(s), cut, tint]);
       const cp = bare ? SKIN : TUNIC;
       P(-0.04, 0.02, 0.022, cp); P(-0.032, 0.039, 0.042, cp); P(-0.017, 0.054, 0.057, cp); P(0, 0.06, 0.063, cp); P(0.03, 0.062, 0.064, cp); P(0.07, 0.061, 0.063, cp);
       if (bare) {
@@ -445,7 +469,8 @@
       if (q) buildHand(b, L, sg, HA, FO);
       else {
         const hw = [[HA, 1]], S = L.hand, hx = s => sg * (0.185 + 0.55 + (s - 0.55) * S), n = 6;
-        const hand = [[[hx(0.522), 1.44, 0], [0, 0.029, 0], [0, 0, 0.035], SKIN, [[FO, 1]]], [[hx(0.538), 1.4385, 0.001], [0, 0.03 * S, 0], [0, 0, 0.041 * S], SKIN, hw], [[hx(0.566), 1.437, 0.002], [0, 0.033 * S, 0], [0, 0, 0.045 * S], SKIN, hw],
+        const wa = SL ? A : 1;          // (the slight build's slimmer wrist)
+        const hand = [[[hx(0.522), 1.44, 0], [0, 0.029 * wa, 0], [0, 0, 0.035 * wa], SKIN, [[FO, 1]]], [[hx(0.538), 1.4385, 0.001], [0, 0.03 * S, 0], [0, 0, 0.041 * S], SKIN, hw], [[hx(0.566), 1.437, 0.002], [0, 0.033 * S, 0], [0, 0, 0.045 * S], SKIN, hw],
           [[hx(0.6), 1.435, 0.002], [0, 0.033 * S, 0], [0, 0, 0.044 * S], SKIN, hw, false, 0.95], [[hx(0.622), 1.432, 0.002], [0, 0.027 * S, 0], [0, 0, 0.039 * S], SKIN, hw, false, 0.86]];
         const hr = b.tube(hand, n, 3.4);
         b.cap(hr[hr.length - 1], n, SKIN, hw, [hx(0.57), 1.44, 0], 0.005 * S, 0.84);
@@ -456,7 +481,8 @@
       const TH = sg < 0 ? THR : THL, SH = sg < 0 ? SHR : SHL, FT = sg < 0 ? FTR : FTL;
       const w = t => t <= -0.02 ? [[HIPS, 1]] : t < 0.08 ? [[HIPS, 1 - (t + 0.02) / 0.1], [TH, (t + 0.02) / 0.1]] : t <= 0.39 ? [[TH, 1]] : t < 0.5 ? [[TH, 1 - (t - 0.39) / 0.11], [SH, (t - 0.39) / 0.11]] : t < 0.84 ? [[SH, 1]] : [[SH, 1 - (t - 0.84) / 0.09], [FT, (t - 0.84) / 0.09]];
       const leg = [];
-      const P = (t, rx, rz, reg, zo, cut, tint) => leg.push([[sg * 0.095, 0.89 - t, zo || 0], [rx * G, 0, 0], [0, 0, rz * G], reg, w(Math.min(t, 0.93)), cut, tint]);
+      const tk = t => 1 + (TK - 1) * (1 - smooth(0.04, 0.42, t));
+      const P = (t, rx, rz, reg, zo, cut, tint) => leg.push([[sg * 0.095, 0.89 - t, zo || 0], [rx * G * tk(t), 0, 0], [0, 0, rz * G * (1 + 0.5 * (tk(t) - 1))], reg, w(Math.min(t, 0.93)), cut, tint]);
       // (the thigh fuller in front, the knee narrower with its cap forward, the calf full behind it and down into the boot)
       P(-0.07, 0.07, 0.085, PANTS); P(0, 0.088, 0.1, PANTS); P(0.1, 0.088, 0.097, PANTS, 0.004); P(0.25, 0.079, 0.087, PANTS, 0.008); P(0.38, 0.063, 0.067, PANTS, 0.004); P(0.445, 0.058, 0.063, PANTS, 0.008, false, 1.1);
       P(0.5, 0.059, 0.066, PANTS, -0.006); P(0.545, 0.062, 0.071, PANTS, -0.013);
@@ -704,7 +730,7 @@
         // brow: thicker toward the nose, tilted by the contender's temper
         const bt2 = [], bb = [];
         for (let k = 0; k <= 6; k++) {
-          const u = k / 6, bx = ex + sg * (-0.019 + u * 0.043), by = ey + 0.0255 * F.eye + Math.sin(u * Math.PI * 0.85) * 0.0042 + (u - 0.45) * F.brow, bz = faceZ(bx, by, F) + 0.003, th = lerp(0.0036, 0.0012, u * u) * F.browT;
+          const u = k / 6, bx = ex + sg * (-0.019 + u * 0.043), by = ey + 0.0255 * F.eye + Math.sin(u * Math.PI * 0.85) * 0.0042 * (F.arch || 1) + (u - 0.45) * F.brow, bz = faceZ(bx, by, F) + 0.003, th = lerp(0.0036, 0.0012, u * u) * F.browT;
           bt2.push([bx, by + th, bz]); bb.push([bx, by - th, bz + 0.0006]);
         }
         const b0 = h.pos.length / 3;
@@ -917,7 +943,8 @@
       const e = P[NA], t1 = torsoAt(e[1], g), ph1 = Math.asin(Math.min(1, Math.pow(Math.abs(e[0]) / t1[0], TE / 2))), ph2 = 2.0, y1 = e[1], y2 = 1.17;
       for (let k = 1; k <= NC; k++) {
         const u = k / NC, ph = lerp(ph1, ph2, u), y = y1 - (y1 - y2) * (1 - (1 - u) * (1 - u)), t = torsoAt(y, g);
-        P.push([s * sq(Math.sin(ph), TE) * t[0], y, t[2] + sq(Math.cos(ph), TE) * t[1]]);
+        const px = s * sq(Math.sin(ph), TE) * t[0], cz = sq(Math.cos(ph), TE);
+        P.push([px, y, t[2] + cz * t[1] + (cz > 0 ? bustZ(px, y) : 0)]);
       }
       // out on the skin (and over the hood on the back)
       for (const p of P) { const n = out(p), o = off + (n[2] < 0 ? hoodAt(L, p[0], p[1]) : 0); p[0] += n[0] * o; p[1] += n[1] * o; p[2] += n[2] * o; N.push(n); }
@@ -941,13 +968,15 @@
   function colours(L) {
     const k = c => [c.r, c.g, c.b], mix = (c, d, t) => c.clone().lerp(d, t), dark = col(0x14110f), S = HAIRS[L.hairStyle % HAIRS.length];
     return [k(L.skin), k(L.tunic), k(mix(L.tunic, dark, 0.5)), k(L.pants), k(L.boots), k(L.belt), k(S && S.buzz ? mix(L.hair, L.skin, 0.3) : L.hair), k(col(0xf4f1ea)), k(L.iris), k(col(0x0d0b0a)),
-      k(mix(L.skin, col(0x9a3f3c), 0.42)), k(col(0xc2a45e)), k(mix(L.hair, dark, 0.4)), k(L.shirt), k(L.vest), k(L.scarfC), k(mix(L.boots, col(0xa08462), 0.3)), k(mix(L.skin, L.hair, 0.4))];
+      k(mix(L.skin, col(0x9a3f3c), L.body === 1 ? 0.55 : 0.42)), k(col(0xc2a45e)), k(mix(L.hair, dark, 0.4)), k(L.shirt), k(L.vest), k(L.scarfC), k(mix(L.boots, col(0xa08462), 0.3)), k(mix(L.skin, L.hair, 0.4))];
   }
   // part: 'pack' for a pack's shoulder straps alone, otherwise the whole body and head
   function geometry(L, q, part) {
     const b = new Builder();
+    setBuild(L);
     if (part === 'pack') buildPackStraps(b, L);
     else { buildBody(b, L, q); b.add(buildHead(L, q), L.head, 0, 1.635 + HEAD_UP + (L.head - 1) * 0.118, 0.004); }
+    setBuild(null);
     const n = b.pos.length / 3, pal = colours(L), colr = new Float32Array(n * 3), fl = col(0xb8453c);
     for (let i = 0; i < n; i++) {
       const c = pal[b.reg[i]], t = b.tint[i], w = b.warm[i] * 0.26;
@@ -1651,7 +1680,10 @@
   // the beard and the clothes picked by hand instead (the player's own, from the menu's Your look): pick = { s: seed,
   // f, h, c, k, b, o }, -1 for "as the seed has it". The seed's numbers are drawn in the same order either way, so a
   // bot looks as it always has (the head shape's come last, after everything that was drawn before there were any).
-  B.CHOICES = { f: HEADS.length, h: HAIRS.length, c: HAIRC.length, k: SKINS.length, b: 4, o: 3 };
+  B.CHOICES = { y: 2, f: HEADS.length, h: HAIRS.length, c: HAIRC.length, k: SKINS.length, b: 4, o: 3 };
+  // the styles of hair the slight build trades a short one for (cropped, crest, swept back, bald), when the seed has one
+  const LONGER = [1, 1, 5, 6, 6, 2, 4];
+  const remap = (v, a0, a1, b0, b1) => b0 + (v - a0) / (a1 - a0) * (b1 - b0);
   B.look = function (colorHex, seed, pick) {
     const r = HK.rng((seed | 0) * 7 + 13);
     const hairStyle = r() < 0.06 ? 9 : r.int(0, 8), bt = r();
@@ -1667,20 +1699,38 @@
         mouth: r.range(0.9, 1.1), lip: r.range(0.8, 1.25), smile: r.range(-0.5, 0.9), brow: r.range(-0.001, 0.009), browT: r.range(0.85, 1.25), lash: r.range(0.6, 1.5) },
       seed: r() * 10 };
     const fs = r.int(0, HEADS.length - 1), wj = r();
+    // the build (L.body: 0 broad, 1 slight), drawn after everything else so a broad build looks as it always has. The
+    // slight one has no beard, longer hair more often, slimmer arms and neck, smaller hands and a slightly smaller head
+    const yd = r() < 0.5 ? 1 : 0, hl = r();
+    const n = (v, k) => v >= 0 && v < B.CHOICES[k] ? v | 0 : -1, y = pick ? n(pick.y, 'y') : -1;
+    L.body = y >= 0 ? y : yd;
+    const beardOf = hs => L.body === 1 ? 0 : beardFor(hs);
+    if (L.body === 1) {
+      if (hairStyle === 3 || hairStyle >= 7) L.hairStyle = LONGER[Math.floor(hl * LONGER.length)];
+      L.beard = 0; if (L.hairStyle === 1) L.hood = false;
+      L.girth = remap(L.girth, 0.95, 1.07, 0.95, 1.03); L.arm = remap(L.arm, 0.94, 1.1, 0.82, 0.88); L.leg = remap(L.leg, 0.96, 1.08, 0.95, 1.02);
+      L.neck = remap(L.neck, 0.96, 1.08, 0.84, 0.9); L.hand = remap(L.hand, 1.06, 1.14, 0.96, 1.02); L.head = remap(L.head, 1.05, 1.1, 1.03, 1.07);
+    }
     let fi = fs;
-    L.idx = { f: fs, h: hairStyle, c: ci, k: ki, b: beard, o: outfit };          // (which of each the menu shows)
+    L.idx = { y: L.body, f: fs, h: L.hairStyle, c: ci, k: ki, b: L.beard, o: outfit };          // (which of each the menu shows)
     if (pick) {
-      const n = (v, k) => v >= 0 && v < B.CHOICES[k] ? v | 0 : -1;
       const f = n(pick.f, 'f'), h = n(pick.h, 'h'), c = n(pick.c, 'c'), k = n(pick.k, 'k'), b = n(pick.b, 'b'), o = n(pick.o, 'o');
       if (f >= 0) fi = f;
-      if (h >= 0) { L.hairStyle = h; L.beard = beardFor(h); if (h === 1) L.hood = false; }
+      if (h >= 0) { L.hairStyle = h; L.beard = beardOf(h); if (h === 1) L.hood = false; }
       if (b >= 0) L.beard = b;
       if (c >= 0) L.hair = col(HAIRC[c]);
       if (k >= 0) L.skin = col(SKINS[k]);
       if (o >= 0) { L.outfit = o; if (o === 1) L.vneck = false; }
-      L.idx = { f: fi, h: L.hairStyle, c: c >= 0 ? c : ci, k: k >= 0 ? k : ki, b: L.beard, o: L.outfit };
+      L.idx = { y: L.body, f: fi, h: L.hairStyle, c: c >= 0 ? c : ci, k: k >= 0 ? k : ki, b: L.beard, o: L.outfit };
     }
     headShape(L.face, fi, wj);
+    // the slight build's face, whichever head shape: a narrower, softer jaw and a smaller chin, less brow ridge and
+    // shallower eye sockets, a smaller nose, fuller cheekbones and lips, finer brows with a gentle arch and less of a scowl, longer lashes
+    if (L.body === 1) {
+      const F = L.face;
+      F.wide *= 0.95; F.jaw += 0.1 * (1 - F.jaw); F.sq *= 0.3; F.ridge *= 0.25; F.chin *= 0.65; F.chinW *= 0.75; F.cheek += 0.002; F.nose *= 0.86; F.sock *= 0.8;
+      F.lip *= 1.35; F.mouth *= 0.94; F.eye *= 1.08; F.browT *= 0.62; F.brow *= 0.4; F.arch = 1.3; F.lash = Math.max(1, F.lash) * 1.6;
+    }
     return L;
   };
   // what the menu shows for each choice: the colours as they are, the rest by name

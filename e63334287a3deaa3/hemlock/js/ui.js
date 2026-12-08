@@ -496,8 +496,8 @@
   // Hair, beard and clothes by name, the colours as swatches. While it is open the rest of the menu steps aside and the
   // camera comes in on you, standing on a start stone (main.js). What you pick is saved with the settings
   // (settings.look, core.js) and sent to the room when you join (net.js), so everyone sees you as you chose.
-  const LOOK_NAMES = { f: ['Oval', 'Square', 'Round', 'Narrow', 'Heart', 'Rugged'], h: ['Tousled', 'Long', 'Top knot', 'Cropped', 'Curls', 'Bob', 'Tied back', 'Crest', 'Swept back', 'Bald'], b: ['No beard', 'Stubble', 'Full beard', 'Goatee'], o: ['Tunic', 'Jerkin', 'Vest'] };
-  const LOOK_ROWS = [['f', 'Head'], ['h', 'Hair'], ['c', 'Hair colour'], ['k', 'Skin'], ['b', 'Beard'], ['o', 'Clothes']];
+  const LOOK_NAMES = { y: ['Masculine', 'Feminine'], f: ['Oval', 'Square', 'Round', 'Narrow', 'Heart', 'Rugged'], h: ['Tousled', 'Long', 'Top knot', 'Cropped', 'Curls', 'Bob', 'Tied back', 'Crest', 'Swept back', 'Bald'], b: ['No beard', 'Stubble', 'Full beard', 'Goatee'], o: ['Tunic', 'Jerkin', 'Vest'] };
+  const LOOK_ROWS = [['y', 'Build'], ['f', 'Head'], ['h', 'Hair'], ['c', 'Hair colour'], ['k', 'Skin'], ['b', 'Beard'], ['o', 'Clothes']];
   const hexOf = v => '#' + v.toString(16).padStart(6, '0'), lum = v => 0.3 * (v >> 16 & 255) + 0.59 * (v >> 8 & 255) + 0.11 * (v & 255);
   // the colours in a sensible order: hair dark to fair, skin fair to dark
   const swOrder = k => { const a = [...Array(HK.Body.CHOICES[k]).keys()].sort((i, j) => lum(HK.Body.swatch(k, i)) - lum(HK.Body.swatch(k, j))); return k === 'k' ? a.reverse() : a; };
@@ -520,7 +520,7 @@
     if (!b) return;
     const l = HK.settings.look, k = b.dataset.k, n = HK.Body.CHOICES[k], foc = document.activeElement === b;
     l[k] = b.dataset.v != null ? +b.dataset.v : (lookIdx()[k] + +b.dataset.d + n) % n;
-    if (k !== 'k') UI.lookFace = k !== 'o';         // (the camera comes in on your head for a head, hair or beard, back out for clothes)
+    if (k !== 'k') UI.lookFace = k !== 'o' && k !== 'y';         // (the camera comes in on your head for a head, hair or beard, back out for the build or clothes)
     HK.Sfx.unlock(); HK.Sfx.play('ui'); HK.saveSettings(); renderLook();
     if (foc) { const q = $('lookRows').querySelector(b.dataset.v != null ? '[data-k="' + k + '"][data-v="' + l[k] + '"]' : '[data-k="' + k + '"][data-d="' + b.dataset.d + '"]'); if (q) q.focus(); }
   }

@@ -29,7 +29,9 @@
     this.kills = 0; this.inp = HK.newInput(); this.fallV = 0; this.deadT = 0; this.lastHitBy = null; this.lastHitW = '';
     let h = 7; for (let i = 0; i < String(id).length; i++) h = (h * 31 + String(id).charCodeAt(i)) | 0;
     Rig.initChar(this);
-    this.look = o.look ? Rig.makeLook(this.color, o.look.s, o.look) : Rig.makeLook(this.color, h);      // (the player's own: chosen on the menu)
+    // (the player's own: chosen on the menu; anyone else's from their id, with the build that goes with their name)
+    const by = HK.Match && HK.Match.BUILD_OF ? HK.Match.BUILD_OF[o.name] : null;
+    this.look = o.look ? Rig.makeLook(this.color, o.look.s, o.look) : Rig.makeLook(this.color, h, by != null ? { y: by } : null);
   }
   HK.Char = Char;
   const P = Char.prototype;

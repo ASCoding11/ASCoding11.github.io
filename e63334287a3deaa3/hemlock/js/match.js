@@ -10,6 +10,8 @@
   const M = HK.Match = { phase: 'menu', mode: 'solo', isHost: true, seed: 1, t0: 0, chars: [], animals: [], me: null, toxic: {}, zones: [], winner: null, stop: 0, net: null, spec: null, id: 0, log: [], mine: null, endAt: 0 };
   const index = new Map();
   M.BOT_NAMES = ['Ashby', 'Bram', 'Corin', 'Dell', 'Esme', 'Fenn', 'Garrick', 'Hollis', 'Ivo', 'Juno', 'Kestrel', 'Lark', 'Moss', 'Nettle', 'Orin', 'Piper', 'Quill', 'Rook', 'Sable', 'Tamsin', 'Wren', 'Yarrow'];
+  // the build that goes with a name that leans one way (Body.look's L.body: 0 broad, 1 slight); the rest are as the seed has it
+  M.BUILD_OF = { Bram: 0, Corin: 0, Fenn: 0, Garrick: 0, Hollis: 0, Ivo: 0, Orin: 0, Rook: 0, Esme: 1, Juno: 1, Lark: 1, Piper: 1, Sable: 1, Tamsin: 1, Wren: 1 };
   M.COLORS = [0xb8443a, 0x3a78b8, 0x3f9a55, 0xd0a23a, 0x8a4fb0, 0xd06a2e, 0x2f9a9a, 0xc2557f, 0x7a8a2e, 0x5a5fc8, 0x9a6a3a, 0xcfcfc8];
   M.byId = id => index.get(id) || null;
   M.time = () => (HK.now() - M.t0) / 1000;
