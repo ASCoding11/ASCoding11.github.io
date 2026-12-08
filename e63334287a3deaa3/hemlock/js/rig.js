@@ -25,7 +25,7 @@
   const D = Rig.DIM = { HIP: 0.985, SPINE: 0.31, SH_UP: 0.2, SH_W: 0.185, NECK: 0.27, HEAD: 0.125, UA: 0.285, FA: 0.265, TH: 0.445, SHIN: 0.44, HIPW: 0.095, ANKLE: 0.07 };
   const ARM = (D.UA + D.FA) * 0.985;
   // ---- what the numbers of a pose are
-  const NP = Rig.NP = 22;
+  const NP = Rig.NP = 23;
   const HR = 0, HU = 1, HF = 2,       // weapon hand: right, up, forward
     DR = 3, DU = 4, DF = 5,           // which way the blade points
     TW = 6, LN = 7, ED = 8,           // chest twist (+ to the left), forward lean, which way the edge faces (0 down the swing, +-1 sideways)
@@ -34,9 +34,11 @@
     HY = 14, HZ = 15, HD = 16,        // pelvis: turned (+ to the left), shifted forward, dropped
     FL = 17, FR = 18, SW = 19,        // feet: how far forward the left and the right want to be, and how much wider apart
     RL = 20,                          // chest tipped sideways (+ to the right)
-    EO = 21;                          // weapon arm's elbow: 0 down and back as usual, 1 out to the side at shoulder height (a hook)
+    EO = 21,                          // weapon arm's elbow: 0 down and back as usual, 1 out to the side at shoulder height (a hook)
+    SHO = 22;                         // 1 = the weapon rests on the shoulder (that arm doesn't swing; see SHOULDER)
   // x (optional): l = [right, up, forward] the free hand; g = other hand on the weapon, that far along it;
-  // hy, hz, hd = pelvis; f = [left foot forward, right foot forward, extra half width]; rl = tip; eo = elbow out
+  // hy, hz, hd = pelvis; f = [left foot forward, right foot forward, extra half width]; rl = tip; eo = elbow out;
+  // sho = on the shoulder
   const P = (hr, hu, hf, dr, du, df, tw, ln, e, x) => {
     const p = new Float64Array(NP);
     p[HR] = hr; p[HU] = hu; p[HF] = hf; p[DR] = dr; p[DU] = du; p[DF] = df; p[TW] = tw || 0; p[LN] = ln || 0; p[ED] = e || 0;
@@ -44,7 +46,7 @@
     if (x) {
       if (x.l) { p[LR] = x.l[0]; p[LU] = x.l[1]; p[LF] = x.l[2]; }
       if (x.g != null) { p[LG] = 1; p[GS] = x.g; }
-      p[HY] = x.hy || 0; p[HZ] = x.hz || 0; p[HD] = x.hd || 0; p[RL] = x.rl || 0; p[EO] = x.eo || 0;
+      p[HY] = x.hy || 0; p[HZ] = x.hz || 0; p[HD] = x.hd || 0; p[RL] = x.rl || 0; p[EO] = x.eo || 0; p[SHO] = x.sho || 0;
       if (x.f) { p[FL] = x.f[0]; p[FR] = x.f[1]; p[SW] = x.f[2] || 0; }
     }
     return p;
@@ -77,9 +79,16 @@
     bow: P(0.2, -0.12, 0.2, -0.2, 0.9, 0.38, 0, 0.1, 0, { l: [-0.2, -0.12, 0.14], f: SL, hy: -0.2, hz: -0.02, hd: 0.02 }),
     item: P(0.2, -0.1, 0.22, 0, 1, 0.1, -0.3, 0.12, 0, { l: [-0.1, 0.16, 0.33], f: SL, hy: -0.3, hz: -0.02, hd: 0.02 })
   };
-  const CARRY = {   // sprinting: weapon held low and back in one hand
+  const CARRY = Rig.CARRY = {   // sprinting: weapon held low and back in one hand
     knife: P(0.27, -0.3, 0.0, 0.1, -0.4, 0.9), sword: P(0.28, -0.3, -0.02, 0.15, -0.45, 0.88), axe: P(0.27, -0.28, 0.0, 0.1, 0.2, 0.97), spear: P(0.27, -0.24, 0.0, 0, 0.12, 1)
   };
+  // ---- going about with an axe and nothing to fight: it rests on the shoulder, the haft over the top of it and rising
+  // about 33 degrees behind, a little outward so the head is behind the shoulder rather than the head, its blade up, and
+  // the hand in front of the shoulder holding the haft near its end (Rig.solve slides the axe up through the hand for
+  // that: SHO_SLIDE); that arm doesn't swing with the stride, walking, running or sprinting. Not with a quiver on the
+  // back (its arrows stand out over that shoulder), crouched, winded or just landing hard (see shoulders)
+  const SHOULDER = Rig.SHOULDER = { axe: P(0.15, 0.1, 0.29, 0.1, 0.545, -0.832, 0, 0, 0, { sho: 1 }) }, SHO_SLIDE = 0.2;
+  const shoulders = c => !(c.arrowsN > 0) && c.crouchK < 0.5 && (c.windK || 0) < 0.3 && (c.hardDip || 0) < 0.2 && c.swimK < 0.3 && c.climbK < 0.3 && c.lieK < 0.3;
   // ---- guards: the ordinary one, one held high against a blow coming down, and for the weapons one each side, against
   // a cut from the right (r) and from the left (l): the weapon upright on that side and leaning a little into the cut,
   // the chest turned to meet it (fists and a bow just shift across toward the cut: see guardPose). The hands are kept
@@ -272,7 +281,7 @@
     ['hips', 'chest', 'neck', 'head', 'shR', 'shL', 'elR', 'elL', 'haR', 'haL', 'hjR', 'hjL', 'knR', 'knL', 'ftR', 'ftL'].forEach(k => { c.J[k] = V(); });
     c.fr = { R: V(), Ub: V(), Fb: V(), cr: V(), cu: V(), cf: V(), hr: V(), hu: V(), hf: V(), pR: V(), pF: V(), fR: V(0, 0, 1), fL: V(0, 0, 1) };
     c.up = new Float64Array(IDLE.fist);
-    c.wp = { pos: V(), dir: V(0, 1, 0), z: V(0, 0, 1), quat: new THREE.Quaternion(), b0: V(), b1: V(), pb0: V(), pb1: V(), fresh: false, str: V(), arw: V(0, 0, 1) };
+    c.wp = { pos: V(), dir: V(0, 1, 0), z: V(0, 0, 1), quat: new THREE.Quaternion(), b0: V(), b1: V(), pb0: V(), pb1: V(), fresh: false, str: V(), arw: V(0, 0, 1), sl: 0 };
     c.eye = V();
     const J = c.J;
     // hit boxes: [from, to, radius, part]. Part multiplies damage: head 1.5, torso 1, limbs less.
@@ -326,7 +335,9 @@
   Rig.mirrorPose = mirrorPose;
   const tmpPose = new Float64Array(NP), tgt = new Float64Array(NP), idleM = new Float64Array(NP), _ga = [0, 0];
   // the pose they come back to when nothing else is going on
-  const restOf = (c, cls) => (c.sprintK > 0.5 && CARRY[cls]) || (c.alertK > 0.5 ? READY[cls] || READY.item : IDLE[cls] || IDLE.item);
+  // (an axe stays on the shoulder sprinting too, wary or not: see SHOULDER)
+  const shouldered = (c, cls) => SHOULDER[cls] && shoulders(c) && (c.sprintK > 0.5 || c.alertK <= 0.5);
+  const restOf = (c, cls) => (shouldered(c, cls) && SHOULDER[cls]) || (c.sprintK > 0.5 && CARRY[cls]) || (c.alertK > 0.5 ? READY[cls] || READY.item : IDLE[cls] || IDLE.item);
   // the pose an action wants at its current time
   Rig.actionPose = function (c, cls, out) {
     const a = c.act;
@@ -1013,7 +1024,7 @@
       let tp = restOf(c, cls), rate = 13;
       if (a.type === 'guard') { tp = guardPose(c, cls, tmpPose); rate = 24; }
       else if (a.type === 'stagger') { tp = STAGGER; rate = 12; }
-      else if (a.type === 'eat' || a.type === 'use') { tp = eh > 0 ? IDLE[cls] || IDLE.item : wrap ? WRAP : EAT; rate = 10; }
+      else if (a.type === 'eat' || a.type === 'use') { tp = eh > 0 ? (shouldered(c, cls) && SHOULDER[cls]) || IDLE[cls] || IDLE.item : wrap ? WRAP : EAT; rate = 10; }
       else if (a.type === 'pickup') { tp = c.pickP || PICK; rate = 24; }
       else if (c.pickK > 0.02) rate = 13 - 5 * c.pickK;     // (getting up again from a pickup: down quickly, up less so)
       if (c.winUp > 0.001 && a.type === 'idle') { tp = winPose(c, cls, tp); rate = 20; }
@@ -1477,7 +1488,8 @@
     J.head.copy(J.neck).addScaledVector(fr.hu, D.HEAD);
     c.eye.copy(J.head).addScaledVector(fr.hu, 0.03);
     // ---- hands ----
-    const p = clamp(c.pitch, -1.1, 1.1) * c.pitchK, cp = Math.cos(p), sp = Math.sin(p);
+    const shK = clamp(up[SHO], 0, 1);     // (an axe on the shoulder: SHOULDER)
+    const p = clamp(c.pitch, -1.1, 1.1) * c.pitchK * (1 - shK), cp = Math.cos(p), sp = Math.sin(p);
     const hu2 = up[HU] * cp + up[HF] * sp, hf2 = up[HF] * cp - up[HU] * sp;
     const du2 = up[DU] * cp + up[DF] * sp, df2 = up[DF] * cp - up[DU] * sp;
     // the leading hand is the right one, except for a blow thrown with the left
@@ -1512,7 +1524,7 @@
     // lying down: a sleeper's hands rest on the belly; the dead's lie out on the ground (flung wide as they fall)
     const ar = (c.alive ? 0.16 : 0.28) + 0.22 * c.flingK, au = (c.alive ? -0.42 : -0.36) + 0.14 * c.flingK,
       af = c.alive ? 0.06 + 0.1 * c.lieK : 0.06 * (1 - c.lieK) - 0.07 * c.lieSide * c.lieK;
-    const swk = SWING[cls] || 0.5;
+    const swk = (SWING[cls] || 0.5) * (1 - shK);
     // in the air the arms come up a little, out and forward, for balance, and go back down as they land (airK fading)
     const airA = c.alive ? c.airK * (1 - c.combatK) : 0;
     hand.copy(J.chest).addScaledVector(crP, up[HR] + (0.07 * airA - armI(-sg)) * swk + 0.03 * snk).addScaledVector(cu, hu2 + (armU(-sg) + 0.14 * airA) * swk + 0.1 * snk).addScaledVector(cf, hf2 + (0.05 * airA + armF(-sg)) * swk + 0.15 * snk);
@@ -1521,13 +1533,14 @@
     if (c.pickAt && !c.pickL && c.pickK > 0.01) hand.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
     // (sneaking, a weapon in hand is carried flatter, pointing ahead: crouched that low, a sword's tip or a spear's butt
     // would otherwise drag on the ground; a bow stays upright)
-    dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).addScaledVector(F, cls === 'bow' ? 0 : 0.9 * snk).normalize();
-    // (and wading deep, a blade is held up out of the water, pointing ahead and up)
-    if (c.wArmK > 0.001 && cls !== 'bow' && cls !== 'fist' && cls !== 'item') dirW.addScaledVector(U, 1.1 * c.wArmK).addScaledVector(F, 0.3 * c.wArmK).normalize();
+    dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).addScaledVector(F, cls === 'bow' ? 0 : 0.9 * snk * (1 - shK)).normalize();
+    // (and wading deep, a blade is held up out of the water, pointing ahead and up; an axe on the shoulder is already)
+    const wkW = c.wArmK * (1 - shK);
+    if (wkW > 0.001 && cls !== 'bow' && cls !== 'fist' && cls !== 'item') dirW.addScaledVector(U, 1.1 * wkW).addScaledVector(F, 0.3 * wkW).normalize();
     const wp = c.wp;
     wp.pb0.copy(wp.b0); wp.pb1.copy(wp.b1);
     let leftSet = false, fistHit = false;
-    c.grip[0] = c.item ? 1 : 0; c.grip[1] = 0; c.sheathK = 0; c.clutchK = 0; c.seatK = 0;
+    c.grip[0] = c.item ? 1 : 0; c.grip[1] = 0; c.sheathK = 0; c.clutchK = 0; c.seatK = 0; wp.sl = 0;
     if (cls === 'bow' && c.bowK > 0.01 && c.lieK < 0.2 && c.climbK < 0.5) {
       // archery: the string comes back to an anchor at the jaw under the right eye (from the head's own frame, so it
       // stays on the face however they aim); the bow hand is on the arrow's line, as far out as keeps the left arm all
@@ -1587,6 +1600,8 @@
       c.grip[0] = 0; c.grip[1] = c.bowK;
     } else {
       pole.copy(crP).multiplyScalar(0.3 * tuck).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
+      // (an axe on the shoulder: the elbow down in front of the chest, a little out)
+      if (shK > 0.001) pole.lerp(_eo.copy(crP).multiplyScalar(0.3).addScaledVector(cu, -0.9).addScaledVector(cf, 0.15), shK);
       // bringing something up to the mouth, or reaching across to wind a bandage round the other arm: the elbow comes
       // down and round in front, not back into the chest
       if (c.upRK > 0.001) pole.lerp(upPole(crP, cu, cf, 1, c.wrapK), c.upRK);
@@ -1637,7 +1652,7 @@
         else hand.lerp(t1.addScaledVector(_gy, -(SW_PULLD[gb] || 0) * smooth(SW_GRAB, SW_PULL, sw)), 1 - smooth(SW_PULL, 1, sw));
       }
       // (wading deep, over the water)
-      const wa = sw < 0 ? c.wArmK * (1 - limp) * (1 - wkP) * (1 - c.upRK) : 0;
+      const wa = sw < 0 ? c.wArmK * (1 - limp) * (1 - wkP) * (1 - c.upRK) * (1 - shK) : 0;
       if (wa > 0.001) {
         hand.addScaledVector(crP, 0.08 * wa).addScaledVector(cf, 0.2 * wa);
         if (hand.y < wTop) hand.y += (wTop - hand.y) * wa;
@@ -1661,6 +1676,9 @@
           }
           wp.dir.lerp(t1.normalize(), rk).normalize();
         }
+        // (on the shoulder the hand holds the haft near its end, not at its grip, once it is out of the belt if it was
+        // just drawn: wp.sl, how far the weapon is drawn and swept further along its length than its grip in the hand)
+        wp.sl = SHO_SLIDE * shK * (sw >= 0 ? smooth(SW_PULL, 1, sw) : 1);
       }
       // which way the edge faces: down the swing, or sideways for horizontal cuts
       t1.crossVectors(crP, wp.dir);
@@ -1686,7 +1704,7 @@
     _m.makeBasis(t1, wp.dir, wp.z);
     wp.quat.setFromRotationMatrix(_m);
     if (fistHit) { t1.subVectors(haP, elP).normalize(); wp.b0.copy(haP).addScaledVector(t1, def.b[0]); wp.b1.copy(haP).addScaledVector(t1, def.b[1]); }
-    else { wp.b0.copy(wp.pos).addScaledVector(wp.dir, def.b[0]); wp.b1.copy(wp.pos).addScaledVector(wp.dir, def.b[1]); }
+    else { wp.b0.copy(wp.pos).addScaledVector(wp.dir, def.b[0] + wp.sl); wp.b1.copy(wp.pos).addScaledVector(wp.dir, def.b[1] + wp.sl); }
     if (!wp.fresh) { wp.pb0.copy(wp.b0); wp.pb1.copy(wp.b1); wp.fresh = true; }
     // ---- the other arm: free, or on the weapon ----
     if (!leftSet) {
@@ -1975,7 +1993,7 @@
       // across the palm of the hand that holds it, where the fingers close round it (body.js's SEAT)
       const R2 = wp.pos.distanceToSquared(J.haR) < 1e-6, L2 = !R2 && wp.pos.distanceToSquared(J.haL) < 1e-6;
       if (R2 || L2) HK.Body.handAt(b, R2 ? -1 : 1, HK.Body.SEAT, S, _c2); else _c2.set(0, 0, 0);
-      _c0.copy(wp.pos).add(_c2).add(_off);
+      _c0.copy(wp.pos).add(_c2).addScaledVector(wp.dir, wp.sl).add(_off);
       const k = c.act.what === c.item ? bitten(c.act) : 1;
       _mm.compose(_c0, wp.quat, _x.set(k, k, k));
       I.drawAt(c.item, _mm);
