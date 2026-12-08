@@ -98,7 +98,10 @@
     // Cloudburst, the second exclusive gift (made for Grey), and the Locker's picture
     'Made for Grey.': 'Hecho para Grey.', 'made for Grey': 'hecho para Grey', 'Cloudburst preview': 'Vista previa de Cloudburst', 'Goal explosion preview': 'Vista previa de la explosión de gol',
     'When you score, a storm bursts over the goal and a flood pours out across that end of the pitch, carrying the cars on it away from the goal until it drains before the kickoff. Everyone in the match sees it.': 'Cuando haces un gol, una tormenta estalla sobre el arco y una inundación se derrama por ese lado de la cancha, llevándose los autos que están sobre el agua lejos del arco hasta que se escurre antes del saque inicial. Todos en el partido lo ven.',
-    // Herman, the third exclusive gift (made for Shaw); the word HERMAN itself is a name and stays as it is
+    // Event Horizon, the third exclusive gift (made for Khoren)
+    'Made for Khoren.': 'Hecho para Khoren.', 'made for Khoren': 'hecho para Khoren', 'Event Horizon preview': 'Vista previa de Event Horizon',
+    'When you score, a ring of light bursts out of the goal and races over the pitch, the walls and the ceiling, turning the whole arena into a glowing galactic grid until it rolls back before the kickoff. Everyone in the match sees it.': 'Cuando haces un gol, un anillo de luz sale disparado del arco y recorre la cancha, las paredes y el techo, convirtiendo todo el estadio en una cuadrícula galáctica brillante hasta que se repliega antes del saque inicial. Todos en el partido lo ven.',
+    // Herman, the fourth exclusive gift (made for Shaw); the word HERMAN itself is a name and stays as it is
     'Made for Shaw.': 'Hecho para Shaw.', 'made for Shaw': 'hecho para Shaw', 'Herman preview': 'Vista previa de Herman',
     'When you score, fire bursts out of the goal, HERMAN pops out in big letters and his face flies out to hang in the air in front of the goal, just chilling, with flames flickering behind it until the kickoff. Everyone in the match sees it.': 'Cuando haces un gol, estalla fuego del arco, HERMAN sale en letras grandes y su cara sale volando para quedarse flotando en el aire frente al arco, muy tranquila, con llamas que parpadean detrás hasta el saque inicial. Todos en el partido lo ven.'
   });

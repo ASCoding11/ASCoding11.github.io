@@ -751,6 +751,7 @@
   I('boostball', 'goal', 42, 'Slam Dunk', 'uncommon', '#FF5A1F', '#FFFFFF', 'A hoop swings out and the ball drops through with a swish.');
   I('boostball', 'goal', 43, 'High Striker', 'uncommon', '#D8262F', '#FFC83A', 'The puck shoots up the tower and rings the bell.');
   I('boostball', 'goal', 44, 'Cloudburst', 'legendary', '#2B3A4E', '#7FD0F0', 'Made for Grey: a storm bursts over the goal and a flood pours out across the pitch.'); ITEM_BY_ID['bb-goal-cloudburst'].give = 'exclusive';   // an exclusive gift (../captains.js GIFTS): in no pack or chest, never sold or gifted on
+  I('boostball', 'goal', 45, 'Event Horizon', 'legendary', '#120A3A', '#4FE3FF', 'Made for Khoren: a ring of light races out of the goal and turns the whole arena into a glowing galactic grid.'); ITEM_BY_ID['bb-goal-event-horizon'].give = 'exclusive';   // an exclusive gift (../captains.js GIFTS): in no pack or chest, never sold or gifted on
   I('boostball', 'goal', 46, 'Herman', 'legendary', '#FF6A1F', '#FFE9C2', 'Made for Shaw: fire bursts out of the goal, HERMAN pops out and his face flies out to chill in mid-air.'); ITEM_BY_ID['bb-goal-herman'].give = 'exclusive';   // an exclusive gift (../captains.js GIFTS): in no pack or chest, never sold or gifted on
   I('boostball', 'topper', 13, 'Foam Finger', 'common', '#3F8CFF', '#FFFFFF', 'Number one, in your accent colour.');
   I('boostball', 'topper', 14, 'Trophy', 'epic', '#FFC83A', '#3A2A1A', 'A tiny gold cup with two handles.');

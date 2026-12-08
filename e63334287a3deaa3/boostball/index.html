@@ -566,13 +566,14 @@ const kitOf=v=>{
 };
 const kitStr=k=>k?k.join('.').replace(/(\.0)+$/,''):'';
 // ---- Exclusive gifts: goal explosions made for one player each (README, "Exclusive gifts"; ../captains.js GIFTS) ----
-// Carbon Star (made for Carbon), Cloudburst (made for Grey) and Herman (made for Shaw). Each owner wears theirs from the Locker (a button under
-// the garage that only they see); the captains may wear them too, from their Kit. A gift travels like any goal
-// explosion, as its goal number (no) in the kit (kt), and is drawn by its own file beside this page, fetched only when it
-// can be needed (fx is null until then). Whatever a player's data claims, a page draws a gift only for a goal by an
+// Carbon Star (made for Carbon), Cloudburst (made for Grey), Event Horizon (made for Khoren) and Herman (made for
+// Shaw). Each owner wears theirs from the Locker (a button under the garage that only they see); the captains may wear
+// them too, from their Kit. A gift travels like any goal explosion, as its goal number (no) in the kit (kt), and is
+// drawn by its own file beside this page, fetched only when it can be needed (fx is null until then). Whatever a player's data claims, a page draws a gift only for a goal by an
 // account that has it (giftScorer: its own account here, or the scorer's account id in the room); anyone else, and every
 // bot, gets the plain fireball. Only one can be worn in the goal slot at a time. The test switches ?carbonstar=1,
-// ?cloudburst=1 and ?herman=1 (localhost or an automated browser only) show the Locker with that gift for testing.
+// ?cloudburst=1, ?eventhorizon=1 and ?herman=1 (localhost or an automated browser only) show the Locker with that gift
+// for testing.
 // To add one: a row here (a new goal number at the end of kit.js's GOALS, a new on/off key), the item in ../cosmetics.js
 // with give 'exclusive', the owner in ../captains.js GIFTS, and a file that offers play/update/stop/warm/Preview.
 const GIFTS=[
@@ -580,6 +581,8 @@ const GIFTS=[
     about:'When you score, a dying red star flares in the goal and a ripple carries the whole arena out into deep space until the kickoff. Everyone in the match sees it.'},
   {id:'bb-goal-cloudburst',no:44,name:'Cloudburst',owner:'Grey',file:'cloudburst.js',make:'BoostballCloudburst',test:'cloudburst',key:'gift-cloudburst',
     about:'When you score, a storm bursts over the goal and a flood pours out across that end of the pitch, carrying the cars on it away from the goal until it drains before the kickoff. Everyone in the match sees it.'},
+  {id:'bb-goal-event-horizon',no:45,name:'Event Horizon',owner:'Khoren',file:'event-horizon.js',make:'BoostballEventHorizon',test:'eventhorizon',key:'gift-event-horizon',
+    about:'When you score, a ring of light bursts out of the goal and races over the pitch, the walls and the ceiling, turning the whole arena into a glowing galactic grid until it rolls back before the kickoff. Everyone in the match sees it.'},
   {id:'bb-goal-herman',no:46,name:'Herman',owner:'Shaw',file:'herman.js',make:'BoostballHerman',test:'herman',key:'gift-herman',
     about:'When you score, fire bursts out of the goal, HERMAN pops out in big letters and his face flies out to hang in the air in front of the goal, just chilling, with flames flickering behind it until the kickoff. Everyone in the match sees it.'}
 ];
@@ -1273,6 +1276,9 @@ function recolorShell(){
     geo.attributes.color.needsUpdate=true;
   }
 }
+// The arena's surfaces that Event Horizon (event-horizon.js) covers while it plays: the floor-like and wall parts
+// (shell) and the goals' nets. It only reads them; nothing here changes because of it.
+const SURF={shell:[floor],nets:[]};
 // The arena shell: quarter-pipe ramps up from the floor (turf), walls and the curve into the ceiling (glass),
 // swept around the inner octagon so it matches the collision shape exactly. The goal mouths are cut out.
 (function buildShell(){
@@ -1324,14 +1330,14 @@ function recolorShell(){
   const ramps=new THREE.Mesh(build(true),new THREE.MeshLambertMaterial({map:fieldTex,emissive:0xffffff,emissiveMap:fieldTex,emissiveIntensity:.5,side:THREE.DoubleSide}));arena.add(ramps);
   const wt=wallTex.clone();wt.needsUpdate=true;wt.wrapS=wt.wrapT=THREE.RepeatWrapping;
   const walls=new THREE.Mesh(build(false),new THREE.MeshBasicMaterial({map:wt,vertexColors:true,transparent:true,opacity:.95,side:THREE.DoubleSide,depthWrite:false}));arena.add(walls);
-  shellCols.push({geo:walls.geometry,mul:null});
+  shellCols.push({geo:walls.geometry,mul:null});SURF.shell.push(ramps,walls);
   // the ends of the ramps beside each goal mouth
   const capPos=[];
   for(const s of [-1,1])for(const x of [-GW,GW]){
     for(let k=0;k<8;k++){const p0=prof[k],p1=prof[k+1];capPos.push(x,0,s*AL, x,p0.y,s*(IZW+p0.r), x,p1.y,s*(IZW+p1.r))}
   }
   const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(capPos,3));cg.computeVertexNormals();
-  arena.add(new THREE.Mesh(cg,new THREE.MeshLambertMaterial({color:0x1d6a37,emissive:0x0d3a1c,side:THREE.DoubleSide})));
+  const caps=new THREE.Mesh(cg,new THREE.MeshLambertMaterial({color:0x1d6a37,emissive:0x0d3a1c,side:THREE.DoubleSide}));arena.add(caps);SURF.shell.push(caps);
   // neon strips where the ramps meet the walls, and along the top
   const lp=[],lc=[],lm=[];
   const strip=(r,y,skipMouth,op)=>{for(let oi=0;oi<outl.length-1;oi++){const o0=outl[oi],o1=outl[oi+1];
@@ -1362,7 +1368,8 @@ function recolorGoals(){
     const top=new THREE.Mesh(new THREE.PlaneGeometry(GW*2,GD),nt([GW*2/1.6,GD/1.6]));top.rotation.x=Math.PI/2;top.position.set(0,GH,(z+zb)/2);arena.add(top);
     const gf=new THREE.Mesh(new THREE.PlaneGeometry(GW*2,GD),new THREE.MeshLambertMaterial({color:TEAM[t].floor}));gf.rotation.x=-Math.PI/2;gf.position.set(0,.01,(z+zb)/2);arena.add(gf);
     const glow=new THREE.Mesh(new THREE.PlaneGeometry(GW*2,GH),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false}));glow.position.set(0,GH/2,zb-s*.05);arena.add(glow);
-    goalMats[t]={frame,nets,floor:gf.material,glow:glow.material};
+    goalMats[t]={frame,nets,floor:gf.material,glow:glow.material};SURF.shell.push(gf);
+    for(const m of arena.children)if(m.material&&nets.indexOf(m.material)>=0)SURF.nets.push(m);
     arena.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V3(-GW,.05,z),new V3(GW,.05,z)]),new THREE.LineBasicMaterial({color:0xffffff})));
   }
   // outside: ground, stands with a crowd, light towers, sky
@@ -4017,9 +4024,11 @@ if(CAPTAINS&&CAPTAINS.onAccount)CAPTAINS.onAccount(()=>giftSync());
 if(garageOn())kitLoad();else if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>{if(cosOn())kitLoad()});else if(cosOn())kitLoad();
 
 // ---- the exclusive gifts (see GIFTS near the top) ----
-// What carbon-star.js, cloudburst.js and herman.js are lent. Like the kit, they only draw; Cloudburst's current() is read by
-// floodPush below, which is the one place a gift moves anything.
-const GIFTAPI={THREE,scene,camera,renderer,MAP,ballMesh,AW,AL,GW,GH,GD,CIRCLE:15,buildCarModel,dropModel,
+// What carbon-star.js, cloudburst.js, event-horizon.js and herman.js are lent. Like the kit, they only draw;
+// Cloudburst's current() is read by floodPush below, which is the one place a gift moves anything. SURF, OCT (the
+// ceiling's outline), AH, BR and allCars() (the cars themselves, no copy) are for Event Horizon.
+const GIFTAPI={THREE,scene,camera,renderer,MAP,ballMesh,AW,AL,AH,GW,GH,GD,BR,CIRCLE:15,buildCarModel,dropModel,SURF,
+  OCT:[[IXW,-OAZ],[IXW,OAZ],[OBX,OBZ],[-OBX,OBZ],[-IXW,OAZ],[-IXW,-OAZ],[-OBX,-OBZ],[OBX,-OBZ]],allCars:()=>cars,
   get myBody(){return myBody},get myAccent(){return myAccent},
   carModels:()=>cars.map(c=>c.mesh),
   junk:()=>{const j=[skMesh,ballShadow,pointsObj];if(KIT&&KIT.sprites)j.push(KIT.sprites.pts);return j},
@@ -4128,7 +4137,7 @@ function giftPreview(id){
 }
 function giftFrame(Gr,dt){if(!gpv||!gpv.live)return false;gpv.frame(dt,Gr.cam.aspect);return true}
 giftSync();
-if(navigator.webdriver)window.__bb={get KIT(){return KIT},get CS(){return GIFTS[0].fx},get CB(){return GIFTS[1].fx},GIFTS,get lk(){return lk},get gpv(){return gpv},giftSync,giftScorer,giftReady,csReady:()=>giftReady(GIFTS[0]),lockerOpen,lockerClose,lockerShow,CSAPI:GIFTAPI,GIFTAPI,floodPush,get myKit(){return myKit},kitOf,kitStr,kitLoad,get hiddenOn(){return hiddenOn()},get fxTier(){return fxTier},get state(){return state},get mode(){return mode},get me(){return me},get cars(){return cars},ball,get R(){return R},set R(v){R=v},PADS,Net,stepCar,carCar,physStep,makeCar,newInput,stepBall,carBall,predictGoal,applyRound,onRemoteState,handleEvent,applyBallSnap,startLocal,setupAttract,keys,phaseOf,nowMs,
+if(navigator.webdriver)window.__bb={get KIT(){return KIT},get CS(){return GIFTS[0].fx},get CB(){return GIFTS[1].fx},get EH(){return GIFTS[2].fx},get HM(){return GIFTS[3].fx},GIFTS,get lk(){return lk},get gpv(){return gpv},giftSync,giftScorer,giftReady,csReady:()=>giftReady(GIFTS[0]),lockerOpen,lockerClose,lockerShow,CSAPI:GIFTAPI,GIFTAPI,floodPush,get myKit(){return myKit},kitOf,kitStr,kitLoad,get hiddenOn(){return hiddenOn()},get fxTier(){return fxTier},get state(){return state},get mode(){return mode},get me(){return me},get cars(){return cars},ball,get R(){return R},set R(v){R=v},PADS,Net,stepCar,carCar,physStep,makeCar,newInput,stepBall,carBall,predictGoal,applyRound,onRemoteState,handleEvent,applyBallSnap,startLocal,setupAttract,keys,phaseOf,nowMs,
   get owner(){return owner},fast(sec){for(let i=0;i<sec*60;i++){warp+=1000/60;simulate(1/60,false)}},get lastTouchBt(){return lastTouchBt},setPaused:v=>{paused=v},camera,renderer,scene,toggleBallCam,touches:()=>touches,scoreGoal,remainingAt,demolish,botThink,
   // fixed-step driving for tests: manual(true) stops the real-time loop; advance() runs whole frames (physics, camera,
   // HUD, landing marker) at 60 Hz without drawing; render() draws one frame.
