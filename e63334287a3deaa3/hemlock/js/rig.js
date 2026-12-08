@@ -271,7 +271,7 @@
       [J.shR, J.elR, 0.055, 'arm'], [J.elR, J.haR, 0.05, 'arm'], [J.shL, J.elL, 0.055, 'arm'], [J.elL, J.haL, 0.05, 'arm'],
       [J.hjR, J.knR, 0.085, 'leg'], [J.knR, J.ftR, 0.07, 'leg'], [J.hjL, J.knL, 0.085, 'leg'], [J.knL, J.ftL, 0.07, 'leg']];
     c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.wetK = 0; c.rainK = 0; c.rainChk = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.swimK = 0; c.climbK = 0; c.climbPh = 0;
-    c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.drawK = 0; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
+    c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.flinchA = 1; c.flinchP = 0; c.flinchR = 4.2; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.drawK = 0; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
     c.kick = V();
     // feet (right, left), and how the body is carrying itself
     c.fp = [foot(), foot()];
@@ -484,6 +484,18 @@
     else if (c.wade > 0.2) D[0] -= D[0] * Math.min(1, dt * 0.2);
     if (c.rainK > 0.05) { const k = dt * c.rainK / 150; D[1] -= D[1] * k; D[2] -= D[2] * k; }
   }
+
+  // A blow landing (combat.js's C.jolt): the shape of the jolt over the time t since it landed, lasting T: up in 45 ms,
+  // back down past nothing a little, and still again by T
+  function joltCurve(t, T) {
+    if (t <= 0 || t >= T) return 0;
+    if (t < 0.045) return Math.sin(t / 0.045 * Math.PI / 2);
+    const u = (t - 0.045) / (T - 0.045), v = 1 - u;
+    return v * v * Math.cos(u * Math.PI * 1.3);
+  }
+  // how much of it each part takes (the body, the head, the arms, the knees), by where it landed (c.flinchP: anywhere
+  // else, the head, an arm, a leg)
+  const JOLT_W = [[1, 1, 0.8, 0.6], [0.8, 1.7, 0.6, 0.4], [0.6, 0.7, 1.8, 0.3], [0.6, 0.7, 0.5, 1.6]];
 
   // Work out every joint and the weapon's position for one character. Called once a simulation step for everyone.
   Rig.solve = function (c, dt) {
@@ -810,6 +822,12 @@
     let ws = 0;
     if (c.easeK > 0.001) { const wt = c.animT * 0.33; ws = c.easeK * Math.tanh(2.4 * (Math.sin(wt) + 0.6 * Math.sin(wt * 2.37 + 1.7))); }
     const tip = 0.008 * ws;
+    // ---- a blow landing: a jolt that peaks 45 ms after it lands and settles back with a small overshoot (flinchK runs
+    // down from 1 at flinchR a second), the head a beat behind the body; as hard as flinchA says, and taken most by the
+    // part it hit (JOLT_W). The body is thrown back (or forward, hit from behind) and turned and tipped the way the blade
+    // was going, the head snaps after it, the guard is knocked open and the knees give a little
+    const jT = 1 / (c.flinchR || 4.2), jt = (1 - c.flinchK) * jT, jA = c.flinchK > 0 ? c.flinchA || 1 : 0, jW = JOLT_W[c.flinchP || 0];
+    const jolt = jA * joltCurve(jt, jT), joltH = jA * joltCurve(jt - 0.04, jT - 0.04);
     // ---- hips: as high as the pose says, but no higher than the legs can reach (a long step or a wide stance sinks) ----
     // (running, they sink as a foot takes the weight and rise with both feet off the ground; walking, they ride highest over
     // the foot that is down)
@@ -818,7 +836,7 @@
     if (stand && !c.wasStand) { c.landK = clamp((-c.pvy - 2) / 6, 0, 1); c.landT = 0; }
     c.wasStand = stand; c.pvy = c.vel.y; c.landT += dt;
     const landDip = c.landK * (c.landT < 0.06 ? c.landT / 0.06 : 1 - smooth(0.06, 0.4, c.landT));
-    let hipH = D.HIP - 0.09 * landDip + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * ((1 - wk) * (0.03 + 0.025 * run) * (0.35 - gComp) - wk * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK;
+    let hipH = D.HIP - 0.09 * landDip + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * ((1 - wk) * (0.03 + 0.025 * run) * (0.35 - gComp) - wk * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK - 0.05 * Math.max(0, jolt) * jW[3];
     const hipH0 = hipH, hz = up[HZ] * c.standK, hpx = c.pos.x + F.x * hz + R.x * 0.035 * ws, hpz = c.pos.z + F.z * hz + R.z * 0.035 * ws;
     if (c.standK > 0.5) for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, ft = i ? J.ftL : J.ftR, ddx = ft.x - (hpx + R.x * s * D.HIPW), ddz = ft.z - (hpz + R.z * s * D.HIPW);
@@ -869,9 +887,9 @@
       c.pss = ss; c.pth = th;
       c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
     }
-    const lean = up[LN] + mv * (0.03 * c.mvz + 0.12 * run) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - c.flinchK * 0.3 * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
-    const tw = up[TW] * m - 0.25 * sB + c.flinchK * 0.25 * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK);
-    const rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1);
+    const lean = up[LN] + mv * (0.03 * c.mvz + 0.12 * run) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
+    const tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK);
+    const rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1) - jolt * 0.14 * jW[0] * c.flinchSide;
     const cl = Math.cos(lean), sl = Math.sin(lean);
     cu.copy(Ub).multiplyScalar(cl).addScaledVector(Fb, sl);
     cf0.copy(Fb).multiplyScalar(cl).addScaledVector(Ub, -sl);
@@ -888,9 +906,9 @@
     J.shL.copy(J.chest).addScaledVector(cu, D.SH_UP + brS).addScaledVector(cr, -D.SH_W);
     J.neck.copy(J.chest).addScaledVector(cu, D.NECK - 0.7 * brC);
     // head: follows where the character is looking (and snaps back from a blow)
-    const hp = (clamp(c.pitch * 0.7 + c.flinchK * 0.28 * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
+    const hp = (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
-    const hyw = c.lookYaw * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
+    const hyw = (c.lookYaw + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide) * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
     if (Math.abs(hyw) > 0.002) {
       // turned about the body's up axis (from the hips' forward, so the chest's own turn is part of it)
       const ch = Math.cos(hyw), sh = Math.sin(hyw), d = Ub.dot(fr.hf);
@@ -925,6 +943,7 @@
     const airA = c.alive ? c.airK * (1 - c.combatK) : 0;
     hand.copy(J.chest).addScaledVector(crP, up[HR] + (0.07 * airA - pumpI(-sg)) * swk + 0.03 * snk).addScaledVector(cu, hu2 + (pumpU(-sg) + 0.14 * airA) * swk + 0.1 * snk).addScaledVector(cf, hf2 + (0.05 * airA - armSw) * swk + 0.15 * snk);
     if (c.kickK > 0.001) hand.addScaledVector(c.kick, c.kickK);
+    if (jolt !== 0) hand.addScaledVector(cf, -0.07 * jolt * jW[2] * c.flinchF).addScaledVector(cr, -0.06 * jolt * jW[2] * c.flinchSide).addScaledVector(cu, 0.03 * jolt * jW[2]);
     if (c.pickAt && !c.pickL && c.pickK > 0.01) hand.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
     // (sneaking, a weapon in hand is carried flatter, pointing ahead: crouched that low, a sword's tip or a spear's butt
     // would otherwise drag on the ground; a bow stays upright)
@@ -1044,6 +1063,7 @@
         tg.copy(_sh).sub(seatAt(_s0.subVectors(haS, elS).normalize(), c.sheathDir, 1, c.look ? c.look.hand : 1, _s1));
         t3.lerp(tg, c.sheathK);
       }
+      if (jolt !== 0) t3.addScaledVector(cf, -0.07 * jolt * jW[2] * c.flinchF).addScaledVector(cr, -0.06 * jolt * jW[2] * c.flinchSide).addScaledVector(cu, 0.03 * jolt * jW[2]);
       if (c.pickAt && c.pickL && c.pickK > 0.01) t3.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
       const limpL = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
       if (limpL > 0) { t2.copy(shS).addScaledVector(crP, -ar).addScaledVector(cu, au).addScaledVector(cf, af); t3.lerp(t2, limpL); }
@@ -1076,7 +1096,7 @@
   // Contenders are skinned meshes (body.js). Three instanced meshes draw everything else that moves with a body: balls
   // (also squashed into packs and animal bodies), straight tubes and tapered tubes. Each part is one instance with its
   // own colour, so every animal, pack and quiver together cost a handful of draw calls.
-  let sphIM, sphLoIM, cylIM, tapIM, nS = 0, nL = 0, nC = 0, nT = 0, _flash = 0, _lo = false;
+  let sphIM, sphLoIM, cylIM, tapIM, nS = 0, nL = 0, nC = 0, nT = 0, _flash = 0, _flashE = 0, _lo = false;
   const CAP_S = 700, CAP_L = 2200, CAP_C = 1200, CAP_T = 1000;
   const cDark = col(0x1a1614), cString = col(0xd8cfb8), cLeather = col(0x5a4630), cBelt = col(0x35261a), cLid = col(0x46331f), cShaft = col(0x8a6a44), cFeather = col(0xe6e0d2), cFeatherR = col(0x9a3b2c), cLip = col(0x8f4d42), cBuckle = col(0xb9a26a);
   const WHITE = new THREE.Color(1, 1, 1), _col = new THREE.Color();
@@ -1099,8 +1119,9 @@
   const _qa = V(), _q1 = V(), _q2 = V(), _qi = V(), _qo = V(), _qd = V(), _qp = V(), _qq = V();
   // where the arrows stand in the quiver's mouth (across it, and how much further out each stands)
   const QUIV = [[0, 0, 0], [0.017, 0.009, 1], [-0.015, 0.011, -1], [0.005, -0.017, 0.5], [-0.012, -0.013, -0.5]];
-  // a body hit this instant flashes pale for a moment
-  const tint = c => _flash > 0.01 ? _col.copy(c).lerp(WHITE, _flash) : c;
+  // the gear of a body hit this instant flashes with it (body.js's B.hit: _flash the brightening in its own colours,
+  // _flashE the warm glow of the first frames), brighter, with only a touch of white, so dark leather doesn't go grey
+  const tint = c => _flash > 0.01 ? _col.copy(c).multiplyScalar(1 + 0.6 * _flash).lerp(WHITE, 0.3 * _flashE) : c;
   const shift = m => { const e = m.elements; e[12] += _off.x; e[13] += _off.y; e[14] += _off.z; return m; };
   function putBall(c) {
     if (_lo || nS >= CAP_S) { if (nL < CAP_L) { sphLoIM.setMatrixAt(nL, shift(_mm)); sphLoIM.setColorAt(nL++, tint(c)); } }
@@ -1130,7 +1151,6 @@
 
   function drawHuman(c, near) {
     const J = c.J, f = c.fr;
-    _flash = c.flashK > 0 ? Math.min(HK.settings.flash ? 0.28 : 0.08, c.flashK * 0.4) : 0;
     // ---- the body itself: one skinned mesh per contender (body.js), bent to this step's joints
     let b = c.body;
     if (!b) b = c.body = HK.Body.make(_scene, c.look);
@@ -1138,7 +1158,7 @@
     HK.Body.pack(b, near && c.hasPack);       // the pack's shoulder straps (the pack itself is drawn below)
     HK.Body.pose(b, c, _off);
     b.sphere.center.copy(J.chest).add(_off);
-    b.mat.emissive.setScalar(_flash * 0.75);
+    HK.Body.hit(b.mat, c.flashK); _flash = b.mat.userData.hit.value.y; _flashE = b.mat.userData.hit.value.x;
     b.mat.userData.wet.value = c.wetK;
     if (c.dirt) b.mat.userData.dirt.value.fromArray(c.dirt);
     if (c.band) b.mat.userData.band.value.set(c.band[0], c.band[1]);
@@ -1244,7 +1264,7 @@
     const gearOK = c.alive && c.lieK < 0.3 && _d2 < 60 * 60;
     const cm = gearOK ? Rig.carryMask(c) | (reaching ? GEAR[c.swapOf] || 0 : 0) : 0, hb = gearOK && c.item && !reaching ? (GEAR[c.item] || 0) & 3 : 0;
     if (cm || hb) carried(c, cm, hb);
-    _flash = 0;
+    _flash = _flashE = 0;
   }
   // Weapons in the belt or the pack, other than the one in hand, as bits (GEAR). Someone else's character online has
   // no belt here: theirs comes with their state (net.js), as c.carry.
@@ -1351,7 +1371,7 @@
       if (d2 > 150 * 150) continue;
       if (a.ppos) _off.subVectors(a.pos, a.ppos).multiplyScalar(k); else _off.set(0, 0, 0);
       if (_off.lengthSq() > 1) _off.set(0, 0, 0);
-      Fa.draw(a, _scene, d2 < fd, HK.World.shadows && d2 < 55 * 55, _off, a.flashK > 0 ? Math.min(HK.settings.flash ? 0.28 : 0.08, a.flashK * 0.4) : 0);
+      Fa.draw(a, _scene, d2 < fd, HK.World.shadows && d2 < 55 * 55, _off, a.flashK);
     }
     _off.set(0, 0, 0);
     // a stampede's herd (arena.js): not animals of the simulation, but posed and drawn the same way

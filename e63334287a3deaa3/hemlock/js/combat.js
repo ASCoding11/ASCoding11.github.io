@@ -219,6 +219,19 @@
   };
   // how long a hit stops you: a jab barely, an axe properly (so quick weapons can't lock someone down)
   const FLINCH = { fist: 0.14, knife: 0.16, sword: 0.28, axe: 0.34, spear: 0.28, bow: 0.2, wolf: 0.2, boar: 0.5, hound: 0.24 };
+  // A blow that lands jolts them (rig.js): knocked the way the blade was going (dx, dz) and back, or forward if it came
+  // from behind (ax, az: from them toward the attacker); harder for more damage (flinchA), taken most by the part it hit
+  // (flinchP: 1 the head, 2 an arm, 3 a leg) and a little longer for a heavy blow (flinchR: how fast flinchK runs down).
+  // The flash (flashK, body.js's B.hit) is fainter for a light blow: a jab only brightens them a little.
+  // Only the look: nothing else reads these.
+  const FL_PART = { head: 1, arm: 2, leg: 3 };
+  C.jolt = function (v, dx, dz, ax, az, dmg, part, heavy) {
+    const lat = dx != null && dz != null ? dz * Math.sin(v.yaw) - dx * Math.cos(v.yaw) : 0, al = Math.hypot(ax, az) || 1;
+    v.flinchK = 1; v.flashK = dmg != null ? clamp(0.5 + dmg / 40, 0.6, 1) : 1;
+    v.flinchSide = Math.abs(lat) > 0.25 ? (lat > 0 ? -1 : 1) : (Math.random() < 0.5 ? 1 : -1);
+    v.flinchF = (Math.sin(v.yaw) * ax + Math.cos(v.yaw) * az) / al > -0.25 ? 1 : -1;
+    v.flinchA = dmg != null ? clamp(0.45 + dmg / 40, 0.55, 1.5) : 1; v.flinchP = FL_PART[part] || 0; v.flinchR = heavy ? 3.2 : 4.2;
+  };
   const frontOf = (v, ax, az) => Math.abs(HK.angDiff(Math.atan2(ax - v.pos.x, az - v.pos.z), v.yaw)) < T.BLOCK_ARC;
   C.predict = function (v, cl) {
     if (v.isChar && v.act.type === 'guard' && (cl.kind === 'melee' || cl.kind === 'bite') && frontOf(v, cl.ax, cl.az)) return 'block';
@@ -246,10 +259,7 @@
       if (v.alive) {
         if (out === 'break') C.setAct(v, 'stagger', { dur: T.STAGGER });
         else C.setAct(v, 'flinch', { dur: (FLINCH[cl.w] || T.FLINCH) + (cl.heavy ? 0.08 : 0) });
-        // knocked the way the blade was going, and forward if it came from behind
-        const lat = cl.dx != null ? cl.dz * Math.sin(v.yaw) - cl.dx * Math.cos(v.yaw) : 0;
-        v.flinchK = 1; v.flinchSide = Math.abs(lat) > 0.25 ? (lat > 0 ? -1 : 1) : (Math.random() < 0.5 ? 1 : -1); v.flashK = 1;
-        v.flinchF = (Math.sin(v.yaw) * ax + Math.cos(v.yaw) * az) / al > -0.25 ? 1 : -1;
+        C.jolt(v, cl.dx, cl.dz, ax, az, dmg, cl.part, cl.heavy);
         const kb = cl.kind === 'arrow' ? 0.8 : cl.heavy ? 3.6 : 2.2;
         v.vel.x -= ax / al * kb; v.vel.z -= az / al * kb;
       }
@@ -308,7 +318,7 @@
       for (let i = 0; i < from.length; i++) to[i] = from[i] + (cl.W[i] - from[i]) * (0.3 + 0.2 * u);
     }
     to[1] -= 0.06; to[7] -= 0.08;
-    if (stagger) { C.setAct(c, 'recoil', { dur, from, to, stag: 1 }); c.flinchK = 1; c.flinchSide = 1; }
+    if (stagger) { C.setAct(c, 'recoil', { dur, from, to, stag: 1 }); c.flinchK = 1; c.flinchSide = 1; c.flinchF = 1; c.flinchA = 1; c.flinchP = 0; c.flinchR = 4.2; }
     else C.setAct(c, 'recoil', { dur, from, to });
     c.queued = 0;
   };
