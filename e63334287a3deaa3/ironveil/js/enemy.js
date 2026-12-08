@@ -31,18 +31,18 @@
   const T = (MO.TUNE = MO.TUNE || {}).enemy = {
     hp: { r: 80, s: 140, mg: 80 },                          // health: rifleman, sergeant, machine-gunner (a Thompson round takes 26, the rifle 85, a headshot everything)
     dmg: { r: 20, s: 8, mg: 9 },                            // what one of his hits takes from your 100, before the Difficulty setting
-    react: [0.45, 0.5],                                     // seconds before his first shot once he has seen you: at least, plus up to
+    react: [0.55, 0.55],                                    // seconds before his first shot once he has seen you: at least, plus up to (0.45 and 0.5 until December 2026)
     reactTold: [0.7, 0.8],                                  // the same when a shout told him where you are
     again: { r: [1.7, 1.2], s: [1.1, 1.2], mg: [1.2, 1.3] },      // seconds between aimed shots (bursts for the other two): at least, plus up to
     cyclic: { s: 0.115, mg: 0.085 },                        // seconds between rounds inside a burst
     burst: { s: 4, mg: [9, 6] },                            // rounds in a burst (the machine gun: at least, plus up to)
-    acc: { near: 0.78, perM: 0.013, min: 0.14, max: 0.72 },       // his chance to hit: near, less perM for each metre, kept between min and max
+    acc: { near: 0.62, perM: 0.012, min: 0.1, max: 0.56 },        // his chance to hit: near, less perM for each metre, kept between min and max (until December 2026 0.78, 0.013, 0.14, 0.72: a third more hits)
     accK: { r: 1, s: 0.55, mg: 0.4 },                       // how each weapon scales that chance
-    first: 0.45,                                            // his first shot at you is this much less likely to hit: a deliberate early miss
+    first: 0.3,                                             // his first shot at you is this much less likely to hit: a deliberate early miss (0.45 until December 2026)
     stagger: 0.35,                                          // seconds a hit that does not kill puts off his next shot
     losHold: 0.35,                                          // seconds one glimpse of you keeps him on you in a fight (no gun raised and lowered at a corner)
     reacquire: 0.15,                                        // seconds, after losing you for longer, before his first shot once his aim is back on you
-    tokens: 3,                                              // how many may be shooting at once (machine-gunners are not counted)
+    tokens: 3,                                              // how many may be shooting at once (machine-gunners are not counted); the Difficulty setting's MO.diffTokens takes its place: 2, 2 and 3
     hunt: { notice: 20, range: 75, react: [0.6, 0.6] },     // a soldier sent after someone else (a `focus`, such as mission 5's courier): he notices you only this close (metres), sees his man this far, and takes this long (at least, plus up to) before his first shot each time he sees him again
     fall: { push: 12, base: 6, perDmg: 0.19, melee: 15, blast: [2.5, 5.5] }      // how hard the killing hit shoves the body (js/ragdoll.js): a hit that says nothing more; a bullet: base + its damage * perDmg; a rifle butt; a blast: at its edge, plus up to this much more at its middle (metres a second)
   };
@@ -469,7 +469,7 @@
           if (this.fireT <= 0) { if (this.burst <= 0) this.burst = this.kind === 's' ? T.burst.s : 1;
             this.shootAt(Fo, fd); this.burst--; if (this.burst > 0) this.fireT = T.cyclic.s; else { const g = T.again[wk(this)]; this.fireT = g[0] + Math.random() * g[1]; } } } }
       else if (this.state === 'combat' && this.los && this.aim > 0.8 && P.alive) { this.fireT -= dt;
-        if (this.fireT <= 0) { if (!this.tok && (EN.tokens < T.tokens || this.mg)) { this.tok = true; EN.tokens++; this.burst = this.mg ? T.burst.mg[0] + ((Math.random() * T.burst.mg[1]) | 0) : this.kind === 's' ? T.burst.s : 1; }
+        if (this.fireT <= 0) { if (!this.tok && (EN.tokens < (MO.diffTokens || T.tokens) || this.mg)) { this.tok = true; EN.tokens++; this.burst = this.mg ? T.burst.mg[0] + ((Math.random() * T.burst.mg[1]) | 0) : this.kind === 's' ? T.burst.s : 1; }
           if (this.tok) { this.shoot(d); this.burst--; if (this.burst > 0) this.fireT = T.cyclic[this.mg ? 'mg' : 's']; else { const g = T.again[wk(this)]; this.tok = false; EN.tokens--; this.fireT = g[0] + Math.random() * g[1]; } }
           else this.fireT = 0.25; } }
       else if (this.tok) { this.tok = false; EN.tokens--; this.fireT = Math.max(this.fireT, T.reacquire); }      // lost you mid-burst: no fresh burst the instant you show again

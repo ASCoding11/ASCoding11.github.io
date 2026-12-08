@@ -1,5 +1,5 @@
-/* Midnight Ops: the player. Walk 3.8 m/s, sprint 6.4, crouch 1.9, aiming 2.4. Health 100: after four seconds
-   without a hit it comes back at 25 a second. The camera adds a head bob tied to distance walked, a lean into
+/* Midnight Ops: the player. Walk 3.8 m/s, sprint 6.4, crouch 1.9, aiming 2.4. Health 100: after three seconds
+   without a hit it comes back at 30 a second (Difficulty adds a moment after each hit and one save from a killing hit). The camera adds a head bob tied to distance walked, a lean into
    strafes, a dip on landing and the gun's recoil kick. */
 (function () {
   'use strict';
@@ -7,11 +7,15 @@
     speed: 0, aimK: 0, sprintK: 0, proneK: 0, slideT: 0, kickP: 0, kickY: 0, kickR: 0, lungeT: 0, lungeX: 0, lungeZ: 0, shots: 0, hits: 0, noise: 0, god: false };
   const RAD = 0.34, WALK = 3.8, RUN = 6.4, CROUCH = 1.9, AIM = 2.4, PRONE = 0.85, SLIDE = 8.6, tmp = { x: 0, z: 0 };
   let slx = 0, slz = 0;
-  const TP = (MO.TUNE = MO.TUNE || {}).player = { hp: 100, regenWait: 4, regen: 25 };      // health; seconds without a hit before it comes back; how much a second
-  let bob = 0, stepD = 0, land = 0, lastHurt = -99, roll = 0, hurtK = 0, kp = 0, ky = 0, kr = 0, lag = 0;
-  P.reset = (s) => { P.pos.set(s.x, s.y || 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.kickP = P.kickY = P.kickR = kp = ky = kr = 0; P.lungeT = 0; P.shots = P.hits = 0; lastHurt = -99; hurtK = 0; land = 0; lag = 0; MO.input.crouch = false; MO.input.prone = false; };
+  const TP = (MO.TUNE = MO.TUNE || {}).player = { hp: 100, regenWait: 3, regen: 30, heavy: 60, saveTo: 8, saveFrom: 25, saveGuard: 1.2 };      // health; seconds without a hit before it comes back; how much a second (4 and 25 until December 2026); a hit this big (before Difficulty) always counts; the save (Difficulty): left with saveTo, from above saveFrom, then saveGuard seconds untouchable
+  let guardUntil = 0, saved = false, bob = 0, stepD = 0, land = 0, lastHurt = -99, roll = 0, hurtK = 0, kp = 0, ky = 0, kr = 0, lag = 0;
+  P.reset = (s) => { P.pos.set(s.x, s.y || 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.kickP = P.kickY = P.kickR = kp = ky = kr = 0; P.lungeT = 0; P.shots = P.hits = 0; lastHurt = -99; guardUntil = 0; saved = false; hurtK = 0; land = 0; lag = 0; MO.input.crouch = false; MO.input.prone = false; };
   P.damage = (n, fx, fz) => {
-    if (!P.alive || P.god) return; n *= MO.hurtK || 1; P.hp -= n; lastHurt = MO.time; hurtK = Math.min(1, hurtK + n / 30);
+    if (!P.alive || P.god) return; const heavy = n >= TP.heavy;
+    if (!heavy && MO.time < guardUntil) return;      // just hit: for a moment (Difficulty) the next bullet does not count, so a burst from two men is not a death in a blink
+    n *= MO.hurtK || 1; guardUntil = MO.time + (MO.guardT || 0);
+    if (!heavy && MO.saveOnce && !saved && P.hp > TP.saveFrom && P.hp - n <= 0) { n = P.hp - TP.saveTo; saved = true; guardUntil = MO.time + TP.saveGuard; }      // one hit that would kill you from a healthy start leaves you hurt instead, with a moment to get to cover (once, until you heal)
+    P.hp -= n; lastHurt = MO.time; hurtK = Math.min(1, hurtK + n / 30);
     P.kickP += 0.006 + Math.min(n, 60) * 0.0004; P.kickY += (Math.random() - 0.5) * 0.016; P.kickR += (Math.random() - 0.5) * 0.03; MO.buzz(70 + Math.min(n, 80) * 2, 1);      // the view flinches and, on a phone, it buzzes
     MO.emit('hurt', n, fx, fz); MO.audio && MO.audio.play('hurt', { vol: 0.9 });
     if (P.hp <= 0) { P.hp = 0; P.alive = false; MO.emit('dead'); }
@@ -67,7 +71,7 @@
       if (stepD > stride) { stepD = 0; const g = MO.ground.at(P.pos.x, P.pos.z), kind = P.pos.y > 0.1 ? 'wood' : g.kind;
         const loud = P.proneK > 0.5 ? 0.1 : P.crouchK > 0.5 ? 0.25 : P.sprintK > 0.5 ? 1 : 0.55; MO.audio && MO.audio.play('step_' + kind, { vol: 0.35 + loud * 0.5 }); P.noise = Math.max(P.noise, loud); MO.emit('step', kind, loud); } }
     P.noise = Math.max(0, P.noise - dt * 1.5);
-    if (P.alive && MO.time - lastHurt > TP.regenWait && P.hp < TP.hp) P.hp = Math.min(TP.hp, P.hp + TP.regen * dt);
+    if (P.alive && MO.time - lastHurt > TP.regenWait && P.hp < TP.hp) { P.hp = Math.min(TP.hp, P.hp + TP.regen * dt); if (P.hp >= TP.hp) saved = false; }
     hurtK = Math.max(0, hurtK - dt * 0.9); land = Math.max(0, land - dt * 4.5);
     // camera
     kp = MO.damp(kp, P.kickP, 30, dt); ky = MO.damp(ky, P.kickY, 30, dt); kr = MO.damp(kr, P.kickR, 30, dt); P.kickP = MO.damp(P.kickP, 0, 9, dt); P.kickY = MO.damp(P.kickY, 0, 9, dt); P.kickR = MO.damp(P.kickR, 0, 9, dt);
