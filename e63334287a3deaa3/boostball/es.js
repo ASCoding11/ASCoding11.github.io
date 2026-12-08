@@ -94,6 +94,9 @@
     // Carbon Star, an exclusive gift: its Locker and its label in the Kit (the item's own name stays as it is)
     'Locker': 'Casillero', 'Goal explosions': 'Explosiones de gol', 'Made for Carbon.': 'Hecho para Carbon.', 'made for Carbon': 'hecho para Carbon',
     'Carbon Star preview': 'Vista previa de Carbon Star', 'Replay': 'Repetir', 'Done': 'Listo',
-    'When you score, a dying red star flares in the goal and a ripple carries the whole arena out into deep space until the kickoff. Everyone in the match sees it.': 'Cuando haces un gol, una estrella roja moribunda estalla en el arco y una onda lleva todo el estadio al espacio profundo hasta el saque inicial. Todos en el partido lo ven.'
+    'When you score, a dying red star flares in the goal and a ripple carries the whole arena out into deep space until the kickoff. Everyone in the match sees it.': 'Cuando haces un gol, una estrella roja moribunda estalla en el arco y una onda lleva todo el estadio al espacio profundo hasta el saque inicial. Todos en el partido lo ven.',
+    // Cloudburst, the second exclusive gift (made for Grey), and the Locker's picture
+    'Made for Grey.': 'Hecho para Grey.', 'made for Grey': 'hecho para Grey', 'Cloudburst preview': 'Vista previa de Cloudburst', 'Goal explosion preview': 'Vista previa de la explosión de gol',
+    'When you score, a storm bursts over the goal and a flood pours out across that end of the pitch, carrying the cars on it away from the goal until it drains before the kickoff. Everyone in the match sees it.': 'Cuando haces un gol, una tormenta estalla sobre el arco y una inundación se derrama por ese lado de la cancha, llevándose los autos que están sobre el agua lejos del arco hasta que se escurre antes del saque inicial. Todos en el partido lo ven.'
   });
 })();

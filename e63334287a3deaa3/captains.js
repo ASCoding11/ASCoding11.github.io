@@ -66,10 +66,11 @@
   // EXCLUSIVE GIFTS (see the top): account id -> the item ids made for that player alone. Nobody else is offered them,
   // and pages draw them only for these accounts. Ids are the cosmetics.js item ids.
   var GIFTS = {
-    'BExn2DzDMQYrXn4AVp7BjzQT5dP2': ['bb-goal-carbon-star']   // Carbon: Boostball's Carbon Star goal explosion
+    'BExn2DzDMQYrXn4AVp7BjzQT5dP2': ['bb-goal-carbon-star'],  // Carbon: Boostball's Carbon Star goal explosion
+    'BtkRkTczScP1uXgZN3c1rpEf3Bk1': ['bb-goal-cloudburst']    // Grey: Boostball's Cloudburst goal explosion
   };
   // Gifts the captains (the same captains as above) may wear too, in their own Kit, labelled as made for their owner.
-  var CAPTAIN_GIFTS = ['bb-goal-carbon-star'];
+  var CAPTAIN_GIFTS = ['bb-goal-carbon-star', 'bb-goal-cloudburst'];
 
   var API_KEY = 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM';   // the site's Firebase project (public; the same one as in stats.js)
   var AUTH_KEY = 'firebase:authUser:' + API_KEY + ':[DEFAULT]';

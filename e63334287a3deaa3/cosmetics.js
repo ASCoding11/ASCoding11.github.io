@@ -750,6 +750,7 @@
   I('boostball', 'goal', 41, 'Snow Globe', 'epic', '#CFE8FF', '#6B3E1E', 'A glass globe drops over the goal, gets a shake, and it snows.');
   I('boostball', 'goal', 42, 'Slam Dunk', 'uncommon', '#FF5A1F', '#FFFFFF', 'A hoop swings out and the ball drops through with a swish.');
   I('boostball', 'goal', 43, 'High Striker', 'uncommon', '#D8262F', '#FFC83A', 'The puck shoots up the tower and rings the bell.');
+  I('boostball', 'goal', 44, 'Cloudburst', 'legendary', '#2B3A4E', '#7FD0F0', 'Made for Grey: a storm bursts over the goal and a flood pours out across the pitch.'); ITEM_BY_ID['bb-goal-cloudburst'].give = 'exclusive';   // an exclusive gift (../captains.js GIFTS): in no pack or chest, never sold or gifted on
   I('boostball', 'topper', 13, 'Foam Finger', 'common', '#3F8CFF', '#FFFFFF', 'Number one, in your accent colour.');
   I('boostball', 'topper', 14, 'Trophy', 'epic', '#FFC83A', '#3A2A1A', 'A tiny gold cup with two handles.');
   I('boostball', 'topper', 15, 'Whistle', 'common', '#C8D2DC', '#D8262F', 'A referee\'s whistle on a red loop.');
