@@ -293,6 +293,7 @@
       [J.shR, J.elR, 0.055, 'arm'], [J.elR, J.haR, 0.05, 'arm'], [J.shL, J.elL, 0.055, 'arm'], [J.elL, J.haL, 0.05, 'arm'],
       [J.hjR, J.knR, 0.085, 'leg'], [J.knR, J.ftR, 0.07, 'leg'], [J.hjL, J.knL, 0.085, 'leg'], [J.knL, J.ftL, 0.07, 'leg']];
     c.gait = 0; c.moveAmt = 0; c.runAmt = 0; c.mvx = 0; c.mvz = 1; c.crouchK = 0; c.hunkK = 0; c.swapT = 1; c.swapMask = 0; c.wetK = 0; c.rainK = 0; c.rainChk = 0; c.airK = 0; c.lieK = 0; c.lieSide = 1; c.diedSat = false; c.swimK = 0; c.climbK = 0; c.swimMv = 0; c.swimPh = 0; c.swimDy = 0; c.stowSw = false;
+    c.fid = ''; c.fidP = 0; c.fidT = 3 + Math.random() * 5; c.fidK = 0; c.fdH = [0, 0, 0]; c.lookStillT = 0;
     c.flinchK = 0; c.flinchSide = 1; c.flinchF = 1; c.flinchA = 1; c.flinchP = 0; c.flinchR = 4.2; c.guardK = 0; c.sprintK = 0; c.bowK = 0; c.aimK = 0; c.drawK = 0; c.rlP = 1; c.rlA = null; c.rlD = 0; c.drawKL = 0; c.nockd = false; c.combatK = 0; c.pitchK = 0.2; c.kickK = 0; c.animT = Math.random() * 10;
     c.kick = V();
     // feet (right, left), and how the body is carrying itself
@@ -342,6 +343,83 @@
   // (an axe stays on the shoulder sprinting too, wary or not: see SHOULDER)
   const shouldered = (c, cls) => SHOULDER[cls] && shoulders(c) && (c.sprintK > 0.5 || c.alertK <= 0.5);
   const restOf = (c, cls) => (shouldered(c, cls) && SHOULDER[cls]) || (c.sprintK > 0.5 && CARRY[cls]) || (c.alertK > 0.5 ? READY[cls] || READY.item : IDLE[cls] || IDLE.item);
+  // ---- something to do, standing about (FIDGET) ----
+  // Standing at ease for a while (easeK), now and then a small gesture of their own, one at a time, chosen at random
+  // from those that suit what is in hand (never the same one twice running): roll the neck, glance back over a
+  // shoulder, wipe the brow with the back of the free wrist, look a blade over, turning it in the light, or press the
+  // knuckles into the other palm and shake the hands out. Each runs over its own length (u, 0 to 1) and is laid over
+  // the rest pose, and over where the head looks (c.fdH: down, turned to the left, tipped to the right). Anything else
+  // at all (moving, wary, hurt, out of breath, an action, looking round with the camera) ends it at once, and it is a
+  // while before the next. Each browser picks its own for everyone: nothing is sent, and none of it matters to play.
+  const FIDGET = {
+    neck: { dur: 2.6 }, look: { dur: 2.5 }, brow: { dur: 1.9 },
+    blade: { dur: 3.0, cls: { knife: 1, sword: 1 } }, knuck: { dur: 2.3, cls: { fist: 1 } }
+  };
+  const FID_N = Object.keys(FIDGET), _fidCan = [], bladeP = new Float64Array(NP), ZERO3 = [0, 0, 0];
+  const fidgetOn = (c, a) => c.alive && !c.sleeping && a.type === 'idle' && c.easeK > 0.85 && c.hurtK < 0.25 && (c.windK || 0) < 0.08 && c.swapT >= SWAP &&
+    c.lieK < 0.02 && c.climbK < 0.02 && c.swimK < 0.02 && c.setK < 0.02 && !(c.winT > 0) && (c.pickK || 0) < 0.05 && !c.aiming && c.lookStillT > 1.5;
+  function fidget(c, cls, a, dt) {
+    const H = c.fdH || (c.fdH = [0, 0, 0]), yw = (c.inp && c.inp.yaw) || 0;
+    // (how long since they last looked round, or turned: the camera, for a player)
+    if (c.fdYw == null) { c.fdYw = yw; c.fdY = c.yaw; c.fdPt = c.pitch || 0; c.lookStillT = 0; }
+    const dl = Math.abs(HK.angDiff(yw, c.fdYw)) + Math.abs(HK.angDiff(c.yaw, c.fdY)) + Math.abs((c.pitch || 0) - c.fdPt);
+    c.fdYw = yw; c.fdY = c.yaw; c.fdPt = c.pitch || 0;
+    c.lookStillT = dl > 0.01 ? 0 : c.lookStillT + dt;
+    H[0] = H[1] = H[2] = 0; c.fidK = 0;
+    if (!fidgetOn(c, a)) { c.fid = ''; c.fidT = Math.max(c.fidT || 0, 2 + 3 * Math.random()); return; }
+    if (!c.fid) {
+      if ((c.fidT -= dt) > 0) return;
+      let n = 0;
+      for (const f of FID_N) if ((!FIDGET[f].cls || FIDGET[f].cls[cls]) && f !== c.fidLast) _fidCan[n++] = f;
+      c.fid = c.fidLast = _fidCan[Math.floor(Math.random() * n)]; c.fidP = 0; c.fidS = Math.random() < 0.5 ? -1 : 1;
+    }
+    c.fidP += dt;
+    if (c.fidP >= FIDGET[c.fid].dur || (FIDGET[c.fid].cls && !FIDGET[c.fid].cls[cls])) { c.fid = ''; c.fidT = 5 + 8 * Math.random(); }
+  }
+  // the gesture's share of the pose (tgt, the leading hand's frame: m) and of the head (c.fdH, as the body stands)
+  const env = (u, a, b) => smooth(0, a, u) * (1 - smooth(1 - b, 1, u));
+  function fidgetPose(c, cls, m, tgt) {
+    const u = c.fidP / FIDGET[c.fid].dur, H = c.fdH, s = c.fidS;
+    let k = 0;
+    if (c.fid === 'neck') {
+      // tipped to one side, rolled forward chin down, over to the other side and back up; the chest gives a little
+      k = env(u, 0.14, 0.14);
+      const th = Math.PI * smooth(0.08, 0.92, u);
+      H[2] = s * 0.3 * Math.cos(th) * k; H[0] = -0.3 * Math.sin(th) * k;
+      tgt[RL] -= 0.05 * H[2] * m;
+    } else if (c.fid === 'look') {
+      // a glance back over one shoulder, the chest and hips turning with it
+      k = env(u, 0.3, 0.32);
+      H[1] = s * 1.3 * k; H[0] = 0.04 * k;
+      tgt[TW] += s * 0.42 * k * m; tgt[HY] += s * 0.12 * k * m;
+    } else if (c.fid === 'brow') {
+      // the free hand: up to the temple on its own side, the back of the wrist across the forehead, and down again
+      k = smooth(0, 0.32, u) * (1 - smooth(0.66, 0.96, u));
+      const x = lerp(-0.085, 0.075, smooth(0.3, 0.64, u));
+      tgt[LG] *= 1 - k;
+      tgt[LR] += (x - tgt[LR]) * k; tgt[LU] += (0.41 - tgt[LU]) * k; tgt[LF] += (0.16 - tgt[LF]) * k;
+      H[0] = -0.14 * k; H[2] = 0.05 * m * k;
+    } else if (c.fid === 'blade') {
+      // up in front of the chest, the blade standing up and out, turned over and back as they look along it
+      k = env(u, 0.22, 0.24);
+      const kn = cls === 'knife', tv = Math.sin(Math.PI * 2 * smooth(0.25, 0.8, u));
+      bladeP[HR] = kn ? 0.1 : 0.12; bladeP[HU] = kn ? 0.04 : 0.06; bladeP[HF] = kn ? 0.28 : 0.31;
+      bladeP[DR] = kn ? 0.22 : 0.26; bladeP[DU] = kn ? 0.72 : 0.86; bladeP[DF] = kn ? 0.66 : 0.44; bladeP[ED] = 0.85 * tv;
+      for (const i of [HR, HU, HF, DR, DU, DF, ED]) tgt[i] += (bladeP[i] - tgt[i]) * k;
+      H[0] = (kn ? -0.2 : -0.06) * k; H[1] = -0.22 * m * k;
+    } else if (c.fid === 'knuck') {
+      // the hands meet in front of the chest, the knuckles pressed into the other palm (twice), then shaken out
+      k = smooth(0, 0.25, u) * (1 - smooth(0.6, 0.78, u));
+      const pr = Math.abs(Math.sin(Math.PI * 2 * smooth(0.28, 0.56, u)));
+      tgt[HR] += (0.045 - tgt[HR]) * k; tgt[HU] += (0.06 - tgt[HU]) * k; tgt[HF] += (0.25 + 0.025 * pr - tgt[HF]) * k;
+      tgt[LR] += (-0.045 - tgt[LR]) * k; tgt[LU] += (0.06 - tgt[LU]) * k; tgt[LF] += (0.25 + 0.02 * pr - tgt[LF]) * k;
+      const sh = smooth(0.6, 0.7, u) * (1 - smooth(0.86, 1, u)), w = Math.sin(c.fidP * 48);
+      tgt[HU] += 0.022 * w * sh; tgt[LU] -= 0.022 * w * sh;
+      H[0] = -0.2 * k;
+      k = Math.max(k, sh);
+    }
+    c.fidK = k;
+  }
   // the pose an action wants at its current time
   Rig.actionPose = function (c, cls, out) {
     const a = c.act;
@@ -508,6 +586,8 @@
       tL = inL || c.grip[1] > 0.5 || c.sheathK > 0.5 ? H.grip : free;
       // (a hand held to a hurt side lies flat on it)
       if (c.clutchK > 0.4 && !fall) { if (c.clutchL) tL = H.press; else tR = H.press; }
+      // (a fist pressed into the other palm, FIDGET)
+      if (c.fid === 'knuck' && c.fidK > 0.3 && c.fidP < 0.62 * FIDGET.knuck.dur && !fall) { if (!inR) tR = H.fist; if (!inL) tL = H.grip; }
       // (and resting on the knees, catching their breath)
       if (!fall) { const kR = c.mir ? c.kneeS : c.kneeP, kL = c.mir ? c.kneeP : c.kneeS; if (kR > 0.4 && !inR) tR = H.press; if (kL > 0.4 && !inL) tL = H.press; }
       // (and landing hard, open, the fingers to the ground)
@@ -1037,6 +1117,7 @@
       pickReach(armed ? PICK_A : po ? PICK_L : PICK, po ? -1 : 1, lr * m, dx * F.x + dz * F.z, at[1] - c.pos.y, c.crouchK, c.pickP || (c.pickP = new Float64Array(NP)));
     }
     c.pickK = damp(c.pickK || 0, a.type === 'pickup' ? 1 : 0, a.type === 'pickup' ? 28 : 13, dt);
+    fidget(c, cls, a, dt);
     if (clipDriven) {
       if (a.t < 0.09 && a.type !== 'recoil') mix(a.from, tmpPose, smooth(0, 0.09, a.t), up); else up.set(tmpPose);
     } else {
@@ -1061,6 +1142,7 @@
         const k = c.bowK, fl = m > 0 ? FL : FR, fr2 = m > 0 ? FR : FL;
         tgt[TW] += -0.95 * k * m; tgt[HY] += (-0.6 * m - tgt[HY]) * k; tgt[fl] += (0.2 - tgt[fl]) * k; tgt[fr2] += (-0.16 - tgt[fr2]) * k; tgt[SW] += (0.04 - tgt[SW]) * k; tgt[HD] += (0.03 - tgt[HD]) * k;
       }
+      if (c.fid) fidgetPose(c, cls, m, tgt);
       const k = 1 - Math.exp(-rate * dt);
       for (let i = 0; i < NP; i++) up[i] += (tgt[i] - up[i]) * k;
     }
@@ -1492,16 +1574,22 @@
     J.neck.copy(J.chest).addScaledVector(cu, D.NECK - 0.7 * brC);
     // (swimming along, the neck arches back to keep the chin out of the water)
     if (c.swimK > 0.01) J.neck.addScaledVector(U, 0.06 * c.swimK * c.swimMv);
+    // (a gesture's share of where the head looks, FIDGET: eased, so one broken off doesn't snap the head back; and a
+    // glance back over the shoulder takes the place of wherever else they were looking)
+    const fH = c.fdHs || (c.fdHs = [0, 0, 0]), fT = c.fdH || ZERO3, lkK = c.fid === 'look' ? c.fidK : 0;
+    for (let i = 0; i < 3; i++) fH[i] = damp(fH[i], fT[i], 12, dt);
     // head: follows where the character is looking (and snaps back from a blow)
-    const hp = df.on ? df.hp + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF : (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK - 0.13 * c.hurtK * (1 - c.combatK) + c.windK * (WIND.head + 0.05 * br) + LAND.head * (c.hardDip || 0) + WIN.head * c.winUp + SET.head * c.setK + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
+    const hp = df.on ? df.hp + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF : (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK + fH[0] - 0.13 * c.hurtK * (1 - c.combatK) + c.windK * (WIND.head + 0.05 * br) + LAND.head * (c.hardDip || 0) + WIN.head * c.winUp + SET.head * c.setK + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
-    const hyw = df.on ? df.hy + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide : (c.lookYaw + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide) * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
+    const hyw = df.on ? df.hy + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide : (c.lookYaw * (1 - lkK) + fH[1] + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide) * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
     if (Math.abs(hyw) > 0.002) {
       // turned about the body's up axis (from the hips' forward, so the chest's own turn is part of it)
       const ch = Math.cos(hyw), sh = Math.sin(hyw), d = Ub.dot(fr.hf);
       t1.crossVectors(Ub, fr.hf); fr.hf.multiplyScalar(ch).addScaledVector(t1, sh).addScaledVector(Ub, d * (1 - ch));
     }
     fr.hu.copy(Ub).multiplyScalar(chp).addScaledVector(Fb, -shp).lerp(cu, 0.35 * (1 - 0.8 * c.swimK)).normalize();
+    // (tipped to one side, rolling the neck: FIDGET)
+    if (Math.abs(fH[2]) > 1e-4 && !df.on) { t1.crossVectors(fr.hf, fr.hu); fr.hu.addScaledVector(t1, Math.sin(fH[2])).normalize(); }
     fr.hr.crossVectors(fr.hf, fr.hu).normalize();
     fr.hf.crossVectors(fr.hu, fr.hr).normalize();
     // (hr above is forward x up, which is the character's right)
