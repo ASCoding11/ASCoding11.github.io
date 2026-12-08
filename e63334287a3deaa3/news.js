@@ -94,6 +94,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-08', version: '2.38.2', title: 'The theme switch says what Auto does', kind: 'fix',
+     tags: ['Website'], items: [
+      'On the home page, the site\'s pages, Boxed and Hype Cycle Exchange, Auto in the theme switch now says "dark on this page", since those pages stay dark unless you pick Light.',
+      'Where Auto really does follow your device\'s light or dark mode, like the Back Room, it still says so.']},
     {date: '2026-12-08', version: '2.38.1', title: 'New pictures for Boxed and Hype Cycle Exchange', kind: 'fix',
      tags: ['Boxed', 'Hype Cycle Exchange'], items: [
       'Boxed and Hype Cycle Exchange have new pictures on their cards and in the home page\'s preview window, showing their new dark grey look.',

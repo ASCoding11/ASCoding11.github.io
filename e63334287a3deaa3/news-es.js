@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The theme switch says what Auto does": "El selector de tema dice lo que hace Auto",
+    "Website": "Sitio web",
+    "On the home page, the site's pages, Boxed and Hype Cycle Exchange, Auto in the theme switch now says \"dark on this page\", since those pages stay dark unless you pick Light.": "En la página de inicio, las páginas del sitio, Boxed y Hype Cycle Exchange, la opción Auto del selector de tema ahora dice \"dark on this page\" (oscuro en esta página), porque esas páginas siguen oscuras a menos que elijas Light.",
+    "Where Auto really does follow your device's light or dark mode, like the Back Room, it still says so.": "Donde Auto sí sigue el modo claro u oscuro de tu dispositivo, como en el Back Room, lo sigue diciendo.",
     "New pictures for Boxed and Hype Cycle Exchange": "Nuevas imágenes para Boxed y Hype Cycle Exchange",
     "Boxed": "Boxed",
     "Hype Cycle Exchange": "Hype Cycle Exchange",
