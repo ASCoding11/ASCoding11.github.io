@@ -940,7 +940,8 @@
       // how far back the body is (backZOf), so hair down the back lies on it rather than through it
       const backZ = backZOf(L);
       // (wide: how far out each column has come so far, for hair that hangs; hl: each column's hairline corner and shade)
-      const start = h.pos.length / 3, p = [0, 0, 0], curls = [], wide = new Float32Array(nA * 2), hl = new Float32Array(nA * 4);
+      // (prs: whether headwear has pressed each column's hair flat yet, going down it)
+      const start = h.pos.length / 3, p = [0, 0, 0], curls = [], wide = new Float32Array(nA * 2), hl = new Float32Array(nA * 4), prs = new Uint8Array(nA);
       for (let r = 0; r < rows; r++) {
         const u = Math.min(1, r / nR), tuck = r === rows - 1;
         for (let j = 0; j < nA; j++) {
@@ -991,6 +992,20 @@
             const ax = Math.abs(p[0]);
             if (ax >= wide[j * 2] || pressed) wide[j * 2] = ax; else p[0] = Math.sign(p[0]) * lerp(ax, wide[j * 2], hk);
             if (p[2] < 0) { const az = -p[2]; if (az >= wide[j * 2 + 1] || pressed) wide[j * 2 + 1] = az; else p[2] = -lerp(az, wide[j * 2 + 1], hk); }
+          }
+          // (below headwear that pressed it flat, hair that goes on down the back keeps out of the body as the hair below
+          // it does, easing out over the few centimetres above where the body comes out further, so it slopes out rather
+          // than stepping out. Under a bandana it hangs from the edge at the nape, close in, and would otherwise come down
+          // through the tunic's collar, a scarf or a hood's rim; hair nothing pressed hangs from the widest part of the
+          // head, clear of them. Only behind the neck, fading out round the sides, where the hair comes down beside it and
+          // backZ, the back of the body, would pull it round behind; and only below the headwear, as backZ's neck goes on
+          // up inside the head)
+          const bk = smooth(1.9, 2.4, Math.abs(a0));
+          if (pressed) prs[j] = 1;
+          else if (prs[j] && len > 0 && bk > 0 && p[2] < 0 && !tuck) {
+            let zb = backZ(p[0], p[1]);
+            for (let d = 0.01; d < 0.045; d += 0.01) zb = Math.min(zb, backZ(p[0], p[1] - d) + 0.5 * d);
+            p[2] += bk * Math.min(0, zb - 0.014 - p[2]);
           }
           // curls: a ball on the cap here and there, fewer to a row near the crown, staggered row to row
           if (S.curl && q && r >= 2 && r <= nR - 2 && r % 2 === 0 && lim > t + 0.03) {
