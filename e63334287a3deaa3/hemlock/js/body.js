@@ -32,8 +32,9 @@
   // deltoid's): the top of the shoulder goes part of the way with the arm, so it rounds over from the chest into it
   // instead of the arm's rounded end turning with it like a ball in a socket
   const DLR = NB, DLL = NB + 1, NBT = NB + 2;
-  // and two past those for hair that swings (swingHair): a ponytail's, at its tie, and long hair's, at the nape
-  const TAILB = NBT, LONGB = NBT + 1, NBX = NBT + 2;
+  // and three past those for what swings (swingHair): a ponytail's, at its tie, long hair's, at the nape, and a scarf's
+  // hanging end's, where it comes out from under the roll round the neck
+  const TAILB = NBT, LONGB = NBT + 1, SCARFB = NBT + 2, NBX = NBT + 3;
   // where each bone's joint is in the bind pose
   const BIND = [[0, 0.93, 0], [0, 1.24, 0], [0, 1.635, 0],
     [-0.185, 1.44, 0], [-0.47, 1.44, 0], [-0.735, 1.44, 0], [0.185, 1.44, 0], [0.47, 1.44, 0], [0.735, 1.44, 0],
@@ -241,6 +242,9 @@
   // cos ph R[1] + R[2]): lying on the shoulders behind and at the sides, lower over the chest in front (the shader's ribs
   // are worked out round the same line)
   const SCARF_R = [0.095, 0.094, 0.006], SCARF_Y = [1.5258, 0.0365, 0.0193];
+  // how far forward the chest is where the scarf's hanging end comes out from under the roll, and near where it ends
+  // (with the build set: setBuild)
+  const scarfEndZ = g => [torsoZ(0.05, 1.42, g), torsoZ(0.06, 1.3, g)];
   const wTorso = y => y <= 0.98 ? [[HIPS, 1]] : y >= 1.22 ? [[CHEST, 1]] : [[HIPS, 1 - (y - 0.98) / 0.24], [CHEST, (y - 0.98) / 0.24]];
   // the skirt of the tunic swings with the thighs
   // (its front follows the thighs more than its back, so a crouch lifts it in front without folding the back in)
@@ -377,10 +381,10 @@
         for (let j = 0; j < m; j++) { const a = j / m * Math.PI * 2, rr = 0.031 + 0.007 * Math.sin(ph * 3 + L.seed); b.vert(cx + Math.sin(ph) * Math.cos(a) * rr, yc + Math.sin(a) * rr * 1.2, cz + cp * Math.cos(a) * rr, SCARF, W, 0.82 + 0.22 * Math.sin(a)); }
       }
       for (let k = 0; k < n; k++) for (let j = 0; j < m; j++) { const a = first + k * m + j, c = first + k * m + (j + 1) % m, a2 = first + ((k + 1) % n) * m + j, c2 = first + ((k + 1) % n) * m + (j + 1) % m; b.idx.push(a, a2, c, c, a2, c2); }
-      const z0 = torsoZ(0.05, 1.42, g), z1 = torsoZ(0.06, 1.3, g);
+      const [z0, z1] = scarfEndZ(g), SW = k => [[CHEST, 1 - k], [SCARFB, k]];   // (its end swings: swingHair)
       b.gm = G_TAIL;
-      const tl = b.tube([[[0.045, 1.46, z0 + 0.012], [0.026, 0, 0], [0, 0, 0.012], SCARF, W], [[0.052, 1.38, z0 + 0.014], [0.029, 0, 0], [0, 0, 0.01], SCARF, W, false, 0.9], [[0.06, 1.3, z1 + 0.012], [0.031, 0, 0], [0, 0, 0.008], SCARF, W, false, 1.05], [[0.062, 1.285, z1 + 0.012], [0.03, 0, 0], [0, 0, 0.006], SCARF, W, false, 0.8]], q ? 8 : 6, 2.6);
-      b.cap(tl[tl.length - 1], q ? 8 : 6, SCARF, W, [0.06, 1.35, z1], 0, 0.8);
+      const tl = b.tube([[[0.045, 1.46, z0 + 0.012], [0.026, 0, 0], [0, 0, 0.012], SCARF, W], [[0.052, 1.38, z0 + 0.014], [0.029, 0, 0], [0, 0, 0.01], SCARF, SW(0.35), false, 0.9], [[0.06, 1.3, z1 + 0.012], [0.031, 0, 0], [0, 0, 0.008], SCARF, SW(0.8), false, 1.05], [[0.062, 1.285, z1 + 0.012], [0.03, 0, 0], [0, 0, 0.006], SCARF, SW(1), false, 0.8]], q ? 8 : 6, 2.6);
+      b.cap(tl[tl.length - 1], q ? 8 : 6, SCARF, SW(1), [0.06, 1.35, z1], 0, 0.8);
       b.gm = 0;
     } else if (L.hood) {
       // A hood lying down: its pouch flattened on the back from the neckline to a rounded point between the shoulder
@@ -1599,7 +1603,7 @@
   B.make = function (scene, look) {
     const bones = [], inv = [], hj = handJoints(look, -1).concat(handJoints(look, 1)), sw = swingOf(look);
     for (let i = 0; i < NBX; i++) {
-      const sb = i === TAILB ? sw.tail : i === LONGB ? sw.long : null;
+      const sb = i === TAILB ? sw.tail : i === LONGB ? sw.long : i === SCARFB ? sw.scarf : null;
       const p = i < NB0 ? BIND[i] : i < NB ? hj[i - NB0] : i >= TAILB ? (sb ? sb.at : BIND[HEAD]) : BIND[i === DLR ? UPR : UPL], bn = new THREE.Bone();
       bn.matrixAutoUpdate = false; bones.push(bn); inv.push(new THREE.Matrix4().makeTranslation(-p[0], -p[1], -p[2])); bn.matrixWorld.makeTranslation(p[0], p[1], p[2]);
     }
@@ -1615,7 +1619,7 @@
       scene.add(m);
       return m;
     };
-    const body = { hi: null, lo: mk(0), bones, mat, sphere, skel, mk, scene, hj, tail: sw.tail, long: sw.long };
+    const body = { hi: null, lo: mk(0), bones, mat, sphere, skel, mk, scene, hj, tail: sw.tail, long: sw.long, scarf: sw.scarf };
     B.list.push(body);
     return body;
   };
@@ -1833,7 +1837,7 @@
     // slack: asleep or dead
     limp: fing([0.18, 0.3, 0.18, 0.04], [0.24, 0.38, 0.2, 0], [0.3, 0.44, 0.22, -0.03], [0.38, 0.5, 0.25, -0.07], [0.3, 0.1, 0.15, 0.15])
   };
-  // ---- hair that swings: a ponytail, and the ends of long hair. The tip is a weight on a spring, worked out relative
+  // ---- what swings: a ponytail, the ends of long hair, and a scarf's hanging end. The tip is a weight on a spring, worked out relative
   // to where the hair hangs from (a ponytail's tie on the head, long hair's nape, on the chest's frame since it lies
   // down the back) and pulled toward where it hangs from there: as it was modelled, and while the frame is upright
   // partly as it would hang from an upright one, so a ponytail hangs down more than it tips when the head nods, and
@@ -1851,8 +1855,15 @@
   // the acceleration it feels, vy how much of it up and down it feels (long hair lies against the back, and floats
   // less in a jump). Long hair lies still under a pack, a quiver or a bow or spear slung on the back, which
   // it would swing into, and lying down (where away from the back is into the ground).
+  //   A scarf's end (B.SCARF) hangs down the front of the chest, so for it the body is behind (front): it can swing out
+  // from the chest, but never further back into it than it lies on it. It hangs as it would from an upright chest
+  // while the chest is anywhere near upright (up: between how upright the frame is, its up's height, it goes from
+  // keeping to the frame to hanging), so bent over it hangs straight down away from the chest, and leaning back it
+  // lies on it; lying down it keeps to the chest. Cloth, it is light: soft, with more drag from the air, so running
+  // presses it to the chest, and it flies out when they stop, twist or turn.
   B.TAIL = { k: 110, damp: 6.5, air: 0.35, hang: 0.5, maxA: 1.15, side: 0, fwd: 0.05, felt: 0.04, maxAcc: 22, vy: 1 };
   B.LONG = { k: 80, damp: 7, air: 0.3, hang: 0.6, maxA: 0.6, side: 0.26, fwd: 0.01, felt: 0.05, maxAcc: 18, vy: 0.4 };
+  B.SCARF = { k: 90, damp: 7, air: 0.9, hang: 1, maxA: 0.65, side: 0.4, fwd: 0, front: true, up: [0.15, 0.5], felt: 0.04, maxAcc: 15, vy: 0.6 };
   // a look's swinging hair: for each, where it hangs from in the bind pose (and from its frame's joint), which way it
   // hangs (y, z) and how long it is; then its state: the tip from where it hangs (u) and how fast that changes (uv),
   // that point's last place and velocity, the acceleration felt, and when it was last moved. (A ponytail's tie and
@@ -1863,10 +1874,13 @@
     const mk = (on, frame, at, to) => {
       if (!on) return null;
       const dy = to[1] - at[1], dz = to[2] - at[2], l = Math.hypot(dy, dz), F = BIND[frame];
-      return { at, rl: [0, at[1] - F[1], at[2] - F[2]], dy: dy / l, dz: dz / l, len: l, u: V(), uv: V(), r: V(), vr: V(), af: V(), p: V(), n: 0, f: -9 };
+      return { at, rl: [at[0] - F[0], at[1] - F[1], at[2] - F[2]], dy: dy / l, dz: dz / l, len: l, u: V(), uv: V(), r: V(), vr: V(), af: V(), p: V(), n: 0, f: -9 };
     };
+    let sz = null;
+    if (L.scarf) { setBuild(L); sz = scarfEndZ(L.girth); setBuild(null); }
     return { tail: mk(!!(S && S.tail), HEAD, [0, H0 + TIE[1] * s, 0.004 + TIE[2] * s], [0, H0 + TIP[1] * s, 0.004 + TIP[2] * s]),
-      long: mk(!!(S && S.drape), CHEST, [0, H0 - 0.118 * s, 0.004 - 0.075 * s], [0, H0 - 0.308 * s, -0.122]) };
+      long: mk(!!(S && S.drape), CHEST, [0, H0 - 0.118 * s, 0.004 - 0.075 * s], [0, H0 - 0.308 * s, -0.122]),
+      scarf: sz && mk(true, CHEST, [0.045, 1.46, sz[0] + 0.012], [0.062, 1.285, sz[1] + 0.012]) };
   }
   // the frame's length, and a count of frames, so a tail that wasn't drawn last frame starts again from rest
   let _dt = 1 / 60, _fn = 0;
@@ -1878,7 +1892,7 @@
     // which way it hangs on the head (the head's y and z axes are H's second and third columns) ...
     TD.set(e[4] * S.dy + e[8] * S.dz, e[5] * S.dy + e[9] * S.dz, e[6] * S.dy + e[10] * S.dz);
     // ... from an upright head facing the same way, and between the two by how upright the head is
-    const fl = Math.hypot(e[8], e[10]) || 1, up = smooth(0.45, 0.85, e[5]);
+    const fl = Math.hypot(e[8], e[10]) || 1, up = P.up ? smooth(P.up[0], P.up[1], e[5]) : smooth(0.45, 0.85, e[5]);
     TG.set(e[8] / fl * S.dz, S.dy, e[10] / fl * S.dz);
     TT.copy(TD).lerp(TG, P.hang * up).normalize();
     if (S.f !== _fn - 1 || TR.distanceToSquared(S.r) > 0.36) { S.u.copy(TT).multiplyScalar(len); S.uv.set(0, 0, 0); S.af.set(0, 0, 0); S.n = 0; S.r.copy(TR); }
@@ -1901,8 +1915,9 @@
     if (ca < cm) { TA.copy(TX).addScaledVector(TT, -ca).normalize(); TX.copy(TT).multiplyScalar(cm).addScaledVector(TA, Math.sin(P.maxA)); }
     const sx = TX.x * e[0] + TX.y * e[1] + TX.z * e[2];
     if (P.side && Math.abs(sx) > P.side) { const k = sx - Math.sign(sx) * P.side; TX.x -= e[0] * k; TX.y -= e[1] * k; TX.z -= e[2] * k; TX.normalize(); }
-    const fz = TX.x * e[8] + TX.y * e[9] + TX.z * e[10], zm = S.dz + P.fwd;
-    if (fz > zm) { TX.x -= e[8] * (fz - zm); TX.y -= e[9] * (fz - zm); TX.z -= e[10] * (fz - zm); TX.normalize(); }
+    // (for a scarf's end, on the front of the chest, what it mustn't come into is behind it: front)
+    const sg = P.front ? -1 : 1, fz = sg * (TX.x * e[8] + TX.y * e[9] + TX.z * e[10]), zm = sg * S.dz + P.fwd;
+    if (fz > zm) { const k = sg * (fz - zm); TX.x -= e[8] * k; TX.y -= e[9] * k; TX.z -= e[10] * k; TX.normalize(); }
     // with a pack on, it lies on the pack's lid rather than going into it: the lid as rig.js draws it, on the chest's
     // frame (PK; its axes are the chest's left, up and forward), its middle 0.205 behind the chest's joint and 0.16
     // above it, 0.142 across, 0.075 high and 0.095 deep. A tip under the top of the lid goes up onto it.
@@ -1941,6 +1956,7 @@
     set(bn[HEAD], L2, f.hu, f.hf, J.head);
     if (body.tail) swingHair(body.tail, bn[HEAD].matrixWorld, bn[TAILB], B.TAIL, c.hasPack ? bn[CHEST].matrixWorld : null);
     if (body.long) { if (c.hasPack || c.arrowsN > 0 || (c.swapMask & 24) || c.lieK > 0.2) stillHair(body.long, bn[CHEST].matrixWorld, bn[LONGB]); else swingHair(body.long, bn[CHEST].matrixWorld, bn[LONGB], B.LONG, null); }
+    if (body.scarf) { if (c.lieK > 0.85) stillHair(body.scarf, bn[CHEST].matrixWorld, bn[SCARFB]); else swingHair(body.scarf, bn[CHEST].matrixWorld, bn[SCARFB], B.SCARF, null); }
     chain(bn[UPR], bn[FOR], bn[HAR], J.shR, J.elR, J.haR, L1, f.cu, f.cf, f.cr);
     chain(bn[UPL], bn[FOL], bn[HAL], J.shL, J.elL, J.haL, L1, f.cu, f.cf, L1);
     half(bn[DLR], J.shR, J.elR, L1, f.cu, f.cf, f.cr); half(bn[DLL], J.shL, J.elL, L1, f.cu, f.cf, L1);
