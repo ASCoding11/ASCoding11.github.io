@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "Odd One Out: a new map, Comet Clipper",
+  "img": "m/thumbs/odd-one-out.jpg",
+  "tags": ["Odd One Out", "New map"],
+  "items": [
+    "New map: Comet Clipper, a friendly little starship. Hide in the cargo hold, the greenhouse, the mess hall, the sick bay, the bunks, the drive room with its glowing reactor, or up on the flight deck.",
+    "18 new things to turn into, from an energy cell and a space helmet to a helper bot, a freight pod and a spare spacesuit.",
+    "Hunters start in the airlock. Pick Ship in the Map switch: in practice from the menu, or in the lobby if you are the host."
+  ],
+  "es": {
+    "Odd One Out: a new map, Comet Clipper": "Odd One Out: un mapa nuevo, Comet Clipper",
+    "Odd One Out": "Odd One Out",
+    "New map": "Mapa nuevo",
+    "New map: Comet Clipper, a friendly little starship. Hide in the cargo hold, the greenhouse, the mess hall, the sick bay, the bunks, the drive room with its glowing reactor, or up on the flight deck.": "Mapa nuevo: Comet Clipper, una navecita espacial muy simpática. Escóndete en la bodega de carga, el invernadero, el comedor, la enfermería, los camarotes, la sala de máquinas con su reactor brillante o arriba, en el puente de mando.",
+    "18 new things to turn into, from an energy cell and a space helmet to a helper bot, a freight pod and a spare spacesuit.": "18 cosas nuevas en las que convertirte, desde una celda de energía y un casco espacial hasta un robot ayudante, una cápsula de carga y un traje espacial de repuesto.",
+    "Hunters start in the airlock. Pick Ship in the Map switch: in practice from the menu, or in the lobby if you are the host.": "Los cazadores salen de la esclusa de aire. Elige Nave en el selector de Mapa: en la práctica desde el menú, o en la sala si eres el anfitrión."
+  }
+}
