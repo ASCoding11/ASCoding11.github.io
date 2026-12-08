@@ -165,9 +165,14 @@
     if (G.clip && S.ammo === 0) { A && A.play('ping', { vol: 0.9 }); MO.fx.shell(v3.x, v3.y, v3.z, rx * 0.6 + P.vel.x, 2.6, rz * 0.6 + P.vel.z); }      // the empty clip goes with the last case
     const k = MO.lerp(1, 0.62, P.aimK) * (P.crouchK > 0.5 ? 0.85 : 1) * G.kick;
     sp.kz.v += 1.5 * k; sp.kp.v += 1.1 * k; sp.ky.v += (Math.random() - 0.5) * 1.3 * k; sp.kr.v += (Math.random() - 0.5) * 1.6 * k;
-    const vk = G.vk || 1, ak = 1 - 0.45 * P.aimK; rc.z.x += 0.0095 * vk * ak; rc.p.x += 0.015 * vk * ak; rc.r.x += (Math.random() - 0.3) * 0.014 * vk; rc.y.x += (Math.random() - 0.5) * 0.008 * vk;
-    P.kickR += (Math.random() - 0.4) * 0.006 * k; if (G.act) A && A.play(G.act, { vol: 0.9, delay: 0.028 }); MO.buzz(G.auto ? 22 : 60, G.auto ? 0.5 : 1);
-    P.kickP += 0.0085 * k * (1 + heat * 0.6) * (G.auto ? 1 : 1.3);      // (a rifle's kick shows more: it is gone before the next shot) P.kickY += (pat * 0.0036 + (Math.random() - 0.5) * 0.0022) * k; P.pitch += 0.0026 * k; P.yaw += (pat * 0.0013 + (Math.random() - 0.5) * 0.0006) * k;
+    const vk = G.vk || 1, ak = 1 - 0.45 * P.aimK; rc.z.x += 0.0125 * vk * ak; rc.p.x += 0.02 * vk * ak; rc.r.x += (Math.random() - 0.3) * 0.018 * vk; rc.y.x += (Math.random() - 0.5) * 0.01 * vk;
+    if (G.act) A && A.play(G.act, { vol: 0.9, delay: 0.028 }); MO.buzz(G.auto ? 22 : 60, G.auto ? 0.5 : 1);
+    /* the view: a kick up that comes back (kickP; a rifle's is bigger, being gone before the next shot), a climb that stays
+       (pitch: pull down against it) and the burst's sideways path (PAT, in kickY and yaw). Then the shake, which never moves
+       where the rounds go and follows Settings > Camera shake: a roll every shot, and through a long burst a wobble (fx trauma). */
+    P.kickP += 0.012 * k * (1 + heat * 0.6) * (G.auto ? 1 : 1.3);
+    P.kickY += (pat * 0.0045 + (Math.random() - 0.5) * 0.0028) * k; P.pitch += 0.0034 * k; P.yaw += (pat * 0.0016 + (Math.random() - 0.5) * 0.0007) * k;
+    P.kickR += (Math.random() < 0.6 ? 1 : -1) * (0.5 + 0.5 * Math.random()) * 0.011 * Math.min(k, 1.6) * (MO.shakeK === undefined ? 1 : MO.shakeK); MO.fx.joltCap(G.auto ? 0.12 : 0.3, G.auto ? 0.6 : 0.45);
     boltZ = 0.045; P.noise = 1; MO.emit('shot', P.pos.x, P.pos.z);
     if (G.bolt) { cyc = 0; cycOpen = S.ammo === 0; cycS1 = cycS2 = cycShell = false; }      // now the bolt, by hand (the last round: it stays back)
   }

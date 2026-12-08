@@ -135,8 +135,10 @@
   };
   F.muzzleSmoke = (x, y, z, dx, dy, dz) => { smoke.add({ x: x, y: y, z: z, vx: dx * 2.5 + rr(0.4), vy: dy * 2.5 + 0.4, vz: dz * 2.5 + rr(0.4), life: 0.6 + R01() * 0.5, size: 0.08, grow: 0.7, r: 0.3, g: 0.3, b: 0.32, a: 0.16, drag: 3, grav: -0.3 }); };
   /* camera shake: F.shake is a 0..1 "trauma" that decays; the frame loop (main.js) turns its square into a smooth wobble, so a
-     light knock barely moves the view and a heavy one punches. A blast sets it by distance; a hit on you adds to it. */
+     light knock barely moves the view and a heavy one punches. A blast sets it by distance; a hit on you adds to it; so does
+     each of your own shots, up to a limit (joltCap). */
   F.jolt = (v) => { F.shake = Math.min(1, F.shake + v); };
+  F.joltCap = (v, cap) => { if (F.shake < cap) F.shake = Math.min(cap, F.shake + v); };      // your own shots: they build a wobble through a burst, never past cap, and never cut a bigger one short
   /* vibration (Settings, Vibration): a buzz of ms milliseconds, k 0-1, on phones that can (navigator.vibrate: Android; iPhones
      and computers have nothing a page can buzz, so there the camera kick, the shake and the sound carry it). A buzz never
      cuts a longer one short. */
