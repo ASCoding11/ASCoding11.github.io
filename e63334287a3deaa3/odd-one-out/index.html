@@ -1753,8 +1753,28 @@ function buildOffice(){
     hunterSpawns:[[10.5,4],[11.5,4],[12.5,4],[10.5,6],[11.5,6],[12.5,6],[10.5,2],[11.5,2]],
   },room));
 }
+// ---------- map 4: the rainforest ----------
+// Everything this map adds sits between this heading and the line that ends it: jungleProps (its own object types and
+// their materials, run once at load, see below) and buildJungle (the map).
+function jungleProps(){}
+function buildJungle(){return buildOffice()}
+// ---------- end of the rainforest map ----------
+
+// ---------- map 5: the spaceship ----------
+// As above: shipProps for its own object types and their materials, buildShip for the map.
+function shipProps(){}
+function buildShip(){return buildOffice()}
+// ---------- end of the spaceship map ----------
+
+// Object types that belong to one map are defined beside it. They are built here, once, after the blocks above (so
+// they can use anything declared there) and before any map is built.
+jungleProps();shipProps();
 // menu: where the menu's backdrop camera stands inside the map [x, y, z, the way it faces, how far it turns each way]
-const MAPS=[{name:'Starlight Galleria',short:'Mall',build:buildMall,menu:[30,2.6,22,4.71,.55]},{name:'Willow Lane',short:'House',build:buildHouse,menu:[20,2.1,17,4.71,.4]},{name:'Brightside Office',short:'Office',build:buildOffice,menu:[24,2.2,18,1.57,.5]}];
+const MAPS=[{name:'Starlight Galleria',short:'Mall',build:buildMall,menu:[30,2.6,22,4.71,.55]},{name:'Willow Lane',short:'House',build:buildHouse,menu:[20,2.1,17,4.71,.4]},{name:'Brightside Office',short:'Office',build:buildOffice,menu:[24,2.2,18,1.57,.5]},
+  // map 4
+  {name:'Rainforest',short:'Jungle',build:buildJungle,menu:[24,2.2,18,1.57,.5]},
+  // map 5
+  {name:'Spaceship',short:'Ship',build:buildShip,menu:[24,2.2,18,1.57,.5]}];
 function loadMap(i){
   i=clamp(i|0,0,MAPS.length-1);if(i===mapIdx&&MAP)return;
   if(MAP){mapRoot.remove(MAP.group);MAP.group.traverse(o=>{if(o.geometry&&!o.isInstancedMesh&&!o.userData.shared)o.geometry.dispose()})}
@@ -1776,12 +1796,16 @@ const skyTex={};
 function skyFor(M){
   const k=M.short;if(!skyTex[k]){
     const c=cnv(1024,512),x=c.getContext('2d'),S=M.skyCols||['#3d7fd0','#7fb6e6','#c4def0'],r=rng(hashStr(k));
+    // a map may paint its own sky (skyDraw(ctx, w, h, rnd): the top half of the canvas is the sky above the horizon,
+    // the bottom half what shows below it); otherwise it gets the usual day sky from its skyCols
+    if(M.skyDraw)M.skyDraw(x,1024,512,r);else{
     const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,S[0]);g.addColorStop(.55,S[1]);g.addColorStop(.92,S[2]);g.addColorStop(1,S[2]);x.fillStyle=g;x.fillRect(0,0,1024,256);
     x.fillStyle=S[2];x.fillRect(0,256,1024,256);
     // the sun, then soft clouds in the lower half of the sky
     const sx=1024*(.5+Math.atan2(M.light.dir[0],M.light.dir[2])/TAU),sy=256*.35;
     let gs=x.createRadialGradient(sx,sy,0,sx,sy,120);gs.addColorStop(0,'rgba(255,250,235,1)');gs.addColorStop(.08,'rgba(255,248,225,.95)');gs.addColorStop(.3,'rgba(255,240,210,.25)');gs.addColorStop(1,'rgba(255,240,210,0)');x.fillStyle=gs;x.fillRect(sx-130,sy-130,260,260);
     for(let i=0;i<20;i++){const cx=r()*1024,cy=120+r()*95,w=30+r()*80;for(let j=0;j<6;j++){const px=cx+(r()-.5)*w,py=cy+(r()-.5)*w*.16,rr=w*(.16+r()*.16);const gc=x.createRadialGradient(px,py,0,px,py,rr);gc.addColorStop(0,'rgba(255,255,255,.5)');gc.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gc;x.fillRect(px-rr,py-rr,rr*2,rr*2)}}
+    }
     const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;skyTex[k]=t}
   sky.material.map=skyTex[k];sky.material.needsUpdate=true;
 }
@@ -2123,7 +2147,7 @@ function makeTag(e){
 //   timer runs out) and rr (when the ready countdown ends); see hostLobby}
 // =====================================================================
 const G={
-  mode:'menu',pmode:null,rs:null,role:'free',rid:-1,ph:'',paused:false,host:false,diff:clamp(+store.get('diff',2)|0,1,3),pracMap:clamp(+store.get('pmap',0)|0,0,2),
+  mode:'menu',pmode:null,rs:null,role:'free',rid:-1,ph:'',paused:false,host:false,diff:clamp(+store.get('diff',2)|0,1,3),pracMap:clamp(+store.get('pmap',0)|0,0,MAPS.length-1),
   nm:new Map(),lock:false,rotOff:0,tfCd:0,ammo:25,reloadT:0,shootCd:0,spread:0,aim:false,hits:{},wrong:0,shotSeq:0,hdStr:'',
   target:null,pingIdx:0,pingTimes:[],specId:null,endShown:'',seenEl:{},hitSeen:new Map(),lastTick:-1,hurry:false,
   hostUid:null,he:0,maxHe:0,lastRS:null,rsSeen:'',joinedAt:0,intentUnlock:false,hfSeen:{},boardHeld:false,
@@ -3389,6 +3413,7 @@ if(inv){$('room').value=inv[1];setMsg('You were invited to room ph-'+inv[1]+'. P
 if(navigator.webdriver)window.__ph={clearFx,moveEnt,shapeOf,groundAt,pushOut,turnTo,rebuildDyn,dynBoxes,makeEnt,removeEnt,setLook,solidsNear,propAABB,GRAV,JUMP,STEP,tfCheck,oobAt,nearestAllowed,capFor,
   get lidAt(){return MAP&&MAP.lidAt},setGfx,get gfx(){return gfx},sky,hostSet,setTouchUI,setForm,G,PT,PT_LIST,MAPS,ents,Net,onNode,get me(){return me},get MAP(){return MAP},get mapIdx(){return mapIdx},loadMap,startPractice,practiceReady,goOnline,toMenu,setRS,newRound,lobbyRS,hostTick,toggleReady,readyCount,startAt,hostHits,roleOf,hpOf,maxHpOf,
   doTransform,toggleLock,alignMe,fire,startReload,findTarget,rayWorld,fairHit,HIT_MIN,botShot,camRay,cycleSpec,specTarget,showPause,resume,overlapping,keys,tAct,KB,renderer,scene,camera,step,
+  findPath,navCell,cellPos,nearestWalk,lineClear,planHide,
   get camYaw(){return camYaw},set camYaw(v){camYaw=v},get camPitch(){return camPitch},set camPitch(v){camPitch=v},propModel,
   get WD(){return WD},wardOn,wdSync,wdLoad,hunterModel,onElim,wearHeard,
   advance(sec,dt){dt=dt||1/30;G.noRender=true;try{for(let t=0;t<sec-1e-9;t+=dt){if(G.mode!=='online'&&!G.paused)G.tOff=(G.tOff||0)+dt*1000;step(dt)}}finally{G.noRender=false}renderer.render(scene,camera)},

@@ -15,7 +15,9 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Pillow': 'Almohadón', 'Green pillow': 'Almohadón verde', 'Letter block': 'Cubo con letra', 'Blue letter block': 'Cubo azul', 'Washing machine': 'Lavarropas',
   'Bucket': 'Balde', 'Blue bucket': 'Balde azul', 'Bar stool': 'Banqueta', 'Suitcase': 'Valija', 'Trash bag': 'Bolsa de basura', 'Shopping basket': 'Canasto',
   'Speaker': 'Parlante', 'Watering can': 'Regadera', 'Clothes rack': 'Perchero', 'Laptop': 'Laptop', 'Mini fridge': 'Heladerita', 'Food tray': 'Bandeja',
+  // props of the rainforest map
   'a prop': 'un objeto',
+  // props of the spaceship map
   // HUD
   'Odd One Out game view': 'Vista del juego Odd One Out', 'Props': 'Objetos', 'Lobby': 'Sala', 'Hunters': 'Cazadores', 'Players': 'Jugadores',
   "You're a hunter": 'Eres cazador', 'Rotation locked': 'Giro bloqueado', 'Turns with your view': 'Gira con tu vista', 'Click to play': 'Haz clic para jugar',
