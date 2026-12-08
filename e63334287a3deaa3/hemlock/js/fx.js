@@ -15,7 +15,7 @@
   const decals = [];
   let decalI = 0;
   const cBlood = col(0x8f0f12), cBloodD = col(0x5e0a0c), cDust = col(0x9a948a), cWood = col(0x8a6a44), cSpark = new THREE.Color(1, 0.86, 0.5), cSparkW = new THREE.Color(1, 1, 0.92), cDrip = col(0xc9dde4), cSplash = col(0xbfd6de);
-  const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _n = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+  const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _n = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
 
   // The closing fog's colour and where it is, for every material's fog and the sky's (HK.zoneFog in core.js) and the
   // wall's. Called each frame after the sky and the storms have set the scene's fog. The mist is the horizon's colour
@@ -48,14 +48,67 @@
     }
     if (cam) { const out = Math.hypot(cam.x - zone.x, cam.z - zone.z) - zone.r; if (out > -2) S.stars.material.opacity *= 1 - Math.min(1, (out + 2) / 10); }
   };
+  // A splash of blood on the ground, drawn on its octagon (local -1 to 1 each way, x the way the drop was going): a drop
+  // whose edge wanders (three waves round it, from its own place in the pattern, vSp.x), pushed back a little against
+  // the way it was going, and four little drops thrown off it, all round it for one that fell straight down, ahead of
+  // it for one that was going fast sideways (vSp.z, which also stretches the octagon). Soft-edged, so it never shows
+  // corners; thick and dark in the middle, thinner and redder toward the edge while fresh, drying to a dark brown
+  // (vSp.y), with less of it showing as it fades away at the end (vSp.w). What is the
+  // same all over a splash (the waves' phases, where the little drops are and how big) is worked out once for it, at
+  // its corners (BLOOD_VERT), and the waves from the direction alone (the angle's multiples by the double-angle sums),
+  // so each pixel does only a little arithmetic.
+  const BLOOD_PARS = ['varying vec4 vSp;', 'varying vec2 vSq;', 'flat varying vec4 vPh;', 'flat varying vec2 vPh2;', 'flat varying vec4 vSx;', 'flat varying vec4 vSy;', 'flat varying vec4 vSr;'].join('\n');
+  const BLOOD_VERT = ['vSp = aSp; vSq = position.xz;',
+    '{',
+    '  float s = aSp.x * 97.0;',
+    '  vPh = vec4(cos(s), sin(s), cos(s * 1.7), sin(s * 1.7)); vPh2 = vec2(cos(s * 2.3), sin(s * 2.3));',
+    '  vec3 d0 = hkDrop(s, 0.0, aSp.z), d1 = hkDrop(s, 1.0, aSp.z), d2 = hkDrop(s, 2.0, aSp.z), d3 = hkDrop(s, 3.0, aSp.z);',
+    '  vSx = vec4(d0.x, d1.x, d2.x, d3.x); vSy = vec4(d0.y, d1.y, d2.y, d3.y); vSr = vec4(d0.z, d1.z, d2.z, d3.z);',
+    '}'].join('\n');
+  const BLOOD_VFN = ['float hkH(float n) { return fract(sin(n) * 43758.5453); }',
+    // (one of the little drops: where it is and how big)
+    'vec3 hkDrop(float s, float fi, float e) {',
+    '  float h1 = hkH(s + fi * 7.13), h2 = hkH(s + fi * 3.71 + 1.3), h3 = hkH(s + fi * 5.29 + 2.7);',
+    '  float aa = (h1 - 0.5) * mix(6.2832, 1.3, e), rr = 0.68 + 0.26 * h2;',
+    '  return vec3(cos(aa) * rr, sin(aa) * rr, 0.035 + 0.06 * h3);',
+    '}'].join('\n');
+  const BLOOD_GLSL = ['if (dot(vSq, vSq) > 1.08) discard;',
+    'float sSd;',
+    '{',
+    '  vec2 p = vSq, q = p + vec2(0.18 * vSp.z, 0.0);',
+    '  float ql = length(q); vec2 n = q / max(ql, 1e-4);',
+    '  float c2 = n.x * n.x - n.y * n.y, s2 = 2.0 * n.x * n.y, c3 = n.x * c2 - n.y * s2, s3 = n.y * c2 + n.x * s2;',
+    '  float c5 = c3 * c2 - s3 * s2, s5 = s3 * c2 + c3 * s2, c6 = c3 * c3 - s3 * s3, s6 = 2.0 * c3 * s3, c9 = c6 * c3 - s6 * s3, s9 = s6 * c3 + c6 * s3;',
+    '  float r = 0.6 * (1.0 + 0.12 * (s3 * vPh.x + c3 * vPh.y) + 0.07 * (s5 * vPh.z + c5 * vPh.w) + 0.025 * (s9 * vPh2.x + c9 * vPh2.y));',
+    '  vec4 dx = p.x - vSx, dy = p.y - vSy, ds = sqrt(dx * dx + dy * dy) - vSr;',
+    '  sSd = min(ql - r, min(min(ds.x, ds.y), min(ds.z, ds.w)));',
+    '}',
+    'float sW = fwidth(sSd) * 0.75 + 0.002, sCov = smoothstep(sW, -sW, sSd) * vSp.w;',
+    'if (sCov < 0.004) discard;',
+    'float sTh = smoothstep(0.0, -0.3, sSd), sDry = smoothstep(0.0, 1.0, vSp.y);',
+    'vec3 sFr = mix(vec3(0.3, 0.015, 0.012), vec3(0.13, 0.005, 0.004), sTh), sDr = mix(vec3(0.09, 0.035, 0.025), vec3(0.04, 0.015, 0.011), sTh);',
+    'diffuseColor.rgb = mix(sFr, sDr, sDry) * (1.0 - 0.25 * sDry * smoothstep(-0.12, -0.03, sSd));',
+    'diffuseColor.a = sCov * mix(0.88, 1.0, sTh);'].join('\n');
   FX.build = function (scene) {
     const g = new THREE.IcosahedronGeometry(1, 0);
     pIM = new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({ color: 0xffffff }), NP);
     sIM = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }), 220);
-    const dg = new THREE.CircleGeometry(1, 10);
+    // blood on the ground (stain): an octagon laid on the ground for each, with the splash drawn on it (BLOOD_GLSL), and
+    // for each its own place in the pattern, how dry it is, how far it was going sideways and how much is left (aSp)
+    // (an octagon round it, a little less to fill than a square)
+    const dg = new THREE.CircleGeometry(1.1, 8);
     dg.rotateX(-Math.PI / 2);
-    dIM = new THREE.InstancedMesh(dg, new THREE.MeshLambertMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), ND);
-    for (const im of [pIM, sIM, dIM]) { im.count = 0; im.frustumCulled = false; im.matrixAutoUpdate = false; im.setColorAt(0, cBlood); scene.add(im); }
+    dg.setAttribute('aSp', new THREE.InstancedBufferAttribute(new Float32Array(ND * 4), 4));
+    const dm = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    dm.onBeforeCompile = sh => {
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aSp;\n' + BLOOD_PARS + '\n' + BLOOD_VFN)
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + BLOOD_VERT);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + BLOOD_PARS)
+        .replace('#include <color_fragment>', BLOOD_GLSL);
+    };
+    dm.customProgramCacheKey = () => 'hk-blood';
+    dIM = new THREE.InstancedMesh(dg, dm, ND);
+    for (const im of [pIM, sIM, dIM]) { im.count = 0; im.frustumCulled = false; im.matrixAutoUpdate = false; if (im !== dIM) im.setColorAt(0, cBlood); scene.add(im); }
     dIM.receiveShadow = true;
     buildRings(scene);
     // The fog wall: a bank of mist round the ring the arena is closing to. One open cylinder, 256 corners round, with
@@ -165,8 +218,10 @@
       for (let i = 0; i < 4; i++) add('dust', x, y, z, dx * 0.7 + R() * 0.7, 0.6 + Math.random() * 1.2, dz * 0.7 + R() * 0.7, 0.014 + Math.random() * 0.018, 0.3 + Math.random() * 0.25, cSplash);
     }
   };
-  function stain(x, y, z, size) {
-    const d = { x, y, z, size, born: performance.now() };
+  // (vx, vz: how it was going sideways as it landed, which stretches the splash that way and throws its drops ahead)
+  function stain(x, y, z, size, vx, vz) {
+    const sp = Math.hypot(vx, vz);
+    const d = { x, y, z, size, born: performance.now(), seed: Math.random(), e: Math.min(1, Math.max(0, (sp - 0.8) / 3)), ang: sp > 0.3 ? Math.atan2(-vz, vx) : Math.random() * 6.283 };
     W.normal(x, z, _n);
     d.nx = _n.x; d.ny = _n.y; d.nz = _n.z;
     if (decals.length < ND) decals.push(d); else { decals[decalI] = d; decalI = (decalI + 1) % ND; }
@@ -180,7 +235,7 @@
       let dead = p.life <= 0;
       if (!dead && p.vy < 0) {
         const g = W.support(p.x, p.z, p.y + 0.3);
-        if (p.y < g + 0.01) { dead = true; if (p.kind === 'blood' && Math.random() < 0.55) stain(p.x, g + 0.012, p.z, 0.05 + Math.random() * 0.13); }
+        if (p.y < g + 0.01) { dead = true; if (p.kind === 'blood' && Math.random() < 0.55) stain(p.x, g + 0.012, p.z, 0.05 + Math.random() * Math.random() * 0.15, p.vx, p.vz); }
         else if (p.wet && p.y < W.levelAt(p.x, p.z)) dead = true;      // (spray falls back into the water, not through it)
       }
       if (dead) { P[i] = P[P.length - 1]; P.pop(); }
@@ -250,18 +305,21 @@
     pIM.instanceMatrix.needsUpdate = true; sIM.instanceMatrix.needsUpdate = true;
     if (pIM.instanceColor) pIM.instanceColor.needsUpdate = true;
     if (sIM.instanceColor) sIM.instanceColor.needsUpdate = true;
-    const now = performance.now();
+    // the blood on the ground: each spreads as it lands, dries darker over 40 s and fades away from 50 s to 70 s
+    // (none while Blood is off in Settings)
+    const now = performance.now(), aSp = dIM.geometry.attributes.aSp, sa = aSp.array;
     let nd = 0;
-    for (let i = 0; i < decals.length; i++) {
+    if (HK.settings.blood) for (let i = 0; i < decals.length; i++) {
       const d = decals[i], age = (now - d.born) / 1000;
       if (age > 70) continue;
-      const k = d.size * Math.min(1, age * 6) * (age > 55 ? 1 - (age - 55) / 15 : 1);
-      _n.set(d.nx, d.ny, d.nz); _q.setFromUnitVectors(_up, _n);
-      _m.compose(_p.set(d.x, d.y, d.z), _q, _s.set(k, 1, k));
-      dIM.setMatrixAt(nd, _m); dIM.setColorAt(nd++, cBloodD);
+      const k = d.size * 1.5 * (0.4 + 0.6 * Math.min(1, age * 7));
+      _n.set(d.nx, d.ny, d.nz); _q.setFromUnitVectors(_up, _n).multiply(_q2.setFromAxisAngle(_up, d.ang));
+      _m.compose(_p.set(d.x, d.y, d.z), _q, _s.set(k * (1 + 0.7 * d.e), 1, k * (1 - 0.2 * d.e)));
+      dIM.setMatrixAt(nd, _m);
+      sa[nd * 4] = d.seed; sa[nd * 4 + 1] = Math.min(1, age / 40); sa[nd * 4 + 2] = d.e; sa[nd * 4 + 3] = age > 50 ? 1 - (age - 50) / 20 : 1;
+      nd++;
     }
-    dIM.count = nd; dIM.instanceMatrix.needsUpdate = true;
-    if (dIM.instanceColor) dIM.instanceColor.needsUpdate = true;
+    dIM.count = nd; dIM.instanceMatrix.needsUpdate = true; aSp.needsUpdate = true;
     drawRings();
     if (zone) {
       wall.visible = zone.r < 299;

@@ -2542,8 +2542,8 @@
         root.add(tf);
         // The ground is drawn after the other solid things (three.js otherwise draws its material first, as the oldest),
         // so the trees, rocks and people standing on it have already filled the depth buffer and the ground behind them
-        // isn't shaded only to be covered; then the sky (sky.js). Everything flat on the ground either writes depth
-        // (blood) or is see-through and drawn after both, so the picture is the same.
+        // isn't shaded only to be covered; then the sky (sky.js). Everything flat on the ground (the blood, the shade
+        // under people) is see-through and drawn after both, so the picture is the same.
         tm.renderOrder = tf.renderOrder = 1;
         ck.land = tm; ck.landFar = tf;
       }
