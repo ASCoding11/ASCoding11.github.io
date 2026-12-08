@@ -167,8 +167,9 @@
     return hit;
   };
   // What a body whose feet are at feetY stands on at (x, z): the ground, or a rock top, the stone dais or a tree perch
-  // that is no more than a step above its feet.
-  W.support = function (x, z, feetY) {
+  // that is no more than a step above its feet (not a perch, with noPerch: a dead body comes down out of a tree,
+  // entity.js P.fall).
+  W.support = function (x, z, feetY, noPerch) {
     let h = W.h(x, z);
     const i = cellIdx(x, z), cell = grid[i], pc = pgrid[i], step = HK.TUNING.STEP_UP;
     if (cell) for (let k = 0; k < cell.length; k++) {
@@ -177,13 +178,22 @@
       const dx = x - c.x, dz = z - c.z, rr = c.r * 0.96;
       if (dx * dx + dz * dz < rr * rr) h = c.y1;
     }
-    if (pc) for (let k = 0; k < pc.length; k++) {
+    if (pc && !noPerch) for (let k = 0; k < pc.length; k++) {
       const p = pc[k];
       if (p.y < h || feetY < p.y - 0.45) continue;
       const dx = x - p.x, dz = z - p.z;
       if (dx * dx + dz * dz < p.r * p.r) h = p.y;
     }
     return h;
+  };
+  // The tree whose perch someone at (x, y, z) is on, or just over (up to up metres above it, in a jump), or null.
+  W.perchOf = function (x, z, y, up) {
+    const pc = pgrid[cellIdx(x, z)];
+    if (pc) for (let k = 0; k < pc.length; k++) {
+      const p = pc[k], dx = x - p.x, dz = z - p.z;
+      if (y > p.y - 0.3 && y < p.y + (up || 0.3) && dx * dx + dz * dz < p.r * p.r) return p.ref;
+    }
+    return null;
   };
   // Distance along a line to the first solid thing (ground, trunk, rock, stone), or maxD. World.rayKind says what it hit.
   W.rayKind = ''; W.rayRef = null;

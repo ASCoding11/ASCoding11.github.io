@@ -724,8 +724,16 @@
   // where a hand goes down on the ground beside the seat (side + the right), palm down, taking some of the weight
   function seatHand(c, side, out) {
     out.copy(c.J.hips).addScaledVector(R, side * SIT.handOut).addScaledVector(F, -SIT.handBack);
-    out.y = HK.World.support(out.x, out.z, c.pos.y + 0.3) + 0.045;     // (on the ground, or on the rock or log they sit on)
+    out.y = gnd(c, out.x, out.z, c.pos.y + 0.3) + 0.045;     // (on the ground, or on the rock or log they sit on)
     return out;
+  }
+  // Where the ground is at (x, z) for a hand, a knee or a foot (support for a body whose feet are at y). A dead body
+  // still in the air (deathFall's gk 0: falling out of a tree, or killed in a jump) comes down as it is, so for it the
+  // ground is level with its feet, and only the ground once it is down on it (gk 1), and never below it; and no tree's
+  // perch holds it.
+  function gnd(c, x, z, y) {
+    const g = HK.World.support(x, z, y, !c.alive), k = c.alive || !c.df ? 1 : c.df.gk;
+    return k >= 1 ? g : Math.max(g, lerp(c.pos.y, g, k));
   }
   // ---- catching their breath ----
   // Out of breath (stamina under WIND.on, until it is back over WIND.off) and standing still, a contender bends over
@@ -818,17 +826,31 @@
   // stood the knees come down (kneeF) and how high the knee joints are then (kneeY)
   const FALL = Rig.FALL = { kneel: 0.34, tip: 0.4, flat: 0.86, kneeF: 0.25, kneeY: 0.075, sit: 0.34, back0: 0.24, back: 0.72 };
   function deathFall(c, dt) {
-    const f = c.df || (c.df = { on: false, fwd: false, v: 1, kv: 1, gk: 1, spd: -1, a: 0, b: 0, knock: 0, land: 0, hp: 0, hy: 0 }), t = c.deadT || 0;
+    const f = c.df || (c.df = { on: false, fwd: false, v: 1, kv: 1, gk: 1, gi: false, air: false, landT: -1, spd: -1, a: 0, b: 0, knock: 0, land: 0, hp: 0, hy: 0 }), t = c.deadT || 0;
+    // (struck down in the air, in a jump or up a tree, they come down as they are and only lie along the ground as
+    // they get to it: gk, 0 in the air and 1 on the ground, from over the last metre or so of the drop, so they don't
+    // land through a slope; a body coming down out of a tree, c.pf, is in the air until it is down (entity.js). air: it
+    // has been in the air since the death, and landT is when it came down, for the bounce as it hits the ground)
+    const onG = c.grounded && (!c.pf || c.pf.land);
+    if (c.alive) { f.gk = 1; f.gi = false; }
+    else {
+      const near = onG ? 1 : 1 - clamp((c.pos.y - HK.World.support(c.pos.x, c.pos.z, c.pos.y + 0.3, true)) / 1.2, 0, 1);
+      if (!f.gi) { f.gi = true; f.gk = near; f.air = !onG; f.landT = -1; }
+      else {
+        f.gk = onG ? Math.min(1, f.gk + 8 * dt) : Math.max(near, f.gk - 4 * dt);
+        if (!onG) f.air = true;
+        else if (f.air && f.landT < 0) f.landT = t;
+      }
+    }
     f.on = !c.alive && !c.diedSat && c.swimK < 0.3;
     if (!f.on) { f.spd = -1; return f; }
     f.fwd = c.lieSide < 0;
     f.v = c.look && Math.floor((c.look.seed || 0) * 11) % 2 ? 1 : -1;
     // (struck down running, going forward, there is no stop on the knees: they go straight on over, sliding, as if diving;
     // falling back, the knee left up (kv: the other leg goes out straight) falls out to its own side, so not that side if
-    // a rock or a log is there and the other side is clear; and struck down in the air, in a jump or out of a tree, they
-    // come down as they are and only lie along the ground once they are on it, gk)
+    // a rock or a log is there and the other side is clear)
     if (f.spd < 0) {
-      f.spd = Math.hypot(c.vel.x, c.vel.z); f.gk = c.grounded ? 1 : 0; f.kv = f.v;
+      f.spd = Math.hypot(c.vel.x, c.vel.z); f.kv = f.v;
       if (!f.fwd) {
         const W = HK.World, y = c.pos.y, hit = s => {
           const x = c.pos.x + R.x * s * 0.42, z = c.pos.z + R.z * s * 0.42, top = W.support(x, z, y + 2);
@@ -836,14 +858,15 @@
         };
         if (hit(-f.v) && !hit(f.v)) f.kv = -f.v;
       }
-    } else f.gk = clamp(f.gk + (c.grounded ? 4 : -4) * dt, 0, 1);
+    }
     const run = f.fwd ? smooth(2.5, 6, f.spd) : 0;
     const T1 = f.fwd ? FALL.kneel * (1 - 0.3 * run) : FALL.sit, T2 = f.fwd ? FALL.tip - 0.22 * run : FALL.back0, T3 = f.fwd ? FALL.flat - 0.24 * run : FALL.back;
     const p = clamp(t / T1, 0, 1), q = clamp((t - T2) / (T3 - T2), 0, 1);
     f.a = p * p * (2.2 - 1.2 * p);                    // down onto the knees (or the seat): slowly at first, then a drop
     f.b = 1 - Math.cos(q * Math.PI / 2);              // over onto the ground: a topple, faster as it goes
-    f.knock = t > T1 ? Math.exp(-(t - T1) * 14) * Math.sin(Math.min((t - T1) * 30, Math.PI)) : 0;     // (the jolt as the knees or the seat hit)
-    f.land = t > T3 ? Math.exp(-(t - T3) * 9) * Math.abs(Math.sin((t - T3) * 16)) : 0;            // (and the bounce as the body hits)
+    f.knock = t > T1 ? f.gk * Math.exp(-(t - T1) * 14) * Math.sin(Math.min((t - T1) * 30, Math.PI)) : 0;     // (the jolt as the knees or the seat hit)
+    const L3 = f.air ? (f.landT < 0 ? Infinity : Math.max(T3, f.landT)) : T3;      // (and the bounce as the body hits: when it is down, if it fell)
+    f.land = t > L3 ? Math.exp(-(t - L3) * 9) * Math.abs(Math.sin((t - L3) * 16)) : 0;
     // the head: dropping forward onto the chest, and turned to one side as it comes down on the ground (on the front, the
     // cheek to the ground); falling back, the chin tucked in, and back and to the side once it is down
     const hk = smooth(0.7, 1, f.b);
@@ -868,7 +891,7 @@
       if (k > 0) {
         if (up) { _db.copy(sh).addScaledVector(cu, 0.16).addScaledVector(_da, 0.34); _dc.copy(_da).multiplyScalar(0.7).addScaledVector(cu, -0.7); }
         else { _db.copy(sh).addScaledVector(cu, -0.5).addScaledVector(_da, 0.1); _dc.copy(_da).multiplyScalar(0.8).addScaledVector(cf, 0.3); }
-        _db.y = W.support(_db.x, _db.z, sh.y + 0.3) + 0.05;
+        _db.y = gnd(c, _db.x, _db.z, sh.y + 0.3) + 0.05;
         hand.lerp(_db, k); pole.lerp(_dc, k);
       }
     } else {
@@ -879,12 +902,12 @@
       hand.lerp(_db.copy(sh).addScaledVector(cf, 0.3).addScaledVector(cu, -0.3).addScaledVector(_da, 0.06), k1);
       hand.lerp(_db.copy(sh).addScaledVector(cf, 0.2).addScaledVector(cu, -0.05).addScaledVector(_da, 0.42), k2);
       _db.copy(sh).addScaledVector(_da, up ? 0.36 : 0.3).addScaledVector(cu, up ? 0.34 : -0.36);
-      _db.y = W.support(_db.x, _db.z, sh.y + 0.3) + 0.05;
+      _db.y = gnd(c, _db.x, _db.z, sh.y + 0.3) + 0.05;
       hand.lerp(_db, k3);
       pole.copy(_da).multiplyScalar(0.5).addScaledVector(cu, -0.6).addScaledVector(cf, -0.3);
       pole.lerp(_dc.copy(cf).multiplyScalar(-1).addScaledVector(_da, 0.4).addScaledVector(cu, up ? -0.3 : 0.2), k3);
     }
-    const g = W.support(hand.x, hand.z, sh.y + 0.3) + 0.05;
+    const g = gnd(c, hand.x, hand.z, sh.y + 0.3) + 0.05;
     if (hand.y < g) hand.y = g;
   }
   // ---- climbing: hands and feet on the bark ----
@@ -1168,8 +1191,8 @@
     // comes down, and dGy, the ground they are on, from where they stood to under the hips as they come down)
     let dSl = 0, dGy = c.pos.y;
     if (df.on && df.gk > 0) {
-      const Wd = HK.World, hx = c.pos.x - F.x * c.sitZ, hz = c.pos.z - F.z * c.sitZ, gH = Wd.support(hx, hz, c.pos.y + 0.4), dd = dF ? 0.9 : -0.9;
-      dSl = df.gk * Math.atan2(Wd.support(hx + F.x * dd, hz + F.z * dd, c.pos.y + 0.4) - gH, 0.9);
+      const Wd = HK.World, hx = c.pos.x - F.x * c.sitZ, hz = c.pos.z - F.z * c.sitZ, gH = Wd.support(hx, hz, c.pos.y + 0.4, true), dd = dF ? 0.9 : -0.9;
+      dSl = df.gk * Math.atan2(Wd.support(hx + F.x * dd, hz + F.z * dd, c.pos.y + 0.4, true) - gH, 0.9);
       dGy = lerp(c.pos.y, gH, (dF ? df.b : df.a) * df.gk);
     }
     const tilt = (seat ? 1.48 * backK - dSl * backK : dF ? dSl * df.b - 0.12 * df.a * (1 - df.b) - dPh : c.lieK * 1.48 * c.lieSide) - c.swimK * (0.3 + 0.92 * c.swimMv) - WIND.tilt * (c.windK || 0) - LAND.tilt * (c.hardDip || 0);
@@ -1489,12 +1512,12 @@
         const hx = c.pos.x - F.x * c.sitZ, hz = c.pos.z - F.z * c.sitZ;
         const x = lerp(lerp(c.pos.x + R.x * s * 0.11, hx + F.x * SIT.foot + R.x * s * 0.15, sl), hx + F.x * SIT.legs + R.x * s * 0.12, lo);
         const z = lerp(lerp(c.pos.z + R.z * s * 0.11, hz + F.z * SIT.foot + R.z * s * 0.15, sl), hz + F.z * SIT.legs + R.z * s * 0.12, lo);
-        t3.x += (x - t3.x) * k0; t3.z += (z - t3.z) * k0; t3.y += (W.support(x, z, c.pos.y + 0.3) + lerp(D.ANKLE, 0.075, lo) - t3.y) * k0;
+        t3.x += (x - t3.x) * k0; t3.z += (z - t3.z) * k0; t3.y += (gnd(c, x, z, c.pos.y + 0.3) + lerp(D.ANKLE, 0.075, lo) - t3.y) * k0;
       } else if (dF) {
         // falling forward: the feet slide back a little as the knees go forward and down onto the ground, then stay put,
         // the shins flat behind the knees and the tops of the feet on the ground (c.footPt), while the body goes over
         const kx = c.pos.x + F.x * FALL.kneeF + R.x * s * 0.12, kz = c.pos.z + F.z * FALL.kneeF + R.z * s * 0.12;
-        t1.set(kx - F.x * D.SHIN, 0, kz - F.z * D.SHIN); t1.y = W.support(t1.x, t1.z, c.pos.y + 0.3) + 0.085;
+        t1.set(kx - F.x * D.SHIN, 0, kz - F.z * D.SHIN); t1.y = gnd(c, t1.x, t1.z, c.pos.y + 0.3) + 0.085;
         t3.lerp(t1, smooth(0, 0.7, df.a));
       } else if (bodyMode > 0.01) {
         // lying, straight out along the body; swimming, a flutter kick two beats to each arm's stroke, or treading

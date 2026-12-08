@@ -26,7 +26,7 @@
     this.grounded = true; this.onPlat = false; this.crouch = false; this.sprinting = false; this.swimming = false; this.climb = null; this.sleeping = false; this.frozen = false;
     this.belt = [null, null, null, null]; this.pack = null; this.sel = 0; this.arrowsN = 0; this.hasPack = false; this.item = null;
     this.act = { type: 'idle', t: 0, seq: 0 }; this.actSeq = 0; this.combo = 0; this.comboT = 0; this.queued = 0; this.queuedT = 0; this.riposteT = 0; this.drawT = 0;
-    this.kills = 0; this.inp = HK.newInput(); this.fallV = 0; this.deadT = 0; this.lastHitBy = null; this.lastHitW = '';
+    this.kills = 0; this.inp = HK.newInput(); this.fallV = 0; this.deadT = 0; this.pf = null; this.dead0 = null; this.deathSeen = false; this.lastHitBy = null; this.lastHitW = '';
     let h = 7; for (let i = 0; i < String(id).length; i++) h = (h * 31 + String(id).charCodeAt(i)) | 0;
     Rig.initChar(this);
     // (the player's own: chosen on the menu; anyone else's from their id, with the build that goes with their name)
@@ -94,7 +94,7 @@
   P.canAct = function () { return this.alive && !this.sleeping && !this.climb && !this.swimming && !this.frozen && this.lieK < 0.45; };
   P.step = function (dt) {
     const inp = this.inp, C = HK.Combat;
-    if (!this.alive) { this.deadT += dt; this.vel.x *= 0.9; this.vel.z *= 0.9; this.fall(dt); this.animate(dt); return; }
+    if (!this.alive) { this.deadT += dt; this.vel.x *= 0.9; this.vel.z *= 0.9; this.deadStep(dt); this.animate(dt); return; }
     this.stats(dt);
     if (!this.alive) return;
     if (this.sleeping) {
@@ -194,11 +194,11 @@
     W.collide(this.pos, T.RADIUS, this.pos.y, this.pos.y + T.HEIGHT);
     this.fall(dt);
   };
-  // gravity, landing and standing on things
+  // gravity, landing and standing on things (a dead body on anything but a tree's perch: it comes down out of the tree)
   P.fall = function (dt) {
     this.vel.y -= T.GRAVITY * dt;
     this.pos.y += this.vel.y * dt;
-    const g = W.support(this.pos.x, this.pos.z, this.pos.y + (this.grounded ? 0.02 : 0.3));
+    const g = W.support(this.pos.x, this.pos.z, this.pos.y + (this.grounded ? 0.02 : 0.3), !this.alive);
     if (this.pos.y <= g) {
       if (!this.grounded) {
         const v = -this.vel.y;
@@ -210,6 +210,45 @@
     } else if (this.grounded && this.pos.y - g < 0.45 && this.vel.y <= 0) { this.pos.y = g; this.vel.y = 0; }
     else this.grounded = false;
     this.onPlat = this.grounded && g > W.h(this.pos.x, this.pos.z) + 0.05;
+  };
+
+  // ------------------------------------------------------------------ killed up a tree
+  // Whoever is killed up a tree comes down out of it. Standing on its perch, the knees give first (for PF.hold seconds
+  // the limb still holds them), then they go over the side of the limb, round the trunk the way they were falling
+  // anyway (bit 2048 of pf.bits says which way) and a little out from it, PF.d metres in all, and drop to the ground.
+  // In a jump over the perch they go the same way at once, and climbing the trunk they let go and go over backwards,
+  // away from the bark (bit 4096), PF.dc metres. A dead body stands on no perch (P.fall), so nothing holds it up.
+  // The owner sends the bits with the death (bit 1024 says there are some; net.js), and every other browser works the
+  // same fall out from where the body died (net.js ghostStep), so it comes down the same way everywhere.
+  const PF = Char.PF = { d: 0.45, dc: 0.5, hold: 0.22, t0: 0.05, t1: 0.45, up: 1.6 };
+  // (bits: as above; from where the body died, x y z, standing on something, gr, or not: on the owner, where it is now)
+  P.pfStart = function (bits, x, y, z, gr) {
+    if (x == null) { x = this.pos.x; y = this.pos.y; z = this.pos.z; gr = this.grounded; }
+    const out = bits & 4096, t = out ? W.nearestTree(x, z, 0.8) : W.perchOf(x, z, y, PF.up);
+    this.pf = null;
+    if (!t) return;
+    let rx = x - t.x, rz = z - t.z;
+    const rl = Math.hypot(rx, rz) || 1;
+    rx /= rl; rz /= rl;
+    let dx = rx, dz = rz;
+    if (!out) {
+      const s = bits & 2048 ? 1 : -1;
+      dx = -rz * s + rx * 0.35; dz = rx * s + rz * 0.35;
+      const l = Math.hypot(dx, dz); dx /= l; dz /= l;
+    }
+    this.pf = { bits, dx, dz, x0: x, z0: z, d: out ? PF.dc : PF.d, t: 0, hold: gr ? PF.hold : 0, land: false };
+  };
+  // a dead body's step: coming down out of a tree (above), or just settling where it fell
+  P.deadStep = function (dt) {
+    const pf = this.pf;
+    if (pf && !pf.land) {
+      pf.t += dt;
+      const k = HK.smooth(PF.t0, PF.t1, pf.t);
+      this.pos.x = pf.x0 + pf.dx * pf.d * k; this.pos.z = pf.z0 + pf.dz * pf.d * k;
+      if (pf.t < pf.hold) return;
+    }
+    this.fall(dt);
+    if (pf && !pf.land && pf.t >= pf.hold && this.grounded) pf.land = true;
   };
 
   // ------------------------------------------------------------------ trees
@@ -346,24 +385,29 @@
     this.hp -= dmg;
     if (cl && cl.aid != null) { this.lastHitBy = cl.aid; this.lastHitW = cl.w || ''; this.lastHitT = HK.now(); }
     if (cl && cl.kind) { this.ouchK = cl.kind; this.ouchT = HK.Match.time(); }                     // (what last hurt me: a bot learns from it)
+    const clung = !!this.climb;
     if (!quiet) { if (this.sleeping) this.wake(); if (this.climb) { this.climb = null; this.grounded = false; } }
     if (this.isLocal) HK.emit('hurt', dmg, quiet, cl);
-    if (this.hp <= 0) { this.hp = 0; this.die(cl); }
+    if (this.hp <= 0) { this.hp = 0; this.die(cl, clung); }
   };
-  P.die = function (cl) {
+  // (clung: they were climbing a trunk when the blow came, which knocks them off it)
+  P.die = function (cl, clung) {
     if (!this.alive) return;
-    this.alive = false; this.sleeping = false; this.climb = null; this.deadT = 0;
+    clung = clung || !!this.climb;
+    const perch = !clung && W.perchOf(this.pos.x, this.pos.z, this.pos.y, PF.up);     // (up a tree: see PF)
+    this.alive = false; this.sleeping = false; this.climb = null; this.deadT = 0; this.pf = null;
     // falls away from whoever struck the blow (mostly): onto the back if it came from in front. Whoever dies sitting or
     // lying on the ground (asleep, or getting up) slumps back where they are instead, onto the back (diedSat; rig.js)
     const ax = cl && cl.ax != null ? cl.ax - this.pos.x : 0, az = cl && cl.az != null ? cl.az - this.pos.z : 0, fr = Math.sin(this.yaw) * ax + Math.cos(this.yaw) * az;
     this.diedSat = this.lieK > 0.02;
     // (running hard, they mostly go on over forward, whichever way the blow came)
     const fv = Math.sin(this.yaw) * this.vel.x + Math.cos(this.yaw) * this.vel.z;
-    this.lieSide = this.diedSat ? 1 : fv > 3.5 && Math.random() < 0.85 ? -1 : Math.abs(fr) > 0.05 ? ((fr > 0) === (Math.random() < 0.8) ? 1 : -1) : (Math.random() < 0.5 ? 1 : -1);
+    this.lieSide = this.diedSat || clung ? 1 : fv > 3.5 && Math.random() < 0.85 ? -1 : Math.abs(fr) > 0.05 ? ((fr > 0) === (Math.random() < 0.8) ? 1 : -1) : (Math.random() < 0.5 ? 1 : -1);
     // (and not down into a rock, a log or a tree trunk: if the way they would go down is blocked and the other way isn't,
     // they go the other way; the head comes down about 1.7 m from where they stood, forward, or 1.4 m back)
-    if (!this.diedSat) {
-      const W = HK.World, fx = Math.sin(this.yaw), fz = Math.cos(this.yaw), y = this.pos.y, onTop = y > W.h(this.pos.x, this.pos.z) + 0.05;
+    // (up a tree, only not into the trunk: going over the side of the limb is how they come down out of it)
+    if (!this.diedSat && !clung) {
+      const W = HK.World, fx = Math.sin(this.yaw), fz = Math.cos(this.yaw), y = this.pos.y, onTop = !perch && y > W.h(this.pos.x, this.pos.z) + 0.05;
       const blocked = s => {
         for (let d = 0.45; d <= (s < 0 ? 1.75 : 1.45); d += 0.25) for (let w = -0.3; w <= 0.31; w += 0.3) {
           const x = this.pos.x - s * fx * d - fz * w, z = this.pos.z - s * fz * d + fx * w, top = W.support(x, z, y + 2);
@@ -373,6 +417,13 @@
         return false;
       };
       if (blocked(this.lieSide) && !blocked(-this.lieSide)) this.lieSide = -this.lieSide;
+    }
+    if (clung) this.pfStart(1024 | 4096);
+    else if (perch) {
+      // (over the side of the limb they are going over to anyway; going straight out along it or in at the trunk, either)
+      const ox = this.pos.x - perch.x, oz = this.pos.z - perch.z, ol = Math.hypot(ox, oz) || 1;
+      const fx = -this.lieSide * Math.sin(this.yaw), fz = -this.lieSide * Math.cos(this.yaw), side = (fz * ox - fx * oz) / ol;
+      this.pfStart(1024 | ((Math.abs(side) > 0.2 ? side > 0 : Math.random() < 0.5) ? 2048 : 0));
     }
     HK.Combat.setAct(this, 'dead', {});
     const direct = cl && cl.aid != null;
@@ -465,7 +516,7 @@
     this.alive = true; this.hp = T.HP; this.stamina = T.STAMINA; this.hunger = 100; this.rest = 100; this.poison = null; this.sickT = 0;
     this.belt = [null, null, null, null]; this.pack = null; this.sel = 0; this.arrowsN = 0; this.hasPack = false; this.item = null;
     this.climb = null; this.sleeping = false; this.swimming = false; this.crouch = false; this.grounded = true; this.kills = 0; this.deadT = 0;
-    this.lieK = 0; this.diedSat = false; this.lastHitBy = null; this.hidden = false; this.concealed = false; this.showT = 0; this.wp.fresh = false;
+    this.lieK = 0; this.diedSat = false; this.pf = null; this.dead0 = null; this.deathSeen = false; this.lastHitBy = null; this.hidden = false; this.concealed = false; this.showT = 0; this.wp.fresh = false;
     this.act = { type: 'idle', t: 0, seq: ++this.actSeq, t0: HK.now() };
     this.changed();
   };
