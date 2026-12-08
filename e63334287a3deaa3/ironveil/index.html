@@ -113,6 +113,11 @@ body.touch #scope .sc-hint{bottom:auto;top:calc(var(--gt) + 84px);font-size:11px
 .h-prompt u{display:block;width:160px;height:3px;background:var(--faint)}.h-prompt u s{display:block;height:100%;width:0;background:var(--brass)}
 .h-msg{position:absolute;left:50%;top:70%;transform:translateX(-50%);font-family:var(--f-ui);font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;opacity:0;white-space:nowrap}
 .h-msg.on{animation:msg 2.6s ease forwards}
+#h-hint{position:absolute;left:var(--gl);top:40%;max-width:min(420px,44vw);padding:8px 14px 9px 12px;background:rgba(9,11,13,.5);border-left:2px solid var(--brass);display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:7px 12px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
+#h-hint.on{opacity:1;transform:none}
+#h-hint b{display:flex;gap:4px;font-weight:400}#h-hint kbd{font-family:var(--f-type);font-size:14px;border:1px solid var(--ink);padding:1px 7px 0;background:var(--plate);white-space:nowrap}
+#h-hint span,#h-hint p{font-family:var(--f-ui);font-weight:600;font-size:16px;letter-spacing:.06em;line-height:1.25;margin:0}
+#h-hint .tx{grid-column:1/-1;font-family:var(--f-type);font-weight:400;font-size:14px;letter-spacing:.02em;line-height:1.35}#h-hint span~.tx{color:var(--dim)}
 @keyframes msg{0%{opacity:0;transform:translate(-50%,6px)}10%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
 .h-fuse{position:absolute;left:50%;top:14%;transform:translateX(-50%);font-family:var(--f-stencil);font-weight:800;font-size:28px;letter-spacing:.1em;color:var(--brass-hot);opacity:0}
 .h-fuse.on{opacity:1}
@@ -167,6 +172,7 @@ body.touch #touch.on{display:block}
 body.touch .h-ammo{bottom:auto;top:calc(var(--gt) + 50px)}body.touch .h-ammo b{font-size:34px}body.touch .h-ammo .pips{display:none}
 body.touch .h-hp{bottom:auto;top:calc(var(--gt) + 64px)}body.touch #radio{bottom:auto;top:calc(var(--gt) + 110px)}
 body.touch .h-prompt kbd{display:none}
+body.touch #h-hint{left:50%;top:calc(var(--gt) + 110px);transform:translateX(-50%);display:block;max-width:none;width:min(560px,76vw);text-align:center;border-left:0;border-top:2px solid var(--brass)}body.touch #h-hint p{font-size:14px}
 
 /* ---- menus ---- */
 .screen{position:absolute;inset:0;display:none;z-index:20}
@@ -216,7 +222,7 @@ body.touch .t-keys{display:none}
   .h-obj{max-width:calc(100vw - 150px)}.h-obj b{font-size:16px}
   #compass{width:46vw;top:calc(var(--gt) + 62px)}.h-alert{top:calc(var(--gt) + 110px)}
   body.touch .h-ammo{top:calc(var(--gt) + 52px)}body.touch .h-ammo b{font-size:26px}body.touch .h-ammo em{font-size:12px}body.touch .h-ammo small{display:none}
-  body.touch .h-hp{top:calc(var(--gt) + 128px);width:90px}body.touch #radio{top:calc(var(--gt) + 168px);width:88vw}
+  body.touch .h-hp{top:calc(var(--gt) + 128px);width:90px}body.touch #radio{top:calc(var(--gt) + 168px);width:88vw}body.touch #h-hint{top:calc(var(--gt) + 168px);width:88vw}
   .t-tag{flex-wrap:wrap;gap:4px 10px;font-size:11px;letter-spacing:.14em}
   .h-clock{left:auto;right:var(--gr);top:calc(var(--gt) + 134px);font-size:15px;text-align:right}
   .h-esc{left:auto;right:var(--gr);top:calc(var(--gt) + 134px);width:110px;text-align:right}
@@ -252,6 +258,7 @@ body.touch .t-keys{display:none}
     <div class="h-dmg"><i></i><i></i><i></i></div>
     <div class="h-prompt" id="h-prompt"><span><kbd>E</kbd><em id="h-pt" style="font-style:normal"></em></span><u><s id="h-pb"></s></u></div>
     <div class="h-msg" id="h-msg"></div>
+    <div id="h-hint" aria-live="polite"></div>
     <div class="h-hp" id="h-hp"><small id="h-hpl"></small><u><s id="h-hpb"></s></u></div>
     <div class="h-ammo"><b id="h-am">30</b><em id="h-ar">/ 150</em><div class="pips" id="h-pips"></div><small id="h-wn"></small><small id="h-wo"></small><small id="h-nd"></small></div>
     <div id="marks"></div>
@@ -331,6 +338,7 @@ body.touch .t-keys{display:none}
     <label class="row"><span>Blood effects</span><input type="checkbox" id="s-blood"></label>
     <label class="row"><span>Keys</span><select id="s-keys"><option value="mac">Mac: Shift aims, Control sprints</option><option value="classic">Classic: Shift sprints, right click aims</option></select></label>
     <label class="row"><span>Automatic reload</span><input type="checkbox" id="s-auto"></label>
+    <label class="row"><span>Control hints</span><input type="checkbox" id="s-hints"></label>
     <label class="row"><span>Camera shake</span><select id="s-shake"><option value="full">Full</option><option value="half">Half</option><option value="off">Off</option></select></label>
     <label class="row"><span>Softer flashes</span><input type="checkbox" id="s-flash"></label>
     <label class="row" id="s-vibe-row" hidden><span>Vibration</span><input type="checkbox" id="s-vibe"></label>
