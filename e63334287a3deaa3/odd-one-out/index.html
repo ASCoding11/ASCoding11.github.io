@@ -404,7 +404,7 @@ body.touch #banner span{font-size:14px}
           <ol class="how">
             <li><b>Props</b> get 30 seconds to hide while the hunters wait in a locked room. Aim at any object and click to <b>become</b> it, then park yourself where it looks at home.</li>
             <li><b>Lock rotation</b> to keep facing the way the real ones do while you look around. Keep still: moving gives you away.</li>
-            <li><b>Size matters:</b> a small object is harder to spot, but it moves slower and has less health. A big one is quicker and tougher.</li>
+            <li><b>Size matters:</b> a small object is harder to spot, but it moves a lot slower, has less health, and a shot that only just misses it still counts. A big one is quicker and tougher.</li>
             <li>Every few seconds every prop lets out a <b>ping</b>, so the hunters can hear roughly where you are. Pings come faster in the last minute.</li>
             <li><b>Hunters</b> shoot anything suspicious. Hitting a disguised prop damages it. Shooting a real object costs nothing, unless the host switches the Wrong shot penalty on.</li>
             <li>Hunters win if every prop is found. Props win if one of them is still standing when time runs out. Everyone takes a turn hunting.</li>
@@ -940,6 +940,7 @@ function tkProps(){
   };
 }
 let TK_PROPS=null;
+const HIT_MIN=.5;   // the least a disguised player's hit box measures each way, in metres (see t.hit below and fairHit)
 // def: id, name, parts [[material, geometry], ...], o: {elig: false for things you can't turn into, ns: no shadow}
 function defProp(id,name,parts,o){
   o=o||{};const by=new Map();
@@ -956,8 +957,15 @@ function defProp(id,name,parts,o){
   const t={id,name,geos,bb,w,h,d,vol,idx:PT_LIST.length,elig:o.elig!==false,ns:!!o.ns,cx:(bb.min.x+bb.max.x)/2,cz:(bb.min.z+bb.max.z)/2,solid:o.solid!==false,
     hp:clamp(Math.round(100*Math.cbrt(vol/.12)/5)*5,40,200),
     // the smaller the object, the harder it is to spot, so the slower it moves (the owner's rule; it used to be the other
-    // way round): 3.0 m a second for a cup, about 3.7 for a cardboard box, 3.9 for a bench, 4.3 for a sofa; hunters run at 5.2
-    speed:clamp(Math.round((3.9+.55*Math.log10(Math.max(vol,.001)/.3))*20)/20,3,4.4)};
+    // way round), and enough to feel: 2.4 m a second for a cup, about 3 for a letter block, 3.7 for a cardboard box
+    // (what everyone starts as), 4.05 for a bench, 4.6 for a tall plant, 4.65 for a sofa; hunters run at 5.2. (Until
+    // December 2026 the spread was only 3.0 to 4.3.)
+    speed:clamp(Math.round((4+.9*Math.log10(Math.max(vol,.001)/.3))*20)/20,2.4,4.7)};
+  // Small things were close to impossible to shoot (a cup is 10 cm across), so a type whose box is smaller than a
+  // HIT_MIN cube also gets a fair hit box: its own box grown about its middle to at least HIT_MIN wide, deep and tall.
+  // Only shots at disguised players use it (fairHit); collisions, the camera, aiming to turn into something and real
+  // objects never do, and bigger types have none (they are still hit exactly where they are drawn).
+  t.hit=vol<HIT_MIN**3?{x0:t.cx-Math.max(w,HIT_MIN)/2,x1:t.cx+Math.max(w,HIT_MIN)/2,z0:t.cz-Math.max(d,HIT_MIN)/2,z1:t.cz+Math.max(d,HIT_MIN)/2,h:Math.max(h,HIT_MIN)}:null;
   // its contact shadow: a soft pad on whatever it stands on, a little bigger than its footprint (see blobOf)
   t.blob=new THREE.Matrix4().compose(new V3(t.cx,.003,t.cz),new THREE.Quaternion(),new V3(w*1.1+.12,1,d*1.1+.12));
   PT[id]=t;PT_LIST.push(t);return t;
@@ -1277,6 +1285,48 @@ function rayWorld(o,d,maxT,opts){
   return hit;
 }
 function lineClear(a,b2,skip){const d=new V3().subVectors(b2,a),l=d.length();if(l<1e-4)return true;d.divideScalar(l);const h=rayWorld(a,d,l-.08,{skip,ents:false});return !h}
+// The fair hit box of small disguised players (t.hit, see defProp). A shot that hasn't landed on a player's real
+// shape still hits the first small disguised player whose fair hit box it passes through before it lands on anything
+// (maxT: how far the shot got), as long as nothing stands between that stretch of the shot and the player: the box
+// may poke through a wall, a shelf or a table top, but a shot on the far side of one never counts. Real objects have
+// no such box, so a shot only "hits" one where it is drawn, as before.
+// Returns a hit like rayWorld's, {t, n, ent}, plus p: the spot on the player's real shape nearest the shot, where the
+// sparks go; or null. d must be a unit vector.
+const _fl=new V3(),_fd=new V3(),_fq=new V3();
+function fairHit(o,d,maxT,skip){
+  let res=null,first=maxT;
+  for(const e of ents.values()){
+    const t=e.form,H=t&&t.hit;if(!H||e===skip||e.look!=='prop'||!e.alive||!e.visible)continue;
+    // the shot in the player's own frame (as rayOBB), and the stretch of it inside the box: t0 to t1
+    const c=Math.cos(e.yaw),s=Math.sin(e.yaw),px=o.x-e.pos.x,pz=o.z-e.pos.z;
+    _fl.set(px*c-pz*s,o.y-e.pos.y,px*s+pz*c);_fd.set(d.x*c-d.z*s,d.y,d.x*s+d.z*c);
+    let t0=0,t1=first;
+    for(const [p,v,lo,hi] of [[_fl.x,_fd.x,H.x0,H.x1],[_fl.y,_fd.y,0,H.h],[_fl.z,_fd.z,H.z0,H.z1]]){
+      if(Math.abs(v)<1e-9){if(p<lo||p>hi)t1=-1;continue}
+      const u=(lo-p)/v,w=(hi-p)/v;t0=Math.max(t0,Math.min(u,w));t1=Math.min(t1,Math.max(u,w));
+    }
+    if(t0>t1)continue;
+    // where on that stretch the shot is nearest the object's middle, and the spot on the object's own box nearest to that
+    const bb=t.bb,mx=t.cx,my=t.h/2,mz=t.cz;
+    const tq=clamp((mx-_fl.x)*_fd.x+(my-_fl.y)*_fd.y+(mz-_fl.z)*_fd.z,t0,t1);
+    _fq.copy(_fl).addScaledVector(_fd,tq);
+    const nx=clamp(_fq.x,bb.min.x,bb.max.x),ny=clamp(_fq.y,0,t.h),nz=clamp(_fq.z,bb.min.z,bb.max.z);
+    const world=(x,y,z)=>new V3(e.pos.x+x*c+z*s,e.pos.y+y,e.pos.z-x*s+z*c);
+    // nothing in between: from the shot (a step back from where it landed) to that spot, the object's middle or its top
+    const from=o.clone().addScaledVector(d,Math.max(0,Math.min(tq,maxT-.05)));
+    const k=Math.min(1,.03/(Math.hypot(mx-nx,my-ny,mz-nz)||1));
+    let open=false;
+    for(const [x,y,z] of [[nx+(mx-nx)*k,ny+(my-ny)*k,nz+(mz-nz)*k],[mx,my,mz],[mx,t.h*.9,mz]]){
+      const to=world(x,y,z).sub(from),l=to.length();
+      if(l<.03||!rayWorld(from,to.divideScalar(l),l-.02,{ents:false})){open=true;break}
+    }
+    if(!open)continue;
+    const p=world(nx,ny,nz),n=o.clone().addScaledVector(d,tq).sub(p);
+    if(n.lengthSq()>1e-6)n.normalize();else n.copy(d).negate();
+    first=t0;res={t:tq,p,n,ent:e,prop:null,box:null};
+  }
+  return res;
+}
 
 // ---------- navigation grid for the bots ----------
 const NAVC=.5;
@@ -2408,9 +2458,11 @@ function fire(){
   G.ammo--;G.shootCd=FIRE_CD;
   const moving=me.spd>.5,spread=(G.aim?.004:moving?.028:.012)+G.spread;G.spread=Math.min(.035,G.spread+.006);
   scene.updateMatrixWorld();
-  const ray=camRay(spread),h=rayWorld(ray.o,ray.d,140,{skip:me});
+  const ray=camRay(spread);let h=rayWorld(ray.o,ray.d,140,{skip:me});
+  // a shot that didn't land on a player may still have passed through a small one's fair hit box
+  if(!(h&&h.ent&&h.ent.look==='prop'))h=fairHit(ray.o,ray.d,h?h.t:140,me)||h;
   const muzzle=new V3();const u=me.model.userData;if(u&&u.muzzle)u.muzzle.getWorldPosition(muzzle);else muzzle.copy(me.pos).add(new V3(0,1.4,0));
-  const end=h?ray.o.clone().addScaledVector(ray.d,h.t):ray.o.clone().addScaledVector(ray.d,140);
+  const end=h?h.p||ray.o.clone().addScaledVector(ray.d,h.t):ray.o.clone().addScaledVector(ray.d,140);
   me.flash=1;flash(muzzle);tracer(muzzle,end);sfx('shot',null,.75);
   camPitch=clamp(camPitch+.005+(G.aim?0:.004),-1.3,1);camYaw+=rand(-.003,.003);
   let kind=0;
@@ -2612,7 +2664,8 @@ function botHunter(e,dt,rs){
 function botShot(e,target,err,rs){
   const u=e.model.userData,muzzle=new V3();if(u&&u.muzzle){e.root.updateMatrixWorld(true);u.muzzle.getWorldPosition(muzzle)}else muzzle.copy(e.pos).add(new V3(0,1.4,0));
   const o=new V3(e.pos.x,e.pos.y+1.55,e.pos.z),d=target.clone().sub(o).normalize();d.x+=rand(-err,err);d.y+=rand(-err,err)*.7;d.z+=rand(-err,err);d.normalize();
-  const h=rayWorld(o,d,90,{skip:e}),end=h?o.clone().addScaledVector(d,h.t):o.clone().addScaledVector(d,90);
+  let h=rayWorld(o,d,90,{skip:e});if(!(h&&h.ent&&h.ent.look==='prop'))h=fairHit(o,d,h?h.t:90,e)||h;   // the same fair hit box as your own shots
+  const end=h?h.p||o.clone().addScaledVector(d,h.t):o.clone().addScaledVector(d,90);
   e.flash=1;flash(muzzle);tracer(muzzle,end);sfx('shot',muzzle,.8);
   const b2=e.bot;
   if(h){if(h.ent&&roleOf(h.ent.id,rs)==='prop'){b2.hits[h.ent.id]=(b2.hits[h.ent.id]||0)+1;impact(end,h.n,'#ffd23f',false);b2.sus=1.5;b2.state='engage';b2.engT=3;b2.burst=null}else if(h.prop){b2.wrong++;impact(end,h.n,'#e0dccf',true)}else impact(end,h.n,null,true)}
@@ -3335,7 +3388,7 @@ if(inv){$('room').value=inv[1];setMsg('You were invited to room ph-'+inv[1]+'. P
 // In automated browsers only: a handle for tests (advance runs the game without drawing).
 if(navigator.webdriver)window.__ph={clearFx,moveEnt,shapeOf,groundAt,pushOut,turnTo,rebuildDyn,dynBoxes,makeEnt,removeEnt,setLook,solidsNear,propAABB,GRAV,JUMP,STEP,tfCheck,oobAt,nearestAllowed,capFor,
   get lidAt(){return MAP&&MAP.lidAt},setGfx,get gfx(){return gfx},sky,hostSet,setTouchUI,setForm,G,PT,PT_LIST,MAPS,ents,Net,onNode,get me(){return me},get MAP(){return MAP},get mapIdx(){return mapIdx},loadMap,startPractice,practiceReady,goOnline,toMenu,setRS,newRound,lobbyRS,hostTick,toggleReady,readyCount,startAt,hostHits,roleOf,hpOf,maxHpOf,
-  doTransform,toggleLock,alignMe,fire,startReload,findTarget,rayWorld,camRay,cycleSpec,specTarget,showPause,resume,overlapping,keys,tAct,KB,renderer,scene,camera,step,
+  doTransform,toggleLock,alignMe,fire,startReload,findTarget,rayWorld,fairHit,HIT_MIN,botShot,camRay,cycleSpec,specTarget,showPause,resume,overlapping,keys,tAct,KB,renderer,scene,camera,step,
   get camYaw(){return camYaw},set camYaw(v){camYaw=v},get camPitch(){return camPitch},set camPitch(v){camPitch=v},propModel,
   get WD(){return WD},wardOn,wdSync,wdLoad,hunterModel,onElim,wearHeard,
   advance(sec,dt){dt=dt||1/30;G.noRender=true;try{for(let t=0;t<sec-1e-9;t+=dt){if(G.mode!=='online'&&!G.paused)G.tOff=(G.tOff||0)+dt*1000;step(dt)}}finally{G.noRender=false}renderer.render(scene,camera)},
