@@ -1523,6 +1523,8 @@
     open: fing([0.1, 0.12, 0.08, 0.15], [0.1, 0.12, 0.08, 0.04], [0.12, 0.14, 0.08, -0.07], [0.14, 0.16, 0.1, -0.19], [0.05, -0.1, 0.05, 0.05]),
     // at rest: a little curled, more toward the little finger
     relax: fing([0.25, 0.35, 0.2, 0.05], [0.32, 0.45, 0.25, 0], [0.4, 0.52, 0.28, -0.04], [0.48, 0.6, 0.3, -0.09], [0.4, 0.2, 0.2, 0.2]),
+    // running: a loose fist, the thumb resting along the side of the first finger
+    run: fing([0.95, 1.3, 0.68, -0.02], [1.0, 1.38, 0.7, 0], [1.05, 1.42, 0.72, 0.03], [1.1, 1.42, 0.75, 0.06], [0.72, 0.42, 0.32, 0.25]),
     // a fist to punch with, the thumb across the front of the first two fingers
     fist: fing([1.4, 1.7, 0.85, -0.03], [1.45, 1.75, 0.9, 0], [1.5, 1.75, 0.9, 0.03], [1.55, 1.75, 0.95, 0.07], [1.0, 0.75, 0.55, 0.35]),
     // round a handle lying across the palm at SEAT

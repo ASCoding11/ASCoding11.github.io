@@ -369,9 +369,12 @@
     this.moveAmt = damp(this.moveAmt, moving, 12, dt);
     this.runAmt = damp(this.runAmt, clamp((sp - T.WALK) / (T.SPRINT - T.WALK), 0, 1), 8, dt);
     // One step is half a turn of gait. How far a step carries the body (stepL) grows with speed: a walk's short steps,
-    // a run's longer ones and a sprint's longest (rig.js plants each foot for the part of the stride it is down). A foot
-    // lands as gait passes a quarter turn (the right) or three quarters (the left), which is when a footstep sounds.
-    this.stepL = sp < T.WALK ? lerp(0.6, 0.92, clamp((sp - 1.5) / (T.WALK - 1.5), 0, 1)) : lerp(0.92, 1.38, clamp((sp - T.WALK) / (T.SPRINT - T.WALK), 0, 1));
+    // a run's long bounding ones (1.3 m at the usual pace, so the legs turn over about three times a second, not in a
+    // scurry) and a sprint's longest (rig.js plants each foot for the part of the stride it is down); a little shorter
+    // backing away or going sideways. A foot lands as gait passes a quarter turn (the right) or three quarters (the
+    // left), which is when a footstep sounds.
+    this.stepL = (sp < 2 ? lerp(0.6, 0.657, clamp((sp - 1.5) / 0.5, 0, 1)) : sp < T.WALK ? lerp(0.657, 1.3, (sp - 2) / (T.WALK - 2)) : lerp(1.3, 1.8, clamp((sp - T.WALK) / (T.SPRINT - T.WALK), 0, 1)))
+      * (1 - (0.15 * clamp(-this.mvz, 0, 1) + 0.12 * Math.abs(this.mvx)) * clamp((sp - 2) / 2.3, 0, 1));
     if (!air) this.gait += sp * dt * Math.PI / this.stepL;      // in the air rig.js sets the legs for a leap
     // everyone else's footsteps, heard where they fall: a sprint carries, a walk less, a crouch hardly at all, and a foot
     // in the shallows splashes, and on ground a flood has just left squelches (yours are main.js's, straight to the ears)

@@ -276,7 +276,7 @@
     // feet (right, left), and how the body is carrying itself
     c.fp = [foot(), foot()];
     c.buckleK = 0; c.flingK = 0; c.lookYaw = 0; c.lookTo = 0; c.blinkT = 0.5 + Math.random() * 3; c.blinkS = 1; c.blinkK = 0;
-    c.alertT = 0; c.alertK = 0; c.easeK = 0; c.tallK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0; c.gKeep = false; c.pss = 0; c.pth = 0; c.accF = 0; c.accR = 0; c.leapF = -1; c.wasStand = true; c.pvy = 0; c.landK = 0; c.landT = 9;
+    c.alertT = 0; c.alertK = 0; c.runArmK = 0; c.gSpd = 0; c.easeK = 0; c.tallK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0; c.gKeep = false; c.pss = 0; c.pth = 0; c.accF = 0; c.accR = 0; c.leapF = -1; c.wasStand = true; c.pvy = 0; c.landK = 0; c.landT = 9;
     c.grip = [0, 0];          // how firmly each hand (right, left) is closed round the weapon: body.js turns the fist to suit
   };
   Rig.PART_MULT = { head: 1.35, torso: 1, arm: 0.85, leg: 0.8, body: 1 };
@@ -375,7 +375,7 @@
   }
   Rig.poses = { IDLE, READY, CARRY, GUARD, STAGGER, EAT, PICK };
 
-  const F = V(), R = V(), U = new THREE.Vector3(0, 1, 0), _swT = V(), _swP = V(), _swL = V(), _bA = V(), _bd = V(), _bS = V(), _bQ = V(), _bq = V(), _bW = V(), _bP = V(), Ub = V(), Fb = V(), cu = V(), cf0 = V(), cf = V(), cr = V(), crP = V(), t1 = V(), t2 = V(), t3 = V(), pole = V(), aimF = V(), aimU = V(), hand = V(), dirW = V(), tg = V();
+  const _ra = [0, 0, 0], F = V(), R = V(), U = new THREE.Vector3(0, 1, 0), _swT = V(), _swP = V(), _swL = V(), _bA = V(), _bd = V(), _bS = V(), _bQ = V(), _bq = V(), _bW = V(), _bP = V(), Ub = V(), Fb = V(), cu = V(), cf0 = V(), cf = V(), cr = V(), crP = V(), t1 = V(), t2 = V(), t3 = V(), pole = V(), aimF = V(), aimU = V(), hand = V(), dirW = V(), tg = V();
   const _m = new THREE.Matrix4();
   function ik(S, T, a, b, pl, E, H, mx) {
     t1.subVectors(T, S);
@@ -421,7 +421,8 @@
   // How each hand is held (body.js's HAND poses, eased toward): round the weapon or whatever is carried, and the other
   // hand round the weapon too when it is on it; a fist to fight with bare hands; three fingers hooked on a drawn
   // bowstring, let go as it looses; round the trunk while climbing; flat while swimming; spread when falling, flung or
-  // thrown off balance, or letting go of a throw; slack when asleep or dead; otherwise loosely curled.
+  // thrown off balance, or letting go of a throw; slack when asleep or dead; a loose fist running; otherwise loosely
+  // curled.
   function hands(c, cls, a, dt) {
     const H = HK.Body.HAND, J = c.J, wp = c.wp;
     if (!c.handR) { c.handR = Float32Array.from(H.relax); c.handL = Float32Array.from(H.relax); }
@@ -433,7 +434,7 @@
     else if (c.swimK > 0.3) tR = tL = H.flat;
     else {
       const fall = (!c.grounded && c.vel.y < -5) || c.flingK > 0.3 || a.type === 'stagger';
-      const free = fall ? H.open : cls === 'fist' && (c.combatK > 0.25 || c.alertK > 0.5) ? H.fist : H.relax;
+      const free = fall ? H.open : cls === 'fist' && (c.combatK > 0.25 || c.alertK > 0.5) ? H.fist : c.runArmK > 0.45 ? H.run : H.relax;
       tR = inR ? (cls === 'item' ? H.hold : H.grip) : free;
       tL = inL || c.grip[1] > 0.5 || c.sheathK > 0.5 ? H.grip : free;
       // (and taking the next arrow: open to let go and reach for it, pinching it from the quiver to the string)
@@ -445,7 +446,7 @@
       if (a.type === 'pickup') { const sh = a.t < PICK_GRAB ? H.open : H.hold; if (c.pickL) tL = sh; else if (!inR) tR = sh; }
       if (c.swapT < SWAP * SW_GRAB) tR = H.open;           // reaching for a carried weapon
     }
-    const kR = 1 - Math.exp(-(tR === H.relax || tR === H.limp ? 7 : 18) * dt), kL = 1 - Math.exp(-(tL === H.relax || tL === H.limp ? 7 : 18) * dt);
+    const slow = t => t === H.relax || t === H.limp || t === H.run, kR = 1 - Math.exp(-(slow(tR) ? 7 : 18) * dt), kL = 1 - Math.exp(-(slow(tL) ? 7 : 18) * dt);
     for (let i = 0; i < 20; i++) { c.handR[i] += (tR[i] - c.handR[i]) * kR; c.handL[i] += (tL[i] - c.handL[i]) * kL; }
   }
 
@@ -525,6 +526,9 @@
 
   // A blow landing (combat.js's C.jolt): the shape of the jolt over the time t since it landed, lasting T: up in 45 ms,
   // back down past nothing a little, and still again by T
+  // the swing's lift (w: how far through it, eased): up and back down like a sine, but coming down it can stay up longer
+  // (q under 1) and then drop onto the ground
+  const liftB = (w, q) => { const b = Math.sin(Math.PI * w); return w > 0.5 && q !== 1 ? Math.pow(b, q) : b; };
   function joltCurve(t, T) {
     if (t <= 0 || t >= T) return 0;
     if (t < 0.045) return Math.sin(t / 0.045 * Math.PI / 2);
@@ -754,9 +758,21 @@
     // up behind), to land again. The share of the stride a foot is down (gb) is most of it walking, a third running and a
     // quarter sprinting, so a run has moments with both feet off the ground. A foot lands as its phase passes a quarter
     // turn (entity.js), with that side's arm swung back.
+    // (running, the long strides keep the foot down for a shorter share of each one, centred nearer under the hips, so
+    // the leg can reach both ends of it; in the air it kicks up high behind, gLift, the heel coming up toward the seat
+    // and highest a third of the way through the swing, gP, then the knee comes through and the foot reaches out to land)
+    // (how the legs, arms and body move, jg: from a walk, 0, to a run, 1, and sk: to a sprint, follows the speed over a
+    // sixth of a second or so, so turning back or stopping short doesn't snap a knee straight in one frame; the stride's
+    // timing and span keep to the speed itself)
+    c.gSpd = damp(c.gSpd, spd, 7, dt);
     const wk = 1 - clamp((spd - 2) / 2.3, 0, 1), gL = c.stepL || 0.92, sk = clamp((spd - 4.3) / 2.4, 0, 1);
-    const gb = spd < 4.3 ? lerp(0.32, 0.6, wk) : lerp(0.32, 0.25, sk), gSpan = 2 * gb * gL * mv, gaf = gSpan * lerp(0.33, 0.45, wk), gab = gSpan - gaf;
-    const gHeel = mv * lerp(0.07, 0.03, wk) * (1 - 0.5 * c.crouchK), gLift = mv * (spd < 4.3 ? lerp(0.09, 0.05, wk) : lerp(0.09, 0.2, sk));
+    const jg = clamp((c.gSpd - 2) / 2.3, 0, 1), skS = clamp((c.gSpd - 4.3) / 2.4, 0, 1);
+    const gb = spd < 4.3 ? lerp(0.27, 0.6, wk) : lerp(0.27, 0.2, sk), gSpan = 2 * gb * gL * mv, gaf = gSpan * lerp(lerp(0.4, 0.36, sk), 0.45, wk), gab = gSpan - gaf;
+    const gHeel = mv * lerp(0.03, lerp(0.09, 0.12, skS), jg) * (1 - 0.5 * c.crouchK), gLift = mv * (jg < 1 ? lerp(0.05, 0.25, jg) : lerp(0.25, 0.38, skS)) * (1 - 0.6 * c.crouchK);
+    // (and stays up as the knee comes through, gQ, so the leg reaching out to land is still bent, and comes down onto the
+    // ground in the last tenth of the swing; gE: how much sooner than a plain ease the foot sets off forward, less running,
+    // or it would reach far out in front and come back to land)
+    const gP = lerp(1, lerp(0.62, 0.75, skS), jg), gQ = lerp(1, lerp(0.75, 0.55, skS), jg), gE = 0.6 * (1 - 0.7 * jg);
     // That holds while the speed stays the same; starting, stopping and turning change the stride under a foot that is
     // down, so (standing, with the stride having any say) a foot keeps to the spot where it came down (gm 1: gx, gz) for
     // as long as the stride has it down, and when it lifts, how far that is from where the stride would have lifted it
@@ -851,8 +867,8 @@
         // little quicker than a plain ease so it doesn't trail far behind (not when it lifts early from flat, gl0, when its
         // toe would scuff along the ground), and comes down still, where it will stay; it covers the ground from where the
         // stride leaves it to where it lands, plus however far the body goes meanwhile)
-        v = clamp(Math.max((u - b0) / (1 - b0), f.gm === 2 ? f.gv + (1 - f.gv) * f.gt / gdE : 0), 0, 0.999); const e = 0.6 * (f.gm === 2 || rel ? f.gl0 : 1) * v * (1 - v) * (1 - v) + v * v * (3 - 2 * v), bt = (1 - b0) * gT;
-        along = -gab + (gSpan + bt) * e - bt * v; lift = gHeel * (f.gm === 2 || rel ? f.gl0 : 1) * (1 - v) * (1 - v) + gLift * Math.sin(Math.PI * v);
+        v = clamp(Math.max((u - b0) / (1 - b0), f.gm === 2 ? f.gv + (1 - f.gv) * f.gt / gdE : 0), 0, 0.999); const e = gE * (f.gm === 2 || rel ? f.gl0 : 1) * v * (1 - v) * (1 - v) + v * v * (3 - 2 * v), bt = (1 - b0) * gT;
+        along = -gab + (gSpan + bt) * e - bt * v; lift = gHeel * (f.gm === 2 || rel ? f.gl0 : 1) * (1 - v) * (1 - v) + gLift * liftB(Math.pow(v, gP), gQ);
       }
       t3.set(ox0 + ex * along, c.pos.y, oz0 + ez * along);
       if (mem) {
@@ -926,7 +942,7 @@
     if (stand && !c.wasStand) { c.landK = clamp((-c.pvy - 2) / 6, 0, 1); c.landT = 0; }
     c.wasStand = stand; c.pvy = c.vel.y; c.landT += dt;
     const landDip = c.landK * (c.landT < 0.06 ? c.landT / 0.06 : 1 - smooth(0.06, 0.4, c.landT));
-    let hipH = D.HIP - 0.09 * landDip + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * ((1 - wk) * (0.03 + 0.025 * run) * (0.35 - gComp) - wk * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK - 0.05 * Math.max(0, jolt) * jW[3];
+    let hipH = D.HIP - 0.09 * landDip + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * (jg * (0.05 + 0.01 * run) * (0.4 - gComp) - (1 - jg) * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK - 0.05 * Math.max(0, jolt) * jW[3];
     const hipH0 = hipH, hz = up[HZ] * c.standK, hpx = c.pos.x + F.x * hz + R.x * 0.035 * ws, hpz = c.pos.z + F.z * hz + R.z * 0.035 * ws;
     if (c.standK > 0.5) for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, ft = i ? J.ftL : J.ftR, ddx = ft.x - (hpx + R.x * s * D.HIPW), ddz = ft.z - (hpz + R.z * s * D.HIPW);
@@ -985,8 +1001,8 @@
       c.pss = ss; c.pth = th;
       c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
     }
-    const lean = up[LN] + mv * (0.03 * c.mvz + 0.12 * run) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
-    const tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + (Math.sin(c.gait) * 0.06 * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK)) * (1 - c.swimK) + 0.3 * c.swimK * c.swimMv * Math.sin(c.swimPh - 0.314);
+    const lean = up[LN] + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
+    const tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + (-Math.sin(c.gait) * (0.05 + 0.05 * jg) * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK)) * (1 - c.swimK) + 0.3 * c.swimK * c.swimMv * Math.sin(c.swimPh - 0.314);
     const rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1) - jolt * 0.14 * jW[0] * c.flinchSide;
     const cl = Math.cos(lean), sl = Math.sin(lean);
     cu.copy(Ub).multiplyScalar(cl).addScaledVector(Fb, sl);
@@ -1027,21 +1043,34 @@
     // the leading hand is the right one, except for a blow thrown with the left
     crP.copy(cr).multiplyScalar(m);
     const shP = m > 0 ? J.shR : J.shL, elP = m > 0 ? J.elR : J.elL, haP = m > 0 ? J.haR : J.haL, shS = m > 0 ? J.shL : J.shR, elS = m > 0 ? J.elL : J.elR, haS = m > 0 ? J.haL : J.haR;
-    // arms swing against the legs; walking nearly straight, the elbows a little bent and the hand coming up a little as it
-    // swings forward; running the elbows bend to near a right angle and the arms pump, the hand coming up toward the
-    // chest and in toward the middle in front, and back past the hip behind (aS: how far forward an arm has swung)
-    // crouching, the arms come forward and the elbows bend, the hands held low in front for balance, swinging less (snk)
+    // arms swing against the legs (aS: how far forward an arm has swung, -1 to 1); walking nearly straight, the elbows a
+    // little bent and the hand coming up a little as it swings forward. Running each arm swings from the shoulder with
+    // the elbow bent near a right angle (runArm: the upper arm th off straight down, the forearm a further ph on), the
+    // hand coming up to the chest in front and in toward the middle, and back to the hip behind; sprinting the swing
+    // is wider and the elbow opens behind and closes in front, the hand pumping up to the chin. (The offsets are from
+    // where a hand hangs standing, IDLE's 0.235 out, 0.315 down and 0.07 forward of the chest.) Crouching, the arms
+    // come forward and the elbows bend, the hands held low in front for balance, swinging less (snk)
     const snk = c.alive ? c.crouchK * (1 - c.combatK) * (1 - c.bowK) : 0;
-    const armA = mv * (1 - c.combatK) * (1 - 0.8 * c.alertK), sg = Math.sin(c.gait) * m, armSw = sg * (0.2 + 0.05 * run) * armA * (1 - 0.5 * snk);
-    const pumpU = aS => armA * (run * (0.17 + 0.07 * Math.max(0, aS)) + (1 - run) * (0.02 + 0.03 * Math.max(0, aS)));
-    const pumpI = aS => armA * run * 0.07 * Math.max(0, aS), tuck = 1 - 0.75 * run * armA;     // (running, the elbows go back, not out)
+    const armA = mv * (1 - c.combatK) * (1 - 0.8 * c.alertK), sg = Math.sin(c.gait) * m;
+    const runArm = aS => {
+      const th = lerp(-0.1, -0.15, run) + aS * lerp(0.55, 0.8, run), ph = lerp(1.55, 1.65, run) + aS * lerp(0.15, 0.3, run);
+      _ra[0] = 0.07 + (0.045 + 0.02 * run) * aS;
+      _ra[1] = D.SH_UP + 0.315 - D.UA * Math.cos(th) - D.FA * Math.cos(th + ph);
+      _ra[2] = D.UA * Math.sin(th) + D.FA * Math.sin(th + ph) - 0.07;
+      return _ra;
+    };
+    // (armI in toward the middle, armU up, armF forward)
+    const armI = aS => armA * jg * runArm(aS)[0];
+    const armU = aS => armA * lerp(0.02 + 0.03 * Math.max(0, aS), runArm(aS)[1], jg);
+    const armF = aS => armA * lerp(0.2 * aS * (1 - 0.5 * snk), runArm(aS)[2], jg), tuck = 1 - 0.75 * jg * armA;     // (running, the elbows go back, not out)
+    c.runArmK = jg * armA;
     // lying down: a sleeper's hands rest on the belly; the dead's lie out on the ground (flung wide as they fall)
     const ar = (c.alive ? 0.16 : 0.28) + 0.22 * c.flingK, au = (c.alive ? -0.42 : -0.36) + 0.14 * c.flingK,
       af = c.alive ? 0.06 + 0.1 * c.lieK : 0.06 * (1 - c.lieK) - 0.07 * c.lieSide * c.lieK;
     const swk = SWING[cls] || 0.5;
     // in the air the arms come up a little, out and forward, for balance, and go back down as they land (airK fading)
     const airA = c.alive ? c.airK * (1 - c.combatK) : 0;
-    hand.copy(J.chest).addScaledVector(crP, up[HR] + (0.07 * airA - pumpI(-sg)) * swk + 0.03 * snk).addScaledVector(cu, hu2 + (pumpU(-sg) + 0.14 * airA) * swk + 0.1 * snk).addScaledVector(cf, hf2 + (0.05 * airA - armSw) * swk + 0.15 * snk);
+    hand.copy(J.chest).addScaledVector(crP, up[HR] + (0.07 * airA - armI(-sg)) * swk + 0.03 * snk).addScaledVector(cu, hu2 + (armU(-sg) + 0.14 * airA) * swk + 0.1 * snk).addScaledVector(cf, hf2 + (0.05 * airA + armF(-sg)) * swk + 0.15 * snk);
     if (c.kickK > 0.001) hand.addScaledVector(c.kick, c.kickK);
     if (jolt !== 0) hand.addScaledVector(cf, -0.07 * jolt * jW[2] * c.flinchF).addScaledVector(cr, -0.06 * jolt * jW[2] * c.flinchSide).addScaledVector(cu, 0.03 * jolt * jW[2]);
     if (c.pickAt && !c.pickL && c.pickK > 0.01) hand.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
@@ -1172,7 +1201,7 @@
       const prone = c.lieK > 0.3 || c.swimK > 0.3 || c.climbK > 0.3;
       let lg = prone || !c.item ? 0 : clamp(up[LG], 0, 1);
       const lu2 = up[LU] * cp + up[LF] * sp, lf2 = up[LF] * cp - up[LU] * sp;
-      t3.copy(J.chest).addScaledVector(crP, up[LR] + (pumpI(sg) - 0.07 * airA - 0.03 * snk) * (1 - c.eatLK)).addScaledVector(cu, lu2 + (pumpU(sg) + 0.14 * airA + 0.1 * snk) * (1 - c.eatLK)).addScaledVector(cf, lf2 + (armSw + 0.05 * airA + 0.15 * snk) * (1 - c.eatLK));
+      t3.copy(J.chest).addScaledVector(crP, up[LR] + (armI(sg) - 0.07 * airA - 0.03 * snk) * (1 - c.eatLK)).addScaledVector(cu, lu2 + (armU(sg) + 0.14 * airA + 0.1 * snk) * (1 - c.eatLK)).addScaledVector(cf, lf2 + (armF(sg) + 0.05 * airA + 0.15 * snk) * (1 - c.eatLK));
       if (lg > 0.001) {
         // on the weapon, as near the place the pose asks for as this arm can reach
         let gs = up[GS];
