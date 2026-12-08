@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The site's pages match the home page": "Las páginas del sitio combinan con la página de inicio",
+    "Website": "Sitio web",
+    "Web Development Projects, Productivity, Engineering Projects and Marketplace now look like the home page: dark grey instead of plain white, with the same top bar, lettering and buttons.": "Web Development Projects, Productivity, Engineering Projects y Marketplace ahora se ven como la página de inicio: gris oscuro en vez de blanco liso, con la misma barra de arriba, las mismas letras y los mismos botones.",
+    "Docket, Prompted, Project Daedalus, the guides and the About, Contact and Terms pages match too.": "Docket, Prompted, Project Daedalus, las guías y las páginas About, Contact y Terms también combinan.",
+    "Prefer it light? Pick Light in the theme switch at the top right for a light grey version.": "¿Lo prefieres claro? Elige Light en el selector de tema, arriba a la derecha, para una versión en gris claro.",
     "A new exclusive goal explosion": "Una nueva explosión de gol exclusiva",
     "Boostball": "Boostball",
     "Boostball has a second goal explosion made for just one player. You'll know it when you see it.": "Boostball tiene una segunda explosión de gol hecha para un solo jugador. La reconocerás cuando la veas.",

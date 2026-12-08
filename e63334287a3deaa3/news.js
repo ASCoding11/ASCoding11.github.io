@@ -94,6 +94,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-08', version: '2.36', title: 'The site\'s pages match the home page', kind: 'feature',
+     tags: ['Website'], items: [
+      'Web Development Projects, Productivity, Engineering Projects and Marketplace now look like the home page: dark grey instead of plain white, with the same top bar, lettering and buttons.',
+      'Docket, Prompted, Project Daedalus, the guides and the About, Contact and Terms pages match too.',
+      'Prefer it light? Pick Light in the theme switch at the top right for a light grey version.']},
     {date: '2026-12-07', version: '2.35', title: 'A new exclusive goal explosion', kind: 'feature',
      tags: ['Boostball'], items: [
       'Boostball has a second goal explosion made for just one player. You\'ll know it when you see it.']},
