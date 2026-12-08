@@ -16,11 +16,12 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css"> <!-- the grey look that matches the home page (see README) -->
 <style>
-/* Marketplace only; everything else comes from site.css. The server side is functions/_market.js (see README). */
+/* Marketplace only; everything else comes from site.css and pages.css. The server side is functions/_market.js (see README). */
 button.btn{font:inherit;font-weight:600;color:inherit;cursor:pointer}
 button.btn.primary{color:var(--accent-ink)}
 .btn[disabled]{opacity:.55;cursor:default}
@@ -43,7 +44,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
 .mk-pic .none{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:8px;text-align:center}
 .mk-pic .flag{position:absolute;left:8px;top:8px}
 .mk-card .in{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.price{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.1;letter-spacing:.02em}
+.price{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.03em}
 .mk-card .ttl{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .meta{font-size:13px;color:var(--ink-2)}
 .chip{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--panel);color:var(--ink-2);white-space:nowrap}
@@ -61,7 +62,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
 .desc{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 0}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:16px;display:flex;flex-direction:column;gap:10px}
 .box.hi{border-color:var(--accent)}
-.box h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:.02em;text-transform:uppercase;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.box h3{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .box p{margin:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .row form{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
