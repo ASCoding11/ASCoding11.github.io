@@ -2152,6 +2152,9 @@ const GOALS=[null,
   {gift:'bb-goal-cloudburst',dur:0}
 ];
 let mainStage=null;
+// 46 Herman: an exclusive gift like 22 (made for Shaw), drawn by herman.js, never by a Stage here; this entry only lets
+// the Kit list it for those who have it. An older page has no 46 here and plays the fireball.
+GOALS[46]={gift:'bb-goal-herman',dur:0};
 function goal(no,p,team){
   if(!GOALS[no]||GOALS[no].gift)return false;
   const spr=sprites();
@@ -2192,7 +2195,7 @@ function wear(slot,it){
   else{const o=saved();if(it)o[SLOTS[slot]]=it.id;else delete o[SLOTS[slot]];G.store.set('kit',JSON.stringify(o))}
   G.setKit(mine());paintMenu();
 }
-function botKit(){const r=(L,p)=>{if(Math.random()>=p)return 0;let i;do{i=1+Math.floor(Math.random()*(L.length-1))}while(L[i]&&L[i].gift);return i};   /* never a gift */return G.kitOf([r(DECALS,.7),r(TRAILS,.7),r(GOALS,.8),r(TOPPERS,.3),r(HATS,.3),r(WHEELS,.4)])}
+function botKit(){const r=(L,p)=>{if(Math.random()>=p)return 0;let i;do{i=1+Math.floor(Math.random()*(L.length-1))}while(!L[i]||L[i].gift);return i};   /* never a gift, nor a number this file does not know */return G.kitOf([r(DECALS,.7),r(TRAILS,.7),r(GOALS,.8),r(TOPPERS,.3),r(HATS,.3),r(WHEELS,.4)])}
 let tab=0,note='',swKey='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function menu(){

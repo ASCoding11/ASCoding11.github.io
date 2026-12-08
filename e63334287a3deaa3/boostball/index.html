@@ -566,20 +566,22 @@ const kitOf=v=>{
 };
 const kitStr=k=>k?k.join('.').replace(/(\.0)+$/,''):'';
 // ---- Exclusive gifts: goal explosions made for one player each (README, "Exclusive gifts"; ../captains.js GIFTS) ----
-// Carbon Star (made for Carbon) and Cloudburst (made for Grey). Each owner wears theirs from the Locker (a button under
+// Carbon Star (made for Carbon), Cloudburst (made for Grey) and Herman (made for Shaw). Each owner wears theirs from the Locker (a button under
 // the garage that only they see); the captains may wear them too, from their Kit. A gift travels like any goal
 // explosion, as its goal number (no) in the kit (kt), and is drawn by its own file beside this page, fetched only when it
 // can be needed (fx is null until then). Whatever a player's data claims, a page draws a gift only for a goal by an
 // account that has it (giftScorer: its own account here, or the scorer's account id in the room); anyone else, and every
-// bot, gets the plain fireball. Only one can be worn in the goal slot at a time. The test switches ?carbonstar=1 and
-// ?cloudburst=1 (localhost or an automated browser only) show the Locker with that gift for testing.
+// bot, gets the plain fireball. Only one can be worn in the goal slot at a time. The test switches ?carbonstar=1,
+// ?cloudburst=1 and ?herman=1 (localhost or an automated browser only) show the Locker with that gift for testing.
 // To add one: a row here (a new goal number at the end of kit.js's GOALS, a new on/off key), the item in ../cosmetics.js
 // with give 'exclusive', the owner in ../captains.js GIFTS, and a file that offers play/update/stop/warm/Preview.
 const GIFTS=[
   {id:'bb-goal-carbon-star',no:22,name:'Carbon Star',owner:'Carbon',file:'carbon-star.js',make:'BoostballCarbonStar',test:'carbonstar',key:'gift',
     about:'When you score, a dying red star flares in the goal and a ripple carries the whole arena out into deep space until the kickoff. Everyone in the match sees it.'},
   {id:'bb-goal-cloudburst',no:44,name:'Cloudburst',owner:'Grey',file:'cloudburst.js',make:'BoostballCloudburst',test:'cloudburst',key:'gift-cloudburst',
-    about:'When you score, a storm bursts over the goal and a flood pours out across that end of the pitch, carrying the cars on it away from the goal until it drains before the kickoff. Everyone in the match sees it.'}
+    about:'When you score, a storm bursts over the goal and a flood pours out across that end of the pitch, carrying the cars on it away from the goal until it drains before the kickoff. Everyone in the match sees it.'},
+  {id:'bb-goal-herman',no:46,name:'Herman',owner:'Shaw',file:'herman.js',make:'BoostballHerman',test:'herman',key:'gift-herman',
+    about:'When you score, fire bursts out of the goal, HERMAN pops out in big letters and his face flies out to hang in the air in front of the goal, just chilling, with flames flickering behind it until the kickoff. Everyone in the match sees it.'}
 ];
 for(const g of GIFTS){g.fx=null;g.asked=false}
 const giftById=id=>GIFTS.find(g=>g.id===id)||null,giftByNo=no=>no?GIFTS.find(g=>g.no===no)||null:null;
@@ -4015,7 +4017,7 @@ if(CAPTAINS&&CAPTAINS.onAccount)CAPTAINS.onAccount(()=>giftSync());
 if(garageOn())kitLoad();else if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>{if(cosOn())kitLoad()});else if(cosOn())kitLoad();
 
 // ---- the exclusive gifts (see GIFTS near the top) ----
-// What carbon-star.js and cloudburst.js are lent. Like the kit, they only draw; Cloudburst's current() is read by
+// What carbon-star.js, cloudburst.js and herman.js are lent. Like the kit, they only draw; Cloudburst's current() is read by
 // floodPush below, which is the one place a gift moves anything.
 const GIFTAPI={THREE,scene,camera,renderer,MAP,ballMesh,AW,AL,GW,GH,GD,CIRCLE:15,buildCarModel,dropModel,
   get myBody(){return myBody},get myAccent(){return myAccent},
