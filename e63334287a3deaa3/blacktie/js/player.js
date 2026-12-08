@@ -913,7 +913,7 @@
     if (d.melee) up = null;
     else if (aimingPose) up = long ? (p.stealth || (cv && p.cover.low && p.cover.peek < 0.5) ? 'crouchAim' : 'aimIdle') : 'aimPistol';
     else if (p.sprinting) up = long ? 'sprintRifle' : null;
-    else up = long ? 'holdRifle' : pistol ? 'holdPistol' : null;
+    else up = long ? 'holdRifle' : pistol && p.speed < 2.8 ? 'holdPistol' : null;   // a pistol is carried down at a run, arms pumping
     if (p.swap && !p.swap.drawn) up = null;
     a.setUpper(up, 0.18);
     // fist fight guard stance
