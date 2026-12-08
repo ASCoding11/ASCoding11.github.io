@@ -229,7 +229,16 @@
       E: P(-0.1, 0.02, 0.4, -0.6, 0.2, 0.6, 0.4, 0.1, 1, { l: [-0.3, -0.06, -0.04], f: SL, hy: 0.4, hz: 0.08, hd: 0.07 }) },
     throw: { W: P(0.3, 0.44, -0.24, 0.15, 0.55, -0.8, -0.62, -0.1, 0, { l: [-0.14, 0.14, 0.42], f: SL, hy: -0.5, hz: -0.09, hd: 0.03, rl: -0.08 }),
       M: P(0.24, 0.42, 0.2, 0, 0.5, 0.86, 0, 0.1, 0, { l: [-0.24, 0.02, 0.18], f: SL, hy: 0.1, hz: 0.05, hd: 0.06 }),
-      E: P(0.12, 0.2, 0.58, 0, -0.1, 1, 0.5, 0.26, 0, { l: [-0.3, -0.1, -0.12], f: [0.22, -0.24, 0.04], hy: 0.5, hz: 0.1, hd: 0.06, rl: 0.06 }) }
+      E: P(0.12, 0.2, 0.58, 0, -0.1, 1, 0.5, 0.26, 0, { l: [-0.3, -0.1, -0.12], f: [0.22, -0.24, 0.04], hy: 0.5, hz: 0.1, hd: 0.06, rl: 0.06 }) },
+    // a spear is thrown like a javelin: drawn back level at head height, the arm all but straight behind, the point by
+    // the ear and the other arm out at the mark, the body turned side-on and leaning back with the weight on the back
+    // foot; then hurled over the shoulder, the elbow high, the hips and shoulders turning through and the chest coming
+    // down over the front foot as the other arm pulls in. (Given as the body stands, so the shaft keeps to the line of
+    // the throw however far the shoulders turn; it leaves the hand just past the middle pose, already pointing the way
+    // it flies)
+    throwS: { W: B(0.37, 0.3, -0.53, -0.05, 0.12, 0.99, -0.8, -0.14, 0, { l: [-0.07, 0.25, 0.6], f: [0.3, -0.24, 0.05], hy: -0.65, hz: -0.11, hd: 0.06, rl: 0.12 }),
+      M: B(0.2, 0.52, 0.18, -0.03, 0.2, 0.98, -0.15, 0.1, 0, { l: [-0.2, 0.08, 0.3], f: [0.3, -0.24, 0.05], hy: -0.05, hz: 0.04, hd: 0.06, rl: -0.08, eo: 0.8 }),
+      E: B(0.06, 0.06, 0.56, -0.02, -0.15, 0.99, 0.45, 0.32, 0, { l: [-0.3, -0.2, -0.04], f: [0.3, -0.26, 0.05], hy: 0.45, hz: 0.13, hd: 0.09, rl: -0.04, eo: 0.2 }) }
   };
   // which cuts each kind of weapon makes: a light chain (press again to follow up) and a heavy one (hold)
   Rig.ATTACKS = {
@@ -245,7 +254,7 @@
     kslashR: { dm: 1, adv: 0.1, from: 'r' }, kslashL: { dm: 1, adv: 0.08, from: 'l' }, stab: { dm: 1.3, adv: 0.3, from: 'c' }, shank: { dm: 1.3, adv: 0.3, from: 'o' },
     jab: { dm: 1, adv: 0.2, from: 'c' }, jabH: { dm: 1, adv: 0.2, from: 'c' }, lunge: { dm: 1.4, adv: 0.55, from: 'c' },
     jabL: { dm: 0.9, adv: 0.1, from: 'c', snap: 3 }, cross: { dm: 1.15, adv: 0.17, from: 'c', snap: 3 }, hookL: { dm: 1.3, adv: 0.12, from: 'l', snap: 2 }, hay: { dm: 1.9, adv: 0.3, from: 'r', snap: 2 },
-    bash: { dm: 1, adv: 0.1, from: 'r' }, throw: { dm: 0, adv: 0.12 }
+    bash: { dm: 1, adv: 0.1, from: 'r' }, throw: { dm: 0, adv: 0.12 }, throwS: { dm: 0, adv: 0.16 }
   };
   // where along each weapon a second hand can hold it (metres from the weapon hand)
   const GRIP = { sword: [-0.13, -0.09], axe: [-0.28, -0.1], spear: [-0.4, 0.9] };
