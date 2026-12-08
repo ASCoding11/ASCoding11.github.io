@@ -220,15 +220,15 @@ summary{cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:upper
   .look .lc,.look .sws{grid-column:1/-1}
   .look .sws{margin:-3px 0 2px;justify-content:space-between;gap:4px}
 }
-/* short screens (a phone held sideways): tighter rows */
+/* short screens (a phone held sideways): tighter rows, and no room for the line about turning round */
 @media (max-height:500px){
   #menu.dress{padding-top:8px;padding-bottom:8px}
-  #menu.dress summary{font-size:21px;line-height:30px}
-  #btnLookDone{top:4px;min-height:30px}
-  .look{gap:4px 12px;margin:4px 0}
-  .look .ar{height:30px}
+  #menu.dress summary{font-size:21px;line-height:28px}
+  #btnLookDone{top:2px;min-height:30px}
+  .look{gap:2px 12px;margin:2px 0 6px}
+  .look .ar{height:28px}
   .look .sw{width:24px;height:24px}
-  #lookBox .note{margin:4px 0 6px;font-size:14px}
+  #lookBox .note{display:none}
 }
 .set input[type=range]{width:150px}
 .set.diff{margin:-4px 0 14px}

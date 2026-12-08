@@ -203,17 +203,19 @@
   // (-1: as the seed has it). Made up on the first visit, so everyone starts out looking like someone different.
   HK.lookOf = function (v) {
     const n = x => Number.isFinite(+x) ? Math.round(+x) : -1;
-    if (v && typeof v === 'string') { const a = v.split(','); v = { s: a[0], h: a[1], c: a[2], k: a[3], b: a[4], o: a[5], f: a[6], y: a[7] }; }
+    if (v && typeof v === 'string') { const a = v.split(','); v = { s: a[0], h: a[1], c: a[2], k: a[3], b: a[4], o: a[5], f: a[6], y: a[7], e: a[8], m: a[9] }; }
     if (!v || typeof v !== 'object' || !Number.isFinite(+v.s)) return null;
     // (f, the head shape, came later: missing, -1. y, the build, came later still: missing, 0, the broad build everyone
-    // had before, so a look saved or sent before then stays as it was)
-    return { s: Math.abs(n(v.s)) % 1e9, h: n(v.h), c: n(v.c), k: n(v.k), b: n(v.b), o: n(v.o), f: n(v.f), y: v.y == null || v.y === '' ? 0 : n(v.y) };
+    // had before, so a look saved or sent before then stays as it was. Then e, the eyes' colour: missing, -1, which is
+    // the colour the seed always gave them; and m, face marks: missing, 0, none, as everyone had before)
+    const z = x => x == null || x === '' ? 0 : n(x);
+    return { s: Math.abs(n(v.s)) % 1e9, h: n(v.h), c: n(v.c), k: n(v.k), b: n(v.b), o: n(v.o), f: n(v.f), y: z(v.y), e: n(v.e), m: z(v.m) };
   };
   HK.settings.look = HK.lookOf(HK.settings.look);
   HK.newLookSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0] % 1e9; } catch (e) { return Date.now() % 1e9; } };      // (not Math.random: tests seed that)
-  HK.LOOK_ANY = { h: -1, c: -1, k: -1, b: -1, o: -1, f: -1, y: -1 };
+  HK.LOOK_ANY = { h: -1, c: -1, k: -1, b: -1, o: -1, f: -1, y: -1, e: -1, m: -1 };
   if (!HK.settings.look) { HK.settings.look = Object.assign({ s: HK.newLookSeed() }, HK.LOOK_ANY); HK.saveSettings(); }
-  HK.lookStr = l => [l.s, l.h, l.c, l.k, l.b, l.o, l.f, l.y].join(',');
+  HK.lookStr = l => [l.s, l.h, l.c, l.k, l.b, l.o, l.f, l.y, l.e, l.m].join(',');
 
   // The closing fog, in every material that has fog: beyond the ring the arena is closing to, everything fades into
   // the mist by how far a line of sight runs outside the ring below the fog's top (ZONE_TOP m up), so from inside,

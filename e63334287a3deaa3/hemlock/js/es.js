@@ -59,6 +59,7 @@
     'Tied back': 'Recogido', 'Crest': 'Cresta', 'Swept back': 'Hacia atrás', 'Bald': 'Sin pelo',
     'No beard': 'Sin barba', 'Stubble': 'Barba de días', 'Full beard': 'Barba poblada', 'Goatee': 'Perilla',
     'Tunic': 'Túnica', 'Jerkin': 'Jubón de cuero', 'Vest': 'Chaleco',
+    'Eyes': 'Ojos', 'Face marks': 'Marcas en la cara', 'None': 'Ninguna', 'Freckles': 'Pecas', 'Scar': 'Cicatriz', 'Face paint': 'Pintura en la cara',
     'Time': 'Tiempo', 'Felled': 'Bajas', 'Hits': 'Golpes', 'Blocks': 'Bloqueos', 'Parries': 'Desvíos', 'Distance': 'Distancia', 'Meals': 'Comidas',
     'How it went': 'Cómo fue', '{name} walked out': '{name} salió del bosque', '{name} is still standing': '{name} sigue en pie', '{name} left the match': '{name} dejó la partida',
     'Watching {name} · click for the next': 'Mirando a {name} · haz clic para ver al siguiente',
