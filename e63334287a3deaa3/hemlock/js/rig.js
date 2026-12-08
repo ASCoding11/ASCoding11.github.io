@@ -285,7 +285,7 @@
     // feet (right, left), and how the body is carrying itself
     c.fp = [foot(), foot()];
     c.buckleK = 0; c.flingK = 0; c.lookYaw = 0; c.lookTo = 0; c.blinkT = 0.5 + Math.random() * 3; c.blinkS = 1; c.blinkK = 0;
-    c.alertT = 0; c.alertK = 0; c.runArmK = 0; c.gSpd = 0; c.easeK = 0; c.tallK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0; c.gKeep = false; c.pss = 0; c.pth = 0; c.accF = 0; c.accR = 0; c.leapF = -1; c.wasStand = true; c.pvy = 0; c.landK = 0; c.landT = 9;
+    c.alertT = 0; c.alertK = 0; c.runArmK = 0; c.gSpd = 0; c.easeK = 0; c.tallK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0; c.gKeep = false; c.pss = 0; c.pth = 0; c.accF = 0; c.accR = 0; c.leapF = -1; c.wasStand = true; c.airTop = null; c.landK = 0; c.landT = 9; c.hardK = 0; c.hardH = 0; c.hardDip = 0; c.hardDrop = 0; c.hardHand = 0;
     c.grip = [0, 0];          // how firmly each hand (right, left) is closed round the weapon: body.js turns the fist to suit
     c.clWas = false; c.clWasP = V(); c.outO = V(); c.outT = 9;     // (climbing out at the top: see CL.out)
   };
@@ -491,6 +491,8 @@
       if (c.clutchK > 0.4 && !fall) { if (c.clutchL) tL = H.press; else tR = H.press; }
       // (and resting on the knees, catching their breath)
       if (!fall) { const kR = c.mir ? c.kneeS : c.kneeP, kL = c.mir ? c.kneeP : c.kneeS; if (kR > 0.4 && !inR) tR = H.press; if (kL > 0.4 && !inL) tL = H.press; }
+      // (and landing hard, open, the fingers to the ground)
+      if ((c.plantP || c.plantS) && !fall) { const pR = c.mir ? c.plantS : c.plantP, pL = c.mir ? c.plantP : c.plantS; if (pR > 0.3 && !inR) tR = H.open; if (pL > 0.3 && !inL) tL = H.open; }
       // (and taking the next arrow: open to let go and reach for it, pinching it from the quiver to the string)
       if (inL && cls === 'bow') tR = c.bowK > 0.6 || c.rlP < BOW_NOCK ? (c.rlP < 0.47 ? H.open : c.rlP < BOW_NOCK && c.arrowsN > 0 ? H.hold : H.hook) : free;
       if (a.type === 'throw' && a.t > (a.w || 0) && !c.item) tR = H.open;
@@ -642,6 +644,19 @@
   function spearRest(c, right, out) {
     out.copy(right ? c.J.knR : c.J.knL).addScaledVector(R, right ? 0.13 : -0.13).addScaledVector(F, 0.05);
     out.y = HK.World.support(out.x, out.z, c.pos.y + 0.3) + 0.73;
+    return out;
+  }
+  // ---- a hard landing ----
+  // Coming down fast (from LAND.v0 m/s, the whole of it from v1: a drop of about 2 to 4 m, off a tree's limb or a crag),
+  // the landing goes deep (c.hardK, worked out from how far they fell, so every browser sees it): down into a crouch
+  // in LAND.down seconds, the hips dropping (drop) and going back (back), the pelvis and chest tipping forward over the
+  // knees (tilt, lean), the head up (head); held until hold, and up again by up. A free hand goes down to the ground in
+  // front and to its side, the fingers touching it (plantAt; c.hardH, none landing at a run). Landing at a run it is
+  // shallower, and moving off or acting cuts it short. The camera dips with the hips (c.hardDrop, main.js)
+  const LAND = Rig.LAND = { v0: 8, v1: 12, drop: 0.42, back: 0.1, tilt: 0.4, lean: 0.55, head: 0.4, down: 0.08, hold: 0.2, up: 0.75 };
+  function plantAt(c, right, out) {
+    out.copy(c.pos).addScaledVector(F, 0.4).addScaledVector(R, right ? 0.26 : -0.26);
+    out.y = HK.World.support(out.x, out.z, c.pos.y + 0.3) + 0.17;
     return out;
   }
   // ---- a death fall ----
@@ -864,7 +879,7 @@
     else if (c.sleeping) op = 0.14;
     else {
       const pain = c.painT > 0 ? Math.min(1, c.painT / 0.5) : 0, puff = Math.max(clamp((30 - c.stam) / 30, 0, 1), c.windK || 0, 0.7 * smooth(0.55, 1, c.runAmt), 0.6 * c.hurtK);
-      wn = Math.max(pain, 0.32 * c.hurtK, c.burnT > 0 || c.poison ? 0.6 : 0, c.climb ? 0.3 : 0, a.type === 'guard' ? 0.3 : 0, a.type === 'draw' ? 0.45 : 0, Rig.wraps(a) ? 0.4 : 0);
+      wn = Math.max(pain, 0.32 * c.hurtK, 0.6 * (c.hardDip || 0), c.burnT > 0 || c.poison ? 0.6 : 0, c.climb ? 0.3 : 0, a.type === 'guard' ? 0.3 : 0, a.type === 'draw' ? 0.45 : 0, Rig.wraps(a) ? 0.4 : 0);
       op = Math.max(0.45 * pain, puff * (0.3 + 0.14 * Math.sin(c.animT * 6.5)));
       if (a.type === 'attack' && a.w != null) {
         if (a.t < a.w) { if (a.heavy || a.held) wn = Math.max(wn, 0.7 * smooth(0, 0.25, a.t)); }
@@ -979,7 +994,7 @@
       dSl = df.gk * Math.atan2(Wd.support(hx + F.x * dd, hz + F.z * dd, c.pos.y + 0.4) - gH, 0.9);
       dGy = lerp(c.pos.y, gH, (dF ? df.b : df.a) * df.gk);
     }
-    const tilt = (seat ? 1.48 * backK - dSl * backK : dF ? dSl * df.b - 0.12 * df.a * (1 - df.b) - dPh : c.lieK * 1.48 * c.lieSide) - c.swimK * (0.3 + 0.92 * c.swimMv) - WIND.tilt * (c.windK || 0);
+    const tilt = (seat ? 1.48 * backK - dSl * backK : dF ? dSl * df.b - 0.12 * df.a * (1 - df.b) - dPh : c.lieK * 1.48 * c.lieSide) - c.swimK * (0.3 + 0.92 * c.swimMv) - WIND.tilt * (c.windK || 0) - LAND.tilt * (c.hardDip || 0);
     const ct = Math.cos(tilt), st = Math.sin(tilt);
     Ub.set(0, ct, 0).addScaledVector(F, -st);
     Fb.copy(F).multiplyScalar(ct); Fb.y += st;
@@ -1209,7 +1224,7 @@
     // catching their breath (WIND): it comes on over a second once they stand still, and goes slowly as the breath comes
     // back; moving, acting, on guard or wary, they straighten up at once
     const wind = c.windOn && !c.sprinting && stand && pw > 0.9 && c.stillT > 0.3 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow && a.type === 'idle';
-    c.windK = damp(c.windK || 0, wind ? 1 : 0, wind ? 3 : c.windOn || c.stillT < 0.3 ? 10 : 2.2, dt);
+    c.windK = c.alive ? damp(c.windK || 0, wind ? 1 : 0, wind ? 3 : c.windOn || c.stillT < 0.3 ? 10 : 2.2, dt) : 0;
     const legX = (D.TH + D.SHIN) * (0.985 + 0.014 * c.tallK), legX2 = legX * legX;
     let ws = 0;
     if (c.easeK > 0.001) { const wt = c.animT * 0.33; ws = c.easeK * lerp(Math.tanh(2.4 * (Math.sin(wt) + 0.6 * Math.sin(wt * 2.37 + 1.7))), -c.hurtS, c.hurtK); }
@@ -1225,11 +1240,27 @@
     // the foot that is down)
     // landing from a jump or a fall the knees give, more the faster they came down: down in a few hundredths of a second
     // and back up over a third of one
-    if (stand && !c.wasStand) { c.landK = clamp((-c.pvy - 2) / 6, 0, 1); c.landT = 0; }
-    c.wasStand = stand; c.pvy = c.vel.y; c.landT += dt;
+    // (how hard: from how far they came down since the top of the jump or the drop, airTop, which for someone simulated
+    // elsewhere is steadier than a speed worked out from positions that come in ten times a second; and for them, once
+    // they are down on the ground where they are drawn, which can be a moment after the flag says so)
+    const landed = stand && (c.owned || c.pos.y - W.support(c.pos.x, c.pos.z, c.pos.y + 0.3) < 0.1);
+    if (c.airTop == null || c.climb || c.swimK > 0.3) c.airTop = c.pos.y;
+    else if (!landed) c.airTop = Math.max(c.airTop, c.pos.y);
+    if (landed && !c.wasStand) {
+      const v = Math.sqrt(2 * HK.TUNING.GRAVITY * Math.max(0, c.airTop - c.pos.y)), hs = Math.hypot(c.vel.x, c.vel.z);
+      c.landK = clamp((v - 2) / 6, 0, 1); c.landT = 0;
+      c.hardK = clamp((v - LAND.v0) / (LAND.v1 - LAND.v0), 0, 1) * lerp(1, 0.3, smooth(2.5, 6, hs)); c.hardH = 1 - smooth(1.5, 3, hs);
+    }
+    if (landed) c.airTop = c.pos.y;
+    c.wasStand = landed; c.landT += dt;
     const landDip = c.landK * (c.landT < 0.06 ? c.landT / 0.06 : 1 - smooth(0.06, 0.4, c.landT));
-    let hipH = D.HIP - 0.09 * landDip - WIND.drop * c.windK + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * (jg * (0.05 + 0.01 * run) * (0.4 - gComp) - (1 - jg) * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK - 0.05 * Math.max(0, jolt) * jW[3] - c.hurtK * (0.012 + 0.045 * mv * limpD * (1 - pw)) * (1 - bodyMode);
-    const hipH0 = hipH, hz = up[HZ] * c.standK - WIND.back * c.windK, hpx = c.pos.x + F.x * hz + R.x * 0.035 * ws, hpz = c.pos.z + F.z * hz + R.z * 0.035 * ws;
+    // (a hard landing, LAND: cut short by moving off or acting once the knees have taken it)
+    if (c.hardK > 0 && c.landT > LAND.down && (mv > 0.3 || a.type !== 'idle' || c.combatK > 0.3)) c.hardK = damp(c.hardK, 0, 8, dt);
+    const hardDip = stand && c.hardK > 0.001 ? c.hardK * (c.landT < LAND.down ? smooth(0, LAND.down, c.landT) : 1 - smooth(LAND.hold, LAND.up, c.landT)) : 0;
+    c.hardDip = hardDip; c.hardDrop = LAND.drop * hardDip;
+    c.hardHand = hardDip * (c.hardH || 0) * smooth(0.02, 0.09, c.landT) * (1 - smooth(LAND.hold, LAND.hold + 0.3, c.landT));
+    let hipH = D.HIP - 0.09 * landDip - LAND.drop * hardDip - WIND.drop * c.windK + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * (jg * (0.05 + 0.01 * run) * (0.4 - gComp) - (1 - jg) * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK - 0.05 * Math.max(0, jolt) * jW[3] - c.hurtK * (0.012 + 0.045 * mv * limpD * (1 - pw)) * (1 - bodyMode);
+    const hipH0 = hipH, hz = up[HZ] * c.standK - WIND.back * c.windK - LAND.back * hardDip, hpx = c.pos.x + F.x * hz + R.x * 0.035 * ws, hpz = c.pos.z + F.z * hz + R.z * 0.035 * ws;
     if (c.standK > 0.5) for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, ft = i ? J.ftL : J.ftR, ddx = ft.x - (hpx + R.x * s * D.HIPW), ddz = ft.z - (hpz + R.z * s * D.HIPW);
       const lim = ft.y - c.pos.y + 0.04 - s * tip + Math.sqrt(Math.max(0.09, legX2 - ddx * ddx - ddz * ddz));
@@ -1317,7 +1348,7 @@
       c.pss = ss; c.pth = th;
       c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
     }
-    let lean = up[LN] + WIND.lean * c.windK + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK) + 0.1 * c.hurtK * (1 - 0.6 * c.combatK) * (1 - bodyMode) + 0.45 * Math.sin(Math.PI * sitK) * (1 - backK);
+    let lean = up[LN] + WIND.lean * c.windK + LAND.lean * hardDip + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK) + 0.1 * c.hurtK * (1 - 0.6 * c.combatK) * (1 - bodyMode) + 0.45 * Math.sin(Math.PI * sitK) * (1 - backK);
     let tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + (-Math.sin(c.gait) * (0.05 + 0.05 * jg) * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK)) * (1 - c.swimK) + 0.3 * c.swimK * c.swimMv * Math.sin(c.swimPh - 0.314);
     let rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1) - jolt * 0.14 * jW[0] * c.flinchSide + c.hurtS * 0.08 * c.hurtK * mv * limpD * (1 - pw) * (1 - bodyMode);
     if (df.on) {
@@ -1353,7 +1384,7 @@
     // (swimming along, the neck arches back to keep the chin out of the water)
     if (c.swimK > 0.01) J.neck.addScaledVector(U, 0.06 * c.swimK * c.swimMv);
     // head: follows where the character is looking (and snaps back from a blow)
-    const hp = df.on ? df.hp + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF : (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK - 0.13 * c.hurtK * (1 - c.combatK) + c.windK * (WIND.head + 0.05 * br) + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
+    const hp = df.on ? df.hp + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF : (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK - 0.13 * c.hurtK * (1 - c.combatK) + c.windK * (WIND.head + 0.05 * br) + LAND.head * (c.hardDip || 0) + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
     const hyw = df.on ? df.hy + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide : (c.lookYaw + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide) * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
     if (Math.abs(hyw) > 0.002) {
@@ -1373,7 +1404,7 @@
     const du2 = up[DU] * cp + up[DF] * sp, df2 = up[DF] * cp - up[DU] * sp;
     // the leading hand is the right one, except for a blow thrown with the left
     crP.copy(cr).multiplyScalar(m);
-    c.kneeP = c.kneeS = 0;
+    c.kneeP = c.kneeS = c.plantP = c.plantS = 0;
     const shP = m > 0 ? J.shR : J.shL, elP = m > 0 ? J.elR : J.elL, haP = m > 0 ? J.haR : J.haL, shS = m > 0 ? J.shL : J.shR, elS = m > 0 ? J.elL : J.elR, haS = m > 0 ? J.haL : J.haR;
     // arms swing against the legs (aS: how far forward an arm has swung, -1 to 1); walking nearly straight, the elbows a
     // little bent and the hand coming up a little as it swings forward. Running each arm swings from the shoulder with
@@ -1492,6 +1523,10 @@
       const wkP = c.item ? 0 : c.windK * (1 - limp);
       if (wkP > 0.001) { hand.lerp(kneeAt(c, m > 0, t2), wkP); pole.lerp(kneePole(m > 0, t2), wkP); }
       else if (cls === 'spear' && c.windK > 0.001) { hand.lerp(spearRest(c, m > 0, t2), c.windK); pole.lerp(kneePole(m > 0, t2), c.windK); }
+      // (landing hard, an empty hand goes down to the ground too)
+      const hlP = c.item ? 0 : (c.hardHand || 0) * (1 - limp);
+      if (hlP > 0.001) { hand.lerp(plantAt(c, m > 0, t2), hlP); pole.lerp(kneePole(m > 0, t2), hlP); }
+      c.plantP = hlP;
       c.kneeP = wkP;
       if (df.on) deadArm(c, df, 1, shP, crP, cu, cf, hand, pole);
       if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, m, shP, _swT, _swP); hand.lerp(_swT, k); pole.lerp(_swP, k); }
@@ -1522,14 +1557,16 @@
         wp.pos.copy(haP);
         if (cls === 'fist') wp.dir.subVectors(haP, elP).normalize(); else wp.dir.copy(dirW);
         // (catching their breath, the weapon's point rests on the ground in front, or hangs down toward it if it is too
-        // short to reach: not straight down into the ground as the chest leans over; a spear stands upright)
-        if (c.windK > 0.01 && cls !== 'fist' && cls !== 'bow' && cls !== 'item') {
+        // short to reach: not straight down into the ground as the chest leans over; a spear stands upright; and the
+        // same for a moment landing hard)
+        const rk = Math.max(c.windK, cls === 'spear' ? 0 : c.hardDip || 0);
+        if (rk > 0.01 && cls !== 'fist' && cls !== 'bow' && cls !== 'item') {
           if (cls === 'spear') t1.copy(U).addScaledVector(F, 0.1).addScaledVector(R, 0.06 * m);
           else {
             const L = def.b[1], h = Math.max(0.05, haP.y - W.support(haP.x, haP.z, haP.y)), on = L > h;
             t1.copy(F).multiplyScalar(on ? Math.sqrt(L * L - h * h) : 0.35 * L).addScaledVector(R, 0.08 * m).addScaledVector(U, on ? -h : -0.94 * L);
           }
-          wp.dir.lerp(t1.normalize(), c.windK).normalize();
+          wp.dir.lerp(t1.normalize(), rk).normalize();
         }
       }
       // which way the edge faces: down the swing, or sideways for horizontal cuts
@@ -1601,6 +1638,9 @@
       const wkS = cls === 'bow' ? 0 : c.windK * (1 - lg) * (1 - hk) * (1 - c.eatLK) * (1 - c.sheathK) * (c.pickL ? 1 - c.pickK : 1);
       if (wkS > 0.001) t3.lerp(kneeAt(c, m < 0, t2), wkS);
       c.kneeS = wkS;
+      const hlS = cls === 'bow' ? 0 : (c.hardHand || 0) * (1 - lg) * (1 - hk) * (1 - c.eatLK) * (1 - c.sheathK) * (1 - c.climbK);
+      if (hlS > 0.001) t3.lerp(plantAt(c, m < 0, t2), hlS);
+      c.plantS = hlS;
       const limpL = sleeper ? smooth(0.35, 0.9, backK) : smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9)), pkL = sleeper ? smooth(0.3, 0.75, sitK) * (1 - limpL) : 0;
       if (pkL > 0.001) { seatHand(c, -m, t2); t3.lerp(t2, pkL); }
       c.seatK = Math.max(pkL, c.seatK || 0);
@@ -1614,6 +1654,7 @@
       pole.copy(crP).multiplyScalar(-0.3 * tuck).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
       if (hk > 0.001) pole.lerp(t2.copy(crP).multiplyScalar(-HU.px).addScaledVector(cf, HU.pz).addScaledVector(cu, HU.py), hk);
       if (wkS > 0.001) pole.lerp(kneePole(m < 0, t2), wkS);
+      if (hlS > 0.001) pole.lerp(kneePole(m < 0, t2), hlS);
       if (c.eatLK > 0.001) pole.lerp(upPole(crP, cu, cf, -1, c.wrapK), c.eatLK);
       if (pkL > 0.001) pole.lerp(t2.copy(F).multiplyScalar(-0.8).addScaledVector(cr, -0.3 * m).addScaledVector(U, -0.2), pkL);
       if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, -m, shS, _swT, _swP); t3.lerp(_swT, k); pole.lerp(_swP, k); }
