@@ -25,7 +25,7 @@
   const D = Rig.DIM = { HIP: 0.985, SPINE: 0.31, SH_UP: 0.2, SH_W: 0.185, NECK: 0.27, HEAD: 0.125, UA: 0.285, FA: 0.265, TH: 0.445, SHIN: 0.44, HIPW: 0.095, ANKLE: 0.07 };
   const ARM = (D.UA + D.FA) * 0.985;
   // ---- what the numbers of a pose are
-  const NP = Rig.NP = 21;
+  const NP = Rig.NP = 22;
   const HR = 0, HU = 1, HF = 2,       // weapon hand: right, up, forward
     DR = 3, DU = 4, DF = 5,           // which way the blade points
     TW = 6, LN = 7, ED = 8,           // chest twist (+ to the left), forward lean, which way the edge faces (0 down the swing, +-1 sideways)
@@ -33,9 +33,10 @@
     LG = 12, GS = 13,                 // 1 = the other hand is on the weapon, GS metres along it from the weapon hand
     HY = 14, HZ = 15, HD = 16,        // pelvis: turned (+ to the left), shifted forward, dropped
     FL = 17, FR = 18, SW = 19,        // feet: how far forward the left and the right want to be, and how much wider apart
-    RL = 20;                          // chest tipped sideways (+ to the right)
+    RL = 20,                          // chest tipped sideways (+ to the right)
+    EO = 21;                          // weapon arm's elbow: 0 down and back as usual, 1 out to the side at shoulder height (a hook)
   // x (optional): l = [right, up, forward] the free hand; g = other hand on the weapon, that far along it;
-  // hy, hz, hd = pelvis; f = [left foot forward, right foot forward, extra half width]; rl = tip
+  // hy, hz, hd = pelvis; f = [left foot forward, right foot forward, extra half width]; rl = tip; eo = elbow out
   const P = (hr, hu, hf, dr, du, df, tw, ln, e, x) => {
     const p = new Float64Array(NP);
     p[HR] = hr; p[HU] = hu; p[HF] = hf; p[DR] = dr; p[DU] = du; p[DF] = df; p[TW] = tw || 0; p[LN] = ln || 0; p[ED] = e || 0;
@@ -43,7 +44,7 @@
     if (x) {
       if (x.l) { p[LR] = x.l[0]; p[LU] = x.l[1]; p[LF] = x.l[2]; }
       if (x.g != null) { p[LG] = 1; p[GS] = x.g; }
-      p[HY] = x.hy || 0; p[HZ] = x.hz || 0; p[HD] = x.hd || 0; p[RL] = x.rl || 0;
+      p[HY] = x.hy || 0; p[HZ] = x.hz || 0; p[HD] = x.hd || 0; p[RL] = x.rl || 0; p[EO] = x.eo || 0;
       if (x.f) { p[FL] = x.f[0]; p[FR] = x.f[1]; p[SW] = x.f[2] || 0; }
     }
     return p;
@@ -164,17 +165,17 @@
       E: B(0.0, 0.04, 0.4, 0, 0.06, 1, -0.2, 0.34, 0, { g: 0.12, f: [0.24, -0.5, 0.03], hy: -0.05, hz: 0.12, hd: 0.08 }) },
     // fists: a jab with the leading hand, a straight right behind it, a hook, and a big swing
     jabL: { mir: 1, W: B(0.11, 0.17, 0.26, 0, 0.3, 1, 0.3, 0.12, 0, { l: [-0.17, 0.15, 0.14], f: SR, hy: 0.3, hd: 0.05 }),
-      M: B(0.05, 0.18, 0.46, 0, 0.3, 1, 0.45, 0.13, 0, { l: [-0.17, 0.15, 0.14], f: SR, hy: 0.35, hz: 0.03, hd: 0.05 }),
-      E: B(0.0, 0.19, 0.62, 0, 0.3, 1, 0.6, 0.15, 0, { l: [-0.16, 0.15, 0.14], f: SR, hy: 0.4, hz: 0.07, hd: 0.06 }) },
+      M: B(0.05, 0.18, 0.46, 0, 0.3, 1, 0.45, 0.19, 0, { l: [-0.17, 0.15, 0.14], f: SR, hy: 0.35, hz: 0.04, hd: 0.05, rl: -0.03 }),
+      E: B(0.0, 0.19, 0.62, 0, 0.3, 1, 0.6, 0.25, 0, { l: [-0.16, 0.15, 0.14], f: SR, hy: 0.4, hz: 0.08, hd: 0.07, rl: -0.06 }) },
     cross: { W: B(0.2, 0.15, 0.06, 0, 0.3, 1, -0.55, 0.08, 0, { l: [0.0, 0.17, 0.34], f: SL, hy: -0.4, hz: -0.03, hd: 0.05 }),
-      M: B(0.1, 0.17, 0.36, 0, 0.3, 1, 0.05, 0.12, 0, { l: [-0.1, 0.16, 0.26], f: SL, hy: 0.05, hz: 0.04, hd: 0.07 }),
-      E: B(0.0, 0.19, 0.63, 0, 0.3, 1, 0.6, 0.17, 0, { l: [-0.15, 0.15, 0.17], f: [0.17, -0.3, 0.03], hy: 0.45, hz: 0.08, hd: 0.05 }) },
-    hookL: { mir: 1, W: P(0.38, 0.14, 0.04, 0.5, 0.2, 0.6, -0.35, 0.02, 1, { l: [-0.13, 0.15, 0.2], f: SR, hy: -0.1, hd: 0.06, rl: -0.06 }),
-      M: P(0.26, 0.15, 0.42, -0.3, 0.1, 0.9, 0.15, 0.06, 1, { l: [-0.13, 0.15, 0.19], f: SR, hy: 0.3, hz: 0.03, hd: 0.07 }),
-      E: P(-0.14, 0.13, 0.38, -0.9, 0.05, 0.3, 0.62, 0.1, 1, { l: [-0.14, 0.14, 0.18], f: SR, hy: 0.6, hz: 0.05, hd: 0.07, rl: 0.08 }) },
-    hay: { W: P(0.44, 0.2, -0.14, 0.6, 0.3, 0.3, -0.7, -0.05, 1, { l: [-0.14, 0.16, 0.36], f: SL, hy: -0.5, hz: -0.08, hd: 0.03, rl: -0.12 }),
-      M: P(0.28, 0.2, 0.46, -0.3, 0.1, 0.9, 0, 0.08, 1, { l: [-0.2, 0.1, 0.2], f: SL, hy: 0.1, hz: 0.05, hd: 0.08 }),
-      E: P(-0.18, 0.08, 0.42, -0.9, 0, 0.3, 0.62, 0.18, 1, { l: [-0.26, 0.02, 0.0], f: [-0.16, 0.16, 0.05], hy: 0.6, hz: 0.1, hd: 0.08, rl: 0.14 }) },
+      M: B(0.1, 0.17, 0.36, 0, 0.3, 1, 0.05, 0.16, 0, { l: [-0.1, 0.16, 0.26], f: SL, hy: 0.05, hz: 0.05, hd: 0.07 }),
+      E: B(0.0, 0.19, 0.63, 0, 0.3, 1, 0.6, 0.26, 0, { l: [-0.15, 0.15, 0.17], f: [0.17, -0.3, 0.03], hy: 0.45, hz: 0.1, hd: 0.07, rl: -0.05 }) },
+    hookL: { mir: 1, W: P(0.36, 0.17, 0.1, 0.5, 0.2, 0.6, -0.35, 0.04, 1, { l: [-0.13, 0.15, 0.2], f: SR, hy: -0.1, hd: 0.07, rl: -0.06, eo: 0.6 }),
+      M: P(0.21, 0.19, 0.4, -0.3, 0.1, 0.9, 0.15, 0.08, 1, { l: [-0.13, 0.15, 0.19], f: SR, hy: 0.3, hz: 0.04, hd: 0.08, eo: 1 }),
+      E: P(-0.05, 0.18, 0.37, -0.9, 0.05, 0.3, 0.62, 0.14, 1, { l: [-0.14, 0.14, 0.18], f: SR, hy: 0.6, hz: 0.07, hd: 0.08, rl: 0.08, eo: 1 }) },
+    hay: { W: P(0.44, 0.2, -0.14, 0.6, 0.3, 0.3, -0.7, -0.05, 1, { l: [-0.14, 0.16, 0.36], f: SL, hy: -0.5, hz: -0.08, hd: 0.03, rl: -0.12, eo: 0.5 }),
+      M: P(0.28, 0.2, 0.46, -0.3, 0.1, 0.9, 0, 0.08, 1, { l: [-0.16, 0.14, 0.24], f: SL, hy: 0.1, hz: 0.05, hd: 0.08, eo: 1 }),
+      E: P(-0.18, 0.1, 0.42, -0.9, 0, 0.3, 0.62, 0.18, 1, { l: [-0.2, 0.1, 0.14], f: [-0.16, 0.16, 0.05], hy: 0.6, hz: 0.1, hd: 0.08, rl: 0.14, eo: 0.7 }) },
     // the bow as a club
     bash: { W: P(0.34, 0.2, 0.0, 0.4, 0.7, -0.3, -0.4, 0, 1, { l: [-0.16, 0.08, 0.32], f: SL, hy: -0.35, hz: -0.04, hd: 0.04 }),
       M: P(0.2, 0.12, 0.48, 0, 0.4, 0.9, 0, 0.05, 1, { l: [-0.24, 0.0, 0.14], f: SL, hy: 0.05, hz: 0.04, hd: 0.07 }),
@@ -196,7 +197,7 @@
     diagR: { dm: 1, adv: 0.14, from: 'r' }, diagL: { dm: 1, adv: 0.1, from: 'l' }, chop: { dm: 1.15, adv: 0.24, from: 'o' },
     kslashR: { dm: 1, adv: 0.1, from: 'r' }, kslashL: { dm: 1, adv: 0.08, from: 'l' }, stab: { dm: 1.3, adv: 0.3, from: 'c' }, shank: { dm: 1.3, adv: 0.3, from: 'o' },
     jab: { dm: 1, adv: 0.2, from: 'c' }, jabH: { dm: 1, adv: 0.2, from: 'c' }, lunge: { dm: 1.4, adv: 0.55, from: 'c' },
-    jabL: { dm: 0.9, adv: 0.1, from: 'c' }, cross: { dm: 1.15, adv: 0.17, from: 'c' }, hookL: { dm: 1.3, adv: 0.12, from: 'l' }, hay: { dm: 1.9, adv: 0.3, from: 'r' },
+    jabL: { dm: 0.9, adv: 0.1, from: 'c', snap: 3 }, cross: { dm: 1.15, adv: 0.17, from: 'c', snap: 3 }, hookL: { dm: 1.3, adv: 0.12, from: 'l', snap: 2 }, hay: { dm: 1.9, adv: 0.3, from: 'r', snap: 2 },
     bash: { dm: 1, adv: 0.1, from: 'r' }, throw: { dm: 0, adv: 0.12 }
   };
   // where along each weapon a second hand can hold it (metres from the weapon hand)
@@ -255,7 +256,11 @@
       const cl = CLIPS[a.clip], t = a.t;
       if (t < a.w) mix(a.from, cl.W, HK.easeOut(t / a.w), out);
       else if (t < a.w + a.r) { let u = (t - a.w) / a.r; u = u * 0.6 + u * u * (3 - 2 * u) * 0.4; lagr(cl.W, cl.M, cl.E, u, out); }
-      else mix(cl.E, idle, HK.easeInOut((t - a.w - a.r) / a.rc), out);
+      else {
+        // back to the stance: a punch snaps back as fast as it went out (snap: how sharply), a weapon comes round
+        const k = Math.min(1, (t - a.w - a.r) / a.rc), sn = (Rig.CLIP_INFO[a.clip] || 0).snap;
+        mix(cl.E, idle, sn ? 1 - Math.pow(1 - k, sn) : HK.easeInOut(k), out);
+      }
       return true;
     }
     if (a.type === 'recoil') {
@@ -341,7 +346,7 @@
 
   // where a handle lies across a hand (body.js's SEAT, in hand units), from the hand's joint: the hand turns about its
   // forearm (GD, from the elbow) so the handle (dir) runs through the fist, as body.js's grip() turns it
-  const _s0 = V(), _s1 = V(), _s2 = V(), _up = V();
+  const _s0 = V(), _s1 = V(), _s2 = V(), _up = V(), _eo = V();
   // where an elbow is pushed to with the hand up at the mouth (s: 1 the leading arm, -1 the other), or with w = 1
   // reaching across the body to the other arm
   const upPole = (crP, cu, cf, s, w) => _up.copy(crP).multiplyScalar(s * (0.2 + 0.3 * w)).addScaledVector(cu, -0.9 + 0.4 * w).addScaledVector(cf, 0.35 + 0.35 * w);
@@ -895,6 +900,8 @@
       // bringing something up to the mouth, or reaching across to wind a bandage round the other arm: the elbow comes
       // down and round in front, not back into the chest
       if (c.upRK > 0.001) pole.lerp(upPole(crP, cu, cf, 1, c.wrapK), c.upRK);
+      // a hook or a swinging punch: the elbow up and out, the upper arm level with the shoulder
+      if (up[EO] > 0.001) pole.lerp(_eo.copy(crP).addScaledVector(cu, 0.25).addScaledVector(cf, -0.3), clamp(up[EO], 0, 1));
       const limp = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
       if (limp > 0) { t2.copy(shP).addScaledVector(crP, ar).addScaledVector(cu, au).addScaledVector(cf, af); hand.lerp(t2, limp); }
       if (c.swimK > 0.3) { const s = Math.sin(c.animT * 4.2); hand.copy(shP).addScaledVector(cu, 0.3 + 0.2 * s).addScaledVector(crP, 0.12 + 0.1 * Math.cos(c.animT * 4.2)).addScaledVector(cf, 0.12); }
