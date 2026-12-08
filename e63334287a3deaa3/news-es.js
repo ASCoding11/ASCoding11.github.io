@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The ASCoding logo is on the site": "El logo de ASCoding llega al sitio",
+    "Website": "Sitio web",
+    "The ASCoding logo, the tiger and the phoenix with the AS, now stands big beside the name at the top of the home page, and above it on a phone.": "El logo de ASCoding, el tigre y el fénix con las letras AS, ahora aparece en grande junto al nombre en la parte de arriba de la página de inicio, y encima del nombre en el teléfono.",
+    "It's also in the top bar of the home page and the site's other pages, in place of the little ring.": "También está en la barra de arriba de la página de inicio y de las demás páginas del sitio, en lugar del pequeño círculo.",
+    "There are two versions: white letters on the dark pages, and black letters when you pick Light in the theme switch.": "Hay dos versiones: letras blancas en las páginas oscuras y letras negras cuando eliges Light en el selector de tema.",
     "The home page loads faster": "La página de inicio carga más rápido",
     "Website": "Sitio web",
     "The wind animation at the top of the home page and its three shapes now show up within a second or two, instead of waiting for every picture further down the page, which could take 10 seconds on a slow connection.": "La animación de viento de la parte de arriba de la página de inicio y sus tres figuras ahora aparecen en uno o dos segundos, en vez de esperar a todas las imágenes de más abajo, lo que podía tardar 10 segundos con una conexión lenta.",

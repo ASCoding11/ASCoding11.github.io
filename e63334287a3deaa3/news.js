@@ -94,6 +94,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-08', version: '2.39', title: 'The ASCoding logo is on the site', kind: 'feature',
+     tags: ['Website'], items: [
+      'The ASCoding logo, the tiger and the phoenix with the AS, now stands big beside the name at the top of the home page, and above it on a phone.',
+      'It\'s also in the top bar of the home page and the site\'s other pages, in place of the little ring.',
+      'There are two versions: white letters on the dark pages, and black letters when you pick Light in the theme switch.']},
     {date: '2026-12-08', version: '2.38.3', title: 'The home page loads faster', kind: 'fix',
      tags: ['Website'], items: [
       'The wind animation at the top of the home page and its three shapes now show up within a second or two, instead of waiting for every picture further down the page, which could take 10 seconds on a slow connection.',
