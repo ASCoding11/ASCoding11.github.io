@@ -492,6 +492,8 @@
       // (and resting on the knees, catching their breath)
       if (!fall) { const kR = c.mir ? c.kneeS : c.kneeP, kL = c.mir ? c.kneeP : c.kneeS; if (kR > 0.4 && !inR) tR = H.press; if (kL > 0.4 && !inL) tL = H.press; }
       // (and landing hard, open, the fingers to the ground)
+      // (and clenched, celebrating a win)
+      if (c.winUp > 0.3 && !fall) { if (!inR) tR = H.fist; if (!inL) tL = H.fist; }
       if ((c.plantP || c.plantS) && !fall) { const pR = c.mir ? c.plantS : c.plantP, pL = c.mir ? c.plantP : c.plantS; if (pR > 0.3 && !inR) tR = H.open; if (pL > 0.3 && !inL) tL = H.open; }
       // (and taking the next arrow: open to let go and reach for it, pinching it from the quiver to the string)
       if (inL && cls === 'bow') tR = c.bowK > 0.6 || c.rlP < BOW_NOCK ? (c.rlP < 0.47 ? H.open : c.rlP < BOW_NOCK && c.arrowsN > 0 ? H.hold : H.hook) : free;
@@ -658,6 +660,37 @@
     out.copy(c.pos).addScaledVector(F, 0.4).addScaledVector(R, right ? 0.26 : -0.26);
     out.y = HK.World.support(out.x, out.z, c.pos.y + 0.3) + 0.17;
     return out;
+  }
+  // ---- the last one standing ----
+  // Once the match is won (HK.Match's phase 'end' and winner), the winner, standing and doing nothing else, waits a beat
+  // (WIN.wait seconds) and then throws their weapon up over their head with a shout (in WIN.up seconds), the other hand
+  // a clenched fist at the shoulder (empty-handed, both fists go up), the chest out and the head back to look up at it;
+  // they pump it twice (pump, each pumpD long) and bring it down again from down to end, then stand at ease (and catch
+  // their breath if they are winded). c.winS: seconds since they won; c.winT: how far into the celebration (-1 until
+  // it starts: it waits for a swing to finish or a landing to settle); c.winK: how much of it shows (moving cuts it
+  // off, and it doesn't come back once it is over); c.winUp: how far up the arm is. Every browser knows who won, so
+  // nothing about it is sent. (main.js holds the winner still and swings the camera round in front of them.)
+  const WIN = Rig.WIN = { wait: 0.5, up: 0.3, pump: [0.95, 1.45], pumpD: 0.26, down: 2.25, end: 2.9, head: 0.4 };
+  const WSTAND = [0.03, -0.03, 0.09];
+  const WIN_P = {
+    fist: P(0.26, 0.6, 0.12, 0, 1, 0.1, 0, -0.1, 0, { l: [-0.26, 0.6, 0.12], f: WSTAND }),
+    knife: P(0.27, 0.6, 0.14, 0.12, 0.96, 0.22, 0, -0.1, 0, { l: [-0.27, 0.14, 0.2], f: WSTAND }),
+    sword: P(0.27, 0.6, 0.14, 0.12, 0.96, 0.22, 0, -0.1, 0, { l: [-0.27, 0.14, 0.2], f: WSTAND }),
+    axe: P(0.27, 0.6, 0.14, 0.12, 0.96, 0.22, 0, -0.1, 0, { l: [-0.27, 0.14, 0.2], f: WSTAND }),
+    spear: P(0.27, 0.57, 0.14, 0.06, 0.99, 0.12, 0, -0.1, 0, { l: [-0.27, 0.14, 0.2], f: WSTAND }),
+    bow: P(0.27, 0.58, 0.14, 0.12, 0.96, 0.22, 0, -0.1, 0, { l: [-0.27, 0.14, 0.2], f: WSTAND }),
+    item: P(0.22, -0.2, 0.2, 0, 1, 0.1, 0, -0.1, 0, { l: [-0.26, 0.6, 0.12], f: WSTAND })
+  };
+  const winP = new Float64Array(NP);
+  function winPose(c, cls, rest) {
+    const t = c.winT, w = c.winUp;
+    mix(rest, WIN_P[cls] || WIN_P.item, w, winP);
+    // each pump: the raised hand (both, empty-handed) dips and thrusts back up
+    let pu = 0;
+    for (const p of WIN.pump) { const u = (t - p) / WIN.pumpD; if (u > 0 && u < 1) pu = Math.sin(Math.PI * u); }
+    if (cls !== 'item') winP[HU] -= 0.08 * pu * w;
+    if (cls === 'fist' || cls === 'item') winP[LU] -= 0.08 * pu * w;
+    return winP;
   }
   // ---- a death fall ----
   // Struck down on their feet (not sitting or lying already: they slump back where they are, diedSat), a contender doesn't
@@ -842,11 +875,22 @@
     }
     const sy = Math.sin(c.yaw), cy = Math.cos(c.yaw);
     F.set(sy, 0, cy); R.set(-cy, 0, sy);
+    // ---- the last one standing (WIN): no longer wary of anything; the celebration starts once they stand still ----
+    const MT = HK.Match, won = c.alive && !!MT && MT.phase === 'end' && MT.winner === c.id;
+    if (!won) { c.winS = -1; c.winT = -1; c.winK = 0; c.winUp = 0; c.winOk = false; }
+    else {
+      c.winS = (c.winS == null || c.winS < 0 ? 0 : c.winS) + dt;
+      c.winOk = c.grounded && !c.sleeping && c.lieK < 0.2 && c.swimK < 0.2 && c.climbK < 0.2 && a.type === 'idle' && c.moveAmt < 0.3;
+      if (c.winT >= 0) c.winT += dt; else if (c.winOk && c.winS >= WIN.wait) c.winT = 0;
+      c.winK = damp(c.winK || 0, c.winOk && c.winT >= 0 && c.winT < WIN.end ? 1 : 0, c.winOk ? 14 : 9, dt);
+      c.winUp = c.winT < 0 ? 0 : smooth(0, WIN.up, c.winT) * (1 - smooth(WIN.down, WIN.end, c.winT)) * c.winK;
+      c.alertT = 0;
+    }
     // ---- how wary they are: the guard stays up for a while after any fighting, or while someone is close ----
     const fighting = FIGHT[a.type] === 1;
     if (fighting) c.alertT = 4.5; else if (c.alertT > 0) c.alertT -= dt;
     c.scanT -= dt;
-    if (c.scanT <= 0) { c.scanT = 0.33; if (c.alive && c.alertT < 0.8 && wary(c)) c.alertT = 0.8; c.lookTo = c.isBot && c.alive && !c.sleeping ? lookFor(c) : 0; }
+    if (c.scanT <= 0) { c.scanT = 0.33; if (c.alive && !won && c.alertT < 0.8 && wary(c)) c.alertT = 0.8; c.lookTo = c.isBot && c.alive && !c.sleeping ? lookFor(c) : 0; }
     c.lookYaw = damp(c.lookYaw, c.lookTo * (1 - 0.75 * c.combatK), 5, dt);
     // blinking: every few seconds; shut while asleep, and as the body goes down when dead
     c.blinkT -= dt; c.blinkS += dt;
@@ -886,6 +930,8 @@
         else if (a.t < a.w + a.r + 0.12) { op = Math.max(op, a.heavy ? 0.9 : 0.28); if (a.heavy) wn = Math.max(wn, 0.35); }
       } else if (a.type === 'throw' && a.t > (a.w || 0)) op = Math.max(op, 0.4);
       if (a.type === 'eat') op = Math.max(op, 0.18 + 0.2 * Math.sin(c.animT * 15));
+      // (the winner's shout as the weapon goes up, WIN)
+      if (c.winT > 0) { const sh = c.winK * smooth(0, 0.2, c.winT) * (1 - smooth(1.6, 2.1, c.winT)); op = Math.max(op, 0.8 * sh); wn = Math.max(wn, 0.3 * sh); }
     }
     c.mouthK = damp(c.mouthK || 0, op, 14, dt); c.winceK = damp(c.winceK || 0, wn, 10, dt);
     c.alertK = damp(c.alertK, c.alertT > 0 && c.alive && !c.sleeping ? 1 : 0, 7, dt);
@@ -953,6 +999,7 @@
       else if (a.type === 'eat' || a.type === 'use') { tp = eh > 0 ? IDLE[cls] || IDLE.item : wrap ? WRAP : EAT; rate = 10; }
       else if (a.type === 'pickup') { tp = c.pickP || PICK; rate = 24; }
       else if (c.pickK > 0.02) rate = 13 - 5 * c.pickK;     // (getting up again from a pickup: down quickly, up less so)
+      if (c.winUp > 0.001 && a.type === 'idle') { tp = winPose(c, cls, tp); rate = 20; }
       tgt.set(tp);
       if (a.type === 'eat' || a.type === 'use') {
         // food bobs at the mouth; a bandage goes round and round the arm
@@ -1223,7 +1270,7 @@
     c.tallK = damp(c.tallK, tall ? 1 : 0, tall ? 4 : 10, dt);
     // catching their breath (WIND): it comes on over a second once they stand still, and goes slowly as the breath comes
     // back; moving, acting, on guard or wary, they straighten up at once
-    const wind = c.windOn && !c.sprinting && stand && pw > 0.9 && c.stillT > 0.3 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow && a.type === 'idle';
+    const wind = c.windOn && !c.sprinting && !(won && c.winT < WIN.end) && stand && pw > 0.9 && c.stillT > 0.3 && c.combatK < 0.15 && c.alertK < 0.5 && c.crouchK < 0.15 && c.hunkK < 0.1 && c.bowK < 0.05 && !blow && a.type === 'idle';
     c.windK = c.alive ? damp(c.windK || 0, wind ? 1 : 0, wind ? 3 : c.windOn || c.stillT < 0.3 ? 10 : 2.2, dt) : 0;
     const legX = (D.TH + D.SHIN) * (0.985 + 0.014 * c.tallK), legX2 = legX * legX;
     let ws = 0;
@@ -1384,7 +1431,7 @@
     // (swimming along, the neck arches back to keep the chin out of the water)
     if (c.swimK > 0.01) J.neck.addScaledVector(U, 0.06 * c.swimK * c.swimMv);
     // head: follows where the character is looking (and snaps back from a blow)
-    const hp = df.on ? df.hp + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF : (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK - 0.13 * c.hurtK * (1 - c.combatK) + c.windK * (WIND.head + 0.05 * br) + LAND.head * (c.hardDip || 0) + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
+    const hp = df.on ? df.hp + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF : (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK - 0.13 * c.hurtK * (1 - c.combatK) + c.windK * (WIND.head + 0.05 * br) + LAND.head * (c.hardDip || 0) + WIN.head * c.winUp + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
     const hyw = df.on ? df.hy + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide : (c.lookYaw + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide) * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
     if (Math.abs(hyw) > 0.002) {
@@ -1508,6 +1555,8 @@
       if (c.upRK > 0.001) pole.lerp(upPole(crP, cu, cf, 1, c.wrapK), c.upRK);
       // a hook or a swinging punch: the elbow up and out, the upper arm level with the shoulder
       if (up[EO] > 0.001) pole.lerp(_eo.copy(crP).addScaledVector(cu, 0.25).addScaledVector(cf, -0.3), clamp(up[EO], 0, 1));
+      // (raised over the head for the win, the elbow out to the side)
+      if (c.winUp > 0.001 && cls !== 'item') pole.lerp(_eo.copy(crP).multiplyScalar(0.85).addScaledVector(cf, 0.15).addScaledVector(cu, -0.3), c.winUp);
       const limp = sleeper ? smooth(0.35, 0.9, backK) : smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
       // (sitting down to sleep or getting up, a hand goes back to the ground beside the seat)
       const pk = sleeper ? smooth(0.3, 0.75, sitK) * (1 - limp) : 0;
@@ -1631,7 +1680,7 @@
       if (c.pickAt && c.pickL && c.pickK > 0.01) t3.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
       // badly hurt, a free hand holds the hurt side: pressed to the front of it, the forearm across it (not while it
       // holds anything, a bow or a weapon held in both hands, steadies a scabbard, fights, eats or picks something up)
-      const hk = cls === 'bow' ? 0 : c.hurtK * (1 - lg) * (1 - c.sheathK) * (1 - c.combatK) * (1 - c.eatLK) * (c.pickL ? 1 - c.pickK : 1) * (1 - bodyMode) * (1 - c.climbK);
+      const hk = cls === 'bow' ? 0 : c.hurtK * (1 - c.winUp) * (1 - lg) * (1 - c.sheathK) * (1 - c.combatK) * (1 - c.eatLK) * (c.pickL ? 1 - c.pickK : 1) * (1 - bodyMode) * (1 - c.climbK);
       const HU = Rig.HURT;
       if (hk > 0.001) { t2.copy(J.chest).addScaledVector(crP, -HU.x).addScaledVector(cu, HU.y).addScaledVector(cf, HU.z); t3.lerp(t2, hk); }
       c.clutchK = hk; c.clutchL = m > 0;      // (body.js turns its palm to the body)
@@ -1657,6 +1706,7 @@
       if (hlS > 0.001) pole.lerp(kneePole(m < 0, t2), hlS);
       if (c.eatLK > 0.001) pole.lerp(upPole(crP, cu, cf, -1, c.wrapK), c.eatLK);
       if (pkL > 0.001) pole.lerp(t2.copy(F).multiplyScalar(-0.8).addScaledVector(cr, -0.3 * m).addScaledVector(U, -0.2), pkL);
+      if (c.winUp > 0.001) pole.lerp(cls === 'fist' || cls === 'item' ? t2.copy(crP).multiplyScalar(-0.85).addScaledVector(cf, 0.15).addScaledVector(cu, -0.3) : t2.copy(crP).multiplyScalar(-0.4).addScaledVector(cu, -0.9).addScaledVector(cf, 0.1), c.winUp);
       if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, -m, shS, _swT, _swP); t3.lerp(_swT, k); pole.lerp(_swP, k); }
       if (clk > 0) pole.lerp(t2.copy(crP).multiplyScalar(-0.8).addScaledVector(cu, -0.5).addScaledVector(cf, -0.25), clk);
       if (df.on) deadArm(c, df, -1, shS, crP, cu, cf, t3, pole);

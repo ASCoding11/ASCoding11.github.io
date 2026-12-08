@@ -8,11 +8,11 @@
  */
 (function () {
   'use strict';
-  const HK = window.HK, T = HK.TUNING, W = HK.World, M = HK.Match, UI = HK.UI, clamp = HK.clamp, damp = HK.damp;
+  const HK = window.HK, T = HK.TUNING, W = HK.World, M = HK.Match, UI = HK.UI, clamp = HK.clamp, damp = HK.damp, lerp = HK.lerp;
   const G = HK.Game = { paused: false, manual: false };
   const STEP = 1 / 60;
   let renderer, scene, camera, canvas, acc = 0, last = 0, simMs = 0, frames = 0;
-  let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0;
+  let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0, heroK = 0, heroT = 0, viewYaw = 0;
   const keys = {}, edge = {};
   let mouseL = false, mouseR = false;
   // sprinting: W tapped twice (the second press within WW_GAP ms of the first) and kept held; letting go of W stops it
@@ -74,8 +74,8 @@
     // G.endInfo: [title, line, can watch]; the title and line are worded when shown, so a language switch re-words them
     HK.on('died', (text, place, say) => { endTimer = 2.4; const n = M.chars.length; G.endInfo = [() => HK.t('You fell'), () => HK.t('{line}. You placed {p} of {n}.', { line: say ? say() : text, p: place, n }), true]; });
     HK.on('matchEnd', (w, mine) => {
-      if (mine) { endTimer = 1.6; const n = M.me ? M.me.kills : 0; G.endInfo = [() => HK.t('Last one standing'), () => HK.t('The forest is yours. {n} felled.', { n }), false]; HK.Sfx.play('win'); }
-      else if (M.me && !M.me.alive) { const wn = w && w.name; G.endInfo = [() => HK.t('You fell'), () => (wn ? HK.t('{name} is the last one standing.', { name: wn }) : HK.t('Nobody walked out.')), true]; if (UI.screen === 'end' || !UI.screen) endTimer = Math.max(endTimer, 0.5); }
+      if (mine) { endTimer = 3.5; const n = M.me ? M.me.kills : 0; G.endInfo = [() => HK.t('Last one standing'), () => HK.t('The forest is yours. {n} felled.', { n }), false]; HK.Sfx.play('win'); }
+      else if (M.me && !M.me.alive) { const wn = w && w.name; G.endInfo = [() => HK.t('You fell'), () => (wn ? HK.t('{name} is the last one standing.', { name: wn }) : HK.t('Nobody walked out.')), true]; if (UI.screen === 'end' || !UI.screen) endTimer = Math.max(endTimer, UI.screen ? 0.5 : 3.5); }
     });
     // Feedback in three sizes, so the whole game stays in proportion: a little shake for small things, shake and a
     // short freeze for a solid hit, more of both for the big moments. Shake is "trauma": hits add to it, it drains away
@@ -118,7 +118,7 @@
     UI.show('');
     const me = M.me;
     if (me) { camYaw = me.yaw; camPitch = -0.2; }
-    endTimer = 0; G.endInfo = null;
+    endTimer = 0; G.endInfo = null; heroK = 0; heroT = 0;
     G.relock();
     // the first couple of matches: the essentials, while you wait on your stone
     const st = HK.settings;
@@ -250,6 +250,12 @@
     if ((edge.use || tc.use) && me.alive) {
       if (me.sleeping) me.wake(); else M.interact(me, target);
     }
+    // the match won: held still for the celebration (rig.js's WIN), and facing the way they were while the camera is
+    // round in front of them (heroK), or they would turn to where it looks
+    if (M.phase === 'end' && M.winner === me.id && me.alive) {
+      if (me.winS < 4 && !(me.winT >= HK.Rig.WIN.end)) { inp.mx = inp.mz = 0; inp.sprint = inp.crouch = inp.block = inp.attackHeld = inp.attack = inp.heavy = inp.jump = inp.drop = inp.throwIt = inp.sleep = inp.eat = false; }
+      if (heroK > 0.01) { inp.yaw = me.yaw; inp.pitch = 0; }
+    }
     me.aimPoint = aim;
     for (const k in edge) edge[k] = false;
     tc.atkEdge = tc.jump = tc.use = tc.eat = tc.sleep = tc.throwIt = tc.drop = false;
@@ -365,13 +371,22 @@
     }
     const me = M.me, mine = s === me;
     const bow = mine && me.item === 'bow' && (me.aiming || me.act.type === 'draw');
-    const wantDist = s.sleeping ? 5.2 : bow ? 1.6 : s.climb ? 3.6 : !s.alive ? 4.2 : 3.3 - 0.7 * s.swimK;      // (a swimmer is only a head and arms above the water: closer in)
+    // the match won: the camera swings round in front of the winner for their celebration (rig.js's WIN), from their
+    // weapon side, a little lower and closer, looking up at them and slowly moving on round; once they move off it goes
+    // back behind them (heroK)
+    const hero = M.phase === 'end' && s.alive && s.id === M.winner && !!s.winOk;
+    heroK = damp(heroK, hero ? 1 : 0, hero ? 1.8 : 4, dt);
+    if (hero) heroT += dt; else if (heroK < 0.01) heroT = 0;
+    const hk = heroK * heroK * (3 - 2 * heroK);
+    const vy = hk > 0.001 ? HK.wrap(camYaw + HK.angDiff(s.yaw + Math.PI - 0.6 + 0.05 * heroT, camYaw) * hk) : camYaw, vp = camPitch + (0.05 - camPitch) * hk;
+    viewYaw = vy;
+    const wantDist = lerp(s.sleeping ? 5.2 : bow ? 1.6 : s.climb ? 3.6 : !s.alive ? 4.2 : 3.3 - 0.7 * s.swimK, 2.7, hk);      // (a swimmer is only a head and arms above the water: closer in)
     const fov = bow ? 46 : s.sprintK > 0.5 ? 67 : 62;
     if (Math.abs(camera.fov - fov) > 0.05) { camera.fov = damp(camera.fov, fov, 8, dt); camera.updateProjectionMatrix(); }
-    const cp = Math.cos(camPitch);
-    dir.set(Math.sin(camYaw) * cp, Math.sin(camPitch), Math.cos(camYaw) * cp);
-    right.set(-Math.cos(camYaw), 0, Math.sin(camYaw));
-    const py = 1.8 - 0.42 * s.crouchK - 1.2 * s.lieK + 0.1 * s.swimK + 0.32 * (s.hunkK || 0) - 0.55 * (s.hardDrop || 0);      // (hidden in a bush: looking out over the leaves; landing hard, rig.js's LAND, dipping with the hips)
+    const cp = Math.cos(vp);
+    dir.set(Math.sin(vy) * cp, Math.sin(vp), Math.cos(vy) * cp);
+    right.set(-Math.cos(vy), 0, Math.sin(vy));
+    const py = lerp(1.8 - 0.42 * s.crouchK - 1.2 * s.lieK + 0.1 * s.swimK + 0.32 * (s.hunkK || 0) - 0.55 * (s.hardDrop || 0), 1.4, hk);      // (hidden in a bush: looking out over the leaves; landing hard, rig.js's LAND, dipping with the hips)
     pivotY = damp(pivotY, py, 10, dt);
     // follow the body where it is drawn: in between the last two simulation steps
     _ip.copy(s.ppos).lerp(s.pos, s.ppos.distanceToSquared(s.pos) < 1 ? alpha : 1);
@@ -379,7 +394,7 @@
     // (climbing out at the top of a tree, rising with the body as it is drawn: rig.js's CLIMB.out)
     if (s.outT < HK.Rig.CLIMB.out) pivot.addScaledVector(s.outO, 1 - HK.smooth(0, HK.Rig.CLIMB.out, s.outT));
     // over the right shoulder, pulled in when something is on that side
-    const side = s.sleeping || !s.alive ? 0 : bow ? 0.42 : 0.52;
+    const side = (s.sleeping || !s.alive ? 0 : bow ? 0.42 : 0.52) * (1 - hk);
     if (side > 0) {
       const ts = W.ray(pivot.x, pivot.y, pivot.z, right.x, 0, right.z, side + 0.3, 0.12, 0.1, true);
       pivot.addScaledVector(right, Math.max(0, Math.min(side, ts - 0.3)));
@@ -482,9 +497,9 @@
       target = me.alive ? M.target(me, camera.position, dir) : null;
       if (me.alive) UI.prompt(target ? target.text : null, 'E');
       else UI.prompt(M.phase === 'play' ? HK.t(HK.isTouch ? 'Watching {name} · tap for the next' : 'Watching {name} · click for the next', { name: (M.byId(M.spec) || {}).name || '' }) : null, '');
-      UI.update(dt, me, camYaw, camera.position);
+      UI.update(dt, me, viewYaw, camera.position);
     }
-    HK.Sfx.listener(camera.position.x, camera.position.y, camera.position.z, camYaw);
+    HK.Sfx.listener(camera.position.x, camera.position.y, camera.position.z, viewYaw);
     HK.Sfx.tick(dt, HK.Sky.night, !menu);
   }
 
