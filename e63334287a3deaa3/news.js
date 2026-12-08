@@ -94,6 +94,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-08', version: '2.38', title: 'Hype Cycle Exchange gets the new look', kind: 'feature',
+     tags: ['Hype Cycle Exchange'], items: [
+      'Hype Cycle Exchange now matches the home page: dark grey, with the same lettering, cards and buttons.',
+      'Prices, money and the clock are easier to read, and green and red only ever mean up and down.',
+      'Showing it on a classroom projector? Pick Light in the new theme switch at the top right for a bright, high-contrast version.']},
     {date: '2026-12-08', version: '2.37', title: 'Boxed matches the home page', kind: 'feature',
      tags: ['Boxed'], items: [
       'Boxed now matches the rest of the site: dark grey, with the home page\'s lettering, cards and buttons, and the problems still on a white sheet.',

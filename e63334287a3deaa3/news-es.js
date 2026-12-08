@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hype Cycle Exchange gets the new look": "Hype Cycle Exchange estrena el nuevo aspecto",
+    "Hype Cycle Exchange": "Hype Cycle Exchange",
+    "Hype Cycle Exchange now matches the home page: dark grey, with the same lettering, cards and buttons.": "Hype Cycle Exchange ahora combina con la página de inicio: gris oscuro, con las mismas letras, tarjetas y botones.",
+    "Prices, money and the clock are easier to read, and green and red only ever mean up and down.": "Los precios, el dinero y el reloj se leen mejor, y el verde y el rojo solo significan subida y bajada.",
+    "Showing it on a classroom projector? Pick Light in the new theme switch at the top right for a bright, high-contrast version.": "¿Lo proyectas en clase? Elige Light en el nuevo selector de tema, arriba a la derecha, para una versión clara y con mucho contraste.",
     "Boxed matches the home page": "Boxed combina con la página de inicio",
     "Boxed": "Boxed",
     "Boxed now matches the rest of the site: dark grey, with the home page's lettering, cards and buttons, and the problems still on a white sheet.": "Boxed ahora combina con el resto del sitio: gris oscuro, con las letras, las tarjetas y los botones de la página de inicio, y los problemas siguen en una hoja blanca.",
