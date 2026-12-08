@@ -465,6 +465,30 @@
     k.add(d, k.nz(0.05, 'bp', k.j(1800), 1.5, 0.008), 0.3);
     return d;
   });
+  // the melee: a rifle swung hard (air past the stock, the sling and cloth), the butt landing on a man (a deep thump in
+  // the chest, the slap of the blow, the knock of the walnut) and the butt on a wall or a tree
+  S('swing', { vars: 3, prio: 1, vol: 0.5, jit: 0.06, peak: 0.7 }, function (k) {
+    const d = k.buf(0.3), n = k.noise(0.3);
+    k.env(n, [[0, 0], [0.05, 0.15], [0.13, 1], [0.2, 0.3], [0.3, 0]]); k.sweep(n, 'bp', k.j(420), k.j(1900), 1.6);
+    k.add(d, D.norm(n), 1);
+    k.add(d, rustle(k, 0.22, k.j(1100, 0.2), 2), 0.4);
+    return d;
+  });
+  S('melee_hit', { vars: 3, prio: 3, vol: 0.95, jit: 0.05, ref: 4 }, function (k) {
+    const d = k.buf(0.42);
+    k.add(d, k.th(0.34, k.j(150), 46, 0.03, 0.08), 1);
+    k.add(d, k.nz(0.12, 'lp', k.j(950), 0.8, 0.022, 0.0004), 0.85);
+    k.add(d, k.metal(0.1, k.j(430, 0.1), [1, 2.3, 3.9], 0.03, 0.8), 0.3);
+    k.add(d, rustle(k, 0.26, k.j(900, 0.2), 3), 0.25, 0.015);
+    return d;
+  });
+  S('melee_wall', { vars: 3, prio: 2, vol: 0.75, jit: 0.06, ref: 4 }, function (k) {
+    const d = k.buf(0.32);
+    k.add(d, k.metal(0.22, k.j(250, 0.1), [1, 2.6, 4.4, 6.1], 0.05, 0.9), 0.75);
+    k.add(d, k.th(0.2, k.j(120), 60, 0.02, 0.04), 0.7);
+    k.add(d, k.nz(0.08, 'bp', k.j(1500), 1.2, 0.012), 0.35);
+    return d;
+  });
   S('hit_water', { vol: 0.5, jit: 0.07, ref: 4 }, function (k) {
     const d = k.buf(0.4);
     const p = D.chirp(k.n(0.07), k.j(900), k.j(300), 0.02, k.sr).reverse(); D.fade(p, k.n(0.004), k.n(0.03));       // the plop rises

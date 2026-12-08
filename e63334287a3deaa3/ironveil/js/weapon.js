@@ -48,6 +48,18 @@
   let flash, flashMat, cool = 0, rT = 0, rDur = 0, rEmpty = false, rStage = 0, flashT = 0, boltZ = 0, trig = 0, heat = 0, dryT = 0;
   const sp = { kz: MO.spring(260, 22), kp: MO.spring(200, 18), ky: MO.spring(160, 16), kr: MO.spring(140, 14), sx: MO.spring(90, 14), sy: MO.spring(90, 14), dy: MO.spring(120, 14) };
   const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), hit = {};
+  /* The hands' holds for a reload. The hand models are shaped round the gun: the left round the fore-end (palm under it,
+     fingers up the right side, thumb along the left, forearm going down, back and to the left), the right round the
+     pistol grip, which slants back. Moved somewhere else unturned, the left hand showed its palm and fingers the wrong
+     way round. QMAG turns the left hold to one round something upright: palm on its left side, fingers round its front,
+     thumb up its back, the forearm still going down, back and to the left, as a real left hand takes a magazine.
+     QCLIP stands the right hand's grip upright, so it holds a clip the way it held the grip, its forearm going down
+     and back behind the stock. MAG_HOLD is where the left palm then sits from the Thompson magazine's top (a hand's
+     width down it), CLIP_HOLD where the right palm sits from the rifle clip's top, and CLIP_LOW is where a fresh clip
+     comes from (down by the right hip, out of sight). Metres, in the gun's frame. */
+  const XA = new THREE.Vector3(1, 0, 0), QMAG = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, Math.PI / 2, 0, 'YXZ')), QCLIP = new THREE.Quaternion().setFromAxisAngle(XA, 0.365), QT = new THREE.Quaternion();
+  const MAG_HOLD = new THREE.Vector3(-0.034, -0.075, 0), CLIP_HOLD = new THREE.Vector3(0.02, -0.01, 0.03), CLIP_LOW = new THREE.Vector3(0.08, -0.2, 0.1);
+  const LH = new THREE.Vector3(), RH = new THREE.Vector3(), MP = new THREE.Vector3();
   // what the rest of the game reads (ammunition, magazine size, name) belongs to the gun in the hands
   Object.defineProperties(W, { ammo: { get: () => S.ammo, set: (n) => { S.ammo = n; } }, reserve: { get: () => S.reserve, set: (n) => { S.reserve = n; } },
     mag: { get: () => G.mag }, name: { get: () => G.name }, slot: { get: () => LO.indexOf(cur) }, other: { get: () => (LO.length > 1 ? GUNS[LO[1 - LO.indexOf(cur)]].name : '') },
@@ -101,10 +113,10 @@
   /* the start of a mission (or a checkpoint): the mission's two guns, full, the first in the hands */
   W.reset = (lo) => {
     loadout(lo || missionGuns());
-    W.nades = 2; W.inspT = 0; meleeT = 0; meleeCool = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; wasFire = false;
+    W.nades = 2; W.inspT = 0; meleeT = 0; meleeCool = 0; melTgt = null; melLanded = true; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; wasFire = false;
     cyc = -1; rl = null; breath = 1; gasp = 0; gaspLock = false; steadyK = 0; scoped = false; W.holding = false; W.gasping = false; W.breath = 1; W.scopeK = 0; W.swayP = W.swayY = 0;
     ST.forEach((s, i) => { s.ammo = GUNS[i].mag; s.reserve = GUNS[i].reserve; s.open = false;
-      if (s.M) { s.M.mag.position.copy(s.magBase); s.M.mag.rotation.set(0, 0, 0); s.M.mag.visible = !GUNS[i].bolt; s.M.lhand.position.copy(s.lBase); s.M.rhand.position.copy(s.rBase); s.M.rhand.visible = true; if (s.M.bhand) s.M.bhand.visible = false; s.M.root.visible = false; } });
+      if (s.M) { s.M.mag.position.copy(s.magBase); s.M.mag.rotation.set(0, 0, 0); s.M.mag.visible = !GUNS[i].bolt; s.M.lhand.position.copy(s.lBase); s.M.lhand.quaternion.set(0, 0, 0, 1); s.M.rhand.position.copy(s.rBase); s.M.rhand.quaternion.set(0, 0, 0, 1); s.M.rhand.visible = true; if (s.M.bhand) s.M.bhand.visible = false; s.M.root.visible = false; } });
     if (ST[LO[0]].M) use(LO[0]);
   };
   /* a pouch from the fallen: rounds for both guns */
@@ -112,7 +124,7 @@
   W.needsAmmo = () => LO.some((i) => ST[i].reserve < GUNS[i].cap);
   /* a supply point: both guns back to what you set out with, and two grenades; false if nothing was short */
   W.restock = () => { let did = false; LO.forEach((i) => { if (ST[i].reserve < GUNS[i].reserve) { ST[i].reserve = GUNS[i].reserve; did = true; } }); if (W.nades < 2) { W.nades = 2; did = true; } return did; };
-  W.startReload = () => { if (W.reloading || swT > 0 || cyc >= 0 || S.ammo >= G.mag || S.reserve <= 0) return; W.reloading = true; rEmpty = S.ammo === 0; rDur = rEmpty ? G.rEmpty : G.rFull; rT = 0; rStage = 0;
+  W.startReload = () => { if (W.reloading || swT > 0 || meleeT > 0 || cyc >= 0 || S.ammo >= G.mag || S.reserve <= 0) return; W.reloading = true; rEmpty = S.ammo === 0; rDur = rEmpty ? G.rEmpty : G.rFull; rT = 0; rStage = 0;
     if (G.bolt) rl = { ph: S.open ? 'round' : 'open', t: 0, T: 0, s1: false, in: false, stop: false, p0: null }; };
   /* swap to the gun in slot k (0 or 1): the one in the hands goes down, the other comes up */
   W.swap = (k) => { const i = LO[k]; if (i === undefined || i === cur || swT > 0 || !MO.player.alive) return;
@@ -155,16 +167,44 @@
     if (G.bolt) { cyc = 0; cycOpen = S.ammo === 0; cycS1 = cycS2 = cycShell = false; }      // now the bolt, by hand (the last round: it stays back)
   }
 
-  /* melee (F): a jab with the gun. Silent; it kills outright from behind or on a soldier who hasn't seen you,
-     and hurts (70) otherwise. */
+  /* melee (F): a butt stroke. The gun is drawn back a moment, then swung round so the stock sweeps in from the right and
+     drives forward into the middle of the view (the muzzle swings out to the right, as when a rifleman swings his butt): the blow lands 0.19 s after the key (MEL.land), is held a moment, and the gun is back at the ready by 0.62 s. The soldier
+     within reach when you press is the one you swing at: you lunge the last metre or so at him and your view turns a little
+     toward him. The damage lands at contact, not on the key, with a thump you feel (the view knocked down and over, a jolt,
+     a deep thud); a miss swings on through, and a wall or a tree in front takes the stock with a knock. Silent: it kills
+     outright from behind or on a soldier who hasn't seen you, and does 90 otherwise. (Until December 2026 a quick jab with
+     the muzzle that hurt on the key.) */
+  const MEL = { dur: 0.62, land: 0.19, reach: 2.3 }, MQ = new THREE.Quaternion(), ME = new THREE.Euler(), MH = {};
+  const STRIKE_P = new THREE.Vector3(0.08, -0.085, -0.56), STRIKE_Q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.28, -0.95, 0.3, 'YXZ'));      // where the grip is, and how the gun is turned, as the blow lands (in the view)
+  let melTgt = null, melLanded = false, melSwung = false, melHit = 0;      // who you swing at; whether the blow has landed; what it hit (1 a man, 2 a wall)
+  function inReach(r) {
+    const P = MO.player, fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw); let best = null, bd = r;
+    for (const s of MO.enemies.list) { if (!s.alive || Math.abs(s.y - P.pos.y) > 1.2) continue; const dx = s.x - P.pos.x, dz = s.z - P.pos.z, d = Math.hypot(dx, dz);
+      if (d < bd && d > 0.01 && (dx * fx + dz * fz) / d > 0.5 && MO.phys.los(P.pos.x, P.pos.y + 1.2, P.pos.z, s.x, s.y + 1.2, s.z)) { bd = d; best = s; } }
+    return best;
+  }
   function melee() {
-    const P = MO.player, A = MO.audio; meleeCool = 0.75; W.scopeK = 0; meleeT = 0.42; A && A.play('cloth', { vol: 0.9 }); sp.kp.v -= 1.2; sp.ky.v += 0.6;
-    const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw); let best = null, bd = 2.2;
-    for (const s of MO.enemies.list) { if (!s.alive) continue; const dx = s.x - P.pos.x, dz = s.z - P.pos.z, d = Math.hypot(dx, dz); if (d < bd && d > 0.01 && (dx * fx + dz * fz) / d > 0.5) { bd = d; best = s; } }
-    if (!best) return;
-    const tx = (P.pos.x - best.x) / bd, tz = (P.pos.z - best.z) / bd, behind = Math.sin(best.h) * tx + Math.cos(best.h) * tz < 0.15, unaware = best.state !== 'combat';
+    const P = MO.player, A = MO.audio; meleeCool = 0.8; W.scopeK = 0; meleeT = MEL.dur; melLanded = false; melSwung = false; melHit = 0; W.inspT = 0;
+    A && A.play('cloth', { vol: 0.8 }); A && A.play('swing', { vol: 0.9, delay: 0.08 });
+    melTgt = inReach(MEL.reach);
+    if (melTgt) { const dx = melTgt.x - P.pos.x, dz = melTgt.z - P.pos.z, d = Math.hypot(dx, dz), L = Math.min(1.2, (d - 1.15) * 0.8);
+      if (L > 0.05) P.lunge(dx / d * L / 0.17, dz / d * L / 0.17, 0.17); }
+    P.kickP += 0.008; P.kickY -= 0.012;      // (the head comes up and round a touch as you draw back)
+  }
+  function meleeLand() {
+    const P = MO.player, A = MO.audio, fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw); melLanded = true;
+    const best = melTgt && melTgt.alive && Math.hypot(melTgt.x - P.pos.x, melTgt.z - P.pos.z) < MEL.reach ? melTgt : inReach(1.9);
+    if (!best) {      // nobody there: a wall or a tree in front takes the stock
+      if (MO.phys.ray(P.pos.x, P.pos.y + P.eye - 0.25, P.pos.z, fx, 0, fz, 1.1, MH, true)) { melHit = 2; const tag = MH.box ? MH.box.tag : MO.ground.at(MH.x, MH.z).kind;
+        A && A.play('melee_wall', { x: MH.x, y: MH.y, z: MH.z, vol: 0.9 }); MO.fx.impact(MH.x, MH.y, MH.z, MH.nx, MH.ny, MH.nz, tag); MO.fx.jolt(0.3); P.kickP -= 0.012; P.kickY -= 0.02; P.lungeT = 0; P.vel.x *= 0.2; P.vel.z *= 0.2; }
+      return;
+    }
+    melHit = 1;
+    const d = Math.max(0.01, Math.hypot(best.x - P.pos.x, best.z - P.pos.z)), tx = (P.pos.x - best.x) / d, tz = (P.pos.z - best.z) / d;
+    const behind = Math.sin(best.h) * tx + Math.cos(best.h) * tz < 0.15, unaware = best.state !== 'combat';
     const killed = best.hit(behind || unaware ? 999 : 90, false, fx, fz, true, { x: best.x - fx * 0.25, y: best.y + 1.3 - best.crouch * 0.4, z: best.z - fz * 0.25, f: MO.TUNE.enemy.fall.melee, kind: 'melee' });
-    A && A.play('hit_flesh', { x: best.x, y: 1.2, z: best.z, vol: 1 }); MO.fx.impact(best.x - fx * 0.3, 1.25, best.z - fz * 0.3, -fx, 0.2, -fz, 'flesh'); MO.emit('hit', false, killed);
+    A && A.play('melee_hit', { x: best.x, y: best.y + 1.3, z: best.z, vol: 1 }); MO.fx.impact(best.x - fx * 0.3, best.y + 1.45 - best.crouch * 0.4, best.z - fz * 0.3, -fx, 0.2, -fz, 'cloth'); MO.emit('hit', false, killed);      // (dust off his coat: a blunt blow draws no blood)
+    MO.fx.jolt(0.55); P.kickP -= 0.022; P.kickY -= 0.034; P.kickR -= 0.022; P.lungeT = 0; P.vel.x *= 0.15; P.vel.z *= 0.15;      // the blow stops you dead: the view knocked back the other way
     if (killed && (behind || unaware)) MO.emit('msg', MO.T('Silent takedown'));
   }
   W.throwKick = () => { sp.dy.v -= 1.4; sp.kp.v -= 1.6; sp.kr.v += 1.2; };
@@ -188,6 +228,9 @@
       if (I.reloadP) W.startReload();
       if (G.bolt && rl && I.fire && !wasFire && S.ammo > 0) rl.stop = true;       // firing ends a round-by-round reload with what is in
       if (I.meleeP && meleeCool <= 0 && !W.reloading && swT <= 0 && cyc < 0) melee();
+      if (meleeT > 0 && !melSwung && MEL.dur - meleeT >= 0.1) { melSwung = true; P.kickY += 0.032; P.kickR += 0.02; }      // the swing: the body turns into it
+      if (meleeT > 0 && !melLanded) { if (MEL.dur - meleeT >= MEL.land) meleeLand();
+        else if (melTgt && melTgt.alive) { let dy = Math.atan2(P.pos.x - melTgt.x, P.pos.z - melTgt.z) - P.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); if (Math.abs(dy) < 0.5) P.yaw += dy * Math.min(1, dt * 10); } }      // turn toward him as you swing
       if (I.inspectP && !W.reloading && P.aimK < 0.2 && W.inspT <= 0 && swT <= 0 && cyc < 0) W.inspT = 2.6;
       if (I.fire || I.aim || W.reloading || P.sprintK > 0.5 || meleeT > 0 || cyc >= 0) W.inspT = 0;
       if (MO.settings.autoReload && S.ammo === 0 && S.reserve > 0 && !W.reloading && cool <= 0.05 && swT <= 0) W.startReload();     // automatic reload when the magazine runs dry
@@ -205,7 +248,7 @@
     let swK = 0;
     if (swT > 0) { const t0 = swT; swT = Math.max(0, swT - dt); if (t0 > 0.28 && swT <= 0.28) { use(swTo); heat = 0; cool = 0.1; } swK = Math.sin(Math.PI * MO.sat(1 - swT / 0.56)); }
     const lBase = S.lBase, magBase = S.magBase;
-    let lx = 0, ly = 0, lz = 0, my = 0, mrx = 0, tiltR = 0, tiltP = 0, drop = 0, tiltY = 0, rx = 0, rz = 0, magOn = true;
+    let lx = 0, ly = 0, lz = 0, my = 0, mrx = 0, tiltR = 0, tiltP = 0, drop = 0, tiltY = 0, rx = 0, rz = 0, magOn = true, grab = 0, rgrab = 0;
     // the bolt gun: the bolt worked by hand after each shot, and its reload a round at a time; the right hand does both
     let bLift = G.bolt && S.open ? 1 : 0, bBack = bLift, hand = 0, roundOn = false;
     if (G.bolt && M.knob) {
@@ -255,34 +298,46 @@
       M.bolt.rotation.z = bLift * LIFT; M.bolt.position.z = M.bore.z + bBack * DRAW;
       M.mag.visible = roundOn; if (roundOn) M.mag.position.copy(hv).add(held(gv));
     } else if (W.reloading) {
-      // reload timeline
+      // reload timeline. The left hand changes its hold for it: `grab` turns it from the fore-end (0) to a hold round the
+      // magazine or clip (1), and LH is where its palm is then; MP is where the magazine or clip is (all in the gun's frame)
       rT += dt; const t = rT, E = MO.smoother;
       const down = E((t - 0.05) / 0.3) * (1 - E((t - (rDur - 0.45)) / 0.4));
-      if (G.clip) {       // the rifle: the gun rolls its open top toward you, the left hand brings a clip down into it, the bolt runs home
-        tiltR = 0.3 * down; tiltP = 0.16 * down; tiltY = 0.1 * down; drop = -0.02 * down;
-        const reach = E((t - 0.25) / 0.4) * (1 - E((t - 1.55) / 0.35)); v1.copy(M.magWell).sub(lBase); lx = (v1.x + 0.03) * reach; ly = (v1.y + 0.085 * (1 - E((t - 0.95) / 0.35))) * reach; lz = (v1.z + 0.03) * reach;
-        magOn = t > 0.55; my = 0.085 * (1 - E((t - 0.95) / 0.35));
+      if (G.clip) {       // the rifle: the gun rolls its open top toward you; the right hand leaves the grip for a clip at the belt,
+                          // brings it up over the opening, presses it down in and goes back to the grip; the bolt runs home
+        tiltR = 0.36 * down; tiltP = 0.18 * down; tiltY = 0.12 * down; drop = -0.03 * down; rz = -0.03 * down;
+        const p2 = E((t - 0.55) / 0.36), p3 = E((t - 0.96) / 0.3);
+        rgrab = E((t - 0.18) / 0.32) * (1 - E((t - 1.48) / 0.32));
+        MP.copy(magBase).add(CLIP_LOW).lerp(v1.set(magBase.x, magBase.y + 0.085, magBase.z), p2).lerp(magBase, p3);
+        magOn = t > 0.55; RH.copy(CLIP_HOLD).add(MP);
         if (rStage === 0 && t > 0.3) { rStage = 1; A && A.play('cloth', { vol: 0.6 }); }
         if (rStage === 1 && t > 1.26) { rStage = 2; A && A.play('mag_in', { vol: 0.9, pitch: 1.15 }); sp.kp.v -= 0.5; sp.dy.v += 0.4; }
         if (rStage === 2 && t > 1.85) { rStage = 3; A && A.play('bolt', { vol: 0.9 }); boltZ = 0.045; sp.kz.v += 0.6; }
-      } else {            // the Thompson: the gun tips up and in, underside toward you; the magazine leaves with the hand and comes back fresh
+      } else {            // the Thompson: the gun tips up and in, its left side toward you; the left hand takes the magazine, pulls it
+                          // down and away, brings a full one up into the well, pushes it home and goes back to the fore-end
         tiltR = -0.55 * down; tiltP = 0.42 * down; tiltY = 0.22 * down; drop = -0.045 * down; rx = -0.07 * down;
-        const out = E((t - 0.45) / 0.22), back = E((t - 1.05) / 0.38);
-        my = -0.2 * out * (1 - back); mrx = 0.35 * out * (1 - back); ly = my * 0.9; lz = 0.04 * out * (1 - back);
-        const reach = E((t - 0.12) / 0.3) * (1 - E((t - 1.6) / 0.3)); v1.copy(M.magWell).sub(lBase); lx = v1.x * reach; ly += (v1.y - 0.07) * reach; lz += v1.z * reach;
-        if (rStage === 0 && t > 0.5) { rStage = 1; A && A.play('mag_out', { vol: 0.8 }); }
-        if (rStage === 1 && t > 1.42) { rStage = 2; A && A.play('mag_in', { vol: 0.9 }); sp.kp.v -= 0.5; sp.dy.v += 0.4; }
+        const out = E((t - 0.42) / 0.24), back = E((t - 0.98) / 0.36), away = out * (1 - back), seat = Math.sin(Math.PI * MO.sat((t - 1.3) / 0.16));
+        my = -0.21 * away + 0.006 * seat; mrx = 0.32 * away; MP.set(magBase.x, magBase.y + my, magBase.z + 0.045 * away * away);
+        grab = E((t - 0.1) / 0.26) * (1 - E((t - 1.5) / 0.3));
+        LH.copy(MAG_HOLD).applyAxisAngle(XA, mrx).add(MP);
+        if (rStage === 0 && t > 0.46) { rStage = 1; A && A.play('mag_out', { vol: 0.8 }); }
+        if (rStage === 1 && t > 1.33) { rStage = 2; A && A.play('mag_in', { vol: 0.9 }); sp.kp.v -= 0.5; sp.dy.v += 0.4; }
         if (rStage === 2 && rEmpty && t > 2.05) { rStage = 3; A && A.play('bolt', { vol: 0.9 }); boltZ = 0.045; sp.kz.v += 0.5; }
       }
       if (t >= rDur) { const n = Math.min(G.mag - S.ammo, S.reserve); S.ammo += n; S.reserve -= n; W.reloading = false; }
     } else if (G.clip) magOn = S.ammo > 0;       // an empty rifle shows an empty receiver
     if (!G.bolt) {
       M.mag.visible = magOn;
-      if (G.clip) { M.mag.position.set(magBase.x, magBase.y + my, magBase.z); M.mag.rotation.x = 0; }
-      else { M.mag.position.set(magBase.x, magBase.y + my, magBase.z + (my < -0.02 ? 0.03 : 0)); M.mag.rotation.x = mrx; }
+      if (W.reloading) M.mag.position.copy(MP); else M.mag.position.copy(magBase);
+      M.mag.rotation.x = G.clip ? 0 : mrx;
       boltZ = MO.damp(boltZ, S.ammo === 0 && !W.reloading ? 0.03 : 0, 40, dt); M.bolt.position.z = boltZ;
     }
-    M.lhand.position.set(lBase.x + lx, lBase.y + ly, lBase.z + lz);
+    if (grab > 0.001) {      // on its way between the two holds the hand passes under the gun
+      M.lhand.position.lerpVectors(lBase, LH, grab); M.lhand.position.y -= 0.03 * Math.sin(Math.PI * grab);
+      QT.setFromAxisAngle(XA, mrx).multiply(QMAG); M.lhand.quaternion.set(0, 0, 0, 1).slerp(QT, grab);
+    } else { M.lhand.position.set(lBase.x + lx, lBase.y + ly, lBase.z + lz); M.lhand.quaternion.set(0, 0, 0, 1); }
+    if (rgrab > 0.001) {     // the rifle's clip hand, out to the right of the stock on its way
+      M.rhand.position.lerpVectors(S.rBase, RH, rgrab); M.rhand.position.x += 0.03 * Math.sin(Math.PI * rgrab); M.rhand.quaternion.set(0, 0, 0, 1).slerp(QCLIP, rgrab);
+    } else if (!G.bolt) { M.rhand.position.copy(S.rBase); M.rhand.quaternion.set(0, 0, 0, 1); }
     M.trigger.rotation.x = -trig * 0.28;
     // the scope: up when the gun is at the eye; the breath; the drift
     if (G.scope) {
@@ -316,7 +371,14 @@
     root.rotation.set(MO.lerp(HIP.r[0], 0, aim) + kp * 0.022 * (1 - 0.5 * aim) + sy * -0.004 - run * 0.38 + tiltP + br2,
       MO.lerp(HIP.r[1], 0, aim) + tiltY + ky * 0.012 + sx * 0.006 + run * 0.62,
       MO.lerp(HIP.r[2], 0, aim) + kr * 0.012 + sx * 0.01 * (1 - aim) + tiltR + run * 0.12 - I.mx * 0.02 * (1 - aim), 'YXZ');
-    if (meleeT > 0) { const k = Math.sin(Math.PI * MO.sat(1 - meleeT / 0.42)); root.position.z -= 0.16 * k; root.position.y += 0.03 * k; root.rotation.x -= 0.22 * k; root.rotation.z += 0.35 * k; }
+    if (meleeT > 0) {      // the butt stroke: drawn back (aw), driven to the strike pose (w, speeding up into the blow), then back to the ready
+      const t = MEL.dur - meleeT, E = MO.smoother, a = E(t / 0.1), sx = MO.sat((t - 0.1) / (MEL.land - 0.1)), s = sx * sx;
+      const r = E((t - (melHit === 1 ? 0.27 : 0.23)) / (MEL.dur - 0.27)), aw = a * (1 - s), w = s * (1 - r);
+      const thru = melHit === 0 ? Math.sin(Math.PI * MO.sat((t - MEL.land) / 0.16)) : 0, jar = melHit ? Math.sin(Math.PI * MO.sat((t - MEL.land) / 0.1)) : 0;      // a miss carries on through; a blow that lands jars back
+      MQ.setFromEuler(ME.set(0.06 * aw, 0.32 * aw, -0.16 * aw, 'YXZ')); root.quaternion.premultiply(MQ); root.position.x += 0.045 * aw; root.position.y -= 0.03 * aw; root.position.z += 0.05 * aw;
+      if (w > 0) { root.quaternion.slerp(STRIKE_Q, w); root.position.lerp(STRIKE_P, w); }
+      if (thru > 0 || jar > 0) { MQ.setFromEuler(ME.set(0, 0.14 * jar - 0.38 * thru, 0.12 * thru, 'YXZ')); root.quaternion.premultiply(MQ); root.position.x -= 0.07 * thru - 0.015 * jar; root.position.z += 0.03 * jar - 0.04 * thru; }
+    }
     if (W.inspT > 0) { const ti = 2.6 - W.inspT, k = MO.smoother(ti / 0.45) * MO.smoother(W.inspT / 0.45), sw = Math.sin(ti * 2.4);
       root.position.x -= 0.07 * k; root.position.y += 0.035 * k; root.position.z += 0.06 * k; root.rotation.y += (0.85 + 0.25 * sw) * k; root.rotation.z -= (0.45 + 0.35 * sw) * k; root.rotation.x += 0.12 * k; }
     if (swK > 0) { root.position.y -= 0.26 * swK; root.position.x += 0.04 * swK; root.rotation.x -= 0.55 * swK; root.rotation.z += 0.3 * swK; }
