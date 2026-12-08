@@ -371,7 +371,7 @@
     const cp = Math.cos(camPitch);
     dir.set(Math.sin(camYaw) * cp, Math.sin(camPitch), Math.cos(camYaw) * cp);
     right.set(-Math.cos(camYaw), 0, Math.sin(camYaw));
-    const py = 1.8 - 0.42 * s.crouchK - 1.2 * s.lieK + 0.1 * s.swimK + 0.32 * (s.hunkK || 0);      // (hidden in a bush: looking out over the leaves)
+    const py = 1.8 - 0.42 * s.crouchK - 1.2 * s.lieK + 0.1 * s.swimK + 0.32 * (s.hunkK || 0) - 0.55 * (s.hardDrop || 0);      // (hidden in a bush: looking out over the leaves; landing hard, rig.js's LAND, dipping with the hips)
     pivotY = damp(pivotY, py, 10, dt);
     // follow the body where it is drawn: in between the last two simulation steps
     _ip.copy(s.ppos).lerp(s.pos, s.ppos.distanceToSquared(s.pos) < 1 ? alpha : 1);
