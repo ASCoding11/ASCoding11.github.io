@@ -36,7 +36,8 @@
   M.objective = setObjective;
   /* (re)start: from the top, or from the last checkpoint */
   M.begin = (fromCp) => {
-    const L = MO.level, P = MO.player, def = D(); MO.enemies.clear(); MO.squad.clear(); fuses.length = 0; prog = 0; active = null; exitOn = false; M.done = 0; M.opt = 0; failLine = ''; cpT = 0;
+    const L = MO.level, P = MO.player, def = D(); if (MO.save.last !== def.id) { MO.save.last = def.id; MO.store(); }      // (Play again after a finish: come back to this one)
+    MO.enemies.clear(); MO.squad.clear(); fuses.length = 0; prog = 0; active = null; exitOn = false; M.done = 0; M.opt = 0; failLine = ''; cpT = 0;
     if (!fromCp) cp = null;
     for (const t of L.targets) { const was = !!(cp && cp.ids.indexOf(t.id) >= 0); t.planted = was;
       if (was) { if (t.optional) M.opt++; else M.done++; if (!t.destroyed) { t.k.blow(true); t.destroyed = true; } } else if (t.destroyed) { t.k.mend(); t.destroyed = false; } }
@@ -104,7 +105,7 @@
     if (M.state === 'done') return; M.state = 'done'; const P = MO.player, def = D(), acc = P.shots ? P.hits / P.shots : 0, par = def.par || [300, 450];
     const pts = (M.time < par[0] ? 2 : M.time < par[1] ? 1 : 0) + (acc >= 0.45 ? 2 : acc >= 0.28 ? 1 : 0) + (M.retries === 0 ? 1 : 0);
     const grade = ['Ragged', 'Loud', 'Steady', 'Clean', 'Sharp', 'Textbook'][pts];
-    const sv = MO.save.missions[def.id] || {}; sv.done = true; sv.best = Math.max(sv.best || 0, pts); sv.time = sv.time ? Math.min(sv.time, Math.round(M.time)) : Math.round(M.time); MO.save.missions[def.id] = sv; MO.store();
+    const sv = MO.save.missions[def.id] || {}; sv.done = true; sv.best = Math.max(sv.best || 0, pts); sv.time = sv.time ? Math.min(sv.time, Math.round(M.time)) : Math.round(M.time); MO.save.missions[def.id] = sv; delete MO.save.last; MO.store();      // (finished: next time, open on the next one not yet beaten)
     const $ = (id) => document.getElementById(id), mm = Math.floor(M.time / 60), ss = Math.floor(M.time % 60);
     $('g-line').textContent = T(def.doneLine); $('g-grade').textContent = T(grade); $('g-l1').textContent = T('Time'); $('g-time').textContent = mm + ':' + (ss < 10 ? '0' : '') + ss; $('g-l2').textContent = T('Accuracy'); $('g-acc').textContent = Math.round(acc * 100) + '%';
     $('g-l3').textContent = T('Enemies down'); $('g-kills').textContent = MO.enemies.kills; $('g-l4').textContent = T('Retries'); $('g-tries').textContent = M.retries;
