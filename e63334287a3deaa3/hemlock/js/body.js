@@ -1631,6 +1631,8 @@
     claw: fing([0.65, 0.85, 0.45, 0.08], [0.65, 0.85, 0.45, 0.02], [0.68, 0.88, 0.45, -0.04], [0.72, 0.9, 0.48, -0.1], [0.7, 0, 0.2, 0.15]),
     // flat, fingers together: swimming
     flat: fing([0.05, 0.05, 0.03, -0.02], [0.05, 0.05, 0.03, 0], [0.06, 0.06, 0.04, 0.02], [0.08, 0.08, 0.05, 0.04], [0.3, 0.35, 0.1, 0.1]),
+    // flat on the body, the fingers together and a little curved: held to a hurt side
+    press: fing([0.18, 0.22, 0.12, 0.02], [0.2, 0.25, 0.13, 0], [0.22, 0.27, 0.14, -0.02], [0.26, 0.3, 0.16, -0.05], [0.35, 0.3, 0.15, 0.12]),
     // slack: asleep or dead
     limp: fing([0.18, 0.3, 0.18, 0.04], [0.24, 0.38, 0.2, 0], [0.3, 0.44, 0.22, -0.03], [0.38, 0.5, 0.25, -0.07], [0.3, 0.1, 0.15, 0.15])
   };
@@ -1748,6 +1750,8 @@
     grip(bn[HAR], J.elR, J.haR, -1, c); grip(bn[HAL], J.elL, J.haL, 1, c);
     if (c.eatRK > 0.01) palmTo(bn[HAR], J.elR, J.haR, eatAt(c, J, f, -1), c.eatRK);
     if (c.eatLK > 0.01) palmTo(bn[HAL], J.elL, J.haL, eatAt(c, J, f, 1), c.eatLK);
+    // a hand held to a hurt side (rig.js's clutchK) turns its palm in to the body, across and a little back from it
+    if (c.clutchK > 0.01) { const L = c.clutchL, ha = L ? J.haL : J.haR; palmTo(bn[L ? HAL : HAR], L ? J.elL : J.elR, ha, MT.copy(ha).addScaledVector(f.cr, L ? 0.2 : -0.2).addScaledVector(f.cf, -0.1), c.clutchK); }
     if (body.hi && body.hi.visible) { fingers(body, HAR, -1, c.handR || B.HAND.relax); fingers(body, HAL, 1, c.handL || B.HAND.relax); }
     bd.copy(f.Ub).negate();
     chain(bn[THR], bn[SHR], null, J.hjR, J.knR, J.ftR, L0, f.Ub, f.pF, bd);

@@ -472,6 +472,8 @@
       const free = fall ? H.open : cls === 'fist' && (c.combatK > 0.25 || c.alertK > 0.5) ? H.fist : c.runArmK > 0.45 ? H.run : H.relax;
       tR = inR ? (cls === 'item' ? H.hold : H.grip) : free;
       tL = inL || c.grip[1] > 0.5 || c.sheathK > 0.5 ? H.grip : free;
+      // (a hand held to a hurt side lies flat on it)
+      if (c.clutchK > 0.4 && !fall) { if (c.clutchL) tL = H.press; else tR = H.press; }
       // (and taking the next arrow: open to let go and reach for it, pinching it from the quiver to the string)
       if (inL && cls === 'bow') tR = c.bowK > 0.6 || c.rlP < BOW_NOCK ? (c.rlP < 0.47 ? H.open : c.rlP < BOW_NOCK && c.arrowsN > 0 ? H.hold : H.hook) : free;
       if (a.type === 'throw' && a.t > (a.w || 0) && !c.item) tR = H.open;
@@ -595,6 +597,9 @@
   }
 
   // Work out every joint and the weapon's position for one character. Called once a simulation step for everyone.
+  // where a badly hurt contender's free hand holds their side, from the chest joint (x out to its side, y up, z
+  // forward), and which way its elbow points (px out, py up, pz forward)
+  Rig.HURT = { x: 0.165, y: -0.1, z: 0.02, px: 0.8, py: -0.3, pz: -0.5 };
   Rig.solve = function (c, dt) {
     const J = c.J, fr = c.fr, up = c.up, cls = Rig.clsOf(c.item), def = Rig.defOf(c.item), a = c.act, damp = HK.damp;
     c.animT += dt;
@@ -642,12 +647,17 @@
     if (c.flinchK > (c.flk0 || 0) + 0.3 || (c.hp0 != null && c.hp < c.hp0 - 3)) c.painT = 0.8;
     c.flk0 = c.flinchK; c.hp0 = c.hp;
     if (c.painT > 0) c.painT -= dt;
+    // ---- badly hurt (from 40% of their health down; someone else's comes over the network): they limp on one leg
+    // (hurtS, + the right, the same leg for a contender all match), hunch, hold a free hand to their side, breathe hard
+    // and look pained. hurtK eases in over a second or two after the blow, and out as they heal.
+    c.hurtK = damp(c.hurtK || 0, c.alive && !c.sleeping && c.hp != null ? smooth(0.4, 0.15, c.hp / HK.TUNING.HP) : 0, 1.6, dt);
+    if (c.hurtS == null) c.hurtS = c.look && Math.floor(c.look.seed * 7) % 2 ? 1 : -1;
     let op = 0, wn = 0;
     if (!c.alive) op = 0.55 * smooth(0.1, 0.7, c.lieK);
     else if (c.sleeping) op = 0.14;
     else {
-      const pain = c.painT > 0 ? Math.min(1, c.painT / 0.5) : 0, puff = Math.max(c.stamina != null ? clamp((30 - c.stamina) / 30, 0, 1) : 0, 0.7 * smooth(0.55, 1, c.runAmt));
-      wn = Math.max(pain, c.burnT > 0 || c.poison ? 0.6 : 0, c.climb ? 0.3 : 0, a.type === 'guard' ? 0.3 : 0, a.type === 'draw' ? 0.45 : 0, Rig.wraps(a) ? 0.4 : 0);
+      const pain = c.painT > 0 ? Math.min(1, c.painT / 0.5) : 0, puff = Math.max(c.stamina != null ? clamp((30 - c.stamina) / 30, 0, 1) : 0, 0.7 * smooth(0.55, 1, c.runAmt), 0.6 * c.hurtK);
+      wn = Math.max(pain, 0.32 * c.hurtK, c.burnT > 0 || c.poison ? 0.6 : 0, c.climb ? 0.3 : 0, a.type === 'guard' ? 0.3 : 0, a.type === 'draw' ? 0.45 : 0, Rig.wraps(a) ? 0.4 : 0);
       op = Math.max(0.45 * pain, puff * (0.3 + 0.14 * Math.sin(c.animT * 6.5)));
       if (a.type === 'attack' && a.w != null) {
         if (a.t < a.w) { if (a.heavy || a.held) wn = Math.max(wn, 0.7 * smooth(0, 0.25, a.t)); }
@@ -802,7 +812,7 @@
     c.gSpd = damp(c.gSpd, spd, 7, dt);
     const wk = 1 - clamp((spd - 2) / 2.3, 0, 1), gL = c.stepL || 0.92, sk = clamp((spd - 4.3) / 2.4, 0, 1);
     const jg = clamp((c.gSpd - 2) / 2.3, 0, 1), skS = clamp((c.gSpd - 4.3) / 2.4, 0, 1);
-    const gb = spd < 4.3 ? lerp(0.27, 0.6, wk) : lerp(0.27, 0.2, sk), gSpan = 2 * gb * gL * mv, gaf = gSpan * lerp(lerp(0.4, 0.36, sk), 0.45, wk), gab = gSpan - gaf;
+    const gb = spd < 4.3 ? lerp(0.27, 0.6, wk) : lerp(0.27, 0.2, sk), gR = lerp(lerp(0.4, 0.36, sk), 0.45, wk);
     const gHeel = mv * lerp(0.03, lerp(0.09, 0.12, skS), jg) * (1 - 0.5 * c.crouchK), gLift = mv * (jg < 1 ? lerp(0.05, 0.25, jg) : lerp(0.25, 0.38, skS)) * (1 - 0.6 * c.crouchK);
     // (and stays up as the knee comes through, gQ, so the leg reaching out to land is still bent, and comes down onto the
     // ground in the last tenth of the swing; gE: how much sooner than a plain ease the foot sets off forward, less running,
@@ -850,18 +860,25 @@
       const room = Math.max(0, c.pos.y - W.support(c.pos.x, c.pos.z, c.pos.y)), tl = c.vel.y < -0.1 ? room / -c.vel.y : 9;
       airLift = Math.min(0.16 * smooth(0, 1, c.airK) * smooth(0.04, 0.3, tl), room);
     }
-    let gComp = 0;
+    // (limping, hurtK: the hurt leg, hurtS, is down for a shorter share of each stride and the good one for a longer one,
+    // so the good leg steps through quickly to take the weight off the hurt one, which swings through stiffly, its knee
+    // and heel coming up less; limpD: how far the hurt leg is through its time down, for the dip onto it)
+    let gComp = 0, limpD = 0;
+    const gLim = 0.1 * c.hurtK * lerp(1, 0.5, jg);
     const ex = R.x * c.mvx + F.x * c.mvz, ez = R.z * c.mvx + F.z * c.mvz, el = Math.hypot(ex, ez), gT = 2 * gL * mv;     // the way they are going; how far the body goes per turn of a foot's phase
     // (landing this frame, where a foot was last frame is a frame behind: it was going along with the body)
     const lx = stand && !c.wasStand ? c.vel.x * dt : 0, lz = stand && !c.wasStand ? c.vel.z * dt : 0;
     for (let i = 0; i < 2; i++) {
-      const s = i ? -1 : 1, f = fp[i], ft = i ? J.ftL : J.ftR, mem = keep && f.ok;
+      const s = i ? -1 : 1, f = fp[i], ft = i ? J.ftL : J.ftR, mem = keep && f.ok, hurtL = s === c.hurtS;
+      // this foot's share of the stride down, and the span it is down for: as far ahead of the hips it lands, as far
+      // behind them it lifts
+      const gbF = gb + (hurtL ? -gLim : gLim), gSpan = 2 * gbF * gL * mv, gaf = gSpan * gR, gab = gSpan - gaf, gst = hurtL ? 1 - 0.55 * c.hurtK : 1;
       // the line the foot keeps to: half a stance out to its side along the hips (turned going sideways, sB) (lnx, lnz:
       // the line's offset to the right and forward)
       const sw = s * (0.105 + 0.05 * c.crouchK), sf = s * (0.1 * c.airK - 0.03 * c.crouchK);
       const lnx = sw * Math.cos(sB), lnz = sf - sw * Math.sin(sB);
       const ox0 = c.pos.x + R.x * lnx + F.x * lnz, oz0 = c.pos.z + R.z * lnx + F.z * lnz;
-      let u = ((c.gait + (s > 0 ? 0 : Math.PI)) / (2 * Math.PI) - 0.25) % 1, along, lift, v = -1, b0 = gb, rel = false;
+      let u = ((c.gait + (s > 0 ? 0 : Math.PI)) / (2 * Math.PI) - 0.25) % 1, along, lift, v = -1, b0 = gbF, rel = false;
       if (u < 0) u += 1;
       if (!mem) f.gm = 0;
       // coming down without going anywhere (a standing jump, a drop), a foot the stride would have in the air is really on
@@ -883,7 +900,7 @@
       // So does a foot that is down but has been left well behind where the stride would have it (slowing down keeps it
       // down longer), if it has been down a while, but not while the way they are going swings through nothing as they
       // turn back (el, how much of a way there is), when where the stride would have it jumps about.
-      let down = u < gb, early = false;
+      let down = u < gbF, early = false;
       const gdE = f.gm === 2 ? lerp(Math.min(f.gd, 0.4), f.gd, smooth(0.5, 1, spd)) : 1;
       if (f.gm === 2) { b0 = f.gb0; down = u < f.gu - 0.5; if (!down && (f.gt >= gdE || (spd < 1 && f.gt >= 0.75 * gdE))) { down = early = true; f.gh = f.lf; } }
       else if (f.gm === 3) {
@@ -894,16 +911,16 @@
       }
       else if (f.gm === 1 && down) {
         const fa = (f.gx - ox0) * ex + (f.gz - oz0) * ez;
-        if ((u > 0.5 * gb && gaf - gSpan * u / gb - fa > 0.12 && (spd > 1 || el > 0.9)) || (spd > 1.2 && fa < -gab - 0.08)) { down = false; rel = true; b0 = u; }
+        if ((u > 0.5 * gbF && gaf - gSpan * u / gbF - fa > 0.12 && (spd > 1 || el > 0.9)) || (spd > 1.2 && fa < -gab - 0.08)) { down = false; rel = true; b0 = u; }
       }
-      if (down) { const k = Math.min(1, u / gb); along = gaf - gSpan * k; lift = early ? (f.gh = Math.max(0, f.gh - 0.5 * dt)) : gHeel * smooth(0.55, 1, k); gComp = Math.max(gComp, Math.sin(Math.PI * k)); }
+      if (down) { const k = Math.min(1, u / gbF); along = gaf - gSpan * k; lift = early ? (f.gh = Math.max(0, f.gh - 0.5 * dt)) : gHeel * gst * smooth(0.55, 1, k); gComp = Math.max(gComp, Math.sin(Math.PI * k)); if (hurtL) limpD = Math.sin(Math.PI * k); }
       else {
         // (where the foot is against the hips, from a swing that eases in and out over the ground: it leaves still, a
         // little quicker than a plain ease so it doesn't trail far behind (not when it lifts early from flat, gl0, when its
         // toe would scuff along the ground), and comes down still, where it will stay; it covers the ground from where the
         // stride leaves it to where it lands, plus however far the body goes meanwhile)
         v = clamp(Math.max((u - b0) / (1 - b0), f.gm === 2 ? f.gv + (1 - f.gv) * f.gt / gdE : 0), 0, 0.999); const e = gE * (f.gm === 2 || rel ? f.gl0 : 1) * v * (1 - v) * (1 - v) + v * v * (3 - 2 * v), bt = (1 - b0) * gT;
-        along = -gab + (gSpan + bt) * e - bt * v; lift = gHeel * (f.gm === 2 || rel ? f.gl0 : 1) * (1 - v) * (1 - v) + gLift * liftB(Math.pow(v, gP), gQ);
+        along = -gab + (gSpan + bt) * e - bt * v; lift = (gHeel * (f.gm === 2 || rel ? f.gl0 : 1) * (1 - v) * (1 - v) + gLift * liftB(Math.pow(v, gP), gQ)) * gst;
       }
       t3.set(ox0 + ex * along, c.pos.y, oz0 + ez * along);
       if (mem) {
@@ -920,9 +937,9 @@
           if (f.gm === 1) {
             // lifting: carry how far it is from where the stride would have had it, had it stayed down this frame (not
             // from where its swing has got to); lifted early, from where its swing starts, and from the heel's height
-            const b = rel ? 0 : gaf - gSpan * u / gb - along;
+            const b = rel ? 0 : gaf - gSpan * u / gbF - along;
             f.gm = 2; f.ox = f.gx - t3.x - ex * b; f.oz = f.gz - t3.z - ez * b; f.gv = v; f.gt = 0; f.gb0 = b0; f.gd = clamp(1.12 * (1 - v) * (1 - b0) * 2 * gL / Math.max(spd, 1), 0.1, 1.2);
-            f.gl0 = rel ? smooth(0.55, 1, u / gb) : 1;
+            f.gl0 = rel ? smooth(0.55, 1, u / gbF) : 1;
             if (rel) lift = gHeel * f.gl0;
           }
           else if (f.gm !== 2) { f.gm = 2; f.ox = near ? ft.x + lx - t3.x : 0; f.oz = near ? ft.z + lz - t3.z : 0; f.gv = v; f.gt = 0; f.gb0 = b0; f.gl0 = rel ? 0 : 1; f.gd = clamp(1.12 * (1 - v) * (1 - b0) * 2 * gL / Math.max(spd, 1), 0.1, 1.2); }
@@ -961,7 +978,7 @@
     c.tallK = damp(c.tallK, tall ? 1 : 0, tall ? 4 : 10, dt);
     const legX = (D.TH + D.SHIN) * (0.985 + 0.014 * c.tallK), legX2 = legX * legX;
     let ws = 0;
-    if (c.easeK > 0.001) { const wt = c.animT * 0.33; ws = c.easeK * Math.tanh(2.4 * (Math.sin(wt) + 0.6 * Math.sin(wt * 2.37 + 1.7))); }
+    if (c.easeK > 0.001) { const wt = c.animT * 0.33; ws = c.easeK * lerp(Math.tanh(2.4 * (Math.sin(wt) + 0.6 * Math.sin(wt * 2.37 + 1.7))), -c.hurtS, c.hurtK); }
     const tip = 0.008 * ws;
     // ---- a blow landing: a jolt that peaks 45 ms after it lands and settles back with a small overshoot (flinchK runs
     // down from 1 at flinchR a second), the head a beat behind the body; as hard as flinchA says, and taken most by the
@@ -977,7 +994,7 @@
     if (stand && !c.wasStand) { c.landK = clamp((-c.pvy - 2) / 6, 0, 1); c.landT = 0; }
     c.wasStand = stand; c.pvy = c.vel.y; c.landT += dt;
     const landDip = c.landK * (c.landT < 0.06 ? c.landT / 0.06 : 1 - smooth(0.06, 0.4, c.landT));
-    let hipH = D.HIP - 0.09 * landDip + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * (jg * (0.05 + 0.01 * run) * (0.4 - gComp) - (1 - jg) * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK - 0.05 * Math.max(0, jolt) * jW[3];
+    let hipH = D.HIP - 0.09 * landDip + 0.007 * c.tallK - 0.3 * c.crouchK - 0.19 * c.hunkK + mv * (jg * (0.05 + 0.01 * run) * (0.4 - gComp) - (1 - jg) * 0.012 * (1 - gComp)) - 0.05 * c.airK - up[HD] * c.standK - 0.05 * Math.max(0, jolt) * jW[3] - c.hurtK * (0.012 + 0.045 * mv * limpD * (1 - pw)) * (1 - bodyMode);
     const hipH0 = hipH, hz = up[HZ] * c.standK, hpx = c.pos.x + F.x * hz + R.x * 0.035 * ws, hpz = c.pos.z + F.z * hz + R.z * 0.035 * ws;
     if (c.standK > 0.5) for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, ft = i ? J.ftL : J.ftR, ddx = ft.x - (hpx + R.x * s * D.HIPW), ddz = ft.z - (hpz + R.z * s * D.HIPW);
@@ -1036,9 +1053,9 @@
       c.pss = ss; c.pth = th;
       c.accF = damp(c.accF, clamp(at * c.mvz * ag, -30, 30), k2, dt); c.accR = damp(c.accR, clamp((at * c.mvx - ss * wv) * ag, -30, 30), k2, dt);
     }
-    const lean = up[LN] + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK);
+    const lean = up[LN] + mv * (0.03 * c.mvz + Math.max(0, c.mvz) * (0.1 * jg + 0.09 * run) * (1 - c.combatK)) + clamp(0.011 * c.accF, -0.1, 0.2) + c.crouchK * (0.3 + 0.14 * mv * Math.max(0, c.mvz)) + 0.16 * c.hunkK - jolt * 0.34 * jW[0] * c.flinchF - c.pitch * 0.22 * c.pitchK - 0.05 * c.kickK + 0.22 * c.buckleK * (1 - c.lieK) + 0.1 * c.hurtK * (1 - 0.6 * c.combatK) * (1 - bodyMode);
     const tw = up[TW] * m - 0.25 * sB + jolt * 0.3 * jW[0] * c.flinchSide + (-Math.sin(c.gait) * (0.05 + 0.05 * jg) * mv * (1 - c.combatK) + 0.18 * c.lookYaw * (1 - c.combatK) * (1 - c.lieK)) * (1 - c.swimK) + 0.3 * c.swimK * c.swimMv * Math.sin(c.swimPh - 0.314);
-    const rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1) - jolt * 0.14 * jW[0] * c.flinchSide;
+    const rl = up[RL] * m + 0.04 * ws + clamp(0.008 * c.accR, -0.1, 0.1) - jolt * 0.14 * jW[0] * c.flinchSide + c.hurtS * 0.08 * c.hurtK * mv * limpD * (1 - pw) * (1 - bodyMode);
     const cl = Math.cos(lean), sl = Math.sin(lean);
     cu.copy(Ub).multiplyScalar(cl).addScaledVector(Fb, sl);
     cf0.copy(Fb).multiplyScalar(cl).addScaledVector(Ub, -sl);
@@ -1048,7 +1065,7 @@
     if (rl !== 0) { const crl = Math.cos(rl), srl = Math.sin(rl); t1.copy(cu); cu.multiplyScalar(crl).addScaledVector(cr, srl); cr.multiplyScalar(crl).addScaledVector(t1, -srl); }
     // breathing: slow at rest, hard when winded. The chest swells and the shoulders rise with it, more than the chest;
     // the neck sinks back by most of it, so the head stays nearly still
-    const puff = c.owned ? 1 - clamp(c.stamina / 55, 0, 1) : 0, br = Math.sin(c.animT * (1.7 + 3.4 * puff)) * (1 - bodyMode) * (c.alive ? 1 : 0);
+    const puff = Math.max(c.owned ? 1 - clamp(c.stamina / 55, 0, 1) : 0, 0.6 * c.hurtK), br = Math.sin(c.animT * (1.7 + 3.4 * puff)) * (1 - bodyMode) * (c.alive ? 1 : 0);
     const brC = br * (0.0025 + 0.0075 * puff), brS = br * (0.002 + 0.003 * puff);
     J.chest.copy(J.hips).addScaledVector(cu, D.SPINE + brC);
     J.shR.copy(J.chest).addScaledVector(cu, D.SH_UP + brS).addScaledVector(cr, D.SH_W);
@@ -1057,7 +1074,7 @@
     // (swimming along, the neck arches back to keep the chin out of the water)
     if (c.swimK > 0.01) J.neck.addScaledVector(U, 0.06 * c.swimK * c.swimMv);
     // head: follows where the character is looking (and snaps back from a blow)
-    const hp = (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
+    const hp = (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK - 0.13 * c.hurtK * (1 - c.combatK) + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
     const hyw = (c.lookYaw + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide) * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
     if (Math.abs(hyw) > 0.002) {
@@ -1115,7 +1132,7 @@
     const wp = c.wp;
     wp.pb0.copy(wp.b0); wp.pb1.copy(wp.b1);
     let leftSet = false, fistHit = false;
-    c.grip[0] = c.item ? 1 : 0; c.grip[1] = 0; c.sheathK = 0;
+    c.grip[0] = c.item ? 1 : 0; c.grip[1] = 0; c.sheathK = 0; c.clutchK = 0;
     if (cls === 'bow' && c.bowK > 0.01 && c.lieK < 0.2 && c.climbK < 0.5) {
       // archery: the string comes back to an anchor at the jaw under the right eye (from the head's own frame, so it
       // stays on the face however they aim); the bow hand is on the arrow's line, as far out as keeps the left arm all
@@ -1265,10 +1282,17 @@
       }
       if (jolt !== 0) t3.addScaledVector(cf, -0.07 * jolt * jW[2] * c.flinchF).addScaledVector(cr, -0.06 * jolt * jW[2] * c.flinchSide).addScaledVector(cu, 0.03 * jolt * jW[2]);
       if (c.pickAt && c.pickL && c.pickK > 0.01) t3.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
+      // badly hurt, a free hand holds the hurt side: pressed to the front of it, the forearm across it (not while it
+      // holds anything, a bow or a weapon held in both hands, steadies a scabbard, fights, eats or picks something up)
+      const hk = cls === 'bow' ? 0 : c.hurtK * (1 - lg) * (1 - c.sheathK) * (1 - c.combatK) * (1 - c.eatLK) * (c.pickL ? 1 - c.pickK : 1) * (1 - bodyMode) * (1 - c.climbK);
+      const HU = Rig.HURT;
+      if (hk > 0.001) { t2.copy(J.chest).addScaledVector(crP, -HU.x).addScaledVector(cu, HU.y).addScaledVector(cf, HU.z); t3.lerp(t2, hk); }
+      c.clutchK = hk; c.clutchL = m > 0;      // (body.js turns its palm to the body)
       const limpL = smooth(0.1, 0.45, Math.max(c.lieK, c.buckleK * 0.9));
       if (limpL > 0) { t2.copy(shS).addScaledVector(crP, -ar).addScaledVector(cu, au).addScaledVector(cf, af); t3.lerp(t2, limpL); }
       if (c.climbK > 0.3) t3.copy(J.chest).addScaledVector(cu, 0.36 - 0.15 * Math.sin(c.climbPh)).addScaledVector(cf, 0.36).addScaledVector(crP, -0.14);
       pole.copy(crP).multiplyScalar(-0.3 * tuck).addScaledVector(cu, -0.45).addScaledVector(cf, -0.85 + 0.6 * c.combatK);
+      if (hk > 0.001) pole.lerp(t2.copy(crP).multiplyScalar(-HU.px).addScaledVector(cf, HU.pz).addScaledVector(cu, HU.py), hk);
       if (c.eatLK > 0.001) pole.lerp(upPole(crP, cu, cf, -1, c.wrapK), c.eatLK);
       if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, -m, shS, _swT, _swP); t3.lerp(_swT, k); pole.lerp(_swP, k); }
       ik(shS, t3, D.UA, D.FA, pole, elS, haS);
