@@ -546,7 +546,6 @@
       z += F.ridge * Math.exp(-(x * x) / 0.0034 - ((y - 0.046) * (y - 0.046)) / 0.00018);     // brow
       z += F.cheek * gs(ax - 0.05, y + 0.022, 0.023);                                         // cheekbones
       z += F.full * gs(ax - 0.05, y + 0.05, 0.026);                                           // full (or hollow) cheeks
-      z += 0.0045 * Math.exp(-(x * x) / 0.00008) * smooth(0.03, 0.012, y) * smooth(-0.03, -0.012, y);   // the bridge of the nose
       z += F.chin * Math.exp(-(x * x) / cw - ((y + 0.101) * (y + 0.101)) / 0.00025);          // chin
       z -= 0.0025 * Math.exp(-(x * x) / (cw * 0.75) - ((y + 0.08) * (y + 0.08)) / 0.00008);   // the dip above it
       z += 0.003 * Math.exp(-(x * x) / 0.001 - ((y + 0.055) * (y + 0.055)) / 0.0005);         // the mouth sits forward a little
@@ -579,12 +578,13 @@
     const h = new Builder(), W = [[HEAD, 1]], F = L.face, sd = L.seed;
     // the mouth's line, its half width, and the jaw: for the mouth opening (morph target 1) everything below the mouth
     // turns down a little about a hinge behind and level with it, so the chin drops and hardly moves back
-    const MY = fy(-0.059, F), wm = 0.0218 * F.mouth, JH = [fy(-0.06, F), -0.05], JA = 0.1, jc = Math.cos(JA) - 1, js = Math.sin(JA);
+    const MY = fy(-0.059, F), wm = 0.0243 * F.mouth, JH = [fy(-0.06, F), -0.05], JA = 0.1, jc = Math.cos(JA) - 1, js = Math.sin(JA);
     const jawD = (p, w) => { const Y = p[1] - JH[0], Z = p[2] - JH[1]; return [0, (Y * jc - Z * js) * w, (Y * js + Z * jc) * w]; };
     let m0 = 0, m1 = 0;
     const y086 = fy(-0.086, F), y118 = fy(-0.118, F);
-    // ---- the head itself, with painted shade: darker eye sockets and under the jaw, flushed cheeks
-    h.blob([0, 0, 0], HR, q ? 20 : 10, q ? 30 : 14, SKIN, W, p => {
+    // ---- the head itself, with painted shade: darker eye sockets and under the jaw, flushed cheeks. (Close up it is made
+    // of pieces small enough to keep it close to shapeHead's own shape, which the nose is laid on, so the nose blends in.)
+    h.blob([0, 0, 0], HR, q ? 28 : 10, q ? 44 : 14, SKIN, W, p => {
       shapeHead(p, F);
       const ax = Math.abs(p[0]);
       let t = 1 - 0.2 * smooth(y086, y118, p[1]);
@@ -592,23 +592,76 @@
       h.ct = t;
     });
     if (q) {
-      for (let sg = -1; sg <= 1; sg += 2) h.blob([sg * 0.0907 * jawK(-0.005, F), -0.005, -0.012], [0.0065, 0.021, 0.013], 6, 8, SKIN, W, (p, dx, dy, dz) => { h.cw = 0.25; h.ct = dz > 0.3 ? 0.86 : 1; });
-      // nose: narrow at the bridge, wider at the nostrils
-      const nz = faceZ(0, -0.028, F);
-      h.blob([0, -0.028, nz - 0.003], [0.0138 * F.nose, 0.024, 0.024 * F.nose], 8, 10, SKIN, W, (p, dx, dy) => { if (dy > 0) { const k = 1 - 0.62 * dy; p[0] *= k * 0.8; p[2] *= k; } else { p[0] *= 1 + 0.16 * -dy; if (dy < -0.55) p[1] = -0.55 * 0.024 - (-dy - 0.55) * 0.006; } h.cw = 0.14; h.ct = dy < -0.55 ? 0.8 : 1; });
-      // eyes: an almond of white, the iris touching both lids, a dark pupil with a point of light, lashes above
+      // ears: a shell standing out from the side of the head, its back edge further out than its front and leaning back a
+      // little, following the head's side down to the lobe; a rim round the top and back, the bowl inside it in shade
       for (let sg = -1; sg <= 1; sg += 2) {
-        const ex = sg * EX * F.gap, ey = EY, w = 0.0198 * F.eye, hh = 0.0109 * F.eye, n = 16, out = [];
-        for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), px = ex + w * ca, py = ey + hh * sa * (sa > 0 ? 0.84 : 0.82) + sg * ca * w * F.tilt; out.push([px, py, faceZ(px, py, F) + 0.0012]); }
+        const side = y => HR[0] * jawX(y, -0.015, F) * Math.sqrt(Math.max(0.05, 1 - (y / HR[1]) ** 2 - (0.015 / HR[2]) ** 2)), cb = Math.cos(0.32), sb = Math.sin(0.32), cl = Math.cos(0.2), sl = Math.sin(0.2);
+        h.blob([0, 0, 0], [0.0058, 0.03, 0.0172], 14, 20, SKIN, W, (p, dx, dy, dz) => {
+          // (in the ear's own frame: o out from the head, y up, z forward; narrower toward the lobe. The rim stands a little
+          // proud round the top and back; inside it the bowl, deepest and darkest low down toward the front)
+          let o = dx * sg, z = p[2] * (1 - 0.3 * Math.max(0, -dy) ** 1.5), y = p[1];
+          const r2 = (dy / 0.7) ** 2 + ((dz + 0.16) / 0.62) ** 2, bowl = o > 0 && dy > -0.6 ? Math.pow(Math.max(0, 1 - r2), 0.45) : 0;
+          const deep = bowl * Math.exp(-((dy + 0.2) ** 2 + (dz - 0.05) ** 2) / 0.12);
+          o = o > 0 ? o * (1 - 0.8 * bowl - 0.12 * deep + 0.18 * Math.exp(-((r2 - 1.15) ** 2) / 0.05)) : o * 0.45;
+          const xo = o * 0.0058;
+          // (its back edge out from the head, its top leaning back)
+          const x1 = xo * cb - z * sb, z1 = z * cb + xo * sb, y2 = y * cl + z1 * sl, z2 = z1 * cl - y * sl;
+          p[0] = sg * (side(y2 + 0.002) - 0.0012 + x1); p[1] = y2 + 0.002; p[2] = z2 - 0.016;
+          h.ct = dx * sg < 0 ? 0.84 : 1 - 0.3 * bowl - 0.3 * deep; h.cw = 0.32 + 0.2 * bowl;
+        });
+      }
+      // nose: lofted down from between the eyes in rings, each a rounded wedge rising off the face (its sides run out onto
+      // the cheeks, so there's no seam): low and narrow at the top, standing out further and a little wider down the
+      // bridge, a round tip, the wings either side of it with a crease where they meet the cheeks, and closed underneath,
+      // the nostrils dark there. Each ring: [height, how far out the ridge stands, its half width, how much of the wings].
+      {
+        const NR = [[0.02, 0, 0.0085, 0], [0.006, 0.0024, 0.0088, 0], [-0.008, 0.0075, 0.0088, 0], [-0.018, 0.0122, 0.0089, 0], [-0.025, 0.0158, 0.0095, 0.15],
+          [-0.0295, 0.018, 0.0103, 0.5], [-0.033, 0.0186, 0.0103, 0.82], [-0.036, 0.0168, 0.0095, 1], [-0.0385, 0.0124, 0.0078, 1], [-0.0402, 0.0064, 0.0048, 0.85],
+          [-0.0413, 0.0012, 0.0034, 0.5], [-0.0424, 0, 0.003, 0]];
+        // (the ridge's sides fall away gently and run on out over the face to nothing, TW times its half width, so the
+        // nose's edge can't be told from the face)
+        const NC = 21, TW = 1.6, fn = F.nose, wn = Math.sqrt(fn), xa = 0.0097 * wn, ra = 0.0072 * wn, AH = 0.0084 * fn;
+        const bump = t => t >= TW ? 0 : Math.pow(1 - (t / TW) * (t / TW), 2.2);
+        const n0 = h.pos.length / 3;
+        NR.forEach(([y0, hr, wr, wa], k) => {
+          const y = 0.02 + (y0 - 0.02) * (0.93 + 0.07 * fn), H = hr * fn, Wr = wr * wn, X = Math.max(Wr * TW, wa > 0 ? xa + ra : 0);
+          for (let j = 0; j < NC; j++) {
+            const v = j / (NC - 1) * 2 - 1, x = X * v, ax = Math.abs(x);
+            const c = H * bump(ax / Wr), tw = Math.abs(ax - xa) / ra, g = wa * AH * (tw >= 1 ? 0 : Math.pow(1 - tw * tw, 1.8)), hgt = Math.max(c, g);
+            // shade: the crease round the wings, the nostrils under the tip between its middle and the wings
+            let t = 1;
+            if (wa > 0.4) t -= 0.2 * Math.exp(-((ax - xa - 0.75 * ra) ** 2) / (0.06 * ra * ra)) * wa;
+            if (k >= 8 && k <= 10 && ax > 0.0022 * wn && ax < xa) t -= 0.62 * smooth(0.0022 * wn, 0.0036 * wn, ax) * smooth(xa, xa - 0.0034, ax) * (k === 9 ? 1 : 0.6);
+            h.vert(x, y, faceZ(x, y, F) + hgt - 0.0006, SKIN, W, t, 0.12 + 0.22 * smooth(-0.022, -0.032, y));
+          }
+        });
+        for (let k = 0; k < NR.length - 1; k++) for (let j = 0; j < NC - 1; j++) { const a = n0 + k * NC + j, b = a + 1, c2 = a + NC, d = c2 + 1; h.idx.push(a, c2, b, b, c2, d); }
+      }
+      // eyes: an almond of white, in shade under the upper lid; the iris tucked a little up under that lid and cut off by
+      // both lids where it reaches them, a dark pupil with a point of light; lashes above and a soft rim of lid below.
+      // The upper lid arches highest toward the nose and the lower one dips lowest toward the ear, as eyes do.
+      for (let sg = -1; sg <= 1; sg += 2) {
+        const ex = sg * EX * F.gap, ey = EY, w = 0.0186 * F.eye, hh = 0.0086 * F.eye, n = 16, out = [];
+        // the lids' edges at ca, sa (the cos and sin of the way round from the corner toward the ear, along the top)
+        const tl = ca => sg * ca * w * F.tilt;
+        const up = (ca, sa) => ey + hh * 0.84 * sa * (1 - 0.16 * sg * ca) + tl(ca), lo = (ca, sa) => ey - hh * 0.82 * sa * (1 + 0.12 * sg * ca) + tl(ca);
+        for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), px = ex + w * ca, py = sa > 0 ? up(ca, sa) : lo(ca, -sa); out.push([px, py, faceZ(px, py, F) + 0.0012]); }
         // the eye's surface: a tilted plane through the corners and lids, bulging in the middle
         const sx = (out[0][2] - out[8][2]) / (2 * w), sy = (out[4][2] - out[12][2]) / (out[4][1] - out[12][1]), z0 = (out[0][2] + out[8][2] + out[4][2] + out[12][2]) / 4;
         const surf = (x, y, o) => { const u = (x - ex) / w, v = (y - ey) / hh; return z0 + sx * (x - ex) + sy * (y - ey) + 0.003 * Math.max(0, 1 - u * u - v * v) + o; };
+        // (anything on the eye stays between the lids)
+        const inEye = (x, y) => { const ca = clamp((x - ex) / w, -1, 1), sa = Math.sqrt(1 - ca * ca); return clamp(y, lo(ca, sa) + 0.0002, up(ca, sa) - 0.0002); };
         const wi = h.pos.length / 3;
-        h.fan([ex, ey, surf(ex, ey, 0)], out, EYEW, W, 1, 0.84);
-        const ri = 0.0093 * F.eye, iy = ey + 0.0004, ring = (cx, cy, r, o) => { const pts = []; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); pts.push([x, y, surf(x, y, o)]); } return pts; };
-        h.fan([ex, iy, surf(ex, iy, 0.0012)], ring(ex, iy, ri, 0.001), IRIS, W, 1.35, 0.55);
-        h.fan([ex, iy, surf(ex, iy, 0.0018)], ring(ex, iy, ri * 0.45, 0.0017), DARK, W, 1);
-        h.fan([ex - 0.0034, iy + 0.003, surf(ex - 0.0034, iy + 0.003, 0.0026)], ring(ex - 0.0034, iy + 0.003, 0.0023, 0.0025), EYEW, W, 1.5);
+        h.fan([ex, ey, surf(ex, ey, 0)], out, EYEW, W, 0.97, 0.84);
+        for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a); h.tint[wi + 1 + k] = sa > 0.01 ? 0.64 + 0.16 * ca * ca : 0.88 + 0.04 * sa * sa; }
+        const ri = 0.0077 * F.eye, iy = ey + 0.0011 * F.eye, ring = (cx, cy, r, o, m) => { const pts = []; for (let k = 0; k < m; k++) { const a = k / m * Math.PI * 2, x = cx + r * Math.cos(a), y = inEye(x, cy + r * Math.sin(a)); pts.push([x, y, surf(x, y, o)]); } return pts; };
+        const ii = h.pos.length / 3;
+        h.fan([ex, iy, surf(ex, iy, 0.0012)], ring(ex, iy, ri, 0.001, 20), IRIS, W, 1.3, 0.55);
+        // (the lid's shade across the top of the iris)
+        for (let k = 0; k < 20; k++) { const sa = Math.sin(k / 20 * Math.PI * 2); if (sa > 0) h.tint[ii + 1 + k] *= 1 - 0.35 * sa; }
+        h.fan([ex, iy, surf(ex, iy, 0.0018)], ring(ex, iy, ri * 0.46, 0.0017, 12), DARK, W, 1);
+        const gx = ex - 0.0028 * F.eye, gy = inEye(gx, iy + 0.0024 * F.eye);
+        h.fan([gx, gy, surf(gx, gy, 0.0026)], ring(gx, gy, 0.0016 * F.eye, 0.0025, 8), EYEW, W, 1.5);
         // (as it shuts, all of the eye sinks to just behind the skin, the white's edge drawing in from the corners and down
         // from the top as it goes, so that none of it can show round the lid's edge, even from the side)
         for (let i = wi, e = h.pos.length / 3; i < e; i++) {
@@ -619,14 +672,14 @@
         // the upper lid's edge, thickest in the middle, with a flick at the outer corner
         const lt = [], lb = [];
         for (let k = 0; k <= 8; k++) {
-          const a = Math.PI * (1 - k / 8), ca = Math.cos(a), sa = Math.sin(a), px = ex + w * 1.03 * ca, py = ey + hh * 0.84 * sa + sg * ca * w * F.tilt, pz = faceZ(px, py, F) + 0.0042, outer = sg * ca > 0.8, th = (0.0005 + 0.0017 * Math.pow(sa, 0.7) + (outer ? 0.0008 : 0)) * F.lash;
+          const a = Math.PI * (1 - k / 8), ca = Math.cos(a), sa = Math.sin(a), px = ex + w * 1.03 * ca, py = up(ca, sa), pz = faceZ(px, py, F) + 0.0042, outer = sg * ca > 0.8, th = (0.0005 + 0.0017 * Math.pow(sa, 0.7) + (outer ? 0.0008 : 0)) * F.lash;
           lb.push([px, py - 0.0005, pz]); lt.push([px + (outer ? sg * 0.0012 : 0), py + th, pz - 0.0006]);
         }
         const ls = h.pos.length / 3;
         h.ribbon(lt, lb, SKIN, W, 0.26);
         // the upper lid itself: a thin fold tucked under the lash line, which comes down over the eye to blink
         const lid0 = h.pos.length / 3, dn = k => { const a = Math.PI * (1 - k / 8), ca = Math.cos(a), sa = Math.sin(a), px = ex + w * ca;
-          return [px, ey + hh * 0.84 * sa + sg * ca * w * F.tilt, ey - hh * 0.8 * sa + sg * ca * w * F.tilt]; };
+          return [px, up(ca, sa), lo(ca, sa) + hh * 0.02 * sa]; };
         // (open, it sits just behind the lash line; shut, just in front of the eye, reaching a little past its corners and
         // below its lower edge: sh, how far past)
         const sh = k => [Math.cos(Math.PI * (1 - k / 8)) * w * 0.08, -hh * 0.1];
@@ -639,9 +692,13 @@
           const [dx, sy2] = sh(k), dy = dn(k)[2] - dn(k)[1] + sy2;
           for (const [v, j] of [[lt[k], ls + 2 * k], [lb[k], ls + 2 * k + 1]]) h.morph(j, dx, dy, surf(v[0] + dx, v[1] + dy, 0.0044) - v[2]);
         }
+        // the lower lid's rim, lying over the bottom of the white, a little darker than the cheek
+        const rt = [], rb = [];
+        for (let k = 0; k <= 8; k++) { const a = Math.PI * (1 + k / 8), ca = Math.cos(a), sa = -Math.sin(a), px = ex + w * 1.01 * ca, py = lo(ca, sa); rt.push([px, py + 0.0004 * sa, faceZ(px, py, F) + 0.0026]); rb.push([px, py - 0.0006 - 0.0008 * sa, faceZ(px, py - 0.0014 * sa, F) + 0.0014]); }
+        h.ribbon(rt, rb, SKIN, W, 0.88);
         // the lid above it catches a little shade
         const dt = [], db = [];
-        for (let k = 0; k <= 6; k++) { const a = Math.PI * (1 - k / 6), ca = Math.cos(a), sa = Math.sin(a), px = ex + w * 0.98 * ca, py = ey + hh * 0.84 * sa + 0.0034 + 0.0042 * sa + sg * ca * w * F.tilt; dt.push([px, py + 0.0016, faceZ(px, py + 0.0016, F) + 0.0012]); db.push([px, py, faceZ(px, py, F) + 0.0014]); }
+        for (let k = 0; k <= 6; k++) { const a = Math.PI * (1 - k / 6), ca = Math.cos(a), sa = Math.sin(a), px = ex + w * 0.98 * ca, py = up(ca, sa) + 0.0034 + 0.0042 * sa; dt.push([px, py + 0.0016, faceZ(px, py + 0.0016, F) + 0.0012]); db.push([px, py, faceZ(px, py, F) + 0.0014]); }
         h.ribbon(dt, db, SKIN, W, 0.74);
         // brow: thicker toward the nose, tilted by the contender's temper
         const bt2 = [], bb = [];
@@ -665,8 +722,8 @@
       const n = 8, r0 = [], r1 = [], r2 = [], r3 = [], es = [];
       for (let k = 0; k <= n; k++) {
         const u = k / n * 2 - 1, e = 1 - u * u, mx = u * wm, y0 = MY + F.smile * 0.0046 * (u * u - 0.55), z = faceZ(mx, y0, F) + 0.0016, th = 0.0005 + 0.0011 * e;
-        r0.push([mx, y0 + th + 0.0034 * Math.pow(e, 0.7) * F.lip * (1 - 0.22 * Math.exp(-u * u * 30)), z]); r1.push([mx, y0 + th, z + 0.0012]);
-        r2.push([mx, y0 - th, z + 0.0012]); r3.push([mx, y0 - th - 0.0052 * Math.pow(e, 0.8) * F.lip, z + 0.0004]); es.push(e);
+        r0.push([mx, y0 + th + 0.0047 * Math.pow(e, 0.7) * F.lip * (1 - 0.22 * Math.exp(-u * u * 30)), z]); r1.push([mx, y0 + th, z + 0.0012]);
+        r2.push([mx, y0 - th, z + 0.0012]); r3.push([mx, y0 - th - 0.0066 * Math.pow(e, 0.8) * F.lip, z + 0.0004]); es.push(e);
       }
       m0 = h.pos.length / 3;
       h.ribbon(r0, r1, LIPS, W, 0.86); h.ribbon(r1, r2, LIPS, W, 0.34); h.ribbon(r2, r3, LIPS, W, 1.06);
@@ -810,7 +867,7 @@
         const line = -0.052 + 0.03 * smooth(0.028, 0.086, ax);                                        // from the mouth's corner up toward the ear
         let on = clamp((line + 0.01 - y) / 0.024, 0, 1) * clamp((p[2] + 0.052) / 0.04, 0, 1);
         if (goat) on *= clamp((0.05 - ax) / 0.022, 0, 1);
-        on *= 1 - smooth(0.03, 0.017, ax) * smooth(fy(-0.078, F), fy(-0.07, F), y) * smooth(-0.04, -0.048, y);       // the lips stay clear
+        on *= 1 - smooth(0.034, 0.02, ax) * smooth(fy(-0.078, F), fy(-0.07, F), y) * smooth(-0.04, -0.048, y);       // the lips stay clear
         const n1 = HK.vnoise(dx * 6 + sd, dy * 6 + dz * 3, 3);
         const t = -0.006 + (th0 * (1 + (stub ? 0 : 0.45 * n1)) + 0.006) * on;
         p[0] += dx * t; p[1] += dy * t * (y < y090 && !stub ? 1.25 : 1); p[2] += dz * t;
