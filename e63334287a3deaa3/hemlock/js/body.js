@@ -32,8 +32,8 @@
   // deltoid's): the top of the shoulder goes part of the way with the arm, so it rounds over from the chest into it
   // instead of the arm's rounded end turning with it like a ball in a socket
   const DLR = NB, DLL = NB + 1, NBT = NB + 2;
-  // and one past those for a ponytail, at its tie: the tail hangs from it and swings on it (swingTail)
-  const TAILB = NBT, NBX = NBT + 1;
+  // and two past those for hair that swings (swingHair): a ponytail's, at its tie, and long hair's, at the nape
+  const TAILB = NBT, LONGB = NBT + 1, NBX = NBT + 2;
   // where each bone's joint is in the bind pose
   const BIND = [[0, 0.93, 0], [0, 1.24, 0], [0, 1.635, 0],
     [-0.185, 1.44, 0], [-0.47, 1.44, 0], [-0.735, 1.44, 0], [0.185, 1.44, 0], [0.47, 1.44, 0], [0.735, 1.44, 0],
@@ -831,7 +831,8 @@
             z = Math.min(z * (1 - 0.08 * vs * f) + ca * 0.008 * ridge * f, backZ(x, y) - 0.014);
             if (k > M) { const tk = (0.024 - 0.018 * v) * smooth(0, 0.04, len); x -= sa * tk; z -= ca * tk; }
             const n1 = HK.vnoise(sa * 2.6 + sd, ca * 2.6 + y * 22, 11), wh = 1 - 0.75 * vs * f;
-            h.vert(x, y, z, HAIR, wh > 0.999 ? W : [[HEAD, wh], [CHEST, 1 - wh]], k > M ? 0.52 + 0.08 * n1 : hl[j * 4 + 3] + (0.1 * n1 - 0.07) * vs);
+            // (going with the chest more and more down the back, and toward the ends with long hair's own bone, which sways it)
+            h.vert(x, y, z, HAIR, wh > 0.999 ? W : [[HEAD, wh], [CHEST, (1 - wh) * (1 - 0.8 * vs)], [LONGB, (1 - wh) * 0.8 * vs]], k > M ? 0.52 + 0.08 * n1 : hl[j * 4 + 3] + (0.1 * n1 - 0.07) * vs);
             continue;
           }
           // the hairline here (a lock's tip comes down past the parting beside it), and the corner's place on the scalp
@@ -1419,9 +1420,10 @@
   const IDENT = new THREE.Matrix4();
   let shadowOnly = null;
   B.make = function (scene, look) {
-    const bones = [], inv = [], hj = handJoints(look, -1).concat(handJoints(look, 1)), tl = tailOf(look);
+    const bones = [], inv = [], hj = handJoints(look, -1).concat(handJoints(look, 1)), sw = swingOf(look);
     for (let i = 0; i < NBX; i++) {
-      const p = i < NB0 ? BIND[i] : i < NB ? hj[i - NB0] : i === TAILB ? tl.at : BIND[i === DLR ? UPR : UPL], bn = new THREE.Bone();
+      const sb = i === TAILB ? sw.tail : i === LONGB ? sw.long : null;
+      const p = i < NB0 ? BIND[i] : i < NB ? hj[i - NB0] : i >= TAILB ? (sb ? sb.at : BIND[HEAD]) : BIND[i === DLR ? UPR : UPL], bn = new THREE.Bone();
       bn.matrixAutoUpdate = false; bones.push(bn); inv.push(new THREE.Matrix4().makeTranslation(-p[0], -p[1], -p[2])); bn.matrixWorld.makeTranslation(p[0], p[1], p[2]);
     }
     const skel = new THREE.Skeleton(bones, inv), mat = material(), sd = look.seed || 0;
@@ -1436,7 +1438,7 @@
       scene.add(m);
       return m;
     };
-    const body = { hi: null, lo: mk(0), bones, mat, sphere, skel, mk, scene, hj, tail: tl.on ? tl : null };
+    const body = { hi: null, lo: mk(0), bones, mat, sphere, skel, mk, scene, hj, tail: sw.tail, long: sw.long };
     B.list.push(body);
     return body;
   };
@@ -1632,35 +1634,47 @@
     // slack: asleep or dead
     limp: fing([0.18, 0.3, 0.18, 0.04], [0.24, 0.38, 0.2, 0], [0.3, 0.44, 0.22, -0.03], [0.38, 0.5, 0.25, -0.07], [0.3, 0.1, 0.15, 0.15])
   };
-  // ---- a ponytail's swing. Its tip is a weight on a spring, worked out relative to the tie and pulled toward where the
-  // tail hangs from it: as it was modelled on the head, and while the head is upright partly as it would hang from an
-  // upright head, so it hangs down more than it tips when the head nods or tilts (lying down it keeps to the head).
-  // What moves it is the tie's acceleration, felt backward: it bounces with the stride, swings out when the head
-  // turns or the body stops or starts, and floats up in a jump (falling, nothing pulls it down) and drops back on
-  // landing; with a little drag from the air, it trails a touch when running. The acceleration is smoothed over a few
-  // hundredths of a second and kept below maxAcc, because the head's bob comes in uneven steps, one per simulation
-  // step, that the eye doesn't see on the head but a spring would. It never comes forward into the neck, nor swings
-  // more than about 65 degrees from where it would hang. The tail's bone is the head's, at the tie, turned by the
-  // smallest rotation from where the tail hangs on the head to where the tip is; the tail goes more and more with it
-  // toward the tip. B.TAIL is here for tuning: k the spring's stiffness, damp and air its damping (per second), hang
-  // how much it hangs from an upright head, maxA the widest swing (radians), felt and maxAcc the smoothing (seconds)
-  // and the cap (m/s/s) on the acceleration it feels.
-  B.TAIL = { k: 110, damp: 6.5, air: 0.35, hang: 0.5, maxA: 1.15, felt: 0.04, maxAcc: 22 };
-  // a look's tail: whether it has one, its tie's place in the bind pose (and from the head's joint), which way it
-  // hangs on the head (y, z) and how long it is; then its state: the tip from the tie (u) and how fast that changes
-  // (uv), the tie's last place and velocity, the acceleration felt, and when it was last moved
+  // ---- hair that swings: a ponytail, and the ends of long hair. The tip is a weight on a spring, worked out relative
+  // to where the hair hangs from (a ponytail's tie on the head, long hair's nape, on the chest's frame since it lies
+  // down the back) and pulled toward where it hangs from there: as it was modelled, and while the frame is upright
+  // partly as it would hang from an upright one, so a ponytail hangs down more than it tips when the head nods, and
+  // long hair falls away from the back when leaning back (lying down, it keeps to the frame). What moves it is that point's acceleration, felt backward: a ponytail bounces with the stride, swings
+  // out when the head turns or the body stops or starts, and floats up in a jump (falling, nothing pulls it down) and
+  // drops back on landing; with a little drag from the air it trails a touch when running. The acceleration is
+  // smoothed over a few hundredths of a second and kept below maxAcc, because the head's bob comes in uneven steps,
+  // one per simulation step, that the eye doesn't see on the head but a spring would. It never comes forward (into
+  // the neck, or the back) more than fwd, nor swings more than maxA from where it would hang, nor (side) further to
+  // either side. The bone is the frame's, at that point, turned by the smallest rotation from where the hair hangs on
+  // the frame to where the tip is; the hair goes more and more with it toward the tip. B.TAIL (the ponytail) and
+  // B.LONG are here for tuning: k the spring's stiffness, damp and air its damping (per second), hang how much it
+  // hangs from an upright frame, maxA the widest swing (radians), side the furthest to either side (0 for no limit),
+  // fwd how far forward of where it hangs it can come, felt and maxAcc the smoothing (seconds) and the cap (m/s/s) on
+  // the acceleration it feels, vy how much of it up and down it feels (long hair lies against the back, and floats
+  // less in a jump). Long hair lies still under a pack, a quiver or a bow or spear slung on the back, which
+  // it would swing into, and lying down (where away from the back is into the ground).
+  B.TAIL = { k: 110, damp: 6.5, air: 0.35, hang: 0.5, maxA: 1.15, side: 0, fwd: 0.05, felt: 0.04, maxAcc: 22, vy: 1 };
+  B.LONG = { k: 80, damp: 7, air: 0.3, hang: 0.6, maxA: 0.6, side: 0.26, fwd: 0.01, felt: 0.05, maxAcc: 18, vy: 0.4 };
+  // a look's swinging hair: for each, where it hangs from in the bind pose (and from its frame's joint), which way it
+  // hangs (y, z) and how long it is; then its state: the tip from where it hangs (u) and how fast that changes (uv),
+  // that point's last place and velocity, the acceleration felt, and when it was last moved. (A ponytail's tie and
+  // tip are in head units from the head's middle; long hair hangs from the nape to its ends on the back.)
   const TIE = [0, 0.047, -0.12], TIP = [0, -0.19, -0.158];
-  function tailOf(L) {
-    const S = HAIRS[L.hairStyle % HAIRS.length], s = L.head, y = HEAD_UP + (s - 1) * 0.118 + TIE[1] * s, z = 0.004 + TIE[2] * s;
-    const dy = TIP[1] - TIE[1], dz = TIP[2] - TIE[2], l = Math.hypot(dy, dz);
-    return { on: !!(S && S.tail), at: [0, BIND[HEAD][1] + y, z], rl: [0, y, z], dy: dy / l, dz: dz / l, len: l * s, u: V(), uv: V(), r: V(), vr: V(), af: V(), p: V(), n: 0, f: -9 };
+  function swingOf(L) {
+    const S = HAIRS[L.hairStyle % HAIRS.length], s = L.head, H0 = BIND[HEAD][1] + HEAD_UP + (s - 1) * 0.118;
+    const mk = (on, frame, at, to) => {
+      if (!on) return null;
+      const dy = to[1] - at[1], dz = to[2] - at[2], l = Math.hypot(dy, dz), F = BIND[frame];
+      return { at, rl: [0, at[1] - F[1], at[2] - F[2]], dy: dy / l, dz: dz / l, len: l, u: V(), uv: V(), r: V(), vr: V(), af: V(), p: V(), n: 0, f: -9 };
+    };
+    return { tail: mk(!!(S && S.tail), HEAD, [0, H0 + TIE[1] * s, 0.004 + TIE[2] * s], [0, H0 + TIP[1] * s, 0.004 + TIP[2] * s]),
+      long: mk(!!(S && S.drape), CHEST, [0, H0 - 0.118 * s, 0.004 - 0.075 * s], [0, H0 - 0.308 * s, -0.122]) };
   }
   // the frame's length, and a count of frames, so a tail that wasn't drawn last frame starts again from rest
   let _dt = 1 / 60, _fn = 0;
   B.tick = function (dt) { _dt = clamp(dt || 1 / 60, 1 / 240, 1 / 20); _fn++; };
   const TR = V(), TD = V(), TG = V(), TT = V(), TA = V(), TV = V(), TP = V(), TX = V(), TQ = new THREE.Quaternion();
-  function swingTail(S, H, bone, PK) {
-    const P = B.TAIL, e = H.elements, len = S.len, dt = _dt;
+  function swingHair(S, H, bone, P, PK) {
+    const e = H.elements, len = S.len, dt = _dt;
     TR.set(S.rl[0], S.rl[1], S.rl[2]).applyMatrix4(H);
     // which way it hangs on the head (the head's y and z axes are H's second and third columns) ...
     TD.set(e[4] * S.dy + e[8] * S.dz, e[5] * S.dy + e[9] * S.dz, e[6] * S.dy + e[10] * S.dz);
@@ -1670,10 +1684,10 @@
     TT.copy(TD).lerp(TG, P.hang * up).normalize();
     if (S.f !== _fn - 1 || TR.distanceToSquared(S.r) > 0.36) { S.u.copy(TT).multiplyScalar(len); S.uv.set(0, 0, 0); S.af.set(0, 0, 0); S.n = 0; S.r.copy(TR); }
     S.f = _fn;
-    // the tie's velocity, and the acceleration the tail feels (none until there are two velocities to compare)
+    // the velocity where it hangs from, and the acceleration the hair feels (none until there are two velocities to compare)
     TV.subVectors(TR, S.r).multiplyScalar(1 / dt);
     if (S.n > 0) {
-      TA.subVectors(TV, S.vr).multiplyScalar(1 / dt);
+      TA.subVectors(TV, S.vr).multiplyScalar(1 / dt); TA.y *= P.vy;
       const l = TA.length();
       if (l > P.maxAcc) TA.multiplyScalar(P.maxAcc / l);
       S.af.lerp(TA, 1 - Math.exp(-dt / P.felt));
@@ -1682,11 +1696,13 @@
     TP.copy(S.u);
     TA.copy(TT).multiplyScalar(len).sub(S.u).multiplyScalar(P.k).addScaledVector(S.uv, -P.damp).addScaledVector(TX.addVectors(S.uv, TV), -P.air).sub(S.af);
     S.uv.addScaledVector(TA, dt); S.u.addScaledVector(S.uv, dt);
-    // its length; no more than maxA from where it would hang; not forward of where it hangs on the head
+    // its length; no more than maxA from where it would hang, nor side to either side; not forward of where it hangs
     TX.copy(S.u).normalize();
     const ca = TX.dot(TT), cm = Math.cos(P.maxA);
     if (ca < cm) { TA.copy(TX).addScaledVector(TT, -ca).normalize(); TX.copy(TT).multiplyScalar(cm).addScaledVector(TA, Math.sin(P.maxA)); }
-    const fz = TX.x * e[8] + TX.y * e[9] + TX.z * e[10], zm = S.dz + 0.05;
+    const sx = TX.x * e[0] + TX.y * e[1] + TX.z * e[2];
+    if (P.side && Math.abs(sx) > P.side) { const k = sx - Math.sign(sx) * P.side; TX.x -= e[0] * k; TX.y -= e[1] * k; TX.z -= e[2] * k; TX.normalize(); }
+    const fz = TX.x * e[8] + TX.y * e[9] + TX.z * e[10], zm = S.dz + P.fwd;
     if (fz > zm) { TX.x -= e[8] * (fz - zm); TX.y -= e[9] * (fz - zm); TX.z -= e[10] * (fz - zm); TX.normalize(); }
     // with a pack on, it lies on the pack's lid rather than going into it: the lid as rig.js draws it, on the chest's
     // frame (PK; its axes are the chest's left, up and forward), its middle 0.205 behind the chest's joint and 0.16
@@ -1705,6 +1721,14 @@
     X.set(e[0], e[1], e[2]).applyQuaternion(TQ); Y.set(e[4], e[5], e[6]).applyQuaternion(TQ); Z.set(e[8], e[9], e[10]).applyQuaternion(TQ);
     bone.matrixWorld.makeBasis(X, Y, Z).setPosition(TR);
   }
+  // hair kept still on its frame (and started again from rest when it next swings)
+  function stillHair(S, H, bone) {
+    const e = H.elements;
+    TR.set(S.rl[0], S.rl[1], S.rl[2]).applyMatrix4(H);
+    X.set(e[0], e[1], e[2]); Y.set(e[4], e[5], e[6]); Z.set(e[8], e[9], e[10]);
+    bone.matrixWorld.makeBasis(X, Y, Z).setPosition(TR);
+    S.f = -9;
+  }
   // c: the character (its joints J and frames fr come from Rig.solve); off: how far to shift the whole body (for
   // drawing in between simulation steps)
   B.pose = function (body, c, off) {
@@ -1716,7 +1740,8 @@
     set(bn[HIPS], L0, f.Ub, f.pF, J.hips);
     set(bn[CHEST], L1, f.cu, f.cf, J.chest);
     set(bn[HEAD], L2, f.hu, f.hf, J.head);
-    if (body.tail) swingTail(body.tail, bn[HEAD].matrixWorld, bn[TAILB], c.hasPack ? bn[CHEST].matrixWorld : null);
+    if (body.tail) swingHair(body.tail, bn[HEAD].matrixWorld, bn[TAILB], B.TAIL, c.hasPack ? bn[CHEST].matrixWorld : null);
+    if (body.long) { if (c.hasPack || c.arrowsN > 0 || (c.swapMask & 24) || c.lieK > 0.2) stillHair(body.long, bn[CHEST].matrixWorld, bn[LONGB]); else swingHair(body.long, bn[CHEST].matrixWorld, bn[LONGB], B.LONG, null); }
     chain(bn[UPR], bn[FOR], bn[HAR], J.shR, J.elR, J.haR, L1, f.cu, f.cf, f.cr);
     chain(bn[UPL], bn[FOL], bn[HAL], J.shL, J.elL, J.haL, L1, f.cu, f.cf, L1);
     half(bn[DLR], J.shR, J.elR, L1, f.cu, f.cf, f.cr); half(bn[DLL], J.shL, J.elL, L1, f.cu, f.cf, L1);
