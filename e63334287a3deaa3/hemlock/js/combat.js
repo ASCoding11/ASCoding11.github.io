@@ -61,7 +61,8 @@
     if (c.act.type !== 'idle' || !c.item) return;
     const d = HK.ITEMS[c.item];
     if (d.kind !== 'weapon') return;
-    C.setAct(c, 'throw', { clip: 'throw', w: 0.3, r: 0.14, rc: 0.3, from: new Float64Array(c.up), thrown: false });
+    // (a spear like a javelin: its own clip)
+    C.setAct(c, 'throw', { clip: d.cls === 'spear' ? 'throwS' : 'throw', w: 0.3, r: 0.14, rc: 0.3, from: new Float64Array(c.up), thrown: false });
     c.stamina = Math.max(0, c.stamina - 10); c.stamT = T.STAM_DELAY;
   };
   // bow: hold attack to draw, let go to loose
