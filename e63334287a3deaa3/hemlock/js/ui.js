@@ -496,8 +496,8 @@
   // Hair, beard and clothes by name, the colours as swatches. While it is open the rest of the menu steps aside and the
   // camera comes in on you, standing on a start stone (main.js). What you pick is saved with the settings
   // (settings.look, core.js) and sent to the room when you join (net.js), so everyone sees you as you chose.
-  const LOOK_NAMES = { y: ['Masculine', 'Feminine'], f: ['Oval', 'Square', 'Round', 'Narrow', 'Heart', 'Rugged'], h: ['Tousled', 'Long', 'Top knot', 'Cropped', 'Curls', 'Bob', 'Tied back', 'Crest', 'Swept back', 'Bald'], b: ['No beard', 'Stubble', 'Full beard', 'Goatee'], m: ['None', 'Freckles', 'Scar', 'Face paint'], o: ['Tunic', 'Jerkin', 'Vest'] };
-  const LOOK_ROWS = [['y', 'Build'], ['f', 'Head'], ['h', 'Hair'], ['c', 'Hair colour'], ['k', 'Skin'], ['e', 'Eyes'], ['b', 'Beard'], ['m', 'Face marks'], ['o', 'Clothes']];
+  const LOOK_NAMES = { y: ['Masculine', 'Feminine'], f: ['Oval', 'Square', 'Round', 'Narrow', 'Heart', 'Rugged'], h: ['Tousled', 'Long', 'Top knot', 'Cropped', 'Curls', 'Bob', 'Tied back', 'Crest', 'Swept back', 'Bald'], b: ['No beard', 'Stubble', 'Full beard', 'Goatee'], m: ['None', 'Freckles', 'Scar', 'Face paint'], o: ['Tunic', 'Jerkin', 'Vest'], w: ['Nothing', 'Headband', 'Bandana', 'Wool cap'] };
+  const LOOK_ROWS = [['y', 'Build'], ['f', 'Head'], ['h', 'Hair'], ['c', 'Hair colour'], ['w', 'Headwear'], ['k', 'Skin'], ['e', 'Eyes'], ['b', 'Beard'], ['m', 'Face marks'], ['o', 'Clothes']];
   const hexOf = v => '#' + v.toString(16).padStart(6, '0'), lum = v => 0.3 * (v >> 16 & 255) + 0.59 * (v >> 8 & 255) + 0.11 * (v & 255);
   // the colours in a sensible order: hair dark to fair, skin fair to dark
   const swOrder = k => { const a = [...Array(HK.Body.CHOICES[k]).keys()].sort((i, j) => lum(HK.Body.swatch(k, i)) - lum(HK.Body.swatch(k, j))); return k === 'k' ? a.reverse() : a; };
