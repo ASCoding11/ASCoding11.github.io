@@ -375,15 +375,19 @@
     if (!im || counts[type] >= im.instanceMatrix.count) return;
     im.setMatrixAt(counts[type]++, m);
   };
+  // one lying loose (also something being picked up, until the hand gets to it: rig.js)
+  Items.drawLying = function (type, pos, quat) {
+    const sc = DRAW_SCALE[type] || 1;
+    _s.set(sc, sc, sc);
+    Items.drawAt(type, _m.compose(pos, quat, _s));
+    if (type === 'bow') Items.drawAt('bowstring', _m);
+  };
   Items.drawLoose = function (cam, range) {
     const r2 = range * range;
     for (const it of list.values()) {
       const dx = it.pos.x - cam.x, dz = it.pos.z - cam.z;
       if (dx * dx + dz * dz > r2) continue;
-      const sc = DRAW_SCALE[it.type] || 1;
-      _s.set(sc, sc, sc);
-      Items.drawAt(it.type, _m.compose(it.pos, it.quat, _s));
-      if (it.type === 'bow') Items.drawAt('bowstring', _m);
+      Items.drawLying(it.type, it.pos, it.quat);
     }
   };
   Items.endDraw = function () {
