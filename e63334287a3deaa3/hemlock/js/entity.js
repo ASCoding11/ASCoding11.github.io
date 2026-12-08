@@ -91,7 +91,7 @@
   };
 
   // ------------------------------------------------------------------ one simulation step for an owned character
-  P.canAct = function () { return this.alive && !this.sleeping && !this.climb && !this.swimming && !this.frozen; };
+  P.canAct = function () { return this.alive && !this.sleeping && !this.climb && !this.swimming && !this.frozen && this.lieK < 0.45; };
   P.step = function (dt) {
     const inp = this.inp, C = HK.Combat;
     if (!this.alive) { this.deadT += dt; this.vel.x *= 0.9; this.vel.z *= 0.9; this.fall(dt); this.animate(dt); return; }
@@ -127,7 +127,8 @@
     const a = this.act;
     // the body turns to where you aim; mid-swing it can only turn so fast, so a cut can't be spun through a crowd
     const dy = HK.angDiff(inp.yaw, this.yaw), swinging = a.type === 'attack' && a.t < a.w + a.r;
-    const maxTurn = (swinging ? T.TURN_RATE_ATTACK : 16) * dt;
+    // (getting up from the ground, they only turn once they are sitting up)
+    const maxTurn = (swinging ? T.TURN_RATE_ATTACK : 16) * dt * (1 - HK.smooth(0.3, 0.6, this.lieK));
     this.yaw = HK.wrap(this.yaw + clamp(dy, -maxTurn, maxTurn));
     this.pitch = inp.pitch;
     const depth = W.waterDepth(this.pos.x, this.pos.z);
@@ -148,6 +149,7 @@
       if (depth > 0.3) speed *= lerp(1, T.WADE_MULT, HK.smooth(0.3, 1, depth));
     }
     if (this.rest <= 0) speed *= 0.8;
+    if (this.lieK > 0.12) speed *= 1 - HK.smooth(0.12, 0.5, this.lieK);     // getting up: not before they are on their feet
     if (this.sickT > 0) speed *= 0.75;
     if (this.frozen) speed = 0;
     const f = _f.set(Math.sin(this.yaw), 0, Math.cos(this.yaw)), r = _r.set(-Math.cos(this.yaw), 0, Math.sin(this.yaw));
@@ -352,9 +354,11 @@
   P.die = function (cl) {
     if (!this.alive) return;
     this.alive = false; this.sleeping = false; this.climb = null; this.deadT = 0;
-    // falls away from whoever struck the blow (mostly): onto the back if it came from in front
+    // falls away from whoever struck the blow (mostly): onto the back if it came from in front. Whoever dies sitting or
+    // lying on the ground (asleep, or getting up) slumps back where they are instead, onto the back (diedSat; rig.js)
     const ax = cl && cl.ax != null ? cl.ax - this.pos.x : 0, az = cl && cl.az != null ? cl.az - this.pos.z : 0, fr = Math.sin(this.yaw) * ax + Math.cos(this.yaw) * az;
-    this.lieSide = Math.abs(fr) > 0.05 ? ((fr > 0) === (Math.random() < 0.8) ? 1 : -1) : (Math.random() < 0.5 ? 1 : -1);
+    this.diedSat = this.lieK > 0.02;
+    this.lieSide = this.diedSat ? 1 : Math.abs(fr) > 0.05 ? ((fr > 0) === (Math.random() < 0.8) ? 1 : -1) : (Math.random() < 0.5 ? 1 : -1);
     HK.Combat.setAct(this, 'dead', {});
     const direct = cl && cl.aid != null;
     const by = direct ? cl.aid : (this.lastHitBy != null && HK.now() - (this.lastHitT || 0) < 12000 ? this.lastHitBy : null);
@@ -409,7 +413,8 @@
       if (this.rustleT <= 0) { this.rustleT = sp > 3 ? 0.3 : 0.55; HK.emit('sfx', 'rustle', this.pos.x, this.pos.y + 0.6, this.pos.z); }
     }
     this.airK = damp(this.airK, this.grounded || this.climb || this.swimming ? 0 : 1, 10, dt);
-    if (this.alive) { this.dying = false; this.buckleK = 0; this.flingK = 0; this.lieK = damp(this.lieK, this.sleeping ? 1 : 0, 4, dt); }
+    // lying down to sleep is sitting down and then lying back, at an even pace (rig.js); getting up, the other way round
+    if (this.alive) { this.dying = false; this.buckleK = 0; this.flingK = 0; this.lieK = this.sleeping ? Math.min(1, this.lieK + dt / T.LIE_DOWN) : Math.max(0, this.lieK - dt / T.GET_UP); }
     else {
       // a death: the knees give first, then the body topples, slowly and then faster, and lands with a jolt
       if (!this.dying) { this.dying = true; this.lie0 = this.lieK; }
@@ -417,8 +422,8 @@
       let k = u * u;
       if (land > 0) k = 1 - 0.07 * Math.exp(-land * 8) * Math.abs(Math.sin(land * 14));
       this.lieK = l0 + (1 - l0) * k;
-      this.buckleK = (1 - l0) * HK.smooth(0, 0.2, t);
-      this.flingK = (1 - l0) * Math.sin(Math.PI * u) * (land > 0 ? 0 : 1);
+      this.buckleK = this.diedSat ? 0 : (1 - l0) * HK.smooth(0, 0.2, t);
+      this.flingK = this.diedSat ? 0 : (1 - l0) * Math.sin(Math.PI * u) * (land > 0 ? 0 : 1);
     }
     this.swimK = damp(this.swimK, this.swimming ? 1 : 0, 6, dt);
     this.climbK = damp(this.climbK, this.climb ? 1 : 0, 10, dt);
@@ -445,7 +450,7 @@
     this.alive = true; this.hp = T.HP; this.stamina = T.STAMINA; this.hunger = 100; this.rest = 100; this.poison = null; this.sickT = 0;
     this.belt = [null, null, null, null]; this.pack = null; this.sel = 0; this.arrowsN = 0; this.hasPack = false; this.item = null;
     this.climb = null; this.sleeping = false; this.swimming = false; this.crouch = false; this.grounded = true; this.kills = 0; this.deadT = 0;
-    this.lieK = 0; this.lastHitBy = null; this.hidden = false; this.concealed = false; this.showT = 0; this.wp.fresh = false;
+    this.lieK = 0; this.diedSat = false; this.lastHitBy = null; this.hidden = false; this.concealed = false; this.showT = 0; this.wp.fresh = false;
     this.act = { type: 'idle', t: 0, seq: ++this.actSeq, t0: HK.now() };
     this.changed();
   };

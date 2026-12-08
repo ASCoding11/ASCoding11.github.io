@@ -32,6 +32,8 @@
     REST_TIME: 560,            // s awake from fully rested to exhausted
     REST_SLEEP_NIGHT: 2.8,     // % rest per second asleep at night
     REST_SLEEP_DAY: 1.3,       // % rest per second asleep by day
+    LIE_DOWN: 1.5, GET_UP: 0.9, // s: sitting down and lying back to sleep; sitting up and standing again (moving waits
+                               // for the first half of getting up, acting a little longer)
     TIRED_AT: 25,              // % rest below which you are tired (less stamina)
     POISON_DEADLY_DPS: 9, POISON_DEADLY_TIME: 14,
     POISON_SICK_TIME: 18,

@@ -334,7 +334,7 @@
   function applyState(c, f) {
     c.crouch = !!(f[2] & 1); c.sprinting = !!(f[2] & 2); c.grounded = !!(f[2] & 4); c.swimming = !!(f[2] & 8); c.sleeping = !!(f[2] & 16);
     c.aiming = !!(f[2] & 64); c.hasPack = !!(f[2] & 128); c.climb = (f[2] & 256) ? GHOST_CLIMB : null;
-    if ((f[2] & 32) && c.alive) { c.alive = false; c.deadT = 0; c.lieSide = (f[2] & 512) ? -1 : 1; C.setAct(c, 'dead', {}); }
+    if ((f[2] & 32) && c.alive) { c.alive = false; c.deadT = 0; c.diedSat = c.lieK > 0.02; c.lieSide = (f[2] & 512) ? -1 : 1; C.setAct(c, 'dead', {}); }
     c.hp = f[3];
     const item = f[4] >= 0 ? Items.TYPES[f[4]] : null;
     if (item !== c.item) { c.item = item || null; c.wp.fresh = false; }
