@@ -111,6 +111,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-09', version: '2.43', title: 'A new look for What\'s new', kind: 'feature',
+     items: [
+      'What\'s new is a newsstand now: every new game and every big game update gets its own magazine cover, made from a picture of the game.',
+      'Click or tap a cover to read the whole story, with a big Play button that opens the game right away and Next story to keep reading.',
+      'Scroll the covers sideways or use the arrows. The last one, In brief, lists the latest small fixes and changes.',
+      'All updates still opens the full list of every change.']},
     {date: '2026-12-09', version: '2.42', title: 'Six new stories', kind: 'feature',
      tags: ['Flood Crew', 'Leaf Sweep'], items: [
       'Flood Crew: three new stories of four jobs each, on their own tabs on the job board once Marlow Row has a star.',

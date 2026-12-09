@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "A new look for What's new": "Novedades con un aspecto nuevo",
+    "What's new is a newsstand now: every new game and every big game update gets its own magazine cover, made from a picture of the game.": "Novedades ahora es un quiosco: cada juego nuevo y cada actualización grande de un juego tiene su propia portada de revista, hecha con una imagen del juego.",
+    "Click or tap a cover to read the whole story, with a big Play button that opens the game right away and Next story to keep reading.": "Haz clic o toca una portada para leer la nota completa, con un botón grande de Jugar que abre el juego al instante y Siguiente nota para seguir leyendo.",
+    "Scroll the covers sideways or use the arrows. The last one, In brief, lists the latest small fixes and changes.": "Desliza las portadas hacia los lados o usa las flechas. La última, En breve, reúne los arreglos y cambios pequeños más recientes.",
+    "All updates still opens the full list of every change.": "Ver todas sigue abriendo la lista completa de cambios.",
     "Six new stories": "Seis historias nuevas",
     "Flood Crew": "Flood Crew",
     "Leaf Sweep": "Leaf Sweep",
