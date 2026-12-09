@@ -1707,6 +1707,8 @@
     m.userData.wndN = { value: 0 };
     // a hood lying on the back (HOOD_GLSL): whether there is one, and how far its point hangs to one side
     m.userData.hood = { value: new THREE.Vector2() };
+    // how far the tunic's hem has swung (swingHem), across the hips in their own frame (x their left, z forward)
+    m.userData.hem = { value: new THREE.Vector4() };
     m.onBeforeCompile = sh => {
       sh.uniforms.uRim = B.rim;
       if (wrapChunk == null && THREE.ShaderChunk && THREE.ShaderChunk.lights_lambert_pars_fragment) {
@@ -1715,9 +1717,9 @@
       }
       sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: HK.noise3() }; sh.uniforms.uDirtFine = B.dirtU; sh.uniforms.uBand = m.userData.band; sh.uniforms.uBend = m.userData.bend; sh.uniforms.uClothOn = B.clothU; sh.uniforms.uHit = m.userData.hit;
       sh.uniforms.uWnd = m.userData.wnd; sh.uniforms.uWndN = m.userData.wndN; sh.uniforms.uBlood = B.bloodU;
-      sh.uniforms.uHood = m.userData.hood; sh.uniforms.uHoodE = { value: HOOD_E };
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nattribute vec4 cloth;\nattribute float wnd;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying vec4 vCloth;\nvarying float vWnd;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position; vCloth = cloth; vWnd = wnd;');
+      sh.uniforms.uHood = m.userData.hood; sh.uniforms.uHoodE = { value: HOOD_E }; sh.uniforms.uHem = m.userData.hem;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nattribute vec4 cloth;\nattribute float wnd;\nuniform vec4 uHem;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying vec4 vCloth;\nvarying float vWnd;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position; vCloth = cloth; vWnd = wnd;\n' + HEM_GLSL);
       // the dirt: once a spot is dirty enough it is covered, splotch by splotch as the noise allows, in the colour of
       // whichever kind of dirt it mostly is (lighter and darker by the noise's g), and its shine goes (hkDirt, which the
       // highlight above reads); then the soaking darkens dirt and all
@@ -2126,6 +2128,47 @@
     X.set(e[0], e[1], e[2]).applyQuaternion(TQ); Y.set(e[4], e[5], e[6]).applyQuaternion(TQ); Z.set(e[8], e[9], e[10]).applyQuaternion(TQ);
     bone.matrixWorld.makeBasis(X, Y, Z).setPosition(TR);
   }
+  // ---- the tunic's skirt swings: its hem, 17 cm below the hips' joint, is a weight on a short pendulum there, pushed
+  // about by the acceleration the hips feel (side to side with each stride, back when setting off, forward when
+  // stopping, out when turning) and held back by the air going past (about 6 cm back at a run). How far it has swung,
+  // across the hips in their own frame, goes to the vertex shader (uHem, HEM_GLSL), which moves the side of the skirt
+  // facing that way out with it and leaves the side facing away against the legs, more toward the hem (the border
+  // moves as one) and with the hem rising a little as it swings out. Kept still lying down or swimming.
+  B.HEM = { k: 130, damp: 6, air: 1.2, felt: 0.05, maxAcc: 22, max: 0.08, vy: 0.5 };
+  const HEM_GLSL = ['if (abs(cloth.w - 2.0) < 0.3 && dot(uHem.xz, uHem.xz) > 1e-8) {',
+    '  float hk = smoothstep(0.99, 0.84, position.y), hl = length(uHem.xz);',
+    '  vec2 hd = uHem.xz / hl, hn = normalize(position.xz + vec2(1e-5, 0.0));',
+    '  float hw = hk * smoothstep(-0.5, 0.9, dot(hn, hd));',
+    '  transformed.xz += uHem.xz * hw;',
+    '  transformed.y += hw * hl * hl * 2.6;',
+    '}'].join('\n');
+  const HM = V(), HV = V(), HA = V(), HU = V(), HY = V();
+  function swingHem(body, H, still) {
+    const S = body.hem || (body.hem = { u: V(), uv: V(), r: V(), vr: V(), af: V(), n: 0, f: -9 }), P = B.HEM, dt = _dt, h = body.mat.userData.hem.value, e = H.elements;
+    HY.set(e[4], e[5], e[6]);
+    HM.set(e[12], e[13], e[14]).addScaledVector(HY, -0.17);
+    if (still) { h.set(0, 0, 0, 0); S.f = -9; return; }
+    if (S.f !== _fn - 1 || HM.distanceToSquared(S.r) > 0.36) { S.u.set(0, 0, 0); S.uv.set(0, 0, 0); S.af.set(0, 0, 0); S.n = 0; S.r.copy(HM); }
+    S.f = _fn;
+    // the hem's hanging point's velocity, and the acceleration it feels (none until there are two velocities)
+    HV.subVectors(HM, S.r).multiplyScalar(1 / dt);
+    if (S.n > 0) {
+      HA.subVectors(HV, S.vr).multiplyScalar(1 / dt); HA.y *= P.vy;
+      const l = HA.length();
+      if (l > P.maxAcc) HA.multiplyScalar(P.maxAcc / l);
+      S.af.lerp(HA, 1 - Math.exp(-dt / P.felt));
+    }
+    S.vr.copy(HV); S.n++;
+    // pulled back to hanging straight, damped, slowed by the air against its own velocity, pushed by what it feels
+    HA.copy(S.u).multiplyScalar(-P.k).addScaledVector(S.uv, -P.damp).addScaledVector(HU.addVectors(S.uv, HV), -P.air).sub(S.af);
+    S.uv.addScaledVector(HA, dt); S.u.addScaledVector(S.uv, dt);
+    // across the hips only, and no further than max
+    S.u.addScaledVector(HY, -S.u.dot(HY));
+    const l = S.u.length();
+    if (l > P.max) { S.u.multiplyScalar(P.max / l); S.uv.addScaledVector(S.u, -S.uv.dot(S.u) / (P.max * P.max)); }
+    S.r.copy(HM);
+    h.set(S.u.x * e[0] + S.u.y * e[1] + S.u.z * e[2], 0, S.u.x * e[8] + S.u.y * e[9] + S.u.z * e[10], 0);
+  }
   // hair kept still on its frame (and started again from rest when it next swings)
   function stillHair(S, H, bone) {
     const e = H.elements;
@@ -2148,6 +2191,7 @@
     if (body.tail) swingHair(body.tail, bn[HEAD].matrixWorld, bn[TAILB], B.TAIL, c.hasPack ? bn[CHEST].matrixWorld : null);
     if (body.long) { if (c.hasPack || c.arrowsN > 0 || (c.swapMask & 24) || c.lieK > 0.2) stillHair(body.long, bn[CHEST].matrixWorld, bn[LONGB]); else swingHair(body.long, bn[CHEST].matrixWorld, bn[LONGB], B.LONG, null); }
     if (body.scarf) { if (c.lieK > 0.85) stillHair(body.scarf, bn[CHEST].matrixWorld, bn[SCARFB]); else swingHair(body.scarf, bn[CHEST].matrixWorld, bn[SCARFB], B.SCARF, null); }
+    swingHem(body, bn[HIPS].matrixWorld, c.lieK > 0.2 || c.swimK > 0.4);
     if (body.wear) for (let k = 0; k < 2; k++) { const S = body.wear[k]; if (c.lieK > 0.2) stillHair(S, bn[HEAD].matrixWorld, bn[WEARB + k]); else swingHair(S, bn[HEAD].matrixWorld, bn[WEARB + k], S.P, c.hasPack ? bn[CHEST].matrixWorld : null); }
     chain(bn[UPR], bn[FOR], bn[HAR], J.shR, J.elR, J.haR, L1, f.cu, f.cf, f.cr);
     chain(bn[UPL], bn[FOL], bn[HAL], J.shL, J.elL, J.haL, L1, f.cu, f.cf, L1);
