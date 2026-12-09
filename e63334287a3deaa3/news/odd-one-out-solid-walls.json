@@ -1,0 +1,19 @@
+{
+  "kind": "fix",
+  "title": "Odd One Out: walls stay solid",
+  "img": "m/thumbs/odd-one-out.jpg",
+  "tags": ["Odd One Out", "Fix"],
+  "items": [
+    "Squeezing between an object and a wall could push you into the wall, which set off the out-of-bounds warning, or pop you out on the other side. That no longer happens on any map: you stop at the wall and slide along it.",
+    "It happened most on Willow Lane and in Brightside Office, around shelves and boxes that stand close to a wall.",
+    "A sofa or a bench squeezed between two things could freeze there for good. Now it can slide its way out."
+  ],
+  "es": {
+    "Odd One Out: walls stay solid": "Odd One Out: las paredes ya no se atraviesan",
+    "Odd One Out": "Odd One Out",
+    "Fix": "Arreglo",
+    "Squeezing between an object and a wall could push you into the wall, which set off the out-of-bounds warning, or pop you out on the other side. That no longer happens on any map: you stop at the wall and slide along it.": "Al meterte entre un objeto y una pared, el juego podía empujarte dentro de la pared, lo que hacía saltar el aviso de «Fuera del mapa», o sacarte por el otro lado. Eso ya no pasa en ningún mapa: te detienes en la pared y te deslizas a lo largo de ella.",
+    "It happened most on Willow Lane and in Brightside Office, around shelves and boxes that stand close to a wall.": "Pasaba sobre todo en Willow Lane y en Brightside Office, junto a los estantes y las cajas que están cerca de una pared.",
+    "A sofa or a bench squeezed between two things could freeze there for good. Now it can slide its way out.": "Un sillón o un banco apretado entre dos cosas podía quedarse atascado allí para siempre. Ahora puede salir deslizándose."
+  }
+}

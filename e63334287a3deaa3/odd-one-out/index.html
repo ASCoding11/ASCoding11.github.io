@@ -3463,20 +3463,21 @@ function groundAt(e,cs,r){
   return g;
 }
 // a long body is a row of circles with gaps between them: the line through their centres mustn't cross a wall,
-// or a sofa could straddle a thin wall and turn its way through it
-function spineHit(e,cs,h){
-  if(cs.length<2)return false;const y=e.pos.y;
+// or a sofa could straddle a thin wall and turn its way through it. skip: boxes that don't count (moveEnt passes what
+// the line already crossed before the step); into: collect every box crossed there instead of stopping at the first.
+function spineHit(e,cs,h,skip,into){
+  if(cs.length<2)return false;const y=e.pos.y;let hit=false;
   const a=cs[0],b=cs[cs.length-1],dx=b[0]-a[0],dz=b[1]-a[1];
   for(const b2 of solidsNear(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1]))){
-    if(b2.ent===e||b2.kind==='ceil'||!(b2.y1>y+STEP&&b2.y0<y+h))continue;
+    if(b2.ent===e||b2.kind==='ceil'||!(b2.y1>y+STEP&&b2.y0<y+h)||(skip&&skip.indexOf(b2)>=0))continue;
     let t0=0,t1=1;
     for(const [o,d,lo,hi] of [[a[0],dx,b2.x0,b2.x1],[a[1],dz,b2.z0,b2.z1]]){
       if(Math.abs(d)<1e-9){if(o<=lo||o>=hi){t0=2;break}continue}
       let u=(lo-o)/d,v=(hi-o)/d;if(u>v)[u,v]=[v,u];t0=Math.max(t0,u);t1=Math.min(t1,v);if(t0>=t1)break;
     }
-    if(t0<t1)return true;
+    if(t0<t1){if(!into)return true;into.push(b2);hit=true}
   }
-  return false;
+  return hit;
 }
 function overlapping(e){const cs=[],f=shapeOf(e,e.yaw,cs),r=f.r,h=f.h;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const c of cs){x0=Math.min(x0,c[0]);x1=Math.max(x1,c[0]);z0=Math.min(z0,c[1]);z1=Math.max(z1,c[1])}
   const y=e.pos.y;
@@ -3484,7 +3485,40 @@ function overlapping(e){const cs=[],f=shapeOf(e,e.yaw,cs),r=f.r,h=f.h;let x0=1e9
     if(!(b2.y1>y+STEP&&b2.y0<y+h)&&!(b2.y1<=y+STEP&&b2.y1>y-.6&&y>=b2.y0-.01&&capFor(b2,h)))continue;
     for(const c of cs){const cx=clamp(c[0],b2.x0,b2.x1),cz=clamp(c[1],b2.z0,b2.z1);if((c[0]-cx)**2+(c[1]-cz)**2<(r-.03)**2)return true}}
   return spineHit(e,cs,h)}
-const _cs=[];
+// Walls have the last word. pushOut moves a body out of walls first and out of furniture and objects last, so where a
+// body doesn't fit between an object and a wall the object used to win: it pushed the body's middle into the wall (which
+// counts as out of bounds), and from there one long step on a slow computer could carry it out of the far side. A body
+// that got under a shelf it didn't fit under, or a small one that jumped in under an object standing on a crate, got the
+// same: the thing threw it out of its nearest side, wall or no wall. So after each step the straight line from where the
+// body's middle was (px, pz) to where it is now is checked, and if it enters a wall the middle wasn't already inside,
+// the body stops at that wall's face and keeps the part of its move that runs along the wall, so it slides instead of
+// sticking. A wall counts at the heights where it pushes a body (see pushOut), its top included.
+function wallStop(e,px,pz,h){
+  const y=e.pos.y;let hit=false;
+  for(let pass=0;pass<3;pass++){
+    const dx=e.pos.x-px,dz=e.pos.z-pz,len=Math.hypot(dx,dz);if(len<1e-6)break;
+    let t=1,ax=0,face=0;
+    for(const b2 of solidsNear(Math.min(px,e.pos.x),Math.min(pz,e.pos.z),Math.max(px,e.pos.x),Math.max(pz,e.pos.z))){
+      if((b2.kind!=='wall'&&b2.kind!=='fence')||!(b2.y1>y+STEP?b2.y0<y+h:b2.y1>y-.6&&y>=b2.y0-.01))continue;
+      if(px>b2.x0&&px<b2.x1&&pz>b2.z0&&pz<b2.z1)continue;                                // already inside it: let it out
+      let t0=-1,t1=1,a=0,miss=false;                                                     // where the line enters and leaves the box
+      for(let k=0;k<2;k++){
+        const o=k?pz:px,d=k?dz:dx,lo=k?b2.z0:b2.x0,hi=k?b2.z1:b2.x1;
+        if(Math.abs(d)<1e-9){if(o<=lo||o>=hi){miss=true;break}continue}
+        let u=(lo-o)/d,v=(hi-o)/d;if(u>v){const w=u;u=v;v=w}
+        if(u>t0){t0=u;a=k}if(v<t1)t1=v;
+      }
+      if(miss)continue;if(t0<0)t0=0;
+      if(t0<t1&&t0<t){t=t0;ax=a;face=a?(dz>0?b2.z0-.002:b2.z1+.002):(dx>0?b2.x0-.002:b2.x1+.002)}
+    }
+    if(t>=1)break;
+    hit=true;
+    if(pass<2){if(ax)e.pos.z=face;else e.pos.x=face}                                     // stop at that face, keep the move along it
+    else{t=Math.max(0,t-.002/len);e.pos.x=px+dx*t;e.pos.z=pz+dz*t}                       // a third wall in the way: stop short of it
+  }
+  return hit;
+}
+const _cs=[],_was=[];
 function moveEnt(e,dt){
   if(!MAP)return;
   const oy=e.pos.y;
@@ -3492,10 +3526,26 @@ function moveEnt(e,dt){
   // move in steps no longer than most of the body's radius: at a slow laptop's frame rate a small, quick prop
   // would otherwise cover more than a wall's thickness in one frame and come out on the far side
   const mx=e.vel.x*dt,mz=e.vel.z*dt,moving=!!(mx||mz),n=moving?Math.min(10,Math.max(1,Math.ceil(Math.hypot(mx,mz)/Math.max(.05,r*.8)))):1;
+  const long=_cs.length>1;
   for(let k=0;k<n;k++){
-    const px=e.pos.x,pz=e.pos.z;e.pos.x+=mx/n;e.pos.z+=mz/n;shapeOf(e,e.yaw,_cs);
+    const px=e.pos.x,pz=e.pos.z;
+    // what a long body's line already crosses (normally nothing; a shelf it got under and doesn't fit under, or another
+    // player who walked into it) doesn't hold it there: only crossing something more does
+    if(long){_was.length=0;spineHit(e,_cs,h,null,_was)}
+    e.pos.x+=mx/n;e.pos.z+=mz/n;shapeOf(e,e.yaw,_cs);
     pushOut(e,_cs,r,h,!moving);
-    if(_cs.length>1&&spineHit(e,_cs,h)){e.pos.x=px;e.pos.z=pz;shapeOf(e,e.yaw,_cs)}
+    // the wall check comes before the long body's own (an object can push a long body flat against a wall, with its
+    // line just inside it: checked first, that held it there for good). Where the step would take a long body's line
+    // across something, it keeps only the part of the step that runs along one axis, or none of it: it used to lose the
+    // whole step every time, so a sofa squeezed between two things (one pushing it, its line against the other) froze
+    // there for good, and now it slides out
+    const ex=e.pos.x,ez=e.pos.z;
+    if(wallStop(e,px,pz,h))shapeOf(e,e.yaw,_cs);
+    if(long&&spineHit(e,_cs,h,_was)){
+      let ok=false;
+      for(const [x,z] of [[px,ez],[ex,pz]]){e.pos.x=x;e.pos.z=z;if(wallStop(e,px,pz,h))continue;shapeOf(e,e.yaw,_cs);if(!spineHit(e,_cs,h,_was)){ok=true;break}}
+      if(!ok){e.pos.x=px;e.pos.z=pz;shapeOf(e,e.yaw,_cs)}
+    }
   }
   // keep to the map, or to the hunters' waiting room for whoever is in it (the space between them has no floor: on
   // Willow Lane a prop could climb the yard fence and drop off the outside, below the map where nobody can reach it)
