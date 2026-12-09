@@ -326,7 +326,7 @@
     "The water gives you away: going in is heard across the whole hall, and every step you wade calls it closer.": "El agua te delata: caer al agua se oye en toda la sala, y cada paso que das dentro lo trae más cerca.",
     "It gets a little sharper each hall further in: it hears farther, reacts faster and moves quicker. Easy stays gentle; Hard does not.": "Se vuelve un poco más atento en cada sala: oye desde más lejos, reacciona antes y se mueve más rápido. Fácil sigue siendo suave; Difícil no.",
     "Standing still and quiet on a tile is still safe, and pebbles, bottles, toys and flares pull it away.": "Quedarte quieto y en silencio sobre una baldosa sigue siendo seguro, y las piedras, botellas, juguetes y bengalas lo alejan.",
-    "Driftfall: a new look for every character": "Driftfall: un aspecto nuevo para cada personaje",
+    "Driftfall characters get real builds": "Los personajes de Driftfall tienen cuerpos de verdad",
     "Redesigned characters": "Personajes rediseñados",
     "Driftfall": "Driftfall",
     "Characters look more like people and less like blocks: a smaller head on a neck, arms that taper to the wrist, a narrower waist and boots with a toe and a sole.": "Los personajes parecen más personas y menos bloques: una cabeza más pequeña sobre un cuello, brazos que se estrechan hasta la muñeca, una cintura más fina y botas con punta y suela.",

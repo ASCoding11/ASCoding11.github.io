@@ -399,7 +399,7 @@
       'The water gives you away: going in is heard across the whole hall, and every step you wade calls it closer.',
       'It gets a little sharper each hall further in: it hears farther, reacts faster and moves quicker. Easy stays gentle; Hard does not.',
       'Standing still and quiet on a tile is still safe, and pebbles, bottles, toys and flares pull it away.']},
-    {date: '2026-11-26', version: '1.64', title: 'Driftfall: a new look for every character', kind: 'feature',
+    {date: '2026-11-26', version: '1.64', title: 'Driftfall characters get real builds', kind: 'feature',
      cover: 'Redesigned characters', tags: ['Driftfall'], items: [
       'Characters look more like people and less like blocks: a smaller head on a neck, arms that taper to the wrist, a narrower waist and boots with a toe and a sole.',
       'Not everyone is the same shape any more: lean, average and broad builds, some with wider shoulders. Your outfit picks yours, and the Noob gets one from your colour.',
