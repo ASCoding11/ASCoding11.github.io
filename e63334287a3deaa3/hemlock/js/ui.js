@@ -359,7 +359,7 @@
       const out = me.alive && me.inFog;
       const txt = out ? L('You are in the fog. Get back inside the wall.') : z.shrinking ? L('The fog is closing in') : z.nextIn > 0 ? L('Fog closes in {t}', { t: mmss(z.nextIn) }) : L('The fog has closed');
       set('zoneLine', 'text', txt); set('zoneLine', 'cls', out ? 'bad' : '');
-      set('fogv', 'op', out ? 0.75 : 0);
+      set('fogv', 'op', out ? 0.4 : 0);
     } else { set('zoneLine', 'text', ''); set('fogv', 'op', 0); }
     // what the arena has let loose nearest to you
     const hp = me.alive ? me.pos : (view || me.pos), tn = M.time(), hz = M.phase === 'play' ? HK.Arena.nearest(hp.x, hp.z, tn) : null;
@@ -496,8 +496,8 @@
   // Hair, beard and clothes by name, the colours as swatches. While it is open the rest of the menu steps aside and the
   // camera comes in on you, standing on a start stone (main.js). What you pick is saved with the settings
   // (settings.look, core.js) and sent to the room when you join (net.js), so everyone sees you as you chose.
-  const LOOK_NAMES = { h: ['Tousled', 'Long', 'Top knot', 'Cropped', 'Curls', 'Bob', 'Tied back', 'Crest', 'Swept back', 'Bald'], b: ['No beard', 'Stubble', 'Full beard', 'Goatee'], o: ['Tunic', 'Jerkin', 'Vest'] };
-  const LOOK_ROWS = [['h', 'Hair'], ['c', 'Hair colour'], ['k', 'Skin'], ['b', 'Beard'], ['o', 'Clothes']];
+  const LOOK_NAMES = { y: ['Masculine', 'Feminine'], f: ['Oval', 'Square', 'Round', 'Narrow', 'Heart', 'Rugged'], h: ['Tousled', 'Long', 'Top knot', 'Cropped', 'Curls', 'Bob', 'Tied back', 'Crest', 'Swept back', 'Bald'], b: ['No beard', 'Stubble', 'Full beard', 'Goatee'], m: ['None', 'Freckles', 'Scar', 'Face paint'], o: ['Tunic', 'Jerkin', 'Vest'], w: ['Nothing', 'Headband', 'Bandana', 'Wool cap'], n: ['Nothing', 'Scarf', 'Hood'] };
+  const LOOK_ROWS = [['y', 'Build'], ['f', 'Head'], ['h', 'Hair'], ['c', 'Hair colour'], ['w', 'Headwear'], ['k', 'Skin'], ['e', 'Eyes'], ['b', 'Beard'], ['m', 'Face marks'], ['o', 'Clothes'], ['n', 'Scarf or hood']];
   const hexOf = v => '#' + v.toString(16).padStart(6, '0'), lum = v => 0.3 * (v >> 16 & 255) + 0.59 * (v >> 8 & 255) + 0.11 * (v & 255);
   // the colours in a sensible order: hair dark to fair, skin fair to dark
   const swOrder = k => { const a = [...Array(HK.Body.CHOICES[k]).keys()].sort((i, j) => lum(HK.Body.swatch(k, i)) - lum(HK.Body.swatch(k, j))); return k === 'k' ? a.reverse() : a; };
@@ -512,14 +512,16 @@
   }
   UI.lookOpen = false;
   function lookDress(on) {
-    UI.lookOpen = on; $('menu').classList.toggle('dress', on);
-    if (on) { renderLook(); UI.spin = 0; }
+    UI.lookOpen = on; UI.lookFace = false; $('menu').classList.toggle('dress', on);
+    if (on) { renderLook(); UI.spin = 0; UI.spinTo = null; }
   }
   function lookPick(e) {
     const b = e.target.closest('button[data-k]');
     if (!b) return;
     const l = HK.settings.look, k = b.dataset.k, n = HK.Body.CHOICES[k], foc = document.activeElement === b;
     l[k] = b.dataset.v != null ? +b.dataset.v : (lookIdx()[k] + +b.dataset.d + n) % n;
+    if (k !== 'k') UI.lookFace = k !== 'o' && k !== 'y' && k !== 'n';         // (the camera comes in on your head for a head, hair or beard, back out for the build, clothes or what's round the neck)
+    if (k === 'n') UI.spinTo = l.n === 2 ? 2.4 : 0;            // (and turns you round to show a hood lying on your back, back to the front for a scarf)
     HK.Sfx.unlock(); HK.Sfx.play('ui'); HK.saveSettings(); renderLook();
     if (foc) { const q = $('lookRows').querySelector(b.dataset.v != null ? '[data-k="' + k + '"][data-v="' + l[k] + '"]' : '[data-k="' + k + '"][data-d="' + b.dataset.d + '"]'); if (q) q.focus(); }
   }
@@ -527,7 +529,7 @@
   function lookSpin() {
     let px = null;
     const m = $('menu');
-    m.addEventListener('pointerdown', e => { if (UI.lookOpen && e.target === m) { px = e.clientX; try { m.setPointerCapture(e.pointerId); } catch (er) {} } });
+    m.addEventListener('pointerdown', e => { if (UI.lookOpen && e.target === m) { px = e.clientX; UI.spinTo = null; try { m.setPointerCapture(e.pointerId); } catch (er) {} } });
     m.addEventListener('pointermove', e => { if (px == null) return; UI.spin = (UI.spin || 0) + (e.clientX - px) * 0.011; px = e.clientX; });
     const up = () => { px = null; };
     m.addEventListener('pointerup', up); m.addEventListener('pointercancel', up);
@@ -559,7 +561,7 @@
     }
     const keys = HK.isTouch
       ? [['Left stick', 'move'], ['Drag the right side', 'look and aim'], ['Hit', 'swing (hold for a heavy cut, or to draw the bow)'], ['Block', 'raise your guard (with a bow: aim)'], ['Use', 'pick up, climb a tree'], ['Belt', 'tap a slot to hold what is in it'], ['Log', 'the logbook: what is safe to eat'], ['Map', 'the arena and the fog wall'], ['Pack', 'your backpack (drop things from here)']]
-      : [['W A S D', 'move'], ['Mouse', 'look and aim'], ['Left click', 'swing. Hold it through the windup for a heavy cut. With a bow: hold to draw, let go to shoot'], ['Right click', 'raise your guard. With a bow: aim'], ['Shift / C', 'sprint / crouch'], ['Space', 'jump'], ['E', 'pick up, climb a tree'], ['1 2 3 4', 'hold what is in that belt slot (or scroll)'], ['Q / G', 'drop / throw what you hold'], ['R', 'eat'], ['L', 'logbook: what is safe to eat'], ['M', 'map'], ['Tab', 'backpack'], ['Z', 'sleep'], ['Esc', 'pause']];
+      : [['W A S D', 'move'], ['W W', 'tap W twice and keep it held to sprint'], ['Mouse', 'look and aim'], ['Click', 'swing. Hold it through the windup for a heavy cut. With a bow: hold to draw, let go to shoot'], ['F', 'heavy cut'], ['Shift', 'hold to raise your guard (or hold the right button). With a bow: aim'], ['C', 'crouch'], ['Space', 'jump'], ['E', 'pick up, climb a tree'], ['1 2 3 4', 'hold what is in that belt slot (or scroll)'], ['Q / G', 'drop / throw what you hold'], ['R', 'eat'], ['L', 'logbook: what is safe to eat'], ['M', 'map'], ['Tab', 'backpack'], ['Z', 'sleep'], ['Esc', 'pause']];
     $('keysList').innerHTML = keys.map(k => '<b>' + k[0] + '</b><span>' + k[1] + '</span>').join('');
     const click = (id, fn) => $(id).addEventListener('click', () => { HK.Sfx.unlock(); HK.Sfx.play('ui'); fn(); });
     const myName = () => { s.name = $('name').value.trim().slice(0, 14); HK.saveSettings(); return s.name || 'Contender'; };
@@ -567,8 +569,8 @@
     // your look
     $('lookBox').addEventListener('toggle', () => lookDress($('lookBox').open));
     $('lookRows').addEventListener('click', lookPick);
-    click('btnFace', () => { const l = s.look; Object.assign(l, lookIdx()); l.s = HK.newLookSeed(); HK.saveSettings(); renderLook(); });       // (what the rows show stays)
-    click('btnLookAll', () => { s.look = { s: HK.newLookSeed(), h: -1, c: -1, k: -1, b: -1, o: -1 }; HK.saveSettings(); renderLook(); });
+    click('btnFace', () => { const l = s.look; Object.assign(l, lookIdx()); l.s = HK.newLookSeed(); UI.lookFace = true; HK.saveSettings(); renderLook(); });       // (what the rows show stays)
+    click('btnLookAll', () => { s.look = Object.assign({ s: HK.newLookSeed() }, HK.LOOK_ANY); UI.lookFace = false; HK.saveSettings(); renderLook(); });
     click('btnLookDone', () => { $('lookBox').open = false; });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && UI.lookOpen && UI.screen === 'menu') $('lookBox').open = false; });
     lookSpin();

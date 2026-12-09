@@ -196,6 +196,8 @@ if(window.BackRoomLang)BackRoomLang.add({
   'Eight prompts. The rarer your answer, the deeper you dive.':'Ocho consignas. Cuanto más rara tu respuesta, más hondo buceas.','Ten prompts. Say what most people would say.':'Diez consignas. Di lo que diría la mayoría.',
   'Find the mystery country on a globe that glows hotter the closer you get.':'Encuentra el país misterioso en un globo que brilla más caliente cuanto más te acercas.',
   'Three new sudokus every day: Easy, Medium and Hard.':'Tres sudokus nuevos cada día: Fácil, Medio y Difícil.','Turn today’s word into POOP, one letter at a time.':'Convierte la palabra de hoy en POOP, de a una letra.',
+  'One chess puzzle a day: find the winning move.':'Un problema de ajedrez por día: encuentra la jugada ganadora.','Spotless':'Impecable',
+  'Solved · {n} slip':'Resuelto · {n} desliz','Solved · {n} slips':'Resuelto · {n} deslices',
   'Three numbers to estimate a day. How many times out will you be?':'Tres números para calcular por día. ¿Por cuántas veces le vas a errar?',
   'Stretch a shape until it looks the right real-life size.':'Estira una forma hasta que parezca de su tamaño real.',
   'Name something in the category before the pufferfish pops.':'Di algo de la categoría antes de que explote el pez globo.','Online · 2 to 12, or bots':'En línea · 2 a 12, o bots',
@@ -228,6 +230,7 @@ const DAILY_GAMES=[
   // Logic
   {slug:'ninefold',   name:'Ninefold',     icon:'🔢', cat:'logic',  blurb:'Three new sudokus every day: Easy, Medium and Hard.', ready:true, show:'{score} of 3 solved'}, // sudoku
   {slug:'poopdle',    name:'Poopdle',      icon:'💩', cat:'logic',  blurb:'Turn today\u2019s word into POOP, one letter at a time.', ready:true, show:'Solved in {tries} moves'}, // a word ladder to POOP (like Weaver)
+  {slug:'forkful',    name:'Forkful',      icon:'♞', cat:'logic',  blurb:'One chess puzzle a day: find the winning move.', ready:true, show:'Solved · {score|slip}', zero:'Spotless'}, // chess puzzles
   {slug:'thereabouts',name:'Thereabouts',  icon:'✉️', cat:'logic',  blurb:'Three numbers to estimate a day. How many times out will you be?', ready:true, show:'Average {score|x100}'}, // estimation questions
   // Estimation
   {slug:'yardstick',  name:'Yardstick',    icon:'📏', cat:'est',    blurb:'Stretch a shape until it looks the right real-life size.', ready:true, show:'{score} / 500'}, // size by eye: five rounds, 100 points each

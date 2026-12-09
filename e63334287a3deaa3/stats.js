@@ -659,6 +659,9 @@
     // The colour of the player's name tile (avatar.js), kept the same way. Only a Google account publishes its own choice.
     var nt = x.u && okNt(x.nt) ? x.nt : okNt(cur.nt) ? cur.nt : '';
     if (nt && !(nt === 't0' && !okNt(cur.nt))) nd.nt = nt;
+    // Which of their badges the player picked to show (miles.js: localStorage badges:v1), kept the same way; any account.
+    var bp = okBp(x.bp) ? x.bp : okBp(cur.bp) ? cur.bp : '';
+    if (bp && !(bp === 'p0' && !okBp(cur.bp))) nd.bp = bp;
     // A Google account: say so, with its display name (never the email or photo), so the admin page can tell accounts apart.
     if (x.u) {
       nd.ga = 1; var gn = cleanName(x.u.displayName, 40); if (gn) nd.gn = gn;
@@ -692,6 +695,16 @@
   function localNt(uid) {
     var o = sj('nametile:v1'); if (!obj(o) || o.v !== 1 || o.uid !== uid || !Number.isInteger(o.t) || o.t < 0 || o.t > 99) return '';
     return o.t ? 't1:' + o.t : 't0';
+  }
+  // The badge pick travels as bp: 'p1:<shown items>/<hidden items>' or 'p0' (automatic); miles.js checks it again and
+  // only ever uses it to hide or order badges the player holds. localBp: this browser's pick for this account, or ''.
+  function okBp(b) { return typeof b === 'string' && b.length <= 1200 && (b === 'p0' || /^p1:[a-z0-9.,:-]*\/[a-z0-9.,:-]*$/.test(b)); }
+  function localBp(uid) {
+    var o = sj('badges:v1'); if (!obj(o) || o.v !== 1 || o.uid !== uid) return '';
+    if (o.auto) return 'p0';
+    var ok = function (a) { return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string' && /^[am]\.[a-z0-9-]{1,30}(?::[a-z0-9-]{1,30})?$/.test(x); }).slice(0, 24) : []; };
+    var b = 'p1:' + ok(o.s).join(',') + '/' + ok(o.h).join(',');
+    return okBp(b) ? b : '';
   }
   function okGe(v) { return typeof v === 'string' && /^1\.[A-Za-z0-9+/=]{20,120}\.[A-Za-z0-9+/=]{8,40}\.[A-Za-z0-9+/=]{20,600}$/.test(v); }
   // A Google account's email, sealed to the admin key, when this browser hasn't sealed it for this account yet ('' otherwise).
@@ -733,7 +746,7 @@
       var batch = bg[0], ge = bg[1];
       var keep = Object.keys(o.lkd).filter(function (k) { return o.lkd[k] === uid; });
       var v1 = o.v1 && (!o.v1.u || o.v1.u === uid) ? o.v1 : null;
-      var x = { uid: uid, batch: batch, b: o.b, hw: hwOf(o, uid), v1: v1, abs: abs, keep: keep, n: n, u: u, now: c.now(), av: localAv(uid), nt: localNt(uid), ge: ge };
+      var x = { uid: uid, batch: batch, b: o.b, hw: hwOf(o, uid), v1: v1, abs: abs, keep: keep, n: n, u: u, now: c.now(), av: localAv(uid), nt: localNt(uid), bp: localBp(uid), ge: ge };
       return c.db.ref(PATH + '/' + uid).transaction(function (cur) {
         x.now = c.now();
         return c.J.parse(JSON.stringify(apply(cur, x)));
@@ -949,6 +962,6 @@
     load: load, flush: flush, publish: function () { return publish(false); }, engaged: function () { return engaged(Date.now()); },
     local: function (gk) { flush(); var t = load().tc; return gk ? t[gk] || 0 : t; }, apply: apply, cleanDays: cleanDays,
     setIdle: function (ms) { IDLE = ms; }, setGrace: function (ms) { GRACE = ms; }, setPub: function (ms) { PUB_MS = ms; }, setSave: function (ms) { SAVE_MS = ms; },
-    link: link, anyTarget: function () { anyTarget = true; }, localAv: localAv, localNt: localNt, seasonKey: seasonKey, retired: retired, PATH: PATH, sealGe: sealGe, okGe: okGe, cleanSx: cleanSx
+    link: link, anyTarget: function () { anyTarget = true; }, localAv: localAv, localNt: localNt, localBp: localBp, seasonKey: seasonKey, retired: retired, PATH: PATH, sealGe: sealGe, okGe: okGe, cleanSx: cleanSx
   };
 })();

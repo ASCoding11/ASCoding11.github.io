@@ -491,17 +491,26 @@
       curtain.position.set(e.x, e.y - 14, e.z); curtain.scale.set(e.r, 99, e.r);
       lid.position.set(e.x, e.y + 85, e.z); lid.scale.set(e.r * 1.5, 1, e.r * 1.5);
       for (const u of [curtain.material.uniforms, lid.material.uniforms]) { u.k.value = k; u.t.value = t; u.fl.value = fl; u.L.value = L; }
+      curtain.material.uniforms.R.value = e.r; curtain.material.uniforms.uSl.value.set(Math.cos(e.i * 2.4 + 0.7) * 7, Math.sin(e.i * 2.4 + 0.7) * 7);
       const dc = Math.hypot(cam.x - e.x, cam.z - e.z), inside = smooth(e.r + 16, e.r - 12, dc) * k;
       if (inside > A.dark) A.dark = inside;
       // how near the rain is, for the sound of it (sfx.js): heard, muffled, from a good way outside the curtain
       const near = smooth(e.r + 70, e.r - 4, dc) * k;
       if (near > A.rainFar) A.rainFar = near;
-      // seen from outside, the cloud is a heap of dark billows over the rain (from underneath it is just a dark sky)
+      // seen from outside, the cloud is a heap of dark billows over the rain (from underneath it is just a dark sky),
+      // lit from inside round where a bolt has just come out of it
       const outK = smooth(e.r - 12, e.r + 26, dc) * k;
       if (outK > 0.02) {
+        let nl = 0;
+        for (const b of bolts) { const age = t - b.t0; if (age >= 0 && age <= 0.36 && Math.hypot(b.tx - e.x, b.tz - e.z) < e.r * 1.5) litBy[nl++] = b; }
         for (let j = 0; j < 20; j++) {
           const rim = j < 12, a = j / (rim ? 12 : 8) * TAU + hash(j, 3, 9) * 0.5 + t * 0.012, rr = e.r * (rim ? 1.08 : 0.5) * (0.8 + 0.4 * hash(j, 1, 9)), sz = e.r * (0.8 + 0.5 * hash(j, 2, 9));
-          puff(e.x + Math.cos(a) * rr, e.y + 88 + (rim ? 0 : 13) + 5 * Math.sin(t * 0.1 + j), e.z + Math.sin(a) * rr, sz, sz * 0.62, 0.075 * L + fl * 0.4, 0.09 * L + fl * 0.45, 0.115 * L + fl * 0.6, 0.92 * outK, 0, 3);
+          const px = e.x + Math.cos(a) * rr, pz = e.z + Math.sin(a) * rr;
+          let lk = 0;
+          for (let q = 0; q < nl; q++) { const b = litBy[q], d = Math.hypot(px - b.tx, pz - b.tz) / (e.r * 0.6); lk += boltK(t - b.t0)[0] * Math.exp(-d * d); }
+          // (by day, the cloud's own light hides most of it)
+          lk = Math.min(lk, 1) * (HK.settings.flash ? 0.55 : 0.3) * (1 - 0.6 * HK.Sky.light);
+          puff(px, e.y + 88 + (rim ? 0 : 13) + 5 * Math.sin(t * 0.1 + j), pz, sz, sz * 0.62, 0.075 * L + fl * 0.4 + lk * 0.9, 0.09 * L + fl * 0.45 + lk * 0.92, 0.115 * L + fl * 0.6 + lk * 1.2, 0.92 * outK, 0, 3);
         }
       }
       // where the next bolts will land: a ring of sparks the size of the danger, brighter as it charges
@@ -1459,7 +1468,7 @@
   }
   // how far up it is (0 to 1): a fifth of the way while the warning lasts, the rest over the next 16 s; down again
   // over the last 14. The whirlpool spins up once the water is nearly in, and dies away before it drains.
-  const cPond = col(0x3a7c92), cFlood = col(0x52705f);
+  const cFlood = col(0x52705f);
   function floodGround(e) {
     const g = floodMesh.geometry, p = g.attributes.position, gr = g.attributes.ground;
     for (let i = 0; i < p.count; i++) gr.array[i] = W.h(e.x + p.getX(i) * e.r, e.z + p.getZ(i) * e.r);
@@ -1525,7 +1534,7 @@
       const lvl = W.WATER_Y + (e.top - W.WATER_Y) * k, dip = e.dipMax * wk * k, fm = floodMesh.material, u = fm.userData.u;
       if (floodMesh.userData.ev !== e) floodGround(e);
       floodMesh.visible = true;
-      fm.color.copy(cPond).lerp(cFlood, smooth(0.05, 0.6, k));
+      fm.color.copy(W.waterCol).lerp(cFlood, smooth(0.05, 0.6, k));
       floodMesh.position.set(e.x, lvl, e.z); floodMesh.scale.set(e.r, 1, e.r);
       u.uDip.value = dip; u.uEye.value = e.eye / e.r; u.uWr.value = e.wr / e.r; u.uK.value = wk; u.uT.value = t - e.ta; u.uDetail.value = lowQ() ? 0 : 1;
       floodRip.repeat.set(e.r / 5.3, e.r / 5.3); floodRip.offset.copy(W.ripple.offset);
@@ -1548,6 +1557,23 @@
       }
     }
   };
+
+  // What a flood leaves behind, for the newest two (World.setWet): the ground it covered stays wet once the water has
+  // gone, drying from the high-water mark down over about two minutes (dark, with a sheen; boots get muddy there and
+  // footsteps squelch); puddles stay a while longer in the flat low spots, shrinking as they dry; and a line of
+  // washed-up twigs, leaves and froth stays at the high-water mark for the rest of the match, with pale silt below it
+  // and the grass laid flat the way the water drained. All from the event's own times, so every browser sees the same.
+  function wetMarks(t) {
+    let n = 0;
+    for (let i = events.length - 1; i >= 0 && n < 2; i--) {
+      const e = events[i];
+      if (e.kind !== 'flood' || !e.placed || t < e.ta || e.top == null) continue;
+      const lo = W.WATER_Y, hw = lo + (e.top - lo) * (t < e.te - 14 ? floodK(e, t) : 1), dry = smooth(e.te + 8, e.te + 130, t);
+      W.setWet(n++, e.x, e.z, e.r, hw, lo + 0.15 + (hw - lo) * (1 - dry), 1 - smooth(e.te + 110, e.te + 150, t),
+        smooth(e.te - 3, e.te + 2, t) * (1 - smooth(e.te + 40, e.te + 210, t)), smooth(e.te - 12, e.te - 5, t));
+    }
+    for (; n < 2; n++) W.setWet(n, 0, 0, 0, 0, -1e4, 0, 0, 0);
+  }
 
   // ------------------------------------------------------------------ a supply crate
   // Not a danger: a crate of good gear that comes down from high above under a striped canopy, drifting in on the wind
@@ -1719,8 +1745,20 @@
   // vent mouths, firelight), the crows, the rain, the storm's curtain and cloud, and the bolts. Puffs and decals are
   // worked out afresh every frame from the time alone, so there is nothing to keep in step between browsers.
   const MAXP = 1500, MAXD = 320;
+  // a flat slice of the shared noise (its smooth channel), for the storm's streaks: one read of a small flat picture
+  let streakT = null;
+  function streakTex() {
+    if (streakT) return streakT;
+    const src = HK.noise3().image.data, N = 32, d = new Uint8Array(N * N);
+    for (let i = 0; i < N * N; i++) d[i] = src[i * 2 + 1];
+    const t = new THREE.DataTexture(d, N, N, THREE.RedFormat, THREE.UnsignedByteType);
+    // (its streaks are metres across, so it is never seen shrunk much before the haze takes it: no smaller copies)
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+    t.needsUpdate = true;
+    return (streakT = t);
+  }
   let puffMesh = null, decMesh = null, birdIM = null, rain = null, curtain = null, lid = null, boltMesh = null, floodMesh = null, floodRip = null;
-  let pPos, pPar, pCol, dPos, dPar, dCol, dNrm, nP = 0, nD = 0, nB = 0, boltPos, boltCol;
+  let pPos, pPar, pCol, dPos, dPar, dCol, dNrm, nP = 0, nD = 0, nB = 0, boltA, boltB, boltW;
   const bolts = [], scorch = [], BURN_AT = ['chest', 'hips', 'haL', 'haR', 'knL', 'knR'];
   let scorchI = 0;
   const _m = new THREE.Matrix4(), _f = new THREE.Vector3(), _r = new THREE.Vector3(), _u = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color(), _c2 = new THREE.Color();
@@ -1760,31 +1798,81 @@
     const s = { x, y, z, nx: _n.x, ny: _n.y, nz: _n.z, r: rad, t0: HK.Match.time() };
     if (scorch.length < 36) scorch.push(s); else { scorch[scorchI] = s; scorchI = (scorchI + 1) % 36; }
   }
-  // a bolt from the cloud to (x, y0, z): a jagged ribbon with two forks, turned to face the camera as it is made
+  // A bolt from the cloud down to (x, y0, z). Its path comes from its seed, so every browser draws the same one: a
+  // main channel that zigzags at every scale (each stretch split in two and its middle pushed aside, six times over),
+  // and a few branches that fork off its upper part, heading down and out, sometimes fork again, and fade out in the
+  // air. Each stretch is one strip (see the bolt's shader in A.build), its core and glow drawn together. A bolt is
+  // kept as rows of BOLT_N numbers, one for each stretch: its two ends, the core's and the glow's half-widths, how
+  // bright it is, and whether it is part of a branch (branches only light up for the first stroke).
+  const BOLT_N = 10, ROUGH = [0.13, 0.16, 0.19, 0.21, 0.22, 0.22], _bv2 = new THREE.Vector2(), litBy = [];
+  function zig(r, ax, ay, az, bx, by, bz, levels, rough0) {
+    let pts = [ax, ay, az, bx, by, bz];
+    for (let l = 0; l < levels; l++) {
+      const out = [], k = ROUGH[Math.min(l + rough0, ROUGH.length - 1)];
+      for (let i = 0; i + 3 < pts.length; i += 3) {
+        const px = pts[i], py = pts[i + 1], pz = pts[i + 2], qx = pts[i + 3], qy = pts[i + 4], qz = pts[i + 5];
+        const dx = qx - px, dy = qy - py, dz = qz - pz, L = Math.hypot(dx, dy, dz) || 1e-6;
+        // two directions square to the stretch, and its middle pushed out along them
+        _a.set(dx / L, dy / L, dz / L);
+        _b.set(Math.abs(_a.y) < 0.9 ? 0 : 1, Math.abs(_a.y) < 0.9 ? 1 : 0, 0);
+        _s.crossVectors(_a, _b).normalize(); _b.crossVectors(_a, _s);
+        const u = r.range(-1, 1) * k * L, v = r.range(-1, 1) * k * L;
+        out.push(px, py, pz, (px + qx) / 2 + _s.x * u + _b.x * v, (py + qy) / 2 + _s.y * u + _b.y * v, (pz + qz) / 2 + _s.z * u + _b.z * v);
+      }
+      out.push(pts[pts.length - 3], pts[pts.length - 2], pts[pts.length - 1]);
+      pts = out;
+    }
+    return pts;
+  }
+  // a row for each stretch of a path. k0 and k1 are how bright it is at its start and its end, cw and gw the core's
+  // and the glow's half-widths where it is brightest (a branch thins as it fades).
+  function boltRows(rows, pts, cw, gw, k0, k1, br) {
+    const n = pts.length / 3 - 1;
+    for (let i = 0; i < n; i++) {
+      const k = k0 + (k1 - k0) * (i + 0.5) / n, t = 0.45 + 0.55 * k / Math.max(k0, 1e-3);
+      rows.push(pts[i * 3], pts[i * 3 + 1], pts[i * 3 + 2], pts[i * 3 + 3], pts[i * 3 + 4], pts[i * 3 + 5], cw * t, gw * t, k, br);
+    }
+  }
   function addBolt(x, y0, z, y1, sd) {
-    const cam = HK.Game.camera.position, r = HK.rng(sd), N = 13, H = y1 - y0, ox = r.range(-12, 12), oz = r.range(-12, 12), pts = [], segs = [];
-    for (let i = 0; i <= N; i++) {
-      const f = i / N, wob = Math.pow(Math.sin(f * Math.PI), 0.6) * 2.4 + 0.25;
-      pts.push(new THREE.Vector3(x + ox * f + (i && i < N ? r.range(-wob, wob) : 0), y0 + H * f, z + oz * f + (i && i < N ? r.range(-wob, wob) : 0)));
+    const r = HK.rng(sd), H = y1 - y0, rows = [];
+    const main = zig(r, x + r.range(-12, 12), y1, z + r.range(-12, 12), x, y0, z, 6, 0), n = main.length / 3 - 1;
+    boltRows(rows, main, 0.06, 1.9, 1, 1, 0);
+    // branches, from the upper two thirds, heading down and out from the way the channel is going there
+    const nb = 3 + Math.floor(r() * 4);
+    for (let b = 0; b < nb; b++) {
+      const i = 2 + Math.floor(r() * n * 0.62), j = Math.min(i + 3, n);
+      _a.set(main[j * 3] - main[i * 3], main[j * 3 + 1] - main[i * 3 + 1], main[j * 3 + 2] - main[i * 3 + 2]).normalize();
+      const ang = r() * TAU, out = r.range(0.5, 1.3);
+      _a.x += Math.cos(ang) * out; _a.z += Math.sin(ang) * out; _a.y -= 0.25; _a.normalize();
+      const len = H * r.range(0.1, 0.3) * (1 - 0.5 * i / n), sx = main[i * 3], sy = main[i * 3 + 1], sz = main[i * 3 + 2];
+      const bp = zig(r, sx, sy, sz, sx + _a.x * len, Math.max(y0 + 2, sy + _a.y * len), sz + _a.z * len, 4, 2);
+      const kb = r.range(0.45, 0.75);
+      boltRows(rows, bp, 0.035, 1.1, kb, 0.05, 1);
+      // and sometimes a fork off the branch
+      if (r() < 0.6) {
+        const m = bp.length / 3 - 1, i2 = 2 + Math.floor(r() * m * 0.5), a2 = ang + r.range(0.6, 1.4) * (r() < 0.5 ? -1 : 1);
+        _a.set(Math.cos(a2) * out, -1 + r() * 0.5, Math.sin(a2) * out).normalize();
+        const l2 = len * r.range(0.35, 0.6), qx = bp[i2 * 3], qy = bp[i2 * 3 + 1], qz = bp[i2 * 3 + 2];
+        boltRows(rows, zig(r, qx, qy, qz, qx + _a.x * l2, Math.max(y0 + 2, qy + _a.y * l2), qz + _a.z * l2, 3, 3), 0.03, 0.8, kb * (1 - i2 / m) * 0.8, 0.03, 1);
+      }
     }
-    for (let i = 0; i < N; i++) segs.push([pts[i], pts[i + 1], 1]);
-    for (let k = 0; k < 2; k++) {
-      let p = pts[4 + Math.floor(r() * 6)];
-      const ax = r.range(-1, 1), az = r.range(-1, 1);
-      for (let i = 0; i < 4; i++) { const q = new THREE.Vector3(p.x + ax * 3 + r.range(-1.2, 1.2), p.y - 3 - r() * 3, p.z + az * 3 + r.range(-1.2, 1.2)); segs.push([p, q, 0.5 - i * 0.08]); p = q; }
-    }
-    const v = new Float32Array(segs.length * 36), k = new Float32Array(segs.length * 12);
-    let o = 0, ko = 0;
-    for (let layer = 0; layer < 2; layer++) for (const sg of segs) {
-      const a = sg[0], b = sg[1], w = (layer ? 1.7 : 0.26) * sg[2];
-      _a.subVectors(b, a); _b.subVectors(cam, a); _s.crossVectors(_a, _b);
-      if (_s.lengthSq() < 1e-8) _s.set(1, 0, 0);
-      _s.normalize().multiplyScalar(w * 0.5);
-      const put = (p, sgn) => { v[o++] = p.x + _s.x * sgn; v[o++] = p.y + _s.y * sgn; v[o++] = p.z + _s.z * sgn; k[ko++] = layer ? 0.1 : 1; };
-      put(a, -1); put(a, 1); put(b, 1); put(a, -1); put(b, 1); put(b, -1);
-    }
-    bolts.push({ v, k, n: segs.length * 12, t0: HK.Match.time() });
+    bolts.push({ rows: new Float32Array(rows), n: rows.length / BOLT_N, t0: HK.Match.time(), tx: main[0], ty: main[1], tz: main[2], x, y: y0, z });
     if (bolts.length > 4) bolts.shift();
+  }
+  // How bright a bolt's main channel ([0]) and its branches ([1]) are, so long after it struck: on, off, on again,
+  // gone in a third of a second (one soft fade with "Flash when hit" off). The branches light up with the first
+  // stroke and hardly at all after it, as the later strokes only run down the main channel.
+  const _bk = [0, 0];
+  function boltK(age) {
+    let km, kb;
+    if (HK.settings.flash) {
+      if (age < 0.06) km = kb = 1;
+      else if (age < 0.1) { km = 0.22; kb = 0.1; }
+      else if (age < 0.18) { km = 0.85; kb = 0.25; }
+      else { const f = 1 - (age - 0.18) / 0.18; km = 0.85 * f; kb = 0.25 * f * f; }
+    } else { km = 0.6 * Math.pow(1 - age / 0.36, 2); kb = 0.8 * km; }
+    _bk[0] = km; _bk[1] = kb;
+    return _bk;
   }
 
   const FRAG = [
@@ -1840,6 +1928,10 @@
     '  #endif',
     '  gl_FragColor = vec4(c, 1.0);',
     '  #include <encodings_fragment>',
+    // (past the closing fog's wall: see HK.zoneFog in core.js)
+    '  #ifdef USE_FOG',
+    '    gl_FragColor.rgb = mix(gl_FragColor.rgb, hkZoneCol * (1.0 - vAdd), vHkZone);',
+    '  #endif',
     // premultiplied, so one mesh can hold both the things that glow (flame, sparks) and the things that cover (smoke)
     '  gl_FragColor = vec4(gl_FragColor.rgb * a, a * (1.0 - vAdd));',
     '}'].join('\n');
@@ -1917,18 +2009,40 @@
     scene.add(rain);
     // the storm from outside: a curtain of rain under a slab of cloud
     const su = () => ({ t: { value: 0 }, k: { value: 0 }, fl: { value: 0 }, L: { value: 1 } });
-    const cg = new THREE.CylinderGeometry(1, 1, 1, 64, 1, true);
+    // The rain is a soft column, not a sheet: denser through its middle than at its edges (a line of sight crosses
+    // more of it there: the cosine between the column's outward direction and the line of sight, on the flat), with
+    // ragged edges, in heavier and lighter shafts that drift slowly round it, with faint streaks falling through them,
+    // its foot blown a few metres downwind (uSl, each storm its own way), and hazed with distance like everything else.
+    // The shafts and edges are worked out at the column's corners (128 round, 24 up), from the shared noise; only the
+    // streaks are read for each pixel, from a flat slice of it, which costs much less in software rendering. Both
+    // patterns go a whole number of times round the column, so they meet without a seam.
+    const cg = new THREE.CylinderGeometry(1, 1, 1, 128, 24, true);
     cg.translate(0, 0.5, 0);
     curtain = new THREE.Mesh(cg, new THREE.ShaderMaterial({
-      transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: false, uniforms: su(),
-      vertexShader: 'varying vec2 vUv; varying float vY; void main(){ vUv = uv; vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: [
-        'uniform float t; uniform float k; uniform float fl; uniform float L; varying vec2 vUv; varying float vY;',
+      transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: true,
+      uniforms: Object.assign(su(), THREE.UniformsUtils.clone(THREE.UniformsLib.fog), { R: { value: 50 }, uSl: { value: new THREE.Vector2() }, uN: { value: HK.noise3(true) }, uS: { value: streakTex() } }),
+      vertexShader: [
+        '#include <fog_pars_vertex>',
+        'uniform float t; uniform float k; uniform float R; uniform vec2 uSl; uniform highp sampler3D uN;',
+        'varying vec2 vUv; varying float vY; varying float vA;',
         'void main(){',
-        '  float s = 0.5 + 0.5 * sin(vUv.x * 520.0 + sin(vY * 11.0 - t * 2.4) * 1.6);',
-        '  float s2 = 0.5 + 0.5 * sin(vUv.x * 173.0 - t * 0.3);',
-        '  float a = (0.15 + 0.13 * s + 0.09 * s2) * smoothstep(0.0, 0.07, vY) * (0.4 + 0.6 * vY) * k;',
-        '  gl_FragColor = vec4(mix(vec3(0.2, 0.235, 0.29), vec3(0.07, 0.085, 0.115), vY) * L + vec3(0.5, 0.55, 0.7) * fl, a);',
+        '  vUv = uv; vY = position.y;',
+        '  vec4 wp = modelMatrix * vec4(position, 1.0); wp.xz += uSl * (1.0 - vY) * (1.0 - vY);',
+        '  float th = abs(dot(normalize(position.xz), normalize(cameraPosition.xz - wp.xz)));',
+        '  vec2 n = texture(uN, vec3(uv.x * floor(6.2832 * R / 45.0 + 0.5) + t * 0.002, vY * 99.0 / 260.0 + t * 0.004, 0.3)).rg;',
+        '  vA = (0.07 + 0.38 * smoothstep(0.15, 0.85, n.r)) * smoothstep(0.0, 0.07, vY) * (0.4 + 0.6 * vY);',
+        '  vA *= smoothstep(0.0, 0.5, th + 0.7 * (n.g - 0.5)) * (0.55 + 0.45 * th) * k;',
+        '  vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;',
+        '  #include <fog_vertex>',
+        '}'].join('\n'),
+      fragmentShader: [
+        '#include <fog_pars_fragment>',
+        'uniform float t; uniform float fl; uniform float L; uniform float R; uniform sampler2D uS;',
+        'varying vec2 vUv; varying float vY; varying float vA;',
+        'void main(){',
+        '  float st = texture(uS, vec2(vUv.x * floor(6.2832 * R / 11.0 + 0.5), vY * 1.1 + t * 0.09)).r;',
+        '  gl_FragColor = vec4(mix(vec3(0.2, 0.235, 0.29), vec3(0.07, 0.085, 0.115), vY) * L + vec3(0.5, 0.55, 0.7) * fl, vA * (0.8 + 0.4 * st));',
+        '  #include <fog_fragment>',
         '}'].join('\n')
     }));
     const lg = new THREE.CircleGeometry(1, 40);
@@ -1946,12 +2060,63 @@
         '}'].join('\n')
     }));
     for (const m of [curtain, lid]) { m.frustumCulled = false; m.visible = false; m.renderOrder = 5; scene.add(m); }
-    // bolts
-    const MAXV = 4 * 21 * 12, g = new THREE.BufferGeometry();
-    boltPos = new Float32Array(MAXV * 3); boltCol = new Float32Array(MAXV * 3);
-    g.setAttribute('position', new THREE.BufferAttribute(boltPos, 3));
-    g.setAttribute('color', new THREE.BufferAttribute(boltCol, 3));
-    boltMesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    // Bolts: one strip for each stretch (a row of addBolt's), turned to face the camera in the vertex shader and
+    // grown past its ends so it can be rounded off. The fragment shader works out how far each pixel is from the
+    // stretch and lights it by that: a thin white-hot core in a tight bright halo (neither drawn thinner than about a
+    // pixel: thinner than that they get fainter instead, so a far bolt doesn't break up into dashes), and a wide
+    // blue-violet glow round them. The
+    // strips are blended by keeping the brighter of what is there and what is drawn, so where they meet, overlap or
+    // cross nothing doubles up: one smooth line, with no joints. Haze dims it with distance like everything else.
+    // (the most a bolt can have is 64 stretches of channel and six branches of 16 with a fork of 8 each: 208)
+    const MAXI = 4 * 208, bq = new THREE.InstancedBufferGeometry();
+    bq.setIndex([0, 1, 2, 0, 2, 3]);
+    bq.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0]), 3));
+    const bAt = n => { const at = new THREE.InstancedBufferAttribute(new Float32Array(MAXI * n), n); at.setUsage(THREE.DynamicDrawUsage); return at; };
+    bq.setAttribute('iA', bAt(4)); bq.setAttribute('iB', bAt(3)); bq.setAttribute('iW', bAt(2));
+    boltA = bq.attributes.iA; boltB = bq.attributes.iB; boltW = bq.attributes.iW;
+    bq.instanceCount = 0;
+    boltMesh = new THREE.Mesh(bq, new THREE.ShaderMaterial({
+      uniforms: Object.assign(THREE.UniformsUtils.clone(THREE.UniformsLib.fog), { uPxK: { value: 600 } }),
+      fog: true, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+      vertexShader: [
+        '#include <fog_pars_vertex>',
+        // iA: one end and how bright it is; iB: the other end; iW: the half-widths of the core and of the glow
+        'attribute vec4 iA; attribute vec3 iB; attribute vec2 iW; uniform float uPxK;',
+        'varying vec2 vQ; varying float vL; varying vec3 vW;',
+        'void main(){',
+        '  vec3 d = iB - iA.xyz; float L = length(d); vec3 e = L > 1e-4 ? d / L : vec3(0.0, 1.0, 0.0);',
+        '  vec3 s = cross(e, cameraPosition - 0.5 * (iA.xyz + iB));',
+        '  s = dot(s, s) > 1e-8 ? normalize(s) : normalize(cross(e, abs(e.x) < 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0)));',
+        '  vec3 end = position.x < 0.5 ? iA.xyz : iB;',
+        // wide enough for the glow, or for the core and a pixel and a half either side of it at this end
+        '  float px = max(-(viewMatrix * vec4(end, 1.0)).z, 0.0) / uPxK;',
+        '  float hw = max(iW.y, max(iW.x, 0.75 * px) + 1.5 * px);',
+        '  float al = position.x < 0.5 ? -hw : L + hw;',
+        '  vQ = vec2(al, position.y * hw); vL = L; vW = vec3(iW, iA.w);',
+        '  vec4 mvPosition = viewMatrix * vec4(iA.xyz + e * al + s * (position.y * hw), 1.0);',
+        '  gl_Position = projectionMatrix * mvPosition;',
+        '  #include <fog_vertex>',
+        '}'].join('\n'),
+      fragmentShader: [
+        '#include <fog_pars_fragment>',
+        'uniform float uPxK;',
+        'varying vec2 vQ; varying float vL; varying vec3 vW;',
+        'void main(){',
+        '  float d = length(vec2(vQ.x - clamp(vQ.x, 0.0, vL), vQ.y));',
+        '  float px = 1.0 / (gl_FragCoord.w * uPxK);',
+        '  float cw = max(vW.x, 0.75 * px), iw0 = 0.08 * vW.y, iw = max(iw0, px), x = d / vW.y, f = 1.0 - min(x, 1.0);',
+        // (a far core fades more slowly than its width would say: drawn by keeping the brighter, a dim line on a pale
+        // sky would vanish, and lightning is the brightest thing there is; so is the haze slow to dim it)
+        '  float core = sqrt(vW.x / cw) * (1.0 - smoothstep(cw - 0.5 * px, cw + 0.5 * px, d));',
+        '  float halo = (iw0 / iw) * exp(-2.0 * d / iw), glow = f * f * exp(-1.8 * x), fg = 0.0;',
+        '  #ifdef USE_FOG',
+        '    fg = max(smoothstep(fogNear, fogFar, vFogDepth), vHkZone);',
+        '  #endif',
+        '  vec3 c = (vec3(1.0, 0.97, 1.0) * 1.8 * core * (1.0 - 0.35 * fg) + (vec3(0.78, 0.78, 1.0) * 0.8 * halo + vec3(0.4, 0.42, 0.9) * 0.85 * glow) * (1.0 - 0.7 * fg)) * vW.z;',
+        '  gl_FragColor = vec4(min(c, vec3(1.0)), 1.0);',
+        '}'].join('\n')
+    }));
     boltMesh.frustumCulled = false; boltMesh.visible = false; boltMesh.matrixAutoUpdate = false; boltMesh.renderOrder = 8;
     scene.add(boltMesh);
     // a flash flood's water: one disc over the whole flood, its rings closer together toward the middle (where the
@@ -1978,7 +2143,7 @@
     const fm = new THREE.MeshPhongMaterial({ color: cFlood.clone(), specular: col(0xcfe0e8), shininess: 110, transparent: true, opacity: 0.9, depthWrite: false, normalMap: floodRip, normalScale: new THREE.Vector2(0.2, 0.2) });
     const fu2 = fm.userData.u = { uDip: { value: 0 }, uEye: { value: 0.1 }, uWr: { value: 0.5 }, uK: { value: 0 }, uT: { value: 0 }, uDetail: { value: 1 } };
     fm.onBeforeCompile = sh => {
-      Object.assign(sh.uniforms, fu2);
+      Object.assign(sh.uniforms, fu2, W.skyU);
       const funnel = 'float fd2 = dot(position.xz, position.xz), fe2 = uEye * uEye, fc0 = fe2 / (1.0 + fe2);';
       sh.vertexShader = 'uniform float uDip; uniform float uEye; attribute float ground; varying vec2 vFl; varying float vDepth;\n' + sh.vertexShader
         .replace('#include <beginnormal_vertex>', [
@@ -1994,15 +2159,16 @@
       sh.fragmentShader = 'uniform float uK; uniform float uT; uniform float uEye; uniform float uWr; uniform float uDetail; varying vec2 vFl; varying float vDepth;\n' + sh.fragmentShader
         .replace('#include <common>', [
           '#include <common>',
+          W.WATER_GLSL,
           // value noise that wraps round every P cells in x (x goes round the whirlpool)
           'float fh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
           'float fpn(vec2 p, float P) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); float x0 = mod(i.x, P), x1 = mod(i.x + 1.0, P);',
           '  return mix(mix(fh(vec2(x0, i.y)), fh(vec2(x1, i.y)), f.x), mix(fh(vec2(x0, i.y + 1.0)), fh(vec2(x1, i.y + 1.0)), f.x), f.y); }'].join('\n'))
         .replace('#include <color_fragment>', [
           '#include <color_fragment>',
-          'float hkFoam = 0.0;',
+          'float hkFoam = 0.0, hkHole = 0.0, hkD = length(vFl);',
           '{',
-          '  float d = length(vFl), A = atan(vFl.y, vFl.x) / 6.2831853, ld = log(max(d, 0.004));',
+          '  float d = hkD, A = atan(vFl.y, vFl.x) / 6.2831853, ld = log(max(d, 0.004));',
           '  float w = uK * smoothstep(uWr, uWr * 0.3, d); w *= w;',
           // the arms: three broad ones and eight fine ones, winding in to the eye and turning with the current, each
           // broken up along its length (by noise that drifts slowly along it)
@@ -2025,16 +2191,22 @@
           '    hkFoam = clamp(hkFoam * mix(1.0, 0.3 + fpn(vec2(A * 384.0 - uT * 4.4, ld * 88.0 - uT * 7.0), 384.0), fine), 0.0, 1.0);',
           '  }',
           // the eye: a dark hole
-          '  float hole = uK * (1.0 - smoothstep(uEye * 0.35, uEye * 1.1, d));',
+          '  hkHole = uK * (1.0 - smoothstep(uEye * 0.35, uEye * 1.1, d));',
           // the water between the arms darker, so the swirl shows even where there is no foam
           '  diffuseColor.rgb *= 1.0 - 0.16 * w * (0.5 - 0.5 * cos(6.2831853 * p1));',
           '  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.8, 0.84, 0.82), hkFoam * 0.85);',
-          '  diffuseColor.rgb *= 1.0 - 0.8 * hole;',
-          '  diffuseColor.a = mix(diffuseColor.a, 0.97, clamp(max(hkFoam, hole), 0.0, 1.0));',
-          '  diffuseColor.a *= smoothstep(0.0, 0.9, vDepth) * smoothstep(1.0, 0.965, d);',
+          '  diffuseColor.rgb *= 1.0 - 0.8 * hkHole;',
           '}'].join('\n'))
         // foam is matte: no glint off it
-        .replace('#include <lights_phong_fragment>', '#include <lights_phong_fragment>\nmaterial.specularStrength *= 1.0 - 0.9 * hkFoam;');
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + W.WATER_FINE)
+        .replace('#include <lights_phong_fragment>', '#include <lights_phong_fragment>\nmaterial.specularStrength *= 1.0 - 0.9 * hkFoam;')
+        // the water as the ponds have it (world.js), with the foam and the eye laid on it nearly solid, faded out at the disc's rim
+        .replace('#include <opaque_fragment>', [
+          'vec3 wUp = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);',
+          'vec4 wc = hkWater(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, reflectedLight.directSpecular, vDepth, normal, nonPerturbedNormal, normalize(vViewPosition), wUp, length(vViewPosition));',
+          'wc = mix(wc, vec4(outgoingLight, 0.97), clamp(max(hkFoam, hkHole), 0.0, 1.0));',
+          'wc.a *= smoothstep(1.0, 0.965, hkD);',
+          'gl_FragColor = wc;'].join('\n'));
     };
     fm.customProgramCacheKey = () => 'hk-flood';
     floodMesh = new THREE.Mesh(fg, fm);
@@ -2097,6 +2269,7 @@
     if (!live) for (const e of events) if (e.m) for (const k in e.m) e.m[k].visible = false;
     if (live) {
       for (let i = 0; i < events.length; i++) { const e = events[i]; if (e.placed && (!e.done || e.m) && t >= e.ta) KIND[e.kind].draw(e, t, cam); }
+      wetMarks(t);
       // where lightning has been: blasted black ground, smoking for a moment
       for (let i = 0; i < scorch.length; i++) {
         const s = scorch[i], age = t - s.t0;
@@ -2120,24 +2293,38 @@
         puff(c.J.head.x + ph * 0.6, c.J.head.y + 0.3 + ph * 2.4, c.J.head.z, 0.5 + ph * 1.2, 0.5 + ph * 1.2, g, g, g, 0.45 * kk * (1 - ph) * Math.min(1, ph * 6), 0, 3);
       }
     }
+    // a flash where each bolt lands (the cloud it comes out of is lit in the storm's own drawing)
+    for (const b of bolts) {
+      const age = t - b.t0;
+      if (age > 0.36 || age < 0) continue;
+      const km = boltK(age)[0];
+      puff(b.x, b.y + 0.8, b.z, 8, 8, 0.2 * km, 0.21 * km, 0.28 * km, 1, 1, 0);
+    }
     puffMesh.visible = nP > 0; decMesh.visible = nD > 0; birdIM.visible = nB > 0;
     if (nP) { puffMesh.geometry.instanceCount = nP; for (const k in puffMesh.at) puffMesh.at[k].needsUpdate = true; }
     if (nD) { decMesh.geometry.instanceCount = nD; for (const k in decMesh.at) decMesh.at[k].needsUpdate = true; }
     if (nB) { birdIM.count = nB; birdIM.instanceMatrix.needsUpdate = true; }
-    // bolts: on, off, on again, gone in a third of a second (one soft fade with "Flash when hit" off)
+    // the bolts (their glows above were drawn with the sprites)
     let o = 0;
+    const ba = boltA.array, bb = boltB.array, bw = boltW.array, MAXI = boltW.count;
     for (let i = bolts.length - 1; i >= 0; i--) {
       const b = bolts[i], age = t - b.t0;
       if (age > 0.36 || age < 0) { bolts.splice(i, 1); continue; }
-      const br = HK.settings.flash ? (age < 0.06 ? 1 : age < 0.1 ? 0.22 : age < 0.18 ? 0.85 : 0.85 * (1 - (age - 0.18) / 0.18)) : 0.6 * Math.pow(1 - age / 0.36, 2);
-      for (let j = 0; j < b.n && o < boltPos.length / 3; j++, o++) {
-        boltPos[o * 3] = b.v[j * 3]; boltPos[o * 3 + 1] = b.v[j * 3 + 1]; boltPos[o * 3 + 2] = b.v[j * 3 + 2];
-        const k = b.k[j] * br;
-        boltCol[o * 3] = 2.6 * k; boltCol[o * 3 + 1] = 2.9 * k; boltCol[o * 3 + 2] = 3.6 * k;
+      const bk = boltK(age), km = bk[0], kb = bk[1], R = b.rows;
+      for (let j = 0; j < b.n && o < MAXI; j++, o++) {
+        const q = j * BOLT_N;
+        ba[o * 4] = R[q]; ba[o * 4 + 1] = R[q + 1]; ba[o * 4 + 2] = R[q + 2]; ba[o * 4 + 3] = R[q + 8] * (R[q + 9] ? kb : km);
+        bb[o * 3] = R[q + 3]; bb[o * 3 + 1] = R[q + 4]; bb[o * 3 + 2] = R[q + 5];
+        bw[o * 2] = R[q + 6]; bw[o * 2 + 1] = R[q + 7];
       }
     }
     boltMesh.visible = o > 0;
-    if (o) { boltMesh.geometry.setDrawRange(0, o); boltMesh.geometry.attributes.position.needsUpdate = true; boltMesh.geometry.attributes.color.needsUpdate = true; }
+    if (o) {
+      boltMesh.geometry.instanceCount = o; boltA.needsUpdate = boltB.needsUpdate = boltW.needsUpdate = true;
+      // how many pixels a metre is, one metre in front of the camera (for the core's least width)
+      const cam = HK.Game.camera;
+      boltMesh.material.uniforms.uPxK.value = cam.projectionMatrix.elements[5] * HK.Game.renderer.getDrawingBufferSize(_bv2).y / 2;
+    }
     // under the storm: rain, a dark sky and a close horizon; and the sky lit for an instant by each bolt
     const S = HK.Sky, dk = live ? A.dark : 0, fl = A.flash * (HK.settings.flash ? 1 : 0.3);
     rain.visible = dk > 0.02;

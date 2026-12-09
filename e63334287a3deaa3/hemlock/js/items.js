@@ -45,8 +45,10 @@
 
   // ------------------------------------------------------------------ shapes
   const steel = col(0xc5cad2), steelD = col(0x8d939c), wood = col(0x7b5a3c), woodD = col(0x4f3826), leather = col(0x3d2c22), leatherL = col(0x5a4232), iron = col(0x5f646c), cloth = col(0xd9d2bf),
-    tan = col(0xb89b6a), white = col(0xe9e6dc), green = col(0x5d9a3e), greenD = col(0x35662c);
+    leatherS = col(0x6e4b30), brass = col(0x9c7c46), tan = col(0xb89b6a), white = col(0xe9e6dc), green = col(0x5d9a3e), greenD = col(0x35662c);
   const P = (g, c) => G.paint(g, c);
+  // a flat case or a fitting round one, from y0 to y1 up y (r0 and r1 across its corners at each end), pressed to s across x
+  const kase = (y0, y1, r0, r1, s, c) => P(G.place(G.place(G.cyl(r1, r0, y1 - y0, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, (y0 + y1) / 2, 0, 0, 0, 0, s, 1, 1), c);
   function arrowParts(dx, dz, rot) {
     const p = [];
     p.push(P(G.place(G.cyl(0.007, 0.007, 0.72, 5), dx, 0, dz), wood));
@@ -106,18 +108,24 @@
     bowstring() { return [P(G.place(G.cyl(0.003, 0.003, 1.28, 4), 0, 0, -0.15), cloth)]; },
     // carried, not in hand (rig.js draws them on the body): a sword's hilt and the scabbard it sits in, and a knife's
     // handle and its sheath, each in its weapon's own frame, so the hilt sits on the mouth of the case. The cases are
-    // flat (a square turned to face the axes, then pressed thin), tapering to a metal-capped tip.
+    // brown leather, flat (a square turned to face the axes, then pressed thin: case(), from y0 to y1, r0 and r1 across
+    // the corners there) and tapering, with brass fittings a little proud of the leather: on a scabbard a locket round
+    // its mouth, a ring a third of the way down that the hanger strap from the belt holds (hanger, rig.js), a dark band
+    // and a long chape over the tip, so it reads as a scabbard and not a stick even from behind, edge on.
     hilt() { return SHAPES.sword().slice(0, 3); },
     scabbard() {
-      return [P(G.place(G.place(G.cyl(0.038, 0.046, 0.8, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, 0.48, 0, 0, 0, 0, 0.34, 1, 1), leather),
-        P(G.place(G.box(0.027, 0.035, 0.07), 0, 0.1, 0), steelD), P(G.place(G.box(0.025, 0.02, 0.06), 0, 0.62, 0), leatherL),
-        P(G.place(G.place(new THREE.ConeGeometry(0.038, 0.07, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, 0.915, 0, 0, 0, 0, 0.34, 1, 1), steelD)];
+      return [kase(0.08, 0.88, 0.046, 0.038, 0.34, leatherS), kase(0.075, 0.15, 0.0495, 0.0485, 0.4, brass),
+        kase(0.3, 0.318, 0.0462, 0.046, 0.4, brass), kase(0.6, 0.635, 0.0428, 0.0425, 0.38, leather),
+        kase(0.8, 0.886, 0.0408, 0.0402, 0.4, brass),
+        P(G.place(G.place(new THREE.ConeGeometry(0.0402, 0.06, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, 0.916, 0, 0, 0, 0, 0.4, 1, 1), brass)];
     },
+    // a strap one metre long up y (rig.js stretches it from the scabbard's ring to the belt)
+    hanger() { return [P(G.place(G.box(0.0055, 1, 0.022), 0, 0.5, 0), leather)]; },
     khilt() { return SHAPES.knife().slice(0, 2); },
     sheath() {
-      return [P(G.place(G.place(G.cyl(0.026, 0.032, 0.22, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, 0.17, 0, 0, 0, 0, 0.42, 1, 1), leather),
-        P(G.place(G.box(0.03, 0.02, 0.05), 0, 0.09, 0), leatherL),
-        P(G.place(G.place(new THREE.ConeGeometry(0.026, 0.05, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, 0.305, 0, 0, 0, 0, 0.42, 1, 1), leather)];
+      return [kase(0.06, 0.28, 0.032, 0.026, 0.42, leatherS), P(G.place(G.box(0.03, 0.02, 0.05), 0, 0.09, 0), leather),
+        kase(0.255, 0.282, 0.0272, 0.0262, 0.5, brass),
+        P(G.place(G.place(new THREE.ConeGeometry(0.0262, 0.05, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, 0.307, 0, 0, 0, 0, 0.5, 1, 1), brass)];
     },
     arrow() { return arrowParts(0, 0, 0); },
     arrows() {
@@ -375,15 +383,19 @@
     if (!im || counts[type] >= im.instanceMatrix.count) return;
     im.setMatrixAt(counts[type]++, m);
   };
+  // one lying loose (also something being picked up, until the hand gets to it: rig.js)
+  Items.drawLying = function (type, pos, quat) {
+    const sc = DRAW_SCALE[type] || 1;
+    _s.set(sc, sc, sc);
+    Items.drawAt(type, _m.compose(pos, quat, _s));
+    if (type === 'bow') Items.drawAt('bowstring', _m);
+  };
   Items.drawLoose = function (cam, range) {
     const r2 = range * range;
     for (const it of list.values()) {
       const dx = it.pos.x - cam.x, dz = it.pos.z - cam.z;
       if (dx * dx + dz * dz > r2) continue;
-      const sc = DRAW_SCALE[it.type] || 1;
-      _s.set(sc, sc, sc);
-      Items.drawAt(it.type, _m.compose(it.pos, it.quat, _s));
-      if (it.type === 'bow') Items.drawAt('bowstring', _m);
+      Items.drawLying(it.type, it.pos, it.quat);
     }
   };
   Items.endDraw = function () {

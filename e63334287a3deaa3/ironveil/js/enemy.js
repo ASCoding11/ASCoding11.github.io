@@ -31,18 +31,19 @@
   const T = (MO.TUNE = MO.TUNE || {}).enemy = {
     hp: { r: 80, s: 140, mg: 80 },                          // health: rifleman, sergeant, machine-gunner (a Thompson round takes 26, the rifle 85, a headshot everything)
     dmg: { r: 20, s: 8, mg: 9 },                            // what one of his hits takes from your 100, before the Difficulty setting
-    react: [0.45, 0.5],                                     // seconds before his first shot once he has seen you: at least, plus up to
+    react: [0.55, 0.55],                                    // seconds before his first shot once he has seen you: at least, plus up to (0.45 and 0.5 until December 2026)
     reactTold: [0.7, 0.8],                                  // the same when a shout told him where you are
     again: { r: [1.7, 1.2], s: [1.1, 1.2], mg: [1.2, 1.3] },      // seconds between aimed shots (bursts for the other two): at least, plus up to
     cyclic: { s: 0.115, mg: 0.085 },                        // seconds between rounds inside a burst
     burst: { s: 4, mg: [9, 6] },                            // rounds in a burst (the machine gun: at least, plus up to)
-    acc: { near: 0.78, perM: 0.013, min: 0.14, max: 0.72 },       // his chance to hit: near, less perM for each metre, kept between min and max
+    acc: { near: 0.62, perM: 0.012, min: 0.1, max: 0.56 },        // his chance to hit: near, less perM for each metre, kept between min and max (until December 2026 0.78, 0.013, 0.14, 0.72: a third more hits)
     accK: { r: 1, s: 0.55, mg: 0.4 },                       // how each weapon scales that chance
-    first: 0.45,                                            // his first shot at you is this much less likely to hit: a deliberate early miss
+    first: 0.3,                                             // his first shot at you is this much less likely to hit: a deliberate early miss (0.45 until December 2026)
     stagger: 0.35,                                          // seconds a hit that does not kill puts off his next shot
     losHold: 0.35,                                          // seconds one glimpse of you keeps him on you in a fight (no gun raised and lowered at a corner)
     reacquire: 0.15,                                        // seconds, after losing you for longer, before his first shot once his aim is back on you
-    tokens: 3,                                              // how many may be shooting at once (machine-gunners are not counted)
+    tokens: 3,                                              // how many may be shooting at once (machine-gunners are not counted); the Difficulty setting's MO.diffTokens takes its place: 2, 2 and 3
+    hunt: { notice: 20, range: 75, react: [0.6, 0.6] },     // a soldier sent after someone else (a `focus`, such as mission 5's courier): he notices you only this close (metres), sees his man this far, and takes this long (at least, plus up to) before his first shot each time he sees him again
     fall: { push: 12, base: 6, perDmg: 0.19, melee: 15, blast: [2.5, 5.5] }      // how hard the killing hit shoves the body (js/ragdoll.js): a hit that says nothing more; a bullet: base + its damage * perDmg; a rifle butt; a blast: at its edge, plus up to this much more at its middle (metres a second)
   };
   const wk = (s) => (s.mg ? 'mg' : s.kind === 's' ? 's' : 'r');
@@ -77,8 +78,11 @@
     if (rigs[kind]) return rigs[kind];
     makeMats();
     // kind 'f' is one of ours (see squad.js): the same rig in a paratrooper's tan jump suit, a round helmet, brown boots, a musette bag
-    const F = kind === 'f', b = new MO.Builder(), U = F ? 'wool_khaki' : 'wool_grey', SK = 'mo_skin_night', LD = 'leather_dark', BT = LD, BC = F ? [2.3, 1.5, 0.9] : 1.15, ST = 'steel_dark', on = (n) => { b.bone = BI[n]; };
-    const TR = [0.68, 0.68, 0.66], DK = 0.72, UP = new THREE.Vector3(0, 1, 0);      // trousers a shade darker and greyer than the tunic
+    // kind 'c' is a civilian (mission 5's courier): a long belted overcoat, a beret, ankle boots, a leather satchel on a strap
+    // across the chest, nothing in his hands and none of the soldier's kit. (His coat is the khaki wool darkened to brown: see
+    // "tint" at the end; his trousers a dark grey under it.)
+    const F = kind === 'f', C = kind === 'c', b = new MO.Builder(), U = F || C ? 'wool_khaki' : 'wool_grey', SK = 'mo_skin_night', LD = 'leather_dark', BT = LD, BC = F ? [2.3, 1.5, 0.9] : 1.15, ST = 'steel_dark', on = (n) => { b.bone = BI[n]; };
+    const TR = C ? [0.72, 0.8, 0.92] : [0.68, 0.68, 0.66], DK = 0.72, UP = new THREE.Vector3(0, 1, 0);      // trousers a shade darker and greyer than the tunic
     const lat = (mat, pts, n, x, y, z, sx, sz, col, rx) => b.add(MO.lathe(pts, n), mat, MO.xf(x, y, z, rx || 0, 0, 0, sx, 1, sz), col);
     const seg = (mat, a, c, r1, r2, n, col) => {      // a tapered tube from a (radius r1) to c (radius r2)
       const d = new THREE.Vector3(c[0] - a[0], c[1] - a[1], c[2] - a[2]), h = d.length(); d.normalize();
@@ -122,8 +126,10 @@
     // --- pelvis, tunic skirt flaring below the belt
     on('hips');
     sph(U, 0.15, 0, 0.885, 0, 1.08, 0.8, 0.8, TR, 10, 6); sph(U, 0.12, 0, 0.9, -0.05, 1.25, 0.8, 0.7, TR, 8, 5);      // pelvis and seat
-    lat(U, [[0.205, 0.78], [0.196, 0.83], [0.182, 0.91], [0.17, 0.98], [0.165, 1.05]], 14, 0, 0, 0, 1, 0.7);
-    for (const s of [-1, 1]) box(U, 0.105, 0.04, 0.014, s * 0.085, 0.925, 0.123, { rx: -0.12, col: 0.85 });     // lower pocket flaps
+    if (C) { lat(U, [[0.25, 0.6], [0.236, 0.68], [0.218, 0.78], [0.196, 0.88], [0.178, 0.96], [0.168, 1.02], [0.165, 1.05]], 14, 0, 0, 0, 1, 0.76);      // the coat's skirt, to above the knee
+      for (const y of [0.86, 0.97]) box('paint_grey', 0.016, 0.016, 0.01, 0.022, y, 0.006 + (y < 0.9 ? 0.152 : 0.137), { col: 0.6 }); }
+    else lat(U, [[0.205, 0.78], [0.196, 0.83], [0.182, 0.91], [0.17, 0.98], [0.165, 1.05]], 14, 0, 0, 0, 1, 0.7);
+    for (const s of [-1, 1]) box(U, 0.105, 0.04, 0.014, s * 0.085, 0.925, C ? 0.135 : 0.123, { rx: -0.12, col: 0.85 });     // lower pocket flaps
     // --- waist, belt and what hangs on it
     on('spine');
     lat(U, [[0.166, 0.98], [0.168, 1.06], [0.178, 1.15], [0.19, 1.25]], 14, 0, 0, 0, 1, 0.68);
@@ -131,33 +137,37 @@
     if (kind === 's') {
       for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const a = s * (0.28 + i * 0.2); box(LD, 0.05, 0.19, 0.032, Math.sin(a) * 0.15, 0.95, Math.cos(a) * 0.112 + 0.02, { ry: a, rz: -s * 0.12, col: 1.25 }); }
       box(LD, 0.035, 0.2, 0.23, 0.2, 0.92, -0.01, { ch: 0.012, rz: -0.08, col: 1.3 });                         // map case on the left hip
-    } else {
+    } else if (!C) {
       for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const a = s * (0.3 + i * 0.27); box(LD, 0.052, 0.075, 0.036, Math.sin(a) * 0.178, 1.02, Math.cos(a) * 0.13 + 0.012, { ry: a, col: 1.2 }); }
     }
-    b.box(U, 0.19, 0.17, 0.075, -0.13, 0.93, -0.11, { ch: 0.025, ry: 0.75, col: [1.05, 0.97, 0.72] });              // bread bag
+    if (C) { on('hips'); b.box(LD, 0.07, 0.23, 0.29, 0.17, 0.91, -0.1, { ch: 0.02, ry: -0.75, col: [2.6, 1.8, 1.1] }); box(LD, 0.076, 0.09, 0.296, 0.172, 0.985, -0.1, { ry: -0.75, col: [2.1, 1.45, 0.9] });      // the satchel, at the back of his left hip
+      on('chest'); for (const P of [[[-0.11, 1.522, 0.02], [-0.1, 1.44, 0.112], [0.04, 1.25, 0.136], [0.15, 1.06, 0.1]], [[-0.11, 1.522, 0.02], [-0.088, 1.44, -0.112], [0.03, 1.25, -0.132], [0.13, 1.06, -0.13]]]) for (let i = 0; i < P.length - 1; i++) strap(P[i], P[i + 1], 0.03); }      // its strap, over the right shoulder
+    else b.box(U, 0.19, 0.17, 0.075, -0.13, 0.93, -0.11, { ch: 0.025, ry: 0.75, col: [1.05, 0.97, 0.72] });              // bread bag
     on('chest');                                                                                                 // canister on the back
-    if (F) b.box(U, 0.24, 0.2, 0.09, 0, 1.2, -0.185, { ch: 0.03, col: [0.72, 0.74, 0.6] });                        // musette bag
+    if (C) { /* (nothing on his back) */ }
+    else if (F) b.box(U, 0.24, 0.2, 0.09, 0, 1.2, -0.185, { ch: 0.03, col: [0.72, 0.74, 0.6] });                        // musette bag
     else { b.cyl('paint_grey', 0.056, 0.056, 0.27, 0.07, 1.14, -0.175, { seg: 10, rz: -0.25, col: [0.62, 0.62, 0.5] });
       for (const k of [-1, 0, 1]) b.cyl('paint_grey', 0.06, 0.06, 0.016, 0.07 + k * 0.03, 1.14 + k * 0.11, -0.175, { seg: 10, rz: -0.25, col: [0.5, 0.5, 0.4], open: true }); }
     // --- chest, shoulders, collar, pockets, Y-straps
     lat(U, [[0.188, 1.19], [0.2, 1.3], [0.203, 1.38], [0.19, 1.45], [0.155, 1.5], [0.095, 1.535], [0.06, 1.545]], 14, 0, 0, 0, 1, 0.62);
     sph(U, 1, 0, 1.452, -0.008, 0.218, 0.066, 0.092, 1, 12, 6);                                                    // the yoke: muscle and padding from the neck out to each shoulder
-    for (const s of [-1, 1]) box(U, 0.1, 0.012, 0.05, s * 0.15, 1.512, 0, { rz: -s * 0.22, col: 0.8 });           // shoulder straps
+    if (!C) for (const s of [-1, 1]) box(U, 0.1, 0.012, 0.05, s * 0.15, 1.512, 0, { rz: -s * 0.22, col: 0.8 });           // shoulder straps
     b.cyl(U, 0.063, 0.074, 0.065, 0, 1.55, 0.004, { seg: 10, col: 0.7 });
-    for (const s of [-1, 1]) { box(U, 0.085, 0.07, 0.012, s * 0.085, 1.355, 0.117, { col: 0.92 }); box(U, 0.092, 0.026, 0.016, s * 0.085, 1.39, 0.12, { col: 0.78 }); }
+    if (C) for (const s of [-1, 1]) box(U, 0.05, 0.16, 0.012, s * 0.06, 1.455, 0.118, { rz: s * 0.5, rx: -0.3, col: 0.7 });      // the coat's lapels
+    else for (const s of [-1, 1]) { box(U, 0.085, 0.07, 0.012, s * 0.085, 1.355, 0.117, { col: 0.92 }); box(U, 0.092, 0.026, 0.016, s * 0.085, 1.39, 0.12, { col: 0.78 }); }
     for (let i = 0; i < 4; i++) box('paint_grey', 0.014, 0.014, 0.01, 0, 1.18 + i * 0.075, 0.126 - Math.max(0, i - 2) * 0.006, { col: 0.9 });
-    for (const s of [-1, 1]) {
+    if (!C) { for (const s of [-1, 1]) {
       const P = [[s * 0.085, 1.06, 0.122], [s * 0.094, 1.3, 0.12], [s * 0.104, 1.44, 0.104], [s * 0.112, 1.522, 0.02], [s * 0.088, 1.44, -0.108], [s * 0.012, 1.31, -0.128]];
       for (let i = 0; i < P.length - 1; i++) strap(P[i], P[i + 1], 0.034);
     }
-    strap([0, 1.31, -0.128], [0, 1.07, -0.124], 0.036);
+    strap([0, 1.31, -0.128], [0, 1.07, -0.124], 0.036); }
     // (the kit below stays on materials the figure already has: each material is one more draw call per soldier, two with shadows)
-    b.cyl(U, 0.052, 0.052, 0.34, 0, 1.415, -0.168, { rz: PI / 2, seg: 8, col: [0.62, 0.66, 0.5] });                 // rolled shelter quarter across the shoulders
-    for (const s of [-1, 1]) box(LD, 0.014, 0.112, 0.112, s * 0.1, 1.415, -0.168, { col: 1.2 });
-    if (!F) { box('paint_grey', 0.115, 0.125, 0.06, -0.035, 1.265, -0.172, { col: 0.4 });                            // mess tin
+    if (!C) { b.cyl(U, 0.052, 0.052, 0.34, 0, 1.415, -0.168, { rz: PI / 2, seg: 8, col: [0.62, 0.66, 0.5] });                 // rolled shelter quarter across the shoulders
+      for (const s of [-1, 1]) box(LD, 0.014, 0.112, 0.112, s * 0.1, 1.415, -0.168, { col: 1.2 }); }
+    if (!F && !C) { box('paint_grey', 0.115, 0.125, 0.06, -0.035, 1.265, -0.172, { col: 0.4 });                            // mess tin
       for (const s of [-1, 1]) box(U, 0.034, 0.03, 0.012, s * 0.042, 1.548, 0.068, { rz: s * 0.5, col: 0.45 }); }    // collar patches
     on('spine');
-    if (kind !== 's') { box('steel_dark', 0.02, 0.2, 0.15, 0.2, 0.915, -0.045, { rz: -0.06 }); b.cyl('walnut', 0.014, 0.014, 0.2, 0.2, 1.06, -0.045, { seg: 6, col: 0.6 });      // entrenching tool
+    if (kind !== 's' && !C) { box('steel_dark', 0.02, 0.2, 0.15, 0.2, 0.915, -0.045, { rz: -0.06 }); b.cyl('walnut', 0.014, 0.014, 0.2, 0.2, 1.06, -0.045, { seg: 6, col: 0.6 });      // entrenching tool
       box('steel_dark', 0.02, 0.3, 0.032, 0.208, 0.875, 0.035, { rz: -0.06, rx: 0.1 }); }                             // bayonet scabbard
     on('chest');
     // --- head: neck, skull, jaw, brow, nose, ears, dark eye sockets
@@ -173,7 +183,11 @@
     sph(SK, 0.03, 0, 1.586, 0.064, 0.95, 0.62, 0.8, 0.92, 8, 5);                                                    // chin
     for (const s of [-1, 1]) sph(SK, 0.03, s * 0.047, 1.636, 0.056, 0.75, 1.05, 0.7, 0.93, 6, 5);                    // cheeks
     sph(SK, 0.07, 0, 1.64, -0.066, 1.05, 0.55, 0.55, 0.22, 8, 5);                                                   // cropped hair at the nape
-    if (F) {                 // a round steel pot with a net, its chinstrap hanging loose
+    if (C) {                 // a beret: a band round the head and a soft flat crown pulled down to one side
+      b.add(new THREE.CylinderGeometry(0.093, 0.097, 0.034, 14, 1, true), U, MO.xf(0, 1.724, -0.006, 0, 0, 0, 0.95, 1, 1.07), 0.2);
+      b.add(new THREE.SphereGeometry(0.13, 14, 7), U, MO.xf(0.012, 1.756, -0.014, -0.1, 0, 0.18, 1, 0.33, 1.02), 0.24);
+      b.cyl(U, 0.005, 0.004, 0.018, 0.026, 1.801, -0.018, { seg: 5, col: 0.2 });
+    } else if (F) {                 // a round steel pot with a net, its chinstrap hanging loose
       lat('paint_olive', [[0.119, -0.036], [0.124, -0.012], [0.123, 0.03], [0.113, 0.068], [0.09, 0.1], [0.055, 0.122], [0, 0.13]], 16, 0, 1.672, -0.01, 0.97, 1.08, 0.95);
       lat('paint_olive', [[0.126, -0.03], [0.1255, 0.03], [0.115, 0.07], [0.091, 0.103], [0.055, 0.125], [0, 0.133]], 10, 0, 1.672, -0.01, 0.97, 1.08, 0.55);
       for (const s of [-1, 1]) strap([s * 0.112, 1.64, 0.01], [s * 0.1, 1.575, 0.03], 0.013, 0.006);
@@ -214,12 +228,12 @@
       const R = (y, rx, rz, cx, cz, w, sh) => hoop(x, y, rx, rz, s * cx, cz, 10, w, (a) => sh * (1 - 0.32 * sat(-s * Math.sin(a)) * sat((y - 0.42) / 0.3)));      // the inside of the thigh is in shade
       // (the top is inside the tunic skirt: kept within it; each leg ends in a hem that hangs over the boot top and turns back up inside)
       skin(U, [R(1.026, 0.04, 0.046, -0.012, 0, 1, 0.5), R(0.99, 0.07, 0.085, -0.012, 0, 1, 0.5), R(0.92, 0.09, 0.118, -0.008, 0.002, 1, 0.55), R(0.84, 0.098, 0.121, -0.003, 0.005, 1, 0.7), R(0.775, 0.106, 0.12, 0.002, 0.008, 1, 0.92), R(0.72, 0.106, 0.117, 0.003, 0.01, 1, 1), R(0.63, 0.098, 0.107, 0.002, 0.01, 1, 1),
-        R(0.555, 0.092, 0.1, 0.001, 0.01, 0.9, 0.96), R(K[1], 0.091, 0.101, 0, 0.014, 0.5, 0.87)].concat(F
+        R(0.555, 0.092, 0.1, 0.001, 0.01, 0.9, 0.96), R(K[1], 0.091, 0.101, 0, 0.014, 0.5, 0.87)].concat(F || C
         ? [R(0.44, 0.088, 0.096, 0, 0.004, 0.1, 0.97), R(0.38, 0.085, 0.093, 0, -0.004, 0, 1), R(0.336, 0.09, 0.098, 0, -0.005, 0, 1.03), R(0.3, 0.086, 0.094, 0, -0.004, 0, 0.82), R(0.3015, 0.083, 0.091, 0, -0.004, 0, 0.45), R(0.318, 0.082, 0.09, 0, -0.004, 0, 0.4), R(0.321, 0.055, 0.06, 0, -0.004, 0, 0.35)]
         : [R(0.462, 0.09, 0.097, 0, 0.004, 0.15, 0.97), R(0.436, 0.0895, 0.0955, 0, -0.002, 0, 0.9), R(0.4375, 0.0868, 0.0925, 0, -0.002, 0, 0.45), R(0.458, 0.0866, 0.0922, 0, -0.002, 0, 0.4), R(0.461, 0.06, 0.064, 0, -0.002, 0, 0.35)]), n + 'Th', n + 'Sh', TR);
       on(n + 'Sh'); sph(U, 0.08, x, K[1], 0.008, 1, 1, 1.08, TR, 8, 5); raw(U);
       const Q = (y, rx, rz, cz, w, sh) => hoop(x, y, rx, rz, 0, cz, 10, w, sh);
-      skin(BT, (F ? [Q(0.297, 0.058, 0.064, -0.004, 1, 0.3), Q(0.303, 0.071, 0.079, -0.004, 1, 0.9), Q(0.27, 0.072, 0.081, -0.006, 1, 1)]
+      skin(BT, (F || C ? [Q(0.297, 0.058, 0.064, -0.004, 1, 0.3), Q(0.303, 0.071, 0.079, -0.004, 1, 0.9), Q(0.27, 0.072, 0.081, -0.006, 1, 1)]
         : [Q(0.447, 0.07, 0.074, -0.002, 1, 0.3), Q(0.453, 0.083, 0.088, -0.002, 1, 0.9), Q(0.43, 0.084, 0.089, -0.003, 1, 1.05), Q(0.36, 0.081, 0.089, -0.008, 1, 1), Q(0.27, 0.073, 0.082, -0.008, 1, 1)])
         .concat([Q(0.2, 0.066, 0.075, -0.004, 1, 0.95), Q(0.168, 0.067, 0.076, -0.002, 1, 1.05), Q(0.148, 0.062, 0.072, 0, 1, 0.78), Q(0.128, 0.065, 0.076, 0.002, 0.8, 1), Q(0.103, 0.06, 0.074, 0.004, 0.5, 0.82), Q(0.078, 0.058, 0.076, 0.006, 0.2, 0.9), Q(0.05, 0.054, 0.074, 0.008, 0, 0.8)]), n + 'Sh', n + 'Ft', BC);
       skin(BT, [[-0.092, 0.032, 0.075, 0.028], [-0.078, 0.048, 0.105, 0], [-0.04, 0.055, 0.128, 0], [0.005, 0.057, 0.128, 0.004], [0.045, 0.057, 0.104, 0.008], [0.09, 0.058, 0.08, 0], [0.14, 0.055, 0.064, 0], [0.178, 0.045, 0.054, 0.004], [0.197, 0.026, 0.042, 0.014]]      // heel to toe: [z, half-width, top, bottom]
@@ -236,7 +250,7 @@
       gb(ST, 0.014, 0.014, 0.03, -0.022, 0.035, 0.1); gb(ST, 0.006, 0.02, 0.012, 0, 0.06, 0.38); gb(ST, 0.012, 0.02, 0.02, 0, 0.058, -0.04);
       for (const s of [-1, 1]) gb(ST, 0.007, 0.008, 0.29, s * 0.014, 0.0, -0.21, { rx: 0.09 });
       gb(ST, 0.036, 0.1, 0.014, 0, -0.02, -0.345, { rx: -0.05 }); gb(ST, 0.03, 0.012, 0.02, 0, 0.018, -0.055);
-    } else {                 // bolt-action rifle: walnut stock with a pistol-grip wrist, receiver, barrel, bands, bolt handle
+    } else if (!C) {                 // bolt-action rifle: walnut stock with a pistol-grip wrist, receiver, barrel, bands, bolt handle
       const stock = MO.extrude([[-0.318, 0.03], [-0.07, 0.024], [-0.015, 0.02], [0.02, 0.03], [0.62, 0.03], [0.645, 0.016], [0.625, -0.012], [0.12, -0.022], [0.09, -0.036],
         [0.03, -0.036], [0.005, -0.026], [-0.025, -0.052], [-0.06, -0.058], [-0.09, -0.042], [-0.318, -0.112]], 0.042);
       b.add(stock, 'walnut', MO.xf(g[0], g[1], g[2], 0, -PI / 2, 0), 0.8);
@@ -256,6 +270,7 @@
         q.P[i] = ax + (q.P[i] - ax) * fx; q.P[i + 2] *= fz;
         const nx = q.N[i] / fx, nz = q.N[i + 2] / fz, l = Math.hypot(nx, q.N[i + 1], nz) || 1; q.N[i] = nx / l; q.N[i + 1] /= l; q.N[i + 2] = nz / l;
         if (trunk) { const k = 1 - 0.3 * sat((Math.abs(q.P[i]) - 0.12) / 0.06) * sat((1.47 - q.P[i + 1]) / 0.07) * sat((q.P[i + 1] - 1.0) / 0.1); q.C[i] *= k; q.C[i + 1] *= k; q.C[i + 2] *= k; } } }      // the flanks, under the arms, sit in shade
+    if (C) for (const q of b.b[U]) for (let i = 0; i < q.C.length; i += 3) { q.C[i] *= 0.6; q.C[i + 1] *= 0.5; q.C[i + 2] *= 0.42; }      // tint: the khaki wool darkened to a brown overcoat
     const geos = {};
     /* The figure's shadow is cast by one stand-in, not by its six meshes: the bigger parts merged (positions and bone weights
        only), drawn once in the shadow pass (layer 2, which only the sun's shadow camera sees) and hidden beyond the tier's
@@ -323,7 +338,12 @@
       this.state = o.state || (o.path ? 'patrol' : 'idle'); this.post = { x: x, z: z, face: o.face || 0 }; this.route = o.path || null; this.ri = 0; this.wait = o.lag || 0;
       this.aware = 0; this.seen = { x: 0, z: 0, t: -99 }; this.path = null; this.pi = 0; this.repath = 0; this.speed = 0; this.ph = Math.random() * 6; this.aim = 0; this.crouch = 0; this.wantCrouch = false;
       this.fireT = 1 + Math.random() * 1.5; this.burst = 0; this.tok = false; this.think = Math.random() * 0.2; this.strafeT = 2 + Math.random() * 3; this.flinch = 0; this.deadT = 0; this.vx = 0; this.vz = 0; this.kill = null; this.rag = null; this.los = false; this.sawT = -99; this.first = true; this.shoutT = 0; this.searchT = 0; this.pitch = 0; this.noPathT = 0; this.stT = 0; this.stD = 0; this.stN = 0; this.stAt = -99;
-      this.y = MO.phys.floor(x, 0, z, 0.2);        // feet height: the ground, or a low raised floor such as a bridge deck
+      this.y = o.perch !== undefined ? o.perch : MO.phys.floor(x, 0, z, 0.2);        // feet height: the ground, or a low raised floor such as a bridge deck
+      /* perch: he stands on a floor the path grid knows nothing about (the belfry of mission 5) at that height, and stays there: he
+         turns, looks and fights, but never walks. focus: someone else he is sent to kill (an object with x, y, z, ay (where to
+         aim), live, hit(by, weapon) and shotAt(by), and optionally from(soldier): false where he may not shoot at it from): while it
+         lives he hunts it, not you, unless you come close or hurt him. */
+      this.perch = o.perch; this.focus = o.focus || null; this.fLos = false; this.hunting = false; if (o.perch !== undefined) this.nade = 0;
       const body = makeBody(kind); this.group = body.group; this.b = body.b; this.sh = body.shadow; this.group.position.set(x, this.y, z); this.group.rotation.y = this.h; MO.R.scene.add(this.group);
       if (this.mg) this.b.gun.scale.setScalar(0.001);        // his hands are on the nest's gun, not a rifle of his own
       const tall = 0.965 + Math.random() * 0.07, wide = tall * (0.97 + Math.random() * 0.075); this.group.scale.set(wide, tall, wide);      // no two quite the same height and girth
@@ -338,7 +358,7 @@
       return best;
     }
     goTo(x, z) {
-      if (MO.time < this.noPathT) return;        // nowhere to go a moment ago: don't search again every frame
+      if (MO.time < this.noPathT || this.perch !== undefined) return;        // nowhere to go a moment ago: don't search again every frame (and a man on a perch never walks)
       this.path = MO.phys.path(this.x, this.z, x, z); this.pi = 0; this.repath = 0.8 + Math.random() * 0.5; if (!this.path) this.noPathT = MO.time + 1 + Math.random(); }
     alert(x, z, hard) { if (!this.alive) return; this.seen.x = x; this.seen.z = z; this.seen.t = MO.time; if (hard || this.state === 'combat') { if (this.state !== 'combat') { this.state = 'combat'; this.first = true; this.fireT = T.react[0] + Math.random() * T.react[1]; this.path = null; } } else if (this.state !== 'combat') { this.state = 'alert'; this.goTo(x, z); this.searchT = 9; } }
     /* w (optional) says more about the hit, for the fall: { x, y, z: where it landed, dy: the bullet's climb, f: how hard, kind: 'blast' or 'melee' } */
@@ -359,8 +379,13 @@
         const fx = Math.sin(this.h), fz = Math.cos(this.h), dot = d > 0.01 ? (dx * fx + dz * fz) / d : 1;
         const range = (this.state === 'combat' ? 70 : this.mg ? 50 : 34) * (P.proneK > 0.5 ? 0.38 : P.crouchK > 0.5 ? 0.62 : 1) * (1 + 0.5 * P.noise);
         const inArc = !this.hold || d < 2.5 || Math.abs(MO.angDiff(this.post.face, Math.atan2(dx, dz))) < this.arc;
-        const fight = this.state === 'combat';
-        let see = P.alive && inArc && d < range && (dot > (fight ? -0.3 : 0.25) || d < 2.5) && firstClear(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4, this.z, SIGHT, null);
+        const fight = this.state === 'combat', Fo = this.focus, hunt = !!(Fo && Fo.live) && !fight;
+        if (hunt) { const fd = Math.hypot(Fo.x - this.x, Fo.z - this.z), ey = this.y + 1.55 - this.crouch * 0.5;      // his eyes on the man he is after: chest, else head
+          const fl = fd < T.hunt.range && (MO.phys.los(this.x, ey, this.z, Fo.x, Fo.ay, Fo.z) || MO.phys.los(this.x, ey, this.z, Fo.x, Fo.ay + 0.4, Fo.z)) && (!Fo.from || Fo.from(this));      // (from: the mission may say where he may shoot from; elsewhere he keeps closing in)
+          if (fl && !this.fLos) this.fireT = Math.max(this.fireT, T.hunt.react[0] + Math.random() * T.hunt.react[1]);
+          this.fLos = fl; }
+        else this.fLos = false;
+        let see = P.alive && inArc && d < (hunt ? Math.min(range, T.hunt.notice) : range) && (dot > (fight ? -0.3 : 0.25) || d < 2.5) && firstClear(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4, this.z, SIGHT, null);
         if (see && MO.mission.state === 'intro' && !fight) see = false;     // nobody notices you during the opening title
         if (see) this.sawT = MO.time;
         this.los = see || fight && MO.time - this.sawT < T.losHold;      // one glimpse holds him on you for a moment (see the top of this file)
@@ -372,7 +397,11 @@
       this.noLosT = this.los ? 0 : this.noLosT + dt;
       // --- decide where to go
       let tx = this.x, tz = this.z, run = false, face = this.h, wantAim = false; this.wantCrouch = false; this.wantDuck = false;
-      if (this.hold) {
+      const Fo = this.focus, hunt = this.hunting = !!(Fo && Fo.live) && this.state !== 'combat', fd = hunt ? Math.hypot(Fo.x - this.x, Fo.z - this.z) : 0;
+      if (hunt) { run = true; this.cover = null;
+        if (this.fLos) { this.path = null; wantAim = true; face = Math.atan2(Fo.x - this.x, Fo.z - this.z); this.wantCrouch = this.kind !== 's' && fd > 12; }      // in sight: stop, aim (a rifleman kneels for a long shot)
+        else { this.repath -= dt; if (!this.path || this.repath <= 0) this.goTo(Fo.x, Fo.z); if (this.perch !== undefined) face = Math.atan2(Fo.x - this.x, Fo.z - this.z); } }      // out of sight: after him (he moves, so a new route every second or so)
+      else if (this.hold) {
         this.path = null; this.wantCrouch = true; face = this.post.face;
         if (this.state === 'combat') {
           if (this.los) { wantAim = true; face = Math.atan2(dx, dz); }
@@ -381,7 +410,7 @@
         else if (this.state === 'alert') { this.searchT -= dt; if (this.searchT <= 0) { this.state = 'idle'; this.aware = 0; } }
       }
       else if (this.state === 'patrol') { if (this.wait > 0) this.wait -= dt; else { const w = this.route[this.ri]; if (Math.hypot(w[0] - this.x, w[1] - this.z) < 0.8) { this.ri = (this.ri + 1) % this.route.length; this.wait = 1.5 + Math.random() * 2; this.path = null; } else if (!this.path) this.goTo(w[0], w[1]); } }
-      else if (this.state === 'alert') { this.searchT -= dt; if (this.searchT <= 0) { this.state = this.route ? 'patrol' : 'idle'; this.path = null; if (!this.route) this.goTo(this.post.x, this.post.z); this.aware = 0; } else if (!this.path && Math.hypot(this.seen.x - this.x, this.seen.z - this.z) > 2) this.goTo(this.seen.x, this.seen.z); }
+      else if (this.state === 'alert') { if (this.perch !== undefined) face = Math.atan2(this.seen.x - this.x, this.seen.z - this.z); this.searchT -= dt; if (this.searchT <= 0) { this.state = this.route ? 'patrol' : 'idle'; this.path = null; if (!this.route) this.goTo(this.post.x, this.post.z); this.aware = 0; } else if (!this.path && Math.hypot(this.seen.x - this.x, this.seen.z - this.z) > 2) this.goTo(this.seen.x, this.seen.z); }
       else if (this.state === 'combat') { run = true;
         const near = this.kind === 's' ? 7 : 13, far = this.kind === 's' ? 15 : 30, cv = this.cover;
         // --- you dropped out of sight a moment ago and he knows where: a grenade to flush you out
@@ -402,7 +431,7 @@
           if (d > far) { this.repath -= dt; if (!this.path || this.repath <= 0) this.goTo(px, pz); }
           else if (d < near * 0.5 && this.kind !== 's') { if (!this.path) { const a = Math.atan2(-dx, -dz) + (Math.random() - 0.5); this.goTo(this.x + Math.sin(a) * 6, this.z + Math.cos(a) * 6); } }
           else if (this.strafeT <= 0) { this.strafeT = 2.5 + Math.random() * 3.5;
-            const c = Math.random() < (this.kind === 's' ? 0.35 : 0.7) ? this.findCover(px, pz, P.pos.y + P.eye - 0.15) : null;
+            const c = this.perch === undefined && Math.random() < (this.kind === 's' ? 0.35 : 0.7) ? this.findCover(px, pz, P.pos.y + P.eye - 0.15) : null;
             if (c) { this.cover = { x: c.x, z: c.z, px: px, pz: pz, until: MO.time + 9 + Math.random() * 8, t: 0.3, up: false }; this.goTo(c.x, c.z); }
             else { const s = Math.random() < 0.5 ? 1 : -1, a = Math.atan2(dx, dz) + s * PI / 2, r = 2 + Math.random() * 4; const gx = this.x + Math.sin(a) * r, gz = this.z + Math.cos(a) * r; if (MO.phys.walkable(gx, gz)) this.goTo(gx, gz); this.crouchPick = Math.random() < 0.45; } }
           else if (d <= far && this.path && this.pi >= this.path.length) this.path = null;
@@ -433,10 +462,14 @@
       else { this.stT = 0; this.stD = 0; }
       this.h += MO.angDiff(this.h, face) * Math.min(1, dt * (wantAim ? 9 : 5));
       this.aim = MO.damp(this.aim, wantAim ? 1 : 0, 7, dt); this.crouch = MO.damp(this.crouch, this.wantCrouch ? 1 : 0, 7, dt); this.duck = MO.damp(this.duck, this.wantDuck ? 1 : 0, 8, dt);
-      this.pitch = MO.damp(this.pitch, wantAim ? Math.atan2((P.pos.y + P.eye - 0.3) - (this.y + 1.4 - this.crouch * 0.45), Math.max(1, d)) : 0, 8, dt);
+      this.pitch = MO.damp(this.pitch, !wantAim ? 0 : hunt ? Math.atan2(Fo.ay - (this.y + 1.4 - this.crouch * 0.45), Math.max(1, fd)) : Math.atan2((P.pos.y + P.eye - 0.3) - (this.y + 1.4 - this.crouch * 0.45), Math.max(1, d)), 8, dt);
       // --- shoot
-      if (this.state === 'combat' && this.los && this.aim > 0.8 && P.alive) { this.fireT -= dt;
-        if (this.fireT <= 0) { if (!this.tok && (EN.tokens < T.tokens || this.mg)) { this.tok = true; EN.tokens++; this.burst = this.mg ? T.burst.mg[0] + ((Math.random() * T.burst.mg[1]) | 0) : this.kind === 's' ? T.burst.s : 1; }
+      if (hunt) { if (this.tok) { this.tok = false; EN.tokens--; }
+        if (this.fLos && this.aim > 0.8) { this.fireT -= dt;
+          if (this.fireT <= 0) { if (this.burst <= 0) this.burst = this.kind === 's' ? T.burst.s : 1;
+            this.shootAt(Fo, fd); this.burst--; if (this.burst > 0) this.fireT = T.cyclic.s; else { const g = T.again[wk(this)]; this.fireT = g[0] + Math.random() * g[1]; } } } }
+      else if (this.state === 'combat' && this.los && this.aim > 0.8 && P.alive) { this.fireT -= dt;
+        if (this.fireT <= 0) { if (!this.tok && (EN.tokens < (MO.diffTokens || T.tokens) || this.mg)) { this.tok = true; EN.tokens++; this.burst = this.mg ? T.burst.mg[0] + ((Math.random() * T.burst.mg[1]) | 0) : this.kind === 's' ? T.burst.s : 1; }
           if (this.tok) { this.shoot(d); this.burst--; if (this.burst > 0) this.fireT = T.cyclic[this.mg ? 'mg' : 's']; else { const g = T.again[wk(this)]; this.tok = false; EN.tokens--; this.fireT = g[0] + Math.random() * g[1]; } }
           else this.fireT = 0.25; } }
       else if (this.tok) { this.tok = false; EN.tokens--; this.fireT = Math.max(this.fireT, T.reacquire); }      // lost you mid-burst: no fresh burst the instant you show again
@@ -444,7 +477,7 @@
       this.pose(dt, sp, d);
       // where the head and chest really are this frame, for hit tests (the head moves forward when aiming and kneeling)
       this.group.updateMatrixWorld(true); HV.set(0, 0.13, 0.02).applyMatrix4(this.b.head.matrixWorld); this.hx = HV.x; this.hy = HV.y; this.hz = HV.z;
-      HV.set(0, 0, 0).applyMatrix4(this.b.chest.matrixWorld); this.cx = HV.x; this.cz = HV.z; this.ctop = Math.max(0.9, this.hy - 0.2);
+      HV.set(0, 0, 0).applyMatrix4(this.b.chest.matrixWorld); this.cx = HV.x; this.cz = HV.z; this.ctop = Math.max(this.y + 0.9, this.hy - 0.2);
     }
     shoot(d) {
       const P = MO.player, A = MO.audio, my = this.y + 1.42 - this.crouch * 0.45, mx = this.x + Math.sin(this.h) * 0.7, mz = this.z + Math.cos(this.h) * 0.7;
@@ -460,6 +493,20 @@
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); }
         if (far > l - 1) A && A.play('whiz', { x: hx, y: hy, z: hz, vol: 0.8 }); }
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
+      MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35;
+    }
+    /* a shot at the man he hunts: the same chance to hit as a shot at you, checked against cover at the moment he fires */
+    shootAt(F, d) {
+      const A = MO.audio, my = this.y + 1.42 - this.crouch * 0.45, mx = this.x + Math.sin(this.h) * 0.7, mz = this.z + Math.cos(this.h) * 0.7;
+      const p = MO.clamp(T.acc.near - d * T.acc.perM, T.acc.min, T.acc.max) * T.accK[wk(this)] * (this.first ? T.first : 1) * (MO.diffK || 1); this.first = false;
+      let hx = F.x, hy = F.ay, hz = F.z; const open = MO.phys.los(mx, my, mz, hx, hy, hz) || MO.phys.los(mx, my, mz, hx, (hy += 0.4), hz), good = open && Math.random() < p;
+      if (!good) { const a = Math.random() * 6.28, r = open ? 0.5 + Math.random() * 1.4 : 0; hx += Math.cos(a) * r; hy += open ? (Math.random() - 0.3) * 1.1 : 0; hz += Math.sin(a) * r; }
+      let dx = hx - mx, dy = hy - my, dz = hz - mz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
+      if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, false); F.hit(this, wk(this)); }
+      else { const far = MO.phys.ray(mx, my, mz, dx, dy, dz, 120, hit, true) ? hit.t : 120; MO.fx.tracer(mx, my, mz, mx + dx * far, my + dy * far, mz + dz * far, false);
+        if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); } }
+      if (F.shotAt) F.shotAt(this);
+      A && A.play(this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1 });
       MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35;
     }
     pose(dt, sp, d) {
@@ -499,8 +546,17 @@
         ap.subVectors(B, ap); gp.lerp(ap, aim); gq.slerp(aq, aim);
       }
       _m[3].compose(gp, gq, ONE); _m[4].multiplyMatrices(iMc, _m[3]).decompose(b.gun.position, b.gun.quaternion, _v[3]);
-      // --- arms: each fist closes on its place on the weapon
-      for (const s of [-1, 1]) {
+      // --- arms: each fist closes on its place on the weapon. The courier has nothing in his hands: his arms hang and swing
+      //     against the stride (wider and bent at the elbow when he runs), and when he is pinned down (kneeling) his hands go
+      //     up over his head.
+      if (this.kind === 'c') for (const s of [-1, 1]) {
+        const up = s > 0 ? b.lUp : b.rUp, lo = s > 0 ? b.lFo : b.rFo, ha = s > 0 ? b.lHa : b.rHa, sw = -s * Math.cos(TAU * u0) * (0.15 + 0.1 * runK) * m * st;
+        const S = _v[4].set(s * 0.2, 0.19, 0).applyMatrix4(Mc), W = _v[5].set(S.x + s * 0.03, S.y - 0.55 + 0.1 * Math.max(0, sw) + 0.24 * runK, S.z + 0.03 + sw + 0.08 * runK);
+        W.lerp(_v[9].set(S.x - s * 0.08, S.y + 0.24, S.z + 0.14), c).applyMatrix4(iMc);
+        const pole = _v[6].set(L(s * 0.3, s, c), L(0, -0.3, c), L(-1, 0.4, c)).applyQuaternion(qcI).normalize();
+        ik(up, lo, W, ARM[0], ARM[1], pole, -1); qE(ha.quaternion, 0.12 + 0.3 * c, 0, -s * 0.1);
+      }
+      else for (const s of [-1, 1]) {
         const up = s > 0 ? b.lUp : b.rUp, lo = s > 0 ? b.lFo : b.rFo, ha = s > 0 ? b.lHa : b.rHa, hold = s > 0 ? K.lh : K.rh, he = s > 0 ? K.lhE : K.rhE;
         const qh = _q[4].copy(gq).multiply(qE(_q[5], he[0], he[1], he[2], 'XYZ'));
         const W = _v[4].fromArray(hold).applyQuaternion(gq).add(gp).sub(_v[5].set(-s * HOLE[0], HOLE[1], HOLE[2]).applyQuaternion(qh)).applyMatrix4(iMc);
@@ -531,7 +587,8 @@
   EN.spawn = (kind, x, z, o) => { const s = new Soldier(kind, x, z, o); EN.list.push(s); return s; };
   /* figures on the same rig that are not the enemy (the squad): made here, kept out of the list, moved and posed by
      whoever owns them. drive: walk toward tx,tz at sp metres a second (0 stands), turn to face, raise the weapon, kneel. */
-  EN.actor = (kind, x, z) => new Soldier(kind, x, z, {});
+  EN.extra = [];      // actors a mission owns (mission 5's courier): taken away with the enemy at every start, retry and quit
+  EN.actor = (kind, x, z, temp) => { const s = new Soldier(kind, x, z, {}); if (temp) EN.extra.push(s); return s; };
   EN.drive = (s, dt, tx, tz, sp, face, aim, crouch, pitch) => {
     s.state = sp > 2 ? 'combat' : 'idle'; s.speed = MO.damp(s.speed, sp, 8, dt);
     if (s.speed > 0.05) { const wd = Math.hypot(tx - s.x, tz - s.z) || 1; MO.phys.move(tmp, s.x + (tx - s.x) / wd * s.speed * dt, 0, s.z + (tz - s.z) / wd * s.speed * dt, 0.3, 1.7); s.x = tmp.x; s.z = tmp.z;
@@ -540,11 +597,11 @@
     s.pitch = MO.damp(s.pitch, pitch || 0, 8, dt); s.flinch = Math.max(0, s.flinch - dt * 4); s.pose(dt, sp, 0);
   };
   EN.gaveUp = 0;      // times a soldier stopped trying to walk somewhere (the tests read it: more than a few means a map has a way the path grid believes in and the world does not allow)
-  EN.clear = () => { EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
+  EN.clear = () => { EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.extra.forEach((s) => s.remove()); EN.extra.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
   EN.alive = () => { let n = 0; for (const s of EN.list) if (s.alive) n++; return n; };
   /* a shout: soldiers within r of x,z learn where the player was */
-  EN.shout = (x, z, r, px, pz) => { for (const s of EN.list) if (s.alive && s.state !== 'combat' && Math.hypot(s.x - x, s.z - z) < r) { s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = T.reactTold[0] + Math.random() * T.reactTold[1]; s.path = null; } EN.alerted = true; };
-  MO.on('shot', (x, z) => { for (const s of EN.list) if (s.alive && s.state !== 'combat') { const d = Math.hypot(s.x - x, s.z - z); if (d < 55) s.alert(x + (Math.random() - 0.5) * 6, z + (Math.random() - 0.5) * 6, d < 22); } });
+  EN.shout = (x, z, r, px, pz) => { for (const s of EN.list) if (s.alive && s.state !== 'combat' && !(s.focus && s.focus.live) && Math.hypot(s.x - x, s.z - z) < r) { s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = T.reactTold[0] + Math.random() * T.reactTold[1]; s.path = null; } EN.alerted = true; };
+  MO.on('shot', (x, z) => { for (const s of EN.list) if (s.alive && s.state !== 'combat') { const d = Math.hypot(s.x - x, s.z - z); if (s.focus && s.focus.live && d > 8) continue; if (d < 55) s.alert(x + (Math.random() - 0.5) * 6, z + (Math.random() - 0.5) * 6, d < 22); } });
   /* reinforcements: come in from the gates that are far from the player and out of sight. A wave may name its own
      gates (a counter-attack from one side); otherwise the level's gates are used. */
   EN.wave = (rifles, smgs, gates) => { for (let i = 0; i < rifles; i++) EN.queue.push({ k: 'r', g: gates }); for (let i = 0; i < smgs; i++) EN.queue.push({ k: 's', g: gates }); };
@@ -555,7 +612,7 @@
     let gs = all.filter((g) => far(g) > 38).sort((a, c) => far(a) - far(c));
     if (!gs.length && q.g) gs = all.slice().sort((a, c) => far(c) - far(a)).slice(0, 1);      // a wave with its own gates always arrives: by the farthest one
     const g = gs[Math.min(gs.length - 1, (Math.random() * 2) | 0)]; if (!g) return;
-    EN.queue.shift(); const s = EN.spawn(q.k, g.x + (Math.random() - 0.5) * 3, g.z + (Math.random() - 0.5) * 3, { state: 'combat' }); s.seen.x = P.pos.x; s.seen.z = P.pos.z; s.seen.t = MO.time;
+    EN.queue.shift(); const w = g.r === undefined ? 3 : g.r * 2, s = EN.spawn(q.k, g.x + (Math.random() - 0.5) * w, g.z + (Math.random() - 0.5) * w, { state: 'combat' }); s.seen.x = P.pos.x; s.seen.z = P.pos.z; s.seen.t = MO.time;      // (a gate in a narrow place, a trench, gives its own spread r)
   }
   function segRay(ox, oy, oz, dx, dy, dz, x, y0, y1, z, r, max) {       // ray against an upright capsule; returns distance or -1
     const wx = ox - x, wz = oz - z, a = dx * dx + dz * dz; let t;
@@ -567,9 +624,9 @@
   EN.rayHit = (ox, oy, oz, dx, dy, dz, max) => {
     let best = max, be = null, head = false;
     for (const s of EN.list) { if (!s.alive) continue; const ex = s.x - ox, ez = s.z - oz; if (ex * dx + ez * dz < -1) continue;
-      const k = 1 - s.crouch * 0.3, hx = s.hx === undefined ? s.x : s.hx, hy = s.hy === undefined ? 1.66 * k - s.crouch * 0.1 : s.hy, hz = s.hz === undefined ? s.z : s.hz;
+      const k = 1 - s.crouch * 0.3, hx = s.hx === undefined ? s.x : s.hx, hy = s.hy === undefined ? s.y + 1.66 * k - s.crouch * 0.1 : s.hy, hz = s.hz === undefined ? s.z : s.hz;
       const bx = s.cx === undefined ? s.x : (s.x + s.cx) / 2, bz = s.cz === undefined ? s.z : (s.z + s.cz) / 2;
-      let t = segRay(ox, oy, oz, dx, dy, dz, bx, 0.1, s.ctop || 1.42 * k, bz, 0.25, best); if (t >= 0) { best = t; be = s; head = false; }
+      let t = segRay(ox, oy, oz, dx, dy, dz, bx, s.y + 0.1, s.ctop || s.y + 1.42 * k, bz, 0.25, best); if (t >= 0) { best = t; be = s; head = false; }
       const cx = hx - ox, cy = hy - oy, cz = hz - oz, tc = cx * dx + cy * dy + cz * dz; if (tc > 0 && tc < best + 0.3) { const px = cx - dx * tc, py = cy - dy * tc, pz = cz - dz * tc, d2 = px * px + py * py + pz * pz; if (d2 < 0.0256) { const th = tc - Math.sqrt(0.0256 - d2); if (th < best + 0.25) { best = Math.min(best, th); be = s; head = true; } } } }
     if (!be) return null; res.e = be; res.t = best; res.head = head; return res;
   };
@@ -584,6 +641,6 @@
     feed(dt);
     let dead = 0; for (let i = EN.list.length - 1; i >= 0; i--) { const s = EN.list[i]; if (!s.alive && s.deadT > 2) { dead++; if (dead > 7 || s.deadT > 60) { s.remove(); EN.list.splice(i, 1); } } }
     const P = MO.player; for (const d of drops) if (d.on && Math.hypot(d.x - P.pos.x, d.z - P.pos.z) < 1.1 && MO.weapon.needsAmmo()) { d.on = false; d.mesh.visible = false; MO.weapon.addAmmo(); MO.audio && MO.audio.play('mag_in', { vol: 0.5, pitch: 1.3 }); if (MO.weapon.nades < 3 && Math.random() < 0.35) { MO.weapon.nades++; MO.emit('msg', MO.T('Ammunition, +1 grenade')); } else MO.emit('msg', MO.T('Ammunition')); }
-    let c = 0; for (const s of EN.list) if (s.alive && s.state === 'combat') c++; EN.inCombat = c;
+    let c = 0, y = 0; for (const s of EN.list) if (s.alive) { if (s.state === 'combat') y++; else if (s.hunting) c++; } EN.inCombat = c + y; EN.onYou = y;      // (inCombat: a man hunting someone else is in the fight too; onYou: only the men fighting you, for the HUD)
   };
 })();

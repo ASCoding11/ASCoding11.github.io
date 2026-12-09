@@ -6,17 +6,31 @@
  * <header>, so the home page's reveal(), which copies that header, gets it too; the phone page has one right under
  * its header). Nothing is moved by layout.js, because it isn't one of its blocks.
  *
- * The list of schools is SCHOOLS below: Avenues (New York) and St. Andrew's Scots School (Olivos, Buenos Aires). Only rows
- * with `suggest: true` (Avenues) show before a search; every other school is found by searching, and Add my school asks us
- * to add one that isn't there. Add a school by adding a row:
- * { id: short lowercase id that never changes, name, place }. The last button is always "Not listed".
+ * The schools: SCHOOLS below (Avenues, New York, and St. Andrew's Scots School, Olivos, Buenos Aires), added by hand,
+ * plus about 30,000 universities and colleges worldwide from the Research Organization Registry (ROR, CC0), in
+ * schools/universities.txt (rebuilt by schools/build.py; see README). That file (about 0.9 MB on the wire) is fetched
+ * only when someone starts using the search (focus or typing in the box, or the pencil), never on page load; if it
+ * fails to load the hand-added schools and Add my school still work. Only rows with `suggest: true` (Avenues) show
+ * before a search; every other school is found by searching, and Add my school asks us to add one that isn't there.
+ * Add a hand school by adding a row: { id: short lowercase id that never changes, name, place, alt: [other names] }.
  *
- * Storage: localStorage `school:v1` = the chosen school's id ('avenues'), or 'other' for Not listed; no key means
- * nothing chosen yet. account-nudge.js keeps it in a signed-in Google account's save (its KEYS whitelist), so it
- * follows the player to their other devices on the next load there. Nothing else is stored online by this file.
+ * Search (find() below): names, other names (acronyms like MIT or UCLA, names in other languages, old names) and the
+ * city, accents and punctuation ignored, "of", "the", "de"... skipped. Every word typed has to match a word of the
+ * school: exactly, as the start of a word ("u of chic"), or, for words of 4 letters or more, with a typo or two
+ * ("havard", "oxfrod", "univercity"). Exact and start-of-name matches rank first, then the rest by how close they
+ * are, with a small lift for big, well-linked universities and ones in the player's own country. At most 8 results;
+ * when none match exactly, "Did you mean ...?" names the closest.
  *
- * For other scripts: window.BackRoomSchool = { list, get() (the chosen school's row, the Not listed row, or null),
- * set(id) }, and a `backroom:school` event on `document` ({ id }) after a change in this tab or another one.
+ * Storage: localStorage `school:v1` = the chosen school's id: a hand school's id ('avenues', 'standrews'), 'ror-'
+ * plus the university's ROR id ('ror-042nb2s44'; ROR ids never change), or 'other' for Not listed; no key means
+ * nothing chosen yet. `school:row` = {id, n: name, c: city, k: country code} of a chosen university, so the folded
+ * line can show it without fetching the list (if it's missing, e.g. a new device, the list is fetched once the page
+ * has loaded, only for that player). account-nudge.js keeps both in a signed-in Google account's save (its KEYS
+ * whitelist), so they follow the player to their other devices on the next load there. Nothing else is stored online.
+ *
+ * For other scripts: window.BackRoomSchool = { list (the hand-added rows), get() (the chosen school's row
+ * {id, name, place}, the Not listed row, or null), set(id), find(q) (a Promise of up to 8 rows) }, and a
+ * `backroom:school` event on `document` ({ id }) after a change in this tab or another one.
  */
 (function () {
   'use strict';
@@ -48,27 +62,63 @@
       'Requests aren’t switched on yet, so nothing was sent.': 'Los pedidos todavía no están activados, así que no se envió nada.',
       'Couldn’t send it. Check your connection and try again.': 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.',
       'Use the suggestion box at the top of the page to ask for it.': 'Usa el buzón de sugerencias arriba de la página para pedirla.',
-      'Change school': 'Cambiar escuela', 'Change your school': 'Cambia tu escuela', 'Done': 'Listo'
+      'Change school': 'Cambiar escuela', 'Change your school': 'Cambia tu escuela', 'Done': 'Listo',
+      'Search for your school or university': 'Busca tu escuela o universidad', 'Search schools and universities': 'Buscar escuelas y universidades',
+      'Loading every university…': 'Cargando todas las universidades…',
+      'Couldn’t load the list of universities. Check your connection, or add your school.': 'No se pudo cargar la lista de universidades. Revisa tu conexión o agrega tu escuela.',
+      'Did you mean {s}?': '¿Quisiste decir {s}?', 'also {s}': 'también {s}', 'Your university': 'Tu universidad'
     });
     drawAll();
   })(0);
 
-  var KEY = 'school:v1';
+  var KEY = 'school:v1', ROWKEY = 'school:row';
   var SCHOOLS = [
-    { id: 'avenues', name: 'Avenues', place: 'New York', suggest: true },   // suggest: shown before any search
-    { id: 'standrews', name: 'St. Andrew\u2019s Scots School', place: 'Buenos Aires' }
+    { id: 'avenues', name: 'Avenues', place: 'New York', suggest: true,   // suggest: shown before any search
+      alt: ['Avenues The World School', 'Avenues New York'] },
+    { id: 'standrews', name: 'St. Andrew’s Scots School', place: 'Buenos Aires',
+      alt: ['Saint Andrew’s Scots School', 'St Andrews Scots School', 'SASS', 'Scots School Olivos'] }
   ];
   var OTHER = { id: 'other', name: 'Not listed', place: 'My school isn’t here yet' };
+  // The university list, next to this script (it's loaded from three different pages).
+  var SRC = (function () { try { return new URL('schools/universities.txt', (document.currentScript && document.currentScript.src) || location.href).href; } catch (e) { return '/e63334287a3deaa3/schools/universities.txt'; } })();
 
   function store(v) {
     try { if (v === undefined) return localStorage.getItem(KEY) || ''; if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); }
     catch (e) {}
     return '';
   }
+  // The chosen university's name and place, so the folded line shows it before (or without) the list.
+  function rowCache(v) {
+    try {
+      if (v === undefined) { var r = JSON.parse(localStorage.getItem(ROWKEY) || 'null'); return r && typeof r.id === 'string' && typeof r.n === 'string' ? r : null; }
+      if (v) localStorage.setItem(ROWKEY, JSON.stringify(v)); else localStorage.removeItem(ROWKEY);
+    } catch (e) {}
+    return null;
+  }
+  var dn = {};
+  function country(cc) {
+    if (!cc) return '';
+    var l = window.BackRoomLang ? BackRoomLang.locale() : 'en-US';
+    try { dn[l] = dn[l] || new Intl.DisplayNames([l], { type: 'region' }); return dn[l].of(cc) || cc; } catch (e) { return cc; }
+  }
+  function uniRow(id, n, c, k) { return { id: id, name: n, city: c, cc: k, get place() { return [c, country(k)].filter(Boolean).join(', '); } }; }
   function row(id) {
+    if (!id) return null;
     if (id === OTHER.id) return OTHER;
     for (var i = 0; i < SCHOOLS.length; i++) if (SCHOOLS[i].id === id) return SCHOOLS[i];
-    return null;
+    if (id.indexOf('ror-') !== 0) return null;
+    var x = U && U.byId[id];
+    if (x != null) return uniRow(id, U.name[x], U.city[x], U.cc[x]);
+    var r = rowCache();
+    if (r && r.id === id) return uniRow(id, r.n, r.c, r.k);
+    later();   // a university chosen on another device: fetch the list once the page has loaded to show its name
+    return { id: id, name: T('Your university'), place: '' };
+  }
+  var lateSet = false;
+  function later() {
+    if (lateSet || U) return; lateSet = true;
+    function go() { setTimeout(function () { load().then(function () { if (U) { var c = current(); if (c && c.city != null) rowCache({ id: c.id, n: c.name, c: c.city, k: c.cc }); drawAll(); } }); }, 1500); }
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
   }
   function current() { return row(store()); }
   // A school the player asked us to add: localStorage `school:req` = {n: name, p: 'City, Country', t: when}.
@@ -82,6 +132,152 @@
   }
   function norm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
   function clean(x, max) { return String(x || '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); }
+
+  // ---------------- The search ----------------
+  // Words skipped in names and searches ("University of Chicago" is found by "u chicago"), and short forms.
+  var STOP = {}; 'of the de del la le les el los las at and for y e et di da do du des der die das und in en a an'.split(' ').forEach(function (w) { STOP[w] = 1; });
+  var SHORT = { st: 'saint', mt: 'mount', ft: 'fort', univ: 'university', uni: 'university' };
+  var REGION = (function () { var l = [].concat(navigator.languages || [], navigator.language || []); for (var i = 0; i < l.length; i++) { var m = /-([A-Z]{2})$/i.exec(l[i]); if (m) return m[1].toUpperCase(); } return ''; })();
+  function words(x) { return norm(x).split(' ').filter(function (w) { return w && !STOP[w]; }); }
+
+  // An index over a list of rows: every name's words, in a dictionary sorted for prefix lookups, each word with the
+  // rows that have it (postings), and each row's names as word numbers (to rank names that match in order).
+  function index(recs) {
+    var dict = new Map(), list = [], post = [], keys = [];
+    function wid(w) { var k = dict.get(w); if (k === undefined) { k = list.length; dict.set(w, k); list.push(w); post.push([]); } return k; }
+    for (var r = 0; r < recs.length; r++) {
+      var names = recs[r].names, mine = [], ks = [];
+      for (var j = 0; j < names.length; j++) {
+        var ws = words(names[j]), ids = [];
+        for (var m = 0; m < ws.length; m++) { var k = wid(ws[m]); ids.push(k); if (mine.indexOf(k) < 0) { mine.push(k); post[k].push(r); } }
+        if (ids.length) ks.push(ids);
+      }
+      // the city counts too ("stanford", "buenos aires"), but only for finding, not as a name
+      words(recs[r].city).forEach(function (w) { var k = wid(w); if (mine.indexOf(k) < 0) { mine.push(k); post[k].push(r); } });
+      keys.push(ks);
+    }
+    var sorted = list.map(function (w, k) { return k; }).sort(function (a, b) { return list[a] < list[b] ? -1 : list[a] > list[b] ? 1 : 0; });
+    var byLen = [];
+    for (var k = 0; k < list.length; k++) { var L = Math.min(list[k].length, 40); (byLen[L] = byLen[L] || []).push(k); }
+    return { recs: recs, dict: dict, list: list, post: post, keys: keys, sorted: sorted, byLen: byLen };
+  }
+  // Edit distance (with swapped neighbours counting as one), giving up past `max`.
+  function dist(a, b, max) {
+    var n = a.length, m = b.length;
+    if (Math.abs(n - m) > max) return max + 1;
+    var p2 = [], p = [], c = [];
+    for (var j = 0; j <= m; j++) p[j] = j;
+    for (var i = 1; i <= n; i++) {
+      c = [i]; var lo = i;
+      for (j = 1; j <= m; j++) {
+        var v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+        c[j] = v; if (v < lo) lo = v;
+      }
+      if (lo > max) return max + 1;
+      p2 = p; p = c;
+    }
+    return p[m];
+  }
+  // The dictionary words a typed word can stand for, each with how good a match it is (1 exact ... 0.4 two typos).
+  function cands(I, t, last) {
+    var out = new Map(), list = I.list, k;
+    function put(w, q) { var o = out.get(w); if (o === undefined || q > o) out.set(w, q); }
+    if ((k = I.dict.get(t)) !== undefined) put(k, 1);
+    if (SHORT[t] && (k = I.dict.get(SHORT[t])) !== undefined) put(k, 0.95);
+    // words starting with it (binary search in the sorted dictionary)
+    var lo = 0, hi = I.sorted.length;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (list[I.sorted[mid]] < t) lo = mid + 1; else hi = mid; }
+    for (var i = lo, n = 0; i < I.sorted.length && n < 4000; i++, n++) { var w = I.sorted[i]; if (list[w].lastIndexOf(t, 0) !== 0) break; if (list[w] !== t) put(w, last ? 0.85 : 0.75); }
+    // typos: one in a word of 4-5 letters, two from 6
+    if (t.length >= 4) {
+      var max = t.length >= 6 ? 2 : 1, L = t.length;
+      for (var len = L - max; len <= L + max; len++) {
+        var b = I.byLen[len]; if (!b) continue;
+        for (i = 0; i < b.length; i++) { var d = dist(t, list[b[i]], max); if (d && d <= max) put(b[i], d === 1 ? 0.6 : 0.4); }
+      }
+      // the last word may still be being typed: a typo in the start of a longer word ("univercit")
+      if (last && L >= 5) {
+        for (len = L + max + 1; len < I.byLen.length; len++) {
+          b = I.byLen[len]; if (!b) continue;
+          for (i = 0; i < b.length; i++) { d = dist(t, list[b[i]].slice(0, L), max); if (d && d <= max) put(b[i], d === 1 ? 0.5 : 0.35); }
+        }
+      }
+    }
+    return out;
+  }
+  // Up to `cap` rows for a search, best first, and whether any matched without a typo.
+  function search(I, q, cap) {
+    var toks = words(q);
+    if (!toks.length) return { rows: [], exact: false };
+    var N = I.recs.length, T = toks.length, sum = new Float32Array(N), cnt = new Uint8Array(N), clean = new Uint8Array(N);
+    var best = new Float32Array(N), seen = [], all = [], cs = [];
+    for (var j = 0; j < T; j++) {
+      var c = cands(I, toks[j], j === T - 1); cs.push(c); seen.length = 0;
+      c.forEach(function (q, w) {
+        var p = I.post[w];
+        for (var i = 0; i < p.length; i++) { var r = p[i]; if (best[r] === 0) seen.push(r); if (q > best[r]) best[r] = q; }
+      });
+      for (var i = 0; i < seen.length; i++) {
+        var r = seen[i]; if (cnt[r] === j) { if (j === 0) all.push(r); cnt[r]++; sum[r] += best[r]; if (best[r] >= 0.75) clean[r]++; } best[r] = 0;
+      }
+    }
+    var full = all.filter(function (r) { return cnt[r] === T; }), partial = false;
+    if (!full.length && T > 1) { full = all.filter(function (r) { return cnt[r] === T - 1; }); partial = true; }
+    // a quick first ranking, then the careful one for the best few hundred
+    if (full.length > 400) {
+      var pre = function (r) { var R = I.recs[r]; return sum[r] / T * 100 + R.w * 4 + (R.hand ? 25 : 0) + (R.cc && R.cc === REGION ? 6 : 0); };
+      full.sort(function (a, b) { return pre(b) - pre(a); });
+      full.length = 400;
+    }
+    var exact = false;
+    var scored = full.map(function (r) {
+      var R = I.recs[r], ks = I.keys[r], bonus = 0, via = 0;
+      // the name the words match in order, from its start best of all
+      for (var k = 0; k < ks.length; k++) {
+        var kw = ks[k], b = 0;
+        for (var s = 0; s + T <= kw.length && !b; s++) {
+          var ok = true; for (var t = 0; t < T && ok; t++) ok = cs[t].has(kw[s + t]);
+          // the whole name only when its last word was typed out in full (not "tokyo" for "Tokyotoritsu...")
+          if (ok) b = s === 0 ? (T === kw.length && cs[T - 1].get(kw[T - 1]) >= 0.95 ? 60 : 30) : T === kw.length - s ? 26 : 20;
+        }
+        if (b > bonus) { bonus = b; via = k; }
+      }
+      var nk = ks[via] || ks[0] || [];
+      var sc = sum[r] / T * 100 + bonus + R.w * 4 + (R.hand ? 25 : 0) + (R.cc && R.cc === REGION ? 6 : 0) - Math.min(15, Math.max(0, nk.length - T) * 2);
+      if (!partial && clean[r] === T) exact = true;
+      return { r: r, s: sc, via: via };
+    });
+    scored.sort(function (a, b) { return b.s - a.s; });
+    return {
+      exact: exact, partial: partial,
+      rows: scored.slice(0, cap).map(function (x) { var R = I.recs[x.r]; return { rec: R, alt: x.via > 0 ? R.names[x.via] : '' }; })
+    };
+  }
+
+  // The hand-added schools are searchable straight away; the universities join once their list has loaded.
+  function handRecs() { return SCHOOLS.map(function (s) { return { id: s.id, names: [s.name].concat(s.alt || []), city: s.place, cc: '', w: 0, hand: true, row: s }; }); }
+  var I = index(handRecs()), U = null, loading = null, failed = false;
+  function load() {
+    if (U) return Promise.resolve();
+    if (loading) return loading;
+    failed = false;
+    loading = fetch(SRC).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (txt) {
+      var lines = txt.split('\n'), recs = handRecs(), u = { byId: Object.create(null), name: [], city: [], cc: [] };
+      for (var i = 0; i < lines.length; i++) {
+        var l = lines[i]; if (!l || l.charAt(0) === '#') continue;
+        var f = l.split('\t'); if (f.length < 5) continue;
+        var id = 'ror-' + f[0], x = u.name.length;
+        u.byId[id] = x; u.name.push(f[1]); u.city.push(f[2]); u.cc.push(f[3]);
+        recs.push({ id: id, names: [f[1]].concat(f.slice(5)), city: f[2], cc: f[3], w: +f[4] || 0, x: x });
+      }
+      I = index(recs); U = u;
+    }).catch(function (e) { failed = true; loading = null; throw e; });
+    loading.catch(function () {});
+    return loading;
+  }
+  function recRow(R) { return R.hand ? R.row : uniRow(R.id, U.name[R.x], U.city[R.x], U.cc[R.x]); }
+  function find(q) { return load().catch(function () {}).then(function () { return search(I, q, 8).rows.map(function (x) { return recRow(x.rec); }); }); }
 
   // ---------------- Styles (colours from the page's own variables, so light, dark and the phone page all follow) ----------------
   var css = document.createElement('style');
@@ -124,7 +320,11 @@
     '.sch-find input::placeholder{color:var(--ink-2)}' +
     '.sch-add-b{border-style:dashed}' +
     '.sch-add-b::before{content:"+";border:0;width:auto;height:auto;top:50%;margin-top:-11px;font-size:18px;line-height:22px;color:var(--accent)}' +
-    '.sch-none{flex:1 1 100%;margin:0;font-size:14px;color:var(--ink-2)}' +
+    '.sch-none{flex:1 1 100%;margin:0;font-size:14px;color:var(--ink-2)}.sch-none b{color:var(--ink);font-weight:600}' +
+    // Search results: up to 8 schools in a grid across the whole column, name over city and country.
+    '.sch.searching .sch-opts{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}' +
+    '@media (min-width:860px){.sch.searching:not(.picked) .sch-opts{grid-column:1/-1}}' +
+    '.sch.searching .sch-opt b{font-size:14px;overflow-wrap:anywhere}.sch-opt small i{font-style:normal;opacity:.85}' +
     '.sch-form{flex:1 1 100%;display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2)}' +
     '.sch-form h3{margin:0;font-size:15px;color:var(--ink)}' +
     '.sch-form p{margin:0;font-size:13px;color:var(--ink-2)}' +
@@ -158,13 +358,10 @@
       // Once a school is picked the section folds to one line; this pencil opens the choices again (and Done folds it).
       '<button type="button" class="sch-ed" aria-expanded="false" title="Change school"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><b>Change school</b></button>' +
       // Search: filters the schools below as you type; with no match, Add my school is the way on.
-      '<label class="sch-find">' + SEARCH + '<input type="search" class="sch-q" placeholder="Search for your school" aria-label="Search schools" autocomplete="off" spellcheck="false"></label>' +
-      '<div class="sch-opts" role="radiogroup" aria-labelledby="' + id + '">' +
-      SCHOOLS.map(function (s) {
-        return '<button type="button" class="sch-opt" role="radio" aria-checked="false" data-id="' + esc(s.id) + '" data-k="' + esc(norm(s.name + ' ' + s.place + ' ' + (s.k || ''))) + '"' + (s.suggest ? ' data-suggest' : '') + '><b>' + esc(s.name) + '</b><small>' + esc(s.place) + '</small></button>';
-      }).join('') +
-      '<button type="button" class="sch-opt sch-add-b" role="radio" aria-checked="false" data-id="other"><b>Add my school</b><small>Ask us to add it</small></button>' +
-      '</div><p class="sch-none" hidden></p>' +
+      '<label class="sch-find">' + SEARCH + '<input type="search" class="sch-q" placeholder="Search for your school or university" aria-label="Search schools and universities" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>' +
+      '<p class="sch-none" aria-live="polite" hidden></p>' +
+      // The choices: the suggested schools (and yours) before a search, the results during one; filter() fills it in.
+      '<div class="sch-opts" role="radiogroup" aria-labelledby="' + id + '"></div>' +
       '<form class="sch-form" hidden novalidate>' +
         '<h3>Add your school</h3>' +
         '<p>Tell us the school and roughly where it is. We add schools by hand, so it can take a few days.</p>' +
@@ -178,16 +375,35 @@
       '</form>';
     var q = el.querySelector('.sch-q'), none = el.querySelector('.sch-none'), form = el.querySelector('.sch-form');
     var fn = el.querySelector('.sch-fn'), fc = el.querySelector('.sch-fc'), fk = el.querySelector('.sch-fk'), msg = el.querySelector('.sch-msg'), go = form.querySelector('.go');
+    var opts = el.querySelector('.sch-opts'), shownQ = null;
+    function opt(r, alt, sug) {
+      var place = r.place || '';
+      if (alt) place = (place ? place + ' · ' : '') + '<i>' + esc(T('also {s}', { s: alt })) + '</i>';
+      else place = esc(place);
+      return '<button type="button" class="sch-opt" role="radio" aria-checked="false" data-id="' + esc(r.id) + '"' + (sug ? ' data-suggest' : '') + '><b>' + esc(r.name) + '</b><small>' + place + '</small></button>';
+    }
     function filter() {
       // Before any search only the suggested schools (and the one you picked) show; every other school is found by searching.
-      var w = norm(q.value).split(' ').filter(Boolean), shown = 0, c = current();
-      [].forEach.call(el.querySelectorAll('.sch-opt[data-k]'), function (b) {
-        var ok = w.length ? w.every(function (x) { return b.getAttribute('data-k').indexOf(x) >= 0; })
-          : b.hasAttribute('data-suggest') || !!(c && c.id === b.getAttribute('data-id'));
-        b.hidden = !ok; if (ok && w.length) shown++;
-      });
-      none.hidden = !(w.length && !shown);
-      if (!none.hidden) none.textContent = T('No school matches “{q}”.', { q: clean(q.value, 60) });
+      var v = q.value, w = words(v), c = current(), html = '', note = '', res = null;
+      if (w.length) {
+        res = search(I, v, matchMedia('(max-width: 600px)').matches ? 6 : 8);   // fewer on a phone, so they fit
+        html = res.rows.map(function (x) { return opt(recRow(x.rec), x.alt); }).join('');
+        if (!U && !failed) note = esc(T('Loading every university…'));
+        else if (res.rows.length && !res.exact) note = T('Did you mean {s}?', { s: '<b>' + esc(recRow(res.rows[0].rec).name) + '</b>' });
+        else if (!res.rows.length) note = esc(T('No school matches “{q}”.', { q: clean(v, 60) }));
+        if (failed && (!res.rows.length || !res.exact)) note += (note ? ' ' : '') + esc(T('Couldn’t load the list of universities. Check your connection, or add your school.'));
+        // once the list arrives, search again (one wait per box; after a failure, focusing the box tries again)
+        if (!U && !failed && !el._wait) { el._wait = 1; load().then(function () { el._wait = 0; filter(); }, function () { el._wait = 0; filter(); }); }
+      } else {
+        SCHOOLS.forEach(function (s) { if (s.suggest || (c && c.id === s.id)) html += opt(s, '', s.suggest); });
+        if (c && c !== OTHER && !c.hand && c.id.indexOf('ror-') === 0) html += opt(c, '');
+      }
+      html += '<button type="button" class="sch-opt sch-add-b" role="radio" aria-checked="false" data-id="other"><b>' + esc(T('Add my school')) + '</b><small>' + esc(T('Ask us to add it')) + '</small></button>';
+      var key = v + '\u0001' + html;
+      if (key !== shownQ) { shownQ = key; var had = el.contains(document.activeElement) && document.activeElement !== q; opts.innerHTML = html; if (had) q.focus(); }
+      el.classList.toggle('searching', !!w.length);
+      none.hidden = !note; none.innerHTML = note;
+      el._mark && el._mark();
     }
     function openForm() {
       form.hidden = false; msg.textContent = ''; msg.className = 'sch-msg';
@@ -195,12 +411,15 @@
       if (!fn.value) fn.value = clean(q.value, 80) || (r ? r.n : '');
       (fn.value ? fc : fn).focus();
     }
-    q.addEventListener('input', filter);
-    el._filter = filter;
+    var pend = 0;
+    q.addEventListener('input', function () { if (!pend) pend = requestAnimationFrame(function () { pend = 0; filter(); }); });
+    // the university list is fetched the first time someone uses the search, never on page load
+    q.addEventListener('focus', function () { load().catch(function () {}); });
+    el._filter = filter; el._mark = function () { mark(el); };
     // The pencil: open the choices (search first), or fold them away again.
     var ed = el.querySelector('.sch-ed');
     ed.addEventListener('click', function () {
-      el._editing = !el._editing; draw(el);
+      el._editing = !el._editing; if (el._editing) load().catch(function () {}); draw(el);
       if (el._editing) q.focus(); else ed.focus();
     });
     el.addEventListener('keydown', function (e) {
@@ -208,13 +427,18 @@
     });
     q.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; filter(); }
-      if (e.key === 'Enter') { e.preventDefault(); var v = el.querySelector('.sch-opt[data-k]:not([hidden])'); if (v && q.value) { set(v.getAttribute('data-id')); v.focus(); } else openForm(); }
+      if (e.key === 'Enter') {
+        e.preventDefault(); if (pend) { cancelAnimationFrame(pend); pend = 0; filter(); }
+        var v = el.querySelector('.sch-opt:not(.sch-add-b)');
+        if (v && words(q.value).length) v.click(); else openForm();
+      }
+      if (e.key === 'ArrowDown' && words(q.value).length) { var f = el.querySelector('.sch-opt'); if (f) { e.preventDefault(); f.focus(); } }
     });
     el.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('.sch-opt');
       if (!b || !el.contains(b)) return;
       if (b.getAttribute('data-id') === 'other') { openForm(); return; }
-      form.hidden = true; el._editing = false; set(b.getAttribute('data-id'));
+      form.hidden = true; el._editing = false; q.value = ''; set(b.getAttribute('data-id'));
       if (current()) { draw(el); el.querySelector('.sch-ed').focus(); }
     });
     form.querySelector('.sch-x').addEventListener('click', function () { form.hidden = true; });
@@ -246,19 +470,24 @@
       if (k === 'ArrowRight' || k === 'ArrowDown') i = (i + 1) % all.length;
       else if (k === 'ArrowLeft' || k === 'ArrowUp') i = (i - 1 + all.length) % all.length;
       else return;
-      e.preventDefault(); all[i].focus(); if (all[i].getAttribute('data-id') !== 'other') set(all[i].getAttribute('data-id'));
+      e.preventDefault(); all[i].focus();
+      if (!el.classList.contains('searching') && all[i].getAttribute('data-id') !== 'other') set(all[i].getAttribute('data-id'));
     });
     draw(el);
   }
-  function draw(el) {
-    if (el._filter) el._filter();
-    var c = current(), sub = el.querySelector('.sch-sub'), any = false, r = req();
+  function mark(el) {
+    var c = current(), any = false;
     [].forEach.call(el.querySelectorAll('.sch-opt'), function (b) {
       var on = !!c && b.getAttribute('data-id') === c.id;
       b.setAttribute('aria-checked', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1; if (on) any = true;
     });
     if (!any) { var f = el.querySelector('.sch-opt'); if (f) f.tabIndex = 0; }
+  }
+  function draw(el) {
+    if (el._filter) el._filter();
+    var c = current(), sub = el.querySelector('.sch-sub'), r = req();
+    mark(el);
     // Folded to one line while a school is picked, unless the pencil opened it (or a request is being written).
     var form = el.querySelector('.sch-form'), ed = el.querySelector('.sch-ed'), fold = !!c && !el._editing && (!form || form.hidden);
     el.classList.toggle('picked', fold); el.classList.toggle('editing', !!c && !fold);
@@ -268,7 +497,7 @@
       ed.lastChild.textContent = lab; ed.lastChild.style.cssText = fold ? '' : 'position:static;width:auto;height:auto;clip:auto';
     }
     if (!c) sub.textContent = 'Pick your school, or search for it.';
-    else if (fold && c !== OTHER) sub.textContent = c.name + ' \u00b7 ' + c.place;
+    else if (fold && c !== OTHER) sub.textContent = c.place ? c.name + ' \u00b7 ' + c.place : c.name;
     else if (c === OTHER && r) sub.textContent = T('You asked us to add {s} ({p}). We’ll add it soon.', { s: r.n, p: r.p });
     else if (c === OTHER) sub.textContent = 'Not listed yet. More schools are coming soon.';
     else sub.innerHTML = T('You go to {s}. More schools are coming soon.', { s: '<b>' + esc(c.name) + '</b>' });
@@ -284,14 +513,16 @@
   }
   function tell(id) { try { document.dispatchEvent(new CustomEvent('backroom:school', { detail: { id: id || '' } })); } catch (e) {} }
   function set(id) {
-    if (!row(id) || store() === id) return;
+    var r = row(id);
+    if (!r || store() === id) return;
+    if (id.indexOf('ror-') === 0) { if (r.city == null) return; rowCache({ id: id, n: r.name, c: r.city, k: r.cc }); } else rowCache(null);
     store(id); drawAll(); tell(id);
   }
 
-  window.BackRoomSchool = { list: SCHOOLS.slice(), get: current, set: set, _build: build };
+  window.BackRoomSchool = { list: SCHOOLS.slice(), get: current, set: set, find: find, _build: build };
 
   // Another tab (or account-nudge.js restoring the account's save on load) changed it: show the new choice.
-  addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) { drawAll(); tell(store()); } });
+  addEventListener('storage', function (e) { if (e.key === KEY || e.key === ROWKEY || e.key === null) { drawAll(); if (e.key !== ROWKEY) tell(store()); } });
   document.addEventListener('backroom:avatar', function (e) { if (e.detail && e.detail.mine) drawAll(); });
 
   fill();

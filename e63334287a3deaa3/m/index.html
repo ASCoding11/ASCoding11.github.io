@@ -83,6 +83,7 @@ h1 span{color:var(--accent)}
 /* the "ASC" of ASCoding: the phone page's secret door (door.js); same colour as the rest, with a bigger invisible tap area */
 h1 [data-door]{color:inherit;padding:12px 10px;margin:-12px -10px;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .count{font-family:var(--f-m);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:6px 0 0}
+button.full{background:none;cursor:pointer}
 .full{font-family:var(--f-m);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap}
 .tip{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:14px;line-height:1.45;color:var(--ink-2)}
 .tip b{color:var(--ink)}
@@ -154,7 +155,6 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
 body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):not([hidden]) ~ :is(#climbing,#playingnow,#party,#online){padding-top:0!important}
 body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):not([hidden]) ~ :is(#climbing,#playingnow,#party,#online) > :is(.pty,.onl){border-top-left-radius:0;border-top-right-radius:0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important}
 body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbing,#playingnow,#party,#online):not([hidden])) > :is(.pty,.onl){border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-width:0!important}
-html.tv-on body .wrap > #online > .onl{box-shadow:4px 4px 0 rgba(4,14,40,.45);border-width:2px}
 </style>
 </head>
 <body>
@@ -168,6 +168,7 @@ html.tv-on body .wrap > #online > .onl{box-shadow:4px 4px 0 rgba(4,14,40,.45);bo
     <div class="hbtns">
       <div data-theme-switch></div> <!-- Auto / Light / Dark (theme.js fills it in) -->
       <div data-lang-toggle></div> <!-- English / Español (lang.js fills it in) -->
+      <button class="full" id="myReplays" type="button">🎬 My replays</button> <!-- the replays/ page in the game frame (clips kept by replay.js) -->
       <a class="full" href="/" target="_top">Main site</a>
     </div>
     <!-- The one Turkey Week switch for every game (events.js fills it in and shows it only during the event; see README). It is inside the header so the panels other scripts add under the header come after it. -->
@@ -244,6 +245,7 @@ html.tv-on body .wrap > #online > .onl{box-shadow:4px 4px 0 rgba(4,14,40,.45);bo
       ['mainstream','Mainstream','Mainstream',0,'','Say what most people would say'],
       ['thereabouts','Thereabouts','Thereabouts',0,'','Estimate the big numbers'],
       ['yardstick','Yardstick','Yardstick',0,'','Guess real-life sizes by eye'],
+      ['forkful','Forkful','Forkful',0,'','Chess puzzle of the day'],
       ['daily','Daily Puzzles','Daily Puzzles',0,'','All of today’s puzzles and your streak']
     ],'puzzles',1],
     ['Blocks and numbers',[
@@ -352,7 +354,7 @@ html.tv-on body .wrap > #online > .onl{box-shadow:4px 4px 0 rgba(4,14,40,.45);bo
   // Open a game full screen. Android browsers also hide their own bars and turn sideways games sideways.
   var cur=null;
   function openGame(g){
-    if(cur)return;cur=g;store.set('m:last',g.id);
+    if(cur)return;cur=g;if(!g.noLast)store.set('m:last',g.id);
     $('name').textContent=g.name;$('turn').hidden=!g.land;
     $('frame').src=g.url+(g.hash||'');$('play').hidden=false;document.body.classList.add('playing');
     history.pushState({g:g.id},'',location.href);
@@ -371,6 +373,8 @@ html.tv-on body .wrap > #online > .onl{box-shadow:4px 4px 0 rgba(4,14,40,.45);bo
     showContinue();
   }
   $('back').onclick=function(){history.back()};
+  // My replays (replays/): opens in the game frame like a game, but isn't remembered as the last game played.
+  $('myReplays').onclick=function(){openGame({id:'replays',name:'My replays',url:B+'replays/',noLast:1})};
 
   // An invite link (#<room>) opens its game straight away. Room codes start with the game's prefix; any other code is a Rumble Karts room.
   var PREFIX={tv:'trivium',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream'};

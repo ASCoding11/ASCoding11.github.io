@@ -7,16 +7,17 @@
   const v = new THREE.Vector3();
   const set = (k, e, val) => { if (last[k] !== val) { last[k] = val; e.textContent = val; } };
   H.init = () => {
-    ['hud', 'h-obj', 'h-objl', 'h-objt', 'h-objs', 'compass', 'h-alert', 'h-wave', 'h-fuse', 'cross', 'hitm', 'h-prompt', 'h-pt', 'h-pb', 'h-msg', 'h-hp', 'h-hpl', 'h-hpb', 'h-am', 'h-ar', 'h-pips', 'h-wn', 'marks', 'radio', 'r-who', 'r-txt', 'touch', 't-use'].forEach((k) => { el[k] = $(k); });
+    ['hud', 'h-obj', 'h-objl', 'h-objt', 'h-objs', 'compass', 'h-alert', 'h-wave', 'h-fuse', 'cross', 'hitm', 'h-prompt', 'h-pt', 'h-pb', 'h-msg', 'h-hp', 'h-hpl', 'h-hpb', 'h-am', 'h-ar', 'h-pips', 'h-wn', 'marks', 'radio', 'r-who', 'r-txt', 'touch', 't-use', 'scope', 'sc-hint', 'sc-br', 't-steady'].forEach((k) => { el[k] = $(k); });
     cctx = el.compass.getContext('2d');
     for (let i = 0; i < 30; i++) { const p = document.createElement('i'); el['h-pips'].appendChild(p); pips.push(p); }
     el.dmg = [].slice.call(document.querySelectorAll('.h-dmg i')); el.ct = [].slice.call(document.querySelectorAll('#cross i'));
-    MO.on('hit', (head, killed) => { const h = el.hitm; h.className = ''; void h.offsetWidth; h.className = 'on' + (killed ? ' kill' : ''); });
+    MO.on('hit', (head, killed) => { const h = el.hitm; h.className = ''; void h.offsetWidth; h.className = 'on' + (killed ? ' kill' : '');
+      MO.audio && MO.audio.play(killed ? 'killmark' : 'hitmark', { vol: 1, pitch: head ? 1.12 : 1 }); });      // (a tick you hear as well as see; higher for the head)
     MO.on('hurt', (n, fx, fz) => { const P = MO.player, a = Math.atan2(fx - P.pos.x, fz - P.pos.z), rel = MO.angDiff(P.yaw + Math.PI, a); const d = el.dmg[dmgI++ % 3]; d.style.transform = 'rotate(' + (-rel * 180 / Math.PI) + 'deg)'; d.className = ''; void d.offsetWidth; d.className = 'on'; });
     MO.on('msg', (t) => H.msg(t));
     if (MO.touch) document.body.classList.add('touch');
   };
-  H.show = (on) => { el.hud.classList.toggle('on', on); el.touch.classList.toggle('on', on); if (!on) { mapOn = false; document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
+  H.show = (on) => { el.hud.classList.toggle('on', on); hintReset(); el.touch.classList.toggle('on', on); if (!on) { el.scope.style.opacity = 0; last.zk = 0; } if (!on) { mapOn = false; document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
   H.msg = (t) => { const m = el['h-msg']; m.textContent = t; m.className = 'h-msg'; void m.offsetWidth; m.className = 'h-msg on'; };
   H.wave = (t) => { const m = el['h-wave']; m.textContent = t; m.className = 'h-wave'; void m.offsetWidth; m.className = 'h-wave on'; };
   H.objective = (label, title, done, total, word) => {
@@ -28,6 +29,11 @@
   H.setMarks = (list) => { el.marks.textContent = ''; tags = []; marks = list.map((m) => { const d = document.createElement('div'); d.className = 'h-mark' + (m.exit ? ' exit' : '') + (m.opt ? ' opt' : ''); d.innerHTML = '<b></b><i></i><span></span>'; d.firstChild.textContent = m.label; el.marks.appendChild(d); return { m: m, d: d, s: d.lastChild }; }); };
   H.prompt = (text, k) => { const p = el['h-prompt']; if (!text) { if (last.pr) { last.pr = ''; p.classList.remove('on'); el['t-use'].classList.remove('show'); } return; }
     if (last.pr !== text) { last.pr = text; el['h-pt'].textContent = text; p.classList.add('on'); el['t-use'].classList.add('show'); } el['h-pb'].style.width = (k * 100).toFixed(0) + '%'; };
+  /* the health of someone you are keeping alive (mission 5's courier): a name and a bar like your own; '' hides it. k is 0..1. */
+  H.escort = (name, k) => { const e = $('h-esc'), key = name ? name + '|' + Math.round(k * 100) : '';
+    if (last.esc === key) return; const was = last.escK; last.esc = key; e.classList.toggle('on', !!name); if (!name) return;
+    $('h-escl').textContent = name; $('h-escb').style.width = Math.round(k * 100) + '%'; e.classList.toggle('low', k < 0.35); last.escK = k;
+    if (was !== undefined && k < was - 0.005) { e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); clearTimeout(H._escT); H._escT = setTimeout(() => e.classList.remove('hit'), 180); } };
   H.clock = (t) => { const c = document.getElementById('h-clock'); if (last.ck === t) return; last.ck = t; c.textContent = t; c.classList.toggle('on', !!t); };
   let pingEl = null, pingD = '';
   H.ping = (p) => { pingEl = pingEl || document.getElementById('h-ping'); H.pingAt = p; if (!p) pingEl.style.display = 'none'; };
@@ -84,6 +90,72 @@
   }
   H.fuse = (t) => { const f = el['h-fuse']; if (t <= 0) { if (last.fu) { last.fu = ''; f.classList.remove('on'); } return; } const s = t.toFixed(1); if (last.fu !== s) { last.fu = s; f.textContent = s; f.classList.add('on'); } };
 
+  /* Control hints, the way CoD teaches its controls: one small panel at a time, each at the moment it matters (low on
+     ammunition, the first fight, a soldier within arm's reach, badly hurt) and only until the player has had it on screen
+     for 2.5 s or already does what it teaches. MO.save.hintsSeen remembers both, so a hint never comes back once learnt.
+     Computers: a panel on the left with the keys of the chosen layout. Touch screens: a line in the radio's band near the
+     top, which gives way to the radio (it waits while a line is queued; one cut short before 2.5 s comes back later).
+     Settings > Control hints turns them off; turning them back on shows them all again (H.resetHints). */
+  const macKeys = () => MO.settings.keys === 'mac';
+  const HINTS = [      // in order of urgency. on(c): when it may show; did: what the player does that retires it; keys: rows of [[key caps], label]
+    { id: 'hurt', on: (c) => c.hp < 50, text: 'Badly hurt: get behind cover. A few seconds out of fire and your health comes back.' },
+    { id: 'reload', on: (c) => c.low, did: 'reload', keys: () => [[['R'], 'Reload']], touch: 'Tap Load to reload' },
+    { id: 'melee', on: (c) => c.near, did: 'melee', keys: () => [[['F'], 'Rifle butt: silent, and it kills at once from behind']] },
+    { id: 'aim', on: (c) => c.fight, did: 'aim', keys: () => [[[macKeys() ? 'Left Shift' : 'Right click'], 'Hold to aim down the sights'], [['Left click'], 'Fire']], touch: 'Hold Aim to look down the sights, then tap Fire' },
+    { id: 'stealth', on: (c) => c.seen && !c.fight, did: 'low', keys: () => [[['C'], 'Crouch'], [['Z'], 'Go prone']], text: 'Stay low and out of the light: they take longer to see you.', touch: 'Tap Duck to crouch. Stay low and out of the light: they take longer to see you.' },
+    { id: 'nade', on: (c) => c.fightT > 12 && c.nades > 0, did: 'nade', keys: () => [[['G'], 'Throw a grenade at men behind cover']], touch: 'Tap Nade to throw a grenade at men behind cover' },
+    { id: 'sprint', on: (c) => c.t > 6 && c.ground && !c.fight, did: 'sprint', keys: () => [[[macKeys() ? 'Left Control' : 'Shift'], 'Hold to sprint'], [['W', 'W'], 'Or double-tap W and keep it held']], touch: 'Push your left thumb far forward to sprint' },
+    { id: 'slide', on: (c) => c.runT > 1.2 && !c.fight, did: 'slide', keys: () => [[['C'], 'While sprinting: slide']], touch: 'Tap Duck while sprinting to slide' },
+    { id: 'map', on: (c) => c.t > 45 && !c.fight, did: 'map', keys: () => [[['M'], 'Map: where to go next']], touch: 'Tap Map to see where to go next' },
+    { id: 'swap', on: (c) => c.t > 80 && !c.fight && !!c.other, did: 'swap', keys: () => [[['Q'], 'Switch weapon (or the mouse wheel)']], touch: 'Tap the weapon name at the top right to switch weapons' }
+  ];
+  const hs = { cur: null, vis: 0, dur: 0, gap: 0, chk: 0, counted: false, doneAt: -1, did: {}, c: { t: 0, fightT: 0, runT: 0 } };
+  let hintEl = null;
+  function hintReset() { hintEl = hintEl || $('h-hint'); hintEl.classList.remove('on'); hs.cur = null; hs.gap = 2; hs.c.t = 0; hs.c.fightT = 0; hs.c.runT = 0; }
+  H.resetHints = () => { hs.did = {}; };
+  const hasLine = (h) => !!(MO.touch ? h.touch || (!h.keys && h.text) : h.keys || h.text);      // (melee has no touch button, so no touch line)
+  function hintShow(h) {
+    const e = hintEl; e.textContent = '';
+    if (MO.touch) { const p = document.createElement('p'); p.textContent = MO.T(h.touch || h.text); e.appendChild(p); }
+    else {
+      for (const r of h.keys ? h.keys() : []) { const g = document.createElement('b');      // (a grid: the keys in one column, what they do lined up in the next)
+        for (const k of r[0]) { const b = document.createElement('kbd'); b.textContent = MO.T(k); g.appendChild(b); }
+        const s = document.createElement('span'); s.textContent = MO.T(r[1]); e.appendChild(g); e.appendChild(s); }
+      if (h.text) { const p = document.createElement('p'); p.className = 'tx'; p.textContent = MO.T(h.text); e.appendChild(p); }
+    }
+    hs.cur = h; hs.vis = 0; hs.counted = false; hs.doneAt = -1; hs.dur = h.text ? 8 : 6.5;
+  }
+  function hints(dt, P, W, zk) {
+    const I = MO.input, seen = MO.save.hintsSeen, d = hs.did, c = hs.c;
+    // what the player already does: each retires its hint for good
+    if (P.sprintK > 0.7) d.sprint = 1; if (P.slideT > 0) d.slide = 1; if (P.aimK > 0.7) d.aim = 1; if (W.reloading) d.reload = 1; if (P.crouchK > 0.5) d.low = 1;
+    if (I.meleeP) d.melee = 1; if (I.nadeP) d.nade = 1; if (I.mapP) d.map = 1; if (I.swapP || I.slotP) d.swap = 1;
+    c.t += dt; c.runT = P.sprintK > 0.8 ? c.runT + dt : 0;
+    let tick = false;
+    if ((hs.chk -= dt) <= 0) { hs.chk = 0.25; tick = true;      // the slower checks, four times a second
+      let fight = false, aw = 0, near = false;
+      for (const s of MO.enemies.list) { if (!s.alive) continue; if (s.state === 'combat') fight = true; else if (s.aware > aw) aw = s.aware;
+        const dx = s.x - P.pos.x, dz = s.z - P.pos.z; if (dx * dx + dz * dz < 5.3 && Math.abs(s.y - P.pos.y) < 1.2 && Math.abs(MO.angDiff(P.yaw + Math.PI, Math.atan2(dx, dz))) < 0.9) near = true; }
+      c.fight = fight; c.seen = aw > 0.25; c.near = near; c.hp = P.hp; c.ground = P.grounded; c.nades = W.nades; c.other = W.other;
+      c.low = W.ammo <= Math.max(1, Math.floor(W.mag / 4)) && W.reserve > 0 && !W.reloading;
+      let learnt = false; for (const h of HINTS) if (h.did && d[h.did] && (seen[h.id] || 0) < 9) { seen[h.id] = 9; learnt = true; }
+      if (learnt) MO.store(); }
+    if (c.fight) c.fightT += dt;
+    const S = MO.settings, radio = MO.touch && (radioT > 0 || radioQ.length > 0), off = S.hints === false || !P.alive || !I.active;
+    if (hs.cur) {
+      const h = hs.cur, quiet = mapOn || zk > 0.5;
+      if (!off && !radio && !quiet) hs.vis += dt;
+      if (hs.vis >= 2.5 && !hs.counted) { hs.counted = true; seen[h.id] = Math.max(seen[h.id] || 0, 1); MO.store(); }
+      if (h.did && d[h.did] && hs.doneAt < 0) hs.doneAt = hs.vis;
+      const end = off || radio || hs.vis >= hs.dur || (hs.doneAt >= 0 && hs.vis - hs.doneAt > 1);
+      hintEl.classList.toggle('on', !end && !quiet);
+      if (end) { hs.cur = null; hs.gap = 2.5; }
+      return;
+    }
+    if ((hs.gap -= dt) > 0 || !tick || off || radio || mapOn || zk > 0.5) return;
+    for (const h of HINTS) if (!(seen[h.id] > 0) && !(h.did && d[h.did]) && hasLine(h) && h.on(c)) { hintShow(h); break; }
+  }
+
   H.update = (dt) => {
     const P = MO.player, W = MO.weapon, cam = MO.R.camera;
     // ammunition
@@ -93,12 +165,17 @@
     // health: only while hurt
     const hp = Math.round(P.hp); if (last.hp !== hp) { last.hp = hp; el['h-hp'].classList.toggle('on', hp < 100); el['h-hp'].classList.toggle('low', hp < 40); el['h-hpb'].style.width = hp + '%'; set('hl', el['h-hpl'], MO.T('Health')); }
     // crosshair opens with spread, hides when aiming
-    const g = 5 + (W.spread || 0.03) * 520; el.cross.style.opacity = P.aimK > 0.5 || P.sprintK > 0.6 || W.reloading || !P.alive ? 0 : 0.85;
-    const ad = P.aimK > 0.6 && !W.reloading && P.alive ? 1 : 0; if (last.ad !== ad) { last.ad = ad; document.getElementById('ads').style.opacity = ad; }
+    const g = 5 + (W.spread || 0.03) * 520; el.cross.style.opacity = P.aimK > 0.5 || P.sprintK > 0.6 || W.reloading || W.busy || !P.alive ? 0 : 0.85;
+    const ad = P.aimK > 0.6 && !W.reloading && P.alive && !W.scope ? 1 : 0; if (last.ad !== ad) { last.ad = ad; document.getElementById('ads').style.opacity = ad; }
+    // the scope: the mask and reticle fade in as the eye reaches it; under it, how to steady it and how much breath is left
+    const zk = Math.round(MO.smoother((W.scopeK - 0.25) / 0.6) * 50) / 50; if (last.zk !== zk) { last.zk = zk; el.scope.style.opacity = zk; el['t-steady'].classList.toggle('show', zk > 0.5); }
+    if (zk > 0) { const hint = W.gasping ? MO.T('Catch your breath') : W.holding ? '' : MO.touch ? MO.T('Hold Steady to hold your breath') : MO.T('Hold {k} to hold your breath', { k: MO.settings.keys === 'mac' ? 'Control' : 'Shift' });
+      set('sh', el['sc-hint'], hint); const b = Math.round(W.breath * 100) / 100; if (last.sb !== b) { last.sb = b; el['sc-br'].firstChild.style.transform = 'scaleX(' + b + ')'; }
+      if (last.sg !== W.gasping) { last.sg = W.gasping; el['sc-br'].classList.toggle('gasp', W.gasping); } }
     const gk = g | 0; if (last.g !== gk) { last.g = gk; el.ct[0].style.top = (-g - 9) + 'px'; el.ct[1].style.top = g + 'px'; el.ct[2].style.left = (-g - 9) + 'px'; el.ct[3].style.left = g + 'px'; }
     // being seen: a meter that fills while a soldier is working out what you are, red once the fight is on
     let aw = 0; for (const s of MO.enemies.list) if (s.alive && s.state !== 'combat' && s.aware > aw) aw = s.aware;
-    const a = el['h-alert'], hot = MO.enemies.inCombat > 0, st = hot ? 'h' : aw > 0.08 ? 'w' : '';
+    const a = el['h-alert'], hot = (MO.enemies.onYou || 0) > 0, st = hot ? 'h' : aw > 0.08 ? 'w' : '';
     if (last.al !== st) { last.al = st; a.className = 'h-alert' + (st ? ' on' : '') + (hot ? ' hot' : ''); a.firstChild.textContent = hot ? MO.T('Under fire') : MO.T('Seen'); }
     if (st) a.lastChild.firstChild.style.width = (hot ? 100 : Math.min(100, aw * 100)).toFixed(0) + '%';
     // compass
@@ -117,8 +194,9 @@
     for (const k of marks) { const m = k.m; if (m.hide) continue; const dx = m.x - P.pos.x, dz = m.z - P.pos.z, brg = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360; let rel = brg - heading; if (rel > 180) rel -= 360; if (rel < -180) rel += 360;
       cm.push({ x: w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, t: m.label + ' ' + Math.round(Math.hypot(dx, dz)) + 'm' }); }
     cm.sort((a, b) => a.x - b.x); cctx.fillStyle = '#d9ad4e'; cctx.font = '700 11px "Barlow Condensed", sans-serif';
-    let px0 = -1e9, row = 0; for (const c of cm) { row = c.x - px0 < 56 ? 1 - row : 0; px0 = c.x;     // labels that would overlap take turns on two rows
-      cctx.save(); cctx.translate(c.x, 31); cctx.rotate(Math.PI / 4); cctx.fillRect(-3, -3, 6, 6); cctx.restore(); cctx.fillText(c.t, c.x, 43 + row * 12); }
+    const ends = [-1e9, -1e9]; for (const c of cm) {      // each label on the first of two rows it fits on, kept inside the strip; one that fits on neither keeps only its diamond
+      const tw = cctx.measureText(c.t).width, tx = MO.clamp(c.x, tw / 2 + 1, w - tw / 2 - 1), l = tx - tw / 2, row = ends[0] + 5 <= l ? 0 : ends[1] + 5 <= l ? 1 : -1;
+      cctx.save(); cctx.translate(c.x, 31); cctx.rotate(Math.PI / 4); cctx.fillRect(-3, -3, 6, 6); cctx.restore(); if (row >= 0) { ends[row] = tx + tw / 2; cctx.fillText(c.t, tx, 43 + row * 12); } }
     for (const k of marks) { const m = k.m; if (m.hide) { k.d.style.display = 'none'; continue; }
       const dx = m.x - P.pos.x, dz = m.z - P.pos.z, dist = Math.hypot(dx, dz);
       v.set(m.x, m.y || 1.6, m.z).project(cam); const behind = v.z > 1;
@@ -148,6 +226,7 @@
       const rows = [[MO.T('Time'), tm], [MO.T('Ammunition'), W.ammo + ' / ' + W.reserve], [MO.T('Grenades'), W.nades], [MO.T('Enemies down'), MO.enemies.kills], [MO.T('Accuracy'), acc], [MO.T('Health'), Math.round(P.hp)]];
       const key = rows.map((r) => r[1]).join('|'); if (last.sk !== key) { last.sk = key; document.getElementById('hs-t').textContent = MO.T(MO.missions.current.title); const dl = document.getElementById('hs-l'); dl.textContent = '';
         for (const r of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); } } }
+    hints(dt, P, W, zk);
     // radio
     if (radioT > 0) { radioT -= dt; if (radioT <= 0) el.radio.classList.remove('on'); }
     else if (radioQ.length) { const r = radioQ.shift(); el['r-who'].textContent = r.who; el['r-txt'].textContent = r.text; el.radio.classList.add('on'); radioT = r.dur; MO.audio && MO.audio.play('radio', { vol: 0.5 }); }

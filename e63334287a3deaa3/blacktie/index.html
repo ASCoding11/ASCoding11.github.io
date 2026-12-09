@@ -153,6 +153,11 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 #prompt.on{opacity:1}
 #subs{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);text-align:center;font-size:15px;width:min(720px,90vw)}
 #subs div{display:table;margin:4px auto 0;padding:3px 12px;border-radius:6px;background:rgba(10,15,28,.6)}
+#banner{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:min(600px,84vw);box-sizing:border-box;padding:14px 24px 16px;border-radius:12px;background:rgba(10,15,28,.72);box-shadow:0 6px 28px rgba(0,0,0,.35);text-align:center;opacity:0;transition:opacity .45s;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#banner.on{opacity:1}
+#banner small{display:block;font:600 13px var(--f-cond);letter-spacing:.22em;text-transform:uppercase;color:#f2c14e}
+#banner b{display:block;font:700 34px/1.1 var(--f-title);margin-top:4px}
+#banner span{display:block;font-size:16px;line-height:1.35;color:rgba(246,241,231,.92);margin-top:8px}
 #toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);font:600 16px var(--f-cond);letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .25s}
 #toast.on{opacity:1}
 #dmgDir{position:absolute;left:50%;top:50%}
@@ -205,6 +210,7 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 #tPause{right:calc(30px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));width:48px;height:48px}
 body.touch #bl{left:auto;right:auto;top:calc(56px + env(safe-area-inset-top));bottom:auto;left:max(12px,env(safe-area-inset-left));width:120px}
 body.touch #minimap{width:120px;height:120px}
+body.touch #banner{top:17%;width:min(520px,60vw);padding:9px 16px 11px} body.touch #banner b{font-size:22px} body.touch #banner span{font-size:13px;margin-top:4px}
 body.touch #objective{top:max(10px,env(safe-area-inset-top));max-width:46vw} body.touch #objective b{font-size:17px} body.touch #objective span{display:none}
 body.touch #br{top:calc(70px + env(safe-area-inset-top));bottom:auto;right:max(14px,env(safe-area-inset-right))} body.touch #wAmmo{font-size:22px} body.touch #wAmmo b{font-size:26px}
 body.touch #alert{top:calc(12px + env(safe-area-inset-top));right:calc(220px + env(safe-area-inset-right))}
@@ -238,7 +244,7 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
     <div class="bars fade"><div class="bar2"><i id="hpFill"></i></div><div class="bar2"><i id="arFill"></i></div></div>
     <div id="stamBox"><i id="stamina"></i></div><div id="stealthTag">STEALTH</div></div>
   <div id="br" class="fade"><div id="wName"></div><div id="wAmmo"></div><div id="wThrow"></div></div>
-  <div id="prompt"></div><div id="subs"></div><div id="toast"></div>
+  <div id="prompt"></div><div id="subs"></div><div id="toast"></div><div id="banner"><small></small><b></b><span></span></div>
 </div>
 <div id="wheel" data-no-ad-refresh></div>
 <div id="touch" hidden>
@@ -300,7 +306,7 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
     <label for="sQ">Graphics</label><select id="sQ" name="quality"><option value="low">Low (Chromebooks, phones)</option><option value="medium">Medium</option><option value="high">High</option></select>
     <div class="note" id="qNote" hidden>The new graphics setting is applied when you press Done: the page reloads.</div>
     <label for="sT">Targeting</label><select id="sT" name="targeting"><option value="assistFull">Assisted Aim: Full</option><option value="assistPartial">Assisted Aim: Partial</option><option value="freeAssist">Free Aim: Assisted</option><option value="free">Free Aim</option></select>
-    <div class="note">Full locks on and follows; Partial snaps on when you aim, then lets go; Free Aim Assisted slows the crosshair over a target; Free Aim has no help. Flick the camera while locked to switch targets.</div>
+    <div class="note">Full locks on and follows; Partial snaps on when you aim, then lets go; Free Aim Assisted slows the crosshair over a target. All three also help when firing without aiming: shots near a guard go to him and the view drifts onto him. Free Aim has no help. Flick the camera while locked to switch targets.</div>
     <label for="sD">Difficulty</label><select id="sD" name="difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
     <label for="sS">Look sensitivity</label><input id="sS" type="range" name="sens" min="0.3" max="2.5" step="0.05">
     <label for="sF">Field of view</label><input id="sF" type="range" name="fov" min="-8" max="14" step="1">
@@ -308,6 +314,7 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
     <label for="sI">Invert look up/down</label><input id="sI" type="checkbox" name="invertY">
     <label for="sC">Camera shake</label><input id="sC" type="checkbox" name="camShake">
     <label for="sB">Blood effects</label><input id="sB" type="checkbox" name="blood">
+    <label for="sH">Vibration</label><input id="sH" type="checkbox" name="vibrate">
   </form>
   <div class="row" style="margin-top:16px"><button class="btn primary" id="setBack">Done</button></div>
 </div></div>
@@ -315,12 +322,13 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
 <div class="screen" id="controls" hidden><div class="card">
   <h2>Controls</h2>
   <div class="ctl">
-    <kbd>W A S D</kbd><span>Move (hold Alt or Z to walk)</span>
+    <kbd>W A S D</kbd><span>Move (hold Alt to walk)</span>
     <kbd>Mouse</kbd><span>Look (the camera turns freely; aiming turns you)</span>
     <kbd>Shift</kbd><span>Sprint (uses stamina; no aimed fire)</span>
     <kbd>Space</kbd><span>Jump · vault low walls · climb ledges · dodge in a fist fight · roll while aiming + moving</span>
     <kbd>Left Ctrl</kbd><span>Stealth: lower, slower, quieter; takedowns from behind unaware guards</span>
-    <kbd>Right mouse</kbd><span>Aim (over the shoulder; scope with the sniper rifle)</span>
+    <kbd>Right mouse or Z</kbd><span>Aim (over the shoulder; scope with the sniper rifle). Hold it, or tap it once to keep aiming and tap again to stop, so a trackpad works too: two-finger tap to aim, click to fire. Sprinting stops aiming</span>
+    <kbd>Aim assist</kbd><span>On unless Targeting is set to Free Aim: firing near a guard puts the shot on him, and the view slows over targets and drifts onto them while you fire, aimed or not</span>
     <kbd>Left mouse</kbd><span>Fire · punch or swing when unarmed or holding a melee weapon</span>
     <kbd>Q</kbd><span>Take cover · leave cover. In cover: move along the wall, aim to pop out, fire without aiming to blind-fire</span>
     <kbd>R</kbd><span>Reload (melee with the gun when there's nothing to reload)</span>
