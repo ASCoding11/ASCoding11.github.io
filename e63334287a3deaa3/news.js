@@ -94,6 +94,22 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-08', version: '2.40.1', title: 'Odd One Out: walls stay solid', kind: 'fix',
+     img: 'm/thumbs/odd-one-out.jpg', tags: ['Odd One Out', 'Fix'], items: [
+      'Squeezing between an object and a wall could push you into the wall, which set off the out-of-bounds warning, or pop you out on the other side. That no longer happens on any map: you stop at the wall and slide along it.',
+      'It happened most on Willow Lane and in Brightside Office, around shelves and boxes that stand close to a wall.',
+      'A sofa or a bench squeezed between two things could freeze there for good. Now it can slide its way out.']},
+    {date: '2026-12-08', version: '2.40', title: 'Odd One Out: two new maps', kind: 'feature',
+     img: 'm/thumbs/odd-one-out.jpg', tags: ['Odd One Out', 'New maps'], items: [
+      'New map: Kapok Creek, an expedition camp deep in the rainforest. Hide among the tents, the roots of a giant kapok tree, a mushroom hollow with a waterfall, old stone ruins, a field lab and a river dock.',
+      'New map: Comet Clipper, a friendly little starship. Hide in the cargo hold, the greenhouse, the mess hall, the sick bay, the bunks, the drive room with its glowing reactor, or up on the flight deck.',
+      '36 new things to turn into across the two maps, from a pebble pile, a bunch of bananas and a stone idol to a space helmet, a helper bot and a spare spacesuit.',
+      'Pick Jungle or Ship in the Map switch: in practice from the menu, or in the lobby if you are the host. Rotate now goes through all five maps.']},
+    {date: '2026-12-08', version: '2.39.1', title: 'Odd One Out: small props are easier to hit, and slower', kind: 'fix',
+     img: 'm/thumbs/odd-one-out.jpg', tags: ['Odd One Out', 'Balance'], items: [
+      'Tiny objects like the soda cup were close to impossible to shoot. Anything smaller than a shipping box now has a hit box about half a metre across, so a shot that only just misses it still counts.',
+      'Size changes your speed a lot more: a soda cup is properly slow now, and a tall plant or a sofa is nearly as quick as a hunter.',
+      'Nobody gets hit through a wall, a shelf or a table top, and bigger objects are hit exactly as before.']},
     {date: '2026-12-08', version: '2.39', title: 'The ASCoding logo is on the site', kind: 'feature',
      tags: ['Website'], items: [
       'The ASCoding logo, the tiger and the phoenix with the AS, now stands big beside the name at the top of the home page, and above it on a phone.',
