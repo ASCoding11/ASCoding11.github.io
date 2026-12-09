@@ -130,7 +130,7 @@
       'Lines cleared (all time)': 'Líneas borradas (histórico)', 'Biggest tile': 'Ficha más grande', 'Most lines': 'Más líneas', 'Watermelons grown (all time)': 'Sandías logradas (histórico)',
       'Most waves held': 'Más oleadas aguantadas', 'Daily puzzles finished': 'Puzles diarios terminados', 'Best daily streak (any puzzle)': 'Mejor racha diaria (cualquier puzle)',
       'Perfect days': 'Días perfectos', 'Perfect days (no mistakes)': 'Días perfectos (sin errores)', 'Clean daily solves': 'Resueltos limpios diarios', 'Daily clues solved': 'Pistas diarias resueltas',
-      'No hints': 'Sin pistas', 'Solved with no hints': 'Resuelto sin pistas', 'Daily puzzles solved': 'Puzles diarios resueltos', 'Guesses to spare': 'Intentos de sobra', 'Mistakes to spare': 'Errores de sobra',
+      'No hints': 'Sin pistas', 'Solved with no hints': 'Resuelto sin pistas', 'Daily puzzles solved': 'Puzles diarios resueltos', 'Best practice rating': 'Mejor puntuación de práctica', 'Practice rating': 'Puntuación de práctica', 'Spotless dailies': 'Diarios impecables', 'Guesses to spare': 'Intentos de sobra', 'Mistakes to spare': 'Errores de sobra',
       // A game's main board: who holds its mini badge (miles.js). Names and values are filled in as they are.
       '{who}, with {v}.': '{who}, con {v}.', '{who}, with {v} each.': '{who}, con {v} cada uno.',
       '{who}, with {v} on {b}.': '{who}, con {v} en {b}.', '{who}, with {v} each on {b}.': '{who}, con {v} cada uno en {b}.',
@@ -144,6 +144,7 @@
       'You already hold {c} badges ({l}), the most one player can hold, so this one doesn’t count for you and nobody else gets it.': 'Ya tienes {c} insignias ({l}), el máximo para un jugador, así que esta no te cuenta y nadie más la recibe.',
       '{n} already holds {c} badges ({l}), the most one player can hold, so this one doesn’t count for them and nobody else gets it.': '{n} ya tiene {c} insignias ({l}), el máximo para un jugador, así que esta no le cuenta y nadie más la recibe.',
       'This is one of the {c} that count for you: {l}.': 'Esta es una de las {c} que te cuentan: {l}.',
+      'You can still pick its badge to show by your name in place of another: open You at the top of the Online panel.': 'Igual puedes elegir que su insignia se vea junto a tu nombre en lugar de otra: abre Tú, arriba del panel En línea.',
       'Par days': 'Días en par', 'Par days (no hints)': 'Días en par (sin pistas)', 'Perfect routes': 'Rutas perfectas', 'Most entries found': 'Más respuestas encontradas'
     });
   })(0);
@@ -402,6 +403,11 @@
       { k: 'fast-easy', l: 'Fastest Easy (no hints)', chip: 'Fastest Easy', f: 'time', lo: 30, hi: 36000 },
       { k: 'fast-medium', l: 'Fastest Medium (no hints)', chip: 'Fastest Medium', f: 'time', lo: 60, hi: 36000 },
       { k: 'fast-hard', l: 'Fastest Hard (no hints)', chip: 'Fastest Hard', f: 'time', lo: 90, hi: 36000 }] },
+    { d: 'forkful', n: 'Forkful', grp: 'Daily Puzzles', st: [
+      { k: 'wins', l: 'Daily puzzles solved', f: 'n', u: 'puzzle', rate: 1 / 10 },
+      { k: 'streak', l: 'Best daily streak', f: 'days', hi: 3660 },
+      { k: 'rating', l: 'Best practice rating', chip: 'Practice rating', f: 'n', lo: 400, hi: 3200 },
+      { k: 'perfect', l: 'Spotless dailies', chip: 'Spotless dailies', f: 'n', u: 'day', rate: 1 / 10 }] },
     { d: 'poopdle', n: 'Poopdle', grp: 'Daily Puzzles', st: [
       { k: 'wins', l: 'Daily wins', f: 'n', u: 'win', rate: 1 / 10 },
       { k: 'streak', l: 'Best daily streak', f: 'days', hi: 3660 },
@@ -969,7 +975,7 @@
   // The daily puzzles rank by their best daily streak (winning every day in a row), not by wins (days played) or fewest
   // guesses (ties at the minimum); the rest pick the board that says "best", not a count that only grows with play.
   var TOP_PICK = { blockstorm: 'mkills', beatvault: 'keys', halfsky: 'endless', 'stat-duel': 'streak' };
-  ['daily', 'hunch', 'fourcast', 'quartets', 'crosslet', 'sleight', 'nearword', 'warmer', 'hotspot', 'outline', 'unfurl', 'overland', 'ninefold', 'poopdle',
+  ['daily', 'hunch', 'fourcast', 'quartets', 'crosslet', 'sleight', 'nearword', 'warmer', 'hotspot', 'outline', 'unfurl', 'overland', 'ninefold', 'poopdle', 'forkful',
     'deadline-day', 'journeyman', 'scout-report', 'crossbar', 'teamsheet', 'back-four', 'top-bins'].forEach(function (d) { TOP_PICK[d] = 'streak'; });
   var ELO_START = 1000;
   var TOP_MIN = { blockstorm: 5, coil: 300, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
@@ -1119,6 +1125,8 @@
         var l = gameNames(cap.held[p.uid]);
         out.push(me && me(p.uid) ? 'You already hold ' + TITLE_CAP + ' badges (' + l + '), the most one player can hold, so this one doesn’t count for you and nobody else gets it.'
           : p.n + ' already holds ' + TITLE_CAP + ' badges (' + l + '), the most one player can hold, so this one doesn’t count for them and nobody else gets it.');
+        // The badge picker (miles.js) can still show it by their name in place of another; only the display changes.
+        if (me && me(p.uid)) out.push('You can still pick its badge to show by your name in place of another: open You at the top of the Online panel.');
       });
       t.who.forEach(function (p) { if (me && me(p.uid) && cap.over[p.uid] && t.cut.indexOf(p.uid) < 0) out.push('This is one of the ' + TITLE_CAP + ' that count for you: ' + gameNames(cap.held[p.uid]) + '.'); });
     }
@@ -1149,7 +1157,12 @@
     var c = cracker(list, all); out.crack = c.ids; out.crackN = c.n;
     // mini: [[board id, [uid…]], …] in GAMES order, only the boards someone holds (see gameTops), after the cap (capTops):
     // a leader past their TITLE_CAP games is left out of that board's holders, and a board with nobody left is left out.
-    out.mini = capTops(gameTops(list, all), all).list.filter(function (t) { return t.n && t.keep.length; }).map(function (t) { return [t.b.id, t.keep]; });
+    var capped = capTops(gameTops(list, all), all).list;
+    out.mini = capped.filter(function (t) { return t.n && t.keep.length; }).map(function (t) { return [t.b.id, t.keep]; });
+    // miniAll: the same before the cap (every leader, archived games left out), so a player first in more than
+    // TITLE_CAP games can pick which of their shields show (miles.js picker). Only the display reads it: who counts for
+    // the cap (and wallet.js's weekly titles) is unchanged.
+    out.miniAll = capped.filter(function (t) { var g = BY[t.b.d]; return t.n && t.ids.length && !(g && g.gone); }).map(function (t) { return [t.b.id, t.ids.slice()]; });
     return out;
   }
   // The same from raw nodes, for the admin page (which also lists removed and merged accounts): read here as the boards
@@ -1366,6 +1379,8 @@
       if (BA && typeof val[keys[i]].av === 'string') { try { BA.learn(keys[i], val[keys[i]].av); } catch (e) {} }
       // nt: the colour of their name tile, checked by avatar.js the same way (row() paints it).
       if (BA && BA.learnTile && typeof val[keys[i]].nt === 'string') { try { BA.learnTile(keys[i], val[keys[i]].nt); } catch (e) {} }
+      // bp: which of their badges they picked to show; miles.js checks it, and only ever shows badges they hold.
+      if (typeof val[keys[i]].bp === 'string' && window.BackRoomMiles && BackRoomMiles.learnPick) { try { BackRoomMiles.learnPick(keys[i], val[keys[i]].bp); } catch (e) {} }
     }
     people = collapse(out); everyone = out; lastLoad = Date.now();
     pushTops();

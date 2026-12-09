@@ -10,6 +10,8 @@
   const M = HK.Match = { phase: 'menu', mode: 'solo', isHost: true, seed: 1, t0: 0, chars: [], animals: [], me: null, toxic: {}, zones: [], winner: null, stop: 0, net: null, spec: null, id: 0, log: [], mine: null, endAt: 0 };
   const index = new Map();
   M.BOT_NAMES = ['Ashby', 'Bram', 'Corin', 'Dell', 'Esme', 'Fenn', 'Garrick', 'Hollis', 'Ivo', 'Juno', 'Kestrel', 'Lark', 'Moss', 'Nettle', 'Orin', 'Piper', 'Quill', 'Rook', 'Sable', 'Tamsin', 'Wren', 'Yarrow'];
+  // the build that goes with a name that leans one way (Body.look's L.body: 0 broad, 1 slight); the rest are as the seed has it
+  M.BUILD_OF = { Bram: 0, Corin: 0, Fenn: 0, Garrick: 0, Hollis: 0, Ivo: 0, Orin: 0, Rook: 0, Esme: 1, Juno: 1, Lark: 1, Piper: 1, Sable: 1, Tamsin: 1, Wren: 1 };
   M.COLORS = [0xb8443a, 0x3a78b8, 0x3f9a55, 0xd0a23a, 0x8a4fb0, 0xd06a2e, 0x2f9a9a, 0xc2557f, 0x7a8a2e, 0x5a5fc8, 0x9a6a3a, 0xcfcfc8];
   M.byId = id => index.get(id) || null;
   M.time = () => (HK.now() - M.t0) / 1000;
@@ -92,21 +94,29 @@
   };
   HK.on('itemRest', it => { if (M.net) M.net.itemEvent('rs', it); });
   // on the browser that simulates c: put the thing in their pack (what won't fit goes back on the ground)
-  M.take = function (c, type, n) {
-    const left = c.give(type, n), d = HK.ITEMS[type];
+  // (at: where it lay and how, [x, y, z, qx, qy, qz, qw], for the hand to reach to and for it to be drawn there until the
+  // hand gets to it; armed: something was already in the right hand, so the left reaches; inHand: it went into the right)
+  M.take = function (c, type, n, at) {
+    const armed = !!c.item, before = c.item, left = c.give(type, n), d = HK.ITEMS[type], inHand = c.item === type && before !== type;
     if (left > 0) c.dropStack({ type, n: left }, 1.4);
     if (left < n) {
-      if (c.act.type === 'idle') C.setAct(c, 'pickup', { dur: 0.26 });
+      if (c.act.type === 'idle') C.setAct(c, 'pickup', { dur: 0.26, at, armed, got: type, inHand });
       if (c.isLocal) { HK.emit('sfx', 'pick'); HK.emit('msg', HK.t('Picked up {what}.', { what: d.kind === 'ammo' ? HK.t(n > 1 ? '{n} arrows' : '1 arrow', { n }) : HK.t(d.name).toLowerCase() })); }
     } else if (c.isLocal) HK.emit('msg', d.kind === 'pack' ? HK.t('You already carry a backpack.') : HK.t(HK.isTouch ? 'No room for the {item}. Drop something first.' : 'No room for the {item}. Drop something first (Q).', { item: HK.t(d.name).toLowerCase() }));
   };
+  const lying = it => [it.pos.x, it.pos.y, it.pos.z, it.quat.x, it.quat.y, it.quat.z, it.quat.w];
+  M.lying = lying;
+  // someone else took it (simulated in another browser): kept for a moment, for the pickup their next update starts
+  // (net.js) to reach to where it lay
+  M.seenTake = function (c, type, at) { if (c && at) c.pickNet = { at, got: type, armed: !!c.item, T: HK.now() }; };
   // host or solo: hand a loose item to c if it is still there
   M.grant = function (c, id) {
     const it = Items.get(id);
     if (!it || !c || !c.alive) return false;
+    const at = lying(it);
     Items.remove(id);
     if (M.net) M.net.event(['gr', id, c.id, it.type, it.n]);
-    if (c.owned) M.take(c, it.type, it.n);
+    if (c.owned) M.take(c, it.type, it.n, at); else M.seenTake(c, it.type, at);
     return true;
   };
   M.tryPickup = function (c, it) {
@@ -134,7 +144,9 @@
 
   // ------------------------------------------------------------------ fighting plumbing (routes to the network online)
   M.sendClaim = function (cl) { if (M.net) M.net.event(['hit', cl]); };
-  M.sendResult = function (cl, out, tgt) { if (M.net) M.net.event(['res', cl.aid, cl.seq, cl.tid, out, HK.r2(cl.px), HK.r2(cl.py), HK.r2(cl.pz), HK.r2(cl.dx || 0), HK.r2(cl.dy || 0), HK.r2(cl.dz || 0)]); void tgt; };
+  // (a hit that leaves a wound adds where it went in: its part, the spot and the way the blow was going in that part's
+  // frame, and what made it; rig.js's woundAt and woundKind)
+  M.sendResult = function (cl, out, tgt) { if (M.net) M.net.event(['res', cl.aid, cl.seq, cl.tid, out, HK.r2(cl.px), HK.r2(cl.py), HK.r2(cl.pz), HK.r2(cl.dx || 0), HK.r2(cl.dy || 0), HK.r2(cl.dz || 0), cl.kind === 'arrow' ? 1 : 0].concat(out === 'hit' && cl.wr ? cl.wr : [])); void tgt; };
   M.netEvent = function (ev) { if (M.net) M.net.event(ev); };
   M.hitstop = function (s) { M.stop = Math.max(M.stop, s); };
 

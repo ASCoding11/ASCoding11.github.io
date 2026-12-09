@@ -52,6 +52,43 @@
     return out;
   };
 
+  // Weld a merged shape's matching corners into one and draw its triangles from a list of them (an index). Painting
+  // leaves a shape as loose triangles, so the five or six that meet at a corner each bring their own copy, and the
+  // graphics card works the corner out once for each of them every frame; welded, it works each out once. Corners
+  // match when every attribute (position, normal, colour, bark) agrees to within 1/10000 (0.1 mm), so the picture
+  // is the same. A table of the corners seen so far, found by a hash of the rounded values, keeps it quick.
+  G.weld = function (g) {
+    if (g.index) g = g.toNonIndexed();
+    const names = Object.keys(g.attributes), at = names.map(k => g.attributes[k]), n = at[0].count;
+    let w = 0;
+    for (const a of at) w += a.itemSize;
+    const q = new Int32Array(n * w);
+    for (let i = 0, o = 0; i < n; i++) for (const a of at) for (let c = 0; c < a.itemSize; c++) q[o++] = Math.round(a.array[i * a.itemSize + c] * 1e4);
+    let size = 2;
+    while (size < n * 2) size *= 2;
+    const table = new Int32Array(size).fill(-1), remap = new Uint32Array(n), first = [];
+    for (let i = 0; i < n; i++) {
+      let h = -2128831035;
+      for (let c = 0; c < w; c++) h = Math.imul(h ^ q[i * w + c], 16777619);
+      for (let s = h & (size - 1); ; s = (s + 1) & (size - 1)) {
+        const j = table[s];
+        if (j < 0) { table[s] = i; remap[i] = first.length; first.push(i); break; }
+        let same = true;
+        for (let c = 0; c < w && same; c++) same = q[j * w + c] === q[i * w + c];
+        if (same) { remap[i] = remap[j]; break; }
+      }
+    }
+    const m = first.length, out = new THREE.BufferGeometry();
+    at.forEach((a, t) => {
+      const k = a.itemSize, arr = new Float32Array(m * k);
+      for (let v = 0; v < m; v++) for (let c = 0; c < k; c++) arr[v * k + c] = a.array[first[v] * k + c];
+      out.setAttribute(names[t], new THREE.BufferAttribute(arr, k));
+    });
+    out.setIndex(new THREE.BufferAttribute(m < 65536 ? new Uint16Array(remap) : remap, 1));
+    out.computeBoundingSphere();
+    return out;
+  };
+
   // Push each corner of a round shape in or out by noise, so rocks and leaves are lumpy rather than perfect balls.
   G.lump = function (g, amount, freq, seed) {
     const pos = g.attributes.position;
@@ -69,6 +106,39 @@
   G.ball = function (r, detail) {
     const g = new THREE.IcosahedronGeometry(r, detail == null ? 1 : detail), pos = g.attributes.position, nor = g.attributes.normal;
     for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), l = Math.hypot(x, y, z) || 1; nor.setXYZ(i, x / l, y / l, z / l); }
+    return g;
+  };
+  // A bent tube through a list of points (THREE.Vector3), with a radius at each, `seg` sides and open ends. Each ring
+  // lies across the tube's direction there (the mean of the ways in and out), and is turned on from the last one along
+  // the bend rather than set afresh, so the tube never twists; where separate cylinders would kink and gape at a bend,
+  // this bends smoothly. (Give the last point a tiny radius to close the tip.)
+  const _tq = new THREE.Quaternion(), _tt = new THREE.Vector3(), _tp = new THREE.Vector3(), _tu = new THREE.Vector3(), _tw = new THREE.Vector3(), _ta = new THREE.Vector3();
+  G.tube = function (pts, rad, seg) {
+    const n = pts.length, pos = [], nor = [], idx = [];
+    for (let i = 0; i < n; i++) {
+      if (i === 0) _tt.subVectors(pts[1], pts[0]).normalize();
+      else if (i === n - 1) _tt.subVectors(pts[i], pts[i - 1]).normalize();
+      else _tt.subVectors(pts[i + 1], pts[i]).normalize().add(_ta.subVectors(pts[i], pts[i - 1]).normalize()).normalize();
+      if (i === 0) { _tu.set(0, 1, 0); if (Math.abs(_tt.y) > 0.9) _tu.set(1, 0, 0); _tu.cross(_tt).normalize(); }
+      else _tu.applyQuaternion(_tq.setFromUnitVectors(_tp, _tt)).normalize();
+      _tp.copy(_tt);
+      _tw.crossVectors(_tt, _tu);
+      for (let k = 0; k < seg; k++) {
+        const a = k / seg * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+        const dx = _tu.x * c + _tw.x * s, dy = _tu.y * c + _tw.y * s, dz = _tu.z * c + _tw.z * s;
+        pos.push(pts[i].x + dx * rad[i], pts[i].y + dy * rad[i], pts[i].z + dz * rad[i]);
+        nor.push(dx, dy, dz);
+      }
+    }
+    // (corner k of ring i, then round to k + 1, then on to ring i + 1: that turns the outside to the front)
+    for (let i = 0; i < n - 1; i++) for (let k = 0; k < seg; k++) {
+      const a = i * seg + k, b = i * seg + (k + 1) % seg, c = a + seg, d = b + seg;
+      idx.push(a, b, c, b, d, c);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    g.setIndex(idx);
     return g;
   };
   G.box = (x, y, z) => new THREE.BoxGeometry(x, y, z);

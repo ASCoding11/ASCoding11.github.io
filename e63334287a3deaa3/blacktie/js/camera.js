@@ -4,7 +4,9 @@
  * sniper rifle, and V switches to first person. It never passes through walls (casts from the player's axis pull it
  * in and it keeps a margin from every wall); when that leaves it on top of the player, the player isn't drawn.
  * Aim assist lives here too: Assisted Full (snap and follow), Assisted Partial (snap on aim, then free), Free Aim
- * Assisted (slows over targets), Free Aim (none). Flick the look input while locked to switch targets.
+ * Assisted (slows over targets), Free Aim (none). Flick the look input while locked to switch targets. Every assisted
+ * mode also helps without aiming: while firing from the hip the view slows over a target and drifts onto it, and a
+ * shot whose sight line passes close to a guard goes to him (C.magnet, used by the player's shots).
  */
 (function () {
   'use strict';
@@ -38,6 +40,8 @@
   // settles back near where it started), 35 % stays for the player to pull down
   C.kick = function (dp, dy) { C.kickP += dp; C.kickY += dy; C.recP = (C.recP || 0) + dp * 0.65; C.recY = (C.recY || 0) + dy * 0.65; C.recHold = 0.09; };
   C.shake = function (k) { if (RP.settings.camShake) C.shakeK = Math.min(1.5, C.shakeK + k); };
+  // a shot pushes the view back a touch (degrees of field of view, gone in a tenth of a second): weight, not shake
+  C.punch = function (deg) { C.fovK = Math.min(5, (C.fovK || 0) + deg); };
 
   C.aimRay = function () {
     var cam = RP.R.camera, dir = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion);
@@ -71,7 +75,9 @@
       var sp = c.clone().project(cam);
       if (sp.z > 1 || Math.abs(sp.x) > 1 || Math.abs(sp.y) > 1) return;
       if (!W.los(cam.position.x, cam.position.y, cam.position.z, c.x, c.y, c.z) && !W.los(p.pos.x, p.pos.y + 1.5, p.pos.z, c.x, c.y, c.z)) return;
-      list.push({ g: g, c: c, sx: sp.x * cam.aspect, sy: sp.y, d: d });
+      // r: about a metre round the target at its range, on screen (in the same units as sx, sy)
+      var r = M.clamp(1.1 / (d * Math.tan(cam.fov * Math.PI / 360)), 0.05, 0.3);
+      list.push({ g: g, c: c, sx: sp.x * cam.aspect, sy: sp.y, d: d, r: r });
     });
     return list;
   }
@@ -83,10 +89,12 @@
   }
   function assist(p, dt) {
     var I = RP.In, mode = RP.settings.targeting;
-    if (RP.In.lastDevice === 'kbm' && mode !== 'free' && mode !== 'freeAssist') { /* keyboard players can still pick assisted modes */ }
-    if (!p.aiming || mode === 'free' || RP.Weapons.DEFS[p.cur].melee) { C.lock = null; return; }
+    // firing from the hip: while the trigger is held, and for about half a second after a shot (clicked pistol shots)
+    var dw = RP.Weapons.DEFS[p.cur], firing = !p.aiming && p.hipT > 0 && (I.down('fire') || p.hipT > 0.6);
+    if ((!p.aiming && !firing) || mode === 'free' || dw.melee || dw.cat === 'throw' || p.wheelOpen) { C.lock = null; C._wasAim = p.aiming; return; }
     var list = targets(p);
-    if (I.pressed('aim') || (p.aiming && C._wasAim === false)) {
+    if (!p.aiming) C.lock = null;
+    if (p.aiming && (I.pressed('aim') || C._wasAim === false)) {
       // on aim: pick the target nearest the crosshair (assisted modes snap)
       var best = null, bs = 0.35;
       list.forEach(function (t) { var s = Math.hypot(t.sx, t.sy); if (s < bs) { bs = s; best = t; } });
@@ -110,12 +118,45 @@
       if (mode === 'assistFull') aimAt(tc, 14, dt);
       else if (C.lock.t < 0.18) aimAt(tc, 20, dt);   // partial: snap, then free
       else C.lock = null;
-    } else if (mode === 'freeAssist' || mode === 'assistPartial') {
-      // friction: slow the look while the crosshair is over a target
-      var over = list.some(function (t) { return Math.hypot(t.sx, t.sy) < 0.06; });
-      C.friction = over ? 0.55 : 1;
+    } else {
+      // near a target: the look slows (friction), and while firing (or aiming with a pad or touch) the view drifts
+      // onto the target's chest, harder the nearer the crosshair already is; it follows a target that moves
+      var best = null, bk = 1;
+      list.forEach(function (t) { var k = Math.hypot(t.sx, t.sy) / t.r; if (k < bk) { bk = k; best = t; } });
+      if (best) {
+        C.friction = bk < 0.45 ? 0.5 : 0.75;
+        var pull = (1 - bk) * (I.down('fire') || I.lastDevice !== 'kbm' ? 1 : 0.35) * (mode === 'freeAssist' ? 0.6 : 1);
+        if (pull > 0.02) aimAt(best.c, 7 * pull, dt);
+      }
     }
   }
+
+  // Bullet magnetism: a shot whose sight line passes near a guard (within about 0.75 m of the line from his hips to
+  // his head at his range, never under 1.25 or over 6 degrees off) goes to the nearest point of that line, pulled a
+  // little toward the chest (a ray bent only part of the way still misses the body, so it is all or nothing). A line
+  // already on the body is left alone, so aimed head shots stay head shots; either way the shot counts as assisted
+  // (k) and the player's code tightens its spread. -> { dir, k } or null.
+  var _m0 = new T.Vector3(), _m1 = new T.Vector3(), _m2 = new T.Vector3(), _m3 = new T.Vector3(), _mw = new T.Vector3();
+  C.magnet = function (p, ray) {
+    if (RP.settings.targeting === 'free') return null;
+    var o = ray.o, dr = ray.dir, best = null, bk = 1, bp = new T.Vector3();
+    RP.G.guards.forEach(function (g) {
+      if (!g.alive || g.ghost || !g.actor.bones.pelvis) return;
+      var a0 = g.actor.bones.pelvis.getWorldPosition(_m0), a1 = g.actor.head(_m1);
+      // closest points between the sight line (o + t dr) and the segment a0..a1
+      _mw.subVectors(o, a0); var u = _m2.subVectors(a1, a0), b = dr.dot(u), c = u.dot(u), dd = dr.dot(_mw), e = u.dot(_mw);
+      var den = c - b * b, s = den > 1e-6 ? M.clamp((e - b * dd) / den, 0, 1) : 0, t = b * s - dd;
+      if (t < 1.5 || t > 120) return;
+      var q = _m3.copy(a0).addScaledVector(u, s), miss = q.distanceTo(_mw.copy(o).addScaledVector(dr, t));
+      var R = M.clamp(0.75, t * 0.022, t * 0.105), k = miss / R;
+      if (k >= bk) return;
+      if (!W.los(o.x, o.y, o.z, q.x, q.y, q.z) && !W.los(p.pos.x, p.pos.y + 1.5, p.pos.z, q.x, q.y, q.z)) return;
+      bk = k; best = g; bp.copy(q).lerp(g.actor.chest(_m2), 0.3);
+    });
+    if (!best) return null;
+    if (bk < 0.3) return { dir: dr.clone(), k: 1, g: best };   // already on him
+    return { dir: bp.sub(o).normalize(), k: 1, g: best };
+  };
 
   // On a narrow screen the view keeps the vertical angle a wide one has, which left a phone held upright only about 31
   // degrees across: there the vertical angle widens, by up to a third, toward what a 4:3 screen shows across
@@ -216,7 +257,8 @@
       // water to see, only the dry sea bed)
       if (gy < 0.25 && want.y < 0.5) want.y = 0.5;
       cam.position.copy(want);
-      cam.fov = narrowFov(C.fov, cam.aspect);
+      C.fovK = (C.fovK || 0) * Math.exp(-dt * 16);
+      cam.fov = narrowFov(C.fov + C.fovK, cam.aspect);
     }
     // look direction
     var look = cam.position.clone().add(fwd);

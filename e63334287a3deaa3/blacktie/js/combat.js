@@ -150,6 +150,8 @@
   C.explode = function (pos, radius, dmg, owner) {
     RP.FX.explosion(pos, radius);
     C.noise(pos, 160, 'explosion', owner);
+    var pp = RP.G.player, pd = pp ? pp.pos.distanceTo(pos) : 1e9;
+    if (pd < radius * 4) RP.haptic('boom', 1.2 - pd / (radius * 4));   // felt as well as heard
     RP.G.ents.forEach(function (e) {
       if (!e.alive && !(e.actor && e.actor.rag)) return;
       var c = e.pos.clone(); c.y += 1; var d = c.distanceTo(pos);
