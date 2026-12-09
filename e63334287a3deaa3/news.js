@@ -94,6 +94,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-09', version: '2.41', title: 'Deepword: more right answers, fairer scores', kind: 'feature',
+     tags: ['Deepword'], items: [
+      'Far more right answers count now, niche ones included: small towns, rivers, wild animals, dishes, players and much more.',
+      'Every question scores the same way: the answers most people would say sit in the Shallows (10), rarer ones sink deeper, and answers hardly anyone says reach the Abyss (90).',
+      'Some questions have a Seafloor find: one rare answer that is worth 100 that day.',
+      'On some questions, answers that only feel rare, because lots of divers reach for them, score 30 at most.',
+      'An answer written another way still counts: spaces, hyphens, plurals, accents and British or American spellings.',
+      'Small typos in common answers are fixed for you, and a near miss on a rare answer gets a “Did you mean” button instead of a guess.',
+      'Your results show how many of today\'s divers you went deeper than, and your best depth starts again on the new scale.']},
     {date: '2026-12-08', version: '2.40.1', title: 'Odd One Out: walls stay solid', kind: 'fix',
      img: 'm/thumbs/odd-one-out.jpg', tags: ['Odd One Out', 'Fix'], items: [
       'Squeezing between an object and a wall could push you into the wall, which set off the out-of-bounds warning, or pop you out on the other side. That no longer happens on any map: you stop at the wall and slide along it.',
