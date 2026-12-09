@@ -65,6 +65,8 @@
     sens: 1, invertY: false, fov: 0, volume: 0.8, music: 0.4,
     blood: false,              // content toggle: off by default (hits show dust instead)
     camShake: true, subtitles: true, firstPerson: false,
+    vibrate: true,             // haptic feedback: phone vibration and gamepad rumble (RP.haptic)
+    aaV: 0,                    // 1 once aim assist became the default on computers too
     difficulty: 'normal'       // 'easy' | 'normal' | 'hard'
   };
   try {
@@ -73,7 +75,46 @@
   } catch (e) {}
   if (!s && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) RP.settings.camShake = false;   // until they choose otherwise in Settings
   RP.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
-  if (!RP.settings.targeting) RP.settings.targeting = RP.touch ? 'assistPartial' : 'free';
+  if (!RP.settings.targeting) RP.settings.targeting = 'assistPartial';
+  // aim assist used to start off on computers (and only worked with the right mouse button held): move that old
+  // default over to assisted once; a choice made after this stays
+  if (RP.settings.aaV !== 1) { if (RP.settings.targeting === 'free') RP.settings.targeting = 'assistPartial'; RP.settings.aaV = 1; }
+
+  // ------------------------------------------------------------------ haptics: RP.haptic(kind, strength)
+  // Phones: navigator.vibrate (Android). iPhone Safari has no vibrate; from iOS 18 toggling a hidden switch-style
+  // checkbox plays the system's own light tick, used instead (it may only play from inside a touch, so the fire
+  // button also asks for one when pressed). Gamepads: the controller's rumble. Off with Settings > Vibration.
+  // kind: [ms or pattern, strong motor, weak motor]
+  var HAP = { fire: [12, 0.25, 0.12], fireBig: [30, 0.6, 0.3], hit: [10, 0.1, 0.3], head: [16, 0.2, 0.45], kill: [[20, 45, 35], 0.55, 0.6],
+    hurt: [45, 0.75, 0.5], boom: [[80, 30, 60], 1, 0.8], tick: [7, 0, 0.25] };
+  var hapT = 0, iosSw = null;
+  RP.haptic = function (kind, k) {
+    var h = HAP[kind]; if (!h || !RP.settings.vibrate) return;
+    var now = performance.now(), urgent = kind === 'hurt' || kind === 'boom' || kind === 'kill';
+    if (now - hapT < 45 && !urgent) return; hapT = now;
+    k = k == null ? 1 : Math.min(1.5, k);
+    var pat = Array.isArray(h[0]) ? h[0] : null, ms = pat ? pat.reduce(function (a, b) { return a + b; }, 0) : Math.round(h[0] * k);
+    try {
+      var pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      for (var i = 0; i < pads.length; i++) {
+        var gp = pads[i]; if (!gp || !gp.connected || !gp.vibrationActuator) continue;
+        var pr = gp.vibrationActuator.playEffect('dual-rumble', { duration: ms * 2, strongMagnitude: Math.min(1, h[1] * k), weakMagnitude: Math.min(1, h[2] * k) });
+        if (pr && pr.catch) pr.catch(function () {});
+      }
+    } catch (e) {}
+    if (!RP.touch) return;
+    try {
+      if (navigator.vibrate) { navigator.vibrate(pat || ms); return; }
+      if (!iosSw) {
+        iosSw = document.createElement('label'); iosSw.setAttribute('aria-hidden', 'true'); iosSw.style.display = 'none';
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.setAttribute('switch', ''); cb.tabIndex = -1; iosSw.appendChild(cb);
+        iosSw.addEventListener('click', function (e) { e.stopPropagation(); });
+        document.body.appendChild(iosSw);
+      }
+      iosSw.click();
+      if (pat) setTimeout(function () { iosSw.click(); }, pat[0] + pat[1]);
+    } catch (e) {}
+  };
   RP.saveSettings = function () { try { localStorage.setItem(SKEY, JSON.stringify(RP.settings)); } catch (e) {} };
 
   // ------------------------------------------------------------------ save data: {v:1, done:{missionId:{best, stealth}}, ...}

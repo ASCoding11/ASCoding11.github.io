@@ -125,6 +125,7 @@ details[open] summary::before{content:"– "}
 .card.mini{width:min(560px,100%);max-height:100%;overflow:auto}
 #locker{z-index:20}.lockercard h2{margin:0 0 4px}#lockerView{display:block;width:100%;aspect-ratio:16/9;max-height:42vh;border-radius:10px;background:#060a18}
 .giftrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0}.giftrow b{font-size:18px}.giftrow .note{margin:2px 0 0}
+.giftitem+.giftitem{border-top:1px solid var(--line);margin-top:10px}.giftctl{display:flex;align-items:center;gap:8px;flex:none}.giftctl .btn{padding:8px 12px;font-size:15px;min-height:0}
 .lockercard .row{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
 .sub{color:var(--ink-2);margin:0 0 12px;font-size:17px}
 
@@ -366,13 +367,9 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
     <div class="card mini lockercard">
       <h2 id="lockerTitle">Locker</h2>
       <div class="label">Goal explosions</div>
-      <canvas id="lockerView" aria-label="Carbon Star preview"></canvas>
-      <div class="giftrow">
-        <div><b>Carbon Star</b><p class="note">Made for Carbon.</p></div>
-        <div class="seg" id="giftSeg" role="group" aria-label="Carbon Star"><button type="button" data-g="1">On</button><button type="button" data-g="0">Off</button></div>
-      </div>
-      <p class="note">When you score, a dying red star flares in the goal and a ripple carries the whole arena out into deep space until the kickoff. Everyone in the match sees it.</p>
-      <div class="row"><button class="btn alt" id="giftReplay" type="button">Replay</button><button class="btn" id="lockerClose" type="button">Done</button></div>
+      <canvas id="lockerView" aria-label="Goal explosion preview"></canvas>
+      <div id="giftList"></div>
+      <div class="row"><button class="btn" id="lockerClose" type="button">Done</button></div>
     </div>
   </section>
 
@@ -558,7 +555,7 @@ const bodyId=v=>{v=v|0;return v>=0&&v<BODIES.length?v:0};
 // free to wear, saved as boostball-kit) or with
 // the cosmetics switch in ../cosmetics.js (then you wear what your locker owns). A kit is looks only.
 const KIT_LEN=6;
-let KIT=null,myKit=null,CS=null;   // CS: Carbon Star (carbon-star.js), null until it is needed
+let KIT=null,myKit=null;
 const cosOn=()=>!!(window.BackRoomCosmetics&&BackRoomCosmetics.on());
 const hiddenOn=()=>garageOn()||cosOn();
 // a kit from the network or storage: '3.0.12' or a list, as six whole numbers 0 to 255, or null when it is all zeros
@@ -568,28 +565,46 @@ const kitOf=v=>{
   return any?k:null;
 };
 const kitStr=k=>k?k.join('.').replace(/(\.0)+$/,''):'';
-// ---- Carbon Star: an exclusive gift (README, "Carbon Star"; ../captains.js GIFTS) ----
-// A goal explosion made for one player, Carbon. He wears it from his Locker (a button under the garage that only he
-// sees; the screen holds that one item); the captains may wear it too, from their Kit. It travels like any goal
-// explosion, as goal number GIFT_NO in the kit (kt), and is drawn by carbon-star.js, fetched only when it can be needed.
-// Whatever a player's data claims, a page draws it only for a goal by an account that has the gift (giftScorer: its own
-// account here, or the scorer's account id in the room); anyone else, and every bot, gets the plain fireball. The test
-// switch ?carbonstar=1 (localhost or an automated browser only) shows the Locker for testing.
-const GIFT_ID='bb-goal-carbon-star',GIFT_NO=22;
-const giftTest=()=>!!(CAPTAINS&&CAPTAINS.test('carbonstar','boostball-carbonstar'));
-const giftOk=id=>id===GIFT_ID&&(giftTest()||!!(CAPTAINS&&CAPTAINS.gift&&CAPTAINS.gift(GIFT_ID)));   // this player has it
-const giftLocker=()=>giftOk(GIFT_ID)&&!hiddenOn();   // the Locker: the gift's owner (with the Kit open, it is listed there instead)
-const giftWorn=()=>store.get('gift','1')!=='0';      // the Locker's on/off (on until he turns it off)
-function giftScorer(c){
-  if(!c||c.isBot)return false;
-  if(!c.remote)return giftOk(GIFT_ID);
-  return !!(CAPTAINS&&CAPTAINS.gift&&CAPTAINS.gift(GIFT_ID,c.id));   // a remote player's car is keyed by their account id
+// ---- Exclusive gifts: goal explosions made for one player each (README, "Exclusive gifts"; ../captains.js GIFTS) ----
+// Carbon Star (made for Carbon), Cloudburst (made for Grey), Event Horizon (made for Khoren) and Herman (made for
+// Shaw). Each owner wears theirs from the Locker (a button under the garage that only they see); the captains may wear
+// them too, from their Kit. A gift travels like any goal explosion, as its goal number (no) in the kit (kt), and is
+// drawn by its own file beside this page, fetched only when it can be needed (fx is null until then). Whatever a player's data claims, a page draws a gift only for a goal by an
+// account that has it (giftScorer: its own account here, or the scorer's account id in the room); anyone else, and every
+// bot, gets the plain fireball. Only one can be worn in the goal slot at a time. The test switches ?carbonstar=1,
+// ?cloudburst=1, ?eventhorizon=1 and ?herman=1 (localhost or an automated browser only) show the Locker with that gift
+// for testing.
+// To add one: a row here (a new goal number at the end of kit.js's GOALS, a new on/off key), the item in ../cosmetics.js
+// with give 'exclusive', the owner in ../captains.js GIFTS, and a file that offers play/update/stop/warm/Preview.
+const GIFTS=[
+  {id:'bb-goal-carbon-star',no:22,name:'Carbon Star',owner:'Carbon',file:'carbon-star.js',make:'BoostballCarbonStar',test:'carbonstar',key:'gift',
+    about:'When you score, a dying red star flares in the goal and a ripple carries the whole arena out into deep space until the kickoff. Everyone in the match sees it.'},
+  {id:'bb-goal-cloudburst',no:44,name:'Cloudburst',owner:'Grey',file:'cloudburst.js',make:'BoostballCloudburst',test:'cloudburst',key:'gift-cloudburst',
+    about:'When you score, a storm bursts over the goal and a flood pours out across that end of the pitch, carrying the cars on it away from the goal until it drains before the kickoff. Everyone in the match sees it.'},
+  {id:'bb-goal-event-horizon',no:45,name:'Event Horizon',owner:'Khoren',file:'event-horizon.js',make:'BoostballEventHorizon',test:'eventhorizon',key:'gift-event-horizon',
+    about:'When you score, a ring of light bursts out of the goal and races over the pitch, the walls and the ceiling, turning the whole arena into a glowing galactic grid until it rolls back before the kickoff. Everyone in the match sees it.'},
+  {id:'bb-goal-herman',no:46,name:'Herman',owner:'Shaw',file:'herman.js',make:'BoostballHerman',test:'herman',key:'gift-herman',
+    about:'When you score, fire bursts out of the goal, HERMAN pops out in big letters and his face flies out to hang in the air in front of the goal, just chilling, with flames flickering behind it until the kickoff. Everyone in the match sees it.'}
+];
+for(const g of GIFTS){g.fx=null;g.asked=false}
+const giftById=id=>GIFTS.find(g=>g.id===id)||null,giftByNo=no=>no?GIFTS.find(g=>g.no===no)||null:null;
+const giftTest=g=>!!(CAPTAINS&&CAPTAINS.test(g.test,'boostball-'+g.test));
+const giftOk=id=>{const g=giftById(id);return !!g&&(giftTest(g)||!!(CAPTAINS&&CAPTAINS.gift&&CAPTAINS.gift(id)))};   // this player has it
+const giftMine=()=>GIFTS.filter(g=>giftOk(g.id));
+const giftLocker=()=>giftMine().length>0&&!hiddenOn();   // the Locker: a gift's owner (with the Kit open, gifts are listed there instead)
+const giftOn=g=>store.get(g.key,'1')!=='0';            // each gift's Locker on/off (on until its owner turns it off)
+const giftWorn=()=>giftMine().find(giftOn)||null;       // the one worn from the Locker (the first that is on)
+const giftFor=id=>{const g=giftById(id);return g?'made for '+g.owner:''};
+function giftScorer(c,g){
+  if(!c||c.isBot||!g)return false;
+  if(!c.remote)return giftOk(g.id);
+  return !!(CAPTAINS&&CAPTAINS.gift&&CAPTAINS.gift(g.id,c.id));   // a remote player's car is keyed by their account id
 }
-// the kit to wear: with the Locker, Carbon Star in the goal slot while it is on; never the gift for anyone without it
+// the kit to wear: with the Locker, the gift that is on in the goal slot; never a gift for anyone without it
 function withGift(k){
   const a=k?k.slice():[0,0,0,0,0,0];
-  if(giftLocker())a[2]=giftWorn()?GIFT_NO:a[2]===GIFT_NO?0:a[2];
-  else if(a[2]===GIFT_NO&&!giftOk(GIFT_ID))a[2]=0;
+  if(giftLocker()){const w=giftWorn();a[2]=w?w.no:giftByNo(a[2])?0:a[2]}
+  else{const g=giftByNo(a[2]);if(g&&!giftOk(g.id))a[2]=0}
   return kitOf(a);
 }
 // Bot names. Each match the bots get names picked at random from this list: no two the same, and never the name of
@@ -1261,6 +1276,9 @@ function recolorShell(){
     geo.attributes.color.needsUpdate=true;
   }
 }
+// The arena's surfaces that Event Horizon (event-horizon.js) covers while it plays: the floor-like and wall parts
+// (shell) and the goals' nets. It only reads them; nothing here changes because of it.
+const SURF={shell:[floor],nets:[]};
 // The arena shell: quarter-pipe ramps up from the floor (turf), walls and the curve into the ceiling (glass),
 // swept around the inner octagon so it matches the collision shape exactly. The goal mouths are cut out.
 (function buildShell(){
@@ -1312,14 +1330,14 @@ function recolorShell(){
   const ramps=new THREE.Mesh(build(true),new THREE.MeshLambertMaterial({map:fieldTex,emissive:0xffffff,emissiveMap:fieldTex,emissiveIntensity:.5,side:THREE.DoubleSide}));arena.add(ramps);
   const wt=wallTex.clone();wt.needsUpdate=true;wt.wrapS=wt.wrapT=THREE.RepeatWrapping;
   const walls=new THREE.Mesh(build(false),new THREE.MeshBasicMaterial({map:wt,vertexColors:true,transparent:true,opacity:.95,side:THREE.DoubleSide,depthWrite:false}));arena.add(walls);
-  shellCols.push({geo:walls.geometry,mul:null});
+  shellCols.push({geo:walls.geometry,mul:null});SURF.shell.push(ramps,walls);
   // the ends of the ramps beside each goal mouth
   const capPos=[];
   for(const s of [-1,1])for(const x of [-GW,GW]){
     for(let k=0;k<8;k++){const p0=prof[k],p1=prof[k+1];capPos.push(x,0,s*AL, x,p0.y,s*(IZW+p0.r), x,p1.y,s*(IZW+p1.r))}
   }
   const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(capPos,3));cg.computeVertexNormals();
-  arena.add(new THREE.Mesh(cg,new THREE.MeshLambertMaterial({color:0x1d6a37,emissive:0x0d3a1c,side:THREE.DoubleSide})));
+  const caps=new THREE.Mesh(cg,new THREE.MeshLambertMaterial({color:0x1d6a37,emissive:0x0d3a1c,side:THREE.DoubleSide}));arena.add(caps);SURF.shell.push(caps);
   // neon strips where the ramps meet the walls, and along the top
   const lp=[],lc=[],lm=[];
   const strip=(r,y,skipMouth,op)=>{for(let oi=0;oi<outl.length-1;oi++){const o0=outl[oi],o1=outl[oi+1];
@@ -1350,7 +1368,8 @@ function recolorGoals(){
     const top=new THREE.Mesh(new THREE.PlaneGeometry(GW*2,GD),nt([GW*2/1.6,GD/1.6]));top.rotation.x=Math.PI/2;top.position.set(0,GH,(z+zb)/2);arena.add(top);
     const gf=new THREE.Mesh(new THREE.PlaneGeometry(GW*2,GD),new THREE.MeshLambertMaterial({color:TEAM[t].floor}));gf.rotation.x=-Math.PI/2;gf.position.set(0,.01,(z+zb)/2);arena.add(gf);
     const glow=new THREE.Mesh(new THREE.PlaneGeometry(GW*2,GH),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false}));glow.position.set(0,GH/2,zb-s*.05);arena.add(glow);
-    goalMats[t]={frame,nets,floor:gf.material,glow:glow.material};
+    goalMats[t]={frame,nets,floor:gf.material,glow:glow.material};SURF.shell.push(gf);
+    for(const m of arena.children)if(m.material&&nets.indexOf(m.material)>=0)SURF.nets.push(m);
     arena.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V3(-GW,.05,z),new V3(GW,.05,z)]),new THREE.LineBasicMaterial({color:0xffffff})));
   }
   // outside: ground, stands with a crowd, light towers, sky
@@ -2237,7 +2256,8 @@ function fxUnit(up){ // a random direction (in _v1), tipped upward by `up`
   _v1.normalize();_v1.y=Math.abs(_v1.y)*(1-up)+up*.7;return _v1.normalize();
 }
 function goalExplosion(p,team,by){
-  if(by&&by.kit&&by.kit[2]===GIFT_NO){if(CS&&giftScorer(by)&&CS.play(p))return} // Carbon Star, only for a scorer who has it; else the fireball
+  const gift=by&&by.kit&&giftByNo(by.kit[2]);
+  if(gift){if(gift.fx&&giftScorer(by,gift)&&gift.fx.play(p))return} // an exclusive gift, only for a scorer who has it; else the fireball
   else if(KIT&&by&&by.kit&&KIT.goal(by.kit[2],p,team))return; // the scorer's own goal explosion (kit.js)
   fxColours();
   const low=touchIn.active||gfx==='fast',T=TEAM[team];
@@ -2291,7 +2311,7 @@ function updateFx(dt){
   fxLight.intensity=t<.06?t/.06*4:t<FX_LIGHT?4*Math.exp(-(t-.06)*3.2)*(1-(t-.06)/(FX_LIGHT-.06)):0;
   if(!live&&r>=1&&t>=FX_LIGHT){boom.live=0;fxPoints.visible=false;fxLight.intensity=0}
 }
-function clearFx(){boom.live=0;boom.n=0;fxAge.fill(1);fxPoints.visible=fxRingM.visible=fxGround.visible=false;fxLight.intensity=0}
+function clearFx(){giftStop();boom.live=0;boom.n=0;fxAge.fill(1);fxPoints.visible=fxRingM.visible=fxGround.visible=false;fxLight.intensity=0}
 
 // ---------- drifting: skid marks and tire smoke ----------
 // Skid marks are dark strips laid behind the rear wheels on whatever surface the car is sliding on; they fade out.
@@ -2544,7 +2564,7 @@ function kickoffSpot(c){
   return c.team===0?[x,z]:[-x,-z];
 }
 function setupKickoff(){
-  clearSkids();for(const c of cars)c.skid=null;if(KIT)KIT.clearGoal();if(CS)CS.stop();
+  clearSkids();for(const c of cars)c.skid=null;if(KIT)KIT.clearGoal();giftStop();
   ball.pos.set(0,BR,0);ball.vel.set(0,0,0);ball.ang.set(0,0,0);ballVisOff.set(0,0,0);ballHidden=false;ballBack=0;
   touches=[];lastTouchBt=R?R.ko:0;owner=online?Net.hostUid():'local';goalPending=false;
   for(const p of PADS)p.t=0;
@@ -2612,7 +2632,7 @@ function onGoal(v){
   addFeed(v.sc?T('{n} scored for {t}',{n:name||T('Someone'),t:TN(t)}):T('Own goal for {t}',{t:TN(t)}),'t'+t);
 }
 function endMatch(){
-  if(CS)CS.stop();
+  giftStop();
   if(window.BackRoomReplay)BackRoomReplay.end();   // offer the last ~15 s as a clip
   state='end';endShown=true;$('hud').hidden=true;$('board').hidden=true;$('pause').hidden=true;paused=false;
   const win=R.sb>R.so?0:1,mine=me?me.team:0;
@@ -3360,7 +3380,7 @@ const Net={
     if(c){
       o.x=r2(c.pos.x);o.z=r2(c.pos.z);o.y=r2(c.pos.y);o.h=r3(c.yaw);
       o.q=[r3(c.q.x),r3(c.q.y),r3(c.q.z),r3(c.q.w)].join(',');
-      o.v=[r2(c.vel.x),r2(c.vel.y),r2(c.vel.z)].join(',');
+      o.v=[r2(c.vel.x+(c.drift?c.drift.x:0)),r2(c.vel.y),r2(c.vel.z+(c.drift?c.drift.z:0))].join(',');   // with the flood's push (floodPush), so others carry the car on
       o.bo=c.boosting?1:0;o.bs=Math.round(c.boost);o.dm=c.demo>0?1:0;o.pl=c.placed?1:0;o.g=c.onGround?1:0;
       o.st=[c.stats.g,c.stats.a,c.stats.sv,c.stats.sh,c.stats.dm].join(',');
       o.tch=c.stats.t|0;   // touches travel beside st, not inside it: a page from before them reads st as exactly five numbers
@@ -3369,7 +3389,7 @@ const Net={
     if(this.isHost()){
       const bots=cars.filter(b=>b.isBot&&!b.remote);
       if(bots.length)o.bth=bots.map(b=>b.stats.t|0).join(',');   // the bots' touches, in the same order as bh
-      if(bots.length)o.bh=bots.map(b=>[b.id,b.team,r2(b.pos.x),r2(b.pos.y),r2(b.pos.z),r3(b.q.x),r3(b.q.y),r3(b.q.z),r3(b.q.w),r2(b.vel.x),r2(b.vel.y),r2(b.vel.z),b.boosting?1:0,Math.round(b.boost),b.demo>0?1:0,b.body,b.accent,b.stats.g,b.stats.a,b.stats.sv,b.stats.sh,b.stats.dm,BOT_NAMES.indexOf(b.name),b.placed?1:0,b.onGround?1:0].concat(b.kit||[]).join(',')).join('|');
+      if(bots.length)o.bh=bots.map(b=>[b.id,b.team,r2(b.pos.x),r2(b.pos.y),r2(b.pos.z),r3(b.q.x),r3(b.q.y),r3(b.q.z),r3(b.q.w),r2(b.vel.x+(b.drift?b.drift.x:0)),r2(b.vel.y),r2(b.vel.z+(b.drift?b.drift.z:0)),b.boosting?1:0,Math.round(b.boost),b.demo>0?1:0,b.body,b.accent,b.stats.g,b.stats.a,b.stats.sv,b.stats.sh,b.stats.dm,BOT_NAMES.indexOf(b.name),b.placed?1:0,b.onGround?1:0].concat(b.kit||[]).join(',')).join('|');
     }
     return o;
   },
@@ -3511,7 +3531,7 @@ function onRemoteState(uid,v){
   }
   c.name=cleanName(v.n)||c.name;c.team=team;c.body=bodyId(v.bd);c.accent=clamp(v.ac|0,0,ACCENTS.length-1);
   c.kit=kitOf(v.kt);if(c.kit)kitLoad();
-  if(c.kit&&c.kit[2]===GIFT_NO){csLoad();if(CAPTAINS&&CAPTAINS.giftsReady)CAPTAINS.giftsReady()}   // Carbon Star may be needed: get ready to check and draw it
+  {const g=c.kit&&giftByNo(c.kit[2]);if(g){giftLoad(g);if(CAPTAINS&&CAPTAINS.giftsReady)CAPTAINS.giftsReady()}}   // an exclusive gift may be needed: get ready to check and draw it
   setRemoteKin(c,+v.x,+v.y||CAR_Y,+v.z,parseVec(v.q,4),parseVec(v.v,3),ts);
   c.netGround=v.g===undefined?(+v.y||CAR_Y)<CAR_Y+.1:!!v.g;
   c.boosting=!!v.bo;c.boost=clamp(+v.bs||0,0,100);c.placed=v.pl!==0;
@@ -3669,7 +3689,7 @@ function startLocal(m){
     :(tch?'Push the stick up to drive · <b>JUMP</b> twice with the stick tilted to flip · hold <b>BOOST</b> · hold <b>DRIFT</b> and steer':'<b>'+KB.short('forward')+'/'+KB.short('back')+'</b> drive · <b>'+KB.short('jump')+'</b> jump, again with a direction to flip · <b>'+KB.short('boost')+'</b> boost · hold <b>'+KB.short('slide')+'</b> and steer to drift · <b>'+KB.short('ballcam')+'</b> ball cam'),7);
 }
 function setupAttract(){
-  document.body.classList.remove('free');Net.leave();clearCars(false);mode='attract';state='menu';paused=false;R=null;me=null;if(KIT)KIT.clearGoal();if(CS)CS.stop();
+  document.body.classList.remove('free');Net.leave();clearCars(false);mode='attract';state='menu';paused=false;R=null;me=null;if(KIT)KIT.clearGoal();giftStop();
   for(let t=0;t<2;t++)for(let i=0;i<2;i++)addBot(t,'normal');
   applyRound(newRoundObj(null,nowMs(),2,1));R.rem=1e12;
   $('hud').hidden=true;$('menu').hidden=false;$('end').hidden=true;$('pause').hidden=true;
@@ -3877,10 +3897,11 @@ function tweenOut(){
 }
 function physStep(h,now,ph){
   const frozen=ph==='countdown'||ph==='over'||state==='end';
-  const locals=localCars();
+  const locals=localCars(),flood=frozen?null:floodFx(ph);   // Cloudburst's water, while it pushes (floodPush)
   for(const c of locals){
     if(c.demo>0)continue;
     if(mode==='free'&&c===me)c.boost=100;
+    if(flood||c.drift)floodPush(c,h,flood);
     const ev=stepCar(c,h,frozen);
     if(ev&&c===me)sfx(ev,null,ev==='land'?clamp((c.landImp-6)/16,0,1):undefined);
   }
@@ -3951,7 +3972,7 @@ function stepVisuals(dt,now,freeze){
   if(!freeze){updateParts(dt);updateRings(dt);updateFx(dt);if(KIT)KIT.update(dt)}
   updateSkids(clock);
   updateCamera(dt);
-  if(CS&&!freeze)CS.update(dt);   // Carbon Star: after everything else has moved, so it can dress the cars as drawn
+  if(!freeze)for(const g of GIFTS)if(g.fx)g.fx.update(dt);   // the gifts: after everything else has moved, so they can dress the cars as drawn
   updateHud(dt,now);
   if(state==='playing'&&online){
     const wn=$('waitNote');const others=cars.filter(c=>c!==me).length;
@@ -3971,7 +3992,7 @@ if(inv){setMsg('You were invited to room bb-'+inv[1]+'. Press Play in room to jo
 const KITAPI={THREE,scene,camera,renderer,TEAM,ACCENTS,BODY_SHAPES,SHARED_G,joinGeoms,loft,stadiumEnv,glossOn,wheelG,hubCapG,spokesG,BR,AW,AL,AH,GW,GH,ballMesh,store,get garageOn(){return garageOn()},cosOn,hiddenOn,KIT_LEN,kitOf,
   low:()=>touchIn.active||gfx==='fast',flash,shake,sfx,audio:()=>actx&&volume>0?{actx,master,tone,noise}:null,reduced:()=>REDUCED_MOTION,
   get garage(){return garage},get state(){return state},get myKit(){return myKit},get myAccent(){return myAccent},
-  setKit(k){myKit=withGift(kitOf(k));if(me&&!me.remote)me.kit=myKit},giftOk,giftPreview:()=>giftPreview(),giftFrame:(Gr,dt)=>giftFrame(Gr,dt)};
+  setKit(k){myKit=withGift(kitOf(k));if(me&&!me.remote)me.kit=myKit},giftOk,giftFor,giftPreview:id=>giftPreview(id),giftFrame:(Gr,dt)=>giftFrame(Gr,dt)};
 let kitAsked=false;
 function kitLoad(){
   if(kitAsked)return;kitAsked=true;
@@ -3981,7 +4002,7 @@ function kitLoad(){
 function kitSync(){
   if(!KIT)return;
   const on=hiddenOn(),had=!!$('kit');
-  myKit=withGift(KIT.mine());if(me&&!me.remote)me.kit=myKit;   // mine() is null whenever the hidden things are off for this player (withGift: Carbon Star)
+  myKit=withGift(KIT.mine());if(me&&!me.remote)me.kit=myKit;   // mine() is null whenever the hidden things are off for this player (withGift: the exclusive gifts)
   if(on)KIT.menu();
   const box=$('kit');if(box)box.hidden=!on;
   if(mode==='attract'&&(on||had))for(const c of cars)if(c.isBot&&!c.remote)c.kit=on?KIT.botKit():null;
@@ -4002,9 +4023,12 @@ if(CAPTAINS&&CAPTAINS.onAccount)CAPTAINS.onAccount(()=>giftSync());
 // cosmetics.js is deferred, so its switch can only be read once the page has been parsed
 if(garageOn())kitLoad();else if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>{if(cosOn())kitLoad()});else if(cosOn())kitLoad();
 
-// ---- Carbon Star (see GIFT_ID near the top) ----
-// What carbon-star.js is lent. Like the kit, it only draws.
-const CSAPI={THREE,scene,camera,renderer,MAP,ballMesh,AW,AL,GW,GH,GD,CIRCLE:15,buildCarModel,dropModel,
+// ---- the exclusive gifts (see GIFTS near the top) ----
+// What carbon-star.js, cloudburst.js, event-horizon.js and herman.js are lent. Like the kit, they only draw;
+// Cloudburst's current() is read by floodPush below, which is the one place a gift moves anything. SURF, OCT (the
+// ceiling's outline), AH, BR and allCars() (the cars themselves, no copy) are for Event Horizon.
+const GIFTAPI={THREE,scene,camera,renderer,MAP,ballMesh,AW,AL,AH,GW,GH,GD,BR,CIRCLE:15,buildCarModel,dropModel,SURF,
+  OCT:[[IXW,-OAZ],[IXW,OAZ],[OBX,OBZ],[-OBX,OBZ],[-IXW,OAZ],[-IXW,-OAZ],[-OBX,-OBZ],[OBX,-OBZ]],allCars:()=>cars,
   get myBody(){return myBody},get myAccent(){return myAccent},
   carModels:()=>cars.map(c=>c.mesh),
   junk:()=>{const j=[skMesh,ballShadow,pointsObj];if(KIT&&KIT.sprites)j.push(KIT.sprites.pts);return j},
@@ -4015,64 +4039,105 @@ const CSAPI={THREE,scene,camera,renderer,MAP,ballMesh,AW,AL,GW,GH,GD,CIRCLE:15,b
     const now=nowMs(),end=remainingAt(now)<=0&&R.sb!==R.so?R.ko-COUNT_MS-900:R.ko-COUNT_MS;
     return (end-now)/1000;
   }};
-let csAsked=false;
-function csLoad(){
-  if(csAsked)return;csAsked=true;
-  loadScript('carbon-star.js').then(()=>{CS=window.BoostballCarbonStar(CSAPI);setTimeout(()=>{try{CS.warm()}catch(e){console.error(e)}},400)}).catch(e=>{csAsked=false;console.error(e)});
+function giftLoad(g){
+  if(g.asked)return;g.asked=true;
+  loadScript(g.file).then(()=>{g.fx=window[g.make](GIFTAPI);setTimeout(()=>{try{g.fx.warm()}catch(e){console.error(e)}},400)}).catch(e=>{g.asked=false;console.error(e)});
 }
-function csReady(){csLoad();return new Promise(res=>{const t0=performance.now();(function w(){if(CS||performance.now()-t0>8000)return res(CS);setTimeout(w,50)})()})}
-// whether this player has it, the Locker button, and what their car wears: again whenever the account may have changed
+function giftReady(g){giftLoad(g);return new Promise(res=>{const t0=performance.now();(function w(){if(g.fx||performance.now()-t0>8000)return res(g.fx);setTimeout(w,50)})()})}
+function giftStop(){for(const g of GIFTS)if(g.fx)g.fx.stop()}
+// Cloudburst's flood pushes the cars sitting on it away from the goal. Each page moves only the cars it runs (your own
+// car, and the bots on the host; everyone else's arrive through the room as usual), only while the effect is playing
+// here (so only for a scorer who has the gift), only during the celebration after the goal (or in free play), and only
+// cars on their wheels on the floor. The push is added to the position, like the floor moving under the car, so the
+// wheels' grip does not cancel it, and stepCar then keeps the car on the surface and off the walls. c.drift remembers it
+// so the speed sent to other players includes it and their pages carry the car on smoothly. It is zero again the
+// moment the effect stops: at the kickoff, the end of the match, leaving, or when the water has drained.
+function floodFx(ph){
+  if(ph!=='celebrate'&&mode!=='free')return null;
+  for(const g of GIFTS)if(g.fx&&g.fx.current&&g.fx.live)return g.fx;
+  return null;
+}
+function floodPush(c,h,fx){
+  const d=c.drift||(c.drift=new V3());d.set(0,0,0);
+  if(!fx||!c.onGround||c.gN.y<.9||c.pos.y>CAR_Y+.6)return;
+  if(fx.current(c.pos,d)<=0){d.set(0,0,0);return}
+  c.pos.x+=d.x*h;c.pos.z+=d.z*h;
+}
+// whether this player has a gift, the Locker button, and what their car wears: again whenever the account may have changed
 function giftSync(){
   myKit=withGift(KIT?KIT.mine():myKit);if(me&&!me.remote)me.kit=myKit;
   $('lockerBtn').hidden=!giftLocker();
-  if(giftOk(GIFT_ID)||myKit&&myKit[2]===GIFT_NO)csLoad();
-  if($('locker')&&!$('locker').hidden&&!giftLocker())lockerClose();
+  for(const g of GIFTS)if(giftOk(g.id)||myKit&&myKit[2]===g.no)giftLoad(g);
+  if($('locker')&&!$('locker').hidden){if(!giftLocker())lockerClose();else lockerPaint()}
 }
-// The Locker: one screen, one item. Its picture is drawn by its own small renderer while the screen is open.
+// The Locker: every gift this player has, each with its own On/Off and Replay. The picture is drawn by its own small
+// renderer while the screen is open, showing the gift last replayed (at first the one worn).
 let lk=null;
+const lkEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function lockerPaint(){
-  const on=giftWorn();
-  for(const b of document.querySelectorAll('#giftSeg button'))b.setAttribute('aria-pressed',String((b.dataset.g==='1')===on));
+  const L=giftMine(),w=giftWorn(),box=$('giftList'),key=L.map(g=>g.id).join(',');
+  if(box.dataset.k!==key){
+    box.dataset.k=key;
+    box.innerHTML=L.map(g=>'<div class="giftitem" data-gift="'+g.id+'"><div class="giftrow"><div><b>'+lkEsc(g.name)+'</b><p class="note">Made for '+lkEsc(g.owner)+'.</p></div>'+
+      '<div class="giftctl"><button class="btn alt" type="button" data-replay>Replay</button><div class="seg" role="group" aria-label="'+lkEsc(g.name)+'"><button type="button" data-g="1">On</button><button type="button" data-g="0">Off</button></div></div></div>'+
+      '<p class="note">'+lkEsc(g.about)+'</p></div>').join('');
+  }
+  for(const el of box.querySelectorAll('[data-gift]'))for(const b of el.querySelectorAll('[data-g]'))b.setAttribute('aria-pressed',String((b.dataset.g==='1')===(!!w&&w.id===el.dataset.gift)));
+}
+// show gift g in the Locker's picture (its preview is made the first time, with the Locker's renderer) and play it
+function lockerShow(g,quiet){
+  if(!lk||!g)return;
+  giftReady(g).then(F=>{
+    if(!F||!lk)return;
+    let pv=lk.pvs.get(g.id);if(!pv){pv=F.Preview(lk.r);lk.pvs.set(g.id,pv)}
+    if(lk.pv&&lk.pv!==pv)lk.pv.stop();
+    lk.pv=pv;lk.idle=0;$('lockerView').setAttribute('aria-label',g.name+' preview');
+    if(!quiet)initAudio();pv.play(!!quiet);
+  });
 }
 function lockerOpen(){
   if(!giftLocker())return;
   $('locker').hidden=false;lockerPaint();sfx('click');$('lockerClose').focus({preventScroll:true});$('locker').querySelector('.lockercard').scrollTop=0;
-  csReady().then(C=>{
-    if(!C||$('locker').hidden||lk)return;
-    const cv=$('lockerView');let r;
-    try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){return}
-    lk={r,pv:C.Preview(r),raf:0,last:performance.now(),idle:0};
-    const loop=t=>{
-      if(!lk)return;
-      const w=cv.clientWidth,h=cv.clientHeight,pr=Math.min(2,devicePixelRatio||1);
-      if(w&&h&&(cv.width!==Math.round(w*pr)||cv.height!==Math.round(h*pr))){lk.r.setPixelRatio(pr);lk.r.setSize(w,h,false)}
-      const dt=Math.min(.05,(t-lk.last)/1000);lk.last=t;
-      if(w&&h&&!lk.pv.frame(dt,w/h)&&(lk.idle+=dt)>2.5){lk.idle=0;lk.pv.play(true)}   // it plays again by itself every few seconds, quietly
-      lk.raf=requestAnimationFrame(loop);
-    };
+  if(lk)return;
+  const cv=$('lockerView');let r;
+  try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){return}
+  lk={r,pv:null,pvs:new Map(),raf:0,last:performance.now(),idle:0};
+  const loop=t=>{
+    if(!lk)return;
+    const w=cv.clientWidth,h=cv.clientHeight,pr=Math.min(2,devicePixelRatio||1);
+    if(w&&h&&(cv.width!==Math.round(w*pr)||cv.height!==Math.round(h*pr))){lk.r.setPixelRatio(pr);lk.r.setSize(w,h,false)}
+    const dt=Math.min(.05,(t-lk.last)/1000);lk.last=t;
+    if(lk.pv&&w&&h&&!lk.pv.frame(dt,w/h)&&(lk.idle+=dt)>2.5){lk.idle=0;lk.pv.play(true)}   // it plays again by itself every few seconds, quietly
     lk.raf=requestAnimationFrame(loop);
-    initAudio();lk.pv.play();
-  });
+  };
+  lk.raf=requestAnimationFrame(loop);
+  lockerShow(giftWorn()||giftMine()[0]);
 }
 function lockerClose(){
   $('locker').hidden=true;
-  if(lk){cancelAnimationFrame(lk.raf);lk.pv.dispose();lk.r.dispose();try{lk.r.forceContextLoss()}catch(e){}lk=null}
+  if(lk){cancelAnimationFrame(lk.raf);for(const pv of lk.pvs.values())pv.dispose();lk.r.dispose();try{lk.r.forceContextLoss()}catch(e){}lk=null}
 }
 $('lockerBtn').addEventListener('click',lockerOpen);
 $('lockerClose').addEventListener('click',()=>{sfx('click');lockerClose()});
-$('giftReplay').addEventListener('click',()=>{initAudio();if(lk)lk.pv.play()});
-$('giftSeg').addEventListener('click',e=>{
+$('giftList').addEventListener('click',e=>{
+  const el=e.target.closest('[data-gift]'),g=el&&giftById(el.dataset.gift);if(!g)return;
+  if(e.target.closest('[data-replay]')){lockerShow(g);return}
   const b=e.target.closest('[data-g]');if(!b)return;
-  store.set('gift',b.dataset.g);sfx('click');lockerPaint();giftSync();
-  if(b.dataset.g==='1'){initAudio();if(lk)lk.pv.play()}
+  if(b.dataset.g==='1'){for(const o of giftMine())store.set(o.key,o===g?'1':'0')}   // one in the goal slot at a time
+  else store.set(g.key,'0');
+  sfx('click');giftSync();lockerPaint();
+  if(b.dataset.g==='1')lockerShow(g);
 });
 $('locker').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();lockerClose();$('lockerBtn').focus()}});
-// a captain's Kit: Preview plays it in the garage picture
-let gpv=null;
-function giftPreview(){csReady().then(C=>{if(!C||!garage)return;if(!gpv)gpv=C.Preview(garage.r);initAudio();gpv.play()})}
+// a captain's Kit: Preview plays the gift in the garage picture
+let gpv=null;const gpvs=new Map();
+function giftPreview(id){
+  const g=giftById(id)||GIFTS[0];
+  giftReady(g).then(F=>{if(!F||!garage)return;let pv=gpvs.get(g.id);if(!pv){pv=F.Preview(garage.r);gpvs.set(g.id,pv)}if(gpv&&gpv!==pv)gpv.stop();gpv=pv;initAudio();gpv.play()});
+}
 function giftFrame(Gr,dt){if(!gpv||!gpv.live)return false;gpv.frame(dt,Gr.cam.aspect);return true}
 giftSync();
-if(navigator.webdriver)window.__bb={get KIT(){return KIT},get CS(){return CS},get lk(){return lk},get gpv(){return gpv},giftSync,giftScorer,csReady,lockerOpen,lockerClose,CSAPI,get myKit(){return myKit},kitOf,kitStr,kitLoad,get hiddenOn(){return hiddenOn()},get fxTier(){return fxTier},get state(){return state},get mode(){return mode},get me(){return me},get cars(){return cars},ball,get R(){return R},set R(v){R=v},PADS,Net,stepCar,carCar,physStep,makeCar,newInput,stepBall,carBall,predictGoal,applyRound,onRemoteState,handleEvent,applyBallSnap,startLocal,setupAttract,keys,phaseOf,nowMs,
+if(navigator.webdriver)window.__bb={get KIT(){return KIT},get CS(){return GIFTS[0].fx},get CB(){return GIFTS[1].fx},get EH(){return GIFTS[2].fx},get HM(){return GIFTS[3].fx},GIFTS,get lk(){return lk},get gpv(){return gpv},giftSync,giftScorer,giftReady,csReady:()=>giftReady(GIFTS[0]),lockerOpen,lockerClose,lockerShow,CSAPI:GIFTAPI,GIFTAPI,floodPush,get myKit(){return myKit},kitOf,kitStr,kitLoad,get hiddenOn(){return hiddenOn()},get fxTier(){return fxTier},get state(){return state},get mode(){return mode},get me(){return me},get cars(){return cars},ball,get R(){return R},set R(v){R=v},PADS,Net,stepCar,carCar,physStep,makeCar,newInput,stepBall,carBall,predictGoal,applyRound,onRemoteState,handleEvent,applyBallSnap,startLocal,setupAttract,keys,phaseOf,nowMs,
   get owner(){return owner},fast(sec){for(let i=0;i<sec*60;i++){warp+=1000/60;simulate(1/60,false)}},get lastTouchBt(){return lastTouchBt},setPaused:v=>{paused=v},camera,renderer,scene,toggleBallCam,touches:()=>touches,scoreGoal,remainingAt,demolish,botThink,
   // fixed-step driving for tests: manual(true) stops the real-time loop; advance() runs whole frames (physics, camera,
   // HUD, landing marker) at 60 Hz without drawing; render() draws one frame.

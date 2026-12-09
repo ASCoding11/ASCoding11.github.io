@@ -34,23 +34,28 @@
   // ---- words (English in the code; Spanish in es.js through the Back Room's lang.js)
   MO.T = (en, vars) => (window.BackRoomLang ? BackRoomLang.t(en, vars) : en.replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m)));
 
-  // ---- settings and save. localStorage 'ironveil:save' = {v: 2, settings, missions: {id: {done, grade, best}}}
+  // ---- settings and save. localStorage 'ironveil:save' = {v: 2, settings, missions: {id: {done, grade, best}}, hintsSeen: {id: count}}
   const KEY = 'ironveil:save';
   const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const DEF = { quality: 'auto', sens: 1, invertY: false, vol: 0.8, fov: 74, blood: true, keys: /Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'classic', autoReload: true, diff: 'regular',
-    shake: calm ? 'off' : 'full', flash: calm, music: 0.8, bright: 1 };      // (someone whose system asks for reduced motion starts with no camera shake and softer flashes)
-  const S = MO.save = { v: 2, settings: Object.assign({}, DEF), missions: {} };
+    shake: calm ? 'off' : 'full', flash: calm, music: 0.8, bright: 1, vibe: true, hints: true };      // (someone whose system asks for reduced motion starts with no camera shake and softer flashes)
+  const S = MO.save = { v: 2, settings: Object.assign({}, DEF), missions: {}, hintsSeen: {} };      // hintsSeen: control hints already learnt (hud.js); last: the mission to open on next time (missions.js)
   try {
     const j = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (j && j.v === 2) { Object.assign(S.settings, j.settings); S.missions = j.missions || {}; }
+    if (j && j.v === 2) { Object.assign(S.settings, j.settings); S.missions = j.missions || {}; S.hintsSeen = j.hintsSeen || {}; if (typeof j.last === 'string') S.last = j.last; }
     else if (j && j.settings) {            // v1 (the old game): keep the options that still mean the same thing
       if (typeof j.settings.sens === 'number') S.settings.sens = MO.clamp(j.settings.sens, 0.2, 3);
       if (typeof j.settings.blood === 'boolean') S.settings.blood = j.settings.blood;
     }
   } catch (e) {}
   MO.settings = S.settings;
-  /* difficulty (Settings): how well the enemy shoots (diffK, which also sets how often grenades come) and how much a hit hurts you (hurtK) */
-  MO.applyDiff = () => { const d = { recruit: [0.65, 0.7], regular: [1, 1], veteran: [1.3, 1.2] }[S.settings.diff] || [1, 1]; MO.diffK = d[0]; MO.hurtK = d[1]; };
+  /* Difficulty (Settings): how well the enemy shoots and how often his grenades come (diffK), how much a hit hurts you
+     (hurtK), how many may shoot at you at once (tokens), the moment after a hit when the next does not count (guard, seconds;
+     blasts and other heavy hits always count) and whether one hit that would kill you from a healthy start leaves you
+     alive instead, once until you heal (save). Until December 2026: recruit 0.65 and 0.7, regular 1 and 1, veteran 1.3
+     and 1.2, three at once, no guard and no save, with a sharper-eyed enemy (enemy.js): players found Regular impossible. */
+  MO.applyDiff = () => { const d = { recruit: [0.6, 0.65, 2, 0.8, 1], regular: [1, 1, 2, 0.45, 1], veteran: [1.35, 1.25, 3, 0.15, 0] }[S.settings.diff] || [1, 1, 2, 0.45, 1];
+    MO.diffK = d[0]; MO.hurtK = d[1]; MO.diffTokens = d[2]; MO.guardT = d[3]; MO.saveOnce = !!d[4]; };
   MO.applyDiff();
   /* comfort (Settings): how much the camera shakes (shakeK) and how bright the flashes of gunfire and blasts are (flashK) */
   MO.applyFeel = () => { const k = { full: 1, half: 0.5, off: 0 }[S.settings.shake]; MO.shakeK = k === undefined ? 1 : k; MO.flashK = S.settings.flash ? 0.35 : 1; };

@@ -5,7 +5,7 @@
  *
  * Actions: aim fire sprint jump stealth cover reload wheel camera throw interact prev pause melee
  * Keys: WASD move, mouse look, Shift sprint, Space jump/vault/dodge (with aim + direction: roll), Left Ctrl stealth,
- * RMB aim, LMB fire, Q cover, R reload (melee when there's nothing to reload), Tab weapon wheel, V camera,
+ * RMB or Z aim (hold, or tap to keep aiming until the next tap: trackpads can't hold a right click while clicking), LMB fire, Q cover, R reload (melee when there's nothing to reload), Tab weapon wheel, V camera,
  * G throw, E interact, X previous weapon, Esc pause. F is kept for vehicles (phase 2).
  */
 (function () {
@@ -14,10 +14,15 @@
   var KEYS = {
     KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
     ShiftLeft: 'sprint', ShiftRight: 'sprint', Space: 'jump', ControlLeft: 'stealth', KeyC: 'stealth', KeyQ: 'cover', KeyR: 'reload', Tab: 'wheel',
-    KeyV: 'camera', KeyG: 'throw', KeyE: 'interact', KeyX: 'prev', Escape: 'pause', KeyP: 'pause', KeyF: 'enter', KeyB: 'drop', KeyT: 'melee', AltLeft: 'walk', KeyZ: 'walk'
+    KeyV: 'camera', KeyG: 'throw', KeyE: 'interact', KeyX: 'prev', Escape: 'pause', KeyP: 'pause', KeyF: 'enter', KeyB: 'drop', KeyT: 'melee', AltLeft: 'walk'
   };
   var state = {}, prev = {}, now = {};
   function set(a, v) { state[a] = v; }
+  // aim: hold the right mouse button (or Z), or tap it to keep aiming until the next tap; sprinting or pausing lets go
+  var aimLatch = false, aimT0 = 0;
+  function aimDown() { if (aimLatch) { aimLatch = false; aimT0 = 0; set('aim', false); } else { aimT0 = performance.now(); set('aim', true); } }
+  function aimUp() { if (aimT0 && performance.now() - aimT0 < 280) aimLatch = true; else if (!aimLatch) set('aim', false); aimT0 = 0; }
+  I.unlatchAim = function () { if (aimLatch) { aimLatch = false; set('aim', false); } };
   I.down = function (a) { return !!now[a]; };
   // edges are latched until a simulation step has run (RP.In.clearEdges), so a quick tap on a frame with no step isn't lost
   var edgeP = {}, edgeR = {};
@@ -31,24 +36,26 @@
   I.init = function (canvas) {
     I.canvas = canvas;
     window.addEventListener('keydown', function (e) {
+      if (e.code === 'KeyZ') { if (!e.repeat && !RP.G.paused) aimDown(); I.lastDevice = 'kbm'; return; }
       var a = KEYS[e.code]; if (!a) return;
       if (RP.G.paused && a !== 'pause') return;
+      if (a === 'sprint') I.unlatchAim();
       if (e.code === 'Tab' || e.code === 'Space' || /Arrow/.test(e.code) || e.code === 'ControlLeft') e.preventDefault();
       set(a, true); I.lastDevice = 'kbm';
     });
-    window.addEventListener('keyup', function (e) { var a = KEYS[e.code]; if (a) set(a, false); });
-    window.addEventListener('blur', function () { state = {}; });
+    window.addEventListener('keyup', function (e) { if (e.code === 'KeyZ') { aimUp(); return; } var a = KEYS[e.code]; if (a) set(a, false); });
+    window.addEventListener('blur', function () { state = {}; aimLatch = false; aimT0 = 0; });
     canvas.addEventListener('mousedown', function (e) {
       if (RP.touch && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
       if (!I.locked && !RP.G.paused && !RP.test) { canvas.requestPointerLock && canvas.requestPointerLock(); }
-      if (e.button === 0) set('fire', true); if (e.button === 2) set('aim', true); if (e.button === 1) set('camera', true);
+      if (e.button === 0) set('fire', true); if (e.button === 2) aimDown(); if (e.button === 1) set('camera', true);
       I.lastDevice = 'kbm';
     });
-    window.addEventListener('mouseup', function (e) { if (e.button === 0) set('fire', false); if (e.button === 2) set('aim', false); if (e.button === 1) set('camera', false); });
+    window.addEventListener('mouseup', function (e) { if (e.button === 0) set('fire', false); if (e.button === 2) aimUp(); if (e.button === 1) set('camera', false); });
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     window.addEventListener('mousemove', function (e) { if (I.locked || RP.test) { I.mouseDX += e.movementX || 0; I.mouseDY += e.movementY || 0; } });
     window.addEventListener('wheel', function (e) { I.wheelDelta += Math.sign(e.deltaY); }, { passive: true });
-    document.addEventListener('pointerlockchange', function () { I.locked = document.pointerLockElement === canvas; if (!I.locked && !RP.G.paused && RP.G.running && !RP.test) RP.emit('wantPause'); });
+    document.addEventListener('pointerlockchange', function () { I.locked = document.pointerLockElement === canvas; if (!I.locked) I.unlatchAim(); if (!I.locked && !RP.G.paused && RP.G.running && !RP.test) RP.emit('wantPause'); });
     if (RP.touch) initTouch();
   };
 
@@ -65,7 +72,7 @@
           if (b.hasAttribute('data-toggle')) { touch.btn[act] = !touch.btn[act]; b.classList.toggle('on', !!touch.btn[act]); }
           else { touch.btn[act] = t.identifier + 1; b.classList.add('on'); }
           // the fire button also looks: drag while firing
-          if (act === 'fire' || act === 'aimfire') touch.look = { id: t.identifier, x: t.clientX, y: t.clientY };
+          if (act === 'fire' || act === 'aimfire') { touch.look = { id: t.identifier, x: t.clientX, y: t.clientY }; if (RP.haptic) RP.haptic('tick'); }
           continue;
         }
         if (t.clientX < window.innerWidth * 0.42 && !touch.stick) {

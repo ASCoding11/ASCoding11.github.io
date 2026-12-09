@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My replays</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#05081a">
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español for the whole Back Room (see README) -->
+<!-- The list itself (and where clips are kept) is in replay.js: BackRoomReplay.mountList(). See README. -->
+<script src="/e63334287a3deaa3/replay.js" defer></script>
+<style>
+/* My replays: the clips Slipstream, Boostball and Driftfall made on this device, in the same dark look as the clip panel. */
+*{box-sizing:border-box}
+html{background:#05081a;color-scheme:dark}
+body{margin:0;min-height:100vh;background:radial-gradient(110% 60% at 50% -8%,#13214a 0%,#05081a 62%) no-repeat,#05081a;color:#fff;font:500 15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:880px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(32px + env(safe-area-inset-bottom,0px))}
+.back{display:inline-block;color:#7dffa8;text-decoration:none;font-weight:700;margin-bottom:14px}
+h1{margin:0 0 10px;font:800 28px/1.15 system-ui,-apple-system,"Segoe UI",sans-serif}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/e63334287a3deaa3/">← Games</a>
+  <h1>🎬 <span id="h">My replays</span></h1>
+  <div id="list"></div>
+</main>
+<script>
+// Spanish heading, then the list (replay.js is deferred, so wait for the page to finish loading it).
+addEventListener('DOMContentLoaded',function(){
+  var es=window.BackRoomLang&&BackRoomLang.get&&BackRoomLang.get()==='es';
+  if(es){document.getElementById('h').textContent='Mis repeticiones';document.querySelector('.back').textContent='← Juegos';document.title='Mis repeticiones'}
+  if(window.BackRoomReplay)BackRoomReplay.mountList(document.getElementById('list'));
+});
+</script>
+</body>
+</html>

@@ -370,22 +370,30 @@
   };
   W.navOk = function (x, z) { var c = W.navCell(x, z); return c >= 0 && W.nav.ok[c] === 1; };
   // nearest walkable cell (spiral search)
-  W.navSnap = function (x, z, maxR) {
+  // With `y` (the walker's height), only a cell it can walk straight to counts: someone standing in a terrace's corner,
+  // too near the balustrade for their own cell to count, used to be given the cell on the far side of it and walked
+  // into the balustrade for good.
+  function reachable(x, z, y, c) {
+    var b = cellPt(c), n = Math.max(1, Math.ceil(Math.hypot(b.x - x, b.z - z) / 0.25));
+    for (var i = 1; i <= n; i++) if (W.blocked(x + (b.x - x) * i / n, y + 0.3, z + (b.z - z) * i / n, 0.22, 1.2)) return false;
+    return true;
+  }
+  W.navSnap = function (x, z, maxR, y) {
     var N = W.nav, c = W.navCell(x, z);
     if (c >= 0 && N.ok[c]) return c;
     var ci = Math.floor((x - N.x0) / N.cell), cj = Math.floor((z - N.z0) / N.cell);
     for (var r = 1; r <= (maxR || 6); r++) for (var dj = -r; dj <= r; dj++) for (var di = -r; di <= r; di++) {
       if (Math.abs(di) !== r && Math.abs(dj) !== r) continue;
       var i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= N.nx || j >= N.nz) continue;
-      if (N.ok[j * N.nx + i]) return j * N.nx + i;
+      if (N.ok[j * N.nx + i] && (y == null || reachable(x, z, y, j * N.nx + i))) return j * N.nx + i;
     }
-    return -1;
+    return y == null ? -1 : W.navSnap(x, z, maxR);
   };
   // A* on the grid; returns [{x,z,y}, ...] smoothed with line-of-walk checks, or null
   var heap = [], gScore = null, came = null, closedS = null, stampA = 0;
-  W.path = function (ax, az, bx, bz, maxNodes) {
+  W.path = function (ax, az, bx, bz, maxNodes, ay) {
     var N = W.nav; if (!N) return null;
-    var s = W.navSnap(ax, az, 4), g = W.navSnap(bx, bz, 8);
+    var s = W.navSnap(ax, az, 4, ay), g = W.navSnap(bx, bz, 8);
     if (s < 0 || g < 0) return null;
     var n = N.nx * N.nz;
     if (!gScore || gScore.length !== n) { gScore = new Float32Array(n); came = new Int32Array(n); closedS = new Uint32Array(n); }
@@ -425,6 +433,7 @@
       if (!walkLine(cells[last], cells[i])) { last = i - 1; out.push(cellPt(cells[last])); }
     }
     out.push(cellPt(cells[cells.length - 1]));
+    out.snapped = s !== W.navCell(ax, az);   // the walker's own cell was too near a wall: walk to out[0] first (it was skipped, and the walk from where they stood to out[1] could cut through the end of a balustrade)
     return out;
   };
   // a rise between neighbouring cells is fine on stairs (several small steps in a metre) but not at a ledge the walker
@@ -488,6 +497,7 @@
           var gy = W.nav.h[W.navCell(x, z)];
           var hgt = b.y1 - gy;
           if (hgt < 0.85) continue;
+          if (W.blocked(x, gy + 0.1, z, TUN.radius, 1.5)) continue;   // a bollard, post or crate stands on the spot
           var p = { x: x, z: z, y: gy, dx: nd.x, dz: nd.z, low: hgt < 1.5, edge: i === 0 || i === n, box: b, taken: null };
           W.coverPts.push(p);
           var k = Math.floor(x / 16) + ',' + Math.floor(z / 16); (W.coverGrid[k] = W.coverGrid[k] || []).push(p);

@@ -12,6 +12,8 @@
  *   otherwise                          -> hit: damage by weapon, cut and body part
  * Online, the attacker's browser spots the contact and the victim's browser resolves it, so a block is judged on the
  * blocker's own screen (see net.js). Both sides play the matching animation: the guard snaps to the incoming blade.
+ * A weapon held on guard is in the sweep too, in front of the body, so a blocked blade stops where it meets it (and
+ * the sparks fly there) rather than at the body behind it; whether it is a block is still decided as above.
  */
 (function () {
   'use strict';
@@ -19,6 +21,7 @@
   const C = HK.Combat = {};
   const V = () => new THREE.Vector3();
   const s0 = V(), s1 = V(), _p = V(), _d = V(), _v = V(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _y = new THREE.Vector3(0, 1, 0), _x = V(), _z = V();
+  const _g0 = V(), _g1 = V(), _gp = V();
 
   C.setAct = function (c, type, o) {
     c.act = Object.assign({ type, t: 0, seq: ++c.actSeq, t0: HK.now() }, o || {});
@@ -58,7 +61,8 @@
     if (c.act.type !== 'idle' || !c.item) return;
     const d = HK.ITEMS[c.item];
     if (d.kind !== 'weapon') return;
-    C.setAct(c, 'throw', { clip: 'throw', w: 0.3, r: 0.14, rc: 0.3, from: new Float64Array(c.up), thrown: false });
+    // (a spear like a javelin: its own clip)
+    C.setAct(c, 'throw', { clip: d.cls === 'spear' ? 'throwS' : 'throw', w: 0.3, r: 0.14, rc: 0.3, from: new Float64Array(c.up), thrown: false });
     c.stamina = Math.max(0, c.stamina - 10); c.stamT = T.STAM_DELAY;
   };
   // bow: hold attack to draw, let go to loose
@@ -83,7 +87,9 @@
   // ------------------------------------------------------------------ every step
   C.tick = function (c, dt) {
     const a = c.act;
-    a.t += dt;
+    // a blade that has just cut into someone drags for a moment before it carries on through (a.bite: for how much
+    // longer; see C.outcome)
+    if (a.bite > 0) { a.bite -= dt; a.t += dt * BITE_RATE; } else a.t += dt;
     if (c.queuedT > 0) { c.queuedT -= dt; if (c.queuedT <= 0) c.queued = 0; }
     switch (a.type) {
       case 'attack': {
@@ -122,6 +128,19 @@
   };
 
   // ------------------------------------------------------------------ the sweep: does the blade pass through anyone?
+  // What of a weapon can take a blow on guard (metres along it from the hand): the hilt and the hands on it and the
+  // blade, the whole of an axe's haft or a spear's shaft, a bow's stave; with a little to spare, so a blow that comes
+  // in at the hands is taken on the hilt. Fists guard with the forearms, which are hit boxes anyway.
+  const GSEG = { knife: [-0.06, 0.31], sword: [-0.08, 0.94], axe: [-0.3, 0.6], spear: [-0.6, 1.45], bow: [-0.6, 0.6] };
+  // (a blow taken on the weapon counts as one on the hands that hold it, should the guard be down by the time it is
+  // judged: online, the attacker's screen sees the guard a moment late)
+  const GCAP = [null, null, 0, 'arm'];
+  function guardSeg(t) {
+    const g = t.item && GSEG[Rig.clsOf(t.item)], wp = t.wp;
+    if (!g || !wp.fresh) return false;
+    _g0.copy(wp.pos).addScaledVector(wp.dir, g[0] + (wp.sl || 0)); _g1.copy(wp.pos).addScaledVector(wp.dir, g[1] + (wp.sl || 0));
+    return true;
+  }
   function sweep(c, chars, animals) {
     const a = c.act, wp = c.wp, def = Rig.defOf(c.item), rad = def.b[2];
     const travel = Math.max(wp.b1.distanceTo(wp.pb1), wp.b0.distanceTo(wp.pb0));
@@ -145,11 +164,21 @@
           if (dx * dx + dz * dz > 16 || Math.abs(t.pos.y - c.pos.y) > 3.5) continue;
           const caps = t.caps;
           let best = null, bd = 1e9;
-          for (let q = 0; q < caps.length; q++) {
-            const cp = caps[q], rr = rad + cp[2], d2 = HK.segSegDist2(s0, s1, cp[0], cp[1]);
-            if (d2 < rr * rr && d2 < bd) { bd = d2; best = cp; _p.copy(s0).lerp(s1, HK.segS); }
+          // a weapon held up on guard, facing the blow: the blade meets it before the body (where the two cross); and
+          // a blade that has reached the body with the guard right beside it (the hit boxes are generous: an axe's
+          // reaches 30 cm round the spine) is taken to have met the guard on the way
+          const gd = t.isChar && t.act.type === 'guard' && guardSeg(t) && frontOf(t, c.pos.x, c.pos.z);
+          let g2 = 1e9, gs = 0, gt = 0, met = false;
+          if (gd) { g2 = HK.segSegDist2(s0, s1, _g0, _g1); gs = HK.segS; gt = HK.segT; if (g2 < (rad + 0.05) * (rad + 0.05)) { best = GCAP; met = true; } }
+          if (!best) {
+            for (let q = 0; q < caps.length; q++) {
+              const cp = caps[q], rr = rad + cp[2], d2 = HK.segSegDist2(s0, s1, cp[0], cp[1]);
+              if (d2 < rr * rr && d2 < bd) { bd = d2; best = cp; _p.copy(s0).lerp(s1, HK.segS); }
+            }
+            met = !!best && g2 < (rad + 0.15) * (rad + 0.15);
           }
           if (!best) continue;
+          if (met) { _p.copy(s0).lerp(s1, gs); _gp.copy(_g0).lerp(_g1, gt); _p.lerp(_gp, 0.5); }
           a.hit.push(t.id);
           const info = Rig.CLIP_INFO[a.clip];
           let dmg = def.dmg * info.dm * (a.heavy ? 1.25 : 1) * (Rig.PART_MULT[best[3]] || 1) * (a.hit.length > 1 ? 0.6 : 1);
@@ -176,6 +205,14 @@
   // ------------------------------------------------------------------ a contact: who decides, and what each side does
   C.claim = function (att, tgt, cl) {
     const M = HK.Match;
+    // (where it struck, as seen from the one hit: across them to their right, up from their feet and ahead of them, and
+    // the way it was going the same way, so the browser that decides the hit can find the spot on its own view of them,
+    // which is a moment on from ours, for the wound it leaves: rig.js)
+    if (tgt.isChar) {
+      const s = Math.sin(tgt.yaw), k = Math.cos(tgt.yaw), rx = cl.px - tgt.pos.x, rz = cl.pz - tgt.pos.z, r = HK.r2;
+      cl.rl = [r(s * rz - k * rx), r(cl.py - tgt.pos.y), r(s * rx + k * rz)];
+      cl.rd = [r(s * (cl.dz || 0) - k * (cl.dx || 0)), r(cl.dy || 0), r(s * (cl.dx || 0) + k * (cl.dz || 0))];
+    }
     if (tgt.owned) {
       const out = C.resolve(tgt, cl);
       C.outcome(att, cl, out);
@@ -188,11 +225,27 @@
       C.outcome(att, cl, pred);
       if (pred === 'hit') HK.emit('fx', 'blood', cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
       else HK.emit('fx', 'spark', cl.px, cl.py, cl.pz);
+      if (pred === 'hit' && cl.kind === 'arrow') Rig.lodge(tgt, cl.seq + ':' + cl.tid, cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
+      // (and the wound it leaves, where we see it go in, until their browser says where: net.js)
+      if (pred === 'hit' && tgt.isChar) Rig.wound(tgt, cl.aid + ':' + cl.seq + ':' + cl.tid, Rig.woundAt(tgt, cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz), Rig.woundKind(cl.kind, cl.w, cl.heavy));
       M.sendClaim(cl);
     }
   };
   // how long a hit stops you: a jab barely, an axe properly (so quick weapons can't lock someone down)
   const FLINCH = { fist: 0.14, knife: 0.16, sword: 0.28, axe: 0.34, spear: 0.28, bow: 0.2, wolf: 0.2, boar: 0.5, hound: 0.24 };
+  // A blow that lands jolts them (rig.js): knocked the way the blade was going (dx, dz) and back, or forward if it came
+  // from behind (ax, az: from them toward the attacker); harder for more damage (flinchA), taken most by the part it hit
+  // (flinchP: 1 the head, 2 an arm, 3 a leg) and a little longer for a heavy blow (flinchR: how fast flinchK runs down).
+  // The flash (flashK, body.js's B.hit) is fainter for a light blow: a jab only brightens them a little.
+  // Only the look: nothing else reads these.
+  const FL_PART = { head: 1, arm: 2, leg: 3 };
+  C.jolt = function (v, dx, dz, ax, az, dmg, part, heavy) {
+    const lat = dx != null && dz != null ? dz * Math.sin(v.yaw) - dx * Math.cos(v.yaw) : 0, al = Math.hypot(ax, az) || 1;
+    v.flinchK = 1; v.flashK = dmg != null ? clamp(0.5 + dmg / 40, 0.6, 1) : 1;
+    v.flinchSide = Math.abs(lat) > 0.25 ? (lat > 0 ? -1 : 1) : (Math.random() < 0.5 ? 1 : -1);
+    v.flinchF = (Math.sin(v.yaw) * ax + Math.cos(v.yaw) * az) / al > -0.25 ? 1 : -1;
+    v.flinchA = dmg != null ? clamp(0.45 + dmg / 40, 0.55, 1.5) : 1; v.flinchP = FL_PART[part] || 0; v.flinchR = heavy ? 3.2 : 4.2;
+  };
   const frontOf = (v, ax, az) => Math.abs(HK.angDiff(Math.atan2(ax - v.pos.x, az - v.pos.z), v.yaw)) < T.BLOCK_ARC;
   C.predict = function (v, cl) {
     if (v.isChar && v.act.type === 'guard' && (cl.kind === 'melee' || cl.kind === 'bite') && frontOf(v, cl.ax, cl.az)) return 'block';
@@ -213,25 +266,38 @@
       } else if (a.type === 'attack' && cl.kind === 'melee' && a.t > a.w - 0.1 && a.t < a.w + a.r + 0.06) out = 'clash';
     }
     const ax = cl.ax - v.pos.x, az = cl.az - v.pos.z, al = Math.hypot(ax, az) || 1;
+    if (out === 'hit') {
+      // the wound it leaves, where it went in on them as they are here (from where it struck, as seen from them: claim)
+      // and sent with the result, so every browser puts it in the same place (rig.js, net.js)
+      const wk = Rig.woundKind(cl.kind, cl.w, cl.heavy);
+      if (wk) {
+        let px = cl.px, py = cl.py, pz = cl.pz, dx = cl.dx, dy = cl.dy, dz = cl.dz;
+        if (cl.rl) {
+          const s = Math.sin(v.yaw), k = Math.cos(v.yaw), l = cl.rl, d = cl.rd || [0, 0, 0];
+          px = v.pos.x - k * l[0] + s * l[2]; py = v.pos.y + l[1]; pz = v.pos.z + s * l[0] + k * l[2];
+          dx = s * d[2] - k * d[0]; dy = d[1]; dz = s * d[0] + k * d[2];
+        }
+        const rec = Rig.woundAt(v, px, py, pz, dx, dy, dz);
+        if (rec) { Rig.wound(v, cl.aid + ':' + cl.seq + ':' + cl.tid, rec, wk); cl.wr = rec.concat(wk); }
+      }
+    }
     if (out === 'hit' || out === 'break') {
       const dmg = out === 'break' ? cl.dmg * 0.35 : cl.dmg;
       if (out === 'break') { v.stamina = 0; v.stamT = T.STAM_DELAY * 1.5; }
       v.hurt(dmg, cl);
+      // (an arrow stays in them where it went in: rig.js)
+      if (out === 'hit' && cl.kind === 'arrow') Rig.lodge(v, cl.seq + ':' + cl.tid, cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
       if (v.alive) {
         if (out === 'break') C.setAct(v, 'stagger', { dur: T.STAGGER });
         else C.setAct(v, 'flinch', { dur: (FLINCH[cl.w] || T.FLINCH) + (cl.heavy ? 0.08 : 0) });
-        // knocked the way the blade was going, and forward if it came from behind
-        const lat = cl.dx != null ? cl.dz * Math.sin(v.yaw) - cl.dx * Math.cos(v.yaw) : 0;
-        v.flinchK = 1; v.flinchSide = Math.abs(lat) > 0.25 ? (lat > 0 ? -1 : 1) : (Math.random() < 0.5 ? 1 : -1); v.flashK = 1;
-        v.flinchF = (Math.sin(v.yaw) * ax + Math.cos(v.yaw) * az) / al > -0.25 ? 1 : -1;
+        C.jolt(v, cl.dx, cl.dz, ax, az, dmg, cl.part, cl.heavy);
         const kb = cl.kind === 'arrow' ? 0.8 : cl.heavy ? 3.6 : 2.2;
         v.vel.x -= ax / al * kb; v.vel.z -= az / al * kb;
       }
       HK.emit('fx', out === 'break' ? 'spark' : 'blood', cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
       if (out === 'hit') HK.emit('sfx', 'hit', cl.px, cl.py, cl.pz);
     } else if (out === 'block' || out === 'parry') {
-      // the guard snaps to where the blade came in
-      v.kick.set(cl.px - v.wp.pos.x, cl.py - v.wp.pos.y, cl.pz - v.wp.pos.z).multiplyScalar(0.55); v.kickK = 1;
+      C.guardKick(v, cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz, out === 'parry');
       if (out === 'parry') { v.riposteT = 1.1; v.stamina = Math.min(v.maxStamina(), v.stamina + 10); }
       else { v.vel.x -= ax / al * 1.1; v.vel.z -= az / al * 1.1; }
       HK.emit('fx', out === 'parry' ? 'bigspark' : 'spark', cl.px, cl.py, cl.pz);
@@ -246,11 +312,29 @@
     }
     return out;
   };
+  // The guard takes the blow: knocked on the way the blade was going (a block), or beating out against it (a parry),
+  // and if the blade got past it to the body, across to where it came in; only sideways to the weapon, so a sword
+  // doesn't slide up or down its own length to get there. (net.js does the same for someone else's guard.)
+  C.guardKick = function (v, px, py, pz, dx, dy, dz, parry) {
+    const wp = v.wp, k = v.kick, f = parry ? -0.04 : 0.07;
+    k.set(px - wp.pos.x, py - wp.pos.y, pz - wp.pos.z);
+    k.addScaledVector(wp.dir, -k.dot(wp.dir)).multiplyScalar(0.55);
+    if (k.lengthSq() > 0.0484) k.setLength(0.22);
+    k.x += (dx || 0) * f; k.y += (dy || 0) * f; k.z += (dz || 0) * f;
+    v.kickK = 1;
+  };
+  // A blow that lands doesn't sail on through as if through air: the swing drags for an instant where it meets them
+  // (seconds of the swing's own time, which runs at BITE_RATE meanwhile): longest for the axe, a moment for a punch.
+  // Only the swing's own browser sees it; others see the swing at its usual pace.
+  const BITE = { fist: 0.03, item: 0.03, knife: 0.045, sword: 0.07, axe: 0.09, spear: 0.06, bow: 0.04 }, BITE_RATE = 0.25;
   // What the attacker does once the contact is decided.
   C.outcome = function (att, cl, out) {
     const mine = att.isLocal;
     if (att.isAnimal) { HK.AI.biteOutcome(att, out); return; }
-    if (out === 'hit' || out === 'break') { if (mine) { HK.emit('hitmark', out, cl.part); HK.Match.hitstop(T.HITSTOP); } }
+    if (out === 'hit' || out === 'break') {
+      if (mine) { HK.emit('hitmark', out, cl.part); HK.Match.hitstop(T.HITSTOP); }
+      if (cl.kind === 'melee' && att.act.type === 'attack' && att.act.seq === cl.seq) att.act.bite = BITE[Rig.clsOf(att.item)] || 0.05;
+    }
     else if (out === 'block') { if (cl.kind === 'melee') C.recoil(att, T.RECOIL); if (mine) HK.emit('combat', 'blocked'); }
     else if (out === 'parry') { if (cl.kind === 'melee') { C.recoil(att, T.STAGGER, true); } if (mine) HK.emit('combat', 'parried'); }
     else if (out === 'clash') { if (cl.kind === 'melee') { C.recoil(att, T.CLASH_RECOIL); att.stamina = Math.max(0, att.stamina - 8); } if (mine) HK.emit('combat', 'clash'); }
@@ -272,7 +356,7 @@
       for (let i = 0; i < from.length; i++) to[i] = from[i] + (cl.W[i] - from[i]) * (0.3 + 0.2 * u);
     }
     to[1] -= 0.06; to[7] -= 0.08;
-    if (stagger) { C.setAct(c, 'recoil', { dur, from, to, stag: 1 }); c.flinchK = 1; c.flinchSide = 1; }
+    if (stagger) { C.setAct(c, 'recoil', { dur, from, to, stag: 1 }); c.flinchK = 1; c.flinchSide = 1; c.flinchF = 1; c.flinchA = 1; c.flinchP = 0; c.flinchR = 4.2; }
     else C.setAct(c, 'recoil', { dur, from, to });
     c.queued = 0;
   };
