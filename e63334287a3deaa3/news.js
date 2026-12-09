@@ -1702,14 +1702,22 @@
       return m ? m[1] : '';
     }
     // The phone page's game tiles are buttons, not links: <button class="tile" data-path="BASE<folder>/"> with the
-    // name in <strong>.
+    // name in <strong>, except a daily puzzle's tile (in a .pz grid), which has its tagline there and its name under
+    // it. Either way, not the "En inglés" tag lang.js adds to an English-only game's name in Spanish. The Daily
+    // Puzzles tile (.pz-all) opens the list of puzzles, so like All puzzles on the Back Room page it isn't a game.
+    function tileName(b) {
+      if (b.classList.contains('pz-all')) return '';
+      var x = b.closest('.pz') ? b.querySelector('.t > span') : b.querySelector('strong'), s = '';
+      if (x) for (var n = x.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) s += n.nodeValue;
+      return s.trim();
+    }
     function tileOf(nm) {
       nm = String(nm).trim();
       var slug = nm.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''), out = '';
       if (!nm) return '';
       document.querySelectorAll('.tile[data-path^="' + BASE + '"]').forEach(function (b) {
-        var d = b.getAttribute('data-path').slice(BASE.length).replace(/\/$/, ''), s = b.querySelector('strong');
-        if (!out && /^[a-z0-9-]{1,40}$/.test(d) && (d === slug || (s && s.textContent.trim() === nm))) out = d;
+        var d = b.getAttribute('data-path').slice(BASE.length).replace(/\/$/, '');
+        if (!out && /^[a-z0-9-]{1,40}$/.test(d) && (d === slug || tileName(b) === nm)) out = d;
       });
       return out;
     }
@@ -1718,8 +1726,8 @@
     function cardName(d, nm) {
       var a = document.querySelector('a[aria-label^="Open "][href="' + BASE + d + '/"]');
       if (a) return a.getAttribute('aria-label').slice(5).trim() || nm;
-      var t = document.querySelector('.tile[data-path="' + BASE + d + '/"] strong');
-      return (t && t.textContent.trim()) || nm;
+      var t = document.querySelector('.tile[data-path="' + BASE + d + '/"]');
+      return (t && tileName(t)) || nm;
     }
     // The names on this page's game cards and tiles, for spotting a game named in a title.
     var cardNames = null;
@@ -1728,7 +1736,7 @@
       cardNames = [];
       var add = function (nm) { nm = (nm || '').trim(); if (nm && cardNames.indexOf(nm) < 0) cardNames.push(nm); };
       document.querySelectorAll('a[aria-label^="Open "][href^="' + BASE + '"]').forEach(function (a) { add(a.getAttribute('aria-label').slice(5)); });
-      document.querySelectorAll('.tile[data-path^="' + BASE + '"] strong').forEach(function (x) { add(x.textContent); });
+      document.querySelectorAll('.tile[data-path^="' + BASE + '"]').forEach(function (b) { add(tileName(b)); });
       return cardNames;
     }
     function namesAt(t, nm) {
