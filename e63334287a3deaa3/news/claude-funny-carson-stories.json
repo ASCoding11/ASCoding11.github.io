@@ -1,0 +1,31 @@
+{
+  "kind": "feature",
+  "title": "Six new stories",
+  "tags": [
+    "Flood Crew",
+    "Leaf Sweep"
+  ],
+  "items": [
+    "Flood Crew: three new stories of four jobs each, on their own tabs on the job board once Marlow Row has a star.",
+    "Spring Tide: a harbour town where the tide decides when water can leave. Drop in flood boards, shut the sluice and pump while the sea is out.",
+    "The Big Thaw: break frozen drains with an ice bar, shovel the snow and shut off pipes before they burst, in a hill village.",
+    "Night Shift: a city at night in the rain. Lift the manholes, bung the gullies when the sewer pushes back and reset a tripped breaker.",
+    "Leaf Sweep: three new stories, each with its own save. Clear the Front Yard, then press Stories on the title screen to pick one.",
+    "Gull Point: a lighthouse garden where gusts of wind move the leaves too. Put up hurdles to steer them.",
+    "Millbrook: an old mill's water garden. Push leaves into the brook and empty the nets they float down to.",
+    "Lantern Night: shake the trees, tip the stall awnings and use a leaf vacuum while a village gets ready for its lantern walk."
+  ],
+  "es": {
+    "Six new stories": "Seis historias nuevas",
+    "Flood Crew": "Flood Crew",
+    "Leaf Sweep": "Leaf Sweep",
+    "Flood Crew: three new stories of four jobs each, on their own tabs on the job board once Marlow Row has a star.": "Flood Crew: tres historias nuevas de cuatro trabajos cada una, en sus propias pestañas del tablón de trabajos cuando Marlow Row tenga una estrella.",
+    "Spring Tide: a harbour town where the tide decides when water can leave. Drop in flood boards, shut the sluice and pump while the sea is out.": "Marea viva: un pueblo de puerto donde la marea decide cuándo puede salir el agua. Pon las tablas contra la inundación, cierra la compuerta y bombea mientras el mar está bajo.",
+    "The Big Thaw: break frozen drains with an ice bar, shovel the snow and shut off pipes before they burst, in a hill village.": "El Gran Deshielo: rompe los desagües congelados con una barra para hielo, quita la nieve con la pala y cierra las tuberías antes de que revienten, en un pueblo de montaña.",
+    "Night Shift: a city at night in the rain. Lift the manholes, bung the gullies when the sewer pushes back and reset a tripped breaker.": "Turno noche: una ciudad de noche bajo la lluvia. Levanta las tapas de alcantarilla, tapona los sumideros cuando el alcantarillado empuja hacia arriba y rearma un interruptor que saltó.",
+    "Leaf Sweep: three new stories, each with its own save. Clear the Front Yard, then press Stories on the title screen to pick one.": "Leaf Sweep: tres historias nuevas, cada una con su propia partida. Limpia el Jardín Delantero y luego pulsa Historias en la pantalla de inicio para elegir una.",
+    "Gull Point: a lighthouse garden where gusts of wind move the leaves too. Put up hurdles to steer them.": "Gull Point: el jardín de un faro donde las ráfagas de viento también mueven las hojas. Pon vallas para desviarlas.",
+    "Millbrook: an old mill's water garden. Push leaves into the brook and empty the nets they float down to.": "Arroyo del Molino: el jardín de agua de un viejo molino. Empuja las hojas al arroyo y vacía las redes adonde las lleva la corriente.",
+    "Lantern Night: shake the trees, tip the stall awnings and use a leaf vacuum while a village gets ready for its lantern walk.": "Noche de faroles: sacude los árboles, inclina los toldos de los puestos y usa una aspiradora de hojas mientras un pueblo se prepara para su desfile de faroles."
+  }
+}
