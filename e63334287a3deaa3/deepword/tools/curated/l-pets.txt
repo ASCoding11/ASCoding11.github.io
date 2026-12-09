@@ -4,27 +4,278 @@ list: pets
 #   85 | Name an animal people keep as a pet
 # One answer per line, in any spelling the list accepts (node tools/curate.js show pets prints them).
 # Then: node tools/curate.js check pets
+# The list has no data part: it only knows what was typed in by hand, so the [add] section below is long. A breed
+# or a colour of a pet is a spelling of that pet (a golden retriever is "dog", a tabby is "cat"); a different
+# species that people keep is an answer of its own (leopard gecko beside gecko, as the hand-written list has it).
+# l-pets@85.txt takes the pet rock and the tamagotchi out of the question: neither is an animal.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# A pupil with 30 seconds thinks of the pets at home first, then the pet shop, then the farm.
+dog
+cat
+fish
+--- 3
+hamster
+rabbit
+goldfish
+bird
+turtle
+guinea pig
+snake
+--- 10
+parrot
+horse
+lizard
+mouse
+parakeet
+hedgehog
+ferret
+gerbil
+frog
+rat
+bearded dragon
+chinchilla
+tortoise
+hermit crab
+gecko
+pig
+chicken
+tarantula
+iguana
+pony
+--- 30
+# From here on every answer scores 70: still things an ordinary player knows and might type.
+cockatiel
+spider
+goat
+duck
+betta fish
+canary
+leopard gecko
+ball python
+cow
+chameleon
+corn snake
+sheep
+donkey
+llama
+alpaca
+cockatoo
+macaw
+fennec fox
+monkey
+lovebird
+finch
+koi
+guppy
+snail
+ant farm
+python
+toad
+newt
+salamander
+crab
+pigeon
+dove
+red eared slider
+box turtle
+terrapin
+boa
+skunk
+fox
+raccoon
+scorpion
+clownfish
+angelfish
+tree frog
+goose
+turkey
+praying mantis
+silkworm
+mule
+prairie dog
+african grey
+seahorse
+tetra
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "unusual" pet everyone has seen a video of: it feels deep, but lots of players reach for it.
+axolotl
+sugar glider
+capybara
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real pets a keen player could think of, that hardly anyone says.
+degu
+triops
+stick insect
+sea monkeys
+crested gecko
+madagascar hissing cockroach
+pacman frog
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# (every hand-written answer of weight 3 to 5 in this list is an everyday pet and is on the said list above)
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# The catch-alls people type: "fish" was a spelling of goldfish; it is an answer of its own now (see [drop]).
+Fish|tropical fish|aquarium fish
+Bird|birdie
+Spider|jumping spider
+# Other names for the everyday pets
+dog|doggy|doggie|doggo|pup|pooch|hound|mutt|mongrel|canine|lap dog
+cat|kitty|kitty cat|kittycat|house cat|housecat|domestic cat|moggy|moggie|tomcat|tom cat|feline
+rabbit|bunny rabbit|lop|lop eared rabbit|holland lop|mini lop|lionhead|lionhead rabbit|netherland dwarf|dwarf rabbit|rex rabbit|flemish giant
+hamster|dwarf hamster|syrian hamster|golden hamster|teddy bear hamster|robo hamster|roborovski hamster|winter white hamster|chinese hamster
+guinea pig|cavy
+mouse|mice|fancy mouse|spiny mouse
+rat|fancy rat|dumbo rat
+hedgehog|pygmy hedgehog|african pygmy hedgehog
+gerbil|mongolian gerbil
+horse|mare|stallion|foal|colt|filly|mini horse|miniature horse|clydesdale|arabian horse|thoroughbred|quarter horse|appaloosa|mustang
+pony|shetland pony|welsh pony
+pig|piglet|pot bellied pig|potbellied pig|micro pig|teacup pig|hog
+cow|calf|heifer|highland cow
+goat|pygmy goat|nigerian dwarf goat|billy goat|nanny goat
+sheep|lamb|ewe
+chicken|hen|rooster|chick|bantam|silkie
+duck|duckling
+donkey|burro|mini donkey|miniature donkey
+# Dog breeds: all of them are "dog"
+dog|golden retriever|labrador|lab|labrador retriever|black lab|chocolate lab|yellow lab|retriever|german shepherd|poodle|toy poodle|bulldog|french bulldog|frenchie|english bulldog|beagle|chihuahua|pug|husky|siberian husky|malamute|alaskan malamute|dachshund|wiener dog|sausage dog
+dog|lurcher|border terrier|staffie|corgi|welsh corgi|shih tzu|yorkie|yorkshire terrier|rottweiler|boxer|border collie|collie|sheltie|great dane|pitbull|pit bull|staffy|staffordshire bull terrier|bull terrier|goldendoodle|labradoodle|cockapoo|cavapoo|maltipoo|bernedoodle
+dog|cocker spaniel|springer spaniel|spaniel|cavalier king charles spaniel|king charles spaniel|terrier|jack russell|jack russell terrier|west highland terrier|westie|scottish terrier|boston terrier|airedale|maltese|pomeranian|dalmatian|greyhound|italian greyhound|whippet
+dog|doberman|doberman pinscher|bernese mountain dog|saint bernard|st bernard|newfoundland|great pyrenees|mastiff|schnauzer|miniature schnauzer|shiba inu|akita|samoyed|chow chow|shar pei|basset hound|bloodhound|australian shepherd|havanese|bichon frise|papillon|weimaraner|vizsla|irish setter|basenji|cane corso|belgian malinois|lhasa apso|pekingese|afghan hound
+# Cat breeds and coats: all of them are "cat"
+cat|siamese|siamese cat|persian|persian cat|maine coon|ragdoll|sphynx|sphynx cat|sphinx cat|hairless cat|bengal|bengal cat|british shorthair|american shorthair|scottish fold|russian blue|abyssinian|himalayan|burmese cat|birman|norwegian forest cat|exotic shorthair|devon rex|cornish rex|munchkin cat|savannah cat|manx|turkish van
+cat|tabby|tabby cat|calico|calico cat|tuxedo cat|tortoiseshell cat|ginger cat|orange cat|black cat
+# Birds
+budgie|budgies
+macaw|scarlet macaw|blue and gold macaw|blue and yellow macaw|hyacinth macaw|green winged macaw
+cockatoo|umbrella cockatoo|sulphur crested cockatoo|moluccan cockatoo|galah
+finch|zebra finch|gouldian finch|society finch
+African grey|african grey parrot|african gray|african gray parrot|grey parrot|gray parrot
+Conure|sun conure|green cheek conure|green cheeked conure
+Amazon parrot
+Quaker parrot|quaker parakeet|monk parakeet
+Parrotlet
+Lorikeet|rainbow lorikeet
+Eclectus|eclectus parrot
+Myna|mynah|myna bird|mynah bird
+Goose|geese
+Turkey
+# Reptiles
+bearded dragon|beardie
+iguana|green iguana
+chameleon|veiled chameleon|panther chameleon|jacksons chameleon
+boa|rosy boa|sand boa|red tailed boa
+ball python|royal python
+Python|reticulated python|carpet python|blood python|green tree python
+Burmese python
+King snake|kingsnake|california kingsnake
+Milk snake
+Rat snake
+Garter snake
+Hognose snake|hognose|hog nosed snake|western hognose
+crested gecko|crestie
+Gargoyle gecko
+African fat-tailed gecko|fat tailed gecko|african fat tailed gecko
+Tokay gecko
+Day gecko|giant day gecko
+Frilled lizard|frilled dragon|frill necked lizard
+Anole|green anole|carolina anole
+Skink
+Blue-tongued skink|blue tongued skink|blue tongue skink|blue tongue lizard
+Tegu|argentine tegu
+Monitor lizard|monitor|savannah monitor|ackie monitor
+Uromastyx|uromastix
+Chinese water dragon|water dragon
+Red-eared slider|red eared slider|slider
+Box turtle
+Softshell turtle|soft shell turtle
+Mud turtle
+Yellow-bellied slider|yellow bellied slider
+Musk turtle
+Painted turtle
+Map turtle
+Terrapin
+Sulcata tortoise|sulcata|african spurred tortoise
+Russian tortoise
+Hermann's tortoise|hermanns tortoise
+Leopard tortoise
+Red-footed tortoise|red footed tortoise
+Greek tortoise
+# Amphibians
+frog|tadpole
+salamander|tiger salamander|fire salamander
+Toad
+Tree frog|treefrog|red eyed tree frog|whites tree frog|dumpy tree frog|green tree frog
+Pacman frog|pac man frog|horned frog
+Poison dart frog|dart frog|poison frog
+African clawed frog|clawed frog
+African dwarf frog|dwarf frog
+Fire-bellied toad|fire bellied toad
+# Fish
+goldfish|shubunkin|comet goldfish|fantail goldfish|fancy goldfish|oranda
+betta fish|beta|siamese fighting fish|fighting fish
+koi|koi fish|koi carp
+Guppy
+Tetra|neon tetra|cardinal tetra
+Angelfish
+Clownfish
+Molly|molly fish
+Platy|platy fish
+Swordtail
+Oscar|oscar fish
+Cichlid|chiclid
+Pleco|plecostomus|pleco fish
+Discus|discus fish
+Catfish|cory catfish|corydoras
+Loach|clown loach|kuhli loach
+Zebra danio|danio|zebrafish
+Gourami
+Pufferfish|puffer fish|puffer|pea puffer
+Seahorse
+Tang|blue tang|yellow tang
+Lionfish
+Piranha|pirahna
+Tiger barb|barb
+# Small and odd animals
+snail|giant african land snail|african land snail|land snail|giant snail|mystery snail|apple snail|nerite snail
+sea monkeys|brine shrimp
+Madagascar hissing cockroach|hissing cockroach|hissing roach|madagascan hissing cockroach|madagascar cockroach
+Scorpion|emperor scorpion
+Millipede|millepede|milipede|giant african millipede
+Praying mantis|mantis
+Leaf insect
+Isopod|isopods|pill bug|roly poly|rolly polly|woodlouse|woodlice
+Shrimp|cherry shrimp|ghost shrimp
+Crayfish|crawfish|crawdad
+Crab|fiddler crab
+Silkworm
+Beetle|stag beetle|rhinoceros beetle|rhino beetle|hercules beetle
+# Exotic pets that people really do keep (where the law allows)
+Fennec fox|fennec
+Fox
+Skunk
+Prairie dog
+Flying squirrel
+Chipmunk
+Raccoon
+Capybara
+Wallaby
+Kinkajou
+Serval
+Monkey|capuchin|capuchin monkey|marmoset|squirrel monkey|spider monkey
+Jird
+Mule
+# Left out on purpose (arguable, or wild animals that people do not keep as pets): squirrel, owl, peacock, wolf,
+# tiger, lion, bear, sloth, otter, bat, alligator, crocodile, shark, jellyfish, octopus, worm, ladybug.
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# "fish" was a spelling of goldfish: it is now the catch-all "Fish" (added above), so goldfish keeps its own place.
+goldfish|fish
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# Americans say parakeet, the British say budgie: show both.
+budgie|Budgie (parakeet)

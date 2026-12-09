@@ -4,27 +4,218 @@ list: hibernate
 #   81 | Name an animal that hibernates
 # One answer per line, in any spelling the list accepts (node tools/curate.js show hibernate prints them).
 # Then: node tools/curate.js check hibernate
+#
+# What counts: the everyday sense of "sleeps through the winter", as school units on hibernation teach it. True
+# hibernators (bats, ground squirrels, groundhogs, dormice), the winter sleepers (bears, skunks, raccoons), reptiles
+# that go dormant for the winter (brumation), frogs, toads and newts under mud or leaves, and insects and snails
+# that wait out the winter dormant (ladybugs, queen bumblebees and wasps, some butterflies, woolly bears).
+# Left out on purpose, because they stay active or migrate: honey bee (the hive keeps warm), tree squirrels by
+# name (red, grey, flying), beaver, opossum, deer, fox, rabbit, owl, penguin, moose, panda and the tropical bears,
+# honey badger, fruit and vampire bats, monarch butterfly (it migrates), crocodile, iguana, python, sea turtle,
+# Galapagos and sulcata tortoises, pika, gopher (pocket gophers stay awake; the word is ambiguous).
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a school-age player with 30 seconds says, most said first. Bears own the question; then the animals every
+# hibernation lesson shows (squirrel, groundhog, bat, chipmunk), with hedgehog high from the British players.
+bear
+squirrel
+groundhog
+--- 3
+bat
+hedgehog
+chipmunk
+frog
+polar bear
+snake
+turtle
+--- 10
+brown bear
+raccoon
+black bear
+skunk
+ladybug
+queen bee
+tortoise
+toad
+dormouse
+marmot
+bumblebee
+hamster
+lizard
+snail
+prairie dog
+badger
+butterfly
+alligator
+rattlesnake
+salamander
+--- 30
+# From here on every answer scores 70: what some of a class would still come up with.
+garter snake
+box turtle
+wasp
+newt
+moth
+mosquito
+ant
+slug
+earthworm
+bullfrog
+tree frog
+snapping turtle
+painted turtle
+caterpillar
+hornet
+yellowjacket
+bearded dragon
+copperhead
+goldfish
+koi
+adder
+grass snake
+slow worm
+stink bug
+bear cub
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: the picks that feel clever here (hedgehog, chipmunk, dormouse, marmot, ladybug) are on the said list.
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Each has a story worth learning: frozen solid, cooled below freezing, the one primate, a mammal that lays eggs, a
+# caterpillar that freezes every winter, a possum asleep under the snow, a mouse asleep for most of the year.
+# Not the raccoon dog (the one wild dog that sleeps through the winter): typed as "raccoon dog" the game reads it as
+# raccoon, because "dog" is taken off names; it can be a gem once that is fixed (see the Tanuki line under [add]).
+wood frog
+arctic ground squirrel
+lemur
+echidna
+woolly bear caterpillar
+pygmy possum
+jumping mouse
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Bears. Grizzly and Kodiak bears are brown bears.
+brown bear|grizzly bear|kodiak bear|kodiak|alaskan brown bear|eurasian brown bear|european brown bear
+black bear|american black bear
+Asiatic black bear|moon bear|asian black bear|himalayan black bear
+# Rodents. Species with their own name stay their own answer, as the list already does for alpine marmot.
+Yellow-bellied marmot|yellow bellied marmot
+Hoary marmot
+Olympic marmot
+Vancouver Island marmot
+arctic ground squirrel|arctic squirrel|artic ground squirrel|artic squirrel
+Thirteen-lined ground squirrel|13-lined ground squirrel|thirteen lined squirrel
+Richardson's ground squirrel|richardson ground squirrel|flickertail
+Golden-mantled ground squirrel|golden mantled squirrel
+Columbian ground squirrel
+Belding's ground squirrel|belding ground squirrel
+European ground squirrel|souslik|suslik
+chipmunk|eastern chipmunk|siberian chipmunk
+Least chipmunk
+White-tailed prairie dog
+Edible dormouse|fat dormouse
+Garden dormouse
+hazel dormouse|common dormouse
+jumping mouse|meadow jumping mouse|woodland jumping mouse|western jumping mouse
+Birch mouse|northern birch mouse
+hamster|syrian hamster|golden hamster|dwarf hamster
+European hamster|common hamster|black-bellied hamster
+# Other mammals
+hedgehog|european hedgehog|common hedgehog
+Tenrec|common tenrec|tailless tenrec
+lemur|dwarf lemur|fat-tailed dwarf lemur|fat tailed dwarf lemur
+Pygmy possum|mountain pygmy possum|eastern pygmy possum|pigmy possum|mountain pigmy possum
+Monito del monte
+echidna|short-beaked echidna
+# The raccoon dog is its own animal (a wild dog), not a raccoon. curate.js will not take "raccoon dog" as a spelling
+# yet (the game takes "dog" off a name, so it reads as raccoon): the line is written so that it works once it does.
+Tanuki|raccoon dog|racoon dog
+badger|european badger|eurasian badger|american badger
+skunk|striped skunk
+# Bats
+little brown bat|brown bat|little brown myotis
+Big brown bat
+Indiana bat
+Northern long-eared bat
+Tricolored bat|eastern pipistrelle
+Gray bat|grey bat
+Horseshoe bat|greater horseshoe bat|lesser horseshoe bat
+Pipistrelle|common pipistrelle|soprano pipistrelle|pipistrelle bat
+Brown long-eared bat|long-eared bat
+Noctule|noctule bat|common noctule
+Daubenton's bat|daubenton bat
+Townsend's big-eared bat|townsend big eared bat
+# Snakes and lizards (they go dormant for the winter)
+rattlesnake|timber rattlesnake|prairie rattlesnake|western diamondback|western diamondback rattlesnake
+Copperhead
+Rat snake|black rat snake
+Corn snake
+Kingsnake
+Hognose snake|hognose|eastern hognose snake
+Milk snake
+Bullsnake|gopher snake
+Water snake|northern water snake
+Adder|common adder|european adder
+Grass snake
+Slow worm|slowworm|blindworm
+Common lizard|viviparous lizard
+Bearded dragon|beardie
+Gila monster
+Horned lizard|horned toad|texas horned lizard
+Fence lizard|eastern fence lizard|western fence lizard
+Skink|five-lined skink|blue-tongued skink|blue tongue skink
+alligator|american alligator
+Chinese alligator
+# Turtles and tortoises
+Painted turtle
+Snapping turtle
+Red-eared slider|red-eared terrapin
+Wood turtle
+Blanding's turtle|blanding turtle
+Spotted turtle
+Map turtle
+Musk turtle|stinkpot
+Terrapin|diamondback terrapin
+box turtle|eastern box turtle|ornate box turtle
+tortoise|russian tortoise|hermann's tortoise|hermann tortoise|greek tortoise|spur-thighed tortoise|horsfield tortoise
+# Frogs, toads, newts and salamanders
+Toad|common toad|american toad|natterjack toad
+Newt|great crested newt|smooth newt|common newt|eastern newt
+salamander|spotted salamander|tiger salamander|red-backed salamander|fire salamander
+frog|common frog
+Bullfrog|american bullfrog
+Leopard frog|northern leopard frog
+Green frog
+Tree frog
+Gray tree frog|grey tree frog|eastern gray tree frog
+Spring peeper|peeper
+Chorus frog|western chorus frog|boreal chorus frog
+# Fish kept in ponds
+koi|koi fish|koi carp
+# Insects, snails and worms
+ladybug|ladybird|lady beetle|ladybird beetle|ladybug beetle|asian lady beetle|seven-spot ladybird
+bumblebee|bumblebee queen|queen bumblebee
+wasp|queen wasp|paper wasp
+Hornet|european hornet
+Yellowjacket
+Ant
+Mourning cloak|mourning cloak butterfly|camberwell beauty
+Peacock butterfly
+Small tortoiseshell|small tortoiseshell butterfly|tortoiseshell butterfly
+Brimstone butterfly|brimstone
+Comma butterfly
+Herald moth
+Caterpillar
+Woolly bear caterpillar|woolly bear|wooly bear caterpillar|wooly bear|woolly worm|wooly worm|banded woolly bear
+Stink bug
+Boxelder bug
+snail|garden snail
+earthworm|worm
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+lemur|Fat-tailed dwarf lemur
+Tanuki|Raccoon dog

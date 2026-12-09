@@ -58,3 +58,30 @@ floats | cranberry | cranberries | the same twice
 ontoast | strawberry | strawberries | the same twice
 incastle | tapestry | tapestries | the same twice
 madeofwood | shelf | shelves | the same twice
+# Found by check 8 after the December 2026 rebuild: two real, different answers each time (places, names, teams).
+uscities | merced | mercedes | Merced, California / Mercedes, Texas
+uscities | edmond | edmonds | Edmond, Oklahoma / Edmonds, Washington
+uscities | woodland | woodlands | Woodland, California / The Woodlands, Texas
+uscities | salina | salinas | Salina, Kansas / Salinas, California
+uscities | wall | walls | Wall, South Dakota / Walls, Mississippi
+uscities | grove | groves | Grove, Oklahoma / Groves, Texas
+lakes | lake carter | lake carters | Carter Lake / Carters Lake
+mexstates | bc | bcs | Baja California / Baja California Sur
+soccerclubs | aguila | aguilas | CD Aguila / Club America (Las Aguilas)
+boynames | milo | milos | Miles (Milo) / Milos
+boynames | luka | lukas | Luca (Luka) / Lucas (Lukas)
+boynames | carl | carles | Carl / Carles
+boynames | gianni | giannis | Gianni / Yannis (Giannis)
+boynames | vasili | vasilis | Vasily / Vasilis
+boynames | nikola | nikolas | Nikola / Nicholas (Nikolas)
+boynames | gil | giles | Gil / Gilles (Giles)
+girlnames | alani | alanis | Alani / Alanis
+girlnames | aly | alys | Allie (Aly) / Alice (Alys)
+girlnames | anneli | annelies | Anneli / Annelies
+girlnames | ina | inas | Ina / Inas
+girlnames | marit | marites | Marit / Marites
+girlnames | pari | paris | Pari / Paris
+new_places | newfield | newfields | Newfield / Newfields
+new_places | newland | newlands | Newland / Newlands
+collegeteams | ut | utes | Texas (UT) / Utah (Utes)
+ab_carmodels | mercedes sl | mercedes sls | Mercedes-Benz SL-Class / Mercedes-Benz SLS AMG

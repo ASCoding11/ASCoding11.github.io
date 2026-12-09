@@ -2,29 +2,250 @@ list: arctic
 # Curated answers for the list "arctic" (bank file l-arctic.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   77 | Name an animal that lives in the Arctic or Antarctic
+# The list "allanimals" (the letter prompts) inherits this file: its adds, drops and shown names come along.
 # One answer per line, in any spelling the list accepts (node tools/curate.js show arctic prints them).
 # Then: node tools/curate.js check arctic
+#
+# What counts: an animal that really lives in the Arctic (tundra, sea ice, the polar seas, and the far-north lands
+# above the Arctic Circle: Alaska, northern Canada, Greenland, Lapland, Siberia, including the Bering Sea) or in the
+# Antarctic (the continent, the Southern Ocean and the sub-Antarctic islands). Species are their own answers, as
+# the hand-written list already does (emperor penguin, harp seal); a sub-kind nobody tells apart is a spelling
+# (wandering albatross is albatross, willow ptarmigan is ptarmigan).
+# Left out on purpose (do not add): snow leopard and snow monkey (mountains of Asia), Siberian tiger (Russian Far
+# East), yeti (a legend), woolly mammoth and great auk (extinct), "arctic penguin" (no penguin lives in the north),
+# rabbit (the Arctic has hares), shark, squid, crab and jellyfish on their own (most live far from the poles; the
+# polar ones are listed by name), salmon, beaver, black bear and porcupine (forest animals that only reach the edge).
+# yeti and snow leopard are hand-written in prompts.js; l-arctic@77.txt takes them out of this question.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# A school-age player with 30 seconds: the polar bear first by a long way, then the penguin and the seal, then the
+# zoo and documentary animals of the ice. Antarctic answers (penguins, seals, krill, albatross) mix in with the
+# Arctic ones.
+polar bear
+penguin
+seal
+--- 3
+arctic fox
+walrus
+whale
+orca
+snowy owl
+reindeer
+beluga
+--- 10
+emperor penguin
+wolf
+arctic hare
+moose
+musk ox
+husky
+puffin
+lemming
+elephant seal
+leopard seal
+krill
+humpback whale
+blue whale
+arctic tern
+albatross
+harp seal
+sled dog
+wolverine
+king penguin
+fish
+--- 30
+# From here on every answer scores 70: what an ordinary player knows and might say, roughly most said first.
+bird
+adelie penguin
+gentoo penguin
+ermine
+grizzly bear
+snow goose
+sea lion
+fur seal
+red fox
+bowhead whale
+chinstrap penguin
+rockhopper penguin
+macaroni penguin
+sea otter
+lynx
+seagull
+arctic char
+minke whale
+sperm whale
+gray whale
+fin whale
+right whale
+snowshoe hare
+alaskan malamute
+samoyed
+raven
+king crab
+arctic cod
+mosquito
+dall sheep
+duck
+bison
+halibut
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "rare" pick that many players reach for.
+narwhal
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Deep, true and worth learning: the shark that lives for centuries, the biggest squid there is, the seal that
+# lives furthest south of any mammal, the most common seal on Earth (it eats krill, not crabs), the largest falcon,
+# the bird that turns white for winter, the fish with clear blood, and the all-white bird of Antarctica.
+greenland shark
+colossal squid
+weddell seal
+crabeater seal
+gyrfalcon
+ptarmigan
+icefish
+snow petrel
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Other names people type for answers the list has.
+polar bear|bear|ice bear
+arctic fox|fox|white fox|snow fox|blue fox
+arctic hare|hare|arctic rabbit
+snowy owl|owl|arctic owl
+wolf|gray wolf|tundra wolf|white wolf|polar wolf
+reindeer|deer|svalbard reindeer
+moose|elk|eurasian elk
+seal|arctic seal|antarctic seal
+penguin|antarctic penguin
+bowhead whale|bowhead|greenland whale|greenland right whale
+husky|siberian husky|alaskan husky
+sled dog|sledge dog|greenland dog
+puffin|atlantic puffin|tufted puffin|horned puffin
+lemming|collared lemming|norway lemming|brown lemming
+ptarmigan|willow ptarmigan|rock ptarmigan|ptarmagan
+eider|eider duck|common eider|king eider|spectacled eider
+albatross|wandering albatross|black-browed albatross|light-mantled albatross|grey-headed albatross
+krill|antarctic krill
+arctic tern|tern
+snow goose|goose
+ermine|weasel|short-tailed weasel
+# Catch-alls: true, so they count, and they are on the said list so they never pay like a find.
+Whale|arctic whale
+Fish
+Bird
+Seagull|gull|sea gull
+Duck
+# Land mammals
+Grizzly bear|grizzly|brown bear
+Red fox
+Lynx|canada lynx|eurasian lynx
+Snowshoe hare|snowshoe rabbit
+Mountain hare|snow hare|blue hare
+Arctic ground squirrel|ground squirrel|arctic squirrel|siksik
+Vole|tundra vole
+Alaskan malamute|malamute|alaskan malamute dog
+Samoyed
+# Seals, sea lions and whales
+Ringed seal
+Bearded seal
+Hooded seal
+Spotted seal|largha seal
+Ribbon seal
+Harbor seal|common seal
+Weddell seal|weddel seal|wedell seal
+Crabeater seal
+Ross seal
+Fur seal|antarctic fur seal|northern fur seal
+Sea lion|steller sea lion|stellers sea lion
+Blue whale|antarctic blue whale
+Minke whale|minke|antarctic minke whale
+Fin whale|finback whale|finback
+Sei whale
+Sperm whale
+Gray whale
+Right whale|southern right whale
+Hourglass dolphin
+# Penguins
+King penguin
+Adelie penguin|adelie
+Gentoo penguin|gentoo
+Chinstrap penguin|chinstrap
+Macaroni penguin
+Rockhopper penguin|rockhopper
+Royal penguin
+# Birds
+Skua|south polar skua|antarctic skua|arctic skua|great skua|jaeger|parasitic jaeger|long-tailed jaeger|pomarine jaeger
+Snow petrel
+Antarctic petrel
+Giant petrel|southern giant petrel|northern giant petrel
+Cape petrel|pintado petrel|cape pigeon
+Petrel
+Storm petrel|wilsons storm petrel
+Fulmar|northern fulmar|southern fulmar|antarctic fulmar
+Prion|antarctic prion
+Snowy sheathbill|sheathbill
+Antarctic tern
+Kelp gull
+Ivory gull
+Ross's gull|ross gull
+Glaucous gull
+Iceland gull
+Sabine's gull|sabine gull
+Kittiwake|black-legged kittiwake
+Little auk|dovekie|auk
+Guillemot|murre|common murre|thick-billed murre|brunnichs guillemot|black guillemot|common guillemot
+Razorbill
+Auklet|crested auklet|least auklet
+Loon|arctic loon|red-throated loon|yellow-billed loon|pacific loon|common loon|black-throated diver|red-throated diver|great northern diver|white-billed diver
+Tundra swan|whistling swan|bewicks swan
+Brant|brent goose|black brant
+Barnacle goose
+Long-tailed duck|oldsquaw
+Raven|common raven
+Snow bunting
+Lapland longspur|lapland bunting
+Redpoll|arctic redpoll|hoary redpoll|common redpoll
+Peregrine falcon|peregrine
+Rough-legged hawk|rough-legged buzzard
+Sandhill crane
+Siberian crane
+Red knot
+Phalarope|red phalarope|grey phalarope|red-necked phalarope
+Golden plover|american golden plover|pacific golden plover|european golden plover
+Sandpiper
+Spoon-billed sandpiper
+Dunlin
+Sanderling
+Ruddy turnstone|turnstone
+# Fish
+Arctic char|char|arctic charr
+Arctic cod|polar cod|cod
+Greenland shark
+Icefish|antarctic icefish|crocodile icefish
+Toothfish|antarctic toothfish|patagonian toothfish|chilean sea bass
+Halibut|greenland halibut|greenland turbot
+Capelin
+Arctic grayling|grayling
+Sculpin
+Wolffish|arctic wolffish|atlantic wolffish
+# Sea animals without a backbone
+Colossal squid|collosal squid
+Sea angel
+Sea spider|giant sea spider
+Lion's mane jellyfish|arctic jellyfish
+King crab|red king crab|alaskan king crab|alaska king crab
+Snow crab|opilio crab|queen crab
+Copepod
+# Insects and other small land animals
+Mosquito
+Arctic bumblebee|polar bumblebee
+Antarctic midge|midge
+Springtail|snow flea
+Tardigrade|water bear
+Arctic woolly bear|arctic woolly bear moth|arctic woolly bear caterpillar
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

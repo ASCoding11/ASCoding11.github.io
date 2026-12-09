@@ -4,27 +4,293 @@ list: racetypes
 #   611 | Name a kind of race
 # One answer per line, in any spelling the list accepts (node tools/curate.js show racetypes prints them).
 # Then: node tools/curate.js check racetypes
+#
+# A subjective list with no data behind it: it only knows what somebody typed in by hand. What counts: a contest of
+# speed. By distance (sprint, mile, marathon), by how you move (running, swimming, cycling, rowing, skiing, driving,
+# riding), by animal (horse, dog, camel, pigeon), by format (relay, time trial, stage race), the sports-day races
+# (sack, egg and spoon, three-legged), the famous single races the hand-written list names (Indy 500, Kentucky
+# Derby), and the figurative races that are still contests (rat race, space race, arms race, a race for office).
+# A kind or a famous running of an answer is a spelling of it: harness racing and the Melbourne Cup are horse races,
+# the Tour de France and the Giro are bike races, Formula 1 and a grand prix are car races, the Chicago marathon is
+# a marathon, backstroke and butterfly are swimming races.
+# Left out on purpose: "human race" (the other meaning of the word: a people, not a contest; the game keeps away
+# from that meaning altogether), "decathlon" (a ten-event contest, not a race: dropped in l-racetypes@611.txt),
+# heptathlon and pentathlon for the same reason, and "beer mile" (alcohol).
+# Two hand-written answers are the same race and cannot be merged with this file: "sack race" and "potato sack
+# race" (put side by side below so they score the same). The famous marathons the hand-written list names one by one
+# (Boston, London, New York) are separate answers too; other cities' marathons are spellings of marathon.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Relay (the race every school has), then the two distances everyone knows.
+relay
+marathon
+sprint
+--- 3
+horse race
+car race
+sack race
+potato sack race
+three-legged race
+egg and spoon race
+nascar
+--- 10
+hurdles
+drag race
+5k
+cross country
+half marathon
+triathlon
+bike race
+boat race
+swimming race
+obstacle race
+kart race
+10k
+motorcycle race
+ironman
+dog race
+foot race
+wheelbarrow race
+mile
+ski race
+ultramarathon
+--- 30
+# Said, but by fewer (70). From here the order no longer matters, only that every ordinary answer is on the list.
+rally
+wheelchair race
+indy 500
+kentucky derby
+daytona 500
+dragon boat race
+chariot race
+pinewood derby
+200m
+400m
+800m
+1500m
+4x100
+4x400
+race walk
+endurance race
+speed skating race
+bobsled race
+sailing race
+canoe race
+motocross race
+bmx race
+color run
+mud run
+charity run
+turkey trot
+time trial
+grand national
+monaco grand prix
+boston marathon
+london marathon
+new york marathon
+the amazing race
+mario kart race
+wacky races
+podracing
+piggyback race
+hopping race
+skipping race
+crab walk race
+backwards race
+parents race
+bean bag race
+dressing up race
+medley relay
+sprint relay
+swim relay
+trail race
+stair climb
+air race
+drone race
+balloon race
+snail race
+turtle race
+duck race
+raft race
+lawnmower race
+shopping cart race
+bed race
+paper boat race
+mini marathon
+political race
+road race
+street race
+long distance race
+monster truck race
+slot car race
+remote control car race
+sled race
+luge
+biathlon
+jet ski race
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The wordplay picks: a race that is not a sport. Lots of players reach for them to be clever.
+rat race
+space race
+arms race
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, a few players in a hundred would think of them, and each is worth learning about.
+# Over hurdles and a water jump on foot, or over fences on horseback.
+steeplechase
+# A track cycling sprint that starts behind a small motorbike setting the pace.
+keirin
+# Teams of dogs pulling a sled across Alaska: the Iditarod is the famous one.
+sled dog race
+# Running while flipping a pancake in a frying pan, an English Shrove Tuesday tradition.
+pancake race
+# Chasing a wheel of cheese down a very steep hill in Gloucestershire, England.
+cheese rolling
+# Camels at full gallop, raced across the Arabian Peninsula and in Australia.
+camel race
+# Homing pigeons released far from home; the fastest flight back wins.
+pigeon race
+# Home-made cars with no engine, rolling downhill by gravity alone.
+soapbox race
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Kinds of race the hand-written list is missing.
+Arms race
+Political race|presidential race|election race|senate race|race for president
+Road race|road racing
+Street race|street racing
+Long distance race|distance race|long distance|long distance running
+Middle distance race|middle distance
+Cheese rolling|cheese rolling race|cheese race
+Barrel racing|barrel race
+Backyard ultra
+Hill climb|hill climb race
+Monster truck race|monster truck racing
+Slot car race|slot car racing|slot cars
+Remote control car race|rc car race|rc racing|remote control car racing
+Jet ski race|jet ski racing
+Powerboat race|speedboat race|power boat race|powerboat racing
+Snowmobile race|snowmobile racing
+Sled race|sledding race|toboggan race|sledge race
+Luge
+Skeleton
+Biathlon
+Snowboard cross|boardercross
+Duathlon
+Aquathlon
+Cyclocross|cyclo-cross
+Handicap race
+Pig race|pig racing
+Ostrich race|ostrich racing
+Wife carrying race|wife carrying
+Teachers race|teachers' race
+# Other names for answers the list has.
+sprint|40 yard dash|50 yard dash|60m|60 meters|100 metres|sprinting|sprint race|100 meter dash|100m dash
+marathon|chicago marathon|berlin marathon|tokyo marathon|paris marathon|los angeles marathon|marathon race
+horse race|harness racing|harness race|trotting|flat racing|flat race|thoroughbred racing|melbourne cup|preakness|preakness stakes|belmont stakes|epsom derby|royal ascot|ascot|cheltenham|cheltenham gold cup|triple crown
+car race|f1|formula one|car racing|motor racing|auto race|auto racing|indycar|race car|racecar|formula e|touring car race|british grand prix|las vegas grand prix|miami grand prix|australian grand prix|italian grand prix|japanese grand prix|singapore grand prix
+nascar|stock car racing|stock cars
+drag race|drag racing
+rally|rallying|rally race|rallycross|dakar|dakar rally
+kart race|go kart|go karting|gokart|go-kart race
+endurance race|bathurst|bathurst 1000|24 hour race|endurance racing
+motorcycle race|superbike race|superbikes|isle of man tt|tt races|motorcycle racing|speedway|motorbike racing
+motocross race|supercross|enduro|dirt bike race|dirt bike racing
+bike race|cycling race|cycling|mountain bike race|mountain biking|track cycling|bicycle race|giro d'italia|giro|vuelta|road cycling
+boat race|rowing|crew race|crew|sculling
+swimming race|swimming|swim|backstroke|breaststroke|butterfly|individual medley|open water swim|open water swimming
+ski race|giant slalom|super g|alpine skiing|ski racing|cross country skiing|nordic skiing|ski cross|skiing
+speed skating race|speed skating|short track|short track speed skating|skating race|ice skating race
+bobsled race|bobsleigh|bobsled|bobsleigh race
+sled dog race|dog sled race|dogsled race|mushing|dog sledding
+dog race|greyhound racing|dog racing|greyhounds
+camel race|camel racing
+pigeon race|pigeon racing
+snail race|snail racing
+duck race|duck derby
+sailing race|americas cup|sailing|yacht racing|sailboat race
+canoe race|canoeing|kayaking|canoe sprint|canoe slalom
+dragon boat race|dragon boat|dragon boat racing
+raft race|rafting
+air race|plane race|air racing|airplane race
+drone race|drone racing
+balloon race|hot air balloon race
+obstacle race|spartan race|spartan|warrior dash|obstacle course race|ninja warrior
+mud run|mud race
+color run|color race|holi run
+charity run|race for life|race for the cure|relay for life|charity race
+5k|5km|5k run|five k
+10k|10km|10k run|ten k
+ultramarathon|ultra|50k|100 mile race|ultrarunning
+cross country|cross country running
+trail race|trail running|trail run
+fell race|fell running|hill race|hill running|mountain race|mountain running|sky race|skyrunning
+stair climb|stair race|stair running|vertical race
+race walk|racewalking|power walking
+wheelchair race|wheelchair racing
+foot race|track race|running
+mile|1 mile|one mile|mile run
+200m|200 metres|200 meter dash|200m dash
+400m|400 metres|400 meter dash
+800m|800 metres|half mile
+1500m|1500 metres|metric mile
+hurdles|110m hurdles|100m hurdles|400m hurdles|hurdling
+steeplechase|3000m steeplechase|point to point
+4x100|4x100 relay|4 x 100|4x100m
+4x400|4x400 relay|4 x 400|4x400m
+swim relay|swimming relay
+three-legged race|3 legged race
+egg and spoon race|egg and spoon|spoon race|egg race
+sack race|sack racing
+potato sack race|potato race|potato sack
+wheelbarrow race|wheelbarrow
+piggyback race|piggy back race
+hopping race|hop race
+crab walk race|crab race
+backwards race|running backwards|backward race
+dressing up race|fancy dress race
+parents race|mothers race|fathers race
+time trial|individual time trial
+pursuit|team pursuit|individual pursuit
+chariot race|chariot racing
+soapbox race|billy cart race|gravity race
+mario kart race|mario kart
+podracing|pod racing
+bathtub race|bath tub race
+lawnmower race|lawnmower racing
+shopping cart race|shopping trolley race
+pancake race|pancake racing
+monaco grand prix|monaco
+indy 500|indy
+daytona 500|daytona
+new york marathon|nyc marathon|new york city marathon
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+potato sack race|Potato sack race
+5k|5K
+10k|10K
+nascar|NASCAR
+4x100|4 x 100 m relay
+4x400|4 x 400 m relay
+200m|200 m
+400m|400 m
+800m|800 m
+1500m|1500 m
+indy 500|Indy 500
+daytona 500|Daytona 500
+kentucky derby|Kentucky Derby
+grand national|Grand National
+monaco grand prix|Monaco Grand Prix
+boston marathon|Boston Marathon
+london marathon|London Marathon
+new york marathon|New York City Marathon
+the amazing race|The Amazing Race
+wacky races|Wacky Races
+mario kart race|Mario Kart race
+bmx race|BMX race
+sled dog race|Sled dog race (the Iditarod)

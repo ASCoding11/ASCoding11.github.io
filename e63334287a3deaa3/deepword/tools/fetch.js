@@ -237,14 +237,17 @@ async function people(job) {
 // Safety scan: for every Wikidata item the other jobs fetched (not species), its English description and any
 // sign it doesn't belong in a school game: an adult-film or similar occupation, an adult or erotic genre, a hate
 // group or neo-Nazi ideology, or a criminal conviction. build.js drops what this flags (see UNSAFE_DESC there).
+// `node fetch.js safety --force --new` scans only the items the last scan has not seen and keeps its results.
 async function safety() {
-  const ids = new Set();
+  const ids = new Set(), onlyNew = process.argv.includes('--new');
+  const had = onlyNew && fs.existsSync(cachePath('safety')) ? JSON.parse(fs.readFileSync(cachePath('safety'), 'utf8')) : null;
   for (const f of fs.readdirSync(CACHE)) {
     if (!f.endsWith('.json') || /^(pageviews|safety|taxa)/.test(f)) continue;
     const d = JSON.parse(fs.readFileSync(path.join(CACHE, f), 'utf8'));
-    if (Array.isArray(d)) for (const r of d) if (r && /^Q\d+$/.test(r.item || '')) ids.add(r.item);
+    if (Array.isArray(d)) for (const r of d) if (r && /^Q\d+$/.test(r.item || '') && !(had && had[r.item])) ids.add(r.item);
   }
-  const all = [...ids], out = {};
+  const all = [...ids], out = had || {};
+  if (had) console.log('  safety: ' + all.length + ' items not scanned yet (' + Object.keys(had).length + ' kept)');
   for (let i = 0; i < all.length; i += 300) {
     const v = all.slice(i, i + 300).map(q => 'wd:' + q).join(' ');
     const rs = await sparql(`SELECT ?item ?desc ?o ?g ?c ?x ?k WHERE { VALUES ?item { ${v} }
@@ -259,6 +262,7 @@ async function safety() {
       for (const [k, why] of [['o', 'adult occupation'], ['g', 'adult genre'], ['c', 'hate group'], ['x', 'neo-Nazi'], ['k', 'convicted']]) if (r[k] && o.f.indexOf(why) < 0) o.f.push(why);
     }
     if ((i / 300) % 20 === 0) console.log('  safety', i, '/', all.length);
+    if (had && (i / 300) % 20 === 19) fs.writeFileSync(cachePath('safety'), JSON.stringify(out)); // a rerun carries on from here
     await sleep(800);
   }
   return out;

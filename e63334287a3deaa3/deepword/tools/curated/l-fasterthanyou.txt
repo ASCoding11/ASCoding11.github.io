@@ -4,27 +4,321 @@ list: fasterthanyou
 #   653 | Name an animal that could beat you in a race
 # One answer per line, in any spelling the list accepts (node tools/curate.js show fasterthanyou prints them).
 # Then: node tools/curate.js check fasterthanyou
+#
+# How the list reads the question: any animal that is faster than a person in its own element counts (running,
+# flying or swimming), so birds and fish count as well as runners. Animals a person can outrun are left out on
+# purpose: turtle, tortoise, snail, sloth, slug, koala, panda, hedgehog, porcupine, cobra and rattlesnake (snakes
+# are slower than a running person), bee and wasp, goldfish, possum. Extinct animals (velociraptor) are left out
+# too: they cannot race anyone.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a school-age player with 30 seconds says, most said first. The cheetah is the stock "fastest animal" fact;
+# then the animals people have seen run (horse races, the dog at the park), then the savanna from nature films.
+cheetah
+horse
+dog
+--- 3
+lion
+rabbit
+gazelle
+tiger
+deer
+greyhound
+ostrich
+--- 10
+leopard
+kangaroo
+jaguar
+wolf
+# "the tortoise and the hare" is literally about a race
+hare
+antelope
+cat
+# "you can't outrun a bear"
+bear
+fox
+zebra
+giraffe
+eagle
+elephant
+shark
+roadrunner
+emu
+dolphin
+coyote
+cougar
+panther
+--- 30
+# From here on every answer scores 70: animals an ordinary player knows and could think of as faster than them.
+rhino
+squirrel
+bison
+camel
+hyena
+moose
+elk
+reindeer
+impala
+wildebeest
+jackrabbit
+racehorse
+dingo
+hawk
+bull
+cow
+bird
+fish
+husky
+german shepherd
+golden retriever
+labrador
+pony
+mustang
+crocodile
+alligator
+polar bear
+black bear
+gorilla
+chimpanzee
+monkey
+hummingbird
+bat
+pigeon
+goose
+duck
+swordfish
+marlin
+tuna
+killer whale
+whale
+great white shark
+seal
+penguin
+black mamba
+komodo dragon
+snake
+lizard
+mouse
+rat
+lynx
+bobcat
+snow leopard
+capybara
+honey badger
+wolverine
+wild dog
+jackal
+goat
+sheep
+donkey
+thoroughbred
+wild horse
+wild boar
+grey wolf
+red fox
+arctic fox
+turkey
+chicken
+crow
+seagull
+swan
+dove
+octopus
+squid
+border collie
+dalmatian
+doberman
+rottweiler
+pit bull
+great dane
+beagle
+boxer
+australian shepherd
+dragonfly
+tasmanian devil
+falcon
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks: each feels like a deep cut (the fastest animal of all, the animal that is faster than it
+# looks, the fastest runner in North America), but lots of players reach for them.
+hippo
+pronghorn
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real fast animals a keen player could come up with, that hardly anyone says.
+springbok
+sailfish
+mako shark
+caracal
+swift
+wombat
+cassowary
+blackbuck
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Ordinary animals, but hardly anyone thinks of them as faster than a person: they pay 90.
+mule
+swallow
+owl
+sea lion
+otter
+iguana
+warthog
+llama
+alpaca
+wallaby
+raccoon
+badger
+weasel
+stoat
+ferret
+mongoose
+baboon
+whippet
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Other names for animals the list has: the young, the male and the female, a breed or kind that is the same
+# animal, and the short forms. They score as that animal does.
+dog|puppy|pup|doggy|doggo|hound|mutt|pooch
+cat|house cat|domestic cat|kitty|kitty cat|tomcat|alley cat
+horse|stallion|mare|colt|filly|steed
+lion|lioness|african lion
+tiger|tigress|bengal tiger|siberian tiger|white tiger|sumatran tiger|amur tiger
+leopard|amur leopard|african leopard
+rabbit|bunny rabbit|wild rabbit
+hare|brown hare|european hare|snowshoe hare|arctic hare
+gazelle|thomsons gazelle|thompsons gazelle|thomson gazelle|thompson gazelle|grants gazelle|dorcas gazelle
+deer|stag|doe|buck|white tailed deer|whitetail|whitetail deer|red deer|roe deer|mule deer|fallow deer
+elk|wapiti
+bear|grizzly|brown bear|kodiak bear|kodiak
+kangaroo|red kangaroo|grey kangaroo|roo
+elephant|african elephant|asian elephant|indian elephant
+rhino|white rhino|black rhino|white rhinoceros|black rhinoceros
+grey wolf|arctic wolf|timber wolf
+fox|grey fox
+squirrel|grey squirrel|red squirrel|fox squirrel|ground squirrel
+mouse|mice
+goose|geese|canada goose
+duck|mallard
+pigeon|racing pigeon|homing pigeon|carrier pigeon
+eagle|bald eagle|harpy eagle
+hawk|red tailed hawk|redtail|sparrowhawk|goshawk
+owl|barn owl|snowy owl|great horned owl
+penguin|emperor penguin|gentoo penguin|king penguin
+swift|common swift|chimney swift|needletail|white throated needletail
+swallow|barn swallow
+roadrunner|greater roadrunner
+shark|hammerhead|hammerhead shark|tiger shark|bull shark|blue shark
+mako shark|shortfin mako|shortfin mako shark
+great white shark|white shark
+whale|humpback whale|humpback|sperm whale|fin whale|minke whale
+seal|harbor seal|leopard seal|elephant seal|fur seal|grey seal
+otter|sea otter
+tuna|bluefin tuna|bluefin|yellowfin tuna|yellowfin
+marlin|black marlin|blue marlin|striped marlin
+squid|giant squid
+sea turtle|leatherback|leatherback sea turtle|green sea turtle|green turtle|loggerhead turtle
+crocodile|croc|nile crocodile|saltwater crocodile|saltie
+alligator|gator|american alligator
+dolphin|bottlenose dolphin|spinner dolphin
+gorilla|silverback
+camel|dromedary|bactrian camel
+cow|cattle|heifer|ox|oxen|steer|longhorn
+bison|american bison
+wild boar|feral hog|feral pig|wild pig|wild hog|razorback
+donkey|burro
+pony|shetland pony
+wild horse|brumby|przewalskis horse|przewalski horse
+oryx|gemsbok
+topi|tsessebe
+wild dog|painted dog|painted wolf|cape hunting dog|african hunting dog
+hyena|spotted hyena|striped hyena|brown hyena
+jackal|golden jackal|black backed jackal
+husky|siberian husky|alaskan husky
+jack russell|jack russell terrier
+labrador|labrador retriever|lab
+german shepherd|alsatian
+poodle|standard poodle
+cougar|florida panther|catamount
+komodo dragon|komodo
+iguana|green iguana
+# Real answers the list is missing.
+Panther|black panther
+Liger
+Golden retriever
+Doberman|doberman pinscher|dobermann
+Rottweiler
+Great Dane
+Afghan hound
+Borzoi
+Weimaraner
+Belgian Malinois|malinois
+Irish wolfhound
+Beagle
+Boxer
+Pit bull|pitbull|pit bull terrier
+Australian shepherd
+Malamute|alaskan malamute
+Pointer|german shorthaired pointer
+Irish setter|setter
+Lurcher
+Arabian horse|arabian
+Appaloosa
+Clydesdale
+Dik-dik
+Saiga|saiga antelope
+Nilgai
+Sable antelope
+Roan antelope
+Waterbuck
+Cape buffalo|african buffalo
+Water buffalo
+Vicuna
+Guanaco
+Javelina|peccary|collared peccary
+Capybara
+Mara|patagonian mara
+Honey badger|ratel
+Wolverine
+Meerkat
+Red wolf
+Dhole|asiatic wild dog
+Gibbon
+Bonobo
+Mandrill
+Spider monkey
+Bird
+Fish
+Osprey
+Merlin
+Vulture
+Condor|california condor|andean condor
+Buzzard
+Crow
+Raven
+Seagull|gull
+Dove|mourning dove
+Swan
+Parrot
+Macaw
+Pelican
+Crane|sandhill crane
+Stork
+Heron|great blue heron
+Kingfisher
+Starling
+Porpoise
+Narwhal
+Beluga|beluga whale
+Walrus
+Mackerel
+Mahi-mahi|mahi mahi|dolphinfish|dorado
+Piranha
+Manta ray|manta
+Caiman
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# (no data answers: every answer of this list is hand-written in prompts.js or added above)
 
 [show]
 # A better name to show for an answer: answer|Shown Name

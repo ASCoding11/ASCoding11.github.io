@@ -267,6 +267,8 @@ mcmurdo station|mcmurdo
 st. moritz|saint moritz
 st. pölten|sankt pölten
 saint-malo|st malo
+harry reid international airport|mccarran|mccarran airport|mccarran international airport
+lafayette|lafayette square
 st. peter's basilica|saint peter's basilica
 vabb|chhatrapati shivaji maharaj international airport|mumbai chhatrapati shivaji airport
 # Real answers the list was missing: the United States
@@ -464,7 +466,6 @@ Jaisalmer
 Bikaner
 Port Blair
 Qutub Minar|qutb minar
-Phnom Penh
 Kim Il-sung Square
 Chiang Kai-shek Memorial Hall
 Victoria Peak
@@ -493,6 +494,26 @@ Norfolk Island
 Heard Island and McDonald Islands|heard island|mcdonald islands
 Jarvis Island
 Wallis and Futuna|wallis island
+# found on a second pass
+Elizabethtown
+Louis Armstrong New Orleans International Airport|louis armstrong airport|louis armstrong international airport
+John Wayne Airport
+Bob Hope Airport
+Will Rogers World Airport
+Dallas Love Field|love field
+William P. Hobby Airport|hobby airport
+St. Louis Lambert International Airport|lambert airport
+Mount Jefferson
+Mount Adams
+Washington Heights
+Fort Washington
+Arthur Ashe Stadium
+Shea Stadium
+Ebbets Field
+Comiskey Park
+Fort Jackson
+Jackson Hole
+Jackson Square
 
 [drop]
 # Data answers whose name does not honour a person: named after a place, a myth, a feast or a tribe, or in the

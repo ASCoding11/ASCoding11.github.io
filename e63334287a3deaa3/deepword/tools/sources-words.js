@@ -210,14 +210,25 @@ const UNSAFE = new Set((
   '16hao27 vkfh47 800pfd cpty7w 72i53k 1fbekjb 4ox9a 1t0hluf 37f4zi 4i1gta 124efci 18g7cde 1vkrogy fm9ern ' +
   '12cg340 i9i2mh 12mfosz 2a7gtx 65agxz 1mojf4t 86d20a 1ko6jdl 1pdwste 1vkadum 129yvpy 1e8q17y hvom2u ' +
   '1omtffm 15y5s3r 1josycv 12h84i9 1rprapp 1u7npyg kl581e 1470joy mthbct 1dwl0cf n23bmv 1kukrqj uk61fh 5x41i9 ' +
-  'j5jkks hylkaw wou50k lwygfk m6y24j 7gfogc 1a2qytr 3n5kvf iqd2ko').split(' '));
-// SAID_OTHERWISE: words the spelling rules (a and c below) get wrong, because CMU has no example of how their
-// language says them (Greek -zoon has two syllables, "pavane" and "soutane" end like "swan", "ghat" and "skat" like
-// "hot"), and "agin", which CMU only has as a name.
+  'j5jkks hylkaw wou50k lwygfk m6y24j 7gfogc 1a2qytr 3n5kvf iqd2ko ' +
+  'lg2gee 1930ddb bg6llm 181n6yz 188s0jh 1mo0say wmqkyr 1vjeh68 gg65tw 13usy1i 7bsm2o jek0cp q4taef xto137 1nrp58w ' +
+  'cyxrx1 yn6rrm ac4dhp 1r3qjkq 1otaqfj iymfec ukes6c 1ia11bp kr9pzh 10ce522 wsc0id 1t8ytci xk7506 1l9e9rz h5j4cs ' +
+  '4vupil 196q5lk 2swr3l ddk3yr j2hwkg dd7hyv 16w6i6k').split(' '));
+// SAID_OTHERWISE: words the rules get wrong, found by reading the lists. Mostly words the spelling rules (a and c
+// below) take for English compounds or endings they are not: "hassock" is no has + sock, "cornice" no corn + ice,
+// "bannock", "charlock", "selfie" and "lascar" end weak, "passee", "flambee", "corvee" and "pensee" end like DAY,
+// Greek -zoon has two syllables, "pavane" and "soutane" end like "swan", "ghat" and "skat" like "hot", the
+// chemists' "-one" like "bone". And a few that CMU itself says oddly ("signori" with a stressed last "ee", "alar"
+// like "star", "pistole" like "olé", "agin" only as a name).
 const SAID_OTHERWISE = new Set((
   'ghat ghats skat skats mot mots trop pean peans sene zoon zoons ectozoon entozoon epizoon metazoon protozoon ' +
-  'sporozoon bildungsromane lurdane lurdanes pavane pavanes soutane soutanes tzigane tziganes degame degames ' +
-  'reagin reagins agin').split(' '));
+  'sporozoon spermatozoon bildungsromane lurdane lurdanes pavane pavanes soutane soutanes tzigane tziganes degame ' +
+  'degames reagin reagins agin sabbat sabbats pensee pensees signori fer ricercare ricercari chinone chinones ' +
+  'rotenone rotenones amidone amidones pistole pistoles selfie selfies microcurie microcuries millicurie ' +
+  'millicuries multicurie corvee corvees passee flambee betaine betaines tisane tisanes lascar lascars subalar ' +
+  'alar cribbled mobled unhouseled gentrice gentrices cornice cornices reclame reclames barretry barretries ' +
+  'logomach logomachs bannock bannocks hassock hassocks winnock winnocks laverock laverocks lavrock lavrocks ' +
+  'dornock dornocks charlock charlocks gavelock gavelocks').split(' '));
 
 // ------------------------------------------------------------------ the word data, read once on first use
 // build.js's rule for the '@words' list: Linguabase familiarity 0.62 or more and among Google Books' 150,000 most used

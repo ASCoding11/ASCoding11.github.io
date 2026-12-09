@@ -6,25 +6,316 @@ list: molluscs
 # Then: node tools/curate.js check molluscs
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The question itself names snail, clam and squid, so plenty of players type one of those; the rest reach first for
+# the octopus. Then the seafood counter, the beach, the garden and the nature documentary.
+octopus
+snail
+squid
+--- 3
+clam
+oyster
+slug
+mussel
+scallop
+cuttlefish
+conch
+--- 10
+giant squid
+sea slug
+abalone
+giant clam
+sea snail
+cockle
+garden snail
+whelk
+limpet
+periwinkle
+geoduck
+colossal squid
+razor clam
+quahog
+zebra mussel
+banana slug
+cowrie
+land snail
+sea hare
+dumbo octopus
+--- 30
+# Said, but by few: every one of these scores 70. Roughly: the famous sea creatures, then the seafood names, then
+# the pet shop and the garden, then the lazy "common X" and group names.
+vampire squid
+giant pacific octopus
+cone snail
+humboldt squid
+mimic octopus
+pearl oyster
+giant african land snail
+chambered nautilus
+apple snail
+mystery snail
+flamboyant cuttlefish
+pond snail
+cephalopod
+gastropod
+bivalve
+sea scallop
+bay scallop
+king scallop
+littleneck clam
+cherrystone
+soft shell clam
+queen conch
+green lipped mussel
+blue mussel
+freshwater mussel
+murex
+moon snail
+leopard slug
+black slug
+garden slug
+ramshorn snail
+nerite
+tree snail
+dog whelk
+top shell
+manila clam
+pipi
+pacific oyster
+eastern oyster
+giant cuttlefish
+common octopus
+common cuttlefish
+common periwinkle
+common whelk
+common cockle
+common limpet
+freshwater snail
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The mollusc everyone hunting for a rare answer reaches for, the fancy word for a snail and the famous deadly one.
+nautilus
+escargot
+blue ringed octopus
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real molluscs a keen player could know that hardly anyone says.
+argonaut
+chiton
+shipworm
+tusk shell
+sea angel
+blue dragon
+coconut octopus
+ammonite
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# (every hand-written answer of weight 3 to 5 is on the said list or is a lure)
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Other names players use for answers the list has.
+squid|calamari
+octopus|octopodes
+nautilus|nautalis
+conch|conk
+# "muscle" is the sound-alike everyone types for mussel; a spell checker never flags it
+mussel|muscle
+geoduck|gooey duck|gooeyduck
+razor clam|jackknife clam
+giant clam|tridacna
+queen scallop|queenie
+cherrystone|cherrystone clam
+soft shell clam|steamer
+queen conch|pink conch
+nerite|nerite snail|zebra nerite
+turban snail|turban shell
+violet snail|purple snail
+Malaysian Trumpet Snail|trumpet snail
+ramshorn snail|ramshorn
+Common Bladder Snail|bladder snail
+Common garden slug|garden slug
+Blue dragon|glaucus
+Flamingo tongue snail|flamingo tongue
+giant african land snail|african land snail|achatina
+roman snail|edible snail
+Grove snail|banded snail
+chiton|coat of mail shell|polyplacophoran
+tusk shell|tooth shell|scaphopod
+Triton's trumpet|triton|triton shell
+textile cone snail|textile cone
+Little post horn squid|spirula
+Opalescent squid|market squid
+coconut octopus|veined octopus
+California two-spot octopus|two spot octopus
+Striped Pyjama Squid|pyjama squid|pajama squid
+Electric Flame Scallop|disco clam|electric clam
+Freshwater pearl mussel|pearl mussel
+Ark clam|ark shell
+Ocean quahog|mahogany clam
+Windowpane oyster|capiz|capiz shell
+Eastern oyster|blue point oyster|bluepoint oyster|bluepoint
+Banded wedge shell|wedge shell
+giant Ghana tiger snail|ghana tiger snail
+shipworm|teredo
+New Zealand giant landsnails|powelliphanta
+# Moved here from data answers of their own (dropped below): the genus of the cuttlefish, the quahog under its
+# other name, and the second spelling of cowrie.
+cuttlefish|sepia|cuttle
+quahog|hard clam|hard shell clam|round clam|chowder clam
+cowrie|cowry
+Money cowry|money cowrie
+Rock pocketbook
+# Molluscs the list was missing.
+Bivalve
+Pteropod
+Sea scallop|atlantic sea scallop
+King scallop|great scallop
+Black slug|large black slug
+Sea bunny
+Leaf sheep|sea sheep
+Lettuce sea slug|lettuce slug
+Horse conch|florida horse conch
+Fighting conch|florida fighting conch
+Channeled whelk|channelled whelk
+Red abalone
+Tiger cowrie
+Geography cone|geography cone snail
+Glass squid
+Wunderpus|wunderpus octopus|wonderpus|wonderpus octopus
+Coquina|coquina clam
+Pismo clam
+# more spellings
+abalone|sea ear
+moon snail|necklace shell|moon shell
+sea snail|marine snail
+sea angel|clione
+conch|conch shell
+cowrie|cowrie shell
+# Octopus, squid and their kin, living and fossil.
+Flying squid
+Reef squid
+Pygmy squid
+Longfin squid|longfin inshore squid|atlantic longfin squid
+Arrow squid
+Piglet squid
+Strawberry squid
+Hawaiian bobtail squid
+Dana octopus squid|octopus squid
+Flapjack octopus
+Day octopus|big blue octopus
+Gloomy octopus
+Algae octopus
+Hairy octopus
+Atlantic pygmy octopus
+Maori octopus
+Larger Pacific striped octopus|pacific striped octopus
+Football octopus
+Broadclub cuttlefish
+Palau nautilus
+Crusty nautilus|allonautilus
+Orthoceras|orthocone
+Cameroceras
+Baculites|baculite
+Heteropod
+Aplacophoran
+# Snails and slugs: the shell collector's names, the aquarium, the garden.
+River snail
+Land slug
+Spider conch
+Shark eye
+Auger shell|auger snail
+Harp shell|harp snail
+Mitre shell|miter shell|mitre snail|miter snail
+Fig shell
+Frog shell
+Bonnet shell
+Scotch bonnet
+Junonia
+Lettered olive
+Rock shell|rockshell
+Netted dog whelk
+Pelican's foot|pelicans foot shell
+Sundial shell
+Carrier shell
+Worm snail|vermetid
+Bubble shell|bubble snail
+Blue-rayed limpet
+Cat's eye snail|cats eye
+Assassin snail
+Rabbit snail
+Trapdoor snail|japanese trapdoor snail
+Amber snail
+Glass snail
+Door snail
+Whorl snail
+Garlic snail
+Milk snail
+Rosy wolfsnail|rosy wolf snail|wolf snail
+White garden snail
+Cuban painted snail|polymita|painted snail|cuban land snail
+Candy cane snail
+Keeled slug
+Ghost slug
+Yellow slug|yellow cellar slug
+Tree slug
+Semi-slug
+# Clams, oysters, scallops and mussels.
+Freshwater clam
+Pocketbook|pocketbook mussel
+Lion's paw scallop|lions paw
+Calico scallop
+Flame scallop|file clam|flame clam|rough file clam
+Butter clam
+Horse clam|gaper clam
+Blood clam|blood cockle|blood ark
+Pen shell
+Jingle shell
+Angel wing|angel wing clam
+Tellin
+Lucine
+Macoma
+Tuatua
+Date mussel|date shell
+Horse mussel
+Fingernail clam
+Pea clam|pea mussel
+Heart cockle
+Thorny oyster|spiny oyster|spondylus
+Saddle oyster
+Wing oyster
+Hammer oyster
+Mangrove oyster
+Kumamoto oyster|kumamoto
+Sydney rock oyster
+Cockscomb oyster
+Nut clam
+Carpet shell|carpet clam
+Trough shell
+Otter shell|otter clam
+Turkey wing
+Watering pot shell|watering pot clam
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# The genus of the cuttlefish and the quahog's other name, each an answer of its own: moved to cuttlefish and quahog
+Sepia
+Hard clam
+# a second answer for the cowrie (the money cowry under the bare name): cowry moves to cowrie and the money cowry
+# is added back under its own name
+cowry
+# a freshwater mussel filed under the word "queen": added back as the rock pocketbook
+Queen
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+blue ringed octopus|Blue-ringed octopus
+green lipped mussel|Green-lipped mussel
+roman snail|Roman snail (escargot)
+Tun shells|Tun shell
+Venus clams|Venus clam
+Freshwater Snails|Freshwater snail
+Rudists|Rudist
+monoplacophorans|Monoplacophoran
+Headshield slugs|Headshield slug
+sidegill slugs|Sidegill slug
+leaf-veined slugs|Leaf-veined slug
+Nassa mud snails|Nassa mud snail
+false limpets|False limpet
+New Zealand giant landsnails|New Zealand giant land snail

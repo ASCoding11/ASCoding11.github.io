@@ -86,8 +86,8 @@ congo|congo drc|droc|rdc|belgian congo|republica democratica del congo
 south sudan|s sudan|sudan del sur
 sao tome and principe|stp|sao tome e principe|santo tome y principe|sao tome principe
 central african republic|central african rep|central africa republic|republica centroafricana|centrafrique
-# Spellings the typo guesser cannot settle (Nigera is one letter from both Nigeria and Niger; Gana is too short).
-nigeria|nigera
+# A spelling the typo guesser cannot settle (Gana is too short to put right unasked). Not "nigera": it is one
+# letter from both Nigeria and Niger, so the game offers both as buttons and the player picks.
 ghana|gana|gold coast
 # Names from before independence, which people still know.
 ethiopia|abyssinia|etiopia

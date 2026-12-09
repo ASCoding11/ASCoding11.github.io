@@ -20,6 +20,8 @@ list: amphibians
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
+# Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
+Scott Bar salamander|Scottbar salamander
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 

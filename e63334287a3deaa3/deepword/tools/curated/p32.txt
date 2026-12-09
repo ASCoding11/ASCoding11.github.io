@@ -92,14 +92,15 @@ sardegna
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
 # Montecristo (the Count's island is real), Vulcano (it gave volcanoes their name), Delos (where Apollo was born),
 # Patmos (where Revelation was written), Spinalonga (the leper island off Crete), Skopelos (where Mamma Mia! was
-# filmed), Skorpios (the Onassis island), Samothrace (the Winged Victory).
+# filmed), Poveglia (the "haunted" quarantine island in the Venice lagoon), Samothrace (the Winged Victory).
+# Skorpios (the Onassis island) was a gem; too few players could name it, so it stays at 90 as an ordinary find.
 montecristo
 vulcano
 delos
 patmos
 spinalonga
 skopelos
-skorpios
+poveglia
 samothrace
 
 [deep]
@@ -170,7 +171,7 @@ Illa de Tagomago|tagomago
 S'Espalmador|espalmador
 Tabarca|nueva tabarca|isla de tabarca
 Medes Islands|illes medes|islas medes
-Perejil Island|isla perejil|isla de perejil
+Perejil Island|isla perejil|isla de perejil|parsley island
 Benidorm Island|isla de benidorm
 Dragonera|sa dragonera
 Peñón de Vélez de la Gomera|penon de velez
@@ -183,6 +184,25 @@ Sedir Island|cleopatra island|cleopatras island
 Arwad|ruad|ruad island
 Galite Islands|la galite|galita
 Nikouria near Amorgos|nikouria
+# second curator: short and local names of answers the data has, refused before
+San Lazzaro degli Armeni|san lazzaro
+Rineia|rhenia|rinia
+Antipaxos|antipaxi|antipaxoi
+Ereikoussa|erikousa|erikoussa
+Alboran Island|isla de alboran
+Illa Conillera|conillera|sa conillera
+St Paul's Island|selmunett
+sicily|trinacria
+# the Italian names of Dalmatian islands, like brazza, lissa and cherso that the list has already
+hvar|lesina
+korcula|curzola
+Rab|arbe
+Lastovo|lagosta
+Lokrum|lacroma
+# Melita is Malta's Latin name (Acts 28); the data gave it to Mljet, which players typing it do not mean
+malta|melita
+# Tino (Gulf of La Spezia) cannot be added bare: the plural rule reads it as Tinos. The full name works.
+Isola del Tino|isola del tino
 # names the data spelt with letters the game cannot read (d with a stroke, dotless i)
 Sveti Đorđe Island|sveti dorde|sveti djordje|sveti dorde island
 Sveta Neđelja|sveta nedelja|sveta nedjelja
@@ -231,6 +251,7 @@ Levant Island|le minimum|levant
 Unije|nia
 Isla del Rey|king island
 Benidorm Island|benidorm
+Mljet|melita
 
 [show]
 # A better name to show for an answer: answer|Shown Name

@@ -128,3 +128,19 @@ crab eating fox|common fox
 Common jackal
 
 [show]
+# Names that lost their apostrophe or hyphen, and the gems (the Seafloor find is shown to everyone).
+bat eared fox|Bat-eared fox
+crab eating fox|Crab-eating fox
+black backed jackal|Black-backed jackal
+side striped jackal|Side-striped jackal
+short eared dog|Short-eared dog
+ruppells fox|Rüppell's fox
+blanfords fox|Blanford's fox
+darwins fox|Darwin's fox
+ethiopian wolf|Ethiopian wolf
+new guinea singing dog|New Guinea singing dog
+tibetan fox|Tibetan fox
+island fox|Island fox
+bush dog|Bush dog
+falkland islands wolf|Falkland Islands wolf
+african wolf|African golden wolf

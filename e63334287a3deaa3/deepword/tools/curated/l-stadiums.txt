@@ -359,6 +359,49 @@ arthur ashe stadium|billie jean king national tennis center|usta billie jean kin
 ascot|royal ascot|ascot racecourse
 aintree|aintree racecourse
 Sporting Park|childrens mercy park
+# The game does not drop "Stadium" the way it drops "the", so a ground known by its bare name also gets the form
+# with "Stadium" (or the other kind word) that players add, and a few slips that still name one place exactly.
+anfield|anfield stadium
+old trafford|old trafford stadium
+stamford bridge|stamford bridge stadium
+camp nou|el camp nou|estadi camp nou
+rose bowl|rose bowl stadium
+cotton bowl|cotton bowl stadium
+fenway park|fenway stadium
+wrigley field|wrigley stadium
+lambeau field|lambeau stadium
+la bombonera|bombonera stadium|la bombonera stadium
+el monumental|el monumental stadium
+birds nest|birds nest stadium|beijing olympic stadium|olympic stadium beijing
+london stadium|london olympic stadium
+stadio olimpico|rome olympic stadium|olympic stadium rome
+stadium australia|sydney olympic stadium
+los angeles memorial coliseum|la memorial coliseum|los angeles coliseum
+astrodome|houston astrodome
+shea stadium|shea
+ebbets field|ebbets
+candlestick park|candlestick
+eden gardens|eden gardens stadium
+ellis park|ellis park stadium
+newlands|newlands stadium|newlands cricket ground
+highbury|highbury stadium|arsenal stadium
+molineux|molineux stadium
+elland road|elland road stadium
+wimbledon|wimbledon stadium
+the o2|millennium dome
+principality stadium|principality
+Mineirão|mineirao stadium
+metropolitano|metropolitano stadium
+hard rock stadium|hard rock
+gillette stadium|gillette
+allegiant stadium|allegiant
+barclays center|barclays
+oracle park|att park
+la bombonera|estadio alberto j armando|alberto j armando
+maracana|estadio mario filho
+groupama stadium|parc olympique lyonnais|stade des lumieres
+lords|lords stadium
+allen fieldhouse|phog allen fieldhouse
 # The answers below are real venues the list was missing.
 # Football in the NFL, baseball, basketball and hockey homes, past and present
 Bank of America Stadium|bofa stadium|ericsson stadium|panthers stadium
@@ -371,6 +414,7 @@ American Family Field|miller park|amfam field
 Chase Field|bank one ballpark
 Oakland Coliseum|oakland alameda county coliseum|ringcentral coliseum|oco coliseum|o co coliseum|overstock coliseum|mcafee coliseum|network associates coliseum
 Sutter Health Park|raley field
+George M. Steinbrenner Field|steinbrenner field|legends field
 Turner Field|centennial olympic stadium|atlanta olympic stadium|center parc stadium|georgia state stadium
 Polo Grounds
 Kingdome
@@ -584,7 +628,7 @@ El Jem Amphitheatre|amphitheatre of el jem|el jem
 Holmenkollen|holmenkollbakken|holmenkollen ski jump
 London Aquatics Centre
 # Latin America
-Morumbi|estadio do morumbi|morumbis|cicero pompeu de toledo
+Morumbi|estadio do morumbi|morumbis|cicero pompeu de toledo|morumbi stadium
 Neo Química Arena|arena corinthians|corinthians arena|itaquerao
 Allianz Parque|palestra italia
 Julio Martínez Prádanos National Stadium|estadio nacional de chile
@@ -644,6 +688,39 @@ Kings Park Stadium|kings park
 Sky Stadium|wellington regional stadium|westpac stadium|the cake tin
 Forsyth Barr Stadium|forsyth barr|dunedin stadium
 Cbus Super Stadium|robina stadium|skilled park
+Estadio Monumental U|monumental u|estadio monumental de lima|estadio monumental u
+Estadio Nacional del Peru|estadio nacional de lima
+Aspire Dome
+Kingdom Arena
+Japoma Stadium
+# Seen in films, on kids' TV or at big moments
+ESPN Wide World of Sports Complex|espn wide world of sports|wide world of sports
+Howard J. Lamade Stadium|lamade stadium|howard lamade stadium
+Field of Dreams
+Rickwood Field
+Hayward Field
+Ryogoku Kokugikan|kokugikan|ryogoku sumo hall
+Semple Stadium
+GMHBA Stadium|kardinia park
+Miami Orange Bowl|orange bowl|orange bowl stadium
+Tulane Stadium
+Tampa Stadium|houlihans stadium|big sombrero
+Rasunda Stadium|rasunda
+O2 Arena Prague|sazka arena
+Avicii Arena|ericsson globe|globen
+Riviera Country Club
+ARCO Arena|sleep train arena
+The Omni|omni coliseum
+Cow Palace
+Reunion Arena
+Compaq Center|the summit houston
+Market Square Arena
+Jawaharlal Nehru Stadium|jln stadium
+DY Patil Stadium|dy patil
+National Stadium Karachi|national bank stadium
+R. Premadasa Stadium|premadasa stadium
+Brabourne Stadium
+Sher-e-Bangla National Cricket Stadium|sher e bangla stadium|mirpur stadium
 
 [drop]
 # Data answers that are not a famous stadium, arena or sports ground: a generic word or temporary venue name, a
@@ -702,4 +779,24 @@ Telekom Center Athens|indoor hall
 Dolen Omurzakov Stadium|spartak stadium
 
 [show]
+# The ground's current name for the data's old one; the gems and the lure as the reveal should print them; and
+# names whose apostrophe or accent plain typing loses.
 Sporting Park|Children's Mercy Park
+panathenaic stadium|Panathenaic Stadium
+circus maximus|Circus Maximus
+ebbets field|Ebbets Field
+koshien|Koshien Stadium
+astrodome|Astrodome
+the crucible|The Crucible
+colosseum|Colosseum
+santiago bernabeu|Santiago Bernabéu
+maracana|Maracanã
+lords|Lord's
+levis stadium|Levi's Stadium
+birds nest|Bird's Nest
+st james park|St James' Park
+st marys|St Mary's Stadium
+san mames|San Mamés
+ramon sanchez-pizjuan|Ramón Sánchez-Pizjuán
+benito villamarin|Benito Villamarín
+estadio da luz|Estádio da Luz

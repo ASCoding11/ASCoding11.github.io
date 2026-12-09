@@ -321,6 +321,11 @@ tabby
 siamese cat
 brontosaurus
 sabertooth
+# Common answers that are animals of their own (not spellings of snake, turtle, frog or wolf): said, so 70 at most
+anaconda
+sea turtle
+poison dart frog
+arctic wolf
 
 [lure]
 # The "weird animal" everyone has seen a video about: it feels deep, but in a game about rare answers lots of
@@ -349,6 +354,20 @@ dhole
 # (every hand-written answer of weight 3 to 5 in this list is an everyday animal and is on the said list above)
 
 [drop]
+# Spellings the data hung on another animal: these are what people mean by them (the [add] lines take them)
+Atlantic mackerel|joey
+Hamerkop|hammerhead
+Hamerkop|hammer head
+Spiny lobster|crawfish
+Domestic rabbit|bunny rabbit
+sabre-toothed cat|saber toothed tiger
+sabre-toothed cat|sabre toothed tiger
+# Second entries for an animal the list already has (cattle is the cow, a gull the seagull, a humpback the whale)
+Cattle
+Gull
+Humpback
+# "mantis" on its own is what people type for the praying mantis (the [add] line below makes it a spelling of it)
+Mantis
 # The data hung these on the wrong animal: "dogs" and "wolves" were spellings of the coyote, and one made-up
 # entry swallowed the herring, the mackerel and a kangaroo's joey.
 coyote|dogs
@@ -407,6 +426,7 @@ barracuda|thichlip mullet|thick lipped mullet|thick lipped grey mullet|thicklip 
 barracuda|slender baardman|slender tasselfish|striped mullet|blunt snouted mullet|bluntsnouted mullet|striped goatfish|snouted mullet
 
 [show]
+praying mantis|Praying mantis
 olm|Olm
 saiga|Saiga
 tuatara|Tuatara
@@ -423,6 +443,23 @@ pronghorn|Pronghorn
 horseshoe crab|Horseshoe Crab
 
 [add]
+# Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
+Andersen's bare-backed fruit bat
+Chapman's bare-backed fruit bat
+Lesser bare-backed fruit bat
+Biak bare-backed fruit bat
+Panaeati bare-backed fruit bat
+Beaufort's bare-backed fruit bat
+Bare-rumped sheath-tailed bat|bare-rumped sheathtail bat
+Scott Bar salamander|Scottbar salamander
+Black-tailed giant rat
+Bougainville giant rat
+Isabel giant rat
+Lesser big-footed mouse
+Eastern dobsonfly
+Blue rock whiting
+Ground mullet
+Dark shrew
 # One more spelling for an animal the list has: the young, the male and female, the plural nobody spells with an s,
 # and the word a small child uses. They score as that animal does.
 dog|puppy|pup|doggy|puppy dog|hound|mutt

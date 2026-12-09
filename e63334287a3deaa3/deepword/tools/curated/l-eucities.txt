@@ -3,8 +3,8 @@ list: eucities
 # top of tools/curate.js. Prompts that use the list:
 #   17 | Name a city in Europe
 # Europe here: the continent west of the Urals and the Ural River, its islands, Cyprus and the European part of
-# Turkey (Istanbul, Edirne). Not counted: Russia east of the Urals, France's overseas departments, Greenland, and
-# Georgia, Armenia, Azerbaijan and Kazakhstan (often called Asia; left out on purpose, see the [drop] notes).
+# Turkey (Istanbul, Edirne). Not counted: Russia east of the Urals, France's overseas departments and Greenland.
+# Georgia, Armenia, Azerbaijan and Kazakhstan are not in the list either (most maps put them in Asia).
 
 [said]
 # What a crowd of mostly American high-school players (and some British ones) types, most said first. Spanish
@@ -249,7 +249,7 @@ larnaca
 gibraltar
 
 [lure]
-# The "clever" picks: tiny countries' capitals and Game of Thrones towns feel rare, and lots of players reach for them.
+# The "clever" picks: small countries' capitals and a Game of Thrones town feel rare, and lots of players reach for them.
 reykjavik
 vatican city
 dubrovnik
@@ -321,7 +321,8 @@ Eton
 St Ives|saint ives
 Whitby
 Aberystwyth
-St Davids|st david's|saint davids|saint david's
+St Davids|st david's|saint davids|saint david's|tyddewi
+Carmarthen|caerfyrddin
 Llandudno
 Fort William
 Oban
@@ -336,6 +337,122 @@ Fátima|fatima
 Jerez de la Frontera|jerez
 Portofino
 Mdina
+# Famous small towns and villages the data leaves out (it stops at about 20,000 people): the ones travellers, UK
+# players and history lessons name. Islands, regions and ski areas without a town of that name are left out.
+St Asaph
+Ascot
+Henley-on-Thames|henley
+Glastonbury
+Alnwick
+Berwick-upon-Tweed|berwick
+Holyhead
+Conwy
+Caernarfon
+Tenby
+Lyme Regis
+Rye
+Arundel
+Sandwich
+Bakewell
+Skipton
+Haworth
+Matlock
+Knaresborough
+Windermere
+Keswick
+Ambleside
+Hexham
+Padstow
+Dartmouth
+Southwold
+Cromer
+Kirkwall
+Lerwick
+Stornoway
+Portree
+Pitlochry
+Aviemore
+Gretna Green|gretna
+Linlithgow
+Tobermory
+Stonehaven
+Peterhead
+Fraserburgh
+Kildare
+Wicklow
+Cobh
+Dingle
+Westport
+Donegal
+Bantry
+Kenmare
+Enniskillen
+Portrush
+Strabane
+Giverny
+Étretat
+Rocamadour
+Saint-Émilion|st emilion
+Gordes
+Cognac
+Cassis
+Collioure
+Chablis
+Saint-Jean-Pied-de-Port|st jean pied de port
+Courchevel
+Megève
+Val-d'Isère|val d isere
+Vernazza
+Manarola
+Riomaggiore
+Monterosso al Mare|monterosso
+Varenna
+Pienza
+Polignano a Mare|polignano
+Cadaqués
+Tossa de Mar
+Albarracín
+Setenil de las Bodegas|setenil
+Frigiliana
+Dinkelsbühl
+Mittenwald
+Cochem
+Rüdesheim am Rhein|rudesheim|ruedesheim
+Meersburg
+Bad Ischl
+Dürnstein
+Melk
+Wengen
+Gstaad
+Verbier
+Saas-Fee
+Vevey
+Gruyères
+Appenzell
+Engelberg
+Andermatt
+Giethoorn
+Marken
+Durbuy
+Reine
+Svolvær
+Abisko
+Åre
+Monemvasia
+Kalambaka
+Hydra
+Parga
+Lindos
+Motovun
+Opatija
+Perast
+Telč
+Tihany
+Óbidos
+Selfoss
+Châlons-en-Champagne|chalons en champagne
+Lüleburgaz
+Kırklareli
 # Real towns whose name the data had hung on another answer (that spelling is dropped below and made again here)
 Colmar|kolmar
 Kalmar|kalmar kommuna|kalmar stad
@@ -443,6 +560,25 @@ helsinki|helsingfors
 vilnius|wilno|vilna
 brno|brunn
 samara|kuybyshev
+rome|rom
+edinburgh|dun eideann
+portsmouth|pompey
+barcelona|barca
+birmingham|brum
+podgorica|titograd
+chemnitz|karl marx stadt
+luhansk|voroshilovgrad|lugansk
+kropyvnytskyi|kirovohrad|kirovograd
+mariupol|zhdanov
+dnipro|yekaterinoslav|ekaterinoslav
+sovetsk|tilsit
+plovdiv|philippopolis
+chernivtsi|czernowitz|chernovtsy
+cluj napoca|klausenburg
+budapest|buda|pest
+lyon|lugdunum
+vienna|vindobona
+zadar|zara
 # St for Saint, where only one of the two was taken
 saint malo|st malo
 saint quentin|st quentin
@@ -493,6 +629,8 @@ Leer|lier|lierre|lijr
 Altenburg|mosonmagyarovar|magyarovar
 Saint-Étienne|saint etienne du rouvray|sent etjen di ruvre|sent ehten dju ruvreh
 Durango|tavira
+Riom|rom
+Stara Zagora|zara
 Vitoria-Gasteiz|vittoria|vittoria sicily|vittoira
 Saint-Denis|saint denis reunion|saint denis de la reunion
 # Junk spellings: a Paris district and a church under Luxembourg

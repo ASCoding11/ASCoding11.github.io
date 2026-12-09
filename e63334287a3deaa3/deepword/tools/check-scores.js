@@ -59,7 +59,8 @@ const h = game.load({ bank: BANKDIR, rank: false, html: HTML }), C = curate.read
     // (q, the names guess() leaves alone, comes from guard.js at apply time, and a prompt's fa from a data feed at
     // build time, not from the curated files: both are left out of the comparison)
     const built = r => { const o = Object.assign({}, r, { q: '' }), p = {}; for (const i in r.p || {}) { const x = Object.assign({}, r.p[i]); delete x.fa; if (Object.keys(x).length) p[i] = x; } o.p = p; return o; };
-    const want = RES.has(key) ? RES.get(key).line : '', have = g.RANK[key] ? curate.rankLine(key, built(g.RANK[key])) : '';
+    // (curate.js compile carries both over from the bank's own rank line, so they are left out on both sides)
+    const want = RES.has(key) ? curate.rankLine(key, built(RES.get(key).payload)) : '', have = g.RANK[key] ? curate.rankLine(key, built(g.RANK[key])) : '';
     if (want !== have) fails.push('bank/' + g.index[key][0] + '.js: its curated part is not what tools/curated/ gives now (run node tools/curate.js apply)');
     const r = g.RANK[key]; if (!r) continue;
     const map = new Map(); for (const e of g.all(key)) for (const a of e.al) if (!map.has(a)) map.set(a, e);

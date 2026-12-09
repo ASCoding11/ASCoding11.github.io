@@ -112,35 +112,42 @@ pietermaritzburg
 [add]
 # --- other names for answers the list has ---
 # Short forms and nicknames people really use.
-johannesburg|jozi|johannesburgo|johannesburg south africa
+johannesburg|jozi|joeys|jhb|johannesburgo
 port elizabeth|pe
-dar es salaam|dar|dar es salaam tanzania
+dar es salaam|dar
 victoria falls|vic falls
-casablanca|casa|casablanca morocco
+casablanca|casa
 antananarivo|tana
 bloemfontein|bloem
+plettenberg bay|plett
+# The short forms South Africans write for their cities.
+cape town|cpt
 # French, Spanish and Afrikaans names (Spanish is common among American players).
-cape town|kaapstad|ciudad del cabo|le cap|cape town south africa
+cape town|kaapstad|ciudad del cabo|le cap
 cairo|el cairo|le caire|kairo|fustat
-alexandria|alejandria|alexandrie|alexandria egypt
-algiers|alger|argel|algiers algeria
-tunis|tunez|tunis tunisia
-khartoum|jartum|cartoum|khartoum sudan
+alexandria|alejandria|alexandrie
+algiers|alger|argel
+tunis|tunez
+khartoum|jartum|cartoum
 djibouti|jibuti|yibuti
 timbuktu|tombouctou|tombuctu
 # Old names, and new names for places better known by the old one.
-kinshasa|leopoldville|kinshasa congo|kinshasa drc
+kinshasa|leopoldville
 kisangani|stanleyville
-harare|salisbury|harare zimbabwe
-luxor|thebes|luxor egypt
+harare|salisbury
+luxor|thebes
 annaba|hippo regius
-pretoria|tshwane
-durban|ethekwini
+pretoria|tshwane|pta
+durban|ethekwini|dbn|durbs
 butare|huye
 grahamstown|makhanda
 antsiranana|diego suarez
 emalahleni|witbank
 louis trichardt|makhado
+queenstown|komani
+mafikeng|mmabatho
+# Segu is the old name of Segou (the data had it under Seguela: see [drop]).
+segou|segu
 # Spellings the data does not have.
 garoowe|garowe
 gaalkacyo|galkayo|galkacyo
@@ -154,20 +161,10 @@ djenne|jenne|jenne jeno
 yamoussoukro|yamasoukro|yamasukro|yamusukro
 nouakchott|nuakchot
 pietermaritzburg|pmb
-# City and country typed together, for the answers most people give.
-lagos|lagos nigeria
-marrakech|marrakech morocco|marrakesh morocco
-addis ababa|addis ababa ethiopia
-accra|accra ghana
-dakar|dakar senegal
-abuja|abuja nigeria
-giza|giza egypt
-kampala|kampala uganda
-zanzibar|zanzibar tanzania
-benghazi|benghazi libya
-kigali|kigali rwanda
-rabat|rabat morocco
-tangier|tangier morocco
+wad medani|wad madani
+al burayqah|brega
+siwa|siwa oasis
+# (City and country typed together, "Lagos Nigeria", need no line: the game reads them already.)
 # --- real answers the list is missing ---
 # Old cities that a history class or a museum trip teaches. Carthage is also a town today. The ones that are
 # only ruins now say so in the name they are shown under, so nobody takes Memphis for the one in Tennessee.
@@ -180,19 +177,24 @@ Cyrene (ancient city)|Cyrene
 Volubilis (ancient city)|Volubilis
 Koumbi Saleh (ancient city)|Koumbi Saleh|Kumbi Saleh
 Sijilmasa (ancient city)|Sijilmasa|Sijilmassa
+Tanis (ancient city)|Tanis
+Abydos (ancient Egypt)|Abydos
+Dougga (ancient city)|Dougga|Thugga
+Mapungubwe (ancient city)|Mapungubwe
 # Old trading towns that are still lived in.
 Timgad
 Kilwa|Kilwa Kisiwani|Kilwa Masoko
 Oualata|Walata
 Chinguetti
 Ouadane
+Kerma
+Djemila
 Zeila|Zeyla
 # The two Spanish cities on the African coast.
 Ceuta|Sebta
 Melilla
-# Island of Mozambique: the data called it "Mozambique", which let the country count as a city (see [drop]). Its
-# other names cannot be given here: the tool still reads them as the dropped answer.
-Island of Mozambique
+# Island of Mozambique: the data called it "Mozambique", which let the country count as a city (see [drop]).
+Island of Mozambique|Mozambique Island|Ilha de Mocambique
 # Small towns people know from holidays, films and the news.
 Sidi Bou Said
 Matmata
@@ -258,6 +260,13 @@ Mahébourg|Mahebourg
 Grand Baie|Grand Bay
 Port Mathurin
 Saidia
+Tipaza|Tipasa
+Ras Lanuf
+El Quseir|Quseir
+# Two towns the data filed under Victoria, the capital of Seychelles (Limbe in Cameroon was called Victoria until
+# 1982): see [drop].
+Limbe
+Tongaat
 # South Africa: suburbs and townships that people name as places in their own right, and small towns on the
 # tourist routes.
 Sandton
@@ -296,6 +305,10 @@ Hazyview
 Graskop
 Colesberg
 Langebaan
+Durbanville
+Kempton Park
+Springs (South Africa)|Springs
+Springbok (South Africa)|Springbok
 
 [drop]
 # A country, a person and a city in India: each is a small place in the data, but typed here they are mistakes.
@@ -330,6 +343,15 @@ yei|jejus
 cape town|west side
 # Not for a school.
 le tampon|tampon
+# A country typed as a city (Benin City is never just "Benin" today), and spellings filed under the wrong town:
+# Durbanville is near Cape Town, not part of Durban; Formosa (Taiwan) is only the old Portuguese name of the bay;
+# Eastleigh is in Nairobi; Segu is Segou; Limbe and Tongaat are towns of their own (added back under [add]).
+benin city|benin
+durban|durbanville
+plettenberg bay|formosa
+orkney|eastleigh
+seguela|segu
+victoria|limbe|limbe cameroon|tongaat|itongaat|tongaat village
 
 [show]
 # Clumsy names from the data.
@@ -341,6 +363,11 @@ medina estates|Madina
 chilanga township|Chilanga
 pleebo city|Pleebo
 samara|Semera
+al burayqah|Brega
+ebute ikorodu|Ikorodu
+el geneina fort|El Geneina
+the new capital|New Administrative Capital
+victoria|Victoria (Seychelles)
 # Real African towns that share a name with a far more famous place: say where they are, so that a player who
 # types one sees why it counted.
 newcastle|Newcastle (South Africa)

@@ -1770,8 +1770,18 @@ function updateDepthPill(){const d=Sea.d,z=d<=0?{n:'Surface'}:zoneOf(d);setText(
 // ---- stats and calendar ----
 // Best depth. The stored best stays as it is (it only ever goes up), but dives from before the six-value scoring
 // were on an easier scale. So what is shown is the deepest Daily dated on or after RULES_FROM once there is one,
-// and the stored best until then.
-const RULES_FROM='20261212';
+// and the stored best until then. RULES_FROM is this device's first day on the six-value scoring, saved in
+// rulesFrom the first time this page runs: that day, or the next one when that day's Daily was already started or
+// finished on the old page. So no Daily scored the old way counts, whatever day the update reaches the player.
+const RULES_FROM=(()=>{
+  let r=store.get('rulesFrom','');
+  if(!/^\d{8}$/.test(r)){
+    const t=dayKey(),td=store.get('today',null),played=!!((store.get('days',{})||{})[t]||(td&&td.day===t));
+    if(played){const d=new Date();d.setDate(d.getDate()+1);r=dayKey(d)}else r=t;
+    store.set('rulesFrom',r);
+  }
+  return r;
+})();
 function shownBest(days,best){let m=0;for(const k in days||{})if(/^\d{8}$/.test(k)&&k>=RULES_FROM&&+days[k]>m)m=+days[k];return m||+best||0}
 function refreshMenuStats(){
   const days=store.get('days',{})||{},best=shownBest(days,store.get('best',0)),dives=+store.get('dives',0)||0;

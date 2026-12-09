@@ -110,8 +110,24 @@ berry
 cranberry
 pink
 barbie pink
-# Not a colour, but it was written in by hand; it must not pay 90.
+topaz
+garnet
+onyx
+ash
+moss
+wine
+champagne
+blush
+army green
+hunter green
+# Not a colour, or only a thing that has one, but each was written in by hand; they must not pay 90.
 rainbow
+apple
+leaf
+cloud
+milk
+night
+shadow
 
 [lure]
 # The colour names that feel clever (the navy, a duck, a plant, Maroon 5, a wine region, an eggplant, a liqueur) and
@@ -141,10 +157,6 @@ magnolia
 saffron
 walnut
 almond
-garnet
-topaz
-onyx
-ash
 smoke
 iron
 pewter
@@ -173,25 +185,18 @@ heather
 cornflower
 forget me not
 iris
-moss
 fern
 pine
-leaf
-apple
 pea
 bottle green
 racing green
 robin egg blue
 tortoiseshell
 shell pink
-milk
 bone
 chalk
-cloud
 fog
 storm
-shadow
-night
 coal
 ink
 pitch
@@ -238,7 +243,7 @@ banana|banana yellow
 strawberry|strawberry red|strawberry blonde
 sapphire|sapphire blue
 indigo|indigo blue
-khaki|khaki green
+khaki|khaki green|kakhi
 caramel|carmel|caramel brown
 honey|honey gold|honey blonde
 mustard|mustard yellow
@@ -246,7 +251,7 @@ jade|jade green
 pearl|pearl white|pearly white
 ivory|ivory white
 ebony|ebony black
-mahogany|mahogany brown
+mahogany|mahogany brown|mahagony
 charcoal|charcoal grey
 slate|slate grey|slate blue
 rust|rusty|rust red|rust orange
@@ -268,7 +273,7 @@ chestnut|chestnut brown
 amethyst|amethyst purple|amythest
 aqua|aqua blue
 denim|denim blue
-ocean|ocean blue
+ocean|ocean blue|sea|sea blue
 seafoam|seafoam green
 sage|sage green
 candy|candy apple red|candy red|cotton candy
@@ -289,10 +294,11 @@ pitch|pitch black
 coal|coal black
 ink|ink black
 raven|raven black
-sienna|burnt sienna|raw sienna
+sienna|burnt sienna|raw sienna|siena
 umber|burnt umber|raw umber
 ochre|yellow ochre|red ochre
-periwinkle|periwinkle blue
+vermilion|vermillion
+periwinkle|periwinkle blue|periwinkel
 cornflower|cornflower blue
 racing green|british racing green
 moss|moss green
@@ -326,7 +332,7 @@ daffodil|daffodil yellow
 primrose|primrose yellow
 sunflower|sunflower yellow
 poppy|poppy red
-saffron|saffron yellow
+saffron|saffron yellow|safron
 garnet|garnet red
 onyx|onyx black
 robin egg blue|robins egg blue|robins egg|robin egg
@@ -375,7 +381,7 @@ Matcha|matcha green
 Turmeric|tumeric|turmeric yellow
 Carmine
 Shamrock|shamrock green
-Army green|army
+Army green|army|military green
 Hunter green|hunter
 Kelly green|kelly
 Tiffany blue|tiffany
@@ -388,6 +394,17 @@ Ice|ice blue|icy blue
 Space grey|space gray
 School bus yellow
 Titian|titian red
+Mushroom|mushroom brown|mushroom grey
+Goldenrod
+Thistle
+Bluebell
+Heliotrope
+Asparagus
+Elephant grey
+Parrot green
+Battleship grey
+Putty
+Sunshine yellow
 
 [drop]
 # Spellings written under the wrong answer in prompts.js; each is added back above as an answer of its own.

@@ -127,6 +127,7 @@ module.exports = (h) => {
     // character type villain or supervillain
     job('villains', 'VALUES ?vt { wd:Q290691 wd:Q6498903 } ?item wdt:P9071 ?vt .', 0, { classes: 'P31', unis: 'P1080', types: 'P9071', occs: 'P106' }),
     job('animchars', inst('Q15711870'), 1, CHAR),                       // animated character. Was 10, with every film character
+    job('animechars', inst('Q80447738'), 1, CHAR),                      // anime character (Ash Ketchum, Seto Kaiba): most are not also "animated character"
     job('vgchars', inst('Q1569167'), 1, CHAR),                          // video game character; was 10
 
     // ------------------------------------------------------------ films
@@ -252,10 +253,11 @@ module.exports = (h) => {
   const LEGEND = ['Q13002315', 'Q4271324'];                             // legendary figure, mythical character (Santa Claus)
   // a Disney or Pixar character at home: not one whose universe is somebody else's, and not a video game character
   const home = r => (!ids(r.unis).length || inUni(r, ...V(DISNEY), ...V(PIXAR))) && (!isA(r, C.vg) || inUni(r, ...V(DISNEY), ...V(PIXAR)));
-  // superhero comics and their films (most of whose characters have been in a cartoon or a game at some point), and
-  // cartoons for adults
+  // superhero comics and their films (most of whose characters have been in a cartoon or a game at some point)
   const CAPES = ['Q1152150', 'Q2246088', 'Q642878', 'Q931597', 'Q18281265', 'Q20775209', 'Q116545465'];
-  const ADULT_TOONS = ['Q101199114', 'Q64861227', 'Q113126505'];        // South Park, Family Guy, Hellaverse
+  // the one cartoon universe left out of "a cartoon character": Hazbin Hotel and Helluva Boss, whose cast names are
+  // not for a school game. (South Park and Family Guy stay in: Stewie Griffin and Eric Cartman are what people type.)
+  const HELLAVERSE = ['Q113126505'];
   const V = Object.values;
   // Minecraft: not the April Fools' jokes, proposed or removed things, or the mobs of two mods
   const MC_NOT = ['Q29063418', 'Q64728694', 'Q114426460', 'Q114422239'], MC_MODS = ['Q123155833', 'Q114396625'];
@@ -273,15 +275,17 @@ module.exports = (h) => {
     superheroes: f => f.ab('a Marvel superhero').concat(chars(f, 'superheroes', named), chars(f, 'superheroes_type', named)),
     // a villain who is not also listed as a superhero (Groot and Catwoman started out as villains)
     villains: f => chars(f, 'villains', r => named(r) && !any(r.types, [SUPERHERO])),
-    // cartoon characters: animated characters with an article somewhere, without the superhero-comics casts and
-    // the adult cartoons; then the casts of the cartoon universes and of Disney's and Pixar's films
-    cartoons: f => chars(f, 'animchars', r => known(r) && !inUni(r, ...CAPES, ...ADULT_TOONS) && !isA(r, C.literary, ...LEGEND)).concat(
+    // cartoon characters: animated and anime characters with an article somewhere (an animated Superman, Kaa or
+    // Paddington counts, though each is also a comics or book character), not legends (Santa Claus); then the casts
+    // of the cartoon universes and of Disney's and Pixar's films
+    cartoons: f => chars(f, 'animchars', r => known(r) && !inUni(r, ...HELLAVERSE) && !isA(r, ...LEGEND)).concat(chars(f, 'animechars', known),
       chars(f, 'uni_toons', r => isChar(r) && known(r)), chars(f, 'uni_toons2', r => isChar(r) && known(r)),
       chars(f, 'uni_disney', r => isChar(r) && known(r)), chars(f, 'disneychars', known), chars(f, 'pixarchars', known)),
-    // video game characters that did not come from a comic or a book (Darth Vader and the Joker are in games too),
-    // and the casts of the game universes
+    // every video game character with an article somewhere, and the casts of the game universes. A character that
+    // is also a comics or book character stays in: Max Payne, Thrall and Revan are all three, and so is Darth Vader,
+    // who has been in plenty of games.
     gamechars: f => f.ab('a Nintendo character').concat(
-      chars(f, 'vgchars', r => known(r) && (!isA(r, C.comics, C.literary) || inUni(r, ...V(GAMES), MINECRAFT))),
+      chars(f, 'vgchars', known),
       chars(f, 'uni_games', r => isChar(r) && known(r))),
     // the casts of Disney's and Pixar's films and shows, without the guests from elsewhere (Wreck-It Ralph has
     // M. Bison and Q*bert in it, Who Framed Roger Rabbit has Bugs Bunny)

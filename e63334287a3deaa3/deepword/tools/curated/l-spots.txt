@@ -2,29 +2,263 @@ list: spots
 # Curated answers for the list "spots" (bank file l-spots.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   61 | Name an animal with spots
-# One answer per line, in any spelling the list accepts (node tools/curate.js show spots prints them).
+# A subjective list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
+# Patches count as spots here, as they do in everyday speech (the cow and the giraffe are hand-written answers).
+# An everyday animal whose common forms are often spotted counts (dog, horse, pig, frog, snake ...), and is ranked
+# below, so it never pays 90.
+# Left out on purpose: zebra, okapi, bee, skunk (striped), lion, puma, tapir, wild boar and elk (only their young
+# are spotted), black panther (hidden rosettes), dolphin, turtle, jellyfish, spider and shark said on their own
+# (most are plain; the spotted kinds are answers by name), dalmatian pelican (named after a place, not spotted).
+# The two hand-written answers that are wrong for this question (tiger, jaguarundi) are dropped in l-spots@61.txt.
 # Then: node tools/curate.js check spots
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a player with thirty seconds says: the spotted cats and the dog from the film first, then the giraffe, the
+# ladybug and the farm, then the rest of the zoo, the pond and the pet shop.
+leopard
+cheetah
+dalmatian
+--- 3
+giraffe
+ladybug
+jaguar
+cow
+hyena
+dog
+deer
+--- 10
+frog
+horse
+pig
+ocelot
+salamander
+butterfly
+leopard gecko
+fish
+lynx
+bobcat
+serval
+cat
+seal
+snake
+appaloosa
+owl
+trout
+clouded leopard
+poison dart frog
+pufferfish
+--- 30
+# Said, but by few (70).
+koi
+stingray
+guinea fowl
+newt
+leopard seal
+bengal cat
+octopus
+spotted lanternfly
+moth
+peacock
+lizard
+beetle
+toad
+goat
+rabbit
+bird
+leopard frog
+spotted owl
+spotted dolphin
+great dane
+beagle
+pinto
+king cheetah
+fallow deer
+starling
+woodpecker
+moray eel
+python
+anaconda
+salmon
+catfish
+quail
+australian shepherd
+german shorthaired pointer
+english setter
+cocker spaniel
+australian cattle dog
+jack russell terrier
+savannah cat
+guinea pig
+grouper
+boxfish
+cuttlefish
+sea cucumber
+nudibranch
+corn snake
+box turtle
+monitor lizard
+axis deer
+sika deer
+thrush
+leopard cat
+leopard shark
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "rarer" spotted animals a player reaches for first when trying to beat leopard and cheetah.
+whale shark
+snow leopard
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, spotted all over, and each a nice surprise: the spotted marsupial, the skunk that does a handstand, the
+# shark whose stripes turn into spots, the smallest wild cat, the cat-like genet, the painted wolf of Africa and
+# the aquarium's bright blue-spotted ray.
+quoll
+spotted skunk
+zebra shark
+rusty-spotted cat
+genet
+african wild dog
+blue-spotted stingray
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# (every hand-written answer of weight 3 to 5 is on the said list)
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# More names for answers the list has. A kind of an answer is a spelling of it (rainbow trout is trout).
+leopard|amur leopard|african leopard|persian leopard|arabian leopard|indian leopard|spotted leopard
+giraffe|reticulated giraffe|masai giraffe
+ladybug|lady beetle|ladybeetle|ladybird beetle|asian lady beetle
+cow|holstein|holstein cow|holstein friesian|friesian|dairy cow|milk cow|cattle|calf|spotted cow
+deer|whitetail|whitetail deer|white tailed deer|baby deer
+axis deer|spotted deer|cheetal
+trout|rainbow trout|brown trout|brook trout|speckled trout|cutthroat trout|lake trout|sea trout|steelhead|spotted seatrout
+lynx|iberian lynx|eurasian lynx|canada lynx|canadian lynx
+spotted dolphin|atlantic spotted dolphin|pantropical spotted dolphin
+salamander|fire salamander|tiger salamander
+poison dart frog|poison dart|strawberry poison frog|strawberry poison dart frog|blue poison dart frog|dyeing poison frog
+leopard frog|northern leopard frog|southern leopard frog
+guinea fowl|helmeted guineafowl
+appaloosa|appaloosa horse|appy|leopard appaloosa
+spotted owl|northern spotted owl|mexican spotted owl
+starling|european starling
+thrush|song thrush|wood thrush|mistle thrush|hermit thrush
+puffer fish|porcupinefish|porcupine fish|porcupine puffer|guineafowl puffer|dogface puffer|fugu
+boxfish|cowfish|trunkfish|yellow boxfish|spotted boxfish
+harbor seal|harbour seal|common seal
+leopard gecko|gecko|leo gecko
+koi|koi fish|koi carp|nishikigoi
+clouded leopard|sunda clouded leopard
+genet|common genet|small spotted genet|large spotted genet|spotted genet|genet cat
+civet|african civet|civet cat|palm civet|asian palm civet
+spotted skunk|eastern spotted skunk|western spotted skunk
+cocker spaniel|cocker|english cocker spaniel|american cocker spaniel
+australian cattle dog|blue heeler|red heeler|heeler|cattle dog|queensland heeler
+appenzeller|appenzeller sennenhund|appenzell mountain dog
+butterfly|monarch|monarch butterfly|painted lady|swallowtail|swallowtail butterfly|red admiral|fritillary|buckeye butterfly|common buckeye|peacock butterfly|owl butterfly
+moth|leopard moth|giant leopard moth|polyphemus moth|io moth|cecropia moth|atlas moth|luna moth|tiger moth|garden tiger moth|emperor moth
+peacock|peafowl|indian peafowl
+nudibranch|sea slug
+octopus|white spotted octopus|blue ringed octopus
+# Answers the list was missing.
+Dog|puppy|pup|doggy|doggo|spotted dog
+Cat|kitten|kitty|house cat|housecat|spotted cat|spotted tabby|calico|calico cat
+Horse|pony|foal|spotted horse|dapple grey|dapple gray|dapple grey horse|dapple gray horse|pony of the americas
+Pig|piglet|hog|swine|spotted pig
+Frog|spotted frog|pickerel frog
+Toad|american toad|green toad
+Newt|red spotted newt|eastern newt|red eft|eft|great crested newt|crested newt|smooth newt
+Fish|spotted fish
+Snake|spotted snake
+Python|ball python|royal python|spotted python|carpet python|burmese python|childrens python
+Corn snake|cornsnake|red rat snake
+Anaconda|green anaconda|yellow anaconda
+Lizard|spotted lizard
+Tokay gecko|tokay
+Gila monster|gila
+Leopard lizard|long nosed leopard lizard
+Monitor lizard|monitor|nile monitor|savannah monitor|lace monitor|spotted tree monitor
+Leopard tortoise
+Box turtle|eastern box turtle|ornate box turtle
+Blanding's turtle|blandings turtle|blanding turtle
+Owl|snowy owl|barn owl|burrowing owl|screech owl|eastern screech owl|spotted eagle owl
+Bird
+Woodpecker|great spotted woodpecker|lesser spotted woodpecker|spotted woodpecker|downy woodpecker|hairy woodpecker
+Northern flicker|flicker|yellow shafted flicker|common flicker
+Spotted sandpiper
+Spotted towhee
+Spotted dove
+African penguin|cape penguin|black footed penguin
+Stingray|sting ray|freshwater stingray|motoro stingray|leopard stingray|leopard whipray|round stingray|spotted stingray
+Blue-spotted stingray|blue spotted stingray|bluespotted stingray|blue spotted ray|bluespotted ribbontail ray|blue spotted ribbontail ray|ribbontail ray|ribbontail stingray
+Moray eel|moray|spotted moray|honeycomb moray|snowflake moray|leopard moray
+Salmon|chinook salmon|king salmon|coho salmon|atlantic salmon
+Arctic char|char|charr|arctic charr|dolly varden
+Pike|northern pike
+Gar|spotted gar|longnose gar|alligator gar|florida gar
+Catfish|channel catfish|spotted catfish|pictus catfish|pictus cat
+Pleco|plecostomus|leopard pleco|sailfin pleco|common pleco
+Dalmatian molly|dalmation molly
+Plaice|european plaice
+Flounder|peacock flounder|summer flounder
+Clown triggerfish
+Spanish mackerel
+Spotted ratfish|ratfish
+Zebra shark
+Epaulette shark
+Wobbegong|spotted wobbegong|carpet shark
+Dogfish|spotted dogfish|lesser spotted dogfish|small spotted catshark|catshark|nursehound|greater spotted dogfish|spiny dogfish|spurdog
+Bamboo shark|white spotted bamboo shark|whitespotted bamboo shark
+Narwhal
+Spotted seal|largha seal
+Grey seal|gray seal
+Ringed seal
+Leopard slug|great grey slug
+Banana slug
+Cowrie|cowry|tiger cowrie
+Spotted jellyfish|white spotted jellyfish|australian spotted jellyfish|spotted lagoon jelly|lagoon jellyfish
+Spotted lanternfly|lanternfly|lantern fly|spotted lantern fly
+Beetle|spotted cucumber beetle|cucumber beetle
+Quoll|tiger quoll|spotted tailed quoll|spotted tail quoll|eastern quoll|western quoll|northern quoll|chuditch
+Spotted cuscus|cuscus|common spotted cuscus
+Spotted bat
+Chevrotain|mouse deer|spotted chevrotain|indian spotted chevrotain|water chevrotain|spotted mouse deer
+African wild dog|painted dog|painted wolf|cape hunting dog|african painted dog|african hunting dog
+Leopard cat
+Fishing cat
+Rusty-spotted cat|rusty spotted cat
+Black-footed cat|black footed cat
+Oncilla|little spotted cat|northern tiger cat|southern tiger cat
+Geoffroy's cat|geoffroys cat|geoffroy cat
+Kodkod|guina
+Andean mountain cat|andean cat
+Marbled cat
+Bengal cat|bengal|bengal kitten
+Egyptian Mau|mau
+Ocicat
+Savannah cat|savannah|savanna cat
+Serengeti cat|serengeti
+Pixie-bob|pixiebob|pixie bob
+Great Dane|harlequin great dane|dane
+German shorthaired pointer|german shorthair|german shorthaired|gsp|shorthaired pointer|german pointer
+Pointer|english pointer
+Catahoula leopard dog|catahoula|catahoula leopard|leopard dog|louisiana catahoula leopard dog|catahoula cur
+Australian shepherd|aussie|aussie shepherd|blue merle|merle
+Bluetick coonhound|bluetick|blue tick coonhound|blue tick hound
+Brittany|brittany spaniel
+Jack Russell terrier|jack russell|jack russel|parson russell terrier
+English springer spaniel|springer spaniel|springer
+Pinto|pinto horse|paint horse|paint|painted horse|piebald|skewbald|piebald horse
+Knabstrupper|knabstrup|knabstrup horse
+Gloucestershire Old Spots|gloucestershire old spot|old spots|old spot|gloucester old spot|gloucester old spots|old spots pig
+Goat|nubian goat|spotted goat|billy goat|nanny goat
+Rabbit|bunny|spotted rabbit|english spot rabbit|checkered giant
+Guinea pig|cavy
+Jacob sheep|jacob
+Mudpuppy|mud puppy
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# (the list has no data answers)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+quail egg|Quail
+puffer fish|Pufferfish
