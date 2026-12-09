@@ -2443,7 +2443,7 @@ function buildJungle(){
   // push whoever lands on it off sideways, and the wall is right behind
   for(const [y,ids] of [[.12,['boxS','jgUrn','boxS','bucket']],[.95,['jgMushrooms','plantS','jgPebbles','jgFlower']],[1.75,['books','jgBananas','books','jgBananas']]])ids.forEach((id,i)=>put(id,46,22.15+i*.9,-HP,y));
   stack(41.035,27.95,['boxM','boxS']);put('fridgeMini',41.95,28.1,Math.PI);put('fridgeMini',42.6,28.1,Math.PI);put('jgCrate',40.995,26.3,HP);put('ext',40.8,25.4,HP);put('cooler',40.92,22.9,HP);put('plantT',45.8,27.905);
-  put('filing',40.95,21.75,HP);put('filing',40.95,22.3,HP);
+  put('filing',40.9,21.75,HP);put('filing',40.9,22.21,HP);   // against the wall and each other: a monitor wedged itself for good in the 5 cm they stood off it
   put('pillow',50.2,21.5,HP,.42);put('jgBedroll',50.15,22.6,HP,.45);put('pillow',50.2,24.3,HP,.42);put('jgBackpack',50.195,25.4,-HP,.45);put('boxM',50.29,23.6,HP);put('jgLantern',50.29,23.6,0,.46);
   put('suitcase',50.4,26.9,HP);put('suitcase',50.4,27.5,HP);put('jgBackpack',49.5,28.06,Math.PI);put('jgBedroll',48.15,28.05);put('jgBedroll',48.8,28.05,.3);put('jgCrate',47.295,27.95);
   // the table against the wall between the rooms: its one tall thing, the monitor, stands in the middle of its length and
@@ -2451,7 +2451,8 @@ function buildJungle(){
   put('books',46.85,22.6,.2,.75);put('monitor',46.8,23.4,HP,.75);put('cup',46.8,23.85,0,.75);put('laptop',46.9,24.25,HP,.75);put('chairT',47.75,23.4,-HP);put('boxS',49.2,21.1);put('boxS',48.7,21,.3);
   // behind and beside the lab, and its yard on the river side
   put('jgFern',39.6,18.4,0);put('jgFern',41.6,18.4,HP);put('trashBag',49.9,19.945);put('trashBag',50.3,19.3,1);put('barrel',45.4,19.97);put('barrel',44.7,20.01);put('jgFern',38.9,22,0);put('jgFern',38.85,27.4,HP);
-  put('bench',41.9,29);put('bench',47.6,29);put('plantS',43,28.945);put('plantS',45.6,28.945);put('plantT',49.4,29.18);put('plantT',49.5,30.4);put('wcan',46.3,29.2,1);put('wcan',46.5,29.75,2.4);put('bucket',45.85,29.7);
+  // the two tall plants stand in the corner, against both walls and each other: a crate squeezed in behind them could not get out
+  put('bench',41.9,29);put('bench',47.6,29);put('plantS',43,28.945);put('plantS',45.6,28.945);put('plantT',49.93,28.98);put('plantT',49.93,29.78);put('wcan',46.3,29.2,1);put('wcan',46.5,29.75,2.4);put('bucket',45.85,29.7);
   put('tire',39.4,31.5);put('tire',39.4,31.5,0,.2);put('tire',40.2,32.1);put('barrel',49.5,31.3);put('barrel',49.895,32.1);put('jgCrate',47.4,31.8);stack(48.5,32.3,['jgCrate','boxM'],.3);
   // the bank and the river
   put('bench',23.4,30.3);put('jgCrate',25.5,31.7);put('jgCrate',25.5,32.6,.2);put('barrel',30.2,32.305);put('barrel',30.9,32.7);put('bucket2',31.6,31.9);put('bucket2',32,32.3);put('jgStool',31.5,32.9,3);put('jgStool',32.5,33,3.4);
@@ -3083,7 +3084,7 @@ function buildShip(){
   for(const x of [13.7,15.1,16.5,22.6,23.95])pl('spPod',x,3.1,jt(.06));pl('spPod',20.1,8.1,PI);pl('spPod',21.5,8.1,PI);
   pl('barrel',19.15,.55,HP);pl('barrel',19.85,.5,0);pl('barrel',20.55,.55,HP);stack(19.3,2.9,['crate','boxM']);stack(20.2,2.95,['crate']);
   
-  stack(28.15,.65,['crate','boxM']);stack(29.1,.65,['crate','boxL']);pl('barrel',29.5,1.75,0);pl('barrel',29.5,2.45,HP);
+  stack(28.15,.65,['crate','boxM']);stack(29.1,.65,['crate','boxL']);pl('barrel',28.8,2.45,0);pl('barrel',29.5,2.45,HP);   // the barrels stand clear of the crates: one beside them closed the corner into a pocket a planter couldn't leave
   pl('boxM',12.5,2.2,HP);pl('spCanister',12.5,2.95,0);pl('spCanister',12.5,3.5,HP);pl('barrel',12.5,4.15,0);pl('barrel',12.5,4.82,HP);
   pl('spCanister',12.55,9.45,.2);pl('spCanister',13.15,9.5,1);pl('spCanister',13.75,9.45,2);stack(14.6,9.35,['boxT','boxS']);pl('cone',14.3,8.5);pl('cone',13.9,7.9);
   // stowage along the south wall: two solid steps of bins, things standing on both
@@ -3110,7 +3111,7 @@ function buildShip(){
     for(let k=0;k<4;k++)cast.add(sph(.27,x,.62+k*.55,z,1,.6,1,8,5),R.leaf);cast.add(spCy(.2,.2,.1,x,2.65,z,10,C.slate))}
   cab(30.1,6.6,30.85,9.6,.85,C.sand,C.warm);
   for(const x of [31.6,32.6,33.6,38.7,39.7,40.7])pl('spPlanter',x,.38);pl('spAlgae',36.1,.4);pl('spAlgae',36.9,.4);
-  pl('plantT',30.62,.75,HP);pl('plantT',30.62,1.85,HP);pl('wcan',30.5,2.75,.6);
+  pl('plantT',30.48,.57,HP);pl('plantT',30.48,1.48,HP);pl('wcan',30.5,2.75,.6);   // the plants touch the walls and each other: with gaps a suitcase could wedge itself between them for good
   pl('basket',30.47,7,HP,.85);pl('plantS',30.48,7.75,HP,.85);pl('wcan',30.45,8.55,1.2,.85);pl('basket',30.47,9.25,HP,.85);
   pl('plantS',34.25,3.25,-HP);pl('plantS',34.25,6.55,-HP);pl('bucket',34.3,4.2,.4);pl('bucket',34.32,4.75,1);pl('spPlanter',41.95,3.25,HP);pl('spPlanter',41.95,6.55,HP);
   pl('spCanister',43.5,7.3,.3);pl('spCanister',43.5,7.92,1);pl('bucket',43.5,8.55,2);pl('trashBag',43.45,9.42,.2);pl('trashBag',42.75,9.48,1.4);
