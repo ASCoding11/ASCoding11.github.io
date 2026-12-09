@@ -1,6 +1,8 @@
 /*
- * Hemlock: effects. Blood, sparks and wood chips are small instanced particles; blood that lands leaves a stain on
- * the ground for a while. With "Blood" off in Settings, hits throw grey dust instead and leave no stains.
+ * Hemlock: effects. Blood, sparks, spray and wood chips are small instanced particles: drops of blood glossy and
+ * drawn out along the way they are flying, sparks thin streaks cooling from white-hot to orange. Blood that lands
+ * leaves a stain on the ground for a while. With "Blood" off in Settings, hits throw grey dust instead and
+ * leave no stains.
  * Also the fog wall, a bank of mist round the ring the arena is closing to, and the closing fog's colour and place
  * for every material (FX.fogView; the fog itself is in core.js).
  */
@@ -9,13 +11,13 @@
   const HK = window.HK, W = HK.World, col = HK.col;
   const FX = HK.FX = {};
   const NP = 520, ND = 110;
-  let pIM, sIM, dIM, wall, wallGy = null, wallX = 1e9, wallZ = 1e9, wallR = 1e9;
+  let pIM, sIM, lIM, dIM, wall, wallGy = null, wallX = 1e9, wallZ = 1e9, wallR = 1e9;
   const WSEG = 256, WROWS = [-2, 0.5, 3, 7, 12, 19, 28, 39, 52, 70], WCOL = (WROWS.length - 1) * 6;       // (the wall's corners round and up; indices per column)
   const P = [];                 // live particles
   const decals = [];
   let decalI = 0;
-  const cBlood = col(0x8f0f12), cBloodD = col(0x5e0a0c), cDust = col(0x9a948a), cWood = col(0x8a6a44), cSpark = new THREE.Color(1, 0.86, 0.5), cSparkW = new THREE.Color(1, 1, 0.92), cDrip = col(0xc9dde4), cSplash = col(0xbfd6de);
-  const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _n = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+  const cBlood = col(0x8f0f12), cBloodD = col(0x5e0a0c), cDust = col(0x9a948a), cWood = col(0x8a6a44), cSpark = new THREE.Color(1, 0.74, 0.3), cSparkW = new THREE.Color(1, 0.93, 0.7), cSparkO = new THREE.Color(0.95, 0.3, 0.04), cDrip = col(0xc9dde4), cSplash = col(0xbfd6de);
+  const _m = new THREE.Matrix4(), _c = new THREE.Color(), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _n = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
 
   // The closing fog's colour and where it is, for every material's fog and the sky's (HK.zoneFog in core.js) and the
   // wall's. Called each frame after the sky and the storms have set the scene's fog. The mist is the horizon's colour
@@ -92,7 +94,18 @@
   FX.build = function (scene) {
     const g = new THREE.IcosahedronGeometry(1, 0);
     pIM = new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({ color: 0xffffff }), NP);
-    sIM = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }), 220);
+    // (sparks keep their own colours: the scene's tone mapping would wash them out to white)
+    sIM = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false, toneMapped: false }), 220);
+    // drops of blood: rounder (smooth, 80 faces) and glossy, with a small highlight that reads as wet, and a drop
+    // drawn out by its speed narrows toward its tail, from where it is going (+y) back, the more the longer it is
+    const lm = new THREE.MeshPhongMaterial({ color: 0xffffff, specular: 0x5a5a5a, shininess: 110 });
+    lm.onBeforeCompile = sh => {
+      sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', ['#include <begin_vertex>',
+        '{ float hkSt = clamp((length(instanceMatrix[1].xyz) / length(instanceMatrix[0].xyz) - 1.0) * 0.6, 0.0, 1.0);',
+        '  transformed.xz *= 1.0 - 0.65 * hkSt * smoothstep(0.3, -1.0, transformed.y); }'].join('\n'));
+    };
+    lm.customProgramCacheKey = () => 'hk-drop';
+    lIM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), lm, NP);
     // blood on the ground (stain): an octagon laid on the ground for each, with the splash drawn on it (BLOOD_GLSL), and
     // for each its own place in the pattern, how dry it is, how far it was going sideways and how much is left (aSp)
     // (an octagon round it, a little less to fill than a square)
@@ -108,7 +121,7 @@
     };
     dm.customProgramCacheKey = () => 'hk-blood';
     dIM = new THREE.InstancedMesh(dg, dm, ND);
-    for (const im of [pIM, sIM, dIM]) { im.count = 0; im.frustumCulled = false; im.matrixAutoUpdate = false; if (im !== dIM) im.setColorAt(0, cBlood); scene.add(im); }
+    for (const im of [pIM, sIM, lIM, dIM]) { im.count = 0; im.frustumCulled = false; im.matrixAutoUpdate = false; if (im !== dIM) im.setColorAt(0, cBlood); scene.add(im); }
     dIM.receiveShadow = true;
     buildRings(scene);
     // The fog wall: a bank of mist round the ring the arena is closing to. One open cylinder, 256 corners round, with
@@ -180,11 +193,23 @@
   FX.burst = function (kind, x, y, z, dx, dy, dz) {
     dx = dx || 0; dy = dy || 0; dz = dz || 0;
     const R = () => Math.random() - 0.5;
-    if (kind === 'blood') {
-      const dust = !HK.settings.blood;
+    if (kind === 'blood' && !HK.settings.blood) {
       for (let i = 0; i < 16; i++) {
         const sp = 1 + Math.random() * 3.2;
-        add(dust ? 'dust' : 'blood', x, y, z, dx * sp + R() * 2.6, dy * sp + 1 + Math.random() * 2.2, dz * sp + R() * 2.6, 0.016 + Math.random() * 0.03, 0.5 + Math.random() * 0.6, dust ? cDust : (i % 3 ? cBlood : cBloodD));
+        add('dust', x, y, z, dx * sp + R() * 2.6, dy * sp + 1 + Math.random() * 2.2, dz * sp + R() * 2.6, 0.016 + Math.random() * 0.03, 0.5 + Math.random() * 0.6, cDust);
+      }
+    } else if (kind === 'blood') {
+      // (dx, dy, dz: the way the blow went) drops thrown out that way and up, most of them small and a few bigger,
+      // lasting until most have come down
+      for (let i = 0; i < 22; i++) {
+        const sp = 1 + Math.random() * 3.2, r = Math.random();
+        add('blood', x, y, z, dx * sp + R() * 2.6, dy * sp + 1 + Math.random() * 2.2, dz * sp + R() * 2.6, 0.006 + r * r * 0.022, 0.7 + Math.random() * 0.6, i % 3 ? cBlood : cBloodD);
+      }
+      // and a spurt: a few drops the same way at different speeds, which string out into a line as they fly
+      const jx = dx * 2.4 + R() * 0.8, jy = dy * 2.4 + 1.6 + Math.random() * 0.8, jz = dz * 2.4 + R() * 0.8;
+      for (let i = 0; i < 6; i++) {
+        const sp = 0.65 + i * 0.11;
+        add('blood', x, y, z, jx * sp + R() * 0.15, jy * sp + R() * 0.15, jz * sp + R() * 0.15, 0.008 + Math.random() * 0.006, 0.9 + Math.random() * 0.4, cBlood);
       }
     } else if (kind === 'spark' || kind === 'bigspark') {
       const n = kind === 'bigspark' ? 26 : 12;
@@ -235,7 +260,8 @@
       let dead = p.life <= 0;
       if (!dead && p.vy < 0) {
         const g = W.support(p.x, p.z, p.y + 0.3);
-        if (p.y < g + 0.01) { dead = true; if (p.kind === 'blood' && Math.random() < 0.55) stain(p.x, g + 0.012, p.z, 0.05 + Math.random() * Math.random() * 0.15, p.vx, p.vz); }
+        // (a bigger drop more likely leaves a splash, and a bigger one)
+        if (p.y < g + 0.01) { dead = true; if (p.kind === 'blood' && Math.random() < 0.08 + p.size * 10) stain(p.x, g + 0.012, p.z, 0.04 + p.size * 3.5 + Math.random() * Math.random() * 0.07, p.vx, p.vz); }
         else if (p.wet && p.y < W.levelAt(p.x, p.z)) dead = true;      // (spray falls back into the water, not through it)
       }
       if (dead) { P[i] = P[P.length - 1]; P.pop(); }
@@ -293,18 +319,35 @@
     rIM.count = n; rIM.instanceMatrix.needsUpdate = true;
     if (rIM.instanceColor) rIM.instanceColor.needsUpdate = true;
   }
+  // (a particle w across, drawn out along the way it is going by t seconds' travel: the blur of its movement over about
+  // a frame, so a fast one reads as moving, not as a dot left behind each frame)
+  function streak(p, w, t) {
+    const sp = Math.hypot(p.vx, p.vy, p.vz);
+    if (sp < 0.05) _q.identity(); else _q.setFromUnitVectors(_up, _v.set(p.vx / sp, p.vy / sp, p.vz / sp));
+    _m.compose(_p.set(p.x, p.y, p.z), _q, _s.set(w, w + sp * t, w));
+  }
   FX.draw = function (zone, time) {
-    let n = 0, ns = 0;
+    let n = 0, ns = 0, nl = 0;
     for (let i = 0; i < P.length; i++) {
-      const p = P[i], k = p.size * (0.4 + 0.6 * p.life / p.max);
-      _m.makeScale(k, k, k).setPosition(p.x, p.y, p.z);
-      if (p.kind === 'spark') { if (ns < 220) { sIM.setMatrixAt(ns, _m); sIM.setColorAt(ns++, p.color); } }
-      else if (n < NP) { pIM.setMatrixAt(n, _m); pIM.setColorAt(n++, p.color); }
+      const p = P[i], f = p.life / p.max;
+      if (p.kind === 'spark') {
+        // a thin streak, white-hot and cooling to orange through the last two thirds of its life
+        if (ns >= 220) continue;
+        streak(p, p.size * 0.25 * (0.6 + 0.4 * f), 0.009);
+        sIM.setMatrixAt(ns, _m); sIM.setColorAt(ns++, _c.copy(p.color).lerp(cSparkO, Math.min(1, Math.max(0, (0.65 - f) / 0.6))));
+      } else if (p.kind === 'blood') {
+        // a drop keeps its size until the last quarter of its life
+        if (nl >= NP) continue;
+        streak(p, p.size * Math.min(1, f * 4), 0.006);
+        lIM.setMatrixAt(nl, _m); lIM.setColorAt(nl++, p.color);
+      } else if (n < NP) {
+        const k = p.size * (0.4 + 0.6 * f);
+        _m.makeScale(k, k, k).setPosition(p.x, p.y, p.z);
+        pIM.setMatrixAt(n, _m); pIM.setColorAt(n++, p.color);
+      }
     }
-    pIM.count = n; sIM.count = ns;
-    pIM.instanceMatrix.needsUpdate = true; sIM.instanceMatrix.needsUpdate = true;
-    if (pIM.instanceColor) pIM.instanceColor.needsUpdate = true;
-    if (sIM.instanceColor) sIM.instanceColor.needsUpdate = true;
+    pIM.count = n; sIM.count = ns; lIM.count = nl;
+    for (const im of [pIM, sIM, lIM]) { im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; }
     // the blood on the ground: each spreads as it lands, dries darker over 40 s and fades away from 50 s to 70 s
     // (none while Blood is off in Settings)
     const now = performance.now(), aSp = dIM.geometry.attributes.aSp, sa = aSp.array;
