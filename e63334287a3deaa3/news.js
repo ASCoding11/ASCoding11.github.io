@@ -1088,7 +1088,7 @@
       'All new': 'Todo nuevo', 'Read the story': 'Leer la nota', 'Just in': 'Recién llegado', 'No. {v}': 'N.º {v}', 'Vol. {v} · No. {n}': 'Vol. {v} · N.º {n}',
       '{n} new': '{n} nuevas', '1 new': '1 nueva', 'Newer': 'Más recientes', 'Older': 'Anteriores', 'In brief': 'En breve', 'Smaller fixes and changes': 'Arreglos y cambios pequeños',
       'The small print': 'La letra chica', 'Every update': 'Todas las novedades', 'Nothing small to report.': 'Nada pequeño que contar.', 'Next story': 'Siguiente nota',
-      'Also new in {g}': 'También nuevo en {g}', 'Also new': 'También nuevo', 'Play {g}': 'Jugar a {g}', 'Keywords': 'Palabras clave', '{n} updates': '{n} novedades',
+      'Also new in {g}': 'También nuevo en {g}', '{a} & {b}': '{a} y {b}', 'Also new': 'También nuevo', 'Play {g}': 'Jugar a {g}', 'Keywords': 'Palabras clave', '{n} updates': '{n} novedades',
       '{n}: {l} {b} (opens in a new tab)': '{n}: {l} {b} (se abre en una pestaña nueva)',
       '{n}. {b} (opens in a new tab)': '{n}. {b} (se abre en una pestaña nueva)',
       // The spotlight and the ads' own words (brand names stay as they are).
@@ -1834,11 +1834,19 @@
     function headOf(s) {
       if (s.spot || (s.kind === 'game' && s.gs.length === 1)) return { h: s.gs[0].n, g: '' };
       var cv = coverOf(s.e);
-      if (cv) { cv = T(cv); return { h: cv, g: s.gs.length === 1 && cv.indexOf(s.gs[0].n) < 0 ? s.gs[0].n : '' }; }
+      if (cv) { cv = T(cv); return { h: cv, g: kickNames(s, cv) }; }
       var t = T(s.e.title), b = bare(s.e), g = '';
       if (b !== t && s.gs.length) g = s.gs[0].n;
-      else if (s.gs.length === 1 && t.indexOf(s.gs[0].n) < 0) g = s.gs[0].n;
+      else g = kickNames(s, t);
       return { h: b, g: g };
+    }
+    // The games next to the kicker: one name, or two ("Flood Crew & Leaf Sweep", so "Six new stories" says whose);
+    // none if headline h names one of them, or for three or more, which wouldn't fit.
+    function kickNames(s, h) {
+      var gs = s.gs;
+      if (!gs.length || gs.length > 2) return '';
+      for (var i = 0; i < gs.length; i++) if (h.indexOf(gs[i].n) >= 0) return '';
+      return gs.length === 1 ? gs[0].n : T('{a} & {b}', { a: gs[0].n, b: gs[1].n });
     }
     // An entry's title in the page's language, less a leading "Game name:".
     function bare(e) {
@@ -1939,7 +1947,7 @@
       cv.setAttribute('aria-labelledby', kick.id + ' ' + hl.id); cv.setAttribute('aria-describedby', deck.id);
       function draw() {
         var h = headOf(s), dk = deckOf(s);
-        kick.textContent = T(kickOf(s)) + (h.g ? ' \u00b7 ' + h.g : '');
+        kick.textContent = kick.dataset.full = T(kickOf(s)) + (h.g ? ' \u00b7 ' + h.g : ''); kick.dataset.short = h.g;
         hl.textContent = h.h; deck.textContent = dk; deck.hidden = !dk;
         var no = issueOf(s.e);
         iss.textContent = ''; if (no) iss.append(no + ' \u00b7 ');
@@ -1971,12 +1979,17 @@
     drawDateline(); redraws.push(drawDateline);
 
     // Headlines as big as their cover allows: every word fits the width, and the headline stays under its share of the
-    // height. Redone when the size, the fonts or the words change.
+    // height. A kicker too long for its cover ("Update · Flood Crew & Leaf Sweep" on a phone) keeps just the games.
+    // Redone when the size, the fonts or the words change.
     var fitQ = 0;
     function fit() {
       fitQ = 0;
       rack.querySelectorAll('.nws-cv').forEach(function (cv) {
-        var hl = cv.querySelector('.nws-hl'), W = cv.clientWidth; if (!hl || !W) return;
+        var hl = cv.querySelector('.nws-hl'), W = cv.clientWidth, kk = cv.querySelector('.nws-kick'); if (!hl || !W) return;
+        if (kk && kk.dataset.full) {
+          kk.textContent = kk.dataset.full;
+          if (kk.dataset.short && kk.scrollWidth > kk.clientWidth + 1) kk.textContent = kk.dataset.short;
+        }
         var lead = cv.classList.contains('lead'), wide = lead && W > cv.clientHeight;
         var maxH = cv.clientHeight * (wide ? .42 : .36), lo = 14, hi = Math.min(wide ? 132 : 96, W * (wide ? .2 : .3)), best = lo;
         for (var k = 0; k < 8; k++) {
