@@ -228,5 +228,20 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Jump, run': 'Saltar, correr',
   'Scan, journal (after the first job)': 'Escanear, diario (después del primer trabajo)',
   'Again': 'Otra vez',
-  'Next': 'Siguiente'
+  'Next': 'Siguiente',
+  // the stories: the board's tabs, the card that opens a story, its last word, and what every story shares
+  'After the Storm': 'Después de la tormenta',
+  'Around town': 'Por el pueblo',
+  'A week of rain, a town full of standing water, and a new firm with one van. Start with a back yard.': 'Una semana de lluvia, un pueblo lleno de agua estancada y una empresa nueva con una sola camioneta. Empieza por un patio.',
+  'Opens after Marlow Row': 'Se abre después de Marlow Row',
+  'New': 'Nuevo',
+  'Lent by the client:': 'Lo presta el cliente:',
+  'Take the job': 'Tomar el trabajo',
+  'Back': 'Volver',
+  '{s}: the end': '{s}: el final',
+  'Other places want a crew too. Their jobs are on the board, under the tabs': 'Otros lugares también necesitan una cuadrilla. Sus trabajos están en el tablero, en las pestañas',
+  '{p} has burst!': '{p}: ¡se rompió!',
+  'A pipe has burst!': '¡Se rompió un caño!',
+  'It needs the {t}.': 'Hace falta: {t}.',
+  'Plugged in, but that socket is dead. Its power is off somewhere.': 'Enchufada, pero ese tomacorriente no tiene corriente. Está cortada en algún lado.'
 });

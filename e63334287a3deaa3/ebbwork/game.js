@@ -27,6 +27,11 @@ var GEAR=[
   {id:'rack',name:'Van racking',price:150,desc:'Room for seven kinds of tool in place of five.'}
 ];
 var GEARBY={};GEAR.forEach(function(g){GEARBY[g.id]=g});
+// Tools a client lends for one story's jobs (stories/<id>.js puts them in window.EWTools). They join the list with no
+// price, so the gear bench never sells them, the van never carries them and no save ever owns them: a job that lends
+// one (def.lend) puts it on the bar for that job only.
+var STOOLS=window.EWTools||{};
+for(var sti in STOOLS)if(!GEARBY[sti]){GEARBY[sti]={id:sti,name:STOOLS[sti].name,slot:1,price:0,lend:1,desc:STOOLS[sti].desc||''};GEAR.push(GEARBY[sti])}
 var SAVE_KEY='ebbwork:v1';
 var save={v:1,coins:0,gear:{rake:1,bucket:1,wrench:1},load:['rake','bucket','wrench'],jobs:{},set:{sens:1,vol:0.8,q:'auto',inv:0},tut:0,seen:{}};
 (function(){try{var o=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(o&&o.v===1){for(var k in o)if(k==='set'||k==='gear'||k==='jobs'||k==='seen'){for(var j in o[k])save[k][j]=o[k][j]}else save[k]=o[k]}}catch(e){}
@@ -40,10 +45,13 @@ function owned(){return GEAR.filter(function(g){return g.slot&&save.gear[g.id]})
 // can play any job straight away, with every tool that job needs on the bar. Nothing about it is saved: an ordinary
 // player's game is unchanged, and a captain's own save keeps only the stars and pay they really earn.
 function captain(){try{return !!(window.BackRoomCaptains&&BackRoomCaptains.may(false,'floodcap','floodcap'))}catch(e){return false}}
-function unlocked(k){return k===0||captain()||!!(save.jobs[EWMaps[k-1].id]&&save.jobs[EWMaps[k-1].id].stars)}
+function starred(id){return !!(save.jobs[id]&&save.jobs[id].stars)}
+// Each story's jobs open one after another. The first story's first job is open from the start (and its order is the one
+// the game always had); every other story's first job opens once Marlow Row has a star.
+function unlocked(k){if(k===0||captain())return true;var m=EWMaps[k],js=EWMaps.jobsOf(m.story),i=js.indexOf(m);return i>0?starred(js[i-1].id):starred('yard')}
 // What a new player has not met yet stays out of sight. Each of these turns on when it starts to matter.
 function firstJob(){return !captain()&&!(save.jobs.yard&&save.jobs.yard.stars)}
-function shopOpen(){if(save.seen.shop)return true;if(save.jobs.street&&save.jobs.street.stars){save.seen.shop=1;persist();return true}return false} // the gear bench arrives after the second job
+function shopOpen(){if(save.seen.shop)return true;if(starred('street')||EWMaps.stories.some(function(st){var js=EWMaps.jobsOf(st.id);return st.id!=='storm'&&js[1]&&starred(js[1].id)})){save.seen.shop=1;persist();return true}return false} // the gear bench arrives after the second job (of any story)
 function vanNeeded(){return owned().length>slots()}
 
 // ---------------------------------------------------------------- renderer, light and sky
@@ -204,9 +212,22 @@ function ripStep(dt){
     renderer.setRenderTarget(RIP.b);renderer.render(RIP.scene,RIP.cam);var t=RIP.a;RIP.a=RIP.b;RIP.b=t;did=1}
   renderer.setRenderTarget(null);if(did)RIP.n=0;U.tRip.value=RIP.a.texture;
 }
-function setEnv(kind){var c=kind==='cellar';
-  SKY.fog.setHex(c?0x0d1113:0xe9dcc4);SKY.zen.setHex(c?0x1a2023:0x4f86c0);SKY.hor.setHex(c?0x20272a:0xf3dfbd);SKY.sunC.setHex(c?0x000000:0xffd7a0);
-  scene.fog.color.copy(SKY.fog);scene.fog.near=U.uFogN.value=c?5:45;scene.fog.far=U.uFogF.value=c?30:210;hemi.intensity=c?0.2:0.6;sun.intensity=c?0:0.95;sun.castShadow=!c;torch.intensity=c?1.3:0;U.uTorch.value=c?1:0;U.uDay.value=c?0.1:1;skyDome.visible=!c}
+// Light and sky. A job's def.sky names one of these (or def.env is one): 'day' and 'cellar' are the first story's; the
+// stories add theirs through window.EWEnvs. Any field left out takes the day's value. mixEnv(a,b,t) blends two, for a
+// story whose light changes while you work (dusk, dawn, a storm passing).
+var ENVS={day:{fog:0xe9dcc4,zen:0x4f86c0,hor:0xf3dfbd,sunC:0xffd7a0,fogN:45,fogF:210,hemi:0.6,sun:0.95,torch:0,day:1,dome:1},
+  cellar:{fog:0x0d1113,zen:0x1a2023,hor:0x20272a,sunC:0x000000,fogN:5,fogF:30,hemi:0.2,sun:0,torch:1.3,day:0.1,dome:0,air:0.02}};
+(function(){var e=window.EWEnvs;if(e)for(var k in e)if(!ENVS[k])ENVS[k]=e[k]})();
+var ENV0={hemiSky:0xc4d6ea,hemiGnd:0x7a6a4c,sunL:0xffd7a0,sunDir:[-0.62,0.50,0.60]},curEnv=ENVS.day,_ea=new THREE.Color(),_eb=new THREE.Color();
+function envOf(k){return k&&typeof k==='object'?k:ENVS[k]||ENVS.day}
+function mixEnv(a,b,t){a=envOf(a);b=envOf(b);t=clamp(t,0,1);var D=ENVS.day;
+  function col(key,dst,dv){_ea.setHex(a[key]!=null?a[key]:dv);_eb.setHex(b[key]!=null?b[key]:dv);dst.copy(_ea).lerp(_eb,t)}
+  function num(key,dv){var x=a[key]!=null?a[key]:dv,y=b[key]!=null?b[key]:dv;return x+(y-x)*t}
+  col('fog',SKY.fog,D.fog);col('zen',SKY.zen,D.zen);col('hor',SKY.hor,D.hor);col('sunC',SKY.sunC,D.sunC);col('hemiSky',hemi.color,ENV0.hemiSky);col('hemiGnd',hemi.groundColor,ENV0.hemiGnd);col('sunL',sun.color,ENV0.sunL);
+  scene.fog.color.copy(SKY.fog);scene.fog.near=U.uFogN.value=num('fogN',D.fogN);scene.fog.far=U.uFogF.value=num('fogF',D.fogF);hemi.intensity=num('hemi',D.hemi);
+  var si=num('sun',D.sun),sh=si>0.05;if(sun.castShadow!==sh){sun.castShadow=sh;renderer.shadowMap.needsUpdate=true}sun.intensity=si;
+  var to=num('torch',0);torch.intensity=to;U.uTorch.value=Math.min(1,to/1.3);U.uDay.value=num('day',1);skyDome.visible=num('dome',1)>0.5}
+function setEnv(kind){var e=envOf(kind);curEnv=e;var d=e.sunDir||ENV0.sunDir;SKY.sun.set(d[0],d[1],d[2]).normalize();mixEnv(e,e,0)}
 
 // ---------------------------------------------------------------- a job site, drawn
 var world=null,def=null,lv=null,dynDirty=false,dynEnds=[];
@@ -286,12 +307,47 @@ function updateFx(dt,time){
   for(k=0;k<dynEnds.length;k++){var G=dynEnds[k];if(!(G.p.run&&G.p.flow>0.004))continue;for(j=0;j<3;j++)drop(G.x,G.y,G.z,G.dx*(1.1+Math.random()*0.5)+(Math.random()-0.5)*0.4,0.7+Math.random()*0.5,G.dz*(1.1+Math.random()*0.5)+(Math.random()-0.5)*0.4,0.5);
     G.tick=(G.tick||0)-dt;if(G.tick<=0){G.tick=0.14;var hi=world.cell(G.x+G.dx*0.5,G.z+G.dz*0.5);if(hi>=0)ring(G.x+G.dx*0.5,S.g[hi]+S.bar[hi]+S.d[hi],G.z+G.dz*0.5,0.8,0.6)}}
 }
+// ---------------------------------------------------------------- rain and snow
+// A story job's def.weather(world) gives {rain: 0-1, snow: 0-1, wind: [x, z] m/s}; without it, rain falls whenever the
+// world is being rained on (world.rain). Streaks and flakes live in a box round the camera, stop on roofs (world.roof,
+// at def.roofY metres) and on the ground or the water, and rain dimples the water where it lands near you.
+var WX={rain:0,snow:0,wx:0,wz:0},NRN=1100,rainP=new Float32Array(NRN*6),rainGeo=new THREE.BufferGeometry(),NSN=800,snowP=new Float32Array(NSN*3),snowPh=new Float32Array(NSN),snowGeo=new THREE.BufferGeometry();
+rainGeo.setAttribute('position',new THREE.BufferAttribute(rainP,3));snowGeo.setAttribute('position',new THREE.BufferAttribute(snowP,3));
+var rainL=new THREE.LineSegments(rainGeo,new THREE.LineBasicMaterial({color:0xc2d0da,transparent:true,opacity:0.3,depthWrite:false}));rainL.frustumCulled=false;rainL.visible=false;rainL.renderOrder=8;fx.add(rainL);
+var snowM=new THREE.Points(snowGeo,new THREE.PointsMaterial({size:0.055,map:dotTex,color:0xf6f8fb,transparent:true,opacity:0.92,depthWrite:false}));snowM.frustumCulled=false;snowM.visible=false;snowM.renderOrder=8;fx.add(snowM);
+(function(){for(var k=0;k<NRN;k++){rainP[k*6+1]=rainP[k*6+4]=-99}for(k=0;k<NSN;k++){snowP[k*3+1]=-99;snowPh[k]=(k*2.39996)%6.2832}})();   // spread by the golden angle: no random numbers used before a job starts
+function wxTop(i){return i>=0&&world.roof[i]?world.S.g[i]+(def.roofY||3):-1e9}
+function updateWeather(dt){
+  var w=def.weather?def.weather(world,API)||{}:{},rr=w.rain!=null?w.rain:world.rain>0?clamp(world.rain/2.5e-5,0.25,1):0,ss=w.snow||0,wd=w.wind||[0,0];
+  WX.rain+=(rr-WX.rain)*Math.min(1,dt*1.5);WX.snow+=(ss-WX.snow)*Math.min(1,dt*1.5);WX.wx=wd[0];WX.wz=wd[1];
+  var c=camera.position,S=world.S,R=13,k,i,x,y,z,nR=Math.round(NRN*WX.rain),nS=Math.round(NSN*WX.snow),rp=0;
+  rainL.visible=nR>0;snowM.visible=nS>0;
+  if(nR>0){var vy=-9.5,vx=WX.wx,vz=WX.wz,sl=0.045;
+    for(k=0;k<NRN;k++){var o=k*6;if(k>=nR){rainP[o+1]=rainP[o+4]=-99;continue}
+      y=rainP[o+1];x=rainP[o];z=rainP[o+2];
+      if(y<-50){x=c.x+(Math.random()-0.5)*2*R;z=c.z+(Math.random()-0.5)*2*R;y=c.y+1+Math.random()*10}
+      x+=vx*dt;y+=vy*dt;z+=vz*dt;i=world.cell(x,z);var floor=i>=0?Math.max(S.g[i]+S.bar[i]+S.d[i],S.solid[i]?world.sh[i]:-1e9,wxTop(i)):c.y-3;
+      if(y<=floor||Math.abs(x-c.x)>R||Math.abs(z-c.z)>R){if(i>=0&&y<=floor&&S.d[i]>0.008&&!world.roof[i]&&rp<3&&Math.random()<0.25&&(x-c.x)*(x-c.x)+(z-c.z)*(z-c.z)<64){rip(x,z,0.035,0.0016);rp++}
+        x=c.x+(Math.random()-0.5)*2*R;z=c.z+(Math.random()-0.5)*2*R;y=c.y+4+Math.random()*7}
+      rainP[o]=x;rainP[o+1]=y;rainP[o+2]=z;rainP[o+3]=x-vx*sl;rainP[o+4]=y-vy*sl;rainP[o+5]=z-vz*sl}
+    rainGeo.attributes.position.needsUpdate=true}
+  if(nS>0){var t=performance.now()/1000;
+    for(k=0;k<NSN;k++){var q=k*3;if(k>=nS){snowP[q+1]=-99;continue}
+      x=snowP[q];y=snowP[q+1];z=snowP[q+2];if(y<-50){x=c.x+(Math.random()-0.5)*2*R;z=c.z+(Math.random()-0.5)*2*R;y=c.y-1+Math.random()*9}
+      var ph=snowPh[k];x+=(WX.wx+Math.sin(t*0.9+ph)*0.35)*dt;z+=(WX.wz+Math.cos(t*0.7+ph*1.3)*0.35)*dt;y-=(0.75+(ph%1)*0.4)*dt;
+      i=world.cell(x,z);var fl2=i>=0?Math.max(S.g[i]+S.bar[i]+S.d[i],S.solid[i]?world.sh[i]:-1e9,wxTop(i)):c.y-3;
+      if(y<=fl2||Math.abs(x-c.x)>R||Math.abs(z-c.z)>R){x=c.x+(Math.random()-0.5)*2*R;z=c.z+(Math.random()-0.5)*2*R;y=c.y+3+Math.random()*6}
+      snowP[q]=x;snowP[q+1]=y;snowP[q+2]=z}
+    snowGeo.attributes.position.needsUpdate=true}
+}
 function updateThings(dt,time){
   var S=world.S,k;
   for(k=0;k<lv.drains.length;k++){var o=lv.drains[k],d=o.d,dep=S.d[d.i];o.sw.position.y=o.gy+Math.max(0.03,dep*0.45+0.004);o.sw.rotation.z-=dt*(2.5+d.flow*45);o.sw.material.opacity=clamp(d.flow*11,0,0.9)*(dep>0.015?1:0);var ss=0.6+Math.min(1,d.flow*5)*0.6;o.sw.scale.set(ss,ss,1)}
   for(k=0;k<lv.valves.length;k++){lv.valves[k].wh.rotation.z=lv.valves[k].v.turn*Math.PI*3}
-  var deb=world.debris;for(k=0;k<deb.length;k++){var p=deb[k],i=world.cell(p.x,p.z);if(i<0)continue;var ty=S.g[i]+S.bar[i]+(p.fl?S.d[i]:0)+(p.k===2?0.035:0.014);p.dy+=(ty-p.dy)*Math.min(1,dt*10);if(p.hop>0)p.hop=Math.max(0,p.hop-dt*2.4);
-    var hp=p.hop>0?Math.sin(p.hop*Math.PI)*0.35:0;dummy.position.set(p.x,p.dy+hp,p.z);dummy.rotation.set((p.fl?Math.sin(time*1.7+k)*0.14:0)+hp*4,p.a,(p.fl?Math.cos(time*1.3+k)*0.14:0)+hp*3);dummy.scale.setScalar(p.sz*(p.k===0?1.25:1));dummy.updateMatrix();p._m.setMatrixAt(p._j,dummy.matrix)}
+  if(world.newDebris.length){world.newDebris.forEach(function(p){var fr=lv.debFree[p.k];if(!fr||!fr.length)return;p._m=lv.deb[p.k];p._j=fr.pop();var ci=world.cell(p.x,p.z);p.dy=ci>=0?S.g[ci]+S.bar[ci]:0;if(p.hop==null)p.hop=0});world.newDebris.length=0}
+  if(world.goneDebris.length){world.goneDebris.forEach(function(p){if(!p._m)return;dummy.position.set(0,-50,0);dummy.scale.setScalar(0.001);dummy.rotation.set(0,0,0);dummy.updateMatrix();p._m.setMatrixAt(p._j,dummy.matrix);lv.debFree[p.k].push(p._j);p._m=null});world.goneDebris.length=0}
+  var deb=world.debris;for(k=0;k<deb.length;k++){var p=deb[k],i=world.cell(p.x,p.z);if(i<0||!p._m)continue;var ty=S.g[i]+S.bar[i]+(p.fl?S.d[i]:0)+lv.debLift[p.k];p.dy+=(ty-p.dy)*Math.min(1,dt*10);if(p.hop>0)p.hop=Math.max(0,p.hop-dt*2.4);
+    var hp=p.hop>0?Math.sin(p.hop*Math.PI)*0.35:0;dummy.position.set(p.x,p.dy+hp,p.z);dummy.rotation.set((p.fl?Math.sin(time*1.7+k)*0.14:0)+hp*4,p.a,(p.fl?Math.cos(time*1.3+k)*0.14:0)+hp*3);dummy.scale.setScalar(p.sz*lv.debScale[p.k]);dummy.updateMatrix();p._m.setMatrixAt(p._j,dummy.matrix)}
   for(k=0;k<lv.deb.length;k++)lv.deb[k].instanceMatrix.needsUpdate=true;
   if(dynDirty)rebuildDyn();
 }
@@ -301,7 +357,7 @@ var pl={x:0,y:0,z:0,vy:0,yaw:0,pitch:0,ground:true,crouch:0,bob:0,step:0,speed:0
 var inp={mx:0,mz:0,jump:false,sprint:false,crouch:false,act:false,tap:false}; // tap: E or Do was pressed since the last frame, however briefly
 var keys={};
 var EYE=1.62,RAD=0.3;
-function blocked(x,z,feet){var w=world,S=w.S;for(var a=-1;a<=1;a+=2)for(var b=-1;b<=1;b+=2){var i=w.cell(x+a*RAD,z+b*RAD);if(i<0)return true;if(S.solid[i]&&w.sh[i]>feet+0.45)return true}return false}
+function blocked(x,z,feet){var w=world,S=w.S;for(var a=-1;a<=1;a+=2)for(var b=-1;b<=1;b+=2){var i=w.cell(x+a*RAD,z+b*RAD);if(i<0)return true;if(S.solid[i]&&w.sh[i]>feet+0.45)return true;if(w.wallBar[i]&&S.g[i]+S.bar[i]>feet+0.45)return true}return false}
 function floorAt(x,z,feet){var w=world,S=w.S,gy=w.groundAt(x,z),ci=w.cell(x,z);if(ci>=0&&S.bar[ci]>0)gy+=S.bar[ci];
   for(var a=-1;a<=1;a+=2)for(var b=-1;b<=1;b+=2){var i=w.cell(x+a*RAD,z+b*RAD);if(i<0)continue;var t=S.solid[i]?w.sh[i]:S.bar[i]>0?S.g[i]+S.bar[i]:-99;if(t<=feet+0.45&&t>gy)gy=t}return gy}
 function movePlayer(dt){
@@ -347,6 +403,7 @@ function findFocus(){
   world.leaks.forEach(function(l){if(l.wrench&&!l.fixed)tryIt('leak',l,l.px,world.groundAt(l.x,l.z)+l.y,l.pz,2.4)});
   world.pumps.forEach(function(p){tryIt('pump',p,p.x,world.S.g[p.i]+0.3,p.z,2.6,0.03)});
   world.stations.forEach(function(s){if(stationOn(s.kind))tryIt('station',s,s.x,world.groundAt(s.x,s.z)+s.y,s.z,4.2,0.1)});
+  world.fixtures.forEach(function(f){if(!f.can||f.can(world,f))tryIt('fix',f,f.x+f.nx*0.15,world.groundAt(f.x,f.z)+f.y,f.z+f.nz*0.15,f.reach,0.03)});
   return best;
 }
 
@@ -362,7 +419,8 @@ var TOOLS={
   pump:{alt:1,tip:'Click: put it down, then click where the hose empties · Right click: pick up',ttip:'Use: place, then point the hose · Alt: pick up',icon:'<path d="M4 14h10v6H4zM14 16h3c3 0 3-9 0-9h-2M8 14v-3h3"/>'},
   generator:{alt:1,tip:'Click: put it down somewhere dry · Right click: pick up',ttip:'Use: put down · Alt: pick up',icon:'<path d="M4 9h16v10H4zM7 9V6h10v3M13 11l-3 4h4l-3 4"/>'}
 };
-var bar=[],cur=0,bucketVol=0,BUCKET=0.03,swing=0,swingKind=0,useHeld=false,altHeld=false,cool=0,rot=0,inv={},hosePump=null;
+for(var sti2 in STOOLS)if(!TOOLS[sti2])TOOLS[sti2]=STOOLS[sti2];   // a lent tool: {icon, tip, ttip, alt, use(api, alt), auto, reach, ghost(api), anim(model, s, api)}
+var bar=[],cur=0,bucketVol=0,BUCKET=0.03,swing=0,swingKind=0,useHeld=false,altHeld=false,fxLatch=false,cool=0,rot=0,inv={},hosePump=null;
 function tool(){return bar[cur]}
 function buildBar(){var h=$('hot');h.innerHTML='';h.classList.toggle('one',bar.length<2);bar.forEach(function(id,k){var t=TOOLS[id],b=document.createElement('button');b.setAttribute('data-no-ad-refresh','');b.setAttribute('aria-label',T(GEARBY[id].name));
     b.innerHTML='<em>'+(k+1)+'</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+t.icon+'</svg><span>'+T(GEARBY[id].name)+'</span><u></u>';
@@ -379,6 +437,8 @@ function near(list,r){var best=null,bd=r;list.forEach(function(o){var q=Math.hyp
 function updateGhost(){
   var id=tool(),k,S=world.S;for(k=0;k<3;k++)ghostC[k].visible=false;ghostLine.visible=false;
   if(state!=='play'||!id)return;
+  if(TOOLS[id].ghost){updateAim(TOOLS[id].reach||3.4);var gh=aim.ok?TOOLS[id].ghost(API):null;if(!gh||!gh.cells)return;ghostM.color.setHex(gh.ok?0x8fd66a:0xff6257);
+    for(k=0;k<Math.min(3,gh.cells.length);k++){var gi=gh.cells[k];ghostC[k].visible=true;ghostC[k].position.set(world.cx(gi),S.g[gi]+S.bar[gi]+S.d[gi]+0.03,world.cz(gi))}return}
   var place=id==='shovel'||id==='sandbags'||id==='pump'||id==='generator';if(!place)return;updateAim(3.4);if(!aim.ok)return;
   var ok=true,cells=[aim.i];
   if(id==='shovel'){ok=world.canDig(aim.x,aim.z)||world.canPile(aim.x,aim.z);if(Math.hypot(aim.x-pl.x,aim.z-pl.z)>2.7)return}
@@ -388,11 +448,11 @@ function updateGhost(){
   ghostM.color.setHex(ok?0x8fd66a:0xff6257);
   for(k=0;k<cells.length;k++){var i=cells[k];ghostC[k].visible=true;ghostC[k].position.set(world.cx(i),S.g[i]+S.bar[i]+S.d[i]+0.03,world.cz(i))}
 }
-function pumpWhy(p){return p.why==='off'?T('Switched off.'):p.why==='power'?T('No power. It needs a socket or a generator within {n} m.',{n:world.cableLen}):p.why==='wetgen'?T('Its generator is under water.'):p.why==='hose'?T('No hose laid yet.'):p.why==='dry'?T('Running, but there is nothing here to pump.'):p.away?T('Pumping {n} litres a second away.',{n:Math.round(p.flow*1000)}):T('Pumping, but the water is running straight back.')}
+function pumpWhy(p){return p.why==='off'?T('Switched off.'):p.why==='dead'?T('Plugged in, but that socket is dead. Its power is off somewhere.'):p.why==='power'?T('No power. It needs a socket or a generator within {n} m.',{n:world.cableLen}):p.why==='wetgen'?T('Its generator is under water.'):p.why==='hose'?T('No hose laid yet.'):p.why==='dry'?T('Running, but there is nothing here to pump.'):p.away?T('Pumping {n} litres a second away.',{n:Math.round(p.flow*1000)}):T('Pumping, but the water is running straight back.')}
 // every stroke lands somewhere: this is what you see and hear where it does
 function hitFx(x,z,power,dirt){var i=world.cell(x,z);if(i<0)return;var S=world.S,dd=S.d[i],y=S.g[i]+S.bar[i]+dd;if(dd>0.02){splash(x,y,z,Math.round(6*power),0.9*power);ring(x,y,z,1.1*power,0.8);sfx('splash',0.35*power)}else if(dirt)splash(x,y,z,Math.round(7*power),0.8*power,true)}
 function useTool(alt){
-  var id=tool();if(cool>0||!id||state!=='play')return;updateAim(id==='pump'||id==='generator'||id==='sandbags'?3.4:2.6);
+  var id=tool();if(cool>0||!id||state!=='play')return;updateAim(id==='pump'||id==='generator'||id==='sandbags'?3.4:TOOLS[id].reach||2.6);
   if(alt&&!TOOLS[id].alt)alt=false;
   if(id==='rake'){swing=0.42;swingKind=1;cool=0.42;var px=pl.x,pz=pl.z,dx=aim.dx,dz=aim.dz;setTimeout(function(){if(!world||state!=='play')return;var before=world.debris.map(function(p){return p.kick});var n=world.rake(px,pz,dx,dz,false);
       world.debris.forEach(function(p,k){if(p.kick>before[k]+0.1)p.hop=1});sfx(n?'rake':'swish',n?0.9:0.4);pl.kick=n?1:0.5;hitFx(px+dx*1.5,pz+dz*1.5,n?1.1:0.7)},130)}
@@ -403,7 +463,7 @@ function useTool(alt){
   else if(id==='shovel'){if(!aim.ok||Math.hypot(aim.x-pl.x,aim.z-pl.z)>2.7)return;cool=0.34;swing=0.42;swingKind=1;
     if(alt){if(world.pile(aim.x,aim.z)){sfx('dig',0.7);hitFx(aim.x,aim.z,0.8,true)}else toast(world.spoil>0?T('You cannot pile soil there.'):T('No soil to put back yet. Dig first.'),1.6)}
     else if(world.dig(aim.x,aim.z)){sfx('dig',0.9);hitFx(aim.x,aim.z,1,true);pl.kick=1}else{var ci=aim.i;toast(!world.soft[ci]?T('Too hard to dig. Try soil or grass.'):T('That is as deep as this trench will go.'),1.6);sfx('thud',0.4)}}
-  else if(id==='sack'){cool=0.45;swing=0.42;swingKind=2;if(!aim.ok)return;if(inv.sack<=0){toast(T('The sack is full.'),1.6);return}var got2=world.takeDebris(aim.x,aim.z,1.1,Math.min(6,inv.sack));got2.forEach(function(p){dummy.position.set(0,-50,0);dummy.scale.setScalar(0.001);dummy.updateMatrix();p._m.setMatrixAt(p._j,dummy.matrix)});inv.sack-=got2.length;sfx(got2.length?'rake':'swish',0.6);if(got2.length)hitFx(aim.x,aim.z,0.7)}
+  else if(id==='sack'){cool=0.45;swing=0.42;swingKind=2;if(!aim.ok)return;if(inv.sack<=0){toast(T('The sack is full.'),1.6);return}var got2=world.takeDebris(aim.x,aim.z,1.1,Math.min(6,inv.sack));got2.forEach(function(p){if(!p._m)return;dummy.position.set(0,-50,0);dummy.scale.setScalar(0.001);dummy.updateMatrix();p._m.setMatrixAt(p._j,dummy.matrix);if(lv.debFree[p.k])lv.debFree[p.k].push(p._j);p._m=null});inv.sack-=got2.length;sfx(got2.length?'rake':'swish',0.6);if(got2.length)hitFx(aim.x,aim.z,0.7)}
   else if(id==='sandbags'){cool=0.3;if(!aim.ok)return;
     if(alt){var bb=null,bd=1.3;world.barriers.forEach(function(b){var q=Math.hypot(b.x-aim.x,b.z-aim.z);if(q<bd){bd=q;bb=b}});if(bb){world.removeBarrier(bb);inv.sandbags++;dynDirty=true;sfx('thud',0.6)}}
     else if(inv.sandbags<=0)toast(T('No sandbags left. Pick a row up to move it.'),2);
@@ -419,6 +479,7 @@ function useTool(alt){
     else if(inv.generator<=0)toast(T('The generator is already out. Pick it up to move it.'),2.2);
     else if(world.S.d[aim.i]>0.1)toast(T('Too wet. It would drown here.'),1.8);
     else if(world.placeGen(aim.x,aim.z)){inv.generator--;dynDirty=true;sfx('thud',0.9)}}
+  else if(TOOLS[id].use)TOOLS[id].use(API,alt);
 }
 var sway={x:0,y:0,lx:0,ly:0};
 function animView(dt){
@@ -430,6 +491,7 @@ function animView(dt){
   else if(id==='shovel'){m.rotation.x=-s*0.28;m.position.y+=-s*0.16;m.position.z=-s*0.14}
   else if(id==='bucket'){m.rotation.x=-s*0.5;m.position.y+=s*0.12;hands.bucketWater(bucketVol/BUCKET)}
   else if(id==='wrench'){m.rotation.z=(hold>0&&focus&&focus.kind==='leak'?Math.sin(performance.now()*0.012)*0.35:0)}
+  else if(TOOLS[id].anim)TOOLS[id].anim(m,s,API,t);
   else m.position.y+=-s*0.1;
   if(swing>0)swing=Math.max(0,swing-dt);if(cool>0)cool-=dt;
 }
@@ -442,7 +504,10 @@ function audioInit(){if(AC)return;var C=window.AudioContext||window.webkitAudioC
   function loop(type,f,q){var s=AC.createBufferSource();s.buffer=noiseBuf;s.loop=true;var fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;var g=AC.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(master);s.start();return{g:g,f:fl}}
   amb.air=loop('lowpass',420,0.3);amb.lap=loop('bandpass',620,0.8);amb.flow=loop('bandpass',1500,0.9);amb.leak=loop('highpass',2600,0.5);
   var o=AC.createOscillator();o.type='sawtooth';o.frequency.value=58;var of=AC.createBiquadFilter();of.type='lowpass';of.frequency.value=260;var og=AC.createGain();og.gain.value=0;o.connect(of);of.connect(og);og.connect(master);o.start();
-  var lfo=AC.createOscillator();lfo.frequency.value=23;var lg=AC.createGain();lg.gain.value=9;lfo.connect(lg);lg.connect(o.frequency);lfo.start();amb.pump={g:og}}
+  var lfo=AC.createOscillator();lfo.frequency.value=23;var lg=AC.createGain();lg.gain.value=9;lfo.connect(lg);lg.connect(o.frequency);lfo.start();amb.pump={g:og};
+  // for the stories: rain on the ground, wind, waves on a sea wall, the hum of a city or a pumping station
+  amb.rain=loop('highpass',2300,0.4);amb.wind=loop('bandpass',360,0.55);amb.surf=loop('lowpass',480,0.6);
+  var ho=AC.createOscillator();ho.type='sine';ho.frequency.value=98;var hg=AC.createGain();hg.gain.value=0;ho.connect(hg);hg.connect(master);ho.start();amb.hum={g:hg,o:ho}}
 function nz(dur,type,f0,f1,vol,q){var s=AC.createBufferSource();s.buffer=noiseBuf;var fl=AC.createBiquadFilter();fl.type=type;fl.Q.value=q||1;var t=AC.currentTime;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
   var g=AC.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(master);s.start(t,Math.random()*1.2);s.stop(t+dur+0.05)}
 function tone(dur,type,f0,f1,vol,delay){var o=AC.createOscillator();o.type=type;var t=AC.currentTime+(delay||0);o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
@@ -467,12 +532,17 @@ function sfx(n,v){if(!AC||AC.state!=='running')return;v=v==null?1:v;
   else if(n==='buy'){tone(0.12,'triangle',660,660,0.14*v);tone(0.2,'triangle',990,990,0.14*v,0.1)}
   else if(n==='good'){tone(0.18,'triangle',660,660,0.1*v);tone(0.3,'triangle',880,880,0.1*v,0.12)}
   else if(n==='done'){[523,659,784,1047].forEach(function(f,k){tone(0.5,'triangle',f,f,0.16*v,k*0.13)})}
+  else if(n==='burst'){nz(0.9,'lowpass',3400,380,0.55*v);tone(0.3,'sine',95,38,0.5*v);nz(1.8,'bandpass',1900,900,0.2*v,1.4)}
+  else if(n==='lever'){tone(0.1,'square',190,95,0.07*v);tone(0.22,'sine',82,40,0.45*v,0.04);nz(0.18,'lowpass',900,200,0.18*v)}
+  else if(def&&def.sfx&&def.sfx[n])def.sfx[n](AUD,v);
+  else if(SFX[n])SFX[n](AUD,v);
 }
+var SFX=window.EWSfx||{},AUD={nz:function(){if(AC)nz.apply(null,arguments)},tone:function(){if(AC)tone.apply(null,arguments)},get AC(){return AC},get out(){return master}};
 function audioTick(){if(!AC)return;var on=state==='play'&&world,now=AC.currentTime,tc=0.25;
   function set(n,val){amb[n].g.gain.setTargetAtTime(val,now,tc)}
-  if(!on){set('air',0);set('lap',0);set('flow',0);set('leak',0);set('pump',0);return}
-  var fr=clamp(world.left/Math.max(1,world.start||1),0,1.2),cellar=def.sky==='cellar';
-  set('air',cellar?0.02:0.05);set('lap',0.012+0.075*Math.sqrt(fr)+Math.min(0.08,pl.speed*pl.dep*0.12));
+  if(!on){set('air',0);set('lap',0);set('flow',0);set('leak',0);set('pump',0);set('rain',0);set('wind',0);set('surf',0);set('hum',0);return}
+  var fr=clamp(world.left/Math.max(1,world.start||1),0,1.2),A=def.amb?def.amb(world,pl,API)||{}:{},ri=world.cell(pl.x,pl.z),inside=ri>=0&&world.roof[ri];
+  set('air',curEnv.air!=null?curEnv.air:0.05);set('rain',Math.max(A.rain||0,WX.rain)*(inside?0.045:0.11));set('wind',(A.wind||0)*0.09);set('surf',(A.surf||0)*0.16);set('hum',(A.hum||0)*0.05);set('lap',0.012+0.075*Math.sqrt(fr)+Math.min(0.08,pl.speed*pl.dep*0.12));
   var fl=0,k,q;for(k=0;k<world.drains.length;k++){var d=world.drains[k];q=Math.hypot(d.x-pl.x,d.z-pl.z);fl+=Math.min(1,d.flow*8)/(1+q*q*0.05);
     if(d.flow>0.01&&q<14&&world.t-lastGulp>(world.S.d[d.i]<0.07?0.8:2.2)+Math.random()*1.6){lastGulp=world.t;sfx('gulp',(world.S.d[d.i]<0.07?0.9:0.5)/(1+q*0.12))}}
   for(k=0;k<world.pumps.length;k++){var p=world.pumps[k];if(p.run&&p.hose){q=Math.hypot(p.hose.x-pl.x,p.hose.z-pl.z);fl+=Math.min(1,p.flow*6)/(1+q*q*0.05)}}
@@ -499,6 +569,7 @@ function tasks(){
     else out.push({t:T('Stop the leak'),s:l.on?(l.valve?T('Follow its pipe back to a tap.'):T('A dripping joint. Tighten it with the wrench.')):T('Stopped.'),done:!l.on})});
   if(w.holdList.length){var blk=w.holdIn<=0.004&&w.barriers.length>0;out.push({t:T('Stop the water getting in from outside'),s:blk?T('Held back.'):T('Something has to stand in its way.'),done:blk})}
   w.pumps.forEach(function(p){out.push({t:T('Pump'),s:pumpWhy(p),done:p.run&&p.away&&p.why===''})});
+  if(def.tasks)def.tasks(w,API).forEach(function(t){out.push(t)});
   var pc=Math.round(w.fraction()*100);out.push({t:T('Get the water down to the green mark'),s:T('{p}% left. Small puddles are fine.',{p:pc}),done:w.fraction()<=EW.World.DONE});
   return out;
 }
@@ -526,7 +597,10 @@ function tutStart(){var st=TUT&&TUT[tutK];if(st&&st.give&&bar.indexOf(st.give)<0
 var wasClear=[];
 function updateHud(dt){
   var fr=world.fraction(),k;
-  if(!def.depot){$('gaugeFill').style.width=clamp(fr*100,0,100).toFixed(1)+'%';$('pct').textContent=Math.round(fr*100)+'%';$('inflow').hidden=!(world.incoming()&&(tutK<0||tutK>=3))}
+  if(!def.depot){$('gaugeFill').style.width=clamp(fr*100,0,100).toFixed(1)+'%';$('pct').textContent=Math.round(fr*100)+'%';$('inflow').hidden=!(world.incoming()&&(tutK<0||def.id!=='yard'||tutK>=3))}
+  if(def.hud){var hs=def.hud(world,API),sp=$('story'),stx=hs==null?'':typeof hs==='string'?hs:hs.t;if(sp.textContent!==stx)sp.textContent=stx;sp.hidden=!stx;sp.classList.toggle('warn',!!(hs&&hs.warn))}
+  // a pipe that was holding (a leak with `at`) lets go
+  world.leaks.forEach(function(l){if(l.at>0&&l.on&&!l._burst){l._burst=1;sfx('burst',1/(1+Math.hypot(l.x-pl.x,l.z-pl.z)*0.06));var by=world.groundAt(l.x,l.z)+l.y;splash(l.px,by,l.pz,22,1.3);if(tutK<0)toast(l.label?T('{p} has burst!',{p:T(l.label)}):T('A pipe has burst!'),3.5)}});
   if(scanT>0){scanT-=dt;if(scanT<=0)$('scanfx').classList.remove('on')}if(scanCool>0)scanCool-=dt;
   U.uScan.value+=((scanT>0?1:0)-U.uScan.value)*Math.min(1,dt*5);
   var u=$('hot').children;for(k=0;k<bar.length;k++){var id=bar[k],tx='';if(id==='bucket')tx=bucketVol>0.001?Math.round(bucketVol*1000)+'L':'';else if(inv[id]!=null)tx=String(inv[id]);if(u[k].lastChild.textContent!==tx)u[k].lastChild.textContent=tx}
@@ -540,9 +614,9 @@ function updateHud(dt){
   // the one hint later jobs get: the player has dug, nothing is coming in, and the level has not dropped for 40 seconds
   if(!def.depot&&tutK<0&&world.spoil>0&&!stuck.said){var fr_=world.fraction();if(fr_<stuck.f-0.01){stuck.f=fr_;stuck.t=world.t}
     if(world.t-stuck.t>40&&!world.incoming()&&!world.isDone()){stuck.said=1;toast(T('The water has stopped going down. Find where it stands in your trench and dig the high part deeper'),7)}}
-  if(tutK>=0&&TUT[tutK].ok()){tutK++;sfx('good',0.8);if(tutK>=TUT.length){tutK=-1;if(def.id==='yard'){save.tut=1;persist()}}else tutStart()}
+  if(tutK>=0&&TUT[tutK].ok(API)){tutK++;sfx('good',0.8);if(tutK>=TUT.length){tutK=-1;if(def.id==='yard'){save.tut=1;persist()}}else tutStart()}
   if(toastT>0)toastT-=dt;
-  var tl=tutK>=0?TUT[tutK]:null,line=tl?T(typeof tl.t==='function'?tl.t():touchUI&&tl.tt?tl.tt:tl.t):toastT>0?toastTx:def.depot?depotSay:'',sy=$('say');
+  var tl=tutK>=0?TUT[tutK]:null,line=tl?T(typeof tl.t==='function'?tl.t(API):touchUI&&tl.tt?tl.tt:tl.t):toastT>0?toastTx:def.depot?depotSay:'',sy=$('say');
   if(sy.textContent!==line){if(line){sy.textContent=line;sy.classList.remove('off');sy.classList.toggle('do',tutK>=0)}else sy.classList.add('off')}
   // prompt
   focus=findFocus();var p=$('prompt'),tap=touchUI?T('Do'):'E',act=touchUI?T('Hold Do'):T('Hold E'),txt='';
@@ -551,25 +625,30 @@ function updateHud(dt){
     else if(focus.kind==='leak')txt=tool()==='wrench'?(touchUI?T('Hold Use'):T('Hold click'))+': '+T('tighten the joint'):T('A dripping joint. It needs the wrench.');
     else if(focus.kind==='pump')txt=pumpWhy(o)+'  '+tap+': '+(o.on?T('switch off'):T('switch on'));
     else if(focus.kind==='station')txt=tap+': '+(o.kind==='board'?T('pick a job'):o.kind==='shop'?T('buy gear'):T('load the van'));
+    else if(focus.kind==='fix'){var fl=typeof o.label==='function'?o.label(world,o):o.label;fl=fl?T(fl):'';
+      txt=o.tool&&tool()!==o.tool?(o.need?T(o.need):T('It needs the {t}.',{t:T(GEARBY[o.tool]?GEARBY[o.tool].name:o.tool)})):(o.tool?(touchUI?T('Hold Use'):T('Hold click')):o.hold>0?act:tap)+': '+fl}
     $('promptTx').textContent=txt;p.hidden=!txt&&hold<=0;$('promptBar').hidden=hold<=0;$('promptBar').firstChild.style.width=clamp(hold,0,1)*100+'%'}else{p.hidden=true;hold=0}
-  $('cross').classList.toggle('act',!!focus);$('tAct').hidden=!(focus&&focus.kind!=='leak');
+  $('cross').classList.toggle('act',!!focus);$('tAct').hidden=!(focus&&focus.kind!=='leak'&&!(focus.kind==='fix'&&focus.o.tool));
+  if(focus&&focus.kind==='fix'&&!focus.o.tool&&!(focus.o.hold>0)&&inp.tap){inp.act=false;inp.tap=false;var fo=focus.o;if(fo.act)fo.act(world,fo,API);sfx(fo.sfxDone,0.8)}
   if(focus&&(inp.act||inp.tap)&&(focus.kind==='pump'||focus.kind==='station')){inp.act=false;if(focus.kind==='pump'){focus.o.on=!focus.o.on;sfx('tick',1)}else openStation(focus.o.kind)}
-  var working=focus&&((focus.kind==='valve'&&inp.act)||(focus.kind==='leak'&&tool()==='wrench'&&useHeld));
-  if(working){hold+=dt/(focus.kind==='valve'?0.9:1.6);if(Math.random()<dt*9)sfx('valve',0.35);if(hold>=1){hold=0;inp.act=false;if(focus.kind==='valve'){world.setValve(focus.o,!focus.o.closed);sfx('shut',1);if(tutK<0)toast(focus.o.closed?T('Tap shut.'):T('Tap open.'),2)}else{world.fixLeak(focus.o);sfx('shut',0.8);toast(T('Joint tightened.'),2)}}}
+  // a fixture worked with a tool goes once per press: after it finishes, Use has to be let go before it starts again
+  if(!useHeld)fxLatch=false;
+  var fx_=focus&&focus.kind==='fix'?focus.o:null,working=focus&&((focus.kind==='valve'&&inp.act)||(focus.kind==='leak'&&tool()==='wrench'&&useHeld)||(fx_&&fx_.hold>0&&(fx_.tool?tool()===fx_.tool&&useHeld&&!fxLatch:inp.act)));
+  if(working){hold+=dt/(fx_?fx_.hold:focus.kind==='valve'?0.9:1.6);if(Math.random()<dt*9)sfx(fx_?fx_.sfxHold:'valve',0.35);if(hold>=1){hold=0;inp.act=false;if(fx_){if(fx_.tool)fxLatch=true;if(fx_.act)fx_.act(world,fx_,API);sfx(fx_.sfxDone,1)}else if(focus.kind==='valve'){world.setValve(focus.o,!focus.o.closed);sfx('shut',1);if(tutK<0)toast(focus.o.closed?T('Tap shut.'):T('Tap open.'),2)}else{world.fixLeak(focus.o);sfx('shut',0.8);toast(T('Joint tightened.'),2)}}}
   else if(hold>0)hold=Math.max(0,hold-dt*2);
   inp.tap=false;
 }
 
 // ---------------------------------------------------------------- screens
 var state='menu',selJob=null,endT=0;
-var PANELS=['menu','pause','settings','how','journal','result','board','shop','van'],backTo=null;
+var PANELS=['menu','pause','settings','how','journal','result','board','shop','van','storyCard'],backTo=null;
 function show(id){PANELS.forEach(function(p){$(p).hidden=p!==id});if(id&&document.pointerLockElement)document.exitPointerLock()}
 function starsHtml(n){return'★'.repeat(n)+'<s>'+'★'.repeat(3-n)+'</s>'}
 function coinsTx(){$('coins').textContent=save.coins+' ◈'}
 function jobBy(id){return EWMaps.filter(function(m){return m.id===id})[0]}
 function enter(d){
   if(lv){scene.remove(lv.grp);EWLook.dispose(lv.grp,[terrainMat,waterMat]);lv=null}
-  def=d;setEnv(def.sky);
+  def=d;setEnv(def.env||def.sky);
   world=new EW.World(def,{hoseLen:save.gear.hose2?16:9,cableLen:save.gear.reel?18:8});lv=EWLook.level(world,{terrainMat:terrainMat,waterMat:waterMat,T:T,clip:reflPlane});scene.add(lv.grp);
   lv.stations.forEach(function(s){s.g.visible=stationOn(s.s.kind)});
   lv.prev=new Float32Array(world.S.n*2);lv.wg.setAttribute('aPrev',new THREE.BufferAttribute(lv.prev,2));lv.slope=new Float32Array(world.S.n*2);lv.wg.setAttribute('aSlope',new THREE.BufferAttribute(lv.slope,2));lv.tg.setAttribute('aWd',lv.wg.attributes.aDepth);ripSetup();
@@ -577,23 +656,31 @@ function enter(d){
   var first=firstJob(),own=owned();
   bar=def.depot?[]:first?['rake']:vanNeeded()?save.load.filter(function(t){return save.gear[t]}):own;
   if(!def.depot&&captain()){var need=def.needs||[];bar=GEAR.filter(function(g){return g.slot&&(bar.indexOf(g.id)>=0||need.indexOf(g.id)>=0)}).map(function(g){return g.id})}
+  if(!def.depot)(def.lend||[]).forEach(function(t){if(GEARBY[t]&&bar.indexOf(t)<0)bar.push(t)});   // what the client lends for this job
   inv={};if(bar.indexOf('sandbags')>=0)inv.sandbags=save.gear.bags2?8:4;if(bar.indexOf('pump')>=0)inv.pump=save.gear.pump2?2:1;if(bar.indexOf('generator')>=0)inv.generator=1;if(bar.indexOf('sack')>=0)inv.sack=40;
+  if(def.lendInv)for(var li in def.lendInv)inv[li]=def.lendInv[li];
   cur=0;bucketVol=0;seen={};stuck={t:0,f:1,said:0};notes=[];endT=0;scanT=0;scanCool=0;hold=0;acc=0;rot=0;hosePump=null;dynDirty=true;inp.crouch=false;toastT=0;wasClear=world.drains.map(function(dr){return dr.clear>=0.55});
-  TUT=def.depot?null:GUIDES[def.id]||null;tutK=TUT&&!(save.jobs[def.id]&&save.jobs[def.id].stars)?0:-1;
+  // def.guide: a story's first job teaches its new idea the same way
+  TUT=def.depot?null:GUIDES[def.id]||def.guide||null;tutK=TUT&&!(save.jobs[def.id]&&save.jobs[def.id].stars)?0:-1;
   buildBar();hands.root.visible=bar.length>0;$('hud').hidden=false;coinsTx();
   $('bar').hidden=!!def.depot;$('place').hidden=!def.depot;$('coins').hidden=!(def.depot&&shopOpen());$('bScan').hidden=$('bJournal').hidden=!!def.depot||first;$('inflow').hidden=true;$('hot').hidden=!bar.length;
   $('bQuit').hidden=$('bRestart').hidden=!!def.depot||first;$('bTitle').hidden=!def.depot;$('bJournal2').hidden=!!def.depot||first;
+  $('story').hidden=true;document.body.classList.toggle('shud',!!def.hud);WX.rain=WX.snow=0;
   if(!def.depot){var r=save.jobs[def.id]||(save.jobs[def.id]={stars:0,best:0,n:0});r.seen=1;persist()}
-  depotSay=def.depot?(shopOpen()&&!save.seen.shopSaid?T('You have pay to spend. The gear bench is on the right'):T('Pick your next job from the board')):'';
-  if(def.depot&&shopOpen()&&!save.seen.shopSaid){save.seen.shopSaid=1;persist()}
+  var newStories=def.depot&&EWMaps.stories.length>1&&starred('yard')&&!save.seen.storySaid&&!(shopOpen()&&!save.seen.shopSaid);
+  depotSay=def.depot?(shopOpen()&&!save.seen.shopSaid?T('You have pay to spend. The gear bench is on the right'):newStories?T('Other places want a crew too. Their jobs are on the board, under the tabs'):T('Pick your next job from the board')):'';
+  if(def.depot&&shopOpen()&&!save.seen.shopSaid){save.seen.shopSaid=1;persist()}else if(newStories){save.seen.storySaid=1;persist()}
   fitShadow();updateWaterMesh();updateWaterMesh();for(var k=0;k<NF;k++)fleckSpawn(k);placeCamera();state='play';show(null);lockPointer();
   if(!def.depot&&tutK<0)toast(T(def.brief),4.5);
+  if(lv.story&&lv.story.enter)lv.story.enter(API);
 }
 function finishJob(){
   state='result';var t=world.t,fr=world.fraction(),stars=1+(t<=def.par*1.6?1:0)+(t<=def.par&&fr<=0.015?1:0),r=save.jobs[def.id]||{stars:0,best:0,n:0},again=r.n>0,pay=Math.round(def.pay*(0.6+0.2*stars)*(again?0.5:1));
+  var sto=EWMaps.storyOf(def),sjs=EWMaps.jobsOf(sto.id),ending=sto.outro&&!r.stars&&sjs[sjs.length-1]===def;
   r.n=(r.n||0)+1;r.stars=Math.max(r.stars,stars);r.best=r.best?Math.min(r.best,Math.round(t)):Math.round(t);save.jobs[def.id]=r;save.coins+=pay;persist();
   $('rTitle').textContent=T('{p} is dry',{p:def.name});$('rStars').innerHTML=starsHtml(stars);
   $('rSum').innerHTML='<span>'+esc(T('Time'))+'</span><b>'+fmtTime(t)+'</b><span>'+esc(again?T('Pay (half for a repeat)'):T('Pay'))+'</span><b>'+pay+' ◈</b>';
+  $('rOutro').hidden=!ending;if(ending)$('rOutro').innerHTML='<b>'+esc(T('{s}: the end',{s:T(sto.name)}))+'</b>'+esc(T(sto.outro));
   show('result');sfx('done',1);
 }
 function pause(){if(state!=='play')return;state='pause';show('pause')}
@@ -615,13 +702,32 @@ $('bPause').onclick=pause;$('bScan').onclick=function(){scan();canvas.focus()};
 $('bFull').onclick=function(){var d=document;if(d.fullscreenElement)d.exitFullscreen();else if(d.documentElement.requestFullscreen){var p=d.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){})}};
 // depot: the job board; later the gear bench; later still, the van
 var pick=null;
-function openStation(kind){backTo='play';state='pause';if(kind==='board'){var nxt=EWMaps.filter(function(m,k){return unlocked(k)&&!(save.jobs[m.id]&&save.jobs[m.id].stars)})[0];pick=selJob&&jobBy(selJob)?selJob:(nxt||EWMaps[0]).id;if(nxt)pick=nxt.id;drawBoard();show('board')}else if(kind==='shop'){drawShop();show('shop')}else{drawVan();show('van')}}
-function drawBoard(){var h=$('jobList');h.innerHTML='';EWMaps.forEach(function(m,k){var open=unlocked(k),b=document.createElement('button');b.className='job';b.disabled=!open;b.setAttribute('aria-pressed',m.id===pick?'true':'false');var r=save.jobs[m.id];
+// The board has a tab for each story once there is more than one, and opens on the story you last looked at (or the
+// one with a job you have not finished). A story you have never opened is marked New.
+function storyOpen(id){var js=EWMaps.jobsOf(id);return !!js.length&&unlocked(EWMaps.indexOf(js[0]))}
+function storyNew(id){var js=EWMaps.jobsOf(id);return id!=='storm'&&storyOpen(id)&&!(save.jobs[js[0].id]&&save.jobs[js[0].id].seen)}
+var tab='storm';
+function nextIn(id){var js=EWMaps.jobsOf(id);return js.filter(function(m){return unlocked(EWMaps.indexOf(m))&&!starred(m.id)})[0]||null}
+function openStation(kind){backTo='play';state='pause';if(kind==='board'){tab=save.seen.tab&&storyOpen(save.seen.tab)?save.seen.tab:selJob&&jobBy(selJob)?jobBy(selJob).story:'storm';
+    var nxt=nextIn(tab);pick=selJob&&jobBy(selJob)&&jobBy(selJob).story===tab?selJob:(nxt||EWMaps.jobsOf(tab)[0]).id;if(nxt)pick=nxt.id;drawBoard();show('board')}else if(kind==='shop'){drawShop();show('shop')}else{drawVan();show('van')}}
+function drawTabs(){var h=$('storyTabs');h.hidden=EWMaps.stories.length<2;if(h.hidden)return;h.innerHTML='';
+  EWMaps.stories.forEach(function(st){var open=storyOpen(st.id),b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',st.id===tab?'true':'false');b.disabled=!open;b.style.setProperty('--sc',st.col||'#ff8a1f');
+    var js=EWMaps.jobsOf(st.id),got=js.filter(function(m){return starred(m.id)}).length;
+    b.innerHTML='<b>'+esc(T(st.name))+'</b><small>'+(open?esc(T(st.place))+' · '+got+'/'+js.length:esc(T('Opens after Marlow Row')))+'</small>'+(storyNew(st.id)?'<i>'+esc(T('New'))+'</i>':'');
+    b.addEventListener('click',function(){if(tab===st.id)return;tab=st.id;save.seen.tab=tab;persist();var nx=nextIn(tab);pick=(nx||js[0]).id;drawBoard()});h.appendChild(b)});
+  var cs=EWMaps.story(tab);$('storyBlurb').hidden=EWMaps.stories.length<2;$('storyBlurb').textContent=T(cs.blurb||'')}
+function drawBoard(){drawTabs();var h=$('jobList');h.innerHTML='';EWMaps.forEach(function(m,k){if(m.story!==tab)return;var open=unlocked(k),b=document.createElement('button');b.className='job';b.disabled=!open;b.setAttribute('aria-pressed',m.id===pick?'true':'false');var r=save.jobs[m.id];
     b.innerHTML='<div><b data-noi18n>'+(open?m.name:'? ? ?')+'</b><small>'+(open?esc(T(m.sub)):esc(T('Locked')))+'</small></div><span class="st" data-noi18n>'+(open?starsHtml(r?r.stars:0):'')+'</span>';b.addEventListener('click',function(){pick=m.id;drawBoard()});h.appendChild(b)});
-  var m=jobBy(pick),r=save.jobs[m.id]||{},need=(m.needs||[]).map(function(g){return T(GEARBY[g].name)+(save.gear[g]?'':' ('+T('not owned')+')')}).join(', ');
-  $('jobInfo').innerHTML='<h3 data-noi18n>'+m.name+'</h3><div>'+esc(T(m.brief))+'</div>'+(r.seen&&need?'<div class="bring"><b>'+esc(T('Worth bringing:'))+'</b> '+esc(need)+'</div>':'')+'<div class="bring">'+esc(r.n?T('Done before: a repeat pays half.'):T('Pays up to {n}',{n:Math.round(m.pay*1.2)+' ◈'}))+'</div>';
+  var m=jobBy(pick),r=save.jobs[m.id]||{},need=(m.needs||[]).filter(function(g){return (m.lend||[]).indexOf(g)<0}).map(function(g){return T(GEARBY[g].name)+(save.gear[g]?'':' ('+T('not owned')+')')}).join(', '),
+    lent=(m.lend||[]).map(function(g){return T(GEARBY[g]?GEARBY[g].name:g)}).join(', ');
+  $('jobInfo').innerHTML='<h3 data-noi18n>'+m.name+'</h3><div>'+esc(T(m.brief))+'</div>'+(r.seen&&need?'<div class="bring"><b>'+esc(T('Worth bringing:'))+'</b> '+esc(need)+'</div>':'')+(lent?'<div class="bring"><b>'+esc(T('Lent by the client:'))+'</b> '+esc(lent)+'</div>':'')+'<div class="bring">'+esc(r.n?T('Done before: a repeat pays half.'):T('Pays up to {n}',{n:Math.round(m.pay*1.2)+' ◈'}))+'</div>';
   $('bTake').disabled=!unlocked(EWMaps.indexOf(m));$('bTake').textContent=vanNeeded()?T('Take this job'):T('Go')}
-$('bTake').onclick=function(){selJob=pick;if(vanNeeded()){closeSub();toast(T('Job taken. Load the van to set off.'),4)}else enter(jobBy(selJob))};
+function takeJob(){if(vanNeeded()){closeSub();toast(T('Job taken. Load the van to set off.'),4)}else enter(jobBy(selJob))}
+// the first time you take a job in a new story, a card sets the scene
+$('bTake').onclick=function(){selJob=pick;var st=EWMaps.storyOf(jobBy(pick));if(st.id!=='storm'&&st.intro&&!save.seen['st_'+st.id]){openStory(st);return}takeJob()};
+function openStory(st){$('scPlace').textContent=T(st.place);$('scName').textContent=T(st.name);$('scIntro').textContent=T(st.intro);$('scBand').style.background=st.col||'#ff8a1f';show('storyCard')}
+$('bScGo').onclick=function(){var st=EWMaps.storyOf(jobBy(selJob));save.seen['st_'+st.id]=1;persist();takeJob()};
+$('bScBack').onclick=function(){show('board')};
 function drawShop(){$('shopCoins').textContent=save.coins+' ◈';var h=$('gearList');h.innerHTML='';GEAR.forEach(function(g){if(!g.price)return;var d=document.createElement('div');d.className='gi';var own=save.gear[g.id],locked=g.need&&!save.gear[g.need];
     d.innerHTML='<b>'+esc(T(g.name))+'</b><small>'+esc(T(g.desc))+(locked?' '+esc(T('Needs: {g}.',{g:T(GEARBY[g.need].name)})):'')+'</small>';
     if(own){var s=document.createElement('span');s.className='own';s.textContent=T('Owned');d.appendChild(s)}else{var b=document.createElement('button');b.className='btn';b.setAttribute('data-noi18n','');b.textContent=g.price+' ◈';b.disabled=locked||save.coins<g.price;
@@ -688,6 +794,14 @@ function readKeys(){if(touchUI)return;inp.mz=(keys.KeyW||keys.ArrowUp?1:0)-(keys
   btn('tRot',function(){rot=(rot+1)%4;sfx('tick',0.5)});
 })();
 
+// ---------------------------------------------------------------- what a story's code can reach
+// Passed to a story's look update, tools, fixtures, tasks, HUD line, sounds and guide. See README.md (Flood Crew, Stories).
+var API={get world(){return world},get def(){return def},get lv(){return lv},pl:pl,get inv(){return inv},get bar(){return bar},aim:aim,inp:inp,WX:WX,U:U,
+  scene:scene,camera:camera,renderer:renderer,THREE:THREE,T:T,toast:toast,sfx:sfx,ring:ring,splash:splash,drop:drop,rip:rip,hitFx:hitFx,updateAim:updateAim,
+  tool:tool,get held(){return useHeld},get touch(){return touchUI},quality:quality,setEnv:setEnv,mixEnv:mixEnv,envs:ENVS,note:function(t){if(notes.indexOf(t)<0)notes.push(t)},
+  give:function(id,n){if(bar.indexOf(id)<0&&GEARBY[id]){bar.push(id);buildBar();hands.root.visible=true;$('hot').hidden=false}if(n!=null)inv[id]=n},
+  placed:function(){dynDirty=true},shadows:function(){renderer.shadowMap.needsUpdate=true},swing:function(t,kind){swing=t;swingKind=kind||1},cool:function(t){cool=t},kick:function(v){pl.kick=v},
+  get scanning(){return scanT>0},seen:function(k){return !!seen[k]},see:function(k){seen[k]=1},starred:starred};
 // ---------------------------------------------------------------- the loop
 var last=performance.now(),acc=0,STEP=1/30,simMs=0;
 function frame(now){
@@ -699,8 +813,8 @@ function frame(now){
     wade(dt,(pl.x-ox)/Math.max(dt,1e-3),(pl.z-oz)/Math.max(dt,1e-3));
     placeCamera();
     acc+=dt;var n=0,t0=performance.now();while(acc>=STEP&&n<8){world.step(STEP);acc-=STEP;n++}if(n){updateWaterMesh();simMs+=(performance.now()-t0-simMs)*0.1}if(acc>STEP)acc=0;U.uLerp.value=clamp(acc/STEP,0,1);U.uHi.value=quality()==='high'?1:0;
-    var hid=tool();if(useHeld&&(hid==='rake'||hid==='shovel'||hid==='squeegee'))useTool(false);
-    updateThings(dt,now/1000);updateFx(dt,now/1000);updateGhost();animView(dt);updateHud(dt);
+    var hid=tool();if(useHeld&&(hid==='rake'||hid==='shovel'||hid==='squeegee'||(hid&&TOOLS[hid].auto)))useTool(false);
+    updateThings(dt,now/1000);updateFx(dt,now/1000);updateWeather(dt);if(lv.story&&lv.story.update)lv.story.update(dt,now/1000,API);updateGhost();animView(dt);updateHud(dt);
     if(!def.depot&&state==='play'&&tutK<0&&world.isDone()){endT+=dt;if(endT>2.2)finishJob()}else endT=0;
   }
   audioTick();
@@ -714,5 +828,6 @@ show('menu');requestAnimationFrame(frame);
 // for tests and tuning from the console
 window.__ew={ff:function(sec){for(var k=0;k<sec*30;k++)world.step(STEP);updateWaterMesh()},get world(){return world},get lv(){return lv},pl:pl,inp:inp,save:save,persist:persist,
   start:function(id){if(id!=='depot')selJob=id;enter(id==='depot'?EWMaps.depot:jobBy(id))},get state(){return state},get simMs(){return simMs},renderer:renderer,scan:scan,use:useTool,select:selectTool,
-  get bar(){return bar},get inv(){return inv},get aim(){return aim},setRot:function(r){rot=r},rest:function(){cool=0},open:openStation,get tut(){return tutK},quality:quality,RIP:RIP,rip:rip,U:U,get mirrorOff(){return mirrorOff}};
+  get bar(){return bar},get inv(){return inv},get aim(){return aim},setRot:function(r){rot=r},rest:function(){cool=0},open:openStation,get tut(){return tutK},quality:quality,RIP:RIP,rip:rip,U:U,get mirrorOff(){return mirrorOff},
+  api:API,get def(){return def},stories:EWMaps.stories,setEnv:setEnv,mixEnv:mixEnv,WX:WX,get focus(){return focus},get hold(){return hold},act:function(on){inp.act=on;if(on)inp.tap=true}};
 })();
