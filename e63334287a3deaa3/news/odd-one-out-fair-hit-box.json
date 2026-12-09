@@ -1,0 +1,19 @@
+{
+  "kind": "fix",
+  "title": "Odd One Out: small props are easier to hit, and slower",
+  "img": "m/thumbs/odd-one-out.jpg",
+  "tags": ["Odd One Out", "Balance"],
+  "items": [
+    "Tiny objects like the soda cup were close to impossible to shoot. Anything smaller than a shipping box now has a hit box about half a metre across, so a shot that only just misses it still counts.",
+    "Size changes your speed a lot more: a soda cup is properly slow now, and a tall plant or a sofa is nearly as quick as a hunter.",
+    "Nobody gets hit through a wall, a shelf or a table top, and bigger objects are hit exactly as before."
+  ],
+  "es": {
+    "Odd One Out: small props are easier to hit, and slower": "Odd One Out: a los objetos chicos es más fácil darles, y son más lentos",
+    "Odd One Out": "Odd One Out",
+    "Balance": "Equilibrio",
+    "Tiny objects like the soda cup were close to impossible to shoot. Anything smaller than a shipping box now has a hit box about half a metre across, so a shot that only just misses it still counts.": "A los objetos diminutos como el vaso de gaseosa era casi imposible darles. Ahora todo lo que sea más chico que una caja de envío tiene una zona de impacto de medio metro, así que un disparo que le pasa rozando también cuenta.",
+    "Size changes your speed a lot more: a soda cup is properly slow now, and a tall plant or a sofa is nearly as quick as a hunter.": "El tamaño cambia mucho más tu velocidad: ahora un vaso de gaseosa es bien lento, y una planta alta o un sillón son casi tan rápidos como un cazador.",
+    "Nobody gets hit through a wall, a shelf or a table top, and bigger objects are hit exactly as before.": "A nadie le dan a través de una pared, un estante o una mesa, y a los objetos grandes se les da igual que antes."
+  }
+}
