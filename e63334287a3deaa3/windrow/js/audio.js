@@ -1,9 +1,12 @@
 /* Leaf Sweep: every sound is made here in code with the Web Audio API. Nothing is downloaded.
    Three sounds run all the time and are only turned up and down (leaf rustle, rake scrape, blower); the rest are
-   short one-off notes and thumps. Starts on the first tap or key, as browsers require. */
+   short one-off notes and thumps. Starts on the first tap or key, as browsers require.
+   A story can add its own: A.onInit(fn) runs fn(A) once the sound has started (make loops there with A.loop), A.tone
+   and A.noise play short notes and puffs, A.amb.wind and A.amb.birds turn the garden's own wind and birds up or down
+   (1 = as in the Walled Gardens, 0 = off), and A.bird can be replaced by the story's own call. */
 (function () {
   'use strict';
-  var WR = window.WR, A = WR.Audio = { vol: 0.7, ready: false }, ctx, master, noise, rustleG, scrapeG, blowG, blowOsc, blowF, windG, birdT = 3;
+  var WR = window.WR, A = WR.Audio = { vol: 0.7, ready: false, amb: { wind: 1, birds: 1 } }, ctx, master, noise, rustleG, scrapeG, blowG, blowOsc, blowF, windG, birdT = 3, inits = [];
   function noiseBuf(sec) { var b = ctx.createBuffer(1, ctx.sampleRate * sec, ctx.sampleRate), d = b.getChannelData(0), last = 0; for (var i = 0; i < d.length; i++) { var w = Math.random() * 2 - 1; last = last * 0.2 + w * 0.8; d[i] = last; } return b; }
   function loop(type, freq, q) { var s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; s.playbackRate.value = 0.8 + Math.random() * 0.4; var f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q; var g = ctx.createGain(); g.gain.value = 0; s.connect(f); f.connect(g); g.connect(master); s.start(); return { g: g, f: f }; }
   A.init = function () {
@@ -16,7 +19,13 @@
     var b = loop('lowpass', 900, 0.5); blowG = b.g; blowF = b.f;
     blowOsc = ctx.createOscillator(); blowOsc.type = 'sawtooth'; blowOsc.frequency.value = 78; var og = ctx.createGain(); og.gain.value = 0.16; var of = ctx.createBiquadFilter(); of.type = 'lowpass'; of.frequency.value = 520; blowOsc.connect(of); of.connect(og); og.connect(blowG); blowOsc.start();
     A.ready = true;
+    inits.forEach(function (fn) { fn(A); });
   };
+  // for a story's own sounds
+  A.onInit = function (fn) { inits.push(fn); if (A.ready) fn(A); };
+  A.ctx = function () { return ctx; }; A.master = function () { return master; };
+  // a steady filtered noise (wind, water, a crowd of birds far off), silent until its gain is raised: { g: gain, f: filter }
+  A.loop = function (type, freq, q) { return A.ready ? loop(type, freq, q) : null; };
   A.setVol = function (v) { A.vol = v; if (master) master.gain.setTargetAtTime(v, ctx.currentTime, 0.05); };
   A.suspend = function (on) { if (!ctx) return; if (on) ctx.suspend(); else ctx.resume(); };
   // called every frame: how much leaf is moving, whether the rake is dragging, whether the blower is on
@@ -27,8 +36,8 @@
     scrapeG.g.gain.setTargetAtTime(scrape ? 0.22 : 0, t, scrape ? 0.03 : 0.08);
     blowG.gain.setTargetAtTime(blow ? 0.34 : 0, t, blow ? 0.12 : 0.2);
     blowOsc.frequency.setTargetAtTime(blow ? 104 + (blowLv || 0) * 9 : 62, t, 0.25); blowF.frequency.setTargetAtTime(blow ? 1500 + (blowLv || 0) * 260 : 500, t, 0.2);
-    windG.g.gain.setTargetAtTime(0.05 + 0.035 * Math.sin(t * 0.23) + 0.02 * Math.sin(t * 0.71), t, 0.5);
-    birdT -= dt; if (birdT <= 0) { birdT = 4 + Math.random() * 9; chirp(); }
+    windG.g.gain.setTargetAtTime((0.05 + 0.035 * Math.sin(t * 0.23) + 0.02 * Math.sin(t * 0.71)) * A.amb.wind, t, 0.5);
+    birdT -= dt; if (birdT <= 0) { birdT = 4 + Math.random() * 9; if (A.amb.birds > 0) A.bird(); }
   };
   function tone(type, f0, f1, dur, vol, delay) {
     if (!A.ready) return; var t = ctx.currentTime + (delay || 0), o = ctx.createOscillator(), g = ctx.createGain(); o.type = type;
@@ -40,7 +49,9 @@
     if (!A.ready) return; var t = ctx.currentTime + (delay || 0), s = ctx.createBufferSource(); s.buffer = noise; var f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; var g = ctx.createGain();
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random()); s.stop(t + dur + 0.02);
   }
-  function chirp() { var f = 2400 + Math.random() * 1600, n = 2 + (Math.random() * 3 | 0); for (var i = 0; i < n; i++) tone('sine', f, f * (1.15 + Math.random() * .3), 0.07, 0.022, i * 0.11); }
+  function chirp() { var f = 2400 + Math.random() * 1600, n = 2 + (Math.random() * 3 | 0), v = 0.022 * A.amb.birds; for (var i = 0; i < n; i++) tone('sine', f, f * (1.15 + Math.random() * .3), 0.07, v, i * 0.11); }
+  // a short note sliding from f0 to f1 Hz (type: sine, triangle, square, sawtooth), and a puff of filtered noise
+  A.tone = tone; A.noise = burst; A.chirp = chirp; A.bird = chirp;
   var lastTick = 0;
   A.pick = function () { if (!A.ready || ctx.currentTime - lastTick < 0.05) return; lastTick = ctx.currentTime; burst(3800 + Math.random() * 2500, 2, 0.06, 0.09); };
   A.chute = function () { if (!A.ready || ctx.currentTime - lastTick < 0.06) return; lastTick = ctx.currentTime; tone('sine', 520 + Math.random() * 160, 180, 0.12, 0.06); };

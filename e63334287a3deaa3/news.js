@@ -111,6 +111,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-09', version: '2.42', title: 'Six new stories', kind: 'feature',
+     tags: ['Flood Crew', 'Leaf Sweep'], items: [
+      'Flood Crew: three new stories of four jobs each, on their own tabs on the job board once Marlow Row has a star.',
+      'Spring Tide: a harbour town where the tide decides when water can leave. Drop in flood boards, shut the sluice and pump while the sea is out.',
+      'The Big Thaw: break frozen drains with an ice bar, shovel the snow and shut off pipes before they burst, in a hill village.',
+      'Night Shift: a city at night in the rain. Lift the manholes, bung the gullies when the sewer pushes back and reset a tripped breaker.',
+      'Leaf Sweep: three new stories, each with its own save. Clear the Front Yard, then press Stories on the title screen to pick one.',
+      'Gull Point: a lighthouse garden where gusts of wind move the leaves too. Put up hurdles to steer them.',
+      'Millbrook: an old mill\'s water garden. Push leaves into the brook and empty the nets they float down to.',
+      'Lantern Night: shake the trees, tip the stall awnings and use a leaf vacuum while a village gets ready for its lantern walk.']},
     {date: '2026-12-09', version: '2.41', title: 'Deepword: more right answers, fairer scores', kind: 'feature',
      cover: 'More right answers', tags: ['Deepword'], items: [
       'Far more right answers count now, niche ones included: small towns, rivers, wild animals, dishes, players and much more.',

@@ -25,6 +25,10 @@
     tube(b, 0, 0, .035, .043, .046, .04, CUFF);
     return b.mesh();
   }
+  /* what a story's own tool can be built from (its `model(kit, vm, scene)` in the plan): gloves and fists on sleeves,
+     tubes, and the Builder. Things in vm.scene are drawn on top of the garden like the hands; things in `scene` are
+     out in the garden like the rake. */
+  WR.vmKit = { Builder: Builder, lin: lin, tube: tube, openGlove: openGlove, fist: fist, TAN: TAN, TAN2: TAN2, CUFF: CUFF, SLEEVE: SLEEVE };
   WR.buildViewModels = function (scene, state) {
     var vm = { scene: new THREE.Scene(), cam: new THREE.PerspectiveCamera(58, 1, 0.02, 5) };
     vm.scene.add(new THREE.HemisphereLight(lin('#cfe0f2'), lin('#a08a66'), 0.7)); var d = new THREE.DirectionalLight(lin('#ffe6c0'), 0.9); d.position.set(-1.2, 1.6, 1.4); vm.scene.add(d);

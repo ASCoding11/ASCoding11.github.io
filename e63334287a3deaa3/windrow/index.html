@@ -172,6 +172,26 @@ ol.how li{margin-bottom:5px}
 @media (max-width:700px){#jBody{grid-template-columns:1fr}#jSide{max-height:none}.card{padding:15px 14px}}
 @media (max-height:480px){.card{padding:12px 16px}#title h1{font-size:40px}.stack{margin-top:8px;flex-direction:row;flex-wrap:wrap;justify-content:center}.tag{font-size:15px;margin:4px 0}#jSide{max-height:56vh}#jBody{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
 @media (prefers-reduced-motion:reduce){.toast,#acN.pop{animation:none}}
+/* stories: the story's name on the title, the list of stories, the cover while the page changes story, a story's own
+   line on the HUD (#hStory, under the sack), and the bar that fills on a prompt you hold */
+#storyName{margin:2px 0 0;font-family:var(--f-d);font-size:18px;color:var(--rust)}
+#stList{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.story{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:7px solid var(--sc,#3f6b52);border-radius:12px;background:#fffaf0;padding:10px 12px;color:var(--ink)}
+.story b{display:block;font-family:var(--f-d);font-size:19px;line-height:1.2}
+.story span{display:block;font-size:15px;color:var(--ink-2);margin-top:3px;line-height:1.3}
+.story small{display:block;font-size:13px;color:var(--sc,#3f6b52);margin-top:5px;font-weight:800;filter:brightness(.8)}
+.story.cur{background:var(--paper-2)}
+.story:hover{filter:brightness(1.03)}
+#cover{position:fixed;inset:0;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+#cover.on{opacity:1;pointer-events:auto}
+#hStory{font-size:14px;max-width:min(60vw,300px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hStory b{font-weight:800}
+@media (orientation:portrait){body.touch.storyhud #hArea{top:calc(118px + var(--st))}}
+/* a story with four or more tools: on a phone held upright the bar moves left of the Kneel and Lift buttons, and the story line can use the screen's width */
+@media (orientation:portrait){body.touch #hTools:has(.slot:not([hidden])~.slot:not([hidden])~.slot:not([hidden])~.slot:not([hidden])){left:auto;right:calc(96px + var(--sr));transform:none}body.touch #hStory{max-width:calc(100vw - 24px - var(--sl) - var(--sr))}}
+@media (orientation:portrait) and (max-width:370px){body.touch #hTools:has(.slot:not([hidden])~.slot:not([hidden])~.slot:not([hidden])~.slot:not([hidden])){gap:5px}body.touch #hTools:has(.slot:not([hidden])~.slot:not([hidden])~.slot:not([hidden])~.slot:not([hidden])) .slot{width:50px}}
+#hPrompt.hold{background-image:linear-gradient(90deg,rgba(224,181,58,.6) calc(var(--p,0) * 100%),transparent 0)}
+#tAct.hold{background-image:linear-gradient(90deg,rgba(255,247,222,.9) calc(var(--p,0) * 100%),transparent 0)}
 </style>
 <script src="/e63334287a3deaa3/captains.js"></script>
 <script src="/e63334287a3deaa3/stats.js" data-game="windrow" data-board-in="#title .card" defer></script>
@@ -184,6 +204,7 @@ ol.how li{margin-bottom:5px}
     <div id="hTop">
       <div class="chip" id="hAcorns" title="Acorns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9c0-3 3-5 7-5s7 2 7 5z" fill="#7a4a1e"/><path d="M6.5 10h11c0 6-3 10-5.5 10S6.5 16 6.5 10z" fill="#d9a23a"/><rect x="11.2" y="1.5" width="1.6" height="3" rx=".8" fill="#5a3a1a"/></svg><span id="acN" data-noi18n>0</span></div>
       <div class="chip" id="hBag"><span>Sack</span><div class="meter"><i id="bagBar"></i></div><small id="bagN" data-noi18n>0/30</small></div>
+      <div class="chip" id="hStory" hidden data-noi18n></div>
     </div>
     <div class="chip" id="hArea"><b id="arName" data-noi18n></b><div class="row"><div class="meter"><i id="arBar"></i></div><small id="arPct" data-noi18n>0%</small></div><small id="arLeft" data-noi18n hidden></small></div>
     <div id="hShed" class="kbonly" hidden><kbd id="hShedKey" data-noi18n>Tab</kbd><span>Shed</span></div>
@@ -191,7 +212,7 @@ ol.how li{margin-bottom:5px}
     <div id="gain" data-noi18n></div>
     <div id="cross"></div>
     <div id="hint" hidden data-noi18n></div>
-    <div id="intro" hidden><b>The old gardens are buried in leaves. Clear every last one.</b><span id="introDo" data-noi18n></span></div>
+    <div id="intro" hidden><b id="introLine" data-noi18n>The old gardens are buried in leaves. Clear every last one.</b><span id="introDo" data-noi18n></span></div>
     <div id="rakeMode" class="kbonly" hidden data-noi18n></div>
     <div id="toasts" aria-live="polite"></div>
     <div id="hPrompt" hidden data-noi18n></div>
@@ -199,6 +220,8 @@ ol.how li{margin-bottom:5px}
       <button class="slot" type="button" data-tool="0" data-no-ad-refresh><kbd>1</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21c-2-3-3-6-2-9l1-5c.3-1 1.800-1 2 .2V11l.8-7c.2-1.200 1.900-1.200 2 0l.4 6.500.9-7c.2-1.200 1.900-1.100 2 .1l-.2 7.200 1.300-5.300c.3-1.100 1.900-.8 1.800.4L16.500 14c1-1.500 2-2.600 3.200-2.200.8.300.6 1.200.1 1.900-1.500 2-2.300 5-4.800 7.300z" fill="currentColor"/></svg><span>Hands</span></button>
       <button class="slot" type="button" data-tool="1" data-no-ad-refresh><kbd>2</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v11M5 13h14M5 13v7M8.500 13v8M12 13v9M15.500 13v8M19 13v7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Rake</span></button>
       <button class="slot" type="button" data-tool="2" data-no-ad-refresh><kbd>3</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h8v7H3zM11 10.500l9-2v8l-9-2z" fill="currentColor"/><path d="M5 9V6h4v3" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Blower</span></button>
+      <button class="slot" type="button" data-tool="3" hidden data-no-ad-refresh><kbd>4</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.600 5.600 6 .7-4.400 4.100 1.200 6L12 16.400 6.600 19.400l1.200-6L3.400 9.300l6-.7z" fill="currentColor"/></svg><span data-noi18n></span></button>
+      <button class="slot" type="button" data-tool="4" hidden data-no-ad-refresh><kbd>5</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="2.400" fill="none"/><circle cx="12" cy="12" r="2.500" fill="currentColor"/></svg><span data-noi18n></span></button>
     </div>
     <div id="touch" aria-hidden="true">
       <div id="tStick"><i></i></div>
@@ -220,8 +243,10 @@ ol.how li{margin-bottom:5px}
     <div class="card">
       <h1>Leaf <span>Sweep</span></h1>
       <p class="tag">Clear every last leaf.</p>
+      <p id="storyName" hidden data-noi18n></p>
       <div class="stack">
         <button class="btn go" id="playBtn" type="button">Play</button>
+        <button class="btn" id="storiesBtn" type="button" hidden>Stories</button>
         <button class="btn sm ghost" id="setBtn" type="button">Settings</button>
       </div>
     </div>
@@ -282,11 +307,24 @@ ol.how li{margin-bottom:5px}
       <p class="note" id="howTouch" hidden>Left thumb walks, drag anywhere else to look. Tap Grab once for each handful; hold Rake or Blow to work them. Tap a tool at the bottom to switch.</p>
     </div>
   </div>
+
+  <div class="overlay" id="stories" hidden>
+    <div class="card">
+      <div class="head"><h2>Stories</h2><button class="btn sm" id="stClose" type="button">Close</button></div>
+      <p class="note">Each story is its own place with its own save. Your settings come with you.</p>
+      <div id="stList" data-noi18n></div>
+    </div>
+  </div>
+  <div id="cover" hidden></div>
 </div>
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../keybinds.js"></script>
+<script src="js/story-main.js"></script>
+<script src="js/story-gull.js"></script>
+<script src="js/story-brook.js"></script>
+<script src="js/story-lantern.js"></script>
 <script src="js/world.js"></script>
 <script src="js/leaves.js"></script>
 <script src="js/audio.js"></script>
