@@ -112,7 +112,7 @@
 (function () {
   var NEWS = [
     {date: '2026-12-09', version: '2.41', title: 'Deepword: more right answers, fairer scores', kind: 'feature',
-     tags: ['Deepword'], items: [
+     cover: 'More right answers', tags: ['Deepword'], items: [
       'Far more right answers count now, niche ones included: small towns, rivers, wild animals, dishes, players and much more.',
       'Every question scores the same way: the answers most people would say sit in the Shallows (10), rarer ones sink deeper, and answers hardly anyone says reach the Abyss (90).',
       'Some questions have a Seafloor find: one rare answer that is worth 100 that day.',
