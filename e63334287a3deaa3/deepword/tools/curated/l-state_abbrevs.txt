@@ -1,0 +1,92 @@
+list: state_abbrevs
+# Curated answers for the list "state_abbrevs" (bank file l-state_abbrevs.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   420 | Name a two-letter US state abbreviation (like CA)
+# One answer per line, in any spelling the list accepts (node tools/curate.js show state_abbrevs prints them).
+# Then: node tools/curate.js check state_abbrevs
+#
+# A closed set of fifty postal codes. Everybody writes their own state's code on every address, so after the famous
+# few the order follows where players live (the big states first), lifted for the codes that are also words (HI, OK,
+# ME) and for the "rare" small states that players hunting a deep answer pick on purpose (Wyoming, Delaware, Rhode
+# Island, Vermont), as on the states list. No lures, as on the states list.
+# The deep end is the middle of the map whose codes people are not sure of: Iowa (not IO), Nebraska (NB until 1969),
+# Arkansas (not AK, which is Alaska), Kansas and West Virginia.
+# Not answers, so not added: DC (a district), PR, GU, VI, AS, MP (territories), the old NB, and longer forms
+# (Calif, Mass, Tex): the question asks for a state's two letters.
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+NY
+CA
+TX
+--- 3
+FL
+HI
+PA
+IL
+OH
+WA
+NJ
+--- 10
+GA
+OK
+NC
+MI
+AZ
+MA
+VA
+CO
+AK
+TN
+NV
+OR
+LA
+IN
+MN
+MD
+WI
+ME
+WY
+AL
+--- 30
+MO
+SC
+UT
+KY
+CT
+DE
+RI
+VT
+MS
+NM
+ID
+NH
+MT
+SD
+ND
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+IA
+NE
+AR
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+KS
+# WV (West Virginia) is deep as well: its hand weight is 2, so it needs no line here.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

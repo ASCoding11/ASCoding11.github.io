@@ -1,0 +1,87 @@
+list: flag_rwb
+# Curated answers for the list "flag_rwb" (bank file l-flag_rwb.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   369 | Name a country with a red, white and blue flag
+# A closed set of 29: every country whose flag is red, white and blue, with or without a badge on it. Flags with
+# a fourth colour in the design itself stay out (South Korea's black bars, the yellow suns and stars of the
+# Philippines and Malaysia), and so does Puerto Rico, which is not a country.
+# Then: node tools/curate.js check flag_rwb
+
+[said]
+# The Stars and Stripes, the Union Jack, the Tricolore.
+united states
+united kingdom
+france
+--- 3
+# The other flags people can picture: the big tricolours, the two Southern Cross ensigns, Cuba and Chile.
+russia
+netherlands
+australia
+cuba
+new zealand
+norway
+chile
+--- 10
+thailand
+iceland
+north korea
+czech republic
+costa rica
+croatia
+panama
+luxembourg
+serbia
+taiwan
+slovakia
+dominican republic
+# Liberia (the flag that looks American) and Nepal (the one that is not a rectangle) are the "clever" picks; in
+# a closed set they sit where they really fall.
+liberia
+slovenia
+nepal
+
+[lure]
+# None: a closed set (see the note at Liberia).
+
+[gem]
+# The far end of the set: Angkor Wat in white, a white moon over the Mekong, the Southern Cross on red.
+cambodia
+laos
+samoa
+
+[deep]
+# Paraguay is deep too (90): a weight-2 answer that no line above names, so it needs no line here. With the three
+# gems that is four of the 29 in the Abyss.
+
+[add]
+# Short forms, nicknames and older names for answers the list has.
+united states|the states|us of a|merica|murica
+united kingdom|gb|united kingdom of great britain and northern ireland|great britain and northern ireland
+netherlands|nederland|kingdom of the netherlands
+russia|rossiya
+australia|aus|oz
+new zealand|aotearoa
+norway|norge
+france|french republic
+czech republic|czech rep
+north korea|democratic peoples republic of korea|nk
+taiwan|roc|chinese taipei|formosa
+thailand|siam
+cambodia|kampuchea
+laos|lao pdr
+dominican republic|dr|dom rep|republica dominicana
+croatia|hrvatska
+serbia|srbija
+slovakia|slovak republic
+samoa|independent state of samoa
+# The four deep answers get their misspellings by hand, because the typo rule only helps answers on the said list.
+cambodia|cambodja|camboida|combodia|kambodia|camboda|cambodea
+laos|loas
+samoa|somoa|samao
+paraguay|parguay|paragway|paraquay|paraguai|paragay
+
+[drop]
+# Nothing came from data: all 29 answers were written by hand.
+
+[show]
+# No changes.

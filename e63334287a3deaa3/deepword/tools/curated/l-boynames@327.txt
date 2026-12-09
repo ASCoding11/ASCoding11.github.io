@@ -1,0 +1,73 @@
+prompt: 327 | Name a boy's name that starts with J
+# List "boynames", filter ^j. A line must pass the filter as it is written ("puma" under "starts with P", even
+# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# Only one spelling of a name is written here: Jake, Joe, Josh, Jon and Jim are the same answers as Jacob, Joseph,
+# Joshua and John and James, so they score the same.
+
+[said]
+# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+john
+james
+jack
+--- 3
+jacob
+joseph
+joshua
+jason
+jonathan
+justin
+jordan
+--- 10
+jackson
+jeremy
+jesse
+jayden
+jose
+juan
+julian
+jeffrey
+jaxon
+jesus
+jared
+josiah
+jerry
+joel
+jude
+jasper
+jamal
+javier
+jonah
+jeremiah
+--- 30
+jay
+jace
+jorge
+jax
+julius
+jamie
+jalen
+judah
+jameson
+jerome
+jermaine
+jonas
+julio
+jaime
+jett
+jensen
+
+[lure]
+
+[deep]
+# Hand-written answers that are deep in this prompt (see the list file).
+
+[gem]
+# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Real J names a few players would reach: the Bible's Jethro and Jedidiah, Iron Man's butler-turned-AI's name,
+# two NBA players' first name (Jabari), a saint and a German football coach.
+jethro
+jedidiah
+jarvis
+jabari
+joachim
+jurgen

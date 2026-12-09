@@ -1,0 +1,185 @@
+list: ~19
+# Curated answers for the list "~19" (bank file p19.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   19 | Name a city in Italy
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ~19 prints them).
+# Then: node tools/curate.js check ~19
+
+[said]
+# The capital, the canals and the fashion city; then the art city, pizza's home town, the leaning tower, Romeo
+# and Juliet, and the names that are also foods.
+rome
+venice
+milan
+--- 3
+florence
+naples
+pisa
+verona
+turin
+bologna
+genoa
+--- 10
+# The second row: Sicily's capital, the buried city, the food towns, the Amalfi coast and the lakes that tourists
+# and school trips know, and the football cities.
+palermo
+pompeii
+siena
+parma
+padua
+bari
+modena
+amalfi
+sorrento
+capri
+bergamo
+como
+catania
+trieste
+positano
+cagliari
+perugia
+assisi
+lucca
+syracuse
+--- 30
+# Everything else an ordinary player knows: the other big cities, the art and hill towns, the ports and ski towns.
+ravenna
+brescia
+messina
+rimini
+salerno
+taranto
+ferrara
+vicenza
+cremona
+mantua
+urbino
+orvieto
+san gimignano
+aosta
+bolzano
+trento
+udine
+livorno
+lecce
+reggio calabria
+ancona
+pescara
+brindisi
+monza
+sanremo
+la spezia
+cortina d'ampezzo
+ischia
+tivoli
+arezzo
+prato
+treviso
+pavia
+piacenza
+novara
+reggio emilia
+foggia
+sassari
+l'aquila
+agrigento
+caserta
+asti
+empoli
+varese
+
+[lure]
+# None. The clever-feeling answers here (Pisa, Verona, Bologna, Siena, Parma, Modena) are said so often that
+# they sit in the first twenty places of the said list.
+
+[gem]
+# Towns a few players in a hundred know for one thing: the Godfather's village, Ferrari's home, the cheese town,
+# the harbour of the rich and famous, the theatre above the sea in Sicily, the cave city, the wine port, and
+# the hill town of the vampires.
+corleone
+maranello
+gorgonzola
+portofino
+taormina
+matera
+marsala
+volterra
+
+[deep]
+
+[add]
+# The Italian names of the six biggest answers were missing (Roma and Torino were refused outright); with them
+# the Spanish forms common in the United States and the German ones.
+rome|roma|rom
+turin|torino
+florence|firenze|florencia|florenz
+venice|venezia|venecia|venedig
+milan|milano
+genoa|genova
+naples|neapel
+bologna|bolonia
+# Misspellings too far from the name for the game to guess.
+palermo|palmero
+amalfi|almafi
+trieste|triest
+# Other names people use.
+Cortina d'Ampezzo|cortina
+Ercolano|herculaneum
+Montecatini Terme|montecatini
+Reggio Calabria|reggio di calabria
+# The gems get no typo help from the game (only said answers do), so their usual misspellings are written out.
+Corleone|corlione|corleon
+Maranello|maranelo|marinello
+Gorgonzola|gorganzola|gorgonzolla
+Taormina|taromina|tormina
+Marsala|marsalla
+Volterra|voltera
+# Famous small places (under 3,000 people, so not in the data): the Riviera and the five villages of the
+# Cinque Terre, the lakes, the ski towns, the islands, the Tuscan hill towns and the wine villages.
+Portofino|portafino
+Monterosso al Mare|monterosso
+Vernazza
+Corniglia
+Manarola
+Riomaggiore
+Varenna
+Limone sul Garda|limone
+Cervinia|breuil-cervinia
+Sestriere
+Madonna di Campiglio
+Canazei
+Corvara
+Burano
+Bibione
+Savoca
+Stromboli
+Favignana
+Porto Cervo
+Pienza
+Radda in Chianti|radda
+Castellina in Chianti
+Chiusi
+Porto Ercole
+Saturnia
+Collodi
+Bagnoregio|civita di bagnoregio
+Brescello
+Barolo
+Barbaresco
+Maratea
+Minori
+Praiano
+Paestum|capaccio paestum|capaccio
+Solferino
+# A real town in Piedmont (Slow Food's home), left out of the data by its name.
+Bra
+
+[drop]
+# "Pizza" was being read as Pisa through this spelling, and "Alexandria" (Egypt) as Alessandria.
+pisa|piza
+Alessandria|alexandria
+
+[show]
+# The spelling English speakers know; the modern town writes Pompei.
+Pompei|Pompeii

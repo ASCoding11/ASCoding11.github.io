@@ -1,0 +1,126 @@
+list: olympicwinter
+# Curated answers for the list "olympicwinter" (bank file l-olympicwinter.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   287 | Name a Winter Olympic sport or event
+# One answer per line, in any spelling the list accepts (node tools/curate.js show olympicwinter prints them).
+# Then: node tools/curate.js check olympicwinter
+#
+# What counts. The question asks for a sport or an event, so the sports of the Winter Games (Milano Cortina 2026
+# had sixteen, ski mountaineering the newest) and their events (downhill, moguls, big air, team pursuit ...) are
+# answers, and so are events the Winter Games once held: military patrol (a medal event in 1924) and the
+# demonstration events shown at a Games (ski ballet, skijoring, speed skiing, sled dog racing, bandy ...).
+# "Sledding" is in prompts.js and stays: it is the everyday word for the three sliding sports.
+# Left out on purpose: summer sports, Paralympic-only events (sled hockey, wheelchair curling), and winter sports the
+# Games have never held (snowshoeing, ice fishing, snowmobiling, ice climbing, ringette, broomball).
+
+[said]
+# The four everyone knows, then the sliding sports, the skating and the jumping.
+ice hockey
+skiing
+figure skating
+--- 3
+snowboarding
+curling
+bobsled
+speed skating
+luge
+ski jumping
+skeleton
+--- 10
+# The skiing and snowboarding events and the other skating, as people who watch the Games name them.
+cross country skiing
+downhill
+halfpipe
+slalom
+ice dancing
+short track
+moguls
+freestyle skiing
+sledding
+nordic combined
+giant slalom
+super g
+aerials
+snowboard cross
+pairs skating
+slopestyle
+big air
+ski cross
+
+[lure]
+# The "obscure" winter sport that trivia fans reach for first (skiing and shooting). Curling, luge and skeleton,
+# the other ones that feel odd, are said so much that they are in the top ten.
+biathlon
+
+[gem]
+# Real, fun and deep: the army ski race of 1924 that turned into the biathlon, the newest sport (skimo, first held
+# in 2026), the one-person bobsled (first raced in 2022), and the ski ballet shown at Calgary 1988 and
+# Albertville 1992.
+military patrol
+ski mountaineering
+monobob
+ski ballet
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# None needed: every hand-written answer of weight 3 to 5 is named above. Team pursuit and mass start (weight 1)
+# are deep without a line: few people name a speed skating race.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# 1. Other names for the answers the list has. An event with its sport's word added ("downhill skiing", "big air
+#    snowboarding") is the event.
+ice hockey|womens hockey|womens ice hockey|mens hockey|mens ice hockey
+skiing|ski|ski racing|alpine ski racing|alpine
+snowboarding|snowboard|freestyle snowboarding
+figure skating|ice skating|skating|singles skating|single skating|figure skate|ice skate
+speed skating|speed skate|long track|long track speed skating|long track skating|500m|500 meters|1000m|1500m|5000m|10000m
+short track|short track speed skating|short track skating|short track racing
+bobsled|bobsledding|bobsleighing|bob|two man bobsled|four man bobsled|2 man bobsled|4 man bobsled|two woman bobsled|bobsled racing|two man bob|four man bob|2 man bob|4 man bob
+luge|luging|doubles luge|singles luge|luge doubles|luge racing
+skeleton|skeleton sled|skeleton racing|skeleton bobsled|skeleton sledding
+ski jumping|ski jump
+cross country skiing|cross country|cross country ski|xc skiing|nordic skiing|skiathlon
+freestyle skiing|freestyle|freeskiing|free skiing
+moguls|mogul skiing|dual moguls
+aerials|aerial skiing
+halfpipe|superpipe|snowboard halfpipe|snowboarding halfpipe|ski halfpipe|halfpipe snowboarding|halfpipe skiing
+slalom|slalom skiing|special slalom
+downhill|downhill skiing|downhill racing
+giant slalom|giant slalom skiing
+super g|super giant slalom|super giant|super g skiing
+big air|big air snowboarding|big air skiing
+slopestyle|slopestyle snowboarding|slopestyle skiing
+snowboard cross|boardercross|sbx
+ski cross|skier cross
+ice dancing|ice dance
+pairs skating|pair skating|pairs figure skating|pairs
+curling|mixed doubles curling
+ski mountaineering|skimo
+sledding|sled|sledge|sledging|tobogganing|toboggan|sled racing|sliding
+# 2. Events of today's Games that the list is missing.
+Alpine combined|super combined|team combined|alpine combination
+Parallel giant slalom|parallel slalom|parallel snowboarding|pgs|snowboard slalom
+Relay|relay race|mixed relay|team relay|biathlon relay|short track relay
+# 3. Events the Winter Games once held: a medal event of 1924, then demonstration events.
+Military patrol|military ski patrol
+Ski ballet|acro skiing|acroski|ballet skiing
+Skijoring
+Speed skiing
+# ("Dog sledding" cannot be listed here: the game drops the word "dog" from a typed answer and reads it as the
+# list's sledding, so it scores as sledding.)
+Sled dog racing|dog sled racing|dogsled racing|dog sled|dogsledding|dog sled race|sled dog race|sled dogs|mushing
+Bandy
+Winter pentathlon
+Ice stock sport|ice stock|bavarian curling
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# None: the list has no data answers.
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+super g|super-G

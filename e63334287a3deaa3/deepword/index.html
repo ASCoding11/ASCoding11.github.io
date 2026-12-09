@@ -145,6 +145,10 @@ details.how b{color:var(--ink)}
 .hint{margin:10px 0 0;font:700 14px var(--f-u);color:var(--ink-3);min-height:1.4em;display:flex;align-items:center;gap:8px}
 .hint.ok{color:var(--green)}
 .hint.bad{color:#ff8fa3}
+/* the rest of a long list is still loading: the game is looking before it says an answer isn't there */
+.hint.wait{color:var(--ink-2)}
+.hint.wait::before{content:'';flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--aqua);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .hint .tick{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--green);color:#042a22;align-items:center;justify-content:center;font:800 12px var(--f-u)}
 .pcard.shake{animation:shake .35s}
 @keyframes shake{20%{transform:translateX(-6px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
@@ -161,6 +165,9 @@ details.how b{color:var(--ink)}
 .rPts{font:700 clamp(20px,5vw,28px) var(--f-d);color:var(--aqua);animation:popin .5s .15s both cubic-bezier(.2,1.4,.4,1)}
 .rPts.zero{color:#ff8fa3}
 .rRare{margin:6px 0 0;font:600 13px var(--f-u);color:var(--ink-3)}
+/* the Seafloor find the diver missed (one name); its own line, so it still shows on a phone held sideways */
+.rFind{margin:6px 0 0;font:700 13px var(--f-u);color:var(--ink-2)}
+.rFind b{color:#ff9f5a;font-weight:800}
 .reveal .ghost{margin-top:14px}
 .stars{display:inline-flex;gap:2px;margin-left:6px;vertical-align:middle}
 .stars i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.15)}
@@ -250,7 +257,7 @@ details.how b{color:var(--ink)}
 .brev span.n.me b{color:var(--aqua)}
 /* roomier seats when the window has the height for two rows of them */
 @media (min-width:601px) and (min-height:700px){.fish{width:82px}.fsvg{width:72px;height:72px}.fish svg{width:64px;height:52px}.fish .fn,.fish .fa{max-width:82px;font-size:12px}}
-@media (prefers-reduced-motion:reduce){.fsvg,.fish svg,.fish .ptail,.fish .pfin,.air i.low,.screen:not([hidden])>.card,.screen:not([hidden])>.pwrap,.rlist li,.brev span{animation:none}}
+@media (prefers-reduced-motion:reduce){.hint.wait::before,.fsvg,.fish svg,.fish .ptail,.fish .pfin,.air i.low,.screen:not([hidden])>.card,.screen:not([hidden])>.pwrap,.rlist li,.brev span{animation:none}}
 #bLeave{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4}
 .center{text-align:center}
 
@@ -270,6 +277,7 @@ details.how b{color:var(--ink)}
 .hint .sugg{appearance:none;border:1px solid var(--aqua);background:rgba(79,227,193,.12);color:var(--aqua);border-radius:999px;padding:3px 10px;font:800 14px var(--f-u);cursor:pointer}
 .hint.bad{flex-wrap:wrap;gap:4px 6px}
 .mark{margin:-6px 0 10px;font:600 13px var(--f-u);color:var(--ink-3)}
+.mark.rank{color:var(--zone);font-weight:800}
 .rlist li:has(.rtop){display:block}
 .rtop,.rbot{display:flex;gap:10px;align-items:baseline}
 .rbot{margin-top:2px}
@@ -284,11 +292,12 @@ details.how b{color:var(--ink)}
 .alist li{display:flex;animation:none}
 .alist li.me{background:rgba(79,227,193,.12);border-radius:8px;padding-left:6px;padding-right:6px}
 .alist .a{flex:1;max-width:none}
+.alist .rk{flex:none;min-width:34px;font-size:12px;font-variant-numeric:tabular-nums}
 .sel select{background:rgba(255,255,255,.07);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:9px 10px;font:700 14px var(--f-u)}
 .sel select option{color:#000}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .past{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow-y:auto}
-@media (max-height:460px){.overlay{padding-top:calc(48px + env(safe-area-inset-top,0px))}.rMore,.pcount,.rRare{display:none}.rTier{margin-top:2px;padding:2px 10px;font-size:11px}.rAns{font-size:24px}.rPct{margin:2px 0 0;font-size:14px}.rPts{font-size:20px}#dive .pcard{max-height:calc(100vh - 56px);overflow-y:auto}}
+@media (max-height:460px){.overlay{padding-top:calc(48px + env(safe-area-inset-top,0px))}.rMore,.pcount{display:none}.rRare,.rFind{margin-top:2px;font-size:12px}.rTier{margin-top:2px;padding:2px 10px;font-size:11px}.rAns{font-size:24px}.rPct{margin:2px 0 0;font-size:14px}.rPts{font-size:20px}#dive .pcard{max-height:calc(100vh - 56px);overflow-y:auto}}
 
 /* phones */
 @media (max-width:600px){
@@ -376,11 +385,11 @@ details.how b{color:var(--ink)}
         <details class="how" id="howMenu">
           <summary>How to play</summary>
           <ul>
-            <li data-i18n-html data-noi18n><b>Daily Dive:</b> the same eight prompts for everyone today. Type any right answer: the less well known it is in the real world, the more points (10 to 100), and every point is 15 m of depth. You have 30 seconds of air per prompt.</li>
-            <li data-i18n-html data-noi18n><b>How deep is an answer?</b> Every answer is ranked by how well known it is (how often people read its Wikipedia page, how many languages have one, how familiar the word is). The best-known answer scores 10; the deeper you go down that ranking, the more it scores. What other divers said never changes your points.</li>
-            <li data-i18n-html data-noi18n><b>Tiers:</b> Shallows, Reef, Drop-off, Deep water, Abyss and, at the very bottom of a prompt's list, Seafloor.</li>
-            <li>The box turns green when your answer counts. Spelling, accents, "the", plurals and British or American spelling don't matter; a small typo of a well-known answer counts, and a near miss offers a "did you mean" button. After each prompt you can see every answer.</li>
-            <li data-i18n-html data-noi18n><b>Zones:</b> Sunlit to 200 m, Twilight to 1,000 m, Midnight to 4,000 m, Abyss to 6,000 m, then the Trench. A perfect dive reaches the deepest point in the ocean.</li>
+            <li data-i18n-html data-noi18n><b>Daily Dive:</b> the same eight prompts for everyone today. Type any right answer: the fewer people would say it, the more points (10 to 100), and every point is 15 m of depth. You have 30 seconds of air per prompt.</li>
+            <li data-i18n-html data-noi18n><b>How deep is an answer?</b> Every prompt has a list of what people actually say, most said first; the Daily's lists are checked by hand. The three most-said answers score 10, the next seven 30, the next twenty 50 and the rest of that list 70. A right answer that isn't on it scores 90. Many prompts also hide one Seafloor find, a hand-picked answer worth 100 that changes from dive to dive. An answer that only sounds rare, the one lots of people reach for, scores 30. Letter puzzles go by how common the word is. The rule is the same on every prompt, and what other divers said never changes your points.</li>
+            <li data-i18n-html data-noi18n><b>Tiers:</b> Shallows (10 points), Reef (30), Drop-off (50), Deep water (70), Abyss (90) and Seafloor (100).</li>
+            <li>The box turns green when your answer counts. Capitals, accents, "the", plurals, spaces, hyphens and British or American spelling never matter. A small typo of a well-known answer counts by itself; other near misses get a "Did you mean" button to press. When the dive is over you can open every answer to each prompt.</li>
+            <li data-i18n-html data-noi18n><b>Zones:</b> Sunlit to 200 m, Twilight to 1,000 m, Midnight to 4,000 m, Abyss to 6,000 m, then the Trench, down to the sea floor at 10,935 m.</li>
             <li data-i18n-html data-noi18n><b>Blowfish Brawl:</b> same prompt for everyone in the room, 10 seconds that shrink to 6. An answer nobody else sent first keeps you safe; a blank, an invalid answer or a duplicate puffs you up. Three puffs and you pop. Last one swimming wins.</li>
             <li data-i18n-html data-noi18n><b>Keys:</b> Enter sends, Esc pauses in Practice, M mutes.</li>
           </ul>
@@ -393,7 +402,7 @@ details.how b{color:var(--ink)}
       </div>
       <div class="adbox" id="adMenu" hidden><span class="ad-lbl">Advertisement</span><ins class="adsbygoogle"></ins></div>
       <div class="row" style="margin-top:12px"><div data-lang-toggle></div></div>
-      <p class="foot">Prompts are our own. Answers and how well known they are come from our own lists plus Wikidata, Wikipedia pageviews, Linguabase and GeoNames (geonames.org, CC BY 4.0). · <a href="/privacy.html">Privacy</a></p>
+      <p class="foot">Prompts and the lists of what people say are our own. More answers, and how well known they are, come from Wikidata, Wikipedia pageviews, Linguabase and GeoNames (geonames.org, CC BY 4.0). · <a href="/privacy.html">Privacy</a></p>
     </div>
   </section>
 
@@ -419,6 +428,7 @@ details.how b{color:var(--ink)}
           <div class="rPct" id="rPct"></div>
           <div class="rPts" id="rPts"></div>
           <div class="rRare" id="rRare"></div>
+          <div class="rFind" id="rFind" data-noi18n hidden></div>
           <div class="rMore" id="rMore" data-noi18n></div>
           <button class="ghost" id="next" type="button">Next</button>
         </div>
@@ -434,6 +444,7 @@ details.how b{color:var(--ink)}
       <h2 class="big" id="rDepth">0 m</h2>
       <span class="zoneTag" id="rZone">Sunlit zone</span>
       <p class="mark" id="rMark"></p>
+      <p class="mark rank" id="rRank" hidden></p>
       <div class="squares" id="rSq" aria-label="Your dive, prompt by prompt"></div>
       <ol class="rlist" id="rList"></ol>
       <div class="stats3">
@@ -522,8 +533,8 @@ details.how b{color:var(--ink)}
     <div class="card">
       <div class="kicker"><span><b>?</b> How to play</span></div>
       <ul style="margin:12px 0 0;padding-left:18px;font:600 15px/1.5 var(--f-u);color:var(--ink-2)">
-        <li data-i18n-html data-noi18n><b style="color:var(--ink)">Dive:</b> read the prompt, type an answer, press Enter or Dive. Right answers turn the box green. The less well known your answer is in the real world, the more it scores (10 to 100 points), and each point is 15 m deeper. Other divers' answers never change your score.</li>
-        <li data-i18n-html data-noi18n><b style="color:var(--ink)">Tiers:</b> Shallows, Reef, Drop-off, Deep water, Abyss, and Seafloor for the very bottom of a prompt's list.</li>
+        <li data-i18n-html data-noi18n><b style="color:var(--ink)">Dive:</b> read the prompt, type an answer, press Enter or Dive. Right answers turn the box green. The fewer people would say your answer, the more it scores (10 to 100 points), and each point is 15 m deeper. Other divers' answers never change your score.</li>
+        <li data-i18n-html data-noi18n><b style="color:var(--ink)">Tiers:</b> Shallows (10 points), Reef (30), Drop-off (50), Deep water (70), Abyss (90) and Seafloor (100). The more people would say an answer, the shallower it sits.</li>
         <li data-i18n-html data-noi18n><b style="color:var(--ink)">Air:</b> 30 seconds per prompt. Out of air means no points for that prompt.</li>
         <li data-i18n-html data-noi18n><b style="color:var(--ink)">Brawl:</b> one prompt for the whole room, 10 seconds down to 6. Duplicates go to whoever sent first; blank, invalid or duplicate puffs you. Three puffs and you pop.</li>
         <li data-i18n-html data-noi18n><b style="color:var(--ink)">Keys:</b> Enter sends, Esc pauses in Practice, M toggles sound.</li>
@@ -572,6 +583,7 @@ const FIREBASE_SDK='https://www.gstatic.com/firebasejs/10.12.2/';
 const AD_CLIENT='ca-pub-1712937102765568';
 const AD_SLOT='';
 
+/* ---------- answers and scoring: start (tools/game.js runs this) ---------- */
 const PREFIX='dw';
 const MAX_ROOM=12;
 const AIR_MS=30000;          // air per prompt in a dive
@@ -643,47 +655,166 @@ function listEntries(name){
   for(const x of e)x.core=true;
   listCache.set(name,e);return e;
 }
-// ---- the big answer files (bank/*.js, built by tools/build.js), loaded when a prompt needs them.
-// DW_EXT.add(list, answers, fame[, core words]) adds answers and spellings to a list and says how well known each
-// answer is (two base-36 characters each, '--' for no data). EXT[list] = {a: answers string, f: fame, c}.
-const EXT={},extWait=new Map();
+// ---- the big answer files (bank/*.js, built by tools/build.js and tools/curate.js), loaded when a prompt needs them.
+// bank/<file>.js, the head: DW_EXT.add(list, answers, fame[, core words]) adds answers and spellings to a list and
+//   says how well known each answer is (two base-36 characters each, '--' for no data; an answer past the end of
+//   the fame string has none). DW_EXT.rank(list, {s,l,g,x,a,d,n,p}) is the curated part: what people say (see said()).
+// bank/<file>.<k>.js, the tail (k = 2 … chunks): DW_EXT.more(list, k, answers), more answers, names only.
+// EXT[list] = {a: answers string, f: fame, c}; RANK[list] is kept apart from it so a later add can't wipe it;
+// MORE[list] = {k: answers string}. Each of the three calls clears what was worked out from the list.
+const EXT={},RANK={},MORE={},extWait=new Map(),tailWait=new Map();
 window.DW_EXT=window.DW_EXT||{};
-DW_EXT.add=function(name,a,f,c){if(typeof name!=='string'||typeof a!=='string'||typeof f!=='string')return;EXT[name]={a,f,c:c|0};fullCache.delete(name);for(const p of P)if(p.L===name)p.ent=p.map=p.byn=p.rk=p.km=null;const w=extWait.get(name);if(w){extWait.delete(name);w()}};
+function clearList(name){
+  fullCache.delete(name);rankCache.delete(name);
+  const z=p=>{if(p.L===name)p.ent=p.map=p.byn=p.rk=p.km=p.fz=p.kx=p.dx=null};
+  P.forEach(z);madeP.forEach(z);
+}
+DW_EXT.add=function(name,a,f,c){if(typeof name!=='string'||typeof a!=='string'||typeof f!=='string')return;EXT[name]={a,f,c:c|0};clearList(name);const w=extWait.get(name);if(w){extWait.delete(name);w()}};
+DW_EXT.rank=function(name,o){if(typeof name!=='string'||!o||typeof o!=='object')return;RANK[name]=o;clearList(name)};
+DW_EXT.more=function(name,k,a){if(typeof name!=='string'||typeof a!=='string'||!(k>=2))return;(MORE[name]=MORE[name]||{})[Math.floor(k)]=a;clearList(name);const w=tailWait.get(name);if(w)w()};
 const extIndex=()=>(window.DW_EXT&&DW_EXT.index)||{};
-// Load a list's file once; resolves (never rejects) when it's in, failed or took too long.
+const chunksOf=name=>{const ix=extIndex()[name];return ix&&ix[2]>1?Math.floor(ix[2]):1}; // index: [file, count, chunks (left out when 1)]
+// Load a list's head file once; resolves (never rejects) when it's in, failed or took too long. Once the head is in
+// its tail files are asked for (extFull). Only loadExt and extFull touch the document and timers (a node tool has
+// neither and loads the files itself: there both resolve false for a file that isn't in).
 const extTried=new Map(),extGaveUp=new Set(); // gave up: play that list from prompts.js alone
 function loadExt(name){
   if(EXT[name])return Promise.resolve(true);
   const ix=extIndex()[name];if(!ix)return Promise.resolve(false);
   if(extTried.has(name))return extTried.get(name);
+  if(typeof document==='undefined')return Promise.resolve(false);
   const pr=new Promise(res=>{
     const done=ok=>{clearTimeout(t);res(ok)};const t=setTimeout(()=>done(!!EXT[name]),6000);
-    extWait.set(name,()=>done(true));
+    extWait.set(name,()=>{done(true);extFull(name)});
     const s=document.createElement('script');s.src='bank/'+ix[0]+'.js';s.async=true;s.onerror=()=>{extTried.delete(name);done(false)};document.head.appendChild(s);
   });
   extTried.set(name,pr);return pr;
 }
-// Every answer for a list: the hand-written ones first (they keep their weights), then the big file's.
-// Each entry gets fm: how well known it is, 0..1294, or -1 for no data.
+// True while a list's head is in and some of its tail files aren't (and haven't been given up on): an answer that
+// isn't found yet may still be coming, so the game waits before saying it isn't on the list.
+const tailTried=new Map(),tailDone=new Set();
+function tailPending(name){
+  if(!EXT[name]||tailDone.has(name))return false;
+  const n=chunksOf(name),m=MORE[name]||{};for(let k=2;k<=n;k++)if(typeof m[k]!=='string')return true;
+  return false;
+}
+// The whole list: resolves (never rejects) true when every tail file is in, false 8 s after the head (or when a
+// tail file failed, or the head never came).
+function extFull(name){
+  if(!extIndex()[name])return Promise.resolve(false);
+  if(tailTried.has(name))return tailTried.get(name);
+  const pr=loadExt(name).then(ok=>{
+    if(!ok){tailTried.delete(name);return false}
+    if(!tailPending(name)){tailDone.add(name);return true}
+    if(typeof document==='undefined')return false;
+    return new Promise(res=>{
+      const ix=extIndex()[name],n=chunksOf(name);let failed=0,over=false;
+      const done=()=>{if(over)return;over=true;clearTimeout(t);tailWait.delete(name);const all=!tailPending(name);tailDone.add(name);res(all)};
+      const t=setTimeout(done,8000);
+      const settle=()=>{let have=0;const m=MORE[name]||{};for(let k=2;k<=n;k++)if(typeof m[k]==='string')have++;if(have+failed>=n-1)done()};
+      tailWait.set(name,settle);
+      for(let k=2;k<=n;k++){if(MORE[name]&&typeof MORE[name][k]==='string')continue;const s=document.createElement('script');s.src='bank/'+ix[0]+'.'+k+'.js';s.async=true;s.onerror=()=>{failed++;settle()};document.head.appendChild(s)}
+    });
+  });
+  tailTried.set(name,pr);return pr;
+}
+// Every answer for a list: the hand-written ones first (they keep their weights), then the head file's, then the
+// tail files', then the curated edits from DW_EXT.rank: drops (d), answers added by hand (a), shown names (n).
+// Each entry gets fm: how well known it is, 0..1294, or -1 for no data; and core: hand-written in prompts.js.
 const fullCache=new Map();
+const fam=(s,i)=>{const c=s.substr(i*2,2);if(c.length<2||c==='--')return -1;const v=parseInt(c,36);return v>=0?v:-1};
+// A list with tail files is put together again after each file arrives; each file's text is only read (split and
+// normalised, the slow part) once: parsedOnce keeps the result, and hands out copies, until the tail is all in.
+const parsedOnce=new Map(); // list -> Map(which file -> [its answers string, its entries])
+function parseOnce(name,key,str){
+  if(chunksOf(name)<2)return parseList(str);
+  let m=parsedOnce.get(name);if(!m){m=new Map();parsedOnce.set(name,m)}
+  let c=m.get(key);if(!c||c[0]!==str){c=[str,parseList(str)];m.set(key,c)}
+  return c[1].map(e=>({n:e.n,al:e.al.slice(),w:e.w,raw:e.raw}));
+}
 function fullEntries(name){
   const x=EXT[name];if(!x)return listEntries(name);
   if(fullCache.has(name))return fullCache.get(name);
-  const fam=(s,i)=>{const c=s.substr(i*2,2);return c==='--'||c.length<2?-1:parseInt(c,36)};
+  const words=name==='@words',r=RANK[name]||{},more=MORE[name]||{},ks=Object.keys(more).map(Number).sort((a,b)=>a-b),seen=new Map();
   let out;
-  if(name==='@words'){
-    out=listEntries('@words').map((e,i)=>Object.assign({},e,{fm:fam(x.f,i)}));
-    const seen=new Set(out.map(e=>e.n));let k=out.length;
-    if(x.c===out.length)for(const w of x.a.split(';')){const n=norm(w);if(n&&!seen.has(n)){seen.add(n);out.push({n,al:[n],w:1,raw:w,fm:fam(x.f,k)})}k++}
+  // an answer whose first spelling is already there only adds spellings (the way M() merges lists)
+  const merge=(list,fm)=>list.forEach((e,i)=>{
+    const had=seen.get(e.n);
+    if(had){for(const a of e.al)if(had.al.indexOf(a)<0)had.al.push(a);if(fm)had.fm=fam(x.f,i)}
+    else{e.fm=fm?fam(x.f,i):-1;e.core=false;seen.set(e.n,e);out.push(e)}
+  });
+  const word=(w,fm)=>{const plain=/^[a-z]+$/.test(w),raw=plain?w:String(w).split('|')[0].trim(),n=plain?w:norm(raw);if(n&&!seen.has(n)){const e={n,al:[n],w:1,raw,fm,core:false};seen.set(n,e);out.push(e)}};
+  if(words){
+    out=listEntries(name).map((e,i)=>Object.assign({},e,{al:e.al.slice(),fm:fam(x.f,i)}));for(const e of out)seen.set(e.n,e);
+    let k=out.length;
+    if(x.c===out.length)for(const w of x.a.split(';')){word(w,fam(x.f,k));k++}
     else for(const e of out)e.fm=-1; // the word list changed since the file was built: don't trust its order
+    for(const j of ks)for(const w of more[j].split(';'))word(w,-1);
   }else{
-    const ext=parseList(x.a),fm=new Map();ext.forEach((e,i)=>fm.set(e.n,fam(x.f,i)));
-    out=parseList(BANK.lists[name]+';'+x.a);
-    const core=new Set(listEntries(name).map(e=>e.n));
-    for(const e of out){e.fm=fm.has(e.n)?fm.get(e.n):-1;e.core=core.has(e.n)}
+    out=parseList(BANK.lists[name]||'');for(const e of out){e.fm=-1;e.core=true;seen.set(e.n,e)}
+    merge(parseOnce(name,'h',x.a),true);
+    for(const j of ks)merge(parseOnce(name,j,more[j]),false);
+    if(!tailPending(name))parsedOnce.delete(name);
+  }
+  // drops come first, so a wrong data answer can be dropped and its real names added back as answers of their own.
+  // "first spelling" drops a data-only answer (never a hand-written one); "first spelling|spelling" drops that one
+  // spelling (never the first).
+  if(typeof r.d==='string'&&r.d){
+    const gone=new Set();
+    for(const tok of r.d.split(';')){
+      const f=tok.split('|').map(norm),e=seen.get(f[0]);if(!e)continue;
+      if(f.length<2){if(!e.core){gone.add(e);seen.delete(e.n)}}
+      else for(let j=1;j<f.length;j++){const i=e.al.indexOf(f[j]);if(i>0)e.al.splice(i,1)}
+    }
+    if(gone.size)out=out.filter(e=>!gone.has(e));
+  }
+  // adds: "Shown Name|spelling|…" goes after everything, with no fame; if its first field already counts as an
+  // answer (as a first spelling, else as any spelling) it only adds spellings to that answer
+  if(typeof r.a==='string'&&r.a){
+    if(words)for(const w of r.a.split(';'))word(w,-1);
+    else{
+      let any=null; // every spelling -> its answer; only built when an add's first field isn't a first spelling
+      for(const e of parseList(r.a)){
+        let had=seen.get(e.n);
+        if(!had){if(!any){any=new Map();for(const q of out)for(const a of q.al)if(!any.has(a))any.set(a,q)}had=any.get(e.n)}
+        if(had){for(const a of e.al)if(had.al.indexOf(a)<0){had.al.push(a);if(any&&!any.has(a))any.set(a,had)}}
+        else{e.fm=-1;e.core=false;seen.set(e.n,e);out.push(e);if(any)for(const a of e.al)if(!any.has(a))any.set(a,e)}
+      }
+    }
+  }
+  // shown names: {"first spelling": "Shown Name"}; what is shown is always an accepted spelling too
+  if(r.n&&typeof r.n==='object')for(const k in r.n){
+    const e=seen.get(norm(k)),v=typeof r.n[k]==='string'?r.n[k].trim():'',a=norm(v);
+    if(e&&a){e.raw=v;if(e.al.indexOf(a)<0)e.al.push(a)}
   }
   fullCache.set(name,out);return out;
 }
+// The curated part of a list (DW_EXT.rank), read once: s the said lines (most said first), l lures, g gems, x the
+// hand-written answers that are deep, all first spellings; p the same four for single prompts, keyed by the prompt's place in BANK.prompts, where a said
+// line may be "first spelling|spelling": the answer is shown and passes the filter under that spelling there.
+// A single prompt may also have a, the answers that count there whatever its filter says (first spellings, in
+// order; ain is the same as a Set, since a data feed can put a few thousand names there), and d, the answers its
+// filter lets through that are wrong there (a Set of first spellings). entriesOf() applies both. The rank line
+// keeps the curated adds (a) apart from a data feed's (fa: tools/build.js PROMPT_FEEDS, "every river in the United
+// States"); here they are one list, the curated ones first.
+// q: names guess() must leave alone in this list (a Set; tools/guard.js). A list nobody curated may have a line
+// with q alone: it is still scored as not curated (rankOf() looks at s).
+const rankCache=new Map();
+function rankData(name){
+  if(rankCache.has(name))return rankCache.get(name);
+  const r=RANK[name];let d=null;
+  if(r){
+    const names=s=>typeof s==='string'?s.split(';').map(t=>norm(t.split('|')[0])).filter(Boolean):[];
+    d={s:names(r.s),l:names(r.l),g:names(r.g),x:names(r.x),q:new Set(names(r.q)),p:{}};
+    if(r.p&&typeof r.p==='object')for(const k in r.p){
+      const q=r.p[k];if(!q||typeof q!=='object')continue;
+      const a=names(q.a),fa=names(q.fa);if(fa.length){const has=new Set(a);for(const t of fa)if(!has.has(t)){has.add(t);a.push(t)}}
+      d.p[k]={s:(typeof q.s==='string'?q.s.split(';'):[]).map(t=>t.split('|').map(norm)).filter(f=>f[0]),l:names(q.l),g:names(q.g),x:names(q.x),a,ain:new Set(a),d:new Set(names(q.d))};
+    }
+  }
+  rankCache.set(name,d);return d;
+}
+const promptRank=p=>{const d=rankData(p.L);return d&&p.b!=null&&d.p[p.b]||null}; // a bank prompt's own section, if it has one
 // A constraint regex from the host or the bank: only letters, digits, ^ $ . and {n}; nothing that can run away.
 function safeRe(f){if(typeof f!=='string'||!f||f.length>2000||!/^[a-z0-9 ^$.{}()|\[\]-]+$/.test(f)||/\{\d*,|\{\}|\(\)|\(\?|\]\{|\)\{/.test(f))return null;try{return new RegExp(f)}catch(e){return null}}
 // Prompts: [cat, question, list name or inline list, filter?]
@@ -693,7 +824,7 @@ BANK.prompts.forEach((row,i)=>{
   const [cat,q,src,f]=row;if(!CATS[cat])return;
   let L=src;
   if(/[:;]/.test(src)&&!BANK.lists[src]){L='~'+i;BANK.lists[L]=src}
-  P.push({i:P.length,cat,q,L,f:f||'',words:cat==='words'});
+  P.push({i:P.length,b:i,cat,q,L,f:f||'',words:cat==='words'}); // i: its place in P (what picks and saves hold); b: its place in BANK.prompts (what the curated files use)
 });
 function filtered(src,re){
   // A filter ("starting with P") is checked against every spelling, so "puma" counts even where the list says "cougar|puma".
@@ -701,7 +832,29 @@ function filtered(src,re){
 }
 function entriesOf(p){ // every answer the prompt accepts right now (the big file's too once it has loaded)
   if(p.ent)return p.ent;
-  p.ent=filtered(fullEntries(p.L),p.f?safeRe(p.f):null);return p.ent;
+  const full=fullEntries(p.L);
+  let ents=filtered(full,p.f?safeRe(p.f):null);
+  // one of the prompt's own said lines may name the spelling the answer is shown under here ("cougar|puma" for P)
+  const ps=promptRank(p);
+  if(ps){
+    const via=new Map();for(const f of ps.s)if(f[1]&&f[1]!==f[0])via.set(f[0],f[1]);
+    if(via.size)ents=ents.map(e=>{const v=via.get(e.n);return v&&e.al.indexOf(v)>=0?Object.assign({},e,{raw:v,via:v}):e});
+    // the prompt's own drops, then its own adds. A dropped answer leaves this prompt only. An added answer comes
+    // in whole, as the list has it (its own name, every spelling, no via): one the filter misses goes after the
+    // others, in the order of a; one the filter lets through under some of its spellings only stays where it is.
+    // A name the list does not have yet (its tail file has not arrived) is passed over: the tail's arrival
+    // clears p.ent (clearList) and this runs again.
+    if(ps.d.size)ents=ents.filter(e=>!ps.d.has(e.n));
+    if(ps.a.length){
+      const got=new Map();for(const e of full)if(ps.ain.has(e.n))got.set(e.n,e);
+      if(got.size){
+        const at=new Map();ents.forEach((e,i)=>{if(got.has(e.n))at.set(e.n,i)});
+        ents=ents.slice(); // never the list's own array (filtered() hands that back when there is no filter)
+        for(const n of ps.a){const e=got.get(n);if(!e)continue;const i=at.get(n);if(i===undefined){at.set(n,ents.length);ents.push(e)}else ents[i]=e}
+      }
+    }
+  }
+  p.ent=ents;return ents;
 }
 function coreCount(p){ // hand-written answers only: what the Daily uses to choose prompts, the same on every page
   if(p.cn==null)p.cn=filtered(listEntries(p.L),p.f?safeRe(p.f):null).length;return p.cn;
@@ -712,15 +865,21 @@ function mapOf(p){
   const m=new Map();for(const e of entriesOf(p))for(const a of e.al)if(!m.has(a))m.set(a,e);
   p.map=m;return m;
 }
-// A slip of the finger still counts, but only just: the same letters with the spaces left out ("icecream"), or,
-// for answers of six letters or more, one letter wrong, missing, extra or swapped with its neighbour, with the
-// first letter right. Only when exactly one answer in the list is that close.
+// =====================================================================
+//  Matching a typed answer, in three levels (the Brawl uses A and B; it has no buttons):
+//  A  the same answer written differently: counts for every answer, however deep.
+//  B  a guess the game makes by itself: only for answers people know (known()), never a deep one.
+//  C  a "Did you mean …?" button the player has to press (suggest()): known answers, and one deep answer at most.
+//  Word prompts take the exact word only (A and B are off), because a word one letter out is a different word.
+// =====================================================================
+// One letter wrong, missing, extra or swapped with its neighbour.
 function oneOff(a,b){
   const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;
   let i=0;while(i<la&&i<lb&&a[i]===b[i])i++;
   if(la===lb)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
   return la>lb?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1);
 }
+// (the near miss of the first version, kept for the tests: check() now does this in levels A and B)
 function nearMiss(m,t){
   const sq=t.replace(/ /g,'');if(sq.length<4)return null;
   let hit=null;
@@ -729,46 +888,181 @@ function nearMiss(m,t){
   for(const [a,e] of m){const b=a.replace(/ /g,'');if(b[0]===sq[0]&&oneOff(sq,b)){if(hit&&hit!==e)return null;hit=e}}
   return hit;
 }
-// British and American spellings and doubled letters folded together (colour/color, -ise/-ize, ae/e, ph/f).
+// Level B: British and American spellings and doubled letters folded together (colour/color, -ise/-ize, ae/e, ph/f).
 const canon=k=>k.replace(/our/g,'or').replace(/is(e|ing|ed)/g,'iz$1').replace(/yse/g,'yze').replace(/ae/g,'e').replace(/oe/g,'e').replace(/ph/g,'f').replace(/ /g,'').replace(/(.)\1+/g,'$1');
-// Spelling help only reaches answers people know (rarity under 75): a slip next to an obscure answer doesn't
-// turn into a deep cut you didn't mean. Exact spellings of obscure answers always count.
-function knownMap(p){
-  if(p.km)return p.km;const m=new Map();
-  for(const [a,e] of mapOf(p))if(e.core||rarityOf(p,e)<75)m.set(a,e);
+// Level A: only the safe British/American pairs, word by word, then the spaces out: grey/gray, our/or, ise/ize
+// (ising, ised, isation), yse/yze, ae/e, oe/e, re/er at the end of a word, and a doubled l before a suffix
+// (travelling/traveling; not after a one-vowel stem, so "filling" never reads as "filing").
+const FOLDY=/grey|our|is(?:e|ing|ed|ation)|ys(?:e|ing)|[ao]e|re(?: |$)|ll(?:ed|ing|ers?|ors?|ous|en)(?: |$)/;
+const foldW=w=>w.replace(/grey/g,'gray').replace(/our/g,'or').replace(/is(e|ing|ed|ation)/g,'iz$1').replace(/ys(e|ing)/g,'yz$1').replace(/[ao]e/g,'e').replace(/re$/,'er').replace(/^(.*[aeiouy].*[aeiouy].*)ll(ed|ing|ers?|ors?|ous|en)$/,'$1l$2');
+const foldA=s=>s.split(' ').map(foldW).join('');
+// Level A's two extra lookups, built once per prompt: sq, the spellings that have spaces, with the spaces out; fo,
+// the spellings a fold changes, folded. A key two different answers share holds AMB: nothing matches it.
+const AMB=0;
+function foldMaps(p){
+  if(p.fz)return p.fz;
+  const sq=new Map(),fo=new Map(),put=(m,k,e)=>{const h=m.get(k);if(h===undefined)m.set(k,e);else if(h!==e)m.set(k,AMB)};
+  for(const [a,e] of mapOf(p)){const s=a.indexOf(' ')<0?a:a.replace(/ /g,'');if(s!==a)put(sq,s,e);if(FOLDY.test(a)){const f=foldA(a);if(f!==s)put(fo,f,e)}}
+  p.fz={sq,fo};return p.fz;
+}
+// The one answer that is spelling c with the spaces or hyphens moved ("blob fish" = "blobfish" = "blob-fish"), or,
+// from five letters (grey/gray: any length), in the other country's spelling. Null when two answers fit.
+function sameAs(p,c){
+  const m=mapOf(p),z=foldMaps(p),s=c.replace(/ /g,'');let hit=null,bad=false;
+  const see=e=>{if(e===undefined)return;if(e===AMB||(hit&&hit!==e))bad=true;else hit=e};
+  see(m.get(s));see(z.sq.get(s));
+  if(hit||bad)return bad?null:hit;
+  if(s.length<5&&!/gr[ae]y/.test(s))return null;
+  const f=foldA(c);see(m.get(f));see(z.sq.get(f));see(z.fo.get(f));
+  return bad?null:hit;
+}
+// The answers people know in a prompt, by spelling: everything that scores 70 or less there (the said answers and
+// the lures). Guesses and most "Did you mean" buttons only reach these, so a slip of the finger never turns into
+// an Abyss answer or a Seafloor find. The exact spelling of a deep answer always counts.
+function known(p){
+  if(p.km)return p.km;
+  const m=new Map(),k=rankOf(p),mp=mapOf(p);
+  for(const e of entriesOf(p))if(baseR(k,e)<=70||k.lure.has(e.n))for(const a of e.al)if(mp.get(a)===e)m.set(a,e);
   p.km=m;return m;
 }
-// The list entry a typed answer stands for, or null. Category prompts forgive a stray plural, British/American
-// spelling and a near miss; word prompts don't, because a word one letter out is a different word.
-// e.fix is set when the match was a guess, so the game can show what it was read as.
-const STRIP=/\b(mount|mt|river|lake|island|isle|cheese|bread|sauce|soup|breed|dog|fc|afc|cf|sushi|roll|knot|hat|font|typeface|bridge|park|museum|street|avenue|ave|game|the)\b/g;
-function check(p,text){
-  const t=norm(text);if(!t)return null;const m=mapOf(p);
-  let e=m.get(t);if(e)return e;
-  if(p.words)return null;
-  if(t.length>3&&t.endsWith('es')&&(e=m.get(t.slice(0,-2))))return e;
-  if(t.length>2&&t.endsWith('s')&&(e=m.get(t.slice(0,-1))))return e;
-  if((e=m.get(t+'s'))||(e=m.get(t+'es')))return e;
-  // "cheddar cheese", "Mount Everest", "Labrador dog", "Arial font": the answer with a generic word around it
-  const bare=t.replace(STRIP,' ').replace(/\s+/g,' ').trim();
-  if(bare!==t&&bare.length>=3&&((e=m.get(bare))||(e=m.get(bare.replace(/s$/,'')))))return e;
-  const km=knownMap(p);
-  if(t.length>=5){const c=canon(t);let hit=null;for(const [a,x] of km)if(canon(a)===c){if(hit&&hit!==x){hit=null;break}hit=x}if(hit)return hit}
-  return nearMiss(km,t);
+// Level B's lookups over the known answers, built once per prompt: by canon(), and by first letter with the spaces out.
+function knownIx(p){
+  if(p.kx)return p.kx;const cn=new Map(),by={};
+  for(const [a,e] of known(p)){
+    const c=canon(a),h=cn.get(c);if(h===undefined)cn.set(c,e);else if(h!==e)cn.set(c,AMB);
+    const b=a.indexOf(' ')<0?a:a.replace(/ /g,'');(by[b[0]]||(by[b[0]]=[])).push([b,e]);
+  }
+  p.kx={cn,by};return p.kx;
 }
-// Close but not close enough: up to two answers people know that are two letters away, for a "did you mean" button.
+// A guess (level B), for five letters or more: the one known answer that is the same under canon(); else the one
+// known answer of five letters or more, first letter right, that is one edit away; else, from nine letters typed,
+// the only one within two edits.
+// Never for a name the list's rank line has in q (tools/guard.js): a well-known name of something else, one or two
+// letters from an answer here (Iceland and Ireland, Australia and Austria, horse and house). That is a different
+// thing, not a slip of the finger, so it only gets a "Did you mean" button (level C), where the player chooses.
+function guess(p,t){
+  const sq=t.replace(/ /g,'');if(sq.length<5)return null;
+  const d=rankData(p.L);if(d&&d.q.size&&(d.q.has(t)||d.q.has(sq)))return null;
+  const x=knownIx(p),c=x.cn.get(canon(t));if(c)return c;
+  const two=sq.length>=9?2:1;let e1=null,n1=0,e2=null,n2=0;
+  for(const [b,e] of x.by[sq[0]]||[]){
+    if(b.length<5||Math.abs(b.length-sq.length)>two)continue;
+    const d=dlev(sq,b,two);if(d>two)continue;
+    if(d<=1&&e!==e1){e1=e;n1++}
+    if(e!==e2){e2=e;n2++}
+  }
+  return n1===1?e1:(!n1&&n2===1)?e2:null;
+}
+// The list entry a typed answer stands for, or null. check.how says how it matched ('exact'; 'same' for level A;
+// 'fix' for a guess, level B; '' for no match) and check.typed is what was typed, so the reveal can say what an
+// answer was read as.
+const STRIP=/\b(mount|mt|river|lake|island|isle|cheese|bread|sauce|soup|breed|dog|fc|afc|cf|sushi|roll|knot|hat|font|typeface|bridge|park|museum|street|avenue|ave|game|the)\b/g;
+// and "Isle of Man", "Island of Crete", "Sahara Desert", taken off by themselves as well as with the words above (so
+// "Mount Escalante Desert" is still the Escalante Desert)
+const STRIP2=/\b(isles? of|islands? of|desert)\b/g;
+// A place with its state, province or country written after it ("Houston Texas", "Pompeii, Italy", "Portland OR",
+// "Toronto Ontario"): on a geography prompt the place before it is the answer, when that part matches by itself
+// (level A, never a guess). The names: the hand-written US states, countries and Canadian provinces with all their
+// spellings, the two-letter state codes, and the parts of the UK and the states of Australia.
+const POSTAL='al ak az ar ca co ct de fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy dc';
+const QUAL_MORE='england;scotland;wales;northern ireland;new south wales;nsw;queensland;qld;victoria;vic;tasmania;south australia;western australia;northern territory;nt;act;bc';
+let qualSet=null,placeLs=null;
+function quals(){
+  if(qualSet)return qualSet;
+  qualSet=new Set(POSTAL.split(' ').concat(QUAL_MORE.split(';')));
+  for(const l of ['states','countries','provinces'])for(const e of listEntries(l))for(const a of e.al)if(a.length>1)qualSet.add(a);
+  return qualSet;
+}
+function placePrompt(p){
+  if(p.cat!=='brawl')return p.cat==='geo';
+  if(!placeLs){placeLs=new Set();for(const x of P)if(x.cat==='geo')placeLs.add(x.L)}
+  return placeLs.has(p.L);
+}
+// A plural in -es is only made from, or cut back to, a word that takes one (it ends in s, x, z, ch, sh or o:
+// fox/foxes, church/churches, tomato/tomatoes), so "snak" is never read as a listed "snakes", nor "fires" as "fir".
+const ES=/(?:[sxzo]|ch|sh)$/;
+function check(p,text){
+  const t=norm(text);check.how='';check.typed=String(text==null?'':text).trim();
+  if(!t)return null;const m=mapOf(p);
+  let e=m.get(t);if(e){check.how='exact';return e}
+  if(p.words)return null;
+  // level A. A stray plural either way (-s and -es; typed -ies for -y and -ves for -f or -fe: "puppies", "calves"),
+  // and "cheddar cheese", "Mount Everest", "Labrador dog", "Arial font": the answer with a generic word around it
+  check.how='same';
+  if((e=levelA(p,t,m)))return e;
+  // a place with its state or country after it ("Austin TX", "Austin, Texas, USA"): the place alone, by level A
+  if(placePrompt(p)&&t.indexOf(' ')>0&&(e=placeOnly(p,t.split(' '),m,2)))return e;
+  // level B
+  check.how='fix';
+  if((e=guess(p,t)))return e;
+  check.how='';return null;
+}
+// The words w of a typed place less a state, province or country at the end (up to `more` of them), when what is
+// left is an answer by level A.
+function placeOnly(p,w,m,more){
+  const Q=quals();
+  for(let k=1;k<=4&&k<w.length;k++){
+    if(!Q.has(w.slice(-k).join(' ')))continue;
+    const hw=w.slice(0,-k),head=hw.join(' ');let e;
+    if(head.length>=3&&(e=m.get(head)||levelA(p,head,m)))return e;
+    if(more>1&&hw.length>1&&(e=placeOnly(p,hw,m,more-1)))return e;
+  }
+  return null;
+}
+// Level A for a typed (normalised) t that is not a spelling itself: a stray plural either way, the answer with a
+// generic word around it, the spaces moved, the other country's spelling. A plural is only cut back to three
+// letters or more ("gas" is not GA, Georgia; two-letter spellings are codes and short forms, not plural nouns).
+function levelA(p,t,m){
+  let e;const c=[t];
+  if(t.length>4&&t.endsWith('es')&&ES.test(t.slice(0,-2)))c.push(t.slice(0,-2));
+  if(t.length>3&&t.endsWith('s'))c.push(t.slice(0,-1));
+  c.push(t+'s');if(ES.test(t))c.push(t+'es');
+  if(t.length>4&&t.endsWith('ies'))c.push(t.slice(0,-3)+'y');                     // puppies -> puppy
+  if(t.length>4&&t.endsWith('ves'))c.push(t.slice(0,-3)+'f',t.slice(0,-3)+'fe');  // calves -> calf, knives -> knife
+  if(t.length>3&&/[^aeiou]y$/.test(t))c.push(t.slice(0,-1)+'ies');                // gummy -> gummies (a list that has only the plural)
+  if(t.length>2&&t.endsWith('f'))c.push(t.slice(0,-1)+'ves');                      // leaf -> leaves
+  if(t.length>3&&t.endsWith('fe'))c.push(t.slice(0,-2)+'ves');                     // knife -> knives
+  const sp=x=>x.replace(/\s+/g,' ').trim(),b1=sp(t.replace(STRIP,' '));
+  for(const bare of [b1,sp(t.replace(STRIP2,' ')),sp(b1.replace(STRIP2,' '))])
+    if(bare!==t&&bare.length>=3&&c.indexOf(bare)<0){c.push(bare);if(bare.length>3&&bare.endsWith('s'))c.push(bare.slice(0,-1))}
+  for(let i=1;i<c.length;i++)if((e=m.get(c[i])))return e;
+  for(const x of c)if((e=sameAs(p,x)))return e;
+  return null;
+}
+// Bounded edit distance (a swap of two neighbours is one edit).
 function dlev(a,b,max){
   const m=a.length,n=b.length;if(Math.abs(m-n)>max)return max+1;
   let pp=null,pr=[],cu=[];for(let j=0;j<=n;j++)pr[j]=j;
   for(let i=1;i<=m;i++){cu=[i];let lo=i;for(let j=1;j<=n;j++){let v=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,pp[j-2]+1);cu[j]=v;if(v<lo)lo=v}if(lo>max)return max+1;pp=pr;pr=cu}
   return pr[n];
 }
+// Level C's lookup over the deep answers (everything known() leaves out), by first letter with the spaces out;
+// built once per prompt, and only when a wrong answer needs it.
+function deepIx(p){
+  if(p.dx)return p.dx;const kn=new Set(known(p).values()),by={};
+  for(const [a,e] of mapOf(p))if(!kn.has(e)){const b=a.indexOf(' ')<0?a:a.replace(/ /g,'');(by[b[0]]||(by[b[0]]=[])).push([b,e])}
+  p.dx=by;return by;
+}
+// Close but not close enough (level C): up to two answers for "Did you mean" buttons. Known answers one edit away
+// (four to six letters typed) or two (seven or more), the closest first; then, if there is room and seven letters
+// or more were typed, the one deep answer with the first letter right that is one edit away (two from eleven
+// letters), only when no other deep answer is that close: the returned array's .deep is that answer, or null.
+// Word prompts: up to two familiar words (tier 3 or better) that fit the prompt, one letter away, first letter right.
 function suggest(p,text){
-  if(p.words)return [];
-  const t=norm(text).replace(/ /g,'');if(t.length<4)return [];
-  const lim=t.length<7?1:2,out=[];let best=lim+1;
-  for(const [a,e] of knownMap(p)){const b=a.replace(/ /g,'');if(Math.abs(b.length-t.length)>lim)continue;const d=dlev(t,b,lim);if(d<best){best=d;out.length=0}if(d===best&&d<=lim&&out.indexOf(e)<0)out.push(e)}
-  return out.slice(0,2);
+  const t=norm(text).replace(/ /g,''),out=[];out.deep=null;if(t.length<4)return out;
+  if(p.words){
+    for(const [a,e] of mapOf(p)){if(a[0]!==t[0]||absBand(e)>50||out.indexOf(e)>=0)continue;const b=a.indexOf(' ')<0?a:a.replace(/ /g,'');if(b!==t&&oneOff(t,b))out.push(e)}
+    out.sort((x,y)=>absBand(x)-absBand(y)||fmOf(y)-fmOf(x));out.length=Math.min(out.length,2);return out;
+  }
+  const lim=t.length<7?1:2;let best=lim+1;
+  for(const [a,e] of known(p)){const b=a.replace(/ /g,'');if(Math.abs(b.length-t.length)>lim)continue;const d=dlev(t,b,lim);if(d<best){best=d;out.length=0}if(d===best&&d<=lim&&out.indexOf(e)<0)out.push(e)}
+  out.length=Math.min(out.length,2);
+  if(out.length<2&&t.length>=7){
+    const dl=t.length>=11?2:1;let hit=null,many=false;
+    for(const [b,e] of deepIx(p)[t[0]]||[]){if(Math.abs(b.length-t.length)>dl||dlev(t,b,dl)>dl)continue;if(hit&&hit!==e){many=true;break}hit=e}
+    if(hit&&!many){out.push(hit);out.deep=hit}
+  }
+  return out;
 }
 const madeP=new Map();
 function makePrompt(pr){ // a brawl prompt {q,L,f} -> a prompt object like the bank's (kept, so its answer map is built once)
@@ -780,28 +1074,109 @@ function makePrompt(pr){ // a brawl prompt {q,L,f} -> a prompt object like the b
 const dailyPool=cat=>P.filter(p=>p.cat===cat&&coreCount(p)>=15);
 
 // =====================================================================
-//  Scoring: how good the answer is, from real-world data, never from what other divers said.
-//  tools/build.js gives every answer a fame number (English Wikipedia pageviews, Wikidata sitelinks,
-//  Linguabase word familiarity, population, and the bank's own 1-5 weights). Inside a prompt the answers are
-//  ranked by fame (1 = best known) and rarity R = 100 * ln(rank) / ln(K), where K is the prompt's answer count
-//  capped at 500 (the depth an expert could reach). Answers with no data use their 1-5 weight instead.
-//  Points = pointsFor(R). Change the feel here and nowhere else.
+//  Scoring: one rule, six values, the same on every prompt. Other divers never change the score.
+//  Every prompt has a said list, said(p): the answers people actually say, most said first. Where a list is
+//  curated (tools/curated/, shipped in its bank file as DW_EXT.rank) that is the prompt's own said lines, then the
+//  list's said lines whose first spelling passes the prompt's filter, then every hand-written answer of weight 3,
+//  4 or 5 that no curated line names (by weight, then fame): an ordinary answer nobody ranked is not a deep one.
+//  A curated file lists the hand-written answers that really are deep under [deep] (x). Where it isn't (or the bank file didn't
+//  load) it is the hand-written answers whose first spelling passes the filter, by weight 5 to 1, then fame
+//  (curated lines are a strict order; where fame does the ordering, equal fame shares the best place).
+//  Rarity R: said position 1-3 -> 10, 4-10 -> 30, 11-30 -> 50, 31 and later -> 70; an answer on the list's said
+//  list that only passes the filter through another spelling -> 70; any other accepted answer -> 90; and one
+//  hand-picked gem per prompt and dive, the Seafloor find -> 100. A lure (the fake-rare pick everyone reaches for)
+//  that isn't in said(p) scores 30. Without curation there are no lures or gems and a hand-written answer is also
+//  capped by its weight (5 -> 30, 4 -> 50, 3 -> 70). '@words' letter prompts go by the word instead (see baseR).
+//  Points = pointsFor(R). Change the feel here and nowhere else; rankInfo() is the one place that works R out.
 // =====================================================================
-const RANK_K=500,NODATA_R=[50,90,70,50,30,10]; // weight 1..5 -> rarity when there's no data
+const WORD_FAMILIAR=1035; // a word that is only in the bank file counts as familiar from this fame (Linguabase 0.8)
 function pointsFor(R){return Math.max(10,Math.round(R))}
-function ranksOf(p){
+const bandOf=(q,rest)=>q<=3?10:q<=10?30:q<=30?50:rest; // a 1-based position -> R
+const fmOf=e=>e.fm>=0?e.fm:-1;
+// A word by itself: hand tier 5 -> 10, 4 -> 30, 3 -> 50, 2 -> 70, 1 -> 90; a word that is only in the bank file -> 70
+// if it is familiar, else 90 (so is one with no fame).
+const absBand=e=>e.core?[90,90,70,50,30,10][clamp(e.w|0,1,5)]:e.fm>=WORD_FAMILIAR?70:90;
+// Everything rankInfo needs for one prompt, worked out once (and again when its list changes, see clearList):
+// said, pos (first spelling -> 1-based place in said), on (first spellings on the list's said list), lure, pool
+// (the gems that can be the Seafloor find here), cur (curated), words ('@words').
+function rankOf(p){
   if(p.rk)return p.rk;
-  const ents=entriesOf(p),fms=ents.filter(e=>e.fm>=0).map(e=>e.fm).sort((a,b)=>b-a),rk=new Map();
-  const K=Math.min(fms.length,RANK_K);p.rkK=K;p.rkN=fms.length;
-  for(const e of ents)if(e.fm>=0){let lo=0,hi=fms.length;while(lo<hi){const mid=(lo+hi)>>1;if(fms[mid]>e.fm)lo=mid+1;else hi=mid}rk.set(e.n,lo+1)}
-  p.rk=rk;return rk;
+  const ents=entriesOf(p),by=byN(p),re=p.f?safeRe(p.f):null,d=rankData(p.L),ps=promptRank(p);
+  const first=e=>!re||re.test(e.n)||!!(ps&&ps.ain.has(e.n)); // an answer the prompt adds (a) passes by its first spelling
+  const k={said:[],pos:new Map(),on:new Set(),lure:new Set(),pool:[],cur:false,words:p.L==='@words',re,fs:null,fe:null};
+  const put=e=>{if(e&&!k.pos.has(e.n)){k.said.push(e);k.pos.set(e.n,k.said.length)}};
+  const find=n=>by.get(n)||mapOf(p).get(n); // curated lines are first spellings; any other spelling of an answer is read as that answer
+  if(k.words){
+    // the words that fit, by tier then fame (a word that is only in the bank file sits with tier 2 if it is
+    // familiar, else tier 1); equal tier and fame share the best place; said = the first thirty places
+    const tiers=new Map();for(const e of ents){const a=absBand(e),t=tiers.get(a);if(t)t.push(e);else tiers.set(a,[e])}
+    let before=0;
+    for(const a of [10,30,50,70,90]){
+      const t=tiers.get(a);if(!t)continue;t.sort((x,y)=>fmOf(y)-fmOf(x));
+      for(let i=0,q=0;i<t.length;i++){if(!i||fmOf(t[i])!==fmOf(t[i-1]))q=before+i+1;if(q>30)break;k.said.push(t[i]);k.pos.set(t[i].n,q)}
+      before+=t.length;if(before>=30)break;
+    }
+  }else if(d&&(d.s.length||(ps&&ps.s.length))){
+    k.cur=true;
+    if(ps)for(const f of ps.s)put(find(f[0]));
+    for(const n of d.s){const e=find(n);if(!e)continue;k.on.add(e.n);if(first(e))put(e)}
+    for(const n of d.l){const e=find(n);if(e)k.lure.add(e.n)}
+    if(ps)for(const n of ps.l){const e=find(n);if(e)k.lure.add(e.n)}
+    // then every hand-written answer of weight 3, 4 or 5 that no curated line names (said, lure, gem or deep), by
+    // weight, then fame, then list order: an ordinary answer nobody ranked is not a deep one
+    const named=new Set(k.lure);for(const n of d.s.concat(d.g,d.x,ps?ps.g:[],ps?ps.x:[])){const e=find(n);if(e)named.add(e.n)}
+    for(const e of ents.filter(e=>e.core&&e.w>=3&&!k.pos.has(e.n)&&!named.has(e.n)).sort((x,y)=>y.w-x.w||fmOf(y)-fmOf(x))){k.on.add(e.n);if(first(e))put(e)}
+  }else{
+    // not curated: the hand-written answers by weight, then fame, then list order; equal weight and fame share the best place
+    const core=ents.filter(e=>e.core);for(const e of core)k.on.add(e.n);
+    const a=core.filter(first).sort((x,y)=>y.w-x.w||fmOf(y)-fmOf(x));
+    for(let i=0,q=0;i<a.length;i++){if(!i||a[i].w!==a[i-1].w||fmOf(a[i])!==fmOf(a[i-1]))q=i+1;k.said.push(a[i]);k.pos.set(a[i].n,q)}
+  }
+  // gems: the prompt's own gem lines if it has any, else the list's whose first spelling passes the filter
+  // ('@words': the prompt's own only); in both cases only answers that would score 90 here
+  if(k.cur||k.words){
+    const own=ps&&ps.g.length>0;
+    for(const n of own?ps.g:k.cur?d.g:[]){const e=find(n);if(e&&(own||first(e))&&k.pool.indexOf(e)<0&&!k.lure.has(e.n)&&baseR(k,e)===90)k.pool.push(e)}
+  }
+  p.rk=k;return k;
 }
-function rarityOf(p,e){
-  if(!e)return 0;const r=ranksOf(p).get(e.n);
-  if(r==null||p.rkK<2)return NODATA_R[clamp(e.w|0,1,5)];
-  return clamp(Math.round(100*Math.log(r)/Math.log(p.rkK)),0,100);
+// R before lures and the Seafloor find. '@words': the lower of the word's own band (absBand) and the band of its
+// place among the words that fit (1-3 -> 10, 4-10 -> 30, 11-30 -> 50, later -> 90).
+function baseR(k,e){
+  const q=k.pos.get(e.n)||0;
+  if(k.words)return Math.min(absBand(e),q?bandOf(q,90):90);
+  let R=q?bandOf(q,70):k.on.has(e.n)?70:90;
+  if(!k.cur&&e.core)R=Math.min(R,[90,90,90,70,50,30][clamp(e.w|0,1,5)]); // not curated: capped by the hand weight
+  return R;
 }
-function score(p,e){return e?pointsFor(rarityOf(p,e)):0}
+// The dive's seed picks each prompt's Seafloor find: the day (YYYYMMDD) for the Daily and for a Past dive, a random
+// string made once per Practice dive. startDive sets it; rankInfo, rarityOf and score use it when they aren't
+// given one (pass '' for "no Seafloor find").
+let SEED='';
+function setSeed(s){SEED=s==null?'':String(s);return SEED}
+function said(p){return rankOf(p).said}
+function gemPool(p){return rankOf(p).pool}
+function seafloorFind(p,seed){ // the one gem that scores 100 on this prompt in a dive with this seed, or null
+  const k=rankOf(p);if(seed===undefined)seed=SEED;if(!seed||!k.pool.length)return null;
+  if(k.fs!==seed){k.fs=seed;k.fe=k.pool[strHash(seed+':'+p.i)%k.pool.length]}
+  return k.fe;
+}
+// Everything about an answer in a prompt: R (10, 30, 50, 70, 90 or 100; 0 for no answer), pos (its 1-based place
+// in said(p), or 0), lure (true only when the lure cap lowered R), gem (true when it is the Seafloor find) and via
+// (the spelling it passed the filter or is shown under, when that isn't its first).
+function rankInfo(p,e,seed){
+  if(!e)return{R:0,pos:0,lure:false,gem:false};
+  const k=rankOf(p);e=byN(p).get(e.n)||e;
+  const pos=k.pos.get(e.n)||0;let R=baseR(k,e),lure=false,gem=false;
+  if(!pos&&R>30&&k.lure.has(e.n)){R=30;lure=true}
+  const f=seafloorFind(p,seed);if(f&&f.n===e.n){R=100;gem=true}
+  const o={R,pos,lure,gem},v=e.via||(k.re&&!k.re.test(e.n)?e.al[0]:'');
+  if(v&&v!==e.n)o.via=v;
+  return o;
+}
+function rarityOf(p,e,seed){return e?rankInfo(p,e,seed).R:0}
+function score(p,e,seed){return e?pointsFor(rarityOf(p,e,seed)):0}
+function ranksOf(p){return rankOf(p).pos} // first spelling -> place in said(p) (kept for older callers)
 // Tiers: names for how deep an answer is, shown on the reveal and in the share squares.
 const TIERS=[
   {min:0,n:'Shallows',sq:'⬜',c:'#bfe9ff',say:'Most divers would say that first.'},
@@ -823,9 +1198,30 @@ const SQ=(pts,R)=>pts<=0?'⬛':tierOf(R!=null?R:pts).sq;
 // =====================================================================
 let DAY_TEST=''; // set only by the webdriver test hook
 function dayKey(d){if(!d&&DAY_TEST)return DAY_TEST;d=d||new Date();return String(d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate())}
+// Dated eras of approved Daily prompts, [['20261212',[prompt indices…]], …] (printed by `node tools/curate.js
+// daily`). Never edit an era whose date has come: append a new one at least 7 days ahead. Before the first era the
+// Daily picks the way it always has. From an era on it is still one prompt per category, eight a day, but each
+// category is dealt from its own shuffled deck: the era's prompts of that category, shuffled with a seed per pass
+// through the deck, day N of the era taking card N, so no prompt comes back until its deck is used up. A category
+// with fewer than 30 approved prompts keeps drawing from its old pool (15+ hand-written answers).
+const DAILY_POOLS=[];
+function eraOf(day){let era=null;for(const x of DAILY_POOLS)if(Array.isArray(x)&&/^\d{8}$/.test(x[0])&&Array.isArray(x[1])&&x[0]<=day&&(!era||x[0]>=era[0]))era=x;return era}
+const dayNum=k=>Math.round(Date.UTC(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8))/864e5);
+function dealt(era,cat,deck,n){
+  const len=deck.length,pass=Math.floor(n/len),cut=c=>shuffle(deck.slice(),mulberry32(strHash('deepword-deck-'+era[0]+'-'+cat+'-'+c)));
+  const d=cut(pass);
+  if(pass>0){const last=cut(pass-1)[len-1],m=len>>1;if(d[0]===last){d[0]=d[m];d[m]=last}} // a new pass never opens on the card the last one closed with
+  return d[n%len];
+}
 function picksFor(day){
-  const rng=mulberry32(strHash('deepword-'+day)),cats=shuffle(Object.keys(CATS),rng),out=[];
-  for(const c of cats){const pool=dailyPool(c);if(pool.length)out.push(pool[Math.floor(rng()*pool.length)].i);if(out.length>=PROMPTS_PER_DIVE)break}
+  day=String(day);
+  const rng=mulberry32(strHash('deepword-'+day)),cats=shuffle(Object.keys(CATS),rng),out=[],era=eraOf(day);
+  for(const c of cats){
+    const deck=era?[...new Set(era[1])].filter(i=>Number.isInteger(i)&&P[i]&&P[i].cat===c):[];
+    if(deck.length>=30)out.push(dealt(era,c,deck,dayNum(day)-dayNum(era[0])));
+    else{const pool=dailyPool(c);if(pool.length)out.push(pool[Math.floor(rng()*pool.length)].i)}
+    if(out.length>=PROMPTS_PER_DIVE)break;
+  }
   let guard=0;while(out.length<PROMPTS_PER_DIVE&&P.length&&guard++<200){const p=P[Math.floor(rng()*P.length)];if(out.indexOf(p.i)<0&&coreCount(p)>=15)out.push(p.i)}
   return out;
 }
@@ -844,6 +1240,8 @@ function streakFrom(days,today){ // days: {YYYYMMDD: depth}
   while(days[dayKey(d)]){n++;d.setDate(d.getDate()-1);if(n>5000)break}
   return n;
 }
+
+/* ---------- answers and scoring: end (tools/game.js runs this) ---------- */
 
 // =====================================================================
 //  Sound (Web Audio, made here)
@@ -1370,8 +1768,23 @@ function updateDepthPill(){const d=Sea.d,z=d<=0?{n:'Surface'}:zoneOf(d);setText(
   if(G.scene==='dive'&&Sea.zoneSeen&&Sea.zoneSeen!==z.n&&d>0){Sea.zoneSeen=z.n;zoneBanner(z)}else if(!Sea.zoneSeen)Sea.zoneSeen=z.n}
 
 // ---- stats and calendar ----
+// Best depth. The stored best stays as it is (it only ever goes up), but dives from before the six-value scoring
+// were on an easier scale. So what is shown is the deepest Daily dated on or after RULES_FROM once there is one,
+// and the stored best until then. RULES_FROM is this device's first day on the six-value scoring, saved in
+// rulesFrom the first time this page runs: that day, or the next one when that day's Daily was already started or
+// finished on the old page. So no Daily scored the old way counts, whatever day the update reaches the player.
+const RULES_FROM=(()=>{
+  let r=store.get('rulesFrom','');
+  if(!/^\d{8}$/.test(r)){
+    const t=dayKey(),td=store.get('today',null),played=!!((store.get('days',{})||{})[t]||(td&&td.day===t));
+    if(played){const d=new Date();d.setDate(d.getDate()+1);r=dayKey(d)}else r=t;
+    store.set('rulesFrom',r);
+  }
+  return r;
+})();
+function shownBest(days,best){let m=0;for(const k in days||{})if(/^\d{8}$/.test(k)&&k>=RULES_FROM&&+days[k]>m)m=+days[k];return m||+best||0}
 function refreshMenuStats(){
-  const days=store.get('days',{})||{},best=+store.get('best',0)||0,dives=+store.get('dives',0)||0;
+  const days=store.get('days',{})||{},best=shownBest(days,store.get('best',0)),dives=+store.get('dives',0)||0;
   setText('mStreak',String(streakFrom(days)));setText('mBest',best?fmtM(best):'–');setText('mDives',String(dives));
   const today=dayKey(),done=days[today];
   $('dailyMsg').textContent=done?'Today\'s dive is done: '+fmtM(done)+'. Press Daily Dive to see your results, or practise with random prompts.':'A new set of eight prompts every day. Same prompts for every diver.';
@@ -1398,6 +1811,8 @@ function startDive(daily,opts){
   const saved=daily?store.get('today',null):null;
   Object.assign(D,{on:true,daily,day,i:0,ans:[],pts:[],rs:[],ks:[],ns:[],total:0,state:'ready',others:null,rare:[],resolving:false,past:opts.day||'',cat:opts.cat||''});
   D.picks=daily?picksFor(day):opts.day?picksFor(opts.day):randomPicks(opts.cat);
+  // the seed that picks each prompt's Seafloor find: the day for the Daily and a Past dive, a new one for each Practice dive
+  D.seed=setSeed(daily?day:opts.day||'p'+Math.random().toString(36).slice(2,10));
   if(saved&&saved.day===day&&Array.isArray(saved.ans)&&saved.ans.length<=PROMPTS_PER_DIVE){if(okPicks(saved.picks))D.picks=saved.picks.slice();D.ans=saved.ans.slice();D.pts=(saved.pts||[]).slice();D.rs=padRs(saved.rs,D.ans.length);D.ks=(saved.ks||[]).slice();D.ns=(saved.ns||[]).slice();D.i=D.ans.length;D.total=D.pts.reduce((a,b)=>a+(+b||0),0)}
   for(const pi of D.picks)loadExt(P[pi].L); // fetch every prompt's big answer file now, while the first is read
   Sea.menu=false;Sea.build(daily?strHash('reef'+day):Math.floor(Math.random()*1e9));Sea.zoneSeen='';Sea.d=Sea.target=depthOf(D.total);Sea.boat=true;
@@ -1410,8 +1825,8 @@ function curPrompt(){return P[D.picks[D.i]]}
 // saves from before rarity scores (no rs) keep one slot per answer, so the tiers line up with the prompts
 function padRs(rs,n){const a=Array.isArray(rs)?rs.slice(0,n):[];while(a.length<n)a.unshift(null);return a}
 const fmtN=n=>Math.round(n).toLocaleString(LOC());
-// How many answers a prompt accepts (the big file's count before it has loaded, so the card can say it at once).
-function answerCount(p){const x=extIndex()[p.L];if(EXT[p.L]||!x||p.f)return entriesOf(p).length;return Math.max(entriesOf(p).length,x[1])}
+// How many answers a prompt accepts (the big file's count before all of it has loaded, so the card can say it at once).
+function answerCount(p){const x=extIndex()[p.L];if((EXT[p.L]&&!tailPending(p.L))||!x||p.f)return entriesOf(p).length;return Math.max(entriesOf(p).length,x[1])}
 function askPrompt(){
   const p=curPrompt();
   setText('dProg',(D.i+1)+' / '+PROMPTS_PER_DIVE);setText('pcat',CATS[p.cat]);setText('pq',p.q);
@@ -1432,7 +1847,26 @@ function liveCheck(inp,p,hint){
   const v=inp.value;if(!v.trim()){inp.className='ans';hint.textContent='';hint.className='hint';return}
   const e=check(p,v);
   if(e){inp.className='ans ok';hint.className='hint ok';hint.innerHTML='<span class="tick">✓</span> ';hint.appendChild(document.createTextNode(e.raw))}
+  else if(tailPending(p.L)){
+    // the rest of the list is still loading: don't say "not on the list" yet, and look again when it is in
+    inp.className='ans';hint.className='hint wait';hint.textContent=TR('Checking the deep answers…');hint._p=p;
+    const L=p.L,w=hint.id+'|'+L;
+    if(liveCheck.w!==w){liveCheck.w=w;extFull(L).then(()=>{liveCheck.w='';const q=hint._p;if(q&&q.L===L&&hint.className==='hint wait'&&!inp.disabled&&inp.value.trim())liveCheck(inp,q,hint)})}
+  }
   else{inp.className='ans';hint.className='hint';hint.textContent=TR('Not on the list yet…')}
+}
+// The answer isn't in what has loaded, but the rest of the list (its tail files) is still on its way: stop the air
+// clock, say so, and check again once it is in (8 s after the head at most) before saying it isn't on the list.
+function waitDeep(p){
+  const i=D.i,inp=$('ans'),h=$('ansHint');
+  D.state='checking';D.ckLeft=Math.max(0,D.deadline-performance.now());inp.disabled=true;$('submit').disabled=true;
+  h.className='hint wait';h.textContent=TR('Checking the deep answers…');
+  extFull(p.L).then(()=>{
+    if(D.state!=='checking'||D.i!==i||!D.on)return;
+    D.state='typing';D.left=D.ckLeft;D.deadline=performance.now()+D.ckLeft;inp.disabled=false;$('submit').disabled=false;
+    submitDive(false);
+    if(D.state==='typing'&&!G.paused)focusInput(inp);
+  });
 }
 $('ans').addEventListener('input',()=>{if(D.state==='typing'){liveCheck($('ans'),curPrompt(),$('ansHint'));Snd.type()}});
 $('ansForm').addEventListener('submit',e=>{e.preventDefault();submitDive(false)});
@@ -1448,7 +1882,9 @@ function offerSuggestions(p,raw){
 function submitDive(timeout,picked){
   if(D.state!=='typing'||D.resolving)return;
   const p=curPrompt(),inp=$('ans'),raw=inp.value,e=timeout?null:(picked||check(p,raw));
+  const how=timeout||picked?'':check.how; // how the typed text matched; nothing to say when a "Did you mean" button was pressed
   if(!timeout&&!e){
+    if(raw.trim()&&tailPending(p.L)){waitDeep(p);return}
     if(raw.trim()){$('pcard').classList.remove('shake');void $('pcard').offsetWidth;$('pcard').classList.add('shake');offerSuggestions(p,raw);inp.className='ans bad';Snd.bad()}
     return;
   }
@@ -1458,43 +1894,68 @@ function submitDive(timeout,picked){
   const ans=e?e.n:'';
   D.ans.push(ans);
   if(D.daily)Daily.write();
-  const R=e?rarityOf(p,e):0,pts=score(p,e);
+  const ri=rankInfo(p,e,D.seed),R=ri.R,pts=e?pointsFor(R):0;
   D.pts.push(pts);D.rs.push(R);D.total+=pts;
-  const typed=e&&mapOf(p).get(norm(raw))!==e?raw.trim().slice(0,30):'';
+  const typed=e&&how&&how!=='exact'?check.typed.slice(0,30):''; // "(read as X, from "Y")" for anything but the exact spelling
   const done=(k,n)=>{
     D.ks.push(k);D.ns.push(n);
     if(D.daily)store.set('today',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
-    reveal(e,raw,pts,R,k,n,typed);
+    reveal(e,raw,pts,ri,k,n,typed);
   };
   // other divers' answers are only counted to show "N other divers said this"; they never change the points
   if(D.daily&&Daily.ok)withTimeout(Daily.counts(D.i,ans),3000,'slow').then(r=>done(r.k,r.n)).catch(()=>done(1,1));
   else done(1,1);
 }
-// A few answers worth knowing for the reveal: the best known ones, and deep ones that are still fair finds.
-function showcase(p,mine){
-  const ents=entriesOf(p).filter(e=>e.fm>=0&&(!mine||e.n!==mine.n));
-  const top=ents.slice().sort((a,b)=>b.fm-a.fm).slice(0,3);
-  const deep=ents.filter(e=>{const R=rarityOf(p,e);return R>=72&&R<=94});
-  const rng=mulberry32(strHash(p.q));deep.sort((a,b)=>b.fm-a.fm);
-  const pickd=[];const pool=deep.slice(0,60);while(pickd.length<3&&pool.length)pickd.push(pool.splice(Math.floor(rng()*pool.length),1)[0]);
-  return{top,deep:pickd};
+// A few answers worth knowing for the reveal. top: what most people say, in said order. deep: up to three finds
+// deeper than the diver's own answer, picked by the question from the said answers from place 31 on (Deep water)
+// and the best-known Abyss answers that have fame. Lures and the Seafloor find are never among them.
+const deepPool=new WeakMap(); // prompt -> {ents, seed, far, abyss}; worked out again when its list changes (a new entries array) or the seed does
+function showcase(p,mine,myR){
+  const ents=entriesOf(p),not=e=>!mine||e.n!==mine.n,sd=said(p);
+  let c=deepPool.get(p);
+  if(!c||c.ents!==ents||c.seed!==D.seed){
+    const far=[],abyss=[];
+    for(let i=30;i<sd.length&&far.length<30;i++){const r=rankInfo(p,sd[i],D.seed);if(r.pos>=31&&r.R===70)far.push(sd[i])}
+    for(const e of ents)if(e.fm>=0&&rankInfo(p,e,D.seed).R===90)abyss.push(e);
+    abyss.sort((a,b)=>b.fm-a.fm);abyss.length=Math.min(abyss.length,30);
+    c={ents,seed:D.seed,far,abyss};deepPool.set(p,c);
+  }
+  const pool=(myR<70?c.far:[]).concat(myR<90?c.abyss:[]).filter(not),rng=mulberry32(strHash(p.q)),deep=[];
+  while(deep.length<3&&pool.length)deep.push(pool.splice(Math.floor(rng()*pool.length),1)[0]);
+  return{top:sd.filter(not).slice(0,3),deep};
 }
-function reveal(e,raw,pts,R,k,n,typed){
+// The deepest R any answer to a prompt reaches in this dive: 100 where it has a Seafloor find, else the best of the rest.
+function deepestR(p,seed){
+  if(seafloorFind(p,seed))return 100;
+  let m=0;for(const e of entriesOf(p)){const R=rankInfo(p,e,'').R;if(R>m){m=R;if(m>=90)break}}
+  return m;
+}
+// ri: rankInfo() for the answer in this dive ({R, pos, lure, gem}).
+function reveal(e,raw,pts,ri,k,n,typed){
   D.state='reveal';
-  const p=curPrompt();
+  const p=curPrompt(),R=ri.R;
   $('askBox').hidden=true;$('reveal').hidden=false;
   const a=$('rAns');a.className='rAns'+(e?'':' miss');a.textContent=e?e.raw:(raw.trim()?raw.trim().slice(0,30):TR('Out of air'));
   const t=tierOf(R),tb=$('rTier');
   tb.hidden=!e;if(e){tb.textContent=t.n;tb.style.setProperty('--tc',t.c);tb.className='rTier t'+TIERS.indexOf(t)}
   const pc=$('rPct');pc.textContent='';
   if(!e)pc.textContent='No points this time.';
-  else{pc.append(t.say);if(typed){const s=document.createElement('small');s.textContent=' (read as '+e.raw+', from "'+typed+'")';pc.append(s)}}
+  else{
+    // a lure (the pick that only sounds rare) says so in place of its tier's sentence
+    pc.append(ri.lure?'Feels like a deep cut, but lots of divers reach for it.':t.say);
+    if(R<100&&R>=deepestR(p,D.seed))pc.append(' As deep as this prompt goes.'); // Seafloor's own sentence says it already
+    if(typed){const s=document.createElement('small');s.textContent=' (read as '+e.raw+', from "'+typed+'")';pc.append(s)}
+  }
   const pp=$('rPts');pp.className='rPts'+(pts?'':' zero');pp.textContent=pts?'+'+pts+' pts · '+fmtM(pts*M_PER_PT)+' deeper':'+0';
   const info=[];
-  info.push(TR('{n} answers counted',{n:fmtN(entriesOf(p).length)})+(e&&ranksOf(p).get(e.n)?' · '+TR('yours is #{r} best known',{r:fmtN(ranksOf(p).get(e.n))}):''));
+  info.push(TR('{n} answers counted',{n:fmtN(answerCount(p))})+(e&&!ri.lure?' · '+(ri.pos?TR('yours is the #{r} most said',{r:fmtN(ri.pos)}):TR('outside the most-said answers')):''));
   if(D.daily&&Daily.ok&&e&&n>1)info.push(k>1?TR(k===2?'{k} other diver said this today':'{k} other divers said this today',{k:k-1}):TR('No other diver said this today'));
   $('rRare').textContent=info.join(' · ');
-  const sc=showcase(p,e),ex=$('rMore');ex.textContent='';
+  // this dive's Seafloor find, when the diver didn't find it (one name)
+  const find=seafloorFind(p,D.seed),missed=!!find&&!ri.gem,fl=$('rFind');
+  fl.textContent='';fl.hidden=!missed;
+  if(missed){const b=document.createElement('b');b.textContent=TR('Seafloor find:')+' ';fl.append(b,find.raw)}
+  const sc=showcase(p,e,R),ex=$('rMore');ex.textContent='';
   const line=(label,arr)=>{if(!arr.length)return;const d=document.createElement('div');const b=document.createElement('b');b.textContent=TR(label)+' ';d.append(b,arr.map(x=>x.raw).join(', '));ex.appendChild(d)};
   line('Deeper finds:',sc.deep);line('Most said:',sc.top);
   setText('dPts',String(D.total));
@@ -1503,7 +1964,8 @@ function reveal(e,raw,pts,R,k,n,typed){
   if(R>=90){Snd.great();confetti()}else if(R>=70)Snd.great();else if(pts>0)Snd.good();
   const last=D.i>=PROMPTS_PER_DIVE-1;$('next').textContent=last?'See results':'Next';
   $('next').focus({preventScroll:true});
-  clearTimeout(D.autoT);if(!last)D.autoT=setTimeout(()=>{if(D.state==='reveal'&&G.scene==='dive'&&!G.paused)nextPrompt()},R>=70?7000:5500);
+  // moves on by itself; a little longer when there is more to read (a lure line, a missed Seafloor find)
+  clearTimeout(D.autoT);if(!last)D.autoT=setTimeout(()=>{if(D.state==='reveal'&&G.scene==='dive'&&!G.paused)nextPrompt()},(R>=70?7000:5500)+(ri.lure||missed?1500:0));
 }
 $('next').addEventListener('click',nextPrompt);
 $('rList').addEventListener('click',ev=>{const b=ev.target.closest('[data-pi]');if(b)openAnswers(+b.dataset.pi,b.dataset.ans||'')});
@@ -1533,17 +1995,22 @@ function shareText(){
 function finishDive(){
   D.state='done';D.on=false;
   const depth=depthOf(D.total),z=zoneOf(depth);
-  let best=+store.get('best',0)||0,newBest=false;
+  const stored=+store.get('best',0)||0;let newBest=false;
   if(D.daily){
-    const days=store.get('days',{})||{};if(!days[D.day]){days[D.day]=depth;store.set('days',days);store.set('dives',(+store.get('dives',0)||0)+1)}
+    const days=store.get('days',{})||{},was=shownBest(days,stored); // the best the menu showed before this dive
+    if(!days[D.day]){days[D.day]=depth;store.set('days',days);store.set('dives',(+store.get('dives',0)||0)+1)}
     store.del('today');store.set('last',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
-    if(depth>best){best=depth;store.set('best',depth);newBest=true}
+    if(depth>stored)store.set('best',depth);
+    newBest=depth>was;
     if(window.BackRoomStats){try{BackRoomStats.max('depth',Math.round(depth));BackRoomStats.add('dives',1)}catch(e){}}
   }
-  const online=D.daily&&Daily.ok;Daily.disconnect();
+  // where this dive stands among today's divers: the day's nodes are read once, here, before the Daily lets go
+  const online=D.daily&&Daily.ok,day=D.day,stand=online?Daily.standing():null;Daily.disconnect();
+  showStanding('');
+  if(stand)stand.then(r=>{const text=standingText(r);STAND={day,text};if(G.scene==='results'&&D.daily&&D.day===day&&!D.on)showStanding(text)}).catch(()=>{});
   Sea.target=depth;
   show('results');
-  const days=store.get('days',{})||{};
+  const days=store.get('days',{})||{},best=shownBest(days,+store.get('best',0)||0);
   setText('rKick',D.daily?'Daily Dive':D.past?'Past dive · '+niceDay(D.past):D.cat?TR('{c} practice',{c:TR(CATS[D.cat])}):'Practice dive');setText('rDate',new Date().toLocaleDateString(LOC(),{month:'short',day:'numeric'}));
   setText('rDepth',fmtM(depth));setText('rZone',depth>=FLOOR?'You touched the bottom!':TR('{z} zone',{z:TR(z.n)}));setText('rMark',landmarkFor(depth));
   setText('rSq',D.pts.map((p,i)=>SQ(p,D.rs[i])).join(''));
@@ -1567,6 +2034,7 @@ function showResultsOfToday(){
   const day=dayKey(),days=store.get('days',{})||{};if(!days[day])return false;
   const saved=store.get('last',null);
   Object.assign(D,{on:false,daily:true,day,picks:picksFor(day),ans:[],pts:[],rs:[],ks:[],ns:[],total:0,state:'done',past:'',cat:''});
+  D.seed=setSeed(day);
   if(saved&&saved.day===day){D.ans=saved.ans||[];D.pts=saved.pts||[];D.rs=padRs(saved.rs,D.ans.length);D.ks=saved.ks||[];D.ns=saved.ns||[];if(okPicks(saved.picks))D.picks=saved.picks.slice()}
   for(const pi of D.picks)loadExt(P[pi].L).then(()=>{if(G.scene==='results'&&!D.on)fillResults(false)});
   D.total=Math.round(days[day]/M_PER_PT);
@@ -1575,25 +2043,47 @@ function showResultsOfToday(){
   setText('rKick','Daily Dive');setText('rDate',new Date().toLocaleDateString(LOC(),{month:'short',day:'numeric'}));
   setText('rDepth',fmtM(days[day]));setText('rZone',TR('{z} zone',{z:TR(zoneOf(days[day]).n)}));setText('rMark',landmarkFor(days[day]));setText('rSq',D.pts.map((p,i)=>SQ(p,D.rs[i])).join(''));
   fillResults(false);
-  setText('rStreak',String(streakFrom(days)));const best=+store.get('best',0)||0;setText('rBest',best?fmtM(best):'–');setText('rDivers','–');$('shareMsg').textContent='';
+  setText('rStreak',String(streakFrom(days)));const best=shownBest(days,store.get('best',0));setText('rBest',best?fmtM(best):'–');setText('rDivers','–');$('shareMsg').textContent='';
+  showStanding(STAND&&STAND.day===day?STAND.text:''); // only what this page worked out when the dive ended: nothing is read or saved for it
   return true;
 }
-// ---- every answer to one prompt, best known first, yours marked, with a search box (100 at a time)
-const AL={p:null,mine:'',shown:100};
+// "Deeper than N% of divers so far today" on the results screen. r: Daily.standing()'s {others, deeper, shallower},
+// or null. Ten or more other finished divers get the percentage (the share of them this dive went deeper than);
+// fewer get a place ("2nd of 4"); nobody else yet, no connection or a list that didn't load: nothing. Plain English
+// here: lang.js puts it in Spanish (es.js has the patterns).
+let STAND=null; // {day, text} for the Daily finished on this page; never saved
+function standingText(r){
+  if(!r||!(r.others>0))return '';
+  if(r.others>=10)return 'Deeper than '+Math.floor(100*r.shallower/r.others)+'% of divers so far today';
+  const place=r.deeper+1;
+  return place+(place===1?'st':place===2?'nd':place===3?'rd':'th')+' of '+(r.others+1)+' divers so far today';
+}
+function showStanding(text){const el=$('rRank');el.hidden=!text;setText('rRank',text||'')}
+// ---- every answer to one prompt: what people say first, in said order with its place, then the rest, best known
+// first and then by name; yours marked, tier and points as this dive scored them, a search box (100 at a time)
+const AL={p:null,mine:'',shown:100,of:null,src:null,ord:null};
 function openAnswers(pi,mine){
   const p=P[pi];if(!p)return;AL.p=p;AL.mine=mine;AL.shown=100;
   $('alQ').textContent=p.q;$('alFind').value='';$('answers').hidden=false;
-  loadExt(p.L).then(()=>{if(AL.p===p)renderAnswers()});renderAnswers();
+  const again=()=>{if(AL.p===p)renderAnswers()};
+  renderAnswers();loadExt(p.L).then(()=>{again();return extFull(p.L)}).then(again); // again when the big file is in, and when all of it is
   focusInput($('alFind'));
+}
+function answerOrder(p){ // worked out once per prompt, and again when its list changes (entriesOf then hands back a new array)
+  const ents=entriesOf(p);if(AL.of===p&&AL.src===ents&&AL.ord)return AL.ord;
+  const sd=said(p),on=new Set(sd);
+  AL.of=p;AL.src=ents;AL.ord=sd.concat(ents.filter(e=>!on.has(e)).sort((a,b)=>(b.fm-a.fm)||(a.n<b.n?-1:a.n>b.n?1:0)));
+  return AL.ord;
 }
 function renderAnswers(){
   const p=AL.p;if(!p)return;const q=norm($('alFind').value);
-  const ents=entriesOf(p).slice().sort((a,b)=>(b.fm-a.fm)||(b.w-a.w));
+  const ents=answerOrder(p);
   const hits=q?ents.filter(e=>e.al.some(a=>a.indexOf(q)>=0)):ents;
   const ol=$('alList');ol.textContent='';
-  for(const e of hits.slice(0,AL.shown)){const li=document.createElement('li');const R=rarityOf(p,e),t=tierOf(R);
-    const a=document.createElement('span');a.className='a';a.textContent=e.raw;const tg=document.createElement('span');tg.className='tg';tg.textContent=TR(t.n);tg.style.color=t.c;const pt=document.createElement('span');pt.className='p';pt.textContent=pointsFor(R);
-    if(e.n===AL.mine)li.className='me';li.append(a,tg,pt);ol.appendChild(li)}
+  for(const e of hits.slice(0,AL.shown)){const li=document.createElement('li');const ri=rankInfo(p,e,D.seed),t=tierOf(ri.R);
+    const rk=document.createElement('span');rk.className='rk';rk.textContent=ri.pos?'#'+fmtN(ri.pos):'';
+    const a=document.createElement('span');a.className='a';a.textContent=e.raw;const tg=document.createElement('span');tg.className='tg';tg.textContent=TR(t.n);tg.style.color=t.c;const pt=document.createElement('span');pt.className='p';pt.textContent=pointsFor(ri.R);
+    if(e.n===AL.mine)li.className='me';li.append(rk,a,tg,pt);ol.appendChild(li)}
   $('alCount').textContent=(q?TR('{a} of {b} answers',{a:fmtN(hits.length),b:fmtN(ents.length)}):TR('{b} answers',{b:fmtN(ents.length)}))+(hits.length>AL.shown?' · '+TR('showing {n}',{n:fmtN(AL.shown)}):'');
   $('alMore').hidden=hits.length<=AL.shown;
 }
@@ -1611,6 +2101,8 @@ function renderPast(){
 // Today's answers travel through rooms/dw-daily-<day>/players/<uid>: n, c, x, z, h, ts (the shared rules
 // expect those) plus a: the diver's answers for the eight prompts, in order, separated by ';'. Nodes stay
 // for the day (no onDisconnect), which is what lets everyone count them.
+// A diver's stored answer (an answer's first spelling) -> its entry in the prompt, or null
+function slotEntry(p,slot){const n=norm(slot);return n?byN(p).get(n)||mapOf(p).get(n)||null:null}
 const Daily={ref:null,ok:false,day:'',total:0,
   async connect(day){
     this.day=day;this.ok=false;this.total=0;
@@ -1624,13 +2116,31 @@ const Daily={ref:null,ok:false,day:'',total:0,
   },
   // Count what everyone answered for prompt i: {k: divers who said `ans` (you included), n: divers who answered it, rare: text}
   async counts(i,ans){
-    const p=P[D.picks[i]],m=mapOf(p),tally=new Map();let n=0,players=0;
+    const p=P[D.picks[i]],tally=new Map();let n=0,players=0;
     const snap=await Net.db.ref('rooms/'+PREFIX+'-daily-'+this.day+'/players').once('value');
-    snap.forEach(ch=>{if(ch.key===Net.uid)return;const v=ch.val();if(!v||typeof v.a!=='string')return;players++;const slot=v.a.split(';')[i];if(!slot)return;const e=byN(p).get(norm(slot).slice(0,40))||m.get(norm(slot).slice(0,40));if(!e)return;n++;tally.set(e.n,(tally.get(e.n)||0)+1)});
+    snap.forEach(ch=>{if(ch.key===Net.uid)return;const v=ch.val();if(!v||typeof v.a!=='string')return;players++;const slot=v.a.split(';')[i];if(!slot)return;const e=slotEntry(p,slot);if(!e)return;n++;tally.set(e.n,(tally.get(e.n)||0)+1)});
     this.total=players+1;
     const k=(ans?tally.get(ans)||0:0)+1;n+=1;
     let rare='';if(tally.size>1){let best=null,bc=1e9;for(const [key,c] of tally){const e=byN(p).get(key);const w=e?e.w:3;if(c<bc||(c===bc&&best&&w<best.w)){bc=c;best=e}}if(best&&best.n!==ans)rare='Rarest so far today: '+best.raw+' ('+bc+(bc===1?' diver':' divers')+')'}
     return{k,n,rare};
+  },
+  // Where this dive stands among today's divers, for the results screen. Reads the day's nodes once (finishDive
+  // calls this just before disconnect), keeps only the divers with all eight answers, and scores each of them and
+  // this dive with the same rule and seed. Resolves {others, deeper, shallower}, or null when nobody else has
+  // finished or one of the eight lists didn't load in full (their deep answers couldn't be read). Display only:
+  // nothing is written, saved or added to the score.
+  async standing(){
+    const picks=D.picks.slice(),mine=D.ans.slice(),seed=D.seed,rows=[];
+    if(mine.length!==PROMPTS_PER_DIVE)return null;
+    const snap=await withTimeout(Net.db.ref('rooms/'+PREFIX+'-daily-'+this.day+'/players').once('value'),6000,'slow');
+    snap.forEach(ch=>{if(ch.key===Net.uid)return;const v=ch.val();if(!v||typeof v.a!=='string')return;const a=v.a.split(';');if(a.length===PROMPTS_PER_DIVE)rows.push(a)});
+    if(!rows.length)return null;
+    const full=await Promise.all(picks.map(pi=>{const L=P[pi].L;return !extIndex()[L]||(!extGaveUp.has(L)&&extFull(L))}));
+    if(full.some(ok=>!ok))return null;
+    const depth=a=>depthOf(a.reduce((t,slot,i)=>t+score(P[picks[i]],slotEntry(P[picks[i]],slot),seed),0));
+    const me=depth(mine);let deeper=0,shallower=0;
+    for(const a of rows){const d=depth(a);if(d>me)deeper++;else if(d<me)shallower++}
+    return{others:rows.length,deeper,shallower};
   },
   disconnect(){this.ref=null;this.ok=false}
 };
@@ -1989,6 +2499,12 @@ function sendBrawl(){
   const rs=B.rs;if(!rs||rs.ph!=='round'||!rs.pr||B.myAns)return;
   if(rs.pl.indexOf(Net.uid)<0||rs.out.indexOf(Net.uid)>=0)return;
   const inp=$('bAns'),raw=inp.value,e=check(makePrompt(rs.pr),raw);
+  if(!e&&raw.trim()&&tailPending(rs.pr.L)){
+    // the rest of the list is still loading: nothing is refused yet and the box stays open; send it by itself if it turns up
+    $('bHint').className='hint wait';$('bHint').textContent=TR('Checking the deep answers…');
+    extFull(rs.pr.L).then(()=>{const r=B.rs;if(r&&r.id===rs.id&&r.rn===rs.rn&&r.ph==='round'&&!B.myAns&&$('bAns').value===raw&&$('bHint').className==='hint wait')sendBrawl()});
+    return;
+  }
   if(!e){if(raw.trim()){$('bcard').classList.remove('shake');void $('bcard').offsetWidth;$('bcard').classList.add('shake');$('bHint').className='hint bad';$('bHint').textContent=TR('"{a}" isn\'t on the list.',{a:raw.trim().slice(0,30)});inp.className='ans bad';Snd.bad()}return}
   B.myAns=norm(raw).slice(0,40);B.myAnsT=Net.now();inp.disabled=true;$('bSend').disabled=true;$('bHint').className='hint ok';$('bHint').textContent=TR('Sent: {a}. Waiting for the others…',{a:e.raw});Snd.plop();
   Net.upd({a:rs.id+'.'+rs.rn+'|'+B.myAns+'|'+B.myAnsT});
@@ -2148,7 +2664,11 @@ requestAnimationFrame(frame);
 
 // Test hook: only for automated browsers.
 if(navigator.webdriver)window.__dw={norm,check,nearMiss,oneOff,score,rarityOf,pointsFor,tierOf,ranksOf,fullEntries,loadExt,EXT,suggest,canon,coreCount,shareText,openAnswers,picksFor,randomPicks,dayKey,P,BANK,listEntries,entriesOf,mapOf,judge,cleanRS,onNode,applyRS,makePrompt,pickBrawlPrompt,safeRe,brawlCandidates,streakFrom,D,B,G,Net,Sea,Daily,store,startDive,submitDive,nextPrompt,joinBrawl,toMenu,zoneOf,depthOf,SQ,rematch,startMatch,
-  setDay(d){D.day=d},setToday(k){DAY_TEST=/^\d{8}$/.test(k)?k:''},setAir(ms){D.deadline=performance.now()+ms}};
+  rankInfo,said,known,extFull,gemPool,seafloorFind,tailPending,byN,dlev,foldA,absBand,sendBrawl,liveCheck,TIERS,CATS,RANK,MORE,DAILY_POOLS,
+  showcase,deepestR,shownBest,standingText,showStanding,slotEntry,answerOrder,finishDive,showResultsOfToday,extGaveUp,RULES_FROM,
+  setDay(d){D.day=d},setToday(k){DAY_TEST=/^\d{8}$/.test(k)?k:''},setAir(ms){D.deadline=performance.now()+ms},
+  // setSeed: the dive's seed (which gem is the Seafloor find); setPools: swap the Daily eras, [['YYYYMMDD',[prompt indices]],…]
+  setSeed(s){return D.seed=setSeed(s)},setPools(a){DAILY_POOLS.length=0;for(const x of a||[])DAILY_POOLS.push(x);return DAILY_POOLS}};
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="deepword" defer></script>

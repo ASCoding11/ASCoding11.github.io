@@ -1,0 +1,291 @@
+list: playgroundgames
+# Curated answers for the list "playgroundgames" (bank file l-playgroundgames.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   607 | Name a playground game
+# One answer per line, in any spelling the list accepts (node tools/curate.js show playgroundgames prints them).
+# Then: node tools/curate.js check playgroundgames
+#
+# A subjective list with no data behind it: it only knows what somebody typed in by hand. What counts: a game
+# children play at break or recess, in the school yard, the park or the street: chasing and hiding games, ball
+# games played against a wall or in a square, rope and hand games, singing circle games, sports-day races, and
+# the pick-up sports kids play at break (soccer, basketball, netball). The hand-written list also takes the
+# playground itself (monkey bars, swings, slide, seesaw, sandbox): they are not games, but people type them, so
+# they sit on the said list (50-70) instead of paying 90 like a real find; no more equipment is added (merry-go-round,
+# zip line). A kind of a game is a spelling of it (sharks and minnows and bullrush are British bulldog; grandmother's
+# footsteps is red light green light; elastics and Chinese jump rope are French skipping; fivestones is jacks).
+# Left out on purpose: cowboys and indians (a name schools no longer use), games with crude or violent names (butts
+# up, bloody knuckles, murder ball, mercy), pranks (knock down ginger, ding dong ditch), party and classroom games
+# that are not played outside (pass the parcel, musical statues, sleeping lions, charades, hangman, four corners,
+# silent ball), pencil games (tic tac toe), and activities that are not games (kites, bubbles, cartwheels).
+# "catch" means throwing a ball back and forth in the US, so it is its own answer here, not a spelling of tag.
+
+[said]
+# Tag by a distance (tig, it, chase and tiggy are spellings of it), then the two every child knows by name.
+tag
+hide and seek
+hopscotch
+--- 3
+four square
+dodgeball
+kickball
+red rover
+freeze tag
+duck duck goose
+jump rope
+--- 10
+tetherball
+red light green light
+british bulldog
+capture the flag
+simon says
+monkey bars
+the floor is lava
+whats the time mr wolf
+wall ball
+gaga ball
+piggy in the middle
+cops and robbers
+manhunt
+hula hoop
+double dutch
+mother may i
+ring around the rosie
+handball
+soccer
+basketball
+--- 30
+# Said, but by fewer (70). From here the order no longer matters, only that every ordinary answer is on the list.
+swings
+follow the leader
+musical chairs
+hot potato
+tug of war
+rock paper scissors
+ghost in the graveyard
+sardines
+slide
+telephone
+knockout
+horse
+around the world
+king of the hill
+tv tag
+blob tag
+zombie tag
+octopus
+steal the bacon
+london bridge
+heads up seven up
+catch
+races
+relay race
+sack race
+three-legged race
+egg and spoon race
+wheelbarrow race
+obstacle course
+treasure hunt
+kiss chase
+ninja
+squid game
+marco polo
+grounders
+lava monster
+shadow tag
+flashlight tag
+ball tag
+cat and mouse
+hacky sack
+keepy uppy
+penalty shootout
+frisbee
+ultimate frisbee
+flag football
+touch football
+spikeball
+wiffle ball
+rounders
+cricket
+netball
+volleyball
+baseball
+softball
+street hockey
+snowball fight
+clapping games
+red hands
+thumb war
+i spy
+truth or dare
+limbo
+seesaw
+sandbox
+climbing frame
+parachute games
+make believe
+superheroes
+pogs
+yo-yo
+trading cards
+beyblades
+chalk drawing
+paper airplanes
+two square
+nine square
+prison ball
+pickle
+hokey pokey
+farmer in the dell
+
+[lure]
+# The old-fashioned picks a player reaches for to sound rare; lots of players do the same.
+marbles
+kick the can
+jacks
+leapfrog
+
+[gem]
+# Real, a few players in a hundred would think of them, and each has a story worth learning.
+# Horse chestnuts threaded on string, each player trying to smash the other's: a British autumn classic.
+conkers
+# A line of children holding hands runs and swings round, and the one at the end gets flung off.
+crack the whip
+# A loop of string passed between two pairs of hands, making a new shape each time.
+cats cradle
+# A ball thrown high while a number is called; that player catches it and shouts "Spud!" to freeze everyone.
+spud
+# Street baseball with a broom handle and a rubber ball, played in New York City streets.
+stickball
+# Jumping patterns over a long loop of elastic stretched around two players' ankles.
+french skipping
+# Blindfolded "it" tries to catch and name the other players.
+blind mans bluff
+# The Indian team chasing game where chasers sit in a row and take turns.
+kho kho
+
+[deep]
+
+[add]
+# Chasing and hiding games the hand-written list is missing.
+Catch|playing catch|play catch
+Kiss chase|kiss chasey|kiss catch
+Grounders
+Lava monster|hot lava monster
+Zombie tag|zombies|infection tag|virus tag
+Ninja|ninja game
+Marco Polo
+Squid game|ojingeo
+Blind man's bluff|blind mans buff|blind man's buff
+Kho kho|khokho
+Off-ground tag|off ground tig|off ground touch
+Flashlight tag|torch tag
+Ball tag
+Everybody's it|everyone's it
+Pac-Man tag|pacman tag
+Elbow tag
+Hospital tag|hospital tig
+Cat and mouse|cat and rat
+Fox and hounds|hare and hounds
+Ringolevio|ring a levio|ringalevio|relievio|relievo
+Johnny on the pony|johnny on a pony|buck buck
+Drop the handkerchief|drop the hanky|a tisket a tasket
+Tom Tiddler's ground|tom tiddlers ground
+Prisoner's base|prisoners base|prisoner base
+Tip-cat|tipcat|tip cat
+Queenie|queenie i o
+# Ball and street games.
+Five hundred|500
+Twenty-one|21|twenty one
+Three and in
+Stoop ball|stoopball
+Punchball|punch ball
+Skully|skelly|skelzies|skully caps
+Netball
+Volleyball
+Baseball
+Softball
+Street hockey|hockey
+Touch rugby|tag rugby
+French cricket
+Snowball fight|snowballs
+# Hand games, singing circle games and old toys.
+Red hands|slaps|slap hands|hot hands
+Hokey pokey|hokey cokey
+Here we go round the mulberry bush|mulberry bush
+Spinning tops|spinning top|whip and top|tops|trompo
+Hoop rolling|hoop and stick|hoop trundling
+# Traditional games from around the world that children play at school.
+Kabaddi
+Gilli danda|gulli danda|gully danda
+Seven stones|lagori|pithu|pitthu
+Patintero
+Tumbang preso
+Luksong tinik
+Ddakji|ttakji
+Jianzi|jegichagi|shuttlecock kicking|da cau
+Kagome kagome
+La vibora de la mar
+Dona blanca
+# More names for answers the list has, including the British, Australian and Spanish names.
+tag|tiggy|chasey|chasings|tag you're it|you're it|la traes|las traes|pilla pilla|la mancha
+hide and seek|hide and seek tag|escondidas|las escondidas|escondite
+hopscotch|potsy|rayuela|avioncito|piko
+marbles|canicas
+jacks|fivestones|five stones|knucklebones|jackstones|matatena|gonggi
+red light green light|green light red light|sly fox|grandmother's footsteps|grannys footsteps|daruma san ga koronda|mugunghwa|red light green light 1 2 3
+whats the time mr wolf|whats the time mister wolf|what time is it mister wolf|mr wolf|mister wolf|mr fox|whats the time mr fox
+british bulldog|bullrush|bull rush
+piggy in the middle|pig in the middle
+the floor is lava|hot lava|floor is lava|lava
+freeze tag|freeze
+duck duck goose|duck duck duck goose
+red rover|red rover red rover
+cops and robbers|jailbreak|jail break
+make believe|playing house|pretend|role play|mums and dads
+jump rope|skip rope
+french skipping|elastico
+spikeball|roundnet
+hacky sack|footbag
+keepy uppy|keepie uppie
+ultimate frisbee|ultimate
+pickle|running bases|hotbox
+two square|2 square
+nine square|nine square in the air|9 square in the air
+gaga ball|gaga pit
+kerby|curb ball
+telephone|broken telephone
+rock paper scissors|roshambo|rochambeau|scissors paper stone|paper scissors rock|rock paper scissors shoot
+clapping games|hand clapping games|hand clapping|clapping|hand games|pat a cake|stella ella ola|down down baby
+cats cradle|string games
+dodgeball|bombardment
+pogs|tazos
+octopus|octopus tag
+toilet tag|flush tag
+heads up seven up|heads up 7 up|7 up|seven up
+i spy|eye spy
+capture the flag|steal the flag
+king of the hill|king of the castle|king of the mountain
+thumb war|thumb wrestling
+sack race|potato sack race
+egg and spoon race|egg and spoon
+wheelbarrow race|wheelbarrow
+hide the object|hot and cold
+fishy fishy cross my ocean|fishy fishy
+in and out the dusty bluebells|dusty bluebells
+chalk drawing|chalk
+
+[drop]
+# "catch" was a spelling of tag; in the US it means throwing a ball back and forth, so it is its own answer above.
+tag|catch
+
+[show]
+whats the time mr wolf|What's the time, Mr Wolf?
+cats cradle|Cat's cradle
+mother may i|Mother, may I?
+i spy|I spy
+british bulldog|British bulldog
+french skipping|French skipping (elastics)
+simon says|Simon says
+london bridge|London Bridge is falling down
+heads up seven up|Heads up, seven up
+the floor is lava|The floor is lava

@@ -1,0 +1,117 @@
+prompt: 678 | Name a boy's name that ends in N
+# List "boynames", filter n$. A line must pass the filter as it is written ("puma" under "starts with P", even
+# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# Short forms that end in N count as the name they are short for (Dan is Daniel, Ken is Kenneth), so they are placed
+# by the short form. Only one spelling of a name is written here (Sean, not Shawn; Brian, not Bryan).
+
+[said]
+# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+john
+ryan
+ethan
+--- 3
+nathan
+jason
+brandon
+kevin
+justin
+aiden
+benjamin
+--- 10
+logan
+mason
+dylan
+evan
+owen
+jonathan
+austin
+jordan
+aaron
+brian
+sean
+christian
+dan
+jackson
+ian
+cameron
+steven
+sebastian
+jayden
+julian
+--- 30
+adrian
+landon
+gavin
+colin
+devin
+calvin
+hayden
+carson
+brayden
+tristan
+simon
+juan
+finn
+martin
+ivan
+damian
+colton
+easton
+hudson
+lincoln
+nolan
+grayson
+jaxon
+ken
+don
+ron
+stan
+len
+alan
+glenn
+declan
+ronan
+rowan
+brendan
+keegan
+jalen
+kieran
+dean
+darren
+warren
+damon
+caden
+quentin
+byron
+reuben
+stefan
+anton
+killian
+brennan
+camden
+holden
+griffin
+orion
+solomon
+samson
+gideon
+napoleon
+
+[lure]
+
+[deep]
+# Hand-written answers that are deep in this prompt (see the list file).
+
+[gem]
+# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Names ending in N that a few players would find: a saint's day in Shakespeare, an Irish and a Scottish name, a
+# German one, two Roman ones (Octavian was the first emperor's name), a Narnia prince and the wizard of the Arthur
+# stories.
+crispin
+eamon
+florian
+lucian
+caspian
+octavian
+merlin
+lachlan

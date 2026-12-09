@@ -1,0 +1,282 @@
+list: flags_red
+# Curated answers for the list "flags_red" (bank file l-flags_red.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   41 | Name a country whose flag has red on it
+# One answer per line, in any spelling the list accepts (node tools/curate.js show flags_red prints them).
+# Then: node tools/curate.js check flags_red
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# A mostly American crowd starts with its own flag, then the three famous red ones, then the countries everybody
+# knows (most flags have red, so a guess is usually right). After 30: every well-known country whose flag has red.
+# The small and far-away ones are left off on purpose: they are the deep end.
+# Iceland is left off on purpose too: on the said list, a typed "Ireland" (green, white and orange: no red) was
+# read as a slip for Iceland and counted.
+united states
+china
+canada
+--- 3
+japan
+united kingdom
+france
+russia
+mexico
+germany
+italy
+--- 10
+england
+switzerland
+spain
+turkey
+poland
+vietnam
+north korea
+south korea
+australia
+denmark
+netherlands
+austria
+norway
+indonesia
+cuba
+chile
+peru
+soviet union
+egypt
+thailand
+--- 30
+portugal
+belgium
+singapore
+philippines
+puerto rico
+new zealand
+colombia
+czech republic
+iran
+hong kong
+venezuela
+taiwan
+croatia
+iraq
+morocco
+hungary
+albania
+wales
+tunisia
+serbia
+malaysia
+south africa
+uae
+kenya
+georgia
+lebanon
+syria
+bulgaria
+romania
+ghana
+cambodia
+ethiopia
+jordan
+bangladesh
+costa rica
+dominican republic
+panama
+haiti
+ecuador
+bolivia
+paraguay
+luxembourg
+slovakia
+qatar
+slovenia
+lithuania
+latvia
+belarus
+malta
+montenegro
+north macedonia
+laos
+myanmar
+algeria
+libya
+sudan
+kuwait
+yemen
+bahrain
+zimbabwe
+uganda
+cameroon
+senegal
+sri lanka
+mongolia
+madagascar
+armenia
+afghanistan
+azerbaijan
+oman
+angola
+zambia
+mali
+trinidad and tobago
+liberia
+fiji
+uzbekistan
+palestine
+samoa
+papua new guinea
+yugoslavia
+maldives
+czechoslovakia
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# Nepal (the flag that is not a rectangle) and Monaco (the one that looks like Indonesia's) are everybody's
+# favourite bits of flag trivia.
+nepal
+monaco
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Mozambique (the only flag with a modern rifle on it), Kiribati (a frigatebird over a rising sun, on red),
+# Liechtenstein (it added a crown after finding at the 1936 Olympics that Haiti had the same flag), Kyrgyzstan (a sun
+# on red), Turkmenistan (a red stripe of carpet patterns), Tonga, Vanuatu, Burkina Faso.
+mozambique
+kiribati
+liechtenstein
+kyrgyzstan
+turkmenistan
+tonga
+vanuatu
+burkina faso
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# The list had 98 countries; these are the others whose flag has red (each one checked against the flag: a red
+# stripe, field, triangle, star or emblem, or the Union Jack in the corner).
+Germany|deutschland|west germany
+Iran|persia
+Colombia|columbia
+Venezuela
+Ecuador|equador
+Bolivia
+Ethiopia
+Bangladesh
+Lebanon
+Bulgaria
+Armenia
+Azerbaijan
+Andorra
+Angola
+Antigua and Barbuda|antigua
+Belize
+Brunei
+Burundi
+Cape Verde|cabo verde
+Central African Republic|car
+Chad
+Comoros
+Republic of the Congo|congo|congo brazzaville|republic of congo
+Democratic Republic of the Congo|dr congo|drc|congo kinshasa|democratic republic of congo|congo drc|d r congo
+Djibouti
+Dominica
+Equatorial Guinea
+Eritrea
+Eswatini|swaziland
+Gambia
+Grenada
+Guinea-Bissau
+Guyana
+Kiribati
+Liberia
+Liechtenstein|lichtenstein|liechenstein|lichenstein|leichtenstein
+Madagascar
+Maldives|maldive islands
+Mauritania
+Mauritius
+Moldova
+Mongolia
+Namibia
+Oman
+Palestine|state of palestine
+Saint Kitts and Nevis|st kitts and nevis|st kitts|saint kitts
+São Tomé and Príncipe|sao tome
+Seychelles|seychells|seychelle
+South Sudan
+Sri Lanka|ceylon
+Suriname|surinam
+Tajikistan|tajikstan|tadjikistan|tadzhikistan
+Timor-Leste|east timor|timor
+Turkmenistan|turkminestan|turkmenia|turkmenstan
+Tuvalu
+Uganda
+Uzbekistan
+Vanuatu
+Zambia
+# the flag most of the world still shows for it (black, red and green); the Taliban's own flag is white
+Afghanistan
+# the list already takes Hong Kong, Puerto Rico, Wales and the Isle of Man, so these count as well
+Greenland
+Northern Ireland
+Gibraltar
+Bermuda
+Guam
+Faroe Islands|faroes|faeroe islands
+Western Sahara
+Cayman Islands|caymans
+Aruba
+French Polynesia|tahiti
+American Samoa
+Cook Islands
+Jersey
+Guernsey
+Niue
+Anguilla
+Montserrat
+British Virgin Islands|bvi
+United States Virgin Islands|us virgin islands|u s virgin islands|usvi|virgin islands
+Falkland Islands|falklands|malvinas
+Turks and Caicos Islands|turks and caicos
+Pitcairn Islands|pitcairn
+Saint Helena|st helena
+New Caledonia
+Martinique
+Sint Maarten|st maarten
+Bonaire
+Åland|aland|aland islands
+# places that run themselves and fly their own flag, though few governments recognise them
+Somaliland
+Northern Cyprus|turkish republic of northern cyprus|trnc
+Abkhazia
+Transnistria
+South Ossetia
+# countries that are gone, whose flags everybody remembers
+Soviet Union|ussr|u s s r|soviet russia|soviets|cccp
+Yugoslavia
+Czechoslovakia
+East Germany|gdr|ddr
+South Vietnam
+Ottoman Empire|ottomans
+Serbia and Montenegro
+# other names
+united states|the states
+united kingdom|gb
+japan|nippon
+kyrgyzstan|kyrgistan|kirghizstan|kirgizstan|kyrgyz republic|kirghizia
+taiwan|republic of china|roc
+switzerland|swiss
+australia|austrlia
+thailand|siam
+vietnam|north vietnam
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

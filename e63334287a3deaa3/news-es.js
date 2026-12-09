@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: more right answers, fairer scores": "Deepword: más respuestas correctas y puntos más justos",
+    "Deepword": "Deepword",
+    "Far more right answers count now, niche ones included: small towns, rivers, wild animals, dishes, players and much more.": "Ahora cuentan muchas más respuestas correctas, también las poco conocidas: pueblos pequeños, ríos, animales salvajes, platos, jugadores y mucho más.",
+    "Every question scores the same way: the answers most people would say sit in the Shallows (10), rarer ones sink deeper, and answers hardly anyone says reach the Abyss (90).": "Todas las consignas puntúan igual: las respuestas que diría casi todo el mundo se quedan en los Bajíos (10), las más raras bajan más hondo y las que casi nadie dice llegan al Abismo (90).",
+    "Some questions have a Seafloor find: one rare answer that is worth 100 that day.": "Algunas consignas tienen un hallazgo del Lecho marino: una respuesta rara que ese día vale 100.",
+    "On some questions, answers that only feel rare, because lots of divers reach for them, score 30 at most.": "En algunas consignas, las respuestas que solo parecen raras, porque muchos buzos las eligen, valen 30 como mucho.",
+    "An answer written another way still counts: spaces, hyphens, plurals, accents and British or American spellings.": "Una respuesta escrita de otra forma sigue contando: espacios, guiones, plurales, acentos y la ortografía británica o estadounidense.",
+    "Small typos in common answers are fixed for you, and a near miss on a rare answer gets a “Did you mean” button instead of a guess.": "Las erratas pequeñas en las respuestas comunes se corrigen solas, y si casi aciertas una respuesta rara te sale un botón de «¿Quisiste decir…?» en vez de una suposición.",
+    "Your results show how many of today's divers you went deeper than, and your best depth starts again on the new scale.": "Tus resultados muestran a cuántos buzos de hoy has superado en profundidad, y tu mejor profundidad vuelve a empezar con la nueva escala.",
     "Odd One Out: walls stay solid": "Odd One Out: las paredes ya no se atraviesan",
     "Odd One Out": "Odd One Out",
     "Fix": "Arreglo",

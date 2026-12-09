@@ -1,0 +1,186 @@
+list: africa
+# Curated answers for the list "africa" (bank file l-africa.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   0 | Name a country in Africa
+# One answer per line, in any spelling the list accepts (node tools/curate.js show africa prints them).
+# Then: node tools/curate.js check africa
+#
+# A closed set: the 54 countries (and Somaliland, which the data brings). 44 are on the said list and one is a
+# lure. The nine that people genuinely almost never say are left off it, so they are the Abyss: Mauritania,
+# Burundi, the Central African Republic, the Republic of the Congo, Cape Verde, Guinea-Bissau and the three gems.
+# (They are hand-written with weight 1 or 2, so they are deep without a [deep] line.)
+
+[said]
+# The three that nearly everybody starts with.
+egypt
+south africa
+nigeria
+--- 3
+# Safari, school and the film: the rest of the countries a child can name.
+kenya
+ethiopia
+ghana
+morocco
+madagascar
+uganda
+congo
+--- 10
+# Known from the news and from maps. Chad and Niger get typed for the name alone; Burkina Faso and Lesotho are
+# the "clever" picks, said more than their size suggests, so they sit here and not lower down.
+zimbabwe
+somalia
+libya
+sudan
+algeria
+tanzania
+chad
+rwanda
+mali
+cameroon
+niger
+senegal
+tunisia
+angola
+zambia
+burkina faso
+botswana
+mozambique
+lesotho
+namibia
+--- 30
+# Everybody has heard of these, but few think of them in 30 seconds.
+liberia
+sierra leone
+ivory coast
+south sudan
+togo
+gambia
+gabon
+malawi
+eritrea
+guinea
+benin
+eswatini
+seychelles
+mauritius
+
+[lure]
+# The one everybody saves up as their rare answer.
+djibouti
+
+[gem]
+# Three of the nine deep ones that are fun to land on: two island countries people forget are African, and the
+# only Spanish-speaking country on the continent.
+comoros
+sao tome and principe
+equatorial guinea
+
+[deep]
+# Nothing to list: the deep ones have weight 1 or 2 already.
+
+[add]
+# Short forms and nicknames.
+south africa|sa|mzansi|suid afrika|sudafrica
+zimbabwe|zim
+congo|congo drc|droc|rdc|belgian congo|republica democratica del congo
+south sudan|s sudan|sudan del sur
+sao tome and principe|stp|sao tome e principe|santo tome y principe|sao tome principe
+central african republic|central african rep|central africa republic|republica centroafricana|centrafrique
+# A spelling the typo guesser cannot settle (Gana is too short to put right unasked). Not "nigera": it is one
+# letter from both Nigeria and Niger, so the game offers both as buttons and the player picks.
+ghana|gana|gold coast
+# Names from before independence, which people still know.
+ethiopia|abyssinia|etiopia
+tanzania|tanganyika
+zambia|northern rhodesia
+botswana|bechuanaland|botsuana
+namibia|south west africa|southwest africa
+burkina faso|upper volta
+lesotho|basutoland
+malawi|nyasaland
+benin|dahomey
+# Spanish, French and German names.
+egypt|egipto
+morocco|marruecos
+algeria|argelia
+tunisia|tunez
+kenya|kenia
+libya|libia
+chad|tchad
+cameroon|kamerun|camerun
+ivory coast|costa de marfil
+djibouti|yibuti
+mauritius|mauricio
+eswatini|kingdom of eswatini|suazilandia|esuatini
+# The deep answers get no typo guessing, so their usual misspellings are written out.
+equatorial guinea|guinea ecuatorial|equitorial guinea|ecuatorial guinea|equatorial guinee
+comoros|comoro islands|comoros islands|comores|comoras|comoro
+guinea bissau|guinee bissau|guinea bisau|guine bissau|guinea bissao
+cape verde|cape verd|cap vert|capo verde
+mauritania|maurtania|mauratania|mauritiana
+burundi|burandi
+
+[drop]
+# No answer is dropped. Somaliland stays because the list "countries" accepts it too; see [show].
+# A stray code from the data (it is Guam's, not Chad's).
+chad|gum
+
+[show]
+# The hand-written names are all lower case; a country is shown with its capitals.
+egypt|Egypt
+south africa|South Africa
+nigeria|Nigeria
+kenya|Kenya
+ethiopia|Ethiopia
+ghana|Ghana
+morocco|Morocco
+madagascar|Madagascar
+uganda|Uganda
+# "Congo" on its own is read as the bigger of the two, and the shown names keep the two apart.
+congo|DR Congo
+republic of the congo|Republic of the Congo
+zimbabwe|Zimbabwe
+somalia|Somalia
+libya|Libya
+sudan|Sudan
+algeria|Algeria
+tanzania|Tanzania
+chad|Chad
+rwanda|Rwanda
+mali|Mali
+cameroon|Cameroon
+niger|Niger
+senegal|Senegal
+tunisia|Tunisia
+angola|Angola
+zambia|Zambia
+burkina faso|Burkina Faso
+botswana|Botswana
+mozambique|Mozambique
+lesotho|Lesotho
+namibia|Namibia
+liberia|Liberia
+sierra leone|Sierra Leone
+ivory coast|Ivory Coast
+south sudan|South Sudan
+togo|Togo
+gambia|Gambia
+gabon|Gabon
+malawi|Malawi
+eritrea|Eritrea
+guinea|Guinea
+benin|Benin
+eswatini|Eswatini
+seychelles|Seychelles
+mauritius|Mauritius
+djibouti|Djibouti
+mauritania|Mauritania
+burundi|Burundi
+central african republic|Central African Republic
+equatorial guinea|Equatorial Guinea
+cape verde|Cape Verde
+guinea bissau|Guinea-Bissau
+comoros|Comoros
+sao tome and principe|São Tomé and Príncipe
+# Not a member of the United Nations: accepted, and labelled for what it is.
+somaliland|Somaliland (self-declared)

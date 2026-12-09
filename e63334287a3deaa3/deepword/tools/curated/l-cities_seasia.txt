@@ -1,0 +1,492 @@
+list: cities_seasia
+# Curated answers for the list "cities_seasia" (bank file l-cities_seasia.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   335 | Name a city in Southeast Asia
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_seasia prints them).
+# Then: node tools/curate.js check cities_seasia
+
+[said]
+# A mostly American and British crowd with 30 seconds: Bangkok far ahead, then the city-state, then the capitals
+# people know from the news, the Vietnam War, family and holidays. "Bali" is read as Denpasar and "Saigon" as
+# Ho Chi Minh City, which is why those two sit as high as they do.
+bangkok
+singapore
+manila
+--- 3
+hanoi
+ho chi minh city
+jakarta
+kuala lumpur
+bali
+phuket
+phnom penh
+--- 10
+chiang mai
+cebu
+yangon
+da nang
+siem reap
+pattaya
+quezon city
+davao
+mandalay
+penang
+hue
+hoi an
+nha trang
+krabi
+luang prabang
+makati
+malacca
+surabaya
+haiphong
+yogyakarta
+--- 30
+# From here on every answer scores 70: the holiday towns, the second cities, the cave rescue, and what players
+# with family in the Philippines, Vietnam, Thailand, Malaysia or Indonesia say.
+chiang rai
+ha long
+koh samui
+bandung
+johor bahru
+baguio
+ayutthaya
+putrajaya
+kota kinabalu
+dili
+medan
+ubud
+kuta
+sapa
+dalat
+hua hin
+sihanoukville
+battambang
+bagan
+can tho
+vung tau
+phu quoc
+bien hoa
+iloilo
+zamboanga
+taguig
+pasig
+cagayan de oro
+bacolod
+caloocan
+tagaytay
+puerto princesa
+angeles city
+metro manila
+pasay
+general santos
+dumaguete
+tacloban
+olongapo
+batangas
+antipolo
+mandaluyong
+marikina
+las pinas
+paranaque
+muntinlupa
+legazpi
+semarang
+makassar
+palembang
+ipoh
+
+[lure]
+# The small capitals that quiz-minded players reach for because they feel rare.
+naypyidaw
+bandar seri begawan
+vientiane
+
+[gem]
+# Deep, real and fun to land on: a famous battle, the bridge on the River Kwai, Thailand's first capital, the
+# 2004 tsunami, a pepper, a Spanish colonial town, the city of cat statues, and Kipling's "old Moulmein Pagoda".
+dien bien phu
+kanchanaburi
+sukhothai
+banda aceh
+kampot
+vigan
+kuching
+mawlamyine
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# --- other names for answers the list has
+bangkok|krung thep maha nakhon
+singapore|singapura|singapur
+# Sembawang is a town inside Singapore (its data answer is dropped below with Singapore's other estates); without this
+# line the game guesses it as Semarang, in Indonesia.
+singapore|sembawang
+manila|manila city|maynila
+jakarta|djakarta
+hanoi|hanoi city
+ho chi minh city|hcm
+# The game drops the letter Đ when it reads a typed answer, so "Đà Nẵng" arrives as "a nang": these two lines
+# catch the Vietnamese spelling.
+da nang|Đà Nẵng
+dien bien phu|Điện Biên Phủ|dien bien
+chiang mai|chang mai|chiang mai city
+siem reap|siem riep|seam reap
+phuket|phuket city
+pattaya|pattaya city
+penang|pulau pinang
+quezon city|qc
+johor bahru|johor baru|johore bahru
+yogyakarta|yogya
+ayutthaya|ayuthaya|ayuthia|ayudhya
+hue|hue city
+ha long|ha long city
+can tho|can tho city
+ko samui|koh samui|samui
+kota kinabalu|kk
+petaling jaya|pj
+makassar|ujung pandang|ujungpandang
+bagan|pagan
+vientiane|viangchan
+bandar seri begawan|bsb|bandar sri begawan
+nusantara|ibu kota nusantara|ikn
+magway|magwe
+keng tung|kyaingtong
+cukai|kemaman
+cagayan de oro|cdo
+zamboanga|zamboanga city
+puerto princesa|puerto princesa city
+dumaguete|dumaguete city
+tacloban|tacloban city
+olongapo|olongapo city
+naga|naga city
+tagbilaran city|tagbilaran
+marawi city|marawi
+ozamiz city|ozamiz
+batac city|batac
+nia valencia|valencia
+city of isabela|isabela|isabela city
+masbate|masbate city
+munoz|science city of munoz|munoz city
+surigao|surigao city
+ormoc|ormoc city
+bayugan|bayugan city
+santiago|santiago city
+ilagan|ilagan city
+tabuk|tabuk city
+urdaneta|urdaneta city
+malolos|malolos city
+san jose|san jose city
+tayabas|tayabas city
+udon thani|udon|udorn|udorn thani
+ubon ratchathani|ubon
+si racha|sriracha
+hat yai|haad yai|had yai
+kota bharu|kota bahru|kota baru
+sukhothai|sukothai|sukhotai
+banda aceh|banda atjeh
+vigan|vigan city
+manado|menado
+tagaytay|tagaytay city
+pematangsiantar|siantar
+buon ma thuot|ban me thuot
+Đồng Xoài|dong xoai
+paoy paet|poipet
+muang phonsavan|phonsavan
+kampong cham|kompong cham
+kampong thom city|kompong thom
+kampong chhnang|kompong chhnang
+xam nua|xam neua
+taungoo|toungoo
+kawthoung|kawthaung
+pyin oo lwin|pyin u lwin
+san fernando|san fernando city
+# --- Thailand: provincial towns and resorts the data missed
+Mae Hong Son
+Mae Sai
+Chiang Saen
+Chiang Khong
+Nan
+Phayao
+Tak
+Trat
+Buriram|buri ram
+Yasothon
+Ranong
+Phang Nga|phangnga
+Uthai Thani
+Chai Nat|chainat
+Sing Buri|singburi
+Nakhon Nayok
+Sa Kaeo
+Pathum Thani
+Aranyaprathet
+Bueng Kan
+Patong
+Ao Nang
+# --- Laos
+Luang Namtha|louang namtha
+Huay Xai|houayxay|houayxai|huay xay
+Muang Xay|oudomxay|oudomxai|udomxai
+Attapeu
+Salavan|saravan
+Paksan|pakxan
+Phongsali|phongsaly
+Champasak
+Muang Sing
+# --- Cambodia
+Banlung|ban lung
+Svay Rieng
+Stung Treng|stoeng treng
+Pailin
+Sisophon|serei saophoan
+Sen Monorom|senmonorom
+# --- Vietnam
+Khe Sanh
+Quang Tri
+Phong Nha
+# --- Myanmar
+Loikaw
+Hakha
+Hsipaw
+Inwa|ava
+# --- Malaysia, Brunei, East Timor
+Butterworth
+Seberang Perai
+Mersing
+Kampar
+Port Klang|pelabuhan klang|port swettenham
+Skudai
+Gua Musang
+Yong Peng
+Alor Gajah
+Tampin
+Gemas
+Gopeng
+Parit Buntar
+Arau
+Padang Besar
+Gurun
+Kuala Pilah
+Kuala Lipis
+Nilai
+Kota Belud
+Papar
+Beaufort
+Ranau
+Lawas
+Kota Samarahan
+Tanah Rata
+Brinchang
+Seria
+Tutong
+Muara
+Bangar
+Baucau
+Maliana
+Suai
+Lospalos
+Viqueque
+Pante Macassar|oecusse|oecussi
+Aileu
+Liquiçá|liquica
+Manatuto
+Ermera
+Gleno
+# --- Indonesia
+Tomohon
+Tidore
+Sofifi
+Fakfak
+Gianyar
+Bangli
+Ketapang
+Brebes
+Kebumen
+Temanggung
+Wonogiri
+Ngawi
+Pacitan
+Trenggalek
+Bajawa
+Larantuka
+Kalabahi
+Saumlaki
+Jailolo
+Sanana
+Serui
+Agats
+Kaimana
+Bintuni
+Teminabuan
+Waisai
+Malinau
+Tanjung Redeb|berau
+Sangatta
+Tenggarong
+Penajam
+Tanah Grogot
+Pelaihari
+Buntok
+Kasongan
+Putussibau
+Sanggau
+Mempawah
+Sambas
+Muntok
+Muara Enim
+Kayuagung|kayu agung
+Sekayu
+Mukomuko|muko muko
+Muara Bungo
+Rengat
+Tembilahan
+Bengkalis
+Siak Sri Indrapura|siak
+Bagansiapiapi|bagan siapiapi
+Duri
+Tanjung Balai Karimun
+Ranai
+Lubuk Pakam
+Stabat
+Balige
+Takengon
+Sigli
+Kutacane
+Sinabang
+Calang
+Bulukumba
+Kolaka
+# --- Philippines
+Baler
+Silay
+San Carlos
+Bogo
+Lamitan
+Baybay|baybay city
+Guihulngan|guihulngan city
+Palayan|palayan city
+Tandag|tandag city
+Tangub|tangub city
+Cauayan|cauayan city
+Candon|candon city
+Maasin|maasin city
+Ligao|ligao city
+Trece Martires|trece martires city
+Boac
+Bongao
+Basco
+Bontoc
+Lagawe
+Puerto Galera
+Coron
+Sagada
+Banaue
+Iba
+Mamburao
+Romblon
+Odiongan
+San Jose de Buenavista
+Nabunturan
+Cabarroguis
+General Luna
+Dapa
+# Left out on purpose: islands and bays that are not cities (Boracay, Lombok, Langkawi, Siargao, Koh Phi Phi,
+# Halong Bay), districts of big cities (Cholon), and Bangko and El Salvador (a typo of Bangkok, and a country).
+
+[drop]
+# Spellings that read a different place or an ordinary word as one of these cities.
+dili|delhi|dilhi
+plaridel|panda
+labuhan deli|deli
+selong|balli
+ban khoan|golden triangle|zloty trojkat
+toli toli|baru
+pinamalayan|wawa
+kampung perak|perak
+kampung setia|setia
+sik|syed
+sungai siput|selatan
+toledo|dakbayan sa talisay
+taguig|santa ana|san joaquin
+zamboanga|burleigh school
+val dor|valley of gold|hua du cun
+watampone|bone
+bangued|banged
+dangkao|rung
+kalemyo|kale
+ca mau|camo
+consolacion|consolation
+# Small towns (not cities) named after famous places elsewhere: a player who types these means the famous one.
+mexico
+san francisco
+san antonio
+la paz
+# Not cities: parts of Singapore (the city itself is on the list), numbered districts of Ho Chi Minh City,
+# housing estates, a temple, and words that only mean "town centre" or "town".
+woodlands
+bedok new town
+ulu bedok
+jurong town
+jurong west
+jurong east
+yishun new town
+punggol
+choa chu kang new town
+ang mo kio new town
+bukit panjang new town
+kampong pasir ris
+sembawang estate
+queenstown estate
+bukit timah
+marine parade
+novena
+eunos
+keat hong village
+yew tee
+matilda estate
+quan muoi
+quan muoi mot
+quan sau
+quan ba
+quan bon
+quan nam
+vinhomes smart city
+vinhomes ocean park
+vinhomes times city
+commonwealth
+bel air
+elmina
+poblacion
+bandar
+taman greenwood
+taman universiti
+bandar country homes
+candi prambanan
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+ko samui|Koh Samui
+magugpo poblacion|Tagum
+kaysone phomvihane|Savannakhet
+muang phonsavan|Phonsavan
+paoy paet|Poipet
+khemarak phoumin|Koh Kong
+kampong thom city|Kampong Thom
+phrae province|Phrae
+cam pha mines|Cẩm Phả
+phong thanh|Cao Lãnh
+thanh pho ba ria|Bà Rịa
+thanh pho uong bi|Uông Bí
+nia valencia|Valencia
+city of isabela|Isabela City
+yawnghwe|Nyaungshwe
+jambi city|Jambi
+xam nua|Xam Neua
+temerluh|Temerloh
+keng tung|Kengtung
+cukai|Chukai
+papaya|General Tinio

@@ -13,7 +13,7 @@ const CACHE = path.join(__dirname, 'cache');
 // so a few runs can share the work. Titles saved as 0 (no data came back) are asked for again.
 const [SK, SN] = (process.env.PV_SLICE || '0/1').split('/').map(Number);
 const OUT = path.join(CACHE, SN > 1 ? 'pageviews-' + SK + '.json' : 'pageviews.json');
-const UA = 'DeepwordBankBuilder/1.0 (offline list build for a school-safe word game; one request at a time)';
+const UA = process.env.FETCH_UA || 'DeepwordBankBuilder/1.0 (offline list build for a school-safe word game; one request at a time)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const have = {};
 for (const f of fs.readdirSync(CACHE)) if (/^pageviews.*\.json$/.test(f)) { const d = JSON.parse(fs.readFileSync(path.join(CACHE, f), 'utf8')); for (const k in d) if (d[k] > 0 || !(k in have)) have[k] = d[k]; }

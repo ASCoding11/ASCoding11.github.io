@@ -1,0 +1,330 @@
+list: cities_spain
+# Curated answers for the list "cities_spain" (bank file l-cities_spain.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   339 | Name a city in Spain
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_spain prints them).
+# Then: node tools/curate.js check cities_spain
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# The crowd: mostly Americans (Spanish class, travel, football on TV and in video games), some British (holidays,
+# La Liga). Madrid and Barcelona take most of the answers between them; everything after is a long thin tail.
+Madrid
+Barcelona
+Seville
+--- 3
+Valencia
+Granada
+Malaga
+Ibiza
+Toledo
+Pamplona
+Bilbao
+--- 10
+Cordoba
+Zaragoza
+San Sebastian
+Marbella
+Salamanca
+Palma
+Alicante
+Cadiz
+Santiago de Compostela
+Segovia
+Benidorm
+Murcia
+Girona
+Santander
+# the Picasso painting is named after the town, and plenty of players know that
+Guernica
+Cartagena
+Las Palmas
+# the football towns that video-game players know
+Villarreal
+Valladolid
+Vigo
+--- 30
+# Known to plenty of players, said by few: football towns, holiday resorts, the cities of the school textbook.
+Oviedo
+A Coruna
+Santa Cruz de Tenerife
+Gijon
+Tarragona
+Almeria
+Burgos
+Leon
+Torremolinos
+Getafe
+Ronda
+Jerez
+Avila
+Merida
+Alcala de Henares
+Elche
+El Escorial
+Huelva
+Vitoria
+Magaluf
+Sitges
+Lloret de Mar
+Guadalajara
+Logrono
+Cuenca
+Salou
+Algeciras
+Caceres
+Badajoz
+Fuengirola
+Nerja
+Torrevieja
+Benalmadena
+Estepona
+Puerto Banus
+Leganes
+Eibar
+# British holiday names
+San Antonio
+Playa de las Americas
+Calpe
+Mijas
+Alcudia
+Los Cristianos
+Maspalomas
+Puerto del Carmen
+Denia
+Javea
+Altea
+Tossa de Mar
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: the picks that feel clever here (Pamplona, Ibiza, Toledo, Bilbao, San Sebastian) are said often enough
+# to sit in the said list's first places already.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The two Spanish cities on the African coast; Dali's home town; the windy southern tip; the town mayonnaise is
+# named after; the tomato-fight town; the treaty town of the history books; the town of the guitar concerto.
+Ceuta
+Melilla
+Figueres
+Tarifa
+Mahon
+Buñol
+Tordesillas
+Aranjuez
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to list: every answer of weight 3 or more is ranked above, and the quieter provincial capitals (Lugo,
+# Soria, Teruel, Zamora, Albacete, Jaen ...) have weight 1 or 2, so they are deep already.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# --- other names people use for answers the list has
+Barcelona|Barca|Barna|BCN
+Marbella|Marbs
+A Coruna|Corunna|La Corunna
+Palma|Palma de Majorca|Palma Majorca|Palma Mallorca
+Elche|Elx
+Gijon|Xixon
+Oviedo|Uvieu
+Figueres|Figueras
+# the city was in the data twice (Vitoria and Gasteiz, Hospitalet and L'Hospitalet de Llobregat): one answer each
+Vitoria|Gasteiz|Gasteiz Vitoria
+Hospitalet|L'Hospitalet de Llobregat|Hospitalet de Llobregat
+San Lorenzo de El Escorial|Escorial
+Torrejón de Ardoz|Torrejon
+Pozuelo de Alarcón|Pozuelo
+Rivas-Vaciamadrid|Rivas
+Boadilla del Monte|Boadilla
+Cornellà de Llobregat|Cornella
+Sant Boi de Llobregat|Sant Boi
+El Prat de Llobregat|El Prat
+Mollet del Vallès|Mollet
+Esplugues de Llobregat|Esplugues
+Sant Just Desvern|Sant Just
+Sant Quirze del Vallès|Sant Quirze
+Barberà del Vallès|Barbera
+Parets del Vallès|Parets
+Vilafranca del Penedès|Vilafranca
+Vilassar de Mar|Vilassar
+Talavera de la Reina|Talavera
+Alhaurín de la Torre|Alhaurin
+Estella-Lizarra|Estella|Lizarra
+Baiona|Bayona
+Vejer de la Frontera|Vejer
+# San An: what British clubbers call the Ibiza town
+Sant Antoni de Portmany|Sant Antoni|San An
+Santa Eulària des Riu|Santa Eularia|Santa Eulalia
+La Seu d'Urgell|Seo de Urgel|Seu d'Urgell|La Seu
+Castell-Platja d'Aro|Platja d'Aro|Playa de Aro
+Port d'Alcúdia|Puerto de Alcudia|Puerto Alcudia
+Ciutadella|Ciutadella de Menorca
+Mercadal|Es Mercadal
+Mogán|Puerto de Mogan
+Oropesa del Mar|Oropesa
+# "Orotava" was a spelling of Puerto de la Cruz (dropped below); it belongs to La Orotava
+La Orotava|Orotava
+# --- towns that had another town's name as a spelling (moved off it under [drop] below)
+Santiago del Teide|Santiago del Teyde
+San Sebastián de La Gomera
+Alcalà de Xivert|Alcala de Chivert|Alcala de Chisvert
+Alcalá del Río
+Tabernas
+Valdepeñas
+# --- towns the data left out (small, but places people visit and name)
+Cadaqués
+Peñíscola
+Albarracín
+Morella
+Besalú
+Pals
+L'Estartit|Estartit
+Valldemossa
+Deià|Deya
+Sant Josep de sa Talaia|Sant Josep
+Sant Francesc Xavier|San Francisco Javier
+Port d'Andratx|Puerto de Andratx|Puerto Andratx
+Fornells
+Frigiliana
+Grazalema
+Zahara de la Sierra|Zahara
+Zahara de los Atunes
+Pampaneira
+Capileira
+Trevélez
+Jabugo
+Matalascañas
+El Rocío
+Puerto Banús|Banus
+Sotogrande
+Guadalupe
+El Toboso
+Belmonte
+Alarcón
+Pastrana
+Guadalest|El Castell de Guadalest
+Moraira
+L'Albir|Albir|El Albir
+Petrer|Petrel
+Belchite
+Daroca
+Canfranc
+Sos del Rey Católico
+Aínsa
+Benasque
+Lerma
+Covarrubias
+Frías
+Sepúlveda
+Pedraza
+Medinaceli
+Atapuerca
+La Alberca
+Puebla de Sanabria
+Rueda
+Sahagún
+Buitrago del Lozoya|Buitrago
+Navacerrada
+Rascafría
+Medellín
+Puente la Reina
+Viana
+Ezcaray
+San Millán de la Cogolla
+Comillas
+Noja
+Potes
+Luarca
+Pravia
+Cabrales
+Getaria|Guetaria
+Mundaka|Mundaca
+Idiazábal
+Noia|Noya
+Pontedeume|Puentedeume
+Melide
+Portomarín
+Llívia
+Falset
+Portbou|Port Bou
+El Port de la Selva|Port de la Selva
+Camprodon
+L'Ametlla de Mar|Ametlla de Mar
+Los Cristianos
+Los Gigantes
+El Médano|Medano
+Caleta de Fuste
+Morro Jable
+Puerto Rico de Gran Canaria
+Boo de Piélagos
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Names that mean a country or territory to nearly everyone (the Spanish places are a small resort and a small
+# town; the resort comes back above under its full name):
+Puerto Rico
+Andorra
+# An island, not a town (Mallorca and Tenerife are not answers either):
+Formentera
+# Districts and neighbourhoods of a city, and a ruin:
+Ciudad Lineal
+Chamartín
+El Goloso
+El Pardo
+Santutxu
+Llefià
+Natahoyo
+Son Rapinya
+Tamaraceite
+Nazaret
+Barrio de Peral
+Barrio de la Concepción
+Madinat al-Zahra
+# The same city a second time (its spellings are added to the first one above):
+Gasteiz / Vitoria
+L'Hospitalet de Llobregat
+# A bare ordinary word for a village whose name is Boo de Piélagos (added back above under its full name):
+Boo
+# Spellings that are not what the town is called (parish saints, a joke renaming, another town's name):
+Laudio / Llodio|plaza
+Durango|tavira
+Moaña|san martin
+Fuentes de Andalucía|ucrania|ukraine
+Fene|san salvador
+Narón|san julian
+Puerto de la Cruz|orotava
+Culleredo|san esteban
+Nigrán|san felix
+Coristanco|san pelayo
+Mazo|el pueblo
+Mesia|san cristobal
+Yeste|este
+San Juan del Puerto|san juan
+# Other towns' names sitting on a bigger town (each comes back above as its own answer):
+Santiago de Compostela|santiago del teide|santiago del teyde
+San Sebastian|san sebastian de la gomera|la gomeros san sebastianas|san sebascjan deh la gamera
+Alcala de Henares|alcala de xivert|alcala de chisvert|alcala de chivert|alcala del rio
+Tavernes de la Valldigna|tabernas
+Valdepeñas de Jaén|valdepenas
+Vedra|santa eulalia
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+Vitoria|Vitoria-Gasteiz
+Hospitalet|L'Hospitalet de Llobregat
+Laudio / Llodio|Llodio
+Arrasate / Mondragón|Mondragón
+Agurain / Salvatierra|Agurain-Salvatierra
+Urduña / Orduña|Orduña
+Oion / Oyón|Oyón
+Tamarit de Llitera / Tamarite de Litera|Tamarite de Litera
+L'Entregu/El Entrego|El Entrego
+Santa Lucía|Santa Lucía de Tirajana
+Santillana|Santillana del Mar
+Mugia|Muxía
+Sama|Sama de Langreo

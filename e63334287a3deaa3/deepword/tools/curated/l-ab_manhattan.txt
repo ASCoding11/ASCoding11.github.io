@@ -1,0 +1,171 @@
+list: ab_manhattan
+# Curated answers for the list "ab_manhattan" (bank file l-ab_manhattan.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   833 | Name a neighborhood in Manhattan
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_manhattan prints them).
+# Then: node tools/curate.js check ab_manhattan
+
+[said]
+# Most of this crowd has never lived in New York: they know Harlem, Times Square and SoHo from films and songs, then
+# the names on every tourist map (Chinatown, Little Italy, the Upper East and West Sides, the Village). The run after
+# that is the names a New Yorker or a regular visitor types without thinking; the tail is what the city's own
+# players add.
+Harlem
+Times Square
+SoHo
+--- 3
+Chinatown
+Upper East Side
+Chelsea
+Greenwich Village
+Little Italy
+Upper West Side
+Midtown
+--- 10
+Tribeca
+Financial District
+Hell's Kitchen
+Lower East Side
+East Village
+West Village
+Lower Manhattan
+Washington Heights
+Hudson Yards
+Union Square
+Spanish Harlem
+Battery Park City
+Gramercy
+Murray Hill
+Flatiron
+Upper Manhattan
+Koreatown
+Theater District
+Garment District
+Morningside Heights
+--- 30
+# Said, but by few (70).
+Inwood
+Nolita
+NoHo
+Roosevelt Island
+Kips Bay
+Turtle Bay
+Midtown East
+Midtown West
+Marble Hill
+Yorkville
+Sutton Place
+Stuyvesant Town
+NoMad
+Herald Square
+Bowery
+South Street Seaport
+Hamilton Heights
+West Harlem
+West Side
+East Side
+Diamond District
+Hudson Heights
+Clinton
+
+[lure]
+# The two names that sound like a local's secret and are what every player who has been to New York reaches for.
+Meatpacking District
+Alphabet City
+
+[gem]
+# Real, deep and fun to land on: the 1920s mock-Tudor apartment enclave by the East River, the Harlem rowhouses still
+# signed "walk your horses", Harlem's jazz-age hilltop, the slum of history class and the film, the street where
+# American pop songs were written, and the Indian restaurants of Lexington Avenue.
+Tudor City
+Strivers' Row
+Sugar Hill
+Five Points
+Tin Pan Alley
+Curry Hill
+
+[deep]
+# Hand-written answers few in this crowd have heard of (90): the smaller pieces of the big neighborhoods.
+Lenox Hill
+Carnegie Hill
+Manhattanville
+Central Harlem
+Manhattan Valley
+Lincoln Square
+Rose Hill
+Peter Cooper Village
+Two Bridges
+Civic Center
+Hudson Square
+Fort George
+
+[add]
+# Shortened names, nicknames and the common slips, for answers the list has.
+Times Square|times sq|time square
+Chelsea|west chelsea
+# The list spells out the West Side with the city's name after it but not the East Side, so the guesser read
+# "Upper East Side Manhattan" as the West Side.
+Upper East Side|upper east|upper east side manhattan|upper east side new york city|upper east side nyc|upper east side new york
+Lower East Side|lower east
+Upper West Side|upper west
+Greenwich Village|greenwich
+# The street stands for the district in everyday speech ("he works on Wall Street").
+Financial District|wall street
+SoHo|south of houston
+NoHo|north of houston
+Nolita|north of little italy
+Tribeca|triangle below canal
+NoMad|north of madison square|north of madison square park
+Battery Park City|battery park
+Washington Heights|wash heights
+Morningside Heights|morningside
+Koreatown|little korea
+South Street Seaport|seaport district|south st seaport
+Union Square|union sq
+Herald Square|herald sq
+Lincoln Square|lincoln sq
+Hudson Square|hudson sq
+Stuyvesant Square|stuyvesant sq
+Midtown East|east midtown
+Midtown West|west midtown
+Beekman|beekman place
+Little Senegal|le petit senegal
+Curry Hill|little india
+Mount Morris|mount morris park|mt morris
+Five Points|5 points
+Fort George|ft george
+Hudson Heights|hudson hts
+Tenderloin|tenderloin district
+# Downtown and uptown are what New Yorkers call the two ends of the island.
+Lower Manhattan|downtown
+Upper Manhattan|uptown
+# Slips the guesser does not catch.
+Lenox Hill|lennox hill
+Manhattan Valley|manhatten valley
+Manhattanville|manhatanville
+Kleindeutschland|kleindeutchland
+Tin Pan Alley|tin pan ally
+Strivers' Row|striver row
+Audubon|audobon
+# Roosevelt Island's names before 1973.
+Roosevelt Island|welfare island|blackwells island
+# Neighborhoods the list was missing: the west side of Harlem, the blocks south of Washington Square, the southern
+# half of Midtown, and the small enclaves (Brazilian, Spanish, Japanese, Fuzhounese) a New Yorker knows by name.
+West Harlem
+South Village
+Midtown South
+Little Brazil
+Little Spain
+Little Tokyo
+Little Fuzhou
+# Gone, but still on the maps of history: the shopping district of the Gilded Age and the gasworks blocks that
+# became Stuyvesant Town.
+Ladies' Mile|ladies mile
+Gas House District|gashouse district|gas house|gashouse
+
+[drop]
+# (nothing: the six answers from data are all real parts of Manhattan)
+
+[show]
+# The old official name of Hell's Kitchen; say so, so the player sees why it counts.
+Clinton|Clinton (Hell's Kitchen)

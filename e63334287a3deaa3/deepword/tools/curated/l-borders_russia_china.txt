@@ -1,0 +1,69 @@
+list: borders_russia_china
+# Curated answers for the list "borders_russia_china" (bank file l-borders_russia_china.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   359 | Name a country that shares a land border with Russia or China
+# A closed set of 25: Russia's fourteen land neighbours and China's fourteen (Russia and China are each other's,
+# and Mongolia, Kazakhstan and North Korea touch both). Fewer than 30 answers, so there is no Deep water band:
+# the four that people genuinely rarely say are the Abyss, and three of them are the gems.
+# Then: node tools/curate.js check borders_russia_china
+
+[said]
+# The country squeezed between the two, the neighbour in the news, and China's biggest neighbour.
+mongolia
+ukraine
+india
+--- 3
+# The other well-known neighbours, and the two countries the question names (each borders the other).
+north korea
+kazakhstan
+china
+russia
+finland
+vietnam
+nepal
+--- 10
+# Right more often by a good guess than by knowing the map: Poland and Lithuania only touch the Kaliningrad
+# pocket, Norway meets Russia in the Arctic, Afghanistan reaches China down one narrow valley.
+pakistan
+poland
+belarus
+afghanistan
+norway
+georgia
+laos
+myanmar
+estonia
+latvia
+lithuania
+
+[lure]
+# None: Mongolia is the "clever" answer here, and so many players say it that it is place 1.
+
+[gem]
+# Bhutan, the small Himalayan kingdom on China's southern edge, and the two mountain republics of Central Asia
+# on its western edge.
+bhutan
+kyrgyzstan
+tajikistan
+
+[deep]
+# Nothing to list: Azerbaijan (it meets Russia in the Caucasus) was hand-written as rare, so it is deep already.
+
+[add]
+# Other names.
+mongolia|outer mongolia
+china|mainland china
+india|bharat
+north korea|nk|democratic peoples republic of korea
+laos|lao pdr
+georgia|republic of georgia
+# The four deep ones are the hardest country names to spell, and the game only guesses at answers people know,
+# so the misspellings are listed (with the Spanish and older Russian-style forms).
+kyrgyzstan|kyrgistan|kirgistan|kyrgizstan|kirgyzstan|kyrgyztan|kyrgyzistan|kyrgizistan|krygyzstan|kyrgzystan|kirgystan|kirgiztan|kyrgastan|kirghizia|kirgizia|kirguistan
+tajikistan|tadzhikistan|tadzikistan|tadjikstan|tajikastan|tajekistan|tajakistan|tajikestan|tajikhistan|tajakstan|tayikistan
+azerbaijan|azerbaidzhan|azerbadjan|azerbiajan|azerbeijan|azerbajian|azerbaijain|azerbaijhan|azerbaijin|azerbijian|azerbayjan|azerbaiyan
+bhutan|bhuttan|buhtan|bootan|bhootan
+
+[drop]
+
+[show]

@@ -1,0 +1,241 @@
+list: eggnotbird
+# Curated answers for the list "eggnotbird" (bank file l-eggnotbird.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   657 | Name an animal that lays eggs but is not a bird
+# One answer per line, in any spelling the list accepts (node tools/curate.js show eggnotbird prints them).
+# Then: node tools/curate.js check eggnotbird
+# The prompt file l-eggnotbird@657.txt takes out the hand-written answers that do not lay eggs (see there).
+
+[said]
+# A player with 30 seconds thinks "not a chicken, so... reptiles!": snake and turtle first, then the lazy "fish",
+# then the famous egg-laying mammal and the rest of the pond and swamp.
+snake
+turtle
+fish
+--- 3
+platypus
+frog
+lizard
+alligator
+crocodile
+spider
+insect
+--- 10
+dinosaur
+ant
+shark
+bee
+tortoise
+octopus
+chameleon
+butterfly
+komodo dragon
+iguana
+salmon
+gecko
+snail
+reptile
+mosquito
+squid
+crab
+toad
+python
+salamander
+--- 30
+# From here every answer scores 70: the rest of what a crowd says, roughly sea life, bugs, pets and dinosaurs.
+goldfish
+starfish
+jellyfish
+ladybug
+cockroach
+lobster
+shrimp
+seahorse
+worm
+cobra
+amphibian
+newt
+fly
+wasp
+beetle
+termite
+queen bee
+tarantula
+clownfish
+tuna
+trout
+cod
+catfish
+eel
+moth
+grasshopper
+cricket
+dragonfly
+firefly
+bearded dragon
+caiman
+t rex
+pterodactyl
+triceratops
+velociraptor
+stegosaurus
+brontosaurus
+diplodocus
+crayfish
+slug
+centipede
+millipede
+flea
+tick
+louse
+lice
+hornet
+honeybee
+bumblebee
+tree frog
+bullfrog
+poison dart frog
+monitor lizard
+gila monster
+piranha
+pufferfish
+carp
+bass
+pike
+perch
+herring
+sardine
+mackerel
+anchovy
+halibut
+flounder
+minnow
+koi
+betta
+siamese fighting fish
+angler fish
+cuttlefish
+clam
+oyster
+scallop
+mussel
+sea urchin
+locust
+cicada
+stick insect
+mantis
+housefly
+woodlouse
+prawn
+ray
+arachnid
+crustacean
+pterosaur
+
+[lure]
+# The clever-feeling picks: the "other" egg-laying mammal and the internet's favourite salamander.
+echidna
+axolotl
+
+[gem]
+# Real egg-layers a keen player could reach, each with a story: a reptile older than the dinosaurs' cousins,
+# a "crab" that is closer to a spider, a shell with a squid inside, the fish behind caviar, the fish whose egg
+# case washes up as a "mermaid's purse", the slime-making fish, the thin-snouted crocodile, the "egg thief".
+tuatara
+horseshoe crab
+nautilus
+sturgeon
+skate
+hagfish
+gharial
+oviraptor
+
+[deep]
+# Hand-written answers few players would think of for this question (they score 90 like a find).
+caecilian
+lungfish
+lamprey
+horn shark
+port jackson shark
+catshark
+stickleback
+dogfish
+plaice
+sole
+sea slug
+sea snail
+skink
+anole
+terrapin
+leatherback
+loggerhead
+green turtle
+mite
+mayfly
+earwig
+silkworm
+krill
+barnacle
+aphid
+coral
+
+[add]
+Horseshoe crab|horseshoe crab|horseshoe crabs
+Oviraptor|oviraptor|oviraptors
+# Catch-alls a crowd types: they count, but they must not pay 90.
+Insect|bug
+Reptile
+Amphibian
+Arachnid
+Crustacean
+Mollusk|mollusc
+Monotreme
+# Short forms and kinds of an answer the list has: they score as that answer.
+alligator|gator|american alligator|chinese alligator
+crocodile|croc|saltwater crocodile|nile crocodile|saltie|american crocodile
+dinosaur|dino
+komodo dragon|komodo
+tortoise|galapagos tortoise|giant tortoise|desert tortoise|gopher tortoise|sulcata tortoise|aldabra tortoise
+cobra|king cobra|spitting cobra|indian cobra
+python|ball python|burmese python|reticulated python|royal python|green tree python|rock python
+gecko|leopard gecko|crested gecko|tokay gecko|house gecko
+iguana|green iguana|marine iguana
+chameleon|camelion|veiled chameleon|panther chameleon
+anole|green anole|brown anole|carolina anole
+monitor lizard|monitor|nile monitor|water monitor|savannah monitor|goanna
+green turtle|green sea turtle
+terrapin|diamondback terrapin
+gharial|gavial
+caiman|cayman
+platypus|duckbill
+octopus|octopi|blue ringed octopus|giant pacific octopus
+squid|giant squid|colossal squid
+nautilus|chambered nautilus
+crayfish|crawfish|crawdad|crawdaddy
+cockroach|roach
+mantis|preying mantis
+stick insect|walking stick|stick bug
+ladybird|lady beetle|ladybird beetle
+woodlouse|pill bug|roly poly|rolly polly|sow bug|slater
+ant|queen ant|fire ant|carpenter ant|army ant|leafcutter ant|bullet ant
+termite|queen termite|white ant
+firefly|lightning bug
+hornet|murder hornet|asian giant hornet
+mosquito|mozzie
+butterfly|monarch butterfly|monarch|swallowtail|painted lady
+silkworm|silk moth
+aphid|greenfly|blackfly
+pterodactyl|pteranodon
+brontosaurus|apatosaurus
+lice|head lice
+angler fish|monkfish
+pufferfish|blowfish|fugu
+
+[drop]
+# "queen ant" was written as a spelling of the queen bee; it is moved to the ant above.
+queen bee|queen ant
+
+[show]
+ladybird|Ladybug
+mantis|Praying mantis
+t rex|T. rex

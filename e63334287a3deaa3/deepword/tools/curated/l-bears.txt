@@ -1,0 +1,111 @@
+list: bears
+# Curated answers for the list "bears" (bank file l-bears.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   491 | Name a kind of bear
+# One answer per line, in any spelling the list accepts (node tools/curate.js show bears prints them).
+# Then: node tools/curate.js check bears
+#
+# Not accepted on purpose (they are not bears): koala (a marsupial), red panda (its own family), water bear (a
+# tardigrade), binturong or bearcat, kinkajou, wolverine, anteater, and toys, sweets and characters (teddy bear,
+# gummy bear, Winnie the Pooh, Paddington). Hybrids and extinct bears are real bears and count.
+
+[said]
+# Eight living species, but players mostly name the three American bears first.
+polar bear
+grizzly bear
+black bear
+--- 3
+brown bear
+panda
+kodiak bear
+sun bear
+sloth bear
+spectacled bear
+moon bear
+--- 10
+# Touching Spirit Bear is a common school novel, the Ice Age gives the cave bear and the short-faced bear, and the
+# polar-grizzly hybrid went viral. Then the brown bears people name by place.
+spirit bear
+cave bear
+grolar bear
+cinnamon bear
+short faced bear
+california grizzly
+alaskan brown bear
+himalayan brown bear
+eurasian brown bear
+florida black bear
+siberian brown bear
+
+[lure]
+
+[gem]
+# Real, fun, and a few players in a hundred could get them.
+# Black bears of south-east Alaska with blue-grey fur.
+glacier bear
+# The only bear that lives in a desert; a few dozen are left in Mongolia.
+gobi bear
+# Africa's only native bear, gone since the late 1800s.
+atlas bear
+# Wojtek, the bear who served with Polish soldiers in the Second World War, was one.
+syrian brown bear
+# A rare bear of the Tibetan Plateau, seen by some as the source of yeti stories.
+tibetan blue bear
+# The brown-and-white pandas of China's Qinling Mountains.
+Qinling panda
+# The bear that Theodore Roosevelt refused to shoot, which gave us the teddy bear.
+louisiana black bear
+
+[deep]
+
+[add]
+# Other names people type, and the short forms where the bare name is unmistakable.
+polar bear|polar|nanook
+grizzly bear|grizz|silvertip|silvertip bear
+spirit bear|kermode|ghost bear
+grolar bear|nanulak
+sloth bear|labiated bear|lip bear
+spectacled bear|andean spectacled bear
+moon bear|white chested bear|tibetan black bear
+sun bear|bornean sun bear
+peninsula brown bear|alaskan brown bear|alaska brown bear|coastal brown bear
+himalayan brown bear|himalayan bear|himalayan red bear|isabelline bear
+syrian brown bear|syrian bear
+gobi bear|mazaalai
+california grizzly|golden bear
+eurasian brown bear|european bear|russian bear
+east siberian brown bear|siberian brown bear|siberian bear
+kamchatka brown bear|kamchatka bear
+ussuri brown bear|ussuri bear|hokkaido bear|hokkaido brown bear
+marsican brown bear|marsican bear
+Formosan black bear|taiwanese black bear|taiwan black bear
+Balochistan black bear|baluchistan black bear
+Qinling panda|brown panda
+# The data had this as its own answer; it is the hand-written Mexican grizzly (see [drop]).
+mexican grizzly|mexican grizzly bear
+# Extinct bears the list was missing.
+Florida cave bear
+Etruscan bear
+
+[drop]
+Mexican grizzly bear
+
+[show]
+# Proper names and hyphens, and the gems (the Seafloor find is shown to everyone).
+kodiak bear|Kodiak bear
+short faced bear|Short-faced bear
+california grizzly|California grizzly
+himalayan brown bear|Himalayan brown bear
+eurasian brown bear|Eurasian brown bear
+florida black bear|Florida black bear
+east siberian brown bear|East Siberian brown bear
+gobi bear|Gobi bear
+atlas bear|Atlas bear
+syrian brown bear|Syrian brown bear
+tibetan blue bear|Tibetan blue bear
+louisiana black bear|Louisiana black bear
+peninsula brown bear|Alaska Peninsula brown bear
+kamchatka brown bear|Kamchatka brown bear
+marsican brown bear|Marsican brown bear
+mexican grizzly|Mexican grizzly
+ussuri brown bear|Ussuri brown bear

@@ -1,0 +1,20 @@
+prompt: 640 | Name something sticky
+# List "sticky", no filter. This file only takes out three hand-written answers that are not sticky; everything
+# else (the said order, lures and gems) comes from l-sticky.txt.
+
+[said]
+
+[lure]
+
+[deep]
+
+[gem]
+
+[add]
+
+[drop]
+# A magnet clings to metal but is not sticky; a Venus flytrap catches insects by snapping shut (the sticky traps are
+# the sundew's and the flypaper's); a gel pen's ink is ordinary ink. Each is hand-written in prompts.js.
+magnet
+venus flytrap
+gel pen

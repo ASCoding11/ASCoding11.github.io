@@ -1,0 +1,123 @@
+list: holidays
+
+[drop]
+# The data's "recurring event" class brings in things that come round every year but are not holidays or festivals:
+# award shows, wrestling shows, conferences and trade fairs, contests, fashion weeks and the like. Festivals stay.
+# Seasons and things that are not events at all
+Winter
+Autumn
+Spring
+Summer
+Census
+United States census
+United States presidential election
+Inauguration
+2019 Japanese imperial transition
+Migration
+G3
+Normandy Format
+TIMSS
+IDSDP
+Asian brown cloud
+Liturgy of the Hours
+Quartodecimanism
+September 29
+Advent calendar
+R/place
+Nintendo Direct
+Violence against Women
+Jacobean Holy Year
+# Awards and award shows
+Golden Boy
+FIFA Ballon d'Or
+South American Footballer of the Year
+IHF World Player of the Year
+American Music Awards
+Actor Awards
+British Academy Film Awards
+Teen Choice Awards
+Filmfare Awards
+Nickelodeon Kids' Choice Awards
+Golden Joystick Awards
+British Academy Television Awards
+Goya Awards
+Satellite Awards
+Critics Choice Awards
+Baeksang Arts Awards
+Streamy Awards
+World Music Awards
+Golden Disc Awards
+Hong Kong Film Awards
+Korean Music Awards
+Bodil Awards
+TCA Awards
+Seoul International Drama Awards
+Golden Horse Film Festival and Awards
+Cannes Lions
+Prix Italia
+# Fashion shows and galas (and one that is not for a school game)
+Met Gala
+Victoria's Secret Fashion Show
+New York Fashion Week
+London Fashion Week
+Vienna Opera Ball
+Go Topless Day
+# Wrestling shows
+Royal Rumble
+Survivor Series
+WWE Battleground
+WWE Payback
+WWE TLC Tables, Ladders & Chairs
+WWE Great Balls of Fire
+WWE Fastlane
+WWE Clash of Champions
+# Conferences, conventions, fairs and shows
+Google Summer of Code
+Google I/O
+Microsoft Build
+MWC Barcelona
+FOSDEM
+DEF CON
+Worldcon
+Anime Expo
+Gamescom
+Ludum Dare
+Lucca Comics & Games
+World Scout Jamboree
+World Esperanto Congress
+Summer Esperanto Study
+Olympic Congress
+Ibero-American Summit
+International Youth Congress
+Valdai Discussion Club
+Bologna Children's Book Fair
+Belgrade Book Fair
+Salon d'Automne
+World Book Capital
+Farnborough International Airshow
+Royal International Air Tattoo
+LA Auto Show
+International Motor Show Germany
+# Contests, exams and sports events
+International Chopin Piano Competition
+International Tchaikovsky Competition
+Bocuse d'Or
+European BEST Engineering Competition
+International Mathematical Olympiad
+International Linguistics Olympiad
+International Genetically Engineered Machine
+WorldSkills
+World Cyber Games
+Eesti Laul
+Turkvision Song Contest
+Kōhaku Uta Gassen
+College Scholastic Ability Test
+Olympic torch relay
+Wenlock Olympian Games
+Parkrun
+Attari–Wagah border ceremony
+# Wikipedia's own writing campaigns
+Wikipedia Asian Month
+Wikipedia Wiki Loves Monuments
+Wiki Loves Earth
+Wikipedia Feminism and Folklore

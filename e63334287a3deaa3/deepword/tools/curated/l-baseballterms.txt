@@ -1,0 +1,464 @@
+list: baseballterms
+# Curated answers for the list "baseballterms" (bank file l-baseballterms.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
+#   292 | Name a baseball word
+# A subjective list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
+# A "baseball word" here is any word or phrase from the game's own vocabulary: hits, pitches, plays, rules and
+# calls, positions, the field, the gear, the stats, the season and the slang. Names of players and teams are not
+# words of the game and stay out (an award or a place named after one, such as the Cy Young Award, is in).
+# Then: node tools/curate.js check baseballterms
+
+[said]
+# The crowd: the big words of the game first (home run, strike, bat), then positions, the basic plays and the
+# things on the field, then the words a casual fan knows. Fan-only stats and old slang are left to the Abyss.
+home run
+strike
+bat
+--- 3
+pitcher
+base
+catcher
+ball
+strikeout
+out
+inning
+--- 10
+glove
+hit
+grand slam
+pitch
+batter
+home plate
+run
+shortstop
+fastball
+curveball
+foul ball
+umpire
+baseball
+dugout
+bunt
+steal
+walk
+mound
+world series
+bullpen
+--- 30
+single
+double
+triple
+outfield
+fly ball
+double play
+diamond
+rbi
+first base
+major leagues
+safe
+swing
+catch
+slide
+infield
+helmet
+throw
+ground ball
+home run derby
+second base
+third base
+slider
+error
+changeup
+left field
+little league
+center field
+right field
+batting average
+seventh inning stretch
+line drive
+walk off
+bases loaded
+no hitter
+mvp
+perfect game
+triple play
+full count
+at bat
+on deck
+strike zone
+coach
+manager
+base runner
+designated hitter
+relief pitcher
+closer
+cleats
+uniform
+baseball cap
+playoffs
+rookie
+lineup
+shutout
+sinker
+spring training
+era
+pinch hitter
+fair ball
+tee ball
+hall of fame
+all star game
+save
+extra innings
+opening day
+batters box
+bleachers
+ballpark
+foul pole
+warning track
+minor leagues
+dinger
+sacrifice fly
+hit and run
+pickoff
+wild pitch
+hit by pitch
+cy young award
+gold glove
+pennant
+wild card
+southpaw
+ace
+screwball
+spitball
+tag out
+force out
+rundown
+batting cage
+mercy rule
+doubleheader
+squeeze play
+pinch runner
+cleanup hitter
+leadoff
+switch hitter
+bat boy
+pitch count
+windup
+rally cap
+moonshot
+green monster
+triple crown
+fielding
+cutter
+splitter
+breaking ball
+cycle
+batting practice
+pitching machine
+tag up
+fielders choice
+infield fly rule
+passed ball
+box score
+scorecard
+radar gun
+bloop
+rain delay
+sandlot
+count
+seventh inning
+stretch
+pitch clock
+bat flip
+forkball
+catchers gear
+foul line
+base path
+outfield wall
+backstop
+batting tee
+american league
+national league
+baseball card
+rally
+play ball
+starting rotation
+batter up
+stance
+scoreboard
+signs
+national pastime
+bench
+
+[lure]
+# The two "clever" baseball words people reach for when they want to look rare.
+balk
+knuckleball
+
+[gem]
+# Real slang and jargon that fans and players use and a few in a hundred could think of.
+can of corn
+golden sombrero
+chin music
+mendoza line
+immaculate inning
+ducks on the pond
+around the horn
+fungo
+
+[deep]
+
+[add]
+# More names for answers the list has. A kind of an answer, a nickname and the verb are spellings of it ("round
+# tripper" is a home run, "heater" a fastball, "hot corner" third base, "bunting" a bunt). Spacing, hyphens and
+# plurals are forgiven by the game already.
+home run|big fly|round tripper|long ball|going yard|go yard|four bagger|solo shot|solo home run|bomb|jack|hr|jonron|inside the park home run|inside the parker|leadoff home run|leadoff homer|out of the park|hit it out of the park
+strike|swinging strike|called strike|strike looking|strike one|strike two|swing and a miss|swing and miss
+inning|frame|nine innings|ninth inning|9th inning|top of the ninth|bottom of the ninth|top of the inning|bottom of the inning|half inning|9 innings
+pitcher|starting pitcher|starter|hurler|fireballer|flamethrower
+out|three outs|youre out|thrown out|3 outs|throw out
+batter|hitter|slugger|power hitter|contact hitter
+base|bag
+strikeout|struck out|strike three|backwards k|whiff|punch out|caught looking|struck out looking|struck out swinging|three strikes|3 strikes|three strikes youre out
+grand slam|grand salami
+fastball|four seam fastball|four seamer|two seam fastball|two seamer|heater|high heat|high cheese|cheese
+bat|baseball bat|wooden bat|aluminum bat|lumber|batting
+glove|baseball glove|catchers mitt|first base mitt|batting gloves
+walk|ball four|intentional walk|free pass|bb|four balls|4 balls
+single|seeing eye single|infield single
+double|two bagger|two base hit|ground rule double
+triple|three bagger|three base hit
+bunt|bunting|sacrifice bunt|sac bunt|drag bunt|bunt single
+steal|stealing|steal second|steal home|double steal|delayed steal|stole
+foul ball|foul tip|foul off|foul territory|foul out
+fly ball|pop up|pop out|fly out
+double play|twin killing|turn two|dp|6 4 3 double play|6 4 3
+outfield|outfielder
+infield|infielder
+mound|pitchers mound|hill|rubber|pitchers rubber
+home plate|plate|dish|home
+umpire|home plate umpire|blue
+curveball|curve|hook|uncle charlie|yakker|knuckle curve|deuce|hanging curveball|hanging curve
+world series|fall classic|college world series|world series ring
+ground ball|ground out|chopper|worm burner|roller|baltimore chop|comebacker
+first base|first baseman|1st base|1b
+second base|second baseman|2nd base|keystone|2b
+third base|third baseman|3rd base|hot corner|3b
+left field|left fielder
+center field|center fielder
+right field|right fielder
+diamond|baseball diamond|baseball field|ball field
+slider|sweeper|backdoor slider
+changeup|circle change|circle changeup|off speed pitch|offspeed
+knuckleball|knuckler
+rbi|runs batted in|run batted in|ribbie|ribby
+batting average|average|avg
+at bat|plate appearance|ab|up to bat|up at bat
+on deck|on deck circle|on deck batter
+bases loaded|bases juiced|loaded bases
+full count|3 2 count|three two count|payoff pitch
+seventh inning stretch|7th inning stretch
+walk off|walk off home run|walk off hit|walk off win
+no hitter|no no|combined no hitter
+perfect game|perfecto
+line drive|liner|line out|rope|frozen rope|laser|screamer
+slide|sliding|head first slide|hook slide|headfirst
+sinker|sinkerball
+splitter|split finger|split finger fastball|splitty
+cutter|cut fastball
+screwball|scroogie
+spitball|spitter
+error|throwing error|fielding error|misplay|overthrow|wild throw
+era|earned run average|earned run
+spring training|grapefruit league|cactus league
+save|blown save
+closer|fireman
+relief pitcher|relievers|setup man|setup pitcher|middle reliever|long reliever|mop up man
+pinch hitter|pinch hit|pinch
+sacrifice fly|sac fly|sacrifice
+squeeze play|squeeze|squeeze bunt|safety squeeze|suicide squeeze
+pickoff|pickoff move|picked off
+hit by pitch|hbp|hit by a pitch|plunked|plunk
+bloop|blooper|bloop single|dying quail
+cleanup hitter|cleanup|cleanup spot
+leadoff|leadoff hitter|leadoff man
+rookie|rookie of the year
+minor leagues|minors|minor league|farm system|farm team|triple a|aaa|double a|single a
+major leagues|majors|major league|mlb|major league baseball|big leagues|bigs
+triple play|unassisted triple play
+hit and run|run and hit
+box score|line score
+scorecard|scorebook
+bleachers|bleacher seats
+batters box|box
+radar gun|speed gun
+bat boy|bat girl|ball boy|ball girl
+extra innings|extras
+mercy rule|run rule
+tag out|tag|tagged out
+force out|force play
+infield fly rule|infield fly
+rundown|hot box
+stretch|set position
+rosin bag|rosin
+warning track|warning track power
+# Answers the list was missing.
+# The sport's own name is an answer of its own, not a spelling of "ball": tied to "ball", which another list ties to
+# "basketball", it would let a typed "basketball" be read as a misspelt "baseball" here.
+Baseball|beisbol
+Play ball
+Batter up
+Scoreboard
+Bench|bench player|benchwarmer|riding the pine
+Pitchers duel
+Slugfest
+World Baseball Classic|wbc
+Bang bang play
+Dead ball era|dead ball
+Coach pitch
+Machine pitch
+Travel ball|travel baseball
+Hit|base hit|infield hit|extra base hit|hitting
+Run|run scored
+Pitch|pitching|pitched
+Catch|catching|play catch|diving catch
+Throw|throwing
+Swing|swinging|batting swing
+Safe|youre safe|safe at home
+Fair ball|fair|fair territory
+Base runner|runner|baserunning
+Fielding|field|fielder|fielding percentage
+Manager|skipper|baseball manager
+Coach|base coach|first base coach|third base coach|pitching coach|hitting coach|batting coach|bench coach
+Strike zone|k zone|zone
+Count|ball strike count
+Helmet|batting helmet|baseball helmet
+Cleats|spikes|baseball cleats
+Uniform|jersey|baseball uniform|baseball jersey|pinstripes
+Baseball cap|cap|ball cap|baseball hat
+Catcher's gear|catchers mask|mask|chest protector|shin guards|catchers equipment
+Tools of ignorance
+Home run derby|hr derby|derby
+Little league|little leaguer|little league world series
+Tee ball|t ball
+Batting tee|tee
+Playoffs|postseason|division series|championship series|league championship series|alcs|nlcs|alds|nlds
+Pennant|pennant race
+Wild card|wild card game
+All-Star Game|all star|midsummer classic
+Opening day
+Doubleheader|twin bill
+Rain delay|rainout|rained out
+Hall of Fame|baseball hall of fame|cooperstown|hall of famer
+Cy Young Award|cy young
+MVP|most valuable player
+Gold Glove|gold glove award
+Silver Slugger|silver slugger award
+Triple crown
+Batting title|batting crown
+Lineup|batting order|lineup card|starting lineup
+Switch hitter|switch hitting
+Southpaw|lefty|left hander|left handed pitcher
+Ace|staff ace
+Ballpark|baseball park|baseball stadium|stadium
+Batting cage|cage
+Batting practice|bp
+Pitching machine
+Breaking ball|breaking pitch|breaker
+Forkball|forkie
+Double switch
+Caught stealing
+Cycle|hit for the cycle
+Bat flip
+Stickball
+Sandlot|sandlot baseball
+Battery
+Utility player|utility man|utility infielder
+Starting rotation|rotation|pitching rotation
+Base path|baseline
+Foul line|chalk line|chalk
+Outfield wall|outfield fence|wall|fence
+Backstop
+Pine tar
+Eye black
+Fungo|fungo bat
+Scoring position|runners in scoring position|risp
+Left on base|stranded runners|lob
+Hitting streak|hit streak
+Quality start
+Complete game
+On-base percentage|obp
+Slugging percentage|slugging|slg
+OPS|on base plus slugging
+WAR|wins above replacement
+WHIP|walks plus hits per inning pitched
+Hold
+Sabermetrics
+Launch angle
+Exit velocity|exit velo
+Pitch clock|pitch timer
+Shift|infield shift|defensive shift
+Bush league|bush leaguer
+Cup of coffee
+Five-tool player|five tool|5 tool player
+Bat around|batted around|batting around
+Wheelhouse
+Meatball
+Beanball|beaned
+Chin music|brushback pitch|brushback|high and tight
+Gopher ball
+Eephus|eephus pitch|ephus
+Golden sombrero|platinum sombrero
+Immaculate inning
+Mendoza line
+Ducks on the pond
+Around the horn
+Web gem
+Hot stove|hot stove league
+Check swing|checked swing|half swing
+Pitchout
+Slurve
+Palmball
+Gyroball
+Sidearm|sidearmer
+Submarine|submariner
+Choke up|choking up
+Stance|batting stance
+Dropped third strike|uncaught third strike
+Interference|catcher interference|fan interference
+Obstruction
+Cutoff man|cutoff|relay|relay throw
+Gapper|power alley|gap
+Opposite field|oppo
+In the hole
+Clubhouse
+Signs|sign stealing|catchers signs|signals
+Corked bat|corked
+Baseball card|rookie card
+National pastime|americas pastime|pastime
+Rally
+American League
+National League
+Three up three down|1 2 3 inning|one two three inning
+Putout
+Assist
+Bench clearing brawl|bench clearing|benches clear
+# Rare slang kept as answers of their own (not spellings of ground ball and error), so that they score as the rare
+# words they are and a typed "number" or "bubble" is not read as a misspelling of them.
+Nubber|tapper|swinging bunt
+Bobble|bobbled
+
+[drop]
+
+[show]
+rbi|RBI
+era|ERA
+world series|World Series
+walk off|Walk-off
+no hitter|No-hitter
+at bat|At-bat
+on deck|On-deck
+hit and run|Hit-and-run
+seventh inning stretch|Seventh-inning stretch
+batters box|Batter's box
+fielders choice|Fielder's choice
+green monster|Green Monster

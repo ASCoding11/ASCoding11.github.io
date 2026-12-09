@@ -1,0 +1,114 @@
+list: asia
+# Curated answers for the list "asia" (bank file l-asia.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   2 | Name a country in Asia
+# A closed set of 50: the 48 UN members usually counted in Asia (Russia, Turkey, Kazakhstan, the three Caucasus
+# countries and Cyprus included), plus Taiwan and Palestine. Asked for "Asia", people think east and south-east
+# first; the Middle East and the Caucasus come late or not at all, so they sit at the bottom whatever their size.
+# Left out on purpose (not countries, or not in Asia): Hong Kong, Macau, Tibet, Kashmir, Kurdistan, Gaza, West
+# Bank, Dubai, Bali, Borneo, Siberia, the Soviet Union, Egypt (only Sinai is in Asia), Papua New Guinea.
+# Then: node tools/curate.js check asia
+
+[said]
+china
+japan
+india
+--- 3
+# "Korea" on its own counts as South Korea. Russia is the half-clever pick that plenty of people type.
+south korea
+vietnam
+thailand
+philippines
+north korea
+russia
+indonesia
+--- 10
+taiwan
+singapore
+pakistan
+malaysia
+cambodia
+nepal
+afghanistan
+bangladesh
+iran
+saudi arabia
+sri lanka
+iraq
+israel
+laos
+turkey
+myanmar
+united arab emirates
+maldives
+uzbekistan
+syria
+--- 30
+# Known to everyone, but filed under "Middle East" in most heads, not "Asia".
+qatar
+yemen
+jordan
+lebanon
+kuwait
+palestine
+oman
+
+[lure]
+# The "nobody will say this" picks that a great many people say: the steppe country, the Himalayan kingdom, and
+# the -stan everyone knows from films.
+mongolia
+bhutan
+kazakhstan
+
+[gem]
+# Deep, real and reachable: the small sultanate on Borneo, the young country next to Indonesia, and the -stan
+# that is hardest to spell.
+brunei
+east timor
+kyrgyzstan
+
+[deep]
+# Nothing to write here: every hand-written answer left off the lists above has weight 1 and is deep already.
+# They are the rest of the bottom fifth: Tajikistan and Turkmenistan (the two least-said -stans), Bahrain (the small
+# Gulf island), and the four most people would place in Europe: Armenia, Azerbaijan, Georgia, Cyprus.
+
+[add]
+# Older and local names, and short forms, as one more spelling each.
+thailand|siam
+iran|persia
+taiwan|formosa|chinese taipei
+japan|nippon|nihon
+south korea|rok|korea south
+north korea|korea north
+china|mainland china|zhongguo|cathay
+india|bharat
+sri lanka|ceylon
+malaysia|malaya
+mongolia|outer mongolia
+kazakhstan|qazaqstan
+russia|rossiya
+armenia|hayastan
+georgia|republic of georgia|sakartvelo
+palestine|palestinian territories|palestinian territory
+kyrgyzstan|kirghizia|kirgizia
+# Four-letter names are too short for the game's typo guess, so the slips people make in them are written out.
+iraq|irak
+laos|loas
+# A swap of the last two consonants that the typo check does not catch.
+vietnam|vietman
+# The game only forgives typos in answers that are on the said list or are lures. The deep ones below are the
+# hardest names on the map to spell, so their likely misspellings are written out.
+kyrgyzstan|kyrgistan|kirgistan|krygyzstan|kirgyzstan|kyrgyztan|kyrgizstan|kyrgestan|kyrgyzistan|kirgiztan|kyrgzystan|krygystan|krgyzstan|kirgizistan|kyrghyzstan|kyrgastan|kirgystan|kyrgyzsthan|kyrzygstan|kyrgyszstan|kirgisistan|kirgisstan|kyrgysztan|kyrgyzstand
+azerbaijan|azerbajian|azerbaijhan|azerbiajan|azerbaizan|azerbyjan|azerbaijn|azerbajhan|azerbadjan|azerbeijan|azerbijian|azarbaijan|azerbajin|azerbaidzhan|azerbaijaan|azerbiajian|azerbaijain|azerbajain|azerbaijin
+turkmenistan|turkmanistan|turkministan|turkmenastan|turkemenistan|turkmenisthan|turkminstan|turkeminstan|turkmanstan|turkmenistand
+tajikistan|tadzhikistan|tajikastan|tajekistan|tajikisthan|tajakistan|tajikestan|tadjikstan|tazikistan|tajickistan|tajikiston|tadzhikstan
+bahrain|baharain|bahrian|bharain|bahraine|bahran|baharin|bahrin|bahrien|barhein|barain
+brunei|burnei|bruneii|brunie|brunay|bruni|brunei darusalam|brunnei|bruney
+armenia|aremnia|armina|armenea|arminia|armania|amenia|armeina|armnia
+cyprus|cypris|cypres|cyprius|ciprus|cyrpus|cypurs
+georgia|goergia|gorgia|georga|geogia|georiga|gerogia|georgea
+east timor|east timur|est timor|timor lest|east timore|east tymor|east timor leste
+
+[drop]
+
+[show]

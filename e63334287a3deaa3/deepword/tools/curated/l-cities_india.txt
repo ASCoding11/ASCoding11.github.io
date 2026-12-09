@@ -1,0 +1,268 @@
+list: cities_india
+# Curated answers for the list "cities_india" (bank file l-cities_india.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   332 | Name a city in India
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_india prints them).
+# Then: node tools/curate.js check cities_india
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# A mostly American and British crowd knows the capital, Bombay and Calcutta under either name, the tech cities, the
+# Taj Mahal's city and a handful of places from travel, tea, films and the news; players with family in India
+# add the big state capitals and industrial cities.
+Delhi
+Mumbai
+Kolkata
+--- 3
+Bangalore
+Chennai
+Hyderabad
+Agra
+Jaipur
+Varanasi
+Pune
+--- 10
+Ahmedabad
+Lucknow
+Amritsar
+Kochi
+Darjeeling
+Surat
+Chandigarh
+Udaipur
+Srinagar
+Bhopal
+Mysore
+Jodhpur
+Shimla
+Patna
+Nagpur
+Kanpur
+Indore
+Pondicherry
+Rishikesh
+Coimbatore
+--- 30
+# From here on everything scores 70: big or famous cities that few players type.
+Thiruvananthapuram
+Visakhapatnam
+Madurai
+Vadodara
+Gurgaon
+Noida
+Prayagraj
+Guwahati
+Bhubaneswar
+Mangalore
+Jaisalmer
+Dehradun
+Haridwar
+Nashik
+Ludhiana
+Kozhikode
+Aurangabad
+Jammu
+Leh
+Ooty
+Ajmer
+Tirupati
+Panaji
+Shillong
+Gangtok
+Dharamshala
+Manali
+Ayodhya
+Mathura
+Puri
+Thane
+Navi Mumbai
+Ranchi
+Jamshedpur
+Gwalior
+Vijayawada
+Raipur
+Faridabad
+Ghaziabad
+Meerut
+Rajkot
+Jabalpur
+Kota
+Bikaner
+Pushkar
+Gandhinagar
+# famous to families from India: the bridge and station, the twin city, two pilgrim towns, three hill stations, the backwaters
+Howrah
+Secunderabad
+Vrindavan
+Shirdi
+Mussoorie
+Kodaikanal
+Lonavala
+Alleppey
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: the picks people think are clever here (Darjeeling, Pondicherry, Varanasi, the long name of Trivandrum)
+# are all on the said list already.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+Khajuraho
+Munnar
+Port Blair
+Kohima
+Nainital
+Kanyakumari
+Bodh Gaya
+Ujjain
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# --- other names and spellings people type
+Delhi|old delhi
+Ahmedabad|amdavad
+Lucknow|lukhnow|lucknau
+Mysore|maisoor|mysoor
+Kochi|ernakulam|fort kochi|fort cochin
+Coimbatore|kovai
+Tiruchirappalli|tiruchi|trichi
+Prayagraj|prayag
+Pondicherry|pondy|pondi
+Aurangabad|sambhajinagar
+Dharamshala|mcleod ganj|mcleodganj
+Hubli|hubli dharwad|hubballi dharwad
+Secunderabad|secundrabad
+Thanesar|kurukshetra
+Bolpur|santiniketan|shantiniketan
+Pimpri-Chinchwad|pimpri|chinchwad|pcmc
+Vasai-Virar|vasai
+Chanda|chandrapur
+Closepet|ramanagara
+Tellicherry|thalassery
+Pandit Deen Dayal Upadhyaya Nagar|mughalsarai|mughal sarai
+Bharuch|broach
+Nabadwip|navadvip
+Sibsagar|sivasagar
+Ambarnath|ambernath
+Buldana|buldhana
+Robertsonpet|kolar gold fields|kgf
+Kamareddi|kamareddy
+Sangareddi|sangareddy
+Chik Ballapur|chikkaballapur|chikballapur
+Angamali|angamaly
+Kizhake Chalakudi|chalakudy
+Virudunagar|virudhunagar
+Kanyakumari|cape comorin
+Rameswaram|rameshwaram
+Ballari|bellary
+#
+# --- cities and well-known towns the list is missing
+Dharwad|dharwar
+Miraj
+Bongaigaon
+Barabanki
+Bidhannagar|salt lake
+Theni
+Coonoor
+Aluva|alwaye
+Guruvayur|guruvayoor
+Srirangapatna|srirangapatnam|seringapatam
+Old Goa|velha goa
+Hampi
+Mahabalipuram|mamallapuram
+Gokarna
+Mount Abu|mt abu
+Kullu|kulu
+Dalhousie
+Kasauli
+Gulmarg
+Pahalgam
+Kargil
+Mandi
+Kangra
+Chamba
+Palampur
+Ranikhet
+Joshimath|jyotirmath
+Uttarkashi
+Kedarnath
+Badrinath
+Pachmarhi
+Orchha
+Mahabaleshwar
+Matheran
+Alibag|alibaug
+Cherrapunji|cherrapunjee|sohra
+Tawang
+Konark|konarak
+Puttaparthi
+Kavaratti
+Jorhat
+Atrauli
+Manipal
+Mandu|mandav
+Sanchi
+Kovalam
+#
+# --- more old names and spellings
+Vrindavan|brindavan|brindaban|vrindaban
+Kollam|quilon
+# Jalore is its own town (the bank has it as Jalor); the data had put "jalore" under Ajmer, dropped there below
+Jalor|jalore
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Darjeeling a second time (the hand-written answer has it; "Darjiling" is still read as Darjeeling)
+Darjiling
+# a block of a Bangalore tech park, not a city
+Electronic City Phase I
+# "Jaypur" belongs to Jaipur (the game's own guess then reads it so), not to Jeypore in Odisha
+Jeypore|jaypur
+# spellings that are other towns: each is added back as its own answer under [add]
+Ajmer|jalore
+Sibsagar|jorhat|dzhorkhat
+Aligarh|atrauli
+# names of foreign capitals the data gave to small Indian places: "Islamabad" (an old name of Anantnag) and a small
+# Bihar town called Dhaka. A player who types them means Pakistan's or Bangladesh's capital, not these.
+Anantnag|islamabad
+Dhāka
+# everyday words and a first name that are not names of these towns
+Loni|lone
+Beed|bid
+Bokaro|karo
+Noida|naveen
+Puri|juggernaut
+Munger|manger
+Bilimora|mora
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+Chanda|Chandrapur
+Closepet|Ramanagara
+Tellicherry|Thalassery
+Saugor|Sagar
+Morvi|Morbi
+Badagara|Vatakara
+Thanesar|Thanesar (Kurukshetra)
+Kalyan|Kalyan
+Bokaro|Bokaro
+Sibsagar|Sivasagar
+Buldana|Buldhana
+Bharuch|Bharuch
+Kamareddi|Kamareddy
+Sangareddi|Sangareddy
+Chik Ballapur|Chikkaballapur
+Angamali|Angamaly
+Kizhake Chalakudi|Chalakudy
+Virar|Virar
+Fatehpur Sikri|Fatehpur Sikri
+Dig|Deeg
+Dinapore|Danapur
+Robertsonpet|Robertsonpet (Kolar Gold Fields)
