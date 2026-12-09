@@ -1,0 +1,85 @@
+list: dollar_countries
+# Curated answers for the list "dollar_countries" (bank file l-dollar_countries.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   357 | Name a country whose money is called the dollar
+# A closed set of 35 countries: the ones with a dollar of their own, the six that share the Eastern Caribbean
+# dollar, and the ones whose everyday money is the US or Australian dollar. Places with a dollar that are not
+# countries (Hong Kong, Bermuda, the Cayman Islands, Puerto Rico) are left out on purpose.
+# The eight that people genuinely rarely say are the Pacific island states, East Timor and Dominica: they were
+# hand-written as rare, so they are deep without a line here (the Abyss), and three of them are the gems.
+# Dominica is kept deep for a second reason: on the said list, a typed "Dominican" (meant for the Dominican
+# Republic, whose money is the peso) would be guessed as Dominica and count.
+# Then: node tools/curate.js check dollar_countries
+
+[said]
+# The three everyone has.
+united states
+canada
+australia
+--- 3
+# Then the other big English-speaking one, the beach islands, and the two rich Asian ones.
+new zealand
+jamaica
+singapore
+bahamas
+fiji
+taiwan
+belize
+--- 10
+# Caribbean and African dollars, and the countries that pay in US dollars.
+barbados
+trinidad and tobago
+ecuador
+liberia
+panama
+el salvador
+guyana
+namibia
+saint lucia
+brunei
+grenada
+suriname
+antigua and barbuda
+solomon islands
+saint kitts and nevis
+saint vincent and the grenadines
+
+[lure]
+# The hundred-trillion-dollar banknote made this one famous: the "clever" answer lots of players reach for.
+zimbabwe
+
+[gem]
+# Tiny Pacific countries that pay in Australian dollars (Tuvalu and Kiribati also strike dollar coins of their own).
+tuvalu
+nauru
+kiribati
+
+[deep]
+# Nothing to list: Palau, Micronesia, the Marshall Islands (all three pay in US dollars), East Timor and
+# Dominica were hand-written as rare, so they are deep already.
+
+[add]
+# Short forms, nicknames, older names and the half of a two-island name that people type on its own. (Not
+# "Barbuda": with it, a typed Bermuda, which is not a country, was offered Antigua and Barbuda.)
+united states|states|us of a
+australia|aus|oz|down under
+new zealand|aotearoa
+bahamas|bahama islands
+fiji|fiji islands
+taiwan|chinese taipei
+trinidad and tobago|tobago|t and t
+saint kitts and nevis|nevis|saint christopher and nevis|st christopher and nevis
+saint vincent and the grenadines|saint vincent and grenadines|st vincent and grenadines
+zimbabwe|rhodesia
+dominica|commonwealth of dominica
+marshall islands|marshalls|marshal islands|republic of the marshall islands
+# Misspellings of the deep ones (the game only guesses at answers people know).
+kiribati|kiribas|kirbati|kiribatti
+nauru|naru
+tuvalu|tuvulu|tuvalo
+palau|palua|belau
+micronesia|micronisia
+
+[drop]
+
+[show]

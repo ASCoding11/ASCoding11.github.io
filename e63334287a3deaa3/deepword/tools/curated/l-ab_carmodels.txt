@@ -1,0 +1,2562 @@
+list: ab_carmodels
+# Curated answers for the list "ab_carmodels" (bank file l-ab_carmodels.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   865 | Name a car model (like the Mustang)
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_carmodels prints them).
+# Then: node tools/curate.js check ab_carmodels
+#
+# Policy: a model, not a make. Brand names alone (Tesla, Ferrari, Lambo, Mercedes, Jeep as a brand) stay refused.
+# A trim, generation or tuned version of a model is a spelling of it (Golf Mk4, GTI and Rabbit are the Golf; Shelby
+# GT500 is the Mustang; GT3 is the 911), as the brief says for varieties. A twin sold under its own well-known name
+# is its own answer (GMC Yukon and Chevy Tahoe; Lexus LX and Land Cruiser). Fictional cars (Herbie, KITT, General Lee,
+# the Batmobile, Lightning McQueen) and heavy trucks and buses (Tesla Semi) are not car models and stay out.
+
+[said]
+# Picture: mostly American teens and their families, some British. The example primes the muscle cars, then the
+# everyday cars everyone's family drives, then Tesla. Copying the example is the cheapest answer of all.
+Chevrolet Camaro
+Ford Mustang
+Chevrolet Corvette
+--- 3
+Honda Civic
+Toyota Camry
+Toyota Corolla
+Dodge Charger
+Dodge Challenger
+Honda Accord
+Tesla Model S
+--- 10
+Ford F-150
+Tesla Cybertruck
+Tesla Model 3
+Jeep Wrangler
+Toyota Prius
+Volkswagen Beetle
+Ford Model T
+Tesla Model X
+Porsche 911
+Chevrolet Silverado
+Tesla Model Y
+Ford Bronco
+Chevrolet Tahoe
+Cadillac Escalade
+Ford Explorer
+Toyota Supra
+Chevrolet Impala
+Toyota RAV4
+Nissan Altima
+Mini Cooper
+--- 30
+Range Rover
+Honda CR-V
+Nissan GT-R
+Lamborghini Aventador
+Jeep Grand Cherokee
+Lamborghini Huracán
+Ford Focus
+Chevrolet Malibu
+Bugatti Chiron
+Ford Fusion
+Nissan Sentra
+Hyundai Elantra
+Toyota Tacoma
+Ram pickup
+Toyota Highlander
+Honda Pilot
+Jeep Cherokee
+Mazda MX-5
+Hyundai Sonata
+Dodge Durango
+Bugatti Veyron
+Ford Escape
+Honda Odyssey
+Dodge Viper
+Volkswagen Jetta
+Subaru Outback
+Toyota Tundra
+Ford Expedition
+Chevrolet Suburban
+Volkswagen Golf
+Ford Fiesta
+Nissan Rogue
+Kia Soul
+Mercedes-Benz G-Class
+Lamborghini Urus
+Lamborghini Countach
+Ferrari Enzo
+LaFerrari
+Ferrari F40
+Ferrari Testarossa
+Ferrari 458
+Nissan Leaf
+Land Rover Defender
+Ford Thunderbird
+Pontiac Firebird
+Pontiac GTO
+Chevrolet Bel Air
+Ford Model A
+Hummer H2
+Hummer H1
+Fiat 500
+Smart Fortwo
+Chevrolet Volt
+Chevrolet Bolt
+Mitsubishi Lancer
+Mitsubishi Lancer Evolution
+Subaru Impreza WRX
+Honda Integra
+Honda NSX
+Nissan Skyline
+Nissan 350Z
+Mazda RX-7
+Mitsubishi Eclipse
+Toyota Celica
+Ford Crown Victoria
+Lincoln Town Car
+Lincoln Navigator
+Lincoln Continental
+Nissan Maxima
+Nissan Pathfinder
+Nissan Frontier
+Nissan Titan
+Nissan Murano
+Kia Optima
+Kia Forte
+Kia Sorento
+Kia Sportage
+Kia Telluride
+Kia Rio
+Hyundai Tucson
+Hyundai Santa Fe
+Hyundai Palisade
+Hyundai Kona
+Hyundai Veloster
+Hyundai Accent
+Toyota Sienna
+Toyota 4Runner
+Toyota Land Cruiser
+Toyota Avalon
+Toyota Yaris
+Toyota FJ Cruiser
+Toyota Sequoia
+Ford Taurus
+Ford Ranger
+Ford Edge
+Ford Escort
+Ford Mustang Mach-E
+Ford F-150 Lightning
+Ford Maverick
+Ford GT
+Ford GT40
+Ford Super Duty
+Chevrolet Equinox
+Chevrolet Traverse
+Chevrolet Blazer
+Chevrolet TrailBlazer
+Chevrolet Cruze
+Chevrolet Spark
+Chevrolet Cobalt
+Chevrolet Cavalier
+Chevrolet Chevelle
+Chevrolet El Camino
+Chevrolet Chevy II / Nova
+Chevrolet Monte Carlo
+Chevrolet Caprice
+Chevrolet Colorado
+Chevrolet Avalanche
+Dodge Dart
+Chrysler Neon
+Dodge Caravan
+Dodge Journey
+Dodge Magnum
+Chrysler 300
+Chrysler PT Cruiser
+Chrysler Pacifica
+Chrysler Town & Country
+Chrysler Sebring
+Plymouth Barracuda
+Plymouth Road Runner
+Plymouth Prowler
+Pontiac Grand Am
+Pontiac Grand Prix
+Pontiac Fiero
+Oldsmobile Cutlass
+Buick Regal
+Buick LeSabre
+Buick Enclave
+Buick Encore
+Cadillac CTS
+Cadillac Eldorado
+Cadillac de Ville series
+Mercury Cougar
+Mercury Grand Marquis
+Jeep Compass
+Jeep Renegade
+Jeep Patriot
+Jeep Liberty
+Jeep Gladiator
+Jeep Wagoneer
+Land Rover Discovery
+Range Rover Evoque
+Range Rover Sport
+Volvo XC90
+Volkswagen Passat
+Volkswagen Tiguan
+Volkswagen Atlas
+Volkswagen Polo
+Volkswagen Type 2
+BMW 3 Series
+BMW 5 Series
+BMW 7 Series
+BMW M3
+BMW M4
+BMW M5
+BMW X5
+BMW X3
+BMW X6
+BMW i8
+BMW i3
+BMW Z4
+Mercedes-Benz C-Class
+Mercedes-Benz E-Class
+Mercedes-Benz S-Class
+Mercedes-Benz A-Class
+Mercedes-Benz CLA
+Mercedes-Benz GLE
+Mercedes-Benz Sprinter
+Mercedes-Benz SLS AMG
+Mercedes-AMG GT
+Audi A4
+Audi A6
+Audi A8
+Audi Q5
+Audi Q7
+Audi R8
+Audi TT
+Audi e-tron
+Porsche Cayenne
+Porsche Panamera
+Porsche Macan
+Porsche Taycan
+Porsche Boxster
+Porsche Cayman
+Porsche 918 Spyder
+Porsche Carrera GT
+Ferrari F8
+Ferrari SF90 Stradale
+Ferrari Roma
+Ferrari 488
+Ferrari F430
+Ferrari California
+Lamborghini Murciélago
+Lamborghini Gallardo
+Lamborghini Diablo
+Lamborghini Revuelto
+Lamborghini Sián
+Lamborghini Veneno
+McLaren 720S
+McLaren P1
+McLaren Senna
+McLaren F1
+Bugatti Divo
+Aston Martin DB5
+Aston Martin DB11
+Aston Martin Vantage
+Aston Martin Valkyrie
+Rolls-Royce Phantom VII
+Rolls-Royce Ghost
+Rolls-Royce Cullinan
+Rolls-Royce Wraith
+Bentley Continental GT
+Bentley Bentayga
+Jaguar E-Type
+Jaguar F-Type
+Jaguar XJ
+Jaguar F-Pace
+Maserati Quattroporte
+Maserati Ghibli
+Pagani Zonda
+Pagani Huayra
+Koenigsegg Agera
+Koenigsegg Jesko
+Lotus Elise
+Lotus Esprit
+Fiat Panda
+Fiat Punto
+Hyundai Ioniq 5
+Rivian R1T
+Rivian R1S
+Lucid Air
+Volkswagen ID.4
+Volkswagen ID. Buzz
+Renault Clio
+Renault Mégane
+Renault Twingo
+Citroen 2CV
+Opel Corsa
+Opel Astra
+Opel Insignia
+Ford Cortina
+Ford Capri
+Ford Sierra
+Ford Granada
+Ford Mondeo
+Ford Ka
+Ford Puma
+Ford Kuga
+Ford Anglia
+Škoda Octavia
+Škoda Fabia
+SEAT Ibiza
+SEAT León
+Nissan Qashqai
+Nissan Juke
+Nissan Micra
+Honda Fit
+Toyota Aygo
+Toyota Hilux
+Peugeot 206
+Peugeot 208
+Peugeot 308
+Reliant Robin
+Morris Minor
+Austin Metro
+Austin Allegro
+Triumph Spitfire
+MG MGB
+Land Rover Freelander
+Dacia Sandero
+Dacia Duster
+Toyota 86
+Subaru BRZ
+Subaru Forester
+Subaru Legacy
+Subaru Crosstrek
+Subaru Impreza
+Mazda3
+Mazda6
+Mazda CX-5
+Mazda RX-8
+Honda Prelude
+Honda S2000
+Honda Element
+Honda HR-V
+Honda Ridgeline
+Honda Passport
+Honda Insight
+Acura MDX
+Acura RDX
+Acura TL
+Infiniti G Line
+Infiniti Q50
+Lexus RX
+Lexus IS
+Lexus ES
+Lexus LFA
+Nissan Versa
+Nissan Kicks
+Nissan Xterra
+Nissan Cube
+Nissan Silvia
+Toyota AE86
+Toyota MR2
+Toyota Tercel
+Toyota Matrix
+Toyota Venza
+Toyota C-HR
+Toyota Mirai
+Mitsubishi Outlander
+Mitsubishi Mirage
+Mitsubishi Pajero
+Mitsubishi Galant
+Mitsubishi 3000GT
+Kia Stinger
+Kia Carnival
+Kia EV6
+Hyundai Genesis
+GMC Sierra
+GMC Yukon
+GMC Acadia
+GMC Terrain
+Chevrolet S-10
+Chevrolet HHR
+Chevrolet Chevette
+Chevrolet Trax
+Chevrolet Aveo
+Ford Flex
+Ford Excursion
+Ford Transit
+Ford Falcon
+Ford Fairlane
+Ford Torino
+Ford E-Series
+Ford Windstar
+Chrysler Voyager
+Chrysler Crossfire
+Chrysler 200
+Dodge Avenger
+Dodge Caliber
+Dodge Nitro
+Dodge Dakota
+Plymouth Fury
+Pontiac Bonneville
+Pontiac G6
+Pontiac Sunfire
+Oldsmobile 88
+Buick LaCrosse
+Buick Riviera
+Buick Roadmaster
+Buick Grand National
+Cadillac Fleetwood
+Cadillac XT5
+Lincoln MKZ
+Lincoln Aviator
+Lincoln MKX
+Mercury Sable
+Saturn Vue
+Saturn Ion
+Hummer H3
+Jeep CJ
+Jeep Commander
+Willys MB
+AMC Pacer
+Tesla Roadster
+Volkswagen Touareg
+BMW X7
+BMW X1
+BMW i4
+BMW iX
+BMW M2
+BMW 1 Series
+BMW 2 Series
+BMW 4 Series
+BMW 8 Series
+BMW Z3
+Mercedes-Benz GLC
+Mercedes-Benz GLA
+Mercedes-Benz GLS
+Mercedes-Benz CLS
+Mercedes-Benz SL-Class
+Mercedes-Benz 300 SL
+Audi A3
+Audi A5
+Audi A7
+Audi Q3
+Audi Q8
+Audi RS 6
+Audi e-tron GT
+Porsche 356
+Ferrari 812 Superfast
+Ferrari F12
+Ferrari 599
+Ferrari F50
+Ferrari 360
+Ferrari Purosangue
+Ferrari 250 GTO
+Ferrari Portofino
+Ferrari 308 GTB/GTS
+Lamborghini Miura
+McLaren 570S
+McLaren 12C
+McLaren Speedtail
+McLaren Artura
+Bugatti Tourbillon
+Aston Martin DB9
+Aston Martin DBS
+Aston Martin DBX
+Aston Martin Vanquish
+Rolls-Royce Dawn
+Rolls-Royce Spectre
+Rolls-Royce Silver Shadow
+Bentley Flying Spur
+Bentley Mulsanne
+Jaguar XF
+Jaguar XE
+Jaguar I-Pace
+Jaguar XJ220
+Land Rover Discovery Sport
+Range Rover Velar
+Maserati Levante
+Maserati GranTurismo
+Maserati MC20
+Alfa Romeo Giulia
+Alfa Romeo Stelvio
+Alfa Romeo 4C
+Lotus Evora
+Lotus Exige
+Fiat Multipla
+Mini Countryman
+Renault Scénic
+Renault Captur
+Renault Zoe
+Renault 5
+Peugeot 205
+Citroën C3
+Opel Vectra
+Opel Zafira
+Opel Mokka
+Vauxhall Cavalier
+Volvo XC60
+Volvo XC40
+Volvo S60
+Volvo 200 Series
+Nissan Note
+Nissan X-Trail
+Mazda2
+Mazda CX-30
+Mazda CX-9
+Suzuki Swift
+Suzuki Jimny
+Suzuki Vitara
+Suzuki Grand Vitara
+Kia Picanto
+Kia Niro
+Kia Seltos
+Kia EV9
+Hyundai i10
+Hyundai Ioniq 6
+Hyundai Santa Cruz
+Hyundai Venue
+Triumph TR7
+Chevrolet C/K
+Edsel
+Polestar 2
+
+[lure]
+# Picks that feel rare but lots of people reach for: the famous flops and the movie time machine.
+DeLorean
+Ford Pinto
+Pontiac Aztek
+AMC Gremlin
+Yugo
+
+[gem]
+# Real, deep and fun: the cars a few players in a hundred know a story about.
+Tucker 48
+Hudson Hornet
+Peel P50
+Isetta
+Volkswagen Karmann Ghia
+Plymouth Superbird
+Chevrolet Corvair
+Lancia Stratos
+
+[deep]
+
+[add]
+# Well-known models the list was missing.
+Chevrolet Impala|impala|chevy impala|chevrolet impala ss|impala ss|chevy impala ss|67 impala|1967 impala|1967 chevy impala|64 impala|1964 impala
+Lamborghini Huracán|huracan|lamborghini huracan|lambo huracan|huracan evo|lamborghini huracan evo|huracan performante|lamborghini huracan performante|huracan sto|huracan sterrato
+Ferrari Enzo|enzo|ferrari enzo|enzo ferrari
+LaFerrari|ferrari laferrari|la ferrari|laferrari aperta
+GMC Sierra|gmc sierra|sierra|sierra 1500|gmc sierra 1500|sierra denali|gmc sierra denali|sierra 2500|gmc sierra hd
+GMC Yukon|gmc yukon|yukon|yukon denali|gmc yukon denali|yukon xl|gmc yukon xl
+Dodge Journey|journey|dodge journey
+Chrysler Town & Country|chrysler town and country|town and country|town & country|chrysler town & country
+Jeep Liberty|liberty|jeep liberty
+Range Rover Evoque|evoque|range rover evoque|land rover evoque|land rover range rover evoque
+Jaguar F-Type|f type|jaguar f type|ftype
+Koenigsegg Agera|agera|koenigsegg agera|agera rs|koenigsegg agera rs
+Koenigsegg Jesko|jesko|koenigsegg jesko|jesko absolut|koenigsegg jesko absolut
+Koenigsegg Regera|regera|koenigsegg regera
+Koenigsegg One:1 (One-to-One)|koenigsegg one 1|one 1|koenigsegg one|koenigsegg one to one|one 1 one to one
+Koenigsegg CCX|ccx|koenigsegg ccx|ccxr|koenigsegg ccxr
+Koenigsegg Gemera|gemera|koenigsegg gemera
+Fiat Panda|panda|fiat panda
+Fiat Punto|punto|fiat punto|grande punto|fiat grande punto
+Renault Twingo|twingo|renault twingo
+Lucid Air|lucid air
+Rivian R1S|r1s|rivian r1s
+Volkswagen ID. Buzz|id buzz|vw id buzz|volkswagen id buzz|idbuzz
+Citroën DS|citroen ds|citroen ds19|ds19|ds 19|citroen ds21|ds21|ds 21|citroen ds23|ds23
+Lamborghini Revuelto|revuelto|lamborghini revuelto|lambo revuelto
+Lamborghini Sián|sian|lamborghini sian|sian fkp 37|lambo sian
+McLaren 720S|720s|mclaren 720s
+McLaren 750S|750s|mclaren 750s
+McLaren 765LT|765lt|mclaren 765lt
+Bugatti Bolide|bolide|bugatti bolide
+Buick Grand National|grand national|buick grand national|buick gnx|gnx
+Ford Super Duty|super duty|ford super duty|f 250|ford f 250|f250|f 350|ford f 350|f350|f 450|ford f 450|f450
+Ford F-100|f 100|ford f 100|f100
+Ford GT40|gt40|ford gt40|gt 40
+Nissan Versa|versa|nissan versa|versa note|nissan versa note
+Mitsubishi Eclipse|eclipse|mitsubishi eclipse|eclipse spyder|mitsubishi eclipse spyder
+Acura TSX|tsx|acura tsx
+Honda Clarity|clarity|honda clarity
+Dodge Stealth|stealth|dodge stealth
+Dodge Hornet|dodge hornet
+Volkswagen Taos|taos|vw taos|volkswagen taos
+Alfa Romeo Tonale|tonale|alfa romeo tonale|alfa tonale
+Mercury Marauder|marauder|mercury marauder
+Mercury Comet|comet|mercury comet
+Mercury Montego|mercury montego
+Pontiac Catalina|catalina|pontiac catalina
+Pontiac Sunbird|sunbird|pontiac sunbird|pontiac j2000|j2000
+Pontiac Phoenix|phoenix|pontiac phoenix
+Plymouth Satellite|satellite|plymouth satellite
+AMC AMX|amx|amc amx
+AMC Concord|amc concord|concord
+Nash Rambler|rambler|nash rambler|rambler american|amc rambler|rambler classic
+Nash Metropolitan|metropolitan|nash metropolitan
+Studebaker Champion|studebaker champion
+Studebaker Lark|studebaker lark
+Studebaker Hawk|studebaker hawk|studebaker golden hawk|golden hawk
+Duesenberg Model J|duesenberg model j|duesenberg j|model j
+Stutz Bearcat|bearcat|stutz bearcat
+Cord 810|cord 810|cord 812
+Auburn Speedster|auburn speedster|auburn boattail speedster|auburn 851
+Amphicar|amphicar|amphicar 770
+Messerschmitt KR200|kr200|messerschmitt kr200
+Saab 900|saab 900 turbo|900 turbo
+Saab 9000
+Volvo Amazon|volvo amazon|volvo 120|volvo 121|volvo 122|volvo 122s|amazon
+Triumph Stag|stag|triumph stag
+Triumph TR3|tr3|triumph tr3
+Hillman Minx|minx|hillman minx
+Sunbeam Alpine|sunbeam alpine
+Sunbeam Tiger|sunbeam tiger
+Ford Zodiac|zodiac|ford zodiac
+Morris Oxford|morris oxford|oxford
+Reliant Scimitar|scimitar|reliant scimitar
+Tesla Cybercab|cybercab|tesla cybercab
+# Spellings moved off the wrong answer (dropped below) and onto the right one.
+Honda Integra|integra|acura integra|honda quint integra|integra type r|acura integra type r|rsx|acura rsx type s
+Lexus LX|lexus lx|lx 570|lexus lx 570
+Lexus GX|lexus gx|gx 460|lexus gx 460
+Toyota Matrix|matrix
+Volvo V40|v40
+Volvo V50|v50
+Volvo S90|s90
+Volvo V90|v90
+Suzuki Grand Vitara|grand vitara
+Mitsubishi Outlander|mitsubishi outlander phev|outlander phev|outlander
+Toyota 86|86|toyota gt86|gt86|toyota gr86|gr86|scion fr s|frs|fr s|toyota 86 gt
+Volkswagen Type 2|microbus|vw microbus|vw bus|vw van|volkswagen van|hippie van|vw camper|volkswagen camper van|vw kombi|type 2|vw type 2
+# Varieties folded into their model (their data answers are dropped below).
+Volkswagen Golf|golf mk1|golf mk2|golf mk3|golf mk4|golf mk5|golf mk6|golf mk7|golf mk8|volkswagen golf mk1|volkswagen golf mk2|volkswagen golf mk3|volkswagen golf mk4|volkswagen golf mk5|volkswagen golf mk6|volkswagen golf mk7|volkswagen golf mk8|vw golf mk8|vw golf 8|golf c|rabbit|volkswagen rabbit|vw rabbit|volkswagen caribe|golf gti|gti|vw gti|volkswagen gti|volkswagen golf gti|golf r|vw golf r|volkswagen golf r|golf mk 7|golf 7|golf 8|golf r32
+Volkswagen Polo|polo|vw polo|volkswagen polo mk3|volkswagen polo mk4|volkswagen polo mk5|polo 6n|polo 9n|volkswagen polo sedan|polo gti|vw polo gti
+Opel Astra|opel astra h|opel astra f|vauxhall astra|astra h|holden astra|saturn astra|vauxhall astravan
+Volkswagen Beetle|volkswagen new beetle|new beetle|vw new beetle|volkswagen type 1|vw type 1|type 1|beetle convertible|super beetle|vw super beetle|punch buggy|slug bug|volkswagen bug|vw bug
+Ford Mustang|shelby mustang|mustang shelby|shelby gt500|gt500|shelby gt350|gt350|mustang gt|ford mustang gt|mustang mach 1|mach 1|boss 302|mustang boss 302|mustang gt500|ford mustang shelby gt500|mustang convertible|ford mustang ii|mustang ii|fox body|foxbody|fox body mustang|mustang fox body|shelby|stang
+Porsche 911|porsche 911 gt3|porsche gt3|gt3|gt3 rs|porsche 911 gt3 rs|porsche 911 gt2|gt2|gt2 rs|porsche 911 turbo|911 turbo|porsche carrera|carrera|911 carrera|porsche 911 carrera|carrera s|911 targa|porsche targa
+Honda Civic|honda civic type r|civic type r|type r|honda civic hybrid|civic hybrid|civic si|honda civic si
+Ferrari F8|ferrari f8 tributo|ferrari f8 spider|f8 tributo|f8 spider|f8
+Lamborghini Countach|lamborghini countach lpi 800 4|countach lpi 800 4|lambo countach
+Mercedes-Benz CLS|mercedes benz cls class|cls class|mercedes benz c218|mercedes benz c219|cls|mercedes cls class
+Isetta|bmw isetta|bubble car isetta
+Trabant|trabant 601|trabi
+# Everyday names for answers the list had.
+Mercedes-Benz G-Class|g class|g wagon|g wagen|gwagon|gwagen|mercedes g wagon|mercedes g class|mercedes benz g wagon|mercedes g wagen|mercedes benz g wagen|gelandewagen|mercedes gelandewagen|g63|amg g63|mercedes g63|mercedes amg g63|g500|mercedes g500
+Rolls-Royce Phantom VII|phantom|rolls phantom|rolls royce phantom drophead
+Chevrolet Chevy II / Nova|nova|chevy nova|chevy ii|chevrolet chevy ii|chevy ii nova|chevy 2
+Smart Fortwo|smart car|smart|smart fortwo car|smart for two|fortwo
+Mini Cooper|austin mini|morris mini|morris mini minor|mini minor|classic mini|rover mini|austin mini cooper|mini cooper s|cooper s|mini 1000|mini hardtop
+Ford F-150|f 150 raptor|ford f 150 raptor|raptor|ford raptor|f150 raptor|ford f series|f series|ford f 150 xlt
+Dodge Challenger|challenger hellcat|dodge challenger hellcat|dodge demon|challenger demon|srt demon|challenger srt|dodge challenger srt|challenger rt|challenger r t|demon
+Dodge Charger|charger hellcat|dodge charger hellcat|charger srt|dodge charger srt|charger daytona|dodge charger daytona|charger rt|charger r t
+Chevrolet Camaro|camaro ss|chevy camaro ss|camaro zl1|chevrolet camaro ss|iroc z|camaro iroc z|z28|camaro z28|iroc|zl1
+Chevrolet Corvette|corvette stingray|stingray|chevrolet corvette stingray|corvette z06|z06|chevy corvette|corvette c8 stingray|corvette zr1|corvette c8|corvette c7|corvette c6|corvette c5|corvette c4|corvette c3|corvette c2|corvette c1|c8 corvette|c7 corvette|c6 corvette
+Toyota Prius|prius prime|toyota prius prime
+Toyota Corolla|geo prizm|chevrolet prizm|chevy prizm|prizm|corolla hatchback|gr corolla|toyota gr corolla|auris
+Toyota Highlander|grand highlander|toyota grand highlander|highlander
+Toyota Platz|echo|toyota echo sedan|platz
+Jeep Wagoneer|grand wagoneer|jeep grand wagoneer|wagoneer
+Jeep CJ|cj7|cj 7|jeep cj7|cj5|cj 5|jeep cj5|cj|jeep cj 7|jeep scrambler|cj 8|jeep cj 8
+Willys MB|jeep willys|willys|willy s jeep|army jeep|ww2 jeep
+Range Rover|range rover classic|land rover range rover classic|range rover vogue|range rover autobiography
+Ram pickup|ram 1500|dodge ram 1500|ram 2500|dodge ram 2500|ram 3500|ram trx|dodge ram truck
+Chevrolet Silverado|silverado 1500|chevy silverado 1500|chevrolet silverado 1500|silverado 2500|chevy silverado hd
+Chevrolet Tahoe|chevy tahoe
+Hummer H1|hummer|humvee|hmmwv|hummer humvee|h1
+Lincoln MKX|nautilus|lincoln nautilus|mkx
+Kia Carnival|kia sedona|sedona|carnival
+Kia Opirus|kia amanti|amanti|opirus
+Kia Mohave|kia borrego|borrego|mohave
+Nissan Qashqai|nissan rogue sport|rogue sport|qashqai
+Nissan Silvia|nissan 240sx|240sx|nissan 180sx 240sx|silvia|s13|s14|s15|silvia s13|silvia s14|silvia s15|nissan silvia s13|nissan silvia s14|nissan silvia s15
+Nissan Fairlady Z|datsun 240z|240z|datsun 260z|260z|datsun 280z|280z|datsun z|nissan 280zx|280zx|datsun 280zx|fairlady|fairlady z|nissan 240z
+Nissan Bluebird|datsun 510|datsun bluebird
+Mazda Familia|mazda protege|protege|mazda protege5|protege5|mazda 323 protege|familia
+Infiniti G Line|infiniti g35|g35|infiniti g37|g37|g35 coupe|infiniti g35 coupe
+Infiniti QX70|infiniti fx35|fx35|infiniti fx45|fx45|qx70
+Subaru Impreza WRX|wrx|subaru wrx|impreza wrx
+Subaru Impreza WRX STI|subaru wrx sti|wrx sti|sti|subaru sti|impreza sti|subaru impreza sti|impreza wrx sti
+Saturn S-Series|saturn sl|saturn sl1|saturn sl2|saturn sc|saturn sc2|saturn sw
+Dodge Aries|plymouth reliant|reliant k|k car|dodge k car|aries
+Dodge Omni|plymouth horizon|horizon tc3|omni
+Chevrolet Bolt|chevrolet bolt euv|bolt euv|chevy bolt euv|chevrolet bolt ev|bolt ev|bolt|chevy bolt
+Chevrolet C/K|c10|chevy c10|chevrolet c10|c 10|chevy c 10|k10|chevy k10|chevrolet k10|c20|chevy c20|chevy c k|square body|squarebody|square body chevy
+Chevrolet S-10|gmc sonoma|sonoma|s 10|chevy s 10
+Chevrolet Astro|gmc safari|chevy astro|astro
+Chevrolet Express|gmc savana|savana|chevy express
+Volkswagen Transporter|eurovan|vw eurovan|volkswagen eurovan|transporter|vw transporter
+Volvo 200 Series|volvo 240|volvo 244|volvo 245|volvo 242|volvo 260
+Volvo 900 Series|volvo 940|volvo 960
+Austin 7|austin seven
+Austin FX4|fx4|black cab|london black cab|london taxi|london cab|austin fx4 taxi
+Fiat 500 "Topolino"|topolino
+Princess|austin princess|leyland princess
+Volkswagen Passat|passat cc|volkswagen passat cc|vw cc|volkswagen cc|passat
+Mitsubishi Triton|mitsubishi l200|l200
+Toyota iQ|iq|toyota iq car
+Opel Cascada|buick cascada|cascada|vauxhall cascada
+Nissan Navara|nissan hardbody|hardbody|navara
+# Bare model names, make nicknames (Chevy, VW, Mercedes, Alfa, Olds, Lambo) and other everyday forms.
+Ford Expedition|expedition
+Hyundai Lavita|lavita
+Hyundai Tucson|tucson
+Bugatti Royale|royale
+Chevrolet Equinox|equinox|chevy equinox
+Ford Taurus|taurus|taurus sho|ford taurus sho
+Nissan Sentra|sentra
+Aston Martin Valkyrie|valkyrie
+Mercedes-Benz EQS|eqs
+Jeep Grand Cherokee|grand cherokee|trackhawk|grand cherokee trackhawk|jeep trackhawk|grand cherokee srt|jeep srt8|grand cherokee l|jeep grand cherokee l
+Jeep Cherokee|cherokee
+Ford Escort|escort
+Dodge Viper|viper|viper gts|viper acr|srt viper|dodge viper gts|dodge viper acr|viper srt 10
+Ford Fusion|fusion
+Nissan Altima|altima
+Chevrolet Malibu|malibu|chevy malibu
+Subaru Forester|forester
+Sachsenring P240|p240
+Toyota Tundra|tundra
+Ford Ranger|ranger
+Nissan Maxima|maxima
+Lincoln Continental|continental
+Ford Model A|model a|model a ford
+Mitsubishi Lancer|lancer
+Dodge Durango|durango
+Toyota HiAce|hiace
+Mazda RX-7|rx 7|fd rx7|rx7 fd|fc rx7|mazda rx7 fd
+Pontiac Firebird|firebird|trans am|pontiac trans am|firebird trans am|transam|pontiac firebird trans am
+Dacia Sandero|sandero
+Lamborghini Murciélago|murcielago|lambo murcielago
+Toyota Yaris|yaris
+Nissan Rogue|rogue
+Lamborghini Gallardo|gallardo|lambo gallardo
+Benz Patent-Motorwagen|patent motorwagen
+Škoda Octavia|octavia
+Lamborghini Diablo|diablo|lambo diablo
+Mercedes-Benz SLR McLaren|slr mclaren|mercedes slr mclaren|slr
+Volkswagen Touareg|touareg|vw touareg
+Toyota Hilux|hilux
+Ford Mondeo|mondeo
+Porsche Panamera|panamera
+Hyundai Accent|accent
+Ferrari F430|f430|430|ferrari 430
+Lincoln Navigator|navigator
+SEAT Ibiza|ibiza
+Renault Mégane|megane
+Dacia Logan|logan
+Toyota Aygo|aygo
+Opel Calibra|calibra
+Opel Corsa|vauxhall corsa|corsa|holden barina corsa|vauxhall nova
+Lada Niva|niva
+Porsche 918 Spyder|918 spyder|918|porsche 918
+Škoda Yeti|yeti
+Porsche Boxster|boxster
+Opel Insignia|vauxhall insignia|buick regal tourx|insignia
+Citroën Xsara|xsara
+Mazda RX-8|rx 8
+Mitsubishi Pajero|pajero|montero
+Audi Quattro|quattro|ur quattro|urquattro
+Kia Picanto|picanto
+Škoda Superb|superb
+Kia Ceed|ceed
+Opel Vectra|vectra|vauxhall vectra
+Dacia Duster|duster
+Kia Rio|rio
+Chevrolet Cruze|cruze|chevy cruze
+Hyundai i10|i10
+Mercedes-Benz SLS AMG|sls amg|mercedes sls amg|sls|mercedes sls
+Opel Kadett|kadett|vauxhall astra mk1|vauxhall belmont
+Fiat Uno|uno
+Ferrari F50|f50
+Lamborghini Miura|miura|lambo miura
+Ford Transit|transit|transit van|ford transit van
+Hyundai Santa Fe|santa fe
+Kia Sportage|sportage
+Volkswagen Touran|touran|vw touran
+Chevrolet Aveo|chevy aveo|chevy sonic|aveo|sonic
+Hyundai i30|i30
+Ford Kuga|kuga
+Mercedes-Benz W124|w124|mercedes w124
+Opel Zafira|zafira|vauxhall zafira tourer
+Suzuki Swift|swift
+SEAT León|leon
+Lamborghini Veneno|veneno|lambo veneno
+Nissan X-Trail|x trail
+Opel Adam|adam|vauxhall adam
+Ferrari 250 GTO|250 gto
+Kia Sorento|sorento
+Ferrari 288 GTO|288 gto
+Renault Laguna|laguna
+Opel Ascona|ascona
+Volkswagen Eos|eos|vw eos
+Nissan Micra|micra
+Citroën Berlingo|berlingo
+Lamborghini Reventón|reventon|lambo reventon
+Citroën Traction Avant|traction avant
+Ford C-Max|c max
+Lada Vesta|vesta
+Aston Martin DB5|db5
+Chrysler Neon|neon|dodge srt 4|srt 4|neon srt 4|dodge neon srt 4
+Hyundai i20|i20
+Hyundai Sonata|sonata
+Mercedes-Benz W201|w201|mercedes w201|mercedes 190e|190e|mercedes benz 190e|baby benz
+Ford S-Max|s max
+Mercedes-Benz 300 SL|300 sl|mercedes 300 sl|gullwing|mercedes gullwing
+Honda NSX|nsx
+Honda Prelude|prelude
+Volkswagen Scirocco|scirocco
+Ford Crown Victoria|crown victoria|crown vic|ford crown vic|crown victoria police interceptor|crown vic police interceptor
+Fiat Cinquecento|cinquecento
+Ford Edge|edge
+Volkswagen Amarok|amarok|vw amarok
+Chrysler PT Cruiser|pt cruiser
+Citroën Dyane|dyane
+Opel Meriva|meriva|vauxhall meriva
+Alfa Romeo MiTo|mito|alfa mito
+Renault Trafic|trafic
+Ferrari F355|f355|355|ferrari 355
+Toyota Mirai|mirai
+Nissan Juke|juke
+Chevrolet Bel Air|bel air|chevy bel air|57 chevy|57 bel air|1957 bel air|1957 chevy bel air|chevy bel air 57|1957 chevrolet bel air
+Nissan Skyline|skyline
+Maserati GranTurismo|granturismo
+Volkswagen Phaeton|phaeton|vw phaeton
+Škoda Felicia|felicia
+Chevrolet Captiva|captiva|chevy captiva
+Renault Zoe|zoe
+Fiat Tipo|tipo
+Volkswagen Lupo|lupo|vw lupo
+Opel Agila|agila|vauxhall agila a
+Nissan Primera|primera
+Ford Galaxy|galaxy
+Mercedes-Benz M-Class|m class|mercedes m class|mercedes ml|ml350|ml 350|mercedes ml350|ml class
+Honda S2000|s2000|s2k
+Volkswagen Caddy|caddy
+Ferrari F12|f12
+Mitsubishi i-MiEV|i miev
+Nissan Patrol|patrol
+Volkswagen Crafter|crafter|vw crafter
+Porsche Taycan|taycan
+Hyundai Getz|getz
+Fiat Multipla|multipla
+GAZ-M20 Pobeda|m20 pobeda
+Audi RS 6|rs 6|rs6 avant|audi rs6 avant
+Aston Martin One-77|one 77
+Volkswagen Sharan|sharan|vw sharan
+Bentley Continental GT|continental gt
+Mitsubishi Galant|galant
+Citroën Xantia|xantia
+Lancia Delta|delta|delta integrale|lancia delta integrale|integrale
+Opel Manta|manta
+Citroën Saxo|saxo
+Mercedes-Benz CLA|cla
+Alfa Romeo Giulia|giulia|alfa giulia
+Porsche Macan|macan
+Fiat Croma|croma
+Opel Combo|combo
+Fiat Ducato|ducato
+Lada Kalina|kalina
+Suzuki Jimny|jimny|samurai
+Honda HR-V|hr v
+Nissan 350Z|350z
+Daewoo Lacetti|lacetti|optra|chevrolet optra|chevy optra
+Opel Tigra|tigra|vauxhall tigra
+Lada Priora|priora
+Renault Dauphine|dauphine
+Lada Granta|granta
+Chrysler Voyager|voyager
+Aston Martin DB9|db9
+Aston Martin Rapide|rapide
+Mercedes-Benz W114/W115|w114 w115|mercedes w114 w115
+Mercedes-Benz W123|w123|mercedes w123
+Renault Espace|espace
+Chevrolet Cobalt|cobalt|chevy cobalt
+Volkswagen Corrado|corrado|vw corrado
+Lancia Thesis|thesis
+Citroën Visa|visa
+Opel Senator|senator|vauxhall senator
+Volvo S60|s60
+Fiat Stilo|stilo
+McLaren 12C|12c
+Maserati Quattroporte|quattroporte
+Chevrolet Spark|spark|chevy spark
+Bentley Bentayga|bentayga
+Volvo XC40|xc40
+Opel Antara|antara|vauxhall antara
+Lada Riva|riva
+Lamborghini Espada|espada|lambo espada
+SEAT Arosa|arosa
+Maserati MC12|mc12
+Ford Granada|granada
+Opel Frontera|frontera|vauxhall frontera
+Ford Cortina|cortina
+Škoda Rapid|rapid
+Subaru Legacy|legacy
+Jaguar XJ220|xj220
+Chrysler Cordoba|cordoba
+Ford Scorpio|scorpio
+Bugatti EB 110|eb 110
+Suzuki SX4|sx4
+Cadillac CTS|cts
+Nissan Note|note
+Renault Captur|captur
+Honda Insight|insight
+Volkswagen Fox|fox|vw fox
+Lancia Stratos|stratos
+Fiat Doblò|doblo
+Citroën Xsara Picasso|xsara picasso|citroen picasso
+Land Rover Freelander|freelander
+Lotus Elise|elise
+Fiat Bravo|bravo
+Lada Samara|samara
+Volkswagen T-Roc|t roc|vw t roc
+Toyota MR2|mr2
+Toyota 2000GT|2000gt
+Renault Talisman|talisman
+Jaguar I-Pace|i pace
+Toyota Avalon|avalon
+Volkswagen ID.3|id3|vw id3
+Ford Falcon|falcon
+Lancia Thema|thema
+Škoda Roomster|roomster
+Lamborghini 350 GT|350 gt|lambo 350 gt
+Daewoo Nexia|nexia
+Hyundai Veracruz|veracruz
+Daewoo Lanos|lanos
+Lincoln Town Car|town car
+Hyundai i40|i40
+Citroën Méhari|mehari
+Kia EV6|ev6
+Aston Martin Vantage|vantage
+Peel P50|p50
+Opel Mokka|mokka|vauxhall mokka x|mokka x
+SSC Ultimate Aero|ultimate aero
+Lamborghini Jalpa|jalpa|lambo jalpa
+Mitsubishi Pajero Sport|pajero sport|montero sport
+Renault 4CV|4cv
+Renault Kangoo|kangoo
+SEAT Altea|altea
+Citroën C4 Cactus|c4 cactus
+Volvo XC60|xc60
+Mercedes-Benz W140|w140|mercedes w140
+SEAT Toledo|toledo
+Lancia Lybra|lybra
+Mercedes-Benz GLA|gla|mercedes gla
+Ford Anglia|anglia
+Ford Capri|capri
+Holden Commodore|commodore|vauxhall vxr8|vxr8
+Smart Forfour|forfour
+Lexus LFA|lfa
+Range Rover Velar|velar
+Škoda Karoq|karoq
+Mitsubishi Carisma|carisma
+Lamborghini LM002|lm002|lambo lm002
+Peugeot RCZ|rcz
+Hyundai Kona|kona
+Bugatti Divo|divo
+Lancia Dedra|dedra
+Daewoo Leganza|leganza
+Lamborghini Islero|islero|lambo islero
+Kia Cerato|cerato
+Mercedes-Benz Citan|citan|mercedes citan
+Toyota Crown|crown
+Hyundai Atos|atos
+Hyundai Tiburon|tiburon
+Alfa Romeo Alfa 6|alfa 6|alfa alfa 6
+Ford Puma|puma
+Volvo S80|s80
+Rolls-Royce Ghost|ghost|rolls ghost
+Aston Martin Vanquish|vanquish
+Renault Twizy|twizy
+Ford Orion|orion
+Renault Koleos|koleos
+Ferrari 612 Scaglietti|612 scaglietti|612|ferrari 612
+Renault Vel Satis|vel satis
+Nissan 370Z|370z
+Ford Probe|probe
+Cadillac BLS|bls
+Lamborghini Estoque|estoque|lambo estoque
+Renault Fluence|fluence
+Chevrolet TrailBlazer|trailblazer|chevy trailblazer
+Citroën Ami|ami
+Mercedes-Benz GLS|gls|mercedes gls
+Daihatsu Terios|terios
+Nissan Sunny|sunny
+Škoda Kodiaq|kodiaq
+Land Rover Discovery|discovery
+Mitsubishi Grandis|grandis
+Nissan Almera|almera
+Mazda CX-3|cx 3
+Aston Martin DB11|db11
+Volkswagen Arteon|arteon
+Toyota Starlet|starlet
+Alfa Romeo Alfasud|alfasud|alfa alfasud
+Mercedes-Benz EQC|eqc|mercedes eqc
+Pagani Huayra|huayra
+Nissan Pathfinder|pathfinder
+Toyota Previa|previa
+Daewoo Tosca|tosca
+Hyundai Pony|pony
+Škoda Favorit|favorit
+Ford Transit Connect|transit connect
+Zastava Skala|skala
+Daewoo Espero|espero
+Audi RS 4|rs 4
+Lancia Prisma|prisma
+Lancia Kappa|kappa
+Hyundai Veloster|veloster
+Aston Martin DBS|dbs
+Toyota Tercel|tercel
+Hyundai Equus|equus
+Mercedes-Benz Vito|vito|mercedes vito
+Kia Carens|carens
+Alfa Romeo 8C Competizione|8c competizione|alfa 8c competizione
+Daewoo Matiz|matiz
+Mazda CX-9|cx 9
+Alfa Romeo Giulietta|giulietta|alfa giulietta
+Autobianchi Y10|y10
+Citroën Jumpy|jumpy
+Chevrolet Caprice|caprice|caprice classic|chevrolet caprice classic|box chevy|bubble caprice
+Alfa Romeo Alfetta|alfetta|alfa alfetta
+Gumpert Apollo|apollo
+Jeep Compass|compass
+Fiat Ritmo|ritmo
+Fiat Linea|linea
+Ferrari Daytona|daytona
+Fiat Fiorino|fiorino
+Suzuki Alto|alto
+Renault Safrane|safrane
+Mitsubishi Colt|colt
+Buick Regal|regal
+Lancia Rally 037|rally 037
+Lamborghini Urraco|urraco|lambo urraco
+Opel Rekord|rekord
+Alfa Romeo Stelvio|stelvio|alfa stelvio
+Fiat Tempra|tempra
+Volvo V70|v70
+Nissan 300ZX|300zx
+Toyota Sienna|sienna
+Lamborghini 400 GT|400 gt|lambo 400 gt
+Lotus Exige|exige
+Tata Indica|indica
+Jeep Renegade|renegade
+Mitsubishi ASX|asx
+Opel Karl|karl
+Buick Century|century
+Lamborghini Centenario|centenario|lambo centenario
+Renault Fuego|fuego
+SEAT Alhambra|alhambra
+Chevrolet Monza|monza|chevy monza
+Škoda Kamiq|kamiq
+Ferrari 308 GTB/GTS|308 gtb gts|ferrari 308|308 gtb|ferrari 308 gtb|308 gts|ferrari 308 gts
+Škoda Scala|scala
+Aston Martin DBX|dbx
+Jaguar XK120|xk120
+Mazda CX-30|cx 30
+Toyota Fortuner|fortuner
+Volkswagen ID.4|id4
+Cadillac Eldorado|eldorado
+Mercedes-Benz W126|w126|mercedes w126
+Mercedes-Benz W120/W121|w120 w121|mercedes w120 w121|mercedes ponton|ponton|mercedes benz ponton
+Subaru Justy|justy
+Lancia Fulvia|fulvia
+Buick LaCrosse|lacrosse
+Daewoo Nubira|nubira
+Kia Venga|venga
+Fiat Palio|palio
+Nissan Tiida|tiida
+Mercury Cougar|cougar
+Mercedes-Benz W116|w116|mercedes w116
+Fiat 500L|500l
+Renault 5 E-Tech|5 e tech
+Chevrolet Orlando|orlando|chevy orlando
+Fiat X1/9|x1 9
+Opel Signum|signum|vauxhall signum
+Suzuki Splash|splash
+Ford Galaxie|galaxie
+Morris Minor|minor
+Toyota Alphard|alphard
+Audi RS 2 Avant|rs 2 avant
+Citroën C3 Picasso|c3 picasso
+Mercedes-Benz CLK GTR|clk gtr|mercedes clk gtr
+Benz Velo|velo
+Lancia Beta|beta
+Peugeot Partner|partner
+Lancia Musa|musa
+Lamborghini Jarama|jarama|lambo jarama
+Nissan Teana|teana
+Chevrolet El Camino|el camino|chevy el camino
+Chevrolet Trax|trax|chevy trax
+Chevrolet Traverse|traverse|chevy traverse
+Chrysler Crossfire|crossfire
+Citroën LNA|lna
+Citroën H Van|h van
+Maserati Ghibli|ghibli
+Renault Modus|modus
+Citroën C4 Picasso|c4 picasso
+Fiat Seicento|seicento
+Ford Taunus|taunus
+McLaren 650S|650s
+Nissan Cube|cube
+Mercedes-Benz GLC|glc|mercedes glc
+Lotus Esprit|esprit
+Audi Q4 e-tron|q4 e tron
+Ferrari SF90 Stradale|sf90 stradale|sf90|ferrari sf90
+Mazda MX-30|mx 30
+Ferrari Roma|roma
+Toyota Corolla Cross|corolla cross
+Pontiac GTO|gto|goat|gto judge|pontiac gto judge
+Cadillac de Ville series|deville|de ville|coupe de ville|sedan de ville|cadillac deville|cadillac coupe deville|cadillac sedan deville|cadillac coupe de ville
+Maserati Levante|levante
+Pontiac Solstice|solstice
+Hyundai ix20|ix20
+Mercedes-Benz W110|w110|mercedes w110
+General Motors EV1|ev1
+Audi F103|f103
+Hyundai Genesis|genesis
+Hyundai Terracan|terracan
+Alfa Romeo Montreal|montreal|alfa montreal
+Chevrolet Cavalier|cavalier|chevy cavalier
+Ferrari Purosangue|purosangue
+Chevrolet HHR|hhr|chevy hhr
+Lancia Gamma|gamma
+NSU Ro 80|ro 80
+Hindustan Ambassador|ambassador
+Suzuki Aerio|aerio
+Audi allroad quattro|allroad quattro|allroad|audi allroad|a6 allroad|audi a6 allroad|a4 allroad|audi a4 allroad
+Mitsubishi 3000GT|3000gt
+Nissan Titan|titan
+Lancia Flaminia|flaminia
+Fiat Barchetta|barchetta
+Citroën C15|c15
+Suzuki Ignis|ignis
+Nissan Serena|serena
+Buick Riviera|riviera
+Cadillac XTS|xts
+Renault Symbol|symbol
+Opel Sintra|sintra
+Ford Zephyr|zephyr
+Hennessey Venom GT|venom gt
+Chevrolet Chevelle|chevelle|chevy chevelle|chevelle ss|chevy chevelle ss|chevelle malibu|chevrolet chevelle ss
+Fiat 500X|500x
+SEAT Exeo|exeo
+Dacia Lodgy|lodgy
+Hyundai Ioniq|ioniq
+Kia Niro|niro
+Toyota 4Runner|4runner|4 runner|four runner|toyota four runner|4runner trd
+SEAT Arona|arona
+Ferrari 812 Superfast|812 superfast|812|ferrari 812
+Nissan Murano|murano
+Maserati 3200 GT|3200 gt
+Ford Excursion|excursion
+Kia Stinger|stinger
+Fiat Regata|regata
+Ford Torino|torino|gran torino|ford gran torino
+Škoda Enyaq|enyaq
+Kia Stonic|stonic
+Jaguar E-Pace|e pace
+Volkswagen T-Cross|t cross|vw t cross
+Chrysler Horizon|horizon
+Toyota AE86|ae86|levin|corolla levin|sprinter trueno|toyota sprinter trueno|toyota corolla levin
+Fiat Siena|siena
+Volkswagen Taigo|taigo|vw taigo
+Chevrolet SSR|ssr|chevy ssr
+Ferrari Berlinetta Boxer|berlinetta boxer
+Hyundai Trajet|trajet
+Autobianchi A112|a112
+Lotus Evora|evora
+Mitsubishi Space Star|space star
+Aston Martin DB4|db4
+Lotus Elan|elan
+Honda Legend|legend|acura legend
+Hyundai Stellar|stellar
+Audi e-tron|e tron
+Ford Laser|laser
+Kia Sephia|sephia
+Aston Martin DB7|db7
+Hyundai Excel|excel
+Cadillac DTS|dts
+Lotus Carlton|carlton
+Cadillac XLR|xlr
+Honda Stream|stream
+Renault Latitude|latitude
+Chevrolet Avalanche|avalanche|chevy avalanche
+Buick Enclave|enclave
+Ford Flex|flex
+Talbot Tagora|tagora
+Mercedes-Benz 190 SL|190 sl|mercedes 190 sl
+Dodge Caliber|caliber
+IKCO Samand|samand
+Toyota Paseo|paseo
+Mazda Premacy|premacy
+Xiaomi SU7|su7
+Alpine A110|a110|renault alpine|renault alpine a110
+Toyota Avanza|avanza
+Bentley Azure|azure
+Mercedes-Benz CL-Class|cl class|mercedes cl class
+Subaru Leone|leone
+Lancia Ypsilon|ypsilon
+Daihatsu Applause|applause
+Rover SD1|sd1
+Volvo PV444/544|pv444 544
+Fiat Strada|strada
+Cadillac Allanté|allante
+Cadillac Seville|seville
+Cadillac ATS|ats
+Dodge Dart|dart
+Dodge Nitro|nitro
+Toyota Carina|carina
+Citroën C-Crosser|c crosser
+Renault Avantime|avantime
+Volkswagen Karmann Ghia|karmann ghia|vw karmann ghia|karman ghia|vw karman ghia|volkswagen karman ghia
+Mazda CX-7|cx 7
+SsangYong Rexton|rexton
+Dacia Solenza|solenza
+Land Rover Discovery Sport|discovery sport
+Mercedes-Benz GLB|glb|mercedes glb
+De Tomaso Pantera|pantera
+SEAT Inca|inca
+Fiat 124 Spider|124 spider
+Ford RS200|rs200
+Mercury Grand Marquis|grand marquis|mercury marquis|marquis
+Fiat Marea|marea
+Ferrari Portofino|portofino
+Rimac Nevera|nevera
+Renault Arkana|arkana
+Subaru Tribeca|tribeca
+Honda CR-Z|cr z
+Bugatti Centodieci|centodieci
+Nissan Ariya|ariya
+Nissan Cedric|cedric
+Cadillac Lyriq|lyriq
+Daewoo Magnus|magnus
+Kia Pride|pride
+Daewoo Tico|tico
+Volkswagen Gol|gol|vw gol
+Dodge Avenger|avenger
+Škoda 1000 MB|1000 mb
+Škoda Citigo|citigo
+Nissan Z-car|z car
+Hyundai Grandeur|grandeur
+AMC Pacer|pacer
+Rolls-Royce Wraith|wraith|rolls wraith
+Subaru SVX|svx
+SSC Tuatara|tuatara
+Rolls-Royce Silver Shadow|silver shadow|rolls silver shadow
+Mazda BT-50|bt 50
+Fiat Duna|duna
+BYD Dolphin|dolphin
+Dacia Jogger|jogger
+Piaggio Ape|ape
+Chevrolet Lumina|lumina|chevy lumina
+Toyota Cressida|cressida
+Rolls-Royce Spectre|spectre|rolls spectre
+Mazda Luce|luce
+Alfa Romeo Arna|arna|alfa arna
+Renault 4 E-Tech|4 e tech
+Volkswagen K70|k70
+Lada Xray|xray
+Isuzu D-Max|d max
+Mazda MX-3|mx 3
+Opel Olympia|olympia
+Alfa Romeo 1750 Berlina|1750 berlina|alfa 1750 berlina
+Bentley Mulsanne|mulsanne
+Mazda MX-6|mx 6
+Opel Kapitän|kapitan
+Suzuki Kizashi|kizashi
+Volkswagen Golf Plus|golf plus|vw golf plus
+Nissan Pulsar|pulsar
+Mercedes-Benz W111|w111|mercedes w111
+Dodge Dakota|dakota
+Mercedes-Benz W113|w113|mercedes w113|pagoda|mercedes pagoda|pagoda sl|mercedes 280sl|280sl|230sl|250sl
+Lancia Lambda|lambda
+Rolls-Royce Silver Cloud|silver cloud|rolls silver cloud
+Nissan Elgrand|elgrand
+Ford Quadricycle|quadricycle
+Fiat Albea|albea
+Chevrolet Colorado|colorado|chevy colorado
+Chevrolet Corvair|corvair|chevy corvair
+Honda Pilot|pilot
+Chrysler Sebring|sebring
+Hyundai Creta|creta
+Renault Kwid|kwid
+Cadillac CT6|ct6
+Dodge Intrepid|intrepid
+Ferrari 575M Maranello|575m maranello
+Mercedes-Benz Vaneo|vaneo|mercedes vaneo
+Cadillac XT5|xt5
+Opel Crossland|crossland|vauxhall crossland|vauxhall crossland x
+Citroën C5 Aircross|c5 aircross
+McLaren Senna|senna
+Hyundai Nexo|nexo
+Hyundai Palisade|palisade
+Audi Q8 e-tron|q8 e tron
+Ford B-Max|b max
+Maserati MC20|mc20
+Saab 9-7X|9 7x
+Honda FR-V|fr v
+BMC ADO17|ado17
+Aston Martin DB2|db2
+Cadillac Brougham|brougham
+Kia Cadenza|cadenza
+Kia Optima|optima
+Volvo P1800|p1800
+Chery QQ3|qq3
+Rolls-Royce Camargue|camargue
+Hyundai Eon|eon
+Daewoo Kalos|kalos
+Chrysler 300M|300m
+Honda Concerto|concerto
+Polski Fiat 125p|125p
+Talbot Samba|samba
+Lotus Emira|emira
+Honda Freed|freed
+Dodge Diplomat|diplomat
+Renault Austral|austral
+Mercedes-Benz W136|w136|mercedes w136
+Toyota Sequoia|sequoia
+Mercedes-Benz EQS SUV|eqs suv|mercedes eqs suv
+Ferrari 12Cilindri|12cilindri
+Rolls-Royce Corniche|corniche|rolls corniche
+Lincoln MKS|mks
+Volkswagen ID.7|id7|vw id7
+SEAT Málaga|malaga
+Oldsmobile Toronado|toronado|olds toronado
+Citroën C4 Aircross|c4 aircross
+Aston Martin Virage|virage
+Jeep Patriot|patriot
+Plymouth Fury|fury
+Lincoln MKZ|mkz
+Simca Vedette|vedette
+SEAT Marbella|marbella
+Lincoln Aviator|aviator
+Toyota Publica|publica
+Nissan Laurel|laurel
+Bentley Arnage|arnage
+Renault R25|r25
+Mercedes-Benz W112|w112|mercedes w112
+Rimac Concept One|concept one
+Renault Sport Spider|sport spider
+Lancia Flavia|flavia
+Mazda Tribute|tribute
+Cadillac Catera|catera
+Cadillac SRX|srx
+Mercedes-Benz W108/W109|w108 w109|mercedes w108 w109
+Ferrari GT4|gt4
+Buick Electra|electra
+Buick LeSabre|lesabre
+Chevrolet S-10 Blazer|s 10 blazer|chevy s 10 blazer
+Chevrolet Uplander|uplander|chevy uplander
+FSC Żuk|zuk
+BMW New Class|new class
+Citroën M35|m35
+Infiniti Q50|q50
+Citroën C3 Aircross|c3 aircross
+Daihatsu Sirion|sirion
+Peugeot Expert|expert
+Dacia SupeRNova|supernova
+Rolls-Royce Dawn|dawn|rolls dawn
+Volkswagen Atlas|atlas|vw atlas|atlas cross sport|vw atlas cross sport|volkswagen atlas cross sport
+Fiat Argo|argo
+Proton Wira|wira
+Oldsmobile Cutlass|cutlass|olds cutlass|cutlass supreme|oldsmobile cutlass supreme|cutlass ciera|oldsmobile cutlass ciera
+Nissan NV200|nv200
+Cadillac XT4|xt4
+Toyota Innova|innova
+Cadillac XT6|xt6
+Hyundai Bayon|bayon
+Volkswagen Vento|vento|vw vento
+Toyota Caldina|caldina
+Fisker Karma|karma
+Mercedes-Benz EQE|eqe|mercedes eqe
+BMW iX3|ix3
+SsangYong Actyon|actyon
+Suzuki Wagon R|wagon r
+Benz Viktoria|viktoria
+BMW 3200 CS|3200 cs
+Ferrari Mondial|mondial
+Austin Allegro|allegro
+Hyundai Starex|starex
+Hyundai Genesis Coupe|genesis coupe
+Mazda Demio|demio
+Ford Five Hundred|five hundred
+Pontiac Fiero|fiero
+Fiat Sedici|sedici
+Renault Caravelle|caravelle
+Kia Credos|credos
+Mitsubishi Pajero Mini|pajero mini
+Autobianchi Bianchina|bianchina
+Opel Admiral|admiral
+Lada Largus|largus
+Mazda MPV|mpv
+Suzuki Cultus Crescent|cultus crescent
+Lotus Eletre|eletre
+Mitsubishi Pajero iO|pajero io
+Steyr-Puch Pinzgauer|pinzgauer
+Volkswagen Santana|santana|vw santana
+Lamborghini Temerario|temerario|lambo temerario
+Bugatti Tourbillon|tourbillon
+Saab 9-4X|9 4x
+Mitsubishi Starion|starion
+BYD Seal|seal
+Simca Aronde|aronde
+Alfa Romeo 33 Stradale|33 stradale|alfa 33 stradale
+Mini Countryman|countryman
+SEAT Mii|mii
+SsangYong Rodius|rodius
+Mazda R360|r360
+Lotus Europa|europa
+Infiniti QX50|qx50
+Hudson Hornet|hornet
+Infiniti Q45|q45
+Matra Bagheera|bagheera
+Toyota Ractis|ractis
+Subaru Rex|rex
+Toyota Urban Cruiser|urban cruiser
+Matra Rancho|rancho
+Alfa Romeo GTA|gta|alfa gta
+Maserati Khamsin|khamsin
+Renault R23|r23
+Subaru Vivio|vivio
+Morris Marina|marina
+Pontiac Vibe|vibe
+Renault Estafette|estafette
+Volvo ÖV 4|ov 4
+Fiat Scudo|scudo
+Lancia Aprilia|aprilia
+Dacia Dokker|dokker
+GMC Acadia|acadia
+Rolls-Royce Silver Seraph|silver seraph
+Buick Park Avenue|park avenue
+Ford Prefect|prefect
+Fiat Dino|dino
+Buick Lucerne|lucerne
+Infiniti QX60|qx60
+Ford LTD Crown Victoria|ltd crown victoria
+Ford Courier|courier
+TVR Sagaris|sagaris
+Toyota Vios|vios
+Subaru BRZ|brz
+Citroën Jumper|jumper
+Daihatsu Copen|copen
+Suzuki Celerio|celerio
+De Tomaso Guarà|guara
+De Tomaso Mangusta|mangusta
+SsangYong Korando|korando
+Lincoln MKT|mkt
+Infiniti Q30|q30
+Mitsubishi Mirage|mirage
+Ferrari GTC4Lusso|gtc4lusso
+Mitsubishi Eclipse Cross|eclipse cross
+Chevrolet Vega|vega|chevy vega
+Suzuki XL-7|xl 7
+Fiat Argenta|argenta
+Fiat Campagnola|campagnola
+McLaren Artura|artura
+Acura MDX|mdx
+Cadillac CT5|ct5
+Hyundai Venue|venue
+Lotus Evija|evija
+Cadillac CT4|ct4
+Nissan Quest|quest
+Cupra Tavascan|tavascan
+FSO Warszawa|warszawa
+Maserati Grecale|grecale
+Pontiac Torrent|torrent
+Pontiac Grand Am|grand am
+Jaguar XK150|xk150
+ZAZ Tavria|tavria
+Ford Fairlane|fairlane
+Rolls-Royce Silver Wraith|silver wraith
+Dacia Lăstun|lastun
+Zenvo ST1|st1
+Mitsubishi Chariot|chariot
+Alfa Romeo Romeo|romeo
+Acura RDX|rdx
+Dodge Dynasty|dynasty
+Nissan Terrano II|terrano ii
+Plymouth Valiant|valiant
+Mercedes-Benz MB100|mb100|mercedes mb100
+Chrysler Airflow|airflow
+Škoda Kushaq|kushaq
+Hyundai Staria|staria
+Dodge Super Bee|super bee
+Renault Megane E-Tech Electric|megane e tech electric
+Ferrari Daytona SP3|daytona sp3
+Kia EV9|ev9
+Mazda CX-60|cx 60
+Honda Element|element
+Ford Capri EV|capri ev
+Mercedes-Benz 260 D|260 d|mercedes 260 d
+Fiat 124 Sport Spider|124 sport spider
+Mercedes-Benz CLE|cle|mercedes cle
+Volvo EX30|ex30
+BYD Seagull|seagull
+Hyundai Ioniq 9|ioniq 9
+MG MGB|mgb
+Renault Juvaquatre|juvaquatre
+Aston Martin DB12|db12
+Isuzu Trooper|trooper|vauxhall monterey
+KTM X-Bow|x bow
+Toyota Venza|venza
+Volkswagen Lavida|lavida|vw lavida
+Lotus Elite|elite
+Nissan Cima|cima
+Aston Martin DB6|db6
+Jaguar Mark IX|mark ix
+Oldsmobile Intrigue|intrigue|olds intrigue
+Dodge Aspen|aspen
+NSU Prinz|prinz
+Autobianchi Primula|primula
+Austin Maxi|maxi
+Nissan Xterra|xterra
+Maserati 3500 GT|3500 gt
+Maserati Mistral|mistral
+Proton Savvy|savvy
+Austin Maestro|maestro
+Lancia Ardea|ardea
+Lancia Aurelia|aurelia
+Maserati Biturbo|biturbo
+SEAT Ronda|ronda
+Plymouth Superbird|superbird
+Dodge Stratus|stratus
+Mercedes-Benz T80|t80
+Toyota Probox|probox
+Mercedes-Benz W180|w180|mercedes w180
+Oldsmobile Aurora|aurora|olds aurora
+Opel Movano|movano|vauxhall movano
+Toyota Mark II|mark ii
+TVR Griffith|griffith
+Pontiac Tempest|tempest
+Suzuki Cappuccino|cappuccino
+Suzuki Alto Lapin|alto lapin
+Mini Moke|moke
+Renault R202|r202
+Ford GPA|gpa
+Toyota Sports 800|sports 800
+Buick Rainier|rainier
+Buick Terraza|terraza
+Cadillac Cimarron|cimarron
+Chevrolet K5 Blazer|k5 blazer|chevy k5 blazer
+Jaguar XK140|xk140
+Lada Niva Travel|niva travel
+Suzuki Cultus|cultus
+Chrysler Concorde|concorde
+Honda Brio|brio
+Honda Passport|passport
+Lamborghini Egoista|egoista|lambo egoista
+SsangYong Kyron|kyron
+Subaru Levorg|levorg
+Aston Martin Vulcan|vulcan
+Genesis G90|g90
+Kia Telluride|telluride
+Triumph Spitfire|spitfire
+Fiat Mobi|mobi
+SEAT Tarraco|tarraco
+Ford Aerostar|aerostar
+Ferrari Monza SP|monza sp
+Kia Seltos|seltos
+Cupra Formentor|formentor
+Ford Contour|contour
+Fiat New 500|new 500
+Ford Model N|model n
+Ford Tempo|tempo
+Ford Windstar|windstar
+Toyota Yaris Cross|yaris cross
+Kia Sonet|sonet
+Hyundai Santa Cruz|santa cruz
+Hyundai Scoupe|scoupe
+Alfa Romeo Sprint|sprint|alfa sprint
+Renault Samsung SM7|sm7
+Volga Siber|siber
+Renault Samsung SM3|sm3
+De Tomaso Vallelunga|vallelunga
+Škoda VOS|vos
+Saab Sonett|sonett
+Ford LTD|ltd
+AMC Javelin|javelin
+Kia Magentis|magentis
+Kia Bongo|bongo
+Kia Pregio|pregio
+Hyundai Galloper|galloper
+Lotus 2-Eleven|2 eleven
+Honda N360|n360
+Renault Alpine GTA/A610|alpine gta a610
+MG 4 EV|4 ev
+URO VAMTAC|vamtac
+Volvo EX60|ex60
+Ascari KZ1|kz1
+Daihatsu Tanto|tanto
+Renault Rafale|rafale
+BYD Atto 2|atto 2
+Ascari A10|a10
+Jeep Commander|commander
+AC Ace|ace
+Lancia Augusta|augusta
+Lotus Europa S|europa s
+Honda CR-X|cr x
+Honda Stepwgn|stepwgn
+Ford Eifel|eifel
+Isuzu Faster|faster|vauxhall brava
+Jaguar Mark 2|mark 2
+Jaguar Mark IV|mark iv
+SEAT 1200 Sport|1200 sport
+Autobianchi A111|a111
+BMC ADO16|ado16
+Toyota Mega Cruiser|mega cruiser
+Buick Skylark|skylark
+Lincoln Blackwood|blackwood
+Bentley Continental R|continental r
+Volkswagen Taro|taro|vw taro
+Subaru Pleo|pleo
+Lada Nadezhda|nadezhda
+BMW GINA|gina
+Mazda Millenia|millenia
+Triumph Herald|herald
+Subaru Stella|stella
+SEAT Fura|fura
+Mercury Milan|milan
+Saturn Ion|ion
+Nissan Gloria|gloria
+Nissan President|president
+Nissan Pixo|pixo
+Suzuki X-90|x 90
+Pontiac Grand Prix|grand prix
+Toyota Yaris Verso|yaris verso
+Subaru Crosstrek|crosstrek|xv
+Alfa Romeo Matta|matta|alfa matta
+Ferrari F1/87|f1 87
+Lotus 100T|100t
+Toyota Soarer|soarer
+Suzuki Equator|equator
+Cadillac ELR|elr
+Lancia Delta S4|delta s4
+Oldsmobile Alero|alero|olds alero
+Studebaker Avanti|avanti
+Mitsuoka Orochi|orochi
+Alfa Romeo Carabo|carabo|alfa carabo
+Chrysler Imperial|imperial
+Chrysler New Yorker|new yorker
+Jeep Comanche|comanche
+Ford Transit Courier|transit courier
+Bricklin SV-1|sv 1
+DKW F102|f102
+KGM Tivoli|tivoli
+Daihatsu Taft|taft
+Daihatsu Rocky|rocky
+Daihatsu YRV|yrv
+SsangYong Musso|musso
+McLaren 570S|570s
+Ford Transit Custom|transit custom
+Dodge Magnum|magnum
+Proton Waja|waja
+Ford Consul|consul
+Fiat Toro|toro
+Volkswagen Phideon|phideon|vw phideon
+Nio EP9|ep9
+Opel Grandland|grandland|vauxhall grandland|vauxhall grandland x
+Ford Maverick|maverick
+Nissan Kicks|kicks
+Nissan Fuga|fuga
+Aurus Senat|senat
+Toyota LiteAce|liteace
+Ferrari 195 Inter|195 inter
+McLaren Speedtail|speedtail
+Aston Martin Valhalla|valhalla
+Lincoln Corsair|corsair
+Togg T10X|t10x
+Genesis GV80|gv80
+Ford Model C|model c
+Ford Model F|model f
+Ford Model 48|model 48
+Nissan Pao|pao
+Volkswagen Routan|routan|vw routan
+Aston Martin Cygnet|cygnet
+Tata Nano|nano
+Pontiac Bonneville|bonneville
+Škoda Garde/Rapid|garde rapid
+Matra Murena|murena
+Chevrolet Citation|citation|chevy citation
+Holden Monaro|monaro|vauxhall monaro
+AMC Matador|matador
+Renault Samsung SM5|sm5
+Chevrolet Biscayne|biscayne|chevy biscayne
+Mitsubishi Endeavor|endeavor
+BMW Hydrogen 7|hydrogen 7
+Mazda Cosmo|cosmo
+Acura ZDX|zdx
+Proton Saga|saga
+Toyota Curren|curren
+Ferrari 212 Inter|212 inter
+Nissan Cherry|cherry
+Hyundai Alcazar|alcazar
+Audi Q6 e-tron|q6 e tron
+Hyundai Casper|casper
+GMC Envoy|envoy
+BYD Atto 3|atto 3
+Škoda Slavia|slavia
+Nissan Prairie|prairie
+Lotus Emeya|emeya
+Škoda Elroq|elroq
+Volvo EX90|ex90
+Mercedes-Benz EQE SUV|eqe suv|mercedes eqe suv
+Mercedes W14|w14
+Ferrari Amalfi|amalfi
+Kia EV4|ev4
+Kia EV3|ev3
+Tata Sumo|sumo
+Honda S660|s660
+Honda S800|s800
+Cadillac Fleetwood|fleetwood
+Aston Martin DB4 GT Zagato|db4 gt zagato
+Proton Tiara|tiara
+Plymouth Belvedere|belvedere
+Isuzu Gemini|gemini
+Isuzu Piazza|piazza
+Jaguar Mark VII|mark vii
+Willys-Overland Jeepster|jeepster
+Jensen Interceptor|interceptor
+Buick Verano|verano
+Chevrolet Chevette|chevette|chevy chevette
+Mitsubishi Tredia|tredia
+Nissan Vanette|vanette
+Maserati 5000 GT|5000 gt
+Mitsubishi FTO|fto
+Lancia Appia|appia
+BYD Flyer|flyer
+Maserati Merak|merak
+Dodge Tomahawk|tomahawk
+Peugeot Boxer|boxer
+Super Aguri SA07|sa07
+Nissan Be-1|be 1
+Toyota Camry Solara|camry solara
+Toyota Raum|raum
+TVR Cerbera|cerbera
+Bugatti EB 218|eb 218
+Borgward Isabella|isabella
+Oldsmobile Bravada|bravada|olds bravada
+Ford Escort RS Cosworth|escort rs cosworth
+Volvo P1900|p1900
+Volkswagen Brasília|brasilia
+Iso Grifo|grifo
+Midland M16|m16
+Honda RA107|ra107
+Toyota Belta|belta
+Mercedes-Benz 300 SLR|300 slr|mercedes 300 slr
+Triumph TR6|tr6
+Mini Clubman|clubman
+Buick Reatta|reatta
+Cadillac V-16|v 16
+Nissan Skyline GT-R|skyline gt r|r34|skyline r34|nissan skyline r34|r32|skyline r32|r33|skyline r33|skyline gtr|gtr r34|r34 gtr|skyline gt r r34|nissan skyline gtr
+Saturn Outlook|outlook
+Mercury Sable|sable
+Pontiac Trans Sport|trans sport
+Buick Excelle|excelle
+Buick GL8|gl8
+Chevrolet Celebrity|celebrity|chevy celebrity
+Lancia Trevi|trevi
+Ford Everest|everest
+Chevrolet Corsica|corsica
+Chevrolet Nomad|nomad|chevy nomad
+Chevrolet Venture|venture|chevy venture
+Chrysler LHS|lhs
+Chrysler LeBaron|lebaron
+Chevrolet Onix|onix|chevy onix
+Hyundai HB20|hb20
+Citroën C35|c35
+Tata Safari|safari
+Subaru Sambar|sambar
+Daewoo Damas|damas
+Daihatsu Cuore|cuore
+Buick Envision|envision
+Ferrari FXX-K|fxx k
+Ford Festiva|festiva
+Dodge Polara|polara
+Rolls-Royce Silver Spirit|silver spirit
+BYD Tang|tang
+Haas VF-17|vf 17
+Kia Pegas|pegas
+Eagle Vision|vision
+Panhard Dyna Z|dyna z
+Pontiac Sunfire|sunfire
+Mercedes-Benz GLE|gle|mercedes gle
+Mazda CX-4|cx 4
+Pontiac Montana|montana
+Apollo Intensa Emozione|intensa emozione
+Fiat Cronos|cronos
+Mercedes-AMG GT 4-Door Coupé|gt 4 door coupe
+Chevrolet Blazer|blazer|chevy blazer|blazer ev|chevrolet blazer ev|chevy blazer ev
+Ferrari Tipo 500|tipo 500
+Nissan Primastar|primastar
+Pininfarina Battista|battista
+Subaru Baja|baja
+Dacia Spring|spring
+Ford Freestyle|freestyle
+Citroën Nemo|nemo
+BYD Han|han
+Cadillac Celestiq|celestiq
+Audi RS5|rs5
+Lancia Phedra|phedra
+Honda Inspire|inspire
+Citroën C25|c25
+Hyundai Entourage|entourage
+Kia Retona|retona
+Bugatti 18/3 Chiron|18 3 chiron
+Honda Domani|domani
+Volvo PV 36 Carioca|pv 36 carioca
+Subaru Exiga|exiga
+Vauxhall Victor|victor
+Toyota Porte|porte
+Mercedes-Benz W31|w31|mercedes w31
+Volvo C40|c40
+Honda Acty|acty
+Genesis GV60|gv60
+Mercedes-Benz 500K|500k|mercedes 500k
+Nio ET5|et5
+Suzuki APV|apv
+Maserati Shamal|shamal
+Ferrari 849 Testarossa|849 testarossa
+Toyota Chaser|chaser
+BYD Sealion 7|sealion 7
+Renault Symbioz|symbioz
+Volvo ES90|es90
+Škoda Epiq|epiq
+Triumph GT6|gt6
+Plymouth GTX|gtx
+Honda Crossroad|crossroad
+Honda Zest|zest
+Aston Martin DB2/4|db2 4
+Lancia Artena|artena
+Nissan Avenir|avenir
+Isuzu Ascender|ascender
+Willys Jeep Station Wagon|jeep station wagon
+Toyota Etios|etios
+Volkswagen Derby|derby|vw derby
+Autobianchi Stellina|stellina
+BMW Nazca C2|nazca c2
+Toyota Cresta|cresta
+Citroën Acadiane|acadiane
+Alpine A310|a310
+Austin-Healey Sprite|sprite|frogeye sprite|bugeye sprite|frogeye
+Proton Gen 2|gen 2
+Lancia Zeta|zeta
+Hyundai ix35|ix35
+Lotus Éclat|eclat
+MG MGA|mga
+Mercury Mariner|mariner
+Mitsubishi Cordia|cordia
+Mitsubishi Toppo|toppo
+Proton Persona|persona
+Mazda Xedos 6|xedos 6
+Nissan Stanza|stanza
+Panhard Dyna X|dyna x
+Triumph Acclaim|acclaim
+Ford Model C Ten|model c ten
+Toyota Sera|sera
+Toyota Noah|noah
+Chery Tiggo|tiggo
+Acura ILX|ilx
+Citroën C3 Pluriel|c3 pluriel
+Peel Trident|trident
+Lamborghini Cheetah|cheetah|lambo cheetah
+Ford Model B|model b
+Citroën Survolt|survolt
+Alfa Romeo Giulia TZ|giulia tz|alfa giulia tz
+AC Aceca|aceca
+Mazda Capella|capella
+Saturn Vue|vue
+Ferrari 166 Inter|166 inter
+Dodge St. Regis|st regis
+Forti FG03|fg03
+Chery Cowin|cowin
+Chevrolet Beretta|beretta|chevy beretta
+Fiat Brevetti|brevetti
+Bentley Brooklands Coupé|brooklands coupe
+DKW Schnellaster|schnellaster
+Mazda Roadpacer|roadpacer
+Suzuki Ertiga|ertiga
+Ford Sierra RS Cosworth|sierra rs cosworth
+Toyota Vitz|vitz
+Tata Indigo|indigo
+Lincoln MKC|mkc
+DKW F89|f89
+Pontiac LeMans|lemans
+SsangYong Chairman|chairman
+Infiniti QX80|qx80
+Infiniti QX30|qx30
+Dodge Coronet|coronet
+Dodge Monaco|monaco
+Ford Del Rey|del rey
+Mercedes-Benz GL-Class|gl class|mercedes gl class|gl450|gl 450
+Citroën E-Méhari|e mehari
+Eagle Premier|premier
+Lancia Dilambda|dilambda
+Saturn Sky|sky
+Fiat Fullback|fullback
+Genesis G70|g70
+Mazda CX-8|cx 8
+Rolls-Royce Silver Dawn|silver dawn
+Mercury Monterey|monterey
+TVR Tamora|tamora
+Volkswagen Virtus|virtus|vw virtus
+Aston Martin DBS Superleggera|dbs superleggera
+Ford Bronco II|bronco ii
+Ford Ikon|ikon
+McLaren Elva|elva
+Ford Ranchero|ranchero
+Maserati Kyalami|kyalami
+Ford Bronco Sport|bronco sport
+Nissan Magnite|magnite
+Renault Kiger|kiger
+Kia Joice|joice
+Cizeta-Moroder V16T|v16t
+Škoda Garde|garde
+Jaguar Mark 1|mark 1
+Porsche RS Spyder|rs spyder
+Mercedes Simplex|simplex
+Morgan Aero 8|aero 8
+Bentley Mark VI|mark vi
+Dodge Spirit|spirit
+Zündapp Janus|janus
+Honda Vigor|vigor
+Isuzu Panther|panther
+Autozam AZ-1|az 1
+Nissan Frontier|frontier
+Alfa Romeo Racing C41|racing c41|alfa racing c41
+Morris Ital|ital
+Fiat Pulse|pulse
+Toyota Aqua|aqua
+Jaguar XKSS|xkss
+Toyota Aygo X|aygo x
+Honda ZR-V|zr v
+Mazda CX-50|cx 50
+KGM Torres|torres
+Alpine A523|a523
+Kia EV5|ev5
+Kia EV2|ev2
+Suzuki MR Wagon|mr wagon
+Isuzu Rodeo|rodeo
+Great Wall Haval H3|haval h3
+Renault Kardian|kardian
+Lexus LBX|lbx
+Heinkel Kabine|kabine
+Oldsmobile Curved Dash|curved dash|olds curved dash
+Holden Barina|barina
+Rumpler Tropfenwagen|tropfenwagen
+Infiniti Q70|q70
+Isuzu Axiom|axiom
+Iveco Massif|massif
+Jaguar XJR-15|xjr 15
+Mercedes-Benz W125|w125|mercedes w125
+Jeep Forward Control|forward control
+Willys Jeep Truck|jeep truck
+Daihatsu Sonica|sonica
+Mercedes-Benz C11|c11|mercedes c11
+Auto Avio Costruzioni 815|avio costruzioni 815
+Mazda Biante|biante
+Lincoln Mark LT|mark lt
+Bentley Brooklands|brooklands
+Bentley Turbo R|turbo r
+Mazda Carol|carol
+Austin A30|a30
+TVR Cerbera Speed 12|cerbera speed 12
+Lancia Theta|theta
+Triumph Dolomite|dolomite
+Nissan Almera Tino|almera tino
+Mitsubishi Freeca|freeca
+Mitsubishi Pajero Junior|pajero junior
+Nissan Leopard|leopard
+Nissan Livina|livina
+Alfa Romeo Scighera|scighera|alfa scighera
+Toyota Mark X ZiO|mark x zio
+Cadillac CTS-V|cts v
+Nissan S-Cargo|s cargo
+Proton Satria|satria
+Chrysler Fifth Avenue|fifth avenue
+Renault RS10|rs10
+Acura RLX|rlx
+TVR Grantura|grantura
+Wolf WR1|wr1
+Dodge Shadow|shadow
+Oldsmobile Achieva|achieva
+Toyota Kijang|kijang
+Triumph TR5|tr5
+Honda CR-X del Sol|cr x del sol
+Citroën Rosalie|rosalie
+Oldsmobile Silhouette|silhouette|olds silhouette
+Alfa Romeo Tipo A|tipo a|alfa tipo a
+IKCO Runna|runna
+Noble M600|m600
+Nissan 180SX|180sx
+Chery Fulwin 2|fulwin 2
+Chevrolet Delray|delray|chevy delray
+Chrysler Cirrus|cirrus
+Saturn Relay|relay
+Citroën C-Zero|c zero
+Volkswagen Golf Sportsvan|golf sportsvan|vw golf sportsvan
+Acura TLX|tlx
+Dacia Pick-Up|pick up
+FSC Lublin|lublin
+Daihatsu Compagno|compagno
+Datsun on-Do|on do
+Hyundai H350|h350
+Hyundai Mistra|mistra
+Lagonda Taraf|taraf
+Mitsubishi Debonair|debonair
+Honda Torneo|torneo
+Mitsubishi Proudia|proudia
+Fiat Egea|egea
+Kia KX3|kx3
+Dodge A100|a100
+Dodge Mirada|mirada
+Dodge Ramcharger|ramcharger
+Toyota Sienta|sienta
+Genesis G80|g80
+Honda BR-V|br v
+Honda WR-V|wr v
+Willys Aero|aero
+Mazda Sentia|sentia
+Nissan Rasheen|rasheen
+Suzuki Fronte|fronte
+DAF Daffodil|daffodil
+BYD Song|song
+Maxus D90|d90
+BYD Song Max|song max
+Alpine A108|a108
+Fiat 900T|900t
+Proton Exora|exora
+Volkswagen Tayron|tayron|vw tayron
+Chery Tiggo 8|tiggo 8
+Wuling Hongguang Mini EV|hongguang mini ev
+Dacia Bigster|bigster
+Alpine A521|a521
+Bugatti La Voiture Noire|la voiture noire
+Changan CS35 Plus|cs35 plus
+Renault Triber|triber
+Ford Freestar|freestar
+Ford LTD II|ltd ii
+Ford Model K|model k
+Ford F-150 Lightning|f 150 lightning|ford lightning|svt lightning|ford svt lightning
+Genesis GV70|gv70
+Nissan Wingroad|wingroad
+Nissan Terrano|terrano
+Renault Celtaquatre|celtaquatre
+Škoda 110 R|110 r
+Kia Shuma|shuma
+DKW Munga|munga
+Checker Marathon|marathon
+Subaru FF-1 Star|ff 1 star
+Ford Fairmont|fairmont
+Maserati Karif|karif
+Lancia Epsilon|epsilon
+AWZ P70 Zwickau|p70 zwickau
+Cadillac Calais|calais
+Kia Spectra|spectra
+Mitsubishi Savrin|savrin
+Aston Martin DB AR1|db ar1
+BYD F3DM|f3dm
+Ford Consul Classic|consul classic
+Ford EXP|exp
+Proton Putra|putra
+Isuzu Bellett|bellett
+Volkswagen Talagon|talagon|vw talagon
+GMC Typhoon|typhoon
+Renault Monasix|monasix
+Triumph TR4|tr4
+Honda Avancier|avancier
+Hyundai Stargazer|stargazer
+Pagani Utopia|utopia
+Borgward Hansa 1500|hansa 1500
+Honda Prologue|prologue
+Mazda CX-90|cx 90
+Peugeot Bébé|bebe
+Cadillac Optiq|optiq
+Volvo EM90|em90
+Mazda CX-80|cx 80
+Renault Monaquatre|monaquatre
+Nissan Presage|presage
+Nissan Presea|presea
+Honda Mobilio|mobilio
+Honda S-MX|s mx
+Honda T360|t360
+Triumph TR7|tr7
+Opel Laubfrosch|laubfrosch
+Mercedes-Benz W25|w25|mercedes w25
+Ford Corcel|corcel
+Opel Super 6|super 6
+Hillman Imp|imp
+Rinspeed sQuba|squba
+Toyota Ist|ist
+Bentley Speed 8|speed 8
+Volvo PV51|pv51
+Austin Cambridge|cambridge
+Toyota Granvia|granvia
+Mitsubishi Sigma|sigma
+Nissan Stagea|stagea
+Renault Colorale|colorale
+MG XPower SV|xpower sv
+Nissan Interstar|interstar
+Oldsmobile Cutlass Calais|cutlass calais|olds cutlass calais
+Mercedes-Benz W187|w187|mercedes w187
+Alpine A106|a106
+Toyota Brevis|brevis
+Buick Centurion|centurion
+Proton Perdana|perdana
+Lotus 94T|94t
+SEAT Córdoba WRC|cordoba wrc
+Messerschmitt KR175|kr175
+Honda RA272|ra272
+De Tomaso Deauville|deauville
+Buick Wildcat|wildcat
+Honda RA271|ra271
+Austin A40 Farina|a40 farina
+Nissan Prince Royal|prince royal
+Ferrari Mythos|mythos
+Lotus 95T|95t
+Hesketh 308E|308e
+Footwork FA16|fa16
+Isuzu 117 Coupé|117 coupe
+Suzuki Suzulight|suzulight
+Toyota RAV4 EV|rav4 ev
+Pacific PR01|pr01
+Pacific PR02|pr02
+Jeepster Commando|commando
+Chevrolet Tracker|tracker|chevy tracker
+Mercedes-Benz 540K|540k|mercedes 540k
+Honda Quint|quint
+Toyota Harrier|harrier
+Suzuki Kei|kei
+BYD Qin|qin
+Ruf Rt 12|rt 12
+Shanghai SH760|sh760
+Volkswagen Taigun|taigun|vw taigun
+Honda FCX|fcx
+International Scout|scout
+Toyota Avensis Verso|avensis verso
+Proton Suprima S|suprima s
+DS 5LS|5ls
+SsangYong Istana|istana
+Daihatsu Pyzar|pyzar
+Daihatsu Esse|esse
+Daihatsu Leeza|leeza
+Fiat S76 Record|s76 record
+Hyundai Aslan|aslan
+Daihatsu Opti|opti
+De Tomaso Longchamp|longchamp
+Toyota Crown Majesta|crown majesta
+Ford Versailles|versailles
+Toyota Gaia|gaia
+Renault Alaskan|alaskan
+GMC Syclone|syclone
+Jaguar XJ13|xj13
+Mitsubishi RVR|rvr
+Ferrari Modulo|modulo
+Renault 5 Turbo|5 turbo
+Suzuki Baleno|baleno
+Suzuki Brezza|brezza
+Dongfeng CA71|ca71
+Hongqi CA770|ca770
+DS 3 Crossback|3 crossback
+Citroën C5 X|c5 x
+Reliant Robin|robin
+Chery Tiggo 7|tiggo 7
+Subaru Ascent|ascent
+Nio ES8|es8
+Fiat Marengo|marengo
+Volkswagen SP2|sp2|vw sp2
+Kia KX7|kx7
+Rivian R1T|r1t
+Jeep Gladiator|gladiator
+Nio ES6|es6
+Nio ET7|et7
+Buick Encore GX|encore gx
+Mercury Mountaineer|mountaineer
+Sony Vision-S|vision s
+Renault Taliant|taliant
+Ineos Grenadier|grenadier
+Peugeot Landtrek|landtrek
+Chevrolet Menlo|menlo|chevy menlo
+Ford Telstar|telstar
+Alfa Romeo Nuvola|nuvola|alfa nuvola
+Mercury Lynx|lynx
+Hyundai Custo|custo
+Fiat Ulysse|ulysse
+Mercedes-Benz W639|w639|mercedes w639
+Fiat Viaggio|viaggio
+Ruf CTR|ctr
+Volkswagen Jetta|vw jetta
+Mercedes-Benz Sprinter|mercedes sprinter
+Chevrolet Volt|chevy volt
+Mercedes-Benz S-Class|mercedes s class|s500|mercedes s500|s550|mercedes s550|s 550|s600|mercedes s600|s63|amg s63|mercedes s63|maybach s class|mercedes maybach s class|s class maybach
+Mercedes-Benz E-Class|mercedes e class|e350|mercedes e350|e 350|e63|e63 amg|mercedes e63|amg e63|e320|mercedes e320
+Lamborghini Urus|lambo urus
+Mercedes-Benz A-Class|mercedes a class
+Alfa Romeo 147|alfa 147
+Mercedes-Benz B-Class|mercedes b class
+Alfa Romeo 159|alfa 159
+Alfa Romeo 155|alfa 155
+Alfa Romeo 156|alfa 156
+Alfa Romeo 164|alfa 164
+Volkswagen Kübelwagen|vw kubelwagen
+Mercedes-Benz C-Class|mercedes c class|c300|mercedes c300|c 300|c63|c63 amg|mercedes c63|amg c63|c250|mercedes c250
+Alfa Romeo Spider|alfa spider
+Mercedes-Benz SLK-Class|mercedes slk class|slk|mercedes slk|slk 230|slk230
+Alfa Romeo 75|alfa 75
+Oldsmobile 88|olds 88|delta 88|oldsmobile delta 88|olds delta 88|delta eighty eight|rocket 88|oldsmobile rocket 88
+Mercedes-Benz CLK-Class|mercedes clk class|clk|clk class|mercedes clk
+Volkswagen Schwimmwagen|vw schwimmwagen
+Mercedes-Benz GLK-Class|mercedes glk class|glk class|glk|mercedes glk
+Mercedes-Benz SL-Class|mercedes sl class|sl class|mercedes sl
+Alfa Romeo 4C|alfa 4c|4c
+Alfa Romeo 33|alfa 33
+Mercedes-Benz 600|mercedes 600
+Chevrolet Monte Carlo|chevy monte carlo|monte carlo
+Mercedes-Benz R-Class|mercedes r class
+Alfa Romeo 166|alfa 166
+Alfa Romeo GT|alfa gt
+Alfa Romeo 90|alfa 90
+Alfa Romeo SZ|alfa sz
+Volkswagen Type 4|vw type 4|type 4
+Volkswagen Bora|vw bora
+Alfa Romeo 1900|alfa 1900
+Alfa Romeo 8C|alfa 8c
+Volkswagen Type 3|vw type 3|type 3|squareback|vw squareback|vw fastback|vw notchback
+Mercedes-Benz 770|mercedes 770
+Mercedes-Benz X-Class|mercedes x class
+Mercedes-Benz EQA|mercedes eqa
+Alfa Romeo 2600|alfa 2600
+Chevrolet van|chevy van
+Alfa Romeo Junior|alfa junior
+Alfa Romeo 2000|alfa 2000
+Alfa Romeo 6C|alfa 6c
+Volkswagen Type 181|vw type 181|type 181
+Alfa Romeo RM|alfa rm
+Mercedes-Benz EQB|mercedes eqb
+Oldsmobile 98|olds 98|oldsmobile ninety eight|ninety eight
+Alfa Romeo RL|alfa rl
+Chevrolet Spin|chevy spin
+Alfa Romeo BAT|alfa bat
+Chevrolet 210|chevy 210
+Chevrolet 150|chevy 150
+Alfa Romeo P3|alfa p3
+Chevrolet Montana|chevy montana
+Chevrolet Agile|chevy agile
+Alfa Romeo G1|alfa g1
+Alfa Romeo 146|alfa 146
+Chevrolet Sail|chevy sail
+Volkswagen ID. Polo|vw id polo
+Oldsmobile 442|olds 442|442|oldsmobile 4 4 2|four four two
+Alfa Romeo 12C|alfa 12c
+Alfa Romeo P2|alfa p2
+Volkswagen ID. series|vw id series
+Mercedes-Benz V-Class|mercedes v class
+Alfa Romeo P1|alfa p1
+Ford Mustang Mach-E|mustang mach e
+Porsche Carrera GT|carrera gt
+Daewoo Tacuma|tacuma
+Rolls-Royce Phantom IV|phantom iv
+Rolls-Royce Phantom II|phantom ii
+Rolls-Royce Phantom V|phantom v
+Toyota Verso|verso
+Ford Explorer EV|explorer ev
+Buick Roadmaster|roadmaster
+Mazda Verisa|verisa
+Lancia Astura|astura
+Nissan 200SX|200sx
+Austin Montego|montego
+Porsche 356|356
+Porsche 912|912
+Porsche 914|914
+Porsche 924|924
+Porsche 928|928
+Porsche 944|944
+Porsche 959|959
+Porsche 968|968
+Porsche 718|718|porsche 718 cayman|porsche 718 boxster
+Ferrari 458|458|458 italia|ferrari 458 italia|458 speciale|ferrari 458 speciale
+Ferrari 488|488|488 gtb|ferrari 488 gtb|488 pista|ferrari 488 pista
+Ferrari 360|360 modena|ferrari 360 modena
+Ferrari 348|348
+Ferrari 328|328
+Ferrari 296|296|296 gtb|ferrari 296 gtb
+Ferrari 456|456
+Ferrari 599|599|599 gtb|ferrari 599 gtb
+Ferrari 250|ferrari 250 gt|250 gt|ferrari 250 gt california|250 gt california|ferrari 250 california
+Ferrari 275|275|ferrari 275 gtb|275 gtb
+BMW X1|x1
+BMW X2|x2
+BMW X3|x3
+BMW X4|x4
+BMW X5|x5|x5 m|bmw x5 m
+BMW X6|x6|x6 m|bmw x6 m
+BMW X7|x7
+BMW Z1|z1
+BMW Z3|z3
+BMW Z4|z4
+BMW Z8|z8
+BMW i3|i3
+BMW i4|i4
+BMW i8|i8
+BMW iX|ix
+BMW M1|m1
+BMW M2|m2
+BMW M4|m4
+BMW M5|m5
+BMW M6|m6
+BMW 8 Series|8 series|bmw m8|m8
+BMW 1 Series|1 series
+BMW 2 Series|2 series
+BMW 4 Series|4 series
+BMW 6 Series|6 series
+BMW 3 Series|3 series|bmw 330i|330i|bmw 328i|328i|bmw 325i|325i|bmw 320i|320i|bmw 335i|335i|bmw 340i|340i|bmw 318i|318i|e30|e36|e46|e90|e92|e21|f30|g20|bmw e46|bmw e92
+BMW 5 Series|5 series|bmw 530i|530i|bmw 540i|540i|bmw 535i|535i|bmw 528i|528i|bmw 550i|550i|e39|e34|e28|e60|f10|g30|bmw e39|bmw e34|bmw e28|bmw e60
+BMW 7 Series|7 series|bmw 750i|750i|bmw 740i|740i|bmw 750li|750li|bmw 760li|760li|i7|bmw i7
+Audi A3|a3
+Audi A4|a4
+Audi A5|a5
+Audi A6|a6
+Audi A7|a7
+Audi A8|a8
+Audi Q3|q3
+Audi Q5|q5
+Audi Q7|q7
+Audi Q8|q8
+Audi Q2|q2
+Audi TT|tt|tt rs|audi tt rs
+Audi S4|s4
+Audi S3|s3
+Audi S6|s6
+Audi S8|s8
+Audi RS 7|rs7|audi rs7|rs 7
+Audi R8|audi r8 v10|r8 v10
+Lexus IS|is250|is 250|is350|is 350|lexus is250|lexus is350|is300|lexus is300
+Lexus RX|rx350|rx 350|lexus rx350|rx300|lexus rx300
+Lexus ES|es350|es 350|lexus es350|es300|lexus es300
+Lexus GS|gs350|lexus gs350|gs300|lexus gs300
+Lexus LS|ls460|ls 460|ls500|ls400|ls 400|lexus ls400|lexus ls460
+Lexus LC|lc500|lc 500|lexus lc500
+Jaguar XJ|xj|xj6|jaguar xj6|xj8|jaguar xj8|xjr|jaguar xjr|xj12|jaguar xj12|xjs|jaguar xjs
+Jaguar XF|xf
+Jaguar XE|xe
+Jaguar XK|xk|xk8|jaguar xk8|xkr|jaguar xkr
+Jaguar E-Type|e type|etype|xke|jaguar xke|e type jaguar
+Jaguar S-Type|s type
+Jaguar X-Type|x type
+Jaguar C-Type|c type
+Jaguar D-Type|d type|jaguar d type
+Hummer H2|h2|hummer h2 sut
+Hummer H3|h3
+GMC Hummer EV|gmc hummer|hummer ev pickup|hummer ev suv
+McLaren P1|p1
+Bugatti Type 35|type 35|bugatti 35
+Bugatti Type 57|type 57|type 57 atlantic|bugatti atlantic|type 57sc atlantic|bugatti type 57sc atlantic
+Fiat 500|500|fiat 500e|500e|abarth 500|fiat 500 abarth|500 abarth|nuova 500|fiat nuova 500
+Peugeot 205|205 gti|peugeot 205 gti
+Land Rover Defender|defender 90|defender 110|land rover defender 110|land rover defender 90
+Toyota Land Cruiser|land cruiser 70|land cruiser 200|land cruiser 300|lc300|lc200|toyota fj40|fj40|fj62|fj80|land cruiser fj40
+Ford Bronco|bronco raptor|ford bronco raptor|bronco 2 door|ford bronco 4 door
+Jeep Wrangler|wrangler rubicon|jeep rubicon|rubicon|wrangler unlimited|jeep wrangler unlimited|jeep wrangler rubicon|jeep yj|jeep tj|jeep jk|jeep jl|wrangler 4xe
+Toyota Supra|mk4 supra|supra mk4|toyota supra mk4|mkiv supra|mk5 supra|supra mk5|gr supra|toyota gr supra|a80 supra|supra a80|a90|a80
+Nissan GT-R|r35|nissan r35|gt r nismo|nissan gt r nismo|r35 gtr|godzilla
+Mitsubishi Lancer Evolution|evo x|lancer evo x|evo 9|evo ix|evo 8|evo viii|lancer evolution x|evolution x|mitsubishi evo|lancer evo 9
+Ford E-Series|econoline|e series|ford e350|ford e 150|e150|ford econoline van
+Cadillac Escalade|escalade esv|cadillac escalade esv|escalade ext|cadillac escalade ext
+Chrysler 300|300c|chrysler 300c|300 srt8|chrysler 300 srt|300 srt|chrysler 300 srt8|300
+Plymouth Barracuda|cuda|hemi cuda|plymouth cuda|hemicuda|plymouth hemi cuda
+Tesla Model S|model s plaid|tesla model s plaid|plaid
+Opel Omega|vauxhall omega|vauxhall carlton
+Opel Speedster|vauxhall vx220|vx220
+Opel Monza|vauxhall royale
+
+mercedes amg gt|amg gt|amg gt r|mercedes amg gt r|amg gt black series
+ford ka|ka|streetka|ford streetka|ka plus|ford ka plus
+rolls royce cullinan|rolls cullinan
+rolls royce silver ghost|rolls silver ghost
+tucker 48|tucker
+citroen 2cv|deux chevaux|citroen deux chevaux
+maybach 57 and 62|maybach 57|maybach 62
+nissan z|400z|nissan 400z
+mazda3|mazdaspeed3|mazdaspeed 3|mazda speed 3
+mazda b series|mazda b2000|b2000|mazda b2200|mazda b4000|mazda b3000|mazda b2300
+mitsubishi delica|mitsubishi l300|l300
+suzuki vitara|sidekick
+peugeot 208|peugeot e 208|e 208
+pontiac g6|g6
+opel commodore|vauxhall viceroy
+renault 5|r5
+skoda 120|skoda estelle|estelle|skoda 105|skoda 130
+vaz 2101|lada 2101|zhiguli|lada zhiguli
+vaz 2106|lada 2106
+volga|gaz volga
+bmw 02 series|bmw 2002|bmw 2002 tii|2002 tii|bmw 1602|bmw 2002 turbo
+bmw m3|e30 m3|m3 e30|e46 m3|m3 e46|e36 m3|m3 e36|e92 m3|m3 e92|m3 gtr|m3 csl|m3 competition
+mercedes amg one|amg one|amg project one
+Mazda RX-3|mazda rx 3|rx 3|mazda savanna
+Toyota T100|toyota t 100
+Ford Aspire
+Plymouth Breeze
+Plymouth Acclaim
+Plymouth Sundance
+GMC Jimmy|k5 jimmy|gmc k5 jimmy|gmc s 15 jimmy|s 15 jimmy
+Packard Clipper
+Packard Caribbean
+Packard Twelve
+Edsel|ford edsel|edsel ranger|edsel pacer|edsel corsair|edsel citation|edsel villager
+MG T-type|mg tc|mg td|mg ta|mg tb|mg t type
+Vauxhall Cresta
+Vauxhall Velox
+Vauxhall Firenza
+Vauxhall Magnum
+Vauxhall Wyvern
+Vauxhall Prince Henry
+Vauxhall 30-98
+Vauxhall Vivaro|opel vivaro|vivaro
+Peugeot Rifter
+Peugeot iOn|peugeot ion
+Chevrolet SS|chevy ss
+Holden Ute
+Isuzu Impulse
+Geo Storm
+Isuzu Amigo|amigo
+Isuzu VehiCROSS|vehicross
+Lincoln Mark Series|lincoln mark viii|lincoln mark vii|lincoln mark vi|lincoln mark v|lincoln mark iv|lincoln mark iii|continental mark iii|continental mark iv|continental mark v|lincoln continental mark iii|lincoln continental mark iv|lincoln continental mark v
+Mercury Tracer|tracer
+Mercury Topaz|topaz
+Mercury Villager|villager
+Mercury Cyclone|cyclone
+Mercury Montclair|montclair
+Mercury Turnpike Cruiser|turnpike cruiser
+Mercury Monarch
+Mercury Bobcat
+Mercury Zephyr
+Mercury Mystique|mystique
+Mercury Park Lane
+Mercury Colony Park|colony park
+Oldsmobile Starfire|starfire
+Oldsmobile Vista Cruiser|vista cruiser
+Buick Envista|envista
+Buick GS|buick gsx|buick gran sport|buick gs 455|gs 455
+Cadillac STS|sts
+Chrysler Newport
+Dodge Rampage|ram rampage
+Plymouth Volaré|plymouth volare|volare
+Plymouth Savoy
+Pontiac Grand Ville|grand ville|grandville
+Pontiac Star Chief|star chief
+Pontiac Chieftain
+Pontiac 6000
+Pontiac G5|g5
+Pontiac Ventura
+Pontiac Parisienne|parisienne
+Pontiac Safari
+Chevrolet Fleetline|fleetline
+Chevrolet Fleetmaster|fleetmaster
+Chevrolet Styleline|styleline
+Holden Kingswood|kingswood
+Chevrolet Kingswood
+Chevrolet Lumina APV|lumina apv
+Chevrolet 3100|chevy 3100|3100|chevrolet advance design|advance design
+Chevrolet Apache|chevy apache|chevrolet task force
+Mini Paceman
+Cupra Born
+Audi RS 3|rs3|audi rs3
+Audi RS Q8|rsq8|rs q8|audi rsq8
+Peugeot 2008
+Peugeot 3008
+Peugeot 5008
+[drop]
+# Not car models.
+United States presidential state car
+Truck art in South Asia
+Formula Vee
+Eurovans
+# Varieties folded into their model (spellings added back above).
+Volkswagen Golf Mk1
+Volkswagen Golf Mk2
+Volkswagen Golf Mk3
+Volkswagen Golf Mk4
+Volkswagen Golf Mk5
+Volkswagen Golf Mk6
+Volkswagen Golf Mk7
+Volkswagen Golf Mk8
+Volkswagen Polo Mk3
+Volkswagen Polo Mk4
+Volkswagen Polo Mk5
+Opel Astra H
+Opel Astra F
+Volkswagen New Beetle
+Shelby Mustang
+Porsche 911 GT3
+Porsche 911 GT2
+Honda Civic Type R
+Honda Civic Hybrid
+Ferrari F8 Tributo
+Lamborghini Countach LPI 800-4
+Mercedes-Benz CLS-Class
+BMW Isetta
+Trabant 601
+# Spellings on the wrong answer.
+Toyota Land Cruiser|lexus lx|lexus gx
+Chevrolet Tahoe|gmc yukon
+Hyundai Lavita|matrix
+Volvo S40|v40|v50
+Volvo 900 Series|v90|s90
+Suzuki Vitara|grand vitara
+Nissan Rogue|mitsubishi outlander phev
+Subaru BRZ|scion fr s|toyota gt86|toyota gr86
+Saab 900|saab 9000|saab 90
+Honda Civic|acura integra|honda quint integra
+Toyota HiAce|microbus
+Nissan Leaf|mitsubishi eclipse sportback
+# Junk spellings: a body type, a brand or a stray word.
+Chevrolet Equinox|suv
+Sachsenring P240|luxury car
+RAF-977|latvia
+Mercedes-Benz EQS|mercedes benz
+Porsche 918 Spyder|spyder
+Bugatti Royale|royal
+Dodge Viper|srt
+Aston Martin Valkyrie|nebula
+SsangYong Rexton|mahindra
+Bristol Fighter|fighter
+Willys MB|us army truck|command reconnaissance
+Peugeot 208|peugeot 2008
+Peugeot 308|peugeot 3008
+Peugeot 508|peugeot 5008
+
+[show]
+Volkswagen Type 2|Volkswagen Bus (Type 2)
+Chevrolet Chevy II / Nova|Chevrolet Nova
+Cadillac de Ville series|Cadillac DeVille
+Ram pickup|Ram pickup (Dodge Ram)
+Rolls-Royce Phantom VII|Rolls-Royce Phantom
+Volvo 200 Series|Volvo 240
+Volvo 900 Series|Volvo 940
+Mercedes-Benz G-Class|Mercedes-Benz G-Class (G-Wagon)
+Honda Fit|Honda Fit (Jazz)
+Toyota Platz|Toyota Echo (Platz)
+Lincoln MKX|Lincoln MKX (Nautilus)
+Chrysler Neon|Dodge Neon
+Infiniti G Line|Infiniti G35 / G37
+Mitsubishi Pajero|Mitsubishi Pajero (Montero)
+Chevrolet Aveo|Chevrolet Aveo (Sonic)
+Kia Carnival|Kia Carnival (Sedona)
+Opel Corsa|Opel Corsa (Vauxhall Corsa)
+Opel Astra|Opel Astra (Vauxhall Astra)
+Opel Insignia|Opel Insignia (Vauxhall Insignia)
+M151 ¼-ton 4×4 utility truck|M151 MUTT
+Hummer H1|Hummer H1 (Humvee)
+Nissan Fairlady Z|Nissan Fairlady Z (Datsun 240Z)
+Austin FX4|Austin FX4 (London taxi)
+Maybach 57 and 62|Maybach 57 / 62
+Mercedes-Benz W201|Mercedes-Benz 190E (W201)
+Mercedes-Benz W113|Mercedes-Benz W113 (Pagoda)
+Mercedes-Benz W120/W121|Mercedes-Benz Ponton (W120)
+Škoda Type 742|Škoda 120 (Estelle)
+BMW 02 Series|BMW 2002 (02 Series)
+GAZ-3110|GAZ-3110 Volga

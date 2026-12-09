@@ -1,0 +1,146 @@
+list: laliga
+# Curated answers for the list "laliga" (bank file l-laliga.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   618 | Name a club that has played in Spain's La Liga
+# One answer per line, in any spelling the list accepts (node tools/curate.js show laliga prints them).
+# Then: node tools/curate.js check laliga
+#
+# A closed set: every club that has played a season in Spain's top division since it began in 1929, about 60 of
+# them. The crowd knows the two giants and Atletico, the clubs of the Spanish cities everyone has heard of
+# (Valencia, Sevilla, Malaga, Granada) and the clubs in the current football video games; the small and old clubs
+# are known to very few, so they stay in the Abyss and the most fun of them are the gems. Not on the list because
+# they have never played in the top division: Ibiza, Toledo, Cartagena, Ponferradina, Mirandes, Lugo, Andorra and
+# the reserve teams (Real Madrid Castilla, Barcelona B, Sevilla Atletico, Mestalla).
+
+[said]
+# The two giants and the third Madrid club, then the big clubs of the famous cities and the Basque pair.
+real madrid
+barcelona
+atletico madrid
+--- 3
+valencia
+sevilla
+villarreal
+real betis
+athletic bilbao
+real sociedad
+girona
+--- 10
+malaga
+celta vigo
+espanyol
+mallorca
+granada
+osasuna
+getafe
+rayo vallecano
+deportivo la coruna
+real valladolid
+las palmas
+real zaragoza
+cadiz
+alaves
+almeria
+levante
+elche
+leganes
+eibar
+tenerife
+--- 30
+# Said, but by fewer (70): old big clubs fans remember, and the cities people guess that really had a club there.
+racing santander
+real oviedo
+sporting gijon
+cordoba
+salamanca
+real murcia
+huesca
+burgos
+albacete
+
+[lure]
+# None: no club here is a "clever" pick that lots of players reach for.
+
+[gem]
+# Real top-division clubs a few fans in a hundred remember, each with a story: the club named after the hero of
+# Greek myth that beat Barcelona at their own ground in 2010, Spain's oldest football club, the club named after
+# the ancient town that held out against Rome, the Tarragona club older than football in Spain, the club of the
+# pilgrims' city, and the club that spells Jerez the old way.
+hercules
+recreativo huelva
+numancia
+gimnastic
+compostela
+xerez
+
+[deep]
+# None: every hand-written answer of weight 3 to 5 is on the said list.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# 1. More ways of writing the clubs the list has: the club's full or older name, its nickname, the letters in front
+#    (CD, UD, SD), the English name of the place, and the city where the club carries the city's name.
+real madrid|madrid fc|merengues|los merengues
+barcelona|blaugrana
+atletico madrid|atletico de madrid|club atletico de madrid|athletic madrid|atletico aviacion|colchoneros|los colchoneros
+villarreal|submarino amarillo
+real sociedad|donostia|real sociedad de futbol
+real betis|betis sevilla|real betis balompie|betis balompie
+athletic bilbao|atletico bilbao|atletico de bilbao|athletic club de bilbao|athletic de bilbao
+celta vigo|vigo|rc celta|real club celta
+espanyol|espanol|rcd espanyol|espanyol barcelona
+osasuna|ca osasuna|atletico osasuna|club atletico osasuna
+rayo vallecano|vallecano|rayo vallecano de madrid
+deportivo la coruna|a coruna|coruna|rc deportivo|deportivo de la coruna
+mallorca|majorca
+malaga|cd malaga
+levante|levante ud
+racing santander|racing de santander|real racing club|real racing|santander
+las palmas|ud las palmas
+leganes|cd leganes
+almeria|ud almeria|ad almeria
+eibar|sd eibar
+huesca|sd huesca
+sporting gijon|sporting|real sporting|sporting de gijon|real sporting de gijon
+real zaragoza|saragossa|real saragossa
+tenerife|cd tenerife
+albacete|albacete balompie
+hercules|hercules de alicante
+numancia|cd numancia
+xerez|jerez|xerez cd
+recreativo huelva|recreativo de huelva|recre|huelva
+gimnastic|nastic|tarragona
+salamanca|ud salamanca
+compostela|sd compostela
+logrones|cd logrones
+merida|cp merida
+lleida|lerida|ue lleida
+castellon|cd castellon
+burgos|real burgos
+sabadell|ce sabadell
+#
+# 2. Clubs that played in the top division and were missing: three of the ten founding clubs of 1929 (Real Union
+#    of Irun, Arenas of Getxo, Europa of Barcelona), the club from Tetouan in the old Spanish protectorate of
+#    Morocco (1951-52), and the clubs of the 1940s to 1960s.
+Real Unión|real union|real union de irun|irun
+Arenas de Getxo|arenas|arenas club|arenas getxo|arenas club de getxo|getxo
+CE Europa|europa
+Alcoyano|cd alcoyano
+Condal|cd condal
+Atlético Tetuán|atletico tetuan|atletico de tetuan|tetuan|tetouan
+Cultural Leonesa|cultural y deportiva leonesa|cultural|leonesa
+Real Jaén|real jaen|jaen
+Pontevedra|pontevedra cf
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# (none: the list has no data answers)
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+# The gems, with the accents plain typing cannot show.
+hercules|Hércules
+recreativo huelva|Recreativo de Huelva
+gimnastic|Gimnàstic de Tarragona

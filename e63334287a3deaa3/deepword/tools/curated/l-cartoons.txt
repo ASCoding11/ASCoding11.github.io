@@ -1,0 +1,22 @@
+list: cartoons
+
+[add]
+# Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
+Moomintroll|Moomin
+Getafix
+Cacofonix
+Buster Brown
+Kermit the Frog|Kermit
+Iron Man|Ironman
+Groot
+Akela
+
+[drop]
+# The South Park and Family Guy casts count (Eric Cartman, Kenny, Stewie Griffin), but not these: not for a school
+# game, or not cartoon characters at all (God, Jesus, Satan and Saddam Hussein as South Park draws them)
+Mr. Slave
+Big Gay Al
+God
+Jesus
+Satan
+Saddam Hussein

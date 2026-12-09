@@ -1,0 +1,17 @@
+list: asianfood
+
+[add]
+# Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
+Sanuki udon
+Sadya
+Shahe fen
+Idiyappam
+Asazuke
+Chhau-a-koe
+Rousong|meat floss|pork floss
+Luk chup
+Yi mein
+Lai fun
+Kamir
+Tenkasu
+Beni shoga|beni shōga

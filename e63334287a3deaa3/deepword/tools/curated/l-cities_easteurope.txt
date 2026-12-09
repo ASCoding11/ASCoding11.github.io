@@ -1,0 +1,398 @@
+list: cities_easteurope
+# Curated answers for the list "cities_easteurope" (bank file l-cities_easteurope.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   343 | Name a city in Eastern Europe
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_easteurope prints them).
+# Then: node tools/curate.js check cities_easteurope
+#
+# The data behind this list leaves Russia out (it has its own question), but Moscow is the first city most people
+# think of for "Eastern Europe", so the well-known cities of European Russia (west of the Urals) are added here.
+# Left out on purpose: Vienna, Berlin, Athens, Istanbul, Helsinki, Tbilisi (not Eastern Europe as the question
+# means it), and Yekaterinburg, Novosibirsk, Vladivostok (Asian Russia).
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+Moscow
+Prague
+Kyiv
+--- 3
+Warsaw
+Budapest
+St Petersburg
+Bucharest
+Krakow
+Belgrade
+Sofia
+--- 10
+Minsk
+Zagreb
+Dubrovnik
+Sarajevo
+Bratislava
+Riga
+Odesa
+Vilnius
+Tallinn
+Gdansk
+Kharkiv
+Volgograd
+Lviv
+Split
+Mariupol
+Tirana
+Donetsk
+Skopje
+Sochi
+Podgorica
+--- 30
+Pristina
+Sevastopol
+Wroclaw
+Kherson
+Brno
+Kazan
+Lodz
+Yalta
+Poznan
+Kaliningrad
+Cluj-Napoca
+Zaporizhzhia
+Mostar
+Kotor
+Dnipro
+Plzen
+Nizhny Novgorod
+Kaunas
+Timisoara
+Varna
+Luhansk
+Novi Sad
+Brasov
+Rostov-on-Don
+Plovdiv
+Zadar
+Bakhmut
+Katowice
+Pripyat
+Lublin
+Oświęcim
+Ostrava
+Srebrenica
+Kursk
+Hvar
+Murmansk
+Bled
+Karlovy Vary
+Zakopane
+Cesky Krumlov
+Szczecin
+Simferopol
+Pula
+Rijeka
+Budva
+Ohrid
+Brest
+Mykolaiv
+Bucha
+Burgas
+Vukovar
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+Ljubljana
+Chernobyl
+Chisinau
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+Torun
+Ceske Budejovice
+Sighisoara
+Kutna Hora
+Veliko Tarnovo
+Trakai
+Piran
+Berat
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# European Russia
+Moscow|Moskva|Moscu
+St Petersburg|Saint Petersburg|Petersburg|Leningrad|Petrograd|Sankt Petersburg|St Petersberg|Saint Petersberg
+Volgograd|Stalingrad
+Kazan
+Nizhny Novgorod|Nizhniy Novgorod|Nizhni Novgorod
+Sochi
+Kaliningrad|Konigsberg|Koenigsberg
+Rostov-on-Don|Rostov|Rostov on Don
+Samara
+Murmansk
+Smolensk
+Kursk
+Voronezh
+Krasnodar
+Yaroslavl
+Veliky Novgorod|Novgorod
+Pskov
+Arkhangelsk|Archangel|Archangelsk
+Saratov
+Tula
+Tver
+Ryazan
+Belgorod
+Bryansk
+Perm
+Ufa
+Astrakhan
+Suzdal
+Grozny
+Tolyatti|Togliatti
+Izhevsk
+Ulyanovsk
+Kaluga
+Oryol|Orel
+Lipetsk
+Penza
+Makhachkala
+Vladikavkaz
+Stavropol
+Petrozavodsk
+Vologda
+Kostroma
+Cheboksary
+Saransk
+Kirov
+Syktyvkar
+Naberezhnye Chelny
+Taganrog
+Novorossiysk
+Sergiev Posad
+Kolomna
+Tambov
+Cherepovets
+Vyborg
+Kronstadt
+Vorkuta
+# small but well-known towns the data (10,000 people and up) does not reach
+Pripyat|Prypiat|Prypyat
+Bar
+Tivat
+Poreč|Porec
+Opatija
+Korčula|Korcula
+Umag
+Krk
+Rab
+Pag
+Vis
+Bansko
+Sozopol
+Višegrad|Visegrad
+Tokaj
+Telč|Telc
+Terezín|Terezin|Theresienstadt
+Jajce
+Neum
+Postojna
+Himarë|Himare|Himara
+Kuldīga|Kuldiga
+Haapsalu
+# other names people use
+Warsaw|Warszawa|Varsovia
+Prague|Praha
+Belgrade|Beograd|Belgrado
+Bratislava|Pressburg|Pozsony
+Wroclaw|Breslau
+Szczecin|Stettin
+Lviv|Lwow|Lemberg
+Vilnius|Wilno|Vilna
+Tallinn|Reval
+Brno|Brunn
+Daugavpils|Dvinsk
+Luhansk|Lugansk
+Vinnytsia|Vinnitsa|Vinnytsya
+Zhytomyr|Zhitomir
+Rivne|Rovno
+Chernivtsi|Chernovtsy|Czernowitz
+Kropyvnytskyi|Kirovograd|Kirovohrad
+Cherkasy|Cherkassy
+Mykolaiv|Nikolaev|Nikolayev
+Zaporizhzhia|Zaporozhye
+Chernihiv|Chernigov
+Sevastopol|Sebastopol
+Iasi|Jassy
+Dubrovnik|Ragusa
+Podgorica|Titograd
+Karlovy Vary|Karlsbad
+Mariánské Lázně|Marienbad
+Durres|Durazzo
+Krujë|Kruja
+Târgu Mureş|Tirgu Mures
+Nesebar|Nessebar
+Avdiyivka|Avdiivka
+Siverskodonetsk|Sievierodonetsk
+Kupyansk|Kupiansk
+Bakhchysaray|Bakhchysarai|Bakhchisaray
+Kamianets-Podilskyi|Kamenets-Podolsky|Kamyanets Podilsky
+Khmelnytskyi|Khmelnitsky|Khmelnytsky
+Kremenchuk|Kremenchug
+Babruysk|Bobruisk|Bobruysk
+Kamyanske|Kamianske|Dniprodzerzhynsk
+Feodosiya|Theodosia
+Enerhodar|Energodar
+Izmayil|Izmail
+Boryspil|Borispol
+Mukachevo|Mukacheve
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# the same city twice under another spelling (typed, that spelling is then read as the said answer)
+Zaporizhzhya
+Mykolayiv
+# a spelling that belongs to a different, better-known place, or is an ordinary word
+Berat|belgrad
+Berat|beligrad
+Iasi|galata
+Inđija|india
+Beroun|verona
+Makó|macau
+Świebodzice|freiburg
+Skwierzyna|schwerin
+Chodzież|colmar
+Łańcut|landshut
+Grodzisk Wielkopolski|gratz
+Bor|boras
+Saky|sakai
+Uman|human
+Lutsk|luck
+Kielce|kilts
+Čair|chair
+Montana|ferdinand
+Ózd|center
+Mór|moor
+Kamnik|stein
+Biała Podlaska|alba
+Mikołów|nikolai
+Kać|katy
+Hrebinka|tin
+Sinj|sin
+Dabas|sari
+Peqin|pekin
+# districts and housing estates of Warsaw, Prague, Brno, Bratislava, Wroclaw, Gdansk, Krakow, Skopje and Belgrade,
+# not cities
+Śródmieście
+Mokotów
+Praga Południe
+Praga Północ
+Ursynów
+Wola
+Bielany
+Białołeka
+Targówek
+Bemowo
+Ochota
+Wawer
+Żoliborz
+Ursus
+Włochy
+Wilanów
+Rembertów
+Wesoła
+Žižkov
+Stodůlky
+Smíchov
+Holešovice
+Vršovice
+Libeň
+Nusle
+Záběhlice
+Modřany
+Dejvice
+Krč
+Kobylisy
+Braník
+Vysočany
+Michle
+Letňany
+Řepy
+Černý Most
+Královské Vinohrady
+Staré Strašnice
+Karlín
+Troja
+Malešice
+Vinohrady
+Vokovice
+Kunratice
+Podolí
+Hloubětín
+Střížkov
+Bohnice
+Košíře
+Čakovice
+Uhříněves
+Újezd nad Lesy
+Brno střed
+Bystrc
+Líšeň
+Žabovřesky
+Židenice
+Královo Pole
+Řečkovice
+Bohunice
+Kohoutovice
+Starý Lískovec
+Petržalka
+Karlova Ves
+Dúbravka
+Podunajské Biskupice
+Vrakuňa
+Devínska Nová Ves
+Pilczyce-Kozanów-Popowice Północne
+Karłowice-Różanka
+Ołbin
+Psie Pole Zawidawie
+Gądów-Popowice Południowe
+Osiedle Powstańców Śląskich
+Krzyki-Partynice
+Biskupin-Sępolno-Dąbie-Bartoszowice
+Przedmieście Oławskie
+Przedmieście Świdnickie
+Nadodrze
+Gajowice
+Szczepin
+Huby
+Gaj
+Plac Grunwaldzki
+Grabiszyn-Grabiszynek
+Muchobór Wielki
+Maślice
+Ujeścisko-Łostowice
+Przymorze Wielkie
+Przymorze Małe
+Osowa
+Żabianka-Wejhera-Jelitkowo-Tysiąclecia
+Oliwa
+Orunia-Św. Wojciech-Lipce
+Zaspa-Rozstaje
+Zaspa-Młyniec
+Kokoszki
+Wielki Kack
+Fordon
+Bieńczyce
+Grzegórzki
+Čair
+Kisela Voda
+Butel
+Šuto Orizare
+Novi Beograd
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+Oświęcim|Oświęcim (Auschwitz)

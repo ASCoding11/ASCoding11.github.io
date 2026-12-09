@@ -1,0 +1,700 @@
+list: aussie
+# Curated answers for the list "aussie" (bank file l-aussie.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   20 | Name a city in Australia
+# One answer per line, in any spelling the list accepts (node tools/curate.js show aussie prints them).
+# Then: node tools/curate.js check aussie
+#
+# The crowd is mostly American, with some British players and a few Australians. Nearly everyone knows the state
+# capitals and a handful of holiday places; after about place 30 the list is the big regional cities an Australian
+# or a well-travelled player says. Country towns are left off on purpose: they are the Abyss here.
+
+[said]
+# Sydney by a mile, then Melbourne; Brisbane is the third city people have heard of (Bluey, the 2032 Olympics).
+sydney
+melbourne
+brisbane
+--- 3
+# The other capitals and the two reef-and-beach names tourists know.
+perth
+canberra
+adelaide
+gold coast
+darwin
+cairns
+hobart
+--- 10
+# What comes after the capitals: the big second cities, then places known from holidays, surfing, sport and the
+# one name everybody enjoys saying.
+newcastle
+byron bay
+wollongong
+townsville
+geelong
+fremantle
+wagga wagga
+sunshine coast
+Surfers Paradise
+launceston
+broome
+ballarat
+toowoomba
+bendigo
+Noosa
+port douglas
+coffs harbour
+rockhampton
+mackay
+bundaberg
+--- 30
+# Regional cities, the big cities inside the Sydney, Melbourne and Perth sprawl, and well-known resort towns: said
+# by players who know the country (Australians, mostly).
+dubbo
+Parramatta
+tamworth
+albury
+Port Macquarie
+mildura
+Ipswich
+Hervey Bay
+Central Coast
+Margaret River
+Airlie Beach
+Bunbury
+Geraldton
+Albany
+Shepparton
+Orange
+Bathurst
+Devonport
+Gladstone
+Katherine
+Warrnambool
+Wodonga
+Penrith
+Burnie
+Lismore
+Armidale
+Mandurah
+Port Hedland
+Karratha
+Mount Gambier
+Palmerston
+Gosford
+Logan
+Maitland
+Goulburn
+Queanbeyan
+Tweed Heads
+Traralgon
+Whyalla
+Nowra
+Caloundra
+Maroochydore
+Mooloolaba
+Frankston
+Blacktown
+Liverpool
+Campbelltown
+Joondalup
+Rockingham
+Dandenong
+Port Lincoln
+Port Augusta
+Busselton
+Esperance
+Echuca
+Mudgee
+Griffith
+Gympie
+Kiama
+Yeppoon
+# Not a city at all, but it is a hand-written answer that cannot be dropped and some players do type it: at the
+# end of the said list it pays 70 instead of the 90 of a real find.
+ayers rock
+
+[lure]
+# The outback town everybody who wants a "rare" one reaches for.
+alice springs
+
+[gem]
+# Famous far-off towns that a player who knows a little about Australia can land on: the opal town where people
+# live underground, the gold-rush city with its giant pit, the silver-mining city of the outback films, the mining
+# city in the middle of nowhere, the Blue Mountains town by the Three Sisters, the stockmen's museum town, the
+# black-opal town and the tiny desert town of the famous horse races.
+Coober Pedy
+kalgoorlie
+Broken Hill
+Mount Isa
+Katoomba
+Longreach
+Lightning Ridge
+Birdsville
+
+[deep]
+
+[add]
+# Short names, nicknames and the misspellings the game does not guess on its own. (No "Sydney Australia" forms:
+# the game takes a place with its country written after it by itself.)
+brisbane|brissie|brizzie|brissy|brizzy|brisvegas|brisben|brisbon
+launceston|launie
+kalgoorlie|kal|kalgorlie|kalgoolie|kalgourlie|kalgoorley
+Coober Pedy|cooper pedy|coober peedy|coober pedi
+Parramatta|parra
+albury|albury wodonga
+Port Hedland|hedland
+Port Augusta|pt augusta
+Port Pirie|pt pirie
+Port Arthur|pt arthur
+Port Fairy|pt fairy
+Mount Buller|mt buller
+Kununurra|kunnunurra
+byron bay|byron
+fremantle|freo
+rockhampton|rocky
+bundaberg|bundy
+wollongong|the gong
+newcastle|newy
+mount isa|the isa
+sunshine coast|sunny coast
+gold coast|the goldie
+kalgoorlie|calgoorlie|kalgoorie
+Port Macquarie|port mac
+Airlie Beach|airlie
+Katherine|catherine
+Shepparton|shepp
+dubbo|dubo
+Kingston|kingston se
+# Cities and towns the data did not have. Queensland.
+Surfers Paradise|surfers
+Maroochydore|maroochy
+Nambour
+Caboolture
+Redcliffe
+Coolangatta
+Southport
+Burleigh Heads|burleigh
+Innisfail
+Mission Beach
+Cardwell
+Palm Cove
+Gordonvale
+Babinda
+Yungaburra
+Herberton
+Ravenshoe
+Chillagoe
+Karumba
+Normanton
+Burketown
+Croydon
+Bamaga
+Julia Creek
+Hughenden
+Winton
+Barcaldine
+Blackall
+Tambo
+Cunnamulla
+Quilpie
+Thargomindah
+Boulia
+Bedourie
+Windorah
+St George|saint george
+# Not Texas (a tiny town here): typed for this question it is nearly always a joke or a slip, and as a city it
+# would also count in the letter questions that take every city.
+Inglewood
+Taroom
+Monto
+Mundubbera
+Kilcoy
+Esk
+Tewantin
+Cooroy
+Eumundi
+Montville
+Rainbow Beach
+Childers
+Gin Gin
+Seventeen Seventy|1770|town of 1770|town of seventeen seventy
+Mount Morgan|mt morgan
+Collinsville
+Jimboomba
+Millmerran
+Allora
+Killarney
+Mitchell
+Injune
+Surat
+Dirranbandi
+Augathella
+Capella
+Springsure
+Theodore
+Nerang
+Beenleigh
+Buderim
+Coolum Beach|coolum
+Beerwah
+Landsborough
+Palmwoods
+Yandina
+Pomona
+Wondai
+# Aboriginal shire towns of Queensland.
+Yarrabah
+Palm Island
+Doomadgee
+Aurukun
+Cherbourg
+Woorabinda
+Hope Vale
+Kowanyama
+Pormpuraaw
+Mapoon
+Napranum
+Wujal Wujal
+# New South Wales. Left out on purpose: Toronto and Cardiff (real suburbs here, but typed for Australia they are
+# nearly always the famous cities), and the Sydney suburbs (Bondi, Manly, Cronulla).
+Branxton
+Blacktown
+Bankstown
+Fairfield
+Lake Macquarie
+Wyong
+Woy Woy
+Terrigal
+The Entrance
+Raymond Terrace
+Nelson Bay
+Kurri Kurri
+Camden
+Windsor
+Springwood
+Blackheath
+Casino
+Murwillumbah
+Kingscliff
+Bangalow
+Nimbin
+Dorrigo
+Bowraville
+Crescent Head
+Old Bar
+Hawks Nest
+Bulahdelah
+Dungog
+Stroud
+Denman
+Merriwa
+Murrurundi
+Werris Creek
+Barraba
+Bingara
+Warialda
+Guyra
+Boggabri
+Coonabarabran
+Coonamble
+Baradine
+Dunedoo
+Coolah
+Rylstone
+Kandos
+Hill End
+Millthorpe
+Peak Hill
+Trangie
+Warren
+Brewarrina
+Wilcannia
+Menindee
+Silverton
+White Cliffs
+Tibooburra
+Ivanhoe
+Hillston
+Lake Cargelligo
+Wentworth
+Balranald
+Barham
+Jerilderie
+Berrigan
+Lockhart
+Culcairn
+Henty
+Holbrook
+Tumbarumba
+Batlow
+Adelong
+Gundagai
+Harden
+Boorowa
+Braidwood
+Bombala
+Perisher|perisher valley
+Pambula
+Tathra
+Bermagui
+Cobargo
+Milton
+Huskisson
+Gerringong
+Kangaroo Valley
+Berrima
+Helensburgh
+Morisset
+# Victoria.
+Frankston
+Dandenong
+Werribee
+Melton
+Sunbury
+Pakenham
+Cranbourne
+Mornington
+Rosebud
+Sorrento
+Dromana
+Hastings
+Queenscliff
+Lara
+Lorne
+Apollo Bay
+Winchelsea
+Yarra Glen
+Warburton
+Marysville
+Yea
+Eildon
+Whittlesea
+Macedon
+Trentham
+Hepburn Springs
+Clunes
+Maldon
+Avoca
+Beaufort
+Wedderburn
+St Arnaud|saint arnaud
+Donald
+Charlton
+Boort
+Wycheproof
+Birchip
+Sea Lake
+Ouyen
+Hopetoun
+Dimboola
+Kaniva
+Edenhope
+Casterton
+Coleraine
+Dunkeld
+Halls Gap
+Mortlake
+Cobden
+Nagambie
+Murchison
+Rushworth
+Tongala
+Nathalia
+Glenrowan
+Chiltern
+Tallangatta
+Corryong
+Mount Beauty
+Mount Hotham|mt hotham|hotham
+Omeo
+Mallacoota
+Metung
+Heyfield
+Foster
+Port Albert
+Walhalla
+Heywood
+Aireys Inlet
+Port Campbell
+Timboon
+# South Australia.
+Elizabeth
+Burra
+Moonta
+Yorketown
+Ardrossan
+Port Wakefield
+Peterborough
+Jamestown
+Crystal Brook
+Quorn
+Hawker
+Leigh Creek
+Marree
+Andamooka
+Oodnadatta
+Innamincka
+Streaky Bay
+Elliston
+Cummins
+Tumby Bay
+Cowell
+Kimba
+Wudinna
+Tailem Bend
+Meningie
+Robe
+Beachport
+Penola
+Keith
+Pinnaroo
+Lameroo
+McLaren Vale
+Yankalilla
+Normanville
+Kingscote
+Penneshaw
+Birdwood
+Lyndoch
+Port Adelaide
+Port Broughton
+Cleve
+# Western Australia. Left out on purpose: Boulder (the twin town of Kalgoorlie, but typed here it is nearly always the
+# American city).
+Wanneroo
+Armadale
+Mundaring
+Yanchep
+Two Rocks
+Gingin
+Bindoon
+New Norcia
+Toodyay
+Moora
+Lancelin
+Cervantes
+Jurien Bay
+Dongara
+Northampton
+Mullewa
+Morawa
+Three Springs
+Dalwallinu
+Wongan Hills
+Cunderdin
+Kellerberrin
+Southern Cross
+Coolgardie
+Kambalda
+Norseman
+Eucla
+Beverley
+Brookton
+Corrigin
+Kulin
+Hyden
+Lake Grace
+Wagin
+Kojonup
+Nannup
+Pemberton
+Walpole
+Augusta
+Bremer Bay
+Ravensthorpe
+Leonora
+Leinster
+Wiluna
+Meekatharra
+Cue
+Mount Magnet|mt magnet
+Marble Bar
+Paraburdoo
+Pannawonica
+Dampier
+Roebourne
+Onslow
+Coral Bay
+Denham
+Halls Creek
+Fitzroy Crossing
+Wyndham
+South Hedland
+Port Denison
+# Tasmania.
+Glenorchy
+Sorell
+Queenstown
+Strahan
+Zeehan
+Rosebery
+Stanley
+Sheffield
+Evandale
+Ross
+Oatlands
+Bothwell
+Swansea
+Bicheno
+Scamander
+St Marys|saint marys
+Fingal
+Bridport
+Beaconsfield
+Beauty Point
+Exeter
+Westbury
+Cressy
+Railton
+Port Sorell
+Waratah
+Cygnet
+Geeveston
+Dover
+Dunalley
+Triabunna
+Orford
+Coles Bay
+Currie
+Whitemark
+Kettering
+# Northern Territory.
+Jabiru
+Humpty Doo
+Batchelor
+Pine Creek
+Mataranka
+Daly Waters
+Elliott
+Borroloola
+Timber Creek
+Wadeye|port keats
+Yuendumu
+Hermannsburg|ntaria
+Papunya
+Alyangula
+Ngukurr
+Yirrkala
+Gunbalanya|oenpelli
+Lajamanu
+Kalkarindji
+Wurrumiyanga|nguiu
+# The Australian Capital Territory: Canberra's town centres, like Tuggeranong.
+Belconnen
+Gungahlin
+Woden|woden valley
+# A town the data had under the wrong name: Berri (on the Murray) was a spelling of Berry (near Kiama).
+Berri
+
+[drop]
+# Not a town: a region and an island.
+Adelaide Hills
+Phillip Island
+# One end of a town that is already on the list.
+West Wodonga
+Port Augusta West
+Katherine East
+East Devonport
+North Gosford
+East Lismore
+Lismore Heights
+West Kempsey
+West Busselton
+East Ballina
+North Wonthaggi
+Nowra Hill
+Singleton Heights
+Frankston East
+# A spelling that is an ordinary word, not the name.
+Flying Fish Cove|settlement
+gold coast|gold
+# Spellings that belong to other places: a coast in Spain, a French resort, and Berri (a town of its own, added).
+gold coast|costa dorada
+Cannonvale|deauville
+Berry|berri
+# Suburbs inside a big city, never towns of their own (the towns of the Gold Coast, Sunshine Coast and Blue
+# Mountains stay, as do suburbs that are cities in their own right, like Parramatta, Liverpool or Joondalup).
+# Every name here is checked to be no other city's name, since a list that takes this one in takes its drops too.
+# Sydney.
+Pymble
+Turramurra
+Toongabbie West
+Zetland
+Redfern
+# (Not The Rocks: dropped, the game reads it as "Rocky", Rockhampton's nickname, and pays 50.)
+Mona Vale
+Elizabeth Hills
+Jordan Springs
+# Melbourne and Bacchus Marsh.
+Balwyn North
+Caulfield
+Caulfield South
+Elsternwick
+Fawkner
+Cobblebank
+Weir Views
+Aintree
+St Helena
+Darley
+Maddingley
+# Brisbane.
+Kelvin Grove
+Capalaba
+Narangba
+Mango Hill
+# Perth.
+Maylands
+Clarkson
+Mindarie
+Quinns Rocks
+Mullaloo
+Heathridge
+Trigg
+North Coogee
+Burswood
+Eglinton
+Bedfordale
+Bennett Springs
+# Adelaide.
+Klemzig
+Athelstone
+Parkside
+Bedford Park
+Craigburn Farm
+Reynella
+Blair Athol
+Grange
+# Hobart and Canberra.
+Bellerive
+Austins Ferry
+Pearce
+Chisholm
+# Newcastle and Wollongong.
+New Lambton
+Whitebridge
+Beresfield
+Figtree
+Barrack Heights
+Albion Park Rail
+# Suburbs of Townsville, Cairns, Bundaberg, Hervey Bay, Rockhampton, Albany, Karratha, Coffs Harbour and Bathurst.
+Hermit Park
+Westcourt
+Edge Hill
+Redlynch
+Caravonica
+Trinity Park
+Svensson Heights
+Thabeban
+Urraween
+Point Vernon
+Scarness
+Parkhurst
+Yakamia
+McKail
+Nickol
+Toormina
+Kelso
+
+[show]
+# The rock's own name is the one used now.
+ayers rock|Uluru

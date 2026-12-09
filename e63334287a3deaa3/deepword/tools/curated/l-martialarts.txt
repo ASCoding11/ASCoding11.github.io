@@ -1,0 +1,185 @@
+list: martialarts
+# Curated answers for the list "martialarts" (bank file l-martialarts.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   289 | Name a martial art or combat sport
+# Then: node tools/curate.js check martialarts
+
+[said]
+# Karate first by a mile, then boxing and kung fu; then the arts of the after-school dojo and the fights on TV.
+karate
+boxing
+kung fu
+--- 3
+taekwondo
+jiu jitsu
+mma
+judo
+wrestling
+kickboxing
+muay thai
+--- 10
+fencing
+sumo
+tai chi
+aikido
+kendo
+wing chun
+Professional wrestling
+self defense
+jeet kune do
+ninjutsu
+shaolin
+sambo
+hapkido
+greco roman wrestling
+Kenpo
+Lucha libre
+Wushu
+freestyle wrestling
+tang soo do
+Grappling
+--- 30
+# Said, but by few (70).
+kali
+drunken boxing
+praying mantis
+shotokan
+combat sambo
+karate do
+Slap fighting
+
+[lure]
+# The arts that feel exotic, which is why so many players pick them: the Brazilian dance-fight and the Israeli
+# army's self-defence system.
+capoeira
+krav maga
+
+[gem]
+# Real, deep and fun to learn: French kickboxing, the brawling event of the ancient Olympics, India's oldest
+# fighting art, Burmese bare-knuckle boxing, Japanese archery, the Malay world's fighting arts, the sport that
+# alternates rounds of chess and boxing, and Turkey's oiled-up wrestling.
+savate
+pankration
+kalaripayattu
+lethwei
+kyudo
+silat
+Chess boxing
+Oil wrestling
+
+[deep]
+# (every hand-written answer of weight 3 to 5 is on the said list)
+
+[add]
+# More names for answers the list has. A kind of an answer is a spelling of it ("bare knuckle boxing" is boxing,
+# "folkstyle" is the wrestling of American schools).
+boxing|bare knuckle boxing|bare knuckle fighting|bareknuckle boxing|olympic boxing|amateur boxing
+wrestling|folkstyle wrestling|folkstyle|collegiate wrestling|scholastic wrestling|high school wrestling|amateur wrestling|olympic wrestling
+mma|ufc|cage fighting|ultimate fighting|ufc fighting
+jiu jitsu|jujutsu|japanese jiu jitsu|japanese jujutsu|ju jitsu
+taekwondo|tkd
+kung fu|gung fu|kung fu wushu
+muay thai|thai boxing|thai kickboxing
+sumo|sumo wrestling|sumo wrestler
+tai chi|tai chi chuan|taiji|taijiquan|tai chi quan
+wing chun|wing tsun|ving tsun
+jeet kune do|jkd
+ninjutsu|ninjitsu
+shaolin|shaolin kung fu
+praying mantis|praying mantis kung fu|mantis kung fu|mantis style
+drunken boxing|drunken fist|drunken kung fu|drunken style|zui quan
+silat|pencak silat
+kali|eskrima
+savate|french kickboxing|french boxing|boxe francaise
+lethwei|burmese boxing|burmese bare knuckle boxing
+sanda|chinese kickboxing|chinese boxing
+kalaripayattu|kalari|kalari payattu
+baguazhang|bagua|ba gua|pa kua|bagua zhang
+xingyiquan|xingyi|xing yi|hsing i
+fencing|sword fighting|swordplay|epee|foil|sabre|fencing foil
+kyudo|japanese archery
+sambo|sambo wrestling
+freestyle wrestling|freestyle
+kickboxing|kickbox
+iaido|iaijutsu|battojutsu
+kenjutsu|kenjitsu
+kyokushin|kyokushin karate
+shotokan|shotokan karate
+karate|okinawan karate|sport karate|american karate
+# Para judo (from the data) is judo for blind and partially sighted athletes: a spelling of judo.
+judo|para judo
+# Martial arts and combat sports the list was missing. Left out on purpose: arm wrestling (a strength sport),
+# a "ninja" or a "boxer" (people, not arts), cardio kickboxing and tae bo (workouts), and pillow or thumb fights.
+# Shito ryu (a real karate style) is refused by the school-safe rule for now, so it is not here.
+Professional wrestling|pro wrestling|wwe|wwe wrestling
+Lucha libre|lucha
+Kenpo|kempo|american kenpo|kenpo karate
+Wushu
+Grappling|submission grappling|submission wrestling|no gi
+Slap fighting|power slap
+Chess boxing|chessboxing
+Oil wrestling|turkish oil wrestling|yagli gures
+Shorinji kempo
+Shorin ryu
+Uechi ryu
+Isshin ryu
+Kobudo|okinawan kobudo
+Naginata|naginatajutsu
+Yabusame|japanese horseback archery
+Kuk sool won
+Hwa rang do
+Ssireum|korean wrestling
+Haidong gumdo|kumdo|gumdo
+Silambam
+Kushti|pehlwani|indian wrestling
+Schwingen|swiss wrestling
+Kurash|uzbek wrestling
+Dambe|nigerian boxing
+Laamb|senegalese wrestling
+Stick fighting|nguni stick fighting|zulu stick fighting
+Historical European martial arts|hema|historical fencing
+Canne de combat
+Jogo do pau
+Vale tudo
+Eagle claw|eagle claw kung fu
+Monkey kung fu|monkey style kung fu
+Bajiquan|bajiquan kung fu
+Krabi krabong
+Muay boran
+Kun Khmer|pradal serey|khmer boxing
+Kajukenbo
+Bojutsu|bo staff
+Jousting
+Engolo
+Shuai jiao|chinese wrestling
+Chin na
+Aiki jujutsu|daito ryu|aikijujutsu
+Jodo|jojutsu
+Shoot boxing|shootboxing
+Shooto
+Panantukan|filipino boxing
+Sikaran
+Bando
+Mongolian wrestling|bokh
+Thang ta|huyen langlon
+Tahtib
+Musangwe
+Okichitaw
+Cornish wrestling
+Cumberland wrestling|cumberland and westmorland wrestling
+Singlestick
+Bataireacht|irish stick fighting
+Shin kicking
+
+[drop]
+# Para judo is moved under judo above.
+para judo
+
+[show]
+mma|MMA (mixed martial arts)
+jiu jitsu|Jiu-jitsu
+kali|Kali (escrima, arnis)
+kyudo|Kyudo (Japanese archery)
+lethwei|Lethwei (Burmese boxing)
+savate|Savate (French kickboxing)
+sanda|Sanda (Chinese kickboxing)

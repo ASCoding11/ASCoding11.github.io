@@ -1,0 +1,241 @@
+list: hasbuttons
+# Curated answers for the list "hasbuttons" (bank file l-hasbuttons.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   641 | Name something that has buttons
+# A subjective list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
+# Both kinds of button count: the ones you press and the ones that fasten clothes.
+# Then: node tools/curate.js check hasbuttons
+
+[said]
+# The remote, the shirt and the phone, then the game controller and the keyboard, then coats and the machines of
+# everyday life. "coat" and "jacket" are two hand-written answers for nearly one thing, so they sit together.
+remote
+shirt
+phone
+--- 3
+controller
+keyboard
+coat
+jacket
+calculator
+elevator
+microwave
+--- 10
+tv
+jeans
+mouse
+laptop
+computer
+doorbell
+camera
+cardigan
+watch
+vending machine
+radio
+car
+washing machine
+trousers
+alarm clock
+atm
+keypad
+blazer
+dress
+console
+--- 30
+# Said, but by few (70).
+xbox
+playstation
+nintendo switch
+game boy
+nintendo ds
+tablet
+ipad
+printer
+oven
+dishwasher
+toaster
+blender
+kettle
+coffee machine
+air fryer
+fridge
+freezer
+dryer
+hair dryer
+electric toothbrush
+shaver
+treadmill
+exercise bike
+thermostat
+light switch
+fan
+heater
+air conditioner
+garage door opener
+alarm
+fire alarm
+hand dryer
+soap dispenser
+flush
+toilet
+shower
+hospital bed
+call button
+cockpit
+spaceship
+robot
+toy
+rc car
+drone remote
+simon
+bop it
+jukebox
+pinball machine
+arcade machine
+joystick
+headphones
+headset
+speaker
+stereo
+cd player
+mp3 player
+ipod
+walkman
+projector
+walkie talkie
+telephone
+landline
+typewriter
+photocopier
+fax machine
+scanner
+cash register
+till
+pin pad
+lock
+safe
+intercom
+buzzer
+pedestrian crossing
+crosswalk
+traffic light
+bus
+stop button
+key fob
+steering wheel
+dashboard
+timer
+stopwatch
+piano
+synthesizer
+trumpet
+saxophone
+clarinet
+flute
+polo shirt
+blouse
+suit
+waistcoat
+vest
+uniform
+pyjamas
+shorts
+skirt
+dungarees
+overalls
+raincoat
+duffle coat
+trench coat
+mac
+onesie
+babygrow
+sofa
+cushion
+pillowcase
+duvet cover
+backpack
+bag
+purse
+kindle
+control panel
+game show buzzer
+
+[lure]
+# The cute non-gadget answer lots of players reach for because it feels rare.
+teddy
+
+[gem]
+# Real, deep, and each one makes a player say "oh, of course".
+snowman
+gingerbread man
+accordion
+baseball cap
+click pen
+tamagotchi
+seat belt
+
+[deep]
+# Hand-written answers that really are deep (90): the studio and workshop gadgets and the corners of the house few
+# players think of in thirty seconds.
+dictaphone
+tuner
+metronome
+extractor fan
+hob
+lift panel
+launchpad
+soundboard
+guitar pedal
+plane seat
+massage chair
+hot tub
+slot car
+
+[add]
+# One more name for an answer the list has. A brand or a plain variety of a common answer is a spelling of it
+# ("iPhone" scores as phone does, "denim jacket" as jacket).
+shirt|button up shirt|button down shirt|button up|button down|dress shirt|flannel|flannel shirt|hawaiian shirt|henley|work shirt|school shirt|oxford shirt
+phone|iphone|smartphone|android phone|flip phone|samsung phone
+controller|xbox controller|ps5 controller|ps4 controller|playstation controller|wii remote|wiimote|joycon|joy con|nintendo controller|switch controller|guitar hero controller
+jacket|denim jacket|jean jacket|military jacket|chef jacket|varsity jacket|letterman jacket
+coat|lab coat|overcoat|winter coat|chef coat|frock coat|greatcoat|top coat
+computer|pc|desktop|desktop computer|imac
+laptop|chromebook|macbook|notebook computer
+tv|smart tv|flat screen tv
+remote|clicker|universal remote|presentation clicker
+console|game console|video game console|games console
+playstation|ps5|ps4|ps3|ps2|psp
+xbox|xbox one|xbox 360|xbox series x
+cardigan|cardi|cardigan sweater|button up sweater
+pedestrian crossing|crosswalk signal|crosswalk button|crossing button|walk button|pedestrian button|pelican crossing|puffin crossing
+# Answers the list was missing. Each one has buttons without an argument. Left out on purpose: a belly button (a
+# pun), a plain sweater or hoodie (no buttons as a rule), a zebra crossing (no button), a button mushroom.
+Nintendo DS|ds|3ds|nintendo 3ds|ds lite
+Gingerbread man|gingerbread men|gingerbread cookie|gingerbread person
+Baseball cap|baseball hat|ball cap|cap|newsboy cap|flat cap|snapback
+Click pen|pen|clicky pen|retractable pen|ballpoint pen|ballpoint
+Tamagotchi|virtual pet|digital pet
+Seat belt|seatbelt|seat belt buckle|seatbelt buckle
+
+[drop]
+# (no data answers: every answer was written by hand)
+
+[show]
+# Capitals and the American name where the list's first spelling is another one.
+teddy|Teddy bear
+trousers|Pants
+pyjamas|Pajamas
+atm|ATM
+tv|TV
+rc car|RC car
+mp3 player|MP3 player
+cd player|CD player
+ipad|iPad
+ipod|iPod
+xbox|Xbox
+playstation|PlayStation
+nintendo switch|Nintendo Switch
+game boy|Game Boy
+kindle|Kindle
+pin pad|PIN pad
+bop it|Bop It

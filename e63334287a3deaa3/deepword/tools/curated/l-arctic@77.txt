@@ -1,0 +1,17 @@
+prompt: 77 | Name an animal that lives in the Arctic or Antarctic
+# List "arctic", no filter. This file only takes two hand-written answers out of this question; the said order,
+# lures and gems are the list file's.
+
+[said]
+
+[lure]
+
+[deep]
+
+[gem]
+
+[drop]
+# The snow leopard lives in the high mountains of Central and South Asia, nowhere near either pole; the yeti is a
+# legend of the Himalayas, not an animal. Both are hand-written in prompts.js, and unranked they would pay 90.
+snow leopard
+yeti

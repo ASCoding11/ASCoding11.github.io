@@ -1,0 +1,593 @@
+list: cities_france
+# Curated answers for the list "cities_france" (bank file l-cities_france.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   338 | Name a city in France
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_france prints them).
+# Then: node tools/curate.js check cities_france
+
+[said]
+# A mostly American and British crowd with 30 seconds: Paris for most of them, then the big cities everyone has
+# heard of, the Riviera, the palace, the ferry ports, the war films and the mountains. Dijon sits under [lure].
+paris
+marseille
+lyon
+--- 3
+nice
+bordeaux
+cannes
+toulouse
+versailles
+strasbourg
+lille
+--- 10
+nantes
+montpellier
+saint-tropez
+calais
+avignon
+reims
+le havre
+dunkirk
+grenoble
+toulon
+orleans
+rouen
+rennes
+chamonix
+lourdes
+caen
+aix-en-provence
+carcassonne
+le mans
+cherbourg
+--- 30
+# From here on every answer scores 70: the cities people meet in history lessons, sport, holidays and food.
+brest
+metz
+biarritz
+saint-etienne
+mont-saint-michel
+tours
+nimes
+bayeux
+annecy
+verdun
+limoges
+ajaccio
+vichy
+clermont-ferrand
+saint-malo
+amiens
+cognac
+nancy
+la rochelle
+perpignan
+antibes
+sainte-mere-eglise
+colmar
+chartres
+menton
+arles
+poitiers
+angers
+bayonne
+fontainebleau
+deauville
+pau
+mulhouse
+honfleur
+boulogne
+besancon
+dieppe
+evian
+courchevel
+saint-denis
+lens
+troyes
+bastia
+megeve
+grasse
+epernay
+albertville
+val d'isere
+roubaix
+meribel
+arcachon
+juan-les-pins
+le touquet
+cassis
+lorient
+auxerre
+beauvais
+blois
+valence
+chambery
+saint-nazaire
+nanterre
+orange
+sedan
+
+[lure]
+# The mustard town: the pick that players who want something rare reach for first.
+dijon
+
+[gem]
+# Deep, real and fun to land on: Monet's garden, the standing stones, the cliff village, Joan of Arc's home, the
+# whipped cream, the blue cheese, the battle of Henry V, and the walled town on the salt marshes.
+giverny
+carnac
+rocamadour
+domremy-la-pucelle
+chantilly
+roquefort-sur-soulzon
+azincourt
+aigues-mortes
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# --- other names for answers the list has
+paris|lutece|paree|parigi
+marseille|massalia|massilia|masalia|marsella
+lyon|lugdunum
+nice|nizza|niza
+rouen|ruan
+caen|caan
+brive-la-gaillarde|brive
+neuilly-sur-seine|neuilly
+vitry-sur-seine|vitry
+le puy-en-velay|le puy
+saint-remy-de-provence|saint remy|st remy|st remy de provence
+la baule-escoublac|la baule
+mandelieu-la-napoule|mandelieu
+roquebrune-cap-martin|roquebrune
+oloron-sainte-marie|oloron
+la teste-de-buch|la teste
+montceau-les-mines|montceau
+salins-les-bains|salins
+lagny-sur-marne|lagny
+enghien-les-bains|enghien
+neufchatel-hardelot|hardelot
+soorts|hossegor|soorts hossegor
+le cap d'agde|cap d'agde
+vallauris|golfe-juan
+evry|evry courcouronnes|evry-courcouronnes
+bourg-saint-maurice|bourg st maurice
+l'ile-d'yeu|ile d'yeu
+Hœnheim|hoenheim
+vandoeuvre-les-nancy|vandoeuvre
+# --- "St" and "Ste" for the better-known Saint towns (the game reads "St" as "Saint" only where a line says so)
+saint-germain-en-laye|st germain en laye|saint germain|st germain
+saint-quentin|st quentin
+saint-quentin-en-yvelines|st quentin en yvelines
+saint-pierre|st pierre
+saint-paul|st paul
+saint-jean-de-luz|st jean de luz
+saint-raphael|st raphael
+saint-ouen|st ouen
+saint-maur-des-fosses|st maur des fosses|st maur
+saint-dizier|st dizier
+saint-avold|st avold
+saint-chamond|st chamond
+saint-claude|st claude
+saint-gaudens|st gaudens
+saint-girons|st girons
+saint-flour|st flour
+saint-mihiel|st mihiel
+saint-jean-de-maurienne|st jean de maurienne
+saint-jean-de-monts|st jean de monts
+saint-jean-d'angely|st jean d'angely
+saint-julien-en-genevois|st julien en genevois
+saint-gervais-les-bains|st gervais les bains|st gervais
+saint-gilles-croix-de-vie|st gilles croix de vie
+saint-paul-de-vence|st paul de vence
+saint-valery-en-caux|st valery en caux
+saint-laurent-du-maroni|st laurent du maroni
+saint-laurent-du-var|st laurent du var
+saint-benoit|st benoit
+saint-amand-les-eaux|st amand les eaux
+saint-pol-de-leon|st pol de leon
+saint-pierre-d'oleron|st pierre d'oleron
+saint-maximin-la-sainte-baume|st maximin la sainte baume|st maximin
+sainte-maxime|ste maxime|st maxime|saint maxime
+# --- wine, cheese and food towns
+Cognac
+Chablis
+Saint-Émilion|saint emilion|st emilion
+Camembert
+Roquefort-sur-Soulzon|roquefort
+Châteauneuf-du-Pape|chateauneuf du pape
+Espelette
+Margaux
+Saint-Estèphe|saint estephe|st estephe
+Pomerol
+Sauternes
+Meursault
+Pommard
+Sancerre
+Saint-Nectaire|st nectaire
+Laguiole
+Maroilles
+Époisses|epoisses
+Livarot
+Pouilly-sur-Loire
+Flavigny-sur-Ozerain|flavigny
+# --- war and history: D-Day, the Somme, Agincourt, Joan of Arc, de Gaulle
+Sainte-Mère-Église|sainte mere eglise|ste mere eglise|st mere eglise
+Arromanches-les-Bains|arromanches
+Colleville-sur-Mer
+Azincourt|agincourt
+Crécy-en-Ponthieu|crecy
+Domrémy-la-Pucelle|domremy
+Vaucouleurs
+Thiepval
+Pozières
+Beaumont-Hamel
+Fromelles
+Belleau
+Colombey-les-Deux-Églises|colombey
+Bernières-sur-Mer|bernieres sur mer
+Vierville-sur-Mer
+Saint-Laurent-sur-Mer|st laurent sur mer
+Sainte-Marie-du-Mont|ste marie du mont
+Saint-Côme-du-Mont
+Bénouville
+Ranville
+Tilly-sur-Seulles
+Bullecourt
+Valmy
+Varennes-en-Argonne
+Alise-Sainte-Reine|alesia
+# --- Normandy and Brittany
+Étretat|etretat
+L'Aigle
+Barfleur
+Houlgate
+Villers-sur-Mer
+Josselin
+Locronan
+Camaret-sur-Mer
+Rochefort-en-Terre
+Bénodet|benodet
+Audierne
+Le Conquet
+Huelgoat
+Saint-Vaast-la-Hougue|st vaast la hougue
+Varengeville-sur-Mer
+Veules-les-Roses
+Plogoff
+Ouessant|ushant
+Groix|ile de groix
+Île-aux-Moines
+Île-de-Bréhat|brehat
+Sauzon
+Arzon
+Brasparts
+# --- the Riviera, Provence and the Pyrenees
+Saint-Jean-Cap-Ferrat|cap ferrat|st jean cap ferrat
+Théoule-sur-Mer
+Ramatuelle
+Gassin
+Saintes-Maries-de-la-Mer|saintes maries|stes maries de la mer|ste maries de la mer
+Les Baux-de-Provence|les baux|baux de provence
+Fontaine-de-Vaucluse
+Gordes
+Bonnieux
+Lourmarin
+Ménerbes
+Moustiers-Sainte-Marie|moustiers
+Castellane
+Alès|ales
+Font-Romeu|font romeu odeillo via
+Villefranche-de-Conflent
+Saint-Jean-Pied-de-Port|st jean pied de port
+Seignosse
+Lège-Cap-Ferret|cap ferret
+Cauterets
+Gavarnie
+Luz-Saint-Sauveur
+Tende
+La Brigue
+Breil-sur-Roya
+Maussane-les-Alpilles|maussane
+Sault
+Vers-Pont-du-Gard
+# --- the southwest's villages and towns
+Cordes-sur-Ciel|cordes
+Conques
+Rocamadour
+Saint-Cirq-Lapopie|saint cirq|st cirq lapopie
+Domme
+La Roque-Gageac
+Beynac|beynac et cazenac
+Les Eyzies|les eyzies de tayac
+Brantôme
+Collonges-la-Rouge
+Saint-Martin-de-Ré|saint martin de re|st martin de re
+# --- the Alps and the Massif Central
+Courchevel|saint-bon-tarentaise
+Méribel
+Les Allues
+Les Belleville
+Val-d'Isère|val disere
+Tignes
+Les Gets
+La Plagne|la plagne tarentaise
+Les Deux Alpes
+Montgenèvre
+Talloires
+Vallon-Pont-d'Arc
+Le Mont-Dore
+La Bourboule
+Salers
+Murat
+La Clusaz
+Le Grand-Bornand
+Vallorcine
+Flumet
+Hauteluce
+Praz-sur-Arly
+Mouthe
+Montbenoît
+Métabief
+Saillans
+Florac-Trois-Rivières|florac
+Samoëns|samoens
+Les Houches
+Combloux
+Seyssel
+Pérouges|perouges
+Grignan
+Buis-les-Baronnies
+Largentière|largentiere
+Les Vans
+Joyeuse
+Ruoms
+Clermont-l'Hérault|clermont l'herault
+Le Vigan
+Langogne|langonha
+# --- the east, the north, the Loire and around Paris
+Vézelay|vezelay
+Bar-le-Duc
+Châlons-en-Champagne|chalons en champagne|chalons sur marne
+Plombières-les-Bains|plombieres
+Riquewihr
+Kaysersberg
+Eguisheim
+Le Cateau-Cambrésis|le cateau
+Montreuil-sur-Mer
+Saint-Valery-sur-Somme|st valery sur somme
+Le Crotoy
+Chenonceaux|chenonceau
+Chambord
+Cheverny
+Chaumont-sur-Loire
+Villandry
+Fontevraud-l'Abbaye|fontevraud
+Barbizon
+Giverny
+Roissy-en-France
+Chessy
+Avion
+Bourgoin-Jallieu|bourgoin
+Le Bourget
+Magny-Cours
+Wissant
+Coquelles
+Le Perthus
+Figari
+Clermont-de-l'Oise|clermont-en-beauvaisis
+Serris
+Les Épesses
+# --- Corsica and the overseas departments and territories
+L'Île-Rousse|ile rousse
+Cargèse
+Piana
+Zonza
+Les Abymes
+Le Gosier
+Baie-Mahault
+Schœlcher|schoelcher
+Marigot
+Gustavia
+Faaa
+Punaauia
+Dumbéa
+Le Port
+# Left out on purpose: regions and islands (Normandy, Provence, Champagne, Corsica, Belle-Île, Île de Ré), beaches
+# and landmarks (Omaha Beach, Pont du Gard, Lascaux, Mont Blanc), ski areas that are not towns (Alpe d'Huez,
+# Val Thorens, Avoriaz), parks (Disneyland, Puy du Fou), and Monaco, Geneva and Brussels, which are not in France.
+
+[drop]
+# Spellings that read an ordinary word, a person's name or a place outside France as a French town.
+valence|valencia
+valence|valenca
+amiens|amen
+amiens|amian
+metz|meca
+niort|nor
+colmar|kalmar
+compiegne|compendium
+morez|more
+samer|same
+noisy-le-sec|noisy
+begard|bear
+carry-le-rouet|carry
+uzes|uses
+bully-les-mines|bully
+trappes|trap
+provins|proven
+la bassee|base
+moutiers|mute
+chauray|shore
+anglet|angle
+suresnes|siren
+mauron|moron
+combs-la-ville|combs
+saint-maximin-la-sainte-baume|marathon
+le passage|passage
+saulieu|sole
+canohes|canoes
+ambert|amber
+vence|vans
+champ-sur-drac|champ
+mimet|mime
+tence|tans
+gournay-en-bray|consolation
+bohars|boar
+brignais|brine
+basse-terre|baste
+loon-plage|loon
+vagney|vane
+meze|mesa
+gorges|gored
+sene|sine
+belley|belle
+sable-sur-sarthe|sable
+muret|mire
+bergues|berg
+bray-dunes|bray
+briare|briar
+hasnon|anon
+billere|bier
+dinard|dinar
+estaires|ester
+longuenesse|longness
+coudoux|kudu
+riom|rom
+avon|avion
+limoux|limos
+trans-en-provence|trans
+saint-medard-en-jalles|fulminant
+cugnaux|kino
+canteleu|kantele
+le cannet|kane
+langres|langur
+sarge-les-le-mans|sarge
+bouchemaine|bushmen
+noves|novas
+lievin|levin
+delle|del
+retiers|rester
+lauris|loris
+laon|lana
+vienne|viana
+vienne|viena
+vienne|venn
+aubagne|albania
+charleville-mezieres|libreville
+saint-vincent-de-tyrosse|saint vincent
+notre-dame-de-bondeville|notre dame
+avallon|avalon
+olivet|oliva
+saint-juery|bellevue
+tulle|tula
+quincy-voisins|quincy
+corbas|korba
+tarascon|barra
+mirande|miranda
+houdain|uden
+louhans|luan
+coutances|constantia
+aire-sur-l'adour|aira
+saint-just-malmont|mont blanc
+cachan|kashan
+carnac|karnak
+faulquemont|falkenberg
+bidart|bidar
+le cellier|keller
+millas|mijas
+ham|sparte
+cambrai|cambria
+unieux|june
+pourrieres|purer
+gourdon|gordon
+brindas|brenda
+juan-les-pins|juan
+brives-charensac|brives
+# Short names that belong to a better-known town (they are added to that town under [add]).
+saint-germain-sur-morin|saint germain
+le bourget-du-lac|le bourget
+# Langogne (in the Lozere hills) came as a spelling of Langon (near Bordeaux): it is a town of its own (see [add]).
+langon|langogne|langonha
+# Clermont-en-Beauvaisis (north of Paris) came as a spelling of Clermont-Ferrand: it is a town of its own (see [add]).
+clermont-ferrand|clermont en beauvaisis
+roquefort-la-bedoule|roquefort
+neuilly-en-thelle|neuilly
+vitry-en-artois|vitry
+le puy-sainte-reparade|le puy
+saint-remy-sur-avre|saint remy
+# Bruges is the Belgian city to anyone who types it, and "Louvre" (the museum) would be read as the small town of
+# Louvres: a player who types either means something that is not a French city.
+bruges
+louvres
+# Parts of a city, not cities: the numbered districts of Paris and Marseille, Paris and Nice neighbourhoods, a
+# business park and the Lyon metropolitan council. "Passy" stays as the Alpine town of that name.
+paris 01 louvre
+paris 02 bourse
+paris 03 temple
+paris 04 hotel-de-ville
+paris 05 pantheon
+paris 06 luxembourg
+paris 08 elysee
+paris 09 opera
+paris 10 entrepot
+paris 11 popincourt
+paris 12 reuilly
+paris 13 gobelins
+paris 14 observatoire
+paris 15 vaugirard
+paris 17 batignolles-monceau
+paris 18 buttes-montmartre
+paris 19 buttes-chaumont
+paris 20 menilmontant
+passy|paris 16 passy
+passy|arrondissement de passy
+marseille 01
+marseille 02
+marseille 03
+marseille 04
+marseille 05
+marseille 06
+marseille 07
+marseille 08
+marseille 09
+marseille 10
+marseille 11
+marseille 12
+marseille 13
+marseille 14
+marseille 15
+marseille 16
+croulebarbe
+salpetriere
+maison blanche
+quinze-vingts
+carabacel
+gare
+canon
+pasteur
+liberation
+sophia antipolis
+metropolis of lyon
+
+[show]
+# Proper names for answers whose data name is clumsy or missing its accents.
+orleans|Orléans
+nimes|Nîmes
+besancon|Besançon
+saint-etienne|Saint-Étienne
+angouleme|Angoulême
+chambery|Chambéry
+beziers|Béziers
+sete|Sète
+perigueux|Périgueux
+compiegne|Compiègne
+evian|Évian-les-Bains
+soorts|Soorts-Hossegor
+fouillard|Thorigné-Fouillard
+banyuls de la marenda|Banyuls-sur-Mer
+portvendres|Port-Vendres
+marne la vallee|Marne-la-Vallée

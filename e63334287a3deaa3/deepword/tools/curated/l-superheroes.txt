@@ -1,0 +1,10 @@
+list: superheroes
+
+[add]
+# Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
+Spider-Man 2099|Spiderman 2099
+Hope van Dyne|Hope Pym
+Peacemaker
+She-Ra|Shera
+Mandrake the Magician
+Venom

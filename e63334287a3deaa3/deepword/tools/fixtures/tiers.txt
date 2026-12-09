@@ -1,0 +1,33 @@
+# Deepword: blind tier fixtures. node tools/check-scores.js runs these (check 7).
+# Each line says what a typed answer is allowed to score on one prompt, written by someone who has NOT looked at
+# the curated files for that list (that is the point: it catches a curated order that puts a household answer deep
+# or a deep answer in the shallows). Add lines freely; when one fails, fix the curated file or, if the fixture was
+# wrong, the fixture, and say which in the commit.
+#
+# A line is:   index | answer | allowed R values | note
+#   index      the prompt's place in BANK.prompts (node tools/curate.js show <list> prints them)
+#   answer     what the player types (matched the way the game matches it, so any spelling works)
+#   allowed    one or more of 10 30 50 70 90 100, with spaces between: the rarity R the answer may get
+#              (10 Shallows, 30 Reef, 50 Drop-off, 70 Deep water, 90 Abyss, 100 Seafloor). It is checked without a
+#              Seafloor find and again for the dive of 12 December 2026; a gem can be that day's find, so allow
+#              "90 100" for an answer that may be a gem.
+#   note       not read
+# The first lines are a seed of answers nobody would argue about; the rest come from the blind review.
+
+59 | dog | 10 30 | the first animal most people say
+59 | cat | 10 30
+59 | elephant | 10 30
+59 | hooded pitohui | 90 100 | a bird few have heard of
+59 | Hoffmann's two-toed sloth | 90 100
+5 | california | 10 30
+5 | texas | 10 30
+0 | nigeria | 10 30
+0 | egypt | 10 30
+114 | cheddar | 10 30
+255 | hydrogen | 10 30
+255 | oxygen | 10 30
+278 | soccer | 10 30
+243 | frozen | 10 30
+243 | the lion king | 10 30
+311 | guitar | 10 30
+311 | piano | 10 30

@@ -1,2 +1,3 @@
 /* Deepword answer data, built by tools/build.js from prompts.js and free data (see tools/SOURCES.md). Do not edit by hand. */
 DW_EXT.add("ab_bond","Skyfall;Casino Royale;Goldfinger;No Time to Die;Dr. No;From Russia with Love;Spectre;GoldenEye;Quantum of Solace;Thunderball;Die Another Day;The World Is Not Enough;Tomorrow Never Dies;You Only Live Twice;Diamonds Are Forever;Live and Let Die;The Man with the Golden Gun;The Spy Who Loved Me;Moonraker;For Your Eyes Only;Octopussy;A View to a Kill;The Living Daylights;Licence to Kill;On Her Majesty's Secret Service","mvzyv2zypzwduwjgmqhtg6wdrmsruqsrsrsrsrsrsrsrmksrsr");
+DW_EXT.rank&&DW_EXT.rank("ab_bond",{v:1,q:"spectra"});

@@ -1,0 +1,170 @@
+list: ~631
+# Curated answers for the list "~631" (bank file p631.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   631 | Name a pro team in the US or Canada whose nickname doesn't end in S
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ~631 prints them).
+# Then: node tools/curate.js check ~631
+#
+# How this list is laid out (checked against the 2026 seasons).
+# - Said: the eleven in the four big leagues first (NBA: Heat, Jazz, Magic, Thunder; NHL: Lightning, Wild,
+#   Avalanche, Kraken, Mammoth; MLB: Red Sox, White Sox; every NFL nickname ends in S), then the best-known WNBA
+#   teams, then MLS (every club is a fair answer to a soccer fan) and the best-known NWSL clubs.
+# - Lures: the Indiana Fever and Inter Miami, the "I'll go outside the big four" picks that Caitlin Clark and Messi
+#   made everybody's first thought.
+# - The deep end: the WNBA's two 2026 newcomers (Toronto Tempo, Portland Fire), the rest of the NWSL (with Denver
+#   Summit and Boston Legacy, new in 2026), the PWHL, the Canadian Premier League, box lacrosse (NLL), the Unrivaled
+#   3-on-3 league, two minor-league baseball clubs with famous names, and teams of the past.
+# - The question does not say "today", so a team of the past counts (as prompts.js already counts the Coyotes and
+#   Thrashers for the animal question): the Washington Football Team (2020-2021), the Detroit Shock, Chivas USA.
+#   A club's older name is a spelling of the club when that name also fits (Utah Hockey Club is the Mammoth,
+#   Montreal Impact is CF Montreal, OL Reign is the Seattle Reign).
+# - Refused on purpose: nicknames that end in S (Celtics, Blue Jays, Maple Leafs, Sounders, Aces, Sirens ...);
+#   "Sox" alone (Red or White?); every CFL team (all end in S).
+# - Unsure: the Connecticut Sun were being sold in 2025 with talk of a move; whatever happened, the name stays a fair
+#   answer.
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+heat
+jazz
+magic
+--- 3
+thunder
+red sox
+lightning
+wild
+white sox
+avalanche
+kraken
+--- 10
+mammoth
+liberty
+la galaxy
+sky
+storm
+lafc
+mercury
+lynx
+chicago fire
+sun
+dream
+atlanta united
+columbus crew
+toronto fc
+nycfc
+dc united
+orlando city
+real salt lake
+fc cincinnati
+fc dallas
+--- 30
+minnesota united
+sporting kansas city
+austin fc
+charlotte fc
+nashville sc
+st louis city
+philadelphia union
+new england revolution
+houston dynamo
+cf montreal
+san diego fc
+angel city
+orlando pride
+washington spirit
+kansas city current
+san diego wave
+gotham fc
+seattle reign
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+fever
+inter miami
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+tempo
+portland fire
+racing louisville
+houston dash
+bay fc
+north carolina courage
+Minnesota Frost
+Boston Fleet
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# NWSL clubs the list did not have (Denver and Boston began in 2026).
+Seattle Reign|reign|seattle reign fc|reign fc|ol reign
+Denver Summit|summit|denver summit fc
+Boston Legacy|legacy|boston legacy fc
+# PWHL (women's pro hockey). The Sirens, Sceptres and Goldeneyes end in S.
+Minnesota Frost|frost
+Boston Fleet|fleet
+Montreal Victoire|victoire
+Ottawa Charge|charge
+Seattle Torrent|torrent
+# Canadian Premier League (pro soccer in Canada). The HFX Wanderers end in S.
+Forge FC|forge
+Cavalry FC|cavalry
+Pacific FC
+York United|york united fc
+Valour FC|valour|valor fc
+Atletico Ottawa
+Vancouver FC
+# National Lacrosse League (box lacrosse).
+Georgia Swarm|swarm
+Toronto Rock
+Saskatchewan Rush
+Colorado Mammoth
+# Unrivaled (women's 3-on-3 basketball in Miami). The Lunar Owls and Laces end in S.
+Rose BC|rose
+Mist BC|mist
+Phantom BC|phantom
+Vinyl BC|vinyl
+# Minor-league baseball clubs whose names are famous in their own right.
+Jacksonville Jumbo Shrimp|jumbo shrimp
+Worcester Red Sox|woosox
+# Teams of the past.
+Washington Football Team|football team
+Detroit Shock|shock|tulsa shock
+Charlotte Sting|sting
+Miami Sol
+Utah Starzz|starzz
+Chivas USA|chivas
+Miami Fusion|fusion
+Tampa Bay Mutiny|mutiny
+San Jose Clash|clash
+# The same club under an older name or a short name fans use.
+jazz|new orleans jazz
+mammoth|utah hockey club|utah hc
+cf montreal|montreal impact|impact|club de foot montreal
+gotham fc|nj ny gotham fc|ny nj gotham fc|sky blue fc|sky blue
+fc dallas|dallas burn
+sporting kansas city|kansas city wiz
+sun|orlando miracle
+avalanche|avs
+lightning|bolts
+toronto fc|tfc
+real salt lake|rsl
+new england revolution|revs
+kansas city current|kc current
+north carolina courage|nc courage
+la galaxy|los angeles galaxy
+red sox|bosox
+white sox|chisox
+columbus crew|columbus crew sc
+st louis city|saint louis city|st louis city sc
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

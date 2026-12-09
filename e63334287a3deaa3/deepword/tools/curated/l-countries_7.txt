@@ -1,0 +1,92 @@
+list: countries_7
+# Curated answers for the list "countries_7" (bank file l-countries_7.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   372 | Name a country with exactly seven letters
+# A closed set: the 41 sovereign states whose usual English name has seven letters, plus the seven-letter names
+# people really use for a country (see [add]). Players count letters of the countries that come to mind first, so
+# the order is "how soon does this country come to mind", not how well its name is known as a seven-letter word.
+# Then: node tools/curate.js check countries_7
+
+[said]
+# Germany is the first big country that fits; England is what half the players call the UK (and it is a country).
+germany
+england
+ireland
+--- 3
+ukraine
+jamaica
+america
+vietnam
+denmark
+finland
+iceland
+--- 10
+belgium
+austria
+nigeria
+morocco
+hungary
+croatia
+romania
+bahamas
+britain
+ecuador
+georgia
+bolivia
+uruguay
+lebanon
+holland
+albania
+armenia
+somalia
+algeria
+estonia
+--- 30
+# Known to most players, but nobody's first thought.
+belarus
+tunisia
+senegal
+namibia
+liberia
+moldova
+myanmar
+bahrain
+andorra
+grenada
+
+[gem]
+# The deep end of a closed set: real seven-letter countries that a keen map reader lands on. Czechia is the
+# official short name of the Czech Republic and the neatest find here.
+vanuatu
+lesotho
+czechia
+
+[deep]
+# Nothing to write here: the rarely said ones are deep already because no said line names them. They are Burundi,
+# Comoros and Eritrea (hand-written with weight 1) and Türkiye, Curaçao and Vatican from [add]. With the three gems
+# that is 9 of 49, about a fifth of the set.
+
+[add]
+# Seven-letter names people use for a country. The main "countries" list takes every one of these, so a player
+# who has just had "England" or "Holland" counted on another question must not be refused here.
+# England is a country in its own right; America, Britain and Holland are the everyday names of the United States,
+# the United Kingdom and the Netherlands.
+England
+America
+Britain
+Holland
+# Official names: Czechia (short name of the Czech Republic since 2016) and Türkiye (Turkey's name at the UN since
+# 2022). Curaçao is a constituent country of the Kingdom of the Netherlands, and the main list has it as a country.
+Czechia|chechia|czeckia
+Türkiye|turkiye
+Curaçao|curacao|curacoa|curazao|curasao
+# "The Vatican" is how everyone names Vatican City, the smallest country in the world.
+Vatican
+# Deep answers are only matched exactly (the game never guesses its way to a deep answer), so the slips people
+# make in these go in by hand. Only seven-letter-ish slips: Burma, Moldavia and other names of a different length
+# are left out on purpose, because the name typed has to have seven letters.
+lesotho|lesoto|lesothu
+vanuatu|vanatu|vanuato|vanautu
+burundi|burindi|barundi
+comoros|comores
+eritrea|eritera|eretria

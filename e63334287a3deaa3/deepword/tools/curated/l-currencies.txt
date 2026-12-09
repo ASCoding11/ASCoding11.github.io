@@ -1,0 +1,228 @@
+list: currencies
+# Curated answers for the list "currencies" (bank file l-currencies.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   37 | Name a currency
+# One answer per line, in any spelling the list accepts (node tools/curate.js show currencies prints them).
+# Then: node tools/curate.js check currencies
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# The list mixes plain names (dollar, peso, franc) with single countries' money the data brought in (Canadian dollar,
+# Swiss franc). Each is placed by how often people type exactly that: "US dollar" well behind plain "dollar",
+# "Canadian dollar" behind that. Typing "Korean won" lands on the data's Korean Empire won, so that one is ranked too.
+dollar
+euro
+pound
+--- 3
+yen
+peso
+bitcoin
+united states dollar
+rupee
+yuan
+franc
+--- 10
+ruble
+won
+lira
+canadian dollar
+krona
+shekel
+rand
+baht
+real
+dinar
+krone
+australian dollar
+dirham
+ethereum
+riyal
+swiss franc
+mark
+penny
+cent
+zloty
+--- 30
+rupiah
+drachma
+dogecoin
+korean empire won
+ringgit
+rial
+turkish lira
+shilling
+south korean won
+crown
+german mark
+forint
+koruna
+guilder
+peseta
+silver
+brazilian real
+swedish krona
+naira
+hryvnia
+danish krone
+bolivar
+egyptian pound
+kuna
+litecoin
+taka
+schilling
+colon
+lev
+escudo
+afghani
+italian lira
+leu
+czech koruna
+pakistani rupee
+argentine peso
+kuwaiti dinar
+malaysian ringgit
+solana
+cuban peso
+iranian rial
+tether
+chilean peso
+new taiwan dollar
+markka
+punt
+iraqi dinar
+jamaican dollar
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# cash and gold are the smart-aleck answers (cash is in the list as the old Chinese coin); dong is the one every
+# teenager types with a grin; doubloons are the pirate joke.
+cash
+gold
+dong
+doubloon
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The thaler (where the word dollar comes from), the stone money of Yap, wampum, pieces of eight, the Roman
+# denarius, the ducat, Guatemala's quetzal (named for the bird), the Zimbabwean dollar of the trillion-dollar notes.
+thaler
+rai stones
+wampum
+piece of eight
+denarius
+ducat
+quetzal
+zimbabwean dollar
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# the everyday ways of typing the big ones
+dollar|nz dollar|hk dollar|buck
+United States dollar|american dollar|greenback
+Canadian dollar|loonie
+pound|british pound|uk pound|english pound|british pound sterling
+euro|eur
+yen|jpy
+yuan|cny
+franc|french franc|belgian franc
+ruble|soviet ruble
+lira|lire
+krona|kronor
+krone|kroner
+shekel|israeli shekel|sheqel
+rand|zar
+bitcoin|btc
+Ethereum|ether
+dong|vietnamese dong
+mark|marka|bosnian mark
+guilder|dutch guilder
+peseta|spanish peseta
+escudo|portuguese escudo
+drachma|greek drachma
+schilling|austrian schilling
+Markka|finnish markka|finnish mark
+Punt|irish pound|irish punt
+Brazilian real|brl
+Czech koruna|czech crown
+New Taiwan dollar|taiwan dollar|taiwanese dollar
+penny|pennies
+Real de a ocho|pieces of eight
+Tughrik|togrog|tugrug
+Loti|maloti
+metical|meticais
+lev|leva
+leu|lei
+Paisa|paise
+Sestertius|sesterce|sestertii
+Zecchino|sequin
+Cowrie|cowry|cowrie shell|cowry shell
+Confederate States dollar|confederate dollar
+Thaler|taler
+Denarius|denarii
+Rai stones|stone money|yap stone money
+Zimbabwean dollar|zimbabwe dollar
+riyal|saudi arabian riyal
+CFA franc|cfa
+tenge|kazakh tenge
+Macanese pataca|macau pataca
+yuan|chinese renminbi
+Kuna|croatian kuna
+bolivar|venezuelan bolivar
+Trinidad and Tobago dollar|trinidad dollar
+Barbadian dollar|barbados dollar
+Eastern Caribbean dollar|east caribbean dollar
+Kina|papua new guinea kina
+leone|sierra leone leone
+French denier|denier
+Belarusian ruble|belarusian rubel
+# money the data did not have
+XRP|ripple
+Binance Coin|bnb
+USD Coin|usdc
+Continental dollar|continental|continental currency
+Maravedí|maravedi
+Pistole
+Daric
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# not a currency: a plan for one, a banknote series, a way of investing, articles about coins and stamps
+African Monetary Union
+Single South American currency
+New Generation Currency Series
+Quantum money
+commemorative coins of the Soviet Union
+Coins and postage stamps of Sealand
+Revaluation of the Turkish lira
+# "Rubel" is only another spelling of ruble (the Belarusian one is in the list under its own name); as an answer
+# of its own it paid 90 for a slip of the finger
+Rubel
+# spellings that are plain words: typing "currency" counted as a medieval dinar, "frank" as a Swiss canton's coin
+# (it now reads as a slip for franc)
+Almoravid dinar|currency
+Fribourg frank|frank
+Trachy|trachea
+Lek|all
+Canadian dollar|can
+peso|col
+# three-letter bank codes that read as plain words (try, pen, cup, gel, bob, mop)
+Turkish lira|try
+Nuevo sol|pen
+Cuban peso|cup
+lari|gel
+boliviano|bob
+Macanese pataca|mop
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+United States dollar|US dollar
+Korean Empire won|Korean won
+Silver as an investment|Silver
+Real de a ocho|Piece of eight
+Cash|Cash (the old Chinese coin)

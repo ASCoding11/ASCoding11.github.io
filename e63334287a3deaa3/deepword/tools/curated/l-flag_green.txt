@@ -1,0 +1,161 @@
+list: flag_green
+# Curated answers for the list "flag_green" (bank file l-flag_green.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   367 | Name a country whose flag has green on it
+# A closed set of 94: the 80 written by hand (all right), and 14 added below. Four of those are flags with a green
+# stripe, field or panel that the list had missed (Myanmar, Palestine, Wales, Cyprus); ten are flags whose badge
+# shows green you can see without hunting for it. Left out as doubtful: Afghanistan (the old black, red and
+# green flag against the white one flown there now), flags where the green is a speck in the arms (Spain,
+# Moldova, Fiji), and green that is only on a state version of the flag (Costa Rica, Peru, Venezuela).
+# Then: node tools/curate.js check flag_green
+
+[said]
+# The neighbour's flag, the country that is green all over, and the flag on every pizza box.
+mexico
+ireland
+italy
+--- 3
+# Flags people have seen a hundred times, where the green is most of the flag or a third of it.
+brazil
+india
+jamaica
+nigeria
+saudi arabia
+pakistan
+portugal
+--- 10
+# Flags a player can picture after a moment: tricolours with a green stripe, the green cedar, the red dragon
+# on green and white, and the best-known red, gold and green flags of Africa.
+south africa
+iran
+palestine
+bangladesh
+hungary
+bulgaria
+bolivia
+ghana
+ethiopia
+kenya
+wales
+lebanon
+algeria
+senegal
+cameroon
+jordan
+united arab emirates
+libya
+iraq
+ivory coast
+--- 30
+# Known countries whose green only flag fans remember. Zambia, Turkmenistan and Mauritania (nearly all green)
+# are fans' favourites; in a closed set they sit where they really fall.
+mali
+kuwait
+syria
+morocco
+zambia
+lithuania
+sri lanka
+belarus
+zimbabwe
+tanzania
+mozambique
+sudan
+madagascar
+guinea
+oman
+turkmenistan
+myanmar
+mauritania
+uzbekistan
+guyana
+azerbaijan
+maldives
+tajikistan
+dominica
+suriname
+niger
+grenada
+benin
+togo
+burkina faso
+rwanda
+gabon
+malawi
+republic of the congo
+namibia
+burundi
+mauritius
+lesotho
+seychelles
+eritrea
+south sudan
+gambia
+sierra leone
+djibouti
+solomon islands
+
+[lure]
+# None: a closed set (see the note at Zambia).
+
+[gem]
+# Three flags that are a pleasure to remember: two green olive branches under a copper island, a green half
+# with a boar's tusk, and three green diamonds on gold.
+cyprus
+vanuatu
+saint vincent and the grenadines
+
+[deep]
+# Nothing to write: the other seldom-said answers are weight 2 or added below, so they are deep (90) without a
+# line. They are six small countries few people could place (Sao Tome and Principe, Comoros, Saint Kitts and
+# Nevis, Equatorial Guinea, Guinea-Bissau, the Central African Republic) and the ten flags whose green is in a
+# badge.
+
+[add]
+# Four flags with green in the design itself. Myanmar: the middle stripe. Palestine (which the game counts as a
+# country in Asia): the bottom stripe. Wales (which it counts as a country in Europe, as it does England and
+# Scotland on the other flag questions): the lower half. Cyprus: the olive branches.
+Myanmar|burma|mayanmar|mynamar|myanamar|mianmar
+Palestine|state of palestine|palestina|palestinian territories
+Wales|cymru
+Cyprus|cypress|kypros
+# Ten flags whose badge is plainly green in part, in the order of the lines: the quetzal and its wreath; the
+# ring of leaves; the palm tree; the laurel and palm branches; the shore and the branches in the arms; the wreath
+# round the star; the laurel wreath; the volcanoes; the oak and laurel branches; the ground under the lion.
+Guatemala|guatamala
+Belize|beliz
+Haiti|hati|hayti
+Dominican Republic|dominican|dominican rep|dom rep|dr|republica dominicana
+Ecuador|equador
+Paraguay|paraguy|paraguai|paraguey
+El Salvador|elsalvador|salvador
+Nicaragua|nicuragua|nicaraqua|nicaragwa
+San Marino|sanmarino
+Montenegro|crna gora
+# Short forms, older names and the names countries call themselves.
+italy|italia
+india|bharat
+iran|persia|islamic republic of iran
+south africa|republic of south africa
+pakistan|islamic republic of pakistan
+saudi arabia|kingdom of saudi arabia
+ireland|irish republic
+morocco|maroc
+sri lanka|ceylon
+sudan|north sudan
+south sudan|s sudan
+# The flag with green is the smaller Congo's, which sport and the UN call plain "Congo".
+republic of the congo|congo|rep of the congo|rep of congo|congo rep
+# Deep answers get no typo help from the game, so the slips people make are written out.
+vanuatu|vanatu|vanuato
+saint vincent and the grenadines|saint vincent and grenadines|st vincent and grenadines|st vincent grenadines|svg
+saint kitts and nevis|st kitts nevis|st kits|saint kits|st kits and nevis|saint kits and nevis|kitts and nevis
+sao tome and principe|sao tome e principe|sao tome principe|san tome and principe
+comoros|comoro islands|comoros islands|comores|komoros|comorros|camoros
+equatorial guinea|equitorial guinea|equatorial guinee|guinea ecuatorial
+guinea bissau|guinea bisau|guinea bisseau|guine bissau
+central african republic|central african rep
+
+[drop]
+
+[show]

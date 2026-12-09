@@ -1,0 +1,367 @@
+list: cities_mideast
+# Curated answers for the list "cities_mideast" (bank file l-cities_mideast.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   336 | Name a city in the Middle East
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_mideast prints them).
+# Then: node tools/curate.js check cities_mideast
+
+[said]
+# A mostly American and British crowd with 30 seconds: Dubai first, then the cities of faith and of the news.
+# Gaza and Rafah have been in the headlines for years now. The list counts Egypt, Turkey, Iran and Cyprus as the
+# Middle East, so Cairo, Istanbul and Tehran are all up here.
+dubai
+jerusalem
+baghdad
+--- 3
+tehran
+gaza
+cairo
+mecca
+abu dhabi
+tel aviv
+istanbul
+--- 10
+riyadh
+doha
+damascus
+beirut
+kuwait city
+amman
+medina
+bethlehem
+jeddah
+ankara
+aleppo
+mosul
+sharjah
+alexandria
+basra
+rafah
+nazareth
+haifa
+isfahan
+jericho
+--- 30
+# From here on every answer scores 70: places from the Bible, from holidays, from history lessons and from twenty
+# years of headlines.
+fallujah
+giza
+ramallah
+hebron
+khan yunis
+luxor
+babylon
+erbil
+shiraz
+kirkuk
+najaf
+karbala
+tikrit
+raqqa
+homs
+izmir
+antalya
+aden
+aqaba
+tripoli
+tabriz
+mashhad
+qom
+bursa
+eilat
+ajman
+fujairah
+ras al khaimah
+al ain
+suez
+sharm el sheikh
+idlib
+ramadi
+aswan
+jaffa
+port said
+hurghada
+sidon
+jenin
+nablus
+nineveh
+palmyra
+bodrum
+nicosia
+
+[lure]
+# The small Gulf and Arabian capitals that quiz-minded players reach for, and the rose-red city of the films.
+muscat
+manama
+sanaa
+petra
+
+[gem]
+# Deep, real and fun to land on: a city that shares its name with a superhero, three ports of the ancient world,
+# a saint's home town, a spiral minaret, Roman temples, and the port that coffee is named after.
+batman
+byblos
+tyre
+acre
+tarsus
+samarra
+baalbek
+mocha
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# --- other names for answers the list has
+jerusalem|yerushalayim|quds
+mecca|mekka|meca|makkah al mukarramah
+dubai|dubayy
+abu dhabi|abu zaby|abu zabi
+bethlehem|bayt lahm|bethelem
+jaffa|yafa
+nablus|shechem
+harran|haran
+istanbul|byzantium|constantinople|tsargrad|tsarigrad
+damascus|dimashq
+cairo|al qahira
+riyadh|riad
+muscat|masqat
+aleppo|halab|haleb
+raqqa|rakka
+basra|al basra|al basrah|basrah
+izmir|smyrna
+antakya|antioch|hatay
+urfa|edessa
+iznik|nicaea
+bergama|pergamon|pergamum
+izmit|kocaeli
+adapazari|sakarya
+afyonkarahisar|afyon
+gelibolu|gallipoli
+eilat|elat
+beersheba|beer sheva|beer sheba
+byblos|jbeil
+ras al khaimah|rak
+umm al quwain city|umm al quwain
+ar rayyan|rayyan
+al buraymi|buraimi
+al farwaniyah|farwaniya
+al fahahil|fahaheel
+jizan|jazan
+nasiriyah|nasiriya
+al diwaniyah|diwaniyah
+sulaymaniyah|sulaimaniyah|sulaimaniya|suleimaniya|suleimaniyah|sulaymaniya
+karbala|kerbala
+qom|qum
+mashhad|meshed|mashad
+ray|rey
+daraa|deraa
+tadmur|tadmor
+suwayda|sweida
+ar ramtha|ramtha
+faiyum|fayoum
+el mahalla el kubra|mahalla
+modiin makkabbim reut|modiin
+latakia|lattakia
+trabzon|trebizond
+ahvaz|ahwaz
+beirut|beruit
+al wakrah|wakrah|wakra
+hodeidah|hudaydah
+salalah|salala
+buraydah|burayda
+# The data joins two cities near Tehran under the one answer "Qods": Karaj, the big one, gets its own answer here
+# (its spellings are dropped from Qods below), and Qods keeps its long name.
+Karaj|karadj|karadje
+qods|shahr-e qods
+# --- ancient cities of the region that players name (Petra and Palmyra are on the list already)
+Babylon
+Nineveh|ninive
+Ur|ur of the chaldees
+Uruk
+Persepolis
+Ephesus
+Troy|troia|truva
+Hattusa|hattusas|hattusha
+Nippur
+Lagash
+Eridu
+Ashur
+Nimrud
+Hatra
+Ctesiphon
+Pasargadae|pasargad
+Amarna|tell el-amarna|akhetaten
+# --- Cyprus, which most maps of the Middle East include
+Nicosia|lefkosia|lefkosa
+Limassol|lemesos
+Larnaca|larnaka
+Paphos|pafos
+Famagusta|gazimagusa|ammochostos
+Kyrenia|girne
+Ayia Napa|agia napa
+Morphou|guzelyurt
+# --- Gulf states, Saudi Arabia, Yemen, Oman
+Khor Fakkan|khorfakkan
+Dibba
+Hatta
+Ruwais
+Al Khor|al khawr
+Mesaieed
+Dukhan
+Khasab
+Duqm
+Barka
+Salmiya
+Jahra|al jahra
+Marib
+Mocha|mokha|al mukha
+Seiyun|seiyoun|sayun
+Tarim
+Hadibu
+# --- Lebanon, Jordan, Israel, Palestine, Syria, Iran
+Batroun
+Bsharri|bcharre|bsharre
+Zgharta
+Karak|kerak|al karak
+Wadi Musa
+Tafilah|tafila
+Kiryat Shmona|qiryat shemona
+Beit Shean|beit shean
+Arad
+Nesher
+Yokneam|yokneam illit
+Zikhron Yaakov|zichron yaakov
+Mitzpe Ramon
+Tubas
+Salfit
+Beit Jala
+Beit Sahour
+Al-Eizariya|al eizariya|bethany
+Quneitra
+Maaloula|maalula
+Jarablus
+Qeshm
+# --- Turkey
+Side
+Kas
+Goreme
+Uchisar
+Avanos
+Pamukkale
+Didim
+# --- Egypt
+Dahab
+Marsa Alam
+El Gouna
+Siwa
+Nuweiba
+Abu Simbel
+Saint Catherine|st catherine|st katherine
+Quseir|el quseir|al quseir
+# Left out on purpose: Kabul and Karachi (South and Central Asia), Libya's Tripoli (the list's Tripoli is the one in
+# Lebanon), Memphis and Thebes (a player typing them almost always means the American or Greek one), regions such
+# as the Gaza Strip, Cappadocia, Galilee and the West Bank, and Ariel (a first name more than a city to most players).
+
+[drop]
+# Spellings that read an ordinary word or a different place as one of these cities.
+qods|gods
+qods|karaj|karadj|karadje
+kars|cars
+al ain|spring
+alasehir|philadelphia
+soran|diana
+al ahmadi|ahmad
+al qanatir al khayriyah|barrage|delta barrage|delta barrage station
+at tall|tall
+sivas|megalopolis
+nevsehir|neapolis
+bush|naser
+behshahr|ashraf
+isparta|baris|hamid
+alvand|alborz
+aran bidgol|aran
+tala|tale
+diyarbakir|amid
+mus|mush
+homs|hems
+kozan|sis
+baneh|bane
+tarsus|tars
+al burj|burg
+al faw|fava
+samarra|samara
+# A small Egyptian town whose only name is "Bush": a player who types it is not thinking of it.
+bush
+# The old name of Istanbul came as an answer of its own: it is a spelling of Istanbul now (see [add]).
+constantinople
+# A second copy of Basra: without it "Basrah" is read as Basra and scores what Basra scores.
+basrah
+# A second copy of Buraydah under a name with the country on the end: "Buraydah" still counts without it.
+buraydah saudi arabia
+# Districts of Istanbul, Izmir, Ankara, Bursa, Antalya and Denizli: parts of a city, not cities.
+fatih
+Kadıköy
+esenyurt
+kucukcekmece
+Bağcılar
+bahcelievler
+umraniye
+uskudar
+esenler
+sancaktepe
+beylikduzu
+maltepe
+atasehir
+sultanbeyli
+besiktas
+sultangazi
+sisli
+zeytinburnu
+arnavutkoy
+basaksehir
+Sarıyer
+buyukcekmece
+beykoz
+konak
+Karşıyaka
+cigli
+bornova
+karabaglar
+cankaya
+nilufer
+muratpasa
+merkezefendi
+
+[show]
+# Plain names for the answers people type (the data's names carry marks most players never see).
+tadmur|Palmyra
+rafah|Rafah
+khan yunis|Khan Yunis
+aswan|Aswan
+samarra|Samarra
+tartus|Tartus
+hamadan|Hamadan
+holon|Holon
+rehovot|Rehovot
+arish|Arish
+najran|Najran
+ardabil|Ardabil
+gorgan|Gorgan
+arak|Arak
+ilam|Ilam
+shush|Shush
+arar city|Arar
+sakaka saudi arabia|Sakaka
+umm al quwain city|Umm Al Quwain
+al ahmadi|Ahmadi
+hawalli|Hawalli
+kalba|Kalba
+ibri|Ibri
+al ula|AlUla
+modiin makkabbim reut|Modi'in
+6th of october|6th of October City
+ar rayyan|Al Rayyan
+as salt|Salt
+hit|Hit

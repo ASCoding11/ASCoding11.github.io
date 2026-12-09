@@ -1,0 +1,315 @@
+list: ~13
+# Curated answers for the list "~13" (bank file p13.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   13 | Name a city in Texas
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ~13 prints them).
+# Then: node tools/curate.js check ~13
+
+[said]
+# The crowd is mostly American, most of it not Texan. Three cities take most of the first answers; then the
+# cities everyone has heard of from songs, sport, television and the border.
+dallas
+houston
+austin
+--- 3
+san antonio
+el paso
+fort worth
+waco
+galveston
+amarillo
+corpus christi
+--- 10
+# The second row: the names people reach for when they want something a little less obvious.
+lubbock
+arlington
+laredo
+plano
+odessa
+abilene
+midland
+frisco
+brownsville
+texarkana
+irving
+college station
+# Marfa is the "clever" pick of people who have read about the art town; it is said about as often as these.
+marfa
+denton
+beaumont
+mcallen
+tyler
+killeen
+wichita falls
+katy
+--- 30
+# Everything else an ordinary player knows: the big suburbs, the college and beach towns, the places in the news.
+garland
+sugar land
+san marcos
+round rock
+mckinney
+uvalde
+new braunfels
+the woodlands
+mesquite
+pasadena
+grand prairie
+san angelo
+temple
+port arthur
+fredericksburg
+south padre island
+victoria
+huntsville
+georgetown
+richardson
+carrollton
+lewisville
+allen
+pearland
+league city
+baytown
+conroe
+longview
+harlingen
+edinburg
+cedar park
+del rio
+eagle pass
+lufkin
+texas city
+bryan
+sherman
+kerrville
+flower mound
+southlake
+grapevine
+spring
+cypress
+humble
+mission
+rockwall
+mansfield
+kyle
+missouri city
+big spring
+alpine
+pecos
+kingsville
+port aransas
+fort hood
+# Second pass: the bigger suburbs a Texan says as readily as the ones above, and towns known from Blue Bell ice
+# cream, the Kemah boardwalk, Palo Duro Canyon and seventh-grade Texas history.
+brenham
+kemah
+canyon
+goliad
+rockport
+gonzales
+coppell
+boerne
+keller
+seguin
+prosper
+friendswood
+bastrop
+rowlett
+desoto
+pharr
+tomball
+leander
+euless
+wylie
+cedar hill
+schertz
+north richland hills
+weslaco
+burleson
+bedford
+alvin
+hurst
+the colony
+corsicana
+weatherford
+denison
+marshall
+kilgore
+
+[lure]
+# Paris: "Paris, Texas" (the film, the songs, the Eiffel Tower in a cowboy hat) is the joke everyone reaches for.
+# The other clever-feeling picks (Waco, Amarillo, Lubbock, Texarkana, Marfa) are said often enough to sit on the
+# said list where they really fall.
+paris
+
+[gem]
+# Real towns with names a few players in a hundred know: a song, a chili cook-off, the funny names Texans love,
+# and the barbecue capital.
+luckenbach
+terlingua
+nacogdoches
+waxahachie
+muleshoe
+pflugerville
+lockhart
+cut and shoot
+
+[deep]
+
+[add]
+# Short forms and nicknames people type.
+fort worth|ft worth
+corpus christi|corpus
+houston|h-town|htx
+austin|atx
+san antonio|san antone|satx
+dallas|big d
+fort worth|cowtown
+houston|space city
+abilene|abeline
+South Padre Island|south padre|spi
+Port Aransas|port a
+Fort Cavazos|fort hood|ft hood
+Fort Stockton|ft stockton
+Fort Davis|ft davis
+Fort Bliss|ft bliss
+Saint Jo|st jo
+Saint Paul|st paul
+Sulphur Springs|sulfur springs
+Sienna Plantation|sienna
+# The gems get no typo help from the game (only said answers do), so their usual misspellings are written out.
+Nacogdoches|nacadoches|nacagdoches|nacogdoces|nacogdotches
+Waxahachie|waxahatchie|waxahatchee|waxahachee|waxahachi
+Pflugerville|pflugersville|flugerville|pfluggerville
+Lockhart|lockheart
+Muleshoe|mulshoe
+# Real towns the data filed as another town's other name (see [drop]), back as answers of their own. Mount Vernon
+# needs no line: the game reads "Mount Vernon" as Vernon (it takes "mount" off), so it counts but shows as Vernon.
+Orange
+Mount Pleasant|mt pleasant
+Olton
+Liberty City
+Walnut Springs
+# Cities and census places of 1,000 people or more that the data left out because they sit inside a bigger
+# city's outline: the enclaves of Houston, Dallas and San Antonio.
+Bellaire
+University Park
+Highland Park
+West University Place|west university|west u
+Southside Place
+Bunker Hill Village|bunker hill
+Hunters Creek Village|hunters creek
+Piney Point Village|piney point
+Hedwig Village
+Spring Valley Village|spring valley
+Jacinto City
+Galena Park
+Atascocita
+Aldine
+Cloverleaf
+Cockrell Hill
+Alamo Heights
+Terrell Hills
+Olmos Park
+Castle Hills
+Leon Valley
+Balcones Heights
+Shavano Park
+Hollywood Park
+Hill Country Village
+Kirby
+Jollyville
+Sunset Valley
+Del Valle
+Gun Barrel City
+Montgomery
+Spring Branch
+Dickens
+New London
+# Small places (under 1,000 people, so not in the data) that players know by name: songs, films, Big Bend,
+# presidents, antiques fairs, and the place names Texans collect.
+Luckenbach|luckenback|lukenbach
+Terlingua|terlinga|terlengua
+Marathon
+Lajitas
+Langtry
+Valentine
+Balmorhea
+Round Top
+Crawford
+Turkey
+Happy
+Uncertain
+Dime Box
+Ding Dong
+Utopia
+Stonewall
+Noodle
+Oatmeal
+Bug Tussle
+Telephone
+Tarzan
+Notrees
+Zephyr
+Egypt
+Blessing
+Paradise
+Nazareth
+Hunt
+Center Point
+Spicewood
+Driftwood
+Concan
+Camp Wood
+Buffalo Gap
+Cross Plains
+Quitaque
+Mobeetie
+Chappell Hill
+San Felipe
+Snook
+Surfside Beach|surfside
+Matagorda
+# More real small towns and census places a player from there would type.
+Lometa
+Evant
+Iredell
+Thrall
+Texline
+Higgins
+Round Mountain
+Richland Springs
+Christoval
+Port Mansfield
+Study Butte
+Dell City
+McLean
+Toyah
+# Texas's newest city: Boca Chica Village voted to become Starbase in 2025.
+Starbase|boca chica|boca chica village
+
+[drop]
+# A housing estate, not a town.
+The Trails of Frisco
+# Old names from the data that would let a famous place outside Texas count.
+Denver City|denver
+Colorado City|colorado
+Panhandle|carson city
+South Padre Island|palm beach
+Rhome|rome
+Ennis|sonoma
+Pampa|glasgow
+# Real Texas towns the data filed under another town (each is back under [add] as itself).
+Jefferson|orange
+Fairfield|mount pleasant|mt pleasant|maunt plezant
+Lone Star|mount vernon|maunt vernon
+Alton|olton
+Liberty|liberty city|liberti siti
+Seguin|walnut springs
+
+[show]
+# The Army post took back the name Fort Hood in 2025; the others are the data's clumsy census names.
+Fort Cavazos|Fort Hood
+Roma-Los Saenz|Roma
+Beverly|Beverly Hills
+Sienna Plantation|Sienna

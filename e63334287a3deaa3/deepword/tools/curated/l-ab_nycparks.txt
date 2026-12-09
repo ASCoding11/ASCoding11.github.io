@@ -1,0 +1,453 @@
+list: ab_nycparks
+# Curated answers for the list "ab_nycparks" (bank file l-ab_nycparks.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   835 | Name a park in New York City
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_nycparks prints them).
+# Then: node tools/curate.js check ab_nycparks
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# Most of the crowd is not from New York: Central Park by a mile, then Brooklyn's big park and the Midtown and
+# downtown parks every visitor walks through, then the big borough parks, the waterfront parks and the squares a
+# New Yorker names (and the beach everyone knows, which the city runs as a park).
+central park
+prospect park
+bryant park
+--- 3
+washington square park
+battery park
+high line
+union square
+madison square park
+brooklyn bridge park
+flushing meadows
+--- 10
+riverside park
+hudson river park
+little island
+governors island
+tompkins square park
+van cortlandt park
+randall's island
+fort tryon park
+morningside park
+coney island
+mccarren park
+marcus garvey park
+domino park
+city hall park
+fort greene park
+east river park
+inwood hill park
+astoria park
+forest park
+zuccotti park
+--- 30
+# From here on everything scores 70: parks a New Yorker or a regular visitor knows.
+carl schurz park
+bronx park
+botanical garden
+luna park
+jacob riis park
+orchard beach
+sunset park
+marine park
+stuyvesant square
+columbus park
+gantry plaza
+seward park
+highbridge park
+socrates sculpture park
+st. nicholas park
+crotona park
+jackie robinson park
+riverbank state park
+sara d. roosevelt park
+liberty park
+kissena park
+alley pond park
+cunningham park
+clove lakes park
+silver lake park
+great kills park
+ferry point park
+juniper valley park
+owl's head park
+fort washington park
+gateway national recreation area
+staten island greenbelt
+rockaway beach
+queens botanical garden
+wave hill
+snug harbor
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The quiz answer (the city's biggest park, three times Central Park) and the famous locked one with the keys.
+pelham bay park
+gramercy park
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The streetball court every basketball fan has heard of, the city's oldest park (the Charging Bull stands at its
+# end), the pocket park with a waterfall wall, FDR's memorial at the tip of Roosevelt Island, the landfill turning
+# into a park three times Central Park's size, the little park of the Stonewall monument, and the city's first
+# airport, now a park where you can camp.
+rucker park
+bowling green
+paley park
+four freedoms park
+freshkills
+christopher park
+floyd bennett field
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Neighbourhood and pocket parks that only people living nearby would name.
+greenacre park
+collect pond park
+foley square
+duane park
+bennett park
+j. hood wright park
+thomas jefferson park
+wagner park
+rockefeller park
+teardrop park
+elevated acre
+john jay park
+east river esplanade
+rainey park
+highland park
+mcgolrick park
+herbert von king park
+maria hernandez park
+brower park
+wolfe's pond park
+conference house park
+claremont park
+soundview park
+st. mary's park
+franz sigel park
+joyce kilmer park
+mullaly park
+macombs dam park
+hunts point riverside park
+concrete plant park
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# --- parks the list did not have: Manhattan and its islands
+Four Freedoms Park|franklin d roosevelt four freedoms park|fdr four freedoms park|four freedoms state park|franklin d roosevelt four freedoms state park|roosevelt four freedoms park|four freedoms
+Southpoint Park|south point park
+Christopher Park|stonewall national monument|stonewall park|stonewall monument
+Theodore Roosevelt Park|teddy roosevelt park
+Damrosch Park
+Corlears Hook Park|corlears hook
+Thomas Paine Park
+Stuyvesant Cove Park|stuyvesant cove
+Sutton Place Park
+Bella Abzug Park|hudson yards park|hudson park and boulevard|hudson boulevard park
+West Harlem Piers Park|west harlem piers|harlem piers
+Chelsea Park
+Chelsea Waterside Park
+Clement Clarke Moore Park
+James J. Walker Park|james walker park|jj walker park
+Petrosino Square|petrosino park
+Harlem River Park
+Tribeca Park
+Roger Morris Park
+Ruppert Park
+St. Catherine's Park|saint catherines park
+#
+# --- Brooklyn
+Luna Park|luna park coney island|coney island luna park
+Deno's Wonder Wheel Amusement Park|denos wonder wheel park|denos wonder wheel|denos amusement park
+Marsha P. Johnson State Park|marsha p johnson park|marsha johnson park|east river state park
+Bushwick Inlet Park|bushwick inlet
+Cadman Plaza Park|cadman plaza|cadman park
+Commodore Barry Park|commodore barry
+Coffey Park
+Shore Road Park|shore park|shore park and parkway
+Dyker Beach Park|dyker park|dyker beach
+Canarsie Park
+Asser Levy Park|asser levy|seaside park
+Kaiser Park
+Lincoln Terrace Park|lincoln terrace
+Betsy Head Park|betsy head
+Irving Square Park|irving square
+Cooper Park
+Leif Ericson Park|leif ericson|leif erikson park
+John Paul Jones Park|cannonball park
+Bensonhurst Park
+Carroll Park
+Cobble Hill Park
+Walt Whitman Park
+Grand Ferry Park|grand ferry
+Sternberg Park
+Fulton Park
+Saratoga Park
+Wingate Park
+Amersfort Park
+McKinley Park
+Manhattan Beach Park
+Spring Creek Park
+Linden Park
+Parade Ground|prospect park parade ground|parade grounds
+Squibb Park
+Floyd Bennett Field|floyd bennett|floyd bennett airfield
+#
+# --- Queens
+Hunter's Point South Park|hunters point south|hunters point park|hunters point south waterfront park
+Queensbridge Park
+Crocheron Park|crocheron
+Elmhurst Park
+Francis Lewis Park
+Little Bay Park|little bay
+Brookville Park
+Springfield Park
+Bayswater Park|bayswater point state park|bayswater point
+Idlewild Park
+Doughboy Park
+Windmuller Park
+MacNeil Park|hermon macneil park|hermon a macneil park
+Powell's Cove Park|powells cove
+John Golden Park
+Grover Cleveland Park
+Rufus King Park
+St. Albans Park|saint albans park
+MacDonald Park
+Athens Square|athens square park
+Fort Tilden
+Jamaica Bay Wildlife Refuge|jamaica bay refuge|jamaica bay wildlife preserve
+#
+# --- the Bronx
+Roberto Clemente State Park|roberto clemente park|roberto clemente
+Riverdale Park
+St. James Park|saint james park
+Williamsbridge Oval|oval park|williamsbridge oval park
+Henry Hudson Park
+Ewen Park
+Devoe Park
+Tremont Park
+Mill Pond Park
+Pugsley Creek Park|pugsley creek
+Haffen Park
+Seton Park
+Castle Hill Park
+Joseph Rodman Drake Park|drake park
+Shoelace Park
+#
+# --- Staten Island
+Staten Island Greenbelt|greenbelt|staten island green belt|greenbelt park
+High Rock Park|high rock
+LaTourette Park|latourette
+Willowbrook Park
+Blue Heron Park|blue heron
+Bloomingdale Park
+Tappen Park
+Von Briesen Park|von briesen
+Walker Park
+Faber Park
+Westerleigh Park
+Lemon Creek Park|lemon creek
+Miller Field
+Fort Wadsworth
+Ocean Breeze Park
+Allison Pond Park|allison pond
+Long Pond Park
+Schmul Park
+Mount Loretto Unique Area|mount loretto|mt loretto
+Reed's Basket Willow Swamp Park|reeds basket willow swamp
+#
+# --- beaches, squares and ball fields the city runs as parks
+# The beach and boardwalk at Coney Island and at the Rockaways are Parks Department properties; a player naming
+# Coney Island for a park is naming that (or its amusement parks: Luna Park is its own answer).
+Coney Island Beach & Boardwalk|coney island|coney island beach|coney island boardwalk|riegelmann boardwalk
+Rockaway Beach & Boardwalk|rockaway beach|rockaway boardwalk|rockaways
+Herald Square|herald square park
+# The ball fields on the site of the old Yankee Stadium.
+Heritage Field
+#
+# --- the names people really type
+# "flushing meadows corona": the data had the park a second time under its full name (dropped below); the game
+# reads a typed "Flushing Meadows Corona Park" without the word park, so this spelling keeps it counting
+flushing meadows|flushing meadows corona|corona park|flushing meadow corona|flushing corona park|flushing meadows queens
+# Its two best-known corners, the Lennon memorial and the big lawn, are named parts of Central Park.
+central park|central park nyc|central park new york|strawberry fields|sheep meadow
+battery park|battery park manhattan
+high line|highline park|high line nyc
+washington square park|washington park|washington sq|wash square park
+madison square park|madison park|madison sq park
+union square|union sq|union sq park|union park
+tompkins square park|tompkins|tompkins park|tompkins sq park
+stuyvesant square|stuyvesant park|stuyvesant square park manhattan
+riverside park|riverside park south|riverside south
+hudson river park|hrp
+pelham bay park|pelham park
+fort tryon park|tryon park|fort tyron park|fort tyron
+inwood hill park|inwood park
+marcus garvey park|mount morris park|mt morris park
+randall's island|wards island|wards island park|randalls and wards island|randalls and wards islands
+governors island|governors island national monument
+east river park|john v lindsay east river park|lindsay east river park
+rucker park|rucker|ruckers|holcombe rucker park|rucker playground|rucker court
+gantry plaza|gantry plaza state park|gantry state park|gantry park|gantry
+riverbank state park|riverbank park|riverbank
+shirley chisholm state park|shirley chisholm park|shirley chisholm
+jacob riis park|riis park|jacob riis|riis
+gateway national recreation area|gateway|gateway national park|gateway park
+botanical garden|bronx botanical garden|ny botanical garden|botanic garden|nyc botanical garden|brooklyn botanic gardens
+queens botanical garden|queens botanic garden
+rockefeller park|nelson rockefeller park|nelson a rockefeller park
+wagner park|robert wagner park|robert f wagner park
+sara d. roosevelt park|sdr park|sara roosevelt
+calvert vaux park|dreier offerman park
+bush terminal park|bush terminal piers park
+transmitter park|wnyc transmitter park
+freshkills|fresh kills landfill
+liberty park|liberty park wtc
+clay pit ponds state park preserve|clay pit ponds|clay pit ponds state park|clay pit pond
+dewitt clinton park|dewitt clinton|de witt clinton park
+hamilton fish park|hamilton fish
+roy wilkins park|roy wilkins
+baisley pond park|baisley pond|baisley park
+sakura park|sakura
+isham park|isham
+dante park|dante
+lighthouse park|roosevelt island lighthouse park
+barretto point park|barretto point
+starlight park|starlight
+septuagesimo uno|septuagesimo uno park manhattan|septuagesimo
+greenacre park|green acre park
+paley park|samuel paley park
+orchard beach|orchard beach bronx
+dag hammarskjold plaza|dag hammarskjold|hammarskjold plaza
+tudor city greens|tudor city park
+poe park|edgar allan poe park
+liz christy garden|liz christy|liz christy community garden
+zuccotti park|liberty plaza park|liberty plaza
+jackson square park|jackson square
+dr. ronald mcnair park|mcnair park|ronald mcnair park
+albert capsouto park|capsouto park
+herbert von king park|von king park
+pier 45|christopher street pier
+abe lebewohl park|lebewohl park
+domino park|domino sugar park|domino sugar factory park
+juniper valley park|juniper park
+socrates sculpture park|socrates park|socrates
+# Empire-Fulton Ferry State Park became part of Brooklyn Bridge Park in 2010; Little Island stands on Pier 55.
+brooklyn bridge|empire fulton ferry|empire fulton ferry park|empire fulton ferry state park
+little island|pier 55
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Flushing Meadows a second time (its full name still counts, see the note under [add]):
+Flushing Meadows–Corona Park
+# Not parks in New York City: a walk inside Central Park (typing just "mall" counted), a garden that closed two
+# centuries ago, a community garden, and a park that is in Chicago. (Grand Army Plaza stays: both the Brooklyn one
+# at the gate of Prospect Park and the Manhattan one by the Plaza Hotel are Parks Department properties.)
+Central Park Mall
+Elgin Botanic Garden
+Green Oasis Community Garden
+Millennium Park
+# typing just "gate" counted as Gateway
+gateway national recreation area|gate
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+# The hand-written names leave out the word Park ("Central", "Bryant"): shown in full.
+central|Central Park
+prospect|Prospect Park
+bryant|Bryant Park
+washington square|Washington Square Park
+battery|Battery Park
+union square|Union Square Park
+madison square|Madison Square Park
+riverside|Riverside Park
+hudson river|Hudson River Park
+brooklyn bridge|Brooklyn Bridge Park
+flushing meadows|Flushing Meadows–Corona Park
+pelham bay|Pelham Bay Park
+van cortlandt|Van Cortlandt Park
+tompkins square|Tompkins Square Park
+domino|Domino Park
+mccarren|McCarren Park
+fort greene|Fort Greene Park
+morningside|Morningside Park
+marcus garvey|Marcus Garvey Park
+carl schurz|Carl Schurz Park
+gramercy|Gramercy Park
+city hall|City Hall Park
+inwood hill|Inwood Hill Park
+fort tryon|Fort Tryon Park
+randall's island|Randall's Island Park
+botanical garden|Botanical Garden (Bronx or Brooklyn)
+highbridge|Highbridge Park
+jackie robinson|Jackie Robinson Park
+st. nicholas|St. Nicholas Park
+sara d. roosevelt|Sara D. Roosevelt Park
+seward|Seward Park
+columbus|Columbus Park
+collect pond|Collect Pond Park
+duane|Duane Park
+zuccotti|Zuccotti Park
+greenacre|Greenacre Park
+paley|Paley Park
+bennett|Bennett Park
+fort washington|Fort Washington Park
+j. hood wright|J. Hood Wright Park
+thomas jefferson|Thomas Jefferson Park
+wagner|Wagner Park
+teardrop|Teardrop Park
+john jay|John Jay Park
+gantry plaza|Gantry Plaza State Park
+astoria|Astoria Park
+socrates sculpture|Socrates Sculpture Park
+rainey|Rainey Park
+alley pond|Alley Pond Park
+kissena|Kissena Park
+cunningham|Cunningham Park
+juniper valley|Juniper Valley Park
+highland|Highland Park
+marine|Marine Park
+owl's head|Owl's Head Park
+sunset|Sunset Park
+mcgolrick|McGolrick Park
+herbert von king|Herbert Von King Park
+maria hernandez|Maria Hernandez Park
+brower|Brower Park
+clove lakes|Clove Lakes Park
+silver lake|Silver Lake Park
+freshkills|Freshkills Park
+great kills|Great Kills Park
+wolfe's pond|Wolfe's Pond Park
+conference house|Conference House Park
+crotona|Crotona Park
+claremont|Claremont Park
+soundview|Soundview Park
+ferry point|Ferry Point Park
+st. mary's|St. Mary's Park
+franz sigel|Franz Sigel Park
+joyce kilmer|Joyce Kilmer Park
+mullaly|Mullaly Park
+macombs dam|Macombs Dam Park
+hunts point riverside|Hunts Point Riverside Park
+concrete plant|Concrete Plant Park
+peter detmold|Peter Detmold Park
+straus|Straus Park
+riverbank state|Riverbank State Park
+sherman creek|Sherman Creek Park
+seton falls|Seton Falls Park
+fort totten|Fort Totten Park
+shirley chisholm state|Shirley Chisholm State Park
+calvert vaux|Calvert Vaux Park
+bush terminal|Bush Terminal Park
+valentino pier|Valentino Pier Park
+transmitter|Transmitter Park
+newtown barge|Newtown Barge Park
+ralph demarco|Ralph Demarco Park

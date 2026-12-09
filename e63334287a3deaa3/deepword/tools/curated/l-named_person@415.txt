@@ -1,0 +1,7 @@
+prompt: 415 | Name a place that is named after a real person
+# This question uses the whole list (l-named_person.txt has its order, lures, gems and adds). This file only takes
+# out a hand-written answer that is wrong here.
+
+[drop]
+# Rhode Island is named after the island of Rhodes, or the Dutch for "red island": no person.
+rhode island
