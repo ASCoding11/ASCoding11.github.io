@@ -22,7 +22,7 @@ const NEWS_JS = 'e63334287a3deaa3/news.js';
 const NEWS_ES = 'e63334287a3deaa3/news-es.js';
 const TZ = process.env.NEWS_TZ || 'America/New_York';
 const KINDS = ['game', 'feature', 'fix', 'soon'];
-const FIELDS = ['kind', 'title', 'items', 'games', 'img', 'tags', 'link', 'date', 'noVersion', 'es'];
+const FIELDS = ['kind', 'title', 'cover', 'items', 'games', 'img', 'tags', 'link', 'date', 'noVersion', 'es'];
 
 const abs = (p) => path.join(ROOT, p);
 
@@ -37,10 +37,14 @@ function read(file) {
   for (const k of Object.keys(e)) if (!FIELDS.includes(k) && k !== 'version') errors.push(`unknown field "${k}" (allowed: ${FIELDS.join(', ')})`);
   if (!KINDS.includes(e.kind)) errors.push(`"kind" must be one of ${KINDS.join(', ')}`);
   if (!isStr(e.title)) errors.push('"title" is missing');
+  if (e.cover !== undefined && !(isStr(e.cover) && e.cover.trim().length <= 32)) errors.push('"cover" must be a short headline for the cover, 32 characters at most (like "New levels added!")');
+  // A teaser always gets a cover, and so does a feature about a game (most carry the game's name in "tags" or "games")
+  if (e.cover === undefined && e.kind === 'soon') warnings.push('no "cover" yet: give the teaser a short headline for its cover in What\'s new (2-4 simple words, like "Watch this space"), or the cover shows the title');
+  if (e.cover === undefined && e.kind === 'feature' && (e.games || e.tags || /^[^:]+:/.test(e.title || ''))) warnings.push('no "cover" yet: if this is about a game, give it a headline for its cover in What\'s new: 2-4 simple words that say what\'s new at a glance, like "New levels added!" or "Harder than ever", not a sentence (without one the cover shows the title)');
   if (!strList(e.items)) errors.push('"items" must be a list of one or more sentences');
   if ('version' in e) errors.push('leave "version" out: it is filled in when the pull request is merged');
   if (e.games !== undefined && !strList(e.games)) errors.push('"games" must be a list of game names');
-  if (e.kind === 'game' && !e.games) errors.push('a new game needs "games": ["Its Name"] so it shows in "New games!"');
+  if (e.kind === 'game' && !e.games) errors.push('a new game needs "games": ["Its Name"] for its "All new" cover and Play button');
   if (e.img !== undefined && !(isStr(e.img) || (strList(e.img) && e.img.length <= 3))) errors.push('"img" must be a path or a list of up to 3');
   for (const p of [].concat(e.img || [])) if (!/^[\w./-]+\.(jpe?g|png|webp)$/i.test(p) || p.includes('..')) errors.push(`"img" ${p}: use a plain path inside the Back Room folder, like m/thumbs/<folder>.jpg`);
   for (const p of [].concat(e.img || [])) if (/^[\w./-]+$/.test(p) && !p.includes('..') && !fs.existsSync(abs('e63334287a3deaa3/' + p))) warnings.push(`"img" ${p} isn't in the Back Room folder yet`);
@@ -51,7 +55,7 @@ function read(file) {
   if (e.es !== undefined && !(e.es && typeof e.es === 'object' && !Array.isArray(e.es) && Object.values(e.es).every(isStr))) errors.push('"es" must be {"English line": "Spanish line", ...}');
   if (!errors.length) {
     const es = e.es || {};
-    const lines = [e.title, ...e.items, ...(e.tags || []), ...(e.link ? [e.link.text] : [])];
+    const lines = [e.title, ...(e.cover ? [e.cover] : []), ...e.items, ...(e.tags || []), ...(e.link ? [e.link.text] : [])];
     const missing = lines.filter((l) => !es[l]);
     if (missing.length) warnings.push(`no Spanish yet for: ${missing.map((l) => JSON.stringify(l)).join(', ')} (these show in English)`);
     for (const k of Object.keys(es)) if (!lines.includes(k)) warnings.push(`"es" has ${JSON.stringify(k)}, which isn't a line of this entry`);
@@ -90,6 +94,7 @@ const list = (a) => '[' + a.map(q).join(', ') + ']';
 function render(e, date, version) {
   let head = `{date: ${q(date)}, ` + (version ? `version: ${q(version)}, ` : '') + `title: ${q(e.title)}, kind: ${q(e.kind)},`;
   const extra = [];
+  if (e.cover) extra.push(`cover: ${q(e.cover.trim())}`);
   if (e.games) extra.push(`games: ${list(e.games)}`);
   if (e.img) extra.push(`img: ${Array.isArray(e.img) ? list(e.img) : q(e.img)}`);
   if (e.tags) extra.push(`tags: ${list(e.tags)}`);
