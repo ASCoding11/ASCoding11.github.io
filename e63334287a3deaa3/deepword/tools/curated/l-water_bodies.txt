@@ -1,0 +1,233 @@
+list: water_bodies
+# Curated answers for the list "water_bodies" (bank file l-water_bodies.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
+#   432 | Name a kind of body of water (like a lake or a strait)
+# A list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
+# Then: node tools/curate.js check water_bodies
+
+[said]
+# The big three, then the ones on every map and in every back yard, then the coast, then the long run of words
+# people know but seldom type first.
+ocean
+river
+sea
+--- 3
+lake
+pond
+stream
+bay
+creek
+gulf
+strait
+--- 10
+swamp
+canal
+waterfall
+estuary
+channel
+reservoir
+pool
+brook
+marsh
+sound
+inlet
+cove
+harbor
+delta
+spring
+tributary
+wetland
+glacier
+rapids
+hot spring
+--- 30
+# Said, but by few (70).
+basin
+geyser
+oasis
+bog
+well
+aquifer
+watering hole
+tide pool
+whirlpool
+moat
+falls
+salt lake
+mouth
+crater lake
+iceberg
+waterway
+ditch
+fountain
+dam
+port
+ice cap
+headwaters
+mangrove
+rivulet
+backwater
+marina
+salt marsh
+open sea
+cascade
+shallows
+swimming hole
+
+[lure]
+# The words that feel like a find and that every clever player types: the Norwegian one, the Louisiana one, the
+# Scottish one, the tropical one, and the cheeky one from the pavement.
+fjord
+bayou
+loch
+lagoon
+puddle
+
+[gem]
+# Real, deep and fun to land on: the lake a river leaves behind and its Australian cousin, the mountain pool, the
+# flooded sinkhole, the Scottish river mouth, the wide open bay, the dark blue hole in a reef, and the lake left
+# where a block of glacier ice melted.
+oxbow lake
+billabong
+tarn
+cenote
+firth
+bight
+blue hole
+kettle lake
+
+[deep]
+# Hand-written answers few players have heard of, or would think of as a body of water (90).
+mere
+lough
+rill
+beck
+burn
+brooklet
+runnel
+confluence
+slough
+millpond
+lock
+seaway
+passage
+narrows
+shoal
+cataract
+pothole
+sinkhole
+wash
+wadi
+arroyo
+gully
+drain
+trench
+abyss
+deep
+current
+gyre
+snowfield
+mudflat
+floodplain
+vernal pool
+roadstead
+anchorage
+lido
+fen
+
+[add]
+# One more name for an answer the list has. An everyday kind of a common answer is a spelling of it: a swimming
+# pool scores as pool does, a duck pond as pond does.
+ocean|open ocean|deep ocean
+river|rio|tidal river|braided river
+sea|seas|marginal sea
+lake|great lake|great lakes|freshwater lake|mountain lake|alpine lake|inland lake|boating lake
+pond|fish pond|duck pond|koi pond|garden pond|farm pond|lily pond|beaver pond|stock pond|retention pond
+stream|streamlet|mountain stream|run|branch
+creek|crick|tidal creek
+brook|babbling brook
+bay|embayment
+strait|straits|straight
+inlet|sea inlet|tidal inlet|arm of the sea|sea arm|arm
+harbor|natural harbor|haven
+lagoon|laguna|coastal lagoon
+estuary|tidal estuary
+loch|sea loch
+swamp|swampland
+marsh|marshland|freshwater marsh|tidal marsh
+bog|peat bog|mire|quagmire|muskeg|peatland|morass|cranberry bog
+fen|fenland
+mangrove|mangroves|mangrove forest
+mudflat|tidal flat|tideflat
+canal|ship canal|irrigation canal
+reservoir|artificial lake|man-made lake|impoundment
+pool|swimming pool|plunge pool|natural pool|wading pool|paddling pool|kiddie pool|reflecting pool|infinity pool
+puddle|mud puddle|rain puddle
+spring|natural spring|freshwater spring|mineral spring|artesian spring
+hot spring|thermal spring|geothermal spring|thermal pool|geothermal pool|hot pool
+well|water well|artesian well|wishing well
+fountain|water fountain
+tide pool|tidal pool
+rapids|rapid|whitewater|riffle
+whirlpool|maelstrom|vortex
+tributary|fork|feeder stream|affluent
+headwaters|headwater|source|river source
+waterway|watercourse|inland waterway
+seaway|sea lane|shipping lane
+open sea|open water|international waters
+deep|deep sea|depths|ocean depths|deep water
+trench|ocean trench|oceanic trench|deep sea trench
+abyss|ocean abyss
+current|ocean current|rip current|riptide|undertow
+gyre|ocean gyre
+basin|ocean basin|tidal basin
+ditch|drainage ditch|irrigation ditch
+drain|storm drain
+lock|canal lock
+port|seaport
+marina|yacht basin|boat basin
+aquifer|groundwater|water table|underground water
+ice cap|polar ice cap|polar cap
+salt lake|saline lake|saltwater lake|soda lake|alkali lake
+crater lake|caldera lake|volcanic lake|maar
+kettle lake|kettle|kettle pond|kettle hole
+pothole|prairie pothole
+gully|gulch
+roadstead|roads
+vernal pool|vernal pond|ephemeral pool|seasonal pond
+# Bodies of water the list was missing. Kinds of sea, lake and river that are answers of their own.
+inland sea|landlocked sea|enclosed sea
+glacial lake|meltwater lake|proglacial lake
+tarn|cirque lake|corrie lake
+rift lake|rift valley lake
+subglacial lake
+melt pond|meltwater pond
+underground lake|subterranean lake
+underground river|subterranean river|underground stream
+ribbon lake|finger lake
+swimming hole
+distributary
+torrent
+seep
+bourne|bourn|winterbourne
+broad|broads
+# The coast and the open sea
+ria
+barachois
+blue hole
+brine pool
+eddy
+polynya
+dock|docks|wet dock
+aqueduct
+millrace|mill race|millstream|mill stream
+# Ice: the list already takes glaciers, ice caps and icebergs.
+ice sheet
+ice shelf
+ice field
+ice floe|floe|sea ice|pack ice
+
+[drop]
+# (nothing: every answer here was written by hand)
+
+[show]

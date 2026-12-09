@@ -1,0 +1,2115 @@
+# Deepword: what the curated files give each prompt. Written by `node tools/curate.js apply`; do not edit.
+# Review a change to tools/curated/ as a diff of this file. Per prompt: places 1-3, 4-10, 11-30 of its said list,
+# how many answers score 70, the gem pool (one is the day's Seafloor find) and the lures that are capped at 30.
+
+== 0 | africa | Name a country in Africa
+1-3: Egypt, South Africa, Nigeria
+4-10: Kenya, Ethiopia, Ghana, Morocco, Madagascar, Uganda, DR Congo
+11-30: Zimbabwe, Somalia, Libya, Sudan, Algeria, Tanzania, Chad, Rwanda, Mali, Cameroon, Niger, Senegal, Tunisia, Angola, Zambia, Burkina Faso, Botswana, Mozambique, Lesotho, Namibia
+at 70: 14
+gems: Comoros, São Tomé and Príncipe, Equatorial Guinea
+lures: Djibouti
+
+== 1 | europe | Name a country in Europe
+1-3: France, Germany, United Kingdom
+4-10: Italy, Spain, Ireland, Greece, Switzerland, Sweden, Portugal
+11-30: Poland, Netherlands, Norway, Russia, Ukraine, Belgium, Denmark, Austria, Finland, Iceland, Scotland, Hungary, Czech Republic, Croatia, Romania, Turkey, Bulgaria, Serbia, Malta, Lithuania
+at 70: 12
+gems: Moldova, Montenegro, North Macedonia
+lures: Luxembourg, Monaco, Vatican City, Liechtenstein
+
+== 2 | asia | Name a country in Asia
+1-3: china, japan, india
+4-10: south korea, vietnam, thailand, philippines, north korea, russia, indonesia
+11-30: taiwan, singapore, pakistan, malaysia, cambodia, nepal, afghanistan, bangladesh, iran, saudi arabia, sri lanka, iraq, israel, laos, turkey, myanmar, united arab emirates, maldives, uzbekistan, syria
+at 70: 7
+gems: brunei, east timor, kyrgyzstan
+lures: mongolia, bhutan, kazakhstan
+
+== 3 | americas | Name a country in the Americas
+1-3: united states, canada, mexico
+4-10: brazil, argentina, colombia, chile, peru, cuba, venezuela
+11-30: jamaica, costa rica, panama, ecuador, guatemala, dominican republic, el salvador, honduras, haiti, bolivia, uruguay, paraguay, bahamas, nicaragua, guyana, trinidad and tobago, barbados, Aruba, saint lucia
+at 70: 0
+gems: saint kitts and nevis, antigua and barbuda, saint vincent and the grenadines
+lures: suriname, belize
+
+== 5 | states | Name a US state
+1-3: california, texas, new york
+4-10: florida, hawaii, alaska, washington, ohio, colorado, arizona
+11-30: georgia, michigan, nevada, oregon, illinois, new jersey, pennsylvania, virginia, utah, massachusetts, north carolina, mississippi, rhode island, montana, tennessee, wyoming, delaware, maine, louisiana, vermont
+at 70: 20
+gems: 
+lures: 
+
+== 6 | usstatecaps | Name a US state capital
+1-3: sacramento, austin, boston
+4-10: atlanta, albany, tallahassee, denver, phoenix, nashville, honolulu
+11-30: salt lake city, juneau, indianapolis, columbus, springfield, harrisburg, raleigh, richmond, baton rouge, oklahoma city, lansing, santa fe, trenton, olympia, madison, boise, little rock, st paul, montgomery, annapolis
+at 70: 13
+gems: montpelier, pierre, frankfort
+lures: 
+
+== 11 | cities | Name a big city anywhere in the world
+1-3: new york, tokyo, london
+4-10: paris, los angeles, beijing, shanghai, chicago, mexico city, dubai
+11-30: hong kong, mumbai, moscow, rome, sydney, seoul, delhi, toronto, berlin, cairo, houston, sao paulo, singapore, miami, istanbul, rio de janeiro, las vegas, san francisco, bangkok, madrid
+at 70: 282
+gems: Chongqing, Kinshasa, dhaka, Lahore, Tianjin, Guangzhou, Shenzhen, karachi
+lures: lagos, jakarta
+
+== 12 | uscities | Name a US city
+1-3: new york, los angeles, chicago
+4-10: miami, houston, las vegas, san francisco, boston, dallas, washington
+11-30: seattle, atlanta, philadelphia, denver, phoenix, san diego, orlando, austin, detroit, new orleans, nashville, portland, san antonio, honolulu, kansas city, minneapolis, pittsburgh, baltimore, salt lake city, charlotte
+at 70: 454
+gems: Truth or Consequences, Punxsutawney, Kitty Hawk, Tombstone, Sleepy Hollow, Deadwood, Santa Claus, Ypsilanti
+lures: anchorage, albuquerque, boise, des moines, Kalamazoo, Walla Walla
+
+== 13 | ~13 | Name a city in Texas
+1-3: dallas, houston, austin
+4-10: san antonio, el paso, fort worth, waco, galveston, amarillo, corpus christi
+11-30: lubbock, arlington, laredo, plano, odessa, abilene, midland, frisco, brownsville, texarkana, irving, college station, marfa, denton, beaumont, mcallen, tyler, killeen, wichita falls, katy
+at 70: 89
+gems: Luckenbach, Terlingua, Nacogdoches, Waxahachie, Muleshoe, Pflugerville, Lockhart, Cut and Shoot
+lures: Paris
+
+== 14 | ~14 | Name a city in California
+1-3: los angeles, san francisco, san diego
+4-10: sacramento, san jose, hollywood, oakland, beverly hills, long beach, fresno
+11-30: malibu, anaheim, santa monica, pasadena, santa barbara, palm springs, bakersfield, berkeley, compton, santa cruz, irvine, burbank, napa, riverside, palo alto, stockton, san bernardino, monterey, glendale, inglewood
+at 70: 163
+gems: Solvang, Ojai, Sausalito, Pismo Beach, Truckee, Gilroy, Avalon, Needles
+lures: cupertino, Rancho Cucamonga
+
+== 15 | ~15 | Name a city in Florida
+1-3: miami, orlando, tampa
+4-10: jacksonville, tallahassee, fort lauderdale, key west, daytona beach, st petersburg, pensacola
+11-30: naples, gainesville, sarasota, fort myers, boca raton, palm beach, west palm beach, st augustine, miami beach, clearwater, panama city, destin, kissimmee, cape canaveral, ocala, key largo, lakeland, jupiter, cocoa beach, hialeah
+at 70: 74
+gems: Apalachicola, Islamorada, Tarpon Springs, Cedar Key, Micanopy, Okeechobee, Fernandina Beach, Celebration
+lures: 
+
+== 17 | eucities | Name a city in Europe
+1-3: paris, london, rome
+4-10: berlin, barcelona, madrid, amsterdam, venice, athens, dublin
+11-30: prague, vienna, milan, moscow, florence, lisbon, munich, brussels, istanbul, budapest, stockholm, edinburgh, copenhagen, manchester, kyiv, oslo, warsaw, naples, zurich, liverpool
+at 70: 205
+gems: Rovaniemi, Carcassonne, Mostar, Tromsø, Kotor, Matera, Plovdiv, Hamelin
+lures: bratislava, ljubljana, dubrovnik, reykjavik, Vatican City
+
+== 18 | asiacities | Name a city in Asia
+1-3: tokyo, beijing, seoul
+4-10: shanghai, hong kong, bangkok, singapore, mumbai, kyoto, delhi
+11-30: osaka, dubai, manila, taipei, hanoi, ho chi minh city, kuala lumpur, jakarta, wuhan, hiroshima, busan, pyongyang, istanbul, kolkata, jerusalem, nagasaki, bangalore, tehran, baghdad, kabul
+at 70: 71
+gems: samarkand, Vladivostok, Mandalay, Luang Prabang, varanasi, isfahan, Yogyakarta, Darjeeling
+lures: kathmandu, ulaanbaatar
+
+== 19 | ~19 | Name a city in Italy
+1-3: rome, venice, milan
+4-10: florence, naples, pisa, verona, turin, bologna, genoa
+11-30: palermo, Pompeii, siena, parma, padua, bari, modena, amalfi, sorrento, Capri, bergamo, como, catania, trieste, positano, cagliari, perugia, assisi, lucca, syracuse
+at 70: 44
+gems: Corleone, Maranello, Gorgonzola, Portofino, Taormina, Matera, Marsala, Volterra
+lures: 
+
+== 20 | aussie | Name a city in Australia
+1-3: sydney, melbourne, brisbane
+4-10: perth, canberra, adelaide, gold coast, darwin, cairns, hobart
+11-30: newcastle, byron bay, wollongong, townsville, geelong, fremantle, wagga wagga, sunshine coast, Surfers Paradise, launceston, broome, ballarat, toowoomba, bendigo, Noosa, port douglas, coffs harbour, rockhampton, mackay, bundaberg
+at 70: 61
+gems: Coober Pedy, kalgoorlie, Broken Hill, Mount Isa, Katoomba, Longreach, Lightning Ridge, Birdsville
+lures: alice springs
+
+== 21 | ~21 | Name a city in Canada
+1-3: Toronto, Vancouver, Montreal
+4-10: Ottawa, Québec, Calgary, Edmonton, Winnipeg, Halifax, Victoria
+11-30: Niagara Falls, Regina, Hamilton, Mississauga, Banff, Whistler, London, Windsor, St. John's, Kitchener, Kelowna, Surrey, Brampton, Whitehorse, Thunder Bay, Moose Jaw, Kingston, Waterloo, Iqaluit, Fredericton
+at 70: 73
+gems: Churchill, Flin Flon, Dawson City, Gander, Tuktoyaktuk, Drumheller, Lunenburg, Tofino
+lures: Saskatoon, Yellowknife
+
+== 22 | rivers | Name a river
+1-3: mississippi, amazon, nile
+4-10: thames, colorado, missouri, hudson, rio grande, ganges, danube
+11-30: yangtze, rhine, seine, yellow river, ohio, jordan, congo, columbia, st lawrence, yukon, euphrates, potomac, niger, tigris, mekong, indus, murray, volga, zambezi, red river
+at 70: 64
+gems: 
+lures: 
+
+== 23 | rivers | Name a river in the United States
+1-3: mississippi, thames, colorado
+4-10: missouri, hudson, rio grande, yellow river, ohio, jordan, columbia
+11-30: st lawrence, yukon, potomac, red river, severn, chicago, brazos, tennessee, cuyahoga, platte, gila, snake, arkansas, willamette, pecos, delaware, charles, james, kennebec, sacramento
+at 70: 3
+gems: 
+lures: 
+
+== 24 | rivers | Name a river in Europe
+1-3: thames, rio grande, danube
+4-10: rhine, seine, volga, severn, main, douro, meuse
+11-30: oder, ebro, guadalquivir, ural, scheldt, arno, moskva, liffey, neva, garonne, adige, don, ruhr, po, dordogne, shannon, trent, rhone, tiber, loire
+at 70: 5
+gems: 
+lures: 
+
+== 25 | mountains | Name a mountain
+1-3: everest, kilimanjaro, fuji
+4-10: mount rushmore, k2, olympus, st helens, denali, vesuvius, rainier
+11-30: matterhorn, mont blanc, pikes peak, etna, mount hood, whitney, Kilauea, mount sinai, mount washington, ben nevis, mount shasta, mauna loa, krakatoa, Stone Mountain, mount ararat, snowdon, el capitan, half dome, grand teton, aconcagua
+at 70: 58
+gems: Mount Fitz Roy, nanga parbat, popocatepetl, Mount Kailash, Mount Roraima, mount erebus, Mount Kinabalu, Mount Tambora
+lures: mauna kea, olympus mons
+
+== 26 | ranges | Name a mountain range
+1-3: Rocky Mountains, Appalachians, Himalayas
+4-10: Alps, Andes, Great Smoky Mountains, Sierra Nevada, Cascades, Blue Ridge Mountains, Ozarks
+11-30: Urals, Adirondacks, Pyrenees, Tetons, Atlas Mountains, Black Hills, Catskills, Alaska Range, Carpathians, Caucasus, White Mountains, Dolomites, Pocono Mountains, Sierra Madre, Apennines, Scottish Highlands, Green Mountains, Olympic Mountains, Allegheny Mountains, Wasatch Range
+at 70: 57
+gems: Tian Shan, Zagros Mountains, Altai Mountains, Brooks Range, Transantarctic Mountains, Mid-Atlantic Ridge, Pamir Mountains, Rwenzori Mountains
+lures: Hindu Kush
+
+== 27 | volcanoes | Name a volcano
+1-3: Mount St. Helens, Mount Vesuvius, Mount Fuji
+4-10: Kīlauea, Yellowstone, Mauna Loa, Mount Etna, Krakatoa, Mount Kilimanjaro, Mount Rainier
+11-30: Mauna Kea, Mount Hood, Mount Pinatubo, Popocatépetl, Mount Shasta, Stromboli, Mount Tambora, Santorini, Mount Pelée, Haleakalā, Hunga Tonga–Hunga Haʻapai, Diamond Head, Mount Teide, Mount Mazama (Crater Lake), Taal, Cotopaxi, Mount Baker, Mount Erebus, Lassen Peak, Sakurajima
+at 70: 50
+gems: Paricutín, Surtsey, Ol Doinyo Lengai, Ijen, Erta Ale, Novarupta, Laki
+lures: Eyjafjallajökull, Olympus Mons
+
+== 30 | islands | Name an island
+1-3: hawaii, greenland, iceland
+4-10: madagascar, cuba, jamaica, great britain, ireland, bahamas, bali
+11-30: sicily, new zealand, fiji, bermuda, maldives, sri lanka, manhattan, puerto rico, java, long island, easter island, tahiti, taiwan, ibiza, new guinea, alcatraz, borneo, crete, galapagos, sumatra
+at 70: 103
+gems: 
+lures: 
+
+== 31 | islands | Name an island in the Caribbean
+1-3: cuba, jamaica, bahamas
+4-10: bermuda, puerto rico, long island, barbados, tortuga, virgin islands, cayman islands
+11-30: antigua, trinidad, catalina, new caledonia, turks and caicos, hispaniola, aruba, isle of man, saint lucia, grenada, dominica, st barts, martinique, curacao, guadeloupe
+at 70: 0
+gems: 
+lures: 
+
+== 32 | ~32 | Name an island in the Mediterranean
+1-3: sicily, crete, cyprus
+4-10: malta, sardinia, corsica, santorini, ibiza, majorca, mykonos
+11-30: rhodes, capri, corfu, lesbos, minorca, kos, Ithaca, zakynthos, naxos, gozo, stromboli, formentera, kefalonia, paros, ischia, lampedusa, hvar, milos, hydra, samos
+at 70: 36
+gems: Montecristo, Vulcano, Delos, Patmos, Spinalonga, Skopelos, Poveglia, Samothrace
+lures: elba, sardegna
+
+== 33 | deserts | Name a desert
+1-3: sahara, gobi, mojave
+4-10: kalahari, arabian, sonoran, atacama, death valley, namib, chihuahuan
+11-30: great basin, thar, negev, great victoria, patagonian, painted desert, sinai, syrian, arctic, simpson, rub al khali, taklamakan, black rock desert, white sands, great sandy, gibson, libyan, nubian, colorado desert, karakum
+at 70: 17
+gems: Danakil Desert, Tabernas Desert, Carcross Desert, Desert of Maine, Aralkum Desert, Ténéré, Wadi Rum, dasht e lut
+lures: antarctic
+
+== 34 | languages | Name a language
+1-3: french, english, spanish
+4-10: chinese, japanese, italian, german, russian, arabic, hindi
+11-30: portuguese, greek, polish, korean, latin, thai, vietnamese, hebrew, swedish, turkish, tagalog, swahili, dutch, irish, sign language, romanian, afrikaans, farsi, finnish, hungarian
+at 70: 72
+gems: 
+lures: 
+
+== 35 | languages | Name a language spoken in Europe
+1-3: french, english, spanish
+4-10: italian, german, russian, arabic, portuguese, greek, polish
+11-30: latin, swedish, turkish, dutch, irish, sign language, romanian, finnish, hungarian, danish, norwegian, czech, ukrainian, welsh, punjabi, urdu, icelandic, breton, slovenian, galician
+at 70: 18
+gems: 
+lures: 
+
+== 36 | languages | Name a language spoken in Asia
+1-3: french, english, spanish
+4-10: chinese, japanese, arabic, hindi, portuguese, greek, korean
+11-30: thai, vietnamese, hebrew, turkish, tagalog, farsi, cantonese, ukrainian, indonesian, bengali, punjabi, urdu, tamil, malay, telugu, kannada, marathi, sinhala, nepali, georgian
+at 70: 15
+gems: 
+lures: 
+
+== 37 | currencies | Name a currency
+1-3: dollar, euro, pound
+4-10: yen, peso, bitcoin, US dollar, rupee, yuan, franc
+11-30: ruble, won, lira, Canadian dollar, krona, shekel, rand, baht, real, dinar, krone, Australian dollar, dirham, Ethereum, riyal, Swiss franc, mark, penny, cent, zloty
+at 70: 48
+gems: Thaler, Rai stones, Wampum, Piece of eight, Denarius, Ducat, quetzal, Zimbabwean dollar
+lures: dong, gold, doubloon, Cash (the old Chinese coin)
+
+== 41 | flags_red | Name a country whose flag has red on it
+1-3: united states, china, canada
+4-10: japan, united kingdom, france, russia, mexico, Germany, italy
+11-30: england, switzerland, spain, turkey, poland, vietnam, north korea, south korea, australia, denmark, netherlands, austria, norway, indonesia, cuba, chile, peru, Soviet Union, egypt, thailand
+at 70: 83
+gems: mozambique, Kiribati, Liechtenstein, kyrgyzstan, Turkmenistan, tonga, Vanuatu, burkina faso
+lures: monaco, nepal
+
+== 42 | lakes | Name a lake
+1-3: lake michigan, lake superior, lake erie
+4-10: lake tahoe, lake ontario, lake huron, loch ness, great salt lake, lake titicaca, lake victoria
+11-30: crater lake, lake como, lake geneva, lake placid, lake mead, lake powell, lake champlain, lake okeechobee, lake havasu, lake george, lake windermere, lake louise, lake of the ozarks, lake washington, lake tanganyika, lake lanier, lake pontchartrain, loch lomond, lake garda, lake winnipeg
+at 70: 206
+gems: Lake Hillier, Lake Vostok, Lake Natron, Jellyfish Lake, Lake Nyos, Issyk-Kul, lake turkana, lake poopo
+lures: lake baikal, caspian sea, dead sea, Great Lake
+
+== 43 | landlocked | Name a landlocked country
+1-3: switzerland, austria, mongolia
+4-10: nepal, bolivia, afghanistan, hungary, paraguay, czech republic, kazakhstan
+11-30: luxembourg, vatican city, chad, ethiopia, serbia, liechtenstein, uganda, laos, zimbabwe, slovakia, uzbekistan, zambia, rwanda, belarus, botswana, lesotho, mali, bhutan, niger, andorra
+at 70: 6
+gems: burkina faso, eswatini, malawi
+lures: 
+
+== 44 | spanish | Name a Spanish-speaking country
+1-3: mexico, spain, argentina
+4-10: colombia, cuba, peru, chile, puerto rico, venezuela, costa rica
+11-30: guatemala, dominican republic, ecuador, el salvador, honduras, panama, bolivia, nicaragua
+at 70: 0
+gems: equatorial guinea, paraguay, uruguay
+lures: 
+
+== 45 | french | Name a French-speaking country
+1-3: france, canada, belgium
+4-10: switzerland, haiti, monaco, morocco, senegal, luxembourg, algeria
+11-30: ivory coast, madagascar, congo, cameroon, tunisia, mali, lebanon, niger, chad, rwanda, gabon, djibouti, togo, benin, burkina faso, guinea, seychelles, republic of the congo
+at 70: 0
+gems: vanuatu, comoros, equatorial guinea
+lures: 
+
+== 46 | eu | Name a country in the European Union
+1-3: france, germany, italy
+4-10: spain, netherlands, ireland, belgium, poland, portugal, greece
+11-30: sweden, austria, denmark, finland, luxembourg, hungary, czech republic, malta, romania, croatia, bulgaria, estonia
+at 70: 0
+gems: cyprus, slovenia, latvia
+lures: 
+
+== 47 | bigcountries | Name one of the world's biggest countries by area
+1-3: russia, canada, china
+4-10: united states, brazil, australia, india, argentina, mexico, kazakhstan
+11-30: algeria, mongolia, saudi arabia, indonesia, egypt, south africa, iran, germany, france, democratic republic of the congo, sudan, japan, libya, nigeria, turkey, peru, pakistan, colombia, spain, ukraine
+at 70: 16
+gems: mauritania, namibia, mozambique, papua new guinea, botswana, south sudan
+lures: 
+
+== 48 | smallcountries | Name one of the world's smallest countries
+1-3: vatican city, monaco, luxembourg
+4-10: liechtenstein, singapore, san marino, malta, andorra, maldives, switzerland
+11-30: jamaica, bahrain, belgium, fiji, bahamas, barbados, qatar, cyprus, israel, seychelles, palau, brunei, netherlands, bhutan, taiwan, denmark, kuwait, tonga, saint lucia, haiti
+at 70: 18
+gems: kiribati, sao tome and principe, comoros, marshall islands, micronesia, saint vincent and the grenadines, dominica
+lures: tuvalu, nauru
+
+== 49 | mexstates | Name a Mexican state
+1-3: baja california, chihuahua, yucatan
+4-10: sonora, jalisco, oaxaca, sinaloa, mexico city, veracruz, tabasco
+11-30: puebla, chiapas, quintana roo, durango, nuevo leon, guerrero, michoacan, baja california sur, guanajuato, mexico state, tamaulipas, coahuila, zacatecas, queretaro, san luis potosi, aguascalientes
+at 70: 0
+gems: tlaxcala, nayarit, colima
+lures: 
+
+== 50 | nationalparks | Name a national park
+1-3: yellowstone, yosemite, grand canyon
+4-10: zion, glacier, great smoky mountains, everglades, rocky mountain, acadia, joshua tree
+11-30: arches, grand teton, death valley, Lake District National Park, sequoia, bryce canyon, denali, olympic, redwood, mount rainier, banff, Peak District National Park, badlands, shenandoah, serengeti, crater lake, hawaii volcanoes, Volcanoes National Park, carlsbad caverns, Snowdonia National Park
+at 70: 44
+gems: kobuk valley, wrangell st elias, black canyon of the gunnison, torres del paine, Plitvice Lakes National Park, kakadu, Komodo National Park, fiordland
+lures: gates of the arctic, dry tortugas
+
+== 58 | uscities | Name a US city that starts with S
+1-3: san francisco, san diego, seattle
+4-10: san antonio, st louis, sacramento, salt lake city, san jose, savannah, santa fe
+11-30: santa monica, Santa Barbara, spokane, springfield, scottsdale, Saint Paul, Santa Cruz, sedona, St. Petersburg, syracuse, Sarasota, Stamford, salem, st augustine, scranton, shreveport, Sioux Falls, South Bend, Stockton, Santa Ana
+at 70: 68
+gems: Sleepy Hollow, Santa Claus, Slippery Rock, Show Low, Spearfish, Smackover, Ship Bottom, Skagway
+lures: 
+dropped: chicago, las vegas, Columbia, Ogden, Oxford, Champaign, Kodiak, Williamsburg, Rockford
+
+== 59 | animals | Name an animal
+1-3: dog, cat, lion
+4-10: elephant, tiger, horse, giraffe, monkey, bear, cow
+11-30: pig, zebra, fish, Bird, rabbit, snake, shark, wolf, panda, penguin, dolphin, whale, fox, mouse, sheep, chicken, duck, frog, kangaroo, turtle
+at 70: 282
+gems: binturong, Aye-aye, Olm, Saiga, Kinkajou, numbat, Southern tamandua, dhole
+lures: platypus, okapi, capybara, narwhal, axolotl, aardvark, pangolin, quokka
+
+== 61 | spots | Name an animal with spots
+1-3: leopard, cheetah, dalmatian
+4-10: giraffe, ladybug, jaguar, cow, hyena, Dog, deer
+11-30: Frog, Horse, Pig, ocelot, salamander, butterfly, leopard gecko, Fish, lynx, bobcat, serval, Cat, harbor seal, Snake, appaloosa, Owl, trout, clouded leopard, poison dart frog, Pufferfish
+at 70: 53
+gems: Quoll, spotted skunk, Zebra shark, Rusty-spotted cat, genet, African wild dog, Blue-spotted stingray
+lures: snow leopard, whale shark
+
+== 69 | ~69 | Name a kind of whale
+1-3: blue whale, killer whale, humpback
+4-10: beluga, sperm whale, gray whale, right whale, bowhead whale, minke whale, fin whale
+11-30: pilot whale, Dolphin, sei whale, beaked whale, Baleen whale, Porpoise, Bottlenose dolphin, southern right whale, Toothed whale, Bottlenose whale, Amazon river dolphin, Antarctic minke whale, Long-finned pilot whale, Short-finned pilot whale, North Pacific right whale, Common dolphin, River dolphin, Harbour porpoise, Spinner dolphin, Pygmy blue whale
+at 70: 6
+gems: false killer whale, Melon-headed whale, pygmy sperm whale, dwarf sperm whale, Cuvier's beaked whale, Bryde's whale, pygmy right whale, Omura's whale
+lures: narwhal
+
+== 72 | amphibians | Name an amphibian
+1-3: frog, toad, salamander
+4-10: newt, axolotl, golden poison frog, red eyed tree frog, common toad, tree frog, bullfrog
+11-30: pixie frog, common frog, american toad, great crested newt, poison dart frog, smooth newt, fire bellied toad, green frog, coqui, spadefoot toad, toadlet, flying frog, froglet, olm, caecilian, fire salamander, colorado river toad, mole salamander, tiger salamander, japanese giant salamander
+at 70: 65
+gems: 
+lures: 
+
+== 73 | insects | Name an insect or bug
+1-3: ant, bee, butterfly
+4-10: fly, mosquito, garden spider, red admiral, beetle, painted lady, cabbage white
+11-30: brown recluse, house spider, jumping spider, wolf spider, moth, wasp, hummingbird hawk moth, dragonfly, honeybee, grasshopper, fire ant, cockroach, cricket, ladybug, peacock butterfly, slug, carpenter ant, earthworm, black swallowtail, mourning cloak
+at 70: 382
+gems: 
+lures: 
+
+== 77 | arctic | Name an animal that lives in the Arctic or Antarctic
+1-3: polar bear, penguin, seal
+4-10: arctic fox, walrus, Whale, orca, snowy owl, reindeer, beluga
+11-30: emperor penguin, wolf, arctic hare, moose, musk ox, husky, puffin, lemming, elephant seal, leopard seal, krill, humpback whale, Blue whale, arctic tern, albatross, harp seal, sled dog, wolverine, King penguin, Fish
+at 70: 33
+gems: Greenland shark, Colossal squid, Weddell seal, Crabeater seal, gyrfalcon, ptarmigan, Icefish, Snow petrel
+lures: narwhal
+dropped: snow leopard, yeti
+
+== 81 | hibernate | Name an animal that hibernates
+1-3: bear, squirrel, groundhog
+4-10: bat, hedgehog, chipmunk, frog, polar bear, snake, turtle
+11-30: brown bear, raccoon, black bear, skunk, ladybug, queen bee, tortoise, Toad, dormouse, marmot, bumblebee, hamster, lizard, snail, prairie dog, badger, butterfly, alligator, rattlesnake, salamander
+at 70: 25
+gems: wood frog, arctic ground squirrel, Fat-tailed dwarf lemur, echidna, Woolly bear caterpillar, Pygmy possum, jumping mouse
+lures: 
+
+== 85 | pets | Name an animal people keep as a pet
+1-3: dog, cat, Fish
+4-10: hamster, rabbit, goldfish, Bird, turtle, guinea pig, snake
+11-30: parrot, horse, lizard, mouse, Budgie (parakeet), hedgehog, ferret, gerbil, frog, rat, bearded dragon, chinchilla, tortoise, hermit crab, gecko, pig, chicken, tarantula, iguana, pony
+at 70: 52
+gems: degu, triops, stick insect, sea monkeys, crested gecko, Madagascar hissing cockroach, Pacman frog
+lures: axolotl, sugar glider, Capybara
+dropped: rock, tamagotchi
+
+== 87 | allanimals | Name an animal that starts with A
+1-3: arctic fox, arctic hare, arctic tern
+4-10: albatross, adelie penguin, alligator, ant, Alaskan malamute, Arctic cod, alpaca
+11-30: antelope, armadillo, anteater, Anglerfish, ape, Amphibian, american robin, african grey
+at 70: 42
+gems: aye aye
+lures: axolotl, aardvark
+
+== 88 | allanimals | Name an animal that starts with B
+1-3: bear, beluga, Bird
+4-10: blue whale, bowhead whale, butterfly, bee, bat, bison, beaver
+11-30: bull, beetle, bobcat, badger, baboon, Bulldog, Beagle, Bumblebee, boa constrictor, budgie, blue jay, bald eagle, buzzard, Barracuda, barnacle, black bear, black widow, Brontosaurus, brown recluse, blackbird
+at 70: 36
+gems: binturong
+lures: 
+
+== 89 | allanimals | Name an animal that starts with C
+1-3: cat, cow, chicken
+4-10: cheetah, camel, chinstrap penguin, crocodile, char, chimpanzee, crab
+11-30: cougar, crow, caterpillar, cricket, cobra, chameleon, chipmunk, chinchilla, clownfish, coyote, Chihuahua, cockroach, centipede, cockatoo, canary, cardinal, crane, condor, cassowary, catfish
+at 70: 54
+gems: colossal squid
+lures: congolese giraffe, capybara, cape pangolin
+
+== 90 | allanimals | Name an animal that starts with D
+1-3: dog, dolphin, duck
+4-10: deer, donkey, dall sheep, dinosaur, dragonfly, dingo, Dalmatian
+11-30: dodo, dove, dormouse, Dachshund, desert tortoise
+at 70: 15
+gems: dhole
+lures: duck billed platypus
+
+== 91 | allanimals | Name an animal that starts with G
+1-3: giraffe, goat, gentoo penguin
+4-10: grizzly bear, gorilla, gray whale, goose, guinea pig, gazelle, grasshopper
+11-30: gecko, gerbil, great white shark, goldfish, German Shepherd, Golden Retriever, gibbon, groundhog, Greyhound, garden spider, green anaconda, garden snail, grass snake, great blue heron, grey seal
+at 70: 21
+gems: gyrfalcon
+lures: greater capybara, ground pangolin
+
+== 92 | allanimals | Name an animal that starts with H
+1-3: horse, hippo, hamster
+4-10: hedgehog, hyena, hawk, hen, hare, hummingbird, honey badger
+11-30: human, husky, heron, hornet, hog, hammerhead shark, humpback whale, honeybee, hermit crab, herring, hound, house cat, housefly, halibut, haddock, horsefly, highland cow, howler monkey, Horseshoe Crab, harp seal
+at 70: 21
+gems: hoopoe, hartebeest, Hagfish, hellbender, hoatzin, hamerkop, humuhumunukunukuapuaa
+lures: 
+
+== 93 | allanimals | Name an animal that starts with K
+1-3: krill, kangaroo, king penguin
+4-10: koala, king crab, komodo dragon, kiwi, kookaburra, kingfisher, king snake
+11-30: 
+at 70: 6
+gems: kinkajou
+lures: 
+
+== 94 | allanimals | Name an animal that starts with L
+1-3: lion, lemming, leopard seal
+4-10: lynx, leopard, lizard, llama, lobster, lamb, ladybug
+11-30: lemur, Labrador, locust, leopard tortoise, lemon shark
+at 70: 15
+gems: 
+lures: 
+
+== 95 | allanimals | Name an animal that starts with M
+1-3: monkey, moose, musk ox
+4-10: mouse, macaroni penguin, minke whale, mosquito, meerkat, moth, mule
+11-30: mongoose, mole, manatee, Mammoth, megalodon, macaw, magpie, mussel, mandrill, muskrat, mink, marmot, millipede, Mammal, mourning dove
+at 70: 19
+gems: 
+lures: mexican walking fish
+
+== 96 | allanimals | Name an animal that starts with O
+1-3: orca, owl, octopus
+4-10: otter, orangutan, ostrich, ox, opossum, oyster, ocelot
+11-30: 
+at 70: 5
+gems: Olm
+lures: okapi
+
+== 97 | allanimals | Name an animal that starts with P
+1-3: polar bear, penguin, pig
+4-10: puffin, panda, parrot, panther, peacock, pigeon, pony
+11-30: python, pelican, porcupine, piranha, Poodle, Pug, Pterodactyl, pheasant, pufferfish, prawn, prairie dog, Praying mantis, piglet, painted turtle, porpoise
+at 70: 22
+gems: ptarmigan
+lures: platypus, pangolin
+
+== 98 | allanimals | Name an animal that starts with R
+1-3: reindeer, rabbit, rhino
+4-10: red fox, rat, rockhopper penguin, right whale, raven, raccoon, rooster
+11-30: robin, red panda, rattlesnake, Reptile, Rodent, Rottweiler, river otter, red tailed hawk, river dolphin, reef shark, redback
+at 70: 26
+gems: 
+lures: 
+
+== 99 | allanimals | Name an animal that starts with S
+1-3: seal, snowy owl, snake
+4-10: shark, sheep, sled dog, stoat, snow goose, sea lion, sea otter
+11-30: spider, seagull, sperm whale, squirrel, Samoyed, sloth, swan, skunk, starfish, seahorse, squid, shrimp, snail, scorpion, sparrow, stingray, salmon, swordfish, snow leopard, Stegosaurus
+at 70: 49
+gems: Saiga, snow petrel
+lures: siredon, scaly anteater, short tailed wallaby
+
+== 100 | allanimals | Name an animal that starts with T
+1-3: tiger, turtle, turkey
+4-10: tortoise, toad, toucan, tasmanian devil, tuna, tapir, Tyrannosaurus Rex
+11-30: Triceratops, termite, tick, tarantula, tadpole, Tabby, turkey vulture, three toed sloth, two toed sloth
+at 70: 15
+gems: tamandua
+lures: true capybara, temmincks ground pangolin
+
+== 101 | allanimals | Name an animal that starts with W
+1-3: walrus, whale, wolf
+4-10: wolverine, worm, wasp, woodpecker, wombat, wallaby, weasel
+11-30: warthog, wildebeest, whale shark, wild boar, wolf spider, woodlouse, wood pigeon
+at 70: 17
+gems: 
+lures: 
+
+== 102 | allanimals | Name an animal with three letters in its name
+1-3: dog, cat, cow
+4-10: pig, fox, owl, rat, bee, ant, bat
+11-30: hen, fly, emu, yak, eel, elk, cod, ape
+at 70: 11
+gems: Olm
+lures: 
+
+== 103 | allanimals | Name an animal with four letters in its name
+1-3: lion, seal, orca
+4-10: bear, wolf, fish, Bird, duck, frog, deer
+11-30: goat, lynx, char, crab, swan, crow, bull, pony, lamb, worm, wasp, moth, toad, hawk, kiwi, mule, tuna, mole, hare, Pug
+at 70: 22
+gems: 
+lures: 
+
+== 109 | fruits | Name a fruit
+1-3: apple, banana, orange
+4-10: strawberry, grape, watermelon, pineapple, mango, pear, peach
+11-30: cherry, blueberry, kiwi, lemon, raspberry, lime, plum, melon, grapefruit, coconut, blackberry, pomegranate, apricot, papaya, passion fruit, nectarine, tangerine, fig, cranberry, clementine
+at 70: 41
+gems: cloudberry, medlar, jabuticaba, salak, feijoa, buddhas hand, miracle fruit, finger lime
+lures: dragon fruit, lychee, starfruit, jackfruit, durian, kumquat, tomato, avocado
+
+== 116 | desserts | Name a dessert
+1-3: cake, cookie, ice cream
+4-10: donut, birthday cake, cheesecake, chocolate, brownies, brownie, pie
+11-30: cupcake, pudding, cookies, apple pie, fruit salad, ice cream sandwich, 99 flake, flapjack, chocolate cake, mince pie, ice cream cone, lemon drizzle cake, chocolate fudge cake, shortcake, swiss roll, banoffee pie, tiramisu, strawberries and cream, christmas pudding, cake pop
+at 70: 481
+gems: 
+lures: 
+
+== 120 | fastfood | Name a fast food chain
+1-3: mcdonalds, burger king, subway
+4-10: taco bell, chick fil a, wendys, kfc, starbucks, pizza hut, dominos
+11-30: chipotle, popeyes, in n out, sonic, dunkin, panda express, dairy queen, five guys, arbys, panera, tgi fridays, hardees, raising canes, culvers, texas roadhouse, pizza express, dutch bros, crumbl, daves hot chicken, wawa, din tai fung, al baik
+at 70: 444
+gems: 
+lures: 
+
+== 122 | italian | Name an Italian dish
+1-3: pizza, pasta, lasagna
+4-10: spaghetti, risotto, tiramisu, ravioli, calzone, fettuccine alfredo, gelato
+11-30: gnocchi, carbonara, bruschetta, bolognese, minestrone, cannoli, pesto, prosciutto, focaccia, panna cotta, chicken parmesan, antipasto, caprese, nutella, meatballs, espresso, salami, cacio e pepe, cappuccino, olive oil
+at 70: 84
+gems: 
+lures: 
+
+== 124 | asianfood | Name an Asian dish
+1-3: sushi, ramen, fried rice
+4-10: curry, dumplings, pad thai, noodles, pho, orange chicken, teriyaki
+11-30: spring rolls, egg rolls, kimchi, chow mein, miso soup, dim sum, kung pao chicken, peking duck, wonton soup, sweet and sour chicken, edamame, sashimi, general tso's chicken, beef and broccoli, tempura, udon, gyoza, bibimbap, bulgogi, okonomiyaki
+at 70: 101
+gems: 
+lures: 
+
+== 129 | fruits | Name a tropical fruit
+1-3: pineapple, mango, banana
+4-10: coconut, papaya, passion fruit, kiwi, guava, dragon fruit, lychee
+11-30: plantain, starfruit, jackfruit, durian, acai, breadfruit, rambutan, mangosteen, soursop, cherimoya, longan
+at 70: 0
+gems: 
+lures: 
+
+== 137 | desserts | Name a kind of cake
+1-3: cake, birthday cake, cheesecake
+4-10: brownie, cupcake, chocolate cake, lemon drizzle cake, chocolate fudge cake, shortcake, tiramisu
+11-30: carrot cake, red velvet cake, cornflake cake, mooncake, jaffa cake, wedding cake, dirt cake, ice cream cake, pancake, fruitcake, coffee cake, icebox cake, pound cake, pavlova, napoleon cake, sponge cake, bundt cake, angel food cake, texas sheet cake, lava cake
+at 70: 41
+gems: 
+lures: 
+
+== 138 | ~138 | Name a condiment or sauce
+1-3: ketchup, mayo, mustard
+4-10: ranch, soy sauce, bbq sauce, hot sauce, sriracha, salsa, relish
+11-30: vinegar, worcestershire, hummus, guacamole, honey mustard, pesto, olive oil, tartar sauce, teriyaki, jam, butter, honey, mole, hp sauce, peanut butter, yogurt, pickle, mint sauce, plum sauce, lemon juice
+at 70: 101
+gems: 
+lures: 
+
+== 145 | desserts | Name a dessert that starts with C
+1-3: cake, cookie, cheesecake
+4-10: chocolate, cupcake, cookies, chocolate cake, chocolate fudge cake, christmas pudding, cake pop
+11-30: chocolate bar, cookie dough, choc ice, carrot cake, cobbler, chocolate truffles, cannoli, chocolate chip muffin, chocolate covered strawberries, crepe, cornflake cake, cherry bakewell, caramel corn, churro, creme brulee, custard, chocolate chip cookie, caramel, cotton candy, chocolate milkshake
+at 70: 73
+gems: 
+lures: 
+
+== 229 | superheroes | Name a superhero
+1-3: spider-man, batman, superman
+4-10: wonder woman, hulk, iron man, captain america, wolverine, flash, black widow
+11-30: black panther, thor, deadpool, green lantern, doctor strange, robin, scarlet witch, supergirl, aquaman, ant-man, captain marvel, hawkeye, vision, rogue, catwoman, jean grey, storm, daredevil, cyclops, batgirl
+at 70: 68
+gems: 
+lures: 
+
+== 231 | cartoons | Name a cartoon character
+1-3: mickey mouse, bugs bunny, spongebob
+4-10: bart simpson, homer simpson, donald duck, scooby doo, pikachu, goofy, winnie the pooh
+11-30: wile e coyote, patrick star, daffy duck, shrek, tweety, snoopy, charlie brown, minnie mouse, dora, garfield, squidward, road runner, tom, peppa pig, jerry, sylvester, bluey, peter griffin, shaggy, mario
+at 70: 96
+gems: 
+lures: 
+
+== 232 | videogames | Name a video game
+1-3: fortnite, mario, minecraft
+4-10: pac-man, call of duty, roblox, zelda, grand theft auto, pokemon, mario kart
+11-30: tetris, league of legends, halo, angry birds, sonic, super smash bros, candy crush, donkey kong, animal crossing, the sims, among us, rocket league, fifa, geometry dash, valorant, terraria, five nights at freddys, portal, world of warcraft, cuphead
+at 70: 124
+gems: 
+lures: 
+
+== 233 | gamechars | Name a video game character
+1-3: mario, sonic, pikachu
+4-10: luigi, link, princess peach, steve, zelda, kirby, bowser
+11-30: yoshi, donkey kong, ash, pac-man, knuckles, master chief, tails, toad, creeper, wario, charizard, waluigi, fox mccloud, ryu, meta knight, king dedede, tom nook, shadow, freddy fazbear, solid snake
+at 70: 132
+gems: 
+lures: 
+
+== 241 | mythgods | Name a god or goddess from mythology
+1-3: zeus, athena, apollo
+4-10: poseidon, hades, aphrodite, thor, odin, artemis, loki
+11-30: hera, ares, hermes, anubis, ra, venus, mars, jupiter, eros, mercury, neptune, persephone, dionysus, demeter, hephaestus, isis, horus, osiris, pan, hestia
+at 70: 73
+gems: 
+lures: 
+
+== 242 | mythgods | Name a Greek god or goddess
+1-3: zeus, athena, apollo
+4-10: poseidon, hades, aphrodite, artemis, hera, ares, hermes
+11-30: eros, persephone, dionysus, demeter, hephaestus, pan, hestia, nike, atlas, gaia, prometheus, cronus, the muses, thanatos, eos, nemesis, iris, hypnos, morpheus, uranus
+at 70: 9
+gems: 
+lures: 
+
+== 252 | videogames | Name a video game that starts with S
+1-3: sonic, super smash bros, the sims
+4-10: stardew valley, space invaders, street fighter, subway surfers, skyrim, spider-man, super mario 64
+11-30: sonic adventure, subnautica, street fighter 2, the stanley parable, sekiro, sly cooper, splatoon 3, slither io, simcity, starcraft, solitaire, silent hill, splatoon, spyro
+at 70: 3
+gems: 
+lures: 
+
+== 263 | diseases | Name an illness or disease
+1-3: cold, flu, covid
+4-10: cancer, measles, chickenpox, diabetes, asthma, plague, pneumonia
+11-30: tuberculosis, malaria, smallpox, polio, mumps, strep throat, stroke, rabies, arthritis, shingles, migraine, parkinsons, leukemia, alzheimers, pink eye, norovirus, tetanus, scurvy, bronchitis, cholera
+at 70: 80
+gems: 
+lures: 
+
+== 264 | units | Name a unit of measurement
+1-3: meter, pound, inch
+4-10: mile, foot, kilogram, liter, gram, second, ton
+11-30: gallon, kilometer, hour, minute, yard, ounce, centimeter, cup, millimeter, acre, fahrenheit, light year, calorie, celsius, watt, amp, byte, volt, pint, kelvin
+at 70: 79
+gems: 
+lures: 
+
+== 265 | scientists | Name a famous scientist
+1-3: albert einstein, isaac newton, charles darwin
+4-10: marie curie, thomas edison, nikola tesla, stephen hawking, galileo, robert oppenheimer, louis pasteur
+11-30: copernicus, archimedes, gregor mendel, aristotle, alan turing, alexander graham bell, leonardo da vinci, dmitri mendeleev, pythagoras, george washington carver, katherine johnson, alfred nobel, euclid, ivan pavlov, carl sagan, alexander fleming, neil degrasse tyson, edwin hubble, james clerk maxwell, michael faraday
+at 70: 81
+gems: 
+lures: 
+
+== 281 | nfl | Name an NFL team
+1-3: cowboys, chiefs, patriots
+4-10: eagles, packers, 49ers, steelers, bears, raiders, giants
+11-30: dolphins, bills, lions, ravens, jets, seahawks, broncos, rams, bengals, buccaneers, vikings, chargers, saints, browns, falcons, commanders, cardinals, colts, texans, panthers
+at 70: 2
+gems: Houston Oilers, Decatur Staleys, Canton Bulldogs, Akron Pros, Portsmouth Spartans, Frankford Yellow Jackets, Providence Steam Roller, Phil-Pitt Steagles
+lures: 
+
+== 282 | nba | Name an NBA team
+1-3: lakers, warriors, celtics
+4-10: bulls, heat, knicks, cavaliers, mavericks, nets, spurs
+11-30: thunder, bucks, 76ers, rockets, suns, clippers, nuggets, raptors, timberwolves, hawks, magic, pistons, pacers, grizzlies, kings, jazz, trail blazers, hornets, pelicans, wizards
+at 70: 0
+gems: Washington Bullets, Buffalo Braves, Syracuse Nationals, Charlotte Bobcats, Cincinnati Royals, Toronto Huskies
+lures: Seattle SuperSonics
+
+== 283 | mlb | Name a Major League Baseball team
+1-3: yankees, dodgers, red sox
+4-10: cubs, mets, braves, giants, astros, phillies, cardinals
+11-30: blue jays, white sox, padres, mariners, angels, tigers, orioles, rangers, pirates, guardians, athletics, twins, royals, reds, brewers, nationals, rockies, diamondbacks, rays, marlins
+at 70: 1
+gems: Washington Senators, St. Louis Browns, Seattle Pilots, New York Highlanders, Cleveland Spiders, Kansas City Monarchs, Homestead Grays
+lures: 
+
+== 284 | nhl | Name an NHL team
+1-3: bruins, rangers, maple leafs
+4-10: penguins, blackhawks, red wings, canadiens, oilers, golden knights, flyers
+11-30: capitals, panthers, lightning, avalanche, kings, ducks, kraken, sharks, devils, stars, islanders, blues, canucks, wild, flames, jets, senators, sabres, predators, hurricanes
+at 70: 4
+gems: Quebec Nordiques, Minnesota North Stars, Atlanta Thrashers, California Golden Seals, Montreal Maroons, Kansas City Scouts
+lures: 
+
+== 285 | soccerclubs | Name a soccer club
+1-3: real madrid, barcelona, manchester united
+4-10: liverpool, inter miami, manchester city, chelsea, arsenal, psg, bayern munich
+11-30: juventus, galaxy, ac milan, tottenham, al nassr, club america, atletico madrid, inter milan, borussia dortmund, chivas, newcastle, ajax, aston villa, napoli, lafc, celtic, everton, west ham, atlanta united, benfica
+at 70: 194
+gems: sheriff tiraspol, Bodø/Glimt, St. Pauli, union berlin, accrington stanley, forest green rovers, Newell's Old Boys, New York Cosmos
+lures: wrexham
+
+== 286 | olympicsummer | Name a Summer Olympic sport
+1-3: swimming, gymnastics, track and field
+4-10: basketball, soccer, volleyball, tennis, diving, boxing, wrestling
+11-30: beach volleyball, fencing, archery, golf, cycling, baseball, rowing, water polo, weightlifting, skateboarding, rugby sevens, surfing, table tennis, badminton, equestrian, judo, field hockey, softball, sailing, marathon
+at 70: 30
+gems: Tug of war, Polo, Croquet, Race walking, Steeplechase, Kitesurfing, modern pentathlon, Dressage
+lures: breaking, artistic swimming, trampoline
+
+== 287 | olympicwinter | Name a Winter Olympic sport or event
+1-3: ice hockey, skiing, figure skating
+4-10: snowboarding, curling, bobsled, speed skating, luge, ski jumping, skeleton
+11-30: cross country skiing, downhill, halfpipe, slalom, ice dancing, short track, moguls, freestyle skiing, sledding, nordic combined, giant slalom, super-G, aerials, snowboard cross, pairs skating, slopestyle, big air, ski cross
+at 70: 0
+gems: Military patrol, ski mountaineering, monobob, Ski ballet
+lures: biathlon
+
+== 288 | equipment | Name a piece of sports equipment
+1-3: bat, ball, basketball
+4-10: helmet, soccer ball, football, racket, hockey stick, glove, golf club
+11-30: baseball, net, cleats, tennis ball, puck, volleyball, hoop, shin guards, skateboard, golf ball, goal, pads, skates, mouthguard, skis, jersey, lacrosse stick, weights, dumbbell, jump rope
+at 70: 140
+gems: Rosin bag, Pull buoy, Bails, Pinnie, chalk, carabiner, Kickboard, Scrum cap
+lures: javelin, discus, shuttlecock, curling stone
+
+== 289 | martialarts | Name a martial art or combat sport
+1-3: karate, boxing, kung fu
+4-10: taekwondo, Jiu-jitsu, MMA (mixed martial arts), judo, wrestling, kickboxing, muay thai
+11-30: fencing, sumo, tai chi, aikido, kendo, wing chun, Professional wrestling, self defense, jeet kune do, ninjutsu, shaolin, sambo, hapkido, greco roman wrestling, Kenpo, Lucha libre, Wushu, freestyle wrestling, tang soo do, Grappling
+at 70: 7
+gems: Savate (French kickboxing), pankration, kalaripayattu, Lethwei (Burmese boxing), Kyudo (Japanese archery), silat, Chess boxing, Oil wrestling
+lures: krav maga, capoeira
+
+== 290 | athletes | Name a famous athlete
+1-3: michael jordan, lebron james, cristiano ronaldo
+4-10: serena williams, tom brady, lionel messi, muhammad ali, usain bolt, tiger woods, stephen curry
+11-30: babe ruth, michael phelps, kobe bryant, simone biles, david beckham, wayne gretzky, shaquille oneal, patrick mahomes, roger federer, rafael nadal, pele, kylian mbappe, shohei ohtani, caitlin clark, neymar, mike tyson, tony hawk, diego maradona, novak djokovic, erling haaland
+at 70: 112
+gems: 
+lures: 
+
+== 291 | bballterms | Name a basketball word
+1-3: dunk, three pointer, layup
+4-10: free throw, dribble, Hoop (basket, rim), rebound, foul, alley oop, travel
+11-30: assist, swish, airball, Net, court, block, steal, crossover, jump shot, buzzer beater, double dribble, Ball, point guard, brick, backboard, NBA, shot clock, timeout, center, Shot
+at 70: 116
+gems: Charity stripe, Hack a Shaq, Box and one, Sky hook, Cinderella, Quadruple double, Garbage time, Cherry picking
+lures: 
+
+== 292 | baseballterms | Name a baseball word
+1-3: home run, strike, bat
+4-10: pitcher, base, catcher, ball, strikeout, out, inning
+11-30: glove, Hit, grand slam, Pitch, batter, home plate, Run, shortstop, fastball, curveball, foul ball, umpire, Baseball, dugout, bunt, steal, walk, mound, World Series, bullpen
+at 70: 144
+gems: can of corn, Golden sombrero, Chin music, Mendoza line, Immaculate inning, Ducks on the pond, Around the horn, Fungo
+lures: knuckleball, balk
+
+== 297 | athletes | Name a famous basketball player
+1-3: michael jordan, lebron james, stephen curry
+4-10: kobe bryant, shaquille oneal, caitlin clark, victor wembanyama, nikola jokic, magic johnson, luka doncic
+11-30: larry bird, kevin durant, kareem abdul jabbar, giannis antetokounmpo, wilt chamberlain, derrick rose, yao ming, scottie pippen, manu ginobili, bill russell, zion williamson, tim duncan, jayson tatum, ja morant, hakeem olajuwon, dirk nowitzki, chris paul, anthony davis, dennis rodman, allen iverson
+at 70: 3
+gems: 
+lures: 
+
+== 302 | clothing | Name a piece of clothing
+1-3: shirt, pants, socks
+4-10: jeans, hoodie, dress, hat, shoes, jacket, sweater
+11-30: shorts, skirt, coat, underwear, scarf, gloves, sweatpants, leggings, tie, belt, boots, pajamas, beanie, Sneakers, tank top, vest, bra, blouse, suit, cap
+at 70: 195
+gems: Spats, Deerstalker, Jodhpurs, Galoshes, Sou'wester, Doublet, Bearskin, Fascinator
+lures: poncho, kimono, kilt, tutu, toga, lederhosen, Cummerbund, Sombrero
+
+== 304 | kitchen | Name something you find in a kitchen
+1-3: cup, plate, spoon
+4-10: pot, pan, bowl, knife, fork, oven, fridge
+11-30: stove, toaster, microwave, blender, spatula, glass, dishwasher, mug, kettle, can opener, coffee maker, colander, cutting board, rolling pin, grater, measuring cup, oven mitt, whisk, tongs, air fryer
+at 70: 87
+gems: 
+lures: 
+
+== 306 | jobs | Name a job
+1-3: teacher, doctor, nurse
+4-10: firefighter, police officer, lawyer, dentist, chef, engineer, farmer
+11-30: pilot, actor, soldier, programmer, astronaut, veterinarian, singer, carpenter, writer, artist, architect, scientist, mechanic, accountant, plumber, librarian, waiter, baker, electrician, mail carrier
+at 70: 121
+gems: 
+lures: 
+
+== 310 | vehicles | Name a vehicle
+1-3: car, truck, bus
+4-10: motorcycle, bicycle, airplane, train, van, boat, helicopter
+11-30: suv, jeep, tractor, ship, scooter, taxi, pickup truck, ambulance, fire truck, minivan, tank, skateboard, Sedan, rocket, semi, police car, jet, golf cart, go kart, moped
+at 70: 163
+gems: Funicular, Hydrofoil, penny farthing, galleon, Trireme, Snowcat, Maglev, Ironclad
+lures: submarine, hot air balloon, blimp, hovercraft, segway, unicycle, rickshaw, zamboni
+dropped: elevator, escalator
+
+== 312 | holidays | Name a holiday
+1-3: christmas, halloween, easter
+4-10: valentines day, new years, thanksgiving, fourth of july, mothers day, st patricks day, lunar new year
+11-30: fathers day, hanukkah, mardi gras, april fools day, ramadan, labor day, diwali, passover, memorial day, groundhog day, kwanzaa, earth day, cinco de mayo, eid, day of the dead, martin luther king day, christmas eve, rosh hashanah, good friday, veterans day
+at 70: 72
+gems: 
+lures: 
+
+== 317 | boynames | Name a boy's name
+1-3: john, james, michael
+4-10: jack, david, william, liam, noah, jacob, matthew
+11-30: daniel, joseph, ethan, robert, thomas, ryan, benjamin, alexander, christopher, joshua, tyler, samuel, andrew, max, oliver, lucas, henry, anthony, luke, adam
+at 70: 463
+gems: Ignatius, Lysander, Barnaby, Horatio, Ichabod, Leopold, Thelonious, Caspian
+lures: Bartholomew, Archibald, Ebenezer, Reginald
+
+== 318 | girlnames | Name a girl's name
+1-3: Emma, Olivia, Sarah
+4-10: Emily, Sophia, Isabella, Ava, Jessica, Mia, Lily
+11-30: Hannah, Grace, Chloe, Abigail, Elizabeth, Anna, Ashley, Madison, Mary, Charlotte, Rachel, Lucy, Ella, Katherine, Amelia, Sofia, Samantha, Jennifer, Taylor, Karen
+at 70: 441
+gems: Henrietta, Philippa, Rosalind, Cordelia, Wilhelmina, Clementine, Beatrix, Lorelei
+lures: Ophelia, Persephone, Bertha, Ethel, Gertrude, Hermione, Mildred
+
+== 320 | buildings | Name a kind of building
+1-3: house, skyscraper, school
+4-10: hospital, apartment, church, Office building, library, restaurant, store
+11-30: bank, museum, hotel, castle, barn, mall, factory, warehouse, stadium, tower, fire station, police station, gym, supermarket, mansion, post office, airport, cabin, movie theater, prison
+at 70: 151
+gems: longhouse, Ziggurat, Dovecote, Caravanserai, Oast house, Orangery, Sod house, Quonset hut
+lures: lighthouse, igloo, windmill, treehouse, pagoda, yurt
+
+== 321 | stores | Name a kind of shop or store
+1-3: grocery store, pharmacy, bakery
+4-10: bookstore, toy store, gas station, coffee shop, flower shop, pet store, candy store
+11-30: shoe store, department store, hardware store, convenience store, thrift store, clothing store, mall, butcher, barber shop, hair salon, ice cream shop, dry cleaner, gift shop, deli, furniture store, jewelry store, antique shop, flea market, boutique, farmers market
+at 70: 70
+gems: 
+lures: 
+
+== 326 | jobs | Name a job that starts with P
+1-3: police officer, pilot, programmer
+4-10: plumber, principal, psychologist, professor, pharmacist, politician, photographer
+11-30: paramedic, painter, president, priest, publisher, physicist, potter, park ranger, producer, personal trainer, physical therapist
+at 70: 6
+gems: 
+lures: 
+
+== 327 | boynames | Name a boy's name that starts with J
+1-3: john, james, jack
+4-10: jacob, joseph, joshua, jason, jonathan, justin, jordan
+11-30: jackson, Jeremy, Jesse, jayden, jose, juan, julian, Jeffrey, jaxon, Jesus, Jared, josiah, Jerry, Joel, jude, Jasper, jamal, Javier, Jonah, Jeremiah
+at 70: 20
+gems: Jethro, Jedidiah, Jarvis, Jabari, Joachim, Jurgen
+lures: 
+
+== 328 | girlnames | Name a girl's name that starts with A
+1-3: Ava, Abigail, Anna
+4-10: Amelia, Ashley, Alice, Amy, Avery, Abby, Aria
+11-30: Alexis, Amanda, Addison, Allison, Audrey, Alexa, Alyssa, Angela, Ariana, Andrea, Amber, Annabelle, Aubrey, Aurora, Alexandra, April, Anne, Athena, Autumn, Annie
+at 70: 52
+gems: Ariadne, Araminta, Augusta, Aurelia, Apollonia, Azalea, Antigone
+lures: Agatha, Aphrodite
+
+== 329 | vehicles | Name a vehicle that starts with S
+1-3: scooter, submarine, ship
+4-10: skateboard, school bus, suv, spaceship, sled, sailboat, semi
+11-30: snowmobile, Sedan, Sports car, speedboat, subway, stroller, steamboat, station wagon, snowplow, streetcar, seaplane, steam train, Stagecoach, squad car, skates, stretch limo, Steamroller, Supercar, Stock car, Sailing ship
+at 70: 26
+gems: Schooner, Sampan, Snowcat, Submersible, Sedan chair, Sulky, Sloop
+lures: segway
+
+== 332 | cities_india | Name a city in India
+1-3: Delhi, Mumbai, Kolkata
+4-10: Bangalore, Chennai, Hyderabad, Agra, Jaipur, Varanasi, Pune
+11-30: Ahmedabad, Lucknow, Amritsar, Kochi, Darjeeling, Surat, Chandigarh, Udaipur, Srinagar, Bhopal, Mysore, Jodhpur, Shimla, Patna, Nagpur, Kanpur, Indore, Pondicherry, Rishikesh, Coimbatore
+at 70: 54
+gems: Khajuraho, Munnar, Port Blair, Kohima, Nainital, Kanyakumari, Bodh Gaya, Ujjain
+lures: 
+
+== 333 | cities_china | Name a city in China
+1-3: Beijing, Shanghai, Hong Kong
+4-10: Wuhan, Shenzhen, Guangzhou, Chengdu, Xi'an, Macau, Nanjing
+11-30: Chongqing, Tianjin, Hangzhou, Suzhou, Qingdao, Kunming, Guilin, Xiamen, Dalian, Shenyang, Zhengzhou, Changsha, Urumqi, Ningbo, Fuzhou, Dongguan, Jinan, Changchun, Sanya, Foshan
+at 70: 26
+gems: Dunhuang, Turpan, Pingyao, Jingdezhen, Qufu, Zhangjiajie, Shigatse, Shangri-La
+lures: Harbin, Lhasa
+
+== 334 | cities_japan | Name a city in Japan
+1-3: Tokyo, Kyoto, Osaka
+4-10: Hiroshima, Okinawa City, Nagasaki, Kobe, Yokohama, Sapporo, Nagoya
+11-30: Fukushima, Kawasaki, Fukuoka, Nara, Sendai, Saitama, Yokosuka, Nagano, Chiba, Shibuya, Kamakura, Naha, Akita, Hakone, Shinjuku, Nikko, Kanazawa, Himeji, Kagoshima, Kumamoto
+at 70: 46
+gems: Naruto, Obama, Uji, Wakkanai, Abashiri, Noboribetsu, Ishigaki, Kurashiki
+lures: Toyota, Fuji
+
+== 335 | cities_seasia | Name a city in Southeast Asia
+1-3: Bangkok, Singapore, Manila
+4-10: Hanoi, Ho Chi Minh City, Jakarta, Kuala Lumpur, Denpasar, Phuket, Phnom Penh
+11-30: Chiang Mai, Cebu, Yangon, Da Nang, Siem Reap, Pattaya, Quezon City, Davao, Mandalay, Penang, Hue, Hoi An, Nha Trang, Krabi, Luang Prabang, Makati, Malacca, Surabaya, Haiphong, Yogyakarta
+at 70: 51
+gems: Dien Bien Phu, Kanchanaburi, Sukhothai, Banda Aceh, Kampot, Vigan, Kuching, Mawlamyine
+lures: Vientiane, Naypyidaw, Bandar Seri Begawan
+
+== 336 | cities_mideast | Name a city in the Middle East
+1-3: Dubai, Jerusalem, Baghdad
+4-10: Tehran, Gaza, Cairo, Mecca, Abu Dhabi, Tel Aviv, Istanbul
+11-30: Riyadh, Doha, Damascus, Beirut, Kuwait City, Amman, Medina, Bethlehem, Jeddah, Ankara, Aleppo, Mosul, Sharjah, Alexandria, Basra, Rafah, Nazareth, Haifa, Isfahan, Jericho
+at 70: 44
+gems: Batman, Byblos, Tyre, Acre, Tarsus, Samarra, Baalbek, Mocha
+lures: Muscat, Manama, Sanaa, Petra
+
+== 337 | cities_germany | Name a city in Germany
+1-3: Berlin, Munich, Frankfurt
+4-10: Hamburg, Cologne, Dortmund, Stuttgart, Düsseldorf, Dresden, Nuremberg
+11-30: Leipzig, Bonn, Hanover, Heidelberg, Bremen, Leverkusen, Wolfsburg, Essen, Potsdam, Mainz, Freiburg, Aachen, Augsburg, Kaiserslautern, Gelsenkirchen, Mannheim, Karlsruhe, Baden-Baden, Mönchengladbach, Ramstein
+at 70: 70
+gems: Hamelin, Wittenberg, Worms, Colditz, Meissen, Remagen, Bayreuth, Jena
+lures: 
+
+== 338 | cities_france | Name a city in France
+1-3: Paris, Marseille, Lyon
+4-10: Nice, Bordeaux, Cannes, Toulouse, Versailles, Strasbourg, Lille
+11-30: Nantes, Montpellier, Saint-Tropez, Calais, Avignon, Reims, Le Havre, Dunkirk, Grenoble, Toulon, Orléans, Rouen, Rennes, Chamonix, Lourdes, Caen, Aix-en-Provence, Carcassonne, Le Mans, Cherbourg
+at 70: 64
+gems: Giverny, Carnac, Rocamadour, Domrémy-la-Pucelle, Chantilly, Roquefort-sur-Soulzon, Azincourt, Aigues-Mortes
+lures: Dijon
+
+== 339 | cities_spain | Name a city in Spain
+1-3: Madrid, Barcelona, Seville
+4-10: Valencia, Granada, Malaga, Ibiza, Toledo, Pamplona, Bilbao
+11-30: Cordoba, Zaragoza, San Sebastian, Marbella, Salamanca, Palma, Alicante, Cadiz, Santiago de Compostela, Segovia, Benidorm, Murcia, Girona, Santander, Guernica, Cartagena, Las Palmas, Villarreal, Valladolid, Vigo
+at 70: 49
+gems: Ceuta, Melilla, Figueres, Tarifa, Mahon, Buñol, Tordesillas, Aranjuez
+lures: 
+
+== 340 | cities_nordic | Name a city in Scandinavia or the Nordic countries
+1-3: Stockholm, Oslo, Copenhagen
+4-10: Helsinki, Reykjavik, Bergen, Gothenburg, Malmö, Trondheim, Tromsø
+11-30: Uppsala, Aarhus, Lillehammer, Rovaniemi, Stavanger, Odense, Turku, Vík, Geiranger, Lund, Kiruna, Akureyri, Keflavik, Billund, Tórshavn, Roskilde, Bodø, Helsingør, Narvik, Ålesund
+at 70: 22
+gems: Nokia, Longyearbyen, Hammerfest, Mariehamn, Visby, Húsavík, Gävle, Ystad
+lures: Nuuk
+
+== 341 | cities_benelux | Name a city in the Netherlands, Belgium or Luxembourg
+1-3: Amsterdam, Brussels, Rotterdam
+4-10: Luxembourg, The Hague, Antwerp, Bruges, Utrecht, Ghent, Eindhoven
+11-30: Maastricht, Groningen, Haarlem, Leiden, Delft, Liege, Arnhem, Ypres, Leuven, Nijmegen, Edam, Tilburg, Breda, Bastogne, Volendam, Ostend, Spa, Zandvoort, Giethoorn, Alkmaar
+at 70: 27
+gems: Dinant, Vianden, Esch-sur-Alzette, Schengen, Vlissingen, Breukelen, Baarle-Nassau, Assen
+lures: Waterloo, Gouda
+
+== 342 | cities_alpine | Name a city or town in Switzerland or Austria
+1-3: Vienna, Zurich, Geneva
+4-10: Salzburg, Bern, Innsbruck, Basel, Lucerne, Zermatt, Lausanne
+11-30: Graz, Interlaken, St. Moritz, Davos, Lugano, Linz, Kitzbühel, Montreux, Grindelwald, Locarno, St. Gallen, Gstaad, Zug, Verbier, St. Anton, Lauterbrunnen, Zell am See, Wengen, Mayrhofen, Ischgl
+at 70: 46
+gems: Meiringen, Altdorf, Gruyères, Nyon, Mondsee, Dürnstein, Schwyz, Spielberg
+lures: Hallstatt
+
+== 343 | cities_easteurope | Name a city in Eastern Europe
+1-3: Moscow, Prague, Kyiv
+4-10: Warsaw, Budapest, St Petersburg, Bucharest, Krakow, Belgrade, Sofia
+11-30: Minsk, Zagreb, Dubrovnik, Sarajevo, Bratislava, Riga, Odesa, Vilnius, Tallinn, Gdansk, Kharkiv, Volgograd, Lviv, Split, Mariupol, Tirana, Donetsk, Skopje, Sochi, Podgorica
+at 70: 51
+gems: Torun, Ceske Budejovice, Sighisoara, Kutna Hora, Veliko Tarnovo, Trakai, Piran, Berat
+lures: Ljubljana, Chernobyl, Chisinau
+
+== 344 | cities_ireland | Name a city or town in Ireland (north or south)
+1-3: Dublin, Belfast, Cork
+4-10: Galway, Limerick, Derry, Kilkenny, Waterford, Tipperary, Killarney
+11-30: Donegal, Sligo, Wexford, Kildare, Blarney, Dingle, Armagh, Shannon, Kinsale, Wicklow, Cobh, Tralee, Drogheda, Dundalk, Athlone, Bangor, Lisburn, Newry, Ennis, Howth
+at 70: 54
+gems: Athenry, Skibbereen, Lisdoonvarna, Bushmills, Clonakilty, Youghal, Carrick-on-Shannon, Ballybunion
+lures: 
+
+== 345 | cities_africa | Name a city in Africa
+1-3: Cairo, Cape Town, Johannesburg
+4-10: Nairobi, Lagos, Casablanca, Marrakech, Alexandria, Addis Ababa, Accra
+11-30: Tripoli, Kinshasa, Mogadishu, Dakar, Tunis, Algiers, Durban, Pretoria, Khartoum, Abuja, Giza, Dar es Salaam, Kampala, Zanzibar, Luxor, Benghazi, Kigali, Rabat, Tangier, Harare
+at 70: 39
+gems: Nouakchott, N'Djamena, Yamoussoukro, Bujumbura, Lalibela, Chefchaouen, Tobruk, Pietermaritzburg
+lures: Timbuktu, Antananarivo, Ouagadougou
+
+== 346 | cities_southamerica | Name a city in South America
+1-3: Rio de Janeiro, Buenos Aires, Lima
+4-10: Sao Paulo, Bogota, Santiago, Caracas, Quito, Medellin, La Paz
+11-30: Brasilia, Montevideo, Cusco, Cartagena, Cali, Asuncion, Salvador, Guayaquil, Valparaiso, Cordoba, Manaus, Barranquilla, Mendoza, Recife, Georgetown, Belo Horizonte, Santa Cruz, Maracaibo, Rosario, Paramaribo
+at 70: 62
+gems: Potosi, Iquitos, Ouro Preto, Colonia, Uyuni, Puerto Williams, Fray Bentos, Kourou
+lures: Sucre, Ushuaia
+
+== 347 | cities_brazil | Name a city in Brazil
+1-3: Rio de Janeiro, Sao Paulo, Brasilia
+4-10: Salvador, Manaus, Recife, Fortaleza, Belo Horizonte, Curitiba, Porto Alegre
+11-30: Natal, Belem, Florianopolis, Santos, Campinas, Goiania, Foz do Iguacu, Sao Luis, Maceio, Niteroi, Joao Pessoa, Ouro Preto, Paraty, Olinda, Cuiaba, Vitoria, Buzios, Campo Grande, Petropolis, Guarulhos
+at 70: 17
+gems: Blumenau, Gramado, Parintins, Bonito, Diamantina, Tiradentes, Campos do Jordão, Jericoacoara
+lures: 
+
+== 348 | cities_mexico | Name a city in Mexico
+1-3: Mexico City, Cancun, Tijuana
+4-10: Guadalajara, Cabo San Lucas, Acapulco, Monterrey, Puerto Vallarta, Ciudad Juarez, Tulum
+11-30: Cozumel, Playa del Carmen, Puebla, Mazatlan, Veracruz, Merida, Ensenada, Mexicali, Leon, Durango, Guanajuato, San Miguel de Allende, Culiacan, Rosarito, Nogales, La Paz, Zacatecas, Toluca, Matamoros, Nuevo Laredo
+at 70: 76
+gems: Taxco, Palenque, Xalapa, Patzcuaro, Cholula, Bacalar, San Cristobal de las Casas, Chicxulub
+lures: Oaxaca, Chihuahua
+
+== 349 | cities_russia | Name a city in Russia
+1-3: Moscow, St Petersburg, Vladivostok
+4-10: Volgograd, Sochi, Novosibirsk, Kazan, Yekaterinburg, Kaliningrad, Omsk
+11-30: Murmansk, Chelyabinsk, Kursk, Nizhny Novgorod, Rostov-on-Don, Irkutsk, Smolensk, Samara, Grozny, Krasnoyarsk, Novgorod, Perm, Norilsk, Belgorod, Krasnodar, Ufa, Arkhangelsk, Tula, Voronezh, Magadan
+at 70: 66
+gems: Suzdal, Vorkuta, Petropavlovsk-Kamchatsky, Ulan-Ude, Derbent, Kyzyl, Anadyr, Elista
+lures: Yakutsk
+
+== 350 | cities_nz | Name a city or town in New Zealand
+1-3: Auckland, Wellington, Christchurch
+4-10: Queenstown, Rotorua, Dunedin, Hamilton, Nelson, Napier, Tauranga
+11-30: Invercargill, Taupo, Palmerston North, Wanaka, New Plymouth, Whangarei, Kaikoura, Matamata, Gisborne, Hastings, Picton, Blenheim, Timaru, Whanganui, Greymouth, Lower Hutt, Te Anau, Oamaru, Cambridge, Franz Josef
+at 70: 24
+gems: Waitomo, Akaroa, Hokitika, Tekapo, Raglan, Bluff, Russell, Arrowtown
+lures: 
+
+== 351 | island_countries | Name a country that is an island or a group of islands
+1-3: Japan, Jamaica, Cuba
+4-10: Iceland, Madagascar, Philippines, United Kingdom, New Zealand, Australia, Ireland
+11-30: Indonesia, Bahamas, Haiti, Fiji, Sri Lanka, Dominican Republic, Taiwan, Singapore, Maldives, Malta, Cyprus, Barbados, Trinidad and Tobago, Papua New Guinea, Samoa, Tonga, Seychelles, Mauritius, Saint Lucia, Antigua and Barbuda
+at 70: 7
+gems: Comoros, São Tomé and Príncipe, Bahrain
+lures: Nauru, Tuvalu
+
+== 352 | monarchies | Name a country that has a king, queen, emperor or prince
+1-3: united kingdom, japan, spain
+4-10: saudi arabia, sweden, denmark, monaco, norway, netherlands, thailand
+11-30: canada, belgium, jordan, australia, morocco, united arab emirates, qatar, luxembourg, new zealand, kuwait, bhutan, brunei, tonga, jamaica, bahrain, oman, malaysia, cambodia, vatican city, andorra
+at 70: 3
+gems: lesotho, eswatini, tuvalu
+lures: liechtenstein
+
+== 353 | equator_tropics | Name a country crossed by the Equator or one of the Tropics
+1-3: brazil, ecuador, kenya
+4-10: mexico, australia, indonesia, colombia, india, DR Congo, egypt
+11-30: south africa, uganda, argentina, chile, china, somalia, saudi arabia, bahamas, gabon, maldives, libya, paraguay, algeria, namibia, republic of the congo, botswana, mozambique, taiwan, bangladesh, myanmar
+at 70: 3
+gems: sao tome and principe, kiribati, mauritania
+lures: madagascar
+
+== 354 | commonwealth | Name a country in the Commonwealth of Nations
+1-3: canada, australia, india
+4-10: united kingdom, new zealand, south africa, jamaica, nigeria, kenya, pakistan
+11-30: singapore, ghana, malaysia, bahamas, sri lanka, barbados, bangladesh, fiji, trinidad and tobago, uganda, malta, tanzania, cyprus, zambia, belize, rwanda, botswana, papua new guinea, guyana, mozambique
+at 70: 15
+gems: brunei, vanuatu, lesotho, togo
+lures: 
+
+== 355 | arabic_countries | Name a country where Arabic is an official language
+1-3: saudi arabia, egypt, united arab emirates
+4-10: iraq, qatar, syria, jordan, morocco, lebanon, kuwait
+11-30: yemen, libya, oman, algeria, tunisia, Palestine, bahrain, sudan, djibouti
+at 70: 0
+gems: comoros, chad, mauritania
+lures: 
+
+== 356 | euro_countries | Name a country where people pay in euros
+1-3: france, germany, italy
+4-10: spain, ireland, greece, portugal, netherlands, belgium, austria
+11-30: finland, malta, croatia, cyprus, estonia, slovakia, slovenia, lithuania, latvia
+at 70: 0
+gems: montenegro, kosovo, san marino
+lures: luxembourg, monaco, vatican city
+
+== 357 | dollar_countries | Name a country whose money is called the dollar
+1-3: united states, canada, australia
+4-10: new zealand, jamaica, singapore, bahamas, fiji, taiwan, belize
+11-30: barbados, trinidad and tobago, ecuador, liberia, panama, el salvador, guyana, namibia, saint lucia, brunei, grenada, suriname, antigua and barbuda, solomon islands, saint kitts and nevis, saint vincent and the grenadines
+at 70: 0
+gems: tuvalu, nauru, kiribati
+lures: zimbabwe
+
+== 358 | left_driving | Name a country where cars drive on the left
+1-3: united kingdom, australia, japan
+4-10: india, ireland, new zealand, south africa, thailand, jamaica, singapore
+11-30: kenya, pakistan, malaysia, bahamas, indonesia, sri lanka, malta, bangladesh, cyprus, fiji, nepal, barbados, zimbabwe, trinidad and tobago, uganda, tanzania, botswana, zambia, namibia, maldives
+at 70: 13
+gems: suriname, samoa, bhutan
+lures: 
+
+== 359 | borders_russia_china | Name a country that shares a land border with Russia or China
+1-3: mongolia, ukraine, india
+4-10: north korea, kazakhstan, china, russia, finland, vietnam, nepal
+11-30: pakistan, poland, belarus, afghanistan, norway, georgia, laos, myanmar, estonia, latvia, lithuania
+at 70: 0
+gems: bhutan, kyrgyzstan, tajikistan
+lures: 
+
+== 360 | med_coast | Name a country with a coast on the Mediterranean Sea
+1-3: italy, greece, spain
+4-10: france, egypt, turkey, morocco, croatia, israel, malta
+11-30: cyprus, libya, tunisia, algeria, lebanon, monaco, syria, albania
+at 70: 0
+gems: bosnia and herzegovina, slovenia, montenegro
+lures: 
+
+== 361 | mena | Name a country in the Middle East or North Africa
+1-3: egypt, saudi arabia, iran
+4-10: israel, iraq, united arab emirates, syria, turkey, morocco, qatar
+11-30: jordan, libya, kuwait, lebanon, Palestine, yemen, algeria, tunisia, oman
+at 70: 0
+gems: cyprus, sudan, bahrain
+lures: 
+
+== 362 | central_caribbean | Name a country in Central America or the Caribbean
+1-3: cuba, jamaica, costa rica
+4-10: panama, dominican republic, haiti, bahamas, guatemala, honduras, el salvador
+11-30: nicaragua, belize, barbados, trinidad and tobago, Aruba, saint lucia, grenada, antigua and barbuda
+at 70: 0
+gems: saint kitts and nevis, saint vincent and the grenadines
+lures: 
+
+== 363 | ex_ussr_yugoslavia | Name a country that was once part of the USSR or Yugoslavia
+1-3: russia, ukraine, serbia
+4-10: croatia, belarus, kazakhstan, georgia, bosnia and herzegovina, lithuania, estonia
+11-30: latvia, slovenia, uzbekistan, armenia, azerbaijan, kosovo, north macedonia, moldova
+at 70: 0
+gems: kyrgyzstan, tajikistan, montenegro
+lures: 
+
+== 364 | southern_hemisphere | Name a country that lies mostly south of the Equator
+1-3: australia, brazil, south africa
+4-10: new zealand, argentina, chile, peru, madagascar, fiji, bolivia
+11-30: uruguay, indonesia, zimbabwe, paraguay, ecuador, tanzania, mozambique, papua new guinea, namibia, botswana, zambia, DR Congo, angola, samoa, lesotho, rwanda, tonga, malawi, mauritius, seychelles
+at 70: 3
+gems: comoros, east timor, tuvalu
+lures: 
+
+== 365 | pop_50m | Name a country with more than 50 million people
+1-3: china, india, united states
+4-10: russia, japan, brazil, mexico, indonesia, germany, united kingdom
+11-30: pakistan, nigeria, france, bangladesh, italy, philippines, egypt, vietnam, turkey, iran, south korea, thailand, ethiopia, south africa, colombia, kenya, DR Congo
+at 70: 0
+gems: tanzania, myanmar
+lures: 
+
+== 366 | flag_stars | Name a country with a star on its flag
+1-3: united states, china, israel
+4-10: australia, turkey, vietnam, cuba, north korea, brazil, new zealand
+11-30: chile, pakistan, somalia, ghana, morocco, philippines, venezuela, panama, singapore, malaysia, liberia, honduras, syria, senegal, cameroon, jordan, ethiopia, algeria, tunisia, libya
+at 70: 24
+gems: Slovenia, tuvalu, burundi
+lures: 
+
+== 367 | flag_green | Name a country whose flag has green on it
+1-3: mexico, ireland, italy
+4-10: brazil, india, jamaica, nigeria, saudi arabia, pakistan, portugal
+11-30: south africa, iran, Palestine, bangladesh, hungary, bulgaria, bolivia, ghana, ethiopia, kenya, Wales, lebanon, algeria, senegal, cameroon, jordan, united arab emirates, libya, iraq, ivory coast
+at 70: 45
+gems: Cyprus, vanuatu, saint vincent and the grenadines
+lures: 
+
+== 368 | flag_two_colours | Name a country whose flag uses only two colours
+1-3: japan, canada, switzerland
+4-10: china, ukraine, poland, sweden, israel, turkey, greece
+11-30: denmark, finland, vietnam, England, austria, indonesia, nigeria, pakistan, monaco, singapore, saudi arabia, peru, qatar, Scotland, morocco, bangladesh, somalia, albania, georgia, tunisia
+at 70: 4
+gems: palau, tonga, kyrgyzstan
+lures: 
+
+== 369 | flag_rwb | Name a country with a red, white and blue flag
+1-3: united states, united kingdom, france
+4-10: russia, netherlands, australia, cuba, new zealand, norway, chile
+11-30: thailand, iceland, north korea, czech republic, costa rica, croatia, panama, luxembourg, serbia, taiwan, slovakia, dominican republic, liberia, slovenia, nepal
+at 70: 0
+gems: cambodia, laos, samoa
+lures: 
+
+== 370 | countries_no_a | Name a country with no letter A in its name
+1-3: mexico, egypt, greece
+4-10: peru, turkey, sweden, united kingdom, chile, belgium, fiji
+11-30: morocco, philippines, cyprus, yemen, congo, czech republic, luxembourg, kosovo, belize, niger, togo, montenegro, liechtenstein, djibouti, brunei, benin, seychelles, burundi
+at 70: 0
+gems: comoros, lesotho, Côte d'Ivoire, Timor-Leste
+lures: 
+
+== 371 | countries_6 | Name a country with exactly six letters
+1-3: canada, mexico, france
+4-10: brazil, russia, greece, sweden, turkey, norway, poland
+11-30: israel, jordan, taiwan, panama, cyprus, kuwait, monaco, uganda, serbia, rwanda, belize, kosovo, zambia, angola, latvia, bhutan, guinea
+at 70: 0
+gems: tuvalu, malawi, brunei
+lures: 
+
+== 372 | countries_7 | Name a country with exactly seven letters
+1-3: germany, England, ireland
+4-10: ukraine, jamaica, America, vietnam, denmark, finland, iceland
+11-30: belgium, austria, nigeria, morocco, hungary, croatia, romania, bahamas, Britain, ecuador, georgia, bolivia, uruguay, lebanon, Holland, albania, armenia, somalia, algeria, estonia
+at 70: 10
+gems: vanuatu, lesotho, Czechia
+lures: 
+
+== 373 | countries_8 | Name a country with exactly eight letters
+1-3: thailand, portugal, Scotland
+4-10: colombia, pakistan, malaysia, ethiopia, honduras, zimbabwe, cambodia
+11-30: mongolia, bulgaria, tanzania, sri lanka, paraguay, maldives, slovakia, slovenia, cameroon, botswana, barbados, djibouti
+at 70: 0
+gems: kiribati, eswatini, suriname
+lures: 
+
+== 374 | countries_1vowel | Name a country that uses only one vowel (like Chad or Kosovo)
+1-3: canada, japan, chad
+4-10: kosovo, sweden, greece, egypt, panama, ghana, morocco
+11-30: congo, bahamas, madagascar, fiji, malta, qatar, cyprus, yemen, togo, rwanda, kazakhstan, myanmar
+at 70: 0
+gems: seychelles, comoros, kyrgyzstan
+lures: 
+
+== 402 | uscities | Name a US city with two or more words in its name
+1-3: new york, los angeles, las vegas
+4-10: san francisco, san diego, new orleans, salt lake city, san antonio, kansas city, washington dc
+11-30: st louis, san jose, oklahoma city, santa fe, el paso, fort worth, palm springs, Beverly Hills, long beach, virginia beach, colorado springs, santa monica, baton rouge, little rock, jersey city, key west, Santa Barbara, green bay, Saint Paul, fort lauderdale
+at 70: 178
+gems: Truth or Consequences, Kitty Hawk, Sleepy Hollow, Santa Claus, Bird-in-Hand, Put-in-Bay, Harpers Ferry, Cut and Shoot
+lures: des moines, Walla Walla
+added: new york (+ nyc, newyork, ny, aebura), las vegas (+ lasvegas, vegas, campi), oklahoma city (+ oklahomacity, okc), san francisco (+ sanfrancisco, sf, franciscopolis, kapalakiko), new orleans (+ neworleans, nola, nawlins), kansas city (+ kansascity, kc, kcmo), salt lake city (+ slc, aliamanu), st louis (+ stlouis, stl), The Villages (+ villages, vilidzes), The Woodlands (+ woodlands, vudlands, udlend, vudlehnd, gountlant, udland), The Dalles (+ dalles, dals), The Colony (+ colony, koloni, kolonija)
+dropped: chicago, houston, miami, seattle, dallas, phoenix, detroit, orlando, austin, nashville, portland, minneapolis, cleveland, anchorage, charlotte, columbus, cincinnati, milwaukee, memphis, louisville, tampa, jacksonville, sacramento, oakland, raleigh, richmond, buffalo, albuquerque, tucson, omaha, boise, reno, tulsa, birmingham, charleston, savannah, fresno, mesa, providence, hartford, newark, madison, spokane, boulder, aspen, hollywood, malibu, pasadena, berkeley, cambridge, annapolis, fargo, cheyenne, helena, lincoln, topeka, jackson, montgomery, tallahassee, dover, albany, harrisburg, concord, augusta, montpelier, frankfort, springfield, lansing, bismarck, pierre, olympia, salem, scottsdale, flagstaff, sedona, galveston, laredo, chattanooga, knoxville, asheville, wilmington, pensacola, mobile, biloxi, shreveport, wichita, duluth, toledo, akron, dayton, rochester, worcester, burlington, bangor, Manchester, Riverside, Gary, Tacoma, Henderson, Columbia, Clearwater, Kalamazoo, Ogden, Queens, Huntsville, Athens, Greenville, Bakersfield, Eugene, Flint, Compton, Anaheim, Vancouver, Manhattan, Glendale, Naples, Norfolk, Yuma, Camden, Fairbanks, Bridgeport, Quincy, Burbank, The Bronx, Waco, Independence, Durham, Stockton, Amarillo, Blacksburg, Aurora, Brownsville, Arlington, Dearborn, Bellevue, Tyler, Rome, Alexandria, Edison, Oxford, Princeton, Tuscaloosa, Midland, Dublin, Plymouth, Greensboro, Lubbock, Irvine, Gainesville, Joliet, Sarasota, Billings, Melbourne, Paris, Logan, Auburn, Bethesda, Casper, Inglewood, Lawrence, Norman, Lafayette, Roswell, Erie, Abilene, Frisco, Sparks, Odessa, Garland, Cary, Sitka, Bellingham, Irving, Everett, Spartanburg, McAllen, Kingsport, Davenport, Torrance, Temecula, Tupelo, Joplin, Laramie, Chandler, Sunnyvale, Wildwood, Beaumont, Mystic, Killeen, Hialeah, Durango, Champaign, McKinney, Oxnard, Oceanside, Owensboro, Murfreesboro, Hattiesburg, Texarkana, Naperville, Nome, Ames, Pocatello, Stillwater, Kodiak, Kissimmee, Williamsburg, Orem, Muncie, Wasilla, Sheboygan, Hilo, Morgantown, Racine, Starkville, Rockford, Cody, Gulfport, Elko, Somerville, Greeley, Olathe, Nantucket, Mesquite, Lawton, Medford, Kennewick, Yorktown, Taos, Breckenridge, Sturgis, Vail, Gatlinburg
+
+== 403 | uscities | Name a US city with a double letter in its name
+1-3: dallas, seattle, nashville
+4-10: minneapolis, pittsburgh, hollywood, charlotte, cincinnati, jacksonville, tallahassee
+11-30: buffalo, milwaukee, louisville, savannah, Brooklyn, knoxville, Beverly Hills, little rock, green bay, chattanooga, annapolis, scottsdale, Sioux Falls, Niagara Falls, flagstaff, asheville, cheyenne, harrisburg, ann arbor, Lubbock
+at 70: 104
+gems: Kitty Hawk, Sleepy Hollow, Deadwood, Chattahoochee, Okeechobee, Chappaqua, Wappingers Falls, Issaquah
+lures: Kalamazoo, Walla Walla
+added: cincinnati (+ cincinati, cyncynaci, cincy), jacksonville (+ dzeksonvil, dzheksonvil, dzhaksunvil, pickering, versailes, jax), minneapolis (+ mineapolis, mpls), pittsburgh (+ hopefield, grenejda, talakhoma, pitsburg, pitsbrg, pgh)
+dropped: new york, philadelphia, austin, st louis, kansas city, columbus, memphis, boise, charleston, hartford, cambridge, lincoln, jackson, springfield, salem, biloxi, duluth, lexington, rochester, atlantic city, new haven, worcester, Saint Paul, Henderson, Columbia, Ogden, Athens, Grand Rapids, Vancouver, Carmel, Camden, Bridgeport, Quincy, Independence, Aurora, Dearborn, Rome, Alexandria, Edison, Oxford, Dodge City, Dublin, Plymouth, Joliet, Paris, Logan, Auburn, Bethesda, Santa Ana, Lawrence, Erie, Garland, Irving, Kingsport, Davenport, Tupelo, Joplin, Davis, Fort Smith, Hilton Head Island, Champaign, Oceanside, New Bedford, Texarkana, San Mateo, Johnson City, Orem, Muncie, Morgantown, Rockford, Gulfport, Elko, East Lansing, Nantucket, Medford, Sturgis
+
+== 404 | states | Name a US state that ends in A
+1-3: california, florida, alaska
+4-10: arizona, georgia, alabama, virginia, montana, indiana, louisiana
+11-30: nevada, pennsylvania, oklahoma, minnesota, north carolina, south carolina, iowa, nebraska, north dakota, south dakota, west virginia
+at 70: 0
+gems: 
+lures: 
+
+== 405 | states | Name a US state with an O in its name
+1-3: ohio, colorado, oregon
+4-10: florida, california, new york, oklahoma, arizona, idaho, iowa
+11-30: washington, georgia, illinois, missouri, minnesota, wisconsin, wyoming, montana, connecticut, vermont, rhode island, new mexico, louisiana, north carolina, south carolina, north dakota, south dakota
+at 70: 0
+gems: 
+lures: 
+
+== 406 | states | Name a US state with an I in its name
+1-3: mississippi, hawaii, illinois
+4-10: michigan, florida, california, virginia, ohio, indiana, idaho
+11-30: iowa, wisconsin, missouri, minnesota, arizona, washington, louisiana, georgia, pennsylvania, maine, connecticut, wyoming, new mexico, rhode island, new hampshire, west virginia, north carolina, south carolina
+at 70: 0
+gems: 
+lures: 
+
+== 407 | islands | Name an island with two or more words in its name
+1-3: great britain, new zealand, sri lanka
+4-10: puerto rico, long island, easter island, new guinea, andaman islands, baffin island, ellesmere island
+11-30: vancouver island, hong kong, virgin islands, cayman islands, marthas vineyard, victoria island, ellis island, liberty island, robinson crusoe island, south georgia, new caledonia, turks and caicos, prince edward island, bora bora, isle of skye, isle of wight, tierra del fuego, staten island, faroe islands, koh samui, phi phi
+at 70: 87
+gems: 
+lures: 
+
+== 408 | languages | Name a language that ends in AN
+1-3: italian, german, russian
+4-10: korean, romanian, hungarian, norwegian, ukrainian, indonesian, slovenian
+11-30: hawaiian, galician, georgian, mongolian, latvian, estonian, catalan, bulgarian, albanian, croatian, armenian, serbian, lithuanian, macedonian, tibetan, samoan, tongan, bosnian
+at 70: 12
+gems: 
+lures: 
+
+== 410 | hot_places | Name a place on Earth that is really hot
+1-3: Sahara, Death Valley, Africa
+4-10: Arizona, Desert, Egypt, Texas, Florida, Dubai, Equator
+11-30: Mexico, Australia, Hawaii, California, India, Las Vegas, Middle East, Saudi Arabia, Phoenix, Nevada, Brazil, Mojave, Qatar, Miami, Amazon, Spain, Kuwait, Iraq, Jamaica, Thailand
+at 70: 182
+gems: Lut Desert, Dallol, Danakil Depression, Furnace Creek, Jacobabad, Marble Bar, Coober Pedy, Empty Quarter
+lures: Volcano, Earth's core
+
+== 415 | named_person | Name a place that is named after a real person
+1-3: Washington, America, Pennsylvania
+4-10: Columbus, Houston, Georgia, Virginia, Lincoln, Mount Everest, Eiffel Tower
+11-30: Colombia, Bolivia, Maryland, Jacksonville, Louisiana, Disneyland, Seattle, St Petersburg, Mount Rushmore, Philippines, Lincoln Memorial, Saudi Arabia, Austin, North Carolina, New York, Denver, Washington Monument, Jackson, Victoria, Walt Disney World
+at 70: 92
+gems: Angel Falls, Dolomites, The Bronx, Monte Carlo, Appian Way, Downing Street, Sistine Chapel, Holland Tunnel
+lures: Constantinople, Leningrad, Stalingrad, Ho Chi Minh City
+dropped: Rhode Island
+
+== 416 | saint_places | Name a place that is named after a saint
+1-3: San Francisco, San Diego, St Louis
+4-10: San Jose, St Petersburg, San Antonio, Sao Paulo, Santa Rosa, St Helena, St Kitts
+11-30: St Paul, Santa Fe, San Mateo, San Juan, Santa Barbara, St Lawrence River, Santa Monica, San Bernardino, Santa Cruz, Santa Clara, St Lucia, Santiago, Santa Ana, St John's, St Tropez, Santo Domingo, San Rafael, San Marino, San Salvador, St Augustine
+at 70: 69
+gems: 
+lures: 
+
+== 417 | colour_places | Name a place with a colour in its name
+1-3: Red Sea, Greenland, Black Sea
+4-10: Yellowstone, Orange County, Green Bay, White House, Gold Coast, Orange, Silver Spring
+11-30: Black Hills, Colorado, Redwood National Park, Yellow Sea, White Sea, Casablanca, Red River, Blue Ridge Mountains, Red Rock, Blue Mountains, Golden Gate Bridge, Yellow River, Black Forest, Baton Rouge, Red Square, Greenville, Blue Lagoon, Blue Nile, White Mountains, Greenwich
+at 70: 103
+gems: 
+lures: 
+
+== 418 | animal_places | Name a place with an animal in its name
+1-3: Turkey, Buffalo, Cayman Islands
+4-10: Phoenix, Cape Cod, Oxford, Canary Islands, Whitehorse, Elk Grove, Great Bear Lake
+11-30: Beaver Creek, Pigeon Forge, Tortuga, Isle of Dogs, Mammoth Lakes, Horseshoe Bend, Horseshoe Bay, Antelope Canyon, Wolf Creek, Fox River, Oyster Bay, Mosquito Coast, Beaverton, Monkey Mia, Bird Island, Birdsville, Elephant Island, Kangaroo Island, Lizard Point, Moose Jaw
+at 70: 163
+gems: 
+lures: 
+
+== 419 | state_nicknames | Name a US state's nickname (like "the Sunshine State")
+1-3: Lone Star State, Golden State, Sunshine State
+4-10: Empire State, Garden State, Peach State, Aloha State, Grand Canyon State, Show-Me State, Buckeye State
+11-30: Last Frontier, Keystone State, Land of Lincoln, Great Lakes State, Volunteer State, Tar Heel State, Bluegrass State, Hoosier State, Evergreen State, Big Sky Country, Silver State, Old Dominion, Bay State, Badger State, Sooner State, Beehive State, First State, Ocean State, Cornhusker State, Hawkeye State
+at 70: 11
+gems: Yellowhammer State, Old Line State, Peace Garden State
+lures: Land of Enchantment, Land of 10,000 Lakes
+
+== 420 | state_abbrevs | Name a two-letter US state abbreviation (like CA)
+1-3: NY, CA, TX
+4-10: FL, HI, PA, IL, OH, WA, NJ
+11-30: GA, OK, NC, MI, AZ, MA, VA, CO, AK, TN, NV, OR, LA, IN, MN, MD, WI, ME, WY, AL
+at 70: 15
+gems: IA, NE, AR
+lures: 
+
+== 421 | city_nicknames | Name a famous nickname for a city (like "the Big Apple")
+1-3: Big Apple, Windy City, Sin City
+4-10: City of Angels, City of Love, City that Never Sleeps, Motor City, City of Light, Big Easy, City of Brotherly Love
+11-30: Chi-Town, Emerald City, Music City, Mile High City, Philly, Beantown, ATL, Vegas, Steel City, Concrete Jungle, H-Town, Eternal City, La La Land, Space City, NOLA, Tinseltown, Hotlanta, Twin Cities, Magic City, The 6ix
+at 70: 44
+gems: Big Durian, Big Mango, Auld Reekie, Cottonopolis, Mainhattan, Porkopolis, Little Red Dot, Stumptown
+lures: Big Smoke, Second City, Gotham
+
+== 422 | former_names | Name an old name for a place, or a country that no longer exists
+1-3: Soviet Union, Constantinople, Yugoslavia
+4-10: Czechoslovakia, Roman Empire, Persia, East Germany, Ottoman Empire, New Amsterdam, Byzantine Empire
+11-30: Burma, Austria-Hungary, West Germany, Holy Roman Empire, Bombay, Babylon, Confederate States of America, Leningrad, Saigon, Gaul, Peking, Stalingrad, Holland, Sparta, Ancient Egypt, Ancient Greece, Formosa, Swaziland, Calcutta, Ancient Rome
+at 70: 48
+gems: Van Diemen's Land, Yerba Buena, Upper Volta, Dahomey, Sandwich Islands, Bytown, Terminus, Ayers Rock
+lures: Siam, Ceylon, Zaire, Rhodesia, Prussia, Mesopotamia, Byzantium, Abyssinia
+
+== 423 | territories | Name a territory that belongs to another country
+1-3: Puerto Rico, Greenland, Guam
+4-10: Hong Kong, US Virgin Islands, American Samoa, Bermuda, Gibraltar, Cayman Islands, Falkland Islands
+11-30: Aruba, French Polynesia, Northern Mariana Islands, British Virgin Islands, Hawaii, Isle of Man, Turks and Caicos Islands, Curaçao, Scotland, New Caledonia, Martinique, Guadeloupe, Easter Island, Canary Islands, Jersey, Réunion, Alaska, Guernsey, Galápagos Islands, Northern Ireland
+at 70: 22
+gems: Svalbard, Saint Helena, Pitcairn Islands, Tristan da Cunha, Saint Pierre and Miquelon, Ceuta, Christmas Island, Niue
+lures: Faroe Islands, Macau, French Guiana
+
+== 424 | nationalities | Name a nationality (like French or Kenyan)
+1-3: American, Mexican, Italian
+4-10: Chinese, German, Japanese, Spanish, Canadian, British, Irish
+11-30: Russian, French, Indian, Korean, Brazilian, Australian, Greek, English, Puerto Rican, Polish, Swedish, Filipino, Dutch, Cuban, Vietnamese, Kenyan, Jamaican, Swiss, Colombian, Scottish
+at 70: 123
+gems: Malagasy, Monegasque, Sammarinese, Burkinabe, Kittitian, Basotho, Ni-Vanuatu, Seychellois
+lures: Icelandic, Mongolian, Luxembourger, Liechtensteiner
+
+== 425 | name_cities | Name a city or town that is also used as a first name
+1-3: Paris, Dallas, Brooklyn
+4-10: Sydney, Austin, Savannah, Florence, Victoria, Madison, Charlotte
+11-30: Boston, Elizabeth, Houston, Phoenix, Mason, Nancy, Regina, Vienna, Denver, London, Lincoln, Aspen, Sterling, Jackson, Orlando, Carson, Beverly, Aurora, Darwin, Hamilton
+at 70: 48
+gems: 
+lures: 
+
+== 427 | megacities | Name a megacity with more than 10 million people
+1-3: Tokyo, New York, Shanghai
+4-10: Beijing, Mexico City, Mumbai, Delhi, Los Angeles, Seoul, London
+11-30: São Paulo, Cairo, Moscow, Istanbul, Paris, Manila, Karachi, Bangkok, Rio de Janeiro, Buenos Aires, Osaka, Kolkata, Shenzhen, Guangzhou, Lima, Bogotá, Tehran, Wuhan, Bangalore, Kinshasa
+at 70: 6
+gems: Tianjin, Xi'an, Hangzhou, Dongguan
+lures: Jakarta, Lagos, Dhaka, Chongqing
+
+== 428 | capital_not_biggest | Name a capital city that is not its country's biggest city
+1-3: Washington, D.C., Canberra, Ottawa
+4-10: Brasília, Ankara, Abu Dhabi, Beijing, New Delhi, Bern, Wellington
+11-30: Pretoria, Abuja, Islamabad, Edinburgh, Hanoi, Rabat, Cape Town, Manila, La Paz, Sucre, Quito, Dodoma, Belmopan, Valletta, Vaduz, San Marino, Yaoundé, Porto-Novo, Port of Spain, Banjul
+at 70: 2
+gems: Bloemfontein, Sri Jayawardenepura Kotte, Ngerulmud, Gitega
+lures: Yamoussoukro, Naypyidaw, Astana
+
+== 429 | olympic_cities | Name a city that has hosted the Olympic Games
+1-3: Paris, London, Los Angeles
+4-10: Tokyo, Beijing, Athens, Rio de Janeiro, Atlanta, Sydney, Milan
+11-30: Salt Lake City, Barcelona, Vancouver, Rome, Sochi, Pyeongchang, Berlin, Moscow, Mexico City, Seoul, Munich, Montreal, Calgary, St. Louis, Cortina d'Ampezzo, Turin, Nagano, Melbourne, Stockholm, Amsterdam
+at 70: 6
+gems: Chamonix, St. Moritz, Garmisch-Partenkirchen, Antwerp, Grenoble
+lures: Lake Placid, Lillehammer, Sarajevo
+dropped: Brisbane
+
+== 430 | new_places | Name a place with "New" in its name
+1-3: New York, New Jersey, New Zealand
+4-10: New Mexico, New Orleans, New Hampshire, New England, New Delhi, Newcastle, Newark
+11-30: New Haven, Newport, New South Wales, New Brunswick, Newport Beach, Newton, New Amsterdam, Newport News, New London, New Bedford, Newtown, New Rochelle, New Britain, New Braunfels, Newburgh, New Paltz, New Canaan, Newquay, New Hope, New Castle
+at 70: 52
+gems: New Siberian Islands, New Hebrides, New Providence, New Madrid, New Harmony, New Lanark, Newgrange
+lures: Newfoundland, Papua New Guinea, New Caledonia
+dropped: Nova Scotia
+
+== 431 | landforms | Name a kind of landform (like a valley or a plateau)
+1-3: mountain, hill, canyon
+4-10: island, valley, volcano, plateau, peninsula, plain, desert
+11-30: cliff, delta, glacier, cave, river, beach, lake, dune, basin, ridge, gorge, bay, cape, tundra, mountain range, coast, swamp, crater, ravine, waterfall
+at 70: 98
+gems: hoodoo, tombolo, drumlin, esker, cirque, arête, cenote, Sea stack
+lures: mesa, butte, isthmus, archipelago, atoll, fjord
+
+== 432 | water_bodies | Name a kind of body of water (like a lake or a strait)
+1-3: ocean, river, sea
+4-10: lake, pond, stream, bay, creek, gulf, strait
+11-30: swamp, canal, waterfall, estuary, channel, reservoir, pool, brook, marsh, sound, inlet, cove, harbor, delta, spring, tributary, wetland, glacier, rapids, hot spring
+at 70: 31
+gems: oxbow lake, billabong, tarn, cenote, firth, bight, blue hole, kettle lake
+lures: lagoon, puddle, fjord, bayou, loch
+
+== 435 | spiders | Name a spider, scorpion or other eight-legged creature
+1-3: scorpion, tarantula, black widow
+4-10: tick, brown recluse, garden spider, mite, jumping spider, wolf spider, house spider
+11-30: daddy longlegs, goliath birdeater, huntsman, water spider, hobo spider, wandering spider, camel spider, cellar spider, orb weaver, banana spider, redback, funnel web spider, fishing spider, crab spider, trapdoor spider, cross spider, giant house spider, pseudoscorpion, deathstalker, emperor scorpion
+at 70: 35
+gems: 
+lures: 
+
+== 439 | molluscs | Name a mollusc (snails, clams, squid and their relatives)
+1-3: octopus, snail, squid
+4-10: clam, oyster, slug, mussel, scallop, cuttlefish, conch
+11-30: giant squid, sea slug, abalone, giant clam, sea snail, cockle, garden snail, whelk, limpet, periwinkle, geoduck, colossal squid, razor clam, quahog, zebra mussel, banana slug, cowrie, Land snail, sea hare, dumbo octopus
+at 70: 47
+gems: argonaut, chiton, shipworm, tusk shell, sea angel, Blue dragon, coconut octopus, ammonite
+lures: nautilus, Blue-ringed octopus, Roman snail (escargot)
+
+== 446 | astronauts | Name an astronaut
+1-3: neil armstrong, buzz aldrin, yuri gagarin
+4-10: sally ride, jim lovell, valentina tereshkova, mae jemison, chris hadfield, john glenn, tim peake
+11-30: michael collins, alan shepard, kalpana chawla, mark kelly, christa mcauliffe, sunita williams, gus grissom, eugene cernan, jack swigert, ed white, john young, alexei leonov, scott kelly, harrison schmitt, frank borman, fred haise, alan bean, bill anders, wally schirra, helen sharman
+at 70: 153
+gems: 
+lures: 
+
+== 461 | units | Name a unit named after a person
+1-3: fahrenheit, celsius, watt
+4-10: amp, volt, kelvin, decibel, joule, hertz, newton
+11-30: ohm, gray, sievert, pascal, tesla, becquerel, coulomb, henry, angstrom, torr, farad, siemens, weber
+at 70: 0
+gems: 
+lures: 
+
+== 462 | units | Name a unit for measuring length or distance
+1-3: meter, inch, mile
+4-10: foot, kilometer, yard, centimeter, millimeter, light year, parsec
+11-30: league, nautical mile, micron, astronomical unit, chain, furlong, hand, fathom, rod, cubit, angstrom, nanometer
+at 70: 0
+gems: 
+lures: 
+
+== 486 | rodents | Name a rodent
+1-3: rat, mouse, squirrel
+4-10: hamster, guinea pig, beaver, chipmunk, gerbil, porcupine, chinchilla
+11-30: groundhog, prairie dog, gopher, lemming, vole, marmot, muskrat, flying squirrel, dormouse, kangaroo rat, field mouse, house mouse, mole rat, jerboa, nutria, red squirrel, grey squirrel, pack rat, ground squirrel, degu
+at 70: 44
+gems: giant pouched rat, grasshopper mouse, viscacha, springhare, mara, Indian giant squirrel, Crested rat, mountain beaver
+lures: capybara
+
+== 490 | wilddogs | Name a wild member of the dog family
+1-3: wolf, coyote, fox
+4-10: jackal, dingo, arctic fox, red fox, african wild dog, gray wolf, arctic wolf
+11-30: red wolf, dire wolf, gray fox, dhole, kit fox, golden jackal, silver fox, swift fox, mexican wolf, Black-backed jackal, coywolf, tundra wolf, eurasian wolf, African golden wolf, Interior Alaskan wolf, Side-striped jackal, Japanese wolf, himalayan wolf, indian wolf, iberian wolf
+at 70: 8
+gems: Bush dog, Bat-eared fox, Ethiopian wolf, New Guinea singing dog, Tibetan fox, Island fox, Crab-eating fox
+lures: fennec fox, maned wolf, raccoon dog
+
+== 491 | bears | Name a kind of bear
+1-3: polar bear, grizzly bear, black bear
+4-10: brown bear, panda, Kodiak bear, sun bear, sloth bear, spectacled bear, moon bear
+11-30: spirit bear, cave bear, grolar bear, cinnamon bear, Short-faced bear, California grizzly, Alaska Peninsula brown bear, Himalayan brown bear, Eurasian brown bear, Florida black bear, East Siberian brown bear
+at 70: 0
+gems: glacier bear, Gobi bear, Atlas bear, Syrian brown bear, Tibetan blue bear, Qinling panda, Louisiana black bear
+lures: 
+
+== 494 | fish | Name a fish
+1-3: shark, tuna, salmon
+4-10: goldfish, clownfish, catfish, seahorse, swordfish, eel, bass
+11-30: stingray, cod, trout, piranha, pufferfish, herring, snapper, koi, anchovy, anglerfish, perch, rainbow trout, halibut, guppy, barracuda, mackerel, tilapia, carp, sunfish, flying fish
+at 70: 300
+gems: 
+lures: 
+
+== 495 | fish | Name a fish whose name ends in "fish"
+1-3: goldfish, clownfish, catfish
+4-10: swordfish, pufferfish, anglerfish, sunfish, flying fish, sailfish, angelfish
+11-30: lionfish, surgeonfish, parrotfish, triggerfish, zebrafish, hagfish, oarfish, lanternfish, lungfish, archerfish, pipefish, monkfish, viperfish, damselfish, blobfish, butterflyfish, stonefish, boxfish, wels catfish, pilot fish
+at 70: 101
+gems: 
+lures: 
+
+== 497 | allanimals | Name an animal that starts with E
+1-3: elephant, emperor penguin, elephant seal
+4-10: eagle, emu, eel, elk, earthworm, echidna, electric eel
+11-30: 
+at 70: 19
+gems: 
+lures: 
+
+== 498 | allanimals | Name an animal that starts with F
+1-3: fish, fox, frog
+4-10: fur seal, fin whale, flamingo, fly, falcon, ferret, flea
+11-30: finch, firefly, fire ant, fruit bat, funnel web spider
+at 70: 8
+gems: 
+lures: forest giraffe
+
+== 499 | allanimals | Name an animal that starts with I
+1-3: Insect, iguana, impala
+4-10: inchworm
+11-30: 
+at 70: 4
+gems: icefish
+lures: 
+
+== 500 | allanimals | Name an animal that starts with J
+1-3: jaguar, jellyfish, jackal
+4-10: jumping spider, jackrabbit
+11-30: 
+at 70: 5
+gems: 
+lures: 
+
+== 501 | allanimals | Name an animal that starts with N
+1-3: newt, northern cardinal
+4-10: 
+11-30: 
+at 70: 17
+gems: numbat
+lures: narwhal
+
+== 502 | allanimals | Name an animal that starts with V
+1-3: vulture, Velociraptor, viper
+4-10: vole, vampire bat
+11-30: 
+at 70: 4
+gems: 
+lures: 
+
+== 503 | allanimals | Name an animal that starts with Q, U, X, Y or Z
+1-3: zebra, yak, quail
+4-10: quokka, queen bee, urchin, Yorkshire Terrier, zebrafish, X-ray Tetra, yellow jacket
+11-30: quetzal, zebu, yellowfin tuna, zebra shark, zebra finch, umbrellabird, unicornfish, quoll, quagga, yeti crab, Xerus, Zorse, zebra mussel, queen snake, yellow perch, Xoloitzcuintli, Zonkey, yabby, yellow eyed penguin, queen angelfish
+at 70: 6
+gems: zorilla, yapok, quelea, zokor, uromastyx, Xenops, quahog, uakari
+lures: zebra giraffe, unicorn whale
+
+== 504 | allanimals | Name an animal with exactly five letters
+1-3: tiger, horse, whale
+4-10: zebra, moose, snake, husky, shark, panda, krill
+11-30: mouse, sheep, koala, stoat, hippo, rhino, eagle, camel, llama, raven, sloth, bison, hyena, otter, goose, skunk, human, squid, snail, cobra
+at 70: 47
+gems: Saiga, dhole
+lures: okapi
+
+== 505 | allanimals | Name an animal with exactly six letters
+1-3: walrus, monkey, beluga
+4-10: rabbit, puffin, turtle, parrot, spider, lizard, donkey
+11-30: jaguar, turkey, beaver, Insect, alpaca, cougar, pigeon, shrimp, beetle, python, iguana, falcon, toucan, bobcat, badger, gerbil, ferret, wombat, salmon, baboon
+at 70: 71
+gems: numbat
+lures: okapie, narwal, axlotl, quokka
+
+== 506 | allanimals | Name an animal whose name ends in O
+1-3: kangaroo, hippo, rhino
+4-10: mosquito, flamingo, gecko, armadillo, dingo, dodo, cockatoo
+11-30: buffalo
+at 70: 7
+gems: 
+lures: 
+
+== 507 | allanimals | Name an animal whose name ends in A
+1-3: orca, beluga, zebra
+4-10: panda, koala, gorilla, llama, hyena, alpaca, cobra
+11-30: iguana, chinchilla, piranha, tuna, red panda, Chihuahua, flea, tarantula, kookaburra, echidna, Barracuda, impala, cicada, green anaconda, sulcata
+at 70: 11
+gems: Saiga, tamandua
+lures: capybara, quokka
+
+== 508 | allanimals | Name an animal with an X in its name
+1-3: arctic fox, musk ox, fox
+4-10: red fox, lynx, ox, Tyrannosaurus Rex
+11-30: 
+at 70: 5
+gems: 
+lures: axolotl
+
+== 509 | allanimals | Name an animal with a Z in its name
+1-3: zebra, grizzly bear, lizard
+4-10: chimpanzee, gazelle, buzzard
+11-30: 
+at 70: 9
+gems: 
+lures: zebra giraffe
+
+== 510 | allanimals | Name an animal with a double O in its name
+1-3: moose, kangaroo, gentoo penguin
+4-10: snow goose, raccoon, goose, rooster, woodpecker, baboon, mongoose
+11-30: Poodle, cockatoo, kookaburra, sabertooth, canada goose, woodlouse, wood pigeon
+at 70: 11
+gems: 
+lures: 
+
+== 511 | allanimals | Name an animal with a colour in its name
+1-3: snowy owl, blue whale, red fox
+4-10: gray whale, goldfish, red panda, Golden Retriever, blue jay, black bear, black widow
+11-30: Greyhound, brown recluse, green anaconda, blackbird, blue shark, red tailed hawk, grey seal, redback
+at 70: 31
+gems: 
+lures: 
+
+== 512 | allanimals | Name an animal with "sea" in its name
+1-3: seal, elephant seal, leopard seal
+4-10: harp seal, sea lion, fur seal, sea otter, seagull, seahorse, sea urchin
+11-30: sea anemone, california sea lion, harbor seal, grey seal
+at 70: 9
+gems: 
+lures: 
+
+== 513 | allanimals | Name an animal with "king" or "queen" in its name
+1-3: king penguin, king crab, kingfisher
+4-10: basking shark, king snake
+11-30: 
+at 70: 2
+gems: 
+lures: mexican walking fish
+
+== 514 | allanimals | Name an animal with a compass direction or place in its name
+1-3: arctic fox, arctic hare, arctic tern
+4-10: Arctic cod, komodo dragon, tasmanian devil, california sea lion, canada goose, northern cardinal, american robin
+11-30: african grey
+at 70: 56
+gems: 
+lures: mexican walking fish
+
+== 543 | movies | Name a famous movie
+1-3: frozen, avatar, star wars
+4-10: titanic, harry potter and the sorcerers stone, jurassic park, the lion king, home alone, toy story, shrek
+11-30: avengers endgame, barbie, e.t., elf, the lord of the rings, wicked, the wizard of oz, the avengers, spider-man, iron man, the hunger games, back to the future, black panther, finding nemo, the dark knight, pirates of the caribbean, up, cars, twilight, wonder
+at 70: 304
+gems: 
+lures: 
+
+== 544 | movies | Name a famous movie with a one-word title
+1-3: frozen, avatar, titanic
+4-10: shrek, barbie, e.t., elf, wicked, the avengers, up
+11-30: cars, twilight, wonder, dune, jaws, interstellar, inception, superman, the sandlot, encanto, wonka, the matrix, minions, batman, rocky, ghostbusters, grease, beetlejuice, the hobbit, transformers
+at 70: 86
+gems: 
+lures: 
+
+== 545 | movies | Name a famous movie that starts with S
+1-3: star wars, shrek, spider-man
+4-10: superman, the sound of music, the sandlot, spider-man no way home, the super mario bros movie, spider-man into the spider-verse, star wars the empire strikes back
+11-30: sonic the hedgehog, space jam, spy kids, school of rock, star trek, sonic the hedgehog 3, scooby-doo, sherlock holmes, stuart little, the santa clause, sonic the hedgehog 2, skyfall, spirited away, shes the man, the sixth sense, the social network, solo, sky high, the spiderwick chronicles, spartacus
+at 70: 17
+gems: 
+lures: 
+
+== 546 | movies | Name a famous movie that starts with B
+1-3: barbie, back to the future, black panther
+4-10: batman, beetlejuice, the blind side, beauty and the beast, big, babe, batman begins
+11-30: bridge to terabithia, big hero 6, bend it like beckham, the birds, ben-hur, the bourne identity, the boy in the striped pyjamas, beethoven, the ballad of songbirds and snakes, bruce almighty, the book thief, the bfg, black beauty
+at 70: 1
+gems: 
+lures: 
+
+== 547 | movies | Name a famous movie with a number in its title
+1-3: 10 things i hate about you, paddington 2, five nights at freddys
+4-10: dune part two, sonic the hedgehog 3, the two towers, apollo 13, rogue one, f1, sonic the hedgehog 2
+11-30: big hero 6, ready player one, the sixth sense, fantastic four, 2001 a space odyssey, 2012, close encounters of the third kind, the fifth element, miracle on 34th street, five feet apart, the ten commandments, oceans eleven, sixteen candles, 1917
+at 70: 15
+gems: 
+lures: 
+
+== 607 | playgroundgames | Name a playground game
+1-3: tag, hide and seek, hopscotch
+4-10: four square, dodgeball, kickball, red rover, freeze tag, duck duck goose, jump rope
+11-30: tetherball, red light green light, British bulldog, capture the flag, Simon says, monkey bars, The floor is lava, What's the time, Mr Wolf?, wall ball, gaga ball, piggy in the middle, cops and robbers, manhunt, hula hoop, double dutch, Mother, may I?, ring around the rosie, handball, soccer, basketball
+at 70: 81
+gems: conkers, crack the whip, Cat's cradle, spud, stickball, French skipping (elastics), Blind man's bluff, Kho kho
+lures: marbles, jacks, leapfrog, kick the can
+
+== 608 | pelesson | Name something you might do in a PE lesson
+1-3: running laps, dodgeball, basketball
+4-10: soccer, push-ups, volleyball, The beep test (PACER), jumping jacks, sit-ups, stretching
+11-30: kickball, badminton, pickleball, jump rope, Exercise, capture the flag, flag football, swimming, tag, gymnastics, tennis, sprints, softball, baseball, relay race, floor hockey, netball, rounders, burpees, weight training
+at 70: 92
+gems: goalball, boccia, orienteering, cup stacking, curling, fencing, kabaddi, sitting volleyball
+lures: rope climb, parachute games, square dancing, scooter boards
+
+== 611 | racetypes | Name a kind of race
+1-3: relay, marathon, sprint
+4-10: horse race, car race, sack race, Potato sack race, three-legged race, egg and spoon race, NASCAR
+11-30: hurdles, drag race, 5K, cross country, half marathon, triathlon, bike race, boat race, swimming race, obstacle race, kart race, 10K, motorcycle race, ironman, dog race, foot race, wheelbarrow race, mile, ski race, ultramarathon
+at 70: 72
+gems: steeplechase, keirin, Sled dog race (the Iditarod), pancake race, Cheese rolling, camel race, pigeon race, soapbox race
+lures: space race, rat race, Arms race
+
+== 613 | refcalls | Name something a referee or umpire might call
+1-3: foul, out, strike
+4-10: penalty, offside, timeout, safe, travel, touchdown, You're out
+11-30: red card, yellow card, foul ball, ball, holding, double dribble, handball, out of bounds, goal, technical foul, false start, play ball, pass interference, home run, Batter up, charging, first down, free kick, jump ball, fault
+at 70: 135
+gems: ground rule double, New balls, please, ippon, En garde, Inadvertent whistle, Standing eight count, Overrule
+lures: let, deuce, love, icing, intentional grounding, balk, infield fly
+dropped: offside trap, offside line, power play
+
+== 614 | scoringwords | Name a way to score or win in a sport or game
+1-3: goal, touchdown, home run
+4-10: slam dunk, Three-pointer, point, basket, checkmate, hole in one, field goal
+11-30: strike, knockout, run, free throw, try, bullseye, layup, ace, hat trick, penalty, grand slam, birdie, extra point, win, buzzer beater, safety, Two-point conversion, spare, eagle, header
+at 70: 133
+gems: albatross, ringer, maximum, Nine-darter, Panenka, Bagel, Behind
+lures: turkey, snitch catch, yahtzee, bingo, victory royale
+dropped: loss, love, deuce, gutter ball, save, rebound, dig, check, lap, personal best, world record, level up, gg
+
+== 615 | sportsjobs | Name a job in sport that isn't just "player"
+1-3: coach, referee, umpire
+4-10: manager, commentator, physio, mascot, cheerleader, agent, owner
+11-30: captain, scout, water boy, general manager, sports journalist, team doctor, ball boy, assistant coach, analyst, personal trainer, caddie, linesman, Athletic director, groundskeeper, PE teacher, sports teacher, photographer, statistician, judge, equipment manager
+at 70: 52
+gems: bullpen catcher, chain gang, Hawk-Eye operator, cornerman, Stadium organist, Rodeo clown, Stringer, Goal judge
+lures: Zamboni driver
+
+== 618 | laliga | Name a club that has played in Spain's La Liga
+1-3: real madrid, barcelona, atletico madrid
+4-10: valencia, sevilla, villarreal, real betis, athletic bilbao, real sociedad, girona
+11-30: malaga, celta vigo, espanyol, mallorca, granada, osasuna, getafe, rayo vallecano, deportivo la coruna, real valladolid, las palmas, real zaragoza, cadiz, alaves, almeria, levante, elche, leganes, eibar, tenerife
+at 70: 9
+gems: Hércules, Recreativo de Huelva, numancia, Gimnàstic de Tarragona, compostela, xerez
+lures: 
+
+== 619 | seriea | Name a club that has played in Italy's Serie A
+1-3: juventus, ac milan, inter milan
+4-10: napoli, roma, lazio, fiorentina, atalanta, torino, bologna
+11-30: parma, sampdoria, genoa, udinese, palermo, hellas verona, cagliari, sassuolo, monza, pisa, lecce, empoli, salernitana, frosinone, brescia, bari, cremonese, spezia, siena, catania
+at 70: 7
+gems: Pro Vercelli, perugia, vicenza, modena, foggia, triestina, carpi, piacenza
+lures: como, venezia, chievo
+
+== 620 | bundesliga | Name a club that has played in Germany's Bundesliga
+1-3: bayern munich, borussia dortmund, bayer leverkusen
+4-10: rb leipzig, schalke, eintracht frankfurt, hamburg, vfb stuttgart, werder bremen, wolfsburg
+11-30: Borussia Mönchengladbach, cologne, union berlin, hertha berlin, hoffenheim, freiburg, mainz, augsburg, kaiserslautern, hannover 96, nurnberg, bochum, heidenheim, darmstadt, holstein kiel, fortuna dusseldorf, arminia bielefeld, paderborn, elversberg, greuther furth
+at 70: 6
+gems: Tasmania Berlin, Tennis Borussia Berlin, hansa rostock, dynamo dresden, unterhaching, rot-weiss essen, Preußen Münster, Kickers Offenbach
+lures: st pauli, 1860 munich
+
+== 621 | ligue1 | Name a club that has played in France's Ligue 1
+1-3: psg, marseille, lyon
+4-10: monaco, lille, nice, bordeaux, Saint-Étienne, lens, toulouse
+11-30: rennes, strasbourg, nantes, montpellier, reims, auxerre, le havre, lorient, angers, metz, le mans, troyes, ajaccio, bastia, clermont, caen, guingamp, nancy, sochaux, dijon
+at 70: 5
+gems: cannes, Évian, Racing Paris, Sète, Gueugnon, Arles-Avignon, Gazélec Ajaccio
+lures: brest, paris fc, red star
+
+== 629 | procities | Name a city or place that has an NFL, NBA, MLB or NHL team
+1-3: new york, los angeles, chicago
+4-10: boston, dallas, miami, philadelphia, houston, atlanta, denver
+11-30: seattle, san francisco, detroit, kansas city, las vegas, pittsburgh, cleveland, toronto, phoenix, washington, baltimore, minneapolis, tampa, new orleans, san diego, buffalo, st louis, milwaukee, indianapolis, nashville
+at 70: 41
+gems: east rutherford, foxborough, santa clara, glendale, sunrise, inglewood, Orchard Park, Landover
+lures: green bay
+dropped: oakland
+
+== 630 | ~630 | Name a pro team (NFL, NBA, MLB or NHL) named after an animal
+1-3: bears, eagles, lions
+4-10: dolphins, bulls, panthers, falcons, ravens, seahawks, broncos
+11-30: jaguars, bengals, tigers, cubs, cardinals, rams, colts, hawks, penguins, sharks, raptors, bucks, hornets, grizzlies, timberwolves, blue jays, orioles, pelicans, marlins, ducks
+at 70: 3
+gems: bruins, mammoth, thrashers, Bobcats
+lures: 
+
+== 631 | ~631 | Name a pro team in the US or Canada whose nickname doesn't end in S
+1-3: heat, jazz, magic
+4-10: thunder, red sox, lightning, wild, white sox, avalanche, kraken
+11-30: mammoth, liberty, la galaxy, sky, storm, lafc, mercury, lynx, chicago fire, sun, dream, atlanta united, columbus crew, toronto fc, nycfc, dc united, orlando city, real salt lake, fc cincinnati, fc dallas
+at 70: 18
+gems: tempo, portland fire, racing louisville, houston dash, bay fc, north carolina courage, Minnesota Frost, Boston Fleet
+lures: inter miami, fever
+
+== 632 | collegeteams | Name a US college with a famous sports team (or its nickname)
+1-3: alabama, duke, ohio state
+4-10: michigan, notre dame, texas, lsu, georgia, north carolina, kentucky
+11-30: florida, usc, ucla, clemson, oregon, kansas, florida state, penn state, tennessee, indiana, oklahoma, miami, auburn, texas a&m, uconn, colorado, michigan state, stanford, iowa, harvard
+at 70: 108
+gems: umbc, fairleigh dickinson, saint peters, florida gulf coast, loyola chicago, davidson, appalachian state, north dakota state
+lures: gonzaga
+
+== 633 | stadiums | Name a famous stadium, arena or sports ground
+1-3: madison square garden, wembley, yankee stadium
+4-10: old trafford, camp nou, sofi stadium, fenway park, Santiago Bernabéu, at&t stadium, anfield
+11-30: wrigley field, metlife stadium, dodger stadium, lambeau field, rose bowl, arrowhead stadium, crypto.com arena, soldier field, Maracanã, emirates stadium, superdome, etihad stadium, stamford bridge, allianz arena, mercedes-benz stadium, wimbledon, michigan stadium, td garden, united center, chase center
+at 70: 242
+gems: Panathenaic Stadium, Circus Maximus, Ebbets Field, Koshien Stadium, Astrodome, Estadio Centenario, The Crucible, Rungrado 1st of May Stadium
+lures: Colosseum
+
+== 636 | melts | Name something that melts
+1-3: ice, ice cream, chocolate
+4-10: snow, butter, cheese, candle, popsicle, snowman, icicle
+11-30: marshmallow, crayon, glacier, iceberg, snowflake, frost, snowball, plastic, metal, lava, gold, sugar, caramel, slushie, frozen yogurt, lipstick, ice cap, jelly, margarine, milkshake
+at 70: 60
+gems: permafrost, solder, beeswax, cocoa butter, sealing wax, Nuclear reactor, Tallow
+lures: heart, Gallium, Wicked Witch
+
+== 639 | haswheels | Name something with wheels
+1-3: car, bike, bicycle
+4-10: bus, skateboard, truck, scooter, train, wagon, wheelchair
+11-30: shopping cart, Stroller, Motorcycle, roller skates, tricycle, trike, wheelbarrow, tractor, plane, van, Go-kart, rollerblades, inline skates, Lawn mower, golf cart, monster truck, Fire truck, race car, toy car, taxi
+at 70: 95
+gems: Zamboni, Caboose, Popemobile, Space shuttle, land yacht, siege tower, Handcar, Parade float
+lures: suitcase, luggage, unicycle, office chair, Penny-farthing
+
+== 640 | sticky | Name something sticky
+1-3: glue, tape, honey
+4-10: gum, syrup, slime, sticker, peanut butter, sap, jam
+11-30: caramel, marshmallow, Sticky note, Cotton candy, jelly, duct tape, superglue, Candy, lollipop, glue stick, taffy, Molasses, Band-Aid, toffee, gummy bears, gummies, mud, melted chocolate, nutella, cinnamon roll
+at 70: 88
+gems: sundew, Lint roller, gecko feet, Mochi, Chicle, Birdlime, Chameleon tongue
+lures: velcro, spider web
+dropped: magnet, venus flytrap, gel pen
+
+== 641 | hasbuttons | Name something that has buttons
+1-3: remote, shirt, phone
+4-10: controller, keyboard, coat, jacket, calculator, elevator, microwave
+11-30: TV, jeans, mouse, laptop, computer, doorbell, camera, cardigan, watch, vending machine, radio, car, washing machine, Pants, alarm clock, ATM, keypad, blazer, dress, console
+at 70: 116
+gems: snowman, Gingerbread man, accordion, Baseball cap, Click pen, Tamagotchi, Seat belt
+lures: Teddy bear
+
+== 647 | hauntedhouse | Name something you'd find in a haunted house
+1-3: ghost, cobweb, skeleton
+4-10: spider, bat, Coffin, zombie, vampire, skull, creaky door
+11-30: witch, dust, candle, monster, doll, black cat, rat, mummy, chandelier, clown, painting, mirror, bones, pumpkin, werewolf, spirit, grave, chains, darkness, demon
+at 70: 96
+gems: taxidermy, gargoyle, organ, Dumbwaiter, Weather vane, Ectoplasm, Ventriloquist dummy, Rocking horse
+lures: poltergeist, Ouija board
+
+== 648 | hasscreen | Name something with a screen
+1-3: tv, phone, computer
+4-10: laptop, tablet, cinema, car, watch, camera, calculator
+11-30: monitor, console, microwave, atm, ipad, kindle, window, face, oven, fridge, plane seat, radio, doorbell, smart glasses, alarm clock, fireplace, 3ds, steam deck, nintendo switch, washing machine
+at 70: 104
+gems: 
+lures: 
+
+== 651 | birthdayparty | Name something you'd see at a birthday party
+1-3: cake, balloons, presents
+4-10: candles, party hats, confetti, streamers, piñata, ice cream, friends
+11-30: clown, cupcakes, decorations, banner, pizza, bounce house, goodie bags, candy, wrapping paper, kids, children, magician, cards, games, music, guests, noisemakers, party poppers, family, birthday boy or girl
+at 70: 156
+gems: blindfold, cake topper, lighter, fairy bread, brigadeiros, longevity noodles, las mañanitas, the bumps
+lures: balloon animals, musical chairs, pin the tail on the donkey
+
+== 652 | needsbatteries | Name something that needs batteries
+1-3: remote, flashlight, phone
+4-10: controller, toy, clock, smoke detector, watch, calculator, car
+11-30: laptop, camera, mouse, headphones, radio, toothbrush, keyboard, tablet, iPad, hearing aid, doorbell, drone, thermometer, walkie talkie, smartwatch, robot, scale, Nintendo Switch, speaker, fairy lights
+at 70: 77
+gems: stud finder, label maker, electric pepper grinder, Operation (the board game), musical card, insulin pump, electric fly swatter, geiger counter
+lures: pacemaker
+
+== 653 | fasterthanyou | Name an animal that could beat you in a race
+1-3: cheetah, horse, dog
+4-10: lion, rabbit, gazelle, tiger, deer, greyhound, ostrich
+11-30: leopard, kangaroo, jaguar, wolf, hare, antelope, cat, bear, fox, zebra, giraffe, eagle, elephant, shark, roadrunner, emu, dolphin, coyote, cougar, Panther
+at 70: 87
+gems: springbok, sailfish, mako shark, caracal, swift, wombat, cassowary, blackbuck
+lures: hippo, pronghorn
+
+== 657 | eggnotbird | Name an animal that lays eggs but is not a bird
+1-3: snake, turtle, fish
+4-10: platypus, frog, lizard, alligator, crocodile, spider, Insect
+11-30: dinosaur, ant, shark, bee, tortoise, octopus, chameleon, butterfly, komodo dragon, iguana, salmon, gecko, snail, Reptile, mosquito, squid, crab, toad, python, salamander
+at 70: 93
+gems: tuatara, Horseshoe crab, nautilus, sturgeon, skate, hagfish, gharial, Oviraptor
+lures: echidna, axolotl
+
+== 667 | inthesky | Name something you'd see in the sky
+1-3: sun, clouds, moon
+4-10: stars, bird, plane, rainbow, helicopter, balloon, lightning
+11-30: kite, shooting star, rocket, fireworks, sunset, jet, drone, rain, satellite, planet, snow, eagle, comet, storm, meteor, sunrise, spaceship, eclipse, full moon, alien
+at 70: 106
+gems: skywriting, Murmuration, Moonbow, Pleiades, orion, wingsuit, Bat-Signal
+lures: ufo, northern lights, aurora, milky way, superman
+
+== 668 | onhead | Name something you wear on your head
+1-3: hat, cap, helmet
+4-10: beanie, crown, headband, headphones, hood, wig, glasses
+11-30: bandana, scarf, tiara, cowboy hat, bike helmet, sun hat, hijab, earmuffs, bow, top hat, hair tie, goggles, mask, party hat, snapback, hair clip, visor, beret, turban, du rag
+at 70: 98
+gems: deerstalker, fascinator, Mitre, Pith helmet, Tricorn, bearskin, sou'wester, ushanka
+lures: fedora, sombrero, fez, tin foil hat
+
+== 669 | colourthings | Name a colour that is also something else (like ORANGE)
+1-3: lime, orange, gold
+4-10: peach, rose, silver, violet, lemon, cherry, plum
+11-30: chocolate, olive, salmon, mint, lavender, cream, turquoise, coral, emerald, ruby, lilac, bronze, copper, sky, coffee, amber, banana, strawberry, indigo, tan
+at 70: 85
+gems: Cardinal, peacock, sepia, sienna, periwinkle, jet, Obsidian, Magnolia
+lures: aubergine, burgundy, maroon, fuchsia, navy, teal, Chartreuse
+
+== 670 | jobs | Name a job that ends in -er
+1-3: teacher, firefighter, police officer
+4-10: lawyer, engineer, farmer, soldier, programmer, singer, carpenter
+11-30: writer, plumber, waiter, baker, mail carrier, cashier, youtuber, manager, bus driver, dancer, hairdresser, banker, butcher, zookeeper, photographer, designer, truck driver, construction worker, painter, dishwasher
+at 70: 53
+gems: 
+lures: 
+
+== 671 | jobs | Name a job that ends in -or or -ist
+1-3: doctor, dentist, actor
+4-10: artist, scientist, psychologist, professor, pharmacist, journalist, janitor
+11-30: receptionist, mayor, florist, counselor, translator, director, archaeologist, sailor, physicist, senator, exterminator, editor, chiropractor, chemist, tailor, physical therapist, sculptor, economist, optometrist, geologist
+at 70: 19
+gems: 
+lures: 
+
+== 672 | jobs | Name a job with two or more words in its title
+1-3: police officer, mail carrier, bus driver
+4-10: flight attendant, real estate agent, truck driver, construction worker, taxi driver, delivery driver, travel agent
+11-30: security guard, dog walker, cybersecurity analyst, wedding planner, social worker, park ranger, personal trainer, physical therapist, web developer, event planner, game developer, news anchor, it support, tour guide, air traffic controller, data scientist, ticket taker
+at 70: 45
+gems: 
+lures: 
+
+== 673 | jobs | Name a job that starts with C or D
+1-3: doctor, dentist, chef
+4-10: carpenter, cashier, ceo, detective, dancer, coach, designer
+11-30: construction worker, clown, dishwasher, courier, counselor, director, dj, delivery driver, comedian, captain, dog walker, cybersecurity analyst, chiropractor, chemist, chauffeur, dietitian, data scientist
+at 70: 14
+gems: 
+lures: 
+
+== 674 | clothing | Name a piece of clothing that starts with S
+1-3: shirt, socks, shorts
+4-10: sweater, skirt, shoes, scarf, sweatshirt, sweatpants, sneakers
+11-30: suit, Sandals, slippers, swimsuit, skinny jeans, Slides, stockings, suspenders, sundress, Sun hat, sari, stilettos, scrubs, slacks, Snow pants, ski mask, swim trunks, shawl, sweater vest, sarong
+at 70: 47
+gems: Spats, Sou'wester, Serape, Smoking jacket, Sherwani, Shalwar kameez, surplice
+lures: Sombrero
+dropped: Graduation cap
+
+== 675 | boynames | Name a boy's name with exactly four letters
+1-3: john, jack, noah
+4-10: liam, ryan, luke, mike, adam, mark, alex
+11-30: kyle, eric, matt, evan, owen, josh, jake, nick, paul, sean, zach, theo, levi, dave, will, cole, finn, jose, ezra, juan
+at 70: 99
+gems: Amos, Boaz, Esau, Leif, Ivor, Nils, Yves
+lures: 
+
+== 676 | girlnames | Name a girl's name that ends in A
+1-3: Emma, Olivia, Sophia
+4-10: Isabella, Ava, Mia, Anna, Ella, Jessica, Amelia
+11-30: Bella, Samantha, Victoria, Sofia, Stella, Luna, Layla, Julia, Maria, Amanda, Laura, Rebecca, Aria, Maya, Nora, Angela, Eva, Camila, Brianna, Kayla
+at 70: 161
+gems: Henrietta, Philippa, Wilhelmina, Cordelia, Theodora, Araminta, Zenobia
+lures: Ophelia, Bertha
+
+== 677 | girlnames | Name a girl's name with exactly five letters
+1-3: Emily, Sarah, Grace
+4-10: Chloe, Megan, Alice, katie, Ellie, Bella, Molly
+11-30: Julia, Sofia, Maria, Kayla, Laura, Avery, Layla, Riley, Paige, Hazel, Daisy, Karen, Susan, Holly, Naomi, Sadie, Piper, Linda, Nancy, Diana
+at 70: 184
+gems: Dinah, Hilda, Hedda, Liesl, Golda, Gerda, Tilda
+lures: Ethel
+
+== 678 | boynames | Name a boy's name that ends in N
+1-3: john, ryan, ethan
+4-10: nathan, jason, brandon, kevin, justin, aiden, benjamin
+11-30: logan, mason, dylan, evan, owen, jonathan, austin, jordan, aaron, brian, sean, Christian, dan, jackson, ian, cameron, steven, sebastian, jayden, julian
+at 70: 107
+gems: Crispin, Eamon, Florian, Lucian, Caspian, Octavian, Merlin, Lachlan
+lures: 
+
+== 682 | kitchen | Name something in a kitchen that starts with S or P
+1-3: plate, spoon, pot
+4-10: pan, stove, spatula, sink, paper towels, sponge, saucepan
+11-30: salt shaker, pressure cooker, slow cooker, pizza cutter, pitcher, peeler, plastic wrap, saucer, sharpener, platter, steak knife, soup spoon, placemat, skewer, sieve, pepper grinder, spice rack, piping bag, parchment paper, popcorn maker
+at 70: 6
+gems: 
+lures: 
+
+== 683 | vehicles | Name a vehicle with two or more words in its name
+1-3: fire truck, school bus, police car
+4-10: race car, hot air balloon, pickup truck, garbage truck, Ice cream truck, dump truck, golf cart
+11-30: cruise ship, monster truck, tow truck, Sports car, space shuttle, jet ski, go kart, cement mixer, semi truck, aircraft carrier, double decker bus, Food truck, dirt bike, Mountain bike, cable car, Hot rod, steam train, bullet train, fighter jet, private jet
+at 70: 132
+gems: Hansom cab, Milk float, Cherry picker, penny farthing, Sedan chair, Dragon boat, Road train, Soapbox car
+lures: 
+
+== 685 | holidays | Name a holiday or festival that is not in December
+1-3: halloween, easter, valentines day
+4-10: new years, thanksgiving, fourth of july, mothers day, st patricks day, lunar new year, fathers day
+11-30: mardi gras, april fools day, ramadan, labor day, diwali, passover, memorial day, groundhog day, earth day, cinco de mayo, eid, day of the dead, martin luther king day, rosh hashanah, good friday, veterans day, yom kippur, juneteenth, columbus day, presidents day
+at 70: 37
+gems: 
+lures: 
+
+== 686 | desserts | Name a dessert with two or more words in its name
+1-3: ice cream, birthday cake, apple pie
+4-10: fruit salad, ice cream sandwich, chocolate cake, mince pie, ice cream cone, lemon drizzle cake, chocolate fudge cake
+11-30: swiss roll, banoffee pie, strawberries and cream, christmas pudding, cake pop, chocolate bar, cookie dough, pumpkin pie, choc ice, ras malai, easter egg, carrot cake, milk and cookies, banana split, apple turnover, chocolate truffles, mississippi mud pie, red velvet cake, apple fritter, tapioca pudding
+at 70: 300
+gems: 
+lures: 
+
+== 832 | ab_bridges | Name a famous bridge
+1-3: Golden Gate Bridge, Brooklyn Bridge, London Bridge
+4-10: Tower Bridge, George Washington Bridge, Bay Bridge, Sydney Harbour Bridge, Francis Scott Key Bridge, Manhattan Bridge, Verrazzano-Narrows Bridge
+11-30: Mackinac Bridge, Williamsburg Bridge, Queensboro Bridge, Chesapeake Bay Bridge, Seven Mile Bridge, Millennium Bridge, Rainbow Bridge, Rialto Bridge, Charles Bridge, Benjamin Franklin Bridge, Sunshine Skyway Bridge, Edmund Pettus Bridge, Tappan Zee Bridge, Lake Pontchartrain Causeway, Ambassador Bridge, New River Gorge Bridge, Royal Gorge Bridge, Robert F. Kennedy Bridge, Zakim Bridge, Westminster Bridge
+at 70: 90
+gems: Living root bridges, Rakotzbrücke (Devil's Bridge), Glenfinnan Viaduct, Mathematical Bridge, Magdeburg Water Bridge, Eshima Ohashi Bridge, Q'eswachaka rope bridge, Hussaini Bridge
+lures: Ponte Vecchio, Tacoma Narrows Bridge, Bridge of Sighs
+
+== 833 | ab_manhattan | Name a neighborhood in Manhattan
+1-3: Harlem, Times Square, SoHo
+4-10: Chinatown, Upper East Side, Chelsea, Greenwich Village, Little Italy, Upper West Side, Midtown
+11-30: Tribeca, Financial District, Hell's Kitchen, Lower East Side, East Village, West Village, Lower Manhattan, Washington Heights, Hudson Yards, Union Square, Spanish Harlem, Battery Park City, Gramercy, Murray Hill, Flatiron, Upper Manhattan, Koreatown, Theater District, Garment District, Morningside Heights
+at 70: 23
+gems: Tudor City, Strivers' Row, Sugar Hill, Five Points, Tin Pan Alley, Curry Hill
+lures: Meatpacking District, Alphabet City
+
+== 834 | ab_nycmuseums | Name a museum in New York City
+1-3: The Met, American Museum of Natural History, MoMA
+4-10: Guggenheim, 9/11 Memorial & Museum, Intrepid Museum, Madame Tussauds, Whitney, Brooklyn Museum, Ellis Island Immigration Museum
+11-30: Frick, Tenement Museum, Museum of the City of New York, Transit Museum, Children's Museum of Manhattan, Museum of Illusions, New Museum, Cooper Hewitt, Morgan Library, Museum of the Moving Image, New-York Historical Society, Spyscape, Museum of Broadway, Jewish Museum, Museum of Mathematics (MoMath), MoMA PS1, Neue Galerie, Hall of Science, Museum of Arts and Design, Museum of the American Indian
+at 70: 24
+gems: Edgar Allan Poe Cottage, Louis Armstrong House, Hamilton Grange, Morris-Jumel Mansion, Theodore Roosevelt Birthplace, Museum of the Dog, Jackie Robinson Museum, Merchant's House
+lures: Cloisters, Museum of Ice Cream
+
+== 835 | ab_nycparks | Name a park in New York City
+1-3: Central Park, Prospect Park, Bryant Park
+4-10: Washington Square Park, Battery Park, High Line, Union Square Park, Madison Square Park, Brooklyn Bridge Park, Flushing Meadows–Corona Park
+11-30: Riverside Park, Hudson River Park, Little Island, Governors Island, Tompkins Square Park, Van Cortlandt Park, Randall's Island Park, Fort Tryon Park, Morningside Park, Coney Island Beach & Boardwalk, McCarren Park, Marcus Garvey Park, Domino Park, City Hall Park, Fort Greene Park, East River Park, Inwood Hill Park, Astoria Park, Forest Park, Zuccotti Park
+at 70: 36
+gems: Rucker Park, Bowling Green, Paley Park, Four Freedoms Park, Freshkills Park, Christopher Park, Floyd Bennett Field
+lures: Pelham Bay Park, Gramercy Park
+
+== 836 | ab_nystreets | Name a famous street or avenue in New York City
+1-3: Broadway, Wall Street, Fifth Avenue
+4-10: Park Avenue, Madison Avenue, 42nd Street, Lexington Avenue, 34th Street, Canal Street, Houston Street
+11-30: Bleecker Street, Sixth Avenue (Avenue of the Americas), Seventh Avenue, Delancey Street, 14th Street, 125th Street, The Bowery, Christopher Street, Central Park West, Central Park South, Fulton Street, Riverside Drive, FDR Drive, West Side Highway, Malcolm X Boulevard (Lenox Avenue), Amsterdam Avenue, First Avenue, Eighth Avenue, Columbus Avenue, Waverly Place
+at 70: 89
+gems: Doyers Street, Sedgwick Avenue, Arthur Avenue, Strivers' Row, Maiden Lane, Shubert Alley, Tin Pan Alley, Ingram Street
+lures: Mulberry Street, St. Marks Place
+
+== 837 | ab_nyclandmarks | Name a New York City landmark or building
+1-3: Empire State Building, Statue of Liberty, Times Square
+4-10: Central Park, Brooklyn Bridge, One World Trade Center, Chrysler Building, Rockefeller Center, Grand Central Terminal, Madison Square Garden
+11-30: 9/11 Memorial & Museum, Flatiron Building, Twin Towers, Yankee Stadium, Wall Street, Radio City Music Hall, Charging Bull (Wall Street Bull), Metropolitan Museum of Art, Ellis Island, Trump Tower, Coney Island, Top of the Rock, Broadway, St. Patrick's Cathedral, New York Public Library, Macy's, The Vessel, American Museum of Natural History, Lincoln Center, Carnegie Hall
+at 70: 93
+gems: Ghostbusters Firehouse, Little Red Lighthouse, Cleopatra's Needle, Grant's Tomb, Belvedere Castle, Parachute Jump, Balto statue, Richard Rodgers Theatre
+lures: The Dakota, The Oculus, High Line
+
+== 852 | ab_mathematicians | Name a mathematician
+1-3: Newton, Pythagoras, Euclid
+4-10: Euler, Gauss, Leibniz, Hypatia, Riemann, Ramanujan, Archimedes
+11-30: Descartes, Nash, Fibonacci, Pascal, Galileo, Fermat, Turing, Lovelace, von Neumann, al-Khwarizmi, Godel, Hilbert, Perelman, Aryabhata, Khayyam, Erdos, Noether, Laplace, Poincare, Galois
+at 70: 152
+gems: 
+lures: 
+
+== 858 | ab_knots | Name a kind of knot
+1-3: Square knot, Slip knot, Double knot
+4-10: Bowline, Bow knot, Granny knot, Figure-eight knot, Overhand knot, Noose, Windsor knot
+11-30: Hangman's knot, Clove hitch, Half hitch, Celtic knot, Half Windsor knot, Fisherman's knot, Sailor's knot, Taut-line hitch, Sheet bend, Surgeon's knot, Trucker's hitch, Gordian knot, Four-in-hand knot, Anchor bend, Hitch, Cleat hitch, Improved clinch knot, Halter hitch, Prusik knot, Timber hitch
+at 70: 22
+gems: Highwayman's hitch, Turk's head knot, Bimini twist, Zeppelin bend, Cat's paw, Matthew Walker knot, Ian knot, Honda knot
+lures: Monkey's fist, Sheepshank
+
+== 865 | ab_carmodels | Name a car model (like the Mustang)
+1-3: Chevrolet Camaro, Ford Mustang, Chevrolet Corvette
+4-10: Honda Civic, Toyota Camry, Toyota Corolla, Dodge Charger, Dodge Challenger, Honda Accord, Tesla Model S
+11-30: Ford F-150, Tesla Cybertruck, Tesla Model 3, Jeep Wrangler, Toyota Prius, Volkswagen Beetle, Ford Model T, Tesla Model X, Porsche 911, Chevrolet Silverado, Tesla Model Y, Ford Bronco, Chevrolet Tahoe, Cadillac Escalade, Ford Explorer, Toyota Supra, Chevrolet Impala, Toyota RAV4, Nissan Altima, Mini Cooper
+at 70: 474
+gems: Tucker 48, Hudson Hornet, Peel P50, Isetta, Volkswagen Karmann Ghia, Plymouth Superbird, Chevrolet Corvair, Lancia Stratos
+lures: DeLorean, AMC Gremlin, Ford Pinto, Pontiac Aztek, Yugo

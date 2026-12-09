@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/e63334287a3deaa3/lang.js"></script>
+<script src="/e63334287a3deaa3/forkful/es.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Forkful</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#04111f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<script src="/e63334287a3deaa3/stats.js" data-game="forkful" data-board-in="#lbSlot" defer></script>
+<link rel="stylesheet" href="/e63334287a3deaa3/wordplay/kit.css">
+<style>
+/* Forkful: a chess puzzle a day plus practice. The board is 64 squares in a CSS grid with the pieces on a layer above
+   them (each piece an inline SVG drawn for this game, see PIECES), moved with transforms so moves can slide. */
+:root{--lt:#e4eadb;--dk:#6c90a6;--sel:rgba(255,209,102,.62);--last:rgba(79,227,193,.42);--bad:rgba(255,92,122,.7);--hint:rgba(180,139,255,.75)}
+#game{position:fixed;left:0;right:0;bottom:0;top:var(--top);background:radial-gradient(ellipse at 50% 20%,#0d2647 0%,#04111f 75%)}
+#wrap{width:100%;max-width:1400px;height:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:8px max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));min-height:0}
+#modeSlot{flex:none}
+#main{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:10px}
+#boardBox{flex:none;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center}
+#board{position:relative;width:320px;height:320px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #0a1c33,0 0 0 5px rgba(79,227,193,.25),0 18px 40px rgba(0,0,0,.45);touch-action:none;user-select:none;-webkit-user-select:none;flex:none}
+#squares{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+.sq{position:relative;background:var(--lt)}
+.sq.d{background:var(--dk)}
+.sq::before{content:'';position:absolute;inset:0;pointer-events:none}
+.sq.last::before{background:var(--last)}
+.sq.sel::before{background:var(--sel)}
+.sq.chk::before{background:radial-gradient(circle,rgba(255,92,122,.95) 0%,rgba(255,92,122,.55) 45%,rgba(255,92,122,0) 72%)}
+.sq.bad::before{background:var(--bad)}
+.sq.hint::before{box-shadow:inset 0 0 0 4px var(--hint);background:rgba(180,139,255,.25)}
+.sq.over::before{box-shadow:inset 0 0 0 3px rgba(255,255,255,.75)}
+.sq.dot::after{content:'';position:absolute;left:36%;top:36%;width:28%;height:28%;border-radius:50%;background:rgba(4,17,31,.32);pointer-events:none}
+.sq.ring::after{content:'';position:absolute;inset:4%;border-radius:50%;border:5px solid rgba(4,17,31,.3);pointer-events:none}
+.sq .cf,.sq .cr{position:absolute;font:800 11px/1 var(--f-u);pointer-events:none;opacity:.85}
+.sq .cf{right:3px;bottom:2px}.sq .cr{left:3px;top:3px}
+.sq.d .cf,.sq.d .cr{color:var(--lt)}.sq:not(.d) .cf,.sq:not(.d) .cr{color:var(--dk)}
+#pieces{position:absolute;inset:0;pointer-events:none}
+.pc{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transition:transform .2s ease;will-change:transform}
+.pc.now{transition:none}
+.pc.drag{transition:none;z-index:5;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.pc svg{width:100%;height:100%;display:block}
+.pw{fill:#fbf5e6;stroke:#1b2232;stroke-width:4;stroke-linejoin:round}.pw .a{fill:none;stroke:#1b2232;stroke-width:3;stroke-linecap:round}.pw .e{fill:#1b2232;stroke:none}
+.pb{fill:#252b3b;stroke:#0a0e16;stroke-width:4;stroke-linejoin:round}.pb .a{fill:none;stroke:#8fa0c6;stroke-width:3;stroke-linecap:round}.pb .e{fill:#cfd8ee;stroke:none}
+#promo{position:absolute;inset:0;background:rgba(4,17,31,.55);display:flex;align-items:center;justify-content:center;z-index:8}
+#promo .pick{display:flex;gap:6px;background:var(--panel-3);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#promo button{width:var(--psz,60px);height:var(--psz,60px);border-radius:10px;border:1px solid var(--line);background:var(--lt);padding:4px;cursor:pointer}
+#promo button:hover,#promo button:focus-visible{background:#fff3cf}
+#promo svg{width:100%;height:100%;display:block}
+/* the panel beside or under the board */
+#side{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch}
+#side>*{flex:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+#who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#who .tm{display:inline-flex;align-items:center;gap:8px;font:700 21px/1.1 var(--f-d)}
+#who .tm i{width:18px;height:18px;border-radius:50%;border:2px solid #0a0e16;display:block;flex:none}
+#who .tm i.w{background:#fbf5e6}#who .tm i.b{background:#252b3b;border-color:#8fa0c6}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{font:800 12px/1 var(--f-u);padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip.goal{background:rgba(79,227,193,.14);border-color:rgba(79,227,193,.45);color:var(--aqua)}
+#msg{margin:6px 0 0;font:700 15px/1.35 var(--f-u);color:var(--ink-2);min-height:1.35em}
+#msg.good{color:var(--green)}#msg.bad{color:var(--coral)}#msg.win{color:var(--green);font:700 19px/1.25 var(--f-d)}
+#acts{display:flex;gap:8px;flex-wrap:wrap}
+#acts .ghost,#acts .cta{font-size:15px;padding:9px 14px}
+#acts .cta{font-size:16px}
+#lbSlot{margin-left:auto;display:flex;align-items:center}
+#lbSlot>div{margin:0!important;width:auto!important}
+#lbSlot button{min-height:40px!important}
+#moves{font:700 14px/1.6 var(--f-u);color:var(--ink-2);min-height:0;overflow:auto;max-height:120px;font-variant-numeric:tabular-nums}
+#moves:empty{display:none}
+#moves span{white-space:nowrap;margin-right:6px}
+#moves b{color:var(--ink-3);font-weight:700;margin-right:3px}
+#moves em{font-style:normal;color:var(--ink)}
+#moves .me{color:var(--aqua)}
+#rate{display:flex;align-items:center;gap:10px;font:700 14px var(--f-u);color:var(--ink-2);flex-wrap:wrap}
+#rate b{font:700 26px/1 var(--f-d);color:var(--ink);font-variant-numeric:tabular-nums}
+#rate .up{color:var(--green)}#rate .dn{color:var(--coral)}
+#after{font:600 13.5px/1.4 var(--f-u);color:var(--ink-2)}
+#after a{color:var(--ink-3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* wide screens and phones held sideways: the panel goes beside the board */
+@media (min-aspect-ratio:1/1){
+  #main{flex-direction:row;align-items:stretch}
+  #boardBox{flex:1 1 0}
+  #side{flex:none;width:min(340px,42vw);justify-content:flex-start;align-self:center;max-height:100%}
+  #moves{max-height:none}
+}
+@media (min-aspect-ratio:1/1) and (max-height:520px){
+  #wrap{gap:6px;padding-top:6px}
+  .card{padding:8px 10px}
+  #who .tm{font-size:18px}
+  #msg{font-size:14px}
+  #acts .ghost,#acts .cta{padding:7px 11px;font-size:14px}
+  #rate b{font-size:21px}
+}
+@media (max-aspect-ratio:1/1) and (max-height:700px){ #moves{max-height:56px} }
+</style>
+</head>
+<body>
+<main id="game">
+  <div id="wrap">
+    <div id="modeSlot"></div>
+    <div id="main">
+      <div id="boardBox">
+        <div id="board" role="application" aria-label="Chess board">
+          <div id="squares"></div>
+          <div id="pieces"></div>
+        </div>
+      </div>
+      <div id="side">
+        <div class="card" id="infoCard">
+          <div id="who"><span class="tm"><i></i><span id="whoTxt"></span></span><span class="chips" id="chips"></span></div>
+          <p id="msg" role="status" aria-live="polite"></p>
+        </div>
+        <div id="acts"><div id="lbSlot"></div></div>
+        <div class="card" id="rateCard" hidden><div id="rate"></div></div>
+        <div class="card" id="moves" aria-label="Moves"></div>
+        <div id="after" hidden></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="/e63334287a3deaa3/wordplay/kit.js"></script>
+<script src="/e63334287a3deaa3/forkful/chess.js"></script>
+<script src="/e63334287a3deaa3/forkful/puzzles.js"></script>
+<script>
+'use strict';
+const C = window.ForkChess, F = window.FORKFUL, K = window.Kit, $ = K.$, h = K.h, store = K.store;
+const SLUG = 'forkful';
+// Language (lang.js): the page's words are in es.js; text built in code goes through TR().
+const TR = (s, v) => window.BackRoomLang ? BackRoomLang.t(s, v) : s.replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m);
+
+// ---------------------------------------------------------------- the pieces (drawn for this game, 100 × 100)
+const PIECES = {
+  p: '<circle cx="50" cy="31" r="12"/><path d="M36 79C36 63 41 55 45 50h10c4 5 9 13 9 29z"/><rect x="37" y="44" width="26" height="7" rx="3.5"/>',
+  r: '<path d="M33 79l3-37h28l3 37z"/><path d="M28 43V20h10v8h7v-8h10v8h7v-8h10v23z"/><path class="a" d="M36 52h28"/>',
+  b: '<path d="M40 66l-6 13h32l-6-13z"/><rect x="37" y="59" width="26" height="8" rx="4"/><path d="M50 18c15 11 17 30 9 41H41c-8-11-6-30 9-41z"/><circle cx="50" cy="14" r="5"/><path class="a" d="M57 30l-9 12"/>',
+  q: '<path d="M32 70l-4 9h44l-4-9z"/><rect x="30" y="63" width="40" height="8" rx="4"/><path d="M31 64L22 30l15 16 13-24 13 24 15-16-9 34z"/><circle cx="22" cy="27" r="5"/><circle cx="37" cy="22" r="4.5"/><circle cx="50" cy="16" r="5"/><circle cx="63" cy="22" r="4.5"/><circle cx="78" cy="27" r="5"/>',
+  k: '<path d="M32 70l-4 9h44l-4-9z"/><rect x="30" y="63" width="40" height="8" rx="4"/><path d="M31 64c-9-14-5-28 9-27 5 0 8 4 10 8 2-4 5-8 10-8 14-1 18 13 9 27z"/><path d="M47 8h6v7h7v6h-7v12h-6V21h-7v-6h7z"/><path class="a" d="M50 45v16"/>',
+  n: '<path d="M33 79c0-12 5-19 10-25-6 2-13 4-19 2-7-2-9-8-5-12l16-14 3-12 8 8c17 0 27 14 26 31-1 9-2 15-2 22z"/><path class="a" d="M47 27c11 2 18 12 18 28"/><circle class="e" cx="38" cy="36" r="2.6"/>'
+};
+const NAMES = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+const svgOf = p => '<svg viewBox="0 0 100 100" class="' + (C.colorOf(p) === 'w' ? 'pw' : 'pb') + '" aria-hidden="true">' + PIECES[p.toLowerCase()] + '</svg>';
+
+// ---------------------------------------------------------------- puzzles
+// A row is id|FEN|moves|rating|goal[.tactic]; the first move is the opponent's, played for you.
+function parseRow(row) {
+  const c = row.split('|'), g = c[4].split('.');
+  return { id: c[0], fen: c[1], moves: c[2].split(' '), rating: +c[3], goal: g[0], tac: g[1] != null ? F.tactics[+g[1]] : '' };
+}
+const DAILY = F.daily.map(l => l.split('\n'));
+const POOL = F.pool.split('\n').map(parseRow);
+const BY_ID = {}; POOL.forEach((p, i) => BY_ID[p.id] = i);
+// Day n of a weekday takes the next puzzle of that weekday's list (Monday easiest ... Sunday hardest), the same for everyone.
+function weekdayOf(k) { const d = new Date(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6, 8), 12); return (d.getDay() + 6) % 7; } // 0 = Monday
+function dailyFor(k) {
+  const w = weekdayOf(k), list = DAILY[w], L = list.length;
+  let wk = Math.floor((K.dayNum(k) - 1) / 7); if (wk < 0) wk = ((wk % L) + L) % L;
+  const cyc = Math.floor(wk / L), order = K.shuffle(Array.from({ length: L }, (_, i) => i), K.rng('forkful-' + w + '-' + cyc));
+  return parseRow(list[order[wk - cyc * L]]);
+}
+const DAYNAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const LEVELS = ['easiest', 'easy', 'medium', 'medium', 'tricky', 'hard', 'hardest'];
+const goalText = g => g === 'w' ? TR('Win material') : TR('Mate in {n}', { n: g.slice(1) });
+const TACTIC_NAMES = { smotheredMate: 'Smothered mate', backRankMate: 'Back-rank mate', doubleCheck: 'Double check', enPassant: 'En passant', castling: 'Castling',
+  underPromotion: 'Underpromotion', promotion: 'Promotion', fork: 'Fork', pin: 'Pin', skewer: 'Skewer', discoveredAttack: 'Discovered attack', xRayAttack: 'X-ray',
+  deflection: 'Deflection', attraction: 'Attraction', clearance: 'Clearance', interference: 'Interference', intermezzo: 'In-between move', capturingDefender: 'Remove the defender',
+  trappedPiece: 'Trapped piece', zugzwang: 'Zugzwang', quietMove: 'Quiet move', sacrifice: 'Sacrifice', hangingPiece: 'Loose piece', exposedKing: 'Exposed king', advancedPawn: 'Advanced pawn' };
+
+// ---------------------------------------------------------------- saved data
+// forkful:day   { day, id, ply, mist, hints, marks, done, win, t0, t1 }   (today's daily, so it can be picked up mid-way)
+// forkful:prac  { r, n, solved, streak, best, peak, recent:[ids], cur:{id, ply, mist, hints, marks} }
+// daily:forkful the shared daily record (wordplay/kit.js): score = slips (wrong moves + hints), tries = slips + 1
+const blankPrac = () => ({ r: 1000, n: 0, solved: 0, streak: 0, best: 0, peak: 1000, recent: [], cur: null });
+function loadPrac() { const o = store.get('forkful:prac', null); const b = blankPrac(); if (!o || typeof o !== 'object') return b; for (const k in b) if (o[k] == null || typeof o[k] !== typeof b[k] && k !== 'cur') o[k] = b[k]; if (!Array.isArray(o.recent)) o.recent = []; return o; }
+let prac = loadPrac();
+
+// ---------------------------------------------------------------- game state
+const G = {
+  mode: 'daily', pz: null, pos: null, ply: 0, solver: 'w', flip: false, mist: 0, hints: 0, marks: [], busy: false, done: false, win: false, gaveUp: false,
+  sel: -1, targets: [], last: null, sans: [], hintSq: [], clean: true, hintLvl: 0, token: 0, noRate: false, markNow: ''
+};
+let shellApi = null, mode = null;
+
+// ---------------------------------------------------------------- board drawing
+const board = $('board'), sqEls = [], pcLayer = $('pieces');
+for (let i = 0; i < 64; i++) { const e = document.createElement('div'); e.className = 'sq'; sqEls.push(e); $('squares').appendChild(e); }
+// display index (0 = top left) <-> square
+const sqAt = di => { const r = di >> 3, f = di & 7; return G.flip ? r * 8 + (7 - f) : (7 - r) * 8 + f; };
+const dispOf = sq => { const f = sq & 7, r = sq >> 3; return G.flip ? r * 8 + (7 - f) : (7 - r) * 8 + f; };
+function layoutSquares() {
+  for (let di = 0; di < 64; di++) {
+    const sq = sqAt(di), e = sqEls[di], f = sq & 7, r = sq >> 3;
+    e.className = 'sq' + ((f + r) % 2 === 0 ? ' d' : '');
+    e.dataset.sq = sq; e.innerHTML = '';
+    if ((di >> 3) === 7) e.appendChild(h('span', { class: 'cf', text: 'abcdefgh'[f] }));
+    if ((di & 7) === 0) e.appendChild(h('span', { class: 'cr', text: String(r + 1) }));
+  }
+}
+function xy(sq) { const di = dispOf(sq); return 'translate(' + (di & 7) * 100 + '%,' + (di >> 3) * 100 + '%)'; }
+let pcEls = {}; // square -> element
+function drawPieces(pos, instant) {
+  const keep = {};
+  for (let sq = 0; sq < 64; sq++) {
+    const p = pos.b[sq]; if (!p) continue;
+    let e = pcEls[sq];
+    if (!e || e.dataset.p !== p) { if (e) e.remove(); e = h('div', { class: 'pc now', 'data-p': p }); e.innerHTML = svgOf(p); pcLayer.appendChild(e); }
+    if (instant) e.classList.add('now');
+    e.style.transform = xy(sq); keep[sq] = e;
+  }
+  for (const sq in pcEls) if (keep[sq] !== pcEls[sq]) pcEls[sq].remove();
+  pcEls = keep;
+  requestAnimationFrame(() => { for (const sq in pcEls) pcEls[sq].classList.remove('now'); });
+}
+function marks() {
+  sqEls.forEach(e => e.classList.remove('last', 'sel', 'chk', 'dot', 'ring', 'hint', 'bad', 'over'));
+  const S = sq => sqEls[dispOf(sq)];
+  if (G.last) { S(G.last.from).classList.add('last'); S(G.last.to).classList.add('last'); }
+  if (G.pos && C.inCheck(G.pos)) { const k = C.kingSq(G.pos, G.pos.turn); if (k >= 0) S(k).classList.add('chk'); }
+  G.hintSq.forEach(sq => S(sq).classList.add('hint'));
+  if (G.sel >= 0) {
+    S(G.sel).classList.add('sel');
+    G.targets.forEach(m => S(m.to).classList.add(G.pos.b[m.to] || m.flag === 'ep' ? 'ring' : 'dot'));
+  }
+}
+function render(instant) { drawPieces(G.pos, instant); marks(); }
+// Slide the moving piece (and the rook when castling), then settle on the new position.
+function animate(m, next, done) {
+  const e = pcEls[m.from];
+  if (e) { e.classList.remove('now', 'drag'); e.style.transform = xy(m.to); }
+  const cap = m.flag === 'ep' ? m.to + (C.colorOf(m.piece) === 'w' ? -8 : 8) : m.to;
+  if (m.cap && pcEls[cap] && pcEls[cap] !== e) { pcEls[cap].remove(); delete pcEls[cap]; }
+  if (m.flag === 'K' || m.flag === 'Q') { const rf = m.flag === 'K' ? m.from + 3 : m.from - 4, rt = m.flag === 'K' ? m.from + 1 : m.from - 1; if (pcEls[rf]) pcEls[rf].style.transform = xy(rt); }
+  if (e) { delete pcEls[m.from]; if (pcEls[m.to] && pcEls[m.to] !== e) pcEls[m.to].remove(); pcEls[m.to] = e; }
+  if (m.flag === 'K' || m.flag === 'Q') { const rf = m.flag === 'K' ? m.from + 3 : m.from - 4, rt = m.flag === 'K' ? m.from + 1 : m.from - 1; if (pcEls[rf]) { pcEls[rt] = pcEls[rf]; delete pcEls[rf]; } }
+  setTimeout(() => { if (next) { G.pos = next; drawPieces(next); marks(); } if (done) done(); }, 210);
+}
+// Wide screens and phones held sideways: board on the left as big as the height allows, the mode switch at the top of the
+// panel. Tall screens: the mode switch, then the board as wide as the screen (leaving room for the panel), then the panel.
+const SIDE_MIN = 190;
+function sizeBoard() {
+  const box = $('boardBox'), main = $('main'), side = $('side'), slot = $('modeSlot');
+  const land = matchMedia('(min-aspect-ratio:1/1)').matches;
+  if (land && slot.parentNode !== side) side.insertBefore(slot, side.firstChild);
+  if (!land && slot.parentNode !== $('wrap')) $('wrap').insertBefore(slot, main);
+  let raw;
+  if (land) { box.style.height = ''; raw = Math.min(box.clientWidth, box.clientHeight); }
+  else { raw = Math.min(main.clientWidth, main.clientHeight - SIDE_MIN); box.style.height = Math.max(160, raw) + 'px'; }
+  const s = Math.max(160, Math.floor(raw / 8) * 8);
+  board.style.width = board.style.height = s + 'px';
+  board.style.setProperty('--psz', Math.round(s / 8 * 1.05) + 'px');
+}
+
+// ---------------------------------------------------------------- the panel
+function setMsg(t, cls) { const m = $('msg'); m.textContent = t; m.className = cls || ''; }
+function panel() {
+  const p = G.pz; if (!p) return;
+  const dot = $('who').querySelector('i'); dot.className = G.solver;
+  $('whoTxt').textContent = G.solver === 'w' ? TR('White to play') : TR('Black to play');
+  const chips = $('chips'); chips.innerHTML = '';
+  chips.appendChild(h('span', { class: 'chip goal', text: goalText(p.goal) }));
+  if (G.mode === 'daily') chips.appendChild(h('span', { class: 'chip', text: TR(DAYNAMES[weekdayOf(K.today())]) + ' · ' + TR(LEVELS[weekdayOf(K.today())]) }));
+  if (G.mode === 'free' || G.done) chips.appendChild(h('span', { class: 'chip', title: TR('Puzzle rating'), text: '★ ' + p.rating }));
+  // moves played so far, numbered
+  const mv = $('moves'); mv.innerHTML = '';
+  G.sans.forEach(x => {
+    const s = h('span', null, [x.num ? h('b', { text: x.num }) : null, h('em', { class: x.me ? 'me' : '', text: x.san })]); mv.appendChild(s);
+  });
+  mv.scrollTop = mv.scrollHeight;
+  // buttons
+  const a = $('acts'), lb = $('lbSlot'); a.innerHTML = '';
+  if (!G.done) {
+    a.appendChild(h('button', { class: 'ghost', id: 'hintBtn', type: 'button', text: G.hintLvl === 0 ? TR('💡 Hint') : TR('💡 Show the move'), onclick: hint, disabled: G.busy || G.hintLvl >= 2 ? '' : null }));
+    a.appendChild(h('button', { class: 'ghost', id: 'giveBtn', type: 'button', text: TR('Show solution'), onclick: giveUp, disabled: G.busy ? '' : null }));
+  } else if (G.mode === 'daily') {
+    a.appendChild(h('button', { class: 'cta', id: 'pracBtn', type: 'button', text: TR('Keep going: practice'), onclick: () => { mode.set('free'); } }));
+    a.appendChild(h('button', { class: 'ghost', id: 'shareBtn', type: 'button', text: TR('Share'), onclick: () => shellApi.share() }));
+    a.appendChild(h('button', { class: 'ghost', type: 'button', text: TR('Stats'), onclick: () => shellApi.openStats(distKey()) }));
+  } else {
+    a.appendChild(h('button', { class: 'cta', id: 'nextBtn', type: 'button', text: TR('Next puzzle'), onclick: nextPractice }));
+    a.appendChild(h('button', { class: 'ghost', id: 'retryBtn', type: 'button', text: TR('Try it again'), onclick: () => startPuzzle(G.pz, null, true) }));
+  }
+  a.appendChild(lb); // the Leaderboard button (stats.js puts it in #lbSlot) stays at the end of the row
+  // practice rating
+  const rc = $('rateCard');
+  rc.hidden = G.mode !== 'free';
+  if (G.mode === 'free') {
+    const d = prac.lastDelta || 0;
+    $('rate').innerHTML = '';
+    [h('span', { text: TR('Your rating') }), h('b', { text: String(prac.r) }),
+      d ? h('span', { class: d > 0 ? 'up' : 'dn', text: (d > 0 ? '+' : '') + d }) : null,
+      h('span', { text: TR('Streak {n}', { n: prac.streak }) })].forEach(x => { if (x) $('rate').appendChild(x); });
+  }
+  const af = $('after'); af.hidden = !G.done; af.innerHTML = '';
+  if (G.done) {
+    if (p.tac) af.appendChild(h('div', { text: TR('Idea: {t}', { t: TR(TACTIC_NAMES[p.tac] || p.tac) }) }));
+    af.appendChild(h('div', { html: TR('Puzzle from the Lichess puzzle database (public domain).') + ' <a href="https://lichess.org/training/' + encodeURIComponent(p.id) + '" target="_blank" rel="noopener">#' + p.id + '</a>' }));
+    if (G.mode === 'daily') af.appendChild(h('div', { id: 'nextIn', text: TR('Next daily puzzle in {t}', { t: K.countdown() }) }));
+  }
+}
+setInterval(() => { const e = $('nextIn'); if (e) e.textContent = TR('Next daily puzzle in {t}', { t: K.countdown() }); }, 1000);
+
+// ---------------------------------------------------------------- playing a puzzle
+function sanPush(pos, m) {
+  const me = C.colorOf(m.piece) === G.solver;
+  const num = C.colorOf(m.piece) === 'w' ? pos.full + '.' : (G.sans.length === 0 ? pos.full + '…' : '');
+  G.sans.push({ san: C.san(pos, m), me: me, num: num });
+}
+function clearSel() { G.sel = -1; G.targets = []; }
+// Start (or pick up) a puzzle. saved: { ply, mist, hints, marks } to replay a puzzle in progress. again: a practice retry,
+// which doesn't change the rating a second time.
+function setup(p) {
+  G.token++; G.pz = p; G.pos = C.parseFen(p.fen); G.ply = 0; G.mist = 0; G.hints = 0; G.hintLvl = 0; G.marks = []; G.markNow = '';
+  G.done = false; G.win = false; G.gaveUp = false; G.busy = false; G.sans = []; G.last = null; G.hintSq = []; G.clean = true; clearSel();
+  G.solver = C.other(G.pos.turn); G.flip = G.solver === 'b';
+  layoutSquares(); closePromo();
+}
+function replayTo(n) {
+  for (let i = 0; i < n; i++) { const m = C.findUci(G.pos, G.pz.moves[i]); sanPush(G.pos, m); G.pos = C.make(G.pos, m); G.last = m; }
+  G.ply = n;
+}
+function startPuzzle(p, saved, again) {
+  setup(p); G.noRate = !!again;
+  const replay = saved ? Math.max(0, Math.min(saved.ply | 0, p.moves.length)) : 0;
+  if (replay) {
+    replayTo(replay);
+    G.mist = saved.mist | 0; G.hints = saved.hints | 0; G.marks = Array.isArray(saved.marks) ? saved.marks.slice() : [];
+    G.clean = !G.mist && !G.hints;
+    render(true); panel();
+    if (G.ply >= p.moves.length) { finish(true); return; }
+    if (G.ply % 2 === 0) replyLater(); else setMsg(TR('Your move.'));
+    return;
+  }
+  render(true); panel();
+  G.busy = true; setMsg(TR('Watch the move they play…'));
+  const tk = G.token;
+  setTimeout(() => { if (G.token !== tk) return; playLine(() => { G.busy = false; setMsg(TR('Your move. Find the best one.')); panel(); save(); }); }, 650);
+}
+// Play the next move of the line automatically (the opponent's).
+function playLine(then) {
+  const m = C.findUci(G.pos, G.pz.moves[G.ply]); if (!m) return;
+  const next = C.make(G.pos, m); sanPush(G.pos, m); G.ply++; G.last = m; clearSel();
+  animate(m, next, () => { panel(); if (then) then(); });
+}
+function replyLater() {
+  G.busy = true; panel();
+  const tk = G.token;
+  setTimeout(() => G.token === tk && playLine(() => { G.busy = false; setMsg(TR('Good. Keep going.'), 'good'); panel(); save(); }), 380);
+}
+// The player tries a move. Right: it stays, and the reply plays itself. Wrong: it shows, then goes back.
+function tryMove(m) {
+  if (G.busy || G.done) return;
+  clearSel(); G.hintSq = [];
+  const want = G.pz.moves[G.ply], next = C.make(G.pos, m);
+  const mates = C.status(next) === 'mate';
+  if (C.uci(m) === want || mates) {
+    sanPush(G.pos, m); G.ply++; G.last = m;
+    G.marks.push(G.markNow || 'g'); G.markNow = ''; G.hintLvl = 0;
+    G.busy = true;
+    animate(m, next, () => {
+      G.busy = false;
+      if (mates || G.ply >= G.pz.moves.length) { finish(true); return; }
+      replyLater();
+    });
+    panel();
+    return;
+  }
+  // wrong
+  G.mist++; G.clean = false; G.markNow = G.markNow === 'h' ? 'h' : 'r';
+  G.busy = true; setMsg(TR('Not this one. Try again.'), 'bad');
+  const keep = G.pos;
+  animate(m, null, () => {
+    sqEls[dispOf(m.to)].classList.add('bad');
+    setTimeout(() => { G.busy = false; G.pos = keep; render(); setMsg(TR('Not this one. Try again.'), 'bad'); panel(); save(); }, 520);
+  });
+  save();
+}
+function hint() {
+  if (G.busy || G.done) return;
+  const m = C.findUci(G.pos, G.pz.moves[G.ply]); if (!m) return;
+  if (G.hintLvl >= 2) return;
+  G.hintLvl++; G.hints++; G.clean = false; G.markNow = 'h';
+  clearSel();
+  if (G.hintLvl === 1) { G.hintSq = [m.from]; setMsg(TR('Move the {p} that is marked.', { p: TR(NAMES[m.piece.toLowerCase()]) })); }
+  else { G.hintSq = [m.from, m.to]; setMsg(TR('Move it to the marked square.')); }
+  marks(); panel(); save();
+}
+function giveUp() {
+  if (G.busy || G.done) return;
+  G.gaveUp = true; G.clean = false; G.busy = true; G.hintSq = []; clearSel();
+  setMsg(TR('Here is the line.'));
+  const step = () => {
+    if (G.ply >= G.pz.moves.length) { G.busy = false; finish(false); return; }
+    G.marks.push(C.colorOf(G.pos.b[C.sqOf(G.pz.moves[G.ply].slice(0, 2))]) === G.solver ? 'x' : '');
+    playLine(() => setTimeout(step, 420));
+  };
+  step();
+}
+function distKey() { if (G.gaveUp) return 'x'; const n = G.mist + G.hints; return n >= 3 ? '3' : String(n); }
+
+function finish(win, quiet) {
+  G.done = true; G.win = win; G.busy = false; clearSel(); G.hintSq = [];
+  const slips = G.mist + G.hints;
+  if (win) setMsg(slips === 0 ? TR('Solved! Spotless.') : slips === 1 ? TR('Solved, with 1 slip.') : TR('Solved, with {n} slips.', { n: slips }), 'win');
+  else setMsg(TR('That was the line. You\'ll get the next one.'), 'bad');
+  if (G.mode === 'daily') {
+    const d = store.get('forkful:day', null) || {};
+    if (!quiet || !d.done) {
+      d.done = true; d.win = win; d.t1 = d.t1 || Date.now(); store.set('forkful:day', Object.assign(d, { ply: G.ply, mist: G.mist, hints: G.hints, marks: G.marks }));
+      K.Daily.finish(SLUG, K.today(), { win: win, score: win ? slips : null, tries: win ? slips + 1 : null, time: ((d.t1 || Date.now()) - (d.t0 || Date.now())) / 1000, dist: distKey() });
+      if (win && slips === 0) stat('add', 'perfect', 1);
+    }
+  } else if (!quiet && !G.noRate) {
+    // practice rating: a clean solve is a win against the puzzle's rating, anything else a loss
+    const exp = 1 / (1 + Math.pow(10, (G.pz.rating - prac.r) / 400)), k = prac.n < 20 ? 40 : 24;
+    const s = win && G.clean ? 1 : 0, delta = Math.round(k * (s - exp));
+    prac.r = Math.max(400, Math.min(3200, prac.r + delta)); prac.lastDelta = delta; prac.n++;
+    if (s) { prac.solved++; prac.streak++; } else prac.streak = 0;
+    prac.best = Math.max(prac.best, prac.streak); prac.peak = Math.max(prac.peak, prac.r);
+    prac.recent = prac.recent.filter(x => x !== G.pz.id).concat([G.pz.id]).slice(-400);
+    prac.cur = null; store.set('forkful:prac', prac);
+    G.noRate = true;
+    if (prac.n >= 10) stat('max', 'rating', prac.r);
+  }
+  render(); panel();
+}
+function stat(kind, name, v) { try { if (window.BackRoomStats) BackRoomStats[kind](name, v); } catch (e) {} }
+function save() {
+  if (G.done || !G.pz) return;
+  const cur = { id: G.pz.id, ply: G.ply, mist: G.mist, hints: G.hints, marks: G.marks };
+  if (G.mode === 'daily') { const d = store.get('forkful:day', null); if (d && d.day === K.today()) store.set('forkful:day', Object.assign(d, cur)); }
+  else { prac.cur = cur; store.set('forkful:prac', prac); }
+}
+
+// ---------------------------------------------------------------- modes
+function openDaily() {
+  G.mode = 'daily';
+  const day = K.today(), p = dailyFor(day);
+  let d = store.get('forkful:day', null);
+  if (!d || d.day !== day || d.id !== p.id) {
+    // a new day; a daily already finished today in an older version keeps its result in daily:forkful
+    d = { day: day, id: p.id, ply: 0, mist: 0, hints: 0, marks: [], done: false, t0: Date.now() };
+    store.set('forkful:day', d);
+  }
+  const rec = K.Daily.load(SLUG), fin = rec.days[day] && rec.days[day].done;
+  mode.info.innerHTML = '';
+  if (d.done || fin) {
+    // the finished puzzle: the whole line on the board, the result in the panel
+    setup(p); replayTo(p.moves.length);
+    G.mist = d.mist | 0; G.hints = d.hints | 0; G.marks = d.marks || [];
+    const win = fin ? !!rec.days[day].win : d.win !== false;
+    G.gaveUp = !win;
+    finish(win, true);
+  } else startPuzzle(p, d.ply ? d : null);
+}
+function pickPractice() {
+  const target = prac.r + 25, recent = new Set(prac.recent);
+  for (let w = 60; w <= 2000; w *= 2) {
+    const c = POOL.filter(p => Math.abs(p.rating - target) <= w && !recent.has(p.id));
+    if (c.length >= 5 || w >= 1000) { if (c.length) return c[Math.floor(Math.random() * c.length)]; }
+  }
+  return POOL[Math.floor(Math.random() * POOL.length)];
+}
+function openPractice() {
+  G.mode = 'free';
+  mode.info.innerHTML = '';
+  if (prac.cur && BY_ID[prac.cur.id] != null) startPuzzle(POOL[BY_ID[prac.cur.id]], prac.cur.ply ? prac.cur : null);
+  else nextPractice();
+}
+function nextPractice() { const p = pickPractice(); prac.cur = { id: p.id, ply: 0, mist: 0, hints: 0, marks: [] }; store.set('forkful:prac', prac); prac.lastDelta = 0; startPuzzle(p, null); }
+
+// ---------------------------------------------------------------- input: click a piece then a square, or drag it
+let drag = null;
+function sqFromPoint(x, y) {
+  const r = board.getBoundingClientRect(); if (x < r.left || y < r.top || x >= r.right || y >= r.bottom) return -1;
+  const c = Math.floor((x - r.left) / r.width * 8), rw = Math.floor((y - r.top) / r.height * 8);
+  return sqAt(Math.max(0, Math.min(7, rw)) * 8 + Math.max(0, Math.min(7, c)));
+}
+function select(sq) { G.sel = sq; G.targets = C.legal(G.pos).filter(m => m.from === sq); marks(); }
+function attempt(from, to) {
+  const ms = C.legal(G.pos).filter(m => m.from === from && m.to === to);
+  if (!ms.length) return false;
+  if (ms.length > 1 && ms[0].promo) { askPromo(ms); return true; }
+  tryMove(ms[0]); return true;
+}
+board.addEventListener('pointerdown', e => {
+  if (G.busy || G.done || !G.pz || $('promo')) return;
+  if (e.button != null && e.button > 0) return;
+  const sq = sqFromPoint(e.clientX, e.clientY); if (sq < 0) return;
+  e.preventDefault();
+  if (G.sel >= 0 && G.targets.some(m => m.to === sq)) { attempt(G.sel, sq); return; }
+  const p = G.pos.b[sq];
+  if (p && C.colorOf(p) === G.solver) {
+    const again = G.sel === sq;
+    select(sq);
+    drag = { from: sq, x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, again: again, el: pcEls[sq] };
+    try { board.setPointerCapture(e.pointerId); } catch (er) {}
+  } else { clearSel(); marks(); }
+});
+board.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+  drag.moved = true;
+  const r = board.getBoundingClientRect(), s = r.width / 8;
+  if (drag.el) { drag.el.classList.add('drag'); drag.el.style.transform = 'translate(' + (e.clientX - r.left - s / 2) + 'px,' + (e.clientY - r.top - s / 2) + 'px) scale(1.12)'; }
+  sqEls.forEach(x => x.classList.remove('over'));
+  const sq = sqFromPoint(e.clientX, e.clientY); if (sq >= 0 && G.targets.some(m => m.to === sq)) sqEls[dispOf(sq)].classList.add('over');
+});
+function endDrag(e, cancel) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  sqEls.forEach(x => x.classList.remove('over'));
+  if (d.el) d.el.classList.remove('drag');
+  if (!d.moved) { if (d.again) { clearSel(); marks(); } return; }
+  const sq = cancel ? -1 : sqFromPoint(e.clientX, e.clientY);
+  if (sq >= 0 && sq !== d.from && G.targets.some(m => m.to === sq)) {
+    if (d.el) { d.el.classList.add('now'); d.el.style.transform = xy(sq); }
+    attempt(d.from, sq);
+  } else if (d.el) { d.el.style.transform = xy(d.from); }
+}
+board.addEventListener('pointerup', e => endDrag(e, false));
+board.addEventListener('pointercancel', e => endDrag(e, true));
+board.addEventListener('contextmenu', e => e.preventDefault());
+
+// Promotion: pick the piece (queen, rook, bishop or knight).
+function askPromo(ms) {
+  closePromo();
+  const me = G.solver, box = h('div', { id: 'promo', role: 'dialog', 'aria-label': TR('Promote to') });
+  const pick = h('div', { class: 'pick' });
+  ['q', 'r', 'b', 'n'].forEach(k => {
+    const letter = me === 'w' ? k.toUpperCase() : k, m = ms.find(x => x.promo === letter);
+    // chosen on pointerup as well as click: a quick tap straight after a drag can lose its click on some phones
+    const choose = ev => { ev.stopPropagation(); ev.preventDefault(); if (!$('promo')) return; closePromo(); tryMove(m); };
+    const b = h('button', { type: 'button', 'data-promo': k, 'aria-label': TR(NAMES[k]), title: TR(NAMES[k]), onclick: choose, onpointerup: choose });
+    b.innerHTML = svgOf(letter); pick.appendChild(b);
+  });
+  box.appendChild(pick);
+  box.addEventListener('pointerdown', ev => { if (ev.target === box) { ev.stopPropagation(); closePromo(); render(); } });
+  board.appendChild(box);
+  pick.querySelector('button').focus();
+}
+function closePromo() { const p = $('promo'); if (p) p.remove(); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('promo')) { closePromo(); render(); }
+  if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !(shellApi && shellApi.isOpen()) && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) hint();
+});
+
+// ---------------------------------------------------------------- the shell: top bar, How to play, Stats, share
+const HOW = () => TR('<p>Each puzzle is a position from a real game. The other side has just moved; you play the <b>best move</b>, and keep going until the puzzle is over.</p>') +
+  TR('<ul><li>The goal is shown above the moves: <b>Mate in 1, 2 or 3</b> (checkmate in that many of your moves), or <b>Win material</b> (come out at least a piece or two ahead).</li><li>Tap or click a piece, then a square, or drag it. The dots show where it can go.</li><li>The other side\'s replies play themselves.</li><li>A wrong move is shown, then taken back: try again. Every wrong move or hint is a <b>slip</b>.</li><li><b>Hint</b> marks the piece to move; press it again to see where it goes.</li></ul>') +
+  TR('<p><b>Daily:</b> one puzzle a day, the same for everyone, easiest on Monday and hardest on Sunday. <b>Practice:</b> as many as you like. Your rating goes up when you solve one with no slips and down when you don\'t, and the puzzles get harder as it climbs.</p>');
+function openHow() {
+  store.set(SLUG + ':seen', 1);
+  shellApi.modal(TR('How to play'), h('div', { html: HOW() + '<p class="foot">' + TR('The puzzles come from the Lichess puzzle database, which is public domain (CC0), and every one was checked by this game\'s own rules before it was added. The pieces and board were drawn for this site.') + ' · <a href="/privacy.html">' + TR('Privacy') + '</a></p>' }));
+}
+function shareText() {
+  const d = store.get('forkful:day', null), r = K.Daily.load(SLUG).days[K.today()];
+  if (!d || d.day !== K.today() || !d.done || !r || !r.done) return null;
+  const grid = (d.marks || []).map(x => x === 'g' ? '🟩' : x === 'r' ? '🟨' : x === 'h' ? '💡' : x === 'x' ? '⬛' : '').join('');
+  const slips = (d.mist | 0) + (d.hints | 0);
+  const line = d.win === false ? '♞ ' + TR('Not today') : '♞ ' + (slips === 0 ? TR('Spotless') : slips === 1 ? TR('1 slip') : TR('{n} slips', { n: slips }));
+  return K.shareText('Forkful', K.dayNum(K.today()), line, grid, 'daily');
+}
+const firstVisit = !store.get(SLUG + ':seen', 0);
+store.set(SLUG + ':seen', 1); // the shell's own How to play is replaced by this game's
+shellApi = K.shell({ slug: SLUG, name: 'Forkful', sub: TR('chess puzzles'), how: '', dist: [['0', TR('Spotless')], ['1', TR('1 slip')], ['2', TR('2 slips')], ['3', TR('3 or more')], ['x', TR('Not solved')]],
+  distTitle: TR('Daily results'), winLabel: TR('Solved %'), shareText: shareText,
+  extra: () => h('p', { style: 'margin:10px 0 0', text: TR('Practice rating {r} · best {b} · {n} puzzles', { r: prac.r, b: prac.peak, n: prac.n }) }) });
+{ const old = $('helpBtn'), nb = old.cloneNode(true); old.replaceWith(nb); nb.addEventListener('click', openHow); }
+if (firstVisit) setTimeout(openHow, 250);
+
+mode = K.modeBar($('modeSlot'), m => { if (m === 'daily') openDaily(); else openPractice(); });
+{ const b = mode.el.querySelectorAll('.seg button')[1]; b.textContent = TR('Practice'); }
+
+function relayout() { sizeBoard(); }
+window.addEventListener('resize', relayout);
+if (window.ResizeObserver) new ResizeObserver(relayout).observe($('boardBox'));
+relayout();
+const startMode = store.get('forkful:mode', 'daily');
+mode.set(startMode === 'free' && K.Daily.load(SLUG).days[K.today()] && K.Daily.load(SLUG).days[K.today()].done ? 'free' : 'daily');
+mode.el.addEventListener('click', () => setTimeout(() => store.set('forkful:mode', G.mode), 0));
+document.addEventListener('backroom:lang', () => { panel(); const b = mode.el.querySelectorAll('.seg button')[1]; b.textContent = TR('Practice'); });
+
+// Test hook (webdriver only): load any practice puzzle by id, read the state.
+if (navigator.webdriver) window.__fk = { G, F, POOL, C, dailyFor, load(id) { G.mode = 'free'; mode.set('free', true); startPuzzle(POOL[BY_ID[id]], null); }, get prac() { return prac; }, sqCenter(sq) { const r = board.getBoundingClientRect(), di = dispOf(sq), s = r.width / 8; return { x: r.left + (di & 7) * s + s / 2, y: r.top + (di >> 3) * s + s / 2 }; } };
+</script>
+<script src="/analytics/tracker.js" data-site="forkful" defer></script>
+</body>
+</html>

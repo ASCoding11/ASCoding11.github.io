@@ -1,0 +1,1799 @@
+list: animals
+# Curated answers for the list "animals" (bank file l-animals.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   59 | Name an animal
+# The list "allanimals" (the letter prompts) inherits this file: its said lines, lures, gems, adds, drops and names.
+# One answer per line, in any spelling the list accepts (node tools/curate.js show animals prints them).
+# Then: node tools/curate.js check animals
+
+[said]
+# What a school-age player with 30 seconds says, most said first: pets, then the zoo, then the farm.
+dog
+cat
+lion
+--- 3
+elephant
+tiger
+horse
+giraffe
+monkey
+bear
+cow
+--- 10
+pig
+zebra
+fish
+bird
+rabbit
+snake
+shark
+wolf
+panda
+penguin
+dolphin
+whale
+fox
+mouse
+sheep
+chicken
+duck
+frog
+kangaroo
+turtle
+--- 30
+# From here on every answer scores 70, so the order only decides the "#N most said" line. Roughly: the rest of
+# the zoo and the farm, then the garden and the sea, then birds, then what only some children know.
+deer
+goat
+koala
+cheetah
+hippo
+rhino
+owl
+eagle
+gorilla
+camel
+rat
+parrot
+crocodile
+alligator
+spider
+butterfly
+bee
+ant
+leopard
+polar bear
+squirrel
+hamster
+octopus
+lizard
+donkey
+llama
+sloth
+bat
+raccoon
+moose
+chimpanzee
+jaguar
+panther
+hyena
+otter
+seal
+crab
+jellyfish
+flamingo
+goose
+turkey
+hedgehog
+guinea pig
+orangutan
+ostrich
+peacock
+swan
+beaver
+skunk
+lobster
+tortoise
+human
+insect
+dinosaur
+bison
+alpaca
+antelope
+gazelle
+meerkat
+cougar
+pigeon
+crow
+bull
+pony
+hen
+rooster
+lamb
+walrus
+reindeer
+starfish
+seahorse
+squid
+shrimp
+snail
+worm
+fly
+mosquito
+beetle
+ladybug
+dragonfly
+grasshopper
+caterpillar
+wasp
+cricket
+moth
+scorpion
+toad
+python
+cobra
+gecko
+iguana
+chameleon
+komodo dragon
+hawk
+falcon
+robin
+sparrow
+raven
+hummingbird
+woodpecker
+pelican
+seagull
+puffin
+toucan
+vulture
+emu
+kiwi
+lynx
+bobcat
+mule
+ox
+yak
+badger
+chipmunk
+porcupine
+armadillo
+anteater
+gerbil
+ferret
+chinchilla
+lemur
+wombat
+wallaby
+dingo
+tasmanian devil
+sea lion
+grizzly bear
+orca
+blue whale
+great white shark
+stingray
+eel
+piranha
+salmon
+tuna
+goldfish
+clownfish
+swordfish
+baboon
+mongoose
+weasel
+mole
+opossum
+elk
+hare
+jackal
+coyote
+snow leopard
+red panda
+manatee
+tapir
+warthog
+wildebeest
+poodle
+husky
+german shepherd
+labrador
+golden retriever
+bulldog
+chihuahua
+pug
+beagle
+dalmatian
+tyrannosaurus rex
+mammoth
+velociraptor
+triceratops
+pterodactyl
+stegosaurus
+dodo
+megalodon
+cockroach
+hornet
+bumblebee
+termite
+flea
+tick
+centipede
+tarantula
+earthworm
+slug
+newt
+salamander
+tadpole
+rattlesnake
+boa constrictor
+viper
+macaw
+cockatoo
+kookaburra
+dove
+parakeet
+canary
+blue jay
+cardinal
+bald eagle
+stork
+heron
+crane
+quail
+pheasant
+finch
+magpie
+swallow
+albatross
+kingfisher
+condor
+buzzard
+cassowary
+echidna
+wolverine
+beluga
+humpback whale
+sperm whale
+hammerhead shark
+whale shark
+manta ray
+electric eel
+pufferfish
+catfish
+cod
+barracuda
+anglerfish
+cuttlefish
+prawn
+krill
+clam
+oyster
+mussel
+sea urchin
+coral
+sponge
+sea anemone
+hermit crab
+crayfish
+barnacle
+ape
+gibbon
+mandrill
+black bear
+prairie dog
+groundhog
+wild boar
+muskrat
+lemming
+dormouse
+ocelot
+mink
+stoat
+marmot
+vole
+shrew
+impala
+caracal
+serval
+clouded leopard
+honey badger
+firefly
+praying mantis
+millipede
+cicada
+locust
+black widow
+calf
+piglet
+chick
+reptile
+mammal
+amphibian
+rodent
+greyhound
+dachshund
+corgi
+rottweiler
+tabby
+siamese cat
+brontosaurus
+sabertooth
+# Common answers that are animals of their own (not spellings of snake, turtle, frog or wolf): said, so 70 at most
+anaconda
+sea turtle
+poison dart frog
+arctic wolf
+
+[lure]
+# The "weird animal" everyone has seen a video about: it feels deep, but in a game about rare answers lots of
+# players reach for it, so it pays 30.
+axolotl
+platypus
+narwhal
+capybara
+quokka
+pangolin
+okapi
+aardvark
+
+[gem]
+# Real animals a keen player could know, that hardly anyone would say.
+binturong
+aye-aye
+olm
+saiga
+kinkajou
+numbat
+tamandua
+dhole
+
+[deep]
+# (every hand-written answer of weight 3 to 5 in this list is an everyday animal and is on the said list above)
+
+[drop]
+# Spellings the data hung on another animal: these are what people mean by them (the [add] lines take them)
+Atlantic mackerel|joey
+Hamerkop|hammerhead
+Hamerkop|hammer head
+Spiny lobster|crawfish
+Domestic rabbit|bunny rabbit
+sabre-toothed cat|saber toothed tiger
+sabre-toothed cat|sabre toothed tiger
+# Second entries for an animal the list already has (cattle is the cow, a gull the seagull, a humpback the whale)
+Cattle
+Gull
+Humpback
+# "mantis" on its own is what people type for the praying mantis (the [add] line below makes it a spelling of it)
+Mantis
+# The data hung these on the wrong animal: "dogs" and "wolves" were spellings of the coyote, and one made-up
+# entry swallowed the herring, the mackerel and a kangaroo's joey.
+coyote|dogs
+coyote|wolves
+protestant
+# the same wasp twice: the data's "Yellowjackets" beside the hand-written "yellow jacket" (added back as one answer)
+yellowjackets
+# Plurals the data lists as answers of their own ("raccoons" scored 90 beside raccoon at 70); dropped, the plural
+# is read as the animal. "geckos" and "kingfishes" were hung on the wrong animals.
+raccoons
+peacocks
+woodpeckers
+honey bees
+hercules beetles
+snake eels
+sri lanka humpnose viper|geckos
+kingcroakers|kingfishes
+# Other animals the data filed under the eel: typed, each scored as "eel".
+eel|rockfish
+eel|avocet
+eel|glass snake
+eel|hamlet
+eel|coney
+eel|scamp
+eel|yellowfish
+eel|black grouper
+eel|black rockfish
+eel|small grouper
+eel|warsaw grouper
+eel|comb grouper
+eel|mottled grouper
+eel|scamp grouper
+eel|black jewfish
+eel|marbled rockfish
+eel|harlequin rockfish
+eel|crossband rockfish
+eel|blackbelly rosefish
+eel|small red scorpionfish
+# The same again for other answers on the said list: a mullet scored as "barracuda", a lungfish as "catfish",
+# an angel shark as "anglerfish". The real animals among them are added back as answers of their own below.
+robin|kingston|cigarfish|mackerel scad
+raccoon|halfmoon butterflyfish|moon butterfly fish|moon butterflyfish|raccoon butterfly|raccoon butterflyfish
+hedgehog|ballonfish|black spotted porcupinefish|burrfish
+porcupine|ajargo|hedgehog fish|spiny puffer|freckled porcupinefish|porcupinefish
+spotted lanternfish|porcupine fish
+peacock|peacock butterfly
+swordfish|sea pike|garfish|atlantic needlefish|bluebone
+catfish|lungfish|west african lungfish|african lungfish|tana lungfish
+cod|ling|cobia|spanish mackerel|yellow tail|skip jack|greater amberjack|runner|sailors choice|jenny lind
+anglerfish|angel shark|angelshark|sawback angelshark|spiny angelshark|smoothback angel shark
+bulldog|elephant nose
+barracuda|sockeye|snit|kingfish|king fish|wahoo|wahoo fish|queen fish|king mackerel|roncador|tomcod|king croaker
+barracuda|carolina whiting|sand whiting|sea mullet|sea smelt|southamerican kingcroaker|springer|grey mullet|haarder
+barracuda|mullet|black mullet|mowel|thin lipped grey mullet|thinlip grey mullet|thinlip mullet|lesser grey mullet
+barracuda|thichlip mullet|thick lipped mullet|thick lipped grey mullet|thicklip grey mullet|fusca croaker|fusca drum
+barracuda|slender baardman|slender tasselfish|striped mullet|blunt snouted mullet|bluntsnouted mullet|striped goatfish|snouted mullet
+
+[show]
+praying mantis|Praying mantis
+olm|Olm
+saiga|Saiga
+tuatara|Tuatara
+hagfish|Hagfish
+water buffalo|Water Buffalo
+sun bear|Sun Bear
+anglerfish|Anglerfish
+barracuda|Barracuda
+bumblebee|Bumblebee
+pug|Pug
+fennec fox|Fennec Fox
+bighorn sheep|Bighorn Sheep
+pronghorn|Pronghorn
+horseshoe crab|Horseshoe Crab
+
+[add]
+# Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
+Andersen's bare-backed fruit bat
+Chapman's bare-backed fruit bat
+Lesser bare-backed fruit bat
+Biak bare-backed fruit bat
+Panaeati bare-backed fruit bat
+Beaufort's bare-backed fruit bat
+Bare-rumped sheath-tailed bat|bare-rumped sheathtail bat
+Scott Bar salamander|Scottbar salamander
+Black-tailed giant rat
+Bougainville giant rat
+Isabel giant rat
+Lesser big-footed mouse
+Eastern dobsonfly
+Blue rock whiting
+Ground mullet
+Dark shrew
+# One more spelling for an animal the list has: the young, the male and female, the plural nobody spells with an s,
+# and the word a small child uses. They score as that animal does.
+dog|puppy|pup|doggy|puppy dog|hound|mutt
+cat|kitten|kitty|kitty cat|tomcat
+rabbit|bunny|bunny rabbit
+duck|duckling
+deer|fawn|stag|doe|buck
+sheep|ram|ewe
+horse|mare|stallion|colt|filly
+goose|gander|geese
+swan|cygnet
+kangaroo|joey
+pig|hog|swine|sow
+cow|cattle
+ox|oxen
+mouse|mice
+wolf|wolves
+fly|flies
+woolly mammoth|mammoth
+bumble bees|bumblebee|bumble bee
+pugs|pug
+# Animals the list was missing. Kinds of dog and cat are answers of their own (a poodle is not what most players
+# say first, and it is not a deep cut either: the well-known ones are on the said list at 70).
+Bird
+Insect|bug
+Herring
+Mackerel
+Poodle
+Labrador|labrador retriever|lab
+Golden Retriever
+German Shepherd|alsatian
+Chihuahua
+Beagle
+Dalmatian
+Dachshund|sausage dog|wiener dog
+Corgi|welsh corgi
+Greyhound
+Rottweiler
+Yorkshire Terrier|yorkie
+Jack Russell|jack russell terrier
+Irish Setter
+Irish Wolfhound
+Newfoundland|newfoundland dog
+Vizsla
+Boxer|boxer dog
+Xoloitzcuintli|xolo|mexican hairless dog
+Schnauzer
+Borzoi
+Bloodhound
+Cavalier King Charles Spaniel|king charles spaniel
+Pekingese
+Great Dane
+Doberman|dobermann
+Border Collie|collie
+Saint Bernard|st bernard
+Cocker Spaniel|spaniel
+Terrier
+Pomeranian
+Siamese Cat|siamese
+Persian Cat
+Tabby|tabby cat
+Maine Coon
+Sphynx Cat|sphynx
+Tyrannosaurus Rex|t rex|trex|tyrannosaurus
+Velociraptor|raptor
+Triceratops
+Stegosaurus
+Brontosaurus
+Brachiosaurus
+Pterodactyl|pterosaur|pteranodon
+Iguanodon
+Diplodocus
+Spinosaurus
+Ankylosaurus
+Allosaurus
+Mosasaurus|mosasaur
+Reptile
+Mammal
+Amphibian
+Rodent
+Primate
+Arachnid
+Crustacean
+Mollusk|mollusc
+# From the blind probe answers the letter prompts refused (the ones that are right), and what they pointed at.
+Dormouse|dormice
+Koi|koi fish|koi carp
+Leech
+tuna|tunafish|tuna fish
+Eider|eider duck
+Jird
+Noddy
+Natterjack Toad|natterjack
+fox|vixen
+Vanga
+Xenops
+X-ray Tetra|x ray fish|xray tetra|xray fish
+Xerus
+bee|queen bee
+ant|queen ant
+King Parrot
+Zorse
+Zonkey
+Yellowjacket|yellow jacket|yellowjackets|yellow jackets
+# named by its proper name (the letter prompts call it a water bear)
+Tardigrade|water bear|moss piglet
+# The real animals the drops above took off the wrong answers, back as answers of their own.
+glass lizards|glass snake
+rockfishes|black rockfish
+Grouper|black grouper|warsaw grouper
+Porcupinefish|porcupine fish|burrfish
+butterfly fish|raccoon butterflyfish
+Peacock Butterfly
+Lungfish|african lungfish
+Ling
+Cobia
+Spanish Mackerel
+King Mackerel|kingfish|king fish
+Wahoo
+Mullet|grey mullet|gray mullet|striped mullet
+Tomcod
+Garfish
+Angel Shark|angelshark
+red salmon|sockeye
+# ---- generated block (see the note above it): do not edit by hand below this line ----
+# 1088 animals and 121 lines of spellings, written by a script from the game's own hand-written lists in
+# prompts.js (the lists "allanimals" is made of), so that "Name an animal" takes everything the letter prompts take.
+# After a full rebuild of bank/ most of these are in the data: delete the lines `check` then reports as "already counts".
+dog|sheepdog
+cat|barn cat
+snake|anaconda|anacanda|anaconda snake|anacoda
+frog|poison dart frog|dart frog|poison arrow frog
+fish|trout
+wolf|arctic wolf
+rhino|sumatran rhino
+panther|black panther
+hyena|laughing hyena
+turtle|sea turtle|seaturtle
+butterfly|morpho
+ladybug|ladybird
+seagull|gull
+stingray|manta
+stoat|ermine
+brown hare|european hare
+groundhog|whistle pig
+brown rat|sewer rat
+black rat|roof rat|ship rat
+pygmy mouse|african pygmy mouse
+human|person|people|homo sapiens
+ring tailed lemur|ringtail lemur|ring tail lemur
+japanese macaque|snow monkey
+hoolock gibbon|hoolock
+wild boar|boar
+white tailed deer|whitetail deer|whitetail
+dromedary|dromedary camel|arabian camel
+bactrian camel|bactrian
+water deer|chinese water deer
+falkland islands wolf|warrah
+spectacled bear|andean bear
+short faced bear|giant short faced bear|bulldog bear
+striped bass|striper
+coho salmon|coho
+wels catfish|wels
+saithe|coley
+american lobster|maine lobster
+brine shrimp|sea monkeys|sea monkey
+tadpole shrimp|triops
+canary|canery|canarie
+peregrine falcon|peregrine|peregrin falcon
+snowy owl|snow owl
+great horned owl|horned owl
+bald eagle|american eagle|bald eagel
+dodo|dodo bird
+ptarmigan|tarmigan
+canada goose|canadian goose
+great blue heron|blue heron
+turkey vulture|buzzard vulture
+northern cardinal|redbird|red cardinal
+emperor penguin|emporer penguin
+dunnock|hedge sparrow
+anhinga|snakebird
+greylag goose|greylag
+philippine eagle|monkey eating eagle
+tawny frogmouth|frogmouth
+rock dove|rock pigeon
+northern flicker|flicker
+adelie penguin|adelie
+chinstrap penguin|chinstrap
+gentoo penguin|gentoo
+tufted titmouse|titmouse
+canada jay|gray jay
+little auk|dovekie
+hamerkop|hammerkop
+little grebe|dabchick
+pufferfish|blowfish|blow fish
+hammerhead shark|hammerhead|hammer head
+great white shark|great white|white shark|white pointer
+sunfish|mola mola|mola
+portuguese man o war|man o war
+hawksbill turtle|hawksbill
+loggerhead turtle|loggerhead|loggerhead sea turtle
+humboldt squid|jumbo squid
+abalone|paua
+crown of thorns starfish|crown of thorns
+goose barnacle|gooseneck barnacle
+blacktip shark|blacktip
+thresher shark|thresher
+electric ray|torpedo ray
+whitetip reef shark|whitetip
+megamouth shark|megamouth
+devil ray|mobula ray|mobula
+pyjama shark|pajama shark
+dolphin|pink river dolphin|pink dolphin
+commersons dolphin|panda dolphin
+black mamba|mamba
+bearded dragon|beardie dragon|bearded lizard
+gila monster|hela monster|gila
+frilled lizard|frilled neck lizard|frill necked lizard|frilled dragon|frilled lizzard
+brown snake|eastern brown snake
+racer|black racer
+indian cobra|spectacled cobra
+beaded lizard|mexican beaded lizard
+smooth newt|common newt
+eastern newt|red spotted newt
+praying mantis|mantis|preying mantis|praying mantas
+swallowtail|swallowtail butterfly
+mealworm|darkling beetle
+centipede|centipeed|centepede|centapede
+fire ant|red ant
+earthworm|nightcrawler
+whirligig beetle|whirligig
+burying beetle|carrion beetle
+hide beetle|dermestid beetle
+seven spot ladybird|seven spotted ladybug
+small tortoiseshell|tortoiseshell butterfly
+deaths head hawkmoth|deaths head moth
+regal moth|royal walnut moth
+black witch|witch moth
+brown recluse|recluse|brown recluse spider|fiddleback
+deer tick|blacklegged tick
+chilean rose tarantula|rose hair tarantula
+bison|cape buffalo
+baboon|babboon|baboone|babboone
+african wild dog|wild dog|painted dog|painted wolf
+arctic fox|artic fox|polar fox
+marmoset|marmaset|marmosett
+electric eel|electric eal
+mandrill|mandril
+golden cat|asian golden cat
+Kudu
+Kestrel
+Krill
+Katydid
+Kingfisher
+Oriole
+Oyster
+Oryx
+Oxpecker
+Polecat
+Civet
+Genet
+Elephant Seal
+Jackrabbit
+Cottontail
+Pika
+Tenrec
+Colugo
+Tree Shrew
+Elephant Shrew|sengi
+Hyrax
+Solenodon
+Monk Seal
+Ringed Seal
+California Sea Lion
+Three Toed Sloth
+Two Toed Sloth
+Three Banded Armadillo
+Grison
+Banded Mongoose
+Palm Civet
+Linsang
+Pipistrelle
+Horseshoe Bat
+Long Eared Bat
+Hammer Headed Bat
+Leaf Nosed Bat
+Bulldog Bat
+European Hedgehog
+African Pygmy Hedgehog
+Porpoise
+Prairie Dog|prarie dog|prairiedog
+Gopher|pocket gopher
+Jerboa
+Mole Rat|sand puppy
+Field Mouse
+Ground Squirrel
+Cavy
+Mara
+Viscacha
+Hutia
+Cane Rat|grasscutter
+Giant Pouched Rat|gambian pouched rat
+Cotton Rat
+Rice Rat
+Jumping Mouse
+Pocket Mouse
+Grasshopper Mouse
+Antelope Squirrel
+Giant Squirrel
+Syrian Hamster
+Dwarf Hamster
+Roborovski Hamster|robo hamster
+Fancy Rat
+Fancy Mouse
+Zokor
+Tuco Tuco
+Birch Mouse
+Bamboo Rat
+Kangaroo Mouse
+European Hamster
+American Beaver
+Tree Porcupine|prehensile tailed porcupine
+Ape
+Squirrel Monkey
+Pygmy Marmoset
+Silverback|silverback gorilla
+Sifaka
+Mouse Lemur
+Langur
+Saki|saki monkey
+Titi Monkey|titi
+Snub Nosed Monkey
+Mangabey
+Guenon
+Black And White Colobus
+Leaf Monkey
+Crab Eating Macaque|long tailed macaque
+Crested Macaque
+Tapanuli Orangutan
+Black And White Ruffed Lemur
+Sportive Lemur
+Dwarf Lemur
+White Faced Capuchin
+Red Howler|red howler monkey
+Mullers Gibbon
+Brushtail Possum
+Grey Kangaroo|gray kangaroo
+Ringtail Possum
+Pygmy Possum
+Bettong
+Rock Wallaby
+Phascogale
+Planigale
+Rat Kangaroo
+Hare Wallaby
+Nailtail Wallaby
+Shrew Opossum
+Four Eyed Opossum
+Common Wombat
+Hairy Nosed Wombat
+Agile Wallaby
+Diprotodon
+Thylacoleo
+Tahr
+Mouflon
+Muntjac
+Mustang
+White Rhino
+Black Rhino
+Plains Zebra
+Anoa
+Musk Deer
+Pudu
+Brocket Deer
+Lechwe
+Grysbok
+Tsessebe
+Giant Eland
+Indian Rhino
+Javan Rhino
+Key Deer
+Zebra Duiker
+Dire Wolf
+Mexican Wolf|mexican gray wolf
+Eastern Wolf
+New Guinea Singing Dog|singing dog
+African Wolf|african golden wolf
+Chilla
+Himalayan Wolf
+Indian Wolf
+Tundra Wolf
+Coywolf
+Cross Fox
+Eurasian Wolf
+Arabian Wolf
+Black Bear
+Kodiak Bear|kodiak
+Moon Bear|asian black bear|himalayan black bear
+Spirit Bear|kermode bear
+Grolar Bear|pizzly bear|pizzly|grolar
+Cinnamon Bear
+Glacier Bear|blue bear
+Syrian Brown Bear
+Himalayan Brown Bear
+Eurasian Brown Bear|european brown bear
+Kamchatka Brown Bear
+Marsican Brown Bear
+Atlas Bear
+California Grizzly|california golden bear
+Mexican Grizzly
+Ussuri Brown Bear
+Tibetan Blue Bear
+Florida Black Bear
+Louisiana Black Bear
+Peninsula Brown Bear|alaska peninsula brown bear
+East Siberian Brown Bear
+Carp
+Betta|betta fish|fighting fish
+Archerfish
+Tetra
+Platy
+Zebrafish|danio
+Gourami
+Oscar
+Discus
+Pleco|plecostomus|suckerfish|sucker fish
+Stonefish
+Seadragon
+Bluefin Tuna|bluefin
+Muskie|musky
+Gar|alligator gar
+Arowana
+Stickleback
+Dover Sole
+Opah
+Snook
+Pickerel
+Char
+Lake Trout
+Steelhead
+Zander
+Pacu
+Peacock Bass
+Snakehead
+Icefish
+Toadfish
+Handfish
+Garibaldi
+Clown Triggerfish
+Mandarinfish|mandarin fish
+Hawkfish
+Jawfish
+Garden Eel
+Wolf Eel
+Flashlight Fish
+Pineapple Fish
+Rasbora
+Corydoras|cory catfish
+Silver Dollar
+Black Molly
+Cardinal Tetra
+White Cloud Minnow
+Golden Orfe
+Mirror Carp
+Cusk
+Whitebait
+Sand Eel|sandeel
+Weever|weever fish
+Lingcod
+Cabezon
+Greenling
+Hoki
+Barramundi
+Flathead
+Mulloway
+Milkfish
+Bombay Duck
+Pangasius|basa
+Peacock Cichlid
+Jack Dempsey
+Hillstream Loach
+Bichir
+Knifefish
+Bristlenose Pleco|bristlenose
+Otocinclus
+Spearfish
+Humuhumunukunukuapuaa|reef triggerfish
+Cod Icefish
+Beluga Sturgeon
+Spotted Gar
+Tiger Muskie
+Golden Trout
+Dolly Varden
+Kokanee
+Dunkleosteus
+Crayfish|crawfish|crawdad
+Mud Crab
+Shore Crab|green crab
+Mitten Crab|hairy crab
+Soft Shell Crab
+Porcelain Crab
+Boxer Crab|pom pom crab
+Sally Lightfoot Crab|sally lightfoot
+Red Crab
+Land Crab
+Tiger Prawn
+King Prawn
+Snapping Shrimp
+Ghost Shrimp
+Cherry Shrimp
+Water Flea|daphnia
+Velvet Crab
+Swimming Crab
+Box Crab
+Arrow Crab
+Sponge Crab
+Reef Lobster
+Amano Shrimp
+Opossum Shrimp|mysid
+Ostracod|seed shrimp
+Marron
+Freshwater Crab
+Skeleton Shrimp
+Sand Flea|beach flea
+Remipede
+Geoduck
+Quahog
+Coconut Octopus
+Bobtail Squid
+Moon Snail
+Apple Snail
+Mystery Snail
+Roman Snail|escargot|burgundy snail
+Giant African Land Snail|giant african snail
+Banana Slug
+Chiton
+Green Lipped Mussel|green mussel
+Ammonite
+Murex
+Top Shell|top snail
+Turban Snail
+Nerite
+Tusk Shell
+Pearl Oyster
+Freshwater Mussel
+Bay Scallop
+Queen Scallop
+Soft Shell Clam|steamer clam
+Manila Clam
+Surf Clam
+Littleneck Clam|littleneck
+Cherrystone
+Pipi
+Shipworm
+Piddock
+Oyster Drill
+Queen Conch
+Helmet Shell
+Wentletrap
+Olive Shell|olive snail
+Volute
+Slipper Limpet|slipper shell
+Keyhole Limpet
+Violet Snail
+Tree Snail
+Belemnite
+Cardinal
+Stork
+Heron
+Crane
+Albatross|albatros|albatrose
+Condor
+Ibis|bin chicken
+Loon
+Cormorant
+Quail
+Pheasant|phesant|pheasent|feasant
+Grouse
+Partridge
+Dove
+Jay
+Finch
+Starling
+Nightingale
+Cockatiel
+Budgie|parakeet|budgy|budgerigah
+Lovebird
+Rhea
+Chickadee
+Mockingbird
+Bluebird
+Warbler
+Tit
+Nuthatch
+Goldfinch
+Lark
+Cuckoo
+Hoopoe
+Hornbill
+Lyrebird
+Bird Of Paradise|bird of paradice
+Frigatebird
+Booby
+Petrel
+Shearwater
+Tern
+Sandpiper
+Plover
+Oystercatcher
+Curlew
+Avocet
+Egret
+Spoonbill
+Bittern
+Rail
+Moorhen
+Grebe
+Kite
+Harrier
+Buzzard
+Caracara
+Barn Owl|barnowl
+Screech Owl
+Teal
+Wigeon
+Merganser
+Turaco
+Motmot
+Quetzal
+Tanager
+Grosbeak
+Bunting
+Junco
+Towhee
+Waxwing
+Shrike
+Vireo
+Kinglet
+Flycatcher
+Nightjar
+Whippoorwill
+Pipit
+Pintail
+Pochard
+Prairie Chicken
+Pied Wagtail
+Penduline Tit
+Sapsucker
+Sunbird
+Sparrowhawk
+Stonechat
+Siskin
+Scaup
+Shoveler
+African Grey|african grey parrot|african gray|african gray parrot
+Mynah|mynah bird|myna bird
+Wood Pigeon
+Chaffinch
+Greenfinch
+House Martin
+Wagtail
+Treecreeper
+Redpoll
+Grackle
+Catbird
+Thrasher
+Kingbird
+Scrub Jay
+Nutcracker
+Herring Gull
+Skua
+Murre
+Auk
+Blue Footed Booby
+Cattle Egret
+Crowned Crane
+Pekin Duck
+Goldeneye
+Shelduck
+Goshawk
+Harris Hawk
+Saw Whet Owl
+Conure
+Lorikeet
+Rosella
+Amazon Parrot
+Blue And Yellow Macaw|blue and gold macaw
+Collared Dove
+Turtle Dove
+Homing Pigeon|carrier pigeon
+Peahen|peafowl
+Weaver|weaver bird
+Bulbul
+Fairy Wren
+Bowerbird
+Woodcock
+Jacana
+Common Raven
+European Starling
+Moa
+Elephant Bird
+Redstart
+Wheatear
+Chiffchaff
+Firecrest
+Barbet
+Honeyguide
+Godwit
+Greenshank
+Stilt
+Phalarope
+Skimmer
+Jaeger
+Tropicbird
+Sacred Ibis
+Bar Headed Goose
+Scoter
+Marsh Harrier
+Rough Legged Hawk
+Imperial Eagle
+Snake Eagle
+Serpent Eagle
+Hawk Owl
+Fish Owl
+Boobook
+Potoo
+Eclectus
+Lory
+Quaker Parrot
+Ring Necked Parakeet
+Crowned Pigeon
+Chukar
+Francolin
+Junglefowl|jungle fowl
+Tinamou
+Trogon
+Cotinga
+Umbrellabird
+Antbird
+Hornero
+Jacamar
+Puffbird
+Oropendola
+Cacique
+Quelea
+Whydah
+Waxbill
+Hill Myna
+Golden Oriole
+Honeyeater
+Currawong
+Butcherbird
+Wattlebird
+Fantail
+Pukeko
+White Eye
+Pitta
+Babbler
+Laughingthrush
+Dipper
+Gnatcatcher
+Yellow Warbler
+Reed Bunting
+Tree Sparrow
+House Wren
+Nighthawk
+Giant Petrel
+White Pelican
+Masked Booby
+Red Footed Booby
+Murrelet
+Auklet
+Haasts Eagle
+Crake
+Bustard
+Sandgrouse
+Courser
+Pratincole
+Thick Knee|stone curlew
+Whimbrel
+Knot
+Ringed Plover
+Golden Plover
+Dotterel
+Pied Flycatcher
+Reed Warbler
+Whitethroat
+Grasshopper Warbler
+Rock Pipit
+Yellow Wagtail
+Serin
+Clam
+Mussel
+Scallop
+Sea Urchin|urchin|sea urchen
+Sea Anemone|anemone
+Coral
+Sponge
+Barnacle
+Plankton
+Lionfish
+Humpback Whale|humpback|hump back whale|humpbacked whale
+Sperm Whale|cachalot
+Mako Shark|mako
+Cuttlefish
+Nautilus
+Sea Slug|nudibranch
+Sea Snake
+Blobfish
+Hermit Crab|hermitcrab
+King Crab|alaskan king crab|red king crab
+Spider Crab|japanese spider crab|giant spider crab
+Sea Spider
+Isopod
+Pistol Shrimp
+Dumbo Octopus
+Vampire Squid
+Siphonophore
+Box Jellyfish
+Moon Jellyfish
+Comb Jelly
+Green Sea Turtle
+Pipefish
+Surgeonfish|regal blue tang
+Pilot Whale
+Right Whale
+Prawn
+Blue Ringed Octopus
+Mimic Octopus
+Conch
+Whelk
+Cockle
+Limpet
+Periwinkle|winkle
+Razor Clam
+Cowrie
+Cone Snail
+Sea Hare
+Sea Angel
+Sea Butterfly
+Sea Pen
+Sea Fan
+Sea Whip
+Sea Lily
+Feather Star
+Brittle Star
+Sand Dollar
+Sunflower Sea Star
+Sea Squirt|tunicate
+Salp
+Lancelet
+Tube Worm
+Bristle Worm
+Ragworm
+Feather Duster Worm
+Bobbit Worm
+Arrow Worm
+Ribbon Worm
+Peanut Worm
+Flatworm
+Irukandji
+Cannonball Jellyfish
+Upside Down Jellyfish
+Immortal Jellyfish
+By The Wind Sailor|velella
+Copepod
+Amphipod
+Snow Crab
+Stone Crab
+Decorator Crab
+Yeti Crab
+Slipper Lobster
+Squat Lobster
+Cleaner Shrimp
+Langoustine|scampi
+Megalodon|megladon|megaladon|megolodon
+Reef Shark
+Sawfish
+Skate
+Oceanic Whitetip
+Wobbegong
+Bonnethead
+Sixgill Shark|bluntnose sixgill
+Sevengill Shark|broadnose sevengill
+Lantern Shark
+Eagle Ray
+Guitarfish
+Sawshark
+School Shark
+Bigeye Thresher
+Blue Spotted Ray
+Freshwater Stingray
+Butterfly Ray
+Shovelnose Ray
+Finetooth Shark
+Sharpnose Shark
+Common Dolphin
+Pygmy Sperm Whale
+Dwarf Sperm Whale
+Beaked Whale
+False Killer Whale
+Pygmy Killer Whale
+Spotted Dolphin
+Maui Dolphin
+White Sided Dolphin
+Humpback Dolphin
+Right Whale Dolphin
+Bottlenose Whale
+Basilosaurus
+Livyatan
+Python|pithon|pyhton|rock python
+Cobra
+Rattlesnake|rattle snake|rattler|ratlesnake
+Boa Constrictor|boa|boa constricter
+Viper
+Monitor Lizard|monitor
+Skink
+Anole
+Horned Lizard|horny toad
+Basilisk|jesus lizard|basilisk lizard
+Box Turtle
+Taipan|inland taipan
+Coral Snake
+Milk Snake
+Hognose|hognose snake|hog nosed snake
+Water Moccasin|water mocassin
+Bushmaster
+Fer De Lance
+Dinosaur
+Galapagos Tortoise
+Giant Tortoise
+Red Eared Slider
+Softshell Turtle|softshell
+Blue Tongued Skink|blue tongue skink|blue tongue lizard|blue tongued lizard
+Tegu
+Leopard Gecko
+Legless Lizard
+Worm Lizard
+Freshwater Crocodile
+Mugger Crocodile
+Boomslang
+Death Adder
+Krait
+Russells Viper
+Pit Viper
+Eyelash Viper
+Horned Viper
+Emerald Tree Boa
+Rainbow Boa
+Diamondback|eastern diamondback|western diamondback|diamondback rattlesnake
+Indigo Snake
+Water Snake|northern water snake
+Spitting Cobra
+Egyptian Cobra
+Sea Krait
+Titanoboa
+Indian Python
+Childrens Python
+Tree Boa
+Coachwhip
+Ribbon Snake
+Blind Snake|thread snake
+Pipe Snake
+Wolf Snake
+Keelback
+Habu
+Forest Cobra
+Mulga Snake
+Coastal Taipan
+Black Snake
+California Kingsnake
+Fox Snake
+Lyre Snake
+Worm Snake
+Earth Snake
+Flying Gecko
+Gargoyle Gecko
+Fat Tailed Gecko|african fat tailed gecko
+Water Monitor|asian water monitor
+Lace Monitor
+Goanna
+Water Dragon|chinese water dragon|australian water dragon
+Flying Dragon
+Agama|rainbow agama
+Uromastyx
+Chuckwalla
+Desert Iguana
+Collared Lizard
+Whiptail|whiptail lizard
+Wall Lizard
+Common Lizard
+Armadillo Lizard
+Shingleback|stumpy tail lizard
+Pygmy Chameleon
+Ackie|ackie monitor|spiny tailed monitor
+Spiny Tailed Iguana
+Alligator Lizard
+Night Lizard
+Girdled Lizard
+Plated Lizard
+Fire Skink
+Crocodile Skink
+Sandfish|sandfish skink
+Brown Anole
+Caiman Lizard
+Earless Lizard
+Spiny Lizard
+Lava Lizard
+Land Iguana
+Mountain Dragon
+Jacky Dragon
+Sulcata|sulcata tortoise
+Russian Tortoise
+Musk Turtle
+Mud Turtle
+Pond Turtle
+Aldabra Tortoise|aldabra giant tortoise
+Red Footed Tortoise
+Star Tortoise
+Snake Necked Turtle|long necked turtle
+Yellow Bellied Slider
+Hingeback Tortoise
+Cooter
+Chicken Turtle
+Side Necked Turtle
+Spiny Softshell
+Three Toed Box Turtle
+Archelon
+Caecilian
+Fire Salamander
+Red Eft
+Leopard Frog
+Amphiuma
+Giant Salamander
+Tadpole
+Pixie Frog
+Flying Frog
+Coqui
+Spadefoot Toad|spadefoot
+Froglet
+Toadlet
+Pickerel Frog
+Cricket Frog
+Whites Tree Frog|dumpy tree frog
+Mossy Frog
+Waxy Monkey Frog
+Blue Poison Dart Frog
+Tailed Frog
+Marsh Frog
+Green And Golden Bell Frog
+Fire Bellied Newt
+Red Backed Salamander
+Two Lined Salamander
+Lungless Salamander
+Waterdog
+Ribbed Newt
+Cockroach|cockroch|cocroach|cockaroach
+Wasp
+Termite
+Flea
+Caterpillar|catapillar|caterpiller|catterpillar|catipillar
+Firefly|lightning bug|fire fly|lightening bug
+Gnat
+Tick
+Louse|lice
+Bedbug|bed bug
+Aphid
+Cicada|cicaeda|cicada bug|sicada
+Locust
+Stick Insect|walking stick|stick bug|stickbug
+Leaf Insect
+Earwig
+Mayfly
+Damselfly
+Lacewing
+Dung Beetle
+Rhinoceros Beetle
+Scarab|scarab beetle
+Weevil
+June Bug|junebug|june beetle
+Stink Bug|stinkbug|shield bug
+Water Strider
+Diving Beetle
+Hoverfly
+Botfly
+Tsetse Fly
+Sawfly
+Hawk Moth|hawkmoth|sphinx moth
+Maggot
+Millipede|millepede|milipede|millapede
+Tarantula|tarantala|tarantulla|tarantuala
+Black Widow
+Daddy Longlegs|daddy long legs|harvestman|daddy longleg
+Mite
+Pond Skater
+Inchworm
+Midge
+Woodlouse|roly poly|rolly polly|slater|wood louse
+Leafcutter Bee
+Sweat Bee
+Weaver Ant
+Black Ant|garden ant
+Paper Wasp
+Mud Dauber
+Tarantula Hawk
+European Hornet
+Giant Hornet
+Backswimmer
+Giant Water Bug
+Assassin Bug
+Leafhopper
+Treehopper
+Froghopper|spittlebug
+Lanternfly|spotted lanternfly
+Whitefly
+Mealybug
+Thrips
+Springtail
+Stonefly
+Caddisfly
+Blackfly
+Sandfly
+Deer Fly
+Bluebottle
+Blowfly
+Robber Fly
+Bush Cricket
+Cave Cricket|camel cricket
+Weta|giant weta
+Hornworm|tomato hornworm
+Waxworm
+Head Louse
+Velvet Ant
+Gall Wasp
+Fig Wasp
+Planthopper
+Scale Insect
+Squash Bug
+Boxelder Bug|box elder bug
+Milkweed Bug
+Booklouse
+Bristletail
+Scorpionfly
+Snakefly
+Dobsonfly
+Mantisfly
+Owlfly
+Green Lacewing
+Greenbottle
+Flesh Fly
+Bee Fly
+Stable Fly
+Drain Fly|moth fly
+Lubber Grasshopper
+Flower Mantis
+Ghost Mantis
+Dog Flea
+Green Darner|darner
+Cutworm
+Wireworm
+Bagworm
+Ground Beetle
+Click Beetle
+Goliath Beetle
+Tiger Beetle
+Longhorn Beetle
+Potato Beetle
+Cucumber Beetle
+Leaf Beetle
+Flea Beetle
+Bark Beetle
+Pine Beetle
+Emerald Ash Borer
+Rove Beetle
+Blister Beetle
+Jewel Beetle
+Chafer|may bug|maybug
+Christmas Beetle
+Fiddler Beetle
+Lily Beetle
+Giraffe Weevil
+Violin Beetle
+Tortoise Beetle
+Fungus Beetle
+Ambrosia Beetle
+Powderpost Beetle
+Woodworm
+Stink Beetle|pinacate beetle
+Ironclad Beetle
+Fog Basking Beetle|namib desert beetle
+Minotaur Beetle
+Sacred Scarab
+Figeater Beetle|green june beetle
+Harlequin Ladybird|asian lady beetle
+Spider Beetle
+Checkered Beetle
+Sap Beetle
+Flower Beetle
+Dogbane Beetle
+Caterpillar Hunter
+Rainbow Stag Beetle
+Cabbage White
+Blue Morpho
+Tiger Moth
+Silk Moth|silkworm moth|silkmoth
+Spongy Moth
+Clothes Moth
+Tiger Swallowtail|eastern tiger swallowtail
+Zebra Swallowtail
+Fritillary|great spangled fritillary
+Glasswing|glasswing butterfly
+Owl Butterfly
+Postman Butterfly|postman
+Sulphur|sulfur|sulfer|sulpher
+Hairstreak|gray hairstreak
+Polyphemus Moth
+Garden Tiger Moth
+Woolly Bear
+Pantry Moth|meal moth|indian meal moth
+Sunset Moth
+Comet Moth|madagascan moon moth
+Hercules Moth
+Karner Blue
+American Lady
+Pearl Crescent
+Eastern Tailed Blue
+Giant Swallowtail
+Queen Butterfly
+Red Spotted Purple
+Common Wood Nymph
+Ulysses Butterfly|blue mountain swallowtail
+Cairns Birdwing
+Paper Kite
+Common Mormon
+Dead Leaf Butterfly|leaf butterfly|oakleaf butterfly
+Bagworm Moth
+Plume Moth
+Burnet Moth
+Buff Tip
+Magpie Moth
+Swift Moth
+Bogong Moth
+Owlet Moth
+Clearwing|clearwing moth
+Japanese Silk Moth
+Jumping Spider
+Huntsman|huntsman spider
+Funnel Web Spider|funnel web|sydney funnel web
+Trapdoor Spider
+Camel Spider|sun spider|wind scorpion
+Cellar Spider
+Goliath Birdeater|bird eating spider|goliath bird eater|goliath tarantula
+Banana Spider|golden silk orb weaver
+Wandering Spider|brazilian wandering spider
+Peacock Spider
+Lynx Spider
+Sac Spider|yellow sac spider
+False Widow
+Brown Widow
+Cross Spider|diadem spider
+Wasp Spider
+Spitting Spider
+Whip Spider|tailless whip scorpion
+Vinegaroon|whip scorpion
+Pseudoscorpion|false scorpion
+Deathstalker|deathstalker scorpion
+Dust Mite
+Spider Mite
+Chigger
+Dog Tick
+Net Casting Spider
+Red Velvet Mite|velvet mite
+Red Knee Tarantula
+Pink Toe Tarantula
+Spiny Orb Weaver
+Six Eyed Sand Spider
+Lace Web Spider
+Tube Web Spider
+Labyrinth Spider
+Rooster
+Bull
+Hen
+Lamb
+Calf
+Piglet
+Chick
+Foal
+Pony
+Zebu
+Highland Cow
+Shetland Pony
+Clydesdale
+Eland
+Duiker
+Colobus Monkey|colobus
+Bongo
+Fish Eagle
+Bandicoot
+Quoll
+Tree Kangaroo
+Potoroo
+Pademelon
+Antechinus
+Dunnart
+Cuscus|spotted cuscus
+Brumby
+Lemming
+Dall Sheep
+Husky
+Sled Dog
+Yeti
+Howler Monkey|howler
+Spider Monkey
+Capuchin|capuchin monkey
+Tamarin
+Gibbon|gibon|gibbin
+Agouti
+Pygmy Hippo
+Tarsier
+Peccary|javelina
+Bush Baby|galago|bushbaby
+Flying Squirrel|flyingsquirrel
+Liger
+Sabertooth|saber toothed tiger|smilodon|sabre toothed tiger|saber tooth tiger|sabretooth|sabertooth tiger|sabre tooth tiger|saber tooth
+Siberian Tiger
+White Tiger
+Pallas Cat
+Florida Panther
+White Lion
+Tigon
+Cave Lion
+American Lion
+King Cheetah
+Caspian Tiger
+Barbary Lion
+African Leopard
+Indian Leopard

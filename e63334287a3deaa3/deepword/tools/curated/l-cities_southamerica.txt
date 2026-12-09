@@ -1,0 +1,380 @@
+list: cities_southamerica
+# Curated answers for the list "cities_southamerica" (bank file l-cities_southamerica.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   346 | Name a city in South America
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_southamerica prints them).
+# Then: node tools/curate.js check cities_southamerica
+#
+# Mexico City, Havana, Panama City and the rest of Central America and the Caribbean stay refused on purpose.
+# "Machu Picchu" is taken as the town at its foot (Aguas Calientes, officially Machupicchu) and sits on the said
+# list so that it scores as an ordinary answer, not a rare one. Santo Domingo, San Jose, San Juan and Santa Fe and
+# Ipanema (a small town in Minas Gerais) are real South American cities that people mostly type by mistake for a
+# better-known namesake: they are on the said list for the same reason.
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+Rio de Janeiro
+Buenos Aires
+Lima
+--- 3
+Sao Paulo
+Bogota
+Santiago
+Caracas
+Quito
+Medellin
+La Paz
+--- 10
+Brasilia
+Montevideo
+Cusco
+Cartagena
+Cali
+Asuncion
+Salvador
+Guayaquil
+Valparaiso
+Cordoba
+Manaus
+Barranquilla
+Mendoza
+Recife
+Georgetown
+Belo Horizonte
+Santa Cruz
+Maracaibo
+Rosario
+Paramaribo
+--- 30
+Fortaleza
+Porto Alegre
+Aguas Calientes
+Curitiba
+Arequipa
+Cayenne
+Punta Arenas
+Cochabamba
+Bariloche
+Stanley
+Florianopolis
+Punta del Este
+Nazca
+Vina del Mar
+Belem
+Mar del Plata
+Santos
+Natal
+Concepcion
+Cuenca
+Valencia
+Trujillo
+Santa Marta
+Iguazu
+La Plata
+Foz do Iguacu
+Antofagasta
+Bucaramanga
+El Calafate
+San Juan
+Salta
+Goiania
+Tucuman
+Puno
+Campinas
+Santo Domingo
+Iquique
+Ciudad del Este
+San Pedro de Atacama
+Puerto Montt
+Cucuta
+Merida
+Pereira
+Niteroi
+Callao
+San Jose
+Barquisimeto
+Manizales
+El Alto
+Santa Fe
+Chiclayo
+Vitoria
+Copacabana
+Temuco
+Buzios
+Arica
+Puerto Madryn
+Petropolis
+Oruro
+Ipanema
+Maceio
+Sao Luis
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+Ushuaia
+Sucre
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+Potosi
+Iquitos
+Ouro Preto
+Colonia
+Uyuni
+Puerto Williams
+Fray Bentos
+Kourou
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# Argentina
+Godoy Cruz
+Guaymallén
+Las Heras
+Luján de Cuyo
+Florencio Varela
+Vicente López
+Caseros
+Adrogué
+Temperley
+Bernal
+Ramos Mejía
+Olivos
+Martínez
+Belén de Escobar|Escobar
+Villa Gesell
+Mar de Ajó
+San Clemente del Tuyú
+Santa Teresita
+El Bolsón
+Esquel
+El Chaltén
+San Martín de los Andes
+Villa La Angostura
+Junín de los Andes
+San Antonio de Areco
+Villa General Belgrano
+La Falda
+Cosquín
+Capilla del Monte
+Mina Clavero
+Villa Dolores
+La Cumbre
+Termas de Río Hondo
+Tilcara
+Purmamarca
+Humahuaca
+Cafayate
+Cachi
+Gaiman
+Puerto Deseado
+Perito Moreno
+Río Turbio
+Tolhuin
+Chos Malal
+Malargüe
+San Antonio Oeste
+Las Grutas
+Carmen de Patagones
+Federación
+Puerto General San Martín
+Rufino
+Firmat
+Sunchales
+Ceres
+# Chile
+Las Condes
+Providencia
+Ñuñoa
+Vitacura
+Pucón
+Puerto Natales
+Puerto Williams
+Pichilemu
+Zapallar
+Algarrobo
+Illapel
+Tocopilla
+Mejillones
+Taltal
+Chañaral
+Caldera
+Porvenir
+Puerto Aysén|Puerto Aisén
+Chile Chico
+Futaleufú
+Chaitén
+Frutillar
+Puerto Octay
+Vicuña
+Los Vilos
+Quintero
+# Ecuador
+Sangolquí
+Macas
+Zamora
+Tena
+Atacames
+Cotacachi
+Cayambe
+Alausí
+Puerto Ayora
+Puerto Baquerizo Moreno
+Puerto López
+Montañita
+Mindo
+Vilcabamba
+# Peru
+Aguas Calientes (Machu Picchu)|Aguas Calientes|Machu Picchu Pueblo|Machupicchu Pueblo|Machu Picchu|Machupicchu|Machu Pichu
+Ollantaytambo
+Pisac|Pisaq
+Urubamba
+Chivay
+Paracas
+Máncora
+Huanchaco
+Oxapampa
+Caraz
+# Bolivia
+Uyuni
+Rurrenabaque
+Samaipata
+Coroico
+Warnes
+Achacachi
+Camiri
+Llallagua
+San Ignacio de Velasco
+Puerto Suárez
+San Borja
+# Venezuela
+Puerto Ordaz
+San Félix
+Colonia Tovar
+Choroní
+Santa Elena de Uairén
+Chichiriviche
+# the Guianas
+Kourou
+Saint-Laurent-du-Maroni|St Laurent du Maroni
+Matoury
+Rémire-Montjoly
+Maripasoula
+Nieuw Nickerie|Nickerie
+Lelydorp
+Moengo
+Albina
+Bartica
+Lethem
+Anna Regina
+Rose Hall
+Corriverton
+Mabaruma
+# Paraguay
+Luque
+Hernandarias
+Itá
+San Bernardino
+Paraguarí
+Ypacaraí
+Minga Guazú
+Filadelfia
+# Uruguay
+Fray Bentos
+Canelones
+Rocha
+Pando
+Treinta y Tres
+Carmelo
+Piriápolis
+La Paloma
+Punta del Diablo
+Atlántida
+Nueva Helvecia
+Chuy
+Bella Unión
+Young
+# Colombia
+Villa de Leyva
+Salento
+Guatapé
+Barichara
+Jardín
+Santa Fe de Antioquia
+Honda
+Melgar
+Mitú
+Inírida|Puerto Inírida
+Puerto Carreño
+# Brazil (small towns people visit)
+Tiradentes
+Pirenópolis
+Jericoacoara|Jijoca de Jericoacoara
+# other names people use
+Mompós|Mompox
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# districts, neighbourhoods and one metropolitan area, not cities
+Jacobo Hunter
+Greater Buenos Aires
+Jardim Presidente Dutra
+Barra da Tijuca
+Leblon
+Botafogo
+Cordovil
+Água Rasa
+Jardim Botânico
+Plano Piloto
+Lago Norte
+Setor Complementar de Indústria e Abastecimento
+Riacho Fundo II
+Sobradinho II
+Santa Anita - Los Ficus
+Wanchaq
+Breña
+Cono Norte
+# a spelling that is an ordinary word or belongs to a better-known place elsewhere
+Lima|lime
+Colonia|florian
+Colonia|floriano
+Cuenca|cue
+Anápolis|annapolis
+Nanuque|indiana
+Olímpia|olympia
+Nazaré da Mata|nazareth
+Granada|grenada
+Santana|porto
+Oeiras|mocha
+Campo Alegre de Lourdes|mosquito
+Crateús|piranhas
+Santa Rosa|camelia
+Lucas do Rio Verde|lucas
+Punta Cardón|cordon
+Chone|cone
+San Luis de Sincé|since
+Pará de Minas|para
+Varginha|vag
+Timon|flores
+Pacajus|guarani
+Andradas|caracol
+Santos Dumont|palmyra
+Mandaguari|lovat
+Granadero Baigorria|paganini
+Vinhedo|rocinha
+Brasília de Minas|brazilia
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+# (Araquari and Tucano: the data folded the far better-known Paraty and Tumaco into these two small towns)
+Araquari|Paraty
+Tucano|Tumaco
+Girardot City|Girardot
+Guadalajara de Buga|Buga
+Eloy Alfaro|Durán

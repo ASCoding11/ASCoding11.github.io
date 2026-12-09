@@ -511,6 +511,8 @@
     inp.jump = inp.attack = inp.heavy = inp.use = inp.drop = inp.throwIt = inp.sleep = inp.eat = false;
     inp.block = false; inp.sprint = false; inp.crouch = false; inp.mx = 0; inp.mz = 0; inp.attackHeld = false;
     if (c.frozen) return;
+    // the match is over: the winner stands where they are and celebrates (rig.js's WIN), woken first if asleep
+    if (M.phase === 'end') { if (c.sleeping) c.wake(); return; }
     if (c.sleeping) {
       ai.napT -= dt;
       let near = false;

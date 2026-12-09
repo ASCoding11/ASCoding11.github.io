@@ -71,7 +71,7 @@
     // [key, what it does, short title label or '' to leave it off the title]
     return [['W A S D', 'Move', 'Move'], ['Mouse / trackpad', 'Look (arrow keys also work)', 'Look'], ['Left click', 'Fire', 'Fire'],
       mac ? ['Left Shift (hold)', 'Aim down the sights (right click too)', 'Aim'] : ['Right click (hold)', 'Aim down the sights', 'Aim'],
-      mac ? ['Left Control (hold)', 'Sprint', 'Sprint'] : ['Shift (hold)', 'Sprint', 'Sprint'],
+      mac ? ['Left Control (hold) or W twice', 'Sprint', 'Sprint'] : ['Shift (hold) or W twice', 'Sprint', 'Sprint'],
       ['Space', 'Jump', 'Jump'], ['C', 'Crouch (toggle); while sprinting: slide', 'Crouch'], ['Z', 'Prone (toggle)', ''], ['R', 'Reload (automatic when empty)', 'Reload'],
       ['E', 'Hold to plant a charge', 'Plant charge'], ['F', 'Melee: silent, kills from behind', 'Melee'], ['G', 'Throw a grenade', 'Grenade'], ['T', 'Inspect weapon', ''], ['M', 'Map', 'Map'],
       ['1 / 2 / Q', 'Switch weapon (the mouse wheel too)', 'Switch'], ['V', 'Ping a spot', ''], ['Tab / Caps Lock', 'Status', ''], ['Esc', 'Pause', '']];
@@ -106,7 +106,9 @@
     $('s-keys').value = S.keys; $('s-auto').checked = S.autoReload !== false; keyLists();
     $('s-diff').value = S.diff || 'regular'; $('s-diff').addEventListener('change', (e) => { S.diff = e.target.value; MO.applyDiff(); MO.store(); });
     $('s-shake').value = S.shake || 'full'; $('s-shake').addEventListener('change', (e) => { S.shake = e.target.value; MO.applyFeel(); MO.store(); });
+    $('s-hints').checked = S.hints !== false; $('s-hints').addEventListener('change', (e) => { S.hints = e.target.checked; if (S.hints) { MO.save.hintsSeen = {}; MO.hud.resetHints(); } MO.store(); });      // (back on: every hint again)
     $('s-flash').checked = !!S.flash; $('s-flash').addEventListener('change', (e) => { S.flash = e.target.checked; MO.applyFeel(); MO.store(); });
+    $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); $('s-vibe').checked = S.vibe !== false; $('s-vibe').addEventListener('change', (e) => { S.vibe = e.target.checked; MO.store(); if (S.vibe) MO.buzz(40); });      // (only where a phone can buzz)
     $('s-keys').addEventListener('change', (e) => { S.keys = e.target.value; MO.store(); keyLists(); MO.input.reset(); });
     $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); $('s-blood').addEventListener('change', (e) => { S.blood = e.target.checked; });
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
@@ -149,9 +151,10 @@
   window.__mo = { MO: MO, step: (n) => { for (let i = 0; i < n; i++) frame(performance.now(), true); }, deploy: deploy, pause: pause, tp: (x, z, yaw) => { MO.player.pos.set(x, 0, z); if (yaw !== undefined) MO.player.yaw = yaw; }, state: () => M.state,
     reach: () => { const L = MO.level, Ph = MO.phys, s = L.spawn, bad = [], ok = (ax, az, x, z) => { const p = Ph.path(ax, az, x, z), e = p && p[p.length - 1]; return !!e && Math.hypot(e.x - x, e.z - z) < 1.5; };
       L.targets.forEach((t) => { const r = (t.reach || 2.6) - 0.3; let q = null;        // somewhere to stand at the target, with a clear view of it, that you can walk to from the start
-        for (let k = 0; k < 16 && !q; k++) { const a = k / 16 * 6.283, x = t.x + Math.cos(a) * r, z = t.z + Math.sin(a) * r; if (Ph.walkable(x, z) && M.clear(t, x, (t.y0 || 0) + 1.66, z) && ok(s.x, s.z, x, z)) q = [x, z]; }
+        if ((t.y0 || 0) > 1) { if (t.foot && Ph.walkable(t.foot.x, t.foot.z) && ok(s.x, s.z, t.foot.x, t.foot.z)) q = [t.foot.x, t.foot.z]; }      // up on a floor the grid doesn't know (a roof): the foot of the way up instead
+        else for (let k = 0; k < 16 && !q; k++) { const a = k / 16 * 6.283, x = t.x + Math.cos(a) * r, z = t.z + Math.sin(a) * r; if (Ph.walkable(x, z) && M.clear(t, x, (t.y0 || 0) + 1.66, z) && ok(s.x, s.z, x, z)) q = [x, z]; }
         if (!q) { bad.push('target ' + t.id); return; }
-        if (t.cp && (!Ph.walkable(t.cp.x, t.cp.z) || Ph.blocked(t.cp.x, 0, t.cp.z, 0.34, 1.78) || !ok(q[0], q[1], t.cp.x, t.cp.z))) bad.push('checkpoint ' + t.id);
+        if (t.cp && !(t.cp.y > 1) && (!Ph.walkable(t.cp.x, t.cp.z) || Ph.blocked(t.cp.x, 0, t.cp.z, 0.34, 1.78) || !ok(q[0], q[1], t.cp.x, t.cp.z))) bad.push('checkpoint ' + t.id);
         if (!ok(q[0], q[1], L.exit.x, L.exit.z)) bad.push('exit from ' + t.id); L.gates.forEach((g, j) => { if (!ok(g.x, g.z, q[0], q[1])) bad.push('gate ' + j + ' to ' + t.id); }); });
       return bad; } };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot); else boot();

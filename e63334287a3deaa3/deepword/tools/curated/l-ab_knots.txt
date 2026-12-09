@@ -1,0 +1,225 @@
+list: ab_knots
+# Curated answers for the list "ab_knots" (bank file l-ab_knots.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   858 | Name a kind of knot
+# A hand-written list (the only data answer was junk). Most players know a handful of knots: the ones from tying
+# shoes, scouts, ties and crafts. The deep end is sailing, climbing and fishing knots.
+# The game takes "knot" off a typed answer by itself ("Ian knot" also finds a bare "ian"), so a spelling here only
+# needs the bare name when people type it without the word knot.
+# Then: node tools/curate.js check ab_knots
+
+[said]
+# Square and slip knots are what nearly everyone knows; "double knot" is how people tie their shoes and comes next.
+# Noose and hangman's knot are hand-written answers; they sit where the crowd puts them, inside the top 30, so the
+# reveal never shows them off as a "deeper find".
+square knot
+slip knot
+double knot
+--- 3
+bowline
+bow
+granny knot
+figure eight
+overhand knot
+noose
+windsor
+--- 10
+hangman's knot
+clove hitch
+half hitch
+celtic knot
+half windsor
+fisherman's knot
+sailor's knot
+taut-line hitch
+sheet bend
+surgeon's knot
+trucker's hitch
+gordian knot
+four in hand
+anchor bend
+hitch
+cleat hitch
+improved clinch
+halter hitch
+prusik
+timber hitch
+--- 30
+# Said by a few (70): knots from a scout handbook, a knot chart, a tackle box or a craft table, and the catch-alls.
+girth hitch
+alpine butterfly
+double overhand knot
+tie knot
+thief knot
+rolling hitch
+constrictor knot
+palomar
+chinese knot
+stopper knot
+loop knot
+uni knot
+blood knot
+double fisherman's
+running bowline
+french knot
+bowline on a bight
+carrick bend
+munter hitch
+trinity
+half knot
+bend
+
+[lure]
+# The famous "odd" names people reach for when they want a rare knot.
+sheepshank
+monkey's fist
+
+[gem]
+# Real knots with a story, that a sailor, angler, scout or a curious player could come up with.
+highwayman's hitch
+turk's head
+bimini twist
+zeppelin bend
+cat's paw
+matthew walker knot
+ian knot
+honda knot
+
+[deep]
+# Hand-written with a high weight, but only specialists say them: climbing, sailing and rare tie knots.
+albright
+water knot
+marlinspike hitch
+spanish bowline
+klemheist
+pile hitch
+buntline hitch
+midshipman's hitch
+ashley stopper
+stevedore
+diamond knot
+eldredge
+pratt
+kelvin
+oriental
+
+[add]
+# Other names for knots the list has (first the knot, then the new names).
+square knot|flat knot|hercules knot
+slip knot|running knot|slipped knot
+granny knot|lubber's knot
+overhand knot|thumb knot|simple knot|overhand loop
+figure-eight knot|figure of eight|flemish knot|figure eight loop|figure 8 loop|figure eight on a bight|figure eight follow through|figure 8 follow through|double figure eight
+bowline|double bowline|bowline loop
+bow|shoelace|shoe knot|shoelace bow|bunny ears|bow tie knot
+hangman's knot|hangman's noose
+sheet bend|weaver's knot|becket bend|double sheet bend
+half hitch|round turn and two half hitches|slipped half hitch
+taut-line hitch|taut line
+trucker's hitch|truckers|waggoner's hitch|power cinch
+clove hitch|clove
+timber hitch|timber
+rolling hitch|rolling
+cleat hitch|cleat
+windsor|full windsor|double windsor
+half windsor|single windsor
+four-in-hand|schoolboy knot
+anchor bend|anchor hitch|anchor knot
+girth hitch|cow hitch|lark's foot|ring hitch
+fisherman's knot|true lover's knot|lover's knot|love knot|angler's knot|englishman's knot|halibut knot|fishing knot
+double fisherman's|grapevine|grapevine bend
+surgeon's knot|surgeon's loop|double surgeon's knot|triple surgeon's knot
+blood knot|barrel knot
+uni knot|duncan loop|grinner knot|double uni
+albright|albright special|alberto knot
+alpine butterfly|lineman's loop|alpine butterfly loop
+water knot|tape knot|ring bend
+carrick bend|josephine knot|double coin knot
+autoblock|french prusik
+prusik|prusik loop|purcell prusik
+ashley stopper|oysterman's stopper
+flemish bend|figure eight bend|figure 8 bend|figure of eight bend
+zeppelin bend|rosendahl bend
+hunter's bend|rigger's bend
+miller's knot|sack knot|bag knot
+dropper loop|blood loop
+perfection loop|angler's loop
+bimini twist|bimini
+matthew walker knot|matthew walker
+# Knots the list was missing.
+Double knot
+Double overhand knot|double overhand|double overhand stopper
+Celtic knot|celtic knotwork
+Sailor's knot|sailor knot
+Tie knot|necktie knot|neck tie knot
+Hitch
+Bend
+Stopper knot|stopper
+Loop knot|loop
+Half knot
+Chinese knot|chinese knotting|chinese good luck knot|good luck knot
+Endless knot|eternal knot|mystic knot|pan chang knot|panchang knot
+Trefoil knot|trefoil
+Stafford knot
+Solomon's knot|solomon knot
+Snake knot
+Cobra knot|cobra weave|cobra stitch|solomon bar|portuguese sinnet
+Chain sinnet|chain sennit|monkey braid
+French knot
+Packer's knot|butcher's knot
+Halter hitch|halter knot|quick release knot|quick release hitch
+Honda knot|honda|hondo|lasso knot
+Ian knot|ians knot
+Mooring hitch
+Jug sling hitch|jug sling|bottle sling
+Fireman's chair knot|fireman's chair
+Artillery loop|manharness knot|man harness knot
+Farmer's loop
+Siberian hitch|evenk hitch
+FG knot
+Rapala knot
+Kreh loop|non slip loop|nonslip loop
+Turle knot
+Egg loop
+Offset overhand bend|flat overhand bend|flat overhand|euro death knot
+Munter mule|mule hitch|mule knot
+# More necktie knots.
+Prince Albert knot|prince albert|double four in hand
+Victoria knot|victoria
+Nicky knot|nicky
+Plattsburgh knot|plattsburgh
+Balthus knot|balthus
+Hanover knot|hanover
+Saint Andrew knot|st andrew knot|st andrews knot|saint andrew|st andrew
+Grantchester knot|grantchester
+Cavendish knot|cavendish
+Christensen knot|christensen|cross knot
+Van Wijk knot|van wijk
+Merovingian knot|merovingian|ediety knot|ediety
+Onassis knot|onassis
+# Left out on purpose: hairstyles (top knot, bun), a knot in a muscle or in wood, garlic knots (bread), the red knot
+# (a bird), the speed unit, "tied the knot", lashings and splices (they are not knots), a plain "bow tie" (a tie).
+
+[drop]
+# The one data answer is not a knot.
+Children's bicycle seat
+
+[show]
+bow|Bow knot
+windsor|Windsor knot
+half windsor|Half Windsor knot
+four-in-hand|Four-in-hand knot
+prusik|Prusik knot
+palomar|Palomar knot
+improved clinch|Improved clinch knot
+trinity|Trinity knot
+pratt|Pratt knot
+kelvin|Kelvin knot
+oriental|Oriental knot
+eldredge|Eldredge knot
+albright|Albright knot
+klemheist|Klemheist knot
+stevedore|Stevedore knot
+double fisherman's|Double fisherman's knot
+turk's head|Turk's head knot
+alpine butterfly|Alpine butterfly knot

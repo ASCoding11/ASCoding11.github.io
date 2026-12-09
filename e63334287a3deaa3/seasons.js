@@ -9,8 +9,9 @@
  * thin line of snow along the bottom edge and puts snowy ground and a snowman behind the page. During the holidays,
  * the first part of winter (Nov 27, the day after Thanksgiving, to Jan 6), it also draws lights and hanging
  * gingerbread across the top of the margins, a Christmas tree with presents and a diya with a little rangoli in the
- * bottom left, and a menorah next to the snowman in the bottom right; and on the pages that list the games it loads
- * holiday.js, which adds the cabin you arrive in and the retro TV look (see that file).
+ * bottom left, and a menorah next to the snowman in the bottom right. (Until December 2026 a second file, holiday.js,
+ * also opened the pages that list the games on a pixel-art cabin and gave them a "Retro TV" look; both were taken
+ * out, and this plain scene is the whole holiday look.)
  * Sunset Week (SUNSET_WEEK below, a few set days inside fall) swaps the fall look for a neon sunset: the page tinted
  * pink and violet (deep indigo when dark), a hot pink or teal accent, a sunset glow low on the page, a big sliced sun
  * sinking into a strip of sea with a teal horizon and broken reflections, a far skyline of low blocks with lit
@@ -58,8 +59,7 @@
     return 'none';
   }
   // The holidays: the first part of winter, from the day after FALL_TO (the day after Thanksgiving) to January 6. Only
-  // then does winter get its decorations (tree, menorah, diya, gingerbread, lights) and, on the pages that list the
-  // games, the cabin and the retro TV look (holiday.js, which this file loads when it is needed).
+  // then does winter get its decorations (tree, menorah, diya, gingerbread, lights).
   var HOLIDAY_TO=[1,6];
   function holidayFor(d){
     var md=(d.getMonth()+1)*100+d.getDate();
@@ -68,7 +68,6 @@
 
   var forced=null;
   try{var q=new URLSearchParams(location.search).get('season');if(q==='fall'||q==='sunset'||q==='winter'||q==='holiday'||q==='none')forced=q}catch(e){}
-  var meSrc=document.currentScript&&document.currentScript.src,BASE=(meSrc?new URL(meSrc,location.href).pathname:'/e63334287a3deaa3/seasons.js').replace(/[^/]*$/,'');
   function isOff(){try{return localStorage.getItem('season:off')==='1'}catch(e){return false}}
   // Spanish (lang.js): the footer button's label.
   (function es(n){if(!window.BackRoomLang){if(n<100)setTimeout(function(){es(n+1)},100);return}BackRoomLang.add({
@@ -80,23 +79,6 @@
   function setOff(v){try{if(v)localStorage.setItem('season:off','1');else localStorage.removeItem('season:off')}catch(e){}}
 
   var mqDark=matchMedia('(prefers-color-scheme: dark)'),mqStill=matchMedia('(prefers-reduced-motion: reduce)');
-  // Has the visitor started using the page? The cabin (holiday.js) covers the whole page, and on slow Wi-Fi this file
-  // and holiday.js can arrive seconds after the page is on screen, so the cabin must not land on someone who is
-  // already clicking, typing or scrolling. Loaded with the page (a <script defer>), the browser can say whether
-  // anything was pressed before this ran; loaded later (the home page adds this file once the Back Room is open,
-  // which takes a click) only what happens from now on counts.
-  var used=false,USE=['pointerdown','mousedown','keydown','wheel','touchstart'],withPage=false,T0=performance.now();
-  try{withPage=!!(document.currentScript&&document.currentScript.defer);used=withPage&&!!(navigator.userActivation&&navigator.userActivation.hasBeenActive)}catch(e){}
-  function noteUse(){used=true;USE.forEach(function(t){removeEventListener(t,noteUse,true)})}
-  USE.forEach(function(t){addEventListener(t,noteUse,{capture:true,passive:true})});
-  // The same goes for someone who has simply been reading: if the page has already been on screen for LATE
-  // milliseconds when holiday.js is finally ready (a very slow connection), the cabin is left for the next load.
-  // On screen since: its first paint when this file came with the page, or since this file ran when it was added later.
-  var LATE=4000,boot=true;
-  function shownFor(){
-    try{if(withPage){var e=performance.getEntriesByName('first-contentful-paint')[0];return e?performance.now()-e.startTime:0}}catch(e){}
-    return performance.now()-T0;
-  }
   var phone=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
 
   /* ---------- colours ---------- */
@@ -158,8 +140,7 @@
     styleEl=document.createElement('style');styleEl.id='season-style';
     // html:root:root outranks the dark-mode rules (:root:not([data-theme="light"]), :root[data-theme="dark"]; theme.js)
     styleEl.textContent='html:root:root{'+out.join(';')+'}body{isolation:isolate}'+
-      '#season-fx,#season-bg{position:fixed;left:0;right:0;bottom:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;display:block}'+
-      'html.tv-on #season-fx,html.tv-on #season-bg,html.tv-on .season-foot{image-rendering:pixelated;image-rendering:crisp-edges}';
+      '#season-fx,#season-bg{position:fixed;left:0;right:0;bottom:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;display:block}';
     document.head.appendChild(styleEl);
     return light;
   }
@@ -745,13 +726,13 @@
   /* ---------- the effect ---------- */
   var cv=null,ctx=null,W=0,H=0,parts=[],rest=[],season='none',light=true,raf=0,last=0,t0=0,clock=0,still=false,ground=null,btn=null,covered=false;
   var bg=null,bgx=null,scene=null,seedA=0,seedB=0;   // the still canvas, where things stand, and the shape of the field or the snow
-  var holiday=false,pixelMode=false,held=false;   // held: the cabin (holiday.js) covers the page, so nothing is drawn behind it
+  var holiday=false;   // the holidays: winter's first weeks, when the scene gets its decorations
   function rnd(a,b){return a+Math.random()*(b-a)}
 
   function size(){
     if(!cv)return false;
     var w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return false;
-    var nd=pixelMode?.34:Math.min(window.devicePixelRatio||1,phone?1.5:2);   // retro TV look: one canvas pixel is about three screen pixels
+    var nd=Math.min(window.devicePixelRatio||1,phone?1.5:2);
     if(w===W&&h===H&&nd===dpr)return false;
     if(nd!==dpr){dpr=nd;spriteCache={}}
     var ow=W||w,oh=H||h;W=w;H=h;
@@ -965,14 +946,13 @@
     step(dt);draw();
   }
   function play(){
-    if(raf||!cv||still||document.hidden||covered||held)return;
+    if(raf||!cv||still||document.hidden||covered)return;
     last=performance.now();raf=requestAnimationFrame(frame);
   }
   function pause(){if(raf){cancelAnimationFrame(raf);raf=0}}
 
   function stop(){
     pause();if(cv){cv.remove();cv=null;ctx=null}
-    if(window.BackRoomHoliday)window.BackRoomHoliday.stop();
     if(bg){bg.remove();bg=null;bgx=null}
     if(foot){foot.remove();foot=null}
     parts=[];rest=[];W=H=0;ground=null;scene=null;tint('none');
@@ -990,19 +970,6 @@
     }
     size();populate();
     if(still){step(0);draw()}else play();
-    if(holiday)loadHoliday();
-  }
-  // The cabin and the retro TV look live in holiday.js, loaded only during the holidays and only on the pages that
-  // list the games (the Back Room page, its copy on the home page, and the phone page).
-  var holidayAsked=false;
-  function loadHoliday(){
-    if(!document.querySelector('.br-games, #lists'))return;
-    if(window.BackRoomHoliday){window.BackRoomHoliday.start(used);return}
-    if(holidayAsked)return;holidayAsked=true;
-    var sc=document.createElement('script'),atLoad=boot;sc.src=BASE+'holiday.js';
-    sc.onload=function(){if(holiday&&cv&&window.BackRoomHoliday)window.BackRoomHoliday.start(used||(atLoad&&shownFor()>LATE))};
-    sc.onerror=function(){holidayAsked=false};
-    document.head.appendChild(sc);
   }
   // forced: 'winter' is winter without the holidays, 'holiday' is winter with them
   function current(){return forced==='holiday'?'winter':forced||seasonFor(new Date())}
@@ -1051,10 +1018,6 @@
     holidayFor:holidayFor,
     get holiday(){return holiday},
     get off(){return isOff()},
-    // the retro TV look (holiday.js) asks for the scene and the snow to be drawn in big pixels
-    pixel:function(on){on=!!on;if(on===pixelMode)return;pixelMode=on;if(cv){size();if(still){step(0);draw()}}},
-    // holiday.js holds the snow still while its cabin covers the page, and lets it go as the cabin leaves
-    hold:function(on){held=!!on;if(held)pause();else play()},
     bench:function(n){
       if(!cv)return null;n=n||300;size();
       var a=performance.now();for(var i=0;i<n;i++){step(1/30);draw()}
@@ -1062,6 +1025,6 @@
       return (performance.now()-a)/n;
     }
   };
-  function init(){start(current());boot=false}
+  function init(){start(current())}
   if(document.body)init();else document.addEventListener('DOMContentLoaded',init);
 })();

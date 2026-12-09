@@ -1,0 +1,480 @@
+list: equipment
+# Curated answers for the list "equipment" (bank file l-equipment.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   288 | Name a piece of sports equipment
+# A subjective list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
+# Then: node tools/curate.js check equipment
+
+[said]
+# What a crowd types first: the bat, a plain ball and a basketball, then the helmet and the gear of the big
+# American school sports, then everything else a player knows, from the gym, the pool, the slopes and the backyard.
+bat
+ball
+basketball
+--- 3
+helmet
+soccer ball
+football
+racket
+hockey stick
+glove
+golf club
+--- 10
+baseball
+net
+cleats
+tennis ball
+puck
+volleyball
+hoop
+shin guards
+skateboard
+golf ball
+goal
+pads
+skates
+mouthguard
+skis
+jersey
+lacrosse stick
+weights
+dumbbell
+jump rope
+--- 30
+# Said, but by few (70).
+bowling ball
+frisbee
+surfboard
+whistle
+snowboard
+paddle
+goggles
+boxing gloves
+softball
+cricket bat
+uniform
+sneakers
+bicycle
+punching bag
+cones
+treadmill
+ping pong ball
+hurdles
+bowling pins
+barbell
+baton
+dodgeball
+tee
+ski poles
+bow
+arrow
+trampoline
+rugby ball
+sword
+kettlebell
+medicine ball
+yoga mat
+darts
+swim cap
+cue
+stopwatch
+balance beam
+oar
+kickball
+scoreboard
+batting helmet
+dartboard
+catchers mask
+goalie mask
+chest protector
+elbow pads
+knee brace
+water bottle
+wetsuit
+headgear
+cricket ball
+sled
+wrist guards
+goalie pads
+life jacket
+saddle
+fins
+snorkel
+exercise ball
+pool table
+spikes
+starting blocks
+bench
+rowing machine
+exercise bike
+tape
+sweatband
+uneven bars
+wristband
+ping pong table
+hacky sack
+base
+parallel bars
+still rings
+kayak
+gym mat
+pitching machine
+wickets
+vaulting horse
+billiard ball
+fishing rod
+canoe
+lacrosse ball
+pickleball
+wiffle ball
+racquetball
+ankle brace
+compression shorts
+golf bag
+golf cart
+foam roller
+resistance band
+elliptical
+pull up bar
+squat rack
+tackling dummy
+batting cage
+belt
+climbing rope
+harness
+target
+pole vault pole
+ski boots
+snowshoes
+bodyboard
+paddleboard
+diving board
+horseshoe
+cornhole board
+spikeball
+tetherball
+bocce ball
+croquet mallet
+hula hoop
+handball
+swimsuit
+leotard
+singlet
+fencing mask
+hand wraps
+speed bag
+athletic cup
+baseball cap
+gym bag
+reins
+stirrups
+broom
+water polo ball
+netball
+shot put
+pommel horse
+wakeboard
+bowling shoes
+golf shoes
+compression sleeve
+pom poms
+scooter
+half pipe
+climbing wall
+sailboat
+
+[lure]
+# The picks that feel exotic, which is exactly why so many players make them: badminton's shuttlecock, the
+# javelin and discus of track and field, and the curling stone.
+shuttlecock
+javelin
+discus
+curling stone
+
+[gem]
+# Real kit that the people who play the sport know at once and everyone else learns from: the pitcher's powder bag,
+# the swimmer's float held between the legs, the cricket wicket's little crosspieces, the PE class's coloured vest,
+# the gymnast's and climber's chalk, the climber's clip, the swimmer's kickboard and rugby's padded headgear.
+rosin bag
+pull buoy
+bails
+pinnie
+chalk
+carabiner
+kickboard
+scrum cap
+
+[deep]
+# (every hand-written answer of weight 3 to 5 is on the said list)
+
+[add]
+# One more name for an answer the list has. A kind of a common answer is a spelling of it, so "baseball bat" scores
+# as bat does and "tennis racket" as racket does, instead of being refused or paying 90.
+bat|baseball bat|softball bat|wiffle ball bat|wiffle bat|aluminum bat|aluminium bat|metal bat|wooden bat|wood bat|fungo bat|rounders bat
+helmet|football helmet|bike helmet|bicycle helmet|cycling helmet|hockey helmet|lacrosse helmet|ski helmet|riding helmet|climbing helmet|skateboard helmet|skate helmet|face mask|facemask|face guard|hurling helmet
+glove|baseball glove|baseball mitt|softball glove|softball mitt|catchers mitt|first base mitt|first basemans mitt|fielding glove|batting gloves|goalie gloves|goalkeeper gloves|keeper gloves|golf glove|hockey gloves|lacrosse gloves|cycling gloves|lifting gloves|weightlifting gloves|gym gloves|ski gloves|wicket keeping gloves|wicket keeper gloves
+racket|tennis racket|tennis racquet|badminton racket|badminton racquet|squash racket|squash racquet|racquetball racket|racquetball racquet
+net|tennis net|volleyball net|badminton net|ping pong net|table tennis net|pickleball net|netting
+hockey stick|field hockey stick|ice hockey stick|goalie stick|roller hockey stick
+puck|hockey puck|ice hockey puck
+skates|ice skates|roller skates|rollerblades|roller blades|inline skates|in line skates|hockey skates|figure skates|quad skates|speed skates
+goal|goal post|goalpost|soccer goal|hockey goal|hockey net|soccer net|lacrosse goal|uprights|rugby posts|goal net
+hoop|basketball hoop|basketball net|basketball goal|basketball ring|backboard|rim|basketball rim|netball hoop|netball post
+cleats|soccer cleats|football cleats|baseball cleats|football boots|soccer boots|soccer shoes|rugby boots|boots
+shin guards|shin pads|leg guards|shin protectors
+pads|football pads|hip pads|thigh pads|rib pads|batting pads|cricket pads|knee guards
+golf club|putter|driver|golf driver|iron|golf iron|wedge|sand wedge|pitching wedge|fairway wood
+goggles|swim goggles|swimming goggles|ski goggles|snow goggles|protective eyewear|sports goggles|safety goggles|eye guards|sports glasses
+skis|water skis|cross country skis|downhill skis|snow skis
+skateboard|longboard|penny board|cruiser board|skateboard deck
+surfboard|shortboard
+whistle|referee whistle|coach whistle|coaches whistle
+mouthguard|gum shield|gumshield|mouthpiece|mouth protector|teeth guard|tooth guard
+tee|golf tee|batting tee|tee ball tee|kicking tee|football tee
+swim cap|swimming cap|bathing cap|water polo cap
+bicycle|road bike|mountain bike|bmx|bmx bike|racing bike|cycle|push bike|pushbike
+paddle|ping pong paddle|table tennis paddle|ping pong bat|table tennis bat|table tennis racket|ping pong racket|pickleball paddle|kayak paddle|canoe paddle|hand paddles|swim paddles
+oar|rowing oar
+jersey|sports jersey|team jersey|football jersey|basketball jersey|soccer jersey|hockey jersey
+uniform|kit|team uniform|football kit|soccer kit|karate gi|judo gi|jiu jitsu gi|gi|martial arts uniform|pe kit
+stopwatch|timer
+cones|traffic cones|training cones|agility cones|disc cones|marker cones|pylons|saucer cones|soccer cones
+baton|relay baton
+discus|discus disc
+shot put|shotput|shot|shot put ball
+dumbbell|dumbell|hand weights
+barbell|olympic bar|olympic barbell|weightlifting bar|ez bar|curl bar
+weights|free weights|weight plate|weight plates|plates|bumper plates|ankle weights|wrist weights|weighted vest
+jump rope|skipping rope|jumprope|skip rope|jumping rope|speed rope|double dutch rope
+yoga mat|exercise mat|workout mat|pilates mat|fitness mat
+bow|recurve bow|compound bow|longbow|archery bow|bow and arrow
+arrow|archery arrow
+sword|fencing sword|fencing foil|kendo sword|shinai|bokken|saber
+boxing gloves|mma gloves|sparring gloves
+punching bag|punch bag|heavy bag|boxing bag|kick bag|kickboxing bag
+shuttlecock|shuttle|badminton birdie|badminton shuttlecock
+frisbee|flying disc|disc|ultimate frisbee|disc golf disc|frisbee disc|disk|frisby
+lacrosse stick|lax stick|crosse
+bowling pins|pin|bowling pin|ten pins|tenpins
+cue|pool stick|cue stick|snooker cue|billiards cue|billiard cue|snooker stick
+sneakers|trainers|tennis shoes|athletic shoes|gym shoes|basketball shoes|runners|sports shoes|training shoes|shoes|plimsolls
+pole vault pole|vaulting pole|pole vault|vault pole
+target|archery target
+headgear|head guard|headguard|boxing headgear|wrestling headgear|ear guards|protective headgear
+cricket bat|cricket bats
+wickets|wicket|cricket wicket|cricket stumps|stump
+bench|weight bench|bench press|workout bench|exercise bench|team bench
+water bottle|sports bottle|squeeze bottle|drink bottle
+sweatband|headband
+knee brace|knee support|knee sleeve
+ankle brace|ankle support
+tape|athletic tape|sports tape|kinesio tape|kt tape|hockey tape|stick tape|grip tape|pre wrap|prewrap|overgrip
+spikes|track spikes|running spikes|spike shoes|track shoes
+starting blocks|starter blocks|blocks
+life jacket|life vest|pfd|buoyancy aid|life preserver|flotation device|personal flotation device|life ring
+wetsuit|drysuit|dry suit
+fins|swim fins|diving fins|scuba fins
+harness|climbing harness
+chalk|climbing chalk|gymnastics chalk|cue chalk|chalk bag|lifting chalk|pool chalk
+climbing rope|belay rope
+carabiner|karabiner|biner
+saddle|horse saddle|riding saddle
+sled|sledge|toboggan|bobsled|bobsleigh|luge|snow sled|skeleton sled|blocking sled
+curling stone|curling rock
+broom|curling broom|curling brush
+football|american football|pigskin|footy|nerf football
+volleyball|beach volleyball
+golf ball|golfball
+ping pong ball|table tennis ball|pingpong ball
+medicine ball|med ball|slam ball|wall ball
+resistance band|exercise band|theraband|workout band|loop band|resistance tube
+treadmill|running machine
+rowing machine|rower|erg|ergometer|indoor rower|rowing erg|row machine
+exercise bike|stationary bike|spin bike|spinning bike|exercise bicycle|peloton|indoor bike|stationary bicycle
+pitching machine|jugs machine
+batting helmet|baseball helmet|softball helmet|batters helmet
+catchers mask|catchers helmet|mask|umpire mask
+chest protector|chest guard|chest pad
+goalie mask|goalkeeper mask|hockey mask|goalie helmet|goaltender mask
+goalie pads|goaltender pads|leg pads|goalkeeper pads|keeper pads
+blocker|goalie blocker
+trapper|catching glove|goalie trapper
+compression shorts|compression pants|compression tights|sliding shorts|spandex
+elbow pads|elbow guards|arm pads
+wrist guards|wrist protectors|wrist pads
+# Answers the list was missing. Each is a real piece of equipment for a sport, a game played as a sport or a
+# workout. Left out on purpose: a beach ball (a toy), a trophy or a medal (prizes, not equipment), a ring, court or
+# pool (places), paintball and airsoft guns, and nunchucks or a bo staff (weapons more than sports gear).
+Rugby ball|rugby league ball|rugby union ball
+Cricket ball
+Lacrosse ball|lax ball
+Dodgeball
+Kickball|playground ball|four square ball
+Wiffle ball|whiffle ball
+Pickleball|pickleball ball
+Racquetball|racketball
+Squash ball
+Handball
+Netball
+Water polo ball
+Hockey ball|field hockey ball|street hockey ball
+Tetherball|swingball
+Bocce ball|bocce|boules|boule|petanque ball
+Billiard ball|pool ball|cue ball|snooker ball|eight ball|8 ball
+Exercise ball|stability ball|yoga ball|swiss ball|balance ball|fitness ball|physio ball|gym ball|pilates ball|bosu ball|bosu
+Hacky sack|footbag|hacky sac
+Spikeball|roundnet
+Cornhole board|cornhole|cornhole bag
+Horseshoe
+Croquet mallet|mallet|croquet set
+Polo mallet|polo stick
+Hurley|hurling stick|hurl|caman|camogie stick
+Pool table|billiard table|billiards table|snooker table
+Ping pong table|table tennis table
+Balance beam|beam|balancing beam
+Pommel horse|pommel|side horse
+Vaulting horse|vault|vaulting table|vault table|vaulting box|vault horse
+Uneven bars|uneven parallel bars|asymmetric bars
+Parallel bars|p bars
+High bar|horizontal bar
+Still rings|rings|gymnastic rings|gymnastics rings|roman rings
+Springboard|reuther board|beat board
+Trampoline|trampette|mini trampoline|rebounder
+Gym mat|mat|wrestling mat|tumbling mat|crash mat|landing mat|gymnastics mat|high jump mat|crash pad|bouldering pad
+Ribbon|rhythmic gymnastics ribbon|gymnastics ribbon
+Hula hoop|hoola hoop
+Pull up bar|chin up bar|chinup bar
+Kayak
+Canoe
+Paddleboard|stand up paddleboard|stand up paddle board|sup|sup board
+Bodyboard|boogie board
+Wakeboard
+Kickboard|swim board|swimming board|swimming float|swim float|float
+Pull buoy|pull bouy|leg float
+Lane rope|lane line|lane divider
+Nose clip|nose plug
+Dive mask|diving mask|scuba mask|snorkel mask|swim mask|snorkeling mask
+Scuba tank|air tank|oxygen tank|dive tank|scuba gear
+Diving board|high dive|dive board
+Rash guard|rash vest
+Swimsuit|swimming costume|bathing suit|swim trunks|speedo|swimming trunks|jammers|swimwear|cossie|togs|bathers
+
+Ski boots
+Snowshoes
+Ice axe|ice pick
+Crampons
+Belay device|grigri|belay plate
+Quickdraw
+Climbing shoes|rock shoes|bouldering shoes
+Climbing holds
+Bridle
+Riding crop|crop|whip|horse whip|riding whip
+Fishing rod|fishing pole|rod
+Fishing reel|reel
+Golf bag
+Golf cart|golf buggy|golf trolley
+Flagstick|golf flag|golf pin|pin flag
+Golf shoes
+Bowling shoes
+Pool rack|billiard rack|ball rack
+Quiver
+Arm guard|armguard|bracer
+Hammer|throwing hammer|hammer throw
+High jump bar|crossbar|high jump crossbar
+Starting pistol|starter pistol|starting gun
+Tackling dummy|tackle dummy|blocking dummy|tackling bag|tackle bag|tackle pad|blocking pad
+Scrum machine|scrummaging machine|scrum sled
+Scrum cap
+Chin strap|chinstrap
+Neck guard|neck protector|neck roll|throat guard
+Athletic cup|protective cup|cricket box|abdominal guard|groin guard|groin protector|jockstrap
+Compression sleeve|arm sleeve|shooting sleeve|leg sleeve|elbow sleeve
+Base|bases|home plate|base bag|baseball base
+Rosin bag|rosin
+Pine tar
+Batting cage|batting net
+Bails
+Corner flag
+Pinnie|pinny|scrimmage vest|training bib|bib|practice vest|mesh vest
+Ball pump|air pump|pump|pump needle|inflation needle|ball needle
+Ball machine|tennis ball machine|bowling machine|ball launcher
+Shot clock
+Flag belt|flag football belt|flag football flags|flags|flag|tag belt
+Visor|sun visor|eye shield|tennis visor|golf visor
+Baseball cap|ball cap
+Gym bag|duffel bag|duffle bag|equipment bag|bat bag|hockey bag|kit bag|gear bag
+Belt|weight belt|lifting belt|weightlifting belt|karate belt|martial arts belt|judo belt
+Singlet|wrestling singlet
+Wrestling shoes|wrestling boots
+Leotard
+Fencing mask
+Hand wraps|boxing wraps|wraps|wrist wraps
+Speed bag
+Focus mitts|focus pads|punch mitts|boxing pads|boxing mitts|target mitts
+Kick pad|kick shield|kicking pad|thai pads|strike pad|kick target|kick paddle
+Squat rack|power rack|weight rack|squat cage
+Elliptical|elliptical machine|cross trainer|elliptical trainer
+Stair climber|stairmaster|stair stepper|step machine|stair machine|stepper
+Ab roller|ab wheel
+Battle ropes|battling ropes
+Plyo box|plyometric box|jump box
+Agility ladder|speed ladder|ladder|footwork ladder
+Yoga block|yoga brick
+Weight machine|cable machine|leg press|smith machine|gym machine|exercise machine|workout machine
+Rowing shell|scull|racing shell|rowing boat
+Sports wheelchair|racing wheelchair|basketball wheelchair|wheelchair
+Running blade|prosthetic blade|blade prosthesis
+Parachute
+Kiteboard|kitesurf board|kitesurfing board
+Cesta|jai alai basket
+
+Zamboni|ice resurfacer
+Lasso|lariat
+Boomerang
+Half pipe|skate ramp|ramp
+Climbing wall|rock wall|bouldering wall|rock climbing wall
+Scooter|kick scooter|razor scooter
+Surf wax|ski wax|board wax
+Pom poms|pompoms|pom pom|poms
+Sailboat|sailing boat
+Suspension trainer|trx|trx straps
+
+Arm floaties|water wings|floaties|armbands
+Balance board
+Ski bindings|bindings|snowboard bindings
+Ear plugs|swim ear plugs
+Sliotar
+Bat weight|bat donut
+Hockey pants|breezers
+Backstroke flags
+Disc golf basket|disc golf target
+
+basketball|bball|b ball
+ball|pelota
+Rounders ball
+Lawn bowl|lawn bowls|bowls
+Australian rules football|afl ball|aussie rules ball|afl football|sherrin
+Lifting straps
+Sandbag
+# A pogo stick is the gear of extreme pogo (a sport with its own contests); without this line a typed "pogo stick"
+# was read as a misspelt "pool stick" and shown as Pool cue.
+Pogo stick|pogo
+# "Sports bag" (the British gym bag) is an answer of its own that nobody ranks: as a spelling of the gym bag, a
+# typed "sports bra", "sports car" or "sports day" was read as a misspelling of it and shown as Gym bag.
+Sports bag
+
+[drop]
+# (nothing: the list has no data answers)
+
+[show]
+cue|Pool cue
+catchers mask|Catcher's mask
+sword|Fencing sword
+tape|Athletic tape
+broom|Curling broom
+spikes|Track spikes
+harness|Climbing harness
+blocker|Goalie blocker
+trapper|Goalie trapper
+fins|Swim fins
+target|Archery target

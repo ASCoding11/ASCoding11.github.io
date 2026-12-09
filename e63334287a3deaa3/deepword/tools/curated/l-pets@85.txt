@@ -1,0 +1,16 @@
+prompt: 85 | Name an animal people keep as a pet
+# List "pets", no filter. This file only takes two hand-written answers out of this question: a pet rock and a
+# tamagotchi are toys, not animals, and they would otherwise pay 90 as "deep cuts".
+# The said order, lures and gems of this question are the list file's.
+
+[said]
+
+[lure]
+
+[deep]
+
+[gem]
+
+[drop]
+rock
+tamagotchi

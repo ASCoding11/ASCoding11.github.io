@@ -1,0 +1,516 @@
+list: volcanoes
+# Curated answers for the list "volcanoes" (bank file l-volcanoes.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   27 | Name a volcano
+# One answer per line, in any spelling the list accepts (node tools/curate.js show volcanoes prints them).
+# Then: node tools/curate.js check volcanoes
+#
+# The crowd: mostly American teenagers. They know the volcanoes from school (St. Helens, Vesuvius and Pompeii,
+# Krakatoa, Pelee, Tambora, Pinatubo), from Hawaii and the Cascades, the famous mountains that happen to be volcanoes
+# (Fuji, Kilimanjaro), the supervolcano videos (Yellowstone, Toba, Campi Flegrei) and recent news (Hunga Tonga,
+# Taal, White Island, Fuego, La Palma). UK players add Etna, Teide and the Soufriere Hills from geography lessons.
+# Parts of one volcano (a summit cone, a crater, a vent, a caldera rim, a child cone in the same caldera) are spellings
+# of that volcano, not answers of their own: Kibo is Kilimanjaro, Anak Krakatau is Krakatoa, Halemaumau and Puu Oo are
+# Kilauea, Monte Somma is Vesuvius, Nea Kameni is Santorini, Solfatara and Monte Nuovo are Campi Flegrei.
+# Mount Doom is the nickname of Mount Ngauruhoe (it stood in for the volcano in the films), so it counts as that.
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+mount st helens
+vesuvius
+mount fuji
+--- 3
+kilauea
+yellowstone
+mauna loa
+etna
+krakatoa
+kilimanjaro
+mount rainier
+--- 10
+Mauna Kea
+mount hood
+mount pinatubo
+popocatepetl
+mount shasta
+stromboli
+mount tambora
+santorini
+mount pelee
+Haleakala
+hunga tonga
+Diamond Head
+mount teide
+mount mazama
+taal
+cotopaxi
+mount baker
+mount erebus
+mount lassen
+sakurajima
+--- 30
+mayon
+mount nyiragongo
+hekla
+mount agung
+mount ararat
+katla
+Mount Kenya
+mount merapi
+arenal
+Mount Elbrus
+Toba
+nevado del ruiz
+mount bromo
+Campi Flegrei
+mount adams
+La Soufriere
+mount ruapehu
+chimborazo
+Long Valley Caldera
+mount unzen
+soufriere hills
+fuego
+Mount Ngauruhoe
+mount aso
+pacaya
+colima
+White Island
+Iztaccihuatl
+Pico de Orizaba
+mount cameroon
+villarrica
+Mount Tongariro
+osorno
+piton de la fournaise
+Mount Damavand
+Mount Taranaki
+ojos del salado
+Katmai
+Sunset Crater
+poas
+Mount Sinabung
+Mount Batur
+Masaya
+Rinjani
+irazu
+Mount Paektu
+Arthur's Seat
+Cumbre Vieja
+Mount Apo
+Ngorongoro Crater
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The famously unpronounceable Icelandic one and the biggest volcano in the solar system both feel like clever
+# picks, and plenty of players make them.
+eyjafjallajokull
+olympus mons
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# A cornfield volcano, an island born in the 1960s, black lava, blue fire, a lava lake, the 20th century's biggest
+# eruption and the fissure that starved Iceland in 1783.
+paricutin
+Surtsey
+ol doinyo lengai
+Ijen
+Erta Ale
+novarupta
+Laki
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# Volcanoes the data does not have
+Mount Kenya|mt kenya|kirinyaga
+Surtsey|surtsey island|surtsey volcano
+Toba|lake toba|toba caldera|toba supervolcano|toba volcano|mount toba
+Diamond Head|diamond head crater|diamond head volcano|leahi
+Mount Ngauruhoe|ngauruhoe|mount doom|mt doom|ngauruhoe volcano
+Long Valley Caldera|long valley|long valley volcano|long valley supervolcano
+Sunset Crater|sunset crater volcano
+Arthur's Seat|arthurs seat|arthur seat|arthurs seat volcano
+Capulin Volcano|capulin|capulin mountain|mount capulin
+Ubehebe Crater|ubehebe
+Clear Lake Volcanic Field|clear lake volcano
+Craters of the Moon|craters of the moon volcanic field
+Broken Top
+Mount Thielsen|thielsen
+Mount McLoughlin|mcloughlin|mount pitt
+Three Fingered Jack
+Black Butte
+Punchbowl Crater|punchbowl|puowaina
+Koko Crater
+Koko Head|koko head crater
+San Francisco Peaks|san francisco mountain|humphreys peak|agassiz peak
+Mount Gambier|mt gambier|berrin
+Tower Hill|tower hill volcano
+Mount Napier|mt napier
+Mount Schank|mt schank
+Mount Buninyong|mt buninyong
+Budj Bim|mount eccles|mt eccles|budj bim volcano
+Mount Elephant|mt elephant
+Undara Volcano|undara
+Deception Island|deception island volcano
+Mount Sidley|mt sidley
+Home Reef
+Alba Mons|alba patera
+Nisyros|nisiros|nisyros volcano
+Timanfaya|montanas del fuego|fire mountains|timanfaya volcano
+Sundhnúkur|sundhnukur|sundhnukagigar|sundhnukur crater row
+Mount Drum|mt drum
+Semisopochnoi|semisopochnoi island|mount cerberus
+Little Sitkin|little sitkin island
+Larch Mountain
+Mount Sylvania|mt sylvania
+Lava Butte
+Pisgah Crater|pisgah volcano
+Cima Volcanic Field
+Hopi Buttes|hopi buttes volcanic field
+Menan Buttes
+Big Southern Butte
+Lunar Crater|lunar crater volcanic field
+Coso Volcanic Field|coso volcanoes
+Salton Buttes|obsidian butte
+Tequila Volcano|volcan de tequila|cerro de tequila
+Jorullo|volcan jorullo|el jorullo
+Xitle
+Momotombito
+Apoyo Caldera|laguna de apoyo|apoyo volcano
+Monte Pissis|pissis|mount pissis
+Colli Albani|alban hills|alban hills volcano
+Roccamonfina
+Chaîne des Puys|chaine des puys|chain of puys
+Volcanic Eifel|eifel volcanic field|vulkaneifel|eifel volcanoes
+Laacher See|laach|lake laach|laacher see volcano
+Garrotxa Volcanic Zone|garrotxa|garrotxa volcanic field
+Monte Vulture|mount vulture|mt vulture
+Furnas|furnas volcano|furnas caldera
+Miyakejima|miyake jima|miyake island
+Nishinoshima|nishino shima
+Narcondam|narcondam island
+Mount Tarawera|tarawera
+Mount Maunganui|mt maunganui|mauao
+Andagua Volcanic Field|andagua|valley of the volcanoes|valle de los volcanes
+# Answers put back under a name that is not an everyday word (see [drop])
+Okjökull|okjokull|ok volcano
+Late Island|late volcano
+Lava Fork Volcano|lava fork
+Barrier Volcano|the barrier volcano
+Chiles Volcano|cerro chiles|volcan chiles
+San Salvador Volcano|el boqueron|volcan de san salvador
+San José Volcano|volcan san jose
+Volcán San Pedro|san pedro volcano
+#
+# Other names, short forms and the name with "volcano" (the game takes "Mount" off what is typed, but not "volcano")
+mount st helens|st helens volcano|saint helens volcano
+vesuvius|vesuvio|vesuvius volcano|mount somma|monte somma|somma|somma vesuvius
+mount fuji|fuji volcano
+kilauea|kilauea volcano|kileaua|kilaeua|halemaumau|halemaumau crater|kilauea iki|puu oo
+mauna loa|mona loa
+etna|etna volcano|mongibello
+krakatoa|krakatoa volcano|krakatau volcano|anak krakatau|anak krakatoa
+kilimanjaro|kilimanjaro volcano|kibo|mount kibo
+mount rainier|rainier volcano|mount tacoma
+Mauna Kea|mauna kea volcano|mona kea
+mount hood|hood volcano
+mount pinatubo|pinatubo volcano
+popocatepetl|popocatepetl volcano|popo|el popo|don goyo
+mount shasta|shasta volcano
+mount tambora|tambora volcano
+santorini|santorini volcano|thera|thira|nea kameni|palea kameni|palia kameni|palaia kameni
+mount pelee|pelee volcano|mont pelee|montagne pelee
+Haleakala|haleakala volcano|haleakala crater
+Hunga Tonga–Hunga Haʻapai|hunga tonga|hunga haapai|hunga tonga volcano|tonga volcano
+mount teide|teide volcano|pico del teide
+mount mazama|mazama
+mount baker|baker volcano
+mount erebus|erebus volcano
+mount lassen|lassen volcano
+sakurajima|sakurajima volcano
+mayon|volcan mayon
+mount nyiragongo|nyiragongo volcano
+hekla|hekla volcano
+mount agung|agung volcano
+mount ararat|ararat volcano
+katla|katla volcano
+mount merapi|merapi volcano
+arenal|volcan arenal
+nevado del ruiz|ruiz volcano|nevado ruiz|volcan nevado del ruiz
+mount bromo|bromo volcano
+Campi Flegrei|campi flegrei volcano|campi flegrei supervolcano|solfatara|monte nuovo
+La Soufriere|la soufriere volcano|soufriere
+chimborazo|volcan chimborazo|chimborazo volcano
+mount unzen|unzen volcano|fugendake|fugen dake|unzendake
+fuego|fuego volcano
+pacaya|volcan pacaya
+Iztaccihuatl|izta|iztaccihuatl volcano
+Pico de Orizaba|orizaba|orizaba volcano|volcan pico de orizaba
+colima|nevado de colima|fuego de colima
+villarrica|volcan villarrica
+osorno|volcan osorno
+cotopaxi|volcan cotopaxi
+Mount Taranaki|taranaki volcano
+ojos del salado|volcan ojos del salado
+irazu|volcan irazu
+Mount Paektu|tianchi|changbaishan|changbai shan|mount baekdu|baekdusan|paektusan|mount changbai
+Cumbre Vieja|cumbre vieja volcano|la palma volcano|tajogaite
+Rinjani|rinjani volcano
+Mount Batur|batur volcano
+Mount Sinabung|sinabung volcano
+Mount Damavand|damavand volcano
+eyjafjallajokull|eyjafjalla
+Rangitoto Island|rangitoto|rangitoto volcano
+bardarbunga|holuhraun
+mount nyamuragira|nyamulagira|mount nyamulagira
+Klyuchevskaya Sopka|klyuchevskoy|klyuchevsky|kliuchevskoi
+Kamaʻehuakanaloa Seamount|loihi|kamaehuakanaloa
+Pantelleria Island|pantelleria
+Kasatochi Island|kasatochi
+Bogoslof Island|bogoslof
+Jabal al-Tair Island|jabal al tair|jebel at tair|jabal at tair|jebel al tair
+Mount Edziza volcanic complex|mount edziza|edziza
+Mono–Inyo Craters|mono craters|inyo craters
+Methana Volcano|methana
+Volcano of Milos|milos|milos volcano
+Mount Epomeo|ischia|ischia volcano
+Nemrut|nemrut dag|nemrut dagi|nemrut caldera|nemrut crater
+Mount Hasan|hasan dag|hasandag
+Deriba|jebel marrah|jabal marrah|marrah
+Puyehue-Cordón Caulle|puyehue|cordon caulle|puyehue volcano
+Planchón-Peteroa|planchon|peteroa
+Hudson Volcano|cerro hudson|volcan hudson
+Volcán Wolf|wolf volcano
+Volcán Darwin|darwin volcano
+La Cumbre|fernandina island|fernandina volcano
+Volcán Evermakk|evermann|cerro evermann|mount evermann
+Pinacate Peaks|pinacate|el pinacate|pinacate volcanic field|sierra del pinacate
+Ambre-Bobaomby|montagne d ambre|amber mountain
+Mount Mihara|izu oshima|izu oshima volcano
+Mount Suribachi|iwo jima|ioto|iwoto
+Hallasan|mount halla|halla
+Big Ben|mawson peak|heard island|heard island volcano
+Green Mountain|ascension island
+Misti|el misti
+Nevado Sajama|sajama
+Volcán de Agua|agua volcano|volcan agua
+taal|volcano island|taal volcano island
+Pico do Fogo|fogo|fogo volcano|mount fogo
+# Icelandic and Turkish letters the game cannot fold to plain ones
+Snæfellsjökull|snaefellsjokull
+Herðubreið|herdubreid
+Skjaldbreiður|skjaldbreidur
+Snæfell|snaefell
+Þorbjörn|thorbjorn
+Mælifellshnjúkur|maelifellshnjukur
+Þeistareykir|theistareykir
+Lýsuskarð|lysuskard
+Vaðalda|vadalda
+Karapınar Field|karapinar field|karapinar
+Acıgöl–Nevşehir|acigol nevsehir|acigol
+Roß-Berg|rossberg|ross berg
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Data answers whose bare name is an everyday word, a city, a person or a star group: typed for a volcano they would
+# count when the player meant nothing of the kind. Several are put back above under a fuller name.
+Ok
+Late
+The Volcano
+The Barrier
+Demon
+Říp
+Casablanca
+Victory
+Chiles
+Bell
+Sierra Nevada
+Seahorse
+San Diego
+Thor
+Prometheus
+San Antonio
+San Pablo
+San Carlos
+San José
+San Pedro
+San Salvador
+Ara
+Rota
+The Pleiades
+Abu
+Schmidt
+Bola
+Smirnov
+Tau
+Cay
+Beru
+Shish
+Brava
+# Parts of a volcano that is already an answer (their names become spellings of it under [add])
+Mount Kibo
+Mount Somma
+Puʻu ʻŌʻō
+Nea Kameni
+Palea Kameni
+Nemrut Caldera
+Mawson Peak
+Volcano Island
+Volcán de Fuego
+# the 2021 La Palma cone and the 2011 Chilean fissure are parts of Cumbre Vieja and Puyehue-Cordón Caulle
+Tajogaite
+Cordón Caulle
+# "Fogo" is the Cape Verde volcano for nearly everyone; it moves to Pico do Fogo under [add]
+Água de Pau Massif|fogo|fogo volcano
+# Bare spellings that are everyday words, places or names
+mount cleveland|cleveland
+mount cameroon|cameroon
+mount rainier|tacoma
+mount vulcano|therasia
+Mount Scenery|scenery
+Mount Terror|terror
+Mount Morning|morning
+Mount Bachelor|bachelor
+El Altar|altar
+Mount Berlin|berlin
+Mount Meager|meager
+Mount Melbourne|melbourne
+Mount Douglas|douglas
+Mount Churchill|churchill
+Trident Volcano|trident
+Mount Michael|michael
+Socorro Island|st thomas|saint thomas|st thomas island|saint thomas island|isle st thomas|isle saint thomas|isle of st thomas|isle of saint thomas
+Frosty Volcano|frosty
+Bam Island|bam
+Mount Overlord|overlord
+Amsterdam Volcano|amsterdam
+Île Amsterdam|new amsterdam
+Mount Taylor|taylor
+Volcán Darwin|darwin
+Mount Jefferson|jefferson
+Mount Belinda|belinda
+Aguas Calientes|simba
+Volcán Ecuador|ecuador
+Mount Andromeda|andromeda
+Augustine Volcano|st augustine
+Hudson Volcano|hudson
+Jackson Volcano|jackson
+Surveyors volcano|surveyors
+Mount Perseus|perseus
+Mount Carlisle|carlisle
+Volcán San Juan|san juan
+San Cristóbal Volcano|san cristobal
+Mount Pico|pico
+Mount Blackburn|blackburn
+Mount Takahe|takahe
+Mount Tarō|taro
+Mount Salak|salak
+Mount Garibaldi|garibaldi
+Mount Egon|egon
+Mount Cayley|cayley
+Mount Lamington|lamington
+Volcán Granada|granada
+Las Lajas|puebla
+Hayes Volcano|hayes
+Casita Volcano|casita
+Mount Hagen|hagen
+Mount Sapporo|sapporo
+Curacoa volcano|curacoa
+Volcán Azul|azul
+Nikkō Seamount|nikko
+Nova Iguaçu Volcano|nova iguacu
+Mount Kanmuri|kanmuri
+Mount Takasaki|takasaki
+Eboshi-dake|eboshi
+Aku Volcano|aku
+Santa Clara Volcano|santa clara
+Mount Guntur|guntur
+Mount Gordon|gordon
+# a bare "Soufriere" is the St Vincent volcano (moved under [add])
+La Grande Soufrière|soufriere
+Green Mountain|peak
+Menshoy Brat|little brother
+La Cumbre|uziel
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+mount st helens|Mount St. Helens
+vesuvius|Mount Vesuvius
+mount fuji|Mount Fuji
+kilauea|Kīlauea
+yellowstone|Yellowstone
+mauna loa|Mauna Loa
+etna|Mount Etna
+krakatoa|Krakatoa
+kilimanjaro|Mount Kilimanjaro
+mount rainier|Mount Rainier
+mount hood|Mount Hood
+mount pinatubo|Mount Pinatubo
+popocatepetl|Popocatépetl
+mount shasta|Mount Shasta
+stromboli|Stromboli
+mount tambora|Mount Tambora
+santorini|Santorini
+mount pelee|Mount Pelée
+mount teide|Mount Teide
+mount mazama|Mount Mazama (Crater Lake)
+taal|Taal
+cotopaxi|Cotopaxi
+mount baker|Mount Baker
+mount erebus|Mount Erebus
+mount lassen|Lassen Peak
+sakurajima|Sakurajima
+mayon|Mayon
+mount nyiragongo|Mount Nyiragongo
+hekla|Hekla
+mount agung|Mount Agung
+mount ararat|Mount Ararat
+katla|Katla
+mount merapi|Mount Merapi
+arenal|Arenal
+nevado del ruiz|Nevado del Ruiz
+mount bromo|Mount Bromo
+mount adams|Mount Adams
+mount ruapehu|Mount Ruapehu
+chimborazo|Chimborazo
+mount unzen|Mount Unzen
+soufriere hills|Soufrière Hills
+fuego|Volcán de Fuego
+mount aso|Mount Aso
+pacaya|Pacaya
+colima|Volcán de Colima
+white island|Whakaari / White Island
+mount cameroon|Mount Cameroon
+villarrica|Villarrica
+osorno|Osorno
+piton de la fournaise|Piton de la Fournaise
+ojos del salado|Ojos del Salado
+poas|Poás
+irazu|Irazú
+eyjafjallajokull|Eyjafjallajökull
+olympus mons|Olympus Mons
+paricutin|Paricutín
+ol doinyo lengai|Ol Doinyo Lengai
+novarupta|Novarupta
+mount redoubt|Mount Redoubt
+mount spurr|Mount Spurr
+pavlof|Pavlof Volcano
+mount cleveland|Mount Cleveland
+tungurahua|Tungurahua
+galeras|Galeras
+lascar|Láscar
+mount nyamuragira|Nyamulagira
+fagradalsfjall|Fagradalsfjall
+bardarbunga|Bárðarbunga
+grimsvotn|Grímsvötn
+mount vulcano|Vulcano
+Deriba|Jebel Marra
+La Cumbre|Fernandina
+Volcán Evermakk|Volcán Evermann

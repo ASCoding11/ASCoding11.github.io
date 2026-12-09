@@ -1,0 +1,105 @@
+list: ~630
+# Curated answers for the list "~630" (bank file p630.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   630 | Name a pro team (NFL, NBA, MLB or NHL) named after an animal
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ~630 prints them).
+# Then: node tools/curate.js check ~630
+#
+# How this list is laid out. An answer is a nickname: "panthers" is both the Carolina and the Florida Panthers, and
+# "cardinals" both Cardinals. The 34 animal names playing in 2026 (14 NFL, 8 NBA, 7 more MLB, 5 more NHL) are a
+# closed set, so nearly all of it is said: football first (the sport most players follow), the Bulls, then the
+# baseball, basketball and hockey names. The deep end is what few people know or remember: Bruins (an old word for
+# a bear), the Utah Mammoth (new in 2025), and the old teams (the Atlanta Thrashers, the Charlotte Bobcats, the
+# California Golden Seals, the 1890s Cleveland Spiders). The Coyotes left Arizona in 2024 but are still widely
+# remembered, so they stay said.
+# Left out on purpose, as prompts.js already did: the Kraken and the Devils (creatures of legend, not animals), the
+# Blackhawks (named after Black Hawk, a Sauk leader), the Bills (after Buffalo Bill), the Mavericks and the
+# Predators (a word for a kind of person and a word for any hunter, though their logos show a horse and a
+# sabre-toothed cat), the Whalers (people who hunt whales).
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+bears
+eagles
+lions
+--- 3
+dolphins
+bulls
+panthers
+falcons
+ravens
+seahawks
+broncos
+--- 10
+jaguars
+bengals
+tigers
+cubs
+cardinals
+rams
+colts
+hawks
+penguins
+sharks
+raptors
+bucks
+hornets
+grizzlies
+timberwolves
+blue jays
+orioles
+pelicans
+marlins
+ducks
+--- 30
+diamondbacks
+rays
+coyotes
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+bruins
+mammoth
+thrashers
+Bobcats
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# Old teams named after animals (as prompts.js already counts the Coyotes and Thrashers).
+Bobcats|charlotte bobcats
+Golden Seals|seals|california golden seals|oakland seals|california seals
+Spiders|cleveland spiders
+# The same club under an older city or name, and the short names fans use.
+rams|la rams|st louis rams|cleveland rams
+colts|baltimore colts|indy colts
+grizzlies|vancouver grizzlies|grizz|grizzly
+hornets|new orleans hornets
+marlins|florida marlins
+ducks|mighty ducks|anaheim mighty ducks|mighty ducks of anaheim
+rays|devil rays|tampa bay devil rays|tampa rays
+coyotes|phoenix coyotes
+cardinals|cards|chicago cardinals|phoenix cardinals|saint louis cardinals
+eagles|philly eagles
+penguins|pens
+timberwolves|t wolves|twolves|timberwolf|wolf
+blue jays|jays
+dolphins|fins|phins
+pelicans|pels
+bears|da bears
+bengals|cincy bengals
+diamondbacks|arizona dbacks|arizona d backs
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

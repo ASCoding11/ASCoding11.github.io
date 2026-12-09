@@ -465,7 +465,7 @@
     V.list.forEach(function (v) {
       if (v.driver || v.dead || (v.traffic && Math.abs(v.v) > 3)) return;
       var d = Math.min(doorPoint(v, _dp).distanceTo(p.pos), Math.hypot(v.pos.x - p.pos.x, v.pos.z - p.pos.z) - v.ty.wid / 2);
-      if (Math.abs(v.pos.y - p.pos.y) < 1.8 && d < bd) { bd = d; best = v; }
+      if (Math.abs(v.pos.y - p.pos.y) < (v.ty.water ? 2.6 : 1.8) && d < bd) { bd = d; best = v; }   // (a launch rides 1.7 m under a quay and bobs)
     });
     return best;
   };

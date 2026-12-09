@@ -18,6 +18,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'ELIMINATED': 'ELIMINADO', 'Better luck next show': 'Más suerte en el próximo show', 'ROUND OVER': 'FIN DE LA RONDA', 'FINAL ROUND': 'RONDA FINAL',
   'You lasted {t} · {p} of {n}': 'Duraste {t} · {p} de {n}', 'SPLASH!': '¡SPLASH!', 'You lasted {t}. Again!': 'Duraste {t}. ¡Otra vez!',
   'FINISHED!': '¡LLEGASTE!', '{t} · new best': '{t} · ¡récord!', '{t} · best {b}': '{t} · récord {b}', 'Checkpoint!': '¡Punto de control!',
+  'The host has a different copy of the courses. Refresh the page so you both play the same ones.': 'El anfitrión tiene otra versión de los recorridos. Recarga la página para que los dos jueguen los mismos.',
   'PINK': 'ROSA', 'BLUE': 'AZUL', 'YELLOW': 'AMARILLO', 'GREEN': 'VERDE', 'pink': 'rosa', 'blue': 'azul', 'yellow': 'amarilla', 'green': 'verde',
   'Remember where it is!': '¡Recuerda dónde está!', 'Get on a {c} tile': 'Párate en una baldosa {c}',
   'Show in progress.': 'Show en curso.', "You'll play in the next one": 'Vas a jugar en el próximo', 'qualified': 'clasificó', 'is out': 'quedó afuera', '{n} joined': '{n} se unió', '{n} left': '{n} se fue',

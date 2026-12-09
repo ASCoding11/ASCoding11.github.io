@@ -1,0 +1,87 @@
+list: pop_50m
+# Curated answers for the list "pop_50m" (bank file l-pop_50m.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   365 | Name a country with more than 50 million people
+# A closed set of 31 countries (United Nations estimates for the mid-2020s). The nearest misses, which stay out
+# until they cross the line: Spain (about 49 million and climbing), Algeria, Argentina and Iraq (46 to 47
+# million), Canada (about 41 million). Sudan and Uganda are only just over the line.
+# Then: node tools/curate.js check pop_50m
+
+[said]
+# The three everybody knows are huge.
+china
+india
+united states
+--- 3
+# Big famous countries a player is sure about without knowing any figures, plus Indonesia, which people who
+# have seen a "most people" table remember as number four.
+russia
+japan
+brazil
+mexico
+indonesia
+germany
+united kingdom
+--- 10
+# Two kinds of answer mixed together: countries from the top of the population table that are less famous
+# (Pakistan, Nigeria, Bangladesh), and famous countries people have to guess about (France, Italy, South Korea).
+pakistan
+nigeria
+france
+bangladesh
+italy
+philippines
+egypt
+vietnam
+turkey
+iran
+south korea
+thailand
+ethiopia
+south africa
+colombia
+kenya
+# Over a hundred million people, but only players who have studied the table think of it.
+congo
+
+[lure]
+# None: a closed set, so the clever picks (Indonesia, Bangladesh, Nigeria) sit where they really fall above.
+
+[gem]
+# Two big countries hardly anyone counts: one has more people than Italy or South Africa, the other more than
+# Spain or Canada.
+tanzania
+myanmar
+
+[deep]
+# Nothing to write: Sudan and Uganda are weight 1, so they are deep (90) without a line. Both sit right at the
+# fifty-million line, which is why they are not gems.
+
+[add]
+# Nicknames, short forms, and the names countries call themselves.
+united states|states|us of a|u s of a|murica|merica|estados unidos
+china|mainland china
+india|bharat
+japan|nippon|nihon
+germany|deutschland|federal republic of germany
+italy|italia
+united kingdom|gb|united kingdom of great britain and northern ireland
+south korea|rok
+south africa|republic of south africa
+pakistan|islamic republic of pakistan
+turkey|republic of turkey
+# Older names that are still well known.
+iran|persia|islamic republic of iran
+thailand|siam
+congo|zaire|congo drc|dem rep of congo|dem rep congo
+# Deep answers get no typo help from the game, so the slips people make are written out.
+tanzania|tanzanya|tansania|tanzina|tanzannia|tanzaina
+myanmar|mynamar|myanamar|mianmar|myanmer|mynmar|myanmar burma|burma myanmar
+sudan|north sudan|soudan
+uganda|ugunda|ughanda|uganada
+
+[drop]
+
+[show]
+# Only the big Congo has this many people; show it by a name that cannot be mistaken for its small neighbour.
+congo|DR Congo

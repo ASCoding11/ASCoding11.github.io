@@ -237,7 +237,7 @@
 
   S('shot', { vars: 4, prio: 3, vol: 0.9, jit: 0.03, peak: 0.95 }, function (k) {
     const len = 1.15, d = gunDry(k, len, { crackHp: 2200, crackTau: 0.0016, crack: 0.9, snapF: 3200, snapTau: 0.007, snap: 0.55,
-      t0: 170, t1: 58, tf: 0.03, thumpTau: 0.07, thump: 1, bodyF: 1000, bodyTau: 0.028, body: 1, lowF: 380, lowTau: 0.05, low: 0.8, drive: 2.2, lo: 0.62 });
+      t0: 160, t1: 54, tf: 0.03, thumpTau: 0.08, thump: 1, bodyF: 1000, bodyTau: 0.028, body: 1, lowF: 380, lowTau: 0.055, low: 0.85, drive: 2.2, lo: 0.74 });      // (a heavier low end since December 2026: lo 0.62, thump 170 to 58 Hz)
     // the bolt: slams back just after the shot, then forward again
     k.add(d, k.metal(0.08, k.j(1900), [1, 1.63, 2.47, 3.3], 0.012), 0.24, 0.034);
     k.add(d, k.nz(0.02, 'hp', 4000, 0.7, 0.002), 0.12, 0.034);
@@ -248,6 +248,28 @@
     k.add(L, s, 0.16, k.j(0.11)); k.add(R, s, 0.07, 0.115); k.add(R, s, 0.13, k.j(0.17)); k.add(L, s, 0.05, 0.175);
     k.add(L, s, 0.06, 0.29); k.add(R, s, 0.06, 0.3);
     return [L, R];
+  });
+  // a self-loading rifle's action after its shot (the M1): the bolt slams back, then home on the next round
+  S('action', { vars: 3, prio: 2, vol: 0.28, jit: 0.05, peak: 0.8 }, function (k) {
+    const d = k.buf(0.16);
+    k.add(d, k.metal(0.07, k.j(1800), [1, 1.6, 2.5, 3.4], 0.012), 0.8);
+    k.add(d, k.nz(0.02, 'hp', 3500, 0.7, 0.002), 0.4);
+    k.add(d, k.metal(0.07, k.j(1350), [1, 1.7, 2.6], 0.014), 0.6, 0.05);
+    return d;
+  });
+  // a hit you scored, in your ears rather than where he stands: a short dry tick, and a heavier double one when he goes down
+  S('hitmark', { vars: 2, prio: 3, vol: 0.3, jit: 0.03, peak: 0.8 }, function (k) {
+    const d = k.buf(0.08);
+    k.add(d, k.metal(0.05, k.j(2600, 0.04), [1, 1.5, 2.2], 0.006, 0.6), 1);
+    k.add(d, k.nz(0.02, 'hp', 3000, 0.7, 0.0015), 0.5);
+    return d;
+  });
+  S('killmark', { vars: 2, prio: 3, vol: 0.36, jit: 0.03, peak: 0.8 }, function (k) {
+    const d = k.buf(0.2);
+    k.add(d, k.th(0.12, 260, 120, 0.02, 0.03), 0.8);
+    k.add(d, k.metal(0.06, k.j(2200, 0.04), [1, 1.5, 2.2], 0.008, 0.6), 0.8);
+    k.add(d, k.metal(0.06, k.j(2900, 0.04), [1, 1.5, 2.2], 0.008, 0.6), 0.6, 0.065);
+    return d;
   });
   S('shot_enemy', { vars: 4, prio: 2, vol: 1, jit: 0.03, ref: 12, lpd: 30, peak: 0.95, sos: true }, function (k) {
     const len = 1.6, d = gunDry(k, len, { crackHp: 3200, crackTau: 0.001, crack: 1.7, snapF: 3400, snapTau: 0.011, snap: 1,
@@ -305,6 +327,38 @@
     k.add(d, scrape(k, 0.05, 2600, 1800, 2), 0.25, 0.2);
     k.add(d, clack(k, k.j(1050), 0.018, 160), 1, 0.245);             // forward on the spring
     return d;
+  });
+  // the scoped bolt-action rifle: one heavy shot that rolls round the houses (no bolt of its own: the hand works it)...
+  S('shot_rifle', { vars: 3, prio: 3, vol: 1, jit: 0.025, peak: 0.95 }, function (k) {
+    const len = 1.9, d = gunDry(k, len, { crackHp: 2600, crackTau: 0.0018, crack: 1.25, snapF: 3000, snapTau: 0.009, snap: 0.7,
+      t0: 150, t1: 48, tf: 0.035, thumpTau: 0.09, thump: 1, bodyF: 820, bodyTau: 0.035, body: 0.9, lowF: 300, lowTau: 0.07, low: 0.95, drive: 2.6, lo: 0.6 });
+    D.norm(d);
+    const L = d.slice(), R = d.slice(), s = slap(k, d, 1300);
+    k.add(L, gunTail(k, 1.7, 0.42, 2400, 380), 0.26, 0.012); k.add(R, gunTail(k, 1.7, 0.42, 2400, 380), 0.26, 0.012);
+    k.add(L, s, 0.2, k.j(0.16)); k.add(R, s, 0.12, k.j(0.19)); k.add(R, s, 0.14, k.j(0.31)); k.add(L, s, 0.08, k.j(0.42)); k.add(L, s, 0.05, 0.62); k.add(R, s, 0.05, 0.66);      // echoes off the houses, further and softer
+    return [L, R];
+  });
+  // ...and the bolt in two halves: up and back (the case flies out), then forward and down
+  S('bolt_up', { prio: 2, vol: 0.55, peak: 0.85 }, function (k) {
+    const d = k.buf(0.38);
+    k.add(d, clack(k, k.j(2300), 0.006), 0.45);                      // the handle lifts off its notch
+    k.add(d, scrape(k, 0.16, 1300, 2300, 1.6), 0.4, 0.08);           // back along the receiver
+    k.add(d, clack(k, k.j(1150), 0.016, 190), 0.8, 0.235);           // against the stop
+    return d;
+  });
+  S('bolt_down', { prio: 2, vol: 0.55, peak: 0.85 }, function (k) {
+    const d = k.buf(0.38);
+    k.add(d, scrape(k, 0.14, 2200, 1500, 1.6), 0.38);                // forward, taking a round off the magazine
+    k.add(d, clack(k, k.j(980), 0.02, 160), 0.9, 0.13);              // into the chamber
+    k.add(d, clack(k, k.j(2500), 0.005), 0.5, 0.22);                 // the handle turns down and locks
+    return d;
+  });
+  // holding your breath behind the scope, and letting it go
+  S('breath_in', { prio: 1, vol: 0.32, peak: 0.6 }, function (k) {
+    const b = k.noise(0.6); k.env(b, [[0, 0], [0.12, 0.7], [0.38, 1], [0.6, 0]]); k.bp(b, k.j(1500, 0.1), 0.7); k.lp(b, 4200); return D.norm(b);
+  });
+  S('breath_out', { prio: 1, vol: 0.32, peak: 0.6 }, function (k) {
+    const b = k.noise(0.9); k.env(b, [[0, 0], [0.05, 1], [0.3, 0.55], [0.9, 0]]); k.bp(b, k.j(900, 0.1), 0.6); k.lp(b, 3000); return D.norm(b);
   });
   function rustle(k, sec, f, bumps) {
     const b = k.noise(sec), pts = [[0, 0]];
@@ -433,6 +487,30 @@
     k.add(d, k.nz(0.05, 'bp', k.j(1800), 1.5, 0.008), 0.3);
     return d;
   });
+  // the melee: a rifle swung hard (air past the stock, the sling and cloth), the butt landing on a man (a deep thump in
+  // the chest, the slap of the blow, the knock of the walnut) and the butt on a wall or a tree
+  S('swing', { vars: 3, prio: 1, vol: 0.5, jit: 0.06, peak: 0.7 }, function (k) {
+    const d = k.buf(0.3), n = k.noise(0.3);
+    k.env(n, [[0, 0], [0.05, 0.15], [0.13, 1], [0.2, 0.3], [0.3, 0]]); k.sweep(n, 'bp', k.j(420), k.j(1900), 1.6);
+    k.add(d, D.norm(n), 1);
+    k.add(d, rustle(k, 0.22, k.j(1100, 0.2), 2), 0.4);
+    return d;
+  });
+  S('melee_hit', { vars: 3, prio: 3, vol: 0.95, jit: 0.05, ref: 4 }, function (k) {
+    const d = k.buf(0.42);
+    k.add(d, k.th(0.34, k.j(150), 46, 0.03, 0.08), 1);
+    k.add(d, k.nz(0.12, 'lp', k.j(950), 0.8, 0.022, 0.0004), 0.85);
+    k.add(d, k.metal(0.1, k.j(430, 0.1), [1, 2.3, 3.9], 0.03, 0.8), 0.3);
+    k.add(d, rustle(k, 0.26, k.j(900, 0.2), 3), 0.25, 0.015);
+    return d;
+  });
+  S('melee_wall', { vars: 3, prio: 2, vol: 0.75, jit: 0.06, ref: 4 }, function (k) {
+    const d = k.buf(0.32);
+    k.add(d, k.metal(0.22, k.j(250, 0.1), [1, 2.6, 4.4, 6.1], 0.05, 0.9), 0.75);
+    k.add(d, k.th(0.2, k.j(120), 60, 0.02, 0.04), 0.7);
+    k.add(d, k.nz(0.08, 'bp', k.j(1500), 1.2, 0.012), 0.35);
+    return d;
+  });
   S('hit_water', { vol: 0.5, jit: 0.07, ref: 4 }, function (k) {
     const d = k.buf(0.4);
     const p = D.chirp(k.n(0.07), k.j(900), k.j(300), 0.02, k.sr).reverse(); D.fade(p, k.n(0.004), k.n(0.03));       // the plop rises
@@ -550,6 +628,21 @@
     k.env(r, [[0, 0], [0.4, 1], [3.8, 1]]); k.dec(r, 1.0, 0); k.lp(r, 130); k.hp(r, 28); k.add(d, D.norm(r), 0.6, 0.1);
     D.norm(d); k.clip(d, 1.6);
     return k.rev(d, 2.2, 0.6, 0.7);
+  });
+  // the enemy tank's gun (tank.js): a hard crack with a chest-deep blast under it, the breech slamming back inside the
+  // turret, then a long roll off the houses and fields. Heard from far off, so it carries further than a rifle.
+  S('tank_gun', { vars: 2, prio: 3, vol: 1, jit: 0.025, ref: 22, lpd: 120, peak: 0.97, sos: true, fo: 0.6 }, function* (k) {
+    const len = 4.4, d = gunDry(k, len, { crackHp: 1500, crackTau: 0.0032, crack: 1.4, snapF: 1700, snapTau: 0.014, snap: 0.9,
+      t0: 95, t1: 30, tf: 0.09, thumpTau: 0.26, thump: 1.25, bodyF: 430, bodyTau: 0.09, body: 0.95, lowF: 170, lowTau: 0.2, low: 1.15, drive: 3.2, lo: 0.8 });
+    k.add(d, k.th(1.4, k.j(62, 0.05), 24, 0.16, 0.42, 0.002), 0.9);                                       // the pressure wave
+    D.norm(d);
+    yield;
+    k.add(d, k.metal(0.5, k.j(340, 0.06), [1, 2.15, 3.4, 5.2], 0.09), 0.07, 0.06);                         // the breech
+    const s = slap(k, d, 900);
+    k.add(d, gunTail(k, 4.0, 1.05, 1500, 140), 0.34, 0.015);
+    k.add(d, s, 0.22, k.j(0.28)); k.add(d, s, 0.16, k.j(0.52)); k.add(d, s, 0.1, k.j(0.9)); k.add(d, s, 0.06, k.j(1.4));
+    yield;
+    return k.rev(d, 1.8, 0.55, 0.35);
   });
   S('flak', { prio: 1, vol: 0.7, jit: 0.05, ref: 80, lpd: 500, div: 2, fo: 0.5 }, function (k) {
     const len = 3.6, d = k.buf(len), nShots = 3 + (k.rnd() * 3 | 0);
@@ -706,6 +799,21 @@
     return k.rev(d, 0.5, 0.4, 0.35);
   });
 
+  S('incoming', { vars: 2, prio: 2, vol: 0.6, jit: 0.04, ref: 14, lpd: 220, peak: 0.8, fi: 0.2, fo: 0.02 }, function (k, v) {      // a mortar bomb coming down: a thin whistle that falls and swells, cut off by the burst
+    const len = 1.15, n = k.n(len), b = new Float32Array(n), sr = k.sr, f0 = v ? 1500 : 1380, f1 = v ? 560 : 640;
+    let ph = 0;
+    for (let i = 0; i < n; i++) { const u = i / n, f = f0 * Math.pow(f1 / f0, u * u) * (1 + 0.01 * Math.sin(TAU * 9 * i / sr)); ph += TAU * f / sr; b[i] = (Math.sin(ph) + 0.15 * Math.sin(2 * ph)) * (0.12 + 0.88 * u * u); }
+    const z = k.noise(len); k.bp(z, 1000, 2.5); for (let i = 0; i < n; i++) z[i] *= (i / n) * (i / n);
+    D.norm(b); D.mix(b, D.norm(z), 0.35, 0); return b;
+  });
+  S('bell', { vars: 1, prio: 2, vol: 0.8, jit: 0, ref: 16, lpd: 320, peak: 0.85, div: 2, fo: 0.5 }, function (k) {      // the tower's bell struck by a shell: a hum under it, out-of-tune partials over it, ringing for seconds
+    const f = 233, d = k.buf(6);
+    k.add(d, k.mo(6, [[f * 0.5, 4.2, 0.55], [f, 3.0, 1], [f * 1.19, 2.4, 0.6], [f * 1.505, 1.8, 0.4], [f * 2, 1.5, 0.7], [f * 2.52, 1.0, 0.32], [f * 2.67, 0.9, 0.28], [f * 3.01, 0.7, 0.22], [f * 4.12, 0.4, 0.14]]), 1);
+    k.add(d, k.nz(0.06, 'hp', 1800, 0.7, 0.012), 0.35);      // the strike
+    for (let i = 0; i < d.length; i++) d[i] *= 1 + 0.12 * Math.sin(i / k.sr * TAU * 1.3);      // the slow beat a real bell has
+    D.norm(d); return k.rev(d, 2.0, 0.5, 0.45);
+  });
+
   // ---- menus ------------------------------------------------------------------------------------------
   S('ui_hover', { vars: 2, prio: 3, vol: 0.22, jit: 0.03, peak: 0.6, now: true }, function (k) {
     const d = k.buf(0.06);
@@ -848,6 +956,33 @@
       D.mixWrap(out, D.norm(e), g, Math.round(t * k.sr));
       t += k.rnd() < 0.3 ? k.r(0.25, 0.5) : k.r(0.9, 2.6);
     }
+    return out;
+  });
+  /* an enemy tank's engine and tracks (mission 7), played through A.loop so they follow the tank. The engine is a big petrol
+     V12 at a fast idle: firing pulses about 46 a second, each a short dark knock, uneven by a few per cent, over a low
+     rumble and the whine of the cooling fans. A.loop raises its pitch as the tank pulls away. Every pulse is wrapped into
+     the loop, so it joins without a seam. */
+  S('tank_engine', { vars: 1, loop: true, internal: true, div: 2, peak: 0.75, ref: 7, lpd: 70 }, function (k) {
+    const sec = 2.4, n = k.n(sec), nx = n + k.n(0.3), out = new Float32Array(n);
+    let t = 0, i = 0;
+    while (t < sec) {
+      const p = k.nz(0.06, 'lp', k.j(520, 0.15), 0.9, k.r(0.008, 0.014), 0.0006), g = (i % 2 ? 0.72 : 1) * k.j(1, 0.12);      // every other cylinder bank a little softer
+      D.mixWrap(out, p, g, Math.round(t * k.sr)); t += k.j(1 / 46, 0.04); i++;
+    }
+    D.norm(out);      // (each knock is filtered on its own: a filter over the wrapped loop would click at the seam)
+    const r = D.noise(nx, k.rnd); k.lp(r, 75); k.hp(r, 22); D.mix(out, D.norm(D.loopify(r, n)), 0.55, 0);                        // the low rumble of the whole hull
+    const w = D.noise(nx, k.rnd); k.bp(w, 1150, 6); D.mix(out, D.norm(D.loopify(w, n)), 0.07, 0);                                 // the fans
+    return out;
+  });
+  /* the tracks: links knocking over the sprockets and road wheels, a dry squeal now and then, and the ground rumbling under
+     them. Its level and pitch follow the tank's speed (A.loop). */
+  S('tank_tracks', { vars: 1, loop: true, internal: true, peak: 0.75, ref: 6, lpd: 50 }, function (k) {
+    const sec = 3, n = k.n(sec), nx = n + k.n(0.3), out = new Float32Array(n);
+    let t = 0;
+    while (t < sec) { D.mixWrap(out, k.metal(0.09, k.j(330, 0.2), [1, 1.6, 2.7, 4.1], 0.02), k.r(0.35, 1), Math.round(t * k.sr)); t += k.r(0.035, 0.075); }
+    for (let q = 0; q < 3; q++) { const s = k.noise(0.5); k.bp(s, k.j(2300, 0.15), 9); D.fade(s, k.n(0.12), k.n(0.25)); D.mixWrap(out, D.norm(s), 0.12, Math.round(k.r(0, sec) * k.sr)); }
+    D.norm(out);
+    const r = D.noise(nx, k.rnd); k.lp(r, 140); k.hp(r, 25); D.mix(out, D.norm(D.loopify(r, n)), 0.6, 0);
     return out;
   });
 
@@ -1162,6 +1297,38 @@
     voices.push(v);
     src.start(t);
   }
+
+  /* a sound that runs while its owner wants it (a tank's engine): A.loop(name) gives {set(x, y, z, vol, rate), stop()}.
+     Call set every frame with where it is, how loud (0 to 1, times the recipe's vol) and its playback rate (change both
+     gradually: they are set as given); it starts on the first call with some volume, fades smoothly, and goes quiet with
+     stop() or when set is no longer called. It is not one of the pooled voices. */
+  function loop(name) {
+    let v = null;
+    const h = {
+      set(x, y, z, vol, rate) {
+        const d = defs[name]; if (!ctx || !d || !d.bufs.length) return;
+        const t = ctx.currentTime, dist = Math.hypot(x - LP[0], y - LP[1], z - LP[2]), g = d.vol * Math.max(0, vol);
+        if (!v) { if (g < 0.002) return;
+          const src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), gain = ctx.createGain(), pan = ctx.createPanner();
+          src.buffer = d.bufs[0]; src.loop = true; lp.type = 'lowpass'; lp.Q.value = 0.5; gain.gain.value = 0;
+          pan.panningModel = 'equalpower'; pan.distanceModel = 'inverse'; pan.refDistance = d.ref; pan.rolloffFactor = d.roll; pan.maxDistance = 10000;
+          src.connect(lp); lp.connect(gain); gain.connect(pan); pan.connect(sfxBus); src.start(t, Math.random() * src.buffer.duration);
+          v = { src: src, lp: lp, gain: gain, pan: pan }; }
+        if (v.pan.positionX) { v.pan.positionX.value = x; v.pan.positionY.value = y; v.pan.positionZ.value = z; } else v.pan.setPosition(x, y, z);
+        v.lp.frequency.value = clamp(18000 / (1 + Math.pow(dist / d.lpd, 1.5)), 320, 18000); v.src.playbackRate.value = rate || 1;
+        // it fades to the new level, and fades out by itself 0.4 s after the last call, so it never drones on over a menu
+        const gp = v.gain.gain; gp.cancelScheduledValues(t); gp.setTargetAtTime(g, t, 0.12); gp.setTargetAtTime(0, t + 0.4, 0.15);
+      },
+      stop() {
+        if (!v) return; const u = v; v = null; const t = ctx.currentTime;
+        u.gain.gain.cancelScheduledValues(t); u.gain.gain.setTargetAtTime(0, t, 0.1);
+        try { u.src.stop(t + 0.6); } catch (e) {}
+        u.src.onended = () => { try { u.src.disconnect(); u.lp.disconnect(); u.gain.disconnect(); u.pan.disconnect(); } catch (e) {} };
+      }
+    };
+    return h;
+  }
+  A.loop = loop;
 
   // ---- rain bed
   function loopSrc(name, dest, when) {

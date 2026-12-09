@@ -454,7 +454,14 @@
       W.terrainN(x, z, _tn); nrm.push(_tn.x * 127, _tn.y * 127, _tn.z * 127);
       col.push(181, 181, 181, 200);
     }
-    for (j = 0; j < nz; j++) for (i = 0; i < nx; i++) { var a = base + j * (nx + 1) + i; idx.push(a, a + nx + 1, a + 1, a + 1, a + nx + 1, a + nx + 2); }
+    // each square is split along its flatter diagonal: where one corner is up a bank (or under a house) and three are at a
+    // road's level, the other split lifted half the square into a tall spike at the road's edge, a row of grey teeth
+    // along the house fronts
+    for (j = 0; j < nz; j++) for (i = 0; i < nx; i++) {
+      var q0 = base + j * (nx + 1) + i, q1 = q0 + 1, q2 = q0 + nx + 1, q3 = q2 + 1;
+      if (Math.abs(pos[q0 * 3 + 1] - pos[q3 * 3 + 1]) < Math.abs(pos[q1 * 3 + 1] - pos[q2 * 3 + 1])) idx.push(q0, q2, q3, q0, q3, q1);
+      else idx.push(q0, q2, q1, q1, q2, q3);
+    }
     // skirts: a strip hanging from each edge hides the cracks between resolutions
     function skirtEdge(get, n, onEdge) {
       var s0 = pos.length / 3, skirt = onEdge ? Math.max(skirt0, 30) : skirt0;   // the map's own edge hangs lower: the far ring beyond it is coarse

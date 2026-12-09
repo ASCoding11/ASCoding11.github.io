@@ -1,0 +1,719 @@
+list: ab_bridges
+# Curated answers for the list "ab_bridges" (bank file l-ab_bridges.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   832 | Name a famous bridge
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_bridges prints them).
+# Then: node tools/curate.js check ab_bridges
+
+[said]
+# What a mostly American crowd types: San Francisco and New York first, the London pair, then the bridges on the
+# news (Baltimore's Key Bridge), on postcards and in history class, then the long run of bridges a region knows.
+Golden Gate
+Brooklyn
+London
+--- 3
+Tower
+George Washington
+Bay
+Sydney Harbour
+Key
+Manhattan
+Verrazzano
+--- 10
+Mackinac
+Williamsburg
+Queensboro Bridge
+Chesapeake Bay
+Seven Mile
+Millennium
+Rainbow
+Rialto
+Charles
+Benjamin Franklin
+Sunshine Skyway
+Edmund Pettus Bridge
+Tappan Zee Bridge
+Lake Pontchartrain Causeway
+Ambassador
+New River Gorge Bridge
+Royal Gorge
+Robert F. Kennedy Bridge
+Zakim
+Westminster
+--- 30
+# Said, but by few (70): the rest of New York and the East Coast, the West, the Midwest and the South, Canada,
+# the Thames and the rest of Britain, and the world's postcard bridges.
+Pont Neuf
+Millau Viaduct
+Akashi Kaikyo
+Stari Most
+Forth
+Lions Gate
+Confederation
+Peace
+Pont des Arts
+Pont Alexandre III
+Bronx–Whitestone Bridge
+Throgs Neck Bridge
+Bayonne Bridge
+Henry Hudson Bridge
+Bear Mountain Bridge
+Kosciuszko Bridge
+San Diego–Coronado Bridge
+Mike O'Callaghan–Pat Tillman Memorial Bridge
+River Kwai bridge
+I-35W Mississippi River bridge
+Silver Bridge
+Woodrow Wilson Bridge
+Delaware Memorial Bridge
+Chesapeake Bay Bridge–Tunnel
+Walt Whitman
+Ravenel
+Longfellow
+Harvard
+Arlington Memorial
+Roberto Clemente
+Smithfield Street
+Roebling
+Eads
+Natchez Trace
+Bixby Creek
+Vincent Thomas Bridge
+Sundial Bridge at Turtle Bay
+Hernando de Soto Bridge
+Margaret Hunt Hill Bridge
+Gordie Howe International Bridge
+Blue Water Bridge
+Thousand Islands Bridge
+Quebec
+Jacques Cartier
+Capilano Suspension
+Waterloo
+Blackfriars
+Southwark
+Lambeth
+Vauxhall
+Albert
+Chelsea
+Battersea
+Hammersmith
+Putney
+Hungerford
+Richmond
+Clifton Suspension
+Severn
+Humber
+Iron
+Menai
+Gateshead Millennium
+Tyne Bridge
+Queensferry Crossing
+Forth Road Bridge
+Skye Bridge
+Tay Bridge
+Ha'penny Bridge
+Samuel Beckett Bridge
+O'Connell Bridge
+Carrick-a-Rede
+Galata
+Bosphorus
+Oresund
+Széchenyi Chain
+Kapellbrücke
+Pont du Gard
+Pont d'Avignon
+Ponte Sant'Angelo
+25 de Abril
+Danyang–Kunshan
+Golden (Ba Na Hills)
+Howrah
+Bandra–Worli Sea Link
+Auckland Harbour Bridge
+Story Bridge
+Pegasus Bridge
+Ponte Morandi
+Crimean Bridge
+
+[lure]
+# The "clever" picks that feel rare and that half the class reaches for: the bridge in every physics lesson that
+# twisted itself apart, and the two postcard bridges of Italy.
+Tacoma Narrows
+Ponte Vecchio
+Bridge of Sighs
+
+[gem]
+# Real, deep and fun to land on: bridges grown from living tree roots, the German arch that makes a perfect circle
+# with its reflection, the Harry Potter viaduct, the Cambridge bridge of the Newton story, the bridge that carries
+# boats over a river, Japan's "roller coaster" bridge, the Inca grass rope bridge rebuilt every year, and the
+# wobbly plank bridge of northern Pakistan.
+Living root bridges
+Rakotzbrücke
+Glenfinnan Viaduct
+Mathematical Bridge
+Magdeburg Water Bridge
+Eshima Ohashi Bridge
+Q'eswachaka
+Hussaini
+
+[deep]
+# Hand-written answers few in this crowd have heard of (90).
+Great Belt
+Hong Kong–Zhuhai–Macau
+Helix
+Chengyang
+Zhaozhou
+Lugou
+Si-o-se-pol
+Khaju
+Puente de Alcántara
+Puente Nuevo
+Ponte Milvio
+Ponte Sisto
+Pont Valentré
+Visegrad
+Spreuerbrücke
+Krämerbrücke
+Steinerne Brücke
+Oberbaum
+Glienicke
+Hohenzollern
+Elisabeth
+Liberty
+Erasmus
+Magere
+Skinny
+Tsing Ma
+Nanpu
+Lupu
+Chaotianmen
+Sutong
+Russky
+Vasco da Gama
+Dom Luís I
+Maria Pia
+Salginatobel
+Puente de la Mujer
+Juscelino Kubitschek
+Rio–Niterói
+Trift
+Langkawi Sky
+Dragon
+Kintai
+Shinkyo
+Kazurabashi
+Pamban
+Atal Setu
+Chenab
+Jiaozhou Bay
+Hangzhou Bay
+Donghai
+Penang
+Sultan Haji Omar Ali Saifuddien
+King Fahd Causeway
+Yavuz Sultan Selim
+1915 Çanakkale
+Rion–Antirion
+Charilaos Trikoupis
+Storseisundet
+Sølvesborg
+Pont de Normandie
+Pulteney
+Golden Jubilee
+Twickenham
+Kew
+Wandsworth
+
+[add]
+# The data copies dropped above, as spellings of the hand-written answer.
+Key|francis scott key bridge|francis scott key|fsk bridge|baltimore key bridge|baltimore bridge|key bridge baltimore
+Danyang–Kunshan|danyang kunshan grand bridge|danyang kunshan
+Menai|menai suspension bridge|menai suspension
+Pont d'Avignon|pont saint benezet|saint benezet bridge|avignon bridge|pont d avignon
+Puente de Alcántara|alcantara bridge|alcantara
+Hungerford|charing cross railway bridge|charing cross bridge|hungerford bridge and golden jubilee bridges
+Ravenel|arthur ravenel jr bridge|arthur ravenel bridge|arthur ravenel|cooper river bridge
+Spreuerbrücke|spreuer bridge
+Atal Setu|mumbai trans harbour link|mthl|sewri nhava sheva trans harbour link
+Visegrad|mehmed pasa sokolovic bridge|sokollu mehmed pasa koprusu|bridge on the drina|drina bridge
+Arlington Memorial|memorial bridge
+Stari Most|old bridge|mostar|old bridge of mostar
+Sydney Harbour|harbour bridge|sydney bridge|coathanger|the coathanger
+Fatih Sultan Mehmet Bridge|fatih sultan mehmet koprusu|fatih sultan mehmet
+Old Bridge, Heidelberg|old bridge of heidelberg|old bridge heidelberg|heidelberg bridge|karl theodor bridge
+# The bare names people type, nicknames and common slips, for the bridges on the said list.
+Bay|oakland bay bridge|san francisco bay bridge|sf bay bridge|san francisco oakland bay bridge|sf oakland bay bridge
+Verrazzano|verrazzano narrows|verrazano narrows|verrazano
+Queensboro Bridge|queensboro|queensborough|queensborough bridge|59th street|ed koch queensboro
+Robert F. Kennedy Bridge|triborough|triboro|rfk|robert f kennedy|rfk triborough bridge
+Throgs Neck Bridge|throgs neck|throggs neck|throggs neck bridge
+Tappan Zee Bridge|tappan zee|mario cuomo bridge|mario m cuomo bridge|cuomo bridge
+Edmund Pettus Bridge|edmund pettus|pettus bridge|selma bridge|edmund pettis bridge
+New River Gorge Bridge|new river gorge|new river bridge
+Lake Pontchartrain Causeway|lake pontchartrain|pontchartrain causeway|pontchartrain bridge|pontchartrain|lake pontchatrain|pontchatrain causeway
+Benjamin Franklin|ben franklin|franklin bridge
+Seven Mile|7 mile bridge|7 mile
+Sunshine Skyway|skyway bridge|skyway|sunshine bridge
+Mackinac|mackinaw bridge|mackinaw|straits of mackinac bridge
+Millennium|wobbly bridge|millenium bridge|london millennium footbridge
+Tacoma Narrows|galloping gertie|tacoma bridge|narrows bridge
+Rainbow|niagara bridge|niagara falls bridge
+Charles|karluv most|charles bridge prague
+Zakim|leonard zakim bridge
+# New York and the East Coast: bare names, and the bridges the list was missing.
+Bronx–Whitestone Bridge|bronx whitestone
+Bayonne Bridge|bayonne
+Henry Hudson Bridge|henry hudson
+Bear Mountain Bridge|bear mountain
+Kosciuszko Bridge|kosciuszko|kosciusko bridge
+Alexander Hamilton Bridge|alexander hamilton
+Hell Gate Bridge|hell gate|hellgate bridge
+Goethals Bridge|goethals
+Outerbridge Crossing|outerbridge|outer bridge crossing
+Pulaski Skyway
+Bow Bridge|bow bridge central park
+Gapstow Bridge
+Walkway Over the Hudson|poughkeepsie railroad bridge|poughkeepsie bridge
+Betsy Ross Bridge|betsy ross
+Commodore Barry Bridge|commodore barry
+Delaware Memorial Bridge|delaware memorial
+Woodrow Wilson Bridge|woodrow wilson
+Harvard|mass ave bridge|massachusetts avenue bridge|smoot bridge
+Claiborne Pell Newport Bridge|newport bridge|pell bridge|claiborne pell bridge
+Sagamore Bridge|sagamore
+Bourne Bridge
+Cornish–Windsor Covered Bridge|cornish windsor bridge|cornish windsor covered bridge
+George Washington Bridge|washington bridge
+Chesapeake Bay Bridge|chesapeake|chesapeake bridge
+Tappan Zee Bridge|mario cuomo
+# The High Bridge over the Harlem River is New York's oldest; the plain name goes to it (see [drop]), and Lincoln's
+# High Bridge keeps its own spellings.
+High Bridge (Harlem River)|high bridge|highbridge|high bridge nyc|high bridge new york|harlem river high bridge
+High Bridge, Lincoln|high bridge lincoln|lincoln high bridge
+Macombs Dam Bridge|macombs dam
+Willis Avenue Bridge|willis avenue
+Spuyten Duyvil Bridge|spuyten duyvil
+Marine Parkway–Gil Hodges Memorial Bridge|marine parkway bridge|gil hodges bridge|gil hodges memorial bridge
+Newburgh–Beacon Bridge|newburgh beacon
+Rip Van Winkle Bridge|rip van winkle
+Mid-Hudson Bridge|mid hudson
+Whirlpool Rapids Bridge|whirlpool bridge|whirlpool rapids
+Tacony–Palmyra Bridge|tacony palmyra
+Hampton Roads Bridge–Tunnel|hampton roads tunnel|hrbt
+Theodore Roosevelt Bridge|teddy roosevelt bridge
+Frederick Douglass Memorial Bridge|frederick douglass bridge|south capitol street bridge
+Tobin Bridge|maurice j tobin memorial bridge|mystic river bridge|tobin
+Piscataqua River Bridge|piscataqua bridge
+Penobscot Narrows Bridge|penobscot narrows
+Mount Hope Bridge|mt hope bridge
+Jamestown Verrazzano Bridge|jamestown bridge
+Braga Bridge|charles m braga jr memorial bridge|braga
+Gold Star Memorial Bridge|gold star bridge|goldstar bridge
+Arrigoni Bridge
+Mianus River Bridge
+Tunkhannock Viaduct|nicholson bridge
+Starrucca Viaduct
+Thomas Viaduct
+Rockville Bridge
+Natural Bridge (Virginia)|natural bridge|natural bridge of virginia
+Rainbow Bridge National Monument
+Linn Cove Viaduct|linn cove
+# The South and the Midwest.
+Mike O'Callaghan–Pat Tillman Memorial Bridge|hoover dam bridge|hoover dam bypass|hoover bridge|pat tillman bridge
+River Kwai bridge|river kwai|bridge over the river kwai|bridge on the river kwai|kwai bridge|kwai
+I-35W Mississippi River bridge|i35w|i 35w|i35w bridge
+Hernando de Soto Bridge|hernando de soto|m bridge|de soto bridge
+Huey P. Long Bridge|huey p long|huey long bridge
+Crescent City Connection|greater new orleans bridge
+Pennybacker Bridge|pennybacker|360 bridge|loop 360 bridge
+Margaret Hunt Hill Bridge|margaret hunt hill
+Chain of Rocks Bridge|chain of rocks|old chain of rocks bridge
+Stan Musial Veterans Memorial Bridge|stan musial bridge|stan musial|stan span
+Purple People Bridge|purple people
+Big Four Bridge|big four
+Fort Pitt Bridge|fort pitt
+Thousand Islands Bridge|thousand islands|1000 islands bridge
+Gordie Howe International Bridge|gordie howe|gordie howe bridge
+Edmund Pettus Bridge|pettus
+Natchez Trace|double arch bridge
+Navajo Bridge|navajo
+Glen Canyon Dam Bridge|glen canyon bridge
+Rio Grande Gorge Bridge|rio grande gorge|taos gorge bridge
+Congress Avenue Bridge|ann w richards congress avenue bridge|austin bat bridge|bat bridge
+Fred Hartman Bridge|fred hartman
+Queen Isabella Causeway|queen isabella
+Dames Point Bridge|napoleon bonaparte broward bridge|dames point
+Acosta Bridge
+Venetian Causeway
+Rickenbacker Causeway
+Bahia Honda Bridge|old bahia honda bridge
+Talmadge Memorial Bridge|talmadge bridge
+Herbert C. Bonner Bridge|bonner bridge
+Marc Basnight Bridge|basnight bridge
+Harahan Bridge|big river crossing|harahan
+Poplar Street Bridge|poplar street
+Brent Spence Bridge|brent spence
+Rachel Carson Bridge
+Andy Warhol Bridge|andy warhol
+Hot Metal Bridge
+Fern Hollow Bridge
+Zilwaukee Bridge|zilwaukee
+DuSable Bridge|michigan avenue bridge|dusable|du sable bridge
+Stone Arch Bridge|stone arch bridge minneapolis
+Bridge of Lions|bridge of lions st augustine
+# The West.
+San Diego–Coronado Bridge|coronado bridge|coronado|coronado bay bridge|san diego coronado
+Sundial Bridge at Turtle Bay|sundial bridge|sundial
+Bixby Creek|bixby bridge|bixby|big sur bridge
+Vincent Thomas Bridge|vincent thomas
+Astoria–Megler Bridge|astoria bridge|astoria megler
+Deception Pass Bridge|deception pass
+St. Johns Bridge|st johns bridge|saint johns bridge
+Fremont Bridge
+Steel Bridge
+Tower Bridge (Sacramento)|sacramento tower bridge
+Carquinez Bridge|alfred zampa memorial bridge|zampa bridge|carquinez
+Sixth Street Viaduct|6th street viaduct|sixth street bridge|6th street bridge
+Colorado Street Bridge
+Perrine Bridge|perrine
+Morrison Bridge
+Hawthorne Bridge
+Burnside Bridge
+Sellwood Bridge
+Evergreen Point Floating Bridge|evergreen point bridge|520 bridge|sr 520 bridge|evergreen point
+Lacey V. Murrow Memorial Bridge|lacey v murrow bridge|lacey murrow bridge|i 90 floating bridge
+Hood Canal Bridge|william a bugge bridge
+Lewis and Clark Bridge
+# Canada.
+Champlain Bridge|samuel de champlain bridge|pont champlain
+Capilano Suspension|capilano
+Angus L. Macdonald Bridge|macdonald bridge|angus l macdonald
+Pattullo Bridge
+Ironworkers Memorial Second Narrows Crossing|ironworkers memorial bridge|second narrows bridge|ironworkers bridge
+Granville Bridge|granville street bridge
+Golden Ears Bridge|golden ears
+Reversing Falls Bridge
+# Britain and Ireland.
+Clifton Suspension|clifton|clifton bridge
+Iron|ironbridge
+Tyne Bridge|tyne
+Queensferry Crossing|queensferry
+Skye Bridge|skye
+Tay Bridge|tay
+Ha'penny Bridge|halfpenny bridge|halfpenny|hapenny
+Samuel Beckett Bridge|samuel beckett|harp bridge
+O'Connell Bridge|o connell
+Glenfinnan Viaduct|glenfinnan|harry potter bridge|harry potter viaduct|hogwarts express bridge
+Mathematical Bridge|mathematical
+Bridge of Sighs|ponte dei sospiri|hertford bridge|bridge of sighs oxford|bridge of sighs venice
+London Bridge|old london bridge|lake havasu london bridge|london bridge lake havasu
+Queen Elizabeth II Bridge|dartford crossing|dartford bridge|qe2 bridge
+Pontcysyllte Aqueduct|pontcysyllte
+Royal Border Bridge
+Kylesku Bridge
+Connel Bridge
+Orwell Bridge
+Kessock Bridge
+Erskine Bridge
+Tamar Bridge
+Newport Transporter Bridge
+Tees Transporter Bridge|middlesbrough transporter bridge|tees transporter
+Infinity Bridge
+Tarr Steps
+Ribblehead Viaduct|ribblehead|batty moss viaduct
+Pontarfynach|devils bridge ceredigion|pont ar fynach
+Devil's Bridge, Kirkby Lonsdale|kirkby lonsdale devils bridge|kirkby lonsdale bridge
+# Europe.
+Pont des Arts|love lock bridge|love locks bridge|lovelock bridge
+Pont Alexandre III|alexandre iii bridge|alexander iii bridge|pont alexandre
+Millau Viaduct|millau bridge|millau|viaduc de millau
+Glienicke|bridge of spies
+Pegasus Bridge|pegasus|benouville bridge
+Ludendorff Bridge|remagen bridge|remagen|ludendorff
+John Frost Bridge|arnhem bridge|arnhem|a bridge too far|john frost
+Ponte Morandi|morandi|genoa bridge
+Crimean Bridge|kerch bridge|kerch strait bridge
+Rakotzbrücke|rakotz bridge|rakotz
+Magdeburg Water Bridge|magdeburg|water bridge|magdeburg aqueduct
+Puente Nuevo|ronda bridge|puente nuevo ronda
+25 de Abril|april 25 bridge|25th of april bridge|ponte 25 de abril
+Dom Luís I|dom luis|luis i bridge|ponte dom luis
+Great Belt|storebaelt|great belt fixed link
+Bosphorus|15 july martyrs bridge|july 15 martyrs bridge
+Kapellbrücke|kapell bridge
+Széchenyi Chain|chain bridge budapest|budapest chain bridge
+Széchenyi Chain|chain bridge
+Liberty Bridge|liberty bridge budapest|szabadsag hid
+Margaret Bridge|margit bridge|margit hid
+Pont de l'Alma|alma bridge|pont alma
+Pont de Bir-Hakeim|bir hakeim bridge|bir hakeim|pont bir hakeim
+Tancarville Bridge|pont de tancarville
+Ponte dell'Accademia|accademia bridge|accademia|ponte accademia
+Ponte Sant'Angelo|sant angelo bridge|ponte sant angelo|santangelo bridge
+Ponte degli Alpini|bassano bridge|ponte di bassano
+Genoa–San Giorgio Bridge|san giorgio bridge|ponte san giorgio|genova san giorgio bridge
+Roman bridge of Córdoba|roman bridge cordoba|cordoba roman bridge|puente romano de cordoba
+Puente de Isabel II|triana bridge
+Puente de Segovia
+Aqueduct of Segovia|segovia aqueduct|roman aqueduct of segovia|acueducto de segovia
+Steinerne Brücke|stone bridge regensburg|regensburg stone bridge|regensburg bridge|stone bridge of regensburg
+Bastei Bridge|basteibrucke|bastei
+Moses Bridge|mozesbrug
+Hovenring
+Charles Kuonen Suspension Bridge|charles kuonen bridge|kuonen bridge|randa suspension bridge
+Nusle Bridge|nuselsky most
+Most SNP|ufo bridge
+Patriarshy Bridge|patriarshiy bridge|patriarchal bridge
+Höga Kusten Bridge|high coast bridge
+1915 Çanakkale Bridge|canakkale bridge|canakkale
+Pont del Diable|puente del diablo
+# Letters the game cannot fold to plain ones (ø, æ, ð, đ, ł, ı): without these, the plain spelling everyone types
+# is refused.
+Tromsø Bridge|tromso bridge|tromsobrua
+Askøy Bridge|askoy bridge
+Farø Bridges|faro bridges|faro bridge
+Storstrøm Bridge|storstrom bridge|storstroem bridge
+Mjøsa Bridge|mjosa bridge
+Sundøy Bridge|sundoy bridge
+Dyrøy Bridge|dyroy bridge
+Osterøy Bridge|osteroy bridge
+Måløy Bridge|maloy bridge
+Mjøsund Bridge|mjosund bridge
+Gimsøystraumen Bridge|gimsoystraumen bridge
+Andøy Bridge|andoy bridge
+Teglværksbroen|teglvaerksbroen|teglvaerks bridge
+Borgarfjarðarbrú|borgarfjardarbru|borgarfjordur bridge
+Łazienki Bridge|lazienki bridge|lazienkowski bridge
+Bolesławiec railway viaduct|boleslawiec railway viaduct|boleslawiec viaduct
+Franjo Tuđman Bridge|franjo tudjman bridge|franjo tudman bridge|tudjman bridge
+Đurđevića Tara Bridge|djurdjevica tara bridge|durdevica tara bridge|tara bridge
+Irgandı Bridge|irgandi bridge
+Vebjørn Sand Da Vinci Project|vebjorn sand da vinci project|leonardo bridge project
+# Asia, Africa, Oceania and the Americas.
+Akashi Kaikyo|akashi bridge|akashi|akashi kaikyo
+Eshima Ohashi Bridge|eshima ohashi|eshima
+Nihonbashi|nihonbashi bridge|nihombashi
+Banpo Bridge|banpo
+Golden (Ba Na Hills)|hand bridge|hands bridge|giant hands bridge|ba na bridge|ba na hills bridge|golden hands bridge
+Bandra–Worli Sea Link|worli sea link|bandra worli|rajiv gandhi sea link
+Living root bridges|living root bridge|root bridge|meghalaya root bridge
+Hussaini|hussaini hanging bridge|hussaini suspension bridge|hunza bridge
+Q'eswachaka|inca rope bridge|inca bridge|keshwa chaca
+Zhangjiajie Glass Bridge|zhangjiajie|zhangjiajie bridge
+Victoria Falls Bridge|victoria falls|vic falls bridge
+Nelson Mandela Bridge|nelson mandela
+Auckland Harbour Bridge|auckland bridge|auckland harbour
+Story Bridge|story bridge brisbane
+West Gate Bridge|west gate|westgate bridge
+Anzac Bridge|anzac
+Tasman Bridge|tasman
+Seventeen-Arch Bridge|17 arch bridge|seventeen arches bridge
+Great Seto Bridge|seto ohashi|seto ohashi bridge|seto bridge
+Meganebashi|spectacles bridge|megane bridge|meganebashi bridge|nagasaki spectacles bridge
+Kachidoki Bridge|kachidokibashi
+Rainbow Bridge|rainbow bridge tokyo|tokyo rainbow bridge|odaiba rainbow bridge
+Lucky Knot Bridge|chinese knot bridge|lucky knot
+Dragon Bridge|dragon bridge da nang|da nang dragon bridge|cau rong
+Trường Tiền Bridge|truong tien
+U Bein Bridge|u bein|ubein bridge
+Nine Arch Bridge|nine arches bridge|nine arches|demodara bridge
+Ram Jhula|ram jhoola
+Henderson Waves|henderson waves bridge
+Barelang Bridge|barelang
+Jones Bridge
+Jamaraat Bridge|jamarat bridge|jamarat
+Lekki–Ikoyi Link Bridge|lekki ikoyi bridge|lekki bridge
+Van Stadens Bridge|van stadens
+Paul Sauer Bridge|storms river bridge
+Puente de la Mujer|womans bridge|womens bridge
+Centennial Bridge (Panama)|centennial bridge|puente centenario
+Juscelino Kubitschek Bridge|jk bridge|ponte jk
+Baluarte Bridge|puente baluarte|baluarte
+Puente de los Suspiros|bridge of sighs lima|barranco bridge of sighs
+Puente del Inca
+Laguna Garzón Bridge|garzon bridge
+Roseman Covered Bridge|madison county bridge|bridges of madison county|madison county bridges
+Bolte Bridge
+Sir Leo Hielscher Bridges|gateway bridge|gateway bridges|leo hielscher bridge
+Kurilpa Bridge
+Goodwill Bridge
+Princes Bridge|princes bridge melbourne
+Pyrmont Bridge
+Gladesville Bridge
+Sea Cliff Bridge
+Ross Bridge
+Spit Bridge
+Kawarau Gorge Suspension Bridge|kawarau bridge|kawarau gorge bridge|kawarau
+Te Rewa Rewa Bridge
+# Bridges of history.
+Pons Sublicius|sublician bridge
+Caesar's Rhine bridges|caesars rhine bridge|caesars bridge
+
+[drop]
+# Not bridges at all: a ferry, dams, power stations, a lift, a glass walkway and a lighthouse rock.
+Cable ferry
+Iron Gate I Hydroelectric Power Station
+Birsfelden power station
+Haringvlietdam
+Aguieira Dam
+Maruyama Dam
+Katarina Elevator
+Grand Canyon Skywalk
+South Stack
+# A kind of bridge, not a famous one: typing it must not pay like a find.
+Covered Bridge
+Roman bridge
+Passerelle
+# The same bridge twice: the data copy goes and its spellings join the hand-written answer (see [add]).
+Danyang–Kunshan Grand Bridge
+Menai Suspension Bridge
+Pont Saint-Bénézet
+Alcántara Bridge
+Francis Scott Key Bridge
+Hungerford Bridge and Golden Jubilee Bridges
+Arthur Ravenel Jr. Bridge
+Spreuer Bridge
+Mumbai Trans Harbour Link
+Mehmed Paša Sokolović Bridge
+# Generic names that catch what people type for a far more famous bridge: "old bridge" is Mostar's Stari Most,
+# "memorial bridge" is Arlington's, "harbour bridge" is Sydney's, "devil's bridge" the hand-written Rakotzbrücke.
+Old Bridge
+Memorial Bridge
+Prístavný most|harbour bridge
+Dyavolski most|devils bridge
+Mathematical Bridge|queens bridge|wooden bridge
+Railway Bridge, Riga|railway bridge
+Most SNP|new bridge
+Bac de Roda Bridge|calatrava bridge
+# A Turkish name for the second Bosphorus bridge, filed under Skopje's Stone Bridge.
+Stone Bridge|fatih sultan mehmet koprusu
+# "High bridge" alone is New York's High Bridge for this crowd; Lincoln's keeps its other spellings (see [add]).
+High Bridge, Lincoln|high bridge
+
+[show]
+# The hand-written names leave out the word "bridge"; show them the way people say them.
+Golden Gate|Golden Gate Bridge
+Brooklyn|Brooklyn Bridge
+London|London Bridge
+Tower|Tower Bridge
+Sydney Harbour|Sydney Harbour Bridge
+Rialto|Rialto Bridge
+Bay|Bay Bridge
+Manhattan|Manhattan Bridge
+George Washington|George Washington Bridge
+Verrazzano|Verrazzano-Narrows Bridge
+Williamsburg|Williamsburg Bridge
+Mackinac|Mackinac Bridge
+Chesapeake Bay|Chesapeake Bay Bridge
+Seven Mile|Seven Mile Bridge
+Tacoma Narrows|Tacoma Narrows Bridge
+Charles|Charles Bridge
+Forth|Forth Bridge
+Akashi Kaikyo|Akashi Kaikyo Bridge
+Confederation|Confederation Bridge
+Royal Gorge|Royal Gorge Bridge
+Sunshine Skyway|Sunshine Skyway Bridge
+Ambassador|Ambassador Bridge
+Lions Gate|Lions Gate Bridge
+Quebec|Quebec Bridge
+Jacques Cartier|Jacques Cartier Bridge
+Oresund|Øresund Bridge
+Great Belt|Great Belt Bridge
+Galata|Galata Bridge
+Bosphorus|Bosphorus Bridge
+Hong Kong–Zhuhai–Macau|Hong Kong–Zhuhai–Macau Bridge
+Danyang–Kunshan|Danyang–Kunshan Grand Bridge
+Helix|Helix Bridge
+Gateshead Millennium|Gateshead Millennium Bridge
+Millennium|Millennium Bridge
+Westminster|Westminster Bridge
+Waterloo|Waterloo Bridge
+Blackfriars|Blackfriars Bridge
+Clifton Suspension|Clifton Suspension Bridge
+Severn|Severn Bridge
+Humber|Humber Bridge
+Iron|The Iron Bridge
+Menai|Menai Suspension Bridge
+Rainbow|Rainbow Bridge
+Peace|Peace Bridge
+Bixby Creek|Bixby Creek Bridge
+Natchez Trace|Natchez Trace Parkway Bridge
+Benjamin Franklin|Benjamin Franklin Bridge
+Walt Whitman|Walt Whitman Bridge
+Ravenel|Arthur Ravenel Jr. Bridge
+Zakim|Zakim Bridge
+Longfellow|Longfellow Bridge
+Harvard|Harvard Bridge
+Key|Francis Scott Key Bridge
+Arlington Memorial|Arlington Memorial Bridge
+Roberto Clemente|Roberto Clemente Bridge
+Smithfield Street|Smithfield Street Bridge
+Roebling|Roebling Suspension Bridge
+Eads|Eads Bridge
+Chengyang|Chengyang Bridge
+Zhaozhou|Zhaozhou Bridge
+Lugou|Marco Polo Bridge (Lugou)
+Khaju|Khaju Bridge
+Visegrad|Mehmed Paša Sokolović Bridge (Višegrad)
+Kapellbrücke|Kapellbrücke (Chapel Bridge)
+Oberbaum|Oberbaum Bridge
+Glienicke|Glienicke Bridge
+Hohenzollern|Hohenzollern Bridge
+Széchenyi Chain|Széchenyi Chain Bridge
+Elisabeth|Elisabeth Bridge
+Liberty|Liberty Bridge
+Erasmus|Erasmus Bridge
+Magere|Magere Brug (Skinny Bridge)
+Skinny|Skinny Bridge
+Tsing Ma|Tsing Ma Bridge
+Nanpu|Nanpu Bridge
+Lupu|Lupu Bridge
+Chaotianmen|Chaotianmen Bridge
+Sutong|Sutong Bridge
+Russky|Russky Bridge
+Vasco da Gama|Vasco da Gama Bridge
+25 de Abril|25 de Abril Bridge
+Dom Luís I|Dom Luís I Bridge
+Maria Pia|Maria Pia Bridge
+Salginatobel|Salginatobel Bridge
+Rakotzbrücke|Rakotzbrücke (Devil's Bridge)
+Juscelino Kubitschek|Juscelino Kubitschek Bridge
+Rio–Niterói|Rio–Niterói Bridge
+Q'eswachaka|Q'eswachaka rope bridge
+Capilano Suspension|Capilano Suspension Bridge
+Carrick-a-Rede|Carrick-a-Rede Rope Bridge
+Trift|Trift Bridge
+Langkawi Sky|Langkawi Sky Bridge
+Hussaini|Hussaini Bridge
+Golden (Ba Na Hills)|Golden Bridge (Ba Na Hills)
+Dragon|Dragon Bridge
+Kintai|Kintai Bridge
+Shinkyo|Shinkyo Bridge
+Howrah|Howrah Bridge
+Pamban|Pamban Bridge
+Chenab|Chenab Bridge
+Jiaozhou Bay|Jiaozhou Bay Bridge
+Hangzhou Bay|Hangzhou Bay Bridge
+Donghai|Donghai Bridge
+Penang|Penang Bridge
+Sultan Haji Omar Ali Saifuddien|Sultan Haji Omar Ali Saifuddien Bridge
+Yavuz Sultan Selim|Yavuz Sultan Selim Bridge
+1915 Çanakkale|1915 Çanakkale Bridge
+Rion–Antirion|Rion–Antirion Bridge
+Charilaos Trikoupis|Charilaos Trikoupis Bridge (Rio–Antirrio)
+Storseisundet|Storseisundet Bridge
+Sølvesborg|Sölvesborg Bridge
+Pulteney|Pulteney Bridge
+Albert|Albert Bridge
+Chelsea|Chelsea Bridge
+Hammersmith|Hammersmith Bridge
+Battersea|Battersea Bridge
+Vauxhall|Vauxhall Bridge
+Lambeth|Lambeth Bridge
+Southwark|Southwark Bridge
+Hungerford|Hungerford Bridge
+Golden Jubilee|Golden Jubilee Bridges
+Twickenham|Twickenham Bridge
+Kew|Kew Bridge
+Richmond|Richmond Bridge
+Putney|Putney Bridge
+Wandsworth|Wandsworth Bridge

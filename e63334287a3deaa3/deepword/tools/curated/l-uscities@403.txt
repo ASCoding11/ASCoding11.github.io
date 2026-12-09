@@ -1,0 +1,218 @@
+prompt: 403 | Name a US city with a double letter in its name
+# List "uscities", filter aa|bb|cc|dd|ee|ff|gg|ll|mm|nn|oo|pp|rr|ss|tt|zz. A line must pass the filter as it is written ("puma" under "starts with P", even
+# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+
+[said]
+# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer. The big cities with a
+# double letter come first (Dallas, Seattle, Nashville), then the "-ville" and "Falls" cities.
+dallas
+seattle
+nashville
+--- 3
+minneapolis
+pittsburgh
+hollywood
+charlotte
+cincinnati
+jacksonville
+tallahassee
+--- 10
+buffalo
+milwaukee
+louisville
+savannah
+brooklyn
+knoxville
+beverly hills
+little rock
+green bay
+chattanooga
+annapolis
+scottsdale
+sioux falls
+niagara falls
+flagstaff
+asheville
+cheyenne
+harrisburg
+ann arbor
+lubbock
+--- 30
+amarillo
+gainesville
+huntsville
+greenville
+greensboro
+tuscaloosa
+billings
+missoula
+pierre
+bellevue
+roswell
+inglewood
+evansville
+clarksville
+fayetteville
+bentonville
+danville
+allentown
+hattiesburg
+murfreesboro
+college station
+williamsburg
+greenwich
+greeley
+sunnyvale
+redding
+torrance
+pocatello
+idaho falls
+twin falls
+great falls
+klamath falls
+wichita falls
+glens falls
+kalispell
+bellingham
+everett
+pullman
+hood river
+bloomington
+naperville
+appleton
+la crosse
+marquette
+holland
+battle creek
+terre haute
+lafayette
+zanesville
+bowling green
+chapel hill
+boone
+rock hill
+charlottesville
+harrisonburg
+gettysburg
+state college
+poughkeepsie
+cooperstown
+cherry hill
+lowell
+kennebunkport
+odessa
+killeen
+mcallen
+brownsville
+stillwater
+prescott
+fort collins
+kissimmee
+wilkes barre
+fall river
+
+[lure]
+
+[deep]
+# Hand-written answers that are deep in this prompt (see the list file).
+
+[gem]
+# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Doubled letters with a story: the Wright brothers' town, the ghost-story village, a gold-rush town, two Florida
+# towns with long native names, a Hudson Valley village, a falls town and a Seattle suburb.
+kitty hawk
+sleepy hollow
+deadwood
+chattahoochee
+okeechobee
+chappaqua
+wappingers falls
+issaquah
+
+[add]
+# The short forms people type (Cincy, Jax, Mpls, Pgh) have no double letter: these lines let every spelling of the
+# city count here.
+cincinnati
+jacksonville
+minneapolis
+pittsburgh
+
+[drop]
+# Cities with no double letter that pass only through a spelling the data gave them: a nickname ("Big Apple",
+# "Philly", "City of Trees"), the state after the name ("Austin Minnesota"), an old name or a misspelling.
+new york
+philadelphia
+austin
+st louis
+kansas city
+columbus
+memphis
+boise
+charleston
+hartford
+cambridge
+lincoln
+jackson
+springfield
+salem
+biloxi
+duluth
+lexington
+rochester
+atlantic city
+new haven
+worcester
+saint paul
+henderson
+columbia
+ogden
+athens
+grand rapids
+vancouver
+carmel
+camden
+bridgeport
+quincy
+independence
+aurora
+dearborn
+rome
+alexandria
+edison
+oxford
+dodge city
+dublin
+plymouth
+joliet
+paris
+logan
+auburn
+bethesda
+santa ana
+lawrence
+erie
+garland
+irving
+kingsport
+davenport
+tupelo
+joplin
+davis
+fort smith
+hilton head island
+champaign
+oceanside
+new bedford
+texarkana
+san mateo
+johnson city
+orem
+muncie
+morgantown
+rockford
+gulfport
+elko
+east lansing
+nantucket
+medford
+sturgis

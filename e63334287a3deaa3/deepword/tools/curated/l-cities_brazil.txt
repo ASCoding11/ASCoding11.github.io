@@ -1,0 +1,193 @@
+list: cities_brazil
+# Curated answers for the list "cities_brazil" (bank file l-cities_brazil.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   347 | Name a city in Brazil
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_brazil prints them).
+# Then: node tools/curate.js check cities_brazil
+#
+# States that are not also a city (Ceara, Maranhao, Paraiba, Para, Espirito Santo ...) are refused on purpose;
+# "Bahia" stays as the old name of Salvador. Ipanema (a small town in Minas Gerais, typed mostly for the Rio beach)
+# and Goiana (a real city in Pernambuco, typed mostly as a slip for Goiania) are on the said list so that they score
+# as ordinary answers, not rare ones.
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+Rio de Janeiro
+Sao Paulo
+Brasilia
+--- 3
+Salvador
+Manaus
+Recife
+Fortaleza
+Belo Horizonte
+Curitiba
+Porto Alegre
+--- 10
+Natal
+Belem
+Florianopolis
+Santos
+Campinas
+Goiania
+Foz do Iguacu
+Sao Luis
+Maceio
+Niteroi
+Joao Pessoa
+Ouro Preto
+Paraty
+Olinda
+Cuiaba
+Vitoria
+Buzios
+Campo Grande
+Petropolis
+Guarulhos
+--- 30
+Porto Seguro
+Teresina
+Aracaju
+Ipanema
+Macapa
+Porto Velho
+Boa Vista
+Ribeirao Preto
+Palmas
+Rio Branco
+Londrina
+Joinville
+Angra dos Reis
+Sorocaba
+Uberlandia
+Santarem
+Goiana
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# (none: the answers that feel clever here, Manaus and Brasilia, are already near the top of the said list)
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+Blumenau
+Gramado
+Parintins
+Bonito
+Diamantina
+Tiradentes
+Campos do Jordão
+Jericoacoara
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# other names people use
+Florianopolis|Floripa
+Belo Horizonte|BH|Beaga
+Foz do Iguacu|Iguazu|Foz
+Salvador|Salvador de Bahia
+# small towns people know that the data (20,000 people and up) does not reach
+Tiradentes
+Holambra
+Morretes
+Antonina
+Chuí|Chui
+Tibau do Sul
+São Miguel dos Milagres
+São Miguel do Gostoso
+Galinhos
+Primavera do Leste
+Alta Floresta
+Chapada dos Guimarães
+Nobres
+Alto Paraíso de Goiás|Alto Paraiso
+Cavalcante
+Rio Quente
+Mateiros
+Palmeira dos Índios
+Mucugê
+Canudos
+Guaramiranga
+Santo Amaro do Maranhão
+Alcântara
+Novo Airão
+Xapuri
+Pacaraima
+São Thomé das Letras|Sao Tome das Letras
+Capitólio
+Passa Quatro
+Cordisburgo
+Cambuquira
+Catas Altas
+Carrancas
+Águas de São Pedro
+São Luiz do Paraitinga|Sao Luis do Paraitinga
+Ilha Comprida
+Cananéia
+Santo Antônio do Pinhal
+São Bento do Sapucaí
+Venda Nova do Imigrante
+Cantagalo
+Mendes
+Quatis
+Engenheiro Paulo de Frontin|Paulo de Frontin
+Varre-Sai
+Urubici
+Governador Celso Ramos
+Treze Tílias
+Nova Trento
+Cambará do Sul
+Antônio Prado
+São Miguel das Missões
+Não-Me-Toque
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# neighbourhoods and districts, not cities
+Leblon
+Botafogo
+Barra da Tijuca
+Jardim Presidente Dutra
+Plano Piloto
+# a spelling that is a state, an ordinary word or a better-known place elsewhere
+Fortaleza|ceara
+Sao Luis|maranhao
+Sao Luis|maranham
+Joao Pessoa|paraiba
+Anapolis|annapolis
+Pará de Minas|para
+Tabira|espirito santo
+Tabira|madeira
+Brasília de Minas|brazilia
+Nanuque|indiana
+Olímpia|olympia
+Nazaré da Mata|nazareth
+Santana|porto
+Oeiras|mocha
+Campo Alegre de Lourdes|mosquito
+Santa Rosa de Viterbo|camelia
+João Dourado|canal
+Santo Antônio do Tauá|san antonio
+Buri|bury
+Varginha|vag
+Pacajus|guarani
+Andradas|caracol
+Santos Dumont|palmyra
+Mandaguari|lovat
+Paraipaba|tigre
+Loanda|luanda
+Floriano|colonia
+Floriano|florian
+Vinhedo|rocinha
+São Luiz Gonzaga|sao luiz
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+Lucas|Lucas do Rio Verde
+Manari|Mariana
+Jijoca de Jericoacoara|Jericoacoara

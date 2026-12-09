@@ -54,7 +54,7 @@
   def('wood', 'wood', 0.75, 0, { ns: 0.8 });
   def('paint', 'white', 0.55, 0, { ns: 0 });
   def('metal', 'white', 0.35, 0.85, { ns: 0 });
-  def('glass', 'white', 0.05, 0.9, { ns: 0, tint: '#1d2a33', cls: 'flat' });
+  def('glass', 'white', 0.05, 0.5, { ns: 0, tint: '#3a4c58', cls: 'flat' });
   def('dark', 'white', 1, 0, { ns: 0, tint: '#16120f', cls: 'flat' });
   def('sand', 'stucco', 0.95, 0, { macro: 1 });
   def('fabric', 'white', 0.9, 0, { ns: 0, dbl: true });

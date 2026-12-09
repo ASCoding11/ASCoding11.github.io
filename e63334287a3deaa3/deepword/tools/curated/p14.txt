@@ -1,0 +1,458 @@
+list: ~14
+# Curated answers for the list "~14" (bank file p14.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   14 | Name a city in California
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ~14 prints them).
+# Then: node tools/curate.js check ~14
+
+[said]
+# The three everyone says, then the capital, the big sports and film names, and the places a teenager knows
+# from television.
+los angeles
+san francisco
+san diego
+--- 3
+sacramento
+san jose
+hollywood
+oakland
+beverly hills
+long beach
+fresno
+--- 10
+malibu
+anaheim
+santa monica
+pasadena
+santa barbara
+palm springs
+bakersfield
+berkeley
+compton
+santa cruz
+irvine
+burbank
+napa
+riverside
+palo alto
+stockton
+san bernardino
+monterey
+glendale
+inglewood
+--- 30
+# Everything else an ordinary player knows: beach towns, tech towns, the big suburbs, and places in songs, shows
+# and the news. Not sorted by region on purpose.
+santa clara
+huntington beach
+newport beach
+modesto
+laguna beach
+venice
+calabasas
+santa ana
+lake tahoe
+coachella
+carmel
+sonoma
+torrance
+oxnard
+ventura
+redding
+eureka
+chico
+sunnyvale
+fremont
+chula vista
+oceanside
+temecula
+san luis obispo
+davis
+mountain view
+pomona
+ontario
+culver city
+west hollywood
+la jolla
+santa rosa
+orange
+fullerton
+costa mesa
+carlsbad
+escondido
+thousand oaks
+simi valley
+santa clarita
+lancaster
+palmdale
+fontana
+victorville
+barstow
+visalia
+salinas
+hayward
+concord
+vallejo
+san mateo
+daly city
+redwood city
+menlo park
+los gatos
+van nuys
+paradise
+palm desert
+joshua tree
+big bear lake
+big bear city
+mammoth lakes
+merced
+santa maria
+folsom
+roseville
+elk grove
+vacaville
+fairfield
+petaluma
+san rafael
+richmond
+walnut creek
+pleasanton
+livermore
+tracy
+clovis
+hemet
+murrieta
+corona
+moreno valley
+redlands
+west covina
+el monte
+alhambra
+arcadia
+whittier
+downey
+norwalk
+carson
+hawthorne
+el segundo
+manhattan beach
+redondo beach
+garden grove
+westminster
+tustin
+mission viejo
+san clemente
+yorba linda
+buena park
+encinitas
+del mar
+coronado
+el cajon
+san marcos
+alameda
+san leandro
+milpitas
+altadena
+pacific palisades
+north hollywood
+sherman oaks
+east los angeles
+half moon bay
+antioch
+rialto
+chino
+lakewood
+# Second pass: the festival city (now an answer of its own, see [drop]) and more of the places a Californian says
+# as readily as the ones above: celebrity, beach, wine, college and desert towns, and the bigger suburbs.
+indio
+montecito
+dana point
+hermosa beach
+lodi
+paso robles
+claremont
+morro bay
+camarillo
+mill valley
+tiburon
+pacifica
+burlingame
+south san francisco
+yuba city
+crescent city
+placerville
+lake arrowhead
+la quinta
+rancho mirage
+el centro
+calexico
+national city
+la mesa
+chino hills
+south pasadena
+bishop
+pacific grove
+capitola
+danville
+san ramon
+dublin
+turlock
+tulare
+hesperia
+apple valley
+menifee
+lake elsinore
+upland
+vista
+watsonville
+goleta
+lompoc
+arcata
+
+[lure]
+# The two "nobody will say this" picks that plenty of people do say: the funny name and Apple's home town.
+rancho cucamonga
+cupertino
+
+[gem]
+# Small towns with a story: the Danish village, the hippie valley, the houseboat town across the bridge, Bugs
+# Bunny's clam beach, the ski town on the Donner road, the garlic capital, the town on Catalina, and Spike's desert.
+solvang
+ojai
+sausalito
+pismo beach
+truckee
+gilroy
+avalon
+needles
+
+[deep]
+
+[add]
+# Short forms and nicknames people type.
+san francisco|san fran|yerba buena
+san diego|sd
+san jose|sj
+sacramento|sac|sactown
+long beach|lbc
+beverly hills|bev hills
+bakersfield|bako
+san bernardino|san berdoo
+san luis obispo|slo
+mountain view|mtn view
+lake tahoe|tahoe|south tahoe
+East Los Angeles|east la
+Mammoth Lakes|mammoth
+Twentynine Palms|29 palms
+Saint Helena|st helena
+Carmel Valley Village|carmel valley
+Yosemite Valley|yosemite village
+Death Valley|furnace creek
+Sunnyside-Tahoe City|tahoe city
+Searles Valley|trona
+San Juan Capistrano|capistrano
+Palos Verdes Estates|palos verdes
+Orange|city of orange
+La Crescenta-Montrose|la crescenta|montrose
+Camp Pendleton South|camp pendleton
+Fort Bragg|ft bragg
+# The gems get no typo help from the game (only said answers and lures do), so their usual misspellings are here.
+Ojai|ohai|ojia
+Sausalito|sausolito|saucalito|sausilito
+Truckee|truckie|truckey
+Tehachapi|tehachipi|tahachapi
+# Real cities the data left out because they sit inside the outline of Los Angeles.
+Culver City
+West Hollywood|weho
+Calabasas
+San Fernando
+Diamond Bar
+Rancho Santa Margarita
+Vernon
+Industry|city of industry
+Marina del Rey
+Ladera Heights
+View Park-Windsor Hills|view park|windsor hills
+Midway City
+East San Gabriel
+North Fair Oaks
+Alum Rock
+Buttonwillow
+Santa Margarita
+Freedom
+# Districts of Los Angeles, San Diego, Santa Clarita and Newport Beach that have their own name at the post office
+# and that people give as their city. Hollywood (hand-written) is the same kind of place.
+Venice|venice beach
+La Jolla|la hoya
+Van Nuys
+North Hollywood|noho
+Sherman Oaks
+Encino
+Northridge
+Studio City
+Pacific Palisades|palisades
+San Pedro
+Woodland Hills
+Reseda
+Canoga Park
+Tarzana
+Chatsworth
+Sylmar
+Granada Hills
+Pacoima
+Panorama City
+Porter Ranch
+West Hills
+Winnetka
+Tujunga
+Sunland
+Wilmington
+Playa del Rey
+Toluca Lake
+Universal City
+San Ysidro
+Newhall
+Saugus
+Canyon Country
+Corona del Mar
+Sun City
+# Small places (under 1,000 people, so not in the data) that players know by name: the coast road, the wine
+# valleys, the gold country, the desert and the east side of the Sierra.
+Mendocino
+Big Sur
+Pebble Beach
+San Simeon
+Moss Landing
+Pescadero
+Stinson Beach
+Point Reyes Station|point reyes
+Point Arena
+Gualala
+Garberville
+Trinidad
+Glen Ellen
+Geyserville
+Isleton
+Locke
+Coloma
+Groveland
+Rough and Ready
+Markleeville
+Lee Vining
+June Lake
+Independence
+Olympic Valley
+Two Harbors
+Pioneertown
+Bombay Beach
+Zzyzx
+# Real towns the data filed as another town's other name (see [drop]), back as answers of their own.
+Indio
+Watsonville
+Ramona
+McFarland|mc farland
+Sebastopol
+Villa Park
+Portola Valley
+Fair Oaks
+Baker
+Dunnigan
+Pine Grove
+Highgrove
+Valley Springs
+Cressey
+Fairview
+El Dorado
+# Small incorporated cities the data left out.
+Amador City
+Sand City
+Plymouth
+Tehama
+Etna
+Fort Jones
+Dorris
+Tulelake
+Loyalton
+# More small places with a name of their own: the north coast, the desert, the east side of the Sierra.
+Bodega
+Jenner
+Dillon Beach
+Tomales
+Olema
+Elk
+Albion
+Little River
+Westport
+Philo
+Shelter Cove
+Petrolia
+Scotia
+Loleta
+Samoa
+Orick
+Klamath
+Smith River
+Cedarville
+Sierra City
+Olancha
+Keeler
+Darwin
+Randsburg
+Johannesburg
+Amboy
+Nipton
+Landers
+Desert Center
+Winterhaven
+Ocotillo
+Jacumba Hot Springs|jacumba
+Warner Springs
+Pala
+# Los Angeles districts with a post-office name of their own, like the ones above.
+Harbor City
+Sun Valley
+North Hills
+Valley Village
+Arleta
+Playa Vista
+# "Mt Shasta" cannot be added: the game reads it as Shasta (it takes "mt" off) and keeps that, so it counts but
+# shows as Shasta, a different town; "Mount Shasta" in full is right.
+
+[drop]
+# Old names from the data that would let a famous place outside California count, and two that are not fit to show.
+Valle Vista|florida
+El Rio|jerusalem
+Norwalk|corvallis
+Planada|geneva
+Terra Bella|salem
+Tehachapi|greenwich
+San Ramon|limerick
+Brea|la brea
+Concord|drunken indian
+Taft|moron
+# Real towns the data filed under another town (each is back under [add] as itself), and a region that is not a city.
+Indian Wells|indio|indiou
+Pajaro|watsonville
+Nuevo|ramona
+Lone Pine|mcfarland|makfarland
+Lincoln|sebastopol|sebastapal|pine grove|pinegrove|pajn grouv
+mountain view|villa park|vila park|vila parkas
+Portola|portola valley|portola vali|portolo valley
+Atherton|fair oaks|fairoaks|fer ouks
+Boron|baker
+Antelope|dunnigan|danigan|dannigen
+Citrus|highgrove
+Spring Valley|valley springs|vali springs
+Livingston|cressey
+Costa Mesa|fairview
+Mountain Ranch|el dorado|el dorado town
+Dublin|amador
+Santa Maria|central valley
+# Neighbourhoods with no name of their own at the post office.
+Bayview-Hunters Point
+Turtle Rock
+
+[show]
+Agoura|Agoura Hills
+Dogtown|Magalia
+Sunnyside-Tahoe City|Tahoe City

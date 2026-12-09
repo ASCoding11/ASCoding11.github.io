@@ -94,6 +94,14 @@
       // The status tiers (Economy, Business Class, First Class, Private Jet), the crew (Captain, Vice Captain) and the
       // awards' names stay in English: they're names, like an airline's. The words around them are translated.
       'Every badge': 'Todas las insignias', 'Badges': 'Insignias',
+      // The badge picker (the Online panel's You popover).
+      'Badges by your name': 'Insignias junto a tu nombre',
+      'Show {n}': 'Mostrar {n}', 'Move {n} up': 'Subir {n}', 'Move {n} down': 'Bajar {n}',
+      'Choose which show by your name, and in what order.': 'Elige cuáles se ven junto a tu nombre, y en qué orden.',
+      'Choose which show by your name, and in what order. Up to 3 top-player shields show at once.': 'Elige cuáles se ven junto a tu nombre, y en qué orden. Se ven hasta 3 escudos de mejor jugador a la vez.',
+      'Back to automatic': 'Volver a automático', 'Saved': 'Guardado', 'Move up': 'Subir', 'Move down': 'Bajar',
+      'Hold more badges than fit? Pick which ones show by your name, and in what order, under You at the top of the Online panel.':
+        '¿Tienes más insignias de las que caben? Elige cuáles se ven junto a tu nombre, y en qué orden, en Tú, arriba del panel En línea.',
       'The badge next to a name shows that player’s status tier, plus any places and awards they hold. On a computer, hover over any badge on the site to see what it is.':
         'La insignia junto a un nombre muestra el nivel de ese jugador, más los puestos y premios que tenga. En la computadora, pasa el mouse por cualquier insignia del sitio para ver qué es.',
       'Status tiers': 'Niveles', 'Earned with miles: miles come from time spent playing any game, plus points for wins and personal bests in each one (capped per game, so no single game carries you).':
@@ -390,15 +398,18 @@
     // An award holder gets the same wrapper, with a ribbon for each award after the tags.
     // The earned awards (the Slipstream ace, then Top Cracker) come last, after any award that was given.
     // Then, last of all, a mini shield for every game they are first in (minisOf), in the boards' order.
-    var top = null, aw = awardsOf(res), led = 0, cr = 0, mi = [];
-    if (res && res.uid) { wantTops(); top = topOf(res.uid); led = aceOf(res); cr = crackerOf(res); mi = minisOf(res); }
-    if (!top && !aw.length && !led && !cr && !mi.length) return s;
+    // A player who picked which of their badges show (see "Picking which badges show" below) gets their pick instead, checked
+    // against what they hold, so it can only hide or reorder badges, never add one.
+    var top = null, aw = [], led = 0, cr = 0, mi = [];
+    if (res && res.uid) { wantTops(); top = topOf(res.uid); led = aceOf(res); cr = crackerOf(res); var sh = shownOf(res); aw = sh.aw; mi = sh.mi; }
+    else aw = awardsOf(res);
+    if (!top && !aw.length && !mi.length) return s;
     var w = document.createElement('span'); w.className = 'bra-tw'; w.appendChild(s);
     if (top && top.all) w.appendChild(topTag('all', top.all, top.allTie));
     if (top && top.week) w.appendChild(topTag('week', top.week, top.weekTie));
-    aw.forEach(function (k) { w.appendChild(awardTag(k)); });
-    if (led) w.appendChild(awardTag('slipstream', 'Leads ' + led + ' Slipstream tracks'));
-    if (cr) w.appendChild(awardTag('shellcrackers', 'Most Shell Crackers kills: ' + fmt(cr)));
+    aw.forEach(function (k) {
+      w.appendChild(k === 'slipstream' ? awardTag(k, 'Leads ' + led + ' Slipstream tracks') : k === 'shellcrackers' ? awardTag(k, 'Most Shell Crackers kills: ' + fmt(cr)) : awardTag(k));
+    });
     if (mi.length) w.appendChild(miniGroup(mi));
     fitSoon(w);
     return w;
@@ -469,7 +480,7 @@
   // The larger list for a place with room (an open chat's header in the Online panel): each game's shield at 22 px with its
   // name beside it, wrapping onto more lines as needed. null when the player leads no game.
   function minisList(res) {
-    var ids = minisOf(res); if (!ids.length) return null;
+    var ids = shownOf(res).mi; if (!ids.length) return null;   // the shields their pick shows (the automatic 3 without one)
     var box = document.createElement('span'), h = document.createElement('span');
     box.className = 'bra-mnl'; h.className = 'bra-mnl-h'; h.textContent = 'Top player in'; box.appendChild(h);
     ids.forEach(function (id) {
@@ -630,7 +641,24 @@
     // The larger list (minisList): shield and game name, wrapping.
     '.bra-mnl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0}' +
     '.bra-mnl-h{font-family:var(--mono,var(--f-m,ui-monospace,monospace));font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}' +
-    '.bra-mnl-i{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--ink,inherit);font-size:13px;font-weight:600}';
+    '.bra-mnl-i{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--ink,inherit);font-size:13px;font-weight:600}' +
+    // The badge picker (picker(): the Online panel's You popover).
+    '.bra-pk{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line,#ccc);font-size:14px;color:var(--ink,inherit)}.bra-pk[hidden]{display:none}' +
+    '.bra-pk-l,.bra-pk-gh{font-family:var(--mono,var(--f-m,ui-monospace,monospace));font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#666)}' +
+    '.bra-pk-gh{margin:2px 0 0;font-size:11px}' +
+    '.bra-pk-n{margin:0;font-size:13px;line-height:1.4;color:var(--ink-2,#666)}' +
+    '.bra-pk-ls{display:grid;gap:8px}.bra-pk-g{display:grid;gap:4px}' +
+    '.bra-pk-ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}' +
+    '.bra-pk-i{display:flex;align-items:center;gap:4px;min-height:40px;padding:2px 2px 2px 8px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--panel-2,transparent)}' +
+    '.bra-pk-i label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:36px}' +
+    '.bra-pk-i input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--accent,#3D7BE6)}' +
+    '.bra-pk-k{display:inline-flex;align-items:center;min-width:0;overflow:hidden}.bra-pk-k .bra-aw{max-width:100%}' +
+    '.bra-pk-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13px}' +
+    '.bra-pk-mv{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line,#ccc);background:var(--panel,transparent);color:var(--ink,inherit);cursor:pointer;padding:0}' +
+    '.bra-pk-mv[disabled]{opacity:.35;cursor:default}.bra-pk-mv:focus-visible,.bra-pk-b:focus-visible{outline:2px solid var(--accent,#3D7BE6);outline-offset:2px}' +
+    '.bra-pk-f{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}' +
+    '.bra-pk-b{font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid var(--line,#ccc);background:var(--panel-2,transparent);color:var(--ink,inherit);cursor:pointer}.bra-pk-b[disabled]{opacity:.5;cursor:default}' +
+    '.bra-pk-s{font-size:13px;color:var(--ink-2,#666)}';
   (document.head || document.documentElement).appendChild(css);
 
   // ---------------- #1 on the Miles board ----------------
@@ -662,11 +690,24 @@
       var u = Array.isArray(x[1]) ? x[1].filter(okUid).slice(0, MINI_IDS) : [];
       if (u.length) mini.push([x[0], u]);
     });
+    // miniAll: the same before the cap, so a player first in more than 3 games can pick which of them show (see "Picking
+    // which badges show" below). Absent before it: then only the capped list counts, as before.
+    var miniAll = [];
+    if (Array.isArray(o.miniAll)) o.miniAll.slice(0, MINI_GAMES).forEach(function (x) {
+      if (!Array.isArray(x) || typeof x[0] !== 'string' || !MINI_ID.test(x[0]) || miniAll.some(function (y) { return y[0] === x[0]; })) return;
+      var u = Array.isArray(x[1]) ? x[1].filter(okUid).slice(0, MINI_IDS) : [];
+      if (u.length) miniAll.push([x[0], u]);
+    });
+    // Everyone in the capped list is in the uncapped one too.
+    mini.forEach(function (x) {
+      var y = miniAll.filter(function (z) { return z[0] === x[0]; })[0];
+      if (!y) miniAll.push([x[0], x[1].slice()]); else x[1].forEach(function (u) { if (y[1].indexOf(u) < 0) y[1].push(u); });
+    });
     return { t: t, all: uidList(o.all), week: uidList(o.week), allTie: !!o.allTie, weekTie: !!o.weekTie,
       all2: uidList(o.all2), all3: uidList(o.all3), week2: uidList(o.week2), week3: uidList(o.week3), ace: ace, aceN: ace.length ? aceN : 0,
-      crack: crack, crackN: crack.length ? crackN : 0, mini: mini };
+      crack: crack, crackN: crack.length ? crackN : 0, mini: mini, miniAll: miniAll };
   }
-  function topsSig(o) { return o ? [o.all, o.week, o.all2, o.all3, o.week2, o.week3, o.ace, o.crack].map(function (a) { return a.join(); }).join('|') + '|' + (o.allTie ? 1 : 0) + (o.weekTie ? 1 : 0) + '|' + o.aceN + '|' + o.crackN + '|' + o.mini.map(function (x) { return x[0] + ':' + x[1].join(); }).join(';') : ''; }
+  function topsSig(o) { return o ? [o.all, o.week, o.all2, o.all3, o.week2, o.week3, o.ace, o.crack].map(function (a) { return a.join(); }).join('|') + '|' + (o.allTie ? 1 : 0) + (o.weekTie ? 1 : 0) + '|' + o.aceN + '|' + o.crackN + '|' + o.mini.map(function (x) { return x[0] + ':' + x[1].join(); }).join(';') + '|' + o.miniAll.map(function (x) { return x[0] + ':' + x[1].join(); }).join(';') : ''; }
   function liveTops() { return tops && Date.now() - tops.t < TOPS_KEEP ? tops : null; }
   function takeTops(c) {
     var was = topsSig(liveTops()); tops = c;
@@ -715,6 +756,236 @@
     var ids = idsOf(res); if (!ids.length) return [];
     return c.mini.filter(function (x) { return ids.some(function (u) { return x[1].indexOf(u) >= 0; }); }).map(function (x) { return x[0]; });
   }
+  // Every game a result's player is first in, before the 3-game cap (miniAll), in the boards' order. Takes a result or a uid.
+  function minisAllOf(res) {
+    var c = liveTops(); if (!c) return [];
+    var ids = idsOf(res); if (!ids.length) return [];
+    var list = c.miniAll && c.miniAll.length ? c.miniAll : c.mini;
+    return list.filter(function (x) { return ids.some(function (u) { return x[1].indexOf(u) >= 0; }); }).map(function (x) { return x[0]; });
+  }
+
+  // ---------------- Picking which badges show ----------------
+  // A player who holds awards or top-player shields can choose which of them show by their name, and in what order (the
+  // picker under You in the Online panel, picker() below). The tier pill and the Miles board's #1-#3 tags always show.
+  // Nobody who never opens the picker sees any change: no pick means the automatic choice (every award, then the first 3
+  // top-player shields in the boards' order). With a pick: the awards they ticked, in their order, then the shields they
+  // ticked, in their order, at most MINI_SHOW of them; a badge earned since the pick that it doesn't mention is added after
+  // those (in the automatic order) while there is room, and one they unticked stays hidden.
+  // The pick is only ever a filter: every viewer checks it against what the player holds now, worked out in the viewer's
+  // own browser (AWARDS above and the boards' answer, setTops), so nobody can show a badge they haven't earned, and a badge
+  // they lose stops showing even if their pick still names it.
+  // Saved in localStorage 'badges:v1' = { v: 1, uid: '<the account it is for>', s: [shown…], h: [hidden…] } or
+  // { v: 1, uid, auto: 1 } ("back to automatic"); account-nudge.js carries the key with the Google account. Items are
+  // 'a.<award kind>' or 'm.<board id>'. It travels to everyone in the player's leaderboard node as bp (stats.js and the
+  // Online panel write it, like the avatar's av): 'p1:<shown, comma-separated>/<hidden>' or 'p0' (automatic); no bp
+  // means automatic. Readers check its format (pickParse) and learn it (learnPick) whenever they read the node.
+  var MINI_SHOW = 3, PICK_KEY = 'badges:v1', PICK_MAX = 24;
+  var PICK_ITEM = /^(?:a\.[a-z0-9-]{1,30}|m\.[a-z0-9-]{1,30}(?::[a-z0-9-]{1,30})?)$/;
+  var picks = {};   // uid -> a checked pick ({ s, h }) learned from another player's node; nothing for automatic
+  function pickList(a, not) {
+    var out = [];
+    (Array.isArray(a) ? a : []).forEach(function (x) { if (typeof x === 'string' && PICK_ITEM.test(x) && out.indexOf(x) < 0 && (!not || not.indexOf(x) < 0) && out.length < PICK_MAX) out.push(x); });
+    return out;
+  }
+  // A bp code -> { s, h }, { auto: true } for 'p0', or null for anything else (missing or junk: nothing to say).
+  function pickParse(code) {
+    if (code === 'p0') return { auto: true };
+    if (typeof code !== 'string' || code.length > 1200) return null;
+    var m = /^p1:([a-z0-9.,:-]*)\/([a-z0-9.,:-]*)$/.exec(code); if (!m) return null;
+    var s = pickList(m[1] ? m[1].split(',') : []);
+    return { s: s, h: pickList(m[2] ? m[2].split(',') : [], s) };
+  }
+  function pickCode(p) { return !p ? '' : p.auto ? 'p0' : 'p1:' + p.s.join(',') + '/' + p.h.join(','); }
+  // This browser's own pick for a uid: { s, h }, { auto: true }, or null when it has none saved for that account.
+  function pickLocal(uid) {
+    var o = null; try { o = JSON.parse(localStorage.getItem(PICK_KEY) || 'null'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object' || o.v !== 1 || o.uid !== uid || !okUid(uid)) return null;
+    if (o.auto) return { auto: true };
+    var s = pickList(o.s); return { s: s, h: pickList(o.h, s) };
+  }
+  // The code this browser should publish as bp for its own uid ('' with nothing to say).
+  function pickMine(uid) { return pickCode(pickLocal(uid)); }
+  var pickT = 0;
+  function pickFire(uid, mine) {
+    clearTimeout(pickT);
+    pickT = setTimeout(function () {
+      try { document.dispatchEvent(new CustomEvent('backroom:miles', { detail: { uid: uid || '', pick: true } })); } catch (e) {}
+      if (mine) try { document.dispatchEvent(new CustomEvent('backroom:badges', { detail: { mine: true } })); } catch (e) {}
+    }, mine ? 0 : 60);
+  }
+  // Another player's bp, read from their node: a valid code is remembered (p0 forgets), anything else changes nothing.
+  function learnPick(uid, code) {
+    if (!okUid(uid)) return;
+    var p = pickParse(code); if (!p) return;
+    var was = pickCode(picks[uid] || null);
+    if (p.auto) delete picks[uid]; else picks[uid] = p;
+    if (pickCode(picks[uid] || null) !== was) pickFire(uid, false);
+  }
+  // The pick that applies to a result: this browser's own for its account, else the one its player published (any of
+  // the accounts the result stands for). null: automatic.
+  function pickOf(res) {
+    var ids = typeof res === 'string' ? [res] : res && res.uid ? [res.uid].concat(Array.isArray(res.ids) ? res.ids : []) : [];
+    for (var i = 0; i < ids.length; i++) {
+      var l = pickLocal(ids[i]); if (l) return l.auto ? null : l;
+      if (picks[ids[i]]) return picks[ids[i]];
+    }
+    return null;
+  }
+  // Everything a result's player holds that a pick can choose from, in the automatic order: { aw: [award kinds: given,
+  // then the Slipstream ace, then Top Cracker], mi: [board ids, every game they are first in], auto: [the shields shown
+  // without a pick, the capped list] }.
+  function heldOf(res) {
+    var aw = awardsOf(res).slice();
+    if (aceOf(res)) aw.push('slipstream');
+    if (crackerOf(res)) aw.push('shellcrackers');
+    var auto = minisOf(res), mi = auto.slice();
+    minisAllOf(res).forEach(function (id) { if (mi.indexOf(id) < 0) mi.push(id); });
+    return { aw: aw, mi: mi, auto: auto };
+  }
+  // What shows by a result's name: { aw: [award kinds], mi: [board ids] }, the pick applied to what they hold.
+  function applyPick(H, p) {
+    if (!p) return { aw: H.aw.slice(), mi: H.auto.slice(0, MINI_SHOW) };
+    var aw = [], mi = [];
+    p.s.forEach(function (x) {
+      var k = x.slice(2);
+      if (x[0] === 'a' && H.aw.indexOf(k) >= 0 && aw.indexOf(k) < 0) aw.push(k);
+      if (x[0] === 'm' && H.mi.indexOf(k) >= 0 && mi.indexOf(k) < 0 && mi.length < MINI_SHOW) mi.push(k);
+    });
+    // Badges the pick doesn't mention (earned since): after the picked ones, in the automatic order, while there is room.
+    function said(x) { return p.s.indexOf(x) >= 0 || p.h.indexOf(x) >= 0; }
+    H.aw.forEach(function (k) { if (!said('a.' + k) && aw.indexOf(k) < 0) aw.push(k); });
+    H.auto.concat(H.mi).forEach(function (k) { if (!said('m.' + k) && mi.indexOf(k) < 0 && mi.length < MINI_SHOW) mi.push(k); });
+    return { aw: aw, mi: mi };
+  }
+  function shownOf(res) { return applyPick(heldOf(res), pickOf(res)); }
+  // Save this browser's pick for its account (shown and hidden: lists of items), or go back to automatic (auto true).
+  function savePick(uid, p) {
+    if (!okUid(uid)) return false;
+    var o = p && p.auto ? { v: 1, uid: uid, auto: 1 } : { v: 1, uid: uid, s: pickList(p && p.s), h: pickList(p && p.h, pickList(p && p.s)) };
+    try { localStorage.setItem(PICK_KEY, JSON.stringify(o)); } catch (e) { return false; }
+    pickFire(uid, true);
+    return true;
+  }
+  // Another tab (or account-nudge.js restoring the account's save) changed the pick: redraw, and publish it.
+  window.addEventListener('storage', function (e) { if (e.key === PICK_KEY) pickFire('', true); });
+
+  // The picker: an element for the Online panel's You popover, listing every badge the player holds (awards, then
+  // top-player shields), each with a switch to show it and buttons to move it up or down, plus "Back to automatic". It
+  // keeps itself up to date (the boards' answer changing, another tab) and hides itself while the player holds nothing a
+  // pick could change. uidFn: a function giving the account (the panel's uid, which can change on sign-in).
+  function picker(uidFn) {
+    var box = document.createElement('div'), head = document.createElement('div'), lbl = document.createElement('span');
+    var note = document.createElement('p'), lists = document.createElement('div'), foot = document.createElement('div');
+    var reset = document.createElement('button'), stat = document.createElement('span');
+    box.className = 'bra-pk'; box.hidden = true;
+    head.className = 'bra-pk-h'; lbl.className = 'bra-pk-l'; lbl.id = 'bra-pk-l'; lbl.textContent = 'Badges by your name';
+    head.appendChild(lbl);
+    note.className = 'bra-pk-n';
+    lists.className = 'bra-pk-ls';
+    foot.className = 'bra-pk-f';
+    reset.type = 'button'; reset.className = 'bra-pk-b'; reset.textContent = 'Back to automatic';
+    stat.className = 'bra-pk-s'; stat.setAttribute('role', 'status'); stat.setAttribute('aria-live', 'polite');
+    foot.appendChild(reset); foot.appendChild(stat);
+    box.appendChild(head); box.appendChild(note); box.appendChild(lists); box.appendChild(foot);
+    box.setAttribute('role', 'group'); box.setAttribute('aria-labelledby', 'bra-pk-l');
+    var last = '', focusAfter = null;
+    function tr(en, n) { try { if (window.BackRoomLang && BackRoomLang.t) return BackRoomLang.t(en, { n: n }); } catch (e) {} return en.replace('{n}', n); }
+    // The order the picker lists them in: the pick's order (or the automatic one) for what shows, then the rest.
+    function state() {
+      var uid = uidFn && uidFn(); if (!okUid(uid)) return null;
+      var H = heldOf(uid), p = pickLocal(uid); if (p && p.auto) p = null;
+      if (!p && picks[uid]) p = picks[uid];
+      var sh = applyPick(H, p);
+      var aw = sh.aw.concat(H.aw.filter(function (k) { return sh.aw.indexOf(k) < 0; }));
+      var mi = sh.mi.concat(H.mi.filter(function (k) { return sh.mi.indexOf(k) < 0; }));
+      return { uid: uid, H: H, p: p, sh: sh, aw: aw, mi: mi };
+    }
+    function save(st, aw, mi, msg) {
+      var s = [], h = [];
+      aw.forEach(function (x) { (x.on ? s : h).push('a.' + x.k); });
+      mi.forEach(function (x) { (x.on ? s : h).push('m.' + x.k); });
+      savePick(st.uid, { s: s, h: h });
+      stat.textContent = msg || 'Saved';
+    }
+    function row(st, kind, list, i) {
+      var it = list[i], li = document.createElement('li'), lab = document.createElement('label'), cb = document.createElement('input');
+      var look = document.createElement('span'), nm = document.createElement('span'), up = document.createElement('button'), dn = document.createElement('button');
+      li.className = 'bra-pk-i'; cb.type = 'checkbox'; cb.checked = it.on;
+      look.className = 'bra-pk-k';
+      var name = kind === 'a' ? AWARD_KINDS[it.k].n : miniName(it.k);
+      look.appendChild(kind === 'a' ? awardTag(it.k) : miniTag(it.k, 20));
+      nm.className = 'bra-pk-nm'; nm.textContent = kind === 'a' ? '' : name; nm.setAttribute('data-noi18n', '');
+      lab.appendChild(cb); lab.appendChild(look); if (kind === 'm') lab.appendChild(nm);
+      cb.setAttribute('aria-label', tr('Show {n}', name));
+      up.type = dn.type = 'button'; up.className = dn.className = 'bra-pk-mv';
+      up.innerHTML = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 7.5L6 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      dn.innerHTML = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      up.setAttribute('aria-label', tr('Move {n} up', name)); dn.setAttribute('aria-label', tr('Move {n} down', name));
+      up.title = 'Move up'; dn.title = 'Move down';
+      up.disabled = i === 0; dn.disabled = i === list.length - 1;
+      var ids = 'bra-pk-' + kind + '-' + it.k;
+      cb.setAttribute('data-pk', ids + ':cb'); up.setAttribute('data-pk', ids + ':up'); dn.setAttribute('data-pk', ids + ':dn');
+      cb.addEventListener('change', function () {
+        var aw = st.aw.map(function (k) { return { k: k, on: st.sh.aw.indexOf(k) >= 0 }; }), mi = st.mi.map(function (k) { return { k: k, on: st.sh.mi.indexOf(k) >= 0 }; });
+        var l = kind === 'a' ? aw : mi; l[i].on = cb.checked;
+        if (kind === 'm' && cb.checked && mi.filter(function (x) { return x.on; }).length > MINI_SHOW) {
+          // Ticking a fourth shield: the last ticked one (other than this) makes room, so the row still shows 3.
+          for (var j = mi.length - 1; j >= 0; j--) if (j !== i && mi[j].on) { mi[j].on = false; break; }
+        }
+        focusAfter = ids + ':cb'; save(st, aw, mi);
+      });
+      function move(d) {
+        var aw = st.aw.map(function (k) { return { k: k, on: st.sh.aw.indexOf(k) >= 0 }; }), mi = st.mi.map(function (k) { return { k: k, on: st.sh.mi.indexOf(k) >= 0 }; });
+        var l = kind === 'a' ? aw : mi, j = i + d; if (j < 0 || j >= l.length) return;
+        var t = l[i]; l[i] = l[j]; l[j] = t;
+        // Moving a hidden shield above one that shows (with 3 showing) swaps which shows, so the order means what it says.
+        if (kind === 'm') { var on = 0; l.forEach(function (x) { if (x.on) on++; }); if (on > MINI_SHOW) for (var q = l.length - 1; q >= 0; q--) if (l[q].on && q !== j) { l[q].on = false; break; } }
+        var nb = j === 0 ? ':dn' : j === l.length - 1 ? ':up' : d < 0 ? ':up' : ':dn';
+        focusAfter = ids + nb; save(st, aw, mi);
+      }
+      up.addEventListener('click', function () { move(-1); });
+      dn.addEventListener('click', function () { move(1); });
+      li.appendChild(lab); li.appendChild(up); li.appendChild(dn);
+      return li;
+    }
+    function group(st, kind, title, keys, on) {
+      var g = document.createElement('div'), h = document.createElement('p'), ul = document.createElement('ul');
+      g.className = 'bra-pk-g'; h.className = 'bra-pk-gh'; h.textContent = title; ul.className = 'bra-pk-ul';
+      var list = keys.map(function (k) { return { k: k, on: on.indexOf(k) >= 0 }; });
+      list.forEach(function (x, i) { ul.appendChild(row(st, kind, list, i)); });
+      g.appendChild(h); g.appendChild(ul); lists.appendChild(g);
+    }
+    function draw() {
+      var st = state();
+      // Something to choose: two or more badges, or one that could be hidden. Nothing held: no picker.
+      var n = st ? st.aw.length + st.mi.length : 0;
+      var sig = st ? st.uid + '|' + st.aw.join() + '|' + st.mi.join() + '|' + st.sh.aw.join() + '|' + st.sh.mi.join() + '|' + (st.p ? 1 : 0) : '';
+      if (sig === last) return;
+      last = sig;
+      box.hidden = !n;
+      while (lists.firstChild) lists.removeChild(lists.firstChild);
+      if (!n) return;
+      note.textContent = st.mi.length > MINI_SHOW ? 'Choose which show by your name, and in what order. Up to ' + MINI_SHOW + ' top-player shields show at once.' : 'Choose which show by your name, and in what order.';
+      if (st.aw.length) group(st, 'a', 'Awards', st.aw, st.sh.aw);
+      if (st.mi.length) group(st, 'm', 'Top player in', st.mi, st.sh.mi);
+      reset.disabled = !st.p;
+      if (focusAfter) {
+        var f = box.querySelector('[data-pk="' + focusAfter + '"]'); focusAfter = null;
+        if (f) { if (f.disabled) f = f.parentNode.querySelector('.bra-pk-mv:not([disabled])') || f; try { f.focus({ preventScroll: true }); } catch (e) {} }
+      }
+    }
+    reset.addEventListener('click', function () {
+      var uid = uidFn && uidFn(); if (!okUid(uid)) return;
+      delete picks[uid];
+      savePick(uid, { auto: true }); stat.textContent = 'Back to automatic';
+      try { reset.focus({ preventScroll: true }); } catch (e) {}
+    });
+    document.addEventListener('backroom:miles', function () { draw(); });
+    box.refresh = function () { last = ''; wantTops(); draw(); };
+    box.refresh();
+    return box;
+  }
+
   function wantTops() {
     var now = Date.now();
     if ((tops && now - tops.t < TOPS_TTL) || now - topsAsked < TOPS_RETRY) return;
@@ -752,6 +1023,7 @@
         var v = s.val(), BA = window.BackRoomAvatar;
         if (BA && BA.learn && v && typeof v.av === 'string') { try { BA.learn(uid, v.av); } catch (e) {} }
         if (BA && BA.learnTile && v && typeof v.nt === 'string') { try { BA.learnTile(uid, v.nt); } catch (e) {} }   // and the colour of their name tile
+        if (v && typeof v.bp === 'string') learnPick(uid, v.bp);   // and which of their badges they chose to show
         return merged(b.db, uid, v, now).then(function (p) { return of(p || v, uid, now); }, function () { return of(v, uid, now); });
       });
     }); }).then(function (r) { return r; }, function () { return of(null, uid); }).then(function (r) {
@@ -836,6 +1108,7 @@
     });
     // Top player in a game: one line for the rule, then every game's shield (each with its tooltip), from the boards' own list.
     l = gSec(box, 'Top player in a game', 'Small shields, after everything else. One player can hold up to 3.');
+    box.lastChild.previousSibling.after(gEl('p', 'bra-g-n', 'Hold more badges than fit? Pick which ones show by your name, and in what order, under You at the top of the Online panel.'));
     var B = LB(), ids = [];
     try { ids = B && B.topBoards ? B.topBoards().map(function (b) { return b.id; }) : Object.keys(MINI); } catch (e) { ids = Object.keys(MINI); }
     gRow(l, [miniTag(ids[0] || 'stackfall')], 'Top player in a game', 'Earned: lead a game’s main board (its Elo, or its best score, time or streak) to earn its badge. It moves to whoever takes the lead. One player holds at most 3: someone first in more games holds the first 3 in the Leaderboards’ game order, and the others are held by nobody until someone else takes the lead.');
@@ -876,7 +1149,7 @@
   window.BackRoomMiles = { of: of, tierOf: tierOf, isOwner: isOwner, badge: badge, guide: guide, line: line, peek: peek, load: load, fmt: fmt, TIERS: TIERS, RULES: RULES, PATH: PATH, HOUR: HOUR,
     CAPTAIN: CAPTAIN, OWNERS: OWNERS.slice(), FOUNDER: FOUNDER, isFounder: isFounder, isVice: isVice, VICE_CAPTAIN: VICE_CAPTAIN, VICE_CAPTAINS: VICE_CAPTAINS.slice(), forget: function (uid) { if (uid) delete cache[uid]; else cache = {}; },
     setTops: setTops, topOf: topOf, needTops: needTops,
-    minisOf: minisOf, minisList: minisList, MINI: JSON.parse(JSON.stringify(MINI)), MINI_ANY: JSON.parse(JSON.stringify(MINI_ANY)), miniTag: miniTag,
+    minisOf: minisOf, minisAllOf: minisAllOf, minisList: minisList, heldOf: heldOf, shownOf: shownOf, picker: picker, pickMine: pickMine, pickParse: pickParse, learnPick: learnPick, savePick: savePick, MINI_SHOW: MINI_SHOW, MINI: JSON.parse(JSON.stringify(MINI)), MINI_ANY: JSON.parse(JSON.stringify(MINI_ANY)), miniTag: miniTag,
     awardsOf: awardsOf, aceOf: aceOf, ACE_MIN: ACE_MIN, crackerOf: crackerOf, CRACK_MIN: CRACK_MIN, AWARD_KINDS: JSON.parse(JSON.stringify(AWARD_KINDS)), AWARDS: JSON.parse(JSON.stringify(AWARDS)) };
   // Test hook for the automated checks; harmless in normal play. put: a result for a uid without a read.
   if (navigator.webdriver) window.__miles = { get tops() { return tops; }, get asked() { return topsAsked; }, get wanted() { return topsWanted; }, TOPS_KEY: TOPS_KEY, TOPS_TTL: TOPS_TTL, TOPS_KEEP: TOPS_KEEP,

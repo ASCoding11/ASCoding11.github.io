@@ -1,0 +1,495 @@
+list: cities_mexico
+# Curated answers for the list "cities_mexico" (bank file l-cities_mexico.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   348 | Name a city in Mexico
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_mexico prints them).
+# Then: node tools/curate.js check cities_mexico
+#
+# The crowd is mostly American: the capital, the beach resorts and the border towns come first. Many players have
+# family in Mexico, so the big inland cities (Leon, Durango, Zacatecas, Queretaro, Morelia) are said a fair amount
+# too, and the long tail is hometowns spread thinly over hundreds of towns (those stay at 90).
+
+[said]
+# What people actually say, most said first.
+mexico city
+cancun
+tijuana
+--- 3
+guadalajara
+cabo san lucas
+acapulco
+monterrey
+puerto vallarta
+ciudad juarez
+tulum
+--- 10
+# Cruise stops, the Riviera Maya, Cinco de Mayo, the border, and the cities families come from.
+cozumel
+playa del carmen
+puebla
+mazatlan
+veracruz
+merida
+ensenada
+mexicali
+leon
+durango
+guanajuato
+san miguel de allende
+culiacan
+rosarito
+nogales
+la paz
+zacatecas
+toluca
+matamoros
+nuevo laredo
+--- 30
+# Known, and said by a few: state capitals, big cities, more resorts, the ancient cities met at school, and the
+# boroughs of the capital that visitors remember.
+queretaro
+chichen itza
+morelia
+hermosillo
+reynosa
+zihuatanejo
+cuernavaca
+aguascalientes
+tampico
+san luis potosi
+tenochtitlan
+saltillo
+isla mujeres
+torreon
+ixtapa
+teotihuacan
+puerto escondido
+san jose del cabo
+puerto penasco
+tecate
+sayulita
+huatulco
+tequila
+manzanillo
+villahermosa
+xochimilco
+tuxtla gutierrez
+zapopan
+campeche
+chetumal
+tlaquepaque
+celaya
+irapuato
+tepic
+colima
+pachuca
+tlaxcala
+los mochis
+ciudad obregon
+guaymas
+piedras negras
+ciudad acuna
+coyoacan
+ciudad victoria
+chilpancingo
+tapachula
+coatzacoalcos
+uruapan
+ecatepec
+nezahualcoyotl
+monclova
+ciudad del carmen
+fresnillo
+salamanca
+valladolid
+todos santos
+loreto
+tepoztlan
+valle de bravo
+progreso
+san felipe
+agua prieta
+san luis rio colorado
+gomez palacio
+lazaro cardenas
+cordoba
+orizaba
+poza rica
+naucalpan
+holbox
+puerto morelos
+akumal
+nuevo vallarta
+tehuacan
+jerez
+zamora
+
+[lure]
+# The two "clever" picks: the food city everyone has just learnt to spell, and the one named like the dog.
+oaxaca
+chihuahua
+
+[gem]
+# Real places a few players in a hundred know, each with something to it: the silver town, the Maya city in the
+# jungle, the city the jalapeno is named after, the lake town of the Day of the Dead, the town with the giant
+# pyramid (and the hot sauce), the lagoon of seven colours, the highland town of Chiapas, and the port at the
+# centre of the crater left by the asteroid that ended the dinosaurs. (Tequila is a real town and counts, but a
+# drink is not what a school game should hold up as the find of the day.)
+taxco
+palenque
+xalapa
+patzcuaro
+cholula
+bacalar
+san cristobal de las casas
+chicxulub
+
+[deep]
+# Nothing: every hand-written answer of weight 3 or more is ranked above.
+
+[add]
+# Other names people type for answers the list has: short forms, nicknames, old names and usual slips.
+mexico city|ciudad de mexico|df|distrito federal|la ciudad de mexico
+tijuana|tj
+guadalajara|gdl
+monterrey|mty|monterey|monteray
+puerto vallarta|puerto vayarta|pv
+playa del carmen|playa
+ciudad juarez|paso del norte
+oaxaca|oaxaca de juarez|wahaca|oaxaka
+puebla|puebla de zaragoza|heroica puebla de zaragoza|puebla city
+veracruz|puerto de veracruz
+cozumel|isla cozumel|isla de cozumel|san miguel de cozumel
+isla mujeres|isla de mujeres
+rosarito|rosarito beach
+san miguel de allende|san miguel allende|san miguel
+zihuatanejo|zihua
+huatulco|bahias de huatulco|santa maria huatulco|santa cruz huatulco
+puerto penasco|penasco
+san luis potosi|slp|san luis
+chichen itza|chitzen itza|chichen itsa|chichen
+teotihuacan de arista|teotihuacan|san juan teotihuacan
+santo domingo tehuantepec|tehuantepec
+coatzacoalcos|puerto mexico
+alamo|alamo temapache|temapache
+xico|valle de chalco|valle de chalco solidaridad
+# The data has these three cities twice, once under their formal names: the second copy is dropped below and
+# its spellings are joined to the first, so both names score the same.
+queretaro|santiago de queretaro|ciudad queretaro|keretaro
+durango|victoria de durango|ciudad de durango
+nezahualcoyotl|ciudad nezahualcoyotl|cd neza|ciudad neza|cd nezahualcoyotl|ciudad netzahualcoyotl|netzahualcoyotl
+# Short names for towns the data lists only under their long official name.
+dolores hidalgo|dolores
+jerez de garcia salinas|jerez
+tixtla de guerrero|tixtla
+ciudad guzman|zapotlan el grande|zapotlan
+tamazula de gordiano|tamazula
+tecamac de felipe villanueva|tecamac
+san nicolas de los garza|san nicolas
+ciudad general escobedo|escobedo
+ciudad de huajuapan de leon|huajuapan|huajuapan de leon
+nochistlan de mejia|nochistlan
+asuncion nochixtlan|nochixtlan
+san martin texmelucan de labastida|texmelucan
+ciudad melchor muzquiz|muzquiz
+xicotepec de juarez|xicotepec
+tepatitlan de morelos|tepa
+jalostotitlan|jalos
+# Towns the data had folded into another town of a similar name; their spellings are dropped below and given back
+# here as answers of their own.
+San Pedro Garza García|san pedro garza garcia|garza garcia|san pedro
+San Pedro de las Colonias
+San Carlos|san carlos nuevo guaymas
+Ciudad Mante|mante|el mante
+Izúcar de Matamoros|izucar de matamoros|izucar|isukar de matamoros
+Matamoros de la Laguna
+San Andrés Tuxtla|san andres tuxtla|san andres tustla
+Santiago Tuxtla|santiago tuxtla
+Tekax|tecax
+Santa María del Tule|el tule|tule
+Progreso|puerto progreso
+# Real towns the data did not have. Beach and island places of the Caribbean coast and Yucatan:
+Tequila|santiago de tequila|tequilla
+Holbox|isla holbox
+Puerto Morelos
+Akumal
+Mahahual|majahual
+Puerto Aventuras
+Xcalak
+Celestún
+Río Lagartos
+Pisté
+Xpujil
+Chicxulub|chicxulub puerto|chicxulub pueblo
+Sisal
+Las Coloradas
+Sabancuy
+Isla Aguada
+# The Pacific coast and Baja California:
+Nuevo Vallarta|nuevo nayarit
+Punta Mita|punta de mita
+San Pancho
+Lo de Marcos
+Rincón de Guayabitos|guayabitos
+Barra de Navidad
+Melaque|san patricio melaque
+Troncones
+Mazunte
+Zipolite
+Puerto Ángel
+Puerto Chiapas
+Topolobampo
+Bahía de Kino|kino bay|bahia kino
+Mulegé
+San Ignacio
+El Pescadero
+Ciudad Insurgentes
+Puerto San Carlos
+Los Barriles
+San Quintín
+Puerto Nuevo
+Valle de Guadalupe
+Bahía de los Ángeles
+Los Algodones|algodones
+Mexcaltitán
+# The north and the border:
+Puerto Palomas|palomas|puerto palomas de villa
+Naco
+Ures
+Casas Grandes
+Creel
+Batopilas
+Urique
+Badiraguato
+Cosalá
+Concordia
+Mocorito
+Mapimí
+Nombre de Dios
+# Colonial and mountain towns of the centre, west and south:
+Real de Catorce
+Xilitla
+Aquismón
+Bernal|pena de bernal|san sebastian bernal
+Amealco|amealco de bonfil
+Pinal de Amoles
+Mineral de Pozos|pozos
+Huasca de Ocampo|huasca
+Mineral del Chico
+Ciudad Sahagún
+Juchipila
+Ojocaliente
+Teúl|teul de gonzalez ortega
+Sain Alto
+Moyahua|moyahua de estrada
+Apozol
+Monte Escobedo
+Mazapil
+Luis Moya
+Pinos
+Concepción del Oro
+Jerécuaro
+Mascota
+Talpa de Allende|talpa
+San Sebastián del Oeste
+Tapalpa
+Mazamitla
+Unión de Tula
+Villa Corona
+Comala
+Tzintzuntzan
+Tlalpujahua
+Angangueo
+Aguililla
+Tancítaro
+Malinalco
+Tonatico
+El Oro|el oro de hidalgo
+Ixtlahuaca
+Oaxtepec
+Cuetzalan|cuetzalan del progreso
+Zacapoaxtla
+Tlatlauquitepec
+Pahuatlán
+Tlayacapan
+Tequesquitengo
+Mitla|san pablo villa de mitla
+Teotitlán del Valle|teotitlan
+Ixtlán de Juárez
+Capulálpam de Méndez|capulalpam
+Guelatao|guelatao de juarez
+San Juan Chamula|chamula
+Zinacantán
+Boca del Río
+Tlacotalpan
+Tecolutla
+Naolinco
+La Antigua
+Carlos A. Carrillo|carlos a carrillo
+San Agustín Tlaxiaca|san agustin tlaxiaca
+# Ancient cities, now ruins, that a player who knows Mexico's history may name (Chichen Itza, Teotihuacan and
+# Tenochtitlan were already in):
+Monte Albán
+Uxmal
+El Tajín|tajin
+Cobá
+Calakmul
+Mayapán
+Ek Balam
+Yaxchilán
+Bonampak
+Xochicalco
+Tlatelolco
+Zempoala|cempoala
+Paquimé
+
+[drop]
+# Not towns: a prison, an industrial estate and housing estates that the data counted as places.
+centro de readaptacion social
+parque industrial ciudad mitras
+fraccionamiento real palmas
+real del valle fraccionamiento
+villas de la hacienda fraccionamiento
+fraccionamiento ciudad olmeca
+fraccionamiento geovillas los pinos
+fraccionamiento la trinidad
+conjunto habitacional villas del pedregal
+unidad habitacional jose maria morelos y pavon
+centro familiar la soledad
+villa del prado 2da seccion
+hacienda santa fe
+fuentes del valle
+jardines de la silla
+colonia del sol
+porticos de san antonio
+terrazas del valle
+lomas del sur
+mitras poniente
+la providencia siglo xxi
+ampliacion san mateo
+alborada jaltenco
+villa del campo
+lomas de san agustin
+paseos de san juan
+# The second copies of three cities (their names are joined to the first copies above).
+santiago de queretaro
+victoria de durango
+ciudad nezahualcoyotl
+# Names a player only types meaning somewhere else: the country Costa Rica and the US state (small Mexican towns
+# carry these names). Alamo stays: real towns are called Alamo (Veracruz) and Alamos (Sonora), both count under
+# Alamo since the game forgives plurals, so the one in Texas cannot be kept out without refusing them.
+costa rica
+nuevo mexico
+# Spellings that are not the town: states (Nayarit, Jalisco, Morelos, Hidalgo, the State of Mexico, and "Chiapa",
+# which let Chiapas through as a plural) and a twin town in Japan.
+tepic|nayarit
+mazatlan|edo de mex
+xalisco|jalisco
+villa vicente guerrero|morelos
+ciudad hidalgo|hidalgo
+chiapa de corzo|chiapa
+ciudad delicias|akitakata
+# Bare names that mean a famous city somewhere else (or a country) and were only a loose short form of a small
+# Mexican town: an American who types San Antonio, San Jose or Santa Ana is not thinking of Mexico, and Asuncion
+# and Santiago are capitals in South America. The towns still count under their own names.
+xonacatlan|san francisco
+san antonio la isla|san antonio
+ciudad de nanacamilpa|san jose
+san juan tezompa|san juan
+santa cruz xoxocotlan|santa cruz
+santo domingo tehuantepec|santo domingo
+contla|san bernardino
+santa maria xonacatepec|santa maria
+ciudad mendoza|santa rosa
+la canada|canada
+santa ana chiautempan|santa ana
+asuncion nochixtlan|asuncion
+tetla|santiago
+tetla|santjago
+tetla|villa de santiago
+# A housing area in Queretaro that let "Casablanca" through.
+casa blanca
+# Spellings that belong to a different town (each is given back as its own answer in [add]): Garza Garcia and San
+# Pedro de las Colonias were under San Pedro Pochutla, San Carlos under Benito Juarez, Mante under Juarez, Izucar
+# and the Coahuila Matamoros under Matamoros, the two Tuxtlas of Veracruz under Tuxtla Gutierrez, Tekax under
+# Obregon, El Tule under Tula, Progreso (the Yucatan port) under a town in Hidalgo, San Luis under San Luis Rio
+# Colorado (players mean San Luis Potosi), San Miguel under a village near Texcoco (players mean San Miguel de
+# Allende), and Nochistlan (Zacatecas) under Nochixtlan (Oaxaca).
+san pedro pochutla|san pedro
+san pedro pochutla|san pedro garza garcia
+san pedro pochutla|garza garcia
+san pedro pochutla|san pedro garza garkia
+san pedro pochutla|san pedro de las colonias
+benito juarez|san carlos
+ciudad juarez|ciudad mante
+ciudad juarez|el mante
+ciudad juarez|mante
+matamoros|izucar de matamoros
+matamoros|isukar de matamoros
+matamoros|izucar
+matamoros|matamoros de la laguna
+tuxtla gutierrez|santiago tuxtla
+tuxtla gutierrez|san andres tuxtla
+tuxtla gutierrez|san andres tustla
+tuxtla gutierrez|santjago tustla
+ciudad obregon|tecax
+ciudad obregon|opstina tekax
+tula de allende|el tule
+progreso de obregon|progreso
+san luis rio colorado|san luis
+san miguel coatlinchan|san miguel
+asuncion nochixtlan|nochistlan
+# Spellings that are other towns or nothing at all (San Agustin Tlaxiaca is in Hidalgo, not Tlaxcala; Carlos A.
+# Carrillo is in Veracruz), and bare surnames that let "Garcia", "Gutierrez", "Rodriguez", "Gomez" and "Reyes" count.
+san cristobal de las casas|san pedro de los banos
+san cristobal de las casas|carlos a carrillo
+san cristobal de las casas|karlos a karrilo
+san cristobal de las casas|san cristobal los banos
+tlaxcala|san agustin tlaxiaca
+tlaxcala|san agustin tlaksiaka
+tlaxcala|tlaxiaca
+playas del rosario|garcia
+tuxtla gutierrez|gutierrez
+juan rodriguez clara|rodriguez
+otumba de gomez farias|gomez
+villa de reyes|reyes
+# A first name and a number that let "Manuel" and "Treinta" count.
+estacion manuel|manuel
+santa rosa treinta|treinta
+
+[show]
+# Shorter, usual names for towns the data lists under their full official name.
+chichen itza|Chichén Itzá
+teotihuacan de arista|Teotihuacán
+heroica ciudad de juchitan de zaragoza|Juchitán
+tuxpam de rodriguez cano|Tuxpan
+heroica zitacuaro|Zitácuaro
+ciudad de huajuapan de leon|Huajuapan de León
+delegacion cuajimalpa de morelos|Cuajimalpa
+santa maria chimalhuacan|Chimalhuacán
+texcoco de mora|Texcoco
+poza rica de hidalgo|Poza Rica
+iguala de la independencia|Iguala
+chalco de diaz covarrubias|Chalco
+chicoloapan de juarez|Chicoloapan
+san francisco coacalco|Coacalco
+zamora michoacan|Zamora
+heroica caborca|Caborca
+ciudad de villa de alvarez|Villa de Álvarez
+ciudad de nanacamilpa|Nanacamilpa
+villa cuauhtemoc|Cuauhtémoc
+tula de allende|Tula
+santo domingo tehuantepec|Tehuantepec
+ciudad apodaca|Apodaca
+ciudad general escobedo|General Escobedo
+ciudad rio bravo|Río Bravo
+ciudad delicias|Delicias
+jerez de garcia salinas|Jerez
+tixtla de guerrero|Tixtla
+tecamac de felipe villanueva|Tecámac
+tamazula de gordiano|Tamazula
+nochistlan de mejia|Nochistlán
+asuncion nochixtlan|Nochixtlán
+san martin texmelucan de labastida|San Martín Texmelucan
+ciudad melchor muzquiz|Múzquiz
+tepatitlan de morelos|Tepatitlán

@@ -1,0 +1,21 @@
+prompt: 613 | Name something a referee or umpire might call
+# The list's only prompt. It has no filter; this file exists for its [drop]: three hand-written answers that are
+# not something an official calls. Everything else about the prompt (said order, lures, gems) is in l-refcalls.txt.
+
+[said]
+
+[lure]
+
+[gem]
+
+[deep]
+
+[add]
+
+[drop]
+# A defending team's tactic, not a call: the referee calls "offside", and that answer is on the list.
+offside trap
+# The line the video assistants draw on a replay, not a call.
+offside line
+# What a hockey penalty leads to (the team with more players is "on the power play"); the referee calls the penalty.
+power play

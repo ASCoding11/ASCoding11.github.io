@@ -1,0 +1,29 @@
+prompt: 129 | Name a tropical fruit
+# List "fruits". The filter is a closed set of 21 names, so this file lists all 21 and there is nothing deeper:
+# no gems, and the list's lures (dragon fruit, durian, starfruit, lychee, jackfruit) are plain said answers here.
+# A line must be one of the names the filter spells out ("dragon fruit", not "pitaya").
+
+[said]
+pineapple
+mango
+banana
+--- 3
+coconut
+papaya
+passion fruit
+kiwi
+guava
+dragon fruit
+lychee
+--- 10
+plantain
+starfruit
+jackfruit
+durian
+acai
+breadfruit
+rambutan
+mangosteen
+soursop
+cherimoya
+longan

@@ -1,0 +1,33 @@
+prompt: 614 | Name a way to score or win in a sport or game
+# The list's only prompt. It has no filter; this file exists for its [drop]: hand-written answers that are not a
+# way to score or to win. Everything else about the prompt (said order, lures, gems) is in l-scoringwords.txt.
+
+[said]
+
+[lure]
+
+[gem]
+
+[deep]
+
+[add]
+
+[drop]
+# Results and scores that are the opposite of scoring: a defeat, tennis's word for nothing (and its tied 40-all),
+# and a bowling ball that knocks down no pins.
+loss
+love
+deuce
+gutter ball
+# Plays that stop the other side scoring, or win the ball back, without scoring: they are stats, not scores.
+save
+rebound
+dig
+check
+# Things that are not a score or a win at all: one time round the track, a personal or world best (you can set
+# one and still lose), going up a level, and "good game", said after it is over.
+lap
+personal best
+world record
+level up
+gg

@@ -1,0 +1,420 @@
+list: landforms
+# Curated answers for the list "landforms" (bank file l-landforms.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   431 | Name a kind of landform (like a valley or a plateau)
+# A list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
+# Then: node tools/curate.js check landforms
+
+[said]
+# The school poster first (mountain, hill, the two in the question), then the shapes of the coast and the desert,
+# then the long run of words everybody knows but few type. Rivers and lakes are here because the list already
+# takes bays, gulfs and straits, and plenty of people file them under landforms too.
+mountain
+hill
+canyon
+--- 3
+island
+valley
+volcano
+plateau
+peninsula
+plain
+desert
+--- 10
+cliff
+delta
+glacier
+cave
+river
+beach
+lake
+dune
+basin
+ridge
+gorge
+bay
+cape
+tundra
+mountain range
+coast
+swamp
+crater
+ravine
+waterfall
+--- 30
+# Said, but by few (70).
+forest
+ocean
+peak
+prairie
+jungle
+bluff
+marsh
+foothills
+reef
+gulf
+rainforest
+savanna
+grassland
+wetland
+strait
+oasis
+shore
+hillside
+steppe
+iceberg
+sinkhole
+lagoon
+cavern
+sea
+continent
+badlands
+trench
+caldera
+geyser
+estuary
+salt flat
+meadow
+bog
+cove
+highland
+gully
+field
+stream
+hot spring
+ice cap
+lowland
+mound
+pass
+floodplain
+arch
+knoll
+moor
+sandbar
+gulch
+glen
+ice sheet
+woodland
+pond
+creek
+chasm
+rift valley
+fault
+hollow
+crevasse
+islet
+escarpment
+cay
+riverbank
+outback
+taiga
+dale
+grotto
+headland
+crag
+watershed
+abyss
+ledge
+pinnacle
+levee
+divide
+bush
+terrace
+outcrop
+permafrost
+pampas
+heath
+promontory
+bayou
+barrier island
+harbor
+inlet
+spring
+continental shelf
+ice shelf
+channel
+lava field
+riverbed
+scrubland
+cliffside
+rock formation
+seabed
+oxbow lake
+fold mountain
+
+[lure]
+# The geography-class words that feel like a find and are what every clever player types.
+isthmus
+butte
+archipelago
+fjord
+mesa
+atoll
+
+[gem]
+# Real, deep, and fun to land on: the desert's rock chimneys, the sandbar that ties an island to the shore, what
+# the ice left behind, the pillar the waves cut off a headland, and the flooded sinkhole a traveller brings home.
+# (Slot canyon is left out on purpose: it is a kind of canyon, a variety of a common answer.)
+hoodoo
+tombolo
+drumlin
+esker
+cirque
+arete
+cenote
+stack
+
+[deep]
+# Hand-written answers few players have heard of or would think to type (90).
+mesa top
+butte top
+tableland
+upland
+col
+saddle
+shoal
+spit
+dell
+fen
+wadi
+arroyo
+playa
+moraine
+kettle
+monadnock
+inselberg
+massif
+cordillera
+sierra
+karst
+scree
+tor
+fell
+pike
+seamount
+abyssal plain
+mid-ocean ridge
+volcanic cone
+boulder field
+overhang
+
+[add]
+# One more name for an answer the list has.
+mountain|mount|mtn
+hill|rolling hills
+hillside|mountainside|slope|hill slope|mountain slope
+peak|mountaintop|hilltop|mountain peak|peek
+ridge|ridgeline|crest|mountain ridge
+mountain range|mountain chain
+volcano|supervolcano|active volcano|dormant volcano|extinct volcano|volcanic mountain
+cliff|clif|precipice|rock face|cliff face|sea cliff|palisade|palisades|clifftop|cliff top
+escarpment|scarp|fault scarp
+valley|vale|v-shaped valley|mountain valley
+plain|flatland|plane
+floodplain|alluvial plain|bottomland
+# ("desert island" cannot be added here: the game strips the word island and reads it as desert. Same score, 30.)
+island|isle|deserted island|volcanic island|tropical island|coral island|continental island
+archipelago|island chain|chain of islands|island group
+reef|barrier reef|fringing reef
+shore|shoreline|lakeshore
+beach|strand|sandy beach|shingle beach|pebble beach
+headland|point
+sandbar|sandbank|bar
+spit|sand spit
+cave|sea cave|cave system
+arch|natural bridge|sea arch|rock arch|stone arch
+sinkhole|doline|swallow hole
+hollow|holler
+pass|gap|notch|defile|water gap|wind gap
+cirque|corrie|cwm
+pinnacle|spire|rock spire|needle|rock pillar|pillar
+knoll|hillock|hummock|knob
+hoodoo|fairy chimney|tent rock
+inselberg|bornhardt|kopje|koppie
+tableland|table mountain
+crater|impact crater|meteor crater|volcanic crater
+playa|dry lake|dry lake bed|lake bed|alkali flat
+dune|sand hill
+marsh|marshland|salt marsh|tidal marsh
+bog|mire|quagmire|peat bog|peatland|muskeg
+heath|heathland
+woodland|woods
+scrubland|shrubland|chaparral|scrub
+taiga|boreal forest
+watershed|drainage basin|catchment
+ravine|barranca
+arroyo|wash|dry wash
+lagoon|laguna
+estuary|firth
+bay|bight
+basin|ocean basin
+lava field|lava plain|lava flow|lava plateau|lava bed
+moraine|terminal moraine|lateral moraine|medial moraine|ground moraine
+kettle|kettle hole
+ice cap|polar ice cap|polar cap
+trench|deep sea trench|deep ocean trench|oceanic trench
+mid-ocean ridge|ocean ridge|oceanic ridge
+seamount|underwater mountain|undersea mountain|underwater volcano|submarine volcano
+karst|tower karst|karst tower
+outcrop|outcropping|rock outcrop
+hot spring|thermal spring
+plateau|plato|platue|high plateau|altiplano
+isthmus|ismus
+butte|bute
+mesa|messa
+atoll|atol
+cay|caye
+strait|straight
+glacier|valley glacier|alpine glacier|mountain glacier
+foothills|piedmont
+ledge|shelf|rock shelf|rock ledge
+terrace|marine terrace
+scree|talus|talus slope|scree slope
+volcanic cone|cone|spatter cone|tuff cone|ash cone
+fen|fenland
+swamp|swampland
+bush|bushland
+tundra|arctic tundra|alpine tundra
+coast|seaside|seacoast
+# A desert, however it is spelled: the pudding is the commonest slip of all, and no spell-checker catches it.
+desert|dessert|cold desert|polar desert
+barrier island|barrier beach
+# Water that shapes the land. The list already took bays, gulfs, straits and lagoons; these are the ones people
+# type just as readily, and the encyclopedias' lists of landforms have them too.
+river|braided river
+lake|salt lake|glacial lake|loch|lough|mere
+ocean
+sea
+waterfall|falls|cascade|cataract
+stream|brook
+creek|crick
+pond
+spring|natural spring
+inlet
+sound
+channel
+harbor|natural harbor
+bayou
+rapids|whitewater
+oxbow lake|oxbow|billabong
+tarn
+ribbon lake|finger lake
+river mouth|mouth|mouth of a river
+riverbed|river bed|streambed|creek bed|dry riverbed
+meander|river bend
+confluence
+tributary
+headwaters|headwater|river source
+plunge pool
+pothole
+# Landforms the list was missing, by where you find them. The big pieces first.
+continent
+subcontinent
+landmass
+rock formation|balanced rock|balancing rock
+monolith
+depression
+land bridge
+supercontinent
+# Mountains and rock. The textbook kinds of mountain are answers of their own, as the kinds of volcano are.
+fold mountain|folded mountain
+fault-block mountain|fault block mountain|block mountain
+arête
+horn|glacial horn|pyramidal peak
+cuesta
+hogback|hogback ridge
+spur|mountain spur|interlocking spurs|truncated spur
+dome|granite dome|rock dome|dome mountain
+nunatak
+tepui|tepuy
+couloir
+bench|benchland
+rock shelter|alcove
+rock fin|fin
+downs|downland
+flatiron
+rock glacier
+mushroom rock|pedestal rock|rock pedestal
+# Valleys and hollows
+dry valley
+slot canyon
+box canyon
+hanging valley
+glacial valley|u-shaped valley|glacial trough
+coulee
+draw
+combe|coombe|coomb
+strath
+swale
+cenote
+blue hole
+graben
+horst
+shield|continental shield|craton
+# Volcanoes and hot ground
+stratovolcano|composite volcano
+shield volcano
+lava dome
+lava tube|lava cave
+volcanic plug|volcanic neck|lava neck
+maar
+tuya
+fissure|fissure vent
+fumarole|steam vent
+mud volcano
+mud pot|mudpot
+# Plains, deserts and grass
+coastal plain
+alluvial fan
+peneplain
+bajada
+pediment
+yardang
+erg|sand sea|dune field|dune sea
+barchan|barchan dune|crescent dune
+star dune
+seif dune|linear dune|longitudinal dune
+desert pavement|reg
+hamada|hammada
+veld|veldt
+llanos|llano
+# The coast
+mudflat|tidal flat|tideflat
+mangrove swamp|mangrove|mangrove forest|mangroves
+slough
+blowhole
+ria
+skerry
+tidal island
+river island|eyot|ait
+wave-cut platform|shore platform|wave-cut bench
+sea stump|stump
+raised beach
+# Ice
+ice field
+snowfield
+ice cave|glacier cave
+ice floe|floe|pack ice|sea ice
+kame
+glacial erratic|erratic|erratic boulder
+outwash plain|sandur|outwash
+pingo
+roche moutonnée|sheepback
+crag and tail
+limestone pavement
+# The sea floor
+seabed|sea floor|ocean floor
+guyot|tablemount
+hydrothermal vent|deep-sea vent|black smoker
+island arc|volcanic arc
+submarine canyon|undersea canyon|underwater canyon
+continental slope
+continental rise
+
+[drop]
+# (nothing: every answer here was written by hand)
+
+[show]
+# The entry is filed as "canyonland"; "badlands" is the word people use.
+canyonland|badlands
+stack|Sea stack

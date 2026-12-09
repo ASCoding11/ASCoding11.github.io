@@ -1,0 +1,164 @@
+list: ligue1
+# Curated answers for the list "ligue1" (bank file l-ligue1.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   621 | Name a club that has played in France's Ligue 1
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ligue1 prints them).
+# Then: node tools/curate.js check ligue1
+#
+# A closed set: every club that has played in France's top division since it turned professional in 1932 (called
+# Division 1 until 2002, Ligue 1 since), as the hand-written list already reads it (Red Star, Cannes and Sedan last
+# played there under the old name). The crowd knows PSG by a long way, then Marseille, Lyon and Monaco; players who
+# do not follow French football guess the French cities they know, and nearly all of those had a club in the top
+# division (Nice, Bordeaux, Toulouse, Strasbourg, Cannes, Le Mans, Avignon). The old and small clubs stay in the
+# Abyss and the most fun of them are the gems.
+# Never in the top division, so left out: Creteil, Orleans, Dunkerque, Pau, Rodez, Annecy, Quevilly, Concarneau,
+# Chambly, Versailles, Beauvais, Calais, CA Bastia, and Red Star Belgrade (Serbia; typed "Red Star" counts for
+# the Paris club all the same).
+
+[said]
+# PSG first by a long way, then the two big Olympiques.
+psg
+marseille
+lyon
+--- 3
+# Monaco, then the clubs of the famous cities and the old champions.
+monaco
+lille
+nice
+bordeaux
+saint-etienne
+lens
+toulouse
+--- 10
+# The rest of the clubs in the league now and lately (the video games have them all), and the Corsican and
+# Breton clubs fans remember.
+rennes
+strasbourg
+nantes
+montpellier
+reims
+auxerre
+le havre
+lorient
+angers
+metz
+le mans
+troyes
+ajaccio
+bastia
+clermont
+caen
+guingamp
+nancy
+sochaux
+dijon
+--- 30
+# Said, but by fewer (70): top-division clubs of the last twenty-five years that fans remember.
+amiens
+nimes
+sedan
+valenciennes
+grenoble
+
+[lure]
+# The "clever" picks lots of players reach for: the other Paris club (in the league since 2025), the small Breton
+# club that made the Champions League in 2024, and the cult club from the Paris suburbs (also typed by players
+# thinking of Red Star Belgrade).
+paris fc
+brest
+red star
+
+[gem]
+# Real top-division clubs a few fans in a hundred remember, each with a story: the club where Zinedine Zidane and
+# Patrick Vieira started, the club of the mineral water town on Lake Geneva (2011-15), Paris's champions of 1936
+# (later Matra Racing), the port town that won the title in 1934 and 1939, the small town that won the League Cup
+# from the second division in 2000, the one-season club of 2010-11, and Corsica's third club (2015-16).
+cannes
+evian
+racing paris
+sete
+gueugnon
+arles-avignon
+gazelec ajaccio
+
+[deep]
+# None: every hand-written answer of weight 3 to 5 is on the said list.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# 1. More ways of writing the clubs the list has: the letters in front or after (AS, SC, RC, FCO, HSC), the full
+#    French name, the club's own short name (ESTAC, ASSE, Girondins) and the full name of the city.
+marseille|olympique marseille
+lyon|olympique lyon|olympique de lyon
+lille|lille osc|losc lille
+strasbourg|rc strasbourg|racing strasbourg|rc strasbourg alsace|racing club de strasbourg
+nantes|fc nantes atlantique|nantes atlantique
+montpellier|montpellier hsc|mhsc|montpellier herault
+saint-etienne|as saint-etienne|asse
+bordeaux|girondins|fc girondins de bordeaux
+lens|racing club de lens
+auxerre|aj auxerre
+le havre|le havre ac
+angers|sco angers|angers sco
+le mans|le mans uc|le mans uc 72
+troyes|estac|estac troyes|es troyes ac
+ajaccio|ac ajaccio
+bastia|sc bastia|sporting bastia|sporting club de bastia
+clermont|clermont-ferrand|clermont foot 63
+caen|sm caen|stade malherbe caen|stade malherbe
+guingamp|ea guingamp|en avant guingamp
+nancy|as nancy|as nancy-lorraine|asnl
+sochaux|sochaux-montbeliard|fc sochaux-montbeliard
+dijon|dijon fco
+amiens|amiens sc
+nimes|nimes olympique
+sedan|cs sedan|cs sedan ardennes|sedan ardennes
+grenoble|grenoble foot|grenoble foot 38
+cannes|as cannes
+evian|evian tg|evian thonon gaillard|thonon evian
+red star|red star paris|red star 93|red star fc 93
+brest|stade brestois 29
+#
+# 2. Clubs that played in the top division and were missing (with their seasons, so the next person can check
+#    them). The 1930s founders: Olympique Lillois (the first champions, later part of Lille), Excelsior Roubaix,
+#    Fives, Club Francais, CA Paris, Hyeres, Antibes, Ales and Mulhouse; Sete (champions 1934 and 1939), Racing
+#    Paris (champions 1936, and Matra Racing in the late 1980s), Rouen, Stade Francais (1940s to 1960s), CO
+#    Roubaix-Tourcoing (champions 1947). Later: Laval 1976-89, Tours in the early 1980s, Toulon 1983-93, Niort
+#    1987-88, Martigues 1993-96, Gueugnon 1995-96, Chateauroux 1997-98, Istres 2004-05, Boulogne 2009-10,
+#    Arles-Avignon 2010-11, Gazelec Ajaccio 2015-16.
+Gueugnon|fc gueugnon
+Istres|fc istres
+Arles-Avignon|ac arles-avignon|ac arles|arles|avignon
+Boulogne|us boulogne|boulogne-sur-mer
+Martigues|fc martigues
+Gazélec Ajaccio|gazelec|gfc ajaccio
+Laval|stade lavallois
+Tours|tours fc
+Toulon|sporting toulon|sc toulon|sporting toulon var
+Mulhouse|fc mulhouse
+Racing Paris|racing club de paris|racing club de france|matra racing|racing paris 1
+Rouen|fc rouen
+Châteauroux|la berrichonne|lb chateauroux|berrichonne de chateauroux
+Niort|chamois niortais
+Sète|fc sete
+Alès|olympique ales|olympique d'alès
+CO Roubaix-Tourcoing|roubaix-tourcoing
+Excelsior Roubaix|excelsior ac roubaix
+SC Fives|fives
+Olympique Lillois
+Antibes|fc antibes
+Stade Français
+CA Paris|club athletique de paris
+Club Français
+Hyères|hyeres fc
+
+[drop]
+# None: every answer is hand-written.
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+saint-etienne|Saint-Étienne
+nimes|Nîmes
+evian|Évian

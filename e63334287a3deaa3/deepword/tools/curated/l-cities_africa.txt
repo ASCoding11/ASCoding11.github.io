@@ -1,0 +1,387 @@
+list: cities_africa
+# Curated answers for the list "cities_africa" (bank file l-cities_africa.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   345 | Name a city in Africa
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_africa prints them).
+# Then: node tools/curate.js check cities_africa
+#
+# The crowd pictured here is mostly American, with some British and Commonwealth players. What they know of Africa
+# comes from school (Egypt, the capitals they had to learn), the news (Mogadishu, Benghazi, Tripoli, Kigali),
+# films and songs (Casablanca, Timbuktu), sport (the South African cities) and holidays (Marrakech, Sharm El Sheikh,
+# Zanzibar). Most African capitals are real finds for this crowd, so they are left off the said list on purpose.
+
+[said]
+# Cairo is far ahead of everything else; then the two South African cities everybody has heard of.
+cairo
+cape town
+johannesburg
+--- 3
+nairobi
+lagos
+casablanca
+marrakech
+alexandria
+addis ababa
+accra
+--- 10
+# Capitals from the news and from school, the rest of South Africa, and the places Egypt is famous for.
+tripoli
+kinshasa
+mogadishu
+dakar
+tunis
+algiers
+durban
+pretoria
+khartoum
+abuja
+giza
+dar es salaam
+kampala
+zanzibar
+luxor
+benghazi
+kigali
+rabat
+tangier
+harare
+--- 30
+# Known, but only said now and then: these still score 70, not 90.
+fez
+mombasa
+monrovia
+freetown
+djibouti
+luanda
+soweto
+port elizabeth
+maputo
+suez
+lusaka
+carthage
+aswan
+windhoek
+bamako
+sharm el sheikh
+abidjan
+bloemfontein
+brazzaville
+gaborone
+victoria falls
+stellenbosch
+kano
+entebbe
+ibadan
+arusha
+kumasi
+juba
+agadir
+port said
+asmara
+hurghada
+port harcourt
+livingstone
+oran
+bulawayo
+goma
+sousse
+kimberley
+
+[lure]
+# The three "nobody will say this" picks that a lot of people say: the byword for the middle of nowhere, and the
+# two capitals every quiz fan is proud of knowing.
+timbuktu
+ouagadougou
+antananarivo
+
+[gem]
+# Deep but gettable: capitals only a map lover remembers, two places travellers come home talking about, a
+# Second World War siege and a South African city known from cricket and the Comrades Marathon.
+nouakchott
+ndjamena
+yamoussoukro
+bujumbura
+lalibela
+chefchaouen
+tobruk
+pietermaritzburg
+
+[deep]
+# Nothing: every hand-written answer of weight 3 to 5 is ranked above or is a lure.
+
+[add]
+# --- other names for answers the list has ---
+# Short forms and nicknames people really use.
+johannesburg|jozi|joeys|jhb|johannesburgo
+port elizabeth|pe
+dar es salaam|dar
+victoria falls|vic falls
+casablanca|casa
+antananarivo|tana
+bloemfontein|bloem
+plettenberg bay|plett
+# The short forms South Africans write for their cities.
+cape town|cpt
+# French, Spanish and Afrikaans names (Spanish is common among American players).
+cape town|kaapstad|ciudad del cabo|le cap
+cairo|el cairo|le caire|kairo|fustat
+alexandria|alejandria|alexandrie
+algiers|alger|argel
+tunis|tunez
+khartoum|jartum|cartoum
+djibouti|jibuti|yibuti
+timbuktu|tombouctou|tombuctu
+# Old names, and new names for places better known by the old one.
+kinshasa|leopoldville
+kisangani|stanleyville
+harare|salisbury
+luxor|thebes
+annaba|hippo regius
+pretoria|tshwane|pta
+durban|ethekwini|dbn|durbs
+butare|huye
+grahamstown|makhanda
+antsiranana|diego suarez
+emalahleni|witbank
+louis trichardt|makhado
+queenstown|komani
+mafikeng|mmabatho
+# Segu is the old name of Segou (the data had it under Seguela: see [drop]).
+segou|segu
+# Spellings the data does not have.
+garoowe|garowe
+gaalkacyo|galkayo|galkacyo
+darnah|derna
+beau bassin rose hill|rose hill
+al khums|khoms|al khoms
+marsa matrouh|mersa matruh
+el kef|le kef
+al jawf|kufra
+djenne|jenne|jenne jeno
+yamoussoukro|yamasoukro|yamasukro|yamusukro
+nouakchott|nuakchot
+pietermaritzburg|pmb
+wad medani|wad madani
+al burayqah|brega
+siwa|siwa oasis
+# (City and country typed together, "Lagos Nigeria", need no line: the game reads them already.)
+# --- real answers the list is missing ---
+# Old cities that a history class or a museum trip teaches. Carthage is also a town today. The ones that are
+# only ruins now say so in the name they are shown under, so nobody takes Memphis for the one in Tennessee.
+Carthage
+Memphis (ancient Egypt)|Memphis
+Meroë (ancient city)|Meroe
+Amarna (ancient city)|Amarna|Akhetaten|Tell el-Amarna
+Leptis Magna (ancient city)|Leptis Magna|Lepcis Magna
+Cyrene (ancient city)|Cyrene
+Volubilis (ancient city)|Volubilis
+Koumbi Saleh (ancient city)|Koumbi Saleh|Kumbi Saleh
+Sijilmasa (ancient city)|Sijilmasa|Sijilmassa
+Tanis (ancient city)|Tanis
+Abydos (ancient Egypt)|Abydos
+Dougga (ancient city)|Dougga|Thugga
+Mapungubwe (ancient city)|Mapungubwe
+# Old trading towns that are still lived in.
+Timgad
+Kilwa|Kilwa Kisiwani|Kilwa Masoko
+Oualata|Walata
+Chinguetti
+Ouadane
+Kerma
+Djemila
+Zeila|Zeyla
+# The two Spanish cities on the African coast.
+Ceuta|Sebta
+Melilla
+# Island of Mozambique: the data called it "Mozambique", which let the country count as a city (see [drop]).
+Island of Mozambique|Mozambique Island|Ilha de Mocambique
+# Small towns people know from holidays, films and the news.
+Sidi Bou Said
+Matmata
+El Jem|El Djem
+Tabarka
+Dahab
+Marsa Alam
+El Gouna|Gouna
+Taba
+Nuweiba
+Farafra
+Sallum|Salum|Sollum
+Djanet
+Timimoun
+Ghat
+Nalut
+Tarfaya
+Bilma
+Rosso
+Espargos
+Sal Rei
+Santa Maria (Cape Verde)|Santa Maria
+Badagry
+Bonny
+Chibok
+Eket
+Oron
+Orlu
+Otukpo
+Gwagwalada
+Teshie
+Keta
+Navrongo
+Akosombo
+Aburi
+Mongomo
+Kodok|Fashoda
+Wadi Halfa
+Bentiu
+Torit
+Assab|Aseb
+Tadjoura
+Lamu|Lamu Town
+Watamu
+Diani Beach|Diani
+Kisoro
+Ujiji
+Nkhata Bay
+Kariba
+Kasane
+Ghanzi
+Lobatse
+Jwaneng
+Lüderitz|Luderitz
+Keetmanshoop
+Okahandja
+Grootfontein
+Ondangwa
+Siteki
+Piggs Peak|Pigg's Peak
+Hell-Ville|Andoany|Hellville
+Mahébourg|Mahebourg
+Grand Baie|Grand Bay
+Port Mathurin
+Saidia
+Tipaza|Tipasa
+Ras Lanuf
+El Quseir|Quseir
+# Two towns the data filed under Victoria, the capital of Seychelles (Limbe in Cameroon was called Victoria until
+# 1982): see [drop].
+Limbe
+Tongaat
+# South Africa: suburbs and townships that people name as places in their own right, and small towns on the
+# tourist routes.
+Sandton
+Khayelitsha
+Umlazi
+Mitchells Plain|Mitchell's Plain
+KwaMashu
+Katlehong
+Gugulethu|Guguletu
+Sharpeville
+Bellville
+Franschhoek|Franschoek
+Simon's Town|Simonstown
+Hout Bay
+Fish Hoek
+Swellendam
+Umhlanga|Umhlanga Rocks
+Ballito
+Port St Johns|Port Saint Johns
+Clarens
+Hoedspruit
+Tzaneen
+Secunda
+Kuruman
+Amanzimtoti|Toti
+Estcourt
+Eshowe
+White River
+Lephalale|Ellisras
+Montagu
+Bredasdorp
+Gansbaai
+Gordon's Bay|Gordons Bay
+Sabie
+Hazyview
+Graskop
+Colesberg
+Langebaan
+Durbanville
+Kempton Park
+Springs (South Africa)|Springs
+Springbok (South Africa)|Springbok
+
+[drop]
+# A country, a person and a city in India: each is a small place in the data, but typed here they are mistakes.
+mozambique
+mandela
+calcutta
+# Not towns: two refugee settlements and a housing estate.
+nakivale refugee camp
+rwamwanja refugee camp
+imara daima estate
+# Spellings that let a famous place somewhere else, or the continent itself, count as a city in Africa.
+parys|paris
+vacoas|phoenix
+soyo|san antonio
+mbanza kongo|san salvador
+mehdia daira de meghila|africa
+calumbo|columbo
+akbou|metz
+adama|nazareth
+guelma|calama
+lodja|loja
+# Odd spellings from the data through which a well-known place elsewhere was read as one of the said answers:
+# Ankara as Accra, Kansas and Kaunas as Kano, Aruba and Arosa as Arusha, Adare as Harare, Tacna and Talca as
+# Tangier; and "Jeju" counted as Yei.
+accra|akara
+kano|kanas
+arusha|arusa|aruso
+harare|arare
+tangier|tanca
+yei|jejus
+# Not a name for Cape Town.
+cape town|west side
+# Not for a school.
+le tampon|tampon
+# A country typed as a city (Benin City is never just "Benin" today), and spellings filed under the wrong town:
+# Durbanville is near Cape Town, not part of Durban; Formosa (Taiwan) is only the old Portuguese name of the bay;
+# Eastleigh is in Nairobi; Segu is Segou; Limbe and Tongaat are towns of their own (added back under [add]).
+benin city|benin
+durban|durbanville
+plettenberg bay|formosa
+orkney|eastleigh
+seguela|segu
+victoria|limbe|limbe cameroon|tongaat|itongaat|tongaat village
+
+[show]
+# Clumsy names from the data.
+mehdia daira de meghila|Mahdia
+bandundu province|Bandundu
+6th of october|6th of October City
+district of taher|Taher
+medina estates|Madina
+chilanga township|Chilanga
+pleebo city|Pleebo
+samara|Semera
+al burayqah|Brega
+ebute ikorodu|Ikorodu
+el geneina fort|El Geneina
+the new capital|New Administrative Capital
+victoria|Victoria (Seychelles)
+# Real African towns that share a name with a far more famous place: say where they are, so that a player who
+# types one sees why it counted.
+newcastle|Newcastle (South Africa)
+bethlehem|Bethlehem (South Africa)
+worcester|Worcester (South Africa)
+wellington|Wellington (South Africa)
+richmond|Richmond (South Africa)
+queenstown|Queenstown (South Africa)
+dundee|Dundee (South Africa)
+heidelberg|Heidelberg (South Africa)
+middelburg|Middelburg (South Africa)
+virginia|Virginia (South Africa)
+frankfort|Frankfort (South Africa)
+atlantis|Atlantis (South Africa)
+waterloo|Waterloo (Sierra Leone)
+orkney|Orkney (South Africa)
+jamestown|Jamestown (Saint Helena)

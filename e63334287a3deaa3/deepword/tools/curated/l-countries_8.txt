@@ -1,0 +1,62 @@
+list: countries_8
+# Curated answers for the list "countries_8" (bank file l-countries_8.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   373 | Name a country with exactly eight letters
+# A closed set: the 25 sovereign states whose usual English name has eight letters (Sri Lanka counts its letters,
+# not its space), plus Scotland and Aotearoa (see [add]). Players count the letters of the countries that come to
+# mind first, so the order is how soon a country comes to mind.
+# Then: node tools/curate.js check countries_8
+
+[said]
+# Holiday countries first; Scotland is a country and one of the first eight-letter names a British or American
+# player thinks of.
+thailand
+portugal
+scotland
+--- 3
+colombia
+pakistan
+malaysia
+ethiopia
+honduras
+zimbabwe
+cambodia
+--- 10
+mongolia
+bulgaria
+tanzania
+sri lanka
+paraguay
+maldives
+slovakia
+slovenia
+cameroon
+botswana
+barbados
+# Djibouti is the name people love to say, but it is hard to spell and few count it here.
+djibouti
+
+[gem]
+# The deep end of the set: Kiribati (said "Kiribas"), Eswatini (Swaziland's name since 2018) and Suriname, the
+# smallest country in South America.
+kiribati
+eswatini
+suriname
+
+[deep]
+# Nothing to write here: Dominica (weight 1, and mixed up with the Dominican Republic) and Aotearoa from [add] are
+# deep already because no said line names them. With the three gems that is 5 of 27, about a fifth of the set.
+
+[add]
+# Scotland is a country (one of the four of the United Kingdom) and the main list counts England, so it counts here.
+Scotland
+# Aotearoa is the Maori name of New Zealand, used in English there by the government, the press and on passports.
+Aotearoa|aoteroa
+# One more spelling: Djibouti by ear.
+djibouti|jibouti|jibuti
+# Deep answers are only matched exactly (the game never guesses its way to a deep answer), so the slips people
+# make in these go in by hand. Surinam is the older English spelling of Suriname.
+eswatini|eswatani|eswatine|eswantini
+suriname|surinam|surinaam
+dominica|dominca
+kiribati|kiribatti|kirabiti

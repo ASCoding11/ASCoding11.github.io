@@ -1,0 +1,139 @@
+list: flag_stars
+# Curated answers for the list "flag_stars" (bank file l-flag_stars.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   366 | Name a country with a star on its flag
+# A closed set: every sovereign country whose national flag shows at least one star, 69 with the five added
+# below. Suns do not count (Argentina, Uruguay, Japan, Taiwan, Nepal, Kazakhstan, Namibia), nor do flags that
+# lost their stars (Iraq, Egypt, Yemen) or places the game files under territories (Puerto Rico, Aruba, the
+# Cook Islands, Hong Kong). Bolivia and Costa Rica are left out as doubtful: their stars are only in the coat of
+# arms of the state flag, and the plain flag most people know has none.
+# Then: node tools/curate.js check flag_stars
+
+[said]
+# The Stars and Stripes is most people's whole answer. Then the five yellow stars on red, and the flag that is
+# nothing but a star.
+united states
+china
+israel
+--- 3
+# Flags people can picture: the Southern Cross pair, the crescent-and-star, the single star of Vietnam, Cuba and
+# North Korea, and the starry globe of Brazil.
+australia
+turkey
+vietnam
+cuba
+north korea
+brazil
+new zealand
+--- 10
+# Known to anyone who has looked at flags for a while: the Texas lookalike, more crescents, the lone stars of
+# Africa, and the American lookalike with one star.
+chile
+pakistan
+somalia
+ghana
+morocco
+philippines
+venezuela
+panama
+singapore
+malaysia
+liberia
+honduras
+syria
+senegal
+cameroon
+jordan
+ethiopia
+algeria
+tunisia
+libya
+--- 30
+# Countries people have heard of, whose star only flag fans remember.
+myanmar
+samoa
+bosnia and herzegovina
+papua new guinea
+kosovo
+congo
+mozambique
+togo
+zimbabwe
+east timor
+south sudan
+azerbaijan
+angola
+suriname
+uzbekistan
+burkina faso
+cape verde
+djibouti
+solomon islands
+grenada
+mauritania
+turkmenistan
+guinea bissau
+tajikistan
+
+[lure]
+# None: a closed set, so the clever picks (Somalia, Ghana, Liberia) sit where they really fall above.
+
+[gem]
+# Three flags that are a pleasure to remember: three gold stars over a white mountain, nine stars laid out
+# like the country's nine islands, and three red stars in a white circle.
+slovenia
+tuvalu
+burundi
+
+[deep]
+# Nothing to write: the other seldom-said answers are weight 2 or added below, so they are deep (90) without a
+# line. They are the small island states few people could place (Nauru, the Marshall Islands, Micronesia,
+# Comoros, Sao Tome and Principe, Dominica, Saint Kitts and Nevis), the Central African Republic, and the four
+# added flags whose star is a small part of a coat of arms (Equatorial Guinea, Paraguay, Croatia, Moldova).
+# The Central African Republic is kept off the said list for a second reason: on it, the game's typo rule would
+# read "Central America" as that country.
+
+[add]
+# Five flags the list was missing. Slovenia: three six-pointed stars above the mountain in its arms. Equatorial
+# Guinea: six stars over the tree. Paraguay: the gold star at the centre of the front of the flag. Croatia and
+# Moldova: small stars inside the coat of arms every one of their flags carries.
+Slovenia|slovenija|slovinia
+Equatorial Guinea|eq guinea|equitorial guinea|equatorial guinee|guinea ecuatorial
+Paraguay|paraguy|paraguai|paraguey
+Croatia|hrvatska|croacia
+Moldova|moldavia|republic of moldova
+# Nicknames, short forms and the names countries call themselves.
+united states|states|us of a|u s of a|murica|merica|estados unidos
+china|mainland china
+australia|oz|aus|down under|commonwealth of australia
+new zealand|aotearoa|n zealand
+israel|state of israel
+turkey|republic of turkey
+pakistan|islamic republic of pakistan
+east timor|e timor|timor este
+north korea|democratic peoples republic of korea
+morocco|maroc
+bosnia and herzegovina|bih
+papua new guinea|new guinea
+cape verde|cape verde islands
+# (Not "Zaire": the flag of that name had no star.)
+congo|congo drc|dem rep of congo|dem rep congo
+# (No "S Sudan" for South Sudan: the game would then read a mistyped "Sudan", whose flag has no star, as South
+# Sudan.)
+# Deep answers get no typo help from the game, so the slips people make are written out.
+tuvalu|tuvalo|tovalu|tuvulu
+burundi|burindi|barundi|burundy|burandi
+nauru|naru|nauro
+marshall islands|marshalls|marshal islands|marshal island
+micronesia|micronisia|mikronesia
+comoros|comoro islands|comoros islands|comores|komoros|comorros|camoros
+sao tome and principe|sao tome e principe|sao tome principe|san tome and principe|sao tome and principe islands
+dominica|commonwealth of dominica
+saint kitts and nevis|st kitts nevis|st kits|saint kits|st kits and nevis|saint kits and nevis|kitts and nevis
+central african republic|central african rep
+
+[drop]
+
+[show]
+# Only the big Congo flies a star (the Republic of the Congo's flag has none); show it by its own name.
+congo|DR Congo

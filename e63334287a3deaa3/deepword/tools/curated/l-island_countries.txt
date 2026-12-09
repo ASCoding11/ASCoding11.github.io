@@ -1,0 +1,190 @@
+list: island_countries
+# Curated answers for the list "island_countries" (bank file l-island_countries.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   351 | Name a country that is an island or a group of islands
+# One answer per line, in any spelling the list accepts (node tools/curate.js show island_countries prints them).
+# Then: node tools/curate.js check island_countries
+#
+# A closed set of 48, all hand-written, so the order is the whole job. Territories stay out, as in the game's
+# other country lists (Greenland, Puerto Rico, Hawaii, the Cook Islands and Niue are answers to the territories
+# question instead).
+
+[said]
+# The island nation everybody thinks of, then the two big Caribbean ones.
+japan
+jamaica
+cuba
+--- 3
+# Big and famous: the island with "ice" in its name, the island of the cartoon films, and the rest. Australia and
+# Britain are said less than their fame suggests, because people stop to wonder whether a continent or a kingdom
+# counts.
+iceland
+madagascar
+philippines
+united kingdom
+new zealand
+australia
+ireland
+--- 10
+# The big archipelago, holiday islands, and well-known countries that a player has to remember are islands.
+indonesia
+bahamas
+haiti
+fiji
+sri lanka
+dominican republic
+taiwan
+singapore
+maldives
+malta
+cyprus
+barbados
+trinidad and tobago
+papua new guinea
+samoa
+tonga
+seychelles
+mauritius
+saint lucia
+antigua and barbuda
+--- 30
+# Known mostly to people who like maps, who are also the people hunting for a rare answer here.
+vanuatu
+palau
+kiribati
+solomon islands
+grenada
+marshall islands
+micronesia
+
+[lure]
+# The two tiny Pacific states that every quiz fan produces as "the one nobody knows".
+tuvalu
+nauru
+
+[gem]
+# Three that almost nobody says: the islands between Mozambique and Madagascar, the two islands on the Equator
+# off West Africa, and the Gulf kingdom that few remember is an island at all.
+comoros
+sao tome and principe
+bahrain
+
+[deep]
+# No lines needed: the six answers left out of every section above are weight 2, so they are deep (90) as they
+# stand. They are the ones genuinely rarely said here: Saint Vincent and the Grenadines and Saint Kitts and Nevis
+# (the two long Caribbean names), Dominica (mistaken for the Dominican Republic), and three that do not come to
+# mind as islands: Brunei (a corner of Borneo), East Timor (half of Timor) and Cape Verde (far out in the
+# Atlantic). With the three gems that is 9 of the 48.
+
+[add]
+# Other names people type. No new answers: the set is complete.
+united kingdom|gb|united kingdom of great britain and northern ireland
+sri lanka|ceylon
+taiwan|formosa|chinese taipei|roc
+japan|nippon|nihon
+new zealand|aotearoa
+australia|oz
+philippines|philippine islands|filipinas|pilipinas
+fiji|fiji islands
+palau|belau
+vanuatu|new hebrides
+marshall islands|marshalls
+papua new guinea|new guinea
+dominican republic|dr
+bahamas|bahama islands
+haiti|hati|hayti
+singapore|singapura|singapur
+seychelles|seychelle islands|seychelles islands
+comoros|comoro islands|comores
+cape verde|cape verde islands
+kiribati|kiribas
+ireland|irish republic
+saint kitts and nevis|st christopher and nevis
+tuvalu|ellice islands
+# The smaller island of a two-island country, old and colonial names, a few slips that the game does not guess, and
+# the official long names.
+trinidad and tobago|tobago|republic of trinidad and tobago
+antigua and barbuda|barbuda
+saint kitts and nevis|nevis
+saint vincent and the grenadines|grenadines|the grenadines
+sao tome and principe|principe
+madagascar|malagasy republic
+kiribati|gilbert islands|republic of kiribati
+nauru|pleasant island|republic of nauru
+tonga|friendly islands|kingdom of tonga
+fiji|fidji|republic of fiji
+tuvalu|tuvula
+cape verde|cape verdi|republic of cabo verde
+cyprus|republic of cyprus
+philippines|republic of the philippines
+indonesia|republic of indonesia
+bahrain|kingdom of bahrain
+singapore|republic of singapore
+malta|republic of malta
+cuba|republic of cuba
+haiti|republic of haiti
+comoros|union of the comoros
+dominica|commonwealth of dominica
+east timor|democratic republic of timor leste
+samoa|independent state of samoa
+palau|republic of palau
+vanuatu|republic of vanuatu
+mauritius|republic of mauritius
+seychelles|republic of seychelles
+bahamas|commonwealth of the bahamas
+maldives|republic of maldives
+australia|commonwealth of australia
+marshall islands|republic of the marshall islands
+
+[drop]
+
+[show]
+# The hand-written names are all lower case; each country is shown with its capitals.
+japan|Japan
+united kingdom|United Kingdom
+australia|Australia
+new zealand|New Zealand
+iceland|Iceland
+ireland|Ireland
+cuba|Cuba
+jamaica|Jamaica
+madagascar|Madagascar
+philippines|Philippines
+indonesia|Indonesia
+sri lanka|Sri Lanka
+fiji|Fiji
+bahamas|Bahamas
+singapore|Singapore
+taiwan|Taiwan
+maldives|Maldives
+malta|Malta
+cyprus|Cyprus
+haiti|Haiti
+dominican republic|Dominican Republic
+barbados|Barbados
+trinidad and tobago|Trinidad and Tobago
+papua new guinea|Papua New Guinea
+samoa|Samoa
+tonga|Tonga
+seychelles|Seychelles
+mauritius|Mauritius
+bahrain|Bahrain
+antigua and barbuda|Antigua and Barbuda
+brunei|Brunei
+cape verde|Cape Verde
+comoros|Comoros
+dominica|Dominica
+east timor|East Timor
+grenada|Grenada
+kiribati|Kiribati
+marshall islands|Marshall Islands
+micronesia|Micronesia
+nauru|Nauru
+palau|Palau
+saint kitts and nevis|Saint Kitts and Nevis
+saint lucia|Saint Lucia
+saint vincent and the grenadines|Saint Vincent and the Grenadines
+sao tome and principe|São Tomé and Príncipe
+solomon islands|Solomon Islands
+tuvalu|Tuvalu
+vanuatu|Vanuatu

@@ -6,8 +6,9 @@
 /* PREVIEW GATE. While IV_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
    preview flag (sessionStorage or localStorage 'ironveil:preview' = '1', set by the "Midnight Ops (preview)" button on
    the admin page). Without the flag the page shows "Not available yet" and loads none of the game's scripts. Set it
-   to false to open the game to everyone. This is page-only gating, like the site's other hidden features: anyone who
-   reads the source can set the flag. It is not security. */
+   to false to open the game to everyone (the play-time counting below then loads too). It was open for an hour on
+   7 December 2026 and went back to preview for a last play-through. This is page-only gating, like the site's other
+   hidden features: anyone who reads the source can set the flag. It is not security. */
 window.IV_PREVIEW = true;
 (function () {
   if (!window.IV_PREVIEW) return;
@@ -62,6 +63,9 @@ body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
 .h-obj span{display:flex;align-items:center;gap:6px;font-family:var(--f-type);font-size:11px;letter-spacing:.14em;color:var(--dim);margin-top:4px}
 .h-obj i{display:inline-block;width:9px;height:9px;border:1px solid var(--ink);opacity:.8}.h-obj i.on{background:var(--brass);border-color:var(--brass)}
 .h-clock{position:absolute;left:var(--gl);top:calc(var(--gt) + 92px);font-family:var(--f-stencil);font-weight:800;font-size:20px;letter-spacing:.08em;color:var(--danger);opacity:0;transition:opacity .3s}.h-clock.on{opacity:1}
+.h-esc{position:absolute;left:var(--gl);top:calc(var(--gt) + 92px);width:min(190px,34vw);opacity:0;transition:opacity .4s;text-shadow:var(--shadow)}.h-esc.on{opacity:1}
+.h-esc small{font-family:var(--f-type);font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.h-esc u{display:block;height:5px;background:var(--faint);margin-top:4px}.h-esc u s{display:block;height:100%;width:100%;background:var(--ink);transition:width .15s,background .15s}.h-esc.low u s{background:var(--danger)}.h-esc.hit u s{background:var(--brass-hot)}
 .h-obj.flash b{animation:objf .9s ease}
 @keyframes objf{0%{color:var(--brass-hot);transform:translateX(6px)}100%{color:var(--ink);transform:none}}
 #compass{position:absolute;left:50%;top:var(--gt);transform:translateX(-50%);width:min(420px,44vw);height:58px}
@@ -79,6 +83,20 @@ body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
 #ads u{position:absolute;left:-14px;top:-7px;width:28px;height:19px;border:2px solid rgba(236,228,206,.85);border-top:0;border-radius:0 0 11px 11px;box-shadow:0 2px 0 -1px rgba(0,0,0,.5),inset 0 -1px 0 rgba(0,0,0,.35)}
 #ads u::before,#ads u::after{content:'';position:absolute;top:-1px;width:6px;height:2px;background:rgba(236,228,206,.85)}#ads u::before{left:-7px}#ads u::after{right:-7px}
 #ads i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#ffd36b;box-shadow:0 0 0 1.5px rgba(0,0,0,.75),0 0 7px rgba(255,190,80,.85)}
+/* the sniper's scope: a black mask round the lens, the edge of the lens darkened, a fine cross with heavy bars from the
+   sides and a pointed post from below whose tip is the aim; under it, how to hold your breath and how much is left */
+#scope{position:absolute;inset:0;pointer-events:none;opacity:0;overflow:hidden}
+#scope .sc-l{position:absolute;left:50%;top:50%;width:94vmin;height:94vmin;margin:-47vmin 0 0 -47vmin;border-radius:50%;overflow:hidden;box-shadow:0 0 0 100vmax #000,inset 0 0 5vmin 1.4vmin rgba(0,0,0,.9),inset 0 0 1vmin .3vmin #000;background:radial-gradient(circle,rgba(0,0,0,0) 60%,rgba(8,12,18,.2) 86%,rgba(0,0,0,.5) 100%)}
+#scope .sc-l i{position:absolute;background:#040404}
+#scope .sc-h{left:0;right:0;top:50%;height:1.5px;margin-top:-.75px}
+#scope .sc-hl,#scope .sc-hr{top:50%;height:7px;margin-top:-3.5px;width:31%}#scope .sc-hl{left:0}#scope .sc-hr{right:0}
+#scope .sc-v{left:50%;top:0;width:1.5px;margin-left:-.75px;height:50%}
+#scope .sc-post{left:50%;bottom:0;width:7px;margin-left:-3.5px;height:50%;clip-path:polygon(0 2.6%,50% 0,100% 2.6%,100% 100%,0 100%)}
+#scope .sc-hint{position:absolute;left:50%;bottom:calc(var(--gb) + 30px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(228,220,198,.78);text-shadow:0 1px 2px #000;white-space:nowrap;transition:opacity .2s}
+#scope .sc-br{position:absolute;left:50%;bottom:calc(var(--gb) + 18px);width:132px;height:3px;margin-left:-66px;background:rgba(228,220,198,.16)}
+#scope .sc-br s{display:block;height:100%;width:100%;background:rgba(228,220,198,.78);transform-origin:left center}#scope .sc-br.gasp s{background:#c0503a}
+body.touch #scope .sc-hint{bottom:auto;top:calc(var(--gt) + 84px);font-size:11px}body.touch #scope .sc-br{bottom:auto;top:calc(var(--gt) + 104px)}
+@media (orientation:portrait){body.touch #scope .sc-hint{top:calc(var(--gt) + 112px)}body.touch #scope .sc-br{top:calc(var(--gt) + 132px)}}
 #hitm{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;opacity:0}
 #hitm::before,#hitm::after{content:'';position:absolute;left:12px;top:0;width:2px;height:26px;background:linear-gradient(var(--ink) 0 32%,transparent 32% 68%,var(--ink) 68%)}
 #hitm::before{transform:rotate(45deg)}#hitm::after{transform:rotate(-45deg)}
@@ -95,6 +113,11 @@ body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
 .h-prompt u{display:block;width:160px;height:3px;background:var(--faint)}.h-prompt u s{display:block;height:100%;width:0;background:var(--brass)}
 .h-msg{position:absolute;left:50%;top:70%;transform:translateX(-50%);font-family:var(--f-ui);font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;opacity:0;white-space:nowrap}
 .h-msg.on{animation:msg 2.6s ease forwards}
+#h-hint{position:absolute;left:var(--gl);top:40%;max-width:min(420px,44vw);padding:8px 14px 9px 12px;background:rgba(9,11,13,.5);border-left:2px solid var(--brass);display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:7px 12px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
+#h-hint.on{opacity:1;transform:none}
+#h-hint b{display:flex;gap:4px;font-weight:400}#h-hint kbd{font-family:var(--f-type);font-size:14px;border:1px solid var(--ink);padding:1px 7px 0;background:var(--plate);white-space:nowrap}
+#h-hint span,#h-hint p{font-family:var(--f-ui);font-weight:600;font-size:16px;letter-spacing:.06em;line-height:1.25;margin:0}
+#h-hint .tx{grid-column:1/-1;font-family:var(--f-type);font-weight:400;font-size:14px;letter-spacing:.02em;line-height:1.35}#h-hint span~.tx{color:var(--dim)}
 @keyframes msg{0%{opacity:0;transform:translate(-50%,6px)}10%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
 .h-fuse{position:absolute;left:50%;top:14%;transform:translateX(-50%);font-family:var(--f-stencil);font-weight:800;font-size:28px;letter-spacing:.1em;color:var(--brass-hot);opacity:0}
 .h-fuse.on{opacity:1}
@@ -145,9 +168,11 @@ body.touch #touch.on{display:block}
 #t-pause{right:var(--gr);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:16px}
 #t-swap{right:var(--gr);top:calc(var(--gt) + 50px);width:104px;height:48px;border-radius:6px;border-color:transparent;background:none;font-size:0}
 #t-map{right:calc(var(--gr) + 50px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.04em}
+#t-steady{left:calc(var(--gl) + 18px);bottom:calc(var(--gb) + 168px);width:72px;height:72px;display:none;border-color:var(--brass);color:var(--brass)}#t-steady.show{display:block}
 body.touch .h-ammo{bottom:auto;top:calc(var(--gt) + 50px)}body.touch .h-ammo b{font-size:34px}body.touch .h-ammo .pips{display:none}
 body.touch .h-hp{bottom:auto;top:calc(var(--gt) + 64px)}body.touch #radio{bottom:auto;top:calc(var(--gt) + 110px)}
 body.touch .h-prompt kbd{display:none}
+body.touch #h-hint{left:50%;top:calc(var(--gt) + 110px);transform:translateX(-50%);display:block;max-width:none;width:min(560px,76vw);text-align:center;border-left:0;border-top:2px solid var(--brass)}body.touch #h-hint p{font-size:14px}
 
 /* ---- menus ---- */
 .screen{position:absolute;inset:0;display:none;z-index:20}
@@ -197,13 +222,15 @@ body.touch .t-keys{display:none}
   .h-obj{max-width:calc(100vw - 150px)}.h-obj b{font-size:16px}
   #compass{width:46vw;top:calc(var(--gt) + 62px)}.h-alert{top:calc(var(--gt) + 110px)}
   body.touch .h-ammo{top:calc(var(--gt) + 52px)}body.touch .h-ammo b{font-size:26px}body.touch .h-ammo em{font-size:12px}body.touch .h-ammo small{display:none}
-  body.touch .h-hp{top:calc(var(--gt) + 128px);width:90px}body.touch #radio{top:calc(var(--gt) + 168px);width:88vw}
+  body.touch .h-hp{top:calc(var(--gt) + 128px);width:90px}body.touch #radio{top:calc(var(--gt) + 168px);width:88vw}body.touch #h-hint{top:calc(var(--gt) + 168px);width:88vw}
   .t-tag{flex-wrap:wrap;gap:4px 10px;font-size:11px;letter-spacing:.14em}
   .h-clock{left:auto;right:var(--gr);top:calc(var(--gt) + 134px);font-size:15px;text-align:right}
+  .h-esc{left:auto;right:var(--gr);top:calc(var(--gt) + 134px);width:110px;text-align:right}
+  .h-wave{top:max(36%,calc(var(--gt) + 250px))}
 }
 @media (max-height:460px){
   #t-nade{right:calc(var(--gr) + 250px);bottom:calc(var(--gb) + 70px);width:50px;height:50px}
-  .h-obj{max-width:calc(28vw - 20px)}.h-obj b{font-size:15px}.h-clock{top:calc(var(--gt) + 84px);font-size:16px}
+  .h-obj{max-width:calc(28vw - 20px)}.h-obj b{font-size:15px}.h-clock{top:calc(var(--gt) + 84px);font-size:16px}.h-esc{top:calc(var(--gt) + 84px);width:min(150px,26vw)}
   .t-logo{font-size:clamp(40px,15vh,90px)}.t-rule{margin:8px 0}.t-btns{margin-top:10px}.t-foot{display:none}.t-line{font-size:13px}
   #t-jump{bottom:calc(var(--gb) + 14px);right:calc(var(--gr) + 112px)}#t-fire{bottom:calc(var(--gb) + 60px)}#t-aim{right:calc(var(--gr) + 112px);bottom:calc(var(--gb) + 82px)}#t-reload{right:calc(var(--gr) + 186px);bottom:calc(var(--gb) + 46px)}#t-crouch{right:calc(var(--gr) + 250px);bottom:calc(var(--gb) + 6px);width:50px;height:50px}
   .card{padding:16px 20px}.h-prompt{top:58%}body.touch #h-map{left:42%;top:50%}
@@ -214,11 +241,13 @@ body.touch .t-keys{display:none}
 <body>
 <div id="app">
   <canvas id="view" tabindex="0"></canvas>
+  <div id="scope" aria-hidden="true"><div class="sc-l"><i class="sc-h"></i><i class="sc-hl"></i><i class="sc-hr"></i><i class="sc-v"></i><i class="sc-post"></i></div><div class="sc-hint" id="sc-hint" data-noi18n></div><div class="sc-br" id="sc-br"><s></s></div></div>
   <div id="fade"></div>
 
   <div id="hud" data-noi18n>
     <div class="h-obj" id="h-obj"><small id="h-objl"></small><b id="h-objt"></b><span id="h-objs"></span></div>
     <div class="h-clock" id="h-clock"></div>
+    <div class="h-esc" id="h-esc"><small id="h-escl"></small><u><s id="h-escb"></s></u></div>
     <canvas id="compass"></canvas>
     <div class="h-alert" id="h-alert"><span></span><u><s></s></u></div>
     <div class="h-wave" id="h-wave"></div>
@@ -229,6 +258,7 @@ body.touch .t-keys{display:none}
     <div class="h-dmg"><i></i><i></i><i></i></div>
     <div class="h-prompt" id="h-prompt"><span><kbd>E</kbd><em id="h-pt" style="font-style:normal"></em></span><u><s id="h-pb"></s></u></div>
     <div class="h-msg" id="h-msg"></div>
+    <div id="h-hint" aria-live="polite"></div>
     <div class="h-hp" id="h-hp"><small id="h-hpl"></small><u><s id="h-hpb"></s></u></div>
     <div class="h-ammo"><b id="h-am">30</b><em id="h-ar">/ 150</em><div class="pips" id="h-pips"></div><small id="h-wn"></small><small id="h-wo"></small><small id="h-nd"></small></div>
     <div id="marks"></div>
@@ -250,6 +280,7 @@ body.touch .t-keys{display:none}
     <button class="tb" id="t-nade" data-no-ad-refresh>Nade</button>
     <button class="tb" id="t-swap" data-no-ad-refresh aria-label="Switch weapon">Swap</button>
     <button class="tb" id="t-map" data-no-ad-refresh>Map</button>
+    <button class="tb" id="t-steady" data-no-ad-refresh>Steady</button>
     <button class="tb" id="t-pause" data-no-ad-refresh aria-label="Pause">II</button>
   </div>
 
@@ -307,8 +338,10 @@ body.touch .t-keys{display:none}
     <label class="row"><span>Blood effects</span><input type="checkbox" id="s-blood"></label>
     <label class="row"><span>Keys</span><select id="s-keys"><option value="mac">Mac: Shift aims, Control sprints</option><option value="classic">Classic: Shift sprints, right click aims</option></select></label>
     <label class="row"><span>Automatic reload</span><input type="checkbox" id="s-auto"></label>
+    <label class="row"><span>Control hints</span><input type="checkbox" id="s-hints"></label>
     <label class="row"><span>Camera shake</span><select id="s-shake"><option value="full">Full</option><option value="half">Half</option><option value="off">Off</option></select></label>
     <label class="row"><span>Softer flashes</span><input type="checkbox" id="s-flash"></label>
+    <label class="row" id="s-vibe-row" hidden><span>Vibration</span><input type="checkbox" id="s-vibe"></label>
     <div class="row"><span>Language</span><span data-lang-toggle></span></div>
     <p style="margin-top:12px">A change to Graphics takes effect when the page is opened again.</p>
     <div class="t-btns"><button class="btn go" id="b-sclose">Done</button></div>
@@ -330,7 +363,9 @@ body.touch .t-keys{display:none}
 <script>
 if (window.IV_LOCKED) { document.getElementById('app').remove(); document.getElementById('locked').style.display = 'flex'; }
 else {
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/level.js', 'js/fx.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/enemy.js', 'js/squad.js', 'js/hud.js', 'js/mission.js', 'js/main.js'];
+  // play time for the Back Room Leaderboards (stats.js) and the site's own page counts, only once the game is public
+  if (!window.IV_PREVIEW) document.write('<script src="/e63334287a3deaa3/stats.js" data-game="ironveil" defer><\/script><script src="/analytics/tracker.js" data-site="ironveil" defer><\/script>');
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/maps/clocktower.js', 'js/maps/battery.js', 'js/maps/crossroads.js', 'js/maps/chateau.js', 'js/level.js', 'js/fx.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/enemy.js', 'js/squad.js', 'js/tank.js', 'js/hud.js', 'js/mission.js', 'js/main.js'];
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
 }
 </script>

@@ -48,16 +48,52 @@
 
    ROUTES are waypoints through each map: [x, z] walk there; ['use', id] go to that target and hold E; ['wait', x, z, s]
    go there and wait (a fuse); ['hold', x, z] go there and stay (a mission that ends by itself); ['exit'] walk to the
-   way out. When a map changes, change its route. The software renderer draws about a frame a second, so the game is
+   way out; ['straight', x, z] walk straight there, off the path grid (a stair, the belfry floor); ['until', phase] stay
+   put, fighting, until the mission's phase is that (a roof to hold); ['ready', id] stay put, fighting, until that target
+   can take a charge (a tank that has stopped); ['snipe', phases, ring,
+   arches] while the mission's phase is one of those, stand at whichever arch (points on the ring, walked round in order)
+   sees the most soldiers, the ones hunting someone first, else the one that sees the man they are after; ['ring', ring,
+   k] walk round the ring to point k; ['phase', name] marks where to carry on after coming back in at a checkpoint in that
+   phase of the mission (otherwise it carries on from the nearest earlier [x, z]). When a map changes, change its route. The software renderer draws about a frame a second, so the game is
    advanced with __mo.step(n) and nothing here measures speed. Exit code 1 if anything fails. */
 const { chromium } = require('playwright');
+const BELFRY = [[-3.3, -11.8], [-2.4, -9.4], [0.2, -8.5], [2.4, -9.4], [3.3, -11.8]];      // mission 5: the west arch, the south-west corner, the south arch, the south-east corner, the east arch
 const ROUTES = {
   nightdrop: [[-22.5, 51], [-22.5, 41.5], [-31.5, 40.5], [-31.5, 33.6], [-30, 31], [-25.5, 30.6], [-20.5, 30.3], [-18, 28.6], [-18, 25], ['use', 'A'], ['wait', -10, 26, 7.5], [-7.5, 20.5], [0, 18.5], [8, 16.5], [14.5, 16.5], [14.5, 11.5], [23.5, 11.5], ['use', 'B'], ['wait', 19, 11.5, 7.5],
     [14.5, 11.5], [14.5, 16.5], [8, 16.5], [0, 14], [0, 2], [-3, -8.3], [-20, -8.6], [-24.4, -14], [-24.3, -21], [-20.5, -22.8], [-20.5, -27], [-18, -31.6], [-14.5, -36.5], ['use', 'C'], ['wait', -9, -36, 7.5], [-7, -42.7], [-2.5, -43], [-2, -60], ['hold', -1.9, -68]],
   radiomast: [[-40, 40], [-36, 14], [-34, -12], [-28, -12], [-20, -10.5], [-10, -9], [-6.5, -9.5], [-6.5, -25.5], [-9.5, -27], [-13, -27], ['use', 'R'], ['wait', -12, -24, 7.5], [-6.5, -27], [0, -22], ['use', 'M'], ['wait', -2, -26, 7.5],
     [-6.5, -26], [-6.5, -9.5], [-20, -10.5], [-28, -12], [-34, -12], [-40, -30], [-46, -50], ['exit']],
   bridge: [[45, 45], [28, 34], [22, 22], [16, 8], [12.5, 1.5], [6, 0.3], ['use', 'A'], [-6, 0], ['use', 'B'], [-4, 0], ['hold', 11.6, 1.2]],
-  railyard: [[-35, 50], [-35, 33], [-31, 27], [-31, 21.5], ['use', 'A'], ['use', 'B'], ['use', 'C'], ['exit']]
+  railyard: [[-35, 50], [-35, 33], [-31, 27], [-31, 21.5], ['use', 'A'], ['use', 'B'], ['use', 'C'], ['exit']],
+  // up the tower's stair a flight at a time (round the walls: south, east, north, west), the watch from the arches, down
+  // again before the belfry is hit, and out through the bakery
+  clocktower: [[-40, -47], [-40, -31], [-2, -30], [0, -23], [0, -16.6], ['straight', 0, -14.7], ['straight', -2.6, -14.4], ['phase', 'climb'],
+    ['straight', -2.6, -9.2], ['straight', 2.6, -9.2], ['straight', 2.6, -14.4], ['straight', -2.6, -14.4], ['straight', -2.6, -12.6],
+    ['phase', 'watch'], ['snipe', ['climb', 'watch'], BELFRY, [0, 2, 4]], ['phase', 'shelled'], ['ring', BELFRY, 0],
+    ['straight', -2.6, -12.6], ['straight', -2.6, -14.4], ['straight', 2.6, -14.4], ['straight', 2.6, -9.2], ['straight', -2.6, -9.2], ['straight', -2.6, -14.4],
+    ['phase', 'escape'], [0, -17], [0, -27], [22, -33], [19, -45], [19, -52], ['exit']],
+  // through the hedge gap and down the sap, west along the trench line to the command post, the four guns from the
+  // gallery, out of its east end to the post on the point, up its stair, the flare, the roof until the hold is over,
+  // and down to the boat
+  battery: [[-56, -36], [-56, -29], [-47, -21], [-42.5, -17], [-42.5, -10], ['phase', 'trench'], [-42.5, -2], [-42.5, 1.5], [-50.5, 1.5], [-50.5, 5.5], [-66.5, 5.5], [-66.5, 9.5], [-66, 12.5], [-63, 16],
+    ['phase', 'gal'], [-58, 18.5], ['use', 'G1'], ['phase', 'guns'], ['wait', -48, 18.5, 14.5], ['use', 'G2'], ['wait', -16, 18.5, 14.5], ['use', 'G3'], ['wait', 16, 18.5, 14.5], ['use', 'G4'], ['wait', 48, 18.5, 14.5],
+    ['phase', 'point'], [57.5, 16], [58, 8], [62, 4.5], [70, 10], [75.5, 18], [75.5, 21.2], ['straight', 74.2, 21.2], ['straight', 67, 21.2], ['straight', 67.2, 23.2], ['straight', 70.2, 23.8], ['use', 'F'],
+    ['phase', 'hold'], ['until', 'boat'], ['phase', 'boat'], ['straight', 67.2, 23.2], ['straight', 67, 21.2], ['straight', 74.4, 21.2], ['straight', 75.6, 21.2], [76, 32], ['exit']],
+  crossroads: [[0, 6], [-1.8, 9.8], ['phase', 'w1'], ['until', 'w2'], ['phase', 'w2'], ['wait', -4.6, 9.4, 1.5], [-1.8, 9.8], ['until', 'tank1'],
+    ['phase', 'tank1'], ['wait', -4.6, 9.4, 1], [-8, 3], [-26.5, 3], [-26.5, 16], [-30, 30], [-27, 41.5], ['ready', 'T1'], [-15, 40.5], ['use', 'T1'], ['wait', -16, 41, 7],
+    ['phase', 'fall'], [-27, 41.5], [-30, 30], [-26.5, 16], [-26.5, 3], [-26.5, -17], [-23, -18], [-23, -23],
+    ['phase', 'hold'], ['wait', -24, -31, 1], ['until', 'tank2'],
+    ['phase', 'tank2'], [-28, -34], [-28, -40], [-26, -46], [-12, -48], ['ready', 'T2'], [0, -48], [0, -34], ['use', 'T2'], ['wait', 1, -42, 7],
+    ['phase', 'relief'], ['exit']],
+  // through the breach, across the lawn and in by the kitchen door (its ammunition); along the corridor to the operations
+  // room (the maps on its table) and the study; the safe, and back into the operations room for the blast; the plans; out
+  // by the study's door, across the terrace (ammunition) and the stable yard into the signals office; the radio; then
+  // through the arch to the car at the back gate
+  chateau: [[-34, -66], [-33, -58], [-22, -44], [-17, -33], [-17, -27.5], ['phase', 'house'], ['wait', -15.5, -28.4, 0.5], [-12, -28], [-4, -28], [0, -27.5], [8, -28], [8.5, -24.5], ['use', 'O'],
+    [10.5, -17.5], [14.5, -19.5], ['use', 'S'], ['wait', 10.5, -17.5, 7],
+    ['phase', 'alarm'], ['use', 'P'],
+    ['phase', 'yard'], [18, -20], [22, -21], ['wait', 21.5, -27.6, 0.5], [24, -20], [28.5, -20], [34, -18.5], [37, -15], [37, -11.5], ['use', 'R'], ['wait', 33, -19, 7],
+    ['phase', 'out'], ['exit']]
 };
 const SKILLS = { ace: { see: 60, seeHot: 60, react: 0.35, turn: 4.2, wob: 0.011, tol: 0.035, retreat: 0 }, human: { see: 30, seeHot: 60, react: 0.6, turn: 2.6, wob: 0.03, tol: 0.05, retreat: 35 } };
 const argv = process.argv.slice(2), opt = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : d; };
@@ -66,10 +102,14 @@ let failed = 0; const fail = (m) => { failed++; console.log('  FAIL ' + m); }, p
 
 /* runs in the page: takes over the input each frame and plays */
 function installBot([route, SK]) {
-  const P = MO.player, I = MO.input, B = window.__bot = { route: route, i: 0, deaths: 0, at: [], path: null, pi: 0, repath: 0, seenT: 0, tgt: null, waitT: 0, spot: null, hurtT: 0 };
+  const P = MO.player, I = MO.input, W = MO.weapon, B = window.__bot = { route: route, i: 0, deaths: 0, at: [], path: null, pi: 0, repath: 0, seenT: 0, tgt: null, waitT: 0, spot: null, hurtT: 0, rs: -1, ri: 0, rk: -1, rT: 0 };
   const goTo = (x, z, dt) => { B.repath -= dt; if (!B.path || B.repath <= 0) { B.repath = 1; B.path = MO.phys.path(P.pos.x, P.pos.z, x, z); B.pi = 0; }
     let q = B.path && B.path[B.pi]; if (!q) { B.path = null; q = { x: x, z: z }; } else if (Math.hypot(q.x - P.pos.x, q.z - P.pos.z) < 0.5) { B.pi++; return; }
     P.yaw += MO.clamp(MO.angDiff(P.yaw, Math.atan2(-(q.x - P.pos.x), -(q.z - P.pos.z))), -5 * dt, 5 * dt); P.pitch *= 0.9; I.my = 1; };
+  const straight = (x, z, dt) => { const e = MO.angDiff(P.yaw, Math.atan2(-(x - P.pos.x), -(z - P.pos.z))); P.yaw += MO.clamp(e, -5 * dt, 5 * dt); P.pitch *= 0.9; I.my = Math.abs(e) < 0.5 ? 1 : 0; };      // (turns on the spot first: a stair has rails)
+  const ringAt = (R) => { if (B.rs === B.i) return; B.rs = B.i; B.rk = -1; B.rT = 0; let bd = 1e9; R.forEach((q, j) => { const d = Math.hypot(q[0] - P.pos.x, q[1] - P.pos.z); if (d < bd) { bd = d; B.ri = j; } }); };
+  const ringTo = (R, k, dt) => { const q = R[B.ri]; if (Math.hypot(q[0] - P.pos.x, q[1] - P.pos.z) > 0.3) { straight(q[0], q[1], dt); return false; }      // round the ring a point at a time
+    if (B.ri === k) return true; B.ri += k > B.ri ? 1 : -1; return false; };
   const spotFor = (t) => { const reach = t.reach || 2.6; let best = null, bl = 1e9;      // the nearest place to stand at a target, by path
     for (let d = reach - 0.35; d > 0.9; d -= 0.3) for (let k = 0; k < 16; k++) { const a = k / 16 * 6.283, x = t.x + Math.cos(a) * d, z = t.z + Math.sin(a) * d;
       if (!MO.phys.walkable(x, z) || MO.phys.blocked(x, 0, z, 0.3, 1.7) || !MO.mission.clear(t, x, (t.y0 || 0) + 1.66, z)) continue;
@@ -81,22 +121,41 @@ function installBot([route, SK]) {
     const w = B.route[B.i]; I.mx = 0; I.my = 0; I.fire = false; I.aim = false; I.use = false; I.sprint = false;
     let tgt = null, bd = 99; const ex = P.pos.x, ey = P.pos.y + P.eye, ez = P.pos.z;      // the nearest soldier it can see
     for (const e of MO.enemies.list) { if (!e.alive) continue; const d = Math.hypot(e.x - ex, e.z - ez); if (d > (e.state === 'combat' && e.aim > 0.5 ? SK.seeHot : SK.see)) continue;
-      if (d < bd && MO.phys.los(ex, ey, ez, e.x, e.y + (e.duck > 0.5 ? 0.75 : 1.25), e.z)) { bd = d; tgt = e; } }
+      const dp = d - (e.focus && e.focus.live ? 40 : 0);      // (a man hunting someone else first: he is about to kill him)
+      if (dp < bd && MO.phys.los(ex, ey, ez, e.x, e.y + (e.duck > 0.5 ? 0.75 : 1.25), e.z)) { bd = dp; tgt = e; } }
     if (tgt !== B.tgt) { B.tgt = tgt; B.seenT = 0; }
     if (tgt) { B.seenT += dt; const dx = tgt.x - ex, dy = tgt.y + (tgt.duck > 0.5 ? 0.7 : 1.2) - ey, dz = tgt.z - ez, hd = Math.hypot(dx, dz), wy = Math.atan2(-dx, -dz), wp = Math.atan2(dy, hd), turn = SK.turn * dt;
       if (P.hp < SK.retreat) B.hurtT = 3.5;      // badly hurt: back away until the health returns (a person would get behind something)
       if (B.hurtT > 0 && P.hp < 80) { B.hurtT -= dt; I.crouch = false; I.my = -1; P.yaw += MO.clamp(MO.angDiff(P.yaw, wy), -turn, turn); return; }
       if (B.seenT > SK.react) { P.yaw += MO.clamp(MO.angDiff(P.yaw, wy), -turn, turn) + (Math.random() - 0.5) * SK.wob; P.pitch += MO.clamp(wp - P.pitch, -turn, turn) + (Math.random() - 0.5) * SK.wob;
-        I.aim = hd > 14; I.crouch = true; if (Math.abs(MO.angDiff(P.yaw, wy)) < SK.tol && Math.abs(wp - P.pitch) < SK.tol) I.fire = (MO.time % 0.9) < 0.6; }
+        I.aim = hd > 14; I.crouch = P.pos.y < 9;      // (not up a tower: kneeling behind a sill hides what is below)
+        if (W.scope && W.scopeK > 0.85 && hd > 25) I.sprint = true;      // behind the scope at range: hold the breath
+        if (!W.busy && !W.reloading && W.other) { if (W.scope ? hd < 10 || (W.ammo === 0 && W.reserve === 0) : (W.other.indexOf('SNIPER') >= 0 && hd > 25 && P.pos.y > 9)) I.swapP = true; }      // the scoped rifle is for distance
+        if (Math.abs(MO.angDiff(P.yaw, wy)) < SK.tol && Math.abs(wp - P.pitch) < SK.tol) I.fire = (MO.time % 0.9) < 0.6; }
       return; }
     I.crouch = false; if (!w) return; const k = w[0];
     if (k === 'use') { const t = MO.level.targets.find((q) => q.id === w[1]); if (!t || t.planted) { B.i++; B.spot = null; B.path = null; return; }
+      if ((t.y0 || 0) > 1) { P.yaw += MO.clamp(MO.angDiff(P.yaw, Math.atan2(-(t.x - P.pos.x), -(t.z - P.pos.z))), -6 * dt, 6 * dt); P.pitch += (-0.5 - P.pitch) * 0.2; I.use = true; return; }      // up on a roof, where 'straight' points brought it
       if (!B.spot) { B.spotT = (B.spotT || 0) - dt; if (B.spotT > 0) return; B.spotT = 1; B.spot = spotFor(t); if (!B.spot) return; }      // (looked for once a second: it is many path searches)
       if (Math.hypot(B.spot[0] - P.pos.x, B.spot[1] - P.pos.z) > 0.45) { goTo(B.spot[0], B.spot[1], dt); return; }
       P.yaw += MO.clamp(MO.angDiff(P.yaw, Math.atan2(-(t.x - P.pos.x), -(t.z - P.pos.z))), -6 * dt, 6 * dt); P.pitch += (-0.25 - P.pitch) * 0.2; I.use = true; return; }
     if (k === 'wait') { if (Math.hypot(w[1] - P.pos.x, w[2] - P.pos.z) < 1.2) { B.waitT += dt; if (B.waitT > w[3]) { B.waitT = 0; B.i++; B.path = null; } return; } goTo(w[1], w[2], dt); return; }
     if (k === 'hold') { if (Math.hypot(w[1] - P.pos.x, w[2] - P.pos.z) > 1.5) goTo(w[1], w[2], dt); return; }
     if (k === 'exit') { goTo(MO.level.exit.x, MO.level.exit.z, dt); return; }
+    if (k === 'phase') { B.i++; return; }
+    if (k === 'until') { if (MO.mission.state_().phase === w[1]) B.i++; return; }
+    if (k === 'ready') { const t = MO.level.targets.find((q) => q.id === w[1]); if (!t || t.planted || !t.locked || !t.locked(MO.mission)) B.i++; return; }
+    if (k === 'straight') { if (Math.hypot(w[1] - P.pos.x, w[2] - P.pos.z) < 0.4) { B.i++; return; } straight(w[1], w[2], dt); return; }
+    if (k === 'ring') { ringAt(w[1]); if (ringTo(w[1], w[2], dt)) B.i++; return; }
+    if (k === 'snipe') { const ph = MO.mission.state_().phase, R = w[2], C = MO.missions.current.courier; if (w[1].indexOf(ph) < 0) { B.i++; return; } ringAt(R);
+      B.rT -= dt; if (B.rT <= 0) { B.rT = 1; const ey = P.pos.y + 1.66;      // once a second: which arch sees most of them
+        const sc = w[3].map((a) => { const q = R[a]; let s = a === B.rk ? 0.25 : 0;
+          for (const e of MO.enemies.list) if (e.alive && Math.hypot(e.x - q[0], e.z - q[1]) < SK.see && MO.phys.los(q[0], ey, q[1], e.x, e.y + 1.25, e.z)) s += e.focus && e.focus.live ? 10 : 1;
+          if (s < 1 && C && C.live && MO.phys.los(q[0], ey, q[1], C.x, C.ay, C.z)) s += 0.5;
+          return s; });
+        B.rk = w[3][sc.indexOf(Math.max.apply(null, sc))]; }
+      if (ringTo(R, B.rk, dt) && C && C.live) P.yaw += MO.clamp(MO.angDiff(P.yaw, Math.atan2(-(C.x - P.pos.x), -(C.z - P.pos.z))), -3 * dt, 3 * dt);      // there: watch him
+      return; }
     if (Math.hypot(w[0] - P.pos.x, w[1] - P.pos.z) < 1.1) { B.i++; B.path = null; return; }
     goTo(w[0], w[1], dt); };
 }
@@ -262,18 +321,20 @@ async function soundRun(DUR) {
     const bad = await page.evaluate(() => window.__mo.reach()); (bad.length ? fail : pass)('reach: ' + (bad.length ? bad.join(', ') : 'everything can be walked to'));
     const nav = await page.evaluate(navCheck); (nav.bad ? fail : pass)('paths: ' + (nav.bad ? nav.bad + ' ways the path grid believes in that a soldier cannot walk, such as ' + nav.first.join('; ') : 'the path grid agrees with the collision (' + nav.links + ' links walked)'));
     await page.evaluate(installBot, [ROUTES[mission], SKILLS[skill]]);
-    let last = '', stuck = 0, r = null, deaths = 0, end = 'ran out of time', why = null;
+    let last = '', stuck = 0, r = null, deaths = 0, end = 'ran out of time', why = null; const where = [];
     for (let k = 0; k < 900; k++) {
-      r = await page.evaluate(() => { __mo.step(150); const B = window.__bot, P = MO.player, M = MO.mission; return { st: M.state, i: B.i, x: +P.pos.x.toFixed(1), z: +P.pos.z.toFixed(1), t: M.time | 0, kills: MO.enemies.kills, hold: B.route[B.i] && B.route[B.i][0] === 'hold' }; });
-      if (r.st === 'dead') { deaths++; if (deaths > 40) { end = 'died 40 times'; break; } await page.waitForTimeout(1700); await page.evaluate(() => __mo.deploy(true)); await page.waitForFunction(inPlay, null, { timeout: 120000 });      // (wait for the game, not for a fixed time: a loaded machine is slow to come back in)
-        await page.evaluate(() => { const B = window.__bot, P = MO.player; B.path = null; B.spot = null; B.waitT = 0; let best = B.i, bd = 1e9;      // carry on from the step nearest where it came back in
-          B.route.forEach((w, j) => { if (j > B.i || typeof w[0] !== 'number') return; const d = Math.hypot(w[0] - P.pos.x, w[1] - P.pos.z); if (d < bd) { bd = d; best = j; } }); B.i = best; }); continue; }
+      r = await page.evaluate(() => { __mo.step(150); const B = window.__bot, P = MO.player, M = MO.mission; return { st: M.state, i: B.i, x: +P.pos.x.toFixed(1), z: +P.pos.z.toFixed(1), t: M.time | 0, kills: MO.enemies.kills, ph: M.state_ && M.state_() && M.state_().phase, hold: B.route[B.i] && (B.route[B.i][0] === 'hold' || B.route[B.i][0] === 'snipe') }; });
+      if (r.st === 'dead') { deaths++; where.push((r.ph ? r.ph + ' ' : '') + 'step ' + r.i + ' (' + r.x + ', ' + r.z + ')'); if (deaths > 40) { end = 'died 40 times'; break; } await page.waitForTimeout(1700); await page.evaluate(() => __mo.deploy(true)); await page.waitForFunction(inPlay, null, { timeout: 120000 });      // (wait for the game, not for a fixed time: a loaded machine is slow to come back in)
+        await page.evaluate(() => { const B = window.__bot, P = MO.player; B.path = null; B.spot = null; B.waitT = 0; B.rs = -1; let best = B.i, bd = 1e9, j0 = 0, j1 = B.route.length;      // carry on from the step nearest where it came back in
+          const ph = MO.mission.state_().phase, m = ph === undefined ? -1 : B.route.findIndex((w) => w[0] === 'phase' && w[1] === ph);      // (within the part of the route for the phase it came back in to, if marked)
+          if (m >= 0) { best = j0 = m + 1; const n = B.route.findIndex((w, j) => j > m && w[0] === 'phase'); if (n > 0) j1 = n; }
+          B.route.forEach((w, j) => { if (j < j0 || j >= j1 || (j > B.i && m < 0) || typeof w[0] !== 'number') return; const d = Math.hypot(w[0] - P.pos.x, w[1] - P.pos.z); if (d < bd) { bd = d; best = j; } }); B.i = best; }); continue; }
       if (r.st === 'done') { end = 'done'; break; }
       if (r.st === 'pause') { end = 'the game paused itself at step ' + r.i + ' (' + r.x + ', ' + r.z + ')'; why = await page.evaluate(stall); break; }
       const key = r.i + '|' + r.x + '|' + r.z + '|' + r.kills; stuck = key === last ? stuck + 1 : 0; last = key;
       if (stuck > (r.hold ? 60 : 24)) { end = 'stuck at step ' + r.i + ' (' + r.x + ', ' + r.z + ')'; why = await page.evaluate(stall); break; }
     }
-    (end === 'done' ? pass : fail)('walk: ' + end + ' after ' + (r ? r.t : 0) + ' s of play, ' + deaths + ' deaths'); if (why) console.log('       what it saw: ' + JSON.stringify(why));
+    (end === 'done' ? pass : fail)('walk: ' + end + ' after ' + (r ? r.t : 0) + ' s of play, ' + deaths + ' deaths'); if (where.length) console.log('       died at: ' + where.join('; ')); if (why) console.log('       what it saw: ' + JSON.stringify(why));
     const gave = await page.evaluate(() => MO.enemies.gaveUp || 0); if (gave > 3) fail('soldiers gave up trying to walk somewhere ' + gave + ' times: something is in their way that the path grid does not know about');
     const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | '));
     await ctx.close();

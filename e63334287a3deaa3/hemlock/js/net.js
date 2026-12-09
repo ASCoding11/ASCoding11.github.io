@@ -332,9 +332,21 @@
   const GHOST_CLIMB = { ghost: true };
   // f: the numbers of an "st" string (see encState)
   function applyState(c, f) {
-    c.crouch = !!(f[2] & 1); c.sprinting = !!(f[2] & 2); c.grounded = !!(f[2] & 4); c.swimming = !!(f[2] & 8); c.sleeping = !!(f[2] & 16);
+    c.crouch = !!(f[2] & 1); c.sprinting = !!(f[2] & 2); c.swimming = !!(f[2] & 8); c.sleeping = !!(f[2] & 16);
+    if (!c.dead0) c.grounded = !!(f[2] & 4);          // (a body coming down here on its own, below, lands on its own)
     c.aiming = !!(f[2] & 64); c.hasPack = !!(f[2] & 128); c.climb = (f[2] & 256) ? GHOST_CLIMB : null;
-    if ((f[2] & 32) && c.alive) { c.alive = false; c.deadT = 0; c.lieSide = (f[2] & 512) ? -1 : 1; C.setAct(c, 'dead', {}); }
+    // (dead: the first update that says so says how they fell, onto the back or the front (512), and out of a tree if
+    // they were up one (1024 on: entity.js PF), and the body comes down from where they died as it does in its owner's
+    // browser, once our view of them gets there (ghostStep). The news of the death comes just before it, in the same
+    // update, and has already laid them down: M.announceDeath)
+    if ((f[2] & 32) && !c.deathSeen) {
+      c.deathSeen = true;
+      if (c.alive) { c.alive = false; c.deadT = 0; C.setAct(c, 'dead', {}); }
+      c.diedSat = c.lieK > 0.02; c.lieSide = (f[2] & 512) ? -1 : 1;
+      const n = c.net, s = n && n.snaps[n.snaps.length - 1];
+      c.dead0 = s ? { t: s.t, x: s.x, y: s.y, z: s.z, h: s.h, gr: c.grounded, on: false } : null;
+      if (s && (f[2] & 1024)) c.pfStart(f[2] & 7168, s.x, s.y, s.z, c.grounded);
+    }
     c.hp = f[3];
     const item = f[4] >= 0 ? Items.TYPES[f[4]] : null;
     if (item !== c.item) { c.item = item || null; c.wp.fresh = false; }
@@ -344,12 +356,14 @@
       if (type === 'recoil') C.recoil(c, f[12] / 1000, !!(f[9] & 2));
       else c.act = { type, t: 0, clip, heavy: !!(f[9] & 1), w: f[10] / 1000, r: f[11] / 1000, rc: f[12] / 1000, dur: f[12] / 1000, from: new Float64Array(c.up), hit: [], what: f[16] >= 0 ? Items.TYPES[f[16]] : undefined };
       c.act.seq = f[6]; c.act.t0 = f[7]; c.actSeq = f[6];
+      const pn = c.pickNet;
+      if (type === 'pickup' && pn && HK.now() - pn.T < 1500) { c.act.at = pn.at; c.act.got = pn.got; c.act.armed = pn.armed; c.act.inHand = !pn.armed && item === pn.got; c.pickNet = null; }
     }
     c.drawK = f[13] / 100; c.arrowsN = f[14]; c.kills = f[15]; c.carry = f[17] | 0;
   }
   function encState(c) {
     const a = c.act;
-    const flags = (c.crouch ? 1 : 0) | (c.sprinting ? 2 : 0) | (c.grounded ? 4 : 0) | (c.swimming ? 8 : 0) | (c.sleeping ? 16 : 0) | (!c.alive ? 32 : 0) | (c.aiming ? 64 : 0) | (c.hasPack ? 128 : 0) | (c.climb ? 256 : 0) | (!c.alive && c.lieSide < 0 ? 512 : 0);
+    const flags = (c.crouch ? 1 : 0) | (c.sprinting ? 2 : 0) | (c.grounded ? 4 : 0) | (c.swimming ? 8 : 0) | (c.sleeping ? 16 : 0) | (!c.alive ? 32 : 0) | (c.aiming ? 64 : 0) | (c.hasPack ? 128 : 0) | (c.climb ? 256 : 0) | (!c.alive && c.lieSide < 0 ? 512 : 0) | (!c.alive && c.pf ? c.pf.bits : 0);
     return [r2(c.pos.y), r2(c.pitch), flags, Math.ceil(c.hp), c.item ? HK.ITEMS[c.item].idx : -1, Math.max(0, ACTS.indexOf(a.type)), a.seq, Math.round(a.t0 || 0), a.clip ? CLIPS.indexOf(a.clip) : -1,
       (a.heavy ? 1 : 0) | (a.stag ? 2 : 0), Math.round((a.w || 0) * 1000), Math.round((a.r || 0) * 1000), Math.round((a.rc || a.dur || 0) * 1000), Math.round((c.drawK || 0) * 100), c.arrowsN, c.kills,
       a.what && HK.ITEMS[a.what] ? HK.ITEMS[a.what].idx : -1, HK.Rig.carryMask(c)].join(',');
@@ -371,9 +385,21 @@
           if (pred !== out) showOutcome(out, e[6], e[7], e[8], e[9], e[10], e[11]);
           C.result(att, key, out);
         } else showOutcome(out, e[6], e[7], e[8], e[9], e[10], e[11]);
+        // (an arrow that hit stays in them: rig.js; the shooter's browser already has it, from its guess)
+        if (out === 'hit' && e[12] === 1 && tgt) HK.Rig.lodge(tgt, e[3] + ':' + e[4], e[6], e[7], e[8], e[9], e[10], e[11]);
+        // (the wound it left, where their browser says it went in, in place of the attacker's own guess; or the guess
+        // taken off again if it didn't land: rig.js)
+        if (tgt) {
+          if (out === 'hit' && e.length >= 21) HK.Rig.wound(tgt, e[2] + ':' + key, e.slice(13, 20), e[20]);
+          else if (out !== 'hit') HK.Rig.unwound(tgt, e[2] + ':' + key);
+        }
         if (tgt && !tgt.owned) {
-          if (out === 'hit' || out === 'break') { tgt.flinchK = 1; tgt.flinchSide = 1; tgt.flinchF = 1; tgt.flashK = 1; }
-          else if (out === 'block' || out === 'parry') { tgt.kick.set(e[6] - tgt.wp.pos.x, e[7] - tgt.wp.pos.y, e[8] - tgt.wp.pos.z).multiplyScalar(0.55); tgt.kickK = 1; }
+          // (the result doesn't say how hard it was, so the attacker's weapon stands in for the damage; an arrow or a
+          // thrown weapon, with the attacker no longer swinging, counts as a middling blow)
+          const sw = att && att.act && att.act.type === 'attack', hv = sw && att.act.heavy;
+          const est = sw ? (HK.Rig.defOf(att.item).dmg || 10) * (hv ? 1.25 : 1) * (out === 'break' ? 0.35 : 1) : 20;
+          if (out === 'hit' || out === 'break') C.jolt(tgt, e[9], e[11], att ? att.pos.x - tgt.pos.x : Math.sin(tgt.yaw), att ? att.pos.z - tgt.pos.z : Math.cos(tgt.yaw), est, null, hv);
+          else if (out === 'block' || out === 'parry') C.guardKick(tgt, e[6], e[7], e[8], e[9], e[10], e[11], out === 'parry');
         }
         break;
       }
@@ -388,7 +414,7 @@
       }
       case 'rs': { const it = Items.get(e[2]); if (it && !it.mine) { it.pos.set(e[3], e[4], e[5]); it.quat.set(e[6], e[7], e[8], e[9]); it.vel.set(0, 0, 0); it.ang.set(0, 0, 0); it.state = 0; } break; }
       case 'pk': if (M.isHost) M.grant(M.byId(e[3]), e[2]); break;
-      case 'gr': { Items.remove(e[2]); const c = M.byId(e[3]); if (c && c.owned) M.take(c, e[4], e[5]); break; }
+      case 'gr': { const it = Items.get(e[2]), at = it && M.lying(it); Items.remove(e[2]); const c = M.byId(e[3]); if (c && c.owned) M.take(c, e[4], e[5], at); else M.seenTake(c, e[4], at); break; }
       case 'ar': C.ghostArrow(e[2], null, e[3], e[4], e[5], e[6], e[7], e[8]); break;
       case 'zp': HK.Arena.mark(e[2], +e[3], +e[4], +e[5]); break;      // a bolt or a vent aimed at somebody (arena.js)
     }
@@ -404,8 +430,15 @@
   // someone whose updates are far apart (a bot nobody is near, a player standing about) is shown that much further back
   const slack = s => { const n = s.length; if (n < 2) return 0; const g = s[n - 1].t - s[n - 2].t; return g > 250 && g < 1500 ? g + 60 : 0; };
   Net.ghostStep = function (c, dt) {
-    const n = c.net;
-    if (n && n.src && n.snaps.length) {
+    const n = c.net, d0 = c.alive ? null : c.dead0, live = n && n.src && n.snaps.length;
+    // (dead, and our view of them has got to where they died, or they were standing still there anyway: from here the
+    // body comes down on its own, the same way as in its owner's browser (entity.js deadStep), and the updates that
+    // still come now and then aren't needed)
+    if (d0 && !d0.on && live && ((n.np ? n.src.npNow : n.src.tNow) - slack(n.snaps) >= d0.t || Math.abs(c.pos.x - d0.x) + Math.abs(c.pos.y - d0.y) + Math.abs(c.pos.z - d0.z) < 0.06)) {
+      d0.on = true; c.pos.set(d0.x, d0.y, d0.z); c.yaw = d0.h; c.vel.set(0, 0, 0); c.grounded = d0.gr;
+    }
+    if (d0 && d0.on) c.deadStep(dt);
+    else if (live) {
       const tl = (n.np ? n.src.npNow : n.src.tNow) - slack(n.snaps), px = c.pos.x, py = c.pos.y, pz = c.pos.z;
       NetSmooth.sample(n.snaps, tl, _tmp, ['x', 'y', 'z'], ['h', 'p']);
       c.pos.set(_tmp.x, _tmp.y, _tmp.z); c.yaw = _tmp.h; c.pitch = _tmp.p;

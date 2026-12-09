@@ -1,0 +1,61 @@
+prompt: 92 | Name an animal that starts with H
+# List "allanimals", filter ^h. A line must pass the filter as it is written ("hog", even though the list calls the
+# animal a pig). This prompt's own lines come before the list's.
+
+[said]
+# With only H to go on a child says the pets and the farm first, then the zoo, then the sea. Thirty lines, so the
+# first thirty places are all chosen here (the Daily needs that). The honey badger is the internet's favourite
+# fearless animal and the "clever" H everyone reaches for: it is on this list, high, so it pays 30 like a lure.
+horse
+hippo
+hamster
+--- 3
+hedgehog
+hyena
+hawk
+hen
+hare
+hummingbird
+honey badger
+--- 10
+human
+husky
+heron
+hornet
+hog
+hammerhead shark
+humpback whale
+honeybee
+hermit crab
+herring
+hound
+house cat
+housefly
+halibut
+haddock
+horsefly
+highland cow
+howler monkey
+horseshoe crab
+harp seal
+--- 30
+harbor seal
+hawksbill turtle
+harpy eagle
+horned owl
+house mouse
+hake
+hornbill
+harrier
+hercules beetle
+horned lizard
+
+[gem]
+# Deep in this prompt, and each one a real animal a keen player could bring up.
+hoopoe
+hartebeest
+hagfish
+hellbender
+hoatzin
+hamerkop
+humuhumunukunukuapuaa
