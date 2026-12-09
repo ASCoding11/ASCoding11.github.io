@@ -39,13 +39,14 @@ Copy `_example.json` to a new name that no one else will pick, like `<your-githu
 | field | | |
 |---|---|---|
 | `kind` | required | `game` (a new game), `feature` (a new feature or big update), `fix` (bug fixes and small tweaks) or `soon` (a teaser: tease, never tell) |
-| `title` | required | a few words, shown on the strip while it's the latest entry |
-| `items` | required | the bullet points, one short sentence each, written for players |
+| `title` | required | a few plain words saying what changed, usually "Game name: what changed": the line In brief, the card in All updates, and the subhead under the cover's headline in the story, unless the two share a word (with no `cover`, the headline itself) |
+| `cover` | for updates and teasers | **the headline on the cover**: 2–4 simple words that say what's new at a glance, never a sentence and never a pun to puzzle out. "New levels added!", "Redesigned characters" (not "Driftfall characters get real builds"), "Harder than ever", "Smarter monster", "Instant replay". Leave the game's name out (the cover already says Update · Driftfall above it) and the full stop off (`!` is fine). 32 characters at most. A new game's cover shows the game's name, so a `game` entry needs none; a fix or a site-wide change goes In brief, where the title is used |
+| `items` | required | the bullet points, one short sentence each, written for players; the start of the first is the line under the cover's headline |
 | `games` | for `game` | the new games' names as on their cards (`'Name:folder'` when the folder is named differently) |
-| `img` | optional | a snapshot path inside the Back Room folder, or a list of up to 3 (use `m/thumbs/<folder>.jpg`) |
+| `img` | optional | a snapshot path inside the Back Room folder, or a list of up to 3 (use `m/thumbs/<folder>.jpg`). Covers show the game's own `preview.jpg`, so an update can leave it out |
 | `tags` | optional | up to 4 short keywords |
 | `link` | optional | `{"text": "Open the Marketplace", "href": "/marketplace/"}`, a path on this site |
-| `es` | expected | the Spanish for the title, every item, tag and link text: `{"English line": "Spanish line"}`. A line with no Spanish shows in English (the check warns) |
+| `es` | expected | the Spanish for the title, the cover line, every item, tag and link text: `{"English line": "Spanish line"}`. A line with no Spanish shows in English (the check warns) |
 | `date` | rarely | `YYYY-MM-DD`, only for something that switches itself on at a later date (an entry dated in the future is hidden until then) |
 | `noVersion` | rarely | `true` for an entry added afterwards for something that already went out |
 
