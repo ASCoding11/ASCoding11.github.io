@@ -117,7 +117,7 @@
       'It happened most on Willow Lane and in Brightside Office, around shelves and boxes that stand close to a wall.',
       'A sofa or a bench squeezed between two things could freeze there for good. Now it can slide its way out.']},
     {date: '2026-12-08', version: '2.40', title: 'Odd One Out: two new maps', kind: 'feature',
-     img: 'm/thumbs/odd-one-out.jpg', tags: ['Odd One Out', 'New maps'], items: [
+     cover: 'New maps added!', img: 'm/thumbs/odd-one-out.jpg', tags: ['Odd One Out', 'New maps'], items: [
       'New map: Kapok Creek, an expedition camp deep in the rainforest. Hide among the tents, the roots of a giant kapok tree, a mushroom hollow with a waterfall, old stone ruins, a field lab and a river dock.',
       'New map: Comet Clipper, a friendly little starship. Hide in the cargo hold, the greenhouse, the mess hall, the sick bay, the bunks, the drive room with its glowing reactor, or up on the flight deck.',
       '36 new things to turn into across the two maps, from a pebble pile, a bunch of bananas and a stone idol to a space helmet, a helper bot and a spare spacesuit.',
@@ -165,7 +165,7 @@
       'Docket, Prompted, Project Daedalus, the guides and the About, Contact and Terms pages match too.',
       'Prefer it light? Pick Light in the theme switch at the top right for a light grey version.']},
     {date: '2026-12-07', version: '2.35', title: 'A new exclusive goal explosion', kind: 'feature',
-     tags: ['Boostball'], items: [
+     cover: 'New goal explosion', tags: ['Boostball'], items: [
       'Boostball has a second goal explosion made for just one player. You\'ll know it when you see it.']},
     {date: '2026-12-07', version: '2.34', title: 'Home page: faster wind, new shapes', kind: 'feature',
      tags: ['Home page'], items: [
@@ -179,7 +179,7 @@
       'Practice gives you as many puzzles as you like, with a rating that climbs as you solve them cleanly, so they get harder as you go.',
       'Tap or drag the pieces, on a computer or a phone, either way up.']},
     {date: '2026-12-07', version: '2.32', title: 'Slipstream: ghost laps and Drive alone', kind: 'feature',
-     tags: ['Slipstream'], items: [
+     cover: 'Race your ghost', tags: ['Slipstream'], items: [
       'New Drive alone mode: just you on the track, no bots, starting from pole.',
       'Your best lap on each track now comes back as a see-through ghost car you can race, in Drive alone and Practice vs bots.',
       'While you drive, a panel shows your ghost\'s time, how far ahead or behind you are, and the track record from the Leaderboards.',
@@ -187,7 +187,7 @@
       'Turn the ghost on or off from the menu, the lobby, or the 👻 button while you drive. The game remembers your choice.',
       'Ghosts can\'t touch you: no crashes, no slipstream, and they never change results, ratings or stats. Online races are unchanged.']},
     {date: '2026-12-07', version: '2.31', title: 'My replays', kind: 'feature',
-     tags: ['Replays', 'Slipstream', 'Boostball', 'Driftfall'], link: {text: 'Open My replays', href: '/e63334287a3deaa3/replays/'}, items: [
+     cover: 'Keep your replays', tags: ['Replays', 'Slipstream', 'Boostball', 'Driftfall'], link: {text: 'Open My replays', href: '/e63334287a3deaa3/replays/'}, items: [
       'Your replay clips from Slipstream, Boostball and Driftfall are now kept in My replays, so you can watch them again later.',
       'Open My replays from the games page, the phone version, or the clip panel after a race or match.',
       'Play, save, share or delete any clip. Your newest 10 are kept, only on your own device, and nothing is uploaded.']},
@@ -1682,11 +1682,13 @@
 
     // ---- The games on this page ----
     // The folder of a game card on this page that opens the game called nm (its folder can differ from its name), or ''.
+    // Its "Open <name>" link, else a link to the folder named like it inside a game's or a daily puzzle's <article>;
+    // links outside one (the phone version, My replays, All puzzles) aren't games, so a "Replays" tag finds nothing.
     function cardOf(nm) {
       nm = String(nm).trim().replace(/["\\]/g, '');
       var slug = nm.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       if (!nm) return '';
-      var a = document.querySelector('a[aria-label$=" ' + nm + '"][href^="' + BASE + '"]') || (slug && document.querySelector('a[href="' + BASE + slug + '/"]'));
+      var a = document.querySelector('a[aria-label$=" ' + nm + '"][href^="' + BASE + '"]') || (slug && document.querySelector('article a[href="' + BASE + slug + '/"]'));
       var m = a && a.getAttribute('href').slice(BASE.length).match(/^([a-z0-9-]{1,40})\/$/);
       return m ? m[1] : '';
     }
@@ -1881,7 +1883,8 @@
     np.append(npT, npD, npR);
     function drawDateline() {
       var v = String(latest.version || '').split('.');
-      npIss.textContent = v.length > 1 ? T('Vol. {v} · No. {n}', { v: v[0], n: v.slice(1).join('.') }) : '';
+      // the issue number is the minor one: a fix's last number is left out (2.40.1 is still No. 40)
+      npIss.textContent = v.length > 1 && Number(v[1]) >= 0 ? T('Vol. {v} · No. {n}', { v: v[0], n: String(Number(v[1])) }) : '';
       npIss.hidden = !npIss.textContent;
       var d = new Date();
       npDay.textContent = window.BackRoomLang && BackRoomLang.get() !== 'en' ? BackRoomLang.date(d, { weekday: 'short', month: 'short', day: 'numeric' }) : DAY[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate();
