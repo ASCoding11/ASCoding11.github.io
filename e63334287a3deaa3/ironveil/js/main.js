@@ -5,7 +5,13 @@
   let last = 0, back = 'title', frames = 0, booted = false;
   MO.time = 0;
   const screens = ['title', 'note', 'pause', 'dead', 'done', 'settings', 'controls', 'missions'];
-  function show(name) { screens.forEach((s) => $(s).classList.toggle('on', s === name)); MO.screen = name; }
+  const MAIN = { title: 'b-deploy', note: 'b-accept', pause: 'b-resume', dead: 'b-retry', done: 'b-next', settings: 'b-sclose', controls: 'b-cclose', missions: 'b-mclose' };
+  /* Every menu works from the keyboard: when one opens its main button takes the focus (Enter presses it, Tab moves on),
+     and when play starts nothing keeps the focus, so Space and Enter go to the game and not to a button left behind. */
+  function show(name) { screens.forEach((s) => $(s).classList.toggle('on', s === name)); MO.screen = name;
+    let b = $(MAIN[name]); if (b && b.hidden) b = $('b-again');
+    if (b && !MO.touch) setTimeout(() => { if (MO.screen === name) b.focus({ preventScroll: true }); }, 60);
+    else if (!name && document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur(); }
   const bootStep = (p, t) => { $('boot-bar').style.width = (p * 100) + '%'; if (t) $('boot-sub').textContent = MO.T(t); };
   const later = (fn) => new Promise((res) => setTimeout(() => { fn(); res(); }, 30));
 
@@ -13,25 +19,33 @@
     try {
       $('logo').textContent = MO.GAME_NAME; document.title = MO.GAME_NAME;
       const canvas = $('view');
-      await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(); bootStep(0.15, 'Raising the storm'); });
       const def = MO.missions.pick(); MO.save.last = def.id; MO.store(); titleText(def);
+      await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(def.mood); bootStep(0.15, 'Raising the storm'); });
       await later(() => { MO.level.build(def); bootStep(0.7, 'Building the map'); });
       await later(() => { MO.fx.init(); MO.fx.setDry(MO.props.dry); MO.weapon.init(); MO.actions.init(); MO.hud.init(); MO.input.init(canvas); bootStep(0.95, 'Checking the weapon'); });
-      await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); ui(); booted = true; bootStep(1); window.__ready = true;
+      await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); ui();
+        // one of each figure stands in front of the camera while the shaders are built, then goes (the programs stay)
+        const v = MO.missions.current.views[0], tmp = ['r', 's', 'f'].map((k, i) => MO.enemies.actor(k, v[3] + i * 0.8, v[5])); MO.R.camera.position.set(v[0], v[1], v[2]); MO.R.camera.lookAt(v[3], v[4], v[5]); MO.R.camera.updateMatrixWorld();
+        MO.R.warm(); tmp.forEach((s) => s.remove()); booted = true; bootStep(1); window.__ready = true;
         let ok = false; try { ok = localStorage.getItem('ironveil:terms') === '1'; } catch (e) {}
         M.state = 'title'; show(ok ? 'title' : 'note'); $('boot').classList.add('done'); requestAnimationFrame(frame); });
     } catch (e) { MO.errors.push(String(e && e.stack || e)); $('boot-sub').textContent = 'Could not start: ' + (e && e.message || e); console.error(e); }
   }
 
+  let deployT = 0;      // a deploy is fading in: a second click (a double-click on Deploy or Retry) must not start the mission twice
   function deploy(fromCp) {
+    if (deployT) return;
     MO.audio.init(); MO.audio.setVolume(MO.settings.vol); MO.audio.play('ui_click');
     $('fade').classList.add('on');
-    setTimeout(() => { show(''); M.begin(!!fromCp); if (M.state === 'done' || M.state === 'dead' || M.state === 'title' || !fromCp) M.intro(); else M.state = 'play'; if (fromCp) M.state = 'play';
+    deployT = setTimeout(() => { deployT = 0; show(''); M.begin(!!fromCp); MO.R.warm();      // (behind the fade: anything this mission adds is compiled before the first frame of play)
+      // back in from a checkpoint: straight into play (the opening title card and radio lines are for a fresh start)
+      if (fromCp && M.hasCp()) { M.state = 'play'; document.getElementById('intro').classList.remove('on'); } else M.intro();
       MO.hud.show(true); MO.input.active = true; MO.input.lock(); MO.audio.pause(false); MO.audio.setRain(1); MO.audio.setMusic(true); $('fade').classList.remove('on'); }, 650);
   }
   function pause(on) { if (on) { if (M.state !== 'play' && M.state !== 'intro') return; M.prev = M.state; M.state = 'pause'; MO.input.active = false; MO.input.unlock(); MO.audio.pause(true); $('p-obj').textContent = MO.T(MO.missions.current.title) + ': ' + MO.T(MO.missions.current.objective(M).title); show('pause'); }
     else { M.state = M.prev || 'play'; show(''); MO.input.active = true; MO.input.lock(); MO.audio.pause(false); last = performance.now(); } }
-  function toTitle() { M.state = 'title'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); MO.R.hideWeapon = true; MO.enemies.clear(); MO.audio.pause(false); MO.audio.setMusic(false); MO.audio.setRain(0.5); MO.audio.setIntensity(0); show('title'); }
+  function toTitle() { if (deployT) { clearTimeout(deployT); deployT = 0; $('fade').classList.remove('on'); }      // (Retry, then Quit before the fade is over: quitting wins)
+    M.state = 'title'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); MO.R.hideWeapon = true; MO.enemies.clear(); MO.squad.clear(); MO.audio.pause(false); MO.audio.setMusic(false); MO.audio.setRain(0.5); MO.audio.setIntensity(0); show('title'); }
   MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; MO.input.unlock(); show(s); });
 
   function titleText(def) {
@@ -57,10 +71,10 @@
     // [key, what it does, short title label or '' to leave it off the title]
     return [['W A S D', 'Move', 'Move'], ['Mouse / trackpad', 'Look (arrow keys also work)', 'Look'], ['Left click', 'Fire', 'Fire'],
       mac ? ['Left Shift (hold)', 'Aim down the sights (right click too)', 'Aim'] : ['Right click (hold)', 'Aim down the sights', 'Aim'],
-      mac ? ['Left Control (hold)', 'Sprint', 'Sprint'] : ['Shift (hold)', 'Sprint', 'Sprint'],
+      mac ? ['Left Control (hold) or W twice', 'Sprint', 'Sprint'] : ['Shift (hold) or W twice', 'Sprint', 'Sprint'],
       ['Space', 'Jump', 'Jump'], ['C', 'Crouch (toggle); while sprinting: slide', 'Crouch'], ['Z', 'Prone (toggle)', ''], ['R', 'Reload (automatic when empty)', 'Reload'],
       ['E', 'Hold to plant a charge', 'Plant charge'], ['F', 'Melee: silent, kills from behind', 'Melee'], ['G', 'Throw a grenade', 'Grenade'], ['T', 'Inspect weapon', ''], ['M', 'Map', 'Map'],
-      ['V', 'Ping a spot', ''], ['Tab / Caps Lock', 'Status', ''], ['Esc', 'Pause', '']];
+      ['1 / 2 / Q', 'Switch weapon (the mouse wheel too)', 'Switch'], ['V', 'Ping a spot', ''], ['Tab / Caps Lock', 'Status', ''], ['Esc', 'Pause', '']];
   }
   function keyLists() {
     const ctl = $('ctl-list'), tk = $('t-keys'); ctl.textContent = ''; tk.textContent = '';
@@ -86,8 +100,15 @@
     $('s-q').addEventListener('change', (e) => { S.quality = e.target.value; MO.store(); });
     $('s-sens').addEventListener('input', (e) => { S.sens = +e.target.value; }); $('s-fov').addEventListener('input', (e) => { S.fov = +e.target.value; });
     $('s-vol').addEventListener('input', (e) => { S.vol = +e.target.value; if (MO.audio.ready) MO.audio.setVolume(S.vol); });
+    $('s-mus').value = typeof S.music === 'number' ? S.music : 0.8; $('s-mus').addEventListener('input', (e) => { S.music = +e.target.value; });
     $('s-inv').addEventListener('change', (e) => { S.invertY = e.target.checked; });
+    $('s-bright').value = typeof S.bright === 'number' ? S.bright : 1; $('s-bright').addEventListener('input', (e) => { S.bright = +e.target.value; });      // render.js reads it every frame
     $('s-keys').value = S.keys; $('s-auto').checked = S.autoReload !== false; keyLists();
+    $('s-diff').value = S.diff || 'regular'; $('s-diff').addEventListener('change', (e) => { S.diff = e.target.value; MO.applyDiff(); MO.store(); });
+    $('s-shake').value = S.shake || 'full'; $('s-shake').addEventListener('change', (e) => { S.shake = e.target.value; MO.applyFeel(); MO.store(); });
+    $('s-hints').checked = S.hints !== false; $('s-hints').addEventListener('change', (e) => { S.hints = e.target.checked; if (S.hints) { MO.save.hintsSeen = {}; MO.hud.resetHints(); } MO.store(); });      // (back on: every hint again)
+    $('s-flash').checked = !!S.flash; $('s-flash').addEventListener('change', (e) => { S.flash = e.target.checked; MO.applyFeel(); MO.store(); });
+    $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); $('s-vibe').checked = S.vibe !== false; $('s-vibe').addEventListener('change', (e) => { S.vibe = e.target.checked; MO.store(); if (S.vibe) MO.buzz(40); });      // (only where a phone can buzz)
     $('s-keys').addEventListener('change', (e) => { S.keys = e.target.value; MO.store(); keyLists(); MO.input.reset(); });
     $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); $('s-blood').addEventListener('change', (e) => { S.blood = e.target.checked; });
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
@@ -95,18 +116,18 @@
     if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply(document.body);
   }
 
-  let tvi = 0, tvt = 0;
+  let tvi = 0, tvt = 0, pauseDrawn = 0;
   function frame(now, manual) {
     if (manual !== true) requestAnimationFrame(frame);
     let dt; if (manual === true) dt = 0.033; else { dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0.016)); last = now; } frames++;
     const P = MO.player, R = MO.R, I = MO.input, st = M.state;
-    if (st === 'pause') { R.render(MO.time, 0); return; }
+    if (st === 'pause') { if (now - pauseDrawn > 250) { pauseDrawn = now; R.render(MO.time, 0); } return; }      // paused: the picture behind the menu is still, so draw it four times a second (for a resize), not sixty
     MO.time += dt;
     if (st === 'play' || st === 'intro' || st === 'dead' || st === 'done') {
       I.poll(dt); if (st === 'intro') { I.fire = false; }
       if (I.pauseP && (st === 'play' || st === 'intro')) { I.endFrame(); pause(true); return; }
       if (st === 'done') { I.mx = I.my = 0; I.fire = false; }
-      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt); MO.enemies.update(dt); M.update(dt); if (st === 'play' || st === 'intro') MO.hud.update(dt);
+      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt); MO.enemies.update(dt); MO.squad.update(dt); M.update(dt); if (st === 'play' || st === 'intro') MO.hud.update(dt);
       I.endFrame();
     } else {      // title: a slow drift past three views of the hamlet
       const TV = MO.missions.current.views; tvt += dt; if (tvt > 14) { tvt = 0; tvi = (tvi + 1) % TV.length; } const v = TV[tvi % TV.length], k = tvt / 14;
@@ -116,13 +137,25 @@
     }
     if (st !== 'title') R.mFinal.uniforms.uFade.value = 1;
     MO.fx.update(dt, MO.time); MO.level.update(MO.time); MO.sky.update(MO.time, dt);
-    if (MO.fx.shake > 0) { const s = MO.fx.shake * 0.02; R.camera.rotation.x += (Math.random() - 0.5) * s; R.camera.rotation.y += (Math.random() - 0.5) * s; R.camera.rotation.z += (Math.random() - 0.5) * s; }
+    if (MO.fx.shake > 0 && MO.shakeK > 0) { const t = Math.min(1, MO.fx.shake), k = t * t * MO.shakeK, a = MO.time * 18;      // trauma squared, as sums of sines at unrelated rates: a wobble, not a buzz
+      R.camera.rotation.x += 0.008 * k * (Math.sin(a * 1.7) + 0.5 * Math.sin(a * 4.1 + 1.3)); R.camera.rotation.y += 0.008 * k * (Math.sin(a * 2.3 + 0.7) + 0.5 * Math.sin(a * 3.7)); R.camera.rotation.z += 0.009 * k * Math.sin(a * 1.1 + 2.1); }
     if (MO.audio.ready) { const c = R.camera, e = c.matrixWorld.elements; c.updateMatrixWorld(); MO.audio.setListener(c.position.x, c.position.y, c.position.z, -e[8], -e[9], -e[10], e[4], e[5], e[6]);
       let dry = false; for (const b of MO.props.dry) if (P.pos.x > b.minX && P.pos.x < b.maxX && P.pos.z > b.minZ && P.pos.z < b.maxZ) dry = true; if (st !== 'title' && dry !== MO._dry) { MO._dry = dry; MO.audio.setRain(dry ? 0.45 : 1); } }
     if (manual !== true) R.render(MO.time, dt);
     window.__frames = frames;
   }
-  /* hooks for automated tests */
-  window.__mo = { MO: MO, step: (n) => { for (let i = 0; i < n; i++) frame(performance.now(), true); }, deploy: deploy, pause: pause, tp: (x, z, yaw) => { MO.player.pos.set(x, 0, z); if (yaw !== undefined) MO.player.yaw = yaw; }, state: () => M.state };
+  /* hooks for automated tests. reach(): can whoever walks by the path grid (the squad, the enemy) get from the start to
+     each target, from there to its checkpoint and the way out, and from every gate to each target? It returns what
+     cannot be reached, so an empty list is a pass. Run it after changing a map: a gap the player squeezes through
+     can still be closed to everyone else, and a checkpoint can end up inside something added later. */
+  window.__mo = { MO: MO, step: (n) => { for (let i = 0; i < n; i++) frame(performance.now(), true); }, deploy: deploy, pause: pause, tp: (x, z, yaw) => { MO.player.pos.set(x, 0, z); if (yaw !== undefined) MO.player.yaw = yaw; }, state: () => M.state,
+    reach: () => { const L = MO.level, Ph = MO.phys, s = L.spawn, bad = [], ok = (ax, az, x, z) => { const p = Ph.path(ax, az, x, z), e = p && p[p.length - 1]; return !!e && Math.hypot(e.x - x, e.z - z) < 1.5; };
+      L.targets.forEach((t) => { const r = (t.reach || 2.6) - 0.3; let q = null;        // somewhere to stand at the target, with a clear view of it, that you can walk to from the start
+        if ((t.y0 || 0) > 1) { if (t.foot && Ph.walkable(t.foot.x, t.foot.z) && ok(s.x, s.z, t.foot.x, t.foot.z)) q = [t.foot.x, t.foot.z]; }      // up on a floor the grid doesn't know (a roof): the foot of the way up instead
+        else for (let k = 0; k < 16 && !q; k++) { const a = k / 16 * 6.283, x = t.x + Math.cos(a) * r, z = t.z + Math.sin(a) * r; if (Ph.walkable(x, z) && M.clear(t, x, (t.y0 || 0) + 1.66, z) && ok(s.x, s.z, x, z)) q = [x, z]; }
+        if (!q) { bad.push('target ' + t.id); return; }
+        if (t.cp && !(t.cp.y > 1) && (!Ph.walkable(t.cp.x, t.cp.z) || Ph.blocked(t.cp.x, 0, t.cp.z, 0.34, 1.78) || !ok(q[0], q[1], t.cp.x, t.cp.z))) bad.push('checkpoint ' + t.id);
+        if (!ok(q[0], q[1], L.exit.x, L.exit.z)) bad.push('exit from ' + t.id); L.gates.forEach((g, j) => { if (!ok(g.x, g.z, q[0], q[1])) bad.push('gate ' + j + ' to ' + t.id); }); });
+      return bad; } };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot); else boot();
 })();

@@ -46,7 +46,7 @@
     for (var k in R.skyU) u[k] = R.skyU[k];
     var wv = WAVES.map(function (w) { return 'vec4(' + w.slice(0, 4).map(function (n) { return n.toFixed(3); }).join(',') + ')'; });
     var mat = S.mat = new T.ShaderMaterial({
-      uniforms: u, fog: true, transparent: true, depthWrite: true,
+      uniforms: u, fog: true, transparent: true, depthWrite: true, defines: q > 0 ? { SEA_FINE: '' } : {},
       vertexShader: [
         'uniform float uTime; uniform float uSwell; varying vec3 vW; varying float vH;',
         '#include <fog_pars_vertex>',
@@ -78,6 +78,10 @@
         'void main(){',
         '  vec3 V = normalize(cameraPosition - vW); float dist = length(cameraPosition - vW);',
         '  vec2 sl = ripple(vW.xz, uTime) * mix(1.0, 0.25, smoothstep(30.0, 260.0, dist));',
+        '  #ifdef SEA_FINE',
+        '  { float nk = 1.0 - smoothstep(12.0, 70.0, dist); if (nk > 0.01) { float e2 = 0.05; vec2 q2 = vW.xz * 3.3 + vec2(-uTime * 0.7, uTime * 0.5), q3 = vW.xz * 7.1 + vec2(uTime * 0.9, uTime * 0.6);',
+        '    sl += (vec2(vn(q2 + vec2(e2, 0.)) - vn(q2 - vec2(e2, 0.)), vn(q2 + vec2(0., e2)) - vn(q2 - vec2(0., e2))) * 1.5 + vec2(vn(q3 + vec2(e2, 0.)) - vn(q3 - vec2(e2, 0.)), vn(q3 + vec2(0., e2)) - vn(q3 - vec2(0., e2))) * 0.9) * nk; } }',
+        '  #endif',
         '  vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y));',
         '  vec2 duv = (vW.xz - uHF.xy) / uHF.zw; float ground = texture2D(tDepth, duv).r; float depth = max(0.0, -ground + vH);',
         '  if (duv.x < 0.0 || duv.y < 0.0 || duv.x > 1.0 || duv.y > 1.0) depth = 60.0;',
@@ -88,7 +92,7 @@
         '  vec3 body = mix(uShallow, uDeep, sh) * (0.35 + 0.65 * max(uSunDir.y, 0.15)) * (uZenith*0.8 + uHorizon*0.5);',
         '  body += uShallow * 0.25 * pow(max(dot(-V, uSunDir), 0.0), 3.0) * (1.0 - sh);',   // light through the shallows
         '  vec3 col = mix(body, refl, fres);',
-        '  vec3 H = normalize(uSunDir + V); float spec = pow(max(dot(N, H), 0.0), 380.0) * 18.0 + pow(max(dot(N, H), 0.0), 40.0) * 0.18;',
+        '  vec3 H = normalize(uSunDir + V); float spec = pow(max(dot(N, H), 0.0), 300.0) * 7.0 + pow(max(dot(N, H), 0.0), 40.0) * 0.2;',
         '  col += uSunCol * spec * smoothstep(-0.02, 0.1, uSunDir.y);',
         '  float foamN = vn(vW.xz*1.7 + uTime*0.4) * vn(vW.xz*0.6 - uTime*0.2);',
         '  float foam = smoothstep(0.9, 0.0, depth) * smoothstep(0.15, 0.5, foamN + 0.35*sin(uTime*1.3 + depth*9.0));',

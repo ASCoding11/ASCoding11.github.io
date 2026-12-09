@@ -202,7 +202,20 @@
       };
       m.customProgramCacheKey = function () { return 'rp-skin'; };
     } else if (/Eye/.test(m.name)) { m.roughness = 0.08; }
-    else m.roughness = 1;
+    else {
+      // cloth and hair: a soft sheen where the surface turns away from the eye, in the sky's colour, so a black
+      // suit keeps its shape (lapels, sleeves, the line of the back) instead of being one dark cut-out
+      m.roughness = 1;
+      m.onBeforeCompile = function (sh) {
+        sh.uniforms.uRim = RP.R.rimU;
+        sh.fragmentShader = 'uniform vec3 uRim;\n' + sh.fragmentShader.replace('#include <lights_fragment_end>', [
+          '#include <lights_fragment_end>',
+          '{ float rimK = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);',
+          '  float skyK = 0.45 + 0.55 * clamp(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);',
+          '  reflectedLight.indirectSpecular += uRim * rimK * skyK; }'].join('\n'));
+      };
+      m.customProgramCacheKey = function () { return 'rp-sheen'; };
+    }
   }
 
   // ------------------------------------------------------------------ helpers
@@ -329,13 +342,26 @@
       [0.5, { root: [['lift', -0.35], ['x', 360 * D]], spine_01: [['x', 20 * D]], thigh_l: [['x', -60 * D]], thigh_r: [['x', -50 * D]], calf_l: [['x', 90 * D]], calf_r: [['x', 70 * D]] }],
       [0.62, { root: [['x', 360 * D]] }]], spinRoot: true },
     jump: { dur: 0.5, keys: [[0, {}], [0.12, { thigh_l: [['x', -40 * D]], calf_l: [['x', 60 * D]], thigh_r: [['x', 10 * D]], calf_r: [['x', 30 * D]], upperarm_l: [['x', -30 * D]], upperarm_r: [['x', 20 * D]] }], [0.5, { thigh_l: [['x', -30 * D]], calf_l: [['x', 50 * D]], thigh_r: [['x', -10 * D]], calf_r: [['x', 40 * D]] }]], hold: true },
+    jumpUp: { dur: 0.5, keys: [[0, {}], [0.14, { thigh_l: [['x', -32 * D]], calf_l: [['x', 58 * D]], thigh_r: [['x', -26 * D]], calf_r: [['x', 52 * D]], upperarm_l: [['x', -22 * D]], upperarm_r: [['x', -12 * D]] }], [0.5, { thigh_l: [['x', -18 * D]], calf_l: [['x', 34 * D]], thigh_r: [['x', -14 * D]], calf_r: [['x', 30 * D]] }]], hold: true },
     land: { dur: 0.32, keys: [[0, { root: [['lift', -0.22]], spine_01: [['x', 12 * D]], thigh_l: [['x', -35 * D]], thigh_r: [['x', -35 * D]], calf_l: [['x', 60 * D]], calf_r: [['x', 60 * D]] }], [0.32, {}]] },
     hardLand: { dur: 0.7, keys: [[0, { root: [['lift', -0.5]], spine_01: [['x', 30 * D]], spine_02: [['x', 15 * D]], thigh_l: [['x', -80 * D]], thigh_r: [['x', -80 * D]], calf_l: [['x', 120 * D]], calf_r: [['x', 120 * D]] }], [0.35, { root: [['lift', -0.4]], spine_01: [['x', 22 * D]], thigh_l: [['x', -60 * D]], thigh_r: [['x', -60 * D]], calf_l: [['x', 95 * D]], calf_r: [['x', 95 * D]] }], [0.7, {}]] },
+    // climbing a ledge: player.js moves the feet along the path (spring, hang, pull, knee over, stand) and grips the
+    // edge with both hands by IK; these are the legs and back on top of that
     climb: { dur: 0.95, keys: [
-      [0, { upperarm_l: [['x', -160 * D]], upperarm_r: [['x', -160 * D]], root: [['lift', -1.2]] }],
-      [0.35, { upperarm_l: [['x', -120 * D]], upperarm_r: [['x', -120 * D]], lowerarm_l: [['x', -60 * D]], lowerarm_r: [['x', -60 * D]], thigh_l: [['x', -90 * D]], calf_l: [['x', 100 * D]], spine_01: [['x', 25 * D]], root: [['lift', -0.6]] }],
-      [0.7, { upperarm_l: [['x', -30 * D]], upperarm_r: [['x', -30 * D]], thigh_l: [['x', -70 * D]], calf_l: [['x', 90 * D]], spine_01: [['x', 30 * D]], root: [['lift', -0.2]] }],
+      [0, {}],
+      [0.12, { root: [['lift', -0.12]], spine_01: [['x', 12 * D]], thigh_l: [['x', -40 * D]], thigh_r: [['x', -40 * D]], calf_l: [['x', 70 * D]], calf_r: [['x', 70 * D]], upperarm_l: [['x', -120 * D]], upperarm_r: [['x', -120 * D]] }],
+      [0.24, { spine_01: [['x', 8 * D]], thigh_l: [['x', -50 * D]], thigh_r: [['x', -35 * D]], calf_l: [['x', 85 * D]], calf_r: [['x', 70 * D]], upperarm_l: [['x', -160 * D]], upperarm_r: [['x', -160 * D]] }],
+      [0.45, { spine_01: [['x', 25 * D]], spine_02: [['x', 10 * D]], thigh_l: [['x', -95 * D]], calf_l: [['x', 110 * D]], thigh_r: [['x', -30 * D]], calf_r: [['x', 60 * D]], upperarm_l: [['x', -60 * D]], upperarm_r: [['x', -60 * D]] }],
+      [0.68, { spine_01: [['x', 32 * D]], spine_02: [['x', 12 * D]], thigh_l: [['x', -85 * D]], calf_l: [['x', 100 * D]], thigh_r: [['x', -5 * D]], calf_r: [['x', 35 * D]] }],
       [0.95, {}]] },
+    // over the top of a vault the back bends forward so the hands can go down onto it (gripLedge in player.js)
+    vaultLean: { dur: 1, keys: [[0, {}], [0.24, { spine_01: [['x', 24 * D]], spine_02: [['x', 14 * D]], neck_01: [['x', -16 * D]] }], [0.5, { spine_01: [['x', 16 * D]], spine_02: [['x', 8 * D]], neck_01: [['x', -10 * D]] }], [0.75, {}], [1, {}]] },
+    // a mantle onto a low top (up to the vault height): hands on it, the left foot up, push up and step on
+    mantle: { dur: 0.6, keys: [
+      [0, {}],
+      [0.16, { root: [['lift', -0.08]], spine_01: [['x', 28 * D]], spine_02: [['x', 10 * D]], thigh_l: [['x', -80 * D]], calf_l: [['x', 95 * D]], thigh_r: [['x', -8 * D]], calf_r: [['x', 25 * D]] }],
+      [0.36, { spine_01: [['x', 18 * D]], thigh_l: [['x', -55 * D]], calf_l: [['x', 70 * D]], thigh_r: [['x', 12 * D]], calf_r: [['x', 45 * D]] }],
+      [0.6, {}]] },
     getUp: { dur: 1.1, keys: [
       [0, { root: [['lift', -0.85], ['x', 70 * D]], spine_01: [['x', 30 * D]], thigh_l: [['x', -100 * D]], thigh_r: [['x', -60 * D]], calf_l: [['x', 120 * D]], calf_r: [['x', 100 * D]] }],
       [0.5, { root: [['lift', -0.5], ['x', 25 * D]], spine_01: [['x', 25 * D]], thigh_l: [['x', -80 * D]], calf_l: [['x', 100 * D]], thigh_r: [['x', -20 * D]], calf_r: [['x', 50 * D]] }],
@@ -435,7 +461,14 @@
     var self = this;
     this.mixer.addEventListener('finished', function (e) { self._finished(e.action); });
     this.setUpper(null, 0);
+    // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
+    if (this.bones.Head) {
+      this.root.updateMatrixWorld(true);
+      var hq0 = this.bones.Head.getWorldQuaternion(new T.Quaternion()), rq0 = this.root.getWorldQuaternion(new T.Quaternion());
+      this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize();
+    }
     this._snap = true; this.update(0); this._snap = false;
+    this._fresh = 3;
   }
   var AP = Actor.prototype;
   AP.bone = function (n) { return this.bones[n]; };
@@ -507,7 +540,7 @@
     this.moves.push(m);
     return m;
   };
-  AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || m.name === name) m.fadeOut = 0.15; }); };
+  AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) m.fadeOut = 0.15; }); };
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name) return this.moves[i]; return null; };
 
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
@@ -551,7 +584,7 @@
 
   var _cam = new T.Vector3();
   AP.update = function (dt) {
-    if (this.rag) { this.rag.pose(this); return; }
+    if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
     var st = this.st, i, k;
     // ---- LOD by camera distance
     var cam = RP.R && RP.R.camera;
@@ -571,12 +604,16 @@
       if (this._skip) { this._acc = (this._acc || 0) + dt; return; }
       dt += this._acc || 0; this._acc = 0;
     }
+    // a new actor's first few frames go straight to their pose: the graph would otherwise fade in from the rest pose
+    // (arms out at 45 degrees) over the first tenth of a second, which showed at every mission start
+    var fresh = this._fresh > 0 && !this._snap; if (fresh) { this._fresh--; this._snap = true; }
     // ---- locomotion weights
     this._strafeW = M.approach(this._strafeW, st.strafe, 5, dt);
     this._stealthW = M.approach(this._stealthW, st.stealth, 4, dt);
     this._sprintW = M.approach(this._sprintW, st.sprint, 3.5, dt);
     var s = st.speed, TU = RP.TUNING;
     var wIdle = 1 - M.smooth(s / 0.55), wWalk, wJog, wSprint = 0;
+    this._wIdle = wIdle;
     if (s <= TU.walk) { wWalk = 1 - wIdle; wJog = 0; }
     else if (s <= TU.jog) { var t = (s - TU.walk) / (TU.jog - TU.walk); wWalk = 1 - t; wJog = t; }
     else { var t2 = M.clamp((s - TU.jog) / (TU.sprint - TU.jog), 0, 1); wWalk = 0; wJog = 1 - t2; wSprint = t2; }
@@ -620,8 +657,8 @@
     for (i = 0; i < this.fulls.length; i++) { var f = this.fulls[i]; f.w = M.approach(f.w, f.target, f.rate, dt); f.action.setEffectiveWeight(f.w); F = Math.max(F, f.w); }
     this.fulls = this.fulls.filter(function (f) { if (f.w <= 0 && f.target === 0) { f.action.stop(); return false; } return true; });
     var U = 0;
-    for (i = 0; i < this.upper.length; i++) { var u = this.upper[i]; u.w = M.approach(u.w, u.target, u.rate, dt); U += u.w; }
-    var Uc = Math.min(1, U);
+    for (i = 0; i < this.upper.length; i++) { var u = this.upper[i]; u.w = this._snap && !u.once ? u.target : M.approach(u.w, u.target, u.rate, dt); U += u.w; }
+    var Uc = Math.min(1, U); this._Uc = Uc;
     // a one-shot upper clip over a held pose: the one-shot wins in proportion to its weight
     var onceW = 0; for (i = 0; i < this.upper.length; i++) if (this.upper[i].once) onceW = Math.max(onceW, this.upper[i].w);
     for (i = 0; i < this.upper.length; i++) { u = this.upper[i]; u.action.setEffectiveWeight(u.once ? u.w * (1 - F) : u.w * (1 - onceW) * (1 - F)); }
@@ -655,6 +692,174 @@
     this.model.position.set(0, 0, 0); this.model.rotation.set(0, 0, 0);
     this.root.updateMatrixWorld(true);
     this._post(dt, F);
+    if (fresh) this._snap = false;
+  };
+
+  // Running and walking on top of the clips. The motion-capture run plants each foot well out in front of the hips,
+  // which reads as leaning back into a lunge: the hips are carried forward over the feet (the legs re-solved so the
+  // feet stay exactly where the clip put them, so nothing slides). A held weapon pose freezes both arms, so the
+  // free arm pumps against the legs (the gun arm a little), timed from the thighs themselves so it always matches
+  // the step; and the shoulders turn against the hips, the head staying on the road.
+  var _gA = new T.Vector3(), _gB = new T.Vector3(), _gF = [new T.Vector3(), new T.Vector3()], _gQ = [new T.Quaternion(), new T.Quaternion()], _gS = ['l', 'r'];
+  function thighFwd(b, s, ax) {
+    b['thigh_' + s].getWorldPosition(_gA); b['calf_' + s].getWorldPosition(_gB); _gB.sub(_gA);
+    return Math.atan2(_gB.dot(ax.z), -_gB.dot(ax.y));
+  }
+  function softMax(x, m, k) { return (x + m + Math.sqrt((x - m) * (x - m) + k * k)) * 0.5; }
+  function softMin(x, m, k) { return (x + m - Math.sqrt((x - m) * (x - m) + k * k)) * 0.5; }
+  function swingArm(b, s, ang, flex, ax) {
+    rotWorld(b['upperarm_' + s], _q.setFromAxisAngle(ax.x, -ang));
+    if (flex > 0.01) rotWorld(b['lowerarm_' + s], _q.setFromAxisAngle(ax.x, -flex));
+  }
+  AP._gait = function (dt, F, ax) {
+    var b = this.bones, st = this.st, sp = st.speed || 0, i;
+    if (!b.thigh_l || !b.upperarm_l || !b.spine_03 || this.lodLevel > 0 || this.rag) return;
+    // standing: every standing clip shares one wide fighting stance (ankles 44 cm apart, one foot half a metre
+    // behind the other, knees out), which looked bow-legged from in front: the feet come in under the hips
+    var stand = (this._wIdle || 0) * (1 - F) * (1 - (this._turnW || 0)) * (1 - this._stealthW);
+    if (stand > 0.01) {
+      var R = this.root; b.pelvis.getWorldPosition(_gA); R.worldToLocal(_gA);
+      for (i = 0; i < 2; i++) {
+        var fs = b['foot_' + _gS[i]], ft = _gF[i];
+        fs.getWorldPosition(ft); fs.getWorldQuaternion(_gQ[i]); R.worldToLocal(ft);
+        ft.x += (_gA.x + (ft.x - _gA.x) * 0.6 - ft.x) * stand; ft.z += (_gA.z + (ft.z - _gA.z) * 0.62 - ft.z) * stand;
+        R.localToWorld(ft);
+      }
+      b.pelvis.position.y += 0.012 * stand / Math.max(1e-3, b.pelvis.parent.getWorldScale(_gB).y); b.pelvis.updateMatrixWorld(true);
+      for (i = 0; i < 2; i++) {
+        var sn = _gS[i], fo = b['foot_' + sn];
+        b['calf_' + sn].getWorldPosition(_gB).addScaledVector(ax.z, 0.3);
+        ikPole(b['thigh_' + sn], b['calf_' + sn], fo, _gF[i], _gB, 1);
+        fo.parent.getWorldQuaternion(_rq); fo.quaternion.copy(_rq.invert().multiply(_gQ[i])); fo.updateMatrixWorld(true);
+      }
+    }
+    if (this.airborne || sp < 0.3) return;
+    // stepping sideways (strafing while aiming, sliding along cover): the side-step clips cross one leg over the
+    // other into an X and the crouched ones open into the splits; keep each foot on its own side of the hips and
+    // within a stride's width (a soft limit, so it bends the step rather than snapping it)
+    var sw = this._strafeW * M.clamp(sp / 0.5, 0, 1) * (1 - F) * (this.moves.length ? 0 : 1);
+    if (sw > 0.02) {
+      var R2 = this.root; b.pelvis.getWorldPosition(_gA); R2.worldToLocal(_gA);
+      for (i = 0; i < 2; i++) {
+        var fsd = b['foot_' + _gS[i]], fp = _gF[i], sg = i === 0 ? 1 : -1;
+        fsd.getWorldPosition(fp); fsd.getWorldQuaternion(_gQ[i]); R2.worldToLocal(fp);
+        var lx = (fp.x - _gA.x) * sg, nx = softMin(softMax(lx, 0.09, 0.05), 0.3, 0.05);
+        fp.x += (nx - lx) * sg * sw; R2.localToWorld(fp);
+      }
+      for (i = 0; i < 2; i++) {
+        var sd2 = _gS[i], ff = b['foot_' + sd2];
+        b['calf_' + sd2].getWorldPosition(_gB).addScaledVector(ax.z, 0.3);
+        ikPole(b['thigh_' + sd2], b['calf_' + sd2], ff, _gF[i], _gB, 1);
+        ff.parent.getWorldQuaternion(_rq); ff.quaternion.copy(_rq.invert().multiply(_gQ[i])); ff.updateMatrixWorld(true);
+      }
+    }
+    var calm = (1 - F) * (1 - this._stealthW) * (this.moves.length ? 0 : 1) * M.clamp(sp / 0.8, 0, 1);
+    if (calm < 0.01) return;
+    var run = M.clamp((sp - 2) / 1.9, 0, 1), fwd = 1 - this._strafeW, spr = this._sprintW, R3 = this.root, pel = b.pelvis;
+    // Hips. The clips plant each foot well out in front of the hips, and the sprint sinks the hips 15 cm into every
+    // step (to 20 cm under standing height): both read as lunging. The hips are carried forward over the feet, and
+    // their bounce is cut (halved at a sprint) and lifted a little, around its own middle kept over a stride or two.
+    // The legs are then re-solved: a foot on the ground stays exactly where the clip put it (nothing slides), and a
+    // foot in the air behind the hips goes with them (pinning that one as well stretched the trailing leg out straight
+    // behind, like a dancer's, at every stride).
+    pel.getWorldPosition(_gA); R3.worldToLocal(_gA);
+    var py0 = _gA.y, pz0 = _gA.z, gk = calm * fwd * run;
+    this._pelM = this._pelM == null || gk < 0.01 ? py0 : M.damp(this._pelM, py0, 2.5, dt);
+    var drive = gk * (0.16 + 0.05 * spr), dy = (this._pelM - py0) * gk * (0.2 + 0.3 * spr) + gk * (0.015 + 0.03 * spr);
+    if (drive > 0.002 || Math.abs(dy) > 0.002) {
+      for (i = 0; i < 2; i++) {
+        var fb = b['foot_' + _gS[i]]; fb.getWorldPosition(_gF[i]); fb.getWorldQuaternion(_gQ[i]);
+        R3.worldToLocal(_gB.copy(_gF[i]));
+        var carry = M.smooth(M.clamp((_gB.y - 0.08) / 0.2, 0, 1)) * M.smooth(M.clamp((pz0 + drive - _gB.z - 0.1) / 0.25, 0, 1));
+        _gF[i].addScaledVector(ax.z, drive * carry).addScaledVector(ax.y, dy * carry);
+      }
+      pel.getWorldPosition(_gA).addScaledVector(ax.z, drive).addScaledVector(ax.y, dy); pel.parent.worldToLocal(_gA); pel.position.copy(_gA); pel.updateMatrixWorld(true);
+      for (i = 0; i < 2; i++) {
+        var sd = _gS[i], foot = b['foot_' + sd];
+        b['calf_' + sd].getWorldPosition(_gB).addScaledVector(ax.z, 0.3);
+        ikPole(b['thigh_' + sd], b['calf_' + sd], foot, _gF[i], _gB, 1);
+        foot.parent.getWorldQuaternion(_rq); foot.quaternion.copy(_rq.invert().multiply(_gQ[i])); foot.updateMatrixWorld(true);
+      }
+    }
+    // the legs' scissor: positive when the right knee is ahead
+    var d = (thighFwd(b, 'r', ax) - thighFwd(b, 'l', ax)) * 0.5 * fwd;
+    var up = this._upperName || '', held = this._Uc || 0;
+    if (held > 0.01 && /^holdPistol/.test(up)) {
+      var amp = calm * held * (0.6 - 0.15 * run);
+      swingArm(b, 'l', d * amp, calm * held * (0.25 + 0.75 * run) * (0.9 + d * 0.4), ax);
+      swingArm(b, 'r', -d * amp * 0.4, 0, ax);
+    }
+    // Shoulders. A held pose freezes the upper body, so there they are turned against the legs. Running free, the
+    // clips already swing them, the sprint far too much (the shoulder line through 43 degrees each stride, on average
+    // 5 to one side, so the chest turned to face the camera every other step): running, that swing is cut, about its
+    // own middle, to two thirds at a jog and under half at a sprint, with the bias taken out; the head stays on the
+    // road. (This used to add a turn against the legs here too, which more than doubled the sprint's swing.)
+    var tw = d * calm * (0.12 + 0.12 * run) * held;
+    b.upperarm_l.getWorldPosition(_gA); b.upperarm_r.getWorldPosition(_gB); _gB.sub(_gA);
+    var shY = Math.atan2(_gB.dot(ax.z), -_gB.dot(ax.x)), fk = calm * fwd * (1 - held) * run;
+    this._shM = this._shM == null || fk < 0.01 ? shY : M.damp(this._shM, shY, 1.2, dt);
+    tw += ((shY - this._shM) * (0.65 - 0.2 * spr) - shY) * fk * -1;
+    if (Math.abs(tw) > 1e-3) {
+      b.spine_01.getWorldPosition(_gA); b.spine_03.getWorldPosition(_gB); _gB.sub(_gA).normalize();
+      if (b.spine_02 && fk > 0.01) { rotWorld(b.spine_02, _q.setFromAxisAngle(_gB, -tw * 0.4)); rotWorld(b.spine_03, _q.setFromAxisAngle(_gB, -tw * 0.6)); }
+      else rotWorld(b.spine_03, _q.setFromAxisAngle(_gB, -tw));
+      if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(ax.y, tw * (0.8 + 0.2 * fk)));
+    }
+    // Arms. The walk, jog and sprint clips were captured with a pistol in the right hand: that arm stays up in front of
+    // the chest (at a sprint pumping to the chin) and never swings back, while the left arm swings free. Moving with
+    // nothing held up, the right arm takes the left one's swing from half a stride before, mirrored: the left hand and elbow are
+    // logged against the gait phase (relative to their shoulder, in the body's frame), and the right arm reaches for
+    // the mirror image of where they were (a two-bone reach, elbow toward the mirrored elbow), so the arms pump evenly.
+    var pump = calm * fwd * (1 - held) * M.clamp((sp - 1.9) / 1.1, 0, 1);
+    if (b.lowerarm_r && b.lowerarm_l && b.hand_l && b.hand_r) {
+      var AB = this._armB || (this._armB = { t: 0, h: [], e: [], at: [] }), NB = 24, ph = this.phase, now = (AB.t += dt);
+      var bi = Math.round(ph * NB) % NB;
+      if (!AB.h[bi]) { AB.h[bi] = new T.Vector3(); AB.e[bi] = new T.Vector3(); }
+      b.upperarm_l.getWorldPosition(_gA); R3.worldToLocal(_gA);
+      b.hand_l.getWorldPosition(_gB); R3.worldToLocal(AB.h[bi].copy(_gB)).sub(_gA);
+      b.lowerarm_l.getWorldPosition(_gB); R3.worldToLocal(AB.e[bi].copy(_gB)).sub(_gA);
+      AB.at[bi] = now;
+      var ak = calm * fwd * (1 - held) * M.clamp((sp - 0.6) / 0.6, 0, 1) * (this.moves.length ? 0 : 1) * (1 - pump), f2 = ((ph + 0.5) % 1) * NB, i0 = Math.floor(f2) % NB, i1 = (i0 + 1) % NB, wf = f2 - Math.floor(f2);
+      if (ak > 0.01 && AB.h[i0] && AB.h[i1] && now - AB.at[i0] < 1.2 && now - AB.at[i1] < 1.2) {
+        b.upperarm_r.getWorldPosition(_gA); R3.worldToLocal(_gA);
+        _gB.lerpVectors(AB.h[i0], AB.h[i1], wf); _gB.x = -_gB.x; R3.localToWorld(_gB.add(_gA));
+        _gF[0].lerpVectors(AB.e[i0], AB.e[i1], wf); _gF[0].x = -_gF[0].x; R3.localToWorld(_gF[0].add(_gA));
+        ikPole(b.upperarm_r, b.lowerarm_r, b.hand_r, _gB, _gF[0], ak);
+      }
+    }
+    // Running arms. At a jog or a sprint with nothing held up (a pistol is carried down at a run; a long gun has its own
+    // held pose), both arms pump against the legs: elbows bent near a right angle, out a little and pointing back, the
+    // hand rising toward the chest as its arm comes forward and going back past the hip, wider and harder with speed.
+    // Timed from the thighs themselves (their scissor, divided by its own recent peak), so the arms always match the
+    // step whatever the clip or speed. A pistol hand pumps less and keeps the muzzle low. Two-bone reach per arm.
+    var dr = (thighFwd(b, 'r', ax) - thighFwd(b, 'l', ax)) * 0.5;
+    this._dEnv = Math.max(Math.abs(dr), (this._dEnv || 0.3) * Math.exp(-dt * 1.2));
+    var u = M.clamp(dr / Math.max(0.12, this._dEnv), -1, 1), spN = M.clamp((sp - 2.5) / 4, 0, 1);
+    // A long gun held at a run rides the stride instead of gliding along frozen: the chest dips at each footfall (legs
+    // widest apart) and the muzzle sinks toward low ready as the run gets faster (the left hand follows by its IK)
+    var rk = held * calm * fwd * run * (/^holdRifle/.test(up) ? 1 : 0);
+    if (rk > 0.01 && b.upperarm_r) {
+      rotWorld(b.spine_03, _q.setFromAxisAngle(ax.x, rk * 0.07 * (Math.abs(u) - 0.45)));
+      rotWorld(b.upperarm_r, _q.setFromAxisAngle(ax.x, rk * (0.16 + 0.04 * Math.abs(u))));
+    }
+    if (pump > 0.01 && b.lowerarm_r && b.lowerarm_l && b.hand_l && b.hand_r) {
+      var A = 0.6 + 0.35 * spN, c0 = -0.12, gunR = this.held && this.held.userData.oneHand && !this.held.userData.oneHandMelee;
+      for (i = 0; i < 2; i++) {
+        var s = i === 0 ? 1 : -1, sn2 = _gS[i], ua = b['upperarm_' + sn2], la = b['lowerarm_' + sn2], ha = b['hand_' + sn2];
+        var gk2 = i === 1 && gunR, amp2 = A * (gk2 ? 0.45 : 1), th = c0 + amp2 * u * s;
+        var fl = gk2 ? 1.5 + 0.1 * u * s : 1.25 + 0.1 * spN + 0.15 * (th - c0) / A, a2 = Math.min(th + fl, 1.85 + 0.1 * spN);
+        var inw = 0.2 + 0.25 * Math.max(0, Math.sin(th));
+        ua.getWorldPosition(_gA); la.getWorldPosition(_gB); ha.getWorldPosition(_gF[1]);
+        var Lu = _gA.distanceTo(_gB), Lf = _gB.distanceTo(_gF[1]);
+        // elbow, then hand: body frame x = the character's left, so "out" is +x for the left arm and -x for the right
+        _gB.copy(ax.x).multiplyScalar(s * 0.07).addScaledVector(ax.y, -Math.cos(th)).addScaledVector(ax.z, Math.sin(th)).normalize();
+        _gF[0].copy(_gA).addScaledVector(_gB, Lu);
+        _gB.copy(ax.x).multiplyScalar(-s * inw).addScaledVector(ax.y, -Math.cos(a2)).addScaledVector(ax.z, Math.sin(a2)).normalize();
+        _gF[1].copy(_gF[0]).addScaledVector(_gB, Lf);
+        _gF[0].addScaledVector(ax.x, s * 0.1).addScaledVector(ax.z, -0.45).addScaledVector(ax.y, -0.15);   // pole: out, back
+        ikPole(ua, la, ha, _gF[1], _gF[0], pump);
+      }
+    }
   };
 
   // lean, code moves, flinch, aim offset, left-hand IK
@@ -662,15 +867,17 @@
     var b = this.bones, st = this.st;
     var rq = this.root.quaternion, ax = {};
     for (var key in AXES) ax[key] = AXES[key].clone().applyQuaternion(rq);
+    this._gait(dt, F, ax);
     // posture: the motion-capture loops lean far forward (jog ~25, sprint 35-80 degrees from hips to head); a
-    // GTA-style run is nearly upright. Measure the lean after the clips and pull it to a target by speed
-    // (walk 3, jog 9, sprint 15 degrees), and take out sideways roll, over spine_01 and spine_02.
+    // GTA-style run leans a little into the stride. Measure the lean after the clips and pull it to a target by
+    // speed (walk 3, jog about 11, sprint 13 degrees), and take out sideways roll, over spine_01 and spine_02. (One
+    // pass lands a few degrees short of the target: a sprint ends at about 20 degrees from hips to head.)
     if (b.Head && b.spine_02 && !this.rag) {
-      var pw = (1 - F) * M.clamp(st.speed / 1.2, 0, 1);
+      var pw = (1 - F) * M.clamp(st.speed / 1.2, 0, 1) * (1 - this._stealthW);
       if (pw > 0.01) {
         b.pelvis.getWorldPosition(_pv); b.Head.getWorldPosition(_hv); _hv.sub(_pv);
         var len = _hv.length(); _hv.divideScalar(len);
-        var fz = _hv.dot(ax.z), tgt = (st.speed < 2 ? 3 : st.speed < 4.5 ? 3 + (st.speed - 2) / 2.5 * 6 : 9 + Math.min(1, (st.speed - 4.5) / 2) * 6) * Math.PI / 180;
+        var fz = _hv.dot(ax.z), tgt = (st.speed < 2 ? 3 : st.speed < 4.5 ? 3 + (st.speed - 2) / 2.5 * 10 : 13) * Math.PI / 180;
         _wv.copy(ax.y).multiplyScalar(Math.cos(tgt)).addScaledVector(ax.z, (fz >= 0 ? 1 : -1) * Math.sin(tgt));
         _pq.setFromUnitVectors(_hv, _wv);
         _q.copy(_qI).slerp(_pq, 0.55 * pw); rotWorld(b.spine_01, _q);
@@ -680,11 +887,28 @@
     // lean into turns (roll) and with acceleration (pitch), more when sprinting
     var leanT = M.clamp(-(st.turnRate || 0) * st.speed * 0.035, -0.32, 0.32) * (1 - this._strafeW * 0.7);
     this._lean = M.damp(this._lean, leanT, 6, dt);
-    var pitchT = M.clamp((st.accel || 0) * 0.025 + this._sprintW * 0.12, -0.18, 0.25);
+    var pitchT = M.clamp((st.accel || 0) * 0.025 + this._sprintW * 0.03, -0.18, 0.25) + this._stealthW * 0.17 * (1 - M.clamp(st.speed / 1.2, 0, 1));
     this._pitchLean = M.damp(this._pitchLean, pitchT, 5, dt);
     if (b.spine_01 && (Math.abs(this._lean) > 0.002 || Math.abs(this._pitchLean) > 0.002)) {
       rotWorld(b.spine_01, _q.setFromAxisAngle(ax.z, this._lean * 0.6));
       rotWorld(b.spine_01, _q.setFromAxisAngle(ax.x, this._pitchLean));
+    }
+    // gaze: straightening the clips' forward lean (above) tips the head back with the chest, so a walking guard
+    // looked 8-10 degrees up at the sky and the player's walk 7 (standing, both look about 7 down). Moving and not
+    // aiming, the face is brought back to looking a little down the way ahead (7 degrees walking, 10 running),
+    // half through the neck and half through the head
+    if (this._headFwd && b.Head && b.neck_01 && !this.rag && !this.moves.length && !/aim|fire|Cover/i.test(this._upperName || '')) {
+      var gw = (1 - F) * M.clamp(st.speed / 0.8, 0, 1) * (1 - (this._wAim || 0));
+      if (gw > 0.01) {
+        b.Head.getWorldQuaternion(_rq); _hv.copy(this._headFwd).applyQuaternion(_rq);
+        var gp = Math.asin(M.clamp(_hv.y, -1, 1)), gt = -0.12 - 0.055 * M.clamp((st.speed - 2) / 3, 0, 1);
+        var dp = M.clamp(gt - gp, -0.6, 0.6) * gw;
+        _wv.crossVectors(_hv, ax.y);
+        if (Math.abs(dp) > 0.003 && _wv.lengthSq() > 1e-4) {
+          _wv.normalize();
+          rotWorld(b.neck_01, _q.setFromAxisAngle(_wv, dp * 0.5)); rotWorld(b.Head, _q.setFromAxisAngle(_wv, dp * 0.5));
+        }
+      }
     }
     // code moves
     var rootLift = 0, rootPitch = 0;
@@ -838,7 +1062,7 @@
   AP._feet = function (dt, F) {
     var b = this.bones;
     if (!RP.W || !b.foot_l || this.noFootIK || this.lodLevel > 0 || F > 0.4 || this.airborne) { this._pelOff = 0; this._fd = null; return; }
-    for (var i = 0; i < this.moves.length; i++) if (this.moves[i].def.spinRoot || this.moves[i].name === 'climb') return;
+    for (var i = 0; i < this.moves.length; i++) if (this.moves[i].def.spinRoot || this.moves[i].name === 'climb' || this.moves[i].name === 'mantle') return;
     var fd = this._fd || (this._fd = { l: 0, r: 0 }), ry = this.root.position.y, sides = ['l', 'r'], k = this._snap ? 1 : Math.min(1, dt * 16);
     for (i = 0; i < 2; i++) {
       var s = sides[i]; b['foot_' + s].getWorldPosition(_fp);
@@ -847,12 +1071,14 @@
       if (_fp.y - ry > 0.25) d *= 0.4;                 // a foot swinging high through the air mostly keeps its arc
       fd[s] += (d - fd[s]) * k;
     }
-    var po = Math.min(fd.l, fd.r, 0);
+    // the hips come down at most 26 cm: on ground falling away faster than a leg can follow (a bank, a cliff edge) a
+    // deeper drop folded the legs into a kneel; that foot is left a little short of the ground instead
+    var po = Math.max(-0.26, Math.min(fd.l, fd.r, 0));
     this._pelOff = po;
     if (Math.abs(fd.l) < 0.004 && Math.abs(fd.r) < 0.004) return;
     this.model.position.y += po; this.model.updateMatrixWorld(true);
     for (i = 0; i < 2; i++) {
-      s = sides[i]; var lift = fd[s] - po; if (lift < 0.004) continue;
+      s = sides[i]; var lift = Math.min(0.42, fd[s] - po); if (lift < 0.004) continue;
       var foot = b['foot_' + s]; foot.getWorldPosition(_ft); foot.getWorldQuaternion(_wq);
       _ft.y += lift;
       b['thigh_' + s].getWorldPosition(_fk); _fk.add(_lhD.set(0, -0.3, 1).applyQuaternion(this.root.quaternion));

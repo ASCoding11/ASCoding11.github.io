@@ -13,7 +13,7 @@
     if (A.ok) { if (ctx.state === 'suspended') ctx.resume(); return; }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     A.ctx = ctx;
-    master = ctx.createGain(); master.gain.value = RP.settings.volume;
+    master = ctx.createGain(); master.gain.value = RP.settings.volume * RP.settings.volume;   // squared: the slider then sounds even along its length (a straight gain is nearly all in the bottom third)
     var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.2;
     master.connect(comp); comp.connect(ctx.destination);
     sfx = ctx.createGain(); sfx.connect(master);
@@ -24,7 +24,7 @@
     A.ok = true;
     ambience();
   };
-  A.setVolume = function (v) { if (master) master.gain.value = v; };
+  A.setVolume = function (v) { if (master) master.gain.value = v * v; };
   function impulse(len, decay, predelay) {
     var n = Math.floor(ctx.sampleRate * len), b = ctx.createBuffer(2, n, ctx.sampleRate);
     for (var c = 0; c < 2; c++) {
@@ -96,6 +96,9 @@
     noise(lp, t0, 0.012, 'highpass', 4000, 0.5, P[1] * 0.6 * (1 - far));
     tone(lp, t0, 0.09 + P[3] * 0.2, P[2] * 1.6, P[2] * 0.5, 'sine', 1.1);
     noise(lp, t0 + 0.01, P[3], 'lowpass', 500, 0.5, 0.5);
+    // your own gun, right at your ear: a low punch under the crack (a falling sub-bass thump and a short boom), so a
+    // shot lands in the chest rather than ticking
+    if (o.own && !o.suppressed) { tone(dest, t0, 0.13 + P[3] * 0.35, 120, 36, 'sine', 0.75 * P[4]); noise(dest, t0, 0.07 + P[3] * 0.2, 'lowpass', 240, 0.8, 0.85 * P[4]); }
     // the tail: the report rolling off the cliffs and house fronts. One tail per burst (at most every 0.28 s), so
     // automatic fire is a run of dry cracks followed by a single long echo rather than a wash of overlapping ones.
     if (!o.suppressed && t0 - (A._tailT || -9) > 0.28) {
@@ -190,8 +193,11 @@
     var t = ctx.currentTime, d = out(null, 0.25);
     if (kind === 'tick') tone(d, t, 0.03, 1800, 1500, 'triangle', 0.2);
     else if (kind === 'ok') { tone(d, t, 0.08, 880, 880, 'triangle', 0.25); tone(d, t + 0.08, 0.12, 1320, 1320, 'triangle', 0.25); }
-    else if (kind === 'hit') tone(d, t, 0.05, 2400, 2000, 'square', 0.06);
-    else if (kind === 'kill') { tone(d, t, 0.06, 1500, 1500, 'square', 0.06); tone(d, t + 0.05, 0.08, 2000, 2000, 'square', 0.05); }
+    // hits: a dull body thwack under the tick, so a hit sounds like it struck something; a head shot rings; a kill
+    // lands with a deep thump
+    else if (kind === 'hit') { tone(d, t, 0.05, 2400, 2000, 'square', 0.05); noise(d, t, 0.07, 'bandpass', 750, 1.1, 0.55); tone(d, t, 0.08, 170, 80, 'sine', 0.6); }
+    else if (kind === 'head') { tone(d, t, 0.12, 3100, 2900, 'triangle', 0.16); noise(d, t, 0.06, 'bandpass', 900, 1.1, 0.5); tone(d, t, 0.08, 190, 90, 'sine', 0.6); }
+    else if (kind === 'kill') { tone(d, t, 0.06, 1500, 1500, 'square', 0.06); tone(d, t + 0.05, 0.08, 2000, 2000, 'square', 0.05); tone(d, t, 0.22, 130, 42, 'sine', 0.9); noise(d, t, 0.1, 'lowpass', 300, 0.8, 0.6); }
     else if (kind === 'alert') { tone(d, t, 0.12, 600, 900, 'sawtooth', 0.12); }
     else if (kind === 'objective') { tone(d, t, 0.15, 523, 523, 'sine', 0.3); tone(d, t + 0.12, 0.15, 659, 659, 'sine', 0.3); tone(d, t + 0.24, 0.3, 784, 784, 'sine', 0.3); }
   };

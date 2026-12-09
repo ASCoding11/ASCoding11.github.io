@@ -15,10 +15,10 @@
 
   // ------------------------------------------------------------------ materials (shared)
   var MATS = null;
-  function noiseTex(seed, scale) {
+  function noiseTex(seed, scale, mid) {
     var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d'), im = x.createImageData(128, 128);
     var s = seed;
-    for (var i = 0; i < 128 * 128; i++) { s = (s * 16807) % 2147483647; var v = 150 + ((s % 1000) / 1000 - 0.5) * scale; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+    for (var i = 0; i < 128 * 128; i++) { s = (s * 16807) % 2147483647; var v = (mid || 150) + ((s % 1000) / 1000 - 0.5) * scale; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
     x.putImageData(im, 0, 0);
     var t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(6, 6); return t;
   }
@@ -32,14 +32,17 @@
   }
   function mats() {
     if (MATS) return MATS;
-    var rn = noiseTex(7, 70);
+    // the roughness maps multiply the roughness by about 0.8-1 (a little wear). Gun metal stays fairly rough (about
+    // 0.55-0.65): glossier, the flat side of a receiver caught the sun like a mirror for a frame at some angles, so a
+    // slung rifle flashed white as the player turned. Polymer is matte (about 0.7-0.85), as it is in real life
+    var rn = noiseTex(7, 44, 228), rp = noiseTex(11, 36, 232);
     function std(hex, r, m, o) { var mm = new T.MeshStandardMaterial(Object.assign({ color: RP.col(hex), roughness: r, metalness: m }, o || {})); mm.name = 'gun-' + hex; return mm; }
     MATS = {
-      blued: std('#24272b', 0.42, 0.8, { roughnessMap: rn }), steel: std('#3a3d41', 0.36, 0.85, { roughnessMap: rn }),
-      poly: std('#1b1c1e', 0.72, 0.04, { roughnessMap: rn }), tan: std('#6e6049', 0.78, 0.04, { roughnessMap: rn }),
-      green: std('#3b4334', 0.66, 0.08, { roughnessMap: rn }), wood: new T.MeshStandardMaterial({ map: woodTex(), roughness: 0.48, metalness: 0 }),
+      blued: std('#24272b', 0.68, 0.8, { roughnessMap: rn }), steel: std('#3a3d41', 0.64, 0.85, { roughnessMap: rn }),
+      poly: std('#1b1c1e', 0.86, 0.03, { roughnessMap: rp }), tan: std('#6e6049', 0.88, 0.03, { roughnessMap: rp }),
+      green: std('#3b4334', 0.86, 0.05, { roughnessMap: rp }), wood: new T.MeshStandardMaterial({ map: woodTex(), roughness: 0.48, metalness: 0 }),
       glass: std('#10151c', 0.05, 0.2, { emissive: RP.col('#0c1a14') }), red: std('#7d2219', 0.5, 0.1), alu: std('#a6abb0', 0.32, 0.9),
-      blade: std('#c3c7cb', 0.2, 1), rubber: std('#151515', 0.9, 0), grip: std('#2d2017', 0.8, 0), yellow: std('#b59a3a', 0.5, 0.2), brass: std('#b08a3e', 0.3, 0.9)
+      blade: std('#c3c7cb', 0.2, 1), rubber: std('#151515', 0.95, 0), grip: std('#2d2017', 0.9, 0), yellow: std('#b59a3a', 0.5, 0.2), brass: std('#b08a3e', 0.3, 0.9)
     };
     MATS.wood.name = 'gun-wood';
     return MATS;

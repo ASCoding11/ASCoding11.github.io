@@ -4,7 +4,7 @@
    point lights shared by every flash. */
 (function () {
   'use strict';
-  const MO = window.MO, F = MO.fx = { shake: 0 };
+  const MO = window.MO, F = MO.fx = { shake: 0 }, NDRY = 8;      // NDRY: how many roofed boxes the rain leaves out (MO.props.dry; the first eight)
   const quad = () => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
   const PV = `attribute vec3 iPos; attribute vec4 iData; attribute vec3 iCol; attribute vec3 iVel; varying vec2 vUv; varying vec4 vCol; varying float vKind; varying float vD;
     void main(){ vec4 mv = viewMatrix * vec4(iPos, 1.0); float s = iData.x, r = iData.y; vec2 c = position.xy;
@@ -54,20 +54,21 @@
     }
   }
   const rr = (a) => (Math.random() - 0.5) * a, R01 = Math.random;
-  let add, smoke, rain, decals, shells, lights = [], dPtr = 0;
+  let add, smoke, gsm, rain, decals, shells, lights = [], dPtr = 0;
 
   F.init = () => {
     const S = MO.R.scene;
     add = F.add = new Pool(900, true); smoke = F.smoke = new Pool(320, false);
+    gsm = F.gunSmoke = new Pool(64, false); gsm.mesh.layers.set(1);      // smoke off your own hot barrel: drawn by the gun's camera, so it rises from the muzzle as you see it
     // --- rain: every drop's position is a function of a seed and the time, wrapped in a box around the camera
-    const n = Math.floor(9000 * MO.R.Q.rain), g = quad(), seed = new Float32Array(n * 4); for (let i = 0; i < n * 4; i++) seed[i] = Math.random();
+    const n = Math.max(1, Math.floor(9000 * MO.R.Q.rain * MO.mood.rain)), g = quad(), seed = new Float32Array(n * 4); for (let i = 0; i < n * 4; i++) seed[i] = Math.random();
     g.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seed, 4)); g.instanceCount = n;
-    const dry = []; for (let i = 0; i < 3; i++) dry.push(new THREE.Vector4(1e6, 1e6, 1e6, 1e6));
+    const dry = []; for (let i = 0; i < NDRY; i++) dry.push(new THREE.Vector4(1e6, 1e6, 1e6, 1e6));
     rain = F.rain = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uTime: MO.shared.uTime, uDry: { value: dry }, uDryY: { value: 6 }, uK: { value: 1 } },
-      vertexShader: `attribute vec4 aSeed; uniform float uTime; uniform vec4 uDry[3]; uniform float uDryY; varying float vA; varying vec2 vUv;
+      vertexShader: `attribute vec4 aSeed; uniform float uTime; uniform vec4 uDry[${NDRY}]; uniform float uDryY; varying float vA; varying vec2 vUv;
         void main(){ vec3 box = vec3(30.0, 20.0, 30.0), vel = vec3(2.6, -(17.0 + 5.0 * aSeed.w), 0.9);
           vec3 p = aSeed.xyz * box + vel * uTime; p = mod(p - cameraPosition + 0.5 * box, box) - 0.5 * box + cameraPosition;
-          float a = 1.0; for (int i = 0; i < 3; i++) { if (p.x > uDry[i].x && p.x < uDry[i].z && p.z > uDry[i].y && p.z < uDry[i].w && p.y < uDryY) a = 0.0; } if (p.y < 0.0) a = 0.0;
+          float a = 1.0; for (int i = 0; i < ${NDRY}; i++) { if (p.x > uDry[i].x && p.x < uDry[i].z && p.z > uDry[i].y && p.z < uDry[i].w && p.y < uDryY) a = 0.0; } if (p.y < 0.0) a = 0.0;
           vec4 mv = viewMatrix * vec4(p, 1.0); vec3 vv = (viewMatrix * vec4(normalize(vel), 0.0)).xyz; vec2 d = normalize(vv.xy + vec2(1e-5));
           float len = 0.38 + 0.25 * aSeed.w, w = max(0.006, -mv.z * 0.0011);
           mv.xy += d * position.y * len + vec2(-d.y, d.x) * position.x * w; gl_Position = projectionMatrix * mv;
@@ -90,12 +91,21 @@
     shells = F.shells = new THREE.InstancedMesh(sg, MO.mat('brass'), 40); shells.frustumCulled = false; shells.count = 40; shells.userData = { i: 0, s: [] };
     for (let i = 0; i < 40; i++) { shells.userData.s.push({ p: new THREE.Vector3(0, -50, 0), v: new THREE.Vector3(), q: new THREE.Quaternion(), w: new THREE.Vector3(), life: 0, b: 0 }); }
     S.add(shells);
-    for (let i = 0; i < (MO.R.Q.name === 'low' ? 2 : 3); i++) { const l = new THREE.PointLight(0xffffff, 0, 10, 2); l.layers.enableAll(); l.userData = { t: 0, d: 1, i: 0 }; S.add(l); lights.push(l); }
+    for (let i = 0; i < (MO.R.Q.name === 'low' ? 2 : 3); i++) { const l = new THREE.PointLight(0xffffff, 0, 10, 2); l.layers.enableAll(); l.userData = { t: 0, d: 1, i: 0, gk: 1 }; S.add(l); lights.push(l); }
   };
-  F.setDry = (boxes) => { const u = rain.material.uniforms.uDry.value; for (let i = 0; i < 3; i++) { const b = boxes[i]; if (b) u[i].set(b.minX, b.minZ, b.maxX, b.maxZ); else u[i].set(1e6, 1e6, 1e6, 1e6); } };
-  /* a short flash of light: x, y, z, [r,g,b], intensity, reach, seconds */
-  F.light = (x, y, z, c, i, d, dur) => { let best = lights[0]; for (const l of lights) if (l.userData.t <= 0) { best = l; break; } else if (l.userData.t < best.userData.t) best = l;
-    best.position.set(x, y, z); best.color.setRGB(c[0], c[1], c[2]); best.distance = d; best.userData.t = best.userData.d = dur; best.userData.i = i; best.intensity = i; };
+  F.setDry = (boxes) => { const u = rain.material.uniforms.uDry.value; for (let i = 0; i < NDRY; i++) { const b = boxes[i]; if (b) u[i].set(b.minX, b.minZ, b.maxX, b.maxZ); else u[i].set(1e6, 1e6, 1e6, 1e6); } };
+  /* a short flash of light: x, y, z, [r,g,b], intensity, reach, seconds, and how much of it your gun and hands get (1
+     unless given; see F.forGun) */
+  F.light = (x, y, z, c, i, d, dur, gk) => { i *= MO.flashK || 1;      // (Settings, Softer flashes: every flash of light is dimmed)
+    // a free light, else the one closest to going out (from 2 to 5 December 2026 this search sat inside the comment above, so
+    // every flash took the first light and put out the one before)
+    let best = lights[0]; for (const l of lights) if (l.userData.t <= 0) { best = l; break; } else if (l.userData.t < best.userData.t) best = l;
+    best.position.set(x, y, z); best.color.setRGB(c[0], c[1], c[2]); best.distance = d; best.userData.t = best.userData.d = dur; best.userData.i = i; best.userData.gk = gk === undefined ? 1 : gk; best.intensity = i; };
+  /* render.js calls this around the gun's own pass (on, then off). Your own muzzle flash is half a metre from the receiver, so
+     at full strength it lit the gun and hands like polished gold with a white glare on every shot (until December 2026); the
+     world still gets all of it, the gun only its gk share */
+  F.forGun = (on) => { for (const l of lights) { const u = l.userData;
+    if (on) { if (u.gk < 1 && l.intensity > 0) { u.full = l.intensity; l.intensity *= u.gk; u.cut = 1; } } else if (u.cut) { l.intensity = u.full; u.cut = 0; } } };
   const M4 = new THREE.Matrix4(), T = new THREE.Vector3(), B = new THREE.Vector3(), Nn = new THREE.Vector3(), SC = new THREE.Vector3(1, 1, 1), E = new THREE.Euler(), dq = new THREE.Quaternion();
   F.decal = (x, y, z, nx, ny, nz, size, chip) => {
     const g = decals.geometry, P = g.attributes.position.array, U = g.attributes.uv.array, C = g.attributes.color.array, i = dPtr; dPtr = (dPtr + 1) % decals.userData.n;
@@ -124,9 +134,22 @@
     else { dust(4, [0.2, 0.19, 0.17], 0.14); sparks(2, [2.5, 1.6, 0.7], 3); for (let i = 0; i < 3; i++) smoke.add({ x: x, y: y, z: z, vx: nx * 2 + rr(2.5), vy: ny * 2 + 1 + rr(2), vz: nz * 2 + rr(2.5), life: 0.6, size: 0.03, r: 0.22, g: 0.2, b: 0.18, a: 1, grav: 10 }); }
     if (tag !== 'cloth') F.decal(x, y, z, nx, ny, nz, 0.055 + R01() * 0.03, tag === 'metal' ? 0.3 : 1);
   };
+  F.barrelSmoke = (x, y, z, k) => { gsm.add({ x: x + rr(0.006), y: y, z: z + rr(0.006), vx: rr(0.1), vy: 0.08 + R01() * 0.08, vz: rr(0.1), life: 1 + R01() * 0.8, size: 0.016 + R01() * 0.01, grow: 0.042, r: 0.3, g: 0.3, b: 0.32, a: 0.1 + 0.32 * k, drag: 1.5, grav: -0.15, spin: rr(1.2), fade: 1 }); };      // k: how hot (0-1)
   F.muzzleSmoke = (x, y, z, dx, dy, dz) => { smoke.add({ x: x, y: y, z: z, vx: dx * 2.5 + rr(0.4), vy: dy * 2.5 + 0.4, vz: dz * 2.5 + rr(0.4), life: 0.6 + R01() * 0.5, size: 0.08, grow: 0.7, r: 0.3, g: 0.3, b: 0.32, a: 0.16, drag: 3, grav: -0.3 }); };
+  /* camera shake: F.shake is a 0..1 "trauma" that decays; the frame loop (main.js) turns its square into a smooth wobble, so a
+     light knock barely moves the view and a heavy one punches. A blast sets it by distance; a hit on you adds to it; so does
+     each of your own shots, up to a limit (joltCap). */
+  F.jolt = (v) => { F.shake = Math.min(1, F.shake + v); };
+  F.joltCap = (v, cap) => { if (F.shake < cap) F.shake = Math.min(cap, F.shake + v); };      // your own shots: they build a wobble through a burst, never past cap, and never cut a bigger one short
+  /* vibration (Settings, Vibration): a buzz of ms milliseconds, k 0-1, on phones that can (navigator.vibrate: Android; iPhones
+     and computers have nothing a page can buzz, so there the camera kick, the shake and the sound carry it). A buzz never
+     cuts a longer one short. */
+  let buzzEnd = 0;
+  MO.buzz = (ms, k) => { if (!MO.touch || !navigator.vibrate || MO.settings.vibe === false) return; const d = Math.round(ms * (k === undefined ? 1 : k)), now = performance.now();
+    if (d < 8 || now + d < buzzEnd) return; buzzEnd = now + d; try { navigator.vibrate(d); } catch (e) {} };
+  MO.on('hurt', (n) => F.jolt(0.1 + n / 90));
   F.explosion = (x, y, z, s) => {
-    s = s || 1; F.light(x, y + 1.2, z, [1, 0.6, 0.25], 60 * s, 42 * s, 0.7); F.shake = Math.max(F.shake, 1.2 * s * MO.sat(1.4 - Math.hypot(x - MO.player.pos.x, z - MO.player.pos.z) / 40));
+    s = s || 1; F.light(x, y + 1.2, z, [1, 0.6, 0.25], 60 * s, 42 * s, 0.7); F.shake = Math.max(F.shake, 1.2 * s * MO.sat(1.4 - Math.hypot(x - MO.player.pos.x, z - MO.player.pos.z) / 40)); MO.buzz(320, MO.sat(1.2 * s * (1.2 - Math.hypot(x - MO.player.pos.x, z - MO.player.pos.z) / 40)));
     for (let i = 0; i < 26; i++) add.add({ x: x + rr(1), y: y + 0.4 + R01() * 1.2, z: z + rr(1), vx: rr(9) * s, vy: (2 + R01() * 8) * s, vz: rr(9) * s, life: 0.35 + R01() * 0.5, size: (0.9 + R01() * 1.4) * s, grow: 3.5, r: 7, g: 3.2, b: 0.8, a: 1, drag: 3.5 });
     for (let i = 0; i < 70; i++) add.add({ x: x, y: y + 0.6, z: z, vx: rr(34) * s, vy: (3 + R01() * 20) * s, vz: rr(34) * s, life: 0.7 + R01() * 1.3, size: 0.05 + R01() * 0.05, r: 5, g: 2.4, b: 0.6, kind: 1, grav: 13, drag: 0.8 });
     for (let i = 0; i < 30; i++) smoke.add({ x: x + rr(1.6), y: y + 0.5 + R01() * 1.6, z: z + rr(1.6), vx: rr(5) * s, vy: (1.5 + R01() * 5) * s, vz: rr(5) * s, life: 2.5 + R01() * 3.5, size: (1.1 + R01() * 1.2) * s, grow: 1.5, r: 0.06, g: 0.055, b: 0.055, a: 0.75, drag: 1.4, grav: -0.5, spin: rr(0.8), fade: 1 });
@@ -135,8 +158,8 @@
   };
   let fireT = 0, splashT = 0;
   F.update = (dt, time) => {
-    add.update(dt); smoke.update(dt);
-    F.shake = Math.max(0, F.shake - dt * 1.6);
+    add.update(dt); smoke.update(dt); gsm.update(dt);
+    F.shake = Math.max(0, Math.min(1, F.shake) - dt * 1.1);
     for (const l of lights) { const u = l.userData; if (u.t > 0) { u.t -= dt; l.intensity = u.t > 0 ? u.i * (u.t / u.d) * (u.t / u.d) : 0; } }
     // brass
     const u = shells.userData;
@@ -147,7 +170,8 @@
     shells.instanceMatrix.needsUpdate = true;
     // rain splashes around the player: little crowns where drops land
     splashT += dt; const pp = MO.player.pos;
-    while (splashT > 0.012) { splashT -= 0.012; const a = R01() * 6.28, d = 1 + R01() * 11, sx = pp.x + Math.cos(a) * d, sz = pp.z + Math.sin(a) * d, g = MO.ground.at(sx, sz);
+    const every = 0.012 / MO.mood.rain;
+    while (splashT > every) { splashT -= every; const a = R01() * 6.28, d = 1 + R01() * 11, sx = pp.x + Math.cos(a) * d, sz = pp.z + Math.sin(a) * d, g = MO.ground.at(sx, sz);
       if (g.kind === 'grass') continue; add.add({ x: sx, y: 0.012, z: sz, life: 0.22, size: 0.03, grow: 0.5, r: 0.12, g: 0.15, b: 0.2, kind: 2 });
       if (g.kind === 'puddle' || R01() < 0.3) add.add({ x: sx, y: 0.02, z: sz, vy: 1.1, life: 0.12, size: 0.02, r: 0.22, g: 0.27, b: 0.36, kind: 1, grav: 9 }); }
     // fires

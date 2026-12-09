@@ -118,6 +118,21 @@ button,input{font:inherit;color:inherit}
 #mute{right:14px;top:auto;bottom:206px}
 #pauseBtn{right:60px;bottom:206px}
 #camBtn{right:106px;bottom:206px}
+#ghostBtn{right:152px;bottom:206px}
+#ghostBtn.off{opacity:.45;filter:grayscale(1)}
+/* ghost laps (single player): the time to beat, under the lap box on computers */
+#ghud{position:absolute;right:14px;top:166px;min-width:184px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 12px 6px;text-align:center;white-space:nowrap;pointer-events:none}
+#ghud .g1{display:flex;gap:9px;align-items:baseline;justify-content:flex-end;font-weight:700}
+#ghud .g1 span{font-size:11px;letter-spacing:.12em;color:var(--ink-3)}
+#ghud .g1 b{font-size:17px}
+#ghud .g1 i{font-style:normal;font-size:15px;font-weight:900;min-width:54px;text-align:right}
+#ghud .g1 i.up{color:var(--green)} #ghud .g1 i.dn{color:var(--red)}
+#ghud .g2{font-size:11px;color:var(--ink-2);font-weight:600;margin-top:1px;text-align:right}
+#ghud .g2:empty{display:none}
+.ghrow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.ghrow .f{margin:0}
+.ghrow .seg{width:120px}
+.ghnote{font-size:12px;color:var(--ink-3)}
 #touch{position:absolute;inset:auto 0 0 0;height:0;pointer-events:none}
 .tbtn{position:absolute;pointer-events:auto;bottom:22px;width:84px;height:84px;border-radius:50%;background:rgba(10,12,18,.55);border:2px solid rgba(255,255,255,.22);display:grid;place-items:center;font-size:26px;font-weight:900;user-select:none;-webkit-user-select:none;touch-action:none}
 .tbtn.on{background:rgba(255,255,255,.28)}
@@ -131,6 +146,8 @@ body.touch #dash{bottom:auto;top:10px;left:50%;padding:6px 12px 8px;min-width:0;
 body.touch #dash #spd{font-size:32px} body.touch #dash #gear{font-size:28px}
 body.touch #mini{bottom:auto;top:132px;right:60px;width:104px;height:104px}
 body.touch #mute{top:132px;right:10px;bottom:auto} body.touch #pauseBtn{top:178px;right:10px;bottom:auto} body.touch #camBtn{top:224px;right:10px;bottom:auto}
+body.touch #ghostBtn{top:270px;right:10px;bottom:auto}
+body.touch #ghud{right:auto;left:50%;transform:translateX(-50%);min-width:0;top:120px;padding:3px 9px 4px}
 body.touch #toasts{top:auto;bottom:128px}
 body.touch #hint,body.touch #spec{bottom:176px}
 body.touch #lights{top:22%}
@@ -141,13 +158,14 @@ body.touch #lights{top:22%}
   body.touch #toasts{bottom:318px}
   body.touch #hint,body.touch #spec{bottom:360px;white-space:normal;text-align:center;max-width:90%}
   body.touch #lapbox #times{display:none}
+  body.touch #ghud{left:auto;transform:none;right:10px;top:68px}
   #tsteer{width:180px}
   #tbo{right:18px;bottom:132px}
   #tdrs{right:110px;bottom:136px}
 }
 /* Phones held sideways are short: the sound, pause and camera buttons go in a row under the lap box, with the map below them. */
 @media (max-height:500px){
-  body.touch #mute{top:84px;right:10px} body.touch #pauseBtn{top:84px;right:56px} body.touch #camBtn{top:84px;right:102px}
+  body.touch #mute{top:84px;right:10px} body.touch #pauseBtn{top:84px;right:56px} body.touch #camBtn{top:84px;right:102px} body.touch #ghostBtn{top:84px;right:148px}
   body.touch #mini{top:130px;right:10px;width:90px;height:90px}
   body.touch #lapbox #times{display:none}   /* as on an upright phone: with the three times showing, the lap box ran down behind the buttons and the map */
 }
@@ -300,6 +318,8 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
     <button class="hbtn" id="mute" type="button" aria-label="Mute">🔊</button>
     <button class="hbtn" id="pauseBtn" type="button" aria-label="Pause">❚❚</button>
     <button class="hbtn" id="camBtn" type="button" aria-label="Change camera">🎥</button>
+    <button class="hbtn" id="ghostBtn" type="button" aria-label="Ghost car" aria-pressed="true" hidden>👻</button>
+    <div id="ghud" data-noi18n hidden><div class="g1"><span id="ghL">GHOST</span><b id="ghT">–</b><i id="ghD"></i></div><div class="g2" id="ghR"></div></div>
     <div id="touch" hidden>
       <div class="tbtn" id="tsteer"><span>◀</span><b></b><span>▶</span></div><div class="tbtn" id="tdrs" hidden>DRS</div>
       <div class="tbtn" id="tbo">BOOST</div><div class="tbtn" id="tb">BRAKE</div>
@@ -317,13 +337,14 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
       <div class="row" style="margin-top:0"><input class="t" id="room" maxlength="17" placeholder="e.g. pitlane-42" autocomplete="off" spellcheck="false" style="flex:2"><button class="ghost" id="joinRoom" type="button">Play in room</button></div>
       <p class="msg" id="netMsg">Pick a room code and send friends the invite link once you're in.</p>
       <hr class="sep">
-      <label class="f">Practice vs bots</label>
+      <label class="f">Single player</label>
       <select class="t" id="trackSel" aria-label="Track"></select>
       <div class="split">
         <div><label class="f">Laps</label><div class="seg" id="lapsSeg" role="radiogroup" aria-label="Laps"><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button></div></div>
         <div><label class="f">Bots</label><div class="seg" id="diffSeg" role="radiogroup" aria-label="Bot skill"><button type="button" data-v="easy">Easy</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="hard">Hard</button></div></div>
       </div>
-      <div class="row"><button class="ghost" id="practice" type="button">Practice vs bots</button></div>
+      <div class="row"><button class="ghost" id="practice" type="button">Practice vs bots</button><button class="ghost" id="solo" type="button">Drive alone</button></div>
+      <div class="ghrow"><label class="f" id="ghostLbl">Ghost car</label><div class="seg" id="ghostSeg" role="radiogroup" aria-labelledby="ghostLbl"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div><span class="ghnote">Race your own best lap on each track</span></div>
       <dl class="keys">
         <dt data-kb="up">W / ↑</dt><dd>Throttle</dd><dt data-kb="down">S / ↓</dt><dd>Brake (hold when stopped to reverse)</dd>
         <dt data-kb="left right">A D / ← →</dt><dd>Steer (tap to correct, hold to turn)</dd><dt data-kb="boost" data-kb-short>Space</dt><dd>Boost (uses ERS; brake to recharge)</dd>
@@ -350,6 +371,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
         <div><label class="f" for="lbTrackSel">Track</label><select class="t" id="lbTrackSel"></select></div>
         <div><label class="f">Laps</label><div class="seg" id="lbLaps" role="radiogroup" aria-label="Laps"><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button></div></div>
       </div>
+      <div class="ghrow" id="lbGhostRow" hidden><label class="f" id="lbGhostLbl">Ghost car</label><div class="seg" id="lbGhost" role="radiogroup" aria-labelledby="lbGhostLbl"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div><span class="ghnote">Race your own best lap on this track</span></div>
       <p id="lbStatus">Pick a seat.</p>
       <div id="teams"></div>
       <div class="row"><button class="cta" id="ready" type="button">Ready</button><button class="ghost" id="startNow" type="button" hidden>Start now</button></div>
@@ -422,6 +444,17 @@ const $=id=>document.getElementById(id);
 // in the room wears something (see the boot code at the end). Until then COS is null, every `if(COS)` in this file is
 // skipped, and the game is exactly as it was.
 let COS=null;
+// Quizstream (../quizstream/, see README): the class quiz version of this game. That page opens this one with ?quiz=1
+// and ../quizstream/quiz.js is loaded at the end of this script; every hook here is `if(QUIZ)` or `QUIZ_ON`. A right
+// answer evolves the player's own car one era (c.qe, 0 to 9: a 1950s racer, today's car, then three future cars up to a
+// rocket-powered flying car, drawn by quiz.js; a flying car's mesh is lifted off the ground and the cameras follow it), and
+// each era has a higher top speed and more acceleration (c.qv and c.qa, see physics). A bot drives the car while a
+// question is on screen, and because of that nothing from a quiz race counts for the leaderboards, ranked ratings or
+// sponsor challenges. Quiz mode has no boost (no ERS): the car's era is the only extra speed. Quiz races are people only (no bots, like a party race), the other cars are ghosts that can be
+// driven through (no car-to-car contact), and every quiz race is on the Quizstream Speedway, a track only quiz mode
+// has. Without ?quiz=1 nothing is loaded and the game is unchanged.
+const QUIZ_ON=/[?&]quiz=/.test(location.search);let QUIZ=null;
+const QUIZ_V=4;   // bump with every Quizstream change: it is in quiz.js's address (and the Quizstream page's v= for this page), so no browser keeps an old copy
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -533,11 +566,21 @@ const SKIES={
   dusk:{sky:['#2f2a66','#ff9d5c'],fog:'#e9a070',sun:[.8,.35,-.3],sunCol:0xffc08a,hemiI:.7,hill:'#7a4a44'},
   night:{sky:['#02040b','#18223f'],fog:'#121a30',sun:[.25,1,.3],sunCol:0xe6ecff,hemiI:.5,hill:'#121829',night:1}
 };
+// Quizstream only: two long straights joined by two wide half-circle turns, so there is time to read a question.
+if(QUIZ_ON){
+  const LS=1500,R=120,pts=[[0,0],[250,0],[750,0],[1250,0],[LS,0]];
+  for(let k=1;k<8;k++){const a=k*Math.PI/8;pts.push([Math.round(LS+R*Math.sin(a)),Math.round(R-R*Math.cos(a))])}
+  pts.push([LS,2*R],[1250,2*R],[750,2*R],[250,2*R],[0,2*R]);
+  for(let k=1;k<8;k++){const a=k*Math.PI/8;pts.push([Math.round(-R*Math.sin(a)),Math.round(R+R*Math.cos(a))])}
+  FANTASY_TRACKS.push({id:'quiz-speedway',s:'Speedway',n:'Quizstream Speedway',c:'Original',sub:'Two long straights, two turns',line:320,props:'park',hw:9,
+    sunCol:0xffffff,hemiI:.85,hill:'#4d6b5a',sky:['#3d86d6','#cfe6f6'],ground:'#4a8a3a',fog:'#cfe3f2',sun:[.6,1,.35],pts});
+}
 const TRACKS=REAL_TRACKS.map(t=>{
   const f=t.pts.split(',').map(Number),pts=[];for(let i=0;i+1<f.length;i+=2)pts.push([f[i],f[i+1]]);
   return Object.assign({},t,SKIES[t.sky],{pts,sub:t.c,tod:t.sky});
 }).concat(FANTASY_TRACKS.map(t=>Object.assign({hw:7,street:0,real:0},t)));
 const DEFAULT_TRACK=Math.max(0,TRACKS.findIndex(t=>t.id==='it-1922'));
+const QUIZ_TRACK=QUIZ_ON?TRACKS.length-1:-1;   // every quiz race, and the picture behind a quiz lobby, is on this one
 
 // =====================================================================
 //  Car handling (arcade, but cornering speed is set by grip, so you have to brake)
@@ -726,6 +769,7 @@ function makeCar(seat){
 // party: a party launch's room (people only): only the people's cars race, lined up from the front of the grid.
 // race.seatCar is the car in each seat (undefined for an empty one); race.cars is every car that races.
 function newRace(o){
+  if(QUIZ_ON){o.track=QUIZ_TRACK;if(!o.attract)o.party=true}
   const T=setTrack(o.track);
   let cars=[];
   for(let s=0;s<SEATS;s++)cars.push(makeCar(s));
@@ -761,15 +805,15 @@ function sideWall(c){const T=track,i=Math.max(0,c.idx);return c.lat>0?T.WP[i]:T.
 function physics(c,inp,dt,live){
   const s=c.surf=surfaceOf(c);
   const was=c.boost;
-  c.boost=!!(live&&inp.boost&&c.ers>.01&&c.v>1);
+  c.boost=!QUIZ_ON&&!!(live&&inp.boost&&c.ers>.01&&c.v>1);   // Quizstream: no boost
   c.boostT=c.boost?(was?(c.boostT||0)+dt:0):0;
   if(c.boost&&!was&&c.ctrl==='me')boostStart();
   if(c.boost)c.ers=Math.max(0,c.ers-ERS_USE*dt);
   else c.ers=Math.min(1,c.ers+(inp.brk>.1&&c.v>10?ERS_REGEN*inp.brk:ERS_IDLE)*dt);
   if(!live){c.v=0;return}
-  const vmax=VMAX*SURF.vmax[s]*(1+.075*c.slip)*(c.boost?BOOST_V:1)*(c.drsOpen?DRS_V:1)*(c.vcap||1);
+  const vmax=VMAX*SURF.vmax[s]*(1+.075*c.slip)*(c.boost?BOOST_V:1)*(c.drsOpen?DRS_V:1)*(c.vcap||1)*(c.qv||1);   // qv, qa: Quizstream's car era
   let a=0;
-  if(c.v>=-.3)a+=(c.boost?1:inp.thr)*(ACC+(c.boost?BOOST_ACC+(c.boostT<.5?BOOST_KICK:0):0))*Math.max(0,1-(c.v/vmax)*(c.v/vmax));
+  if(c.v>=-.3)a+=(c.boost?1:inp.thr)*(ACC+(c.boost?BOOST_ACC+(c.boostT<.5?BOOST_KICK:0):0))*(c.qa||1)*Math.max(0,1-(c.v/vmax)*(c.v/vmax));
   else if(inp.thr)a+=16;
   if(c.v>vmax)a-=(c.v-vmax)*1.3;
   if(inp.brk>0){if(c.v>.3)a-=inp.brk*BRAKE*(s>=2?.55:1);else if(!inp.thr)a-=7*inp.brk}
@@ -988,6 +1032,7 @@ function gapOf(c){const v=race.fr[c.lastB];return isNaN(v)?0:Math.max(0,c.bT-v)}
 function resetCar(c){
   const T=track,p=posAt(c.P-6,clamp(T.RL[c.idx>=0?c.idx:0],-4,4));
   c.x=p.x;c.z=p.z;c.h=p.h;c.v=0;c.idx=p.i;c.stuck=0;c.ai.off=0;c.ai.tgt=0;c.lat=0;
+  c.nreset=(c.nreset||0)+1;   // a lap with a reset in it is never kept as a ghost
   trackUpdate(c);
 }
 // =====================================================================
@@ -1062,6 +1107,7 @@ function judgeEx(c,ex){
   if(ex.hold){
     if(short||!ex.hold.clean)c.unclean=true;
     else if(c.ctrl==='me')cleanLap(ex.hold.lt);
+    if(c.ctrl==='me'&&gh.pending)ghostVerdict(!(short||!ex.hold.clean));   // a lap waiting to be kept as your ghost
     if(short&&ex.offAtLine)c.dirty=true;
   }else if(short)c.dirty=true;
 }
@@ -1078,7 +1124,7 @@ function stepRace(dt){
   const cars=R.cars;
   for(const c of cars){
     if(c.ctrl==='remote'){predictRemote(c,dt);if(t>=0)drsUpdate(c,t);continue}
-    let inp=c.ctrl==='me'&&!c.fin&&!testAuto?humanInput(c,dt):botInput(c,dt,t);
+    let inp=c.ctrl==='me'&&!c.fin&&!testAuto&&!(QUIZ&&QUIZ.auto)?humanInput(c,dt):botInput(c,dt,t);
     if(c.ctrl==='me'&&c.fin)c.vcap=.7;
     slipstream(c);
     c.steer=lerp(c.steer,inp.steer,.35);c.thr=inp.thr;c.brk=inp.brk;
@@ -1093,7 +1139,7 @@ function stepRace(dt){
       if(c.ctrl==='bot'&&c.stuck>2.5){c.nres=(c.nres||0)+1;resetCar(c)}
     }else if(live&&c.ctrl==='bot'&&Math.abs(c.v)<2&&t>4){c.stuck+=dt;if(c.stuck>2.5)resetCar(c)}
   }
-  for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){
+  if(!(QUIZ_ON&&!R.attract))for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){   // quiz races: the other cars are ghosts
     const a=cars[i],b=cars[j];
     if(a.ctrl==='remote'&&b.ctrl==='remote')continue;
     const h=a.ctrl==='remote'?contactRemote(b,a,dt):b.ctrl==='remote'?contactRemote(a,b,dt):collide(a,b);
@@ -1106,6 +1152,7 @@ function stepRace(dt){
     if(c.fin&&!R.anyFin){R.anyFin=1;R.firstFinT=c.fin;onWinner(c)}
     if(c.best&&(!R.fastest||c.best<R.fastest-1e-4)){R.fastest=c.best;R.fastSeat=c.seat;if(t>8)onFastest(c)}
   }
+  if(live&&soloRace())ghostStep(t);   // ghost laps: record your car (single player only; it touches nothing)
   if(!R.ended&&!R.attract&&live){
     const all=cars.every(c=>c.fin>0);
     if(all||(R.anyFin&&t>R.firstFinT+Math.max(60,(R.fastest||60)*1.2)))endRace();
@@ -1568,7 +1615,7 @@ function makeCarMesh(c){
   const rimW=new THREE.Mesh(CAR_GEO.swheel,MAT.carbon);wheel.add(rimW);const hub=new THREE.Mesh(CAR_GEO.shub,MAT.carbon);wheel.add(hub);
   const dot=new THREE.Mesh(CAR_GEO.sdot,MAT.lightOn);dot.position.set(0,.1,0);wheel.add(dot);
   wheel.visible=false;g.add(wheel);
-  const m={g,wheels,pivots,light,hel,flame,flap,wheel,sh};
+  const m={g,wheels,pivots,light,hel,flame,flap,wheel,sh,body,allPiv:wheels.map(w=>w.parent)};
   if(COS)COS.dress(c,m,{body,fm,fo,fi});   // cosmetics: swaps geometries and materials only, never adds a mesh
   return m;
 }
@@ -1658,6 +1705,7 @@ function syncCarMeshes(dt){
     m.flap.rotation.z+=((c.drsOpen?-.55:.3)-m.flap.rotation.z)*Math.min(1,dt*14);
     m.wheel.visible=c===race.me&&cam.mode===3&&state==='race';
     if(m.wheel.visible)m.wheel.rotation.x=clamp(c.steer,-1,1)*1.4;
+    if(QUIZ&&!race.attract)QUIZ.car(c,m,dt);
     if(m.flame.visible){const f=c.bvis*(.85+Math.random()*.35);m.flame.scale.set(f*(1+Math.min(1,c.boostT||0)*.4),.7+f*.5,.7+f*.5)}
     if(!paused)fxCar(c,dt);
   }
@@ -1732,7 +1780,7 @@ const Net={
     if(race&&race.online&&!race.attract){
       o.rid=race.id;
       const c=race.me;
-      if(c){Object.assign(o,{x:+c.x.toFixed(2),z:+c.z.toFixed(2),h:+c.h.toFixed(3),v:+c.v.toFixed(2),P:+c.P.toFixed(1),st:+c.steer.toFixed(2),f:c.fin?+c.fin.toFixed(3):0,bl:c.best?+c.best.toFixed(3):0,b:(c.boost?1:0)+(c.brk>.3?2:0)+(c.drsOpen?4:0),pn:c.pen||0})}
+      if(c){Object.assign(o,{x:+c.x.toFixed(2),z:+c.z.toFixed(2),h:+c.h.toFixed(3),v:+c.v.toFixed(2),P:+c.P.toFixed(1),st:+c.steer.toFixed(2),f:c.fin?+c.fin.toFixed(3):0,bl:c.best?+c.best.toFixed(3):0,b:(c.boost?1:0)+(c.brk>.3?2:0)+(c.drsOpen?4:0)+(QUIZ_ON?(c.qe&15)<<3:0),pn:c.pen||0})}
       if(this.amHost){
         const bots=race.cars.filter(c=>c.ctrl==='bot');
         o.bt=bots.map(c=>[c.seat,c.x.toFixed(1),c.z.toFixed(1),c.h.toFixed(3),c.v.toFixed(1),c.P.toFixed(1),c.fin?c.fin.toFixed(3):0,c.best?c.best.toFixed(3):0,(c.boost?1:0)+(c.brk>.3?2:0)+(c.drsOpen?4:0),c.steer.toFixed(2),c.pen||0].join(',')).join('|');
@@ -1760,7 +1808,7 @@ const Net={
     this.refs.me.onDisconnect().remove();
     // an empty room starts fresh; otherwise make sure there is a round to join
     const now=this.now(),pub=this.isPublic;
-    const fresh=cur=>({id:(cur&&+cur.id||0)+1,ends:now,ph:'lobby',tr:cur&&cur.tr!=null?cur.tr|0:(pub?Math.floor(Math.random()*TRACKS.length):prefs.track),laps:cur&&cur.laps?cur.laps|0:(pub?3:prefs.laps),dl:pub?now+PUBLIC_LOBBY_MS:0});
+    const fresh=cur=>({id:(cur&&+cur.id||0)+1,ends:now,ph:'lobby',tr:QUIZ_ON?QUIZ_TRACK:cur&&cur.tr!=null?cur.tr|0:(pub?Math.floor(Math.random()*TRACKS.length):prefs.track),laps:cur&&cur.laps?cur.laps|0:(pub?3:prefs.laps),dl:pub?now+PUBLIC_LOBBY_MS:0});
     await this.refs.round.transaction(cur=>{
       if(info.n===0)return fresh(cur);
       if(!cur||typeof cur.id!=='number')return fresh(cur);
@@ -1864,7 +1912,7 @@ function applySnap(c,s){
   if(s.f&&!c.fin)c.fin=s.f;
   if(s.bl)c.best=s.bl;
   if(s.pn>(c.pen||0)&&race&&!race.attract){toast('+'+(+(s.pn-(c.pen||0)).toFixed(1))+' s · '+c.name+' cut the track','pen');c.pen=s.pn}
-  c.boost=!!(s.b&1);c.brk=s.b&2?1:0;c.drsOpen=!!(s.b&4);
+  c.boost=!!(s.b&1);c.brk=s.b&2?1:0;c.drsOpen=!!(s.b&4);if(QUIZ_ON)c.qe=(s.b>>3)&15;
   // lane and heading relative to the track, so the car can be carried round corners between updates
   const T=track,i=nearest(s.x,s.z,c.snapIdx!=null?c.snapIdx:c.idx);c.snapIdx=i;
   s.l=(s.x-T.X[i])*T.NX[i]+(s.z-T.Z[i])*T.NZ[i];
@@ -1955,6 +2003,7 @@ function startRaceTx(r){
   });
 }
 function onRound(r){
+  if(QUIZ_ON&&r)r.tr=QUIZ_TRACK;
   Net.round=r;lobbyDirty=true;
   if(!r||typeof r.id!=='number')return;
   if(r.ph==='lobby'){
@@ -2189,6 +2238,7 @@ function humanInput(c,dt){
     cur+=clamp(target-cur,-6*dt,6*dt);                         // then wind on
   }
   c.inSteer=cur;
+  if(QUIZ_ON)boost=false;   // Quizstream: no boost from any key, pad button or touch button
   return {thr,brk,steer:cur,boost};
 }
 // Keys can be changed in the Controls panel (../keybinds.js); saved in this browser as keybinds:slipstream.
@@ -2212,6 +2262,7 @@ const DRIVE=new Set(['up','down','left','right','boost','drs']);
 const driveActions=code=>KB.actionsFor(code).filter(n=>DRIVE.has(n));
 addEventListener('keydown',e=>{
   if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter'&&e.target.id==='room'){e.preventDefault();joinPrivate()}return}
+  if(QUIZ&&QUIZ.key(e))return;
   const k=e.key,c=e.code,ns=driveActions(c);
   if(k==='Escape'){if(state==='race'){if($('pause').hidden)openPause();else closePause()}return}
   if(KB.is('mute',c)){setMuted(!muted);return}
@@ -2280,7 +2331,7 @@ function updateCamera(dt){
       cam.tv={j,x:T.X[j]+T.NX[j]*lat,z:T.Z[j]+T.NZ[j]*lat,y:3+Math.random()*7}}
     let ahead=(cam.tv.j-tgt.idx+N)%N;if(ahead>N/2)ahead-=N;
     if(ahead<-22)cam.tv=null;
-    if(cam.tv){camera.position.set(cam.tv.x,cam.tv.y,cam.tv.z);camera.lookAt(tgt.x,1,tgt.z);
+    if(cam.tv){camera.position.set(cam.tv.x,cam.tv.y,cam.tv.z);camera.lookAt(tgt.x,1+(tgt.mesh?tgt.mesh.g.position.y:0),tgt.z);
       const d=Math.hypot(tgt.x-cam.tv.x,tgt.z-cam.tv.z);fov=clamp(2200/Math.max(d,25),12,60)}
     cam.ready=false;
   }else if(m===0||m===1){
@@ -2288,12 +2339,14 @@ function updateCamera(dt){
     if(!cam.ready){cam.h=tgt.h;cam.ready=true}
     cam.h+=angDiff(tgt.h+(driving?clamp(tgt.steer||0,-1,1)*.07:0),cam.h)*(1-Math.exp(-dt*(m?6:9)));
     const shake=(tgt.surf>=1&&Math.abs(tgt.v)>10?(Math.random()-.5)*(tgt.surf>=2?.12:.05):0)+(Math.random()-.5)*bv*.06;
-    camera.position.set(tgt.x-Math.cos(cam.h)*dist,hh+shake,tgt.z-Math.sin(cam.h)*dist);
-    camera.lookAt(tgt.x+fx*5,1.05,tgt.z+fz*5);
+    const lift=tgt.mesh?tgt.mesh.g.position.y:0;   // Quizstream's hover and flying cars sit above the road
+    camera.position.set(tgt.x-Math.cos(cam.h)*dist,hh+shake+lift,tgt.z-Math.sin(cam.h)*dist);
+    camera.lookAt(tgt.x+fx*5,1.05+lift,tgt.z+fz*5);
   }else{
     const tc=m===2,back=tc?-.3:.32,y=tc?1.47:.98;
-    camera.position.set(tgt.x+fx*back,y,tgt.z+fz*back);
-    camera.lookAt(tgt.x+fx*30,tc?1.0:.85,tgt.z+fz*30);
+    const lift=tgt.mesh?tgt.mesh.g.position.y:0;
+    camera.position.set(tgt.x+fx*back,y+lift,tgt.z+fz*back);
+    camera.lookAt(tgt.x+fx*30,(tc?1.0:.85)+lift,tgt.z+fz*30);
     fov+=tc?0:6;
   }
   cam.fov+=(fov-cam.fov)*(m==='tv'?1:1-Math.exp(-dt*5));
@@ -2412,6 +2465,7 @@ function drawMini(){
     mx.fillStyle=TEAMS[c.team].c;mx.beginPath();mx.arc(c.x*f.s+f.ox,c.z*f.s+f.oz,c.bot?6:8,0,TAU);mx.fill();
     mx.lineWidth=c.bot?1.5:3;mx.strokeStyle=c.bot?'rgba(0,0,0,.6)':'#3fd2ff';mx.stroke();
   }
+  if(gh.mesh&&gh.mesh.g.visible){const q=gh.mesh.g.position;mx.lineWidth=3;mx.strokeStyle='rgba(255,255,255,.85)';mx.beginPath();mx.arc(q.x*f.s+f.ox,q.z*f.s+f.oz,8,0,TAU);mx.stroke()}   // your ghost: a ring
   if(me){mx.fillStyle='#ffd21f';mx.beginPath();mx.arc(me.x*f.s+f.ox,me.z*f.s+f.oz,10,0,TAU);mx.fill();mx.lineWidth=3;mx.strokeStyle='#111';mx.stroke()}
 }
 // name tags over nearby cars
@@ -2455,25 +2509,27 @@ function drawTags(){
 // stats.js and leaderboard.js, not a change here (README: stats.js). The game itself saves no times: Best in the HUD and
 // the "personal best" in the lap toast are for the race being driven.
 // A lap with no shortcut also counts for the separate clean-lap board ('clap:<track>'), next to the fastest lap.
-function cleanLap(lt){if(window.BackRoomStats&&!race.attract)BackRoomStats.min('clap:'+TRACKS[race.track].id,lt)}
+function cleanLap(lt){if(window.BackRoomStats&&!QUIZ_ON&&!race.attract)BackRoomStats.min('clap:'+TRACKS[race.track].id,lt)}
 function onMyLap(c,lt,pb,clean){
   // every lap counts for the leaderboard, cut or not, as it does for Best in the game; penalties are for the race time.
   // clean: true or false, or null while an excursion at the line is still to be judged (judgeEx then records it).
-  if(window.BackRoomStats&&!race.attract)BackRoomStats.min('lap:'+TRACKS[race.track].id,lt);
+  if(window.BackRoomStats&&!QUIZ_ON&&!race.attract)BackRoomStats.min('lap:'+TRACKS[race.track].id,lt);
   if(clean)cleanLap(lt);
-  if(COS)COS.lap(c,lt,pb,clean);
+  if(COS&&!QUIZ_ON)COS.lap(c,lt,pb,clean);
   toast('Lap '+c.k+' · '+fmtTime(lt)+(pb&&c.k>1?' · personal best':'')+(clean?' · clean':clean===false?' · cut':''));
   if(c.k===race.laps-1&&!race.anyFin)banner('FINAL LAP',1800);
+  if(soloRace())ghostLap(c,lt,clean);
 }
 function onFinish(c){
   if(c.ctrl!=='me')return;
   // the course record is the race time with any track-cut penalties added (raceTime), as in the results
-  if(window.BackRoomStats&&!race.attract&&c.k>=race.laps)BackRoomStats.min('rec:'+TRACKS[race.track].id+':'+race.laps,raceTime(c));
+  if(window.BackRoomStats&&!QUIZ_ON&&!race.attract&&c.k>=race.laps)BackRoomStats.min('rec:'+TRACKS[race.track].id+':'+race.laps,raceTime(c));
   // and, when every lap of the race was clean, the separate clean course record ('crec:<track>:<laps>')
-  if(window.BackRoomStats&&!race.attract&&c.k>=race.laps&&!c.unclean&&!c.dirty)BackRoomStats.min('crec:'+TRACKS[race.track].id+':'+race.laps,raceTime(c));
+  if(window.BackRoomStats&&!QUIZ_ON&&!race.attract&&c.k>=race.laps&&!c.unclean&&!c.dirty)BackRoomStats.min('crec:'+TRACKS[race.track].id+':'+race.laps,raceTime(c));
   const p=order().indexOf(c)+1;
-  if(COS)COS.finish(c,p);
-  banner((p===1?'YOU WIN!':'P'+p)+'<small>CHEQUERED FLAG</small>',3500);
+  if(COS&&!QUIZ_ON)COS.finish(c,p);
+  if(aloneRace())banner(T('FINISHED')+'<small>'+fmtTime(raceTime(c))+'</small>',3500);   // Drive alone
+  else banner((p===1?'YOU WIN!':'P'+p)+'<small>CHEQUERED FLAG</small>',3500);
   beep(660,.2,.2);setTimeout(()=>beep(990,.4,.2),180);
   $('touch').hidden=true;
 }
@@ -2482,7 +2538,7 @@ function onWinner(c){
   if(c!==race.me)toast('🏁 '+c.name+' takes the chequered flag for '+TEAMS[c.team].n);
 }
 function onFastest(c){
-  if(race.attract||raceT()<10)return;
+  if(race.attract||raceT()<10||aloneRace())return;   // Drive alone: always yours, and the ghost has its own news
   toast('Fastest lap · '+c.name+' · '+fmtTime(c.best),'fl');
 }
 function endRace(){
@@ -2492,6 +2548,189 @@ function endRace(){
   const r=race,wait=r.me&&r.me.fin&&raceT()-r.me.fin<2.5?2500:900;
   setTimeout(()=>{if(race===r&&state==='race')showResults()},wait);
 }
+
+// =====================================================================
+//  Ghost laps and Drive alone (single player only; README: Slipstream, "Ghost laps").
+//  Drive alone (soloRun) is practice with nobody else on the track: newRace's party launch with just you, from pole.
+//  In either kind of practice, your fastest lap on each track is kept on this device and drawn as a see-through car
+//  that drives it again from the line every lap. The ghost is never in race.cars, so collisions, slipstream, DRS,
+//  timing, the tower, the map, results, stats.js and elo.js never see it; it is only a mesh and the numbers in #ghud.
+//  Stored as localStorage 'ss:ghost:<track id>' = {at, f:1, fp, t, x, z, p, n, d}: at when it was saved, fp the
+//  track's shape (trackFp: a ghost from a track that has changed since is ignored, then replaced), t the lap time,
+//  x/z/p the first sample (cm; p is the distance round the lap), d base64 of n samples, GHOST_HZ a second, each four
+//  little-endian int16s: dx cm, dz cm, heading ×10000, d(distance) cm. All ghosts together stay under GHOST_BUDGET
+//  characters (the oldest are dropped first). 'ss:ghostOn' is the Ghost car switch (on unless set to false).
+//  The time to beat also shows the track's fastest lap on the Leaderboards: one read of rooms/lb-all/players (the
+//  same read as the in-game Leaderboard panel, checked by leaderboard.js loaded with data-lib), at most every
+//  10 minutes, made in the lobby so it never lands mid-race.
+// =====================================================================
+const GHOST_HZ=10,GHOST_MAX=4000,GHOST_BUDGET=400000,GHOST_KEY='ss:ghost:';
+let ghostOn=store.get('ghostOn',true)!==false,soloRun=false;
+const gh={best:null,tr:-1,rec:null,pv:null,pending:null,mesh:null,mats:new Map(),op:-1,hudT:0,spin:0,lbAt:0,lb:null,lbTr:-1,lbRec:null};
+function trackFp(T){let s=T.N+'|'+T.L.toFixed(1);const st=Math.max(1,Math.floor(T.N/64));for(let i=0;i<T.N;i+=st)s+='|'+T.X[i].toFixed(1)+','+T.Z[i].toFixed(1);return strHash(s).toString(36)}
+const aloneRace=()=>!!(race&&race.party&&mode==='practice'&&!QUIZ_ON);   // Drive alone
+const soloRace=()=>!!(race&&!race.attract&&!race.online&&mode==='practice'&&race.me&&!QUIZ_ON);
+function ghostEncode(r){
+  const n=r.x.length,dv=new DataView(new ArrayBuffer(n*8));
+  let qx=Math.round(r.x[0]*100),qz=Math.round(r.z[0]*100),qp=Math.round(r.p[0]*100);const o={x:qx,z:qz,p:qp,n};
+  for(let i=0;i<n;i++){
+    const X=Math.round(r.x[i]*100),Z=Math.round(r.z[i]*100),Q=Math.round(r.p[i]*100),dx=X-qx,dz=Z-qz,dp=Q-qp;
+    if(Math.abs(dx)>32000||Math.abs(dz)>32000||Math.abs(dp)>32000)return null;
+    let h=r.h[i]%TAU;if(h>Math.PI)h-=TAU;else if(h<-Math.PI)h+=TAU;
+    dv.setInt16(i*8,dx,true);dv.setInt16(i*8+2,dz,true);dv.setInt16(i*8+4,Math.round(h*10000),true);dv.setInt16(i*8+6,dp,true);
+    qx=X;qz=Z;qp=Q;
+  }
+  const u=new Uint8Array(dv.buffer);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
+  o.d=btoa(s);return o;
+}
+function ghostDecode(o){
+  const n=o.n|0,b=atob(o.d);if(!(n>=2)||b.length!==n*8)return null;
+  const dv=new DataView(new ArrayBuffer(n*8));for(let i=0;i<b.length;i++)dv.setUint8(i,b.charCodeAt(i));
+  const xs=new Float32Array(n),zs=new Float32Array(n),hs=new Float32Array(n),ps=new Float32Array(n);
+  let x=o.x,z=o.z,p=o.p,top=-1e9;
+  for(let i=0;i<n;i++){x+=dv.getInt16(i*8,true);z+=dv.getInt16(i*8+2,true);p+=dv.getInt16(i*8+6,true);
+    xs[i]=x/100;zs[i]=z/100;hs[i]=dv.getInt16(i*8+4,true)/10000;top=Math.max(top,p/100);ps[i]=top}   // ps: furthest round the lap so far
+  return {t:o.t,n,xs,zs,hs,ps};
+}
+function ghostLoad(ti){
+  gh.best=null;gh.tr=ti;gh.rec=null;gh.pending=null;gh.pv=null;
+  try{const o=JSON.parse(localStorage.getItem(GHOST_KEY+TRACKS[ti].id)||'null');
+    if(o&&o.f===1&&o.fp===trackFp(track)&&o.t>0)gh.best=ghostDecode(o)}catch(e){gh.best=null}
+}
+function ghostSave(ti,o){
+  const key=GHOST_KEY+TRACKS[ti].id,s=JSON.stringify(o);
+  try{
+    let tot=s.length;const others=[];
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k.indexOf(GHOST_KEY)||k===key)continue;
+      const v=localStorage.getItem(k)||'',m=/"at":(\d+)/.exec(v.slice(0,40));tot+=v.length;others.push([m?+m[1]:0,k,v.length])}
+    others.sort((a,b)=>a[0]-b[0]);
+    while(tot>GHOST_BUDGET&&others.length){const q=others.shift();localStorage.removeItem(q[1]);tot-=q[2]}
+    localStorage.setItem(key,s);return true;
+  }catch(e){return false}
+}
+// recording: called after every physics step of a single-player race (stepRace), once the car's lap is counted
+function ghostStep(t){
+  const c=race.me;if(c.fin){gh.rec=null;return}
+  const L=track.L,cur={t,x:c.x,z:c.z,h:c.h,P:c.P};
+  if(!gh.rec||gh.rec.k!==c.k)gh.rec={k:c.k,t0:c.lastCross,next:0,r0:c.nreset||0,x:[],z:[],h:[],p:[]};
+  const r=gh.rec,pv=gh.pv&&gh.pv.t<t?gh.pv:cur;
+  while(r.x.length<=GHOST_MAX&&r.t0+r.next/GHOST_HZ<=t){
+    const ts=r.t0+r.next/GHOST_HZ,u=pv===cur?1:clamp((ts-pv.t)/(t-pv.t),0,1);
+    let dh=cur.h-pv.h;dh-=Math.round(dh/TAU)*TAU;
+    r.x.push(lerp(pv.x,cur.x,u));r.z.push(lerp(pv.z,cur.z,u));r.h.push(pv.h+dh*u);r.p.push(lerp(pv.P,cur.P,u)-r.k*L);r.next++;
+  }
+  gh.pv=cur;
+}
+// a lap of yours just ended (onMyLap). clean: true, false (a shortcut: never kept) or null (judgeEx decides in a moment)
+function ghostLap(c,lt,clean){
+  const r=gh.rec;if(!r||r.k!==c.k-1)return;
+  gh.rec=null;
+  if((c.nreset||0)!==r.r0||r.x.length<GHOST_HZ*5||r.x.length>GHOST_MAX||clean===false)return;   // put back on the track, too short or cut
+  if(clean===null){gh.pending={r,lt,k:c.k};return}
+  ghostKeep(r,lt,c.k);
+}
+function ghostVerdict(ok){const p=gh.pending;gh.pending=null;if(p&&ok)ghostKeep(p.r,p.lt,p.k)}
+function ghostKeep(r,lt,k){
+  const old=gh.best?gh.best.t:0,ti=race.track;
+  if(old&&lt>=old-1e-4){if(old&&lt-old<5)toast(LT('Ghost · +{d} s',{d:(lt-old).toFixed(3)}));return}
+  const enc=ghostEncode(r);if(!enc)return;
+  const o=Object.assign({at:Date.now(),f:1,fp:trackFp(track),t:+lt.toFixed(4)},enc);
+  ghostSave(ti,o);gh.best=ghostDecode(o);
+  const fin=k===race.laps-1?' · '+T('final lap'):'',rec=gh.lbRec;
+  if(rec&&lt<rec.v)banner(T('TRACK RECORD PACE')+'<small>'+esc(LT('{d} s under the Leaderboards record',{d:(rec.v-lt).toFixed(3)}))+fin+'</small>',3600);
+  else if(old)banner(T('NEW BEST LAP')+'<small>'+esc(LT('{d} s faster than your ghost',{d:(old-lt).toFixed(3)}))+fin+'</small>',3200);
+  else{toast(T('Ghost saved · race it next lap'));return}
+  beep(784,.12,.18);setTimeout(()=>beep(988,.12,.18),120);setTimeout(()=>beep(1319,.32,.2),240);
+}
+function ghostMat(m){
+  let g=gh.mats.get(m);
+  if(!g){g=m.clone();g.transparent=true;g.opacity=.4;g.depthWrite=false;if(g.emissive)g.emissive.set(0x2b4a66);gh.mats.set(m,g)}
+  return g;
+}
+function ghostMesh(){
+  if(gh.mesh){scene.remove(gh.mesh.g);gh.mesh=null}
+  const keep=COS;COS=null;   // plain paint: the ghost wears no cosmetics
+  let m;try{m=makeCarMesh({seat:race.me.seat,team:race.me.team,bot:false})}finally{COS=keep}
+  m.g.traverse(o=>{if(o.isMesh){o.material=ghostMat(o.material);o.renderOrder=3}});
+  m.sh.visible=false;m.flame.visible=false;m.wheel.visible=false;
+  m.g.visible=false;scene.add(m.g);gh.mesh=m;gh.op=-1;
+}
+// a single-player race is starting: its ghost, the time to beat and the switch
+function ghostRace(){
+  const on=soloRace();
+  if(gh.lbTr!==(race?race.track:-1))gh.lbRec=null;
+  $('ghostBtn').hidden=!on;$('ghud').hidden=!on;ghostBtnSync();
+  if(gh.mesh)gh.mesh.g.visible=false;
+  if(!on)return;
+  ghostLoad(race.track);ghostMesh();
+  gh.hudT=0;ghostHud(0);
+}
+function ghostAt(G,tau,out){
+  const f=tau*GHOST_HZ,i=Math.floor(f);if(i<0||i>=G.n-1)return false;
+  const u=f-i,a=Math.max(0,i-1),b=i+1,d=Math.min(G.n-1,i+2),u2=u*u,u3=u2*u;
+  const cr=(A,p0,p1,p2,p3)=>.5*(2*p1+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u2+(-p0+3*p1-3*p2+p3)*u3);   // Catmull-Rom through the samples
+  out.x=cr(0,G.xs[a],G.xs[i],G.xs[b],G.xs[d]);out.z=cr(0,G.zs[a],G.zs[i],G.zs[b],G.zs[d]);
+  let dh=G.hs[b]-G.hs[i];dh-=Math.round(dh/TAU)*TAU;out.h=G.hs[i]+dh*u;
+  out.v=Math.hypot(G.xs[b]-G.xs[i],G.zs[b]-G.zs[i])*GHOST_HZ;return true;
+}
+// when the ghost got as far round the lap as p (seconds), or -1
+function ghostTimeAt(G,p){
+  const ps=G.ps;if(!(p>ps[0])||p>ps[G.n-1])return -1;
+  let lo=0,hi=G.n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(ps[m]>=p)hi=m;else lo=m}
+  const span=ps[hi]-ps[lo];return (lo+(span>1e-6?(p-ps[lo])/span:0))/GHOST_HZ;
+}
+const ghP={x:0,z:0,h:0,v:0};
+function ghostFrame(dt){
+  const m=gh.mesh;if(!m)return;
+  const on=soloRace()&&state==='race',me=on?race.me:null,G=gh.best;
+  let vis=false;
+  if(on&&ghostOn&&G&&!me.fin){
+    const t=raceT(),tau=t<0?0:t-me.lastCross;
+    if(ghostAt(G,tau,ghP)){
+      vis=true;m.g.position.set(ghP.x,0,ghP.z);m.g.rotation.y=-ghP.h;
+      if(!paused)gh.spin=(gh.spin+ghP.v*dt/.37)%TAU;for(const w of m.wheels)w.rotation.z=-gh.spin;
+      const d=Math.hypot(ghP.x-me.x,ghP.z-me.z),op=Math.round(40*clamp((d-2)/10,.2,1))/100;   // fades as you close in, so it never hides the road
+      if(op!==gh.op){gh.op=op;for(const g of gh.mats.values())g.opacity=op}
+    }
+  }
+  m.g.visible=vis;
+  if(on){gh.hudT-=dt;if(gh.hudT<=0){gh.hudT=.1;ghostHud(raceT())}}
+}
+function ghostHud(t){
+  const me=race.me,G=gh.best;if(!me)return;
+  if(gh.lbTr!==race.track&&(gh.lb||window.BackRoomBoards&&BackRoomBoards.data&&BackRoomBoards.data())){gh.lbRec=recordOf(race.track);gh.lbTr=race.track}   // once per track, when the boards arrive
+  $('ghL').textContent=LT('GHOST');
+  $('ghT').textContent=G?fmtTime(G.t):'–';
+  const di=$('ghD');let txt='',cls='';
+  if(G&&!me.fin&&t>0){const tg=ghostTimeAt(G,me.P-me.k*track.L);if(tg>0){const d=(t-me.lastCross)-tg;txt=(d<0?'−':'+')+Math.abs(d).toFixed(2);cls=d<0?'up':'dn'}}
+  di.textContent=txt;di.className=cls;
+  const r=gh.lbRec,g2=r?LT('Track record {t} · {n}',{t:fmtTime(r.v),n:r.n}):G?'':LT('Finish a lap to set your ghost');
+  const el=$('ghR');if(el.textContent!==g2)el.textContent=g2;
+}
+function ghostBtnSync(){const b=$('ghostBtn');b.classList.toggle('off',!ghostOn);b.setAttribute('aria-pressed',String(ghostOn));b.title=T(ghostOn?'Ghost car: on':'Ghost car: off');segSet($('ghostSeg'),ghostOn?1:0);segSet($('lbGhost'),ghostOn?1:0)}
+function setGhost(v){ghostOn=!!v;store.set('ghostOn',ghostOn);ghostBtnSync()}
+// the track's fastest lap on the Leaderboards (checked by leaderboard.js, as its boards are), for the time to beat
+function recordOf(ti){
+  const B=window.BackRoomBoards,P=gh.lb||(B&&B.data&&B.data()?B.data().people:null);
+  if(!B||!B.trackRows||!P)return null;
+  try{const r=B.trackRows(P).find(x=>x.t===TRACKS[ti].id);return r&&r.p&&r.v>0?{v:r.v,n:cleanName(r.p.n)||'?'}:null}catch(e){return null}
+}
+function readRecords(){
+  if(QUIZ_ON||!window.BackRoomStats||!BackRoomStats.conn||Date.now()-gh.lbAt<600000)return;
+  gh.lbAt=Date.now();
+  const lib=()=>new Promise((res,rej)=>{const s=document.createElement('script');s.src='/e63334287a3deaa3/leaderboard.js';s.setAttribute('data-lib','');s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+  (window.BackRoomBoards&&BackRoomBoards.parse?Promise.resolve():lib())
+    .then(()=>withTimeout(Promise.resolve(BackRoomStats.conn()),20000,'conn'))
+    .then(c=>{const B=window.BackRoomBoards;if(!c||!B||!B.parse)throw new Error('no boards');
+      return withTimeout(Promise.all([c.db.ref(B.PATH).once('value'),B.readResets(c.db)]),15000,'read').then(a=>{
+        const v=a[0].val()||{},now=c.now?c.now():Date.now(),out=[];
+        for(const k of Object.keys(v)){if(out.length>=B.MAX_NODES)break;const p=B.parse(k,v[k],now);if(p)out.push(p)}
+        gh.lb=B.collapse(out);gh.lbTr=-1;
+      })})
+    .catch(()=>{gh.lbAt=Date.now()-540000});   // try again in a minute
+}
+$('ghostBtn').onclick=()=>{setGhost(!ghostOn);hint(T(ghostOn?'Ghost car: on':'Ghost car: off'),1200);$('ghostBtn').blur()};
+for(const id of ['ghostSeg','lbGhost'])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)setGhost(b.dataset.v==='1')});
 
 // =====================================================================
 //  Screens
@@ -2522,11 +2761,14 @@ function beginRaceView(){
   if(window.BackRoomReplay)BackRoomReplay.start(cv);   // replay clips: record the race (../replay.js)
   lastLit=-1;goDone=raceT()>1;towerT=0;cam.watch=-1;cam.ready=false;cam.cut=0;cam.cutT=8;
   $('lights').hidden=true;$('banner').classList.remove('show');
-  if(race.me){const p=race.me.gridPos;hint(touchUI?'Slide your thumb on the steering pad · it accelerates for you · BRAKE to slow':T('{u} throttle · {d} brake · {l} {r} steer · {b} boost · {e} DRS · {c} camera',{u:KB.label('up','/'),d:KB.label('down','/'),l:KB.short('left'),r:KB.short('right'),b:T(KB.short('boost')),e:T(KB.short('drs')),c:T(KB.short('cam'))}),6000);toast('Starting P'+p+' for '+TEAMS[race.me.team].n)}
+  $('pos').querySelector('small').textContent='/'+(aloneRace()?1:SEATS);
+  ghostRace();
+  if(race.me){const p=race.me.gridPos;hint(touchUI?'Slide your thumb on the steering pad · it accelerates for you · BRAKE to slow':T('{u} throttle · {d} brake · {l} {r} steer · {b} boost · {e} DRS · {c} camera',{u:KB.label('up','/'),d:KB.label('down','/'),l:KB.short('left'),r:KB.short('right'),b:T(KB.short('boost')),e:T(KB.short('drs')),c:T(KB.short('cam'))}).replace(QUIZ_ON?/ · \S+ boost/:/$^/,''),6000);toast('Starting P'+p+' for '+TEAMS[race.me.team].n)}
 }
 // ---------- practice ----------
-function practiceLobby(){
-  initAudio();saveName();
+function practiceLobby(solo){
+  if(solo!=null&&!QUIZ_ON)soloRun=!!solo;   // Drive alone, or Practice vs bots; Race again and Change seat keep it
+  initAudio();saveName();readRecords();
   if(mode==='online')Net.leave();
   mode='practice';state='lobby';
   if(!(mySeat>=0&&mySeat<SEATS))mySeat=Math.floor(Math.random()*SEATS);
@@ -2537,7 +2779,7 @@ function startPractice(){
   initAudio();
   const grid=[...Array(SEATS).keys()].sort(()=>Math.random()-.5);
   localClock+=1;
-  newRace({track:prefs.track,laps:prefs.laps,go:localClock+START_DELAY,grid,humans:new Map([[mySeat,{me:true,name:myName||'You'}]]),runBots:true,skill:DIFF[prefs.diff]||DIFF.normal});
+  newRace({track:prefs.track,laps:prefs.laps,go:localClock+START_DELAY,grid,humans:new Map([[mySeat,{me:true,name:myName||'You'}]]),runBots:true,skill:DIFF[prefs.diff]||DIFF.normal,party:soloRun&&!QUIZ_ON});   // party: Drive alone, just you from pole
   beginRaceView();
 }
 // ---------- online ----------
@@ -2589,7 +2831,7 @@ function renderLobby(){
   if(state!=='lobby')return;
   const online=mode==='online',r=Net.round;
   const canEdit=!online||(!Net.isPublic&&Net.amHost&&r&&r.ph==='lobby');
-  const tr=online?(r?r.tr|0:0):prefs.track,laps=online?(r?r.laps|0:3):prefs.laps;
+  const tr=QUIZ_ON?QUIZ_TRACK:online?(r?r.tr|0:0):prefs.track,laps=online?(r?r.laps|0:3):prefs.laps;
   if(document.activeElement!==$('lbTrackSel'))$('lbTrackSel').value=tr;segSet($('lbLaps'),laps);
   $('lbLaps').classList.toggle('ro',!canEdit);
   $('lbTrackSel').disabled=!canEdit;$('lbLaps').querySelectorAll('button').forEach(b=>b.disabled=!canEdit);
@@ -2599,16 +2841,17 @@ function renderLobby(){
     hs=Net.liveHumans();own=Net.owners();
     if(mySeat>=0&&own.get(mySeat)&&!own.get(mySeat).me){mySeat=-1;$('lbMsg').textContent='Someone else grabbed that seat first. Pick another.';Net.publish(true)}
     $('lbTitle').textContent=Net.isPublic?'Public lobby':'Room '+Net.room.replace(/^ss-/,'');
-    $('lbSub').textContent=hs.length+' driver'+(hs.length>1?'s':'')+' here · '+(partyRoom()?'No bots in party games':'bots drive the other '+(SEATS-hs.length)+' cars')+' · '+TRACKS[tr].n;
+    $('lbSub').textContent=hs.length+' driver'+(hs.length>1?'s':'')+' here · '+(QUIZ_ON?'No bots: the other cars are ghosts you can drive through':partyRoom()?'No bots in party games':'bots drive the other '+(SEATS-hs.length)+' cars')+' · '+TRACKS[tr].n;
     $('lbInvite').hidden=Net.isPublic;
   }else{
     own.set(mySeat,{me:true,n:myName||'You',rd:1});
-    $('lbTitle').textContent='Practice';$('lbSub').textContent='You and 21 bots · '+TRACKS[tr].n+' · '+(prefs.diff[0].toUpperCase()+prefs.diff.slice(1))+' bots';
+    $('lbTitle').textContent=soloRun?'Drive alone':'Practice';$('lbSub').textContent=QUIZ_ON||soloRun?'Just you, no bots · '+TRACKS[tr].n:'You and 21 bots · '+TRACKS[tr].n+' · '+(prefs.diff[0].toUpperCase()+prefs.diff.slice(1))+' bots';
     $('lbInvite').hidden=true;
   }
+  $('lbGhostRow').hidden=online||QUIZ_ON;   // the Ghost car switch: single player only
   // status line
   let st='';
-  if(!online)st='Pick any seat, then start. The other 21 cars are bots.';
+  if(!online)st=soloRun?'Pick a seat for your car\'s colours, then start. Nobody else is on the track: just you, the clock and your ghost.':'Pick any seat, then start. The other 21 cars are bots.';
   else if(Net.roundErr)st='The database rules blocked the race setup ('+esc(Net.roundErr)+'). They need to allow rooms/ss-… the same way they allow Rumble Karts rooms.';
   else if(!r)st='Connecting…';
   else if(r.ph==='lobby'){
@@ -2693,7 +2936,7 @@ function openPause(){
   if(state!=='race')return;
   paused=mode==='practice';keys.clear();
   $('pause').hidden=false;
-  $('pauseRoom').textContent=mode==='online'?(Net.isPublic?'Public lobby':'Room '+Net.room.replace(/^ss-/,'')):'Practice · '+TRACKS[race.track].n;
+  $('pauseRoom').textContent=mode==='online'?(Net.isPublic?'Public lobby':'Room '+Net.room.replace(/^ss-/,'')):(aloneRace()?'Drive alone · ':'Practice · ')+TRACKS[race.track].n;
   $('pauseMsg').textContent=mode==='online'?'The race keeps going while you\'re here.':'The race is frozen. Take your time.';
   $('copyInvite').hidden=!(mode==='online'&&!Net.isPublic);$('inviteMsg').textContent='';
   $('leave').textContent=mode==='online'?'Leave room':'Quit race';
@@ -2713,8 +2956,9 @@ function showResults(){
   const o=order(),me=race.me,win=o[0];
   const myPos=me?o.indexOf(me)+1:0;
   // ranked rating (../elo.js): online races only, by finishing order (bots count for less)
-  if(mode==='online'&&me&&window.BackRoomElo){try{BackRoomElo.report({id:Net.room+':'+race.id,won:myPos===1,opp:o.filter(c=>c!==me).map(c=>({u:c.owner,bot:c.bot||!c.owner?1:0,s:o.indexOf(c)>myPos-1?1:0}))})}catch(e){}}
-  $('resTitle').textContent=me?(myPos===1?'You won!':'You finished P'+myPos):'Race results';
+  if(mode==='online'&&me&&window.BackRoomElo&&!QUIZ_ON){try{BackRoomElo.report({id:Net.room+':'+race.id,won:myPos===1,opp:o.filter(c=>c!==me).map(c=>({u:c.owner,bot:c.bot||!c.owner?1:0,s:o.indexOf(c)>myPos-1?1:0}))})}catch(e){}}
+  const solo=aloneRace();
+  $('resTitle').textContent=solo?(me&&me.fin?'Finished':'Race over'):me?(myPos===1?'You won!':'You finished P'+myPos):'Race results';
   $('resSub').textContent=TRACKS[race.track].n+' · '+race.laps+(race.laps>1?' laps':' lap')+(me?' · started P'+me.gridPos:'');
   let h='';
   o.forEach((c,i)=>{
@@ -2728,7 +2972,8 @@ function showResults(){
   const online=mode==='online';
   $('again').hidden=online;$('toLobby').hidden=online;
   $('toMenu').textContent=online?'Leave room':'Menu';
-  $('resNext').textContent='';
+  if(QUIZ)QUIZ.results(myPos,me?raceTime(me):0);
+  $('resNext').textContent=me&&mode==='practice'&&!QUIZ_ON&&gh.best&&gh.tr===race.track?LT('Your ghost on this track: {t}',{t:fmtTime(gh.best.t)})+(gh.lbRec?' · '+LT('Track record {t} · {n}',{t:fmtTime(gh.lbRec.v),n:gh.lbRec.n}):''):'';
   hideScreens();$('results').hidden=false;showHud(false);
   if(COS)COS.results(me,myPos);
   showAd('adEnd');
@@ -2759,7 +3004,8 @@ function showAd(id){
 // =====================================================================
 $('quick').onclick=quickMatch;
 $('joinRoom').onclick=joinPrivate;
-$('practice').onclick=practiceLobby;
+$('practice').onclick=()=>practiceLobby(false);
+$('solo').onclick=()=>practiceLobby(true);
 $('name').addEventListener('change',saveName);
 let last=performance.now(),lobbyT=0;
 function frame(now){
@@ -2774,9 +3020,10 @@ function frame(now){
     lobbyT-=dt;
     if(state==='lobby'&&(lobbyT<=0||lobbyDirty)){lobbyT=.25;lobbyDirty=false;renderLobby()}
     if(state==='results'&&mode==='online'&&Net.round&&Net.round.ph==='done'){const s=Math.max(0,Math.ceil(((+Net.round.end||0)+RESULTS_MS-Net.now())/1000));$('resNext').textContent='Back to the grid in '+s+'s'}
-    if(race){updateCamera(dt);syncCarMeshes(dt)}
+    if(race){updateCamera(dt);syncCarMeshes(dt);ghostFrame(dt)}
     if(!(COS&&COS.frame(dt)))renderer.render(scene,camera);   // COS.frame draws the Garage's turning car instead while the Garage is open
     updateHud(dt);drawTags();
+    if(QUIZ)QUIZ.frame(dt);
     if(state==='race')drawMini();
     engineSound(race?camTarget():null,dt);
   }catch(err){console.error(err)}
@@ -2788,7 +3035,7 @@ resize();
 $('name').value=myName;
 $('room').value=store.get('room','')||'';
 $('trackSel').value=prefs.track;segSet($('lapsSeg'),prefs.laps);segSet($('diffSeg'),prefs.diff);
-setMuted(muted);
+setMuted(muted);ghostBtnSync();
 document.body.classList.toggle('touch',touchUI);
 setupAttract(prefs.track);
 showAd('adMenu');
@@ -2799,7 +3046,8 @@ if(inv&&!/^pub-/.test(inv[1])){$('room').value=inv[1];setMsg('You were invited t
 if(navigator.webdriver)window.__ss={get race(){return race},get track(){return track},get state(){return state},get mode(){return mode},
   get clock(){return localClock},set clock(v){localClock=v},set paused(v){paused=v},
   TRACKS,DIFF,PACE,AI,SEATS,HALF_W:()=>HALF_W,get garageOn(){return garageOn()},get COS(){return COS},Net,newRace,stepRace,setupAttract,startPractice,prefs,raceTime,order,
-  get world(){return world},set auto(v){testAuto=!!v},posAt,
+  get world(){return world},set auto(v){testAuto=!!v},posAt,get quiz(){return QUIZ},
+  get ghost(){return gh},get ghostOn(){return ghostOn},get solo(){return soloRun},setGhost,practiceLobby,trackFp,ghostDecode,soloRace,resetCar,
   // a picture of the circuit from a camera at (px,py,pz) looking at (tx,ty,tz), for checking the scenery
   snap(px,py,pz,tx,ty,tz){const c=camera.clone();c.position.set(px,py,pz);c.up.set(0,1,0);c.lookAt(tx,ty,tz);c.far=9000;c.updateProjectionMatrix();c.updateMatrixWorld();const f=scene.fog;scene.fog=null;renderer.render(scene,c);scene.fog=f;return renderer.domElement.toDataURL('image/jpeg',.85)}};
 // Cosmetics. garageOn(): may this player see the Garage and wear things? True when the cosmetics are switched on in
@@ -2809,7 +3057,7 @@ if(navigator.webdriver)window.__ss={get race(){return race},get track(){return t
 // another driver in the room wears something (onPlayerNode), and handed what it needs.
 const CAPTAINS=window.BackRoomCaptains||null;
 const cosCat=()=>{const C=window.BackRoomCosmetics;return C&&C.on&&C.gameItems&&window.NameFilter?C:null};
-const garageOn=()=>{const C=cosCat();return !!C&&(CAPTAINS?CAPTAINS.may(C.ENABLED,'cosmetics'):C.on())};
+const garageOn=()=>{if(QUIZ_ON)return false;const C=cosCat();return !!C&&(CAPTAINS?CAPTAINS.may(C.ENABLED,'cosmetics'):C.on())};
 let cosAsked=false;
 function cosLoad(){
   const C=cosCat();if(cosAsked||!C)return;cosAsked=true;
@@ -2824,6 +3072,22 @@ function cosLoad(){
 }
 function cosSync(){if(garageOn())cosLoad();if(COS)COS.access()}
 addEventListener('DOMContentLoaded',()=>{cosSync();if(CAPTAINS)CAPTAINS.onChange(cosSync)});
+// Quizstream: the quiz layer (questions, boost levels, the class board's numbers) lives in ../quizstream/quiz.js.
+if(QUIZ_ON){
+  $('quick').hidden=true;   // no public lobbies in quiz mode
+  $('solo').hidden=true;document.querySelectorAll('.ghrow').forEach(el=>el.style.display='none');   // no Drive alone or ghosts in quiz mode
+  // no boost: hide the ERS meter, the BOOST tag, the touch BOOST button and the boost key in the key lists
+  // (style.display, not hidden: the page's CSS gives some of these a display of their own)
+  for(const el of [$('ers').querySelector('small'),$('ersBar'),$('boostTag'),$('tbo')])el.style.display='none';
+  document.querySelectorAll('dt[data-kb="boost"]').forEach(dt=>{dt.style.display='none';if(dt.nextElementSibling)dt.nextElementSibling.style.display='none'});
+  prefs.track=QUIZ_TRACK;   // not saved: Slipstream itself keeps the track you last picked
+  $('trackSel').hidden=true;$('lbTrackSel').parentNode.hidden=true;$('diffSeg').parentNode.hidden=true;   // one track, no bots
+  loadScript('../quizstream/quiz.js?v='+QUIZ_V).then(()=>{
+    QUIZ=window.SlipstreamQuiz({$,toast,banner,beep,esc,hint,raceT,practiceLobby,joinPrivate,toMenu,resetCar,TRACKS,THREE,MAT,CAR_GEO,TEAMS,WHEEL_COLS,BAND,CARBON,POD,
+      taperGeo,mergeParts,paintGeo,paintCol,M4,helmetMat,bodyGeo,wheelGeo,
+      get race(){return race},get state(){return state},get mode(){return mode},get paused(){return paused},get touch(){return touchUI}});
+  }).catch(e=>console.error(e));
+}
 requestAnimationFrame(frame);
 })();
 </script>

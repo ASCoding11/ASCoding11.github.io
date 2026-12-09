@@ -222,7 +222,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     </div>
 
     <div id="app" hidden>
-      <p style="margin:0 0 12px"><a class="btn" id="ivPreview" href="/e63334287a3deaa3/ironveil/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironveil:preview','1');localStorage.setItem('ironveil:preview','1')}catch(e){}">Midnight Ops (preview)</a> <a class="btn" id="iwPreview" href="/e63334287a3deaa3/ironwing/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironwing:preview','1');localStorage.setItem('ironwing:preview','1')}catch(e){}">Ironwing (preview)</a> <a class="btn" id="btPreview" href="/e63334287a3deaa3/blacktie/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('blacktie:preview','1');localStorage.setItem('blacktie:preview','1')}catch(e){}">Black Tie (preview)</a></p> <!-- unreleased games: each button sets that game's preview flag (see README, Midnight Ops, Ironwing and Black Tie) -->
+      <p style="margin:0 0 12px"><a class="btn" id="ivPreview" href="/e63334287a3deaa3/ironveil/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironveil:preview','1');localStorage.setItem('ironveil:preview','1')}catch(e){}">Midnight Ops (preview)</a> <a class="btn" id="iwPreview" href="/e63334287a3deaa3/ironwing/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironwing:preview','1');localStorage.setItem('ironwing:preview','1')}catch(e){}">Ironwing (preview)</a> <a class="btn" id="btPreview" href="/e63334287a3deaa3/blacktie/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('blacktie:preview','1');localStorage.setItem('blacktie:preview','1')}catch(e){}">Black Tie (preview)</a> <a class="btn" id="hlPreview" href="/e63334287a3deaa3/hemlock/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('hemlock:preview','1');localStorage.setItem('hemlock:preview','1')}catch(e){}">Hemlock (preview)</a></p> <!-- unreleased games: each button sets that game's preview flag (see README, Midnight Ops, Ironwing, Black Tie and Hemlock) -->
       <div class="tabs" role="tablist" aria-label="Admin">
         <button type="button" role="tab" id="t-stats" aria-controls="p-stats" data-tab="stats">Stats</button>
         <button type="button" role="tab" id="t-players" aria-controls="p-players" data-tab="players">Players</button>
@@ -241,6 +241,12 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
         </div>
         <p class="status" id="sStatus" role="status" aria-live="polite"></p>
         <div class="kpis" id="sKpis"></div>
+        <!-- Put everyone back: undoes every "Remove from the leaderboards" and every "Reset hours to 0" in one signed save. -->
+        <div class="card" id="sBackCard" hidden>
+          <h2>Removed accounts</h2>
+          <p class="hint" id="sBackSum"></p>
+          <div class="acts"><button class="sm" id="sBackAll" type="button" hidden></button></div>
+        </div>
         <div class="card">
           <h2>Hours by game</h2>
           <p class="hint">Play time (tab visible and someone playing) in each game, every account together. Tap a game to show only it below.</p>
@@ -479,6 +485,8 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     gSignIn:function(){return gApp().then(function(a){var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});return a.auth().signInWithPopup(pr)}).then(function(r){return r.user.email||r.user.displayName||'a Google account'})},
     gSignOut:function(){return gApp().then(function(a){return a.auth().signOut()})},
     member:function(uid){return gApp().then(function(a){return a.firestore().collection('members').doc(uid).get()}).then(function(d){return d.exists?d.data():null})},
+    // The signed resets in force (leaderboard.js checks the signatures), or the ones it had if the read fails.
+    readResets:function(){return rtdb?LB.readResets(rtdb):Promise.resolve(LB.resets)},
     // The signed resets (hours resets, removals, merges), saved in this browser's own admin node.
     saveResets:async function(r,sig,now){var me=await boot();await rtdb.ref(LB.RS_PATH+'/'+me).set({n:'Admin',c:'#7dd3fc',x:0,z:0,h:0,ts:now,v:1,r:r,sig:sig})}
   };
@@ -548,15 +556,37 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   async function loadStats(){
     var seq=++S.seq;say('sStatus','Loading…');$('sRefresh').disabled=true;
     if(!LB){say('sStatus','Couldn\'t load leaderboard.js, which holds the checks for this data. Reload the page.',true);$('sRefresh').disabled=false;return}
-    try{var r=await api.lb();if(rtdb)await LB.readResets(rtdb);if(seq!==S.seq)return;S.nodes=r.val&&typeof r.val==='object'?r.val:{};S.now=r.now;S.loadedAt=Date.now();tellTops(S.nodes,S.now);say('sStatus','')}
+    try{var r=await api.lb();await api.readResets();if(seq!==S.seq)return;S.nodes=r.val&&typeof r.val==='object'?r.val:{};S.now=r.now;S.loadedAt=Date.now();tellTops(S.nodes,S.now);say('sStatus','')}
     catch(e){if(seq!==S.seq)return;S.nodes={};S.now=Date.now();S.loadedAt=Date.now();say('sStatus','Couldn\'t load the play-time data: '+((e&&e.message)||'error'),true)}
     var keys=Object.keys(S.nodes),out=[],skip=0;
     for(var i=0;i<keys.length;i++){if(i>=LB.MAX_NODES){skip++;continue}var p=person(keys[i],S.nodes[keys[i]],S.now);if(p)out.push(p);else skip++}
     // One row per person where that's proven (an owner's merge) or the admin merged them: merged entries stay listed, marked.
     if(LB.collapse)out=LB.collapse(out);
     S.people=out;S.skipped=skip;
-    $('sRefresh').disabled=false;S.open={};S.show=PAGE;fillGames();renderStats();
+    $('sRefresh').disabled=false;S.open={};S.show=PAGE;fillGames();renderStats();renderBack();
   }
+  // Removed accounts: every account the signed resets take off the boards (h) or count from zero (b), from LB.resets, so
+  // it includes accounts this page doesn't list (stale or malformed nodes). Merges and Avis miles are left as they are.
+  function removedAccounts(){
+    var cur=LB&&LB.resets||{},hid=[],rst=[];
+    Object.keys(cur).forEach(function(u){if(cur[u].h)hid.push(u);if(cur[u].b)rst.push(u)});
+    return {hid:hid,rst:rst};
+  }
+  function renderBack(){
+    var x=removedAccounts(),n=x.hid.length,m=x.rst.length,b=$('sBackAll');
+    $('sBackCard').hidden=false;b.hidden=!(n||m);b.disabled=false;
+    if(!n&&!m){$('sBackSum').textContent='Nobody is removed from the leaderboards, and no account has its hours reset.';return}
+    $('sBackSum').textContent=fmtN(n)+(n===1?' account is':' accounts are')+' removed from the leaderboards and '+fmtN(m)+(m===1?' account has its':' accounts have their')+' hours reset to 0. Put everyone back puts every removed account back on the boards and gives every reset account back all its hours, in one signed save. Nothing is deleted, and merges stay as they are. To put back just one, open it in People below.';
+    b.textContent='Put everyone back ('+fmtN(new Set(x.hid.concat(x.rst)).size)+')';
+  }
+  $('sBackAll').addEventListener('click',async function(){
+    var x=removedAccounts(),uids=Array.from(new Set(x.hid.concat(x.rst)));if(!uids.length){renderBack();return}
+    function nm(u){var p=byUid(u);return p?who2(p):'account '+u.slice(0,6)+' (not listed here: stale or malformed)'}
+    var list=uids.slice(0,15).map(function(u){return '• '+nm(u)+(x.hid.indexOf(u)>=0?' (removed)':'')+(x.rst.indexOf(u)>=0?' (hours reset)':'')}).join('\n')+(uids.length>15?'\n…and '+fmtN(uids.length-15)+' more':'');
+    if(!confirm('Put '+fmtN(uids.length)+(uids.length===1?' account':' accounts')+' back?\n\n'+fmtN(x.hid.length)+' back on the leaderboards, '+fmtN(x.rst.length)+' get their hours back.\n\n'+list+'\n\nNothing is deleted, and merges stay as they are.'))return;
+    var ch=[];x.hid.forEach(function(u){ch.push({uid:u,what:'unhide'})});x.rst.forEach(function(u){ch.push({uid:u,what:'unreset'})});
+    if(await save(ch,'Putting everyone back…',this))say('sStatus','Put back '+fmtN(uids.length)+(uids.length===1?' account.':' accounts.'));
+  });
   function fillGames(){
     var sel=$('sGame'),cur=sel.value||'all';
     sel.textContent='';opt(sel,'all','All games');
@@ -1086,7 +1116,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     var seq=++P.seq;say('pStatus','Loading…');$('pRefresh').disabled=true;
     if(!LB){say('pStatus','Couldn\'t load leaderboard.js, which holds the checks for this data. Reload the page.',true);$('pRefresh').disabled=false;return}
     var nodes={};
-    try{var r=await api.lb();if(rtdb)await LB.readResets(rtdb);if(seq!==P.seq)return;nodes=r.val&&typeof r.val==='object'?r.val:{};P.now=r.now;P.loadedAt=Date.now();tellTops(nodes,P.now);say('pStatus','')}
+    try{var r=await api.lb();await api.readResets();if(seq!==P.seq)return;nodes=r.val&&typeof r.val==='object'?r.val:{};P.now=r.now;P.loadedAt=Date.now();tellTops(nodes,P.now);say('pStatus','')}
     catch(e){if(seq!==P.seq)return;P.now=Date.now();P.loadedAt=Date.now();say('pStatus','Couldn\'t load the play-time data: '+((e&&e.message)||'error'),true)}
     P.nodes=nodes;
     P.rows=Object.keys(nodes).slice(0,LB.MAX_NODES).filter(function(u){return /^[A-Za-z0-9_-]{6,128}$/.test(u)}).map(function(u){return playerRow(u,nodes[u],P.now)});
@@ -1642,6 +1672,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   // Test hook for automated browsers only: stub() swaps Firestore and the leaderboard read for data held in the page (the
   // codes are still needed to open sealed ones).
   if(navigator.webdriver){
+    var saves=[];
     window.__admin={
       stub:function(data,o){
         o=o||{};data=data||{};
@@ -1656,17 +1687,22 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
           fbList:function(){return o.denyFb?deny():all(docs(range(fb,null,FB_CAP)),openFb)},
           fbDone:function(id,v){if(o.denyWrite)return deny();fb.forEach(function(x){if(x.id===id)x.done=v});return Promise.resolve()},
           one:function(path){var v=(data.paths||{})[path];return Promise.resolve(v===undefined?null:JSON.parse(JSON.stringify(v)))},
-          saveResets:o.denyWrite?deny:api.saveResets,
+          // The admin nodes (rooms/lb-rs/players) held in the page: data.resets is read like the real ones (signatures
+          // checked), and a save goes back into it (never to the live database); window.__admin.saves lists them.
+          readResets:function(){return LB.readResets({ref:function(){return {once:function(){return Promise.resolve({val:function(){return JSON.parse(JSON.stringify(rsNodes))}})}}}})},
+          saveResets:o.denyWrite?deny:function(r,sig,now){rsNodes['admin-test']={n:'Admin',ts:now,v:1,r:r,sig:sig};saves.push(JSON.parse(r));return Promise.resolve()},
           gUser:function(){return Promise.resolve(gUserT)},
           gSignIn:function(){gUserT=data.gUser||'admin@example.com';return Promise.resolve(gUserT)},
           gSignOut:function(){gUserT='';return Promise.resolve()},
           member:function(uid){if(o.denyMembers)return deny();var m=(data.members||{})[uid];return Promise.resolve(m?JSON.parse(JSON.stringify(m)):null)}
         };
-        var gUserT='';
+        var gUserT='',rsNodes=JSON.parse(JSON.stringify(data.resets||{}));saves.length=0;
         stubbed=true;
         if(PRIV){loaded={};showTab(tab)}
       },
       get unlocked(){return !!PRIV},
+      get saves(){return saves},
+      get removed(){var x=removedAccounts();return {hidden:x.hid.length,reset:x.rst.length}},
       get stats(){return last&&{total:last.total,players:last.list.length,google:last.google,accounts:S.people.length,skipped:S.skipped,games:last.games.map(function(g){return [g.d,g.s,g.people]}),
         people:last.list.map(function(r){return {into:r.p.into||'',uid:r.p.uid,name:r.p.name,n:r.p.n,gn:r.p.gn,ga:r.p.ga,seat:r.p.seat,v:r.v,top:r.top,n_games:r.n,days:Object.keys(r.p.d).length,miles:r.miles,tier:r.mi?r.mi.tier.k:''}})}},
       get players(){return {rows:P.rows.length,open:P.open,shown:$('pTable').querySelectorAll('tr.prow').length,list:P.rows.map(function(r){return {uid:r.uid,name:r.name,ga:r.ga,ok:r.ok,total:r.total,week:r.week,miles:r.miles,ts:r.ts?+r.ts:0,into:r.into||'',kids:(r.kids||[]).map(function(k){return k.uid})}}),

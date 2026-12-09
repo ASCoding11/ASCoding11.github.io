@@ -40,11 +40,11 @@
   }
   function paint(hex) { return new T.MeshPhysicalMaterial({ color: RP.col(hex), roughness: 0.55, metalness: 0.1, clearcoat: 0.5, clearcoatRoughness: 0.2, envMapIntensity: 0.6 }); }
   // side profile [z, y] extruded across the width (rounded edges), centred on x = 0
-  function prof(pts, width, bevel) {
+  function prof(pts, width, bevel, lo) {   // lo: fewer segments (for small static props)
     var sh = new T.Shape(); sh.moveTo(pts[0][0], pts[0][1]);
     for (var i = 1; i < pts.length; i++) { var p = pts[i]; if (p.length === 4) sh.quadraticCurveTo(p[0], p[1], p[2], p[3]); else sh.lineTo(p[0], p[1]); }
     var b = bevel == null ? 0.06 : bevel;
-    var g = new T.ExtrudeGeometry(sh, { depth: Math.max(0.01, width - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 10 });
+    var g = new T.ExtrudeGeometry(sh, { depth: Math.max(0.01, width - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: lo ? 1 : 3, curveSegments: lo ? 3 : 10 });
     g.rotateY(-Math.PI / 2); g.translate((width - 2 * b) / 2, 0, 0); return g;
   }
   function mesh(geo, mat, x, y, z) { var m = new T.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); m.castShadow = true; return m; }
@@ -315,15 +315,39 @@
   V.mergeChildren = mergeChildren;
 
   // ------------------------------------------------------------------ spawn
+  // the model alone (a THREE.Group, nose toward +z), for the map kit's parked cars; prof and mats for its other props
+  V.model = function (type, hex) { var ty = V.TYPES[type]; return ty.water ? buildBoat(ty, hex || ty.cols[0]) : buildCar(ty, hex || ty.cols[0]); };
+  V.prof = prof; V.mats = mats;
+  // Each kind and colour of vehicle is built once and kept; every car on the road is a copy that shares its shapes
+  // and materials. Building one took 7-12 ms on a fast machine (a hitch every time traffic or a chaser appeared) and
+  // left its buffers behind when it went.
+  var PROTO = {};
+  function modelCopy(type, ty, hex) {
+    var key = type + '|' + hex, pr = PROTO[key];
+    if (!pr) {
+      var g = ty.water ? buildBoat(ty, hex) : buildCar(ty, hex);
+      // the fixed parts become one mesh per material; each wheel becomes two (rubber and metal); the steering wheel stays
+      mergeChildren(g, g.userData.wheel ? [g.userData.wheel] : []);
+      g.userData.wheels.forEach(function (w) { mergeChildren(w.spin); });
+      // the far car: the whole thing as one mesh (wheels and all), shown past FAR_D and hidden past the draw range
+      g.userData.far = RP.farMesh(g); g.add(g.userData.far);
+      pr = PROTO[key] = { g: g, wheel: g.children.indexOf(g.userData.wheel), far: g.children.indexOf(g.userData.far),
+        wheels: g.userData.wheels.map(function (w) { return { i: g.children.indexOf(w.piv), front: w.front }; }) };
+    }
+    // (clone() copies userData through JSON, which cannot carry the parts: they are found again by position)
+    var src = pr.g, ud = src.userData; src.userData = {};
+    var c = src.clone(true); src.userData = ud;
+    c.userData.wheel = pr.wheel >= 0 ? c.children[pr.wheel] : null;
+    c.userData.wheels = pr.wheels.map(function (w) { var piv = c.children[w.i]; return { piv: piv, spin: piv.children[0], front: w.front }; });
+    c.userData.far = c.children[pr.far];
+    return c;
+  }
+  // build every road vehicle's model ahead of time (at a mission's start, behind the fade), so none is built mid-drive
+  V.prewarm = function () { for (var k in V.TYPES) { var ty = V.TYPES[k]; if (!ty.water) ty.cols.forEach(function (hex) { if (!PROTO[k + '|' + hex]) modelCopy(k, ty, hex); }); } };
   V.spawn = function (type, x, z, yaw, hex) {
     var ty = V.TYPES[type]; if (!ty) return null;
     hex = hex || ty.cols[Math.floor(Math.random() * ty.cols.length)];
-    var g = ty.water ? buildBoat(ty, hex) : buildCar(ty, hex);
-    // the fixed parts become one mesh per material; each wheel becomes two (rubber and metal); the steering wheel stays
-    mergeChildren(g, g.userData.wheel ? [g.userData.wheel] : []);
-    g.userData.wheels.forEach(function (w) { mergeChildren(w.spin); });
-    // the far car: the whole thing as one mesh (wheels and all), shown past FAR_D and hidden past the draw range
-    g.userData.far = RP.farMesh(g); g.add(g.userData.far);
+    var g = modelCopy(type, ty, hex);
     var y = ty.water ? W.water : W.ground(x, z, (W.terrainH ? W.terrainH(x, z) : 0) + 1.2).y;   // on the street, not on a roof above it
     var v = { type: type, ty: ty, g: g, pos: new T.Vector3(x, y, z), yaw: yaw || 0, v: 0, slip: 0, steer: 0, vy: 0, pitch: 0, roll: 0, air: false, driver: null, hp: 100, spinA: 0, bobT: Math.random() * 6 };
     g.position.copy(v.pos); g.rotation.set(0, v.yaw, 0, 'YXZ');
@@ -441,7 +465,7 @@
     V.list.forEach(function (v) {
       if (v.driver || v.dead || (v.traffic && Math.abs(v.v) > 3)) return;
       var d = Math.min(doorPoint(v, _dp).distanceTo(p.pos), Math.hypot(v.pos.x - p.pos.x, v.pos.z - p.pos.z) - v.ty.wid / 2);
-      if (Math.abs(v.pos.y - p.pos.y) < 1.8 && d < bd) { bd = d; best = v; }
+      if (Math.abs(v.pos.y - p.pos.y) < (v.ty.water ? 2.6 : 1.8) && d < bd) { bd = d; best = v; }   // (a launch rides 1.7 m under a quay and bobs)
     });
     return best;
   };
@@ -652,10 +676,11 @@
     var rq = a.root.quaternion;
     b.upperarm_l.getWorldPosition(_pl).add(_a.set(0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_l, b.lowerarm_l, b.hand_l, _hl, _pl, 1);
     // feet to the pedals, knees up (the sitting clip is a chair; a car seat is lower with the legs out in front)
-    var c = Math.cos(v.yaw), sn = Math.sin(v.yaw), se = v.ty.seat, fy = v.pos.y + (v.ty.water ? 0.36 : 0.26);
+    var vp = v.rpos || v.pos, vy = v.ryaw != null ? v.ryaw : v.yaw;
+    var c = Math.cos(vy), sn = Math.sin(vy), se = v.ty.seat, fy = vp.y + (v.ty.water ? 0.36 : 0.26);
     ['l', 'r'].forEach(function (sd, i) {
       var lx = se[0] + (i ? -0.11 : 0.13), lz = se[2] + 0.78;
-      _hl.set(v.pos.x + lx * c + lz * sn, fy, v.pos.z - lx * sn + lz * c);
+      _hl.set(vp.x + lx * c + lz * sn, fy, vp.z - lx * sn + lz * c);
       b['thigh_' + sd].getWorldPosition(_pl).add(_a.set(0, 1, 0.6).applyQuaternion(rq));
       RP.Chars.ikPole(b['thigh_' + sd], b['calf_' + sd], b['foot_' + sd], _hl, _pl, 1);
     });

@@ -1,30 +1,61 @@
 /*
  * Camera (RP.Cam): orbits freely round the player without turning them; pulls into a closer right-shoulder view when
  * aiming, widens with a little motion when sprinting, shifts to the open side in cover, goes to a scope view with the
- * sniper rifle, and V switches to first person. It never passes through walls (a cast from the pivot pulls it in).
+ * sniper rifle, and V switches to first person. It never passes through walls (casts from the player's axis pull it
+ * in and it keeps a margin from every wall); when that leaves it on top of the player, the player isn't drawn.
  * Aim assist lives here too: Assisted Full (snap and follow), Assisted Partial (snap on aim, then free), Free Aim
- * Assisted (slows over targets), Free Aim (none). Flick the look input while locked to switch targets.
+ * Assisted (slows over targets), Free Aim (none). Flick the look input while locked to switch targets. Every assisted
+ * mode also helps without aiming: while firing from the hip the view slows over a target and drifts onto it, and a
+ * shot whose sight line passes close to a guard goes to him (C.magnet, used by the player's shots).
  */
 (function () {
   'use strict';
   var T = THREE, M = RP.M, W = RP.W, TU = RP.TUNING;
   var C = RP.Cam = { yaw: 0, pitch: -0.12, dist: TU.camDist, fov: TU.camFov, side: 1, shoulder: TU.camShoulder, h: TU.camHeight, fp: false, scoped: false, lock: null, kickP: 0, kickY: 0, shakeK: 0 };
   var pivot = new T.Vector3(), want = new T.Vector3(), cur = new T.Vector3(), first = true;
+  // what the camera stays clear of, and by how much: not see-through things (railings, glass), low things or thin
+  // posts (lamp posts and palm trunks pass through the view instead of throwing it forward)
+  var CAM_R = 0.22, CAST = { noWater: true, skip: function (b) { return b.see || b.y1 - b.y0 < 0.6 || Math.min(b.hx, b.hz) < 0.2; } };
+  var _from = new T.Vector3(), _to = new T.Vector3(), _nb = [], _pl = { x: 0, z: 0 }, _pw = { x: 0, z: 0 };
+  // move a point out of any box it is inside or within r of, by the shortest way (a side, the top, or down from under a ceiling)
+  function pushOut(pos, r) {
+    for (var pass = 0; pass < 2; pass++) {
+      var l = W.near(pos.x, pos.z, r + 0.05, _nb), moved = false;
+      for (var i = 0; i < l.length; i++) {
+        var b = l[i]; if (CAST.skip(b)) continue;
+        W.toLocal(b, pos.x, pos.z, _pl);
+        var ex = b.hx + r - Math.abs(_pl.x), ez = b.hz + r - Math.abs(_pl.z); if (ex <= 0 || ez <= 0) continue;
+        var ey = W.topAt(b, M.clamp(_pl.z, -b.hz, b.hz)) + r - pos.y, eb = pos.y - (b.y0 - r); if (ey <= 0 || eb <= 0) continue;
+        var m = Math.min(ex, ez, ey, eb); moved = true;
+        if (m === ey) pos.y += ey;
+        else if (m === eb) pos.y -= eb;
+        else { if (m === ex) W.toWorldDir(b, (_pl.x < 0 ? -1 : 1) * ex, 0, _pw); else W.toWorldDir(b, 0, (_pl.z < 0 ? -1 : 1) * ez, _pw); pos.x += _pw.x; pos.z += _pw.z; }
+      }
+      if (!moved) break;
+    }
+  }
 
-  C.reset = function (p) { C.yaw = p.yaw; C.pitch = -0.1; first = true; C.lock = null; };
-  C.kick = function (dp, dy) { C.kickP += dp; C.kickY += dy; };
+  C.reset = function (p) { C.yaw = p.yaw; C.pitch = -0.1; first = true; C.lock = null; C.recP = C.recY = 0; C.kickP = C.kickY = 0; };
+  // recoil: the view climbs with each shot; 65 % of the climb is given back a moment after the last shot (so a burst
+  // settles back near where it started), 35 % stays for the player to pull down
+  C.kick = function (dp, dy) { C.kickP += dp; C.kickY += dy; C.recP = (C.recP || 0) + dp * 0.65; C.recY = (C.recY || 0) + dy * 0.65; C.recHold = 0.09; };
   C.shake = function (k) { if (RP.settings.camShake) C.shakeK = Math.min(1.5, C.shakeK + k); };
+  // a shot pushes the view back a touch (degrees of field of view, gone in a tenth of a second): weight, not shake
+  C.punch = function (deg) { C.fovK = Math.min(5, (C.fovK || 0) + deg); };
 
   C.aimRay = function () {
     var cam = RP.R.camera, dir = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion);
     return { o: cam.position.clone(), dir: dir };
   };
+  // where on the sight line the world starts to count: level with the player, so walls between camera and player aren't hit
+  C.aimStart = function (ray, out) {
+    var p = RP.G.player, o = ray.o, d = ray.dir;
+    var skip = Math.max(0, (p.pos.x - o.x) * d.x + (p.pos.y + 1.4 - o.y) * d.y + (p.pos.z - o.z) * d.z);
+    return out.copy(o).addScaledVector(d, skip);
+  };
   // the first thing the crosshair ray meets (world or a person), skipping the player and points behind the shoulder
   C.aimPoint = function (ray, maxT) {
-    var p = RP.G.player, o = ray.o.clone(), d = ray.dir;
-    // start the ray level with the player so walls between camera and player aren't hit
-    var skip = Math.max(0, p.pos.clone().setY(p.pos.y + 1.4).sub(o).dot(d));
-    o.addScaledVector(d, skip);
+    var p = RP.G.player, d = ray.dir, o = C.aimStart(ray, new T.Vector3());
     var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT);
     var e = RP.Combat.hitEnts(o, d, h ? h.t : maxT, p);
     if (e) return e.point;
@@ -44,7 +75,9 @@
       var sp = c.clone().project(cam);
       if (sp.z > 1 || Math.abs(sp.x) > 1 || Math.abs(sp.y) > 1) return;
       if (!W.los(cam.position.x, cam.position.y, cam.position.z, c.x, c.y, c.z) && !W.los(p.pos.x, p.pos.y + 1.5, p.pos.z, c.x, c.y, c.z)) return;
-      list.push({ g: g, c: c, sx: sp.x * cam.aspect, sy: sp.y, d: d });
+      // r: about a metre round the target at its range, on screen (in the same units as sx, sy)
+      var r = M.clamp(1.1 / (d * Math.tan(cam.fov * Math.PI / 360)), 0.05, 0.3);
+      list.push({ g: g, c: c, sx: sp.x * cam.aspect, sy: sp.y, d: d, r: r });
     });
     return list;
   }
@@ -56,10 +89,12 @@
   }
   function assist(p, dt) {
     var I = RP.In, mode = RP.settings.targeting;
-    if (RP.In.lastDevice === 'kbm' && mode !== 'free' && mode !== 'freeAssist') { /* keyboard players can still pick assisted modes */ }
-    if (!p.aiming || mode === 'free' || RP.Weapons.DEFS[p.cur].melee) { C.lock = null; return; }
+    // firing from the hip: while the trigger is held, and for about half a second after a shot (clicked pistol shots)
+    var dw = RP.Weapons.DEFS[p.cur], firing = !p.aiming && p.hipT > 0 && (I.down('fire') || p.hipT > 0.6);
+    if ((!p.aiming && !firing) || mode === 'free' || dw.melee || dw.cat === 'throw' || p.wheelOpen) { C.lock = null; C._wasAim = p.aiming; return; }
     var list = targets(p);
-    if (I.pressed('aim') || (p.aiming && C._wasAim === false)) {
+    if (!p.aiming) C.lock = null;
+    if (p.aiming && (I.pressed('aim') || C._wasAim === false)) {
       // on aim: pick the target nearest the crosshair (assisted modes snap)
       var best = null, bs = 0.35;
       list.forEach(function (t) { var s = Math.hypot(t.sx, t.sy); if (s < bs) { bs = s; best = t; } });
@@ -83,24 +118,70 @@
       if (mode === 'assistFull') aimAt(tc, 14, dt);
       else if (C.lock.t < 0.18) aimAt(tc, 20, dt);   // partial: snap, then free
       else C.lock = null;
-    } else if (mode === 'freeAssist' || mode === 'assistPartial') {
-      // friction: slow the look while the crosshair is over a target
-      var over = list.some(function (t) { return Math.hypot(t.sx, t.sy) < 0.06; });
-      C.friction = over ? 0.55 : 1;
+    } else {
+      // near a target: the look slows (friction), and while firing (or aiming with a pad or touch) the view drifts
+      // onto the target's chest, harder the nearer the crosshair already is; it follows a target that moves
+      var best = null, bk = 1;
+      list.forEach(function (t) { var k = Math.hypot(t.sx, t.sy) / t.r; if (k < bk) { bk = k; best = t; } });
+      if (best) {
+        C.friction = bk < 0.45 ? 0.5 : 0.75;
+        var pull = (1 - bk) * (I.down('fire') || I.lastDevice !== 'kbm' ? 1 : 0.35) * (mode === 'freeAssist' ? 0.6 : 1);
+        if (pull > 0.02) aimAt(best.c, 7 * pull, dt);
+      }
     }
   }
 
+  // Bullet magnetism: a shot whose sight line passes near a guard (within about 0.75 m of the line from his hips to
+  // his head at his range, never under 1.25 or over 6 degrees off) goes to the nearest point of that line, pulled a
+  // little toward the chest (a ray bent only part of the way still misses the body, so it is all or nothing). A line
+  // already on the body is left alone, so aimed head shots stay head shots; either way the shot counts as assisted
+  // (k) and the player's code tightens its spread. -> { dir, k } or null.
+  var _m0 = new T.Vector3(), _m1 = new T.Vector3(), _m2 = new T.Vector3(), _m3 = new T.Vector3(), _mw = new T.Vector3();
+  C.magnet = function (p, ray) {
+    if (RP.settings.targeting === 'free') return null;
+    var o = ray.o, dr = ray.dir, best = null, bk = 1, bp = new T.Vector3();
+    RP.G.guards.forEach(function (g) {
+      if (!g.alive || g.ghost || !g.actor.bones.pelvis) return;
+      var a0 = g.actor.bones.pelvis.getWorldPosition(_m0), a1 = g.actor.head(_m1);
+      // closest points between the sight line (o + t dr) and the segment a0..a1
+      _mw.subVectors(o, a0); var u = _m2.subVectors(a1, a0), b = dr.dot(u), c = u.dot(u), dd = dr.dot(_mw), e = u.dot(_mw);
+      var den = c - b * b, s = den > 1e-6 ? M.clamp((e - b * dd) / den, 0, 1) : 0, t = b * s - dd;
+      if (t < 1.5 || t > 120) return;
+      var q = _m3.copy(a0).addScaledVector(u, s), miss = q.distanceTo(_mw.copy(o).addScaledVector(dr, t));
+      var R = M.clamp(0.75, t * 0.022, t * 0.105), k = miss / R;
+      if (k >= bk) return;
+      if (!W.los(o.x, o.y, o.z, q.x, q.y, q.z) && !W.los(p.pos.x, p.pos.y + 1.5, p.pos.z, q.x, q.y, q.z)) return;
+      bk = k; best = g; bp.copy(q).lerp(g.actor.chest(_m2), 0.3);
+    });
+    if (!best) return null;
+    if (bk < 0.3) return { dir: dr.clone(), k: 1, g: best };   // already on him
+    return { dir: bp.sub(o).normalize(), k: 1, g: best };
+  };
+
+  // On a narrow screen the view keeps the vertical angle a wide one has, which left a phone held upright only about 31
+  // degrees across: there the vertical angle widens, by up to a third, toward what a 4:3 screen shows across
+  function narrowFov(f, asp) {
+    if (!(asp < 4 / 3)) return f;
+    return Math.min(f * 1.33, 2 * Math.atan(Math.tan(f * Math.PI / 360) * (4 / 3) / asp) * 180 / Math.PI);
+  }
+  C.narrowFov = narrowFov;
   C.update = function (dt, p) {
     var I = RP.In, d = RP.Player.def(p);
-    if (I.pressed('camera')) { C.fp = !C.fp; RP.settings.firstPerson = C.fp; }
     // look
     var fr = C.friction || 1; C.friction = 1;
-    var aimSlow = p.aiming ? (C.scoped ? 0.35 : 0.65) : 1;
+    // the look slows with the zoom, by the ratio of the views' tangents, so the crosshair crosses a target at the same
+    // rate on screen whether at the hip, down the sights or through a scope
+    var baseFov = narrowFov(TU.camFov + (RP.settings.fov || 0), RP.R.camera.aspect), cf = RP.R.camera.fov;
+    var aimSlow = Math.min(1, Math.tan(cf * Math.PI / 360) / Math.tan(baseFov * Math.PI / 360));
     if (!p.wheelOpen) { C.yaw -= I.look.x * aimSlow * fr; C.pitch -= I.look.y * aimSlow * fr; }
+    // pulling down against the climb uses up what would have been given back
+    if (C.recP > 0 && I.look.y > 0) C.recP = Math.max(0, C.recP - I.look.y * aimSlow * fr);
     assist(p, dt);
     // recoil kicks the view up; it recovers
     C.pitch += C.kickP * Math.min(1, dt * 30); C.yaw += C.kickY * Math.min(1, dt * 30);
     C.kickP *= Math.exp(-dt * 30); C.kickY *= Math.exp(-dt * 30);
+    if (C.recHold > 0) C.recHold -= dt;
+    else if (C.recP || C.recY) { var rk = 1 - Math.exp(-dt * 6.5), rp = (C.recP || 0) * rk, ry = (C.recY || 0) * rk; C.pitch -= rp; C.yaw -= ry; C.recP -= rp; C.recY -= ry; if (Math.abs(C.recP) < 1e-5) C.recP = 0; if (Math.abs(C.recY) < 1e-5) C.recY = 0; }
     C.pitch = M.clamp(C.pitch, -1.35, 1.2);
     // mode targets
     var aim = p.aimW, sprint = p.sprinting ? 1 : 0, cover = p.cover && !p.cover.entering ? 1 : 0;
@@ -122,13 +203,16 @@
     // shoulder side: in cover, the side the player faces; otherwise right
     var side = cover ? (p.cover.side > 0 ? -1 : 1) : 1;
     C.side = M.damp(C.side, side, 6, dt);
+    // a narrow screen (a phone held upright) brings the shoulder in, so the player isn't at the edge of the view; less
+    // when aiming, so the body stays clear of the crosshair
+    var na = RP.R.camera.aspect / 1.3; if (na < 1) sh *= M.clamp(na, M.lerp(0.35, 0.6, aim), 1);
     C.dist = M.damp(C.dist, dist, 9, dt); C.fov = M.damp(C.fov, fov, 10, dt); C.shoulder = M.damp(C.shoulder, sh, 9, dt); C.h = M.damp(C.h, h, 8, dt);
     var cam = RP.R.camera;
     var fwd = new T.Vector3(Math.sin(C.yaw) * Math.cos(C.pitch), Math.sin(C.pitch), Math.cos(C.yaw) * Math.cos(C.pitch));
     var right = new T.Vector3(-Math.cos(C.yaw), 0, Math.sin(C.yaw));
-    var tgtPos = p.state === 'ragdoll' || p.state === 'dead' ? p.actor.pelvis(new T.Vector3()) : p.pos;
+    var tgtPos = p.state === 'ragdoll' || p.state === 'dead' ? p.actor.pelvis(new T.Vector3()) : (p.rpos || p.pos);   // where the player is drawn this frame
     pivot.set(tgtPos.x, (p.state === 'ragdoll' || p.state === 'dead' ? tgtPos.y - 0.6 : tgtPos.y) + C.h, tgtPos.z);
-    if (first) { cur.copy(pivot); first = false; }
+    if (first) { cur.copy(pivot); first = false; C.shCut = 0; C.dCut = 0; C.tooClose = false; }
     // the pivot follows smoothly vertically (stairs), tightly horizontally
     cur.x = pivot.x; cur.z = pivot.z; cur.y = M.damp(cur.y, pivot.y, 14, dt);
     if (C.fp || C.scoped) {
@@ -142,19 +226,39 @@
       // hair and eyes with it; its position (the eye) is unchanged
       if (p.actor.bones.Head) p.actor.bones.Head.scale.setScalar(0.001);
     } else {
-      p.actor.root.visible = true; if (p.actor.hat) p.actor.hat.visible = true;
+      if (p.actor.hat) p.actor.hat.visible = true;
       if (p.actor.bones.Head && p.actor.bones.Head.scale.x !== 1) p.actor.bones.Head.scale.setScalar(1);
-      want.copy(cur).addScaledVector(right, C.shoulder * C.side).addScaledVector(fwd, -C.dist);
-      // sprint: a little bob and roll
-      if (sprint && p.speed > 4) { var tb = RP.G.time * 11; want.y += Math.sin(tb) * 0.035; }
-      // keep the camera out of walls: cast from the pivot (shoulder) toward it
-      var from = cur.clone().addScaledVector(right, C.shoulder * C.side * 0.6);
-      var to = want.clone().sub(from), L = to.length(); to.divideScalar(L || 1);
-      var hit = W.ray(from.x, from.y, from.z, to.x, to.y, to.z, L + 0.25, { noWater: true, skip: function (b) { return b.see || b.y1 - b.y0 < 0.6; } });
-      if (hit) want.copy(from).addScaledVector(to, Math.max(0.3, hit.t - 0.25));
+      // Keep the camera out of walls, with room for the near plane (it reaches 13 to 16 cm out to the corners of the
+      // view, so a camera that merely isn't inside a wall still shows through it along one edge of the screen).
+      // `cur` is on the player's own axis, which is never inside a wall, so both casts start in clear air (a cast that
+      // starts inside a wall doesn't see that wall): sideways to the shoulder first (a wall on that side brings the
+      // camera in over the head), then back from there. The camera comes in at once and goes back out eased, so
+      // walking past a pillar doesn't snap the view out again.
+      var sSide = C.shoulder * C.side, sgn = sSide < 0 ? -1 : 1, sAbs = Math.abs(sSide), cut;
+      var hs = sAbs > 0.02 ? W.ray(cur.x, cur.y, cur.z, right.x * sgn, 0, right.z * sgn, sAbs + CAM_R, CAST) : null;
+      cut = hs ? sAbs - Math.max(0, hs.t - CAM_R) : 0;
+      C.shCut = cut > C.shCut ? cut : M.damp(C.shCut, cut, 6, dt);
+      _from.copy(cur).addScaledVector(right, sgn * Math.max(0, sAbs - C.shCut));
+      want.copy(_from).addScaledVector(fwd, -C.dist);
+      // sprint: a little bob
+      if (sprint && p.speed > 4) want.y += Math.sin(RP.G.time * 11) * 0.035;
+      _to.subVectors(want, _from); var L = _to.length(); _to.divideScalar(L || 1);
+      var hit = W.ray(_from.x, _from.y, _from.z, _to.x, _to.y, _to.z, L + CAM_R, CAST);
+      cut = hit ? L - Math.max(0.05, hit.t - CAM_R) : 0;
+      C.dCut = cut > C.dCut ? cut : M.damp(C.dCut, cut, 7, dt);
+      want.copy(_from).addScaledVector(_to, Math.max(0.05, L - C.dCut));
+      pushOut(want, CAM_R * 0.9);
+      // with the camera almost on top of him (backed against a wall), the player's own head would fill the view
+      var hd = want.distanceTo(cur);
+      C.tooClose = !p.vehicle && p.state !== 'dead' && p.state !== 'ragdoll' && hd < (C.tooClose ? 0.8 : 0.62);
+      p.actor.root.visible = !C.tooClose;
       var gy = W.terrainH(want.x, want.z) + 0.25; if (want.y < gy) want.y = gy;
+      // over water the view stays above the surface (looking up while swimming used to dip it under, where there is no
+      // water to see, only the dry sea bed)
+      if (gy < 0.25 && want.y < 0.5) want.y = 0.5;
       cam.position.copy(want);
-      cam.fov = C.fov;
+      C.fovK = (C.fovK || 0) * Math.exp(-dt * 16);
+      cam.fov = narrowFov(C.fov + C.fovK, cam.aspect);
     }
     // look direction
     var look = cam.position.clone().add(fwd);

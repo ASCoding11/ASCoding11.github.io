@@ -94,6 +94,143 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-08', version: '2.39', title: 'The ASCoding logo is on the site', kind: 'feature',
+     tags: ['Website'], items: [
+      'The ASCoding logo, the tiger and the phoenix with the AS, now stands big beside the name at the top of the home page, and above it on a phone.',
+      'It\'s also in the top bar of the home page and the site\'s other pages, in place of the little ring.',
+      'There are two versions: white letters on the dark pages, and black letters when you pick Light in the theme switch.']},
+    {date: '2026-12-08', version: '2.38.3', title: 'The home page loads faster', kind: 'fix',
+     tags: ['Website'], items: [
+      'The wind animation at the top of the home page and its three shapes now show up within a second or two, instead of waiting for every picture further down the page, which could take 10 seconds on a slow connection.',
+      'The project pictures on the home page are smaller downloads that look the same, and the ones you can\'t see yet load after the rest of the page, so opening it uses much less data.']},
+    {date: '2026-12-08', version: '2.38.2', title: 'The theme switch says what Auto does', kind: 'fix',
+     tags: ['Website'], items: [
+      'On the home page, the site\'s pages, Boxed and Hype Cycle Exchange, Auto in the theme switch now says "dark on this page", since those pages stay dark unless you pick Light.',
+      'Where Auto really does follow your device\'s light or dark mode, like the Back Room, it still says so.']},
+    {date: '2026-12-08', version: '2.38.1', title: 'New pictures for Boxed and Hype Cycle Exchange', kind: 'fix',
+     tags: ['Boxed', 'Hype Cycle Exchange'], items: [
+      'Boxed and Hype Cycle Exchange have new pictures on their cards and in the home page\'s preview window, showing their new dark grey look.',
+      'Hype Cycle Exchange\'s tile on the phone page is new too, and so is the picture that shows up when you share a link to either game.']},
+    {date: '2026-12-08', version: '2.38', title: 'Hype Cycle Exchange gets the new look', kind: 'feature',
+     tags: ['Hype Cycle Exchange'], items: [
+      'Hype Cycle Exchange now matches the home page: dark grey, with the same lettering, cards and buttons.',
+      'Prices, money and the clock are easier to read, and green and red only ever mean up and down.',
+      'Showing it on a classroom projector? Pick Light in the new theme switch at the top right for a bright, high-contrast version.']},
+    {date: '2026-12-08', version: '2.37', title: 'Boxed matches the home page', kind: 'feature',
+     tags: ['Boxed'], items: [
+      'Boxed now matches the rest of the site: dark grey, with the home page\'s lettering, cards and buttons, and the problems still on a white sheet.',
+      'The answer bubbles are orange and fill in when you pick one; when you check, the right answer turns green and a wrong pick turns red.',
+      'Showing it on a projector? Pick Light in the theme switch at the top right for a light grey version.']},
+    {date: '2026-12-08', version: '2.36.1', title: 'The top bar\'s pages are black like the home page', kind: 'fix',
+     tags: ['Website'], items: [
+      'Web Development Projects, Productivity, Engineering Projects and Marketplace now use the home page\'s exact black colours instead of dark grey.',
+      'About, Contact, Terms and the page-not-found page are black too.',
+      'Pages inside a project, like Docket, Prompted, Project Daedalus and the guides, keep a slightly lighter grey so you can tell you\'ve stepped inside one.']},
+    {date: '2026-12-08', version: '2.36', title: 'The site\'s pages match the home page', kind: 'feature',
+     tags: ['Website'], items: [
+      'Web Development Projects, Productivity, Engineering Projects and Marketplace now look like the home page: dark grey instead of plain white, with the same top bar, lettering and buttons.',
+      'Docket, Prompted, Project Daedalus, the guides and the About, Contact and Terms pages match too.',
+      'Prefer it light? Pick Light in the theme switch at the top right for a light grey version.']},
+    {date: '2026-12-07', version: '2.35', title: 'A new exclusive goal explosion', kind: 'feature',
+     tags: ['Boostball'], items: [
+      'Boostball has a second goal explosion made for just one player. You\'ll know it when you see it.']},
+    {date: '2026-12-07', version: '2.34', title: 'Home page: faster wind, new shapes', kind: 'feature',
+     tags: ['Home page'], items: [
+      'The wind tunnel on the home page blows almost twice as fast.',
+      'The car is now an F1 car and the satellite is simpler, both as plain silhouettes.',
+      'The chart is a perfect square, with only its green and red lines in colour. You can still drag all three through the wind.']},
+    {date: '2026-12-07', version: '2.33', title: 'New daily puzzle: Forkful', kind: 'game',
+     games: ['Forkful'], img: 'm/thumbs/forkful.jpg', tags: ['Daily puzzles', 'Chess'], items: [
+      'Forkful is a chess puzzle a day: find the move that mates or wins material, then keep going while the other side\'s replies play themselves.',
+      'Monday\'s puzzle is the easiest and Sunday\'s the hardest. A wrong move is taken back so you can try again, and Hint shows the piece, then the move.',
+      'Practice gives you as many puzzles as you like, with a rating that climbs as you solve them cleanly, so they get harder as you go.',
+      'Tap or drag the pieces, on a computer or a phone, either way up.']},
+    {date: '2026-12-07', version: '2.32', title: 'Slipstream: ghost laps and Drive alone', kind: 'feature',
+     tags: ['Slipstream'], items: [
+      'New Drive alone mode: just you on the track, no bots, starting from pole.',
+      'Your best lap on each track now comes back as a see-through ghost car you can race, in Drive alone and Practice vs bots.',
+      'While you drive, a panel shows your ghost\'s time, how far ahead or behind you are, and the track record from the Leaderboards.',
+      'Beat your ghost and you get a New best lap banner (and Track record pace if you beat the record).',
+      'Turn the ghost on or off from the menu, the lobby, or the 👻 button while you drive. The game remembers your choice.',
+      'Ghosts can\'t touch you: no crashes, no slipstream, and they never change results, ratings or stats. Online races are unchanged.']},
+    {date: '2026-12-07', version: '2.31', title: 'My replays', kind: 'feature',
+     tags: ['Replays', 'Slipstream', 'Boostball', 'Driftfall'], link: {text: 'Open My replays', href: '/e63334287a3deaa3/replays/'}, items: [
+      'Your replay clips from Slipstream, Boostball and Driftfall are now kept in My replays, so you can watch them again later.',
+      'Open My replays from the games page, the phone version, or the clip panel after a race or match.',
+      'Play, save, share or delete any clip. Your newest 10 are kept, only on your own device, and nothing is uploaded.']},
+    {date: '2026-12-07', version: '2.30', title: 'Tumble Trials: fairer courses', kind: 'feature',
+     img: 'm/thumbs/tumble-trials.jpg', tags: ['Tumble Trials'], items: [
+      'Crown Dash: a step now takes you off the end of the barrel up to the top tier, and a rail round the crown deck stops the crowd shoving you off the back.',
+      'Barrel Roll Row: the barrels turn a little slower, so it takes balance rather than luck.',
+      'Springboard Skyway: the drifting platforms are wider, and a new checkpoint on the sky lane means a slip there no longer sends you back to the start.',
+      'Whirligig Way has two new checkpoints (after the second disc and before the belts), and the hammers swing a little slower.',
+      'Sink or Skip: stepping stones and planks turn red and shake harder before they sink, so you can see it coming.',
+      'Log Jam Lane: smaller gaps where the second and third lanes start, and the logs in those lanes roll a little slower.',
+      'Teeter Tide: the seesaws no longer tip so far that you can\'t climb on, and the last pair is wider.',
+      'Swingset Straits has a wider last bridge, Going Up\'s lifts come round sooner, and Honeycomb Havoc has bigger floors in a small final.',
+      'Gap Rush and Roller Rink get going sooner, so the first half isn\'t a wait.',
+      'If the host has an older or newer copy of the game open, you\'re told to refresh so you both play the same courses.']},
+    {date: '2026-12-07', version: '2.29.1', title: 'Home page: the globe spins upright', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The globe on the Experiments tab now stands straight, with north at the top, and turns level instead of at a slant.']},
+    {date: '2026-12-07', version: '2.29', title: 'Choose which badges show', kind: 'feature',
+     tags: ['Badges'], items: [
+      'Top a lot of leaderboards? You can now pick which of your top-player badges and awards show by your name, and in what order.',
+      'Open You at the top of the Online panel and look for Badges by your name. Tick the ones you want, use the arrows to order them, or go back to automatic.',
+      'Up to 3 top-player shields show at once. Everyone sees your choice, and only badges you really hold can show.',
+      'If you never pick, nothing changes: your badges show just like before.']},
+    {date: '2026-12-07', version: '2.28', title: 'Every university in Your school', kind: 'feature',
+     tags: ['Your school'], items: [
+      'Your school now has more than 30,000 universities and colleges from around the world: search for yours and pick it.',
+      'The search forgives typos, so “havard” or “univercity of chicago” still finds the right one, and short names like MIT or UCLA work too.',
+      'Each result shows its city and country, so schools with the same name are easy to tell apart.',
+      'Still missing? Add my school asks us to add it.']},
+    {date: '2026-12-07', version: '2.27.2', title: 'Holidays: back to the plain winter page', kind: 'fix',
+     tags: ['Back Room', 'Holidays'], items: [
+      'The games page no longer opens on the cabin. You go straight to the games.',
+      'The Retro TV look is gone: normal letters, sharp game pictures and no scan lines.',
+      'The holiday scene stays until January 6: snow, the tree, the snowman, the menorah, the diya, gingerbread and lights.']},
+    {date: '2026-12-07', version: '2.27.1', title: 'Home page: simpler coming-soon card', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The Experiments tab on the home page now simply says other sites are coming soon.']},
+    {date: '2026-12-07', version: '2.27', title: 'A brand-new home page', kind: 'feature',
+     tags: ['Home page'], items: [
+      'The home page has a new dark look, with the ASCoding name filling the first screen.',
+      'A live wind tunnel runs behind it: drag the car, the satellite or the chart and watch the air bend around them.',
+      'Web applications, Engineering and Experiments now sit in one sliding tab bar.',
+      'Experiments is where the next small websites will go: for now, a spinning globe and a countdown to the new year.',
+      'The Install app button is always on the home page, with steps for whichever browser you use.',
+      'The games are still one tap away, at the bottom of the page.']},
+    {date: '2026-12-03', version: '2.26', title: 'Quizstream: new Sherlock Holmes questions', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'The Historical Lens set has new Sherlock Holmes questions to match the presentation: the theme, Jack the Ripper, Scotland Yard and Dr. Joseph Bell. The set is now 20 questions.']},
+    {date: '2026-12-03', version: '2.25.1', title: 'Quizstream: Shift no longer boosts', kind: 'fix',
+     tags: ['Quizstream'], items: [
+      'Holding Shift or Space in a Quizstream race does nothing now, and the race always opens in its newest version.']},
+    {date: '2026-12-03', version: '2.25', title: 'Quizstream: rooms only', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'Quizstream races are always in a class room now: pick a room (A to D) and race your classmates. There is no solo race any more.']},
+    {date: '2026-12-03', version: '2.24', title: 'Quizstream: cars from the future', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'After today\'s F1 car, right answers keep evolving your car into the future: a 2040s electric streamliner, a 2070s hover racer and, last of all, a rocket-powered flying car.',
+      'Each future car is faster again, with a higher top speed and more acceleration than the one before.']},
+    {date: '2026-12-03', version: '2.23', title: 'Quizstream: no more boost', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'Quiz races no longer have a boost button or ERS meter: the only way to go faster is to answer questions and evolve your car.']},
+    {date: '2026-12-03', version: '2.22', title: 'Quizstream: evolve your car', kind: 'feature',
+     tags: ['Quizstream'], items: [
+      'Right answers now evolve your car instead of your boost: you start in a 1950s racer and work up through the 1960s, 70s, 80s, 90s and 2000s to today\'s car.',
+      'Each new car has a higher top speed and more acceleration. A wrong answer takes you back one era.',
+      'No more bots: quiz races are just the class, and the other cars are ghosts you can drive straight through.',
+      'Every quiz race is on the new Quizstream Speedway: two long straights and two turns.',
+      'A ready-made question set, Historical Lens, is the first thing on the Quizstream page (class code LENS12).']},
+    {date: '2026-12-01', version: '2.21', title: 'New game: Quizstream', kind: 'game',
+     games: ['Quizstream'], img: 'm/thumbs/quizstream.jpg', tags: ['Quizstream', 'Slipstream', 'Class quiz'], items: [
+      'Quizstream is Slipstream with your own questions: every right answer makes your boost stronger.',
+      'Type in the questions, share one class code, and everyone races with the same set.',
+      'A bot drives your car while a question is on screen, so you have time to read.',
+      'A live class board shows who has answered what.',
+      'Open it by typing ascoding11.com/quizstream.']},
     {date: '2026-11-30', version: '2.20', title: 'New game: Halfsky', kind: 'game',
      games: ['Halfsky:halfsky'], img: 'm/thumbs/halfsky.jpg', tags: ['Halfsky', 'Runner', 'Solo'], items: [
       'Halfsky is a new auto-runner where you steer two runners at once: a sun along the floor of the day and a moon upside down along the roof of the night.',
@@ -1115,7 +1252,7 @@
   // mock of the part of the site that changed (a page, a panel, a phone…) in fine lines on a ground tinted with the
   // kind's colour. They're drawn with classes (.p paper, .o line, .oa accent line, .a accent, .a2 half accent,
   // .s soft accent, .t text, .m faint text, .sh shadow, .pf paper with no line, .w a line in the paper's colour)
-  // whose colours come from the page's variables, so they suit the light and dark pages and Retro TV by themselves.
+  // whose colours come from the page's variables, so they suit the light and dark pages by themselves.
   // 160 × 100, the reel's 16:10 picture slot. Which one an entry gets: artOf() below.
   function R(x, y, w, h, c, rx) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + (rx ? ' rx="' + rx + '"' : '') + ' class="' + c + '"/>'; }
   function C(x, y, r, c) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + c + '"/>'; }
@@ -1273,7 +1410,7 @@
       '.nws-fig{grid-area:f;position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:2px;background:color-mix(in srgb,var(--kc) 7%,var(--panel,#fff))}' +
       '.nws-fig img,.nws-fig svg{display:block;width:100%;height:100%;object-fit:cover}' +
       // the drawings (NEWS_ART) for entries with no picture: flat shapes and hairlines in the page's own colours on the
-      // fig's tint; the lines stay one pixel at any size. Retro TV: square edges and slightly heavier lines.
+      // fig's tint; the lines stay one pixel at any size.
       '.nws-fig:has(.nws-art){background:color-mix(in srgb,var(--kc) 11%,var(--panel,#fff))}' +
       '.nws-art{--al:color-mix(in srgb,var(--ink,#16201b) 34%,var(--panel,#fff));--ac:color-mix(in srgb,var(--kc) 78%,var(--ink,#16201b));overflow:hidden}' +
       '.nws-art .p,.nws-art .pf{fill:var(--panel,#fff)}.nws-art .p{stroke:var(--al)}.nws-art .pa{stroke:var(--ac)}' +
@@ -1282,7 +1419,6 @@
       '.nws-art .a{fill:var(--ac)}.nws-art .a2{fill:color-mix(in srgb,var(--kc) 48%,var(--panel,#fff))}.nws-art .s{fill:color-mix(in srgb,var(--kc) 20%,var(--panel,#fff))}' +
       '.nws-art .t{fill:color-mix(in srgb,var(--ink,#16201b) 66%,var(--panel,#fff))}.nws-art .m{fill:color-mix(in srgb,var(--ink,#16201b) 16%,var(--panel,#fff))}' +
       '.nws-art .sh{fill:color-mix(in srgb,var(--kc) 17%,transparent)}.nws-art .f{opacity:.45}.nws-art .d{stroke-dasharray:3 3}' +
-      'html.tv-on .nws-art rect{shape-rendering:crispEdges}html.tv-on .nws-art .p,html.tv-on .nws-art .o{stroke-width:1.5}' +
       '.nws-dl{grid-area:d;margin:0;display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden;font-family:var(--mono,var(--f-m,monospace));font-size:11.5px;font-weight:600;line-height:16px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--ink-2,#4a5751)}' +
       '.nws-dl > *{flex:none}.nws-dl > * + *::before{content:"";display:inline-block;width:1px;height:10px;margin-right:10px;vertical-align:-1px;background:var(--line,#d3dad2)}' +
       '.nws-kd{color:color-mix(in srgb,var(--kc) 72%,var(--ink,#16201b))}.nws-nw{color:var(--down,#b42318)}' +

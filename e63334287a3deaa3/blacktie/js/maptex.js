@@ -20,7 +20,7 @@
   var X = RP.MapTex = {};
   X.glowU = { value: 1 };   // how brightly lamps glow: set from the time of day (RP.Sea.atmos)
   var LAYERS = ['white', 'stucco', 'aged', 'facade', 'ashlar', 'rubble', 'basalt', 'slabs', 'asphalt', 'coppi', 'majolica', 'wood',
-    'door', 'window', 'louvre', 'rail', 'signs', 'awning', 'rock', 'concrete', 'duomo', 'tiles', 'shop', 'facade2'];
+    'door', 'window', 'louvre', 'rail', 'signs', 'awning', 'rock', 'concrete', 'duomo', 'tiles', 'shop', 'facade2', 'frond', 'palm', 'canopy'];
   X.LAYERS = LAYERS;
   // invented shop names for the sign layer (2 columns x 8 rows); RP.MapTex.SIGNS[i] -> uv rectangle via X.signUV(i)
   X.SIGNS = ['CAFFÈ CAMPANILE', 'PASTICCERIA TRE LIMONI', 'TRATTORIA SCOGLIO ROSSO', 'CERAMICHE ONDA BLU', 'GELATERIA NUVOLA', 'ALIMENTARI DONNA ILDE',
@@ -30,11 +30,14 @@
 
   // ------------------------------------------------------------------ material table
   var MT = RP.MT = {}, DEF = RP.MTDEF = {}, nId = 0;
-  // flags: 1 cut-out (alpha test), 2 gloss from alpha (glass in window textures), +4 macro colour variation
+  // flags: 1 cut-out (alpha test), 2 gloss from alpha (glass in window textures), 3 cut-out that keeps its coverage
+  // in the distance (palm leaflets: the further away, the more of each texel counts as leaf, so a frond thins into its
+  // own shape instead of dissolving). trans: how much sunlight shows through (leaves), strongest when looking towards
+  // the sun, so a crown seen from below glows green instead of showing a dark disc
   function def(name, layer, rough, metal, o) {
     o = o || {};
     DEF[name] = { id: nId, layer: LAYERS.indexOf(layer), rough: rough, metal: metal || 0, emis: o.emis || 0, flags: o.flags || 0, ns: o.ns == null ? 1 : o.ns,
-      macro: o.macro || 0, tint: o.tint ? (o.tint.isColor ? o.tint : RP.col(o.tint)) : null, cls: o.cls || null, dbl: !!o.dbl };
+      macro: o.macro || 0, tint: o.tint ? (o.tint.isColor ? o.tint : RP.col(o.tint)) : null, cls: o.cls || null, dbl: !!o.dbl, trans: o.trans || 0 };
     MT[name] = nId++;
   }
   def('stucco', 'stucco', 0.92, 0, { macro: 1, ns: 0.7 });
@@ -51,7 +54,7 @@
   def('wood', 'wood', 0.75, 0, { ns: 0.8 });
   def('paint', 'white', 0.55, 0, { ns: 0 });
   def('metal', 'white', 0.35, 0.85, { ns: 0 });
-  def('glass', 'white', 0.05, 0.9, { ns: 0, tint: '#1d2a33', cls: 'flat' });
+  def('glass', 'white', 0.05, 0.5, { ns: 0, tint: '#3a4c58', cls: 'flat' });
   def('dark', 'white', 1, 0, { ns: 0, tint: '#16120f', cls: 'flat' });
   def('sand', 'stucco', 0.95, 0, { macro: 1 });
   def('fabric', 'white', 0.9, 0, { ns: 0, dbl: true });
@@ -70,7 +73,9 @@
   def('shop', 'shop', 0.4, 0, { flags: 2, ns: 0.3, cls: 'flat' });
   def('water', 'white', 0.04, 0.6, { ns: 0, tint: '#2f8f96', cls: 'flat' });
   def('bark', 'stucco', 0.95, 0, { ns: 1.5 });
-  def('foliage', 'white', 1, 0, { ns: 0 });
+  def('foliage', 'canopy', 1, 0, { ns: 1.1, macro: 0.6, trans: 0.8, tint: new T.Color(2.4, 2.4, 2.4) });   // (the tint makes up for the texture's dark hollows)
+  def('frond', 'frond', 0.72, 0, { flags: 3, ns: 0, dbl: true, trans: 0.55 });
+  def('palm', 'palm', 0.95, 0, { ns: 1.4 });
 
   // ------------------------------------------------------------------ painting helpers
   function canvas(n) { var c = document.createElement('canvas'); c.width = c.height = n; return c; }
@@ -328,6 +333,84 @@
       if (i % 2 === 0) { m.lineWidth = n * 0.016; m.beginPath(); m.ellipse(bx, n * 0.47, n * 0.045, n * 0.12, 0, 0, 6.283); m.stroke(); }
     }
   };
+  // a palm frond, cut out: u runs across it (0 and 1 the leaflet tips, 0.5 the midrib), v along it toward the tip
+  // (1 tile = 0.8 m). Leaflets leave the midrib alternately from each side and sweep toward the tip, darker where they
+  // join it, each with a paler vein; now and then one is broken short, so the edge is ragged. They cross the top and
+  // bottom of the canvas, so each is drawn three times a canvas apart (the tile wraps along v, not across)
+  PAINT.frond = function (c, mask) {
+    var n = c.width, x = c.getContext('2d'), m = mask.getContext('2d'), rnd = M.rng(41), per = 19;
+    x.fillStyle = '#b9c4a4'; x.fillRect(0, 0, n, n);
+    m.fillStyle = '#000'; m.fillRect(0, 0, n, n);
+    for (var side = -1; side <= 1; side += 2) for (var k = 0; k < per; k++) {
+      var y0 = (k + (side > 0 ? 0.5 : 0) + (rnd() - 0.5) * 0.3) / per * n, reach = n * (0.455 + rnd() * 0.035) * (rnd() < 0.12 ? 0.6 + rnd() * 0.25 : 1);
+      var rise = n * (0.66 + rnd() * 0.14), w = n * (0.026 + rnd() * 0.008), bend = n * (0.03 + rnd() * 0.03), tone = 0.86 + rnd() * 0.14;
+      for (var dy = -n; dy <= n; dy += n) {
+        var bx = n / 2 + side * n * 0.012, by = y0 + dy, tx = n / 2 + side * reach, ty = by - rise;
+        // the blade: widest a fifth of the way out, curving a little back toward the base as it droops
+        var mx = bx + (tx - bx) * 0.22, my = by + (ty - by) * 0.22, cx = bx + (tx - bx) * 0.6, cy = by + (ty - by) * 0.6 + bend;
+        var ux = -(ty - by), uy = tx - bx, ul = Math.hypot(ux, uy); ux /= ul; uy /= ul;
+        var blade = function (ctx) {
+          ctx.beginPath(); ctx.moveTo(bx - ux * w * 0.35, by - uy * w * 0.35);
+          ctx.quadraticCurveTo(mx - ux * w * 0.62, my - uy * w * 0.62, cx - ux * w * 0.38, cy - uy * w * 0.38);
+          ctx.quadraticCurveTo(cx + (tx - cx) * 0.5 - ux * w * 0.16, cy + (ty - cy) * 0.5 - uy * w * 0.16, tx, ty);
+          ctx.quadraticCurveTo(cx + (tx - cx) * 0.5 + ux * w * 0.16, cy + (ty - cy) * 0.5 + uy * w * 0.16, cx + ux * w * 0.38, cy + uy * w * 0.38);
+          ctx.quadraticCurveTo(mx + ux * w * 0.62, my + uy * w * 0.62, bx + ux * w * 0.35, by + uy * w * 0.35);
+          ctx.closePath(); ctx.fill();
+        };
+        m.fillStyle = '#fff'; blade(m);
+        var g = x.createLinearGradient(bx, by, tx, ty);
+        g.addColorStop(0, grey(150 * tone)); g.addColorStop(0.25, grey(212 * tone)); g.addColorStop(1, grey(236 * tone));
+        x.fillStyle = g; blade(x);
+        x.strokeStyle = grey(250 * tone, 0.55); x.lineWidth = Math.max(1, n / 400);
+        x.beginPath(); x.moveTo(bx, by); x.quadraticCurveTo(cx, cy, tx, ty); x.stroke();
+      }
+    }
+    // the midrib, pale and yellowish, a dark line down each side of it
+    x.fillStyle = rgb(240, 232, 196); x.fillRect(n * 0.485, 0, n * 0.03, n);
+    x.fillStyle = 'rgba(70,64,40,0.5)'; x.fillRect(n * 0.482, 0, n * 0.006, n); x.fillRect(n * 0.512, 0, n * 0.006, n);
+    m.fillStyle = '#fff'; m.fillRect(n * 0.48, 0, n * 0.04, n);
+  };
+  // a Canary palm's trunk: interlocking rows of diamond leaf scars (each a raised pad with a ledge across its upper
+  // half) in dark fibre; 1 tile = 4 diamonds around and 5 rows up
+  PAINT.palm = function (c) {
+    var n = c.width, x = c.getContext('2d'), rnd = M.rng(53), cols = 4, rows = 5, dw = n / cols, dh = n / rows;
+    var h = fbm(n, 61, [4, 11, 29], [0.5, 0.3, 0.2]);
+    paint(c, function (i, j) { var v = 96 + (h[j * n + i] - 0.5) * 60 + (M.hash2(i * 2.1, j * 0.7) - 0.5) * 26; return [v + 6, v, v - 8]; });
+    for (var r = 0; r < rows; r++) for (var q = 0; q < cols; q++) {
+      var cx = (q + (r % 2) * 0.5) * dw, cy = (r + 0.5) * dh, hw = dw * (0.44 + rnd() * 0.04), hh = dh * (0.6 + rnd() * 0.05), tone = 196 + rnd() * 34;
+      tile(x, n, function () {
+        var g = x.createLinearGradient(cx, cy - hh, cx, cy + hh);
+        g.addColorStop(0, grey(tone * 0.82)); g.addColorStop(0.45, grey(tone)); g.addColorStop(1, grey(tone * 0.7));
+        x.fillStyle = g; x.beginPath(); x.moveTo(cx, cy - hh); x.lineTo(cx + hw, cy); x.lineTo(cx, cy + hh); x.lineTo(cx - hw, cy); x.closePath(); x.fill();
+        x.strokeStyle = grey(60, 0.7); x.lineWidth = n / 160; x.stroke();
+        x.strokeStyle = grey(70, 0.55); x.lineWidth = n / 220;
+        x.beginPath(); x.moveTo(cx - hw * 0.6, cy - hh * 0.15); x.quadraticCurveTo(cx, cy - hh * 0.32, cx + hw * 0.6, cy - hh * 0.15); x.stroke();
+        x.fillStyle = grey(tone * 1.08, 0.5); x.beginPath(); x.ellipse(cx, cy - hh * 0.45, hw * 0.3, hh * 0.12, 0, 0, 6.283); x.fill();
+      });
+    }
+  };
+  // foliage seen as a mass (pine crowns, cypresses, hedges): tufts of needles over dark hollows, each tuft lit from
+  // above and darker underneath, with short strokes fanning out from its middle; tiles both ways
+  PAINT.canopy = function (c) {
+    var n = c.width, x = c.getContext('2d'), rnd = M.rng(77), tufts = [];
+    for (var k = 0; k < 95; k++) {
+      var t = { x: rnd() * n, y: rnd() * n, r: n * (0.07 + rnd() * 0.08), tone: 150 + rnd() * 95, nd: [] };
+      for (var q = 0; q < 16; q++) t.nd.push([rnd() * 6.283, 0.45 + rnd() * 0.55]);
+      tufts.push(t);
+    }
+    x.fillStyle = grey(62); x.fillRect(0, 0, n, n);
+    x.lineWidth = Math.max(1, n / 400);
+    tufts.forEach(function (t) {
+      tile(x, n, function () {
+        var g = x.createRadialGradient(t.x, t.y - t.r * 0.4, t.r * 0.08, t.x, t.y, t.r);
+        g.addColorStop(0, grey(t.tone)); g.addColorStop(0.65, grey(t.tone * 0.6)); g.addColorStop(1, grey(t.tone * 0.3, 0));
+        x.fillStyle = g; x.beginPath(); x.arc(t.x, t.y, t.r, 0, 6.283); x.fill();
+        x.strokeStyle = grey(Math.min(255, t.tone * 1.12), 0.45); x.beginPath();
+        t.nd.forEach(function (d) { x.moveTo(t.x + Math.cos(d[0]) * t.r * 0.15, t.y + Math.sin(d[0]) * t.r * 0.15); x.lineTo(t.x + Math.cos(d[0]) * t.r * d[1], t.y + Math.sin(d[0]) * t.r * d[1]); });
+        x.stroke();
+      });
+    });
+  };
   PAINT.signs = function (c) {
     var n = c.width, x = c.getContext('2d'), cw = n / 2, ch = n / 8;
     var BG = ['#efe6cf', '#23402f', '#6e1f24', '#1f3350', '#d9b45a', '#f3efe6', '#2b2a28', '#8a3b22'], FG = ['#3a2c1c', '#f0e6c8', '#f3e4c0', '#f2ead8', '#3a2412', '#1f3a5c', '#e9c66a', '#f6ead2'];
@@ -446,7 +529,7 @@
       PAINT[name](c, mask);
       if (RP.test) X.canvases[name] = c;
       var px = c.getContext('2d').getImageData(0, 0, N, N).data, usesMask = PAINT[name].length > 1, mk = usesMask ? mask.getContext('2d').getImageData(0, 0, N, N).data : null;
-      var cut = name === 'rail', off = l * N * N * 4;
+      var cut = name === 'rail' || name === 'frond', off = l * N * N * 4;
       for (var j = 0; j < N; j++) {
         var src = (N - 1 - j) * N * 4, dst = off + j * N * 4;   // flip rows: v = 0 is the bottom of the canvas
         for (var i = 0; i < N * 4; i += 4) {
@@ -469,15 +552,18 @@
     function arr(d, n, srgb) {
       var t = new T.DataArrayTexture(d, n, n, L);
       t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping;
-      t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = low ? 2 : 4;
+      t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = R.aniso || 4;
       if (srgb) t.encoding = T.sRGBEncoding;
       t.needsUpdate = true; return t;
     }
     var tArr = X.tArr = arr(data, N, true), tArrN = ndata ? arr(ndata, NN, false) : null;
     var props = [], props2 = [];
     for (var q = 0; q < 40; q++) { props.push(new T.Vector4(0, 1, 0, 0)); props2.push(new T.Vector4(0, 0, 0, 0)); }
-    for (k in DEF) { d = DEF[k]; props[d.id].set(d.layer, d.rough, d.metal, d.emis); props2[d.id].set(d.flags, d.ns, d.macro, 0); }
+    for (k in DEF) { d = DEF[k]; props[d.id].set(d.layer, d.rough, d.metal, d.emis); props2[d.id].set(d.flags, d.ns, d.macro, d.trans); }
 
+    // how much more of a texel counts as leaf for a type-3 cut-out: a quarter more per mip level the texture is being
+    // read at (worked out from how fast the uv changes across the pixel), so a palm frond keeps its body far away
+    var COV = 'float tCov(vec2 uv){ vec2 dx = dFdx(uv) * ' + N.toFixed(1) + ', dy = dFdy(uv) * ' + N.toFixed(1) + '; return max(0.0, 0.5 * log2(max(dot(dx, dx), dot(dy, dy)))) * 0.25; }';
     var town = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     if (tArrN) town.defines = Object.assign({}, town.defines, { TOWN_NORMALS: '' });
     town.onBeforeCompile = function (sh) {
@@ -490,12 +576,15 @@
         'varying vec3 vCol; varying float vMt; varying vec2 vUvm; varying vec3 vWP;',
         'float tHash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }',
         'float tNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(tHash(i), tHash(i+vec2(1.,0.)), f.x), mix(tHash(i+vec2(0.,1.)), tHash(i+vec2(1.,1.)), f.x), f.y); }',
-        'float tRough = 1.0; float tMetal = 0.0; float tEmis = 0.0; vec4 tP = vec4(0.0); vec4 tP2 = vec4(0.0);'
+        'float tRough = 1.0; float tMetal = 0.0; float tEmis = 0.0; vec4 tP = vec4(0.0); vec4 tP2 = vec4(0.0);',
+        COV
       ].join('\n') + '\n' + sh.fragmentShader
         .replace('#include <map_fragment>', [
           'int tMi = int(vMt); tP = uProps[tMi]; tP2 = uProps2[tMi];',
           'vec4 tTx = texture(tArr, vec3(vUvm, tP.x));',
+          'float tCv = tCov(vUvm);',   // (before any discard or branch: derivatives need every pixel of the quad to run them)
           'if (tP2.x == 1.0 && tTx.a < 0.5) discard;',
+          'if (tP2.x == 3.0 && tTx.a * (1.0 + tCv) < 0.5) discard;',
           'float tGl = tP2.x == 2.0 ? 1.0 - tTx.a : 0.0;',
           'tRough = mix(tP.y, 0.06, tGl); tMetal = mix(tP.z, 0.9, tGl); tEmis = tP.w;',
           // macro variation: slow drifts of tone across walls and paving so the tiling never reads
@@ -518,10 +607,35 @@
           '}',
           '#endif'
         ].join('\n'))
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * tEmis * uGlow;');
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * tEmis * uGlow;')
+        .replace('#include <aomap_fragment>', [
+          '#if NUM_DIR_LIGHTS > 0',
+          'if (tP2.w > 0.0) {',   // sunlight through leaves (no shadow test: the crown's own shadow is what it shines through)
+          '  vec3 tL = directionalLights[0].direction; float tBk = max(0.0, dot(normalize(vViewPosition), -tL));',
+          '  reflectedLight.indirectDiffuse += diffuseColor.rgb * directionalLights[0].color * RECIPROCAL_PI * tP2.w * (0.25 + 0.75 * tBk * tBk * tBk) * (1.0 - 0.6 * max(0.0, dot(normal, tL)));',
+          '}',
+          '#endif',
+          '#include <aomap_fragment>'
+        ].join('\n'));
     };
     town.customProgramCacheKey = function () { return 'town' + (tArrN ? 'N' : ''); };
     RP.mat.town = town;
+    // the town's shadows: a depth material that cuts out what the town shader cuts out (palm leaflets throw lacy
+    // shadows, not solid strips). In the shadow pass the mip level follows the shadow map's texels, so where the map is
+    // too coarse to hold single leaflets the cut-out fills in, rather than flickering
+    var depth = X.depth = new T.MeshDepthMaterial();
+    depth.onBeforeCompile = function (sh) {
+      sh.uniforms.tArr = { value: tArr }; sh.uniforms.uProps = { value: props }; sh.uniforms.uProps2 = { value: props2 };
+      sh.vertexShader = 'attribute vec4 aCol; varying float vMt; varying vec2 vUvm;\n' + sh.vertexShader
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n vMt = aCol.a * 255.0 + 0.5; vUvm = uv;');
+      sh.fragmentShader = 'uniform highp sampler2DArray tArr; uniform vec4 uProps[40]; uniform vec4 uProps2[40]; varying float vMt; varying vec2 vUvm;\n' + COV + '\n' + sh.fragmentShader
+        .replace('#include <alphatest_fragment>', [
+          'int tMi = int(vMt); vec4 tP = uProps[tMi], tP2 = uProps2[tMi]; float tC = tCov(vUvm);',
+          'if (tP2.x == 1.0 || tP2.x == 3.0) { float ta = texture(tArr, vec3(vUvm, tP.x)).a * (tP2.x == 3.0 ? 1.0 + tC : 1.0); if (ta < 0.5) discard; }',
+          '#include <alphatest_fragment>'
+        ].join('\n'));
+    };
+    depth.customProgramCacheKey = function () { return 'townDepth'; };
 
     // ---- the terrain
     var land = new T.MeshStandardMaterial({ roughness: 0.95, map: RP.tex.rock, normalMap: low ? null : RP.tex.rockN }), LOW = !!low;
@@ -535,12 +649,13 @@
         'varying vec3 vWP; varying vec4 vVC; varying vec3 vVN;',
         'float lHash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }',
         'float lNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(lHash(i), lHash(i+vec2(1.,0.)), f.x), mix(lHash(i+vec2(0.,1.)), lHash(i+vec2(1.,1.)), f.x), f.y); }',
-        'vec3 lWN = vec3(0.0, 1.0, 0.0);'
+        'vec3 lWN = vec3(0.0, 1.0, 0.0); float lVm = 0.0;'
       ].join('\n') + '\n' + sh.fragmentShader
         .replace('#include <map_fragment>', [
           'vec2 luv = (vWP.xz - uLB.xy) / uLB.zw;',
           'float inB = step(0.0, luv.x) * step(luv.x, 1.0) * step(0.0, luv.y) * step(luv.y, 1.0) * (1.0 - step(0.99, vVC.a));',   // alpha 1: a mesh that brings its own normals and tint (tunnel lids)
-          'vec4 lc = texture2D(tLandC, luv); vec3 lnn = texture2D(tLandN, luv).xyz * 2.0 - 1.0;',
+          'vec4 lc = texture2D(tLandC, luv); vec4 lnt = texture2D(tLandN, luv); vec3 lnn = lnt.xyz * 2.0 - 1.0;',
+          'float built = (1.0 - lnt.a) * inB;',   // built-up ground (towns, terraces): its steep faces are dry-stone walls, not crags
           'lWN = normalize(mix(normalize(vVN), lnn, inB));',
           'vec3 lTint = mix(vVC.rgb * vVC.rgb, lc.rgb, inB) * 2.0; float lVeg = mix(vVC.a > 0.99 ? 0.6 : vVC.a, lc.a, inB);',
           'float slp = 1.0 - lWN.y;',
@@ -548,27 +663,70 @@
           'vec3 tx = texture2D(map, vWP.zy * 0.11).rgb, ty = texture2D(map, vWP.xz * 0.09).rgb, tz = texture2D(map, vWP.xy * 0.11).rgb;',
           'vec3 tri = tx * bw.x + ty * bw.y + tz * bw.z;',
           'float big = lNoise(vWP.xz * 0.011) * 0.6 + lNoise(vWP.xz * 0.037 + 7.0) * 0.4;',
-          'float steep = smoothstep(0.26, 0.48, slp + (tri.g - 0.3) * 0.3);',
+          // bare rock only where it is really steep (past about 55 degrees), in ragged patches: the macchia climbs every
+          // slope it can hold on to, and the crags show through it
+          'float steep = smoothstep(0.38, 0.58, slp + (tri.g - 0.3) * 0.34 + (big - 0.5) * 0.22 * (1.0 - built) + built * 0.1);',
           // limestone: beds a couple of metres thick, each its own tone, a dark seam between them, ochre and grey stains
-          'float sy = vWP.y * 0.4 + (tri.r - 0.3) * 2.2 + big * 3.0 + sin(vWP.x * 0.021 + vWP.z * 0.017) * 1.2;',
+          'float sy = vWP.y * 0.4 + (tri.r - 0.3) * 0.6 + (lNoise(vWP.xz * 0.07 + 5.0) - 0.5) * 1.1 + big * 3.0 + sin(vWP.x * 0.021 + vWP.z * 0.017) * 1.2;',
           'float seam = 1.0 - smoothstep(0.0, 0.16, abs(fract(sy) - 0.5));',
           'float bed = lHash(vec2(floor(sy + 0.5), 3.7));',
           // fine grain, triplanar like the rest (a top-down lookup smeared into streaks down the cliffs)
           'float fineD = texture2D(map, vWP.zy * 0.61).g * bw.x + texture2D(map, vWP.xz * 0.61).g * bw.y + texture2D(map, vWP.xy * 0.61).g * bw.z;',
-          'vec3 rock = vec3(0.19, 0.172, 0.142) * (0.25 + 2.4 * tri) * (0.88 + 0.24 * bed) * (0.62 + 1.2 * fineD);',
+          'vec3 rock = vec3(0.225, 0.212, 0.19) * (0.25 + 2.4 * tri) * (0.86 + 0.28 * bed) * (0.58 + 1.3 * fineD);',   // pale grey limestone
           'rock *= 1.0 - 0.3 * seam * smoothstep(0.42, 0.7, slp);',
           // close up: a third, finer octave (60 cm) so a cliff you stand against has grit and pits, not a blur
           'float camD = length(vWP - cameraPosition), nearK = 1.0 - smoothstep(6.0, 30.0, camD);',
           LOW ? '' : 'float det = texture2D(map, vWP.zy * 1.7).b * bw.x + texture2D(map, vWP.xz * 1.7).b * bw.y + texture2D(map, vWP.xy * 1.7).b * bw.z;',
           LOW ? '' : 'rock *= 1.0 + clamp((det - 0.58) * 2.6, -0.35, 0.35) * nearK;',
+          // ledges: each bed stands a little proud of the one below, so its foot sits in the shade of the lip above and
+          // its top rounds over into a lip that catches the light (the normal is tilted to match, further down); and
+          // joints, the vertical cracks across each bed, a couple of metres apart and offset from bed to bed
+          'float lfb = fract(sy + 0.5), lbi = floor(sy + 0.5);',
+          'float lJn = 0.0;',
+          'for (int ji = 0; ji < 2; ji++) {',
+          '  float jk = ji == 0 ? bw.x : bw.z; if (jk < 0.05) continue;',
+          '  float ju = (ji == 0 ? vWP.z : vWP.x) * 0.42 + lHash(vec2(lbi, 1.3 + float(ji))) * 5.0 + (lNoise(vec2(vWP.y * 0.9, lbi * 3.1)) - 0.5) * 0.25;',
+          '  float jid = floor(ju), jf = fract(ju), jw = 0.014 + 0.022 * lHash(vec2(jid, lbi + 4.2)), jaa = fwidth(ju);',
+          '  lJn += jk * step(0.38, lHash(vec2(jid, lbi + 0.7))) * (1.0 - smoothstep(jw * 0.4 - jaa, jw + jaa, abs(jf - 0.3 - 0.4 * lHash(vec2(jid, lbi + 2.1))))) * (1.0 - smoothstep(0.7, 1.0, jaa / jw * 0.2));',
+          '}',
+          'float lRk = steep * (1.0 - built);',
+          'rock *= 1.0 - lRk * (0.3 * (1.0 - smoothstep(0.0, 0.26, lfb)) + 0.5 * lJn);',
+          'rock *= 1.0 + lRk * 0.1 * smoothstep(0.78, 0.96, lfb);',
           'float streak = lNoise(vec2(dot(vWP.xz, vec2(0.8, 0.6)) * 0.33, vWP.y * 0.035 + 3.0));',
           'rock = mix(rock, rock * vec3(0.48, 0.45, 0.42), smoothstep(0.5, 0.8, streak) * 0.7);',
-          'rock = mix(rock, rock * vec3(1.25, 0.96, 0.66), smoothstep(0.55, 0.9, lNoise(vWP.xz * 0.043 + vWP.y * 0.09)) * 0.6);',
+          'rock = mix(rock, rock * vec3(1.22, 0.95, 0.68), smoothstep(0.55, 0.9, lNoise(vWP.xz * 0.043 + vWP.y * 0.09)) * 0.5);',
           // the ground between the crags: bare earth and scree where little grows, macchia and dry grass elsewhere
+          // dry-stone walling: courses a foot high of rough blocks, each course shifted, each block its own tone, dark
+          // joints; drawn along x and along z and blended by which way the face looks
+          'if (built > 0.02 && steep > 0.02) {',
+          '  vec3 wallc = vec3(0.0); float wsum = 0.0;',
+          '  for (int wi = 0; wi < 2; wi++) {',
+          '    float wk = wi == 0 ? bw.x : bw.z; if (wk < 0.02) continue;',
+          '    float mu = wi == 0 ? vWP.z : vWP.x, crs = floor(vWP.y / 0.36);',
+          '    float bu = mu / 0.68 + lHash(vec2(crs, 7.0 + float(wi))) * 0.9;',
+          '    vec2 wf = vec2(fract(bu), fract(vWP.y / 0.36));',
+          '    float joint = min(min(wf.x, 1.0 - wf.x) * 0.68, min(wf.y, 1.0 - wf.y) * 0.36);',
+          '    float wtone = lHash(vec2(floor(bu), crs) + 3.1), warm = lHash(vec2(crs, floor(bu)) + 9.7);',
+          '    vec3 blk = vec3(0.275, 0.245, 0.19) * (0.62 + 0.62 * wtone) * mix(vec3(1.0), vec3(1.1, 0.98, 0.84), warm) * (0.6 + 1.3 * fineD);',
+          '    wallc += blk * (1.0 - 0.6 * (1.0 - smoothstep(0.012, 0.045, joint))) * wk; wsum += wk;',
+          '  }',
+          '  if (wsum > 0.0) rock = mix(rock, wallc / wsum, built * smoothstep(0.02, 0.2, wsum));',
+          '}',
           'vec3 sc = texture2D(tScrub, vWP.xz * 0.19).rgb; float pat = lNoise(vWP.xz * 0.13 + 2.0);',
-          'vec3 earth = vec3(0.2, 0.172, 0.128) * (0.45 + 1.7 * tri.g) * (0.85 + 0.3 * pat) * (0.62 + 1.2 * fineD);',
-          'vec3 vegc = mix(vec3(0.058, 0.082, 0.036), vec3(0.155, 0.15, 0.068), smoothstep(0.3, 0.85, big * 0.75 + pat * 0.35 + (sc.g - 0.2) * 0.8)) * (0.5 + 2.6 * sc.g);',
-          'float vm = smoothstep(0.1, 0.45, pat * 0.55 + lVeg * 0.95 - 0.3);',
+          'vec3 earth = vec3(0.21, 0.185, 0.145) * (0.45 + 1.7 * tri.g) * (0.85 + 0.3 * pat) * (0.62 + 1.2 * fineD);',
+          // macchia: bushes a few metres across (two sizes of blotch, dark between them), deep green with olive and
+          // sun-dried patches, so a hillside reads as scrub and not as a lawn
+          LOW ? 'float clump = lNoise(vWP.xz * 0.38 + 3.0);' : 'float clump = lNoise(vWP.xz * 0.38 + 3.0) * 0.6 + lNoise(vWP.xz * 1.05 + 9.0) * 0.4;',
+          'float tone = smoothstep(0.3, 0.85, big * 0.75 + pat * 0.35 + (sc.g - 0.2) * 0.8);',
+          'vec3 vegc = mix(vec3(0.032, 0.056, 0.022), vec3(0.082, 0.1, 0.042), tone);',
+          'vegc = mix(vegc, vec3(0.15, 0.135, 0.07), smoothstep(0.55, 0.85, lNoise(vWP.xz * 0.021 + 31.0)) * 0.7);',
+          'vegc *= (0.42 + 1.25 * smoothstep(0.2, 0.8, clump)) * (0.55 + 2.4 * sc.g);',
+          // underfoot: stems, dry blades and bare specks, so the ground you walk on is rough meadow, not a green sheet
+          LOW ? '' : 'float nearV = 1.0 - smoothstep(8.0, 42.0, camD);',
+          LOW ? '' : 'vec3 gdt = texture2D(tScrub, vWP.xz * 1.7).rgb; float gsp = lNoise(vWP.xz * 5.3 + 17.0) * 0.6 + lNoise(vWP.xz * 13.0) * 0.4;',
+          LOW ? '' : 'vegc = mix(vegc, vegc * (0.35 + 3.4 * gdt.g) * mix(vec3(1.0), vec3(1.5, 1.28, 0.75), smoothstep(0.62, 0.74, gsp)) * mix(0.5, 1.0, smoothstep(0.26, 0.38, gsp)), nearV);',
+          'float vm = smoothstep(0.1, 0.45, pat * 0.55 + lVeg * 0.95 - 0.3 + (clump - 0.5) * 0.25);',
+          'lVm = vm * (1.0 - steep);',
           'vec3 ground = mix(earth, vegc, vm);',
           'diffuseColor.rgb *= mix(ground, rock, steep) * lTint;'
         ].join('\n'))
@@ -579,27 +737,30 @@
           ' vec3 bwn = pow(abs(lWN), vec3(4.0)); bwn /= (bwn.x+bwn.y+bwn.z);',
           ' vec3 nfA = texture2D(normalMap, vWP.zy*0.61).xyz*2.0-1.0; vec3 nfB = texture2D(normalMap, vWP.xz*0.61).xyz*2.0-1.0; vec3 nfC = texture2D(normalMap, vWP.xy*0.61).xyz*2.0-1.0;',
           ' float nk = 1.0 - smoothstep(8.0, 40.0, length(vWP - cameraPosition));',
-          ' lwn = normalize(lWN + (vec3(0.0, nmA.y, nmA.x)*bwn.x + vec3(nmB.x, 0.0, nmB.y)*bwn.y + vec3(nmC.x, nmC.y, 0.0)*bwn.z) * 0.55',
+          ' lwn = normalize(lWN + (vec3(0.0, nmA.y, nmA.x)*bwn.x + vec3(nmB.x, 0.0, nmB.y)*bwn.y + vec3(nmC.x, nmC.y, 0.0)*bwn.z) * (0.55 + 0.9 * lVm)',   // scrub is lumpier than rock
           '   + (vec3(0.0, nfA.y, nfA.x)*bwn.x + vec3(nfB.x, 0.0, nfB.y)*bwn.y + vec3(nfC.x, nfC.y, 0.0)*bwn.z) * 0.6 * nk);',
           '#endif',
+          'lwn = normalize(lwn + vec3(0.0, lRk * (0.55 * smoothstep(0.74, 0.97, lfb) - 0.45 * (1.0 - smoothstep(0.0, 0.2, lfb))), 0.0));',
           'normal = normalize((viewMatrix * vec4(lwn, 0.0)).xyz);'
         ].join('\n'));
     };
-    land.customProgramCacheKey = function () { return 'land3' + (LOW ? 'l' : ''); };
+    land.customProgramCacheKey = function () { return 'land7' + (LOW ? 'l' : ''); };
     RP.mat.land = land;
   };
 
-  // land textures from the heightfield: normals (rgb) and tint (rgb, x0.5) + vegetation amount (alpha)
+  // land textures from the heightfield: normals (rgb) + natural or built-up ground (alpha), and tint (rgb, x0.5) +
+  // vegetation amount (alpha). land.colour(x, z, h, slope, out, outer) fills out = [r, g, b, veg, built]
   X.land = function (land) {
     var hf = land.hf, nx = hf.nx, nz = hf.nz, W = RP.W;
-    var nd = new Uint8Array(nx * nz * 4), cd = new Uint8Array(nx * nz * 4), n = new T.Vector3(), out = [1, 1, 1, 1], h = hf.h, c = hf.cell;
+    var nd = new Uint8Array(nx * nz * 4), cd = new Uint8Array(nx * nz * 4), n = new T.Vector3(), out = [1, 1, 1, 1, 0], h = hf.h, c = hf.cell;
     for (var j = 0; j < nz; j++) for (var i = 0; i < nx; i++) {
       var o = (j * nx + i) * 4, x = hf.x0 + i * c, z = hf.z0 + j * c;
       var h0 = h[j * nx + i], xa = h[j * nx + Math.min(nx - 1, i + 1)] - h0, xb = h0 - h[j * nx + Math.max(0, i - 1)], za = h[Math.min(nz - 1, j + 1) * nx + i] - h0, zb = h0 - h[Math.max(0, j - 1) * nx + i];
       var hx = Math.abs(xa) > Math.abs(xb) ? xa : xb, hz = Math.abs(za) > Math.abs(zb) ? za : zb;   // the steeper one-cell step: narrow cliffs and terrace walls stay steep
       n.set(-hx, c, -hz).normalize();
       nd[o] = (n.x * 0.5 + 0.5) * 255; nd[o + 1] = (n.y * 0.5 + 0.5) * 255; nd[o + 2] = (n.z * 0.5 + 0.5) * 255; nd[o + 3] = 255;
-      land.colour(x, z, h0, 1 - n.y, out, false);
+      out[4] = 0; land.colour(x, z, h0, 1 - n.y, out, false);
+      nd[o + 3] = 255 - Math.round(255 * M.clamp(out[4] || 0, 0, 1));   // alpha: 1 natural ground, 0 built-up (walled) ground
       cd[o] = M.clamp(out[0] * 127.5, 0, 255); cd[o + 1] = M.clamp(out[1] * 127.5, 0, 255); cd[o + 2] = M.clamp(out[2] * 127.5, 0, 255); cd[o + 3] = M.clamp(out[3] * 250, 0, 250);
     }
     function dt(d) { var t = new T.DataTexture(d, nx, nz, T.RGBAFormat, T.UnsignedByteType); t.magFilter = t.minFilter = T.LinearFilter; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.needsUpdate = true; return t; }

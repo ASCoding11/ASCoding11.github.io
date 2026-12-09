@@ -7,9 +7,11 @@
   'use strict';
   const MO = window.MO, R = MO.R = {};
   const QUALITY = {
-    low:    { name: 'low',    scale: 0.75, msaa: 0, shadow: 1024, tex: 512,  planar: 0,   ao: false, rain: 0.5, bloom: 4 },
-    medium: { name: 'medium', scale: 0.9,  msaa: 2, shadow: 2048, tex: 512,  planar: 0.5, ao: true,  rain: 0.8, bloom: 5 },
-    high:   { name: 'high',   scale: 1,    msaa: 4, shadow: 2048, tex: 1024, planar: 0.6, ao: true,  rain: 1,   bloom: 5 }
+    low:    { name: 'low',    scale: 0.75, msaa: 0, shadow: 1024, tex: 512,  planar: 0,   ao: false, rain: 0.5, bloom: 4, shadowEvery: 3, figShadow: 24, aniso: [4, 2] },
+    medium: { name: 'medium', scale: 0.9,  msaa: 2, shadow: 2048, tex: 512,  planar: 0.5, ao: true,  rain: 0.8, bloom: 5, shadowEvery: 2, figShadow: 36, aniso: [8, 8] },
+    high:   { name: 'high',   scale: 1,    msaa: 4, shadow: 2048, tex: 1024, planar: 0.6, ao: true,  rain: 1,   bloom: 5, shadowEvery: 2, figShadow: 50, aniso: [8, 8] }
+    // aniso: how sharp a texture stays when seen at a slant, for the colour and for the rest (relief, roughness); the ground is most of the picture and all of it is at a slant, so this is real work for a slow card
+    // shadowEvery: the shadow map (the whole map plus every figure that casts) is redrawn every so many frames; figShadow: how far from you a figure still casts one (metres)
   };
   function pickQuality(gl) {
     const want = MO.params.get('q') || MO.settings.quality;
@@ -32,7 +34,7 @@
     r.autoClear = false; r.setClearColor(0x000000, 1);
     R.scene = new THREE.Scene();
     R.camera = new THREE.PerspectiveCamera(MO.settings.fov, 16 / 9, 0.08, 900);
-    R.wcam = new THREE.PerspectiveCamera(52, 16 / 9, 0.01, 6); R.wcam.layers.set(1);       // the gun's own camera
+    R.wcam = new THREE.PerspectiveCamera(43, 16 / 9, 0.01, 6); R.wcam.layers.set(1);       // the gun's own camera (a narrow view, so the gun and hands fill the lower right as in modern shooters; 52 degrees until December 2026)
     R.scene.add(R.camera); R.camera.add(R.wcam);
     const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); q.frustumCulled = false;
     R.fs = { scene: new THREE.Scene(), cam: new THREE.Camera(), quad: q }; R.fs.scene.add(q);
@@ -50,14 +52,15 @@
     R.mUp = pass(`uniform sampler2D tA; uniform sampler2D tB; uniform vec2 uPx; uniform float uK;
       void main(){ vec3 c = texture2D(tA, vUv + vec2(-1, 0) * uPx).rgb + texture2D(tA, vUv + vec2(1, 0) * uPx).rgb + texture2D(tA, vUv + vec2(0, -1) * uPx).rgb + texture2D(tA, vUv + vec2(0, 1) * uPx).rgb;
         c = c * 0.125 + texture2D(tA, vUv).rgb * 0.5; gl_FragColor = vec4(texture2D(tB, vUv).rgb + c * uK, 1.0); }`, { tA: { value: null }, tB: { value: null }, uPx: { value: new THREE.Vector2() }, uK: { value: 0.9 } });
-    R.mFinal = pass(`uniform sampler2D tA; uniform sampler2D tB; uniform vec2 uPx; uniform float uExp; uniform float uBloom; uniform float uTime; uniform float uHurt; uniform float uLow; uniform float uFade; uniform float uFlash; uniform float uAim;
+    R.mFinal = pass(`uniform sampler2D tA; uniform sampler2D tB; uniform vec2 uPx; uniform float uExp; uniform float uBloom; uniform float uTime; uniform float uHurt; uniform float uLow; uniform float uFade; uniform float uFlash; uniform float uAim; uniform float uLift;
       float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
       void main(){ vec2 d = vUv - 0.5; float r2 = dot(d, d);
-        vec2 ca = d * r2 * 0.012;                                    // a little colour fringing toward the corners
-        vec3 c = vec3(texture2D(tA, vUv + ca).r, texture2D(tA, vUv).g, texture2D(tA, vUv - ca).b);
+        // no colour fringing: until December 2026 red and blue were pulled apart toward the edges (each moved about 6 pixels
+        // in the corners at 1080p), which turned anything a pixel fine, like distant chain-link in the searchlight, magenta and green
+        vec3 c = texture2D(tA, vUv).rgb;
         vec3 b = texture2D(tB, vUv).rgb; c += b * uBloom; c += uFlash * vec3(1.0, 0.82, 0.6);
-        c *= uExp;
+        c *= uExp * mix(uLift, 1.0, smoothstep(0.012, 0.09, dot(c, vec3(0.2126, 0.7152, 0.0722))));      // the dark part of the picture gets more (sky.js: lift)
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
         c = mix(vec3(l), c, 1.08);                                   // filmic curve, pulled a little toward neutral so bright lights don't go neon
         vec3 t = aces(c); float tl = dot(t, vec3(0.2126, 0.7152, 0.0722)); t = mix(vec3(tl), t, 0.9 - 0.25 * smoothstep(0.6, 1.0, tl));
@@ -68,8 +71,8 @@
         t = mix(t, vec3(0.5, 0.02, 0.0) * (0.4 + tg), uHurt * smoothstep(0.1, 0.5, r2 * 1.6));
         t = pow(max(t, 0.0), vec3(1.0 / 2.2));
         float g = hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 91.7) - 0.5; t += g * (0.035 * (1.0 - tl) + 0.012);
-        gl_FragColor = vec4(t * uFade, 1.0); }`, { tA: { value: null }, tB: { value: null }, uPx: { value: new THREE.Vector2() }, uExp: { value: 1 }, uBloom: { value: 0.09 }, uTime: { value: 0 }, uHurt: { value: 0 }, uLow: { value: 0 }, uFade: { value: 1 }, uFlash: { value: 0 }, uAim: { value: 0 } });
-    R.exposure = 1; R.hooks = []; R.w = 0; R.h = 0;
+        gl_FragColor = vec4(t * uFade, 1.0); }`, { tA: { value: null }, tB: { value: null }, uPx: { value: new THREE.Vector2() }, uExp: { value: 1 }, uBloom: { value: 0.09 }, uTime: { value: 0 }, uHurt: { value: 0 }, uLow: { value: 0 }, uFade: { value: 1 }, uFlash: { value: 0 }, uAim: { value: 0 }, uLift: { value: 1 } });
+    R.exposure = 1; R.lift = 1; R.hooks = []; R.w = 0; R.h = 0;
     R.resize();
     // iPhone Safari sends 'resize' before the page has its new size (hiding the toolbar, turning the phone), so also
     // watch the game area itself, and check again a moment after anything that can change the size
@@ -89,6 +92,7 @@
     for (let i = 0; i < R.Q.bloom; i++) { R.bl.push(new THREE.WebGLRenderTarget(bw, bh, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter })); bw = Math.max(2, bw >> 1); bh = Math.max(2, bh >> 1); }
     R.w = w; R.h = h;
   }
+  const canZoom = !!(window.CSS && CSS.supports && CSS.supports('zoom', '1.2'));      // (a browser without CSS zoom keeps the HUD at its own size)
   R.resize = () => {
     const el = R.renderer.domElement.parentElement, w = el.clientWidth || innerWidth, h = el.clientHeight || innerHeight;
     if (w === R.vw && h === R.vh && R.dpr === devicePixelRatio) return; R.dpr = devicePixelRatio;
@@ -96,7 +100,19 @@
     R.renderer.setSize(w, h, false);
     R.camera.aspect = R.wcam.aspect = w / h; R.camera.updateProjectionMatrix(); R.wcam.updateProjectionMatrix();
     R.vw = w; R.vh = h;
+    // one scale for the whole HUD: it was drawn for a 1366 x 768 laptop, and grows with bigger screens so its text keeps
+    // the same share of the picture (about 18 px at 1080p). Phones keep their own layout.
+    MO.uiK = MO.touch || !canZoom ? 1 : MO.clamp(Math.min(w / 1366, h / 768), 1, 2); document.documentElement.style.setProperty('--ui', MO.uiK.toFixed(3));
   };
+  /* Build every shader the scene can need before play starts, so the first shot, blast, soldier or squadmate does not
+     stall a frame while its program is compiled. Everything hidden is shown, and everything out of view is drawn too,
+     for one real frame through the real path, so every shape and texture is on the graphics card before play starts
+     (until December 2026 only what was in view was, and the rest went up the first time it turned into view, which
+     could stall that frame); the rest is compiled without being drawn. Call it behind a covered screen. */
+  R.warm = () => { const r = R.renderer, hid = [], cul = [], hw = R.hideWeapon;
+    R.scene.traverse((o) => { if (o.visible === false) { hid.push(o); o.visible = true; } if (o.frustumCulled) { cul.push(o); o.frustumCulled = false; } }); R.hideWeapon = false;
+    try { R.render(MO.time, 0); if (r.compile && R.hdr) { r.setRenderTarget(R.hdr); r.compile(R.scene, R.camera); r.compile(R.scene, R.wcam); } } catch (e) { MO.errors.push('warm: ' + (e && e.message || e)); }
+    R.hideWeapon = hw; for (const o of hid) o.visible = false; for (const o of cul) o.frustumCulled = true; r.setRenderTarget(null); };
   function blit(mat, target) { R.fs.quad.material = mat; R.renderer.setRenderTarget(target); R.renderer.render(R.fs.scene, R.fs.cam); }
 
   const size = new THREE.Vector2(); let frame = 0;
@@ -107,10 +123,10 @@
     frame++;
     MO.shared.uTime.value = time;
     for (let i = 0; i < R.hooks.length; i++) R.hooks[i](r, time, dt);      // reflection pass and the like
-    r.shadowMap.needsUpdate = (frame & 1) === 0 || frame < 4;
+    r.shadowMap.needsUpdate = frame % R.Q.shadowEvery === 0 || frame < 4;
     r.setRenderTarget(R.hdr); r.clear(true, true, false);
     r.render(R.scene, R.camera);
-    if (!R.hideWeapon) { r.clearDepth(); r.render(R.scene, R.wcam); }
+    if (!R.hideWeapon) { r.clearDepth(); MO.fx.forGun(true); r.render(R.scene, R.wcam); MO.fx.forGun(false); }      // (your own muzzle flash: fx.js F.forGun)
     // bloom: bright parts, down the chain, back up
     const B = R.bl;
     R.mPre.uniforms.tA.value = R.hdr.texture; R.mPre.uniforms.uPx.value.set(1 / w, 1 / h); blit(R.mPre, B[0]);
@@ -119,7 +135,7 @@
     for (let i = B.length - 1; i > 0; i--) {     // add each smaller level into the one above it (additive blend into the existing target)
       R.mAdd.uniforms.tA.value = B[i].texture; R.mAdd.uniforms.uPx.value.set(1 / B[i].width, 1 / B[i].height); blit(R.mAdd, B[i - 1]);
     }
-    const u = R.mFinal.uniforms; u.tA.value = R.hdr.texture; u.tB.value = B[0].texture; u.uTime.value = time; u.uExp.value = R.exposure;
+    const u = R.mFinal.uniforms; u.tA.value = R.hdr.texture; u.tB.value = B[0].texture; u.uTime.value = time; const bk = MO.settings.bright || 1; u.uExp.value = R.exposure * Math.pow(bk, 0.4); u.uLift.value = R.lift * Math.pow(bk, 0.6);      // Settings: Brightness, mostly in the dark part (all of it there, 0.4 of it in what is lit)
     blit(R.mFinal, null);
   };
   // additive tent upsample

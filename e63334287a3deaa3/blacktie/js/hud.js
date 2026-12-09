@@ -11,14 +11,20 @@
   var $ = function (id) { return document.getElementById(id); };
 
   H.init = function () {
+    window.addEventListener('resize', function () { H._omR = null; });
     H.el = { hud: $('hud'), cross: $('cross'), hit: $('hitmark'), hp: $('hpFill'), ar: $('arFill'), alert: $('alert'), wname: $('wName'), ammo: $('wAmmo'), thr: $('wThrow'),
-      obj: $('objective'), prompt: $('prompt'), sub: $('subs'), toast: $('toast'), dmg: $('dmgDir'), wheel: $('wheel'), mm: $('minimap'), stam: $('stamina'), stealth: $('stealthTag'), aware: $('aware') };
+      obj: $('objective'), prompt: $('prompt'), sub: $('subs'), toast: $('toast'), dmg: $('dmgDir'), wheel: $('wheel'), mm: $('minimap'), stam: $('stamina'), stealth: $('stealthTag'), aware: $('aware'), awS1: $('awS1'), awS2: $('awS2') };
     H.mmCtx = H.el.mm.getContext('2d');
-    RP.on('hitmark', function (k) { H.el.hit.className = 'on ' + k; clearTimeout(H._hm); H._hm = setTimeout(function () { H.el.hit.className = ''; }, k === 'kill' ? 260 : 140); RP.Audio.ui(k === 'kill' ? 'kill' : 'hit'); H.lastAction = RP.G.time; });
-    RP.on('sub', function (text, dur) { H.subs.push({ text: text, t: dur || 2.5 }); if (H.subs.length > 3) H.subs.shift(); renderSubs(); });
+    // the hit marker pops (scales in, then fades): white for a hit, gold for a head shot, red for the last one
+    RP.on('hitmark', function (k) { var hm = H.el.hit; hm.className = ''; void hm.offsetWidth; hm.className = 'on ' + k; clearTimeout(H._hm); H._hm = setTimeout(function () { hm.className = ''; }, k === 'kill' ? 340 : 240); RP.Audio.ui(k === 'kill' || k === 'head' ? k : 'hit'); RP.haptic(k === 'kill' || k === 'head' ? k : 'hit'); H.lastAction = RP.G.time; });
+    RP.on('sub', function (text, dur) {
+      // two guards saying the same line at once show it once
+      for (var i = 0; i < H.subs.length; i++) if (H.subs[i].text === text) { H.subs[i].t = Math.max(H.subs[i].t, dur || 2.5); return; }
+      H.subs.push({ text: text, t: dur || 2.5 }); if (H.subs.length > 3) H.subs.shift(); renderSubs();
+    });
     RP.on('toast', function (text) { H.el.toast.textContent = text; H.el.toast.classList.add('on'); H.toastT = 2.2; });
     RP.on('hurt', function (p, info) {
-      H.lastAction = RP.G.time;
+      H.lastAction = RP.G.time; H.hurtK = Math.min(0.75, (H.hurtK || 0) + 0.4);
       if (info && info.from && info.from.pos) { var a = Math.atan2(info.from.pos.x - p.pos.x, info.from.pos.z - p.pos.z) - RP.Cam.yaw; H.dmgArc(a); }
     });
     RP.on('shot', function () { H.lastAction = RP.G.time; });
@@ -36,6 +42,13 @@
   H.dmgArc = function (a) {
     var d = document.createElement('div'); d.className = 'arc'; d.style.transform = 'rotate(' + (-a * 180 / Math.PI) + 'deg)';
     H.el.dmg.appendChild(d); setTimeout(function () { d.remove(); }, 900);
+  };
+  // a centred card over the view: the mission's opening (what it is and what you are there to do) and each new
+  // objective, with its hint (the corner box hides hints on phones); fades out after `secs`
+  H.banner = function (kicker, text, sub, secs) {
+    var b = H.el.banner || (H.el.banner = $('banner')); if (!b) return;
+    b.children[0].textContent = kicker || ''; b.children[1].textContent = text || ''; b.children[2].textContent = sub || '';
+    b.classList.add('on'); H.bannerT = secs || 3.5;
   };
   H.objective = function (text, sub) { H.el.obj.innerHTML = text ? '<b>' + esc(text) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') : ''; H.el.obj.classList.toggle('on', !!text); };
 
@@ -121,10 +134,15 @@
     var active = RP.G.time - H.lastAction < 6 || p.aiming || RP.Alert.level > 0 || p.hp < 60 || H.wheelOn;
     H.fade = M.approach(H.fade, active ? 1 : 0.18, active ? 4 : 0.6, dt);
     e.hud.style.setProperty('--fade', H.fade.toFixed(2));
+    // the red edge: what is left of the last hit's pulse, or the standing warning under 40 health, whichever is more
+    H.hurtK = Math.max(0, (H.hurtK || 0) - dt * 1.6);
+    var low = p.alive ? M.clamp((40 - p.hp) / 40, 0, 1) * (0.62 + 0.14 * Math.sin(RP.G.time * 4.2)) : 0.8;
+    (H.el.hurtEl || (H.el.hurtEl = document.getElementById('hurt'))).style.opacity = Math.max(H.hurtK, low).toFixed(2);
     // crosshair: shown when aiming or firing; gap from the current spread
     var showX = (p.aiming || p.hipT > 0.6 || (p.cover && p.cover.blind)) && !d.melee && !RP.Cam.scoped && p.alive;
-    var spread = d.spread ? M.lerp(d.spread[0], d.spread[1], p.aimW) + p.bloom + Math.min(1.5, p.speed * 0.35) * (1 - p.aimW * 0.6) : 1;
-    var gap = Math.max(3, spread / RP.Cam.fov * window.innerHeight * 0.9);
+    var spread = d.spread ? RP.Player.spreadOf(p, d) : 1;
+    // the gap is the real cone of fire: where a shot at the edge of the spread would land on screen
+    var gap = Math.max(3, (Math.tan(spread * Math.PI / 180) / Math.tan(RP.R.camera.fov * Math.PI / 360) * window.innerHeight * 0.5 + 3) / (RP.uiScale || 1));   // CSS px inside the scaled HUD
     e.cross.style.setProperty('--gap', gap.toFixed(1) + 'px');
     e.cross.className = (showX ? 'on' : '') + (d.melee || !showX ? ' dot' : '') + (H.overEnemy ? ' enemy' : '') + (RP.Cam.lock ? ' lock' : '') + (H.blocked && showX ? ' blocked' : '');
     document.body.classList.toggle('scoped', !!RP.Cam.scoped);
@@ -145,15 +163,48 @@
     else if (H.interact) pr = keyName('interact') + ' ' + H.interact;
     else if (p.state === 'cover') pr = keyName('cover') + ' Leave cover' + (p.cover && p.cover.low ? ' · ' + keyName('jump') + ' Vault' : '');
     e.prompt.textContent = pr; e.prompt.classList.toggle('on', !!pr);
+    // where the objective is (hidden when there is none, once you are there, and scoped; faint while aiming)
+    var ob = RP.G.objPos, om = e.om || (e.om = $('objMark')), omOn = false;
+    if (ob && om && p.alive && !RP.G.over && !RP.Cam.scoped) {
+      var cam = RP.R.camera, ui = RP.uiScale || 1, sw = window.innerWidth, sh = window.innerHeight, mg = 46;
+      var dist = Math.hypot(ob.x - p.pos.x, ob.y - p.pos.y, ob.z - p.pos.z);
+      if (dist > 3) {
+        omOn = true;
+        _om.set(ob.x, ob.y + 1.6, ob.z).applyMatrix4(cam.matrixWorldInverse);
+        var behind = _om.z > -0.2, ox, oy;
+        if (behind) { ox = _om.x * 1e4; oy = (Math.abs(_om.z) + 0.5) * 1e4; }   // behind you: on the bottom edge, to the side it lies
+        else { _om.applyMatrix4(cam.projectionMatrix); ox = _om.x * 0.5 * sw; oy = -_om.y * 0.5 * sh; }
+        var hx = sw / 2 - mg, hy = sh / 2 - mg, edge = behind || Math.abs(ox) > hx || Math.abs(oy) > hy;
+        if (edge) { var kk = Math.min(hx / Math.max(1e-3, Math.abs(ox)), hy / Math.max(1e-3, Math.abs(oy))); ox *= kk; oy *= kk; }
+        // step round the minimap and the weapon box (measured once per window size)
+        if (!H._omR) H._omR = ['bl', 'br'].map(function (id) { var r = $(id).getBoundingClientRect(); return [r.left - 14, r.top - 24, r.right + 14, r.bottom + 30]; });
+        for (var ri = 0; ri < H._omR.length; ri++) {
+          var rr = H._omR[ri], qx = sw / 2 + ox, qy = sh / 2 + oy;
+          if (qx > rr[0] && qx < rr[2] && qy > rr[1] && qy < rr[3]) oy = (rr[1] + rr[3] > sh ? rr[1] : rr[3]) - sh / 2;
+        }
+        om.style.transform = 'translate(' + ((sw / 2 + ox) / ui).toFixed(1) + 'px,' + ((sh / 2 + oy) / ui).toFixed(1) + 'px)';
+        om.style.setProperty('--r', Math.atan2(oy, ox).toFixed(3) + 'rad');
+        om.classList.toggle('edge', edge); om.classList.toggle('dim', !!p.aiming);
+        var dt2 = Math.round(dist) + ' m'; if (om._d !== dt2) { om._d = dt2; om.lastChild.textContent = dt2; }
+      }
+    }
+    if (om && om._on !== omOn) { om._on = omOn; om.classList.toggle('on', omOn); }
     // nearest suspicious guard: an awareness pointer
-    var aw = 0; RP.G.guards.forEach(function (g) { if (g.alive && g.state !== 'combat') aw = Math.max(aw, g.aware); });
-    e.aware.style.opacity = aw > 0.05 && RP.Alert.level === 0 ? Math.min(1, aw * 1.4) : 0;
-    e.aware.style.setProperty('--k', Math.min(1, aw).toFixed(2));
+    var aw = 0, ag = null; RP.G.guards.forEach(function (g) { if (g.alive && g.state !== 'combat' && g.aware > aw) { aw = g.aware; ag = g; } });
+    var awOn = aw > 0.05 && RP.Alert.level === 0 && ag;
+    e.aware.style.opacity = awOn ? Math.min(1, 0.35 + aw * 1.2) : 0;
+    if (awOn) {
+      var k = Math.min(1, aw).toFixed(3), aa = Math.atan2(ag.pos.x - p.pos.x, ag.pos.z - p.pos.z) - RP.Cam.yaw;
+      e.aware.style.setProperty('--a', (-aa * 180 / Math.PI).toFixed(1) + 'deg');
+      e.awS1.setAttribute('offset', k); e.awS2.setAttribute('offset', k);
+      e.aware.classList.toggle('hot', aw > 0.75);
+    }
     // subtitles
     var ch = false;
     for (var i = H.subs.length - 1; i >= 0; i--) { H.subs[i].t -= dt; if (H.subs[i].t <= 0) { H.subs.splice(i, 1); ch = true; } }
     if (ch) renderSubs();
     if (H.toastT > 0) { H.toastT -= dt; if (H.toastT <= 0) e.toast.classList.remove('on'); }
+    if (H.bannerT > 0) { H.bannerT -= dt; if (H.bannerT <= 0 && e.banner) e.banner.classList.remove('on'); }
     // what's under the crosshair (for the red reticle)
     H._xt = (H._xt || 0) + dt;
     if (showX && H._xt > 0.1) {
@@ -169,7 +220,7 @@
     }
     drawMinimap(p);
   };
-  var _mz = new THREE.Vector3(), _md = new THREE.Vector3();
+  var _mz = new THREE.Vector3(), _md = new THREE.Vector3(), _om = new THREE.Vector3();
   function keyName(a) {
     if (RP.In.lastDevice === 'touch') return '';
     if (RP.In.lastDevice === 'pad') return { fire: '[RT]', interact: '[Y]', cover: '[RB]', jump: '[A]' }[a] || '';

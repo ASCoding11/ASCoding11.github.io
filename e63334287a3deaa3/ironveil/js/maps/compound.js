@@ -3,11 +3,24 @@
    watched by a sweeping searchlight on a wooden tower. Three ways in: the guarded main gate (south), a drainage
    ditch under the west fence, and a collapsed stretch of fence behind the generator (east).
    Once they know you are here the radio starts calling for artillery: 2:30 to silence it, or the shells land on you.
-   Blowing the generator (optional) kills the floodlights and the searchlight. Coordinates: x east, z south, metres. */
+   Blowing the generator (optional) kills the floodlights and the searchlight.
+   Inside the fence it is a dug-in position, not an open yard: one machine gun covers the road up to the gate, a
+   second, by the north fence, covers the yard and the mast; a head-high trench runs north from behind the huts to
+   the bunker's door and comes out on that gun's blind side. Once the alarm is raised Hale and Marsh come in to
+   join you. With both targets down the enemy shells his own compound, so the run to the treeline is under fire.
+   The beats, as intended intensity from 0 to 1: woods 0.1 (quiet) > getting in unseen 0.4 > the alarm and the clock 0.7 >
+   the bunker 0.7 > its reinforcements 0.8 > the mast 0.8 > the run out under shellfire 0.9. Once the alarm is up it only
+   climbs: this one is the sprint of the three, so it has no rest before the end by design.
+   Coordinates: x east, z south, metres. */
 (function () {
   'use strict';
   const MO = window.MO, PR = MO.props;
   const WHO = 'Cpl. Dunning', FX0 = -30, FX1 = 32, FZ0 = -40, FZ1 = 14, TOWER = { x: -24, z: 8 }, CLOCK = 150;
+  const NESTS = [{ x: -7, z: 18.6, face: 0 }, { x: 2, z: -30, face: 0 }];      // machine-gun nests: the gate road, the yard
+  let shells = [];                                                              // what is falling on the compound; not part of the saved state
+  /* the alarm: the radio starts calling the guns, and your own two come in from the treeline */
+  const alarm = (M, st) => { st.called = true; st.clockOn = true; st.clock = CLOCK;
+    if (!st.squad) { st.squad = 2; ['Hale', 'Marsh'].forEach((n, i) => MO.squad.add(n, roadX(44) + i * 1.6, 44 + i, true)); M.say('Pvt. Hale', 'We heard that from the treeline. Coming in!', 3.5); } };
   const roadX = (z) => (z < 18 ? 0 : 12 * MO.smoother((z - 18) / 59));
   const DITCH = -12;
   const PUDDLES = [[0.5, 20, 2.0], [1.5, 31, 2.4], [5, 45, 2.0], [9.5, 60, 2.6], [11.5, 70, 2.0], [-1, 8, 2.2], [3, -4, 2.6], [-10, -12, 2.0], [14, -12, 2.4], [6, -30, 2.0], [-4, -34, 1.6], [22, -2, 1.8],
@@ -22,16 +35,18 @@
     const grass = MO.sat(1 - Math.max(cob, dirt));
     let low = 0.5 + (n - 0.5) * 0.22 + (n2 - 0.5) * 0.06;
     for (const p of PUDDLES) { const d = Math.hypot(x - p[0], z - p[1]) / p[2]; if (d < 1) { const f = 1 - d * d; low -= 0.3 * f * f * (0.7 + 0.6 * n2); } }
-    if (x < -24) low -= 0.28 * Math.exp(-Math.pow((z - DITCH + 0.3 * Math.sin(x * 0.3)) / 0.9, 2));       // the drainage ditch: a strip of water
+    const dw = x < -24 ? Math.exp(-Math.pow((z - DITCH + 0.3 * Math.sin(x * 0.3)) / 0.9, 2)) : 0; low -= 0.28 * dw;       // the drainage ditch: a strip of running water
     const dr = Math.abs(x - roadX(z)); if (z > FZ1 && dr < 2.6) low -= 0.07 * Math.exp(-Math.pow((dr - 1.15) / 0.3, 2)) * (0.4 + n);
-    return [low, 1 - cob, grass];
+    return [low, 1 - cob, grass, MO.smooth(0.3, 0.75, dw)];
   }
 
   MO.missions.register({
     id: 'radiomast', num: 2, seed: 4410, title: 'The Radio Mast', place: 'Normandy, 6 June 1944', stamp: 'Normandy, France. 6 June 1944, 04:10',
     line: 'A signals compound with three ways in. Silence the transmitter before it calls in the guns, then bring down the mast.',
     views: [[-34, 1.8, 34, -6, 5, -12], [16, 1.7, 2, 8, 14, -20], [-6, 1.65, -16, -18, 1.4, -27]],
-    paint: paint, exitLabel: 'Treeline', exitTitle: 'Get to the treeline', par: [360, 540],
+    paint: paint, flow: [-0.5, 0], exitLabel: 'Treeline', exitTitle: 'Get to the treeline', par: [360, 540],
+    via: [[0.5, 14.5], [-30, -12], [32, -21.2]],        // the three ways through the fence: a long path that fails is tried again through the nearest
+    mapNotes: [[0, 27, 'Gate'], [-45, -8, 'Ditch'], [44, -21.5, 'Broken fence'], [-16, -34, 'Bunker'], [-24, 3, 'Searchlight'], [-46, 62, 'Woods'], [-1.5, -18, 'Trench']],
     build: (b, L, rnd) => {
       // --- the fence, with the gate gap, the ditch gap and the collapsed stretch
       PR.wireFence(b, FX0, FZ1, -3.2, FZ1, { out: 1 }); PR.wireFence(b, 3.2, FZ1, FX1, FZ1, { out: 1 });
@@ -51,13 +66,16 @@
       b.box('paint_grey', 0.3, 1.0, 0.3, -3.0, 0.5, FZ1 + 0.6, { ch: 0.03 });
       for (let i = 0; i < 6; i++) b.box(i % 2 ? 'paint_red' : 'concrete', 0.12, 0.12, 1.05, -3.0 + Math.sin(1.25) * (0.5 + i), 1.0 + Math.cos(1.25) * (0.5 + i), FZ1 + 0.6, { rz: -1.25, ch: 0.02, ry: Math.PI / 2, col: i % 2 ? 1 : 1.8 });
       b.at(5.8, 0, 17, -0.2); b.box('planks', 1.2, 2.3, 1.2, 0, 1.15, 0, { ch: 0.02 }); b.box('paint_dark', 1.5, 0.1, 1.5, 0, 2.38, 0, { ch: 0.02 }); b.box('void', 0.8, 1.7, 0.04, 0, 1.1, 0.61, { ch: 0 }); b.col(0, 1.2, 0, 1.2, 2.4, 1.2, 'wood'); b.at();
-      PR.sandbagRing(b, -7, 18, 1.9, 0, 4); b.box('steel_dark', 0.1, 0.1, 1.1, -7, 0.85, 19.3, { ch: 0.01 }); b.box('paint_grey', 0.12, 0.14, 0.4, -7, 0.85, 18.7, { ch: 0.02 });
+      for (const n of NESTS) PR.mgNest(b, n.x, n.z, n.face);        // both manned (see the mg posts, and L.mg in after)
       PR.wireCoil(b, -18, 18.5, -9.5, 18.5); PR.wireCoil(b, 9.5, 18.5, 22, 18.5); PR.hedgehog(b, -4.8, 21); PR.hedgehog(b, 4.6, 22);
       // --- inside: huts, the bunker, the mast's base, the generator shed, a truck, stores
       PR.hut(b, -17, -4, 0, 9, 5, [0, 2]); PR.hut(b, -4, -4, 0, 9, 5, [1]);
       const bk = PR.bunker(b, -16, -27, 0);
       b.col(-20.15, 0.9, -27, 0.6, 1.8, 2.3, 'metal');
-      PR.sandbags(b, -8, -22, -8, -18, 3); PR.sandbags(b, -9, -34, -6, -34, 3);
+      PR.sandbags(b, -9, -34, -6, -34, 3);
+      // the trench from behind the huts to the bunker's door: the covered way in, out of the yard gun's sight
+      PR.trenchWall(b, -7.45, -9.5, -7.45, -26, -1, 0); PR.trenchWall(b, -5.55, -9.5, -5.55, -26, 1, 0); PR.duckboards(b, -6.5, -9.2, -6.5, -26.4);
+      PR.sandbags(b, -8.4, -8.9, -9.4, -7.9, 3); PR.sandbags(b, -4.6, -8.9, -3.6, -7.9, 3);
       b.at(24.5, 0, -28.5, 0);
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.box('planks_dark', 0.16, sz > 0 ? 2.6 : 3.2, 0.16, sx * 2.4, (sz > 0 ? 2.6 : 3.2) / 2, sz * 1.8, { ch: 0.02 });
       b.box('paint_dark', 5.4, 0.08, 4.4, 0, 2.95, 0, { rx: -0.13, ch: 0.02 }); b.box('planks_dark', 4.9, 3.0, 0.1, 0, 1.5, -1.85, { ch: 0.01 }); b.col(0, 1.5, -1.85, 4.9, 3.0, 0.2, 'wood');
@@ -67,15 +85,17 @@
       PR.cart(b, 24, 6, 2.2); PR.barrel(b, -24.5, -2); PR.barrel(b, -25.2, -2.5);
       // --- floodlights (the generator feeds them)
       L.floods = [PR.flood(b, 5.2, 11.6, 0.4), PR.flood(b, 19, -9, -2.2), PR.flood(b, -9.5, -15, -0.9), PR.flood(b, 2, -37.4, 2.9), PR.flood(b, -27.4, -36, 0.7)];
-      // --- the woods: trees on a jittered grid outside the fence, away from the road and the ditch
-      let trees = 0; const cap = MO.R.Q.name === 'low' ? 60 : 95;
-      for (let z = -72; z <= 72 && trees < cap; z += 9) for (let x = -64; x <= 64 && trees < cap; x += 9) {
+      // --- the woods: trees on a jittered grid outside the fence, away from the road and the ditch. The same trees on
+      //     every quality, since they are cover (until December 2026 a cap, 60 on Low and 95 above, stopped the rows short
+      //     from the north, so the woods you start in were bare, and on Low bare to the fence)
+      let trees = 0;
+      for (let z = -72; z <= 72; z += 9) for (let x = -64; x <= 64; x += 9) {
         const tx = x + (rnd() - 0.5) * 7, tz = z + (rnd() - 0.5) * 7;
         if (tx > FX0 - 6 && tx < FX1 + 6 && tz > FZ0 - 6 && tz < FZ1 + 7) continue;
         if (Math.abs(tx - roadX(tz)) < 6 && tz > FZ1) continue; if (Math.abs(tz - DITCH) < 3.5 && tx < FX0) continue;
         if (Math.hypot(tx + 52, tz + 66) < 6 || Math.hypot(tx + 46, tz - 70) < 5) continue;
-        if (rnd() < 0.28) { b.blob('hedge', 1.1 + rnd() * 0.9, tx, 0.6, tz, { i: trees, sy: 0.75, col: 0.45 + rnd() * 0.5 }); b.col(tx, 0.8, tz, 1.6, 1.6, 1.6, 'leaf', true); continue; }
-        PR.tree(b, tx, tz, 0.95 + rnd() * 0.55); trees++;
+        if (rnd() < 0.28) { PR.bush(b, 1.1 + rnd() * 0.9, tx, tz, 0.45 + rnd() * 0.5); b.col(tx, 0.8, tz, 1.6, 1.6, 1.6, 'leaf', true); continue; }
+        PR.tree(b, tx, tz, 0.95 + rnd() * 0.55, false, 'woods'); trees++;
         if (rnd() < 0.25) { const a = rnd() * 6; b.cyl('bark', 0.18, 0.22, 3 + rnd() * 2, tx + Math.cos(a) * 3, 0.2, tz + Math.sin(a) * 3, { rz: Math.PI / 2, ry: a, seg: 8, col: 0.7 }); }
       }
       for (let i = 0; i < 26; i++) { const x = (rnd() - 0.5) * 124, z = (rnd() - 0.5) * 150; if (x > FX0 - 3 && x < FX1 + 3 && z > FZ0 - 3 && z < FZ1 + 3) continue; if (Math.abs(x - roadX(z)) < 4) continue;
@@ -89,13 +109,14 @@
       for (let z = 74; z >= 20; z -= 18) { const px = roadX(z) + 3.8; PR.pole(b, px, z, 0.1); if (prev) for (const s of [-0.75, 0.75]) PR.wire(b, prev[0] + s, 7.66, prev[1], px + s, 7.66, z, 0.9); prev = [px, z]; }
 
       L.targets = [
-        { id: 'R', label: 'Radio', kind: 'radio', x: -20.15, z: -27, my: 2.2, light: bk.light, reach: 2.8, cp: { x: -12.5, z: -24, yaw: 1.6 } },
-        { id: 'M', label: 'Mast', kind: 'mast', x: 8, z: -20, fallDir: 0.6, reach: 2.9, cp: { x: -5, z: -22, yaw: -1.6 } },
+        { id: 'R', label: 'Radio', kind: 'radio', x: -20.15, z: -27, my: 2.2, light: bk.light, reach: 2.8, cp: { x: -13.2, z: -27, yaw: -1.57 } },      // inside the bunker, facing its door
+        { id: 'M', label: 'Mast', kind: 'mast', x: 8, z: -20, fallDir: 0.6, reach: 2.9, cp: { x: -6.5, z: -21, yaw: 3.14 } },      // on the trench floor, facing the way out
         { id: 'G', label: 'Power', kind: 'generator', x: 24.5, z: -28.2, optional: true, cp: { x: 18, z: -20, yaw: 2.5 } }
       ];
       L.spawn = { x: -46, z: 70, yaw: -0.5 };
       L.posts = [
-        { k: 'r', x: -1.8, z: 16.6, face: 0.1 }, { k: 'r', x: 2.2, z: 17.4, face: -0.2 }, { k: 's', x: -7, z: 17.6, face: 0 },
+        { k: 'r', x: -1.8, z: 16.6, face: 0.1 }, { k: 'r', x: 2.2, z: 17.4, face: -0.2 }, { k: 'r', x: NESTS[0].x, z: NESTS[0].z - 0.1, face: 0, mg: true },
+        { k: 'r', x: NESTS[1].x, z: NESTS[1].z - 0.1, face: 0, mg: true }, { k: 'r', x: -6.5, z: -20, face: 0 },
         { k: 'r', x: -36, z: 22, path: [[-36, 22], [-36, -46], [38, -46], [38, 22], [8, 22]] },
         { k: 'r', x: -8, z: 7, path: [[-8, 7], [22, 7], [22, -32], [-6, -34], [-6, -12]] },
         { k: 'r', x: -12.5, z: -0.6, face: 2.6 }, { k: 'r', x: -23, z: -9, face: -1.3 },
@@ -104,9 +125,10 @@
         { k: 'r', x: 21, z: -24.5, face: -0.6 },
         { k: 'r', x: -8, z: 36, path: [[-8, 36], [-18, 26], [-2, 25]] }, { k: 's', x: 26, z: 24, path: [[26, 24], [46, 0], [46, -30]] }
       ];
-      L.gates = [{ x: roadX(74), z: 74 }, { x: 64, z: -10 }, { x: 40, z: -72 }, { x: -64, z: 12 }, { x: -10, z: -72 }];
+      L.gates = [{ x: roadX(74), z: 74 }, { x: 58, z: -10 }, { x: 40, z: -72 }, { x: -58, z: 12 }, { x: -10, z: -72 }];
     },
     after: (L, S) => {
+      L.mg = NESTS.map((n) => { const g = PR.mgGun(); g.position.set(n.x + Math.sin(n.face) * 0.85, 0.77, n.z + Math.cos(n.face) * 0.85); g.rotation.y = n.face; S.add(g); return { g: g, s: null, x: n.x, z: n.z }; });
       L.search = PR.searchTower(S, TOWER.x, TOWER.z);
       const g = new MO.Builder(); for (const q of L.floods) g.sph('glow_warm', 0.13, q.gx, q.gy, q.gz, { seg: 8, seg2: 6 });
       L.floodGlow = new THREE.Group(); g.build(L.floodGlow, { ao: false, cast: false }); S.add(L.floodGlow);
@@ -119,7 +141,9 @@
     },
     intro: (M) => { M.say(WHO, 'That mast is how they call the guns down on the beaches. Kill the transmitter in the bunker, then drop the mast.', 6); M.say(WHO, 'Three ways in: the main gate, the drainage ditch on the west side, or the broken fence behind the generator.', 6); M.say(WHO, 'If they see you, that radio starts calling for artillery. Keep out of the searchlight.', 5); },
     onBegin: (M, st) => {
-      const L = MO.level; setPower(!st.dark); st.expo = 0; st.track = false;
+      const L = MO.level; setPower(!st.dark); st.expo = 0; st.track = false; shells.length = 0;
+      for (const n of L.mg) n.s = MO.enemies.list.find((s) => s.mg && Math.hypot(s.x - n.x, s.z - n.z) < 1.5) || null;
+      for (let i = 0; i < (st.squad || 0); i++) MO.squad.add(['Hale', 'Marsh'][i], MO.player.pos.x + 1.5 + i, MO.player.pos.z + 1.5);      // if they had come in, they are still with you
       if (st.clockOn) st.clock = Math.max(st.clock || 0, 45);        // back from a checkpoint with the clock running: a fair minimum
       st.bar = 0; MO.hud.clock('');
       void L;
@@ -131,11 +155,18 @@
       if (t.id === 'M') { MO.enemies.wave(3, 2); M.alarm(t);
         M.say(WHO, R.destroyed ? 'Down she comes! Get to the treeline, north-west. Go!' : 'The mast is down, but that radio can still talk on a short aerial. Finish it.', 5); }
       if (t.id === 'G') { st.dark = true; setPower(false); MO.enemies.wave(2, 1); M.alarm(t); M.say(WHO, 'Lights out. That will make them jumpy, and half blind.', 4); }
-      if (!st.radioDown && !st.called && t.id !== 'R') { st.called = true; st.clockOn = true; st.clock = CLOCK; }
-      if (R.destroyed && Ms.destroyed) M.openExit();
+      if (!st.radioDown && !st.called && t.id !== 'R') alarm(M, st);
+      if (t.id === 'R' && !st.squad) { alarm(M, st); st.clockOn = false; }        // a blast is an alarm too: they come in, though the radio is past calling anyone
+      if (R.destroyed && Ms.destroyed) { M.openExit(); M.say(WHO, 'They are shelling their own compound to get you. Do not stop.', 4); }
     },
     update: (M, dt, st) => {
       const L = MO.level, P = MO.player, sl = L.search, A = MO.audio;
+      for (const n of L.mg) if (n.s && n.s.alive && n.s.mg) n.g.rotation.y = n.s.h;       // each nest's gun follows its gunner
+      // --- with both targets down, shells fall on the compound: a thump far off, then one lands where you were
+      if (M.exitOpen()) { st.shT = (st.shT === undefined ? 3 : st.shT) - dt; if (st.shT <= 0) { st.shT = 4 + Math.random() * 3; const a = Math.random() * 6.28, r = 2 + Math.random() * 5;
+        shells.push({ x: P.pos.x + Math.cos(a) * r, z: P.pos.z + Math.sin(a) * r, t: 2.5 }); A.play('flak', { x: 60, y: 3, z: 60, vol: 0.5, pitch: 0.7 }); } }
+      for (let i = shells.length - 1; i >= 0; i--) { const q = shells[i]; q.t -= dt; if (q.t > 0) continue; shells.splice(i, 1);
+        MO.fx.explosion(q.x, 0.3, q.z, 0.9); A.play('explosion', { x: q.x, y: 1, z: q.z, vol: 1 }); const d = Math.hypot(q.x - P.pos.x, q.z - P.pos.z); if (d < 6.5) P.damage(45 * (1 - d / 6.5), q.x, q.z); }
       // --- the searchlight: sweeps the yard and the south approach; holds on you once the fight is on
       if (!st.dark) {
         const lx = TOWER.x, ly = sl.H + 1.05, lz = TOWER.z, dx = P.pos.x - lx, dy = P.pos.y + 1.2 - ly, dz = P.pos.z - lz, d = Math.hypot(dx, dy, dz);
@@ -150,7 +181,7 @@
         if (MO.enemies.inCombat > 0) st.track = true;
       }
       // --- the clock: once they know, the radio calls the guns
-      if (!st.radioDown && !st.called && MO.enemies.alerted) { st.called = true; st.clockOn = true; st.clock = CLOCK; A.play('radio', { vol: 0.8 }); M.say('Radio', 'They are on the set. Calling the guns. You have two and a half minutes.', 4.5); }
+      if (!st.radioDown && !st.called && MO.enemies.alerted) { alarm(M, st); A.play('radio', { vol: 0.8 }); M.say('Radio', 'They are on the set. Calling the guns. You have two and a half minutes.', 4.5); }
       if (st.clockOn) { st.clock -= dt; const s = Math.max(0, Math.ceil(st.clock)), mm = Math.floor(s / 60), ss = s % 60;
         MO.hud.clock(MO.T('Guns called: {t}', { t: mm + ':' + (ss < 10 ? '0' : '') + ss }));
         if (st.clock <= 0) { st.clockOn = false; st.barrage = 6.5; MO.hud.clock(MO.T('Incoming!')); } }

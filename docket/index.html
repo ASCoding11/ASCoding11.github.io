@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look="project"> <!-- inside a project: the grey version of the site look (pages.css) -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -36,23 +36,19 @@ if (/^#canvas=/.test(location.hash)) { window.__dkIn = location.hash.slice(8); h
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css"> <!-- the home page's look, in grey (data-look="project" above; see README) -->
 <style>
 :root{
   --c0:#2563A8;--c1:#B4531B;--c2:#7A3FA0;--c3:#0F7A6E;--c4:#A8325A;--c5:#5F6E0E;--c6:#8A5A00;--c7:#3F51B5;
   --busy:#E3E8E1; --warn:#9A5B00; --warn-bg:#FFF4DE;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --c0:#6FA8E8;--c1:#F0995E;--c2:#C094E0;--c3:#4CC7B5;--c4:#EE7FA3;--c5:#B8C95A;--c6:#E2B048;--c7:#8E9BEA;
-    --busy:#222D28; --warn:#F2B35B; --warn-bg:#2C2414;
-  }
-}
-:root[data-theme="dark"]{
+/* dark unless Light is picked in the theme switch, like the rest of the page (pages.css) */
+:root:not([data-theme="light"]){
   --c0:#6FA8E8;--c1:#F0995E;--c2:#C094E0;--c3:#4CC7B5;--c4:#EE7FA3;--c5:#B8C95A;--c6:#E2B048;--c7:#8E9BEA;
-  --busy:#222D28; --warn:#F2B35B; --warn-bg:#2C2414;
+  --busy:#2F3339; --warn:#F2B35B; --warn-bg:#2E2618;
 }
 button{font:inherit;color:inherit}
 button.btn{cursor:pointer;color:var(--ink)}
@@ -74,7 +70,7 @@ button.btn.primary{color:var(--accent-ink)}
 .dk-sec>h2 .n{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.08em}
 .dk-sec>h2 .sub{font-family:var(--body);font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-2)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
-.card h3{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.05;letter-spacing:.02em;text-transform:uppercase;margin:0 0 6px}
+.card h3{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
 .card p{margin:0 0 12px;color:var(--ink-2)}
 .card p:last-child{margin-bottom:0}
 
@@ -137,7 +133,7 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
 @media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
 .stat .k{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.stat .v{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.05;letter-spacing:.01em}
+.stat .v{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.05;letter-spacing:-.03em}
 .stat .s{font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stat.bad .v{color:var(--down)}
 
@@ -187,13 +183,13 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
 .agenda{display:none}
 @media (max-width:720px){.wk{display:none}.agenda{display:flex}.legend{display:none}}
 .agenda{flex-direction:column;gap:14px}
-.agenda .day h4{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+.agenda .day h4{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.015em;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
 .agenda .day h4 small{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-2);text-transform:none;letter-spacing:0}
 .agenda .busyrow{display:flex;gap:12px;padding:6px 12px;font-size:13px;color:var(--ink-2);border-radius:8px;background:var(--panel-2)}
 .agenda .busyrow .t{min-width:68px;font-family:var(--mono)}
 
 .pop{position:fixed;z-index:50;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.18);width:min(320px,calc(100vw - 32px));font-size:14px}
-.pop h4{font-family:var(--display);font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0 0 4px;line-height:1.05}
+.pop h4{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;line-height:1.15}
 .pop p{margin:0 0 10px;color:var(--ink-2)}
 
 /* tasks */
@@ -279,7 +275,7 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
               <a class="bm" id="bookmarklet" href="#" title="Drag me to your bookmarks bar">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Send to Docket</a>
               <ol class="steps">
-                <li><b>Drag the green button</b> onto your bookmarks bar. (No bar? Press Ctrl+Shift+B, or ⌘+Shift+B on a Mac.)</li>
+                <li><b>Drag the Send to Docket button</b> onto your bookmarks bar. (No bar? Press Ctrl+Shift+B, or ⌘+Shift+B on a Mac.)</li>
                 <li><b>Open Canvas</b> and log in, on any page.</li>
                 <li><b>Click the bookmark.</b> Docket opens in a new tab with the next six weeks of work. Click it again any time to refresh.</li>
               </ol>
@@ -1032,7 +1028,7 @@ function renderPlan(now){
     <div class="legend"><span><i style="background:color-mix(in srgb,var(--c0) 30%,var(--panel));border-left:3px solid var(--c0)"></i>Study session (color = class)</span><span><i style="background:var(--busy);border:1px dashed var(--ink-2)"></i>Your activities</span><span><i style="background:repeating-linear-gradient(135deg,var(--busy) 0 4px,var(--panel-2) 4px 8px);border:1px solid var(--line)"></i>Calendar events</span><span><i style="background:color-mix(in srgb,var(--accent) 12%,var(--panel));border:1px solid var(--line)"></i>Study hours</span></div>
   </div>`;
   // tasks
-  h += `<div class="wkbar" style="margin-top:28px"><h3 class="card-h" style="font-family:var(--display);font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:.02em">All assignments</h3><span class="muted" style="font-size:14px">Tap the dots or ± to correct difficulty and time.</span></div>`;
+  h += `<div class="wkbar" style="margin-top:28px"><h3 class="card-h" style="font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.025em">All assignments</h3><span class="muted" style="font-size:14px">Tap the dots or ± to correct difficulty and time.</span></div>`;
   h += taskList(now);
   W.innerHTML = h;
 }

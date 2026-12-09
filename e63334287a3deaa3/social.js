@@ -522,14 +522,23 @@
   var $popH = el('div', 'onl-poph'), $popX = el('button', 'onl-x', '✕'); $popX.type = 'button'; $popX.setAttribute('aria-label', 'Close');
   $popH.append(el('b', '', 'You'), $popX);
   var tgRow = el('div', 'onl-tg'); tgRow.append(hideLbl, joinLbl);
-  $pop.append($popH, meRow, ntRow, tgRow);
+  // Badges by your name: miles.js's picker (which of your awards and top-player shields show, and in what order), put in
+  // once miles.js has loaded (the home page loads it alongside this file). It hides itself while you hold nothing to pick.
+  var pickRow = el('div', 'onl-pk'), $picker = null;
+  function mountPicker() {
+    var M = window.BackRoomMiles;
+    if ($picker) { if (popOpen() && $picker.refresh) $picker.refresh(); return; }
+    if (!M || !M.picker) return;
+    try { $picker = M.picker(function () { return uid; }); pickRow.append($picker); } catch (e) { $picker = null; }
+  }
+  $pop.append($popH, meRow, ntRow, pickRow, tgRow);
   $you.append($yb, $pop); top.append($you);
   function popOpen() { return !$pop.hidden; }
   function setPop(o, back) {
     $pop.hidden = !o; $yb.setAttribute('aria-expanded', o ? 'true' : 'false');
     // on a phone the popover spans the panel, just under the chip (wherever the row wrapped it to)
     $pop.style.top = o && getComputedStyle($you).position === 'static' ? ($yb.offsetTop + $yb.offsetHeight + 8) + 'px' : '';
-    if (o) { schedule(); try { ($name.offsetParent ? $name : $popX).focus({ preventScroll: true }); } catch (e) {} }
+    if (o) { schedule(); mountPicker(); try { ($name.offsetParent ? $name : $popX).focus({ preventScroll: true }); } catch (e) {} }
     else if (back) { try { $yb.focus({ preventScroll: true }); } catch (e) {} }
   }
   $yb.addEventListener('click', function () { setPop(!popOpen(), true); });
@@ -1212,8 +1221,25 @@
   function myNt() { try { return uid && window.BackRoomAvatar && BackRoomAvatar.tileMine ? BackRoomAvatar.tileMine(uid) || '' : ''; } catch (e) { return ''; } }
   function learnNt(u, t) { if (typeof t === 'string' && t && window.BackRoomAvatar && BackRoomAvatar.learnTile) { try { BackRoomAvatar.learnTile(u, t); } catch (e) {} } }
   var avSent = '', avBoard = '';
+  // Which of our badges we picked to show (miles.js, localStorage badges:v1) goes on our leaderboard entry as bp, the way
+  // av and nt do, so everyone's badges draw it (each viewer checks it against what we hold). stats.js keeps it there too.
+  var bpBoard = '';
+  function syncPick() {
+    var M = window.BackRoomMiles, b = '';
+    try { b = uid && M && M.pickMine ? M.pickMine(uid) || '' : ''; } catch (e) { b = ''; }
+    var k = uid + '|' + b, u = uid;
+    if (!b || !db || bpBoard === k) return;
+    bpBoard = k;
+    var ref = db.ref('rooms/lb-all/players/' + u);
+    Promise.all([ref.child('n').once('value'), ref.child('bp').once('value')]).then(function (r) {
+      if (!r[0].exists() || u !== uid) { if (bpBoard === k) bpBoard = ''; return; }   // no entry yet: stats.js adds bp when the first game makes one
+      if (r[1].val() !== b && !(b === 'p0' && !r[1].exists())) return ref.update({ bp: b });
+    }).catch(function () { if (bpBoard === k) bpBoard = ''; });
+  }
+  document.addEventListener('backroom:badges', function () { syncPick(); });
   function syncAvatar() {
     if (!uid || !db) return;
+    syncPick();
     var a = myAv(), t = myNt(), k = uid + '|' + a + '|' + t, u = uid;
     if (published && !hidden && avSent !== k) { avSent = k; write({ av: a || null, nt: t || null }).catch(function () { if (avSent === k) avSent = ''; }); }
     if ((!a && !t) || avBoard === k) return;
@@ -2318,7 +2344,7 @@
     clearTimeout(avT); avT = setTimeout(syncAvatar, 350);
     schedule();
   });
-  document.addEventListener('backroom:miles', function () { schedule(); });
+  document.addEventListener('backroom:miles', function () { schedule(); if (!$picker) mountPicker(); });
 
   // ---------------- Start ----------------
   function waitParty() {

@@ -13,9 +13,9 @@
 
   var Q = RP.QUALITY = {
     //          pixel ratio cap, canvas AA, shadow map, post, msaa, ssao, bloom, sea detail, draw distance, char LOD (mid, far), foliage density
-    low:    { pr: 0.85, aa: false, shadow: 0,    post: false, msaa: 0, ssao: false, sea: 0, far: 420, lod: [8, 22],  fol: 0.45, decals: 40,  particles: 0.5 },
-    medium: { pr: 1.0,  aa: true,  shadow: 1024, post: true,  msaa: 0, ssao: false, sea: 1, far: 650, lod: [10, 28], fol: 0.75, decals: 90,  particles: 0.8 },
-    high:   { pr: 1.5,  aa: true,  shadow: 2048, post: true,  msaa: 4, ssao: true,  sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1 }
+    low:    { pr: 0.85, aa: false, shadow: 0,    post: false, msaa: 0, ssao: false, sea: 0, far: 420, lod: [8, 22],  fol: 0.45, decals: 40,  particles: 0.5, aniso: 4 },
+    medium: { pr: 1.25, aa: true,  shadow: 1024, post: true,  msaa: 0, ssao: false, sea: 1, far: 650, lod: [10, 28], fol: 0.75, decals: 90,  particles: 0.8, aniso: 8 },
+    high:   { pr: 1.5,  aa: true,  shadow: 2048, post: true,  msaa: 4, ssao: true,  sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
   };
 
   var R = RP.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, stats: { calls: 0, tris: 0 } };
@@ -28,6 +28,9 @@
     R.qname = name; R.q = Q[name];
     var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: R.q.aa, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: !!RP.test });
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
+    // texture filtering at grazing angles (paving, roads and walls running away from the camera stay sharp instead of
+    // smearing into a blur): as much as the card has, up to the quality's own cap
+    R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso || 4);
     r.outputEncoding = T.sRGBEncoding;
     r.toneMapping = T.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.0;
@@ -47,11 +50,32 @@
     }
     R.scene.add(sun); R.scene.add(sun.target);
     R.hemi = new T.HemisphereLight(0xbfd8ff, 0x8a7a62, 0.55);
+    R.rimU = { value: new T.Color(0.2, 0.24, 0.3) };   // the sheen on cloth and hair (chars.js), set with the sky
     R.scene.add(R.hemi);
     R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);
+    patchFog();
+    if (R.q.shadow) patchShadowEdge();
     buildSky();
     R.pmrem = new T.PMREMGenerator(r);
     if (R.q.post) buildPost();
+    else {
+      // Low has no post stack, so it used the renderer's plain ACES curve and came out paler and flatter than the
+      // other presets. The same curve and grade as the composite pass (averaged over the times of day) now run as
+      // the renderer's custom tone mapping, inside each material: a few sums a pixel, no extra pass.
+      var tm = [
+        'vec3 CustomToneMapping( vec3 color ) {',
+        '\tvec3 x = color * toneMappingExposure * 0.9;',   // a little under the composite's 0.99: with no shadows on Low everything is in full sun
+        '\tvec3 c = clamp( ( x * ( 2.51 * x + 0.03 ) ) / ( x * ( 2.43 * x + 0.59 ) + 0.14 ), 0.0, 1.0 );',
+        '\tfloat l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
+        '\tc = mix( vec3( l ), c, 1.13 );',
+        '\tc += vec3( 0.06, 0.027, -0.018 ) * smoothstep( 0.35, 1.0, l );',
+        '\tc += vec3( -0.02, 0.0025, 0.05 ) * ( 1.0 - smoothstep( 0.0, 0.4, l ) ) * 0.5;',
+        '\tc = clamp( ( c - 0.5 ) * 1.06 + 0.5, 0.0, 1.0 ); c = mix( c, c * c * ( 3.0 - 2.0 * c ), 0.18 );',
+        '\treturn c + 0.015 * ( 1.0 - c );',
+        '}'].join('\n');
+      var tp = T.ShaderChunk.tonemapping_pars_fragment, ti = tp.indexOf('vec3 CustomToneMapping'), te = ti >= 0 ? tp.indexOf('}', ti) : -1;
+      if (te > 0) { T.ShaderChunk.tonemapping_pars_fragment = tp.slice(0, ti) + tm + tp.slice(te + 1); r.toneMapping = T.CustomToneMapping; }
+    }
     R.resize();
     window.addEventListener('resize', R.resize);
   };
@@ -69,18 +93,91 @@
     if (R.post) R.post.size();
   };
 
+  // ------------------------------------------------------------------ haze that takes the colour of the sky behind it
+  // three's fog is one flat colour, so far hills went a single beige or blue whatever stood behind them. Here the
+  // built-in fog chunks are replaced once, before any material compiles: the haze thins with height (so hilltops
+  // stay clear above a hazy sea), and its colour is the sky's own gradient and sun glow in the direction looked
+  // along, run through the same tone mapping and output conversion as the sky dome, so distant land fades into
+  // exactly the sky that is behind it. Every material that has fog gets it (the built-in ones, the town, the land,
+  // the sea); the numbers live in one shared array (R.fogU) that R.setAtmos fills.
+  //   uSkyFog[0] zenith, [1] horizon, [2] sun colour x haze, [3] direction to the sun,
+  //   [4] (unused, 1 / scale height in m, height in m where the density is the preset's)
+  function patchFog() {
+    var SC = T.ShaderChunk;
+    R.fogU = { value: new Float32Array(15) };
+    SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
+    SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
+    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n\tuniform vec3 uSkyFog[5];\n\tuniform float fogDensity;\n#endif\n#define fogDepth vFogDepth\n';
+    SC.fog_fragment = [
+      '#ifdef USE_FOG',
+      '\tvec3 fDir = normalize( vFogDir );',
+      '\tfloat fDy = vFogDir.y * uSkyFog[4].y;',
+      '\tfloat fK = abs( fDy ) > 0.002 ? ( 1.0 - exp( - fDy ) ) / fDy : 1.0;',
+      '\tfloat fTau = fogDensity * length( vFogDir ) * min( 1.6, exp( ( uSkyFog[4].z - cameraPosition.y ) * uSkyFog[4].y ) ) * fK;',
+      '\tfloat fogFactor = 1.0 - exp( - fTau );',
+      '\tvec3 fCol = mix( uSkyFog[0], uSkyFog[1], pow( 1.0 - clamp( fDir.y, 0.0, 1.0 ), 4.0 ) );',
+      '\tfCol += uSkyFog[2] * ( pow( max( dot( fDir, uSkyFog[3] ), 0.0 ), 6.0 ) * 0.28 );',
+      '\t#if defined( TONE_MAPPING )',
+      '\t\tfCol = toneMapping( fCol );',
+      '\t#endif',
+      '\tfCol = linearToOutputTexel( vec4( fCol, 1.0 ) ).rgb;',
+      '\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fCol, fogFactor );',
+      '#endif'
+    ].join('\n');
+    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) T.ShaderLib[k].uniforms.uSkyFog = R.fogU;
+    T.UniformsLib.fog.uSkyFog = R.fogU;
+  }
+
+  // The sun's shadow map only covers a square round the player (34 m each way), and at its edge shadows simply
+  // stopped: walking across a square, a hard line of shadow travelled with you. Each of three's shadow lookups now
+  // fades its shadow out over the last fifth of the map instead.
+  function patchShadowEdge() {
+    var c = T.ShaderChunk.shadowmap_pars_fragment, key = 'float getShadow(', ret = 'return mix( 1.0, shadow, shadowIntensity );', out = '', i = 0, j, n = 0;
+    while ((j = c.indexOf(key, i)) >= 0) {
+      var r = c.indexOf(ret, j); if (r < 0) break;
+      out += c.slice(i, r) + '{ vec2 sfe = abs( shadowCoord.xy - 0.5 ) * 2.0; shadow = mix( shadow, 1.0, smoothstep( 0.78, 1.0, max( sfe.x, sfe.y ) ) ); } ' + ret;
+      i = r + ret.length; n++;
+    }
+    if (n) T.ShaderChunk.shadowmap_pars_fragment = out + c.slice(i);
+  }
+
   // ------------------------------------------------------------------ sky (one GLSL function shared with the sea)
+  // skyBase: the gradient and the glow round the sun (also what the haze uses); skyCol adds the sun's disc and the
+  // ground below the horizon (the sea reflects this one). The dome draws skyBase, then clouds, then the disc.
   R.SKY_GLSL = [
     'uniform vec3 uSunDir; uniform vec3 uZenith; uniform vec3 uHorizon; uniform vec3 uSunCol; uniform vec3 uGround; uniform float uHaze;',
-    'vec3 skyCol(vec3 d){',
-    '  float y = d.y;',
-    '  float h = pow(1.0 - clamp(y, 0.0, 1.0), 4.0);',
+    'vec3 skyBase(vec3 d){',
+    '  float h = pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0);',
     '  vec3 c = mix(uZenith, uHorizon, h);',
     '  float sd = max(dot(d, uSunDir), 0.0);',
     '  c += uSunCol * (pow(sd, 6.0) * 0.28 * uHaze + pow(sd, 64.0) * 0.6);',   // Mie glow round the sun
-    '  c += uSunCol * smoothstep(0.9993, 0.99965, sd) * 14.0;',               // the disc (HDR, blooms)
-    '  c = mix(c, uGround, smoothstep(0.0, -0.08, y));',
     '  return c;',
+    '}',
+    'vec3 skyDisc(vec3 d){ return uSunCol * smoothstep(0.9993, 0.99965, max(dot(d, uSunDir), 0.0)) * 14.0; }',   // HDR: blooms
+    'vec3 skyCol(vec3 d){ return mix(skyBase(d) + skyDisc(d), uGround, smoothstep(-0.02, -0.3, d.y)); }'
+  ].join('\n');
+  // clouds: one flat layer of noise seen from below, thickest where two octave sums agree, lit on the side that
+  // faces the sun and grey underneath, drifting slowly; they sink into the haze toward the horizon
+  var CLOUD_GLSL = [
+    'uniform float uCloudT; uniform vec4 uCloud; uniform vec3 uCloudLit; uniform vec3 uCloudDark; uniform float uDisc;',
+    'float cH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+    'float cN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(cH(i), cH(i+vec2(1.,0.)), f.x), mix(cH(i+vec2(0.,1.)), cH(i+vec2(1.,1.)), f.x), f.y); }',
+    'float cF(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < CLOUD_OCT; i++) { s += a * cN(p); p = p * 2.07 + vec2(13.7, 5.3); a *= 0.5; } return s; }',
+    'vec4 skyClouds(vec3 d){',   // rgb: cloud colour, a: how much of the sky it hides
+    '  if (d.y <= 0.004 || uCloud.w <= 0.0) return vec4(0.0);',
+    '  vec2 uv = d.xz / (d.y + 0.11) * uCloud.z; vec2 w = vec2(uCloudT * 0.0035, uCloudT * 0.0012);',
+    '  float base = cF(uv * 0.6 + w);',
+    '  float det = cF(uv * 2.3 + w * 2.2 + base);',
+    '  float m = smoothstep(uCloud.x, uCloud.x + uCloud.y, base * 0.75 + det * 0.32);',
+    '  if (m <= 0.001) return vec4(0.0);',
+    '  vec2 sdir = normalize(uSunDir.xz + vec2(1e-4));',
+    '  float toward = cF((uv + sdir * 0.2) * 0.6 + w);',
+    '  float shade = clamp((base - toward) * 3.2 + 0.6, 0.0, 1.0);',
+    '  float sd = max(dot(d, uSunDir), 0.0);',
+    '  vec3 cc = mix(uCloudDark, uCloudLit, shade * (0.5 + 0.5 * m));',
+    '  cc += uSunCol * pow(sd, 12.0) * 0.8 * (1.0 - m * 0.5);',
+    '  float hz = pow(1.0 - clamp(d.y, 0.0, 1.0), 5.0);',
+    '  return vec4(cc, m * uCloud.w * (1.0 - hz * 0.9));',
     '}'
   ].join('\n');
 
@@ -89,10 +186,13 @@
       uSunDir: { value: R.sunDir.clone() }, uZenith: { value: new T.Color() }, uHorizon: { value: new T.Color() },
       uSunCol: { value: new T.Color() }, uGround: { value: new T.Color() }, uHaze: { value: 1 }
     };
+    // the dome's own extras: clouds, and how bright the sun's disc is (dimmed in the copy that makes the reflection map)
+    R.cloudU = { uCloudT: { value: 0 }, uCloud: { value: new T.Vector4(0.5, 0.3, 1, 1) }, uCloudLit: { value: new T.Color() }, uCloudDark: { value: new T.Color() }, uDisc: { value: 1 } };
+    var u = {}; for (var k in R.skyU) u[k] = R.skyU[k]; for (k in R.cloudU) u[k] = R.cloudU[k];
     var mat = new T.ShaderMaterial({
-      uniforms: R.skyU, side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
+      uniforms: u, side: T.BackSide, depthWrite: false, fog: false, toneMapped: true, defines: { CLOUD_OCT: R.qname === 'low' ? 3 : 5 },
       vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w*0.99999; }',
-      fragmentShader: R.SKY_GLSL + '\nvarying vec3 vD;\nvoid main(){ gl_FragColor = vec4(skyCol(normalize(vD)), 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
+      fragmentShader: R.SKY_GLSL + '\n' + CLOUD_GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec4 cl = skyClouds(d);\n vec3 c = mix(skyBase(d), cl.rgb, cl.a) + skyDisc(d) * uDisc * (1.0 - cl.a);\n c = mix(c, uGround, smoothstep(-0.02, -0.3, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
     });
     var g = new T.SphereGeometry(1, 32, 16);
     R.sky = new T.Mesh(g, mat);
@@ -100,18 +200,24 @@
     R.scene.add(R.sky);
   }
 
-  // atmosphere presets: colours authored in sRGB
+  // atmosphere presets: colours authored in sRGB. fogD: haze per metre at sea level (a level sight line of
+  // 1 / fogD metres loses 63 %); fogH: the height in metres over which the haze thins to 37 %. cloud: cov (lower =
+  // more sky covered), soft (edge softness), scale (smaller = bigger clouds), k (opacity), lit / dark (sunlit and
+  // shaded sides; lit may go above white, it is HDR)
   R.ATMOS = {
-    afternoon: { sun: [0.55, 0.42, 0.62], sunCol: '#fff0d6', sunI: 2.6, zenith: '#3f7fd1', horizon: '#cfe0ee', ground: '#6d7b86',
-      hemiSky: '#d2e0f5', hemiGround: '#b89b78', hemiI: 0.95, fog: '#c3d3e2', fogD: 0.0017, haze: 1, exposure: 0.82,
+    afternoon: { sun: [0.55, 0.42, 0.62], sunCol: '#fff0d6', sunI: 2.6, zenith: '#2f6fc9', horizon: '#c4dcf0', ground: '#6d7b86',
+      hemiSky: '#d2e0f5', hemiGround: '#b89b78', hemiI: 0.95, fog: '#c3d3e2', fogD: 0.00046, fogH: 200, haze: 1, exposure: 0.82,
+      cloud: { cov: 0.55, soft: 0.2, scale: 0.9, k: 0.96, lit: [1.5, 1.46, 1.38], dark: [0.5, 0.57, 0.7] },
       grade: { sat: 1.14, warm: 0.04, cool: 0.04, lift: 0.008, contrast: 1.08 } },
     golden: { sun: [-0.62, 0.2, 0.56], sunCol: '#ffc98e', sunI: 2.5, zenith: '#4a78bf', horizon: '#f3d2ad', ground: '#6b6058',
-      hemiSky: '#d6dbe8', hemiGround: '#c29a72', hemiI: 0.95, fog: '#e9cfb2', fogD: 0.0022, haze: 1.5, exposure: 1.02,
+      hemiSky: '#d6dbe8', hemiGround: '#c29a72', hemiI: 0.95, fog: '#e9cfb2', fogD: 0.0006, fogH: 180, haze: 1.5, exposure: 1.02,
+      cloud: { cov: 0.55, soft: 0.24, scale: 0.75, k: 0.9, lit: [1.5, 1.14, 0.78], dark: [0.5, 0.46, 0.55] },
       grade: { sat: 1.12, warm: 0.08, cool: 0.05, lift: 0.015, contrast: 1.06 } },
     // dusk: the sun is just above the sea in the west, most of the town is in the hills' shadow, so the sky does the
     // lighting: a strong lavender-to-peach fill from above, warm bounce from below, lamps and windows carry the rest
     dusk: { sun: [-0.74, 0.17, 0.44], sunCol: '#ffb27c', sunI: 2.3, zenith: '#34508f', horizon: '#f4ad82', ground: '#5a4c52',
-      hemiSky: '#c3c0e6', hemiGround: '#b98a66', hemiI: 1.75, fog: '#c7a9a2', fogD: 0.0019, haze: 2, exposure: 1.42,
+      hemiSky: '#c3c0e6', hemiGround: '#b98a66', hemiI: 1.75, fog: '#c7a9a2', fogD: 0.00058, fogH: 180, haze: 2, exposure: 1.42,
+      cloud: { cov: 0.47, soft: 0.3, scale: 0.6, k: 0.9, lit: [1.25, 0.66, 0.46], dark: [0.2, 0.19, 0.3] },
       grade: { sat: 1.12, warm: 0.07, cool: 0.07, lift: 0.022, contrast: 1.04 } }
   };
 
@@ -122,18 +228,32 @@
     u.uSunDir.value.copy(R.sunDir);
     u.uZenith.value.copy(RP.col(a.zenith)); u.uHorizon.value.copy(RP.col(a.horizon));
     u.uSunCol.value.copy(RP.col(a.sunCol)); u.uGround.value.copy(RP.col(a.ground)); u.uHaze.value = a.haze;
+    var cu = R.cloudU, cl = a.cloud || { cov: 2, soft: 0.2, scale: 1, k: 0, lit: [1, 1, 1], dark: [0.5, 0.5, 0.5] };
+    cu.uCloud.value.set(cl.cov, cl.soft, cl.scale, cl.k); cu.uCloudLit.value.setRGB(cl.lit[0], cl.lit[1], cl.lit[2]); cu.uCloudDark.value.setRGB(cl.dark[0], cl.dark[1], cl.dark[2]);
     R.sun.color.copy(RP.col(a.sunCol)); R.sun.intensity = a.sunI;
     R.hemi.color.copy(RP.col(a.hemiSky)); R.hemi.groundColor.copy(RP.col(a.hemiGround)); R.hemi.intensity = a.hemiI;
     R.fog.color.copy(RP.col(a.fog)); R.fog.density = a.fogD;
+    R.rimU.value.copy(R.hemi.color).multiplyScalar(a.hemiI * 0.34);
+    // the haze's colours: the sky's own (see patchFog)
+    var f = R.fogU.value, z = u.uZenith.value, hz = u.uHorizon.value, sc = u.uSunCol.value;
+    f[0] = z.r; f[1] = z.g; f[2] = z.b; f[3] = hz.r; f[4] = hz.g; f[5] = hz.b;
+    f[6] = sc.r * a.haze; f[7] = sc.g * a.haze; f[8] = sc.b * a.haze;
+    f[9] = R.sunDir.x; f[10] = R.sunDir.y; f[11] = R.sunDir.z;
+    f[12] = 0; f[13] = 1 / (a.fogH || 180); f[14] = 0;
     R.renderer.toneMappingExposure = a.exposure;
     if (R.post) R.post.setGrade(a.grade, a.exposure);
-    // environment map from the sky alone (reflections on glass, sea, metal, wet stone)
+    // environment map from the sky alone (reflections on glass, sea, metal, wet stone); the sun's disc is dimmed in
+    // it, or every window and car roof that mirrors it turns into a white bloom
     var envScene = new T.Scene();
-    var sky2 = new T.Mesh(R.sky.geometry, R.sky.material.clone()); sky2.material.uniforms = R.skyU; sky2.scale.setScalar(100);
+    var em = R.sky.material.clone(), eu = {}, k;
+    for (k in R.skyU) eu[k] = R.skyU[k]; for (k in R.cloudU) eu[k] = R.cloudU[k];
+    eu.uDisc = { value: 0.1 }; em.uniforms = eu;
+    var sky2 = new T.Mesh(R.sky.geometry, em); sky2.scale.setScalar(100);
     // the sky material tone maps for the screen; the env map wants linear HDR, which a render target gives (r187 skips tone mapping off-screen)
     envScene.add(sky2);
     if (R.envRT) R.envRT.dispose();
     R.envRT = R.pmrem.fromScene(envScene, 0.02);
+    em.dispose();
     R.scene.environment = R.envRT.texture;
     if (RP.Sea) RP.Sea.atmos();
   };
@@ -180,9 +300,9 @@
     for (i = 0; i < 3; i++) P.ups.push(new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false }));
     P.bright = fsMat([
       'uniform sampler2D tSrc; uniform vec2 uTexel; uniform float uThresh; varying vec2 vUv;',
-      'vec3 s(vec2 o){ vec3 c = texture2D(tSrc, vUv + o*uTexel).rgb; float l = max(c.r, max(c.g, c.b)); return c * smoothstep(uThresh, uThresh*1.8, l); }',
-      'void main(){ vec3 c = s(vec2(-1.,-1.)) + s(vec2(1.,-1.)) + s(vec2(-1.,1.)) + s(vec2(1.,1.)); gl_FragColor = vec4(min(c*0.25, vec3(40.0)), 1.0); }'
-    ].join('\n'), { tSrc: { value: null }, uTexel: { value: new T.Vector2() }, uThresh: { value: 1.6 } });
+      'vec3 s(vec2 o){ vec3 c = texture2D(tSrc, vUv + o*uTexel).rgb; float l = max(c.r, max(c.g, c.b)); return c * smoothstep(uThresh, uThresh*1.9, l) / (1.0 + l / (uThresh*3.0)); }',   // a lone very bright texel (a glint) counts for less
+      'void main(){ vec3 c = s(vec2(-1.,-1.)) + s(vec2(1.,-1.)) + s(vec2(-1.,1.)) + s(vec2(1.,1.)); gl_FragColor = vec4(min(c*0.25, vec3(uThresh*4.0)), 1.0); }'
+    ].join('\n'), { tSrc: { value: null }, uTexel: { value: new T.Vector2() }, uThresh: { value: 3.4 } });
     P.down = fsMat([
       'uniform sampler2D tSrc; uniform vec2 uTexel; varying vec2 vUv;',
       'void main(){ vec3 c = texture2D(tSrc, vUv).rgb*4.0;',
@@ -224,12 +344,34 @@
     }
     P.comp = fsMat([
       'uniform sampler2D tScene; uniform sampler2D tBloom; uniform sampler2D tAO; uniform float uAO; uniform vec2 uTexel;',
-      'uniform vec2 uPx; uniform float uSharp; uniform float uGrain; uniform float uExposure; uniform float uSat; uniform float uWarm; uniform float uCool; uniform float uLift; uniform float uContrast; uniform float uBloom; uniform float uTime; uniform float uVig; uniform vec3 uFlash;',
+      'uniform vec2 uPx; uniform float uAA; uniform float uSharp; uniform float uGrain; uniform float uExposure; uniform float uSat; uniform float uWarm; uniform float uCool; uniform float uLift; uniform float uContrast; uniform float uBloom; uniform float uTime; uniform float uVig; uniform vec3 uFlash;',
       'varying vec2 vUv;',
       'vec3 aces(vec3 x){ x *= 0.6; return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }',
       'vec3 toSRGB(vec3 c){ return mix(c*12.92, 1.055*pow(c, vec3(1.0/2.4)) - 0.055, step(0.0031308, c)); }',
+      // edge smoothing (FXAA): the scene is drawn into a target, where the canvas's own antialiasing does not reach, so
+      // on Medium every roof line, railing and lamp post was stair-stepped; on High it also smooths what multisampling
+      // cannot (cut-out leaves and railings, glints). HDR samples are blended through a reversible curve so one very
+      // bright texel does not swamp its neighbours.
+      'vec3 aaT(vec3 c){ return c / (1.0 + max(c.r, max(c.g, c.b))); }',
+      'vec3 aaI(vec3 c){ return c / max(1.0 - max(c.r, max(c.g, c.b)), 1e-4); }',
+      'float aaL(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }',
+      'vec3 sceneAA(vec2 uv){',
+      '  vec3 raw = texture2D(tScene, uv).rgb; if (uAA < 0.5) return raw;',
+      '  vec3 m = aaT(raw), nw = aaT(texture2D(tScene, uv + vec2(-1., -1.) * uPx).rgb), ne = aaT(texture2D(tScene, uv + vec2(1., -1.) * uPx).rgb);',
+      '  vec3 sw = aaT(texture2D(tScene, uv + vec2(-1., 1.) * uPx).rgb), se = aaT(texture2D(tScene, uv + vec2(1., 1.) * uPx).rgb);',
+      '  float lM = aaL(m), lNW = aaL(nw), lNE = aaL(ne), lSW = aaL(sw), lSE = aaL(se);',
+      '  float lMin = min(lM, min(min(lNW, lNE), min(lSW, lSE))), lMax = max(lM, max(max(lNW, lNE), max(lSW, lSE)));',
+      '  if (lMax - lMin < max(0.02, lMax * 0.11)) return raw;',
+      '  vec2 dir = vec2(-((lNW + lNE) - (lSW + lSE)), (lNW + lSW) - (lNE + lSE));',
+      '  float red = max((lNW + lNE + lSW + lSE) * 0.03125, 0.0078);',
+      '  dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + red), -8.0, 8.0) * uPx;',
+      '  vec3 a = 0.5 * (aaT(texture2D(tScene, uv + dir * (1.0 / 3.0 - 0.5)).rgb) + aaT(texture2D(tScene, uv + dir * (2.0 / 3.0 - 0.5)).rgb));',
+      '  vec3 b = a * 0.5 + 0.25 * (aaT(texture2D(tScene, uv - dir * 0.5).rgb) + aaT(texture2D(tScene, uv + dir * 0.5).rgb));',
+      '  float lB = aaL(b);',
+      '  return aaI((lB < lMin || lB > lMax) ? a : b);',
+      '}',
       'void main(){',
-      '  vec3 c = texture2D(tScene, vUv).rgb;',
+      '  vec3 c = sceneAA(vUv);',
       // unsharp mask on flat-ish areas only (edges already have contrast), before anything else touches the colour
       '  { vec3 bl = (texture2D(tScene, vUv + vec2(uPx.x, 0.)).rgb + texture2D(tScene, vUv - vec2(uPx.x, 0.)).rgb + texture2D(tScene, vUv + vec2(0., uPx.y)).rgb + texture2D(tScene, vUv - vec2(0., uPx.y)).rgb) * 0.25;',
       '    vec3 dd = c - bl; float ct = length(dd); c += dd * uSharp * (1.0 - smoothstep(0.05, 0.3, ct)); c = max(c, 0.0); }',
@@ -251,7 +393,7 @@
     ].join('\n'), {
       tScene: { value: null }, tBloom: { value: null }, tAO: { value: null }, uAO: { value: 0 }, uTexel: { value: new T.Vector2() },
       uExposure: { value: 1 }, uSat: { value: 1 }, uWarm: { value: 0 }, uCool: { value: 0 }, uLift: { value: 0 }, uContrast: { value: 1 },
-      uBloom: { value: 0.4 }, uPx: { value: new T.Vector2(1 / 1280, 1 / 720) }, uSharp: { value: 0.28 }, uGrain: { value: 0.022 }, uTime: { value: 0 }, uVig: { value: 0.35 }, uFlash: { value: new T.Vector3() }
+      uBloom: { value: 0.3 }, uPx: { value: new T.Vector2(1 / 1280, 1 / 720) }, uAA: { value: 1 }, uSharp: { value: 0.28 }, uGrain: { value: 0.022 }, uTime: { value: 0 }, uVig: { value: 0.35 }, uFlash: { value: new T.Vector3() }
     });
     P.size = function () {
       var r = R.renderer, v = r.getDrawingBufferSize(new T.Vector2()), w = Math.max(4, v.x), h = Math.max(4, v.y);
@@ -260,19 +402,29 @@
       for (var i = 0; i < P.levels.length; i++) { lw = Math.max(2, lw >> 1); lh = Math.max(2, lh >> 1); P.levels[i].setSize(lw, lh); if (i < 3) P.ups[i].setSize(lw, lh); }
       if (P.aoRT) P.aoRT.setSize(Math.max(4, w >> 1), Math.max(4, h >> 1));
       P.w = w; P.h = h; P.comp.uniforms.uPx.value.set(1 / w, 1 / h);
+      // drawn below the screen's own resolution (a high-density screen, or ../autores.js stepping down on a slow
+      // laptop) the picture is stretched up and goes soft: sharpen more the further below it is
+      var css = (R.renderer.domElement.clientWidth || w) * (window.devicePixelRatio || 1), sc = Math.min(1, w / Math.max(1, css));
+      P.comp.uniforms.uSharp.value = 0.28 + (1 - sc) * 0.6;
     };
     P.setGrade = function (g, exp) {
       var u = P.comp.uniforms; u.uSat.value = g.sat; u.uWarm.value = g.warm; u.uCool.value = g.cool; u.uLift.value = g.lift; u.uContrast.value = g.contrast; u.uExposure.value = exp;
+      P.bright.uniforms.uThresh.value = 3.3 / exp;   // only what is brighter than a sunlit white wall blooms: lamps, the sun, glints, fire
     };
     P.pass = function (mat, target) { P.quad.material = mat; R.renderer.setRenderTarget(target); R.renderer.render(P.scene, P.cam); };
   }
 
   R.flash = new T.Vector3();   // additive screen flash (explosions), decays in draw
+  var _bs = new T.Vector2();
   R.draw = function (dt) {
     var r = R.renderer, P = R.post;
     r.info.reset();
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
+    if (R.cloudU) R.cloudU.uCloudT.value += dt;
+    // ../autores.js lowers the canvas's resolution when frames drop: the post stack's targets have to follow it, or
+    // the scene (the expensive part) would still be drawn at full size
+    if (P) { var bs = r.getDrawingBufferSize(_bs); if (Math.max(4, bs.x) !== P.w || Math.max(4, bs.y) !== P.h) P.size(); }
     if (!P) {
       r.setRenderTarget(null);
       r.render(R.scene, R.camera);
@@ -321,7 +473,7 @@
   function canvas(n) { var c = document.createElement('canvas'); c.width = c.height = n; return c; }
   function tex(c, srgb) {
     var t = new T.CanvasTexture(c);
-    t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4;
+    t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = R.aniso || 4;
     if (srgb) t.encoding = T.sRGBEncoding;
     t.needsUpdate = true; return t;
   }
@@ -472,7 +624,10 @@
       // the clump's normals point out from its centre (build.js): use them as they are on both sides of each card, so
       // a crown shades like a round mass instead of a set of flat panels (one of them always facing away, black)
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize(vNormal);');
+      // leaves within about a metre of the camera dissolve (dithered), so a camera backed into a bush or a tree's
+      // crown sees past it instead of through a screen of giant leaf cards
+      sh.fragmentShader = sh.fragmentShader.replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\n { float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); if (ign > smoothstep(0.4, 1.3, length(vViewPosition))) discard; }');
     };
-    RP.mat.leaves.customProgramCacheKey = function () { return 'leaves2'; };
+    RP.mat.leaves.customProgramCacheKey = function () { return 'leaves3'; };
   };
 })();

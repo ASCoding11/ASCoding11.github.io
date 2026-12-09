@@ -6,11 +6,18 @@
   const MO = window.MO, P = MO.phys = {};
   const CELL = 4, HALF = 104, GN = Math.ceil(HALF * 2 / CELL);
   let boxes = [], grid = [];
-  P.reset = () => { boxes = P.boxes = []; grid = new Array(GN * GN); P.nav = null; };
+  P.reset = () => { boxes = P.boxes = []; grid = new Array(GN * GN); P.nav = null; P.via = null; };
   const ci = (v) => MO.clamp(Math.floor((v + HALF) / CELL), 0, GN - 1);
   P.add = (list) => { for (const b of list) { b.id = boxes.length; boxes.push(b);
     for (let j = ci(b.minZ); j <= ci(b.maxZ); j++) for (let i = ci(b.minX); i <= ci(b.maxX); i++) (grid[j * GN + i] = grid[j * GN + i] || []).push(b); } };
   P.remove = (b) => { b.dead = true; };
+  /* a box that moves (a tank's hull): out of the grid cells it covered, new bounds, into the cells it covers now. It keeps
+     its id, so a vehicle carries its colliders along without leaving a trail of dead boxes in the cells behind it */
+  P.moveBox = (b, minX, maxX, minZ, maxZ) => {
+    for (let j = ci(b.minZ); j <= ci(b.maxZ); j++) for (let i = ci(b.minX); i <= ci(b.maxX); i++) { const L = grid[j * GN + i]; if (!L) continue; const k = L.indexOf(b); if (k >= 0) L.splice(k, 1); }
+    b.minX = minX; b.maxX = maxX; b.minZ = minZ; b.maxZ = maxZ;
+    for (let j = ci(minZ); j <= ci(maxZ); j++) for (let i = ci(minX); i <= ci(maxX); i++) (grid[j * GN + i] = grid[j * GN + i] || []).push(b);
+  };
 
   /* slide a standing cylinder (feet at y, radius r, height h) to x,z; returns the corrected position in out */
   P.move = (out, x, y, z, r, h) => {
@@ -31,17 +38,17 @@
     out.x = MO.clamp(x, -HALF + 2, HALF - 2); out.z = MO.clamp(z, -HALF + 2, HALF - 2); return out;
   };
   /* the highest surface under a point that a body with feet at y could stand on */
-  P.floor = (x, y, z, r) => {
+  P.floor = (x, y, z, r) => {      // (every grid cell the circle touches: until December 2026 only the centre's, so a step that began on a cell line could not be stepped onto)
     let top = 0; r = r || 0.2;
-    const L = grid[ci(z) * GN + ci(x)]; if (!L) return 0;
-    for (let k = 0; k < L.length; k++) { const b = L[k]; if (b.dead) continue;
-      if (x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r && b.maxY <= y + 0.45 && b.maxY > top) top = b.maxY; }
+    for (let j = ci(z - r); j <= ci(z + r); j++) for (let i = ci(x - r); i <= ci(x + r); i++) { const L = grid[j * GN + i]; if (!L) continue;
+      for (let k = 0; k < L.length; k++) { const b = L[k]; if (b.dead) continue;
+        if (x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r && b.maxY <= y + 0.45 && b.maxY > top) top = b.maxY; } }
     return top;
   };
   /* is there headroom to stand (height h) at x, y, z */
   P.blocked = (x, y, z, r, h) => {
-    const L = grid[ci(z) * GN + ci(x)]; if (!L) return false;
-    for (let k = 0; k < L.length; k++) { const b = L[k]; if (!b.dead && x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r && b.minY < y + h && b.maxY > y + 0.45) return true; }
+    for (let j = ci(z - r); j <= ci(z + r); j++) for (let i = ci(x - r); i <= ci(x + r); i++) { const L = grid[j * GN + i]; if (!L) continue;
+      for (let k = 0; k < L.length; k++) { const b = L[k]; if (!b.dead && x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r && b.minY < y + h && b.maxY > y + 0.45) return true; } }
     return false;
   };
 
@@ -86,23 +93,49 @@
     for (const b of boxes) { if (b.maxY < 0.45 || b.minY > 1.7 || b.dead) continue; const r = 0.42;
       const i0 = Math.max(0, Math.floor((b.minX - r + NH) / NS)), i1 = Math.min(NN - 1, Math.floor((b.maxX + r + NH) / NS)), j0 = Math.max(0, Math.floor((b.minZ - r + NH) / NS)), j1 = Math.min(NN - 1, Math.floor((b.maxZ + r + NH) / NS));
       for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const cx = (i + 0.5) * NS - NH, cz = (j + 0.5) * NS - NH;
-        if (cx > b.minX - r && cx < b.maxX + r && cz > b.minZ - r && cz < b.maxZ + r) nav[j * NN + i] = 1; } }
+        if (cx > b.minX - r && cx < b.maxX + r && cz > b.minZ - r && cz < b.maxZ + r) nav[j * NN + i] = 1; }
+      /* A long wall no thicker than 0.16 m that runs along a whole-metre line sits between two rows of cell centres and
+         reaches neither, so the grid did not know it was there: mission 2's whole wire fence was like that, and soldiers
+         outside it ran at the wire to get in. Such a wall also blocks the row of cells under its own middle. */
+      const wx = b.maxX - b.minX, wz = b.maxZ - b.minZ;
+      if (wx + 2 * r < NS * 1.02 && wz >= NS) { const i = nc((b.minX + b.maxX) / 2); for (let j = j0; j <= j1; j++) { const cz = (j + 0.5) * NS - NH; if (cz > b.minZ - r && cz < b.maxZ + r) nav[j * NN + i] = 1; } }
+      if (wz + 2 * r < NS * 1.02 && wx >= NS) { const j = nc((b.minZ + b.maxZ) / 2); for (let i = i0; i <= i1; i++) { const cx = (i + 0.5) * NS - NH; if (cx > b.minX - r && cx < b.maxX + r) nav[j * NN + i] = 1; } } }
   };
   const nc = (v) => MO.clamp(Math.floor((v + NH) / NS), 0, NN - 1);
   P.walkable = (x, z) => P.nav && !P.nav[nc(z) * NN + nc(x)];
-  function nearestFree(i, j) { if (!P.nav[j * NN + i]) return j * NN + i;
-    for (let r = 1; r < 8; r++) for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { if (Math.max(Math.abs(di), Math.abs(dj)) !== r) continue; const a = i + di, b = j + dj; if (a >= 0 && b >= 0 && a < NN && b < NN && !P.nav[b * NN + a]) return b * NN + a; } return -1; }
+  /* the free cell to start or end a path from when (x, z) is in a blocked one (a man pressed against a wall): the one
+     nearest the real position in the first ring that has any, so a path never starts on the far side of a thin wall */
+  function nearestFree(i, j, x, z) { if (!P.nav[j * NN + i]) return j * NN + i;
+    for (let r = 1; r < 8; r++) { let best = -1, bd = 1e9;
+      for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { if (Math.max(Math.abs(di), Math.abs(dj)) !== r) continue; const a = i + di, b = j + dj;
+        if (a >= 0 && b >= 0 && a < NN && b < NN && !P.nav[b * NN + a]) { const d = Math.hypot((a + 0.5) * NS - NH - x, (b + 0.5) * NS - NH - z); if (d < bd) { bd = d; best = b * NN + a; } } }
+      if (best >= 0) return best; }
+    return -1; }
   function gridClear(x0, z0, x1, z1) { const d = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(d / 0.5); for (let k = 1; k < n; k++) { const t = k / n; if (P.nav[nc(z0 + (z1 - z0) * t) * NN + nc(x0 + (x1 - x0) * t)]) return false; } return true; }
   const gs = new Float32Array(NN * NN), came = new Int32Array(NN * NN), state = new Uint8Array(NN * NN);
-  /* path from a to b as [{x, z}, ...] (without the start), or null */
+  /* the open list: a binary heap kept in two fixed arrays (cost, cell), so a search makes no garbage. A soldier asks for a
+     path about once a second, and an array per entry used to add up to megabytes a second in a big fight. */
+  const HCAP = NN * NN * 2, hF = new Float32Array(HCAP), hN = new Int32Array(HCAP); let hLen = 0;
+  function push(n, f) { if (hLen >= HCAP) return; let c = hLen++; hF[c] = f; hN[c] = n;
+    while (c > 0) { const p = (c - 1) >> 1; if (hF[p] <= f) break; hF[c] = hF[p]; hN[c] = hN[p]; c = p; } hF[c] = f; hN[c] = n; }
+  function pop() { const top = hN[0]; hLen--; if (hLen > 0) { const f = hF[hLen], n = hN[hLen]; let c = 0;
+      for (;;) { const l = c * 2 + 1, r = l + 1; if (l >= hLen) break; const m = r < hLen && hF[r] < hF[l] ? r : l; if (hF[m] >= f) break; hF[c] = hF[m]; hN[c] = hN[m]; c = m; } hF[c] = f; hN[c] = n; }
+    return top; }
+  /* path from a to b as [{x, z}, ...] (without the start), or null. The search gives up after 9000 cells; when a
+     map has a long way round (a river with one bridge) the level names the crossing in P.via ([[x, z], ...]) and a
+     failed search is tried again in two halves through the nearest of those points. */
   P.path = (ax, az, bx, bz) => {
+    const p = search(ax, az, bx, bz); if (p || !P.via) return p;
+    const vs = P.via.slice().sort((u, v) => (Math.hypot(u[0] - ax, u[1] - az) + Math.hypot(u[0] - bx, u[1] - bz)) - (Math.hypot(v[0] - ax, v[1] - az) + Math.hypot(v[0] - bx, v[1] - bz)));
+    for (const v of vs) { const p1 = search(ax, az, v[0], v[1]); if (!p1) continue; const p2 = search(v[0], v[1], bx, bz); if (p2) return p1.concat(p2); }
+    return null;
+  };
+  function search(ax, az, bx, bz) {
     const nav = P.nav; if (!nav) return null;
-    const s = nearestFree(nc(ax), nc(az)), g = nearestFree(nc(bx), nc(bz)); if (s < 0 || g < 0) return null;
-    state.fill(0); const heap = [], gi = g % NN, gj = (g / NN) | 0;
-    const push = (n, f) => { heap.push([f, n]); let c = heap.length - 1; while (c > 0) { const p = (c - 1) >> 1; if (heap[p][0] <= heap[c][0]) break; const t = heap[p]; heap[p] = heap[c]; heap[c] = t; c = p; } };
-    const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let c = 0; for (;;) { const l = c * 2 + 1, r = l + 1; let m = c; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === c) break; const t = heap[m]; heap[m] = heap[c]; heap[c] = t; c = m; } } return top[1]; };
+    const s = nearestFree(nc(ax), nc(az), ax, az), g = nearestFree(nc(bx), nc(bz), bx, bz); if (s < 0 || g < 0) return null;
+    state.fill(0); hLen = 0; const gi = g % NN, gj = (g / NN) | 0;
     gs[s] = 0; came[s] = -1; state[s] = 1; push(s, 0); let found = false, steps = 0;
-    while (heap.length && steps++ < 9000) {
+    while (hLen && steps++ < 9000) {
       const n = pop(); if (state[n] === 2) continue; state[n] = 2; if (n === g) { found = true; break; }
       const i = n % NN, j = (n / NN) | 0;
       for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { if (!di && !dj) continue; const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= NN || b >= NN) continue; const m = b * NN + a;
@@ -115,6 +148,6 @@
     const out = []; let cx = ax, cz = az, k = 0;       // string pulling: jump to the farthest point with a clear straight line
     while (k < raw.length) { let far = k; for (let m = Math.min(raw.length - 1, k + 14); m > k; m--) if (gridClear(cx, cz, raw[m].x, raw[m].z)) { far = m; break; } out.push(raw[far]); cx = raw[far].x; cz = raw[far].z; k = far + 1; }
     return out;
-  };
+  }
   P.reset();
 })();

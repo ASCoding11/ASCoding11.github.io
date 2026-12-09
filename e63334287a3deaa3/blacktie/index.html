@@ -42,7 +42,10 @@ body{font-family:var(--f-ui);-webkit-font-smoothing:antialiased;user-select:none
 [hidden]{display:none!important}
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* moving through a menu with a gamepad: the focused control always shows its ring */
+.padnav button:focus,.padnav select:focus,.padnav input:focus,.padnav a.btn:focus{outline:2px solid var(--gold);outline-offset:3px}
+.mcard:focus-visible,.padnav .mcard:focus{border-color:var(--gold)}
 /* ---------- loading */
 #loading{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#2a3a5a,#0d1220 70%)}
 #loading .in{width:min(420px,86vw);text-align:center}
@@ -53,6 +56,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 /* ---------- screens */
 .screen{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));
   background:linear-gradient(90deg,rgba(10,15,28,.82),rgba(10,15,28,.35) 60%,rgba(10,15,28,.1))}
+/* the title lets the town show: dark only behind the words on the left */
+#title{background:linear-gradient(90deg,rgba(10,15,28,.74),rgba(10,15,28,.3) 34%,rgba(10,15,28,0) 62%)}
 .card{background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:26px 28px;max-width:560px;width:100%;max-height:100%;overflow:auto}
 .title{position:absolute;left:max(28px,env(safe-area-inset-left));bottom:12%;max-width:560px}
 .title h1{font:700 clamp(46px,8vw,88px)/.92 var(--f-title);margin:0;letter-spacing:.01em;text-shadow:0 2px 30px rgba(0,0,0,.5)}
@@ -87,22 +92,27 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 #resRows{margin-bottom:18px}
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 /* ---------- HUD */
-#hud{position:fixed;inset:0;pointer-events:none;z-index:10;font-family:var(--f-ui);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10;font-family:var(--f-ui);text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.4);zoom:var(--ui,1)}
 .fade{opacity:var(--fade);transition:opacity .2s}
 #cross{position:absolute;left:50%;top:50%;width:0;height:0;--gap:8px;opacity:0;transition:opacity .12s}
 #cross.on{opacity:1}
-#cross i{position:absolute;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.8)}
-#cross i:nth-child(1){width:2px;height:8px;left:-1px;top:calc(-1*var(--gap) - 8px)} #cross i:nth-child(2){width:2px;height:8px;left:-1px;top:var(--gap)}
-#cross i:nth-child(3){width:8px;height:2px;top:-1px;left:calc(-1*var(--gap) - 8px)} #cross i:nth-child(4){width:8px;height:2px;top:-1px;left:var(--gap)}
+#cross i{position:absolute;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 4px rgba(0,0,0,.45)}
+#cross i:nth-child(1){width:2px;height:9px;left:-1px;top:calc(-1*var(--gap) - 9px)} #cross i:nth-child(2){width:2px;height:9px;left:-1px;top:var(--gap)}
+#cross i:nth-child(3){width:9px;height:2px;top:-1px;left:calc(-1*var(--gap) - 9px)} #cross i:nth-child(4){width:9px;height:2px;top:-1px;left:var(--gap)}
 #cross i:nth-child(5){width:3px;height:3px;left:-1.5px;top:-1.5px;border-radius:50%}
 #cross.dot i:nth-child(-n+4){display:none}
 #cross.enemy i{background:var(--danger)}
 #cross.blocked i{background:#9a9a9a;opacity:.7} #cross.blocked i:nth-child(5){display:none}
 #cross.blocked::before{content:'\00d7';position:absolute;left:-5px;top:-10px;font:700 17px/1 sans-serif;color:var(--danger);text-shadow:0 0 2px rgba(0,0,0,.9)}
 #cross.lock i:nth-child(5){width:7px;height:7px;left:-3.5px;top:-3.5px;background:transparent;border:2px solid var(--danger);box-shadow:none}
-#hitmark{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;opacity:0}
-#hitmark.on{opacity:1} #hitmark::before,#hitmark::after{content:'';position:absolute;left:10px;top:-2px;width:2px;height:26px;background:#fff;transform:rotate(45deg)} #hitmark::after{transform:rotate(-45deg)}
-#hitmark.kill::before,#hitmark.kill::after{background:var(--danger)}
+#hitmark{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;opacity:0;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.85))}
+#hitmark.on{animation:hm .24s ease-out forwards} #hitmark.kill.on{animation:hm .34s ease-out forwards}
+@keyframes hm{0%{opacity:1;transform:scale(1.75)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+/* four short strokes round an open middle (so the target stays visible), each with a dark edge */
+#hitmark::before,#hitmark::after{content:'';position:absolute;left:10px;top:-3px;width:2px;height:28px;transform:rotate(45deg);
+  background:linear-gradient(#fff 0 32%,transparent 32% 68%,#fff 68%)} #hitmark::after{transform:rotate(-45deg)}
+#hitmark.head::before,#hitmark.head::after{background:linear-gradient(var(--gold) 0 32%,transparent 32% 68%,var(--gold) 68%)}
+#hitmark.kill::before,#hitmark.kill::after{background:linear-gradient(var(--danger) 0 32%,transparent 32% 68%,var(--danger) 68%)}
 .scoped #scope{display:block}
 #scope{display:none;position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0 min(36vh,36vw),rgba(0,0,0,.96) calc(min(36vh,36vw) + 2px))}
 #scope::before,#scope::after{content:'';position:absolute;left:50%;top:50%;background:rgba(0,0,0,.85)}
@@ -121,29 +131,49 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 #wName{font:600 14px var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
 #wAmmo{font:600 30px/1 var(--f-cond)} #wAmmo b{font-size:38px} #wAmmo em{font:600 13px var(--f-cond);color:var(--gold);font-style:normal;letter-spacing:.1em;text-transform:uppercase}
 #wThrow{font:500 12px var(--f-ui);color:var(--ink-dim);margin-top:2px}
-#alert{position:absolute;right:max(20px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;align-items:center;gap:6px;opacity:.5}
+#alert{position:absolute;right:max(20px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;align-items:center;gap:6px;opacity:.72}
 #alert.hot{opacity:1}
 #alert span{font:600 11px var(--f-cond);letter-spacing:.2em;margin-right:4px}
-#alert i{width:14px;height:14px;transform:rotate(45deg);border:2px solid rgba(255,255,255,.55);border-radius:2px}
+#alert i{width:14px;height:14px;transform:rotate(45deg);border:2px solid rgba(255,255,255,.7);border-radius:2px;background:rgba(10,15,28,.35);box-shadow:0 0 3px rgba(0,0,0,.5)}
 #alert i.on{background:var(--danger);border-color:#ffb3a8;box-shadow:0 0 10px rgba(224,74,60,.8);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.55}}
 #objective{position:absolute;left:max(20px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));max-width:min(440px,60vw);opacity:0;transition:opacity .4s}
 #objective.on{opacity:1}
-#objective b{display:block;font:700 22px/1.15 var(--f-title)} #objective span{display:block;font-size:13px;color:var(--ink-dim);margin-top:2px}
+#objective b{display:block;font:700 22px/1.15 var(--f-title)} #objective span{display:block;font-size:13px;color:rgba(246,241,231,.86);margin-top:2px}
+/* where the objective is: a gold diamond over it with the distance; off screen it waits at the screen's edge with a
+   pointer the way to go */
+#objMark{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .35s;--r:0deg}
+#objMark.on{opacity:.95} #objMark.on.dim{opacity:.35}
+#objMark i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;box-sizing:border-box;background:#f2c14e;border:2px solid #1c1a14;transform:rotate(45deg);box-shadow:0 1px 4px rgba(0,0,0,.6)}
+#objMark span{position:absolute;left:-40px;top:11px;width:80px;text-align:center;font:600 12px/1 var(--f-ui);letter-spacing:.04em;color:#f6f1e7}
+#objMark b{display:none;position:absolute;left:0;top:0;width:0;height:0;transform:rotate(var(--r))}
+#objMark b:after{content:'';position:absolute;left:13px;top:-6px;border:6px solid transparent;border-right:0;border-left:9px solid #f2c14e;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+#objMark.edge b{display:block}
 #prompt{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);font:600 15px var(--f-ui);background:rgba(10,15,28,.55);padding:6px 14px;border-radius:999px;opacity:0;transition:opacity .2s;white-space:nowrap}
 #prompt.on{opacity:1}
 #subs{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);text-align:center;font-size:15px;width:min(720px,90vw)}
-#subs div{margin-top:4px}
+#subs div{display:table;margin:4px auto 0;padding:3px 12px;border-radius:6px;background:rgba(10,15,28,.6)}
+#banner{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:min(600px,84vw);box-sizing:border-box;padding:14px 24px 16px;border-radius:12px;background:rgba(10,15,28,.72);box-shadow:0 6px 28px rgba(0,0,0,.35);text-align:center;opacity:0;transition:opacity .45s;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#banner.on{opacity:1}
+#banner small{display:block;font:600 13px var(--f-cond);letter-spacing:.22em;text-transform:uppercase;color:#f2c14e}
+#banner b{display:block;font:700 34px/1.1 var(--f-title);margin-top:4px}
+#banner span{display:block;font-size:16px;line-height:1.35;color:rgba(246,241,231,.92);margin-top:8px}
 #toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);font:600 16px var(--f-cond);letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .25s}
 #toast.on{opacity:1}
 #dmgDir{position:absolute;left:50%;top:50%}
 #dmgDir .arc{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;border-top:5px solid rgba(224,74,60,.85);animation:arcf .9s forwards}
 @keyframes arcf{to{opacity:0}}
-#aware{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:34px;height:20px;opacity:0;--k:0}
-#aware::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #fff;background:linear-gradient(to top,var(--warn) calc(var(--k)*100%),transparent 0)}
+/* a red edge to the view: a pulse when you are hit, and it stays (deeper as health falls) under 40 health */
+#hurt{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(150,16,16,.42) 82%,rgba(120,8,8,.7) 100%)}
+/* a guard noticing you: an eye on a ring round the middle of the screen, on the side the guard is on, filling as
+   they grow sure; the pointer outside it turns red just before they raise the alarm */
+#aware{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;--a:0deg;transform:rotate(var(--a))}
+#aware svg{position:absolute;left:-22px;top:-14px;overflow:visible;transform:translateY(-122px) rotate(calc(-1*var(--a)));filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}
+#aware b{position:absolute;left:-8px;top:-158px;border:8px solid transparent;border-top:0;border-bottom:10px solid var(--warn);filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}
+#aware.hot b{border-bottom-color:var(--danger)} #aware.hot path{stroke:#ffb3a8}
 #fps{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:50;font:12px monospace;background:rgba(0,0,0,.5);padding:2px 6px}
 /* ---------- weapon wheel */
-#wheel{position:fixed;left:50%;top:50%;width:min(560px,92vw,92vh);height:min(560px,92vw,92vh);transform:translate(-50%,-50%);z-index:20;display:none;pointer-events:auto}
+#wheel{zoom:var(--ui,1);position:fixed;left:50%;top:50%;width:min(560px,92vw,92vh);height:min(560px,92vw,92vh);transform:translate(-50%,-50%);z-index:20;display:none;pointer-events:auto}
 #wheel.on{display:block}
 #wheel::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(10,15,28,.75) 30%,rgba(10,15,28,.55) 70%,transparent 71%)}
 .wslot{position:absolute;left:50%;top:50%;width:26%;height:16%;margin:-8% 0 0 -13%;transform:rotate(var(--a)) translate(150%) rotate(calc(-1*var(--a)));
@@ -180,6 +210,7 @@ h2{font:700 30px/1.1 var(--f-title);margin:0 0 14px}
 #tPause{right:calc(30px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));width:48px;height:48px}
 body.touch #bl{left:auto;right:auto;top:calc(56px + env(safe-area-inset-top));bottom:auto;left:max(12px,env(safe-area-inset-left));width:120px}
 body.touch #minimap{width:120px;height:120px}
+body.touch #banner{top:17%;width:min(520px,60vw);padding:9px 16px 11px} body.touch #banner b{font-size:22px} body.touch #banner span{font-size:13px;margin-top:4px}
 body.touch #objective{top:max(10px,env(safe-area-inset-top));max-width:46vw} body.touch #objective b{font-size:17px} body.touch #objective span{display:none}
 body.touch #br{top:calc(70px + env(safe-area-inset-top));bottom:auto;right:max(14px,env(safe-area-inset-right))} body.touch #wAmmo{font-size:22px} body.touch #wAmmo b{font-size:26px}
 body.touch #alert{top:calc(12px + env(safe-area-inset-top));right:calc(220px + env(safe-area-inset-right))}
@@ -200,18 +231,20 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
 <body>
 <canvas id="view"></canvas>
 <div id="hud" hidden>
+  <div id="hurt"></div>
   <div id="scope"></div>
   <div id="cross"><i></i><i></i><i></i><i></i><i></i></div>
   <div id="hitmark"></div>
   <div id="dmgDir"></div>
-  <div id="aware"></div>
+  <div id="aware"><b></b><svg viewBox="0 0 44 28" width="44" height="28"><defs><linearGradient id="awG" x1="0" y1="1" x2="0" y2="0"><stop id="awS1" offset="0" stop-color="#e8c547"/><stop id="awS2" offset="0" stop-color="rgba(16,22,36,.6)"/></linearGradient></defs><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z" fill="url(#awG)" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="14" r="4.4" fill="#fff"/></svg></div>
   <div id="objective"></div>
+  <div id="objMark"><b></b><i></i><span></span></div>
   <div id="alert"><span>ALERT</span><i></i><i></i><i></i><i></i><i></i></div>
   <div id="bl"><canvas id="minimap" width="220" height="220"></canvas>
     <div class="bars fade"><div class="bar2"><i id="hpFill"></i></div><div class="bar2"><i id="arFill"></i></div></div>
     <div id="stamBox"><i id="stamina"></i></div><div id="stealthTag">STEALTH</div></div>
   <div id="br" class="fade"><div id="wName"></div><div id="wAmmo"></div><div id="wThrow"></div></div>
-  <div id="prompt"></div><div id="subs"></div><div id="toast"></div>
+  <div id="prompt"></div><div id="subs"></div><div id="toast"></div><div id="banner"><small></small><b></b><span></span></div>
 </div>
 <div id="wheel" data-no-ad-refresh></div>
 <div id="touch" hidden>
@@ -271,8 +304,9 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
   <h2>Settings</h2>
   <form id="setForm" class="set" onsubmit="return false">
     <label for="sQ">Graphics</label><select id="sQ" name="quality"><option value="low">Low (Chromebooks, phones)</option><option value="medium">Medium</option><option value="high">High</option></select>
+    <div class="note" id="qNote" hidden>The new graphics setting is applied when you press Done: the page reloads.</div>
     <label for="sT">Targeting</label><select id="sT" name="targeting"><option value="assistFull">Assisted Aim: Full</option><option value="assistPartial">Assisted Aim: Partial</option><option value="freeAssist">Free Aim: Assisted</option><option value="free">Free Aim</option></select>
-    <div class="note">Full locks on and follows; Partial snaps on when you aim, then lets go; Free Aim Assisted slows the crosshair over a target; Free Aim has no help. Flick the camera while locked to switch targets.</div>
+    <div class="note">Full locks on and follows; Partial snaps on when you aim, then lets go; Free Aim Assisted slows the crosshair over a target. All three also help when firing without aiming: shots near a guard go to him and the view drifts onto him. Free Aim has no help. Flick the camera while locked to switch targets.</div>
     <label for="sD">Difficulty</label><select id="sD" name="difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
     <label for="sS">Look sensitivity</label><input id="sS" type="range" name="sens" min="0.3" max="2.5" step="0.05">
     <label for="sF">Field of view</label><input id="sF" type="range" name="fov" min="-8" max="14" step="1">
@@ -280,6 +314,7 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
     <label for="sI">Invert look up/down</label><input id="sI" type="checkbox" name="invertY">
     <label for="sC">Camera shake</label><input id="sC" type="checkbox" name="camShake">
     <label for="sB">Blood effects</label><input id="sB" type="checkbox" name="blood">
+    <label for="sH">Vibration</label><input id="sH" type="checkbox" name="vibrate">
   </form>
   <div class="row" style="margin-top:16px"><button class="btn primary" id="setBack">Done</button></div>
 </div></div>
@@ -287,22 +322,26 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
 <div class="screen" id="controls" hidden><div class="card">
   <h2>Controls</h2>
   <div class="ctl">
-    <kbd>W A S D</kbd><span>Move (hold Alt or Z to walk)</span>
+    <kbd>W A S D</kbd><span>Move (hold Alt to walk)</span>
     <kbd>Mouse</kbd><span>Look (the camera turns freely; aiming turns you)</span>
     <kbd>Shift</kbd><span>Sprint (uses stamina; no aimed fire)</span>
     <kbd>Space</kbd><span>Jump · vault low walls · climb ledges · dodge in a fist fight · roll while aiming + moving</span>
     <kbd>Left Ctrl</kbd><span>Stealth: lower, slower, quieter; takedowns from behind unaware guards</span>
-    <kbd>Right mouse</kbd><span>Aim (over the shoulder; scope with the sniper rifle)</span>
+    <kbd>Right mouse or Z</kbd><span>Aim (over the shoulder; scope with the sniper rifle). Hold it, or tap it once to keep aiming and tap again to stop, so a trackpad works too: two-finger tap to aim, click to fire. Sprinting stops aiming</span>
+    <kbd>Aim assist</kbd><span>On unless Targeting is set to Free Aim: firing near a guard puts the shot on him, and the view slows over targets and drifts onto them while you fire, aimed or not</span>
     <kbd>Left mouse</kbd><span>Fire · punch or swing when unarmed or holding a melee weapon</span>
     <kbd>Q</kbd><span>Take cover · leave cover. In cover: move along the wall, aim to pop out, fire without aiming to blind-fire</span>
     <kbd>R</kbd><span>Reload (melee with the gun when there's nothing to reload)</span>
     <kbd>Tab (hold)</kbd><span>Weapon wheel: point at a category, scroll to cycle, release to equip. Slows time.</span>
     <kbd>X</kbd><span>Previous weapon</span>
     <kbd>G</kbd><span>Throw the chosen throwable (sticky charge: G again to set it off)</span>
-    <kbd>E</kbd><span>Use / pick up</span>
+    <kbd>E</kbd><span>Use / pick up · swap the gun on the ground for the one in that slot</span>
+    <kbd>F</kbd><span>Get in or out of a car or boat (E works too). Driving: W/S go and brake, A/D steer, Space handbrake; pistols and SMGs fire from the wheel</span>
+    <kbd>T</kbd><span>Melee (a strike with the gun, a punch, or the melee weapon in hand)</span>
+    <kbd>B</kbd><span>Drop the weapon in hand</span>
     <kbd>V</kbd><span>First-person camera on/off</span>
     <kbd>Esc</kbd><span>Pause</span>
-    <kbd>Gamepad</kbd><span>Sticks move and look · LT aim · RT fire · A jump · B melee · X reload · Y use · RB cover · LB wheel · L3 stealth · R3 camera</span>
+    <kbd>Gamepad</kbd><span>Sticks move and look · LT aim · RT fire · A jump · B melee · X reload · Y use · RB cover · LB wheel · L3 stealth · R3 camera · Start pause. In menus: d-pad or left stick to move, A to choose, B to go back</span>
     <kbd>Touch</kbd><span>Left thumb: move (push past the ring to sprint) · drag on the right: look · buttons on the right</span>
   </div>
   <div class="row" style="margin-top:16px"><button class="btn primary" id="ctlBack">Back</button></div>

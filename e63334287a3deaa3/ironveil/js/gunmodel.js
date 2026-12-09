@@ -1,5 +1,6 @@
-/* Midnight Ops: the first-person view model. An M1A1 Thompson held by two gloved hands in olive wool sleeves, all
-   built from code. Metres, real size (0.81 m long). Origin at the centre of the receiver above the pistol grip; the
+/* Midnight Ops: the first-person view models. An M1A1 Thompson held by two gloved hands in olive wool sleeves, all
+   built from code; an M1 rifle and a scoped bolt-action rifle built round the same two hands (buildRifle and
+   buildSniper, further down). Metres, real size (0.81 m long). Origin at the centre of the receiver above the pistol grip; the
    barrel points down -Z, up is +Y, the gun's right side is +X. Everything is on layer 1 (the weapon camera).
    Movable pieces (bolt, magazine, trigger, each hand) are their own groups; the rest merges to one mesh per material. */
 (function () {
@@ -243,6 +244,160 @@
     return done(B, grp);
   }
 
+  // =====================================================================================================  the rifle
+  /* An M1 rifle, drawn round the Thompson's two hands so they fit both guns without being remade: its trigger and
+     guard are where the Thompson's are, the wrist the right hand closes on follows the same line, and the stock under
+     the left hand has the Thompson fore-end's section. What differs is everything you look at: a long walnut stock
+     and handguard, the receiver open on top for the clip, the operating rod's handle on the right, a peep sight
+     between two ears, and a barrel 18 cm longer (muzzle at z = -0.66). */
+  const R_BORE = 0.014, R_SIGHT = 0.052, R_MUZ = -0.66;
+  function buildRifle(gun) {
+    const B = newB(), K = kit(B);
+    // --- walnut: the stock under the left hand, the handguard over the barrel, the block under the receiver, wrist, butt
+    const fe = [], fzs = [-0.098, -0.106, -0.116, -0.160, -0.240, -0.320, -0.385, -0.405, -0.413, -0.417];
+    fzs.forEach((z, i) => { const k = i === 0 || i === fzs.length - 1 ? 0.86 : i === 1 || i === fzs.length - 2 ? 0.96 : 1; fe.push(ringPts(v(0, FEY, z), X, NY, 0.0245 * k, FEB * k, 3.2, 24)); });
+    B.add(loft(fe), W);
+    const hg = [], hzs = [-0.118, -0.124, -0.135, -0.200, -0.300, -0.385, -0.398, -0.404];
+    hzs.forEach((z, i) => { const k = i === 0 || i === hzs.length - 1 ? 0.8 : i === 1 || i === hzs.length - 2 ? 0.94 : 1; hg.push(ringPts(v(0, R_BORE + 0.002, z), X, Y, 0.0205 * k, 0.0185 * k, 2.6, 18)); });
+    B.add(loft(hg), W, null, 0.9);
+    K.box(W, 0.037, 0.016, 0.28, 0, -0.008, -0.262, { ch: 0.004, k: 0.3 });
+    K.box(W, 0.047, 0.038, 0.2, 0, -0.03, -0.004, { ch: 0.008, k: 0.4 });
+    const gr = [], NB = GA.clone().cross(X);
+    for (let i = 0; i <= 14; i++) { const s = i / 14, t = -0.004 + s * 0.104, end = i === 14 ? 0.9 : 1; gr.push(ringPts(GT.clone().addScaledVector(GA, t), X, NB, (0.0162 + 0.0024 * s) * end, (0.0240 + 0.0032 * s * s) * end, 2.5, 14)); }
+    B.add(loft(gr), W);
+    const st = [[0.087, -0.011, -0.040, 0.0165], [0.094, -0.007, -0.044, 0.0178], [0.110, -0.002, -0.051, 0.0188], [0.135, 0.000, -0.062, 0.0195], [0.200, -0.012, -0.092, 0.021], [0.270, -0.026, -0.125, 0.022], [0.322, -0.036, -0.150, 0.022]];
+    B.add(loft(st.map((q) => ringPts(v(0, (q[1] + q[2]) / 2, q[0]), X, Y, q[3], (q[1] - q[2]) / 2, 2.7, 14))), W);
+    B.add(loft([[0.3215, 0.0008], [0.3285, 0.0008], [0.3295, -0.0012]].map((q) => ringPts(v(0, -0.093, q[0]), X, Y, 0.022 + q[1], 0.057 + q[1], 2.7, 14)), { cols: [1.1, 1.5, 1.1] }), SD);
+    // --- the receiver: a steel block open on top, a hump at the back for the sight
+    K.box(SB, 0.038, 0.036, 0.19, 0, 0.011, -0.012, { ch: 0.004, k: 1.2 });
+    K.box(VO, 0.021, 0.0006, 0.068, 0, 0.0294, -0.04, { ch: 0, k: 0 });
+    [-0.0118, 0.0118].forEach((x) => K.box(SB, 0.0018, 0.0012, 0.068, x, 0.0297, -0.04, { ch: 0.0004, col: 2.0, k: 0 }));       // bright rails of the opening
+    K.box(SB, 0.04, 0.015, 0.036, 0, 0.0335, 0.064, { ch: 0.004, k: 1.2 });
+    const hole = []; for (let i = 0; i < 14; i++) hole.push([Math.cos(i / 14 * PI * 2) * 0.0024, R_SIGHT + Math.sin(i / 14 * PI * 2) * 0.0024]);
+    B.add(wear(MO.extrude([[-0.0075, 0.04], [0.0075, 0.04], [0.0075, 0.057], [0.0045, 0.061], [-0.0045, 0.061], [-0.0075, 0.057]], 0.0022, [hole]), 0.9), SD, MO.xf(0, 0, 0.071), 1.2);
+    [-1, 1].forEach((s) => {
+      K.side(SD, [[0.05, 0.04], [0.087, 0.04], [0.087, 0.047], [0.079, 0.063], [0.069, 0.063], [0.05, 0.045]], 0.0026, s * 0.0135, { bev: 0.0004, col: 1.25, k: 1.3 });
+      K.rx(SD, 0.0075, 0.007, s * 0.0235, 0.046, 0.069, { col: 1.4, seg: 12 });
+      for (let i = 0; i < 3; i++) K.rx(SD, 0.0079, 0.0008, s * (0.0215 + i * 0.002), 0.046, 0.069, { col: 1.9, seg: 12, k: 0 });
+    });
+    K.rx(SD, 0.0026, 0.04, 0, 0.004, 0.05, { col: 1.5 }).rx(SD, 0.0022, 0.04, 0, 0.0, -0.08, { col: 1.5 });
+    // --- trigger guard and floor plate (the Thompson's guard, so the same finger reaches the same trigger)
+    const gp = cr([v(0, -0.039, -0.058), v(0, -0.054, -0.058), v(0, -0.0635, -0.052), v(0, -0.066, -0.040), v(0, -0.066, -0.021), v(0, -0.0635, -0.012), v(0, -0.056, -0.0065)], 22);
+    B.add(sweep(gp.P, X, () => [0.006, 0.0016, 1.15], { n: 8, e: 4 }), SB);
+    K.box(SB, 0.03, 0.005, 0.105, 0, -0.0505, -0.062, { ch: 0.002, col: 1.1 });
+    // --- barrel, gas cylinder under it, front sight between two ears, the band that closes the stock
+    B.add(MO.lathe([[0, 0], [0.0105, 0], [0.0105, 0.02], [0.0088, 0.03], [0.0082, 0.5], [0.0076, 0.553], [0.0052, 0.553], [0.0045, 0.551], [0.0045, 0.53], [0, 0.53]], 16), SB, MO.xf(0, R_BORE, -0.107, -PI / 2, 0, 0));
+    B.add(new THREE.CylinderGeometry(0.0046, 0.0046, 0.0016, 12), VO, MO.xf(0, R_BORE, R_MUZ - 0.0002, PI / 2, 0, 0));
+    K.rz(ST, 0.0079, 0.0012, 0, R_BORE, R_MUZ, { col: 1.5, seg: 16, k: 0 });
+    K.rz(SB, 0.0078, 0.2, 0, R_BORE - 0.0185, -0.535, { seg: 12, col: 1.05 }).rz(SD, 0.0063, 0.008, 0, R_BORE - 0.0185, -0.639, { col: 1.4, seg: 10 });
+    K.box(SB, 0.019, 0.036, 0.016, 0, R_BORE - 0.007, -0.626, { ch: 0.003, col: 1.1 });
+    const fz = -0.626;
+    K.box(SD, 0.02, 0.006, 0.02, 0, R_BORE + 0.012, fz, { ch: 0.001, col: 1.2 });
+    K.side(SD, [[fz + 0.006, 0.028], [fz + 0.006, R_SIGHT], [fz + 0.003, R_SIGHT], [fz - 0.006, 0.034], [fz - 0.006, 0.028]], 0.0022, 0, { k: 0, col: 1.5 });
+    [-1, 1].forEach((s) => K.side(SD, [[fz - 0.009, 0.028], [fz + 0.009, 0.028], [fz + 0.009, 0.05], [fz + 0.004, 0.057], [fz - 0.004, 0.057], [fz - 0.009, 0.05]], 0.0018, s * 0.0088, { k: 0.8, col: 1.25, bev: 0.0003 }));
+    K.box(SD, 0.053, 0.066, 0.012, 0, -0.012, -0.412, { ch: 0.005, col: 1.2, k: 1.3 });
+    K.rx(SD, 0.0022, 0.056, 0, -0.03, -0.412, { col: 1.6 });
+    done(B, gun);
+  }
+  function buildRifleBolt(grp) {       // the operating rod: its handle on the right, the rod forward under the barrel, the bolt's top in the opening
+    const B = newB(), K = kit(B);
+    K.box(ST, 0.014, 0.011, 0.022, 0.027, 0.016, -0.07, { ch: 0.003, col: 0.8 }); K.rx(ST, 0.0042, 0.012, 0.031, 0.016, -0.061, { col: 0.9 });
+    K.box(SD, 0.005, 0.007, 0.26, 0.0215, 0.002, -0.2, { ch: 0.001, col: 1.2 });
+    K.box(ST, 0.017, 0.006, 0.05, 0, 0.0262, -0.02, { ch: 0.002, col: 0.7, k: 0.6 });
+    return done(B, grp);
+  }
+  function buildClip(grp) {            // origin: the top of the clip, level with the receiver's opening
+    const B = newB(), K = kit(B);
+    K.box(SD, 0.019, 0.026, 0.06, 0, -0.0145, 0, { ch: 0.002, col: 1.3 });
+    [-1, 1].forEach((s) => { B.add(rodG(0.0056, 0.05, 0.5, 10), 'brass', MO.xf(s * 0.0058, -0.001, 0.004, PI / 2, 0, 0)); B.add(MO.lathe([[0, 0], [0.0042, 0], [0.0038, 0.012], [0.0018, 0.024], [0, 0.026]], 10), 'brass', MO.xf(s * 0.0058, -0.001, -0.021, -PI / 2, 0, 0), 0.5); });
+    return done(B, grp);
+  }
+
+  // =====================================================================================================  the scoped rifle
+  /* A bolt-action sniper rifle of the M1903A4 kind, built on the M1's lines so the same two hands fit: the same wrist,
+     pistol grip, trigger and guard, and the fore-end the left hand holds. What differs: a round receiver with a bolt
+     whose handle is bent down to clear the scope, a longer fore-end with two bands, no iron sights, a barrel to
+     z = -0.70, and a telescope on two rings, its eyepiece over the wrist (the eye point is `sight`, 9 cm behind it). */
+  const S_MUZ = -0.70, SC_Y = 0.061, SC_Z = 0.072, SC_LEN = 0.295;      // the muzzle; the scope's axis height and where its eyepiece ends
+  const KNOB = v(0.0425, -0.0215, 0.035);                               // the bolt knob, from the bore axis, handle down
+  function buildSniper(gun) {
+    const B = newB(), K = kit(B);
+    // --- walnut: fore-end (longer than the M1's), handguard, the block under the receiver, wrist and grip, butt
+    const fe = [], fzs = [-0.098, -0.106, -0.116, -0.160, -0.260, -0.360, -0.430, -0.452, -0.462, -0.466];
+    fzs.forEach((z, i) => { const k = i === 0 || i === fzs.length - 1 ? 0.86 : i === 1 || i === fzs.length - 2 ? 0.96 : 1, t = MO.sat((-z - 0.3) / 0.17); fe.push(ringPts(v(0, FEY + t * 0.006, z), X, NY, 0.0245 * k * (1 - 0.14 * t), FEB * k * (1 - 0.22 * t), 3.2, 24)); });
+    B.add(loft(fe), W);
+    const hg = [], hzs = [-0.138, -0.144, -0.155, -0.230, -0.340, -0.430, -0.441, -0.446];
+    hzs.forEach((z, i) => { const k = i === 0 || i === hzs.length - 1 ? 0.8 : i === 1 || i === hzs.length - 2 ? 0.94 : 1; hg.push(ringPts(v(0, R_BORE + 0.001, z), X, Y, 0.0175 * k, 0.0155 * k, 2.6, 18)); });
+    B.add(loft(hg), W, null, 0.9);
+    K.box(W, 0.037, 0.016, 0.33, 0, -0.008, -0.287, { ch: 0.004, k: 0.3 });
+    K.box(W, 0.047, 0.038, 0.2, 0, -0.03, -0.004, { ch: 0.008, k: 0.4 });
+    const gr = [], NB = GA.clone().cross(X);
+    for (let i = 0; i <= 14; i++) { const s = i / 14, t = -0.004 + s * 0.104, end = i === 14 ? 0.9 : 1; gr.push(ringPts(GT.clone().addScaledVector(GA, t), X, NB, (0.0162 + 0.0024 * s) * end, (0.0240 + 0.0032 * s * s) * end, 2.5, 14)); }
+    B.add(loft(gr), W);
+    const st = [[0.087, -0.011, -0.040, 0.0165], [0.094, -0.007, -0.044, 0.0178], [0.110, -0.002, -0.051, 0.0188], [0.135, 0.000, -0.062, 0.0195], [0.200, -0.012, -0.092, 0.021], [0.270, -0.026, -0.125, 0.022], [0.322, -0.036, -0.150, 0.022]];
+    B.add(loft(st.map((q) => ringPts(v(0, (q[1] + q[2]) / 2, q[0]), X, Y, q[3], (q[1] - q[2]) / 2, 2.7, 14))), W);
+    B.add(loft([[0.3215, 0.0008], [0.3285, 0.0008], [0.3295, -0.0012]].map((q) => ringPts(v(0, -0.093, q[0]), X, Y, 0.022 + q[1], 0.057 + q[1], 2.7, 14)), { cols: [1.1, 1.5, 1.1] }), SD);
+    // --- the receiver: a round body, a front ring and a bridge, open on top between them so the bolt shows
+    const rc = (r, z0, z1, col) => B.add(MO.lathe([[0, 0], [r - 0.0012, 0], [r, 0.0012], [r, z1 - z0 - 0.0012], [r - 0.0012, z1 - z0], [0, z1 - z0]], 20), SB, MO.xf(0, R_BORE, -z0, -PI / 2, 0, 0), col);
+    rc(0.0172, 0.092, 0.137, 1.05); rc(0.0158, -0.030, 0.004, 1.05);       // front ring (z -0.092 to -0.137); bridge (z +0.030 to -0.004)
+    [-1, 1].forEach((s) => K.box(SB, 0.004, 0.022, 0.093, s * 0.0128, R_BORE - 0.003, -0.048, { ch: 0.0012, k: 1.2 }));     // the walls either side of the bolt
+    K.box(SB, 0.026, 0.014, 0.176, 0, -0.005, -0.049, { ch: 0.002, k: 1 });              // the receiver's floor, down into the wood
+    K.box(VO, 0.0215, 0.0006, 0.088, 0, R_BORE - 0.012, -0.048, { ch: 0, k: 0 });
+    K.box(SB, 0.014, 0.016, 0.05, 0, -0.004, 0.062, { ch: 0.002, k: 1 });               // the tang behind, on the wrist
+    // --- trigger guard and floor plate (as the M1's), the bayonet-less nose cap and a middle band
+    const gp = cr([v(0, -0.039, -0.058), v(0, -0.054, -0.058), v(0, -0.0635, -0.052), v(0, -0.066, -0.040), v(0, -0.066, -0.021), v(0, -0.0635, -0.012), v(0, -0.056, -0.0065)], 22);
+    B.add(sweep(gp.P, X, () => [0.006, 0.0016, 1.15], { n: 8, e: 4 }), SB);
+    K.box(SB, 0.03, 0.005, 0.105, 0, -0.0505, -0.062, { ch: 0.002, col: 1.1 });
+    K.box(SD, 0.046, 0.052, 0.014, 0, -0.009, -0.462, { ch: 0.006, col: 1.25, k: 1.3 });
+    K.box(SD, 0.051, 0.06, 0.009, 0, -0.011, -0.33, { ch: 0.0035, col: 1.2, k: 1.3 });
+    K.rx(SD, 0.0018, 0.05, 0, -0.03, -0.33, { col: 1.6 });
+    // --- barrel: through the stock to a plain crowned muzzle
+    const BL = -0.137 - S_MUZ;
+    B.add(MO.lathe([[0, 0], [0.0112, 0], [0.0112, 0.02], [0.0094, 0.034], [0.0086, 0.42], [0.0078, BL], [0.0054, BL], [0.0046, BL - 0.002], [0.0046, BL - 0.02], [0, BL - 0.02]], 16), SB, MO.xf(0, R_BORE, -0.137, -PI / 2, 0, 0));
+    B.add(new THREE.CylinderGeometry(0.0046, 0.0046, 0.0016, 12), VO, MO.xf(0, R_BORE, S_MUZ - 0.0002, PI / 2, 0, 0));
+    K.rz(ST, 0.0076, 0.0012, 0, R_BORE, S_MUZ, { col: 1.5, seg: 16, k: 0 });
+    // --- the scope: eyepiece, tube, a saddle with two turrets, the objective bell; glass at both ends
+    const LENS = (() => { try { return MO.mat('glass') && 'glass'; } catch (e) { return VO; } })();
+    B.add(MO.lathe([[0.0112, 0.005], [0.0119, 0.0004], [0.0156, 0], [0.0161, 0.003], [0.0161, 0.034], [0.0154, 0.041], [0.0116, 0.057], [0.0099, 0.066], [0.0099, 0.112], [0.0108, 0.1155],
+      [0.0108, 0.1625], [0.0099, 0.166], [0.0099, 0.228], [0.0117, 0.249], [0.0136, 0.266], [0.0139, 0.291], [0.0124, SC_LEN], [0.0113, 0.29]], 28), SB, MO.xf(0, SC_Y, SC_Z, -PI / 2, 0, 0), 1.1);
+    for (const t of [0.007, 0.029]) B.add(MO.lathe([[0.0162, 0], [0.0164, 0.0009], [0.0162, 0.0018]], 28), SB, MO.xf(0, SC_Y, SC_Z - t, -PI / 2, 0, 0), 1.9);      // the eyepiece's two grip rings, worn bright
+    B.add(new THREE.CircleGeometry(0.0113, 24), LENS, MO.xf(0, SC_Y, SC_Z - 0.005, 0, 0, 0));                        // the eyepiece's glass, toward you
+    B.add(new THREE.CircleGeometry(0.0114, 24), LENS, MO.xf(0, SC_Y, SC_Z - 0.29, 0, PI, 0));                         // the objective's, away from you
+    const tz = SC_Z - 0.139;
+    K.ry(SB, 0.0074, 0.013, 0, SC_Y + 0.0145, tz, { col: 1.05, seg: 16 }).ry(SD, 0.0079, 0.0022, 0, SC_Y + 0.0205, tz, { col: 1.5, seg: 16 });        // elevation turret and its cap
+    K.rx(SB, 0.0074, 0.013, 0.0145, SC_Y, tz, { col: 1.05, seg: 16 }).rx(SD, 0.0079, 0.0022, 0.0205, SC_Y, tz, { col: 1.5, seg: 16 });                // windage, on the right
+    for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; K.box(ST, 0.0011, 0.0016, 0.0011, Math.cos(a) * 0.0078, SC_Y + 0.0213, tz + Math.sin(a) * 0.0078, { ch: 0, col: 1.2, k: 0 }); }     // the cap's knurling
+    // two rings, a screw each side, each on its own base: one on the bridge, one on the front ring (the opening between
+    // them is where rounds go in, one at a time: with the scope on, a clip won't fit)
+    for (const q of [[SC_Z - 0.07, 0.0308, 0.013], [SC_Z - 0.186, 0.0322, -0.1145]]) {
+      const z = q[0], top = q[1] + 0.002;
+      B.add(MO.lathe([[0.0102, 0], [0.0118, 0], [0.0121, 0.0015], [0.0121, 0.0085], [0.0118, 0.01], [0.0102, 0.01]], 24), SD, MO.xf(0, SC_Y, z + 0.005, -PI / 2, 0, 0), 1.2);
+      K.box(SD, 0.017, SC_Y - 0.0112 - top, 0.01, 0, (SC_Y - 0.0112 + top) / 2, z, { ch: 0.0015, col: 1.25 });
+      [-1, 1].forEach((s) => K.rx(ST, 0.0024, 0.003, s * 0.0128, SC_Y - 0.0112, z, { col: 0.9, seg: 10 }));
+      K.box(SD, 0.0165, 0.004, 0.036, 0, q[1], q[2], { ch: 0.0012, col: 1.15, k: 1.2 });
+    }
+    done(B, gun);
+  }
+  /* the bolt, its origin on the bore axis, so turning it about Z lifts the handle (+) and moving it along Z draws it back */
+  function buildSniperBolt(grp) {
+    const B = newB(), K = kit(B);
+    K.rz(ST, 0.0086, 0.12, 0, 0, -0.025, { col: 0.85, seg: 16 });                                    // the body, seen in the opening
+    K.box(ST, 0.0035, 0.0035, 0.07, 0, 0.0086, -0.03, { ch: 0.001, col: 1.1, k: 0.5 });             // the extractor along its top
+    K.rz(SD, 0.0095, 0.028, 0, 0, 0.052, { col: 1.2, seg: 16 });                                    // the sleeve at the back
+    K.ry(SD, 0.0035, 0.012, 0, 0.012, 0.061, { col: 1.3 });                                         // the safety's flag
+    const h = cr([v(0.007, 0, 0.034), v(0.022, -0.002, 0.0345), v(0.034, -0.009, 0.035), KNOB.clone()], 10);      // the handle, from just behind the bridge, bent down to clear the scope
+    B.add(sweep(h.P, Y, () => [0.0032, 0.0032, 1.1], { n: 10, e: 2 }), ST);
+    B.add(new THREE.SphereGeometry(0.0068, 14, 10), ST, MO.xf(KNOB.x, KNOB.y, KNOB.z, 0, 0, 0, 1, 1.12, 1), 1.05);
+    return done(B, grp);
+  }
+  /* one round, held by its base (origin) and pointing down -Z: the hand brings it to the opening and presses it in */
+  function buildRound(grp) {
+    const B = newB();
+    B.add(MO.lathe([[0, 0], [0.0059, 0], [0.0059, 0.0012], [0.0056, 0.0018], [0.0058, 0.05], [0.0043, 0.056], [0.0039, 0.064]], 12), 'brass', MO.xf(0, 0, 0, -PI / 2, 0, 0), 0.75);
+    B.add(MO.lathe([[0, 0], [0.0039, 0], [0.0039, 0.006], [0.0032, 0.014], [0.0016, 0.02], [0, 0.0215]], 12), 'brass', MO.xf(0, 0, -0.064, -PI / 2, 0, 0), 0.42);      // the bullet, darker
+    return done(B, grp);
+  }
+
   // =====================================================================================================  hands
   function finger(B, M, J, r, S0, col) {
     const c = cr(J, 15), last = J.length - 1;
@@ -295,6 +450,26 @@
     return done(B, grp);
   }
 
+  // The right hand off the grip, working the bolt: a closed fist round the knob, built round its own origin (the knob's
+  // centre), its axis straight down, the fingers round the front from the right, the thumb along the left, the palm at the
+  // right and back, and the sleeve going down and back as on the grip. The index and middle fingers close over and under
+  // the knob; the ring and little fingers curl into the palm.
+  function buildBoltHand(grp) {
+    const B = newB(), A = NY, F = v(0, 0, -1), P0 = v(0, 0.012, 0), K = wrap(P0, A, X, F, 0.0068, 0.0074), Kt = wrap(P0, A, X, F, 0.0035, 0.004), M = new THREE.Matrix4();
+    const last = wrap(P0, A, X, F, 0.0068, 0.0074)(0.0375, 172, 0.015), Wr = last.clone().add(v(0.0086, -0.0344, 0.0332)), d = v(0.25, -0.703, 0.662).normalize();
+    palm(B, M, [K(0.0255, 75, 0.012), K(0.0275, 105, 0.013), K(0.0315, 140, 0.014), last, Wr, Wr.clone().addScaledVector(d, 0.03)], A,
+      [0.043, 0.042, 0.039, 0.034, 0.030, 0.030], [0.011, 0.0125, 0.014, 0.016, 0.021, 0.022]);
+    [0, 0.0195, 0.038, 0.055].forEach((t, i) => {
+      const W = i < 2 ? K : Kt, k = i === 3 ? 0.88 : 1, a = i < 2 ? [80, 8, -72, -150] : [80, 0, -85, -170];
+      finger(B, M, [W(t, a[0], 0.0105), W(t + 0.001, a[1], 0.0102 * k), W(t + 0.002, a[2], 0.0096 * k), W(t + 0.003, a[3], 0.0088 * k)], [0.0098 * k, 0.0094 * k, 0.0088 * k, 0.0078 * k], A);
+      B.add(new THREE.SphereGeometry(0.0112 * k, 10, 8), GL, new THREE.Matrix4().makeTranslation(...W(t, 80, 0.0125).toArray()));
+    });
+    finger(B, M, [v(-0.006, -0.008, 0.017), v(-0.0155, 0.002, 0.0084), v(-0.0185, 0.012, -0.0012), v(-0.016, 0.018, -0.011)], [0.0135, 0.0122, 0.0108, 0.0092], Y);
+    B.add(new THREE.SphereGeometry(0.017, 12, 9), GL, new THREE.Matrix4().makeScale(1, 1.25, 1.1).setPosition(-0.002, -0.022, 0.0184));   // thenar pad
+    arm(B, M, Wr, d, A);
+    return done(B, grp);
+  }
+
   function buildLeftHand(grp) {
     const B = newB(), A = v(0, 0, -1), L = wrap(v(0, FEY, 0), A, X, NY, 0.0245, FEB);
     const O = L(0.2685, 0, 0.013), M = new THREE.Matrix4().makeTranslation(-O.x, -O.y, -O.z); grp.position.copy(O);
@@ -326,6 +501,28 @@
       buildRightHand(rhand); buildLeftHand(lhand);
       return { root: root, gun: gun, bolt: bolt, mag: mag, trigger: trigger, rhand: rhand, lhand: lhand, lfingers: null, rfinger: null,
         muzzle: v(0, BORE, -0.482), eject: v(0.020, -0.0005, -0.085), sight: v(0, SIGHT_Y, 0.058), magWell: v(0, -0.047, -0.082) };
+    },
+    buildRifle() {
+      const root = new THREE.Group(), gun = new THREE.Group(), bolt = new THREE.Group(), mag = new THREE.Group(), trigger = new THREE.Group(), rhand = new THREE.Group(), lhand = new THREE.Group();
+      root.add(gun); gun.add(bolt); gun.add(mag); gun.add(trigger); root.add(rhand); root.add(lhand);
+      buildRifle(gun); buildRifleBolt(bolt);
+      mag.position.set(0, 0.0292, -0.04); buildClip(mag);
+      trigger.position.set(0, -0.034, -0.026); buildTrigger(trigger);
+      buildRightHand(rhand); buildLeftHand(lhand);
+      return { root: root, gun: gun, bolt: bolt, mag: mag, trigger: trigger, rhand: rhand, lhand: lhand, lfingers: null, rfinger: null,
+        muzzle: v(0, R_BORE, R_MUZ - 0.002), eject: v(0.012, 0.036, -0.04), sight: v(0, R_SIGHT, 0.071), magWell: v(0, 0.04, -0.04) };
+    },
+    /* the scoped rifle: `sight` is the eye point behind the scope; `mag` is the round the right hand loads; `knob` is the
+       bolt knob (on the bolt, from the bore axis) and `bore` the bolt's place in the gun */
+    buildSniper() {
+      const root = new THREE.Group(), gun = new THREE.Group(), bolt = new THREE.Group(), mag = new THREE.Group(), trigger = new THREE.Group(), rhand = new THREE.Group(), lhand = new THREE.Group();
+      root.add(gun); gun.add(bolt); gun.add(mag); gun.add(trigger); root.add(rhand); root.add(lhand);
+      buildSniper(gun); bolt.position.set(0, R_BORE, 0); buildSniperBolt(bolt); buildRound(mag);
+      trigger.position.set(0, -0.034, -0.026); buildTrigger(trigger);
+      buildRightHand(rhand); buildLeftHand(lhand);
+      const bhand = new THREE.Group(); root.add(bhand); buildBoltHand(bhand); bhand.visible = false;      // (the right hand on the bolt; weapon.js swaps it in)
+      return { root: root, gun: gun, bolt: bolt, mag: mag, trigger: trigger, rhand: rhand, lhand: lhand, bhand: bhand, lfingers: null, rfinger: null, knob: KNOB.clone(), bore: v(0, R_BORE, 0), grip: GT.clone().addScaledVector(GA, 0.034),
+        muzzle: v(0, R_BORE, S_MUZ - 0.002), eject: v(0.016, R_BORE + 0.012, -0.03), sight: v(0, SC_Y, SC_Z + 0.09), magWell: v(0, R_BORE + 0.006, -0.05) };
     }
   };
 })();

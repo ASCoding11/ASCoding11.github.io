@@ -64,13 +64,13 @@
   var WHITE = new T.Color(1, 1, 1);
   B.reset = function () {
     B.buckets = {}; B.handles = {}; B.chunks = {}; B.chunkList = []; B.meshes = []; B.instanced = []; B.tris = 0; B.cls = 'shell';
-    B.leaves = {}; B.land = null; B.farTown = null; B.farLand = null; B.midLand = null;
+    B.leaves = {}; B.shades = {}; B.land = null; B.farTown = null; B.farLand = null; B.midLand = null;
   };
   function chunkOf(cx, cz) {
     var k = cx + '|' + cz, c = B.chunks[k];
     if (!c) {
       c = B.chunks[k] = { cx: cx, cz: cz, x0: cx * CH, z0: cz * CH, x1: (cx + 1) * CH, z1: (cz + 1) * CH, d: 1e9,
-        shell: null, detail: null, flat: null, leaf: null, tn: null, far: false, mid: false, farTown: null, farLand: null, midLand: null };
+        shell: null, detail: null, flat: null, leaf: null, shade: null, tn: null, far: false, mid: false, farTown: null, farLand: null, midLand: null };
       B.chunkList.push(c);
     }
     return c;
@@ -167,24 +167,34 @@
   };
 
   // geometry from a THREE.BufferGeometry, transformed, into a bucket (columns, domes, boat hulls...). opts: uvs, uScale,
-  // vScale, uOff, vOff, pitch, roll, cls, aoY + ao, inside (draw the inner faces: the underside of a vault)
+  // vScale, uOff, vOff, pitch, roll, cls, aoY + ao, inside (draw the inner faces: the underside of a vault), matrix (a
+  // THREE.Matrix4 used in place of x, y, z, yaw and the scales)
   var _m4 = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _v = new T.Vector3(), _s = new T.Vector3(), _nm = new T.Matrix3(), _gv = new T.Vector3(), _gn = new T.Vector3();
   B.geo = function (mat, g, x, y, z, yaw, sx, sy, sz, col, opts) {
     opts = opts || {};
-    _e.set(opts.pitch || 0, yaw || 0, opts.roll || 0, 'YXZ'); _q.setFromEuler(_e);
-    _m4.compose(_v.set(x, y, z), _q, _s.set(sx, sy == null ? sx : sy, sz == null ? sx : sz));
+    if (opts.matrix) _m4.copy(opts.matrix);   // a ready-made world matrix (a baked model's part); x, z still pick the chunk
+    else {
+      _e.set(opts.pitch || 0, yaw || 0, opts.roll || 0, 'YXZ'); _q.setFromEuler(_e);
+      _m4.compose(_v.set(x, y, z), _q, _s.set(sx, sy == null ? sx : sy, sz == null ? sx : sz));
+    }
     _nm.getNormalMatrix(_m4);
     var h = bucket(mat, x, z, opts.cls || opts.flags), bk = h.b, t = h.tint;
     var P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, C = g.attributes.color, I = g.index;
     col = col || WHITE;
     var tr = col.r * (t ? t.r : 1), tg = col.g * (t ? t.g : 1), tb = col.b * (t ? t.b : 1);
-    var uvs = opts.uvs || 1, v = _gv, n = _gn, nI = I ? I.count : P.count, flip = (sx * (sy == null ? sx : sy) * (sz == null ? sx : sz)) < 0;
+    var uvs = opts.uvs || 1, v = _gv, n = _gn, nI = I ? I.count : P.count, flip = opts.matrix ? _m4.determinant() < 0 : (sx * (sy == null ? sx : sy) * (sz == null ? sx : sz)) < 0;
     bk.need(P.count * (h.dbl ? 2 : 1), nI * (h.dbl ? 2 : 1));
     var base = bk.n, uS = (opts.uScale || 1) / uvs, vS = (opts.vScale || 1) / uvs, uO = opts.uOff || 0, vO = opts.vOff || 0;
     for (var pass = 0; pass < (h.dbl ? 2 : 1); pass++) {
       for (var i = 0; i < P.count; i++) {
         v.fromBufferAttribute(P, i).applyMatrix4(_m4);
         if (N) n.fromBufferAttribute(N, i).applyMatrix3(_nm).normalize(); else n.set(0, 1, 0);
+        // lumps: each vertex pushed in or out along its normal by a hash of where it is (so copies of a vertex on a
+        // seam move together); a tree's crown stops being a smooth ellipsoid
+        if (opts.lump) v.addScaledVector(n, (M.hash2(v.x * 0.61 + v.y * 0.29, v.z * 0.61 - v.y * 0.17) - 0.5) * opts.lump);
+        // a crown's normals point out from a spot well below its middle, so it is lit as one rounded mass and its
+        // underside (facing the ground, so lit by almost nothing) no longer shows as a black disc against the sky
+        if (opts.normFrom) n.subVectors(v, opts.normFrom).normalize();
         if (pass || opts.inside) n.multiplyScalar(pass && opts.inside ? 1 : -1);
         var k = 1;
         if (opts.aoY != null) k = 1 - opts.ao * M.clamp(1 - (v.y - opts.aoY) / 1.2, 0, 1);
@@ -241,6 +251,19 @@
     for (var i = 0; i < 16; i++) l.m.push(_lm.elements[i]);
     l.c.push(color.r, color.g, color.b);
   };
+  // ------------------------------------------------------------------ ground shade (one InstancedMesh per chunk)
+  // A soft dark patch on the ground under a tree, a parasol, a table, a parked car: what makes things stand on the
+  // ground where the sun's shadow map does not reach (everywhere on Low, beyond about 34 m on the other presets).
+  // rx, rz: half sizes in metres; on open ground the patch lies along the slope, on anything built it lies flat.
+  var _sm = new T.Matrix4(), _sq = new T.Quaternion(), _sq2 = new T.Quaternion(), _sp = new T.Vector3(), _ss = new T.Vector3(), _sn = new T.Vector3(), _sup = new T.Vector3(0, 1, 0);
+  B.shade = function (x, y, z, rx, rz, yaw) {
+    var k = Math.floor(x / CH) + '|' + Math.floor(z / CH), l = B.shades[k];
+    if (!l) l = B.shades[k] = { m: [], cx: Math.floor(x / CH), cz: Math.floor(z / CH) };
+    _sq.setFromAxisAngle(_sup, yaw || 0);
+    if (Math.abs(y - W.terrainH(x, z)) < 0.3) { W.terrainN(x, z, _sn); _sq2.setFromUnitVectors(_sup, _sn); _sq.premultiply(_sq2); }
+    _sm.compose(_sp.set(x, y + 0.035, z), _sq, _ss.set(rx * 2, 1, (rz == null ? rx : rz) * 2));
+    for (var i = 0; i < 16; i++) l.m.push(_sm.elements[i]);
+  };
   // other instanced props (kept for maps that want their own): B.inst(geometry, material, matrices[])
   B.inst = function (geo, mat, mats, opts) {
     if (!mats.length) return null;
@@ -274,6 +297,7 @@
       if (b.cls === 'far') { farParts.push(b); return; }
       var mesh = new T.Mesh(geoFrom(b), RP.mat.town);
       mesh.castShadow = b.cls !== 'flat'; mesh.receiveShadow = true;
+      if (mesh.castShadow) mesh.customDepthMaterial = RP.MapTex.depth;   // shadows cut out like the town shader (palm leaflets)
       mesh.matrixAutoUpdate = false; mesh.updateMatrix(); mesh.visible = false;
       R.scene.add(mesh); B.meshes.push(mesh); c[b.cls] = mesh;
       B.tris += b.ni / 3;
@@ -316,6 +340,21 @@
       B.tris += keep.length * 8;
     });
     B.leaves = {};
+    // ground shade
+    var sg = null, smat = null;
+    Object.keys(B.shades).forEach(function (k) {
+      var l = B.shades[k], n = l.m.length / 16; if (!n) return;
+      if (!sg) {
+        sg = new T.PlaneGeometry(1, 1); sg.rotateX(-Math.PI / 2);
+        smat = new T.MeshBasicMaterial({ map: RP.tex.blob, color: 0x000000, transparent: true, opacity: low ? 0.46 : 0.32, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+      }
+      var im = new T.InstancedMesh(sg, smat, n);
+      for (var i = 0; i < n; i++) { _lm.fromArray(l.m, i * 16); im.setMatrixAt(i, _lm); }
+      im.castShadow = false; im.receiveShadow = false; im.matrixAutoUpdate = false; im.renderOrder = 1;
+      im.computeBoundingSphere(); im.visible = false;
+      R.scene.add(im); B.instanced.push(im); chunkOf(l.cx, l.cz).shade = im;
+    });
+    B.shades = {};
     // the far coast is seen well past the preset's draw distance (as bare terrain and plain boxes), so the camera's
     // far plane moves out; the chunks' own ranges keep the cost where it was
     R.camera.far = 9000; R.camera.updateProjectionMatrix();
@@ -415,7 +454,14 @@
       W.terrainN(x, z, _tn); nrm.push(_tn.x * 127, _tn.y * 127, _tn.z * 127);
       col.push(181, 181, 181, 200);
     }
-    for (j = 0; j < nz; j++) for (i = 0; i < nx; i++) { var a = base + j * (nx + 1) + i; idx.push(a, a + nx + 1, a + 1, a + 1, a + nx + 1, a + nx + 2); }
+    // each square is split along its flatter diagonal: where one corner is up a bank (or under a house) and three are at a
+    // road's level, the other split lifted half the square into a tall spike at the road's edge, a row of grey teeth
+    // along the house fronts
+    for (j = 0; j < nz; j++) for (i = 0; i < nx; i++) {
+      var q0 = base + j * (nx + 1) + i, q1 = q0 + 1, q2 = q0 + nx + 1, q3 = q2 + 1;
+      if (Math.abs(pos[q0 * 3 + 1] - pos[q3 * 3 + 1]) < Math.abs(pos[q1 * 3 + 1] - pos[q2 * 3 + 1])) idx.push(q0, q2, q3, q0, q3, q1);
+      else idx.push(q0, q2, q1, q1, q2, q3);
+    }
     // skirts: a strip hanging from each edge hides the cracks between resolutions
     function skirtEdge(get, n, onEdge) {
       var s0 = pos.length / 3, skirt = onEdge ? Math.max(skirt0, 30) : skirt0;   // the map's own edge hangs lower: the far ring beyond it is coarse
@@ -466,7 +512,7 @@
       c.vFol = c.vFol ? d < rg.fol + H : d < rg.fol;
       c.vTn = c.vTn ? d < rg.tnear + H : d < rg.tnear;
       var inR = !c.vFar;
-      setVis(c.shell, inR); setVis(c.detail, c.vNear); setVis(c.flat, c.vNear); setVis(c.leaf, c.vFol);
+      setVis(c.shell, inR); setVis(c.detail, c.vNear); setVis(c.flat, c.vNear); setVis(c.leaf, c.vFol); setVis(c.shade, c.vFol);
       if (c.detail) c.detail.castShadow = d < 70;   // small things only throw shadows worth drawing close by
       if (c.extra) for (var q = 0; q < c.extra.length; q++) setVis(c.extra[q], inR);
       if (B.land && c.farLand) {
@@ -535,6 +581,12 @@
     G.cone5 = new T.ConeGeometry(0.5, 1, 5, 1); G.cone5.translate(0, 0.5, 0);
     G.sphere = new T.SphereGeometry(0.5, 12, 8);
     G.blob = new T.SphereGeometry(0.5, 6, 4);
+    // (made without touching the map's random stream: see RP.Kit.quiet)
+    RP.Kit.quiet(function () {
+      G.blob8 = new T.SphereGeometry(0.5, 8, 5);
+      G.blob6 = new T.SphereGeometry(0.5, 6, 3);
+      G.cyl5 = new T.CylinderGeometry(0.5, 0.5, 1, 5, 1); G.cyl5.translate(0, 0.5, 0);
+    });
     G.hemi = new T.SphereGeometry(0.5, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
     G.hemi8 = new T.SphereGeometry(0.5, 8, 3, 0, Math.PI * 2, 0, Math.PI / 2);
     // barrel vault (half cylinder along local z, arching up from y = 0), 1 x 0.5 x 1, open at both ends (close them

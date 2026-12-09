@@ -57,12 +57,23 @@
   AI.place = placeName;
 
   // ------------------------------------------------------------------ spawn
+  // a spawn spot that a crate, a wall or a lamp post stands on is nudged to the nearest clear ground at the same height,
+  // so nobody starts the mission wedged inside the scenery (and stuck there, or popping out of it on the first step)
+  function clearSpot(spot, y) {
+    if (!W.blocked(spot.x, y + 0.1, spot.z, TU.radius, 1.5)) return;
+    for (var r = 0.35; r < 3; r += 0.35) for (var k = 0; k < 12; k++) {
+      var a = k * Math.PI / 6, nx = spot.x + Math.cos(a) * r, nz = spot.z + Math.sin(a) * r, gy = W.ground(nx, nz, y + 0.5, 0.9).y;
+      if (Math.abs(gy - y) < 0.45 && !W.blocked(nx, gy + 0.1, nz, TU.radius, 1.5)) { spot.x = nx; spot.z = nz; spot.y = gy; return; }
+    }
+  }
   AI.spawnGuard = function (type, spot, opts) {
     opts = opts || {};
+    spot = { x: spot.x, z: spot.z, y: spot.y, yaw: spot.yaw };
     var ty = TYPES[type] || TYPES.sentry, df = RP.diff();
     var a = RP.Chars.spawn(ty.kind);
     RP.R.scene.add(a.root);
     var y = spot.y != null ? spot.y : W.ground(spot.x, spot.z, W.terrainH(spot.x, spot.z) + 1.4).y   /* street level, not a roof above it */;
+    clearSpot(spot, y); if (spot.y != null) y = spot.y;
     var g = {
       actor: a, team: 'guard', type: type, ty: ty, alive: true, radius: TU.radius, pos: new T.Vector3(spot.x, y, spot.z), yaw: spot.yaw || 0,
       hp: ty.hp * df.hp, maxHp: ty.hp * df.hp, armour: ty.armour, weapon: opts.weapon || ty.weapon, mag: 0, aware: 0, state: opts.patrol ? 'patrol' : 'idle',
@@ -82,7 +93,9 @@
     opts = opts || {};
     var a = opts.actor || RP.Chars.spawn('guest', opts);   // (a traffic driver getting out keeps their own actor)
     if (!a.root.parent) RP.R.scene.add(a.root);
+    spot = { x: spot.x, z: spot.z, y: spot.y, yaw: spot.yaw };
     var y = spot.y != null ? spot.y : W.ground(spot.x, spot.z, W.terrainH(spot.x, spot.z) + 1.4).y   /* street level, not a roof above it */;
+    clearSpot(spot, y); if (spot.y != null) y = spot.y;
     var c = { actor: a, team: 'civ', alive: true, radius: TU.radius, pos: new T.Vector3(spot.x, y, spot.z), yaw: spot.yaw == null ? Math.random() * 6.28 : spot.yaw, state: 'idle',
       home: { x: spot.x, z: spot.z }, wander: opts.wander == null ? 6 : opts.wander, wait: Math.random() * 6, path: null, pathI: 0, speed: 0, fear: 0, think: Math.random(), talk: opts.talk };
     c.takeDamage = function (amt, info) { c.scare(info && info.point || c.pos, 4); };
@@ -141,7 +154,7 @@
     g.actor.playFull('takedownVictim', { fade: 0.1, hold: true });
     if (g.model) g.actor.hold(null);
     RP.emit('guardDown', g, { takedown: true });
-    setTimeout(function () { if (!g.actor.rag) { RP.Rag.start(g.actor, new T.Vector3(), null, { dead: true }); } }, 2500);
+    RP.after(2.5, function () { if (!g.actor.rag) { RP.Rag.start(g.actor, new T.Vector3(), null, { dead: true }); } });
   };
 
   // ------------------------------------------------------------------ speaking (subtitle + sound)
@@ -182,24 +195,49 @@
   AI.alertGuard = alertGuard;
 
   // ------------------------------------------------------------------ movement along a path
+  var _goal = { x: 0, z: 0 }, _want = new T.Vector3();
   function goTo(g, x, z, dt) {
     if (!g.path || g.repath <= 0 || !g.goal || Math.hypot(g.goal.x - x, g.goal.z - z) > 1.5) {
-      g.goal = { x: x, z: z }; g.path = W.path(g.pos.x, g.pos.z, x, z, 6000); g.pathI = 1; g.repath = 2 + Math.random();
+      g.goal = { x: x, z: z }; g.path = W.path(g.pos.x, g.pos.z, x, z, 6000, g.pos.y); g.pathI = g.path && g.path.snapped ? 0 : 1; g.repath = 2 + Math.random();
       if (!g.path) { g.path = [{ x: g.pos.x, z: g.pos.z }, { x: x, z: z }]; }
     }
     g.repath -= dt;
-    var tgt = g.path[Math.min(g.pathI, g.path.length - 1)];
+    // the path ends at the middle of the goal's 1 m cell: the last leg goes to the goal itself (a guard used to stop
+    // at the cell's middle, half a metre short of his cover spot, and run on the spot there for good)
+    var tgt = g.pathI >= g.path.length - 1 ? (_goal.x = x, _goal.z = z, _goal) : g.path[g.pathI];
     var dx = tgt.x - g.pos.x, dz = tgt.z - g.pos.z, d = Math.hypot(dx, dz);
-    if (d < 0.6 && g.pathI < g.path.length - 1) { g.pathI++; return goTo(g, x, z, 0); }
+    if ((d < 0.6 || (d < 1.6 && g.stuckT > 0.5)) && g.pathI < g.path.length - 1) { g.pathI++; return goTo(g, x, z, 0); }   // (someone standing on a waypoint can't be walked onto: go on to the next one)
     return { dx: d > 1e-3 ? dx / d : 0, dz: d > 1e-3 ? dz / d : 0, d: Math.hypot(x - g.pos.x, z - g.pos.z) };
   }
   function moveBody(e, dx, dz, speed, dt, faceMove) {
     e.speed = M.approach(e.speed, speed, speed > e.speed ? 7 : 10, dt);
-    // separation from others nearby
-    var sx = 0, sz = 0;
-    RP.G.ents.forEach(function (o) { if (o === e || !o.alive || o.team === 'player' && e.team !== 'civ') return; var ox = e.pos.x - o.pos.x, oz = e.pos.z - o.pos.z, d2 = ox * ox + oz * oz; if (d2 < 0.9 && d2 > 1e-4) { var d = Math.sqrt(d2); sx += ox / d * (0.95 - d); sz += oz / d * (0.95 - d); } });
+    // separation from others nearby, firm once they touch; and someone standing in the way is walked round (passing
+    // them on the side they are not on, so two people meeting head-on step the same way and pass) instead of into
+    var sx = 0, sz = 0, side = 0;
+    RP.G.ents.forEach(function (o) {
+      if (o === e || !o.alive || o.heli || o.team === 'player' && e.team !== 'civ') return;
+      var ox = e.pos.x - o.pos.x, oz = e.pos.z - o.pos.z, d2 = ox * ox + oz * oz;
+      if (d2 > 6.25 || d2 < 1e-4 || Math.abs(e.pos.y - o.pos.y) > 1.5) return;
+      var d = Math.sqrt(d2), nx = ox / d, nz = oz / d;
+      if (d < 0.95) { var k = (0.95 - d) * (d < 0.64 ? 4 : 1); sx += nx * k; sz += nz * k; }
+      var ahead = -(nx * dx + nz * dz), lat = (nz * dx - nx * dz) * d;   // (lat: how far to the side of our way they stand)
+      if (ahead > 0 && Math.abs(lat) < 0.9 && e.speed > 0.3) side += (lat >= 0 ? -1 : 1) * M.clamp((2.5 - d) / 1.3, 0, 1) * (1 - Math.abs(lat) / 0.9);
+    });
     var mx = dx * e.speed + sx * 2, mz = dz * e.speed + sz * 2;
+    if (side) { var sk = M.clamp(side, -1, 1) * e.speed * 0.9; mx += dz * sk; mz -= dx * sk; }
+    var px = e.pos.x, pz = e.pos.z;
     W.move(e.pos, mx * dt, mz * dt, e.radius, 1.7);
+    // stuck: walking but hardly getting anywhere the way they mean to go (a waypoint they cannot reach, a parked car
+    // or a tree in the way). Callers drop the walk after a few seconds rather than walk on the spot for good
+    // Also counted over half-second windows: barely moved at all, which the step-by-step measure misses when someone
+    // jostles to and fro in a corner or against another walker (a guard ran on the spot by the villa for 80 s).
+    // A caller that has dealt with it sets stuckT to 0, which starts both counts again.
+    var got = (e.pos.x - px) * dx + (e.pos.z - pz) * dz, k = e._stk || (e._stk = { x: px, z: pz, t: 0, n: 0, s: 0, last: e.stuckT });
+    if (e.stuckT !== k.last) { k.s = 0; k.n = 0; }
+    k.s = e.speed > 0.5 && got < e.speed * dt * 0.2 ? k.s + dt : 0;
+    k.t += dt;
+    if (k.t >= 0.5) { k.n = e.speed > 0.5 && Math.hypot(e.pos.x - k.x, e.pos.z - k.z) < e.speed * k.t * 0.15 ? k.n + k.t : 0; k.x = e.pos.x; k.z = e.pos.z; k.t = 0; }
+    e.stuckT = k.last = Math.max(k.s, k.n);
     var gr = W.ground(e.pos.x, e.pos.z, e.pos.y + 0.5, 0.5);
     e.pos.y = M.damp(e.pos.y, gr.y, 18, dt);
     if (faceMove && e.speed > 0.2) e.yaw = M.approachAngle(e.yaw, Math.atan2(dx, dz), 7, dt);
@@ -213,7 +251,7 @@
     var toP = p.pos.clone().sub(g.pos); var dP = toP.length();
     var range = g.def.range ? g.def.range[1] * 0.7 : 30;
     for (var i = 0; i < pts.length; i++) {
-      var c = pts[i]; if (c.taken && c.taken !== g) continue;
+      var c = pts[i]; if ((c.taken && c.taken !== g) || c === g.badCover) continue;
       if (Math.abs(c.y - g.pos.y) > 6) continue;
       var pc = new T.Vector3(p.pos.x - c.x, 0, p.pos.z - c.z), dpc = pc.length(); pc.divideScalar(dpc || 1);
       var protect = pc.x * c.dx + pc.z * c.dz;   // 1: the cover faces the player
@@ -289,16 +327,18 @@
       var wp = g.patrol[g.pi];
       if (g.wait > 0) { g.wait -= dt; g.speed = M.approach(g.speed, 0, 6, dt); if (wp.yaw != null) g.yaw = M.approachAngle(g.yaw, wp.yaw, 2, dt); return; }
       var mv = goTo(g, wp.x, wp.z, dt);
-      if (mv.d < 0.8) { g.pi = (g.pi + 1) % g.patrol.length; g.wait = wp.wait == null ? 2 + Math.random() * 3 : wp.wait; g.path = null; return; }
+      if (mv.d < 0.8 || g.stuckT > 3) { g.pi = (g.pi + 1) % g.patrol.length; g.wait = wp.wait == null ? 2 + Math.random() * 3 : wp.wait; g.path = null; g.stuckT = 0; return; }
       moveBody(g, mv.dx, mv.dz, TU.walk * 0.9, dt, true);
     } else {
       var d = Math.hypot(g.post.x - g.pos.x, g.post.z - g.pos.z);
-      if (d > 1) { var m2 = goTo(g, g.post.x, g.post.z, dt); moveBody(g, m2.dx, m2.dz, TU.walk, dt, true); }
+      if (d > 1 && g.stuckT > 3) { g.post.x = g.pos.x; g.post.z = g.pos.z; g.stuckT = 0; g.path = null; }   // can't get back to his post: this is his post now
+      else if (d > 1) { var m2 = goTo(g, g.post.x, g.post.z, dt); moveBody(g, m2.dx, m2.dz, TU.walk, dt, true); }
       else { g.speed = M.approach(g.speed, 0, 6, dt); g.wait -= dt; if (g.wait < 0) { g.wait = 4 + Math.random() * 5; g.lookYaw = g.post.yaw + (Math.random() - 0.5) * 1.6; } g.yaw = M.approachAngle(g.yaw, g.lookYaw == null ? g.post.yaw : g.lookYaw, 1.2, dt); }
     }
   }
   function suspicious(g, dt) {
     g.actor._up = 'aimIdle';
+    if (g.stuckT > 2) { g.investigate = { x: g.pos.x, y: g.pos.y, z: g.pos.z }; g.stuckT = 0; g.path = null; }   // can't get there: look from here
     var t = g.investigate;
     var mv = goTo(g, t.x, t.z, dt);
     if (mv.d > 1.5) moveBody(g, mv.dx, mv.dz, TU.walk, dt, true);
@@ -308,9 +348,11 @@
   }
   function search(g, dt) {
     g.actor._up = 'aimIdle';
-    if (!g.searchPt || g.searchPtT <= 0) {
-      var c = RP.Alert.searchCentre || g.lastSeen || g.pos, r = RP.Alert.searchR || 15;
-      g.searchPt = { x: c.x + (Math.random() - 0.5) * r * 1.4, z: c.z + (Math.random() - 0.5) * r * 1.4 }; g.searchPtT = 6 + Math.random() * 5;
+    if (!g.searchPt || g.searchPtT <= 0 || g.stuckT > 1.5) {
+      // a spot somewhere in the search circle that can be walked to (not inside a house or out over the cliff)
+      var c = RP.Alert.searchCentre || g.lastSeen || g.pos, r = RP.Alert.searchR || 15, sx, sz;
+      for (var k = 0; k < 8; k++) { sx = c.x + (Math.random() - 0.5) * r * 1.4; sz = c.z + (Math.random() - 0.5) * r * 1.4; if (W.navOk(sx, sz)) break; }
+      g.searchPt = { x: sx, z: sz }; g.searchPtT = 6 + Math.random() * 5; g.stuckT = 0; g.path = null;
     }
     g.searchPtT -= dt;
     var mv = goTo(g, g.searchPt.x, g.searchPt.z, dt);
@@ -349,7 +391,7 @@
       var dx = tgt.x - from.x, dz = tgt.z - from.z, L = Math.hypot(dx, dz), tf = L / 13;
       var v = new T.Vector3(dx / tf, (tgt.y - from.y + 0.5 * 9.8 * tf * tf) / tf, dz / tf);
       g.actor.playUpper('throw', { speed: 1.5 });
-      setTimeout(function () { if (g.alive) RP.Combat.throwProj('frag', g, from, v, WP.DEFS.frag); }, 400);
+      RP.after(0.4, function () { if (g.alive) RP.Combat.throwProj('frag', g, from, v, WP.DEFS.frag); });
     }
     // cover: choose (or re-choose when flanked / every few seconds)
     g.coverT -= dt;
@@ -365,7 +407,8 @@
       // run there, shooting on the move at a lower rate if they can see the player
       moveBody(g, mv.dx, mv.dz, 3.7 * (g.retreat ? 1.2 : 1), dt, !seen);
       if (seen) faceTo(g, p.pos, dt, 8);
-      if (mv.d < 0.5) { g.atCover = true; g.peekT = 0.6 + Math.random(); g.peek = 0; }
+      if (mv.d < 0.5 || (mv.d < 1.5 && g.stuckT > 1)) { g.atCover = true; g.peekT = 0.6 + Math.random(); g.peek = 0; }   // (near enough, and something is in the way: take cover here)
+      else if (g.stuckT > 2) { g.badCover = g.cover; g.cover.taken = null; g.cover = null; g.stuckT = 0; }   // can't get there: choose another spot
       shooting = seen && Math.random() < 0.5;
     } else if (g.cover && g.atCover) {
       g.speed = M.approach(g.speed, 0, 10, dt);
@@ -382,7 +425,9 @@
       g.strafeT -= dt;
       if (g.strafeT <= 0) { g.strafeDir = Math.random() < 0.5 ? 1 : -1; g.strafeT = 1 + Math.random() * 2; }
       var to = p.pos.clone().sub(g.pos); to.y = 0; var dd = to.length(); to.normalize();
-      var side = new T.Vector3(-to.z, 0, to.x).multiplyScalar(g.strafeDir), want = dd > (d.range ? d.range[1] * 0.5 : 20) ? to : side;
+      if (g.stuckT > 0.6) { g.strafeDir = -(g.strafeDir || 1); g.stuckT = 0; }
+      var side = new T.Vector3(-to.z, 0, to.x).multiplyScalar(g.strafeDir), want = side;
+      if (dd > (d.range ? d.range[1] * 0.5 : 20)) { var mc = goTo(g, p.pos.x, p.pos.z, dt); want = _want.set(mc.dx, 0, mc.dz); }   // close in along a path (straight at the player ran into the first wall between)
       if (!g.ty.stay) moveBody(g, want.x, want.z, dd > 12 ? 3.5 : 1.6, dt, false); else g.speed = 0;
       faceTo(g, p.pos, dt, 8);
       shooting = seen;
@@ -407,7 +452,8 @@
     var rate = 60 / d.rpm;
     // bursts: auto weapons fire 3-6 rounds then pause
     if (d.auto && g.burst >= 3 + Math.floor(Math.random() * 4)) { g.burst = 0; g.fireCd = 0.5 + Math.random() * 0.9; }
-    else g.fireCd = Math.max(rate, d.auto ? rate : 0.45 + Math.random() * 0.5);
+    else if (d.auto) g.fireCd = (g.fireCd < -rate ? 0 : g.fireCd) + rate;   // on the clock, like the player's guns
+    else g.fireCd = Math.max(rate, 0.45 + Math.random() * 0.5);
     var mz = g.model ? g.model.userData.muzzle.getWorldPosition(_m) : g.actor.chest(_m);
     // hit chance: accuracy x distance x player speed x cover x warm-up
     var range = d.range ? d.range[1] : 40;
@@ -443,14 +489,21 @@
       if (c.state === 'flee') {
         if (c.talk) { c.actor.stopFull(0.2); c.talk = false; }
         if (!c.path) {
-          var away = c.pos.clone().sub(c.from); away.y = 0; away.normalize();
-          var dest = c.pos.clone().addScaledVector(away, 25 + Math.random() * 15);
-          c.path = W.path(c.pos.x, c.pos.z, dest.x, dest.z, 4000) || [{ x: c.pos.x, z: c.pos.z }, { x: dest.x, z: dest.z }]; c.pathI = 1; c.fleeT = 10;
+          // away from the danger if the streets go that way, else as near that way as they allow (a way straight off
+          // the terrace's edge or into a house is no way: they ran on the spot against it); cornered, they cower
+          var away = c.pos.clone().sub(c.from), a0 = Math.atan2(away.z, away.x), L = 25 + Math.random() * 15;
+          for (var k = 0; k < 7 && !c.path; k++) {
+            var fa = a0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.55, fx = c.pos.x + Math.cos(fa) * L, fz = c.pos.z + Math.sin(fa) * L;
+            if (W.navOk(fx, fz)) c.path = W.path(c.pos.x, c.pos.z, fx, fz, 4000, c.pos.y);
+          }
+          if (!c.path) { c.state = 'cower'; c.cowerT = 6 + Math.random() * 4; c.speed = 0; return; }
+          c.pathI = c.path.snapped ? 0 : 1; c.fleeT = 10;
         }
         c.fleeT -= dt;
         var wp = c.path[Math.min(c.pathI, c.path.length - 1)], dx = wp.x - c.pos.x, dz = wp.z - c.pos.z, dd = Math.hypot(dx, dz);
-        if (dd < 0.7 && c.pathI < c.path.length - 1) c.pathI++;
-        if ((dd < 0.7 && c.pathI >= c.path.length - 1) || c.fleeT <= 0) { c.state = 'cower'; c.cowerT = 8 + Math.random() * 6; c.speed = 0; }
+        if ((dd < 0.7 || (dd < 1.6 && c.stuckT > 0.5)) && c.pathI < c.path.length - 1) c.pathI++;
+        if (c.stuckT > 1.5) { var ra = Math.random() * 6.28; c.path = null; c.stuckT = 0; c.from = c.pos.clone().add(new T.Vector3(Math.cos(ra), 0, Math.sin(ra))); }   // blocked: run another way
+        else if ((dd < 0.7 && c.pathI >= c.path.length - 1) || c.fleeT <= 0) { c.state = 'cower'; c.cowerT = 8 + Math.random() * 6; c.speed = 0; }
         else moveBody(c, dd ? dx / dd : 0, dd ? dz / dd : 0, 4.6, dt, true);
       } else if (c.state === 'cower') {
         c.speed = M.approach(c.speed, 0, 8, dt); c.cowerT -= dt;
@@ -462,9 +515,10 @@
         if (c.wait <= 0 && !c.path && c.wander > 0) {
           var a = Math.random() * 6.28, r = Math.random() * c.wander;
           var tx = c.home.x + Math.cos(a) * r, tz = c.home.z + Math.sin(a) * r;
-          if (W.navOk(tx, tz)) { c.path = W.path(c.pos.x, c.pos.z, tx, tz, 1500); c.pathI = 1; }
+          if (W.navOk(tx, tz)) { c.path = W.path(c.pos.x, c.pos.z, tx, tz, 1500, c.pos.y); c.pathI = c.path && c.path.snapped ? 0 : 1; }
           c.wait = 5 + Math.random() * 8;
         }
+        if (c.path && c.stuckT > 2.5) { c.path = null; c.stuckT = 0; c.wait = 1 + Math.random() * 3; }   // can't get there: stop and choose again
         if (c.path) {
           var w2 = c.path[Math.min(c.pathI, c.path.length - 1)], ex = w2.x - c.pos.x, ez = w2.z - c.pos.z, ed = Math.hypot(ex, ez);
           if (ed < 0.5) { if (c.pathI < c.path.length - 1) c.pathI++; else c.path = null; }
@@ -478,7 +532,8 @@
   AI.frame = function (dt) {
     RP.G.guards.forEach(function (g) {
       var a = g.actor;
-      a.root.position.copy(g.pos); a.root.rotation.y = g.yaw;
+      if (RP.Rag.atRest(a)) return;   // a body lying still stays as it was last posed
+      a.root.position.copy(g.rpos || g.pos); a.root.rotation.y = g.ryaw != null ? g.ryaw : g.yaw;
       if (!g.alive || g.down) { if (a.rag || g.ko) a.update(dt); return; }
       var rel = M.wrap(g.moveYaw - g.yaw);
       var up = g.actor._up || 'holdRifle'; if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : 'holdPistol';
@@ -491,7 +546,7 @@
       a.update(dt);
     });
     RP.G.civilians.forEach(function (c) {
-      var a = c.actor; a.root.position.copy(c.pos); a.root.rotation.y = c.yaw;
+      var a = c.actor; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
       a.drive({ speed: c.speed, dir: 0, strafe: 0, stealth: c.state === 'cower' ? 1 : 0, sprint: c.speed > 4 ? 1 : 0 });
       a.setUpper(c.state === 'cower' ? null : null);
       a.update(dt);
