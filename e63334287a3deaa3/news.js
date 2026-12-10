@@ -113,6 +113,19 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.58', title: 'New game: Backrooms Escape', kind: 'game',
+     games: ['Backrooms Escape:backrooms-escape'], img: 'm/thumbs/backrooms-escape.jpg', tags: ['Backrooms Escape', 'Horror'], items: [
+      'A new first-person horror game: you\'ve noclipped into the endless yellow rooms of Level 0.',
+      'Find five lost tapes, then reach the green EXIT door before the tall thing that lives there finds you.',
+      'It follows sounds and chases on sight: crouch to stay quiet, run to break away, and watch your sanity in the dark.',
+      'A new maze every run, Easy, Normal and Nightmare, and your best escape time for each. Plays on phones too.']},
+    {date: '2026-12-10', version: '2.57', title: 'Leaf Sweep: four new stories, 20 new gardens', kind: 'feature',
+     cover: '20 new levels!', tags: ['Leaf Sweep'], items: [
+      'Four new stories with five gardens each, picked from the Stories button on the title.',
+      'Hollow Farm is the gentlest: a farmhouse garden, a barnyard, raised beds, a paddock and a pond meadow.',
+      'Ferry Street Allotments is busier: bean rows, sheds, pumpkins and beds for the leaves to catch on.',
+      'Hollin College has stone courts where leaves slide far, a cloister full of pillars and a big deer lawn.',
+      'Ashcombe Castle is the hardest: thick leaves, a knot garden with no chutes and the keep terrace.']},
     {date: '2026-12-10', version: '2.56', title: 'Badges: a new Toilet Attendant badge', kind: 'feature',
      cover: 'New crew badge', tags: ['Badges'], items: [
       'A new crew badge, Toilet Attendant, given by the Captains. It sits below Economy, whatever your miles.',

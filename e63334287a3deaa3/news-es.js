@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New game: Backrooms Escape": "Juego nuevo: Backrooms Escape",
+    "Backrooms Escape": "Backrooms Escape",
+    "Horror": "Terror",
+    "A new first-person horror game: you've noclipped into the endless yellow rooms of Level 0.": "Un nuevo juego de terror en primera persona: atravesaste la realidad y caíste en las habitaciones amarillas sin fin del Nivel 0.",
+    "Find five lost tapes, then reach the green EXIT door before the tall thing that lives there finds you.": "Encuentra cinco cintas perdidas y llega a la puerta verde de EXIT antes de que te encuentre la cosa alta que vive allí.",
+    "It follows sounds and chases on sight: crouch to stay quiet, run to break away, and watch your sanity in the dark.": "Sigue los ruidos y te persigue en cuanto te ve: agáchate para no hacer ruido, corre para escapar y cuida tu cordura en la oscuridad.",
+    "A new maze every run, Easy, Normal and Nightmare, and your best escape time for each. Plays on phones too.": "Un laberinto nuevo en cada partida, Fácil, Normal y Pesadilla, y tu mejor tiempo de escape en cada uno. También se juega en el teléfono.",
+    "Leaf Sweep: four new stories, 20 new gardens": "Leaf Sweep: cuatro historias nuevas, 20 jardines nuevos",
+    "20 new levels!": "¡20 niveles nuevos!",
+    "Leaf Sweep": "Leaf Sweep",
+    "Four new stories with five gardens each, picked from the Stories button on the title.": "Cuatro historias nuevas con cinco jardines cada una, que eliges con el botón Historias en la portada.",
+    "Hollow Farm is the gentlest: a farmhouse garden, a barnyard, raised beds, a paddock and a pond meadow.": "La Granja Hondonada es la más tranquila: el jardín de la casa, un corral, canteros elevados, un potrero y un prado con estanque.",
+    "Ferry Street Allotments is busier: bean rows, sheds, pumpkins and beds for the leaves to catch on.": "Los huertos de la calle Ferry tienen más cosas: hileras de frijoles, casetas, calabazas y canteros donde se atoran las hojas.",
+    "Hollin College has stone courts where leaves slide far, a cloister full of pillars and a big deer lawn.": "El Colegio Hollin tiene patios de piedra donde las hojas se deslizan lejos, un claustro lleno de columnas y un gran prado de ciervos.",
+    "Ashcombe Castle is the hardest: thick leaves, a knot garden with no chutes and the keep terrace.": "El Castillo de Ashcombe es el más difícil: hojas espesas, un jardín de nudos sin rejillas y la terraza de la torre.",
     "Badges: a new Toilet Attendant badge": "Insignias: nueva insignia de Toilet Attendant",
     "New crew badge": "Nueva insignia de tripulación",
     "Badges": "Insignias",
