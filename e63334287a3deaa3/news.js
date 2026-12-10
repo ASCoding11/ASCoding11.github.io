@@ -1862,6 +1862,14 @@
       for (var i = 0; i < gs.length; i++) if (h.indexOf(gs[i].n) >= 0) return '';
       return gs.length === 1 ? gs[0].n : T('{a} & {b}', { a: gs[0].n, b: gs[1].n });
     }
+    // The masthead: the game's name (two joined: "Flood Crew & Leaf Sweep") instead of Back Room, so the kicker
+    // needn't say it. A new game keeps Back Room, as its name is already the headline; so do stories about no game or
+    // three or more, and the teasers.
+    function mastOf(s) {
+      if (s.brief || s.kind === 'soon' || !s.gs.length || s.gs.length > 2) return '';
+      if (s.spot || (s.kind === 'game' && s.gs.length === 1)) return '';
+      return s.gs.length === 1 ? s.gs[0].n : T('{a} & {b}', { a: s.gs[0].n, b: s.gs[1].n });
+    }
     // An entry's title in the page's language, less a leading "Game name:".
     function bare(e) {
       var t = T(e.title), c = e.title.indexOf(':');
@@ -1951,6 +1959,8 @@
       cv.appendChild(photo(s, i < 2)); fx(cv);
       var band = el('span', 'nws-band'), mast = el('span', 'nws-mast', 'Back Room'), iss = el('span', 'nws-iss');
       band.setAttribute('aria-hidden', 'true'); iss.setAttribute('data-noi18n', '');
+      if (mastOf(s)) { mast.textContent = mastOf(s); mast.setAttribute('data-noi18n', ''); }
+      mast.id = 'nws-m' + i;
       band.append(mast, iss); cv.appendChild(band);
       if (s.kind === 'game' || s.spot) { var bu = el('span', 'nws-burst', s.gs.length > 1 ? 'New games!' : 'New game!'); bu.setAttribute('aria-hidden', 'true'); cv.appendChild(bu); }
       var tx = el('span', 'nws-tx'), kick = el('span', 'nws-kick'), hl = el('span', 'nws-hl'), deck = el('span', 'nws-deck'), rd = el('span', 'nws-read');
@@ -1958,10 +1968,10 @@
       [kick, hl, deck].forEach(function (x) { x.setAttribute('data-noi18n', ''); });
       rd.setAttribute('aria-hidden', 'true'); rd.append(el('span', '', 'Read the story'), ' \u2192');
       tx.append(kick, hl, deck, rd); cv.appendChild(tx);
-      cv.setAttribute('aria-labelledby', kick.id + ' ' + hl.id); cv.setAttribute('aria-describedby', deck.id);
+      cv.setAttribute('aria-labelledby', (mastOf(s) ? mast.id + ' ' : '') + kick.id + ' ' + hl.id); cv.setAttribute('aria-describedby', deck.id);
       function draw() {
         var h = headOf(s), dk = deckOf(s);
-        kick.textContent = kick.dataset.full = T(kickOf(s)) + (h.g ? ' \u00b7 ' + h.g : ''); kick.dataset.short = h.g;
+        kick.textContent = T(kickOf(s)) + (h.g && !mastOf(s) ? ' \u00b7 ' + h.g : '');
         hl.textContent = h.h; deck.textContent = dk; deck.hidden = !dk;
         var no = issueOf(s.e);
         iss.textContent = ''; if (no) iss.append(no + ' \u00b7 ');
@@ -1999,11 +2009,8 @@
     function fit() {
       fitQ = 0;
       rack.querySelectorAll('.nws-cv').forEach(function (cv) {
-        var hl = cv.querySelector('.nws-hl'), W = cv.clientWidth, kk = cv.querySelector('.nws-kick'); if (!hl || !W) return;
-        if (kk && kk.dataset.full) {
-          kk.textContent = kk.dataset.full;
-          if (kk.dataset.short && kk.scrollWidth > kk.clientWidth + 1) kk.textContent = kk.dataset.short;
-        }
+        var hl = cv.querySelector('.nws-hl'), W = cv.clientWidth; if (!hl || !W) return;
+        fitMast(cv);
         var lead = cv.classList.contains('lead'), wide = lead && W > cv.clientHeight;
         var maxH = cv.clientHeight * (wide ? .42 : .36), lo = 14, hi = Math.min(wide ? 132 : 96, W * (wide ? .2 : .3)), best = lo;
         for (var k = 0; k < 8; k++) {
@@ -2017,6 +2024,15 @@
       lis.forEach(function (li) { li.hidden = false; });
       lis.forEach(function (li) { if (li.offsetTop - brL.offsetTop + li.offsetHeight > H + 1) li.hidden = true; });
       scrolled();
+    }
+    // A game's name in the masthead shrinks to fit the top of its cover (beside the issue line on a wide lead cover).
+    function fitMast(box) {
+      var m = box.querySelector('.nws-mast'), b = box.querySelector('.nws-band'), is = box.querySelector('.nws-iss');
+      if (!m || !b) return;
+      m.style.fontSize = '';
+      var cs = getComputedStyle(b), room = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (getComputedStyle(b).flexDirection === 'row' && is) room -= is.offsetWidth + 12;
+      if (m.scrollWidth > room && room > 0) m.style.fontSize = Math.max(11, Math.floor(parseFloat(getComputedStyle(m).fontSize) * room / m.scrollWidth)) + 'px';
     }
     function refit() { if (!fitQ) fitQ = requestAnimationFrame(fit); }
     if (window.ResizeObserver) new ResizeObserver(refit).observe(rack); else window.addEventListener('resize', refit);
@@ -2134,6 +2150,7 @@
         if (!reduce && typeof d.animate === 'function') d.animate([{ opacity: 0, transform: 'translateY(16px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' });
       }
       d.scrollTop = 0;
+      var fg = d.querySelector('.nws-st-fig'); if (fg) fitMast(fg);
       var x = d.querySelector('[data-first]') || d.querySelector('.nws-x');
       if (x) x.focus({ preventScroll: true });
       // opening anything marks every entry seen, as opening the list always did
@@ -2187,13 +2204,14 @@
       var fig = el('div', 'nws-st-fig'); fig.setAttribute('aria-hidden', 'true');
       fig.appendChild(photo(s, true)); fx(fig);
       var band = el('span', 'nws-band'), iss = el('span', 'nws-iss'); iss.setAttribute('data-noi18n', ''); iss.textContent = issueOf(e);
-      band.append(el('span', 'nws-mast', 'Back Room'), iss); fig.appendChild(band);
+      var sm = el('span', 'nws-mast', mastOf(s) || 'Back Room'); if (mastOf(s)) sm.setAttribute('data-noi18n', '');
+      band.append(sm, iss); fig.appendChild(band);
       if (s.kind === 'game') fig.appendChild(el('span', 'nws-burst', s.gs.length > 1 ? 'New games!' : 'New game!'));
       var body = el('div', 'nws-st-body');
       // the same kicker and headline as its cover: the kind (and game) in the kicker, so the headline needn't repeat them
       var hd = headOf(s), k = el('span', 'nws-st-k'), hl = el('p', 'nws-st-hl');
       k.setAttribute('data-noi18n', ''); hl.setAttribute('data-noi18n', '');
-      k.textContent = (s.brief ? T(KIND[s.kind]) : T(kickOf(s))) + (hd.g ? ' \u00b7 ' + hd.g : '');
+      k.textContent = (s.brief ? T(KIND[s.kind]) : T(kickOf(s))) + (hd.g && !mastOf(s) ? ' \u00b7 ' + hd.g : '');
       hl.textContent = hd.h; hl.id = 'nws-st-h'; hl.setAttribute('role', 'heading'); hl.setAttribute('aria-level', '2');
       body.append(k, hl);
       // under a cover line, the plain title says what changed ("Smarter monster" / "It hunts every hall"), unless it
