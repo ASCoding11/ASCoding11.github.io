@@ -218,7 +218,6 @@ Twopenny halfpenny|tuppenny hapenny|twopenny|tuppenny
 Picayune
 De minimis
 Footling
-Niggling
 Fiddling
 Unpretentious
 # ---- a small voice, and feeling small
