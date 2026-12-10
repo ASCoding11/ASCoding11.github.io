@@ -252,8 +252,8 @@ boonie|boonie hats|giggle hat|boonie cap|bonnie hat|booney|military boonie
 gatsby|gatsby caps
 homburg|homburg hats|godfather hat|anthony eden hat|churchill hat
 cavalier|cavalier hats|three musketeers hat|chevaliers hat|plumed hat|feathered hat
-bicorne|bicorn|bicorn hat|napoleon hat|napoleons hat|napoleon bonaparte hat|chapeau bras|admiral hat|two cornered hat|bicorne hats
-tricorne|tricorn hat|three cornered hat|three-cornered hat|cocked hat|tri corner hat|tricorner hat|colonial hat|revolutionary war hat|tricornered hat|paul revere hat|george washington hat|minuteman hat|tricorne hats
+bicorne|bicorn|bicorn hat|napoleon hat|napoleons hat|napoleon bonaparte hat|admiral hat|two cornered hat|bicorne hats
+tricorne|three cornered hat|three-cornered hat|cocked hat|tri corner hat|tricorner hat|colonial hat|revolutionary war hat|tricornered hat|paul revere hat|george washington hat|minuteman hat|tricorne hats
 mitre|bishops hat|bishop hat|popes hat|pope hat|bishops mitre|mitres|bishop's mitre|miter hat
 zucchetto|pileolus|bishops skullcap|popes skullcap|zuchetto
 biretta|priest hat|priests hat|cardinals biretta|berretta
@@ -265,7 +265,7 @@ circlet|circlets
 laurel wreath|laurel crown|laurels|olive wreath|roman wreath|caesar wreath|laurel wreath crown|wreath|olive crown|greek wreath
 headdress|headdresses|feather headdress|head dress|feathered headdress|native american headdress|headress
 war bonnet|warbonnet|war bonnets|eagle feather headdress|plains headdress|chiefs headdress
-coonskin|coon skin cap|raccoon hat|raccoon skin hat|racoon hat|raccoon cap|coonskin hat|raccoon tail hat|frontier hat|coonskin caps
+coonskin|raccoon hat|raccoon skin hat|racoon hat|raccoon cap|coonskin hat|raccoon tail hat|frontier hat|coonskin caps
 davy crockett|daniel boone hat|davy crocket hat|davy crockett cap
 aviator|pilot hat|aviators hat|flying helmet|flight helmet|leather flying helmet|aviator helmet|leather aviator cap|amelia earhart hat|flying cap|pilot helmet|pilots hat
 bomber|bomber hats|ear flap hat|earflap hat|flap hat|ear flaps hat|hat with ear flaps
@@ -297,9 +297,9 @@ five-panel|five panel|5 panel|5 panel hat|five panel cap|5 panel cap|camp cap|ca
 fitted|fitted hat|fitted caps|59fifty|new era fitted|new era cap|fitted baseball cap|flexfit|flex fit|fitteds
 dad hat|dad cap|dad hats|unstructured cap|polo cap
 conical|asian conical hat|rice paddy hat|chinese hat|vietnamese hat|rice farmer hat|paddy hat|bamboo hat|asian rice hat|douli|dou li|asian hat|caping|do un|non la hat|nón lá|raiden hat|conical straw hat|sedge hat|cone hat asian
-salakot|salacot hat|filipino hat|salakots
+salakot|filipino hat|salakots
 kasa|amigasa|sandogasa|takuhatsugasa|tengai|komuso hat|japanese straw hat|samurai straw hat|ronin hat|basket hat komuso
-topi|nepali topi|nepali hat|sindhi topi|sindhi cap|himachali cap|kullu cap|pahari topi|kashmiri cap
+topi|nepali hat|sindhi topi|sindhi cap|himachali cap|kullu cap|pahari topi|kashmiri cap
 gandhi cap|gandhi topi|nehru cap|nehru hat|gandhi hat|white cap india
 pakol|pakul|chitrali cap|afghan hat|afghan cap|pashtun cap|pakols|khapol|massoud hat
 karakul|jinnah cap|karakul hats|astrakhan hat|astrakhan cap|persian lamb hat|karzai hat|qaraqul hat
@@ -481,10 +481,10 @@ Wedding crown|bridal crown|stefana|wedding crowns|orthodox wedding crown
 Beguin|beguine cap|medieval baby cap
 Fontange|frelange|commode headdress|fontange headdress|fontanges
 Leghorn hat|leghorn|leghorn straw hat|tuscan straw hat|florentine hat
-Boudoir cap|lingerie cap|breakfast cap|morning cap
+Boudoir cap|breakfast cap|morning cap
 Smoking cap|lounging cap|victorian smoking cap|smoking hat
 Toque hat women|ladies toque|brimless hat|toque women
-Chemo cap|chemo hat|chemo turban|turban cap|chemo beanie
+Chemo cap|chemo hat|chemo turban|chemo beanie
 # ---- helmets and military headwear
 Pickelhaube|spiked helmet|prussian helmet|german spiked helmet|kaiser helmet|pickelhaube helmet|pickle helmet|spike helmet|pickelhauben
 Stahlhelm|german helmet|steel helmet german|coal scuttle helmet|stahlhelme
@@ -655,6 +655,8 @@ golf cap
 # not a kind of hat: the French word for any hat, and a hat that is merely woven
 chapeau
 woven hat
+# a sou'wester is one kind of rain hat, not the word for all of them
+sou'wester|rain hat
 # "side" alone is not the side cap
 garrison|side
 
