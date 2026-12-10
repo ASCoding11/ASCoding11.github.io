@@ -1,0 +1,530 @@
+list: ab_themeparks
+# Curated answers for the list "ab_themeparks" (bank file l-ab_themeparks.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
+#   862 | Name a theme park or amusement park
+# Then: node tools/curate.js check ab_themeparks
+#
+# Checked December 2026: Epic Universe opened May 2025, Six Flags Qiddiya City at the end of 2025, Universal Kids
+# Resort (Frisco, Texas) on 1 July 2026, and Walt Disney Studios Park became Disney Adventure World in March 2026.
+# Closed parks still count (people name AstroWorld and Action Park), but parks that were only announced do not.
+
+[said]
+# What a mostly American class types: Disney and Six Flags first, then Universal, the big coaster parks and the
+# other Disney parks, then the regional parks each part of the country grows up with.
+Disneyland
+Walt Disney World
+Six Flags
+--- 3
+Universal Studios
+Cedar Point
+Magic Kingdom
+Busch Gardens
+SeaWorld
+Six Flags Magic Mountain
+Knott's Berry Farm
+--- 10
+Epcot
+Kings Island
+Hersheypark
+Legoland
+Six Flags Great Adventure
+Islands of Adventure
+Epic Universe
+Dollywood
+Hollywood Studios
+Animal Kingdom
+Carowinds
+Kings Dominion
+Coney Island
+Disneyland Paris
+Tokyo Disneyland
+Universal Studios Hollywood
+Six Flags Over Texas
+Six Flags Over Georgia
+Disney California Adventure
+Silver Dollar City
+--- 30
+# Said, but by few (70)
+Six Flags Fiesta Texas
+Six Flags Great America
+Universal Studios Florida
+Canada's Wonderland
+Universal Studios Japan
+Hong Kong Disneyland
+Shanghai Disneyland
+Lagoon
+Dorney Park
+Valleyfair
+Worlds of Fun
+Elitch Gardens
+Kentucky Kingdom
+Sesame Place
+Typhoon Lagoon
+Blizzard Beach
+Volcano Bay
+Six Flags New England
+Six Flags St. Louis
+Six Flags America
+California's Great America
+Six Flags Discovery Kingdom
+Thorpe Park
+Blackpool Pleasure Beach
+PortAventura
+Lotte World
+Universal Studios Singapore
+Luna Park
+Santa Cruz Beach Boardwalk
+Adventureland
+Silverwood
+Fun Spot America
+Peppa Pig Theme Park
+Michigan's Adventure
+Schlitterbahn
+AstroWorld
+Six Flags New Orleans
+Universal Kids Resort
+Six Flags Qiddiya City
+Aquatica
+Discovery Cove
+Busch Gardens Williamsburg
+Great Wolf Lodge
+Kalahari
+Nickelodeon Universe
+Disney Adventure World
+Universal Studios Beijing
+Fuji-Q Highland
+Six Flags Darien Lake
+Six Flags Over Georgia White Water
+
+[lure]
+# The "deep" picks many people reach for: Europe's famous parks, the Abu Dhabi record park, and the fan favourites.
+Tivoli Gardens
+Europa-Park
+Alton Towers
+Ferrari World
+Holiday World
+Kennywood
+Tokyo DisneySea
+
+[gem]
+# Real parks a few players know: the world's oldest (Bakken, 1583) and America's oldest running one (Lake
+# Compounce), Tokyo's century-old Hanayashiki, the Studio Ghibli park, New Jersey's infamous Action Park, France's
+# history park, Pennsylvania's free-entry Knoebels, and the Dutch fairy-tale park.
+Bakken
+Lake Compounce
+Hanayashiki
+Ghibli Park
+Action Park
+Puy du Fou
+Knoebels
+Efteling
+
+[deep]
+# Hand-written weight-3 parks that only travellers and fans name.
+Ocean Park
+Everland
+Gardaland
+Phantasialand
+Dreamworld
+Movie World
+Liseberg
+
+[drop]
+# Not theme or amusement parks: a city park, a race track, a national park, a ramen museum, an aquarium, a market
+# complex, a project that was never built, a planned city, and a land inside a park.
+Gorky Park
+Motegi Circuit
+Ayub National Park
+Shin-Yokohama Ramen Museum
+Coral World Underwater Observatory
+Izmailovo Kremlin
+Universal Studios Dubailand
+Dubailand
+Qiddiya City
+Avengers Campus
+# The same park twice: their spellings move to the hand-written answer below.
+Universal Beijing
+Disneyland Park
+Disney's Animal Kingdom
+Tokyo Disney Resort
+Dyrehavsbakken
+
+[add]
+# ---- spellings
+Disneyland|disneyland park|disneyland california|disneyland anaheim|disneyland resort
+Animal Kingdom|disneys animal kingdom|disney animal kingdom
+Tokyo Disneyland|tokyo disney resort|tokyo disney
+Bakken|dyrehavsbakken
+Six Flags|six flag|6 flags
+SeaWorld|sea world|seaworld orlando|seaworld san diego|seaworld san antonio
+Busch Gardens|busch gardens tampa|busch gardens tampa bay
+Knott's Berry Farm|knotts|knotts berry farm
+Hersheypark|hershey
+Kings Island|kings islands
+Coney Island|coney island luna park
+Universal Studios Beijing|universal beijing|universal beijing resort
+Disney California Adventure|california adventure|disneys california adventure
+Universal Studios Hollywood|universal hollywood
+Universal Studios Florida|universal orlando|universal studios orlando
+Disney Adventure World|walt disney studios park|walt disney studios|disney studios paris
+Europa-Park|europapark|europa park rust
+PortAventura|port aventura|portaventura park|portaventura world
+Lotte World|lotte world adventure
+Six Flags Over Texas|sfot
+Six Flags Over Georgia|sfog
+# ---- the US: Disney, Universal, Six Flags and the old Cedar Fair parks
+Universal Kids Resort|universal kids
+Volcano Bay|universal volcano bay
+Typhoon Lagoon|disneys typhoon lagoon
+Blizzard Beach|disneys blizzard beach
+River Country|disneys river country
+Six Flags Great America|great america
+California's Great America|californias great america
+Six Flags New England
+Six Flags St. Louis|six flags st louis
+Six Flags America
+Six Flags Discovery Kingdom|discovery kingdom|marine world
+Six Flags Darien Lake|darien lake
+Six Flags Frontier City|frontier city
+Six Flags Kentucky Kingdom
+Six Flags Over Georgia White Water|six flags white water
+Six Flags Hurricane Harbor|hurricane harbor
+Six Flags New Orleans|jazzland
+Six Flags Qiddiya City|six flags qiddiya
+Six Flags AstroWorld|astroworld|astro world
+Six Flags Power Plant
+Six Flags Great Escape|great escape|the great escape
+Valleyfair|valley fair
+Dorney Park|dorney park and wildwater kingdom
+Michigan's Adventure|michigans adventure
+Worlds of Fun|world of fun
+Schlitterbahn
+Knott's Soak City|soak city
+Cedar Point Shores
+Kings Island Soak City
+Carowinds Carolina Harbor
+Geauga Lake
+# ---- SeaWorld, Busch and Sesame
+Aquatica
+Discovery Cove
+Sesame Place
+Busch Gardens Williamsburg|williamsburg busch gardens
+Adventure Island
+Water Country USA
+SeaWorld Abu Dhabi
+# ---- Legoland and Merlin
+Legoland New York
+Legoland Billund Resort|legoland billund|legoland denmark
+Legoland Deutschland Resort|legoland deutschland|legoland germany
+Legoland Japan
+Legoland Korea
+Legoland Shanghai
+Legoland Dubai
+Legoland Malaysia Resort|legoland malaysia
+Peppa Pig Theme Park|peppa pig world
+Chessington World of Adventures|chessington
+# ---- the rest of the US
+Fun Spot America|fun spot
+Kennywood
+Idlewild
+Waldameer
+Knoebels|knoebels amusement resort
+DelGrosso's|delgrossos
+Dutch Wonderland
+Lakemont Park
+Conneaut Lake Park
+Clementon Park
+Six Flags Wild Safari|wild safari
+Playland|rye playland
+Luna Park|luna park coney island|luna park melbourne
+Deno's Wonder Wheel Park|denos wonder wheel park
+Steeplechase Park
+Dreamland Coney Island|dreamland coney
+Palisades Amusement Park
+Freedomland
+Action Park|mountain creek
+Keansburg Amusement Park|keansburg
+Jenkinson's|jenkinsons boardwalk
+Morey's Piers|moreys piers
+Casino Pier
+Wildwood
+Story Land|storyland
+Santa's Village
+Canobie Lake Park|canobie
+Lake Compounce
+Quassy
+Six Flags New England Riverside|riverside park
+Edaville|edaville family theme park
+Funtown Splashtown
+Ocean Beach Park
+Rocky Point Park
+Seabreeze
+Martin's Fantasy Island|fantasy island
+Enchanted Forest
+Dollywood's Splash Country|splash country
+Wild Adventures
+Gatorland
+Fun Spot Kissimmee
+Legoland Florida Resort
+Cypress Gardens
+Weeki Wachee Springs
+Holy Land Experience
+Lake Winnepesaukah|lake winnie
+Rock City
+Beech Bend
+Magic Springs
+Wild Rivers
+Alabama Adventure
+Frontier Town
+Ghost Town in the Sky
+Tweetsie Railroad|tweetsie
+Heritage USA
+Busch Gardens Van Nuys
+Opryland
+Libertyland
+Kiddieland
+Riverview Park
+Euclid Beach Park
+Chippewa Lake Park
+Coney Island Cincinnati
+Kings Island Kiddie
+Stricker's Grove
+Camden Park
+Indiana Beach
+Holiday World|holiday world and splashin safari|santa claus land
+Little Amerricka
+Bay Beach Amusement Park|bay beach
+Mt. Olympus|mount olympus water and theme park
+Noah's Ark Waterpark|noahs ark
+Nickelodeon Universe|nickelodeon universe new jersey|camp snoopy
+Arnolds Park
+Adventureland
+Worlds of Fun Oceans of Fun|oceans of fun
+Silver Dollar City White Water
+Frontier City
+Wonderland Amusement Park
+Kemah Boardwalk
+Cliff's Amusement Park|cliffs
+Elitch Gardens
+Lagoon
+Castle Amusement Park
+Oaks Amusement Park|oaks park
+Wild Waves
+Silverwood
+Pacific Park
+Belmont Park
+Gilroy Gardens
+Castle Park
+Disney's Blizzard Beach Water Park
+Santa Cruz Beach Boardwalk|santa cruz boardwalk
+Pacific Ocean Park
+Lake Dolores
+Calico Ghost Town
+Hard Rock Park
+Great Wolf Lodge
+Kalahari|kalahari resorts
+Epic Waters
+Wet 'n Wild|wet n wild|wet and wild
+Wet 'n Wild Orlando
+Hawaiian Falls
+Splash Kingdom
+Raging Waters
+Dollywood's DreamMore
+# ---- Canada and Latin America
+La Ronde|six flags la ronde
+Galaxyland
+Playland Vancouver|pne playland
+Calaway Park
+Marineland
+Wild Water Kingdom
+Six Flags México|six flags mexico
+La Feria de Chapultepec|la feria chapultepec
+Xcaret
+Kataplum
+Beto Carrero World
+Hopi Hari
+Beach Park
+Playcenter
+Fantasilandia
+Mundo Aventura
+Salitre Mágico|salitre magico
+Parque del Café|parque del cafe
+Parque de la Costa
+Divertilandia
+# ---- Europe
+Disney Village
+Parc Astérix|parc asterix
+Futuroscope
+Walibi Rhône-Alpes|walibi rhone alpes
+Nigloland
+Vulcania
+La Mer de Sable
+Bagatelle
+Fraispertuis City
+Jardin d'Acclimatation|jardin dacclimatation
+Rulantica
+Tripsdrill|erlebnispark tripsdrill
+Movie Park Germany|movie park
+Heide Park|heide park resort
+Hansa-Park|hansa park
+Holiday Park
+Phantasialand
+Freizeitpark Plohn
+Belantis
+Skyline Park
+Spreepark
+Tropical Islands
+Walibi Holland
+Walibi Belgium
+Toverland
+Duinrell
+Slagharen
+Madurodam
+Attractiepark Toverland
+Plopsaland|plopsaland de panne
+Bobbejaanland
+Pairi Daiza
+Tivoli Friheden
+Fårup Sommerland|farup sommerland
+Djurs Sommerland
+BonBon-Land
+Gröna Lund|grona lund
+Kolmården|kolmarden
+Astrid Lindgren's World|astrid lindgrens world
+Liseberg
+Tusenfryd
+Kristiansand Zoo and Amusement Park|kristiansand dyrepark
+Hunderfossen Familiepark|hunderfossen
+Linnanmäki|linnanmaki
+Särkänniemi|sarkanniemi
+PowerPark
+Moomin World|moominworld
+Santa Park
+Santa Claus Village
+Energylandia
+Suntago
+Legendia
+Prater|wiener prater
+Familypark
+Minimundus
+Gardaland
+Mirabilandia
+Cinecittà World|cinecitta world
+Rainbow MagicLand|rainbow magicland
+Etnaland
+Leolandia
+Movieland Park|movieland
+Italia in Miniatura
+Ferrari Land
+Caribe Aquatic Park
+Parque Warner Madrid|warner madrid|parque warner
+Parque de Atracciones de Madrid|parque de atracciones
+Isla Mágica|isla magica
+Terra Mítica|terra mitica
+Tibidabo Amusement Park|tibidabo
+Puy du Fou España|puy du fou espana
+Terra Natura
+Dinópolis|dinopolis
+Zoomarine
+Portugal dos Pequenitos
+Drayton Manor
+Flamingo Land
+Paultons Park|paultons
+Lightwater Valley
+Adventure Island Southend
+Fantasy Island Skegness
+Pleasurewood Hills
+Gulliver's|gullivers
+Oakwood Theme Park|oakwood
+M&D's|m and ds|mds scotlands theme park
+Emerald Park|tayto park
+Dreamland Margate|margate
+Blackgang Chine
+Crealy
+Wicksteed Park
+Twinlakes
+Pleasure Island
+Brighton Palace Pier|brighton pier
+Jungfrau Park
+Conny-Land|connyland
+Swiss Miniatur
+Europa-Park Rulantica
+Dream Island
+Wonder Island|divo ostrov
+Gorky Park amusement park
+Land of Legends
+Vialand|isfanbul
+Wonderland Eurasia
+Pripyat amusement park|pripyat
+Neeltje Jans
+Efteling
+# ---- Asia, the Middle East and Africa
+Universal Studios Singapore
+Adventure Cove Waterpark
+Universal Studios Japan
+Fuji-Q Highland
+Nagashima Spa Land
+Yomiuriland
+Hirakata Park
+Hanayashiki|asakusa hanayashiki
+Ghibli Park
+Huis Ten Bosch
+Sanrio Puroland|puroland
+Joypolis|tokyo joypolis
+Edo Wonderland
+Tobu World Square
+Shima Spain Village|parque espana
+Nara Dreamland
+Toshimaen
+Seoul Land
+E-World
+Chimelong Paradise
+Chimelong Ocean Kingdom
+Happy Valley
+Window of the World
+Splendid China
+Fantawild
+Shanghai Haichang Ocean Park|haichang ocean park
+Beijing Shijingshan Amusement Park|shijingshan
+Leofoo Village
+Janfusun Fancyworld
+Window on China
+Ocean Park Hong Kong
+Warner Bros. World Abu Dhabi|warner bros world|warner bros world abu dhabi
+Yas Waterworld
+IMG Worlds of Adventure|img worlds
+Motiongate
+Wild Wadi Water Park|wild wadi
+Aquaventure
+Six Flags Riyadh
+Genting SkyWorlds|skyworlds
+Sunway Lagoon
+Dream World Thailand
+Siam Park City|siam amazing park
+Vana Nava
+Dunia Fantasi|dufan
+Trans Studio
+Taman Mini Indonesia Indah|taman mini
+Enchanted Kingdom
+Star City
+Sun World Ba Na Hills|ba na hills
+VinWonders|vinpearl land
+Suối Tiên Theme Park|suoi tien
+Imagicaa|adlabs imagica
+Wonderla
+EsselWorld|essel world
+Ramoji Film City
+Nicco Park
+Appu Ghar
+Worlds of Wonder
+Haw Par Villa
+Gold Reef City
+Ratanga Junction
+Dream Park Egypt
+# ---- Australia and New Zealand
+Sea World Gold Coast
+Wet'n'Wild Gold Coast
+Adventure World Perth
+Australia's Wonderland
+Rainbow's End|rainbows end
+Luna Park Melbourne

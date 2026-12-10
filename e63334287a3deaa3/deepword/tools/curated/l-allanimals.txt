@@ -435,3 +435,6 @@ Archaeopteryx
 bulldog|english bulldog|british bulldog
 Egyptian Mau|egyptian mau cat
 English setter
+Italian greyhound
+Irish terrier
+Icelandic horse

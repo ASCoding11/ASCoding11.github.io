@@ -326,7 +326,7 @@ madrid|serrezuela|la villa y corte de madrid|los madriles|lungsod ng madrid
 moscow|moscow idaho|hog heaven|moscow id
 dubai|dubai uae|dubai emirate of dubai|dubai city
 beijing|bac kinh|baek ging
-washington|makom|uoshingtun|washington dc|d c|washington d c|washington new town|washington i tyne and wear
+washington|makom|uoshingtun|d c|washington new town|washington i tyne and wear
 portland|sandusky|sandaski|sandusky ohio|sandusky oh|casco|city of roses|elbow|portland oregon|rip city
 istanbul|bizanc|byuzandion|byzance|tzargrad|tsarigrad|tsargorod
 miami|city of miami|miami fl|miami florida
@@ -349,7 +349,7 @@ florence|fflorens|connersville|crossroads|florence tuscany|florence municipality
 atlanta|atlanto
 lyon|commune affranchie|city of lyon|lijon|leon do roine
 rabat|rabbat|ir rabat|victoria malta
-delhi|dellium novum|dilli|new delhi|nju deli
+delhi|dellium novum|dilli|nju deli
 montreal|ville de montreal|lungsod ng montreal|tiohtia ke montreal|montreal tiohtia ke
 athens|classic city|city of oshkosh|afina|afini|afiny|atens|athens georgia|athens alabama|athens al|oshkosh wisconsin|oshkosh wi
 ouagadougou|ouaga
@@ -477,7 +477,7 @@ oakland|oakland california
 niamey|niame
 la paz|a paz|chukiyawu|lapaz
 jakarta|big durian|batavija|bateivia|batejvija|botovijoo|cakarta
-newcastle|avstralyn njukasl|newcastle upon tyne|new castle|nju kasl|newcastle new south wales|newcastle new south wales australia|new castle indiana|new castle in|new castle delaware|new castle de
+newcastle|avstralyn njukasl|new castle|nju kasl|newcastle new south wales|newcastle new south wales australia|new castle indiana|new castle in|new castle delaware|new castle de
 madison|city of madison|madison wisconsin|madison alabama
 tel aviv|tel aviv jaffa|lungsod ng tel aviv yafo|tel aviv yafo
 hamburg|free and hanseatic city of hamburg|amborg|ambourgo|amburgo|hamburg germany|hamburg freie und hansestadt
@@ -497,7 +497,7 @@ wilmington|christinahamn|uilmington|wilmington delaware|wilmington north carolin
 wichita|wichita kansas
 tampere|tammerfors|tammerforsia
 derby|sand ford|commerce city|commerce town|commerce city colorado|commerce city co|komers siti
-frankfurt|francfort do meno|frankfurt am main|francfort frankfurt am main|kreisfreie stadt frankfurt am main|frankfurt germany|frankfurt am main germany
+frankfurt|francfort do meno|francfort frankfurt am main|kreisfreie stadt frankfurt am main|frankfurt germany|frankfurt am main germany
 osaka|osaacke|osaca da ban shi|osaka city
 richmond|coxborough|richmond virginia|richmond california|richmond indiana|richmond kentucky
 colorado springs|colorado springs colorado|colorado springs co|olympic city usa
@@ -515,7 +515,6 @@ topeka|topeka kansas|topeka ks
 jackson|jackson mississippi|jackson tennessee|city of jackson|jackson michigan|jackson wyoming
 salem|salem massachusetts|chemeketa|salem tamil nadu|salem ma
 bangalore|silicon valley of india|bannkalor|bendakaaluru
-noosa|noosa heads
 sofia|sofi
 lille|lila|lile|insula
 york|yarrick
@@ -541,7 +540,6 @@ little rock|anilco|arkopolis
 surabaya|kota surabaya|kutha surabaya
 reno|rehno|reno nevada|reno nv
 dili|city of dili|dilhi
-stoke|stoke on trent
 newark|city of newark|newark ohio|newark on trent|newark upon trent|newark new jersey|newark nj|newark oh|newark delaware|newark de
 bath|santiago apostol|batao|bata equatorial guinea
 sale|sallee|salee|city of pirates
@@ -663,7 +661,7 @@ amman|aman
 chiang mai|amphoe muang chiang mai
 salzburg|lungsod ng salzburg|estado de salzburgo|ijolati zaltsburg
 malaga|malago
-tarawa|south tarawa|southtarawa|tarawa island|knox island
+tarawa|southtarawa|tarawa island|knox island
 worcester|worcester massachusetts|ouorster|worcester i western cape
 jeddah|chidda|cidda|ciddae|jidda
 oslo|asloa|christiania
@@ -671,7 +669,7 @@ los angeles|villa los angeles|angeles|angelopolis|ciudad de los anjeles|ciudad d
 alice springs|bandana|mparntwe|tyuretye|alis|alice
 hobart|chompart|hobart town|hobart tas|hobart tasmania
 bangor|bangor maine|bangor me
-yerevan|ayrivan|erevan|ehrivan
+yerevan|ayrivan|ehrivan
 cairns|cairns queensland|kens|cuirn|cairns australia
 chester|magnolia villa|apland|aplend|cestro|upland|oplandt|upland california|upland ca|chester town
 pisa|pisae
@@ -769,7 +767,6 @@ scranton|capouse
 geraldton|geraldton western australia
 dubbo|dubbo new south wales australia|dubbo new south wales
 ipswich|ipswich queensland
-ayers rock|uluru
 hervey bay|hervey bay queensland
 ripon|stanislaus|ripon california|ripon ca
 shepparton|shepparton victoria australia|shepparton victoria

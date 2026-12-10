@@ -60,7 +60,7 @@ indus river dolphin
 # The lemur that sings like a whale, the jellyfish that can turn itself young again, the fish with clear,
 # antifreeze blood, the moth with two big eyes on its hindwings, the round-headed river dolphin of the Mekong and
 # Irrawaddy, the woodpecker birders still hunt for, the purple-and-maroon squirrel the size of a cat, and the
-# gorgeous little tit of Hawaii... no: the scarlet Hawaiian honeycreeper with a sickle bill.
+# scarlet Hawaiian honeycreeper with a sickle bill.
 indri
 immortal jellyfish
 icefish
