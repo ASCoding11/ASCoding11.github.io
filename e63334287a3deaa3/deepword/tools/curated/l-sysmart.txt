@@ -104,7 +104,7 @@ nimble witted
 knowledgeable|knowledgable|knowlegeable
 intelligent|inteligent|highly intelligent
 genius|genius level
-whip smart|smart as a whip|streetsmart|street smarts
+whip smart|smart as a whip
 informed|well informed
 educated|well educated|highly educated
 quick witted|quickwitted
