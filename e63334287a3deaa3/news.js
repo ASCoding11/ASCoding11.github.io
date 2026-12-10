@@ -113,6 +113,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.51.1', title: 'The Back Room: games closer to the top', kind: 'fix',
+     cover: 'Games up top', tags: ['Back Room'], items: [
+      'On a computer, Hot right now, Playing now, Party and Online sit in a column beside the games, so the game tabs start right under What\'s new.',
+      'Fixed the Back Room sometimes showing half of its new look (big coloured buttons and the old fonts) until the page was refreshed.']},
     {date: '2026-12-10', version: '2.51', title: 'The Back Room: a new look, with game tabs', kind: 'feature',
      cover: 'A whole new look', tags: ['Back Room'], items: [
       'The Back Room now looks like the home page: black and white, with maroon and orange, and blue and white for the holidays.',
