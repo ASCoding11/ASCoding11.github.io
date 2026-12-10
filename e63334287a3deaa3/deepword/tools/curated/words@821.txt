@@ -4,3 +4,11 @@ prompt: 821 | Name a word with a double F
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+buffoon
+chiffon
+daffodil
+taffeta
+mastiff
+chaffinch
+hippogriff
+stroganoff

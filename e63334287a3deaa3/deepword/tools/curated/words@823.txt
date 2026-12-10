@@ -4,3 +4,11 @@ prompt: 823 | Name a word with a double T
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+butterscotch
+buttress
+petticoat
+pittance
+statuette
+smattering
+poinsettia
+palmetto

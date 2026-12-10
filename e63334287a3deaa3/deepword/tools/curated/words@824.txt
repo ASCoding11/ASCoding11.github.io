@@ -4,3 +4,11 @@ prompt: 824 | Name a word with a double R
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+arroyo
+barracuda
+kookaburra
+myrrh
+tarragon
+terrapin
+harrumph
+herringbone
