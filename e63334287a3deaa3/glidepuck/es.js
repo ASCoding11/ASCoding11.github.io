@@ -43,6 +43,19 @@
     'YOU WIN!': '¡GANASTE!', 'GAME': 'FIN', 'P{n} WINS!': '¡GANA P{n}!', 'Drag in your half': 'Arrastra en tu mitad', 'First to {n}': 'A {n} goles',
     'Bot: {l}': 'Bot: {l}', 'WASD vs arrows': 'WASD contra flechas', 'Drag your mallet with a finger': 'Arrastra tu mazo con un dedo',
     'Move with {k}, or use the mouse': 'Muévete con {k} o usa el mouse',
+    // online 1v1
+    'Online 1v1': '1v1 en línea', 'Play a friend on another device: pick a room code, then send them the invite link.': 'Juega con un amigo en otro dispositivo: elige un código de sala y mándale el enlace de invitación.',
+    'Your name': 'Tu nombre', 'Room code': 'Código de sala', 'Play in room': 'Jugar en la sala', 'Room': 'Sala', 'Copy invite link': 'Copiar enlace de invitación', 'Leave room': 'Salir de la sala',
+    "Online, you always defend the bottom of your own screen (the left when it's sideways).": 'En línea, siempre defiendes la parte de abajo de tu pantalla (la izquierda si está de costado).',
+    'Couldn\u2019t reach the game database. If you\u2019re on a school or work network it may be blocking it; try another network, or play the bot.': 'No se pudo conectar con la base de datos del juego. Si estás en la red de una escuela o un trabajo, puede que la bloquee; prueba otra red o juega contra el bot.',
+    'Could not reach the game server. Check your connection, or play the bot.': 'No se pudo conectar con el servidor del juego. Revisa tu conexión o juega contra el bot.',
+    'Signing in to the game server timed out. Check your connection, or play the bot.': 'Entrar al servidor del juego tardó demasiado. Revisa tu conexión o juega contra el bot.',
+    'That room already has two players. Try another code.': 'Esa sala ya tiene dos jugadores. Prueba otro código.', 'The database rules blocked the game ({e}).': 'Las reglas de la base de datos bloquearon el juego ({e}).',
+    '{n} left the match': '{n} dejó el partido', 'vs {n}': 'contra {n}', 'Waiting for {n} to press Rematch\u2026': 'Esperando a que {n} pulse Revancha\u2026',
+    'Joining gk-{c}\u2026': 'Entrando a gk-{c}\u2026', 'host': 'anfitrión', 'guest': 'invitado', 'you': 'tú', 'Starting\u2026': 'Empezando\u2026',
+    'Waiting for a friend. Send them the invite link, or the room code {c}.': 'Esperando a un amigo. Mándale el enlace de invitación o el código de sala {c}.',
+    'Invite link copied: {l}': 'Enlace de invitación copiado: {l}', 'You were invited to room gk-{c}. Press Play in room to join.': 'Te invitaron a la sala gk-{c}. Pulsa Jugar en la sala para entrar.',
+    '{n} SCORES': '¡GOL DE {n}!', 'Rematch starts when you both press it.': 'La revancha empieza cuando los dos la pulsen.',
     // controls panel (../keybinds.js)
     'Player 1, and you against the bot': 'Jugador 1, y tú contra el bot', 'Player 2, and you against the bot': 'Jugador 2, y tú contra el bot',
     'Up': 'Arriba', 'Down': 'Abajo', 'Left': 'Izquierda', 'Right': 'Derecha', 'Sound on / off': 'Sonido sí / no'
