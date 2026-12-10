@@ -148,7 +148,7 @@ Watch over|watches over|watching over|watched over
 Make out|makes out|making out|made out out
 Take in|takes in|taking in|took in in|taken in in
 Spectate|spectates|spectating|spectated
-Sightsee|sightsees|sightseeing|sightseed|sightseeing
+Sightsee|sightsees|sightseeing|sightsaw
 Peruse|peruses|perusing|perused
 Pore over|pores over|poring over|pored over|poring over|pored over|pore
 Scour|scours|scouring|scoured
@@ -164,7 +164,7 @@ Note|notes|noting|noted
 Pay attention|pays attention|paying attention|payed attention|pay attention to|paid attention
 Focus|focuses|focusing|focused|focus on|focusing|focussing|focused|focussed
 Fix your eyes on|fixes your eyes on|fixing your eyes on|fixed your eyes on|fix one's eyes on|fix your gaze on|fixed my eyes on|rivet your eyes on
-Drink in|drinks in|drinking in|drinked in|drinking in|drank in|drunk in
+Drink in|drinks in|drinking in|drank in in|drunk in in
 Feast your eyes on|feasts your eyes on|feasting your eyes on|feasted your eyes on|feast one's eyes on|feast your eyes|feast my eyes on|feasted my eyes on
 Size up|sizes up|sizing up|sized up|sizing up|sized up
 Scope out|scopes out|scoping out|scoped out|scope|scoping|scoped
@@ -186,10 +186,10 @@ Turn your eyes|turns your eyes|turning your eyes|turned your eyes|turn one's eye
 # ---- to look like: to seem
 Seem|seems|seeming|seemed|seem like|seems like|seemed like|look like|looks like|looked like
 Appear|appears|appearing|appeared|appear to be|appears to be
-Come across|comes across|coming across|comed across|come across as|came across as
-Strike you as|strikes you as|striking you as|striked you as|strikes me as|struck me as
+Come across|comes across|coming across|came across across|come across as|came across as
+Strike you as|strikes you as|striking you as|struck you as you as|strikes me as|struck me as
 Resemble|resembles|resembling|resembled
-Give the impression|gives the impression|giving the impression|gived the impression|give the impression of|gives the impression|gave the impression
+Give the impression|gives the impression|giving the impression|gave the impression the impression|given the impression the impression|give the impression of|gives the impression|gave the impression
 # ---- to look for: to search
 Search|searches|searching|searched|search for
 Seek|seeks|seeking|sought|seek out
@@ -244,7 +244,7 @@ Aesthetic|aesthetics|esthetic
 Overlook|overlooks|overlooking|overlooked|overlooking
 Front|fronts|fronting|fronted|front onto|fronts onto
 Command a view of|commands a view of|commanding a view of|commanded a view of|commands a view of
-Give onto|gives onto|giving onto|gived onto|gives onto|give on to
+Give onto|gives onto|giving onto|gave onto onto|given onto onto|gives onto|give on to
 Open onto|opens onto|opening onto|opened onto|opens onto
 # ---- look out: watch out
 Watch out|watches out|watching out|watched out|watch it|watch out for|look out|lookout|look out for

@@ -2,30 +2,771 @@ list: carbrands
 # Curated answers for the list "carbrands" (bank file l-carbrands.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   309 | Name a car brand
-#   684 | Name a car brand with five letters or fewer   (filter ^.{2}$|^.{3}$|^.{4}$|^.{5}$)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show carbrands prints them).
-# Then: node tools/curate.js check carbrands
+#   684 | Name a car brand with five letters or fewer   (own file: l-carbrands@684.txt)
+# Brands of cars sold under their own name, as of December 2026, plus the defunct ones people still remember.
+# Truck, bus, tyre, parts and racing-only firms, and group or company names, are not car brands.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# A class of 100: the American, Japanese and German names on every road first, then the dream cars, then the
+# rest of the big makers, then old American names and brands from further afield.
+toyota
+ford
+honda
+--- 3
+chevrolet
+bmw
+tesla
+mercedes
+nissan
+audi
+volkswagen
+--- 10
+jeep
+dodge
+hyundai
+kia
+lamborghini
+ferrari
+subaru
+porsche
+mazda
+lexus
+cadillac
+gmc
+jaguar
+volvo
+ram
+buick
+chrysler
+land rover
+bugatti
+rolls royce
+--- 30
+acura
+mitsubishi
+lincoln
+infiniti
+mini
+fiat
+maserati
+bentley
+aston martin
+mclaren
+genesis
+rivian
+alfa romeo
+pontiac
+suzuki
+hummer
+peugeot
+renault
+lucid
+polestar
+byd
+lotus
+scion
+saturn
+oldsmobile
+plymouth
+mercury
+smart
+isuzu
+citroen
+opel
+vauxhall
+skoda
+seat
+saab
+datsun
+shelby
+general motors
+mg
+maybach
+fisker
+rover
+triumph
+austin
+geely
+nio
+xiaomi
+vinfast
+cupra
+dacia
+lada
+holden
+tata
+mahindra
+alpine
+abarth
+daihatsu
+scout
+studebaker
+packard
+amc
+hudson
+morris
+mercedes-amg
+ds automobiles
+chery
+great wall
+haval
+proton
+maruti
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "nobody will think of this" picks: hypercars, the time machine, the famous flops.
+koenigsegg
+pagani
+delorean
+rimac
+yugo
+trabant
+tucker
+ssc
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The Model J of the 1930s rich, the Czech streamliners, the French grand tourer, the Buffalo luxury car,
+# the Dutch propeller wheel, the Spanish-Swiss stork, the bubble-car aircraft maker, the Milan luxury car.
+Duesenberg
+Tatra
+Facel Vega
+Pierce-Arrow
+Spyker
+Hispano-Suiza
+Messerschmitt
+Isotta Fraschini
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+chevrolet|chevorlet|chevrolette|chevy trucks|chevvy
+mercedes|benz|merc|mercedez|mercedes benz cars
+lamborghini|lambo|lamborgini|lamborghine|lamborgine
+porsche|porche|porshe|porsch
+ferrari|ferari|farrari
+hyundai|hundai|hyundia|huyndai|hyundae
+mitsubishi|mitsubushi|mitsibishi
+bugatti|bugati
+mclaren|mc laren
+koenigsegg|koenigseg|konigsegg|koenigseg automotive
+cadillac|caddy|cadilac|caddilac
+chrysler|chrystler|crysler
+land rover|landrover
+bmw|beemer|bimmer|beamer
+volkswagen|volkswagon|volkswagan
+maserati|maseratti
+lamborghini|lamborghinni
+toyota|toyoda
+nissan|nisan
+subaru|subie|subaroo
+peugeot|peugot|pugeot
+citroen|citroën|citreon
+skoda|škoda
+renault|renualt
+mercedes-amg|amg
+# ---- North America, still sold
+Ineos|ineos automotive|ineos grenadier
+Slate|slate auto
+Canoo
+Aptera|aptera motors
+Bollinger|bollinger motors
+Lordstown|lordstown motors
+Mullen|mullen automotive
+Czinger
+Drako|drako motors
+Rezvani
+Callaway|callaway cars
+VLF|vlf automotive
+Equus|equus automotive
+Anteros
+Afeela|sony honda mobility
+# ---- North America, gone but remembered
+DeSoto|de soto
+Essex
+Terraplane
+Maxwell
+Chalmers
+Winton
+Locomobile
+Cunningham
+Durant
+Overland
+Whippet
+Jeffery
+Kissel
+Jordan|jordan motor car
+Moon|moon motor car
+Velie
+Chandler
+Cole|cole motor car
+Haynes
+Apperson
+Doble
+Muntz
+Clenet
+Kurtis|kurtis kraft
+Continental|continental mark
+Graham|graham brothers
+Dort
+Star|star car
+Saxon
+Lozier
+Pope|pope hartford
+Rickenbacker
+Gardner
+Elcar
+Paige
+Mitchell
+Case|case car
+Briscoe
+Owen Magnetic
+Duryea
+Holsman
+Brush|brush runabout
+Metz
+Hupp|hupp yeats
+Bantam|american bantam
+Henry J
+Rambler|nash rambler
+Plymouth|plymoth
+# ---- Britain
+BAC|briggs automotive company|bac mono
+Radical|radical sportscars
+Westfield|westfield sportscars
+Ultima|ultima sports
+Lister
+Vanden Plas
+Princess|austin princess
+Gordon Murray|gordon murray automotive|gma
+Arash
+Zenos
+David Brown|david brown automotive
+Commer
+Hillman|hilman
+Ariel|ariel atom
+Morgan|morgan motor
+TVR|t v r
+Caterham|caterham seven
+Noble
+AC|ac cobra
+Lea-Francis|lea francis
+Jensen|jensen healey
+Austin-Healey|austin healey
+Frazer Nash
+Healey|donald healey
+Triumph|triumph cars
+Sunbeam|sunbeam talbot
+Singer|singer cars
+Reliant|reliant robin
+Bond|bond bug
+Peel|peel p50
+Bristol|bristol cars
+Alvis
+Armstrong Siddeley
+Lagonda
+Lanchester
+Daimler|daimler cars
+Riley|riley cars
+Wolseley
+Humber
+Standard|standard motor
+Invicta
+Railton
+Allard
+HRG
+Elva
+Marcos
+Gilbern
+Turner
+Fairthorpe
+Jowett
+Rover|rover cars
+Austin|austin motors
+Morris|morris minor
+MG|morris garages|m g
+Mini|mini cooper|bmc mini
+Vauxhall|vauxhal
+Sterling|sterling cars
+# ---- Germany and Austria
+Lloyd|lloyd cars
+Stoewer
+Brennabor
+Artega
+Brabus
+RUF|ruf automobile
+Sono|sono motors
+Melkus
+Gumpert
+Apollo|apollo automobil
+Wiesmann|wiesmann gmbh
+Isdera
+Alpina|bmw alpina
+Glas|hans glas
+Goggomobil
+Messerschmitt|messerschmidt
+Heinkel
+Borgward|borgward group
+NSU|nsu motorenwerke
+DKW
+Horch
+Wanderer
+Auto Union
+Hanomag
+Hansa|hansa automobil
+Adler|adler cars
+Wartburg
+Trabant|trabbi|trabi
+Steyr-Puch|steyr puch|steyr daimler puch
+Puch
+Maybach|mercedes maybach
+Smart|smart car|smart fortwo
+Opel|opel cars
+# ---- France
+Ligier
+Aixam
+Microcar
+Venturi
+Matra
+Simca
+Talbot
+Panhard
+Facel Vega|facel
+Delahaye
+Delage
+Hotchkiss
+Voisin
+Amilcar
+Salmson
+Rosengart
+Darracq
+De Dion-Bouton|de dion bouton|de dion
+Chenard-Walcker|chenard walcker
+Lorraine-Dietrich|lorraine dietrich
+Mors
+Unic
+Gordini
+DS Automobiles|ds|ds automobile
+Alpine|alpine renault
+Bugatti|bugatti automobiles
+# ---- Italy
+ATS|ats automobili
+ASA
+Mazzanti
+Fornasari
+Vignale
+OSCA|o s c a
+Cisitalia
+Dallara|dallara stradale
+Bizzarrini
+Iso|iso rivolta
+Innocenti
+Autobianchi
+Cizeta
+Siata
+Stanguellini
+Moretti
+Nardi
+Itala
+Isotta Fraschini|isotta
+OM|om autocarri
+Lancia|lancia delta
+De Tomaso|detomaso
+Abarth|fiat abarth
+# ---- Spain, Portugal, Benelux, Scandinavia
+Pegaso
+Hispano-Suiza|hispano suiza
+Abadal
+GTA Spano|spania gta
+Cupra|seat cupra cars
+Donkervoort
+Spyker|spyker cars
+DAF|daf cars
+Vencer
+Zenvo|zenvo automotive
+NEVS|national electric vehicle sweden
+Polestar|polestar cars
+# ---- Central and Eastern Europe
+Tatra|tatra cars
+Praga
+Aero|aero cars
+Laurin & Klement|laurin and klement|laurin klement
+Walter|walter cars
+FSO|fabryka samochodow osobowych
+Syrena
+Warszawa
+Polski Fiat
+Oltcit
+ARO
+Dacia|dacia cars
+Zastava
+Yugo|yugo cars
+Lada|vaz
+Moskvitch|moskvich|moskvitch cars
+Volga|gaz volga
+GAZ
+ZiL|zil
+UAZ
+ZAZ|zaporozhets
+Izh|izhmash cars
+Aurus
+Marussia
+Rimac|rimac cars
+# ---- Japan
+Century|toyota century
+Mitsuoka
+Prince|prince motor
+Autozam
+Eunos
+Efini
+Infiniti|infinity
+Acura|accura
+Lexus|lexus cars
+Datsun|datson
+Daihatsu|daihatsu cars
+Isuzu|izuzu
+Suzuki|suzuki cars
+# ---- Korea
+Genesis|genesis cars
+SsangYong|ssang yong|ssangyong motor
+KG Mobility|kgm
+Daewoo|daewoo cars
+Samsung|renault samsung
+Renault Korea
+Asia Motors
+# ---- China
+Wey|wey cars
+Tank|tank cars
+Ora|great wall ora
+Poer|great wall poer
+Hongqi|hong qi|red flag
+Xpeng|xiaopeng|x peng
+Li Auto|lixiang|li xiang
+Zeekr
+Lynk & Co|lynk and co|lynk co
+Leapmotor|leap motor
+Neta|hozon neta
+Changan|chang an
+Deepal|changan deepal
+Avatr
+Aito|aito cars
+Luxeed
+Stelato
+Maextro
+Shangjie
+Seres
+Wuling
+Baojun
+Dongfeng|dong feng
+Voyah
+Bestune
+Jetour
+Exeed
+Omoda
+Jaecoo
+iCar|icaur
+Freelander|chery freelander
+GAC|gac motor
+Aion|gac aion
+Trumpchi
+Hyptec
+BAIC|baic motor
+Arcfox
+Beijing|beijing auto
+Roewe
+Maxus
+IM Motors|im|zhiji
+Rising Auto|rising
+Denza
+Yangwang
+Fangchengbao|fcb
+Xiaomi|xiaomi auto|xiaomi su7
+Zotye
+Lifan
+Haima
+JAC|jac motors
+Brilliance|brilliance auto
+Jetta|jetta china
+Soueast
+HiPhi|hi phi|human horizons
+WM Motor|weltmeister
+Aiways
+Onvo
+Firefly|nio firefly
+Chery|chery auto
+Great Wall|great wall motors|gwm
+Haval|haval cars
+Geely|geely cars
+# ---- India, South and South-East Asia, the Middle East, Africa, Oceania
+Force Motors|force
+Reva|mahindra reva
+Hindustan|hindustan ambassador
+Premier|premier padmini
+Maruti|maruti suzuki cars
+Tata|tata cars
+Mahindra|mahindra cars
+VinFast|vin fast
+Proton|proton cars
+Perodua
+Togg
+Anadol
+Tofas|tofaş
+Iran Khodro|ikco
+Saipa
+Laraki
+W Motors
+El Nasr
+Holden|holden cars
+HSV|holden special vehicles
+Elfin
+Bolwell
+Hulme|hulme supercars
+# ---- hypercars and boutique makers worldwide
+SSC|shelby supercars
+Hennessey|hennessey performance
+Saleen
+Panoz
+Rossion
+Mosler
+Vector|vector motors cars
+Bricklin
+Avanti
+Excalibur
+Checker|checker cab
+Imperial|chrysler imperial
+Merkur
+Eagle|eagle cars
+Geo|geo metro
+LaSalle|la salle
+Oakland
+Willys|willys overland
+Crosley
+Kaiser
+Frazer
+Hupmobile
+Auburn
+Cord
+Stutz
+Marmon
+Franklin
+Pierce-Arrow|pierce arrow
+Peerless
+Mercer
+REO|reo motor
+Stanley|stanley steamer
+Detroit Electric
+Graham-Paige|graham paige
+Nash
+Edsel
+Tucker|tucker 48
+DeLorean|de lorean|delorian
+Studebaker|studebacker
+Packard|packard cars
+Hudson|hudson cars
+AMC|american motors cars
+Duesenberg|duesy|dusenberg
+Karma|karma automotive
+Faraday Future|faraday
+Lucid|lucid air
+Rivian|rivian cars
+Fisker|fisker cars
+Scout|scout motors
+Shelby|shelby cobra
+Pagani|pagani cars
+Koenigsegg|koenigsegg cars
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Tyre, parts, engine, racing, design and tuning firms, and truck, bus, motorbike and aircraft makers: not car brands.
+michelin
+brembo
+hankook
+toyo tires
+aptiv
+schaeffler group
+yazaki
+recaro
+sparco
+mahle gmbh
+borgwarner
+gkn
+takata corporation
+voith
+mobileye
+clarion
+magna international
+magna steyr
+sae international
+breguet aviation
+alenia aermacchi
+siemens-schuckert
+fabrique d'armes émile et léon nagant
+red bull powertrains
+judd
+march engineering
+detroit diesel
+italdesign giugiaro
+gruppo bertone
+abt sportsline
+prodrive
+nismo
+audi sport gmbh
+subaru tecnica international
+bmw m
+cooper car company
+english racing automobiles
+argus motoren
+aeg
+yanmar
+oshkosh corporation
+am general
+polaris inc.
+vespa
+moto guzzi
+tvs motor company
+simson
+ajs
+fn herstal
+mack trucks
+peterbilt
+man truck & bus
+daimler truck
+daf trucks
+hino motors
+ud trucks
+kamaz
+kraz
+mzkt
+magirus
+büssing
+saurer
+öaf
+avia motors
+rába
+bmc otomotiv
+agrale
+tata daewoo
+ashok leyland
+china national heavy duty truck group
+traton
+cnh industrial
+international harvester
+ikarus
+neoplan
+van hool
+solaris bus & coach
+volvo buses
+irizar
+higer bus
+golden dragon
+king long
+yutong
+temsa
+karsan
+kavz
+riga autobus factory
+neftekamsk automotive plant
+lviv bus factory
+foton motor
+lviv bus factory
+# Group and company names, not brands on a car.
+stellantis
+stellantis europe
+psa group
+hyundai motor group
+renault–nissan–mitsubishi alliance
+fiat chrysler automobiles
+saic motor
+faw group
+baic group
+rootes group
+british leyland
+british motor corporation
+mg rover group
+rover group
+ford of europe
+ford germany
+vdl nedcar
+volkswagen do brasil
+saic volkswagen
+faw-volkswagen
+saic-gm-wuling
+sevel
+tam-europe
+industrieverband fahrzeugbau
+china south industries group
+ganz works
+automobilwerk eisenach
+fabryka samochodów małolitrażowych
+hellenic vehicle industry
+gm korea
+avtovaz
+daimler company
+daimler motoren gesellschaft
+ford otosan
+nanjing automobile
+uzauto motors
+vm motori
+karmann
+# The same brand again under its company name: typing it already gives the brand.
+ford motor company
+hyundai motor company
+mitsubishi motors
+tata motors
+byd auto
+lotus cars
+lucid motors
+pagani automobili
+rimac automobili
+nio inc.
+lincoln motor company
+delorean motor company
+subaru corporation
+saturn corporation
+hudson motor car company
+reo motor car company
+bristol cars
+jensen motors
+nash motors
+morris motors
+caterham cars
+spyker cars
+noble automotive
+ginetta cars
+marcos engineering
+kaiser motors
+wolseley motors
+humber limited
+riley motor
+stutz motor car company
+auburn automobile company
+zastava automobiles
+seres auto
+avatr technology
+wuling motors
+daewoo motors
+hindustan motors
+shelby american
+ssc north america
+vector motors
+ariel motor company
+lanchester motor company
+standard motor company
+stanley motor carriage company
+rolls-royce limited
+rolls-royce motors
+mg motor
+maruti suzuki
+rimac automobili
+changan automobile
+dongfeng motor corporation
+baic motor
+brilliance auto group
+jac group
+hotchkiss et cie
+talbot-lago
+peerless motor company
+oakland motor car company
+aurus motors
+marussia motors
 
 [show]
-# A better name to show for an answer: answer|Shown Name

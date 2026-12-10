@@ -79,11 +79,10 @@ wild horse
 witchetty grub
 
 [gem]
-# The bird that rides its "spoon" of a beak through the papyrus, the knobbly giant cricket of New Zealand, the
-# dolphin-like wild cousin of whale and false killer, the Asian bird that walls its mate in a tree, the deep red
-# rare wolf of Ethiopia, the pygmy possum-sized wallaby, the little rat-kangaroo, and the bird that can turn its
-# head almost all the way round.
-whale headed stork
+# The little deer with fangs instead of antlers, the woodpecker that twists its head round like a snake, Europe's
+# own bison, the cliff bird that flashes crimson wings, the brush-tailed rat-kangaroo, the desert python of
+# Australia, the finch with a tail three times its body, and the honeyeater with fleshy wattles.
+water deer
 wryneck
 wisent
 wallcreeper

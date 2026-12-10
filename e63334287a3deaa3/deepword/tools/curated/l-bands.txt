@@ -328,7 +328,7 @@ Simon and Garfunkel|simon & garfunkel|simon garfunkel
 Steely Dan|steely dan band
 The Doobie Brothers|doobie brothers
 America|america band
-Bread|bread the band
+Bread
 Seals and Crofts|seals & crofts
 Loggins and Messina|loggins & messina
 Hall and Oates|hall & oates|daryl hall and john oates|hall oates

@@ -27,7 +27,6 @@ astronomical unit
 angstrom
 hand
 cubit
---- 30
 
 [lure]
 
