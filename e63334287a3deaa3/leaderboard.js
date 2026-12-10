@@ -397,6 +397,11 @@
     { d: 'stringwatch', n: 'Stringwatch', st: [
       { k: 'night', l: 'Furthest night survived', chip: 'Furthest night', f: 'n', u: 'night', lo: 1, hi: 6 },
       { k: 'nights', l: 'Nights survived (all time)', chip: 'Nights survived', f: 'n', u: 'night', rate: 1 / 270 }] },
+    // Fairwild: birdies counts holes finished under par (with skips the quickest hole takes about 30 seconds); rounds counts
+    // finished rounds of any length, and the shortest (Quick 3) takes at least a minute and a half.
+    { d: 'fairwild', n: 'Fairwild', st: [
+      { k: 'birdies', l: 'Birdies or better (all time)', chip: 'Birdies', f: 'n', u: 'birdie', rate: 1 / 30 },
+      { k: 'rounds', l: 'Rounds finished (all time)', chip: 'Rounds', f: 'n', u: 'round', rate: 1 / 90 }] },
     // Daily Puzzles: grp puts them in their own group in the Board menu. The hub's `done` (one per puzzle finished, counted
     // on the hub page) is checked against the time played in every daily game together (rateOf), as the hub itself is only
     // open for a few seconds between puzzles.
