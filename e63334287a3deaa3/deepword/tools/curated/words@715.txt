@@ -4,3 +4,11 @@ prompt: 715 | Name a word with EAR hiding inside it (like hEARt)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+yesteryear
+spearmint
+earshot
+teardrop
+earlobe
+hearken
+unearth
+eardrum

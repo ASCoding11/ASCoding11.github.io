@@ -1,22 +1,86 @@
 prompt: 90 | Name an animal that starts with D
-# List "allanimals", filter ^d. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^d. A line must pass the filter as it is written ("doe", "duckling", "dalmatian"). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Dog first, by a long way, then duck, dolphin, deer and donkey. Children say dinosaur and dragonfly, dog
+# lovers say the breeds.
+dog
+duck
+dolphin
+--- 3
+deer
+donkey
+dinosaur
+dragonfly
+dove
+dingo
+dalmatian
+--- 10
+dachshund
+doberman
+duckling
+dodo
+dung beetle
+doe
+dormouse
+damselfly
+drake
+dugong
+dory
+dromedary
+daddy long legs
+diamondback
+dogfish
+desert tortoise
+dairy cow
+dall sheep
+death adder
+diplodocus
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
+dilophosaurus
+dunnock
+dipper
+dace
+damselfish
+dorado
+dusky dolphin
+dwarf hamster
+draft horse
+degu
+day gecko
+dart frog
+deer tick
+devil ray
+dab
+dire wolf
+deer mouse
+desert fox
+dwarf rabbit
+domestic cat
+dunlin
+diamond python
+dobsonfly
+darter
+dwarf crocodile
+dusky shark
+dungeness crab
 
 [lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# The clever D picks: the tiny antelope everyone likes to say, the Ice Age wolf, and the long-necked dinosaur.
+dik dik
+dire wolf
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The whistling wild dog of Asia, the octopus with ear-like fins, the small forest antelope, the mouse-sized
+# marsupial hunter, the fork-tailed mimic bird, the colourful langur of Vietnam, the spider that lives in an air
+# bubble under water, and the mole with a snorkel nose.
+dhole
+dumbo octopus
+duiker
+dunnart
+drongo
+douc langur
+diving bell spider
+desman

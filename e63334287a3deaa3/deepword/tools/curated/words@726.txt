@@ -4,3 +4,11 @@ prompt: 726 | Name a word with END hiding inside it (like frIEND)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+serendipity
+tendril
+endive
+addendum
+godsend
+condescend
+dendrite
+endgame

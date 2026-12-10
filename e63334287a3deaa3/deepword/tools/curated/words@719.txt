@@ -4,3 +4,11 @@ prompt: 719 | Name a word with PEN hiding inside it (like oPEN)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+pentagram
+penumbra
+pentathlon
+spendthrift
+penmanship
+penknife
+suspenders
+tapenade

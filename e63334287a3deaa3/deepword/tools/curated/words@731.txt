@@ -4,3 +4,11 @@ prompt: 731 | Name a word with ARE hiding inside it (like shARE)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+minaret
+wayfarer
+picaresque
+mozzarella
+harebell
+rarebit
+stoneware
+malware

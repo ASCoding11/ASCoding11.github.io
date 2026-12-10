@@ -4,3 +4,11 @@ prompt: 748 | Name a word that ends in -ight
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+sleight
+torchlight
+wheelwright
+counterweight
+bantamweight
+gaslight
+floodlight
+bight

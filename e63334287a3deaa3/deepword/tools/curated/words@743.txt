@@ -4,3 +4,11 @@ prompt: 743 | Name a word with ORE hiding inside it (like mORE)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+semaphore
+albacore
+arboretum
+oregano
+hellebore
+galore
+eyesore
+stevedore

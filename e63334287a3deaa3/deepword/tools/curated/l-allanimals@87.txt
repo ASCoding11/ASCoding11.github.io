@@ -1,22 +1,105 @@
 prompt: 87 | Name an animal that starts with A
-# List "allanimals", filter ^a. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^a. A line must pass the filter as it is written ("anaconda" and "ape", which the list keeps under snake and gorilla-kind names). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Alphabet books give this letter to the alligator, the ant and the aardvark, and a class adds the antelope, the
+# anteater and the ape. Axolotl and aardvark are the list's lures, but under A they are simply what people say,
+# so they are ranked here and score by their place.
+alligator
+ant
+antelope
+--- 3
+anteater
+ape
+armadillo
+aardvark
+alpaca
+anaconda
+arctic fox
+--- 10
+axolotl
+albatross
+angelfish
+african elephant
+arctic wolf
+anglerfish
+asian elephant
+anchovy
+arctic hare
+african lion
+american alligator
+angus
+arabian horse
+adder
+aphid
+asp
+akita
+american bulldog
+alaskan malamute
+african grey
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
+amur leopard
+american robin
+arctic tern
+abalone
+anole
+anemone
+ass
+apatosaurus
+allosaurus
+ankylosaurus
+archaeopteryx
+army ant
+african penguin
+adelie penguin
+american bison
+angora rabbit
+appaloosa
+afghan hound
+abyssinian
+airedale
+atlantic salmon
+alligator snapping turtle
+alpine goat
+asian black bear
+andean condor
+atlantic puffin
+arctic char
+auk
+alpine ibex
+arabian oryx
+american toad
+american bullfrog
+african clawed frog
+agama
+alligator gar
+archerfish
+armyworm
+assassin bug
+african buffalo
+american black bear
+arabian camel
+australian shepherd
+arctic seal
+african bullfrog
+agouti
 
 [lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# The clever A picks beside axolotl and aardvark: the lemur with the long finger and the painted dog.
+aye aye
+african wild dog
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Real, findable and a small joy to think of: the termite-eating hyena, the screw-horned desert antelope, the giant
+# Amazon fish, the snakebird, the wader with the upturned bill, the biggest moth, the biggest wild sheep, and the
+# little marsupial with the short, frantic life.
+aardwolf
+addax
+arapaima
+anhinga
+avocet
+atlas moth
+argali
+antechinus

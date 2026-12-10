@@ -46,8 +46,8 @@ ream
 tredecillion
 century
 mole
-lakh
-myriad
+trio
+quattuordecillion
 
 [lure]
 # The "clever" picks lots of people reach for.
@@ -77,8 +77,8 @@ shannon number
 million|a million|1 million|one million|millon|milion|mil
 billion|a billion|one billion|1 billion|bilion|thousand million|bn
 trillion|a trillion|one trillion|trilion
-thousand|a thousand|one thousand|1000|thou|chiliad|kilo
-hundred|a hundred|one hundred|100
+thousand|a thousand|one thousand|thou|chiliad|kilo
+hundred|a hundred|one hundred
 zillion|squillion|kajillion|bajillion|gajillion|kazillion|zillions|bazillions|gadzillion|skillion|jillions
 quadrillion|quadrilion|a quadrillion
 quintillion|quintilion|a quintillion
@@ -90,19 +90,19 @@ decillion|decilion
 googol|google|gogol|googal|a googol|ten duotrigintillion|10 to the 100
 googolplex|googleplex|googolplexes|googol plex|google plex|googoplex
 googolplexian|googolplexplex|googolduplex|googolplexianth|googol plex ian
-dozen|a dozen|12|doz|twelve
-score|a score|twenty|20
-gross|a gross|144|dozen dozen|small gross|twelve dozen
-great gross|1728|dozen gross|twelve gross
-bakers dozen|baker dozen|long dozen|devils dozen|thirteen|13|bakers douzen
-infinity|infinite|infinity and beyond|infinty|infinitey|forever|endless|infinite number|countless
-ten thousand|10000|a myriad|wan|man
-hundred thousand|100000|lac|one lakh|a hundred thousand
+dozen|a dozen|doz|dozens
+score|a score
+gross|a gross|dozen dozen|twelve dozen
+great gross|dozen gross|twelve gross
+bakers dozen|baker dozen|long dozen|devils dozen|bakers douzen
+infinity|infinite|infinity and beyond|infinty|infinitey|infinite number
+ten thousand|a myriad|wan|man|10 thousand
+hundred thousand|lac|one lakh|a hundred thousand|100 thousand|lakhs
 ten million|10 million
 hundred million|100 million|yi|oku|a hundred million
 ten billion|10 billion
 crore|karor|koti|one crore|crores|karod
-milliard|milliarde|miljard|thousand millions
+milliard|milliarde|miljard
 billiard|billiarde|thousand billion long scale
 grahams number|graham number|grahams|g64|graham s number
 skewes number|skewes|skewess number|skewes s number
@@ -148,8 +148,6 @@ Quintilliard
 Hundred billion|100 billion|a hundred billion
 Ten trillion|10 trillion
 Hundred trillion|100 trillion
-Million million|a million million
-Billion billion|a billion billion
 # ---- counting words from India and East Asia
 Arab|arab number|one arab|arba
 Kharab|kharab number|kharba
@@ -160,38 +158,33 @@ Lakh crore|lakh crores
 Cho|chou|zhao
 # ---- named amounts
 Pair|couple|brace|a pair|a couple|duo|twosome
-Trio|threesome|triple|triad|trey
+Trio|triple|triad|trey|a trio
 Half dozen|half a dozen|a half dozen|six pack
-Fourscore|four score|eighty|fourscore and seven
-Threescore|three score|sixty|shock|threescore and ten
-Great hundred|long hundred|small hundred|120|hundredweight count
-Century|ton|a ton|centum
-Grand|a grand|k|g|large|stack|rack|thou grand
+Fourscore|four score
+Threescore|three score|shock
+Great hundred|long hundred
+Century|centum|a century
+Grand|a grand|k|g|large|stack|rack
 Ream|a ream|500 sheets|ream of paper
 Quire|a quire
 Mole|a mole|mol
-Avogadros number|avogadro number|avogadro constant|avogadros constant|avogadro|6 02 times 10 to the 23|avagadros number|avogadro s number
-Monkey|pony
-Legion
+Avogadro's number|avogadro number|avogadro constant|avogadros constant|avogadro|6 02 times 10 to the 23|avagadros number|avogadro s number
 # ---- made-up "lots" words
 Umpteen|umpteenth|umpty|umpteen million
-Oodles|scads|heaps|tons|loads|a lot|lots|bunch|a bunch
-Gobs|slew|a slew|plethora|multitude|host
 # ---- giants with a name
-Moser|mosers number|moser number
-Mega|steinhaus mega|megiston|steinhaus megiston
+Moser's number|moser number|moser
+Mega|steinhaus mega|steinhauss mega
+Megiston|steinhaus megiston
 Shannon number|shannons number|chess number|shannon
 Eddington number|eddingtons number|number of protons in the universe
-Loaders number|loader number|loader s number
-Busy beaver|busy beaver number|bb 6|busy beaver function
+Loader's number|loader number|loader s number
+Busy beaver|busy beaver number|busy beaver function
 Fish number 7|fish number
 Aleph one|aleph 1|continuum|uncountable infinity|beth one
 Omega|omega infinity|little omega|first infinite ordinal
-Sagans number|sagan number|billions and billions|sagan
+Sagan's number|sagan number|billions and billions|sagan
 Googolgong|googol gong
-Kalpa|maha kalpa
 Asankhyeya|asamkhyeya|asogi
-Number of the beast|666
 
 [drop]
 

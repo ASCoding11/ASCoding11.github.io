@@ -7,7 +7,7 @@ prompt: 782 | Name a word that starts with a silent K
 knave
 knead
 kneecap
-knell
+knobby
 knightly
 knitwear
 knickerbocker

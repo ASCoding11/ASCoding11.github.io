@@ -620,7 +620,7 @@ Procyon
 Regulus
 Fomalhaut
 Bellatrix
-Barnards star|barnard star|bernards star
+Barnard's Star|barnard star|bernards star
 Algol|demon star
 Mizar|mizar and alcor|alcor
 Eta Carinae|eta carina
@@ -631,7 +631,7 @@ Stephenson 2-18|stephenson 2 18|stephenson 218
 VY Canis Majoris|vy cma|vy canis major
 TRAPPIST-1|trappist 1|trappist|trappist system|trappist one
 Sirius B|the pup
-Tabbys star|kic 8462852|boyajians star
+Tabby's Star|kic 8462852|boyajians star
 Wolf 359
 Thuban
 Methuselah star|hd 140283|methuselah
@@ -751,7 +751,7 @@ Sombrero Galaxy|m104|sombrero
 Pinwheel Galaxy|m101|pinwheel
 Cartwheel Galaxy|cartwheel
 Cigar Galaxy|m82|cigar
-Bodes Galaxy|m81|bode galaxy
+Bode's Galaxy|m81|bode galaxy
 Messier 87|m87|virgo a|m87 black hole|powehi|m87 galaxy
 Centaurus A|ngc 5128|cen a
 Antennae Galaxies|antennae galaxy|ngc 4038
@@ -759,8 +759,8 @@ Sunflower Galaxy|m63
 Black Eye Galaxy|m64|evil eye galaxy
 Southern Pinwheel|m83
 Tadpole Galaxy|tadpole
-Hoags Object|hoag object
-Stephans Quintet|stephan quintet
+Hoag's Object|hoag object
+Stephan's Quintet|stephan quintet
 IC 1101
 GN-z11|gn z11
 JADES-GS-z14-0|jades gs z14 0
@@ -795,7 +795,7 @@ Horsehead Nebula|horsehead|horse head nebula|barnard 33
 Helix Nebula|eye of god|helix
 Ring Nebula|m57
 Carina Nebula|cosmic cliffs|eta carinae nebula
-Cats Eye Nebula|cat eye nebula|cats eye
+Cat's Eye Nebula|cat eye nebula|cats eye
 Lagoon Nebula|m8|lagoon
 Trifid Nebula|m20|trifid
 Tarantula Nebula|30 doradus|tarantula
@@ -822,8 +822,8 @@ Eskimo Nebula|clown face nebula
 Owl Nebula|m97
 Rho Ophiuchi cloud|rho ophiuchi
 Cassiopeia A|cas a
-Tychos supernova|sn 1572
-Keplers supernova|sn 1604
+Tycho's Supernova|sn 1572
+Kepler's Supernova|sn 1604
 Supernova 1987A|sn 1987a|1987a
 # ---- planets around other stars
 Proxima b|proxima centauri b
@@ -852,8 +852,8 @@ TOI-700 d|toi 700 d|toi 700d
 GJ 1214 b|gj 1214b|enaiposha
 Beta Pictoris b|beta pic b
 Ross 128 b|ross 128b
-Teegardens star b|teegarden b
-Barnards star b|barnard b
+Teegarden's Star b|teegarden b
+Barnard's Star b|barnard b
 Epsilon Eridani b|aegir planet
 Kepler-90|kepler 90 system
 Poltergeist|draugr|phobetor|psr b1257+12 c|psr b1257+12 b

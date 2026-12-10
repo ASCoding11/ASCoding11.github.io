@@ -1,0 +1,571 @@
+list: sciences
+# Curated answers for the list "sciences" (bank file l-sciences.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   270 | Name a branch of science
+#   271 | Name a science that ends in -ology   (its own file: l-sciences@271.txt)
+# What counts: the natural, formal, social and applied sciences and their named branches, the medical specialties,
+# and every "-ology" that is a real field of study. Pseudosciences and belief systems (astrology, numerology,
+# phrenology) and words that only look the part (technology, mythology, theology) are left out on purpose.
+# Then: node tools/curate.js check sciences
+
+[said]
+# What people actually say, most said first: the three school sciences, then the timetable and the famous -ologies.
+biology
+chemistry
+physics
+--- 3
+astronomy
+geology
+earth science
+psychology
+ecology
+zoology
+botany
+--- 10
+anatomy
+genetics
+meteorology
+marine biology
+mathematics
+computer science
+engineering
+medicine
+environmental science
+microbiology
+biochemistry
+archaeology
+anthropology
+sociology
+life science
+physical science
+geography
+physiology
+cosmology
+entomology
+--- 30
+# Past here an answer scores 70: sciences people know, but few say first.
+statistics
+economics
+nutrition
+social science
+natural science
+space science
+organic chemistry
+pharmacology
+immunology
+virology
+epidemiology
+pathology
+cardiology
+neurology
+dermatology
+radiology
+oncology
+psychiatry
+dentistry
+veterinary science
+agriculture
+thermodynamics
+nuclear physics
+particle physics
+seismology
+volcanology
+climatology
+hydrology
+mineralogy
+ornithology
+herpetology
+biotechnology
+nanotechnology
+linguistics
+political science
+data science
+health science
+toxicology
+criminology
+kinesiology
+taxonomy
+evolutionary biology
+astrobiology
+materials science
+optics
+acoustics
+aerodynamics
+mechanics
+molecular biology
+cell biology
+electronics
+mycology
+ichthyology
+embryology
+forestry
+horticulture
+sports science
+food science
+planetary science
+inorganic chemistry
+physical chemistry
+endocrinology
+gynecology
+ophthalmology
+urology
+hematology
+bacteriology
+primatology
+ethology
+cartography
+glaciology
+petrology
+histology
+audiology
+gastroenterology
+anesthesiology
+applied science
+geophysics
+biophysics
+electromagnetism
+relativity
+analytical chemistry
+pediatrics
+surgery
+pharmacy
+nursing
+parasitology
+atmospheric science
+
+[lure]
+# The "clever" picks lots of people reach for.
+rocket science
+forensics
+quantum physics
+astrophysics
+neuroscience
+paleontology
+artificial intelligence
+robotics
+
+[gem]
+# Real, findable, and a small joy to think of: dating by tree rings, the study of ants, of friction, of caves, of
+# lakes, of dreams, of clouds, and of how things become fossils.
+dendrochronology
+myrmecology
+tribology
+speleology
+limnology
+oneirology
+nephology
+taphonomy
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+biology|biologie|the study of life|life biology|bilogy
+chemistry|chemisty|chemestry science|chemistry science
+physics|fysics|phyics|physics science
+astronomy|astronamy|study of stars|study of space|stargazing science
+geology|geolagy|geologic science|geological science|study of rocks
+psychology|psycholgy|psychologie|psych|study of the mind
+ecology|ecolagy|ecological science
+zoology|zoolagy|animal science|animal biology|study of animals|zoological science
+botany|botony|botanny|study of plants
+anatomy|anatamy
+genetics|genetic science|heredity|genetic
+meteorology|study of weather|weather forecasting
+oceanography|oceanagraphy|ocean science|study of the ocean
+mathematics|mathematical science|mathematical sciences|pure mathematics|applied mathematics|pure maths|applied maths
+computer science|cs|compsci|computer studies|informatics
+engineering|engineering science|engineer
+medicine|medical|clinical medicine|biomedicine|biomedical science|biomedical sciences
+neuroscience|neurosciences|brain science|neurobiology|neural science
+microbiology|micro biology|microbiolgy
+biochemistry|bio chemistry|biochem|biological chemistry
+astrophysics|astro physics|astrophysic
+paleontology|paleontolagy|palaentology|study of fossils|study of dinosaurs|dinosaur science
+archaeology|archaelogy|archeaology|archaeological science
+anthropology|anthropolgy|anthropolagy
+sociology|sociolagy|socialogy
+entomology|entomolgy|study of insects|insect science
+forensics|forensic|forensic sciences|criminalistics
+quantum physics|quantum theory|quantum science|quantum
+cosmology|cosmolgy|physical cosmology
+economics|economic science|econ|economy
+pharmacology|pharmacolgy|pharmaceutical science|pharmaceutical sciences
+immunology|imunology
+ornithology|ornothology|study of birds|bird science
+herpetology|herpatology|study of reptiles
+ichthyology|icthyology|ichthiology|study of fish
+mycology|study of fungi|micology
+cardiology|cardiolgy
+dermatology|dermotology
+oncology|cancer research|cancer science
+pathology|forensic pathology
+epidemiology|epidimiology
+thermodynamics|thermo dynamics|thermodynamic
+optics|optical science|optical physics
+acoustics|acoustic science|sound science
+nuclear physics|nuclear science|atomic physics|nuclear
+particle physics|high energy physics|subatomic physics
+seismology|seismolgy|study of earthquakes|earthquake science
+volcanology|volcanolgy|study of volcanoes
+hydrology|study of water
+glaciology|study of glaciers
+climatology|climate science|climate studies|study of climate
+geography|physical geography|human geography
+mineralogy|minerology|study of minerals
+organic chemistry|organic chem|orgo|carbon chemistry
+inorganic chemistry|inorganic chem
+physical chemistry|phys chem
+materials science|materials engineering|materials
+nanotechnology|nano technology|nanotech|nanoscience
+robotics|robotic science|robotic engineering
+artificial intelligence|ai|a i|machine learning
+statistics|stats|statistical science|biostatistics
+linguistics|linguistic science|study of language
+physiology|physiolgy
+embryology|developmental biology
+evolutionary biology|evolution|evolutionary science|study of evolution
+taxonomy|systematics|classification|biological classification
+nutrition|nutrition science|nutritional science|dietetics|food and nutrition
+kinesiology|movement science|human kinetics
+agronomy|agricultural science|agricultural sciences|farming science|crop science|agri science
+horticulture|horticultural science|gardening science
+forestry|forest science|silviculture
+aerodynamics|aero dynamics
+astrobiology|astro biology
+biotechnology|bio technology|biotech
+bioinformatics|computational biology
+primatology|study of primates
+neurology|neurolgy
+psychiatry|psychiatric medicine
+dentistry|dental science|dental medicine
+veterinary science|veterinary medicine|vet science|veterinary|veterinary sciences
+gynecology|gynocology|obstetrics and gynecology
+anesthesiology|anesthesia|anaesthetics
+hematology|hemotology
+ophthalmology|opthalmology|opthamology|ophthamology
+otolaryngology|otorhinolaryngology|ent
+pulmonology|pneumology|pulmonary medicine|respirology
+gastroenterology|gastrology
+oenology|wine science
+planetology|planetary sciences|planetary geology
+earth science|earth sciences|geoscience|earth and space science|earth and environmental science
+life sciences|life science|biosciences
+physical science|physical sciences
+natural science|natural sciences
+social science|social sciences|social studies
+health sciences|health science|healthcare science
+environmental science|environmental sciences|environmental studies|enviromental science
+space science|space sciences|space studies
+data science|data analytics|big data
+sports science|exercise science|sports medicine
+applied science|applied sciences
+formal science|formal sciences
+astronautics|rocket science|spaceflight science|rocketry|aerospace engineering|aerospace
+aeronautics|aeronautical engineering|aviation
+electronics|electronic engineering|electrical engineering
+cryptology|cryptography
+oceanology|study of oceans
+exobiology|xenobiology
+toxicology|toxicolgy|study of poisons
+criminology|criminolgy|study of crime
+gerontology|study of ageing|study of aging
+pedology|soil science|study of soil
+cetology|study of whales
+myrmecology|study of ants
+speleology|spelaeology|caving science|study of caves
+limnology|study of lakes|freshwater science
+dendrochronology|tree ring dating|tree ring science
+oneirology|study of dreams
+nephology|study of clouds
+tribology|study of friction
+horology|study of time|study of clocks|science of timekeeping
+arachnology|araneology|study of spiders
+melittology|apiology|study of bees
+bryology|study of mosses
+phycology|algology|study of algae
+dendrology|study of trees
+malacology|study of molluscs|study of mollusks
+conchology|study of shells
+oology|study of eggs
+selenology|study of the moon|lunar science
+areology|study of mars
+mammalogy|mammology|study of mammals|mastology
+batrachology|study of amphibians|study of frogs
+carcinology|crustaceology|study of crustaceans
+lepidopterology|study of butterflies|study of moths
+coleopterology|study of beetles
+hippology|study of horses
+cynology|study of dogs
+felinology|study of cats
+thanatology|study of death
+gelotology|study of laughter
+vexillology|study of flags
+etymology|study of word origins
+garbology|study of rubbish|study of garbage
+pomology|study of fruit
+agrostology|study of grasses
+lichenology|study of lichens
+pteridology|study of ferns
+palynology|study of pollen
+ichnology|study of trace fossils|study of footprints
+osteology|study of bones
+odontology|study of teeth
+trichology|study of hair
+audiology|hearing science
+cytology|cell science
+serology|study of blood serum
+# ---- the physical sciences
+Mechanics|classical mechanics|newtonian mechanics|classical physics
+Electromagnetism|electricity and magnetism|electrodynamics|electromagnetics|electricity
+Relativity|general relativity|special relativity|theory of relativity
+Fluid dynamics|fluid mechanics|hydrodynamics|hydraulics
+Statistical mechanics|statistical physics
+Condensed matter physics|solid state physics
+Plasma physics
+Molecular physics|atomic and molecular physics
+Theoretical physics
+Experimental physics
+Applied physics|engineering physics
+Mathematical physics
+Medical physics
+Biophysics
+Chemical physics
+Kinematics
+Dynamics
+Statics
+Ballistics
+Photonics
+Spectroscopy
+Quantum field theory|quantum electrodynamics|quantum chromodynamics
+String theory
+Astrochemistry
+Cosmochemistry
+Astrometry
+Celestial mechanics|orbital mechanics
+Radio astronomy
+Astrogeology
+Cosmogony
+Meteoritics
+Analytical chemistry
+Electrochemistry
+Thermochemistry
+Photochemistry
+Nuclear chemistry|radiochemistry
+Polymer chemistry|polymer science
+Quantum chemistry
+Computational chemistry
+Theoretical chemistry
+Medicinal chemistry|pharmaceutical chemistry
+Environmental chemistry
+Green chemistry
+Food chemistry
+Geochemistry
+Stereochemistry
+Organometallic chemistry
+Chemical engineering
+Metallurgy
+Enzymology
+# ---- the earth sciences
+Hydrogeology
+Sedimentology
+Stratigraphy
+Taphonomy
+Geochronology
+Geodesy
+Tectonics|plate tectonics
+Structural geology
+Petrography
+Lithology
+Orology|orography|study of mountains
+Potamology|study of rivers
+Hydrography
+Topography
+Aerology
+Atmospheric science|atmospheric sciences|atmospheric physics
+Nivology|study of snow
+Phenology
+Biogeography
+Biogeochemistry
+Geobiology
+Paleobotany|palaeobotany
+Paleozoology|palaeozoology
+Paleopathology
+Paleolimnology
+Paleoceanography
+Paleomagnetism
+Paleoseismology
+Soil chemistry
+Economic geology|mining geology
+Petroleum geology
+Engineering geology
+# ---- the life sciences
+Molecular biology
+Cell biology|cellular biology
+Structural biology
+Systems biology
+Synthetic biology
+Mathematical biology
+Conservation biology|conservation science
+Population biology
+Wildlife biology|wildlife science
+Human biology
+Marine ecology
+Cryobiology
+Aerobiology
+Sociobiology
+Radiobiology
+Psychobiology|biopsychology|biological psychology
+Hydrobiology
+Parasitology|study of parasites
+Vaccinology
+Epigenetics
+Genomics
+Cytogenetics
+Molecular genetics
+Population genetics
+Proteomics
+Transcriptomics
+Pharmacogenomics
+Biomechanics
+Bioengineering|biomedical engineering|biological engineering
+Bionics
+Biometrics|biometry
+Genetic engineering
+Neuropsychology
+Neuropathology
+Neuroendocrinology
+Psychoneuroimmunology
+Psychopathology
+Psychophysiology
+Electrophysiology
+Pathophysiology
+Histopathology
+Hepatology
+Allergology|allergy and immunology
+Diabetology
+Phlebology
+Rhinology
+Laryngology
+Otology
+Periodontology|periodontics
+Stomatology
+Arthrology
+Somnology|sleep science|sleep medicine
+Perinatology
+Toxinology
+Pharmacognosy
+Posology
+Pediatrics|paediatrics
+Obstetrics
+Orthopedics|orthopaedics
+Optometry
+Surgery
+Pharmacy
+Nursing|nursing science
+Geriatrics
+Podiatry
+Public health
+Nuclear medicine
+Phytopathology|plant pathology
+Phytosociology
+Phytochemistry
+Ethnobotany
+Orchidology
+Xylology|study of wood
+Agroecology
+Agrology
+Soil microbiology
+Arboriculture
+Viticulture
+Food science|food studies
+Ophiology|serpentology|study of snakes
+Chelonology|cheloniology|testudinology|study of turtles
+Chiropterology|study of bats
+Saurology|study of lizards
+Teuthology|study of squid|study of cephalopods
+Planktology|planktonology|study of plankton
+Myriapodology
+Hemipterology
+Trichopterology
+Aphidology
+Termitology|isopterology
+Vespology|study of wasps
+Anthecology|pollination biology|pollination ecology
+Anthrozoology
+Ethnobiology
+Zoogeography
+Paleoentomology
+Paleoichthyology
+Paleornithology|paleoornithology
+# ---- the social sciences and the study of the human past
+Political science|politics|political sciences|poli sci|government
+Demography|population studies
+Ethnography
+Social psychology
+Cognitive science|cognitive psychology|cognitive neuroscience
+Developmental psychology|child psychology
+Clinical psychology
+Psychophysics
+Psychometrics
+Psycholinguistics
+Sociolinguistics
+Phonetics
+Semantics
+Syntax
+Pragmatics
+Pedagogy|education science|educational science
+Futurology|futures studies
+Psephology|study of elections
+Urbanology|urban studies
+Archaeometry
+Bioarchaeology|osteoarchaeology
+Geoarchaeology
+Archaeoastronomy
+Archaeobotany|paleoethnobotany
+Underwater archaeology|marine archaeology|maritime archaeology
+Forensic anthropology
+Physical anthropology|biological anthropology
+Cultural anthropology|social anthropology
+Epigraphy
+Paleography|palaeography
+Campanology|study of bells
+Japanology|japanese studies
+# ---- mathematics, computing and engineering
+Logic|mathematical logic
+Geometry
+Algebra
+Calculus
+Number theory
+Probability|probability theory
+Trigonometry
+Game theory
+Information science|information theory|library science
+Cybernetics
+Software engineering|programming
+Mechanical engineering
+Civil engineering
+Ergonomics|human factors
+Operations research|operational research
+Actuarial science
+Nuclear engineering
+Environmental engineering
+Acoustical engineering
+
+[drop]
+# Not a branch of science: a way of signing letters on the fingers, a technology, and a catch-all page title.
+dactylology
+quantum cryptography
+branches of engineering
+# Spellings from the data that would let wrong words in.
+natural science|science
+horology|watch industry
+horology|clock industry
+oenology|nol
+human science|humanities
+# Left out for a site used at school.
+sexology
+suicidology
+
+[show]
+astronautics|Astronautics (rocket science)

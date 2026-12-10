@@ -4,3 +4,11 @@ prompt: 727 | Name a word with ALL hiding inside it (like smALL)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+parallelogram
+crestfallen
+swallowtail
+calligrapher
+codswallop
+pallor
+pinball
+scallion

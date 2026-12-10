@@ -4,3 +4,11 @@ prompt: 722 | Name a word with INK hiding inside it (like thINK)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+sinkhole
+ginkgo
+hyperlink
+freethinker
+pinkie
+skink
+bobolink
+stinkhorn

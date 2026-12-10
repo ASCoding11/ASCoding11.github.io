@@ -4,3 +4,11 @@ prompt: 714 | Name a word with ANT hiding inside it (like plANT)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+tarantula
+nonchalant
+clairvoyant
+cormorant
+gargantuan
+portmanteau
+verdant
+mantis

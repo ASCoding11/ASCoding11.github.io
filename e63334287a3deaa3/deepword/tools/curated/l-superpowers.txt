@@ -2,29 +2,375 @@ list: superpowers
 # Curated answers for the list "superpowers" (bank file l-superpowers.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   664 | Name a superpower
-# One answer per line, in any spelling the list accepts (node tools/curate.js show superpowers prints them).
+# Open-ended: any power from comics, films, anime or a daydream. The adds go by kind: the body, the senses, the mind,
+# the elements and energy, changing shape and matter, time and space, magic and spirits, and powers over other powers.
+# The hand-written list has a few doubles it cannot merge (water powers and hydrokinesis, air powers and wind); each
+# keeps its own spellings.
 # Then: node tools/curate.js check superpowers
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What students say first: the big three, then the comic-book staples.
+flying
+invisibility
+super strength
+--- 3
+super speed
+mind reading
+teleportation
+time travel
+x ray vision
+laser eyes
+shapeshifting
+--- 10
+healing
+telekinesis
+fire
+ice
+immortality
+super hearing
+web slinging
+invincibility
+mind control
+seeing the future
+electricity
+water powers
+weather control
+super intelligence
+elasticity
+force field
+growing
+shrinking
+magic
+night vision
+--- 30
+# Past here an answer scores 70: real comic-book powers that take a moment to think of.
+levitation
+phasing
+super jumping
+wall climbing
+earth powers
+air powers
+wind
+magnetism
+gravity control
+energy blasts
+sonic scream
+super breath
+fire breath
+plant control
+animal transformation
+claws
+wings
+camouflage
+illusions
+portals
+super memory
+super sight
+super smell
+super agility
+spider sense
+shadow powers
+light powers
+darkness
+resurrection
+summoning
+omniscience
+stamina
+hydrokinesis
+control metal
+spells
+reflexes
+hacking
+glowing
+infinite money
+perfect aim
+explosions
+the force
+controlling animals
+slowing time
+rewinding time
+super durability
+never aging
+hulk strength
+necromancy
+creating anything
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+absorbing powers
+wishes
+omnipotence
+luck
+stopping time
+talking to animals
+breathing underwater
+duplication
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real powers with real names, and a small joy to think of.
+echolocation
+astral projection
+petrification
+midas touch
+technopathy
+omnilingualism
+dream walking
+psychometry
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Hand-written with a middling weight, but nobody says them first.
+x ray hearing
+never needing food
+sand powers
+sound powers
+super swimming
+digging
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# ---- more spellings for answers the list already has
+flying|the ability to fly|can fly|to fly|power of flight|being able to fly|flying power|super flight|flight power|flying fast|soaring|fly like superman
+invisibility|go invisible|become invisible|invisibility power|invisable|invisibilty|power of invisibility|turn invisible|being invisable|invisibility cloak|vanish|vanishing|disappearing|disappear
+super strength|super strong|superstrength|strong|being strong|being super strong|super power strength|strenght|super strenght|mega strength|incredible strength|superhuman strength|super punch|one punch|super muscles|might|brute strength|lifting anything|lift anything
+super speed|superspeed|running fast|super fast|fast|being fast|super sonic speed|speedster|lightning speed|super running|run fast|quickness|flash speed|speed force|sonic speed|running really fast|light speed|speed of light
+mind reading|reading minds|mindreading|read peoples minds|reading peoples minds|read mind|mind reader|telepath|telepathic|hear thoughts|hearing thoughts|read thoughts|reading thoughts|telepathy powers|telapathy|mind talk|talk with your mind|telepathic communication
+teleportation|teleportion|teleporter|teleportation power|blink|teleport anywhere|warp|warping|jaunting|instant travel|apparition|apparate|teleportaion|nightcrawler power
+time travel|time traveling|time travelling|travel through time|traveling through time|going back in time|go back in time|travel in time|time traveler|time jump|time jumping|go to the future|travel to the past|chronokinesis
+x ray vision|x-ray|xray|x ray|see through walls|seeing through walls|x ray eyes|see through things|seeing through things|see through clothes walls|x ray sight|xray eyes
+laser eyes|eye lasers|laser beams|eye beams|laser beam eyes|optic blast|optic blasts|laser eye|lazer eyes|lazer vision|lazers|shooting lasers|shoot lasers|laser beam|eye laser|heat ray|heat rays|death stare|laser sight
+shapeshifting|shape shifter|shapeshifter|shape shift|morphing|morph|transforming|transform|change shape|changing shape|turn into anything|turning into anything|turn into anyone|turning into other people|disguise|metamorphosis|shape changing|become anyone|polymorph|look like anyone|changing appearance|face changing
+healing|heal|self healing|healing power|healing powers|fast healing|rapid healing|heal fast|healing others|heal others|heal people|healing people|healing touch|regenerate|regenerating|regrow limbs|regrowing limbs|accelerated healing|wolverine healing|instant healing|healing hands|cure diseases|curing people|self repair
+telekinesis|telekenesis|telekinetic|move things with your mind|moving objects with your mind|move objects with your mind|psychokinesis|mind over matter|telekinisis|telikinesis|move stuff with your mind|lifting things with your mind|move things with mind|tk|mind movement
+fire|fire powers|fire bending|firebending|fire control|controlling fire|flames|flame powers|shoot fire|shooting fire|fire manipulation|fire blast|fireball|throwing fireballs|make fire|flame on|human torch|flame control|being on fire|heat powers|fire hands|pyro
+ice|ice power|ice control|control ice|ice bending|freeze|freezing things|freeze powers|frost|frost powers|snow powers|ice manipulation|freeze ray|ice blast|freezing power|frozen powers|elsa powers|ice magic|cold powers|snow|make ice|freeze people|snow and ice
+super hearing|superhearing|super ears|enhanced hearing|hear everything|hearing far away|sensitive hearing|super hearing power|good hearing|hear from far away
+immortality|live forever|never die|never dying|cant die|eternal life|living for ever|immortal life|not dying|unable to die|everlasting life|undying|deathless|immortallity|imortality|cannot die|being immortal
+breathing underwater|breath underwater|underwater breathing|breathing under water|breathe under water|gills|water breathing|aquatic breathing|breathing in water|aquaman powers|live underwater|living underwater|breath under water
+talking to animals|talk to animal|animal communication|speaking to animals|animal talking|animal speak|talking with animals|understand animals|understanding animals|speak animal|animal language|communicate with animals|animal whisperer|zoolingualism|talk to dogs|talk to fish|talking to fish|animal telepathy|speaking with animals|dr dolittle
+stopping time|stop time|time stop|time freeze|pause time|pausing time|freezing time|time stopping|time pause|controlling time|control time|time powers|time bending|za warudo|time manipulating|manipulate time|time magic
+web slinging|web shooting|web shooters|spider webs|spiderwebs|web|shoot webs|web swinging|spider web|web powers|web shooter|swinging on webs|spiderman webs|spider powers|spider man powers|spiderman powers|thwip|webslinging|web sling
+invincibility|invincible|being invincible|bulletproof|bullet proof|being bulletproof|unkillable|cant get hurt|cant be hurt|cannot be hurt|invulnerable|nothing can hurt you|indestructibility|impervious|immune to damage|unbeatable|invinsibility|invincibilty|never getting hurt|not getting hurt|steel skin|skin of steel|man of steel
+super jumping|high jump|jumping high|jump high|super leap|leaping|super jumps|jump really high|leap tall buildings|big jump|mega jump|jumping really high|super hop|high jumping|moon jump
+wall climbing|climb walls|wall climb|walking on walls|walk on walls|climbing|super climbing|wall walking|sticky hands|sticky fingers|stick to walls|spider climb|climb anything|wall cling|walking on ceilings|walk on ceilings
+night vision|see in the dark|seeing in the dark|dark vision|darkvision|nightvision|see in dark|infrared vision|thermal vision|heat sensing vision|night sight|cat eyes
+super sight|super eyesight|super eyes|enhanced vision|eagle vision|eagle eyes|perfect vision|far sight|seeing far|see far away|zoom vision|microscopic vision|super vision power|hawk eyes|super seeing|telescope eyes|see really far|360 vision|eyes in the back of your head
+super smell|super nose|super smelling|enhanced smell|smelling|sense of smell|super sense of smell|smell anything|dog nose|super sniffing|tracking by smell|super scent
+super intelligence|super brain|super smartness|being smart|smart|smartness|super genius|super iq|big brain|high iq|knowing a lot|super mind|super thinking|super intellect|intellect|brain power|brainpower|genius intelligence|genius level intellect|super knowledge|being a genius
+elasticity|stretch|super stretching|stretchy arms|stretchy body|rubber body|rubber|being stretchy|elastic|elastic body|stretch powers|stretching powers|stretch arms|rubber powers|gum gum|elastigirl|mr fantastic|stretchiness|bendy|being rubber|rubber man
+growing|grow|growth|getting bigger|get bigger|become giant|becoming giant|giant size|size change|changing size|size shifting|size manipulation|grow big|growing huge|giant form|turn big|being giant|gigantism|giant growth|super size|big|become huge|size control|growing and shrinking|shrinking and growing|grow and shrink|change size
+shrinking|shrink|getting smaller|get small|become tiny|turning small|shrink down|being tiny|ant size|ant man|miniaturization|tiny|get tiny|shrinking down|become small|turn small|shrink powers|going small|shrink ray
+duplication|clones|clone|duplicate|duplicating|duplicate yourself|self duplication|multiply|multiplying|multiplication|copies of yourself|make clones|making clones|cloning yourself|self cloning|shadow clones|shadow clone|multiple bodies|being in two places at once|doubles|copy yourself|replicate|replication|self replication|bilocation|multiple yous
+force field|forcefield|forcefields|force shield|energy shield|barrier|barriers|protective bubble|bubble shield|shield power|force field power|protective shield|protection|energy barrier|magic shield|invisible shield|protective barrier|deflector|force bubble
+electricity|electric|electric powers|electricity powers|lightning powers|lightning bolts|shoot lightning|shooting lightning|electric shock|shock|shocking|thunder|thunder powers|lightning bolt|electric power|electricity control|lightning control|control lightning|zap|zapping|volts|electro|electricity manipulation|thunderbolt|static|static shock|electric blast|chain lightning
+weather control|weather|control the weather|weather powers|weather manipulation|storm powers|storms|storm|controlling weather|weather bending|make it rain|make it snow|rain|rain control|storm control|atmokinesis|weather changing|change the weather|tornado powers
+water powers|water|water control|waterbending|controlling water|water manipulation|water power|water bender|aquakinesis|aqua powers|water magic|control the ocean|ocean powers|wave powers|waves|tidal waves|water blast|sea powers
+earth powers|earth|earthbending|earth control|controlling earth|rock powers|rocks|rock control|control rocks|stone powers|ground powers|geokinesis|terrakinesis|earth manipulation|earth bender|moving rocks|earthquakes|earthquake|earthquake powers|quake|seismic powers|ground control|mud powers|rock bending|terraforming|make earthquakes
+air powers|air|airbending|air control|control air|air manipulation|aerokinesis|air bender|air power|air blast|controlling air|air magic
+magnetism|magnetic powers|magnet powers|magnets|magnetic|control magnets|magneto powers|magnetism control|magnet|magnetic field|magnetokinesis|magnetic force
+gravity control|gravity|gravity powers|gravity manipulation|controlling gravity|zero gravity|gravity bending|gravitokinesis|change gravity|no gravity|defy gravity|gravity power|weightlessness|heavy gravity
+magic|magic powers|magical powers|sorcery|wizardry|witchcraft|wizard powers|being a wizard|magical|doing magic|casting spells|cast spells|spell casting|spellcasting|witch powers|magic spells|wizard|mystic arts|arcane magic|doctor strange powers|harry potter magic|wand magic
+mind control|controlling people|control minds|control people|hypnotize|hypnotism|hypnotizing|mind controlling|brainwashing|brainwash|control peoples minds|controlling peoples minds|mind manipulation|make people do what you want|persuasion|compulsion|puppet master|controlling others|control others|command people|jedi mind trick|charm speak|charmspeak|mind controlling people|suggestion
+seeing the future|see the future|see into the future|seeing into the future|future vision|foresight|foreseeing|fortune telling|clairvoyance|prophecy|visions|premonition|premonitions|knowing the future|tell the future|telling the future|predicting the future|look into the future|future seeing|psychic|psychic powers|future telling|predict things|know the future|prediction|oracle|read the future|futuresight
+super memory|perfect memory|photographic|eidetic memory|remember everything|remembering everything|never forget|never forgetting|total recall|memory|good memory|great memory|perfect recall|infinite memory
+luck|good luck|lucky|being lucky|infinite luck|unlimited luck|probability manipulation|probability|always lucky|always winning|always win|luck manipulation|fortune|probability control|luck powers|control luck|never losing|domino powers
+spider sense|spidey sense|spider senses|spidey senses|tingle|sense danger|sensing danger|danger detection|precognitive sense|intuition|super intuition|spider sence|danger intuition|sixth sence|esp|extra sense|super senses|enhanced senses|heightened senses|super sense
+energy blasts|energy blast|energy beam|energy|energy powers|energy balls|energy ball|blast|beams|ki blasts|ki blast|ki|kamehameha|power blast|plasma blasts|plasma|energy manipulation|photon blasts|hand blasts|repulsor|repulsor blast|power beams|energy projection|shoot energy|shooting beams|energy waves|laser hands|finger lasers|shoot lasers from hands|blasting|concussive blasts|spirit bomb
+sonic scream|super yell|loud scream|scream|screaming|sonic boom|sonic blast|supersonic scream|banshee scream|canary cry|sonic voice|loud voice|super voice|super loud voice|sonic yell|sonic screech|screech|sound wave scream|sonic screams|super shout|shouting
+super breath|super blow|wind breath|freezing breath|frost breath|blowing|super lungs|hurricane breath|cold breath|ice breathing|blow things away|super blowing|big breath
+fire breath|breathe fire|fire breathing|breath fire|dragon breath|breathing flames|firebreathing|breathing fire power|dragon fire|flame breath
+phasing|walk through walls|walking through wall|going through walls|pass through walls|passing through walls|phase through walls|phasing through walls|phase|phase through things|phasing through things|run through walls|walk thru walls|intangible|ghosting|go through things|pass through things|passing through objects|kitty pryde|density shifting|permeation|moving through walls|phase shifting
+levitation|levitate|levitating|float|hover|hovering power|floating in air|floating power|float in the air|anti gravity float|levitating things|making things float|levitate objects
+plant control|plant powers|plants|controlling plants|plant manipulation|chlorokinesis|grow plants|growing plants|plant growth|nature powers|nature control|nature|control nature|vines|vine powers|flower powers|tree powers|poison ivy powers|make plants grow|plant bending|green thumb|plant magic|talking to plants|wood powers|controlling nature
+animal transformation|turn into animals|turning into an animal|become an animal|animal shapeshifting|animal morphing|animal shifting|transform into animals|animal form|beast boy powers|turn into any animal|turning into any animal|become any animal|animorph|animagus|were animal|shapeshift into animals|animal shape shifting|change into animals|morph into animals
+claws|claw|wolverine claws|sharp claws|metal claws|retractable claws|adamantium claws|bone claws|talons|sharp nails
+wings|wing|having wings|angel wings|grow wings|growing wings|bird wings|dragon wings|bat wings|feathered wings|sprouting wings
+camouflage|camo|blending in|blend in|chameleon|chameleon powers|color changing|change color|changing colors|chameleon skin|active camouflage|invisibility camouflage|blend into surroundings|color change|colour changing
+illusions|illusion powers|making illusions|create illusions|creating illusions|illusion magic|illusion casting|hallucinations|make people see things|mirages|mirage|trick peoples minds|illusion creation|holograms|hologram|illusionist|tricking minds|mysterio powers
+dream walking|dream control|controlling dreams|dream manipulation|dream powers|dreams|entering dreams|go into dreams|dream travel|dream hopping|lucid dreaming|dream jumping|oneirokinesis|control dreams|going into peoples dreams|dream world|inception
+summoning|summon things|summoning creatures|summon monsters|summoning monsters|summon animals|summoning animals|summon creatures|conjure creatures|summon weapons|summoning weapons|calling monsters|summoner|summon anything|summon objects|summon a weapon|call your weapon|summon armies|summon an army
+portals|portal making|make portals|create portals|creating portals|portal creation|portal powers|open portals|wormholes|wormhole|portal gun|opening a portal|portal opening|making portals|warp gates|gateways|rifts|dimensional portals
+technopathy|technopath|technokinesis|cyberpathy|control machines|controlling machines|machine control|control computers|controlling computers|control electronics|control robots|robot control|technology manipulation|control tech
+omnilingualism|speak every language|speak all languages|speaking all languages|know every language|knowing every language|understand all languages|understanding all languages|know all languages|polyglot|universal translator|speak any languages|every language|talk in any language|speaking any language|language powers|multilingual|understand every language|all tongues|speak all tongues
+super agility|super agile|agile|acrobatics|super acrobatics|super balance|balance|super flexibility|flexibility|flexible|nimbleness|parkour|super parkour|super dodging|dodging|dodge anything|cat like reflexes|cat reflexes|super coordination|contortion
+stamina|super stamina|infinite stamina|endless stamina|unlimited stamina|endurance|super endurance|never run out of energy|infinite energy|unlimited energy|endless energy|tireless|never tired|boundless energy
+never needing food|never hungry|not needing to eat|never eating|no need to eat|never need to eat|never needing to eat|never needing water|never thirsty|no hunger|not needing food|self sustenance|living without food|not needing food or water|never needing to breathe|not needing air|no need for food
+resurrection|resurrect|reviving|revive|revival|bring back the dead|bringing back the dead|bringing people back to life|bring people back to life|raise the dead|reviving people|revive people|rebirth|reincarnation|respawn|respawning|phoenix|rising from the dead|bringing things back to life|revive the dead
+absorbing powers|power absorption|absorb powers|steal powers|stealing powers|power theft|copying powers|copy power|copy|copying|power mimicry|copy abilities|copying abilities|power copy|mimic|mimic powers|mimicking powers|copycat|rogue powers|take powers|taking powers|power steal|copy other powers|having every power|copy anyone|copy other peoples powers|power replication|power borrowing|absorb abilities|all for one|one for all|copy ability|copy cat
+sand powers|sand|sand control|control sand|sand manipulation|sandman powers|sand bending|sandbending|turning into sand|sand form|sand body|gaara sand
+shadow powers|shadow|shadow control|control shadows|shadow manipulation|umbrakinesis|shadow magic|shadow bending|shadow travel|shadow form|living shadow|shadow stepping|shadow walking|shadow puppets|shadow possession|become a shadow|shadow teleport|hide in shadows|moving through shadows
+light powers|light control|control light|light manipulation|photokinesis|light magic|light bending|light beams|blinding light|make light|sunlight powers|light blast|flash|flashing|light power|solar flare|light generation|rainbow powers|rainbows
+sound powers|sound control|control sound|sound manipulation|sonokinesis|sound waves|sonic powers|sonic|music powers|music|sound bending|vibration|vibrations|vibration powers|silence|silencing|mute powers|sound absorption|voice mimicry|voice changing|mimic voices|change your voice|siren song|hypnotic voice|super singing
+super swimming|swimming|swim fast|fast swimming|swimming fast|swim really fast|aquatic powers|swim like a fish|super swimmer|mermaid powers|being a mermaid|turn into a mermaid|mermaid tail|speed swimming|deep diving|swim forever
+digging|dig|super digging|tunneling|tunnelling|dig fast|digging fast|tunnel|drill powers|drilling|mole powers|dig tunnels|digging tunnels
+x ray hearing|hear through walls|hearing through walls|hear thoughts through walls
+omniscience|omniscient|all knowing|know everything|knowing all|infinite knowledge|unlimited knowledge|all knowledge|being all knowing|knows everything|know all|ultimate knowledge|universal knowledge
+wishes|wish|wish granting|grant wishes|unlimited wishes|infinite wishes|three wishes|3 wishes|genie powers|wishing|make wishes come true|wishing power|any wish|genie|wish power|wish magic|getting any wish|wishes come true
+hydrokinesis|hydro powers|hydro
+wind|wind powers|wind control|wind manipulation|controlling wind|wind bending|wind blast|tornadoes|tornado|whirlwind|whirlwinds|make tornadoes|hurricane|hurricanes|gust|wind magic|cyclone|gale force|create tornadoes
+control metal|metal control|metal powers|metal manipulation|ferrokinesis|metalbending|metal bender|controlling metal|bend metal|bending metal|metal|move metal
+spells|spell|curses|curse|hexes|hex|cursing people|jinxes|enchantments|enchanting|incantations|charms
+control technology|technology powers|tech powers|technology|technology control|tech control|controlling technology|control devices|electronic control|talk to technology
+talking to machines|talk to machines|talk to computers|talking to computers|speak to machines|talk to robots|talking to robots|machine speak|speak to technology|talking to technology|machine telepathy
+hacking|hack|super hacking|hack anything|hacker|hacking powers|computer hacking|mental hacking|hacking with your mind|hack into anything|cyber powers
+reflexes|quick reflexes|fast reflexes|lightning reflexes|fast reaction time|reaction time|reaction speed|quick reactions|fast reactions|super reaction time|enhanced reflexes
+never getting tired|never tired power|not getting tired|never get tired|never being tired|not needing rest|never resting|no fatigue|never exhausted
+no sleep|no need for sleep|not needing sleep|never need sleep|never needing sleep|sleepless|sleeplessness|staying awake forever|stay awake forever|never have to sleep|not sleeping|no need to sleep|not needing to sleep
+coming back to life|come back to life|coming back from the dead|come back from the dead|returning from death|self resurrection|self revival|multiple lives|respawn yourself|reviving yourself|revive yourself|back from the dead
+extra lives|nine lives|9 lives|extra life|more lives|second life|infinite lives|unlimited lives|many lives|second chance
+darkness|dark powers|darkness powers|darkness control|control darkness|darkness manipulation|dark magic|dark|dark energy|dark matter|make it dark|blackout|black magic|darkness magic|dark force
+glowing|glow|glow in the dark|bioluminescence|glowing body|glowing eyes|light up|lighting up|radiance|glowing hands|glowing in the dark|shining|shine|human flashlight|luminescence
+burrowing|burrow|burrowing underground|burrow underground|going underground|travel underground|underground travel|swimming through the ground|swim through earth|ground swimming
+knowing everything|knowing everything about everyone|know anything|knowing anything|knowing all the answers|know all the answers|always knowing the answer|always right|never wrong|always being right|knowing every answer|know every answer
+# ---- the body
+Super Durability|durability|toughness|super toughness|tough skin|thick skin|hard skin|super tough|super defense|super defence|damage resistance|being tough|rock hard skin|iron skin|super hard skin|high defense|super resistance|dense skin|armor skin|armored skin|iron body
+Feeling No Pain|no pain|pain immunity|immune to pain|cant feel pain|not feeling pain|pain resistance|painless|never feel pain|pain tolerance|numbness|pain suppression
+Never Getting Sick|immunity|disease immunity|immune to disease|immune to sickness|never sick|never get sick|super immune system|immune system|poison immunity|immune to poison|immune to everything|germ immunity|perfect health|never ill|never getting ill|never being sick|toxin immunity
+Fire Immunity|fireproof|fire proof|immune to fire|fire resistance|heat resistance|heat immunity|heat proof|heatproof|cant be burned|cannot burn|lava immunity|immune to heat|immune to lava|walk on lava|walking on lava|swim in lava|lava walking|resist fire|being fireproof
+Cold Immunity|cold resistance|immune to cold|cold proof|never cold|frost immunity|freeze immunity|ice immunity|never feeling cold|immune to freezing
+Never Aging|eternal youth|agelessness|ageless|never age|never grow old|never getting old|stay young forever|staying young|forever young|not aging|no aging|slow aging|youth|stop aging|perpetual youth|never growing old|stay young|always young|slowed aging|long life|longevity|living a long time
+Age Shifting|age changing|change your age|changing age|age manipulation|age control|become younger|turning younger|make people older|aging people|age reversal|reverse aging|turn back age|grow up fast|age others|turning into a kid|become a kid again
+Hulk Strength|turning into the hulk|hulk out|hulking out|hulk|rage|rage power|rage mode|berserk|berserker rage|getting stronger when angry|anger power|anger strength|get stronger when angry|hulk smash|hulk powers|rage strength|stronger when mad|transform when angry|beast mode
+Extra Arms|extra limbs|more arms|four arms|six arms|multiple arms|extra hands|many arms|extra legs|multiple limbs|grow extra arms|octopus arms|doc ock arms|eight arms|growing extra limbs|spider legs
+Tentacles|tentacle|tentacle arms|octopus tentacles|squid arms|tendrils
+Tail|prehensile tail|having a tail|monkey tail|tail whip|grow a tail|lizard tail|dragon tail|scorpion tail|stinger|stingers
+Spikes|quills|spines|spiky body|porcupine quills|thorns|spike shooting|shooting spikes|bone spikes|spiked skin|needles|shooting quills|spike|shoot spikes|spiny skin
+Horns|horn|antlers|ram horns|bull horns|unicorn horn
+Fangs|fang|sharp teeth|super bite|super teeth|vampire fangs|vampire bite|biting|steel teeth|strong jaw|strong teeth|shark teeth|super jaw|powerful bite|bite force
+Venom|poison|poison powers|toxic|toxic powers|poison touch|poisonous|venomous|venom spit|poison spit|toxic touch|poison bite|venomous bite|poison control|toxins|poison gas|toxic gas|poison breath|poison skin|poisonous skin|venom blast|venom strike|poison manipulation|toxikinesis
+Acid|acid spit|acid powers|spit acid|acid touch|acid blood|acid breath|acid spray|corrosion|corrosive touch|acid manipulation|melting things|melt things|melting touch|acid sweat|acid generation
+Slime|slime powers|goo|ooze|sticky|stickiness|slime body|sticky powers|glue|glue powers|goo powers|slime control|mucus|sticky slime|adhesion|sticky skin|slime shooting|turning into slime|goop
+Hair Control|prehensile hair|hair powers|hair manipulation|hair growth|grow hair|living hair|rapunzel hair|magic hair|control your hair|hair whip|super hair|hair growing|long hair powers|medusa hair
+Bone Control|bone manipulation|bone powers|bone growth|osteokinesis|bone weapons|bone armor|grow bones|bone shooting|unbreakable bones|adamantium skeleton|adamantium bones|metal bones|metal skeleton|strong bones
+Blood Control|blood bending|bloodbending|blood manipulation|hemokinesis|blood powers|blood magic|control blood
+Exoskeleton|armor|natural armor|body armor|armored body|shell|turtle shell|hard shell|armadillo armor|armour|scales|dragon scales|scaly skin|carapace|plating|armor plating
+Metal Skin|turn into metal|turning into metal|metal body|steel body|organic steel|metal form|iron man body|turn to steel|colossus powers|chrome skin|become metal|steel form|metallic skin|living metal|turning into steel
+Stone Skin|rock skin|rock body|stone body|turn into rock|turn into stone|rock form|stone form|the thing|thing powers|become stone|rocky skin|turning into rock|body of rock|turning to stone yourself|living rock
+Diamond Skin|diamond form|diamond body|turn into diamond|diamond armor|crystal skin|crystal body|crystal form|diamond hard skin|turning into diamond|emma frost diamond
+Water Form|turn into water|turning into water|water body|liquid form|become water|become liquid|turn into liquid|liquid body|melting|melt|turn to liquid|liquify|liquefy|liquid state|puddle form|turning into a puddle|water mimicry
+Gas Form|turn into gas|smoke form|turn into smoke|mist form|turn into mist|become smoke|become mist|vapor form|gas body|turn into air|turn into vapor|smoke body|turning into smoke|cloud form|turn into a cloud|gaseous form|become gas|turning into mist|fog form
+Fire Form|fire body|turn into fire|body of fire|living flame|become fire|flaming body|turning into fire|flame form|flame body|body made of fire
+Ice Form|ice body|turn into ice|ice armor|ice skin|become ice|frozen body|iceman powers|body of ice|turning into ice|ice mimicry
+Energy Form|turn into energy|energy body|become energy|pure energy|being made of energy|light form|turn into light|turning into light|become light|electricity form|turn into electricity|lightning form|turn into lightning|body of light|become lightning|ride the lightning
+Ghost Form|ghost powers|turn into a ghost|turning into a ghost|going ghost|become a ghost|ghost mode|being a ghost|ghostly|ghost|spirit form|turn ghost|danny phantom powers|ghost abilities
+Density Control|density manipulation|change density|becoming heavy|become heavy|super heavy|make yourself heavy|mass control|mass manipulation|weight control|change your weight|become lighter|weight manipulation|become super dense|increase mass|vision powers|immovable|being immovable|unmovable|immovability
+Detachable Limbs|detach limbs|removable limbs|detach body parts|remove your head|detachable head|detachable body parts|body separation|split body|splitting apart|take off limbs|separating body parts
+Inflation|inflating|inflate|puff up|balloon body|puffing up|inflate yourself|blow up like a balloon|ballooning
+Bouncing|bounce|super bounce|bouncy|bouncy body|bouncing powers|being bouncy|rubber ball body|rebound|rebounding|bounce off things
+Spinning|spin|super spin|tornado spin|spin fast|spinning fast|spin attack|whirling|spin dash|super spinning|spin really fast
+Eating Anything|eat anything|super eating|bottomless stomach|iron stomach|eat everything|matter eating|eating metal|super appetite|swallow anything|eating everything|eat metal|super digestion|super stomach|devour anything|kirby powers|inhale|inhaling|swallowing things whole|black hole stomach
+Never Needing the Bathroom|never need the bathroom|never having to pee|no bathroom breaks
+Holding Your Breath|hold breath forever|holding breath|hold your breath|super breath holding|hold your breath forever|never need air|no need to breathe|not needing to breathe|not breathing|breathless|hold breath a long time|holding your breath forever
+Surviving in Space|breathe in space|breathing in space|space survival|survive in space|live in space|space breathing|vacuum survival|survive anywhere|survive anything|survival|adaptation|adapt to anything|adapting|reactive adaptation|adaptive evolution|adaptability|reactive evolution|adapt
+Evolution|evolving|evolve|rapid evolution|super evolution|self evolution|mutation|mutating|mutate|leveling up|level up|getting stronger over time|power up|powering up|transformations|super saiyan|going super saiyan|power transformation|second form|final form|ultra instinct
+Super Punch Power|shockwave punch|thunderclap|thunder clap|shockwaves|shockwave|shock waves|super clap|ground pound|ground slam|super stomp|stomp|seismic stomp|super kick|power kick|power punch|mega punch|rocket punch|super smash
+Animal Powers|animal abilities|animal mimicry|powers of animals|animal strength|animal senses|animal instincts|strength of animals|abilities of animals|animal traits|power of any animal|powers of any animal|beast powers|animal kingdom powers|animal man powers|vixen powers|spirit animal
+Werewolf Form|werewolf|turn into a werewolf|lycanthropy|turning into a wolf|turn into a wolf|wolf form|wolf powers|werewolf powers|being a werewolf|wolf transformation|become a wolf
+Dragon Form|turn into a dragon|turning into a dragon|dragon transformation|dragon powers|become a dragon|being a dragon|dragon shifting|dragon mode|dragon shapeshifting
+Vampire Powers|vampirism|being a vampire|vampire|turn into a bat|turning into a bat|bat form|vampire abilities|become a vampire|vampire strength
+# ---- the senses
+Echolocation|sonar|radar sense|radar|sonar sense|bat sonar|echo location|bat hearing|daredevil senses|radar vision|sonar vision|seeing with sound|see with sound|sound vision|bat sense
+Super Taste|enhanced taste|taste|super tongue|super taste buds|tasting|sense of taste|perfect taste
+Super Touch|enhanced touch|touch|sense of touch|sensitive touch|feeling vibrations|feel vibrations|vibration sense|seismic sense|tremor sense|feel through the ground|sensing vibrations
+Lie Detection|detect lies|detecting lies|know when people lie|knowing when people are lying|tell when people are lying|lie detector|truth sense|sense lies|human lie detector|know if someone is lying|truth detection|truth seeing|seeing the truth|see the truth|always know the truth|knowing when someone is lying|tell if someone is lying|spotting lies
+Truth Telling|make people tell the truth|making people tell the truth|truth compulsion|lasso of truth|force the truth|truth powers|truth serum|truth inducement|force people to tell the truth|truth spell|make people honest
+Tracking|super tracking|track anyone|find anyone|finding people|find people|locate anyone|locating people|finding things|find anything|find lost things|finding lost things|locating things|location sensing|locate anything|always find things|never lost|never getting lost|sense of direction|perfect sense of direction|human gps|inner compass|finding anything|know where anyone is|knowing where everything is
+Seeing Ghosts|see ghosts|see the dead|seeing the dead|talk to ghosts|talking to ghosts|talk to the dead|talking to the dead|speak to the dead|speaking to the dead|medium|mediumship|communicate with the dead|ghost seeing|spirit sight|see spirits|seeing spirits|talk to spirits|ghost whisperer|speak with the dead|i see dead people
+Aura Reading|see auras|seeing auras|aura|aura sight|aura vision|read auras|aura sense|aura sensing|sense auras|aura powers|aura manipulation|sense power levels|power sensing|sense powers|detect powers|power detection|scouter|sense energy|energy sensing|ki sensing|detect magic|sense magic
+True Sight|see invisible things|seeing invisible things|see the invisible|see through illusions|seeing through illusions|see through disguises|truesight|all seeing|all seeing eye|see everything|seeing everything|omnivision|see anything|third eye|inner eye|see hidden things|reveal the hidden|see through lies
+Remote Viewing|remote vision|see far away places|far seeing|scrying|see anywhere|seeing anywhere|see other places|spying from afar|see through other eyes|seeing through others eyes|see through animals eyes|mind sight|distant sight|see across the world|watching from afar
+Seeing the Past|see the past|retrocognition|past vision|postcognition|look into the past|seeing into the past|see history|view the past|past sight|past seeing|see what happened|know the past|reading the past
+Psychometry|object reading|read objects|reading objects|touch reading|read history by touch|touch memory|touch telepathy|read the past by touch|learn by touching|touch knowledge|object memory|know an objects history
+Weakness Detection|see weaknesses|find weaknesses|finding weak points|weak point detection|sense weakness|see weak spots|spot weaknesses|know weaknesses|knowing weaknesses|detect weak points|weak spot vision|analyze enemies|analysis|scanning|scan|scanner vision|analyzing|super analysis
+Empathy|sense emotions|feel emotions|feeling emotions|emotion sensing|read emotions|reading emotions|empath|sensing feelings|feel others feelings|sense feelings|emotion reading|know how people feel|feeling what others feel|emotional sensing
+# ---- the mind
+Memory Erasing|erase memories|erasing memories|memory wipe|wipe memories|memory wiping|memory manipulation|memory control|change memories|changing memories|alter memories|make people forget|making people forget|mind wipe|mind erasing|delete memories|memory removal|erase minds|memory erasure|control memories|memory alteration|forget me|obliviate|memory magic|implant memories|fake memories|memory reading|read memories|steal memories|memory theft
+Emotion Control|control emotions|controlling emotions|emotion manipulation|emotional manipulation|change emotions|make people happy|making people happy|make people sad|make people angry|mood control|control feelings|controlling feelings|emotional control|pathokinesis|calming people|calm people|make people calm|mood manipulation|manipulate emotions|change moods
+Love Powers|make people fall in love|making people fall in love|love|love spell|love magic|cupid powers|cupids arrow|love potion|love control|charm|charming|make people love you|making people like you|make people like you|super charisma|charisma|super charm|likability|everyone likes you|make friends easily|love manipulation|amokinesis|attraction|enchantment
+Fear Powers|fear|fear control|scare people|scaring people|fear manipulation|induce fear|fear inducement|nightmares|nightmare powers|give nightmares|giving nightmares|terror|make people scared|making people afraid|fear gas|fear toxin|scarecrow powers|fear aura|intimidation|create nightmares|bring fears to life|nightmare control|fear projection
+Sleep Powers|put people to sleep|putting people to sleep|sleep inducement|sleep|make people sleep|making people fall asleep|sleep spell|sleep control|sleep magic|sleep manipulation|sleeping powers|knock people out|make people fall asleep|sleep touch|sleep dust|sandman sleep|induce sleep|sleep ray|sleep gas
+Paralysis|paralyze|paralyzing|freeze people in place|paralyze people|paralyzing people|stun|stunning|stunning people|immobilize|paralyzing touch|paralysis touch|freezing people|hold people still|make people freeze|paralyzing stare|stun gaze|bind|binding
+Possession|body possession|possess people|possessing people|possess|take over bodies|take over someones body|body control|control bodies|controlling bodies|body takeover|inhabit bodies|body hijack|possess bodies|body puppet|puppetry|puppet control|control peoples bodies|body manipulation|blood puppet|jumping into bodies|body jumping|body hopping
+Body Swapping|body swap|swap bodies|switch bodies|switching bodies|body switch|swapping bodies|mind swap|mind swapping|switch minds|mind switch|trade bodies|freaky friday|body exchange|mind transfer|change bodies
+Astral Projection|astral travel|out of body|out of body experience|leave your body|leaving your body|spirit walking|spirit travel|astral form|astral plane|astral projecting|soul travel|spirit projection|soul projection|astral body|spirit leaving body
+Psychic Blast|psychic blasts|mind blast|mental blast|psionic blast|psionics|psionic powers|psychic attack|psychic energy|mind attack|brain blast|mental attack|psi blast|psychic wave|mind bullets|psychic knife|psychic force|psychic scream|give headaches|mind pain
+Mind Shield|mental shield|psychic shield|psychic immunity|mind block|mental block|immune to mind control|mind protection|mental defense|mind barrier|telepathy immunity|block mind reading|occlumency|mental immunity|mind walls
+Instant Learning|learn anything instantly|learning fast|fast learning|super learning|learn fast|quick learning|learn anything|instant knowledge|learn skills instantly|skill copying|copy skills|copying skills|photographic reflexes|muscle mimicry|skill mimicry|learn by watching|instant skill|instant expert|download knowledge|learning anything|master any skill|mastering any skill|master anything|skill mastery|instantly master skills|taskmaster powers|skill absorption|copy moves|copy movements
+Perfect Aim|never miss|never missing|perfect accuracy|super aim|accuracy|aim|great aim|marksmanship|super accuracy|always hit the target|never miss a shot|perfect shot|sharpshooting|sharp shooting|hawkeye aim|deadeye|dead eye|bullseye|aimbot|perfect throwing|super throwing|super marksmanship|precision|super precision|always hitting the target|auto aim
+Combat Mastery|fighting skills|super fighting|martial arts|martial arts mastery|super fighting skills|kung fu|super kung fu|master fighter|combat skills|fighting|expert fighter|weapon mastery|master of all weapons|sword mastery|super swordsmanship|swordsmanship|ninja skills|ninja powers|being a ninja|karate|super karate|hand to hand combat|combat sense|battle instinct|fighting instinct|super ninja skills
+Super Inventing|inventing|invention|super inventor|gadgeteering|genius inventor|building anything|build anything|super engineering|tech genius|make any machine|inventor powers|super building|super crafting|crafting|craft anything|mechanical genius|gadget making|super mechanic|tinkering|technological genius
+Super Math|math powers|super calculation|calculating|human calculator|calculation|instant math|super maths|mental math|super computing|human computer|computer brain|math genius|super calculating|number powers
+Super Strategy|tactics|super tactics|strategy|master tactician|tactical genius|master strategist|planning|super planning|predicting moves|predict moves|prep time|always having a plan|master planner|outsmarting anyone|tactical analysis
+Multitasking|super multitasking|split mind|multiple minds|think of many things at once|parallel thinking|parallel processing|two brains|hive mind|shared mind|collective mind|hivemind
+Super Speed Reading|speed reading|read fast|reading fast|super reading|read really fast|fast reading|speed thinking|fast thinking|think fast|super fast thinking|accelerated thought|quick thinking|accelerated thinking|thought acceleration|speed of thought
+Understanding Babies|talk to babies|talking to babies|baby talk|understand babies|speak baby
+# ---- the elements and energy
+Lava|lava powers|magma|magma powers|lava control|control lava|lava bending|lavabending|magma control|lava manipulation|volcano powers|volcanoes|volcanic powers|molten rock|shoot lava|lava blast|make volcanoes erupt|magmakinesis|eruption
+Smoke|smoke powers|smoke control|control smoke|smoke manipulation|smokescreen|smoke screen|smoke bombs|fog|fog powers|fog control|mist|mist powers|mist control|make fog|create fog|steam|steam powers|vapor|vapor powers|cloud powers|clouds|cloud control|control clouds|make clouds|fumikinesis
+Explosions|explosion|explosion powers|blowing things up|blow things up|make things explode|making things explode|explode|exploding|explosive powers|combustion|detonation|bombs|bomb powers|exploding things|explosive touch|boom|kaboom|blast powers|explosion magic|combustion bending|explosive sweat|bakugo powers|exploding yourself|self destruct|self detonation|create explosions|nitroglycerin
+Radiation|radiation powers|radioactive|nuclear powers|nuclear power|nuclear|atomic powers|atomic power|radioactivity|nuclear energy|atomic|radiation blast|gamma rays|gamma radiation|nuclear blast|atomic breath|radiation control|nuclear fission|atom powers|atom control|atomic manipulation|control atoms|controlling atoms|molecular control|molecule control|molecular manipulation|control molecules|atom manipulation|nuclear manipulation
+Cosmic Power|cosmic powers|power cosmic|cosmic energy|space powers|star powers|star power|cosmic|galaxy powers|cosmic awareness|stardust|universe powers|celestial powers|cosmic manipulation|astral powers|constellation powers|cosmic control|nova|supernova|cosmic rays|galactic powers|power of the stars|stellar powers
+Solar Power|sun powers|sun power|solar powers|solar energy|power of the sun|sunlight|solar|sun|heliokinesis|solar blast|solar flares|powered by the sun|sun control|absorb sunlight|solar absorption|photosynthesis|sunshine powers|control the sun|sun manipulation
+Moon Powers|moon power|lunar powers|moonlight|moon|lunar|moon magic|power of the moon|moonlight powers|control the moon|moon control|lunar magic|sailor moon powers|tide control|control tides|lunakinesis
+Heat Control|heat|heat manipulation|temperature control|control temperature|temperature|temperature manipulation|thermal control|thermokinesis|heat generation|heat powers control|make things hot|heating things|warmth|heat waves|heat wave|heat absorption|change the temperature|heat touch|heat blast|melting metal|boil water|boiling|control heat|thermal powers|make things hot or cold|heat and cold
+Energy Absorption|absorb energy|absorbing energy|energy absorbing|energy drain|drain energy|draining energy|absorb|absorbing|absorption|kinetic absorption|absorb kinetic energy|absorb attacks|absorbing attacks|absorb damage|damage absorption|energy conversion|energy stealing|absorb electricity|absorb anything|absorb hits|absorb impact|absorb force|redirect energy|energy redirection
+Kinetic Energy|kinetic powers|kinetic energy control|kinetic charge|charging objects|charge objects|kinetic|momentum|momentum control|kinetic manipulation|gambit powers|charged cards|kinetic blast|force|force manipulation|force powers|force blast|vector control|vector manipulation|redirect attacks|redirection|reflect attacks|reflection|reflecting attacks|deflection|deflect|deflect bullets|attack reflection|bounce attacks back|counter|counter attack|redirect force|momentum manipulation
+Crystal Powers|crystals|crystal|crystal control|crystal creation|make crystals|crystal manipulation|gem powers|gems|diamond powers|diamonds|diamond creation|glass powers|glass|glass control|glass manipulation|crystallization|crystal magic|gemstone powers|jewel powers|make diamonds|crystalize|crystal generation
+Paper Powers|paper|paper control|paper manipulation|origami powers|origami|paper bending|control paper|paper magic|ink powers|ink|ink control|ink manipulation|bring drawings to life|drawings come to life|make drawings real|drawing powers|bringing drawings to life|art comes to life|make drawings come alive|living drawings|animated drawings|draw things to life|art powers|painting powers|paint powers|paint|drawing things real|make art real|sketch powers|magic pencil|magic paintbrush|magic crayon
+Bubbles|bubble powers|bubble|bubble blowing|bubble control|bubble manipulation|bubble blast|bubble creation|soap powers|soap|foam|foam powers|make bubbles|bubble magic|bubble shooting|shooting bubbles
+Candy Powers|candy|candy control|candy manipulation|make candy|sweets powers|food powers|food|food control|food manipulation|make food appear|making food appear|food creation|create food|food magic|infinite food|unlimited food|summon food|food conjuring|turn things into candy|turning things into food|turn things into food|chocolate powers|make any food|endless food|create any food|sugar powers|summon snacks|conjure food
+Infinite Money|unlimited money|being rich|rich|money|wealth|making money appear|make money|money powers|money creation|create money|being a billionaire|billionaire|super rich|super wealth|endless money|infinite wealth|money making|generate money|batman power|having lots of money|making money|make money appear|summon money|infinite cash|unlimited cash|money magic|free money|infinite gold|unlimited wealth
+Color Control|color powers|colors|color manipulation|control colors|change colors of things|chromakinesis|colour powers|colour control|paint the world|changing the color of things|color magic|color beams|rainbow blast|color changing things
+Life Drain|drain life|life force drain|draining life|life absorption|absorb life|life steal|life stealing|steal life force|drain life force|energy vampire|life force absorption|vampiric touch|sucking life|suck the life out|stealing life|draining touch|drain health|health drain|soul drain|life leech|leech|leeching|rogue touch|draining powers|drain touch|absorb life force|life force manipulation|life energy|life force
+Death Touch|touch of death|kill touch|deadly touch|killing touch|instant death|instant kill|death powers|death|death stare kill|killing with a look|one touch kill|kill with a touch|death ray|death beam|death magic|death control|death note|avada kedavra|death manipulation|kill anything|one hit kill|kill with a look|lethal touch|death glare|grim reaper powers|killing curse
+Disintegration|disintegrate|decay|decay touch|rot|rotting|rotting touch|destruction|destroying things|destroy anything|destroy things|decompose|decomposition|dissolve|dissolving|turn things to dust|turning things to dust|crumble|crumbling touch|erase things|erasing things|erasure|delete things|deletion|disintegration touch|destruction powers|obliterate|obliteration|rust|rusting|rust touch|make things rust|wither|withering|withering touch|annihilation|destroy with a touch|vaporize|vaporizing|turn to ash|turn things to ash|dusting|thanos snap|the snap|snap|make things disappear|making things disappear|vanish things|erase from existence|unmake
+Aging Touch|age things|aging things|make things old|rapid aging|accelerate aging|aging powers|age acceleration|speed up aging|time touch|make things age|aging others|aging people fast|age people
+Life Creation|create life|creating life|bring things to life|bringing things to life|animating objects|animate objects|make things come alive|bring objects to life|bring toys to life|animation|animating|give life|giving life|make toys come alive|bring statues to life|living objects|making things alive|animate|bring anything to life|life giving|make objects alive|breathe life|bringing toys to life|object animation|golems|make golems|create golems|bring stuffed animals to life|create creatures|creature creation|make creatures|create monsters
+Controlling Animals|control animals|animal control|controlling animal|command animals|commanding animals|animal manipulation|animal summoning|animal army|control bugs|controlling bugs|insect control|control insects|bug control|talk to bugs|talk to insects|control ants|talk to ants|controlling insects|control birds|bird control|control fish|control sea creatures|controlling sea creatures|command sea life|control sharks|animal taming|tame animals|tame any animal|taming animals|beast taming|beast master|beastmaster|animal friendship|befriend animals|control dinosaurs|control dragons|bug powers|insect powers|swarm|swarm control|control swarms|animal empathy|controlling bees|bee control|control spiders|rat control|control rats
+# ---- changing matter
+Creating Anything|create anything|creation|creating things|create things|make anything|making anything|make anything appear|making things appear|make things appear|conjuring|conjure|conjuring things|conjure anything|materialization|materialize|materializing|manifest|manifesting|manifestation|creation powers|create objects|creating objects|making things|make stuff appear|generate anything|spawn anything|spawn things|spawning things|summon anything you want|imagination|imagination powers|imagine things real|make imagination real|whatever you imagine|bring imagination to life|think things into existence|imagination comes to life|thought into reality|matter creation|create matter|make objects|object creation|creating stuff|creativity powers|make things out of nothing|creating from nothing|something from nothing|replicating objects|duplicate objects|copy objects|copying objects|object duplication|duplicating things
+Energy Constructs|constructs|hard light|hard light constructs|light constructs|green lantern powers|green lantern ring|power ring|lantern ring|energy weapons|make energy weapons|energy sword|energy shapes|create constructs|willpower constructs|willpower|will power|solid light|light weapons|energy objects|construct creation|energy creations|psychic constructs|psionic constructs|light sword|light blade|energy blades|energy bow|light arrows|energy whip
+Transmutation|alchemy|turn things into other things|turning things into other things|change things into other things|matter manipulation|matter transmutation|transmute|transmuting|transform objects|transforming objects|change matter|matter control|matter bending|matter shaping|element changing|transfiguration|transfigure|turn anything into anything|change objects|changing objects|turning objects into other objects|turn people into things|turn people into animals|turning people into animals|turn people into frogs|polymorph others|transform others|transforming others|shapeshift others|reshape matter|reshaping things|molecular rearrangement|elemental transmutation|equivalent exchange
+Midas Touch|golden touch|turn things to gold|turn things into gold|turning things into gold|turning things to gold|gold touch|touch of gold|turn anything to gold|turn everything to gold|make gold|making gold|gold creation|create gold|gold powers|gold control|gold manipulation|turn stuff into gold|king midas|midas|turning everything into gold|gold making|aurokinesis
+Petrification|turn people to stone|turning people to stone|turn things to stone|turning things into stone|turn to stone|stone gaze|medusa stare|medusa gaze|medusa powers|medusa|petrify|petrifying|stone stare|turn people into stone|gorgon stare|gorgon gaze|basilisk stare|turning people into stone|turn into stone gaze|stone touch|petrifying gaze|turn things into stone|turning to stone|statue making|turn people into statues|turning people into statues|freeze people into statues
+Shrinking Others|shrink things|shrinking things|shrink other people|shrink people|shrinking people|shrink objects|make things small|making things small|make things smaller|size manipulation of others|shrink and grow things|grow things|make things bigger|making things bigger|enlarge things|enlarging things|enlarge objects|make things grow|make things giant|growing things|change the size of things|resize things|resize|resizing|size changing others|enlarge|embiggen|growth ray|size altering|making things big|make things huge
+Repairing Things|fix anything|fixing things|fix things|repair|repairing|repair anything|mending|mend|mend things|restore things|restoration|restoring|fix broken things|fixing broken things|reparo|repair touch|restore objects|undo damage|reverse damage|rebuild|rebuilding|put things back together|unbreak|object restoration|fixing anything|magic fix|fix it|instant repair
+Cleaning Powers|instant cleaning|clean anything|cleaning|clean your room instantly|cleaning with magic|tidying powers|super cleaning|clean room|make things clean|instant tidy|magic cleaning|snap and clean
+Weapon Creation|create weapons|make weapons|making weapons|weapon summoning|weapon generation|weapon making|turn arms into weapons|arm weapons|blade arms|arm blades|weapon arms|turn body into weapons|body weapons|turn hands into weapons|hand blades|sword arms|arm cannon|gun arms|generate weapons|infinite weapons|unlimited blade works|weapon manifestation|form weapons|shapeshift weapons
+Power Suit|super suit|iron man suit|armor suit|powered armor|power armor|mech suit|battle suit|robot suit|suit of armor|high tech suit|nanotech suit|nano suit|tech suit|armored suit|magic armor|summon armor|armor summoning|battle armor|exo suit|exosuit|supersuit|flying suit|rocket suit|iron man armor|nanotech|nanobots|nanites|nanotechnology
+Robot Body|being a robot|cyborg|cyborg powers|cyborg body|robot powers|robotic body|robot arms|robot arm|robotic arms|bionic arm|bionic arms|bionic|bionics|bionic powers|bionic body|mechanical body|cybernetics|cybernetic enhancements|robot parts|cybernetic arm|metal arm|mechanical arm|cybernetic body|android body|being a cyborg|turning into a robot|turn into a robot|become a robot|robot form|machine body|transformer|transforming into vehicles|turn into a car|turning into vehicles|transform into a car|vehicle transformation|turn into a vehicle
+Rocket Feet|rocket boots|jet boots|rocket feet power|jet feet|rocket legs|jetpack|jet pack|rocket hands|rocket propulsion|jet propulsion|rocket power|thrusters|rocket flight|rocket shoes|propulsion|jet powers
+# ---- time and space
+Slowing Time|slow time|slow down time|slowing down time|slow motion|slow mo|time slow|time slowing|bullet time|slowmo|slow time down|make time slow|time dilation|slow motion powers|seeing in slow motion|see in slow motion|time slowdown|slowing things down|slow things down|slow down|make things slow|slow people down
+Rewinding Time|rewind time|reverse time|reversing time|turn back time|turning back time|time reversal|time rewind|undo|undo button|redo|do overs|do over|redo things|rewind|rewinding|go back and fix mistakes|fix mistakes|undo mistakes|time reverse|reset time|time reset|resetting time|reset|save points|save point|save and load|load a save|respawn point|return by death|time loop|time loops|looping time|groundhog day|repeat a day|restart the day|turn back the clock|time turner|redo button|second tries|retry
+Speeding Up Time|speed up time|fast forward|fast forward time|fast forwarding|time acceleration|accelerate time|skip time|time skip|time skipping|skipping time|skip ahead|make time go faster|speed time up|time speed up|skip school|skip boring things|skip forward|fast forward button|time fast forward|make time fly|king crimson
+Dimension Travel|dimension hopping|dimensional travel|travel between dimensions|traveling between dimensions|multiverse travel|travel the multiverse|interdimensional travel|dimension jumping|universe hopping|travel to other dimensions|travel to other worlds|world hopping|world jumping|dimension powers|dimensional powers|reality hopping|jump between universes|parallel universe travel|travel between worlds|go to other dimensions|multiverse hopping|dimension walking|planeswalking|plane shifting|dimension shifting|other dimensions|alternate dimensions|dimension control|dimension manipulation|create dimensions|creating dimensions|make your own world|create worlds|world creation|creating worlds|create universes|universe creation
+Pocket Dimension|hammerspace|infinite storage|bag of holding|unlimited storage|infinite inventory|inventory|pocket space|storage dimension|infinite pockets|store anything|storage powers|infinite backpack|item storage|magic bag|bottomless bag|infinite bag|pull things out of nowhere|pulling things out of nowhere|pocket universe|personal dimension|spatial storage|item box|hidden pocket|dimensional storage|bottomless pockets|subspace|pull anything out of your pocket
+Space Travel|fly in space|flying in space|flying through space|space flight|travel through space|traveling through space|fly to space|fly to the moon|fly to other planets|travel to other planets|planet hopping|interstellar travel|faster than light|faster than light travel|ftl|warp speed|hyperspeed|hyperspace|light speed travel|space walking|fly through space|go to space|going to space|planet travel|visiting other planets|galaxy travel|space jump
+Space Manipulation|spatial manipulation|space control|control space|space bending|space warping|warp space|bending space|spatial powers|spatial control|space distortion|distort space|fold space|folding space|space folding|spatial warping|space powers control|control distance|distance manipulation|swap places|switch places|swapping places|place swapping|position swap|switching places|swap positions|trade places|shambles|room|spatial swap|substitution|replace|replacement|swap objects|switch objects
+Black Holes|black hole|black hole powers|create black holes|make black holes|black hole creation|black hole generation|summon black holes|void|void powers|the void|void control|void manipulation|nothingness|vacuum|vacuum powers|suction|sucking things in|suck things up|create a black hole|singularity|vortex|vortex powers|abyss|null space|voidwalking
+Walking on Water|walk on water|water walking|running on water|run on water|walk on the sea|stand on water|water running|walking on the ocean|water striding|walk on liquid
+Walking on Air|air walking|walk on air|sky walking|skywalk|walk on clouds|walking on clouds|air stepping|air step|double jump|air jumping|air jump|moon walk|moonwalk|air dash|air running|run on air|step on air|cloud walking|sky running|geppo
+Gliding|glide|gliding powers|glider|soaring glide|wingsuit|glide through the air|squirrel glide|flying squirrel|parachute powers|slow falling|slow fall|feather fall|float down|safe falling|never fall|land on your feet|always land on your feet|fall from any height|no fall damage|fall damage immunity|soft landing
+Super Driving|super piloting|pilot anything|drive anything|vehicle mastery|fly any plane|ride anything|expert pilot|master driver
+Omnipresence|being everywhere|be everywhere|everywhere at once|being everywhere at once|omnipresent|be anywhere|being in multiple places|in all places at once|exist everywhere|ubiquity|be everywhere at once|all places at once
+# ---- magic and spirits
+Necromancy|raising the dead|control the dead|controlling the dead|summon the dead|raise zombies|raising zombies|control zombies|zombie control|necromancer|summon skeletons|skeleton army|undead army|raise skeletons|summon zombies|command the dead|zombie army|undead control|reanimation|reanimate|reanimating|summon ghosts|control ghosts|ghost control|controlling ghosts|summon spirits|spirit summoning|control skeletons|army of the dead|death magic raising|speak with spirits control|control spirits|spirit control|command ghosts|dead control|awaken the dead
+The Force|force|jedi powers|jedi|force push|force powers jedi|using the force|use the force|force choke|force pull|force lightning|sith powers|force sensitive|force jump|jedi force|star wars force|the force powers|force user|force abilities|jedi abilities
+Soul Powers|soul|souls|soul manipulation|soul control|soul stealing|steal souls|stealing souls|soul magic|soul reading|see souls|seeing souls|soul sight|soul absorption|absorb souls|soul eating|eat souls|soul removal|remove souls|soul swap|soul transfer|soul power|soul energy|spirit powers|spirit energy|spirit|spirit manipulation|chakra|chi|qi|chi powers|chi control|chakra control|life energy control|nen|haki|cursed energy|spiritual energy|spiritual power|spirit bending|spiritual powers|aura control|inner energy|mana|mana control|magic energy|cursed techniques|jujutsu|ninjutsu|jutsu|stand|stands|stand powers|stand user|quirk|quirks|devil fruit|devil fruit powers|breathing techniques|breathing styles|bankai|sharingan|rinnegan|byakugan|rasengan|chidori|domain expansion
+Curse Breaking|break curses|breaking curses|remove curses|lift curses|dispel|dispelling|dispel magic|cancel magic|anti magic|antimagic|magic nullification|magic immunity|immune to magic|magic resistance|counterspell|purify|purification|purifying|cleanse|cleansing|exorcism|banish|banishing|banishment|banish evil|holy powers|holy|holy magic|holy light|divine powers|divine|divine power|blessing|blessings|bless|angel powers|angelic powers|angel|being an angel|sacred powers|light of heaven|smite|smiting
+Bad Luck Powers|bad luck|jinx|jinxing|giving bad luck|give bad luck|bad luck curse|curse of bad luck|misfortune|cause bad luck|bad luck aura|hex bolts|hexing|unlucky powers|make people unlucky|black cat powers|jinx powers|causing accidents|cause accidents|give people bad luck|making people trip|make people trip|cause chaos|chaos|chaos magic|chaos powers|chaos control|scarlet witch powers|hex powers|mischief|trickster powers|trickery|pranks|trick powers
+Fate Control|fate|destiny|control fate|controlling fate|fate manipulation|destiny control|change fate|changing fate|control destiny|change destiny|fate powers|destiny manipulation|plot armor|main character powers|being the main character|plot control|story control|rewrite the story|narrator powers|narration|fourth wall breaking|breaking the fourth wall|fourth wall|break the fourth wall|deadpool powers|meta powers|toon force|cartoon physics|cartoon powers|cartoon logic|toon powers|looney tunes powers|cheat codes|cheats|cheating reality|admin powers|admin commands|creative mode|god mode|dev powers|developer mode|console commands|hacks
+Weather of Emotions|make it sunny|sunshine|bring sunshine|rainbow making|make rainbows|create rainbows|rainbow creation|clear skies
+Ink Summoning|summon ink creatures
+Singing Powers|magic singing|singing|super singing voice|siren voice|siren|enchanting voice|magic voice|voice powers|voice|command voice|voice of command|the voice|voice control|power of song|song magic|musical powers|magic music|singing magic|sing powers|hypnotic singing|lullaby|power words|word magic|speak things into existence|words become real|say it and it happens|reality speech|cursed speech|speech powers|true names|magic words|command words
+Dance Powers|dance|dancing powers|super dancing|make people dance|making people dance|dance magic|dance fighting|dance control|force people to dance|boogie powers
+Animal Summoning Call
+Plant Form|turn into a plant|turn into a tree|become a tree|tree form|plant body|plant mimicry|groot powers|being groot|wood body|wooden body|bark skin|turn into plants|plant transformation|tree transformation
+Elemental Powers|elements|control the elements|all the elements|all four elements|four elements|elemental control|elemental|controlling the elements|element control|element powers|control elements|bending|bending the elements|avatar powers|being the avatar|avatar state|the avatar|elemental manipulation|all elements|master of elements|elemental magic|elemental bending|bend all elements|bend all four elements|element bending|every element|elementalist|control all elements|five elements
+# ---- powers over powers
+Omnipotence|omnipotent|all powerful|all powers|every power|every superpower|all superpowers|all the powers|all of them|unlimited power|unlimited powers|infinite power|infinite powers|being all powerful|every ability|all abilities|having all powers|have every power|any power|any power you want|all the superpowers|limitless power|ultimate power|god powers|godhood|being a god|being god|god|godlike powers|god like powers|god power|power of a god|divinity|supreme power|absolute power|everything|do anything|doing anything|being able to do anything|can do anything|anything|the power to do anything|infinite abilities|almighty|all mighty|infinity stones|infinity gauntlet|the infinity gauntlet|thanos powers|power stone|every power in the world|all powers at once|limitless|the limitless|infinity|infinite|gojo powers
+Reality Warping|reality bending|bend reality|bending reality|warp reality|warping reality|reality manipulation|reality control|control reality|controlling reality|change reality|changing reality|alter reality|altering reality|reality altering|reality shifting|rewrite reality|rewriting reality|reality stone|reality powers|reshape reality|make anything real|making anything happen|make anything happen|reality warper|edit reality|reality editing|reality rewriting|shape reality|world bending|world manipulation|change the world|bend the rules|break the laws of physics|breaking physics|physics manipulation|control physics|physics control|laws of physics|rewrite the rules|change the rules|rule changing|law manipulation|make rules|rule making
+Power Nullification|power negation|cancel powers|canceling powers|cancelling powers|remove powers|removing powers|take away powers|taking away powers|nullify powers|nullification|negate powers|negation|erase powers|erasing powers|power erasing|power cancelling|power canceling|turn off powers|disable powers|power dampening|power suppression|suppress powers|anti powers|no powers zone|power blocking|block powers|power removal|power erasure|eraser head powers|erasure quirk|neutralize powers|power neutralization|shut off powers|stop other powers|stopping powers|make others powerless|depower|depowering|immune to powers|power immunity|immunity to powers|immune to superpowers|power proof
+Giving Powers|give powers|giving people powers|give people powers|power bestowal|grant powers|granting powers|power giving|share powers|sharing powers|power sharing|give others powers|bestow powers|power granting|give superpowers|give anyone powers|power transfer|transfer powers|pass on powers|lend powers|power lending|give friends powers|make superheroes|power distribution
+Power Boosting|boost powers|power amplification|amplify powers|amplification|power enhancement|enhance powers|enhancing powers|strengthen powers|boosting|power booster|boost others|buff others|buffing|buffs|make others stronger|making others stronger|strengthen others|power augmentation|augmentation|empower|empowering|empower others|enhancement|enhance others|support powers|stat boost|power multiplier|double powers|supercharge|supercharging|overcharge|power up others|limit breaking|break limits|no limits
+Power Creation|create powers|make up powers|make new powers|invent powers|power invention|creating powers|create your own power|make your own powers|choose your power|power choosing|pick any power|power switching|switch powers|change powers|changing powers|random powers|random power|new power every day|different power every day|power roulette|power randomizer|dial h|omnitrix|the omnitrix|ben 10 powers|ben 10 watch|alien transformation|turn into aliens|turning into aliens|alien forms|transform into aliens|alien powers
+Self Sacrifice Power

@@ -4,3 +4,11 @@ prompt: 738 | Name a word with TOP hiding inside it (like sTOP)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+triceratops
+autopilot
+dystopian
+stopwatch
+stopgap
+mountaintop
+protoplasm
+topsail

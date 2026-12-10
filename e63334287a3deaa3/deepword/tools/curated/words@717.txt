@@ -4,3 +4,11 @@ prompt: 717 | Name a word with ART hiding inside it (like pARTy)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+artichoke
+partridge
+cartwheel
+braggart
+cathartic
+outsmart
+arthropod
+spartan

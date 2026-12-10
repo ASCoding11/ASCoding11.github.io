@@ -1,22 +1,113 @@
 prompt: 89 | Name an animal that starts with C
-# List "allanimals", filter ^c. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^c. A line must pass the filter as it is written ("cattle", "cub", "corgi"). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Cat and cow, then the chicken, the camel and the big C names of the zoo. Capybara is the list's lure, but
+# under C it is one of the first things a class shouts, so it is ranked here.
+cat
+cow
+chicken
+--- 3
+camel
+cheetah
+crocodile
+crab
+chimpanzee
+caterpillar
+chameleon
+--- 10
+cougar
+crow
+coyote
+chipmunk
+cobra
+capybara
+clownfish
+calf
+cockroach
+cricket
+chihuahua
+catfish
+cockatoo
+cardinal
+canary
+clam
+centipede
+caribou
+crane
+chinchilla
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
+carp
+cod
+corgi
+collie
+cocker spaniel
+chick
+colt
+cockatiel
+crayfish
+coral
+cuttlefish
+condor
+cuckoo
+cormorant
+chickadee
+copperhead
+corn snake
+caiman
+capuchin
+cicada
+cattle
+cockerel
+clydesdale
+chow chow
+cane toad
+cottonmouth
+coral snake
+crested gecko
+chinstrap penguin
+conch
+crawfish
+camel spider
+crane fly
+carpenter ant
+carpenter bee
+california sea lion
+cottontail
+chamois
+colobus monkey
+coonhound
+cane corso
+calico cat
+curlew
+coot
+chaffinch
+civet
+canada goose
+cave bear
+common dolphin
+cabbage white
+coypu
+cougar cub
 
 [lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# The clever C picks: the cat with the ear tufts, the bird that can kick, the cat with the cloud pattern and
+# the long-nosed raccoon cousin.
+caracal
+cassowary
+clouded leopard
+coati
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The "living fossil" fish, the gliding mammal, the mouse-deer, the legless amphibian, the giant forest grouse,
+# the slow tree marsupial, the desert lizard that puffs itself into a crack, and the shark that takes round bites.
+coelacanth
+colugo
+chevrotain
+caecilian
+capercaillie
+cuscus
+chuckwalla
+cookiecutter shark

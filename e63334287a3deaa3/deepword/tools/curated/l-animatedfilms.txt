@@ -490,7 +490,7 @@ Recess: School's Out|recess schools out|recess movie|schools out
 Teacher's Pet|teachers pet
 Kim Possible Movie: So the Drama|kim possible so the drama|so the drama|kim possible movie
 Phineas and Ferb the Movie: Across the 2nd Dimension|phineas and ferb the movie|across the 2nd dimension|phineas and ferb across the 2nd dimension|phineas and ferb movie|across the second dimension|phineas and ferb
-Phineas and Ferb the Movie: Candace Against the Universe|candace against the universe|phineas and ferb candace against the universe|phineas and ferb 2
+Phineas and Ferb the Movie: Candace Against the Universe|candace against the universe|phineas and ferb candace against the universe
 The Proud Family Movie|proud family movie
 Tinker Bell|tinkerbell movie|tinker bell movie
 Tinker Bell and the Lost Treasure|tinkerbell and the lost treasure|tinker bell 2

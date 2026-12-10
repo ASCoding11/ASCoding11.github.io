@@ -41,10 +41,10 @@ proteus
 prometheus
 atlas
 janus
-calypso
+himalia
 --- 30
 # Past here an answer scores 70: names a keen reader has met, many of them easy to guess from myths or Shakespeare.
-himalia
+calypso
 pan
 epimetheus
 thebe

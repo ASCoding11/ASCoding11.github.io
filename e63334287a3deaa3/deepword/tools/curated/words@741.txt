@@ -4,3 +4,11 @@ prompt: 741 | Name a word with LOT hiding inside it (like pLOT)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+flotsam
+polyglot
+clothesline
+glottis
+subplot
+slothful
+cheesecloth
+copilot

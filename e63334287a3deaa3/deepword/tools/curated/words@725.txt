@@ -4,3 +4,11 @@ prompt: 725 | Name a word with ROW hiding inside it (like gROW)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+trowel
+crowbar
+yarrow
+rowboat
+prowler
+homegrown
+rowan
+lowbrow

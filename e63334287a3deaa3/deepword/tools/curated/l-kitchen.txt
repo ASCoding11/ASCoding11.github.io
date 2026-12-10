@@ -2,30 +2,164 @@ list: kitchen
 # Curated answers for the list "kitchen" (bank file l-kitchen.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   304 | Name something you find in a kitchen
-#   682 | Name something in a kitchen that starts with S or P   (filter ^[sp])
-# One answer per line, in any spelling the list accepts (node tools/curate.js show kitchen prints them).
+#   682 | Name something in a kitchen that starts with S or P   (filter ^[sp]: see l-kitchen@682.txt)
+# The list held only tools and machines. A kitchen also has a room around them (counter, cupboard, pantry), the
+# washing-up, and the food in the cupboards, so the staples are added too: salt, flour, cereal, not every dish.
 # Then: node tools/curate.js check kitchen
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
-
-[lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
-
-[gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
-
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
-[add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# What people actually say, most said first: the big machines, then what is in the drawer, then the room.
+fridge
+oven
+sink
+--- 3
+stove
+microwave
+knife
+fork
+spoon
+plate
+pan
+--- 10
+pot
+bowl
+cup
+toaster
+dishwasher
+cabinet
+food
+counter
+table
+blender
+freezer
+kettle
+spatula
+glass
+mug
+cutting board
+drawer
+trash can
+whisk
+air fryer
+--- 30
+# 70 from here: things every kitchen has, but few say first.
+coffee maker
+ladle
+tongs
+colander
+grater
+rolling pin
+measuring cup
+can opener
+oven mitt
+measuring spoons
+bottle opener
+peeler
+sponge
+apron
+napkin
+baking sheet
+mixing bowl
+wok
+saucepan
+pressure cooker
+slow cooker
+food processor
+mixer
+rice cooker
+waffle iron
+salt shaker
+chopsticks
+teapot
+pitcher
+tupperware
+aluminum foil
+paper towels
+dish towel
+pizza cutter
+timer
+pantry
+chair
+dish soap
+salt
+pepper
+sugar
+flour
+spices
+water
+milk
+eggs
+bread
+butter
+fruit
+cereal
+snacks
+cooking oil
+teaspoon
+tablespoon
+butter knife
+steak knife
+jug
+plastic wrap
+dish rack
+ice cube tray
+scissors
+wooden spoon
+jar
+lids
+dish
+cookie jar
+washing machine
+toaster oven
+electric kettle
+juicer
+tray
+placemat
+tablecloth
+fruit bowl
+faucet
+window
+floor
+light
+clock
+broom
+mop
+stool
+kitchen island
+shelf
+cutlery
+utensils
+recipe book
+fridge magnet
+sieve
+funnel
+cookie cutter
+saucer
+cake pan
+muffin tin
+spice rack
+kitchen scale
+pepper grinder
+casserole dish
+bread box
+coaster
+potholder
+pasta
+rice
+cheese
+vegetables
+coffee
+tea
+juice
+soda
+leftovers
+dinner
+ice
+lunch box
+water bottle
+trash bag
+recycling bin
+high chair
+dryer
+door
+vegetables

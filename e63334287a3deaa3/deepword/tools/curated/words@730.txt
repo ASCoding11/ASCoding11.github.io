@@ -4,3 +4,11 @@ prompt: 730 | Name a word with OUT hiding inside it (like abOUT)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+outrigger
+outwit
+couture
+gadabout
+stakeout
+outflank
+accoutrements
+ragout

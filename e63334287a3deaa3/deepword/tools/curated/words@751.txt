@@ -4,3 +4,11 @@ prompt: 751 | Name a word that ends in -able
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+delectable
+ineffable
+inscrutable
+inimitable
+inexorable
+insufferable
+unfathomable
+redoubtable

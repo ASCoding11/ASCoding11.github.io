@@ -1,22 +1,130 @@
 prompt: 88 | Name an animal that starts with B
-# List "allanimals", filter ^b. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^b. A line must pass the filter as it is written ("bunny", "buffalo", "bulldog"). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Bear, bird and bat come at once, then the bee, the butterfly and the bunny. Farm and pet words follow (bull,
+# bulldog, beagle) and the big B names of zoo and sea.
+bear
+bird
+bat
+--- 3
+bee
+butterfly
+bunny
+bull
+beaver
+buffalo
+baboon
+--- 10
+bison
+bald eagle
+bobcat
+blue whale
+badger
+beetle
+black bear
+blue jay
+boar
+bulldog
+brown bear
+bumblebee
+beagle
+barracuda
+bullfrog
+boa constrictor
+bluebird
+black widow
+budgie
+bearded dragon
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
+bengal tiger
+black panther
+beluga
+bonobo
+bass
+buzzard
+blackbird
+bedbug
+barn owl
+bighorn sheep
+bandicoot
+blue ringed octopus
+box jellyfish
+box turtle
+black mamba
+ball python
+basset hound
+border collie
+boxer
+bloodhound
+bernese mountain dog
+brontosaurus
+brachiosaurus
+barnacle
+blowfish
+betta
+bream
+bluegill
+black swan
+budgerigar
+burmese python
+bull shark
+basking shark
+bottlenose dolphin
+bowhead whale
+blue shark
+blue crab
+bactrian camel
+bushbuck
+barn swallow
+bullfinch
+bittern
+bee eater
+bowerbird
+bird of paradise
+bantam
+billy goat
+brumby
+burro
+bullock
+blue tongued skink
+black rhino
+brown recluse
+bull ant
+blowfly
+bluebottle
+blue tit
+brown trout
+bichon frise
+border terrier
+british shorthair
+brown snake
+booby
+banded mongoose
+bush pig
+blue heeler
+black bird
 
 [lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# The clever B picks: the sad-faced fish of the deep, the bird with the bright feet, the big-eyed night primate,
+# the rabbit-eared marsupial and the lizard that runs on water.
+blobfish
+blue footed booby
+bush baby
+bilby
+basilisk
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The bearcat that smells of popcorn, the pig with tusks through its snout, the striped forest antelope, the tiny
+# blue sea slug, the ant with the worst sting, the fish with a see-through head, the smallest bird there is and
+# the rat-kangaroo.
+binturong
+babirusa
+bongo
+blue dragon
+bullet ant
+barreleye
+bee hummingbird
+bettong

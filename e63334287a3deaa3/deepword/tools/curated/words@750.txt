@@ -4,3 +4,11 @@ prompt: 750 | Name a word that ends in -ment
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+figment
+firmament
+condiment
+enchantment
+inclement
+elopement
+blandishment
+presentiment

@@ -93,7 +93,6 @@ contrabassoon
 buffoon|bafoon
 balloon|baloon
 pantaloon|pantaloons
-finetune|fine-tune
 # ---- moon
 full moon
 new moon
@@ -121,7 +120,7 @@ Cameroon
 Cancun
 Kowloon
 Brigadoon
-Tutankhamun|tutankhamon|king tut ankh amun
+Tutankhamun|tutankhamon
 Crab rangoon|rangoon
 
 [drop]

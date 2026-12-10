@@ -4,3 +4,11 @@ prompt: 742 | Name a word with ASH hiding inside it (like wASH)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+haberdashery
+bashful
+unabashed
+ashram
+flashpoint
+ashen
+eyelash
+dashiki

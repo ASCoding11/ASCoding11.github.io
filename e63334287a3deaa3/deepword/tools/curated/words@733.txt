@@ -4,3 +4,11 @@ prompt: 733 | Name a word with AND hiding inside it (like hAND)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+mandolin
+fandango
+candelabra
+bandwagon
+sandpiper
+mandrake
+firebrand
+jacaranda

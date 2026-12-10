@@ -340,7 +340,7 @@ Rescue show|emergency services show|coast guard show|lifeguard show|911 show|eme
 Airport show|border security show|customs show|border patrol show|airport documentary
 Extreme weather show|storm chasers|storm chasing show|tornado show|disaster documentary|weather documentary
 Housemate reality show|big brother|house share show|reality house show|housemates show
-Island reality show|love island|castaway show|desert island show|island dating show
+Castaway show|desert island show|love island|island show|castaway series
 Swap show|wife swap|life swap|house swap|job swap show|family swap
 Undercover show|undercover boss|undercover reality show
 Building competition|lego competition|lego masters|construction competition|engineering competition

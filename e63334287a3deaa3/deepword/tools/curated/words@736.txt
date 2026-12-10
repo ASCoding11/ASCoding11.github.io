@@ -4,3 +4,11 @@ prompt: 736 | Name a word with OWN hiding inside it (like brOWN)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+unbeknownst
+downcast
+nightgown
+townsfolk
+thistledown
+boomtown
+hoedown
+lowdown

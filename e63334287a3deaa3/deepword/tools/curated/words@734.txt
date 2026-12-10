@@ -4,3 +4,11 @@ prompt: 734 | Name a word with ILL hiding inside it (like stILL)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+reveille
+peccadillo
+pointillism
+windowsill
+millstone
+defibrillator
+spoonbill
+rockabilly

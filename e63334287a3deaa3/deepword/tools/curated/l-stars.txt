@@ -488,7 +488,7 @@ Anadolu|wasp 52
 Aniara
 Arcalis|arcalís
 Atakoraka|wasp 64
-Axolotl star|axólotl
+Axólotl|axolotl star|axólotl
 Ayeyarwady
 Baekdu|8 ursae minoris
 Belel
@@ -595,7 +595,7 @@ Uruk
 Xihe
 Alruba
 # ---- the neighbours: stars within a few dozen light years
-Luytens star|luyten star|gliese 273|luyten
+Luyten's Star|luyten star|gliese 273|luyten
 Ross 154|v1216 sagittarii
 Ross 248|hh andromedae
 Ross 614|v577 monocerotis
@@ -624,8 +624,8 @@ Wolf 1069|gj 1253
 Wolf 424|fl virginis
 AD Leonis|gliese 388
 EV Lacertae|gliese 873
-Scholzs star|scholz star|wise j072003 20 084651 2|scholz
-Van Biesbroecks star|vb 10|van biesbroeck star
+Scholz's Star|scholz star|wise j072003 20 084651 2|scholz
+Van Biesbroeck's Star|vb 10|van biesbroeck star
 Epsilon Indi|eps indi|epsilon indi a
 Delta Pavonis|del pavonis
 Zeta Reticuli|zeta 1 reticuli|zeta 2 reticuli|zeta reticuli star
@@ -657,13 +657,13 @@ P Cygni|34 cygni
 S Doradus|s dor
 AG Carinae|ag car
 Zeta Ophiuchi|zeta oph|runaway star
-Plasketts star|plaskett star|hr 2422|v640 monocerotis
+Plaskett's Star|plaskett star|hr 2422|v640 monocerotis
 WR 104|pinwheel star|wolf rayet 104
 WR 124|wolf rayet 124
 WR 140|wolf rayet 140
 Apep|apep star|2xmm j160050 7 514245
 V838 Monocerotis|v838 mon
-Przybylskis star|przybylski star|hd 101065|v816 centauri
+Przybylski's Star|przybylski star|hd 101065|v816 centauri
 Earendel|whl0137 ls|earendil|morning star earendel|aerendel
 Icarus|macs j1149 lensed star 1|icarus star|ls1
 Godzilla|godzilla star|sunburst arc star
@@ -693,8 +693,8 @@ Epsilon Lyrae|double double|eps lyrae
 Theta1 Orionis C|theta orionis c|trapezium star
 Sigma Orionis|sig orionis
 Rho Ophiuchi|rho oph
-Tychos star|tycho star|sn 1572|tychos supernova|tychos nova|b cassiopeiae
-Keplers star|kepler star|sn 1604|keplers supernova|keplers nova
+Tycho's Star|tycho star|sn 1572|tychos supernova|tychos nova|b cassiopeiae
+Kepler's Star|kepler star|sn 1604|keplers supernova|keplers nova
 Sanduleak 69 202|sanduleak -69 202|sn 1987a|sanduleak
 # ---- dead stars: pulsars and other neutron stars
 Crab Pulsar|psr b0531+21|crab nebula pulsar|crab pulsar star
