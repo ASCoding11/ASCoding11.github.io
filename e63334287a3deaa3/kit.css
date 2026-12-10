@@ -1,0 +1,117 @@
+/*
+ * The Back Room's shared look: the two accents, the bar of tabs and the game covers, for every page that lists the
+ * games. games.css imports it (the Back Room page and the home page's copy of it); the phone page (m/) and the Daily
+ * Puzzles page (daily/) link it themselves. tabs.js is the bar's behaviour.
+ *
+ * 1. The accents: UChicago maroon (--br-a) and Princeton orange (--br-b), each with the colour of text on it (-ink) and a
+ *    shade that reads as text on the page (-t). In winter (seasons.js puts data-season="winter" on <html>) they turn a
+ *    deep blue and an ice blue, so the holiday look stays blue and white.
+ * 2. The page colours, for pages that don't load pages.css: <html class="br-look"> gets the home page's near-black, or
+ *    its paper white when Light is picked in the theme switch (theme.js), or when the switch is on Auto and the device
+ *    is in light mode (the phone page has always followed the device; the Back Room page, through pages.css, is dark
+ *    unless Light is picked). The values are pages.css's: change them in both places.
+ * 3. The bar of tabs (.gs-nav), like the home page's three tabs: one rounded bar, a bubble that slides to the open tab
+ *    in its colour. The game types use their own colours (Cars and Party maroon, Shooters and Puzzles orange, Parkour
+ *    and Arcade white, as the home page's tabs go maroon, orange, white); any other bar colours its tabs by data-tone
+ *    on each tab (a maroon, b orange, i white), which tabs.js copies to the bar.
+ * 4. A game cover (.cv-shot): the game's picture, graded and faded into a colour at the bottom (--gs-wash: the game
+ *    type's, or a near-black), with its name set large across it (.cv-name, or .gc-cover on the Back Room's cards),
+ *    sized to the picture with container units. .cv-badge is a small label on its top corner.
+ */
+
+/* ---------- 1. the accents ---------- */
+:root{
+  --br-a:#800000; --br-a-ink:#FFFFFF; --br-a-t:#E0353D;     /* maroon: the fill, the text on it, and a shade readable as text on the page */
+  --br-b:#E77500; --br-b-ink:#0B0C0E; --br-b-t:#F58025;     /* orange */
+}
+:root[data-theme="light"]{--br-a-t:#8E0B12;--br-b-t:#B45309}
+:root[data-season="winter"]{
+  --br-a:#1E4FAF; --br-a-ink:#FFFFFF; --br-a-t:#8DB4FF;
+  --br-b:#9CC3F5; --br-b-ink:#0A1A3A; --br-b-t:#B9D2FF;
+}
+:root[data-season="winter"][data-theme="light"]{--br-a-t:#1E4FAF;--br-b-t:#2459C8}
+
+/* ---------- 2. the page colours (pages without pages.css: <html class="br-look">) ---------- */
+html.br-look{
+  --head:"Inter Tight","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --display:var(--head);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --maroon:#800000; --orange:#E77500;
+  color-scheme:dark;
+  --ground:#08090B; --panel:#0F1114; --panel-2:#16191D; --ink:#F1F2F4; --ink-2:#A2A8B0; --ink-3:#6C727A; --line:#22262C;
+  --accent:#F58025; --accent-ink:#0B0C0E; --up:#4CC98A; --down:#F2796C; --tape:#16191D;
+}
+html.br-look[data-theme="light"]{
+  color-scheme:light;
+  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#8A8F95; --line:#DEDED9;
+  --accent:#B45309; --accent-ink:#FFFFFF; --up:#0B7A43; --down:#B42318; --tape:#16181B;
+}
+@media (prefers-color-scheme: light){
+  html.br-look:not([data-theme="dark"]){
+    color-scheme:light;
+    --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#8A8F95; --line:#DEDED9;
+    --accent:#B45309; --accent-ink:#FFFFFF; --up:#0B7A43; --down:#B42318; --tape:#16181B;
+    --br-a-t:#8E0B12; --br-b-t:#B45309;
+  }
+  html.br-look[data-season="winter"]:not([data-theme="dark"]){--br-a-t:#1E4FAF;--br-b-t:#2459C8}
+}
+html.br-look ::selection{background:color-mix(in srgb,var(--br-b) 34%,transparent)}
+
+/* ---------- 3. the bar of tabs ---------- */
+/* each game type's colours: --gs-c fills (the tab bubble), --gs-ink is text on it, --gs-t is the type's colour as text
+   (partygames, not party: layout.js names each section's block after its class, and "party" is the Party panel) */
+.gs-cars,.gs-partygames,.gs-nav[data-on="cars"],.gs-nav[data-on="partygames"]{--gs-c:var(--br-a);--gs-ink:var(--br-a-ink);--gs-t:var(--br-a-t)}
+.gs-shooters,.gs-puzzles,.gs-nav[data-on="shooters"],.gs-nav[data-on="puzzles"]{--gs-c:var(--br-b);--gs-ink:var(--br-b-ink);--gs-t:var(--br-b-t)}
+.gs-parkour,.gs-arcade,.gs-nav[data-on="parkour"],.gs-nav[data-on="arcade"]{--gs-c:var(--ink);--gs-ink:var(--ground);--gs-t:var(--ink)}
+.gs-nav[data-tone="a"]{--gs-c:var(--br-a);--gs-ink:var(--br-a-ink);--gs-t:var(--br-a-t)}
+.gs-nav[data-tone="b"]{--gs-c:var(--br-b);--gs-ink:var(--br-b-ink);--gs-t:var(--br-b-t)}
+.gs-nav[data-tone="i"]{--gs-c:var(--ink);--gs-ink:var(--ground);--gs-t:var(--ink)}
+
+.gs-nav{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--gs-n,6),minmax(0,1fr));gap:2px;margin:0 0 30px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--panel);--gs-c:var(--br-a);--gs-ink:var(--br-a-ink)}
+.gs-bub{position:absolute;z-index:0;left:0;top:0;width:var(--bw,0);height:var(--bh,0);transform:translate(var(--bx,0),var(--by,0));border-radius:999px;background:var(--gs-c);pointer-events:none}
+.gs-nav.ready .gs-bub{transition:transform .5s cubic-bezier(.3,1.22,.42,1),width .5s cubic-bezier(.3,1.22,.42,1),background-color .35s}
+.gs-nb{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;height:50px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:600 16px/1 var(--head);letter-spacing:-.012em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
+.gs-nb svg{flex:none;width:18px;height:18px}
+.gs-nb b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gs-nb small{flex:none;font:500 11px/1 var(--mono);color:var(--ink-3);transition:color .25s}
+.gs-nb:hover{color:var(--ink)}
+.gs-nb[aria-selected="true"]{color:var(--gs-ink)}
+.gs-nb[aria-selected="true"] small{color:inherit;opacity:.7}
+.gs-nb:focus-visible{outline:2px solid var(--br-b-t);outline-offset:2px}
+@media (max-width:1060px){.gs-nav:not(.gs-nav-few) .gs-nb small{display:none}}
+@media (max-width:820px){.gs-nb{font-size:14.5px;gap:6px;padding:0 6px}.gs-nb svg{width:16px;height:16px}}
+/* phones: still one row, the icon over the word, in a rounder bar */
+@media (max-width:680px){
+  .gs-nav{border-radius:20px;padding:4px;margin-bottom:24px}
+  .gs-bub{border-radius:16px}
+  .gs-nb{flex-direction:column;gap:5px;height:58px;padding:0 2px;border-radius:16px;font-size:12px;letter-spacing:0}
+  .gs-nb svg{width:19px;height:19px}
+  /* a bar of three or four (.gs-nav-few: Daily Puzzles) keeps one line per tab, with its count */
+  .gs-nav-few{border-radius:999px;padding:4px}
+  .gs-nav-few .gs-bub{border-radius:999px}
+  .gs-nav-few .gs-nb{flex-direction:row;gap:7px;height:48px;padding:0 6px;border-radius:999px;font-size:14.5px}
+}
+@media (max-width:360px){.gs-nb{font-size:10.5px}.gs-nav-few .gs-nb{font-size:13px;gap:5px}}
+@keyframes br-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.gs-nav.ready .gs-bub,.gs-nb{transition:none}}
+
+/* ---------- 4. a game cover ---------- */
+/* the colour each game type's covers fade into at the bottom */
+.gs-cars,.gs-partygames{--gs-wash:var(--br-a)}
+.gs-shooters,.gs-puzzles{--gs-wash:var(--br-b)}
+.gs-parkour,.gs-arcade{--gs-wash:#0B0C0E}
+.cv-shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--tape,#16191D);container-type:inline-size;isolation:isolate}
+.cv-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06);filter:saturate(1.14) contrast(1.05);transition:transform .7s var(--ease,ease)}
+.cv-shot::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(6,7,9,.38) 0%,transparent 26%,transparent 44%,color-mix(in srgb,var(--gs-wash,#0B0C0E) 30%,rgba(6,7,9,.9)) 100%),
+    radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(6,7,9,.32) 100%)}
+.cv-shot::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);pointer-events:none;z-index:2}
+/* the name across the picture: big enough to read at a glance, never past the picture's edges */
+.gc-cover,.cv-name{position:absolute;z-index:2;left:7cqi;right:7cqi;bottom:6.5cqi;color:#FFFFFF;font:700 clamp(19px,10.5cqi,46px)/.92 var(--head);letter-spacing:-.045em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.45);pointer-events:none}
+.cv-badge{position:absolute;z-index:3;left:8px;top:8px;max-width:calc(100% - 16px);display:inline-flex;align-items:center;gap:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 11px/1 var(--body);letter-spacing:.01em;color:#FFFFFF;background:rgba(8,9,11,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 9px}
+.cv-badge.ok{background:color-mix(in srgb,var(--up,#2E9E62) 72%,#000);border-color:rgba(255,255,255,.22)}   /* done today: the theme's green, dark enough for white text */
+@media (hover: hover){a:hover > .cv-shot img,button:hover > .cv-shot img,.cv-hover:hover .cv-shot img{transform:scale(1.11)}}
+@media (prefers-reduced-motion: reduce){.cv-shot img{transition:none}a:hover > .cv-shot img,button:hover > .cv-shot img,.cv-hover:hover .cv-shot img{transform:scale(1.06)}}

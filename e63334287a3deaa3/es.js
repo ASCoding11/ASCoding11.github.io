@@ -80,7 +80,7 @@
   L.add(
   {
     "ou found it": "a lo encontraste",
-    "Thirty games and ten daily puzzles that aren't on the main site.": "Treinta juegos y diez puzles diarios que no están en el sitio principal.",
+    "Forty-one games and nine daily puzzles that aren't on the main site.": "Cuarenta y un juegos y nueve puzles diarios que no están en el sitio principal.",
     "On a phone? Open the phone version →": "¿En el celular? Abre la versión para celular →",
     "Every game, made for touch, and you can add it to your home screen.": "Todos los juegos, hechos para pantallas táctiles, y puedes agregarla a tu pantalla de inicio.",
     "🎬 My replays →": "🎬 Mis repeticiones →",
@@ -350,7 +350,8 @@
     "Find the word by meaning": "Encuentra la palabra por su significado",
     "Four word guesses at once": "Cuatro palabras para adivinar a la vez",
     "Find the country on a globe": "Encuentra el país en un globo terráqueo",
-    "Sudoku, three a day": "Sudoku, tres por día",
+    "Three a day, from Easy to Hard": "Tres por día, de Fácil a Difícil",
+    "Done today": "Hecho hoy",
     "Hot or cold word hunt": "Busca la palabra: frío o caliente",
     "Guess the 5-letter word": "Adivina la palabra de 5 letras",
     "Word ladder": "Escalera de palabras",
@@ -395,7 +396,7 @@
     "Miss a puzzle we took away, or want a new one?": "¿Extrañas un puzle que sacamos o quieres uno nuevo?",
     "Tell us which in the suggestion box.": "Cuéntanos cuál en el buzón de sugerencias.",
     "Tell us": "Cuéntanos",
-    "Quick games with a joystick feel: snakes, sword duels, platformers, a maze chase, co-op tower defense, a garden to sweep, a flood to clear, one-on-one basketball, a tank duel, a push-out wrestling duel, air hockey and beach volleyball.": "Juegos rápidos con sensación de joystick: serpientes, duelos de espadas, plataformas, una persecución en laberinto, defensa de torres en equipo, un jardín que barrer, una inundación que despejar, básquet uno contra uno, un duelo de tanques, un duelo de lucha para sacar al otro del círculo, hockey de aire y vóley de playa.",
+    "Quick games with a joystick feel: snakes, sword duels, a rhythm runner, co-op tower defense, a garden to sweep, a flood to clear, one-on-one basketball, a tank duel, a push-out wrestling duel, air hockey and beach volleyball.": "Juegos rápidos con sensación de joystick: serpientes, duelos de espadas, un corredor al ritmo de la música, defensa de torres en equipo, un jardín que barrer, una inundación que despejar, básquet uno contra uno, un duelo de tanques, un duelo de lucha para sacar al otro del círculo, hockey de aire y vóley de playa.",
     "Grow your snake and cut off the bigger ones.": "Haz crecer tu serpiente y córtales el paso a las más grandes.",
     "Online · up to 10": "En línea · hasta 10",
     "An online snake arena. Eat glowing pellets to grow, boost to slip in front of other snakes, and when they run into your body their whole length spills out as food for you. Stay inside the red ring.": "Una arena de serpientes en línea. Come bolitas brillantes para crecer, usa el turbo para meterte delante de otras serpientes, y cuando chocan contra tu cuerpo todo su largo se vuelve comida para ti. Quédate dentro del anillo rojo.",
@@ -621,8 +622,8 @@
     "Join tiles to 2048: Classic, 6 × 6 Mega, or College and Dessert ladders.": "Une fichas hasta 2048: Clásico, Mega de 6 × 6, o escaleras de Universidades y Postres.",
     "Drop blocks on an 8 × 8 grid and pop full rows and columns.": "Pon bloques en una grilla de 8 × 8 y haz explotar filas y columnas completas.",
     "Tell us ↑": "Cuéntanos ↑",
-    "Snakes, sword duels, platformers and more.": "Serpientes, duelos de espadas, plataformas y más.",
-    "Snakes, duels, mazes and platformers": "Serpientes, duelos, laberintos y plataformas",
+    "Snakes, sword duels, sports and more.": "Serpientes, duelos de espadas, deportes y más.",
+    "Snakes, duels and sports": "Serpientes, duelos y deportes",
     "A rainy-harbour platformer: stomp, jump, and get past the Tollkeeper.": "Un plataformas en un puerto lluvioso: aplasta, salta y supera al Tollkeeper.",
     "One button, every jump on the beat. Six songs and a level editor.": "Un botón, cada salto al ritmo. Seis canciones y un editor de niveles.",
     "Two runners, two thumbs: the sun below, the moon upside down above.": "Dos corredores, dos pulgares: el sol abajo y la luna cabeza abajo arriba.",
@@ -678,11 +679,12 @@
   });
 
   // Puzzles and games whose content is English by design (words, trivia, answers people type): an "En inglés" tag on
-  // their tile or card while Spanish is on. Their own pages translate the buttons around the words.
+  // their cover or card while Spanish is on (on a puzzle's cover, after the line under its picture: its <h3> is only
+  // for screen readers). Their own pages translate the buttons around the words.
   var EN_ONLY = ['deepword', 'trivium', 'nearword', 'fourcast', 'warmer', 'hunch', 'poopdle', 'mainstream', 'puffer-party'];
   function tag() {
     EN_ONLY.forEach(function (g) {
-      document.querySelectorAll('.pz a[href="/e63334287a3deaa3/' + g + '/"] h3, .gc a.shot[href="/e63334287a3deaa3/' + g + '/"] ~ .body h3')
+      document.querySelectorAll('.pz a[href="/e63334287a3deaa3/' + g + '/"] .pz-t, .gc a.shot[href="/e63334287a3deaa3/' + g + '/"] ~ .body h3')
         .forEach(function (h) { L.englishOnly(h); });
     });
   }

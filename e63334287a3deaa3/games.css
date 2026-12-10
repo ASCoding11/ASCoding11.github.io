@@ -1,6 +1,6 @@
 /*
  * Back Room games launcher: the game-type tabs, the Cars, Shooters, Parkour, Party, Puzzles and Arcade sections, their
- * game cards and the small tiles for each puzzle at the top of Puzzles. Also the Back Room's whole look.
+ * game cards and the covers for today's puzzles at the top of Puzzles. Also the Back Room's whole look.
  *
  * Linked from inside <section aria-label="Games"> in e63334287a3deaa3/index.html (not from <head>), because the home
  * page's reveal() copies that section into the home page and the link comes along with it.
@@ -10,21 +10,12 @@
  * look the same. The accents are UChicago maroon and Princeton orange (--br-a, --br-b), used in turn by the game
  * types like the home page's tabs: Cars maroon, Shooters orange, Parkour white, Party maroon, Puzzles orange, Arcade
  * white. In winter (seasons.js puts data-season="winter" on <html>) the two become a deep blue and an ice blue, so
- * the holiday look stays blue and white. Everything below the page-level part is scoped to .br-games.
+ * the holiday look stays blue and white. The accents, the bar of tabs and the game covers come from kit.css, which
+ * the phone page and the Daily Puzzles page share. Everything below the page-level part is scoped to .br-games.
  */
 @import url("/pages.css");
+@import url("/e63334287a3deaa3/kit.css?v=20261210b");   /* the accents, the bar of tabs and the covers (shared with the phone and Daily Puzzles pages) */
 
-/* ---------- the accents ---------- */
-:root{
-  --br-a:#800000; --br-a-ink:#FFFFFF; --br-a-t:#E0353D;     /* maroon: the fill, the text on it, and a shade readable as text on the page */
-  --br-b:#E77500; --br-b-ink:#0B0C0E; --br-b-t:#F58025;     /* orange */
-}
-:root[data-theme="light"]{--br-a-t:#8E0B12;--br-b-t:#B45309}
-:root[data-season="winter"]{
-  --br-a:#1E4FAF; --br-a-ink:#FFFFFF; --br-a-t:#8DB4FF;
-  --br-b:#9CC3F5; --br-b-ink:#0A1A3A; --br-b-t:#B9D2FF;
-}
-:root[data-season="winter"][data-theme="light"]{--br-a-t:#1E4FAF;--br-b-t:#2459C8}
 ::selection{background:color-mix(in srgb,var(--br-b) 34%,transparent)}
 
 /* ---------- the page around the games (Back Room page, and the home page's copy) ---------- */
@@ -47,35 +38,8 @@
   padding-top:34px;
 }
 
-/* ---------- each type's colours: --gs-c fills (the tab bubble), --gs-ink is text on it, --gs-t is the type's colour as text ---------- */
-.gs-cars,.gs-partygames,.gs-nav[data-on="cars"],.gs-nav[data-on="partygames"]{--gs-c:var(--br-a);--gs-ink:var(--br-a-ink);--gs-t:var(--br-a-t)}
-.gs-shooters,.gs-puzzles,.gs-nav[data-on="shooters"],.gs-nav[data-on="puzzles"]{--gs-c:var(--br-b);--gs-ink:var(--br-b-ink);--gs-t:var(--br-b-t)}
-.gs-parkour,.gs-arcade,.gs-nav[data-on="parkour"],.gs-nav[data-on="arcade"]{--gs-c:var(--ink);--gs-ink:var(--ground);--gs-t:var(--ink)}
-/* (partygames, not party: layout.js names each section's block after its class, and "party" is the Party panel) */
-
-/* ---------- the game types: one bar of tabs with a bubble that slides to the open one (layout.js) ---------- */
-.gs-nav{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:0 0 30px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--panel);--gs-c:var(--br-a);--gs-ink:var(--br-a-ink)}
-.gs-bub{position:absolute;z-index:0;left:0;top:0;width:var(--bw,0);height:var(--bh,0);transform:translate(var(--bx,0),var(--by,0));border-radius:999px;background:var(--gs-c);pointer-events:none}
-.gs-nav.ready .gs-bub{transition:transform .5s cubic-bezier(.3,1.22,.42,1),width .5s cubic-bezier(.3,1.22,.42,1),background-color .35s}
-.gs-nb{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;height:50px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:600 16px/1 var(--head);letter-spacing:-.012em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
-.gs-nb svg{flex:none;width:18px;height:18px}
-.gs-nb b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.gs-nb small{flex:none;font:500 11px/1 var(--mono);color:var(--ink-3);transition:color .25s}
-.gs-nb:hover{color:var(--ink)}
-.gs-nb[aria-selected="true"]{color:var(--gs-ink)}
-.gs-nb[aria-selected="true"] small{color:inherit;opacity:.7}
-.gs-nb:focus-visible{outline:2px solid var(--br-b-t);outline-offset:2px}
-@media (max-width:1060px){.gs-nb small{display:none}}
-@media (max-width:820px){.gs-nb{font-size:14.5px;gap:6px;padding:0 6px}.gs-nb svg{width:16px;height:16px}}
-/* phones: still one row of six, the icon over the word, in a rounder bar */
-@media (max-width:680px){
-  .gs-nav{border-radius:20px;padding:4px;margin-bottom:24px}
-  .gs-bub{border-radius:16px}
-  .gs-nb{flex-direction:column;gap:5px;height:58px;padding:0 2px;border-radius:16px;font-size:12px;letter-spacing:0}
-  .gs-nb svg{width:19px;height:19px}
-}
-@media (max-width:360px){.gs-nb{font-size:10.5px}}
-/* one section at a time; while the search has text, every section (layout.js / gamesearch.js) */
+/* ---------- the game types: kit.css's bar of tabs (layout.js and tabs.js switch it) ----------
+   one section at a time; while the search has text, every section (layout.js / gamesearch.js) */
 .br-games .gs.is-off{display:none}
 .br-games:has(.gsearch input:not(:placeholder-shown)) .gs.is-off{display:block}
 .br-games:has(.gsearch input:not(:placeholder-shown)) .gs-bub{opacity:0}
@@ -131,16 +95,14 @@
    the markup, hidden from screen readers) set large across it, sized to the card (container units). The genre badge
    moves to the top corner. The <h3> under the picture stays for screen readers, search and typed addresses, but
    isn't drawn twice. */
-.gs-cars,.gs-partygames{--gs-wash:var(--br-a)}
-.gs-shooters,.gs-puzzles{--gs-wash:var(--br-b)}
-.gs-parkour,.gs-arcade{--gs-wash:#0B0C0E}
+/* (each type's --gs-wash, the colour its covers fade into, is in kit.css) */
 .br-games .gc .shot{container-type:inline-size}
 .br-games .gc .shot img{transform:scale(1.1);filter:saturate(1.16) contrast(1.06)}
 .br-games .gc .shot::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
     linear-gradient(180deg,rgba(6,7,9,.42) 0%,transparent 26%,transparent 42%,color-mix(in srgb,var(--gs-wash,#0B0C0E) 30%,rgba(6,7,9,.9)) 100%),
     radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(6,7,9,.35) 100%)}
-.gc-cover{position:absolute;z-index:2;left:7cqi;right:7cqi;bottom:6.5cqi;color:#FFFFFF;font:700 clamp(19px,10.5cqi,46px)/.92 var(--head);letter-spacing:-.045em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.45);pointer-events:none}
+/* .gc-cover (the name across the picture) is in kit.css, shared with the puzzle covers and the phone page */
 .gc-cover .gc-nw{white-space:nowrap}
 .br-games .gc .gc-genre{top:10px;bottom:auto;z-index:3;max-width:calc(100% - 58px)}
 .br-games .gc .body > h3{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -148,7 +110,7 @@
 /* hot.js's "🔥 3 playing": under the genre badge, clear of the name */
 .br-games .gc .shot .hot-badge{left:10px;right:auto;top:42px;bottom:auto;font:600 11.5px/1.2 var(--body);background:rgba(8,9,11,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);box-shadow:none}
 @media (hover: hover){.br-games .gc:hover .shot img{transform:scale(1.15)}}
-@media (max-width:560px){.br-games .gc .gc-genre{top:6px}.br-games .gc .shot .hot-badge{left:6px;top:30px;font-size:10px;padding:2px 6px}.gc-cover{font-size:clamp(16px,11cqi,40px);letter-spacing:-.035em}}
+@media (max-width:560px){.br-games .gc .gc-genre{top:6px}.br-games .gc .shot .hot-badge{left:6px;top:30px;font-size:10px;padding:2px 6px}.br-games :is(.gc-cover,.cv-name){font-size:clamp(16px,11cqi,40px);letter-spacing:-.035em}}
 @media (prefers-reduced-motion: reduce){.br-games .gc:hover .shot img{transform:scale(1.1)}}
 
 /* a brand-new game's "New" pill inside its genre badge */
@@ -250,38 +212,58 @@
   .gs-ask-sm{padding:10px 12px}
 }
 @media (prefers-reduced-motion: reduce){
-  .br-games .gc,.br-games .gc .shot img,.gc-more summary,.gs-ask-btn,.gs-nav.ready .gs-bub,.gs-nb{transition:none}
+  .br-games .gc,.br-games .gc .shot img,.gc-more summary,.gs-ask-btn{transition:none}
   .br-games .gc:hover{transform:none}
   .gc-chips li.on::before,.br-games .gs:not(.is-off){animation:none}
 }
 
-/* ---------- the puzzles as small tiles (the first thing in Puzzles) ----------
-   Each tile says what the puzzle is in plain words, with its name under that. Six across on computers, down to two
-   on phones. .pz-wrap is one full-width item of the section's .gc-grid; the tiles aren't game cards (.gc), so the
-   Edit layout sizes leave them alone. */
-.pz-wrap{grid-column:1 / -1;min-width:0}
+/* ---------- today's puzzles as covers (the first thing in Puzzles) ----------
+   One cover per puzzle, in the game cards' style: the puzzle's picture (its phone thumbnail, or preview.jpg where the
+   cover is big on a sharp screen: srcset) graded and faded into the Puzzles colour, its name across it (.cv-name, from
+   kit.css), and under it what the puzzle is in plain words ("Guess the 5-letter word"), because the names alone don't
+   tell new players what the games are. Three across on computers, two on tablets and phones; layout.js keeps the rows
+   even (a cover that has to be wide gets its picture on the left from 561px). .pz-wrap is one full-width item of the
+   section's .gc-grid; the covers aren't game cards (.gc), so the Edit layout sizes leave them alone. A puzzle finished
+   today gets a "Done" label on its picture (the script at the end of the Back Room page). */
+.pz-wrap{grid-column:1 / -1;min-width:0;margin-bottom:12px}
 .gs-puzzles .gc-grid{grid-auto-rows:auto}
-.pz-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:2px 0 12px;font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.pz-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:2px 0 14px;font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
 /* today's progress (hidden on the home page's copy, which doesn't run the script that fills it) and the way to the Daily Puzzles page */
 .pz-today{color:var(--gs-t);letter-spacing:.04em;text-transform:none}
 .pz-h a{margin-left:auto;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink-3);padding-bottom:2px}
 .pz-h a:hover{border-color:var(--ink)}
-/* even rows here too (layout.js): with a search on, fewer tiles share the row or one or two tiles stretch */
-.pz-grid{--ev-max:6;display:grid;grid-template-columns:repeat(var(--ev-cols,var(--ev-max)),minmax(0,1fr));gap:10px}
-@media (max-width:1100px){.pz-grid{--ev-max:4}}
-@media (max-width:879px){.pz-grid{--ev-max:3}}
-@media (max-width:560px){.pz-grid{--ev-max:2;gap:8px}}
+/* even rows here too (layout.js): with a search on, fewer covers share the row or one stretches */
+.pz-grid{--ev-max:3;display:grid;grid-template-columns:repeat(var(--ev-cols,var(--ev-max)),minmax(0,1fr));gap:16px}
+@media (max-width:879px){.pz-grid{--ev-max:2;gap:12px}}
+@media (max-width:330px){.pz-grid{--ev-max:1}}
 .pz-grid[data-ev] > .pz[data-ev-w]{grid-column:span 2}
 .br-games .pz{min-width:0;margin:0}
-.br-games .pz a{display:flex;align-items:center;gap:10px;height:100%;min-height:62px;padding:7px 10px 7px 7px;border-radius:16px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);transition:transform .2s var(--ease),border-color .16s}
-.br-games .pz img{flex:none;width:56px;height:46px;border-radius:10px;object-fit:cover;background:var(--tape)}
-.pz-t{display:flex;flex-direction:column;gap:3px;min-width:0}
-.pz-t b{font:600 13.5px/1.2 var(--body);color:var(--ink)}
-.br-games .pz h3{margin:0;font:500 10px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);overflow-wrap:anywhere}
-.br-games .pz a:active{transform:scale(.98)}
-.br-games .pz a:focus-visible{outline:2px solid var(--br-b-t);outline-offset:2px}
-@media (hover: hover){.br-games .pz a:hover{transform:translateY(-2px);border-color:var(--ink-3)}.br-games .pz a:hover h3{color:var(--gs-t)}}
-@media (max-width:560px){.br-games .pz img{width:44px;height:38px;border-radius:8px}.pz-t b{font-size:12.5px}.br-games .pz a{border-radius:14px;min-height:56px}}
+.br-games .pz > a{position:relative;display:flex;flex-direction:column;height:100%;border-radius:var(--gc-r);overflow:hidden;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);transition:transform .3s var(--ease),border-color .2s}
+.pz-t{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:12px 15px 14px;min-width:0}
+.pz-t p{margin:0;font:500 15px/1.35 var(--body);letter-spacing:-.005em;color:var(--ink);text-wrap:pretty}
+.pz-t .lng-en{align-self:flex-start;margin:6px 0 0}   /* lang.js's "En inglés" tag, under the line */
+.br-games .pz h3{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the name is on the cover; kept for screen readers, the search and typed addresses */
+.br-games .pz > a:active{transform:scale(.985)}
+.br-games .pz > a:focus-visible{outline:2px solid var(--br-b-t);outline-offset:3px}
+@media (hover: hover){.br-games .pz > a:hover{transform:translateY(-3px);border-color:var(--ink-3)}}
+@media (min-width:561px){
+  .br-games .pz[data-ev-w] > a{flex-direction:row}
+  .br-games .pz[data-ev-w] .cv-shot{flex:0 0 56%;aspect-ratio:auto;min-height:180px}
+  .br-games .pz[data-ev-w] .cv-shot img{position:absolute;inset:0}
+  .br-games .pz[data-ev-w] .cv-shot::after{inset:0 0 0 auto;width:1px;height:auto}
+  .br-games .pz[data-ev-w] .pz-t{padding:20px 22px}
+  .br-games .pz[data-ev-w] .pz-t p{font-size:17px}
+}
+/* hot.js's "3 playing" on the cover's other corner, clear of the Done label */
+.br-games .pz .hot-badge{top:8px;right:8px;left:auto;bottom:auto;font:600 11.5px/1.2 var(--body);background:rgba(8,9,11,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);box-shadow:none}
+@media (max-width:560px){
+  .pz-grid{gap:10px}
+  .pz-t{padding:9px 11px 11px}
+  .pz-t p{font-size:13px;line-height:1.3}
+  .br-games .pz .cv-badge{left:6px;top:6px;font-size:10px;padding:4px 7px}
+  .br-games .pz .hot-badge{top:6px;right:6px;font-size:10px;padding:2px 6px}
+}
+@media (prefers-reduced-motion: reduce){.br-games .pz > a{transition:none}.br-games .pz > a:hover{transform:none}}
 
 /* ---------- the live panels as one surface ----------
    Hot right now, Fastest climbing, Playing now, Party and Online (hot.js, climb.js, playingnow.js, party.js, social.js)

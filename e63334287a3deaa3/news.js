@@ -1218,7 +1218,13 @@
     d = (d || n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     return n && /^[a-z0-9-]{1,40}$/.test(d) ? { n: n, d: d } : null;
   }
-  function gamesOf(e) { return Array.isArray(e.games) ? e.games.map(gameOf).filter(Boolean) : []; }
+  // Archived games (README: Archived Back Room games) keep their old entries, but a game named in `games` that has been
+  // archived gets no "All new" cover, no Play button and no New game chip, so nothing here opens a game that is off the
+  // lists. Add a folder here when a game is archived.
+  var GONE = ' starhop quarry kartwheel abyssal hail-mary top-bins crosslet outline sleight scout-report teamsheet deadline-day' +
+    ' crossbar journeyman stat-duel quartets unfurl overland back-four patchwork-tower fourcast flickerwood halfsky warmer tidewick' +
+    ' poopdle forkful ';
+  function gamesOf(e) { return Array.isArray(e.games) ? e.games.map(gameOf).filter(function (g) { return g && GONE.indexOf(' ' + g.d + ' ') < 0; }) : []; }
   // Snapshots: plain relative paths inside the Back Room folder only (no scheme, no //, no ..), at most 3.
   var IMG_RE = /^(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9_.-]*\.(?:jpe?g|png|webp)$/i;
   function imgsOf(e) {
@@ -1801,23 +1807,25 @@
 
     // ---- The games on this page ----
     // The folder of a game card on this page that opens the game called nm (its folder can differ from its name), or ''.
-    // Its "Open <name>" link, else a link to the folder named like it inside a game's or a daily puzzle's <article>;
-    // links outside one (the phone version, My replays, All puzzles) aren't games, so a "Replays" tag finds nothing.
+    // Its "Open <name>" link, else a link to the folder named like it inside a game's or a daily puzzle's <article>,
+    // else the link of a puzzle's cover whose <h3> is the name (Sudoku lives in ninefold/); links outside an article
+    // (the phone version, My replays, All puzzles) aren't games, so a "Replays" tag finds nothing.
     function cardOf(nm) {
       nm = String(nm).trim().replace(/["\\]/g, '');
       var slug = nm.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       if (!nm) return '';
       var a = document.querySelector('a[aria-label$=" ' + nm + '"][href^="' + BASE + '"]') || (slug && document.querySelector('article a[href="' + BASE + slug + '/"]'));
+      if (!a) Array.prototype.some.call(document.querySelectorAll('article.pz h3'), function (h) { if (h.textContent.trim() !== nm) return false; a = h.closest('article').querySelector('a[href^="' + BASE + '"]'); return !!a; });
       var m = a && a.getAttribute('href').slice(BASE.length).match(/^([a-z0-9-]{1,40})\/$/);
       return m ? m[1] : '';
     }
     // The phone page's game tiles are buttons, not links: <button class="tile" data-path="BASE<folder>/"> with the
-    // name in <strong>, except a daily puzzle's tile (in a .pz grid), which has its tagline there and its name under
-    // it. Either way, not the "En inglés" tag lang.js adds to an English-only game's name in Spanish. The Daily
-    // Puzzles tile (.pz-all) opens the list of puzzles, so like All puzzles on the Back Room page it isn't a game.
+    // name in <strong> (a puzzle's tile too, since its cover carries the name), not counting the "En inglés" tag
+    // lang.js adds to an English-only game in Spanish. The Daily Puzzles tile (.pz-all) opens the list of puzzles, so
+    // like All puzzles on the Back Room page it isn't a game.
     function tileName(b) {
       if (b.classList.contains('pz-all')) return '';
-      var x = b.closest('.pz') ? b.querySelector('.t > span') : b.querySelector('strong'), s = '';
+      var x = b.querySelector('strong'), s = '';
       if (x) for (var n = x.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) s += n.nodeValue;
       return s.trim();
     }
@@ -1846,6 +1854,7 @@
       cardNames = [];
       var add = function (nm) { nm = (nm || '').trim(); if (nm && cardNames.indexOf(nm) < 0) cardNames.push(nm); };
       document.querySelectorAll('a[aria-label^="Open "][href^="' + BASE + '"]').forEach(function (a) { add(a.getAttribute('aria-label').slice(5)); });
+      document.querySelectorAll('article.pz h3').forEach(function (h) { add(h.textContent); });
       document.querySelectorAll('.tile[data-path^="' + BASE + '"]').forEach(function (b) { add(tileName(b)); });
       return cardNames;
     }
