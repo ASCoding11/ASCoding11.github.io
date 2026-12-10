@@ -1,30 +1,390 @@
 list: biggerthancar
-# Curated answers for the list "biggerthancar" (bank file l-biggerthancar.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "biggerthancar" (bank file l-biggerthancar.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
 #   658 | Name an animal bigger than a car
-# One answer per line, in any spelling the list accepts (node tools/curate.js show biggerthancar prints them).
+# The bar used for every add: about as long as a family car (four metres or more) with real bulk, or heavier than
+# one (a tonne or more). Long but thin animals (king cobra, ribbon worms) and tall but light ones (moa) are left
+# out, and so is the velociraptor, which was the size of a turkey. Sub-groups worked through: land mammals,
+# whales and seals, sharks and other fish, reptiles, dinosaurs by family, sea reptiles and flying reptiles, ice-age
+# and older mammals, sea creatures without bones, and (because the list already had Godzilla) famous monsters.
 # Then: node tools/curate.js check biggerthancar
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first.
+elephant
+whale
+giraffe
+--- 3
+dinosaur
+hippo
+rhino
+shark
+t rex
+killer whale
+moose
+--- 10
+bison
+polar bear
+crocodile
+whale shark
+humpback whale
+sperm whale
+grizzly bear
+horse
+cow
+camel
+walrus
+african elephant
+asian elephant
+brontosaurus
+triceratops
+alligator
+brachiosaurus
+stegosaurus
+dragon
+godzilla
+--- 30
+# Past here an answer scores 70.
+diplodocus
+spinosaurus
+basking shark
+manta ray
+python
+water buffalo
+yak
+bull
+ox
+elk
+king kong
+loch ness monster
+nessie
+kraken
+bigfoot
+yeti
+sunfish
+giant octopus
+colossal squid
+beluga
+narwhal
+grey whale
+right whale
+fin whale
+minke whale
+tiger shark
+hammerhead
+greenland shark
+giant tortoise
+leatherback turtle
+ostrich
+gorilla
+okapi
+liger
+pygmy hippo
+white rhino
+black rhino
+indian rhino
+dromedary
+bactrian camel
+nile crocodile
+mastodon
+woolly rhino
+giant sloth
+pteranodon
+mosasaurus
+plesiosaur
+ichthyosaur
+ankylosaurus
+allosaurus
+apatosaurus
+giganotosaurus
+iguanodon
+argentinosaurus
+clydesdale
+sauropod
+cape buffalo
+marlin
+swordfish
+parasaurolophus
+carnotaurus
+titanosaur
+pilot whale
+sea serpent
+bluefin tuna
+thresher shark
+sawfish
+aurochs
+basilosaurus
+leviathan
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+megalodon
+giant squid
+mammoth
+komodo dragon
+manatee
+elephant seal
+anaconda
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable and a small joy: the biggest wild cattle, the giraffe-sized flying reptile, the jellyfish longer
+# than a blue whale, the "sea serpent" fish, the hornless rhino as tall as a house, the armadillo the size of a
+# small car, the snake that weighed a tonne, and the sea cow hunted out within thirty years of being found.
+gaur
+quetzalcoatlus
+lion's mane jellyfish
+giant oarfish
+paraceratherium
+glyptodon
+titanoboa
+stellers sea cow
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Hand-written answers that few people would find.
+eland
+sei whale
+bryde's whale
+bowhead whale
+dugong
+steller sea lion
+indricotherium
+gharial
+beluga sturgeon
+giant manta
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+elephant|elephants|bull elephant|jumbo
+african elephant|african bush elephant|african forest elephant|savanna elephant|bush elephant
+whale|whales|baleen whale|pygmy blue whale
+giraffe|masai giraffe|reticulated giraffe
+hippo|hippos|river hippo
+rhino|javan rhino|rhinos
+white rhino|white rhinoceros|southern white rhino|northern white rhino
+black rhino|black rhinoceros
+indian rhino|indian rhinoceros|greater one horned rhino
+dinosaur|dinosaurs|dino
+t rex|trex|tyrannosaur|t rex dinosaur
+shark|jaws|white shark
+killer whale|orcas
+crocodile|saltie|salt water crocodile|estuarine crocodile|croc
+alligator|gator
+polar bear|polar bears
+grizzly bear|grizzly|kodiak
+moose|bull moose|alaskan moose
+bison|american bison|wood bison|plains bison
+horse|draft horse|draught horse|percheron|belgian draft horse|belgian horse|suffolk punch|shire
+cow|cattle|chianina|holstein
+bull|bullock|steer
+camel|camels
+water buffalo|wild water buffalo|asian buffalo|carabao
+yak|wild yak
+eland|giant eland|common eland
+elk|wapiti|bull elk
+python|burmese python|african rock python|rock python|scrub python|amethystine python
+anaconda|green anaconda|giant anaconda
+manta ray|manta|oceanic manta ray
+giant manta|giant oceanic manta
+sunfish|mola|southern sunfish|bump head sunfish|giant sunfish
+giant oarfish|king of herrings|ribbonfish
+beluga sturgeon|white sturgeon|atlantic sturgeon|kaluga|kaluga sturgeon|beluga fish
+giant squid|architeuthis
+giant tortoise|aldabra giant tortoise|aldabra tortoise
+leatherback turtle|leatherback sea turtle
+hammerhead|great hammerhead
+whale shark|whaleshark
+mammoth|columbian mammoth|steppe mammoth|imperial mammoth|southern mammoth|mammoths
+mastodon|american mastodon
+giant sloth|giant ground sloth|eremotherium
+woolly rhino|wooly rhino
+brontosaurus|bronto|thunder lizard
+brachiosaurus|giraffatitan
+diplodocus|seismosaurus
+triceratops|three horned dinosaur
+plesiosaur|plesiosaurus|elasmosaurus
+mosasaurus|tylosaurus
+ichthyosaur|ichthyosaurus|shonisaurus|shastasaurus
+dragon|smaug|wyvern|fire breathing dragon
+bigfoot|sasquatch
+yeti|abominable snowman
+kraken|the kraken|sea monster
+sperm whale|moby dick|cachalot
+right whale|north atlantic right whale|southern right whale|north pacific right whale
+grey whale|california gray whale
+elephant seal|southern elephant seal|northern elephant seal
+steller sea lion|stellers sea lion|northern sea lion
+lion's mane jellyfish|lions mane|giant jellyfish
+gaur|indian bison|seladang
+nile crocodile|nile croc
+# ---- living land animals
+Cape buffalo|african buffalo
+Wisent|european bison
+Aurochs
+# ---- whales
+Pilot whale|long finned pilot whale|short finned pilot whale
+False killer whale
+Beaked whale|cuviers beaked whale|bairds beaked whale
+Bottlenose whale|northern bottlenose whale
+Pygmy right whale
+Omuras whale
+Rices whale
+Stellers sea cow|steller sea cow|great northern sea cow
+# ---- sharks and other fish
+Megamouth shark|megamouth
+Thresher shark|thresher
+Sixgill shark|bluntnose sixgill shark|cow shark
+Sleeper shark|pacific sleeper shark
+Goblin shark
+Mako shark|mako|shortfin mako
+Sawfish|largetooth sawfish|green sawfish
+Giant freshwater stingray|giant stingray
+Marlin|blue marlin|black marlin
+Swordfish
+Bluefin tuna|atlantic bluefin tuna|bluefin
+Leedsichthys
+Dunkleosteus
+Helicoprion|buzzsaw shark
+Xiphactinus
+# ---- crocodiles, snakes, turtles and lizards
+American crocodile
+Black caiman
+Orinoco crocodile
+Mugger crocodile|mugger|marsh crocodile
+False gharial|tomistoma
+Titanoboa
+Archelon
+Stupendemys
+Megalania|giant monitor lizard
+Sarcosuchus|supercroc|super croc
+Deinosuchus
+Purussaurus
+Dimetrodon
+# ---- meat-eating dinosaurs
+Carnotaurus
+Ceratosaurus
+Carcharodontosaurus
+Tarbosaurus
+Albertosaurus
+Gorgosaurus
+Daspletosaurus
+Baryonyx
+Suchomimus
+Acrocanthosaurus
+Mapusaurus
+Megalosaurus
+Torvosaurus
+Majungasaurus
+Yutyrannus
+Cryolophosaurus
+Dilophosaurus
+Tyrannotitan
+Megaraptor
+Utahraptor
+Therizinosaurus
+Deinocheirus
+Gigantoraptor
+Gallimimus
+# ---- long-necked dinosaurs
+Sauropod|sauropods|long neck|long necked dinosaur|longneck
+Titanosaur|titanosaurus|titanosaurs
+Camarasaurus
+Mamenchisaurus
+Barosaurus
+Supersaurus
+Sauroposeidon
+Patagotitan
+Dreadnoughtus
+Saltasaurus
+Alamosaurus
+Amargasaurus
+Dicraeosaurus
+Nigersaurus
+Shunosaurus
+Cetiosaurus
+Futalognkosaurus
+Puertasaurus
+Paralititan
+Turiasaurus
+Plateosaurus
+# ---- duck-bills, horned and armoured dinosaurs
+Hadrosaur|duck billed dinosaur|duckbill dinosaur|hadrosaurus
+Parasaurolophus
+Edmontosaurus
+Maiasaura
+Corythosaurus
+Lambeosaurus
+Shantungosaurus
+Saurolophus
+Ouranosaurus
+Muttaburrasaurus
+Tenontosaurus
+Pachycephalosaurus
+Styracosaurus
+Centrosaurus
+Pachyrhinosaurus
+Chasmosaurus
+Pentaceratops
+Torosaurus
+Einiosaurus
+Kosmoceratops
+Sinoceratops
+Kentrosaurus
+Euoplocephalus
+Edmontonia
+Nodosaurus
+Polacanthus
+Sauropelta
+Gastonia
+Zuul
+Borealopelta
+# ---- sea reptiles and flying reptiles
+Liopleurodon
+Kronosaurus
+Pliosaur|pliosaurus
+Hatzegopteryx
+# ---- ice-age and older mammals
+Deinotherium
+Gomphotherium
+Straight tusked elephant|palaeoloxodon
+Stegodon
+Platybelodon|shovel tusker
+Elasmotherium|siberian unicorn
+Brontotherium|megacerops|titanothere
+Arsinoitherium
+Uintatherium
+Glyptodon|glyptodont
+Doedicurus
+Toxodon
+Macrauchenia
+Diprotodon|giant wombat
+Andrewsarchus
+Short faced bear|arctodus|giant short faced bear
+Irish elk|megaloceros|giant deer
+Giant bison|bison latifrons|long horned bison
+Sivatherium
+Basilosaurus
+Livyatan
+Josephoartigasia|giant pacarana
+# ---- sea creatures without bones
+Nomuras jellyfish
+Giant siphonophore|siphonophore
+Coral|coral colony|brain coral|coral reef
+# ---- famous monsters (the list already had Godzilla, King Kong and the Kraken)
+Leviathan
+Sea serpent
+Hydra
+Roc
+Thunderbird
+Basilisk
+Behemoth
+Mothra
+Rodan
+Cerberus
+Kaiju
+Sandworm|shai hulud
+Oliphaunt|mumakil
+Clifford|clifford the big red dog
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
