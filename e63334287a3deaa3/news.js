@@ -113,6 +113,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.60', title: 'Deepword: way more answers on every question', kind: 'feature',
+     cover: 'Way more answers', tags: ['Deepword'], items: [
+      'Every question now takes far more right answers: hundreds on most, thousands on the big ones.',
+      'Every question has real deep answers to find, including a Seafloor find worth 100.',
+      'Lots of wrong answers that used to sneak in no longer count.',
+      'New 2026 films, songs, games and roller coasters count too.']},
     {date: '2026-12-10', version: '2.59', title: 'New game: Stringwatch', kind: 'game',
      games: ['Stringwatch'], img: 'm/thumbs/stringwatch.jpg', tags: ['Stringwatch', 'Horror'], items: [
       'Survive the night shift at a haunted puppet theatre, from midnight until 6 AM.',
