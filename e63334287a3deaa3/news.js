@@ -111,6 +111,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-09', version: '2.45', title: 'New game: Tread Duel', kind: 'game',
+     games: ['Tread Duel'], img: 'm/thumbs/tread-duel.jpg', tags: ['Tread Duel', 'Tanks', '2 players'], items: [
+      'Tread Duel is a top-down tank duel: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
+      'Turn, drive and fire. Shells bounce off walls twice, so you can bank a shot round a corner, but your own shells can hit you too.',
+      'One hit wins the round, and the first to five rounds takes the match.',
+      'Six arenas, from a dusty depot to a frozen lake where tanks slide, with crates to break and pickups you can switch off: Rush, Shield and Mine.',
+      'Four bot levels from Easy to Expert. Your wins and your best winning run against the bot go on the Leaderboards.',
+      'Open it by typing ascoding11.com/tread-duel.']},
     {date: '2026-12-09', version: '2.44.1', title: 'Covers say the game\'s name at the top', kind: 'fix',
      items: [
       'Each cover in What\'s new now has the game\'s name across the top instead of Back Room, so you can see whose news it is at a glance.']},

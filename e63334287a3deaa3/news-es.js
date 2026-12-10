@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New game: Tread Duel": "Juego nuevo: Tread Duel",
+    "Tread Duel": "Tread Duel",
+    "Tanks": "Tanques",
+    "2 players": "2 jugadores",
+    "Tread Duel is a top-down tank duel: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.": "Tread Duel es un duelo de tanques visto desde arriba: juega contra el bot o contra un amigo en el mismo teclado (WASD contra las flechas) o con dos mandos.",
+    "Turn, drive and fire. Shells bounce off walls twice, so you can bank a shot round a corner, but your own shells can hit you too.": "Gira, avanza y dispara. Los proyectiles rebotan dos veces en los muros, así que puedes doblar una esquina de rebote, pero tus propios proyectiles también pueden darte.",
+    "One hit wins the round, and the first to five rounds takes the match.": "Un impacto gana la ronda, y quien primero gane cinco rondas se lleva la partida.",
+    "Six arenas, from a dusty depot to a frozen lake where tanks slide, with crates to break and pickups you can switch off: Rush, Shield and Mine.": "Seis arenas, desde un depósito polvoriento hasta un lago helado donde los tanques patinan, con cajas que romper y objetos que puedes desactivar: Turbo, Escudo y Mina.",
+    "Four bot levels from Easy to Expert. Your wins and your best winning run against the bot go on the Leaderboards.": "Cuatro niveles de bot, de Fácil a Experto. Tus victorias y tu mejor racha contra el bot van a las Tablas de posiciones.",
+    "Open it by typing ascoding11.com/tread-duel.": "Ábrelo escribiendo ascoding11.com/tread-duel.",
     "Covers say the game's name at the top": "Las portadas llevan el nombre del juego arriba",
     "Each cover in What's new now has the game's name across the top instead of Back Room, so you can see whose news it is at a glance.": "Cada portada de Novedades lleva ahora el nombre del juego arriba en lugar de Back Room, para que veas de un vistazo de qué juego es la noticia.",
     "New game: Rimshot": "Juego nuevo: Rimshot",
