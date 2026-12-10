@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Backrooms Escape</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14110a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<script src="/e63334287a3deaa3/stats.js" data-game="backrooms-escape" defer></script>
+<style>
+/* Backrooms Escape. Layout: a full-screen WebGL view (#view) with the HUD hugging the edges: objective top left, clock
+   top right, stamina / sanity / light bars bottom left, the chase warning and the Listen arrow top centre, tape notes
+   bottom centre. Screens (title, pause, results) sit centred over a dimmed view. Touch screens get a move stick and
+   buttons in #touch, and the bars move up out of their way. All colours come from the variables below. */
+:root{
+  --bg:#14110a;--wall:#cbb96a;--wall-2:#8f7d3e;--paper:#f3ead0;--ink:#14110a;--ink-2:#a99c72;
+  --tape:#9fe6ff;--exit:#46f28a;--danger:#ff3b2f;
+  --glass:rgba(20,17,10,.8);--glass-2:rgba(20,17,10,.62);--line:rgba(243,234,208,.16);
+  --f-d:'Oswald',Impact,'Arial Narrow',system-ui,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--paper);font-family:var(--f-m);-webkit-font-smoothing:antialiased}
+body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#view{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--wall);outline-offset:2px}
+/* overlays drawn over the 3D view: vignette (sanity and danger), the flash when it catches you, the noclip fade */
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(10,6,2,.92) 100%);opacity:.55}
+#red{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(255,59,47,.55) 100%);opacity:0}
+#flash{position:fixed;inset:0;pointer-events:none;background:#000;opacity:0}
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none}
+.plate{background:var(--glass-2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:6px}
+#obj{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));padding:9px 13px;max-width:min(380px,62vw)}
+#obj .k{display:block;font:600 11px/1 var(--f-m);letter-spacing:.18em;text-transform:uppercase;color:var(--wall)}
+#obj b{display:block;margin-top:5px;font:700 22px/1.05 var(--f-d);letter-spacing:.02em;text-transform:uppercase}
+#obj b.done{color:var(--exit)}
+#obj small{display:block;margin-top:4px;font:500 13px/1.35 var(--f-m);color:var(--ink-2)}
+#clock{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));padding:8px 12px;font:600 18px/1 var(--f-m);font-variant-numeric:tabular-nums}
+#bars{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));padding:10px 12px;display:grid;gap:7px;width:230px}
+.bar{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;font:600 11px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.bar i{display:block;height:7px;border-radius:2px;background:rgba(243,234,208,.12);overflow:hidden}
+.bar i u{display:block;height:100%;width:100%;transform-origin:0 50%;background:var(--paper)}
+#bSan u{background:var(--wall)}#bBat u{background:var(--tape)}
+.bar.low{color:var(--danger)}.bar.low i u{background:var(--danger)!important}
+#xh{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(243,234,208,.55)}
+#chase{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);padding:7px 14px 7px 11px;border-radius:999px;background:var(--danger);color:#fff;font:700 15px/1 var(--f-d);letter-spacing:.12em;text-transform:uppercase;display:flex;gap:8px;align-items:center;animation:pulse .9s ease-in-out infinite}
+#chase svg{width:18px;height:18px}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.06)}}
+#listen{position:absolute;left:50%;top:calc(62px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:7px 13px 7px 9px;font:600 14px/1 var(--f-m);font-variant-numeric:tabular-nums}
+#listen svg{width:26px;height:26px;transition:transform .08s linear}
+#listen.tape svg{color:var(--tape)}#listen.exit svg{color:var(--exit)}
+#toast{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);text-align:center;font:700 clamp(20px,3.4vw,34px)/1.15 var(--f-d);letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9);opacity:0;transition:opacity .35s ease-out;max-width:90vw}
+#toast.on{opacity:1}
+#toast small{display:block;margin-top:6px;font:500 15px/1.4 var(--f-m);letter-spacing:0;text-transform:none;color:var(--paper)}
+#note{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100vw - 290px));padding:11px 15px;opacity:0;transition:opacity .4s ease-out}
+#note.on{opacity:1}
+#note .k{display:flex;gap:8px;align-items:center;font:600 11px/1 var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:var(--tape)}
+#note p{margin:6px 0 0;font:500 14px/1.45 var(--f-m);color:var(--paper)}
+/* Screens */
+.scr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 40%,rgba(20,17,10,.35),rgba(20,17,10,.88));overflow:auto}
+.card{width:min(560px,100%);margin:auto;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:8px;padding:24px 24px 20px}
+.ttl{margin:0;font:700 clamp(42px,8.4vw,70px)/.9 var(--f-d);letter-spacing:.02em;text-transform:uppercase;color:var(--wall)}
+.ttl span{display:block;font-size:.42em;letter-spacing:.42em;color:var(--paper);margin-top:6px}
+.lede{margin:14px 0 18px;font:500 15px/1.5 var(--f-m);color:var(--paper)}
+.lede em{font-style:normal;color:var(--tape)}.lede strong{color:var(--exit);font-weight:600}
+h2{margin:0 0 6px;font:700 34px/1 var(--f-d);letter-spacing:.03em;text-transform:uppercase}
+h2.bad{color:var(--danger)}h2.good{color:var(--exit)}
+.lab{display:block;margin:0 0 7px;font:600 11px/1 var(--f-m);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+.seg button{padding:10px 6px;border-radius:5px;border:1px solid var(--line);font:700 15px/1 var(--f-d);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.seg button small{display:block;margin-top:4px;font:500 11px/1.2 var(--f-m);letter-spacing:0;text-transform:none}
+.seg button[aria-pressed="true"]{background:rgba(203,185,106,.16);border-color:var(--wall);color:var(--paper)}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;padding:12px 18px;border-radius:6px;font:700 20px/1 var(--f-d);letter-spacing:.08em;text-transform:uppercase}
+.btn.primary{background:var(--wall);color:var(--ink)}
+.btn.primary:hover{background:#d8c779}
+.btn.ghost{border:1px solid var(--line);color:var(--paper);font-size:16px;min-height:44px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center;margin:16px 0 0;font:500 13px/1.3 var(--f-m);color:var(--ink-2)}
+kbd{display:inline-block;min-width:24px;padding:3px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;font:600 12px/1 var(--f-m);color:var(--paper);text-align:center;background:rgba(243,234,208,.06)}
+.keys-touch{display:none}body.touch .keys-touch{display:grid}body.touch .keys-desk{display:none}
+details.set{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+details.set summary{cursor:pointer;font:600 12px/1 var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);list-style:none}
+details.set summary::-webkit-details-marker{display:none}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font:500 13px/1.3 var(--f-m)}
+.opt input[type=range]{width:150px;accent-color:#cbb96a}
+.opt select{background:var(--bg);color:var(--paper);border:1px solid var(--line);border-radius:4px;padding:5px 8px}
+.opt input[type=checkbox]{width:20px;height:20px;accent-color:#cbb96a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 18px}
+.stats div{border:1px solid var(--line);border-radius:6px;padding:10px;text-align:center}
+.stats b{display:block;font:700 26px/1 var(--f-d);font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:5px;font:600 10px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.best{margin:-6px 0 14px;font:500 13px/1.4 var(--f-m);color:var(--ink-2)}
+#rotate{display:none}
+/* Touch controls (only on touch screens) */
+#touch{position:fixed;inset:0;pointer-events:none}
+#touch .tb{position:absolute;pointer-events:auto;width:62px;height:62px;border-radius:50%;background:rgba(20,17,10,.55);border:1px solid rgba(243,234,208,.3);font:700 13px var(--f-d);letter-spacing:.06em;text-transform:uppercase;color:var(--paper);display:grid;place-items:center;touch-action:none}
+#touch .tb.on{background:rgba(203,185,106,.85);color:var(--ink)}
+#tRun{right:calc(20px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom));width:76px!important;height:76px!important}
+#tCrouch{right:calc(108px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom))}
+#tLight{right:calc(26px + env(safe-area-inset-right));bottom:calc(116px + env(safe-area-inset-bottom))}
+#tListen{right:calc(104px + env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));width:54px!important;height:54px!important;font-size:11px!important}
+#tPause{right:calc(14px + env(safe-area-inset-right));top:calc(56px + env(safe-area-inset-top));width:46px!important;height:46px!important}
+#tPause svg{width:18px;height:18px}
+#stickZone{position:absolute;left:0;bottom:0;width:45%;height:62%;pointer-events:auto;touch-action:none}
+#stick{position:absolute;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;border:2px solid rgba(243,234,208,.3);background:rgba(20,17,10,.3);display:none}
+#stick i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(243,234,208,.45)}
+body.touch #bars{bottom:auto;top:calc(56px + env(safe-area-inset-top));right:auto;width:190px;padding:8px 10px;gap:5px}
+body.touch #obj{max-width:min(300px,55vw)}
+body.touch #obj b{font-size:18px}
+body.touch #obj small{display:none}
+body.touch #note{bottom:auto;top:calc(150px + env(safe-area-inset-top));width:min(420px,calc(100vw - 28px))}
+@media (max-width:640px){
+  body.touch #bars{top:calc(76px + env(safe-area-inset-top))}
+  #listen{top:calc(110px + env(safe-area-inset-top))}
+  body.touch #chase{top:auto;bottom:calc(200px + env(safe-area-inset-bottom))}
+  body.touch #note{top:calc(170px + env(safe-area-inset-top))}
+  .card{padding:20px 16px 16px}
+}
+@media (max-height:460px){
+  body.touch #bars{top:calc(12px + env(safe-area-inset-top));left:auto;right:calc(70px + env(safe-area-inset-right));width:170px}
+  body.touch #tPause{top:calc(12px + env(safe-area-inset-top))}
+  body.touch #clock{right:calc(250px + env(safe-area-inset-right))}
+  body.touch #note{top:calc(70px + env(safe-area-inset-top))}
+  .scr{align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){#chase{animation:none}#toast,#note{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Backrooms Escape game view"></canvas>
+<div id="vig"></div><div id="red"></div>
+
+<div id="hud" hidden>
+  <div id="obj" class="plate"><span class="k">Level 0</span><b id="objT">Tapes 0 / 5</b><small id="objS">Find the five tapes. Something else is down here.</small></div>
+  <div id="clock" class="plate">00:00</div>
+  <div id="bars" class="plate">
+    <div class="bar" id="bSta">Stamina<i><u></u></i></div>
+    <div class="bar" id="bSan">Sanity<i><u></u></i></div>
+    <div class="bar" id="bBat">Light<i><u></u></i></div>
+  </div>
+  <div id="xh"></div>
+  <div id="chase" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg><span>It sees you</span></div>
+  <div id="listen" class="plate" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l7 18-7-4-7 4z"/></svg><span id="listenT"></span></div>
+  <div id="toast"></div>
+  <div id="note" class="plate"><span class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="1.5"/><circle cx="8.5" cy="12" r="2"/><circle cx="15.5" cy="12" r="2"/></svg><span id="noteK">Tape 1</span></span><p id="noteP"></p></div>
+</div>
+<div id="flash"></div>
+
+<div id="touch" hidden>
+  <div id="stickZone"></div>
+  <div id="stick"><i></i></div>
+  <button class="tb" id="tRun" type="button">Run</button>
+  <button class="tb" id="tCrouch" type="button">Crouch</button>
+  <button class="tb" id="tLight" type="button">Light</button>
+  <button class="tb" id="tListen" type="button">Listen</button>
+  <button class="tb" id="tPause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+</div>
+
+<div id="menu" class="scr">
+  <div class="card">
+    <h1 class="ttl">Backrooms<span>Escape</span></h1>
+    <p class="lede">You noclipped out of reality into endless yellow rooms. Find the five <em>lost tapes</em>, then get to the <strong>exit</strong> before the thing that lives here finds you.</p>
+    <span class="lab" id="diffL">Difficulty</span>
+    <div class="seg" role="group" aria-labelledby="diffL">
+      <button type="button" data-diff="0" aria-pressed="false">Easy<small>Slower, deafer</small></button>
+      <button type="button" data-diff="1" aria-pressed="true">Normal<small>As it should be</small></button>
+      <button type="button" data-diff="2" aria-pressed="false">Nightmare<small>Fast. Listens.</small></button>
+    </div>
+    <p class="best" id="bestL"></p>
+    <button class="btn primary" id="play" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Enter</button>
+    <div class="keys keys-desk">
+      <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><span>Walk (mouse to look)</span>
+      <span><kbd>Shift</kbd></span><span>Run. Loud, and you tire fast</span>
+      <span><kbd>C</kbd></span><span>Crouch. Slow and almost silent</span>
+      <span><kbd>F</kbd></span><span>Flashlight. You see further, and so does it</span>
+      <span><kbd>Q</kbd></span><span>Listen for the next tape. It may hear you too</span>
+      <span><kbd>Esc</kbd></span><span>Pause</span>
+    </div>
+    <div class="keys keys-touch">
+      <span><kbd>Left thumb</kbd></span><span>Drag to walk</span>
+      <span><kbd>Right thumb</kbd></span><span>Drag to look</span>
+      <span><kbd>Run</kbd> <kbd>Crouch</kbd></span><span>Hold Run; tap Crouch to sneak</span>
+      <span><kbd>Light</kbd> <kbd>Listen</kbd></span><span>Flashlight; find the next tape</span>
+    </div>
+    <details class="set">
+      <summary>Settings</summary>
+      <div class="opt"><label for="sens">Look sensitivity</label><input id="sens" type="range" min="0.3" max="2.5" step="0.05" value="1"></div>
+      <div class="opt"><label for="gfx">Graphics</label><select id="gfx"><option value="high">High</option><option value="low">Low (faster)</option></select></div>
+      <div class="opt"><label for="gentle">Gentler scare (no flash or scream)</label><input id="gentle" type="checkbox"></div>
+    </details>
+  </div>
+</div>
+
+<div id="pause" class="scr" hidden>
+  <div class="card">
+    <h2>Paused</h2>
+    <p class="lede" id="pauseL">The hum is still there.</p>
+    <button class="btn primary" id="resume" type="button">Resume</button>
+    <div class="row"><button class="btn ghost" id="restart" type="button">New map</button><button class="btn ghost" id="quit" type="button">Title screen</button></div>
+  </div>
+</div>
+
+<div id="over" class="scr" hidden>
+  <div class="card">
+    <h2 id="overH" class="bad">It found you</h2>
+    <p class="lede" id="overL"></p>
+    <div class="stats"><div><b id="sTime">0:00</b><span>Time</span></div><div><b id="sTapes">0/5</b><span>Tapes</span></div><div><b id="sDist">0 m</b><span>Walked</span></div></div>
+    <p class="best" id="overBest"></p>
+    <button class="btn primary" id="again" type="button">Try a new map</button>
+    <div class="row" style="grid-template-columns:1fr"><button class="btn ghost" id="toMenu" type="button">Title screen</button></div>
+  </div>
+</div>
+
+<script src="/lib/three/r187/three.min.js"></script>
+<script src="../autores.js"></script>
+<script>
+/* ===== STYLE BRIEF =====================================================================================
+ 1. Mood: humming, damp, wrong.
+ 2. Palette (PAL below and the CSS variables): background = sick mono-yellow wallpaper family (wall, carpet, ceiling,
+    murky fog); dominant = wallpaper yellow #cbb96a; accent = pale cyan #9fe6ff for the tapes (the only cool colour in
+    the world) and green #46f28a for the exit; danger = red #ff3b2f (chase warning, vignette); neutrals = fluorescent
+    off-white #f3ead0 and near-black #14110a. The entity is a black silhouette with pale eyes, so it reads in grayscale.
+ 3. Shape language: blocky and rectilinear. Boxes, panels, square pillars, square UI corners (6 px), no circles but eyes.
+ 4. Lighting model: fogged. Each ceiling panel's light is baked into vertex colours (dead panels leave dark patches),
+    plus two moving point lights at the nearest working panels and the player's flashlight. No shadows.
+ 5. Realism: polished-stylized leaning realistic (code-drawn wallpaper, carpet and ceiling-tile textures).
+ 6. Type: Oswald (titles, numbers that matter) and IBM Plex Mono (everything else).
+ Everything (textures, the entity, the sounds) is made in code. The Backrooms is a public internet legend; nothing here
+ is taken from any particular Backrooms game.
+========================================================================================================== */
+(function () {
+'use strict';
+const PAL = {
+  bg: 0x14110a, fog: 0x2e2712, wall: '#cbb96a', wallDark: '#a8944a', carpet: '#8f7d3e', ceil: '#d9d2b0', ceilLine: '#a89f78',
+  panel: 0xfff1cc, panelDead: 0x0d0c09, tape: 0x9fe6ff, exit: 0x46f28a, exitDim: 0x1d4a2c, danger: 0xff3b2f,
+  entity: 0x040302, eye: 0xf4f0e6, water: 0xe9e4cf, cap: 0x3d6fd6, base: '#5b4b22', stain: '#6b5a24',
+  ambient: 0xfff0c6, flash: 0xfff6e2
+};
+const N = 22, C = 4, H = 3, T = 0.24, DOOR = 1.5;           // grid cells, cell size (m), wall height, wall thickness, doorway
+const DIFFS = [
+  { name: 'Easy', k: 0.84, hear: 0.7, grace: 22 },
+  { name: 'Normal', k: 1, hear: 1, grace: 15 },
+  { name: 'Nightmare', k: 1.13, hear: 1.35, grace: 9 }
+];
+const TAPES = 5, WATERS = 6;
+const NOTES = [
+  'Day 1. The hum never stops. I counted four hundred rooms and none of them were the same, and all of them were.',
+  'Day 4. Something tall walks where the lights have died. If you see it, it has already seen you. Don\'t run unless you must.',
+  'Day 9. The carpet is wet in the dark parts. It is always wet where it has been standing.',
+  'Day 12. I heard a door. Green light, far end of everything. It wouldn\'t open for me. I think it wants all of these.',
+  'Last tape. If you are hearing this, you have all five. The exit will let you through now. Don\'t look back.'
+];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOUCH = matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+if (TOUCH) document.body.classList.add('touch');
+const $ = (id) => document.getElementById(id);
+
+// ---------- settings and saves ----------
+const SET = { sens: 1, gfx: 'high', gentle: false, diff: 1 };
+try { Object.assign(SET, JSON.parse(localStorage.getItem('bre:settings') || '{}')); } catch (e) {}
+let BEST = {};
+try { BEST = JSON.parse(localStorage.getItem('bre:best') || '{}') || {}; } catch (e) {}
+function saveSet() { try { localStorage.setItem('bre:settings', JSON.stringify(SET)); } catch (e) {} }
+function saveBest() { try { localStorage.setItem('bre:best', JSON.stringify(BEST)); } catch (e) {} }
+
+// ---------- renderer ----------
+const canvas = $('view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(PAL.fog);
+scene.fog = new THREE.Fog(PAL.fog, 5, 34);
+const cam = new THREE.PerspectiveCamera(72, 1, 0.05, 60);
+cam.rotation.order = 'YXZ';
+scene.add(cam);
+function pixelCap() { return SET.gfx === 'low' ? 1 : Math.min(window.devicePixelRatio || 1, 1.6); }
+function resize() {
+  renderer.setPixelRatio(pixelCap());
+  renderer.setSize(innerWidth, innerHeight, false);
+  cam.aspect = innerWidth / Math.max(1, innerHeight);
+  cam.fov = cam.aspect < 0.8 ? 84 : 72;
+  cam.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+const AMB = 0.7;
+const amb = new THREE.AmbientLight(PAL.ambient, AMB);
+scene.add(amb);
+const pl = [new THREE.PointLight(PAL.panel, 0.55, 9), new THREE.PointLight(PAL.panel, 0.55, 9)];
+pl.forEach((l) => scene.add(l));
+const torch = new THREE.SpotLight(PAL.flash, 0, 22, 0.46, 0.55, 1);
+torch.position.set(0.18, -0.2, 0.1);
+cam.add(torch);
+const torchT = new THREE.Object3D();
+torchT.position.set(0, -0.15, -4);
+cam.add(torchT);
+torch.target = torchT;
+
+// ---------- textures (all drawn here) ----------
+function rngTex(seed) { let a = seed; return () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; }; }
+function canvasTex(w, h, draw, rep) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.encoding = THREE.sRGBEncoding;
+  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  return t;
+}
+function speckle(g, w, h, n, r, alphaDark, alphaLight) {
+  for (let i = 0; i < n; i++) {
+    g.fillStyle = r() < 0.5 ? 'rgba(40,30,5,' + (r() * alphaDark) + ')' : 'rgba(255,248,215,' + (r() * alphaLight) + ')';
+    g.fillRect(r() * w | 0, r() * h | 0, 1 + (r() * 2 | 0), 1 + (r() * 2 | 0));
+  }
+}
+// wallpaper: 2 m wide x 3 m tall; stripes, a small repeating motif, age and water stains near the floor, a baseboard
+const texWall = canvasTex(512, 512, (g, w, h) => {
+  const r = rngTex(7);
+  g.fillStyle = PAL.wall; g.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 64) { g.fillStyle = 'rgba(255,246,200,.10)'; g.fillRect(x + 6, 0, 26, h); g.fillStyle = 'rgba(90,70,10,.08)'; g.fillRect(x + 40, 0, 3, h); }
+  g.fillStyle = 'rgba(110,88,20,.16)';
+  for (let x = 0; x < w; x += 64) for (let y = 8; y < h; y += 22) {
+    const cx = x + 19 + ((y / 22) % 2 ? 0 : 0), cy = y;
+    g.beginPath(); g.moveTo(cx, cy - 4); g.lineTo(cx + 3, cy); g.lineTo(cx, cy + 4); g.lineTo(cx - 3, cy); g.fill();
+  }
+  speckle(g, w, h, 9000, r, 0.12, 0.08);
+  const grad = g.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, 'rgba(80,62,10,.20)'); grad.addColorStop(0.12, 'rgba(80,62,10,0)');
+  grad.addColorStop(0.78, 'rgba(80,62,10,0)'); grad.addColorStop(0.97, 'rgba(70,52,8,.34)');
+  g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 7; i++) { // water stains and drips
+    const x = r() * w, y = h * (0.55 + r() * 0.35), rad = 20 + r() * 50;
+    const s = g.createRadialGradient(x, y, 2, x, y, rad);
+    s.addColorStop(0, 'rgba(100,78,20,.20)'); s.addColorStop(0.8, 'rgba(100,78,20,.08)'); s.addColorStop(1, 'rgba(100,78,20,0)');
+    g.fillStyle = s; g.beginPath(); g.ellipse(x, y, rad, rad * 1.4, 0, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 10; i++) { const x = r() * w, y0 = r() * h * 0.3, len = 40 + r() * 160; g.fillStyle = 'rgba(110,85,25,' + (0.05 + r() * 0.08) + ')'; g.fillRect(x, y0, 1 + r() * 2, len); }
+  g.fillStyle = PAL.base; g.fillRect(0, h - 15, w, 15);
+  g.fillStyle = 'rgba(255,240,190,.18)'; g.fillRect(0, h - 15, w, 2);
+}, true);
+const texCarpet = canvasTex(256, 256, (g, w, h) => {
+  const r = rngTex(11);
+  g.fillStyle = PAL.carpet; g.fillRect(0, 0, w, h);
+  speckle(g, w, h, 14000, r, 0.22, 0.12);
+  for (let i = 0; i < 5; i++) { // damp blotches
+    const x = r() * w, y = r() * h, rad = 18 + r() * 40;
+    const s = g.createRadialGradient(x, y, 1, x, y, rad);
+    s.addColorStop(0, 'rgba(50,38,8,.22)'); s.addColorStop(1, 'rgba(50,38,8,0)');
+    g.fillStyle = s; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+}, true);
+const texCeil = canvasTex(256, 256, (g, w, h) => { // 2.4 m square: 4 x 4 tiles of 60 cm
+  const r = rngTex(23);
+  g.fillStyle = PAL.ceil; g.fillRect(0, 0, w, h);
+  for (let ty = 0; ty < 4; ty++) for (let tx = 0; tx < 4; tx++) {
+    if (r() < 0.25) { g.fillStyle = 'rgba(120,100,40,' + (0.05 + r() * 0.12) + ')'; g.fillRect(tx * 64, ty * 64, 64, 64); }
+  }
+  speckle(g, w, h, 2600, r, 0.18, 0.05);
+  g.fillStyle = PAL.ceilLine;
+  for (let i = 0; i <= 4; i++) { g.fillRect(i * 64 - 1, 0, 3, h); g.fillRect(0, i * 64 - 1, w, 3); }
+}, true);
+const texExit = canvasTex(256, 96, (g, w, h) => {
+  g.fillStyle = '#0d1a12'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#fff'; g.font = '700 64px Oswald, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('EXIT', w / 2, h / 2 + 3);
+}, false);
+const texLabel = canvasTex(64, 32, (g, w, h) => {
+  g.fillStyle = '#efe6cc'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#9fe6ff'; g.fillRect(0, 4, w, 5);
+  g.fillStyle = '#3a3426'; g.fillRect(8, 14, 34, 2); g.fillRect(8, 20, 24, 2);
+}, false);
+function glowTex(rgb) {
+  return canvasTex(64, 64, (g, w, h) => {
+    const s = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    s.addColorStop(0, 'rgba(' + rgb + ',1)'); s.addColorStop(0.3, 'rgba(' + rgb + ',.45)'); s.addColorStop(1, 'rgba(' + rgb + ',0)');
+    g.fillStyle = s; g.fillRect(0, 0, w, h);
+  }, false);
+}
+const texGlowTape = glowTex('159,230,255'), texGlowExit = glowTex('70,242,138'), texGlowWater = glowTex('255,246,220');
+const texShadow = canvasTex(64, 64, (g) => {
+  const s = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  s.addColorStop(0, 'rgba(0,0,0,.75)'); s.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = s; g.fillRect(0, 0, 64, 64);
+}, false);
+
+const matWall = new THREE.MeshLambertMaterial({ map: texWall, vertexColors: true });
+const matFloor = new THREE.MeshLambertMaterial({ map: texCarpet, vertexColors: true });
+const matCeil = new THREE.MeshLambertMaterial({ map: texCeil, vertexColors: true });
+
+// ---------- level generation ----------
+function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const idx = (x, z) => x + z * N;
+const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+let Ew, Sw, PAN, BR, PILL, START, rnd;
+function wallType(x, z, dx, dz) {
+  const nx = x + dx, nz = z + dz;
+  if (nx < 0 || nz < 0 || nx >= N || nz >= N) return 1;
+  if (dx === 1) return Ew[idx(x, z)];
+  if (dx === -1) return Ew[idx(nx, z)];
+  if (dz === 1) return Sw[idx(x, z)];
+  return Sw[idx(x, nz)];
+}
+function setWall(x, z, dx, dz, v) {
+  if (dx === 1) Ew[idx(x, z)] = v; else if (dx === -1) Ew[idx(x - 1, z)] = v;
+  else if (dz === 1) Sw[idx(x, z)] = v; else Sw[idx(x, z - 1)] = v;
+}
+function generate(seed) {
+  rnd = mulberry(seed);
+  const r = rnd;
+  Ew = new Uint8Array(N * N).fill(1); Sw = new Uint8Array(N * N).fill(1);   // 1 wall, 2 doorway, 0 open
+  START = [r() < 0.5 ? 1 : N - 2, r() < 0.5 ? 1 : N - 2];
+  // a maze first (every cell reachable), then loops, then open rooms
+  const vis = new Uint8Array(N * N), st = [[START[0], START[1]]];
+  vis[idx(START[0], START[1])] = 1;
+  let lastDir = null;
+  while (st.length) {
+    const [x, z] = st[st.length - 1];
+    const opts = DIRS.filter(([dx, dz]) => { const nx = x + dx, nz = z + dz; return nx >= 0 && nz >= 0 && nx < N && nz < N && !vis[idx(nx, nz)]; });
+    if (!opts.length) { st.pop(); lastDir = null; continue; }
+    let d = opts[(r() * opts.length) | 0];
+    if (lastDir && r() < 0.45) { const s = opts.find((o) => o[0] === lastDir[0] && o[1] === lastDir[1]); if (s) d = s; } // longer corridors
+    setWall(x, z, d[0], d[1], r() < 0.5 ? 2 : 0);
+    vis[idx(x + d[0], z + d[1])] = 1; st.push([x + d[0], z + d[1]]); lastDir = d;
+  }
+  for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
+    if (x < N - 1 && Ew[idx(x, z)] === 1 && r() < 0.24) Ew[idx(x, z)] = r() < 0.6 ? 2 : 0;
+    if (z < N - 1 && Sw[idx(x, z)] === 1 && r() < 0.24) Sw[idx(x, z)] = r() < 0.6 ? 2 : 0;
+  }
+  PILL = [];
+  for (let k = 0; k < 10; k++) {
+    const w = 2 + (r() * 3 | 0), h = 2 + (r() * 2 | 0), x0 = (r() * (N - w)) | 0, z0 = (r() * (N - h)) | 0;
+    for (let z = z0; z < z0 + h; z++) for (let x = x0; x < x0 + w; x++) {
+      if (x < x0 + w - 1) Ew[idx(x, z)] = 0;
+      if (z < z0 + h - 1) Sw[idx(x, z)] = 0;
+    }
+    for (let z = z0; z < z0 + h - 1; z++) for (let x = x0; x < x0 + w - 1; x++) if (r() < 0.5) PILL.push([(x + 1) * C, (z + 1) * C]);
+  }
+  // ceiling panels: 0 working, 1 dead, 2 flickering; a few dark zones where the flashlight matters
+  PAN = new Uint8Array(N * N);
+  for (let i = 0; i < N * N; i++) PAN[i] = r() < 0.09 ? 1 : (r() < 0.07 ? 2 : 0);
+  for (let k = 0; k < 5; k++) {
+    const cx = r() * N, cz = r() * N, rad = 1.6 + r() * 1.8;
+    for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) if (Math.hypot(x + 0.5 - cx, z + 0.5 - cz) < rad) PAN[idx(x, z)] = r() < 0.12 ? 2 : 1;
+  }
+  for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) if (Math.abs(x - START[0]) + Math.abs(z - START[1]) <= 2) PAN[idx(x, z)] = 0;
+  // baked brightness per cell: its own panel plus a little from open neighbours
+  const b0 = new Float32Array(N * N);
+  for (let i = 0; i < N * N; i++) b0[i] = PAN[i] === 0 ? 1 : PAN[i] === 2 ? 0.62 : 0.08;
+  BR = new Float32Array(N * N);
+  for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
+    let s = b0[idx(x, z)], w = 1;
+    for (const [dx, dz] of DIRS) if (wallType(x, z, dx, dz) !== 1) { s += b0[idx(x + dx, z + dz)] * 0.5; w += 0.5; }
+    BR[idx(x, z)] = Math.max(0.07, Math.min(1, s / w));
+  }
+}
+function brightAt(x, z) {
+  const fx = Math.max(0, Math.min(N - 1.0001, x / C - 0.5)), fz = Math.max(0, Math.min(N - 1.0001, z / C - 0.5));
+  const x0 = Math.floor(fx), z0 = Math.floor(fz), tx = fx - x0, tz = fz - z0;
+  const x1 = Math.min(N - 1, x0 + 1), z1 = Math.min(N - 1, z0 + 1);
+  return (BR[idx(x0, z0)] * (1 - tx) + BR[idx(x1, z0)] * tx) * (1 - tz) + (BR[idx(x0, z1)] * (1 - tx) + BR[idx(x1, z1)] * tx) * tz;
+}
+function bfs(fx, fz) {
+  const d = new Int16Array(N * N).fill(-1), prev = new Int16Array(N * N).fill(-1), q = [idx(fx, fz)];
+  d[q[0]] = 0;
+  for (let h = 0; h < q.length; h++) {
+    const c = q[h], x = c % N, z = (c / N) | 0;
+    for (const [dx, dz] of DIRS) {
+      if (wallType(x, z, dx, dz) === 1) continue;
+      const n = idx(x + dx, z + dz);
+      if (d[n] >= 0) continue;
+      d[n] = d[c] + 1; prev[n] = c; q.push(n);
+    }
+  }
+  return { d, prev };
+}
+function pathTo(fx, fz, tx, tz) {
+  const { prev } = bfs(fx, fz), out = [];
+  let c = idx(tx, tz), guard = 0;
+  if (c === idx(fx, fz)) return out;
+  while (c >= 0 && c !== idx(fx, fz) && guard++ < N * N) { out.push(c); c = prev[c]; }
+  return out.reverse();
+}
+
+// ---------- level geometry: one mesh each for walls, floor and ceiling; panels instanced ----------
+function GB() { this.p = []; this.n = []; this.u = []; this.c = []; this.i = []; }
+GB.prototype.quad = function (v, nrm, uv, col) { // v: 4 corners [x,y,z]; winding fixed to face nrm
+  const b = this.p.length / 3;
+  for (let k = 0; k < 4; k++) { this.p.push(v[k][0], v[k][1], v[k][2]); this.n.push(nrm[0], nrm[1], nrm[2]); this.u.push(uv[k][0], uv[k][1]); this.c.push(col[k], col[k] * 0.97, col[k] * 0.9); }
+  const ax = v[1][0] - v[0][0], ay = v[1][1] - v[0][1], az = v[1][2] - v[0][2], bx = v[2][0] - v[0][0], by = v[2][1] - v[0][1], bz = v[2][2] - v[0][2];
+  const cx = ay * bz - az * by, cy = az * bx - ax * bz, cz = ax * by - ay * bx;
+  if (cx * nrm[0] + cy * nrm[1] + cz * nrm[2] >= 0) this.i.push(b, b + 1, b + 2, b, b + 2, b + 3);
+  else this.i.push(b, b + 2, b + 1, b, b + 3, b + 2);
+};
+GB.prototype.geo = function () {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
+  g.setIndex(this.i);
+  g.computeBoundingSphere();
+  return g;
+};
+let BOX = [], BUCK = [], level = null, panels = null, panelLevel = null;
+function addSolid(x0, x1, z0, z1) {
+  const b = { x0, x1, z0, z1 };
+  BOX.push(b);
+  const cx0 = Math.max(0, Math.floor((x0 - 0.6) / C)), cx1 = Math.min(N - 1, Math.floor((x1 + 0.6) / C));
+  const cz0 = Math.max(0, Math.floor((z0 - 0.6) / C)), cz1 = Math.min(N - 1, Math.floor((z1 + 0.6) / C));
+  for (let z = cz0; z <= cz1; z++) for (let x = cx0; x <= cx1; x++) BUCK[idx(x, z)].push(b);
+}
+function boxFaces(g, x0, x1, z0, z1, y0, y1, bottom) {
+  const lo = 0.6, hi = 0.96, off = 0.5, sides = [
+    [[x1, z0], [x1, z1], [1, 0, 0], 'z'], [[x0, z1], [x0, z0], [-1, 0, 0], 'z'],
+    [[x1, z1], [x0, z1], [0, 0, 1], 'x'], [[x0, z0], [x1, z0], [0, 0, -1], 'x']
+  ];
+  for (const [a, b, n, ax] of sides) {
+    const ba = brightAt(a[0] + n[0] * off, a[1] + n[2] * off), bb = brightAt(b[0] + n[0] * off, b[1] + n[2] * off);
+    const ua = (ax === 'z' ? a[1] : a[0]) / 2, ub = (ax === 'z' ? b[1] : b[0]) / 2;
+    const fa = y0 / H, fb = y1 / H;
+    g.quad([[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]], n,
+      [[ua, fa], [ub, fa], [ub, fb], [ua, fb]],
+      [ba * (lo + (hi - lo) * fa), bb * (lo + (hi - lo) * fa), bb * (lo + (hi - lo) * fb), ba * (lo + (hi - lo) * fb)]);
+  }
+  if (bottom) {
+    const bc = brightAt((x0 + x1) / 2, (z0 + z1) / 2) * 0.7;
+    g.quad([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [0, -1, 0], [[0, 0], [0.1, 0], [0.1, 0.02], [0, 0.02]], [bc, bc, bc, bc]);
+  }
+}
+function wallSeg(g, alongX, fixed, a0, a1, type) {
+  const h = T / 2;
+  const seg = (s0, s1) => {
+    if (s1 - s0 < 0.02) return;
+    if (alongX) { boxFaces(g, s0, s1, fixed - h, fixed + h, 0, H, false); addSolid(s0, s1, fixed - h, fixed + h); }
+    else { boxFaces(g, fixed - h, fixed + h, s0, s1, 0, H, false); addSolid(fixed - h, fixed + h, s0, s1); }
+  };
+  if (type === 1) seg(a0 - h, a1 + h);
+  else if (type === 2) {
+    const m = (a0 + a1) / 2;
+    seg(a0 - h, m - DOOR / 2); seg(m + DOOR / 2, a1 + h);
+    if (alongX) boxFaces(g, m - DOOR / 2, m + DOOR / 2, fixed - h, fixed + h, 2.25, H, true);
+    else boxFaces(g, fixed - h, fixed + h, m - DOOR / 2, m + DOOR / 2, 2.25, H, true);
+  }
+}
+function disposeLevel() {
+  if (!level) return;
+  level.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
+  scene.remove(level); level = null;
+}
+function buildLevel() {
+  disposeLevel();
+  level = new THREE.Group();
+  BOX = []; BUCK = []; for (let i = 0; i < N * N; i++) BUCK.push([]);
+  const gw = new GB(), gf = new GB(), gc = new GB();
+  for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
+    if (x < N - 1 && Ew[idx(x, z)]) wallSeg(gw, false, (x + 1) * C, z * C, (z + 1) * C, Ew[idx(x, z)]);
+    if (z < N - 1 && Sw[idx(x, z)]) wallSeg(gw, true, (z + 1) * C, x * C, (x + 1) * C, Sw[idx(x, z)]);
+  }
+  for (let k = 0; k < N; k++) {
+    wallSeg(gw, false, 0, k * C, (k + 1) * C, 1); wallSeg(gw, false, N * C, k * C, (k + 1) * C, 1);
+    wallSeg(gw, true, 0, k * C, (k + 1) * C, 1); wallSeg(gw, true, N * C, k * C, (k + 1) * C, 1);
+  }
+  for (const [px, pz] of PILL) { boxFaces(gw, px - 0.4, px + 0.4, pz - 0.4, pz + 0.4, 0, H, false); addSolid(px - 0.4, px + 0.4, pz - 0.4, pz + 0.4); }
+  // floor and ceiling: each cell as 2 x 2 quads so the panel's light pools in the middle
+  for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
+    const on = PAN[idx(x, z)] === 0;
+    for (let sz = 0; sz < 2; sz++) for (let sx = 0; sx < 2; sx++) {
+      const xa = x * C + sx * C / 2, xb = xa + C / 2, za = z * C + sz * C / 2, zb = za + C / 2;
+      const pts = [[xa, za], [xb, za], [xb, zb], [xa, zb]];
+      const col = pts.map(([px, pz]) => {
+        const centre = Math.abs(px - (x + 0.5) * C) < 0.01 && Math.abs(pz - (z + 0.5) * C) < 0.01;
+        return brightAt(px, pz) * (centre && on ? 1.12 : 1);
+      });
+      gf.quad(pts.map(([px, pz]) => [px, 0, pz]), [0, 1, 0], pts.map(([px, pz]) => [px / 2, pz / 2]), col);
+      gc.quad(pts.map(([px, pz]) => [px, H, pz]), [0, -1, 0], pts.map(([px, pz]) => [px / 2.4, pz / 2.4]), col.map((c) => c * 0.86));
+    }
+  }
+  const mw = new THREE.Mesh(gw.geo(), matWall), mf = new THREE.Mesh(gf.geo(), matFloor), mc = new THREE.Mesh(gc.geo(), matCeil);
+  level.add(mw, mf, mc);
+  // ceiling panels
+  if (!panels) {
+    panels = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 0.05, 0.62), new THREE.MeshBasicMaterial({ color: 0xffffff, fog: true }), N * N);
+    scene.add(panels);
+  }
+  const m4 = new THREE.Matrix4(), col = new THREE.Color();
+  panelLevel = new Float32Array(N * N).fill(-1);
+  for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
+    const i = idx(x, z);
+    m4.makeTranslation((x + 0.5) * C, H - 0.02, (z + 0.5) * C);
+    panels.setMatrixAt(i, m4);
+    setPanel(i, PAN[i] === 1 ? 0 : 1, col);
+  }
+  panels.instanceMatrix.needsUpdate = true;
+  if (panels.instanceColor) panels.instanceColor.needsUpdate = true;
+  scene.add(level);
+}
+const _pc = new THREE.Color(), _pd = new THREE.Color(PAL.panelDead), _pon = new THREE.Color(PAL.panel);
+function setPanel(i, lv) {
+  lv = Math.round(lv * 8) / 8;
+  if (panelLevel[i] === lv) return false;
+  panelLevel[i] = lv;
+  _pc.copy(_pd).lerp(_pon, lv);
+  panels.setColorAt(i, _pc);
+  return true;
+}
+
+// ---------- props: tapes, almond water, the exit, the entity ----------
+const props = new THREE.Group(); scene.add(props);
+function sprite(tex, size, color) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: color || 0xffffff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: true }));
+  s.scale.set(size, size, 1); return s;
+}
+const tapeGeo = new THREE.BoxGeometry(0.3, 0.06, 0.19), tapeMat = new THREE.MeshLambertMaterial({ color: 0x2a2620 });
+const labelGeo = new THREE.PlaneGeometry(0.22, 0.11), labelMat = new THREE.MeshBasicMaterial({ map: texLabel, fog: true });
+const tapes = [];
+for (let i = 0; i < TAPES; i++) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(tapeGeo, tapeMat); body.position.y = 0.03; g.add(body);
+  const lab = new THREE.Mesh(labelGeo, labelMat); lab.rotation.x = -Math.PI / 2; lab.position.y = 0.062; g.add(lab);
+  const gl = sprite(texGlowTape, 1.1); gl.position.y = 0.25; g.add(gl);
+  g.userData = { glow: gl, taken: false, tick: Math.random() };
+  props.add(g); tapes.push(g);
+}
+const bottleGeo = new THREE.CylinderGeometry(0.06, 0.07, 0.26, 10), capGeo = new THREE.CylinderGeometry(0.035, 0.035, 0.04, 8);
+const bottleMat = new THREE.MeshLambertMaterial({ color: PAL.water, transparent: true, opacity: 0.85 }), capMat = new THREE.MeshLambertMaterial({ color: PAL.cap });
+const waters = [];
+for (let i = 0; i < WATERS; i++) {
+  const g = new THREE.Group();
+  const b = new THREE.Mesh(bottleGeo, bottleMat); b.position.y = 0.13; g.add(b);
+  const c = new THREE.Mesh(capGeo, capMat); c.position.y = 0.28; g.add(c);
+  const gl = sprite(texGlowWater, 0.7, 0xbbb090); gl.position.y = 0.2; g.add(gl);
+  g.userData = { taken: false };
+  props.add(g); waters.push(g);
+}
+const exitG = new THREE.Group(); props.add(exitG);
+const doorMat = new THREE.MeshLambertMaterial({ color: 0x4a4a40 });
+const door = new THREE.Mesh(new THREE.BoxGeometry(1.25, 2.15, 0.08), doorMat); door.position.set(0, 1.075, 0.04); exitG.add(door);
+const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.45, 2.3, 0.05), new THREE.MeshLambertMaterial({ color: 0x2b281f })); doorFrame.position.set(0, 1.15, 0.015); exitG.add(doorFrame);
+const handle = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.06), new THREE.MeshLambertMaterial({ color: 0x9a9888 })); handle.position.set(0.42, 1.0, 0.1); exitG.add(handle);
+const signMat = new THREE.MeshBasicMaterial({ map: texExit, color: PAL.exitDim, fog: true });
+const sign = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.27), signMat); sign.position.set(0, 2.55, 0.04); exitG.add(sign);
+const exitGlow = sprite(texGlowExit, 2.4); exitGlow.position.set(0, 2.5, 0.25); exitGlow.material.opacity = 0.25; exitG.add(exitGlow);
+const exitLight = sprite(texGlowExit, 2.6); exitLight.position.set(0, 1.1, 0.5); exitLight.material.opacity = 0; exitG.add(exitLight);
+
+// The entity: a tall, thin black figure (2.6 m) with long arms, built from boxes; faces -z like the camera.
+const ent = new THREE.Group(); scene.add(ent);
+const entMat = new THREE.MeshLambertMaterial({ color: PAL.entity });
+const eyeMat = new THREE.MeshBasicMaterial({ color: PAL.eye, fog: false });
+function part(w, h, d, x, y, z, parent, pivotTop) {
+  const g = new THREE.BoxGeometry(w, h, d); if (pivotTop) g.translate(0, -h / 2, 0);
+  const m = new THREE.Mesh(g, entMat); m.position.set(x, y, z); (parent || ent).add(m); return m;
+}
+const torso = part(0.34, 1.05, 0.2, 0, 1.75, 0);
+torso.rotation.x = 0.12;
+const neck = part(0.08, 0.2, 0.08, 0, 2.33, -0.06);
+const head = new THREE.Group(); head.position.set(0, 2.48, -0.09); ent.add(head);
+part(0.22, 0.34, 0.24, 0, 0, 0, head);
+const eyeGeo = new THREE.BoxGeometry(0.045, 0.02, 0.01);
+const eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(-0.055, 0.03, -0.125); head.add(eyeL);
+const eyeR = new THREE.Mesh(eyeGeo, eyeMat); eyeR.position.set(0.055, 0.03, -0.125); head.add(eyeR);
+const armL = part(0.07, 1.45, 0.07, -0.23, 2.22, -0.02, null, true), armR = part(0.07, 1.45, 0.07, 0.23, 2.22, -0.02, null, true);
+const legL = part(0.1, 1.25, 0.1, -0.1, 1.25, 0, null, true), legR = part(0.1, 1.25, 0.1, 0.1, 1.25, 0, null, true);
+const entShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshBasicMaterial({ map: texShadow, transparent: true, depthWrite: false, fog: true }));
+entShadow.rotation.x = -Math.PI / 2; entShadow.position.y = 0.01; scene.add(entShadow);
+ent.visible = false; entShadow.visible = false;
+
+// ---------- audio (all synthesised) ----------
+const AU = { ctx: null };
+function auInit() {
+  if (AU.ctx) { if (AU.ctx.state === 'suspended') AU.ctx.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  const c = new AC(); AU.ctx = c;
+  const comp = c.createDynamicsCompressor(); comp.connect(c.destination);
+  AU.master = c.createGain(); AU.master.gain.value = 0.9; AU.master.connect(comp);
+  const nb = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = nb.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  AU.noise = nb;
+  // the fluorescent hum: mains hum plus a thin electrical buzz
+  AU.hum = c.createGain(); AU.hum.gain.value = 0; AU.hum.connect(AU.master);
+  const o1 = c.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 60;
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260;
+  const g1 = c.createGain(); g1.gain.value = 0.05; o1.connect(lp); lp.connect(g1); g1.connect(AU.hum);
+  const o2 = c.createOscillator(); o2.type = 'sine'; o2.frequency.value = 120;
+  const g2 = c.createGain(); g2.gain.value = 0.035; o2.connect(g2); g2.connect(AU.hum);
+  const ns = c.createBufferSource(); ns.buffer = nb; ns.loop = true;
+  const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 9;
+  AU.buzz = c.createGain(); AU.buzz.gain.value = 0.02; ns.connect(bp); bp.connect(AU.buzz); AU.buzz.connect(AU.hum);
+  o1.start(); o2.start(); ns.start();
+  // chase drone: three detuned saws through a filter that opens as it gets closer
+  AU.drone = c.createGain(); AU.drone.gain.value = 0; AU.droneF = c.createBiquadFilter(); AU.droneF.type = 'lowpass'; AU.droneF.frequency.value = 180;
+  AU.droneF.connect(AU.drone); AU.drone.connect(AU.master);
+  [49, 51.9, 73.4].forEach((f) => { const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; const g = c.createGain(); g.gain.value = 0.3; o.connect(g); g.connect(AU.droneF); o.start(); });
+}
+function panNode(pan) {
+  const c = AU.ctx;
+  if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan || 0)); p.connect(AU.master); return p; }
+  return AU.master;
+}
+function noiseHit(dur, freq, vol, pan, type, q) {
+  if (!AU.ctx || vol < 0.002) return;
+  const c = AU.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = AU.noise;
+  const f = c.createBiquadFilter(); f.type = type || 'lowpass'; f.frequency.value = freq; if (q) f.Q.value = q;
+  const g = c.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+  s.connect(f); f.connect(g); g.connect(panNode(pan));
+  s.start(t, Math.random() * 1.5); s.stop(t + dur + 0.05);
+}
+function tone(freq, dur, vol, type, pan, freqEnd, delay) {
+  if (!AU.ctx || vol < 0.002) return;
+  const c = AU.ctx, t = c.currentTime + (delay || 0), o = c.createOscillator(); o.type = type || 'sine';
+  o.frequency.setValueAtTime(freq, t); if (freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd, t + dur);
+  const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+  o.connect(g); g.connect(panNode(pan)); o.start(t); o.stop(t + dur + 0.05);
+}
+const SFX = {
+  step(kind) { noiseHit(0.09, 420 + Math.random() * 160, kind === 2 ? 0.2 : kind === 0 ? 0.035 : 0.1); },
+  entStep(dist, pan, muffled) {
+    const v = Math.pow(Math.max(0, 1 - dist / 32), 2) * 0.55;
+    noiseHit(0.16, muffled ? 160 : 300, v, pan); tone(52, 0.18, v * 0.8, 'sine', pan, 38);
+  },
+  tick(dist, pan) { const v = Math.pow(Math.max(0, 1 - dist / 24), 2) * 0.08; tone(2700, 0.03, v, 'square', pan); },
+  pickup() { tone(660, 0.18, 0.14, 'triangle'); tone(990, 0.3, 0.12, 'triangle', 0, null, 0.09); },
+  drink() { tone(520, 0.16, 0.1, 'sine'); tone(780, 0.22, 0.08, 'sine', 0, null, 0.08); },
+  unlock() { [392, 494, 587, 784].forEach((f, i) => tone(f, 0.7, 0.08, 'triangle', 0, null, i * 0.07)); },
+  heart(v) { tone(48, 0.12, v, 'sine', 0, 36); tone(44, 0.14, v * 0.75, 'sine', 0, 32, 0.18); },
+  whisper() { noiseHit(0.5 + Math.random() * 0.5, 1800 + Math.random() * 1600, 0.05, Math.random() * 2 - 1, 'bandpass', 5); },
+  listen() { tone(180, 0.5, 0.05, 'sine', 0, 220); },
+  thud() { noiseHit(0.3, 200, 0.4); tone(60, 0.35, 0.4, 'sine', 0, 30); },
+  scream() {
+    noiseHit(1.1, 1400, 0.7, 0, 'bandpass', 1.2); tone(900, 1.0, 0.25, 'sawtooth', 0, 70); tone(640, 1.0, 0.2, 'sawtooth', 0, 55);
+  },
+  win() { [262, 330, 392, 523].forEach((f, i) => tone(f, 1.2, 0.08, 'sine', 0, null, i * 0.12)); }
+};
+
+// ---------- game state ----------
+const G = { state: 'menu', t: 0, tapes: 0, unlocked: false, diff: DIFFS[SET.diff] || DIFFS[1], walked: 0, listenCd: 0, listenT: 0, catchT: 0, intro: 0, whisperT: 5, heartT: 0, chaseAmt: 0 };
+const P = { x: 0, z: 0, yaw: 0, pitch: 0, eye: 1.6, crouch: false, run: false, light: false, sta: 1, tired: false, san: 100, bat: 100, stride: 0, bob: 0, speed: 0 };
+const EN = { x: 0, z: 0, yaw: 0, state: 'wander', path: [], pi: 0, tx: 0, tz: 0, repath: 0, seeT: 0, sees: false, lost: 0, stepT: 0, phase: 0, twitch: 0, searchT: 0, lastX: 0, lastZ: 0 };
+let EXIT = { x: 0, z: 0 };
+
+function cellCentre(c) { return [((c % N) + 0.5) * C, (((c / N) | 0) + 0.5) * C]; }
+function placeNearWall(cx, cz, r) {
+  const opts = DIRS.filter(([dx, dz]) => wallType(cx, cz, dx, dz) === 1);
+  let x = (cx + 0.5) * C, z = (cz + 0.5) * C;
+  if (opts.length) { const [dx, dz] = opts[(r() * opts.length) | 0]; x += dx * 1.45 + (dz ? (r() - 0.5) * 1.6 : 0); z += dz * 1.45 + (dx ? (r() - 0.5) * 1.6 : 0); }
+  else { x += (r() - 0.5) * 1.2; z += (r() - 0.5) * 1.2; }
+  return [x, z];
+}
+function newRun(seed) {
+  generate(seed);
+  buildLevel();
+  const r = rnd, dist = bfs(START[0], START[1]).d;
+  // the exit: the border cell farthest (on foot) from the start, on its outer wall
+  let best = -1, bc = 0;
+  for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) if ((x === 0 || z === 0 || x === N - 1 || z === N - 1) && dist[idx(x, z)] > best) { best = dist[idx(x, z)]; bc = idx(x, z); }
+  const ex = bc % N, ez = (bc / N) | 0;
+  let ox = 0, oz = 0;
+  if (ex === 0) ox = -1; else if (ex === N - 1) ox = 1; else if (ez === 0) oz = -1; else oz = 1;
+  EXIT = { x: (ex + 0.5) * C + ox * (C / 2 - T / 2 - 0.01), z: (ez + 0.5) * C + oz * (C / 2 - T / 2 - 0.01), cell: bc };
+  exitG.position.set(EXIT.x, 0, EXIT.z);
+  exitG.rotation.y = Math.atan2(-ox, -oz);
+  signMat.color.setHex(PAL.exitDim); exitGlow.material.opacity = 0.18; exitLight.material.opacity = 0;
+  // tapes spread out: each as far as it can be from the start and the tapes before it
+  const chosen = [[START[0], START[1]], [ex, ez]];
+  for (let i = 0; i < TAPES; i++) {
+    let bs = -1, bcell = null;
+    for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
+      if (dist[idx(x, z)] < 5) continue;
+      let m = 1e9; for (const [qx, qz] of chosen) m = Math.min(m, Math.hypot(x - qx, z - qz));
+      const s = m * (0.75 + r() * 0.5);
+      if (s > bs) { bs = s; bcell = [x, z]; }
+    }
+    chosen.push(bcell);
+    const [px, pz] = placeNearWall(bcell[0], bcell[1], r);
+    tapes[i].position.set(px, 0, pz); tapes[i].rotation.y = r() * 6.28; tapes[i].visible = true; tapes[i].userData.taken = false;
+  }
+  for (let i = 0; i < WATERS; i++) {
+    let x, z, guard = 0;
+    do { x = (r() * N) | 0; z = (r() * N) | 0; } while ((dist[idx(x, z)] < 3 || chosen.some((q) => q[0] === x && q[1] === z)) && guard++ < 200);
+    chosen.push([x, z]);
+    const [px, pz] = placeNearWall(x, z, r);
+    waters[i].position.set(px, 0, pz); waters[i].visible = true; waters[i].userData.taken = false;
+  }
+  // player
+  P.x = (START[0] + 0.5) * C; P.z = (START[1] + 0.5) * C; P.pitch = 0;
+  const open = DIRS.find(([dx, dz]) => wallType(START[0], START[1], dx, dz) !== 1) || [0, -1];
+  P.yaw = Math.atan2(-open[0], -open[1]);
+  P.sta = 1; P.tired = false; P.san = 100; P.bat = 100; P.light = false; P.crouch = false; P.run = false; P.eye = 1.6; P.speed = 0;
+  // entity: far away on foot
+  let ec = 0, eb = -1;
+  for (let i = 0; i < N * N; i++) { const s = dist[i] * (0.6 + r() * 0.4); if (dist[i] >= 12 && s > eb) { eb = s; ec = i; } }
+  [EN.x, EN.z] = cellCentre(ec); EN.state = 'wander'; EN.path = []; EN.pi = 0; EN.repath = 0; EN.sees = false; EN.lost = 0; EN.yaw = 0;
+  ent.visible = true; entShadow.visible = true;
+  G.t = 0; G.tapes = 0; G.unlocked = false; G.walked = 0; G.listenCd = 0; G.listenT = 0; G.catchT = 0; G.intro = RM ? 0 : 0.8; G.chaseAmt = 0;
+  G.diff = DIFFS[SET.diff] || DIFFS[1];
+  hudObjective(); $('listen').hidden = true; $('chase').hidden = true;
+  setTorch();
+}
+
+// ---------- collision ----------
+function pushOut(o, rad) {
+  const cx = Math.floor(o.x / C), cz = Math.floor(o.z / C);
+  for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) {
+    const x = cx + dx, z = cz + dz;
+    if (x < 0 || z < 0 || x >= N || z >= N) continue;
+    const L = BUCK[idx(x, z)];
+    for (let k = 0; k < L.length; k++) {
+      const b = L[k];
+      const qx = Math.max(b.x0, Math.min(o.x, b.x1)), qz = Math.max(b.z0, Math.min(o.z, b.z1));
+      const ddx = o.x - qx, ddz = o.z - qz, d2 = ddx * ddx + ddz * ddz;
+      if (d2 >= rad * rad) continue;
+      if (d2 > 1e-8) { const d = Math.sqrt(d2), p = rad - d; o.x += ddx / d * p; o.z += ddz / d * p; }
+      else { // centre inside the box: out along the shortest side
+        const l = o.x - b.x0, rr = b.x1 - o.x, t = o.z - b.z0, bt = b.z1 - o.z, m = Math.min(l, rr, t, bt);
+        if (m === l) o.x = b.x0 - rad; else if (m === rr) o.x = b.x1 + rad; else if (m === t) o.z = b.z0 - rad; else o.z = b.z1 + rad;
+      }
+    }
+  }
+  o.x = Math.max(rad, Math.min(N * C - rad, o.x)); o.z = Math.max(rad, Math.min(N * C - rad, o.z));
+}
+function solidAt(x, z) {
+  const cx = Math.floor(x / C), cz = Math.floor(z / C);
+  if (cx < 0 || cz < 0 || cx >= N || cz >= N) return true;
+  const L = BUCK[idx(cx, cz)];
+  for (let k = 0; k < L.length; k++) { const b = L[k]; if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) return true; }
+  return false;
+}
+function los(ax, az, bx, bz) {
+  const dx = bx - ax, dz = bz - az, d = Math.hypot(dx, dz), n = Math.ceil(d / 0.25);
+  for (let i = 1; i < n; i++) if (solidAt(ax + dx * i / n, az + dz * i / n)) return false;
+  return true;
+}
+
+// ---------- input ----------
+const K = {};
+let locked = false;
+addEventListener('keydown', (e) => {
+  if (e.repeat) { if (/^(Space|ArrowUp|ArrowDown)$/.test(e.code)) e.preventDefault(); return; }
+  K[e.code] = true;
+  if (G.state === 'play') {
+    if (e.code === 'KeyF') { P.light = !P.light; setTorch(); tone(1400, 0.03, 0.05, 'square'); }
+    if (e.code === 'KeyQ') doListen();
+    if (e.code === 'KeyC') P.crouch = !P.crouch;
+    if (e.code === 'KeyP') pauseGame();
+    if (/^(Space|ArrowUp|ArrowDown|ControlLeft)$/.test(e.code)) e.preventDefault();
+  } else if (G.state === 'pause' && (e.code === 'KeyP')) resumeGame();
+});
+addEventListener('keyup', (e) => { K[e.code] = false; });
+addEventListener('blur', () => { for (const k in K) K[k] = false; });
+document.addEventListener('pointerlockchange', () => {
+  locked = document.pointerLockElement === canvas;
+  if (!locked && G.state === 'play' && !TOUCH) pauseGame();
+});
+document.addEventListener('mousemove', (e) => {
+  if (!locked || G.state !== 'play') return;
+  look(e.movementX, e.movementY, 0.0022);
+});
+function look(dx, dy, k) {
+  const s = k * SET.sens;
+  P.yaw -= dx * s; P.pitch = Math.max(-1.35, Math.min(1.35, P.pitch - dy * s));
+}
+canvas.addEventListener('click', () => { if (G.state === 'play' && !TOUCH && !locked) lockPointer(); });
+function lockPointer() { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+// touch: a stick on the left, drag to look anywhere else
+const stick = { id: null, ox: 0, oy: 0, x: 0, y: 0 }, lookT = { id: null, x: 0, y: 0 };
+const stickEl = $('stick'), knob = stickEl.firstElementChild;
+$('stickZone').addEventListener('pointerdown', (e) => {
+  if (stick.id !== null) return;
+  stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.x = stick.y = 0;
+  stickEl.style.display = 'block'; stickEl.style.left = e.clientX + 'px'; stickEl.style.top = e.clientY + 'px'; knob.style.transform = '';
+  try { e.target.setPointerCapture(e.pointerId); } catch (er) {} e.preventDefault();
+});
+$('stickZone').addEventListener('pointermove', (e) => {
+  if (e.pointerId !== stick.id) return;
+  let dx = e.clientX - stick.ox, dy = e.clientY - stick.oy; const d = Math.hypot(dx, dy), m = 50;
+  if (d > m) { dx *= m / d; dy *= m / d; }
+  stick.x = dx / m; stick.y = dy / m; knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+});
+function stickEnd(e) { if (e.pointerId !== stick.id) return; stick.id = null; stick.x = stick.y = 0; stickEl.style.display = 'none'; }
+$('stickZone').addEventListener('pointerup', stickEnd); $('stickZone').addEventListener('pointercancel', stickEnd);
+canvas.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'touch' || lookT.id !== null) return;
+  lookT.id = e.pointerId; lookT.x = e.clientX; lookT.y = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (e.pointerId !== lookT.id || G.state !== 'play') return;
+  look(e.clientX - lookT.x, e.clientY - lookT.y, 0.0052); lookT.x = e.clientX; lookT.y = e.clientY;
+});
+function lookEnd(e) { if (e.pointerId === lookT.id) lookT.id = null; }
+canvas.addEventListener('pointerup', lookEnd); canvas.addEventListener('pointercancel', lookEnd);
+const tRun = $('tRun');
+tRun.addEventListener('pointerdown', (e) => { e.preventDefault(); P.touchRun = true; tRun.classList.add('on'); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => tRun.addEventListener(ev, () => { P.touchRun = false; tRun.classList.remove('on'); }));
+$('tCrouch').addEventListener('pointerdown', (e) => { e.preventDefault(); P.crouch = !P.crouch; });
+$('tLight').addEventListener('pointerdown', (e) => { e.preventDefault(); P.light = !P.light; setTorch(); tone(1400, 0.03, 0.05, 'square'); });
+$('tListen').addEventListener('pointerdown', (e) => { e.preventDefault(); doListen(); });
+$('tPause').addEventListener('click', () => pauseGame());
+
+// ---------- HUD ----------
+const hudEls = { clock: $('clock'), sta: $('bSta'), san: $('bSan'), bat: $('bBat') };
+const hudLast = {};
+function setBar(el, key, v, low) {
+  const q = Math.round(v * 100);
+  if (hudLast[key] === q) return; hudLast[key] = q;
+  el.querySelector('u').style.transform = 'scaleX(' + (q / 100) + ')';
+  el.classList.toggle('low', low);
+}
+function hudObjective() {
+  const t = $('objT'), s = $('objS');
+  if (G.unlocked) { t.textContent = 'Find the exit'; t.className = 'done'; s.textContent = 'All five tapes. Look for the green EXIT sign on an outer wall.'; }
+  else { t.textContent = 'Tapes ' + G.tapes + ' / ' + TAPES; t.className = ''; s.textContent = G.tapes ? 'Keep going. Listen (Q) points to the next one.' : 'Find the five tapes. Something else is down here.'; }
+  $('tCrouch').classList.toggle('on', P.crouch);
+}
+let toastTimer = 0, noteTimer = 0;
+function toast(html, secs) { const el = $('toast'); el.innerHTML = html; el.classList.add('on'); toastTimer = secs || 2.6; }
+function fmt(t) { t = Math.max(0, Math.floor(t)); return (t / 60 | 0) + ':' + String(t % 60).padStart(2, '0'); }
+function setTorch() {
+  torch.intensity = P.light && P.bat > 0 ? 1.9 : 0;
+  $('tLight').classList.toggle('on', P.light);
+}
+
+// ---------- screens ----------
+const screens = { menu: $('menu'), pause: $('pause'), over: $('over') };
+function show(name) { for (const k in screens) screens[k].hidden = k !== name; $('hud').hidden = !(G.state === 'play' || G.state === 'pause' || G.state === 'caught'); $('touch').hidden = !(TOUCH && G.state === 'play'); }
+function refreshBest() {
+  const b = BEST[SET.diff];
+  $('bestL').textContent = b ? 'Your best escape on ' + DIFFS[SET.diff].name + ': ' + fmt(b) : 'No escapes yet on ' + DIFFS[SET.diff].name + '.';
+}
+document.querySelectorAll('[data-diff]').forEach((b) => b.addEventListener('click', () => {
+  SET.diff = +b.dataset.diff; saveSet();
+  document.querySelectorAll('[data-diff]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  refreshBest();
+}));
+document.querySelectorAll('[data-diff]').forEach((o) => o.setAttribute('aria-pressed', String(+o.dataset.diff === SET.diff)));
+$('sens').value = SET.sens; $('sens').addEventListener('input', (e) => { SET.sens = +e.target.value; saveSet(); });
+$('gfx').value = SET.gfx; $('gfx').addEventListener('change', (e) => { SET.gfx = e.target.value; saveSet(); resize(); });
+$('gentle').checked = !!SET.gentle; $('gentle').addEventListener('change', (e) => { SET.gentle = e.target.checked; saveSet(); });
+refreshBest();
+let menuSeeded = false;
+function startGame(fresh) {
+  auInit();
+  if (fresh || !menuSeeded) newRun((Math.random() * 2147483647) | 0);
+  menuSeeded = false;
+  newRunReset();
+  ent.visible = true; entShadow.visible = true;
+  G.state = 'play'; show(null);
+  if (!TOUCH) lockPointer();
+  toast('You noclipped out of reality<small>Find the five tapes. Don\'t let it see you.</small>', 4);
+  if (!RM) { cam.position.set(P.x, 5, P.z); } else SFX.thud();
+}
+function newRunReset() { // the menu's level is played as it is, but the run starts clean
+  G.t = 0; G.walked = 0;
+}
+$('play').addEventListener('click', () => startGame(false));
+$('again').addEventListener('click', () => startGame(true));
+$('restart').addEventListener('click', () => startGame(true));
+$('resume').addEventListener('click', resumeGame);
+function toMenu() { G.state = 'menu'; ent.visible = false; entShadow.visible = false; newRun((Math.random() * 2147483647) | 0); menuSeeded = true; ent.visible = false; entShadow.visible = false; show('menu'); refreshBest(); if (document.pointerLockElement) document.exitPointerLock(); }
+$('quit').addEventListener('click', toMenu); $('toMenu').addEventListener('click', toMenu);
+function pauseGame() {
+  if (G.state !== 'play') return;
+  G.state = 'pause'; show('pause');
+  $('pauseL').textContent = 'Tapes ' + G.tapes + ' / ' + TAPES + ' · ' + fmt(G.t) + ' in Level 0. The hum is still there.';
+  if (document.pointerLockElement) document.exitPointerLock();
+}
+function resumeGame() {
+  if (G.state !== 'pause') return;
+  auInit(); G.state = 'play'; show(null); if (!TOUCH) lockPointer();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
+
+function endGame(won) {
+  G.state = won ? 'won' : 'over';
+  if (document.pointerLockElement) document.exitPointerLock();
+  $('overH').textContent = won ? 'You got out' : 'It found you';
+  $('overH').className = won ? 'good' : 'bad';
+  $('overL').textContent = won ? 'The door shuts behind you. The hum stops. For now.' : (G.tapes === TAPES ? 'So close. The exit was waiting.' : 'Level 0 keeps one more wanderer.');
+  $('sTime').textContent = fmt(G.t); $('sTapes').textContent = G.tapes + '/' + TAPES; $('sDist').textContent = Math.round(G.walked) + ' m';
+  let bestTxt = '';
+  if (won) {
+    const prev = BEST[SET.diff];
+    if (!prev || G.t < prev) { BEST[SET.diff] = Math.round(G.t); saveBest(); bestTxt = prev ? 'New best on ' + G.diff.name + '! (was ' + fmt(prev) + ')' : 'Your first escape on ' + G.diff.name + '.'; }
+    else bestTxt = 'Best on ' + G.diff.name + ': ' + fmt(prev);
+    try { if (window.BackRoomStats) { BackRoomStats.add('escapes', 1); BackRoomStats.min('fastest', Math.round(G.t)); if (SET.diff === 2) BackRoomStats.add('nightmare', 1); } } catch (e) {}
+  }
+  $('overBest').textContent = bestTxt;
+  $('chase').hidden = true; $('listen').hidden = true;
+  show('over');
+  $('again').focus();
+}
+
+// ---------- listen: points to the next tape (or the exit) for a moment, but it makes a sound ----------
+function target() {
+  if (G.unlocked) return { x: EXIT.x, z: EXIT.z, kind: 'exit' };
+  let b = null, bd = 1e9;
+  for (const t of tapes) if (!t.userData.taken) { const d = Math.hypot(t.position.x - P.x, t.position.z - P.z); if (d < bd) { bd = d; b = t; } }
+  return b ? { x: b.position.x, z: b.position.z, kind: 'tape' } : null;
+}
+function doListen() {
+  if (G.state !== 'play') return;
+  if (G.listenCd > 0) { toast('You can\'t hear anything yet<small>' + Math.ceil(G.listenCd) + ' s</small>', 1.2); return; }
+  G.listenCd = 14; G.listenT = 3.2; SFX.listen(); noise(9);
+}
+function relAngle(x, z) {
+  const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
+  const dx = x - P.x, dz = z - P.z;
+  return Math.atan2(dx * rx + dz * rz, dx * fx + dz * fz);
+}
+
+// ---------- the entity ----------
+function noise(radius) {
+  const r = radius * G.diff.hear;
+  const d = Math.hypot(EN.x - P.x, EN.z - P.z);
+  if (G.t < G.diff.grace * 0.5 || EN.state === 'chase') return;
+  const heard = d < r && (d < r * 0.55 || los(EN.x, EN.z, P.x, P.z) || d < r * 0.8);
+  if (heard) { EN.state = 'investigate'; EN.tx = P.x + (Math.random() - 0.5) * 3; EN.tz = P.z + (Math.random() - 0.5) * 3; EN.repath = 0; }
+}
+function entSpeed() {
+  const k = G.diff.k * (1 + 0.05 * G.tapes + (G.unlocked ? 0.06 : 0));
+  return k * ({ wander: 1.55, investigate: 2.9, search: 2.2, chase: 4.35, hunt: 3.4 })[EN.state];
+}
+function entSees() {
+  const dx = P.x - EN.x, dz = P.z - EN.z, d = Math.hypot(dx, dz);
+  const lit = brightAt(P.x, P.z) > 0.42;
+  let range = lit ? 21 : 8;
+  if (P.light && P.bat > 0) range = Math.max(range, 25);
+  if (P.crouch) range *= 0.7;
+  if (d > range) return false;
+  const fx = -Math.sin(EN.yaw), fz = -Math.cos(EN.yaw);
+  if (d > 3.5 && (dx * fx + dz * fz) / d < 0.2) return false;
+  return los(EN.x, EN.z + 0, P.x, P.z);
+}
+function entUpdate(dt) {
+  const d = Math.hypot(P.x - EN.x, P.z - EN.z);
+  const grace = G.t < G.diff.grace;
+  EN.seeT -= dt;
+  if (EN.seeT <= 0) { EN.seeT = 0.12; EN.sees = !grace && entSees(); }
+  if (EN.sees) {
+    if (EN.state !== 'chase') { EN.state = 'chase'; EN.repath = 0; chaseStart(); }
+    EN.lastX = P.x; EN.lastZ = P.z; EN.lost = 0;
+  } else if (EN.state === 'chase') {
+    EN.lost += dt;
+    if (EN.lost > 3.2) { EN.state = 'search'; EN.tx = EN.lastX; EN.tz = EN.lastZ; EN.searchT = 7; EN.repath = 0; }
+  }
+  if (!grace && P.san <= 0 && EN.state !== 'chase') { EN.state = 'hunt'; }
+  if (EN.state === 'hunt' || EN.state === 'chase') { EN.tx = EN.state === 'hunt' ? P.x : EN.lastX; EN.tz = EN.state === 'hunt' ? P.z : EN.lastZ; }
+  // pick where to go
+  EN.repath -= dt;
+  const ecx = Math.max(0, Math.min(N - 1, Math.floor(EN.x / C))), ecz = Math.max(0, Math.min(N - 1, Math.floor(EN.z / C)));
+  const arrived = Math.hypot(EN.tx - EN.x, EN.tz - EN.z) < 0.6;
+  if (EN.state === 'wander' && (arrived || EN.repath < -12)) {
+    let tx, tz;
+    if (!grace && Math.random() < 0.4) { tx = Math.floor(P.x / C) + ((Math.random() * 9) | 0) - 4; tz = Math.floor(P.z / C) + ((Math.random() * 9) | 0) - 4; } // drifts your way
+    else { tx = (Math.random() * N) | 0; tz = (Math.random() * N) | 0; }
+    tx = Math.max(0, Math.min(N - 1, tx)); tz = Math.max(0, Math.min(N - 1, tz));
+    EN.tx = (tx + 0.5) * C; EN.tz = (tz + 0.5) * C; EN.repath = 0;
+  }
+  if ((EN.state === 'investigate' || EN.state === 'search') && arrived) {
+    if (EN.state === 'investigate') { EN.state = 'search'; EN.searchT = 5; }
+    EN.searchT -= dt;
+    if (EN.searchT <= 0) EN.state = 'wander';
+    else if (Math.random() < 0.02) { EN.tx = EN.x + (Math.random() - 0.5) * 8; EN.tz = EN.z + (Math.random() - 0.5) * 8; EN.repath = 0; }
+  }
+  if (EN.repath <= 0) {
+    EN.repath = EN.state === 'chase' || EN.state === 'hunt' ? 0.35 : 1.2;
+    const tcx = Math.max(0, Math.min(N - 1, Math.floor(EN.tx / C))), tcz = Math.max(0, Math.min(N - 1, Math.floor(EN.tz / C)));
+    EN.path = pathTo(ecx, ecz, tcx, tcz); EN.pi = 0;
+  }
+  // move: straight at you when it can see you up close, otherwise cell to cell
+  let gx, gz;
+  if (EN.sees && d < 9) { gx = P.x; gz = P.z; }
+  else if (EN.pi < EN.path.length) {
+    [gx, gz] = cellCentre(EN.path[EN.pi]);
+    if (Math.hypot(gx - EN.x, gz - EN.z) < 0.5) { EN.pi++; if (EN.pi < EN.path.length) [gx, gz] = cellCentre(EN.path[EN.pi]); else { gx = EN.tx; gz = EN.tz; } }
+  } else { gx = EN.tx; gz = EN.tz; }
+  const sp = entSpeed(), mx = gx - EN.x, mz = gz - EN.z, md = Math.hypot(mx, mz);
+  let moved = 0;
+  if (md > 0.05) {
+    const s = Math.min(md, sp * dt); EN.x += mx / md * s; EN.z += mz / md * s; moved = s;
+    const want = Math.atan2(-mx, -mz);
+    let dy = want - EN.yaw; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI;
+    EN.yaw += dy * Math.min(1, dt * (EN.state === 'chase' ? 10 : 4));
+  }
+  pushOut(EN, 0.3);
+  // animation
+  EN.phase += moved * 2.1;
+  const sw = Math.sin(EN.phase), run = EN.state === 'chase' ? 1 : 0.55;
+  legL.rotation.x = sw * 0.55 * run; legR.rotation.x = -sw * 0.55 * run;
+  armL.rotation.x = -sw * 0.4 * run - (EN.state === 'chase' ? 0.5 : 0); armR.rotation.x = sw * 0.4 * run - (EN.state === 'chase' ? 0.5 : 0);
+  torso.rotation.x = EN.state === 'chase' ? 0.28 : 0.12;
+  EN.twitch -= dt;
+  if (EN.twitch <= 0) { EN.twitch = 0.8 + Math.random() * 2.5; head.rotation.z = RM ? 0 : (Math.random() - 0.5) * 0.9; head.rotation.y = (Math.random() - 0.5) * 0.6; }
+  ent.position.set(EN.x, Math.abs(Math.sin(EN.phase)) * 0.05, EN.z); ent.rotation.y = EN.yaw;
+  entShadow.position.set(EN.x, 0.012, EN.z);
+  // footsteps you can hear through the walls (muffled)
+  EN.stepT -= moved;
+  if (EN.stepT <= 0) { EN.stepT = EN.state === 'chase' ? 1.3 : 0.95; SFX.entStep(d, Math.sin(relAngle(EN.x, EN.z)), !los(EN.x, EN.z, P.x, P.z)); }
+  if (d < 0.95 && !grace) caught();
+}
+function chaseStart() {
+  toast('<span style="color:var(--danger)">Run</span>', 1.2);
+  if (!RM) shake = 0.5;
+}
+
+// ---------- caught and won ----------
+let shake = 0;
+function caught() {
+  G.state = 'caught'; G.catchT = 0;
+  $('chase').hidden = true; $('touch').hidden = true;
+  // it is right in front of you
+  const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw);
+  EN.x = P.x + fx * 0.75; EN.z = P.z + fz * 0.75; EN.yaw = Math.atan2(fx, fz);
+  ent.position.set(EN.x, 0, EN.z); ent.rotation.y = EN.yaw;
+  armL.rotation.x = armR.rotation.x = -1.2; head.rotation.set(0, 0, 0);
+  if (SET.gentle || RM) SFX.thud(); else { SFX.scream(); shake = 1; }
+}
+function caughtUpdate(dt) {
+  G.catchT += dt;
+  const lookPitch = Math.atan2(2.45 - P.eye, 0.75);
+  P.pitch += (lookPitch - P.pitch) * Math.min(1, dt * 9);
+  const fl = $('flash');
+  if (SET.gentle || RM) fl.style.opacity = Math.min(1, G.catchT / 0.8);
+  else fl.style.opacity = G.catchT < 0.9 ? 0 : Math.min(1, (G.catchT - 0.9) / 0.4);
+  $('red').style.opacity = SET.gentle || RM ? 0 : Math.max(0, 1 - G.catchT);
+  applyCamera(dt);
+  if (G.catchT > 1.6) { endGame(false); fl.style.opacity = 0; }
+}
+
+// ---------- the frame ----------
+const fwd = new THREE.Vector3();
+function update(dt) {
+  G.t += dt;
+  // movement
+  let ix = 0, iz = 0;
+  if (K.KeyW || K.ArrowUp) iz += 1; if (K.KeyS || K.ArrowDown) iz -= 1;
+  if (K.KeyD || K.ArrowRight) ix += 1; if (K.KeyA || K.ArrowLeft) ix -= 1;
+  if (stick.id !== null) { ix += stick.x; iz -= stick.y; }
+  const il = Math.hypot(ix, iz); if (il > 1) { ix /= il; iz /= il; }
+  const crouch = P.crouch || K.ControlLeft;
+  const wantRun = (K.ShiftLeft || K.ShiftRight || P.touchRun) && il > 0.2 && !crouch;
+  if (P.sta < 0.02) P.tired = true; if (P.tired && P.sta > 0.35) P.tired = false;
+  const run = wantRun && !P.tired;
+  P.sta = Math.max(0, Math.min(1, P.sta + (run ? -dt / 6 : dt / (il > 0.2 ? 7 : 4.5))));
+  const maxSp = crouch ? 1.6 : run ? 5.4 : 3.0;
+  const want = maxSp * Math.min(1, il);
+  P.speed += (want - P.speed) * Math.min(1, dt * 10);
+  const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
+  let vx = (fx * iz + rx * ix), vz = (fz * iz + rz * ix); const vl = Math.hypot(vx, vz);
+  if (vl > 0) { vx /= vl; vz /= vl; }
+  const ox = P.x, oz = P.z;
+  const steps = 2;
+  for (let s = 0; s < steps; s++) { P.x += vx * P.speed * dt / steps; P.z += vz * P.speed * dt / steps; pushOut(P, 0.33); }
+  const moved = Math.hypot(P.x - ox, P.z - oz);
+  G.walked += moved;
+  P.eye += ((crouch ? 1.05 : 1.6) - P.eye) * Math.min(1, dt * 8);
+  // footsteps make noise
+  P.stride += moved;
+  const strideLen = run ? 1.05 : crouch ? 0.6 : 0.8;
+  if (P.stride > strideLen) { P.stride = 0; const kind = run ? 2 : crouch ? 0 : 1; SFX.step(kind); noise(kind === 2 ? 15 : kind === 1 ? 5.5 : 1.8); }
+  P.bob += moved * (run ? 5.2 : 6.4);
+  // flashlight
+  if (P.light) { P.bat = Math.max(0, P.bat - dt * 0.85); if (P.bat <= 0) { P.light = false; setTorch(); toast('The flashlight died<small>It charges back slowly while it\'s off.</small>', 2.4); } }
+  else P.bat = Math.min(100, P.bat + dt * 0.3);
+  // sanity
+  const lit = brightAt(P.x, P.z);
+  const dE = Math.hypot(EN.x - P.x, EN.z - P.z);
+  let drain = 0.22;
+  if (lit < 0.35 && !P.light) drain += 0.8;
+  const seeIt = dE < 22 && Math.abs(relAngle(EN.x, EN.z)) < cam.fov * Math.PI / 360 * 1.2 && los(P.x, P.z, EN.x, EN.z);
+  if (seeIt) drain += 2.4;
+  const pSan = P.san;
+  P.san = Math.max(0, P.san - drain * dt);
+  if (pSan > 0 && P.san <= 0) toast('<span style="color:var(--danger)">It knows where you are</span><small>Find almond water.</small>', 3);
+  // pickups
+  for (let i = 0; i < TAPES; i++) {
+    const t = tapes[i]; if (t.userData.taken) continue;
+    const dd = Math.hypot(t.position.x - P.x, t.position.z - P.z);
+    t.userData.glow.material.opacity = 0.55 + Math.sin(G.t * 3 + i) * 0.25;
+    t.userData.tick -= dt;
+    if (t.userData.tick <= 0) { t.userData.tick = 1.4; if (dd < 24) SFX.tick(dd, Math.sin(relAngle(t.position.x, t.position.z))); }
+    if (dd < 1.0) {
+      t.userData.taken = true; t.visible = false; G.tapes++; SFX.pickup();
+      try { window.BackRoomStats && BackRoomStats.add('tapes', 1); } catch (e) {}
+      $('noteK').textContent = 'Tape ' + G.tapes + ' of ' + TAPES; $('noteP').textContent = NOTES[G.tapes - 1];
+      $('note').classList.add('on'); noteTimer = 7;
+      // it heard the tape click
+      if (EN.state !== 'chase' && G.t > G.diff.grace * 0.5) { EN.state = 'investigate'; EN.tx = P.x; EN.tz = P.z; EN.repath = 0; }
+      if (G.tapes === TAPES) {
+        G.unlocked = true; SFX.unlock();
+        signMat.color.setHex(PAL.exit); exitGlow.material.opacity = 0.9; exitLight.material.opacity = 0.22;
+        toast('<span style="color:var(--exit)">Somewhere, a door unlocked</span><small>Find the green EXIT sign.</small>', 3.5);
+      } else toast('Tape ' + G.tapes + ' of ' + TAPES + '<small>It heard that.</small>', 2.2);
+      hudObjective();
+    }
+  }
+  for (const w of waters) {
+    if (w.userData.taken) continue;
+    if (Math.hypot(w.position.x - P.x, w.position.z - P.z) < 0.9) {
+      w.userData.taken = true; w.visible = false; P.san = Math.min(100, P.san + 40); SFX.drink();
+      toast('Almond water<small>Sanity +40</small>', 1.8);
+    }
+  }
+  const dx = EXIT.x - P.x, dz = EXIT.z - P.z, dExit = Math.hypot(dx, dz);
+  if (dExit < 1.25) {
+    if (G.unlocked) { SFX.win(); endGame(true); return; }
+    else if (toastTimer <= 0) toast('Locked<small>It wants all five tapes.</small>', 1.8);
+  }
+  // the entity
+  entUpdate(dt);
+  if (G.state !== 'play') return;
+  // listen
+  G.listenCd = Math.max(0, G.listenCd - dt);
+  if (G.listenT > 0) {
+    G.listenT -= dt;
+    const tg = target(), el = $('listen');
+    if (tg && G.listenT > 0) {
+      el.hidden = false; el.className = 'plate ' + tg.kind;
+      el.querySelector('svg').style.transform = 'rotate(' + relAngle(tg.x, tg.z) + 'rad)';
+      $('listenT').textContent = (tg.kind === 'exit' ? 'Exit' : 'Tape') + ' · ' + Math.round(Math.hypot(tg.x - P.x, tg.z - P.z)) + ' m';
+    } else el.hidden = true;
+  }
+  // danger cues
+  const chasing = EN.state === 'chase' || EN.state === 'hunt';
+  $('chase').hidden = !(EN.state === 'chase' && EN.sees);
+  G.chaseAmt += ((chasing ? Math.max(0.35, 1 - dE / 26) : 0) - G.chaseAmt) * Math.min(1, dt * 2);
+  G.heartT -= dt;
+  if (dE < 16 && G.heartT <= 0) { const k = 1 - dE / 16; SFX.heart(0.15 + k * 0.35); G.heartT = 1.1 - k * 0.65; }
+  G.whisperT -= dt;
+  if (P.san < 35 && G.whisperT <= 0) { SFX.whisper(); G.whisperT = 2 + Math.random() * 5 * (P.san / 35 + 0.3); }
+  // HUD
+  const sec = Math.floor(G.t);
+  if (hudLast.t !== sec) { hudLast.t = sec; hudEls.clock.textContent = fmt(G.t); }
+  setBar(hudEls.sta, 'sta', P.sta, P.tired);
+  setBar(hudEls.san, 'san', P.san / 100, P.san < 25);
+  setBar(hudEls.bat, 'bat', P.bat / 100, P.bat < 15);
+  const v = 0.45 + (1 - P.san / 100) * 0.45;
+  $('vig').style.opacity = v.toFixed(2);
+  $('red').style.opacity = (G.chaseAmt * (RM ? 0.4 : 0.55 + Math.sin(G.t * 7) * 0.2)).toFixed(2);
+  applyCamera(dt);
+}
+function applyCamera(dt) {
+  let y = P.eye;
+  if (!RM) y += Math.sin(P.bob) * 0.035 * Math.min(1, P.speed / 3);
+  let sx = 0, sy = 0;
+  if (shake > 0 && !RM) { const s = shake * shake * 0.06; sx = (Math.random() - 0.5) * s; sy = (Math.random() - 0.5) * s; shake = Math.max(0, shake - dt * 1.6); }
+  if (G.intro > 0) { G.intro -= dt; const k = Math.max(0, G.intro / 0.8); y = y + k * k * 3.2; if (G.intro <= 0) { SFX.thud(); if (!RM) shake = 0.6; } }
+  cam.position.set(P.x, y, P.z);
+  let warp = 0;
+  if (!RM && P.san < 20 && G.state === 'play') warp = Math.sin(G.t * 1.3) * (20 - P.san) / 20 * 0.06;
+  cam.rotation.set(P.pitch + sy, P.yaw + sx, warp);
+}
+// lights: two point lights at the nearest working panels; panels flicker, worse near it
+let lightPick = 0;
+const _near = [];
+function updateLights(dt) {
+  const t = performance.now() / 1000;
+  const dE = ent.visible ? Math.hypot(EN.x - cam.position.x, EN.z - cam.position.z) : 99;
+  let changed = false;
+  for (let i = 0; i < N * N; i++) {
+    if (PAN[i] === 1) continue;
+    const cx = ((i % N) + 0.5) * C, cz = (((i / N) | 0) + 0.5) * C;
+    const de = ent.visible ? Math.hypot(EN.x - cx, EN.z - cz) : 99;
+    let lv = 1;
+    if (PAN[i] === 2 || de < 9) {
+      if (RM) lv = 0.5;
+      else { const n = Math.sin(t * 17 + i * 7.13) + Math.sin(t * 41.3 + i * 3.71) * 0.7 + Math.sin(t * 5.1 + i) * 0.5; lv = n > (de < 9 ? 0.2 : -0.6) ? 1 : 0.15; }
+    }
+    if (setPanel(i, lv)) changed = true;
+  }
+  if (changed && panels.instanceColor) panels.instanceColor.needsUpdate = true;
+  lightPick -= dt;
+  if (lightPick <= 0) {
+    lightPick = 0.2;
+    const px = Math.floor(cam.position.x / C), pz = Math.floor(cam.position.z / C);
+    _near.length = 0;
+    for (let z = pz - 3; z <= pz + 3; z++) for (let x = px - 3; x <= px + 3; x++) {
+      if (x < 0 || z < 0 || x >= N || z >= N || PAN[idx(x, z)] === 1) continue;
+      const cx = (x + 0.5) * C, cz = (z + 0.5) * C;
+      _near.push([Math.hypot(cx - cam.position.x, cz - cam.position.z), cx, cz, idx(x, z)]);
+    }
+    _near.sort((a, b) => a[0] - b[0]);
+    for (let k = 0; k < 2; k++) { const n = _near[k]; if (n) { pl[k].position.set(n[1], H - 0.35, n[2]); pl[k].userData.i = n[3]; } else pl[k].userData.i = -1; }
+  }
+  const lowG = SET.gfx === 'low';
+  for (let k = 0; k < 2; k++) { const i = pl[k].userData.i; pl[k].intensity = lowG || i == null || i < 0 ? 0 : 0.6 * (panelLevel[i] > 0.5 ? 1 : 0.15); }
+  const near = Math.max(0, 1 - dE / 12);
+  amb.intensity = AMB * (1 - near * 0.3) * (near > 0.2 && !RM && Math.sin(t * 23) > 0.6 ? 0.8 : 1);
+  if (P.light && P.bat < 12 && !RM) torch.intensity = Math.random() < 0.15 ? 0.3 : 1.9;
+}
+function updateAudio(dt) {
+  if (!AU.ctx) return;
+  const playing = G.state === 'play' || G.state === 'caught' || G.state === 'menu';
+  const dE = ent.visible ? Math.hypot(EN.x - P.x, EN.z - P.z) : 99;
+  const near = Math.max(0, 1 - dE / 12);
+  const tt = AU.ctx.currentTime;
+  AU.hum.gain.setTargetAtTime(playing ? 0.8 + near * 0.6 : 0.25, tt, 0.3);
+  AU.buzz.gain.setTargetAtTime(0.02 + near * 0.05 * (Math.random() < 0.3 ? 1 : 0.2), tt, 0.05);
+  AU.drone.gain.setTargetAtTime(G.state === 'play' ? G.chaseAmt * 0.11 : 0, tt, 0.4);
+  AU.droneF.frequency.setTargetAtTime(160 + G.chaseAmt * 900, tt, 0.4);
+}
+// on the title screen the camera drifts slowly through the rooms
+let attractT = 0;
+function attract(dt) {
+  attractT += dt;
+  P.yaw += dt * 0.07; P.pitch = Math.sin(attractT * 0.2) * 0.05;
+  cam.position.set(P.x, 1.6, P.z); cam.rotation.set(P.pitch, P.yaw, 0);
+}
+
+let last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+  if (document.hidden) return;
+  if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) $('toast').classList.remove('on'); }
+  if (noteTimer > 0) { noteTimer -= dt; if (noteTimer <= 0) $('note').classList.remove('on'); }
+  if (G.state === 'play') update(dt);
+  else if (G.state === 'caught') caughtUpdate(dt);
+  else if (G.state === 'menu') attract(dt);
+  updateLights(dt);
+  updateAudio(dt);
+  renderer.render(scene, cam);
+}
+// first level for the title screen (played as it is when you press Enter)
+newRun((Math.random() * 2147483647) | 0);
+menuSeeded = true;
+ent.visible = false; entShadow.visible = false;
+show('menu');
+requestAnimationFrame(frame);
+// hooks for automated checks only
+if (navigator.webdriver) window.__bre = { info: () => renderer.info.render, G, P, EN, tapes, waters, get EXIT() { return EXIT; }, newRun, startGame, los, pathTo, BOX: () => BOX, PAN: () => PAN, Ew: () => Ew, Sw: () => Sw, N, C, caught, endGame, setState: (s) => { G.state = s; }, show };
+})();
+</script>
+<script src="/analytics/tracker.js" data-site="backrooms-escape" defer></script>
+</body>
+</html>

@@ -74,7 +74,7 @@
       P.crouchK = MO.damp(P.crouchK, wantCrouch ? 1 : 0, sliding ? 20 : 12, dt);
       const moving = Math.hypot(I.mx, I.my) > 0.1, sprint = I.sprint && I.my > 0.5 && !wantProne && !sliding && !I.aim && P.grounded;
       if (sprint) { I.crouch = false; I.prone = false; }
-      P.sprintK = MO.damp(P.sprintK, sprint && moving ? 1 : 0, 10, dt); P.aimK = MO.damp(P.aimK, I.aim && !sprint && !MO.weapon.reloading ? (MO.weapon.busy ? 0.3 : 1) : 0, MO.weapon.adsRate || 14, dt);      // (working a bolt takes the gun half down)
+      P.sprintK = MO.damp(P.sprintK, sprint && moving ? 1 : 0, 10, dt); P.aimK = MO.damp(P.aimK, I.aim && !sprint && !MO.weapon.reloading && !(MO.weapon.stowK > 0.02) ? (MO.weapon.busy ? 0.3 : 1) : 0, MO.weapon.adsRate || 14, dt);      // (working a bolt takes the gun half down)
       const max = P.proneK > 0.5 ? PRONE : wantCrouch ? CROUCH : I.aim ? AIM : sprint ? RUN : WALK;
       const sy = Math.sin(P.yaw), cy = Math.cos(P.yaw); let wx = (I.mx * cy - I.my * sy) * max, wz = (-I.mx * sy - I.my * cy) * max;
       if (sliding) { const k = SLIDE * Math.pow(P.slideT / 0.85, 0.7); wx = slx * k; wz = slz * k; }

@@ -367,7 +367,7 @@ void main(){
   const TIPS = ['Every wound heals a little less than the one before. Coming back in at a checkpoint puts you right.', 'A red dot on the radar is a man who has just fired, or one your squad can see.',
     'Stay low and out of the light: they take longer to see you.', 'A grenade gets men out from behind cover.', 'A charge needs a clear line: no wall between you and the target.',
     'Out of fire for a few seconds, your health starts to come back.', 'From behind, the rifle butt kills without a sound.'];
-  const DESC = { 'b-missions': 'Pick any mission you have opened. The ones you have finished show your best grade.', 'b-settings': 'Graphics, difficulty, look speed, sound, blood and the hints.',
+  const DESC = { 'b-story': 'How the section got here: the campaign so far, and the film that opens this mission.', 'b-missions': 'Pick any mission you have opened. The ones you have finished show your best grade.', 'b-settings': 'Graphics, difficulty, look speed, sound, blood and the hints.',
     'b-controls': 'Every key, and how to play on a phone or tablet.', 'b-back': 'Leave for the Back Room.' };
   function bootInfo() {
     const MO = window.MO; if (!MO || !MO.missions || !MO.missions.pick) return; const d = MO.missions.pick(), t = $('boot-tag'), tip = $('boot-tip');

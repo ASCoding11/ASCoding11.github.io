@@ -1,0 +1,22 @@
+{
+  "kind": "game",
+  "title": "New game: Backrooms Escape",
+  "games": ["Backrooms Escape:backrooms-escape"],
+  "img": "m/thumbs/backrooms-escape.jpg",
+  "tags": ["Backrooms Escape", "Horror"],
+  "items": [
+    "A new first-person horror game: you've noclipped into the endless yellow rooms of Level 0.",
+    "Find five lost tapes, then reach the green EXIT door before the tall thing that lives there finds you.",
+    "It follows sounds and chases on sight: crouch to stay quiet, run to break away, and watch your sanity in the dark.",
+    "A new maze every run, Easy, Normal and Nightmare, and your best escape time for each. Plays on phones too."
+  ],
+  "es": {
+    "New game: Backrooms Escape": "Juego nuevo: Backrooms Escape",
+    "Backrooms Escape": "Backrooms Escape",
+    "Horror": "Terror",
+    "A new first-person horror game: you've noclipped into the endless yellow rooms of Level 0.": "Un nuevo juego de terror en primera persona: atravesaste la realidad y caíste en las habitaciones amarillas sin fin del Nivel 0.",
+    "Find five lost tapes, then reach the green EXIT door before the tall thing that lives there finds you.": "Encuentra cinco cintas perdidas y llega a la puerta verde de EXIT antes de que te encuentre la cosa alta que vive allí.",
+    "It follows sounds and chases on sight: crouch to stay quiet, run to break away, and watch your sanity in the dark.": "Sigue los ruidos y te persigue en cuanto te ve: agáchate para no hacer ruido, corre para escapar y cuida tu cordura en la oscuridad.",
+    "A new maze every run, Easy, Normal and Nightmare, and your best escape time for each. Plays on phones too.": "Un laberinto nuevo en cada partida, Fácil, Normal y Pesadilla, y tu mejor tiempo de escape en cada uno. También se juega en el teléfono."
+  }
+}
