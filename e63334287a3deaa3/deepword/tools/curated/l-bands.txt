@@ -2,29 +2,1137 @@ list: bands
 # Curated answers for the list "bands" (bank file l-bands.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   250 | Name a band or music group
-# One answer per line, in any spelling the list accepts (node tools/curate.js show bands prints them).
+# Open-ended: any band, vocal group, duo, orchestra or choir that performs as a group counts, from every decade and
+# genre and from round the world. Solo singers do not, even with a backing band, unless the band has its own name.
+# Groups from films and cartoons that put out real songs (Huntrix, the Chipmunks, Gorillaz) count too.
 # Then: node tools/curate.js check bands
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: the giants every class knows, the boy and girl groups kids follow now, then classic rock.
+the beatles
+queen
+bts
+--- 3
+one direction
+ac/dc
+nirvana
+blackpink
+imagine dragons
+coldplay
+the rolling stones
+--- 10
+metallica
+led zeppelin
+guns n roses
+pink floyd
+green day
+linkin park
+maroon 5
+kiss
+abba
+the jonas brothers
+red hot chili peppers
+backstreet boys
+twenty one pilots
+fleetwood mac
+aerosmith
+Huntrix
+the eagles
+bon jovi
+nsync
+foo fighters
+--- 30
+# Past here an answer scores 70: famous groups, but not the first ones most people say.
+my chemical romance
+arctic monkeys
+the beach boys
+journey
+u2
+the who
+stray kids
+twice
+fall out boy
+panic at the disco
+the doors
+oasis
+the bee gees
+the jackson 5
+spice girls
+radiohead
+the killers
+paramore
+black sabbath
+iron maiden
+van halen
+the police
+ramones
+the clash
+the cure
+pearl jam
+destinys child
+outkast
+blink-182
+weezer
+the 1975
+the chainsmokers
+onerepublic
+black eyed peas
+little mix
+fifth harmony
+5 seconds of summer
+Katseye
+newjeans
+seventeen
+exo
+Big Time Rush
+rage against the machine
+system of a down
+slipknot
+the white stripes
+the strokes
+the black keys
+def leppard
+lynyrd skynyrd
+creedence clearwater revival
+the grateful dead
+earth wind and fire
+the temptations
+the supremes
+boyz ii men
+tlc
+run dmc
+beastie boys
+wu-tang clan
+n.w.a
+the carpenters
+the pussycat dolls
+evanescence
+nickelback
+deep purple
+the smiths
+duran duran
+no doubt
+the offspring
+sum 41
+good charlotte
+simple plan
+all time low
+korn
+limp bizkit
+nine inch nails
+dire straits
+r.e.m.
+the cranberries
+the lumineers
+mumford and sons
+the neighbourhood
+glass animals
+tame impala
+maneskin
+ghost
+the fugees
+Simon and Garfunkel
+Hall and Oates
+Wham!
+tears for fears
+a-ha
+blondie
+toto
+rush
+the kinks
+cream
+zz top
+chicago
+boston
+the go gos
+depeche mode
+talking heads
+florence and the machine
+aespa
+le sserafim
+red velvet
+big bang
+Sleep Token
+Saja Boys
+Pentatonix
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "nobody will say this" picks that half the room thinks of.
+Alvin and the Chipmunks
+The Wiggles
+village people
+the monkees
+gorillaz
+daft punk
+Kidz Bop
+Spinal Tap
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real groups people know once they hear the name: a TV family band, a cartoon band with a number-one hit, the
+# South African choir from The Lion King, the Cuban old-timers, a comedy rock duo, the robots of German pop, the
+# Love Shack band and a 90s chart giant.
+The Partridge Family
+The Archies
+Ladysmith Black Mambazo
+Buena Vista Social Club
+Tenacious D
+kraftwerk
+The B-52's
+Hootie and the Blowfish
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for groups the list already has
+the beatles|beatels|beattles|the beetles band
+bts|bangtan boys|bangtan sonyeondan|beyond the scene|bts army
+one direction|1d|1 direction|onedirection
+ac/dc|ac dc|a c d c
+blackpink|black pink|blink pink
+imagine dragons|imagine dragon|imagin dragons
+coldplay|cold play
+the rolling stones|rolling stone|the stones|rolling stones band
+metallica|metalica
+led zeppelin|led zepplin|led zeplin|zeppelin|led zep
+guns n roses|guns and roses|gnr|guns n roses band|guns n' roses
+pink floyd|pink flloyd
+the jonas brothers|jonas brothers|jonas bros|jo bros
+red hot chili peppers|red hot chilli peppers|red hot chili pepers
+backstreet boys|back street boys
+twenty one pilots|21 pilots|twentyonepilots|21 savage pilots
+fleetwood mac|fleetwood mack
+aerosmith|aerosmyth|areosmith
+nsync|n sync|*nsync|insync
+foo fighters|foofighters|the foo fighters
+my chemical romance|mcr|my chem
+panic at the disco|panic! at the disco|patd|panic at disco
+the bee gees|bee gees|beegees
+destinys child|destiny child|destinys childs
+blink-182|blink 182|blink182|blink
+5 seconds of summer|5sos|five seconds of summer|5 sos
+newjeans|new jeans
+stray kids|straykids
+wu-tang clan|wutang clan|wu tang clan
+boyz ii men|boys to men|boyz 2 men|boys ii men
+tlc|t l c
+the go gos|go gos|gogos|the go-go's
+mumford and sons|mumford & sons|mumford
+le sserafim|lesserafim|le seraphim
+aespa|espa
+maneskin|måneskin|maneskin band
+the neighbourhood|the neighborhood|neighbourhood|neighborhood
+the chainsmokers|chainsmokers|chain smokers
+onerepublic|1 republic
+exo|e x o
+ghost|ghost band|ghost bc
+kraftwerk|craftwerk
+black eyed peas|the black eyed peas|black eye peas|bep
+deep purple|deep purpel
+dire straits|dire straights
+nine inch nails|nin|9 inch nails
+the mamas & the papas|mamas and papas|the mamas and the papas
+avenged sevenfold|a7x|avenged 7fold
+akihabara48|akb48|akb 48
+siouxsie and the banshees|siouxsie
+system of a down|system of the down
+creedence clearwater revival|creedance clearwater revival
+lynyrd skynyrd|leonard skynyrd|lynyrd skynard
+# ---- now, films and TV: groups kids name in 2026
+Huntrix|huntr/x|huntr x|huntrx|huntrix kpop demon hunters
+Saja Boys|saja boyz|the saja boys
+Katseye|kats eye|cats eye
+Big Time Rush|btr
+Kidz Bop|kids bop|kidz bop kids|kidsbop
+Pentatonix|ptx|penta tonix
+Alvin and the Chipmunks|the chipmunks|chipmunks|alvin and the chipmonks|alvin & the chipmunks
+The Chipettes|chipettes
+The Wiggles|wiggles
+Spinal Tap|spinal tap band|this is spinal tap
+Tenacious D|tenacious d band
+The Partridge Family|partridge family
+The Archies|archies
+Jem and the Holograms|jem and the holograms band
+Dethklok|deathklok
+The Blues Brothers|blues brothers
+The Lonely Island|lonely island
+Flight of the Conchords|flight of the concords
+The Cheetah Girls|cheetah girls
+The Banana Splits|banana splits
+The Electric Mayhem|electric mayhem|dr teeth and the electric mayhem
+The Beets|beets band
+# ---- the 1950s and 60s: rock and roll, doo-wop, Motown, the British Invasion and folk
+Bill Haley and His Comets|bill haley and the comets
+Buddy Holly and the Crickets|the crickets
+The Everly Brothers|everly brothers
+The Platters|platters
+The Drifters|drifters
+The Coasters|coasters
+The Four Seasons|frankie valli and the four seasons|4 seasons
+The Ventures|ventures
+The Shirelles|shirelles
+The Ronettes|ronettes
+The Crystals|crystals band
+The Shangri-Las|shangri las
+The Marvelettes|marvelettes
+The Four Tops|four tops|4 tops
+Martha and the Vandellas|martha reeves and the vandellas
+The Miracles|smokey robinson and the miracles
+Gladys Knight and the Pips|gladys knight & the pips
+The Isley Brothers|isley brothers
+The Righteous Brothers|righteous brothers
+Sam and Dave|sam & dave
+Booker T. and the M.G.'s|booker t and the mgs
+The Impressions|impressions band
+The Staple Singers|staple singers
+The Kingston Trio|kingston trio
+The Weavers|weavers band
+The Seekers|seekers
+The Byrds|byrds|the birds band
+Buffalo Springfield|buffalo springfeild
+Crosby, Stills, Nash and Young|csny|crosby stills nash & young
+Crosby, Stills and Nash|csn
+The Lovin' Spoonful|lovin spoonful|loving spoonful
+The Turtles|turtles band
+The Association|association band
+The Youngbloods|youngbloods
+The Zombies|zombies band
+The Hollies|hollies
+Herman's Hermits|hermans hermits
+The Dave Clark Five|dave clark 5
+Gerry and the Pacemakers|gerry & the pacemakers
+The Searchers|searchers band
+Small Faces|the small faces
+Faces|the faces band
+Manfred Mann|manfred mann band
+The Spencer Davis Group|spencer davis group
+The Shadows|the shadows band
+The Troggs|troggs
+The Move|the move band
+Them|them band
+The Jimi Hendrix Experience|jimi hendrix experience
+Big Brother and the Holding Company|big brother & the holding company
+Jefferson Starship|jefferson starship band
+Iron Butterfly|iron butterfly band
+Steppenwolf|steppen wolf
+Three Dog Night|3 dog night
+Blood, Sweat and Tears|blood sweat & tears
+Sly and the Family Stone|sly & the family stone
+Santana|santana band
+MC5|mc 5
+Love|love band
+Sonny and Cher|sonny & cher
+Ike and Tina Turner|ike & tina turner
+The 5th Dimension|the fifth dimension|5th dimension
+Simon and Garfunkel|simon & garfunkel|simon garfunkel
+# ---- the 1970s: rock, prog, glam, soft rock, funk, soul and disco
+Steely Dan|steely dan band
+The Doobie Brothers|doobie brothers
+America|america band
+Bread|bread the band
+Seals and Crofts|seals & crofts
+Loggins and Messina|loggins & messina
+Hall and Oates|hall & oates|daryl hall and john oates|hall oates
+Captain and Tennille|the captain and tennille|captain & tennille
+Air Supply|air supply band
+Supertramp|super tramp
+Wings|paul mccartney and wings
+T. Rex|t rex|trex
+Slade|slade band
+Sweet|the sweet
+Mott the Hoople|mott the hoople band
+Roxy Music|roxy music band
+Bad Company|bad company band
+Free|free band
+Thin Lizzy|thin lizzie
+Humble Pie|humble pie band
+10cc|ten cc
+Hawkwind|hawk wind
+Wishbone Ash|wishbone ash band
+UFO|ufo band
+Saxon|saxon band
+Yes|yes band
+Gentle Giant|gentle giant band
+Camel|camel band
+Caravan|caravan band
+Soft Machine|the soft machine
+Van der Graaf Generator|van der graaf
+Renaissance|renaissance band
+Marillion|marillion band
+Barclay James Harvest|barclay james harvest band
+Grand Funk Railroad|grand funk
+Bachman-Turner Overdrive|bto|bachman turner overdrive
+The Guess Who|guess who
+REO Speedwagon|reo speed wagon|reo
+Cheap Trick|cheap trick band
+The Cars|the cars band
+Television|television band
+Patti Smith Group|patti smith group band
+The B-52's|b 52s|b52s|the b52s|b-52s
+Devo|devo band
+The Knack|knack
+Chic|chic band
+Kool and the Gang|kool & the gang
+The Commodores|commodores
+Parliament|parliament band
+Funkadelic|funkadelic band
+Parliament-Funkadelic|p funk|pfunk
+Tower of Power|tower of power band
+War|war band
+Ohio Players|the ohio players
+Rufus|rufus band|rufus and chaka khan
+Average White Band|awb
+The Bar-Kays|bar kays
+The Meters|meters band
+The O'Jays|ojays|o jays
+The Spinners|spinners band
+The Stylistics|stylistics
+The Delfonics|delfonics
+The Chi-Lites|chi lites
+The Manhattans|manhattans
+The Whispers|whispers band
+Harold Melvin and the Blue Notes|harold melvin & the blue notes
+Labelle|labelle band
+The Emotions|emotions band
+The Pointer Sisters|pointer sisters
+Sister Sledge|sister sledge band
+KC and the Sunshine Band|kc & the sunshine band|kc and the sunshine
+The Jacksons|the jacksons band
+Shalamar|shalamar band
+# ---- punk and new wave
+The Damned|damned band
+Buzzcocks|the buzzcocks
+The Stranglers|stranglers
+The Jam|the jam band
+XTC|xtc band
+Squeeze|squeeze band
+The Undertones|undertones
+The Boomtown Rats|boomtown rats
+The Specials|specials band
+Madness|madness band
+The Selecter|selecter
+The Beat|the english beat
+UB40|ub 40
+Dexys Midnight Runners|dexys
+The Pretenders|pretenders
+Adam and the Ants|adam & the ants
+Black Flag|black flag band
+Minor Threat|minor threat band
+Bad Brains|bad brains band
+Descendents|the descendents
+Misfits|the misfits
+Social Distortion|social d
+X|x band
+Husker Du|hüsker dü|husker du band
+The Replacements|replacements band
+Minutemen|the minutemen
+Fugazi|fugazi band
+Bikini Kill|bikini kill band
+Sleater-Kinney|sleater kinney
+The Pogues|pogues
+# ---- the 1980s: synth pop, new romantics, hair metal and thrash
+Culture Club|culture club band
+Spandau Ballet|spandau ballet band
+Wham!|wham|wham band
+Pet Shop Boys|the pet shop boys
+Erasure|erasure band
+Soft Cell|soft cell band
+Yazoo|yaz
+The Human League|human league
+Orchestral Manoeuvres in the Dark|omd|orchestral maneuvers in the dark
+Ultravox|ultravox band
+Bananarama|bananarama band
+Dead or Alive|dead or alive band
+Frankie Goes to Hollywood|fgth
+Bronski Beat|bronski beat band
+The Communards|communards
+Fine Young Cannibals|fine young cannibals band
+Simply Red|simply red band
+Level 42|level 42 band
+Talk Talk|talk talk band
+Japan|japan band
+The Cult|the cult band
+The Psychedelic Furs|psychedelic furs
+Echo and the Bunnymen|echo & the bunnymen
+Simple Minds|simple minds band
+Big Country|big country band
+Thompson Twins|thompson twins band
+Kajagoogoo|kaja goo goo
+A Flock of Seagulls|flock of seagulls
+Men Without Hats|men without hats band
+Men at Work|men at work band
+Midnight Oil|midnight oil band
+Crowded House|crowded house band
+Split Enz|split enz band
+Huey Lewis and the News|huey lewis & the news
+Mötley Crüe|motley crue
+Poison|poison band
+Ratt|ratt band
+Warrant|warrant band
+Cinderella|cinderella band
+Skid Row|skid row band
+Twisted Sister|twisted sister band
+Quiet Riot|quiet riot band
+Dokken|dokken band
+Night Ranger|night ranger band
+Survivor|survivor band
+Loverboy|loverboy band
+Glass Tiger|glass tiger band
+Alphaville|alphaville band
+Nena|nena band
+Megadeth|megadeath
+Slayer|slayer band
+Testament|testament band
+Exodus|exodus band
+Dio|dio band
+Manowar|manowar band
+Bauhaus|bauhaus band
+The Sisters of Mercy|sisters of mercy
+The Jesus and Mary Chain|jesus and mary chain
+The Stone Roses|stone roses
+Happy Mondays|the happy mondays
+The Fall|the fall band
+The Housemartins|housemartins
+The Beautiful South|beautiful south
+The La's|the las band
+Living Colour|living color
+Jane's Addiction|janes addiction
+Primus|primus band
+Fishbone|fishbone band
+# ---- the 1990s: grunge, Britpop, pop punk, boy and girl bands, nu metal
+Stone Temple Pilots|stp
+Mudhoney|mud honey
+Melvins|the melvins
+Screaming Trees|screaming trees band
+Temple of the Dog|temple of the dog band
+Hole|hole band
+Bush|bush band
+Live|live band
+Collective Soul|collective soul band
+Candlebox|candlebox band
+Silverchair|silver chair
+Sublime|sublime band
+Goo Goo Dolls|the goo goo dolls|googoo dolls
+Matchbox Twenty|matchbox 20
+Counting Crows|counting crows band
+Hootie and the Blowfish|hootie & the blowfish|hootie
+Third Eye Blind|3 eye blind|3eb
+Semisonic|semisonic band
+Everclear|everclear band
+Fastball|fastball band
+Sugar Ray|sugar ray band
+Smash Mouth|smashmouth
+Gin Blossoms|gin blossoms band
+Toad the Wet Sprocket|toad the wet sprocket band
+The Wallflowers|wallflowers
+Dave Matthews Band|dmb|dave mathews band
+Phish|phish band
+Blues Traveler|blues traveller
+Spin Doctors|spin doctors band
+4 Non Blondes|four non blondes
+Cake|cake band
+The Verve|verve
+Pulp|pulp band
+Suede|suede band
+Elastica|elastica band
+Supergrass|supergrass band
+Manic Street Preachers|manics
+Stereophonics|the stereophonics
+Feeder|feeder band
+Travis|travis band
+Super Furry Animals|super furry animals band
+Catatonia|catatonia band
+The Charlatans|charlatans
+Primal Scream|primal scream band
+Belle and Sebastian|belle & sebastian
+Teenage Fanclub|teenage fanclub band
+Mogwai|mogwai band
+My Bloody Valentine|mbv
+Slowdive|slowdive band
+Ride|ride band
+Cocteau Twins|the cocteau twins
+The Corrs|corrs
+The Cardigans|cardigans
+Savage Garden|savage garden band
+Aqua|aqua band
+Vengaboys|venga boys
+Eiffel 65|eiffel 65 band
+All Saints|all saints band
+Steps|steps band
+S Club 7|s club|s club seven
+Five|5ive
+B*Witched|bewitched band|b witched
+Hanson|hanson band
+98 Degrees|98 degrees band|ninety eight degrees
+New Kids on the Block|nkotb
+New Edition|new edition band
+Bell Biv DeVoe|bbd
+En Vogue|en vogue band
+SWV|swv band
+Salt-N-Pepa|salt n pepa|salt and pepa
+Jodeci|jodeci band
+Dru Hill|dru hill band
+112|one twelve
+Blackstreet|black street
+Jagged Edge|jagged edge band
+Xscape|xscape band
+Color Me Badd|color me bad
+All-4-One|all 4 one
+K-Ci and JoJo|k ci and jojo|kci and jojo
+Mint Condition|mint condition band
+Tony! Toni! Tone!|tony toni tone
+Guy|guy band
+Hi-Five|hi five band
+Shai|shai band
+Godsmack|god smack
+Staind|staind band
+P.O.D.|pod band
+Creed|creed band
+Incubus|incubus band
+311|three eleven
+Rancid|rancid band
+NOFX|no fx
+Bad Religion|bad religion band
+Pennywise|pennywise band
+# ---- the 2000s: pop punk, emo, post-punk revival and pop groups
+3 Doors Down|three doors down
+Puddle of Mudd|puddle of mud
+Lifehouse|lifehouse band
+Vertical Horizon|vertical horizon band
+Breaking Benjamin|breaking benjamin band
+Seether|seether band
+Shinedown|shine down
+Skillet|skillet band
+Chevelle|chevelle band
+Trapt|trapt band
+Daughtry|daughtry band
+Train|train band
+The Fray|the fray band
+The Script|the script band
+Yellowcard|yellow card
+New Found Glory|new found glory band
+Jimmy Eat World|jimmy eat world band
+Taking Back Sunday|tbs band
+Brand New|brand new band
+Dashboard Confessional|dashboard confessional band
+The Used|the used band
+Thursday|thursday band
+Hawthorne Heights|hawthorne heights band
+Silverstein|silverstein band
+Underoath|under oath
+A Day to Remember|adtr
+Pierce the Veil|ptv
+Sleeping with Sirens|sws
+Asking Alexandria|asking alexandria band
+Falling in Reverse|falling in reverse band
+Motionless in White|miw
+Black Veil Brides|bvb
+Mayday Parade|mayday parade band
+The Maine|the maine band
+Boys Like Girls|boys like girls band
+Cobra Starship|cobra starship band
+The All-American Rejects|all american rejects|aar
+Plain White T's|plain white tees|plain white ts
+Hellogoodbye|hello goodbye band
+We the Kings|we the kings band
+Gym Class Heroes|gym class heroes band
+Hey Monday|hey monday band
+The Academy Is...|the academy is
+Rise Against|rise against band
+Anti-Flag|anti flag
+Against Me!|against me
+Dropkick Murphys|the dropkick murphys
+Flogging Molly|flogging molly band
+Alkaline Trio|alkaline trio band
+The Gaslight Anthem|gaslight anthem
+Billy Talent|billy talent band
+Alexisonfire|alexis on fire
+Hedley|hedley band
+Marianas Trench|marianas trench band
+Yeah Yeah Yeahs|yyys|the yeah yeah yeahs
+Interpol|interpol band
+The Hives|hives
+The Vines|vines band
+The Libertines|libertines
+Kaiser Chiefs|the kaiser chiefs
+The Kooks|kooks
+Razorlight|razorlight band
+Bloc Party|bloc party band
+Kasabian|kasabian band
+The Fratellis|fratellis
+Editors|editors band
+Elbow|elbow band
+Doves|doves band
+Modest Mouse|modest mouse band
+The Shins|shins
+Death Cab for Cutie|death cab
+The Postal Service|postal service
+Neutral Milk Hotel|neutral milk hotel band
+The National|the national band
+Fleet Foxes|fleet foxes band
+Grizzly Bear|grizzly bear band
+Animal Collective|animal collective band
+LCD Soundsystem|lcd sound system
+MGMT|mgmt band
+Phoenix|phoenix band
+Passion Pit|passion pit band
+Empire of the Sun|empire of the sun band
+Two Door Cinema Club|two door cinema club band
+Foals|foals band
+The Ting Tings|ting tings
+Scissor Sisters|scissor sisters band
+Danity Kane|danity kane band
+Dream|dream band
+3LW|3lw band
+B2K|b2k band
+Cherish|cherish band
+Girls Aloud|girls aloud band
+Atomic Kitten|atomic kitten band
+The Saturdays|saturdays band
+Busted|busted band
+McFly|mcfly band
+JLS|jls band
+The Wanted|the wanted band
+Hear'Say|hearsay band
+Hot Chelle Rae|hot chelle rae band
+The Click Five|click five
+LMFAO|lmfao band
+Far East Movement|far east movement band
+3OH!3|3oh3|three oh three
+# ---- the 2010s and 2020s: rock, indie, pop bands and alt
+Fun.|fun band
+Neon Trees|neon trees band
+Foster the People|foster the people band
+Walk the Moon|walk the moon band
+Fitz and the Tantrums|fitz & the tantrums
+American Authors|american authors band
+Capital Cities|capital cities band
+Grouplove|group love
+Young the Giant|young the giant band
+Cage the Elephant|cage the elephant band
+Portugal. The Man|portugal the man
+X Ambassadors|x ambassadors band
+AJR|ajr band
+Bastille|bastille band
+The Score|the score band
+Echosmith|echosmith band
+MisterWives|mister wives
+Smallpools|smallpools band
+Magic!|magic band
+The Struts|the struts band
+The Band Camino|band camino
+Lovelytheband|lovely the band
+LANY|lany band
+The Driver Era|driver era
+The Aces|the aces band
+Coin|coin band
+Wallows|wallows band
+Hippo Campus|hippo campus band
+Lovejoy|lovejoy band
+The Backseat Lovers|backseat lovers
+Peach Pit|peach pit band
+Mother Mother|mother mother band
+Beach House|beach house band
+The Marias|the marías|marias
+Khruangbin|khruangbin band
+Vulfpeck|vulfpeck band
+Lake Street Dive|lake street dive band
+Big Thief|big thief band
+Alvvays|always band
+Men I Trust|men i trust band
+Surf Curse|surf curse band
+Beach Bunny|beach bunny band
+Of Monsters and Men|of monsters & men
+The Head and the Heart|head and the heart
+Lord Huron|lord huron band
+Edward Sharpe and the Magnetic Zeros|edward sharpe
+The Avett Brothers|avett brothers
+Old Crow Medicine Show|old crow medicine show band
+The Decemberists|decemberists
+Bon Iver|bon iver band
+The Civil Wars|civil wars band
+Shovels and Rope|shovels & rope
+First Aid Kit|first aid kit band
+Caamp|caamp band
+Mt. Joy|mt joy|mount joy
+Trampled by Turtles|trampled by turtles band
+Punch Brothers|punch brothers band
+Nickel Creek|nickel creek band
+alt-J|alt j|altj
+The xx|the xx band
+London Grammar|london grammar band
+Wolf Alice|wolf alice band
+Royal Blood|royal blood band
+Blossoms|blossoms band
+Catfish and the Bottlemen|catfish & the bottlemen
+The Courteeners|courteeners
+Biffy Clyro|biffy clyro band
+Chvrches|churches band
+IDLES|idles band
+Fontaines D.C.|fontaines dc
+Black Midi|black midi band
+Black Country, New Road|black country new road
+Yard Act|yard act band
+English Teacher|english teacher band
+The Last Dinner Party|last dinner party
+Wet Leg|wet leg band
+Nova Twins|nova twins band
+Pale Waves|pale waves band
+Inhaler|inhaler band
+Nothing But Thieves|nothing but thieves band
+Waterparks|waterparks band
+Greta Van Fleet|greta van fleet band
+Sleep Token|sleeptoken
+Bad Omens|bad omens band
+Spiritbox|spirit box
+Knocked Loose|knocked loose band
+Turnstile|turnstile band
+Polyphia|polyphia band
+Electric Callboy|electric callboy band
+Jinjer|jinjer band
+Ice Nine Kills|ink band
+Starset|starset band
+Halestorm|halestorm band
+Alter Bridge|alter bridge band
+In This Moment|in this moment band
+Five Finger Death Punch|ffdp|5 finger death punch
+Mastodon|mastodon band
+Trivium|trivium band
+Killswitch Engage|killswitch engage band
+Architects|architects band
+Parkway Drive|parkway drive band
+While She Sleeps|while she sleeps band
+Amon Amarth|amon amarth band
+Powerwolf|powerwolf band
+Epica|epica band
+Babymetal|baby metal
+Meshuggah|meshuggah band
+Periphery|periphery band
+Animals as Leaders|animals as leaders band
+Machine Head|machine head band
+Neck Deep|neck deep band
+State Champs|state champs band
+The Wonder Years|wonder years band
+Modern Baseball|modern baseball band
+PUP|pup band
+The Menzingers|menzingers
+The Linda Lindas|linda lindas
+Destroy Boys|destroy boys band
+Amyl and the Sniffers|amyl & the sniffers
+Rudimental|rudimental band
+Clean Bandit|clean bandit band
+Disclosure|disclosure band
+Years and Years|years & years
+Swedish House Mafia|shm
+Major Lazer|major lazer band
+Justice|justice band
+Underworld|underworld band
+Faithless|faithless band
+Basement Jaxx|basement jaxx band
+Groove Armada|groove armada band
+Odesza|odesza band
+Rufus Du Sol|rüfüs du sol|rufus du sol band
+Galantis|galantis band
+Above and Beyond|above & beyond
+Icona Pop|icona pop band
+Little Dragon|little dragon band
+M83|m83 band
+Silk Sonic|silk sonic band
+Macklemore and Ryan Lewis|macklemore & ryan lewis
+Dan and Shay|dan + shay|dan & shay
+Florida Georgia Line|fgl
+Why Don't We|why dont we|wdw
+PrettyMuch|pretty much band
+CNCO|cnco band
+Now United|now united band
+The Vamps|vamps
+Union J|union j band
+# ---- K-pop and J-pop
+Tomorrow X Together|txt|tomorrow by together
+Ateez|ateez band
+NCT|nct band
+NCT 127|nct127
+NCT Dream|nctdream
+Monsta X|monsta x band
+2NE1|2ne1 band|twenty ne1
+Girls' Generation|girls generation|snsd
+Wonder Girls|wonder girls band
+Mamamoo|mamamoo band
+Treasure|treasure band
+iKON|ikon band
+Winner|winner band
+IVE|ive band
+(G)I-dle|gidle|g i dle|i dle
+Kep1er|kep1er band
+Babymonster|baby monster
+ILLIT|illit band
+Kiss of Life|kiss of life band
+NMIXX|nmixx band
+Fromis 9|fromis_9|fromis9
+Oh My Girl|oh my girl band
+Apink|a pink
+Sistar|sistar band
+f(x)|fx band
+4Minute|4minute band|four minute
+Day6|day 6
+The Boyz|the boyz band
+Zerobaseone|zb1
+Riize|riize band
+Boynextdoor|boy next door
+TWS|tws band
+IZ*ONE|izone
+Loona|loona band
+Dreamcatcher|dreamcatcher band
+Everglow|everglow band
+P1Harmony|p1harmony band
+Xdinary Heroes|xdinary heroes band
+Cortis|cortis band
+Hearts2Hearts|hearts 2 hearts
+Meovv|meovv band
+All Day Project|all day project band
+Arashi|arashi band
+SMAP|smap band
+Perfume|perfume band
+L'Arc-en-Ciel|larc en ciel|laruku
+Mr. Children|mr children|misuchiru
+One Ok Rock|one ok rock band|oor
+Radwimps|rad wimps
+Yoasobi|yoasobi band
+Mrs. Green Apple|mrs green apple
+Official Hige Dandism|official higedandism|higedan
+King Gnu|king gnu band
+Glay|glay band
+Dreams Come True|dreams come true band
+Morning Musume|morning musume band
+Atarashii Gakko!|atarashii gakko
+Asian Kung-Fu Generation|asian kung fu generation|ajikan
+Yellow Magic Orchestra|ymo
+Pink Lady|pink lady band
+The Blue Hearts|blue hearts
+Linked Horizon|linked horizon band
+Mayday|mayday band|wu yue tian
+F4|f4 band
+TFBoys|tf boys
+S.H.E|she band
+# ---- Latin America and Spain
+Maná|mana|mana band
+Soda Stereo|soda stereo band
+Los Fabulosos Cadillacs|fabulosos cadillacs
+Café Tacvba|cafe tacuba|cafe tacvba
+Los Tigres del Norte|tigres del norte
+Los Bukis|los bukis band
+Grupo Firme|grupo firme band
+Grupo Frontera|grupo frontera band
+Eslabon Armado|eslabón armado
+Fuerza Regida|fuerza regida band
+Calibre 50|calibre 50 band
+Banda MS|banda ms band
+Banda El Recodo|el recodo
+Intocable|intocable band
+Los Temerarios|los temerarios band
+Los Angeles Azules|los ángeles azules
+Kumbia Kings|kumbia kings band
+Selena y Los Dinos|selena y los dinos band|los dinos
+Menudo|menudo band
+RBD|rebelde band
+Jesse and Joy|jesse & joy
+Ha*Ash|ha ash|haash
+Reik|reik band
+Camila|camila band
+Sin Bandera|sin bandera band
+Aventura|aventura band
+Mecano|mecano band
+La Oreja de Van Gogh|la oreja de van gogh band
+Heroes del Silencio|héroes del silencio
+Los Lobos|los lobos band
+Calle 13|calle 13 band
+Los del Rio|los del río
+Wisin y Yandel|wisin & yandel|wisin and yandel
+Zion y Lennox|zion & lennox|zion and lennox
+Morat|morat band
+Os Mutantes|os mutantes band
+Buena Vista Social Club|buena vista
+# ---- the rest of the world
+Die Toten Hosen|die toten hosen band
+Die Ärzte|die arzte
+Can|can band
+Tangerine Dream|tangerine dream band
+Milky Chance|milky chance band
+Indochine|indochine band
+Amorphis|amorphis band
+Kings of Convenience|kings of convenience band
+The Dubliners|dubliners
+The Chieftains|chieftains
+Celtic Woman|celtic woman band
+Kodaline|kodaline band
+The Tragically Hip|tragically hip|the hip
+Our Lady Peace|our lady peace band
+Metric|metric band
+Broken Social Scene|broken social scene band
+Arkells|arkells band
+Walk off the Earth|walk off the earth band
+Cowboy Junkies|cowboy junkies band
+Crash Test Dummies|crash test dummies band
+Great Big Sea|great big sea band
+April Wine|april wine band
+Godspeed You! Black Emperor|godspeed you black emperor
+Japandroids|japandroids band
+Tokyo Police Club|tokyo police club band
+Death from Above 1979|death from above
+Cold Chisel|cold chisel band
+Powderfinger|powderfinger band
+The Living End|living end
+Hoodoo Gurus|hoodoo gurus band
+The Veronicas|veronicas
+Ladysmith Black Mambazo|ladysmith black mambazo choir
+Sauti Sol|sauti sol band
+P-Square|p square|psquare
+Mafikizolo|mafikizolo band
+Freshlyground|freshly ground
+Tinariwen|tinariwen band
+Osibisa|osibisa band
+Indian Ocean|indian ocean band
+Euphoria|euphoria band
+Shankar-Ehsaan-Loy|shankar ehsaan loy
+# ---- reggae, ska and island sounds
+Bob Marley and the Wailers|the wailers|bob marley & the wailers
+Toots and the Maytals|toots & the maytals
+Steel Pulse|steel pulse band
+Third World|third world band
+Black Uhuru|black uhuru band
+Inner Circle|inner circle band
+Aswad|aswad band
+Culture|culture band
+The Skatalites|skatalites
+Rebelution|rebelution band
+SOJA|soja band
+Stick Figure|stick figure band
+Slightly Stoopid|slightly stupid
+Dirty Heads|the dirty heads
+Reel Big Fish|reel big fish band
+Less Than Jake|less than jake band
+The Mighty Mighty Bosstones|mighty mighty bosstones
+Streetlight Manifesto|streetlight manifesto band
+Save Ferris|save ferris band
+Goldfinger|goldfinger band
+# ---- country groups
+Rascal Flatts|rascal flats
+Lady A|lady antebellum
+Zac Brown Band|zach brown band|zbb
+Little Big Town|little big town band
+The Chicks|dixie chicks|the dixie chicks
+Alabama|alabama band
+The Oak Ridge Boys|oak ridge boys
+Brooks and Dunn|brooks & dunn
+Sugarland|sugarland band
+Old Dominion|old dominion band
+Lonestar|lone star band
+Diamond Rio|diamond rio band
+The Band Perry|band perry
+Midland|midland band
+Brothers Osborne|brothers osborne band
+The Judds|judds
+The Carter Family|carter family
+The Statler Brothers|statler brothers
+Big and Rich|big & rich
+Montgomery Gentry|montgomery gentry band
+Restless Heart|restless heart band
+Shenandoah|shenandoah band
+Turnpike Troubadours|turnpike troubadours band
+Alison Krauss and Union Station|union station band
+The Highwomen|highwomen
+Maddie and Tae|maddie & tae
+# ---- hip hop groups
+A Tribe Called Quest|tribe called quest|atcq
+De La Soul|de la soul band
+Bone Thugs-n-Harmony|bone thugs n harmony|bone thugs
+Cypress Hill|cypress hill band
+Naughty by Nature|naughty by nature band
+Kris Kross|kris kross band
+Arrested Development|arrested development band
+Digable Planets|digable planets band
+Mobb Deep|mobb deep band
+Gang Starr|gangstarr
+EPMD|epmd band
+Eric B. and Rakim|eric b & rakim
+DJ Jazzy Jeff and the Fresh Prince|dj jazzy jeff & the fresh prince
+The Sugarhill Gang|sugarhill gang
+Grandmaster Flash and the Furious Five|the furious five
+Kid 'n Play|kid n play
+Heavy D and the Boyz|heavy d & the boyz
+Clipse|clipse band
+Run the Jewels|rtj
+G-Unit|g unit
+D12|d 12
+Three 6 Mafia|three six mafia|three 6 mafia band
+UGK|ugk band
+8Ball and MJG|8ball & mjg
+Goodie Mob|goodie mob band
+Odd Future|ofwgkta
+Brockhampton|brockhampton band
+Rae Sremmurd|rae sremmurd band
+City Girls|city girls band
+Black Star|blackstar band
+Slum Village|slum village band
+Jurassic 5|jurassic five
+The Pharcyde|pharcyde
+Geto Boys|geto boys band
+Mindless Behavior|mindless behaviour
+# ---- jazz, a cappella, choirs, orchestras and church music
+Glenn Miller Orchestra|glenn miller band
+Count Basie Orchestra|count basie band
+Duke Ellington Orchestra|duke ellington band
+The Dave Brubeck Quartet|dave brubeck quartet
+Modern Jazz Quartet|modern jazz quartet band
+Weather Report|weather report band
+Snarky Puppy|snarky puppy band
+Preservation Hall Jazz Band|preservation hall
+Return to Forever|return to forever band
+Mahavishnu Orchestra|mahavishnu
+The Manhattan Transfer|manhattan transfer
+Take 6|take six
+Home Free|home free band
+Straight No Chaser|straight no chaser band
+The Piano Guys|piano guys
+2Cellos|2 cellos|two cellos
+The Tenors|the tenors band
+The Three Tenors|three tenors
+Vienna Boys' Choir|vienna boys choir
+The Tabernacle Choir|mormon tabernacle choir|tabernacle choir at temple square
+Kronos Quartet|kronos quartet band
+Mannheim Steamroller|mannheim steamroller band
+Trans-Siberian Orchestra|tso|trans siberian orchestra
+Boston Pops|boston pops orchestra
+New York Philharmonic|ny philharmonic
+London Symphony Orchestra|lso
+Vienna Philharmonic|vienna philharmonic orchestra
+Berlin Philharmonic|berliner philharmoniker
+Hillsong United|hillsong
+Elevation Worship|elevation worship band
+Bethel Music|bethel music band
+Maverick City Music|maverick city
+Casting Crowns|casting crowns band
+MercyMe|mercy me
+Newsboys|the newsboys
+Jars of Clay|jars of clay band
+DC Talk|dc talk band
+Switchfoot|switchfoot band
+Relient K|relient k band
+For King and Country|for king & country
+Third Day|third day band
+Big Daddy Weave|big daddy weave band
+Sidewalk Prophets|sidewalk prophets band
+Tenth Avenue North|tenth avenue north band
+Rend Collective|rend collective band
+Jesus Culture|jesus culture band
+Planetshakers|planetshakers band
+The Clark Sisters|clark sisters
+Mary Mary|mary mary band
+The Winans|winans
+Sounds of Blackness|sounds of blackness choir
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# The solo project of a man convicted of murder: not something to offer on a school site.
+Burzum
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+akihabara48|AKB48

@@ -1,22 +1,93 @@
 prompt: 101 | Name an animal that starts with W
-# List "allanimals", filter ^w. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^w. A line must pass the filter as it is written ("wild boar", "water buffalo").
+# This prompt's own lines come before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Wolf and whale are nearly everyone's W, then the zoo's walrus and wombat and the garden's worm and wasp.
+wolf
+whale
+walrus
+--- 3
+worm
+wombat
+woodpecker
+wasp
+warthog
+weasel
+wallaby
+--- 10
+wildebeest
+wolverine
+whale shark
+wild boar
+white tiger
+water buffalo
+woodchuck
+wren
+wolf spider
+white rhino
+woodlouse
+whippet
+weimaraner
+walleye
+white shark
+wild turkey
+wildcat
+woolly mammoth
+white lion
+wood duck
+--- 30
+west highland terrier
+water moccasin
+weevil
+wallaroo
+wapiti
+water snake
+wood frog
+woodcock
+wood pigeon
+wagtail
+warbler
+weaver
+white stork
+whooping crane
+wels catfish
+wolffish
+whiting
+wahoo
+wrasse
+water strider
+walking stick
+whitefish
+white tailed deer
+western lowland gorilla
+whooper swan
+wood mouse
+water vole
+water monitor
+wedge tailed eagle
+wobbegong
+wolf eel
+waterbuck
+whelk
+weta
+waxwing
+whippoorwill
+water bear
+wild dog
+wild horse
+witchetty grub
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The bird that rides its "spoon" of a beak through the papyrus, the knobbly giant cricket of New Zealand, the
+# dolphin-like wild cousin of whale and false killer, the Asian bird that walls its mate in a tree, the deep red
+# rare wolf of Ethiopia, the pygmy possum-sized wallaby, the little rat-kangaroo, and the bird that can turn its
+# head almost all the way round.
+whale headed stork
+wryneck
+wisent
+wallcreeper
+woylie
+woma
+whydah
+wattlebird

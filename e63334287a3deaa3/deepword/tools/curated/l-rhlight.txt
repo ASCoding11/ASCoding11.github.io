@@ -174,12 +174,9 @@ carmelite
 levite
 bipartite
 # ---- added on resume
-traffic light
 mosquito bite
 bug bite
 dog bite
-pillow fight
-food fight
 water fight
 sleep tight
 late night
@@ -187,10 +184,7 @@ last night
 fly by night
 first sight
 lily white
-Snow White
-egg white
 box kite
-space flight
 test flight
 Shiite
 Vegemite

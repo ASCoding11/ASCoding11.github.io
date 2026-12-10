@@ -26,12 +26,12 @@ dominica
 martinique
 guadeloupe
 st croix
-st martin
+saint martin
 grand cayman
 tobago
 st kitts
 cozumel
-st john
+saint john
 bonaire
 nevis
 montserrat
@@ -69,12 +69,12 @@ isla de mona
 [add]
 st thomas
 st croix
-st martin
+saint martin
 grand cayman
 tobago
 st kitts
 cozumel
-st john
+saint john
 bonaire
 nevis
 montserrat
@@ -101,9 +101,5 @@ isla de mona
 [drop]
 # Bermuda is out in the Atlantic, about 1,500 km north of the Caribbean.
 bermuda
-# Came in with the data but are not Caribbean islands: the Isle of Man is in the Irish Sea, New Caledonia in the
-# Pacific, Peter I Island off Antarctica, and "Caribbean" is the sea itself.
-isle of man
-new caledonia
-peter i island
-caribbean
+# The data's region tags also let in the Isle of Man, New Caledonia, Peter I Island and "Caribbean" (the sea).
+# They come through the bank's own tag list, not this filter, so a [drop] here cannot reach them: see the report.

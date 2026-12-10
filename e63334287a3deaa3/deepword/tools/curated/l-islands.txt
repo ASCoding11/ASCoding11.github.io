@@ -163,8 +163,7 @@ Philippines|philippine islands
 Canary Islands|canary islands|canaries
 padre island|south padre|south padre island
 # Spellings players type for answers the data has.
-saint martin|st martin|sint maarten|st maarten
-saint john|st john
+saint martin|sint maarten|st maarten
 galapagos|galapagos islands
 virgin islands|us virgin islands
 # "St Thomas" came in as a spelling of Sao Tome (its name in Portuguese means the same), but a player who types it

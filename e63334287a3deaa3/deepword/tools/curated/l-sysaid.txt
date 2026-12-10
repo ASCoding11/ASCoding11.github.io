@@ -1,0 +1,458 @@
+list: sysaid
+# Curated answers for the list "sysaid" (bank file l-sysaid.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   227 | Name a word that means SAID
+# Then: node tools/curate.js check sysaid
+# The question is in the past tense, so the answers are shown that way (told, replied), and the base word and its
+# other forms (tell, tells, telling) are spellings of the same answer. Every way of saying something counts, the
+# dialogue words a story uses ("she sighed"), and "said" as in the said person (aforementioned).
+
+[said]
+# What a class writes first: told, spoke, stated, then the loud and quiet ones, then the question-and-answer ones.
+told
+spoke
+stated
+--- 3
+talked
+mentioned
+replied
+shouted
+whispered
+yelled
+exclaimed
+--- 10
+asked
+answered
+expressed
+explained
+announced
+declared
+screamed
+responded
+remarked
+mumbled
+muttered
+commented
+cried
+claimed
+added
+voiced
+called
+noted
+suggested
+uttered
+--- 30
+# Past here an answer scores 70: words everyone knows but few write first.
+insisted
+argued
+admitted
+laughed
+sighed
+complained
+whined
+snapped
+murmured
+stuttered
+stammered
+blurted
+gasped
+pleaded
+begged
+demanded
+ordered
+warned
+promised
+agreed
+questioned
+wondered
+joked
+boasted
+bragged
+confessed
+observed
+grumbled
+groaned
+moaned
+informed
+pointed out
+revealed
+reported
+communicated
+interrupted
+hollered
+shrieked
+roared
+growled
+barked
+hissed
+giggled
+sobbed
+whimpered
+chatted
+babbled
+repeated
+recalled
+aforementioned
+
+[lure]
+# The grown-up dialogue words that feel like a find and are on half the sheets.
+retorted
+quipped
+interjected
+inquired
+articulated
+proclaimed
+asserted
+conveyed
+
+[gem]
+# Real, fun to remember, and within reach of a few.
+quoth
+opined
+averred
+riposted
+expostulated
+harrumphed
+
+[add]
+# ---- the forms of the answers the list already has
+told|tell|tells|telling|told someone|told them
+asked|ask|asks|asking|asked a question
+replied|reply|replies|replying
+answered|answer|answers|answering
+shouted|shout|shouts|shouting|shouted out
+yelled|yell|yells|yelling|yelled out
+whispered|whisper|whispers|whispering
+exclaimed|exclaim|exclaims|exclaiming
+stated|state|states|stating
+remarked|remark|remarks|remarking
+mentioned|mention|mentions|mentioning
+explained|explain|explains|explaining
+cried|cry|cries|crying|cried out
+screamed|scream|screams|screaming|screamed out
+muttered|mutter|mutters|muttering
+mumbled|mumble|mumbles|mumbling
+added|add|adds|adding
+called|call|calls|calling|called out
+declared|declare|declares|declaring
+announced|announce|announces|announcing
+responded|respond|responds|responding
+commented|comment|comments|commenting
+noted|note|notes|noting
+spoke|speak|speaks|speaking|spoken|spoke up|spoke out|speak up|speak out
+suggested|suggest|suggests|suggesting
+insisted|insist|insists|insisting
+argued|argue|argues|arguing
+claimed|claim|claims|claiming
+admitted|admit|admits|admitting
+observed|observe|observes|observing
+uttered|utter|utters|uttering
+voiced|voice|voices|voicing
+confessed|confess|confesses|confessing
+boasted|boast|boasts|boasting
+bragged|brag|brags|bragging
+joked|joke|jokes|joking
+laughed|laugh|laughs|laughing
+giggled|giggle|giggles|giggling
+sighed|sigh|sighs|sighing
+groaned|groan|groans|groaning
+moaned|moan|moans|moaning
+grumbled|grumble|grumbles|grumbling
+complained|complain|complains|complaining
+whined|whine|whines|whining
+snapped|snap|snaps|snapping
+growled|growl|growls|growling
+barked|bark|barks|barking
+hissed|hiss|hisses|hissing
+roared|roar|roars|roaring
+bellowed|bellow|bellows|bellowing
+stammered|stammer|stammers|stammering
+stuttered|stutter|stutters|stuttering
+blurted|blurt|blurts|blurting|blurted out|blurt out
+gasped|gasp|gasps|gasping
+sobbed|sob|sobs|sobbing
+pleaded|plead|pleads|pleading|pled
+begged|beg|begs|begging
+demanded|demand|demands|demanding
+ordered|order|orders|ordering
+warned|warn|warns|warning
+promised|promise|promises|promising
+agreed|agree|agrees|agreeing
+chirped|chirp|chirps|chirping
+murmured|murmur|murmurs|murmuring
+# ---- plain ways to say it
+Talked|talk|talks|talking|talked about
+Expressed|express|expresses|expressing
+Communicated|communicate|communicates|communicating
+Conveyed|convey|conveys|conveying
+Articulated|articulate|articulates|articulating
+Verbalized|verbalize|verbalizes|verbalizing|verbalised|verbalise
+Vocalized|vocalize|vocalizes|vocalizing|vocalised|vocalise
+Pronounced|pronounce|pronounces|pronouncing
+Related|relate|relates|relating
+Recounted|recount|recounts|recounting
+Narrated|narrate|narrates|narrating
+Described|describe|describes|describing
+Reported|report|reports|reporting
+Informed|inform|informs|informing
+Notified|notify|notifies|notifying
+Revealed|reveal|reveals|revealing
+Disclosed|disclose|discloses|disclosing
+Divulged|divulge|divulges|divulging
+Let slip|lets slip|leting slip|let it slip
+Confided|confide|confides|confiding
+Pointed out|point out|points out|pointing out
+Indicated|indicate|indicates|indicating
+Specified|specify|specifies|specifying
+Put|puts|puting|put it|phrased|phrase|worded|word
+Went on|go on|goes on|going on|goes on|going on|continued|continue|continues|continuing
+Resumed|resume|resumes|resuming
+Began|begin|begins|begining|begins|beginning|begun|started|start|starts|starting
+Concluded|conclude|concludes|concluding|finished|finish|finishes|finishing
+Repeated|repeat|repeats|repeating|said again|echoed|echo|echoes|echoing
+Reiterated|reiterate|reiterates|reiterating
+Recalled|recall|recalls|recalling|remembered|remember|remembers|remembering
+Reminded|remind|reminds|reminding
+Quoted|quote|quotes|quoting
+Recited|recite|recites|reciting
+Read out|reads out|reading out|read aloud|reads aloud|reading aloud
+# ---- claiming and declaring
+Asserted|assert|asserts|asserting
+Affirmed|affirm|affirms|affirming
+Maintained|maintain|maintains|maintaining
+Contended|contend|contends|contending
+Alleged|allege|alleges|alleging
+Professed|profess|professes|professing
+Proclaimed|proclaim|proclaims|proclaiming
+Averred|aver|avers|averring
+Avowed|avow|avows|avowing
+Attested|attest|attests|attesting
+Swore|swear|swears|swearing|sworn|vowed|vow|vows|vowing
+Pledged|pledge|pledges|pledging
+Assured|assure|assures|assuring
+Reassured|reassure|reassures|reassuring
+Guaranteed|guarantee|guarantees|guaranteeing
+Emphasized|emphasize|emphasizes|emphasizing|emphasised|emphasise|stressed|stress|stresses|stressing
+Underlined|underline|underlines|underlining|underscored|underscore
+Opined|opine|opines|opining
+Reckoned|reckon|reckons|reckoning
+Figured|figure|figures|figuring
+Guessed|guess|guesses|guessing
+Supposed|suppose|supposes|supposing
+Speculated|speculate|speculates|speculating
+Theorized|theorize|theorizes|theorizing|theorised|theorise
+Predicted|predict|predicts|predicting|forecast|forecasts|forecasting|prophesied|prophesy|prophesies
+Decreed|decree|decrees|decreeing
+Dictated|dictate|dictates|dictating
+Broadcast|broadcasts|broadcasting|broadcasted
+Quoth|quoths|quothing
+# ---- asking
+Inquired|inquire|inquires|inquiring|enquired|enquire|enquires|enquiring
+Queried|query|queries|querying
+Questioned|question|questions|questioning
+Wondered|wonder|wonders|wondering|wondered aloud
+Quizzed|quiz|quizes|quizzing
+Probed|probe|probes|probing
+Interrogated|interrogate|interrogates|interrogating
+Requested|request|requests|requesting
+Implored|implore|implores|imploring
+Entreated|entreat|entreats|entreating
+Besought|beseech|beseeches|beseeching|beseeched
+Petitioned|petition|petitions|petitioning
+Appealed|appeal|appeals|appealing
+Urged|urge|urges|urging
+Coaxed|coax|coaxes|coaxing
+Wheedled|wheedle|wheedles|wheedling
+Cajoled|cajole|cajoles|cajoling
+Prompted|prompt|prompts|prompting
+Challenged|challenge|challenges|challenging
+# ---- answering
+Retorted|retort|retorts|retorting
+Quipped|quip|quips|quipping
+Rejoined|rejoin|rejoins|rejoining
+Riposted|riposte|ripostes|riposting
+Countered|counter|counters|countering
+Rebutted|rebut|rebuts|rebutting
+Refuted|refute|refutes|refuting
+Contradicted|contradict|contradicts|contradicting
+Objected|object|objects|objecting
+Protested|protest|protests|protesting
+Disagreed|disagree|disagrees|disagreeing
+Shot back|shoot back|shoots back|shooting back|fired back|fire back|fires back|firing back
+Came back|come back|comes back|coming back|came back with
+Snapped back|snap back|snaps back|snaping back|snaps back|snapping back
+Talked back|talk back|talks back|talking back|answered back|answer back|backchatted|sassed|sass
+Acknowledged|acknowledge|acknowledges|acknowledging
+Conceded|concede|concedes|conceding
+Allowed|allow|allows|allowing
+Assented|assent|assents|assenting
+Consented|consent|consents|consenting
+Concurred|concur|concurs|concurring
+Confirmed|confirm|confirms|confirming
+Verified|verify|verifies|verifying
+# ---- butting in
+Interrupted|interrupt|interrupts|interrupting
+Interjected|interject|interjects|interjecting
+Interposed|interpose|interposes|interposing
+Chimed in|chime in|chimes in|chiming in
+Piped up|pipe up|pipes up|piping up|piped|pipe|pipes|piping
+Put in|puts in|puting in
+Broke in|break in|breaks in|breaking in|broken in
+Cut in|cuts in|cuting in
+Ventured|venture|ventures|venturing
+Offered|offer|offers|offering
+Proposed|propose|proposes|proposing
+Advised|advise|advises|advising
+Recommended|recommend|recommends|recommending
+Counselled|counsel|counsels|counseling|counseled
+Cautioned|caution|cautions|cautioning
+Threatened|threaten|threatens|threatening
+Instructed|instruct|instructs|instructing
+Directed|direct|directs|directing
+Commanded|command|commands|commanding
+Bade|bid|bids|biding|bids|bidding|bidden
+# ---- telling off and teasing
+Scolded|scold|scolds|scolding
+Chided|chide|chides|chiding
+Reprimanded|reprimand|reprimands|reprimanding
+Rebuked|rebuke|rebukes|rebuking
+Lectured|lecture|lectures|lecturing
+Nagged|nag|nags|nagging
+Criticized|criticize|criticizes|criticizing|criticised|criticise
+Mocked|mock|mocks|mocking
+Teased|tease|teases|teasing
+Taunted|taunt|taunts|taunting
+Jeered|jeer|jeers|jeering
+Sneered|sneer|sneers|sneering
+Scoffed|scoff|scoffs|scoffing
+Snorted|snort|snorts|snorting
+Sniffed|sniff|sniffs|sniffing
+Huffed|huff|huffs|huffing
+Harrumphed|harrumph|harrumphs|harrumphing
+Tutted|tut|tuts|tutting
+Grunted|grunt|grunts|grunting
+Snarled|snarl|snarls|snarling
+Spat|spit|spits|spiting|spitted
+Seethed|seethe|seethes|seething
+Fumed|fume|fumes|fuming
+Raged|rage|rages|raging
+Ranted|rant|rants|ranting
+Raved|rave|raves|raving
+Fulminated|fulminate|fulminates|fulminating
+Expostulated|expostulate|expostulates|expostulating
+Remonstrated|remonstrate|remonstrates|remonstrating
+# ---- loud
+Hollered|holler|hollers|hollering
+Bawled|bawl|bawls|bawling
+Boomed|boom|booms|booming
+Thundered|thunder|thunders|thundering
+Blared|blare|blares|blaring
+Shrieked|shriek|shrieks|shrieking
+Screeched|screech|screeches|screeching
+Squealed|squeal|squeals|squealing
+Squeaked|squeak|squeaks|squeaking
+Squawked|squawk|squawks|squawking
+Yelped|yelp|yelps|yelping
+Howled|howl|howls|howling
+Wailed|wail|wails|wailing
+Hooted|hoot|hoots|hooting
+Whooped|whoop|whoops|whooping
+Cheered|cheer|cheers|cheering
+Crowed|crow|crows|crowing
+Gloated|gloat|gloats|gloating
+Sang out|sing out|sings out|singing out|sang|sing|sings|singing|sung
+# ---- quiet
+Breathed|breathe|breathes|breathing
+Mouthed|mouth|mouths|mouthing
+Purred|purr|purrs|purring
+Cooed|coo|cooes|cooing
+Crooned|croon|croons|crooning
+Hummed|hum|hums|humming
+Trilled|trill|trills|trilling
+Warbled|warble|warbles|warbling
+Intoned|intone|intones|intoning
+Chanted|chant|chants|chanting
+Droned|drone|drones|droning
+Drawled|drawl|drawls|drawling
+Lisped|lisp|lisps|lisping
+Slurred|slur|slurs|slurring
+Croaked|croak|croaks|croaking
+Rasped|rasp|rasps|rasping
+Wheezed|wheeze|wheezes|wheezing
+# ---- with feeling
+Chuckled|chuckle|chuckles|chuckling
+Chortled|chortle|chortles|chortling
+Guffawed|guffaw|guffaws|guffawing
+Cackled|cackle|cackles|cackling
+Tittered|titter|titters|tittering
+Sniggered|snigger|sniggers|sniggering|snickered|snicker|snickers|snickering
+Gushed|gush|gushes|gushing
+Enthused|enthuse|enthuses|enthusing
+Exulted|exult|exults|exulting
+Rejoiced|rejoice|rejoices|rejoicing
+Praised|praise|praises|praising
+Complimented|compliment|compliments|complimenting
+Congratulated|congratulate|congratulates|congratulating
+Thanked|thank|thanks|thanking
+Greeted|greet|greets|greeting
+Welcomed|welcome|welcomes|welcoming
+Hailed|hail|hails|hailing
+Apologized|apologize|apologizes|apologizing|apologised|apologise
+Lamented|lament|laments|lamenting
+Wept|weep|weeps|weeping
+Sniffled|sniffle|sniffles|sniffling
+Snivelled|snivel|snivels|sniveling|sniveled
+Blubbered|blubber|blubbers|blubbering
+Whimpered|whimper|whimpers|whimpering
+Whinged|whinge|whinges|whinging|whingeing
+Griped|gripe|gripes|griping
+Groused|grouse|grouses|grousing
+Grouched|grouch|grouches|grouching
+Carped|carp|carps|carping
+Bleated|bleat|bleats|bleating
+Bickered|bicker|bickers|bickering
+Fretted|fret|frets|fretting
+Faltered|falter|falters|faltering
+Hesitated|hesitate|hesitates|hesitating
+Spluttered|splutter|splutters|spluttering|sputtered|sputter|sputters|sputtering
+Burst out|bursts out|bursting out
+# ---- chatting
+Chatted|chat|chats|chatting
+Chattered|chatter|chatters|chattering
+Conversed|converse|converses|conversing
+Babbled|babble|babbles|babbling
+Blabbed|blab|blabs|blabbing
+Prattled|prattle|prattles|prattling
+Rambled|ramble|rambles|rambling
+Gabbled|gabble|gabbles|gabbling
+Jabbered|jabber|jabbers|jabbering
+Gibbered|gibber|gibbers|gibbering
+Burbled|burble|burbles|burbling
+Rabbited on|rabbit on|rabbits on|rabbiting on
+Rattled on|rattle on|rattles on|rattling on
+Gossiped|gossip|gossips|gossiping
+Nattered|natter|natters|nattering
+Yakked|yak|yaks|yaking|yakked|yacked|yacking
+Gabbed|gab|gabs|gabbing
+Mused|muse|muses|musing
+Pondered|ponder|ponders|pondering
+Reflected|reflect|reflects|reflecting
+Thought aloud|think aloud|thinks aloud|thinking aloud|thought out loud|thinking out loud|think out loud
+Hinted|hint|hints|hinting
+Implied|imply|implies|implying
+Insinuated|insinuate|insinuates|insinuating
+Intimated|intimate|intimates|intimating
+Alluded|allude|alludes|alluding
+Clarified|clarify|clarifies|clarifying
+Elaborated|elaborate|elaborates|elaborating
+Expounded|expound|expounds|expounding
+Highlighted|highlight|highlights|highlighting
+Summarized|summarize|summarizes|summarizing|summarised|summarise
+# ---- said, the adjective: the said person
+Aforementioned|afore mentioned|aforementioned person
+Aforesaid|afore said
+Above mentioned|abovementioned|above named|abovenamed
+Previously mentioned|mentioned before|mentioned above
+Foregoing
+Referred to|referred
+Cited|cite|cites|citing

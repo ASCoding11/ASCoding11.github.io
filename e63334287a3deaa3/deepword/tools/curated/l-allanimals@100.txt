@@ -1,22 +1,83 @@
 prompt: 100 | Name an animal that starts with T
-# List "allanimals", filter ^t. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^t. A line must pass the filter as it is written ("tomcat", which the list keeps as a
+# spelling of cat). This prompt's own lines come before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Tiger is almost everyone's T. Then the turtle and the turkey, and the rest of the zoo and the pond.
+tiger
+turtle
+turkey
+--- 3
+toucan
+tortoise
+tarantula
+toad
+tuna
+tapir
+tasmanian devil
+--- 10
+trout
+tadpole
+termite
+t rex
+tick
+tree frog
+tiger shark
+triceratops
+tern
+thrush
+tamarin
+tarsier
+tilapia
+tuatara
+tomcat
+tree kangaroo
+thoroughbred
+terrier
+thorny devil
+tsetse fly
+--- 30
+thylacine
+titanoboa
+tigon
+taipan
+tiger snake
+tegu
+tokay gecko
+tawny owl
+tawny frogmouth
+turkey vulture
+three toed sloth
+two toed sloth
+tiger beetle
+tiger moth
+trapdoor spider
+timber wolf
+thomsons gazelle
+tortoiseshell butterfly
+tit
+turtle dove
+turbot
+terrapin
+triggerfish
+tang
+tench
+tropicbird
+tree snake
+tree sparrow
+tufted puffin
+tufted duck
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The tree anteater with a dark vest, the shaggy goat-antelope of the eastern Himalayas, the wild mountain goat
+# of the same hills, the spotted cat-sized marsupial hunter, the shy South American ground bird with glossy eggs,
+# the New Zealand bird that came back from "extinct", the tiny eight-legged water bear, and the African forest
+# bird with crimson wings.
+tamandua
+takin
+tahr
+tiger quoll
+tinamou
+takahe
+tardigrade
+turaco

@@ -1,30 +1,199 @@
 list: ab_taylorswift
-# Curated answers for the list "ab_taylorswift" (bank file l-ab_taylorswift.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "ab_taylorswift" (bank file l-ab_taylorswift.js), in our own words. How this file
+# works is at the top of tools/curate.js. Prompts that use the list:
 #   850 | Name a Taylor Swift song
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_taylorswift prints them).
+# Song titles only. Her own albums from the 2006 debut to The Life of a Showgirl (2025) with the vault tracks, the
+# 2026 releases (the Toy Story 5 song in June and the four new tracks on the Showgirl expanded edition in September),
+# soundtrack and holiday songs, and duets she is named on. Checked December 2026. Titles not safe for school are
+# left out on purpose.
 # Then: node tools/curate.js check ab_taylorswift
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The huge singles first, then the hits from each era, then the songs fans and casual listeners both know.
+shake it off
+love story
+anti-hero
+--- 3
+blank space
+you belong with me
+cruel summer
+style
+we are never ever getting back together
+bad blood
+the fate of ophelia
+--- 10
+all too well
+look what you made me do
+wildest dreams
+i knew you were trouble
+22
+lover
+cardigan
+karma
+fortnight
+delicate
+willow
+enchanted
+red
+mine
+me!
+the man
+you need to calm down
+getaway car
+lavender haze
+august
+--- 30
+our song
+teardrops on my guitar
+fifteen
+fearless
+back to december
+opalite
+# Past here an answer scores 70.
+mean
+exile
+champagne problems
+betty
+midnight rain
+bejeweled
+is it over now?
+out of the woods
+welcome to new york
+paper rings
+dress
+end game
+ready for it?
+white horse
+picture to burn
+speak now
+dear john
+long live
+begin again
+everything has changed
+safe & sound
+new romantics
+i did something bad
+cornelia street
+daylight
+the 1
+mirrorball
+seven
+my tears ricochet
+invisible string
+maroon
+snow on the beach
+mastermind
+down bad
+so long, london
+but daddy i love him
+father figure
+elizabeth taylor
+the life of a showgirl
+gorgeous
+death by a thousand cuts
+tolerate it
+gold rush
+patient zero
+wood
+actually romantic
+eldest daughter
+ruin the friendship
+cancelled!
+wi$h li$t
+honey
+clean
+this love
+wonderland
+sparks fly
+you're on your own, kid
+would've, could've, should've
+the tortured poets department
+question...
+hoax
+i can do it with a broken heart
+florida!!!
+loml
+i can fix him (no really i can)
+should've said no
+state of grace
+evermore
+ivy
+mad woman
+illicit affairs
+this is me trying
+tis the damn season
+no body, no crime
+the great war
+i bet you think about me
+london boy
+miss americana & the heartbreak prince
+i think he knows
+you're losing me
+i knew it, i knew you
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "real fan" picks lots of people reach for.
+tim mcgraw
+marjorie
+the last great american dynasty
+clara bow
+the archer
+new year's day
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real songs a few fans will know, from soundtracks, holiday records and the early years.
+christmas tree farm
+only the young
+carolina
+beautiful ghosts
+sweeter than fiction
+mary's song
+eyes open
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# ---- spellings
+all too well|all too well 10 minute version|all too well ten minute version|atw10
+we are never ever getting back together|we are never getting back together|wanegbt|never ever getting back together
+look what you made me do|lwymmd
+anti-hero|antihero|anti hero
+the 1|the one
+22|twenty two
+you need to calm down|ynctd|you need to calm down taylor
+wi$h li$t|wish list|wishlist
+cancelled!|canceled|cancelled
+the fate of ophelia|fate of ophelia|ophelia taylor swift
+tis the damn season|its the damn season
+teardrops on my guitar|teardrops on my guitar taylor|teardrops
+# ---- songs the list was missing, by album
+I'm Only Me When I'm with You|im only me when im with you
+Christmases When You Were Mine|christmases when you were mine
+Christmas Must Be Something More|christmas must be something more
+Tell Me Why|tell me why taylor swift
+You're Not Sorry|youre not sorry
+The Best Day|best day
+We Were Happy|we were happy
+That's When|thats when
+Don't You|dont you taylor swift
+Bye Bye Baby|bye bye baby taylor swift
+Superman|superman taylor swift
+I Almost Do|i almost do
+The Moment I Knew|the moment i knew
+Ronan|ronan taylor swift
+Forever Winter|forever winter
+Run|run taylor swift
+You Are in Love|you are in love
+This Is Why We Can't Have Nice Things|this is why we cant have nice things
+The Archer|the archer taylor swift
+The Lakes|the lakes
+Right Where You Left Me|right where you left me
+It's Time to Go|its time to go
+imgonnagetyouback|im gonna get you back
+Carolina|carolina taylor swift
+I Don't Wanna Live Forever|i dont wanna live forever
+I Knew It, I Knew You|i knew it i knew you
+Patient Zero|patient zero
+Babylon|babylon taylor swift
+Cleveland!|cleveland taylor swift
+Pink Clouding|pink clouding

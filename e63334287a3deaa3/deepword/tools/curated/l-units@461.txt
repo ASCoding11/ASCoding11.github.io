@@ -1,0 +1,114 @@
+prompt: 461 | Name a unit named after a person
+# List "units", filter: a hand-written list of 23 SI-style units, plus some 90 data units already tagged as named
+# after people (Planck units, Dalton, Gauss, Curie, Smoot ...). Mach, Rankine, Scoville and Fermi are let in below.
+# The filter passes none of the data's person-named units, so every real one is let in under [add].
+
+[said]
+# Most said first: the thermometer and the science-class electricity units.
+celsius
+fahrenheit
+watt
+--- 3
+kelvin
+volt
+newton
+amp
+joule
+ohm
+hertz
+--- 10
+decibel
+pascal
+tesla
+coulomb
+mach
+farad
+henry
+sievert
+becquerel
+gray
+weber
+siemens
+angstrom
+torr
+
+[lure]
+
+[deep]
+
+[gem]
+# Real ones a few players will know: the MIT student's body length, the atom-mass unit named
+# after John Dalton, the radiation units named after Marie Curie and Wilhelm Roentgen, Galileo's unit of
+# acceleration, and the magnet unit named after Gauss.
+smoot
+dalton
+curie
+roentgen
+gal
+gauss
+rankine
+
+[add]
+# Named after a person, and let in by hand: each checked against who it honours.
+mach
+rankine
+scoville heat unit
+fermi
+rutherford
+smoot
+dalton
+curie
+roentgen
+gal
+gauss
+stokes
+poise
+bel
+kayser
+darcy
+debye
+baud
+shannon
+hartley
+maxwell
+gilbert
+oersted
+darwin
+franklin
+einstein
+centimorgan
+reaumur scale
+dobson unit
+erlang
+neper
+jansky
+sverdrup
+langley
+eotvos
+faraday
+svedberg
+biot
+savart
+lambert
+fresnel
+rayleigh
+rydberg
+hartree
+planck length
+planck time
+planck mass
+planck temperature
+troland
+brix
+amagat
+abampere
+abcoulomb
+abohm
+poiseuille
+hubble length
+bohr radius
+didot point
+baume scale
+centipoise
+centistokes
+megapascal

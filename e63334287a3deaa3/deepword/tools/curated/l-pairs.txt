@@ -2,29 +2,598 @@ list: pairs
 # Curated answers for the list "pairs" (bank file l-pairs.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   637 | Name something that comes in pairs
-# One answer per line, in any spelling the list accepts (node tools/curate.js show pairs prints them).
+# What counts: a thing we wear, use, sell or are born with two of, or that we call "a pair of" even when it is one
+# object (scissors, jeans). By sub-group: the body, animal parts, shoes, clothes and what goes on hands, feet and
+# ears, eyewear, tools, sports kit, instruments, the car and the bike, the house, food sold two at a time, people
+# and animals that go two by two, and the paired ideas of science, writing and games.
 # Then: node tools/curate.js check pairs
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class says first: the feet, then the face, then what you wear.
+shoes
+socks
+eyes
+--- 3
+gloves
+earrings
+ears
+hands
+twins
+feet
+chopsticks
+--- 10
+glasses
+trousers
+boots
+legs
+arms
+scissors
+lungs
+jeans
+sunglasses
+mittens
+kidneys
+shorts
+dice
+wings
+headphones
+flip flops
+sandals
+trainers
+skates
+slippers
+--- 30
+# Past here an answer scores 70: real pairs, but not the first ones anyone names.
+skis
+eyebrows
+knees
+contact lenses
+goggles
+binoculars
+elbows
+shoulders
+cymbals
+drumsticks
+pyjamas
+leggings
+tights
+shoelaces
+lips
+cheeks
+nostrils
+thumbs
+hips
+ankles
+wrists
+heels
+crutches
+handcuffs
+pedals
+eyelids
+oars
+cufflinks
+tongs
+pliers
+tweezers
+walkie talkies
+speakers
+headlights
+knitting needles
+curtains
+stilts
+horns
+antlers
+tusks
+boxing gloves
+knee pads
+shin pads
+wellies
+high heels
+cleats
+ice skates
+pillowcases
+earmuffs
+hearing aids
+underpants
+overalls
+fins
+claws
+flippers
+eyelashes
+shins
+thighs
+calves
+palms
+fangs
+pincers
+antennae
+braces
+suspenders
+dungarees
+knickers
+handlebars
+wipers
+wing mirrors
+stirrups
+reins
+bunk beds
+goalposts
+loafers
+clogs
+ballet shoes
+football boots
+snowshoes
+armbands
+water wings
+elbow pads
+maracas
+castanets
+bongos
+jump leads
+rails
+train tracks
+swing doors
+salt and pepper
+bookends
+pants and socks
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+lovebirds
+swans
+doves
+Noah's ark animals
+Yin and yang
+Quotation marks
+Chromosomes
+Couple
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real pairs a few players will spot, and grin at.
+Twix
+Pop tarts
+Cherries
+Knights in chess
+Tonsils
+Spurs
+Parentheses
+Vocal cords
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+shoes|pair of shoes|shoes pair
+socks|pair of socks|socking|sox
+eyes|pair of eyes|eyeballs|eyeball
+gloves|pair of gloves|winter gloves|leather gloves
+earrings|pair of earrings|studs|ear studs|stud earrings|hoop earrings|hoops|ear rings
+ears|pair of ears
+hands|pair of hands
+twins|twin brothers|twin sisters|identical twins|set of twins|pair of twins
+feet|pair of feet
+chopsticks|pair of chopsticks|chop sticks
+glasses|pair of glasses|eyeglasses|reading glasses|specs|bifocals
+trousers|pair of trousers|pair of pants|slacks|chinos|khakis|sweatpants|joggers|tracksuit bottoms|trackies|cargo pants|dress pants
+boots|pair of boots|cowboy boots|hiking boots|snow boots|winter boots
+legs|pair of legs
+arms|pair of arms
+scissors|pair of scissors|sissors|scisors
+lungs|pair of lungs
+jeans|pair of jeans|denims|blue jeans
+sunglasses|pair of sunglasses|sun glasses|sunnies
+mittens|pair of mittens|mitts
+kidneys|pair of kidneys
+shorts|pair of shorts|board shorts|bike shorts|cycling shorts|swim shorts|swim trunks|trunks
+dice|pair of dice|dices
+wings|pair of wings|bird wings|angel wings|butterfly wings
+headphones|pair of headphones|head phones|earphones
+flip flops|pair of flip flops|thongs|jandals
+sandals|pair of sandals|slides
+trainers|pair of trainers|runners|running shoes|tennis shoes|kicks
+skates|pair of skates|skate
+slippers|pair of slippers|house shoes
+skis|pair of skis
+eyebrows|brows|eye brows
+contact lenses|contact lens|contact lense
+goggles|pair of goggles|swimming goggles|swim goggles|ski goggles|safety goggles
+binoculars|pair of binoculars|field glasses|binocs
+cymbals|crash cymbals|pair of cymbals|hi hat|hi hats|hihat
+drumsticks|pair of drumsticks|drum sticks
+pyjamas|pair of pyjamas|pjs|pajama|pyjama
+leggings|pair of leggings|yoga pants
+tights|pair of tights|pantyhose|stockings|stocking|nylons
+shoelaces|pair of laces|shoe strings|shoestrings|bootlaces
+handcuffs|pair of handcuffs|hand cuffs|manacles|shackles
+pedals|bike pedals|bicycle pedals
+oars|pair of oars|rowing oars
+cufflinks|cuff links|cuff link
+tongs|pair of tongs|salad tongs|kitchen tongs|bbq tongs|ice tongs
+pliers|pair of pliers|needle nose pliers
+tweezers|pair of tweezers|tweezer
+walkie talkies|walkie talkie set|two way radios|two way radio
+speakers|pair of speakers|stereo speakers|bookshelf speakers
+headlights|headlight|head lights|headlamps|car headlights|car lights
+knitting needles|knitting needle
+curtains|pair of curtains|drapes|curtain
+stilts|pair of stilts|stilt
+horns|horn
+antlers|antler|deer antlers
+tusks|tusk|elephant tusks
+boxing gloves|boxing glove
+knee pads|kneepads|knee pad
+shin pads|shin guards|shin guard|shinpads|shin pad
+wellies|wellington boots|rain boots|wellingtons|gumboots|gum boots|rubber boots
+high heels|heels shoes|stilettos|pumps
+cleats|football cleats|soccer cleats|boots for football
+ice skates|figure skates|hockey skates
+fins|swim fins|diving fins
+flippers|flipper
+claws|claw|crab claws|lobster claws
+pincers|pincer
+antennae|antennas|antenna|feelers|feeler
+braces|pair of braces
+suspenders|pair of suspenders
+dungarees|pair of dungarees
+knickers|pair of knickers
+handlebars|handlebar|handle bars
+wipers|windscreen wipers|windshield wipers|wiper blades
+wing mirrors|side mirrors|wing mirror|side mirror|car mirrors
+stirrups|stirrup
+goalposts|goal posts|goalpost|goals|soccer goals|football goals
+loafers|pair of loafers|penny loafers
+ballet shoes|ballet slippers|pointe shoes|ballet flats
+snowshoes|snow shoes|snowshoe
+armbands|arm bands|arm floaties|floaties
+water wings
+elbow pads|elbow pad
+maracas|maraca
+castanets|castanet
+bongos|bongo drums|bongo
+jump leads|jumper cables|booster cables|jump cables
+rails|railway lines|railroad tracks
+train tracks|train track
+swing doors|saloon doors|double doors|french doors|swinging doors
+salt and pepper|salt and pepper shakers|salt and pepper shaker|salt and pepper pots|salt and pepper mills|shakers|cruet set
+bookends|book ends
+bunk beds|bunkbeds|bunk bed|twin beds|twin bed
+lovebirds|love birds|lovebird
+swans|swan|mute swans
+doves|turtle doves|two turtle doves|dove
+eyelashes|eyelash|lashes|fake eyelashes|false eyelashes|false lashes
+eyelids|eyelid|eye lids
+underpants|briefs|boxers|boxer shorts|pair of underpants|undies
+overalls|pair of overalls
+reins|rein
+crutches|crutch|pair of crutches
+# ---- the body
+Collarbones|collarbone|collar bones|clavicles|clavicle
+Shoulder blades|shoulder blade|scapulas|scapulae
+Kneecaps|kneecap|knee caps
+Armpits|armpit|underarms
+Big toes|big toe
+Pinky fingers|little fingers|pinkies
+Temples|temple
+Eardrums|eardrum|ear drums
+Earlobes|earlobe|ear lobes
+Pupils|pupil
+Irises|iris
+Retinas|retina
+Tear ducts|tear duct|tear glands
+Tonsils|tonsil
+Vocal cords|vocal cord|vocal folds|vocal chords
+Adrenal glands|adrenal gland|adrenals
+Hemispheres of the brain|brain hemispheres|two halves of the brain|left and right brain|cerebral hemispheres
+Ribs|rib|rib cage|pairs of ribs
+Hip bones|hip bone|pelvic bones
+Femurs|femur|thigh bones|thigh bone
+Shin bones|shin bone|tibias|tibia
+Biceps|bicep
+Triceps|tricep
+Hamstrings|hamstring
+Quads|quadriceps|quad
+Achilles tendons|achilles tendon|achilles heels
+Soles of the feet|soles|sole
+Fingerprints of both thumbs|thumbprints|thumb prints
+Lobes of the lungs
+Jaws|upper and lower jaw|jaw bones
+Pigtails|pig tails|bunches|plaits|braids|french braids|pigtail
+Dimples|dimple
+Chromosomes|chromosome|23 pairs of chromosomes|pairs of chromosomes|sex chromosomes
+# ---- animal parts
+Gills|gill
+Hooves of a deer
+Eyestalks|eye stalks|eyestalk
+Mandibles|mandible|jaws of an ant
+Elytra|wing cases|beetle wing cases|elytron
+Horns of a bull|bull horns|bull's horns
+Rabbit ears|bunny ears
+Webbed feet|duck feet
+Tail feathers of a lyrebird|lyrebird tail
+Fins of a fish|pectoral fins|pectoral fin
+# ---- shoes and footwear
+Sneakers|sneaker|pair of sneakers
+Crocs|pair of crocs|croc
+Converse|pair of converse|chucks|converse shoes
+Vans|pair of vans
+Uggs|ugg boots|pair of uggs
+Doc Martens|docs|doc marten boots|dr martens|doc martens boots
+Moccasins|moccasin
+Espadrilles|espadrille
+Brogues|brogue
+Oxfords|oxford shoes
+Mules|mule shoes
+Wedges|wedge heels|wedge shoes
+Platform shoes|platforms
+Clog dancing shoes|wooden shoes|klompen|dutch clogs
+Tap shoes|tap shoe
+Hiking shoes|walking shoes|walking boots
+Dress shoes|smart shoes|school shoes|work shoes
+Rollerblades|inline skates|roller skates|rollerskates|rollerblade
+Roller shoes|heelys
+Ski boots|ski boot
+Football socks|soccer socks
+Shoe inserts|insoles|insole|orthotics|shoe insoles
+Shoe trees|shoe tree
+Spats|spat|gaiters|gaiter
+Leg warmers|legwarmers|leg warmer
+Knee socks|knee high socks|knee highs|tube socks|ankle socks|thigh highs
+Spurs|spur|cowboy spurs
+Horseshoes|horse shoes|horseshoe
+# ---- clothes and what goes on hands and ears
+Pants|pair of pants
+Sweatpants pair|tracksuit trousers
+Long johns|thermal underwear|thermals|long underwear
+Swim trunks pair|swimming trunks
+Bloomers|pantaloons
+Culottes|gauchos
+Jodhpurs|riding breeches|breeches|jodphurs
+Chaps|leather chaps|cowboy chaps
+Capris|capri pants|pedal pushers
+Cargo shorts|bermuda shorts|bermudas
+Boxing hand wraps|hand wraps
+Oven mitts|oven gloves|oven glove|oven mitt|pot holders|potholders
+Rubber gloves|washing up gloves|dishwashing gloves|marigolds|cleaning gloves
+Gardening gloves|garden gloves|work gloves
+Batting gloves|batting glove
+Goalkeeper gloves|goalie gloves|keeper gloves
+Ski gloves|snow gloves
+Driving gloves|cycling gloves|bike gloves
+Fingerless gloves|fingerless gloves pair
+Latex gloves|surgical gloves|medical gloves|disposable gloves
+Ski poles|ski pole
+Trekking poles|hiking poles|walking poles|nordic walking poles
+Earmuffs|ear muffs|earmuff
+Earplugs|ear plugs|earplug
+Earbuds|airpods|ear buds|earbud|wireless earbuds
+Hearing aids|hearing aid
+Arm warmers|arm sleeves|arm warmer
+Wristbands|sweatbands|wrist bands|sweat bands
+Shoulder pads|shoulder pad
+Epaulettes|epaulets|epaulette
+Mittens on a string|mitten clips
+# ---- eyewear and seeing
+3D glasses|3d glasses|three d glasses
+Reading glasses pair|readers
+Opera glasses|lorgnette|pince nez
+Swimming goggles pair|swim mask
+Night vision goggles|night vision
+Safety glasses|safety specs
+Blinkers|blinders|horse blinkers
+Snow goggles
+# ---- tools and the kitchen
+Shears|pair of shears|garden shears|hedge shears|sheep shears|kitchen shears
+Secateurs|pruners|pruning shears|loppers|hand pruners
+Wire cutters|wire strippers|side cutters|snips|tin snips
+Bolt cutters|bolt cutter
+Pincers tool|carpenter's pincers|nail pincers
+Nail clippers|pair of nail clippers|clippers|nail scissors|pair of clippers
+Hair clippers|hair clipper
+Tongs for the fire|fire tongs|coal tongs
+Forceps|surgical forceps|pair of forceps
+Calipers|callipers|vernier calipers
+Compasses|pair of compasses|drawing compass|a compass for drawing
+Bellows|pair of bellows|fireplace bellows
+Pinking shears|pinking scissors
+Crimpers|hair crimper|crimping iron
+Hair straighteners|straighteners|ghds|flat irons
+Curling tongs|tongs for hair
+Salad servers|salad spoons|salad hands
+Chopstick rests
+Knife and fork|knives and forks|cutlery set|fork and knife
+Mixing beaters|beaters|whisks for a mixer|mixer beaters
+Nutcrackers|nutcracker|nut crackers
+Sugar tongs|sugar nips
+Lobster crackers|crab crackers|seafood crackers
+Dumbbells|dumbbell|dumb bells|hand weights|weights
+Battle ropes
+Gymnastic rings|still rings|rings in gymnastics|olympic rings gymnastics
+Parallel bars|parallel bar
+Nunchucks|nunchaku|nunchuks|nunchuck
+Juggling balls|juggling clubs|poi|poi balls
+# ---- sports and games
+Rowing sculls|sculls|sculling oars
+Kayak paddle|double paddle|double bladed paddle
+Ping pong paddles|table tennis bats|table tennis paddles|ping pong bats
+Snowboard bindings|ski bindings|bindings
+Water skis|waterskis|water ski
+Cross country skis|nordic skis
+Roller skis|rollerskis
+Tennis doubles|doubles|doubles partners|doubles team|mixed doubles
+Pairs skating|pair skaters|figure skating pairs|ice dance partners|ice dancing pairs
+Beach volleyball team|beach volleyball partners|beach volleyball pair
+Two man bobsled|two man bobsleigh|bobsled pair
+Rowing pairs|coxless pair|double sculls
+Synchronized divers|synchronised diving|synchro divers|synchronized diving pair
+Batters at the crease|batsmen|the two batters|opening batsmen|opening pair|opening partnership
+Knights in chess|chess knights|knights|knight
+Bishops in chess|chess bishops|bishops|bishop
+Rooks in chess|chess rooks|castles in chess|rooks|rook
+Kings in chess|two kings|kings on a chessboard
+Pair in poker|a pair|pair of aces|pair of kings|pocket pair|pocket aces|two pair
+Jokers|jokers in a deck|two jokers|joker
+Dominoes|domino|halves of a domino
+Bingo balls|ping pong balls
+Joysticks|joystick|thumbsticks|analog sticks|controller sticks
+Joy cons|joycons|joy con|switch controllers
+Goals on a pitch|nets|two goals
+Basketball hoops|hoops on a court|basketball nets|two hoops
+Wickets|stumps|wicket|cricket wickets
+End zones|end zone|endzones
+Penalty boxes|penalty areas|goal boxes
+Ski lift chairs|chairlift
+Dance partners|dance partner|dancing partners|ballroom partners|tango partners
+Tag team|tag teams|tag team partners
+Lab partners|lab partner|study buddies|study partners
+Pen pals|pen pal|penpals
+Partners in crime
+# ---- instruments and sound
+Timpani|kettle drums|kettledrums
+Spoons|playing the spoons|musical spoons
+Claves|clave sticks|rhythm sticks
+Drum brushes|brushes for drums
+Turntables|decks|dj decks|turntable
+Bagpipe drones|drones
+Stereo|stereo sound|left and right speakers|stereo headphones
+Mallets|marimba mallets|xylophone mallets|mallet
+Tingsha|tingshas|finger cymbals|zills
+Bones instrument|rhythm bones|playing the bones
+Clapping hands|clappers|clapper
+# ---- the car, the bike and the road
+Tail lights|taillights|tail light|rear lights|brake lights|brake light
+Fog lights|fog lamps|fog light
+Indicators|turn signals|blinkers on a car|indicator lights
+Front wheels|back wheels|rear wheels|wheels on a bike|bike wheels|two wheels|bicycle wheels
+Training wheels|stabilisers|stabilizers|training wheel
+Bike brakes|brake levers|hand brakes on a bike
+Skids on a helicopter|helicopter skids|landing skids
+Jet engines|engines on a plane|plane engines|twin engines
+Ski runners on a sled|sled runners|sleigh runners|runners on a sled
+Mud flaps|mudflaps|mud flap
+Seat belts in the front|front seats|car seats in the back
+Windshield washers|washer jets
+Oars on a rowboat|rowlocks|oarlocks
+Bike lights|front and back lights
+Tandem bicycle|tandem|tandem bike|bicycle built for two
+Two lane road|lanes|dual carriageway
+# ---- the house and its things
+Pillowcases|pillow cases|pillowcase|pillow slips|pillowslips
+Nightstands|bedside tables|bedside table|nightstand|night stands
+Bedside lamps|bedside lamp|matching lamps|table lamps
+Candlesticks|candle sticks|candlestick holders|candle holders|candlestick
+Shutters|window shutters|shutter
+Gate posts|gateposts|gate post|pillars at a gate
+Lion statues|stone lions|lions at the gate|guardian lions
+Book ends pair|bookend pair
+Hinges|hinge|door hinges
+Towels for a couple|his and hers towels|his and hers|matching towels|his and hers mugs
+Twin pack|two pack|twin packs|buy one get one free|bogof|bogo
+Batteries|aa batteries|batteries in a remote|two batteries|double a batteries
+Remote control batteries
+Mugs set|matching mugs|couple mugs|teacups|cups and saucers|cup and saucer
+Chairs at a table for two|table for two
+Sinks in a double vanity|double sink|his and hers sinks
+Plugs and sockets|plug and socket|nuts and bolts|nut and bolt|lock and key|key and lock
+Socks drying on a line
+Earring backs|earring backings
+Window panes|double glazing|double glazed windows
+Windshield wiper pair
+# ---- food that comes two at a time
+Twix|twix bars|twix bar|twix fingers
+Pop tarts|poptarts|pop tart|toaster pastries|toaster pastry
+Cherries|cherry|cherries on a stem|pair of cherries|cherry pair
+Slices of bread|bread slices|two slices of bread|sandwich bread|bread for a sandwich|sandwich
+Cookie halves|oreo halves|wafers|ice cream sandwich|ice cream sandwich wafers|sandwich cookies
+Burger buns|bun halves|top and bottom bun|hamburger bun
+Kit kat|kitkat|two finger kitkat|kit kat fingers
+Reese's cups|reeses cups|peanut butter cups|reeses|reese's peanut butter cups
+Hostess cupcakes|snack cakes|twinkies|twinkie
+Ding dongs|ho hos|swiss rolls|zebra cakes
+Eggs with double yolks|double yolk|double yolks|twin yolk
+Peanuts in a shell|peanut|peanuts|monkey nuts
+Wishbone|wish bone|wishbones
+Chicken wings|wings and drumsticks|chicken legs|chicken drumsticks
+Crab legs
+Kippers|kipper|pair of kippers
+Popsicles|twin pop|twin popsicles|double popsicles|twin ice lolly|double lolly
+Pears|pear
+Peas in a pod|two peas in a pod
+Salt and vinegar
+Fish and chips|bread and butter|peanut butter and jelly|milk and cookies|bacon and eggs|mac and cheese|cheese and crackers|food pairs|food pairings
+# ---- people and animals that go two by two
+Couple|couples|a couple|married couple|newlyweds|husband and wife|bride and groom|boyfriend and girlfriend|lovers|sweethearts|spouses
+Partners|partner|business partners|life partners
+Best friends|best friend|bffs|bff|besties
+Duo|duos|double act|comedy duo|dynamic duo|famous duos|pair of friends
+Duet|duets|singing duet
+Parents|mom and dad|mum and dad|mother and father|two parents
+Grandparents|grandma and grandpa|nan and grandad|set of grandparents
+Brother and sister|siblings|sister and brother
+Conjoined twins|siamese twins
+Triplets
+Pilot and copilot|pilots|pilot and co pilot|captain and first officer|co pilot
+Buddies|buddy system|swim buddies|dive buddies|dive buddy|buddy
+Police partners|police officers|cops|detective partners
+Bodyguards|security guards at the door|bouncers
+Ushers|ring bearers|flower girls|bridesmaids
+Co hosts|cohosts|co-hosts|presenters
+Doubles partners|roommates|bunk mates|bunkmates
+Oxen|ox|yoke of oxen|team of oxen|pair of oxen
+Carriage horses|horses pulling a carriage|pair of horses|team of horses|coach horses
+Huskies on a sled|sled dogs|husky team
+Noah's ark animals|noahs ark animals|animals on noah's ark|noahs ark|animals two by two|two by two|animals in the ark|ark animals|animals going into the ark
+Penguins|penguin|emperor penguins
+Albatrosses|albatross
+Bald eagles|bald eagle|eagles
+Seahorses|seahorse|sea horses
+Gibbons|gibbon
+Wolves|wolf|wolf pair
+Beavers|beaver
+Prairie voles|prairie vole|voles
+Macaws|parrots|budgies|budgerigars|cockatiels|parakeets
+Lovebird pair|mated pair|mated pairs|breeding pair|nesting pair
+Turtles|tortoises
+Hamsters|pair of hamsters
+Guinea pigs|guinea pig
+Rabbits|bunnies|rabbit|bunny
+Goldfish|pair of goldfish
+Pandas|panda
+Mice|mouse|pair of mice
+Ducks|duck|pair of ducks|mallards
+Geese|goose|pair of geese
+Chickens|hens|chicken
+Cranes|crane|whooping cranes
+Barn owls|owls|owl
+Swan pair
+# ---- the paired ideas of science, writing and games
+Quotation marks|quote marks|quotes|speech marks|inverted commas|quotation mark
+Parentheses|brackets|round brackets|parenthesis|square brackets|curly brackets|curly braces|braces in maths|angle brackets
+Commas in a list|apostrophes
+Double letters|double consonants|double vowels|double letters in a word
+Couplet|couplets|rhyming couplet|rhyming couplets
+Yin and yang|yin yang|ying yang|ying and yang
+Opposites|antonyms|pairs of opposites|opposite words
+Pros and cons|ups and downs|ins and outs|odds and ends|rights and wrongs|dos and donts
+Magnetic poles|north and south poles|poles of a magnet|magnet poles|magnets|magnet
+North pole and south pole|poles|earth's poles|the poles
+Base pairs|dna base pairs|base pair|dna strands|double helix|dna
+Electron pairs|electrons in an orbital|pair of electrons|lone pair|lone pairs
+Binary stars|binary star|double star|double stars|twin stars
+Gemini|gemini twins|castor and pollux|twins in the stars
+Cherubs
+Positive and negative|plus and minus|battery terminals|terminals|electrodes|anode and cathode
+Hemispheres|northern and southern hemispheres|eastern and western hemispheres
+Day and night|night and day|sun and moon|summer and winter|heaven and earth
+Left and right|up and down|in and out|black and white|hot and cold|on and off|yes and no|true and false|heads and tails|good and evil|rock and roll
+Coin sides|heads and tails of a coin|two sides of a coin|sides of a coin
+Ordered pairs|coordinates|x and y|coordinate pairs|ordered pair
+Twin primes|twin prime
+Even numbers|prime pairs
+Socks in the wash|odd socks
+Equals sign lines|equal sign|equals sign
+Train rails|railroad rails
+Bunny ears knot|shoelace loops
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
