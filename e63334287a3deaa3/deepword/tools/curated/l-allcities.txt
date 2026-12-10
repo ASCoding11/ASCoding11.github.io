@@ -24,7 +24,8 @@ inherit: cities uscities eucities asiacities ukcities aussie capitals
 #      first, then the big capitals and the cities a mixed Australian, British and American class knows. After
 #      them come the answers the seven component lists call lures (Lagos, Boise, Wells ...): one list's clever pick
 #      is not clever everywhere, and on this list they would be 30 points under every letter. Ranked here they sit
-#      past place 30 (70) wherever a prompt file does not rank them higher.
+#      past place 30 (70) wherever a prompt file does not rank them higher. Three stay lures (Antananarivo,
+#      Ljubljana, Tegucigalpa): they are the clever pick under their own letter.
 #   2. [lure] holds this list's own eight "clever" picks. [gem] is a pool for the list as a whole; every prompt
 #      uses its own gems from its own file.
 #   3. [add] brings in real cities the list's data does not have (the component lists have some of them, but
@@ -303,6 +304,7 @@ montpelier|montpellier
 athens|oshkosh|algoma
 chichester|norwalk|naramake|noruolk|norvalk|norvok|norvolk|naruolk|norgouok|kovalis
 bethlehem|karmel
+phra nakhon si ayutthaya|ajuthaja|ajuttkhaja|amphoe krung kao|phra nakhon si ayutthaya city municipality
 # Every spelling below let a well-known answer into a letter, length or word-count question it does not belong
 # to: state and country tails, "City of", nicknames, codes, third-language names, misspellings that change the
 # first or last letter or the length, and other towns filed under its name. One line per answer.
@@ -1101,3 +1103,266 @@ ibadan|ibadan shaary
 urfa|sanl urfa|orrhoe|antiocheia|antiochia
 
 [show]
+# Hand-written answers are lower case in prompts.js: a city named on a said, lure or gem line here is shown
+# the way an atlas prints it.
+new york|New York
+los angeles|Los Angeles
+sydney|Sydney
+chicago|Chicago
+dubai|Dubai
+melbourne|Melbourne
+toronto|Toronto
+barcelona|Barcelona
+las vegas|Las Vegas
+san francisco|San Francisco
+miami|Miami
+rio de janeiro|Rio de Janeiro
+venice|Venice
+shanghai|Shanghai
+istanbul|Istanbul
+brisbane|Brisbane
+mumbai|Mumbai
+seattle|Seattle
+boston|Boston
+perth|Perth
+florence|Florence
+milan|Milan
+munich|Munich
+vancouver|Vancouver
+montreal|Montreal
+auckland|Auckland
+adelaide|Adelaide
+sao paulo|Sao Paulo
+houston|Houston
+dallas|Dallas
+atlanta|Atlanta
+new orleans|New Orleans
+orlando|Orlando
+san diego|San Diego
+philadelphia|Philadelphia
+detroit|Detroit
+denver|Denver
+nashville|Nashville
+austin|Austin
+phoenix|Phoenix
+kyoto|Kyoto
+osaka|Osaka
+zurich|Zurich
+geneva|Geneva
+cape town|Cape Town
+johannesburg|Johannesburg
+hobart|Hobart
+darwin|Darwin
+gold coast|Gold Coast
+honolulu|Honolulu
+ho chi minh city|Ho Chi Minh City
+karachi|Karachi
+mecca|Mecca
+naples|Naples
+marseille|Marseille
+nice|Nice
+lyon|Lyon
+hamburg|Hamburg
+frankfurt|Frankfurt
+st petersburg|St Petersburg
+albuquerque|Albuquerque
+anchorage|Anchorage
+boise|Boise
+des moines|Des Moines
+dubrovnik|Dubrovnik
+alice springs|Alice Springs
+llanfairpwllgwyngyll|Llanfairpwllgwyngyll
+samarkand|Samarkand
+minneapolis|Minneapolis
+cincinnati|Cincinnati
+hollywood|Hollywood
+pittsburgh|Pittsburgh
+seville|Seville
+louisville|Louisville
+jacksonville|Jacksonville
+tallahassee|Tallahassee
+savannah|Savannah
+buffalo|Buffalo
+rotterdam|Rotterdam
+jeddah|Jeddah
+wagga wagga|Wagga Wagga
+townsville|Townsville
+wollongong|Wollongong
+toowoomba|Toowoomba
+dubbo|Dubbo
+broome|Broome
+ballarat|Ballarat
+coffs harbour|Coffs Harbour
+lille|Lille
+cannes|Cannes
+innsbruck|Innsbruck
+sapporo|Sapporo
+thessaloniki|Thessaloniki
+lausanne|Lausanne
+aarhus|Aarhus
+scottsdale|Scottsdale
+knoxville|Knoxville
+asheville|Asheville
+annapolis|Annapolis
+ann arbor|Ann Arbor
+marrakech|Marrakech
+kolkata|Kolkata
+bruges|Bruges
+hague|The Hague
+yangon|Yangon
+pune|Pune
+albany|Albany
+agra|Agra
+ahmedabad|Ahmedabad
+antwerp|Antwerp
+aspen|Aspen
+akron|Akron
+augusta|Augusta
+almaty|Almaty
+avignon|Avignon
+albury|Albury
+amritsar|Amritsar
+charlotte|Charlotte
+cleveland|Cleveland
+columbus|Columbus
+casablanca|Casablanca
+chengdu|Chengdu
+chongqing|Chongqing
+cork|Cork
+cologne|Cologne
+cairns|Cairns
+charleston|Charleston
+colorado springs|Colorado Springs
+chattanooga|Chattanooga
+cebu|Cebu
+chiang mai|Chiang Mai
+concord|Concord
+carson city|Carson City
+cheyenne|Cheyenne
+guangzhou|Guangzhou
+krakow|Krakow
+kochi|Kochi
+lahore|Lahore
+long beach|Long Beach
+lucerne|Lucerne
+little rock|Little Rock
+lexington|Lexington
+lhasa|Lhasa
+lansing|Lansing
+laredo|Laredo
+launceston|Launceston
+liege|Liege
+lucknow|Lucknow
+odz|Łódź
+portland|Portland
+pisa|Pisa
+porto|Porto
+phuket|Phuket
+palermo|Palermo
+providence|Providence
+pasadena|Pasadena
+palm springs|Palm Springs
+port douglas|Port Douglas
+pensacola|Pensacola
+pierre|Pierre
+pokhara|Pokhara
+peshawar|Peshawar
+busan|Busan
+tampa|Tampa
+tel aviv|Tel Aviv
+tucson|Tucson
+tulsa|Tulsa
+turin|Turin
+toulouse|Toulouse
+toledo|Toledo
+topeka|Topeka
+trenton|Trenton
+tamworth|Tamworth
+tampere|Tampere
+santorini|Santorini
+san antonio|San Antonio
+sacramento|Sacramento
+el paso|El Paso
+reno|Reno
+fresno|Fresno
+bilbao|Bilbao
+fargo|Fargo
+malmo|Malmo
+macau|Macau
+kobe|Kobe
+nara|Nara
+mesa|Mesa
+ghent|Ghent
+ipoh|Ipoh
+wuhan|Wuhan
+omaha|Omaha
+split|Split
+basel|Basel
+salem|Salem
+reims|Reims
+oklahoma city|Oklahoma City
+indianapolis|Indianapolis
+oakland|Oakland
+okinawa|Okinawa
+incheon|Incheon
+utrecht|Utrecht
+ithaca|Ithaca
+isfahan|Isfahan
+salt lake city|Salt Lake City
+kansas city|Kansas City
+st louis|St Louis
+santa fe|Santa Fe
+fort worth|Fort Worth
+sunshine coast|Sunshine Coast
+byron bay|Byron Bay
+santa monica|Santa Monica
+baton rouge|Baton Rouge
+green bay|Green Bay
+virginia beach|Virginia Beach
+atlantic city|Atlantic City
+jersey city|Jersey City
+key west|Key West
+fort lauderdale|Fort Lauderdale
+daytona beach|Daytona Beach
+myrtle beach|Myrtle Beach
+siem reap|Siem Reap
+salzburg|Salzburg
+rockhampton|Rockhampton
+gothenburg|Gothenburg
+scranton|Scranton
+galveston|Galveston
+harrisburg|Harrisburg
+burlington|Burlington
+wilmington|Wilmington
+dayton|Dayton
+shenzhen|Shenzhen
+strasbourg|Strasbourg
+spokane|Spokane
+springfield|Springfield
+syracuse|Syracuse
+shreveport|Shreveport
+st augustine|St Augustine
+sedona|Sedona
+surabaya|Surabaya
+baltimore|Baltimore
+bordeaux|Bordeaux
+bangalore|Bangalore
+berkeley|Berkeley
+bologna|Bologna
+bergen|Bergen
+boulder|Boulder
+bendigo|Bendigo
+bundaberg|Bundaberg
+bangor|Bangor
+biloxi|Biloxi
+memphis|Memphis
+milwaukee|Milwaukee
+madison|Madison
+malaga|Malaga
+medina|Medina
+chennai|Chennai
+mackay|Mackay
+mildura|Mildura
+montgomery|Montgomery
+mobile|Mobile
+malibu|Malibu
