@@ -1,0 +1,39 @@
+list: produce
+inherit: fruits vegetables berries
+# Curated answers for the list "produce" (bank file l-produce.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   141 | Name a fruit or vegetable that starts with P   (filter ^p)
+#   142 | Name a fruit or vegetable that starts with M   (filter ^m)
+#   143 | Name a fruit or vegetable that starts with B   (filter ^b)
+#   144 | Name a fruit or vegetable that starts with C   (filter ^c)
+#   687 | Name a fruit or vegetable with exactly five letters   (filter ^.{5}$)
+#   688 | Name a fruit or vegetable ending in O or A   (filter [oa]$)
+#   689 | Name a fruit or vegetable with a double letter in it   (filter aa|bb|cc|dd|ee|ff|gg|ll|mm|nn|oo|pp|rr|ss|tt|zz)
+# prompts.js makes this list out of the lists on the "inherit:" line (those with a bank file): their said lines are
+# merged in after this file's own, and their lures, gems, adds, drops and shown names come too.
+# One answer per line, in any spelling the list accepts (node tools/curate.js show produce prints them).
+# Then: node tools/curate.js check produce
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

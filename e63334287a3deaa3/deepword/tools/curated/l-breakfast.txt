@@ -111,7 +111,6 @@ sticky bun
 honey bun
 cinnamon toast
 breakfast casserole
-water
 
 [lure]
 # The "bet nobody says this" picks that a lot of people say.
@@ -142,14 +141,14 @@ black pudding
 [add]
 # ---- more spellings for answers the list already has
 eggs|eggs and bacon|bacon and eggs|eggs and toast|eggs over medium|over medium|over hard|eggs over hard|basted eggs|ham and eggs|eggs and ham|green eggs and ham|eggs and sausage|sausage and eggs|eggs any style|huevos|eggz
-pancakes|blueberry pancakes|chocolate chip pancakes|buttermilk pancakes|silver dollar pancakes|banana pancakes|pancakes and syrup|pancakes with syrup|stack of pancakes|short stack|griddle cakes|griddlecakes|protein pancakes|pancaks|pankakes|mini pancakes|strawberry pancakes|pumpkin pancakes|panqueques|souffle pancakes|japanese pancakes|fluffy pancakes|pecan pancakes|sourdough pancakes|buckwheat pancakes|whole wheat pancakes|mickey mouse pancakes
+pancakes|blueberry pancakes|chocolate chip pancakes|buttermilk pancakes|silver dollar pancakes|banana pancakes|pancakes and syrup|pancakes with syrup|stack of pancakes|short stack|griddle cakes|griddlecakes|protein pancakes|pancaks|pankakes|mini pancakes|strawberry pancakes|pumpkin pancakes|panqueques|souffle pancakes|japanese pancakes|fluffy pancakes|pecan pancakes|sourdough pancakes|buckwheat pancakes|whole wheat pancakes|mickey mouse pancakes|pancakes and bacon|pancakes and sausage|pancakes and eggs|sausage and pancakes|bacon and pancakes
 cereal|cheerios|frosted flakes|lucky charms|froot loops|fruit loops|cinnamon toast crunch|corn flakes|cornflakes|rice krispies|rice crispies|cocoa puffs|raisin bran|special k|capn crunch|captain crunch|fruity pebbles|cocoa pebbles|honey nut cheerios|trix|kix|chex|life cereal|shredded wheat|weetabix|weet bix|weetbix|mini wheats|frosted mini wheats|grape nuts|apple jacks|honey bunches of oats|reeses puffs|cookie crisp|golden grahams|coco pops|frosties|shreddies|bran flakes|all bran|puffed rice|corn pops|honeycomb cereal|count chocula|krave|cold cereal|breakfast cereal|dry cereal|cereal with milk|milk and cereal|sugary cereal|wheaties|crispix|puffed wheat|cereales|bowl of cereal with milk|cheerio|froot loop
 bacon|crispy bacon|bacon rashers|fried bacon|smoked bacon|thick cut bacon|maple bacon|bacon slices|side of bacon|candied bacon|beef bacon|veggie bacon|bakon
-toast|white toast|wheat toast|whole wheat toast|rye toast|sourdough toast|jam on toast|jelly toast|toast with jam|toast with butter|butter toast|toasted bread|bread|slice of toast|slice of bread|dry toast|texas toast|toast and jelly|toast and marmalade|marmalade on toast|multigrain toast|raisin toast|sourdough|tost
-waffles|belgian waffles|waffles and syrup|waffles with syrup|blueberry waffles|chocolate chip waffles|liege waffle|liege waffles|waffle sticks|waffels|strawberry waffles|bubble waffle|egg waffle|pecan waffle|norwegian waffles|buttermilk waffles
+toast|white toast|wheat toast|whole wheat toast|rye toast|sourdough toast|jam on toast|jelly toast|toast with jam|toast with butter|butter toast|toasted bread|bread|slice of toast|slice of bread|dry toast|texas toast|toast and jelly|toast and marmalade|marmalade on toast|multigrain toast|raisin toast|sourdough|tost|tea and toast|toast and tea
+waffles|belgian waffles|waffles and syrup|waffles with syrup|blueberry waffles|chocolate chip waffles|liege waffle|liege waffles|waffle sticks|waffels|strawberry waffles|bubble waffle|egg waffle|pecan waffle|norwegian waffles|buttermilk waffles|waffles and bacon|waffles and eggs
 oatmeal|instant oatmeal|steel cut oats|rolled oats|oat meal|oatmeal with brown sugar|quaker oats|oatmeal with fruit|hot oatmeal|bowl of oatmeal|oatmeal with raisins|porridge oats|oat porridge|hot cereal|otmeal|oatmeel|baked oatmeal|avena|scottish porridge|irish oatmeal
 bagel|everything bagel|plain bagel|toasted bagel|bagel with butter|blueberry bagel|cinnamon raisin bagel|bagel and schmear|bagel with schmear|sesame bagel|bagle|bagal|montreal bagel|egg bagel|asiago bagel|mini bagels|bagel bites|poppy seed bagel|onion bagel
-french toast|french toast casserole|cinnamon french toast|stuffed french toast|pain perdu|challah french toast|brioche french toast|french toast bake|gypsy toast|poor knights|torrijas|french tost|hong kong french toast|rabanadas|arme ritter
+french toast|french toast casserole|cinnamon french toast|stuffed french toast|pain perdu|challah french toast|brioche french toast|french toast bake|poor knights|torrijas|french tost|hong kong french toast|rabanadas|arme ritter
 sausage|pork sausage|turkey sausage|chicken sausage|sausage patties|link sausage|breakfast sausages|sausage link|breakfast links|maple sausage|country sausage|veggie sausage|bangers|banger|lorne sausage|square sausage|sasage|sausege|little smokies|kielbasa|linguica|portuguese sausage|boerewors|chorizo|longganisa|longanisa|vienna sausage|vienna sausages
 yogurt|yogurt cup|flavored yogurt|strawberry yogurt|vanilla yogurt|plain yogurt|yogurt and fruit|yogurt with fruit|yogurt with granola|yogurt and granola|gogurt|go gurt|yogurt tube|drinkable yogurt|yogurt drink|skyr|kefir|yogart|yougurt|yogurt bowl|yogurt with honey|greek yogurt with honey|curd|dahi|coconut yogurt
 hash browns|hash brown patty|hash brown patties|shredded potatoes|shredded hash browns|hashbrown patty|hash brown casserole|loaded hash browns|rosti|roesti|swiss rosti|hashbrowns patties
@@ -160,10 +159,10 @@ croissant|butter croissant|almond croissant|ham and cheese croissant|plain crois
 smoothie|fruit smoothie|green smoothie|strawberry smoothie|banana smoothie|breakfast smoothie|berry smoothie|strawberry banana smoothie|protein smoothie|mango smoothie|smothie|peanut butter smoothie|kale smoothie|licuado|batido|vitamina
 granola|granola and milk|granola with yogurt|bowl of granola|granola cereal|muesli|bircher muesli|birchermuesli|museli|meusli|granola and yogurt|swiss muesli|granola clusters|homemade granola
 scrambled eggs|eggs scrambled|scrambled eggs and toast|scrambled eggs with cheese|cheesy eggs|cheesy scrambled eggs|soft scrambled eggs|scrambled eggs and bacon|scrambeled eggs|scrabled eggs|scramble eggs|egg scramble|breakfast scramble|tofu scramble|scrambled tofu|veggie scramble|huevos revueltos|revoltillo|anda bhurji|egg bhurji|akuri|huevos pericos
-donut|glazed donut|glazed doughnut|jelly donut|jelly doughnut|chocolate donut|powdered donuts|powdered donut|mini donuts|donut holes|doughnut holes|munchkins|timbits|sprinkle donut|krispy kreme|dunkin donuts|boston cream donut|old fashioned donut|cake donut|cruller|crullers|french cruller|long john|maple bar|maple donut|donettes|dounut|donut hole|cider donut|apple cider donut|apple cider donuts|cider donuts|berliner|paczki|filled donut|cream filled donut|sugar donut|glazed donuts
+donut|glazed donut|glazed doughnut|jelly donut|jelly doughnut|chocolate donut|powdered donuts|powdered donut|mini donuts|donut holes|doughnut holes|munchkins|timbits|sprinkle donut|krispy kreme|dunkin donuts|boston cream donut|old fashioned donut|cake donut|cruller|crullers|french cruller|long john|maple bar|maple donut|donettes|dounut|donut hole|cider donut|apple cider donut|apple cider donuts|cider donuts|berliner|paczki|filled donut|cream filled donut|sugar donut|glazed donuts|coffee and donuts|donuts and coffee
 orange juice|glass of orange juice|fresh squeezed orange juice|freshly squeezed orange juice|orange juce|orangejuice|tropicana|sunny d|jugo de naranja|o j
-coffee|cup of coffee|black coffee|iced coffee|latte|cappuccino|espresso|cafe au lait|cafe con leche|coffee with milk|cup of joe|morning coffee|starbucks|decaf|decaf coffee|mocha|americano|cold brew|frappuccino|coffe|cofee|instant coffee|drip coffee|macchiato|flat white|java|iced latte|turkish coffee|cortado|cafecito|vietnamese coffee
-breakfast burrito|egg and cheese burrito|bacon egg and cheese burrito|sausage burrito|breakfast wrap|egg wrap|breakfast burito|potato and egg burrito|chorizo burrito|egg burrito|green chile breakfast burrito|breakfast burritto|sausage egg and cheese burrito|breakfast quesadilla|breakfast crunchwrap
+coffee|cup of coffee|black coffee|iced coffee|latte|cappuccino|espresso|cafe au lait|cafe con leche|coffee with milk|cup of joe|morning coffee|starbucks|decaf|decaf coffee|mocha|americano|cold brew|frappuccino|coffe|cofee|instant coffee|drip coffee|macchiato|flat white|java|iced latte|turkish coffee|cortado|cafecito|vietnamese coffee|arabic coffee|greek coffee|frappe|kopi|kopi o
+breakfast burrito|egg and cheese burrito|bacon egg and cheese burrito|sausage burrito|breakfast wrap|egg wrap|breakfast burito|potato and egg burrito|chorizo burrito|egg burrito|green chile breakfast burrito|breakfast burritto|sausage egg and cheese burrito|breakfast quesadilla|breakfast crunchwrap|burrito|burritos
 avocado toast|avocado|avocado toast with egg|smashed avo|smashed avocado|smashed avocado on toast|avo on toast|avacado|guacamole toast|pan con palta|avocato toast|avocado and toast|avocado and eggs
 eggs benedict|benedict|eggs benedicts|egg benny|eggs florentine|eggs royale|eggs royal|crab benedict|eggs benedict with hollandaise|egg benedicts|eggs bennedict|eggs benadict|benny|smoked salmon benedict|country benedict
 biscuits and gravy|biscuits|biscuit and gravy|biscuits with gravy|sausage gravy|sausage gravy and biscuits|gravy and biscuits|biscuts and gravy|biscuits and sausage gravy|country gravy|sawmill gravy|white gravy|buttermilk biscuit|buttermilk biscuits|biscuit with butter|biscuits and jelly|biscuits and jam|biscuits and honey|southern biscuits|biscuts|biscuits and butter
@@ -194,7 +193,7 @@ churros|churros con chocolate|churros and chocolate|chocolate con churros|churro
 tamales|tamale|tamal|tamales and atole|breakfast tamales|nacatamal|nacatamales|tamales de elote|humitas|humita|guajolota|torta de tamal
 pan dulce|concha|conchas|mexican sweet bread|sweet bread|pan de dulce|mexican pastry|pan mexicano|orejas|mantecadas|marranitos
 arepas|arepa|arepa con queso|arepa de huevo|arepas con queso|arepa de choclo|arepas de choclo|reina pepiada|arepa con huevo|arepa rellena|arepa de queso
-acai bowl|acai berry bowl|acai smoothie bowl|acai na tigela|asai bowl|acia bowl|acai bowls|pitaya bowl|smoothie bowls|acai berry|acai with granola
+acai bowl|acai berry bowl|acai smoothie bowl|acai na tigela|asai bowl|acia bowl|acai bowls|pitaya bowl|acai berry|acai with granola
 overnight oats|overnight oatmeal|soaked oats|overnight oat|overnite oats|refrigerator oats|proats
 chia pudding|chia seed pudding|chia|chia seeds|chia bowl|chia pot|overnight chia
 cottage cheese|cottage cheese and fruit|cottage cheese with fruit|cottage cheese and peaches|cottage cheese bowl|quark|tvorog|twarog|farmers cheese|curd cheese|cottage cheese toast
@@ -214,7 +213,7 @@ steak and eggs|steak n eggs|steak and egg|steak eggs|eggs and steak|steak|countr
 corned beef hash|hash|corn beef hash|corned beef hash and eggs|canned corned beef hash|roast beef hash|red flannel hash|breakfast hash|sweet potato hash|hash and eggs|corned beef|corned beef and eggs|pyttipanna|pytt i panna
 lox and bagel|bagel with lox|lox bagel|bagel and smoked salmon|smoked salmon bagel|bagel with smoked salmon|bagels and lox|lox and bagels|lox and cream cheese|nova|nova lox|salmon bagel|bagel with salmon
 smoked salmon|salmon|smoked salmon and eggs|smoked salmon and scrambled eggs|gravlax|gravadlax|cured salmon|smoked salmon on toast|lox and eggs|smoked trout
-cream cheese|bagel spread|schmear|shmear|philadelphia|philadelphia cream cheese|cream cheese spread|strawberry cream cheese|veggie cream cheese|chive cream cheese|whipped cream cheese|scallion cream cheese
+cream cheese|bagel spread|schmear|shmear|philadelphia|philadelphia cream cheese|cream cheese spread|strawberry cream cheese|veggie cream cheese|chive cream cheese|scallion cream cheese
 jam|strawberry jam|grape jelly|raspberry jam|preserves|fruit preserves|jam and toast|bread and jam|orange marmalade|apricot jam|blackberry jam|fruit spread|confiture|mermelada|lingonberry jam|fig jam|strawberry jelly|strawberry preserves|blueberry jam|lemon curd|apple butter|guava jelly
 butter|margarine|bread and butter|buttered bread|pat of butter|salted butter|honey butter|buter|buttered roll|roll with butter|ghee
 honey|honey on toast|raw honey|toast and honey|bread and honey|miel|golden syrup|molasses|sorghum|agave|date syrup
@@ -228,7 +227,7 @@ stroopwafel|stroopwafels|stroop wafel|syrup waffle|dutch waffle|dutch waffles|ca
 brioche|brioche bun|brioche toast|brioche loaf|brioche roll|toasted brioche|brioch|briosh
 monkey bread|pull apart bread|bubble bread|cinnamon pull apart bread|monkeybread
 coffee cake|crumb cake|coffeecake|streusel cake|cinnamon coffee cake|sour cream coffee cake|new york crumb cake|coffee ring|streuselkuchen|crumb bun
-banana bread|banana nut bread|banana loaf|chocolate chip banana bread|banana walnut bread|bananabread|zucchini bread|pumpkin bread|pumpkin loaf|cranberry bread|date nut bread|lemon loaf|pound cake
+banana bread|banana nut bread|banana loaf|chocolate chip banana bread|banana walnut bread|bananabread
 pop tarts|strawberry pop tart|strawberry pop tarts|brown sugar cinnamon pop tart|frosted pop tarts|smores pop tart|pop tartz|toaster pastry|toaster pastries|toaster tart|cherry pop tart|blueberry pop tart
 toaster strudel|toaster strudle|toaster streudel|pillsbury toaster strudel|toaster strudal|toaster struedel
 eggo|frozen waffles|frozen waffle|eggo waffle|leggo my eggo|eggo minis|toaster waffles|toaster waffle|frozen pancakes|egos|ego waffles
@@ -240,7 +239,7 @@ poached egg|poached egg on toast|poached eggs on toast|eggs poached|poach egg|tu
 fried egg|sunny side up egg|sunnyside up|sunny side eggs|eggs sunny side up|sunny side up eggs|over easy eggs|over easy egg|egg over easy|runny egg|runny eggs|fried egg on toast|fried eggs on toast|huevo frito|huevos fritos|huevos estrellados|spiegelei|egg and chips
 egg white|egg whites|egg white scramble|scrambled egg whites|egg beaters|egg white bites|egg bites|egg bite|starbucks egg bites|egg white sandwich|just egg
 turkey bacon|turky bacon|turkey bacon strips|turkey bacon and eggs|turkey rashers
-canadian bacon|peameal bacon|peameal|canadian style bacon|peameal bacon sandwich|irish bacon|english bacon|british bacon|rasher|gammon|gammon steak|gammon and eggs
+canadian bacon|peameal bacon|peameal|canadian style bacon|peameal bacon sandwich|irish bacon|english bacon|british bacon|gammon|gammon steak|gammon and eggs
 ham|ham steak|ham slice|ham slices|fried ham|country ham|city ham|ham and cheese|sliced ham|deli ham|breakfast ham|country ham and red eye gravy|red eye gravy|redeye gravy|jamon|prosciutto|serrano ham|honey ham|hamm
 spam|fried spam|spam and eggs|spam eggs and rice|spam and rice|spam musubi|musubi|spam sandwich|spamsilog|spam silog|luncheon meat|spam and egg|spam eggs
 scrapple|scrapple and eggs|fried scrapple|scraple|scrappel|pon haus|pannhaas|panhas|pan haus|scrapple sandwich|pon hoss
@@ -298,22 +297,14 @@ Strammer Max|strammer max sandwich
 Egg curry|anda curry|egg masala
 Sucuklu yumurta|sucuk and eggs|sujuk and eggs|sujuk eggs|eggs and sujuk|eggs with sucuk
 Kai krata|khai kratha|pan eggs|thai pan eggs|khai krata
-Balut|balot
 Century egg|pidan|thousand year egg|preserved egg|century eggs
 Salted egg|salted duck egg|itlog na maalat|salted eggs|salted egg and tomato
-Egg salad|egg salad sandwich|egg mayo|egg mayonnaise
-Deviled eggs|devilled eggs
-Pickled eggs|pickled egg
-Quail eggs|quail egg
 Rolex|rolex chapati|egg chapati|ugandan rolex|chapati and eggs
 Chipsi mayai|chips mayai|zege
 Egg hoppers|egg hopper|hoppers|hopper|appam|aappam|appam and stew|palappam
 Bread and egg|egg and bread|eggs and bread|bread and eggs|pan con huevo|bread and fried egg
-Egg sauce|nigerian egg stew|egg stew|egg sauce and yam|yam and egg sauce
 # ---- meat and fish
 Chicken and waffles|chicken n waffles|chicken waffles|chicken and waffle|fried chicken and waffles|waffles and chicken|waffles and fried chicken
-Fried chicken|chicken tenders|chicken strips|chicken nuggets|breakfast chicken
-Chicken fried steak sandwich|chicken biscuit sandwich
 Pork chops|pork chop|pork chops and eggs|pork chop and eggs|fried pork chops
 Goetta|goetta and eggs|fried goetta|cincinnati goetta|gliers goetta
 Pork roll|taylor ham|pork roll egg and cheese|taylor ham egg and cheese|pork roll and egg|pork roll sandwich|taylor ham sandwich|taylor pork roll|pec
@@ -333,8 +324,6 @@ Salt pork|fried salt pork|fatback|fried fatback|streak o lean|side meat
 Cretons|creton|cretons on toast|gorton|corton|cortons|quebec pork spread
 Tocino|tocino and eggs|tocino and rice|filipino tocino
 Corned beef and rice|corned beef silog|ginisang corned beef|corned beef with onions|corned beef and cabbage
-Adobo|leftover adobo|adobo and rice|adobo flakes|chicken adobo
-Hot dogs|hot dog|hotdog|hotdogs|franks|wieners|frankfurters
 Sardines|sardines on toast|sardines and rice|canned sardines|sardine sandwich|sardines and bread|ginisang sardinas
 Pickled herring|herring|matjes|rollmops|sild|inlagd sill|pickled herring on rye
 Whitefish salad|whitefish|smoked whitefish|bagel with whitefish|sable|smoked sable
@@ -355,7 +344,6 @@ Paya|paaya|paye|siri paye|siri paya|paya soup|trotters|trotter soup|kale pache|k
 Haleem|halim|harees|harisa|hareesa
 Keema|qeema|kheema|keema pav|kheema pav|keema paratha
 Mince on toast|savoury mince|savory mince|savoury mince on toast|mince and toast
-Biltong|droewors
 Loco moco|locomoco
 Portuguese sausage eggs and rice|portuguese sausage and eggs|portuguese sausage and rice|hawaiian breakfast|local breakfast
 Bak kut teh|bah kut teh|bakuteh|pork rib tea|pork rib soup
@@ -365,22 +353,18 @@ Com tam|broken rice|com tam suon|broken rice with pork chop|com suon
 Bo ne|vietnamese steak and eggs|sizzling steak and eggs|bit tet
 Bo kho|vietnamese beef stew|banh mi bo kho
 Pan con chicharron|chicharron sandwich|sanguche de chicharron|peruvian pork sandwich|pan con chicharrón
-Chicharron|chicharrones|pork rinds|chicharron con mote|fritada
 Barbacoa|barbacoa tacos|barbacoa de borrego|barbacoa and consome|sunday barbacoa
 Menudo|pancita|mondongo|tripe soup
 Carnitas|carnitas tacos|tacos de carnitas
 Birria|birria tacos|birria de res|birria de chivo
-Peameal bacon on a bun|back bacon on a bun
 # ---- potatoes
 Tater tots|tater tot|tots|potato tots|tator tots|potato puffs|potato gems|hash rounds|potato rounds|potato crowns|potato smiles|smiley fries
-Potatoes|potato|breakfast taters|taters|fried potato|boiled potatoes|roast potatoes|mashed potatoes|sauteed potatoes|spuds|papas|aloo
+Potatoes|potato|breakfast taters|taters|boiled potatoes|roast potatoes|mashed potatoes|sauteed potatoes|spuds|papas|aloo
 Potato pancakes|potato pancake|latkes|latke|potato latkes|draniki|deruny|kartoffelpuffer|reibekuchen|placki ziemniaczane|bramboraky|raggmunk|gamja jeon|potato fritters
 Boxty|boxty pancakes|irish potato pancakes
 Tattie scone|tattie scones|potato scone|potato scones|potato farl|potato farls|fadge|potato bread|potato cake|potato cakes
 Potato waffles|potato waffle
-French fries|fries|chips|hot chips|breakfast fries
-Poutine|breakfast poutine
-Sweet potato|sweet potatoes|boiled sweet potato|roasted sweet potato|camote|batata|kamote|yam
+Sweet potato|sweet potatoes|boiled sweet potato|roasted sweet potato|camote|batata|kamote
 Boiled yam|yam and egg|yam and eggs|fried yam|dundun|yam porridge|asaro
 Cassava|boiled cassava|yuca|boiled yuca|yuca frita|yuca con mojo|mandioca|macaxeira|aipim
 Plantains|plantain|fried plantain|fried plantains|platanos fritos|platanos|maduros|platanos maduros|tajadas|tostones|dodo|plantain and eggs|boiled plantain
@@ -392,7 +376,7 @@ Hominy|mote|mote pillo|mote sucio|mote con huevo
 Llapingachos|llapingacho|yapingachos
 # ---- pancakes, griddle cakes and fried dough
 Dutch baby|dutch baby pancake|german pancake|german pancakes|dutch babies|puff pancake|puffed pancake|oven pancake|pannukakku|bismarck pancake|david eyre pancake
-Johnnycakes|johnny cakes|johnnycake|johnny cake|jonnycakes|jonny cakes|journey cakes|journey cake|cornmeal pancakes|cornmeal griddle cakes|corn pancakes|hoecakes|hoe cakes|hoecake
+Johnnycakes|johnny cakes|johnnycake|johnny cake|jonnycakes|jonny cakes|journey cakes|journey cake|cornmeal pancakes|cornmeal griddle cakes|corn pancakes|hoecakes|hoecake
 Blintzes|blintz|cheese blintz|cheese blintzes|blueberry blintzes|blintze|blinzes
 Blini|blinis|bliny|blinchiki|russian crepes
 Syrniki|sirniki|syrnyky|cottage cheese pancakes|tvorozhniki|russian cheese pancakes|quark pancakes
@@ -403,13 +387,12 @@ Crumpets|crumpet|crumpets and butter|buttered crumpets|toasted crumpets|crumpets
 Welsh cakes|welsh cake|welshcakes|bakestones
 Oatcakes|oatcake|staffordshire oatcakes|staffordshire oatcake|scottish oatcakes
 Ricotta pancakes|lemon ricotta pancakes|ricotta hotcakes
-Corn fritters|corn fritter|sweetcorn fritters|zucchini fritters|fritters
+Corn fritters|corn fritter|sweetcorn fritters|zucchini fritters
 Ployes|ploye|buckwheat cakes|acadian ployes
 Hotteok|hoddeok|korean sweet pancake
 Scallion pancake|scallion pancakes|cong you bing|congyoubing|green onion pancake|green onion pancakes|spring onion pancake
 Jianbing|jian bing|jianbing guozi|chinese crepe|chinese breakfast crepe
 Dan bing|danbing|taiwanese egg crepe|egg crepe|egg pancake roll
-Banh xeo|vietnamese crepe|sizzling crepe
 Banh cuon|vietnamese rice rolls|banh uot
 Cheung fun|cheong fun|chee cheong fun|rice noodle rolls|rice noodle roll|steamed rice rolls|changfen
 Injera|enjera|injera firfir|firfir|fir fir|fit fit|fitfit
@@ -424,11 +407,9 @@ Cachapas|cachapa|cachapa con queso|venezuelan corn pancakes
 Pupusas|pupusa|pupusas de queso|pupusas revueltas
 Baleadas|baleada|baleada sencilla|honduran baleada
 Tortillas|tortilla|flour tortillas|corn tortillas|tortilla with butter|tortilla con queso|tortillas and beans
-Quesadilla|quesadillas|cheese quesadilla|sincronizada|sincronizadas
 Molletes|mollete|bean and cheese toast
 Enfrijoladas|enfrijolada|entomatadas|enchiladas
 Gorditas|gordita|sopes|sope|tlacoyos|tlacoyo|huaraches
-Burrito|burritos|bean burrito|bean and cheese burrito|burritos de machaca
 Tapioca crepe|tapioca|beiju|tapioca brasileira|tapioca com queijo|crepioca
 Cuscuz|cuscuz nordestino|cuscuz com ovo|brazilian couscous|cuscuz de milho
 Pao de queijo|pan de queso|brazilian cheese bread|pao de queso|cheese bread|chipa|chipas|pan de bono|pandebono|pan de yuca|pandeyuca|almojabana|almojabanas|cunape
@@ -461,21 +442,18 @@ Puff puff|puff puffs|puffpuff|bofrot|bofloat|boflot|togbei
 Vetkoek|fat cakes|fat cake|magwinya|amagwinya|vetkoek and mince
 Akara|akara and bread|akara and pap|bean cakes|bean cake|bean fritters|black eyed pea fritters|koose|kosai|acaraje
 Moin moin|moi moi|moimoi|moyin moyin|steamed bean pudding
-Youtiao|you tiao|chinese donut|chinese doughnut|chinese cruller|chinese fried dough|fried dough stick|fried dough sticks|yau ja gwai|yu char kway|cakwe|patongo|pa thong ko|patongko|youtiao and soy milk
+Youtiao|you tiao|chinese donut|chinese doughnut|chinese cruller|chinese fried dough|fried dough stick|fried dough sticks|yau ja gwai|yu char kway|cakwe|patongo|patongko|youtiao and soy milk
 Malasadas|malasada|portuguese donuts|portuguese donut|malassadas
 Loukoumades|lukumades|lokma|greek donuts|greek honey donuts
 Bomboloni|bombolone|krapfen|italian donut|italian donuts
-Zeppole|zeppoli
 Koeksister|koeksisters|koesister|koesisters
 Jalebi|jalebi fafda|fafda jalebi|fafda|jilebi|jilapi|jalebi and milk|doodh jalebi
-Apple fritter|apple fritters|fritter
+Apple fritter|apple fritters
 Bear claw|bear claws
-Churro waffle|churro pancakes
-Funnel cake|funnel cakes
 # ---- bread, toast and things on it
 Cinnamon toast|cinnamon sugar toast|cinnamon and sugar toast|sugar toast|butter and sugar toast|toast with cinnamon sugar|cinammon toast
 Milk toast|milktoast|toast in milk|bread and milk|bread in milk
-Cheese on toast|cheese toast|cheesy toast|toasted cheese|welsh rarebit|welsh rabbit|rarebit|cheese toastie|grilled cheese|grilled cheese sandwich|toastie|toasted sandwich|tosti
+Cheese on toast|cheesy toast|toasted cheese|welsh rarebit|welsh rabbit|rarebit|cheese toastie|grilled cheese|grilled cheese sandwich|toastie|toasted sandwich|tosti
 Ham and cheese toastie|ham and cheese sandwich|ham sandwich|ham and cheese toast|misto quente|tosta mista|bikini sandwich|sandwich mixto|ham and cheese melt
 Bread and cheese|cheese and bread|pan con queso|cheese sandwich|bread with cheese
 Pan con tomate|pa amb tomaquet|pan tumaca|pantumaca|tomato bread|tomato toast|tostada con tomate|tostada con aceite y tomate|tostada con aceite
@@ -488,10 +466,8 @@ Crispbread|crisp bread|knackebrod|knäckebröd|wasa|ryvita|rye crispbread
 Open sandwich|open faced sandwich|open face sandwich|smorrebrod|smørrebrød|smorgas|smörgås|kanapki|kanapka|buterbrod|butterbrot|belegtes brotchen
 Rusks|rusk|beskuit|ouma rusks|zwieback|beschuit|cake rusk|tea rusk|toast rusk|fette biscottate
 Crackers|saltines|soda crackers|cream crackers|crackers and cheese|crackers and butter|skyflakes
-Cookies|biscuits and tea|tea and biscuits|maria cookies|marie biscuits|galletas maria|galletas|cookies and milk|milk and cookies|digestive biscuits|digestives
 Biscotti|cantucci|biscotti and coffee
 Hagelslag|hagelslag on bread|chocolate sprinkles on bread|chocolate sprinkles|bread with chocolate sprinkles|boterham met hagelslag|meises|roti meses
-Fairy bread
 Vegemite|vegemite on toast|vegemite toast|vegemite and butter|vegemite and cheese|vegemite sandwich|vegimite|vegamite
 Marmite|marmite on toast|marmite toast|marmite and butter|marmite soldiers|bovril
 Bread and dripping|dripping on toast|bread and lard|schmalzbrot|smalec|chleb ze smalcem|zsiros kenyer
@@ -532,19 +508,13 @@ McGriddle|mcgriddles|mc griddle|mc griddles|sausage mcgriddle|sausage egg and ch
 Pancake on a stick|pancakes and sausage on a stick|sausage pancake on a stick|pancake wrapped sausage|pancake dogs
 Pigs in a blanket|pigs in blankets|pig in a blanket|sausage in a pancake|sausage wrapped in a pancake
 Kolache|kolaches|kolach|sausage kolache|fruit kolache|klobasnek|klobasniky|kolacky
-Sausage roll pastry|sausage rolls|sausage in pastry
 Sausage balls|sausage ball|sausage cheese balls
-Meat pie|meat pies|steak pie|mince and cheese pie|bacon and egg pie|egg and bacon pie
-Peanut butter and jelly sandwich uncrustable|uncrustable|uncrustables
-Hot pocket|hot pockets|breakfast hot pocket
-Bagel with cream cheese and tomato|bagel with the works
 Bialy|bialys|bialy with butter
 Pretzel|pretzels|soft pretzel|soft pretzels|brezel|breze|butterbrezel|butter pretzel|laugenbrezel
 Simit|simits|simit and tea|simit and cheese|turkish bagel|sesame bread ring|gevrek|koulouri|koulouria
 Burek|borek|börek|byrek|burek with cheese|meat burek|cheese burek|sirnica|zeljanica|su boregi|sigara boregi|bourekas|boureka|burekas|cheese bourekas
 Banitsa|banica|banitza|bulgarian banitsa
 Gibanica|gibanitsa
-Spanakopita|spinach pie|tiropita|tyropita|cheese pie|greek cheese pie|bougatsa|bougatsa with cream
 Gozleme|gözleme|turkish stuffed flatbread|turkish pancake
 Pide|turkish pide|pide with egg
 Lahmacun|lahmajun|lahmajoun|lahm bi ajin|sfiha
@@ -558,7 +528,7 @@ Steamed buns|steamed bun|baozi|bao|pork buns|pork bun|steamed pork buns|bbq pork
 Mantou|man tou|chinese steamed bread|fried mantou
 Soup dumplings|soup dumpling|xiaolongbao|xiao long bao|xlb
 Shengjianbao|sheng jian bao|shengjian|pan fried pork buns|pan fried buns
-Potstickers|pot stickers|guotie|jiaozi|gyoza|fried dumplings chinese|steamed dumplings
+Potstickers|pot stickers|guotie|jiaozi|gyoza|steamed dumplings
 Wonton soup|wontons|wonton|wonton noodles|wonton noodle soup|wantan mee|wonton mee
 Zongzi|zong zi|joong|bak chang|sticky rice dumpling|rice dumpling|rice dumplings
 Fan tuan|fantuan|ci fan tuan|sticky rice roll|taiwanese rice roll
@@ -566,8 +536,6 @@ Shaobing|shao bing|sesame flatbread|shaobing youtiao
 Rou jia mo|roujiamo|chinese hamburger
 Sesame balls|sesame ball|jian dui|jiandui|buchi
 Tofu pudding|douhua|dou hua|tofu fa|dau fu fa|tau huay|tau foo fah|doufunao|tofu brain|taho|soybean pudding
-Tofu|tofu and rice|fried tofu|tahu|tokwa
-Tempeh|tempe|tempe goreng
 Sticky rice|glutinous rice|xoi|xoi man|xoi xeo|xoi ga|khao niao|khao niew|lo mai fan
 Rice|white rice|steamed rice|bowl of rice|plain rice|gohan|bap
 Fried rice|garlic fried rice|sinangag|garlic rice|nasi goreng|breakfast fried rice|bacon fried rice|kimchi fried rice|khao pad|chahan
@@ -575,7 +543,7 @@ Rice and beans|beans and rice|arroz con frijoles|arroz y frijoles|rice and peas|
 Gallo pinto|gallopinto|pinto|gallo pinto con huevo
 Casamiento|casamiento salvadoreno
 Calentado|calentao|calentado paisa|recalentado
-Refried beans|frijoles refritos|frijoles|beans|black beans|frijoles negros|frijoles volteados|beans and tortillas|frijoles con crema|beans and cream
+Refried beans|frijoles refritos|frijoles|black beans|frijoles negros|frijoles volteados|beans and tortillas|frijoles con crema|beans and cream
 Desayuno tipico|desayuno típico|plato tipico|desayuno chapin|desayuno catracho|eggs beans and plantains|central american breakfast
 Waakye|waache|wakye
 Githeri
@@ -589,9 +557,7 @@ Vada|medu vada|vadai|medhu vada|vada sambar|sambar vada|masala vada
 Sambar|sambhar
 Puttu|puttu kadala|puttu and kadala|pittu|puttu and banana
 Idiyappam|idiappam|string hoppers|string hopper|noolappam|putu mayam
-Pesarattu|adai|adai dosa|moong dal chilla|chilla|cheela|besan chilla|besan cheela
-Dhokla|khaman|khaman dhokla|khandvi
-Thepla|methi thepla|theplas|khakhra|khakra
+Dhokla|khaman|khaman dhokla
 Misal pav|misal|missal pav|usal pav
 Vada pav|wada pav|vada pao|batata vada
 Pav bhaji|bhaji pav|pao bhaji
@@ -600,12 +566,11 @@ Halwa puri|halwa poori|puri halwa|halwa puri chana|puri chana|chana puri
 Chole|chana|chana masala|chole kulcha|kulcha chole
 Halwa|suji halwa|sooji halwa|sheera|kesari|rava kesari
 Roti|rotis|chapati|chapatti|chapathi|chapati and chai|chapati and beans|phulka|roti and sabzi
-Roti canai|roti prata|prata|roti parata|roti telur|roti chanai|roti canai and dhal|murtabak|martabak
+Roti canai|roti prata|prata|roti parata|roti telur|roti chanai|roti canai and dhal
 Naan|nan|naan and chai|kulcha|sheermal|bakarkhani|taftan
 Dal|daal|dal bhat|dal chawal|dal and rice|parippu
 Litti chokha|litti|sattu|sattu paratha|sattu drink
 Dalia|daliya|broken wheat porridge|lapsi
-Curd rice|thayir sadam|panta bhat|pakhala|pazhaya sadam|fermented rice
 Kiribath|kiri bath|milk rice|kiribath and lunu miris
 Pol roti|pol rotti|coconut roti|pol sambol|coconut sambol
 Mas huni|mashuni|mas huni and roshi|roshi
@@ -616,10 +581,8 @@ Lassi|sweet lassi|salty lassi|mango lassi|chaas|ayran|doogh|laban
 Filter coffee|filter kaapi|kaapi|south indian filter coffee
 # ---- porridges and cereals
 Cream of wheat|farina|cream o wheat|creamofwheat|malt o meal|maltomeal|crema de trigo|wheat porridge|cream of rice|semolina porridge|semolina|griessbrei|mannaya kasha|manka|suji porridge
-Porridge with fruit|rice porridge with cinnamon|risgrot|risengrod|risgrynsgrot|milchreis|arroz con leche|rice pudding|arroz en leche
 Kasha|buckwheat|buckwheat porridge|buckwheat kasha|grechka|buckwheat groats|kasha with milk
 Millet porridge|millet|psheno|millet kasha|hausa koko|koko|koko and koose|millet congee
-Cornmeal porridge|cornmeal|jamaican cornmeal porridge|corn porridge|maize porridge|akamu|ogi|pap|ogi and akara|mealie pap|mieliepap|maize meal|uji|sadza|nshima|ugali|slap pap|phutu
 Cornmeal mush|corn mush|mush|fried mush|fried cornmeal mush|hasty pudding
 Polenta|polenta with milk|fried polenta|polenta and eggs|creamy polenta|mamaliga
 Hominy porridge|hominy corn porridge|peanut porridge|plantain porridge|green banana porridge
@@ -628,8 +591,6 @@ Colada|colada de avena|avena colombiana|oatmeal drink|quaker drink|colada morada
 Api|api morado|api con pastel
 Quinoa|quinoa porridge|quinoa bowl|quinoa breakfast bowl|quinua
 Oat bran|bran|wheat germ|wheat bran
-Granola bowl
-Muesli bar bowl|bircher bowl
 Barley porridge|barley|ohrapuuro
 Rye porridge|ruispuuro
 Ragi porridge|ragi malt|ragi mudde|ragi java|finger millet porridge
@@ -639,13 +600,11 @@ Noodle soup|noodles|noodle|soup noodles|rice noodle soup|rice noodles|beef noodl
 Hot dry noodles|re gan mian|reganmian|wuhan noodles|wuhan hot dry noodles
 Instant noodles|ramen|instant ramen|ramen noodles|cup noodles|cup of noodles|maggi|maggi noodles|indomie|indomie and egg|mi goreng|pancit canton
 Macaroni soup|macaroni soup with ham|hong kong macaroni soup|ham macaroni soup|sopas|filipino macaroni soup
-Bun bo hue|bun bo|hue beef noodle soup|bun rieu|bun cha|bun
 Hu tieu|hu tiu|hu tieu nam vang|kuy teav|kuyteav|phnom penh noodles
-Laksa|curry laksa|asam laksa|curry mee|mee siam|mee rebus|mee goreng|lontong|lontong sayur|soto|soto ayam|bubur
 Nasi uduk|nasi kuning|nasi goreng telur
 Bee hoon|fried bee hoon|economy bee hoon|bihun goreng|fried vermicelli
 Kimbap|gimbap|kim bap|triangle kimbap|samgak kimbap
-Gilgeori toast|korean street toast|street toast|korean toast|isaac toast|korean egg toast|egg drop sandwich
+Gilgeori toast|korean street toast|korean toast|isaac toast|korean egg toast|egg drop sandwich
 Kimchi|kimchee|kim chi|kimchi and rice|rice and kimchi|banchan
 Soup and rice|gukbap|guk bap|guk|rice and soup|kongnamul gukbap|haejangguk|hangover soup|seolleongtang|miyeokguk|seaweed soup
 Japanese breakfast|traditional japanese breakfast|japanese breakfast set|rice miso soup and fish|asagohan
@@ -654,61 +613,44 @@ Nori|seaweed|dried seaweed|roasted seaweed|gim|furikake|rice with furikake
 Ochazuke|chazuke|tea over rice|tea rice
 Ogura toast|red bean toast|anko toast
 Mochi|kirimochi|grilled mochi|ozoni
-Soup|broth|chicken broth|bone broth|caldo|caldo de pollo|consome|caldo de costilla|rib broth
 Changua|changua bogotana|milk and egg soup|colombian milk soup
-Sancocho|encebollado|ecuadorian fish soup
 Lentil soup|lentils|adasi|shorbat adas
 Bissara|bessara|bisara|moroccan fava soup|fava bean soup
 Harira|harira soup
 Ash reshteh|ash|ashe reshteh
-Tripe soup breakfast|iskembe|ishkembe|shkembe chorba|ciorba de burta|flaki
 # ---- baked and sweet
-Sticky bun|sticky buns|pecan sticky bun|pecan sticky buns|pecan rolls|pecan roll|caramel rolls|caramel roll|schnecken|sticky roll|caramel pecan rolls|orange rolls
+Sticky bun|sticky buns|pecan sticky bun|pecan sticky buns|pecan rolls|pecan roll|caramel rolls|caramel roll|schnecken|sticky roll|caramel pecan rolls
 Honey bun|honey buns|honeybun|honeybuns|glazed honey bun|iced honey bun
-Sweet roll|sweet rolls|breakfast roll sweet|butterhorn|butterhorns
 Hot cross bun|hot cross buns
 Teacake|toasted teacake|teacakes|tea cake|currant bun|fruit loaf|barmbrack|bara brith|malt loaf
-Raisin bread|cinnamon raisin bread|cinnamon swirl bread|cinnamon bread|fruit bread|fruit toast
+Raisin bread|cinnamon raisin bread|cinnamon swirl bread|cinnamon bread|fruit toast
 Soda bread|irish soda bread|soda farl|wheaten bread|brown bread|boston brown bread
 Cornbread|corn bread|corn pone|corn cakes|cornbread and milk|cornbread and buttermilk|spoonbread|hot water cornbread|skillet cornbread|pan de elote|cornbread muffin|corn sticks
-Challah|challah bread|challah toast|egg bread
-Milk bread|shokupan|japanese milk bread|thick toast|pan de leche
+Challah|challah bread|challah toast
 Hawaiian rolls|hawaiian bread|hawaiian sweet rolls|portuguese sweet bread|pao doce|massa sovada
 Babka|chocolate babka|cinnamon babka
 Panettone|pandoro|stollen
 Ensaymada|ensaimada|ensaymadas|ensaimadas
 Bizcocho|bizcochos|magdalenas|magdalena|madeleines|madeleine|sobaos
-Cake|breakfast cake|pound cake slice|loaf cake|marble cake|bolo|bolo de fuba|bolo de cenoura|ciambella|ciambellone|plumcake
 Ontbijtkoek|peperkoek|dutch breakfast cake|pain d epices
 Gooey butter cake|st louis gooey butter cake|butter cake
-Pie|apple pie|slice of pie|pie for breakfast|pumpkin pie
 Turnover|apple turnover|apple turnovers|cherry turnover|turnovers|chausson aux pommes
 Strudel|apple strudel|apfelstrudel
-Puff pastry|palmier|palmiers|elephant ear cookies|palmeras
 Sfogliatella|sfogliatelle|lobster tail pastry
 Maritozzo|maritozzi|maritozzo con la panna
 Brioche con gelato|brioche col tuppo|granita and brioche|granita con brioche|granita
-Cannoli|cannolo
 Cardamom bread|pulla|korvapuusti|finnish cinnamon roll
-Karelian pie|karelian pies|karjalanpiirakka|karjalanpiirakat|karelian pasty|karelian pasties
+Karelian pie|karelian pies|karjalanpiirakka|karjalanpiirakat|karelian pasty|karelian pasties|munavoi|karelian pie with egg butter
 Lefse|lefse with butter|lefse and sugar|potato lefse
 Semla|semlor|cream bun|cream buns
 Skolebolle|skoleboller|skolebrod|boller|bolle
 Kifli|kifla|kifle|kiflice|rogal|rogaliki|pogaca|pogacha|pogacsa
-Granola cookies|oatmeal cookie|oatmeal cookies|breakfast oatmeal cookies
-Rice krispie treat|rice krispies treat|rice krispie treats|rice crispy treat|rice crispy treats
-Snack cake|snack cakes|little debbie|zebra cakes|swiss rolls|twinkie|twinkies|oatmeal creme pie|oatmeal cream pie|donut sticks|pecan twirls|pecan spinwheels|danish snack cake
 Puto|puto bumbong|puto maya|kutsinta|bibingka|suman|biko|kakanin|palitaw
 Kuih|kueh|kue|kuih muih|nyonya kuih|apam balik|putu piring|serabi|onde onde
 Pisang goreng|goreng pisang|banana fritters|fried banana fritters|fried banana|turon
 Kanom krok|khanom krok|coconut pancakes|coconut rice pancakes
-Mango sticky rice|mango and sticky rice|sticky rice and mango
 Pamonha|pamonhas|curau|canjica|mingau|mingau de aveia|mingau de milho
-Tamal de elote sweet|uchepos|uchepo
 Pan de coco|coco bread|coconut bread
-Ice cream|ice cream for breakfast|bowl of ice cream
-Chocolate|chocolate bar|piece of chocolate|bread and chocolate|pan con chocolate|chocolate sandwich
-Candy|leftover halloween candy|candy bar
 # ---- fruit, dairy and drinks the list was missing
 Yogurt parfait|parfait|fruit parfait|yogurt and granola parfait|berry parfait|granola parfait|fruit and yogurt parfait|yogurt parfaits|parfaits|breakfast parfait|greek yogurt parfait|yoghurt parfait
 Strawberries|strawberry|sliced strawberries|strawberries and cream|fresh strawberries|strawberrys|strawberies|strawberries and yogurt
@@ -728,83 +670,61 @@ Dates|date|medjool dates|dates and milk|dates and coffee|dates and tahini|stuffe
 Figs|fig|fresh figs|dried figs|figs and honey
 Apricots|apricot|dried apricots
 Nuts|almonds|walnuts|mixed nuts|cashews|pecans|peanuts|trail mix|nuts and seeds
-Coconut|coconut flakes|shredded coconut|fresh coconut
-Avocado half|half an avocado|sliced avocado|avocado slices|avocado with salt|palta|aguacate
-Avocado shake|avocado smoothie|avocado milkshake|sinh to bo|jus alpukat|vitamina de abacate
 Juice|fruit juice|glass of juice|cranberry juice|grape juice|pineapple juice|tomato juice|v8|vegetable juice|carrot juice|green juice|juice box|capri sun|fresh juice|jugo|suco|mango juice|guava juice|pog|pomegranate juice
 Apple juice|apple cider|hot apple cider|apple juice box|jugo de manzana|apple juce
 Chocolate milk|choccy milk|choco milk|chocolate milkshake|yoohoo|yoo hoo|choc milk|chocomilk|leche con chocolate|toddynho|nescau
-Milkshake|shake|vanilla milkshake|strawberry milkshake|banana milkshake
-Water|glass of water|lemon water|warm lemon water|hot lemon water|water with lemon|hot water|ice water|agua
-Soy milk and youtiao|doujiang youtiao|soy milk soup|xian doujiang|savory soy milk|salty soy milk
-Coconut water|agua de coco|coconut juice|buko juice
-Sugarcane juice|sugar cane juice|guarapo|caldo de cana|nuoc mia
 Aguapanela|agua de panela|agua panela|aguapanela con queso|panela water
-Lemonade|limeade|limonada
-Energy drink|red bull|monster|celsius|monster energy
-Soda|coke|diet coke|pepsi|mountain dew|dr pepper|pop|cola
-Kombucha
-Mimosa substitute sparkling juice|sparkling cider|sparkling apple juice
-Yakult|probiotic drink|actimel
-Malta|malt drink|malta guinness|malta india|maltina|supermalt
 Sahlab|sahlep|salep|sachlav
-Boza|bosa
-Kvass|kompot|compot|uzvar
 Cafe de olla|pot coffee|mexican coffee
-Cafe con leche y pan|cafe con leche y tostada|cafe y tostada
-Coffee milk|rhode island coffee milk
-Frappe|greek frappe|freddo espresso|freddo cappuccino
-Arabic coffee|qahwa|gahwa|coffee and dates|cardamom coffee|saudi coffee
-Greek coffee|ellinikos|bosnian coffee
-Kopi|kopi o|kopi c|kopi susu|teh o|teh c|yuenyeung|yuanyang|kopi cham
-Thai iced tea|cha yen|thai tea|thai iced coffee|oliang
-Barley tea|mugicha|boricha|corn tea|genmaicha|sencha|hojicha
-Hibiscus tea|karkade|karkadeh|agua de jamaica|jamaica|zobo|sorrel|bissap
-Ginger tea|lemon ginger tea|honey lemon tea|honey lemon water|salabat|adrak chai
-Turmeric milk|golden milk|haldi doodh
-Kefir drink|ryazhenka|sour milk|soured milk|filmjolk|filmjölk|maas|amasi|maziwa lala|mursik
 # ---- the plates that have a name
 Cold pizza|leftover pizza|pizza for breakfast|cold leftover pizza|last nights pizza
-Leftovers|leftover|last nights dinner|last nights leftovers|leftover chinese food|cold chinese food|leftover pasta|cold pasta|leftover rice|leftover curry|leftover fried chicken|cold fried chicken|dinner for breakfast
 Protein bar|protein bars|protien bar|high protein bar|quest bar|clif bar|cliff bar|rxbar|rx bar|energy bar|power bar|larabar|luna bar|perfect bar|built bar|barebells
 Energy balls|energy bites|protein balls|protein bites|bliss balls|date balls|oat bites
 Rice cakes|rice cake|rice cake with peanut butter|puffed rice cakes|rice crackers
-Vitamins|multivitamin|gummy vitamins|vitamin|flintstones vitamins
 Turkish breakfast|kahvalti|kahvaltı|serpme kahvalti|turkish breakfast spread|turkish breakfast plate|van kahvaltisi
 Continental breakfast|continental|hotel breakfast|breakfast buffet|hotel breakfast buffet
-Brunch|sunday brunch
 Breakfast burger|brekkie burger|brekky burger|egg burger|bacon and egg burger
-Breakfast nachos|breakfast tostada|breakfast tostadas|breakfast enchiladas
-Breakfast salad|side salad|salad
-Breakfast sausage roll|sausage and egg roll
-Garbage plate breakfast|breakfast plate|breakfast platter|breakfast combo|breakfast sampler|breakfast special
-Pancakes and sausage|sausage and pancakes|pancakes and bacon|bacon and pancakes|pancakes and eggs|eggs and pancakes|waffles and bacon|waffles and eggs
-Bacon and toast|toast and bacon|eggs bacon and toast|bacon eggs and toast|eggs toast and bacon
 Nan o panir|noon o paneer|nan panir sabzi|noon panir|bread cheese and herbs|sabzi khordan|persian breakfast|noon barbari|barbari|barbari bread|sangak
-Sarshir and honey|khameh asal|honey and cream|cream and honey
 Ajvar|ajvar and bread|lutenitsa|lyutenitsa|ljutenica|zacusca
 Kalles kaviar|kaviar|kalles|cod roe spread|tube caviar|kaviar and egg
 Mackerel in tomato|makrell i tomat|makrel i tomat|mackerel in tomato sauce
-Leverpostej on rye
-Karjalanpiirakka with egg butter|munavoi|egg butter
-Blueberry soup|blabarssoppa|mustikkakeitto|rose hip soup|nyponsoppa|fruit soup
+Blueberry soup|blabarssoppa|mustikkakeitto|rose hip soup|nyponsoppa
 Ollebrod|øllebrød|rye bread porridge
 Rommegrot|rømmegrøt|sour cream porridge
-Skyr with berries
 Zopf|butterzopf|zopf and butter|sunday zopf
-Bircher muesli with cream
-Jause|brotzeit|german breakfast|fruhstuck|frühstück
-Pan con palta chilena|marraqueta con palta
-Once chilena
-Medialunas con cafe con leche|cafe con leche y medialunas|cafe con medialunas
-Yerba mate and facturas|mate and facturas|mate con facturas
-Tostadas con manteca|tostadas con mermelada|tostada con mantequilla|toast with butter and jam|tostadas con manteca y mermelada
-Pao na chapa|pao com manteiga|pao frances|pao com manteiga na chapa|pao com ovo|cafe com leite|cafe da manha
-Acai na tigela com granola
-Petit dejeuner|french breakfast|cafe et croissant|coffee and croissant|croissant and coffee|cappuccino and cornetto|cornetto e cappuccino|italian breakfast|colazione
-Desayuno|spanish breakfast|cafe con churros
-Tea and toast|toast and tea|tea with toast
-Coffee and donuts|donuts and coffee|coffee and a donut|coffee and doughnuts
-Cookies and coffee
-Bagel and coffee|coffee and a bagel
-Milk and cereal bowl
+Shokupan|japanese milk bread|thick toast|pan de leche|hokkaido milk bread
+Rice pudding|arroz con leche|risgrot|risengrod|risgrynsgrot|milchreis|arroz en leche|rice porridge with cinnamon|kheer
+Iskembe|ishkembe|shkembe chorba|ciorba de burta|flaki|turkish tripe soup
+Sweet rolls|sweet roll|butterhorn|butterhorns|orange rolls|orange roll
+Cake|breakfast cake|loaf cake|marble cake|bolo|bolo de fuba|bolo de cenoura|ciambella|ciambellone|plumcake|pound cake|lemon loaf|lemon pound cake|iced lemon loaf
+Zucchini bread|pumpkin bread|pumpkin loaf|cranberry bread|date nut bread|quick bread|courgette bread
+Uchepos|uchepo|sweet corn tamales
+Palmiers|palmier|elephant ear cookies|palmeras|puff pastry
+Savory soy milk|xian doujiang|salty soy milk|soy milk soup|doujiang youtiao|soy milk and youtiao
+Pao na chapa|pao com manteiga|pao frances|pao com manteiga na chapa|pao com ovo
+Maria cookies|marie biscuits|galletas maria|galletas|cookies and milk|milk and cookies|biscuits and tea|tea and biscuits|digestive biscuits|digestives|cookies
+Breakfast poutine
+Caldo de costilla|rib broth|caldo|caldo de pollo|consome|chicken broth|bone broth|broth|soup
+Encebollado|ecuadorian fish soup|encebollado de pescado
+Laksa|curry laksa|asam laksa|curry mee
+Mee siam|mee rebus|mee goreng
+Lontong|lontong sayur
+Soto ayam|soto
+Bun bo hue|bun bo|hue beef noodle soup
+Bun rieu|crab noodle soup
+Pesarattu|moong dal dosa
+Chilla|cheela|besan chilla|besan cheela|moong dal chilla|pudla
+Adai|adai dosa
+Thepla|methi thepla|theplas
+Khakhra|khakra|khakhara
+Curd rice|thayir sadam
+Panta bhat|pakhala|pazhaya sadam|fermented rice|poita bhat
+Cornmeal porridge|cornmeal|jamaican cornmeal porridge|corn porridge|maize porridge
+Ogi|akamu|ogi and akara|nigerian pap
+Mealie pap|mieliepap|pap|pap and milk|maize meal|slap pap|phutu|sadza|nshima|ugali
+Uji|uji porridge|millet uji
+Sour milk|soured milk|ryazhenka|filmjolk|filmjölk|maas|amasi|maziwa lala|mursik
+Bacon and egg pie|egg and bacon pie|bacon egg pie
+Spanakopita|spinach pie
+Tiropita|tyropita|cheese pie|greek cheese pie
+Bougatsa|bougatsa with cream

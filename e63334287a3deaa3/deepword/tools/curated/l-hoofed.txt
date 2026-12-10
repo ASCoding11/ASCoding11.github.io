@@ -1,30 +1,177 @@
 list: hoofed
-# Curated answers for the list "hoofed" (bank file l-hoofed.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "hoofed" (bank file l-hoofed.js), in our own words. How this file works is at the top
+# of tools/curate.js. Prompts that use the list:
 #   489 | Name an animal with hooves
-# One answer per line, in any spelling the list accepts (node tools/curate.js show hoofed prints them).
+# The list already has the wild species. This file ranks what people say, adds the farmyard words (bull, calf, lamb,
+# stallion, piglet ...) and well-known breeds as spellings of their animal, and adds the few real answers missing.
 # Then: node tools/curate.js check hoofed
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: the farm, then the zoo.
+horse
+cow
+deer
+--- 3
+pig
+goat
+sheep
+donkey
+zebra
+giraffe
+moose
+--- 10
+buffalo
+bison
+elk
+camel
+reindeer
+antelope
+llama
+pony
+mule
+ox
+gazelle
+wild boar
+yak
+mountain goat
+bighorn sheep
+water buffalo
+impala
+musk ox
+warthog
+oryx
+--- 30
+# Past here an answer scores 70: animals an animal fan knows, seldom said first.
+pronghorn
+white tailed deer
+mule deer
+red deer
+springbok
+kudu
+eland
+dromedary
+bactrian camel
+mustang
+cape buffalo
+peccary
+zebu
+fallow deer
+roe deer
+white rhino
+black rhino
+plains zebra
+pygmy hippo
+przewalskis horse
+vicuna
+guanaco
+sable antelope
+waterbuck
+hartebeest
+chamois
+mouflon
+dall sheep
+muntjac
+sika deer
+chital
+ruminant
+wild goat
+ungulate
+zonkey
+zorse
+hinny
+wisent
+gemsbok
+thomsons gazelle
+blue wildebeest
+grevys zebra
+indian rhino
+woolly rhinoceros
+irish elk
+mouse deer
+musk deer
+key deer
+nilgai
+blackbuck
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+okapi
+tapir
+hippopotamus
+rhinoceros
+dik dik
+wildebeest
+ibex
+alpaca
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable and a small joy: the big-nosed steppe antelope, the corkscrew-horned goat, the stout mountain
+# goat-ox, the long-necked "giraffe gazelle", the pig with tusks through its snout, the striped forest antelope,
+# the world's smallest deer and the half-striped zebra that died out.
+saiga
+markhor
+takin
+gerenuk
+babirusa
+bongo
+pudu
+quagga
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- farmyard words and breeds, as spellings of their animal
+horse|stallion|mare|foal|colt|filly|gelding|steed|equine|racehorse|race horse|thoroughbred|clydesdale|arabian horse|arabian|quarter horse|appaloosa|palomino|pinto|percheron|lipizzaner|andalusian|morgan horse|icelandic horse|fjord horse|draft horse|draught horse|shire horse|bronco|friesian|paint horse|miniature horse|mini horse|falabella|brumby
+pony|shetland pony|welsh pony|connemara pony|chincoteague pony|exmoor pony|dartmoor pony|shetland
+cow|cattle|domestic cow|bull|calf|steer|heifer|bullock|bovine|dairy cow|beef cow|longhorn|texas longhorn|highland cow|highland cattle|angus|black angus|holstein|jersey cow|hereford|charolais|guernsey|ankole|watusi|ankole watusi
+zebu|brahman|brahma bull|brahman bull|humped cattle
+ox|oxen
+pig|piglet|sow|swine|pot bellied pig|potbellied pig|kunekune|tamworth|berkshire pig|duroc|mangalica|mangalitsa|woolly pig|guinea hog|yorkshire pig|hampshire pig
+wild boar|feral hog|feral pig|razorback|wild hog
+goat|kid|billy goat|nanny goat|billy|pygmy goat|nubian goat|angora goat|cashmere goat|boer goat|kiko goat
+sheep|domestic sheep|lamb|ram|ewe|merino|merino sheep|suffolk sheep|jacob sheep|soay sheep|dorper
+deer|fawn|doe|buck|stag|hart|hind
+donkey|jenny|jack donkey|moke
+mule deer|blacktail|blacktail deer
+wild goat|bezoar
+# ---- other names for answers the list already has
+pere davids deer|elaphurus|milu
+thin plate beast|elasmotherium|siberian unicorn
+irish elk|megaloceros
+dorcas gazelle|dorcas
+cuviers gazelle|cuvier gazelle
+feas muntjac|fea muntjac
+bharal|himalayan blue sheep
+gayal|mithun
+banteng|bali cattle
+# ---- real answers the list is missing
+# (the wild donkey's usual name trips the school-safe word filter, so it goes in under this one)
+African wild donkey|wild donkey|somali wild donkey|nubian wild donkey
+Zonkey|zedonk|zebra donkey|zebroid
+Zorse|zebra horse|zebrule
+Chinkara|indian gazelle
+Kashmir stag|hangul
+Ungulate|ungulates|hoofed mammal
+Camelid|camelids
+Equid|equids
+Bovid|bovids
+Cervid|cervids
+Paraceratherium|indricotherium|baluchitherium|giant rhino
+Eohippus|dawn horse|hyracotherium
+Entelodont|hell pig|daeodon
+Brontotherium|titanothere|megacerops|thunder beast
+Macrauchenia
+Toxodon
+Sivatherium
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Doubles of hand-written answers (their names are added above as spellings of cow, sheep and Pere David's deer).
+cattle
+bull
+domestic sheep
+elaphurus
+# A mislabelled fossil name: no warthog ever lived in North America.
+nearctic warthogs
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+thin plate beast|Elasmotherium

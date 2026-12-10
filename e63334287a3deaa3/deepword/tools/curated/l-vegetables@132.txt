@@ -1,22 +1,103 @@
 prompt: 132 | Name a root vegetable
-# List "vegetables", filter ^(carrot|potato|sweet potato|beet|radish|turnip|parsnip|rutabaga|onion|garlic|ginger|yam|cassava|taro|daikon|shallot|celeriac|salsify|jicama|horseradish|kohlrabi|lotus root|water chestnut)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "vegetables". The filter is a hand-written set of 23 names. It counts bulbs and other underground parts
+# (onion, garlic, ginger, water chestnut) and the swollen stem of kohlrabi along with true roots, so [add] lets in
+# the rest of the same kinds that the list has: the other potatoes and onions, the Andean tubers, the yams.
+# A line must be a name the filter spells out or one under [add].
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first.
+carrot
+potato
+beet
+--- 3
+turnip
+radish
+sweet potato
+onion
+parsnip
+yam
+ginger
+--- 10
+garlic
+rutabaga
+cassava
+horseradish
+taro
+daikon
+shallot
+jicama
+kohlrabi
+celeriac
+red onion
+water chestnut
+turmeric root
+new potato
+russet potato
+red potato
+white onion
+sweet onion
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Underground, real, and a small joy to remember.
+salsify
+jerusalem artichoke
+lotus root
+burdock
+wasabi
+mangelwurzel
+ube
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Roots, tubers, corms and bulbs the filter's 23 names leave out. All are on the list (or added in
+# l-vegetables.txt).
+red onion
+white onion
+sweet onion
+pearl onion
+cipollini
+elephant garlic
+black garlic
+new potato
+russet potato
+red potato
+purple potato
+fingerling potato
+turmeric root
+galangal
+wasabi
+jerusalem artichoke
+burdock
+parsley root
+black radish
+watermelon radish
+korean radish
+arrowroot
+malanga
+yacon
+oca
+ulluco
+mashua
+arracacha
+maca
+scorzonera
+skirret
+crosne
+rampion
+mangelwurzel
+sugar beet
+ube
+chinese yam
+elephant foot yam
+konjac
+tiger nut
+wapato
+camas
+breadroot
+groundnut
+bellflower root
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

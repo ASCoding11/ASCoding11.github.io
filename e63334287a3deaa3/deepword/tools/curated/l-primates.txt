@@ -2,29 +2,179 @@ list: primates
 # Curated answers for the list "primates" (bank file l-primates.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   487 | Name a monkey, ape or other primate
-# One answer per line, in any spelling the list accepts (node tools/curate.js show primates prints them).
+# The data already has hundreds of species, so this file ranks what people say, adds the everyday names and the
+# famous fossil relatives the data missed, and leaves the long tail of species as the deep answers.
 # Then: node tools/curate.js check primates
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: the word in the question, the zoo apes, then the monkeys everybody has seen on TV.
+monkey
+gorilla
+chimpanzee
+--- 3
+orangutan
+ape
+baboon
+lemur
+gibbon
+spider monkey
+howler monkey
+--- 10
+mandrill
+macaque
+capuchin
+marmoset
+squirrel monkey
+tamarin
+ring tailed lemur
+silverback
+rhesus monkey
+japanese macaque
+mountain gorilla
+golden lion tamarin
+pygmy marmoset
+great ape
+caveperson
+lowland gorilla
+colobus monkey
+vervet monkey
+langur
+snub nosed monkey
+--- 30
+# Past here an answer scores 70: known to anyone who likes animals, seldom said first.
+emperor tamarin
+barbary macaque
+mouse lemur
+night monkey
+woolly monkey
+old world monkey
+new world monkey
+simian
+sumatran orangutan
+bornean orangutan
+white faced capuchin
+cotton top tamarin
+olive baboon
+green monkey
+saki
+titi monkey
+guenon
+mangabey
+patas monkey
+leaf monkey
+gray langur
+crab eating macaque
+prosimian
+homo erectus
+hominin
+australopithecine
+lar gibbon
+black and white colobus
+red colobus
+ruffed lemur
+blue monkey
+hamadryas baboon
+lion tamarin
+common marmoset
+tufted capuchin
+red howler
+black howler
+pig tailed macaque
+lion tailed macaque
+lesser ape
+eastern gorilla
+cro magnon
+chacma baboon
+western chimpanzee
+black lemur
+dwarf lemur
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+human
+bonobo
+aye aye
+tarsier
+slow loris
+bush baby
+proboscis monkey
+neanderthal
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun to think of: the singing ape, the grass-eating "bleeding heart" monkey, the dancing lemur,
+# the biggest lemur, the bald red-faced monkey, the slow night climber, the mandrill's plainer cousin, and the giant
+# extinct ape.
+siamang
+gelada
+sifaka
+indri
+uakari
+potto
+drill
+gigantopithecus
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- everyday names for answers the list already has
+human|woman|mankind|humankind|human being|human beings|homo sapien|modern human
+caveperson|caveman|cave man|cavewoman|cave woman|cavemen
+neanderthal|neandertal|homo neanderthalensis|neanderthal man|neanderthals
+heidelberg man|homo heidelbergensis
+ape|hominoid|hominoids
+simian|anthropoid|anthropoids
+new world monkey|platyrrhine
+australopithecine|australopithecus|australopithecus afarensis|australopith
+robust australopithecines|paranthropus|nutcracker man|robust australopithecine
+pygmy marmoset|finger monkey|pocket monkey|thumb monkey
+japanese macaque|japanese snow monkey|japanese monkey
+crab eating macaque|cynomolgus monkey|cynomolgus macaque|java macaque|java monkey
+crested macaque|celebes ape|black ape
+white faced capuchin|white faced monkey
+capuchin|organ grinder monkey
+skywalker hoolock gibbon|skywalker gibbon|gaoligong hoolock gibbon
+bamboo lemur|gentle lemur
+woolly lemur|avahi
+sifaka|dancing lemur
+indri|babakoto
+allens swamp monkey|swamp monkey
+patas monkey|patas|military monkey|red guenon
+gelada|bleeding heart monkey|bleeding heart baboon
+hamadryas baboon|hamadryas
+chacma baboon|chacma
+proboscis monkey|big nosed monkey|big nose monkey|bekantan
+pig tailed langur|simakobu
+barbary macaque|gibraltar monkey|gibraltar ape|gibraltar macaque
+klosss gibbon|kloss gibbon|mentawai gibbon|dwarf siamang
+orangutan|orang|orangoutan|red ape
+moustached tamarin|mustached tamarin
+coppery titi monkey|coppery titi
+red bellied titi monkey|dusky titi monkey
+preusss monkey|preuss monkey
+blue monkey|samango monkey
+collared mangabey|cherry crowned mangabey
+silverback|silver back|silverback gorilla male
+# ---- groups and fossil relatives the data missed
+Great ape|great apes|hominid|hominids|hominidae
+Lesser ape|lesser apes|small ape
+Catarrhine|catarrhines
+Strepsirrhine|strepsirrhines|wet nosed primate
+Haplorhine|haplorhines|dry nosed primate
+Surili|surilis
+Homo erectus|upright man
+Homo habilis|handy man
+Homo floresiensis|flores man|hobbit|the hobbit
+Homo naledi
+Cro Magnon|cro magnon man|cromagnon|early modern human
+Ardipithecus|ardi|ardipithecus ramidus
+Gigantopithecus|gigantopithecus blacki|giant ape
+Proconsul
+Koala lemur|megaladapis
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# A famous faked photograph of a spider monkey, not a kind of primate.
+de loyss ape
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+caveperson|Caveman
+lutungs or leaf monkeys|Lutung

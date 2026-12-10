@@ -1,0 +1,159 @@
+list: flightless
+# Curated answers for the list "flightless" (bank file l-flightless.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   66 | Name a bird that can't fly
+#   697 | Name a bird that cannot fly or barely ever does
+# A closed set in the wild: the ratites, every penguin, the island rails, ducks, grebes and one cormorant that gave
+# up flying, the one flightless parrot, and the flightless birds people have wiped out or that died out long ago.
+# Each add below is a bird that is (or was) truly flightless, checked against what is known of it.
+# Then: node tools/curate.js check flightless
+
+[said]
+# What a class says: the two giants and the bird from the films, then the farmyard and the penguin species.
+penguin
+ostrich
+emu
+--- 3
+kiwi
+chicken
+dodo
+cassowary
+emperor penguin
+rhea
+turkey
+--- 10
+king penguin
+little penguin
+rockhopper penguin
+adelie penguin
+african penguin
+galapagos penguin
+macaroni penguin
+gentoo penguin
+chinstrap penguin
+humboldt penguin
+magellanic penguin
+yellow eyed penguin
+southern cassowary
+brown kiwi
+greater rhea
+royal penguin
+northern rockhopper penguin
+guinea fowl
+elephant bird
+fiordland penguin
+--- 30
+snares penguin
+erect crested penguin
+crested penguin
+somali ostrich
+darwins rhea
+pekin duck
+
+[lure]
+# The three "clever" answers: the internet's favourite parrot and the two famous extinct ones.
+kakapo
+moa
+great auk
+
+[gem]
+# Birds that gave up flying where nothing hunted them: New Zealand's blue giant and its bold brown thief, the
+# Galapagos cormorant with stubs for wings, the duck that paddles like a steamboat, the smallest flightless bird
+# alive, the dodo's cousin, the rail brought back from the brink on Guam, and the meat-eating giant of old.
+takahe
+weka
+flightless cormorant
+steamer duck
+inaccessible island rail
+rodrigues solitaire
+guam rail
+terror bird
+
+[deep]
+
+[add]
+# ---- more spellings for birds the list has
+penguin|penguins
+chicken|rooster|hen|cockerel|silkie|silkie chicken|broiler chicken|chook
+turkey|domestic turkey|farm turkey
+rhea|nandu|american ostrich
+emu|emoo
+cassowary|casuary
+kakapo|kakapo parrot|owl parrot
+takahe|south island takahe|notornis
+weka|maori hen|woodhen|wood hen
+tasmanian native hen|tasmanian nativehen|native hen|turbo chook
+inaccessible island rail|inaccessible rail
+steamer duck|steamerduck|flightless steamer duck
+flightless cormorant|galapagos cormorant|galapagos flightless cormorant
+great auk|garefowl|gare fowl
+moa|giant moa|moa bird
+elephant bird|aepyornis|vorombe|elephant birds
+kagu|cagou
+adelie penguin|adelie
+gentoo penguin|gentoo
+chinstrap penguin|chinstrap
+macaroni penguin|macaroni
+magellanic penguin|magellanic
+western rockhopper penguin|rockhopper
+yellow eyed penguin|hoiho
+fiordland penguin|tawaki
+little penguin|korora
+# ---- living flightless birds the list is missing: rails first
+Guam rail|koko|guam flightless rail
+Lord Howe woodhen|lord howe island woodhen|lord howe rail
+Aldabra rail|aldabra white throated rail|aldabra flightless rail
+Okinawa rail|yanbaru kuina
+Calayan rail
+Invisible rail
+Henderson crake|henderson island crake|henderson rail|henderson island rail
+Gough moorhen|gough island moorhen
+Snoring rail
+New Guinea flightless rail|papuan flightless rail
+Makira woodhen|makira moorhen|san cristobal moorhen
+New Britain rail|pink legged rail
+Roviana rail
+Woodford's rail
+Giant coot
+# ---- grebes and ducks
+Titicaca grebe|short winged grebe|titicaca flightless grebe
+Junin grebe|junin flightless grebe|puna grebe
+Fuegian steamer duck|magellanic steamer duck
+Falkland steamer duck|logger duck
+Chubut steamer duck|white headed steamer duck
+Auckland teal|auckland islands teal|auckland island teal
+Campbell teal|campbell island teal
+Pekin duck|peking duck|white pekin
+Indian runner duck|runner duck
+# ---- flightless birds lost in the last few centuries
+Rodrigues solitaire|solitaire
+Stephens Island wren|lyall's wren
+Wake Island rail|wake rail
+Laysan rail|laysan crake
+Hawaiian rail|hawaiian crake
+Chatham rail
+Dieffenbach's rail
+Red rail|mauritius red rail|red hen
+Rodrigues rail|leguat's rail
+Ascension crake|ascension rail
+Saint Helena crake|st helena crake|saint helena rail
+Hawkins's rail|hawkins rail
+Tristan moorhen
+White swamphen|lord howe swamphen
+Atitlan grebe|giant pied billed grebe
+Amsterdam wigeon|amsterdam duck
+Adzebill
+Moa-nalo|moa nalo
+Jamaican ibis|xenicibis
+Hawaiian flightless ibis|apteribis
+# ---- and long ago
+Terror bird|phorusrhacid|phorusrhacos|titanis|kelenken
+Gastornis|diatryma
+Dromornis|mihirung|stirton's thunder bird
+Bullockornis|demon duck of doom
+Genyornis
+Hesperornis
+
+[drop]
+
+[show]

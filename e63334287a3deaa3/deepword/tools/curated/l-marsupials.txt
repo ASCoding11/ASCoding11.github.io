@@ -1,30 +1,134 @@
 list: marsupials
-# Curated answers for the list "marsupials" (bank file l-marsupials.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "marsupials" (bank file l-marsupials.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
 #   488 | Name a marsupial
-# One answer per line, in any spelling the list accepts (node tools/curate.js show marsupials prints them).
+# The data already has the species, so this file ranks what people say, adds everyday and local names the data
+# missed (joey, glider, native cat, giant wombat ...) and leaves the long tail of species as the deep answers.
 # Then: node tools/curate.js check marsupials
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: the two everybody knows, the American one, then the rest of the Australian postcard.
+kangaroo
+koala
+opossum
+--- 3
+wombat
+wallaby
+tasmanian devil
+possum
+sugar glider
+quokka
+joey
+--- 10
+red kangaroo
+grey kangaroo
+ringtail possum
+glider
+rock wallaby
+common wombat
+hairy nosed wombat
+pygmy possum
+western grey kangaroo
+red necked wallaby
+swamp wallaby
+rat kangaroo
+marsupial mole
+marsupial mouse
+common opossum
+greater glider
+squirrel glider
+short tailed opossum
+macropod
+feathertail glider
+--- 30
+# Past here an answer scores 70.
+water opossum
+mouse opossum
+woolly opossum
+tiger quoll
+eastern quoll
+greater bilby
+long nosed bandicoot
+antilopine kangaroo
+agile wallaby
+common ringtail possum
+four eyed opossum
+hare wallaby
+striped possum
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+thylacine
+numbat
+bilby
+quoll
+tree kangaroo
+bandicoot
+wallaroo
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real and findable: small hopping relatives of the kangaroo, the slow tree-climber of New Guinea, the tiny nectar
+# drinker, the one living South American "little mountain monkey", and two famous ice-age giants.
+pademelon
+potoroo
+bettong
+cuscus
+honey possum
+monito del monte
+diprotodon
+thylacoleo
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- everyday and local names for answers the list already has
+kangaroo|boomer|kanga|old man kangaroo
+red kangaroo|big red|red roo
+grey kangaroo|eastern grey
+western grey kangaroo|kangaroo island kangaroo
+tree kangaroo|tree roo
+opossum|american opossum|north american possum
+tasmanian devil|devil|tassie devil
+thylacine|marsupial wolf|tasmanian wolf tiger
+quoll|native cat|marsupial cat|dasyure
+bilby|easter bilby|rabbit bandicoot
+numbat|walpurti|marsupial anteater
+quokka|rottnest island quokka|rottnest quokka
+flying phalangers|glider|gliders|gliding possum|flying possum
+sugar glider|sugar bear|honey glider
+feathertail glider|pygmy glider|flying mouse
+cuscus|phalanger
+striped possum|triok
+honey possum|noolbenger
+western ringtail possum|ngwayir
+phascogale|wambenger
+swamp wallaby|black wallaby|black tailed wallaby
+toolache wallaby|toolache
+tasmanian pademelon|rufous wallaby|red bellied pademelon|rufous bellied pademelon
+bridled nail tail wallaby|flashjack
+banded hare wallaby|munning|mernine
+mountain brushtail possum|bobuck
+lemuroid ringtail possum|lemuroid possum
+shrew opossum|rat opossum|caenolestid
+monito del monte|colocolo|little mountain monkey|little monkey of the mountain
+short faced kangaroo|procoptodon|giant short faced kangaroo|giant kangaroo
+diprotodon|giant wombat
+# ---- answers the data missed
+Joey|joeys|baby kangaroo
+flier|flyer
+Marsupial mouse|marsupial mice
+Macropod|macropods
+Dasyurid|dasyurids
+Dorcopsis|forest wallaby
+Ningaui
+Slender opossum
+Gracile opossum
+Krefft's glider|kreffts glider
+Savanna glider|savannah glider
+Zygomaturus
+Palorchestes|marsupial tapir
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+flying phalangers|Glider

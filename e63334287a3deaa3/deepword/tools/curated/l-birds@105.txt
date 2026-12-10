@@ -1,0 +1,85 @@
+prompt: 105 | Name a bird that starts with S
+# List "birds", filter ^s. About 1,700 birds pass. The order is what a class reaches for under S.
+
+[said]
+# Pond, street and seaside first, then the owls and garden birds, then the birdwatcher's S's.
+swan
+sparrow
+seagull
+--- 3
+swallow
+stork
+starling
+snowy owl
+swift
+sandpiper
+spoonbill
+--- 10
+sparrowhawk
+screech owl
+skylark
+song thrush
+sea eagle
+scarlet macaw
+snow goose
+snipe
+shrike
+shearwater
+skua
+sandhill crane
+stellers jay
+scrub jay
+spotted owl
+sulphur crested cockatoo
+snowy egret
+storm petrel
+siskin
+stonechat
+--- 30
+sapsucker
+sunbird
+shelduck
+shoveler
+scarlet ibis
+scarlet tanager
+song sparrow
+sand martin
+short eared owl
+saw whet owl
+snow bunting
+sage grouse
+sanderling
+sun conure
+sacred ibis
+sharp shinned hawk
+swainsons hawk
+scoter
+scaup
+stilt
+serin
+sedge warbler
+spotted flycatcher
+
+[lure]
+# The two S birds people are proud of knowing.
+shoebill
+secretary bird
+
+[deep]
+
+[gem]
+# A river bird with eyes painted on its wings, a hummingbird whose bill is longer than its body, the blue macaw from
+# the cartoon, the weaver that builds a haystack flat for a hundred pairs, the great mimic, the heaviest eagle,
+# the bird that decorates in blue, and the flycatcher with a tail like scissors.
+sunbittern
+sword billed hummingbird
+spixs macaw
+sociable weaver
+superb lyrebird
+stellers sea eagle
+satin bowerbird
+scissor tailed flycatcher
+
+[add]
+
+[drop]

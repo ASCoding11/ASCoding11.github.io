@@ -1,30 +1,178 @@
 list: sharks_rays
-# Curated answers for the list "sharks_rays" (bank file l-sharks_rays.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "sharks_rays" (bank file l-sharks_rays.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
 #   492 | Name a shark or a ray
-# One answer per line, in any spelling the list accepts (node tools/curate.js show sharks_rays prints them).
+# The data has about a thousand species, so nothing is bulk-added here: this file ranks what people say, adds the
+# everyday and fish-shop names the data missed, a handful of famous fossil sharks, and picks lures and gems.
+# Chimaeras (ghost sharks, ratfish, elephant fish) are left out on purpose: they are neither sharks nor rays.
 # Then: node tools/curate.js check sharks_rays
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: the film star, the odd head, the one at the beach.
+great white shark
+hammerhead shark
+stingray
+--- 3
+tiger shark
+whale shark
+bull shark
+manta ray
+mako shark
+nurse shark
+megalodon
+--- 10
+blue shark
+lemon shark
+reef shark
+basking shark
+blacktip shark
+leopard shark
+sand shark
+electric ray
+angel shark
+skate
+whitetip reef shark
+sand tiger shark
+dogfish
+zebra shark
+devil ray
+eagle ray
+oceanic whitetip
+catshark
+great hammerhead
+bamboo shark
+--- 30
+# Past here an answer scores 70: aquarium and documentary regulars.
+silky shark
+sandbar shark
+horn shark
+port jackson shark
+salmon shark
+cownose ray
+bat ray
+guitarfish
+sixgill shark
+sevengill shark
+lantern shark
+spinner shark
+dusky shark
+grey reef shark
+galapagos shark
+silvertip shark
+copper shark
+southern stingray
+blue spotted ray
+freshwater stingray
+giant manta ray
+reef manta ray
+sawshark
+swell shark
+school shark
+longfin mako
+round stingray
+butterfly ray
+thornback ray
+requiem shark
+scalloped hammerhead
+common stingray
+atlantic stingray
+river shark
+cow shark
+bullhead shark
+houndshark
+gummy shark
+smoothhound
+tawny nurse shark
+blacknose shark
+sharpnose shark
+stingaree
+mackerel sharks
+sleeper sharks
+whip rays
+ground shark
+wedgefish
+blue skate
+smalltooth sawfish
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+goblin shark
+greenland shark
+cookiecutter shark
+wobbegong
+frilled shark
+megamouth shark
+sawfish
+thresher shark
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable and fun: the shark that walks on its fins, the fossil with a buzz-saw jaw, the striped one in
+# pyjamas, the salmon-chasing cousin of the great white, the small shovel-headed hammerhead, the ray that looks
+# half shark, the all-black lanternshark named after a ninja, and the carpet shark with a fringed beard.
+epaulette shark
+helicoprion
+pyjama shark
+porbeagle
+bonnethead
+bowmouth guitarfish
+ninja lanternshark
+tasselled wobbegong
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- everyday, fishing and fish-shop names for answers the list already has
+megalodon|the meg|megalodon shark|meg|otodus megalodon
+electric ray|torpedo|torpedo fish
+freshwater stingray|river ray
+ocellate river stingray|motoro|motoro stingray|peacock eye stingray
+devil ray|flying ray
+giant manta ray|giant manta|giant oceanic manta
+reef manta ray|reef manta
+whip rays|whiptail ray
+cuckoo skate|cuckoo ray
+dusky smooth hound|smooth dogfish
+nursehound|bull huss|greater spotted dogfish|huss|large spotted dogfish
+gummy shark|flake
+school shark|soupfin shark|soupfin|soupfin tope
+epaulette shark|walking shark
+cookiecutter shark|cigar shark
+kitefin shark|seal shark
+angular roughshark|pig shark|pig faced shark
+helicoprion|buzzsaw shark|buzz saw shark|whorl tooth shark
+spinner shark|spinner
+sand tiger shark|spotted ragged tooth|raggie|grey nurse
+copper shark|bronzie
+requiem shark|whaler shark|whaler
+dogfish|dog shark|dogfish shark
+angel shark|common angelshark|european angelshark
+blue spotted ray|blue spotted fantail ray
+fiddler ray|banjo ray
+basking shark|basker|bone shark
+blacktip shark|blacktip reef
+velvet belly lanternshark|velvet belly
+bigeyed sixgill shark|bigeye sixgill shark
+manta ray|blanket fish
+# ---- real answers the data missed: whole groups, then famous fossil sharks
+Stingaree|stingarees
+Numbfish
+Sleeper ray|sleeper rays
+Shyshark|shy shark
+Ground shark|ground sharks
+Cladoselache
+Stethacanthus|anvil shark|ironing board shark
+Hybodus
+Xenacanthus
+Cretoxyrhina|ginsu shark
+Squalicorax
+Otodus
+Ptychodus
+Edestus|scissor tooth shark
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# A double of the hand-written "dogfish" (its name is added above as a spelling).
+dogfish shark
+# A real species, but its name is not one for a school site.
+phallic catshark
 
 [show]
-# A better name to show for an answer: answer|Shown Name

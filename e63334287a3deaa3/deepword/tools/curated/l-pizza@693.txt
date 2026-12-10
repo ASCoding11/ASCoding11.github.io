@@ -1,0 +1,185 @@
+prompt: 693 | Name a pizza topping that is a vegetable or a fruit
+# List "pizza". The filter is a hand-written list of plant names matched anywhere in an answer, so it lets in
+# pepperoni (by "pepper"), peanuts (by "pea"), corned beef (by "corn") and a few oils and sauces, and it misses a
+# lot of real vegetables and fruit. [drop] takes the wrong ones out and [add] lets the missing ones in. Herbs,
+# mushrooms and truffle stay, as the filter meant them to, and so do things that are plainly the plant itself
+# cooked down (tomato sauce, pesto, salsa, guacamole).
+
+[said]
+# Most said first: the vegetables on every order form, then the rest of the menu.
+mushroom
+pineapple
+peppers
+--- 3
+onion
+olives
+tomato
+spinach
+jalapeno
+basil
+garlic
+--- 10
+corn
+broccoli
+banana peppers
+red onion
+artichoke
+tomato sauce
+potato
+avocado
+pesto
+eggplant
+zucchini
+arugula
+sun dried tomato
+caramelized onion
+roasted peppers
+pepperoncini
+chili flakes
+oregano
+cilantro
+asparagus
+--- 30
+kale
+apple
+banana
+lettuce
+cauliflower
+sweet potato
+pear
+peach
+mango
+pumpkin
+butternut squash
+capers
+scallions
+leeks
+green chili
+peas
+carrot
+parsley
+rosemary
+cucumber
+strawberries
+grapes
+pickles
+salsa
+guacamole
+crispy onions
+lemon
+cabbage
+celery
+cherries
+blueberries
+coconut
+thyme
+mint
+brussels sprouts
+
+[lure]
+# The list's own lure that passes here is truffle.
+
+[deep]
+
+[gem]
+# Figs with cured ham, the Roman zucchini-flower pizza, sausage and bitter greens, grilled red chicory, the
+# Brazilian favourite from a palm tree, shaved fennel, and the fruit that stands in for pulled pork.
+figs
+squash blossoms
+broccoli rabe
+radicchio
+hearts of palm
+fennel
+jackfruit
+
+[add]
+# Vegetables, fruit and herbs on the list that the filter's names miss (or catch by only one spelling).
+cauliflower
+brussels sprouts
+fennel
+radicchio
+chard
+lettuce
+cucumber
+green beans
+cabbage
+celery
+radish
+watercress
+escarole
+bean sprouts
+alfalfa sprouts
+nettles
+ramps
+nopales
+microgreens
+hearts of palm
+chives
+habanero
+poblano
+chipotle
+giardiniera
+pickles
+sauerkraut
+kimchi
+salsa
+guacamole
+black beans
+white beans
+jackfruit
+thyme
+mint
+dill
+sage
+grapes
+strawberries
+blueberries
+raspberries
+blackberries
+cherries
+coconut
+raisins
+dates
+lemon
+lime
+orange
+kiwi
+plantain
+pomegranate
+apricot
+plum
+melon
+cranberry sauce
+guava paste
+durian
+
+[drop]
+# Not a vegetable or a fruit: meat and cheese caught by "pepper", "pea" or "corn" inside their names, and oils,
+# butters, sauces, seeds and seasonings that only carry a plant's name.
+pepperoni
+turkey pepperoni
+vegan pepperoni
+pepper jack
+ham
+corned beef
+chili con carne
+thai chicken
+chicken sausage
+garlic butter
+white sauce
+olive oil
+chili oil
+sweet chili sauce
+mayo
+ketchup
+kebab sauce
+donair sauce
+peanut sauce
+peanut butter
+peanuts
+gochujang
+black pepper
+garlic powder
+pumpkin seeds
+potato chips
+tortilla chips

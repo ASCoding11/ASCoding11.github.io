@@ -363,7 +363,7 @@ Penalty box|sin bin|penalty area|18 yard box
 Crease|goal crease|batting crease
 The paint|the key|paint|key
 Home plate|batters box|the plate
-Pitchers mound|mound|the mound|pitcher's mound
+Pitcher's mound|pitchers mound|mound|the mound
 Base paths|basepaths|bases
 Warning track
 Midfield|centre circle|center circle|halfway line
@@ -376,233 +376,233 @@ Trampoline|trampolines
 Balance beam|beam
 Gymnastics floor|floor|spring floor|sprung floor
 # ---- once only
-The moon|moon
+The Moon|moon
 # ---- famous grounds: football (soccer)
 Wembley|wembley stadium
-Old trafford|theatre of dreams
+Old Trafford|theatre of dreams
 Anfield
-Camp nou|nou camp|spotify camp nou
+Camp Nou|nou camp|spotify camp nou
 Bernabeu|santiago bernabeu|estadio santiago bernabeu|bernabéu|santiago bernabéu
 Maracana|maracanã|estadio do maracana
-Emirates stadium|the emirates|emirates
-Stamford bridge
-Etihad stadium|the etihad|etihad
-Tottenham hotspur stadium|spurs stadium
-St james park|st james' park
-Villa park
-Elland road
-Craven cottage
-Selhurst park
-London stadium
-Hill dickinson stadium|everton stadium|bramley moore dock
-Celtic park|parkhead
+Emirates Stadium|the emirates|emirates
+Stamford Bridge
+Etihad Stadium|the etihad|etihad
+Tottenham Hotspur Stadium|spurs stadium
+St James' Park|st james park
+Villa Park
+Elland Road
+Craven Cottage
+Selhurst Park
+London Stadium
+Hill Dickinson Stadium|everton stadium|bramley moore dock
+Celtic Park|parkhead
 Ibrox
-Hampden park|hampden
-Allianz arena
-Signal iduna park|westfalenstadion
-San siro|giuseppe meazza|stadio giuseppe meazza
-Stadio olimpico
+Hampden Park|hampden
+Allianz Arena
+Signal Iduna Park|westfalenstadion
+San Siro|giuseppe meazza|stadio giuseppe meazza
+Stadio Olimpico
 Metropolitano|wanda metropolitano
 Mestalla
-San mames|san mamés
-Parc des princes
-Stade de france
-Velodrome marseille|stade velodrome|orange velodrome
-Johan cruyff arena|amsterdam arena
-De kuip
-Estadio da luz|stadium of light lisbon
-Estadio azteca|azteca|aztec stadium
-La bombonera|bombonera
-El monumental|estadio monumental|monumental
-Estadio centenario|centenario
-Soccer city|fnb stadium
-Lusail stadium|lusail
-Azadi stadium
-Salt lake stadium
+San Mames|san mamés
+Parc des Princes
+Stade de France
+Velodrome Marseille|stade velodrome|orange velodrome
+Johan Cruyff Arena|amsterdam arena
+De Kuip
+Estadio da Luz|stadium of light lisbon
+Estadio Azteca|azteca|aztec stadium
+La Bombonera|bombonera
+El Monumental|estadio monumental|monumental
+Estadio Centenario|centenario
+Soccer City|fnb stadium
+Lusail Stadium|lusail
+Azadi Stadium
+Salt Lake Stadium
 # ---- famous grounds: american football
-Lambeau field|lambeau
-Soldier field
-Arrowhead stadium|arrowhead
+Lambeau Field|lambeau
+Soldier Field
+Arrowhead Stadium|arrowhead
 Superdome|caesars superdome|louisiana superdome|mercedes benz superdome
-At&t stadium|att stadium|cowboys stadium|jerry world
-Sofi stadium|sofi
-Metlife stadium|metlife
-Gillette stadium
-Lincoln financial field|the linc
-Lumen field|centurylink field
-Allegiant stadium
-Mercedes benz stadium
-Hard rock stadium
-Levis stadium|levi's stadium
-Acrisure stadium|heinz field
-Mile high stadium|empower field|mile high
-Michigan stadium|the big house
-Ohio stadium|the horseshoe
-Beaver stadium
-Neyland stadium
-Tiger stadium|death valley
-Bryant denny stadium
-Notre dame stadium
-La memorial coliseum|los angeles memorial coliseum|la coliseum
-Cotton bowl
-Rose bowl|the rose bowl
-Yale bowl
+AT&T Stadium|att stadium|cowboys stadium|jerry world
+SoFi Stadium|sofi
+MetLife Stadium|metlife
+Gillette Stadium
+Lincoln Financial Field|the linc
+Lumen Field|centurylink field
+Allegiant Stadium
+Mercedes Benz Stadium
+Hard Rock Stadium
+Levi's Stadium|levis stadium
+Acrisure Stadium|heinz field
+Mile High Stadium|empower field|mile high
+Michigan Stadium|the big house
+Ohio Stadium|the horseshoe
+Beaver Stadium
+Neyland Stadium
+Tiger Stadium|death valley
+Bryant Denny Stadium
+Notre Dame Stadium
+La Memorial Coliseum|los angeles memorial coliseum|la coliseum
+Cotton Bowl
+Rose Bowl|the rose bowl
+Yale Bowl
 # ---- famous grounds: baseball
-Yankee stadium
-Fenway park|fenway
-Wrigley field|wrigley
-Dodger stadium
-Oracle park
-Camden yards|oriole park
-Pnc park
-Busch stadium
-Coors field
-Citi field
-Petco park
-Kauffman stadium
-Rogers centre|skydome
+Yankee Stadium
+Fenway Park|fenway
+Wrigley Field|wrigley
+Dodger Stadium
+Oracle Park
+Camden Yards|oriole park
+PNC Park
+Busch Stadium
+Coors Field
+Citi Field
+Petco Park
+Kauffman Stadium
+Rogers Centre|skydome
 Astrodome|houston astrodome
 Koshien|koshien stadium
-Tokyo dome
-Field of dreams
+Tokyo Dome
+Field of Dreams
 # ---- famous grounds: basketball, hockey, boxing
-Madison square garden|msg
-Td garden|boston garden
-United center
-Crypto.com arena|staples center|crypto com arena|cryptocom arena
-Chase center
-Barclays center
-Scotiabank arena
-Bell centre|bell center
-Intuit dome
-Rupp arena
-Cameron indoor stadium|cameron indoor
-Allen fieldhouse
-Pauley pavilion
-Hinkle fieldhouse
-Dean dome|dean smith center
-Rucker park|the rucker
-Venice beach courts|venice beach
-Caesars palace
-Mgm grand|mgm grand garden arena
-York hall
-Korakuen hall
+Madison Square Garden|msg
+TD Garden|boston garden
+United Center
+Crypto.com Arena|staples center|crypto com arena|cryptocom arena
+Chase Center
+Barclays Center
+Scotiabank Arena
+Bell Centre|bell center
+Intuit Dome
+Rupp Arena
+Cameron Indoor Stadium|cameron indoor
+Allen Fieldhouse
+Pauley Pavilion
+Hinkle Fieldhouse
+Dean Dome|dean smith center
+Rucker Park|the rucker
+Venice Beach Courts|venice beach
+Caesars Palace
+MGM Grand|mgm grand garden arena
+York Hall
+Korakuen Hall
 Budokan|nippon budokan
 Kodokan
-Ryogoku kokugikan|kokugikan
+Ryogoku Kokugikan|kokugikan
 Lumpinee|lumpinee stadium|lumpini
 # ---- famous grounds: tennis and golf
 Wimbledon|all england club|all england lawn tennis club|sw19
-Roland garros|stade roland garros|court philippe chatrier
-Flushing meadows|arthur ashe stadium|arthur ashe|billie jean king national tennis center
-Melbourne park|rod laver arena
-Indian wells
-Queens club|queen's club
-Augusta national|augusta|augusta national golf club
-St andrews|old course|the old course|st andrews links
-Pebble beach|pebble beach golf links
+Roland Garros|stade roland garros|court philippe chatrier
+Flushing Meadows|arthur ashe stadium|arthur ashe|billie jean king national tennis center
+Melbourne Park|rod laver arena
+Indian Wells
+Queen's Club|queens club
+Augusta National|augusta|augusta national golf club
+St Andrews|old course|the old course|st andrews links
+Pebble Beach|pebble beach golf links
 Pinehurst
-Tpc sawgrass|sawgrass
+TPC Sawgrass|sawgrass
 Carnoustie
 Muirfield
-Royal birkdale
+Royal Birkdale
 Oakmont
-Bethpage black|bethpage
-Torrey pines
-Whistling straits
+Bethpage Black|bethpage
+Torrey Pines
+Whistling Straits
 # ---- famous grounds: cricket, rugby, gaelic games, aussie rules
-Lords|lord's|lords cricket ground|home of cricket
-The oval london|kennington oval|kia oval
-Melbourne cricket ground|mcg|the g
-Sydney cricket ground|scg
-Eden gardens
-Wankhede stadium|wankhede
-Narendra modi stadium|motera
+Lord's|lords|lords cricket ground|home of cricket
+The Oval London|kennington oval|kia oval
+Melbourne Cricket Ground|mcg|the g
+Sydney Cricket Ground|scg
+Eden Gardens
+Wankhede Stadium|wankhede
+Narendra Modi Stadium|motera
 Headingley
 Edgbaston
-Trent bridge
-The gabba|gabba
-Adelaide oval
+Trent Bridge
+The Gabba|gabba
+Adelaide Oval
 Newlands
-Kensington oval
+Kensington Oval
 Twickenham|twickers|allianz stadium twickenham
 Murrayfield
-Principality stadium|millennium stadium
-Aviva stadium|lansdowne road
-Eden park
-Ellis park
-Stadium australia|accor stadium
-Croke park|croker
-Optus stadium|perth stadium
+Principality Stadium|millennium stadium
+Aviva Stadium|lansdowne road
+Eden Park
+Ellis Park
+Stadium Australia|accor stadium
+Croke Park|croker
+Optus Stadium|perth stadium
 # ---- famous grounds: racing of every kind
-Indianapolis motor speedway|indy|indianapolis|the brickyard|brickyard
+Indianapolis Motor Speedway|indy|indianapolis|the brickyard|brickyard
 Daytona|daytona international speedway|daytona speedway
 Talladega|talladega superspeedway
-Bristol motor speedway|bristol
-Circuit de monaco|monaco|monte carlo
+Bristol Motor Speedway|bristol
+Circuit de Monaco|monaco|monte carlo
 Silverstone
 Monza
-Spa francorchamps|spa
+Spa Francorchamps|spa
 Suzuka
-Le mans|circuit de la sarthe
+Le Mans|circuit de la sarthe
 Nurburgring|nürburgring|nordschleife
 Interlagos
-Circuit of the americas|cota
-Brands hatch
-Laguna seca
-Mount panorama|bathurst
+Circuit of the Americas|cota
+Brands Hatch
+Laguna Seca
+Mount Panorama|bathurst
 Imola
-Isle of man|snaefell mountain course|tt course
-Churchill downs
+Isle of Man|snaefell mountain course|tt course
+Churchill Downs
 Ascot|royal ascot
 Aintree
-Epsom downs|epsom
+Epsom Downs|epsom
 Cheltenham|cheltenham racecourse
-Belmont park
+Belmont Park
 Pimlico
 Saratoga|saratoga race course
-Santa anita|santa anita park
+Santa Anita|santa anita park
 Flemington
 Longchamp
 Meydan
 # ---- famous places: the Olympics and track
-Birds nest|bird's nest|beijing national stadium
-Panathenaic stadium|kallimarmaro
+Bird's Nest|birds nest|beijing national stadium
+Panathenaic Stadium|kallimarmaro
 Olympia|ancient olympia
-Circus maximus
+Circus Maximus
 Olympiastadion|olympiastadion berlin|berlin olympic stadium
-Hayward field
-Franklin field
-Iffley road
+Hayward Field
+Franklin Field
+Iffley Road
 Holmenkollen
-Lake placid
+Lake Placid
 # ---- famous places: surf, snow, rock, road, water
 Pipeline|banzai pipeline
 Mavericks
-Teahupoo|teahupo'o
+Teahupo'o|teahupoo
 Jaws|peahi
-Bells beach
+Bells Beach
 Nazare|nazaré
-Waimea bay|waimea
-Huntington beach|surf city
-Jeffreys bay|j bay
+Waimea Bay|waimea
+Huntington Beach|surf city
+Jeffreys Bay|j bay
 Kitzbuhel|kitzbühel|the streif|streif
-Cresta run|st moritz
+Cresta Run|st moritz
 Aspen
 Whistler|whistler blackcomb
 Chamonix
 Vail
 Zermatt
-El capitan|el cap
+El Capitan|el cap
 Yosemite
-Mount everest|everest
-Alpe d huez|alpe d'huez
-Mont ventoux|ventoux
-Champs elysees|champs élysées
-Roubaix velodrome|roubaix
+Mount Everest|everest
+Alpe d Huez|alpe d'huez
+Mont Ventoux|ventoux
+Champs Elysees|champs élysées
+Roubaix Velodrome|roubaix
 Henley|henley on thames
 Cowes
 # ---- famous rooms
-Crucible theatre|the crucible|crucible
-Alexandra palace|ally pally
-The palestra philadelphia|the cathedral of college basketball
+Crucible Theatre|the crucible|crucible
+Alexandra Palace|ally pally
+The Palestra Philadelphia|the cathedral of college basketball

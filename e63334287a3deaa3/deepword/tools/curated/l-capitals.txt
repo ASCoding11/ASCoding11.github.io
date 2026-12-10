@@ -1,0 +1,40 @@
+list: capitals
+# Curated answers for the list "capitals" (bank file l-capitals.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   7 | Name a capital city
+#   8 | Name a capital city in Europe   (filter ^(paris|london|berlin|rome|madrid|moscow|athens|dublin|lisbon|amsterdam|brussels|vienna|stockholm|oslo|copenhagen|helsinki|reykjavik|warsaw|prague|budapest|bern|bucharest|sofia|belgrade|zagreb|kyiv|minsk|vilnius|riga|tallinn|bratislava|ljubljana|luxembourg|valletta|nicosia|tirana|skopje|sarajevo|podgorica|chisinau|ankara|tbilisi|yerevan)$)
+#   9 | Name a capital city in Asia   (filter ^(tokyo|beijing|seoul|bangkok|new delhi|jakarta|manila|hanoi|kuala lumpur|singapore|islamabad|kabul|tehran|baghdad|riyadh|ankara|jerusalem|kathmandu|dhaka|colombo|naypyidaw|phnom penh|vientiane|thimphu|male|doha|abu dhabi|kuwait city|muscat|sanaa|amman|beirut|damascus|manama|astana|tashkent|ulaanbaatar|tbilisi|yerevan|baku)$)
+#   10 | Name a capital city in Africa   (filter ^(cairo|nairobi|addis ababa|accra|abuja|pretoria|rabat|tunis|tripoli|khartoum|dakar|bamako|niamey|ndjamena|kinshasa|luanda|maputo|windhoek|gaborone|kigali|kampala|dodoma|antananarivo|harare|lusaka|yaounde|algiers|mogadishu|asmara|djibouti)$)
+#   57 | Name a capital city that starts with B   (filter ^b)
+#   384 | Name a capital city that ends in A   (filter a$)
+#   385 | Name a capital city with two or more words   (filter [a-z] [a-z])
+#   386 | Name a capital city that starts with K or L   (filter ^[kl])
+#   387 | Name a capital city that starts with A or C   (filter ^[ac])
+#   388 | Name a capital city with five letters or fewer   (filter ^.{3}$|^.{4}$|^.{5}$)
+#   389 | Name a capital city that ends in I or U   (filter i$|u$)
+# One answer per line, in any spelling the list accepts (node tools/curate.js show capitals prints them).
+# Then: node tools/curate.js check capitals
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

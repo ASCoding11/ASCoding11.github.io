@@ -1,0 +1,324 @@
+list: ab_chess
+# Curated answers for the list "ab_chess" (bank file l-ab_chess.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   856 | Name a chess opening
+# The list is 126 hand-written openings plus about 200 from the data. Three kinds of repair:
+#   - the data listed many hand-written openings a second time under their long name ("London System" beside
+#     "London", "Sicilian Defence, Najdorf Variation" beside "Najdorf"), so the long name scored as a deep answer.
+#     Each is dropped as an answer and given back as a spelling of the opening ([drop] and the first block of [add]);
+#   - a few data rows are chess words but not openings (a gambit, a fianchetto, a novelty): dropped;
+#   - well-known openings and variations nobody had listed are added.
+# Then: node tools/curate.js check ab_chess
+
+[said]
+# What chess players actually say, most said first.
+sicilian
+queen's gambit
+london
+--- 3
+ruy lopez
+italian
+king's gambit
+french
+caro-kann
+king's indian
+english
+--- 10
+scandinavian
+scotch
+vienna
+dutch
+slav
+nimzo-indian
+grunfeld
+pirc
+alekhine
+catalan
+petrov
+najdorf
+dragon
+queen's gambit declined
+queen's gambit accepted
+danish gambit
+evans gambit
+smith-morra gambit
+philidor
+reti
+--- 30
+# Past here an answer scores 70: openings a club player knows, but few name first.
+bird
+colle
+stonewall
+modern
+marshall attack
+jobava london
+alapin
+trompowsky
+benoni
+two knights
+four knights
+berlin
+semi-slav
+queen's indian
+benko gambit
+king's indian attack
+larsen
+scheveningen
+sveshnikov
+accelerated dragon
+taimanov
+kan
+budapest gambit
+albin countergambit
+traxler
+owen's
+nimzowitsch
+grand prix attack
+closed sicilian
+ponziani
+center
+bishop's
+latvian gambit
+elephant gambit
+polish
+blackmar-diemer gambit
+old indian
+bogo-indian
+winawer
+rossolimo
+wing gambit
+king's pawn game
+queen's pawn game
+giuoco pianissimo
+vienna gambit
+scotch gambit
+danvers opening
+cow
+open sicilian
+king's gambit accepted
+king's gambit declined
+torre attack
+tarrasch
+chigorin
+indian defence
+zukertort opening
+three knights game
+modern benoni
+leningrad dutch
+exchange variation
+yugoslav attack
+benko opening
+open game
+closed game
+
+[lure]
+# The "clever" picks lots of people reach for: the meme, the trap openings from videos, the animal names.
+bongcloud
+fried liver
+stafford gambit
+englund gambit
+hippopotamus
+orangutan
+halloween gambit
+grob
+
+[gem]
+# Real lines with names worth finding.
+frankenstein-dracula
+fishing pole
+black knights' tango
+pterodactyl
+noah's ark trap
+intercontinental ballistic missile gambit
+fort knox
+hillbilly attack
+
+[deep]
+
+[add]
+# ---- the long names the data listed as answers of their own, now spellings of the opening
+bongcloud|bongcloud attack|bongcloud opening
+london|london system|the london
+italian|italian game|italian opening
+vienna|vienna game|vienna opening
+catalan|catalan opening|catalan system
+najdorf|najdorf variation|najdorf sicilian|sicilian najdorf|sicilian defence najdorf variation
+reti|réti|reti opening|réti opening|reti system|réti system
+ponziani|ponziani opening|stauntons opening|english knights game
+four knights|four knights game|4 knights
+bird|birds opening|bird opening|dutch attack|1 f4
+dragon|dragon variation|sicilian dragon|dragon sicilian|sicilian defence dragon variation
+bishop's|bishops opening|bishop opening
+colle|colle system|colle koltanowski system
+van 't kruijs|van t kruijs opening|van kruijs|1 e3
+sokolsky|sokolsky opening|polish opening|1 b4
+orangutan|orangutan opening
+trompowsky|trompowsky attack|tromp|trompovsky|trompowsky opening
+ware|ware opening|meadow hay opening|1 a4
+clemenz|clemenz opening|1 h3
+center|center game|centre game
+kadas|desprez opening|kadas opening|kádas opening|harrys opening|1 h4
+scheveningen|scheveningen variation|sicilian scheveningen|sicilian defence scheveningen variation
+alapin|alapin variation|alapin sicilian|sicilian alapin|c3 sicilian|sicilian defence alapin variation
+dunst|dunst opening|van geet opening|van geets opening|queens knight opening|1 nc3
+barnes|barnes opening|gedult opening|1 f3
+fried liver|fried liver attack|fegatello|fegatello attack
+sveshnikov|sveshnikov variation|sicilian sveshnikov|lasker pelikan|pelikan|sicilian defence sveshnikov variation
+schliemann|schliemann jaenisch defence|schliemann janisch defence|jaenisch gambit|janisch gambit|schliemann gambit
+saragossa|saragossa opening|1 c3
+traxler|traxler counterattack|wilkes barre|wilkes barre variation|traxler variation
+stonewall|stonewall attack|stonewall dutch
+mieses|mieses opening|1 d3
+richter-rauzer|richter rauzer attack|richter rauzer variation|rauzer
+taimanov|taimanov variation|sicilian taimanov|sicilian defence taimanov variation
+frankenstein-dracula|frankenstein dracula variation|vienna game frankenstein dracula variation
+fajarowicz|fajarowicz gambit
+veresov|richter veresov attack|veresov attack|richter veresov
+winawer|winawer variation|french winawer
+moscow|moscow variation|canal attack|canal sokolsky attack
+staunton gambit|stauton gambit
+ruy lopez, zaitsev variation|zaitsev variation|zaitsev|flohr zaitsev variation
+# ---- more spellings
+ruy lopez|ruy|the ruy lopez|spanish torture
+caro-kann|caro|carokann|caro can
+grunfeld|grünfeld|gruenfeld|grunfeld indian
+petrov|petrovs
+smith-morra gambit|smith morra|morra|smith morra gambit
+jobava london|jobava|rapport jobava|jobava system
+berlin|berlin wall
+kan|paulsen|paulsen variation
+grob|grobs attack|spike opening|the grob
+hippopotamus|hippo defence|the hippo
+amar|paris opening|ammonia opening|drunken knight opening
+durkin|sodium attack|durkin opening
+anderssen|anderssens opening|1 a3
+lion|black lion|lions den
+snake|snake benoni
+nimzo-larsen|nimzo larsen attack|nimzowitsch larsen attack|larsens opening|1 b3
+danvers opening|scholars mate attack
+latvian gambit|latvian
+elephant gambit|elephant
+budapest gambit|budapest
+benko gambit|volga
+albin countergambit|albin|albin counter gambit
+evans gambit|evans
+danish gambit|danish
+englund gambit|englund
+stafford gambit|stafford
+halloween gambit|halloween|muller schulze gambit
+tennison gambit|tennison
+jerome gambit|jerome
+# ---- openings and variations the list was missing
+Cow|the cow|cow opening
+Benko Opening|hungarian opening|kings fianchetto opening|1 g3
+Scotch Gambit
+Goring Gambit|göring gambit
+Scotch Four Knights
+Belgrade Gambit
+Blackburne Shilling Gambit|shilling gambit|kostic gambit
+Legal Trap|legals mate|legal's mate|legals trap
+Elephant Trap
+Cochrane Gambit
+King's Gambit Accepted|kga
+Allgaier Gambit
+Bishop's Gambit|bishops gambit
+Milner-Barry Gambit|milner barry
+Fort Knox|fort knox variation
+Fantasy Variation|fantasy
+Four Pawns Attack
+150 attack
+Fred Defence|fred defense|duras gambit
+Open Sicilian
+Kalashnikov|kalashnikov variation|kalashnikov sicilian
+O'Kelly|okelly|okelly variation|o'kelly sicilian
+Lowenthal|löwenthal|lowenthal variation
+Hyper-Accelerated Dragon|hyperaccelerated dragon|hyper accelerated dragon
+Yugoslav Attack
+Keres Attack
+Velimirovic Attack|velimirović attack
+Levenfish|levenfish attack|levenfish variation
+Maroczy Bind|maróczy bind
+Hedgehog|hedgehog system|hedgehog defence
+Bowdler Attack
+Arkhangelsk|archangel|archangelsk variation|archangel variation
+Anti-Marshall|anti marshall
+Worrall Attack
+Anti-Moscow Gambit|anti moscow
+Chebanenko Slav|chameleon slav|a6 slav
+Noteboom|noteboom variation|abrahams variation
+Triangle System|triangle
+Classical Dutch
+Hopton Attack
+Lisitsyn Gambit
+Samisch|sämisch|saemisch|samisch variation
+Mar del Plata|mar del plata variation
+Fianchetto Variation|fianchetto system|kings indian fianchetto
+Averbakh|averbakh variation
+Petrosian Variation|petrosian system
+Bayonet Attack
+Neo-Grunfeld|neo grünfeld|neo grunfeld defence
+Open Catalan
+Flick-Knife Attack|flick knife|taimanov attack
+Botvinnik System
+Mikenas-Carls|mikenas carls variation|mikenas attack
+From's Gambit|froms gambit|from gambit
+Fried Fox|hammerschlag|pork chop opening
+Crab Opening|crab
+Creepy Crawly|creepy crawly opening
+Santasiere's Folly|santasieres folly
+Intercontinental Ballistic Missile Gambit|icbm gambit|icbm
+
+[drop]
+# ---- a second name for an opening that is already an answer (given back as a spelling above)
+bongcloud attack
+london system
+italian game
+vienna game
+catalan opening
+sicilian defence, najdorf variation
+réti opening
+ponziani opening
+four knights game
+bird's opening
+sicilian defence, dragon variation
+bishop's opening
+colle system
+van 't kruijs opening
+sokolsky opening
+trompowsky attack
+ware opening
+clemenz opening
+center game
+desprez opening
+sicilian defence, scheveningen variation
+sicilian defence, alapin variation
+dunst opening
+barnes opening
+fried liver attack
+sicilian defence, sveshnikov variation
+schliemann–jänisch defence
+saragossa opening
+traxler counterattack
+stonewall attack
+mieses opening
+richter–rauzer attack
+sicilian defence, taimanov variation
+vienna game, frankenstein–dracula variation
+fajarowicz gambit
+richter–veresov attack
+winawer variation
+moscow variation
+stauton gambit
+zaitsev variation
+# ---- chess words that are not openings
+gambit
+fianchetto
+theoretical novelty
+irregular chess opening
+chess opening variation
+checkmates in the opening
+flank opening
+
+[show]
+corn stalk defence|Corn Stalk Defence
+ruy lopez, noah's ark trap|Noah's Ark Trap

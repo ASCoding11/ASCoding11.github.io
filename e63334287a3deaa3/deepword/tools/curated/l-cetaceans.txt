@@ -1,30 +1,163 @@
 list: cetaceans
-# Curated answers for the list "cetaceans" (bank file l-cetaceans.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "cetaceans" (bank file l-cetaceans.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
 #   493 | Name a whale, dolphin or porpoise
-# One answer per line, in any spelling the list accepts (node tools/curate.js show cetaceans prints them).
+# Every living species was checked against the list (about 94 of them: all are in, under their own name or as a
+# spelling of the hand-written answer that covers them). This file ranks what people say, adds old and local names,
+# and adds the well-known fossil whales as deep answers.
 # Then: node tools/curate.js check cetaceans
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first.
+blue whale
+dolphin
+orca
+--- 3
+humpback whale
+sperm whale
+beluga
+narwhal
+porpoise
+whale
+gray whale
+--- 10
+right whale
+minke whale
+fin whale
+spinner dolphin
+common dolphin
+spotted dolphin
+baleen whale
+toothed whale
+sei whale
+beaked whale
+southern right whale
+pygmy sperm whale
+striped dolphin
+dusky dolphin
+brydes whale
+white sided dolphin
+rissos dolphin
+pygmy killer whale
+melon headed whale
+irrawaddy dolphin
+--- 30
+# Past here an answer scores 70.
+hectors dolphin
+dwarf sperm whale
+rorqual
+pacific white sided dolphin
+ganges river dolphin
+humpback dolphin
+finless porpoise
+dalls porpoise
+north pacific right whale
+pygmy right whale
+bottlenose whale
+white beaked dolphin
+rough toothed dolphin
+indo pacific bottlenose dolphin
+long beaked common dolphin
+antarctic minke whale
+pygmy blue whale
+maui dolphin
+right whale dolphin
+snubfin dolphin
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+vaquita
+river dolphin
+bowhead whale
+false killer whale
+pilot whale
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real and findable: the Yangtze dolphin lost in our lifetime, two fossil giants, the black-and-white "panda
+# dolphin", the Antarctic one marked like an hourglass, the small grey dolphin of the Amazon, the whale-dolphin
+# hybrid, and the whale almost nobody has ever seen alive.
+baiji
+basilosaurus
+livyatan
+commersons dolphin
+hourglass dolphin
+tucuxi
+wholphin
+spade toothed whale
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- old, local and whalers' names for answers the list already has
+narwhal|sea unicorn|unicorn of the sea
+wholphin|wolphin|whalphin
+rissos dolphin|grampus
+porpoise|common porpoise|puffing pig
+pilot whale|pothead
+common dolphin|saddleback dolphin|saddle backed dolphin
+long beaked common dolphin|cape dolphin
+dusky dolphin|fitzroys dolphin
+guiana dolphin|costero
+ginkgo toothed beaked whale|japanese beaked whale
+grays beaked whale|scamperdown whale
+andrews beaked whale|splay toothed whale
+blainvilles beaked whale|dense beaked whale
+gervaiss beaked whale|antillean beaked whale
+trues beaked whale|wonderful beaked whale
+spade toothed whale|bahamondes beaked whale
+satos beaked whale|black bairds beaked whale
+pacific white sided dolphin|hookfin porpoise|lag
+humpback dolphin|hong kong pink dolphin
+la plata dolphin|toninha
+baiji|chinese river dolphin
+ganges river dolphin|ganges dolphin|indus dolphin
+livyatan|leviathan whale|livyatan melvillei
+basilosaurus|zeuglodon
+llanos whale|llanocetus
+spinner dolphin|spinner
+commersons dolphin|skunk dolphin|jacobita
+sei whale|sei|sardine whale
+gray whale|scrag whale
+minke whale|pike whale|piked whale|little finner
+melon headed whale|melon headed dolphin|melon head
+right whale|biscayan right whale
+bowhead whale|greenland whale
+blue whale|sulphur bottom|great blue whale
+dolphin|bottlenose porpoise
+orca|biggs killer whale|transient orca|resident orca|southern resident orca|killer whales
+# ---- a hybrid found in the wild, then the well-known fossil whales
+Narluga
+Pakicetus
+Ambulocetus|walking whale
+Rodhocetus
+Maiacetus
+Kutchicetus
+Remingtonocetus
+Protocetus
+Georgiacetus
+Dorudon
+Zygorhiza
+Cynthiacetus
+Perucetus
+Tutcetus
+Janjucetus
+Mammalodon
+Aetiocetus
+Cetotherium
+Squalodon|shark toothed dolphin
+Kentriodon
+Odobenocetops|walrus whale
+Acrophyseter
+Zygophyseter
+Brygmophyseter
+Albicetus
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Doubles of hand-written answers (porpoise, baiji, Ganges river dolphin), and a word-for-word translation of
+# Basilosaurus that nobody would call a whale.
+common porpoises
+chinese river dolphin
+ganges dolphin
+king lizard
 
 [show]
-# A better name to show for an answer: answer|Shown Name

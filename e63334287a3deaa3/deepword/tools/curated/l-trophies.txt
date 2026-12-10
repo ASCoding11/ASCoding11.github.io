@@ -412,590 +412,590 @@ Bronze medal|bronze|olympic bronze|olympic bronze medal
 Participation trophy|participation award|participation medal
 Blue ribbon|first place ribbon|ribbon|first prize ribbon
 Pennant|al pennant|nl pennant|league pennant
-Hall of fame|hall of fame induction|pro football hall of fame|baseball hall of fame|basketball hall of fame|hof|cooperstown
+Hall of Fame|hall of fame induction|pro football hall of fame|baseball hall of fame|basketball hall of fame|hof|cooperstown
 Laurel wreath|olive wreath|kotinos|victory wreath
 Wooden spoon|the wooden spoon
 Yellow jersey prize|king of the mountains|polka dot jersey|polka dot|kom
 Green jersey|points jersey|maillot vert
 Rainbow jersey|road world championships|uci road world championships|cycling world championships
-Espys|espy awards|espy|the espys
-Laureus awards|laureus world sports awards|laureus
+ESPYs|espy awards|espy|the espys
+Laureus Awards|laureus world sports awards|laureus
 Sports personality of the year|spoty|bbc sports personality of the year
 Sportsperson of the year|sports illustrated sportsperson of the year|sportsman of the year
 # ---- soccer: trophies, cups, awards, famous matches
-Jules rimet trophy|jules rimet|jules rimet cup|coupe jules rimet
-Confederations cup|fifa confederations cup|confed cup
-Under 20 world cup|u20 world cup|u 20 world cup|fifa u20 world cup|world youth championship
-Under 17 world cup|u17 world cup|u 17 world cup
-Copa sudamericana|sudamericana
-Recopa sudamericana|recopa
-El clasico|el clásico|clasico|the clasico|barcelona real madrid
-Old firm derby|old firm|celtic rangers
-Championship playoff final|championship play off final|play off final|richest game in football
-Womens fa cup|women's fa cup
-Scottish premiership|scottish league|spfl
-Scottish league cup|viaplay cup|premier sports cup
-Supercopa de espana|spanish super cup|supercopa
-Supercoppa italiana|italian super cup|supercoppa
+Jules Rimet Trophy|jules rimet|jules rimet cup|coupe jules rimet
+Confederations Cup|fifa confederations cup|confed cup
+Under 20 World Cup|u20 world cup|u 20 world cup|fifa u20 world cup|world youth championship
+Under 17 World Cup|u17 world cup|u 17 world cup
+Copa Sudamericana|sudamericana
+Recopa Sudamericana|recopa
+El Clasico|el clásico|clasico|the clasico|barcelona real madrid
+Old Firm Derby|old firm|celtic rangers
+Championship Playoff Final|championship play off final|play off final|richest game in football
+Women's FA Cup|womens fa cup
+Scottish Premiership|scottish league|spfl
+Scottish League Cup|viaplay cup|premier sports cup
+Supercopa de Espana|spanish super cup|supercopa
+Supercoppa Italiana|italian super cup|supercoppa
 Ligue 1|ligue 1 title|french league
-Trophee des champions|french super cup
+Trophee des Champions|french super cup
 Eredivisie|dutch league
-Knvb cup|dutch cup
-Primeira liga|portuguese league|liga portugal
-Liga mx|liga mx title|mexican league
+KNVB Cup|dutch cup
+Primeira Liga|portuguese league|liga portugal
+Liga Mx|liga mx title|mexican league
 Brasileirao|brasileirão|brazilian league|campeonato brasileiro
-Saudi pro league|roshn saudi league
-J league|j1 league
-A league|a-league grand final|a league grand final
-Emperors cup|emperor's cup
-Us open cup|lamar hunt us open cup|open cup
-Nwsl challenge cup|nwsl shield
-Puskas award|puskás award|puskas
-Fifa the best|the best fifa awards|fifa best player|fifa world player of the year|the best
-Kopa trophy
-Yashin trophy|lev yashin trophy
-Golden boy|golden boy award
-European golden shoe|european golden boot
-Pfa player of the year|pfa players player of the year|pfa award
-Homeless world cup
-Soccer aid
-Arab cup|fifa arab cup
-Gulf cup|arabian gulf cup
-Aff championship|asean championship|suzuki cup
-Womens asian cup|women's asian cup
-Wafcon|womens africa cup of nations|women's africa cup of nations
-Copa america femenina
-Womens gold cup|w gold cup|concacaf w gold cup
-Womens nations league|uefa womens nations league
-Uefa youth league
-Under 21 euros|u21 euros|european under 21 championship|u21 european championship
-Futsal world cup|fifa futsal world cup
-Beach soccer world cup|fifa beach soccer world cup
-Kings league|kings world cup|kings league world cup|queens league
-Baller league
-The soccer tournament|tst
-Toulon tournament|maurice revello tournament
-Algarve cup
-Womens champions cup|fifa womens champions cup
-Durand cup
-Santosh trophy
-Fa youth cup
-Olympic football|olympic soccer|olympic football tournament
+Saudi Pro League|roshn saudi league
+J League|j1 league
+A League|a-league grand final|a league grand final
+Emperor's Cup|emperors cup
+US Open Cup|lamar hunt us open cup|open cup
+NWSL Challenge Cup|nwsl shield
+Puskas Award|puskás award|puskas
+FIFA the Best|the best fifa awards|fifa best player|fifa world player of the year|the best
+Kopa Trophy
+Yashin Trophy|lev yashin trophy
+Golden Boy|golden boy award
+European Golden Shoe|european golden boot
+Pfa Player of the Year|pfa players player of the year|pfa award
+Homeless World Cup
+Soccer Aid
+Arab Cup|fifa arab cup
+Gulf Cup|arabian gulf cup
+AFF Championship|asean championship|suzuki cup
+Women's Asian Cup|womens asian cup
+WAFCON|womens africa cup of nations|women's africa cup of nations
+Copa America Femenina
+Women's Gold Cup|womens gold cup|w gold cup|concacaf w gold cup
+Women's Nations League|womens nations league|uefa womens nations league
+UEFA Youth League
+Under 21 Euros|u21 euros|european under 21 championship|u21 european championship
+Futsal World Cup|fifa futsal world cup
+Beach Soccer World Cup|fifa beach soccer world cup
+Kings League|kings world cup|kings league world cup|queens league
+Baller League
+The Soccer Tournament|tst
+Toulon Tournament|maurice revello tournament
+Algarve Cup
+Women's Champions Cup|womens champions cup|fifa womens champions cup
+Durand Cup
+Santosh Trophy
+FA Youth Cup
+Olympic Football|olympic soccer|olympic football tournament
 # ---- american football
-Nfl draft|the nfl draft|the draft|draft day
-Afc championship|afc championship game|afc title game|lamar hunt trophy
-Nfc championship|nfc championship game|nfc title game|george halas trophy
-Nfl mvp|nfl most valuable player|ap mvp
-Super bowl mvp|pete rozelle trophy
-Walter payton man of the year|man of the year|walter payton award
-Nfl honors
-Hall of fame game
-Thanksgiving game|thanksgiving day game|thanksgiving football|thanksgiving classic
-Army navy game|army navy|army-navy game|army vs navy
-Iron bowl|alabama auburn
-The game|michigan ohio state|ohio state michigan|harvard yale
-Red river rivalry|red river showdown|red river shootout|texas oklahoma
-Sec championship|sec championship game|sec title
-Big ten championship|big ten championship game|big 10 championship|big ten title
-Citrus bowl|cheez it citrus bowl
-Alamo bowl
-Holiday bowl
-Gator bowl
-Sun bowl
-Liberty bowl
-Music city bowl
-Las vegas bowl
-Pop tarts bowl|pop-tarts bowl
-Dukes mayo bowl|duke's mayo bowl|mayo bowl
-Senior bowl
-Paul bunyans axe|paul bunyan's axe|the axe|paul bunyan axe
-Little brown jug|the little brown jug
-Old oaken bucket
-Floyd of rosedale
-Egg bowl|golden egg
-Commander in chiefs trophy|commander-in-chief's trophy|cic trophy
-Apple cup
-Maxwell award
-Doak walker award
-Biletnikoff award
-Outland trophy
-Butkus award
-Lou groza award
-Davey obrien award|davey o'brien award
-Vanier cup
-Ufl championship|usfl championship|xfl championship
-Arena bowl|arenabowl
-Pop warner super bowl|pop warner
+NFL Draft|the nfl draft|the draft|draft day
+AFC Championship|afc championship game|afc title game|lamar hunt trophy
+NFC Championship|nfc championship game|nfc title game|george halas trophy
+NFL MVP|nfl most valuable player|ap mvp
+Super Bowl MVP|pete rozelle trophy
+Walter Payton Man of the Year|man of the year|walter payton award
+NFL Honors
+Hall of Fame Game
+Thanksgiving Game|thanksgiving day game|thanksgiving football|thanksgiving classic
+Army Navy Game|army navy|army-navy game|army vs navy
+Iron Bowl|alabama auburn
+The Game|michigan ohio state|ohio state michigan|harvard yale
+Red River Rivalry|red river showdown|red river shootout|texas oklahoma
+SEC Championship|sec championship game|sec title
+Big Ten Championship|big ten championship game|big 10 championship|big ten title
+Citrus Bowl|cheez it citrus bowl
+Alamo Bowl
+Holiday Bowl
+Gator Bowl
+Sun Bowl
+Liberty Bowl
+Music City Bowl
+Las Vegas Bowl
+Pop Tarts Bowl|pop-tarts bowl
+Duke's Mayo Bowl|dukes mayo bowl|mayo bowl
+Senior Bowl
+Paul Bunyan's Axe|paul bunyans axe|the axe|paul bunyan axe
+Little Brown Jug|the little brown jug
+Old Oaken Bucket
+Floyd of Rosedale
+Egg Bowl|golden egg
+Commander-in-Chief's Trophy|cic trophy
+Apple Cup
+Maxwell Award
+Doak Walker Award
+Biletnikoff Award
+Outland Trophy
+Butkus Award
+Lou Groza Award
+Davey O'Brien Award|davey o'brien award
+Vanier Cup
+UFL Championship|usfl championship|xfl championship
+Arena Bowl|arenabowl
+Pop Warner Super Bowl|pop warner
 # ---- basketball
-Nba draft|the nba draft|nba draft lottery|draft lottery
-Nba mvp|nba most valuable player|michael jordan trophy|kia mvp
-Finals mvp|nba finals mvp|bill russell trophy|bill russell award
-Defensive player of the year|dpoy|defensive player of the year award
-Sixth man of the year|sixth man award|6th man of the year
-Most improved player|mip
-Three point contest|3 point contest|three point shootout|3 point shootout
-Skills challenge|nba skills challenge
-Rising stars|rising stars challenge|rising stars game
-Summer league|nba summer league|las vegas summer league
-Play in tournament|play-in tournament|play in game|play in
-Conference finals|eastern conference finals|western conference finals|conference championship|conference final
-Sweet sixteen|sweet 16
-Elite eight|elite 8
-Womens march madness|women's march madness|ncaa womens tournament|womens final four|ncaa womens basketball tournament
-Maui invitational
-Big east tournament
-Acc tournament
-Naismith award|naismith trophy|naismith player of the year
-Wooden award|john wooden award
-Mcdonalds all american game|mcdonald's all american game|mcdonalds all american
-Wnba all star game|wnba all-star game
-Commissioners cup|wnba commissioners cup
-Euroleague|euroleague final four|euro league
-Eurobasket|european basketball championship
-Fiba world cup|basketball world cup|fiba basketball world cup|naismith trophy fiba
+NBA Draft|the nba draft|nba draft lottery|draft lottery
+NBA MVP|nba most valuable player|michael jordan trophy|kia mvp
+Finals MVP|nba finals mvp|bill russell trophy|bill russell award
+Defensive Player of the Year|dpoy|defensive player of the year award
+Sixth Man of the Year|sixth man award|6th man of the year
+Most Improved Player|mip
+Three Point Contest|3 point contest|three point shootout|3 point shootout
+Skills Challenge|nba skills challenge
+Rising Stars|rising stars challenge|rising stars game
+Summer League|nba summer league|las vegas summer league
+Play in Tournament|play-in tournament|play in game|play in
+Conference Finals|eastern conference finals|western conference finals|conference championship|conference final
+Sweet Sixteen|sweet 16
+Elite Eight|elite 8
+Women's March Madness|womens march madness|ncaa womens tournament|womens final four|ncaa womens basketball tournament
+Maui Invitational
+Big East Tournament
+Acc Tournament
+Naismith Award|naismith trophy|naismith player of the year
+Wooden Award|john wooden award
+McDonald's All American Game|mcdonalds all american game|mcdonalds all american
+WNBA All Star Game|wnba all-star game
+Commissioners Cup|wnba commissioners cup
+EuroLeague|euroleague final four|euro league
+EuroBasket|european basketball championship
+Fiba World Cup|basketball world cup|fiba basketball world cup|naismith trophy fiba
 Unrivaled|unrivaled league
-Big3|big 3|the big3
-The basketball tournament|tbt
-Drew league
-Ncaa championship|ncaa title|ncaa championships|ncaa national championship|national champion
+BIG3|big 3|the big3
+The Basketball Tournament|tbt
+Drew League
+NCAA Championship|ncaa title|ncaa championships|ncaa national championship|national champion
 # ---- baseball and softball
-Alcs|american league championship series
-Nlcs|national league championship series
-Wild card|wild card game|wild card series|wild card round
-Opening day|mlb opening day
-Spring training|grapefruit league|cactus league
-Silver slugger|silver slugger award
-Hank aaron award
-Roberto clemente award
-Al mvp|nl mvp|mlb mvp|baseball mvp
-Batting title|batting crown|batting champion
-Subway series
-Field of dreams game
+ALCS|american league championship series
+NLCS|national league championship series
+Wild Card|wild card game|wild card series|wild card round
+Opening Day|mlb opening day
+Spring Training|grapefruit league|cactus league
+Silver Slugger|silver slugger award
+Hank Aaron Award
+Roberto Clemente Award
+AL MVP|nl mvp|mlb mvp|baseball mvp
+Batting Title|batting crown|batting champion
+Subway Series
+Field of Dreams Game
 Koshien|summer koshien|japanese high school baseball championship
-Caribbean series|serie del caribe
-Korean series|kbo korean series
-Womens college world series|wcws|softball world series
+Caribbean Series|serie del caribe
+Korean Series|kbo korean series
+Women's College World Series|womens college world series|wcws|softball world series
 # ---- hockey
-Norris trophy|james norris memorial trophy
-Calder cup
-Art ross trophy|art ross
-Rocket richard trophy|maurice richard trophy
-Lady byng trophy|lady byng
-Selke trophy|frank j selke trophy
-Jack adams award
-Ted lindsay award
-Prince of wales trophy
-Clarence campbell bowl|campbell bowl
-Stadium series|nhl stadium series
-Heritage classic
-Nhl all star game|nhl all-star game
-Nhl draft|nhl entry draft
-Ice hockey world championship|iihf world championship|hockey world championship|hockey worlds
-Canada cup
-Summit series
-Miracle on ice
-Frozen four|ncaa frozen four|ncaa hockey championship
+Norris Trophy|james norris memorial trophy
+Calder Cup
+Art Ross Trophy|art ross
+Rocket Richard Trophy|maurice richard trophy
+Lady Byng Trophy|lady byng
+Selke Trophy|frank j selke trophy
+Jack Adams Award
+Ted Lindsay Award
+Prince of Wales Trophy
+Clarence Campbell Bowl|campbell bowl
+Stadium Series|nhl stadium series
+Heritage Classic
+NHL All Star Game|nhl all-star game
+NHL Draft|nhl entry draft
+Ice Hockey World Championship|iihf world championship|hockey world championship|hockey worlds
+Canada Cup
+Summit Series
+Miracle on Ice
+Frozen Four|ncaa frozen four|ncaa hockey championship
 Beanpot|the beanpot
-Hobey baker award|hobey baker
-Kelly cup
-Walter cup|pwhl championship
-Spengler cup
-Allan cup
-Gagarin cup
-Quebec pee wee tournament|quebec international pee wee tournament
-Hockey world cup|fih hockey world cup|field hockey world cup
+Hobey Baker Award|hobey baker
+Kelly Cup
+Walter Cup|pwhl championship
+Spengler Cup
+Allan Cup
+Gagarin Cup
+Quebec Pee Wee Tournament|quebec international pee wee tournament
+Hockey World Cup|fih hockey world cup|field hockey world cup
 # ---- tennis and other racket sports
-Wta finals|wta tour finals|wta championships
-Miami open|miami masters
-Monte carlo masters|monte carlo open
-Madrid open|mutua madrid open
-Italian open|rome masters|internazionali d'italia
-Canadian open|rogers cup|national bank open|rbc canadian open
-Cincinnati open|cincinnati masters|western and southern open
-Shanghai masters
-Paris masters
-Queens club championships|queen's club championships|queens
-United cup
-Hopman cup
-Next gen finals|next gen atp finals
-Six kings slam
-Battle of the sexes
-Venus rosewater dish|rosewater dish
-Olympic tennis
-Uber cup
-Sudirman cup
-Badminton world championships|bwf world championships
-World squash championship|squash world championship
-Tournament of champions
-Us open pickleball|us open pickleball championships
-Premier padel|world padel tour
+WTA Finals|wta tour finals|wta championships
+Miami Open|miami masters
+Monte Carlo Masters|monte carlo open
+Madrid Open|mutua madrid open
+Italian Open|rome masters|internazionali d'italia
+Canadian Open|rogers cup|national bank open|rbc canadian open
+Cincinnati Open|cincinnati masters|western and southern open
+Shanghai Masters
+Paris Masters
+Queen's Club Championships|queens club championships|queens
+United Cup
+Hopman Cup
+Next Gen Finals|next gen atp finals
+Six Kings Slam
+Battle of the Sexes
+Venus Rosewater Dish|rosewater dish
+Olympic Tennis
+Uber Cup
+Sudirman Cup
+Badminton World Championships|bwf world championships
+World Squash Championship|squash world championship
+Tournament of Champions
+US Open Pickleball|us open pickleball championships
+Premier Padel|world padel tour
 # ---- golf
-Walker cup
-Curtis cup
-Us womens open|us women's open
-Womens pga championship|women's pga championship|kpmg womens pga
-Chevron championship|ana inspiration|dinah shore
-Evian championship|the evian
-Womens open|women's open|aig womens open|womens british open
-Senior open|us senior open
-Us amateur|us amateur championship
-Amateur championship|british amateur
-Augusta national womens amateur|anwa
-Drive chip and putt
-Par 3 contest|par three contest
-Memorial tournament|the memorial
-Arnold palmer invitational|bay hill
-Genesis invitational|la open
-Phoenix open|wm phoenix open|waste management phoenix open
-Pebble beach pro am|at&t pebble beach pro am
-Scottish open
-Bmw pga championship|wentworth
-Race to dubai|dp world tour championship
-Liv golf|liv
-Tgl
-The match
-Skins game
-World long drive|world long drive championship|long drive
-Dunhill links|alfred dunhill links championship
+Walker Cup
+Curtis Cup
+US Women's Open|us womens open
+Women's PGA Championship|womens pga championship|kpmg womens pga
+Chevron Championship|ana inspiration|dinah shore
+Evian Championship|the evian
+Women's Open|womens open|aig womens open|womens british open
+Senior Open|us senior open
+US Amateur|us amateur championship
+Amateur Championship|british amateur
+Augusta National Women's Amateur|anwa
+Drive Chip and Putt
+Par 3 Contest|par three contest
+Memorial Tournament|the memorial
+Arnold Palmer Invitational|bay hill
+Genesis Invitational|la open
+Phoenix Open|wm phoenix open|waste management phoenix open
+Pebble Beach Pro Am|at&t pebble beach pro am
+Scottish Open
+BMW PGA Championship|wentworth
+Race to Dubai|dp world tour championship
+LIV Golf|liv
+TGL
+The Match
+Skins Game
+World Long Drive|world long drive championship|long drive
+Dunhill Links|alfred dunhill links championship
 # ---- motor racing
-Grand prix|formula 1 grand prix|f1 grand prix|f1 race|formula one grand prix
-British grand prix|silverstone grand prix|british gp
-Italian grand prix|monza grand prix|italian gp
-Belgian grand prix|spa grand prix|belgian gp
-Japanese grand prix|suzuka grand prix|japanese gp
-Singapore grand prix|singapore gp
-Las vegas grand prix|vegas grand prix|las vegas gp
-Miami grand prix|miami gp
-United states grand prix|us grand prix|usgp|austin grand prix
-Abu dhabi grand prix|abu dhabi gp
-Australian grand prix|melbourne grand prix|australian gp
-Brazilian grand prix|sao paulo grand prix|interlagos grand prix
-Canadian grand prix|montreal grand prix|canadian gp
-Coca cola 600|coke 600|world 600
+Grand Prix|formula 1 grand prix|f1 grand prix|f1 race|formula one grand prix
+British Grand Prix|silverstone grand prix|british gp
+Italian Grand Prix|monza grand prix|italian gp
+Belgian Grand Prix|spa grand prix|belgian gp
+Japanese Grand Prix|suzuka grand prix|japanese gp
+Singapore Grand Prix|singapore gp
+Las Vegas Grand Prix|vegas grand prix|las vegas gp
+Miami Grand Prix|miami gp
+United States Grand Prix|us grand prix|usgp|austin grand prix
+Abu Dhabi Grand Prix|abu dhabi gp
+Australian Grand Prix|melbourne grand prix|australian gp
+Brazilian Grand Prix|sao paulo grand prix|interlagos grand prix
+Canadian Grand Prix|montreal grand prix|canadian gp
+Coca Cola 600|coke 600|world 600
 Brickyard 400
 Southern 500
 Talladega 500|geico 500|talladega
-Bristol night race
-Nascar all star race|all star race
-Chili bowl|chili bowl nationals
-Knoxville nationals
+Bristol Night Race
+NASCAR All Star Race|all star race
+Chili Bowl|chili bowl nationals
+Knoxville Nationals
 24 hours of daytona|rolex 24|rolex 24 at daytona|daytona 24
 12 hours of sebring|sebring
-Petit le mans
-Nurburgring 24 hours|24 hours nurburgring|nürburgring 24 hours
-Spa 24 hours|24 hours of spa
-Macau grand prix
-Goodwood festival of speed|goodwood
-Pikes peak hill climb|pikes peak|race to the clouds
+Petit le Mans
+Nurburgring 24 Hours|24 hours nurburgring|nürburgring 24 hours
+Spa 24 Hours|24 hours of spa
+Macau Grand Prix
+Goodwood Festival of Speed|goodwood
+Pikes Peak Hill Climb|pikes peak|race to the clouds
 Baja 1000
-Monte carlo rally|rallye monte carlo
-Safari rally
-Rally finland|1000 lakes rally
-Race of champions
-Formula e|formula e championship
-Indycar championship|astor cup|indycar series
-Long beach grand prix|grand prix of long beach
-Supercars championship|v8 supercars
-World superbike|superbike world championship|wsbk
-Motocross des nations|motocross of nations
-Speedway grand prix
-Us nationals|nhra us nationals|nhra
-Mille miglia
-Targa florio
-Monster jam world finals|monster jam
-Soap box derby|all american soap box derby|soapbox derby
-Red bull soapbox race|red bull soapbox
-Red bull flugtag|flugtag
-Reno air races
+Monte Carlo Rally|rallye monte carlo
+Safari Rally
+Rally Finland|1000 lakes rally
+Race of Champions
+Formula E|formula e championship
+IndyCar Championship|astor cup|indycar series
+Long Beach Grand Prix|grand prix of long beach
+Supercars Championship|v8 supercars
+World Superbike|superbike world championship|wsbk
+Motocross des Nations|motocross of nations
+Speedway Grand Prix
+US Nationals|nhra us nationals|nhra
+Mille Miglia
+Targa Florio
+Monster Jam World Finals|monster jam
+Soap Box Derby|all american soap box derby|soapbox derby
+Red Bull Soapbox Race|red bull soapbox
+Red Bull Flugtag|flugtag
+Reno Air Races
 # ---- cycling
-Paris roubaix|hell of the north|paris-roubaix
-Tour of flanders|ronde van vlaanderen|the ronde
-Milan san remo|milano sanremo
-Liege bastogne liege|liège bastogne liège|la doyenne
-Il lombardia|giro di lombardia|tour of lombardy
-Tour de france femmes|womens tour de france
-Strade bianche
-Tour down under
-Tour de suisse
-Criterium du dauphine|dauphine
-Tour of britain
-Hour record|the hour
-Red bull rampage|rampage
-Cape epic
-Unbound gravel
+Paris Roubaix|hell of the north|paris-roubaix
+Tour of Flanders|ronde van vlaanderen|the ronde
+Milan San Remo|milano sanremo
+Liege Bastogne Liege|liège bastogne liège|la doyenne
+Il Lombardia|giro di lombardia|tour of lombardy
+Tour de France Femmes|womens tour de france
+Strade Bianche
+Tour Down Under
+Tour de Suisse
+Criterium du Dauphine|dauphine
+Tour of Britain
+Hour Record|the hour
+Red Bull Rampage|rampage
+Cape Epic
+Unbound Gravel
 Leadville 100
-Race across america|raam
+Race Across America|raam
 Little 500
 # ---- athletics, running, strength
-Berlin marathon
-Chicago marathon
-Tokyo marathon
-Sydney marathon
-World marathon majors|marathon majors|six star medal
-Penn relays
-Millrose games|wanamaker mile
-Prefontaine classic|pre classic
-World indoor championships|world athletics indoor championships
-World cross country championships|world cross
-European athletics championships|european championships athletics
-Olympic trials|us olympic trials
-World relays
-Great north run
-Comrades marathon|comrades
-Western states 100|western states
-Utmb|ultra trail du mont blanc
+Berlin Marathon
+Chicago Marathon
+Tokyo Marathon
+Sydney Marathon
+World Marathon Majors|marathon majors|six star medal
+Penn Relays
+Millrose Games|wanamaker mile
+Prefontaine Classic|pre classic
+World Indoor Championships|world athletics indoor championships
+World Cross Country Championships|world cross
+European Athletics Championships|european championships athletics
+Olympic Trials|us olympic trials
+World Relays
+Great North Run
+Comrades Marathon|comrades
+Western States 100|western states
+UTMB|ultra trail du mont blanc
 Badwater|badwater 135|badwater ultramarathon
-Marathon des sables
-Barkley marathons|the barkley|barkley
-Bay to breakers
-Peachtree road race
+Marathon des Sables
+Barkley Marathons|the barkley|barkley
+Bay to Breakers
+Peachtree Road Race
 Parkrun
-Fifth avenue mile
-Hakone ekiden
-Stawell gift
-Turkey trot
-Highland games|braemar gathering
-Worlds strongest man|world's strongest man|wsm
-Arnold classic|arnold strongman classic|arnold sports festival
-Mr olympia|mr. olympia|olympia
-Crossfit games|the crossfit games
-Hyrox|hyrox world championships
-Spartan race|spartan
-Tough mudder
-American ninja warrior|ninja warrior|sasuke
-Lumberjack world championships|lumberjack championships
+Fifth Avenue Mile
+Hakone Ekiden
+Stawell Gift
+Turkey Trot
+Highland Games|braemar gathering
+World's Strongest Man|worlds strongest man|wsm
+Arnold Classic|arnold strongman classic|arnold sports festival
+Mr Olympia|mr. olympia|olympia
+CrossFit Games|the crossfit games
+HYROX|hyrox world championships
+Spartan Race|spartan
+Tough Mudder
+American Ninja Warrior|ninja warrior|sasuke
+Lumberjack World Championships|lumberjack championships
 # ---- water
-Head of the charles|head of the charles regatta
-World rowing championships
-Harvard yale regatta
-Vendee globe|vendée globe
-The ocean race|volvo ocean race|whitbread
-Sydney to hobart|sydney hobart|sydney hobart yacht race
-Cowes week
-Fastnet race|fastnet
-Sailgp|sail gp
-Golden globe race
-Pipe masters|pipeline masters|billabong pipe masters
-The eddie|eddie aikau|eddie aikau invitational|eddie aikau big wave invitational
-Wsl finals|world surf league|wsl championship tour|world surfing championship
-Us open of surfing
-Bells beach pro|rip curl pro|rip curl pro bells beach
-Nazare big wave challenge|nazaré big wave challenge
-Red bull cliff diving|cliff diving world series
-Bassmaster classic|bassmasters classic
-Dragon boat festival|dragon boat races
-Pan pacs|pan pacific championships
-Water polo world cup
+Head of the Charles|head of the charles regatta
+World Rowing Championships
+Harvard Yale Regatta
+Vendee Globe|vendée globe
+The Ocean Race|volvo ocean race|whitbread
+Sydney to Hobart|sydney hobart|sydney hobart yacht race
+Cowes Week
+Fastnet Race|fastnet
+SailGP|sail gp
+Golden Globe Race
+Pipe Masters|pipeline masters|billabong pipe masters
+The Eddie|eddie aikau|eddie aikau invitational|eddie aikau big wave invitational
+WSL Finals|world surf league|wsl championship tour|world surfing championship
+US Open of Surfing
+Bells Beach Pro|rip curl pro|rip curl pro bells beach
+Nazare Big Wave Challenge|nazaré big wave challenge
+Red Bull Cliff Diving|cliff diving world series
+Bassmaster Classic|bassmasters classic
+Dragon Boat Festival|dragon boat races
+Pan Pacs|pan pacific championships
+Water Polo World Cup
 # ---- snow and ice
-Alpine ski world cup|ski world cup|crystal globe|alpine world cup
+Alpine Ski World Cup|ski world cup|crystal globe|alpine world cup
 Hahnenkamm|kitzbuhel downhill|the streif|hahnenkamm races
 Lauberhorn
-World ski championships|alpine world ski championships
+World Ski Championships|alpine world ski championships
 Vasaloppet
 Birkebeiner|american birkebeiner|birkie
-Tour de ski
-Biathlon world cup
-Dew tour
-Us open snowboarding|burton us open
-Natural selection tour|natural selection
-Freeride world tour
-Arctic winter games
-Winter paralympics|paralympic winter games
-The brier|brier|montana's brier|tim hortons brier
-Scotties tournament of hearts|scotties|tournament of hearts
-World curling championships|curling world championships
+Tour de Ski
+Biathlon World Cup
+Dew Tour
+US Open Snowboarding|burton us open
+Natural Selection Tour|natural selection
+Freeride World Tour
+Arctic Winter Games
+Winter Paralympics|paralympic winter games
+The Brier|brier|montana's brier|tim hortons brier
+Scotties Tournament of Hearts|scotties|tournament of hearts
+World Curling Championships|curling world championships
 Elfstedentocht|eleven cities tour
-Yukon quest
-Red bull crashed ice|crashed ice|ice cross
-Grand prix of figure skating|grand prix final|figure skating grand prix
-Four continents|four continents championships
+Yukon Quest
+Red Bull Crashed Ice|crashed ice|ice cross
+Grand Prix of Figure Skating|grand prix final|figure skating grand prix
+Four Continents|four continents championships
 # ---- fighting sports
-Summerslam|summer slam|wwe summerslam
-Survivor series
-Money in the bank
-Aew all in|all in
-Wbc belt|wbc title|wba title|ibf title|wbo title|undisputed championship|world title|boxing world title|the ring belt
-Lonsdale belt
-Rumble in the jungle
-Thrilla in manila
-Fight of the century
-Grand sumo tournament|basho|honbasho|sumo tournament|grand sumo
-World judo championships|judo world championships
-Ncaa wrestling championships|ncaa wrestling
-World wrestling championships
-Adcc|adcc world championship
-Ibjjf worlds|mundials|world jiu jitsu championship
-K 1 world grand prix|k1 grand prix|k-1
-Pfl championship|pfl
+SummerSlam|summer slam|wwe summerslam
+Survivor Series
+Money in the Bank
+AEW All in|all in
+WBC Belt|wbc title|wba title|ibf title|wbo title|undisputed championship|world title|boxing world title|the ring belt
+Lonsdale Belt
+Rumble in the Jungle
+Thrilla in Manila
+Fight of the Century
+Grand Sumo Tournament|basho|honbasho|sumo tournament|grand sumo
+World Judo Championships|judo world championships
+NCAA Wrestling Championships|ncaa wrestling
+World Wrestling Championships
+ADCC|adcc world championship
+IBJJF Worlds|mundials|world jiu jitsu championship
+K 1 World Grand Prix|k1 grand prix|k-1
+PFL Championship|pfl
 Bellator|bellator championship
-One championship
-World fencing championships|fencing world championships
+One Championship
+World Fencing Championships|fencing world championships
 # ---- cricket
-World test championship|wtc|wtc final|test mace
-Border gavaskar trophy|border-gavaskar trophy|bgt
-Asia cup
-Womens cricket world cup|women's cricket world cup
-Womens ashes|women's ashes
-Womens premier league|wpl
-Pakistan super league|psl
-Caribbean premier league|cpl
-Sa20
-T20 blast|vitality blast
-One day cup
-Sheffield shield
-Duleep trophy
-Vijay hazare trophy
-Syed mushtaq ali trophy
-Major league cricket|mlc
-Boxing day test
-Under 19 world cup|u19 world cup
-Anderson tendulkar trophy|pataudi trophy
-Chappell hadlee trophy
-Frank worrell trophy
-Varsity match|the varsity match
+World Test Championship|wtc|wtc final|test mace
+Border Gavaskar Trophy|border-gavaskar trophy|bgt
+Asia Cup
+Women's Cricket World Cup|womens cricket world cup
+Women's Ashes|womens ashes
+Women's Premier League|wpl
+Pakistan Super League|psl
+Caribbean Premier League|cpl
+SA20
+T20 Blast|vitality blast
+One Day Cup
+Sheffield Shield
+Duleep Trophy
+Vijay Hazare Trophy
+Syed Mushtaq Ali Trophy
+Major League Cricket|mlc
+Boxing Day Test
+Under 19 World Cup|u19 world cup
+Anderson Tendulkar Trophy|pataudi trophy
+Chappell Hadlee Trophy
+Frank Worrell Trophy
+Varsity Match|the varsity match
 # ---- rugby, league, aussie rules, gaelic games
-Rugby championship|the rugby championship|tri nations
-Nations championship|rugby nations championship
-Lions tour|british and irish lions tour|british lions tour|lions series
-Super rugby|super rugby pacific
-Premiership rugby|gallagher premiership|premiership final
+Rugby Championship|the rugby championship|tri nations
+Nations Championship|rugby nations championship
+Lions Tour|british and irish lions tour|british lions tour|lions series
+Super Rugby|super rugby pacific
+Premiership Rugby|gallagher premiership|premiership final
 Top 14|bouclier de brennus
-United rugby championship|urc|pro14
-European champions cup|heineken cup|champions cup|investec champions cup
-Currie cup
-Ranfurly shield|the log o wood
-Womens rugby world cup|women's rugby world cup
-Womens six nations|women's six nations
-Sevens world series|svns|world rugby sevens series|rugby sevens
-Hong kong sevens
-Dubai sevens
-Millennium trophy
-Pacific nations cup
-Rugby league world cup
-Nrl grand final|nrl premiership|provan summons trophy
-Super league grand final
-Dally m medal|dally m
-Clive churchill medal
-Man of steel
-Lance todd trophy
-Brownlow medal|the brownlow|brownlow
-Norm smith medal
-Coleman medal
-Liam maccarthy cup|all ireland hurling final|liam mccarthy cup
+United Rugby Championship|urc|pro14
+European Champions Cup|heineken cup|champions cup|investec champions cup
+Currie Cup
+Ranfurly Shield|the log o wood
+Women's Rugby World Cup|womens rugby world cup
+Women's Six Nations|womens six nations
+Sevens World Series|svns|world rugby sevens series|rugby sevens
+Hong Kong Sevens
+Dubai Sevens
+Millennium Trophy
+Pacific Nations Cup
+Rugby League World Cup
+NRL Grand Final|nrl premiership|provan summons trophy
+Super League Grand Final
+Dally M Medal|dally m
+Clive Churchill Medal
+Man of Steel
+Lance Todd Trophy
+Brownlow Medal|the brownlow|brownlow
+Norm Smith Medal
+Coleman Medal
+Liam MacCarthy Cup|all ireland hurling final|liam mccarthy cup
 # ---- more team sports
-Netball world cup
-Super netball
-Constellation cup
-World lacrosse championship|lacrosse world championship
-Pll championship|premier lacrosse league championship
-Tewaaraton award|tewaaraton trophy
-World handball championship|handball world championship
-Volleyball nations league|vnl
-Volleyball world championship|fivb world championship
-Avp|avp tour|manhattan beach open
-Pro kabaddi league|pro kabaddi
-College cup|ncaa college cup
-Quidditch world cup|quadball world cup
-Cheerleading worlds|the cheerleading worlds|cheer worlds|nca nationals
+Netball World Cup
+Super Netball
+Constellation Cup
+World Lacrosse Championship|lacrosse world championship
+PLL Championship|premier lacrosse league championship
+Tewaaraton Award|tewaaraton trophy
+World Handball Championship|handball world championship
+Volleyball Nations League|vnl
+Volleyball World Championship|fivb world championship
+AVP|avp tour|manhattan beach open
+Pro Kabaddi League|pro kabaddi
+College Cup|ncaa college cup
+Quidditch World Cup|quadball world cup
+Cheerleading Worlds|the cheerleading worlds|cheer worlds|nca nationals
 # ---- horses and other animals
-Cheltenham festival|cheltenham
-Royal ascot|ascot|ascot gold cup
-Epsom derby|the derby|derby stakes
-The oaks|epsom oaks
+Cheltenham Festival|cheltenham
+Royal Ascot|ascot|ascot gold cup
+Epsom Derby|the derby|derby stakes
+The Oaks|epsom oaks
 2000 guineas|two thousand guineas
-St leger|st leger stakes
-King george|king george vi and queen elizabeth stakes|king george vi chase
-Prix de l arc de triomphe|the arc|prix de l'arc de triomphe|arc de triomphe
-Breeders cup|breeders' cup|breeders cup classic
-Dubai world cup
-Saudi cup
-Pegasus world cup
-Travers stakes|the travers
-Kentucky oaks
-Japan cup
-The everest
-Cox plate
-Caulfield cup
-Irish derby
-Champion hurdle
-Scottish grand national
-Welsh grand national|welsh national
-Irish grand national
-Kings plate|queen's plate|queens plate|king's plate
-Badminton horse trials
-Burghley horse trials|burghley
-Kentucky three day event
-Horse of the year show
-Hickstead derby
-World equestrian games
-Palio di siena|palio|il palio|the palio
-Calgary stampede|the stampede
-National finals rodeo|nfr|rodeo|wrangler national finals rodeo
-Cheyenne frontier days
-Pbr world finals|professional bull riders world finals
+St Leger|st leger stakes
+King George|king george vi and queen elizabeth stakes|king george vi chase
+Prix de l Arc de Triomphe|the arc|prix de l'arc de triomphe|arc de triomphe
+Breeders' Cup|breeders cup|breeders cup classic
+Dubai World Cup
+Saudi Cup
+Pegasus World Cup
+Travers Stakes|the travers
+Kentucky Oaks
+Japan Cup
+The Everest
+Cox Plate
+Caulfield Cup
+Irish Derby
+Champion Hurdle
+Scottish Grand National
+Welsh Grand National|welsh national
+Irish Grand National
+King's Plate|kings plate|queen's plate|queens plate
+Badminton Horse Trials
+Burghley Horse Trials|burghley
+Kentucky Three Day Event
+Horse of the Year Show
+Hickstead Derby
+World Equestrian Games
+Palio di Siena|palio|il palio|the palio
+Calgary Stampede|the stampede
+National Finals Rodeo|nfr|rodeo|wrangler national finals rodeo
+Cheyenne Frontier Days
+PBR World Finals|professional bull riders world finals
 Hambletonian
-Argentine open polo|argentine open
-Greyhound derby
+Argentine Open Polo|argentine open
+Greyhound Derby
 Naadam
-Westminster dog show|westminster kennel club dog show|westminster
-Puppy bowl
+Westminster Dog Show|westminster kennel club dog show|westminster
+Puppy Bowl
 # ---- multi-sport games
-Youth olympics|youth olympic games
-World games|the world games
-European games
-African games|all africa games
-Mediterranean games
-Pacific games
-Sea games|southeast asian games
-Central american and caribbean games
-Maccabiah games|maccabiah
-Gay games
+Youth Olympics|youth olympic games
+World Games|the world games
+European Games
+African Games|all africa games
+Mediterranean Games
+Pacific Games
+SEA Games|southeast asian games
+Central American and Caribbean Games
+Maccabiah Games|maccabiah
+Gay Games
 Deaflympics
-World university games|universiade|fisu games
-Warrior games
-Goodwill games
-Island games
-Military world games
-World masters games
-Senior games|national senior games|senior olympics
-Junior olympics|aau junior olympics
-Canada games
-Panhellenic games|pythian games|nemean games|isthmian games
-Olympic torch relay|torch relay
+World University Games|universiade|fisu games
+Warrior Games
+Goodwill Games
+Island Games
+Military World Games
+World Masters Games
+Senior Games|national senior games|senior olympics
+Junior Olympics|aau junior olympics
+Canada Games
+Panhellenic Games|pythian games|nemean games|isthmian games
+Olympic Torch Relay|torch relay
 # ---- video games and board games
-Mid season invitational|msi
-Valorant champions|vct champions|valorant champions tour
-Counter strike major|cs major|csgo major|cs2 major
-Iem katowice|intel extreme masters
-Call of duty championship|cod champs|call of duty league championship
-Rocket league world championship|rlcs|rlcs worlds
-Capcom cup
-Pokemon world championships|pokémon world championships|pokemon worlds
-Algs championship|apex legends global series
-Overwatch league|overwatch world cup|overwatch champions series
-Smash summit|genesis|super smash con
-Tetris world championship|classic tetris world championship|ctwc
-Nintendo world championships
-Candidates tournament|the candidates
-Chess olympiad
-Tata steel chess|wijk aan zee
-Sinquefield cup
-Chess world cup
-Norway chess
-Premier league darts
-World matchplay
-Grand slam of darts
-Uk championship|uk snooker championship
-Mosconi cup
-World pool championship
-Weber cup
-Pba tournament of champions|pba world championship
-Cornhole world championships|acl world championships
+Mid Season Invitational|msi
+Valorant Champions|vct champions|valorant champions tour
+Counter Strike Major|cs major|csgo major|cs2 major
+IEM Katowice|intel extreme masters
+Call of Duty Championship|cod champs|call of duty league championship
+Rocket League World Championship|rlcs|rlcs worlds
+Capcom Cup
+Pokemon World Championships|pokémon world championships|pokemon worlds
+ALGS Championship|apex legends global series
+Overwatch League|overwatch world cup|overwatch champions series
+Smash Summit|genesis|super smash con
+Tetris World Championship|classic tetris world championship|ctwc
+Nintendo World Championships
+Candidates Tournament|the candidates
+Chess Olympiad
+Tata Steel Chess|wijk aan zee
+Sinquefield Cup
+Chess World Cup
+Norway Chess
+Premier League Darts
+World Matchplay
+Grand Slam of Darts
+UK Championship|uk snooker championship
+Mosconi Cup
+World Pool Championship
+Weber Cup
+PBA Tournament of Champions|pba world championship
+Cornhole World Championships|acl world championships
 # ---- one of a kind
-Cheese rolling|coopers hill cheese rolling|cooper's hill cheese roll|cheese roll|gloucestershire cheese rolling
-Wife carrying world championship|wife carrying
-Bog snorkelling|world bog snorkelling championship|bog snorkeling
-World conker championships|conkers
-Calcio storico|calcio fiorentino
-Royal shrovetide football|shrovetide football
-Nathans hot dog eating contest|nathan's hot dog eating contest|hot dog eating contest
+Cheese Rolling|coopers hill cheese rolling|cooper's hill cheese roll|cheese roll|gloucestershire cheese rolling
+Wife Carrying World Championship|wife carrying
+Bog Snorkelling|world bog snorkelling championship|bog snorkeling
+World Conker Championships|conkers
+Calcio Storico|calcio fiorentino
+Royal Shrovetide Football|shrovetide football
+Nathan's Hot Dog Eating Contest|nathans hot dog eating contest|hot dog eating contest

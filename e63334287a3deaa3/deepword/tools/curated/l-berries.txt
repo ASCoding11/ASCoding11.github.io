@@ -1,0 +1,204 @@
+list: berries
+# Curated answers for the list "berries" (bank file l-berries.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   111 | Name a berry
+# The list takes both kinds of answer: things called a berry, and fruits a botanist calls a berry (banana, tomato,
+# the citrus fruits, the gourds). It is also one of the four lists prompts.js joins into "produce" (l-produce.txt
+# inherits this file), so a spelling added here must not belong to a different answer in l-fruits.txt.
+# Then: node tools/curate.js check berries
+
+[said]
+# Most said first: the punnets in every shop, then the jam jar and the hedgerow, then the berries people know
+# from a label or a Christmas card.
+strawberry
+blueberry
+raspberry
+--- 3
+blackberry
+cranberry
+elderberry
+gooseberry
+mulberry
+boysenberry
+huckleberry
+--- 10
+acai
+goji berry
+currant
+lingonberry
+loganberry
+juniper berry
+holly berry
+bilberry
+dewberry
+marionberry
+wild strawberry
+black raspberry
+mistletoe berry
+coffee berry
+chokeberry
+cape gooseberry
+golden raspberry
+rosehip
+chokecherry
+winterberry
+--- 30
+# 70 from here: known, but few people's first thought.
+snowberry
+wolfberry
+pokeberry
+rowan berry
+hawthorn berry
+barberry
+bearberry
+hackberry
+sloe
+pineberry
+youngberry
+ground cherry
+crowberry
+mayberry
+pepperberry
+
+[lure]
+# "Technically a berry": the botany fact everyone has heard, so everyone reaches for it.
+banana
+tomato
+grape
+watermelon
+avocado
+eggplant
+pumpkin
+kiwi
+
+[gem]
+# Real berries a forager or a jam maker could name that hardly anyone would say.
+cloudberry
+salmonberry
+thimbleberry
+tayberry
+sea buckthorn
+miracle berry
+honeyberry
+serviceberry
+
+[deep]
+# (the hand-written berries of weight 3 to 5 are the five everyday ones and all are on the said list)
+
+[add]
+# ---- more spellings for berries the list already has
+strawberry|garden strawberry|strawberrie|stawberry|strawbarry|strawberrys
+blueberry|highbush blueberry|lowbush blueberry|rabbiteye blueberry|wild blueberry|blueberrie|bluebery|bluberry
+raspberry|red raspberry|wild raspberry|razzberry|razberry|raspberrie|rasberrie
+blackberry|bramble|brambles|brambleberry|wild blackberry|blackbery|blackberrie
+cranberry|bog cranberry|craisin|craisins|cranbery|cranberrie
+gooseberry|goosberry|gooseberrie|goose berry
+elderberry|elder berry|elderbery|black elderberry|sambucus
+mulberry|white mulberry|black mulberry|red mulberry|mullberry|mulbery
+boysenberry|boisenberry|boysonberry|boysenbery
+currant|cassis|black currants|red currants|whitecurrant|currant berry
+lingonberry|cowberry|mountain cranberry|foxberry|lowbush cranberry|lingenberry|lingon
+cloudberry|bakeapple|knotberry|cloud berry
+acai|assai|asai|acai berries
+goji berry|gogi berry|goji berrie
+huckleberry|red huckleberry|evergreen huckleberry|huckelberry|hucklebery|huckle berry
+bilberry|blaeberry|european blueberry|whinberry|wimberry|hurtleberry
+loganberry|logan berry|loganbery
+juniper berry|juniper berrie
+sea buckthorn|seaberry|sea berry|sandthorn|sea buckthorn berry
+chokeberry|aronia berry|black chokeberry
+serviceberry|saskatoon berry|shadbush|shadberry|amelanchier
+honeyberry|haskap berry|blue honeysuckle
+rowan berry|rowanberry|mountain ash berry|rowan
+pokeberry|pokeweed berry|poke berry|inkberry
+baneberry|doll's eyes|dolls eyes
+bearberry|kinnikinnick
+buffaloberry|soapberry|soopolallie
+ugni|chilean guava|tazziberry|new zealand cranberry
+kiwi|chinese gooseberry|kiwifruit|kiwi fruit
+sloe|sloe berry|blackthorn berry
+bayberry|wax myrtle berry
+holly berry|holly|holly berrie
+winterberry|winterberry holly
+black raspberry|black cap raspberry
+tayberry|tay berry
+marionberry|marion berry
+olallieberry|olallie berry|ollalieberry
+# ---- berries the list was missing
+# cane berries and their crosses
+Tummelberry
+Silvanberry
+Nagoonberry|arctic raspberry|arctic bramble
+Stone bramble
+Andean blackberry|mora|mora de castilla
+# blueberry and cranberry kin
+Farkleberry|sparkleberry
+Deerberry
+Bog bilberry|bog blueberry|northern bilberry
+Ohelo berry|ohelo
+Highbush cranberry|guelder rose berry|viburnum berry|cranberry bush
+Squashberry|mooseberry
+Teaberry|wintergreen berry|checkerberry
+Worcesterberry
+# foraged, wild and regional
+Hawthorn berry|haw|hawthorn|haws
+Goumi|goumi berry
+Autumn olive|autumnberry
+Schisandra berry|five flavor berry|magnolia berry
+Yangmei|yumberry|chinese bayberry
+Strawberry tree fruit|arbutus berry
+Kiwiberry|hardy kiwi|kiwi berry
+Sunberry|wonderberry
+Garden huckleberry
+Manzanita berry|manzanita
+Toyon berry|toyon|christmas berry
+Sumac berry|sumac berries|staghorn sumac
+Spiceberry|spicebush berry
+Appleberry|apple berry
+Calafate berry|calafate|magellan barberry
+Saw palmetto berry|saw palmetto
+Amla|indian gooseberry|amla berry
+Phalsa|falsa|falsa berry
+Ceylon gooseberry|ketembilla
+Otaheite gooseberry|star gooseberry|malay gooseberry
+Camu camu|camu camu berry
+Guarana|guarana berry
+Allspice berry|pimento berry|allspice
+Dogwood berry|dogwood berries|kousa dogwood berry
+# garden and hedge berries nobody should eat (they are still berries)
+Yew berry|yew berries
+Ivy berry|ivy berries
+Privet berry|privet berries
+Honeysuckle berry|honeysuckle berries
+Pyracantha berry|firethorn berry|pyracantha
+Cotoneaster berry|cotoneaster
+Beautyberry|callicarpa|american beautyberry
+Nightshade berry|deadly nightshade|belladonna|nightshade berries
+Chinaberry
+Coralberry
+Porcelain berry|porcelainberry
+Spindle berry|spindleberry
+Buckthorn berry|buckthorn berries
+# fruits a botanist calls a berry, like the banana and tomato the list already has
+Pomegranate
+Dragon fruit|pitaya|dragonfruit
+Starfruit|carambola|star fruit
+Honeydew|honeydew melon
+Plantain
+Tomatillo
+Tamarillo|tree tomato
+Feijoa
+Jabuticaba|jaboticaba
+Sapodilla
+Pepino|pepino melon
+Lulo|naranjilla
+
+[drop]
+# The data has these beside the berry itself, so "wild blueberry" paid 90 next to blueberry at 10. Each is a
+# spelling of its berry now (see [add]).
+wild blackberry
+wild raspberry
+wild blueberry
+
+[show]
+# A better name to show for an answer: answer|Shown Name

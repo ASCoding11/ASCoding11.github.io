@@ -1,0 +1,142 @@
+prompt: 29 | Name a sea (not an ocean)
+# List "oceans", filter sea$|gulf|bay|channel. The filter reads the end of the name, so it misses every "Sea of ..."
+# (Sea of Japan, Sea of Marmara, Sea of Galilee) and the seas with one-word names (Kattegat, Skagerrak, Zuiderzee),
+# and it lets the four oceans through by old names such as "Indian Sea". Both are put right at the bottom.
+
+[said]
+# Most said first: the colour seas, then the seas round Europe and Asia.
+dead sea
+red sea
+black sea
+--- 3
+mediterranean sea
+caribbean sea
+north sea
+caspian sea
+baltic sea
+south china sea
+arabian sea
+--- 10
+gulf of mexico
+bering sea
+sea of japan
+aegean sea
+adriatic sea
+english channel
+persian gulf
+yellow sea
+coral sea
+tasman sea
+irish sea
+east china sea
+hudson bay
+bay of bengal
+philippine sea
+norwegian sea
+barents sea
+ionian sea
+gulf of alaska
+tyrrhenian sea
+--- 30
+# Past here an answer scores 70.
+labrador sea
+beaufort sea
+bay of biscay
+celtic sea
+sea of azov
+andaman sea
+java sea
+timor sea
+gulf of thailand
+gulf of aden
+gulf of oman
+ross sea
+greenland sea
+white sea
+baffin bay
+gulf of st lawrence
+bay of fundy
+gulf of guinea
+san francisco bay
+chesapeake bay
+tampa bay
+tokyo bay
+bay of pigs
+guantanamo bay
+monterey bay
+botany bay
+ha long bay
+gulf of tonkin
+gulf of finland
+gulf of suez
+gulf of aqaba
+gulf of bothnia
+gulf of carpentaria
+gulf of maine
+james bay
+salish sea
+great australian bight
+
+[lure]
+# The same "clever" seas as the list: no shore, lakes called seas, the long Russian one, the one beside Istanbul.
+sargasso sea
+aral sea
+sea of galilee
+sea of okhotsk
+sea of cortez
+salton sea
+sea of marmara
+
+[deep]
+
+[gem]
+# Seas from the atlas that few name: Shackleton's ice, the Siberian shelf, the mudflat sea, the pirate sea by
+# Borneo, the sea off Genoa, the spice-island sea, the one inside Gibraltar, and the one named for space travellers.
+weddell sea
+laptev sea
+wadden sea
+sulu sea
+ligurian sea
+banda sea
+alboran sea
+cosmonauts sea
+
+[add]
+# Seas the filter misses because "sea" is not the last word, or is not in the name at all.
+sea of japan
+sea of marmara
+sea of azov
+sea of okhotsk
+sea of cortez
+sea of galilee
+sea of the hebrides
+sea of sardinia
+sea of crete
+sea of sicily
+sea of aland
+sea of zanj
+sea of chiloe
+mediterranean
+caribbean
+kattegat
+skagerrak
+zuiderzee
+great australian bight
+bight of biafra
+bight of benin
+german bight
+heligoland bight
+namhae
+inner seas
+paratethys
+western interior seaway
+
+[drop]
+# The four oceans, which pass only by old names ("Indian Sea", "Atlantick Sea"), and a strait that passes by a
+# little-used second name. The South Atlantic passes as the "Ethiopic Sea" of old maps.
+pacific
+atlantic
+indian
+arctic
+drake passage
+south atlantic ocean

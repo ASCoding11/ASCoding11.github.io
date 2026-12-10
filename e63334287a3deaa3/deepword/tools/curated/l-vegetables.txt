@@ -2,31 +2,528 @@ list: vegetables
 # Curated answers for the list "vegetables" (bank file l-vegetables.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   110 | Name a vegetable
-#   131 | Name a green vegetable   (filter ^(broccoli|lettuce|cucumber|spinach|peas|green beans|zucchini|asparagus|kale|cabbage|brussels sprouts|artichoke|leek|okra|bok choy|chard|arugula|collard greens|celery|snap peas|snow peas|edamame|romaine|iceberg lettuce|watercress|endive|fennel|broccolini|rapini|green onion|chives|avocado|jalapeno|bean sprouts|seaweed|nori|romanesco|sorrel|purslane|fiddleheads|ramps|nettles|pepper|savoy cabbage|napa cabbage|frisee|mustard greens|dandelion greens|lima beans|chayote|bitter melon)$)
-#   132 | Name a root vegetable   (filter ^(carrot|potato|sweet potato|beet|radish|turnip|parsnip|rutabaga|onion|garlic|ginger|yam|cassava|taro|daikon|shallot|celeriac|salsify|jicama|horseradish|kohlrabi|lotus root|water chestnut)$)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show vegetables prints them).
+#   131 | Name a green vegetable   (a hand-written set of names: see l-vegetables@131.txt)
+#   132 | Name a root vegetable    (a hand-written set of names: see l-vegetables@132.txt)
+# The list is also one of the four that prompts.js joins into "produce" (l-produce.txt inherits this file), so a
+# spelling added here must not belong to a different answer in l-fruits.txt or l-berries.txt.
 # Then: node tools/curate.js check vegetables
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class of 100 would say, most said first: the dinner plate, then the salad bowl, then the rest of the
+# supermarket vegetable aisle.
+carrot
+broccoli
+potato
+--- 3
+lettuce
+tomato
+cucumber
+corn
+spinach
+onion
+peas
+--- 10
+celery
+pepper
+cauliflower
+green beans
+cabbage
+asparagus
+zucchini
+kale
+squash
+eggplant
+sweet potato
+mushroom
+brussels sprouts
+radish
+beet
+garlic
+pumpkin
+turnip
+okra
+artichoke
+--- 30
+# Past here an answer scores 70: every one is an everyday vegetable (or something the shop sells beside them),
+# just not one of the first thirty anyone says.
+avocado
+yam
+edamame
+jalapeno
+butternut squash
+scallion
+chili pepper
+arugula
+ginger
+red onion
+cherry tomato
+collard greens
+chard
+romaine
+iceberg lettuce
+lima beans
+chickpeas
+snap peas
+snow peas
+red cabbage
+baby corn
+bean sprouts
+shallot
+chives
+lentils
+kidney beans
+black beans
+olive
+seaweed
+watercress
+fennel
+soybeans
+marrow
+broad beans
+parsley
+basil
+coriander
+mint
+dill
+pinto beans
+black eyed peas
+portobello
+plantain
+cassava
+endive
+habanero
+gherkin
+acorn squash
+spaghetti squash
+crookneck squash
+horseradish
+sauerkraut
+new potato
+russet potato
+red potato
+white onion
+sweet onion
+bamboo shoots
+water chestnut
+wasabi
+truffle
+mustard greens
+radicchio
+taro
+napa cabbage
+savoy cabbage
+shiitake
+button mushroom
+broccolini
+gourd
+plum tomato
+split peas
+alfalfa
+poblano
+tomatillo
+capers
+nori
+cactus
+kelp
+serrano
+banana pepper
+butter lettuce
+lemongrass
+white cabbage
+winter squash
+grape tomato
+heirloom tomatoes
+turnip greens
+pearl onion
+# the lazy answer: it counts, but it is nobody's deep cut
+salad greens
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "bet nobody says this" vegetables that half the room reaches for.
+kohlrabi
+rutabaga
+jicama
+bok choy
+parsnip
+leek
+rhubarb
+daikon
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real vegetables a keen cook or gardener could name that hardly anyone would say.
+romanesco
+fiddleheads
+celeriac
+jerusalem artichoke
+samphire
+salsify
+cardoon
+mangelwurzel
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# (every hand-written vegetable of weight 3 to 5 is an everyday one and is on the said list)
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for vegetables the list already has. A named variety is a spelling of its vegetable
+# ("yukon gold" scores as potato does) unless the list already keeps that kind as an answer of its own.
+carrot|purple carrot|rainbow carrots|heirloom carrots|chantenay carrot|chantenay|carrot sticks|gajar|carrit
+broccoli|calabrese|broccoli florets|broccoli crowns|head of broccoli|brocoli|broccoli stalk
+potato|yukon gold|yukon gold potato|maris piper|king edward|king edward potato|jersey royal|jersey royals|idaho potato|baking potato|white potato|gold potato|yellow potato|desiree|tater|taters|tattie|tatties|aloo|pototo
+tomato|vine tomato|tomatoes on the vine|yellow tomato|tamatar|tomatto
+lettuce|head of lettuce|lettuce leaves|lettuse
+onion|spanish onion|bermuda onion|cooking onion|pyaz|onoin
+cucumber|english cucumber|persian cucumber|kirby cucumber|pickling cucumber|mini cucumber|lebanese cucumber|lemon cucumber|cuke|kheera|cucumer|cucumbar
+corn|corn cob|ear of corn|corn kernels|mealies|mielie|choclo|field corn
+spinach|baby spinach|spinach leaves|palak|spinage|spinnich
+pepper|red bell pepper|green bell pepper|yellow bell pepper|orange pepper|orange bell pepper|mini sweet peppers|shimla mirch
+cabbage|green cabbage|head of cabbage|patta gobi|cabbidge
+cauliflower|purple cauliflower|orange cauliflower|gobi|gobhi|phool gobi|cauliflower florets|coliflower
+celery|chinese celery|leaf celery|celery stalk|celery sticks|celery hearts|celery stick|selery
+peas|petit pois|petits pois|english peas|sweet peas|frozen peas|pea pods|shelling peas|matar
+green beans|haricots verts|haricot vert|pole beans|bush beans|fine beans|snap beans
+mushroom|wild mushrooms|wild mushroom|mushroon
+zucchini|baby marrow|yellow zucchini|golden zucchini|calabacita|aehobak|zuchinni squash|zucchini squash|zuccini
+eggplant|japanese eggplant|chinese eggplant|thai eggplant|baby aubergine|graffiti eggplant|garden egg|baingan|talong|eggplants
+sweet potato|boniato|batata|camote|kamote|japanese sweet potato|satsumaimo|purple sweet potato|okinawan sweet potato|shakarkandi|kumera
+asparagus|green asparagus|purple asparagus|asparagus spears|wild asparagus|asparagus tips|asparigus|asparagos
+kale|curly kale|red kale|purple kale|baby kale|red russian kale|kail
+garlic|garlic clove|garlic bulb|clove of garlic|lehsun|garlic cloves
+beet|golden beet|red beet|chioggia beet|candy cane beet|table beet|beet root|chukandar
+radish|red radish|french breakfast radish|easter egg radish|radish root
+turnip|white turnip|baby turnips|hakurei turnip|tokyo turnip|shalgam
+pumpkin|sugar pumpkin|pie pumpkin|kaddu|pumkin|punkin
+brussels sprouts|brussels|brussel|brussell sprouts|brusselsprouts
+artichoke|baby artichoke|artichoke hearts|french artichoke|artichoak
+leek|baby leeks|leak
+okra|gumbo|okro|ochra|lady's fingers|ladys fingers|okra pods
+parsnip|parsnep|parsnip root
+bok choy|baby bok choy|shanghai bok choy|buk choy|pechay|petsay|chinese white cabbage
+chard|silverbeet|silver beet|rainbow chard|red chard|ruby chard|leaf beet|swiss chard leaves
+arugula|wild rocket|salad rocket|garden rocket|aragula|arugala
+collard greens|collard|sukuma wiki|collard green|haak
+fennel|fennel bulb|florence fennel|finocchio|bulb fennel
+endive|belgian endive|witloof|witlof
+watercress|water cress
+rutabaga|swedish turnip|yellow turnip|rutabega|rootabaga
+kohlrabi|german turnip|kohl rabi|turnip cabbage|knol khol
+jicama|yam bean|mexican turnip|singkamas|mexican yam bean|hicama
+yam|true yam|white yam|african yam|yellow yam
+cassava|yucca|yuca root|tapioca root|mandioca|aipim|macaxeira|cassava root|kappa
+taro|dasheen|eddo|eddoe|arbi|kalo|colocasia|gabi|satoimo|taro root
+daikon|japanese radish|chinese radish|lo bok|luobo|winter radish
+shallot|banana shallot|echalion|eschalot|french shallot
+scallion|bunching onion|welsh onion|negi
+chives|chive blossoms
+butternut squash|butter nut squash|butternut pumkin
+snap peas|sugar snaps|sugar snap|sugar peas
+snow peas|chinese pea pods|snow pea pods
+edamame|edamame beans|green soybeans|edemame|edamamae
+lima beans|sieva beans
+chickpeas|chana|chole|ceci beans|ceci
+lentils|red lentils|green lentils|brown lentils|masoor
+romaine|romaine hearts|romain lettuce|romain
+iceberg lettuce|crisphead lettuce|crisphead|ice berg lettuce
+bean sprouts|mung bean sprouts|soybean sprouts|kongnamul|moyashi
+alfalfa|alfalfa sprouts
+seaweed|sea vegetables|edible seaweed
+nori|laver|laverbread|gim
+water chestnut|chinese water chestnut|water chestnuts
+bamboo shoots|takenoko|bamboo sprouts
+lotus root|lotus stem|renkon|kamal kakdi|lotus rhizome
+horseradish|horse radish|horseradish root
+ginger|ginger root|fresh ginger|young ginger|adrak|root ginger
+jalapeno|jalapenos|green jalapeno|jalopeno
+chili pepper|green chili|red chili|green chilli|red chilli|hot pepper|hari mirch|chili peppers
+habanero|habanero pepper
+poblano|poblano pepper|ancho
+tomatillo|husk tomato|mexican husk tomato|tomate verde|tomatilla
+avocado|hass avocado|alligator pear|avo|avacado|avocardo|avacodo
+olive|green olive|black olive|kalamata olive|kalamata|kalamata olives
+rhubarb|rubarb|ruhbarb|rhubarb stalks|pie plant
+celeriac|celery knob|knob celery|turnip rooted celery
+salsify|oyster plant|vegetable oyster|white salsify
+sorrel|garden sorrel|french sorrel|common sorrel
+dandelion greens|dandelion|dandelion leaves
+purslane|verdolagas|pigweed purslane|pusley
+mustard greens|gai choy|chinese mustard|sarson|leaf mustard|mustard leaves|red mustard
+radicchio|red chicory|italian chicory|radichio
+frisee|curly endive
+napa cabbage|chinese cabbage|wombok|wong bok|chinese leaf|chinese leaves|celery cabbage|nappa cabbage
+red cabbage|purple cabbage
+savoy cabbage|savoy
+romanesco|romanesco broccoli|romanesco cauliflower|roman cauliflower
+broccolini|baby broccoli|brocollini|broccolette
+rapini|broccoli raab|raab|cime di rapa|turnip tops|rappi
+fiddleheads|ostrich fern|fiddlehead greens
+ramps|wild leek|wild leeks|ramp
+nettles|nettle|stinging nettle|stinging nettles
+plantain|green plantain|platano|cooking banana
+breadfruit|ulu
+chayote|mirliton|christophene|chocho|choko|vegetable pear|sayote|chow chow|chayote squash
+bitter melon|goya|ampalaya|foo gwa|bitter squash
+luffa|sponge gourd|loofah|tori|turai|patola|silk gourd|chinese okra|sin qua|angled luffa
+tindora|kundru|kovakkai
+moringa|drumstick leaves|malunggay|moringa leaves
+amaranth|chinese spinach|yin choy|en choy|bayam|chaulai|red spinach|efo tete|amaranth leaves
+malabar spinach|alugbati|basella|ceylon spinach|vine spinach|pui saag
+pearl onion|cocktail onion|silverskin onion|baby onions|pearl onions
+plum tomato|san marzano|san marzano tomato|roma
+new potato|baby potatoes|new potatos
+russet potato|russet potatoes
+red potato|red potatoes|red skinned potato
+shishito|shishito peppers
+anaheim pepper|hatch chile|hatch pepper|new mexico chile|anaheim|hatch green chile
+bird's eye chili|thai chilli|thai pepper|thai chile
+banana pepper|banana peppers
+spring greens|spring cabbage
+cavolo nero|dinosaur kale|dino kale|black cabbage
+gai lan|chinese kale|kailan
+pea shoots|pea tendrils|pea greens|dou miao|pea sprouts
+microgreens|micro greens|micro herbs
+cress|garden cress|salad cress
+lambs lettuce|lamb's lettuce|field salad
+butter lettuce|butterhead lettuce|bibb|boston bibb
+little gem|baby gem|little gem lettuce
+escarole|batavian endive|scarole
+samphire|sea asparagus|salicornia|marsh samphire|sea pickle|pickleweed
+pattypan squash|scallop squash|custard squash|button squash
+kabocha|kabocha pumpkin
+crookneck squash|yellow crookneck|straightneck squash
+gourd|dudhi|doodhi|upo|bottle squash
+ash gourd|white gourd|petha
+drumstick|moringa pods|drumsticks vegetable|sahjan
+cluster beans|guar beans|gawar
+yardlong bean|chinese long beans|asparagus bean|sitaw|yard long beans|long bean
+kidney beans|rajma|red kidney beans
+soybeans|soy
+black eyed peas|cowpeas|black eyed beans|lobia|cow peas
+borlotti beans|cranberry beans|borlotti
+cannellini beans|cannellini|white kidney beans
+portobello|portabello|portobello mushrooms
+shiitake|shitake|shitake mushroom
+oyster mushroom|pink oyster mushroom|pearl oyster mushroom|pleurotus
+button mushroom|white button mushroom|champignon
+cremini|baby bella|baby bella mushroom|brown mushroom|swiss brown mushroom
+enoki|enokitake|golden needle mushroom
+chanterelle|girolle|golden chanterelle|chanterelle mushroom
+porcini|penny bun|king bolete|porcini mushroom
+morel|morel mushroom
+truffle|black truffle|white truffle|truffles
+jerusalem artichoke|sunroot|topinambur|earth apple
+oca|new zealand yam
+ulluco|papa lisa|melloco|olluco
+malanga|tannia
+burdock|greater burdock
+parsley root|hamburg parsley|root parsley
+wasabi|wasabi root
+turmeric root|turmeric|haldi root
+sweet onion|walla walla onion|maui onion|walla walla
+wild garlic|bear garlic|bears garlic|wood garlic
+garlic scapes|garlic shoots|garlic stems|garlic sprouts|suan tai|scapes
+kelp|sugar kelp|kelp noodles
+water spinach|ong choy|swamp cabbage|kangkung
+molokhia|saluyot|jute mallow|mulukhiyah|ewedu|mloukhia
+cactus|cactus pads|cactus paddles|prickly pear pads|nopalitos
+hearts of palm|heart of palm|palmito|palm heart
+capers|caper
+gherkin|pickles|pickled cucumber|dill pickle
+kale sprouts|kalette
+purple sprouting broccoli|sprouting broccoli|purple sprouting|psb
+celtuce|stem lettuce|asparagus lettuce|wosun|celery lettuce
+puntarelle|catalogna|catalogna chicory|asparagus chicory
+agretti|monk's beard|monks beard|barba di frate|roscano
+mangelwurzel|mangold|fodder beet|mangel|mangel wurzel
+scorzonera|black salsify
+crosne|japanese artichoke|knotroot|chorogi
+taro leaves|colocasia leaves|arbi leaves|luau leaf|luau leaves|rourou
+cassava leaves|pondu|saka saka
+sweet potato leaves|camote tops|kamote tops|sweet potato greens|talbos ng kamote
+banana blossom|banana heart|plantain flower
+green jackfruit|young jackfruit|unripe jackfruit|kathal
+green papaya|raw papaya|unripe papaya
+ivy gourd|scarlet gourd
+fuzzy melon|hairy gourd|hairy melon
+choy sum|yu choy|yu choi|chinese flowering cabbage
+hubbard squash|hubbard
+treviso|radicchio di treviso|treviso radicchio
+tiger nut|chufa|earth almond|tigernut
+breadroot|prairie turnip|timpsila|indian breadroot
+wapato|arrowhead|duck potato|katniss|arrowhead root
+camas|camas root|quamash
+groundnut|apios|hopniss|potato bean|indian potato
+tronchuda|portuguese kale|portuguese cabbage|couve tronchuda
+good king henry|poor man's asparagus|lincolnshire spinach
+orache|mountain spinach|orach
+lamb's quarters|fat hen|bathua|goosefoot|lambsquarters
+arracacha|peruvian parsnip
+purple potato|purple potatoes|blue potato|vitelotte
+white asparagus|spargel
+calabaza|kalabasa|west indian pumpkin
+winter squash|winter squashes
+grape tomato|grape tomatoes
+heirloom tomatoes|heirloom tomato
+# ---- vegetables the list was missing, by kind. Each is something people grow, buy or forage and cook as a
+# vegetable.
+# the lazy answer
+Salad greens|salad|salad leaves|mixed greens|mesclun|spring mix|leafy greens|greens|mixed leaves
+# roots, tubers and bulbs
+Fingerling potato|fingerling potatoes|fingerlings|fingerling
+Ube|purple yam|ubi
+Chinese yam|nagaimo|mountain yam|yamaimo
+Elephant foot yam|suran|jimikand|elephant yam
+Konjac|konjac root|konnyaku
+Maca|maca root
+Sugar beet|sugarbeet
+Korean radish|mu radish|joseon radish
+Bellflower root|doraji|balloon flower root
+Cipollini|cipollini onion|cipolline
+Calcot|calcots
+Tree onion|walking onion|egyptian onion|egyptian walking onion
+Green garlic|spring garlic|young garlic
+Black garlic
+Garlic chives|chinese chives|nira|chinese leek|garlic chive
+Myoga|japanese ginger|myoga ginger
+# leaves
+Red leaf lettuce|red lettuce|red leaf
+Green leaf lettuce|leaf lettuce|loose leaf lettuce|green leaf
+Lollo rosso|lollo rossa|red coral lettuce|coral lettuce
+Batavia lettuce|batavia|summer crisp lettuce
+Pointed cabbage|hispi cabbage|hispi|sweetheart cabbage|cone cabbage
+Sprout tops|brussels tops|brussels sprout tops
+Radish greens|radish leaves|radish tops
+Carrot tops|carrot greens|carrot leaves
+Garland chrysanthemum|shungiku|crown daisy|tong ho|chrysanthemum greens|ssukgat
+Warrigal greens|new zealand spinach|tetragonia|botany bay spinach
+Miner's lettuce|miners lettuce|claytonia|winter purslane
+Chickweed
+Ground elder
+Wood sorrel|oxalis
+Sea aster
+Land cress|upland cress|american cress|winter cress
+Mibuna
+Castelfranco|castelfranco radicchio
+Fenugreek leaves|methi|methi leaves|fresh fenugreek
+Gongura|roselle leaves|pulicha keerai
+Perilla leaves|kkaennip|sesame leaves|shiso leaves
+Water celery|minari|water dropwort|japanese parsley
+Water mimosa
+Chaya|tree spinach
+Chipilin
+Huauzontle|huazontle
+Bitter leaf|bitterleaf|onugbu|vernonia
+Waterleaf|water leaf|gbure
+Aibika|bele|slippery cabbage
+Puha|sow thistle|sowthistle
+Fuki|butterbur|japanese butterbur
+Broccoli sprouts
+Radish sprouts|kaiware|daikon sprouts
+Sunflower sprouts|sunflower shoots
+Wheatgrass|wheat grass
+# sea vegetables
+Dulse
+Sea lettuce
+Hijiki
+Arame
+Sea grapes|umibudo|green caviar
+Sea spaghetti|thongweed
+Irish moss|carrageen|carrageen moss
+# stalks, shoots and flowers
+Hop shoots|hop asparagus|hops shoots
+Bracken fern|gosari|fernbrake|warabi|bracken
+Udo|japanese spikenard
+Cattail|cattail shoots|cossack asparagus|bulrush shoots
+Banana stem|banana pith|plantain stem
+Water bamboo|jiaobai|wild rice stem|makomotake
+Squash blossoms|zucchini flowers|courgette flowers|squash blossom|zucchini blossoms|squash flowers|flor de calabaza|pumpkin flowers
+Caper berries|caperberries|caperberry
+Daylily buds|golden needles|lily buds|day lily buds
+Loroco
+Broccoflower|green cauliflower
+# peppers and tomatoes
+Beefsteak tomato|beef tomato|beefsteak tomatoes|beefsteak
+Green tomato|green tomatoes|unripe tomato
+Cubanelle|cubanelle pepper|italian frying pepper
+Pepperoncini|friggitello|tuscan pepper|peperoncini|golden greek pepper
+Padron pepper|padron|pimientos de padron|padron peppers
+Cayenne pepper|cayenne
+Ghost pepper|bhut jolokia|ghost chili
+Carolina reaper
+Fresno pepper|fresno chili|fresno
+Hungarian wax pepper|hot wax pepper|hungarian hot wax
+Cherry pepper|cherry peppers|pimiento cherry pepper
+Piquillo|piquillo pepper
+Aji amarillo|aji amarillo pepper
+Pasilla|chilaca|pasilla pepper
+Rocoto|rocoto pepper|locoto
+Peppadew|piquante pepper
+Tabasco pepper
+# squashes, gourds and cucumbers
+Armenian cucumber|snake cucumber|yard long cucumber|snake melon
+Cucamelon|mouse melon|mexican sour gherkin|sandita
+Tromboncino|zucchetta|tromboncino squash
+Cousa squash|kousa|lebanese squash|grey squash|magda squash
+Buttercup squash
+Red kuri squash|red kuri|hokkaido pumpkin|onion squash|uchiki kuri|hokkaido squash
+Turban squash|turks turban
+Carnival squash
+Sweet dumpling squash
+Banana squash
+Honeynut squash|honeynut
+Crown prince squash|crown prince pumpkin
+Cushaw|cushaw squash
+Gem squash
+Tinda|apple gourd|indian round gourd|round gourd
+Spiny gourd|kantola|teasel gourd|kakrol
+Caigua|achocha|stuffing cucumber|slipper gourd
+Green banana|matoke|green bananas|raw banana|kacha kela
+# pods and beans eaten as vegetables
+Romano beans|flat beans|italian flat beans|helda beans
+Navy beans|haricot beans|white beans|navy bean
+Great northern beans
+Adzuki beans|azuki beans|aduki beans|adzuki
+Pigeon peas|gandules|toor dal|pigeon pea|arhar
+Flageolet beans|flageolet|flageolets
+Winged bean|goa bean|four angled bean|winged beans
+Hyacinth bean|lablab|sem|valor papdi|hyacinth beans
+Lupini beans|lupin beans|lupini
+Stink bean|petai|sataw|sator|bitter bean
+Rat-tail radish|rat tail radish|radish pods
+Water caltrop|singhara|water caltrops|ling nut
+# mushrooms (the list counts them)
+King oyster mushroom|king trumpet|eryngii|king trumpet mushroom|king oyster
+Maitake|hen of the woods|maitake mushroom
+Lion's mane|lions mane|lions mane mushroom
+Shimeji|beech mushroom|shimeji mushroom
+Chicken of the woods|sulphur shelf
+Wood ear|cloud ear|black fungus|wood ear mushroom|tree ear
+Straw mushroom|paddy straw mushroom|straw mushrooms
+Matsutake|pine mushroom
+Black trumpet|horn of plenty|black chanterelle|trumpet of death
+Hedgehog mushroom|sweet tooth mushroom
+Puffball|giant puffball|puffball mushroom
+Nameko
+Field mushroom|meadow mushroom
+Huitlacoche|corn smut|cuitlacoche|mexican truffle
+Snow fungus|tremella|white fungus|silver ear
+Blewit|wood blewit|blewits
+Saffron milk cap|saffron milkcap|red pine mushroom
+Shaggy mane|shaggy ink cap|lawyer's wig
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# The data has these beside the same vegetable under its other name. Each is one answer now (see [add]).
+hamburg parsley
+crookneck
+hubbard
+ong choy
+glasswort
+yu choy
+snap bean
+chufa
+prairie turnip
+seakale beet
+amaranth greens
+friarielli
+catalogna
 
 [show]
 # A better name to show for an answer: answer|Shown Name
