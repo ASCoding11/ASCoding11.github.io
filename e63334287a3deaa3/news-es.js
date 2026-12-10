@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New game: Glidepuck": "Juego nuevo: Glidepuck",
+    "Glidepuck": "Glidepuck",
+    "Air hockey": "Hockey de aire",
+    "2 players": "2 jugadores",
+    "Glidepuck is air hockey: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.": "Glidepuck es hockey de aire: juega contra el bot o contra un amigo en el mismo teclado (WASD contra las flechas) o con dos mandos.",
+    "On a phone or tablet, lay it flat between you and each drag in your own half: your score and messages face you.": "En un celular o una tableta, déjenlo acostado entre los dos y cada uno arrastra en su mitad: tu marcador y tus mensajes miran hacia ti.",
+    "Move into the puck to hit it hard, bank it off the rails, and don't sit on it: after 8 seconds on one side it goes across.": "Ve hacia el disco para pegarle fuerte, rebótalo en las bandas y no te quedes con él: después de 8 segundos en un lado pasa al otro.",
+    "Four bot levels from Easy to Expert, matches to 7 or a quick one to 5, and three tables: classic wood, an ice rink and a sunset arcade.": "Cuatro niveles de bot de Fácil a Experto, partidos a 7 o uno rápido a 5, y tres mesas: madera clásica, una pista de hielo y una de atardecer.",
+    "Your wins and goals against the bot and your best winning streak go on the Leaderboards.": "Tus victorias y goles contra el bot y tu mejor racha de victorias van a las Tablas de posiciones.",
+    "Open it by typing ascoding11.com/glidepuck.": "Ábrelo escribiendo ascoding11.com/glidepuck.",
     "New game: Ringout": "Juego nuevo: Ringout",
     "Ringout": "Ringout",
     "Wrestling": "Lucha",

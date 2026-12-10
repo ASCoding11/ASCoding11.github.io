@@ -111,6 +111,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-09', version: '2.47', title: 'New game: Glidepuck', kind: 'game',
+     games: ['Glidepuck'], img: 'm/thumbs/glidepuck.jpg', tags: ['Glidepuck', 'Air hockey', '2 players'], items: [
+      'Glidepuck is air hockey: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
+      'On a phone or tablet, lay it flat between you and each drag in your own half: your score and messages face you.',
+      'Move into the puck to hit it hard, bank it off the rails, and don\'t sit on it: after 8 seconds on one side it goes across.',
+      'Four bot levels from Easy to Expert, matches to 7 or a quick one to 5, and three tables: classic wood, an ice rink and a sunset arcade.',
+      'Your wins and goals against the bot and your best winning streak go on the Leaderboards.',
+      'Open it by typing ascoding11.com/glidepuck.']},
     {date: '2026-12-09', version: '2.46', title: 'New game: Ringout', kind: 'game',
      games: ['Ringout'], img: 'm/thumbs/ringout.jpg', tags: ['Ringout', 'Wrestling', '2 players'], items: [
       'Ringout is a push-out wrestling duel in a round ring: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
