@@ -1,40 +1,46 @@
-/* Kerfuffle: Spanish words for this game (see /e63334287a3deaa3/lang.js). English stays exactly as it is when the language is English.
-   Fighter, move and stage names stay in English. */
+/* Smash Dudes (folder kerfuffle): Spanish words for this game (see /e63334287a3deaa3/lang.js). English stays exactly as it
+   is when the language is English. Fighter, move and stage names stay in English. */
 window.BackRoomLang && BackRoomLang.add({
   'The fight': 'La pelea', 'Sound on': 'Sonido sí', 'Sound off': 'Sonido no', 'Sound (M)': 'Sonido (M)', 'Pause': 'Pausa', 'Pause (Esc)': 'Pausa (Esc)',
-  'Shield': 'Escudo', 'Special': 'Especial', 'Jump': 'Saltar', 'Attack': 'Atacar',
+  'Super': 'Súper', 'Smash': 'Smash', 'Shield': 'Escudo', 'Special': 'Especial', 'Jump': 'Saltar', 'Attack': 'Atacar',
   // menu
   'Platform fighter': 'Pelea de plataformas', '1 to 4 players': '1 a 4 jugadores',
-  'Knock everyone else off the stage. Every hit you take makes the next one send you further, so the fight gets wilder the longer it goes.': 'Saca a todos los demás del escenario. Cada golpe que recibes hace que el siguiente te mande más lejos, así que la pelea se pone más loca cuanto más dura.',
+  'Knock everyone off the stage. Every hit you take sends you further next time, so the fight gets wilder the longer it goes.': 'Saca a todos del escenario. Cada golpe que recibes hace que el próximo te mande más lejos, así que la pelea se pone más loca cuanto más dura.',
   'Your name': 'Tu nombre', 'Your fighter': 'Tu luchador', 'On this device': 'En este dispositivo', '1 player': '1 jugador', '2 players': '2 jugadores',
   "Player 2's fighter": 'Luchador del jugador 2', 'Computers': 'Computadoras', 'Easy': 'Fácil', 'Normal': 'Normal', 'Hard': 'Difícil',
   'Lives': 'Vidas', 'Stage': 'Escenario', 'Random': 'Al azar', 'Fight!': '¡A pelear!',
   'Online': 'En línea', 'Quick match': 'Partida rápida', 'Join a public room.': 'Entra a una sala pública.', 'Room code': 'Código de sala', 'Play in room': 'Jugar en sala',
   "Pick a room code and send friends the invite link once you're in.": 'Elige un código de sala y, una vez adentro, mándales el enlace de invitación a tus amigos.',
-  'Finding a room…': 'Buscando una sala…', 'Still signing in…': 'Todavía entrando…',
+  'Finding a room…': 'Buscando una sala…', 'Still signing in…': 'Todavía entrando…', 'Joining {r}…': 'Entrando a {r}…',
+  'You were invited to room {r}. Press Play in room to join.': 'Te invitaron a la sala {r}. Toca Jugar en sala para entrar.',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play against the computer.": 'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede que la esté bloqueando; prueba con otra red o juega contra la computadora.',
   'Could not reach the game server. Check your connection, or play against the computer.': 'No se pudo llegar al servidor del juego. Revisa tu conexión o juega contra la computadora.',
   'Signing in to the game server timed out. Check your connection, or play against the computer.': 'Se acabó el tiempo para entrar al servidor del juego. Revisa tu conexión o juega contra la computadora.',
   'That room is full (4 players). Try another code.': 'Esa sala está llena (4 jugadores). Prueba con otro código.',
-  'How to play': 'Cómo se juega', 'Change keys': 'Cambiar teclas', 'HOLD': 'MANTÉN', 'TOUCH': 'TÁCTIL', 'GAMEPAD': 'MANDO',
+  // how to play
+  'How to play': 'Cómo se juega', 'Change keys': 'Cambiar teclas', 'TOUCH': 'TÁCTIL', 'GAMEPAD': 'MANDO',
   'Move. Up jumps (twice in the air), down drops through thin platforms': 'Moverte. Arriba salta (dos veces en el aire), abajo te deja caer por las plataformas finas',
-  'Attack. A different move with each direction, on the ground and in the air': 'Atacar. Un golpe distinto con cada dirección, en el suelo y en el aire',
-  'With a direction: charge a smash, the move that finishes people off': 'Con una dirección: carga un golpe fuerte, el que remata a los rivales',
-  'Special. Four per fighter: neutral, side, up (gets you back to the stage) and down': 'Especial. Cuatro por luchador: neutro, de lado, arriba (te devuelve al escenario) y abajo',
-  'Shield. With left or right: roll. With down: dodge on the spot. In the air: air dodge': 'Escudo. Con izquierda o derecha: rodar. Con abajo: esquivar en el lugar. En el aire: esquivar en el aire',
+  'Attack: quick hits up close. A different one for each direction, a dash attack while running, and five in the air': 'Atacar: golpes rápidos de cerca. Uno distinto para cada dirección, un ataque en carrera mientras corres y cinco en el aire',
+  'Smash: hold to charge a big hit that finishes people off (left, right, up or down)': 'Smash: mantén para cargar un golpe fuerte que remata a los rivales (izquierda, derecha, arriba o abajo)',
+  "Special: every fighter's own powers. Neutral fires from long range, side and down do something different for each fighter, up gets you back to the stage": 'Especial: los poderes propios de cada luchador. Neutro dispara de lejos, de lado y abajo hacen algo distinto para cada luchador, arriba te devuelve al escenario',
+  'Shield. Press it just as a hit lands to parry. With left or right: roll. With down: dodge. In the air: air dodge': 'Escudo. Tócalo justo cuando llega un golpe para desviarlo. Con izquierda o derecha: rodar. Con abajo: esquivar. En el aire: esquivar en el aire',
+  'Grab, then a direction to throw (Attack hits them while you hold on). Grabs go through shields': 'Agarrar, y luego una dirección para lanzar (Atacar le pega mientras lo tienes agarrado). Los agarres atraviesan escudos',
+  'Super, once your bar under your damage is full. It fills as you hit and get hit': 'Súper, cuando la barra bajo tu daño está llena. Se llena al pegar y al recibir golpes',
   'Player 2 (or a second set of keys when you play alone)': 'Jugador 2 (o un segundo juego de teclas cuando juegas solo)',
-  'Stick under your left thumb, four buttons under your right': 'Palanca bajo el pulgar izquierdo, cuatro botones bajo el derecho',
-  'Stick or d-pad, A jump, X attack, B special, shoulder buttons shield': 'Palanca o cruceta, A salta, X ataca, B especial, los botones de arriba hacen de escudo',
-  'The number under your name is the damage you have taken. The higher it is, the further each hit sends you. Fall off any side of the screen and you lose a life. Grab the corner of the stage to pull yourself back up.': 'El número bajo tu nombre es el daño que llevas. Cuanto más alto, más lejos te manda cada golpe. Si te sales por cualquier lado de la pantalla, pierdes una vida. Agárrate de la esquina del escenario para volver a subir.',
+  'Stick under your left thumb, buttons under your right. Shield and Attack together grab': 'Palanca bajo el pulgar izquierdo, botones bajo el derecho. Escudo y Atacar juntos agarran',
+  'A jump, X attack, B special, Y or the right stick smash, shoulders shield, left trigger grab, right trigger super': 'A salta, X ataca, B especial, Y o la palanca derecha smash, botones de arriba escudo, gatillo izquierdo agarra, gatillo derecho súper',
+  'The number by your name is the damage you have taken. The higher it is, the further each hit sends you. Fly off any side of the screen and you lose a life. Grab the corner of the stage to pull yourself back up.': 'El número junto a tu nombre es el daño que llevas. Cuanto más alto, más lejos te manda cada golpe. Si sales volando por cualquier lado de la pantalla, pierdes una vida. Agárrate de la esquina del escenario para volver a subir.',
   'Advertisement': 'Publicidad', 'Wins / matches on this device:': 'Victorias / partidas en este dispositivo:', 'Privacy': 'Privacidad',
   // the fighters
-  'Good at everything, best at nothing.': 'Bueno en todo, el mejor en nada.',
-  'Slow and heavy. Hits like a falling wall.': 'Lento y pesado. Pega como una pared que se cae.',
-  'Light as air, with three jumps to spare.': 'Liviano como el aire, con tres saltos de sobra.',
-  'Fastest feet in the fight. Gets in, gets out.': 'Los pies más rápidos de la pelea. Entra y sale.',
-  'Keeps away and fights with light from far off.': 'Se mantiene lejos y pelea con luz a distancia.',
-  'A long wrench and a lot of moving parts.': 'Una llave larga y un montón de piezas que se mueven.',
-  'Specials:': 'Especiales:',
+  'A street brawler who throws fire. Good at everything.': 'Un peleador callejero que lanza fuego. Bueno en todo.',
+  'Living stone. Slow, heavy, and shrugs off hits while he swings.': 'Piedra viva. Lento, pesado, y aguanta golpes mientras ataca.',
+  'A wind dancer. Very light, with three jumps in the air.': 'Un bailarín del viento. Muy liviano, con tres saltos en el aire.',
+  'A shadow fighter with claws. Fastest in, fastest out, and can counter.': 'Un luchador de sombras con garras. Entra y sale más rápido que nadie, y puede contraatacar.',
+  'A light mage with a staff. Fights from far away.': 'Una maga de la luz con un bastón. Pelea desde lejos.',
+  'A mechanic in a power suit, with a long wrench and a lot of gadgets.': 'Un mecánico con traje potenciado, una llave larga y un montón de aparatos.',
+  'A lightning kickboxer. The fastest feet, and a coil that zaps for him.': 'Un kickboxer del rayo. Los pies más rápidos, y una bobina que dispara por él.',
+  'An ice knight. Freezes people solid before they fly.': 'Un caballero de hielo. Congela a los rivales antes de que salgan volando.',
+  'Long range:': 'De lejos:', 'Side:': 'De lado:', 'Up:': 'Arriba:', 'Down:': 'Abajo:', 'Dash:': 'En carrera:', 'Super:': 'Súper:',
   // room
   'Room': 'Sala', 'Public room': 'Sala pública', 'host': 'anfitrión', 'you': 'tú', 'Start match': 'Empezar partida', 'Copy invite link': 'Copiar enlace de invitación', 'Leave': 'Salir',
   'Random stage': 'Escenario al azar', '{n} lives': '{n} vidas', 'Computers: {n}': 'Computadoras: {n}',
@@ -48,11 +54,12 @@ window.BackRoomLang && BackRoomLang.add({
   'Nobody wins': 'Nadie gana', 'You win!': '¡Ganaste!', '{n} wins!': '¡Gana {n}!', 'Back to the room in a moment…': 'Volvemos a la sala en un momento…',
   // on the canvas
   'GO!': '¡YA!', 'TIME!': '¡TIEMPO!', 'GAME!': '¡FIN!', 'OUT': 'FUERA',
-  "{n}'s shield broke!": '¡Se rompió el escudo de {n}!', '{a} knocked out {b}': '{a} sacó a {b}', '{n} fell off': '{n} se cayó',
-  'Move {m} · jump {j} · attack {a} · special {s} · shield {d}': 'Mover {m} · saltar {j} · atacar {a} · especial {s} · escudo {d}',
+  '{n}: {m}!': '¡{n}: {m}!', "{n}'s shield broke!": '¡Se rompió el escudo de {n}!', '{a} knocked out {b}': '{a} sacó a {b}', '{n} fell off': '{n} se cayó',
+  'Move {m} · jump {j} · attack {a} · smash {x} · special {s} · shield {d} · super {u}': 'Mover {m} · saltar {j} · atacar {a} · smash {x} · especial {s} · escudo {d} · súper {u}',
   // keys
   'Move left': 'Izquierda', 'Move right': 'Derecha', 'Up / jump': 'Arriba / saltar', 'Down / drop': 'Abajo / dejarse caer', 'Shield / dodge': 'Escudo / esquivar',
-  'Hold with a direction to charge a smash': 'Mantén con una dirección para cargar un golpe fuerte',
+  'Hold to charge, with a direction': 'Mantén para cargar, con una dirección', 'With Attack: grab': 'Con Atacar: agarrar',
   'Player 2: left': 'Jugador 2: izquierda', 'Player 2: right': 'Jugador 2: derecha', 'Player 2: up / jump': 'Jugador 2: arriba / saltar', 'Player 2: down': 'Jugador 2: abajo',
-  'Player 2: attack': 'Jugador 2: atacar', 'Player 2: special': 'Jugador 2: especial', 'Player 2: shield': 'Jugador 2: escudo', 'Sound on / off': 'Sonido sí / no'
+  'Player 2: attack': 'Jugador 2: atacar', 'Player 2: special': 'Jugador 2: especial', 'Player 2: shield': 'Jugador 2: escudo',
+  'Player 2: smash': 'Jugador 2: smash', 'Player 2: super': 'Jugador 2: súper', 'Sound on / off': 'Sonido sí / no'
 });

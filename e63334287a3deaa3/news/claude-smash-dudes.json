@@ -1,0 +1,28 @@
+{
+  "kind": "feature",
+  "title": "Smash Dudes: Kerfuffle rebuilt with new fighters, powers and stages",
+  "cover": "Bigger, faster, all new",
+  "tags": ["Smash Dudes", "Platform fighter"],
+  "items": [
+    "Kerfuffle is now Smash Dudes, with snappier controls: no more slow charge when you just want a quick hit.",
+    "Eight redrawn fighters, two of them new: Volt with lightning and Rime with ice.",
+    "Every fighter has quick hits up close, a long-range attack, a dash attack and powers of their own.",
+    "Smash has its own button, and a Super bar fills as you fight for one huge finishing move.",
+    "Grab and throw, parry a hit by shielding at the last moment, and watch the final blow in slow motion.",
+    "Six detailed stages, including Magma Forge with lava geysers and Orbital Station with low gravity.",
+    "Fixed fighters getting stuck inside the stage, and the camera no longer starts too close."
+  ],
+  "es": {
+    "Smash Dudes: Kerfuffle rebuilt with new fighters, powers and stages": "Smash Dudes: Kerfuffle rehecho con nuevos luchadores, poderes y escenarios",
+    "Bigger, faster, all new": "Más grande, más rápido, todo nuevo",
+    "Smash Dudes": "Smash Dudes",
+    "Platform fighter": "Pelea de plataformas",
+    "Kerfuffle is now Smash Dudes, with snappier controls: no more slow charge when you just want a quick hit.": "Kerfuffle ahora es Smash Dudes, con controles más ágiles: ya no hay una carga lenta cuando solo quieres un golpe rápido.",
+    "Eight redrawn fighters, two of them new: Volt with lightning and Rime with ice.": "Ocho luchadores redibujados, dos de ellos nuevos: Volt con rayos y Rime con hielo.",
+    "Every fighter has quick hits up close, a long-range attack, a dash attack and powers of their own.": "Cada luchador tiene golpes rápidos de cerca, un ataque de lejos, un ataque en carrera y poderes propios.",
+    "Smash has its own button, and a Super bar fills as you fight for one huge finishing move.": "El smash tiene su propio botón, y una barra de Súper se llena mientras peleas para un enorme golpe final.",
+    "Grab and throw, parry a hit by shielding at the last moment, and watch the final blow in slow motion.": "Agarra y lanza, desvía un golpe poniendo el escudo en el último momento y mira el golpe final en cámara lenta.",
+    "Six detailed stages, including Magma Forge with lava geysers and Orbital Station with low gravity.": "Seis escenarios detallados, entre ellos Magma Forge con géiseres de lava y Orbital Station con poca gravedad.",
+    "Fixed fighters getting stuck inside the stage, and the camera no longer starts too close.": "Se arregló que los luchadores quedaran trabados dentro del escenario, y la cámara ya no empieza demasiado cerca."
+  }
+}
