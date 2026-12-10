@@ -148,7 +148,6 @@ mushroom fields|mooshroom island|mushroom biome|mushroom field
 badlands|mesa biome
 dark forest|dark oak forest
 cherry grove|cherry blossom|cherry blossom biome|cherry forest
-deep dark|the deep dark
 pale garden|pale forest|pale oak forest
 mangrove swamp|mangrove|mangroves
 desert temple|pyramid|sand temple|desert pyramids

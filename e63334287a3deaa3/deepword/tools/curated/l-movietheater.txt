@@ -92,10 +92,6 @@ couples
 signs
 spilled popcorn
 parking lot
-candy counter
-cheese
-ice
-mop
 
 [lure]
 # The "clever" picks lots of people reach for.
@@ -162,7 +158,6 @@ line|lines|long line|queues|ticket line|long lines|waiting line|concession line
 ticket stub|ticket stubs|torn ticket|stubs
 carpet|carpeting|patterned carpet|carpets|rug
 stairs|staircase|stairway|steps up|step
-red carpet|the red carpet
 booster seat|booster|kids booster seat|booster seats|child booster seat|booster cushion
 straw|drinking straw|paper straw|plastic straw
 napkins|napkin|paper napkins|napkin dispenser|serviettes|serviette|tissues
@@ -193,7 +188,7 @@ Floor|floors|sloped floor|sloping floor|the floor
 Walls|wall|padded walls|acoustic panels|soundproof walls|sound panels|soundproofing|wall panels
 Ceiling|high ceiling|ceilings
 Air conditioning|ac|a c|air conditioner|cold air|aircon|air con|air vents|vents
-Sound|surround sounds|loud noise|loud sound|loud sounds|noise|audio|volume|loud music|bass
+Sound|loud noise|loud sound|loud sounds|noise|audio|volume|loud music|bass
 Auditorium|theater room|screening room|the theater|cinema hall|screen room|theatre room|hall|cinema room|movie room
 Projection booth|projection room|projector room|projection box|projectionist booth|booth
 Wheelchair space|wheelchair spaces|wheelchair seating|accessible seating|wheelchair spot|wheelchair area|wheelchair ramp|ramp
@@ -208,7 +203,6 @@ Fire alarm|fire alarms|smoke detector|smoke alarm|alarm
 Fire extinguisher|fire extinguishers|extinguisher
 Sprinklers|sprinkler|fire sprinklers|sprinkler system
 Security camera|security cameras|cctv|camera|cameras|night vision camera
-Clock|wall clock
 Love seat|loveseat|couple seat|double seat|couples seat|sofa seat|sofa|couch
 Bean bags|bean bag|beanbag seats
 Heated seats|heated recliners|seat warmer
@@ -258,17 +252,14 @@ Gift shop|merch stand|merchandise stand|shop
 Cafe|coffee shop|coffee bar|coffee counter|lounge|vip lounge
 Restaurant|dine in|dine in theater|kitchen|dining area
 Tables|table|tables and chairs|chairs and tables|high tables
-Plants|potted plants|fake plants|plant
 Chandelier|chandeliers|fancy lights
-Statue|statues|movie props|props display|display case|film props|costume display
-Stars on the floor|walk of fame|star tiles
+Movie props|props display|display case|film props|costume display|statue|statues
 Wet floor sign|caution sign|yellow sign
 Mop|mop bucket|broom|brooms|dustpan|broom and dustpan|sweeper|vacuum|vacuum cleaner|cleaning supplies|cleaning cart
 Office|managers office|staff room|break room|staff only door|employees only door
 Storage room|stock room|storeroom|supply closet
 Cash register|register|till|tills|cash registers|card reader|card machine|pin pad|checkout
 Wifi|free wifi|wi fi
-Drive-in speaker|drive in|drive in screen|drive in theater
 # ---- the snack counter
 Popcorn machine|popcorn maker|popcorn popper|popper|popcorn kettle|popcorn warmer
 Popcorn bucket|bucket of popcorn|popcorn tub|tub of popcorn|popcorn bag large|collectible popcorn bucket|refillable bucket|bucket|popcorn box|popcorn container
@@ -369,7 +360,6 @@ Snoring|someone snoring|snorer|sleeping person|someone sleeping|someone asleep
 Laughter|laughing|people laughing|laughs|giggles|giggling
 Screams|screaming|people screaming|gasps|jump scares|jump scare
 Applause|clapping|cheering|people clapping|cheers
-Tears|crying|people crying
 Latecomers|late people|people arriving late|someone arriving late
 School trip|field trip|school group|class trip
 # ---- on the screen
@@ -388,8 +378,6 @@ Cartoon short|short before the movie|short cartoon|pixar short
 Countdown|film countdown|countdown leader
 Special effects|cgi|visual effects|explosions
 Soundtrack|movie music|background music|score|theme music|music
-Story|plot|plot twist|ending|cliffhanger|happy ending
-Characters|heroes|villains|hero|villain|main character
 Pre-show|preshow|pre show trivia|trivia|movie trivia|quiz
 Concert film|live broadcast|live event|opera broadcast|event cinema
 # ---- what you carry in
@@ -404,8 +392,6 @@ Earplugs|ear plugs|ear defenders|headphones|hearing device|assistive listening d
 Sneaked-in snacks|sneaked in snacks|snuck in snacks|snacks from home|outside food|smuggled snacks|hidden snacks|sneaked in candy|snuck in candy
 Receipt|receipts
 Glasses case|reading glasses|spectacles|contact lenses
-Shoes|feet on seats|feet
-Hat|hats|cap
 Stroller|pram|pushchair|buggy
 # ---- the kit that runs the show
 Film reel|film reels|reel|reels|movie reel|reel of film|film canister|film can
@@ -419,9 +405,6 @@ Light switch|dimmer|dimmer switch|light switches
 Flashlight|torch|flashlights|ushers flashlight|usher torch|torches
 Walkie talkie|radio|walkie talkies|headset|two way radio
 Uniform|uniforms|name tag|name badge|staff uniform|vest|bow tie
-Ticket printer|printer|ticket roll|receipt printer
+Ticket printer|printer|receipt printer
 Spilled popcorn|popcorn on the floor|crumbs|spilt popcorn|dropped popcorn|mess|spilled soda|spilled drink|spills|litter|spilled drinks
-Dust|cobwebs|dust in the projector beam
 Smell of popcorn|popcorn smell|smell|butter smell|smell of butter
-Echo|echoes
-Excitement|fun|entertainment|suspense|anticipation

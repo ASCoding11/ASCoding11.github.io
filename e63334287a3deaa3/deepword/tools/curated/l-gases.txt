@@ -16,7 +16,7 @@ list: gases
 # duplicates are dropped and their names kept as spellings, so nothing a player typed before is refused now.
 # Formulas of three characters or more are taken as spellings (co2, ch4, nh3, h2s, so2, n2o, sf6); the data's
 # "o2" and "n2" are kept, and no other two-character spelling is added.
-# 77 answers was thin for a question this open: there are 147 now.
+# 77 answers was thin for a question this open: there are 180 now.
 #
 # HOW THE SCORES WORK HERE. [said] is what a class of 100 says, in order: 45 answers. The hand-written answers of
 # weight 3 or more are all ranked there. Everything else is deep (90).

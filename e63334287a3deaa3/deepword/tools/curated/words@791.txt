@@ -4,3 +4,11 @@ prompt: 791 | Name a word that starts with DR
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+drake
+dragonfly
+dreadlocks
+dressage
+droll
+druid
+dryad
+dregs

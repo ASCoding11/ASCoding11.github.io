@@ -2,29 +2,424 @@ list: name_cities
 # Curated answers for the list "name_cities" (bank file l-name_cities.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   425 | Name a city or town that is also used as a first name
-# One answer per line, in any spelling the list accepts (node tools/curate.js show name_cities prints them).
+#
+# WHAT COUNTS. A real city, town or village whose name, spelled the same way, is also given to people as a first
+# name. Both halves were checked for every line: the place exists (the comment lines say where the less obvious
+# ones are) and the name is in real use as a first name, old-fashioned ones included (Hobart, Enid, Ulysses).
+# Left out on purpose: names that are only part of a place name (Diego, Jose, Antonio), places that are not a
+# city or town (Skye, Kerry, Brittany, Asia) and spellings that differ (Joliet and Juliet, Witney and Whitney's
+# English namesake).
+#
+# HOW THE SCORES WORK HERE. [said] is what a class of 100 brings up: the famous cities everyone knows as baby names
+# first, then the American cities that are plainly names, then the surnames-turned-first-names. A town that no
+# line names is deep (90): most of the [add] section, and the hand-written answers listed under [deep].
 # Then: node tools/curate.js check name_cities
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The three everybody says.
+paris
+sydney
+brooklyn
+--- 3
+austin
+dallas
+charlotte
+savannah
+madison
+london
+florence
+--- 10
+victoria
+phoenix
+jackson
+houston
+denver
+boston
+orlando
+lincoln
+chelsea
+vienna
+milan
+sofia
+aurora
+alexandria
+carson
+tyler
+troy
+logan
+mason
+elizabeth
+--- 30
+# Known cities that are plainly names once you think of them.
+santiago
+hudson
+trenton
+camden
+raleigh
+georgia
+virginia
+carolina
+geneva
+odessa
+siena
+verona
+valencia
+cheyenne
+aspen
+beverly
+darwin
+hamilton
+nelson
+kingston
+bristol
+chester
+preston
+clayton
+sterling
+franklin
+jefferson
+clinton
+monroe
+taylor
+dayton
+gary
+salem
+bethany
+sharon
+alice
+katherine
+chandler
+gilbert
+lawrence
+norman
+jasper
+brandon
+zion
+devon
+kent
+douglas
+warren
+marshall
+stanley
+irving
+# Added answers that are common enough to be said.
+washington
+cleveland
+columbus
+memphis
+montgomery
+lexington
+princeton
+jordan
+dakota
+montana
+cairo
+rome
+venice
+havana
+eden
+trinity
+hope
+parker
+harrison
+spencer
+cody
+cameron
+morgan
+wilson
+kyle
+bryan
+tracy
+sandy
+martin
+frederick
+everett
+quincy
+reno
+wayne
+leon
+salvador
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks: the foreign city or the state capital that is also a name. They pay 30.
+adelaide
+kobe
+regina
+helena
+eugene
+olympia
+augusta
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Nancy and Lourdes are towns in France, Kimberley the diamond town in South Africa, Enid a city in Oklahoma,
+# Pierre the capital of South Dakota, Casper the second city of Wyoming, Hobart the capital of Tasmania, and
+# George a city on South Africa's Garden Route (and a small town in the state of Washington).
+nancy
+lourdes
+kimberley
+enid
+pierre
+casper
+hobart
+george
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Hand-written answers that few players reach (90).
+selma
+macon
+bradford
+wells
+stirling
+rhodes
+marietta
+abilene
+clifton
+ashton
+carmel
+shirley
+isabela
+petra
+medina
+shiloh
+edmond
+ada
+cary
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# US states and countries that are first names AND towns: Georgia is a town in Vermont, Virginia a city in
+# Minnesota (and in South Africa), Carolina a city in Puerto Rico, Montana a city in Bulgaria, Indiana a town in
+# Pennsylvania, Nevada a city in Missouri, Dakota a small city in Minnesota, Jordan a city in Minnesota, Holland
+# a city in Michigan, Cuba a city in Missouri.
+Georgia
+Virginia
+Carolina
+Montana
+Indiana
+Nevada
+Dakota
+Jordan
+Holland
+Cuba
+# Big-name cities used as modern first names.
+Washington
+Cleveland
+Columbus
+Memphis
+Montgomery
+Lexington
+Princeton
+Cairo
+Rome
+Roma
+Venice
+Havana
+Atlanta
+Reno
+Jericho
+Cali
+Brighton
+Windsor
+# American and Canadian towns that are men's names (or surnames used as first names).
+Casper
+Cody
+Pierre
+Homer
+Hannibal
+Ulysses
+Quincy
+Everett
+Frederick
+Bryan
+Kyle
+Tracy
+Leander
+Garland
+Harrison
+Spencer
+Parker
+Cameron
+Morgan
+Wilson
+Wayne
+Martin
+Mitchell
+Murray
+Marion
+Perry
+Roy
+Russell
+Seymour
+Sheldon
+Sherman
+Stuart
+Sylvester
+Tucker
+Tyrone
+Vernon
+Victor
+Wallace
+Weston
+Winston
+Winslow
+Zachary
+Adrian
+Arnold
+Aubrey
+Benson
+Blaine
+Blair
+Boone
+Bowie
+Brady
+Burton
+Byron
+Carlisle
+Carlton
+Clovis
+Clyde
+Colby
+Colton
+Corbin
+Craig
+Dalton
+Davis
+Dawson
+Denton
+Dexter
+Dillon
+Duncan
+Easton
+Edison
+Emmett
+Graham
+Griffin
+Harlan
+Harper
+Harvey
+Hayden
+Heath
+Hugo
+Jerome
+Joshua
+Julian
+Justin
+Kermit
+Kenton
+Lamar
+Layton
+Lee
+Lowell
+Milton
+Melville
+Morris
+Newton
+Noel
+Oakley
+Ogden
+Oliver
+Page
+Palmer
+Paxton
+Alton
+Randolph
+Raymond
+Redmond
+Ripley
+Romeo
+Rupert
+Sanford
+Sebastian
+Terrell
+Vaughan|vaughn
+Fergus
+Digby
+Ramsey
+# Women's names: towns in the United States.
+Anna
+Beatrice
+Camilla
+Celina
+Daphne
+Donna
+Edna
+Elmira
+Elsa
+Eunice
+Faith
+Flora
+Helen
+Henrietta
+Hope
+Lacey
+Laurel
+Liberty
+Lindsay
+Louisa
+Lynn
+Marianna
+Melissa
+Olivia
+Pearl
+Ramona
+Rochelle
+Sandy
+Sedona
+Shelby
+Sheridan
+Trinity
+Valentine
+Whitney
+Willow
+Winona
+Xenia
+Ava
+Eden
+Alma
+# Britain and Ireland: Barry is in Wales, Dudley, Harlow, Kendal and Marlow in England, Paisley in Scotland,
+# Shannon and Clare (a town in Michigan too) in Ireland, Erin in Ontario and Tennessee.
+Barry
+Dudley
+Harlow
+Kendal|kendall
+Marlow|marlowe
+Paisley
+Shannon
+Clare
+Erin
+Bexley
+# The rest of the world: Hobart is the capital of Tasmania, George is in South Africa, David is the third city
+# of Panama, Mary a city in Turkmenistan, Constance the English name of Konstanz in Germany, Jena a German
+# university city, Rosetta the Egyptian port of the Rosetta Stone, Ronda a hill town in Spain, Nara an old capital
+# of Japan, Aden the port in Yemen, Leon a city in Spain, Mexico and Nicaragua, Salvador a city in Brazil.
+Hobart
+George
+David
+Mary
+Constance
+Jena
+Rosetta
+Ronda
+Nara
+Aden
+Leon
+Salvador
+# Spanish and Portuguese names that are cities across Latin America, Spain, Portugal and the Philippines.
+Rosario
+Mercedes
+Guadalupe
+Fatima
+Concepcion
+Asuncion
+Trinidad
+Carmen
+Dolores
+Soledad
+Esperanza
+Pilar
+Loreto
+Lorena
+Mariana
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

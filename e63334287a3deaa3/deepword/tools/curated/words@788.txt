@@ -4,3 +4,11 @@ prompt: 788 | Name a word that starts with SN
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+snapdragon
+snippet
+snooty
+snooze
+snowshoe
+snaggletooth
+snowbound
+snitch

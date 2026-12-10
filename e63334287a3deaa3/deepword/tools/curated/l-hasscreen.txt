@@ -2,29 +2,430 @@ list: hasscreen
 # Curated answers for the list "hasscreen" (bank file l-hasscreen.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   648 | Name something with a screen
-# One answer per line, in any spelling the list accepts (node tools/curate.js show hasscreen prints them).
-# Then: node tools/curate.js check hasscreen
+# The list takes both kinds of screen: the lit kind (phone, scoreboard) and the mesh or shield kind (screen door,
+# fire screen, windscreen). Then: node tools/curate.js check hasscreen
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: what is in their hand, then the living room, then the classroom.
+phone
+tv
+computer
+--- 3
+laptop
+tablet
+ipad
+watch
+monitor
+nintendo switch
+cinema
+--- 10
+console
+car
+calculator
+camera
+kindle
+microwave
+atm
+game boy
+ds
+3ds
+steam deck
+psp
+vr headset
+fridge
+oven
+projector
+alarm clock
+sat nav
+smartboard
+treadmill
+--- 30
+# 70 from here: screens everybody has seen, but few say first.
+doorbell
+thermostat
+washing machine
+vending machine
+arcade machine
+scoreboard
+plane seat
+airplane
+petrol pump
+self checkout
+cash register
+till
+card reader
+printer
+remote
+ipod
+mp3 player
+radio
+speaker
+alexa
+echo show
+fitbit
+fitness tracker
+baby monitor
+drone
+dashboard
+tesla
+jumbotron
+billboard
+big screen
+coffee machine
+dishwasher
+dryer
+air fryer
+camcorder
+video camera
+gopro
+photocopier
+scanner
+kiosk
+oculus
+quest
+flip phone
+blackberry
+ebook
+theatre
+drive in
+bus
+train
+smart glasses
+scales
+dash cam
+stereo
+exercise bike
+peloton
+face
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for: the screens that are not electronic, and the toy everyone remembers.
+door
+window
+sunscreen
+windscreen
+fireplace
+tamagotchi
+etch a sketch
+shower
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and a small joy to think of.
+pager
+oscilloscope
+fish finder
+departure board
+jukebox
+photo booth
+parking meter
+confessional
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Hand-written answers that few people would think of.
+sewing machine
+thermometer
+metal detector
+cockpit
+telescope
+changing room
+sieve
+sun visor
+ultrasound
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# ---- more spellings for answers the list already has
+phone|android|android phone|samsung galaxy|galaxy phone|pixel phone|telephone|cellphone|mobile phones|smart phone|i phone
+tv|smart tv|flat screen|flatscreen|flat screen tv|flatscreen tv|plasma tv|oled tv|tv set|television set|the tv
+computer|imac|mac|desktop computer|desktop pc|gaming pc|personal computer|computers|computer screen
+laptop|chromebook|macbook|notebook computer|laptop computer|chrome book|mac book
+tablet|kids tablet|amazon fire|fire tablet|samsung tablet|android tablet|surface pro|drawing tablet|graphics tablet
+watch|garmin|sports watch|wristwatch|wrist watch
+cinema|imax|movie screen|cinema screen|the movies|the cinema|multiplex|picture house
+console|games console|game console|handheld console|handheld|wii u|ps vita|playstation vita|game gear|playdate
+calculator|graphing calculator|scientific calculator|ti 84
+camera|digital camera|dslr|polaroid camera|instant camera|mirrorless camera|camera screen
+monitor|computer monitor|second monitor|display
+kindle|kobo|nook|e ink reader|ebook reader
+atm|cash point|cashpoint|bank machine|hole in the wall
+car|car dashboard screen|infotainment system|car screen|carplay|touchscreen car
+nintendo switch|switch lite|switch 2|nintendo switch 2
+game boy|game boy advance|gameboy advance|gameboy color|game boy color|gba
+ds|nintendo ds|dsi|ds lite
+3ds|nintendo 3ds|2ds
+psp|playstation portable
+sat nav|tomtom|navigation system|gps unit|sat nav system
+fridge|refrigerator|smart refrigerator
+oven|stove|hob|induction hob|range
+thermostat|nest|smart thermostat|nest thermostat|heating controller
+doorbell|doorbell camera|ring|smart doorbell
+alarm clock|clock radio|bedside clock|digital alarm clock
+treadmill|running machine
+vending machine|ticket vending machine|snack machine|drinks machine
+arcade machine|arcade cabinet|arcade|pinball|arcade games
+projector|movie projector|overhead projector|projector screen
+scoreboard|score board|shot clock|electronic scoreboard
+plane seat|airplane seat|seat back|seatback|seat back screen|in flight entertainment
+petrol pump|fuel pump|gas station pump|petrol station pump
+photocopier|copier|copy machine|xerox machine|photocopy machine
+vr headset|virtual reality headset|vr goggles|apple vision pro|vision pro|vr
+baby monitor|video baby monitor
+ultrasound|ultrasound machine|ultrasound scanner|sonogram
+fitness tracker|activity tracker|fitness band|whoop
+mp3 player|mp4 player|zune
+radio|dab radio|digital radio
+tamagotchi|digital pet|virtual pet|giga pet|digimon
+camcorder|handycam
+coffee machine|coffee maker|espresso machine|bean to cup machine
+thermometer|digital thermometer|forehead thermometer|meat thermometer
+kiosk|information kiosk|check in kiosk|touch screen kiosk|ordering kiosk|self order kiosk
+ebook|e book
+smart glasses|google glass|ar glasses|meta glasses|ray ban meta
+window|window screen|fly screen|bug screen|insect screen
+fireplace|fire screen|fire guard|fireguard|fireplace screen
+drive in|drive in cinema|drive in theater|drive in theatre
+theatre|stage screen|theatre stage
+changing room|dressing screen|dressing room
+sunscreen|sun screen|sun cream|suncream|sun lotion
+dishwasher|dish washer
+dryer|tumble dryer|clothes dryer|tumble drier
+intercom|video intercom|entry phone|door entry system|buzzer
+exercise bike|spin bike|stationary bike
+rowing machine|rower|ergometer|erg
+parking meter|pay and display machine|parking machine|pay station|parking pay station
+self checkout|self service checkout|self checkout machine|self scan
+till|pos|point of sale|pos terminal|epos|checkout
+card reader|card machine reader|pin pad|chip and pin machine|contactless reader|card terminal
+smartboard|smart board|interactive board|promethean board|interactive display
+jumbotron|stadium screen|big screen at the stadium|video board|kiss cam
+billboard|digital billboard|electronic billboard|advertising screen|digital sign|digital signage
+airplane|aeroplane|aircraft|jet
+departure board|departures board|flight board|flight information board|train times board
+printer|3d printer|inkjet printer|laser printer
+remote|tv remote|smart remote
+oculus|oculus rift|oculus quest
+quest|meta quest|quest 3|quest 2
+x ray machine|xray machine|x ray|airport scanner|baggage scanner|luggage scanner
+heart monitor|ecg|ekg|ecg machine|ekg machine|heart rate monitor|vital signs monitor|patient monitor
+pedometer|step tracker
+ipod|ipod touch|ipod nano|ipod classic
+walkman|discman|cd walkman
+stereo|hi fi|hifi|boombox|cd player|car stereo|sound system
+speaker|bluetooth speaker|google home|homepod
+echo show|smart display|nest hub|google nest hub|echo
+video camera|film camera|movie camera|tv camera
+gopro|action camera|go pro
+air fryer|airfryer
+kettle|smart kettle|electric kettle
+toaster|smart toaster
+scales|bathroom scale|bathroom scales|smart scale|weighing scale|digital scale
+radar|radar screen|weather radar|air traffic control radar
+sonar|sonar screen
+multimeter|voltmeter|multi meter
+spaceship|spacecraft|rocket|space shuttle|starship
+photo booth|photobooth|passport photo booth
+karaoke machine|karaoke
+microscope|digital microscope|electron microscope
+pda|palm pilot|palmpilot
+flip phone|razr|nokia|brick phone|old nokia
+door|patio door|sliding door|storm door|front door
+porch|screened porch|screen porch|screened in porch|lanai|sunroom|sun room|screened patio|patio
+stage|theater stage
+hospital bed|hospital curtain|hospital ward
+shower|shower screen|shower door
+mosquito net|mosquito screen|bug net
+windscreen|wind screen|windshield screen
+mask|welding mask|welding helmet|face shield
+visor|helmet visor|motorcycle helmet|helmet
+oscilloscope|scope
+fish finder|fishfinder|depth finder|depth sounder|echo sounder
+cockpit|flight deck|glass cockpit
+metal detector|security scanner
+telescope|smart telescope
+dashboard|car dashboard|dash|instrument cluster|digital dash
+sewing machine|embroidery machine
+pager|beeper
+cash register|register|cash till
+bus|bus screen|bus stop display
+train|train carriage|subway car|tube train
+tesla|electric car
+drone|fpv drone|fpv goggles
+# ---- screens the list was missing: in the home
+Etch A Sketch|etch a sketch|etchasketch|etch-a-sketch
+Magna Doodle|magnadoodle|magnetic drawing board|doodle board|lcd writing tablet|boogie board|writing tablet
+Digital photo frame|digital picture frame|photo frame|digital frame|picture frame
+DVD player|portable dvd player|blu ray player|bluray player|car dvd player
+Landline phone|landline|cordless phone|house phone|home phone|desk phone|office phone
+Answering machine|answerphone
+Fax machine|fax
+Rice cooker
+Pressure cooker|instant pot|multicooker|multi cooker|slow cooker|crock pot|crockpot
+Bread maker|bread machine|breadmaker
+Freezer|chest freezer
+Air conditioner|ac unit|air conditioning|air con|aircon|ac
+Air purifier
+Dehumidifier|humidifier
+Heater|electric heater|space heater|boiler|water heater|radiator
+Smart meter|energy monitor|electricity meter|gas meter|in home display
+Alarm panel|burglar alarm|security system|alarm keypad|alarm system|security panel
+CCTV|security camera|cctv monitor|security monitor|surveillance camera
+Smart lock|keypad lock|door lock
+Robot vacuum|roomba|robot hoover
+Smart mirror|magic mirror
+Weather station|home weather station
+Kitchen timer|timer|egg timer|digital timer
+Stopwatch|stop watch
+Router|wifi router|modem
+Electric toothbrush|smart toothbrush
+Label maker|label printer
+Light switch|smart switch|smart light switch|dimmer
+Electric blanket|heated blanket controller
+Garage door opener|garage keypad
+Clock|wall clock|digital clock face|world clock
+# ---- fitness and health
+Elliptical|cross trainer|elliptical trainer|elliptical machine
+Stair climber|stairmaster|stair master|stepper|step machine
+Bike computer|cycle computer|bike speedometer|cycling computer
+Blood pressure monitor|blood pressure machine|blood pressure cuff
+Glucose meter|glucometer|blood sugar monitor|blood glucose meter|glucose monitor
+Pulse oximeter|oximeter|pulse ox
+Insulin pump
+Pregnancy test|digital pregnancy test
+Covid test|lateral flow test
+Defibrillator|aed
+Ventilator|life support machine
+IV pump|infusion pump|drip machine
+MRI machine|mri scanner|mri|ct scanner|cat scan
+Hearing test machine|audiometer
+Dialysis machine
+Golf simulator|golf launch monitor|launch monitor
+Rangefinder|golf rangefinder|laser rangefinder
+Smart ring|oura ring
+# ---- getting around
+Backup camera|reversing camera|rear view camera|rearview camera|reverse camera|rear view mirror|parking camera
+Taxi meter|taximeter|taxi|cab
+EV charger|charging station|car charger|electric car charger|supercharger
+Toll booth|toll machine|toll gate
+Speed sign|speed camera sign|radar speed sign|matrix sign|motorway sign|variable message sign
+Motorcycle|motorbike
+Electric scooter|e scooter|escooter
+Electric bike|e bike|ebike
+Boat|yacht|chartplotter|ship bridge|ship
+Submarine
+Tractor|combine harvester
+Forklift|fork lift
+Elevator|lift
+Ticket barrier|ticket gate|turnstile|fare gate
+Bus stop|bus shelter
+Airport
+Train station|railway station|subway station|tube station
+Passport gate|e gate|passport control|passport scanner
+Flight simulator|driving simulator|simulator|racing simulator
+Truck|lorry|semi truck
+Golf cart|golf buggy
+Lawn mower|robot mower|ride on mower
+Crosswalk signal|pedestrian crossing|walk signal|crosswalk|traffic light
+# ---- shops, school and work
+Price checker|price scanner
+Barcode scanner|handheld scanner|scanner gun|zebra scanner
+Menu board|drive thru|drive through|drive thru menu|digital menu|drive thru screen
+Lottery machine|lottery terminal
+Photo kiosk|photo printing kiosk
+Bowling alley|bowling lane|bowling
+Stadium|arena|sports stadium
+Voting machine|voting booth|polling booth
+Document camera|visualiser|visualizer
+Classroom
+Teleprompter|autocue|prompter
+Video wall
+Time clock|punch clock|clocking in machine
+Postage meter|franking machine
+Money counter|cash counting machine|coin counter|coin machine|coinstar
+CNC machine|laser cutter|cricut
+Control room|mission control|control panel|control center
+TV studio|television studio|film set|movie set|green screen|film studio|newsroom
+Server|server rack
+Video phone|conference phone|video conferencing system
+Cash drawer display|customer display|pole display
+Whiteboard animation tablet|light box|lightbox|tracing pad
+Library self checkout|library kiosk
+Hand dryer|hand sanitizer station
+Planetarium
+Museum exhibit|interactive exhibit|museum display
+Escape room
+Laser tag vest|laser tag
+Gas detector|carbon monoxide detector|smoke detector|co detector
+# ---- science and the outdoors
+Geiger counter
+Night vision goggles|night vision|night vision scope
+Thermal camera|infrared camera|thermal imager|thermal imaging camera
+Endoscope|borescope|inspection camera
+Spectrometer|spectrophotometer
+Seismograph|seismometer
+Lab scale|lab balance|digital balance
+pH meter|ph tester
+Trail camera|game camera|trail cam
+Handheld GPS|hiking gps|gps tracker|garmin gps
+Dive computer|diving computer
+Avalanche beacon|avalanche transceiver
+Walkie talkie|two way radio|cb radio|ham radio
+Satellite phone|sat phone
+Guitar tuner|tuner|electronic tuner
+Metronome|digital metronome
+Digital piano|electric keyboard|keyboard|synthesizer|synth
+DJ controller|dj deck|mixing desk|mixer|dj decks
+International Space Station|space station|iss
+Space suit|spacesuit
+Robot|robot dog
+# ---- toys and old gadgets
+LeapPad|leapfrog|leap pad|vtech|toy laptop|kids laptop
+Speak and Spell|speak & spell
+Game and Watch|game & watch|lcd game|handheld game|tiger handheld
+Pokedex
+Pokewalker|pokemon go plus
+Virtual Boy
+Toy phone|toy cash register|toy tablet
+Typewriter|word processor|electronic typewriter
+Slide projector|slide viewer|view master|viewmaster
+Portable TV|pocket tv|handheld tv
+Minidisc player|minidisc
+Electronic dictionary|translator|pocket translator
+Electronic organizer|digital diary|filofax
+VCR|video recorder|vhs player
+Cable box|set top box|sky box|roku|apple tv|fire stick|chromecast
+Car phone
+Digital watch calculator|calculator watch|casio
+# ---- the other kind of screen: mesh, shields and partitions
+Confessional|confession box|confession booth
+Tent|screen tent|screen house|screened gazebo|gazebo
+Terrarium|reptile tank|vivarium|reptile enclosure
+Church|cathedral|rood screen|choir screen
+Cricket ground|cricket pitch|cricket field|sight screen
+Screen printer|screen printing|silkscreen|silk screen|screen printing press
+Vent|air vent|vent cover
+Gutter|gutter guard
+Chimney|chimney cap
+Faucet|tap|faucet aerator|aerator
+Pool|pool enclosure|screened pool|pool cage
+Doctor's office|doctors office|exam room|hospital
+Taxi partition|limo|limousine
+Bank counter|bank teller window|ticket window|box office
+Ice hockey rink|hockey rink|ice rink
+Dugout
+Catcher's mask|catchers mask|fencing mask|hockey mask|goalie mask
+Beekeeper suit|bee suit|beekeeper veil|beekeeper hat
+Colander|strainer
+Tea strainer|tea infuser
+Rain barrel|water butt
+Sifter|flour sifter|gold pan|sluice box
+Chicken coop|rabbit hutch|bird cage|aviary
+Stroller|pram|pushchair|buggy
+Hair dryer|hairdryer|blow dryer
+Microwave door|microwave window
+Speaker grille|microphone|mic|pop filter
+Fan|desk fan|electric fan
+Greenhouse|shade house
+Japanese house|shoji|shoji screen|tea house
+Polling station|polling place
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+plane seat|Plane seat screen
