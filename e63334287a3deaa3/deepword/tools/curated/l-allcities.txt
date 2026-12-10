@@ -1,0 +1,47 @@
+list: allcities
+inherit: cities uscities eucities asiacities ukcities aussie capitals
+# Curated answers for the list "allcities" (bank file l-allcities.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   54 | Name a city that starts with S   (filter ^s)
+#   55 | Name a city that starts with B   (filter ^b)
+#   56 | Name a city that starts with M   (filter ^m)
+#   390 | Name a city with a double letter in its name   (filter aa|bb|cc|dd|ee|ff|gg|ll|mm|nn|oo|pp|rr|ss|tt|zz)
+#   391 | Name a city that starts with A   (filter ^a)
+#   392 | Name a city that starts with C   (filter ^c)
+#   393 | Name a city that starts with L   (filter ^l)
+#   394 | Name a city that starts with P   (filter ^p)
+#   395 | Name a city that starts with T   (filter ^t)
+#   396 | Name a city that ends in O   (filter o$)
+#   397 | Name a city with exactly four letters   (filter ^[a-z][a-z][a-z][a-z]$)
+#   398 | Name a city with exactly five letters   (filter ^[a-z][a-z][a-z][a-z][a-z]$)
+#   399 | Name a city whose name starts with a vowel   (filter ^[aeiou])
+#   400 | Name a city with two or more words in its name   (filter [a-z] [a-z])
+#   401 | Name a city with burg or ville in it, or ending in ton   (filter burg|ville|ton$)
+# prompts.js makes this list out of the lists on the "inherit:" line (those with a bank file): their said lines are
+# merged in after this file's own, and their lures, gems, adds, drops and shown names come too.
+# One answer per line, in any spelling the list accepts (node tools/curate.js show allcities prints them).
+# Then: node tools/curate.js check allcities
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

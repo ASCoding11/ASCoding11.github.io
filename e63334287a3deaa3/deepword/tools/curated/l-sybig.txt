@@ -217,3 +217,11 @@ Mature
 Older
 Elder
 Magnanimous
+
+# ---- a second pass
+Limitless
+Muscular
+Overweight
+Corpulent
+Far reaching
+Crucial

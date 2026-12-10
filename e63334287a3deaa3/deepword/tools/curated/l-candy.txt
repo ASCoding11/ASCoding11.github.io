@@ -655,9 +655,31 @@ Paradise plums
 Toolum
 Catch|catch bar|charles catch
 
+# ---- more named makers and bars (also wanted by the "number or a name" prompt)
+Red Hots|red hots candy|cinnamon imperials
+Salted Nut Roll|pearsons salted nut roll|pearsons nut roll|nut roll
+Nut Goodie|pearsons nut goodie
+Fannie May|fannie may chocolates|fannie may pixies
+Justin's|justins peanut butter cups|justins
+Hawaiian Host|chocolate covered macadamias|chocolate macadamia nuts|macadamia chocolates
+Chocolate Frog|chocolate frogs|harry potter chocolate frog
+Tita|galletita tita
+Rhodesia|rhodesia bar
+Cloud 9|cloud nine bar
+Goya|goya chocolate
+Royce|royce chocolate|nama chocolate
+Hsu Fu Chi|hsu fu chi candy
+Anthon Berg|anthon berg marzipan
+Leonidas|leonidas chocolates
+Neuhaus|neuhaus chocolates
+Niederegger|niederegger marzipan|lubeck marzipan
+freia|freia melkesjokolade
+meiji|meiji milk chocolate|meiji chocolate bar
+
 [drop]
 # Cocoa products and decorations, not a candy or a bar.
 baking chocolate
+baker's chocolate
 chocolate syrup
 dutch process cocoa
 couverture chocolate
@@ -702,6 +724,8 @@ creams
 crisp
 ate
 # Second copies of answers the list already has.
+freia melkesjokolade
+meiji milk chocolate
 hershey's cookies 'n' creme
 cadbury dairy milk fruit & nut
 cadbury dairy milk caramel

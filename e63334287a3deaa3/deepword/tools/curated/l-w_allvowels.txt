@@ -99,6 +99,23 @@ unequivocal
 cautioned
 auctioned
 auditioned
+# The plurals of words ranked above: a different answer in the word list, and no deeper than the word itself.
+educations
+communicates
+evacuations
+behaviours
+authorizes
+reputations
+precautions
+discourages
+questionnaires
+evaluations
+mountaineers
+persuasions
+outpatients
+auctioneers
+speculations
+subordinates
 
 [lure]
 # The "clever" picks lots of people reach for: the puzzle-book words.
@@ -126,13 +143,7 @@ bougainvillea
 # ---- well-known words and names that fit the rule and the word list lacks
 Eunoia|eunoia
 Mozambique|mozambique
-Bougainvillea|bougainvillea|bougainvilleas
 Ecuadorian|ecuadorian
-Telecommunication|telecommunication
-Neurotransmitter|neurotransmitter
-Audiocassette|audiocassette
-Gesticulation|gesticulation
-Autosuggestion|autosuggestion
 Australopithecus|australopithecus
 Eudaimonia|eudaimonia
 Educationalist|educationalist
@@ -140,7 +151,15 @@ Quatrefoil|quatrefoil
 Customizable|customizable|customisable
 Regularisation|regularisation
 Conceptualisation|conceptualisation
+# ---- the singular of words the list has only as plurals
+bougainvilleas|bougainvillea
+telecommunications|telecommunication
+neurotransmitters|neurotransmitter
+audiocassettes|audiocassette
+gesticulations|gesticulation
+autosuggestions|autosuggestion
 
 [drop]
 
 [show]
+bougainvilleas|Bougainvillea

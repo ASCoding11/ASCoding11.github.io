@@ -1,22 +1,230 @@
 prompt: 691 | Name a candy or chocolate bar with a number or a name in it
-# List "candy", filter [0-9]|reese|hershey|cadbury|mars|milky|snickers|twix|kit kat|kitkat|wonka|jolly|mike|andes|york|charleston|baby ruth|oh henry|mr |dr |rolo|toblerone|lindt|ferrero|haribo|terry. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# The filter is a short list of brand words (reese, hershey, mars, york ...) and any digit. It reads "a name"
+# loosely: a person, a character, a family firm or a place all count, so [add] lets in the many names it does
+# not know (Ghirardelli, Mary Janes, Bazooka Joe, Carlos V, Swedish Fish) and the numbers written as words
+# (After Eights, Sixlets, Zero). [drop] takes out what only matched by accident: "mars" inside marshmallow and
+# marzipan, and a nickname of churchkhela.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# The number bars and the possessive names come first; then the brands whose name is a person or a place.
+reeses
+3 musketeers
+hershey
+--- 3
+mike and ike
+baby ruth
+100 grand
+snickers
+mr goodbar
+kit kat
+milky way
+--- 10
+jolly ranchers
+twix
+take 5
+oh henry
+hershey kisses
+york peppermint pattie
+cadbury
+cadbury creme egg
+mars bar
+charleston chew
+5 gum
+andes mints
+lindt
+haribo
+rolo
+ghirardelli
+godiva
+russell stover
+heath bar
+tootsie roll
+--- 30
+wonka bar
+mary janes
+clark bar
+wrigleys
+werthers
+swedish fish
+turkish delight
+after eights
+sixlets
+hersheys cookies and creme
+hershey nuggets
+milkybar
+cadbury mini eggs
+terrys chocolate orange
+tootsie pop
+sees candy
+brachs
+whitmans
+welchs fruit snacks
+tonys chocolonely
+ritter sport
+percy pigs
+freddo
+5 star
+millions
+kitkat chunky
+reeses sticks
+haribo goldbears
+mr big
+tim tam
+jordan almonds
+boston baked beans
+black jacks
+dolly mixture
 
 [lure]
 
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
-
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# A king with a number after his name, the bar whose whole name is a number, Salzburg's composer in marzipan,
+# the comic-strip kid on the gum wrapper, the supermarket caterpillar cake of sweets, New York's street, the
+# Wigan mint tin and the wizard beans.
+carlos v
+zero
+mozartkugel
+bazooka joe
+colin the caterpillar
+5th avenue
+uncle joe's mint balls
+bertie bott's every flavour beans
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# ---- a person, a family or a character in the name
+ghirardelli
+ghirardelli squares
+godiva
+russell stover
+whitmans
+sees candy
+brachs
+heath bar
+clark bar
+mary janes
+tootsie roll
+tootsie pop
+tootsie fruit chews
+wrigleys
+goetze's
+goldenberg's peanut chews
+welchs fruit snacks
+motts fruit snacks
+justin's
+fannie may
+bazooka joe
+carlos v
+lucas
+miguelito
+canel's
+thorntons
+tonys chocolonely
+tunnocks caramel wafer
+tunnocks teacake
+frys turkish delight
+frys chocolate cream
+rowntrees randoms
+maynards
+mackintosh's toffee
+walkers toffee
+murray mints
+foxs glacier mints
+uncle joe's mint balls
+black jacks
+dolly mixture
+percy pigs
+colin the caterpillar
+freddo
+bertie beetle
+bertie bott's every flavour beans
+whittakers
+allens snakes
+darrell lea
+haigh's
+rj's licorice
+wilson's toffees
+laura secord
+purdys
+ritter sport
+mozartkugel
+niederegger
+manner
+suchard
+cailler
+droste
+guylian
+neuhaus
+leonidas
+anthon berg
+wilhelmina peppermints
+fazer
+freia
+marianne
+polly
+polly waffle
+ahlgrens bilar
+cloetta kexchoklad
+cloetta juleskum
+wedel
+michałki
+hašlerky
+margot
+alyonka chocolate
+túró rudi
+ülker
+raffaello
+giotto
+morinaga caramel
+hsu fu chi
+royce
+goya
+apollo chocolate
+susy
+doña pepa
+tita
+tom tom
+bustamante backbone
+tim tam
+st. catherine's taffy
+# ---- a place in the name
+werthers
+swedish fish
+swedish berries
+turkish delight
+turkish taffy
+dubai chocolate
+idaho spud
+kendal mint cake
+edinburgh rock
+everton mints
+pontefract cakes
+boston baked beans
+boston fruit slices
+belgian chocolate
+swiss chocolate
+black forest gummies
+ghana chocolate
+jordan almonds
+jaffas
+hawaiian host
+texan
+toronto
+rhodesia
+balaton szelet
+bacio perugina
+anis de flavigny
+bêtises de cambrai
+# ---- a number written as a word
+zero
+sixlets
+after eights
+millions
+bar one
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# "mars" inside another word, and a nickname that borrows a brand.
+marshmallow
+marshmallow peeps
+marsepein
+jet-puffed marshmallows
+churchkhela
