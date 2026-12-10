@@ -2,29 +2,310 @@ list: dressings
 # Curated answers for the list "dressings" (bank file l-dressings.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   522 | Name a salad dressing
-# One answer per line, in any spelling the list accepts (node tools/curate.js show dressings prints them).
 # Then: node tools/curate.js check dressings
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The bottles in every fridge door first.
+ranch
+italian
+caesar
+--- 3
+balsamic
+honey mustard
+thousand island
+blue cheese
+french
+vinaigrette
+olive oil
+--- 10
+greek
+raspberry vinaigrette
+sesame
+lemon juice
+creamy italian
+heinz salad cream
+vinegar
+mayonnaise
+red wine vinaigrette
+buttermilk
+chipotle ranch
+southwest
+salad cream
+apple cider vinaigrette
+parmesan
+garlic
+avocado dressing
+lime
+dijon
+yogurt dressing
+--- 30
+# Past here an answer scores 70: dressings people know, just not the first ones named.
+honey
+peppercorn
+creamy caesar
+mango dressing
+strawberry vinaigrette
+peanut
+hot sauce
+bbq ranch
+sweet onion
+feta dressing
+house dressing
+light dressing
+orange vinaigrette
+coleslaw dressing
+maple
+soy sauce
+sweet chili
+herb vinaigrette
+pesto dressing
+honey balsamic
+white wine vinaigrette
+champagne vinaigrette
+sherry vinaigrette
+blueberry vinaigrette
+cranberry vinaigrette
+fig balsamic
+white balsamic
+cilantro dressing
+jalapeno dressing
+chipotle dressing
+dill
+cucumber dressing
+gorgonzola dressing
+salsa
+sour cream
+cottage cheese
+hummus
+pomegranate
+rice vinegar
+sesame oil
+avocado oil
+walnut oil
+creamy balsamic
+italian vinaigrette
+greek yogurt dressing
+lemon herb dressing
+asian dressing
+chinese chicken salad dressing
+thai dressing
+kimchi dressing
+curry dressing
+hot bacon dressing
+honey lime
+creamy dill
+creamy lemon
+truffle vinaigrette
+sun dried tomato vinaigrette
+roasted red pepper dressing
+taco dressing
+salt and pepper
+croutons
+bacon bits
+none
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+green goddess
+catalina
+poppy seed
+russian
+miso
+tahini
+ginger
+roquefort
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun to think of.
+Mayfair
+comeback sauce
+wafu
+Boiled dressing
+louis dressing
+Pumpkin seed oil
+Celery seed dressing
+Durkee dressing
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Hand-written answers that really are deep.
+marie rose
+oil and lemon
+zaatar dressing
+harissa
+chimichurri
+remoulade
+wasabi
+coconut
+french catalina
+goddess dressing
+shallot vinaigrette
+tartar sauce
+mayfair
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+ranch|ranch dresing|hidden valley ranch dressing|buttermilk ranch dressing|dill ranch|cilantro ranch|ranch dip|homemade ranch|restaurant style ranch|cool ranch
+italian|olive garden|olive garden dressing|olive garden italian|italian dresing|robust italian|light italian|italian herb dressing|zesty italian dressing
+caesar|caeser|ceaser|caesar vinaigrette|anchovy dressing|cardinis|cardini's|cardinis caesar
+balsamic|balsamic dressing|balsamic vinegarette|balsamic vinegrette|balsamico|balsamic reduction|aged balsamic
+honey mustard|honey dijon|honey dijon dressing|honey mustard vinaigrette|honey mustard dressing light
+thousand island|1000 island dressing|thousand island dressing|big mac sauce|burger sauce|special sauce
+blue cheese|bleu cheese dressing|maytag blue cheese|chunky blue cheese|blue cheese vinaigrette|stilton dressing|danish blue dressing
+french|french dressing red|creamy french|honey french|sweet french|orange french dressing|kraft french
+vinaigrette|vinaigrete|vinegarette dressing|vinaigrette maison|house vinaigrette|classic vinaigrette|simple vinaigrette|basic vinaigrette|french vinegrette|oil and vinegar dressing
+olive oil|evoo|olive oil and vinegar|olive oil and lemon|olio e aceto|olio|good olive oil|oil & vinegar
+greek|ladoxido|greek salad dressing|greek feta dressing|mediterranean dressing|greek herb dressing
+sesame|goma dressing|goma|kewpie sesame dressing|roasted sesame dressing|deep roasted sesame|sesame vinaigrette|sesame soy dressing|asian sesame dressing|toasted sesame dressing
+heinz salad cream|marzetti|briannas|brianna's|annies|annie's|bolthouse farms|bolthouse|girards|girard's|primal kitchen|litehouse|tessemaes|tessemae's|kens steakhouse|ken's|wish-bone|wish bone|newman's own|kraft|store bought dressing|bottled dressing
+vinegar|red wine vinegar|white wine vinegar|sherry vinegar|champagne vinegar|black vinegar|chinkiang vinegar|coconut vinegar|cane vinegar|distilled vinegar|raspberry vinegar|fig vinegar|tarragon vinegar|herb vinegar
+mayonnaise|kewpie mayo|kewpie|japanese mayo|mayonaise|mayonnaise dressing|duke's|dukes mayo|hellman's
+lime|lime vinaigrette|cilantro lime dressing|cilantro lime vinaigrette|tajin lime|lime juice and salt
+lemon juice|lemon herb|lemon garlic dressing|lemon and olive oil|lemon vinegrette|meyer lemon vinaigrette|lemon parmesan
+dijon|dijon mustard|dijon dressing|grainy mustard dressing|mustard seed dressing|whole grain mustard vinaigrette|english mustard dressing
+yogurt dressing|yoghurt|yogurt mint dressing|mint yogurt|lemon yogurt dressing|yogurt dill dressing|raita dressing
+honey|agave dressing|agave lime|honey vinaigrette dressing|honey lemon dressing
+peanut|peanut lime dressing|thai peanut dressing|peanut ginger dressing|spicy peanut dressing|gado gado sauce
+hot sauce|buffalo dressing|buffalo ranch|sriracha ranch|sriracha mayo|frank's
+sweet chili|sweet chili lime|thai sweet chili dressing
+soy sauce|tamari|liquid aminos|coconut aminos|shoyu dressing|soy vinaigrette
+sweet onion|onion dressing|vidalia onion vinaigrette|sweet vidalia
+maple|maple balsamic|maple cider vinaigrette
+pomegranate|pomegranate dressing|pomegranate molasses dressing
+mango dressing|mango vinaigrette|mango habanero dressing|mango lime dressing
+thai dressing|nuoc mam cham|vietnamese dressing|lime fish sauce dressing|som tam dressing|thai lime dressing|yum dressing
+kimchi dressing|korean dressing|gochujang vinaigrette|korean sesame dressing
+curry dressing|curried dressing|curry mayo|indian dressing
+wafu|shoyu wafu|onion wafu|japanese onion dressing
+miso|miso ginger|miso sesame|miso vinaigrette|white miso dressing|miso tahini
+ginger|carrot ginger dressing|japanese restaurant dressing|hibachi salad dressing|benihana dressing|ginger carrot|ginger miso|ginger vinaigrette|ginger soy dressing
+tahini|tahini lemon|tahini sauce|tarator|tahini garlic dressing
+green goddess|green goddess dressing|tahini goddess|avocado green goddess
+garlic|toum|garlic sauce|garlic vinaigrette|garlic parmesan
+avocado dressing|creamy avocado|avocado cilantro|avocado crema|avocado ranch dressing|chick fil a avocado lime ranch
+herb vinaigrette|fines herbes vinaigrette|tarragon vinaigrette|oregano vinaigrette|chive vinaigrette|mint vinaigrette|parsley vinaigrette|herby dressing|kräuter dressing|krauter dressing
+pesto dressing|pesto vinaigrette|basil pesto dressing
+cucumber dressing|creamy cucumber|cucumber yogurt dressing
+peppercorn|black peppercorn dressing|cracked pepper dressing|creamy black pepper
+parmesan|parmesan vinaigrette|parmesan garlic|lemon parmesan dressing|parmigiano dressing
+orange vinaigrette|blood orange vinaigrette|tangerine dressing|mandarin orange dressing|grapefruit vinaigrette|clementine vinaigrette|citrus dressing
+strawberry vinaigrette|strawberry balsamic|strawberry poppyseed
+poppy seed|poppy seed vinaigrette|creamy poppyseed|poppyseed dressing
+coleslaw dressing|cole slaw dressing|marzetti slaw dressing|creamy slaw dressing
+light dressing|lite dressing|skinny dressing|low calorie dressing|diet dressing|zero calorie dressing|walden farms
+bbq ranch|bbq dressing|barbecue dressing|smoky ranch
+southwest|southwestern dressing|southwest chipotle|fiesta ranch|santa fe ranch
+raspberry vinaigrette|raspberry walnut vinaigrette|raspberry dressing|razzberry vinaigrette
+hot bacon dressing|wilted lettuce dressing|warm bacon dressing|german bacon dressing|bacon vinegar dressing
+louis dressing|louie dressing|crab louis dressing|louis sauce
+marie rose|rose marie sauce|cocktail sauce dressing|prawn cocktail sauce
+oil and lemon|ladolemono dressing|latholemono|lemon oil dressing
+zaatar dressing|za'atar dressing|zaatar vinaigrette
+chimichurri|chimichurri dressing|chimichurri vinaigrette
+remoulade|remoulade dressing|creole remoulade
+comeback sauce|comeback dressing|come back sauce|mississippi comeback sauce
+harissa|harissa dressing|harissa vinaigrette
+creamy italian|creamy italian dressing|italian creamy
+buttermilk|buttermilk herb dressing|buttermilk dill
+feta dressing|creamy feta|whipped feta dressing|feta vinaigrette
+# ---- dressings the list was missing
+Red wine vinaigrette|red wine dressing|red wine and oil|red wine vinegrette|red wine vinegar dressing
+White wine vinaigrette|white wine dressing|white wine vinegar dressing
+Champagne vinaigrette|champagne dressing|champagne vinegar dressing|prosecco vinaigrette
+Sherry vinaigrette|sherry dressing|sherry vinegar dressing
+Blueberry vinaigrette|blueberry dressing|blueberry balsamic
+Blackberry vinaigrette|blackberry dressing
+Cranberry vinaigrette|cranberry dressing|cranberry balsamic
+Cherry vinaigrette|cherry dressing
+Peach vinaigrette|peach dressing|peach balsamic
+Pear vinaigrette|pear dressing|pear gorgonzola dressing
+Apricot vinaigrette|apricot dressing
+Passion fruit vinaigrette|passion fruit dressing|passionfruit dressing
+Pineapple vinaigrette|pineapple dressing
+Fig balsamic|fig vinaigrette|fig dressing
+Honey balsamic|honey balsamic vinaigrette|balsamic honey
+Creamy balsamic|creamy balsamic dressing
+Italian vinaigrette|italian red wine vinaigrette
+Greek yogurt dressing|greek yogurt ranch|skyr dressing
+Lemon herb dressing|lemon herb vinaigrette|lemon basil dressing|lemon oregano dressing
+Asian dressing|asian vinaigrette|oriental dressing|asian salad dressing
+Chinese chicken salad dressing|chinese dressing|black vinegar dressing|chinese chicken salad vinaigrette
+Truffle vinaigrette|truffle dressing|truffle oil dressing|truffle oil
+Sun dried tomato vinaigrette|sundried tomato dressing|sun-dried tomato dressing|tomato vinaigrette|tomato dressing
+Roasted red pepper dressing|red pepper dressing|roasted pepper vinaigrette
+Jalapeno dressing|creamy jalapeno|jalapeno cilantro dressing|jalapeño dressing|jalapeno lime dressing
+Chipotle dressing|chipotle vinaigrette|chipotle lime dressing|creamy chipotle|chipotle mayo
+Cilantro dressing|cilantro vinaigrette|coriander dressing|cilantro pepita dressing
+Taco dressing|taco salad dressing|mexican dressing|fiesta dressing
+Creamy dill|dill yogurt dressing|dill vinaigrette|creamy dill dressing
+Creamy lemon|creamy lemon dressing|lemon cream dressing|lemon aioli
+Celery seed dressing|celery seed vinaigrette|sweet celery seed dressing
+Boiled dressing|cooked dressing|old fashioned boiled dressing|grandma's boiled dressing
+Durkee dressing|durkee famous sauce|durkee's sauce|durkees
+Pumpkin seed oil|pumpkin seed oil dressing|kurbiskernol|kürbiskernöl|styrian pumpkin seed oil|pumpkin oil
+Flaxseed oil|flax oil|flaxseed oil dressing|linseed oil dressing
+Grapeseed oil|grapeseed oil dressing
+Hazelnut vinaigrette|hazelnut dressing
+Pistachio vinaigrette|pistachio dressing
+Almond dressing|almond vinaigrette|almond butter dressing
+Cashew dressing|cashew cream dressing|vegan cashew dressing
+Vegan ranch|dairy free ranch|plant based ranch|vegan caesar
+Nutritional yeast dressing|nooch dressing|lemon tahini nutritional yeast
+Green onion dressing|scallion dressing|spring onion dressing|green onion vinaigrette
+Shiso dressing|shiso vinaigrette|perilla dressing
+Yuzu dressing|yuzu vinaigrette|yuzu kosho dressing|yuzu ponzu dressing
+Ume dressing|umeboshi dressing|plum vinaigrette|ume vinaigrette
+Chili oil dressing|chili crisp dressing|la you dressing|sichuan dressing|mala dressing
+Tamarind dressing|tamarind vinaigrette|imli dressing
+Mojo dressing|mojo vinaigrette|cuban mojo|mojo criollo dressing
+Aji dressing|aji verde|aji amarillo dressing|peruvian green sauce|huacatay dressing
+Salsa verde dressing|salsa verde vinaigrette|green sauce dressing|tomatillo dressing
+Mexican crema dressing|crema dressing|lime crema
+Sour cream dill dressing|smetana dressing|smetana|gurkensalat dressing|cucumber sour cream dressing
+Sweet and sour dressing|sweet and sour vinaigrette|sweet sour dressing
+Agrodolce dressing|agrodolce|agrodolce vinaigrette
+Ravigote|sauce ravigote|ravigote dressing
+Gribiche|sauce gribiche|gribiche dressing
+Mint dressing|mint sauce dressing|fresh mint dressing
+Anchovy vinaigrette|anchovy garlic dressing|bagna cauda dressing
+Caper vinaigrette|caper dressing|lemon caper dressing
+Olive vinaigrette|olive dressing|tapenade vinaigrette|tapenade dressing
+Bacon ranch dressing|ranch with bacon
+Blue cheese ranch|bleu cheese ranch
+Avocado oil dressing|avocado oil vinaigrette
+Brown derby dressing|brown derby french dressing|old fashioned french dressing
+Green dressing|green sauce|herby green dressing
+Mustard vinaigrette|french mustard vinaigrette|mustard and honey vinaigrette
+Pepper jelly vinaigrette|pepper jelly dressing|hot pepper jelly dressing
+Kewpie roasted sesame|kewpie dressing|kewpie goma
+Molasses vinaigrette|pomegranate balsamic
+Lemon poppy seed vinaigrette|lemon poppyseed vinaigrette
+Hemp seed dressing|hemp oil dressing|hemp heart dressing
+Turmeric dressing|turmeric tahini|golden dressing|turmeric ginger dressing
+Mustard greens dressing|mustard oil dressing|kasundi dressing
+Chaat dressing|chaat masala dressing|chaat chutney dressing
+Coriander chutney dressing|green chutney dressing|mint chutney dressing
+Russian dressing beet|beet vinaigrette|beetroot dressing
+Carrot dressing|carrot miso dressing|carrot vinaigrette
+Herbes de provence vinaigrette|provencal vinaigrette|provençal dressing
+Mimosa vinaigrette|orange champagne vinaigrette
+Bourbon vinaigrette|bourbon bacon vinaigrette|bourbon dressing
+Beer vinaigrette|beer mustard dressing
+Smoked paprika dressing|paprika vinaigrette|smoky paprika vinaigrette
+Cumin lime dressing|cumin vinaigrette|cumin lime vinaigrette
+Lemongrass dressing|lemongrass vinaigrette|lemongrass lime dressing
+Coconut lime dressing|coconut milk dressing|coconut curry dressing
+Kombu dashi dressing|dashi dressing|dashi vinaigrette
+Ponzu dressing|ponzu vinaigrette|citrus soy dressing
+Spicy mayo|spicy mayonnaise dressing|japanese spicy mayo
+Fish sauce vinaigrette|fish sauce dressing caramel
+Mustard dill dressing|hovmästarsås|hovmastarsas|gravlax sauce|swedish mustard sauce
+Pickle juice dressing|pickle brine dressing|dill pickle dressing|pickle ranch
+Kraft catalina|catalina dressing|tangy catalina
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Data duplicates of hand-written answers (the spellings move to them above).
+Thousand Island dressing
+Green goddess dressing
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+heinz salad cream|Brand-name dressing

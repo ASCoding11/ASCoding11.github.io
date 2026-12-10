@@ -20,7 +20,7 @@ arkansas
 red river
 yukon
 charles
-chicago river
+chicago
 st lawrence
 sacramento
 susquehanna
@@ -44,7 +44,6 @@ cumberland
 wabash
 allegheny
 schuylkill
-suwannee
 st johns
 trinity
 rogue
@@ -55,6 +54,8 @@ merrimack
 mohawk river
 detroit river
 kansas
+east river
+los angeles river
 # Real American rivers that share a name with a more famous one: someone who means the English or Middle Eastern
 # river still gets credit, but not the Abyss.
 thames
@@ -64,9 +65,6 @@ severn
 yellow river
 
 [lure]
-# The two city rivers people feel clever about.
-east river
-los angeles river
 
 [gem]
 # The Georgia river of the song, the river of the old Virginia song, the Pittsburgh river, the Louisiana swamp river,
@@ -108,6 +106,7 @@ thames
 jordan
 severn
 yellow river
+st lawrence
 east river
 los angeles river
 chattahoochee

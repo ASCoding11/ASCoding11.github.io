@@ -2,29 +2,153 @@ list: rhgame
 # Curated answers for the list "rhgame" (bank file l-rhgame.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   210 | Name a word that rhymes with GAME
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhgame prints them).
 # Then: node tools/curate.js check rhgame
+# The -ame family: the short words (same, name, fame, flame, frame, blame, claim, aim), the long -claim and -came
+# words, and the everyday compounds of name, game, frame and flame.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first.
+same
+name
+came
+--- 3
+fame
+flame
+blame
+frame
+shame
+tame
+claim
+--- 10
+aim
+lame
+became
+nickname
+dame
+last name
+first name
+video game
+board game
+surname
+username
+rename
+ball game
+middle name
+card game
+endgame
+pen name
+maim
+inflame
+defame
+--- 30
+# Past here an answer scores 70: known to most, said by few.
+reclaim
+aflame
+old flame
+timeframe
+doorframe
+bedframe
+window frame
+photo frame
+filename
+brand name
+code name
+stage name
+screen name
+pet name
+maiden name
+birth name
+pregame
+postgame
+mind game
+word game
+party game
+home game
+blame game
+fair game
+war game
+claim to fame
+reframe
+forename
+eternal flame
+open flame
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long or clever ones people reach for.
+hall of fame
+overcame
+exclaim
+proclaim
+acclaim
+mainframe
+picture frame
+household name
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun.
+aspartame
+selfsame
+beldame
+declaim
+quitclaim
+airframe
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- name
+middle name
+brand name
+code name|codename
+stage name
+screen name
+pet name
+maiden name
+family name
+given name
+place name
+domain name
+household name
+big name
+# ---- game
+card game
+mind game
+word game
+party game
+home game
+away game
+blame game
+fair game
+war game
+guessing game
+waiting game
+shell game
+# ---- frame and flame
+window frame
+photo frame
+freeze frame|freeze-frame
+climbing frame
+a-frame|a frame
+old flame
+eternal flame
+open flame
+claim to fame
+# ---- spellings
+inflame|enflame
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# Not words people use, or nonsense formed by a prefix.
+bename
+beshame
+jobname
+misbecame
+misclaim
+misframe
+nongame
+outshame
+overtame
+preflame
+prename
+stepdame
+grandame
+enflame

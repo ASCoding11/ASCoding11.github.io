@@ -143,7 +143,6 @@ Bes
 Neith
 Nekhbet
 Montu
-Serqet|selket|serket
 # Mesopotamia and the Levant.
 Marduk
 Enlil
@@ -154,14 +153,8 @@ Dagon
 Moloch|molech
 # Norse.
 Sif
-Idun|idunn|iduna
-Skadi
 Aegir
-Ran
 Mani the moon god|mani
-Sol the sun goddess|sol|sunna
-Vidar
-Vali
 Norns
 Fenrir
 # Slavic, Baltic and Finnish.
@@ -220,7 +213,6 @@ Oshun|osun
 Yemoja|yemaya
 Eshu|elegua
 Papa Legba|legba
-Nyame
 # Polynesia.
 Tangaroa|tagaloa
 Kanaloa
@@ -234,7 +226,7 @@ Danu
 Cernunnos
 Epona
 Aengus
-Manannan|manannan mac lir
+Manannan
 Nuada
 Rhiannon
 Cerridwen

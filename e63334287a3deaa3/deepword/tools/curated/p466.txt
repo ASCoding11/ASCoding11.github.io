@@ -3,8 +3,8 @@ list: ~466
 # top of tools/curate.js. Prompts that use the list:
 #   466 | Name a metric (SI) prefix, like kilo-
 # A closed set: the 24 SI prefixes, quecto (10^-30) to quetta (10^30). The last four (ronna, quetta, ronto, quecto)
-# were added in November 2022, and the October 2026 General Conference added none (checked December 2026). Nothing to add but
-# spellings. Old non-SI prefixes (myria-) and the binary ones (kibi-, mebi-) are left out on purpose.
+# were added in November 2022. The 28th General Conference met in October 2026; its draft resolutions named no new
+# prefixes (checked December 2026, not confirmed from the final text). Nothing to add but spellings. Old non-SI prefixes (myria-) and the binary ones (kibi-, mebi-) are left out on purpose.
 # Then: node tools/curate.js check ~466
 
 [said]
