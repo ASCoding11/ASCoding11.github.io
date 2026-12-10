@@ -62,6 +62,19 @@
       nav.style.setProperty('--bx', b.offsetLeft + 'px'); nav.style.setProperty('--by', b.offsetTop + 'px');
       nav.style.setProperty('--bw', b.offsetWidth + 'px'); nav.style.setProperty('--bh', b.offsetHeight + 'px');
     }
+    // The bar scrolls sideways when its tabs don't fit (kit.css): keep the open tab in view, and mark which sides
+    // have more tabs past the edge (.gs-more-l, .gs-more-r) so kit.css can fade them.
+    function edges() {
+      var max = nav.scrollWidth - nav.clientWidth;
+      nav.classList.toggle('gs-more-l', max > 1 && nav.scrollLeft > 1);
+      nav.classList.toggle('gs-more-r', max > 1 && nav.scrollLeft < max - 1);
+    }
+    function reveal(b) {
+      if (nav.scrollWidth <= nav.clientWidth + 1) return;
+      var l = b.offsetLeft - 24, r = b.offsetLeft + b.offsetWidth + 24 - nav.clientWidth;
+      var to = l < nav.scrollLeft ? l : r > nav.scrollLeft ? r : null;
+      if (to !== null) { try { nav.scrollTo({ left: Math.max(0, to), behavior: still() || !nav.classList.contains('ready') ? 'auto' : 'smooth' }); } catch (e) { nav.scrollLeft = Math.max(0, to); } }
+    }
     function writeHash(id) {
       if (!opts.hash) return;
       var h = location.hash;
@@ -87,7 +100,8 @@
       slide();
       if (!o.keep && opts.key) ls(opts.key, id);
       if (!o.quiet) writeHash(id);
-      if (o.focus) b.focus();
+      if (o.focus) b.focus({ preventScroll: true });
+      reveal(b);
       if (was !== b) { try { nav.dispatchEvent(new CustomEvent('brtabs:change', { detail: { id: id } })); } catch (e) {} }
       return true;
     }
@@ -116,8 +130,17 @@
       e.preventDefault(); pick(btns[j], { focus: true });
     });
     if (opts.hash) addEventListener('hashchange', function () { var h = HASH_RE.exec(location.hash); if (h && byId(h[1])) pick(h[1], { quiet: true }); });
-    addEventListener('resize', slide);
-    if (window.ResizeObserver) new ResizeObserver(slide).observe(nav);
+    nav.addEventListener('scroll', edges, { passive: true });
+    // a mouse wheel over a bar that scrolls moves it sideways, until it reaches the end (then the page scrolls)
+    nav.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      var max = nav.scrollWidth - nav.clientWidth; if (max <= 1) return;
+      var d = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+      if ((d < 0 && nav.scrollLeft <= 0) || (d > 0 && nav.scrollLeft >= max - 1)) return;
+      e.preventDefault(); nav.scrollLeft += d;
+    }, { passive: false });
+    addEventListener('resize', function () { slide(); edges(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { slide(); edges(); if (cur) reveal(cur); }).observe(nav);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(slide, function () {});
     // the bubble only animates once it is in place, so it doesn't fly in from the left as the page opens
     requestAnimationFrame(function () { requestAnimationFrame(function () { slide(); nav.classList.add('ready'); }); });
@@ -127,6 +150,7 @@
       current: function () { return cur ? idOf(cur) : ''; },
       slide: slide
     };
+    edges();
     nav.brTabs = api;
     return api;
   }
