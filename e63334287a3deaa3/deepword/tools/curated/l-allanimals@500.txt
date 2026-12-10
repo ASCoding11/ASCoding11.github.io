@@ -1,22 +1,62 @@
 prompt: 500 | Name an animal that starts with J
-# List "allanimals", filter ^j. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^j. A line must pass the filter as it is written ("joey", which the list keeps as a
+# spelling of kangaroo). This prompt's own lines come before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Jaguar and jellyfish come first for almost everyone, then the jackal and the blue jay's short name.
+jaguar
+jellyfish
+jackal
+--- 3
+jay
+jackrabbit
+jack russell
+june bug
+jerboa
+joey
+jumping spider
+--- 10
+jackdaw
+javelina
+japanese macaque
+jungle cat
+jersey cow
+junglefowl
+japanese beetle
+japanese spider crab
+john dory
+jack dempsey
+jackass penguin
+jumping mouse
+java sparrow
+jacob sheep
+jaeger
+junco
+japanese chin
+jack
+jerbil
+jersey giant
+--- 30
+javan tiger
+javan leopard
+jumbo squid
+jewelfish
+jacksons chameleon
+japanese sika deer
+jungle carpet python
+jamaican iguana
+jawfish
+jungle crow
+jenny
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The plain, otter-shaped wild cat of the Americas, the iridescent bird that hawks butterflies, the lily-trotter
+# with toes long enough to walk on leaves, the rarest rhino of all, the giant salamander as long as a person,
+# the beetle used as living jewellery, and the black-necked giant stork of the Pantanal.
+jaguarundi
+jacamar
+jacana
+javan rhino
+japanese giant salamander
+jewel beetle
+jabiru

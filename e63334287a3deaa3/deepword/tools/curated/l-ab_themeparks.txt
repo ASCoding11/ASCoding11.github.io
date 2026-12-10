@@ -62,7 +62,7 @@ Sesame Place
 Typhoon Lagoon
 Blizzard Beach
 Volcano Bay
-Six Flags New England
+Six Flags New England|riverside park
 Six Flags St. Louis
 Six Flags America
 California's Great America
@@ -179,14 +179,13 @@ Typhoon Lagoon|disneys typhoon lagoon
 Blizzard Beach|disneys blizzard beach
 River Country|disneys river country
 California's Great America|californias great america
-Six Flags New England
+Six Flags New England|riverside park
 Six Flags Discovery Kingdom|discovery kingdom|marine world
 Six Flags Darien Lake|darien lake
 Six Flags Frontier City|frontier city
-Six Flags Kentucky Kingdom
 Six Flags Hurricane Harbor|hurricane harbor
 Six Flags New Orleans|jazzland
-Six Flags Qiddiya City|six flags qiddiya
+Six Flags Qiddiya City|six flags qiddiya|six flags riyadh
 Six Flags AstroWorld|astroworld|astro world
 Six Flags Power Plant
 Six Flags Great Escape|great escape|the great escape
@@ -222,7 +221,6 @@ Knoebels|knoebels amusement resort
 DelGrosso's|delgrossos
 Dutch Wonderland
 Clementon Park
-Six Flags Wild Safari|wild safari
 Playland|rye playland
 Luna Park|luna park coney island|luna park melbourne
 Deno's Wonder Wheel Park|denos wonder wheel park
@@ -234,11 +232,9 @@ Action Park|mountain creek
 Keansburg Amusement Park|keansburg
 Jenkinson's|jenkinsons boardwalk
 Casino Pier
-Wildwood
 Story Land|storyland
 Santa's Village
 Canobie Lake Park|canobie
-Six Flags New England Riverside|riverside park
 Edaville|edaville family theme park
 Funtown Splashtown
 Ocean Beach Park
@@ -251,9 +247,7 @@ Wild Adventures
 Gatorland
 Fun Spot Kissimmee
 Cypress Gardens
-Weeki Wachee Springs
 Lake Winnepesaukah|lake winnie
-Rock City
 Beech Bend
 Magic Springs
 Wild Rivers
@@ -292,7 +286,6 @@ Castle Park
 Santa Cruz Beach Boardwalk|santa cruz boardwalk
 Pacific Ocean Park
 Lake Dolores
-Calico Ghost Town
 Hard Rock Park
 Great Wolf Lodge
 Kalahari|kalahari resorts
@@ -302,7 +295,6 @@ Wet 'n Wild Orlando
 Hawaiian Falls
 Splash Kingdom
 Raging Waters
-Dollywood's DreamMore
 # ---- Canada and Latin America
 La Ronde|six flags la ronde
 Galaxyland
@@ -322,7 +314,6 @@ Parque del Café|parque del cafe
 Parque de la Costa
 Divertilandia
 # ---- Europe
-Disney Village
 Walibi Rhône-Alpes|walibi rhone alpes
 Nigloland
 Vulcania
@@ -338,7 +329,6 @@ Skyline Park
 Tropical Islands
 Walibi Belgium
 Plopsaland|plopsaland de panne
-Pairi Daiza
 Tivoli Friheden
 Fårup Sommerland|farup sommerland
 Kolmården|kolmarden
@@ -415,7 +405,6 @@ IMG Worlds of Adventure|img worlds
 Motiongate
 Wild Wadi Water Park|wild wadi
 Aquaventure
-Six Flags Riyadh
 Genting SkyWorlds|skyworlds
 Sunway Lagoon
 Dream World Thailand
