@@ -113,6 +113,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.55', title: 'The Back Room: clearer puzzles, and tabs on the phone page and Daily Puzzles', kind: 'feature',
+     cover: 'Fewer, clearer puzzles', tags: ['Back Room', 'Daily Puzzles', 'Phone page'], items: [
+      'Today\'s puzzles are big covers now: each one shows the game itself, with its name across the picture and one line on what it is.',
+      'The phone page works in tabs like the Back Room: pick Cars, Shooters, Parkour, Party, Puzzles or Arcade instead of scrolling past every game. It opens on the tab you used last.',
+      'Daily Puzzles has tabs too: To play, Done and All, with a cover for every puzzle and today\'s result on each one.',
+      'Both pages have the Back Room\'s look now: black or white to match your device or the theme you pick, with maroon and orange, and blue for winter.',
+      'Eight games hardly anyone played have left the lists: Patchwork Tower, Fourcast, Flickerwood, Halfsky, Warmer, Tidewick, Poopdle and Forkful.',
+      'Your saved progress is kept, your daily streak is not affected, and an old link or bookmark to one of them still opens it.']},
     {date: '2026-12-10', version: '2.54', title: 'New game: Kerfuffle', kind: 'game',
      games: ['Kerfuffle:kerfuffle'], img: 'm/thumbs/kerfuffle.jpg', tags: ['Kerfuffle', 'Platform fighter', 'Online · up to 4'], items: [
       'Kerfuffle is a new platform fighter for up to four: knock everyone else off the stage, and the more damage you have taken, the further each hit sends you flying.',

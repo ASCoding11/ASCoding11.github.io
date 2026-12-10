@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The Back Room: clearer puzzles, and tabs on the phone page and Daily Puzzles": "The Back Room: puzles más claros, y pestañas en la página para celular y en Puzles diarios",
+    "Fewer, clearer puzzles": "Menos puzles, más claros",
+    "Back Room": "Back Room",
+    "Daily Puzzles": "Puzles diarios",
+    "Phone page": "Página para celular",
+    "Today's puzzles are big covers now: each one shows the game itself, with its name across the picture and one line on what it is.": "Los puzles de hoy ahora son portadas grandes: cada una muestra el juego, con su nombre sobre la imagen y una línea que dice de qué se trata.",
+    "The phone page works in tabs like the Back Room: pick Cars, Shooters, Parkour, Party, Puzzles or Arcade instead of scrolling past every game. It opens on the tab you used last.": "La página para celular funciona con pestañas como The Back Room: elige Autos, Disparos, Parkour, Fiesta, Puzles o Arcade en vez de bajar por todos los juegos. Se abre en la última pestaña que usaste.",
+    "Daily Puzzles has tabs too: To play, Done and All, with a cover for every puzzle and today's result on each one.": "Puzles diarios también tiene pestañas: Por jugar, Hecho y Todos, con una portada para cada puzle y el resultado de hoy en cada una.",
+    "Both pages have the Back Room's look now: black or white to match your device or the theme you pick, with maroon and orange, and blue for winter.": "Las dos páginas ahora tienen el estilo de The Back Room: negro o blanco según tu dispositivo o el tema que elijas, con granate y naranja, y azul en invierno.",
+    "Eight games hardly anyone played have left the lists: Patchwork Tower, Fourcast, Flickerwood, Halfsky, Warmer, Tidewick, Poopdle and Forkful.": "Ocho juegos que casi nadie jugaba salieron de las listas: Patchwork Tower, Fourcast, Flickerwood, Halfsky, Warmer, Tidewick, Poopdle y Forkful.",
+    "Your saved progress is kept, your daily streak is not affected, and an old link or bookmark to one of them still opens it.": "Tu progreso guardado se conserva, tu racha diaria no cambia, y un enlace o marcador antiguo a cualquiera de ellos sigue abriéndolo.",
     "New game: Kerfuffle": "Juego nuevo: Kerfuffle",
     "Kerfuffle": "Kerfuffle",
     "Platform fighter": "Pelea de plataformas",
