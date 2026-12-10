@@ -2,29 +2,191 @@ list: rhhot
 # Curated answers for the list "rhhot" (bank file l-rhhot.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   205 | Name a word that rhymes with HOT
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhhot prints them).
 # Then: node tools/curate.js check rhhot
+# The list also takes the -aught and -ought words (caught, thought, astronaut), which rhyme with HOT for many
+# American speakers but not for British ones. The everyday ones are ranked here so they never score as deep
+# finds, and everything added below rhymes in both accents.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: the short -ot words, then what, yacht, squat and swat, then the
+# everyday compounds of shot, pot and spot.
+pot
+dot
+not
+--- 3
+lot
+spot
+got
+shot
+knot
+plot
+rot
+--- 10
+slot
+cot
+tot
+trot
+blot
+what
+robot
+forgot
+yacht
+squat
+swat
+clot
+jot
+bot
+snot
+watt
+a lot
+cannot
+hotshot
+screenshot
+--- 30
+# Past here an answer scores 70: words everyone knows, but few say first.
+thought
+bought
+caught
+taught
+fought
+brought
+sought
+ought
+carrot
+parrot
+gunshot
+mugshot
+hotspot
+sunspot
+flowerpot
+crackpot
+parking lot
+mascot
+boycott
+scot
+taut
+naught
+allot
+begot
+kilowatt
+red hot
+somewhat
+whatnot
+earshot
+bloodshot
+blind spot
+tater tot
+chatbot
+big shot
+melting pot
+crockpot
+foxtrot
+aught
+distraught
+fraught
+wrought
+onslaught
+longshot
+coffeepot
+afterthought
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The ones people reach for to look clever.
+astronaut
+apricot
+jackpot
+slingshot
+snapshot
+teapot
+polka dot
+forget me not
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun to land on: all of these rhyme in both accents.
+ocelot
+camelot
+kumquat
+polyglot
+gavotte
+diddlysquat
+bergamot
+lancelot
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+kumquat|cumquat
+polka dot|polkadot|polka dots
+scot|scott
+forget me not|forgetmenot
+# ---- short rhymes the list missed
+what
+somewhat
+sot
+besot
+swot
+# ---- hot
+red hot|redhot
+white hot
+piping hot
+# ---- shot, lot, pot, spot, knot, slot, trot, rot, tot, bot, clot
+big shot|bigshot
+flu shot
+jump shot
+slap shot|slapshot
+cheap shot
+trick shot
+parking lot|car park lot
+a lot|alot
+sandlot|sand lot
+melting pot
+crockpot|crock pot
+instant pot|instapot
+plant pot
+pepper pot|pepperpot
+lobster pot
+sweet spot
+soft spot
+beauty spot
+on the spot
+granny knot
+square knot
+reef knot
+gordian knot
+time slot|timeslot
+turkey trot
+globetrot|globe trot
+dry rot
+tommyrot
+tater tot|tatertot|tater tots
+chatbot|chat bot
+nanobot
+blood clot
+# ---- not
+have not|havenot
+why not
+touch me not
+# ---- longer words
+despot
+shallot
+culotte
+aliquot
+bergamot
+guillemot
+monoglot
+terawatt
+superyacht|super yacht
+Lancelot|sir lancelot
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Data answers that do not end in the sound of "hot".
+# said like "cat"
+lat
+# said "oh"
+haut
+# a drug
+khat
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+camelot|Camelot

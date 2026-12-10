@@ -135,7 +135,6 @@ glycyl|glycyls
 myrrh|myrrhs
 rynd|rynds
 synch|synchs
-syph|syphs
 typp|typps
 wynd|wynds
 wynn|wynns

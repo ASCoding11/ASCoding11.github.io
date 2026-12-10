@@ -376,7 +376,7 @@ Crown imperial
 glory-of-the-snow|chionodoxa
 Anemone hepatica|liverleaf
 Bloodroot
-Trout lily|adders tongue|erythronium
+fawnlily|trout lily|adders tongue|erythronium|fawn lily
 Jack in the pulpit|jack in the pulpits
 Mayapple|may apple
 Indian paintbrush|paintbrush|prairie fire flower
@@ -414,7 +414,7 @@ Jacaranda|jacaranda blossom
 Ixora|jungle geranium
 Allamanda|golden trumpet
 Mandevilla|dipladenia
-Heliconia
+lobsterclaw|heliconia
 Ginger lily|torch ginger|red ginger|ginger flower
 Peace lily|spathiphyllum
 Banksia
@@ -465,11 +465,10 @@ Mullein
 Self heal|selfheal|heal all
 Bugle|bugleweed|ajuga
 Catmint|catnip|nepeta
-Thyme flower
 Elderflower|elder flower|elderflowers
 Valerian|red valerian|garden valerian
 Star of Bethlehem
-Paperwhite|paperwhites
+paperwhite narcissus|paperwhite|paperwhites
 Saffron|saffron crocus|saffron flower
 Vanilla orchid|vanilla
 Arum|lords and ladies|cuckoo pint
@@ -584,7 +583,7 @@ Owl's clover
 Mission bells
 Matilija poppy
 prairie coneflower|Mexican hat
-Indian blanket|firewheel flower
+firewheel|indian blanket|indian blanket flower
 Winecup|wine cup|poppy mallow
 Spiderwort|tradescantia
 Fire pink
@@ -648,7 +647,7 @@ Guzmania
 Medinilla
 Osmanthus|sweet olive|tea olive
 Wintersweet
-Witch hazel flower|witch hazel
+Witch hazel|witch hazel blossom
 Edgeworthia|paperbush
 Pieris|lily of the valley bush|andromeda
 Enkianthus
@@ -659,7 +658,7 @@ Escallonia
 Ceanothus|california lilac
 Choisya|mexican orange blossom
 Fremontia|flannel bush
-Lavatera
+tree mallow|lavatera
 Abutilon|flowering maple|chinese lantern flower
 Hardy hibiscus
 Ilima
@@ -694,3 +693,6 @@ lady's slipper orchids|Lady's slipper orchid
 devil in the bush|Nigella
 tenweeks stock|Stock
 amaranth|Love-lies-bleeding
+cowflock|Marsh marigold
+lobsterclaw|Heliconia
+fawnlily|Trout lily

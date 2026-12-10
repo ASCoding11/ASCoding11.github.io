@@ -497,7 +497,6 @@ Fan|electric fan|fans|ceiling fan|hand fan
 Glue|adhesive
 Paint|paints
 Dye|dyes|synthetic dye
-Pyramid|pyramids
 Lighthouse|lighthouses
 Anchor|anchors
 Rudder

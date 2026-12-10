@@ -113,7 +113,7 @@ ball lightning
 [add]
 # ---- more spellings for answers the list already has
 rain|rainy|raining|rainfall|rains|wet weather|rainy weather|rain shower|rain showers
-sunny|sun|the sun|sunny weather|bright|sunny day|sunny skies|sunny spells|sunny intervals
+sunny|hazy sunshine|bright spells|sunshine and showers|sun|the sun|sunny weather|bright|sunny day|sunny skies|sunny spells|sunny intervals
 snow|snowy|snowing|snowfall|snowy weather|heavy snow|heavy snowfall
 wind|winds|windy weather|blustery|blowy
 cloudy|cloud|cloudy weather|cloudy skies|grey skies|gray skies|cloud cover
@@ -121,13 +121,13 @@ storm|stormy|storms|stormy weather|tempest
 thunder|thunderclap|thundery|rolling thunder
 lightning|lightning bolt|lightning strike|forked lightning|sheet lightning|lightning storm|bolt of lightning
 hail|hailing|hailstones|hail stones|hailstone|hailstorm|hail storm|hailstorms
-fog|foggy|foggy weather|thick fog|dense fog|pea souper|pea soup fog
+fog|patchy fog|fog patches|foggy|foggy weather|thick fog|dense fog|pea souper|pea soup fog
 tornado|tornadoes|tornados|tornadic storm
 hurricane|hurricanes
-sleet|sleeting|wintry mix|wintry shower
+sleet|rain and snow|rain snow mix|sleeting|wintry mix|wintry shower
 drizzle|drizzling|drizzly|light drizzle|mizzle|spitting|light rain|sprinkle|sprinkling|sprinkles
 blizzard|blizzards|snowstorms|winter storm
-thunderstorm|thunderstorms|thunder and lightning|electrical storm|electric storm|thundershower
+thunderstorm|scattered thunderstorms|isolated thunderstorms|severe thunderstorm|thunderstorms|thunder and lightning|electrical storm|electric storm|thundershower
 rainbow|rainbows|double rainbow
 frost|frosty|ground frost|hard frost|air frost
 mist|misty|scotch mist
@@ -151,9 +151,9 @@ smog|smoggy
 gale|gales|gale force winds|gale force wind|windstorm|wind storm|high winds|strong winds
 gust|gusts|gusty|gust of wind|gusty winds
 downpour|heavy rain|heavy rainfall|hard rain|driving rain|lashing rain|pouring|pouring rain|cloudburst|deluge|torrential rain|torrential downpour|raining cats and dogs|bucketing|chucking it down
-shower|showers|showery|light shower|april showers|scattered showers|passing shower
+shower|isolated showers|hail shower|squally showers|showers|showery|light shower|april showers|scattered showers|passing shower
 partly cloudy|partly sunny|mostly cloudy|mostly sunny|partially cloudy|scattered clouds|broken clouds
-clear|clear skies|clear sky|fair|fine|fair weather|blue skies|blue sky|cloudless
+clear|clear spells|clear night|clear skies|clear sky|fair|fine|fair weather|blue skies|blue sky|cloudless
 muggy|muggy weather|clammy
 chilly|nippy|brisk|crisp|parky
 freezing|freezing cold|frigid|bitter|bitterly cold|bitter cold|arctic|sub zero|below zero|freezing temperatures
@@ -315,6 +315,8 @@ Green flash
 Glory
 Brocken spectre|brocken specter
 Sprite|red sprite|lightning sprite|sprites
+Fire weather|red flag conditions|red flag warning
+Freezing spray
 
 [drop]
 

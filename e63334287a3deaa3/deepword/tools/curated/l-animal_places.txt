@@ -121,6 +121,26 @@ red deer
 bear island
 grand cayman
 white bear lake
+monkey mia
+chicken
+sheepshead bay
+ramsgate
+cowes
+oxnard
+dauphin island
+squirrel hill
+possum kingdom
+pelican island
+penguin island
+elkhorn
+monkey forest
+lions head
+whale island
+heron island
+rattlesnake canyon
+tiger
+bison
+bear
 # Added answers that are common enough to be said.
 coral sea
 coral springs
@@ -162,7 +182,92 @@ gander
 
 [deep]
 # Hand-written answers that few players reach (90): creeks, coves and small towns.
-
+crane
+pony
+buffalo bayou
+otter creek
+hawk mountain
+falcon heights
+raven rock
+crow agency
+goose lake
+swan valley
+pelican rapids
+dove creek
+turkey creek
+turkey run
+cow bay
+bull shoals
+horse cave
+horsham
+mule creek
+deer lodge
+buffalo gap
+grizzly flats
+wolfville
+panther creek
+tigre
+tiger bay
+elephant butte
+rhino camp
+hippo valley
+lizard island
+turtle mountain
+frogmore
+toad suck
+trout creek
+bass lake
+cod bay
+herring cove
+sturgeon falls
+eel river
+shark river
+whale cove
+seal rock
+walrus island
+otter rock
+otterburn
+raccoon creek
+skunk river
+rabbit hash
+hare bay
+mouse river
+bee cave
+bee ridge
+butterfly valley
+spider lake
+scorpion bay
+crab orchard
+crab island
+lobster cove
+clam lake
+oyster creek
+pigeon point
+pigeon river
+sheep mountain
+goat rocks
+camels hump
+monkey river
+ape cave
+parrot cay
+owls head
+emu plains
+emu park
+kangaroo valley
+kangaroo point
+cockatoo island
+albatross island
+cougar
+carp
+badger
+wombat
+mustang
+wolverine
+rat islands
+reindeer lake
+bat cave
+mousehole
+boars head
 
 [add]
 # Countries and capitals with an animal in the name (in the language the name comes from).

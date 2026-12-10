@@ -657,6 +657,7 @@ chapeau
 woven hat
 # a sou'wester is one kind of rain hat, not the word for all of them
 sou'wester|rain hat
+sou'wester|rainhat
 # "side" alone is not the side cap
 garrison|side
 

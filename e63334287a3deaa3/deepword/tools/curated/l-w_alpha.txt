@@ -293,7 +293,6 @@ em|ems
 abs|ab
 aal|aals
 aa|aas
-abo|abos
 adeem|adeems
 agio|agios
 ai|ais
@@ -323,7 +322,6 @@ ell|ells
 fillo|fillos
 filo|filos
 ghi|ghis
-gip|gips
 goo|goos
 hillo|hillos
 hin|hins
@@ -337,6 +335,8 @@ or|ors
 [drop]
 # an old spelling of a word for Roma people that many find offensive
 gipsy
+# a slur for Aboriginal Australians
+abo
 
 [show]
 eggs|Egg

@@ -178,7 +178,7 @@ acacia|acacias|thorn tree|acacia thorn|acacia tree
 olive|olives
 fig|figs|fig tree
 lemon|lemons|lemon tree
-orange|oranges|sweet orange|orange tree
+orange|oranges|sweet orange|blood orange|navel orange|valencia orange|orange tree
 peach|peaches
 pear|pears|pear tree
 plum|plums
@@ -262,7 +262,6 @@ Yuzu|Yuzu tree
 Bergamot|bergamot orange|Bergamot tree
 Calamondin|calamansi|kalamansi|Calamondin tree
 Bitter orange|seville orange|sour orange|Bitter orange tree
-Blood orange|navel orange|valencia orange|Blood orange tree
 apricot|apricots
 nectarine|nectarines|nectarine tree
 Papaya|papayas|papaw|Papaya tree
@@ -344,7 +343,7 @@ oil palm|african oil palm tree|Oil palm tree
 betel palm|areca nut|betel nut|Betel palm tree
 Traveller's palm|travelers palm|travellers tree|ravenala|Traveller's palm tree
 Chinese windmill palm|Windmill palm tree
-Canary palm|canary date palm|pineapple palm|Canary palm tree
+Canary Island date palm|canary palm|canary date palm|pineapple palm|canary island date palm tree
 queen palm|Queen palm tree
 Bismarck palm|Bismarck palm tree
 Foxtail Palm|Foxtail palm tree
@@ -353,7 +352,7 @@ Cabbage Palmetto|sabal|Sabal palm tree
 Talipot palm|Talipot palm tree
 Cashapona|Walking palm tree
 Babassu|Babassu tree
-Buriti|Buriti tree
+Moriche Palm|buriti|moriche palm tree
 South American jelly palm|pindo palm|Jelly palm tree
 # ---- North America
 Water oak|Pin oak tree
@@ -375,7 +374,7 @@ Pacific dogwood|Pacific dogwood tree
 Kousa dogwood|japanese dogwood|chinese dogwood|Kousa dogwood tree
 White Cypress|Atlantic white cedar tree
 Lawson's Cypress|Port Orford cedar tree
-Alaska cedar|yellow cedar|alaska yellow cedar|Alaska cedar tree
+Nootka Cypress|alaska cedar|yellow cedar|alaska yellow cedar|nootka cypress tree
 Alpine Fir|Subalpine fir tree
 christmas tree|Noble fir tree
 Pacific madrone|madrona|arbutus|Madrone tree
@@ -410,7 +409,7 @@ Japanese snowbell|snowbell|Japanese snowbell tree
 Zelkova|Zelkova tree
 princess tree|Paulownia|kiri
 Texas ebony|Texas ebony tree
-Texas mountain laurel|mescal bean|Texas mountain laurel tree
+Texas mountain laurel|Texas mountain laurel tree
 Huisache|sweet acacia tree|Huisache tree
 Anacua|Anacua tree
 Retama|jerusalem thorn|Retama tree
@@ -419,7 +418,7 @@ Boojum|boojum tree|cirio
 ironwood|olneya
 Screwbean mesquite|Screwbean mesquite tree
 One-leaved Nut Pine|Singleleaf pinyon tree
-Digger pine|Digger pine tree
+Gray Pine|digger pine|foothill pine|gray pine tree
 Tanoak|Tanbark oak tree
 California redbud|Western redbud tree
 Blue elderberry|Blue elderberry tree
@@ -431,7 +430,7 @@ Black cottonwood|Black cottonwood tree
 plains cottonwood|Plains cottonwood tree
 linden|American basswood tree
 Cucumber Magnolia|cucumbertree
-Wild plum|Wild plum tree
+American plum|wild plum
 Goat Willow|sallow|goat willow tree
 golden willow|White willow tree
 Lombardy poplar|Lombardy poplar tree
@@ -443,11 +442,11 @@ Spindle|spindle tree
 Box|boxwood|box tree|common box
 Alder buckthorn|Alder buckthorn tree
 Common Laburnum|laburnum|golden chain|common laburnum tree
-Italian cypress|pencil cypress|Italian cypress tree
-Umbrella pine|parasol pine|Umbrella pine tree
+Mediterranean Cypress|italian cypress|pencil cypress|mediterranean cypress tree
+Stone Pine|umbrella pine|parasol pine|italian stone pine|stone pine tree
 Corsican pine|Corsican pine tree
 Austrian Pine|Austrian pine tree
-Mugo pine|mountain pine tree|dwarf mountain pine|Mugo pine tree
+Mountain Pine|mugo pine|dwarf mountain pine|mountain pine tree
 Arolla Pine|Swiss stone pine tree
 Sugi|Cryptomeria|Cryptomeria tree
 Dove tree|handkerchief tree|ghost tree|davidia
@@ -458,7 +457,7 @@ Star anise|star anise tree
 Agarwood|oud|aloeswood|eaglewood|agar tree|Agarwood tree
 Indian Mahogany|toon|red cedar toon|Indian mahogany tree
 Chinese toon|chinese mahogany|Chinese toon tree
-Chinese scholar tree|pagoda tree
+Japanese pagoda tree|chinese scholar tree|pagoda tree|sophora
 Chinese plum|plum blossom|mume|Ume tree
 Japanese zelkova|Keyaki tree
 # ---- tropics and the southern half of the world
@@ -469,15 +468,15 @@ Kadamba|kadam|burflower tree|Kadamba tree
 Arjuna|arjun tree|arjun|Arjuna tree
 Palash|flame of the forest|dhak|butea|Palash tree
 Semal|silk cotton tree|red silk cotton tree|bombax|cotton tree|Semal tree
-Gulmohar|flamboyant tree|delonix|Gulmohar tree
-Shisham|sheesham|sissoo|indian rosewood tree|Shisham tree
-Babul|babool|kikar|gum arabic tree|Babul tree
+Royal poinciana|gulmohar|flamboyant tree|delonix|royal poinciana tree
+rosewood|shisham|sheesham|sissoo|rosewood tree
+Babul|babool|kikar|Babul tree
 Khejri|shami|Khejri tree
 Orchid tree|bauhinia|kachnar|hong kong orchid tree|camel foot tree
 Cannonball tree|cannon ball tree
 Rain tree|monkeypod|monkey pod|saman|samanea
 Indian almond|tropical almond|badam tree|Sea almond tree
-Casuarina|she oak|sheoak|whistling pine|beefwood|Casuarina tree
+Australian pine|casuarina|she oak|sheoak|whistling pine|beefwood
 Screw pine|pandanus|pandan|hala|Screw pine tree
 Sea hibiscus|hau|beach hibiscus|Sea hibiscus tree
 Milo|portia tree|Milo tree
@@ -485,7 +484,7 @@ Kou|Kou tree
 'ohi'a|Ohia tree
 Camphor laurel|camphor|camphor laurel tree
 Ylang-ylang|cananga|Ylang ylang tree
-Plumeria|frangipani tree|Plumeria tree
+Frangipani|plumeria|frangipani tree
 Illawarra flame tree
 Bottle tree|kurrajong|queensland bottle tree
 Banksia|Banksia tree
@@ -523,7 +522,8 @@ Purpleheart|purple heart|amaranth wood|Purpleheart tree
 Jatoba|brazilian cherry|Jatoba tree
 Cocobolo|Cocobolo tree
 Bubinga|Bubinga tree
-Padauk|padouk|narra|Padauk tree
+Padauk|padouk|Padauk tree
+Narra|angsana|amboyna|Narra tree
 Iroko|african teak|Iroko tree
 Obeche|Obeche tree
 Okoume|gaboon|Okoume tree
@@ -558,23 +558,22 @@ Cape chestnut|Cape chestnut tree
 Silver tree
 Pepper tree|peppercorn tree|peruvian pepper|california pepper tree|schinus molle
 Brazilian pepper|christmasberry tree|Brazilian pepper tree
-Floss silk tree|palo borracho|ceiba speciosa
+Silk floss tree|floss silk tree|palo borracho|ceiba speciosa
 Canary Islands dragon tree|drago|dracaena draco
 Lignum vitae|guaiacum|guayacan|ironwood of the caribbean|lignum vitae tree
 Divi divi|Divi divi tree
 Upas|upas tree
 Rudraksha|Rudraksha tree
 Indian beech|pongamia|karanja|Indian beech tree
-Saptaparni|blackboard tree|devils tree|alstonia|scholar tree alstonia|Saptaparni tree
-Jarul|Jarul tree
+Saptaparni|blackboard tree|devils tree|alstonia|Saptaparni tree
+Jarul|queens crape myrtle|banaba|Jarul tree
 Kusum|Kusum tree
 Tembusu|Tembusu tree
-Angsana|Angsana tree
 Dipterocarp|Dipterocarp tree
 Ironwood of Borneo|belian|ulin|Ironwood of Borneo tree
 Molave|Molave tree
 mabolo|kamagong|velvet apple|mabolo tree
-Talisay|Talisay tree
+Indian almond|talisay|indian almond tree
 Acacia mangium|Acacia mangium tree
 Paper mulberry|Paper mulberry tree
 White lead tree|leucaena|lead tree|ipil ipil

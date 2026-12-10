@@ -108,7 +108,7 @@ taaffeite
 # ---- more spellings for answers the list already has
 diamond|diamonds|white diamond|rough diamond|brilliant
 ruby|rubies|pigeon blood ruby|burmese ruby|rubie
-emerald|emeralds|green emerald
+emerald|emeralds|green emerald|zambian emerald
 sapphire|sapphires|blue sapphire|ceylon sapphire|kashmir sapphire
 pearl|pearls|akoya pearl|south sea pearl|natural pearl|seed pearl
 amethyst|amethysts|purple amethyst
@@ -374,6 +374,103 @@ Goldstone|aventurine glass
 Synthetic ruby|lab ruby|lab created ruby
 Synthetic sapphire|lab sapphire|lab created sapphire
 Strontium titanate|fabulite
+# ---- more varieties and trade names
+Parti sapphire|teal sapphire|bicolour sapphire|bi colour sapphire
+Trapiche ruby|trapiche sapphire
+Mutton fat jade|white jade|hetian jade
+Olmec blue jade|blue jade|guatemalan jade
+Chloromelanite|black jade
+Hydrogrossular|transvaal jade|hydrogrossular garnet
+Williamsite
+Harlequin opal
+Yowah nut|yowah opal
+Opalized wood|opalised wood|opalized fossil|wood opal
+Peanut wood
+Dinosaur bone|gembone|agatized dinosaur bone|fossilized dinosaur bone|dino bone
+Ammonite|ammonite fossil
+Meteorite|gibeon meteorite|pallasite
+Melo pearl
+Abalone pearl
+Biwa pearl
+Golden pearl|golden south sea pearl|gold pearl
+Blue amber|dominican amber
+Burmite|burmese amber
+Bog oak
+Tagua nut|vegetable ivory
+Blue coral
+Operculum|shiva eye|cats eye shell
+Sheen obsidian|gold sheen obsidian|silver sheen obsidian
+Fire obsidian
+Mint garnet|merelani mint garnet
+Topazolite
+Rainbow garnet|iridescent andradite
+Liddicoatite
+Achroite|colourless tourmaline|colorless tourmaline
+Canary tourmaline
+Ceylonite|pleonaste
+Girasol|girasol quartz
+Lodolite|garden quartz
+Spirit quartz|cactus quartz
+Hematoid quartz|fire quartz|harlequin quartz
+Iris quartz|rainbow quartz
+Lemurian quartz|lemurian seed crystal
+Aura quartz|aqua aura|angel aura quartz
+Laguna agate
+Plume agate
+Iris agate
+Eye agate
+Tree agate
+Snakeskin agate
+Bruneau jasper
+Morrisonite
+Imperial jasper
+Polychrome jasper
+Yellow jasper
+Dragon blood jasper|dragon s blood jasper|dragon stone
+Fancy jasper
+Kiwi jasper|sesame jasper
+Picasso jasper|picasso marble
+Rainforest jasper|rainforest rhyolite|rhyolite
+Tiger iron
+Ellensburg Blue|ellensburg blue agate
+Sonora sunrise|sonora sunset
+White buffalo|white buffalo turquoise|white buffalo stone
+K2 stone|k2 jasper|k2 granite
+Septarian|septarian nodule
+Tiffany stone|bertrandite|opal fluorite
+Ruby in fuchsite
+Fuchsite
+Mariposite
+Astrophyllite
+Arfvedsonite
+Larvikite|blue pearl granite
+Bronzite
+Hypersthene
+Violane
+Pyroxmangite
+Cancrinite
+Cerussite
+Cobaltocalcite|cobalto calcite|pink cobalt calcite
+Gahnite
+Gaspeite
+Hambergite
+Magnesite|lemon chrysoprase|citron chrysoprase
+Oligoclase
+Bytownite
+Peristerite
+Sanidine
+Microcline
+Phosphophyllite
+Purpurite
+Sapphirine
+Shattuckite
+Stichtite
+Thomsonite
+Ulexite|tv stone|television stone
+Willemite
+Zincite
+Ajoite
+Chrome chalcedony|mtorolite
 
 [drop]
 # A way of cutting a stone, not a stone.

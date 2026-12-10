@@ -24,7 +24,6 @@ angelfish
 african elephant
 arctic wolf
 anglerfish
-asian elephant
 anchovy
 arctic hare
 african lion
@@ -35,18 +34,16 @@ adder
 aphid
 asp
 akita
-american bulldog
 alaskan malamute
 african grey
---- 30
-# Past here an answer scores 70: animals most people could name for this letter, but few say first.
 amur leopard
 american robin
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
 arctic tern
 abalone
 anole
 anemone
-ass
 apatosaurus
 allosaurus
 ankylosaurus
@@ -56,7 +53,6 @@ african penguin
 adelie penguin
 american bison
 angora rabbit
-appaloosa
 afghan hound
 abyssinian
 airedale
@@ -78,18 +74,15 @@ alligator gar
 archerfish
 armyworm
 assassin bug
-african buffalo
 american black bear
 arabian camel
 australian shepherd
 arctic seal
 african bullfrog
-agouti
 
 [lure]
-# The clever A picks beside axolotl and aardvark: the lemur with the long finger and the painted dog.
-aye aye
-african wild dog
+# Aye-aye and African wild dog are on the list file's said list, past place 30, and so is the agouti:
+# they score 70 here.
 
 [gem]
 # Real, findable and a small joy to think of: the termite-eating hyena, the screw-horned desert antelope, the giant

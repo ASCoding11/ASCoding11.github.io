@@ -19,14 +19,11 @@ dalmatian
 --- 10
 dachshund
 doberman
-duckling
 dodo
 dung beetle
-doe
 dormouse
 damselfly
 drake
-dugong
 dory
 dromedary
 daddy long legs
@@ -37,11 +34,11 @@ dairy cow
 dall sheep
 death adder
 diplodocus
---- 30
-# Past here an answer scores 70: animals most people could name for this letter, but few say first.
 dilophosaurus
 dunnock
 dipper
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
 dace
 damselfish
 dorado
@@ -57,7 +54,6 @@ dab
 dire wolf
 deer mouse
 desert fox
-dwarf rabbit
 domestic cat
 dunlin
 diamond python
@@ -68,9 +64,8 @@ dusky shark
 dungeness crab
 
 [lure]
-# The clever D picks: the tiny antelope everyone likes to say, the Ice Age wolf, and the long-necked dinosaur.
-dik dik
-dire wolf
+# Dik-dik is on the list file's said list (70). The other clever D pick is the sea cow.
+dugong
 
 [gem]
 # The whistling wild dog of Asia, the octopus with ear-like fins, the small forest antelope, the mouse-sized

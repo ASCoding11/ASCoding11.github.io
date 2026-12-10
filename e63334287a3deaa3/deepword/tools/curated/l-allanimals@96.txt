@@ -1,22 +1,51 @@
 prompt: 96 | Name an animal that starts with O
-# List "allanimals", filter ^o. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^o. A line must pass the filter as it is written ("orca", "oxen"). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Owl and octopus, then the ostrich and the otter. Okapi is the list's lure, but under O it is one of the
+# first clever picks, so it is ranked here in the 30-point places.
+owl
+octopus
+ostrich
+--- 3
+otter
+orangutan
+orca
+ox
+opossum
+oyster
+okapi
+--- 10
+ocelot
+osprey
+oriole
+oryx
+orb weaver
+oystercatcher
+old english sheepdog
+olive baboon
+ocean sunfish
+orange roughy
+ovenbird
+oscar
+olive ridley
+ornate box turtle
+oriental fire bellied toad
+orchid mantis
+oyster toadfish
+olive python
+oriental rat snake
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The blind white cave salamander, the bird that rides on buffalo, the cave bird that finds its way by echo,
+# the ribbon-like "sea serpent" fish, the wild ass of Asia, the round moonfish, the small African antelope and
+# the raccoon cousin nobody had named until 2013.
+olm
+oxpecker
+oilbird
+oarfish
+onager
+opah
+oribi
+olinguito

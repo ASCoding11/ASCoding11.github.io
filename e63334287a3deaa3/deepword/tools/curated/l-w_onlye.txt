@@ -1,0 +1,234 @@
+list: w_onlye
+# Curated answers for the list "w_onlye" (bank file l-w_onlye.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   709 | Name a word whose only vowel is E, used three times or more
+# The list is worked out from the word list by rule (three or more Es and no A, I, O or U), so it is complete: this
+# file ranks it, names the lures and the gems, and adds the best-known names that fit. Every add was checked.
+# Then: node tools/curate.js check w_onlye
+
+[said]
+# What people actually say, most said first: ELEVEN and CHEESE, then the everyday -EE- words.
+eleven
+cheese
+between
+--- 3
+remember
+seventeen
+sneeze
+freeze
+sentence
+degree
+breeze
+--- 10
+excellent
+everywhere
+element
+geese
+beetle
+needle
+referee
+weekend
+sleeve
+emergency
+extreme
+evergreen
+needed
+seemed
+deeper
+keeper
+teepee
+freezer
+whenever
+themselves
+--- 30
+# Past here an answer scores 70: ordinary words that come later.
+elsewhere
+extremely
+expected
+entered
+selected
+presented
+represent
+reference
+preserve
+reserve
+reverse
+severe
+settlement
+presence
+expense
+defense
+cemetery
+dependent
+sweetness
+messenger
+semester
+revenge
+steeple
+sweeter
+sleepless
+speechless
+feeble
+fleece
+serene
+esteem
+delete
+deleted
+referred
+excellence
+eleventh
+seventeenth
+newsletter
+bestseller
+jewellery
+tenderness
+greenery
+wheeze
+peppered
+peeled
+cheered
+greeted
+elected
+expressed
+extended
+wherever
+deserve
+emerge
+exceed
+resemble
+renewed
+pretended
+perfected
+refreshment
+detergent
+jeweler
+sweetener
+seedless
+sleeveless
+sweetest
+greener
+levee
+entree
+melee
+emcee
+geezer
+kleenex
+greece
+# The plurals of words ranked above: a different answer in the word list, and no deeper than the word itself.
+cheeses
+remembers
+sneezes
+freezes
+sentences
+degrees
+elements
+beetles
+needles
+referees
+weekends
+sleeves
+extremes
+keepers
+represents
+references
+preserves
+reserves
+reverses
+settlements
+expenses
+defenses
+dependents
+messengers
+semesters
+newsletters
+deserves
+emerges
+exceeds
+resembles
+refreshments
+detergents
+
+[lure]
+# The "clever" picks lots of people reach for: the long ones and the famous names.
+nevertheless
+beekeeper
+effervescence
+tennessee
+everest
+mercedes
+
+[gem]
+# Real, findable, and a small joy to think of.
+bejeweled
+tweezers
+shepherdess
+belvedere
+elevenses
+effervescent
+letterpress
+sheepherders
+
+[deep]
+
+[add]
+# ---- other spellings of words the list has
+bejeweled|be jeweled
+jeweler|jewelers
+# ---- the record holder (sixteen letters, one vowel letter used three times)
+Strengthlessness|strengthlessness
+# ---- well-known names
+Tennessee|tennessee
+Greece|greece
+Everest|everest
+Mercedes|mercedes|mercedes benz
+Seychelles|seychelles
+Entebbe|entebbe
+Kleenex|kleenex
+Febreze|febreze
+Reese's|reeses
+Ebenezer|ebenezer
+Jeeves|jeeves
+Eevee|eevee
+Renee|renee
+DeGeneres|degeneres
+# ---- forms the bank left out: build.js folded each into its plural or singular twin, which a word prompt (exact
+# spelling only) then never accepts. Worked out with the game's own rule code. Each is a spelling of its twin.
+levees|levee
+preservers|preserver
+creepers|creeper
+settees|settee
+newsreels|newsreel
+eyelets|eyelet
+exegete|exegetes
+terpenes|terpene
+respecters|respecter
+tweeters|tweeter
+speeders|speeder
+reversers|reverser
+reemerges|reemerge|remerge
+expellers|expeller
+excrete|excretes
+berserkers|berserker
+emergence|emergences
+speedsters|speedster
+hempseeds|hempseed
+sheepherders|sheepherder
+repellers|repeller
+steerers|steerer
+peeves|peeve
+steepens|steepen
+strengtheners|strengthener
+tweezers|tweezer
+sneezers|sneezer
+cheerers|cheerer
+greenskeepers|greenskeeper
+sneerers|sneerer
+screechers|screecher
+resetters|resetter
+creese|creeses
+# ---- end of the folded forms
+
+[drop]
+
+[show]
+sheepherders|Sheepherder

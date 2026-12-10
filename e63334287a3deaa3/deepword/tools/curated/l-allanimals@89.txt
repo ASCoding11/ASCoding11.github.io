@@ -59,8 +59,6 @@ corn snake
 caiman
 capuchin
 cicada
-cattle
-cockerel
 clydesdale
 chow chow
 cane toad
@@ -69,7 +67,6 @@ coral snake
 crested gecko
 chinstrap penguin
 conch
-crawfish
 camel spider
 crane fly
 carpenter ant
@@ -80,7 +77,6 @@ chamois
 colobus monkey
 coonhound
 cane corso
-calico cat
 curlew
 coot
 chaffinch
@@ -90,14 +86,10 @@ cave bear
 common dolphin
 cabbage white
 coypu
-cougar cub
 
 [lure]
-# The clever C picks: the cat with the ear tufts, the bird that can kick, the cat with the cloud pattern and
-# the long-nosed raccoon cousin.
-caracal
-cassowary
-clouded leopard
+# Caracal, cassowary and clouded leopard are on the list file's said list (70). One more clever C pick: the
+# long-nosed raccoon cousin.
 coati
 
 [gem]

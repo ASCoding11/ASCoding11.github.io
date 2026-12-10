@@ -237,7 +237,7 @@ Brine pool|brine lake
 Sargassum|sargasso sea|sargassum mat|floating seaweed
 Oyster reef|oyster bed|mussel bed|shellfish reef
 Cold water coral reef|deep sea coral|deep water coral
-Shipwreck|wreck|artificial reef
+Shipwreck|wreck|artificial reef|oil rig|offshore platform|sunken ship
 Harbour|harbor|dock|pier|marina|jetty
 Bay|bays|cove|inlet|sound
 Upwelling zone|upwelling
@@ -327,6 +327,71 @@ Bromeliad pool|phytotelma|bromeliad|pitcher plant
 Host|another animal|inside another animal|the human body|human gut|gut
 Sky|air|the air|atmosphere|aerial
 Rock|rocks|bare rock|rocky outcrop|outcrop|boulders
+# ---- more land habitats
+Subalpine forest|subalpine zone|subalpine
+Krummholz|elfin wood
+Dipterocarp forest
+Heath forest|kerangas
+Pine savanna|longleaf pine savanna|pine flatwoods|flatwoods
+Oak savanna
+Aspen parkland
+Acacia savanna|acacia woodland|thorn savanna
+Spinifex grassland|hummock grassland|spinifex
+Puszta
+Fog desert
+Coastal desert
+Rain shadow desert
+Dry valleys|antarctic dry valleys|mcmurdo dry valleys
+Tepui|tepuis|table mountain
+Inselberg|kopje|koppie|monadnock
+Sky island|sky islands
+Nival zone|snow zone|snow line
+Snow|snowpack|snowbed|snow bank
+Ice cave|glacier cave
+Cryoconite hole
+Wadi|arroyo|dry riverbed|dry wash|dry river bed
+Waterhole|watering hole|water hole
+Wet meadow|marsh meadow
+Fallow field|set aside|stubble field
+Railway embankment|railway line|railway cutting|railroad tracks
+Bridge|under a bridge
+Church tower|belfry|bell tower
+Mine|abandoned mine|mine shaft|old mine
+Greenhouse|glasshouse|conservatory
+Aquarium|fish tank|tank|terrarium|vivarium
+Zoo|zoo enclosure|enclosure|wildlife park|safari park
+# ---- more freshwater and sea habitats
+Blackwater river|blackwater stream
+Braided river|gravel bar|river shingle|shingle bank
+Soda lake|alkaline lake
+Salt lake|saline lake|inland sea
+Prairie pothole|pothole|pothole wetland
+Kettle lake|kettle pond|kettle hole
+Dew pond|millpond|mill pond|farm pond|village pond
+Seep|seepage|spring seep|flush
+Anchialine pool
+Sandy seabed|sand flat|sandflat|sandbank|sandbar|sand bank
+Rocky reef|rock reef|reef rock
+Splash zone|spray zone|supralittoral
+Sponge reef|glass sponge reef|sponge ground
+Maerl bed|maerl
+Ocean gyre|gyre
+Sea surface|neuston|surface film|water surface|pond surface
+Water column|midwater
+Arctic Ocean|polar seas|polar sea
+Southern Ocean|antarctic ocean
+Continental slope
+Submarine canyon|underwater canyon
+Mid ocean ridge|ocean ridge
+Driftwood|floating log
+# ---- more small homes within a habitat
+Moss|moss cushion|mosses|lichen
+Flower|flowers|flower head|blossom
+Leaf|leaves|underside of a leaf|under a leaf
+Carcass|carrion|dead animal
+Skin|fur|feathers|hair|scalp
+Shell|empty shell|snail shell|seashell
+Sea anemone|anemone
 
 [drop]
 

@@ -2,29 +2,65 @@ list: ~471
 # Curated answers for the list "~471" (bank file p471.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   471 | Name a square number from 1 to 400
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ~471 prints them).
+# A closed set: 1 x 1 to 20 x 20, twenty numbers, all here. Nothing to add but spellings: the numbers in words, and
+# written as a square ("12 squared", "12x12", "12^2", which reads as "12 2"). It is a small set: only the squares
+# of 14 and 16 to 19 are honestly rarely said, so exactly five answers score 90 and three of them are the gems.
 # Then: node tools/curate.js check ~471
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: the times-table squares, then the round ones, then 11, 12, 13 and 15 squared.
+4
+9
+16
+--- 3
+25
+100
+1
+36
+49
+64
+81
+--- 10
+144
+121
+400
+169
+225
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The squares past the times tables that few people know by heart: 17, 18 and 19 squared.
+289
+324
+361
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Not named above, so they score 90: 196 and 256 (weight 2, deep without a line).
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- spellings only
+1|one|1 squared|one squared|1 2|1x1|1 x 1|1 times 1|1 by 1|1 to the power of 2|square of 1
+4|four|2 squared|two squared|2 2|2x2|2 x 2|2 times 2|2 by 2|2 to the power of 2|square of 2
+9|nine|3 squared|three squared|3 2|3x3|3 x 3|3 times 3|3 by 3|3 to the power of 2|square of 3
+16|sixteen|4 squared|four squared|4 2|4x4|4 x 4|4 times 4|4 by 4|4 to the power of 2|square of 4
+25|twenty five|5 squared|five squared|5 2|5x5|5 x 5|5 times 5|5 by 5|5 to the power of 2|square of 5
+36|thirty six|6 squared|six squared|6 2|6x6|6 x 6|6 times 6|6 by 6|6 to the power of 2|square of 6
+49|forty nine|7 squared|seven squared|7 2|7x7|7 x 7|7 times 7|7 by 7|7 to the power of 2|square of 7
+64|sixty four|8 squared|eight squared|8 2|8x8|8 x 8|8 times 8|8 by 8|8 to the power of 2|square of 8
+81|eighty one|9 squared|nine squared|9 2|9x9|9 x 9|9 times 9|9 by 9|9 to the power of 2|square of 9
+100|one hundred|10 squared|ten squared|10 2|10x10|10 x 10|10 times 10|10 by 10|10 to the power of 2|square of 10
+121|one hundred twenty one|one hundred and twenty one|11 squared|eleven squared|11 2|11x11|11 x 11|11 times 11|11 by 11|11 to the power of 2|square of 11
+144|one hundred forty four|one hundred and forty four|12 squared|twelve squared|12 2|12x12|12 x 12|12 times 12|12 by 12|12 to the power of 2|square of 12
+169|one hundred sixty nine|one hundred and sixty nine|13 squared|thirteen squared|13 2|13x13|13 x 13|13 times 13|13 by 13|13 to the power of 2|square of 13
+196|one hundred ninety six|one hundred and ninety six|14 squared|fourteen squared|14 2|14x14|14 x 14|14 times 14|14 by 14|14 to the power of 2|square of 14
+225|two hundred twenty five|two hundred and twenty five|15 squared|fifteen squared|15 2|15x15|15 x 15|15 times 15|15 by 15|15 to the power of 2|square of 15
+256|two hundred fifty six|two hundred and fifty six|16 squared|sixteen squared|16 2|16x16|16 x 16|16 times 16|16 by 16|16 to the power of 2|square of 16
+289|two hundred eighty nine|two hundred and eighty nine|17 squared|seventeen squared|17 2|17x17|17 x 17|17 times 17|17 by 17|17 to the power of 2|square of 17
+324|three hundred twenty four|three hundred and twenty four|18 squared|eighteen squared|18 2|18x18|18 x 18|18 times 18|18 by 18|18 to the power of 2|square of 18
+361|three hundred sixty one|three hundred and sixty one|19 squared|nineteen squared|19 2|19x19|19 x 19|19 times 19|19 by 19|19 to the power of 2|square of 19
+400|four hundred|20 squared|twenty squared|20 2|20x20|20 x 20|20 times 20|20 by 20|20 to the power of 2|square of 20
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

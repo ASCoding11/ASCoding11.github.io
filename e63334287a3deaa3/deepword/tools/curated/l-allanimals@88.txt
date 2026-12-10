@@ -14,10 +14,9 @@ butterfly
 bunny
 bull
 beaver
-buffalo
 baboon
---- 10
 bison
+--- 10
 bald eagle
 bobcat
 blue whale
@@ -37,9 +36,9 @@ bluebird
 black widow
 budgie
 bearded dragon
+bengal tiger
 --- 30
 # Past here an answer scores 70: animals most people could name for this letter, but few say first.
-bengal tiger
 black panther
 beluga
 bonobo
@@ -68,7 +67,6 @@ betta
 bream
 bluegill
 black swan
-budgerigar
 burmese python
 bull shark
 basking shark
@@ -87,7 +85,6 @@ bird of paradise
 bantam
 billy goat
 brumby
-burro
 bullock
 blue tongued skink
 black rhino
@@ -98,23 +95,15 @@ bluebottle
 blue tit
 brown trout
 bichon frise
-border terrier
 british shorthair
 brown snake
 booby
 banded mongoose
 bush pig
 blue heeler
-black bird
 
 [lure]
-# The clever B picks: the sad-faced fish of the deep, the bird with the bright feet, the big-eyed night primate,
-# the rabbit-eared marsupial and the lizard that runs on water.
-blobfish
-blue footed booby
-bush baby
-bilby
-basilisk
+# Blobfish, bush baby, bilby, basilisk and the blue-footed booby are on the list file's said list (70).
 
 [gem]
 # The bearcat that smells of popcorn, the pig with tusks through its snout, the striped forest antelope, the tiny

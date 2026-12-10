@@ -1,22 +1,62 @@
 prompt: 93 | Name an animal that starts with K
-# List "allanimals", filter ^k. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^k. A line must pass the filter as it is written ("kitten", "killer whale", "komodo"). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Kangaroo and koala are almost the whole answer. After them the kitten, the king cobra and the komodo dragon.
+# Kiwi and kookaburra are what a class reaches for next, so they sit in the 30-point places.
+kangaroo
+koala
+kitten
+--- 3
+king cobra
+komodo dragon
+kiwi
+killer whale
+kookaburra
+kingfisher
+krill
+--- 10
+kid
+king penguin
+koi
+kestrel
+king crab
+kite
+katydid
+kudu
+kangaroo rat
+kingsnake
+kelpie
+kodiak bear
+kinkajou
+kit fox
+king vulture
+killdeer
+kittiwake
+kingfish
+keel billed toucan
+kissing bug
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
+killifish
+komondor
+knot
+king cheetah
+kelp gull
+king salmon
+kangaroo mouse
+kowari
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The flightless night parrot, the clever mountain parrot, the antelope that stands on the tips of its hooves,
+# the grey bird of New Caledonia, the banded venomous snake, the smallest cat of the Americas, the lost forest ox
+# of Cambodia and the wild ass of Tibet.
+kakapo
+kea
+klipspringer
+kagu
+krait
+kodkod
+kouprey
+kiang

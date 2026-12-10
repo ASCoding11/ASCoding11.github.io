@@ -1,22 +1,93 @@
 prompt: 97 | Name an animal that starts with P
-# List "allanimals", filter ^p. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^p. A line must pass the filter as it is written ("puppy", "puma", "possum"). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Pig, penguin and parrot, then the panda, the polar bear and the puppy. Peacock is one of the first ten
+# things said, and platypus (the list's lure) is ranked here because under P nearly everyone thinks of it.
+pig
+penguin
+parrot
+--- 3
+panda
+polar bear
+puppy
+panther
+pigeon
+peacock
+pony
+--- 10
+platypus
+python
+porcupine
+puma
+pelican
+piranha
+puffin
+poodle
+pug
+praying mantis
+pufferfish
+possum
+prairie dog
+pheasant
+piglet
+parakeet
+porpoise
+pike
+perch
+pit bull
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
+partridge
+peregrine falcon
+pomeranian
+pointer
+pekingese
+persian cat
+plaice
+prawn
+pollock
+pilchard
+plover
+pipit
+petrel
+pterodactyl
+plesiosaur
+pilot whale
+proboscis monkey
+pygmy hippo
+pika
+pine marten
+pond skater
+pill bug
+painted turtle
+pit viper
+puff adder
+portuguese man o war
+periwinkle
+plankton
+polecat
+peahen
+patas monkey
+pygmy goat
+painted lady
+peacock butterfly
+pipefish
+parrotfish
+pacific salmon
+pied wagtail
+pygmy marmoset
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The night bird that pretends to be a branch, the smallest deer, the armadillo that fits in a hand, the
+# dancing spider, the small scrub wallaby, the wild pig of the Americas, the grouse that turns white, and the
+# fastest land animal of North America.
+potoo
+pudu
+pink fairy armadillo
+peacock spider
+pademelon
+peccary
+ptarmigan
+pronghorn

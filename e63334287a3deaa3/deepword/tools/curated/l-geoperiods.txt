@@ -2,7 +2,7 @@ list: geoperiods
 # Curated answers for the list "geoperiods" (bank file l-geoperiods.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   453 | Name a geological period or an "age" of prehistory
-# A near-closed set, completed here: every eon, era, period and epoch of the geological time scale and all 102 of its
+# A near-closed set, completed here: every eon, era, period and epoch of the geological time scale and all of its
 # ages (stages), as on the International Chronostratigraphic Chart of 2026/06 (checked December 2026: no unit has been
 # renamed since the Chibanian in 2020, and the Anthropocene is still informal), the old informal names (Tertiary,
 # Precambrian, Lias), the ice-age stages, the periods of the Moon and Mars the data brought, and the "ages" of
@@ -231,15 +231,15 @@ Darriwilian
 Dapingian
 Floian
 Tremadocian
-Cambrian Stage 10|stage 10
+Cambrian Stage 10
 Jiangshanian
 Paibian
 Guzhangian
 Drumian
 Wuliuan
-Cambrian Stage 4|stage 4
-Cambrian Stage 3|stage 3
-Cambrian Stage 2|stage 2
+Cambrian Stage 4
+Cambrian Stage 3
+Cambrian Stage 2
 Fortunian
 # ---- ice-age stages and other informal spans of time
 Last Glacial Period|last glacial maximum|last glaciation|last glacial|lgm

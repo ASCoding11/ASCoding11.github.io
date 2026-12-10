@@ -121,7 +121,6 @@ enchilada casserole
 baked beans
 red beans and rice
 mole
-shakshuka
 kugel
 scalloped potatoes
 mac and cheese
@@ -138,7 +137,6 @@ short ribs
 corned beef and cabbage
 chicken tetrazzini
 eggplant parmesan
-hot pot korean
 picadillo
 pollo guisado
 
@@ -230,12 +228,12 @@ bigos|polish hunter's stew|hunter stew|polish bigos|bigos mysliwski
 mulligatawny|mulligatawny soup|mulligatawney|mulligatawny stew
 minestrone|minestrone soup|minestra
 dumpling stew|beef stew and dumplings|beef and dumplings|stew with dumplings|stew & dumplings|suet dumpling stew
-vegetable stew|veggie stew|vegetarian stew|lentil casserole|root vegetable stew|vegan stew|mixed bean stew|three bean stew|butter bean stew|white bean stew|chickpea stew|garbanzo stew|mushroom stew|potato stew|cabbage stew|ragu di verdure|winter vegetable stew|lentil and vegetable stew
+vegetable stew|veggie stew|vegetarian stew|lentil casserole|root vegetable stew|vegan stew|mixed bean stew|three bean stew|butter bean stew|white bean stew|chickpea stew|garbanzo stew|mushroom stew|potato stew|cabbage stew|winter vegetable stew|lentil and vegetable stew
 fish stew|seafood stews|fisherman's stew|fishermans stew|shellfish stew|mussel stew|cod stew|salmon stew|prawn stew
 ragu|bolognese sauce|ragu alla bolognese|spaghetti bolognese|ragu bolognese|meat sauce|ragu napoletano|sunday gravy|sunday sauce|wild boar ragu|beef ragu|lamb ragu
 dhansak|chicken dhansak|lamb dhansak|dhansak curry|dhanshak
 pasanda|chicken pasanda|lamb pasanda|pasanda curry
-saag|saag gosht|saag chicken|palak|chicken saag|sarson da saag|palak gosht|lamb saag|spinach curry|saag curry|palak chicken
+saag|saag gosht|saag chicken|palak|chicken saag|palak gosht|lamb saag|spinach curry|saag curry|palak chicken
 pot au feu|pot-au-feu|potaufeu
 blanquette de veau|veal blanquette|blanquette de poulet|veal stew|white veal stew
 daube|daube provencale|daube de boeuf|boeuf en daube|provencal beef stew
@@ -243,7 +241,7 @@ navarin|navarin of lamb|navarin d'agneau|navarin printanier|french lamb stew
 scouse|blind scouse|liverpool scouse
 cawl|welsh cawl|cawl cennin|lamb cawl
 stovies|stovie|scottish stovies
-hash|hash browns casserole style hash|red flannel hash|pytt i panna|pyttipanna|biksemad|roast beef hash|pyttipannu
+hash|red flannel hash|pytt i panna|pyttipanna|biksemad|roast beef hash|pyttipannu
 mince and tatties|savoury mince|mince and potatoes|mince and dumplings|mince stew|minced beef and onions|mince n tatties
 brunswick stew|brunswick|georgia brunswick stew|virginia brunswick stew
 burgoo|kentucky burgoo|burgoo stew
@@ -282,7 +280,7 @@ mansaf|jordanian mansaf
 harira|moroccan harira|harira soup
 misir wat|misir wot|mesir wat|ethiopian lentil stew|misir wet|red lentil wat
 tibs|siga tibs|derek tibs|awaze tibs|shekla tibs
-okra soup|okra stew west african|ila alasepo|okro stew|okra and fish stew|lady finger stew
+okra soup|okra stew west african|ila alasepo|okro stew|okra and fish stew
 pepper soup|nigerian pepper soup|goat meat pepper soup|catfish pepper soup|peppersoup
 efo riro|efo|efo riro stew|nigerian spinach stew
 ogbono|ogbono stew|draw soup|apon
@@ -309,7 +307,7 @@ mechado|beef mechado|mechadong baka
 nilaga|nilagang baka|nilagang baboy|beef nilaga|bulalo|nilagang manok
 dinuguan|dinuguan stew|pork blood stew|dinardaraan
 bo kho|bò kho|vietnamese beef stew|bo kho stew
-thit kho|thit kho tau|thit kho trung|caramelized pork and eggs|thịt kho|thit heo kho|ca kho to|ca kho|caramel fish clay pot|kho
+thit kho|thit kho tau|thit kho trung|caramelized pork and eggs|thịt kho|thit heo kho|ca kho to|ca kho|caramel fish clay pot
 sundubu jjigae|soondubu|soondubu jjigae|sundubu chigae|soon tofu|soon dubu|tofu stew|korean tofu stew|soft tofu soup|sundubu jigae|soontofu
 doenjang jjigae|doenjang chigae|dwenjang jjigae|doenjang stew|korean soybean stew|doenjang jigae|soybean paste soup|cheonggukjang|cheonggukjang jjigae
 budae jjigae|budae chigae|budaejjigae|korean army stew|army soup|budae jigae|budae jjigae stew
@@ -319,7 +317,7 @@ gamjatang|gamja tang|pork bone soup|korean pork bone stew|pork neck bone soup|ga
 shabu shabu|shabu-shabu|shabushabu|japanese hot pot|shabu
 oden|oden stew|japanese oden|odeng tang
 chanko nabe|chanko|sumo stew|nabemono|chankonabe stew|yosenabe|yose nabe|mizutaki|kimchi nabe|nabe hot pot
-sichuan hot pot|hot pot chinese|chinese hot pot|szechuan hot pot|chongqing hot pot|mala hot pot|hotpot chinese|steamboat|haidilao|mongolian hot pot|lamb hot pot|malatang|ma la tang|lau|lẩu|fire pot|mala hotpot|thai hot pot|suki|thai suki|mookata
+sichuan hot pot|hot pot chinese|chinese hot pot|szechuan hot pot|chongqing hot pot|mala hot pot|hotpot chinese|steamboat|mongolian hot pot|lamb hot pot|malatang|ma la tang|lau|lẩu|fire pot|mala hotpot|thai hot pot|suki|thai suki
 red braised pork|hong shao rou|hongshao rou|red cooked pork|braised pork belly|dongpo pork|dongpo rou|shanghai braised pork|mao's red braised pork|red braised pork belly
 lion's head|lion's head meatball|lion head meatballs|shi zi tou|lions head|lion's head casserole|lions head stew
 nihari|nalli nihari|beef nihari|nihari stew|mutton nihari
@@ -359,9 +357,9 @@ kalops|swedish beef stew|kalops stew
 artsoppa|ärtsoppa|gule aerter|gule ærter|swedish pea soup|yellow pea soup|hernekeitto|ertesuppe
 scotch broth|scottish broth|scots broth
 cullen skink|cullen skink soup
-rabbit stew|stewed rabbit|rabbit casserole|venison casserole|deer stew|game stew|rabbit ragout|hare stew|jugged hare|civet|civet de lapin|civet de lievre|wild boar stew|elk stew|moose stew|squirrel stew|venison chili
+rabbit stew|stewed rabbit|rabbit casserole|venison casserole|deer stew|rabbit ragout|hare stew|jugged hare|civet|civet de lapin|wild boar stew|elk stew|moose stew|squirrel stew|venison chili
 mutton stew|lamb and vegetable stew|stewed lamb|lamb ragout|lamb shank stew|braised lamb|mutton broth
-sausage stew|sausage and bean stew|sausage and lentil stew|sausage and potato stew|sausage hotpot|sausage and bean hotpot|kielbasa stew|smoked sausage stew|bangers casserole|devilled sausages|sausage and bean casserole recipe
+sausage stew|sausage and bean stew|sausage and lentil stew|sausage and potato stew|sausage hotpot|sausage and bean hotpot|kielbasa stew|smoked sausage stew|bangers casserole|devilled sausages
 slow cooker stew|crock pot stew|slow cooker beef stew|crockpot beef stew|instant pot stew|slow cooker casserole|crock pot|crockpot meal|slow cooker meal|crockpot chili|instant pot beef stew|dutch oven stew|pressure cooker stew
 sloppy joe|sloppy joes|manwich|sloppy joe meat
 succotash|succotash stew|corn and lima beans
@@ -374,13 +372,13 @@ three sisters stew|three sisters soup|three sisters
 tzimmes|tzimmis|tsimes|carrot tzimmes
 cholent|chulent|tsholnt|cholent stew|schalet|sabbath stew|hamin stew
 chraime|chreime|hraime|hraimeh|moroccan fish stew
-sabzi|sabji|aloo sabzi|mixed sabzi|bhaji|bhaaji|subji|tarkari|sabzi masala
+sabzi|sabji|aloo sabzi|mixed sabzi|bhaji|bhaaji|subji|sabzi masala
 Moussaka|mousaka|musaka|musakka|greek moussaka|eggplant moussaka|mussaka|patlican musakka|moussakas|musaqa|potato moussaka
 Fricassee|chicken fricassee|fricasse|fricase|fricase de pollo|fricassee de poulet|veal fricassee|fricasee|chicken fricasee
 Green bean casserole|greenbean casserole|green bean bake|string bean casserole
 Tuna casserole|tuna noodle casserole|tuna pasta bake|tuna bake|tuna noodle|tuna mornay|tuna hotdish|tuna and noodles
-Baked ziti|pasta bake|baked pasta|pasta al forno|ziti|baked rigatoni|baked penne|baked spaghetti|cheesy pasta bake|sausage pasta bake|chicken pasta bake|baked mostaccioli|stuffed shells|manicotti|cannelloni|pasta casserole
-Funeral potatoes|hash brown casserole|cheesy potatoes|hashbrown casserole|cheesy potato casserole|party potatoes|cheesy hash brown casserole|mormon funeral potatoes|potato casserole|cheesy hashbrown casserole
+Baked ziti|pasta bake|baked pasta|pasta al forno|ziti|baked rigatoni|baked penne|baked spaghetti|cheesy pasta bake|sausage pasta bake|chicken pasta bake|baked mostaccioli|pasta casserole
+Funeral potatoes|hash brown casserole|cheesy potatoes|hashbrown casserole|cheesy potato casserole|party potatoes|cheesy hash brown casserole|mormon funeral potatoes|cheesy hashbrown casserole
 Hotdish|hot dish|minnesota hotdish|hamburger hotdish|wild rice hotdish
 Tamale pie|tamale casserole|tamale bake
 Dal makhani|daal makhani|dal makhni|black dal|maa ki dal|dal bukhara|black lentil dal|kaali dal
@@ -390,7 +388,6 @@ pork curry|pork vindaloo curry|coorg pork curry|pandi curry|goan pork curry|pork
 Kugel|noodle kugel|potato kugel|lokshen kugel|kugel casserole|kigel
 Pastitsio|pastichio|pasticcio|greek lasagna|pastitso|pasticho
 Tartiflette|tartiflete|reblochon bake
-Madras curry|chicken madras curry
 Dopiaza|dopiaza curry|do pyaza|chicken dopiaza|do piaza|dopyaza|dupiaza
 Pottage|potage|medieval pottage|pease pottage|peasant stew
 Frijoles negros|black beans|cuban black beans|black bean stew|frijoles negros cubanos|stewed black beans|black bean soup
@@ -400,7 +397,7 @@ American goulash|american chop suey|slumgullion|goulash american|hamburger goula
 Phall|phaal|phal|phall curry|phaal curry
 Xacuti|chicken xacuti|shagoti|xacutti
 Fish amok|amok|amok trey|amok trei|cambodian fish curry|khmer amok|chicken amok
-Gulai|gulai ayam|gulai kambing|gulai ikan|gule|gulai curry|indonesian curry|gulai daging|gulai nangka
+Gulai|gulai ikan|gule|gulai curry|indonesian curry|gulai daging|gulai nangka
 Fish head curry|fishhead curry|singapore fish head curry|kari kepala ikan|gulai kepala ikan
 Kaeng pa|jungle curry|gaeng pa|kaeng pa curry|thai jungle curry
 Kaeng som|gaeng som|sour curry|thai sour curry|kaeng som curry|orange curry
@@ -413,39 +410,40 @@ Chingri malai curry|chingri malaikari|prawn malai curry|chingri macher malaikari
 Misal pav|misal|kolhapuri misal|usal|usal pav
 Sarson ka saag|sarson da saag punjabi|mustard greens curry
 Country Captain|country captain chicken
-Callos|callos a la madrilena|callos madrilenos|tripe stew|trippa|trippa alla romana|trippa alla fiorentina|stewed tripe|dobrada|dobradinha|tripas a moda do porto|flaki|flaczki|pacalporkolt|mondongo|mondongo soup|guatita|tripes a la mode de caen|cau cau|tripe soup
+Callos|callos a la madrilena|callos madrilenos|callos a la madrileña|spanish tripe stew
+Trippa alla romana|trippa|trippa alla fiorentina|stewed tripe|tripe stew|tripe and onions
+Dobrada|dobradinha|tripas a moda do porto
+Flaki|flaczki|polish tripe soup
+Mondongo|mondongo soup|sopa de mondongo
+Cau cau
+Guatita
+Tripes a la mode de caen|tripes a la mode
 Tocană|tocana|tocanita|tocană de vita|romanian stew|tochitura
 Chakhokhbili|chakhokbili|georgian chicken stew
 Lobio|georgian bean stew|lobio nigvzit
 Piti|putuk|azerbaijani piti
-Bozbash|kufta bozbash|bozbash soup
+Bozbash|bozbash soup
+kofte bozbash|kufta bozbash
 Tas kebab|tas kebabi|turkish beef stew
-Türlü|turlu|turli tava|turlu tava|torly|turshi turlu|turkish vegetable stew|tourlou|tourlou tourlou|briam|briami|greek roasted vegetables
+Türlü|turlu|turli tava|turlu tava|torly|turkish vegetable stew
+Briam|briami|greek roasted vegetables
 Bollito misto|bollito|lesso|italian boiled dinner
 Ciambotta|giambotta|ciambrotta|cianfotta|italian vegetable stew
 Cotriade|kaoteriad|breton fish stew
 Matelote|matelote d'anguille|matelote de poisson
-Potée|potee|potée lorraine stew|potee auvergnate stew|french cabbage and pork stew
+Potée|potee|french cabbage and pork stew
 Baeckeoffe|backeoffe|baekeoffe|baeckeofe|alsatian meat stew
-Kig ha farz|kig-ha-farz
 Hachee|hachée|hachee stew|dutch beef and onion stew
 Shiro|shiro wat|shiro wot|shuro|shiro wet|chickpea stew ethiopian|tegabino
 Romazava|ro mazava
 Cachupa|katxupa|cachupa rica|kachupa
-Luwombo|oluwombo
 Sombe|saka saka|pondu|sakasaka|isombe|cassava leaf stew|mpondu|feuilles de manioc|cassava leaf soup|plasas cassava
 Obe ata|nigerian stew|nigerian red stew|obe ata dindin|nigerian tomato stew|red stew|ata dindin|buka stew|beef stew nigerian|tomato stew
 Calulu|calulu de peixe
 Asopao|asopao de pollo|asopao de camarones|puerto rican chicken stew soup
 Pepián|pepian|pepian de pollo|guatemalan pepian
-Charquicán|charquican
-Barreado
-Galinhada
-Caruru
 Chicken mull|chicken jallop
 Goat water|goatwater
-Rappie pie|rapure
-Cebolada
 Saltah|salta|fahsa
 Tharid|tashreeb|thareed|tharida|tashrib|tashreeb laham
 Khash|khashi|pacha|kelle paca|kale pache
@@ -463,29 +461,41 @@ motsuni|motsunabe|motsu nabe|offal hot pot
 karēdon|curry udon|kare udon|curry donburi bowl|curry soba|kare don|karedon
 Maeun-tang|maeuntang|spicy fish stew|maeun tang|saengseon jjigae|dongtae jjigae
 Ginataang manok|ginataan|ginataang gulay|ginataang kalabasa|ginataang hipon|ginataang sitaw|chicken in coconut milk|ginataang isda|ginataang langka
+marmitako|tuna pot|marmita|basque tuna stew
 # ---- casseroles and baked dishes
 Lasagna|lasagne|lasagna bolognese|lasagne al forno|vegetable lasagna|meat lasagna|lasanga|lazagna
+Cannelloni|manicotti|stuffed shells
 Shepherd's pie|shepherds pie|cottage pie|sheperds pie|shepards pie|hachis parmentier|pate chinois|cumberland pie|pastel de papa|shepherd pie
-Mac and cheese|macaroni and cheese|baked mac and cheese|macaroni cheese|macaroni casserole|mac n cheese|baked macaroni|macaroni pie|mac and cheese casserole|macaronilaatikko|makaronilaatikko
+Mac and cheese|macaroni and cheese|baked mac and cheese|macaroni cheese|macaroni casserole|mac n cheese|baked macaroni|macaroni pie|mac and cheese casserole
 Tater tot casserole|tater tot hotdish|tater tot bake|tatertot casserole|cowboy casserole
 Chicken and rice casserole|chicken rice casserole|chicken and rice bake|chicken rice bake|cheesy chicken and rice|arroz con pollo|no peek chicken
-Broccoli casserole|broccoli rice casserole|broccoli cheese casserole|broccoli cheddar casserole|chicken broccoli casserole|broccoli and rice casserole|chicken divan|chicken and broccoli casserole
+Broccoli casserole|broccoli rice casserole|broccoli cheese casserole|broccoli cheddar casserole|chicken broccoli casserole|broccoli and rice casserole|chicken and broccoli casserole
+Chicken divan
 Breakfast casserole|egg casserole|strata|sausage egg casserole|breakfast bake|egg bake|hash brown breakfast casserole|sausage breakfast casserole|overnight breakfast casserole|french toast casserole|breakfast strata
 Sweet potato casserole|sweet potato bake|yam casserole|sweet potato souffle|candied yams casserole
-Enchilada casserole|enchiladas|chicken enchilada casserole|king ranch chicken|king ranch casserole|enchilada bake|mexican casserole|taco casserole|taco bake|chicken enchiladas|chilaquiles|burrito casserole|dorito casserole|mexican lasagna
+Enchilada casserole|enchiladas|chicken enchilada casserole|enchilada bake|chicken enchiladas
+King ranch chicken|king ranch casserole
+Taco casserole|taco bake|mexican casserole|dorito casserole|burrito casserole|mexican lasagna
 Scalloped potatoes|potato gratin|gratin dauphinois|dauphinoise|dauphinoise potatoes|au gratin potatoes|potatoes au gratin|potato bake|gratin|potatoes dauphinoise|scalloped potato|potato dauphinoise|cheesy scalloped potatoes
 Cauliflower cheese|cauliflower gratin|cauliflower casserole|cauliflower bake|broccoli cheese bake
 Squash casserole|zucchini casserole|yellow squash casserole|summer squash casserole|butternut squash casserole
 Corn casserole|corn pudding|scalloped corn|jiffy corn casserole|cornbread casserole|corn bake
-Chicken casserole with noodles|chicken noodle casserole|chicken spaghetti|poppy seed chicken|ritz chicken casserole|chicken and stuffing casserole|cheesy chicken casserole
+Chicken noodle casserole|cheesy chicken casserole|chicken and stuffing casserole
+Chicken spaghetti
+Poppy seed chicken|poppy seed chicken casserole
 Chicken tetrazzini|turkey tetrazzini|tetrazzini
-Stuffed pepper casserole|unstuffed pepper casserole|cabbage roll casserole|unstuffed cabbage rolls|lazy cabbage rolls|stuffed cabbage casserole
-Pizza casserole|pizza bake|pizza pasta bake|cheeseburger casserole|hamburger casserole|ground beef casserole|beef and noodle casserole|beef noodle casserole|john wayne casserole
-Reuben casserole|sauerkraut casserole|kielbasa and sauerkraut|podvarak|kapusta casserole|sauerkraut and sausage|kapusta
+Stuffed pepper casserole|unstuffed pepper casserole
+Kaalilaatikko|unstuffed cabbage rolls|lazy cabbage rolls|stuffed cabbage casserole
+Pizza casserole|pizza bake|pizza pasta bake
+Hamburger casserole|cheeseburger casserole|ground beef casserole|beef and noodle casserole|beef noodle casserole
+John Wayne casserole
+Reuben casserole
+Podvarak|sauerkraut casserole|kielbasa and sauerkraut|sauerkraut and sausage
 Eggplant parmesan|parmigiana|melanzane alla parmigiana|aubergine parmigiana|eggplant parmigiana|parmigiana di melanzane|eggplant parm|chicken parmesan casserole
 Jansson's temptation|janssons frestelse|janssons temptation|jansson's frestelse|swedish potato casserole|janssonin kiusaus
-Finnish casseroles|lanttulaatikko|porkkanalaatikko|perunalaatikko|rutabaga casserole|carrot casserole|swede casserole
-Imam bayildi|imam bayıldı|imam bayeldi|stuffed eggplant turkish
+Lanttulaatikko|rutabaga casserole|swede casserole
+Porkkanalaatikko|carrot casserole
+Imelletty perunalaatikko|perunalaatikko
 Gigantes plaki|gigantes|greek baked beans|giant beans|gigandes plaki|tavce gravce|tavche gravche|macedonian baked beans|prebranac
 Tepsi baytinijan|tepsi|iraqi eggplant casserole|tepsi kebabi
 Pastel de choclo|chilean corn pie|corn pie chilean
@@ -493,26 +503,23 @@ Cipaille|cipate|sea pie|six pates|cipâte
 Panackelty|panaculty|pan haggerty|panhaggerty|panacalty
 Apricot chicken|apricot chicken casserole
 Curried sausages|curry sausages|curried snags
-Chicken a la king|chicken à la king|turkey a la king
-Strata casserole savoury bread pudding|savory bread pudding
 # ---- beans
 Baked beans|boston baked beans|pork and beans|beans and franks|franks and beans|feves au lard|fasolka po bretonsku|bbq beans|maple baked beans|beanie weenies|heinz beans|bean pot|beans and weenies
 Red beans and rice|red beans|new orleans red beans|red beans & rice|louisiana red beans|monday red beans
 Cowboy beans|charro beans|frijoles charros|borracho beans|frijoles borrachos|ranch beans|chuckwagon beans|calico beans|frijoles de la olla
-Pinto beans|soup beans|ham and beans|beans and ham|ham hocks and beans|navy bean stew|senate bean soup|ham and bean soup|butter beans and ham|pot of beans|bean soup
-Hoppin john|hoppin' john|hopping john|black eyed peas stew|black eyed peas and rice
-Habichuelas guisadas|stewed beans|habichuelas|frijoles guisados|puerto rican beans|arroz con habichuelas|caraotas negras|potaje de frijoles|frijoles colorados|dominican beans|porotos|gallo pinto beans
-Pasta e fagioli|pasta fagioli|pasta fazool|pasta e fagiole|pasta fazul
+Ham and beans|beans and ham|ham hocks and beans|navy bean stew|senate bean soup|ham and bean soup|butter beans and ham|pot of beans|pinto beans and ham
+Habichuelas guisadas|stewed beans|habichuelas|frijoles guisados|puerto rican beans|caraotas negras|potaje de frijoles|frijoles colorados|dominican beans|porotos
+Pasta e fagioli|pasta fagioli|pasta fazool|pasta fazul
 Fasoulia|fasolia|fasoulia bil lahme|fasulia|loubia|lubia|moroccan white beans|fasolia beyda|white bean and lamb stew|fasoliya|fasulye
 Green bean stew|fasolakia|taze fasulye|loubieh bi zeit|loubieh|fasoulia khadra|zeytinyagli fasulye|loubia khadra|lubee|lubiyeh|green beans in tomato sauce|fasolakia ladera
 Ful medames|ful mudammas|foul mudammas|ful|foul|ful medammes|fuul|stewed fava beans|foul medames
 Red red|ghanaian red red|red red stew|beans and plantain|ghana bean stew
 Pasulj|grah|serbian bean soup|pasulj stew|grah stew|bosnian bean stew|fasul|bob chorba
-Lentil stew spanish|lentejas|lentejas con chorizo|lentejas estofadas|lentil and chorizo stew|guiso de lentejas|spanish lentil stew
+Lentejas|lentejas con chorizo|lentejas estofadas|lentil and chorizo stew|guiso de lentejas|spanish lentil stew
 Githeri|kenyan githeri|maize and beans|muthokoi
 Umngqusho|samp and beans|umngqusho stew|isitambu
 Kwati|nepali bean stew|kwanti
-Feijao tropeiro|feijao|feijão|brazilian beans|caldinho de feijao|feijao carioca
+Feijão|feijao|brazilian beans|caldinho de feijao|feijao carioca
 Revithia|revithada|revithosoupa|greek chickpea stew|etli nohut|nohut yahni|turkish chickpea stew|nohut|lablabi|lablebi
 Potaje|potaje de garbanzos|potaje de lentejas|garbanzos con espinacas|spinach and chickpea stew|potaje canario|potaje de berros
 # ---- more stews: North America
@@ -520,7 +527,9 @@ Mulligan stew|hobo stew|mulligan|camp stew|campfire stew|cowboy stew|hamburger s
 Beef and guinness stew|guinness stew|guinness beef stew|irish beef and guinness stew|stout stew|beef and stout stew
 Short ribs|braised short ribs|braised beef short ribs|short rib stew|beef short ribs|braised short rib
 Braised lamb shanks|lamb shanks|lamb shank|braised lamb shank
-Braised steak|stewed steak|steak and onions|braising steak|swiss steak|smothered steak|steak and kidney|stewing steak|beef tips|beef tips and gravy|smothered pork chops|smothered chicken
+Braised steak|stewed steak|steak and onions|braising steak|stewing steak
+Swiss steak|smothered steak
+Beef tips|beef tips and gravy
 Corned beef and cabbage|new england boiled dinner|boiled dinner|jiggs dinner|corned beef dinner|boiled beef and cabbage|cabbage and corned beef|bouilli|bouilli quebecois
 Shrimp creole|creole shrimp|shrimp sauce piquante|sauce piquante|sauce piquant|chicken sauce piquante|alligator sauce piquante|creole sauce
 Courtbouillon|court bouillon|redfish courtbouillon|catfish courtbouillon|couvillion
@@ -528,7 +537,7 @@ Grillades|grillades and grits
 Maque choux|macque choux|maquechoux
 Chicken bog|carolina chicken bog
 Pine bark stew|pinebark stew
-Chicken and dumplings southern|chicken and pastry|chicken pot pie stew|chicken pastry|chicken and slicks|bott boi|pot pie pennsylvania dutch
+Chicken and pastry|chicken pastry|chicken and slicks|bott boi
 Ragout de boulettes|ragoût de boulettes|meatball stew|ragout de pattes et boulettes|quebec meatball stew
 Soup joumou|haitian pumpkin soup|joumou|soupe joumou
 Legim|legume haitien|haitian legume|legumes haitien
@@ -543,7 +552,7 @@ Carne con papas|carne con papa|cuban beef stew|carne guisada con papas|puerto ri
 Chivo guisado|chivo|goat stew dominican|chivo liniero|cabrito guisado
 Bacalao guisado|bacalao a la vizcaina|bacalao stew|salt cod stew|bacalhau stew|bacalao|baccala alla vicentina|baccala in umido|bacalhau a gomes de sa|bacalhoada|brandade
 Picadillo|picadillo cubano|picadillo de res|picadillo mexicano|cuban picadillo|picadinho|giniling|pork giniling
-Mole|mole poblano|chicken mole|mole negro|mole de pollo|pollo en mole|mole rojo|mole verde|mole oaxaqueno|mole de olla|turkey mole
+Mole|mole poblano|chicken mole|mole de pollo|pollo en mole|mole rojo|mole verde|mole oaxaqueno|mole de olla|turkey mole
 Pipian|pipian verde|pipian rojo|pollo en pipian
 Tinga|chicken tinga|tinga de pollo|tinga poblana
 Cochinita pibil|puerco pibil|pollo pibil|pibil|cochinita
@@ -563,24 +572,21 @@ Sudado|sudado de pescado|sudado de pollo|pescado sudado|sudado de carne|sudao
 Encebollado|encebollado de pescado|ecuadorian fish stew
 Fanesca
 Carne mechada|pabellon criollo|carne desmechada|pabellon|carne ripiada
-Asado negro|asado negro venezolano
 Bobo de camarao|bobó de camarão|shrimp bobo|bobo de camarão
 Vatapa|vatapá
 Xinxim de galinha|xinxim
 Vaca atolada
-Chupe|chupe de camarones peruvian|chupe de mariscos|shrimp chowder peruvian
-Tomatican stew|tomatican
-Porotos granados chilean|porotos con mazamorra
+Chupe|chupe de mariscos|chupe de pescado
+Porotos granados|porotos con mazamorra
 # ---- more stews: Britain and Ireland
 Dublin coddle|coddle|irish coddle|dublin coddle stew
 Lobby|lobby stew|staffordshire lobby|north staffordshire lobby
 Tattie pot|tatie pot|tatty pot|cumberland tattie pot|cumbrian tatie pot
 Tatws pum munud|tatws pum munud stew|five minute potatoes
 Chicken chasseur|hunter's chicken stew french|poulet chasseur|chasseur
-Liver and onions|liver and bacon|liver and bacon casserole|braised liver
-Steak and kidney stew|steak and kidney casserole|beef and kidney stew
+Liver and bacon casserole|braised liver
+Steak and kidney stew|steak and kidney casserole|beef and kidney stew|kidney stew|stewed kidneys
 Boil up|maori boil up|boil-up|pork bones and puha|pork and puha
-Stew and hard dough|irish stew dumplings|beef and vegetable hotpot
 # ---- curries: Britain's curry houses and South Asia
 Pathia|patia|chicken pathia|prawn pathia|pathia curry
 Ceylon curry|chicken ceylon|ceylon chicken curry|sri lankan curry|sri lankan chicken curry|kukul mas curry|jaffna curry|sri lankan fish curry|ambul thiyal|polos curry
@@ -598,22 +604,27 @@ Kadala curry|kadala kari|black chickpea curry|kala chana|kala chana curry|kala c
 Laal maas|lal maas|rajasthani laal maas|lal mans
 Kosha mangsho|kosha mangsho bengali|mutton kosha|kosha murgi
 Kolhapuri curry|chicken kolhapuri|veg kolhapuri|kolhapuri|tambda rassa|pandhra rassa
-Goan fish curry stew|cafreal|chicken cafreal|goan curry|ambot tik|caldine|caldinho curry|recheado
+Cafreal|chicken cafreal
+Ambot tik
+Caldine|caldinho curry|goan caldine
 Kunna|kunna gosht|chinioti kunna|matka gosht
-Rista|gushtaba|goshtaba|kashmiri meatballs|wazwan|yakhni kashmiri|mutton yakhni|yakhni
-Yahni|yakhni stew|yahniya|jahnija|yahni stew|iahnie de fasole|yakhni pulao gravy
-Matar paneer stew|shahi paneer curry|navratan curry
+Rista
+Gushtaba|goshtaba|kashmiri meatballs
+Yakhni|mutton yakhni|kashmiri yakhni
+Yahni|yahniya|jahnija|yahni stew|iahnie de fasole
 Mughlai curry|mughlai chicken|shahi korma mughlai|mughlai korma
-Hyderabadi curry|hyderabadi chicken curry|hyderabadi mutton curry
 Nadan chicken curry|kozhi curry|nadan kozhi curry|chicken curry kerala|kori gassi|kori rotti|mangalorean chicken curry|chicken ghee roast|chicken sukka
-Kootu|kootu curry|poricha kootu|theeyal|kuzhambu|vatha kuzhambu|kulambu|kara kuzhambu|puli kuzhambu
+Kootu|poricha kootu
+Theeyal
+Kuzhambu|vatha kuzhambu|kulambu|kara kuzhambu|puli kuzhambu
 Undhiyu|undhiyo|oondhiyu|surti undhiyu
 Aloo tama|aloo tama bodi|nepali curry|nepali chicken curry|kukhura ko masu|khasi ko masu
-Bunny chow|bunny|durban bunny chow|bunnychow|kota
+Bunny chow|bunny|durban bunny chow|bunnychow
 Durban curry|durban mutton curry|durban chicken curry|south african curry|cape malay curry|cape malay chicken curry|denningvleis
 Boller i karry|danish meatballs in curry|boller i karry med ris
 # ---- curries and stews: East and South-East Asia
-Khao soi|khao soy|kao soi|chiang mai curry noodles|khao soi gai|ohn no khao swe|ohn no khauk swe|burmese coconut noodles
+Khao soi|khao soy|kao soi|chiang mai curry noodles|khao soi gai
+Ohn no khao swe|ohn no khauk swe|burmese coconut noodles
 Burmese curry|burmese chicken curry|wet thar hin|hin|burmese beef curry|myanmar curry|see pyan
 Curry kapitan|kari kapitan|chicken curry kapitan|kapitan chicken|malaysian chicken curry|malaysian curry|nyonya chicken curry|singapore chicken curry|singapore curry
 Opor ayam|opor|opor ayam putih
@@ -626,7 +637,7 @@ Kalio|kalio daging|kalio ayam
 Ayam masak merah|ayam masak lemak|masak merah|ayam masak lemak cili api
 Bak kut teh|bakuteh|bah kut teh|pork rib tea|bak kut teh soup
 Ayam pongteh|babi pongteh|pongteh|chicken pongteh
-Chap chye|chap chai|cap cay|nyonya chap chye|capcay|chop suey stew
+Chap chye|chap chai|nyonya chap chye
 Choo chee curry|chu chi curry|choo chee|chuchi curry|chu chee
 Palo|moo palo|kai palo|khai palo|thai five spice stew|pa lo|moo parlow
 Bo sot vang|bò sốt vang|vietnamese beef in wine
@@ -641,15 +652,13 @@ Pares|beef pares|pares mami
 Humba|humba bisaya|pork humba
 Igado|igado ilocano
 Pininyahang manok|pineapple chicken stew
-Dongpo beef braise|red braised beef|hong shao niu rou|braised beef chinese
+Red braised beef|hong shao niu rou|braised beef chinese
 Big plate chicken|da pan ji|dapanji|xinjiang big plate chicken|dapan ji
 Suan cai yu|pickled cabbage fish|sour fish stew|suancaiyu|hot and sour fish
 Shui zhu yu|water boiled fish|shui zhu niu rou|sichuan boiled fish|water cooked fish|boiled beef sichuan|shuizhuyu
 Buddha jumps over the wall|fo tiao qiang|buddha's temptation|buddha jumps over wall|fotiaoqiang
-Three cup chicken|san bei ji|sanbeiji|taiwanese three cup chicken
 Beef brisket stew|ngau lam|ngau nam|braised beef brisket|cantonese beef brisket|braised brisket|beef brisket curry|curry beef brisket|chu hou beef brisket
-Kakuni|buta no kakuni|japanese braised pork belly|rafute|khau yuk|kau yuk
-Lu rou fan|braised pork rice|lu rou|taiwanese braised pork|lo bah png|minced pork rice
+Kakuni|buta no kakuni|japanese braised pork belly|rafute
 Cream stew|kurimu shichu|white stew|japanese cream stew|japanese white stew|cream shichu|kurimu shichuu
 Hayashi rice|hayashi|hashed beef|hayashi raisu|hashed beef rice
 Chikuzenni|nimono|chikuzen ni|simmered vegetables japanese|nishime
@@ -661,11 +670,12 @@ Jeongol|bulgogi jeongol|gopchang jeongol|korean hot pot|hot pot korean|beoseot j
 Agujjim|agu jjim|braised monkfish|agwi jjim|haemul jjim
 # ---- stews: Europe
 Garbure|garbure bearnaise|garbure gasconne
-Choucroute garnie|choucroute|choucroute alsacienne|sauerkraut and pork|szegediner kraut|schlachtplatte|bigos style sauerkraut stew
+Choucroute garnie|choucroute|choucroute alsacienne|sauerkraut and pork
 Poule au pot|poule au pot henri iv|chicken in the pot
 Boeuf aux carottes|beef with carrots|boeuf carottes|estouffade|estouffade de boeuf
 Tian|tian provencal|vegetable tian
-Piperade|piperrada|basque pepper stew|axoa de veau
+Piperade|piperrada|basque pepper stew
+Axoa|axoa de veau
 Bourride|bourride setoise|bourride de lotte
 Olla podrida|olla podrida burgalesa|olla
 Escudella|escudella i carn d'olla|escudella catalana|carn d'olla
@@ -684,7 +694,6 @@ Coda alla vaccinara|roman oxtail stew|coda alla vaccinara stew
 Peperonata|peperonata siciliana|stewed peppers
 Cassoeula|cassoela|casoeula|cazzuola|bottaggio
 Zurcher geschnetzeltes|zürcher geschnetzeltes|zurich style veal|zuri gschnatzlets|geschnetzeltes|emince de veau
-Rouladen|rinderrouladen|beef rouladen|kohlrouladen
 Halaszle|halászlé|fisherman's soup|hungarian fish soup|halasle|szegedi halaszle|bajai halaszle
 Fozelek|főzelék|fozelek stew|hungarian vegetable stew|borsofozelek|lencsefozelek|krumplifozelek|tokfozelek
 Vadas|vadas marha|hungarian hunter's stew
@@ -695,14 +704,12 @@ Muckalica|mućkalica|leskovacka muckalica
 Kavarma|kavurma bulgarian|bulgarian kavarma
 Kapama|bansko kapama|kapama stew
 Ostropel|ostropel de pui|romanian chicken stew
-Varza calita|varză călită|braised cabbage romanian|braised cabbage|bayrisch kraut|braised red cabbage
 Zharkoe|zharkoye|zharkoe po domashnemu|russian pot roast|russian beef and potato stew|zharkoye stew
 Tushonka|tushenka|stewed meat russian|tushonka stew|tushenaya kartoshka|stewed potatoes with meat
 Kharcho|kharcho soup|harcho|georgian beef stew
 Ostri|georgian spicy beef stew
 Chashushuli|chashushuli stew|georgian veal stew
 Khashlama|hashlama|armenian lamb stew|khashlama stew
-Lagman|laghman|lagman soup|uyghur laghman|lagman stew
 Kuurdak|kuyrdak|kuurdak stew|quwyrdaq|kazakh kuurdak
 Pastitsada|pastitsada corfu|corfiot pastitsada|sofrito corfu
 Kokkinisto|kokinisto|moshari kokkinisto|greek beef stew|kreas kokkinisto
@@ -716,7 +723,7 @@ Kjotsupa|kjötsúpa|icelandic lamb soup|icelandic lamb stew
 Plokkfiskur|plokkfisk|icelandic fish stew|plukkfisk
 Sodd|trondersodd|norwegian sodd
 # ---- stews: Middle East and North Africa
-Shakshuka|shakshouka|shakshukah|chakchouka|eggs in purgatory|shakshuka eggs|menemen|uova in purgatorio|ojja merguez
+Shakshuka|shakshouka|shakshukah|chakchouka|eggs in purgatory|shakshuka eggs|uova in purgatorio
 Daoud basha|dawood basha|daoud bacha|meatballs in tomato sauce lebanese|kefta bil sayniyeh
 Marak|marag|maraq|margat|marqa|salona|saloona|margoog|marak temani|yemenite soup|iraqi stew|margat bamia|maraq digaag|saloonat|marka
 Tanjia|tangia|tanjia marrakchia|tanjia marrakech
@@ -724,7 +731,6 @@ Rfissa|trid|rfissa stew|moroccan chicken and lentils
 Mrouzia|mrouzia tagine|lamb with honey and raisins
 Kamounia|kammounia|kamounia stew|cumin stew
 Ash reshteh|ash e reshteh|aash|ash|persian noodle soup|aush|ash e anar
-Mulukhiyah with rabbit|rabbit molokhia
 # ---- stews: Africa
 Ayamase|ofada stew|designer stew|ofada sauce|ayamase stew
 Afang soup|afang|afang stew
@@ -740,32 +746,28 @@ Eru|eru soup|eru and water fufu
 Mbongo tchobi|mbongo|mbongo stew
 Moambe|poulet moambe|muamba de galinha|chicken muamba|moambe chicken|mwambe|muamba|poulet a la moambe|moamba
 Matoke|matooke|matoke stew|stewed plantains|plantain stew|green banana stew
-Sukuma wiki|sukuma|sukuma wiki stew|collard greens stew kenyan
 Karanga|karanga stew|kenyan beef stew|nyama stew|mchuzi wa nyama
 Mchuzi|mchuzi wa samaki|mchuzi wa kuku|swahili fish curry|swahili curry|kuku paka|kuku wa kupaka|mchicha
 Zigni|zighini|tsebhi|zigni stew|eritrean stew|tsebhi derho|zigini
 Alicha|alicha wat|alicha wot|atkilt wat|tikil gomen|yellow split pea stew|kik alicha|atakilt wat
 Gomen|gomen wat|ye gomen|gomen besiga|ethiopian collard greens
-Suqaar|suqaar stew|somali suqaar|hilib suqaar
 Matapa|matapa stew|mozambican matapa
-Seswaa|chotlho|seswaa stew|loswao
-Chakalaka|chakalaka stew
 Ravitoto|ravitoto sy henakisoa|ravitoto stew
 Rougail saucisse|rougaille|rougail|cari reunionnais|cari poulet|rougaille saucisse|mauritian rougaille|cari
 # ---- Australasia and the Pacific
-Palusami|lu pulu|luau stew|squid luau|chicken luau|rourou
-Chicken long rice|pork guisantes|hawaiian stew|chicken hekka|shoyu chicken
+Luau stew|squid luau|chicken luau
+Chicken long rice
+Pork guisantes|gisantes
+Shoyu chicken
 # ---- stew by its main thing, when no named dish fits
 Pork stew|stewed pork|pork and bean stew|pork and potato stew|pork ragout|pork and apple casserole|pork casserole with cider
 Turkey stew|turkey and vegetable stew|leftover turkey stew|turkey curry
 Seafood casserole|fish casserole|fish pie casserole|seafood bake|fish bake|salmon casserole|shrimp casserole|crab casserole|seafood gratin
 Duck stew|braised duck|duck casserole|duck curry|duck ragout|salmis|duck red curry
-Goat stew caribbean style|stewed goat|goat soup|goat pepper stew
-Offal stew|kidney stew|heart stew|tongue stew|stewed kidneys|beuschel style ragout
 
 [drop]
 # Not a stew, curry or casserole: two sauces, an encyclopaedia article, a cuisine, stuffed vegetables, mashed
-# potato, a potato cake, a stir-fry, steamed fish in a leaf and a kebab.
+# potato, a potato cake, a stir-fry, steamed fish in a leaf, a kebab and a stuffed pumpkin.
 velouté
 Portuguese sauce
 Curry in the United Kingdom
@@ -779,5 +781,14 @@ Potthucke
 Mezhukkupuratti
 ilish macher paturi
 Gamaj kabab
-# Data answers that only repeat a hand-written one (their spellings are given to it above).
+Ghapama
+# A brand of boxed curry and a kind of packaging.
+Bon Curry
+Retort pouch curry
+# Data answers that only repeat another answer (their spellings are given to it above).
 Japanese curry rice
+Madras curry
+Dal curry
+Kadhi bari
+Callos a la Madrileña
+Tuna pot

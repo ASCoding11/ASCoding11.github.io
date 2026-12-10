@@ -2,29 +2,66 @@ list: ~468
 # Curated answers for the list "~468" (bank file p468.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   468 | Name a prime number below 100
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ~468 prints them).
+# A closed set: the 25 primes below 100, all here (checked by sieve). Nothing to add but spellings. People asked
+# for a prime say the small ones, then the teens and twenties, then 97 ("the biggest"); the primes from 53 to 89
+# are the ones a class leaves until last, so those are the deep answers.
 # Then: node tools/curate.js check ~468
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first.
+2
+3
+7
+--- 3
+5
+13
+11
+17
+23
+19
+29
+--- 10
+37
+31
+97
+43
+41
+47
+73
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Honestly the least-said primes below 100: the two that hide either side of 60 and the two in the eighties
+# (89 is also a Fibonacci number).
+59
+61
+83
+89
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Not named above, so they score 90: 53, 67, 71, 79 (weight 2, deep without a line).
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- spellings only: the number words run together
+23|twentythree
+29|twentynine
+31|thirtyone
+37|thirtyseven
+41|fortyone
+43|fortythree
+47|fortyseven
+53|fiftythree
+59|fiftynine
+61|sixtyone
+67|sixtyseven
+71|seventyone
+73|seventythree
+79|seventynine
+83|eightythree
+89|eightynine
+97|ninetyseven
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

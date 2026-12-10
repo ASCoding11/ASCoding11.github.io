@@ -1,22 +1,100 @@
 prompt: 91 | Name an animal that starts with G
-# List "allanimals", filter ^g. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^g. A line must pass the filter as it is written ("gnu", which the list keeps under wildebeest). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Giraffe, goat and gorilla, then the goose and the pets (goldfish, guinea pig, gerbil). Dog people say German
+# shepherd and golden retriever, and "great white shark" is the G of every shark fan.
+giraffe
+goat
+gorilla
+--- 3
+goose
+goldfish
+gecko
+guinea pig
+grasshopper
+gazelle
+grizzly bear
+--- 10
+german shepherd
+golden retriever
+great white shark
+gerbil
+gopher
+gibbon
+gull
+great dane
+greyhound
+groundhog
+giant panda
+gnu
+gnat
+garter snake
+galapagos tortoise
+goldfinch
+grouse
+guppy
+gila monster
+giant squid
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
+golden eagle
+great horned owl
+grouper
+gar
+guinea fowl
+green sea turtle
+green anaconda
+green iguana
+glow worm
+grey squirrel
+giant tortoise
+gentoo penguin
+giant anteater
+goliath frog
+galah
+goanna
+gannet
+grebe
+guillemot
+goshawk
+grackle
+great tit
+green mamba
+glass frog
+grass snake
+giant otter
+gemsbok
+grey seal
+gray whale
+goblin shark
+great blue heron
+goldcrest
+greenfinch
+garden snail
+garden spider
+ghost crab
+giant clam
+goldendoodle
+grey wolf
+grey heron
+godwit
 
 [lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Gharial and galago (the bush baby) are on the list file's said list (70). One more clever G pick: the
+# llama's wild cousin.
+guanaco
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The antelope that stands up to browse, the grass-eating monkey of Ethiopia, the biggest wild cattle, the
+# biggest falcon, the giant burrowing clam, the deep-sea eel that is mostly mouth, the small orange monkey of
+# Brazil, and the spotted cat-like climber.
+gerenuk
+gelada
+gaur
+gyrfalcon
+geoduck
+gulper eel
+golden lion tamarin
+genet

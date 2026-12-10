@@ -2,29 +2,535 @@ list: camping
 # Curated answers for the list "camping" (bank file l-camping.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   323 | Name something you bring camping
-# One answer per line, in any spelling the list accepts (node tools/curate.js show camping prints them).
+# What counts: anything a camper packs, carries, drives or tows to a campsite: shelter and bedding, fire and
+# kitchen kit, the food itself, water, light and power, clothes, tools, safety and washing things, games and
+# toys, boats and bikes, and the people and pets who come along. The hand-written list also has a few things
+# you find there rather than bring (campfire, stars, cabin), which stay.
 # Then: node tools/curate.js check camping
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class says first: where you sleep and how you see, then the fire and its marshmallows, then the bag.
+tent
+sleeping bag
+flashlight
+--- 3
+marshmallows
+food
+water
+backpack
+bug spray
+matches
+lantern
+--- 10
+firewood
+campfire
+pillow
+blanket
+cooler
+lighter
+hot dogs
+sunscreen
+first aid kit
+pocket knife
+water bottle
+camping chair
+clothes
+camp stove
+map
+compass
+rope
+fishing pole
+hammock
+snacks
+--- 30
+# Past here an answer scores 70: things most campers pack but few say first.
+tarp
+air mattress
+hiking boots
+axe
+rain jacket
+toilet paper
+phone
+camera
+cards
+pots and pans
+rv
+canoe
+kayak
+headlamp
+batteries
+binoculars
+hat
+sunglasses
+sleeping pad
+tent stakes
+graham crackers
+chocolate
+ice
+trash bags
+grill
+cups
+plates
+utensils
+coffee
+friends
+family
+dog
+book
+toothbrush
+toothpaste
+soap
+towel
+jacket
+sweatshirt
+socks
+shoes
+swimsuit
+canteen
+trail mix
+granola bars
+water filter
+whistle
+radio
+shovel
+power bank
+paper towels
+cot
+board games
+bike
+speaker
+trailer
+beans
+jerky
+tongs
+roasting sticks
+can opener
+dish soap
+wet wipes
+hand sanitizer
+medicine
+pajamas
+water jug
+camp table
+flip flops
+drinks
+boat
+car
+ball
+frisbee
+band aids
+hamburgers
+buns
+chips
+fruit
+bread
+eggs
+bacon
+hot chocolate
+toys
+teddy bear
+gloves
+pants
+shirts
+shorts
+underwear
+kindling
+propane
+candles
+bucket
+charcoal
+mug
+bowls
+aluminum foil
+umbrella
+wallet
+keys
+camping gear
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+ghost stories
+bear spray
+duct tape
+guitar
+stars
+paracord
+multitool
+dutch oven
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real kit with a name of its own, the kind an old hand packs without thinking.
+spork
+pie iron
+carabiner
+bear canister
+percolator
+guy lines
+space blanket
+dry bag
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+tent|tents|pop up tent|dome tent|pup tent|two man tent|family tent|bell tent|teepee|tipi|backpacking tent
+sleeping bag|sleeping bags|bedroll|bed roll|sleep sack|mummy bag|sleepingbag
+flashlight|flash light|flashlights|torches|maglite|pocket torch|electric torch|light|lights
+campfire|camp fire|bonfire
+marshmallows|marshmellows|marshmallow|s mores|mallows|smores kit|smore|marshmellow
+backpack|rucksack|pack|hiking backpack|bag|knapsack|backpacks|hiking pack|bags|bergen|haversack|back pack
+lantern|lamp|camping lantern|oil lamp|gas lantern|led lantern|lanterns|kerosene lantern|propane lantern|hurricane lamp|camp light|camping light|battery lantern
+matches|matchbox|box of matches|waterproof matches|matchbook|match|strike anywhere matches
+lighter|lighters|bic lighter|grill lighter|long lighter|zippo
+cooler|ice chest|cool box|coolbox|esky|chilly bin|ice box|yeti|cool bag|coolers|icebox
+camp stove|camping stove|portable stove|gas stove|propane stove|backpacking stove|jetboil|burner|gas burner|primus|trangia|cooker|gas cooker|camp cooker
+map|maps|trail map|topographic map|topo map|park map|road map|atlas|area map
+compass|compas
+water bottle|bottle of water|water bottles|bottled water|nalgene|hydro flask|reusable water bottle
+bug spray|mosquito repellent|bug repellent|off|deet|mosquito spray|insect spray|repellent|bug repellant|mozzie spray|insect repellant|fly spray|mosquito repellant|tick spray
+sunscreen|sun cream|suncream|sun lotion|suntan lotion|sun screen|spf|sun block
+first aid kit|first aid|medical kit|first aid supplies|med kit|firstaid kit|first aid box|medkit|first aid bag
+pocket knife|penknife|pen knife|swiss army knife|jackknife|folding knife|camping knife|utility knife|bushcraft knife|hunting knife|survival knife|kitchen knife|sharp knife|knives
+rope|ropes|cord|line|string|twine
+tarp|tarpaulin|tarps|ground tarp|rain tarp|plastic sheet|sheet of plastic
+hammock|hammocks|camping hammock|hammock straps|tree straps
+camping chair|camp chair|folding chair|lawn chair|chairs|camping chairs|folding chairs|deck chair|stool|camp stool|bag chair
+sleeping pad|sleeping mat|foam pad|roll mat|camping mat|thermarest|ground pad|foam mat|mat|bed mat|karrimat|ground mat
+air mattress|airbed|air bed|blow up mattress|inflatable mattress|blow up bed|lilo|mattress
+pillow|pillows|camp pillow|inflatable pillow|travel pillow
+blanket|blankets|quilt|throw|fleece blanket|wool blanket|comforter|duvet|picnic blanket
+firewood|logs|fire wood|log|bundle of wood
+axe|ax|camp axe|splitting axe|tomahawk
+hot dogs|hotdogs|hot dog|sausages|wieners|franks|bratwurst|brats|weenies|sausage
+canteen|canteens
+trail mix|gorp|scroggin|nuts|mixed nuts|peanuts|dried fruit|raisins|nuts and raisins
+water filter|water purifier|lifestraw|filter|water purification|purifier
+headlamp|head torch|headtorch|head lamp|head light|headlight
+binoculars|binos|field glasses|binocular|bins
+fishing pole|rod|rod and reel|fishing rods|fishing poles
+canoe|canoes
+hiking boots|boots|walking boots|hiking shoes|hikers|trail shoes
+rain jacket|rain coat|waterproof jacket|waterproofs|rain gear|anorak|cagoule|slicker|rainwear|kagool
+tent stakes|tent pegs|pegs|stake|peg|tent pins
+rv|motorhome|campervan|camper van|caravan|winnebago|motor home
+granola bars|granola bar|cereal bars|energy bars|protein bars|clif bars|power bars|snack bars
+kayak|kayaks
+hat|sun hat|cap|baseball cap|bucket hat|wide brimmed hat|hats|sunhat
+sunglasses|shades|sunnies|sun glasses
+mallet|rubber mallet|hammer|tent hammer|tent mallet
+shovel|spade|folding shovel|camp shovel|entrenching tool
+toilet paper|tp|loo roll|toilet roll|loo paper|toilet tissue|bog roll|bathroom tissue
+trowel|cathole trowel|hand trowel|garden trowel
+pots and pans|pots|pans|pan|cookware|cook set|mess kit|cooking pot|saucepan|mess tin|mess tins
+cast iron skillet|skillet|cast iron pan|frying pan|cast iron|fry pan
+roasting sticks|marshmallow sticks|skewers|roasting forks|hot dog sticks|smores sticks|marshmallow forks|roasting stick|toasting forks|marshmallow skewers|wire hangers
+tongs|grill tongs|bbq tongs
+plates|plate|paper plates|plastic plates|dishes
+cups|cup|plastic cups|paper cups|solo cups|tumblers
+utensils|cutlery|silverware|forks|fork|spoons|spoon|knives and forks|plasticware|plastic forks|eating utensils|flatware|plastic cutlery
+can opener|tin opener
+dish soap|washing up liquid|dishwashing liquid
+paper towels|kitchen roll|kitchen paper|paper towel
+trash bags|garbage bags|bin bags|rubbish bags|bin liners|trash bag|black bags
+bear spray|pepper spray|bear mace|bear repellent
+bear canister|bear can|bear barrel|bear box|bear proof container|bear vault|bear bag|bear proof canister
+whistle|emergency whistle|safety whistle|survival whistle
+gps|gps device|handheld gps|sat nav|garmin|gps unit
+radio|portable radio|weather radio|hand crank radio|am fm radio|transistor radio|wind up radio|crank radio
+batteries|spare batteries|extra batteries|battery|aa batteries
+power bank|portable charger|battery pack|power pack|charger|phone charger|charging cable|battery bank|usb charger|charging cord
+solar charger|solar panel|solar panels|solar power bank
+duct tape|duck tape|gaffer tape|tape|electrical tape|gorilla tape
+multitool|multi tool|leatherman|pliers|multi tools
+paracord|parachute cord|550 cord|paracord bracelet
+fire starter|firestarter|fire starters|firelighters|fire lighters|ferro rod|flint|flint and steel|fire steel|firesteel|magnesium fire starter|fire striker|fire cubes
+kindling|twigs|sticks|small sticks
+tinder|dryer lint|lint
+cards|playing cards|deck of cards|card games|uno|pack of cards|card game
+guitar|acoustic guitar
+ghost stories|scary stories|spooky stories|campfire stories|stories|ghost story|scary story
+camera|gopro|video camera|digital camera|cameras|action camera|polaroid
+trailer|camping trailer|travel trailer|pop up camper|pop up trailer|tent trailer|teardrop trailer
+mosquito net|mosquito netting|head net|midge net
+camp table|folding table|picnic table|table|camping table|roll up table
+tablecloth|table cloth|picnic tablecloth
+ice|ice packs|ice pack|bag of ice|freezer packs|ice blocks
+water jug|water container|water jugs|jug of water|water carrier|water tank|gallon of water|water barrel
+propane|propane tank|gas bottle|gas cylinder|propane canister
+grill|portable grill|bbq|barbecue|charcoal grill|grate|grill grate|campfire grate|grill rack|barbeque
+percolator|coffee pot|coffee percolator|coffee maker|french press|moka pot
+coffee|instant coffee|coffee grounds|ground coffee|coffee beans
+oatmeal|porridge|oats|instant oatmeal|porridge oats
+beans|baked beans|canned beans|tin of beans|pork and beans
+chili|chilli|chili con carne|canned chili
+foil packets|foil dinners|hobo dinners|hobo packets|foil packet meals|tin foil dinners
+freeze dried food|dehydrated food|freeze dried meals|dehydrated meals|backpacking meals|mres|mre|rations|ration packs|boil in the bag meals
+jerky|beef jerky|biltong|dried meat|meat sticks|slim jims
+# ---- shelter and the pitch
+Tent poles|poles|tent pole|spare pole
+Guy lines|guy ropes|guylines|guy line|guy rope
+Rainfly|rain fly|fly sheet|flysheet|tent fly
+Ground cloth|groundsheet|ground sheet|tent footprint|footprint
+Tent repair kit|pole splint|seam sealer|patch kit
+Canopy|pop up canopy|gazebo|screen house|screen tent|shade tent|dining shelter|awning|sun shelter|easy up
+Bivy sack|bivvy bag|bivy|bivouac sack|bivvy
+Swag
+Windbreak|wind break
+Tent heater|heater|portable heater|propane heater
+Fan|tent fan|battery fan|portable fan
+Outdoor rug|tent mat|camp rug|rug|doormat|welcome mat
+Dustpan and brush|broom|whisk broom|small broom|dustpan
+String lights|fairy lights|solar lights|rope lights
+Clothesline|clothes line|washing line|clothespins|clothes pegs|drying line
+# ---- bedding
+Cot|camp bed|camping cot|camp cot|folding bed
+Air pump|pump|foot pump|electric pump|air mattress pump
+Sleeping bag liner|liner|bag liner
+Sheets|bedding|bed sheets
+Teddy bear|stuffed animal|teddy|stuffie|cuddly toy|soft toy|stuffy
+Earplugs|ear plugs
+Eye mask|sleep mask
+Pajamas|pjs|pyjamas|sleepwear|nightgown|onesie
+Hot water bottle
+Hand warmers|handwarmers|foot warmers|heat packs|toe warmers
+Space blanket|emergency blanket|foil blanket|mylar blanket|survival blanket
+# ---- fire
+Fire pit|portable fire pit|fire ring|fire bowl
+Lighter fluid|charcoal lighter fluid|starter fluid
+Newspaper|old newspaper|newspapers|paper
+Charcoal|coal|briquettes|charcoal briquettes
+Fire extinguisher
+Bucket|pail|water bucket|bucket of water|collapsible bucket
+Oven mitts|fire gloves|heat resistant gloves|oven gloves|pot holders|potholder|oven mitt
+Fire poker|poker|fire tongs|log tongs
+Saw|folding saw|hand saw|bow saw|camp saw
+Machete
+Candles|candle|citronella candles|citronella candle|citronella
+Tiki torches|tiki torch
+Mosquito coils|mosquito coil|bug coils|thermacell
+Kerosene|lamp oil|paraffin|lantern fuel
+Lantern mantles|mantles|spare mantles
+Fuel|gas|gasoline|petrol|gas can|jerry can|white gas|camp fuel|fuel canister|gas canister|butane|butane canister
+# ---- kitchen kit
+Griddle|flat top|blackstone
+Kettle|tea kettle|camp kettle|whistling kettle
+Billy can|billycan|billy|billy cans
+Mug|mugs|coffee mug|tin mug|enamel mug|thermal mug|travel mug
+Thermos|flask|vacuum flask|thermos flask|hot flask
+Bowls|bowl
+Spork|sporks
+Spatula|turner|fish slice
+Wooden spoon|cooking spoon|ladle|stirring spoon|serving spoon
+Pie iron|pie irons|mountain pie maker|pudgy pie maker|hobo pie maker|toastie iron|jaffle iron|sandwich iron
+Cutting board|chopping board
+Bottle opener|corkscrew
+Aluminum foil|tin foil|foil|aluminium foil|tinfoil
+Ziploc bags|zip lock bags|ziplock bags|sandwich bags|plastic bags|freezer bags|baggies|ziplocs
+Food containers|tupperware|containers|food storage containers|plastic containers
+Cooking oil|oil|olive oil|vegetable oil|cooking spray
+Butter|margarine
+Salt and pepper|salt|pepper|seasoning|spices|seasonings|spice kit
+Ketchup|mustard|condiments|mayo|relish|hot sauce|barbecue sauce
+Sponge|scrubber|scrub brush|dish sponge|scourer|dish brush|steel wool
+Dish towel|tea towel|dish cloth|dishcloth|dish rag|kitchen towel
+Wash basin|dish pan|dishpan|wash tub|washing up bowl|collapsible sink|camp sink|basin
+Napkins|serviettes|paper napkins
+Coffee filters|coffee filter|pour over cone
+Pot gripper|pot lifter|pot grabber
+Stove windscreen|windscreen|wind shield
+Camp toaster|toaster|toasting rack
+Egg carrier|egg holder|egg case
+Trash can|garbage can|bin|rubbish bin|pop up trash can
+Rags|old towels|rag|cloths|cleaning cloths
+# ---- food
+Food|groceries|meals|grub|provisions|food supplies|camp food
+Snacks|snack|munchies|treats|nibbles
+Graham crackers|grahams|graham cracker|digestives|digestive biscuits
+Chocolate|chocolate bars|hershey bars|hersheys|chocolate bar|hershey bar|candy bars
+Buns|hot dog buns|hamburger buns|rolls|bread rolls
+Bread|loaf of bread|sliced bread|bagels|tortillas
+Hamburgers|burgers|hamburger patties|burger patties|ground beef|hamburger meat|burger
+Meat|steak|steaks|chicken|pork chops|ribs|kebabs
+Bacon
+Eggs|egg|powdered eggs
+Pancake mix|pancakes|pancake batter|bisquick|syrup|maple syrup
+Cereal|granola|muesli
+Canned food|tinned food|cans|canned goods|tins|cans of food|canned vegetables|spam|tuna|canned tuna
+Soup|canned soup|cup a soup|instant soup
+Ramen|instant noodles|noodles|cup noodles|pot noodle|ramen noodles
+Pasta|mac and cheese|macaroni and cheese|spaghetti|macaroni
+Rice|instant rice
+Potatoes|potato|baked potatoes|jacket potatoes|sweet potatoes
+Corn|corn on the cob|sweetcorn|corn cobs
+Vegetables|veggies|veg|carrots|onions|peppers|salad
+Fruit|apples|bananas|oranges|grapes|watermelon|apple|banana|berries
+Sandwiches|sandwich|sandwich stuff|lunch meat|deli meat|cold cuts
+Peanut butter|jelly|jam|pbj|nutella|peanut butter and jelly
+Cheese|string cheese|cheese slices
+Chips|crisps|potato chips|doritos|pretzels|cheetos
+Crackers|cheese and crackers|goldfish crackers
+Cookies|biscuits|oreos
+Candy|sweets|lollies|gummy bears|skittles|starburst|licorice
+Popcorn|jiffy pop|popcorn popper|campfire popcorn
+Gum|chewing gum|mints
+Sugar|sweetener|honey
+# ---- drinks
+Water|drinking water|fresh water|clean water
+Drinks|beverages|something to drink
+Tea|tea bags|teabags
+Hot chocolate|cocoa|hot cocoa|hot chocolate mix|cocoa mix
+Juice|juice boxes|lemonade|kool aid|capri sun|drink mix|gatorade|sports drinks|powdered drink mix
+Soda|pop|soft drinks|coke|fizzy drinks|cola|root beer|sprite
+Milk|powdered milk|milk powder|long life milk|creamer|coffee creamer
+Hydration pack|camelbak|water bladder|hydration bladder
+Water purification tablets|purification tablets|iodine tablets|water tablets|chlorine tablets
+# ---- light and power
+Glow sticks|glowsticks|glow stick|light sticks
+Phone|cell phone|mobile phone|smartphone|iphone|mobile|cellphone
+Satellite phone|sat phone|satellite messenger|personal locator beacon|plb|emergency beacon|locator beacon
+Walkie talkies|walkie talkie|two way radios|two way radio|walky talky
+Speaker|bluetooth speaker|portable speaker|speakers|boombox
+Headphones|earbuds|earphones|airpods
+Tablet|ipad|laptop
+Kindle|e reader|ereader
+Watch|wristwatch|smartwatch
+Alarm clock|clock|travel clock
+Generator|portable generator
+Extension cord|power cord|extension lead
+Drone
+# ---- finding your way and looking around
+Telescope
+Star chart|star map|planisphere|constellation guide
+Magnifying glass|magnifier
+Bug jar|bug catcher|bug box|bug viewer|jar|mason jar|critter keeper
+Butterfly net
+Field guide|bird book|guidebook|bird guide|nature guide|guide book|trail guide|plant guide|wildlife guide
+Notebook|journal|diary|notepad|sketchbook|sketch book|nature journal
+Pen|pencil|pens|pencils|pen and paper|markers|crayons|colored pencils
+Book|books|novel|reading book|paperback
+Magazine|magazines|comics|comic books|comic
+Permit|camping permit|reservation|park pass|parking pass|fishing license|fishing licence|booking confirmation
+Checklist|packing list|list|camping checklist
+# ---- games, toys and music
+Board games|board game|games|travel games|checkers|chess set|dominoes|monopoly|scrabble|yahtzee
+Dice
+Frisbee|flying disc|frisbees
+Ball|football|soccer ball|balls|beach ball|volleyball|baseball|basketball|baseball glove|bat and ball|wiffle ball|rugby ball|tennis ball
+Lawn games|cornhole|cornhole boards|bean bag toss|horseshoes|ladder toss|ladder ball|yard games|bocce|croquet|badminton|badminton set|spikeball
+Kite|kites
+Water guns|squirt guns|water balloons|water pistols|super soaker
+Toys|toy|toy cars|dolls|action figures|sand toys|lego|legos
+Bubbles|bubble wand
+Coloring book|colouring book|coloring books|activity book
+Puzzle book|crossword|crosswords|word search|sudoku|crossword book
+Ukulele|uke
+Harmonica|mouth organ
+Campfire songs|songbook|song book|songs|camp songs
+Metal detector
+# ---- water and wheels
+Swimsuit|bathing suit|swimming costume|swim trunks|trunks|swimmers|togs|bikini|swimwear|swim suit|cossie|swimming trunks|bathers
+Goggles|swim goggles|snorkel|snorkel mask|swimming goggles
+Life jacket|life vest|pfd|life jackets|lifejacket
+Paddle|paddles|oars|oar
+Paddleboard|sup|stand up paddleboard
+Inner tube|tube|float|floaties|pool float|inflatable
+Boat|motorboat|rowboat|fishing boat|inflatable boat|dinghy|raft
+Bait|worms|lures|fishing lures|live bait|nightcrawlers
+Tackle box|fishing tackle|tackle|hooks|fish hooks|fishing line|fishing gear|bobbers|sinkers|fishing kit
+Fishing net|landing net|net
+Bike|bicycle|mountain bike|bikes
+Car|truck|van|suv|vehicle|pickup truck|jeep
+Roof rack|roof box|cargo box|car top carrier
+Wagon|cart|folding wagon|beach wagon|trolley
+Jumper cables|jump leads
+Leveling blocks|wheel chocks|levelling blocks
+# ---- on the trail
+Trekking poles|hiking poles|walking sticks|walking stick|hiking stick|walking poles|hiking staff|trekking pole|walking pole|hiking sticks
+Daypack|day pack|day bag|small backpack
+Fanny pack|bum bag|hip pack|waist pack
+Duffel bag|duffle bag|suitcase|luggage|holdall|duffel|duffle|kit bag|overnight bag
+Dry bag|dry sack|dry bags|waterproof bag|stuff sack|stuff sacks|compression sack
+Pack cover|rain cover|backpack cover|backpack rain cover
+Carabiner|carabiners|karabiner|karabiners|carabiner clips
+Bungee cords|bungee cord|bungees|bungee|ratchet straps|tie downs|straps|tie down straps
+Gaiters|leg gaiters
+Bear bell|bear bells|bells
+# ---- tools
+Tools|tool kit|toolbox|toolkit|tool box|screwdriver|wrench|spanner
+Scissors
+Sewing kit|needle and thread|repair kit|safety pins|gear repair kit
+Zip ties|cable ties
+Knife sharpener|whetstone|sharpening stone
+Lock|padlock|bike lock|cable lock
+# ---- safety and health
+Band aids|bandages|plasters|bandaids|bandage|band aid|plaster|gauze
+Moleskin|blister plasters|blister pads|blister patches
+Medicine|medication|meds|painkillers|ibuprofen|tylenol|aspirin|pills|prescriptions|allergy medicine|antihistamines|benadryl|pain relievers|advil|paracetamol|tablets
+EpiPen|epi pen|inhaler
+Antiseptic|antiseptic wipes|antibiotic ointment|neosporin|alcohol wipes|antiseptic cream|rubbing alcohol|hydrogen peroxide
+Tweezers|tick remover|tick key|tick tweezers|tick twister
+Anti itch cream|calamine lotion|hydrocortisone|after bite|itch cream|bite cream|sting relief
+Aloe vera|aloe|after sun|aftersun
+Fly swatter|fly swat|bug zapper|mosquito zapper|fly paper|fly trap
+Lip balm|chapstick|lip salve|chap stick
+Signal mirror|signaling mirror|mirror
+Flares|flare|flare gun|road flares|signal flare
+Survival kit|emergency kit|survival gear|ten essentials
+Wallet|money|cash|id|purse|credit card|drivers license|quarters|coins|change
+Keys|car keys|key|spare key|spare keys
+Glasses|contacts|contact lenses|spare glasses|eyeglasses|reading glasses
+Umbrella|brolly
+# ---- clothes
+Clothes|clothing|extra clothes|change of clothes|spare clothes|outfits|clean clothes|warm clothes|layers|extra layers
+Jacket|coat|warm jacket|puffer jacket|down jacket|fleece jacket|windbreaker|parka|winter coat|puffy jacket
+Sweatshirt|hoodie|sweater|jumper|fleece|pullover|hoody|sweat shirt|cardigan
+Shirts|t shirt|t shirts|tee shirts|shirt|tshirts|long sleeve shirt|tshirt|flannel|flannel shirt
+Pants|trousers|jeans|hiking pants|sweatpants|joggers|leggings|long pants|cargo pants
+Shorts|hiking shorts
+Underwear|undies|boxers|spare underwear|clean underwear
+Thermals|long johns|long underwear|base layers|thermal underwear|base layer
+Socks|extra socks|wool socks|hiking socks|thick socks|spare socks|warm socks
+Shoes|sneakers|trainers|tennis shoes|running shoes|spare shoes|camp shoes|extra shoes
+Flip flops|sandals|crocs|slides|shower shoes|camp sandals|flipflops
+Water shoes|aqua shoes|river shoes
+Rain boots|wellies|wellington boots|rubber boots|gumboots|wellingtons|rainboots
+Poncho|rain poncho|ponchos
+Rain pants|waterproof trousers|rain trousers|overtrousers|waterproof pants
+Beanie|woolly hat|wool hat|winter hat|toque|knit cap|stocking cap|bobble hat
+Gloves|mittens|work gloves|winter gloves
+Bandana|buff|neck gaiter|bandanna|neckerchief
+Scarf|neck warmer
+Laundry bag|dirty clothes bag|wet bag
+# ---- washing and the toilet
+Portable toilet|camping toilet|porta potty|camp toilet|bucket toilet|portable potty|chemical toilet|potty|porta loo
+Wet wipes|baby wipes|wipes|hand wipes|moist towelettes|body wipes|face wipes
+Hand sanitizer|sanitizer|hand sanitiser|purell|hand gel
+Soap|bar of soap|biodegradable soap|camp soap|body wash|hand soap|bar soap
+Shampoo|conditioner|shampoo and conditioner|dry shampoo
+Toothbrush|tooth brush|toothbrushes
+Toothpaste|tooth paste
+Floss|dental floss
+Deodorant|antiperspirant
+Towel|towels|bath towel|beach towel|microfiber towel|quick dry towel|camp towel|hand towel|travel towel
+Washcloth|face cloth|flannel cloth|wash cloth
+Toiletries|toiletry bag|wash bag|toiletry kit|toiletries bag|wash kit
+Hairbrush|brush|comb|hair brush
+Hair ties|hair tie|scrunchie|hair bands|bobbles|hair elastics
+Razor|shaver|shaving kit
+Solar shower|camp shower|portable shower|shower bag|camping shower|sun shower|shower tent
+Tissues|kleenex|tissue|pack of tissues
+Period products|tampons|pads|sanitary pads
+Diapers|nappies|diaper
+Lotion|moisturizer|hand cream|body lotion
+Baby powder|talcum powder|foot powder
+# ---- company
+Friends|friend|buddies|best friend|a friend|pals
+Family|mom|dad|parents|kids|siblings|brother|sister|children|cousins|grandparents|the kids
+Dog|dogs|pet|pets|puppy|the dog|my dog
+Leash|dog leash|lead|dog lead|tie out|collar|harness
+Pet food|kibble|pet bowl|dog biscuits|poop bags
+Camping gear|gear|supplies|equipment|camping equipment|camping supplies|camping kit
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

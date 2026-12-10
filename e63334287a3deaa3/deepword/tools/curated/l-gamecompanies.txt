@@ -1,0 +1,708 @@
+list: gamecompanies
+# Curated answers for the list "gamecompanies" (bank file l-gamecompanies.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
+#   585 | Name a video game company or studio
+# An open-ended list, so it is wide rather than complete: the console makers, the big publishers and the studios
+# they own, the well-known independent studios, phone and Roblox game makers, and the famous names of the arcade
+# and home-computer years, including ones that have since closed or been renamed (a closed studio is still a right
+# answer). A studio inside a bigger company is its own answer when players know it by name. Facts are as of
+# December 2026. Then: node tools/curate.js check gamecompanies
+
+[said]
+# The three console makers come first, whichever name is used for them.
+nintendo
+sony
+microsoft
+--- 3
+ea
+epic games
+ubisoft
+rockstar
+sega
+activision
+roblox
+--- 10
+mojang
+blizzard
+valve
+capcom
+atari
+bethesda
+square enix
+riot games
+konami
+bandai namco
+game freak
+2k
+supercell
+naughty dog
+bungie
+fromsoftware
+insomniac
+treyarch
+infinity ward
+the pokemon company
+--- 30
+# Past here an answer scores 70: names on a box or a loading screen that plenty of players have seen.
+take-two
+thq
+rare
+respawn
+bioware
+santa monica studio
+id software
+warner bros games
+sucker punch
+guerrilla games
+larian studios
+tt games
+platinum games
+hal laboratory
+obsidian entertainment
+rocksteady
+netherrealm
+sonic team
+midway
+snk
+atlus
+gearbox
+maxis
+popcap
+telltale
+psyonix
+mediatonic
+niantic
+king
+rovio
+zynga
+scott cawthon
+343 industries
+dice
+codemasters
+devolver digital
+paradox
+koei tecmo
+level-5
+retro studios
+intelligent systems
+remedy
+crytek
+re-logic
+coolmath games
+miniclip
+netease
+krafton
+nexon
+garena
+double fine
+firaxis
+playground games
+criterion
+monolith soft
+arc system works
+io interactive
+media molecule
+team17
+taito
+turn 10
+lucasarts
+sierra
+disney interactive
+crystal dynamics
+hello games
+supergiant games
+pocketpair
+arrowhead game studios
+team ninja
+amazon games
+gameloft
+big games
+digital extremes
+behaviour interactive
+hazelight studios
+sledgehammer games
+raven software
+polyphony digital
+arkane studios
+annapurna interactive
+scopely
+poki
+armor games
+newgrounds
+
+[lure]
+# The small studios behind giant hits, and the names players reach for to sound in the know.
+team cherry
+concernedape
+toby fox
+innersloth
+kojima productions
+cd projekt red
+tencent
+hoyoverse
+
+[gem]
+# The point-and-click studio of Putt-Putt and Freddi Fish; the rainbow-logo publisher of famously bad licensed
+# games; two brothers and their endless dwarf simulation; the text adventure house; the bee-logo maker of
+# Bomberman; the studio of Theme Park and Dungeon Keeper; the maker of programming puzzles; and the owl-logo
+# studio of Lemmings and Wipeout.
+humongous entertainment
+ljn
+bay 12 games
+infocom
+hudson soft
+bullfrog productions
+zachtronics
+psygnosis
+
+[deep]
+
+[add]
+# ---- Sony's studios, past and present
+Polyphony Digital|polyphony
+Bend Studio|sony bend
+San Diego Studio|sony san diego
+Housemarque
+Bluepoint Games|bluepoint
+Team Asobi|asobi
+Japan Studio|sie japan studio|sony japan studio
+Team Ico
+Nixxes|nixxes software
+Firesprite
+Haven Studios|haven
+Firewalk Studios|firewalk
+London Studio|sony london|sie london studio
+Evolution Studios
+Zipper Interactive
+Psygnosis|studio liverpool|sony liverpool
+Daybreak Game Company|sony online entertainment|daybreak|soe
+Arrowhead Game Studios|arrowhead
+Supermassive Games|supermassive
+Ready at Dawn
+Quantic Dream
+# ---- Microsoft's studios
+Obsidian Entertainment|obsidian
+The Coalition|coalition|black tusk
+Ninja Theory
+inXile Entertainment|inxile
+Compulsion Games|compulsion
+Undead Labs
+World's Edge
+The Initiative
+Arkane Studios|arkane|arkane lyon|arkane austin
+MachineGames|machine games
+Tango Gameworks|tango
+ZeniMax|zenimax media|zenimax online|zenimax online studios
+Lionhead Studios|lionhead
+Ensemble Studios|ensemble
+Sledgehammer Games|sledgehammer
+Raven Software|raven
+High Moon Studios|high moon
+Beenox
+Toys for Bob
+Vicarious Visions
+Neversoft
+Radical Entertainment
+# ---- Electronic Arts
+Motive Studio|ea motive|motive
+Visceral Games|visceral|ea redwood shores
+Pandemic Studios|pandemic
+Westwood Studios|westwood
+Bullfrog Productions|bullfrog
+Origin Systems|origin
+Mythic Entertainment|mythic
+Full Circle
+Glu Mobile|glu
+# ---- Ubisoft
+Massive Entertainment|massive|ubisoft massive
+Red Storm Entertainment|red storm
+Blue Byte|ubisoft blue byte
+Reflections|ubisoft reflections|reflections interactive
+RedLynx
+Ivory Tower
+Nadeo|ubisoft nadeo
+Vantage Studios
+Ketchapp
+# ---- Take-Two
+Visual Concepts
+Hangar 13
+Cloud Chamber
+Irrational Games|irrational
+Ghost Story Games
+Private Division
+Nordeus
+Socialpoint|social point
+# ---- Warner Bros.
+NetherRealm|netherrealm studios|nether realm|nrs
+Rocksteady|rocksteady studios
+Monolith Productions
+Avalanche Software
+Portkey Games|portkey
+Turbine
+# ---- Embracer and the studios that passed through it
+Embracer Group|embracer
+Crystal Dynamics
+Eidos-Montreal|eidos montreal
+Volition|deep silver volition
+Saber Interactive|saber
+4A Games
+Coffee Stain|coffee stain studios
+Deep Silver|plaion|koch media
+Dambuster Studios|dambuster
+Warhorse Studios|warhorse
+Flying Wild Hog
+Tripwire Interactive|tripwire
+Piranha Bytes
+Gunfire Games|gunfire
+Milestone
+Aspyr
+Beamdog
+Limited Run Games|limited run
+# ---- Nintendo's partners and Japan's studios
+Sonic Team
+Ryu Ga Gotoku Studio|rgg studio|rgg
+Team Ninja
+Omega Force
+Gust
+Creatures Inc|creatures
+Genius Sonority
+ILCA
+Grezzo
+Good-Feel|good feel
+NDcube|nd cube
+Next Level Games|next level
+Camelot|camelot software planning
+Sora Ltd|sora
+MercurySteam|mercury steam
+Nihon Falcom|falcom
+Nippon Ichi Software|nis|nis america|nippon ichi
+Spike Chunsoft|chunsoft|spike
+Marvelous|marvelous entertainment|xseed|xseed games
+Compile Heart
+Idea Factory
+Vanillaware
+Grasshopper Manufacture|grasshopper
+Treasure
+Hudson Soft|hudson
+Irem
+Data East
+Jaleco
+Sunsoft
+Technos Japan|technos
+Banpresto
+Tri-Ace|tri ace
+CyberConnect2|cyberconnect 2|cc2
+Dimps
+Tose
+Cygames
+DeNA
+GungHo|gungho online entertainment
+Mixi
+Colopl
+Bokeh Game Studio|bokeh
+Game Arts
+Clover Studio|clover
+Cave
+Toaplan
+Compile
+Kemco
+Natsume
+Aksys Games|aksys
+Inti Creates
+Arika
+Q-Games|q games
+Mistwalker
+Yostar
+NEC|nec home electronics
+Bandai Namco Studios
+# ---- South Korea and China
+NCSoft|nc soft
+Smilegate
+Netmarble
+Com2uS
+Kakao Games|kakao
+Pearl Abyss
+Shift Up
+Gravity
+Game Science
+Kuro Games|kuro
+Hypergryph
+Papergames|infold games|infold
+Lilith Games|lilith
+Moonton
+TiMi Studio Group|timi|timi studios
+Lightspeed Studios|lightspeed
+Perfect World|perfect world entertainment
+# ---- Europe
+Techland
+11 bit studios|11 bit|eleven bit studios
+People Can Fly
+Bloober Team|bloober
+CI Games
+Avalanche Studios|avalanche studios group
+Fatshark
+Frictional Games|frictional
+Starbreeze|starbreeze studios|overkill software|overkill
+Hazelight Studios|hazelight
+Embark Studios|embark
+Landfall|landfall games
+Ghost Ship Games|ghost ship
+Iron Gate|iron gate studio
+Playdead
+Funcom
+Frozenbyte
+CCP Games|ccp
+Colossal Order
+Vlambeer
+Asobo Studio|asobo
+Don't Nod|dontnod|dontnod entertainment
+Focus Entertainment|focus home interactive|focus
+Nacon|bigben interactive
+Spiders
+Cyanide
+Amplitude Studios|amplitude
+Sloclap
+Motion Twin
+Sandfall Interactive|sandfall
+Eden Games
+Yager
+Daedalic Entertainment|daedalic
+Deck13
+Egosoft
+Wargaming|wargaming net
+Gaijin Entertainment|gaijin
+GSC Game World|gsc
+Frogwares
+Mundfish
+Battlestate Games|battlestate
+Playrix
+ZeptoLab
+Outfit7
+Bohemia Interactive|bohemia
+Amanita Design|amanita
+SCS Software|scs
+Croteam
+Rebellion|rebellion developments
+Creative Assembly
+Sports Interactive
+Relic Entertainment|relic
+Two Point Studios|two point
+Frontier Developments|frontier
+Jagex
+Bossa Studios|bossa
+Splash Damage
+Sumo Digital|sumo
+The Chinese Room
+Roll7
+Facepunch Studios|facepunch
+nDreams
+Hutch
+Introversion Software|introversion
+Kinetic Games
+Semiwork
+Stunlock Studios|stunlock
+Keen Software House
+Owlcat Games|owlcat
+ZA/UM|zaum
+Paradox Development Studio
+Metacore
+Voodoo
+Wooga
+InnoGames
+Moon Active
+Dream Games
+Peak Games
+Quantic Foundry
+505 Games
+Kepler Interactive|kepler
+Raw Fury
+Curve Games|curve digital|curve
+Chucklefish
+# ---- North America: big and mid-sized studios
+Hi-Rez Studios|hi rez|hirez
+Turtle Rock Studios|turtle rock
+High Voltage Software|high voltage
+Iron Galaxy
+Certain Affinity
+Panic Button
+Grinding Gear Games|ggg
+Harmonix
+Cryptic Studios|cryptic
+ArenaNet|arena net
+5th Cell|fifth cell
+Heavy Iron Studios|heavy iron
+Cloud Imperium Games|cloud imperium|roberts space industries
+Phoenix Labs
+Digital Eclipse
+Nightdive Studios|nightdive|night dive
+WayForward|wayforward technologies|way forward
+Hinterland
+Ludia
+Digital Extremes
+Behaviour Interactive|behavior interactive|behaviour
+Red Barrels
+Endnight Games|endnight
+Studio Wildcard|wildcard
+Unknown Worlds|unknown worlds entertainment
+Ironmace
+Second Dinner
+Big Huge Games
+Kabam
+Jam City
+Machine Zone
+Big Fish Games|big fish
+Playtika
+Pocket Gems
+Majesco|majesco entertainment
+Annapurna Interactive|annapurna
+Humble Games|humble bundle|humble
+Private Division
+tinyBuild|tiny build
+Nicalis
+Finji
+Panic
+Amazon Games|amazon game studios|amazon
+Netflix Games|netflix
+Oculus Studios|oculus|meta|meta quest
+Disney Interactive|disney|disney interactive studios|disney games
+Unity|unity technologies
+GameStop|game stop|eb games
+Raw Thrills
+# ---- independent studios and solo makers
+Supergiant Games|supergiant
+Klei Entertainment|klei
+Yacht Club Games|yacht club
+Team Meat
+Mega Crit|megacrit
+Subset Games|subset
+Extremely OK Games|maddy makes games|exok
+Studio MDHR|mdhr
+Red Hook Studios|red hook
+Ludeon Studios|ludeon
+Hopoo Games|hopoo
+Night School Studio|night school
+Giant Sparrow
+Campo Santo
+Fullbright|the fullbright company
+Thekla
+Polytron
+Team Salvato
+Scott Cawthon|scottgames|scott games
+Steel Wool Studios|steel wool
+Mob Entertainment|mob games
+House House
+Dodge Roll
+Heart Machine
+Drinkbox Studios|drinkbox
+Capybara Games|capy|capybara
+Thunder Lotus|thunder lotus games
+Sabotage Studio|sabotage
+Lizardcube
+Dotemu
+The Game Kitchen|game kitchen
+Nomada Studio|nomada
+Poncle
+LocalThunk|local thunk
+Black Salt Games|black salt
+Massive Monster
+Witch Beam
+League of Geeks
+Thatgamecompany|that game company|tgc
+Giant Squid
+Moon Studios
+Aggro Crab
+Free Lives
+Ghost Town Games
+Young Horses
+No Brakes Games
+Boneloaf
+Squad
+Bay 12 Games|bay 12|bay twelve games
+Kitfox Games|kitfox
+Zachtronics
+Wube Software|wube
+Harebrained Schemes|harebrained
+Cyan|cyan worlds
+Stress Level Zero
+Beat Games
+Owlchemy Labs|owlchemy
+Schell Games
+Another Axiom
+Against Gravity|rec room inc|rec room
+# ---- phone game makers
+Halfbrick|halfbrick studios
+Imangi Studios|imangi
+SYBO|sybo games
+Kiloo
+Hipster Whale
+PikPok
+# ---- Roblox studios
+Big Games|big games studio
+Uplift Games|uplift
+Gamefam
+Voldex
+Splitting Point Studios|splitting point
+Rolve
+Do Big Studios|do big
+StyLiS Studios|stylis
+Paradoxum Games|paradoxum
+Gamer Robot
+# ---- web game sites
+Kongregate
+Nitrome
+CrazyGames|crazy games
+Addicting Games|addictinggames
+# ---- famous names of the arcade, console and home-computer years
+LucasArts|lucasfilm games|lucas arts
+Sierra|sierra on-line|sierra entertainment|sierra online
+Broderbund|brøderbund|broderbund software
+MicroProse
+Interplay|interplay entertainment|interplay productions
+Black Isle Studios|black isle
+The 3DO Company|3do|3do company
+Acclaim|acclaim entertainment
+Accolade
+Epyx
+Infocom
+Looking Glass Studios|looking glass
+Ion Storm
+3D Realms|apogee|apogee software|apogee entertainment
+Troika Games|troika
+Humongous Entertainment|humongous
+The Learning Company|learning company
+MECC
+Knowledge Adventure|jumpstart
+Strategic Simulations|ssi
+New World Computing
+Dynamix
+Shiny Entertainment|shiny
+Rainbow Studios
+Free Radical Design|free radical
+Factor 5
+Silicon Knights
+Iguana Entertainment|iguana
+Eidos Interactive|eidos
+Core Design
+Ocean Software|ocean
+Gremlin Interactive|gremlin graphics|gremlin
+Sensible Software
+Bitmap Brothers|the bitmap brothers
+Argonaut Software|argonaut games|argonaut
+US Gold
+Virgin Interactive|virgin games|virgin
+Mindscape
+GT Interactive
+Hasbro Interactive
+Vivendi Games|vivendi universal games|vivendi
+Titus Interactive|titus
+Crave Entertainment|crave
+LJN
+Working Designs
+Cinemaware
+Spectrum HoloByte
+Imagic
+Parker Brothers
+Coleco
+Mattel Electronics|mattel|intellivision
+Magnavox
+Tiger Electronics|tiger
+Commodore
+Williams Electronics|williams|wms
+Exidy
+Cinematronics
+Gottlieb
+Stern|stern electronics|stern pinball
+# ---- more ways to write the answers the list has
+nintendo|nintendo of america|nintendo epd|nintendo co|nintendo ead
+sony|sie|playstation studios|sony computer entertainment|sce|sony playstation|ps
+microsoft|xbox studios|microsoft gaming|microsoft studios|microsoft game studios|microsoft xbox
+sega|sega sammy|sega of america|sega enterprises
+ea|ea games|electronic arts inc
+ubisoft|ubi|ubi soft|ubisoft montreal|ubisoft entertainment
+epic games|epic megagames|epic games inc
+atari|atari inc|infogrames|atari games|atari sa
+activision|activision blizzard|activision publishing
+blizzard|blizz|blizzard north
+valve|valve corporation|valve software
+mojang|mojang ab
+rockstar|rockstar north|dma design|rockstar san diego|r star|rockstar studios
+capcom|capcom co
+konami|konami digital entertainment
+square enix|square|squaresoft|enix|square soft|squeenix|sqex
+bandai namco|bandai|namco bandai|bandai namco entertainment
+bethesda|bethesda softworks|bethesda game studios|bgs
+riot games|riot games inc
+game freak|gamefreak
+2k|2k sports|two k
+fromsoftware|fromsoft|from soft
+naughty dog|naughtydog
+take-two|take two|take 2|take-two interactive|t2
+thq|thq inc
+rare|rareware|rare ltd|ultimate play the game
+cd projekt red|cdpr|cd project red|cd project|gog|cd projekt s a
+innersloth|inner sloth
+hoyoverse|cognosphere|mi ho yo
+tencent|tencent games|level infinite
+niantic|niantic labs
+king|king digital|king com
+rovio|rovio entertainment
+bioware|bio ware
+id software|id|id tech
+team cherry|teamcherry
+the pokemon company|pokemon company|pokemon|tpc|tpci|pokemon company international
+hal laboratory|hal|hal labs|hal lab
+platinum games|platinum
+sucker punch|sucker punch productions
+santa monica studio|sony santa monica|santa monica|sie santa monica
+guerrilla games|guerilla games|guerilla
+kojima productions|kojipro|kojima|kojima pro
+warner bros games|warner bros|wb|warner brothers|warner bros interactive|wbie|warner brothers games
+tt games|travellers tales games|tt
+midway|midway games|bally midway
+snk|snk playmore
+taito|taito corporation
+koei tecmo|koei|tecmo|tecmo koei
+level-5|level 5|level five
+gearbox|gearbox software|gearbox entertainment
+firaxis|firaxis games
+maxis|maxis software
+double fine|double fine productions
+krafton|pubg corporation|bluehole|pubg studios
+netease|netease games|net ease
+343 industries|343|343i
+playground games|playground
+turn 10|turn 10 studios|turn ten
+dice|ea dice
+codemasters|codies
+retro studios|retro
+intelligent systems|intsys
+monolith soft|monolithsoft
+arc system works|arcsys|arc sys
+remedy|remedy entertainment
+crytek|cry tek
+io interactive|ioi|io
+media molecule|mediamolecule
+concernedape|concerned ape|eric barone
+toby fox|tobyfox
+coolmath games|coolmath|cool math
+supercell|super cell
+bungie|bungie studios|bungie inc
+insomniac|insomniac studios
+respawn|respawn studios
+psyonix|psyonix studios
+zynga|zynga inc
+mediatonic|media tonic
+atlus|atlus usa
+larian studios|larian games
+devolver digital|devolver games
+paradox|paradox games
+scopely|scopely inc
+miniclip|mini clip
+newgrounds|new grounds
+garena|sea limited
+nexon|nexon games
+roblox|roblox studio|roblox corp
+
+[drop]
+
+[show]

@@ -51,7 +51,6 @@ breadfruit
 black walnut
 elder
 pomelo
-blood orange
 sweet cherry
 hawthorn
 nutmeg
@@ -142,7 +141,6 @@ yuzu
 bergamot
 calamondin
 bitter orange
-blood orange
 longan
 rambutan
 mangosteen

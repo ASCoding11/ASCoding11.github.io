@@ -2,29 +2,70 @@ list: ~466
 # Curated answers for the list "~466" (bank file p466.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   466 | Name a metric (SI) prefix, like kilo-
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ~466 prints them).
+# A closed set: the 24 SI prefixes, quecto (10^-30) to quetta (10^30). The last four (ronna, quetta, ronto, quecto)
+# were added in November 2022, and the October 2026 General Conference added none (checked December 2026). Nothing to add but
+# spellings. Old non-SI prefixes (myria-) and the binary ones (kibi-, mebi-) are left out on purpose.
 # Then: node tools/curate.js check ~466
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: the three on every ruler and bag of flour, then computers and science class.
+kilo
+milli
+centi
+--- 3
+mega
+giga
+micro
+nano
+tera
+deci
+deca
+--- 10
+hecto
+pico
+peta
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "biggest one" that everybody who knows one big prefix names.
+yotta
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The four newest prefixes (2022), honestly little-known: ronna and quetta for huge numbers, ronto and quecto for tiny.
+ronna
+quetta
+ronto
+quecto
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Not named above, so they score 90: exa, zetta, femto, atto, zepto, yocto (all weight 1 or 2, deep without a line).
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- spellings only
+kilo|killo|kilo prefix
+milli|mili|millie
+centi|senti
+mega|megga
+giga|gigga
+micro|mikro|mu
+nano|nanno
+tera|terra
+deci|desi
+deca|dekka|da
+hecto|hekto|hecta
+pico|piko
+peta|petta
+exa|exxa
+zetta|zeta
+yotta|yota|yatta
+femto|fempto
+atto|ato
+zepto|zeppto
+yocto|yokto|yacto
+ronna|rona
+quetta|queta|kwetta
+ronto|rontto
+quecto|quekto|kwecto
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
