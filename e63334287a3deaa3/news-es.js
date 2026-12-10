@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Covers say the game's name at the top": "Las portadas llevan el nombre del juego arriba",
+    "Each cover in What's new now has the game's name across the top instead of Back Room, so you can see whose news it is at a glance.": "Cada portada de Novedades lleva ahora el nombre del juego arriba en lugar de Back Room, para que veas de un vistazo de qué juego es la noticia.",
     "New game: Rimshot": "Juego nuevo: Rimshot",
     "Rimshot": "Rimshot",
     "Basketball": "Básquet",

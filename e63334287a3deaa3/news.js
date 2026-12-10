@@ -111,6 +111,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-09', version: '2.44.1', title: 'Covers say the game\'s name at the top', kind: 'fix',
+     items: [
+      'Each cover in What\'s new now has the game\'s name across the top instead of Back Room, so you can see whose news it is at a glance.']},
     {date: '2026-12-09', version: '2.44', title: 'New game: Rimshot', kind: 'game',
      games: ['Rimshot'], img: 'm/thumbs/rimshot.jpg', tags: ['Rimshot', 'Basketball', '2 players'], items: [
       'Rimshot is one-on-one streetball at a single hoop: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
