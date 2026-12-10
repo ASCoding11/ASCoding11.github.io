@@ -353,7 +353,10 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   var at=document.createElement('p');var ab=document.createElement('b');ab.textContent='Want more games, or have an idea?';
   at.append(ab,' Tell us in the suggestion box at the top of the page.');
   var abtn=document.createElement('button');abtn.type='button';abtn.setAttribute('data-feedback-open','');abtn.textContent='Tell us ↑';
-  ask.append(at,abtn);$('lists').append(ask);
+  // and, inside the same note, the small "Ask for a game back" form (feedback.js fills in data-bring-back).
+  var bb=document.createElement('div');bb.setAttribute('data-bring-back','');
+  ask.append(at,abtn,bb);$('lists').append(ask);
+  if(window.BackRoomFeedback&&BackRoomFeedback.mountBack)BackRoomFeedback.mountBack(bb);
 
   function showContinue(){
     var g=byId[store.get('m:last')],c=$('cont');
