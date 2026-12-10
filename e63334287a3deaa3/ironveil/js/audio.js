@@ -558,6 +558,24 @@
     for (let i = 0; i < 16; i++) k.add(d, k.metal(0.08, k.j(520, 0.15), [1, 1.7, 2.9], 0.018), 0.22, 0.05 + i * 0.158);
     return d;
   });
+  /* the grenade in the hands (actions.js): off its strap (webbing dragged, the lever's hook letting go), the pin drawn
+     (a short scrape of wire and the ring's small ring), and the lever springing away as it leaves the hand */
+  S('nade_off', { vars: 2, prio: 2, vol: 0.5, jit: 0.06, peak: 0.8 }, function (k) {
+    const d = k.buf(0.3);
+    k.add(d, rustle(k, 0.2, k.j(1300, 0.15), 3), 0.9); k.add(d, clack(k, k.j(1700), 0.01, 180), 0.8, 0.1); k.add(d, k.metal(0.12, k.j(2900, 0.05), [1, 1.6, 2.4], 0.02, 0.25), 0.25, 0.105);
+    return d;
+  });
+  S('nade_pin', { vars: 2, prio: 2, vol: 0.55, jit: 0.04, peak: 0.85 }, function (k) {
+    const d = k.buf(0.4), f = k.j(4300, 0.04);
+    k.add(d, scrape(k, 0.05, 3200, 5200, 2), 0.5); k.add(d, clack(k, k.j(2600), 0.006), 0.7, 0.045);
+    k.add(d, k.metal(0.3, f, [1, 1.47, 2.09, 2.9], 0.05, 0.25), 0.55, 0.05);
+    return d;
+  });
+  S('nade_lever', { vars: 2, prio: 2, vol: 0.5, jit: 0.04, peak: 0.85 }, function (k) {
+    const d = k.buf(0.5), f = k.j(3100, 0.05);
+    k.add(d, clack(k, k.j(1500), 0.008, 220), 0.9); k.add(d, k.metal(0.4, f, [1, 1.52, 2.31, 3.4], 0.07, 0.25), 0.7, 0.004); k.add(d, k.nz(0.01, 'hp', 5000, 0.7, 0.001), 0.4, 0);
+    return d;
+  });
   S('ping', { vars: 2, prio: 2, vol: 0.5, jit: 0.03, peak: 0.8 }, function (k) {       // the rifle's empty clip springing out, then landing
     const d = k.buf(0.75), f = k.j(2650, 0.03);
     k.add(d, k.metal(0.6, f, [1, 1.52, 2.31, 3.07, 4.4], 0.11, 0.25), 1, 0); k.add(d, k.nz(0.012, 'hp', 4500, 0.7, 0.002), 0.5, 0);

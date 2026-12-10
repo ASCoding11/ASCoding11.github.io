@@ -19,7 +19,7 @@
    bolt, mag, trigger, lhand, rhand and the muzzle, eject, sight and magWell points). */
 (function () {
   'use strict';
-  const MO = window.MO, W = MO.weapon = { reloading: false, nades: 2, inspT: 0, spread: 0.03, flashOnGun: 0.3, scopeK: 0, swayP: 0, swayY: 0, breath: 1, holding: false, gasping: false };      // flashOnGun: fx.js F.forGun; scopeK: how far into the scope view (0-1); sway: the scope's drift, added to the view (player.js)
+  const MO = window.MO, W = MO.weapon = { reloading: false, nades: 2, stowK: 0, inspT: 0, spread: 0.03, flashOnGun: 0.3, scopeK: 0, swayP: 0, swayY: 0, breath: 1, holding: false, gasping: false };      // flashOnGun: fx.js F.forGun; scopeK: how far into the scope view (0-1); sway: the scope's drift, added to the view (player.js)
   /* kick: how hard a shot moves the view, vk: how hard it moves the gun in the hands (both 1.3 times what they were until
      December 2026: the guns felt too tame); zoom: how many times nearer things look aimed (0: the usual, about 1.4 times
      at the default field of view; the M1 rifle is for distance, so it brings things twice as near) */
@@ -164,7 +164,7 @@
   /* the start of a mission (or a checkpoint): the mission's two guns, full, the first in the hands */
   W.reset = (lo) => {
     loadout(lo || missionGuns());
-    W.nades = 2; W.inspT = 0; meleeT = 0; meleeCool = 0; melTgt = null; melLanded = true; for (const q in rc) rc[q].x = rc[q].v = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; owed = 0; smokeH = 0; wasFire = false;
+    W.nades = 2; W.stowK = 0; W.inspT = 0; meleeT = 0; meleeCool = 0; melTgt = null; melLanded = true; for (const q in rc) rc[q].x = rc[q].v = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; owed = 0; smokeH = 0; wasFire = false;
     cyc = -1; rl = null; breath = 1; gasp = 0; gaspLock = false; steadyK = 0; scoped = false; W.holding = false; W.gasping = false; W.breath = 1; W.scopeK = 0; W.swayP = W.swayY = 0;
     ST.forEach((s, i) => { s.ammo = GUNS[i].mag; s.reserve = GUNS[i].reserve; s.open = false;
       if (s.M) { s.M.mag.position.copy(s.magBase); s.M.mag.rotation.set(0, 0, 0); s.M.mag.visible = !GUNS[i].bolt; s.M.lhand.position.copy(s.lBase); s.M.lhand.quaternion.set(0, 0, 0, 1); s.M.rhand.position.copy(s.rBase); s.M.rhand.quaternion.set(0, 0, 0, 1); s.M.rhand.visible = true; if (s.M.bhand) s.M.bhand.visible = false; s.M.root.visible = false; } });
@@ -278,6 +278,8 @@
     MO.buzz(110, 1); MO.fx.jolt(0.55); P.kickP -= 0.022; P.kickY -= 0.034; P.kickR -= 0.022; P.lungeT = 0; P.vel.x *= 0.15; P.vel.z *= 0.15;      // the blow stops you dead: the view knocked back the other way
     if (killed && (behind || unaware)) MO.emit('msg', MO.T('Silent takedown'));
   }
+  /* a grenade needs both hands: not while they are busy with the gun (actions.js lowers it on its sling with W.stowK, 0 to 1) */
+  W.canThrow = () => !W.reloading && swT <= 0 && meleeT <= 0 && cyc < 0 && W.scopeK < 0.3 && !rl;
   W.throwKick = () => { sp.dy.v -= 1.4; sp.kp.v -= 1.6; sp.kr.v += 1.2; };
   /* the bolt gun's moving parts: the bolt (lift and draw, 0 to 1), and the right hand, which leaves the grip for the knob.
      Off the grip the right hand is a second model, a fist closed round the knob (M.bhand, its origin the knob's centre), and
@@ -294,7 +296,7 @@
   W.update = (dt) => {
     const P = MO.player, I = MO.input, A = MO.audio;
     cool -= dt; heat = Math.max(0, heat - dt * 1.6); dryT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
-    if (P.alive && !MO.R.hideWeapon) {
+    if (P.alive && !MO.R.hideWeapon && !(W.stowK > 0.02)) {      // (not while the hands are on a grenade)
       if (I.slotP) W.swap(I.slotP - 1); else if (I.swapP && LO.length > 1) W.swap(1 - LO.indexOf(cur));
       if (I.reloadP) W.startReload();
       if (G.bolt && rl && I.fire && !wasFire && S.ammo > 0) rl.stop = true;       // firing ends a round-by-round reload with what is in
@@ -478,7 +480,8 @@
     if (W.inspT > 0) { const ti = 2.6 - W.inspT, k = MO.smoother(ti / 0.45) * MO.smoother(W.inspT / 0.45), sw = Math.sin(ti * 2.4);
       root.position.x -= 0.07 * k; root.position.y += 0.035 * k; root.position.z += 0.06 * k; root.rotation.y += (0.85 + 0.25 * sw) * k; root.rotation.z -= (0.45 + 0.35 * sw) * k; root.rotation.x += 0.12 * k; }
     if (swK > 0) { root.position.y -= 0.26 * swK; root.position.x += 0.04 * swK; root.rotation.x -= 0.55 * swK; root.rotation.z += 0.3 * swK; }
-    root.visible = !MO.R.hideWeapon && W.scopeK < 0.55;      // behind the scope the gun is out of sight
+    if (W.stowK > 0) { const k = W.stowK; root.position.y -= 0.34 * k; root.position.x -= 0.03 * k; root.position.z += 0.05 * k; root.rotation.x -= 0.7 * k; root.rotation.z += 0.4 * k; }      // down on its sling while you throw a grenade
+    root.visible = !MO.R.hideWeapon && W.scopeK < 0.55 && W.stowK < 0.97;      // behind the scope the gun is out of sight
     flashT -= dt; flash.visible = flashT > 0; flashMat.uniforms.uA.value = MO.sat(flashT / 0.05) * (MO.flashK || 1);
     const u = MO.R.mFinal.uniforms; u.uFlash.value = MO.damp(u.uFlash.value, 0, 40, dt);
     W.spread = (MO.lerp(G.hip, G.ads, aim) + MO.sat(P.speed / 6) * 0.02 + heat * 0.02);
