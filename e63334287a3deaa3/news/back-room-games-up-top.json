@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "The Back Room: games closer to the top",
+  "cover": "Games up top",
+  "tags": ["Back Room"],
+  "items": [
+    "On a computer, Hot right now, Playing now, Party and Online sit in a column beside the games, so the game tabs start right under What's new.",
+    "Fixed the Back Room sometimes showing half of its new look (big coloured buttons and the old fonts) until the page was refreshed."
+  ],
+  "es": {
+    "The Back Room: games closer to the top": "The Back Room: los juegos más arriba",
+    "Games up top": "Juegos más arriba",
+    "Back Room": "Back Room",
+    "On a computer, Hot right now, Playing now, Party and Online sit in a column beside the games, so the game tabs start right under What's new.": "En la computadora, Lo más jugado ahora, Jugando ahora, Grupo y En línea están en una columna al lado de los juegos, así que las pestañas de juegos empiezan justo debajo de Novedades.",
+    "Fixed the Back Room sometimes showing half of its new look (big coloured buttons and the old fonts) until the page was refreshed.": "Arreglamos que The Back Room a veces mostraba solo la mitad de su nuevo estilo (botones grandes de colores y las letras viejas) hasta recargar la página."
+  }
+}
