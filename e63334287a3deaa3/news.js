@@ -111,6 +111,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-09', version: '2.46', title: 'New game: Ringout', kind: 'game',
+     games: ['Ringout'], img: 'm/thumbs/ringout.jpg', tags: ['Ringout', 'Wrestling', '2 players'], items: [
+      'Ringout is a push-out wrestling duel in a round ring: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
+      'Shove, Brace and Sidestep each beat another: a shove into a brace bounces off, and a well-timed sidestep sends the shover sliding toward the edge.',
+      'Near the edge you teeter: push back toward the middle fast and you can still stay in.',
+      'Six animal wrestlers, four bot levels from Easy to Expert, and three rings: a clay courtyard, a slippery ice floe and a rooftop at night.',
+      'Your wins against the bot and your best winning run go on the Leaderboards.',
+      'Open it by typing ascoding11.com/ringout.']},
     {date: '2026-12-09', version: '2.45', title: 'New game: Tread Duel', kind: 'game',
      games: ['Tread Duel'], img: 'm/thumbs/tread-duel.jpg', tags: ['Tread Duel', 'Tanks', '2 players'], items: [
       'Tread Duel is a top-down tank duel: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',

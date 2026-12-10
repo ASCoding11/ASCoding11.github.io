@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New game: Ringout": "Juego nuevo: Ringout",
+    "Ringout": "Ringout",
+    "Wrestling": "Lucha",
+    "2 players": "2 jugadores",
+    "Ringout is a push-out wrestling duel in a round ring: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.": "Ringout es un duelo de lucha para sacar al otro de un círculo: juega contra el bot o contra un amigo en el mismo teclado (WASD contra las flechas) o con dos mandos.",
+    "Shove, Brace and Sidestep each beat another: a shove into a brace bounces off, and a well-timed sidestep sends the shover sliding toward the edge.": "Empujar, Plantarse y Esquivar le ganan cada uno a otro: un empujón contra alguien plantado rebota, y una esquiva a tiempo manda al que empuja deslizándose hacia el borde.",
+    "Near the edge you teeter: push back toward the middle fast and you can still stay in.": "Cerca del borde te tambaleas: empuja hacia el centro rápido y todavía puedes seguir dentro.",
+    "Six animal wrestlers, four bot levels from Easy to Expert, and three rings: a clay courtyard, a slippery ice floe and a rooftop at night.": "Seis luchadores animales, cuatro niveles de bot de Fácil a Experto y tres círculos: un patio de arcilla, un témpano resbaloso y una azotea de noche.",
+    "Your wins against the bot and your best winning run go on the Leaderboards.": "Tus victorias contra el bot y tu mejor racha de victorias van a las Tablas de posiciones.",
+    "Open it by typing ascoding11.com/ringout.": "Ábrelo escribiendo ascoding11.com/ringout.",
     "New game: Tread Duel": "Juego nuevo: Tread Duel",
     "Tread Duel": "Tread Duel",
     "Tanks": "Tanques",
