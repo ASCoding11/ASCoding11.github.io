@@ -431,3 +431,7 @@ Scottish fold
 Calico cat|calico
 Burmese cat
 Archaeopteryx
+# Everyday names the prompt files rank that the list did not take (allanimals prompt files 497 and others).
+bulldog|english bulldog|british bulldog
+Egyptian Mau|egyptian mau cat
+English setter

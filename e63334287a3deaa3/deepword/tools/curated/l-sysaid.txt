@@ -199,15 +199,15 @@ Notified|notify|notifies|notifying
 Revealed|reveal|reveals|revealing
 Disclosed|disclose|discloses|disclosing
 Divulged|divulge|divulges|divulging
-Let slip|lets slip|leting slip|let it slip
+Let slip|lets slip|letting slip|let it slip
 Confided|confide|confides|confiding
 Pointed out|point out|points out|pointing out
 Indicated|indicate|indicates|indicating
 Specified|specify|specifies|specifying
-Put|puts|puting|put it|phrased|phrase|worded|word
+Put|puts|putting|put it|phrased|phrase|worded|word
 Went on|go on|goes on|going on|goes on|going on|continued|continue|continues|continuing
 Resumed|resume|resumes|resuming
-Began|begin|begins|begining|begins|beginning|begun|started|start|starts|starting
+Began|begin|begins|beginning|begun|started|start|starts|starting
 Concluded|conclude|concludes|concluding|finished|finish|finishes|finishing
 Repeated|repeat|repeats|repeating|said again|echoed|echo|echoes|echoing
 Reiterated|reiterate|reiterates|reiterating
@@ -245,7 +245,7 @@ Predicted|predict|predicts|predicting|forecast|forecasts|forecasting|prophesied|
 Decreed|decree|decrees|decreeing
 Dictated|dictate|dictates|dictating
 Broadcast|broadcasts|broadcasting|broadcasted
-Quoth|quoths|quothing
+Quoth
 # ---- asking
 Inquired|inquire|inquires|inquiring|enquired|enquire|enquires|enquiring
 Queried|query|queries|querying
@@ -280,7 +280,7 @@ Protested|protest|protests|protesting
 Disagreed|disagree|disagrees|disagreeing
 Shot back|shoot back|shoots back|shooting back|fired back|fire back|fires back|firing back
 Came back|come back|comes back|coming back|came back with
-Snapped back|snap back|snaps back|snaping back|snaps back|snapping back
+Snapped back|snap back|snaps back|snapping back
 Talked back|talk back|talks back|talking back|answered back|answer back|backchatted|sassed|sass
 Acknowledged|acknowledge|acknowledges|acknowledging
 Conceded|concede|concedes|conceding
@@ -296,9 +296,9 @@ Interjected|interject|interjects|interjecting
 Interposed|interpose|interposes|interposing
 Chimed in|chime in|chimes in|chiming in
 Piped up|pipe up|pipes up|piping up|piped|pipe|pipes|piping
-Put in|puts in|puting in
+Put in|puts in|putting in
 Broke in|break in|breaks in|breaking in|broken in
-Cut in|cuts in|cuting in
+Cut in|cuts in|cutting in
 Ventured|venture|ventures|venturing
 Offered|offer|offers|offering
 Proposed|propose|proposes|proposing
@@ -310,7 +310,7 @@ Threatened|threaten|threatens|threatening
 Instructed|instruct|instructs|instructing
 Directed|direct|directs|directing
 Commanded|command|commands|commanding
-Bade|bid|bids|biding|bids|bidding|bidden
+Bade|bid|bids|bidding|bidden
 # ---- telling off and teasing
 Scolded|scold|scolds|scolding
 Chided|chide|chides|chiding
@@ -332,7 +332,7 @@ Harrumphed|harrumph|harrumphs|harrumphing
 Tutted|tut|tuts|tutting
 Grunted|grunt|grunts|grunting
 Snarled|snarl|snarls|snarling
-Spat|spit|spits|spiting|spitted
+Spat|spit|spits|spitting
 Seethed|seethe|seethes|seething
 Fumed|fume|fumes|fuming
 Raged|rage|rages|raging

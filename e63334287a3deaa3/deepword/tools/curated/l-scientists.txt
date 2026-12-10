@@ -1,5 +1,198 @@
 list: scientists
+# Curated answers for the list "scientists" (bank file l-scientists.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompt that uses the list:
+#   265 | Name a famous scientist
+# The data has nearly 4,000 people, so the work here is the said order, a few famous scientists it missed, and the
+# business people, presidents, writers and explorers it let in who are not scientists.
+# Then: node tools/curate.js check scientists
+
+[said]
+# Most said first: the poster on every science-room wall, then the inventors and the space people.
+albert einstein
+isaac newton
+marie curie
+--- 3
+charles darwin
+thomas edison
+nikola tesla
+galileo
+stephen hawking
+robert oppenheimer
+gregor mendel
+--- 10
+louis pasteur
+copernicus
+archimedes
+aristotle
+bill nye
+alan turing
+alexander graham bell
+leonardo da vinci
+neil degrasse tyson
+benjamin franklin
+dmitri mendeleev
+pythagoras
+george washington carver
+katherine johnson
+carl sagan
+alexander fleming
+jane goodall
+johannes kepler
+rosalind franklin
+edwin hubble
+--- 30
+# Past here an answer scores 70: famous scientists most people can name, but few say first.
+ada lovelace
+richard feynman
+niels bohr
+max planck
+michael faraday
+james clerk maxwell
+enrico fermi
+erwin schrodinger
+werner heisenberg
+ernest rutherford
+alfred nobel
+ivan pavlov
+sigmund freud
+jonas salk
+euclid
+hippocrates
+watson
+crick
+rachel carson
+antonie van leeuwenhoek
+edward jenner
+robert hooke
+tycho brahe
+ptolemy
+democritus
+john dalton
+antoine lavoisier
+robert boyle
+james watt
+alessandro volta
+carl linnaeus
+alfred wegener
+lise meitner
+grace hopper
+tim berners-lee
+mae jemison
+sally ride
+florence nightingale
+wright brothers
+srinivasa ramanujan
+peter higgs
+paul dirac
+john von neumann
+roger penrose
+michio kaku
+brian cox
+david attenborough
+jennifer doudna
+katalin kariko
+anthony fauci
+richard dawkins
+jacques cousteau
+hypatia
+ibn sina
+al khwarizmi
+eratosthenes
+robert koch
+joseph lister
+william harvey
+andreas vesalius
+edmond halley
+lord kelvin
+henry cavendish
+pierre curie
+wernher von braun
+robert goddard
+charles babbage
+blaise pascal
+rene descartes
+leonhard euler
+carl friedrich gauss
+temple grandin
+dian fossey
+steve irwin
+james lovelock
+stephen jay gould
+vera rubin
+
+[lure]
+# The "clever" picks lots of people reach for.
+hedy lamarr
+mary anning
+ignaz semmelweis
+tu youyou
+henrietta leavitt
+chien-shiung wu
+
+[gem]
+# Real scientists a few players will know: the Peter Rabbit author who studied fungi, the Queen guitarist with a PhD
+# in astrophysics, the doctor who mapped a cholera outbreak to one water pump, the woman who mapped the ocean floor,
+# the "Shark Lady", the chemist who fought leprosy with oil from a tree, the Indian rocket scientist who became
+# president, and the polymath who wrote the book of optics a thousand years ago.
+beatrix potter
+brian may
+john snow
+marie tharp
+eugenie clark
+alice ball
+apj abdul kalam
+ibn al-haytham
+
+[deep]
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Sebastian Münster|Sebastian Munster
+# Famous scientists the data missed.
+Anthony Fauci|dr fauci|fauci
+John Snow
+Robert Goddard
+APJ Abdul Kalam|abdul kalam|a p j abdul kalam
+Demis Hassabis
+Geoffrey Hinton
+Fei-Fei Li
+Louis Leakey
+Mary Leakey
+Eugenie Clark|the shark lady
+James Lind
+Elizabeth Blackwell
+Ellen Ochoa
+Copernicus|nicolaus copernicus|nicholas copernicus
+
+[drop]
+# Not scientists: business people, leaders, writers, explorers and others the data let in.
+Steve Jobs
+Walt Disney
+Henry Ford
+Christopher Columbus
+Thomas Jefferson
+Charles Dickens
+Theodore Roosevelt
+James Cameron
+Herbert Hoover
+Samuel Colt
+Louis Braille
+Nostradamus
+Ferdinand Porsche
+Sequoyah
+Arthur C. Clarke
+Henry David Thoreau
+Lewis Carroll
+Margaret Thatcher
+Ferdinand I of Bulgaria
+Margaret Atwood
+James Cook
+Bobby Fischer
+Stamford Raffles
+Leo Fender
+Edward Abbey
+Seneca the Younger
+John Browning
+Charles Lindbergh
+Johannes Gutenberg
+Immanuel Kant

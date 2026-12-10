@@ -1,22 +1,94 @@
 prompt: 36 | Name a language spoken in Asia
-# List "languages", filter ^(chinese|japanese|hindi|korean|arabic|vietnamese|thai|tagalog|bengali|urdu|punjabi|tamil|telugu|marathi|gujarati|cantonese|indonesian|malay|farsi|hebrew|turkish|mongolian|tibetan|nepali|sinhala|burmese|khmer|lao|malayalam|kannada|kazakh|uzbek|georgian|armenian|azerbaijani)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "languages". The data tags languages by where they are spoken, so about 1,500 are taken. Lines the prompt's
+# short filter does not name are under [add] so they can be ranked.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+chinese
+japanese
+korean
+--- 3
+hindi
+arabic
+vietnamese
+thai
+tagalog
+cantonese
+hebrew
+--- 10
+farsi
+turkish
+urdu
+bengali
+punjabi
+indonesian
+malay
+tamil
+russian
+telugu
+mongolian
+nepali
+tibetan
+khmer
+burmese
+lao
+gujarati
+marathi
+sinhala
+kannada
+--- 30
+malayalam
+kazakh
+uzbek
+georgian
+armenian
+azerbaijani
+hokkien
+hmong
+pashto
+kurdish
+javanese
+uyghur
+kyrgyz
+tajik
+turkmen
+aramaic
+sanskrit
 
 [lure]
 
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
-
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Real Asian languages a few players will know: the language of Japan's first people, the national language of
+# Bhutan, the language of East Timor, the language of the old Qing emperors, the language of the Hunza valley that
+# is related to no other, the last Yeniseian language of Siberia, the language of the Maldives, and Okinawa's own.
+ainu
+dzongkha
+tetum
+manchu
+burushaski
+ket
+dhivehi
+okinawan
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+sanskrit
+russian
+hokkien
+hmong
+pashto
+kurdish
+javanese
+uyghur
+kyrgyz
+tajik
+turkmen
+aramaic
+ainu
+dzongkha
+tetum
+manchu
+burushaski
+ket
+dhivehi
+okinawan
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

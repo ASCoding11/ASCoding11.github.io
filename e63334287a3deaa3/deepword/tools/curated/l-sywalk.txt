@@ -195,7 +195,7 @@ Squelch|squelches|squelching|squelched
 Paddle|paddles|paddling|paddled
 Slosh|sloshes|sloshing|sloshed
 Scuff|scuffs|scuffing|scuffed
-Drag your feet|drags your feet|draging your feet|draged your feet|drag one's feet|dragging your feet|drag my feet|shuffle your feet
+Drag your feet|drags your feet|dragged your feet|drag one's feet|dragging your feet|drag my feet|shuffle your feet
 Schlep|schleps|schlepping|schlepped|shlep|schlepp
 Stump|stumps|stumping|stumped
 Galumph|galumphs|galumphing|galumphed
@@ -208,7 +208,7 @@ Edge|edges|edging|edged
 Steal|steals|stealing|stole|stolen
 Lope|lopes|loping|loped
 Lollop|lollops|lolloping|lolloped
-Swan|swans|swaning|swaned|swan about|swan around|swanning
+Swan|swans|swanned|swan about|swan around|swanning
 Parade|parades|parading|paraded
 Troop|troops|trooping|trooped
 File|files|filing|filed

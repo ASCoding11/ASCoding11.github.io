@@ -1,22 +1,81 @@
 prompt: 498 | Name an animal that starts with F
-# List "allanimals", filter ^f. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^f. A line must pass the filter as it is written ("foal", "filly", which the list
+# keeps as spellings of horse). This prompt's own lines come before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Fox, frog and fish are what nearly everyone says; then the flamingo and the falcon, then the bugs.
+fox
+frog
+fish
+--- 3
+flamingo
+falcon
+ferret
+fly
+flea
+firefly
+fennec fox
+--- 10
+fawn
+foal
+fruit bat
+flying squirrel
+finch
+flounder
+flying fish
+frilled lizard
+fire ant
+fur seal
+fallow deer
+field mouse
+fiddler crab
+french bulldog
+fin whale
+funnel web spider
+fruit fly
+flatworm
+filly
+florida panther
+--- 30
+fire salamander
+fairy penguin
+fire bellied toad
+flying lemur
+frogfish
+flycatcher
+frigatebird
+flying frog
+fox squirrel
+fairy wren
+fieldfare
+firecrest
+flicker
+fulmar
+fish eagle
+fish owl
+flathead
+filefish
+fighting fish
+fire coral
+feather star
+fruit chafer
+fox snake
+fence lizard
+freshwater crocodile
+false killer whale
+frilled shark
+fiddleback
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The fishing cat that dives for its dinner, Madagascar's cat-like top hunter, the deep-sea fish with the
+# biggest teeth for its size, the tiny glider with a tail like a feather, the reef fish with glowing cheeks, the
+# snake that flattens itself to glide between trees, the South American pit viper with the lance-shaped head,
+# and the little lizard that glides on rib-wings.
+fishing cat
+fossa
+fangtooth
+feathertail glider
+flashlight fish
+flying snake
+fer de lance
+flying dragon

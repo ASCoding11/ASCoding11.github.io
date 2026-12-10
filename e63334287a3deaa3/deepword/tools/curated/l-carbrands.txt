@@ -224,13 +224,13 @@ Holsman
 Brush|brush runabout
 Metz
 Hupp|hupp yeats
-Bantam|american bantam
+american bantam|bantam
 Henry J
 Rambler|nash rambler
 Plymouth|plymoth
 # ---- Britain
 BAC|briggs automotive company|bac mono
-Radical|radical sportscars
+radical sportscars|radical
 Westfield|westfield sportscars
 Ultima|ultima sports
 Lister
@@ -272,7 +272,7 @@ Artega
 Brabus
 RUF|ruf automobile
 Sono|sono motors
-Apollo|apollo automobil
+apollo automobil|apollo|gumpert
 Alpina|bmw alpina
 Glas|hans glas
 Messerschmitt|messerschmidt

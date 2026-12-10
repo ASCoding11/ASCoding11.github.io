@@ -117,7 +117,7 @@ gawk|gawks|gawking|gawked|gawk at|gawp at|gawp|gawping|gawped|gawps
 squint|squints|squinting|squinted|squint at|a squint
 spy|spies|spying|spied|spying|spied|spy on|spying on|spied on
 peep|peeps|peeping|peeped|peep at|have a peep|take a peep
-glare|glares|glaring|glared|glare at
+glare|glares|glaring|glared|glare at|dirty look|a dirty look|evil eye|the evil eye|death stare|stink eye
 ogle|ogles|ogling|ogled
 gape|gapes|gaping|gaped
 goggle|goggles|goggling|goggled
@@ -131,7 +131,7 @@ contemplate|contemplates|contemplating|contemplated
 eyeball|eyeballs|eyeballing|eyeballed
 check out|checks out|checking out|checked out|check it out|check that out|checking it out|check over
 take a look|takes a look|taking a look|took a look|taken a look|have a look|had a look|having a look|give a look|a look|take a look at|have a look at
-get a load of|gets a load of|geting a load of|got a load of|gotten a load of
+get a load of|gets a load of|getting a load of|got a load of|gotten a load of
 rubberneck|rubbernecks|rubbernecking|rubbernecked
 leer|leers|leering|leered|leer at
 glower|glowers|glowering|glowered|glower at
@@ -146,6 +146,8 @@ Catch sight of|catches sight of|catching sight of|caught sight of|catch a sight 
 Keep an eye on|keeps an eye on|keeping an eye on|kept an eye on|keep watch|keep watch over|keep tabs on|keep an eye out
 Watch over|watches over|watching over|watched over
 Make out|makes out|making out|made out
+Pick out|picks out|picking out|picked out
+Distinguish|distinguishes|distinguishing|distinguished
 Take in|takes in|taking in|took in|taken in
 Spectate|spectates|spectating|spectated
 Sightsee|sightsees|sightseeing|sightsaw
@@ -204,7 +206,7 @@ Scout|scouts|scouting|scouted|scout around|scout out
 Probe|probes|probing|probed
 Investigate|investigates|investigating|investigated
 Delve|delves|delving|delved|delve into
-Dig|digs|diging|diged|dig around|dig through
+Dig|digs|digging|dug|dig around|dig through
 # ---- a look, the noun: a quick one
 Gander|take a gander|have a gander|a gander
 Butcher's|a butcher's|have a butcher's|butchers|butcher's hook|butchers hook|have a butchers
@@ -239,6 +241,8 @@ Image
 Style
 Outfit|outfits|fit|fits|getup|get up|clothes|clothing|attire|garb
 Vibe|vibes
+Ensemble
+Trend|trends
 Aesthetic|aesthetics|esthetic
 # ---- the house looks onto the sea
 Overlook|overlooks|overlooking|overlooked|overlooking
@@ -248,4 +252,4 @@ Give onto|gives onto|giving onto|gave onto|given onto|gives onto|give on to
 Open onto|opens onto|opening onto|opened onto|opens onto
 # ---- look out: watch out
 Watch out|watches out|watching out|watched out|watch it|watch out for|look out|lookout|look out for
-Beware|bewares|bewaring|bewared
+Beware

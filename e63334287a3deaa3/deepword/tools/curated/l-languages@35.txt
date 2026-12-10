@@ -1,22 +1,99 @@
 prompt: 35 | Name a language spoken in Europe
-# List "languages", filter ^(english|spanish|french|german|italian|russian|portuguese|dutch|greek|latin|swedish|turkish|polish|norwegian|danish|finnish|icelandic|irish|welsh|scots gaelic|czech|slovak|hungarian|romanian|bulgarian|ukrainian|serbian|croatian|bosnian|slovenian|albanian|macedonian|lithuanian|latvian|estonian|catalan|basque|galician|breton|yiddish|maltese)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "languages". The data tags languages by where they are spoken, so about 280 are taken. Lines the prompt's
+# short filter does not name are under [add] so they can be ranked.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+french
+spanish
+german
+--- 3
+italian
+english
+russian
+portuguese
+greek
+dutch
+polish
+--- 10
+swedish
+irish
+norwegian
+danish
+latin
+finnish
+ukrainian
+welsh
+turkish
+icelandic
+hungarian
+czech
+romanian
+scots gaelic
+croatian
+serbian
+bulgarian
+albanian
+catalan
+basque
+--- 30
+slovak
+slovenian
+bosnian
+macedonian
+lithuanian
+latvian
+estonian
+galician
+breton
+yiddish
+maltese
+belarusian
+luxembourgish
+flemish
+frisian
+sicilian
+corsican
+sardinian
+occitan
+sami
+romani
+scots
 
 [lure]
 
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
-
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Real European languages a few players will know: the fourth language of Switzerland, the language of the Faroe
+# Islands, the Slavic language of eastern Germany, the language of the Baltic coast near Gdansk, the Latin-born
+# language of the Balkan shepherds, the Baltic Finnic language whose last native speaker died in 2013, and the two
+# Celtic languages brought back in the Isle of Man and Cornwall.
+romansh
+faroese
+sorbian
+kashubian
+aromanian
+livonian
+manx
+cornish
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+belarusian
+luxembourgish
+flemish
+frisian
+sicilian
+corsican
+sardinian
+occitan
+sami
+romani
+scots
+romansh
+faroese
+sorbian
+kashubian
+aromanian
+livonian
+manx
+cornish
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

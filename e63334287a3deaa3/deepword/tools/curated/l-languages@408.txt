@@ -1,22 +1,60 @@
 prompt: 408 | Name a language that ends in AN
-# List "languages", filter an$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "languages", filter an$.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+italian
+german
+russian
+--- 3
+korean
+norwegian
+ukrainian
+hungarian
+romanian
+indonesian
+persian
+--- 10
+hawaiian
+croatian
+serbian
+bulgarian
+albanian
+armenian
+georgian
+mongolian
+tibetan
+samoan
+tongan
+latvian
+lithuanian
+estonian
+slovenian
+macedonian
+catalan
+galician
+bosnian
+belarusian
+--- 30
+tahitian
+fijian
+haitian
+slovakian
 
 [lure]
 
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
-
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Real languages ending in AN a few players will know: the language of North Ossetia, the island languages of
+# Sardinia and Sicily, the language of Naples, the language of north-east Italy, the Latin-born language of the
+# Balkan shepherds, the language of Palau, and the Turkic language of the Tuva republic.
+ossetian
+sardinian
+sicilian
+neapolitan
+friulian
+aromanian
+palauan
+tuvan
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

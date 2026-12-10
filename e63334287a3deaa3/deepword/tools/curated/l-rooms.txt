@@ -310,6 +310,10 @@ Vault|vault room|walk in safe|walk in vault
 Electrical room|electrical closet|meter room|generator room|battery room|network closet|comms room
 Gear room|ski room|drying room|bike room|equipment room
 
+Smoking room|cigar room|smoking parlor|smoking parlour
+Observatory|home observatory
+Cloffice|closet office
+
 [drop]
 # Rooms, but not rooms in a house: school, hospital, hotel, office, court, ship and theatre rooms from the data.
 classroom

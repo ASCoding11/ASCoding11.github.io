@@ -32,17 +32,14 @@ coral
 jade
 tangerine
 raspberry
-gold
-silver
 amber
 pearl
 mustard
 apricot
 caramel
---- 30
-ivory
 eggplant
 wine
+--- 30
 coffee
 fuchsia
 periwinkle
@@ -229,6 +226,10 @@ cerise
 # cream in screamin), or only by a data spelling that is a different colour.
 teal
 cardinal
+# Gold and silver are metals and ivory is tusk, not a food, flower or gem.
+gold
+silver
+ivory
 platinum
 dark purple
 sky blue

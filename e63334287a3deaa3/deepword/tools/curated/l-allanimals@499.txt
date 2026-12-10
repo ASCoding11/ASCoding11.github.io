@@ -1,22 +1,71 @@
 prompt: 499 | Name an animal that starts with I
-# List "allanimals", filter ^i. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^i. A line must pass the filter as it is written. This prompt's own lines come
+# before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# I is a hard letter: iguana and impala are what most people find, then the ibis and the ibex, and many fall
+# back on "insect". The Indian and Iberian animals and the Irish dogs follow.
+iguana
+impala
+ibis
+--- 3
+ibex
+insect
+inchworm
+indian elephant
+iberian lynx
+irish setter
+irish wolfhound
+--- 10
+inland taipan
+indian cobra
+irukandji
+indian rhino
+isopod
+indigo bunting
+indian python
+indian tiger
+italian greyhound
+invertebrate
+indian runner duck
+island fox
+imperial eagle
+indian leopard
+indian peafowl
+indian star tortoise
+indigo snake
+indian bullfrog
+ichneumon wasp
+irish terrier
+--- 30
+indochinese tiger
+indian wolf
+indian bison
+indian flying fox
+indian ringneck
+indian myna
+indian gharial
+irish hare
+icelandic horse
+icelandic sheep
+iberian wolf
+iguanodon
+inca tern
+imperial moth
+imperial angelfish
+indian grey mongoose
+indus river dolphin
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The lemur that sings like a whale, the jellyfish that can turn itself young again, the fish with clear,
+# antifreeze blood, the moth with two big eyes on its hindwings, the round-headed river dolphin of the Mekong and
+# Irrawaddy, the woodpecker birders still hunt for, the purple-and-maroon squirrel the size of a cat, and the
+# gorgeous little tit of Hawaii... no: the scarlet Hawaiian honeycreeper with a sickle bill.
+indri
+immortal jellyfish
+icefish
+io moth
+irrawaddy dolphin
+ivory billed woodpecker
+indian giant squirrel
+iiwi
