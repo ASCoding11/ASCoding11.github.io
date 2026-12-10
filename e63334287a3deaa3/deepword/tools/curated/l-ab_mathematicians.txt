@@ -89,13 +89,11 @@ Legendre
 Mobius
 Chebyshev
 Minkowski
-Pythagoras of Samos|Pythagoras
 Apollonius
 Heron
 Cardano
-Venn|john venn
+John Venn
 Florence Nightingale
-Grace Hopper
 
 [lure]
 # The "clever" picks lots of people reach for: the Alice author, the Alexandria scholar, the paradox man.
@@ -133,12 +131,7 @@ De Morgan|augustus de morgan
 Somerville|mary somerville
 Turing|alan turing
 Boole|george boole
-Germain|sophie germain
 Galileo|galileo galilei
-Khayyam|omar khayyam
-Godel|kurt godel
-Galois|evariste galois
-Hypatia|hypatia of alexandria
 # Famous people with real mathematics the data missed.
 John Venn|venn
 Florence Nightingale

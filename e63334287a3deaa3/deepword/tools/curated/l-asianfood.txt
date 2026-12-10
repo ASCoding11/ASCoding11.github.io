@@ -41,12 +41,12 @@ kung pao chicken
 wonton soup
 korean bbq
 biryani
+--- 30
 edamame
 gyoza
 naan
 samosa
 beef and broccoli
---- 30
 # 70 from here: well-known dishes that fewer people say first.
 korean fried chicken
 bao
@@ -63,7 +63,6 @@ mongolian beef
 egg drop soup
 hot and sour soup
 chop suey
-lo mein
 congee
 tom yum
 green curry
@@ -127,7 +126,6 @@ tom kha
 gyudon
 katsudon
 oyakodon
-ramen
 karaage
 shabu shabu
 sukiyaki
@@ -223,7 +221,7 @@ Chaat|papdi chaat
 Uttapam|uthappam
 Upma
 Poha
-Paratha|parotta
+Paratha
 Roti
 Jalebi
 Rasmalai|ras malai

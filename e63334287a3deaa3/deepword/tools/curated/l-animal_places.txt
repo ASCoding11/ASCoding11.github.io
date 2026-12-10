@@ -282,7 +282,7 @@ Bern|berne
 Abu Dhabi
 Khartoum
 Kampala
-Kuching
+# Kuching (only a folk story links it to "cat") and Leon (from the Latin for a legion, not a lion) were taken out.
 Surabaya
 # Hidden in English place names.
 Hartford
@@ -323,7 +323,6 @@ Point Lobos
 Isla de Lobos|lobos island
 La Paloma
 Aguilas
-Leon
 Vaca Muerta
 Lagoa dos Patos|patos lagoon
 Tortuguero

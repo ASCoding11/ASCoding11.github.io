@@ -1,22 +1,67 @@
 prompt: 501 | Name an animal that starts with N
-# List "allanimals", filter ^n. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^n. A line must pass the filter as it is written ("nanny goat", "nemo"). This
+# prompt's own lines come before the list's. Narwhal is one of the list's lures, but under N it is simply what
+# a class says second, so it is ranked here.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+newt
+narwhal
+nightingale
+--- 3
+numbat
+nurse shark
+nautilus
+nuthatch
+nile crocodile
+nanny goat
+nemo
+--- 10
+northern cardinal
+neon tetra
+nudibranch
+nightjar
+nutria
+nyala
+norway rat
+newfoundland
+northern fur seal
+night heron
+nile monitor
+northern pike
+nightcrawler
+nubian goat
+nile perch
+needlefish
+nighthawk
+natterjack toad
+nilgai
+napoleon wrasse
+--- 30
+nandu
+north american beaver
+northern gannet
+northern flicker
+northern harrier
+nine banded armadillo
+noctule
+nutcracker
+norway lobster
+northern leopard frog
+northern water snake
+nursery web spider
+north american porcupine
+northern elephant seal
+northern white rhinoceros
+neanderthal
+nematode
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The only truly night-living monkey, the jewel-green pigeon with a cape of long plumes, the desert beetle that
+# drinks the fog on its back, New Guinea's wild dog that yodels, Hawaii's own goose, and one of the rarest
+# mammals on earth, a burrowing wombat of central Queensland.
+night monkey
+nicobar pigeon
+namib desert beetle
+new guinea singing dog
+nene
+northern hairy nosed wombat

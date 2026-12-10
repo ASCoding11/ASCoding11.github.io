@@ -1,0 +1,770 @@
+list: ~533
+# Curated answers for the list "~533" (bank file p533.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   533 | Name something you find in a fridge
+# Open-ended: any food, drink or thing people really keep in a fridge, plus the fridge's own parts (the
+# hand-written list takes those). The hand-written list lumped many different things into one answer (pizza under
+# pasta, cheddar under cream cheese, chicken under meat), so the common ones are split out to their own answers
+# here and their old spelling dropped.
+# Then: node tools/curate.js check ~533
+
+[said]
+# What people say first: the milk, eggs and cheese, then the drinks, the leftovers and the sauces in the door.
+milk
+eggs
+cheese
+--- 3
+butter
+juice
+leftovers
+ketchup
+yogurt
+water
+vegetables
+--- 10
+soda
+fruit
+meat
+lettuce
+mayonnaise
+chicken
+ham
+apples
+jam
+mustard
+cream
+hot sauce
+pickles
+salad dressing
+pizza
+bread
+grapes
+carrots
+strawberries
+cucumber
+--- 30
+bacon
+sausages
+lunch meat
+hot dogs
+tomatoes
+peppers
+celery
+oranges
+lemons
+sour cream
+whipped cream
+cream cheese
+margarine
+hummus
+salsa
+bbq sauce
+soy sauce
+chocolate
+cake
+pudding
+jello
+cheesecake
+pie
+chocolate milk
+oat milk
+iced tea
+energy drink
+coffee creamer
+cottage cheese
+string cheese
+tofu
+fish
+salmon
+shrimp
+rice
+pasta
+soup
+sandwich
+takeaway
+nut butter
+nutella
+olives
+guacamole
+garlic
+ginger
+fresh herbs
+broccoli
+mushrooms
+spinach
+avocado
+melon
+berries
+ice pack
+medicine
+smoothie
+kombucha
+sparkling water
+maple syrup
+pesto
+lunchbox
+dog food
+eggnog
+lemonade
+salami
+cookie dough
+custard
+trifle
+mousse
+potato salad
+coleslaw
+sushi
+leftover pizza
+spring onions
+onions
+kale
+cabbage
+cherries
+watermelon
+pineapple
+blueberries
+peaches
+plums
+kiwi
+mango
+limes
+relish
+horseradish
+worcestershire sauce
+fish sauce
+tomato paste
+honey
+bagels
+tortillas
+coffee
+nuts
+flour
+fridge light
+shelves
+crisper drawer
+egg tray
+magnets
+butter dish
+
+[lure]
+baking soda
+batteries
+nail polish
+mold
+smell
+makeup
+film
+pizza box
+
+[gem]
+sourdough starter
+flower bulbs
+worms
+insulin
+kimchi
+eye drops
+miso
+flowers
+
+[deep]
+
+[add]
+# ---- answers split out of a hand-written answer that lumped them together (the old spelling is dropped below)
+Chicken|chicken|rotisserie chicken|cooked chicken|chicken breasts|raw chicken|chicken thighs
+Ham|ham|sliced ham|ham slices
+Bacon|bacon|streaky bacon|back bacon|turkey bacon
+Sausages|sausages|sausage|bratwurst|breakfast sausages
+Lunch meat|deli meat|lunch meat|cold cuts|luncheon meat|sliced meat|cold meats|lunchmeat
+Salami|salami|pepperoni|chorizo|prosciutto|parma ham|charcuterie
+Hot dogs|hot dogs|hot dog|frankfurters|wieners|franks
+Turkey|turkey|sliced turkey|leftover turkey|turkey slices
+Mince|mince|beef|ground beef|minced beef|ground meat|hamburger meat
+Steak|steak|steaks
+Carrots|carrots|carrot|baby carrots|carrot sticks
+Cucumber|cucumber|cucumbers
+Tomatoes|tomatoes|tomato|cherry tomatoes
+Peppers|peppers|bell peppers|capsicum|red peppers|green peppers
+Celery|celery|celery sticks
+Broccoli|broccoli
+Spinach|spinach|baby spinach
+Mushrooms|mushrooms|mushroom|button mushrooms
+Onions|onions|onion|red onion|half an onion
+Spring onions|spring onions|green onions|scallions
+Kale|kale
+Cabbage|cabbage|red cabbage
+Courgette|courgette|zucchini|courgettes|zucchinis
+Fresh herbs|herbs|fresh herbs|coriander|parsley|basil|mint|cilantro|dill|chives|thyme|rosemary
+Apples|apples|apple|green apples|red apples
+Grapes|grapes|green grapes|red grapes
+Strawberries|strawberries|strawberry
+Berries|berries|blueberries|raspberries|blackberries|mixed berries
+Oranges|oranges|orange|clementines|satsumas|mandarins|tangerines
+Lemons|lemons|limes|lemon|lime|half a lemon
+Melon|melon|watermelon|cantaloupe|honeydew|melon slices
+Avocado|avocado|avocados|half an avocado
+Cherries|cherries
+Pineapple|pineapple|pineapple chunks
+Sour cream|sour cream|creme fraiche|soured cream
+Whipped cream|whipped cream|squirty cream|reddi wip|cool whip|whipping cream
+Coffee creamer|coffee creamer|creamer|half and half|coffee mate|non dairy creamer
+Olives|olives|olive|green olives|black olives|kalamata olives
+Salsa|salsa|pico de gallo|salsa verde
+Bbq sauce|bbq sauce|barbecue sauce|barbeque sauce
+Soy sauce|soy sauce|soya sauce|tamari|kikkoman
+Relish|relish|sweet relish|hot dog relish|piccalilli
+Pesto|pesto|basil pesto|red pesto
+Maple syrup|maple syrup|syrup|pancake syrup|golden syrup
+Horseradish|horseradish|horseradish sauce|creamed horseradish
+Worcestershire sauce|worcestershire sauce|worcester sauce|lea and perrins
+Fish sauce|fish sauce|oyster sauce|hoisin|hoisin sauce|nam pla
+Tomato paste|tomato paste|tomato puree
+Curry paste|curry paste|thai curry paste|red curry paste|green curry paste
+Chutney|chutney|mint sauce|mango chutney|mint jelly|branston pickle
+Tartar sauce|tartar sauce|tartare sauce
+Sweet chili sauce|sweet chili sauce|sweet chilli sauce
+Salad cream|salad cream
+Brown sauce|brown sauce|hp sauce|steak sauce|a1 sauce
+Guacamole|guacamole|guac
+Tzatziki|tzatziki|raita
+cheese|cheddar|mozzarella|parmesan|feta|halloumi|brie|gouda|edam|swiss cheese|provolone|monterey jack|colby|red leicester|gruyere|emmental|stilton|blue cheese|goats cheese|goat cheese|camembert|ricotta|mascarpone|manchego|pecorino|burrata|grated cheese|shredded cheese|block of cheese
+Cottage cheese|cottage cheese
+String cheese|string cheese|cheese strings|babybel|mini babybel|cheese sticks
+Cheese slices|cheese slices|kraft singles|american cheese|processed cheese|cheese singles
+Salmon|salmon|smoked salmon|lox|salmon fillets
+Shrimp|prawns|shrimp|king prawns|cooked prawns
+Tuna|tuna|tuna salad|tuna mayo
+Crab sticks|crab sticks|seafood sticks|surimi|imitation crab
+Fish fingers|fish fingers|fish sticks
+Rice|rice|cooked rice|leftover rice|fried rice
+Noodles|noodles|leftover noodles|lo mein|chow mein
+Soup|soup|leftover soup
+Stew|stew|casserole|chili|chilli|chili con carne
+Curry|curry|leftover curry
+Lasagna|lasagna|lasagne
+Pizza|pizza|cold pizza|pizza slices|leftover pizza
+Sandwich|sandwich|sandwiches|subs|sub
+Takeaway|takeaway|chinese takeaway|takeout|chinese food|chinese takeout|doggy bag
+Tortillas|tortillas|wraps|tortilla|wrap|tortilla wraps
+Lunchbox|lunch|lunchbox|packed lunch|lunch box|bento|lunchables
+Meal prep|meal prep|meal prep containers|prepped meals
+Baby food|baby food|baby puree|baby food jars|pouches
+Ready meal|ready meal|microwave meal|ready meals|tv dinner
+Cheesecake|cheesecake
+Pie|pie|pumpkin pie|apple pie|lemon meringue pie|cream pie|key lime pie|pies
+Trifle|trifle
+Jello|jello|jelly dessert|jell o|jelly pots|gelatin
+Pudding|pudding|rice pudding|pudding cups|snack pack|tapioca pudding
+Custard|custard|custard pots|flan
+Mousse|mousse|chocolate mousse
+Chocolate|chocolate|chocolate bar|chocolates|chocolate bars|kit kat
+Sweets|sweets|candy|gummy bears
+Cookie dough|cookie dough|biscuit dough|cookie dough tub
+Pastry|pastry|puff pastry|shortcrust pastry|pie crust|filo
+Dough|dough|croissant dough|pizza dough|crescent rolls|pillsbury dough|pillsbury
+Cinnamon rolls|cinnamon rolls|cinnamon roll dough
+Chocolate milk|chocolate milk|strawberry milk|flavoured milk|flavored milk|yazoo|nesquik
+Milkshake|milkshake|milkshakes|protein shake|protein shakes
+Kefir|kefir
+Buttermilk|buttermilk
+Smoothie|smoothie|smoothies|innocent smoothie
+Iced coffee|iced coffee|cold brew|frappuccino|starbucks bottles
+Iced tea|iced tea|sweet tea|ice tea|arizona
+Kombucha|kombucha
+Energy drink|energy drink|energy drinks|red bull|monster|celsius|prime
+Sports drink|sports drink|gatorade|powerade|lucozade|electrolyte drink
+Coconut water|coconut water
+Sparkling water|sparkling water|tonic water|fizzy water|soda water|seltzer|la croix|club soda
+Squash|squash|cordial|kool aid|ribena|robinsons
+Lemon juice|lemon juice|lime juice|jif lemon|bottled lemon juice
+milk|lactose free milk|goats milk|whole milk|skimmed milk|semi skimmed milk|skim milk|2 percent milk|gallon of milk|carton of milk|pint of milk|a1 milk
+Insulin|insulin|insulin pens
+Eye drops|eye drops
+Nail polish|nail polish|nail varnish
+Makeup|makeup|face mask|sheet masks|skincare|face cream|serum|lipstick|perfume|eye cream
+Batteries|batteries|battery
+Film|film|camera film
+Vitamins|vitamins|probiotics|probiotic
+Fridge light|light|fridge light|lightbulb|bulb
+Shelves|shelf|shelves|glass shelf|door shelf
+Crisper drawer|drawer|vegetable drawer|crisper|crisper drawer|salad drawer|drawers
+Egg tray|egg tray|egg holder|egg rack
+Butter dish|butter dish|butter compartment
+Ice maker|ice maker|water dispenser|ice dispenser
+Magnets|magnets|fridge magnets
+Freezer|freezer|freezer compartment|ice box
+Thermometer|thermometer|fridge thermometer|thermostat|temperature dial
+Door|door|door seal|gasket
+Ginger|ginger|ginger root|fresh ginger|ginger paste
+Chillies|chillies|chilies|chili peppers|green chillies|red chillies|birds eye chillies
+Lemongrass|lemongrass
+Bean sprouts|bean sprouts|beansprouts|mung bean sprouts
+Kimchi|kimchi|kimchee
+Sauerkraut|sauerkraut|kraut
+Miso|miso|miso paste|white miso|red miso
+Tahini|tahini|tahina
+Harissa|harissa
+Gochujang|gochujang|korean chili paste
+Yeast|yeast|fresh yeast
+Sourdough starter|sourdough starter|starter|levain|sourdough culture
+Stock|stock|broth|bone broth|chicken stock|chicken broth
+Gravy|gravy|leftover gravy
+Lard|lard|dripping|beef dripping|duck fat|bacon grease
+Nutella|nutella|chocolate spread|hazelnut spread
+Honey|honey
+Bread|bread|loaf|sliced bread|bread loaf
+Bagels|bagels|bagel
+Flour|flour|almond flour|wholemeal flour|rye flour
+Nuts|nuts|seeds|walnuts|pecans|almonds|pine nuts|flax seeds|chia seeds
+Coffee|coffee|coffee beans|ground coffee
+juice|grape juice|cranberry juice|tomato juice|pineapple juice|prune juice|carrot juice|vegetable juice|v8|capri sun|sunny d|fruit juice|oj|tropicana
+Worms|bait|worms|live bait|nightcrawlers|earthworms|fishing bait|maggots
+Cat food|cat food|tinned cat food|wet cat food
+Tupperware|tupperware|containers|plastic containers|lunch containers
+Foil|foil|cling film|tin foil|aluminium foil|aluminum foil|plastic wrap|saran wrap|clingfilm
+Jars|jar|jars|empty jars|mason jars
+Mold|something moldy|mould|mold|old food|expired food|science experiment|mystery container|moldy cheese|mouldy food|out of date food|rotten food|spoiled milk|sour milk
+Smell|smell|bad smell|weird smell|stink
+Empty bottles|bottle|bottles|carton|cartons|tub|tubs|empty carton|empty milk carton
+# ---- more spellings for answers the list already has
+eggs|free range eggs|egg carton|box of eggs|dozen eggs|hard boiled eggs|boiled eggs|quail eggs|duck eggs|egg whites|liquid egg|deviled eggs|devilled eggs
+butter|salted butter|unsalted butter|block of butter|stick of butter|butter sticks|kerrygold|lurpak|garlic butter
+yogurt|yoghurts|yogurts|greek yogurt|greek yoghurt|natural yogurt|yogurt pots|yoghurt pots|skyr|go gurt|gogurt|yogurt tubes|frubes|petit filous|fromage frais|quark|labneh
+juice|orange juice|apple juice|juices|carton of juice|fresh juice|orange juice carton
+ketchup|tomato ketchup|catsup|heinz ketchup|red sauce
+mayonnaise|mayonaise|hellmanns|kewpie mayo|kewpie|aioli|garlic mayo|vegan mayo|miracle whip
+mustard|dijon mustard|dijon|yellow mustard|english mustard|wholegrain mustard|honey mustard|french mustard
+soda|cola|coca cola|coke zero|diet coke|fanta|dr pepper|root beer|ginger ale|ginger beer|cream soda|irn bru|fizzy drink|soft drink|cans of coke|cans of soda|seven up|7up|mountain dew
+water|cold water|bottles of water|water bottles|filtered water|brita|brita filter|water filter
+lettuce|iceberg lettuce|romaine|romaine lettuce|little gem|lettuce leaves|bag of salad|bagged salad|salad leaves|mixed leaves|salad greens|spring mix|leafy greens
+leftovers|leftover|last nights leftovers|leftover food|yesterdays dinner|food from last night
+jam|jelly|strawberry jam|raspberry jam|grape jelly|preserves|jams|conserve
+salad dressing|ranch dressing|caesar dressing|thousand island|blue cheese dressing|italian dressing|french dressing|balsamic dressing|honey mustard dressing|salad dressings
+cream cheese|philadelphia|philly cheese|soft cheese|neufchatel|cream cheese spread
+margarine|flora|i cant believe its not butter|buttery spread|vegan butter|clover|stork
+hummus|humus|hummous|houmus|dips|bean dip|french onion dip|spinach dip|onion dip
+tofu|beancurd|bean curd|silken tofu
+oat milk|almond milk|soy milk|soya milk|coconut milk|oatly|rice milk|cashew milk|plant milk|plant based milk|dairy free milk
+cake|birthday cake|leftover cake|slice of cake|cream cake|chocolate cake|carrot cake|cakes
+pickles|pickle|gherkin|dill pickles|pickled onions|capers|jalapenos|pickled jalapenos|pickled eggs|pickled beetroot|pickled ginger|cornichons|pickled vegetables
+hot sauce|sriracha|tabasco|franks red hot|frank s red hot|cholula|valentina|chili sauce|chilli sauce|peri peri sauce|nandos sauce|sauces|condiments|sauce
+medicine|medicines|antibiotics|liquid antibiotics|calpol|childrens medicine|prescription|vaccines|allergy shots|epipen|eye ointment|suppositories|ear drops|nasal spray|pills
+ice pack|ice packs|gel pack|cold pack|freezer pack
+baking soda|bicarb|bicarb soda|arm and hammer|odor absorber|odour absorber|fridge deodorizer|charcoal deodoriser
+dog food|pet food|dog treats|raw dog food|wet dog food|pet medicine|cat treats
+pizza box|takeout box|takeaway box|takeout containers|pizza boxes|leftover pizza box
+# ---- dairy and eggs
+Ghee|ghee|clarified butter
+Yakult|yakult|probiotic drink|actimel|yogurt drink|drinking yogurt|danone
+Lassi|lassi|mango lassi|ayran|doogh
+Eggnog|eggnog|egg nog
+Clotted cream|clotted cream
+Double cream|double cream|single cream|heavy cream|heavy whipping cream|cream for cooking|cooking cream|thickened cream
+Paneer|paneer|cottage cheese indian|chhena
+Breast milk|breast milk|expressed milk|pumped milk|bottles of breast milk
+Baby formula|baby formula|formula|baby bottles|ready made formula
+# ---- fruit
+Fruit salad|fruit salad|cut fruit|fruit cups|fruit pots|pre cut fruit|chopped fruit
+Pears|pears|pear
+Nectarines|nectarines|nectarine|apricots|apricot
+Figs|figs|fresh figs
+Pomegranate|pomegranate|pomegranate seeds|pomegranate arils
+Lychees|lychees|lychee|litchi|rambutan|longan
+Papaya|papaya|pawpaw
+Grapefruit|grapefruit|grapefruits
+Dragon fruit|dragon fruit|pitaya
+Starfruit|starfruit|star fruit|carambola
+Persimmon|persimmon|persimmons|sharon fruit
+Cranberries|cranberries|cranberry sauce
+Apple sauce|apple sauce|applesauce|apple sauce cups|apple puree
+Rhubarb|rhubarb
+Currants|redcurrants|blackcurrants|gooseberries
+# ---- vegetables
+Rocket|rocket|arugula
+Bok choy|bok choy|pak choi|bok choi|choy sum
+Aubergine|aubergine|eggplant|brinjal
+Brussels sprouts|brussels sprouts|brussel sprouts|sprouts
+Asparagus|asparagus
+Corn on the cob|corn on the cob|corn|sweetcorn|corn cobs|ears of corn
+Green beans|green beans|runner beans|string beans|french beans
+Peas|peas|sugar snap peas|snap peas|snow peas|mangetout|edamame
+Beetroot|beetroot|beets|beet|cooked beetroot
+Radishes|radishes|radish|daikon|mooli
+Cauliflower|cauliflower|cauliflower rice
+Leeks|leeks|leek
+Fennel|fennel
+Artichokes|artichokes|artichoke hearts
+Celeriac|celeriac|celery root
+Parsnips|parsnips|turnips|swede|rutabaga
+Swiss chard|swiss chard|chard|collard greens|collards
+Watercress|watercress|cress|microgreens|alfalfa sprouts|pea shoots
+Jicama|jicama
+Okra|okra|bhindi|ladies fingers
+Potatoes|potatoes|potato|baby potatoes|new potatoes|cooked potatoes|mashed potatoes|leftover potatoes
+Sun dried tomatoes|sun dried tomatoes|sundried tomatoes|roasted peppers|roasted red peppers
+Chili crisp|chili crisp|chili oil|chilli oil|lao gan ma|crispy chilli oil
+# ---- meat and fish
+Lamb|lamb|lamb chops|leg of lamb|mutton
+Pork|pork|pork chops|pork belly|pulled pork|ribs|spare ribs
+Roast beef|roast beef|pastrami|corned beef|salt beef|brisket
+Meatballs|meatballs|meatball
+Burgers|burgers|burger patties|hamburger patties|burger|beef burgers
+Duck|duck|duck breast|roast duck
+Pate|pate|chicken liver pate|liver pate|liverwurst|terrine
+Bologna|bologna|baloney|mortadella|polony
+Black pudding|black pudding|white pudding|blood sausage|morcilla
+Pork pie|pork pie|pork pies|scotch egg|scotch eggs|sausage rolls|sausage roll
+Chicken wings|chicken wings|wings|leftover wings|buffalo wings
+Fried chicken|fried chicken|kfc|leftover fried chicken|chicken nuggets|chicken tenders
+Sushi|sushi|california roll|onigiri|sashimi
+Oysters|oysters
+Mussels|mussels|clams
+Crab|crab|crab meat|crab legs|lobster
+Caviar|caviar|fish roe|salmon roe|ikura|tarama|taramasalata
+Herring|herring|pickled herring|rollmops|kippers|smoked mackerel|mackerel|sardines|anchovies
+Ceviche|ceviche|poke|poke bowl
+Fish cakes|fish cakes|fishcakes|crab cakes
+Fish balls|fish balls|fish tofu|kamaboko|fish cake korean|eomuk
+# ---- meals and leftovers
+Potato salad|potato salad
+Coleslaw|coleslaw|slaw
+Pasta salad|pasta salad|macaroni salad
+Egg salad|egg salad|egg mayo|egg mayonnaise
+Chicken salad|chicken salad|coronation chicken
+Quiche|quiche|quiche lorraine|frittata|spanish omelette|tortilla espanola
+Dumplings|dumplings|gyoza|wontons|potstickers|bao|steamed buns
+Spring rolls|spring rolls|egg rolls|summer rolls|fresh spring rolls
+Mac and cheese|mac and cheese|macaroni cheese|mac n cheese
+Burritos|burritos|burrito|enchiladas|tamales
+Shepherds pie|shepherds pie|cottage pie|fish pie
+Overnight oats|overnight oats|bircher muesli|chia pudding|chia seed pudding
+Cooked pasta|leftover pasta|spaghetti|cooked spaghetti|bolognese|spaghetti bolognese|pasta sauce|tomato sauce|marinara|alfredo sauce|carbonara
+Gnocchi|gnocchi|fresh gnocchi|tortellini|ravioli|fresh ravioli|fresh pasta
+Fried rice leftovers|biryani|jollof rice|jollof|paella|risotto
+Dal|dal|daal|dhal|lentil curry|chana masala|rajma
+Kimbap|kimbap|gimbap
+Banchan|banchan|side dishes|korean side dishes|japchae
+Tamagoyaki|tamagoyaki|rolled omelette
+Uncrustables|uncrustables|crustless sandwiches
+Hard taco shells|taco meat|taco filling|leftover tacos|tacos
+Pizza dough balls|dough balls|garlic dough balls
+Sauce jars|jar of sauce|open jar of pasta sauce|pasta sauce jar
+Gravy boat|cranberry relish
+# ---- desserts and baking
+Tiramisu|tiramisu
+Panna cotta|panna cotta|pannacotta
+Creme brulee|creme brulee|creme caramel|leche flan
+Cream puffs|cream puffs|eclairs|profiteroles|cream horns
+Cupcakes|cupcakes|cupcake|muffins
+Brownies|brownies|brownie
+Cookies|cookies|cookie|biscuits
+Doughnuts|doughnuts|donuts|cream doughnuts|jam doughnuts
+Frosting|frosting|icing|buttercream|cream cheese frosting
+Marzipan|marzipan|almond paste|fondant
+Chocolate chips|chocolate chips|choc chips
+Lemon curd|lemon curd|lime curd|passion fruit curd
+Caramel sauce|caramel sauce|dulce de leche|chocolate sauce|hot fudge
+Mochi|mochi|daifuku
+Fruit tart|fruit tart|tarts|custard tart|egg tarts|pasteis de nata|portuguese tarts
+Banoffee pie|banoffee pie|banoffee
+Eton mess|eton mess|pavlova|meringue
+Jelly cups|jelly cups|konjac jelly|grass jelly|almond jelly
+# ---- drinks
+Bubble tea|bubble tea|boba|milk tea
+Horchata|horchata
+Lemonade|homemade lemonade|pink lemonade|cloudy lemonade
+Wine|cooking wine|mirin|rice wine|sake for cooking|cooking sherry
+Vinegar|vinegar|rice vinegar|apple cider vinegar|balsamic vinegar
+Cold drinks|cold drinks|drinks|beverages|cans|cans of drink
+Hot chocolate|hot chocolate bottle|chocolate drink
+Tea|tea|cold tea|matcha|tea bags|loose tea
+Ginger shots|ginger shots|wellness shots|juice shots
+Protein bars|protein bars|protein pudding
+Aloe vera drink|aloe vera drink|aloe drink
+Soy milk drink|vitasoy|soy drink
+Sikhye|sikhye|rice punch
+Ayran|kefir drink
+# ---- pantry things some people keep cold
+Peanut butter|peanut butter|natural peanut butter|almond butter|cashew butter|sunflower butter|sunbutter
+Tortilla chips|tortilla chips|crisps|chips|potato chips
+Chocolate spread|biscoff spread|cookie butter|speculoos spread
+Maple butter|maple butter|apple butter
+Brown sugar|brown sugar|sugar
+Oil|oil|sesame oil|walnut oil|nut oils|flaxseed oil|olive oil
+Spices|spices|paprika|chili powder|spice rack
+Popcorn kernels|popcorn kernels|popcorn
+Potato starch|cornflour|cornstarch
+Corn tortillas|corn tortillas
+Pita bread|pita bread|pitta|pita|naan|naan bread|flatbread|rotis|roti|chapati
+English muffins|english muffins|english muffin|crumpets
+Rolls|bread rolls|dinner rolls|buns|hamburger buns|hot dog buns|brioche
+Croissants|croissants|croissant|pain au chocolat
+Crackers|crackers|rice cakes
+Cereal|cereal|cornflakes
+# ---- non food
+Flowers|flowers|corsage|cut flowers|roses|buttonhole|boutonniere
+Flower bulbs|flower bulbs|bulbs|tulip bulbs|daffodil bulbs|seed packets|garden seeds
+Mealworms|mealworms|crickets|wax worms|waxworms|reptile food|fish food
+Eye mask|eye mask|cooling eye mask|jade roller|ice roller|face roller
+Contact lens case|cucumber slices for eyes
+Candles|candles|lipstick in the fridge
+Water filter cartridge|water filter cartridge|filter cartridge
+Ice cube tray|ice cube tray|ice cube trays|ice tray
+Dirty dishes|plates|bowls|a plate|covered plate|clingfilmed bowl
+Notes|notes|shopping list|post it notes
+Ice|ice|ice cubes
+Fruit flies|fruit flies|bugs|ants
+Frost|frost|ice build up
+Stains|spills|sticky stains|crumbs
+Leftover wine|wine bottle|champagne for later
+
+[drop]
+# ---- spellings moved to their own answer above
+meat|chicken
+meat|ham
+meat|bacon
+meat|sausages
+meat|deli meat
+meat|lunch meat
+meat|salami
+meat|pepperoni
+meat|hot dogs
+meat|turkey
+meat|mince
+meat|beef
+meat|steak
+vegetables|carrots
+vegetables|cucumber
+vegetables|tomatoes
+vegetables|peppers
+vegetables|celery
+vegetables|broccoli
+vegetables|spinach
+vegetables|mushrooms
+vegetables|onions
+vegetables|spring onions
+vegetables|kale
+vegetables|cabbage
+vegetables|courgette
+vegetables|zucchini
+vegetables|herbs
+garlic|fresh herbs
+garlic|coriander
+garlic|parsley
+garlic|basil
+garlic|mint
+fruit|apples
+fruit|grapes
+fruit|strawberries
+fruit|berries
+fruit|blueberries
+fruit|raspberries
+fruit|oranges
+fruit|lemons
+fruit|limes
+fruit|melon
+fruit|watermelon
+fruit|avocado
+fruit|cherries
+fruit|pineapple
+cream|sour cream
+cream|creme fraiche
+cream|whipped cream
+cream|coffee creamer
+cream|creamer
+cream|half and half
+pickles|olives
+hot sauce|salsa
+hot sauce|bbq sauce
+hot sauce|soy sauce
+hot sauce|relish
+hot sauce|pesto
+hot sauce|maple syrup
+hot sauce|syrup
+hot sauce|horseradish
+hot sauce|worcestershire sauce
+hot sauce|fish sauce
+hot sauce|oyster sauce
+hot sauce|hoisin
+hot sauce|tomato paste
+hot sauce|curry paste
+hot sauce|chutney
+hot sauce|mint sauce
+hot sauce|tartar sauce
+hot sauce|sweet chili sauce
+hot sauce|salad cream
+hot sauce|brown sauce
+hummus|guacamole
+hummus|tzatziki
+cream cheese|cheddar
+cream cheese|mozzarella
+cream cheese|parmesan
+cream cheese|feta
+cream cheese|halloumi
+cream cheese|brie
+cream cheese|cottage cheese
+cream cheese|string cheese
+cream cheese|cheese strings
+cream cheese|babybel
+cream cheese|cheese slices
+fish|salmon
+fish|smoked salmon
+fish|prawns
+fish|shrimp
+fish|tuna
+fish|crab sticks
+fish|fish fingers
+pasta|rice
+pasta|cooked rice
+pasta|noodles
+pasta|soup
+pasta|stew
+pasta|casserole
+pasta|chili
+pasta|curry
+pasta|lasagna
+pasta|pizza
+leftovers|leftover pizza
+pasta|sandwich
+pasta|sandwiches
+pasta|takeaway
+pasta|chinese takeaway
+pasta|tortillas
+pasta|wraps
+nut butter|tortilla wraps
+pasta|lunch
+pasta|lunchbox
+pasta|packed lunch
+pasta|meal prep
+pasta|baby food
+pasta|ready meal
+cake|cheesecake
+cake|pie
+cake|trifle
+cake|jello
+cake|jelly dessert
+cake|pudding
+cake|rice pudding
+cake|custard
+cake|mousse
+cake|chocolate mousse
+cake|chocolate
+cake|chocolate bar
+cake|sweets
+cake|candy
+cake|cookie dough
+cake|biscuit dough
+cake|pastry
+cake|puff pastry
+cake|dough
+cake|croissant dough
+cake|cinnamon rolls
+oat milk|chocolate milk
+oat milk|strawberry milk
+oat milk|milkshake
+oat milk|kefir
+oat milk|buttermilk
+oat milk|smoothie
+oat milk|iced coffee
+oat milk|cold brew
+oat milk|iced tea
+oat milk|sweet tea
+oat milk|kombucha
+oat milk|energy drink
+oat milk|sports drink
+oat milk|gatorade
+oat milk|coconut water
+oat milk|sparkling water
+oat milk|tonic water
+oat milk|squash
+oat milk|cordial
+oat milk|kool aid
+oat milk|lemon juice
+oat milk|lime juice
+oat milk|lactose free milk
+oat milk|goats milk
+medicine|insulin
+medicine|eye drops
+medicine|nail polish
+medicine|makeup
+medicine|face mask
+medicine|batteries
+medicine|film
+medicine|vitamins
+medicine|probiotics
+ice pack|light
+ice pack|fridge light
+ice pack|shelf
+ice pack|shelves
+ice pack|drawer
+ice pack|vegetable drawer
+ice pack|crisper
+ice pack|crisper drawer
+ice pack|egg tray
+ice pack|egg holder
+ice pack|butter dish
+ice pack|ice maker
+ice pack|water dispenser
+ice pack|magnets
+ice pack|freezer
+ice pack|thermometer
+ice pack|door
+garlic|ginger
+garlic|chillies
+garlic|chilies
+garlic|lemongrass
+garlic|bean sprouts
+garlic|kimchi
+garlic|sauerkraut
+garlic|miso
+garlic|miso paste
+garlic|tahini
+garlic|harissa
+garlic|gochujang
+garlic|yeast
+garlic|sourdough starter
+garlic|stock
+garlic|broth
+garlic|bone broth
+garlic|gravy
+garlic|lard
+garlic|dripping
+nut butter|nutella
+nut butter|honey
+nut butter|bread
+nut butter|bagels
+nut butter|flour
+nut butter|nuts
+nut butter|seeds
+nut butter|coffee
+nut butter|coffee beans
+nut butter|grape juice
+nut butter|cranberry juice
+nut butter|tomato juice
+nut butter|pineapple juice
+nut butter|prune juice
+nut butter|carrot juice
+nut butter|vegetable juice
+nut butter|v8
+dog food|bait
+dog food|worms
+dog food|cat food
+pizza box|tupperware
+pizza box|containers
+pizza box|foil
+pizza box|cling film
+pizza box|jar
+pizza box|jars
+pizza box|something moldy
+pizza box|mould
+pizza box|mold
+pizza box|old food
+pizza box|expired food
+pizza box|science experiment
+pizza box|mystery container
+pizza box|smell
+pizza box|bottle
+pizza box|bottles
+pizza box|carton
+pizza box|cartons
+pizza box|tub
+pizza box|tubs
