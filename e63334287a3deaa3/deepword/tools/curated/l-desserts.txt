@@ -197,6 +197,31 @@ wedding cake
 cheesecake bites
 brownie bites
 crepes suzette
+peanut butter cookie
+ginger snap
+bear claw
+sweet roll
+chocolate cream pie
+coconut cream pie
+strawberry pie
+blackberry pie
+rhubarb pie
+oatmeal raisin
+christmas cookie
+layer cake
+white cake
+butter cake
+spice cake
+upside down cake
+caramel cake
+cruller
+chocolate bark
+hand pie
+cream pie
+fruit pie
+butter cookie
+thumbprint
+rugelach
 
 [lure]
 # The "fancy" desserts people pick to stand out.
