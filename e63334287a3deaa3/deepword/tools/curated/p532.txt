@@ -101,6 +101,43 @@ rice
 baby food
 ice cube trays
 frozen grapes
+turkey
+ham
+carrots
+green beans
+hot dogs
+pies
+mac and cheese
+chili
+curry
+croissants
+pizza dough
+sweet potato fries
+curly fries
+dinner rolls
+sliced bread
+tortillas
+naan
+veggie burgers
+quorn
+popcorn chicken
+ravioli
+samosas
+apple pie
+cauliflower
+peppers
+onions
+cod
+fish cakes
+scampi
+cherries
+pineapple
+crab
+lobster
+gnocchi
+quiche
+toad in the hole
+chicken kiev
 
 [lure]
 batteries
@@ -177,7 +214,7 @@ Roast potatoes|roast potatoes|wedges|potato wedges|frozen roast potatoes
 Jalapeno poppers|jalapeno poppers|poppers
 Chicken wings|chicken wings|wings|buffalo wings|hot wings
 Burritos|burritos|frozen burritos|burrito|breakfast burritos
-Dumplings|dumplings|gyoza|potstickers|wontons|dumpling|wonton|jiaozi|frozen dumplings|mandu
+Dumplings|dumplings|gyoza|potstickers|wontons|dumpling|wonton|jiaozi|frozen dumplings|mandoo|korean dumplings|mandu
 Hot pockets|hot pockets|pizza pockets|hot pocket|pizza pocket|pizza pops
 Pizza rolls|pizza rolls|bagel bites|totinos|pizza bites
 Corn dogs|corn dogs|corn dog|pogos|pogo
@@ -430,7 +467,6 @@ Kulcha|kulcha
 Pakora|pakoras|pakora|bhajis|onion bhajis
 Momos|momos|momo
 Tapioca pearls|tapioca pearls|boba|boba pearls|bubble tea pearls
-Mandu|mandoo|korean dumplings
 Banh bao|banh bao|siopao
 Zongzi|zongzi|sticky rice dumplings
 Tang yuan|tang yuan|tangyuan|glutinous rice balls

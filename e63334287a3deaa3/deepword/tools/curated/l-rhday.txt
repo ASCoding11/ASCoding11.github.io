@@ -144,9 +144,6 @@ drey
 sei
 nee
 nae
-hae
-frae
-wae
 # ---- -et, -e and -er words from French that end in the sound
 bidet
 beret
@@ -189,6 +186,21 @@ sensei
 snow day
 sick day
 field day
+# ---- added on resume (hae, frae and wae taken out: Scots, not dictionary English)
+gray|grey
+croupier
+blu ray|bluray
+Broadway
+Norway
+Bombay
+Malay
+Santa Fe
+Pompeii
+Uruguay
+Paraguay
+Mandalay
+Monterey
+Chevrolet
 
 [drop]
 # Data answers that do not end in the sound of "day".
@@ -206,5 +218,9 @@ curari
 # not a rhyme, and "de" is not an English word
 gaudier
 de
+# not words, or not school-safe
+breaksaway
+antigay
+nongay
 
 [show]

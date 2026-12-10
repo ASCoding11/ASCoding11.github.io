@@ -1,0 +1,8 @@
+prompt: 226 | Name a word that means LOOK
+# These hand-written answers are things you do with your face or mind, not ways of looking, so they are taken out.
+
+[drop]
+frown
+blink
+wink
+recognize

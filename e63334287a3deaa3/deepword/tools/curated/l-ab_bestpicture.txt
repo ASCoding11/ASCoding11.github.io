@@ -126,7 +126,8 @@ hamlet|hamlet 1948
 west side story|west side story 1961
 all quiet on the western front|all quiet on the western front 1930
 mrs. miniver|mrs miniver|misses miniver
-the best years of our lives|best years of our lives
-the broadway melody|broadway melody
 oliver!|oliver|oliver 1968
 the greatest show on earth|greatest show on earth 1952
+
+[show]
+the lord of the rings the return of the king|The Lord of the Rings: The Return of the King

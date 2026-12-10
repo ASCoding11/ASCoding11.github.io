@@ -41,11 +41,11 @@ frock
 doc
 croc
 alarm clock
+--- 30
 roadblock
 bedrock
 small talk
 crosswalk
---- 30
 # Past here an answer scores 70.
 shamrock
 hemlock
@@ -93,7 +93,6 @@ laughingstock
 stumbling block
 writers block
 chopping block
-sherlock
 
 [lure]
 # The long or clever ones people reach for.
@@ -121,18 +120,14 @@ kapok
 
 [add]
 # ---- more spellings
-o clock|o'clock|o’clock
-stumblingblock|stumbling block
 dreadlock|dreadlocks
 # ---- clock, lock, block, rock
-alarm clock
 grandfather clock
 body clock
 time clock
 round the clock
 bike lock
 combination lock
-door lock
 writers block|writer's block|writers' block
 chopping block
 city block
@@ -142,27 +137,16 @@ punk rock
 hard rock
 classic rock
 pet rock
-acid rock
 # ---- stock, shock, dock
 stockpot
-laughing stock
 culture shock
 shell shock|shellshock
 dry dock|drydock
 boat dock
 # ---- walk and talk
-sleepwalk
-spacewalk
 power walk
-moonwalk
-baby talk
 trash talk
-pillow talk
-crosstalk
 # ---- longer words
-peacock
-hollyhock
-oarlock|rowlock
 
 [drop]
 # Not said with the -ock sound, proper names, or not words.
@@ -191,3 +175,4 @@ outwalk
 superstock
 tipstock
 dorhawk
+sherlock

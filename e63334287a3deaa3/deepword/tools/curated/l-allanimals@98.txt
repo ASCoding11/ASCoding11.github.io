@@ -1,22 +1,83 @@
 prompt: 98 | Name an animal that starts with R
-# List "allanimals", filter ^r. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^r. A line must pass the filter as it is written ("ram", which the list keeps as a
+# spelling of sheep). This prompt's own lines come before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Pets and the farm first, then the zoo and the garden. Ram and roo are how many people put sheep and kangaroo
+# under R. Reptile and rodent are what a stuck player types, so they are ranked low rather than left at 90.
+rabbit
+rat
+raccoon
+--- 3
+rhino
+reindeer
+robin
+rooster
+rattlesnake
+raven
+red panda
+--- 10
+ram
+red fox
+roadrunner
+ray
+rhinoceros beetle
+red kangaroo
+rottweiler
+ring tailed lemur
+river otter
+red squirrel
+rockhopper penguin
+redback
+roo
+red eared slider
+rainbow trout
+ragdoll
+rhesus monkey
+red deer
+retriever
+roe deer
+--- 30
+reptile
+rodent
+rook
+right whale
+reef shark
+red wolf
+rat snake
+rock python
+royal python
+rainbow lorikeet
+rosella
+red tailed hawk
+rhea
+red kite
+red ant
+roly poly
+river dolphin
+red winged blackbird
+roach
+reticulated python
+rock dove
+redfish
+ruby throated hummingbird
+roseate spoonbill
+red bellied black snake
+racer
+ragworm
+rock lobster
+razorbill
+ringtail possum
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The wild cat no bigger than a house cat, Australia's water rat, the South African spitting cobra, the fish that
+# rides on sharks, the big horse antelope, the tiniest antelope of all, the hornbill with a horn on its horn, and
+# the hard-shelled Galapagos-style lizard of the Caribbean.
+rusty spotted cat
+rakali
+rinkhals
+remora
+roan antelope
+royal antelope
+rhinoceros hornbill
+rhinoceros iguana
