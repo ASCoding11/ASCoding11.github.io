@@ -9,7 +9,8 @@
  * it, or use the arrows or the ← → keys).
  *
  * Only the big news gets a cover: a new game, an update to a game (a 'feature' about a game with a card on the
- * page) or a teaser ('soon'). A cover is mostly picture: the game's own preview.jpg (the screenshot on its card),
+ * page), a new theme or look for the site (a 'feature' with theme: true) or a teaser ('soon'). Everything else goes
+ * In brief on the last slide. A cover is mostly picture: the game's own preview.jpg (the screenshot on its card),
  * zoomed in and printed like a poster (a wash of the cover's colour, a light leak, halftone dots, grain), with the
  * masthead and issue line on top, a "New game!" sticker on a launch, and at the foot the kicker (All new, Update ·
  * <game>, Coming soon), the headline sized to fill the width (a new game's name, or the entry's short `cover`
@@ -46,7 +47,8 @@
  *   kind     'game'    a new game: a cover, "All new"                                  "New game 1.7" in the list
  *            'feature' a new feature or big update: a cover when it's about a game with a card on the page (named
  *                      in tags or as "Game name:" at the start of the title), else a line In brief     "Update 1.7"
- *            'fix'     bug fixes and small tweaks: a line In brief, never a cover          "Bug fix 1.7.1"
+ *            'fix'     bug fixes and small tweaks, to a game or the site: a line In brief, never a cover
+ *                                                                                       "Bug fix 1.7.1"
  *            'soon'    a teaser for something on its way: a cover with "Coming soon" on dark violet, showing its img
  *                      or else a drawing of a curtained stage. Its version is kept for the dot but not shown. Tease,
  *                      never tell: no names, no dates. Take the entry out again when the real news goes in.
@@ -61,6 +63,8 @@
  *   title    a few words that say plainly what changed: the line In brief, the card's title in the list, and the
  *            subhead under a cover line in the story (left out when the two share a word). With no `cover`, the
  *            cover's headline too (a leading "Game name:" then moves up into the kicker).
+ *   theme    optional, true on a 'feature' for a new theme or look for the site (a seasonal look, a new colour
+ *            theme): it gets a cover of its own with the kicker "New look", its img or else a drawing.
  *   cover    the headline on the cover: 2–4 simple words that say what's new at a glance, smooth and upbeat, never a
  *            sentence and never a pun to puzzle out ('New levels added!', 'Redesigned characters', 'Harder than
  *            ever', not 'Driftfall characters get real builds'). Give one to every 'feature' about a game and every
@@ -1222,7 +1226,7 @@
     if (!window.BackRoomLang) { if (n < 100) setTimeout(function () { es(n + 1); }, 100); return; }
     BackRoomLang.add({
       'What\'s new': 'Novedades', ' (new)': ' (nuevo)', 'New game': 'Juego nuevo', 'Update': 'Actualización', 'Bug fix': 'Arreglos',
-      'Coming soon': 'Muy pronto', 'Today': 'Hoy', 'Yesterday': 'Ayer', 'New game!': '¡Juego nuevo!', 'New games!': '¡Juegos nuevos!', 'New games': 'Juegos nuevos',
+      'Coming soon': 'Muy pronto', 'New look': 'Nuevo look', 'Today': 'Hoy', 'Yesterday': 'Ayer', 'New game!': '¡Juego nuevo!', 'New games!': '¡Juegos nuevos!', 'New games': 'Juegos nuevos',
       'Show older': 'Ver anteriores', 'Show older (1 more day)': 'Ver anteriores (1 día más)', 'Show older ({n} more days)': 'Ver anteriores ({n} días más)',
       'At a glance': 'De un vistazo', 'All updates': 'Ver todas', 'Next update': 'Siguiente novedad', 'Latest updates': 'Últimas novedades',
       'Update {i} of {n}': 'Novedad {i} de {n}', 'Hide this': 'Ocultar', 'Open': 'Abrir', 'Read more': 'Leer más', 'Latest': 'Lo último', 'Learn more': 'Más info',
@@ -1919,8 +1923,8 @@
     }
 
     // ---- The stories: what gets a cover ----
-    // Only the big news gets a cover: a new game, a teaser ('soon'), or an update to a game (a 'feature' about a game
-    // that has a card here). Everything else, bug fixes, small tweaks and site-wide changes, goes in the briefs on
+    // Only the big news gets a cover: a new game, a teaser ('soon'), a new theme (a 'feature' with theme: true), or an
+    // update to a game (a 'feature' about a game that has a card here). Everything else, bug fixes, small tweaks and site-wide changes, goes in the briefs on
     // the last slide. One cover per game: its other updates (and its launch) join its story as "Also new", so a busy
     // week for one game doesn't fill the rack. An update about several games (Replay clips) is a story of its own.
     var stories = [], byId = {}, inStory = {};
@@ -1928,6 +1932,7 @@
       var kd = kindOf(e), gs = gamesOf(e), id, all = [];
       if (kd === 'fix') return;
       if (kd === 'soon') id = 'soon';
+      else if (e.theme === true) id = 't:' + key(e);   // a new theme or look for the site: a cover of its own
       else {
         all = gs.length ? gs.map(function (g) { return { n: g.n, d: g.d }; }) : gamesIn(e);
         if (!all.length) return;   // about no game: a brief
@@ -1980,6 +1985,7 @@
     function kickOf(s) {
       if (s.spot) return s.spot.kicker;
       if (s.kind === 'game') return s.gs.length > 1 ? 'New games' : 'All new';
+      if (s.e.theme === true) return 'New look';
       return s.kind === 'soon' ? 'Coming soon' : 'Update';
     }
     // The headline, in the page's language: a new game's name; else the entry's cover line (`cover`, "New levels
