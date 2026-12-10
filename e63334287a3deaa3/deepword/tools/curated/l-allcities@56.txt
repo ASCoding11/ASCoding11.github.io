@@ -1,22 +1,89 @@
 prompt: 56 | Name a city that starts with M
-# List "allcities", filter ^m. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. Miami, Madrid and Moscow, then
+# Melbourne and Manchester for an Australian or British class.
+# Detroit and Nashville came in only through "Motor City", "Motown" and "Music City" (nicknames written in
+# prompts.js), so they are dropped here.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+miami
+madrid
+moscow
+--- 3
+melbourne
+manchester
+mexico city
+mumbai
+milan
+munich
+montreal
+--- 10
+manila
+minneapolis
+memphis
+marseille
+monaco
+mecca
+milwaukee
+madison
+malaga
+medina
+montevideo
+minsk
+mombasa
+macau
+muscat
+manama
+mogadishu
+marrakech
+monterrey
+madras
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+mackay
+mildura
+mandurah
+maitland
+margaret river
+mount gambier
+middlesbrough
+milton keynes
+mesa
+montgomery
+mobile
+myrtle beach
+malibu
+monte carlo
+mykonos
+mainz
+mannheim
+mosul
+mashhad
+medellin
+merida
+managua
+maputo
+maseru
+monrovia
+malabo
+male
+moroni
+mbabane
+mukden
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+mostar
+matera
+mandalay
+mount isa
+mdina
+majuro
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+detroit
+nashville

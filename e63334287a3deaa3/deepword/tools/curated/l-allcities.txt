@@ -183,7 +183,6 @@ boise
 des moines
 vatican city
 dubrovnik
-ljubljana
 bratislava
 alice springs
 milton keynes
@@ -194,8 +193,6 @@ truro
 wrexham
 st davids
 djibouti
-antananarivo
-tegucigalpa
 
 [lure]
 # The far-away or famously long names people reach for to sound clever.

@@ -404,6 +404,7 @@ tras
 vily
 navi
 boop
+fosssoxa
 walking dandruff
 three spined stickleback|doctor
 yellowtail snapper|cola
@@ -501,4 +502,7 @@ Italian greyhound
 Irish terrier
 Icelandic horse
 Japanese chin
-Trout|trouts
+Trout
+Palomino|palomino horse
+Pinto horse|pinto
+Bronco

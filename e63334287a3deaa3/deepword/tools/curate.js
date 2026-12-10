@@ -259,7 +259,7 @@ function compile(g, C, key) {
   // back in the same file, and a spelling a drop takes off one answer can be added to another
   if (own) for (const x of answers(own.sec.drop)) dropLine(own, x, false);
   for (const f of inherited) for (const x of answers(f.sec.drop)) dropLine(f, x, true);
-  if (dropTok.length) { g.setRank(key, { d: dropTok.join(';') }); mapA = spellMap(g.all(key)); }
+  if (dropTok.length) { g.setRank(key, { d: dropTok.join(';') }); mapA = spellMap(g.all(key)); pall.ent = null; } // pall's answers were worked out before the drops
   if (own) for (const x of answers(own.sec.add)) addLine(own, x, false);
   for (const f of inherited) for (const x of answers(f.sec.add)) addLine(f, x, true);
   g.setRank(key, { a: addTok.join(';'), d: dropTok.join(';') });

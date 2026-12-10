@@ -1,0 +1,7 @@
+prompt: 840 | Name a coffee or tea drink
+# Only drops: coffees made with alcohol are not for a site used at school.
+
+[drop]
+irish coffee
+carajillo
+caffe corretto

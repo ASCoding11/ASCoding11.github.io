@@ -1,22 +1,93 @@
 prompt: 55 | Name a city that starts with B
-# List "allcities", filter ^b. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. Beijing, Berlin and Barcelona
+# lead; an Australian class says Brisbane in the top four.
+# Bombay, Batavia and Byzantium are former names a class still knows; they count for Mumbai, Jakarta and Istanbul.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+beijing
+berlin
+barcelona
+--- 3
+boston
+brisbane
+bangkok
+birmingham
+budapest
+brussels
+buenos aires
+--- 10
+bristol
+belfast
+baltimore
+bogota
+baghdad
+brighton
+bath
+bern
+bordeaux
+bucharest
+belgrade
+beirut
+bali
+bangalore
+bombay
+busan
+buffalo
+boise
+berkeley
+blackpool
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+bournemouth
+bradford
+bologna
+bilbao
+bremen
+bonn
+bruges
+bratislava
+brasilia
+bergen
+basel
+beverly hills
+boulder
+baton rouge
+bendigo
+ballarat
+bunbury
+bundaberg
+broome
+byron bay
+bangor
+bethlehem
+benghazi
+bamako
+bangui
+banjul
+bridgetown
+brazzaville
+bujumbura
+bandung
+belo horizonte
+burlington
+bakersfield
+biloxi
+batavia
+byzantium
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+bishkek
+bandar seri begawan
+bukhara
+belmopan
+birdsville
+broken hill
+berwick upon tweed
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

@@ -1,0 +1,118 @@
+prompt: 670 | Name a job that ends in -er
+# List "jobs", filter er$. Every line passes the filter as written ("builder" is the construction worker,
+# "server" the waiter, "reporter" the journalist).
+
+[said]
+teacher
+police officer
+firefighter
+--- 3
+lawyer
+engineer
+farmer
+programmer
+singer
+carpenter
+plumber
+--- 10
+baker
+writer
+waiter
+soldier
+youtuber
+banker
+butcher
+photographer
+designer
+manager
+bus driver
+truck driver
+dancer
+hairdresser
+zookeeper
+cashier
+mail carrier
+construction worker
+painter
+taxi driver
+--- 30
+delivery driver
+dog walker
+personal trainer
+gardener
+football player
+basketball player
+baseball player
+race car driver
+game developer
+web developer
+graphic designer
+fashion designer
+interior designer
+video game tester
+rapper
+social worker
+dishwasher
+bartender
+babysitter
+reporter
+astronomer
+publisher
+producer
+preacher
+butler
+jeweler
+courier
+trainer
+boxer
+wrestler
+golfer
+tennis player
+cheerleader
+gym teacher
+music teacher
+art teacher
+substitute teacher
+kindergarten teacher
+retail worker
+warehouse worker
+factory worker
+office worker
+cleaner
+rancher
+composer
+drummer
+civil engineer
+mechanical engineer
+music producer
+train driver
+uber driver
+singer songwriter
+teller
+bookkeeper
+brewer
+caterer
+grocer
+miner
+welder
+roofer
+plasterer
+explorer
+
+[lure]
+beekeeper
+undertaker
+stunt performer
+sommelier
+
+[gem]
+# Real -er jobs a few players will know: the horseshoe fitter, the barrel maker, the violin maker, the arrow
+# maker, the glass shaper, the sofa re-coverer, the bell ringer and the chocolate maker.
+farrier
+cooper
+luthier
+fletcher
+glassblower
+upholsterer
+bell ringer
+chocolatier

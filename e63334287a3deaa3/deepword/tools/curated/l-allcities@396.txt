@@ -1,22 +1,97 @@
 prompt: 396 | Name a city that ends in O
-# List "allcities", filter o$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. Tokyo and Chicago come at once,
+# then Toronto, San Francisco and Cairo.
+# Dropped: Guangzhou ("Guangzho"), Fremantle ("Freo"), Bissau ("Bissao"), Victoria (a Brazilian city filed under it)
+# and Vatican City ("Citta del Vaticano"). Milano, Torino and Macao are the cities' real names and count.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+tokyo
+chicago
+toronto
+--- 3
+san francisco
+cairo
+san diego
+kyoto
+rio de janeiro
+orlando
+oslo
+--- 10
+sao paulo
+san antonio
+sacramento
+buffalo
+monaco
+santiago
+sapporo
+porto
+el paso
+reno
+fresno
+toledo
+quito
+montevideo
+santo domingo
+sarajevo
+colombo
+bilbao
+fargo
+laredo
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+aleppo
+jericho
+sorrento
+positano
+monte carlo
+malmo
+maputo
+bamako
+malabo
+san marino
+palermo
+acapulco
+durango
+chico
+modesto
+san bernardino
+pueblo
+waco
+cusco
+oviedo
+trujillo
+callao
+rosario
+taranto
+livorno
+trento
+bergamo
+como
+porto novo
+milano
+torino
+macao
+akko
+wilno
+ciudad de mexico
 
 [lure]
+kalamazoo
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+paramaribo
+valparaiso
+orvieto
+kokomo
+pago pago
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+guangzhou
+fremantle
+bissau
+victoria
+vatican city

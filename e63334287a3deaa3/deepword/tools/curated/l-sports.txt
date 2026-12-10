@@ -190,6 +190,8 @@ buzkashi
 [deep]
 
 [add]
+# "skating" on its own means ice skating to most players (it was a spelling of skateboarding, so the ice prompt refused it)
+ice skating|skating
 # Spellings for answers the list already has.
 rugby|rugby football|rugby union football
 hockey|pond hockey|nhl
@@ -441,6 +443,7 @@ Sport kiting|stunt kiting|power kiting
 Speed climbing
 
 [drop]
+skateboarding|skating
 # Not a sport but a tournament, and a family of sports rather than one.
 FIFA World Cup
 water sports

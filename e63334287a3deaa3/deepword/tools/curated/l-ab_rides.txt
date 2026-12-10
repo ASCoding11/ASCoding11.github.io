@@ -1,0 +1,264 @@
+list: ab_rides
+# Curated answers for the list "ab_rides" (bank file l-ab_rides.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   864 | Name a kind of amusement park ride
+# Then: node tools/curate.js check ab_rides
+#
+# Kinds of ride, not named rides: "drop tower", not "Tower of Terror". Coaster types, flat rides, kiddie rides, water
+# park rides, fair rides and the old pleasure-garden rides all count.
+
+[said]
+# What a class types: the three classics, then the fair and boardwalk favourites, then water and coaster types.
+Roller coaster
+Ferris wheel
+Carousel
+--- 3
+Bumper cars
+Teacups
+Drop tower
+Log flume
+Swing ride
+Pirate ship
+Haunted house
+--- 10
+Water slide
+Go-karts
+Slingshot
+Sky coaster
+Sky ride
+River rapids
+Fun house
+Wild mouse
+Dark ride
+Mirror maze
+Motion simulator
+Kiddie coaster
+Lazy river
+Miniature railway
+Octopus
+Paratrooper
+Wooden coaster
+Wave pool
+Bumper boats
+Zip line
+--- 30
+4D theater
+Monorail
+Spinning coaster
+Ring of Fire
+# Said, but by few (70)
+Observation tower
+Inverted coaster
+Launched coaster
+Flying coaster
+Hyper coaster
+Giga coaster
+Mine train
+Frisbee
+Top Spin
+Star Flyer
+Flying Scooters
+Water coaster
+Ghost train
+Tunnel of love
+Splash boat
+Steel coaster
+Family coaster
+Bobsled coaster
+Dive coaster
+Wing coaster
+Boomerang
+Suspended coaster
+Mountain coaster
+Alpine slide
+Space shot
+Frog hopper
+Giant slide
+Kamikaze
+Enterprise
+Fireball
+Zero Gravity
+Chair-O-Planes
+Sea Dragon
+Pony ride
+Antique cars
+Boat ride
+Hayride
+Climbing wall
+Ropes course
+Bungee trampoline
+Mechanical bull
+Giant swing
+Tube slide
+Body slide
+Speed slide
+Bowl slide
+Flowrider
+Trackless dark ride
+Interactive dark ride
+Flying theater
+Virtual reality ride
+Spinning swing
+Shuttle loop
+Floorless coaster
+Stand-up coaster
+
+[lure]
+# The fair rides people think nobody else will remember.
+Gravitron
+Zipper
+Tilt-A-Whirl
+Scrambler
+
+[gem]
+# Real rides a few players know: Britain's spiral slide on a tower, the spinning tub coaster of the 1900s, Disney's
+# endless chain of moving cars, the bouncing disc, the British spinning-car ride, the spinning wooden disc of the
+# old fun houses, the apple-and-worm kiddie coaster, and the spinning drum whose floor drops away.
+Helter skelter
+Virginia reel
+Omnimover
+Tagada
+Waltzer
+Joy wheel
+Wacky worm
+Rotor
+
+[deep]
+# Hand-written weight-3 rides only a ride fan names.
+Himalaya
+Music Express
+Round Up
+Shoot the chutes
+
+[add]
+# ---- spellings
+Roller coaster|rollercoaster|roller coasters
+Ferris wheel|ferris|big wheel|observation wheel|giant wheel
+Carousel|carrousel|merry go round|galloper|gallopers|roundabout|flying horses
+Bumper cars|bumper car|dodgem|dodgem cars|bumping cars
+Teacups|mad tea party|teacup ride|cups and saucers
+Log flume|flume|flume ride|log flume ride
+Drop tower|freefall|drop ride|tower drop|turbo drop|giant drop|free fall tower
+Swing ride|swing carousel|yo yo|chair swing|wave swinger ride
+Pirate ship|viking ship|pirate boat|swinging boat|ship ride
+Haunted house|haunted mansion|spook house|haunted walkthrough
+Water slide|waterslide|water slides
+Go-karts|go kart|gokart|gokarts|karts|go carts|go cart
+Slingshot|reverse bungee|slingshot ride
+Sky coaster|sky coaster swing
+Sky ride|chairlift|chair lift|cable car|aerial tram
+River rapids|rapids|river rafting|raft ride|rapid river
+Fun house|funhouse
+Wild mouse|wild mouse coaster
+Mirror maze|house of mirrors|mirror house
+Motion simulator|flight simulator|simulator ride
+Kiddie coaster|junior coaster|kids coaster
+Miniature railway|kiddie train|park train|steam train|railroad
+Frisbee|giant pendulum|gyro swing|pendulum swing
+Tilt-A-Whirl|tilt a whirl|tiltawhirl
+Gravitron|starship 2000|starship|space ship ride
+Scrambler|twist|sizzler
+Octopus|monster
+4D theater|4d cinema|4d movie|4d theatre|3d movie
+Shoot the chutes|splash down|chute the chutes
+Music Express|musik express|musik express ride
+Wooden coaster|wooden roller coaster|woodie
+Spinning coaster|spinning roller coaster
+Inverted coaster|inverted roller coaster
+Launched coaster|launch coaster|launched roller coaster
+Flying coaster|flying roller coaster
+Hyper coaster|hypercoaster
+Giga coaster|gigacoaster
+Mine train|mine train coaster|runaway mine train
+Motion simulator|motion sim
+# ---- new kinds
+Ring of Fire|loop ride|giant loop
+Bumper boats|bumper boat
+Zip line|zipline|zip lining
+Steel coaster|steel roller coaster
+Family coaster|family roller coaster
+Space shot|space shot tower|launch tower
+Frog hopper|kiddie drop tower|jumping star
+Giant slide|super slide|fun slide|wavy slide
+Helter skelter|spiral slide|lighthouse slide
+Fireball|fire ball
+Zero Gravity
+Pony ride|pony rides
+Antique cars|antique car ride|car ride|vintage cars|model t ride
+Boat ride|swan boats|paddle boats|kiddie boats|canoe ride|riverboat
+Hayride|hay ride|tractor ride
+Climbing wall|rock climbing wall|rock wall
+Ropes course|high ropes course|sky trail
+Bungee trampoline|bungee jumping trampoline
+Mechanical bull
+Giant swing|mega swing
+Tube slide
+Body slide
+Speed slide|drop slide|freefall slide
+Bowl slide|toilet bowl slide|aqualoop|trapdoor slide|loop slide
+Flowrider|surf simulator|wave rider
+Trackless dark ride
+Interactive dark ride|shooting dark ride|shooter ride
+Flying theater|flying theatre
+Virtual reality ride|vr ride|vr coaster
+Spinning swing
+Floorless coaster
+Stand-up coaster|stand up coaster
+Virginia reel
+Omnimover
+Tagada
+Waltzer|waltzers
+Wacky worm|big apple coaster|apple coaster
+People mover|peoplemover
+Tethered balloon|balloon ride|hot air balloon ride
+Balloon race|balloon wheel
+Kiddie cars|kiddie car ride
+Helicopter ride|helicopters|kiddie helicopters
+Fire engine ride|fire trucks
+Crazy bus|rockin tug|rocking tug
+Sky diver|skydiver
+Mixer
+Troika
+Calypso ride
+Bayern Kurve
+Matterhorn ride|matterhorn flat ride
+Loop fighter
+Inverter|looping starship
+Freak Out|freakout
+Power surge
+Magic carpet|flying carpet
+Rainbow ride|rainbow
+Gyro tower|rotating tower|sky tower
+Bungee jump|bungee jumping
+Water coaster|master blaster|uphill water coaster
+Raft slide|family raft slide|funnel slide
+Aerial carousel|flying elephants|dumbo ride
+Dueling coaster|racing coaster|racing roller coaster
+Hybrid coaster|rmc coaster
+Shuttle coaster
+Motorbike coaster|motorcycle coaster
+Powered coaster
+Single rail coaster
+Looping coaster
+Figure eight coaster|figure 8 coaster
+Terrain coaster
+Side friction coaster
+Pipeline coaster
+Euro-Fighter|eurofighter
+Jet Star|jetstar
+Galaxi|galaxy coaster
+Zyklon
+Toboggan coaster
+Walkthrough|walk through attraction|walk-through
+Maze|hedge maze|corn maze
+Kiddie rides|kiddie ride
+Kiddie swings
+Cycle monorail|sky cycle|pedal monorail
+Water bikes
+Safari ride|safari truck
+Tram ride
+Splash battle|water shooting ride
+Chaos
+Double Ferris wheel|double wheel
+Star Flyer|swing tower|tower swing|sky screamer
+Old Mill|mill chute

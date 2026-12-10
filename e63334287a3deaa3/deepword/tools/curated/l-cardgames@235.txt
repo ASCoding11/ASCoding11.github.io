@@ -1,0 +1,6 @@
+prompt: 235 | Name a card game
+# Only drops: drinking games are not for a site used at school.
+
+[drop]
+kings cup
+ride the bus

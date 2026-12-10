@@ -1,0 +1,136 @@
+prompt: 672 | Name a job with two or more words in its title
+# List "jobs", filter [a-z] [a-z] (a space between two words). Every line passes the filter as written
+# ("fire fighter" is the firefighter, "hair stylist" the hairdresser, "secret agent" the spy).
+
+[said]
+police officer
+bus driver
+truck driver
+--- 3
+flight attendant
+real estate agent
+construction worker
+taxi driver
+delivery driver
+security guard
+social worker
+--- 10
+personal trainer
+physical therapist
+dog walker
+mail carrier
+web developer
+game developer
+graphic designer
+fashion designer
+interior designer
+news anchor
+park ranger
+data scientist
+travel agent
+tour guide
+wedding planner
+event planner
+air traffic controller
+fire fighter
+football player
+basketball player
+--- 30
+baseball player
+race car driver
+video game tester
+marine biologist
+ice cream man
+lunch lady
+crossing guard
+garbage man
+dental hygienist
+it support
+cybersecurity analyst
+kindergarten teacher
+substitute teacher
+art teacher
+music teacher
+gym teacher
+personal assistant
+private investigator
+secret agent
+tattoo artist
+make up artist
+hair stylist
+dog groomer
+pet sitter
+swim instructor
+ski instructor
+driving instructor
+sous chef
+line cook
+pastry chef
+fry cook
+nail technician
+vet tech
+home health aide
+medical assistant
+dental assistant
+pharmacy technician
+nurse practitioner
+social media manager
+product manager
+project manager
+hotel manager
+office manager
+bank teller
+loan officer
+financial advisor
+tax preparer
+data analyst
+software developer
+app developer
+ux designer
+ai engineer
+civil engineer
+mechanical engineer
+electrical engineer
+chemical engineer
+aerospace engineer
+prime minister
+fbi agent
+border patrol agent
+coast guard
+voice actor
+film director
+music producer
+train driver
+yoga instructor
+massage therapist
+office worker
+factory worker
+warehouse worker
+retail worker
+uber driver
+tennis player
+hockey player
+sports commentator
+school counselor
+store owner
+business owner
+car salesman
+
+[lure]
+chimney sweep
+stunt double
+funeral director
+tree surgeon
+
+[gem]
+# Real multi-word jobs a few players will know: the trucker on frozen lakes, the old street collector of
+# scraps, the pilot of small planes to remote places, the person who types every word in court, the Alaskan crab
+# boat worker, the church bell ringer, the glass shaper and the sumo wrestler.
+ice road trucker
+rag and bone man
+bush pilot
+court reporter
+crab fisherman
+bell ringer
+glass blower
+sumo wrestler

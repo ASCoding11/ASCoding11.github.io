@@ -60,7 +60,6 @@ publicist
 
 [lure]
 puppeteer
-pirate
 pope
 
 [gem]

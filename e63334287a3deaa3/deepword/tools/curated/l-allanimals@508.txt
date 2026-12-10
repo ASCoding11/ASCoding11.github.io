@@ -1,22 +1,72 @@
 prompt: 508 | Name an animal with an X in its name
-# List "allanimals", filter x. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter x. A line must pass the filter as it is written: "t rex" (tyrannosaurus rex),
+# "sphynx" (the hairless cat), "x ray fish" (x-ray tetra), "flying fox" (fruit bat) and "axis deer" (chital) are
+# names the list keeps for other answers. This prompt's own lines come before the list's. Axolotl is a list
+# lure, but under X it is what people say second, so it is ranked here.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+fox
+axolotl
+lynx
+--- 3
+ox
+arctic fox
+box jellyfish
+fennec fox
+red fox
+musk ox
+t rex
+--- 10
+oryx
+ibex
+boxer
+hyrax
+flying fox
+box turtle
+kit fox
+sphynx
+silver fox
+x ray fish
+iberian lynx
+canada lynx
+xerus
+xoloitzcuintli
+manx
+boxfish
+waxwing
+texas longhorn
+oxpecker
+archaeopteryx
+--- 30
+bat eared fox
+mexican wolf
+swift fox
+gray fox
+island fox
+eurasian lynx
+lynx spider
+axis deer
+alpine ibex
+nubian ibex
+arabian oryx
+scimitar oryx
+fox squirrel
+fox snake
+waxbill
+wax moth
+waxworm
+sexton beetle
+sixgill shark
+ox frog
+manx shearwater
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The ant-loving spiny-tailed lizard of the desert, the screw-horned white antelope of the Sahara, the small
+# river dolphin of the Amazon, the crab that waves sea anemones like pom-poms, the spiny sea snail that made the
+# ancient purple dye, and the tiny tree-creeping bird of South American forests.
+uromastyx
+addax
+tucuxi
+boxer crab
+murex
+xenops

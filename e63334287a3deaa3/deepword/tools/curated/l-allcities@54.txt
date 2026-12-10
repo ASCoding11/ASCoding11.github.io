@@ -1,22 +1,88 @@
 prompt: 54 | Name a city that starts with S
-# List "allcities", filter ^s. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. A class goes to Sydney, the two
+# San cities and Seattle first, then the big Asian capitals.
+# Saigon is ranked under its own name (Ho Chi Minh City does not start with S).
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+sydney
+san francisco
+seattle
+--- 3
+singapore
+seoul
+shanghai
+san diego
+sao paulo
+stockholm
+st petersburg
+--- 10
+santiago
+san antonio
+salt lake city
+st louis
+sacramento
+sheffield
+southampton
+seville
+salzburg
+sarajevo
+sofia
+santa fe
+savannah
+san jose
+shenzhen
+sapporo
+swansea
+sunshine coast
+stuttgart
+split
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+saigon
+santorini
+sunderland
+stoke on trent
+stratford upon avon
+salisbury
+surfers paradise
+san juan
+santo domingo
+san salvador
+sanaa
+skopje
+suva
+strasbourg
+siena
+sorrento
+santa monica
+santa barbara
+scottsdale
+spokane
+springfield
+syracuse
+shreveport
+st augustine
+sedona
+sendai
+surabaya
+srinagar
+st albans
+st andrews
+stirling
+shepparton
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+samarkand
+sucre
+sintra
+shiraz
+stellenbosch
+st asaph
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

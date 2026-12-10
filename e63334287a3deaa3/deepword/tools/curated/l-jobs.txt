@@ -149,6 +149,72 @@ knight
 ninja
 king
 queen regnant
+governor
+sheriff
+diplomat
+researcher
+hacker
+composer
+conductor
+poet
+shepherd
+cleaner
+private investigator
+barrister
+inventor
+freelancer
+office worker
+bodyguard
+bouncer
+caregiver
+rancher
+prosecutor
+technician
+clerk
+factory worker
+voice actor
+hockey player
+driving instructor
+ambassador
+film director
+consultant
+guitarist
+drummer
+meteorologist
+novelist
+bank teller
+illustrator
+civil engineer
+music producer
+massage therapist
+pastry chef
+nurse practitioner
+project manager
+financial advisor
+train driver
+yoga instructor
+data analyst
+mechanical engineer
+physiotherapist
+boxer
+golfer
+tennis player
+wrestler
+cheerleader
+gym teacher
+lunch lady
+crossing guard
+garbage collector
+ice cream man
+dog groomer
+tattoo artist
+make up artist
+rideshare driver
+warehouse worker
+retail worker
+fbi agent
+prime minister
+coroner
 
 [lure]
 # The "clever" jobs people pick to sound unusual.
@@ -347,6 +413,10 @@ dispatcher|911 dispatcher
 meteorologist|weatherman|weather forecaster
 arborist|tree surgeon
 rancher|cattle rancher
+dj|disc jockey
+hairdresser|cosmetologist
+Car salesman|car salesperson|car dealer
+counselor|counsellor|school counselor
 software developer|app programmer
 
 [drop]
@@ -424,6 +494,7 @@ Dictator
 novitiate
 disciple
 Sovereign
+Disc jockey
 # Not for a school game.
 Mistress
 Pin-up model

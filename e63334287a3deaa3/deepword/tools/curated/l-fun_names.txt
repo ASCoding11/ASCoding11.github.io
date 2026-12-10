@@ -1182,7 +1182,6 @@ Rowdy
 Democrat
 Gravel Switch
 Bandana
-Uno
 Boogertown
 Tick Bite
 Meat Camp
@@ -1209,15 +1208,10 @@ Mouth of Wilson
 Hurt
 Cuckoo
 Nitro
-Pinch
 War
 Cucumber
 Left Hand
-Pie
-Tornado
 Booger Hole
-Hundred
-Man
 Flintstone
 Chevy Chase
 Detour
@@ -1243,7 +1237,6 @@ Correct
 Metropolis
 Bone Gap
 Boody
-Time
 Imalone
 Footville
 Ubet
@@ -1749,7 +1742,6 @@ Peachland
 Spallumcheen
 Sicamous
 Radium Hot Springs
-Hope
 Coquitlam
 Tsawwassen
 Qualicum Beach
@@ -1763,8 +1755,6 @@ Manyberries
 Hairy Hill
 Dead Man's Flats
 Balzac
-Love
-Forget
 Cut Knife
 Nipawin
 Moosomin
@@ -1945,7 +1935,6 @@ Wymondham
 Trunch
 Wells-next-the-Sea
 Spooner Row
-March
 Ramsey Forty Foot
 Pidley
 Caxton Gibbet
