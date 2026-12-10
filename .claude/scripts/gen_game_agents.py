@@ -21,7 +21,9 @@ NOT_GAMES = {'d06440218d1813a3', 'm', 'shop', 'daily', 'wordplay', 'sem-data', '
 ARCHIVED = {'starhop', 'quarry', 'kartwheel', 'abyssal', 'hail-mary',
             # daily puzzles archived in November 2026 (off the puzzle lists since the 18th)
             'top-bins', 'crosslet', 'outline', 'sleight', 'scout-report', 'teamsheet', 'deadline-day', 'crossbar',
-            'journeyman', 'stat-duel', 'quartets', 'unfurl', 'overland', 'back-four'}
+            'journeyman', 'stat-duel', 'quartets', 'unfurl', 'overland', 'back-four',
+            # archived on 10 Dec 2026: four arcade games and four daily puzzles (README: Archived Back Room games)
+            'tidewick', 'halfsky', 'patchwork-tower', 'flickerwood', 'fourcast', 'warmer', 'poopdle', 'forkful'}
 ARCHIVED_ABOUT = {
     'quarry': 'Quarry: an endless block world (hills, forests, deserts, snowy peaks) to dig and build in, with crafting, '
               'smelting, a survival mode, a helper drone and shared online worlds under `rooms/qy-<code>` that keep what '
@@ -174,6 +176,8 @@ for folder, path, backroom in games:
     archived = folder in ARCHIVED
     preview = bool(text and 'preview, admin page only' in text)
     off_lists = bool(text and 'off the puzzle lists' in text)
+    off_since = re.search(r'off the puzzle lists since (\d{1,2} [A-Z][a-z]{2} \d{4})', text or '')
+    off_since = off_since.group(1) if off_since else '18 Nov 2026'
     prefix = invites.get(folder) if folder in invites else EXTRA_PREFIX.get(folder)
     if prefix == '' and folder != 'rumble-karts':
         prefix = None
@@ -253,8 +257,8 @@ for folder, path, backroom in games:
         status.append('**Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no '
                       'card, phone row, What\'s new entry or leaderboard. Keep it that way until Arjun opens it.')
     if off_lists:
-        status.append('**Off the puzzle lists since 18 Nov 2026** (folder kept). It still works when opened directly; '
-                      'don\'t put it back on the Daily Puzzles page or the phone page unless Arjun asks.')
+        status.append('**Off the puzzle lists since %s** (folder kept). It still works when opened directly; '
+                      'don\'t put it back on the Daily Puzzles page or the phone page unless Arjun asks.' % off_since)
     if status:
         lines += ['## Status', ''] + ['- ' + s for s in status] + ['']
 

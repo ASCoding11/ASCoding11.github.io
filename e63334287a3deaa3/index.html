@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/pages.css"> <!-- the home page's look: black and white, maroon and orange (games.css brings it into the home page's copy too) -->
 <meta name="theme-color" content="#08090B">
 <script src="/e63334287a3deaa3/feedback.js" defer></script>
-<script src="/e63334287a3deaa3/news.js?v=20261210" defer></script>
+<script src="/e63334287a3deaa3/news.js?v=20261210b" defer></script>
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened games for no-internet play (see README) -->
 <script src="/e63334287a3deaa3/account-nudge.js" defer></script>
 <script src="/e63334287a3deaa3/avatar.js" defer></script>
@@ -26,7 +26,8 @@
 <script src="/e63334287a3deaa3/cosmetics.js" data-hub defer></script>
 <script src="/e63334287a3deaa3/wallet.js" defer></script>
 <script src="/e63334287a3deaa3/miles.js" defer></script>
-<script src="/e63334287a3deaa3/layout.js?v=20261210" defer></script>
+<script src="/e63334287a3deaa3/tabs.js?v=20261210b" defer></script> <!-- the bar of tabs (layout.js opens the game types with it) -->
+<script src="/e63334287a3deaa3/layout.js?v=20261210b" defer></script>
 <script src="/e63334287a3deaa3/gamesearch.js" defer></script>
 <script src="/e63334287a3deaa3/school.js" defer></script>
 </head>
@@ -38,7 +39,7 @@
   <header>
     <p class="kicker"><span data-door style="position:relative;z-index:1;padding:18px 16px;margin:-18px -16px">Y</span>ou found it</p>
     <h1>The Back Room</h1>
-    <p class="intro">Thirty games and ten daily puzzles that aren't on the main site.</p>
+    <p class="intro">Forty-one games and nine daily puzzles that aren't on the main site.</p>
     <p class="intro"><a href="/e63334287a3deaa3/m/" data-direct>On a phone? Open the phone version →</a> Every game, made for touch, and you can add it to your home screen.</p>
     <!-- My replays (replays/, kept on this device by replay.js). In the header so the home page's reveal() gets it too; it opens there in the game layer. -->
     <p class="intro"><a href="/e63334287a3deaa3/replays/">🎬 My replays →</a> Your latest clips from Slipstream, Boostball and Driftfall, kept on this device.</p>
@@ -51,18 +52,19 @@
   </header>
   <section aria-label="Games" class="br-games">
     <!-- Card styles live in games.css, linked here (not in <head>) so the home page's reveal(), which copies this section, gets them too. -->
-    <link rel="stylesheet" href="/e63334287a3deaa3/games.css?v=20261210">
+    <link rel="stylesheet" href="/e63334287a3deaa3/games.css?v=20261210b">
     <!-- The game types as tabs, most played type first (see README: play-time order): one section shows at a time.
-         layout.js switches them, slides the bubble to the picked one, fills in each tab's count and remembers the
-         pick (sessionStorage br:tab); while the game search has text in it every section shows. -->
+         layout.js switches them with tabs.js (the bar shared with the phone and Daily Puzzles pages): it slides the
+         bubble to the picked one, fills in each tab's count, remembers the pick between visits (localStorage br:tab)
+         and opens the tab a link names (#tab=puzzles); while the game search has text in it every section shows. -->
     <nav class="gs-nav" aria-label="Game types" role="tablist">
       <span class="gs-bub" aria-hidden="true"></span>
-      <button type="button" role="tab" class="gs-nb gs-cars" data-go="gs-cars" aria-controls="gs-cars-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-3.2l1.9-4.6A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.9 1.2l1.9 4.6V16"/><path d="M4 12.5h16"/><path d="M3 16h18v2.2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/></svg><b>Cars</b><small>5 games</small></button>
-      <button type="button" role="tab" class="gs-nb gs-shooters" data-go="gs-shooters" aria-controls="gs-shooters-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 1.8v4.4M12 17.8v4.4M1.8 12h4.4M17.8 12h4.4"/></svg><b>Shooters</b><small>5 games</small></button>
-      <button type="button" role="tab" class="gs-nb gs-parkour" data-go="gs-parkour" aria-controls="gs-parkour-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/></svg><b>Parkour</b><small>8 games</small></button>
-      <button type="button" role="tab" class="gs-nb gs-partygames" data-go="gs-partygames" aria-controls="gs-partygames-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 13.6c2.9-.3 5.2 1.7 5.2 4.6"/></svg><b>Party</b><small>6 games</small></button>
-      <button type="button" role="tab" class="gs-nb gs-puzzles" data-go="gs-puzzles" aria-controls="gs-puzzles-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h3V8a2 2 0 1 1 4 0v3h3v3a2 2 0 1 0 0 4v2H6v-3a2 2 0 1 0 0-4z"/></svg><b>Puzzles</b><small>12 puzzles</small></button>
-      <button type="button" role="tab" class="gs-nb gs-arcade" data-go="gs-arcade" aria-controls="gs-arcade-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/></svg><b>Arcade</b><small>16 games</small></button>
+      <button type="button" role="tab" class="gs-nb gs-cars" data-go="gs-cars" aria-controls="gs-cars-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-3.2l1.9-4.6A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.9 1.2l1.9 4.6V16"/><path d="M4 12.5h16"/><path d="M3 16h18v2.2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/></svg><b>Cars</b><small>6</small></button>
+      <button type="button" role="tab" class="gs-nb gs-shooters" data-go="gs-shooters" aria-controls="gs-shooters-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 1.8v4.4M12 17.8v4.4M1.8 12h4.4M17.8 12h4.4"/></svg><b>Shooters</b><small>5</small></button>
+      <button type="button" role="tab" class="gs-nb gs-parkour" data-go="gs-parkour" aria-controls="gs-parkour-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/></svg><b>Parkour</b><small>8</small></button>
+      <button type="button" role="tab" class="gs-nb gs-partygames" data-go="gs-partygames" aria-controls="gs-partygames-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 13.6c2.9-.3 5.2 1.7 5.2 4.6"/></svg><b>Party</b><small>6</small></button>
+      <button type="button" role="tab" class="gs-nb gs-puzzles" data-go="gs-puzzles" aria-controls="gs-puzzles-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h3V8a2 2 0 1 1 4 0v3h3v3a2 2 0 1 0 0 4v2H6v-3a2 2 0 1 0 0-4z"/></svg><b>Puzzles</b><small>13</small></button>
+      <button type="button" role="tab" class="gs-nb gs-arcade" data-go="gs-arcade" aria-controls="gs-arcade-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/></svg><b>Arcade</b><small>12</small></button>
     </nav>
     <section class="gs gs-cars" id="gs-cars-sec" role="tabpanel" aria-labelledby="gs-cars">
       <div class="gs-head">
@@ -259,7 +261,7 @@
       </article>
       </div>
     </section>
-    <section class="gs gs-shooters" id="gs-shooters-sec" role="tabpanel" aria-labelledby="gs-shooters">
+    <section class="gs gs-shooters is-off" id="gs-shooters-sec" role="tabpanel" aria-labelledby="gs-shooters">
       <div class="gs-head">
         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 1.8v4.4M12 17.8v4.4M1.8 12h4.4M17.8 12h4.4"/></svg></span>
         <div class="gs-tt"><h2 id="gs-shooters">Shooters</h2><p>Aim, build and outlast. Quick match, or a room with friends.</p></div>
@@ -421,7 +423,7 @@
       </article>
       </div>
     </section>
-    <section class="gs gs-parkour" id="gs-parkour-sec" role="tabpanel" aria-labelledby="gs-parkour">
+    <section class="gs gs-parkour is-off" id="gs-parkour-sec" role="tabpanel" aria-labelledby="gs-parkour">
       <div class="gs-head">
         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/></svg></span>
         <div class="gs-tt"><h2 id="gs-parkour">Parkour</h2><p>Obbies, towers, climbs and runs. Race friends or chase your best time.</p></div>
@@ -665,7 +667,7 @@
       </article>
       </div>
     </section>
-    <section class="gs gs-partygames" id="gs-partygames-sec" role="tabpanel" aria-labelledby="gs-partygames">
+    <section class="gs gs-partygames is-off" id="gs-partygames-sec" role="tabpanel" aria-labelledby="gs-partygames">
       <div class="gs-head">
         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 13.6c2.9-.3 5.2 1.7 5.2 4.6"/></svg></span>
         <div class="gs-tt"><h2 id="gs-partygames">Party games</h2><p>Hide, bluff, draw and shout out answers with a room of friends.</p></div>
@@ -853,33 +855,32 @@
       </article>
       </div>
     </section>
-    <section class="gs gs-puzzles" id="gs-puzzles-sec" role="tabpanel" aria-labelledby="gs-puzzles">
+    <section class="gs gs-puzzles is-off" id="gs-puzzles-sec" role="tabpanel" aria-labelledby="gs-puzzles">
       <div class="gs-head">
         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h3V8a2 2 0 1 1 4 0v3h3v3a2 2 0 1 0 0 4v2H6v-3a2 2 0 1 0 0-4z"/></svg></span>
         <div class="gs-tt"><h2 id="gs-puzzles">Puzzles</h2><p>Every puzzle one tap away, then block and number games.</p></div>
-        <span class="gs-n">12 puzzles + 4 games</span>
+        <span class="gs-n">9 puzzles + 4 games</span>
       </div>
       <div class="gc-grid">
-      <!-- Every puzzle as a small tile: what it is in plain words first, its name under it; most played first. Ten daily
-           puzzles, plus Deepword and Trivium (the fifteen least played came off the list in November 2026; their folders
-           are kept, see the README). Mainstream, Thereabouts and Yardstick, last, have no play time on record yet. The line above them links to the Daily Puzzles page (all of today's
-           puzzles and the streak) and shows today's progress (#dailyToday, filled in by the script at the end of the page). -->
+      <!-- Today's puzzles as covers, most played first: the puzzle's picture with its name across it, and what it is in
+           plain words under that. Seven daily puzzles, plus Deepword and Trivium (the least played came off the list in
+           November and December 2026; their folders are kept, see the README). Mainstream, Thereabouts and Yardstick,
+           last, have little play time on record yet. The line above them links to the Daily Puzzles page (all of today's
+           puzzles and the streak) and shows today's progress (#dailyToday, filled in by the script at the end of the
+           page, which also puts a Done label on each puzzle finished today). The pictures are the phone thumbnails
+           (560 x 350), or preview.jpg where a cover is shown big on a sharp screen. -->
       <div class="pz-wrap">
         <p class="pz-h"><span>Today’s puzzles, one tap each</span><span class="pz-today" id="dailyToday" hidden></span><a href="/e63334287a3deaa3/daily/">All puzzles and your streak →</a></p>
         <div class="pz-grid">
-          <article class="pz"><a href="/e63334287a3deaa3/deepword/" data-invite="dw"><img src="/e63334287a3deaa3/m/thumbs/deepword.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Dig up the answer hardly anyone knows</b><h3>Deepword</h3></span></a></article>
-          <article class="pz"><a href="/e63334287a3deaa3/trivium/" data-invite="tv"><img src="/e63334287a3deaa3/m/thumbs/trivium.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Trivia quiz</b><h3>Trivium</h3></span></a></article>
-          <article class="pz"><a href="/e63334287a3deaa3/nearword/"><img src="/e63334287a3deaa3/m/thumbs/nearword.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Find the word by meaning</b><h3>Nearword</h3></span></a></article>
-          <article class="pz"><a href="/e63334287a3deaa3/fourcast/"><img src="/e63334287a3deaa3/m/thumbs/fourcast.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Four word guesses at once</b><h3>Fourcast</h3></span></a></article>
-          <article class="pz"><a href="/e63334287a3deaa3/hotspot/"><img src="/e63334287a3deaa3/m/thumbs/hotspot.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Find the country on a globe</b><h3>Hotspot</h3></span></a></article>
-          <article class="pz"><a href="/e63334287a3deaa3/ninefold/"><img src="/e63334287a3deaa3/m/thumbs/ninefold.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Sudoku, three a day</b><h3>Sudoku</h3></span></a></article>
-          <article class="pz"><a href="/e63334287a3deaa3/warmer/"><img src="/e63334287a3deaa3/m/thumbs/warmer.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Hot or cold word hunt</b><h3>Warmer</h3></span></a></article>
-          <article class="pz"><a href="/e63334287a3deaa3/hunch/"><img src="/e63334287a3deaa3/m/thumbs/hunch.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Guess the 5-letter word</b><h3>Hunch</h3></span></a></article>
-          <article class="pz"><a href="/e63334287a3deaa3/poopdle/"><img src="/e63334287a3deaa3/m/thumbs/poopdle.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Word ladder</b><h3>Poopdle</h3></span></a></article>
-          <article class="pz"><a href="/e63334287a3deaa3/mainstream/"><img src="/e63334287a3deaa3/m/thumbs/mainstream.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Say what most people would say</b><h3>Mainstream</h3></span></a></article>
-          <article class="pz"><a href="/e63334287a3deaa3/thereabouts/"><img src="/e63334287a3deaa3/m/thumbs/thereabouts.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Estimate the big numbers</b><h3>Thereabouts</h3></span></a></article>
-          <article class="pz"><a href="/e63334287a3deaa3/forkful/"><img src="/e63334287a3deaa3/m/thumbs/forkful.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Chess puzzle of the day</b><h3>Forkful</h3></span></a></article>
-          <article class="pz"><a href="/e63334287a3deaa3/yardstick/"><img src="/e63334287a3deaa3/m/thumbs/yardstick.jpg" alt="" width="560" height="350" loading="lazy"><span class="pz-t"><b>Guess real-life sizes by eye</b><h3>Yardstick</h3></span></a></article>
+          <article class="pz"><a href="/e63334287a3deaa3/deepword/" data-invite="dw"><span class="cv-shot"><img src="/e63334287a3deaa3/m/thumbs/deepword.jpg" srcset="/e63334287a3deaa3/m/thumbs/deepword.jpg 560w, /e63334287a3deaa3/deepword/preview.jpg 1920w" sizes="(max-width:560px) 46vw, (max-width:879px) 48vw, (max-width:1199px) 31vw, 262px" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="cv-name" aria-hidden="true">Deepword</span></span><div class="pz-t"><h3>Deepword</h3><p>Dig up the answer hardly anyone knows</p></div></a></article>
+          <article class="pz"><a href="/e63334287a3deaa3/trivium/" data-invite="tv"><span class="cv-shot"><img src="/e63334287a3deaa3/m/thumbs/trivium.jpg" srcset="/e63334287a3deaa3/m/thumbs/trivium.jpg 560w, /e63334287a3deaa3/trivium/preview.jpg 1920w" sizes="(max-width:560px) 46vw, (max-width:879px) 48vw, (max-width:1199px) 31vw, 262px" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="cv-name" aria-hidden="true">Trivium</span></span><div class="pz-t"><h3>Trivium</h3><p>Trivia quiz</p></div></a></article>
+          <article class="pz"><a href="/e63334287a3deaa3/nearword/"><span class="cv-shot"><img src="/e63334287a3deaa3/m/thumbs/nearword.jpg" srcset="/e63334287a3deaa3/m/thumbs/nearword.jpg 560w, /e63334287a3deaa3/nearword/preview.jpg 1920w" sizes="(max-width:560px) 46vw, (max-width:879px) 48vw, (max-width:1199px) 31vw, 262px" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="cv-name" aria-hidden="true">Nearword</span></span><div class="pz-t"><h3>Nearword</h3><p>Find the word by meaning</p></div></a></article>
+          <article class="pz"><a href="/e63334287a3deaa3/hotspot/"><span class="cv-shot"><img src="/e63334287a3deaa3/m/thumbs/hotspot.jpg" srcset="/e63334287a3deaa3/m/thumbs/hotspot.jpg 560w, /e63334287a3deaa3/hotspot/preview.jpg 1920w" sizes="(max-width:560px) 46vw, (max-width:879px) 48vw, (max-width:1199px) 31vw, 262px" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="cv-name" aria-hidden="true">Hotspot</span></span><div class="pz-t"><h3>Hotspot</h3><p>Find the country on a globe</p></div></a></article>
+          <article class="pz"><a href="/e63334287a3deaa3/ninefold/"><span class="cv-shot"><img src="/e63334287a3deaa3/m/thumbs/ninefold.jpg" srcset="/e63334287a3deaa3/m/thumbs/ninefold.jpg 560w, /e63334287a3deaa3/ninefold/preview.jpg 1920w" sizes="(max-width:560px) 46vw, (max-width:879px) 48vw, (max-width:1199px) 31vw, 262px" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="cv-name" aria-hidden="true">Sudoku</span></span><div class="pz-t"><h3>Sudoku</h3><p>Three a day, from Easy to Hard</p></div></a></article>
+          <article class="pz"><a href="/e63334287a3deaa3/hunch/"><span class="cv-shot"><img src="/e63334287a3deaa3/m/thumbs/hunch.jpg" srcset="/e63334287a3deaa3/m/thumbs/hunch.jpg 560w, /e63334287a3deaa3/hunch/preview.jpg 1920w" sizes="(max-width:560px) 46vw, (max-width:879px) 48vw, (max-width:1199px) 31vw, 262px" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="cv-name" aria-hidden="true">Hunch</span></span><div class="pz-t"><h3>Hunch</h3><p>Guess the 5-letter word</p></div></a></article>
+          <article class="pz"><a href="/e63334287a3deaa3/mainstream/"><span class="cv-shot"><img src="/e63334287a3deaa3/m/thumbs/mainstream.jpg" srcset="/e63334287a3deaa3/m/thumbs/mainstream.jpg 560w, /e63334287a3deaa3/mainstream/preview.jpg 1920w" sizes="(max-width:560px) 46vw, (max-width:879px) 48vw, (max-width:1199px) 31vw, 262px" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="cv-name" aria-hidden="true">Mainstream</span></span><div class="pz-t"><h3>Mainstream</h3><p>Say what most people would say</p></div></a></article>
+          <article class="pz"><a href="/e63334287a3deaa3/thereabouts/"><span class="cv-shot"><img src="/e63334287a3deaa3/m/thumbs/thereabouts.jpg" srcset="/e63334287a3deaa3/m/thumbs/thereabouts.jpg 560w, /e63334287a3deaa3/thereabouts/preview.jpg 1920w" sizes="(max-width:560px) 46vw, (max-width:879px) 48vw, (max-width:1199px) 31vw, 262px" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="cv-name" aria-hidden="true">Thereabouts</span></span><div class="pz-t"><h3>Thereabouts</h3><p>Estimate the big numbers</p></div></a></article>
+          <article class="pz"><a href="/e63334287a3deaa3/yardstick/"><span class="cv-shot"><img src="/e63334287a3deaa3/m/thumbs/yardstick.jpg" srcset="/e63334287a3deaa3/m/thumbs/yardstick.jpg 560w, /e63334287a3deaa3/yardstick/preview.jpg 1920w" sizes="(max-width:560px) 46vw, (max-width:879px) 48vw, (max-width:1199px) 31vw, 262px" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="cv-name" aria-hidden="true">Yardstick</span></span><div class="pz-t"><h3>Yardstick</h3><p>Guess real-life sizes by eye</p></div></a></article>
         </div>
       </div>
       <article class="project gc">
@@ -1006,11 +1007,11 @@
         <button type="button" class="gs-ask-btn" data-feedback-open="Puzzles: ">Tell us <span aria-hidden="true">↑</span></button>
       </aside>
     </section>
-    <section class="gs gs-arcade" id="gs-arcade-sec" role="tabpanel" aria-labelledby="gs-arcade">
+    <section class="gs gs-arcade is-off" id="gs-arcade-sec" role="tabpanel" aria-labelledby="gs-arcade">
       <div class="gs-head">
         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/></svg></span>
-        <div class="gs-tt"><h2 id="gs-arcade">Arcade</h2><p>Quick games with a joystick feel: snakes, sword duels, platformers, a maze chase, co-op tower defense, a garden to sweep, a flood to clear, one-on-one basketball, a tank duel, a push-out wrestling duel, air hockey, beach volleyball and a platform fighter.</p></div>
-        <span class="gs-n">16 games</span>
+        <div class="gs-tt"><h2 id="gs-arcade">Arcade</h2><p>Quick games with a joystick feel: snakes, sword duels, a rhythm runner, co-op tower defense, a garden to sweep, a flood to clear, one-on-one basketball, a tank duel, a push-out wrestling duel, air hockey, beach volleyball and a platform fighter.</p></div>
+        <span class="gs-n">12 games</span>
       </div>
       <div class="gc-grid">
       <article class="project gc wide pw">
@@ -1106,34 +1107,6 @@
           </div>
         </div>
       </article>
-      <article class="project gc wide">
-        <a class="shot" href="/e63334287a3deaa3/tidewick/" aria-label="Open Tidewick" tabindex="-1">
-          <img src="/e63334287a3deaa3/tidewick/preview.jpg" alt="Tidewick in play on a rainy harbour quay at dusk: Pip, a child in a yellow raincoat, jumps towards a row of driftwood planks where a purple-shelled snail crawls, a blue puddle creature with an eye stalk stands on a higher plank shelf beside a lantern crate, two more walk along the cobbles below, and cranes, rooftops and moored boats sit under a violet sky in the rain. Score, buttons, the stage name and the time run along the top." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Platformer</span>
-          <span class="gc-cover" aria-hidden="true">Tidewick</span>
-        </a>
-        <div class="body">
-          <h3>Tidewick</h3>
-          <p class="gc-blurb">Run, jump and stomp across a rainy harbour at dusk.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Platformer</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Tidewick"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">An 8-bit style side-scroller. Pip, in a yellow raincoat, runs the wet quay of a harbour town: stomp the Bilges and Whelks, knock lantern crates for brass buttons, and leap for the signal mast. Then cross the Breakwater fortress and get past the Tollkeeper on its drawbridge.</p>
-              <ul class="feats">
-                <li>Old-school feel: you build up speed, skid when you turn, hold jump to go higher and run for longer leaps</li>
-                <li>Two stages: the rainy quay, with a cellar full of buttons under the smoking chimney, and the Breakwater, with a boss at the end</li>
-                <li>Bread to grow, ember peppers to throw sparks, a firefly jar that makes you glow, and a clover for a spare life</li>
-                <li>A 400-second clock and a score, with your best on the Leaderboards</li>
-              </ul>
-              <p class="note">Keyboard (rebindable keys) or touch: a pad and RUN and JUMP buttons. Works either way up on a phone.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/tidewick/">▶ Play</a>
-          </div>
-        </div>
-      </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/beatvault/" aria-label="Open Pulsebox" tabindex="-1">
           <img src="/e63334287a3deaa3/beatvault/preview.jpg" alt="Pulsebox in play on a black disco stage: a glowing white square with a cyan edge and a trail of fading outlines hops over a red-orange spiky spark on a dance floor of dark tiles lit by a bright cyan line, with a skyline of equaliser bars, a grid running to the horizon and a row of stage lamps above. Along the top, the attempt count and percent in pixel letters, a progress bar, and a pause button." width="1920" height="1200" loading="lazy">
@@ -1159,91 +1132,6 @@
           </details>
           <div class="actions">
             <a class="btn primary" href="/e63334287a3deaa3/beatvault/">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/halfsky/" aria-label="Open Halfsky" tabindex="-1">
-          <img src="/e63334287a3deaa3/halfsky/preview.jpg" alt="Halfsky in play: the screen is split along a glowing horizon. Below, a golden sun ball rolls along the floor of a warm daytime lane toward a dark block; above, upside down in a starry night lane, a pale moon ball jumps away from its ceiling between two pink crystals. Along the top, the level name, percent, attempt count and a progress bar." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Runner</span>
-          <span class="gc-cover" aria-hidden="true">Halfsky</span>
-        </a>
-        <div class="body">
-          <h3>Halfsky</h3>
-          <p class="gc-blurb">Steer two runners at once: the sun below, the moon above.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Runner</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Halfsky"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">A two-handed auto-runner. The screen is split at the horizon: a sun rolls along the floor of the day, and a moon rolls upside down along the roof of the night. They run together and each has its own jump button, so you jump over crystals, gaps and blocks in both lanes at once. If either one crashes, you both start again.</p>
-              <ul class="feats">
-                <li>Six levels from easy to hard, each with its own sky and music made in the browser</li>
-                <li>Crystals, gaps, blocks to land on, launch pads, and hanging crystals you must not jump into</li>
-                <li>Practice mode with checkpoints, and an Endless run that keeps getting faster</li>
-                <li>Levels cleared and your longest Endless run on the Leaderboards</li>
-              </ul>
-              <p class="note">Keyboard (rebindable keys: W and S, or the arrow keys), mouse, or tap the top or bottom half on a phone. Best sideways on a phone.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/halfsky/">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/patchwork-tower/" aria-label="Open Patchwork Tower" tabindex="-1">
-          <img src="/e63334287a3deaa3/patchwork-tower/preview.jpg" alt="Patchwork Tower in play, in chunky pixel art at night: a grey stone gargoyle with red eyes stands on the roof ledge of a red brick tower under a full moon, red arrows marking the two columns of windows it is about to kick bricks down; below, among lit, cracked and smashed windows, a small teal repair robot swings a wrench at a cracked window while a brick falls past another, a purple bat crosses the row and a mug of cocoa steams on a sill." loading="lazy" width="1920" height="1200">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Arcade</span>
-          <span class="gc-cover" aria-hidden="true">Patchwork Tower</span>
-        </a>
-        <div class="body">
-          <h3>Patchwork Tower</h3>
-          <p class="gc-blurb">Fix the tower's windows while a gargoyle kicks bricks at you.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Arcade</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Patchwork Tower"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">A one-screen pixel-art arcade game. Rivet the repair bot hops from window to window on a brick tower at night, fixing each one until it glows, while the gargoyle on the roof kicks bricks down whichever column it stands over. Fixing roots you to the spot, so watch its eyes: when they go red, get out from under the red arrows.</p>
-              <ul class="feats">
-                <li>Every kick is shown before it lands, and every bat is flagged at the edge of its row</li>
-                <li>Higher floors add planters and shutters that block your way, bats, and double kicks</li>
-                <li>Cocoa makes you invincible for a few seconds, with one-tap repairs</li>
-                <li>A bonus for clearing a floor quickly, and your best score goes on the Leaderboards</li>
-              </ul>
-              <p class="note">Keyboard (rebindable keys) or touch: a d-pad and a big FIX button. Works either way up on a phone.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/patchwork-tower/">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/flickerwood/" aria-label="Open Flickerwood" tabindex="-1">
-          <img src="/e63334287a3deaa3/flickerwood/preview.jpg" alt="Flickerwood in play, in chunky pixel art at night: Glim, a small firefly with a glowing tail, flies along the top of a green hedge maze dotted with pale specks of pollen with a red spider close behind; a purple bat, a green frog and a cream moth close in along other paths, white moonblooms sit in the top corners, and the hollow stump the critters come out of is at the bottom." loading="lazy" width="1920" height="1200">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Maze chase</span>
-          <span class="gc-cover" aria-hidden="true">Flickerwood</span>
-        </a>
-        <div class="body">
-          <h3>Flickerwood</h3>
-          <p class="gc-blurb">Gather pollen by moonlight and outfly four night critters.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Maze chase</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Flickerwood"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">An 8-bit maze chase. Glim the firefly gathers every speck of pollen in a moonlit hedge maze while four night critters hunt its light, each in its own way: Swoop the bat flies straight at you, Gulp the frog leaps for the spot ahead, Tangle the spider goes round the far side, and Dither the moth loses its nerve up close.</p>
-              <ul class="feats">
-                <li>Moonblooms dazzle the critters for a few seconds: catch them while they are pale for 100, 250, 500 and 1000 points</li>
-                <li>A dash on a short recharge, to slip out of a trap or run a dazzled critter down</li>
-                <li>Chains: keep eating without a gap for up to five times the points</li>
-                <li>Five glades of different shapes, with tunnels that slow the critters, and everything gets quicker glade by glade</li>
-                <li>Chip music and sound effects made in the page, and your best score on the Leaderboards</li>
-              </ul>
-              <p class="note">Keyboard (rebindable keys) or touch: swipe anywhere or use the pad, and tap to dash. Works either way up on a phone.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/flickerwood/">▶ Play</a>
           </div>
         </div>
       </article>
@@ -1488,6 +1376,10 @@
       </article>
       </div>
     </section>
+    <!-- Only the open tab's section is drawn, so only its pictures load: every section but the first starts hidden
+         (is-off), and this opens the tab a #tab= link names or the one remembered from the last visit straight away,
+         before layout.js and tabs.js take over (the home page's copy doesn't run it: layout.js does the same there). -->
+    <script>(function(){try{var m=/^#tab=([a-z0-9-]{1,40})$/.exec(location.hash),t=m?m[1]:localStorage.getItem('br:tab'),s=t&&document.getElementById('gs-'+t+'-sec');if(!s||!s.classList.contains('gs'))return;[].forEach.call(document.querySelectorAll('.br-games > section.gs'),function(x){x.classList.toggle('is-off',x!==s)})}catch(e){}})();</script>
     <aside class="gs-ask" aria-label="Ideas for new games">
       <span class="gs-ask-ic" aria-hidden="true">+</span>
       <p><b>Want more games, or have an idea?</b> Tell us in the suggestion box at the top of the page.</p>
@@ -1497,15 +1389,20 @@
   <footer>© 2026 ASCoding</footer>
 </div>
 <script>
-// The Daily Puzzles card: how many daily puzzles are done today and the overall streak, read from each game's
-// daily:<slug> record (and Deepword's deepword:days), the same records the Daily Puzzles page reads. "Done today"
-// counts only the puzzles with a tile above (like the Daily Puzzles page's total); the streak still counts days from
-// every record, so a puzzle taken off the list keeps its old days in the streak.
+// Today's puzzles: how many daily puzzles are done today and the overall streak, read from each game's daily:<slug>
+// record (and Deepword's deepword:days), the same records the Daily Puzzles page reads, in the line above the covers;
+// and a "Done today" label on the cover of each puzzle finished today. "Done today" counts only the puzzles with a
+// cover above (like the Daily Puzzles page's total); the streak still counts days from every record, so a puzzle taken
+// off the list keeps its old days in the streak.
 (function(){
   var el=document.getElementById('dailyToday');if(!el)return;
-  var listed={};Array.prototype.forEach.call(document.querySelectorAll('.pz a[href^="/e63334287a3deaa3/"]'),function(a){var m=/^\/e63334287a3deaa3\/([a-z0-9-]+)\//.exec(a.getAttribute('href'));if(m)listed[m[1]]=1});
+  var listed={};Array.prototype.forEach.call(document.querySelectorAll('.pz a[href^="/e63334287a3deaa3/"]'),function(a){var m=/^\/e63334287a3deaa3\/([a-z0-9-]+)\//.exec(a.getAttribute('href'));if(m)listed[m[1]]=a});
   function pad(n){return (n<10?'0':'')+n}
   function key(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())}
+  function mark(f){   // (two text nodes, so lang.js can put "Done today" in Spanish)
+    var a=listed[f],shot=a&&a.querySelector('.cv-shot');if(!shot||shot.querySelector('.cv-badge'))return;
+    var b=document.createElement('span');b.className='cv-badge ok';b.append('✓ ','Done today');shot.appendChild(b);
+  }
   try{
     var t=new Date(),today=key(t),done=0,days={},i,k,r,o;
     var kept=JSON.parse(localStorage.getItem('daily-hub:days')||'[]');if(Array.isArray(kept))kept.forEach(function(x){days[x]=1});
@@ -1513,10 +1410,10 @@
       k=localStorage.key(i);if(!/^daily:[a-z0-9-]+$/.test(k))continue;
       o=JSON.parse(localStorage.getItem(k)||'null');if(!o||!o.days)continue;
       for(r in o.days)if(o.days[r]&&o.days[r].done===true)days[r]=1;
-      if(o.days[today]&&o.days[today].done===true&&listed[k.slice(6)])done++;
+      if(o.days[today]&&o.days[today].done===true&&listed[k.slice(6)]){done++;mark(k.slice(6))}
     }
     o=JSON.parse(localStorage.getItem('deepword:days')||'null');
-    if(o&&typeof o==='object'){for(r in o)days[r]=1;if(o[today]!=null)done++}
+    if(o&&typeof o==='object'){for(r in o)days[r]=1;if(o[today]!=null){done++;mark('deepword')}}
     var n=0,d=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(!days[key(d)])d.setDate(d.getDate()-1);
     while(days[key(d)]&&n<5000){n++;d.setDate(d.getDate()-1)}
     if(!done&&!n)return;

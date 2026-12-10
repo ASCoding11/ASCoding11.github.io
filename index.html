@@ -1449,10 +1449,10 @@ section#work{padding-top:clamp(36px,6vh,72px)}
   // On a phone, the code opens the phone version of the hidden page instead, also without changing the address.
   function revealPhone(dir){
     var box=document.createElement('div');
-    box.style.cssText='position:fixed;inset:0;z-index:1000;background:#15122a;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    box.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--ground,#08090B);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
     var fr=document.createElement('iframe');fr.src=dir+'m/'+(room?'#'+room:'');fr.title='Games';room='';
     fr.setAttribute('allow','fullscreen; autoplay; gamepad; clipboard-write; web-share');fr.setAttribute('allowfullscreen','');
-    fr.style.cssText='display:block;width:100%;height:100%;border:0;background:#15122a';
+    fr.style.cssText='display:block;width:100%;height:100%;border:0;background:var(--ground,#08090B)';
     box.appendChild(fr);document.body.appendChild(box);document.body.style.overflow='hidden';
     shown=true;base=dir;history.pushState({br:1},'',location.href);
     try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe, the countdown)
@@ -1470,7 +1470,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
     shown=true;base=dir;history.pushState({br:1},'',location.href);window.scrollTo(0,0);
     try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe, the countdown)
     var door=document.querySelector('.br-door');if(door)door.style.display='none';
-    var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var ly=document.createElement('script');ly.src=dir+'layout.js?v=20261210';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
+    var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var ly=document.createElement('script');ly.src=dir+'layout.js?v=20261210b';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
     var av=document.createElement('script');av.src=dir+'avatar.js';document.body.appendChild(av); // avatars and status tiers by names (avatar.js, miles.js)
     var mi=document.createElement('script');mi.src=dir+'miles.js';document.body.appendChild(mi);
     // The feedback box (a <script> in the Back Room page's <head>, which this page doesn't run) also lives in the Back Room folder.
@@ -1503,7 +1503,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
     var inv=room&&document.querySelector('a[data-invite="'+(/^tv-/.test(room)?'tv':/^br-/.test(room)?'br':/^sc-/.test(room)?'sc':/^hm-/.test(room)?'hm':/^cl-/.test(room)?'cl':/^ss-/.test(room)?'ss':/^bb-/.test(room)?'bb':/^qy-/.test(room)?'qy':/^kw-/.test(room)?'kw':/^sd-/.test(room)?'sd':/^cf-/.test(room)?'cf':/^tw-/.test(room)?'tw':/^up-/.test(room)?'up':/^ph-/.test(room)?'ph':/^ko-/.test(room)?'ko':/^dw-/.test(room)?'dw':/^sr-/.test(room)?'sr':/^er-/.test(room)?'er':/^pf-/.test(room)?'pf':/^dz-/.test(room)?'dz':/^gd-/.test(room)?'gd':/^bs-/.test(room)?'bs':/^lh-/.test(room)?'lh':/^hp-/.test(room)?'hp':/^vq-/.test(room)?'vq':/^qg-/.test(room)?'qg':/^qz-/.test(room)?'qz':/^sk-/.test(room)?'sk':/^kf-/.test(room)?'kf':'')+'"]');
     if(inv){var u=new URL(inv.href,location.href);openGame(u.pathname+'#'+room,'');room=''}
     // The What's new strip (news.js, a <script> in the Back Room page's <head>) sits under the header, above the Party panel.
-    var ns=document.createElement('script');ns.src=dir+'news.js?v=20261210';document.body.appendChild(ns);
+    var ns=document.createElement('script');ns.src=dir+'news.js?v=20261210b';document.body.appendChild(ns);
     // The sign-in nudge and account save (account-nudge.js, a <script> in the Back Room page's <head>) sit under the What's new strip and need this page's sign-in.
     var an=document.createElement('script');an.src=dir+'account-nudge.js';document.body.appendChild(an);
   }

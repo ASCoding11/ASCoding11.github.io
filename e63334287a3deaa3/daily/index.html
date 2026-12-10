@@ -1,142 +1,142 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="br-look">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Daily Puzzles</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
+<script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español for the whole Back Room (see README) -->
-<meta name="theme-color" content="#04111f">
+<meta name="theme-color" content="#08090B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261210b"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
 <script src="/e63334287a3deaa3/stats.js" data-game="daily" defer></script>
 <style>
-/* Daily Puzzles: every daily game on one page, with today's status read from each game's daily:<slug> record.
-   The same dark navy look as Deepword and the daily games. The list of games is DAILY_GAMES in the script below. */
-:root{
-  --ink:#f1f7ff;
-  --ink-2:rgba(241,247,255,.66);
-  --ink-3:rgba(241,247,255,.42);
-  --aqua:#4fe3c1;
-  --aqua-ink:#042a22;
-  --sun:#ffd166;
-  --coral:#ff7a59;
-  --red:#ff5c7a;
-  --green:#5ef08f;
-  --violet:#b48bff;
-  --night:#04111f;
-  --panel:rgba(8,22,46,.82);
-  --panel-2:rgb(10,27,55);
-  --line:rgba(241,247,255,.13);
-  --f-d:'Fredoka',ui-rounded,system-ui,sans-serif;
-  --f-u:'Nunito',system-ui,sans-serif;
-  color-scheme:dark;
-}
+/* Daily Puzzles: every daily puzzle on one page, with today's status read from each game's daily:<slug> record, in
+   three tabs like the Back Room's: To play (what's left today), Done (today's results) and All (every puzzle by kind,
+   and the live word game). The look is the Back Room's, from kit.css (<html class="br-look">): the home page's black,
+   or white when Light is picked or the theme is on Auto and the device is in light mode, with maroon and orange (blue
+   and white in winter). The list of puzzles is DAILY_GAMES in the script below. */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:var(--night)}
-body{margin:0;min-height:100%;background:radial-gradient(110% 60% at 50% -8%,#0d2850 0%,var(--night) 62%) no-repeat,var(--night);color:var(--ink);font-family:var(--f-u);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+html{background:var(--ground)}
+body{margin:0;min-height:100%;background:var(--ground);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(36px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px))}
+a:focus-visible,button:focus-visible{outline:2px solid var(--br-b-t);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px))}
 
 /* top bar */
-.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(5,16,34,.78);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font:700 13px var(--f-u);color:var(--ink-2);white-space:nowrap;text-decoration:none}
-.pill:hover{color:var(--ink)}
-.top .date{margin-left:auto;font:800 12px var(--f-u);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font:500 13.5px/1 var(--body);color:var(--ink-2);text-decoration:none;white-space:nowrap;transition:color .16s,border-color .16s}
+.pill:hover{color:var(--ink);border-color:var(--ink-3)}
+.top .date{margin-left:auto;font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
 
-/* header + summary */
-.kicker{font:800 12px var(--f-u);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin:0}
-.kicker b{color:var(--coral)}
-h1{margin:4px 0 6px;font:700 clamp(40px,8vw,64px)/.95 var(--f-d);letter-spacing:-.02em;background:linear-gradient(100deg,#7df5dc 0%,var(--aqua) 40%,#5aa9ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{margin:0 0 18px;font:600 16px/1.45 var(--f-u);color:var(--ink-2);max-width:620px}
-.sum{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-bottom:14px}
+/* heading */
+.kicker{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kicker::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--br-b-t);box-shadow:0 0 0 4px color-mix(in srgb,var(--br-b-t) 20%,transparent)}
+h1{margin:0;font:700 clamp(40px,6.4vw,72px)/.95 var(--head);letter-spacing:-.045em;text-wrap:balance}
+.lede{margin:14px 0 26px;max-width:60ch;font-size:clamp(15.5px,1.4vw,17px);line-height:1.55;color:var(--ink-2)}
+
+/* today at a glance */
+.sum{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-bottom:28px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px;min-width:0}
-.box small{display:block;font:800 11px var(--f-u);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.box .big{display:block;margin-top:4px;font:700 32px/1.05 var(--f-d);font-variant-numeric:tabular-nums;white-space:nowrap}
-.box .big em{font-style:normal;color:var(--ink-3);font-size:22px}
-.box .sub{display:block;margin-top:2px;font:700 13px var(--f-u);color:var(--ink-2)}
+.box small{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.box .big{display:block;margin-top:6px;font:700 32px/1 var(--head);letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.box .big em{font-style:normal;color:var(--ink-3);font-size:20px;letter-spacing:-.02em}
+.box .sub{display:block;margin-top:6px;font-size:13.5px;line-height:1.35;color:var(--ink-2)}
 .prog{display:flex;align-items:center;gap:16px}
-.ring{flex:none;width:68px;height:68px}
+.ring{flex:none;width:64px;height:64px}
 .ring circle{fill:none;stroke-width:8}
-.ring .bg{stroke:rgba(255,255,255,.08)}
+.ring .bg{stroke:color-mix(in srgb,var(--ink) 10%,transparent)}
 .ring .fg{stroke:url(#rg);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
-.fire .big{color:var(--sun)}
-.next .big{color:var(--ink)}
+.ring .a{stop-color:var(--br-a)}.ring .b{stop-color:var(--br-b)}
 
-/* all done */
-.done-all{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:16px 18px;border-radius:20px;border:1px solid rgba(94,240,143,.4);background:linear-gradient(110deg,rgba(94,240,143,.16),rgba(79,227,193,.08) 50%,rgba(255,209,102,.14))}
-.done-all .em{font-size:38px;line-height:1;animation:wob 1.6s ease-in-out infinite}
-.done-all b{display:block;font:700 24px/1.1 var(--f-d)}
-.done-all span{font:700 14px/1.4 var(--f-u);color:var(--ink-2)}
+/* the tabs: kit.css's bar (tabs.js). To play maroon, Done orange, All white, like the home page's tabs */
+.gs-nav{--gs-n:3}
+.tabp{animation:br-in .4s var(--ease) both}
+
+/* the covers: four across on computers (the eight puzzles make two full rows), three on small laptops, two on
+   tablets and phones */
+.cvg{--gs-wash:var(--br-b);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:999px){.cvg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cv{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .3s var(--ease),border-color .2s}
+.cv:active{transform:scale(.985)}
+@media (hover:hover){.cv:hover{transform:translateY(-3px);border-color:var(--ink-3)}}
+.cv-body{flex:1;display:flex;flex-direction:column;gap:10px;padding:12px 15px 14px;min-width:0}
+.cv-n{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the name is on the cover */
+.cv-body .bl{font-size:14px;line-height:1.42;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:5px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.chip.todo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
+.chip.part{color:var(--br-b-t);border-color:color-mix(in srgb,var(--br-b-t) 42%,transparent)}
+.chip.part::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.win{color:var(--up);border-color:color-mix(in srgb,var(--up) 42%,transparent)}
+.chip.miss{color:var(--down);border-color:color-mix(in srgb,var(--down) 42%,transparent)}
+.chip.fire{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.st .lng-en{margin-left:0}
+.cv.is-done .cv-shot img{filter:saturate(.75) contrast(1.02) brightness(.82)}
+
+/* All: every puzzle by kind, then the live word game */
+.cat + .cat{margin-top:34px}
+.cat-h{display:flex;align-items:flex-end;gap:12px;margin:0 0 14px}
+.cat-h h2{margin:0;font:700 26px/1 var(--head);letter-spacing:-.035em}
+.cat-h p{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.cat-n{margin-left:auto;flex:none;font:500 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.soon{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;border:1px dashed var(--line);color:var(--ink-2);font-size:14px;line-height:1.4}
+.soon b{display:block;color:var(--ink-2);font:600 16px/1.25 var(--head)}
+
+/* nothing left, or nothing done yet */
+.done-all,.empty{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;padding:22px;border-radius:20px}
+.done-all{border:1px solid color-mix(in srgb,var(--up) 38%,var(--line));background:linear-gradient(110deg,color-mix(in srgb,var(--up) 13%,var(--panel)),var(--panel) 62%)}
+.empty{border:1px dashed var(--ink-3)}
+.done-all .em{font-size:36px;line-height:1;animation:wob 1.6s ease-in-out infinite}
+.done-all b,.empty b{display:block;font:700 22px/1.15 var(--head);letter-spacing:-.03em;color:var(--ink)}
+.done-all span,.empty span{font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.done-all > div,.empty > div{flex:1 1 260px;min-width:0}
 .done-all i{position:absolute;top:-14px;font-style:normal;font-size:16px;animation:fall 3.2s linear infinite;opacity:.9;pointer-events:none}
+.go{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--ground);font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;transition:background-color .16s,transform .16s}
+.go:hover{background:color-mix(in srgb,var(--ink) 84%,var(--ground))}
+.go:active{transform:scale(.97)}
 @keyframes wob{50%{transform:rotate(-10deg) scale(1.08)}}
 @keyframes fall{to{transform:translateY(120px) rotate(300deg);opacity:0}}
 
-/* categories */
-.cat{margin-top:26px}
-.cat-h{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-.cat-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;font-size:21px;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
-.cat-h h2{margin:0;font:700 26px/1 var(--f-d)}
-.cat-h p{margin:3px 0 0;font:700 13px var(--f-u);color:var(--ink-3)}
-.cat-n{margin-left:auto;flex:none;font:800 11px var(--f-u);letter-spacing:.12em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:999px;padding:5px 11px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tile{position:relative;display:flex;align-items:center;gap:13px;min-width:0;padding:13px 14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:transform .15s,border-color .15s,background .15s}
-.tile:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
-.tile:active{transform:scale(.98)}
-.tile .ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;font-size:27px;background:color-mix(in srgb,var(--c) 18%,rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
-.tile .tx{flex:1;min-width:0}
-.tile b{display:block;font:700 19px/1.15 var(--f-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile .bl{display:block;margin-top:1px;font:600 13px/1.35 var(--f-u);color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.st{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.chip{display:inline-flex;align-items:center;gap:5px;font:800 11.5px/1 var(--f-u);letter-spacing:.02em;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--ink-2);white-space:nowrap}
-.chip.todo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
-.chip.win{background:rgba(94,240,143,.16);color:var(--green)}
-.chip.miss{background:rgba(255,92,122,.15);color:#ff8fa3}
-.chip.part{background:rgba(255,209,102,.14);color:var(--sun)}
-.chip.fire{background:rgba(255,160,70,.14);color:#ffb366}
-.tile.is-done{background:linear-gradient(120deg,color-mix(in srgb,var(--c) 10%,var(--panel)),var(--panel))}
-.tile.is-done .ic::after{content:"✓";position:absolute;transform:translate(19px,-19px);width:20px;height:20px;border-radius:50%;background:var(--green);color:#042a14;font:800 12px/20px var(--f-u);text-align:center;box-shadow:0 0 0 3px var(--night)}
-.tile.is-miss .ic::after{content:none}
-.tile .ic{position:relative}
-.tile .ic::after{display:block}
-.soon{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:18px;border:1px dashed color-mix(in srgb,var(--c) 40%,var(--line));color:var(--ink-3);font:700 14px/1.4 var(--f-u)}
-.soon .ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;font-size:22px;background:rgba(255,255,255,.03)}
-.soon b{display:block;color:var(--ink-2);font:700 17px var(--f-d)}
+.foot{margin-top:36px;font-size:13px;line-height:1.5;color:var(--ink-2);text-align:center}
+.foot a{color:var(--ink-2)}
 
-/* together + footer */
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile.off{cursor:default;opacity:.72}
-.tile.off:hover{transform:none;border-color:var(--line)}
-.foot{margin-top:30px;font:600 12.5px/1.5 var(--f-u);color:var(--ink-3);text-align:center}
-.foot a{color:var(--ink-3)}
-
-@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:879px){.cvg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:700px){
   .sum{grid-template-columns:1fr 1fr}
   .sum .box:first-child{grid-column:1/-1}
 }
 @media (max-width:560px){
-  .grid,.more{grid-template-columns:minmax(0,1fr)}
-  .top .date{font-size:11px;letter-spacing:.1em}
+  .wrap{padding-left:calc(14px + env(safe-area-inset-left,0px));padding-right:calc(14px + env(safe-area-inset-right,0px))}
+  .top{margin-bottom:22px}
+  .top .date{font-size:10.5px;letter-spacing:.05em}
+  .lede{margin-bottom:20px}
   .box{padding:13px 14px;border-radius:16px}
   .box .big{font-size:26px}
-  .ring{width:58px;height:58px}
+  .ring{width:56px;height:56px}
+  .sum{margin-bottom:22px}
+  .cvg{gap:10px}
+  .cv{border-radius:16px}
+  .cv-body{padding:9px 11px 11px;gap:8px}
+  .cv-body .bl{font-size:12.5px;line-height:1.35}
+  .chip{font-size:9.5px;padding:4px 6px;letter-spacing:.03em}
   .cat-h h2{font-size:23px}
-  .tile{padding:11px 12px;border-radius:16px}
-  .tile .ic{width:46px;height:46px;font-size:24px;border-radius:13px}
-  .tile .bl{-webkit-line-clamp:1}
+  .cat-n{display:none}
+  .done-all,.empty{padding:16px}
+  .go{width:100%;justify-content:center}
 }
 @media (max-height:500px) and (orientation:landscape){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sum{grid-template-columns:1.3fr 1fr 1fr}
   .sum .box:first-child{grid-column:auto}
+  .cvg{grid-template-columns:repeat(3,minmax(0,1fr))}
   h1{font-size:40px}
 }
-@media (prefers-reduced-motion:reduce){.done-all .em,.done-all i{animation:none}.done-all i{display:none}.tile{transition:none}}
+@media (prefers-reduced-motion:reduce){.done-all .em,.done-all i,.tabp{animation:none}.done-all i{display:none}.cv,.go{transition:none}.cv:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -145,33 +145,54 @@ h1{margin:4px 0 6px;font:700 clamp(40px,8vw,64px)/.95 var(--f-d);letter-spacing:
     <a class="pill" href="/e63334287a3deaa3/">‹ Back Room</a>
     <span class="date" id="date"></span>
   </div>
-  <p class="kicker"><b>●</b> New every midnight</p>
+  <p class="kicker">New every midnight</p>
   <h1>Daily Puzzles</h1>
   <p class="lede">A fresh set every day, the same for everyone. Word games, geography, logic and estimation: play one or play them all, and keep your streak going.</p>
 
   <div class="sum">
     <div class="box prog">
-      <svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#7df5dc"/><stop offset="1" stop-color="#5aa9ff"/></linearGradient></defs><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="ringFg" cx="40" cy="40" r="34" transform="rotate(-90 40 40)" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg>
+      <svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop class="a" offset="0"/><stop class="b" offset="1"/></linearGradient></defs><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="ringFg" cx="40" cy="40" r="34" transform="rotate(-90 40 40)" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg>
       <div><small>Done today</small><span class="big" id="doneN">0 <em>of 0</em></span><span class="sub" id="doneSub">Pick any puzzle to start.</span></div>
     </div>
     <div class="box fire"><small>Daily streak</small><span class="big" id="streak">🔥 0</span><span class="sub" id="streakSub">days in a row</span></div>
     <div class="box next"><small>New puzzles in</small><span class="big" id="cd">--:--:--</span><span class="sub">at midnight, your time</span></div>
   </div>
-  <div class="done-all" id="allDone" hidden>
-    <span class="em" aria-hidden="true">🎉</span>
-    <div><b>All done today!</b><span id="allDoneSub">Every puzzle solved or played. Come back after midnight for a new set.</span></div>
-  </div>
 
-  <div id="cats"></div>
-
-  <section class="cat" style="--c:#b48bff" aria-labelledby="more-h">
-    <div class="cat-h"><span class="cat-ic" aria-hidden="true">🫧</span><div><h2 id="more-h">Play together</h2><p>Word games with friends, live.</p></div></div>
-    <div class="more" id="more"></div>
+  <!-- Three tabs (tabs.js, kit.css): what's left today, today's results, and every puzzle by kind. The pick is
+       remembered between visits (localStorage daily-hub:tab), and #tab=todo, #tab=done or #tab=all opens one. -->
+  <nav class="gs-nav gs-nav-few" role="tablist" aria-label="Today’s puzzles">
+    <span class="gs-bub" aria-hidden="true"></span>
+    <button type="button" role="tab" class="gs-nb" id="t-todo" data-tab="todo" data-tone="a" aria-controls="p-todo" aria-selected="false"><b>To play</b><small id="nTodo" data-noi18n>0</small></button>
+    <button type="button" role="tab" class="gs-nb" id="t-done" data-tab="done" data-tone="b" aria-controls="p-done" aria-selected="false"><b>Done</b><small id="nDone" data-noi18n>0</small></button>
+    <button type="button" role="tab" class="gs-nb" id="t-all" data-tab="all" data-tone="i" aria-controls="p-all" aria-selected="false"><b>All</b><small id="nAll" data-noi18n>0</small></button>
+  </nav>
+  <section class="tabp" id="p-todo" role="tabpanel" aria-labelledby="t-todo">
+    <div class="done-all" id="allDone" hidden>
+      <span class="em" aria-hidden="true">🎉</span>
+      <div><b>All done today!</b><span id="allDoneSub">Every puzzle solved or played. Come back after midnight for a new set.</span></div>
+      <button type="button" class="go" data-to="done">See your results</button>
+    </div>
+    <div class="cvg" id="gTodo"></div>
+  </section>
+  <section class="tabp" id="p-done" role="tabpanel" aria-labelledby="t-done" hidden>
+    <div class="empty" id="noneDone" hidden>
+      <div><b>Nothing finished yet today</b><span>Your results show up here as you finish each puzzle.</span></div>
+      <button type="button" class="go" data-to="todo">See what’s left</button>
+    </div>
+    <div class="cvg" id="gDone"></div>
+  </section>
+  <section class="tabp" id="p-all" role="tabpanel" aria-labelledby="t-all" hidden>
+    <div id="cats"></div>
+    <section class="cat" aria-labelledby="more-h">
+      <div class="cat-h"><div><h2 id="more-h">Play together</h2><p>Word games with friends, live.</p></div></div>
+      <div class="cvg" id="more"></div>
+    </section>
   </section>
 
   <p class="foot">Your results stay in this browser. Each puzzle has its own stats and share button. · <a href="/privacy.html">Privacy</a></p>
 </div>
 
+<script src="/e63334287a3deaa3/tabs.js?v=20261210b"></script> <!-- the bar of tabs (kit.css has its look) -->
 <script>
 (function(){
 'use strict';
@@ -205,10 +226,14 @@ if(window.BackRoomLang)BackRoomLang.add({
   'Privacy':'Privacidad','Not played':'Sin jugar','In progress':'En curso','Missed':'Fallado','Done':'Hecho','Dived {n} m':'Buceaste {n} m',
   'Solved in {n} moves':'Resuelto en {n} movimientos','Solved in {n}':'Resuelto en {n}','Score {n}':'Puntaje {n}','Average {n}':'Promedio {n}',', streak {n}':', racha de {n}',
   '1 more puzzle on the way':'1 puzle más en camino','{n} more puzzles on the way':'{n} puzles más en camino','Being built right now. Check back soon.':'Se está armando ahora. Vuelve pronto.',
-  'Turn off the fall scene (just for this browser)':'Apagar la escena de otoño (solo en este navegador)'
+  'Turn off the fall scene (just for this browser)':'Apagar la escena de otoño (solo en este navegador)',
+  'Today’s puzzles':'Los puzles de hoy','To play':'Por jugar','All':'Todos','See your results':'Ver tus resultados',
+  'Nothing finished yet today':'Todavía no terminaste ninguno hoy','Your results show up here as you finish each puzzle.':'Tus resultados aparecen aquí a medida que terminas cada puzle.',
+  'See what’s left':'Ver lo que falta','✓ Done':'✓ Hecho','✗ Missed':'✗ Fallado','{n} puzzles':'{n} puzles','1 puzzle':'1 puzle'
 });
 // =====================================================================
-//  Every daily game, in the order shown. To add one: a line here, with ready:true once its folder exists.
+//  Every daily game, in the order shown (by kind on the All tab). To add one: a line here, with ready:true once its
+//  folder exists, and its cover is its m/thumbs/<slug>.jpg (and <slug>/preview.jpg on big, sharp screens).
 //  slug = the folder in e63334287a3deaa3/ and the storage key daily:<slug> the game writes when a daily ends:
 //  { v:1, days:{ YYYYMMDD:{ done, win, score, tries, time } }, played, wins, streak, maxStreak, last, dist }.
 //  ready:false hides the tile (it counts toward "coming soon" only). read:'deepword' reads Deepword's own keys.
@@ -220,26 +245,27 @@ if(window.BackRoomLang)BackRoomLang.add({
 const DAILY_GAMES=[
   // Word
   {slug:'hunch',      name:'Hunch',        icon:'🟩', cat:'word',   blurb:'Guess the five-letter word in six tries.', ready:true},            // like Wordle
-  {slug:'fourcast',   name:'Fourcast',     icon:'🔲', cat:'word',   blurb:'Four words at once, nine guesses.', ready:true},                   // like Quordle
   {slug:'nearword',   name:'Nearword',     icon:'🧲', cat:'word',   blurb:'Find the secret word: every guess is ranked by meaning.', ready:true}, // like Contexto
-  {slug:'warmer',     name:'Warmer',       icon:'🌡️', cat:'word',   blurb:'Find the secret word by getting warmer.', ready:true},            // like Semantle
   {slug:'deepword',   name:'Deepword',     icon:'🐡', cat:'word',   blurb:'Eight prompts. The rarer your answer, the deeper you dive.', ready:true, read:'deepword'}, // the Back Room's own daily dive
   {slug:'mainstream', name:'Mainstream',   icon:'🌊', cat:'word',   blurb:'Ten prompts. Say what most people would say.', ready:true, show:'{score} points'}, // Deepword turned upside down: the most common answer scores most
   // Geography
   {slug:'hotspot',    name:'Hotspot',      icon:'🌍', cat:'geo',    blurb:'Find the mystery country on a globe that glows hotter the closer you get.', ready:true}, // like Globle
   // Logic
   {slug:'ninefold',   name:'Sudoku',       icon:'🔢', cat:'logic',  blurb:'Three new sudokus every day: Easy, Medium and Hard.', ready:true, show:'{score} of 3 solved'}, // sudoku
-  {slug:'poopdle',    name:'Poopdle',      icon:'💩', cat:'logic',  blurb:'Turn today\u2019s word into POOP, one letter at a time.', ready:true, show:'Solved in {tries} moves'}, // a word ladder to POOP (like Weaver)
-  {slug:'forkful',    name:'Forkful',      icon:'♞', cat:'logic',  blurb:'One chess puzzle a day: find the winning move.', ready:true, show:'Solved · {score|slip}', zero:'Spotless'}, // chess puzzles
   {slug:'thereabouts',name:'Thereabouts',  icon:'✉️', cat:'logic',  blurb:'Three numbers to estimate a day. How many times out will you be?', ready:true, show:'Average {score|x100}'}, // estimation questions
   // Estimation
   {slug:'yardstick',  name:'Yardstick',    icon:'📏', cat:'est',    blurb:'Stretch a shape until it looks the right real-life size.', ready:true, show:'{score} / 500'}, // size by eye: five rounds, 100 points each
 ];
 // Daily puzzles taken off the list (the fifteen least played puzzles came off in November 2026, by all-time play
-// time on the Leaderboards; puzzles too new to have any were kept). Their folders, saves and boards are kept, so old links still work. They have no tile
+// time on the Leaderboards, puzzles too new to have any were kept; four more came off in December 2026: Fourcast,
+// Warmer, Poopdle and Forkful). Their folders, saves and boards are kept, so old links still work. They have no cover
 // and don't count toward today's total, but their records still count toward the overall streak, so nobody's streak
-// drops. To bring one back, move its line up into DAILY_GAMES (and give it its tiles again: see the README).
+// drops. To bring one back, move its line up into DAILY_GAMES (and give it its covers again: see the README).
 const RETIRED=[
+  {slug:'fourcast',   name:'Fourcast',     icon:'🔲', cat:'word',   blurb:'Four words at once, nine guesses.', ready:true},                   // like Quordle
+  {slug:'warmer',     name:'Warmer',       icon:'🌡️', cat:'word',   blurb:'Find the secret word by getting warmer.', ready:true},            // like Semantle
+  {slug:'poopdle',    name:'Poopdle',      icon:'💩', cat:'logic',  blurb:'Turn today\u2019s word into POOP, one letter at a time.', ready:true, show:'Solved in {tries} moves'}, // a word ladder to POOP (like Weaver)
+  {slug:'forkful',    name:'Forkful',      icon:'♞', cat:'logic',  blurb:'One chess puzzle a day: find the winning move.', ready:true, show:'Solved · {score|slip}', zero:'Spotless'}, // chess puzzles
   {slug:'quartets',   name:'Quartets',     icon:'🟪', cat:'word',   blurb:'Sort sixteen words into four secret groups of four.', ready:true, show:'Solved · {score|mistake}', zero:'Perfect'}, // like Connections
   {slug:'crosslet',   name:'Crosslet',     icon:'✏️', cat:'word',   blurb:'A pocket-sized crossword to fill in a minute or two.', ready:true, show:'Solved in {time}'}, // like the NYT Mini
   {slug:'top-bins',   name:'Top Bins',     icon:'🎯', cat:'soccer', blurb:'Name the whole list before the clock runs out.', ready:true, show:'Found {score}'}, // name the top 10
@@ -342,21 +368,32 @@ function report(doneSlugs,overall){
 //  Drawing
 // =====================================================================
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-function tile(g,rec,c){
-  const a=el('a','tile');a.href=B+g.slug+'/';a.style.setProperty('--c',c);
+const T=(x,v)=>window.BackRoomLang?BackRoomLang.t(x,v):String(x).replace(/\{(\w+)\}/g,(m,k)=>v&&v[k]!=null?v[k]:m);
+const EN_ONLY=/^(deepword|trivium|nearword|hunch|mainstream|puffer-party)$/;
+// A puzzle's cover: its phone thumbnail (or preview.jpg where the cover is big on a sharp screen) with its name across
+// it (kit.css), its line, and today's status (plus its own streak) under it; a "Done" label on the picture once it's
+// finished today.
+const SIZES='(max-width:560px) 45vw, (max-width:879px) 48vw, (max-width:999px) 31vw, 262px';   // so a phone (3x) takes the 560px thumbnail
+function cover(g,rec){
+  const a=el('a','cv');a.href=B+g.slug+'/';
   const [cls,txt]=g.chip?['part',g.chip]:status(g,rec);
   if(cls==='win'||cls==='miss')a.classList.add('is-done');
-  if(cls==='miss')a.classList.add('is-miss'); // finished, but the ✓ badge is for solved puzzles only
-  const ic=el('span','ic',g.icon);ic.setAttribute('aria-hidden','true');
-  const tx=el('span','tx'),nb=el('b',null,g.name);tx.append(nb,el('span','bl',g.blurb));
-  if(window.BackRoomLang&&/^(deepword|trivium|nearword|fourcast|warmer|hunch|poopdle|mainstream|puffer-party)$/.test(g.slug))BackRoomLang.englishOnly(nb);   // English by design: an "En inglés" tag while Spanish is on
+  const shot=el('span','cv-shot'),img=el('img');
+  // loading first: a picture in a closed tab is only fetched once its tab opens
+  img.loading='lazy';img.decoding='async';img.alt='';img.width=560;img.height=350;img.sizes=SIZES;
+  img.srcset=B+'m/thumbs/'+g.slug+'.jpg 560w, '+B+g.slug+'/preview.jpg 1920w';img.src=B+'m/thumbs/'+g.slug+'.jpg';
+  const nm=el('span','cv-name',g.name);nm.setAttribute('aria-hidden','true');shot.append(img,nm);
+  if(cls==='win')shot.append(el('span','cv-badge ok','✓ Done'));
+  else if(cls==='miss')shot.append(el('span','cv-badge','✗ Missed'));
+  const body=el('span','cv-body');body.append(el('b','cv-n',g.name),el('span','bl',g.blurb));
   const st=el('span','st');st.append(el('span','chip '+cls,txt));
   if(rec.streak>0)st.append(el('span','chip fire','🔥 '+rec.streak));
-  tx.append(st);a.append(ic,tx);
-  const T=window.BackRoomLang?BackRoomLang.t:(x=>x);a.setAttribute('aria-label',g.name+': '+T(txt)+(rec.streak>0?T(', streak {n}',{n:rec.streak}).replace('{n}',rec.streak):''));
+  if(window.BackRoomLang&&EN_ONLY.test(g.slug))BackRoomLang.englishOnly(st);   // English by design: an "En inglés" tag while Spanish is on
+  body.append(st);a.append(shot,body);
+  a.setAttribute('aria-label',g.name+': '+T(txt)+(rec.streak>0?T(', streak {n}',{n:rec.streak}):''));
   return a;
 }
-let lastSig='';
+let lastSig='',tabs=null;
 function render(force){
   const t=todayKey(),ready=DAILY_GAMES.filter(g=>g.ready);
   const recs=new Map(ready.map(g=>[g.slug,readRec(g)]));
@@ -374,39 +411,46 @@ function render(force){
   const overall=streakOverall(doneDays([...recs.values(),...RETIRED.map(readRec)]));   // taken-off puzzles still count toward the streak
   $('streak').textContent='🔥 '+overall;
   $('streakSub').textContent=overall===1?'day in a row':'days in a row'+(overall&&!doneSlugs.length?' · play today to keep it':'');
+
+  // To play: what's left today, a puzzle in progress first; when nothing is left, the All done note
+  const todo=ready.filter(g=>doneSlugs.indexOf(g.slug)<0),started=g=>{const r=recs.get(g.slug).days[t];return r&&!r.done?0:1};
+  todo.sort((x,y)=>started(x)-started(y));
+  const gt=$('gTodo');gt.innerHTML='';todo.forEach(g=>gt.append(cover(g,recs.get(g.slug))));gt.hidden=!todo.length;
   const all=$('allDone');
   if(tot&&n===tot){
     if(all.hidden){all.hidden=false;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){all.querySelectorAll('i').forEach(x=>x.remove());for(let i=0;i<14;i++){const c=el('i',null,['✨','⭐','🎊','💫'][i%4]);c.style.left=(4+i*7)+'%';c.style.animationDelay=(i*.23%3)+'s';all.append(c)}}}
     const wins=ready.filter(g=>{const r=recs.get(g.slug).days[t];return r&&r.win}).length;
     $('allDoneSub').textContent=(wins===tot?'All '+tot+' solved. ':wins+' of '+tot+' solved. ')+'Come back after midnight for a new set.';
   }else all.hidden=true;
+  // Done: today's results
+  const gd=$('gDone');gd.innerHTML='';ready.filter(g=>doneSlugs.indexOf(g.slug)>=0).forEach(g=>gd.append(cover(g,recs.get(g.slug))));
+  gd.hidden=!n;$('noneDone').hidden=!!n;
+  $('nTodo').textContent=String(todo.length);$('nDone').textContent=String(n);$('nAll').textContent=String(tot);
 
-  // categories
+  // All: every puzzle by kind
   const box=$('cats');box.innerHTML='';
   for(const key in CATS){
     const C=CATS[key],games=DAILY_GAMES.filter(g=>g.cat===key),on=games.filter(g=>g.ready),soon=games.length-on.length;
-    if(!games.length)continue;   // a category with no puzzles listed right now (Soccer) isn't shown
-    const sec=el('section','cat');sec.style.setProperty('--c',C.c);sec.setAttribute('aria-labelledby','cat-'+key);
-    const h=el('div','cat-h'),ic=el('span','cat-ic',C.icon);ic.setAttribute('aria-hidden','true');
+    if(!games.length)continue;   // a kind with no puzzles listed right now (Soccer) isn't shown
+    const sec=el('section','cat');sec.setAttribute('aria-labelledby','cat-'+key);
+    const h=el('div','cat-h');
     const hd=el('div');const h2=el('h2',null,C.name);h2.id='cat-'+key;hd.append(h2,el('p',null,C.sub));
     const doneHere=on.filter(g=>doneSlugs.indexOf(g.slug)>=0).length;
-    h.append(ic,hd,el('span','cat-n',on.length?doneHere+' / '+on.length+' done':'Coming soon'));
-    const grid=el('div','grid');
-    on.forEach(g=>grid.append(tile(g,recs.get(g.slug),C.c)));
-    if(soon){const s=el('div','soon');const si=el('span','ic','⏳');si.setAttribute('aria-hidden','true');const st=el('div');st.append(el('b',null,soon+(soon===1?' more puzzle':' more puzzles')+' on the way'),document.createTextNode(on.length?'New '+C.name.toLowerCase()+' puzzles are being built.':'Being built right now. Check back soon.'));s.append(si,st);grid.append(s)}
-    sec.append(h,grid);box.append(sec);
+    h.append(hd,el('span','cat-n',on.length?doneHere+' / '+on.length+' done':'Coming soon'));
+    const grid=el('div','cvg');
+    on.forEach(g=>grid.append(cover(g,recs.get(g.slug))));
+    sec.append(h,grid);
+    if(soon){const s2=el('div','soon');const st=el('div');st.append(el('b',null,soon+(soon===1?' more puzzle':' more puzzles')+' on the way'),document.createTextNode(on.length?'New '+C.name.toLowerCase()+' puzzles are being built.':'Being built right now. Check back soon.'));s2.append(st);sec.append(s2)}
+    box.append(sec);
   }
   // together
   const more=$('more');more.innerHTML='';
-  EXTRA.forEach(g=>{
-    if(g.ready){more.append(tile(g,{days:{},streak:0},'#b48bff'));return}
-    const a=el('div','tile off');a.style.setProperty('--c','#b48bff');
-    const ic=el('span','ic',g.icon);ic.setAttribute('aria-hidden','true');
-    const tx=el('span','tx');tx.append(el('b',null,g.name),el('span','bl',g.blurb));const st=el('span','st');st.append(el('span','chip part','Coming soon'));tx.append(st);
-    a.append(ic,tx);more.append(a);
-  });
+  EXTRA.forEach(g=>{if(g.ready)more.append(cover(g,{days:{},streak:0}))});
   report(doneSlugs,overall);
+  if(!tabs&&window.BRTabs)tabs=BRTabs.init(document.querySelector('.gs-nav'),{key:'daily-hub:tab',hash:true,def:'todo'});
 }
+// the buttons in the All done and Nothing done notes switch tabs
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-to]');if(b&&tabs){tabs.pick(b.getAttribute('data-to'),{focus:true})}});
 
 // countdown to midnight; a new day redraws everything
 function tick(){
