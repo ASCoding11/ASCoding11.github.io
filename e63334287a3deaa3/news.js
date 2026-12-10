@@ -113,6 +113,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.61', title: 'Favorites: star the games you love', kind: 'feature',
+     cover: 'Star your favorites', tags: ['Favorites'], items: [
+      'Every game now has a star in its corner: tap it to make the game a favorite.',
+      'Your favorites get their own tab, Favorites, first in the row of game types, and the page opens on it whenever you have some.',
+      'When the tabs don\'t all fit, swipe or scroll the row of tabs sideways to see the rest.',
+      'Favorites are yours alone: they\'re kept in your browser, and if you sign in with Google they follow you to your other devices.',
+      'Works on the phone page too.']},
     {date: '2026-12-10', version: '2.60', title: 'Deepword: way more answers on every question', kind: 'feature',
      cover: 'Way more answers', tags: ['Deepword'], items: [
       'Every question now takes far more right answers: hundreds on most, thousands on the big ones.',
