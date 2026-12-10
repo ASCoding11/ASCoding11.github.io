@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 4: Rail Yard. The next night, 7 June 1944, a rail yard on the edge of a town inland. Eight tracks
+/* Midnight Ops, mission 3: Rail Yard. The next night, 7 June 1944, a rail yard on the edge of a town inland. Eight tracks
    run east to west between a wall on the south (the road and the town behind it) and a wall on the north, the rows of
    parked wagons making lanes three metres wide. On the fourth track stands a fuel train with steam up: six tank wagons
    behind a locomotive, bound for the panzer divisions. An engine shed and a water tower are in the north-west corner.
@@ -52,13 +52,15 @@
   /* the burnt-out train: each wagon that went up burns on top and in the fuel that ran out beside it, with its own
      firelight (on: false puts it all back, for a checkpoint from before the blast) */
   function scorch(on, ids) {
-    const L = MO.level; for (const f of L.fuelFires) { const i = PR.fires.indexOf(f); if (i >= 0) PR.fires.splice(i, 1); } L.fuelFires.length = 0;
+    const L = MO.level, W = MO.weather; for (const f of L.fuelFires) { if (W && W.fires.indexOf(f) >= 0) W.unfire(f); else { const i = PR.fires.indexOf(f); if (i >= 0) PR.fires.splice(i, 1); } } L.fuelFires.length = 0;
     for (const q of L.fuelLights) { q.off = true; const i = PR.lights.indexOf(q); if (i >= 0) PR.lights.splice(i, 1); } L.fuelLights.length = 0;
     L.fuel.traverse((o) => { if (o.isMesh && (o.userData.m0 || o.material.isMeshStandardMaterial)) { if (!o.userData.m0) o.userData.m0 = o.material; o.material = on ? MO.mat('charred') : o.userData.m0; } });      // burnt paint is dull
     if (!on) { PR.undarken(L.fuel); L.relight(); return; }
     PR.darken(L.fuel, 0.45);
     for (const i of ids) { const x = tankX(i);
-      for (const f of [{ x: x, y: 3.2, z: FT, s: 2.4 }, { x: x + (i % 2 ? 1.8 : -1.8), y: 0.15, z: FT + 1.7, s: 1.1 }]) { PR.fires.push(f); L.fuelFires.push(f); }
+      // (December 2026: the wrecks' fire, weather.js, with its column of black smoke over each wagon; the firelight is the one below)
+      for (const f of [{ x: x, y: 3.2, z: FT, s: 2.4 }, { x: x + (i % 2 ? 1.8 : -1.8), y: 0.15, z: FT + 1.7, s: 1.1 }]) {
+        if (W && W.fire) L.fuelFires.push(W.fire(f.x, f.y, f.z, f.s * (f.s > 2 ? 0.9 : 1), { light: false, smoke: f.s > 2 ? 1.3 : 0.6 })); else { PR.fires.push(f); L.fuelFires.push(f); } }
       const q = { x: x, y: 2.2, z: FT + 3.2, c: [1, 0.45, 0.12], i: 3.5, d: 22, flicker: true }; PR.lights.push(q); L.fuelLights.push(q); }      // (low in the lane: it lights the ground and the wagons more than the tank tops)
     L.relight();
   }
@@ -74,7 +76,7 @@
   function setFloods(on) { const L = MO.level; for (const q of L.floods) q.off = !on; L.floodGlow.visible = on; L.relight(); }
 
   MO.missions.register({
-    id: 'railyard', num: 4, seed: 7212, title: 'Rail Yard', place: 'Normandy, 7 June 1944', stamp: 'Normandy, France. 7 June 1944, 01:20',
+    id: 'railyard', num: 3, seed: 7212, title: 'Rail Yard', place: 'Normandy, 7 June 1944', stamp: 'Normandy, France. 7 June 1944, 01:20',
     line: 'A fuel train with steam up, bound for their tanks. Three charges on one fuse: the first one you set starts it burning. Then get to the truck.',
     views: [[-21, 1.7, -4.6, 40, 2.6, -6.8], [61, 1.9, 2.5, 47, 3.0, -8], [-27, 1.75, -35.5, -52, 2.2, -41]],
     paint: paint, flow: [0, 0], exitLabel: 'Truck', exitTitle: 'Get to the truck behind the engine shed', exitHold: true, par: [420, 600],
@@ -160,6 +162,24 @@
         { k: 'r', x: -36, z: -48.6, path: [[-36, -48.6], [-20, -48.6]] }, { k: 'r', x: 45.5, z: -49.6, face: Math.PI }, { k: 'r', x: 28, z: -36.4, face: -0.5 }
       ];
       L.gates = [{ x: 47, z: -66 }, { x: 58, z: 31 }, { x: 59, z: -30 }];
+      // --- December 2026: an air raid hit the town side last night: a lorry still burning on the road outside the wall,
+      //     shell holes in the gardens, rubble by the gap (a stream of its own: PR.apart; clear of the way in by the gap)
+      PR.apart(7213, () => {
+        PR.wreckTruck(b, 8, 31, Math.PI / 2 + 0.05, { fire: true, fs: 1.6 }); PR.rubble(b, -38, 27.5, 0.9, { h: 0.7 });
+        for (const [cx, cz, r] of [[-50, 64, 1.4], [-10, 50, 1.3], [24, 58.5, 1.3], [34, 70, 1.4], [-55, 47, 1.2], [50, 49, 1.3]]) PR.crater(b, cx, cz, r);
+        PR.litter(b, -2, 29, 6, 14); PR.litter(b, 40, 29, 5, 12); PR.timber(b, 20, 30.5, 0.05, 2);
+      });
+      // --- second pass (December 2026): more to get behind and less to see down. The gardens: rubble where the raid hit,
+      //     a cart overturned; the road: a car burnt out on its edge; the south lane: a stack of sleepers and crates against
+      //     the wagons; the north yard: a car burnt out by the coal, sleepers, rubble. Clear of the way in from the start to
+      //     the gap (x -35), the posts, the patrols' lanes, the gaps in the rakes, the charges' lane and the guns' arcs
+      PR.apart(7214, () => {
+        for (const [x, z, r] of [[-27, 61, 1.0], [-13, 48.5, 0.9], [12, 60, 0.9], [-54, 58, 1.0], [42, 66, 0.9], [28, 48, 1.0], [-43, 72, 0.8]]) PR.rubble(b, x, z, r, { h: 0.75 });
+        PR.cart(b, -25, 46.5, 0.7); PR.brokenWall(b, 6, 47, 6, 53, 1.4, { t: 0.4 });
+        PR.wreckCar(b, -20, 31.8, Math.PI / 2 + 0.08, { mat: 'wreck_olive' });
+        PR.sleeperStack(b, -52, 19.4, 0.05, 5); PR.crates(b, -6, 18.7, 0.1, 3); PR.sleeperPile(b, 52, 19.6, 0, 6);
+        PR.wreckCar(b, 20, -47.5, 0.3); PR.sleeperStack(b, -4, -33.5, 0.1, 5); PR.rubble(b, 6, -47, 0.9, { h: 0.7 }); PR.timber(b, -8, -46, 0.4, 3);
+      });
     },
     after: (L, S) => {
       // the fuel train's tank wagons, drawn apart from the map so the blast can scorch them

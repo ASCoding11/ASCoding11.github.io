@@ -1,8 +1,8 @@
 /* Midnight Ops: renderer and post-processing.
    The scene is drawn into a floating-point (HDR) target, then: the gun is drawn over it with its own camera (so it
    never pokes through walls and keeps one size at any field of view), bloom is built from a chain of smaller copies,
-   and one last pass does exposure, the filmic tone curve, a cool-shadow / warm-highlight grade, vignette, grain and
-   the damage tint. Quality presets pick resolution, anti-aliasing, shadow and texture size, reflections and rain. */
+   and one last pass does exposure, the filmic tone curve, a cool-shadow / warm-highlight grade, vignette, grain, a
+   moment's darkening at the edges on each hit, and the lens: blood on the screen as you are hurt (LENS, below). Quality presets pick resolution, anti-aliasing, shadow and texture size, reflections and rain. */
 (function () {
   'use strict';
   const MO = window.MO, R = MO.R = {};
@@ -26,6 +26,53 @@
 
   const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
   const pass = (frag, uniforms) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'precision highp float; varying vec2 vUv;\n' + frag, uniforms: uniforms, depthTest: false, depthWrite: false });
+  /* The lens (December 2026, after Black Ops 2): blood on the screen that builds up as you are hurt, in place of the flat
+     red tint. It comes in from the frame (the corners first) as organic smears, with flicks pointing inward, spatter just
+     beyond the front and runs hanging down from it; each hit also throws a fresh splash on the side it came from. Fresh
+     blood is a translucent deep red with a wet sheen; it darkens toward brown and loses the sheen as it dries, and draws
+     back to the edges as you heal. With Blood off it is grey-brown dirt. Its shapes come from one 512 x 512 texture baked
+     on the graphics card at start-up (LENS_BAKE: r smear, g droplets, b streaks, a grain; it tiles), so the final pass
+     reads it three to five times, and only where the frame lets blood reach. The amounts are player.js's (uBl: how far
+     in 0 to 1, how wet, blood or dirt, the screen's aspect; uSp: the last four splashes, x and y in screen heights from
+     the middle, size, strength). */
+  const LENS_BAKE = `
+    float h21(vec2 p){ p = fract(p * vec2(233.34, 851.73)); p += dot(p, p + 23.45); return fract(p.x * p.y); }
+    float vn(vec2 p, vec2 per){ vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+      return mix(mix(h21(mod(i, per)), h21(mod(i + vec2(1.0, 0.0), per)), u.x), mix(h21(mod(i + vec2(0.0, 1.0), per)), h21(mod(i + vec2(1.0, 1.0), per)), u.x), u.y); }
+    float fbm(vec2 p, vec2 per){ float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * vn(p, per); p *= 2.0; per *= 2.0; a *= 0.5; } return s / 0.97; }
+    void main(){ vec2 p = vUv;
+      vec2 w = vec2(fbm(p * 3.0, vec2(3.0)), fbm(p * 3.0 + vec2(5.2, 1.3), vec2(3.0)));                  // a warp, so the shapes run and pool instead of making clouds
+      float blob = clamp((fbm(p * 5.0 + (w - 0.5) * 1.8, vec2(5.0)) - 0.5) * 2.3 + 0.5, 0.0, 1.0);
+      vec2 g = p * 20.0, gi = floor(g); float drop = 0.0;                                              // droplets: most cells of a 20 x 20 grid hold one, a few big
+      for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 c = gi + vec2(float(i), float(j)), cm = mod(c, 20.0);
+        float sz = h21(cm + 3.1), on = step(0.3, h21(cm + 11.3)), rad = 0.05 + pow(sz, 5.0) * 0.42; vec2 o = vec2(h21(cm), h21(cm + 7.7));
+        drop = max(drop, on * smoothstep(rad, rad * 0.6, length(c + o - g))); }
+      float run = clamp((fbm(vec2(p.x * 40.0, p.y * 4.0), vec2(40.0, 4.0)) - 0.5) * 2.0 + 0.5, 0.0, 1.0);     // streaks, long top to bottom: where it runs
+      gl_FragColor = vec4(blob, drop, run, fbm(p * 48.0, vec2(48.0))); }`;
+  const LENS = `
+    float lensCov(vec2 q, vec4 n, float k){ vec2 e = abs(q) / vec2(0.5 * uBl.w, 0.5); float s = pow(pow(e.x, 6.0) + pow(e.y, 6.0), 1.0 / 6.0);      // the frame: 1 on it, more in the corners, 0 in the middle
+      return s * 1.1 + (n.r - 0.5) * 0.9 - mix(1.5, 0.6, k); }                                                 // > 0: smeared over
+    vec3 lens(vec3 t, vec2 uv){
+      float A = uBl.w, k = uBl.x, wet = uBl.y; vec2 q = vec2((uv.x - 0.5) * A, uv.y - 0.5);               // centred, in screen heights
+      float spl = 0.0;
+      for (int i = 0; i < 4; i++) { vec4 p = uSp[i]; if (p.w > 0.01) spl = max(spl, (1.0 - length(q - p.xy) / (p.z * (0.6 + 0.4 * p.w))) * min(1.0, p.w * 2.5)); }
+      float e6 = lensCov(q, vec4(0.5), 1.0) + 0.6; if (e6 < 0.12 && spl <= 0.0) return t;                    // (the middle: nothing reaches it)
+      vec2 tc = q * 0.58 + vec2(0.37, 0.61); vec4 n = texture2D(tBl, tc);
+      float spk = texture2D(tBl, vec2(atan(q.y, q.x) * 0.4775 + 0.5, length(q) * 0.9)).b;                // flicks: the streak channel turned round the middle, so they point inward; they thin out toward it
+      float c = lensCov(q, n, k) + max(0.0, spk - 0.55) * (0.18 + 0.3 * k) * smoothstep(0.25, 0.8, e6 / 1.1), cs = spl * 1.4 - 0.35 + (n.r - 0.5) * 0.7 + max(0.0, spk - 0.52) * 0.5 * spl; c = max(c, cs);
+      float L = 0.03 + 0.13 * k, cu = lensCov(q + vec2(0.0, L), texture2D(tBl, tc + vec2(0.0, L * 0.58)), k);     // what is above: runs hang below the smear
+      float run = smoothstep(0.62, 0.8, n.b) * step(0.0, cu) * smoothstep(-0.5, -0.02, c);
+      float band = smoothstep(-0.42, -0.06, c) * (1.0 - smoothstep(-0.02, 0.0, c)), drop = n.g * band * smoothstep(0.05, 0.25, k);    // spatter beyond the front
+      float cov = max(max(smoothstep(0.0, 0.05, c), run * 0.9), drop * 0.9); if (cov < 0.004) return t;
+      float th = smoothstep(0.0, 0.45, c) * (0.7 + 0.6 * n.a), rim = smoothstep(0.0, 0.025, c) * (1.0 - smoothstep(0.025, 0.08, c));     // thicker inside, a darker rim where it stops
+      vec2 hx = vec2(1.5 / 512.0, 0.0); float gx = texture2D(tBl, tc + hx.xy).r - n.r, gy = texture2D(tBl, tc + hx.yx).r - n.r;
+      vec3 N = normalize(vec3(-gx * 9.0, -gy * 9.0, 1.0)); float sp = pow(max(dot(N, normalize(vec3(-0.35, 0.55, 1.0))), 0.0), 60.0);      // the wet sheen
+      float dry = clamp(1.0 - wet + (1.0 - th) * 0.25 * (1.0 - wet), 0.0, 1.0);                           // (the thin edges dry first)
+      vec3 film;
+      if (uBl.z > 0.5) { film = mix(t * vec3(0.6, 0.045, 0.035) + vec3(0.03, 0.0, 0.0), t * vec3(0.2, 0.05, 0.035) + vec3(0.011, 0.003, 0.002), dry);
+        film *= 1.0 - 0.55 * th - 0.35 * rim; film += vec3(1.0, 0.78, 0.72) * sp * (0.05 + 0.3 * wet) * (0.4 + th); }
+      else film = (t * vec3(0.36, 0.34, 0.3) + vec3(0.03, 0.027, 0.022)) * (0.8 + 0.4 * n.a) * (1.0 - 0.45 * th - 0.25 * rim);      // Blood off: dirt
+      return mix(t, film, cov * (0.86 + 0.14 * th)); }`;
 
   R.init = (canvas) => {
     const r = R.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: false, powerPreference: 'high-performance', stencil: false });
@@ -53,6 +100,8 @@
       void main(){ vec3 c = texture2D(tA, vUv + vec2(-1, 0) * uPx).rgb + texture2D(tA, vUv + vec2(1, 0) * uPx).rgb + texture2D(tA, vUv + vec2(0, -1) * uPx).rgb + texture2D(tA, vUv + vec2(0, 1) * uPx).rgb;
         c = c * 0.125 + texture2D(tA, vUv).rgb * 0.5; gl_FragColor = vec4(texture2D(tB, vUv).rgb + c * uK, 1.0); }`, { tA: { value: null }, tB: { value: null }, uPx: { value: new THREE.Vector2() }, uK: { value: 0.9 } });
     R.mFinal = pass(`uniform sampler2D tA; uniform sampler2D tB; uniform vec2 uPx; uniform float uExp; uniform float uBloom; uniform float uTime; uniform float uHurt; uniform float uLow; uniform float uFade; uniform float uFlash; uniform float uAim; uniform float uLift;
+      uniform sampler2D tBl; uniform vec4 uBl; uniform vec4 uSp[4];
+      ${LENS}
       float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
       void main(){ vec2 d = vUv - 0.5; float r2 = dot(d, d);
@@ -68,10 +117,12 @@
         t *= mix(vec3(1.0), vec3(1.05, 1.0, 0.93), smoothstep(0.45, 1.0, tl));     // warm highlights
         float vig = smoothstep(0.95, 0.25, sqrt(r2) * (1.25 - 0.15 * uAim)); t *= mix(0.42, 1.0, vig);
         float tg = dot(t, vec3(0.299, 0.587, 0.114)); t = mix(t, vec3(tg) * vec3(1.0, 0.9, 0.88), uLow * 0.6);
-        t = mix(t, vec3(0.5, 0.02, 0.0) * (0.4 + tg), uHurt * smoothstep(0.1, 0.5, r2 * 1.6));
+        t *= 1.0 - uHurt * 0.45 * smoothstep(0.2, 0.6, r2 * 1.6); t = mix(t, t * mix(vec3(0.7), vec3(1.0, 0.3, 0.25), uBl.z), uHurt * 0.6 * smoothstep(0.15, 0.55, r2 * 1.6));      // a hit: the edges darken (and redden) for a moment; the lens is what lasts
+        if (uBl.x > 0.003) t = lens(t, vUv);
         t = pow(max(t, 0.0), vec3(1.0 / 2.2));
         float g = hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 91.7) - 0.5; t += g * (0.035 * (1.0 - tl) + 0.012);
-        gl_FragColor = vec4(t * uFade, 1.0); }`, { tA: { value: null }, tB: { value: null }, uPx: { value: new THREE.Vector2() }, uExp: { value: 1 }, uBloom: { value: 0.09 }, uTime: { value: 0 }, uHurt: { value: 0 }, uLow: { value: 0 }, uFade: { value: 1 }, uFlash: { value: 0 }, uAim: { value: 0 }, uLift: { value: 1 } });
+        gl_FragColor = vec4(t * uFade, 1.0); }`, { tA: { value: null }, tB: { value: null }, uPx: { value: new THREE.Vector2() }, uExp: { value: 1 }, uBloom: { value: 0.09 }, uTime: { value: 0 }, uHurt: { value: 0 }, uLow: { value: 0 }, uFade: { value: 1 }, uFlash: { value: 0 }, uAim: { value: 0 }, uLift: { value: 1 },
+      tBl: { value: null }, uBl: { value: new THREE.Vector4(0, 0, 1, 16 / 9) }, uSp: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0.2, 0)) } });
     R.exposure = 1; R.lift = 1; R.hooks = []; R.w = 0; R.h = 0;
     R.resize();
     // iPhone Safari sends 'resize' before the page has its new size (hiding the toolbar, turning the phone), so also
@@ -136,8 +187,12 @@
       R.mAdd.uniforms.tA.value = B[i].texture; R.mAdd.uniforms.uPx.value.set(1 / B[i].width, 1 / B[i].height); blit(R.mAdd, B[i - 1]);
     }
     const u = R.mFinal.uniforms; u.tA.value = R.hdr.texture; u.tB.value = B[0].texture; u.uTime.value = time; const bk = MO.settings.bright || 1; u.uExp.value = R.exposure * Math.pow(bk, 0.4); u.uLift.value = R.lift * Math.pow(bk, 0.6);      // Settings: Brightness, mostly in the dark part (all of it there, 0.4 of it in what is lit)
+    if (!u.tBl.value) bakeLens(); if (MO.mission && MO.mission.state === 'title') u.uBl.value.x = 0;      // (no blood on the title after quitting a fight)
     blit(R.mFinal, null);
   };
+  /* the lens's shapes (LENS_BAKE above), drawn once into a texture that tiles */
+  function bakeLens() { const t = R.lensTex = new THREE.WebGLRenderTarget(512, 512, { depthBuffer: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    const m = pass(LENS_BAKE, {}); blit(m, t); m.dispose(); R.mFinal.uniforms.tBl.value = t.texture; }
   // additive tent upsample
   MO.on('boot', () => {
     R.mAdd = pass(`uniform sampler2D tA; uniform vec2 uPx;

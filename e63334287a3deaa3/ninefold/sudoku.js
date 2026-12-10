@@ -1,6 +1,7 @@
 /*
- * Ninefold's puzzle engine: a seeded sudoku generator, a fast checker for unique solutions, and a step-by-step
- * solver that uses the same techniques a person would, so it can grade puzzles and explain hints.
+ * Sudoku's puzzle engine (folder ninefold/, as the game was called Ninefold until December 2026): a seeded sudoku
+ * generator, a fast checker for unique solutions, and a step-by-step solver that uses the same techniques a person
+ * would, so it can grade puzzles and explain hints.
  * No libraries. Works in the browser (window.Sudoku) and in Node (module.exports) for the validation script.
  *
  * Grids are arrays of 81 numbers, row by row, 0 = empty. Candidates are 9-bit masks (bit d-1 set = d still fits).

@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sudoku: Ninefold has a new name and a new look, and clearer puzzle covers": "Sudoku: Ninefold tiene nombre y estilo nuevos, y portadas de puzles más claras",
+    "New name, new look": "Nombre y estilo nuevos",
+    "Sudoku": "Sudoku",
+    "Daily Puzzles": "Puzles diarios",
+    "Ninefold is now called Sudoku. Your streak, stats and games in progress are all still here.": "Ninefold ahora se llama Sudoku. Tu racha, tus estadísticas y tus partidas en curso siguen acá.",
+    "A cleaner board in the site's colours, light or dark to match your device, and blue for winter.": "Un tablero más limpio con los colores del sitio, claro u oscuro según tu dispositivo, y azul en invierno.",
+    "Pause the clock, see how many of each number are left, and watch rows, columns and boxes light up as you finish them.": "Pausa el reloj, mira cuántos quedan de cada número y ve cómo se iluminan las filas, columnas y cajas al completarlas.",
+    "Fixed: on a computer, most of the Sudoku board was pushed off the left of the screen.": "Arreglado: en computadora, casi todo el tablero del Sudoku quedaba fuera de la pantalla, a la izquierda.",
+    "New covers for Hunch, Nearword, Hotspot, Yardstick, Deepword, Trivium, Mainstream and Thereabouts show what each game is at a glance, and they load faster.": "Las nuevas portadas de Hunch, Nearword, Hotspot, Yardstick, Deepword, Trivium, Mainstream y Thereabouts muestran de qué trata cada juego de un vistazo, y cargan más rápido.",
     "The Back Room: games closer to the top": "The Back Room: los juegos más arriba",
     "Games up top": "Juegos más arriba",
     "Back Room": "Back Room",

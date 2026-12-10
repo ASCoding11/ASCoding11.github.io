@@ -442,7 +442,7 @@
       { k: 'wins', l: 'Daily wins', f: 'n', u: 'win', rate: 1 / 10 },
       { k: 'streak', l: 'Best daily streak', f: 'days', hi: 3660 },
       { k: 'perfect', l: 'Perfect routes', chip: 'Perfect routes', f: 'n', u: 'route', rate: 1 / 10 }] },
-    { d: 'ninefold', n: 'Ninefold', grp: 'Daily Puzzles', st: [
+    { d: 'ninefold', n: 'Sudoku', grp: 'Daily Puzzles', st: [
       { k: 'wins', l: 'Daily puzzles solved', f: 'n', u: 'puzzle', rate: 1 / 5 },
       { k: 'streak', l: 'Best daily streak', f: 'days', hi: 3660 },
       { k: 'fast-easy', l: 'Fastest Easy (no hints)', chip: 'Fastest Easy', f: 'time', lo: 30, hi: 36000 },

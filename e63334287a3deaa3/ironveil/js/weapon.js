@@ -20,12 +20,15 @@
 (function () {
   'use strict';
   const MO = window.MO, W = MO.weapon = { reloading: false, nades: 2, inspT: 0, spread: 0.03, flashOnGun: 0.3, scopeK: 0, swayP: 0, swayY: 0, breath: 1, holding: false, gasping: false };      // flashOnGun: fx.js F.forGun; scopeK: how far into the scope view (0-1); sway: the scope's drift, added to the view (player.js)
+  /* kick: how hard a shot moves the view, vk: how hard it moves the gun in the hands (both 1.3 times what they were until
+     December 2026: the guns felt too tame); zoom: how many times nearer things look aimed (0: the usual, about 1.4 times
+     at the default field of view; the M1 rifle is for distance, so it brings things twice as near) */
   const GUNS = [
-    { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1, vk: 1, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20, smoke: 0.045,
+    { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1.3, vk: 1.3, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20, smoke: 0.045,
       pose: { p: [0.1, -0.065, -0.30], r: [0, 0.1, -0.05] } },      // held higher and closer, a little turned in, so the gun and hands fill the lower right (until December 2026: p [0.105, -0.082, -0.37], r [0.05, 0.07, -0.10])
-    { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.2, vk: 3.4, pitch: 1.04, rEmpty: 2.45, rFull: 2.45, pouch: 8, smoke: 0.11, clip: true, sound: 'shot_rifle', act: 'action',      // (the same .30-06 round as the M1903, so the same report, and its action cycling; until December 2026 the Thompson's shot played lower)
+    { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.86, vk: 4.42, pitch: 1.04, rEmpty: 2.45, rFull: 2.45, pouch: 8, smoke: 0.11, clip: true, sound: 'shot_rifle', act: 'action', zoom: 2,      // (the same .30-06 round as the M1903, so the same report, and its action cycling; until December 2026 the Thompson's shot played lower)
       pose: { p: [0.1, -0.064, -0.25], r: [0, 0.1, -0.05] } },      // (until December 2026: p [0.108, -0.09, -0.3], r [0.05, 0.07, -0.10])
-    { name: 'M1903 SNIPER', mag: 5, reserve: 25, cap: 40, rpm: 60, auto: false, dmg: 150, far: 1, hip: 0.055, ads: 0, heatHip: 0.02, heatAds: 0, heat: 0, kick: 2.4, vk: 3.8, pitch: 1, rEmpty: 0, rFull: 0, pouch: 5, smoke: 0.16,
+    { name: 'M1903 SNIPER', mag: 5, reserve: 25, cap: 40, rpm: 60, auto: false, dmg: 150, far: 1, hip: 0.055, ads: 0, heatHip: 0.02, heatAds: 0, heat: 0, kick: 3.12, vk: 4.94, pitch: 1, rEmpty: 0, rFull: 0, pouch: 5, smoke: 0.16,
       bolt: true, scope: 4, adsRate: 9, eye: true, sound: 'shot_rifle',      // worked by hand; magnifies 4 times; slower to the eye; aimed, its `sight` (the eye point) goes to your eye
       pose: { p: [0.1, -0.07, -0.31], r: [0, 0.1, -0.05] } }      // (a little further out than the others: its scope is big, and the bolt comes back toward your eye)
   ];
@@ -47,6 +50,13 @@
   /* sideways recoil follows the same path every burst, so it can be learned: straight up for a round, off to one side,
      back across, and round again (a new burst starts 0.35 s after the last round). Only a little of it is chance. */
   const PAT = [0, 0.15, 0.45, 0.7, 0.6, 0.25, -0.2, -0.6, -0.8, -0.55, -0.1, 0.4, 0.75, 0.6];
+  /* ...but a real gun never kicks the same way twice (December 2026), so on top of the path: each burst scales the path at
+     random (burst: 0.35 is 65% to 135%), each round's kick up and climb vary (up: 0.25 is 75% to 125%), and the burst
+     wanders sideways (a random walk, drift -1 to 1, that moves by up to `walk` a round and turns the view by `side`
+     radians a round at full drift, times the gun's kick), plus a little noise each round (jit, radians). Pulling down and
+     against the wander still holds it: the climb recentres as before, and the wander is about a degree over a long burst. */
+  const RCL = MO.TUNE.recoil = { burst: 0.35, up: 0.25, walk: 0.5, side: 0.0009, jit: 0.0011 };
+  let drift = 0, patK = 1;
   MO.TUNE.guns = GUNS;
   let flash, flashMat, cool = 0, rT = 0, rDur = 0, rEmpty = false, rStage = 0, flashT = 0, boltZ = 0, trig = 0, heat = 0, dryT = 0;
   // the kick of a shot in the hands, in metres and radians: snapped back and up at once, then sprung home (vk per gun). Until
@@ -69,7 +79,7 @@
   // what the rest of the game reads (ammunition, magazine size, name) belongs to the gun in the hands
   Object.defineProperties(W, { ammo: { get: () => S.ammo, set: (n) => { S.ammo = n; } }, reserve: { get: () => S.reserve, set: (n) => { S.reserve = n; } },
     mag: { get: () => G.mag }, name: { get: () => G.name }, slot: { get: () => LO.indexOf(cur) }, other: { get: () => (LO.length > 1 ? GUNS[LO[1 - LO.indexOf(cur)]].name : '') },
-    busy: { get: () => cyc >= 0 }, adsRate: { get: () => G.adsRate || 14 }, scope: { get: () => G.scope || 0 } });
+    busy: { get: () => cyc >= 0 }, adsRate: { get: () => G.adsRate || 14 }, scope: { get: () => G.scope || 0 }, zoom: { get: () => G.zoom || 0 } });      // (zoom: player.js, the field of view aimed)
 
   function fallback() {      // if a detailed model failed to build: a plain stand-in so the game still plays
     const root = new THREE.Group(), b = new MO.Builder();
@@ -114,8 +124,43 @@
     flash = new THREE.Group(); const fg = new THREE.PlaneGeometry(0.3, 0.3);
     for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(fg, flashMat); m.layers.set(1); m.renderOrder = 30; m.frustumCulled = false; if (i === 1) { m.rotation.y = Math.PI / 2; m.scale.set(1.5, 0.6, 1); m.position.z = -0.1; } if (i === 2) { m.rotation.x = Math.PI / 2; m.scale.set(0.6, 1.5, 1); m.position.z = -0.1; } flash.add(m); }
     flash.visible = false;
+    // the scope's view (SCOPE_FS, below): a full-screen square drawn by the gun's camera, over the world and before the HUD
+    scopeMat = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor,
+      uniforms: { uK: { value: 0 }, uAsp: { value: 1.78 }, uOff: { value: new THREE.Vector2() }, uR: { value: 0.9 }, uPx: { value: 0.002 }, uDark: { value: 0 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: SCOPE_FS });
+    scopeQ = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), scopeMat); scopeQ.frustumCulled = false; scopeQ.layers.set(1); scopeQ.renderOrder = 60; scopeQ.visible = false; MO.R.camera.add(scopeQ);
+    scopeEl = document.querySelector('#scope .sc-l'); if (scopeEl) scopeEl.querySelectorAll('i').forEach((e) => { e.style.display = 'none'; });      // the page's black mask round the glass stays (true black, over the picture's grade) and follows the eye; its reticle is drawn here now
     use(LO[0]); W.reset();
   };
+  /* The scope's view (December 2026, after a period telescopic sight rather than a modern one): what you see through the
+     eyepiece is a disc filling most of the screen's height inside a thick black ring (the eyepiece's housing, its edge
+     soft because it is out of focus), the glass a little brighter in the middle (it gathers light) and darker toward its
+     edge, with a faint warm cast, a few specks of dust and a thin lit rim; the reticle is a fine cross with heavy bars in
+     from the sides and a pointed post from below whose tip is the aim. When the eye is not square behind the glass (you
+     turn, walk, breathe, or the rifle kicks) the disc slides off the middle and a crescent of shadow comes in from the
+     far side (uOff, half screen heights); the reticle stays on the aim. It is drawn as a factor on the picture (the frame
+     is floating point, so over 1 brightens), and it fades in as the rifle reaches your eye, through a moment of dark.
+     The black outside the glass is the page's own mask (#scope .sc-l in index.html, 94 vmin across), moved with the eye
+     (scopeEl), because the picture's grade lifts the darkest blacks toward blue. */
+  const SCOPE_FS = `precision highp float; varying vec2 vUv; uniform float uK, uAsp, uR, uPx, uDark; uniform vec2 uOff;
+    float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
+    void main(){
+      vec2 q = (vUv - 0.5) * 2.0; q.x *= uAsp;
+      float R = uR, e = max(uPx * 2.0, R * 0.045), r1 = length(q - uOff), r2 = length(q + uOff * 1.8), rr = r1 / R;
+      float open = smoothstep(R, R - e, r1) * smoothstep(R * 1.08, R * 0.9, r2);
+      vec3 lens = vec3(1.16, 1.11, 1.0) * (1.0 - 0.45 * pow(smoothstep(0.45, 1.0, rr), 1.6));
+      lens *= 1.0 - 0.08 * step(0.9, vn(q * 23.0 + 3.1)) * smoothstep(0.95, 0.4, rr) - 0.05 * step(0.93, vn(q * 61.0));
+      lens *= 1.0 + 0.7 * smoothstep(R - e * 1.7, R - e * 0.8, r1) * smoothstep(R - e * 0.15, R - e * 0.7, r1) * clamp(0.4 - (q.y - uOff.y) / R, 0.0, 1.0);
+      float px = uPx, w = px * 0.6;
+      float cr = max(1.0 - smoothstep(w, w + px, abs(q.y)), (1.0 - smoothstep(w, w + px, abs(q.x))) * step(0.0, q.y));
+      float bw = px * 1.5 + R * 0.0065, bars = (1.0 - smoothstep(bw, bw + px, abs(q.y))) * smoothstep(R * 0.3 - px, R * 0.3 + px, abs(q.x));
+      float pw = R * 0.017 + px, post = (1.0 - smoothstep(pw - px, pw, abs(q.x))) * smoothstep(-px, px, -q.y - abs(q.x) * 2.4);
+      vec3 f = lens * (1.0 - 0.97 * max(max(cr, bars), post)) * open;
+      f *= 1.0 - uDark;
+      gl_FragColor = vec4(mix(vec3(1.0), f, uK), 1.0); }`;
+  let scopeQ = null, scopeMat = null, scopeEl = null, eyeLx = 0, eyeLy = 0, elX = 0, elY = 0;
+  const eyeX = MO.spring(90, 9), eyeY = MO.spring(90, 9);      // where the eye is behind the glass (half screen heights): a loose spring, so the disc wobbles back into line
   /* the start of a mission (or a checkpoint): the mission's two guns, full, the first in the hands */
   W.reset = (lo) => {
     loadout(lo || missionGuns());
@@ -138,7 +183,8 @@
 
   function fire() {
     const P = MO.player, cam = MO.R.camera, A = MO.audio;
-    if (sinceShot > 0.35) { shotI = 0; p0 = P.pitch; owed = 0; } const pat = shotI < PAT.length ? PAT[shotI] : PAT[4 + (shotI - 4) % (PAT.length - 4)]; shotI++;      // where in the burst this round is
+    if (sinceShot > 0.35) { shotI = 0; p0 = P.pitch; owed = 0; drift = 0; patK = 1 + (Math.random() * 2 - 1) * RCL.burst; }
+    const pat = (shotI < PAT.length ? PAT[shotI] : PAT[4 + (shotI - 4) % (PAT.length - 4)]) * patK; shotI++;      // where in the burst this round is (this burst's own scale of the path)
     S.ammo--; P.shots++; cool += 60 / G.rpm; heat = Math.min(1, heat + G.heat); sinceShot = 0;
     // where the round goes: a cone that opens when moving and with sustained fire, and closes when aiming and crouched
     const spread = (MO.lerp(G.hip, G.ads, P.aimK) + MO.sat(P.speed / 6) * 0.02 * (1 - 0.6 * P.aimK) + heat * MO.lerp(G.heatHip, G.heatAds, P.aimK)) * (P.crouchK > 0.5 ? 0.75 : 1) * (P.grounded ? 1 : 2.2);
@@ -151,11 +197,13 @@
     root.updateWorldMatrix(true, false); v2.copy(M.muzzle).applyMatrix4(root.matrixWorld);       // the muzzle in the world, for the tracer and the light
     const ex = eh ? ox + v1.x * eh.t : ox + v1.x * d, ey = eh ? oy + v1.y * eh.t : oy + v1.y * d, ez = eh ? oz + v1.z * eh.t : oz + v1.z * d;
     MO.fx.tracer(v2.x, v2.y, v2.z, ex, ey, ez, true);
-    if (eh) { P.hits++; const dmg = eh.head ? 999 : G.dmg * (eh.t > 60 ? G.far : 1);     // a headshot always kills
-      MO.fx.impact(ex, ey, ez, -v1.x, 0.2, -v1.z, 'flesh'); A && A.play('hit_flesh', { x: ex, y: ey, z: ez, vol: 0.8 });
-      const F = MO.TUNE.enemy.fall, killed = eh.e.hit(dmg, eh.head, v1.x, v1.z, false, { x: ex, y: ey, z: ez, dy: v1.y, f: F.base + G.dmg * F.perDmg }); MO.emit('hit', eh.head, killed); }      // (where it landed and how hard: the fall goes by it)
-    else if (wh) { tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind;
-      MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag);
+    // a man struck: wounds.js applies the hit (a headshot always kills; the part struck, where it went in and came out, for
+    // his reaction and his fall), the blood and the marks, and takes a rifle round on through him into a man behind; through:
+    // it came out of the last man it struck and goes on to the wall or the ground behind him (d)
+    let through = false;
+    if (eh) { P.hits++; through = MO.wounds.bullet(eh, ox, oy, oz, v1.x, v1.y, v1.z, d, G); }
+    if (wh && (!eh || through)) { tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind;
+      MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag, v1);      // (v1: the way the round was going, so sparks and chips glance off the right way)
       const sn = tag === 'puddle' ? 'hit_water' : tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : (tag === 'stone' ? 'hit_stone' : 'hit_dirt');
       A && A.play(sn, { x: hit.x, y: hit.y, z: hit.z, vol: 0.7 }); if (tag === 'stone' || tag === 'metal') { if (Math.random() < 0.18) A && A.play('ricochet', { x: hit.x, y: hit.y, z: hit.z, vol: 0.5 }); } }
     // feel: sound, flash, light, brass, recoil
@@ -168,21 +216,26 @@
     if (G.clip && S.ammo === 0) { A && A.play('ping', { vol: 0.9 }); MO.fx.shell(v3.x, v3.y, v3.z, rx * 0.6 + P.vel.x, 2.6, rz * 0.6 + P.vel.z); }      // the empty clip goes with the last case
     const k = MO.lerp(1, 0.62, P.aimK) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.85 : 1) * G.kick;      // aimed, crouched and above all lying down, the gun is held steadier
     sp.kz.v += 1.5 * k; sp.kp.v += 1.1 * k; sp.ky.v += (Math.random() - 0.5) * 1.3 * k; sp.kr.v += (Math.random() - 0.5) * 1.6 * k;
-    const vk = G.vk || 1, ak = 1 - 0.4 * P.aimK; rc.z.x += 0.016 * vk * ak; rc.p.x += 0.026 * vk * ak; rc.r.x += (Math.random() - 0.3) * 0.022 * vk; rc.y.x += (Math.random() - 0.5) * 0.012 * vk;
+    const vk = G.vk || 1, ak = 1 - 0.4 * P.aimK, vr = 1 + (Math.random() * 2 - 1) * RCL.up;      // vr: this round's own strength (up and down)
+    rc.z.x += 0.016 * vk * ak * (0.8 + 0.4 * Math.random()); rc.p.x += 0.026 * vk * ak * vr; rc.r.x += (Math.random() - 0.35) * 0.03 * vk; rc.y.x += (Math.random() - 0.5) * 0.018 * vk;
     if (G.act) A && A.play(G.act, { vol: 0.9, delay: 0.028 }); MO.buzz(G.auto ? 22 : 60, G.auto ? 0.5 : 1);
     /* the view: a kick up that comes back (kickP; a rifle's is bigger, being gone before the next shot), a climb (pitch: pull
        down against it; once the gun stops, 70% of what is left of it eases back, W.update) and the burst's sideways path (PAT,
        in kickY and yaw). Then what never moves where the rounds go and follows Settings > Camera shake: a roll every shot, a
        punch of the field of view (fovT, per cent: the view jumps back as if the stock shoved you), and through a long burst
        a wobble (fx trauma). */
-    P.kickP += 0.019 * k * (1 + heat * 0.5) * (G.auto ? 1 : 1.35);
-    const climb = 0.0052 * k; P.pitch += climb; owed += climb * 0.7;
-    P.kickY += (pat * 0.007 + (Math.random() - 0.5) * 0.004) * k; P.yaw += (pat * 0.0025 + (Math.random() - 0.5) * 0.001) * k;
+    P.kickP += 0.019 * k * vr * (1 + heat * 0.5) * (G.auto ? 1 : 1.35);
+    const climb = 0.0052 * k * vr; P.pitch += climb; owed += climb * 0.7;
+    drift = MO.clamp(drift + (Math.random() * 2 - 1) * RCL.walk, -1, 1);
+    P.kickY += (pat * 0.007 + (Math.random() - 0.5) * 0.006) * k;
+    P.yaw += (pat * 0.0025 + drift * RCL.side + (Math.random() - 0.5) * RCL.jit) * k;
     const sk = MO.shakeK === undefined ? 1 : MO.shakeK;
+    if (MO.fx.fireShake) MO.fx.fireShake(k * (G.auto ? 0.5 : 0.75));      // a short hard shake of the picture only (fx.js: added after the shot, so it never moves where rounds go)
     P.kickR += (Math.random() < 0.6 ? 1 : -1) * (0.5 + 0.5 * Math.random()) * 0.016 * Math.min(k, 1.6) * sk; MO.fx.joltCap(G.auto ? 0.14 : 0.36, G.auto ? 0.65 : 0.5);
     P.fovT = Math.min(4, P.fovT + 1.1 * k * (G.auto ? 0.75 : 1.1)); smokeH = Math.min(1, smokeH + (G.smoke || 0.05));
     boltZ = 0.045; P.noise = 1; MO.emit('shot', P.pos.x, P.pos.z);
     if (G.bolt) { cyc = 0; cycOpen = S.ammo === 0; cycS1 = cycS2 = cycShell = false; }      // now the bolt, by hand (the last round: it stays back)
+    if (G.scope) { eyeY.v += 0.55 * k; eyeX.v += (Math.random() - 0.5) * 0.4 * k; }      // the kick throws the glass off your eye (the scope's view, above)
   }
 
   /* melee (F): a butt stroke. The gun is drawn back a moment, then swung round so the stock sweeps in from the right and
@@ -381,22 +434,39 @@
       const amp = W.scopeK * (P.proneK > 0.5 ? 0.38 : P.crouchK > 0.5 ? 0.62 : 1) * (1 + MO.sat(P.speed / 2.4) * 1.5) * (P.hp < 40 ? 1.35 : 1) * (1 - 0.88 * steadyK) * (1 + 1.2 * MO.sat(gasp / 1.6));
       W.swayY = amp * SC.swayY * (Math.sin(swayT * 0.83) * 0.65 + Math.sin(swayT * 1.91 + 1.2) * 0.35);
       W.swayP = amp * SC.swayP * (Math.sin(swayT * 1.37 + 0.4) * 0.6 + Math.sin(swayT * 0.61 + 2.1) * 0.4);
-    } else { W.scopeK = 0; W.swayP = W.swayY = 0; scoped = false; if (W.holding) W.holding = false; }
+      // the eye behind the glass (SCOPE_FS): turning drags the disc the other way, walking rocks it, breathing circles it
+      // slowly, a shot throws it up; and the view as the eye arrives: dark a moment, then the disc opens out
+      const ph = (P.stepPh || 0) * Math.PI * 2, mv = P.bobAmp || 0, sw = (1 - 0.8 * steadyK) * (1 + MO.sat(gasp / 1.6));
+      eyeLx = MO.damp(eyeLx, I.lx, 20, dt); eyeLy = MO.damp(eyeLy, I.ly, 20, dt);
+      const tx = MO.clamp(-eyeLx * 0.0016, -0.09, 0.09) + Math.sin(ph) * 0.03 * mv + Math.sin(swayT * 0.7) * 0.007 * sw, ty = MO.clamp(eyeLy * 0.0016, -0.09, 0.09) + (Math.abs(Math.sin(ph)) - 0.64) * 0.035 * mv + Math.sin(swayT * 1.1 + 1) * 0.006 * sw;
+      MO.springStep(eyeX, tx, dt); MO.springStep(eyeY, ty, dt);
+      const R = MO.R, u = scopeMat.uniforms, zk = W.scopeK, asp = (R.w || 16) / (R.h || 9), open = MO.smoother((zk - 0.55) / 0.4);
+      scopeQ.visible = zk > 0.42 && !R.hideWeapon;
+      u.uK.value = MO.smoother((zk - 0.42) / 0.2); u.uDark.value = MO.sat(1 - Math.abs(zk - 0.6) / 0.22) * (1 - open) * 0.92; u.uAsp.value = asp; u.uPx.value = 2 / (R.h || 720);
+      u.uR.value = Math.min(0.94, asp * 0.94) * (0.62 + 0.38 * open) * (1 + 0.006 * Math.sin(swayT * 1.37));
+      u.uOff.value.set(MO.clamp(eyeX.x, -0.16, 0.16), MO.clamp(eyeY.x, -0.16, 0.16));
+      if (scopeEl) { const hh = (R.renderer.domElement.clientHeight || innerHeight) / 2, ox = Math.round(u.uOff.value.x * hh), oy = Math.round(-u.uOff.value.y * hh);      // the page's mask follows the eye (whole pixels, so it is only restyled when it moves)
+        if (ox !== elX || oy !== elY) { elX = ox; elY = oy; scopeEl.style.transform = 'translate(' + ox + 'px,' + oy + 'px)'; } }
+    } else { W.scopeK = 0; W.swayP = W.swayY = 0; scoped = false; if (W.holding) W.holding = false; if (scopeQ) scopeQ.visible = false; if (scopeEl && (elX || elY)) { elX = elY = 0; scopeEl.style.transform = ''; } }
     // springs
     const S2 = MO.springStep;
     sp.sx.v -= I.lx * 0.012; sp.sy.v -= I.ly * 0.012;
     const rcz = S2(rc.z, 0, dt), rcp = S2(rc.p, 0, dt), rcr = S2(rc.r, 0, dt), rcy = S2(rc.y, 0, dt);
     const kz = S2(sp.kz, 0, dt), kp = S2(sp.kp, 0, dt), ky = S2(sp.ky, 0, dt), kr = S2(sp.kr, 0, dt), sx = S2(sp.sx, 0, dt), sy = S2(sp.sy, 0, dt), dy = S2(sp.dy, -P.landK * 0.6, dt);
-    const aim = P.aimK, run = P.sprintK * (1 - aim), bobA = P.bobAmp * (1 - 0.85 * aim), bx = Math.cos(P.bob) * 0.006 * bobA * (1 + run), by = Math.abs(Math.sin(P.bob)) * -0.008 * bobA * (1 + run * 1.5), t = MO.time;
-    const br = Math.sin(t * 1.3) * 0.0016 * (1 - 0.6 * aim), br2 = Math.sin(t * 0.9 + 1) * 0.0012, HIP = G.pose;
+    /* the gun's bob (December 2026): on the view's step phase (player.js), a moment behind it, along a smile: low in the
+       middle at each footfall and up to one side between, turning and rolling with it, more at a sprint and hardly at all
+       aimed; it drops when you land and sways with your breathing, harder after a sprint */
+    const aim = P.aimK, run = P.sprintK * (1 - aim), ba = (P.bobAmp || 0) * (1 - 0.6 * aim) * (1 + 0.5 * run), gph = (P.stepPh || 0) * Math.PI * 2 - 0.5, t = MO.time;
+    const bx = Math.sin(gph) * 0.011 * ba, by = -Math.cos(2 * gph) * 0.0065 * ba + (P.nodP || 0) * 0.25 + (P.landY || 0) * 0.3, bRoll = Math.sin(gph) * 0.035 * ba, bYaw = Math.sin(gph) * 0.018 * ba, bPitch = -Math.cos(2 * gph) * 0.014 * ba;
+    const wb = 1 + 2 * (P.winded || 0), br = Math.sin(t * (1.3 + 0.9 * (P.winded || 0))) * 0.0016 * wb * (1 - 0.6 * aim), br2 = Math.sin(t * 0.9 + 1) * 0.0012 * wb, HIP = G.pose;
     // aimed: the gun drops low and forward so the view stays open and the reticle marks the aim; a scope comes to the eye
     const ax = -M.sight.x, ay = G.eye ? -M.sight.y : -M.sight.y - 0.078, az = G.eye ? -M.sight.z : -0.3 - M.sight.z;
     root.position.set(MO.lerp(HIP.p[0], ax, aim) + bx + sx * 0.0035 - run * 0.05 + rx,
       MO.lerp(HIP.p[1], ay, aim) + by + br + dy * 0.02 - drop - run * 0.035 - P.crouchK * 0.008 * (1 - aim) + sy * -0.003,
       MO.lerp(HIP.p[2], az, aim) + kz * 0.016 * (1 - 0.45 * aim) + run * 0.06 + rz + rcz);
-    root.rotation.set(MO.lerp(HIP.r[0], 0, aim) + kp * 0.022 * (1 - 0.5 * aim) + sy * -0.004 - run * 0.38 + tiltP + br2 + rcp,
-      MO.lerp(HIP.r[1], 0, aim) + tiltY + ky * 0.012 + sx * 0.006 + run * 0.62 + rcy,
-      MO.lerp(HIP.r[2], 0, aim) + kr * 0.012 + sx * 0.01 * (1 - aim) + tiltR + run * 0.12 - I.mx * 0.02 * (1 - aim) + rcr, 'YXZ');
+    root.rotation.set(MO.lerp(HIP.r[0], 0, aim) + kp * 0.022 * (1 - 0.5 * aim) + sy * -0.004 - run * 0.38 + tiltP + br2 + rcp + bPitch,
+      MO.lerp(HIP.r[1], 0, aim) + tiltY + ky * 0.012 + sx * 0.006 + run * 0.62 + rcy + bYaw,
+      MO.lerp(HIP.r[2], 0, aim) + kr * 0.012 + sx * 0.01 * (1 - aim) + tiltR + run * 0.12 - I.mx * 0.02 * (1 - aim) + rcr + bRoll, 'YXZ');
     if (meleeT > 0) {      // the butt stroke: drawn back (aw), driven to the strike pose (w, speeding up into the blow), then back to the ready
       const t = MEL.dur - meleeT, E = MO.smoother, a = E(t / 0.1), sx = MO.sat((t - 0.1) / (MEL.land - 0.1)), s = sx * sx;
       const r = E((t - (melHit === 1 ? 0.27 : 0.23)) / (MEL.dur - 0.27)), aw = a * (1 - s), w = s * (1 - r);

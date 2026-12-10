@@ -1,27 +1,33 @@
-/* Midnight Ops: the HUD. DOM elements over the canvas, updated only when their value changes. The compass is a
-   small 2D canvas. Objective markers are DOM diamonds placed by projecting their world position. */
+/* Midnight Ops: the HUD. DOM elements over the canvas, updated only when their value changes. The compass and the
+   radar are small 2D canvases. Objective markers are DOM diamonds placed by projecting their world position. Since
+   December 2026 nothing on it names what it is: no "Objective" over the objective, no "Health" over the bar, no mission
+   name (the status panel heads with the objective); and the type is Oswald, Teko for the numbers and Barlow Condensed
+   for small text (index.html), in place of the typewriter. */
 (function () {
   'use strict';
   const MO = window.MO, H = MO.hud = {}, $ = (id) => document.getElementById(id);
   let el = {}, cctx, cw = 0, ch = 0, last = {}, marks = [], dmgI = 0, msgT = 0, radioQ = [], radioT = 0, pips = [], tags = [];
   const v = new THREE.Vector3();
   const set = (k, e, val) => { if (last[k] !== val) { last[k] = val; e.textContent = val; } };
+  const UI = '"Oswald", "Arial Narrow", sans-serif', SMALL = '"Barlow Condensed", "Arial Narrow", sans-serif';      // (canvas text: the HUD's own faces)
   H.init = () => {
-    ['hud', 'h-obj', 'h-objl', 'h-objt', 'h-objs', 'compass', 'h-alert', 'h-wave', 'h-fuse', 'cross', 'hitm', 'h-prompt', 'h-pt', 'h-pb', 'h-msg', 'h-hp', 'h-hpl', 'h-hpb', 'h-am', 'h-ar', 'h-pips', 'h-wn', 'marks', 'radio', 'r-who', 'r-txt', 'touch', 't-use', 'scope', 'sc-hint', 'sc-br', 't-steady'].forEach((k) => { el[k] = $(k); });
-    cctx = el.compass.getContext('2d');
+    ['hud', 'h-obj', 'h-objl', 'h-objt', 'h-objs', 'compass', 'h-alert', 'h-wave', 'h-fuse', 'cross', 'hitm', 'h-prompt', 'h-pt', 'h-pb', 'h-msg', 'h-hp', 'h-hpb', 'h-hpc', 'h-am', 'h-ar', 'h-pips', 'h-wn', 'marks', 'radio', 'r-who', 'r-txt', 'touch', 't-use', 'scope', 'sc-hint', 'sc-br', 't-steady', 'h-radar'].forEach((k) => { el[k] = $(k); });
+    cctx = el.compass.getContext('2d'); radarInit();
     for (let i = 0; i < 30; i++) { const p = document.createElement('i'); el['h-pips'].appendChild(p); pips.push(p); }
     el.dmg = [].slice.call(document.querySelectorAll('.h-dmg i')); el.ct = [].slice.call(document.querySelectorAll('#cross i'));
     MO.on('hit', (head, killed) => { const h = el.hitm; h.className = ''; void h.offsetWidth; h.className = 'on' + (killed ? ' kill' : '');
       MO.audio && MO.audio.play(killed ? 'killmark' : 'hitmark', { vol: 1, pitch: head ? 1.12 : 1 }); });      // (a tick you hear as well as see; higher for the head)
     MO.on('hurt', (n, fx, fz) => { const P = MO.player, a = Math.atan2(fx - P.pos.x, fz - P.pos.z), rel = MO.angDiff(P.yaw + Math.PI, a); const d = el.dmg[dmgI++ % 3]; d.style.transform = 'rotate(' + (-rel * 180 / Math.PI) + 'deg)'; d.className = ''; void d.offsetWidth; d.className = 'on'; });
     MO.on('msg', (t) => H.msg(t));
+    MO.on('capped', () => { const e = el['h-hp']; e.classList.remove('cap'); void e.offsetWidth; e.classList.add('cap'); });      // the cap just dropped (player.js, worn down): the lost end of the bar flashes
     if (MO.touch) document.body.classList.add('touch');
   };
-  H.show = (on) => { el.hud.classList.toggle('on', on); hintReset(); el.touch.classList.toggle('on', on); if (!on) { el.scope.style.opacity = 0; last.zk = 0; } if (!on) { mapOn = false; document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
+  H.show = (on) => { el.hud.classList.toggle('on', on); hintReset(); if (on) { rd.t = 0; rd.chk = 0; }      // (the radar: drawn on the first frame back)
+    el.touch.classList.toggle('on', on); if (!on) { el.scope.style.opacity = 0; last.zk = 0; } if (!on) { mapOn = false; document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
   H.msg = (t) => { const m = el['h-msg']; m.textContent = t; m.className = 'h-msg'; void m.offsetWidth; m.className = 'h-msg on'; };
   H.wave = (t) => { const m = el['h-wave']; m.textContent = t; m.className = 'h-wave'; void m.offsetWidth; m.className = 'h-wave on'; };
-  H.objective = (label, title, done, total, word) => {
-    set('ol', el['h-objl'], label); if (last.ot !== title) { last.ot = title; el['h-objt'].textContent = title; el['h-obj'].classList.remove('flash'); void el['h-obj'].offsetWidth; el['h-obj'].classList.add('flash'); }
+  H.objective = (label, title, done, total, word) => {      // (label, "Objective", is no longer shown: the objective speaks for itself)
+    if (last.ot !== title) { last.ot = title; el['h-objt'].textContent = title; el['h-obj'].classList.remove('flash'); void el['h-obj'].offsetWidth; el['h-obj'].classList.add('flash'); }
     const key = done + '/' + total + word; if (last.os !== key) { last.os = key; const s = el['h-objs']; s.textContent = ''; if (total) { s.appendChild(document.createTextNode((word || '') + ' ')); for (let i = 0; i < total; i++) { const b = document.createElement('i'); if (i < done) b.className = 'on'; s.appendChild(b); } s.appendChild(document.createTextNode(' ' + done + '/' + total)); } }
   };
   /* radio subtitles, queued: who, text, seconds */
@@ -57,22 +63,22 @@
       if (b.thin) { s.strokeStyle = '#4b4b4b'; s.setLineDash([3, 3]); s.strokeRect(x0, z0, Math.max(1, x1 - x0), Math.max(1, z1 - z0)); s.setLineDash([]); continue; }
       s.fillStyle = col[b.tag] || (b.maxY > 2.2 ? '#5d574d' : b.maxY < 0.5 ? '#a39b8a' : '#857d6f'); s.globalAlpha = b.soft ? 0.5 : 0.92; s.fillRect(x0, z0, Math.max(1.5, x1 - x0), Math.max(1.5, z1 - z0)); s.globalAlpha = 1; }
     // place names, with a paper-coloured halo so they read over walls and hedges
-    s.textAlign = 'center'; s.textBaseline = 'middle'; s.font = 'italic 15px "Special Elite", "Courier New", monospace'; s.lineJoin = 'round';
+    s.textAlign = 'center'; s.textBaseline = 'middle'; s.font = '600 15px ' + SMALL; s.lineJoin = 'round';
     for (const n of MO.missions.current.mapNotes || []) { const x = ms(n[0], N), y = ms(n[1], N), t = MO.T(n[2]); s.strokeStyle = 'rgba(226,219,202,.9)'; s.lineWidth = 4; s.strokeText(t, x, y); s.fillStyle = INK; s.fillText(t, x, y); }
     s.textBaseline = 'alphabetic';
     // frame, north, and a 20 m scale bar
     s.strokeStyle = INK; s.lineWidth = 2; s.strokeRect(1, 1, N - 2, N - 2);
-    s.fillStyle = INK; s.font = '700 22px "Big Shoulders Stencil Display", Impact, sans-serif'; s.fillText('N', N / 2, 26);
+    s.fillStyle = INK; s.font = '22px "Black Ops One", Impact, sans-serif'; s.fillText('N', N / 2, 26);
     s.beginPath(); s.moveTo(N / 2, 30); s.lineTo(N / 2 - 5, 40); s.lineTo(N / 2 + 5, 40); s.closePath(); s.fill();
     const bar = 20 / (2 * MAPR) * N, bx = 16, by = N - 16; s.lineWidth = 2; s.beginPath(); s.moveTo(bx, by - 5); s.lineTo(bx, by); s.lineTo(bx + bar, by); s.lineTo(bx + bar, by - 5); s.stroke();
-    s.font = '600 13px "Barlow Condensed", sans-serif'; s.textAlign = 'left'; s.fillText('20 m', bx + bar + 6, by + 1);
+    s.font = '600 13px ' + SMALL; s.textAlign = 'left'; s.fillText('20 m', bx + bar + 6, by + 1);
     return cv;
   }
   function drawMap() {
     const c = document.getElementById('h-mapc'), N = 640; if (c.width !== N) { c.width = N; c.height = N; }
     const g = c.getContext('2d'); if (!mapStatic) mapStatic = mapBase(N);
     g.drawImage(mapStatic, 0, 0);
-    g.textAlign = 'center'; g.font = '700 16px "Barlow Condensed", sans-serif'; g.lineJoin = 'round';
+    g.textAlign = 'center'; g.font = '600 15px ' + UI; g.lineJoin = 'round';
     const label = (t, x, y, colr) => { g.strokeStyle = 'rgba(226,219,202,.9)'; g.lineWidth = 4; g.strokeText(t, x, y); g.fillStyle = colr; g.fillText(t, x, y); };
     for (const t of MO.level.targets) { if (t.hidden && t.hidden(MO.mission)) continue; const x = ms(t.x, N), y = ms(t.z, N), done = t.destroyed, opt = t.optional && !done;
       g.strokeStyle = done ? '#77726a' : opt ? '#8a5a2a' : '#b3261e'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 7, y - 7); g.lineTo(x + 7, y + 7); g.moveTo(x + 7, y - 7); g.lineTo(x - 7, y + 7); g.stroke();
@@ -98,7 +104,7 @@
      Settings > Control hints turns them off; turning them back on shows them all again (H.resetHints). */
   const macKeys = () => MO.settings.keys === 'mac';
   const HINTS = [      // in order of urgency. on(c): when it may show; did: what the player does that retires it; keys: rows of [[key caps], label]
-    { id: 'hurt', on: (c) => c.hp < 50, text: 'Badly hurt: get behind cover. A few seconds out of fire and your health comes back.' },
+    { id: 'hurt', on: (c) => c.hp < Math.min(50, c.cap - 8), text: 'Badly hurt: get behind cover. A few seconds out of fire and your health comes back.' },
     { id: 'reload', on: (c) => c.low, did: 'reload', keys: () => [[['R'], 'Reload']], touch: 'Tap Load to reload' },
     { id: 'melee', on: (c) => c.near, did: 'melee', keys: () => [[['F'], 'Rifle butt: silent, and it kills at once from behind']] },
     { id: 'aim', on: (c) => c.fight, did: 'aim', keys: () => [[[macKeys() ? 'Left Shift' : 'Right click'], 'Hold to aim down the sights'], [['Left click'], 'Fire']], touch: 'Hold Aim to look down the sights, then tap Fire' },
@@ -136,7 +142,7 @@
       let fight = false, aw = 0, near = false;
       for (const s of MO.enemies.list) { if (!s.alive) continue; if (s.state === 'combat') fight = true; else if (s.aware > aw) aw = s.aware;
         const dx = s.x - P.pos.x, dz = s.z - P.pos.z; if (dx * dx + dz * dz < 5.3 && Math.abs(s.y - P.pos.y) < 1.2 && Math.abs(MO.angDiff(P.yaw + Math.PI, Math.atan2(dx, dz))) < 0.9) near = true; }
-      c.fight = fight; c.seen = aw > 0.25; c.near = near; c.hp = P.hp; c.ground = P.grounded; c.nades = W.nades; c.other = W.other;
+      c.fight = fight; c.seen = aw > 0.25; c.near = near; c.hp = P.hp; c.cap = P.cap || 100; c.ground = P.grounded; c.nades = W.nades; c.other = W.other;
       c.low = W.ammo <= Math.max(1, Math.floor(W.mag / 4)) && W.reserve > 0 && !W.reloading;
       let learnt = false; for (const h of HINTS) if (h.did && d[h.did] && (seen[h.id] || 0) < 9) { seen[h.id] = 9; learnt = true; }
       if (learnt) MO.store(); }
@@ -156,14 +162,71 @@
     for (const h of HINTS) if (!(seen[h.id] > 0) && !(h.did && d[h.did]) && hasLine(h) && h.on(c)) { hintShow(h); break; }
   }
 
+  /* The radar (December 2026): a small round map in a corner (bottom left on a computer, under the objective on a phone),
+     turned so that up is the way you face, redrawn about 15 times a second. The layout is the same boxes that stop you
+     (walls, buildings, hedges, fences: what is over head height or under half a metre is left out), baked once into a
+     plan of the whole map and baked again only when one falls (a tank's moving hull is never in it); the water comes from
+     the ground's paint. On it: the way you look (a pale wedge), the squad (blue chevrons that point where each man faces),
+     the targets and the way out (brass diamonds, held on the rim when further off), your ping (a blue ring) and the north.
+     The enemy shows only the way the big shooters do it: a red dot for a few seconds where a man fired (enemy.js jumps his
+     flinch at each shot, a hit and a throw), and while he is fighting you with you in his sight, or one of the squad has
+     him in his. A tank shows while it has you in view. Nothing is allocated per frame. */
+  const RR = 34, PPM = 4, HALFW = 104, NB = 2 * HALFW * PPM;      // metres from the middle to the rim; the plan: pixels a metre, its half-width in metres (phys.js), its size
+  const rd = { g: null, base: null, water: null, sig: '', t: 0, chk: 0, W: 0, bg: null }, PT = { x: 0, y: 0, d: 0 };
+  function radarInit() { rd.g = el['h-radar'].getContext('2d'); rd.base = rd.water = null; rd.sig = ''; }
+  const pm = (v) => (v + HALFW) * PPM;
+  function radarBase() {
+    if (!rd.water) { const cv = rd.water = document.createElement('canvas'); cv.width = cv.height = NB; const s = cv.getContext('2d'); s.fillStyle = '#4f6f80';      // (once a mission: rivers and ponds, 2 m at a time)
+      for (let j = 0; j < HALFW; j++) for (let i = 0; i < HALFW; i++) if (MO.ground.at(i * 2 + 1 - HALFW, j * 2 + 1 - HALFW).water > 0.5) s.fillRect(i * 2 * PPM, j * 2 * PPM, 2 * PPM, 2 * PPM); }
+    const cv = rd.base || (rd.base = document.createElement('canvas')); cv.width = cv.height = NB; const s = cv.getContext('2d'); s.drawImage(rd.water, 0, 0);
+    const tb = []; for (const tk of (MO.tanks && MO.tanks.list) || []) for (const b of tk.box || []) tb.push(b);
+    for (const b of MO.phys.boxes) { if (b.dead || b.hide || b.maxY < 0.5 || b.minY > 2.6 || b.maxX - b.minX > 60 || b.maxZ - b.minZ > 60 || tb.indexOf(b) >= 0) continue;
+      s.fillStyle = b.thin ? '#8d877b' : b.tag === 'leaf' ? '#7d8c5f' : b.maxY > 2.2 ? '#e6e0d0' : '#a39d8f';
+      s.fillRect(pm(b.minX), pm(b.minZ), Math.max(1.5, (b.maxX - b.minX) * PPM), Math.max(1.5, (b.maxZ - b.minZ) * PPM)); }
+  }
+  function rpt(x, z, P, k, R, cs, sn) { const dx = x - P.pos.x, dz = z - P.pos.z; PT.x = R + (dx * cs - dz * sn) * k; PT.y = R + (dx * sn + dz * cs) * k; PT.d = Math.hypot(PT.x - R, PT.y - R); return PT; }      // (world to radar: turned by your yaw, so the way you face is up)
+  function radarDraw() {
+    const c = el['h-radar'], g = rd.g, P = MO.player, cam = MO.R.camera, sz = c.clientWidth; if (!sz || !g) return;
+    const pr = Math.min(2.5, (devicePixelRatio || 1) * (MO.touch ? 1 : MO.uiK || 1)), W = Math.round(sz * pr); if (rd.W !== W) { rd.W = c.width = c.height = W; rd.bg = null; }
+    const R = W / 2, k = (R - 3 * pr) / RR, cs = Math.cos(P.yaw), sn = Math.sin(P.yaw), now = MO.time;
+    if (!rd.bg) { rd.bg = g.createRadialGradient(R, R, 0, R, R, R); rd.bg.addColorStop(0, 'rgba(16,19,21,.48)'); rd.bg.addColorStop(1, 'rgba(8,10,12,.8)'); }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, W); g.save(); g.beginPath(); g.arc(R, R, R - pr, 0, 6.2832); g.clip(); g.fillStyle = rd.bg; g.fillRect(0, 0, W, W);
+    const hf = Math.atan(Math.tan(cam.fov * Math.PI / 360) * cam.aspect); g.fillStyle = 'rgba(228,220,198,.08)'; g.beginPath(); g.moveTo(R, R); g.arc(R, R, R, -Math.PI / 2 - hf, -Math.PI / 2 + hf); g.closePath(); g.fill();      // the way you look
+    if (rd.base) { g.globalAlpha = 0.55; g.translate(R, R); g.rotate(P.yaw); g.scale(k / PPM, k / PPM); g.translate(-pm(P.pos.x), -pm(P.pos.z)); g.drawImage(rd.base, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; }
+    g.strokeStyle = 'rgba(228,220,198,.13)'; g.lineWidth = pr; g.beginPath(); g.arc(R, R, k * RR / 2, 0, 6.2832); g.stroke();      // a ring at half range (17 m)
+    if (H.pingAt) { const p = rpt(H.pingAt.x, H.pingAt.z, P, k, R, cs, sn); if (p.d < R - 4 * pr) { g.strokeStyle = '#9fd3ff'; g.lineWidth = 1.6 * pr; g.beginPath(); g.arc(p.x, p.y, 4 * pr, 0, 6.2832); g.stroke(); } }
+    for (const f of MO.squad.list) { if (!f.alive) continue; const p = rpt(f.x, f.z, P, k, R, cs, sn); if (p.d > R - 3 * pr) continue; const a = f.h - P.yaw, ux = Math.sin(a), uy = -Math.cos(a), s = 4.2 * pr;      // (a chevron along his facing)
+      g.fillStyle = '#8fc8ff'; g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = pr; g.beginPath(); g.moveTo(p.x + ux * s, p.y - uy * s); g.lineTo(p.x - ux * s * 0.7 + uy * s * 0.75, p.y + uy * s * 0.7 + ux * s * 0.75); g.lineTo(p.x - ux * s * 0.25, p.y + uy * s * 0.25); g.lineTo(p.x - ux * s * 0.7 - uy * s * 0.75, p.y + uy * s * 0.7 - ux * s * 0.75); g.closePath(); g.fill(); g.stroke(); }
+    for (const s of MO.enemies.list) { if (!s.alive || !(s.rdT > now)) continue; const p = rpt(s.x, s.z, P, k, R, cs, sn); if (p.d > R - 3 * pr) continue;
+      g.globalAlpha = Math.min(1, (s.rdT - now) / 0.8); g.fillStyle = '#ff5a3f'; g.strokeStyle = 'rgba(0,0,0,.75)'; g.lineWidth = pr; g.beginPath(); g.arc(p.x, p.y, 3.3 * pr, 0, 6.2832); g.fill(); g.stroke(); } g.globalAlpha = 1;
+    for (const tk of (MO.tanks && MO.tanks.list) || []) { if ((tk.state !== 'drive' && tk.state !== 'park') || !(now - (tk.seenT || -99) < 2)) continue; const p = rpt(tk.x, tk.z, P, k, R, cs, sn); if (p.d > R - 4 * pr) continue;
+      g.save(); g.translate(p.x, p.y); g.rotate(P.yaw - tk.h); g.fillStyle = '#ff5a3f'; g.strokeStyle = 'rgba(0,0,0,.75)'; g.lineWidth = pr; g.fillRect(-3.5 * pr, -5.5 * pr, 7 * pr, 11 * pr); g.strokeRect(-3.5 * pr, -5.5 * pr, 7 * pr, 11 * pr); g.restore(); }
+    g.restore();
+    g.strokeStyle = 'rgba(228,220,198,.42)'; g.lineWidth = 1.2 * pr; g.beginPath(); g.arc(R, R, R - pr, 0, 6.2832); g.stroke();      // the rim and the north, then the targets over them, then you
+    const nr = R - 8 * pr; g.font = '600 ' + Math.round(10 * pr) + 'px ' + UI; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(9,11,13,.85)'; g.beginPath(); g.arc(R + sn * nr, R - cs * nr, 6.5 * pr, 0, 6.2832); g.fill(); g.fillStyle = '#e4dcc6'; g.fillText('N', R + sn * nr, R - cs * nr + 0.5 * pr);
+    for (const q of marks) { const m = q.m; if (m.hide) continue; const p = rpt(m.x, m.z, P, k, R, cs, sn), far = p.d > R - 7 * pr, s = (far ? 3.4 : 4.4) * pr;      // targets: on the rim when further off
+      if (far) { PT.x = R + (PT.x - R) / p.d * (R - 7 * pr); PT.y = R + (PT.y - R) / p.d * (R - 7 * pr); }
+      g.globalAlpha = far ? 0.75 : 1; g.beginPath(); g.moveTo(PT.x, PT.y - s); g.lineTo(PT.x + s, PT.y); g.lineTo(PT.x, PT.y + s); g.lineTo(PT.x - s, PT.y); g.closePath();
+      g.fillStyle = m.opt ? 'rgba(217,173,78,.25)' : '#d9ad4e'; g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.fill(); g.stroke(); } g.globalAlpha = 1;
+    g.fillStyle = '#f0c96a'; g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.beginPath(); g.moveTo(R, R - 6 * pr); g.lineTo(R + 4.4 * pr, R + 5 * pr); g.lineTo(R, R + 2.6 * pr); g.lineTo(R - 4.4 * pr, R + 5 * pr); g.closePath(); g.fill(); g.stroke();
+  }
+  function radar(dt) {
+    const now = MO.time; for (const s of MO.enemies.list) { const f = s.flinch || 0; if (f > (s.rdF || 0) + 0.01) s.rdT = now + 2.6; s.rdF = f; if (s.alive && s.state === 'combat' && s.los) s.rdT = Math.max(s.rdT || 0, now + 0.6); }      // who shows (above)
+    for (const f of MO.squad.list) if (f.target && f.target.alive) f.target.rdT = Math.max(f.target.rdT || 0, now + 0.6);
+    if ((rd.chk -= dt) <= 0) { rd.chk = 1; let dead = 0; for (const b of MO.phys.boxes) if (b.dead) dead++; const sig = MO.phys.boxes.length + ':' + dead; if (sig !== rd.sig) { rd.sig = sig; radarBase(); } }      // (a wall came down: bake the plan again)
+    if ((rd.t -= dt) <= 0) { rd.t = 1 / 15; radarDraw(); }
+  }
+
   H.update = (dt) => {
     const P = MO.player, W = MO.weapon, cam = MO.R.camera;
     // ammunition
     set('am', el['h-am'], String(W.ammo)); set('ar', el['h-ar'], '/ ' + W.reserve); el['h-am'].classList.toggle('low', W.ammo <= 6);
     const pk = W.ammo + '/' + W.mag; if (last.pp !== pk) { last.pp = pk; for (let i = 0; i < 30; i++) pips[i].className = i >= W.mag ? 'none' : i < W.ammo ? '' : 'off'; el['h-pips'].classList.toggle('big', W.mag <= 10); }
     set('wn', el['h-wn'], W.reloading ? MO.T('Reloading') : W.name); set('wo', el['h-wo'] || (el['h-wo'] = document.getElementById('h-wo')), 'Q  ' + W.other);
-    // health: only while hurt
-    const hp = Math.round(P.hp); if (last.hp !== hp) { last.hp = hp; el['h-hp'].classList.toggle('on', hp < 100); el['h-hp'].classList.toggle('low', hp < 40); el['h-hpb'].style.width = hp + '%'; set('hl', el['h-hpl'], MO.T('Health')); }
+    // health: the bar while hurt; its far end, past the cap you can no longer heal beyond (player.js, worn down), hatched; dim while whole but worn
+    const hp = Math.round(P.hp), cap = Math.round(P.cap || 100), hk = hp + '/' + cap;
+    if (last.hp !== hk) { last.hp = hk; const e = el['h-hp']; e.classList.toggle('on', hp < cap); e.classList.toggle('worn', hp >= cap && cap < 100); e.classList.toggle('low', hp < 40); el['h-hpb'].style.width = hp + '%'; el['h-hpc'].style.left = cap + '%'; }
+    radar(dt);
     // crosshair opens with spread, hides when aiming
     const g = 5 + (W.spread || 0.03) * 520; el.cross.style.opacity = P.aimK > 0.5 || P.sprintK > 0.6 || W.reloading || W.busy || !P.alive ? 0 : 0.85;
     const ad = P.aimK > 0.6 && !W.reloading && P.alive && !W.scope ? 1 : 0; if (last.ad !== ad) { last.ad = ad; document.getElementById('ads').style.opacity = ad; }
@@ -186,14 +249,14 @@
     cctx.textAlign = 'center'; cctx.shadowColor = 'rgba(0,0,0,.8)'; cctx.shadowBlur = 3;
     for (let d = Math.ceil((heading - span / 2) / 5) * 5; d < heading + span / 2; d += 5) { const x = w / 2 + (d - heading) * px, dd = (d % 360 + 360) % 360, edge = Math.min(1, (span / 2 - Math.abs(d - heading)) / 14);
       cctx.globalAlpha = edge * (dd % 45 === 0 ? 0.95 : 0.4); cctx.fillStyle = '#e4dcc6'; cctx.fillRect(x - 0.5, 0, 1, dd % 15 === 0 ? 7 : 4);
-      if (dd % 45 === 0) { cctx.font = (dd % 90 === 0 ? '700 13px ' : '500 10px ') + '"Barlow Condensed", sans-serif'; cctx.fillText(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][dd / 45], x, 21); } }
+      if (dd % 45 === 0) { cctx.font = (dd % 90 === 0 ? '600 13px ' : '500 10px ') + UI; cctx.fillText(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][dd / 45], x, 21); } }
     cctx.globalAlpha = 1; cctx.fillStyle = '#d9ad4e'; cctx.fillRect(w / 2 - 0.75, 0, 1.5, 10);
     // objective markers: on the compass and as diamonds in the world
     const K = MO.uiK || 1, vw = MO.R.vw / K, vh = MO.R.vh / K;      // (the HUD is scaled as a whole: its own pixels are K screen pixels)
     const cm = [];
     for (const k of marks) { const m = k.m; if (m.hide) continue; const dx = m.x - P.pos.x, dz = m.z - P.pos.z, brg = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360; let rel = brg - heading; if (rel > 180) rel -= 360; if (rel < -180) rel += 360;
       cm.push({ x: w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, t: m.label + ' ' + Math.round(Math.hypot(dx, dz)) + 'm' }); }
-    cm.sort((a, b) => a.x - b.x); cctx.fillStyle = '#d9ad4e'; cctx.font = '700 11px "Barlow Condensed", sans-serif';
+    cm.sort((a, b) => a.x - b.x); cctx.fillStyle = '#d9ad4e'; cctx.font = '600 11px ' + SMALL;
     const ends = [-1e9, -1e9]; for (const c of cm) {      // each label on the first of two rows it fits on, kept inside the strip; one that fits on neither keeps only its diamond
       const tw = cctx.measureText(c.t).width, tx = MO.clamp(c.x, tw / 2 + 1, w - tw / 2 - 1), l = tx - tw / 2, row = ends[0] + 5 <= l ? 0 : ends[1] + 5 <= l ? 1 : -1;
       cctx.save(); cctx.translate(c.x, 31); cctx.rotate(Math.PI / 4); cctx.fillRect(-3, -3, 6, 6); cctx.restore(); if (row >= 0) { ends[row] = tx + tw / 2; cctx.fillText(c.t, tx, 43 + row * 12); } }
@@ -215,7 +278,7 @@
     if (ng) { const rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(ng.p.x - P.pos.x, ng.p.z - P.pos.z)); hn.firstChild.style.transform = 'rotate(' + (-rel * 180 / Math.PI).toFixed(0) + 'deg)';
       const t = MO.T('Grenade') + ' ' + Math.max(1, Math.round(nd)) + 'm'; if (last.wt !== t) { last.wt = t; hn.lastChild.textContent = t; } }
     // grenades, the ping, the map and the status panel
-    set('nd', el['h-nd'] || (el['h-nd'] = document.getElementById('h-nd')), MO.T('Grenades') + ' ' + '\u25CF'.repeat(Math.max(0, W.nades)) + (W.nades ? '' : ' 0'));
+    const gn = Math.max(0, W.nades); if (last.gn !== gn) { last.gn = gn; const e = el['h-nd'] || (el['h-nd'] = document.getElementById('h-nd')); e.textContent = ''; for (let i = 0; i < Math.min(gn, 6); i++) e.appendChild(document.createElement('i')); e.classList.toggle('none', !gn); }      // grenades: one small grenade each, no word
     if (H.pingAt) { const p = H.pingAt; v.set(p.x, p.y, p.z).project(cam); pingEl = pingEl || document.getElementById('h-ping');
       if (v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05) pingEl.style.display = 'none'; else { pingEl.style.display = ''; pingEl.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * vw - 20).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * vh - 34).toFixed(1) + 'px)';
         const d = Math.round(Math.hypot(p.x - P.pos.x, p.z - P.pos.z)) + 'm'; if (pingD !== d) { pingD = d; pingEl.lastChild.textContent = d; } } }
@@ -223,8 +286,9 @@
     if (mapOn) drawMap();
     const so = MO.input.status; if (last.so !== so) { last.so = so; document.getElementById('h-status').classList.toggle('on', so); }
     if (so) { const M = MO.mission, acc = P.shots ? Math.round(P.hits / P.shots * 100) + '%' : '-', tm = Math.floor(M.time / 60) + ':' + String(Math.floor(M.time % 60)).padStart(2, '0');
-      const rows = [[MO.T('Time'), tm], [MO.T('Ammunition'), W.ammo + ' / ' + W.reserve], [MO.T('Grenades'), W.nades], [MO.T('Enemies down'), MO.enemies.kills], [MO.T('Accuracy'), acc], [MO.T('Health'), Math.round(P.hp)]];
-      const key = rows.map((r) => r[1]).join('|'); if (last.sk !== key) { last.sk = key; document.getElementById('hs-t').textContent = MO.T(MO.missions.current.title); const dl = document.getElementById('hs-l'); dl.textContent = '';
+      const rows = [[MO.T('Time'), tm], [MO.T('Ammunition'), W.ammo + ' / ' + W.reserve], [MO.T('Grenades'), W.nades], [MO.T('Enemies down'), MO.enemies.kills], [MO.T('Accuracy'), acc], [MO.T('Health'), Math.round(P.hp) + ' / ' + Math.round(P.cap || 100)]];
+      const key = rows.map((r) => r[1]).join('|'); if (last.sk !== key) { last.sk = key; document.getElementById('hs-t').textContent = el['h-objt'].textContent;      // (headed with the objective, not the mission's name)
+        const dl = document.getElementById('hs-l'); dl.textContent = '';
         for (const r of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); } } }
     hints(dt, P, W, zk);
     // radio

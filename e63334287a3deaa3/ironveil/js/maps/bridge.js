@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 3: Bridge at Dawn. First light, an hour and a half after The Radio Mast. A river in flood
+/* Midnight Ops, mission 2: Bridge at Dawn. First light on 6 June, a few hours after Night Drop. A river in flood
    runs north to south through the middle of the map; one low stone bridge carries the road over it, wired to blow.
    East bank (yours): the field you come in from, hedgerows, a checkpoint at the bridge's east end and the mill with
    its wheel. West bank (theirs): sandbag nests, an inn, a walled orchard, a barn, and the road their counter-attacks
@@ -52,7 +52,7 @@
   };
 
   MO.missions.register({
-    id: 'bridge', num: 3, seed: 5548, mood: 'dawn', flow: [0.05, 0.75], title: 'Bridge at Dawn', place: 'Normandy, 6 June 1944', stamp: 'Normandy, France. 6 June 1944, 05:48',
+    id: 'bridge', num: 2, seed: 5548, mood: 'dawn', flow: [0.05, 0.75], title: 'Bridge at Dawn', place: 'Normandy, 6 June 1944', stamp: 'Normandy, France. 6 June 1944, 05:48',
     line: 'The only bridge for miles that will carry a tank, and it is wired to blow. Cut the wires, then hold the bridge through three counter-attacks.',
     views: [[-25, 1.75, 9, 0, 2.4, -7], [18, 1.7, 1.3, -12, 1.3, -0.6], [-1.5, 1.5, -29, 3, 1.7, -15]],
     paint: paint, reeds: (x, z) => { if (Math.abs(z) < 4.5) return 0; const d = Math.abs(x - riverX(z)) - RW; return d > -1.5 && d < 0.9 ? 1 - Math.abs(d + 0.3) / 1.3 : 0; },
@@ -118,6 +118,23 @@
         { k: 'r', x: -38, z: -2.2, path: [[-38, -2.2], [-56, -8.2], [-38, -2.2], [-27, 0]] }, { k: 'r', x: -35, z: 14, face: 0.5 }
       ];
       L.gates = WEST;
+
+      // --- December 2026: the night's fighting on both banks: a lorry of theirs burning south of the inn, a car burnt out
+      //     north of the east road, shell holes in the fields (a stream of its own: PR.apart; clear of the route and posts)
+      PR.apart(5549, () => {
+        PR.wreckTruck(b, -36, -24, 0.3, { fire: true, fs: 1.6 }); PR.wreckCar(b, 38, 9, Math.PI / 2 + 0.1);
+        for (const [cx, cz, r] of [[40, 20, 1.6], [30, -30, 1.5], [52, -12, 1.4], [24, 44, 1.5], [55, 36, 1.4], [-44, 52, 1.6], [-30, -44, 1.5], [-52, -50, 1.6], [-56, 30, 1.5], [-18, 60, 1.4], [16, -54, 1.5]]) PR.crater(b, cx, cz, r);
+        PR.litter(b, -28, -2, 5, 14); PR.kit(b, -26, 2); PR.litter(b, 14, 0, 4, 12); PR.kit(b, 18.5, -1.5); PR.timber(b, -42, -30, 0.6, 3);
+      });
+      // --- second pass (December 2026): the fields less open, the west bank harder to cross. East: a tree down in the south
+      //     field, the walls of a field barn knocked flat, a lorry burnt out on the road verge; west: a car burnt out between
+      //     the road and the orchard wall, rubble by the road. Clear of the way in (the gap in the hedge at x 24 to 29.5), the
+      //     bridge and the nest's line along it, the posts and the patrols
+      PR.apart(5550, () => {
+        PR.fallenTree(b, 40, 56, 0.4, 9, 1.1); PR.brokenWall(b, 16, 48, 16, 54, 1.5, { t: 0.45 }); PR.brokenWall(b, 16, 48, 21, 48, 1.1, { t: 0.45 });
+        PR.wreckTruck(b, 46, 10.6, Math.PI / 2 - 0.08, {}); PR.rubble(b, 33, 18.5, 0.9, { h: 0.7 });
+        PR.wreckCar(b, -44, 2.8, 0.2, {}); PR.rubble(b, -33.5, 3.9, 0.9, { h: 0.7 }); PR.rubble(b, -52, -12.5, 1.0, { h: 0.75 });
+      });
     },
     after: (L, S) => { L.wheel = PR.waterWheel(1.95, 0.9); L.wheel.position.set(2.2, 1.3, -15.5); S.add(L.wheel);
       L.tank = PR.tank(); L.tank.visible = false; S.add(L.tank);
