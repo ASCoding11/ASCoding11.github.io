@@ -113,6 +113,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.52', title: 'Sudoku: Ninefold has a new name and a new look, and clearer puzzle covers', kind: 'feature',
+     cover: 'New name, new look', tags: ['Sudoku', 'Daily Puzzles'], items: [
+      'Ninefold is now called Sudoku. Your streak, stats and games in progress are all still here.',
+      'A cleaner board in the site\'s colours, light or dark to match your device, and blue for winter.',
+      'Pause the clock, see how many of each number are left, and watch rows, columns and boxes light up as you finish them.',
+      'Fixed: on a computer, most of the Sudoku board was pushed off the left of the screen.',
+      'New covers for Hunch, Nearword, Hotspot, Yardstick, Deepword, Trivium, Mainstream and Thereabouts show what each game is at a glance, and they load faster.']},
     {date: '2026-12-10', version: '2.51.1', title: 'The Back Room: games closer to the top', kind: 'fix',
      cover: 'Games up top', tags: ['Back Room'], items: [
       'On a computer, Hot right now, Playing now, Party and Online sit in a column beside the games, so the game tabs start right under What\'s new.',
