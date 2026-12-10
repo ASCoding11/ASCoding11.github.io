@@ -1,0 +1,5 @@
+prompt: 646 | Name something that floats
+# Hippos are too dense to float: they sink and walk along the river bed.
+
+[drop]
+hippo

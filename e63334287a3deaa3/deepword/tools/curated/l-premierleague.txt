@@ -1,0 +1,123 @@
+list: premierleague
+# Curated answers for the list "premierleague" (bank file l-premierleague.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   616 | Name a club that has played in the Premier League
+#   617 | Name a Premier League club (past or present) with a two-word name
+# A closed set: the 51 clubs that have played in the Premier League from 1992-93 to 2026-27. Checked December 2026:
+# the three promoted for 2026-27 (Coventry City, Ipswich Town, Hull City) had all been in it before, so the count
+# is still 51 and there is nothing to add but spellings.
+# Then: node tools/curate.js check premierleague
+
+[said]
+# Most said first: the big six, the rest of this season's clubs, then the ones that left recently.
+manchester united
+liverpool
+arsenal
+--- 3
+manchester city
+chelsea
+tottenham hotspur
+newcastle united
+aston villa
+everton
+west ham united
+--- 10
+leicester city
+leeds united
+crystal palace
+brighton
+wolverhampton wanderers
+nottingham forest
+fulham
+southampton
+bournemouth
+brentford
+burnley
+sunderland
+norwich city
+watford
+sheffield united
+ipswich town
+coventry city
+hull city
+west bromwich albion
+stoke city
+--- 30
+# Past here an answer scores 70: clubs that were regulars a while ago.
+swansea city
+middlesbrough
+cardiff city
+bolton wanderers
+queens park rangers
+portsmouth
+derby county
+birmingham city
+huddersfield town
+wigan athletic
+sheffield wednesday
+
+[lure]
+# The "nobody will say this" picks that lots of people say: the 1995 champions and the 2023-24 fairy tale.
+blackburn rovers
+luton town
+
+[gem]
+# One or two seasons, long ago: Swindon 1993-94, Oldham 1992-94, Barnsley 1997-98, and the old Wimbledon FC.
+swindon town
+oldham athletic
+barnsley
+wimbledon
+
+[deep]
+
+[add]
+# ---- spellings only
+manchester city|manchester c|man c|citizens|cityzens
+manchester united|manchester u|man utd fc|man united fc
+tottenham hotspur|tottenham hotspur fc|the spurs|lilywhites
+newcastle united|newcastle united fc|the toon|the magpies|newcastle u
+west ham united|irons|the hammers|west ham united fc
+aston villa|villans|aston villa fc
+everton|efc|the toffees
+chelsea|blues|the blues
+brighton|brighton & hove albion|bhafc|brighton hove albion|brighton and hove albion fc
+bournemouth|bournemouth afc|the cherries
+wolverhampton wanderers|wwfc|wolverhampton wanderers fc|wolves fc
+leicester city|leicester city fc|the foxes
+southampton|soton|southampton fc|the saints
+sunderland|black cats|safc|sunderland afc
+burnley|clarets|burnley fc
+brentford|brentford fc|the bees
+crystal palace|eagles|crystal palace fc
+fulham|cottagers|ffc
+leeds united|leeds utd|the whites|leeds united fc
+nottingham forest|nottm forest|nottingham|tricky trees|nottingham forest fc
+birmingham city|bcfc|brum|birmingham city fc
+blackburn rovers|rovers|brfc|blackburn rovers fc
+bolton wanderers|bwfc|trotters
+cardiff city|bluebirds|cardiff city fc
+coventry city|sky blues|ccfc|coventry city fc
+derby county|rams|dcfc
+hull city|hull city afc|tigers|hull tigers
+ipswich town|tractor boys|itfc|ipswich town fc
+luton town|hatters|ltfc
+middlesbrough|middlesbrough fc|mfc|the boro
+norwich city|ncfc|norwich city fc|the canaries
+portsmouth|portsmouth fc|pfc
+queens park rangers|queens park rangers fc|queen's park rangers|q p r
+reading|reading fc|royals
+sheffield united|sheff utd|sheff united|sufc|sheffield u|the blades
+sheffield wednesday|sheff wed|sheff wednesday|owls|swfc|sheffield w
+stoke city|potters|scfc|stoke city fc
+swansea city|swans|swansea city afc|jacks
+watford|hornets|watford fc
+west bromwich albion|baggies|west bromwich albion fc|w b a
+barnsley|tykes|barnsley fc
+blackpool|seasiders|tangerines|blackpool fc
+bradford city|bantams|bradford city afc
+charlton athletic|addicks|cafc
+huddersfield town|terriers|htafc
+oldham athletic|oldham athletic afc
+swindon town|robins|stfc
+wigan athletic|wafc|latics
+wimbledon|the dons|dons|crazy gang

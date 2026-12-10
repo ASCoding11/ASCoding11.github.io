@@ -2,29 +2,665 @@ list: soccerterms
 # Curated answers for the list "soccerterms" (bank file l-soccerterms.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   293 | Name a soccer word
-# One answer per line, in any spelling the list accepts (node tools/curate.js show soccerterms prints them).
+# An open-ended list: anything said on, around or about a soccer pitch (positions, kicks, rules, the field, the kit,
+# tactics, tricks, competitions, fan words, slang). No player or club names: those are not "words".
 # Then: node tools/curate.js check soccerterms
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: the goal, the ball, the kick, then the rules everybody knows.
+goal
+ball
+kick
+--- 3
+goalkeeper
+penalty
+offside
+foul
+pass
+corner kick
+red card
+--- 10
+yellow card
+referee
+striker
+free kick
+header
+pitch
+defender
+midfielder
+forward
+dribble
+net
+score
+shot
+tackle
+cleats
+hat trick
+world cup
+throw in
+handball
+assist
+--- 30
+# Past here an answer scores 70: words every player knows, but few say first.
+save
+goal kick
+kickoff
+team
+coach
+halftime
+penalty shootout
+slide tackle
+winger
+captain
+substitute
+own goal
+cross
+volley
+var
+extra time
+stoppage time
+shin guards
+jersey
+crossbar
+post
+penalty box
+wall
+linesman
+dive
+center back
+fullback
+champions league
+premier league
+mls
+la liga
+league
+cup
+whistle
+match
+football
+win
+draw
+bench
+fans
+stadium
+keepy uppy
+counterattack
+formation
+clean sheet
+relegation
+transfer
+ballon dor
+golden boot
+derby
+friendly
+equalizer
+defense
+attack
+possession
+tournament
+injury
+player
+manager
+chip
+brace
+final
+fifa
+trophy
+kit
+socks
+gloves
+first touch
+euros
+training
+bundesliga
+serie a
+promotion
+loan
+six yard box
+through ball
+pressing
+step over
+# Plain words that are common enough not to be deep.
+club
+season
+shorts
+grass
+loss
+points
+teammate
+opponent
+national team
+scoreboard
+medal
+stands
+touchline
+goal line
+halfway line
+penalty spot
+center circle
+corner flag
+block
+clearance
+interception
+long ball
+back pass
+set piece
+advantage
+suspension
+second half
+first half
+full time
+champions
+comeback
+upset
+lineup
+academy
+tryout
+warm up
+drills
+cones
+home
+away
+semifinal
+quarterfinal
+group stage
+knockout
+qualifier
+playoff
+fixture
+table
+fa cup
+copa america
+europa league
+celebration
+chant
+flag
+futsal
+five a side
+indoor soccer
+marking
+rules
+miss
+punt
+feint
+open goal
+rebound
+run
+space
+tactics
+scout
+mascot
+locker room
+dugout
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+nutmeg
+bicycle kick
+rabona
+tiki taka
+park the bus
+golazo
+false nine
+top bins
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and a small joy to think of.
+panenka
+olimpico
+catenaccio
+trivela
+vanishing spray
+magic sponge
+sweeper keeper
+cruyff turn
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# ---- more spellings for answers the list already has
+goal|goals|gol|goaaal|gooal|goooal
+penalty|pen|pk|spot kick|penalty kicks|penalties
+corner kick|corners|corner kicks
+free kick|freekick|free kicks|direct free kick
+offside|offsides|off side|offside rule|off sides
+yellow card|yellow|booking|booked|caution|cautioned|card|cards
+red card|red|sending off|sent off|straight red|dismissal|ejection|marching orders
+goalkeeper|goal keeper|goaltender|gk|netminder|shot stopper|goal tender|the keeper
+striker|centre forward|center forward|number nine|number 9|no 9|strikers
+hat trick|hattrick|hat tricks|perfect hat trick
+world cup|fifa world cup|the world cup|mens world cup
+defender|defenders|back
+midfielder|midfield|mid|midfielders|midfield player
+forward|forwards|attacker|attackers
+winger|wing|left wing|right wing|left winger|right winger|wide man|wingers|wide player
+header|heading|headed goal|glancing header|bullet header|head the ball
+assist|assists|set up
+tackle|tackling|tackles|standing tackle
+slide tackle|sliding tackle|slide|slider|sliding challenge
+foul|fouls|fouling|infraction|violation
+throw in|throwin|throw ins|throw
+goal kick|goal kicks
+kickoff|kick off|kick offs
+bicycle kick|overhead kick|bicycle|overhead|bike|chilena
+nutmeg|megs|meg|nutmegged|panna|nutmegs
+penalty shootout|penalty shoot out|shoot out|penalty kicks shootout
+referee|official|the ref|refs|referees|match official
+handball|hand ball|hands|handling
+dribble|dribbling|take on|taking on|dribbles
+pass|passing|short pass|passes
+cross|crossing|whipped cross|crosses|cross the ball
+volley|volleys|volleyed
+chip|lob|chipped shot|dink|lobbed|chip shot
+stoppage time|stoppage|additional time|fergie time|time added on
+extra time|overtime|aet
+var|video assistant referee|video ref|video review|v a r
+linesman|lineswoman|assistant ref|linesmen
+clean sheet|shutout|shut out|clean sheets
+own goal|og|own goals
+equalizer|equaliser|leveller|leveler|equalising goal|equalizing goal
+dive|diving|flop|flopping|simulation|play acting|playacting
+substitute|subs|substitution|substitutes|substitutions|sub in|substituted
+captain|skipper|captains
+pitch|field|soccer field|football pitch|football field|the pitch|playing field
+penalty box|18 yard box|eighteen yard box|the area|the box|18|eighteen
+crossbar|bar|cross bar|the bar
+post|goalpost|goal post|goalposts|upright|uprights|the post
+net|netting|goal net|back of the net|onion bag|nets
+wall|free kick wall|defensive wall|the wall
+center back|centre back|centre half|center half|central defender|cb|stopper|centerback
+fullback|full back|left back|right back|fullbacks
+counterattack|counter|counter attack|fast break|on the break|counter attacking
+golden boot|golden shoe
+ballon dor|ballon d or|ballon d'or|ballon door
+relegation|relegated|the drop|relegation zone|going down
+champions league|ucl|uefa champions league|european cup
+premier league|epl|the prem|prem|english premier league
+keepy uppy|keepie uppie|kick ups|kickups|keepy uppies|keep ups|juggle|keepy ups|keepie uppies|ball juggling
+brace|a brace
+bench|the bench|subs bench
+armband|captains armband|captain's armband
+six yard box|goal area|6 yard box|goal box|six yard area
+formation|shape|system
+4 4 2|442|four four two
+sweeper|libero
+wingback|wing back|wingbacks
+false nine|false 9
+number ten|number 10|no 10|the ten|ten
+through ball|through pass|thru ball|killer pass
+one two|give and go|wall pass|1 2|give n go
+pressing|high press|pressure
+tiki taka|tikitaka|tiqui taca
+park the bus|parking the bus|parked the bus|bus
+golden goal|sudden death
+derby|local derby|rivalry|rival|rivals
+transfer|transfer window|transfer fee|signing|transfer market|transfers
+loan|on loan|loan deal
+friendly|friendlies|exhibition|international friendly
+league|division|the league
+cup|cup competition|knockout cup
+la liga|laliga
+mls|major league soccer
+rabona|rabona kick
+scorpion kick|scorpion
+panenka|panenka penalty
+step over|stepover|step overs|stepovers|scissors
+elastico|flip flap|elástico
+rainbow flick|rainbow|rainbow kick
+cruyff turn|cruyff|cruijff turn
+top bins|top corner|upper 90|upper ninety|top bin|postage stamp|top shelf|upper v
+screamer|worldie|wonder goal|thunderbolt|rocket|wondergoal
+tap in|tap ins|tapin
+# ---- the game and the people
+Ball|soccer ball|match ball|the ball
+Kick|kicking|kicks|kick the ball
+Football|soccer|futbol|the beautiful game|footy|association football|calcio|fútbol|footie|beautiful game
+Team|side|teams|squad|roster
+Player|footballer|soccer player|players
+Teammate|teammates|team mate
+Opponent|opposition|the other team
+Coach|head coach|coaches|coaching
+Manager|gaffer|boss|the gaffer
+Assistant coach|assistant manager|number two
+Physio|physiotherapist|team doctor|trainer
+Kit man|equipment manager|kitman
+Scout|scouting|scouts
+Agent|super agent
+Ball boy|ball girl|ball kid|ballboy|ball boys
+Mascot|mascots
+Fans|supporters|fan|crowd|spectators|supporter
+Ultras|ultra
+Hooligan|hooligans|hooliganism
+Fourth official|4th official
+Goal line technology|goal-line technology|hawk eye|glt|goalline technology
+Club|football club|fc|soccer club|clubs
+National team|international team|country|national side
+Academy|youth academy|youth team|youth system
+Wonderkid|wonder kid|prodigy|starlet
+Galactico|galacticos|galáctico
+Benchwarmer|bench warmer
+Ball hog|ballhog
+Cherry picker|goal hanger|goal hanging|cherry picking
+Lineup|line up|starting eleven|starting xi|first eleven|starting lineup|starter|starters|team sheet
+Reserves|reserve|reserve team|b team
+Vice captain|vice-captain
+Super sub|supersub|impact sub
+# ---- positions
+Defensive midfielder|holding midfielder|cdm|anchor|number six|holding mid|defensive mid|number 6|anchor man
+Attacking midfielder|cam|attacking mid
+Central midfielder|centre midfielder|center mid|cm|centre mid|center midfielder
+Box to box|box to box midfielder|box-to-box
+Target man|target forward
+Poacher|goal poacher|fox in the box
+Second striker|support striker|shadow striker|seconda punta
+Inverted winger|inside forward
+Inverted fullback|inverted full back
+Sweeper keeper|sweeper-keeper
+Regista
+Trequartista
+Raumdeuter|space interpreter
+Mezzala
+Utility player|utility man
+Playmaker|play maker
+# ---- the field
+Halfway line|half way line|midfield line|center line|centre line
+Center circle|centre circle
+Center spot|centre spot|kickoff spot
+Penalty spot|the spot|penalty mark
+Penalty arc|the d|arc|the arc
+Touchline|sideline|touch line|side line|sidelines
+Goal line|byline|by line|end line|goalline|bye line
+Corner flag|corner post|corner flags
+Corner arc|corner quadrant
+Woodwork|the woodwork|frame of the goal|hit the woodwork|hit the post|off the post|off the crossbar
+Near post|front post
+Far post|back post
+Bottom corner|bottom bins
+Technical area|coaching box
+Dugout|dug out|dugouts
+Tunnel|the tunnel|players tunnel
+Locker room|dressing room|changing room
+Stadium|ground|arena|stadiums
+Stands|terraces|terrace|the stands|bleachers
+Grass|turf|artificial turf|astroturf|astro
+Final third|attacking third
+Defensive third
+Half|own half|opposition half
+Flank|flanks
+Channel|channels|half space|half spaces
+The hole|in the hole
+Goalmouth|goal mouth|goalmouth scramble|scramble
+# ---- kit and gear
+Cleats|boots|football boots|soccer cleats|soccer shoes|soccer boots|cleat
+Studs|stud|blades
+Shin guards|shin pads|shinguards|shinpads|shin guard|shin pad|shinnies
+Jersey|shirt|jerseys|football shirt|soccer jersey
+Kit|uniform|strip|home kit|away kit|third kit|football kit
+Shorts
+Socks|long socks|football socks|soccer socks
+Gloves|goalkeeper gloves|goalie gloves|keeper gloves
+Whistle|whistles|referees whistle
+Second yellow|two yellows|second booking
+Cones|cone
+Bib|bibs|pinnie|pinnies|training bib|vest|pinny
+Scoreboard|score board
+Trophy|silverware|trophies
+Medal|medals|winners medal
+Vanishing spray|referee spray|foam spray|free kick spray|ref spray
+Substitution board|sub board|electronic board
+Stretcher
+Magic sponge|the magic sponge
+Coin toss|coin flip|toss
+Crest|badge|club badge|club crest
+Shirt number|squad number|jersey number|number
+Scarf|scarves|football scarf
+Vuvuzela|vuvuzelas
+Flare|flares
+Tifo|tifos
+Banner|banners
+Chant|chants|chanting|song|songs|terrace chant
+Mexican wave|the wave
+Season ticket|ticket|tickets
+Flag|offside flag|linesmans flag|assistants flag|flag up
+Orange slices|oranges|half time oranges|halftime oranges
+Pump|ball pump
+# ---- passing and shooting
+Long ball|long pass|hoof|hoof ball
+Cutback|cut back|pull back
+Back pass|backpass|pass back|back pass rule
+Back heel|backheel|heel flick
+Square pass|square ball|square it
+Switch|switch of play|switching play|switch the field|switch play
+Half volley|half-volley
+Diving header
+Scissor kick|scissors kick
+Shot|shoot|shooting|strike|shots
+Shot on target|shot on goal|on target|shots on target
+Toe poke|toe punt|toe bash|toe kick
+Laces|laces shot|instep drive
+Knuckleball|knuckle ball|knuckleball shot
+Curler|curl|bend|bend it|banana kick|curve|curled shot|swerve|bending shot
+Trivela|outside of the boot|outside of the foot
+Golazo|golaso
+Feint|fake|body feint|shimmy|juke|body swerve
+Dummy|sell a dummy|dummy run
+Drag back|dragback|v pull
+Roulette|marseille turn|maradona turn|zidane turn|maradona|360
+Croqueta|la croqueta
+Shielding|shield|shield the ball
+First touch|touch|trap|trapping|control|ball control
+Chest|chest control|chest trap|chest it down
+Sombrero|sombrero flick
+Around the world|atw
+Fake shot|shot fake|pump fake|fake kick
+Cut inside|cutting inside|cut in
+Seal dribble
+No look pass|no-look pass
+Flick on|flick-on|flicked header|flick
+Knock down|knockdown
+Lay off|layoff
+Long range shot|long shot|long range|from distance|long ranger
+Solo goal|solo run
+Deflection|deflected|deflected goal
+Rebound|follow up
+Open goal|empty net|sitter
+Miss|missed|wide|off target|over the bar|skied
+Freestyle|freestyle football|freestyling
+# ---- defending and goalkeeping
+Block|blocked shot|blocks
+Interception|intercept|interceptions
+Clearance|clear|clear it|cleared
+Goal line clearance|off the line|cleared off the line
+Save|saves|diving save|stop|reflex save
+Parry|parried
+Punch|punch clear|fist
+Catch|claim|collect
+Punt|drop kick|dropkick|goalie punt
+Distribution
+Howler|blunder|goalkeeping error
+Marking|man marking|man to man|man mark|mark
+Zonal marking|zone defense|zonal
+Offside trap
+Back four|back 4|flat back four
+Back three|back 3|back five|three at the back
+High line|high defensive line
+Low block|deep block
+Defense|defence|defending|back line|backline|the defense
+# ---- set pieces and restarts
+Set piece|set pieces|set play|dead ball
+Short corner
+Inswinger|inswinging corner|in swinger
+Outswinger|outswinging corner|out swinger
+Indirect free kick|indirect
+Long throw|long throw in
+Foul throw|illegal throw
+Drop ball|dropped ball
+Restart
+Encroachment
+# ---- rules and fouls
+Advantage|play on|advantage rule|playing advantage
+Onside|on side
+Obstruction|impeding
+Dangerous play|high foot|high boot|high kick
+Tripping|trip
+Pushing|push|shove
+Holding|shirt pull|shirt pulling|pulling
+Shoulder charge|shoulder barge|shoulder to shoulder|charging
+Professional foul|tactical foul|cynical foul|dogso|last man
+Two footed tackle|two footer|studs up|two footed
+Elbow|elbowing
+Time wasting|wasting time|timewasting
+Dissent
+Unsporting behavior|unsportsmanlike conduct|unsporting behaviour
+Violent conduct
+Suspension|ban|banned|suspended
+Injury|injured|knock|hurt
+Cramp|cramps
+Laws of the game|rules|the laws|the rules
+Disallowed goal|ruled out|chalked off|disallowed
+Ghost goal|phantom goal
+Hospital pass|hospital ball
+Handbags
+Man on
+# ---- the clock
+First half
+Second half
+Halftime|half time|the break|interval
+Full time|fulltime|final whistle|ft
+Ninety minutes|90 minutes|the ninety
+Silver goal
+Away goals|away goal rule|away goals rule|away goal
+Aggregate|agg|aggregate score|on aggregate
+Leg|first leg|second leg|two legs
+Replay|cup replay
+Cooling break|water break|drinks break|hydration break
+# ---- scores and numbers
+Score|scoring|scored|scoreline
+Win|victory|winning
+Draw|tie|drawn
+Loss|defeat|lose|losing
+Nil|zero
+Goalless draw|nil nil|scoreless draw|bore draw|0 0
+Points|three points|3 points
+Goal difference|gd|goal differential
+Table|league table|standings
+Winner|winning goal|match winner|game winner|late winner
+Opener|opening goal
+Consolation goal|consolation
+Comeback|come back|turnaround|remontada
+Upset|giant killing|giant killer|cupset
+Thrashing|rout|hammering|blowout|drubbing
+Possession|ball possession|keep ball
+Expected goals|xg
+Cap|caps|international cap
+Appearance|appearances|apps
+Debut|debuts
+Man of the match|motm|player of the match|mvp
+Top scorer|leading scorer|top goalscorer
+Golden glove
+Golden ball
+Puskas award|puskás award|puskas
+Treble|the treble
+Double|the double
+Champions|champion|title|league title|champs
+Unbeaten|unbeaten run|undefeated|invincibles
+Six pointer|six-pointer
+Celebration|goal celebration|knee slide|celly
+Siuuu|siu|siuu|sui|suii|siuuuu
+Ole|olé|ole ole ole
+# ---- competitions and their parts
+Euros|european championship|euro|the euros|uefa euro
+Copa america|copa américa
+Fa cup|the fa cup
+Europa league|uefa cup
+Conference league|europa conference league
+Ligue 1|ligue un|ligue one
+Club world cup
+Gold cup|concacaf gold cup
+Africa cup of nations|afcon|african cup of nations
+Asian cup
+Nations league
+Community shield|charity shield
+League cup|carabao cup|efl cup
+Copa del rey
+Copa libertadores|libertadores
+Super cup|supercup
+Womens world cup|women's world cup
+Nwsl
+Championship|efl championship|the championship
+Eredivisie
+Liga mx
+Us open cup|open cup
+Fifa
+Uefa
+Concacaf
+Conmebol
+Football association|fa|the fa
+Group stage|group stages|groups|group
+Group of death
+Knockout|knockout stage|knockout round|knockouts|knockout rounds
+Round of 16|last 16|round of sixteen
+Quarterfinal|quarter final|quarterfinals|quarters|quarter finals
+Semifinal|semi final|semis|semifinals|semi finals|semi
+Final|the final|cup final|finals
+Qualifier|qualifiers|qualifying|qualification|world cup qualifier
+Playoff|playoffs|play off|play offs
+Tournament|tourney|tournaments
+Season|seasons
+Preseason|pre season|preseason tour
+Fixture|fixtures|fixture list|schedule
+Match|game|the match|soccer game|matches|soccer match
+Matchday|match day|game day|gameweek
+El clasico|clasico|el clásico|the clasico
+International break|international duty
+Scrimmage|practice match|training match
+Training|practice|training session
+Drills|drill
+Rondo|piggy in the middle|monkey in the middle
+Warm up|warmup
+Tryout|trials|trial|tryouts
+Home|home game|home team|home advantage
+Away|away game|away team|away day|away fans
+Deadline day|transfer deadline day
+Free agent|free transfer|bosman
+Contract|release clause|buyout clause
+Financial fair play|ffp
+Pitch invasion|pitch invader
+Anthem|national anthem|anthems
+# ---- tactics
+4 3 3|433|four three three
+4 2 3 1|4231
+3 5 2|352
+5 3 2|532
+Diamond|midfield diamond|diamond midfield
+Gegenpressing|gegenpress|counter press|counterpressing|counter pressing
+Breakaway|break away|clean through
+One on one|1v1|1 on 1|one v one
+Catenaccio
+Total football|totaalvoetbal
+Route one|route 1|kick and rush|kick and run
+Overlap|overlapping run|overlapping|underlap
+Run|off the ball run|making a run|off the ball
+Build up|build up play|playing out from the back|play out from the back
+Hold up play|hold up
+Width
+Overload
+Transition
+Space
+Triangle|triangles|passing triangle
+Attack|attacking|offense|offence
+Tactics|tactic|game plan|strategy
+Team talk|pep talk|half time talk
+Ten men|down to ten|10 men|man advantage
+Weak foot|weaker foot|left foot|right foot|two footed player
+# ---- other kinds of soccer
+Five a side|5 a side|fives|small sided|7 a side|seven a side
+Futsal
+Indoor soccer|indoor football
+Beach soccer|beach football
+Street soccer|street football
+Kickabout|kick about|pickup|pickup game|pick up game
+Sunday league|pub league
+Grassroots|grass roots
+Jumpers for goalposts
+Olimpico|olympic goal|gol olimpico|olympico

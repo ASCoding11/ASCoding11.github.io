@@ -1,22 +1,64 @@
 prompt: 53 | Name a country with five letters in its name
-# List "countries", filter ^.....$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "countries", filter ^.....$ (exactly five characters). The 25 UN members with a five-letter English name are
+# all here (China, Japan, India, Italy, Spain, Egypt, Kenya, Chile, Ghana, Malta, Nepal, Qatar, Yemen, Syria,
+# Libya, Sudan, Niger, Congo, Gabon, Benin, Haiti, Samoa, Tonga, Nauru, Palau), with Wales and Aruba, and the
+# five-letter names people really use: Korea and Burma.
+# Nauru: the country took the name Naoero in 2026, which has six letters. "Nauru" is still what everybody calls
+# it, so it is still taken here, but it is kept out of the gems.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# People count on their fingers through the countries they think of first.
+china
+japan
+india
+--- 3
+italy
+spain
+egypt
+chile
+kenya
+korea
+ghana
+--- 10
+haiti
+wales
+nepal
+qatar
+syria
+congo
+sudan
+libya
+yemen
+malta
+niger
+samoa
+burma
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Nothing to write: Nauru and Aruba are deep because no said line names them.
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Benin beside Nigeria, Gabon on the equator, and two Pacific island countries.
+gabon
+benin
+tonga
+palau
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Let through only by a spelling that is not a five-letter name of the country: "u s a" and "u a e" typed with
+# spaces, the short forms "saudi", "czech", "papua", "timor" and "spore", the slang "naija", the misspelling
+# "butan" and Morocco's French name "maroc".
+united states
+united arab emirates
+saudi arabia
+czech republic
+papua new guinea
+east timor
+singapore
+nigeria
+bhutan
+morocco

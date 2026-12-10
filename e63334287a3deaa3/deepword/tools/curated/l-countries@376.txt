@@ -1,22 +1,45 @@
 prompt: 376 | Name a country that starts with C or D
-# List "countries", filter ^[cd]. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "countries", filter ^[cd]. All 20 countries whose English name starts with C or D are here, checked one by
+# one (the smaller Congo comes in as Congo-Brazzaville), with Curacao and the Cook Islands from the data, and Cote d'Ivoire, the name the Ivory Coast uses for itself
+# in every language.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+canada
+china
+cuba
+--- 3
+denmark
+colombia
+chile
+costa rica
+dominican republic
+croatia
+czech republic
+--- 10
+congo
+cambodia
+cameroon
+chad
+cyprus
+cote d'ivoire
+# Sri Lanka's name until 1972. Named here so that it is shown as Ceylon (the first spelling of Sri Lanka that
+# starts with C or D is its long formal name, which would be shown instead).
+ceylon
 
 [lure]
+# Djibouti is the list's own lure: the "clever" D pays 30 here.
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Nothing to write: Curacao and the Cook Islands are deep because no said line names them.
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Three African countries a class does not reach (islands in the Indian Ocean, islands in the Atlantic, and the
+# one in the very middle), and the Caribbean island that is not the Dominican Republic.
+comoros
+cape verde
+central african republic
+dominica
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

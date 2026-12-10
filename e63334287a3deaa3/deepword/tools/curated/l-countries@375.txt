@@ -1,22 +1,53 @@
 prompt: 375 | Name a country that starts with A or B
-# List "countries", filter ^[ab]. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "countries", filter ^[ab]. All 28 countries whose English name starts with A or B are here, checked one by
+# one, with Aruba, and the everyday names America, Britain and Burma.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# The big A and B names; "America" is what a class says for the United States.
+australia
+brazil
+argentina
+--- 3
+america
+austria
+belgium
+afghanistan
+bahamas
+bolivia
+britain
+--- 10
+bangladesh
+bulgaria
+albania
+algeria
+armenia
+barbados
+angola
+belarus
+bosnia and herzegovina
+azerbaijan
+botswana
+bahrain
+belize
+burma
 
 [lure]
+# Bhutan and Burkina Faso are the list's own lures: the two "clever" B countries pay 30 here.
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Nothing to write: Aruba is deep because no said line names it.
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Two small African countries, the sultanate on Borneo, the mountain state between France and
+# Spain, and a two-island country in the Caribbean.
+benin
+burundi
+brunei
+andorra
+antigua and barbuda
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Let through only by "arab emirates", which is the United Arab Emirates with its first word missing.
+united arab emirates

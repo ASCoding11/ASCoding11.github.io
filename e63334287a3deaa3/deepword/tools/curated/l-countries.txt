@@ -1,7 +1,7 @@
 list: countries
 # Curated answers for the list "countries" (bank file l-countries.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
-#   4 | Name a country that borders the Pacific   (filter ^(canada|mexico|china|japan|australia|russia|chile|peru|colombia|ecuador|panama|costa rica|nicaragua|honduras|el salvador|guatemala|new zealand|indonesia|philippines|vietnam|thailand|malaysia|south korea|north korea|taiwan|papua new guinea|fiji|samoa|tonga|vanuatu|solomon islands|kiribati|tuvalu|nauru|palau|micronesia|marshall islands|cambodia|brunei|east timor|singapore|united states)$)
+# top of tools/curate.js. Prompts that use the list (every one has a filter, and its own prompt file):
+#   4 | Name a country that borders the Pacific   (a hand-written list of names)
 #   51 | Name a country that starts with S   (filter ^s)
 #   52 | Name a country that ends in "ia"   (filter ia$)
 #   53 | Name a country with five letters in its name   (filter ^.....$)
@@ -14,29 +14,761 @@ list: countries
 #   381 | Name a country with two or more words in its name   (filter [a-z] [a-z])
 #   382 | Name a country with a J, Q, X or Z in its name   (filter j|q|x|z)
 #   383 | Name a country with a really long name   (filter ^.{11})
-# One answer per line, in any spelling the list accepts (node tools/curate.js show countries prints them).
+#
+# WHAT COUNTS AS A COUNTRY HERE (checked December 2026). The 193 members of the United Nations, the Vatican,
+# Kosovo, Taiwan and Palestine (a UN observer that most of the world recognises). From the data, and kept because
+# the game's other country lists take them too: Aruba, Curacao and Sint Maarten (countries inside the Kingdom of
+# the Netherlands), the Cook Islands and Niue (self-governing, with New Zealand), and Somaliland and Northern
+# Cyprus, which run themselves but are recognised by one state each (Israel since December 2025, and Turkey) and
+# are shown as "self-declared". Added: Scotland, Wales and Northern Ireland, the other three countries of the
+# United Kingdom (England is already read as the United Kingdom by the hand-written list). No new country joined
+# the UN between 2011 and now. Nauru renamed itself Naoero in 2026: both names are taken, see [show].
+#
+# WHY THE SPELLINGS MATTER MORE THAN USUAL. A filter is tried on every spelling, so each spelling is also a
+# decision about twelve letter questions: "Burma" makes Myanmar an answer to "starts with A or B". The rule kept
+# here: a name counts when it is a real name of the country - its everyday English name (America, Britain,
+# Holland, Bosnia, Korea), its formal name (Russian Federation, State of Qatar), a name the independent country
+# used to have (Burma, Persia, Siam, Ceylon, Zaire, Swaziland, Upper Volta, Dahomey) or its well-known name in its
+# own language (Deutschland, Espana, Nippon, Polska). Codes (CAN, HON), nicknames (Down Under, Lion City), colony
+# names (Dutch Guiana, Ellice Islands), names in a third language (Dania, Giordania), made-up formal names
+# ("State of Japan") and long formal names in a language nobody would type (Suomen tasavalta, Kongeriget Danmark)
+# came with the data and are dropped below. Each one let a country through a letter question it does not belong
+# to, or stood in front of the real name: a country that passes a filter under another spelling is SHOWN under the
+# first spelling that passes, so "Ceylan" would be shown to the player who typed "Ceylon", and "Rep. Egypt" to the
+# one who typed "Arab Republic of Egypt". A misspelling is kept only when it has the same first letter, last
+# letters, special letters and length class as the real name. What is left over (a hand-written short form such
+# as "saudi" or "butan" that passes one filter wrongly) is taken out by that prompt's own [drop].
+#
+# HOW THE SCORES WORK HERE. [said] is everyone a class of 100 would bring up for "name a country", in order. A
+# country that no line names is deep (90) wherever it fits: 42 small or far-away countries, and seven of the eight
+# answers the data brought (Palestine is on the said list). Each prompt file then has its own order, because "ends in N" does not bring the same names to mind
+# as "borders the Pacific", and its own gems: a famous country can be a rare answer to one question (Honduras on
+# the Pacific, Luxembourg for the letter X).
 # Then: node tools/curate.js check countries
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The class's own continent first.
+united states
+canada
+mexico
+--- 3
+# The countries of school, the news, films and football.
+china
+france
+japan
+germany
+united kingdom
+italy
+russia
+--- 10
+spain
+brazil
+india
+australia
+egypt
+ireland
+greece
+south korea
+argentina
+north korea
+ukraine
+portugal
+sweden
+switzerland
+netherlands
+south africa
+norway
+poland
+israel
+turkey
+--- 30
+# Past here a country scores 70 unless a prompt file places it: known to everyone, said by few.
+new zealand
+jamaica
+cuba
+colombia
+iran
+iraq
+saudi arabia
+thailand
+vietnam
+philippines
+peru
+chile
+afghanistan
+pakistan
+scotland
+indonesia
+nigeria
+kenya
+denmark
+finland
+iceland
+belgium
+austria
+venezuela
+morocco
+singapore
+taiwan
+madagascar
+dominican republic
+haiti
+costa rica
+panama
+ghana
+ethiopia
+bahamas
+guatemala
+el salvador
+honduras
+ecuador
+bolivia
+uruguay
+paraguay
+nicaragua
+palestine
+syria
+qatar
+united arab emirates
+hungary
+czech republic
+romania
+croatia
+malaysia
+nepal
+bangladesh
+wales
+sri lanka
+mongolia
+kazakhstan
+congo
+somalia
+sudan
+zimbabwe
+uganda
+libya
+algeria
+tanzania
+lebanon
+jordan
+kuwait
+yemen
+cambodia
+serbia
+bulgaria
+vatican city
+monaco
+luxembourg
+fiji
+chad
+georgia
+armenia
+albania
+bosnia and herzegovina
+belarus
+lithuania
+latvia
+estonia
+slovakia
+slovenia
+malta
+cyprus
+tunisia
+senegal
+cameroon
+ivory coast
+angola
+zambia
+mozambique
+rwanda
+mali
+niger
+namibia
+botswana
+laos
+myanmar
+uzbekistan
+azerbaijan
+oman
+bahrain
+maldives
+north macedonia
+montenegro
+kosovo
+moldova
+northern ireland
+papua new guinea
+samoa
+barbados
+trinidad and tobago
+sierra leone
+south sudan
+mauritius
+seychelles
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "nobody will think of this one" countries that every class thinks of: the long German name, the mountain
+# kingdom, the two names that are fun to say, the one that is hard to spell, and the tiny island state from the
+# trivia quiz. They pay 30 wherever they fit.
+liechtenstein
+bhutan
+djibouti
+burkina faso
+kyrgyzstan
+tuvalu
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Used only if a prompt ever loses its own gems: small, real, and nameable by a keen player.
+comoros
+sao tome and principe
+kiribati
+palau
+vanuatu
+eswatini
+east timor
+cape verde
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to write: the deep countries have weight 1 or 2 in prompts.js, so they are deep because no said line
+# names them. They are, by region: Benin, Burundi, Cape Verde, the Central African Republic, Comoros, the Republic
+# of the Congo, Equatorial Guinea, Eritrea, Eswatini, Gabon, Gambia, Guinea, Guinea-Bissau, Lesotho, Liberia,
+# Malawi, Mauritania, Sao Tome and Principe, Togo - Antigua and Barbuda, Belize, Dominica, Grenada, Guyana, Saint
+# Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Suriname - Kiribati, the Marshall Islands,
+# Micronesia, Nauru, Palau, the Solomon Islands, Tonga, Vanuatu - Brunei, East Timor, Tajikistan, Turkmenistan -
+# Andorra, San Marino. A prompt file's [said] brings one back up where it is an ordinary answer (Tonga on the
+# Pacific, Belize under B).
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- three countries the list was missing (the other three of the United Kingdom)
+Scotland|scottland|scotand|scotlend
+Wales|cymru
+Northern Ireland|n ireland|north ireland|northern irland
+# ---- names a country goes by: everyday names, former names, and its own name for itself
+united states|u s|united state|unites states|united sates|amarica
+united kingdom|united kingdom of great britain and northern ireland|untied kingdom|brittain|britan|great britan|englad|enland
+japan|nippon|nihon|jappan
+india|bharat|inida
+germany|deutschland|germeny|germay|gemany
+italy|italia|itlay|itally
+spain|espana|spian
+russia|rossiya
+netherlands|nederland|netherlans|nehterlands|netherlads|holand
+sweden|sverige|swedan
+norway|norge|norwey
+switzerland|schweiz|suisse|switzerlend|swtizerland|switserland
+greece|hellas|greese
+poland|polska|polland
+austria|osterreich|oesterreich|austira|autria
+belgium|belgie|belgique|belgim|beligum
+finland|suomi|finnland|findland
+croatia|hrvatska|crotia|croasia
+hungary|hungery|hungray
+serbia|srbija|servia|sirbia
+estonia|eesti|esthonia|estoina
+lithuania|lietuva|lithunia|lithuainia
+albania|shqiperia|albainia
+armenia|hayastan|armania
+kosovo|kosova|kossovo
+new zealand|aotearoa|new zealnd|new zeeland|newzeland|new zealend
+iran|persia
+thailand|siam|thialand|thailland
+sri lanka|ceylon|sri lanca|shri lanka|sri lanaka
+ethiopia|abyssinia|etheopia|ethiopea
+congo|zaire|d r c|dr of congo|congo dr|kongo
+benin|dahomey|bennin
+burkina faso|upper volta|burkina fasso|burkino faso|burkina fasu|bourkina faso
+philippines|pilipinas|philippine|phillipine|philipenes
+czech republic|czech rep|czeckia|chech republic|check republic
+north macedonia|n macedonia|macadonia|masedonia|north macadonia|northern macedonia
+bosnia and herzegovina|bih|bosnia and herzegovnia|bosnia and herzagovina|bosnia herzogovina|bosna i hercegovina
+dominican republic|dr|dominican republik|dominican repulic|domincan republic
+republic of the congo|rep of congo|congo rep|congo brazaville
+south korea|rok|soth korea|south koera|korea south
+north korea|north koera|korea north|nort korea
+comoros|comores|comoro|comoro islands|comorros|komoros
+trinidad and tobago|tobago|t and t|trinidad and tabago|trinadad and tobago|trinidad and tobego
+antigua and barbuda|barbuda|antigua and barbudda|antigua and babuda|anitgua and barbuda
+saint vincent and the grenadines|st vincent and grenadines|saint vincent and grenadines|svg|st vincent grenadines|saint vincent and the grenadins
+saint kitts and nevis|st kitts nevis|saint kits and nevis|st kits and nevis|st kits
+marshall islands|marshal islands|marshalls|marshell islands|rmi
+central african republic|central african rep|central africa republic|central african repulic
+palestine|palastine|palistine|palestinian territories|palestinian territory
+cook islands|cook island|cook isles
+sint maarten|st maarten|saint maarten|sint marten|st marten|sint maartin
+northern cyprus|north cyprus|trnc|n cyprus
+niue|nieu
+# ---- slips of the pen. Every one has the same first letter, ending and special letters as the real name, so it
+# ---- cannot slip a country into a letter question it does not fit. (The game guesses its way to a well-known
+# ---- answer, never to a deep one, so the small countries need theirs written out.)
+canada|cananda|kanada
+mexico|mexcio|mejico
+france|frnace|farnce
+brazil|brazill|barzil
+australia|austrialia|austraila|australlia
+egypt|egipt|eygypt
+argentina|argintina|argentena|agentina
+south africa|south afrika|south afica|suid afrika
+nigeria|nigiria|nigera
+turkey|turkie
+portugal|portugul|portgual|protugal
+ireland|irland|ierland|irealnd
+vietnam|socialist republic of vietnam|veitnam|viatnam
+indonesia|indoneisa|indonesa
+pakistan|islamic republic of pakistan|pakisthan|pakastan|packistan
+saudi arabia|saudi arbia|suadi arabia
+iraq|irak
+israel|isrial|israil
+ukraine|ukriane|ukrane|ucraine
+denmark|denmarc|demark
+iceland|icland|iseland
+chile|chille|chilie
+colombia|columbia|colomiba|collumbia
+venezuela|venezula|venuzuela|venezuella|venesuela
+jamaica|jamaca|jamica|jamaika
+morocco|maroco|morraco
+ghana|republic of ghana|gahna|ganha|gana
+singapore|singapor|singapour|singapure|singapoor
+malaysia|maylasia|malayasia
+afghanistan|afgahnistan|afghanstan|afganastan
+taiwan|tiawan|tawain|taiwain
+romania|romainia
+bulgaria|bulgeria|bulgaira|bolgaria
+slovakia|slovokia|slovacia
+slovenia|slovinia|slovania
+latvia|lativa|lattvia
+luxembourg|luxemberg|luxembourgh|luxenbourg|luxumburg
+monaco|monacco|monoco
+cyprus|ciprus|cyprius
+montenegro|montinegro|montenagro
+moldova|maldova|moldovia|moldva
+belarus|belaruss|bellarus|belorus|byelarus
+georgia|gorgia|goergia
+azerbaijan|azerbaijhan|azerbaijn|azerbeijan|azarbaijan
+kazakhstan|kazahkstan|kazakhastan|qazaqstan|kazachstan|khazakhstan
+uzbekistan|uzbeckistan|uzbekhistan|uzbakistan
+mongolia|mongola|mangolia
+nepal|napal|nepaul
+bangladesh|bangaldesh|bangledash|banglades
+myanmar|myanmer|myanamar|mynamar|burmah
+cambodia|combodia|cambodea|camboida
+laos|loas
+maldives|maldeves|maldivs|maledives
+qatar|qater|qattar
+united arab emirates|united arab emerites|united arab emirites|united arab emerates
+kuwait|kuwate|koweit
+yemen|yeman|yemon|yemmen
+jordan|jordon|jorden
+lebanon|lebonon|lebenon|lebanan
+syria|siria|syira|syrria
+tunisia|tunisa|tunisea|tunissia
+algeria|algeira|algera|algeeria
+libya|lybya
+sudan|sudaan|sudon
+somalia|somolia|somallia|somaila
+tanzania|tanzenia|tansania|tanzana
+uganda|ugunda|ugandha
+rwanda|rawanda|rwuanda|rowanda
+zimbabwe|zimbabway|zimbobwe|zimbabwei
+zambia|zambea|zamiba|zambiya
+mozambique|mozambik|mosambique|mozanbique|mozambeek
+madagascar|madagaskar|madigascar|madascar|madagasker
+angola|angloa
+namibia|nimibia|namibea|namiba
+botswana|botsuana|botswna|boswana
+cameroon|camerun|cameron|kamerun
+senegal|senagal|senigal
+ivory coast|ivory cost|ivorycoast|cote d ivore|cote de ivoire|cote divore
+ecuador|ecudor|ecaudor|ecuadore
+bolivia|bolvia|bolivea|boliva
+paraguay|paraguai|paragauy
+uruguay|urugay|uruguai|urguay
+panama|panema
+costa rica|cost rica|costa rika|costo rica
+nicaragua|nicuragua|nicaraugua|nicarauga|nicaragwa
+honduras|hondurus|hondoras|hunduras
+el salvador|el salvadore|el salvidor|el savador
+guatemala|guatamela|gautemala|guatemela|guatemalla
+haiti|hati|hatti|haity
+bahamas|bahammas|bahamahs
+fiji|figi
+vatican city|vatican state|vatacan city|vatican citty|vatacan
+bhutan|bhutaan|bootan|buhtan|bhuttan
+bahrain|bahrian|baharain|bahrin|bahrane
+south sudan|s sudan|south sudaan|south soudan
+gabon|gaboon|gabun
+guinea|guinee|guniea|guinnea
+sierra leone|siera leone|sierre leone|sierra leonne|sierra lione
+liberia|libera|liberea|libiria
+gambia|gambiya|gamiba|gambai
+mauritania|mauritana|maurtania|mauratania|mauritiana|moritania
+malawi|malowi|malawai|malawie|malwai
+eritrea|eritera|erytrea
+djibouti|dijbouti|djiboti|djabouti|dijibouti|djibooti
+burundi|burindi|barundi|burandi|burundy
+lesotho|lesothu|losotho|lesutu
+eswatini|kingdom of eswatini|eswatani|eswatine|eswantini
+mauritius|mauritious|maurituis|mauricius
+seychelles|seyschelles|seychells|sachelles|seychels
+cape verde|capeverde|cape verd|cape verdi
+sao tome and principe|sao tome principe|sao tome e principe|sao tome and prinicpe
+equatorial guinea|equitorial guinea|equatorial guinee|equatorial guniea|equatorial guinnea
+guinea bissau|guinea bisau|guinea bissou|guinea bisseau|guine bissau
+guyana|guyanna|guayana
+suriname|surinaam|surinamm
+belize|belieze|beleize
+barbados|barbodos|barbadoss|barbadus|barbedos
+saint lucia|saint lusia|st lusia|st luscia
+grenada|granada|grenda|greneda
+dominica|dominca|domenica|dominika
+papua new guinea|papa new guinea|papau new guinea|papua new guinee|papua new guniea
+samoa|somoa|sammoa
+vanuatu|vanatu|vanuato|vanautu|vanuatoo
+solomon islands|soloman islands|solomon ilands|salomon islands|soloman island
+kiribati|kiribas|kiribatti|kirabiti|kiribate
+tuvalu|tuvalo|tovalu|tuvulu|tavalu
+nauru|nauro|naru|nauroo
+palau|pelau|pallau
+micronesia|micronisia|micronesa|mircronesia|micronesea
+east timor|east tymor|timor lest
+brunei|burnei|brunie|bruney|brunay
+tajikistan|tajakistan|tajikastan|tadzhikistan|tajikistn
+kyrgyzstan|kyrgistan|kirgistan|kyrgizstan|kyrgyztan|kyrgyzistan|kirgyzstan
+turkmenistan|turkmanistan|turkministan|turkemenistan
+san marino|republic of san marino|san merino|san mareno
+liechtenstein|lichtenstien|liechtenstien|leichenstein|lechtenstein|liechtenstine|liktenstein
+aruba|arruba|auruba
+curacao|curasao|curaco
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# No answer is dropped. These are spellings that came with the data and are not a name of the country (see the
+# rule at the top): each one let its country through a letter question it does not belong to.
+# Codes and stray fragments.
+canada|can
+mexico|mxn|us of m
+germany|deu|brd
+denmark|tan|dania|metropolitan denmark|denmark proper
+slovenia|svn
+south africa|zaf
+honduras|hon
+grenada|grn
+vanuatu|van
+el salvador|esa
+# GUM is Guam's code, not Chad's.
+chad|gum|cha
+switzerland|swiss
+liberia|liber
+sri lanka|lanka sri
+sint maarten|nl sx|sxm
+curacao|curazao|island territory of curacao|cura ao
+aruba|island of aruba
+burundi|gouvernement du burundi
+latvia|letm vabam|letm
+# Nicknames.
+japan|land of rising sun|land of the rising sun
+australia|down under|stralia|stria
+finland|land of thousand lakes
+singapore|lion city|garden city|singapore city
+uganda|pearl of africa
+rwanda|land of a thousand hills
+lesotho|mountain kingdom
+paraguay|heart of south america
+bangladesh|land of bengal|country of bengal
+monaco|fort hercule
+# Colony names and names of something else (a kingdom of the past, a half of the country, the other government).
+australia|new hollandia|nova hollandia|new holland
+south korea|choson|silla
+ireland|southern ireland
+new zealand|dominion of new zealand
+zimbabwe|zimbabwe rhodesia|southern rhodesia
+angola|ngola
+suriname|dutch guiana
+tuvalu|ellice islands
+tonga|friendly islands
+nauru|pleasant island
+saint lucia|iyonola|hewanorra
+sudan|north sudan|as sudan|al sudan
+taiwan|free china|chinese republic|china republic of|nationalist china
+cyprus|greek cypriot state|greek administration of southern cyprus
+# Names in a third language, and old transcriptions nobody uses.
+japan|iapon|iapan
+india|al hind|tianzhu|tenjiku
+ukraine|ukrainia
+finland|finnia
+afghanistan|afghania
+montenegro|cernogoria
+belarus|white ruthenia
+myanmar|birmania
+jordan|giordania
+cambodia|kambodzha|camboya|kamboja|campuchia
+nepal|palpou|pai pou|pa lo pou|pa le pou|pa eul pou|ni po louo|ni po lo
+netherlands|nederlanden|de nederlanden
+greece|hellas greece
+mauritania|agawej|gannaar
+bahrain|mamlakat al bahrayn|dawlat al bahrain
+# Formal names the country does not have (Japan, Jordan, Lebanon and Mongolia are not "State of"; Jamaica is not a
+# commonwealth; The Gambia was an "Islamic Republic" only from 2015 to 2017).
+japan|state of japan
+jordan|state of jordan
+lebanon|state of lebanon
+mongolia|state of mongolia|mongol state
+jamaica|commonwealth of jamaica
+sweden|swedish kingdom
+malaysia|malaysia federation
+gambia|islamic republic of the gambia
+ecuador|republic of equator|republic of the equator|ecuadorian state
+dominica|island of dominica
+
+# Formal names in a language nobody would type here, old formal names, and bare abbreviations of a formal name.
+# They stood in front of the English formal name, which is the one shown now.
+mexico|mexican united states|mexican republic
+japan|nippon koku|nihon koku
+india|bharata|bharat ganarajya|hindoostan|indostan
+china|communist china|red china
+egypt|rep egypt|arab rep egypt|republic of egypt
+argentina|republica argentina
+greece|greek republic
+thailand|ratcha anachak thai|prathet thai
+philippines|philippine islands
+denmark|danish realm|danish commonwealth|realm of denmark|kongsriki danmarkar|kongeriget danmark|danmarks rige|danmarkip naalagaaffik|danmarkar riki
+finland|suomen tasavalta|republiken finland
+peru|republica del peru
+venezuela|br venezuela
+bulgaria|bulgarian republic
+monaco|principaute de monaco|principatu de munegu|principato di monaco|principality and diocese of monaco
+albania|shqiperise|republika popullore socialiste e shqiperise|republika popullore e shqiperise|peoples socialist republic of albania|peoples republic of albania
+belarus|respublika bielarus|respublika belarus
+kazakhstan|republic of qazaqstan
+tanzania|tanzania united republic of|united republic of tanganyika and zanzibar
+mozambique|republica de mocambique
+gabon|republique gabonaise
+republic of the congo|republique du congo
+burundi|republika yuburundi
+eswatini|umbuso weswatini|kingdom of swaziland
+bahamas|bahamas the
+dominica|wai tu kubuli|waitu kubuli
+fiji|republic of the fiji islands|matanitu tugalala o viti|fiji ganarajya
+tonga|tonga islands
+micronesia|federated states of micronesia fsm|fed sts of micronesia|fed sts micronesia
+andorra|principality of the valleys of andorra
+iran|islamic rep iran
+yemen|rep yemen
+niger|republic niger
+armenia|hayastani hanrapetutyun
+estonia|eesti vabariik
+latvia|latvijas republika|latvejas republika|latveja
+taiwan|chunghwa minkwo|chunghwa minkuo|taiwan roc
+algeria|dzayer|djazair
+comoros|union des comores|udzima wa komori|ouvoimoja wakomori|massiwa ya komori|juzur al qumur|juzur al qamar|al ittihad al qumuri
+brunei|negara brunei darussalam|nation of brunei the abode of peace
+morocco|al magrib|lmagrib
+botswana|lefatshe la botswana
+vatican city|status civitatis vaticanae|stato della citta del vaticano|citta del vaticano|state of vatican city
+mauritius|moris|maurice
+eritrea|ertra|iritriya
+new zealand|aotearoa new zealand
+myanmar|union of burma
+# "Ceylan" is the French spelling: with it gone the old name is shown as Ceylon.
+sri lanka|ceylan
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# The hand-written names are all lower case: a country is shown with its capitals. Nauru took the name Naoero in
+# 2026 (the UN lists it so) and both are taken, so the card says so. The two that only one other state recognises
+# are labelled for what they are, as the Africa and Europe lists do.
+united states|United States
+canada|Canada
+mexico|Mexico
+china|China
+japan|Japan
+india|India
+france|France
+germany|Germany
+italy|Italy
+spain|Spain
+united kingdom|United Kingdom
+brazil|Brazil
+australia|Australia
+russia|Russia
+egypt|Egypt
+south korea|South Korea
+argentina|Argentina
+south africa|South Africa
+nigeria|Nigeria
+kenya|Kenya
+turkey|Turkey
+greece|Greece
+portugal|Portugal
+netherlands|Netherlands
+sweden|Sweden
+norway|Norway
+switzerland|Switzerland
+ireland|Ireland
+new zealand|New Zealand
+thailand|Thailand
+vietnam|Vietnam
+indonesia|Indonesia
+philippines|Philippines
+pakistan|Pakistan
+saudi arabia|Saudi Arabia
+iran|Iran
+iraq|Iraq
+israel|Israel
+poland|Poland
+ukraine|Ukraine
+austria|Austria
+belgium|Belgium
+denmark|Denmark
+finland|Finland
+iceland|Iceland
+chile|Chile
+colombia|Colombia
+peru|Peru
+venezuela|Venezuela
+cuba|Cuba
+jamaica|Jamaica
+morocco|Morocco
+ethiopia|Ethiopia
+ghana|Ghana
+singapore|Singapore
+malaysia|Malaysia
+afghanistan|Afghanistan
+north korea|North Korea
+taiwan|Taiwan
+hungary|Hungary
+czech republic|Czech Republic
+romania|Romania
+croatia|Croatia
+serbia|Serbia
+bulgaria|Bulgaria
+slovakia|Slovakia
+slovenia|Slovenia
+estonia|Estonia
+latvia|Latvia
+lithuania|Lithuania
+luxembourg|Luxembourg
+monaco|Monaco
+malta|Malta
+cyprus|Cyprus
+albania|Albania
+north macedonia|North Macedonia
+bosnia and herzegovina|Bosnia and Herzegovina
+montenegro|Montenegro
+kosovo|Kosovo
+moldova|Moldova
+belarus|Belarus
+georgia|Georgia
+armenia|Armenia
+azerbaijan|Azerbaijan
+kazakhstan|Kazakhstan
+uzbekistan|Uzbekistan
+mongolia|Mongolia
+nepal|Nepal
+bangladesh|Bangladesh
+sri lanka|Sri Lanka
+myanmar|Myanmar
+cambodia|Cambodia
+laos|Laos
+bhutan|Bhutan
+maldives|Maldives
+qatar|Qatar
+united arab emirates|United Arab Emirates
+kuwait|Kuwait
+oman|Oman
+yemen|Yemen
+jordan|Jordan
+lebanon|Lebanon
+syria|Syria
+bahrain|Bahrain
+tunisia|Tunisia
+algeria|Algeria
+libya|Libya
+sudan|Sudan
+south sudan|South Sudan
+somalia|Somalia
+tanzania|Tanzania
+uganda|Uganda
+rwanda|Rwanda
+zimbabwe|Zimbabwe
+zambia|Zambia
+mozambique|Mozambique
+madagascar|Madagascar
+angola|Angola
+namibia|Namibia
+botswana|Botswana
+cameroon|Cameroon
+senegal|Senegal
+ivory coast|Ivory Coast
+mali|Mali
+niger|Niger
+chad|Chad
+congo|Congo
+republic of the congo|Republic of the Congo
+gabon|Gabon
+togo|Togo
+benin|Benin
+burkina faso|Burkina Faso
+guinea|Guinea
+sierra leone|Sierra Leone
+liberia|Liberia
+gambia|Gambia
+mauritania|Mauritania
+malawi|Malawi
+eritrea|Eritrea
+djibouti|Djibouti
+burundi|Burundi
+lesotho|Lesotho
+eswatini|Eswatini
+mauritius|Mauritius
+seychelles|Seychelles
+comoros|Comoros
+cape verde|Cape Verde
+sao tome and principe|São Tomé and Príncipe
+equatorial guinea|Equatorial Guinea
+guinea bissau|Guinea-Bissau
+central african republic|Central African Republic
+ecuador|Ecuador
+bolivia|Bolivia
+paraguay|Paraguay
+uruguay|Uruguay
+guyana|Guyana
+suriname|Suriname
+panama|Panama
+costa rica|Costa Rica
+nicaragua|Nicaragua
+honduras|Honduras
+el salvador|El Salvador
+guatemala|Guatemala
+belize|Belize
+haiti|Haiti
+dominican republic|Dominican Republic
+bahamas|Bahamas
+barbados|Barbados
+trinidad and tobago|Trinidad and Tobago
+saint lucia|Saint Lucia
+grenada|Grenada
+dominica|Dominica
+antigua and barbuda|Antigua and Barbuda
+saint kitts and nevis|Saint Kitts and Nevis
+saint vincent and the grenadines|Saint Vincent and the Grenadines
+fiji|Fiji
+papua new guinea|Papua New Guinea
+samoa|Samoa
+tonga|Tonga
+vanuatu|Vanuatu
+solomon islands|Solomon Islands
+kiribati|Kiribati
+tuvalu|Tuvalu
+nauru|Nauru (now Naoero)
+palau|Palau
+micronesia|Micronesia
+marshall islands|Marshall Islands
+east timor|East Timor
+brunei|Brunei
+tajikistan|Tajikistan
+kyrgyzstan|Kyrgyzstan
+turkmenistan|Turkmenistan
+vatican city|Vatican City
+san marino|San Marino
+liechtenstein|Liechtenstein
+andorra|Andorra
+somaliland|Somaliland (self-declared)
+northern cyprus|Northern Cyprus (self-declared)
