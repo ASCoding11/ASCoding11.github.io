@@ -113,6 +113,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.54', title: 'New game: Kerfuffle', kind: 'game',
+     games: ['Kerfuffle:kerfuffle'], img: 'm/thumbs/kerfuffle.jpg', tags: ['Kerfuffle', 'Platform fighter', 'Online · up to 4'], items: [
+      'Kerfuffle is a new platform fighter for up to four: knock everyone else off the stage, and the more damage you have taken, the further each hit sends you flying.',
+      'Six fighters to pick from, each with its own speed, weight and four special moves, on four stages in the sky.',
+      'Quick attacks, smash attacks you charge by holding the button, shields, rolls and dodges, and you can grab the corner of the stage to climb back up.',
+      'Fight the computer, share a keyboard with a friend, or play online in a room or a Quick match. It works with a gamepad and on a phone too.',
+      'Online wins and knockouts go on the Leaderboards.']},
     {date: '2026-12-10', version: '2.53', title: 'New game: Sketchy', kind: 'game',
      games: ['Sketchy'], img: 'm/thumbs/sketchy.jpg', tags: ['Sketchy', 'Drawing', 'Online'], items: [
       'Sketchy is a drawing and guessing party game for 2 to 12 players: take turns drawing a word while everyone else guesses in the chat.',
