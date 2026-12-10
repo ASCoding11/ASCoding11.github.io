@@ -187,7 +187,6 @@ snow day
 sick day
 field day
 # ---- added on resume (hae, frae and wae taken out: Scots, not dictionary English)
-gray|grey
 croupier
 blu ray|bluray
 Broadway

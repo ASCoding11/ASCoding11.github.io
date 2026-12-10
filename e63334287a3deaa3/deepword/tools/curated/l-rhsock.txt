@@ -138,7 +138,6 @@ hard rock
 classic rock
 pet rock
 # ---- stock, shock, dock
-stockpot
 culture shock
 shell shock|shellshock
 dry dock|drydock

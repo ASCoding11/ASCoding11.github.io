@@ -2,29 +2,807 @@ list: ab_ships
 # Curated answers for the list "ab_ships" (bank file l-ab_ships.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   861 | Name a famous ship
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_ships prints them).
 # Then: node tools/curate.js check ab_ships
+#
+# The hand-written answers carry odd "<name> hms" and "<name> uss" spellings, so a player who types "USS Arizona"
+# or "RMS Titanic" was turned away. The [add] section gives each real ship its real prefixes (USS, HMS, RMS, SS,
+# MV, CSS, SMS, HMAS, RV) as spellings, and merges the data answers that duplicated a hand-written ship.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a mostly American class types: the Titanic and the school-history ships first, then Pearl Harbor, the
+# pirate and film ships, the famous wrecks, and the carriers and battleships on museum trips.
+Titanic
+Mayflower
+Black Pearl
+--- 3
+Santa Maria
+Enterprise
+Ark
+Queen Mary
+Lusitania
+Arizona
+Nina
+--- 10
+Pinta
+Bismarck
+Constitution
+Flying Dutchman
+Queen Anne's Revenge
+Edmund Fitzgerald
+Missouri
+Bounty
+Jolly Roger
+Queen Elizabeth 2
+Monitor
+Merrimack
+Costa Concordia
+Exxon Valdez
+Andrea Gail
+Yamato
+Carpathia
+Millennium Falcon
+Intrepid
+Indianapolis
+--- 30
+# Said, but by few (70): more famous wrecks, war, film and fiction ships, today's cruise giants and news ships.
+Nautilus
+Victory
+Pequod
+Argo
+Calypso
+Andrea Doria
+Britannic
+Olympic
+Hornet
+Lexington
+Yorktown
+uss iowa
+Maine
+Amistad
+Midway
+Ever Given
+Maersk Alabama
+Minnow
+Love Boat
+Orca
+Poseidon
+Red October
+Hood
+Tirpitz
+Nimitz
+Ronald Reagan
+Gerald R. Ford
+Cole
+Hunley
+Endeavour
+Discovery
+Dreadnought
+Kursk
+Queen Elizabeth
+Queen Mary 2
+Icon of the Seas
+Symphony of the Seas
+Oasis of the Seas
+Wonder of the Seas
+Disney Wish
+Disney Dream
+Diamond Princess
+Dali
+Sewol
+Hispaniola
+Dawn Treader
+Going Merry
+Thousand Sunny
+Interceptor
+Dauntless
+Serenity
+Galactica
+Nebuchadnezzar
+Exodus
+Potemkin
+Moskva
+Normandie
+United States
+Mauretania
+Wasp
+New Jersey
+Saratoga
+Abraham Lincoln
+PT-109
+Belfast
+Britannia
+Musashi
+Golden Hind replica
+Mayflower II
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "deep" picks half the class reaches for: the ghost ship, the polar ship found in 2022, the ships from
+# history class and the museum ships everyone has seen on a field trip or in a documentary.
+Mary Celeste
+Endurance
+Vasa
+Beagle
+Kon-Tiki
+Cutty Sark
+Mary Rose
+Golden Hinde
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real ships a few players know: the Arctic ghost ship that drifted for decades, the first solo round-the-world
+# sloop, the steamer Robert Smalls sailed to freedom, the Hawaiian voyaging canoe, the polar robot named by an
+# internet vote, Chicago's Christmas tree schooner, the destroyer of the Philadelphia Experiment legend, and the
+# crab boat from Deadliest Catch.
+Baychimo
+Spray
+Planter
+Hokule'a
+Boaty McBoatface
+Rouse Simmons
+Eldridge
+Northwestern
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
-[add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Hand-written answers of weight 3 that only a ship fan names: they score 90.
+Batavia
+Essex
+Whydah
+Royal Fortune
+Adventure Galley
+Revenge
+Resolution
+Erebus
+Terror
+Fram
+Gjoa
+Terra Nova
+Nimrod
+Aurora
+Belgica
+Bluenose
+Thermopylae
+Great Eastern
+Great Britain
+Savannah
+Clermont
+Turtle
+Alabama
+Kearsarge
+Prince of Wales
+Repulse
+Graf Spee
+Scharnhorst
+Akagi
+Kaga
+Pueblo
+Liberty
+Thresher
+Scorpion
+Belgrano
+Sheffield
+Rainbow Warrior
+France
+Ile de France
+Aquitania
+Empress of Ireland
+Wilhelm Gustloff
+Doña Paz
+Estonia
+Herald of Free Enterprise
+Morro Castle
+General Slocum
+Eastland
+Sultana
+Oceanic
+Californian
+Waratah
+Caine
+Patna
+Narcissus
+Bellerophon
+Agamemnon
+Temeraire
+Royal George
+HMS Pinafore
+Surprise
+Sophie
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Data answers that duplicate a hand-written ship (their spellings move to it below).
+USS Enterprise
+USS Yorktown
+USS Hornet
+HMS Prince of Wales
+USS Lexington
+HMS Ark Royal
+HMS Queen Elizabeth
+# Not a ship's name: the Trieste is a bathyscaphe, kept as Trieste below.
 
-[show]
-# A better name to show for an answer: answer|Shown Name
+[add]
+# ---- the real prefixes for the hand-written ships
+Titanic|rms titanic|ss titanic
+Lusitania|rms lusitania
+Queen Mary|rms queen mary
+Queen Elizabeth 2|rms queen elizabeth 2|qe 2|queen elizabeth ii
+Carpathia|rms carpathia
+Olympic|rms olympic
+Britannic|hmhs britannic|rms britannic
+Mauretania|rms mauretania
+Aquitania|rms aquitania
+Empress of Ireland|rms empress of ireland
+Oceanic|rms oceanic
+Edmund Fitzgerald|ss edmund fitzgerald|the fitz|fitzgerald
+United States|ss united states
+Normandie|ss normandie
+France|ss france
+Andrea Doria|ss andrea doria
+Eastland|ss eastland
+Great Britain|ss great britain
+Great Eastern|ss great eastern
+Savannah|ss savannah|ns savannah
+Californian|ss californian
+Morro Castle|ss morro castle
+Minnow|ss minnow|s s minnow
+Poseidon|ss poseidon
+Waratah|ss waratah
+Ile de France|ss ile de france
+Doña Paz|mv dona paz
+Sewol|mv sewol
+Estonia|ms estonia|mv estonia
+Herald of Free Enterprise|mv herald of free enterprise
+Wilhelm Gustloff|mv wilhelm gustloff
+Exxon Valdez|valdez
+Costa Concordia|concordia
+Victory|hms victory
+Bounty|hms bounty
+Beagle|hms beagle
+Endeavour|hms endeavour|endeavor|hms endeavor
+Resolution|hms resolution
+Discovery|hms discovery|rrs discovery
+Erebus|hms erebus
+Terror|hms terror
+Dreadnought|hms dreadnought
+Hood|hms hood
+Prince of Wales|hms prince of wales
+Repulse|hms repulse
+Ark Royal|hms ark royal
+Bellerophon|hms bellerophon
+Agamemnon|hms agamemnon
+Temeraire|hms temeraire|fighting temeraire
+Royal George|hms royal george
+Surprise|hms surprise
+Sophie|hms sophie
+Sheffield|hms sheffield
+Interceptor|hms interceptor
+Dauntless|hms dauntless
+Mary Rose|hms mary rose
+Revenge|hms revenge
+Endurance|hms endurance|sy endurance
+Enterprise|uss enterprise|starship enterprise|uss enterprise cvn 65|uss enterprise cv 6|ncc 1701
+Constitution|uss constitution
+Arizona|uss arizona
+Missouri|uss missouri|mighty mo
+Intrepid|uss intrepid
+Yorktown|uss yorktown
+Hornet|uss hornet
+Lexington|uss lexington|lady lex
+Monitor|uss monitor
+Merrimack|uss merrimack|merrimac|uss merrimac|css virginia
+Wasp|uss wasp
+Maine|uss maine
+Indianapolis|uss indianapolis
+Cole|uss cole
+Pueblo|uss pueblo
+Liberty|uss liberty
+Thresher|uss thresher
+Scorpion|uss scorpion
+Nautilus|uss nautilus
+Nimitz|uss nimitz
+Ronald Reagan|uss ronald reagan
+Gerald R. Ford|uss gerald r ford|gerald ford|uss gerald ford
+Essex|uss essex
+Kearsarge|uss kearsarge
+Alabama|css alabama|uss alabama
+Hunley|hl hunley|h l hunley|css hunley
+Caine|uss caine
+Bonhomme Richard|uss bonhomme richard|bon homme richard
+Chesapeake|uss chesapeake
+President|uss president
+Philadelphia|uss philadelphia
+Ranger|uss ranger
+Bismarck|battleship bismarck|km bismarck
+Tirpitz|km tirpitz
+Graf Spee|admiral graf spee
+Scharnhorst|km scharnhorst
+Yamato|battleship yamato
+Musashi|battleship musashi
+Akagi|carrier akagi
+Kaga|carrier kaga
+Kursk|k 141 kursk
+Belgrano|general belgrano|ara general belgrano
+Ark|noahs ark|noah s ark
+Santa Maria|santa maría
+Nina|niña|la nina
+Pinta|la pinta
+Golden Hinde|golden hind
+Queen Anne's Revenge|queen annes revenge
+Gjoa|gjøa
+Kon-Tiki|kon tiki|kontiki
+Black Pearl|the black pearl
+Flying Dutchman|the flying dutchman
+Mayflower|the mayflower
+Thousand Sunny|sunny
+Going Merry|merry go
+Red October|the red october
+Love Boat|pacific princess
+Rainbow Warrior|greenpeace rainbow warrior
+# ---- the data answers, with their short names
+USS Iowa|iowa|battleship iowa
+USS Saratoga|saratoga
+Russian aircraft carrier Admiral Kuznetsov|admiral kuznetsov|kuznetsov
+French aircraft carrier Charles de Gaulle|charles de gaulle
+Japanese aircraft carrier Shinano|shinano
+INS Vikramaditya|vikramaditya
+Chinese aircraft carrier Liaoning|liaoning
+German battleship Gneisenau|gneisenau
+HMS Royal Oak|royal oak
+Japanese aircraft carrier Hiryū|hiryu
+Italian aircraft carrier Cavour|cavour
+German aircraft carrier Graf Zeppelin|graf zeppelin
+Russian battleship Potemkin|potemkin|battleship potemkin
+Trieste|bathyscaphe trieste
+Japanese aircraft carrier Sōryū|soryu
+Spanish aircraft carrier Príncipe de Asturias|principe de asturias
+SMS Schleswig-Holstein|schleswig holstein
+Japanese aircraft carrier Shōkaku|shokaku
+# ---- ships named in [said] that the list lacked
+Queen Elizabeth|rms queen elizabeth|hms queen elizabeth
+Queen Mary 2|rms queen mary 2|qm2
+Millennium Falcon|the millennium falcon|millenium falcon|falcon
+Midway|uss midway
+Ever Given|mv ever given
+Maersk Alabama|mv maersk alabama
+Icon of the Seas
+Symphony of the Seas
+Oasis of the Seas
+Wonder of the Seas
+Disney Wish
+Disney Dream
+Diamond Princess
+Dali|mv dali
+Serenity
+Galactica|battlestar galactica
+Nebuchadnezzar
+Exodus|exodus 1947|ss exodus
+Moskva|cruiser moskva
+New Jersey|uss new jersey
+Abraham Lincoln|uss abraham lincoln
+PT-109|pt 109|pt109
+Belfast|hms belfast
+Britannia|royal yacht britannia|hmy britannia
+Golden Hind replica|golden hinde replica
+Mayflower II|mayflower 2
+# ---- gems
+Baychimo|ss baychimo
+Spray
+Planter|cso planter
+Hokule'a|hokulea|hokule a
+Boaty McBoatface|boaty mcboatface sub
+Rouse Simmons|christmas tree ship
+Eldridge|uss eldridge
+Northwestern|f v northwestern|fv northwestern
+# ---- liners and passenger ships
+Allure of the Seas
+Harmony of the Seas
+Utopia of the Seas
+Star of the Seas
+Disney Magic
+Disney Wonder
+Disney Fantasy
+Disney Treasure
+Disney Destiny
+Norwegian Prima
+Carnival Mardi Gras|mardi gras
+Grand Princess
+Ruby Princess
+Viking Sky
+Achille Lauro|ms achille lauro
+Oceanos|mts oceanos
+Prinsendam|ms prinsendam
+Rex|ss rex
+Bremen|ss bremen
+Europa|ss europa
+Kaiser Wilhelm der Grosse|kaiser wilhelm der grose|ss kaiser wilhelm der grosse
+Imperator|ss imperator
+Vaterland|ss vaterland|leviathan|ss leviathan
+Majestic|rms majestic
+Berengaria|rms berengaria
+Republic|rms republic
+Athenia|ss athenia
+Laconia|rms laconia
+Lancastria|rms lancastria
+Arandora Star|ss arandora star
+City of Benares|ss city of benares
+Stockholm|ms stockholm
+Central America|ss central america|ship of gold
+Arctic|ss arctic
+Atlantic|ss atlantic|rms atlantic
+Royal Charter
+Tayleur|rms tayleur
+Great Western|ss great western
+Sirius|ss sirius
+Princess Alice|ss princess alice
+Lady Elgin|ps lady elgin
+Admiral Nakhimov|ss admiral nakhimov
+Mont-Blanc|ss mont blanc|mont blanc
+Imo|ss imo
+Grandcamp|ss grandcamp
+Cap Arcona
+Goya|mv goya
+Steuben|general von steuben
+Junyo Maru
+Toya Maru
+Le Joola|joola|mv le joola
+Scandinavian Star|ms scandinavian star
+Express Samina
+Al-Salam Boccaccio 98|al salam boccaccio
+Sea Diamond|ms sea diamond
+Pacific|ss pacific
+St. Louis|ms st louis|st louis|saint louis
+Empire Windrush|hmt empire windrush|windrush
+Komagata Maru
+Struma|mv struma
+Patria|ss patria
+Rotterdam|ss rotterdam
+Badger|ss badger
+Delta Queen
+Natchez
+Robert E. Lee
+Belle of Louisville
+Charlotte Dundas
+Comet|ps comet
+Turbinia
+Royal William
+Sea Cloud
+Christina O
+Thistlegorm|ss thistlegorm
+Rena|mv rena
+# ---- cargo, tankers and the news
+Torrey Canyon
+Amoco Cadiz
+Prestige|mv prestige
+Erika
+Sea Empress
+Braer
+Derbyshire|mv derbyshire
+Marine Electric|ss marine electric
+El Faro|ss el faro
+Golden Ray|mv golden ray
+Wakashio|mv wakashio
+X-Press Pearl
+Felicity Ace
+Galaxy Leader
+Rubymar
+Bayesian
+Emma Maersk
+Ever Ace
+Seawise Giant|knock nevis|jahre viking|happy giant
+Batillus
+Pioneering Spirit
+Blue Marlin
+Hughes Glomar Explorer|glomar explorer
+Glomar Challenger
+JOIDES Resolution
+Carl D. Bradley|carl d bradley
+Daniel J. Morrell
+Arthur M. Anderson
+Cyprus|ss cyprus
+William G. Mather
+Jeremiah O'Brien|ss jeremiah obrien
+John W. Brown|ss john w brown
+Richard Montgomery|ss richard montgomery
+Ohio|ss ohio
+# ---- fishing, research and campaign ships
+Time Bandit
+Cornelia Marie
+Wizard|f v wizard
+Destination|f v destination
+Knorr|rv knorr
+Atlantis|rv atlantis
+Alvin|dsv alvin
+Petrel|rv petrel
+Nadir
+Falkor
+Deepsea Challenger
+Titan|titan submersible
+Sir David Attenborough|rrs sir david attenborough
+Challenger|hms challenger
+Investigator|hms investigator
+Steve Irwin|mv steve irwin
+Bob Barker|mv bob barker
+Arctic Sunrise
+Esperanza|mv esperanza
+Ocean Viking
+Sea-Watch|sea watch
+Aquarius
+Mercy|usns mercy
+Comfort|usns comfort
+Africa Mercy
+# ---- US Navy
+Constellation|uss constellation
+Wisconsin|uss wisconsin
+Massachusetts|uss massachusetts|big mamie
+North Carolina|uss north carolina
+Texas|uss texas
+Oklahoma|uss oklahoma
+Utah|uss utah
+Nevada|uss nevada
+Pennsylvania|uss pennsylvania
+West Virginia|uss west virginia
+California|uss california
+Tennessee|uss tennessee
+Maryland|uss maryland
+Franklin|uss franklin
+Bunker Hill|uss bunker hill
+Ticonderoga|uss ticonderoga
+Kitty Hawk|uss kitty hawk
+Forrestal|uss forrestal
+John F. Kennedy|uss john f kennedy
+Theodore Roosevelt|uss theodore roosevelt
+George Washington|uss george washington
+Harry S. Truman|uss harry s truman|uss truman
+Carl Vinson|uss carl vinson
+Dwight D. Eisenhower|uss dwight d eisenhower|ike
+John C. Stennis|uss john c stennis
+George H.W. Bush|uss george hw bush|uss george h w bush
+Langley|uss langley
+Olympia|uss olympia
+Hartford|uss hartford
+Housatonic|uss housatonic
+Cairo|uss cairo
+Carondelet|uss carondelet
+Juneau|uss juneau
+Houston|uss houston
+Reuben James|uss reuben james
+Ward|uss ward
+Panay|uss panay
+Vincennes|uss vincennes
+Stark|uss stark
+Fitzgerald|uss fitzgerald
+John S. McCain|uss john s mccain
+Zumwalt|uss zumwalt
+Johnston|uss johnston
+Samuel B. Roberts|uss samuel b roberts|sammy b
+Jimmy Carter|uss jimmy carter
+Seawolf|uss seawolf
+Triton|uss triton
+Skate|uss skate
+Greeneville|uss greeneville
+Niagara|us brig niagara|uss niagara
+Lawrence|uss lawrence
+Kidd|uss kidd
+Slater|uss slater
+The Sullivans|uss the sullivans
+Laffey|uss laffey
+Cassin Young|uss cassin young
+Barb|uss barb
+Wahoo|uss wahoo
+Tang|uss tang
+Archerfish|uss archerfish
+Pampanito|uss pampanito
+Bowfin|uss bowfin
+Cod|uss cod
+Growler|uss growler
+Albacore|uss albacore
+Batfish|uss batfish
+Ling|uss ling
+Jeannette|uss jeannette
+Voyager|uss voyager
+Defiant|uss defiant
+Reliant|uss reliant
+Shenandoah|css shenandoah
+# ---- Royal Navy and the Commonwealth
+Warrior|hms warrior
+Invincible|hms invincible
+Illustrious|hms illustrious
+Hermes|hms hermes
+Glorious|hms glorious
+Warspite|hms warspite
+Barham|hms barham
+Rodney|hms rodney
+King George V|hms king george v
+Duke of York|hms duke of york
+Exeter|hms exeter
+Ajax|hms ajax
+Achilles|hms achilles
+Cossack|hms cossack
+Amethyst|hms amethyst
+Conqueror|hms conqueror
+Coventry|hms coventry
+Sir Galahad|rfa sir galahad
+Trincomalee|hms trincomalee
+Unicorn|hms unicorn
+Caroline|hms caroline
+Birkenhead|hms birkenhead
+Pandora|hms pandora
+Vanguard|hms vanguard
+Lion|hms lion
+Kelly|hms kelly
+Glowworm|hms glowworm
+Rawalpindi|hms rawalpindi
+Jervis Bay|hms jervis bay
+Ocean|hms ocean
+Hotspur|hms hotspur
+Indefatigable|hms indefatigable
+Lydia|hms lydia
+Leopard|hms leopard
+Acheron
+Sydney|hmas sydney
+Centaur|ahs centaur|hmas centaur
+Haida|hmcs haida
+# ---- other navies
+Prinz Eugen
+Emden|sms emden
+Blücher|blucher|sms blucher
+Seydlitz|sms seydlitz
+Goeben|sms goeben
+Lützow|lutzow
+Seeadler|sms seeadler
+Kormoran
+Deutschland|admiral scheer
+U-505|u 505
+U-571|u 571
+U-47|u 47
+U-96|u 96
+U-20|u 20
+U-110|u 110
+Gorch Fock
+Nagato
+Mikasa
+Zuikaku
+Kongō|kongo
+Kirishima
+Haruna
+Fuso
+Mutsu
+Izumo
+Kanrin Maru
+Varyag
+Kirov
+Pyotr Velikiy|peter the great
+Lenin|nuclear icebreaker lenin
+Arktika
+Krasin
+Chelyuskin
+Komsomolets|k 278
+K-19|k 19|widowmaker
+K-129|k 129
+Petropavlovsk
+Knyaz Suvorov
+Dmitry Donskoy
+Vikrant|ins vikrant
+Fujian
+Shandong
+Admiral Makarov
+Zeven Provinciën|de zeven provincien|zeven provincien
+Amsterdam
+Batavia replica
+Kronan|kronan ship
+Mars|mars ship
+Esmeralda
+Huáscar|huascar
+Amerigo Vespucci
+Juan Sebastián de Elcano|juan sebastian elcano
+Eagle|uscgc eagle
+Bounty replica|hms bounty replica
+Bluenose II
+# ---- explorers and tall ships
+Matthew
+São Gabriel|sao gabriel
+Bérrio|berrio
+Adventure|hms adventure
+Astrolabe
+Boussole
+Géographe|geographe
+Fox
+Maud
+Quest
+Pourquoi-Pas|pourquoi pas
+Ra II|ra
+Tigris
+Discovery replica
+Investigator replica
+Sea Venture replica
+Suhaili
+Joshua
+Gipsy Moth IV|gipsy moth
+Lively Lady
+Tinkerbelle
+America|yacht america
+Flying Cloud
+Sovereign of the Seas
+Great Republic
+Lightning
+Preussen|preußen
+Pamir
+Peking
+Passat
+Moshulu
+Star of India
+Balclutha
+Charles W. Morgan|charles w morgan
+Globe
+Ann Alexander
+Pilgrim
+Wavertree
+Elissa
+Falls of Clyde
+Glenlee
+Pearl
+Fancy
+Ganj-i-Sawai|ganj i sawai
+Rising Sun
+Speaker
+Happy Delivery
+Royal James
+Ranger pirate|blackbeards ranger
+Pelican
+Jesus of Lubeck replica
+Wicked Wench
+# ---- ancient and famous wrecks
+Khufu ship|solar barque|khufu solar ship
+Uluburun shipwreck|uluburun
+Antikythera shipwreck|antikythera wreck
+Kyrenia ship
+Olympias|trireme olympias
+Syracusia
+Oseberg ship|oseberg
+Gokstad ship|gokstad
+Sutton Hoo ship|sutton hoo
+Ormrinn Langi|long serpent
+Skidbladnir|skidbladnir ship
+Naglfar
+Nanhai One|nanhai no 1
+Octavius
+Carroll A. Deering|carroll a deering
+Lady Lovibond
+Joyita|mv joyita
+Ourang Medan
+Kaz II
+High Aim 6
+# ---- famous fiction
+Venture|ss venture
+Belafonte
+Ghost|the ghost
+Covenant
+Abraham Lincoln frigate
+Duncan
+Rachel
+We're Here|were here
+Dolly
+Pillar of Autumn
+Infinity|unsc infinity
+Normandy|ssv normandy
+Great Fox
+Jackdaw
+Aquila
+Morrigan
+Inferno|the inferno
+Tsimtsum
+Antonia Graza
+Silent Mary
+Empress
+Nostromo
+Rocinante
+Razor Crest
+Bebop
+Heart of Gold
+Planet Express Ship|planet express
+Discovery One
+Sulaco
+Axiom
+Event Horizon
+Tantive IV|tantive 4
+Executor
+King of Red Lions
+SS Anne|ss anne
+Moby Dick ship

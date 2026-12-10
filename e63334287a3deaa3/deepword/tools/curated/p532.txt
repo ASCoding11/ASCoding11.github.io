@@ -138,6 +138,16 @@ gnocchi
 quiche
 toad in the hole
 chicken kiev
+slushie
+gelato
+ice cream cones
+magnum
+roast potatoes
+jalapeno poppers
+flour
+egg whites
+duck
+ribs
 
 [lure]
 batteries
@@ -262,6 +272,10 @@ Cookies|cookies|frozen cookies|biscuits
 Brownies|brownies|brownie
 Muffins|muffins|cupcakes|muffin|cupcake
 Donuts|donuts|doughnuts|donut|doughnut
+Apple pie|apple pie|frozen apple pie|apple turnovers|turnovers
+Fish cakes|fish cakes|fishcakes|crab cakes
+Scampi|scampi|breaded scampi
+Quiche|quiche|mini quiches|quiche lorraine
 Bao buns|bao|bao buns|steamed buns|char siu bao|baozi
 Roast beef|brisket|roast beef|joint of beef|beef joint|pot roast
 Toad in the hole|toad in the hole
@@ -340,7 +354,6 @@ Baked alaska|baked alaska
 Key lime pie|key lime pie
 Pumpkin pie|pumpkin pie
 Pecan pie|pecan pie
-Apple pie|apple pie|frozen apple pie|apple turnovers|turnovers
 Apple strudel|apple strudel|strudel
 Banana bread|banana bread|loaf cake
 Christmas cake|christmas cake|christmas pudding|fruit cake|fruitcake
@@ -394,8 +407,6 @@ Mahi mahi|mahi mahi|dorado
 Catfish|catfish|catfish fillets
 Swordfish|swordfish
 Fish pie|fish pie|fish pie mix
-Fish cakes|fish cakes|fishcakes|crab cakes
-Scampi|scampi|breaded scampi
 Coconut shrimp|coconut shrimp|popcorn shrimp|breaded shrimp|tempura prawns|shrimp tempura
 Quail|quail
 Rabbit|rabbit
@@ -432,7 +443,6 @@ Pad thai|pad thai
 Gnocchi|gnocchi
 Pasta bake|pasta bake|baked ziti|ziti
 Cannelloni|cannelloni|manicotti|stuffed shells
-Quiche|quiche|mini quiches|quiche lorraine
 Vol au vents|vol au vents|vol au vent
 Mini pizzas|mini pizzas|french bread pizza|pizza baguette
 Uncrustables|uncrustables|crustless sandwiches|frozen pb and j
@@ -675,6 +685,10 @@ chocolate|cupcakes
 chocolate|donuts
 venison|christmas turkey
 venison|thanksgiving turkey
+ice cream sandwich|apple pie
+fish|fish cakes
+fish|scampi
+ready meal|quiche
 paratha|edamame beans
 chocolate|bananas for smoothies
 paratha|mandu

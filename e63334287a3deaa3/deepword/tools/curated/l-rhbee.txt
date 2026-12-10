@@ -191,6 +191,32 @@ examinee
 mortgagee
 assignee
 consignee
+# ---- added on resume
+black eyed pea|blackeyed pea|black eyed peas
+bbq
+atv
+3d
+iou
+Waikiki
+Tallahassee
+cherry tree
+olive tree
+maple tree
+money tree
+piano key
+house key
+Red Sea
+Dead Sea
+Black Sea
+black tea
+herbal tea
+bubble tea
+high tea
+home free
+dairy free
+third degree
+late fee
+golf tee
 
 [drop]
 # Data answers that do not end in the sound of "bee".
@@ -219,6 +245,25 @@ indri
 # not words
 ag
 de
+# not real words
+gobonee
+doolee
+jee
+agee
+bendee
+jaygee
+departee
+listee
+communicatee
+undee
+raggee
+pree
+ree
+skee
+beebee
+gree
+beflea
+deflea
 
 [show]
 teevee|TV
