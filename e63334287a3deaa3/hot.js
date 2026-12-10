@@ -21,7 +21,7 @@
     cf: ['chromaflage', 'Chromaflage'], tw: ['spire', 'Spire'], sr: ['turbo-trail', 'Turbo Trail'], er: ['escapade', 'Escapade'],
     up: ['updraft', 'Updraft'], ph: ['odd-one-out', 'Odd One Out'], ko: ['tumble-trials', 'Tumble Trials'], dw: ['deepword', 'Deepword'],
     pf: ['puffer-party', 'Puffer Party'], bs: ['blockstorm', 'Blockstorm'], lh: ['lanternhold', 'Lanternhold'],
-    hp: ['hush-pools', 'Blackwade'], vq: ['sky-duel', 'Sky Duel'], qg: ['putterby', 'Putterby'], kf: ['kerfuffle', 'Kerfuffle'], gk: ['glidepuck', 'Glidepuck'], vb: ['sandspike', 'Sandspike'], td: ['tread-duel', 'Tread Duel'], rg: ['ringout', 'Ringout'], tv: ['trivium', 'Trivium'],
+    hp: ['hush-pools', 'Blackwade'], vq: ['sky-duel', 'Sky Duel'], qg: ['putterby', 'Putterby'], kf: ['kerfuffle', 'Kerfuffle'], rs: ['rimshot', 'Rimshot'], gk: ['glidepuck', 'Glidepuck'], vb: ['sandspike', 'Sandspike'], td: ['tread-duel', 'Tread Duel'], rg: ['ringout', 'Ringout'], tv: ['trivium', 'Trivium'],
     dz: ['drop-zone', 'Driftfall'], gd: ['lunge-line', 'Lokop']
   };
   var ES = { 'Hot right now': 'Lo más jugado ahora', 'The games people are in right now.': 'Los juegos en los que hay gente ahora mismo.', 'playing': 'jugando', 'surging': 'subiendo' };

@@ -32,7 +32,7 @@
     'Score more than the other player before the clock runs out. Inside the arc is': 'Anota más que el otro jugador antes de que se acabe el reloj. Dentro del arco vale',
     ', from behind it': ', desde atrás del arco',
     'Hold Shoot to jump, let go at the top.': 'Mantén Tirar para saltar y suelta arriba de todo.',
-    'The meter turns green at the top of your jump: a green release goes in unless a hand is in your face.': 'El medidor se pone verde en lo más alto del salto: un tiro en verde entra, salvo que tengas una mano en la cara.',
+    'The green band on the meter is thin: let go inside it and the shot nearly always drops. Early or late comes up short, and a hand in your face or a long shot makes any release harder.': 'La franja verde del medidor es finita: si sueltas dentro de ella, el tiro casi siempre entra. Antes o después de tiempo se queda corto, y una mano en la cara o un tiro de lejos complican cualquier lanzamiento.',
     'Run at the rim and press Shoot to': 'Corre hacia el aro y pulsa Tirar para', 'lay it up': 'hacer una bandeja', ', or': ', o', 'dunk': 'volcarla',
     'from further out when you are moving fast. Good jumpers dunk from further away.': 'desde más lejos si vas rápido. Los que saltan mucho la vuelcan desde más lejos.',
     'On defence,': 'En defensa,', 'jump to block': 'salta para tapar',
@@ -78,6 +78,21 @@
     // controls panel (../keybinds.js)
     'Player 1, and you when playing alone': 'Jugador 1, y tú cuando juegas solo', 'Player 2, and you when playing alone': 'Jugador 2, y tú cuando juegas solo',
     'Left': 'Izquierda', 'Right': 'Derecha', 'Shoot (hold) / jump': 'Tirar (mantén) / saltar', 'Steal / pump fake': 'Robar / finta',
-    'Dash': 'Sprint', 'Heat move': 'Jugada de Fuego', 'Sound on / off': 'Sonido sí / no'
+    'Dash': 'Sprint', 'Heat move': 'Jugada de Fuego', 'Sound on / off': 'Sonido sí / no',
+    // online
+    'Online': 'En línea', 'One on one with a friend on another device. Make a room and send the link.': 'Uno contra uno con un amigo en otro dispositivo. Crea una sala y mándale el enlace.',
+    'Play online': 'Jugar en línea', 'Your name': 'Tu nombre', 'Room code': 'Código de sala', 'Play in room': 'Jugar en la sala', 'Back': 'Volver',
+    'Leave the code empty to make a new room, then send your friend the link. Or type the code they sent you. Two players to a room.': 'Deja el código vacío para crear una sala nueva y luego mándale el enlace a tu amigo. O escribe el código que te mandó. Dos jugadores por sala.',
+    'Room': 'Sala', 'Copy invite link': 'Copiar enlace de invitación', 'Ready': 'Listo', 'Not ready': 'No estoy listo', 'Leave room': 'Salir de la sala',
+    'you': 'tú', 'Waiting for a player…': 'Esperando a un jugador…', '{s} seconds': '{s} segundos',
+    'Gold ball on': 'Pelota dorada: sí', 'Gold ball off': 'Pelota dorada: no', 'Take it back on': 'Llevarla atrás: sí', 'Take it back off': 'Llevarla atrás: no',
+    '(from your menu)': '(según tu menú)', 'Send your friend the invite link, or the code {c}.': 'Mándale a tu amigo el enlace de invitación o el código {c}.',
+    'Waiting for the other player to be ready.': 'Esperando a que el otro jugador esté listo.', 'Pick your baller, then press Ready.': 'Elige a tu jugador y pulsa Listo.',
+    'Invite link copied.': 'Enlace de invitación copiado.', 'Invite link: {u}': 'Enlace de invitación: {u}', 'Online: {a} vs {b}': 'En línea: {a} contra {b}',
+    'Joining rs-{c}…': 'Entrando a rs-{c}…', 'That room already has two players. Try another code.': 'Esa sala ya tiene dos jugadores. Prueba otro código.',
+    'The game server turned the room down ({e}).': 'El servidor del juego rechazó la sala ({e}).', 'Your opponent left the room.': 'Tu rival salió de la sala.',
+    'You were invited to room rs-{c}. Press Play in room to join.': 'Te invitaron a la sala rs-{c}. Pulsa Jugar en la sala para entrar.',
+    'Couldn’t reach the game server. If you’re on a school or work network it may be blocking it; try another network, or play the bot.': 'No se pudo conectar con el servidor del juego. Si estás en una red de escuela o de trabajo, puede que lo bloquee; prueba otra red o juega contra el bot.',
+    'One hoop, one minute, one-on-one streetball. Play a bot, a friend on the same keyboard, or a friend online.': 'Un aro, un minuto, básquet callejero uno contra uno. Juega contra un bot, contra un amigo en el mismo teclado o contra un amigo en línea.'
   });
 })();
