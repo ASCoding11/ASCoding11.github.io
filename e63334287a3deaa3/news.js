@@ -111,6 +111,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-09', version: '2.48', title: 'New game: Sandspike', kind: 'game',
+     games: ['Sandspike'], img: 'm/thumbs/sandspike.jpg', tags: ['Sandspike', 'Volleyball', '2 players'], items: [
+      'Sandspike is one-on-one beach volleyball: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
+      'One Hit button does it all: bump on the sand, hold back to set it up for yourself, then jump at the net and spike it.',
+      'Hold Hit to power your serve, jump first for a jump serve, and dive for the low ones.',
+      'Five players with their own strengths, four bot levels from Easy to Expert, matches to 7 or 15, and three beaches: noon, sunset and night.',
+      'Your wins, win streak and spike winners against the bot go on the Leaderboards.',
+      'Open it by typing ascoding11.com/sandspike.']},
     {date: '2026-12-09', version: '2.47', title: 'New game: Glidepuck', kind: 'game',
      games: ['Glidepuck'], img: 'm/thumbs/glidepuck.jpg', tags: ['Glidepuck', 'Air hockey', '2 players'], items: [
       'Glidepuck is air hockey: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
