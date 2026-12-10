@@ -193,7 +193,7 @@ body.touch #note{bottom:auto;top:calc(150px + env(safe-area-inset-top));width:mi
       <summary>Settings</summary>
       <div class="opt"><label for="sens">Look sensitivity</label><input id="sens" type="range" min="0.3" max="2.5" step="0.05" value="1"></div>
       <div class="opt"><label for="gfx">Graphics</label><select id="gfx"><option value="high">High</option><option value="low">Low (faster)</option></select></div>
-      <div class="opt"><label for="gentle">Gentler scare (no flash or scream)</label><input id="gentle" type="checkbox"></div>
+      <div class="opt"><label for="gentle">Gentler scare (no lunge, flash or scream)</label><input id="gentle" type="checkbox"></div>
     </details>
   </div>
 </div>
@@ -238,7 +238,7 @@ body.touch #note{bottom:auto;top:calc(150px + env(safe-area-inset-top));width:mi
 (function () {
 'use strict';
 const PAL = {
-  bg: 0x14110a, fog: 0x2e2712, wall: '#cbb96a', wallDark: '#a8944a', carpet: '#8f7d3e', ceil: '#d9d2b0', ceilLine: '#a89f78',
+  bg: 0x14110a, fog: 0x231d0d, wall: '#cbb96a', wallDark: '#a8944a', carpet: '#8f7d3e', ceil: '#d9d2b0', ceilLine: '#a89f78',
   panel: 0xfff1cc, panelDead: 0x0d0c09, tape: 0x9fe6ff, exit: 0x46f28a, exitDim: 0x1d4a2c, danger: 0xff3b2f,
   entity: 0x040302, eye: 0xf4f0e6, water: 0xe9e4cf, cap: 0x3d6fd6, base: '#5b4b22', stain: '#6b5a24',
   ambient: 0xfff0c6, flash: 0xfff6e2
@@ -276,22 +276,23 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPrefere
 renderer.outputEncoding = THREE.sRGBEncoding;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(PAL.fog);
-scene.fog = new THREE.Fog(PAL.fog, 5, 34);
+scene.fog = new THREE.Fog(PAL.fog, 3.5, 29);
 const cam = new THREE.PerspectiveCamera(72, 1, 0.05, 60);
 cam.rotation.order = 'YXZ';
 scene.add(cam);
+let BASE_FOV = 72;
 function pixelCap() { return SET.gfx === 'low' ? 1 : Math.min(window.devicePixelRatio || 1, 1.6); }
 function resize() {
   renderer.setPixelRatio(pixelCap());
   renderer.setSize(innerWidth, innerHeight, false);
   cam.aspect = innerWidth / Math.max(1, innerHeight);
-  cam.fov = cam.aspect < 0.8 ? 84 : 72;
+  cam.fov = BASE_FOV = cam.aspect < 0.8 ? 84 : 72;
   cam.updateProjectionMatrix();
 }
 addEventListener('resize', resize);
 resize();
 
-const AMB = 0.7;
+const AMB = 0.56;
 const amb = new THREE.AmbientLight(PAL.ambient, AMB);
 scene.add(amb);
 const pl = [new THREE.PointLight(PAL.panel, 0.55, 9), new THREE.PointLight(PAL.panel, 0.55, 9)];
@@ -445,8 +446,8 @@ function generate(seed) {
   }
   // ceiling panels: 0 working, 1 dead, 2 flickering; a few dark zones where the flashlight matters
   PAN = new Uint8Array(N * N);
-  for (let i = 0; i < N * N; i++) PAN[i] = r() < 0.09 ? 1 : (r() < 0.07 ? 2 : 0);
-  for (let k = 0; k < 5; k++) {
+  for (let i = 0; i < N * N; i++) PAN[i] = r() < 0.12 ? 1 : (r() < 0.09 ? 2 : 0);
+  for (let k = 0; k < 7; k++) {
     const cx = r() * N, cz = r() * N, rad = 1.6 + r() * 1.8;
     for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) if (Math.hypot(x + 0.5 - cx, z + 0.5 - cz) < rad) PAN[idx(x, z)] = r() < 0.12 ? 2 : 1;
   }
@@ -650,27 +651,87 @@ const sign = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.27), signMat); sign.
 const exitGlow = sprite(texGlowExit, 2.4); exitGlow.position.set(0, 2.5, 0.25); exitGlow.material.opacity = 0.25; exitG.add(exitGlow);
 const exitLight = sprite(texGlowExit, 2.6); exitLight.position.set(0, 1.1, 0.5); exitLight.material.opacity = 0; exitG.add(exitLight);
 
-// The entity: a tall, thin black figure (2.6 m) with long arms, built from boxes; faces -z like the camera.
+// The entity: far too tall for the rooms (about 2.8 m stooped under a 3 m ceiling), a thin hunched body on a long neck,
+// arms that hang past its knees and end in long fingers, and two small pale eyes set unevenly. Built from boxes; faces
+// -z like the camera. Each arm is one merged mesh (arm and fingers), so it stays about a dozen draw calls.
 const ent = new THREE.Group(); scene.add(ent);
 const entMat = new THREE.MeshLambertMaterial({ color: PAL.entity });
 const eyeMat = new THREE.MeshBasicMaterial({ color: PAL.eye, fog: false });
+const _mm = new THREE.Matrix4(), _me = new THREE.Euler(), _mq = new THREE.Quaternion(), _mp = new THREE.Vector3(), _ms = new THREE.Vector3(1, 1, 1);
+function mergeBoxes(list) { // [w, h, d, x, y, z, rx, ry, rz] -> one geometry
+  const pos = [], nrm = [];
+  for (const b of list) {
+    const g = new THREE.BoxGeometry(b[0], b[1], b[2]).toNonIndexed();
+    _me.set(b[6] || 0, b[7] || 0, b[8] || 0); _mq.setFromEuler(_me); _mp.set(b[3], b[4], b[5]);
+    g.applyMatrix4(_mm.compose(_mp, _mq, _ms));
+    pos.push(...g.attributes.position.array); nrm.push(...g.attributes.normal.array); g.dispose();
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+  out.computeBoundingSphere();
+  return out;
+}
 function part(w, h, d, x, y, z, parent, pivotTop) {
   const g = new THREE.BoxGeometry(w, h, d); if (pivotTop) g.translate(0, -h / 2, 0);
   const m = new THREE.Mesh(g, entMat); m.position.set(x, y, z); (parent || ent).add(m); return m;
 }
-const torso = part(0.34, 1.05, 0.2, 0, 1.75, 0);
-torso.rotation.x = 0.12;
-const neck = part(0.08, 0.2, 0.08, 0, 2.33, -0.06);
-const head = new THREE.Group(); head.position.set(0, 2.48, -0.09); ent.add(head);
-part(0.22, 0.34, 0.24, 0, 0, 0, head);
-const eyeGeo = new THREE.BoxGeometry(0.045, 0.02, 0.01);
-const eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(-0.055, 0.03, -0.125); head.add(eyeL);
-const eyeR = new THREE.Mesh(eyeGeo, eyeMat); eyeR.position.set(0.055, 0.03, -0.125); head.add(eyeR);
-const armL = part(0.07, 1.45, 0.07, -0.23, 2.22, -0.02, null, true), armR = part(0.07, 1.45, 0.07, 0.23, 2.22, -0.02, null, true);
-const legL = part(0.1, 1.25, 0.1, -0.1, 1.25, 0, null, true), legR = part(0.1, 1.25, 0.1, 0.1, 1.25, 0, null, true);
+const ARM = 1.72, HIP = 1.38, LEAN = -0.3;
+const ARM_GEO = mergeBoxes([ // pivot at the shoulder; hand and three long fingers at the end
+  [0.05, ARM, 0.05, 0, -ARM / 2, 0],
+  [0.075, 0.12, 0.03, 0, -ARM - 0.05, 0],
+  [0.014, 0.26, 0.014, -0.026, -ARM - 0.22, -0.01, 0.1, 0, 0.12],
+  [0.014, 0.3, 0.014, 0, -ARM - 0.24, -0.02, 0.16, 0, 0],
+  [0.014, 0.25, 0.014, 0.026, -ARM - 0.21, -0.01, 0.1, 0, -0.12]
+]);
+// legs at the hip; everything above the hip leans forward as one group (upper), so it looms over you
+const legL = part(0.085, HIP, 0.09, -0.09, HIP, 0, null, true), legR = part(0.085, HIP, 0.09, 0.09, HIP, 0, null, true);
+const upper = new THREE.Group(); upper.position.set(0, HIP, 0); upper.rotation.x = LEAN; ent.add(upper);
+const torsoGeo = new THREE.BoxGeometry(0.28, 0.98, 0.16); torsoGeo.translate(0, 0.49, 0);
+const torso = new THREE.Mesh(torsoGeo, entMat); upper.add(torso);
+const armL = new THREE.Mesh(ARM_GEO, entMat), armR = new THREE.Mesh(ARM_GEO, entMat);
+armL.position.set(-0.2, 0.92, 0); armR.position.set(0.2, 0.92, 0); upper.add(armL, armR);
+const neckG = new THREE.Group(); neckG.position.set(0, 0.96, -0.02); neckG.rotation.x = -0.55; upper.add(neckG);
+const neckGeo = new THREE.BoxGeometry(0.065, 0.36, 0.065); neckGeo.translate(0, 0.18, 0);
+const neck = new THREE.Mesh(neckGeo, entMat); neckG.add(neck);
+const head = new THREE.Group(); neckG.add(head);
+const HEAD_POS = new THREE.Vector3(0, 0.5, -0.02), HEAD_ROT = new THREE.Euler(0.85, 0, 0.32);
+head.position.copy(HEAD_POS); head.rotation.copy(HEAD_ROT);
+part(0.19, 0.42, 0.21, 0, 0, 0, head);
+const eyeGeo = new THREE.BoxGeometry(0.04, 0.016, 0.01);
+const eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(-0.06, 0.06, -0.108); head.add(eyeL);
+const eyeR = new THREE.Mesh(eyeGeo, eyeMat); eyeR.position.set(0.05, 0.035, -0.108); eyeR.rotation.z = 0.18; head.add(eyeR);
+function resetEntPose() { // undoes the catch lunge, which lifts the head off the neck
+  if (head.parent !== neckG) neckG.add(head);
+  head.position.copy(HEAD_POS); head.rotation.copy(HEAD_ROT); head.scale.set(1, 1, 1);
+  eyeL.scale.set(1, 1, 1); eyeR.scale.set(1, 1, 1); neck.visible = true;
+  upper.rotation.x = LEAN; armL.rotation.set(-LEAN, 0, 0); armR.rotation.set(-LEAN, 0, 0);
+}
 const entShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshBasicMaterial({ map: texShadow, transparent: true, depthWrite: false, fog: true }));
 entShadow.rotation.x = -Math.PI / 2; entShadow.position.y = 0.01; scene.add(entShadow);
 ent.visible = false; entShadow.visible = false;
+// The glimpse: the same shape standing still at the far end of a corridor, as two merged meshes (body, eyes). It is not
+// the entity and can't hurt you; it is there to be seen, and gone when you look too long or come close.
+const appG = new THREE.Group(); scene.add(appG); appG.visible = false;
+function bakeMerged(root, mat) { // the meshes of root that use mat, in root's space, as one geometry
+  root.updateMatrixWorld(true);
+  const pos = [], nrm = [];
+  root.traverse((o) => {
+    if (!o.isMesh || o.material !== mat) return;
+    const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    g.applyMatrix4(o.matrixWorld);
+    pos.push(...g.attributes.position.array); nrm.push(...g.attributes.normal.array); g.dispose();
+  });
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+  out.computeBoundingSphere();
+  return out;
+}
+head.rotation.set(0.6, 0.25, 0.62); armL.rotation.set(-LEAN, 0, 0.05); armR.rotation.set(-LEAN, 0, -0.05); // a harder tilt for the glimpse
+// unlit and unfogged, so at the end of a hallway it is a flat black cut-out, blacker than anything around it
+appG.add(new THREE.Mesh(bakeMerged(ent, entMat), new THREE.MeshBasicMaterial({ color: 0x000000, fog: false })), new THREE.Mesh(bakeMerged(ent, eyeMat), eyeMat));
+resetEntPose();
 
 // ---------- audio (all synthesised) ----------
 const AU = { ctx: null };
@@ -685,7 +746,7 @@ function auInit() {
   AU.noise = nb;
   // the fluorescent hum: mains hum plus a thin electrical buzz
   AU.hum = c.createGain(); AU.hum.gain.value = 0; AU.hum.connect(AU.master);
-  const o1 = c.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 60;
+  const o1 = c.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 60; AU.o1 = o1;
   const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260;
   const g1 = c.createGain(); g1.gain.value = 0.05; o1.connect(lp); lp.connect(g1); g1.connect(AU.hum);
   const o2 = c.createOscillator(); o2.type = 'sine'; o2.frequency.value = 120;
@@ -694,6 +755,18 @@ function auInit() {
   const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 9;
   AU.buzz = c.createGain(); AU.buzz.gain.value = 0.02; ns.connect(bp); bp.connect(AU.buzz); AU.buzz.connect(AU.hum);
   o1.start(); o2.start(); ns.start();
+  // as it gets close the hum is pushed through a clipper (AU.dist, wet only) and drifts out of tune
+  const shaper = c.createWaveShaper(), curve = new Float32Array(1024);
+  for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; curve[i] = Math.tanh(x * 14) * 0.6; }
+  shaper.curve = curve;
+  AU.dist = c.createGain(); AU.dist.gain.value = 0;
+  AU.hum.connect(shaper); shaper.connect(AU.dist); AU.dist.connect(AU.master);
+  // dread: two low tones that beat against each other, and a rumble; louder the closer it is, chasing or not
+  AU.dread = c.createGain(); AU.dread.gain.value = 0; AU.dread.connect(AU.master);
+  [[36, 0.5], [38.2, 0.5], [72.5, 0.22], [77, 0.16]].forEach(([f, v]) => { const o = c.createOscillator(); o.frequency.value = f; const g = c.createGain(); g.gain.value = v; o.connect(g); g.connect(AU.dread); o.start(); });
+  const rn = c.createBufferSource(); rn.buffer = nb; rn.loop = true; rn.playbackRate.value = 0.5;
+  const rf = c.createBiquadFilter(); rf.type = 'lowpass'; rf.frequency.value = 110;
+  const rg = c.createGain(); rg.gain.value = 0.9; rn.connect(rf); rf.connect(rg); rg.connect(AU.dread); rn.start();
   // chase drone: three detuned saws through a filter that opens as it gets closer
   AU.drone = c.createGain(); AU.drone.gain.value = 0; AU.droneF = c.createBiquadFilter(); AU.droneF.type = 'lowpass'; AU.droneF.frequency.value = 180;
   AU.droneF.connect(AU.drone); AU.drone.connect(AU.master);
@@ -704,9 +777,9 @@ function panNode(pan) {
   if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan || 0)); p.connect(AU.master); return p; }
   return AU.master;
 }
-function noiseHit(dur, freq, vol, pan, type, q) {
+function noiseHit(dur, freq, vol, pan, type, q, delay) {
   if (!AU.ctx || vol < 0.002) return;
-  const c = AU.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = AU.noise;
+  const c = AU.ctx, t = c.currentTime + (delay || 0), s = c.createBufferSource(); s.buffer = AU.noise;
   const f = c.createBiquadFilter(); f.type = type || 'lowpass'; f.frequency.value = freq; if (q) f.Q.value = q;
   const g = c.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
   s.connect(f); f.connect(g); g.connect(panNode(pan));
@@ -735,14 +808,41 @@ const SFX = {
   thud() { noiseHit(0.3, 200, 0.4); tone(60, 0.35, 0.4, 'sine', 0, 30); },
   scream() {
     noiseHit(1.1, 1400, 0.7, 0, 'bandpass', 1.2); tone(900, 1.0, 0.25, 'sawtooth', 0, 70); tone(640, 1.0, 0.2, 'sawtooth', 0, 55);
+    tone(1310, 0.8, 0.12, 'square', -0.6, 180); tone(1245, 0.8, 0.12, 'square', 0.6, 170); tone(70, 1.2, 0.5, 'sine', 0, 24);
+  },
+  // the chase sting: a clashing cluster that slides down, a noise swell and a sub drop (softer with Gentler scare)
+  sting(soft) {
+    const k = soft ? 0.4 : 1;
+    [[233, 98], [247, 104], [349, 131], [370, 139]].forEach(([a, b], i) => tone(a, 1.4, 0.06 * k, 'sawtooth', i % 2 ? 0.5 : -0.5, b));
+    if (!soft) noiseHit(0.7, 900, 0.32, 0, 'bandpass', 0.8);
+    tone(95, 1.1, 0.45 * k, 'sine', 0, 28);
+  },
+  // something it does when you first glimpse it: a slow low swell and a thin high whine
+  glimpse(soft) { const k = soft ? 0.5 : 1; tone(42, 1.6, 0.32 * k, 'sine', 0, 55); tone(3900, 1.3, 0.018 * k, 'sine', 0, 3500); },
+  // a light going out: a relay clunk and the tube's tick, at a distance and side
+  clunk(dist, pan, delay) { const v = Math.pow(Math.max(0, 1 - dist / 30), 1.5); noiseHit(0.08, 900, 0.22 * v, pan, 'lowpass', 0, delay); tone(110, 0.12, 0.18 * v, 'square', pan, 60, delay); },
+  slam(pan, soft) { const k = soft ? 0.45 : 1; noiseHit(0.5, 260, 0.55 * k, pan); tone(70, 0.5, 0.45 * k, 'sine', pan, 34); noiseHit(1.4, 140, 0.12 * k, -pan, 'lowpass', 0, 0.09); },
+  // footsteps that are not its footsteps: slow, far and muffled, on one side
+  farSteps(pan) { for (let i = 0; i < 5; i++) { const d = 0.72 * i + Math.random() * 0.08; noiseHit(0.16, 170, 0.11 + i * 0.012, pan, 'lowpass', 0, d); tone(50, 0.18, 0.1, 'sine', pan, 36, d); } },
+  // whispering that moves from one ear to the other: short breathy syllables through a narrow band
+  whisperPass() {
+    const from = Math.random() < 0.5 ? -1 : 1, n = 7 + (Math.random() * 5 | 0);
+    for (let i = 0; i < n; i++) { const d = i * (0.1 + Math.random() * 0.07); noiseHit(0.09 + Math.random() * 0.08, 1500 + Math.random() * 2400, 0.06, from * (1 - 2 * i / n), 'bandpass', 7, d); }
   },
   win() { [262, 330, 392, 523].forEach((f, i) => tone(f, 1.2, 0.08, 'sine', 0, null, i * 0.12)); }
 };
 
 // ---------- game state ----------
-const G = { state: 'menu', t: 0, tapes: 0, unlocked: false, diff: DIFFS[SET.diff] || DIFFS[1], walked: 0, listenCd: 0, listenT: 0, catchT: 0, intro: 0, whisperT: 5, heartT: 0, chaseAmt: 0 };
+const G = { state: 'menu', t: 0, tapes: 0, unlocked: false, diff: DIFFS[SET.diff] || DIFFS[1], walked: 0, listenCd: 0, listenT: 0, catchT: 0, intro: 0, whisperT: 5, heartT: 0, chaseAmt: 0,
+  pulse: 0, near: 0, evT: 25, humCut: 0, ambK: 1, lunge: false };
+// lights forced off by events: panel i is dark while LSTART[i] <= clk < LOFF[i], then stutters back on (clk: play time)
+const LSTART = new Float32Array(N * N), LOFF = new Float32Array(N * N);
+let clk = 0;
+// the glimpse: where it stands, how long it has been seen, and when the next one may come
+const AP = { on: false, t: 0, seen: 0, limit: 0.6, cell: -1, x: 0, z: 0, cd: 30 };
 const P = { x: 0, z: 0, yaw: 0, pitch: 0, eye: 1.6, crouch: false, run: false, light: false, sta: 1, tired: false, san: 100, bat: 100, stride: 0, bob: 0, speed: 0 };
-const EN = { x: 0, z: 0, yaw: 0, state: 'wander', path: [], pi: 0, tx: 0, tz: 0, repath: 0, seeT: 0, sees: false, lost: 0, stepT: 0, phase: 0, twitch: 0, searchT: 0, lastX: 0, lastZ: 0 };
+const EN = { x: 0, z: 0, yaw: 0, state: 'wander', path: [], pi: 0, tx: 0, tz: 0, repath: 0, seeT: 0, sees: false, lost: 0, stepT: 0, phase: 0, twitch: 0, searchT: 0, lastX: 0, lastZ: 0,
+  rx: 0, rz: 0, ryaw: 0, stut: 0, glint: 0, glintT: 4 };
 let EXIT = { x: 0, z: 0 };
 
 function cellCentre(c) { return [((c % N) + 0.5) * C, (((c / N) | 0) + 0.5) * C]; }
@@ -796,10 +896,14 @@ function newRun(seed) {
   // entity: far away on foot
   let ec = 0, eb = -1;
   for (let i = 0; i < N * N; i++) { const s = dist[i] * (0.6 + r() * 0.4); if (dist[i] >= 12 && s > eb) { eb = s; ec = i; } }
-  [EN.x, EN.z] = cellCentre(ec); EN.state = 'wander'; EN.path = []; EN.pi = 0; EN.repath = 0; EN.sees = false; EN.lost = 0; EN.yaw = 0;
+  [EN.x, EN.z] = cellCentre(ec); EN.rx = EN.x; EN.rz = EN.z; EN.state = 'wander'; EN.path = []; EN.pi = 0; EN.repath = 0; EN.sees = false; EN.lost = 0; EN.yaw = 0;
   ent.visible = true; entShadow.visible = true;
   G.t = 0; G.tapes = 0; G.unlocked = false; G.walked = 0; G.listenCd = 0; G.listenT = 0; G.catchT = 0; G.intro = RM ? 0 : 0.8; G.chaseAmt = 0;
   G.diff = DIFFS[SET.diff] || DIFFS[1];
+  G.pulse = 0; G.near = 0; G.evT = 22 + r() * 12; G.humCut = 0; G.ambK = 1; G.lunge = false;
+  LSTART.fill(0); LOFF.fill(0); clk = 0;
+  AP.on = false; AP.cell = -1; AP.cd = 20 + r() * 15; appG.visible = false;
+  resetEntPose();
   hudObjective(); $('listen').hidden = true; $('chase').hidden = true;
   setTorch();
 }
@@ -1089,16 +1193,32 @@ function entUpdate(dt) {
     EN.yaw += dy * Math.min(1, dt * (EN.state === 'chase' ? 10 : 4));
   }
   pushOut(EN, 0.3);
-  // animation
+  // animation: it moves in jerks, shown at a few poses a second (each a little wrong), and now and then it stops dead
+  // for a moment and then jumps on; with reduced motion it moves smoothly and the head stays still
   EN.phase += moved * 2.1;
-  const sw = Math.sin(EN.phase), run = EN.state === 'chase' ? 1 : 0.55;
-  legL.rotation.x = sw * 0.55 * run; legR.rotation.x = -sw * 0.55 * run;
-  armL.rotation.x = -sw * 0.4 * run - (EN.state === 'chase' ? 0.5 : 0); armR.rotation.x = sw * 0.4 * run - (EN.state === 'chase' ? 0.5 : 0);
-  torso.rotation.x = EN.state === 'chase' ? 0.28 : 0.12;
-  EN.twitch -= dt;
-  if (EN.twitch <= 0) { EN.twitch = 0.8 + Math.random() * 2.5; head.rotation.z = RM ? 0 : (Math.random() - 0.5) * 0.9; head.rotation.y = (Math.random() - 0.5) * 0.6; }
-  ent.position.set(EN.x, Math.abs(Math.sin(EN.phase)) * 0.05, EN.z); ent.rotation.y = EN.yaw;
-  entShadow.position.set(EN.x, 0.012, EN.z);
+  EN.stut -= dt; EN.twitch -= dt;
+  const hunting = EN.state === 'chase' || EN.state === 'hunt';
+  if (RM || EN.stut <= 0) {
+    EN.stut = hunting ? 0.05 + Math.random() * 0.07 : (Math.random() < 0.12 ? 0.45 + Math.random() * 0.4 : 0.09 + Math.random() * 0.14);
+    const sw = Math.sin(EN.phase), run = hunting ? 1 : 0.55, jit = RM ? 0 : 1, reach = EN.state === 'chase' ? -0.75 : 0;
+    legL.rotation.x = sw * 0.55 * run; legR.rotation.x = -sw * 0.55 * run;
+    armL.rotation.x = -LEAN - sw * 0.35 * run + reach + (Math.random() - 0.5) * 0.3 * jit;
+    armR.rotation.x = -LEAN + sw * 0.35 * run + reach + (Math.random() - 0.5) * 0.3 * jit;
+    armL.rotation.z = 0.04 + Math.random() * 0.12 * jit; armR.rotation.z = -0.04 - Math.random() * 0.12 * jit;
+    upper.rotation.x = LEAN - (hunting ? 0.22 : 0) + (Math.random() - 0.5) * 0.1 * jit;
+    // the head hangs at a wrong angle, snaps to new ones, and turns to watch you when you are near
+    if (EN.twitch <= 0 && !RM) { EN.twitch = 0.6 + Math.random() * 2.2; head.rotation.z = HEAD_ROT.z + (Math.random() - 0.5) * 1.0; }
+    let hy = 0;
+    if (d < 18) { hy = Math.atan2(-(P.x - EN.x), -(P.z - EN.z)) - EN.yaw; while (hy > Math.PI) hy -= 2 * Math.PI; while (hy < -Math.PI) hy += 2 * Math.PI; hy = Math.max(-1.2, Math.min(1.2, hy)); }
+    head.rotation.y = hy;
+    EN.rx = EN.x; EN.rz = EN.z; EN.ryaw = EN.yaw;
+  }
+  ent.position.set(EN.rx, 0, EN.rz); ent.rotation.y = EN.ryaw;
+  entShadow.position.set(EN.rx, 0.012, EN.rz);
+  // its eyes: always when it is close or chasing, otherwise only a glint now and then down the dark
+  EN.glintT -= dt; EN.glint -= dt;
+  if (EN.glintT <= 0) { EN.glintT = 3 + Math.random() * 7; EN.glint = 0.25 + Math.random() * 0.3; }
+  eyeL.visible = eyeR.visible = d < 13 || EN.state === 'chase' || EN.glint > 0;
   // footsteps you can hear through the walls (muffled)
   EN.stepT -= moved;
   if (EN.stepT <= 0) { EN.stepT = EN.state === 'chase' ? 1.3 : 0.95; SFX.entStep(d, Math.sin(relAngle(EN.x, EN.z)), !los(EN.x, EN.z, P.x, P.z)); }
@@ -1106,37 +1226,127 @@ function entUpdate(dt) {
 }
 function chaseStart() {
   toast('<span style="color:var(--danger)">Run</span>', 1.2);
+  SFX.sting(SET.gentle);
   if (!RM) shake = 0.5;
 }
 
 // ---------- caught and won ----------
 let shake = 0;
+const _hv = new THREE.Vector3(), _hf = new THREE.Vector3();
 function caught() {
   G.state = 'caught'; G.catchT = 0;
   $('chase').hidden = true; $('touch').hidden = true;
-  // it is right in front of you
-  const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw);
-  EN.x = P.x + fx * 0.75; EN.z = P.z + fz * 0.75; EN.yaw = Math.atan2(fx, fz);
-  ent.position.set(EN.x, 0, EN.z); ent.rotation.y = EN.yaw;
-  armL.rotation.x = armR.rotation.x = -1.2; head.rotation.set(0, 0, 0);
-  if (SET.gentle || RM) SFX.thud(); else { SFX.scream(); shake = 1; }
+  if (AP.on) apHide(false);
+  const soft = SET.gentle || RM;
+  // it is right in front of you. Gentler scare or reduced motion: it stands there and the screen fades. Otherwise it
+  // lunges: the head leaves the neck and comes at your face, the eyes widen, then a cut to black (never a white flash)
+  const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), at = soft ? 0.75 : 1.15;
+  EN.x = P.x + fx * at; EN.z = P.z + fz * at; EN.yaw = Math.atan2(fx, fz);
+  EN.rx = EN.x; EN.rz = EN.z; EN.ryaw = EN.yaw;
+  ent.position.set(EN.x, 0, EN.z); ent.rotation.y = EN.yaw; entShadow.position.set(EN.x, 0.012, EN.z);
+  resetEntPose();
+  armL.rotation.x = armR.rotation.x = -LEAN - 1.15; armL.rotation.z = 0.25; armR.rotation.z = -0.25;
+  eyeL.visible = eyeR.visible = true;
+  G.lunge = !soft;
+  if (G.lunge) { ent.updateMatrixWorld(true); scene.attach(head); _hf.copy(head.position); neck.visible = false; }
+  else head.rotation.set(0, 0, 0);
+  if (soft) SFX.thud(); else { SFX.scream(); shake = 1; }
 }
 function caughtUpdate(dt) {
   G.catchT += dt;
-  const lookPitch = Math.atan2(2.45 - P.eye, 0.75);
-  P.pitch += (lookPitch - P.pitch) * Math.min(1, dt * 9);
   const fl = $('flash');
-  if (SET.gentle || RM) fl.style.opacity = Math.min(1, G.catchT / 0.8);
-  else fl.style.opacity = G.catchT < 0.9 ? 0 : Math.min(1, (G.catchT - 0.9) / 0.4);
-  $('red').style.opacity = SET.gentle || RM ? 0 : Math.max(0, 1 - G.catchT);
+  if (G.lunge) {
+    const k = Math.min(1, Math.max(0, (G.catchT - 0.12) / 0.17)), e = k * k * (3 - 2 * k);
+    _hv.set(P.x - Math.sin(P.yaw) * 0.5, P.eye + 0.04, P.z - Math.cos(P.yaw) * 0.5);
+    head.position.lerpVectors(_hf, _hv, e);
+    if (k > 0) { head.position.x += (Math.random() - 0.5) * 0.012; head.position.y += (Math.random() - 0.5) * 0.012; }
+    head.lookAt(cam.position); head.rotateY(Math.PI); head.rotateZ(0.3 * (1 - e) + 0.12);
+    eyeL.scale.set(1 + e * 0.25, 1 + e * 0.6, 1); eyeR.scale.set(1 + e * 0.25, 1 + e * 0.6, 1);
+    const lookPitch = Math.atan2(head.position.y - P.eye, Math.max(0.2, Math.hypot(head.position.x - P.x, head.position.z - P.z)));
+    P.pitch += (lookPitch - P.pitch) * Math.min(1, dt * 14);
+    fl.style.opacity = G.catchT < 0.95 ? 0 : 1;
+    $('red').style.opacity = Math.max(0, 0.9 - G.catchT * 0.6).toFixed(2);
+  } else {
+    const lookPitch = Math.atan2(2.55 - P.eye, 0.75);
+    P.pitch += (lookPitch - P.pitch) * Math.min(1, dt * 9);
+    fl.style.opacity = Math.min(1, G.catchT / 0.8);
+    $('red').style.opacity = 0;
+  }
   applyCamera(dt);
   if (G.catchT > 1.6) { endGame(false); fl.style.opacity = 0; }
+}
+
+// ---------- things that happen on their own: none of them can hurt you ----------
+// the longest straight run of cells from where you stand (open or doorway walls), preferring what is in front of you
+function findCorridor(minK, inView) {
+  const cx = Math.max(0, Math.min(N - 1, Math.floor(P.x / C))), cz = Math.max(0, Math.min(N - 1, Math.floor(P.z / C)));
+  let best = null;
+  for (const [dx, dz] of DIRS) {
+    const cells = [idx(cx, cz)];
+    let x = cx, z = cz;
+    for (let k = 1; k <= 7; k++) { if (wallType(x, z, dx, dz) === 1) break; x += dx; z += dz; cells.push(idx(x, z)); }
+    if (cells.length - 1 < minK) continue;
+    const [ex, ez] = cellCentre(cells[cells.length - 1]), a = Math.abs(relAngle(ex, ez));
+    if (inView && a > cam.fov * Math.PI / 360 * 0.85) continue;
+    const score = cells.length - a * 2;
+    if (!best || score > best.score) best = { cells, score, dx, dz };
+  }
+  return best;
+}
+function apTry(dE) {
+  if (EN.state === 'chase' || EN.state === 'hunt' || dE < 18) return false;
+  const cor = findCorridor(3, true);
+  if (!cor) return false;
+  for (const k of [4, 3, 5]) { // 14 to 22 m away: far enough to doubt, close enough to see
+    if (k >= cor.cells.length) continue;
+    const c = cor.cells[k], [cx, cz] = cellCentre(c), x = cx + cor.dx * 1.1, z = cz + cor.dz * 1.1;
+    if (Math.hypot(x - EN.x, z - EN.z) < 10 || !los(P.x, P.z, x, z)) continue;
+    AP.on = true; AP.t = 0; AP.seen = 0; AP.limit = 0.35 + Math.random() * 0.55; AP.cell = c; AP.x = x; AP.z = z;
+    appG.position.set(x, 0, z); appG.rotation.y = Math.atan2(-(P.x - x), -(P.z - z)); appG.visible = true;
+    return true;
+  }
+  return false;
+}
+function apHide(lightsOut) {
+  if (lightsOut && AP.cell >= 0) { // the light above it dies as it goes
+    LSTART[AP.cell] = clk; LOFF[AP.cell] = clk + 2.4;
+    SFX.clunk(Math.hypot(AP.x - P.x, AP.z - P.z), Math.sin(relAngle(AP.x, AP.z)));
+  }
+  AP.on = false; appG.visible = false; AP.cell = -1;
+}
+function apUpdate(dt, dE) {
+  if (!AP.on) { AP.cd -= dt; if (AP.cd <= 0) AP.cd = apTry(dE) ? 35 + Math.random() * 45 : 3; return; }
+  AP.t += dt;
+  const d = Math.hypot(AP.x - P.x, AP.z - P.z);
+  const inView = Math.abs(relAngle(AP.x, AP.z)) < cam.fov * Math.PI / 360 * 1.1 && los(P.x, P.z, AP.x, AP.z);
+  if (inView) { if (AP.seen === 0) { SFX.glimpse(SET.gentle); P.san = Math.max(0, P.san - 5); } AP.seen += dt; }
+  if (AP.seen > AP.limit || d < 9 || AP.t > 10 || dE < 12 || EN.state === 'chase') apHide(AP.seen > 0);
+}
+// lights dying one by one down the corridor toward you, then stuttering back on
+function blackout() {
+  const cor = findCorridor(2, true);
+  if (!cor) return false;
+  const n = cor.cells.length;
+  for (let j = 0; j < n; j++) {
+    const i = cor.cells[n - 1 - j], [x, z] = cellCentre(i), at = j * 0.24;
+    LSTART[i] = clk + at; LOFF[i] = clk + n * 0.24 + 2.4 + j * 0.12;
+    SFX.clunk(Math.hypot(x - P.x, z - P.z), Math.sin(relAngle(x, z)), at);
+  }
+  return true;
+}
+function randomEvent(dE) {
+  const r = Math.random(), side = Math.random() < 0.5 ? -0.85 : 0.85;
+  if (r < 0.3 && blackout()) return;
+  if (r < 0.48 && dE > 24) SFX.farSteps(side);
+  else if (r < 0.64) SFX.slam(side, SET.gentle);
+  else if (r < 0.84) SFX.whisperPass();
+  else G.humCut = 4 + Math.random() * 2;
 }
 
 // ---------- the frame ----------
 const fwd = new THREE.Vector3();
 function update(dt) {
-  G.t += dt;
+  G.t += dt; clk += dt;
   // movement
   let ix = 0, iz = 0;
   if (K.KeyW || K.ArrowUp) iz += 1; if (K.KeyS || K.ArrowDown) iz -= 1;
@@ -1230,17 +1440,25 @@ function update(dt) {
   const chasing = EN.state === 'chase' || EN.state === 'hunt';
   $('chase').hidden = !(EN.state === 'chase' && EN.sees);
   G.chaseAmt += ((chasing ? Math.max(0.35, 1 - dE / 26) : 0) - G.chaseAmt) * Math.min(1, dt * 2);
+  G.near = Math.max(0, 1 - dE / 14);
   G.heartT -= dt;
-  if (dE < 16 && G.heartT <= 0) { const k = 1 - dE / 16; SFX.heart(0.15 + k * 0.35); G.heartT = 1.1 - k * 0.65; }
+  if (dE < 18 && G.heartT <= 0) { const k = 1 - dE / 18; SFX.heart(0.15 + k * 0.4); G.heartT = 1.15 - k * 0.72; G.pulse = k; }
+  G.pulse = Math.max(0, G.pulse - dt * 2.4);
   G.whisperT -= dt;
-  if (P.san < 35 && G.whisperT <= 0) { SFX.whisper(); G.whisperT = 2 + Math.random() * 5 * (P.san / 35 + 0.3); }
+  if (P.san < 35 && G.whisperT <= 0) { if (Math.random() < 0.4) SFX.whisperPass(); else SFX.whisper(); G.whisperT = 2 + Math.random() * 5 * (P.san / 35 + 0.3); }
+  // things that happen on their own; more often as sanity falls, never mid-chase or in the first seconds
+  G.evT -= dt;
+  if (G.evT <= 0) { G.evT = (15 + Math.random() * 22) * (0.55 + 0.45 * P.san / 100); if (!chasing && G.t > 8) randomEvent(dE); }
+  if (G.humCut > 0) { G.humCut -= dt; if (G.humCut <= 0) SFX.clunk(3, 0); }
+  apUpdate(dt, dE);
   // HUD
   const sec = Math.floor(G.t);
   if (hudLast.t !== sec) { hudLast.t = sec; hudEls.clock.textContent = fmt(G.t); }
   setBar(hudEls.sta, 'sta', P.sta, P.tired);
   setBar(hudEls.san, 'san', P.san / 100, P.san < 25);
   setBar(hudEls.bat, 'bat', P.bat / 100, P.bat < 15);
-  const v = 0.45 + (1 - P.san / 100) * 0.45;
+  // the edges close in with low sanity and as it nears, and throb with the heartbeat (steady with reduced motion)
+  const v = Math.min(1, 0.45 + (1 - P.san / 100) * 0.4 + G.near * 0.2 + (RM ? 0 : G.pulse * 0.22));
   $('vig').style.opacity = v.toFixed(2);
   $('red').style.opacity = (G.chaseAmt * (RM ? 0.4 : 0.55 + Math.sin(G.t * 7) * 0.2)).toFixed(2);
   applyCamera(dt);
@@ -1252,6 +1470,9 @@ function applyCamera(dt) {
   if (shake > 0 && !RM) { const s = shake * shake * 0.06; sx = (Math.random() - 0.5) * s; sy = (Math.random() - 0.5) * s; shake = Math.max(0, shake - dt * 1.6); }
   if (G.intro > 0) { G.intro -= dt; const k = Math.max(0, G.intro / 0.8); y = y + k * k * 3.2; if (G.intro <= 0) { SFX.thud(); if (!RM) shake = 0.6; } }
   cam.position.set(P.x, y, P.z);
+  // the view narrows a little as it nears, as if the room were stretching (not with reduced motion)
+  const wantFov = BASE_FOV - (RM || G.state !== 'play' ? 0 : G.near * G.near * 7);
+  if (Math.abs(cam.fov - wantFov) > 0.05) { cam.fov += (wantFov - cam.fov) * Math.min(1, dt * 2.5); cam.updateProjectionMatrix(); }
   let warp = 0;
   if (!RM && P.san < 20 && G.state === 'play') warp = Math.sin(G.t * 1.3) * (20 - P.san) / 20 * 0.06;
   cam.rotation.set(P.pitch + sy, P.yaw + sx, warp);
@@ -1268,9 +1489,18 @@ function updateLights(dt) {
     const cx = ((i % N) + 0.5) * C, cz = (((i / N) | 0) + 0.5) * C;
     const de = ent.visible ? Math.hypot(EN.x - cx, EN.z - cz) : 99;
     let lv = 1;
-    if (PAN[i] === 2 || de < 9) {
-      if (RM) lv = 0.5;
-      else { const n = Math.sin(t * 17 + i * 7.13) + Math.sin(t * 41.3 + i * 3.71) * 0.7 + Math.sin(t * 5.1 + i) * 0.5; lv = n > (de < 9 ? 0.2 : -0.6) ? 1 : 0.15; }
+    // forced off by an event, then stuttering back on; dead right around it (it drinks the light); flickering harder
+    // the closer it is; steady and dim instead of flickering with reduced motion
+    if (clk >= LSTART[i] && clk < LOFF[i]) lv = 0;
+    else if (de < 4.5) lv = 0;
+    else if (LOFF[i] > 0 && clk >= LOFF[i] && clk < LOFF[i] + 0.5) lv = RM ? 0.5 : (Math.sin(t * 53 + i) > 0 ? 1 : 0.1);
+    else if (PAN[i] === 2 || de < 13 || i === AP.cell) {
+      if (RM) lv = de < 13 ? 0.35 : 0.5;
+      else {
+        const n = Math.sin(t * 17 + i * 7.13) + Math.sin(t * 41.3 + i * 3.71) * 0.7 + Math.sin(t * 5.1 + i) * 0.5;
+        const thr = de < 13 ? -0.6 + (13 - de) / 8.5 * 1.5 : i === AP.cell ? 0 : -0.6;
+        lv = n > thr ? 1 : 0.12;
+      }
     }
     if (setPanel(i, lv)) changed = true;
   }
@@ -1291,16 +1521,25 @@ function updateLights(dt) {
   const lowG = SET.gfx === 'low';
   for (let k = 0; k < 2; k++) { const i = pl[k].userData.i; pl[k].intensity = lowG || i == null || i < 0 ? 0 : 0.6 * (panelLevel[i] > 0.5 ? 1 : 0.15); }
   const near = Math.max(0, 1 - dE / 12);
-  amb.intensity = AMB * (1 - near * 0.3) * (near > 0.2 && !RM && Math.sin(t * 23) > 0.6 ? 0.8 : 1);
+  // the room goes darker when the panel over you is out
+  const pc = Math.max(0, Math.min(N - 1, Math.floor(cam.position.x / C))) + Math.max(0, Math.min(N - 1, Math.floor(cam.position.z / C))) * N;
+  G.ambK += ((G.state === 'play' && PAN[pc] !== 1 && panelLevel[pc] < 0.2 ? 0.5 : 1) - G.ambK) * Math.min(1, dt * 4);
+  amb.intensity = AMB * G.ambK * (1 - near * 0.4) * (near > 0.2 && !RM && Math.sin(t * 23) > 0.6 ? 0.8 : 1);
   if (P.light && P.bat < 12 && !RM) torch.intensity = Math.random() < 0.15 ? 0.3 : 1.9;
 }
 function updateAudio(dt) {
   if (!AU.ctx) return;
   const playing = G.state === 'play' || G.state === 'caught' || G.state === 'menu';
   const dE = ent.visible ? Math.hypot(EN.x - P.x, EN.z - P.z) : 99;
-  const near = Math.max(0, 1 - dE / 12);
+  const near = Math.max(0, 1 - dE / 14), close = Math.max(0, 1 - dE / 5), inPlay = G.state === 'play';
   const tt = AU.ctx.currentTime;
-  AU.hum.gain.setTargetAtTime(playing ? 0.8 + near * 0.6 : 0.25, tt, 0.3);
+  // the hum gets louder, rougher and out of tune as it nears, then almost stops when it is right there; an event can
+  // cut it for a few seconds
+  const cut = inPlay && G.humCut > 0 ? 0.03 : 1;
+  AU.hum.gain.setTargetAtTime(playing ? (0.8 + near * 0.4) * (1 - close * 0.85) * cut : 0.25, tt, G.humCut > 0 ? 0.05 : 0.3);
+  AU.dist.gain.setTargetAtTime(inPlay ? near * near * 0.3 * (1 - close * 0.8) * cut : 0, tt, 0.3);
+  AU.o1.frequency.setTargetAtTime(60 - near * 4.5, tt, 0.5);
+  AU.dread.gain.setTargetAtTime(inPlay || G.state === 'caught' ? Math.pow(Math.max(0, 1 - dE / 22), 2) * 0.24 : 0, tt, 0.5);
   AU.buzz.gain.setTargetAtTime(0.02 + near * 0.05 * (Math.random() < 0.3 ? 1 : 0.2), tt, 0.05);
   AU.drone.gain.setTargetAtTime(G.state === 'play' ? G.chaseAmt * 0.11 : 0, tt, 0.4);
   AU.droneF.frequency.setTargetAtTime(160 + G.chaseAmt * 900, tt, 0.4);
@@ -1334,7 +1573,7 @@ ent.visible = false; entShadow.visible = false;
 show('menu');
 requestAnimationFrame(frame);
 // hooks for automated checks only
-if (navigator.webdriver) window.__bre = { info: () => renderer.info.render, G, P, EN, tapes, waters, get EXIT() { return EXIT; }, newRun, startGame, los, pathTo, BOX: () => BOX, PAN: () => PAN, Ew: () => Ew, Sw: () => Sw, N, C, caught, endGame, setState: (s) => { G.state = s; }, show };
+if (navigator.webdriver) window.__bre = { info: () => renderer.info.render, G, P, EN, tapes, waters, get EXIT() { return EXIT; }, newRun, startGame, los, pathTo, BOX: () => BOX, PAN: () => PAN, Ew: () => Ew, Sw: () => Sw, N, C, caught, endGame, setState: (s) => { G.state = s; }, show, AP, apTry, blackout, randomEvent, resetEntPose, ent, appG };
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="backrooms-escape" defer></script>
