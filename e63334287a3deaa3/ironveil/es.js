@@ -58,11 +58,11 @@
     'The Clocktower': 'La torre del reloj', 'Sniper overwatch over an occupied town while a courier crosses the square.': 'Cubre con el fusil de precisión a un mensajero que cruza la plaza de un pueblo ocupado.',
     'Rail Yard': 'La playa de vías', 'Charges on a fuel train, a fuse already burning, and a truck out of the yard.': 'Cargas en un tren de combustible, una mecha ya encendida y un camión para salir de la estación.',
     'Exit': 'Salida', 'Treeline': 'Arboleda', 'Radio': 'Radio', 'Mast': 'Mástil', 'Power': 'Corriente', 'Charges': 'Cargas',
-    // ---- mission 2, The Radio Mast
-    'The Radio Mast': 'El mástil de radio', 'Normandy, France. 6 June 1944, 04:10': 'Normandía, Francia. 6 de junio de 1944, 04:10',
+    // ---- mission 8 (mission 2 until December 2026), The Radio Mast
+    'The Radio Mast': 'El mástil de radio', 'Ardennes, 22 December 1944': 'Ardenas, 22 de diciembre de 1944', 'Ardennes, Belgium. 22 December 1944, 04:10': 'Ardenas, Bélgica. 22 de diciembre de 1944, 04:10',
     'A signals compound with three ways in. Silence the transmitter before it calls in the guns, then bring down the mast.': 'Un recinto de transmisiones con tres entradas. Calla el transmisor antes de que llame a la artillería y luego derriba el mástil.',
     'Silence the transmitter': 'Calla el transmisor', 'Bring down the mast': 'Derriba el mástil', 'Get to the treeline': 'Llega a la arboleda',
-    'That mast is how they call the guns down on the beaches. Kill the transmitter in the bunker, then drop the mast.': 'Con ese mástil dirigen los cañones contra las playas. Destruye el transmisor del búnker y luego tira el mástil.',
+    'That mast is how they call the guns down on our lines. Kill the transmitter in the bunker, then drop the mast.': 'Con ese mástil dirigen los cañones contra nuestras líneas. Destruye el transmisor del búnker y luego tira el mástil.',
     'Three ways in: the main gate, the drainage ditch on the west side, or the broken fence behind the generator.': 'Tres entradas: la puerta principal, la zanja de desagüe del lado oeste o la cerca rota detrás del generador.',
     'If they see you, that radio starts calling for artillery. Keep out of the searchlight.': 'Si te ven, esa radio empezará a pedir artillería. No te metas en el reflector.',
     'Radio is dead. That is both. Get to the treeline, north-west. Go!': 'La radio está muerta. Ya están los dos. Ve a la arboleda, al noroeste. ¡Vamos!',
@@ -75,7 +75,7 @@
     'Guns called: {t}': 'Cañones pedidos: {t}', 'Incoming!': '¡Obuses!', 'Spotted by the searchlight!': '¡Te vio el reflector!', 'The guns found you.': 'Los cañones te encontraron.',
     'You go back in from your last charge.': 'Vuelves a entrar desde tu última carga.', 'You go back in from the woods.': 'Vuelves a entrar desde el bosque.',
     'The mast is down and the radio is silent. The guns stay blind until dawn.': 'El mástil cayó y la radio calla. Los cañones siguen ciegos hasta el amanecer.',
-    // ---- mission 3, Bridge at Dawn
+    // ---- mission 2, Bridge at Dawn
     'Bridge at Dawn': 'El puente al amanecer', 'Normandy, France. 6 June 1944, 05:48': 'Normandía, Francia. 6 de junio de 1944, 05:48',
     'The only bridge for miles that will carry a tank, and it is wired to blow. Cut the wires, then hold the bridge through three counter-attacks.': 'El único puente en kilómetros que aguanta un tanque, y está minado para volarlo. Corta los cables y luego defiende el puente de tres contraataques.',
     'Cut the wires on both charges': 'Corta los cables de las dos cargas', 'Hold the bridge': 'Defiende el puente', 'The bridge is held': 'El puente resiste', 'Attacks beaten': 'Ataques rechazados',
@@ -89,7 +89,7 @@
     'The river bank will take you most of the way in without being seen.': 'La orilla del río te lleva casi hasta allí sin que te vean.',
     'One set of wires cut. The other charge is over the far pier.': 'Un juego de cables cortado. La otra carga está sobre el pilar del fondo.',
     'Both charges are dead. The bridge is ours. Now keep it: they will want it back.': 'Las dos cargas están anuladas. El puente es nuestro. Ahora consérvalo: querrán recuperarlo.',
-    // ---- mission 4, Rail Yard
+    // ---- mission 3, Rail Yard
     'Normandy, 7 June 1944': 'Normandía, 7 de junio de 1944', 'Normandy, France. 7 June 1944, 01:20': 'Normandía, Francia. 7 de junio de 1944, 01:20',
     'A fuel train with steam up, bound for their tanks. Three charges on one fuse: the first one you set starts it burning. Then get to the truck.': 'Un tren de combustible con la caldera encendida, rumbo a sus tanques. Tres cargas con una sola mecha: la primera que pongas la enciende. Después, ve al camión.',
     'Truck': 'Camión', 'Get to the truck behind the engine shed': 'Llega al camión detrás del depósito de locomotoras', 'Set the charges on the fuel train': 'Pon las cargas en el tren de combustible',
@@ -105,7 +105,7 @@
     'There she goes!': '¡Ahí va!', 'In! Get in, go!': '¡Adentro! ¡Sube, vamos!', 'The fuse burned down before all three charges were set.': 'La mecha se consumió antes de que pusieras las tres cargas.',
     'You go back in from the gardens.': 'Vuelves a entrar desde los jardines.',
     'The fuel train burned until morning. Whatever tanks were waiting for it are going nowhere.': 'El tren de combustible ardió hasta la mañana. Los tanques que lo esperaban no van a ir a ninguna parte.',
-    // ---- mission 5, The Clocktower
+    // ---- mission 4, The Clocktower
     'Normandy, 8 June 1944': 'Normandía, 8 de junio de 1944', 'Normandy, France. 8 June 1944, 21:40': 'Normandía, Francia. 8 de junio de 1944, 21:40',
     'Marcel has the plans of the coast batteries and has to cross the square. Get up the clock tower and keep him alive with the rifle.': 'Marcel lleva los planos de las baterías de la costa y tiene que cruzar la plaza. Sube a la torre del reloj y mantenlo con vida con el fusil.',
     'Get into the clock tower': 'Entra en la torre del reloj', 'Climb to the belfry': 'Sube al campanario', 'Keep Marcel alive across the square': 'Mantén a Marcel con vida mientras cruza la plaza', 'Get down from the tower': 'Baja de la torre', 'Get to the truck in the orchard lane': 'Llega al camión del camino de los huertos',
@@ -154,7 +154,7 @@
     'Three guns: the farmyard, the orchard, and one by the church. Put a charge on each. Go quiet if you can.': 'Tres cañones: el corral, el huerto y uno junto a la iglesia. Pon una carga en cada uno. Ve en silencio si puedes.',
     'That is all three. Rally at the wayside cross, north end of the lane. Move!': 'Ya son los tres. Reúnete en la cruz del camino, al norte del sendero. ¡Muévete!',
     'One gun down. They know you are here now. Keep moving.': 'Un cañón menos. Ya saben que estás aquí. No te detengas.', 'Two down. One more and the sky is ours.': 'Van dos. Uno más y el cielo es nuestro.',
-    // ---- mission 6, The Battery
+    // ---- mission 5, The Battery
     'The Battery': 'La batería', 'Normandy, 9 June 1944': 'Normandía, 9 de junio de 1944', 'Normandy, France. 9 June 1944, 03:10': 'Normandía, Francia. 9 de junio de 1944, 03:10',
     'Four big guns in the dunes are still shelling the beach. A charge on each breech, then the flare from the post on the point so the ships know.': 'Cuatro cañones grandes en las dunas siguen bombardeando la playa. Una carga en cada recámara y luego la bengala desde el puesto de la punta, para que los barcos lo sepan.',
     'Boat': 'Lancha', 'Get down to the boat on the beach': 'Baja a la lancha de la playa', 'Command post': 'Puesto de mando', 'Gun 1': 'Cañón 1', 'Gun 2': 'Cañón 2', 'Gun 3': 'Cañón 3', 'Gun 4': 'Cañón 4',
@@ -175,7 +175,7 @@
     'There! The ships have found them. Keep your head down.': '¡Ahí! Los barcos les han dado. Agacha la cabeza.', 'That broke them. Down to the beach: the boat is in!': 'Eso los ha roto. Baja a la playa: ¡la lancha ha llegado!',
     'In! Get in, we are going!': '¡Dentro! ¡Sube, que nos vamos!', 'You go back in from the fields.': 'Vuelves a entrar desde los campos.',
     'The guns on the point never fired again. At first light the supply ships came in under the dunes.': 'Los cañones de la punta no volvieron a disparar. Al amanecer, los barcos de suministros llegaron al pie de las dunas.',
-    // ---- mission 7, The Crossroads
+    // ---- mission 6, The Crossroads
     'The Crossroads': 'El cruce', 'Normandy, 11 June 1944': 'Normandía, 11 de junio de 1944', 'Les Quatre-Chemins, Normandy. 11 June 1944, 05:40': 'Les Quatre-Chemins, Normandía. 11 de junio de 1944, 05:40',
     'Hold the village where four roads meet until the relief column comes. Their armour will come too: a charge on the engine deck stops a tank.': 'Defiende el pueblo donde se cruzan cuatro caminos hasta que llegue la columna de relevo. Sus blindados también vendrán: una carga en la cubierta del motor detiene un tanque.',
     'Relief column': 'Columna de relevo', 'Meet the relief column on the north road': 'Reúnete con la columna de relevo en la carretera del norte', 'Square': 'Plaza', 'Barricade': 'Barricada', 'Gardens': 'Jardines',
@@ -196,7 +196,7 @@
     'That is both of them! And there is the relief column, on the north road. Go and meet them.': '¡Ya son los dos! Y ahí está la columna de relevo, en la carretera del norte. Ve a su encuentro.',
     'You go back to the square.': 'Vuelves a la plaza.',
     'The relief column came up the north road at eight. The crossroads held, and their armour never got through.': 'La columna de relevo llegó por la carretera del norte a las ocho. El cruce resistió, y sus blindados nunca pasaron.',
-    // ---- mission 8, The Château
+    // ---- mission 7, The Château
     'The Château': 'El château', 'Normandy, 13 June 1944': 'Normandía, 13 de junio de 1944', 'Château de Mérival, Normandy. 13 June 1944, 01:50': 'Château de Mérival, Normandía. 13 de junio de 1944, 01:50',
     'Raid their corps headquarters in a château behind the line: blow the general\'s safe, take the plans, silence their radio and get out.': 'Asalta su cuartel general de cuerpo en un château tras la línea: vuela la caja fuerte del general, llévate los planes, silencia su radio y sal de allí.',
     'House': 'Casa', 'Study': 'Despacho', 'Signals office': 'Oficina de transmisiones', 'Stable yard': 'Patio de las cuadras', 'Back gate': 'Puerta trasera', 'Forecourt': 'Patio de entrada', 'Huts': 'Barracones',
@@ -219,5 +219,16 @@
     'Their maps as well. Good: keep going.': 'También sus mapas. Bien: sigue.',
     'You go back in from your last checkpoint.': 'Vuelves a entrar desde tu último punto de control.', 'You go back in through the breach in the park wall.': 'Vuelves a entrar por la brecha del muro del parque.',
     'By noon the plans were across the Channel. When their counter-attack came two days later, our guns were waiting for it.': 'A mediodía los planes ya habían cruzado el Canal. Cuando llegó su contraataque, dos días después, nuestros cañones lo estaban esperando.',
+    // ---- the title menu's lines and the loading screen's tips (js/title.js, December 2026)
+    'Pick any mission you have opened. The ones you have finished show your best grade.': 'Elige cualquier misión que tengas abierta. Las que ya terminaste muestran tu mejor nota.',
+    'Graphics, difficulty, look speed, sound, blood and the hints.': 'Gráficos, dificultad, velocidad de la vista, sonido, sangre y las pistas.',
+    'Every key, and how to play on a phone or tablet.': 'Todas las teclas, y cómo jugar en un teléfono o una tableta.',
+    'Leave for the Back Room.': 'Volver a The Back Room.',
+    'Every wound heals a little less than the one before. Coming back in at a checkpoint puts you right.': 'Cada herida se cura un poco menos que la anterior. Volver desde un punto de control te deja como nuevo.',
+    'A red dot on the radar is a man who has just fired, or one your squad can see.': 'Un punto rojo en el radar es un hombre que acaba de disparar, o uno que tu escuadra ve.',
+    'A grenade gets men out from behind cover.': 'Una granada saca a los hombres de detrás de su cobertura.',
+    'A charge needs a clear line: no wall between you and the target.': 'Una carga necesita la línea libre: ningún muro entre tú y el objetivo.',
+    'Out of fire for a few seconds, your health starts to come back.': 'Unos segundos lejos del fuego y tu salud empieza a volver.',
+    'From behind, the rifle butt kills without a sound.': 'Por la espalda, la culata mata sin hacer ruido.',
   });
 })();

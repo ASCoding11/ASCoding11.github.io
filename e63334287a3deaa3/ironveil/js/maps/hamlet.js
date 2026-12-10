@@ -89,7 +89,7 @@
       for (const gz of [23.5, 17.5]) { b.box('stone', 0.7, 2.1, 0.7, Y.x1, 1.05, gz, { ch: 0.05 }); b.box('stone', 0.86, 0.16, 0.86, Y.x1, 2.15, gz, { ch: 0.04, col: 1.2 }); b.col(Y.x1, 1.1, gz, 0.7, 2.2, 0.7); }
       // the farmhouse is held, and is the way on: in by the door off the walled court the trench comes up in, through two
       // rooms, out by the door on the yard. (Turned half round: its own +x end is the west end, its front faces the yard.)
-      PR.farmhouse(b, -22, 30.5, Math.PI, 13, 7, { shutter: 'paint_blue', chimneys: 2, lit: [1], part: [0.275, 0.5, 2], lamps: [[3.4, 0.6], [-3.2, -0.4]],
+      PR.farmhouse(b, -22, 30.5, Math.PI, 13, 7, { shutter: 'paint_blue', chimneys: 2, lit: [1], part: [0.275, 0.5, 2], lamps: [[3.4, 0.6], [-3.2, -0.4]], wear: 0.9, cave: true,      // (well worn, part of its roof fallen in: December 2026, second pass)
         open: [['r', -0.5, 2, true], ['f', -4, 2, true], ['f', -1.25, 1.1], ['f', 2, 1.1], ['f', 4.5, 1.1], ['l', 0, 1.1]] });
       PR.wall(b, Y.x0, 27.2, -28.5, 27.2, 1.7);                                                                    // the court's north wall: no way round the house
       PR.table(b, -25.4, 32.95, 0); PR.crates(b, -27.3, 28.5, 1.5, 2); PR.barrel(b, -23.1, 33.0);                  // the west room: a signals table, stores
@@ -109,8 +109,8 @@
       PR.sandbags(b, 2.9, -3.2, 6.8, -3.4, 4); PR.sandbags(b, 6.8, -3.4, 7.0, -5.6, 4); PR.sandbags(b, -3.2, -12.2, -6.6, -12.4, 4); PR.sandbags(b, -6.6, -12.4, -6.8, -10.6, 3);
       PR.lamp(b, 4.4, -12.0, -2.2, 3.6); PR.signpost(b, -4.0, -3.8, 0.4);
       PR.hedgehog(b, -1.9, -17.5); PR.hedgehog(b, 1.6, -18.4); PR.wireCoil(b, 3.4, -17.6, 6.4, -18.2); PR.wireCoil(b, -3.6, -17.8, -7.0, -17.0);
-      PR.house(b, 15, -17.5, 0, 10, 6.5, { mat: 'plaster', lit: [1], shutter: 'paint_red' });
-      PR.house(b, -17, -18.5, 0, 11, 7, { mat: 'stone', lit: [], shutter: 'paint_dark', chimneys: 2 });
+      PR.house(b, 15, -17.5, 0, 10, 6.5, { mat: 'plaster', lit: [1], shutter: 'paint_red', wear: 0.95, burnt: 0, cave: true });      // (second pass: old and stained, its plaster coming away, part of its roof in)
+      PR.house(b, -17, -18.5, 0, 11, 7, { mat: 'stone', lit: [], shutter: 'paint_dark', chimneys: 2, wear: 1, burnt: 1, shell: true });      // (burnt out to its walls; nothing could see over it before or after)
       PR.wall(b, 7.5, -14.2, 7.5, -28, 1.4); PR.wall(b, -8.5, -14.6, -8.5, -30, 1.4);
       PR.hedge(b, 62, -4.4, 62, 37); PR.hedge(b, -62, -4.4, -62, 37); PR.hedge(b, 62, -11.6, 62, -78); PR.hedge(b, -62, -11.6, -62, -78);
       PR.hedge(b, -36.5, 2.4, -62, 2.6, 2.8, 1.8); PR.hedge(b, 50, -11.8, 22, -12.2, 2.8, 1.8); PR.hedge(b, -26.5, -12.4, -60, -12.0, 2.8, 1.8);
@@ -177,6 +177,28 @@
       ];
       /* where reinforcements come from, tried in order of distance from the player (never the nearest) */
       L.gates = [{ x: laneX(-74), z: -74 }, { x: 58, z: -8 }, { x: -58, z: -8 }, { x: -36, z: 46 }, { x: 40, z: 33 }];
+
+      // --- December 2026: the hamlet has been fought over: shell holes across the fields, a lorry burning at the
+      //     crossroads, cars burnt out in the lanes, rubble and kit in the yards, a tree down in the orchard. All of it from
+      //     a stream of its own (PR.apart), clear of the trenches, the lane north, the west road, the posts and patrols
+      PR.apart(6645, () => {
+        for (const [cx, cz, r] of [[-45, 60, 1.8], [-15, 66, 1.5], [-52, 47, 1.6], [24, 56, 1.7], [46, 66, 1.5], [-46, 24, 1.6], [-50, 12, 1.3], [-14, 8, 1.3], [20, 26, 1.5], [40, 12, 1.3], [25, 3, 1.2],
+          [10, -10, 1.2], [-10, -2, 1.4], [-12, -48, 1.3], [17, -55, 1.3], [-15, -63, 1.5], [15, -68, 1.4], [-32, -66, 1.6], [-44, -30, 1.7], [44, -30, 1.6], [52, 20, 1.4]]) PR.crater(b, cx, cz, r);
+        // the farmyard and the court: rubble off the farm's walls, a dead man's kit, burnt timber by the barn
+        PR.rubble(b, -12, 14, 0.9, { h: 0.7 }); PR.litter(b, -20, 22, 4, 14); PR.kit(b, -14, 22.5); PR.timber(b, -27.5, 7.5, 0.5, 3); PR.litter(b, -27, 31, 2.5, 8);
+        // the south lane: a staff car burnt out on the verge
+        PR.wreckCar(b, laneX(48) + 3, 48, 0.15);
+        // the orchard: a tree brought down by the shelling, litter round the gun
+        PR.fallenTree(b, 36, 32, 1.4, 7, 0.75); PR.litter(b, 28, 20, 5, 16); PR.kit(b, 33, 17.5); PR.timber(b, 18, 22.5, 1.1, 2);
+        // the crossroads: a lorry burning on the east road, a car burnt out on the west road, a cart overturned for cover
+        PR.wreckTruck(b, 22, -7.8, Math.PI / 2 + 0.1, { fire: true, fs: 1.7 }); PR.wreckCar(b, -12, -9.2, -1.3);
+        PR.cart(b, 4.5, 6, 1.2); PR.litter(b, 0, -6, 5, 16); PR.kit(b, -5, -4.5); PR.rubble(b, 12.2, -12.3, 0.8, { h: 0.6, mat: 'plaster' });
+        // the church: what the shelling brought down outside the nave, timber, a gravestone's worth of stone
+        PR.rubble(b, 36, -36.6, 1.2, { h: 0.8 }); PR.rubble(b, 32, -50.4, 1.0, { h: 0.7 }); PR.timber(b, 27, -35, 0.2, 3); PR.litter(b, 30, -43, 6, 14);
+        PR.rubble(b, -23, -40, 1.0, { h: 0.75, col: true }); PR.kit(b, -11, -38);
+        // the lane north: a lorry burnt out on the verge (not burning), litter
+        PR.wreckTruck(b, 0.9, -52, Math.PI + 0.06, { mat: 'wreck_olive' }); PR.litter(b, -2, -64, 4, 12);
+      });
 
     },
     after: (L, S) => {

@@ -3,24 +3,45 @@
    horizon, lightning inside the cloud. The same shader (without the disc) is captured once as the environment map,
    so every wet surface reflects the real sky. One directional light (the moon, or the rising sun) casts the shadows.
    A mission picks a mood (`mood: 'dawn'` in its file; night if it says nothing): every colour the sky, the light and
-   the fog use, how much rain falls and whether there is lightning. To add a mood, add an entry to MOODS. */
+   the fog use, how much rain falls and whether there is lightning. To add a mood, add an entry to MOODS.
+   Since December 2026 a mood also says how the world has weathered (tex.js, ground.js): wet (rain wetness: until then
+   every map was soaked, dawn and dusk too), dust, snow (cover on everything that faces up, and on the ground), grime,
+   fade (sun-faded colour), spec (how much sky the world reflects; three's full amount made dry walls glossy), roomAmb
+   (how much light reaches a dark room behind a window), and what the air carries (weather.js): snowfall, ash, the wind
+   (x, y, z, metres a second). A wintry mood has its own cold colours: there is no separate colour grade. */
 (function () {
   'use strict';
   const MO = window.MO, K = MO.sky = {};
   const MOODS = K.MOODS = {
-    // missions 1 and 2: a storm at night, a low moon in a break in the cloud
+    // missions 1 and 4: a storm at night, a low moon in a break in the cloud. Wet, but a gloss, not a mirror
     night: { sun: [0.42, 0.30, -0.86], light: [0.62, 0.74, 1.0], lightI: 1.15, hemiSky: [0.10, 0.14, 0.24], hemiGnd: [0.03, 0.028, 0.025], hemiI: 0.8, fog: [0.028, 0.040, 0.062], fogD: 0.0105, env: 1.5,
       zen: [0.008, 0.013, 0.027], hor: [0.034, 0.048, 0.072], cloudA: [0.010, 0.014, 0.024], cloudB: [0.085, 0.11, 0.165], rim: [0.55, 0.66, 0.9], halo: [0.7, 0.82, 1.0], disc: 1, fire: 1, band: [0, 0, 0], fig: [0.15, 0.16, 0.19], exp: 1.15, lift: 1.3,
-      below: [0.004, 0.005, 0.007], cover: 0, storm: true, rain: 1, rainVol: 1 },
+      below: [0.004, 0.005, 0.007], cover: 0, storm: true, rain: 1, rainVol: 1,
+      wet: 0.62, dust: 0.3, snow: 0, grime: 1, fade: 0.2, spec: 0.55, roomAmb: 0.05, ash: 0.35, wind: [2.6, 0, 0.9] },
+    // missions 6 and 8: a dry night after the rain, the cloud breaking up round a low moon; damp, dusty where it has dried
+    clear: { sun: [0.42, 0.30, -0.86], light: [0.62, 0.74, 1.0], lightI: 1.15, hemiSky: [0.10, 0.14, 0.24], hemiGnd: [0.035, 0.032, 0.028], hemiI: 0.8, fog: [0.03, 0.04, 0.058], fogD: 0.0115, env: 1.35,
+      zen: [0.008, 0.013, 0.027], hor: [0.036, 0.048, 0.07], cloudA: [0.010, 0.014, 0.024], cloudB: [0.085, 0.11, 0.165], rim: [0.55, 0.66, 0.9], halo: [0.7, 0.82, 1.0], disc: 1, fire: 1, band: [0, 0, 0], fig: [0.15, 0.16, 0.19], exp: 1.15, lift: 1.3,
+      below: [0.004, 0.005, 0.007], cover: -0.04, storm: false, rain: 0, rainVol: 0.18,
+      wet: 0.14, dust: 0.65, snow: 0, grime: 1, fade: 0.24, spec: 0.5, roomAmb: 0.05, ash: 0.7, wind: [1.8, 0, 0.7] },
+    // mission 2: winter. A snowstorm at night: low cloud lit from below, snow driven on a strong wind, everything under it
+    // white but what is roofed, a cold blue light, the floodlights catching every flake. Since the second pass (December
+    // 2026) the snow is a cold grey-blue under the moon and its shadows deep blue, not a white sheet lit evenly from all
+    // round: a stronger moon, less light from the sky and the ground, a darker snow
+    snow: { sun: [0.38, 0.46, -0.8], light: [0.58, 0.7, 1.0], lightI: 0.8, hemiSky: [0.085, 0.11, 0.18], hemiGnd: [0.04, 0.046, 0.06], hemiI: 0.72, fog: [0.042, 0.052, 0.074], fogD: 0.02, env: 0.85,
+      zen: [0.014, 0.019, 0.03], hor: [0.055, 0.066, 0.088], cloudA: [0.022, 0.028, 0.042], cloudB: [0.095, 0.115, 0.155], rim: [0.25, 0.32, 0.46], halo: [0.35, 0.45, 0.65], disc: 0, fire: 0.25, band: [0, 0, 0], fig: [0.15, 0.17, 0.21], exp: 0.92, lift: 1.1,
+      below: [0.012, 0.014, 0.019], cover: 0.28, storm: false, rain: 0, rainVol: 0.24,
+      wet: 0, dust: 0.05, snow: 1, snowC: [0.235, 0.275, 0.365], grime: 0.8, fade: 0.12, spec: 0.4, roomAmb: 0.06, snowfall: 1, ash: 0, wind: [8.5, 0, 2.6] },
     // mission 3: first light under broken cloud, the sun just up in the east, the rain easing to drizzle, mist on the river
     dawn: { sun: [0.93, 0.21, -0.3], light: [1.0, 0.76, 0.56], lightI: 1.3, hemiSky: [0.24, 0.29, 0.38], hemiGnd: [0.075, 0.066, 0.056], hemiI: 0.95, fog: [0.105, 0.118, 0.142], fogD: 0.0125, env: 1.25,
       zen: [0.05, 0.078, 0.13], hor: [0.17, 0.18, 0.21], cloudA: [0.032, 0.038, 0.055], cloudB: [0.34, 0.27, 0.27], rim: [1.3, 0.75, 0.42], halo: [1.0, 0.7, 0.42], disc: 0.7, fire: 0.35, band: [0.9, 0.5, 0.24], fig: [0.15, 0.12, 0.09], exp: 1.3,
-      below: [0.02, 0.022, 0.026], cover: 0.05, storm: false, rain: 0.35, rainVol: 0.6 },
+      below: [0.02, 0.022, 0.026], cover: 0.05, storm: false, rain: 0.35, rainVol: 0.6,
+      wet: 0.3, dust: 0.55, snow: 0, grime: 1, fade: 0.26, spec: 0.6, roomAmb: 0.16, ash: 0.5, wind: [1.6, 0, 0.6] },
     // mission 5: the evening after, the sun just down behind the roofs in the north-west, the cloud breaking up red and the
     // last of the shower blowing through
     dusk: { sun: [-0.82, 0.1, -0.56], light: [1.0, 0.6, 0.4], lightI: 1.1, hemiSky: [0.18, 0.2, 0.32], hemiGnd: [0.06, 0.05, 0.045], hemiI: 0.9, fog: [0.09, 0.095, 0.125], fogD: 0.011, env: 1.3,
       zen: [0.03, 0.045, 0.1], hor: [0.2, 0.15, 0.17], cloudA: [0.03, 0.03, 0.045], cloudB: [0.38, 0.24, 0.22], rim: [1.4, 0.65, 0.35], halo: [1.0, 0.6, 0.35], disc: 0.6, fire: 0.3, band: [1.0, 0.45, 0.2], fig: [0.16, 0.12, 0.1], exp: 1.25, lift: 1.25,
-      below: [0.016, 0.016, 0.02], cover: 0.1, storm: false, rain: 0.15, rainVol: 0.45 }
+      below: [0.016, 0.016, 0.02], cover: 0.1, storm: false, rain: 0.15, rainVol: 0.45,
+      wet: 0.16, dust: 0.65, snow: 0, grime: 1, fade: 0.28, spec: 0.6, roomAmb: 0.1, ash: 0.6, wind: [1.4, 0, -0.8] }
   };
   K.moonDir = new THREE.Vector3(); K.fogColor = new THREE.Color();
   const FRAG = `precision highp float; varying vec3 vDir; uniform vec3 uMoon; uniform float uTime; uniform float uFlash; uniform float uEnv;
@@ -51,6 +72,15 @@
   K.init = (mood) => {
     const S = MO.R.scene, Q = K.mood = MO.mood = MOODS[mood] || MOODS.night, v3 = (a) => ({ value: new THREE.Vector3(a[0], a[1], a[2]) });
     MO.shared.uFig.value.set(Q.fig[0], Q.fig[1], Q.fig[2]);      // the rim of light on figures (tex.js)
+    // how the world has weathered (tex.js, ground.js): see MOODS
+    const sh = MO.shared, nv = (v, d) => (v === undefined ? d : v);
+    sh.uWet.value = nv(Q.wet, 0.6); sh.uDust.value = nv(Q.dust, 0.4); sh.uSnow.value = nv(Q.snow, 0); sh.uGrime.value = nv(Q.grime, 1); sh.uFade.value = nv(Q.fade, 0.2);
+    sh.uSpecK.value = nv(Q.spec, 0.6); sh.uRoomAmb.value = nv(Q.roomAmb, 0.02);
+    if (Q.snow) sh.uDustC.value.set(0.16, 0.15, 0.14); else sh.uDustC.value.set(0.21, 0.17, 0.12);      // (in winter what lies on things is grey grit, not tan dust)
+    if (Q.snowC) sh.uSnowC.value.fromArray(Q.snowC);
+    // the sky a burnt-out room shows where its roof was (tex.js), and the wind's heading on the ground (the snow's ripples)
+    sh.uSkyC.value.set((Q.hor[0] + Q.zen[0]) * 0.9, (Q.hor[1] + Q.zen[1]) * 0.9, (Q.hor[2] + Q.zen[2]) * 0.9);
+    { const w = Q.wind || [1.5, 0, 0.5], l = Math.hypot(w[0], w[2]) || 1; sh.uWindD.value.set(w[0] / l, w[2] / l); }
     // how bright the frame is made before the tone curve, and how much more its dark part gets (render.js). Night was a little
     // too dark to read until December 2026, so it was made 1.5 times brighter all over; that turned walls and soldiers facing
     // the low moon a daylight grey, as if floodlit. Now the dark part keeps that 1.5 and what the moon lights gets 1.15.
@@ -91,5 +121,6 @@
     flashT = Math.max(0, flashT - dt * 2.2);
     const f = flashT > 0 ? flashT * flashT * (0.6 + 0.4 * Math.sin(time * 70)) : 0;
     K.mat.uniforms.uFlash.value = f; K.hemi.intensity = K.mood.hemiI + f * 2.2;
+    if (MO.weather && MO.weather.update) MO.weather.update(dt, time);      // the snow, the ash and the fires of wrecks (weather.js)
   };
 })();

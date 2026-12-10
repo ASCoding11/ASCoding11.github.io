@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 5: The Clocktower. The evening after the rail yard, 8 June 1944, a market town inland. Marcel,
+/* Midnight Ops, mission 4: The Clocktower. The evening after the rail yard, 8 June 1944, a market town inland. Marcel,
    the driver from the rail yard, has the plans of the coast batteries in his coat and has to cross the town square to
    reach the people who will get them out. Every way across is watched. You go in from the gardens behind the town,
    up through the back street and into the clock tower on the north side of the square, and climb to the belfry. From
@@ -319,7 +319,7 @@
 
   MO.missions.register({
     courier: CR,      // (for the tests)
-    id: 'clocktower', num: 5, seed: 8521, title: 'The Clocktower', place: 'Normandy, 8 June 1944', stamp: 'Normandy, France. 8 June 1944, 21:40',
+    id: 'clocktower', num: 4, seed: 8521, title: 'The Clocktower', place: 'Normandy, 8 June 1944', stamp: 'Normandy, France. 8 June 1944, 21:40',
     line: 'Marcel has the plans of the coast batteries and has to cross the square. Get up the clock tower and keep him alive with the rifle.',
     mood: 'dusk', edge: 64, guns: [2, 0],
     views: [[7, 1.7, 17, 0, 9, -11.8], [0.2, 14.7, -9.3, -4, 3, 12], [-30, 1.7, -30.5, 0, 4, -27]],
@@ -354,6 +354,14 @@
       // the two streets south, and the houses that close their ends and the main street's
       row(b, rnd, 31, 66, -16, 'z', 1); row(b, rnd, 31, 66, -10, 'z', -1, { d: 10 }); row(b, rnd, 31, 66, 10, 'z', 1, { d: 10 }); row(b, rnd, 31, 66, 16, 'z', -1);
       row(b, rnd, -17, -9, 66, 'x', -1, { lit: 0 }); row(b, rnd, 9, 17, 66, 'x', -1, { lit: 0 });
+      // --- second pass (December 2026): the back street and the gardens behind the town less open (none of it in the square,
+      //     the main street or Marcel's way, so the watch is as it was): a car burnt out in the back street that is cover from
+      //     the machine gun at its east end on the way to the bakery, rubble at its west end, and in the gardens rubble, a
+      //     garden wall knocked down and a tree down. Clear of the way in, the courtyard, the bakery's doors and the lane
+      PR.apart(4517, () => {
+        PR.wreckCar(b, 12.5, -29.6, Math.PI / 2 + 0.15, {}); PR.rubble(b, -30, -32.8, 0.8, { h: 0.7 });
+        PR.rubble(b, -20, -56, 1.0, { h: 0.75 }); PR.rubble(b, 8, -57, 0.9, { h: 0.7 }); PR.brokenWall(b, -30, -66, -24, -66, 1.4, { t: 0.45 }); PR.fallenTree(b, -8, -70, 0.25, 8, 1.0);
+      });
       for (const s of [-1, 1]) { row(b, rnd, -9, 1, s * 56, 'z', -s, { lit: 0 }); row(b, rnd, -35, -25, s * 56, 'z', -s, { lit: 0 }); }
       // --- the square
       fountain(b, 0, 8); column(b, -10.5, 3.5);

@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 7: The Crossroads. Dawn, 11 June 1944. Les Quatre-Chemins, a village where four roads meet,
+/* Midnight Ops, mission 6: The Crossroads. Dawn, 11 June 1944. Les Quatre-Chemins, a village where four roads meet,
    is the only road north for the enemy's armour on this part of the front, and the men holding it are down to two.
    You come in with Hale and Marsh to hold it with Abbott and Reyes until the relief column comes up the north road.
    The barricade across the south road first: an attack up the street and through the gardens and the orchard, then a
@@ -67,8 +67,14 @@
       let h = 5.6 + rnd() * 0.8; if (Math.abs(h - hp) < 0.2) h = hp + (hp > 6 ? -0.3 : 0.3); hp = h;
       const cols = Math.max(2, Math.floor(w / 2.7)), lit = rnd() < (o.lit === undefined ? 0.25 : o.lit) ? [Math.floor(rnd() * cols * 4)] : [];
       const ry = axis === 'x' ? (face > 0 ? 0 : PI) : (face > 0 ? PI / 2 : -PI / 2), x = axis === 'x' ? m : c - face * d / 2, z = axis === 'x' ? c - face * d / 2 : m;
-      PR.house(b, x, z, ry, w, d, { h: h, mat: rnd() < 0.4 ? 'plaster' : 'stone', shutter: SH[Math.floor(rnd() * SH.length)], lit: lit, ends: (i === 0 || i === n - 1) ? 'lr' : '', chimneys: rnd() < 0.5 ? 2 : 1, door: Math.floor(rnd() * cols) }); });
+      const ho = { h: h, mat: rnd() < 0.4 ? 'plaster' : 'stone', shutter: SH[Math.floor(rnd() * SH.length)], lit: lit, ends: (i === 0 || i === n - 1) ? 'lr' : '', chimneys: rnd() < 0.5 ? 2 : 1, door: Math.floor(rnd() * cols) };
+      if (SHELLS.some((q) => Math.hypot(q[0] - x, q[1] - z) < 4)) Object.assign(ho, { burnt: 1, wear: 1, shell: true, lit: [] });      // burnt out to its walls (second pass: its collider stops at their tops)
+      PR.house(b, x, z, ry, w, d, ho); });
   }
+  /* the houses burnt out to their walls (December 2026, second pass): one up the north road, one on the east road, one on
+     the west road, at the village's edges; nothing stands higher than a man near them, so nothing sees over them that
+     could not before */
+  const SHELLS = [[-10, -37], [32, 10], [-37, -10]];
   /* a garden shed: plank walls, a lean-to roof falling to its door; solid */
   function shed(b, x, z, ry, w, d) {
     b.at(x, 0, z, ry);
@@ -121,7 +127,7 @@
   }
 
   MO.missions.register({
-    id: 'crossroads', num: 7, seed: 7311, title: 'The Crossroads', place: 'Normandy, 11 June 1944', stamp: 'Les Quatre-Chemins, Normandy. 11 June 1944, 05:40',
+    id: 'crossroads', num: 6, seed: 7311, title: 'The Crossroads', place: 'Normandy, 11 June 1944', stamp: 'Les Quatre-Chemins, Normandy. 11 June 1944, 05:40',
     line: 'Hold the village where four roads meet until the relief column comes. Their armour will come too: a charge on the engine deck stops a tank.',
     mood: 'dawn', edge: 74, guns: [0, 1],
     views: [[-1, 2.0, 5, 1, 1.6, 40], [-15, 2.4, -25, -34, 1.2, -30], [12, 1.9, 22, 34, 1.6, 36]],
@@ -183,7 +189,7 @@
       const poles = [[4.6, -16], [4.6, -44], [4.6, -64], [44, -4.6], [60, -4.6], [-4.6, 46], [-4.6, 64]];
       poles.forEach((p, i) => { PR.pole(b, p[0], p[1], p[0] === 4.6 || p[0] === -4.6 ? 0 : PI / 2); const q = poles[i + 1]; if (q && (q[0] === p[0] || q[1] === p[1])) for (const s of [-0.6, 0.6]) {
         const vert = q[0] === p[0]; PR.wire(b, p[0] + (vert ? s : 0), 7.55, p[1] + (vert ? 0 : s), q[0] + (vert ? s : 0), 7.55, q[1] + (vert ? 0 : s), 0.6); } });
-      PR.truck(b, 4.6, 56, 0.08, 'paint_field');      // one of theirs from yesterday, burnt out on the verge
+      PR.wreckTruck(b, 4.6, 56, 0.08, { fire: true, fs: 1.6 });      // one of theirs from yesterday, burnt out on the verge and still burning (December 2026: it was a whole lorry)
       L.spawn = { x: START.x, z: START.z, yaw: PI };
       L.exit = { x: EXIT.x, z: EXIT.z };
       for (const s of SUP) for (let k = 0; k < 2; k++) b.box('paint_olive', 0.5, 0.26, 0.3, s.x + k * 0.06, 0.13 + k * 0.26, s.z, { ch: 0.02, ry: k * 0.2 });
@@ -199,6 +205,25 @@
       post('t1', 'r', -10, 39.5, { face: PI }); post('t1', 's', 9.5, 40.5, { face: PI }); post('t1', 'r', -3.5, 44, { face: PI });
       post('t2', 'r', -1.5, -33.5, { face: PI }); post('t2', 's', 4.2, -18, { face: 0 }); post('t2', 'r', 9.5, -25, { face: PI / 2 });
       L.gates = [G_S, G_SW, G_SE, G_E, G_NE, G_W, G_NW];
+
+      // --- December 2026: yesterday's fighting is still lying in the village: wrecks on the verges and in the fields,
+      //     shell holes, rubble, a car burnt out in the square, sandbags thrown up across its corner. From a stream of its
+      //     own (PR.apart). The tanks drive their routes without steering, so the south road (x within 2.8 of 0 from z 28),
+      //     the east road (z within 2.8 of 0), the north road to the lane mouth and the lane mouth itself stay clear.
+      PR.apart(7312, () => {
+        PR.wreckCar(b, 6.5, -7.2, 1.1); PR.sandbags(b, -11, -2.6, -6.6, -3.1, 3); PR.litter(b, -4, -6, 5, 18); PR.litter(b, 6, 6, 4, 12); PR.kit(b, -7.5, 6.5); PR.kit(b, 9.5, -2.8);
+        PR.wreckTank(b, 56, -12, 0.3, { broken: true, turn: -0.8, fire: true, fs: 1.5 }); PR.wreckCar(b, 50, 4.6, 1.45, { mat: 'wreck_olive' });
+        PR.wreckTruck(b, -4.6, -54, Math.PI, { mat: 'wreck_olive' });
+        for (const [cx, cz, r] of [[5.5, 33, 1.4], [-6, 52, 1.6], [7, 70, 1.5], [-14, 60, 1.7], [18, 64, 1.5], [-36, 38, 1.4], [28, 30, 1.5], [40, 40, 1.4], [33, -42, 1.6], [-44, -12, 1.5],
+          [44, 14, 1.4], [-52, 30, 1.6], [2.5, -58, 1.3], [-20, -60, 1.6], [24, -36, 1.4], [62, 30, 1.5], [-62, -40, 1.5], [14, 44, 1.2]]) PR.crater(b, cx, cz, r);
+        PR.fallenTree(b, 37, 46, 0.3, 7, 0.75); PR.rubble(b, 42.5, -10, 1.1, { h: 0.75 }); PR.timber(b, 35, -3.8, 0.1, 3); PR.litter(b, 34, -10, 5, 14);
+        PR.rubble(b, -44, 8.5, 1.0, { h: 0.7, mat: 'plaster' }); PR.litter(b, -20, -2, 5, 14); PR.kit(b, -30, -16);
+        PR.litter(b, -30, -30, 6, 16); PR.kit(b, -21, -27); PR.timber(b, -42.5, -30, 1.4, 2);
+        // more cover in the square's south half and the street beyond the barricade, and in the north road past the lane
+        // mouth (clear of the second tank's turn on the spot at (-4.5, -25), about 3.4 m round it)
+        PR.wreckCar(b, 9.5, 5.6, Math.PI / 2 - 0.1); PR.sandbags(b, -13.5, 5.2, -10.2, 4.6, 3); PR.wreckCar(b, 4.3, 16.5, 0.08, { mat: 'wreck_olive' });
+        PR.wreckCar(b, 3.9, -47.5, -0.05); PR.sandbags(b, -6, -31, -2.6, -31.4, 3); PR.litter(b, 0, -40, 4, 12); PR.rubble(b, -4.6, -44, 0.8, { h: 0.6, mat: 'stone' });
+      });
     },
     after: (L, S) => {
       // the relief column's first two lorries, up the north road: drawn apart from the map, and only there at the end

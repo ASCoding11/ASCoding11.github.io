@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 8: The Château. Night, 13 June 1944. The armour you stopped at the crossroads came on orders
+/* Midnight Ops, mission 7: The Château. Night, 13 June 1944. The armour you stopped at the crossroads came on orders
    from a corps headquarters in the Château de Mérival, a few kilometres behind their line. Marcel, who drove supplies
    to the house before the war, brings you, Hale and Marsh to the woods north of its park (Dunning talks you through it
    on the radio). In through a breach in the park wall, across the lawn and in by the kitchen door; along the house to
@@ -77,7 +77,10 @@
       if (o.drape && g[2] > 0) for (const sk of o.skin || []) { const s = sk[0];
         for (const q of [-1, 1]) put('silk', u + q * (w / 2 + 0.05) - 0.2, u + q * (w / 2 + 0.05) + 0.2, y0 + 0.05, hd + 0.35, s * (f + 0.09), 0.1, o.drape, 0.04);
         put('brass', g0 - 0.5, g1 + 0.5, hd + 0.4, hd + 0.44, s * (f + 0.12), 0.03, 0.9, 0); }
-      const pm = o.pane && g[2] > 0 && o.pane(u); if (pm) put(pm, g0, g1, sl, hd, 0, 0.03, 1, 0);      // the glass, half way through the wall (the upper floor's windows)
+      const pm = o.pane && g[2] > 0 && o.pane(u);      // the glass, half way through the wall (the upper floor's windows): since December 2026 a room behind dirty, broken glass (tex.js)
+      if (pm && o.out) { const ry = ax === 'x' ? (o.out > 0 ? 0 : PI) : (o.out > 0 ? PI / 2 : -PI / 2), m = ax === 'x' ? xf(u, (sl + hd) / 2, c + o.out * 0.02, 0, ry, 0) : xf(c + o.out * 0.02, (sl + hd) / 2, u, 0, ry, 0);
+        b.add(MO.paneGeo(g1 - g0, hd - sl, pm === 'window_lit'), 'window', m, 1, { keepUV: true }); }
+      else if (pm) put(pm, g0, g1, sl, hd, 0, 0.03, 1, 0);
     }
     solid(at, a1, y0, top);
   }
@@ -263,9 +266,9 @@
 
   let godByMe = false, rumbleT = 0;      // not part of the saved state
   MO.missions.register({
-    id: 'chateau', num: 8, seed: 8123, title: 'The Château', place: 'Normandy, 13 June 1944', stamp: 'Château de Mérival, Normandy. 13 June 1944, 01:50',
+    id: 'chateau', num: 7, seed: 8123, title: 'The Château', place: 'Normandy, 13 June 1944', stamp: 'Château de Mérival, Normandy. 13 June 1944, 01:50',
     line: 'Raid their corps headquarters in a château behind the line: blow the general\'s safe, take the plans, silence their radio and get out.',
-    mood: 'night', edge: 74, guns: [0, 1],
+    mood: 'clear', edge: 74, guns: [0, 1],      // (a dry night since December 2026: it was the storm's 'night', rain and all)
     views: [[9, 1.9, 8, -1, 4.2, -14], [-28, 1.8, -52, -6, 3.5, -30], [30.5, 1.8, -15.5, 44, 2.6, -27]],
     paint: paint, par: [600, 900],
     exitLabel: 'Car', exitTitle: 'Get to Marcel\'s car at the back gate', exitHold: true,
@@ -530,6 +533,23 @@
       post('yard', 'r', 49.5, -19.5, { face: -PI / 2 }); post('yard', 'r', 55.5, -18.5, { face: -PI / 2 });
       post('loft', 'r', 40, -27.0, { face: 0, perch: 3.0 });
       L.gates = [G_S, G_HUT, G_NE, G_W, G_E];
+
+      // --- December 2026: the park has been shelled and fought over: a staff car burning in the drive, a lorry burnt out
+      //     at the east end of the lawn, shell holes in the grounds, litter by the front (a stream of its own: PR.apart)
+      PR.apart(8124, () => {
+        PR.wreckCar(b, 2.5, 30, 0.15, { fire: true, fs: 1.2 }); PR.wreckTruck(b, 25, -45, 0.6, { mat: 'wreck' });
+        for (const [cx, cz, r] of [[-45, -20, 1.5], [40, 20, 1.6], [-40, 40, 1.5], [30, 45, 1.4], [-24, 28, 1.3], [-48, -48, 1.4], [44, -50, 1.5], [-12, 48, 1.3], [48, 4, 1.3]]) PR.crater(b, cx, cz, r);
+        PR.litter(b, 0, -8, 6, 16); PR.kit(b, 7, -9); PR.litter(b, 20, -40, 5, 10); PR.timber(b, 33, 8, 0.4, 2);
+      });
+      // --- second pass (December 2026): the lawn less bare to cross: a tree down, the rubble of a garden statue between the
+      //     two patrols' beats, a garden wall knocked down at its west side, a car burnt out by the trees; and rubble on the
+      //     forecourt. Clear of the way in (the breach to the kitchen door), the patrols' beats, the posts and the gates
+      PR.wear.push({ minX: W - T / 2, maxX: E + T / 2, minZ: N - T / 2, maxZ: S + T / 2, wear: 0.55, burnt: 0, top: H2, seed: 0.47 });      // the house's wear (tex.js: grime, damp, stains, pocks; a headquarters, so not much of its plaster gone)
+      PR.apart(8125, () => {
+        PR.fallenTree(b, 5, -55, 0.3, 8, 1.1); PR.rubble(b, -2, -42, 1.0, { h: 0.8 }); PR.brokenWall(b, -36, -42, -36, -36, 1.3, { t: 0.45 });
+        PR.wreckCar(b, -48, -56, 0.8, {}); PR.rubble(b, 31, -52, 0.9, { h: 0.7 });
+        PR.rubble(b, -14, -4, 0.9, { h: 0.7 }); PR.rubble(b, 14.5, -3, 0.9, { h: 0.7 });
+      });
     },
     objective: (M) => { const i = phase(M.state_());
       if (i === 0) return { title: 'Get into the house by the kitchen door on the north side' };
