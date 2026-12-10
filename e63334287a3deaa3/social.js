@@ -248,6 +248,7 @@
     { k: 'kf', n: 'Kerfuffle', d: 'kerfuffle', room: ROOM },
     { k: 'gk', n: 'Glidepuck', d: 'glidepuck', room: ROOM },
     { k: 'td', n: 'Tread Duel', d: 'tread-duel', room: ROOM },
+    { k: 'rg', n: 'Ringout', d: 'ringout', room: ROOM },
     { k: 'tv', n: 'Trivium', d: 'trivium', room: /^[a-z]{5}$/ },
     { k: 'hm', n: 'Hail Mary', d: 'hail-mary' },
     { k: 'qy', n: 'Quarry', d: 'quarry' },
